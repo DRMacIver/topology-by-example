@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -29,6 +29,8 @@ of length `ω`; then it is closed below `ω₁`.
 
 This file was written by Codex (OpenAI's AI model), Gemini (Google's AI model) and Claude
 (Anthropic's AI model) working under the direction of David R. MacIver.
+The consolidation of countable closure was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -48,24 +50,26 @@ def ClosedBelow {M : Set ZFSet.{u}} [TransitiveModel M] (P : ForcingPoset M)
 
 /-- A forcing poset `poset` in `M` is **`σ`-closed** (countably closed) if every descending
 `ω`-sequence in `M` has a lower bound in `poset.P`. -/
-def IsSigmaClosed (M : Set ZFSet.{u}) [TransitiveModel M] (poset : ForcingPoset M) : Prop :=
+def IsCountablyClosedIn (M : Set ZFSet.{u}) [TransitiveModel M] (poset : ForcingPoset M) : Prop :=
   ∀ s ∈ M, ZFSet.IsFunc ZFSet.omega poset.P s →
     (∀ n : ℕ, poset.Le (apply s (zfNat.{u} (n + 1))) (apply s (zfNat.{u} n))) →
     ∃ q ∈ poset.P, ∀ n : ℕ, poset.Le q (apply s (zfNat.{u} n))
 
-/-- A forcing poset `poset` in `M` is countably closed if every descending `ω`-sequence in
-`poset.P` belonging to `M` has a lower bound in `poset.P`. -/
-def IsCountablyClosedIn (M : Set ZFSet.{u}) [TransitiveModel M] (poset : ForcingPoset M) : Prop :=
-  ∀ f ∈ TransitiveModel.funsIn M ZFSet.omega poset.P,
-    (∀ n ∈ ZFSet.omega, poset.Le (apply f (insert n n)) (apply f n)) →
-    ∃ q ∈ poset.P, ∀ n ∈ ZFSet.omega, poset.Le q (apply f n)
+/-- Another name for countable closure. -/
+abbrev IsSigmaClosed (M : Set ZFSet.{u}) [TransitiveModel M] (poset : ForcingPoset M) : Prop :=
+  IsCountablyClosedIn M poset
 
-/-- The two definitions of a countably closed poset are equivalent: the sequences are indexed by
-natural numbers or by the members of `ω`. -/
+/-- The two names for countable closure agree by definition. -/
 theorem isCountablyClosedIn_iff_isSigmaClosed {M : Set ZFSet.{u}} [TransitiveModel M]
-    (poset : ForcingPoset M) : IsCountablyClosedIn M poset ↔ IsSigmaClosed M poset := by
-  simp only [IsCountablyClosedIn, IsSigmaClosed, forall_mem_omega,
-    mem_funsIn omega_mem poset.P_mem, and_imp]
+    (poset : ForcingPoset M) : IsCountablyClosedIn M poset ↔ IsSigmaClosed M poset := Iff.rfl
+
+/-- Countable closure can also be tested using internal functions with domain `ω`. -/
+theorem isCountablyClosedIn_iff_funsIn {M : Set ZFSet.{u}} [TransitiveModel M]
+    (poset : ForcingPoset M) : IsCountablyClosedIn M poset ↔
+      ∀ f ∈ funsIn M omega poset.P,
+        (∀ n ∈ omega, poset.Le (apply f (insert n n)) (apply f n)) →
+        ∃ q ∈ poset.P, ∀ n ∈ omega, poset.Le q (apply f n) := by
+  simp only [IsCountablyClosedIn, forall_mem_omega, mem_funsIn omega_mem poset.P_mem, and_imp]
   rfl
 
 /-- The predicate `R i` holds at the condition `p` or at no stronger condition. -/
@@ -93,7 +97,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {P : ForcingPoset M}
 variable {κ δ q : ZFSet.{u}} {R : ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- A poset which is closed below an ordinal greater than `ω` is countably closed. -/
-theorem sigma (hc : ClosedBelow P κ) (hw : omega ∈ κ) : IsSigmaClosed M P := by
+theorem sigma (hc : ClosedBelow P κ) (hw : omega ∈ κ) : IsCountablyClosedIn M P := by
   intro f hf hu hd
   have hle (i j : ℕ) (h : j ≤ i) : P.Le (apply f (zfNat i)) (apply f (zfNat j)) := by
     induction h with
@@ -107,7 +111,9 @@ theorem sigma (hc : ClosedBelow P κ) (hw : omega ∈ κ) : IsSigmaClosed M P :=
   obtain ⟨p, hp, he⟩ := hc _ hw _ hf hu hs
   exact ⟨p, hp, fun n => he _ (zfNat_mem_omega n)⟩
 
-private theorem bound (hc : ClosedBelow P κ) (hd : δ ∈ κ) (hq : q ∈ P.P)
+/-- A sequence below a fixed condition has a lower bound below it even if the sequence is
+empty. -/
+theorem bound (hc : ClosedBelow P κ) (hd : δ ∈ κ) (hq : q ∈ P.P)
     {f : ZFSet.{u}} (hf : f ∈ M) (hu : IsFunc δ P.P f)
     (h : (∀ i ∈ δ, P.Le (apply f i) q) ∧ ∀ i ∈ δ, ∀ j ∈ i, P.Le (apply f i) (apply f j)) :
     ∃ p ∈ P.P, P.Le p q ∧ ∀ i ∈ δ, P.Le p (apply f i) := by
@@ -164,7 +170,7 @@ section Countable
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {P : ForcingPoset M} {p C : ZFSet.{u}}
 
 /-- A countable chain below `p` has a common lower bound below `p`. -/
-theorem IsSigmaClosed.chain_bound (hc : IsSigmaClosed M P) (hp : p ∈ P.P)
+theorem IsCountablyClosedIn.chain_bound (hc : IsCountablyClosedIn M P) (hp : p ∈ P.P)
     (hC : C ∈ M) (hn : IsCountableIn M C) (hs : ∀ q ∈ C, P.Le q p)
     (ht : ∀ q ∈ C, ∀ r ∈ C, P.Le q r ∨ P.Le r q) :
     ∃ t ∈ P.P, P.Le t p ∧ ∀ q ∈ C, P.Le t q := by
@@ -199,7 +205,8 @@ theorem IsSigmaClosed.chain_bound (hc : IsSigmaClosed M P) (hp : p ∈ P.P)
   exact ⟨t, ht, (hb q₀ hq₀).trans (hs q₀ hq₀), hb⟩
 
 /-- Countable closure gives closure below the internal first uncountable ordinal. -/
-theorem IsSigmaClosed.closedBelow (hc : IsSigmaClosed M P) : ClosedBelow P (aleph1In M) := by
+theorem IsCountablyClosedIn.closedBelow (hc : IsCountablyClosedIn M P) :
+    ClosedBelow P (aleph1In M) := by
   intro α hα f hf hu hd
   have ha := trans aleph1In_mem hα
   have hn := isCountableIn_of_hasInjectionIn (ran_mem hf) ha
@@ -304,31 +311,44 @@ theorem ClosedBelow.sequences (hc : ClosedBelow P κ) (hk : κ ∈ M.carrier) (h
     (hc.distributive hk ho hd).mem (trans hk hd) hg hz hf hu⟩
 
 /-- A countably closed poset adds no countable sequences of members of a set of the ground model. -/
-theorem IsSigmaClosed.sequences (h : IsSigmaClosed M.carrier P) (hG : IsGeneric P G) :
+theorem IsCountablyClosedIn.sequences (h : IsCountablyClosedIn M.carrier P) (hG : IsGeneric P G) :
     ShortSequences M.carrier (M.extend P hG).carrier (aleph1In M.carrier) :=
   h.closedBelow.sequences aleph1In_mem isOrdinal_aleph1In hG
+
+/-- In the extension, every countable sequence of members of the generic filter has a common
+lower bound in the filter.
+The sequence already belongs to the ground model, so distributivity lets one condition
+refine all its entries. -/
+theorem IsCountablyClosedIn.exists_lower_generic (hP : IsCountablyClosedIn M.carrier P)
+    (hG : IsGeneric P G) {α f : ZFSet.{u}} (hα : α ∈ aleph1In M.carrier)
+    (hf : f ∈ (M.extend P hG).carrier) (hff : IsFunc α P.P f)
+    (hfG : ∀ i ∈ α, apply f i ∈ G) : ∃ q ∈ G, ∀ i ∈ α, P.Le q (apply f i) := by
+  have hd := hP.closedBelow.distributive aleph1In_mem isOrdinal_aleph1In hα
+  replace hf := (hP.sequences hG).mem hα P.P_mem hf hff
+  have hl := P.le_mem
+  exact hd.settled_in_generic (trans aleph1In_mem hα) hG
+    (R := fun i p ↦ P.Le p (apply f i)) (by unfold ForcingPoset.Le; zfdef)
+    (fun _ _ _ _ _ _ h h' ↦ h.trans h')
+    (fun i hi ↦ ⟨_, hfG i hi, .refl (hG.subset (hfG i hi))⟩)
+
+/-- A countably closed poset adds no subsets of a countable set. -/
+theorem IsCountablyClosedIn.mem_of_subset_countable (hP : IsCountablyClosedIn M.carrier P)
+    (hG : IsGeneric P G) {A S : ZFSet.{u}} (hA : A ∈ M.carrier)
+    (hAc : IsCountableIn M.carrier A) (hS : S ∈ (M.extend P hG).carrier) (hSA : S ⊆ A) :
+    S ∈ M.carrier := by
+  have hs := hP.sequences hG
+  have hm := (mem_powersetIn (hs.subset hA)).mpr ⟨hS, hSA⟩
+  rw [hs.powersetIn_eq omega_mem_aleph1In hA hAc] at hm
+  exact ((mem_powersetIn hA).mp hm).1
 
 /-- **`σ`-Closed Forcing Adds No New `ω`-Sequences:** if `poset` is `σ`-closed in `M : CTM`,
 `G` is `M`-generic, `x ∈ M`, and `f ∈ M[G]` is a function `ω → x`, then `f ∈ M`. -/
 theorem sigmaClosed_no_new_omega_seq (M : CTM.{u}) (poset : ForcingPoset M.carrier)
-    (hclosed : IsSigmaClosed M.carrier poset) {G : Set ZFSet.{u}} (hG : IsGeneric poset G)
+    (hclosed : IsCountablyClosedIn M.carrier poset) {G : Set ZFSet.{u}} (hG : IsGeneric poset G)
     {x f : ZFSet.{u}} (hxM : x ∈ M.carrier)
     (hfMG : f ∈ genericExtension M.carrier poset.P G) (hfFunc : ZFSet.IsFunc ZFSet.omega x f) :
     f ∈ M.carrier :=
   (hclosed.sequences hG).mem omega_mem_aleph1In hxM hfMG hfFunc
-
-/-- **`σ`-Closed Forcing Adds No New Subsets of `ω`**: `𝒫^{M[G]}(ω) = 𝒫^M(ω)`. -/
-theorem sigmaClosed_powersetIn_omega_eq (M : CTM.{u}) (poset : ForcingPoset M.carrier)
-    (hclosed : IsSigmaClosed M.carrier poset) {G : Set ZFSet.{u}} (hG : IsGeneric poset G) :
-    TransitiveModel.powersetIn (M.extend poset hG).carrier ZFSet.omega =
-      TransitiveModel.powersetIn M.carrier ZFSet.omega :=
-  (hclosed.sequences hG).powersetIn_eq omega_mem_aleph1In omega_mem (hasInjectionIn_refl omega_mem)
-
-/-- **`σ`-Closed Forcing Preserves `ω₁^M`**. -/
-theorem sigmaClosed_aleph1In_eq (M : CTM.{u}) (poset : ForcingPoset M.carrier)
-    (hclosed : IsSigmaClosed M.carrier poset) {G : Set ZFSet.{u}} (hG : IsGeneric poset G) :
-    aleph1In (M.extend poset hG).carrier = aleph1In M.carrier :=
-  (hclosed.sequences hG).aleph1 omega_mem_aleph1In
 
 /-- Countably closed forcing adds no new functions `f : ω → a` for any ground-model set `a ∈ M`.
 -/
@@ -339,23 +359,23 @@ theorem countablyClosed_no_new_funs_omega (M : CTM.{u}) (poset : ForcingPoset M.
   intro f hf
   have hMN := subset_genericExtension poset hG.one_mem
   obtain ⟨hf, hfn⟩ := (mem_funsIn (M := (M.extend poset hG).carrier) omega_mem (hMN haM)).mp hf
-  exact sigmaClosed_no_new_omega_seq M poset
-    ((isCountablyClosedIn_iff_isSigmaClosed poset).mp hClosed) hG haM hf hfn
+  exact sigmaClosed_no_new_omega_seq M poset hClosed hG haM hf hfn
 
 /-- Countably closed forcing adds no new subsets of `ω`: `𝒫^{M[G]}(ω) = 𝒫^M(ω)`. -/
 theorem countablyClosed_powersetIn_omega_eq (M : CTM.{u}) (poset : ForcingPoset M.carrier)
     (hClosed : IsCountablyClosedIn M.carrier poset) {G : Set ZFSet.{u}} (hG : IsGeneric poset G) :
     TransitiveModel.powersetIn (M.extend poset hG).carrier ZFSet.omega =
       TransitiveModel.powersetIn M.carrier ZFSet.omega :=
-  sigmaClosed_powersetIn_omega_eq M poset
-    ((isCountablyClosedIn_iff_isSigmaClosed poset).mp hClosed) hG
+  (hClosed.sequences hG).powersetIn_eq omega_mem_aleph1In omega_mem (hasInjectionIn_refl omega_mem)
 
 /-- Countably closed forcing preserves `ω₁`: `ω₁^{M[G]} = ω₁^M`. -/
 theorem countablyClosed_aleph1In_eq (M : CTM.{u}) (poset : ForcingPoset M.carrier)
     (hClosed : IsCountablyClosedIn M.carrier poset) {G : Set ZFSet.{u}} (hG : IsGeneric poset G) :
     aleph1In (M.extend poset hG).carrier = aleph1In M.carrier :=
-  sigmaClosed_aleph1In_eq M poset
-    ((isCountablyClosedIn_iff_isSigmaClosed poset).mp hClosed) hG
+  (hClosed.sequences hG).aleph1 omega_mem_aleph1In
+
+alias sigmaClosed_powersetIn_omega_eq := countablyClosed_powersetIn_omega_eq
+alias sigmaClosed_aleph1In_eq := countablyClosed_aleph1In_eq
 
 /-- Countably closed forcing preserves `CH`. -/
 theorem countablyClosed_preserves_chIn (M : CTM.{u}) (poset : ForcingPoset M.carrier)

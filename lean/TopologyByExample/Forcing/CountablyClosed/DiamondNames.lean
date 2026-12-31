@@ -153,8 +153,7 @@ theorem addOmega1_decide_below (M : CTM.{u}) {κ σ q₀ α : ZFSet.{u}}
   have hsStep : ∀ n ∈ ZFSet.omega,
       poset.Le (apply s (insert n n)) (apply s n) ∧ ZFSet.pair n (apply s (insert n n)) ∈ Dec := by
     intro n hn; obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn; exact hsStepNat k
-  have hClosed := (isCountablyClosedIn_iff_isSigmaClosed poset).mp
-    (addOmega1Poset_isCountablyClosed hκM)
+  have hClosed := addOmega1Poset_isCountablyClosed hκM
   obtain ⟨q, hqP, hqLe⟩ := hClosed s hsM hsFunc (fun n => (hsStepNat n).1)
   refine ⟨q, hqP, hs0 ▸ hqLe 0, fun β hβ => ?_⟩
   obtain ⟨n, hnW, hnβ⟩ := heSurj β hβ

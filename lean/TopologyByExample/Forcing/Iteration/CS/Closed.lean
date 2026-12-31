@@ -39,6 +39,7 @@ countably closed, including the final stage. -/
 theorem Supplies.countablyClosed (h : Supplies S fun N Q ↦ IsCountablyClosedIn N.carrier Q)
     (hβ : β ∈ insert κ κ) : IsCountablyClosedIn M.carrier (csIterPoset M S hβ) := by
   let P := csIterPoset M S hβ
+  rw [isCountablyClosedIn_iff_funsIn]
   intro f hf hd
   obtain ⟨hf, hu⟩ := (mem_funsIn omega_mem P.P_mem).mp hf
   have hsub : P.P ⊆ (full S).P := fun _ hp ↦ ((mem_stage hβ).mp hp).1
@@ -92,8 +93,9 @@ theorem Supplies.closed_quotient (h : Supplies S fun N Q ↦ IsCountablyClosedIn
     IsCountablyClosedIn (M.extend _ hk).carrier (i.quotient hk) := by
   let P := csIterPoset M S hβ
   intro i
-  have hc := (isCountablyClosedIn_iff_isSigmaClosed P).mp (h.countablyClosed hβ)
+  have hc := h.countablyClosed hβ
   have hdist := hc.closedBelow.distributive aleph1In_mem isOrdinal_aleph1In omega_mem_aleph1In
+  rw [isCountablyClosedIn_iff_funsIn]
   intro f hf hd
   obtain ⟨hf, hu⟩ := (mem_funsIn omega_mem (i.quotient hk).P_mem).mp hf
   have hs : (i.quotient hk).P ⊆ (full S).P := fun _ hp ↦ ((i.mem_quotient hk).mp hp).1

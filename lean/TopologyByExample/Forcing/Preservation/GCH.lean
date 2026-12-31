@@ -110,7 +110,7 @@ theorem countablyClosed_aleph2CC_small_preserves_gchIn (M : CTM.{u})
   have h := isRegularCardinalIn_alephNatIn (M := M.carrier) 1
   refine kappaCC_small_preserves_gchIn M poset aleph2In_mem h.1 h.2 hcc.hasKappaCC hSize hGCH hG
     fun κ hκM _ _ hκ2 ↦ ?_
-  exact (((isCountablyClosedIn_iff_isSigmaClosed poset).mp hClosed).sequences hG).lower
+  exact (hClosed.sequences hG).lower
     (cardSuccIn_mem hκM) ((isCardinalIn_cardSuccIn hκM).subset_of_mem_cardSuccIn aleph1In_mem
       isOrdinal_aleph1In hκ2)
 

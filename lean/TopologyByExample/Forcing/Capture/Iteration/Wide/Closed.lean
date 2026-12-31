@@ -42,7 +42,6 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
 /-- The chain formulation gives the usual sequence formulation. -/
 theorem sequence_closed {P : ForcingPoset V} (hc : Closed P P.P) :
     IsCountablyClosedIn V P := by
-  rw [isCountablyClosedIn_iff_isSigmaClosed]
   intro f hf hfun hd
   have hr : ran f ⊆ P.P := by
     intro a ha

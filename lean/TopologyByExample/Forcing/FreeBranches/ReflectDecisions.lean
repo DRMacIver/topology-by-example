@@ -53,7 +53,7 @@ theorem reflect_decisions (hc : IsCountablyClosedIn M.carrier Q) (hg : IsGeneric
   have sub : M.carrier ⊆ (M.extend _ hg).carrier := subset_genericExtension _ hg.one_mem
   let A := ZFSet.sep (fun d ↦ d ⊆ D) (powersetIn M.carrier Z)
   have hA : A ∈ (M.extend _ hg).carrier := sep_mem_of_definable (by zfdef) (sub ht)
-  have hs := ((isCountablyClosedIn_iff_isSigmaClosed Q).mp hc).sequences hg
+  have hs := hc.sequences hg
   have good (α) (ha : α ∈ W) : ∃ d ∈ powersetIn M.carrier Z, Reaches W P.P P.le p α d ∧
       d ∈ A := by
     obtain ⟨d, hd, hdz, hct, hdD, hr⟩ :=

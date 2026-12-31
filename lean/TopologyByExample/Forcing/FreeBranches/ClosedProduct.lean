@@ -46,7 +46,7 @@ theorem thin_ccc_preserved (hc : IsCountablyClosedIn M.carrier Q) (hg : IsGeneri
     obtain ⟨hk₀, hg', he⟩ := Product.commute hg hk
     rw [he]
     exact subset_genericExtension _ hg'.one_mem
-  have hpc := ((isCountablyClosedIn_iff_isSigmaClosed Q).mp hc).lift_hasCCC hp hg
+  have hpc := hc.lift_hasCCC hp hg
   have hw := aleph1In_mem (M := M.carrier)
   have h₀ := ccc_aleph1In_eq M P hp hk.of_lift
   have h₁ := (ccc_aleph1In_eq _ _ hpc hk).trans (countablyClosed_aleph1In_eq M Q hc hg)

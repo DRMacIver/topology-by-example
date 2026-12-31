@@ -101,7 +101,6 @@ theorem Directed.lower (h : Directed V D) (hm : D ∈ V) (hc : IsCountableIn V D
 
 /-- The order is countably closed. -/
 theorem closed : IsCountablyClosedIn V (poset V) := by
-  rw [isCountablyClosedIn_iff_isSigmaClosed]
   intro f hf hfun hd
   have hle {i j : ℕ} (hij : i ≤ j) :
       (poset V).Le (apply f (zfNat j)) (apply f (zfNat i)) := by
