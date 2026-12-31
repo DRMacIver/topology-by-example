@@ -1,0 +1,18 @@
+id: 2026-12-31-drmaciver-hedgehog-function-spaces-and-luzin-lines
+date: "2026-12-31"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-31-0241-14e75e633
+head_snapshot: 2026-12-31-0402-2967513dc
+delta_bits_mature: 0.017269
+points: 51
+commit: "2967513dc"
+notes: >-
+  David R. MacIver directed the work that changed content between the two measurements
+  (Codex), the pull requests #3028 to #3068 merged in #3070: function spaces and
+  homeomorphisms of the branching hedgehog, lines split along a Luzin subgroup, punctured
+  tagged compacta, closed ultrafilter extensions, and a ccc Dowker weak P-space. The
+  counting method did not change.
