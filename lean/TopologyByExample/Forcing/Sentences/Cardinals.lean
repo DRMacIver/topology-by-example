@@ -1,21 +1,32 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.Sentences.Blocks
+public import TopologyByExample.Forcing.Sentences.Closed
+public import TopologyByExample.Forcing.FormulaMeta.Lib
+public meta import TopologyByExample.Forcing.FormulaMeta.Attr
+import TopologyByExample.Forcing.FormulaMeta.Tactic
 
 /-!
 # Sentences on the size of the continuum
 
-Sentences for the continuum hypothesis, the generalized continuum hypothesis and the other
-statements on the sizes of the continuum and its power set. A transitive model satisfies each
-sentence if and only if the statement holds in the model.
+The three strict or lower bounds on the continuum and its power set use
+`zf_sentence`. For each such property `P`, the theorem `P.exists_sentence`
+supplies one formula for all transitive models at the given universe.
+The named abbreviations specialize it to `ZFSet.{0}` for use in certificates.
+
+The other sentences have explicit syntax used by certificates and joint
+statements. The open formula for `ℵ_ω` occurs inside other formulas as well.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+The term for `ℵ_ω` comes from `Principles.Sentences`, written by Codex (OpenAI's AI model) and
+Claude (Anthropic's AI model) under the direction of David R. MacIver. Codex refactored the
+sentences for bounds under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -336,109 +347,70 @@ theorem satisfies_continuumEqAleph2Sentence_iff {M : Set ZFSet.{u}} [TransitiveM
     · exact (realize_hasInjectionF hT aleph2In_mem (by simpa using hPW)).mpr h1
     · exact (realize_hasInjectionF hT (by simpa using hPW) aleph2In_mem).mpr h2
 
-/-- Closed sentence for `ℵ₂ < 𝔠` (`ContinuumGtAleph2In`). -/
-def continuumGtAleph2Sentence : ZFFormula :=
-  .ex (.and (isOmega 0)
-    (.ex (.and (isPowersetF 1 0)
-      (.ex (.and (isCardSuccF 2 0)
-        (.ex (.and (isCardSuccF 1 0)
-          (.not (hasInjectionF 2 0)))))))))
+open TransitiveModel TreePoset CaptureFormula FormulaMeta
 
-theorem isSentence_continuumGtAleph2Sentence : continuumGtAleph2Sentence.IsSentence := rfl
+/-- The cardinal `ℵ_ω` is a uniform term. -/
+@[zf_term]
+theorem term_alephOmegaIn : Term.{u} fun V _ _ ↦ alephOmegaIn V := by
+  refine ⟨fun _ _ _ _ ↦ alephOmegaIn_mem, .ex (.and (.isOmega 0) (.isAlephOmegaF 0 1)),
+    fun V _ ρ hρ ↦ ⟨?_, fun h ↦ ?_⟩⟩
+  · rintro ⟨w, hw, h₁, h₂⟩
+    exact (realize_isAlephOmegaF ((realize_isOmega_iff trans hw).mp h₁) (hρ 0)).mp h₂
+  · exact ⟨_, omega_mem, (realize_isOmega_iff trans omega_mem).mpr rfl,
+      (realize_isAlephOmegaF (w := 0) (aω := 1) (ρ := envCons ZFSet.omega ρ) rfl (hρ 0)).mpr h⟩
 
-theorem satisfies_continuumGtAleph2Sentence_iff {M : Set ZFSet.{u}} [TransitiveModel M] :
-    Satisfies M continuumGtAleph2Sentence ↔ ContinuumGtAleph2In M := by
-  have hT := TransitiveModel.trans (M := M)
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have hPW := TransitiveModel.powersetIn_mem hW
-  unfold Satisfies continuumGtAleph2Sentence ContinuumGtAleph2In
-  constructor
-  · rintro ⟨w, hwM, hΩ, P, hPM, hP, w1, hw1M, hW1, w2, hw2M, hW2, hNot⟩
-    rw [realize_isOmega_iff hT hwM] at hΩ; simp only [envCons_zero] at hΩ; subst hΩ
-    rw [realize_isPowersetF (by simpa using hW) hPM] at hP
-    simp only [envCons_zero, envCons_succ] at hP; subst hP
-    rw [realize_isCardSuccF_omega rfl hw1M] at hW1
-    simp only [envCons_zero] at hW1; subst hW1
-    rw [realize_isCardSuccF_aleph1 rfl hw2M] at hW2
-    simp only [envCons_zero] at hW2; subst hW2
-    rw [realize_not, realize_hasInjectionF hT (by simpa using hPW) hw2M] at hNot
-    exact hNot
-  · intro hNot
-    refine ⟨ZFSet.omega, hW, (realize_isOmega_iff hT hW).mpr rfl,
-      TransitiveModel.powersetIn M ZFSet.omega, hPW,
-      (realize_isPowersetF (by simpa using hW) hPW).mpr rfl,
-      aleph1In M, aleph1In_mem, (realize_isCardSuccF_omega rfl aleph1In_mem).mpr rfl,
-      aleph2In M, aleph2In_mem,
-      (realize_isCardSuccF_aleph1 rfl aleph2In_mem).mpr rfl, ?_⟩
-    rw [realize_not, realize_hasInjectionF hT (by simpa using hPW) aleph2In_mem]
-    exact hNot
+/-- A sentence expresses strict inequality between ℵ₂ and the continuum. -/
+theorem ContinuumGtAleph2In.exists_sentence : HasSentence.{u} ContinuumGtAleph2In := by
+  refine HasSentence.of_realize ?_
+  unfold ContinuumGtAleph2In
+  zf_sentence
 
-/-- Closed sentence for `ℵ_ω ≤ 𝔠` (`ContinuumGeAlephOmegaIn`). -/
-def continuumGeAlephOmegaSentence : ZFFormula :=
-  .ex (.and (isOmega 0)
-    (.ex (.and (isPowersetF 1 0)
-      (.ex (.and (isAlephOmegaF 2 0) (hasInjectionF 0 1))))))
+/-- The sentence for `ℵ₂ < 𝔠`. -/
+abbrev continuumGtAleph2Sentence : ZFFormula := ContinuumGtAleph2In.exists_sentence.{0}.choose
 
-theorem isSentence_continuumGeAlephOmegaSentence : continuumGeAlephOmegaSentence.IsSentence := rfl
+theorem isSentence_continuumGtAleph2Sentence : continuumGtAleph2Sentence.IsSentence :=
+  ContinuumGtAleph2In.exists_sentence.{0}.choose_spec.1
 
-theorem satisfies_continuumGeAlephOmegaSentence_iff {M : Set ZFSet.{u}} [TransitiveModel M] :
-    Satisfies M continuumGeAlephOmegaSentence ↔ ContinuumGeAlephOmegaIn M := by
-  have hT := TransitiveModel.trans (M := M)
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have hPW := TransitiveModel.powersetIn_mem hW
-  unfold Satisfies continuumGeAlephOmegaSentence ContinuumGeAlephOmegaIn
-  constructor
-  · rintro ⟨w, hwM, hΩ, P, hPM, hP, aω, haωM, hAω, hInj⟩
-    rw [realize_isOmega_iff hT hwM] at hΩ; simp only [envCons_zero] at hΩ; subst hΩ
-    rw [realize_isPowersetF (by simpa using hW) hPM] at hP
-    simp only [envCons_zero, envCons_succ] at hP; subst hP
-    rw [realize_isAlephOmegaF rfl haωM] at hAω
-    simp only [envCons_zero] at hAω; subst hAω
-    rw [realize_hasInjectionF hT haωM (by simpa using hPW)] at hInj
-    exact hInj
-  · intro hInj
-    refine ⟨ZFSet.omega, hW, (realize_isOmega_iff hT hW).mpr rfl,
-      TransitiveModel.powersetIn M ZFSet.omega, hPW,
-      (realize_isPowersetF (by simpa using hW) hPW).mpr rfl,
-      alephOmegaIn M, alephOmegaIn_mem, (realize_isAlephOmegaF rfl alephOmegaIn_mem).mpr rfl, ?_⟩
-    exact (realize_hasInjectionF hT alephOmegaIn_mem (by simpa using hPW)).mpr hInj
+theorem satisfies_continuumGtAleph2Sentence_iff :
+    Satisfies M ContinuumGtAleph2In.exists_sentence.{u}.choose ↔ ContinuumGtAleph2In M :=
+  ContinuumGtAleph2In.exists_sentence.{u}.choose_spec.2 M
 
-/-- Closed sentence for `ℵ_ω ≤ 2^𝔠` (`PowerContinuumGeAlephOmegaIn`). -/
-def powerContinuumGeAlephOmegaSentence : ZFFormula :=
-  .ex (.and (isOmega 0)
-    (.ex (.and (isPowersetF 1 0)
-      (.ex (.and (isPowersetF 1 0)
-        (.ex (.and (isAlephOmegaF 3 0) (hasInjectionF 0 1))))))))
+/-- A sentence expresses the lower bound ℵ_ω for the continuum. -/
+theorem ContinuumGeAlephOmegaIn.exists_sentence : HasSentence.{u} ContinuumGeAlephOmegaIn := by
+  refine HasSentence.of_realize ?_
+  unfold ContinuumGeAlephOmegaIn
+  zf_sentence
+
+/-- The sentence for `ℵ_ω ≤ 𝔠`. -/
+abbrev continuumGeAlephOmegaSentence : ZFFormula :=
+  ContinuumGeAlephOmegaIn.exists_sentence.{0}.choose
+
+theorem isSentence_continuumGeAlephOmegaSentence : continuumGeAlephOmegaSentence.IsSentence :=
+  ContinuumGeAlephOmegaIn.exists_sentence.{0}.choose_spec.1
+
+theorem satisfies_continuumGeAlephOmegaSentence_iff :
+    Satisfies M ContinuumGeAlephOmegaIn.exists_sentence.{u}.choose ↔ ContinuumGeAlephOmegaIn M :=
+  ContinuumGeAlephOmegaIn.exists_sentence.{u}.choose_spec.2 M
+
+/-- A sentence expresses the lower bound ℵ_ω for the power of the continuum. -/
+theorem PowerContinuumGeAlephOmegaIn.exists_sentence :
+    HasSentence.{u} PowerContinuumGeAlephOmegaIn := by
+  refine HasSentence.of_realize ?_
+  unfold PowerContinuumGeAlephOmegaIn
+  zf_sentence
+
+/-- The sentence for `ℵ_ω ≤ 2^𝔠`. -/
+abbrev powerContinuumGeAlephOmegaSentence : ZFFormula :=
+  PowerContinuumGeAlephOmegaIn.exists_sentence.{0}.choose
 
 theorem isSentence_powerContinuumGeAlephOmegaSentence :
-    powerContinuumGeAlephOmegaSentence.IsSentence := rfl
+    powerContinuumGeAlephOmegaSentence.IsSentence :=
+  PowerContinuumGeAlephOmegaIn.exists_sentence.{0}.choose_spec.1
 
-theorem satisfies_powerContinuumGeAlephOmegaSentence_iff {M : Set ZFSet.{u}} [TransitiveModel M] :
-    Satisfies M powerContinuumGeAlephOmegaSentence ↔ PowerContinuumGeAlephOmegaIn M := by
-  have hT := TransitiveModel.trans (M := M)
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have hPW := TransitiveModel.powersetIn_mem hW
-  have hPPW := TransitiveModel.powersetIn_mem hPW
-  unfold Satisfies powerContinuumGeAlephOmegaSentence PowerContinuumGeAlephOmegaIn
-  constructor
-  · rintro ⟨w, hwM, hΩ, P, hPM, hP, PP, hPPM, hPP, aω, haωM, hAω, hInj⟩
-    rw [realize_isOmega_iff hT hwM] at hΩ; simp only [envCons_zero] at hΩ; subst hΩ
-    rw [realize_isPowersetF (by simpa using hW) hPM] at hP
-    simp only [envCons_zero, envCons_succ] at hP; subst hP
-    rw [realize_isPowersetF (by simpa using hPW) hPPM] at hPP
-    simp only [envCons_zero, envCons_succ] at hPP; subst hPP
-    rw [realize_isAlephOmegaF rfl haωM] at hAω
-    simp only [envCons_zero] at hAω; subst hAω
-    rw [realize_hasInjectionF hT haωM (by simpa using hPPW)] at hInj
-    exact hInj
-  · intro hInj
-    refine ⟨ZFSet.omega, hW, (realize_isOmega_iff hT hW).mpr rfl,
-      TransitiveModel.powersetIn M ZFSet.omega, hPW,
-      (realize_isPowersetF (by simpa using hW) hPW).mpr rfl,
-      TransitiveModel.powersetIn M (TransitiveModel.powersetIn M ZFSet.omega), hPPW,
-      (realize_isPowersetF (by simpa using hPW) hPPW).mpr rfl,
-      alephOmegaIn M, alephOmegaIn_mem, (realize_isAlephOmegaF rfl alephOmegaIn_mem).mpr rfl, ?_⟩
-    exact (realize_hasInjectionF hT alephOmegaIn_mem (by simpa using hPPW)).mpr hInj
+theorem satisfies_powerContinuumGeAlephOmegaSentence_iff :
+    Satisfies M PowerContinuumGeAlephOmegaIn.exists_sentence.{u}.choose ↔
+      PowerContinuumGeAlephOmegaIn M :=
+  PowerContinuumGeAlephOmegaIn.exists_sentence.{u}.choose_spec.2 M
 
 /-- Closed sentence for `2^{ℵ₁} = 𝔠` (`PowerAleph1EqContinuumIn`). -/
 def powerAleph1EqContinuumSentence : ZFFormula :=

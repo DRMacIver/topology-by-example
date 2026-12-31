@@ -31,6 +31,8 @@ The proof of `exists_ctm_martin_manySplit` follows that of
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+Codex (OpenAI's AI model) updated the certificates to use chosen sentences under the
+direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public section
@@ -229,7 +231,7 @@ def splittingNumberEqAleph2ConsistentWithZFC : ConsistentWithZFC (splittingNumbe
     splittingNumber_eq_aleph_two_iff
 
 /-- **`𝔰 = ℵ₂ < 𝔠` is consistent with ZFC.** It holds in Model 10. -/
-def splittingAleph2ConsistentWithZFC :
+noncomputable def splittingAleph2ConsistentWithZFC :
     ConsistentWithZFC (splittingNumber = ℵ_ 2 ∧ (ℵ_ 2 : Cardinal.{0}) < 𝔠) :=
   splittingNumberEqAleph2ConsistentWithZFC.and
     continuumGtAleph2IndependentOfZFC.toConsistentWithZFC (by
@@ -240,7 +242,7 @@ def splittingAleph2ConsistentWithZFC :
 
 /-- Martin's axiom at `ℵ₁`, `𝔰 = ℵ₂` and `ℵ_ω ≤ 𝔠` are together consistent with ZFC. They hold in
 Model 10. -/
-def martinAxiomSplittingAleph2ConsistentWithZFC :
+noncomputable def martinAxiomSplittingAleph2ConsistentWithZFC :
     ConsistentWithZFC (MartinsAxiomKappa (ℵ_ 1) ∧ splittingNumber = ℵ_ 2 ∧
       (ℵ_ Ordinal.omega0 : Cardinal.{0}) ≤ 𝔠) :=
   martinAxiomAleph1IndependentOfZFC.toConsistentWithZFC.and

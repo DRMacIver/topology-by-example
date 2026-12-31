@@ -18,6 +18,8 @@ that there are no Souslin trees and that `MA(ℵ₁)` fails.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+Codex (OpenAI's AI model) updated the sentence proof under the direction of
+Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -33,11 +35,10 @@ def denseSystemLargeTowerNumberConsistent : ConsistentWithZFC (ExistsDenseSystem
       ¬ SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) where
   sentence := .and denseSystemSentence (.and (.not towerNumberEqAleph1Sentence)
     (.and (.not existsBinarySouslinTreeSentence) (.not martinAxiomAleph1Sentence)))
-  isSentence := by
-    change max _ (max _ (max _ _)) = 0
-    have h : denseSystemSentence.freeBound = 0 := ExistsDenseSystemIn.exists_sentence.choose_spec.1
-    rw [h]
-    rfl
+  isSentence := .and ExistsDenseSystemIn.exists_sentence.choose_spec.1
+    (.and isSentence_towerNumberEqAleph1Sentence.not
+      (.and isSentence_existsBinarySouslinTreeSentence.not
+        isSentence_martinAxiomAleph1Sentence.not))
   faithful := and_congr
     ((denseSystemSentence_iff Set.univ).trans existsDenseSystemIn_univ_iff)
     (and_congr (not_congr satisfies_towerNumberEqAleph1Sentence_univ_iff)
