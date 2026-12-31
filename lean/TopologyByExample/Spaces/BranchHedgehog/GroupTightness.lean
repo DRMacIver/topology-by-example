@@ -30,7 +30,8 @@ open Cardinal Cardinals
 namespace Binary
 
 /-- The compact-open topology on the homeomorphism group. -/
-local instance : TopologicalSpace (Space ≃ₜ Space) := compactOpenHomeoTopology Space
+local instance groupTightnessTopology : TopologicalSpace (Space ≃ₜ Space) :=
+  compactOpenHomeoTopology Space
 
 theorem large_witness {B : Set (Space ≃ₜ Space)} (hb : B ⊆ exchanges)
     (hc : Homeomorph.refl Space ∈ closure B) :

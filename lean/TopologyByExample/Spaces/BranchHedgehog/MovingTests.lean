@@ -28,7 +28,8 @@ namespace TopologyByExample.BranchHedgehog
 open scoped unitInterval
 
 /-- The compact-open topology on the homeomorphism group. -/
-local instance : TopologicalSpace (Space ≃ₜ Space) := compactOpenHomeoTopology Space
+local instance movingTestsTopology : TopologicalSpace (Space ≃ₜ Space) :=
+  compactOpenHomeoTopology Space
 
 theorem moving_tests {W : Set (Space ≃ₜ Space)} (hw : W ∈ 𝓝 (Homeomorph.refl Space)) :
     ∃ K : Set Space, IsCompact K ∧ ∃ V ∈ 𝓝 (0 : ℝ), ∀ (p : Word → Word)

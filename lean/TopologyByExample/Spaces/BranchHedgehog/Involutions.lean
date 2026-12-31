@@ -29,7 +29,8 @@ namespace TopologyByExample.BranchHedgehog
 namespace Binary
 
 /-- The compact-open topology on the homeomorphism group. -/
-local instance : TopologicalSpace (Space ≃ₜ Space) := compactOpenHomeoTopology Space
+local instance involutionsTopology : TopologicalSpace (Space ≃ₜ Space) :=
+  compactOpenHomeoTopology Space
 
 /-- Involutions sending a point of all but finitely many marked tests
 outside the window. -/

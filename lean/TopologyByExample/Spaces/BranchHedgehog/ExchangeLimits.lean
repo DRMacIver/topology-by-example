@@ -29,7 +29,8 @@ namespace TopologyByExample.BranchHedgehog
 open scoped unitInterval
 
 /-- The compact-open topology on the homeomorphism group of the hedgehog. -/
-local instance : TopologicalSpace (Space ≃ₜ Space) := compactOpenHomeoTopology Space
+local instance exchangeLimitsTopology : TopologicalSpace (Space ≃ₜ Space) :=
+  compactOpenHomeoTopology Space
 
 variable {J : Type*} {F : Filter J} {v w : J → Word}
 

@@ -28,7 +28,8 @@ namespace TopologyByExample.BranchHedgehog
 open scoped unitInterval
 
 /-- The compact-open topology on the homeomorphism group of the hedgehog. -/
-local instance : TopologicalSpace (Space ≃ₜ Space) := compactOpenHomeoTopology Space
+local instance inversionTopology : TopologicalSpace (Space ≃ₜ Space) :=
+  compactOpenHomeoTopology Space
 
 theorem presses : Tendsto press cofinite (𝓝 (Homeomorph.refl Space)) := by
   rw [nhds_induced, tendsto_comap_iff, ContinuousMap.tendsto_nhds_compactOpen]

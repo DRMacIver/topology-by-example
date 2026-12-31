@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SubparacompactClosedCover
+public import TopologyByExample.Theorems.ClosedCoverRefinements
 public import TopologyByExample.Spaces.UltrafilterFortissimo
 public import TopologyByExample.Theorems.LeafBundle026
 public import TopologyByExample.Theorems.TinyBundle018
@@ -78,7 +78,7 @@ theorem countably_meta : CountablyMetacompactSpace (Space A) := by
 
 /-- Countably many closed subparacompact pieces cover the space. -/
 theorem subpara : SubparacompactSpace (Space A) := by
-  refine ClosedRefinements.countable_closed_cover (pieces A) closed_pieces
+  refine SubparacompactSpace.of_closed_cover (pieces A) closed_pieces
     (cover_pieces A) fun n ↦ ?_
   have : UltraparacompactSpace (pieces A n) := ultra n
   exact subpara_of_ultra
