@@ -5600,6 +5600,11 @@ is finite. It suffices that the countable power have α₄.
 selection from the k-space tests. Its character group has only finite compact
 subsets, countable strong fan tightness and a nondiscrete topology.
 
+`Theorems/AlphaScatteredTests` counts the traces of weak bases on discrete
+layers, with applications to compact neighbourhoods, selection games and
+countable extent. `Theorems/AlphaScatteredCompact` counts compact sets in
+scattered spaces with Gδ points.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
