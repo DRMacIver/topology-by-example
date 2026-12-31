@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0714
+resolution: literature_resolution
+side: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0714.proved
+points: 180
+notes: >-
+  For the disk case of Prajs's theorem, an equivariant shear and an oscillatory change of height
+  on a cylinder make all vertical intervals crooked at a chosen scale. Baire's theorem gives a
+  continuous family covering the cylinder whose members project to pseudo-arcs in the quotient
+  disk. Reflected heights handle the two invariant members.

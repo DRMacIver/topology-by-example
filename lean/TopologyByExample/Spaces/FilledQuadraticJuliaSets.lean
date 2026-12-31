@@ -9,6 +9,8 @@ public import TopologyByExample.Theorems.ComplexDynamics.QuadraticShape
 public import TopologyByExample.Theorems.ComplexDynamics.QuadraticHomology
 public import TopologyByExample.Theorems.ComplexDynamics.QuadraticLocalTopology
 public import TopologyByExample.Theorems.ComplexDynamics.QuadraticIntervals
+public import TopologyByExample.Theorems.PlanarLipschitz.JuliaLocus
+public import TopologyByExample.Theorems.PlanarLipschitz.CommonJulia
 public import TopologyByExample.Theorems.PlaneTopology.ComplexSubspaces
 public import TopologyByExample.Theorems.PlaneTopology.FullJordanDiscs
 public import TopologyByExample.Theorems.CompactPlaneDimension

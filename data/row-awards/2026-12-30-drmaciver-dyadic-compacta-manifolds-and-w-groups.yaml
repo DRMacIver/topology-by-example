@@ -1,0 +1,18 @@
+id: 2026-12-30-drmaciver-dyadic-compacta-manifolds-and-w-groups
+date: "2026-12-30"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-30-1504-74cb5ac69
+head_snapshot: 2026-12-30-1907-90801d003
+delta_bits_mature: 0.118856
+points: 356
+commit: "90801d003"
+notes: >-
+  David R. MacIver directed the work that changed content between the two measurements
+  (Codex), the hundred pull requests #2607 to #2712 merged in #2694: compact subsets and
+  Cantor copies, generalised ordered spaces, submaximal spaces, Rudin's and Good's
+  manifolds, the twisted ray manifold, W-groups, covering dimension and fixed points of
+  plane continua. The counting method did not change.

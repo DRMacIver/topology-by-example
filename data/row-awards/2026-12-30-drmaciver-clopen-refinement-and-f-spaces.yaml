@@ -1,0 +1,17 @@
+id: 2026-12-30-drmaciver-clopen-refinement-and-f-spaces
+date: "2026-12-30"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-30-1157-b73b32107
+head_snapshot: 2026-12-30-1326-a520aa4e7
+delta_bits_mature: 0.000684
+points: 2
+commit: "a520aa4e7"
+notes: >-
+  David R. MacIver directed the work that narrowed the bounds between the two measurements
+  (Codex), #2592, #2593 and #2594, merged in #2624: a tree of Arens–Fort spaces, a clopen
+  refinement, and bounds for countably compact subspaces of F-spaces. The counting method
+  did not change.

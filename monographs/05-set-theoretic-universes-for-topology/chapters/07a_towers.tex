@@ -1,0 +1,433 @@
+\section{Towers, Separating Posets, and Further Continuum Arithmetic}
+\label{sec:nsv-towers}
+
+Several compacta of Volume~2 are built from a tower whose associated forcing
+posets are all ccc. Nyikos, Soukup, and Veli\v{c}kovi\'c
+\cite{nyikos-soukup-velickovic-1995} introduced such towers to make certain
+compactifications of $\N$ completely normal. This section gives the principle,
+shows that $\OCAa$ and $\MA(\aleph_1)$ together refute it, and constructs two
+models in which it holds. We begin with some elementary facts about towers and
+the continuum, and end with three models used elsewhere in the volume.
+
+\subsection{Towers and the size of the continuum}
+
+As before, a tower is a $\subseteq^*$-decreasing sequence of infinite subsets
+of $\omega$ with no infinite pseudo-intersection.
+
+\begin{proposition}[Lengths of towers]
+\label{prop:tower-length}
+\leavevmode
+\begin{enumerate}
+  \item No tower has length of countable cofinality.
+  \item If there is a tower whose length $\lambda$ has cardinality at most
+    $\aleph_1$, then there is a tower of length $\omega_1$.
+  \item If $\frakt > \aleph_1$ and $\cont \le \aleph_2$, then
+    $\frakt = \cont = \aleph_2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $(T_\alpha)_{\alpha<\lambda}$ be $\subseteq^*$-decreasing, with
+$(\lambda_n)_{n<\omega}$ cofinal in $\lambda$. Every finite intersection of the
+sets $T_{\lambda_n}$ is infinite, so we can choose $x_0 < x_1 < \cdots$ with
+$x_n \in \bigcap_{j \le n} T_{\lambda_j}$. The set $\{x_n : n < \omega\}$ is
+almost contained in each $T_{\lambda_j}$, and hence in every $T_\alpha$. (If
+$\lambda$ is a successor, its last member is already a pseudo-intersection.)
+
+(2) By (1) the length $\lambda$ is a limit ordinal of uncountable cofinality,
+and $|\lambda| \le \aleph_1$, so $\cf(\lambda) = \omega_1$. The restriction of
+the tower to a cofinal set of order type $\omega_1$ has the same
+pseudo-intersections.
+
+(3) Here $\aleph_2 \le \frakt \le \cont \le \aleph_2$.
+\end{proof}
+
+\begin{proposition}[K\"onig's theorem for powers]
+\label{prop:konig-continuum}
+If $\kappa$ is an infinite cardinal, then $\cf(2^\kappa) > \kappa$. In
+particular $\cont \neq \aleph_\omega$, and $\cont \ge \aleph_\omega$ implies
+$\cont \ge \aleph_{\omega+1}$.
+\end{proposition}
+
+\begin{proof}
+Let $\mu = 2^\kappa$, so that $\mu^\kappa = \mu$. Suppose that $\mu =
+\sup_{\xi<\kappa} \mu_\xi$ with $\mu_\xi < \mu$, and let $e : {}^\kappa\mu \to
+\mu$ be a bijection. For $\xi < \kappa$ the set $\{f(\xi) : e(f) < \mu_\xi\}$
+has size less than $\mu$, so we can choose $g(\xi) \in \mu$ outside it. Then
+$e(g) \ge \mu_\xi$ for every $\xi$, a contradiction.
+\end{proof}
+
+\begin{proposition}[Powers below $\frakp$]
+\label{prop:powers-below-p}
+If $\kappa$ is an infinite cardinal and $\kappa < \frakp$, then
+$2^\kappa = \cont$. Consequently, if $\frakp = \cont > \aleph_1$, then
+$2^{\aleph_1} = \cont$ and $\cont$ is regular.
+\end{proposition}
+
+\begin{proof}
+There is an independent family of $\cont$ subsets of a countable set. Indeed,
+on the countable set of pairs $(F, \mathcal{A})$ with $F \in
+[\omega]^{<\omega}$ and $\mathcal{A} \subseteq \pow{F}$, put
+$X_S = \{(F, \mathcal{A}) : S \cap F \in \mathcal{A}\}$ for $S \subseteq
+\omega$. Given finitely many distinct sets, any large enough $F$ separates
+them, and then $\mathcal{A}$ can be chosen to put $(F,\mathcal{A})$ in any
+prescribed ones among the corresponding $X_S$ and outside the others.
+
+Since $\kappa < \frakp \le \cont$, fix an independent family $\{X_\xi :
+\xi<\kappa\}$ of subsets of $\omega$. For $S \subseteq \kappa$, the family
+$\{X_\xi : \xi \in S\} \cup \{\omega \setminus X_\xi : \xi \in \kappa
+\setminus S\}$ has the strong finite intersection property and size less than
+$\frakp$, so it has an infinite pseudo-intersection $Y_S$. If $\xi \in S
+\setminus S'$, then $Y_S \subseteq^* X_\xi$ and $Y_{S'} \subseteq^* \omega
+\setminus X_\xi$, so $Y_S \neq Y_{S'}$. Thus $2^\kappa \le \cont$.
+
+If $\frakp = \cont$ and $\kappa = \cf(\cont) < \cont$, then $2^\kappa =
+\cont$ has cofinality $\kappa$, contrary to \cref{prop:konig-continuum}.
+\end{proof}
+
+\subsection{Separating posets for a tower}
+
+For the rest of this section we use increasing sequences. Replacing sets by
+their complements passes between the two conventions, except that we do not
+require maximality.
+
+\begin{definition}[NSV towers]
+\label{def:nsv-tower}
+An \emph{increasing $\omega_1$-sequence} is a family $A =
+(A_\alpha)_{\alpha<\omega_1}$ of infinite subsets of $\omega$ such that
+$A_\alpha \subseteq^* A_\beta$ and $A_\beta \setminus A_\alpha$ is infinite
+whenever $\alpha<\beta<\omega_1$. For a club $C \subseteq \omega_1$, let
+$P(A,C)$ be the poset of pairs $(F_0,F_1)$ of finite sets of triples
+$(\xi,\alpha,k)$ with $\xi<\alpha<\omega_1$, $(\xi,\alpha] \cap C =
+\emptyset$, and $k<\omega$, such that each of the sets
+\[
+  B_A(\xi,\alpha,k) = (A_\alpha \setminus A_\xi) \setminus k
+\]
+with $(\xi,\alpha,k) \in F_0$ is disjoint from each of those with
+$(\xi,\alpha,k) \in F_1$. The order is coordinatewise reverse inclusion.
+
+The principle $\NSV$ says that there is an increasing $\omega_1$-sequence $A$
+such that $P(A,C)$ is ccc for every club $C$, and $\NSVs$ says that there is
+one such that $P(A,C)$ is $\sigma$-centred for every club $C$.
+\end{definition}
+
+A filter on $P(A,C)$ separates the sets $B_A(\xi,\alpha,k)$ chosen on side~$0$
+from those chosen on side~$1$. Two conditions are compatible if and only if
+their coordinatewise union is a condition. If $C_0 \subseteq C$, every triple
+allowed by $C$ is allowed by $C_0$, so $P(A,C) \subseteq P(A,C_0)$. The union of
+two conditions in $P(A,C)$ uses only triples allowed by $C$, so compatibility
+is the same in both posets. Hence if $P(A,C_0)$ is ccc or $\sigma$-centred,
+so is $P(A,C)$. Clearly $\NSVs$ implies $\NSV$.
+
+\begin{theorem}[Open colouring excludes NSV towers
+\cite{nyikos-soukup-velickovic-1995}]
+\label{thm:oca-no-nsv}
+If $\OCAa$ (the restriction of $\OCA$ to spaces of size at most $\aleph_1$)
+and $\MA(\aleph_1)$ hold, then $\NSV$ fails. In particular $\PFA$ implies
+$\neg\NSV$.
+\end{theorem}
+
+\begin{proof}
+Suppose that $A$ witnesses $\NSV$. For a triple $t = (\xi,\eta,\mu)$ with
+$\xi<\eta<\mu<\omega_1$ define $f_t \in 4^\omega$ by
+\[
+  f_t(n) =
+  \begin{cases}
+    0 & \text{if } n \notin A_\mu,\\
+    1 & \text{if } n \in A_\mu \setminus A_\eta,\\
+    2 & \text{if } n \in (A_\mu \cap A_\eta) \setminus A_\xi,\\
+    3 & \text{if } n \in A_\mu \cap A_\eta \cap A_\xi.
+  \end{cases}
+\]
+The sets $A_\alpha$ are pairwise different modulo finite sets, so $f_t$
+determines $t$. Let $X$ be the set of all $f_t$. It has size $\aleph_1$. Put
+$\{f,g\} \in K_0$ if, for $(f,g)$ or for $(g,f)$ in place of $(f,g)$,
+\begin{equation}
+\label{eq:nsv-colouring}
+  \exists n\ \bigl(f(n) = 2 \text{ and } g(n) = 1\bigr)
+  \quad\text{and}\quad
+  \exists m\ \bigl(f(m) = 0 \text{ and } g(m) = 3\bigr).
+\end{equation}
+This colouring is open. We refute both alternatives of $\OCAa$.
+
+\smallskip
+\emph{Case 1: $X = \bigcup_{k<\omega} X_k$, where no $X_k$ contains a pair
+from $K_0$.} Let
+\[
+  W_k = \{n < \omega : f(n) = 2 \text{ for some } f \in X_k\}.
+\]
+For each $k$ and each $n \in W_k$ choose a triple $t(k,n)$ with $f_{t(k,n)} \in
+X_k$ and $f_{t(k,n)}(n) = 2$, and let $\alpha^* < \omega_1$ be larger than all
+the ordinals in these countably many triples.
+
+For each $\eta>\alpha^*$ there is $k_\eta$ such that $f_{(\alpha^*,\eta,\mu)}
+\in X_{k_\eta}$ for uncountably many $\mu$. Choose $\eta_0<\eta_1$ with
+$k_{\eta_0} = k_{\eta_1} = k$. We claim that there are $\mu > \eta_0$ and $n
+\in W_k$ with $f_{(\alpha^*,\eta_0,\mu)} \in X_k$ and $n \in A_\mu \setminus
+A_{\eta_0}$. Otherwise $W_k \cap A_\mu \subseteq A_{\eta_0}$ for uncountably
+many $\mu$, and so $W_k \cap A_{\eta_1} \subseteq^* A_{\eta_0}$. But for some
+$\mu' > \eta_1$ we have $f_{(\alpha^*,\eta_1,\mu')} \in X_k$, whence
+\[
+  (A_{\mu'} \cap A_{\eta_1}) \setminus A_{\alpha^*} \subseteq W_k.
+\]
+Since $A_{\eta_1} \subseteq^* A_{\mu'}$ and $A_{\alpha^*} \subseteq^*
+A_{\eta_0}$, the set $W_k$ contains almost all of the infinite set
+$A_{\eta_1} \setminus A_{\eta_0}$, a contradiction.
+
+Fix $\mu$ and $n$ as in the claim. Let $f = f_{t(k,n)}$, let $\mu_0 <
+\alpha^*$ be the last entry of $t(k,n)$, and let $g = f_{(\alpha^*,\eta_0,
+\mu)}$. Then $f,g \in X_k$, $f(n) = 2$, and $g(n) = 1$. The set $A_{\alpha^*}
+\setminus A_{\mu_0}$ is infinite and $A_{\alpha^*}$ is almost contained in
+$A_{\eta_0} \cap A_\mu$, so there is $m \in (A_{\alpha^*} \cap A_{\eta_0} \cap
+A_\mu) \setminus A_{\mu_0}$. For it $g(m) = 3$ and $f(m) = 0$. Thus $\{f,g\}
+\in K_0$, a contradiction.
+
+\smallskip
+\emph{Case 2: there is an uncountable $H \subseteq X$ with $[H]^2 \subseteq
+K_0$.} We first show that for each $\xi$ only countably many $f_t \in H$ have
+first entry $\xi$. For such $t = (\xi,\eta,\mu)$ choose $j_t$ with $A_\xi
+\setminus A_\mu \subseteq j_t$. If there were uncountably many, two of them,
+$t$ and $t'$, would have the same $j = j_t = j_{t'}$ and satisfy $A_\mu \cap j
+= A_{\mu'} \cap j$. In either orientation of \eqref{eq:nsv-colouring}, its
+second half gives (after exchanging $t$ and $t'$ if necessary) some $m \in
+A_\xi \cap A_{\mu'}$ with $m \notin A_\mu$. Then $m<j$, contradicting $A_\mu
+\cap j = A_{\mu'} \cap j$.
+
+So $H$ contains functions whose triples have arbitrarily large first entry, and
+we can choose recursively triples $t_\alpha =
+(\xi_\alpha,\eta_\alpha,\mu_\alpha)$ for $\alpha<\omega_1$ with $f_{t_\alpha}
+\in H$, $\xi_\alpha \ge \alpha$, and $\xi_\alpha > \mu_\beta$ for all
+$\beta<\alpha$. Let $C$ be the club of all nonzero $\lambda<\omega_1$ such that
+$\mu_\beta<\lambda$ for all $\beta<\lambda$. If $\lambda \in C$, then either
+$\lambda \le \alpha \le \xi_\alpha$ or $\mu_\alpha < \lambda$. Hence
+$(\xi_\alpha,\mu_\alpha] \cap C = \emptyset$ for every $\alpha$.
+
+Let $Q$ consist of the conditions $(F_0,F_1) \in P(A,C)$ in which every triple
+of $F_0$ has the form $(\xi_\alpha,\eta_\alpha,k)$ and every triple of $F_1$ has
+the form $(\eta_\alpha,\mu_\alpha,k)$. The union of two conditions of $Q$ has
+the same form, so $Q$ inherits the ccc from $P(A,C)$. For each $\alpha$, the
+set of conditions with some $(\xi_\alpha,\eta_\alpha,k) \in F_0$ is dense. To
+see this it is enough that $A_{\eta_\alpha} \setminus A_{\xi_\alpha}$ is almost
+disjoint from $A_{\mu_\beta} \setminus A_{\eta_\beta}$ for every $\beta$, since
+then a large enough $k$ works for a given condition. If $\beta<\alpha$, then
+$A_{\mu_\beta} \subseteq^* A_{\xi_\alpha}$. If $\beta \ge \alpha$, then
+$A_{\eta_\alpha} \subseteq^* A_{\eta_\beta}$. In the same way, the conditions
+with some $(\eta_\alpha,\mu_\alpha,k) \in F_1$ are dense.
+
+By $\MA(\aleph_1)$ a filter $G \subseteq Q$ meets all these dense sets. For each
+$\alpha$ choose $j_\alpha<\omega$ and triples $(\xi_\alpha,\eta_\alpha,k)$ and
+$(\eta_\alpha,\mu_\alpha,k')$ with $k,k' \le j_\alpha$, occurring on side~$0$
+and side~$1$ respectively of conditions in $G$. There are $\alpha\neq\beta$ with
+$j_\alpha=j_\beta=j$ and $f_{t_\alpha} \restriction j = f_{t_\beta}
+\restriction j$. By the first half of \eqref{eq:nsv-colouring}, and exchanging
+$\alpha$ and $\beta$ if necessary, there is $n$ with $f_{t_\alpha}(n) = 2$ and
+$f_{t_\beta}(n) = 1$. Then $n \ge j$, and so $n$ lies in
+$B_A(\xi_\alpha,\eta_\alpha,k)$ and in $B_A(\eta_\beta,\mu_\beta,k')$ for the
+chosen cutoffs. A common extension in $G$ has the first triple on side~$0$ and
+the second on side~$1$, contradicting the definition of $P(A,C)$.
+
+The last statement holds because $\PFA$ implies $\OCA$ and $\MA(\aleph_1)$
+(see the proof of \cref{thm:pfa-consistency}).
+\end{proof}
+
+\subsection{Models with an NSV tower}
+
+Two facts carry the construction. The first says that ccc forcing creates no
+essentially new clubs, so it is enough to treat the clubs of the ground model.
+
+\begin{lemma}[Club containment]
+\label{lem:ccc-club}
+Let $\mathbb{P}$ be a ccc poset in a transitive model $M$, and let $G$ be
+$\mathbb{P}$-generic over $M$. Every club $C \subseteq \omega_1$ in $M[G]$
+contains a club $C_0 \subseteq \omega_1$ with $C_0 \in M$.
+\end{lemma}
+
+\begin{proof}
+Let $\dot{f}$ be a name for the function that sends $\alpha<\omega_1$ to the
+least element of $C$ above $\alpha$, and suppose that every condition forces
+$\dot{f}$ to be a function from $\omega_1$ to $\omega_1$. For each $\alpha$, the
+conditions deciding $\dot{f}(\alpha)$ in different ways are incompatible, so
+only countably many values are possible. Let $g(\alpha)<\omega_1$ bound them,
+with $g \in M$, and let $C_0$ be the club of all limit ordinals
+$\delta<\omega_1$ with $g(\alpha)<\delta$ for all $\alpha<\delta$. If $\delta
+\in C_0$ and $\alpha<\delta$, then $C$ has an element in $(\alpha,\delta)$. So
+$\delta$ is a limit of $C$, and $\delta \in C$.
+\end{proof}
+
+The second fact is that intersecting a sequence with a Cohen real makes all the
+posets for old clubs ccc at once. The auxiliary poset $\mathbb{R}$ will be
+trivial in the first application and a Souslin tree in the second.
+
+\begin{lemma}[Cohen restriction \cite{nyikos-soukup-velickovic-1995}]
+\label{lem:nsv-product-ccc}
+Let $M_0$ be a transitive model of $\ZFC$ and let $B = (B_\alpha)_{\alpha <
+\omega_1}$ be an increasing $\omega_1$-sequence in $M_0$. Let $c \subseteq
+\omega$ be a Cohen real over $M_0$, put $A_\alpha = B_\alpha \cap c$, and in
+$M_0[c]$ let $\mathbb{Q}$ be the finite-support product of the posets
+$P(A,C_0)$, taken $\omega$ times for each club $C_0 \subseteq \omega_1$ in
+$M_0$. If $\mathbb{R} \in M_0$ is ccc in $M_0$, then $A$ is an increasing
+$\omega_1$-sequence and $\mathbb{Q} \times \mathbb{R}$ is ccc in $M_0[c]$.
+\end{lemma}
+
+\begin{proof}
+A Cohen real has infinite intersection with every infinite subset of $\omega$ in
+$M_0$. Applied to the sets $B_\beta \setminus B_\alpha$ this gives the first
+claim.
+
+View Cohen forcing as the countable set of finite functions from an initial
+segment of $\omega$ to $2$. The conditions of $\mathbb{Q} \times \mathbb{R}$
+are finite objects over $M_0$ and so belong to $M_0$, and their order is that of
+$M_0$. Only the question which of them satisfy the disjointness requirement
+depends on $c$. Suppose that some Cohen condition forces $(\dot{q}_\zeta,
+\dot{r}_\zeta)_{\zeta<\omega_1}$ to be a sequence of pairwise incompatible
+elements. As Cohen forcing is countable, a stronger condition $s$ decides
+$(\dot{q}_\zeta,\dot{r}_\zeta)$ for all $\zeta$ in an uncountable set $Z \in
+M_0$, say as $(q_\zeta,r_\zeta)$, with $(q_\zeta, r_\zeta)_{\zeta \in Z} \in
+M_0$. We now work in $M_0$. Let $m$ be the domain of $s$.
+
+By the $\Delta$-system lemma we may assume that the supports of the $q_\zeta$
+form a $\Delta$-system with finite root $\rho$. Let $E$ be a club of limit
+ordinals contained in all the clubs $C_i$ belonging to coordinates $i \in
+\rho$. Reindex, so that we have $(q_\delta,r_\delta)$ for $\delta \in E$, with
+different $\delta$ coming from different members of $Z$. Consider a triple
+$(\xi,\alpha,k)$ of $q_\delta$ at a coordinate $i \in \rho$. Since $\delta \in
+C_i$, we have $\delta \notin (\xi,\alpha]$, so either $\alpha<\delta$, and the
+triple is \emph{low}, or $\xi \ge \delta$, and it is \emph{high}. By Fodor's
+lemma and a counting argument there is a stationary $S \subseteq E$ such that
+for all $\delta,\delta' \in S$:
+\begin{itemize}
+  \item the low triples of $q_\delta$ and $q_{\delta'}$ at the coordinates in
+    $\rho$ are the same, side by side;
+  \item the high triples at the coordinates in $\rho$ can be listed in the same
+    way, so that corresponding triples $(\xi,\alpha,k)$ and $(\xi',\alpha',k')$
+    are at the same coordinate and side, with $k = k'$, $B_\xi \cap m =
+    B_{\xi'} \cap m$, and $B_\alpha \cap m = B_{\alpha'} \cap m$;
+  \item if $\delta<\delta'$, all ordinals in the triples of $q_\delta$ at
+    coordinates in $\rho$ are less than $\delta'$.
+\end{itemize}
+As $\mathbb{R}$ is ccc, there are $\delta<\delta'$ in $S$ such that $r_\delta$
+and $r_{\delta'}$ are compatible. We show that some extension $s'$ of $s$ forces
+the union of $q_\delta$ and $q_{\delta'}$ to be a condition. This contradicts
+the choice of $s$.
+
+Coordinates outside $\rho$ cause no difficulty. At a coordinate in $\rho$,
+consider a triple $\tau = (\xi,\alpha,k)$ of $q_\delta$ and a triple $\tau' =
+(\xi',\alpha',k')$ of $q_{\delta'}$ on opposite sides. If one of them is low, it
+belongs to both conditions, and the two basic sets are forced by $s$ to be
+disjoint. Suppose that both are high. Then $\alpha<\delta'\le\xi'$, so
+$B_\alpha \subseteq^* B_{\xi'}$, and the set
+\[
+  D(\tau,\tau') = (B_\alpha \setminus B_\xi) \cap (B_{\alpha'} \setminus
+  B_{\xi'})
+\]
+is finite. Let $s'$ extend $s$ and take the value $0$ at every $n \ge m$ in the
+union of these finitely many finite sets. So $s'$ forces that a common element
+$n$ of the basic sets of $\tau$ and $\tau'$ is less than $m$. But then $n \in
+c$ is decided by $s$, and the triple of $q_{\delta'}$ corresponding to $\tau$
+has $n$ in its basic set too. This is impossible, since $s$ forces
+$q_{\delta'}$ to be a condition.
+\end{proof}
+
+\begin{theorem}[Models with NSV towers \cite{nyikos-soukup-velickovic-1995}]
+\label{thm:nsv-models}
+Let $M_0$ be a countable transitive model of $\ZFC + \GCH$.
+\begin{enumerate}
+  \item There is a ccc extension of $M_0$ satisfying $\MA(\aleph_1)$,
+    $\cont = 2^{\aleph_1} = \aleph_2$, and $\NSVs$. In it $\OCAa$ fails.
+  \item If $T \in M_0$ is a normal binary Souslin tree, there is a ccc extension
+    of $M_0$ in which $T$ is still a Souslin tree and which satisfies
+    $\MA(\sigma\text{-centred})$, $\frakp = \cont = 2^{\aleph_1} = \aleph_2$,
+    and $\NSVs$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In $M_0$ there is an increasing $\omega_1$-sequence $B$, by recursion on
+$\alpha$. If $(B_\beta)_{\beta<\alpha}$ is $\subseteq^*$-increasing with all
+complements infinite and $\alpha$ is countable, the complements have an infinite
+pseudo-intersection. Remove an infinite, coinfinite subset of it, and let
+$B_\alpha$ be the complement of what remains. Take $c$, $A$, and $\mathbb{Q}$
+as in \cref{lem:nsv-product-ccc}, let $M_1 = M_0[c]$, let $H$ be
+$\mathbb{Q}$-generic over $M_1$, and let $M_2 = M_1[H]$. By the lemma
+$\mathbb{Q}$ is ccc.
+
+\emph{The posets become $\sigma$-centred.} Let $C_0 \in M_0$ be a club and let
+$H_n$ be the filter added by the $n$th copy of $P(A,C_0)$. Given $p \in
+P(A,C_0)$, any condition of $\mathbb{Q}$ can be extended by putting $p$ at a
+copy outside its support. So $P(A,C_0) = \bigcup_{n<\omega} H_n$ by genericity,
+and $P(A,C_0)$ is $\sigma$-centred in $M_2$. Being a union of countably many
+filters, it remains so in every larger model. Let $N$ be any ccc extension of
+$M_2$, and let $C$ be a club in $N$. All three extensions leading from $M_0$ to
+$N$ are ccc, so by \cref{lem:ccc-club} there is a club $C_0 \subseteq C$ in
+$M_0$. Now $P(A,C)$ is a subposet of $P(A,C_0)$ in which any finite set of
+conditions with a common extension in $P(A,C_0)$ has one in $P(A,C)$, namely its
+union. Hence $P(A,C)$ is $\sigma$-centred, and $N$ satisfies $\NSVs$.
+
+\emph{Cardinal arithmetic.} In $M_1$ the poset $\mathbb{Q}$ has size at most
+$\aleph_2$, since $M_0$ has $2^{\aleph_1} = \aleph_2$ clubs. As $M_1$ satisfies
+$\GCH$, there are at most $(\aleph_2^{\aleph_0})^{\aleph_1} = \aleph_2$ nice
+names for subsets of $\omega_1$, and $M_2 \models 2^{\aleph_1} = \aleph_2$.
+
+(1) Let $N$ be the extension of $M_2$ given by \cref{thm:st-ma}, whose
+hypothesis is $2^{\aleph_1} = \aleph_2$. By \cref{thm:oca-no-nsv}, $\OCAa$ fails
+in $N$.
+
+(2) Apply \cref{lem:nsv-product-ccc} with $\mathbb{R}$ the tree $T$ ordered
+upside down. Then $\mathbb{Q} \times T$ is ccc in $M_1$, so $T$ is ccc in $M_2$,
+as in the proof of \cref{thm:ma-sigma-souslin}. Hence $T$ is still a normal
+binary Souslin tree there. The iteration of \cref{thm:ma-sigma-souslin} can be
+carried out over $M_2$. In that proof $\GCH$ was used only for the bookkeeping
+and the count of names, for which $2^{\aleph_1} = \aleph_2$ is enough. It keeps
+$T$ a Souslin tree and forces the remaining statements.
+\end{proof}
+
+\subsection{Three models with a large power}
+
+The following extensions of a countable transitive model $M$ of $\GCH$ show how
+the values of $\cont$ and $2^{\aleph_1}$ can be separated from the other
+hypotheses.
+
+\begin{proposition}[Large powers]
+\label{prop:large-powers}
+Let $M$ be a countable transitive model of $\ZFC + \GCH$.
+\begin{enumerate}
+  \item Forcing with $\Add(\omega,\aleph_\omega)$ preserves cardinals and gives
+    $\cont = 2^{\aleph_1} = \aleph_{\omega+1}$ and $\frakb = \fraks = \nonM =
+    \aleph_1 < \covM$. It preserves every Souslin tree of $M$.
+  \item Forcing with $\Add(\omega_1,\aleph_{\omega+1})$ preserves cardinals,
+    adds no reals, and gives $\Diam$ and $2^{\aleph_1} = \aleph_{\omega+1}$. It
+    preserves every Souslin tree of $M$.
+  \item There is a finite-support ccc iteration of length $\aleph_{\omega+1}$
+    forcing $\MA(\aleph_1)$ and $\cont = \aleph_{\omega+1}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Under $\GCH$, both $\aleph_\omega^{\aleph_1}$ and
+$\aleph_{\omega+1}^{\aleph_1}$ equal $\aleph_{\omega+1}$.
+
+(1) The poset is Knaster (\cref{con:cohen}), so it preserves cardinals and
+Souslin trees, and it adds $\aleph_\omega$ reals. Thus $\cont \ge
+\aleph_{\omega+1}$ by \cref{prop:konig-continuum}. There are at most
+$(\aleph_\omega^{\aleph_0})^{\aleph_1} = \aleph_{\omega+1}$ nice names for
+subsets of $\omega_1$, so $2^{\aleph_1} \le \aleph_{\omega+1}$. A code for a
+meagre set depends on countably many of the Cohen reals $c_i$ $(i <
+\aleph_\omega)$, and every other $c_i$ avoids that set. So the first $\aleph_1$
+of them form a nonmeagre set, which gives $\nonM = \aleph_1$, and hence $\frakb
+= \fraks = \aleph_1$. Moreover $\aleph_1$ meagre sets depend on only $\aleph_1$
+of the Cohen reals, so they do not cover $2^\omega$.
+
+(2) The proof of \cref{prop:raise-power} applies with $\aleph_{\omega+1}$ in
+place of $\aleph_3$. The poset has size $\aleph_{\omega+1}^{\aleph_0} =
+\aleph_{\omega+1}$ and the $\aleph_2$-cc, so there are $\aleph_{\omega+1}$ nice
+names for subsets of $\omega_1$.
+
+(3) Put $\lambda = \aleph_{\omega+1}$, a regular cardinal with
+$\lambda^{\aleph_1} = \lambda$. Follow the proof of \cref{thm:st-ma} with
+$\lambda$ in place of $\omega_2$, adding a Cohen real at cofinally many stages.
+Every initial stage has at most $\lambda$ nice names for posets on $\omega_1$,
+so the bookkeeping still lists all of them. The final model satisfies $\cont =
+\lambda$ by counting names. A ccc poset on $\omega_1$ and $\aleph_1$ dense
+subsets of it appear before stage $\lambda$, because $\lambda$ is regular and
+greater than $\aleph_1$, and a later stage adds the required filter.
+\end{proof}

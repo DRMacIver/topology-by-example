@@ -1,15 +1,32 @@
 problem_id: TBE-OP-1018
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.ContinuumPremises.metrizable
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  CH rules out the premise MA together with the failure of CH, so the implication
-  holds. The other side requires a model of MA and the failure of CH with a
-  counterexample to the conclusion.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ContinuumPremises.metrizable
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      CH rules out the premise MA together with the failure of CH, so the implication
+      holds. The other side requires a model of MA and the failure of CH with a
+      counterexample to the conclusion.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-30"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1018.disproved
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1018.forcing
+    points: 30
+    notes: >-
+      Kunen's preservation iteration for countably many good open graphs gives a model of Martin's
+      axiom with continuum ℵ₂. Preserved first differences of binary sequences yield a weakly Luzin
+      set in the plane. Its Filippov disk is compact Hausdorff, perfectly normal, locally connected
+      and nonmetrizable. This realizes the premise and refutes the implication, complementing the
+      vacuous positive side under CH.

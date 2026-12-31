@@ -12,8 +12,11 @@ conditions:
   lean: TopologyByExample.ConeKunenLine.nontrivial
 lean:
   type: TopologyByExample.ConeKunenLine.Space required_pos_ch
-  module: TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
+  module: TopologyByExample.Spaces.OstaszewskiFanOtherCones
 references:
+- source: juhasz-kunen-rudin-1976
+  locator: §1, pp. 998–1001
+  note: construction of the underlying refined topology
 - source: handbook-set-theoretic-topology
   locator: Chapter 7 (Roitman)
 - source: pearl-2007-open-problems-ii

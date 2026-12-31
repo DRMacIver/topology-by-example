@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0474
+resolution: proved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0474.proved
+points: 180
+notes: >-
+  The compact-open topology on the homeomorphism group of the Hilbert cube is minimal among
+  Hausdorff group topologies. The proof uses homogeneity of the cube, compressions along paths
+  and homeomorphisms supported in open sets.

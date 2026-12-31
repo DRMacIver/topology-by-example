@@ -19,7 +19,12 @@ A nonempty closed subset $F$ of a topological space $X$ is *[irreducible](../glo
 
 A space $X$ is **sober** if every nonempty irreducible closed subset of $X$ has a unique generic point.
 
-Equivalently, $X$ is [T₀](t0.md) and every nonempty irreducible closed subset of $X$ has at least one generic point: uniqueness of generic points for all singletons $\overline{\{x\}}$ is equivalent to distinct points having distinct closures, which is T₀, and conversely in a T₀ space any two generic points of the same closed set have identical closures and must coincide.
+Equivalently, $X$ is [T₀](t0.md) and every nonempty irreducible closed subset
+of $X$ has a generic point. The closure of a singleton $\{x\}$ is irreducible,
+since any closed set containing $x$ contains the whole closure. Thus uniqueness
+of generic points forces distinct points to have distinct closures, which is
+the T₀ condition. Conversely, two generic points of the same closed set have
+the same closure, so in a T₀ space they coincide.
 
 ## Motivation
 

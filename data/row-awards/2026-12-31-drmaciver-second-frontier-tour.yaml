@@ -1,0 +1,17 @@
+id: 2026-12-31-drmaciver-second-frontier-tour
+date: "2026-12-31"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-30-2318-1c4ba7f90
+head_snapshot: 2026-12-31-0241-14e75e633
+delta_bits_mature: 0.106319
+points: 318
+commit: "14e75e633"
+notes: >-
+  David R. MacIver directed the work that changed content between the two measurements
+  (Codex): the second frontier tour (#2720 to #2861), which answers a hundred questions
+  sampled from the unresolved property combinations, and #2904 to #3027, all merged in
+  #3069. The counting method did not change.

@@ -19,7 +19,8 @@ import Mathlib.Topology.Separation.GDelta
 A countable family of continuous real functions splits every nonempty open
 set in the nowhere separable part. Baire category lets us take the samples in
 the Šapirovskiĭ argument with countable fibres under the evaluation map.
-Radiality then suffices for the final countable approximation.
+Radiality then suffices for the final countable approximation. The proof
+works for Tychonoff Baire spaces with a complete family of `ℵ₁` covers.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -29,10 +30,10 @@ open scoped TopologyByExample
 
 namespace TopologyByExample.CompactHausdorff
 
-variable {X : Type*} [TopologicalSpace X] [CompactSpace X] [T2Space X]
+variable {X : Type*} [TopologicalSpace X]
 
 /-- Otherwise the two sides of successive splittings give disjoint open rectangles. -/
-private theorem splitting_family (hMA : SetTheory.MartinsAxiomKappa ℵ₁)
+private theorem splitting_family [T35Space X] (hMA : SetTheory.MartinsAxiomKappa ℵ₁)
     (hccc : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) →
       S.PairwiseDisjoint id → S.Countable)
     {O : Set X} (hn : ∀ V ⊆ O, IsOpen V → V.Nonempty → ¬SeparableSpace V) :
@@ -53,11 +54,11 @@ private theorem splitting_family (hMA : SetTheory.MartinsAxiomKappa ℵ₁)
       have : Subsingleton W := ⟨fun x y ↦ Subtype.ext (hs x.property y.property)⟩
       exact hn W hwo hw hne inferInstance
     obtain ⟨x, hx, y, hy, hxy⟩ := hnt
-    obtain ⟨g, h0, h1, _⟩ := exists_continuous_zero_one_of_isClosed
-      (isClosed_singleton (x := x)) (isClosed_singleton (x := y))
-      (disjoint_singleton_left.mpr hxy)
-    have hx0 : g x = 0 := h0 (mem_singleton x)
-    have hy1 : g y = 1 := h1 (mem_singleton y)
+    obtain ⟨f, hf, h0, h1⟩ := CompletelyRegularSpace.completely_regular x {y}
+      isClosed_singleton hxy
+    let g : C(X, ℝ) := ⟨fun t ↦ f t, continuous_subtypeVal.comp hf⟩
+    have hx0 : g x = 0 := congrArg Subtype.val h0
+    have hy1 : g y = 1 := congrArg Subtype.val (h1 (mem_singleton y))
     refine ⟨g, W, hw, ⟨x, hx, ?_⟩, ⟨y, hy, ?_⟩, fun i hi ↦ hall _ ⟨⟨i, hi⟩, rfl⟩⟩
     · change g x < 1 / 2
       rw [hx0]
@@ -98,7 +99,6 @@ private theorem splitting_family (hMA : SetTheory.MartinsAxiomKappa ℵ₁)
   · rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ hne
     exact hd ha hb (fun e ↦ hne (congrArg R e))
 
-omit [CompactSpace X] [T2Space X] in
 /-- For a radial space, countable fibres on the sample suffice for countable
 approximation, provided the target has Gδ points. -/
 private theorem countable_sample [RadialSpace X] {Y : Type*} [TopologicalSpace Y]
@@ -127,21 +127,23 @@ private theorem countable_sample [RadialSpace X] {Y : Type*} [TopologicalSpace Y
     exact (hs (u n).property).1
   · exact Eventually.of_forall (fun n ↦ mem_range_self n)
 
-/-- Under MA(ℵ₁) every radial compact Hausdorff space satisfying the countable
-chain condition is separable. -/
-public theorem maAlephOne_compact_t2_ccc_radial_separable [RadialSpace X]
+/-- With `ℵ₁` complete neighbourhood covers, radiality suffices for
+separability in a Tychonoff ccc Baire space under MA at `ℵ₁`. -/
+public theorem maAlephOne_covers_ccc_radial_separable [T35Space X] [BaireSpace X] [RadialSpace X]
+    (A : OmegaOne → X → Set X) (ha : ∀ α x, A α x ∈ 𝓝 x)
+    (hc : ∀ f : Ultrafilter X, (∀ α, ∃ x, A α x ∈ f) → ∃ z, (f : Filter X) ≤ 𝓝 z)
     (hMA : SetTheory.MartinsAxiomKappa ℵ₁)
     (hccc : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) →
       S.PairwiseDisjoint id → S.Countable) : SeparableSpace X := by
   classical
   by_contra hns
   obtain ⟨O, ho, hne, hn⟩ := exists_open_nowhere_separable_of_ccc hccc hns
-  obtain ⟨F, hc, hsplit⟩ := splitting_family hMA hccc hn
-  have := hc.to_subtype
+  obtain ⟨F, hF, hsplit⟩ := splitting_family hMA hccc hn
+  have := hF.to_subtype
   let f : X → F → ℝ := fun x g ↦ g.val x
   have hf : Continuous f := continuous_pi fun g ↦ g.val.continuous
   let avoid (d : X) := (closure O)ᶜ ∪ (f ⁻¹' {f d})ᶜ
-  have ha (d : X) : IsOpen (avoid d) :=
+  have hopen (d : X) : IsOpen (avoid d) :=
     isClosed_closure.isOpen_compl.union (isClosed_singleton.preimage hf).isOpen_compl
   have hd (d : X) : Dense (avoid d) := by
     apply dense_iff_inter_open.mpr
@@ -157,9 +159,10 @@ public theorem maAlephOne_compact_t2_ccc_radial_separable [RadialSpace X]
     apply hvar
     rintro _ ⟨a, ha', rfl⟩ _ ⟨b, hb, rfl⟩
     exact congrFun ((hsub a ha'.1).2.trans (hsub b hb.1).2.symm) ⟨g, hg⟩
-  obtain ⟨E, z, hE, hnew, hz, hbad⟩ := ma_sample hccc hMA ho hne hn
-    (fun C ↦ ⋂ d ∈ C, avoid d)
-    (fun _ hC ↦ dense_biInter_of_isOpen (fun d _ ↦ ha d) hC (fun d _ ↦ hd d))
+  obtain ⟨E, z, hE, hnew, hz, hbad⟩ :=
+    ma_sample_of_covers A ha hc hccc hMA ho hne hn
+      (fun C ↦ ⋂ d ∈ C, avoid d)
+      (fun _ hC ↦ dense_biInter_of_isOpen (fun d _ ↦ hopen d) hC (fun d _ ↦ hd d))
   have fresh {a b : OmegaOne} (hab : a < b) {x y : X} (hx : x ∈ E a) (hy : y ∈ E b) :
       f y ≠ f x := by
     have h := hnew b hy
@@ -180,5 +183,17 @@ public theorem maAlephOne_compact_t2_ccc_radial_separable [RadialSpace X]
     · exact (fresh h hwb hxa he.symm).elim
   obtain ⟨C, hC, hcC, hzC⟩ := countable_sample hf fibres hz
   exact hbad C hC hcC hzC
+
+/-- Under MA(ℵ₁) every radial compact Hausdorff space satisfying the countable
+chain condition is separable. -/
+public theorem maAlephOne_compact_t2_ccc_radial_separable
+    [CompactSpace X] [T2Space X] [RadialSpace X]
+    (hMA : SetTheory.MartinsAxiomKappa ℵ₁)
+    (hccc : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) →
+      S.PairwiseDisjoint id → S.Countable) : SeparableSpace X :=
+  maAlephOne_covers_ccc_radial_separable (fun _ _ ↦ Set.univ) (fun _ _ ↦ univ_mem)
+    (fun f ↦ by
+      obtain ⟨z, _, hz⟩ := isCompact_univ.ultrafilter_le_nhds' f univ_mem
+      exact fun _ ↦ ⟨z, hz⟩) hMA hccc
 
 end TopologyByExample.CompactHausdorff

@@ -46,6 +46,34 @@ further factor of eight to lists with an undecided lead, and `proof` gives it
 to lists without one. The default `mixed` skips this factor. These are search
 heuristics. Neither row counts nor awards enter the weights.
 
+## Compare two near misses
+
+To look for a counterexample, try to combine features of spaces that fail
+different parts of a question. For example, given `a b ~c`, compare a
+space satisfying `~a b ~c` with one satisfying `a ~b ~c`. What forces the
+loss of `b` when the second construction secures `a`?
+
+```sh
+uv run python -m topology_by_example.frontier_tour contrast work/tour/base.json \
+  --seed 23577 --width 3 --count 20 --min-shared 100 --extra-conflicts 0
+```
+
+`contrast` takes the same proposals in the same seeded order as `draw`.
+It looks for two named deletion witnesses that each provably fail
+their omitted sign. By default the spaces must agree on at least 100
+properties and disagree on just those two. The counts use all known
+consequences in the snapshot. A property unknown on either side
+contributes to neither count. Conditions do not count as properties.
+The contrast is a search aid. Agreement on the known values can hide
+substantial differences between the spaces.
+
+The `contrast` field gives the spaces, the requested sign each fails,
+the number of agreements, and any other properties on which their
+values conflict. Raise `--extra-conflicts` to allow such differences.
+The first qualifying pair in the search is used, starting with the
+deletions with fewest known counterexamples. Each unordered pair is
+used at most once per run. The count limits the output after filtering.
+
 ## Audit a selection
 
 Store one whitespace-separated list of signs per line. To audit a collection

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3713
+resolution: consistent
+side: consistent
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp3713.proved
+forcing_declaration: TopologyByExample.Forcing.squareOmegaOneConsistentWithZFC
+points: 30
+notes: >-
+  Under square at ω₁, coherent countable approximations give decreasing intervals with empty
+  intersection in an ultrapower of the lexicographically ordered binary ω₂-cube. Pressing down
+  rules out a point-finite refinement of the complement cover. The order topology gives
+  normality. This proves the positive consistency direction.

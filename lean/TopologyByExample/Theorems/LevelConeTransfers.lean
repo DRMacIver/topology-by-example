@@ -16,6 +16,7 @@ import TopologyByExample.Theorems.CountableProduct
 import TopologyByExample.Theorems.Consolidated.Dimension
 import TopologyByExample.Theorems.Consolidated.OkunevProduct
 import TopologyByExample.Theorems.DiscreteFamilyExpansions
+import TopologyByExample.Theorems.FanHemiProducts
 import TopologyByExample.Theorems.LuzinSets
 import TopologyByExample.Theorems.ProductFactors
 import TopologyByExample.Theorems.TinyBundle003
@@ -140,31 +141,6 @@ theorem frechetUrysohnSpace_of_cone [FrechetUrysohnSpace (LevelCone L X)] :
   (isOpenEmbedding_of.isEmbedding.comp
     (isEmbedding_prodMkLeft (Classical.arbitrary L))).isInducing.frechetUrysohnSpace
 
-omit [LevelledSpace L] in
-/-- Countable strong fan tightness passes to products with first-countable spaces. -/
-theorem fanTightness_prod [FirstCountableTopology L] (hX : FanTightness .one X) :
-    FanTightness .one (X × L) := by
-  refine ⟨fun ⟨x, l⟩ A hA ↦ ?_⟩
-  obtain ⟨V, hV⟩ := (𝓝 l).exists_antitone_basis
-  have hx (m k : ℕ) : x ∈ closure (Prod.fst '' (A (Nat.pair m k) ∩ Prod.snd ⁻¹' V m)) := by
-    refine mem_closure_iff_nhds.2 fun U hU ↦ ?_
-    obtain ⟨p, hp, hpA⟩ := mem_closure_iff_nhds.1 (hA (Nat.pair m k)) (U ×ˢ V m)
-      (prod_mem_nhds hU (hV.mem m))
-    exact ⟨p.1, hp.1, p, ⟨hpA, hp.2⟩, rfl⟩
-  choose B hB hBs hxB using fun m ↦ hX.out x _ (hx m)
-  choose a ha hab using fun m k (y : B m k) ↦ hB m k y.property
-  refine ⟨fun n ↦ range (a n.unpair.1 n.unpair.2), fun n ↦ range_subset_iff.2 fun y ↦ ?_,
-    fun n ↦ CoverGames.Size.allows_range (hBs _ _) _, mem_closure_iff_nhds.2 fun W hW ↦ ?_⟩
-  · simpa using (ha n.unpair.1 n.unpair.2 y).1
-  · obtain ⟨U, hU, T, hT, hUT⟩ := mem_nhds_prod_iff.1 hW
-    obtain ⟨m, -, hm⟩ := hV.toHasBasis.mem_iff.1 hT
-    obtain ⟨y, hyU, hy⟩ := mem_closure_iff_nhds.1 (hxB m) U hU
-    obtain ⟨k, hk⟩ := mem_iUnion.1 hy
-    refine ⟨a m k ⟨y, hk⟩, hUT ⟨?_, hm (ha m k _).2⟩, mem_iUnion.2 ⟨Nat.pair m k, ?_⟩⟩
-    · exact mem_of_eq_of_mem (hab m k ⟨y, hk⟩) hyU
-    · rw [Nat.unpair_pair]
-      exact mem_range_self _
-
 /-- A cone has countable strong fan tightness if and only if its base has. -/
 theorem fanTightness_iff [FirstCountableTopology L] :
     FanTightness .one (LevelCone L X) ↔ FanTightness .one X := by
@@ -178,7 +154,7 @@ theorem fanTightness_iff [FirstCountableTopology L] :
       mem_closure_of_tendsto (tendsto_apex ha) (.of_forall fun n ↦ mem_iUnion.2 ⟨n, rfl⟩)⟩
   | of p =>
     obtain ⟨B, hB, hBs, hp⟩ :=
-      (fanTightness_prod (L := L) hX).out p _ fun n ↦ mem_closure_of (hz n)
+      (ProductSelections.fan (Y := L) hX).out p _ fun n ↦ mem_closure_of (hz n)
     refine ⟨fun n ↦ of '' B n, fun n ↦ image_subset_iff.2 (hB n),
       fun n ↦ CoverGames.Size.allows_image (hBs n) _, ?_⟩
     rw [← image_iUnion]

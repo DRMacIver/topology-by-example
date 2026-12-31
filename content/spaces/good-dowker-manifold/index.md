@@ -6,7 +6,7 @@ requires:
 - club-guessing-star
 lean:
   type: TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star
-  module: TopologyByExample.Spaces.GoodManifoldPart05
+  module: TopologyByExample.Spaces.ChartWGroup.Results
 forms:
   subject: Good’s Dowker manifold
 references:
@@ -65,3 +65,10 @@ Finally, give $X$ the coherent topology in which a subset of $X$ is open if and 
 ## Description
 
 Under $\clubsuit^*$, Good's Dowker manifold is a [Hausdorff](t2.md), [normal](normal.md) space that is [not countably metacompact](countably-metacompact.md), and therefore not countably paracompact since [countably paracompact spaces are countably metacompact](../../theorems/countably-paracompact-implies-countably-metacompact.md). Every point lies in an open stage homeomorphic to $\mathbb{R}^2$, making the space [injectively path connected](injectively-path-connected.md) and [locally injectively path connected](locally-injectively-path-connected.md), yet it is [not completely normal](completely-normal.md).
+
+The manifold has [dimension two](results/dimension.md). Every continuous map
+to a Hausdorff space with a [$G_\delta$ diagonal](../../properties/gdelta-diagonal.md) [factors through an open copy of the plane](results/plane-factorization.md).
+The surface is [weakly contractible](weakly-contractible.md) and
+[fails to be contractible](contractible.md). Every countable family of
+self-homeomorphisms has [common fixed points](results/common-fixed-origins.md),
+although there is a [continuous self-map with no fixed point](fixed-point-property.md).

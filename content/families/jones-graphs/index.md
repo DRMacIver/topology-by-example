@@ -23,7 +23,7 @@ conditions:
 lean:
   binders: '(A : TopologyByExample.JonesGraph.Example)'
   space: '↥A.graph'
-  module: TopologyByExample.Spaces.JonesOpenInversion
+  module: TopologyByExample.Theorems.JonesGraphOrders
 forms:
   subject: a Jones graph
 references:

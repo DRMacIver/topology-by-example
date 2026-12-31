@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4605
+resolution: disproved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Opus 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp4605.disproved
+points: 20
+notes: >-
+  The circle lies below the projective plane in the extension preorder. A compact metrizable
+  space has transfinite dimension at most ω modulo the circle and greater than ω modulo the
+  plane. Simultaneous circle extension graphs over a cube preserve the mod-two obstruction of
+  the embedded projective plane. Integral winding corrects a hypothetical extension for descent,
+  and relative Alexander–Spanier cochains propagate this obstruction to arbitrarily long
+  essential families.

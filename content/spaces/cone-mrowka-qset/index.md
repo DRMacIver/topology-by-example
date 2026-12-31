@@ -14,7 +14,7 @@ conditions:
 lean:
   type: TopologyByExample.ConeMrowkaQSet.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred
     required_neg_ch
-  module: TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
+  module: TopologyByExample.Spaces.OstaszewskiFanOtherCones
 references:
 - source: kunen-1980-independence-proofs
   locator: Chapter II, §2

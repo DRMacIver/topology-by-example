@@ -1,0 +1,169 @@
+\def\notetitle{Two fixed poles and a rotating sphere}
+\def\shorttitle{Common fixed points}
+\def\subject{Simultaneous conjugacy to rotations with two common poles and an obstruction at one common pole}
+\input{form.tex}
+\newcommand{\fig}[1]{\par\begin{center}\includegraphics[width=.99\linewidth]{poles-#1.pdf}\end{center}}
+\newcommand{\aside}[1]{{\small\color{mute}#1\par}}
+\newcommand{\htf}{\operatorname{ht}}
+\pdfbookmark[0]{Two fixed poles and a rotating sphere}{intro}
+{\fontsize{23}{26}\selectfont\bfseries Two fixed poles and a rotating sphere}\par
+
+Let $G$ be a group of homeomorphisms of the sphere. Suppose each nonidentity element is individually topologically conjugate to a rotation through an irrational number of turns. Can a single change of coordinates put all of $G$ into the rotation group?
+
+\fig{sphere}
+
+\aside{One element at a time, the nontrivial orbit closures can be straightened. The two distinguished points are fixed. The question is what happens to the other elements while we do this.}
+
+\itemhead{Two poles}
+If $G$ fixes two distinct points, the answer is yes. In fact the group can be put inside one circle of rotations. No finite generation or common invariant measure is assumed.
+
+\itemhead{One pole}
+If there is just one common fixed point, use it as infinity. We derive a necessary condition involving folds of a fixed minimum width arbitrarily far out in the plane. The general question, even for finitely generated groups, remains undecided here.
+
+The proof starts with the signs of two translations. Its main geometric step is to find a curve joining the poles along which one can read the sign of a product.
+
+\newsect{1}{Ordering the lifts}
+Assume the two common poles. Delete them to obtain the cylinder $(\R/\Z)\times\R$. Denote the angular coordinate in turns by $x$ and the height by $r$. Every element preserves orientation and fixes the ends individually. Hence every lift to the plane commutes with
+\[
+                          T(x,r)=(x+1,r).
+\]
+For any lift $B$ put
+\[
+             \tau(B)=\lim_{n\to\infty}
+                  \frac{\pi_1(B^n z)-\pi_1(z)}{n}.
+\]
+For a nonidentity projection straighten it by its individual conjugacy, choosing angular direction to give degree one on the cylinder. In those coordinates $B$ is horizontal translation by an irrational number. Each lifted change of coordinates has bounded horizontal correction on the lift of a closed finite band by deck periodicity. Every projected orbit stays in such a band, since in rotation coordinates it stays on a circle.
+
+Thus the limit exists and equals that translation, independently of $z$. It is unchanged by conjugation among the lifts for the same boundedness reason. We have $\tau(B^n)=n\tau(B)$ for every integer $n$, and $\tau(T^m B)=m+\tau(B)$. Only the identity lift has number zero.
+
+\itemhead{The test}
+Suppose the product of any two lifts of positive number has positive number. We then have a bi-invariant total order, declaring $A<B$ when $\tau(A^{-1}B)>0$. We show directly that $\tau$ is additive.
+
+Compare $AB$ and $BA$. Interchanging adjacent letters one at a time in the direction of this comparison shows that $(AB)^n$ lies between $A^n B^n$ and $B^n A^n$, in one order or the other. For $a=\lfloor n\tau(A)\rfloor$, $b=\lfloor n\tau(B)\rfloor$ both extreme words lie between $T^{a+b}$ and $T^{a+b+2}$ by bi-invariance and centrality of $T$.
+Comparing with deck translations reads off the numerical inequality
+\[
+                   a+b\le n\tau(AB)\le a+b+2.
+\]
+Divide by $n$ and pass to the limit. Thus $\tau$ is an injective homomorphism to the reals. In particular the lift group, and therefore $G$, is abelian.
+
+\newsect{2}{A graph without parametrizing a path}
+A continuum means a nonempty compact connected set. Write $R_t$ for rotation through $t$ turns on the cylinder.
+
+\itemhead{Graph lemma}
+If a continuum $C$ misses $R_t C$ for arbitrarily small positive $t$, then height is one-to-one on $C$. In particular $C$ is a graph of a continuous angular coordinate over a closed height interval, possibly a point.
+
+First, no subcontinuum $K$ can have two different lowest points. Otherwise the two selected points and their small translates alternate on the lowest circle. Compactify the region on and above that circle by adding the upper pole. In the resulting closed disk two disjoint continua cannot join alternating boundary pairs. Indeed take disjoint open neighbourhoods, join the endpoints in them by simple arcs with interiors in the open disk and apply Jordan separation.
+
+\fig{cross}
+
+The same holds for highest points. In particular every level in $C$ is totally disconnected. Suppose two different points of $C$ have the same height. Join them by polygonal paths in shrinking neighbourhoods of $C$ in a fixed compact band, perturbing intermediate vertices to give only finitely many hits on that level. Such paths exist since $C$ is connected and the cylinder is locally path connected.
+
+The greatest distance between consecutive hits must tend to zero. Otherwise a subsequence of intervening subpaths would stay on one closed side of the level and have endpoints converging to different points. A Hausdorff limit is then a subcontinuum of $C$ with two lowest or two highest points. Thus the hit sets are chains of mesh tending to zero. Any Hausdorff limit is connected, since a separation into disjoint compact parts of positive distance is impossible. It lies on the level and contains both points, a contradiction.
+
+\newsect{3}{The points that keep their height}
+Take a nonidentity $f\in G$ and put it into rotation coordinates, so $f=R_\alpha$ with $\alpha$ irrational. Choose $g\in G$ that does not commute with $f$. The action is free on the cylinder. Any two group elements agreeing at a single point there coincide everywhere, since any nonidentity element fixes precisely the poles.
+
+Write
+\[
+ u(z)=\htf(g z)-\htf(z), \qquad Z=\{z:u(z)=0\}.
+\]
+For a lift $B$ of $g$, its horizontal displacement $d$ descends to a real continuous function on the cylinder. On $Z$ it avoids the dense subgroup $\Z+\alpha\Z$, since a hit would give agreement with a power of $f$. It is consequently constant on every continuum $C\subset Z$.
+
+If $z,f^m z\in C$ for some $m\ne0$, then $g f^m z=f^m g z$ by constancy of displacement and height preservation there. So $g$ commutes with $f^m$ everywhere. The closure of the powers of $f^m$ contains the whole rotation circle, contradicting the choice of $g$. The graph lemma applies to every continuum in $Z$.
+
+\itemhead{Opposite signs}
+On each horizontal circle $u$ takes both signs. Indeed if $u\ge0$ on a circle, the lower closed cap is contained in its image. The open lower cap misses the image boundary and contains the fixed lower pole. A point of strict inequality would give a nonempty open difference, since a point of the image boundary above the circle is approached from the interior of the image cap. But $g$ preserves a probability of full support obtained from round area by its own conjugacy. Equality everywhere would put a whole horizontal circle in $Z$. The other sign follows using the upper cap.
+
+\itemhead{The step still needed}
+We have many zeros and know that each continuum of zeros is a graph. A choice of one zero per circle could jump. To apply the order test we need a single continuous graph across all heights.
+
+\newsect{4}{From bands to a whole meridian}
+Take two opposite-sign points on the middle circle of a band $|r|\le n$ with $n\ge1$. Approximate $u$ uniformly there by piecewise affine functions on finite triangulations, preserving the test signs and giving no vertex value zero. Their zero sets are finite unions of disjoint simple closed polygons and arcs with endpoints on the rims.
+
+\fig{band}
+
+For each approximation some component joins both rims or separates the test points in the open band. Indeed if no component joins both rims, each separates the open band. For a closed polygon fill in both ends and use Jordan separation. For an arc returning to the same rim, fill in the other end and use separation by a crosscut in a disk. A transverse polygonal path between the test points must have an odd number of crossings. Thus some component is crossed an odd number of times.
+
+Pass to a subsequence of one type and take a Hausdorff limit. It is a continuum of zeros, hence a graph. A limit of joining components still meets both rims. A limit of separators still separates, since any path missing the limit would miss all sufficiently close approximants by compactness. But a graph cannot separate these points in the open band. Subtract its circle coordinate at each height, extended constantly past its endpoints. Even a whole vertical segment across the band leaves a connected complement.
+
+We therefore get a graph across each band. On expanding bands restrict the graphs to each smaller closed integer band. Take simultaneous subsequential Hausdorff limits by diagonal extraction. The limits still span their bands and are again graphs by Section 2. On nested bands inclusion passes to the limit. Uniqueness at each height forces the graphs to agree wherever both are defined. Their union gives the desired continuous graph.
+
+\newsect{5}{The sign on the meridian}
+Lift the graph to a line $x=w(r)$ in the plane. The displacement of $B$ is a constant $s$ along it by connectedness. For a lift $F$ of $f$ with horizontal shift $a$, the two images of the line are
+\[
+             x=w(r)+s,\qquad x=w(r)+s+a
+\]
+for $B$ and $FB$ respectively.
+
+\fig{side}
+
+A positive shift of the line forces positive translation number. Indeed the homeomorphism carries the right component onto the right component of the image line, as one sees by looking at large positive integer translates of a point of the line. Under a positive shift this image component lies in the original right component. The iterates of a point of the line stay to its right. Their heights are bounded by individual conjugacy to rotations, so the first coordinates are bounded below by the minimum of $w$ on a compact interval. Negative translation number is impossible. Neither of our maps has zero number. The negative case follows by reversing sides.
+
+Thus if $\tau(B)>0$ we have $s>0$. If also $a>0$ then $\tau(FB)>0$.
+
+\itemhead{Commuting projections}
+If $g$ commutes with the nonidentity $f$, it commutes with the whole rotation circle. It therefore induces an increasing map of heights. This map is the identity since the powers of $g$ return uniformly to the identity and an increasing map cannot return at a point it moves. On each height $g$ is a rotation, necessarily through the same angle everywhere by the lift formula for $\tau(B)$.
+
+The required positivity now holds for every pair, including deck translations. By Section 1 the group is abelian. With any one nonidentity element straightened, all the others act by rotations in the same coordinates. This proves the two-pole assertion.
+
+\newsect{6}{A test at infinity}
+Suppose the only common pole is $\infty$. Each nonidentity element is conjugate in the plane to a rotation, with a unique finite centre. Take lifts near infinity in polar coordinates with angle in turns and $r$ log radius. Identify lifts agreeing on a higher tail. These germs form a group since each homeomorphism takes sufficiently high points above any fixed level. They commute with the deck translation. A projected element agreeing with the identity near infinity is the identity.
+
+The formula for $\tau$ and its properties in Section 1 hold for sufficiently high starting points. Use a lifted orientation-preserving conjugacy on a tail to see each map as a translation. Sufficiently high starting points have their entire orbit inside any prescribed tail, because rotation preserves radius in the model and the inverse conjugacy takes high circles uniformly near infinity. For each such orbit the correction to the first coordinate is bounded since the model circle is compact. The order calculation therefore works unchanged.
+
+We cannot have an abelian group, since the finite centre of any nonidentity map would be fixed by every element. Thus there are lifts $F,B$ with
+\[
+                     \tau(F)>0,\qquad \tau(B)>0,\qquad
+                     \tau(FB)<0.
+\]
+The product cannot be the identity and neither factor can be a deck shift. Their projections $f,g$ have different finite centres by the two-pole case applied to the subgroup they generate.
+
+Put $F$ in rotation coordinates as a horizontal shift by $\alpha>0$. As before $Z$ is where $g$ preserves height and $d$ is the angular displacement of $B$ on $Z$.
+
+\itemhead{Claim}
+For every $\epsilon>0$ there are continua $C\subset Z$ arbitrarily far out with a continuous real lift $w$ of their angular coordinate and two distinct points of $C$ at the same height satisfying
+\[
+                   |w(z)-w(z')|\ge \alpha/2-\epsilon .
+\]
+Meanwhile the oscillation of $d$ on these continua tends to zero, although $d$ cannot be constant on any of them sufficiently far out.
+
+\newsect{7}{Why the angle lifts}
+Each value in $\Z+\alpha\Z$ occurs at most once on $Z$, since $f^{-m}g$ has a unique finite fixed point for every $m$. By avoiding the finitely many centres for a fine finite mesh of angles modulo one, we make the oscillation of $d$ as small as we like on \emph{every} continuum sufficiently high in $Z$.
+
+If $d$ is constant on a continuum with two different points of the same height, the graph lemma forces it to meet all its sufficiently small positive rotations. Two disjoint such continua are impossible. Indeed choose a power $f^m$ giving a sufficiently small angle for both. Agreement of $g f^m$ and $f^m g$ on a point in each gives two finite fixed points for their quotient. The quotient is nontrivial, as commutation would make $g$ fix the finite centre of $f^m$. Thus above some height all constant pieces are graphs.
+
+\itemhead{Lifting any map to the circle}
+Take a continuum $C$ in this part of $Z$. Suppose a map of $C$ to the circle has no real lift. Whenever $d(C)$ has positive length, cut at a value from $\Z+\alpha\Z$ in its middle third. The two closed pieces meet at one point. Each is connected, since a separation of one would isolate the part missing that point from the rest of $C$. At least one piece still has no lift, since lifts on both pieces can be adjusted by an integer to agree at the cut.
+
+Iterate. The nested intersection is a constant piece, hence a graph, so admits a lift. By Tietze extension the real lift extends as a function to $C$. The circle-valued error vanishes on the intersection, hence admits an argument on a neighbourhood there. Correct the extension by that argument to get a lift on a whole relative neighbourhood. It contains some member of the nested sequence, a contradiction.
+
+\itemhead{No separation}
+Such a continuum cannot separate two points of the sphere outside it. In the cylinder obtained by deleting them, the angular lift on $C$ extends as a lift to a neighbourhood by the same reasoning. A separator would have an essential polygon in every neighbourhood. Indeed take a small polygonal regular neighbourhood of a finite union of fine closed triangles covering $C$ and avoiding the two points. At least one boundary circle must separate them by intersection parity along a transverse path. Such a circle cannot admit an angular lift.
+
+\newsect{8}{A band with room for two orbits}
+At each sufficiently high circle the radial displacement of $g$ has both signs. The image disk surrounds the origin and strict nesting is impossible by the individual full-support invariant measure. Coincidence would put a separating circle in $Z$, contrary to Section 7.
+
+Fix an arbitrarily high bottom level $R$. We can choose $r_0,M$ with $R<r_0<M$ so both $D=B$ and $D=FB$ have the following property for every point at height $r_0$. The entire orbit remains in the open band $(R,M)$, and each \emph{whole horizontal line} through an orbit point has its $D$-image in that band.
+
+Indeed take a tail whose images are above $R$ under both maps. Choose $r_0$ so that both saturations of its circle lie in this higher tail. Each saturation stays in a compact band by individual conjugacy. Take $M$ above these bands and their images.
+
+\fig{rims}
+
+Make this choice twice on disjoint bands, the second higher than the first. Between them choose opposite-sign test points on one circle. Use Section 4 on the combined band, including the gap. A continuum of zeros joins the rims or separates the test points in the open band.
+
+A separator meets the test level. It also meets at least one rim. Otherwise it would still separate in the sphere, since excursions outside the band could be brought back near the rims. This contradicts Section 7. Either way we have a continuum spanning one of our two bands. Restrict to a crossing subcontinuum there by taking crossing paths in shrinking neighbourhoods, clipping to the band and passing to a Hausdorff limit.
+
+\newsect{9}{How wide the folds must be}
+Let $0<\epsilon<\alpha/2$ and take the bands so high that the oscillation of $d$ on the crossing continuum is less than $\epsilon$. Lift the continuum as in Section 7 to a compact connected set $K$ in $\R\times[R,M]$. Suppose that every horizontal slice has diameter less than $\alpha/2-\epsilon$.
+
+According as one value of $d$ is at least $-\alpha/2$ or less, either $d+\alpha$ exceeds $\alpha/2-\epsilon$ throughout, or $d$ is less than $-\alpha/2+\epsilon$ throughout. In the first case at each height the entire slice of $FB K$ lies strictly to the right of the slice of $K$. In the second, the slice of $B K$ lies strictly to its left.
+
+\fig{room}
+
+Take the first case with $D=FB$. Start in $K$ at the chosen height $r_0$. The first iterate lies to the right of the whole slice of $K$ at that height. Whenever this holds, the horizontal ray from the orbit point to the right misses $K$. Its image misses $D K$, stays in the open strip and goes to the right end by deck equivariance.
+
+The start of that image ray must again be strictly to the right of $K$ at its new height. Otherwise we could join it horizontally from the left without meeting $D K$. We would have a left-right crossing avoiding a bottom-top continuum, impossible by planar separation in a sufficiently wide finite rectangle.
+
+Thus the orbit is bounded below horizontally, contradicting $\tau(FB)<0$. The other case gives a bound above contradicting $\tau(B)>0$. This proves the claim. Since each such fold has nonconstant $d$, it contains a point fixed by some $f^{-m}g$. These finite centres must therefore escape every bounded set. We have no general method of excluding such folds.
+\disclosure
+\end{document}

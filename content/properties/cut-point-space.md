@@ -16,8 +16,9 @@ forms:
 ---
 ## Definition
 
-A **cut-point space** is a nonempty space in which every point is a
-[cut point](has-cut-point.md).
+A **cut-point space** is a nonempty [connected](connected.md) space $X$ in
+which every point is a [cut point](has-cut-point.md). Thus the subspace
+$X \setminus \{p\}$ is disconnected for each $p \in X$.
 
 ## Motivation
 

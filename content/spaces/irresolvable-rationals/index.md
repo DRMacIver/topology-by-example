@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.IrresolvableRationals.Space
-  module: TopologyByExample.Spaces.IrresolvableRationals
+  module: TopologyByExample.Spaces.IrresolvableRationalsVolterra
 forms:
   subject: the irresolvable refinement of the rationals
 ---

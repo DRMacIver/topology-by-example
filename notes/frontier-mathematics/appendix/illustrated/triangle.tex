@@ -1,0 +1,221 @@
+\def\notetitle{Finding the diagonal}
+\def\shorttitle{Unordered pairs}
+\def\subject{Recognizing a minimal dynamical system from its unordered square under several additional hypotheses}
+\input{form.tex}
+\newcommand{\fig}[1]{\par\begin{center}\includegraphics[width=.99\linewidth]{pr-#1.pdf}\end{center}}
+\newcommand{\aside}[1]{{\small\color{mute}#1\par}}
+\newcommand{\sym}[1]{P(#1)}
+\newcommand{\as}{\mathcal C}
+\pdfbookmark[0]{Finding the diagonal}{intro}
+{\fontsize{24}{28}\selectfont\bfseries Finding the diagonal}\par
+\itemhead{The question} Forget which of two points is first, and allow the two points to coincide. Can the dynamics on this space of pairs determine the original dynamical system?
+
+Consider an infinite compact metric space $X$ and a homeomorphism $T$ with every orbit dense. The unordered square $\sym X$ is the quotient of $X^2$ by interchanging entries. The induced action sends $[x,y]$ to $[Tx,Ty]$. The diagonal $\Delta x=[x,x]$ carries a copy of the original system. So does the set of pairs $[x,T^j x]$ for every $j>0$, since no point is periodic.
+
+We call $(X,T)$ minimal and say that two points are \emph{forward asymptotic} when the distance between their forward iterates tends to zero. Write $\as(x)$ for the points $y$ with $d(T^n x,T^n y)\to0$ as $n\to+\infty$. This is the equivalence class of $x$.
+
+\fig{main}
+\aside{Cardinality alone does not detect the diagonal. A class of three points can give six unordered pairs, just as two disjoint classes can. The dynamics also lets us move one entry of a pair and compare the resulting arrays.}
+
+\itemhead{Main claim}
+If \emph{one} such class has finite size at least two, then every conjugacy of unordered squares with another infinite compact metric minimal system takes the diagonal onto the diagonal. In particular the original systems are conjugate.
+
+We give the counting proof first. Some versions work even with infinite classes. The general question for minimal Cantor systems remains undecided here.
+
+\newsect{1}{Moving just one entry}
+Write $[A,B]$ for the image of $A\times B$ under the quotient. Give pairs the metric minimizing the larger of the two matched distances over both matchings. A conjugacy preserves the relation of being forward asymptotic, by uniform continuity in both directions.
+
+Call a pair separated if its entries stay a positive distance apart under all simultaneous iterates. The class of $[u,u]$ is $[\as(u),\as(u)]$. If $[u,v]$ is separated, the class of $[u,v]$ is $[\as(u),\as(v)]$, an ordinary rectangle since the two classes are disjoint. Indeed, at every sufficiently late time the close matching is unique. By uniform continuity its continuation one step later must give that next matching. Hence a single ordering works eventually.
+
+\itemhead{Minimal pairs}
+Call a point minimal if its orbit closure is minimal. For a minimal unordered pair $[u,v]$, the ordered pair $(u,v)$ is minimal too. A minimal subset of its orbit closure projects onto the unordered minimal set. Thus it contains $(u,v)$ or its reversal, which suffices since exchange commutes with the action. Shifting one entry also commutes with the ordered action. In particular every $[T^j u,v]$ is minimal.
+
+\itemhead{At most two exceptions}
+Fix a minimal set $M\subset P(X)$. There are at most two ordered minimal sets over $M$, since each meets the same fibre of size at most two. If three different integers $j$ give $[T^j u,v]\in M$, one such ordered set $L$ contains $(T^i u,v)$ and $(T^j u,v)$ for $i\ne j$. Then $(T^{i-j}\times\id)L=L$ by intersection and minimality.
+
+The fibre over $v$ contains the closure of the orbit of $T^j u$ under $T^{i-j}$. This closure has interior since finitely many translates cover $X$.
+So the fibre contains $T^r v$ for some $r$. By minimality $L$ must be the graph of $T^r$ over the second entry, contradicting the two points over $v$.
+
+Consequently, for any conjugacy of pair spaces, all but finitely many shifts on one entry of a minimal pair give a pair whose orbit stays uniformly off the diagonal \emph{on both sides}. Apply the observation to the diagonal and the preimage of the other diagonal. On each side the orbit closure is minimal and disjoint from the diagonal. The separation can depend on $j$.
+
+\newsect{2}{A triangle and three rectangles}
+Suppose $H:P(X)\to P(Y)$ conjugates the actions induced by $T,S$ and misses the diagonal on every repeated pair. This is the only alternative to taking the diagonals onto one another, by minimality. Take $x$ with $K=\as(x)$ finite of size $k>1$. Write $H[x,x]=[a,b]$, $A=\as(a)$ and $B=\as(b)$. By the matching observation,
+\[
+       H[K,K]=[A,B]\cong A\times B,\qquad
+       p q=k(k+1)/2,\quad p=|A|,\quad q=|B|.
+\]
+Here the ordered identification just chooses the entry in $A$ first.
+
+\itemhead{The limit rule}
+Let $F$ denote the conjugacy in either direction. Take a minimal pair $[u,v]$ with finite classes $C,D$ in its system, whose action is denoted by $R$. Choose increasingly large positive returns $R^j u\to u$, which exist by minimality. Then $R^j C\to\{u\}$ as compact sets.
+
+\fig{move}
+\aside{The second class stays put. The four rows on the left illustrate a first class of size four. Their images approach one row. The visual separation refers to entries in the source, before applying $F$.}
+
+Discarding finitely many shifts, $F[R^j C,D]=[U_j,V_j]$ for disjoint finite sets with $|U_j|\,|V_j|=|C|\,|D|$. Pass to a subsequence with fixed cardinalities, enumerate the two sets and take limits entry by entry. Continuity gives
+\[
+        F[\{u\},D]=[U,V],\qquad |U|\,|V|\le |C|\,|D|.       \tag{1}
+\]
+The limiting factors may lose points or meet each other. The same rule holds on moving the other entry.
+
+\newsect{3}{The count}
+Apply (1) to $H$ at $[x,x]$. The pairs involving $x$ in the triangle, called its \emph{star}, correspond to an ordinary rectangle
+\[
+                    H[\{x\},K]=R\times W\subset A\times B.
+\]
+Indeed a nonempty unordered product contained in $[A,B]$ has its two sets wholly on the respective sides, after exchanging them if necessary. Let $r=|R|$, $s=|W|$. Then $rs=k$ and $(a,b)\in R\times W$.
+
+Apply (1) to $H^{-1}$ at $[a,b]$. The row $\{a\}\times B$ has preimage $[U,V]\subset[K,K]$. Both $U,V$ contain $x$, since the row contains the image of $[x,x]$. Its intersection with the star in the source is
+\[
+             [U,V]\cap[\{x\},K]=[\{x\},U\cup V].
+\]
+The same intersection in the target is $\{a\}\times W$. Therefore $|U\cup V|=s$, giving $q\le s(s+1)/2$. The column $A\times\{b\}$ likewise gives $p\le r(r+1)/2$. Multiply the bounds.
+\[
+      \frac{k(k+1)}2=pq\le\frac{k(r+1)(s+1)}4
+      \quad\Longrightarrow\quad (r-1)(s-1)\le0 .
+\]
+
+We may thus assume $r=1$. This forces $p=1$. The row $\{a\}\times B$ is now the entire rectangle, so $[U,V]=[K,K]$. Every loop $[z,z]$ with $z\in K$ occurs, forcing $U=V=K$. But the size estimate in (1) gives
+\[
+                     k^2\le pq=k(k+1)/2<k^2 .
+\]
+This contradiction proves the main claim. The proof works with the systems interchanged or with both actions inverted.
+
+\itemhead{What did the work?}
+The final row must turn into a triangle, which requires two full copies of $K$ in the limit. The number of ordered cells before the limit is too small to supply them. Just comparing the sizes of the two asymptotic classes in the pair spaces would miss that obstruction.
+
+\newsect{4}{Other finite witnesses}
+\itemhead{Isolated points in a stronger metric}
+Use on $\as(x)$ the metric
+\[
+ d_+(z,w)=\sup_{n\ge0}d(T^n z,T^n w).
+\]
+The set $I(x)$ of isolated points for this metric is carried to $I(T^j x)$ by $T^j$, for every integer $j$. This follows by uniform continuity of $T^j$ and $T^{-j}$. If $2\le |I(x)|<\infty$ the same proof works even if the class is uncountable.
+
+Indeed a conjugacy of unordered squares induces homeomorphisms for the corresponding supremum metrics. A diagonal class has exactly the topology of $P(\as(x))$ formed with $d_+$.
+To see the inverse continuity at a pair in that class, fix a small tolerance. At all sufficiently late times its entries are that close, so for a nearby pair either ordering works within twice the tolerance. At the finitely many earlier times use continuity and the matching at zero.
+
+The class of a separated pair has the product topology in $d_+$. Around a given pair in the class, all sufficiently late matchings are forced by eventual separation as in Section 1. Their ordering is determined by the two classes. Use continuity of finitely many inverse iterates for the initial segment. In either case the other direction of continuity follows directly by matching. Thus the isolated points form precisely the corresponding product or triangle on the isolated entries. Start at $x$ chosen among those entries and run Sections 2 and 3 with $I$ throughout.
+
+\itemhead{A limit of powers}
+Take a net of integers along which all powers converge pointwise on both spaces. Write $p_X,p_Y$ for the two limit maps. The same argument applies to any finite nonsingleton fibre of $p_X$.
+
+Indeed the limits commute with iterates. Also $H P(p_X)=P(p_Y)H$ pointwise, where $P$ applies the given map to both entries. No continuity of the limits is needed. A separated pair has distinct images of its entries, so the fibre over its image is a rectangle. The fibre at a repeated pair is a triangle. To move a finite fibre $C$ close to any one point, first send its common image close by a fixed power using minimality. Then compose this power with a late member of the net. The shifts can avoid any given finite set since two distinct points collapse. This proves the limit rule and hence the claim.
+
+\newsect{5}{How many fibres collapse?}
+A different count lets the collapsing fibres have arbitrary size. Keep the pointwise limits $p_X,p_Y$ of Section 4. Their images are invariant, hence infinite. The images of the two limit maps have the same cardinality $\lambda$, since their unordered squares correspond bijectively under $H$.
+
+\itemhead{Claim}
+If the number of nonsingleton fibres of $p_X$ is positive and strictly less than $\lambda$, then $H$ takes the diagonal onto the diagonal.
+
+Let $D\subset p_X X$ be the set of values with nonsingleton fibre. Fix a fibre $B$ of $p_Y$ with value $b_0$. Whenever
+\[
+                  H^{-1}[p_Y t,b_0]\notin[D,D],
+\]
+the pairs $H^{-1}[t,b]$, $b\in B$, have a common entry. They have the same image by $P(p_X)$, with at least one entry having singleton fibre. This excludes fewer than $\lambda$ values of $p_Y t$. For any nonempty open set $O\subset Y$, the image $p_Y O$ has size $\lambda$, since finitely many translates of $O$ cover $Y$. So the allowed $t$ form a dense set. Having a common entry is closed in $t$, by compactness of the choices for such an entry. Thus it holds for every $t$.
+
+Assume the diagonals do not correspond and choose $d\in D$. Then $H$ takes the triangle on $p_X^{-1}(d)$ onto the rectangle formed from the two distinct fibres at the entries of $H[d,d]$. Preimages in any row have a common entry. So do preimages in any column.
+
+\fig{two}
+\aside{Write the preimage in each cell. The loops on different points $x,y$ must occupy different rows and columns. The two other corners would have the same preimage, which proves the claim.}
+
+\itemhead{An example}
+Suppose $X$ maps by a factor onto an infinite odometer and countably many fibres are nonsingletons. Suppose at least one such fibre exists and each shrinks to diameter zero under forward iteration. Take a pointwise limit along a subnet of the positive powers on both systems. Each fibre collapses, but points with distinct phases cannot merge since translation preserves distances in an invariant metric. Thus $\lambda$ is the cardinality of the continuum, while the set $D$ is countable. This test works even if every exceptional fibre is a Cantor set.
+
+\newsect{6}{A missing phase difference}
+Suppose $X$ has a continuous factor $\pi$ onto a rotation of a compact metric abelian group $G$. Write $D$ for the set of phases $\pi(x)$ of points belonging to nonsingleton forward asymptotic classes. Then
+\[
+                   \varnothing\ne D,\qquad D-D\ne G
+\]
+suffice for $H$ to take the diagonal to the diagonal.
+
+Set $f(t,b)=\pm(\pi u-\pi v)$ for $[u,v]=H^{-1}[t,b]$. This continuous function on $Y^2$ takes values in $G/\{\pm1\}$ and is invariant under $S\times S$. Its image on any nonempty open rectangle has interior. Indeed the unordered quotient is open and any factor map of compact minimal systems sends nonempty open sets to sets with interior. For the latter fact, finitely many translates of a compact subset with interior inside the open set cover the system. Their images are a finite closed cover by translates.
+
+\itemhead{Keeping $b$ fixed}
+Even $f(O,b)$ has interior for every nonempty open $O$. To see this, consider the factor $\rho(t)=f(t,\cdot)$ in the uniform metric. It is continuous and carries $S$ to the isometry given by precomposing with $S^{-1}$. Identify its image with a compact abelian group $L$. Indeed the uniform closure of the powers of this isometry is a compact group by Arzelà--Ascoli, taking limits also of the inverses. It acts transitively by minimality and freely because fixing a point forces fixing a dense orbit. Evaluate the group at one point.
+
+By symmetry $f$ descends to $L^2$, so by invariance under all common translations $f(t,b)=h(\rho(t)-\rho(b))$. The set $\rho(O)-\rho(b)$ contains a nonempty open set. A nonempty open rectangle with differences there gives a set of values in $f(O,b)$, proving the assertion.
+
+Now $D-D$ is symmetric and invariant under the rotation, so its image modulo sign has empty interior by minimality. For any forward class $B$ in $Y$, $f(t,b)$ is constant over $b\in B$, since the factor action is an isometry. For a dense set of $t$ this value avoids $D-D$ modulo sign. Thus $H^{-1}[t,b]$ stays separated under iterates and one entry has singleton class. By matching, the whole row has a common entry in its preimage. Finish as in Section 5 with forward classes.
+
+\newsect{7}{A large class in a small set}
+We can still use the triangle argument for some infinite classes. Let $K$ be the closure of a forward class $\as(x)$. Suppose $K$ is infinite and
+\[
+                    \inf_{j\in\Z}\operatorname{diam}(T^j K)=0.
+\]
+If $K$ has two isolated points, $H$ takes the diagonal to the diagonal.
+
+Assume otherwise and write $H[x,x]=[a,b]$. As in Section 2, taking closures gives $H[K,K]=[A,B]$, where $A,B$ now denote the closures of the respective forward classes. These sets are disjoint. Along a sequence shrinking $K$, the images of $[A,B]$ under the pair action have diameter tending to zero and the images of $[a,b]$ have uniformly separated entries. No repeated pair can occur. Moreover $A,B$ both shrink along that sequence. Indeed the distance of $[u,v]$ from $[u',v]$ is at least $d(u,u')/2$ by the triangle inequality.
+
+\itemhead{A rectangle for every star}
+For any $z\in K$, take distinct shifts sending $K$ towards $\{z\}$. This is possible because the orbit closure of $K$ in the Hausdorff metric contains a singleton and hence every singleton by minimality. Apply the moving-entry argument at $[x,x]$ using these shifts. For each nonexceptional shift the closures of the two matched classes give a product. Take subsequential Hausdorff limits of the two compact factors, using compactness of the hyperspace. Thus
+\[
+                   H[\{z\},K]=R_z\times W_z\subset A\times B.
+\]
+The same argument with $H^{-1}$ at $[a,b]$, shrinking $A$ or $B$, shows that every row and column has preimage of the form $[U,V]$.
+
+\itemhead{Loops outside a row}
+Call $I=U\cup V$ the vertices in that row. For any two different vertices $z,y$ their stars each use this row and intersect in exactly one cell.
+As both are rectangles they must intersect in the row itself. Thus every pair of distinct vertices in $I$ occurs in this row. Each of $U\setminus V,V\setminus U$ has size at most one. At most two vertices in the row have their loop elsewhere. The same holds for columns.
+
+\newsect{8}{Five rows suffice}
+Fix $z\in K$. Its star is infinite, so suppose $R_z$ is infinite. If $W_z$ contains two columns, choose five rows from $R_z$ avoiding the row of $[z,z]$.
+
+\fig{five}
+\aside{All ten other entries are distinct. In each row $z$ already accounts for one of the two exceptions. The green choices illustrate a possible selection of one remaining vertex per row whose loop lies in the row. None of the five loops can belong to the two columns, since the ten cells all contain $z$.}
+
+Five losses in two columns are impossible. Thus $W_z$ is a singleton. This column contains every vertex and so every pair of distinct vertices. A second column would contain only loops, hence at most one cell, but each column has size $|A|\ge|R_z|$. One factor is therefore a singleton even if $K$ has no isolated points.
+
+\itemhead{Using isolation}
+Relabel so $A=\{a\}$. Take distinct returns $S^j a\to a$. Omitting the exceptional shifts gives
+\[
+              H^{-1}[\{S^j a\},B]=[U_j,V_j].
+\]
+The factors are disjoint by shrinking along a common sequence as in Section 7, since $[S^j a,b]$ has separated preimage. Pass to subsequential limits. Both limits must be $K$ by the repeated pairs in $[K,K]$.
+
+Take distinct isolated points $y,z\in K$. Choosing points near each in each of $U_j,V_j$ gives two distinct cross pairs converging to $[y,z]$. Their images have first entry $S^j a$ and second entries in $B$ converging to the second entry of $H[y,z]$. This last entry is isolated in $B$ since $[y,z]$ is isolated in $[K,K]$.
+So the two images must eventually coincide, a contradiction.
+
+\newsect{9}{Lifting asymptotic classes}
+Let $\pi:X\to Z$ be a factor between minimal Cantor systems. Denote the actions by $T,R$. Suppose the extension is distal, meaning that distinct points of any one fibre stay a positive distance apart under all simultaneous iterates. We show that $\pi$ maps each forward asymptotic class bijectively onto the class of its image.
+
+\itemhead{A finite observation}
+Take a finite clopen partition of $X$. Code an orbit by the sequence of its atoms at all integer times. Two points of the same fibre whose codes agree eventually in one direction have identical codes.
+
+To prove this, let $E$ be the compact pointwise closure of the powers of $T$ in $X^X$. Every member induces a map of $Z$, is injective on each fibre by distality and preserves equality of entire codes by taking limits. The set $E$ is a semigroup. Right translation is continuous, and left translation by an actual power is continuous, so one can compose limits one at a time.
+
+Given the two points over $z$, use a limit $p\in E$ along times tending to infinity in the chosen direction to make the entire codes equal. Take $q\in E$ carrying the new fibre back over $z$ by minimality on $Z$. Write $E_z$ for the compact subsemigroup preserving the fibre over $z$. Then $E_z q p$ is a compact subsemigroup and contains an idempotent.
+
+Indeed take a minimal nonempty compact subsemigroup $L$ inside it by nested compactness and Zorn's lemma. For any $v\in L$, the set $Lv$ equals $L$ by minimality. Thus $\{w\in L:wv=v\}$ is nonempty and also equals $L$. In particular $v^2=v$.
+
+An idempotent fixes every point of the fibre over $z$ by injectivity there. Applying the remaining factors after $p$ therefore recovers the two original points with identical codes.
+
+\itemhead{Uniformity}
+The powers are equicontinuous on pairs in a common fibre. Otherwise arbitrarily close such pairs would have different codes in a fixed finite partition of small mesh, obtained by choosing mesh below a fixed separation attained by their images. Their central agreement windows grow. Shift to the first discrepancy in one direction and take a limit. This gives a same-fibre pair with different symbols at zero but equality on a half-line, contradicting the observation.
+
+\newsect{10}{From a lift to a finite witness}
+Now let $z_1$ be forward asymptotic to $z_0=\pi(x_0)$. Take finite clopen partitions of mesh tending to zero. In the $i$th partition choose an atom whose projection has interior, using the finite closed cover of $Z$. For arbitrarily large $n_i$ we can have $T^{n_i}x_0$ in this atom with $R^{n_i}z_0$ well inside the projection. Indeed the atom intersected with the preimage of a smaller open set is open and nonempty. Take $n_i$ so large that $R^{n_i} z_1$ is also in the projection. Choose a lift $x'_i$ of $z_1$ with $T^{n_i}x'_i$ in the atom.
+
+Pass to a limit $x_1$ of a subsequence of the lifts. Relative equicontinuity gives $d(T^{n_i}x_1,T^{n_i}x_0)\to0$ along that subsequence. In fact $x_1$ is asymptotic to $x_0$. Otherwise some finite clopen partition has arbitrarily late discrepancies. Shift to the first discrepancy after each $n_i$. The agreement windows around $n_i$ tend to infinity. A limit gives the same contradiction as before, since the projected points approach one another at late times. The lift is unique by distality.
+
+\fig{tree}
+\itemhead{Symbolic systems}
+In a minimal infinite two-sided subshift over a finite alphabet, consider right tails admitting two different preceding symbols. If there are finitely many such tails, at least one asymptotic class has finite size greater than one. Indeed, two points in one class agree from some index on. Their last disagreement is followed by one of the specified tails.
+Each tail can occur at only one position within that class, even across different members. Two positions would give eventual periodicity, impossible by minimality. Thus pairs can differ for the last time at only finitely many positions. The letters at these positions distinguish the points.
+
+\newsect{11}{Rank, rotations and a warning}
+At least one right tail must admit different preceding symbols in such a subshift. Otherwise the preceding letter depends continuously on a future ray and hence on a fixed length of prefix. The graph of blocks of that length, with edges for one-step transitions, would have indegree one everywhere and outdegree at least one. Thus it would be a union of cycles.
+
+\itemhead{Finite topological rank}
+The previous arguments give reconstruction when either system is of finite topological rank, and for distal extensions of these systems. This rank condition bounds the number of towers in a suitable sequence of refining clopen return partitions. Here are the external inputs.
+
+By Downarowicz and Maass, as stated in \paper{2003.06328v2}{Donoso, Durand, Maass and Petite, Theorem 2.1}, such a system is conjugate to an odometer or an expansive subshift. In the subshift case \paper{2008.13689v4}{Espinoza, Theorems 1.1 and 2.8}, using the representation of finite alphabet rank and the result of Espinoza and Maass on right asymptotic tails, gives the finiteness used in Section 10. For an odometer or its distal extension the system is distal, so the argument of Section 9 with a one-point base gives equicontinuity.
+
+\itemhead{Equicontinuous systems}
+Equicontinuity of all powers passes to the unordered square and thus by conjugacy and restriction to the other system. In either system use the compatible invariant metric obtained by taking the supremum over all iterates. The distance of $T^i z$ from $T^j z$ is independent of $z$ by minimality. Hence the assignment $T^n z_0\mapsto[T^n u,T^n v]$ is nonexpanding for the matching metric.
+It extends to a factor onto the orbit closure of the pair. Apply this to the two images of the diagonals, choosing initial points mapping to one another. We get factors in both directions whose compositions fix dense orbits.
+
+On the ternary odometer group $G$, midpoint and half-difference up to sign identify $P(G)$ with $G\times(G/\{\pm1\})$, since doubling is invertible. Only the midpoint moves. The second factor is a Cantor space by saturation of clopen sets and absence of isolated points. A homeomorphism moving its zero class moves the diagonal, even though the system is recovered.
+\input{pair-extra.tex}
+\disclosure
+\end{document}

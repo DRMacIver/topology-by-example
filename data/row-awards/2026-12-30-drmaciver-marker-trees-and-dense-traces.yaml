@@ -1,0 +1,18 @@
+id: 2026-12-30-drmaciver-marker-trees-and-dense-traces
+date: "2026-12-30"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-30-2039-519928dc3
+head_snapshot: 2026-12-30-2156-2268d4677
+delta_bits_mature: 0.002781
+points: 8
+commit: "2268d4677"
+notes: >-
+  David R. MacIver directed the work that changed content between the two measurements
+  (Codex), the thirty-three pull requests #2822 to #2874 merged in #2927: the two-circle
+  space, marker trees over a Souslin tree, dense traces and clopen refinements of Baire
+  space, compactifications of spaces of good ultrafilters, and mapping tori with cofinite
+  height. The counting method did not change.

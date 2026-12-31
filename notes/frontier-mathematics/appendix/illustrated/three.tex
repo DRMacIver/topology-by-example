@@ -1,0 +1,308 @@
+\def\notetitle{Reconstructing a flat three-torus}
+\def\shorttitle{Metric geometry}
+\def\subject{Recovering the lattice from the law of one random distance}
+\input{form.tex}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\field}{\mathbb F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\suppf}{\operatorname{supp}}
+\pdfbookmark[0]{Reconstructing a flat three-torus}{title}
+{\fontsize{24}{27}\selectfont\bfseries Reconstructing a flat three-torus}\par
+{\large\color{pool}How seven cuts emerge from one random distance}\par
+\vspace{5pt}
+\itemhead{Question.} Choose two points independently and uniformly on a flat torus. How much does the distribution of their distance tell us about the geometry of the torus?
+
+\itemhead{Proposed theorem.} In dimension three this law determines the torus up to isometry.
+
+A flat three-torus is $\R^3/\Lambda$ for a full lattice $\Lambda$. Distance is the least Euclidean distance between representatives, and the probability measure is normalized volume. A companion note, \emph{Distances on flat tori}, gives the positive results in dimensions one and two and a construction with the opposite outcome in all dimensions at least 96.
+
+\itemhead{The route through a graph.} Every three-dimensional lattice admits a description by a connected weighted graph on four vertices. The seven ways to cut these vertices into two nonempty sets carry numbers that determine the lattice, provided we know where each number belongs.
+
+\begin{center}
+\includegraphics[width=\linewidth]{cuts.pdf}
+\end{center}
+The distribution reveals some of the numbers as distances to faces of a polyhedron. The first challenge is to separate the information coming from different faces. Even their total areas at each distance are recoverable.
+
+The second challenge is that the cut labels have disappeared and the numbers can coincide. We use the areas to reconstruct a cubic on the Fano plane from its derivatives at a single point. A short Fourier calculation deals with the case where two possible planes have no line in common.
+
+\newsect{1}{From a distance to a polyhedron}
+
+The difference of two independent uniform points is uniform. Choose its shortest representative in $\R^3$. Outside a null set of ties this representative is well defined and it is uniform in the Voronoi cell
+\[
+ P=\{x\in\R^3: 2x\cdot v\le |v|^2\ \text{for all }v\in\Lambda\}.
+\]
+The inequalities for a basis and its negatives bound $P$. Once we know a bound on $|x|$, all sufficiently long vectors impose no further constraint. Thus $P$ is a convex polytope with the origin in its interior.
+
+Write $V=\vol(P)$, the covolume of the lattice, and
+\[
+ B(r)=\vol(P\cap\{x:|x|\le r\}).
+\]
+We are given $B(r)/V$ and hence $V$ itself, since $B(r)=4\pi r^3/3$ for sufficiently small $r>0$.
+
+For a facet $F$, write $h_F$ for its distance to the origin. The perpendicular foot $o_F$ is in its relative interior. Indeed $F$ lies on the bisector for some $v\in\Lambda$, and $F=P\cap(v+P)$ by the closest-point rule. The intersection is centrally symmetric about $v/2=o_F$.
+
+Define
+\[
+ A_F(u)=\area\{x\in F: |x|^2\le u\},\qquad
+ C_h(u)=h\sum_{h_F=h} A_F(u).
+\]
+We know the sum of the latter functions, since for $u=r^2$,
+\[
+ C(u)=\sum_h C_h(u)=3B(r)-rB'(r).
+\]
+To see this, apply the divergence theorem to the position field on the intersected body. The flux through the spherical part is its area times $r$. Radial integration gives that area as $B'(r)$ almost everywhere. The continuous left side is determined everywhere by the identity almost everywhere.
+
+We will recover each $C_h$ separately.
+
+\itemhead{Example.} A rectangular lattice with spacings $2,2,4$ has a box of volume $16$ as Voronoi cell. Its four vertical facets at height one have area eight each, and the two horizontal facets at height two have area four each. Thus $C_1$ eventually reaches $32$ and $C_2$ reaches $16$. Their sum is $3V$, as the formula predicts. In general it is the complete function $C$, including the transitions to constant values, that lets us separate the heights.
+
+\newsect{2}{Separating the heights}
+
+Fix a facet at height $h$. For $u>h^2$ draw the circle of radius $\sqrt{u-h^2}$ in the facet plane about $o_F$. Polar integration gives $A_F'(u)$ as half the angle measure of the part in $F$. It is continuous there, since a circle meets the edge lines in a null set of angles. Just above $h^2$ the derivative equals $\pi$, and below it is zero.
+
+\itemhead{Counting facets.} Every jump of $C'$ therefore occurs at some $h^2$ and equals $\pi h$ times the number of facets at height $h$. All heights and their multiplicities are known.
+
+\itemhead{Adding the areas.} Compare two lattices with the same law. Exclude from the positive $u$-axis the squared heights, squared vertex radii and squared distances to the lines of the edges, for both cells. On each remaining interval all intersection counts of moving circles with open edges are constant.
+
+If $d>0$ is the distance in the plane from $o_F$ to an edge line, put $b=h^2+d^2$. Each intersection with the open edge contributes to $C_h''$ the quantity
+\[
+ -\frac h2\frac{d}{du}\arccos\frac{d}{\sqrt{u-h^2}}
+ =-\frac{hd}{4(u-h^2)\sqrt{u-b}} .
+\]
+Indeed each moving endpoint removes angle as the circle grows, by convexity about the interior centre. There may be zero, one or two intersections. The foot on the line can lie outside the edge.
+
+The functions $1/((u-a)\sqrt{u-b})$ for distinct pairs $a<b$ with $u>b$ are linearly independent on such an interval. Group a relation by $b$, giving a rational coefficient for each radical. Continue down to the largest $b$ from the right. All other terms are analytic there. A nonzero rational coefficient would give a nonintegral leading power. Thus it vanishes, as do all its partial fractions. Descend through the remaining $b$'s.
+
+This identifies $C_h''$ separately for each $h$. Integrate twice, using zero initial data, continuity and the known jumps of the derivatives. Taking $u$ large gives the total facet area at each height.
+
+\itemhead{Where the dimension enters.} For instance, near a height $h$ each new facet contributes $\pi(u-h^2)$ to the sum of the areas. In dimension $n$ the initial power would be $(n-1)/2$. The jump in the first derivative and the elementary angular decomposition above both use that the facets are planar.
+
+\newsect{3}{The four vertices of a lattice}
+
+Choose four vectors $v_1,\ldots,v_4\in\Lambda$ with sum zero and with any three a basis, minimizing $\sum_i |v_i|^2$. One such family comes from a basis and the negative of its sum. Bounded sets contain only finitely many lattice points, so a minimizer exists.
+
+If $v_i\cdot v_j>0$, negate $v_i$, keep $v_j$ and add the old $v_i$ to each of the other two. The new sum is still zero. The change on a triple containing $i,j$ is unimodular, and the sum of squares decreases by $2v_i\cdot v_j$. Thus the Selling parameters satisfy
+\[
+ p_{ij}=-v_i\cdot v_j\ge0\qquad(i\ne j).
+\]
+In coordinates $a\in\R^4/\R\mathbf 1$ the lattice is the image of $\Z^4$ and
+\[
+ \Big|\sum_i a_i v_i\Big|^2=\sum_{i<j} p_{ij}(a_i-a_j)^2.
+\]
+Keep edges with positive weights. The graph is connected, since a nonconstant vector constant on each component would have zero norm.
+
+\itemhead{A sum of segments.} Orient each edge $e=ij$ and let $d_e$ denote the physical vector whose inner product with $\sum_i a_i v_i$ is $a_i-a_j$. Then the Voronoi cell is the Minkowski sum
+\[
+ P=\sum_e [-p_e/2,p_e/2]d_e .
+\]
+In direction $\sum_i a_i v_i$ the proposed sum has support function $\tfrac12\sum p_{ij}|a_i-a_j|$. For integral $a$ this is at most half the squared norm. Thus the sum is in $P$.
+
+Equality of these two expressions holds for every indicator of a subset of the vertices. Any real $a$ modulo constants is a positive combination of nested indicators, by splitting at the distinct coordinate levels. Along each edge all contributions have the same weak sign. The Voronoi inequalities for the indicators therefore bound the support of $P$ by that of the sum in every direction. This gives the reverse inclusion.
+
+\itemhead{A first example.} Take an orthogonal basis $v_1,v_2,v_3$ of lengths $2,2,4$ and $v_4=-v_1-v_2-v_3$. The only positive weights are $4,4,16$ on the three edges incident to vertex four. The three generators $p_e d_e$ of the sum are exactly the basis vectors up to signs. We recover the box from Section 1.
+
+\newsect{4}{Which cuts are visible?}
+
+An unordered cut into two nonempty sides corresponds to a nonzero
+$x\in\field_2^4/\langle\mathbf1\rangle$. Either side has an indicator whose physical vector $v_x$ has squared norm $q_x$ equal to the total weight crossing the cut. The two choices give opposite vectors.
+
+In direction $v_x$ precisely the segments for edges internal to the sides are free to vary in the exposed face of $P$. The dimension is four minus the number of components of the graph of free edges. Indeed an assignment annihilating the free edge forms is constant on each component. Thus a facet pair occurs exactly when both sides are connected. Call such a cut \emph{visible}.
+
+Conversely a direction exposing a facet has exactly two free components, on each of which its assignment is constant. It is therefore proportional to one of these cut directions.
+
+For a cut define
+\[
+ W_x=\sum_{\{e,f\}\ \mathrm{internal}}p_ep_f ,
+\]
+where the pairs are unordered, distinct, and each edge has both ends on one side or the other. An invisible cut has $W_x=0$. A visible cut gives two facets of height $\sqrt{q_x}/2$, each of area
+\[
+ \frac{\sqrt{q_x}}{V}W_x .
+\]
+Indeed the area of a planar sum of segments is the sum of pairwise parallelogram areas. Adding one segment increases area by its length times the old width perpendicular to it.
+
+Two distinct internal edges form a forest with two components, the two sides. Adjoin a crossing edge to get a tree. Its three edge differences are an integral dual basis, since potentials modulo constants are recovered by summing along tree paths. The cross product $d_e\times d_f$ is parallel to $v_x$ and has dot product of absolute value $1/V$ with the third dual vector. The corresponding value for $v_x$ is one. This proves the formula.
+
+Thus we know all visible $q_x$ with repetitions, and at each distinct value the sum of the corresponding $W_x$. We know $W=\sum_x W_x$ as well.
+
+\newsect{5}{Three or four visible cuts}
+
+A singleton cut is visible when its complementary triple is connected. A split into two pairs is visible when both internal edges occur. Listing the connected graphs gives the following possibilities.
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{lcc}
+\hline
+Graph & Edges & Visible cuts\\\hline
+Tree & 3 & 3\\
+Triangle with a pendant edge & 4 & 4\\
+Four-cycle & 4 & 6\\
+Complete except for one edge & 5 & 6\\
+Complete & 6 & 7\\\hline
+\end{tabular}
+\end{center}
+These exhaust the possibilities by the number of edges and, with four edges, the length of the unique cycle.
+
+\itemhead{Tree.} The edge differences are independent integral coordinates. The three visible cut weights are the edge weights, giving a rectangular lattice.
+
+\itemhead{Triangle with a pendant edge.} The pendant difference splits off an orthogonal axis. For triangle weights $a,b,c>0$ and pendant weight $t>0$ the visible list and squared covolume are
+\[
+ t,\ a+b,\ a+c,\ b+c,\qquad V^2=t(ab+ac+bc).
+\]
+The determinant formula follows by using two triangle edge differences as coordinates. The $W$-value of the axis is $ab+ac+bc$, and that of $a+b$ is $ct$, with the others obtained by permutation. Hence a value $x$ occurring just once can be recognized as the axis exactly when $xW_x=V^2$.
+
+Two different possible axis values would therefore require a list $x,x,y,y$. Axis $x$ gives squared covolume $x(xy-x^2/4)$ by solving for the three triangle weights. Axis $y$ gives $y(xy-y^2/4)$. Both choices require $1/2<x/y<2$ by positivity. The difference $(x-y)(3xy-x^2-y^2)/4$ cannot vanish in that interval for $x\ne y$. Thus the axis is determined. The three remaining numbers recover the triangle up to relabelling.
+
+\newsect{6}{Recovering a missing number}
+
+With six or seven visible cuts we use the geometry of the seven nonzero points of $\field_2^4/\langle\mathbf1\rangle$. A line consists of the three nonzero points in the kernel of a nonzero linear form. This is the Fano plane.
+
+\begin{center}
+\includegraphics[width=.91\linewidth]{fanoplane.pdf}
+\end{center}
+Represent cuts by their first three bits, setting the fourth to zero. The six possible edges give six distinct linear forms $a_i-a_j$ on this space. Assign their weights to the corresponding lines and zero weight to the seventh line. A line contains exactly the cuts keeping its edge internal. Hence, with $s=\sum_L p_L$,
+\[
+ q_x=\sum_{L\not\ni x}p_L,\qquad
+ W_x=\sum_{\substack{\{L,M\}\\L\ne M,\ x\in L\cap M}}p_Lp_M .
+\]
+Each form takes value one at four points and any two do so together at two points. Two lines meet in a single point. Thus
+\[
+ \sum_x q_x=4s,\qquad W=\sum_{L<M}p_Lp_M,\qquad
+ \sum_x q_x^2=4\sum_L p_L^2+4W=4s^2-4W.
+\]
+If just six cuts are visible, let $U,J$ be the sum and sum of squares of their numbers. The missing value $m$ satisfies
+\[
+ 16W=(U+m)^2-4(J+m^2),\qquad 0\le m\le s.
+\]
+Since $4s=U+m$ we have $3m\le U$. The right side increases strictly up to $U/3$, so the data determine $m$. The missing $W_x$ is zero, even if $m$ also occurs at visible cuts.
+
+\newsect{7}{What the areas tell us}
+
+Now we know the seven numbers with repetitions and the total of the $W_x$ over each distinct number. For a line $L$ we have
+\[
+ \sum_{x\in L}q_x=2(s-p_L),\qquad
+ p_L=s-\tfrac12\sum_{x\in L}q_x ,
+\]
+since any other form is nonzero on exactly two of its points. Thus it would suffice to know the lines on the seven points.
+
+Fix a point $x$. The three lines through it pair up the remaining six points. In
+\[
+ W_x=\tfrac12\Big((s-q_x)^2-\sum_{L\ni x}p_L^2\Big)
+\]
+the only term depending on the pairing is
+\[
+ -\tfrac14\sum_{\{x,y,z\}\ \mathrm{a\ line}}q_yq_z .
+\]
+Indeed substitute the formula for $p_L$. The sum of the linear terms in the three pair sums is fixed, as is the sum of the six individual squares.
+
+Call equal numbers the same \emph{colour}. For any Fano plane $A$ on the seven points form the cubic
+\[
+ H_A(X)=\sum_{\{i,j,k\}\in A} X_{c(i)}X_{c(j)}X_{c(k)} ,
+\]
+where $c(i)$ is the colour and there is one variable per colour. Our data give exactly the gradient of this cubic at the given colour values. Each occurrence of a colour in a triple contributes once to the corresponding derivative. This handles repetitions even on the same line.
+
+\itemhead{Seven-point lemma.} Let $A,B$ be Fano planes on the same coloured set of seven points. If their gradients agree at distinct real values for the colours, a colour-preserving permutation carries $A$ to $B$.
+
+We prove this next. At a critical point of $D=H_A-H_B$ we have $D=0$ by homogeneity. Translating all values by the same constant preserves $D$, since each pair occurs once and each point three times. Thus the translated point is also critical.
+
+\newsect{8}{When two planes share a line}
+
+Relabel $B$ within colours to maximize the number of common lines. This preserves the polynomial. Suppose there is a common line. Write $x,y,z$ on it and $a,b,c,d$ on the four points off it, using the same variable for repeated colours.
+
+Through each point on the line the two other triples give one of the three perfect matchings on the four remaining points. A plane uses all three and any assignment gives a plane. Thus the six triples pair $(x,y,z)$ in some order with
+\[
+ P=ad+bc,\qquad Q=bd+ca,\qquad R=cd+ab.
+\]
+For a transposition of assignments the difference is, up to naming,
+\[
+ (x-y)(P-Q)=(x-y)(a-b)(d-c).
+\]
+One factor vanishes. Interchanging its points identifies the planes, since swapping $a,b$ or $d,c$ interchanges precisely $P,Q$.
+
+For a three-cycle no two points on the line can agree in colour and no two off it can agree. Either such transposition changes the relative assignment to a transposition, increasing the number of common lines from one to three.
+
+A colour confined to a single point on the line would give a nonzero partial derivative, a difference of matchings. Thus all three line colours occur off the line too. Call these $a,b,c$, and translate $d$ to zero. We compare
+\[
+ \sigma(a)bc+\sigma(b)ca+\sigma(c)ab
+\]
+for two distinct permutations of the same parity. All of $a,b,c$ are distinct and nonzero, and all derivatives of the difference must vanish.
+
+For two odd permutations the difference is, up to naming and sign, $(a-b)(c^2-ab)$, with nonzero $c$-derivative. For the two three-cycles it is up to sign the product of the three pairwise differences, nonzero.
+
+For the identity and a three-cycle it is $3abc-a^2b-b^2c-c^2a$ up to sign and naming. Put $u=a^2b,v=b^2c,w=c^2a$. Applying $a\partial_a,b\partial_b,c\partial_c$ gives $2u+w=2v+u=2w+v=3abc$. Thus $u=v=w=abc$, impossible.
+
+\newsect{9}{When two planes share no line}
+
+The automorphisms of a Fano plane form $\operatorname{GL}(3,2)$ on the nonzero binary triples. Indeed the third point of a line is the sum of the other two. Its order is $7\cdot6\cdot4=168$, and each permutation is even, since binary row additions generate the group and each acts as two transpositions.
+
+There are $7!/168=30$ planes on a labelled set. With respect to one fixed plane the matching description gives the counts
+\[
+\begin{array}{c|c|c}
+\text{Common lines}&\text{Planes}&\text{Relabelling}\\ \hline
+7&1&\text{even}\\
+3&7\cdot3/3=7&\text{odd}\\
+1&7\cdot2=14&\text{even}\\
+0&8&\text{odd}.
+\end{array}
+\]
+Indeed each of seven choices of common line allows three transpositions and two cycles as changes of assignment. Each transposition shares three lines in total. Permuting the points on the common line realizes each change, so the counts account for all fifteen even relabellings.
+
+In particular, if a colour repeated in the disjoint case we could swap its two occurrences in $B$ to obtain an even relabelling and a common line. Thus all seven colours are different.
+
+\itemhead{A cyclic model.} With indices modulo seven take the two planes
+\[
+ A_i=\{i,i+1,i+3\},\qquad B_i=\{i,i+2,i+3\}.
+\]
+Each list uses every pair once, by its differences. They have no line in common. The stabilizer of the ordered pair has order at most $7\cdot3$. Indeed, fixing a point preserves the two matchings on the other six given by triples through that point. These matchings give an alternating six-cycle. Among the symmetries preserving both matchings the three reflections are odd, each interchanging three pairs. Only the three rotations through even numbers of steps remain.
+
+Thus at least $168/21=8$ disjoint planes occur in the orbit of $B$ under the automorphisms of $A$. This exhausts the possibilities.
+
+\newsect{10}{A critical point on seven letters}
+
+Use the cyclic model and let $\zeta=\exp(2\pi i/7)$. Write the seven values as
+\[
+ x_j=\sum_{k=0}^6 z_k\zeta^{kj},\qquad \bar z_k=z_{-k}.
+\]
+On this page write $U=z_1,V=z_2,W=z_4$ for the three independent complex coordinates modulo constants. Then
+\[
+\begin{aligned}
+ D&=\sum_j x_j(x_{j+1}-x_{j+2})x_{j+3}=7s_0(G-\bar G),\\
+ s_0&=\zeta+\zeta^2+\zeta^4-\zeta^3-\zeta^5-\zeta^6,\\
+ G&=U^2\bar V+V^2\bar W+W^2\bar U-UVW .
+\end{aligned}
+\]
+Only triples of frequencies summing to zero survive, and the constant mode drops out. Up to doubling indices and conjugating, the triples are $(1,1,5)$ and $(1,2,4)$. Summing $\zeta^{b+3c}-\zeta^{2b+3c}$ over their distinct orderings $(a,b,c)$ gives $s_0$ and $-s_0$, respectively. The seventh cyclotomic polynomial gives $s_0\ne0$.
+
+At a critical point, differentiate in $U$ treating $\bar U$ as independent. We get
+\[
+ 2U\bar V=VW+\bar W^2
+\]
+and its cyclic companions. Here the real and imaginary derivatives vanish separately, so we can take their complex linear combinations. If one modulus vanishes, all do. Otherwise cycle so that $w=|W|$ is smallest, writing $u=|U|,v=|V|$. Then
+\[
+ 2uv\le vw+w^2\le2uv.
+\]
+Thus $u=v=w$ and all triangle inequalities are equalities. For arguments $\alpha,\beta,\gamma$ we get $\alpha-\beta=\beta+\gamma=-2\gamma$ modulo $2\pi$ and the cyclic identities. Hence $\beta=-3\gamma$, $\alpha=-5\gamma$, $\gamma=-3\alpha$, giving $14\gamma=0$ modulo $2\pi$.
+
+With $\eta=e^{2i\gamma}$ and $t=w e^{7i\gamma}\in\R$, this says
+\[
+ (U,V,W)=t(\eta,\eta^2,\eta^4),\qquad \eta^7=1 .
+\]
+Consequently $x_j=z_0+t\sum_{k=1}^6(\eta\zeta^j)^k$. The inner sum is $-1$ except at the single index where $\eta\zeta^j=1$. At least six values are equal, contradicting distinctness. This proves the seven-point lemma.
+
+\newsect{11}{Back to the lattice}
+
+Pair the seven numerical values in any way between the two tori, matching equal numbers. By the lemma there is a value-preserving isomorphism of the two planes. It is linear over $\field_2$ after extending by zero, since the third point of a line is the sum of the other two.
+
+The inversion in Section 7 identifies the weights. We get a bijection of the positive edges preserving weights and all binary dependences between the associated forms. It remains to lift the binary information to the integers.
+
+Choose a positive spanning tree in the first graph. Its three edge forms are independent modulo two, so their matches form a tree in the second. Use the tree differences as integral coordinates on both sides. Each remaining edge gives a row with entries $0,\pm1$ by summing along a tree path. The nonzero positions agree on both sides by the binary identification.
+
+Every square minor of either row matrix is zero or $\pm1$. Adjoin the identity rows for the unselected columns. The resulting determinant agrees up to sign with the minor. It vanishes for a dependent set of edges and otherwise gives a tree basis.
+
+Consider the common bipartite graph of rows and columns, joining them for nonzero entries. Mark each edge by the ratio of the two signs there. On any chordless cycle the product of the ratios is one. Indeed, the square submatrix on the cycle has just two determinant terms, each $\pm1$. They must cancel in both matrices by the minor bound. Divide the two cancellations.
+
+Splitting at chords gives the same conclusion for all cycles. Thus the marks are products of vertex signs, as seen by assigning signs along paths from one root per component. Row signs disappear on squaring. Column signs give an integral coordinate change that also preserves the tree terms. The weighted sums of squares now agree, inducing an isometry of the flat tori.
+
+{\small\color{mute}The companion material includes a separate verification of the seven-point lemma by integer row elimination over all equality patterns. This argument needs no computational verification. Neither proof has been formalized in Lean.}
+\disclosure
+\end{document}

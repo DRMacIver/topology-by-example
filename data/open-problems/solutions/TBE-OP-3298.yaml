@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3298
+resolution: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp3298.proved
+points: 60
+notes: >-
+  In a countably compact minimal nilpotent group the identity component is compact if its
+  cardinality is non-measurable. The proof establishes centrality in a compact group and proves
+  the required abelian compactness argument directly.

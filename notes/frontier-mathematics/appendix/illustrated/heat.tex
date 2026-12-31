@@ -1,0 +1,276 @@
+\def\notetitle{A transport for doubling measures}
+\def\shorttitle{Geometry of measures}
+\def\subject{Power bounds and a continuous choice of homeomorphisms}
+\input{form.tex}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\pv}{\operatorname{vol}}
+\newcommand{\slide}[1]{\textcolor{mute}{\small #1}}
+\pdfbookmark[0]{A transport for doubling measures}{title}
+{\fontsize{25}{27}\selectfont\bfseries A transport for doubling measures}\par
+{\large\color{pool}A power bound in both directions}\par
+\vspace{5pt}
+A probability $\mu$ on the round sphere gives positive mass to each open ball, and doubling the radius multiplies its mass by at most $D$. Can one send area to $\mu$ by a homeomorphism with both moduli of continuity controlled by $D$?
+
+\itemhead{Proposed answer.} Yes, with power moduli. In fact let $M$ be any fixed connected closed Riemannian manifold of positive dimension, and let $\sigma$ be its normalized volume. There should be constants $C<\infty$, $\alpha>0$ depending only on $M,D$ and, for each such $\mu$, a homeomorphism $T_\mu$ with
+\[
+ (T_\mu)_*\sigma=\mu,\qquad
+ d(T_\mu^{\pm1}x,T_\mu^{\pm1}y)\le C\,d(x,y)^\alpha .
+\]
+One can even make a continuous choice of $T_\mu$ and $T_\mu^{-1}$ with a power bound in the $1$-Wasserstein distance. The construction below is isotopic to the identity and commutes with changes of coordinates by isometries.
+
+\itemhead{The difficult direction.} A smooth approximation at scale $r$ moves points by order $r$. Returning from this scale to a fixed smooth measure can amplify that error. A Lipschitz bound of order $1/r$ would lose the entire gain. The point of doubling is to save a positive power.
+
+\begin{center}
+\includegraphics[width=.985\linewidth]{twoballs.pdf}
+\end{center}
+\slide{At distance $r$ on either side, a ball of radius $r/8$ supplies a definite share of a local Gaussian average. Along any chosen axis, that forces a lower bound for the variance. The horizontal coordinate on the right is displacement along the axis divided by $r$.}
+
+\itemhead{Why powers?} On the two-sphere the probability with density proportional to $1/d(x,p)$ gives a small radius-$r$ ball about $p$ mass of order $r$. It is doubling, since a small ball with centre $q$ has mass comparable to $r^2/(r+d(p,q))$ by polar integration. A bi-Lipschitz image of area would give mass of order $r^2$.
+
+\vfill
+\slide{Section 1 gives the flat calculation. Sections 2--7 give the argument on an arbitrary closed manifold, followed by dependence on the measure in Section 8.}
+
+\newsect{1}{Why the Gaussian helps}
+
+On a flat torus lift the probability periodically. Add a centred Euclidean Gaussian of covariance $r^2 I$ and project back down. At a fixed $x$ in the cover write $Y$ for the original point with conditional law proportional to
+\[
+                    \exp(-|x-y|^2/(2r^2))\,\dd\widetilde\mu(y).
+\]
+Here $\widetilde\mu$ counts every lift once. The velocity in the scale parameter $r$ and its spatial derivative are
+\[
+             v_r(x)=\frac{x-\E Y}{r},\qquad
+             r Dv_r(x)=I-\frac{\Cov(Y)}{r^2}.
+\]
+Indeed the first formula averages the velocities of the straight lines $y+rz$ with fixed Gaussian $z$. Differentiating the numerator and denominator in the conditional expectation gives the second. Equivalently at heat time $t=r^2/2$ with generator $\Delta$, the velocity per unit time is minus the gradient of the logarithm of the density.
+
+This is the heat-flow transport method of \paper{1002.0373v3}{Kim and Milman}. For the covariance calculation see also \paper{2201.01382v5}{Mikulincer and Shenfeld}, equation (7), and \paper{2404.15205v2}{Brigati and Pedrotti}, equation (11). Here an upper bound on covariance controls compression, while a positive lower bound improves the term $I$ by a fixed amount.
+
+\begin{center}
+\includegraphics[width=.985\linewidth]{dualcube.pdf}
+\end{center}
+\itemhead{A flat model for the sphere.} Quotient the square torus of side two by the half-turn about the origin. Two copies of the unit square remain, joined along the boundary. Their length metric is the quotient metric, as one sees by cutting a straight segment between closest lifts at the grid lines. Map each square radially onto a disk and then to a hemisphere by making distance from its pole proportional to radius. Both steps are bi-Lipschitz. The first rescales each direction by a positive Lipschitz factor, and the second uses $\sin t\asymp t$ on $[0,\pi/2]$.
+
+Lift a measure by distributing it equally on each orbit. A ball upstairs has between half and all the mass of the corresponding quotient ball, since the latter lifts to the union of the ball and its half-turn. Thus doubling lifts quantitatively, and equivariant maps descend. The next construction works directly on a curved manifold.
+
+\linespread{1.135}\selectfont
+\setlength{\abovedisplayskip}{9pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{9pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{5pt plus 1pt}
+\setlength{\belowdisplayshortskip}{7pt plus 1pt}
+\newsect{2}{Move along short geodesics}
+
+Write $n=\dim M$. Take a smooth even function $0\le\chi\le1$ on the real line, equal to one on $[-1,1]$ and zero outside $(-2,2)$. We will first choose $A\ge2$ large, and then $r_0>0$ small. Throughout, $2Ar_0$ is much smaller than the injectivity radius.
+
+Draw $y$ with law $\mu$, then draw $z$ in the Euclidean tangent space at $y$ from the rotation-invariant probability
+\[
+                  c_A e^{-|z|^2/2}\chi(|z|/A)\,\dd z .
+\]
+The normalizing factors $c_A$ are bounded above and below independently of $A$. Use the same $y,z$ at every radius $0<r\le r_0$. The point
+\[
+                              x=\exp_y(rz)
+\]
+then has density $\rho_r(x)=\int K_r(y,x)\,\dd\mu(y)$ relative to ordinary Riemannian volume, where
+\[
+ K_r(y,x)=c_A r^{-n}\frac{e^{-s^2/2}\chi(s/A)}{J(y,x)},\qquad
+                          s=d(x,y)/r .
+\]
+The Jacobian $J(y,x)$ is that of $\exp_y$ at $\exp_y^{-1}x$. Set the kernel to zero outside this normal neighbourhood. At every positive scale the density is smooth, and it is positive by full support.
+
+\itemhead{Velocity.} At a fixed $x$ take conditional expectations with law $K_r(y,x)\,\dd\mu(y)/\rho_r(x)$. Put
+\[
+ U_y(x)=\nabla_x\frac{d(x,y)^2}2=-\exp_x^{-1}y,\qquad
+                       v_r(x)=\frac{\E U_y(x)}r.
+\]
+The geodesic $\exp_y(rz)$ has derivative $U_y(x)/r$ at its current point. Hence for every smooth function $f$,
+\[
+ \frac{\dd}{\dd r}\int f\rho_r\,\dd\pv
+       =\int\langle\nabla f,v_r\rangle\rho_r\,\dd\pv .
+\]
+Thus $\partial_r\rho_r+\divg(\rho_r v_r)=0$ exactly. On any closed interval of positive scales, the flow of $v_r$ carries the starting density to the ending density. This follows by differentiating the density along trajectories multiplied by the Jacobian of the flow.
+
+\newsect{3}{Mass at the smoothing scale}
+
+Use a fixed neighbourhood of the diagonal where $1/2<J<2$, $\log J$ has bounded first derivatives, and
+\[
+                       \norm{\nabla_x U_y-I}\le C d(x,y).
+\]
+These facts follow from smoothness in the normal neighbourhood and the diagonal values. All constants on this page are independent of $A,r$ whenever $A\ge2$ and $2Ar$ stays within that neighbourhood.
+
+\itemhead{Tails.} Write $m_r=\mu(B(x,r))$. The inner ball gives the lower bound in
+\[
+                    \rho_r(x)\asymp r^{-n}m_r .
+\]
+For the upper bound use the inner ball and the shells $2^j\le s<2^{j+1}$, $j\ge0$. The mass of a shell after weighting by the kernel is at most
+\[
+                   C r^{-n}m_r\,D^{j+1}\exp(-4^j/2).
+\]
+The sum still converges after multiplication by $4^{j+1}$. Dividing by the lower bound gives $\E s^2\le C$. In particular the speed of the average trajectory is bounded, and $\Cov(U_y/r)\le C I$.
+
+\itemhead{Spread.} Given any unit vector $u\in T_x M$, consider the two balls of radius $r/8$ centred at
+\[
+                            \exp_x(\pm ru).
+\]
+Each sixteenfold dilation contains $B(x,r)$. Thus each ball has mass at least $D^{-4}m_r$. Both lie where $s\le9/8$, so the cutoff is one, the Gaussian is bounded below, and each ball has conditional probability at least a fixed $b>0$.
+
+On a sufficiently small neighbourhood the differential of $\exp_x^{-1}$ has norm at most two. Apply this to the short minimizing segments from the two centres to points of their balls. The projections of $U_y/r$ onto $u$ lie within $1/4$ of opposite unit values. For independent copies $Z,Z'$ of that scalar projection,
+\[
+                \operatorname{Var} Z
+               =\tfrac12\E (Z-Z')^2\ge b^2(3/2)^2 .
+\]
+Since $u$ was arbitrary, for some $0<c\le1/2$ we have
+\[
+                        c I\le\Cov(U_y/r)\le C I.                 \tag{1}
+\]
+
+\newsect{4}{Saving a power}
+
+Fix $x$ and define $m=\E U_y(x)$. Differentiate the quotient for $v_r$ covariantly in $x$. With $(a\otimes b)w=a\,b(w)$ for a vector $a$ and a covector $b$,
+\[
+       r\nabla v_r=\E\nabla U_y+
+        \frac{\int(U_y-m)\otimes\dd_x K_r(y,x)\,\dd\mu(y)}
+             {\rho_r(x)}.
+\]
+The first term is $I+O(r)$ since $\E d(x,y)\le C r$. There are three terms when the differential hits the factors of the kernel.
+
+\itemhead{Gaussian.} Differentiating just this factor multiplies the kernel by the covector corresponding to $-U_y/r^2$. Its contribution to the quotient is therefore exactly
+\[
+                       -\Cov(U_y/r).
+\]
+
+\itemhead{Jacobian.} The logarithmic derivative of $J$ is bounded, while $\E|U_y-m|\le C r$. Thus its contribution is $O(r)$.
+
+\itemhead{Cutoff.} The derivative has norm at most $C/(Ar)$ and is supported on $A\le s\le 2A$. On this set $|U_y-m|\le (2A+C)r$. Consequently the norm of this contribution is at most
+\[
+  C\frac{(2A+C)r}{Ar}e^{-A^2/2}
+                   \frac{\mu(B(x,4Ar))}{\mu(B(x,r))}
+      \le C' e^{-A^2/2}(4A)^{\log_2 D}.
+\]
+The extra factor of two in the outer radius avoids any issue with mass on a distance sphere. No estimate divides by the cutoff near its zero set.
+
+Choose $A$ so large that the last bound is at most $c/4$ in (1). Then choose $0<r_0\le1$ so small that the normal coordinate estimates apply and both $O(r)$ errors together cost at most $c/4$. For $\gamma=c/2$ and some $B\ge1$ we have proved
+\[
+ \begin{gathered}
+       |v_r|\le B,\qquad \norm{\nabla v_r}\le B/r,\\
+       \langle\nabla_w v_r,w\rangle\le(1-\gamma)|w|^2/r .
+ \end{gathered}                                                        \tag{2}
+\]
+The last estimate controls expansion in the direction of increasing scale.
+
+\newsect{5}{Limits in both directions}
+
+Write $\Phi_{s,t}$ for the flow from scale $s$ to scale $t$, and let
+\[
+                 F_s=\Phi_{s,r_0},\qquad H_s=\Phi_{r_0,s}.
+\]
+For a variation $w_r$ of a trajectory with the starting point, the variational equation gives
+\[
+      \frac{\dd}{\dd r}|w_r|^2=2\langle\nabla_{w_r}v_r,w_r\rangle.
+\]
+Integrate (2) in the two directions, and then use lengths of curves. With constants uniform over the doubling class,
+\[
+                \lip(F_s)\le C s^{-1+\gamma},\qquad
+                \lip(H_s)\le C s^{-B}.                              \tag{3}
+\]
+
+For $0<u\le s$, the intervening displacement is at most $Bs$. Use the two compositions
+\[
+       F_u=F_s\circ\Phi_{u,s},\qquad H_u=\Phi_{s,u}\circ H_s .
+\]
+For the first of these we need the forward Lipschitz estimate in (3). The second needs only the speed bound. Writing $d_\infty$ for the uniform distance between maps gives
+\[
+         d_\infty(F_s,F_u)\le C s^\gamma,\qquad
+         d_\infty(H_s,H_u)\le Bs.                                  \tag{4}
+\]
+This explains the strict inequality in the expansion exponent. It makes the first error tend to zero.
+
+The limits $F_0,H_0$ are continuous and inverse to each other, since both convergences are uniform on a compact space. The initial smoothing displacement is at most $2As$. Thus $\rho_s\,\dd\pv$ tends weakly to $\mu$ as $s\downarrow0$, and the continuous transport identities give
+\[
+                         (F_0)_*\mu=\rho_{r_0}\,\dd\pv .
+\]
+
+\itemhead{Power moduli.} At input distance $h>0$, bound the distance of the limiting images by twice the error in (4) plus the appropriate Lipschitz bound in (3) times $h$. For $F_0$ take $s=h$, obtaining exponent $\gamma$. For $H_0$ take $s=h^{1/(1+B)}$, obtaining exponent $1/(1+B)$. These choices work for all sufficiently small distances and the diameter bound covers the rest.
+
+\newsect{6}{Run a single step backwards}
+
+The terminal density $f=\rho_{r_0}$ is smooth. To send it to the constant $a=1/\pv(M)$ we want a smooth vector field of divergence $f-a$. One could take the gradient of a solution of the Poisson equation. Here one can use the same short geodesics a second time.
+
+\itemhead{Reversibility.} Write $\log_y x=\exp_y^{-1}x$. Taking mixed derivatives of $d(x,y)^2/2$ shows that
+\[
+          \langle D_x\log_y x[w],b\rangle_y
+         =\langle w,D_y\log_x y[b]\rangle_x
+\]
+for $w\in T_xM$ and $b\in T_yM$. These adjoint linear maps have equal absolute determinants, so $J(y,x)=J(x,y)$. Thus $K_r$ is symmetric and integrates to one in either variable. A random step starting with normalized volume leaves its law unchanged. Even the conditional mean velocity is then zero.
+
+\itemhead{The signed version.} For any smooth real $h$, take the density and the flux at scale $r$ starting with $h\,\dd\pv$. Denote the tangent-space probability of Section 2 by $\psi_x$. Symmetry and normal coordinates at $x$ give
+\[
+\begin{aligned}
+ P_r h(x)&=\int K_r(y,x)h(y)\,\dd\pv_y
+         =\int h(\exp_x(rz))\,\dd\psi_x(z),\\
+ Q_r h(x)&=\int \frac{U_y(x)}r K_r(y,x)h(y)\,\dd\pv_y\\
+         &=-\int z\,h(\exp_x(rz))\,\dd\psi_x(z).
+\end{aligned}
+\]
+The final expressions extend smoothly to $r=0$, with values $h$ and zero. In local smooth orthonormal frames, integration is over a fixed ball with fixed weights. Taking one derivative in a finite system of such charts gives $\norm{Q_r h}_{C^1}\le C\norm{h}_{C^1}$ uniformly down to zero.
+
+The test function argument of Section 2 gives $\partial_r P_r h+\divg Q_r h=0$. With $P=P_{r_0}$ we conclude
+\[
+  X=\int_0^{r_0}Q_r h\,\dd r
+           \quad\Longrightarrow\quad
+  \divg X=h-Ph,\qquad \norm{X}_{C^1}\le C\norm h_{C^1}.               \tag{5}
+\]
+
+\newsect{7}{The smooth adjustment}
+
+\itemhead{Solve $h-Ph=f-a$.} The operator $P$ preserves constants and integrals. For an integer $N>\operatorname{diam}(M)/r_0$, the continuous kernel of $P^N$ is strictly positive everywhere. Indeed one can join any two points by a minimizing geodesic, subdivide it into $N$ equal steps and perturb the intermediate points a little. Every step still has positive density.
+
+By compactness this kernel is bounded below by $\eps a$ for some $0<\eps<1$. Subtract the constant kernel $\eps a$. The remainder is positive with total mass $1-\eps$, so for every mean-zero $g$,
+\[
+             \norm{P^N g}_\infty\le(1-\eps)\norm g_\infty .
+\]
+Since $P$ contracts the supremum norm weakly, $h=\sum_{k\ge0}P^k(f-a)$ converges uniformly and solves the equation. From $k=1$ on, smoothing by the fixed kernel bounds every $C^j$ norm of a term by $C_j$ times the preceding supremum norm. Thus $h$ is smooth. In particular (5) supplies a linear choice of $X$ with
+\[
+             \divg X=f-a,\qquad \norm X_{C^1}\le C\norm{f-a}_{C^1}.
+\]
+
+\itemhead{Moser's construction.} The fixed kernel gives uniform derivative bounds for $f$. Doubling to a radius larger than the diameter gives a uniform positive lower bound on $\mu(B(x,r_0))$ and hence on $f$ by Section 3. Put
+\[
+       f_t=(1-t)f+t a,\qquad V_t=X/f_t,\qquad 0\le t\le1.
+\]
+Then $\partial_t f_t+\divg(f_t V_t)=0$. The velocity has uniformly bounded $C^1$ norm. Its flow from zero to one gives a uniformly bi-Lipschitz diffeomorphism $G_\mu$ taking $f\,\dd\pv$ to $\sigma$. We used only volume densities, so no orientation is needed.
+
+\itemhead{The map.} Take $T_\mu=H_0^\mu\circ G_\mu^{-1}$. This has the required pushforward and $T_\sigma=\id$ by Section 6. The path of $F_s$ from $s=r_0$ to $0$, followed by the adjustment, gives an isotopy to $T_\mu^{-1}$. Invert to get one to $T_\mu$. All steps commute with isometries $g$ by construction and uniqueness of flows, so $T_{g_*\mu}=gT_\mu g^{-1}$.
+
+\newsect{8}{Dependence on the measure}
+
+Let $\delta=W_1(\mu,\nu)$ be the infimum of the mean distance under couplings. Set $q=\log_2 D$, increase $B$ so $B>q$, and write $\beta=1/(1+B)$. At scale $r_0$, the kernel and its first derivatives in $x$ are uniformly Lipschitz in $y$. Testing against a coupling bounds the $C^1$ difference of terminal densities by $C\delta$. The linear bound in Section 7 and positivity of $f_t$ give the same uniform bound on the difference of adjustment velocities, hence also on $G_\mu,G_\nu$ and their inverses by the spatial Lipschitz estimate.
+
+\itemhead{Smaller scales.} The Lipschitz constants in $y$ of $K_r$ and $r^{-1}U_y K_r$ are at most $Cr^{-n-1}$. On the support, $|U_y|\le 2Ar$ and its first derivatives are bounded. Derivatives of the cutoff and Gaussian cost at most $C/r$. Test against a coupling again. By doubling up past the diameter and Section 3, $\rho_r^\mu\ge c' r^{q-n}$. Thus
+\[
+  |v_r^\mu-v_r^\nu|\le
+  \frac{|\rho_r^\mu v_r^\mu-\rho_r^\nu v_r^\nu|+
+              B|\rho_r^\mu-\rho_r^\nu|}{\rho_r^\mu}
+           \le C\delta r^{-q-1}.
+\]
+
+\itemhead{Compare flows.} Start at scale $u$ and finish at $t$. Follow the first flow to $z_r=\Phi_{u,r}^\mu(x)$, then the second to $\Phi_{r,t}^\nu(z_r)$. Varying the switch scale $r$ gives velocity $D\Phi_{r,t}^\nu|_{z_r}(v_r^\mu-v_r^\nu)(z_r)$ by the flow law. Integration in the two directions using (2) gives
+\[
+\begin{aligned}
+ d_\infty(F_s^\mu,F_s^\nu)&\le C\delta\int_s^{r_0}(r_0/r)^{1-\gamma}r^{-q-1}\,\dd r
+                      \le C'\delta s^{-q-1+\gamma},\\
+ d_\infty(H_s^\mu,H_s^\nu)&\le C\delta\int_s^{r_0}(r/s)^B r^{-q-1}\,\dd r
+                      \le C'\delta s^{-B}.
+\end{aligned}
+\]
+For small $\delta>0$ take $s=\delta^{1/(q+1)}$ and $s=\delta^\beta$ respectively, then apply (4). Compose with the adjustment, using the spatial $\beta$-Hölder bound for $H_0$ on the change in $G^{-1}$. Enlarging constants for large $\delta$ gives
+\[
+ d_\infty(T_\mu,T_\nu)\le C\delta^\beta,\qquad
+ d_\infty(T_\mu^{-1},T_\nu^{-1})\le C\delta^{\gamma/(q+1)} .
+\]
+
+\itemhead{Between two laws.} In particular $L_{\mu,\nu}=T_\nu\circ T_\mu^{-1}$ sends $\mu$ to $\nu$, with uniform spatial power bounds. It moves each point by at most $C\delta^\beta$, since $d_\infty(L_{\mu,\nu},\id)=d_\infty(T_\nu,T_\mu)$. These choices compose exactly, $L_{\nu,\lambda}\circ L_{\mu,\nu}=L_{\mu,\lambda}$, for any three probabilities in the same doubling class.
+\disclosure
+\end{document}

@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CantorPairs.Pairs
-  module: TopologyByExample.Spaces.CantorPairs
+  module: TopologyByExample.Spaces.CantorPairsCategory
 forms:
   subject: the space of two-point subsets of the Cantor set
 ---
@@ -23,4 +23,5 @@ The *cylinder of length $n$* of a point $x\in C$ is the set of all $y\in C$ with
 
 ## Description
 
-If the two members of a pair move towards the same point, the pair converges to every pair that contains this point. This makes the space [compact](compact.md), [locally compact](locally-compact.md) and [sequentially compact](sequentially-compact.md). It is [semiregular](semiregular.md), and [every path in it is constant](totally-path-disconnected.md). The pairs whose members agree in the first $n$ coordinates form a dense open set, and no pair belongs to all these sets, so the space is [not a Baire space](baire.md).
+If the two members of a pair move towards the same point, the pair converges to every pair that contains this point. This makes the space [compact](compact.md), [locally compact](locally-compact.md) and [sequentially compact](sequentially-compact.md). It is [semiregular](semiregular.md), and [every path in it is constant](totally-path-disconnected.md). The pairs whose members agree in the first $n$ coordinates form a dense open set, and no pair belongs to all these sets, so the space is [not a Baire space](baire.md). In fact it is
+[meagre in itself](second-category.md).

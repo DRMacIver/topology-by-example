@@ -1,0 +1,18 @@
+id: 2026-12-30-drmaciver-oscillating-pairs-and-monotone-normality
+date: "2026-12-30"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-30-1326-a520aa4e7
+head_snapshot: 2026-12-30-1504-74cb5ac69
+delta_bits_mature: 0.005998
+points: 17
+commit: "74cb5ac69"
+notes: >-
+  David R. MacIver directed the work that changed content between the two measurements
+  (Codex), #2591, #2595 to #2597, #2599, #2601 to #2606, #2608, #2622 and #2623, merged in
+  #2634: monotone normality, submetrizability, D-spaces, oscillating pairs, labelled
+  cylinders, a Luzin Boolean group, a twisted ray manifold and a square root of the Hilbert
+  cube. The counting method did not change.

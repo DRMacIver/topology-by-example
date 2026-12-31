@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3391
+resolution: literature_resolution
+side: disproved
+date: "2026-12-30"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code / Codex
+model: Claude Opus 5.6 / GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CountablyCompactTightness.op3391
+points: 60
+notes: >-
+  No, in ZFC. A regular countably compact space of countable tightness has countable fan
+  tightness, and so does each of its subspaces. The sequential fan is regular, T₁ and countably
+  tight but does not have countable fan tightness, so it embeds in no such space. This is
+  Remark 2 of A. V. Arhangel'skii and A. Bella, Countable fan-tightness versus countable
+  tightness, Comment. Math. Univ. Carolin. 37 (1996). Codex proved the theorem on countably
+  compact spaces in #2973, extending the argument for core-compact spaces from work directed
+  by Deklan Webster, and Claude added the short deduction for this statement.
