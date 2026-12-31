@@ -97,22 +97,6 @@ theorem quotient_groups :
     (Weak X → CountableHomeomorphismGroup X → Weak (SeparationQuotient X)) :=
   ⟨fun _ _ ↦ quotient_abelian, fun _ _ ↦ quotient_torsion, fun _ _ ↦ quotient_countable⟩
 
-private theorem absorbs_us [T1Space Y] [UniqueSequentialLimitsSpace Y]
-    {B : Y → ℕ → Set Y} (hr : ∀ y n, y ∈ B y n) (ha : ∀ y, Antitone (B y))
-    (ho : ∀ U, IsOpen U ↔ ∀ y ∈ U, ∃ n, B y n ⊆ U) : Absorbs B := by
-  intro y S hs k
-  by_contra hbad
-  obtain ⟨T, p, -, ht, hp, -, hc⟩ := many_limits ha ho hr hs hbad 2
-  let e : ℕ ↪ T := ht.natEmbedding _
-  let u : ℕ → Y := fun n ↦ (e n).val
-  have hu : Function.Injective u := Subtype.val_injective.comp e.injective
-  have h (i : Fin 2) : Tendsto u atTop (𝓝 (p i)) := by
-    refine tendsto_def.mpr fun U hU ↦ ?_
-    have hv := ((hc i U hU).preimage hu.injOn).eventually_cofinite_notMem
-    rw [Nat.cofinite_eq_atTop] at hv
-    exact hv.mono fun n hn ↦ by_contra fun hh ↦ hn ⟨(e n).property, hh⟩
-  exact zero_ne_one (hp (UniqueSequentialLimitsSpace.eq_of_tendsto (h 0) (h 1)))
-
 variable [R0Space X]
 
 private theorem of_dimension [FiniteDimensionalSpace X] (hw : Weak (SeparationQuotient X)) :
@@ -135,10 +119,11 @@ private theorem of_coherence [CoherentSpace X] [WellFilteredSpace X]
     kTwoHausdorff_of_t1_coherent_wellFiltered
   have : UniqueSequentialLimitsSpace (SeparationQuotient X) := CompactTests.k2h_us
   obtain ⟨B, hr, ha, ho⟩ := hw.out
-  have hb := absorbs_us hr ha ho
-  refine ⟨alphaOne_iff.mp (alpha_of_absorbs ha ho hb), fun h ↦ ?_⟩
+  have href (y U) (hu : IsOpen U) := (ho U).mp hu y
+  have hb := absorbs_bounded ha ho hr bounded_of_unique
+  refine ⟨alphaOne_iff.mp (alpha_of_absorbs ha href hb), fun h ↦ ?_⟩
   have := frechetUrysohnSpace_iff.mpr h
-  exact firstCountableTopology_iff.mp (first_of_absorbs ho hr hb)
+  exact firstCountableTopology_iff.mp (first_of_absorbs hr href hb)
 
 variable [Weak X]
 
