@@ -1,40 +1,40 @@
 {
   "schema_version": "2.0",
-  "generated": "2026-12-29",
+  "generated": "2026-12-31",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11735,
-  "total_modules": 87,
+  "total_problems": 11756,
+  "total_modules": 92,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
-      "A": 973,
-      "B": 5592,
+      "A": 976,
+      "B": 5610,
       "C": 5074
     },
     "by_logical_type": {
-      "Type C (Consistency)": 898,
-      "Type A (ZFC)": 10717,
-      "Type B (Conditional)": 120
+      "Type C (Consistency)": 904,
+      "Type A (ZFC)": 10731,
+      "Type B (Conditional)": 121
     },
     "by_provenance": {
-      "literature": 4894,
+      "literature": 4914,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
-      "classification": 471
+      "classification": 472
     },
     "by_wave": {
       "Core": 7480,
       "Wave 4 (Recent Progress/EGT/HSTT)": 638,
       "Wave 1 (OPIT I & II)": 1186,
       "Wave 3 (Monographs)": 1031,
-      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1400
+      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1421
     },
     "by_domain": {
       "set-theoretic-topology": {
         "label": "Set-Theoretic Topology",
-        "count": 1143
+        "count": 1149
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
@@ -46,7 +46,7 @@
       },
       "beta-nat-ultrafilters": {
         "label": "βℕ, ℕ*, Ultrafilters & MAD Families",
-        "count": 174
+        "count": 177
       },
       "topological-groups": {
         "label": "Topological Groups & Topological Algebra",
@@ -54,15 +54,15 @@
       },
       "cardinal-invariants-partitions": {
         "label": "Cardinal Invariants, Scattered Spaces & Partitions",
-        "count": 160
+        "count": 163
       },
       "selection-principles-reals": {
         "label": "Selection Principles & Special Sets of Reals",
-        "count": 289
+        "count": 296
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
-        "count": 1393
+        "count": 1395
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
@@ -508,6 +508,31 @@
         "wave": "Wave 1 (OPIT I & II)",
         "lean_module": "TopologyByExample.OpenProblems.RegularMcpQuestion",
         "count": 1
+      },
+      "Remainders": {
+        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+        "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Remainders",
+        "count": 3
+      },
+      "Gluing": {
+        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+        "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Gluing",
+        "count": 4
+      },
+      "Baire": {
+        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+        "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Baire",
+        "count": 7
+      },
+      "Cardinals": {
+        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+        "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Cardinals",
+        "count": 5
+      },
+      "CompactCovering": {
+        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+        "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.CompactCovering",
+        "count": 2
       }
     }
   },
@@ -532,6 +557,20 @@
       "problems_cited": 1,
       "status": "mined-cited",
       "note": "1 open problem(s) directly formalized and cited from this source."
+    },
+    {
+      "source_id": "basak-et-al-kurepa-2026",
+      "title": "Higher derived limits, Kurepa families and Chang’s Conjecture",
+      "problems_cited": 2,
+      "status": "mined-cited",
+      "note": "Question 5.3 asks for a general interval of cardinals and singles out ℵ₁-Kurepa families on ℵ_ω."
+    },
+    {
+      "source_id": "bergfalk-2024-higher-walks",
+      "title": "An introduction to higher walks",
+      "problems_cited": 1,
+      "status": "mined-cited",
+      "note": "Question 11.2 is represented here by the degree-two case with binary coefficients."
     },
     {
       "source_id": "bing-1951-metrization",
@@ -560,6 +599,13 @@
       "problems_cited": 3,
       "status": "mined-cited",
       "note": "3 open problem(s) directly formalized and cited from this source."
+    },
+    {
+      "source_id": "brian-dow-2019-small-cardinals",
+      "title": "Small cardinals and small Efimov spaces",
+      "problems_cited": 3,
+      "status": "mined-cited",
+      "note": "Questions 6.2–6.4 ask for three consistency results."
     },
     {
       "source_id": "cao-2016-wijsman-open-problems",
@@ -623,6 +669,13 @@
       "problems_cited": 3,
       "status": "mined-cited",
       "note": "3 open problem(s) directly formalized and cited from this source."
+    },
+    {
+      "source_id": "elekes-palfy-2026-universally-baire",
+      "title": "On various notions of universally Baire sets and reflection of non-Baire property in Cantor sets",
+      "problems_cited": 7,
+      "status": "mined-cited",
+      "note": "Questions 14.1–14.6 ask for ZFC separations and Question 14.9 asks about Cantor cube tests."
     },
     {
       "source_id": "ellentuck-1974-analytic-ramsey",
@@ -765,6 +818,13 @@
       "note": "4 open problem(s) directly formalized and cited from this source."
     },
     {
+      "source_id": "lambie-hanson-schrittesser-2026-almost-disjoint",
+      "title": "Generalized almost disjoint families and injective Banach spaces",
+      "problems_cited": 2,
+      "status": "mined-cited",
+      "note": "Question 4.3 gives two cardinal bounds for almost disjoint families on ℕ*."
+    },
+    {
       "source_id": "leiderman-morris-2017-separable-quotient-groups",
       "title": "The Separable Quotient Problem for Topological Groups",
       "problems_cited": 4,
@@ -777,6 +837,13 @@
       "problems_cited": 32,
       "status": "mined-cited",
       "note": "32 catalogue statements refer to this source, including Questions 2.3, 2.6, 3.7, 4.3 and 4.12 with separation assumptions."
+    },
+    {
+      "source_id": "lin-zhang-2024-point-countable-covers",
+      "title": "Recent Progress on Point-Countable Covers and Sequence-Covering Mappings",
+      "problems_cited": 2,
+      "status": "mined-cited",
+      "note": "Questions 32(2) and 40 use the survey’s network and separation conventions. Question 35 is already indexed under the 2015 survey."
     },
     {
       "source_id": "lipham-2018",
@@ -1365,6 +1432,13 @@
       "problems_cited": 1,
       "status": "mined-cited",
       "note": "1 open problem(s) directly formalized and cited from this source."
+    },
+    {
+      "source_id": "schachner-2026-locally-profinite",
+      "title": "Computational techniques for sheaf cohomology of locally profinite sets",
+      "problems_cited": 3,
+      "status": "mined-cited",
+      "note": "Question 6.2 gives three deleted products. Proposition 2.4 supplies the clopen formulation."
     },
     {
       "source_id": "simon-1971-rudin",
@@ -337101,6 +337175,684 @@
       "difficulty_reason": "A second measurable cardinal supplies a second ultrafilter in the known regular construction. The one-ultrafilter grid fails regularity at its extra point.",
       "literature_search": "A December 2026 search for regular MCP spaces from a single measurable cardinal found the bounds of Good and Knight but no decision of the regular variant.",
       "points": 60
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.RemainderFamilyTwoPowAlephOne",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Remainders",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/Remainders.lean",
+      "lean_line": 42,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Almost disjoint families of 2^{ℵ₁} regular open sets in ℕ*",
+      "domain": "beta-nat-ultrafilters",
+      "domain_label": "βℕ, ℕ*, Ultrafilters & MAD Families",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 84,
+      "tier": "B",
+      "statement_prose": "Does ZFC prove that ℕ* = βℕ ∖ ℕ has a family of cardinality 2^{ℵ₁} consisting of noncompact regular open sets such that any two distinct members have compact intersection?",
+      "standing_assumptions": [
+        "ℕ has the discrete topology and 𝔠 is the cardinality of ℝ.",
+        "A regular open set equals the interior of its closure in ℕ*."
+      ],
+      "origin_authors": [
+        "Chris Lambie-Hanson",
+        "David Schrittesser"
+      ],
+      "source_id": "lambie-hanson-schrittesser-2026-almost-disjoint",
+      "locator": "Question 4.3, first size, p. 10. See Definition 2.1.",
+      "axioms_or_forcing_note": "Theorem C gives the size 2^{ℵ₁} when the bounding number 𝔟 equals 𝔠. Under CH both sizes coincide.",
+      "status_notes": "The question asks for a family attaining the stated size. A bound on the supremum of the possible sizes alone would leave attainment open.",
+      "rank": 11739,
+      "id": "TBE-OP-11786",
+      "difficulty": "D3",
+      "difficulty_reason": "The construction in Theorem C uses the bounding number hypothesis. The question is whether it can be dispensed with.",
+      "bounty": 60,
+      "literature_search": "Lambie-Hanson and Schrittesser ask both size questions after Theorem C. A December 2026 search for subsequent results on almost disjoint regular open families in ℕ* found no ZFC decision."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.RemainderFamilyTwoPowContinuum",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Remainders",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/Remainders.lean",
+      "lean_line": 48,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Almost disjoint families of 2^{𝔠} regular open sets in ℕ*",
+      "domain": "beta-nat-ultrafilters",
+      "domain_label": "βℕ, ℕ*, Ultrafilters & MAD Families",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Does ZFC prove that ℕ* = βℕ ∖ ℕ has a family of cardinality 2^{𝔠} consisting of noncompact regular open sets such that any two distinct members have compact intersection?",
+      "standing_assumptions": [
+        "ℕ has the discrete topology and 𝔠 is the cardinality of ℝ.",
+        "A regular open set equals the interior of its closure in ℕ*."
+      ],
+      "origin_authors": [
+        "Chris Lambie-Hanson",
+        "David Schrittesser"
+      ],
+      "source_id": "lambie-hanson-schrittesser-2026-almost-disjoint",
+      "locator": "Question 4.3, second size, p. 10. See Definition 2.1.",
+      "axioms_or_forcing_note": "Theorem C gives the size 2^{ℵ₁} when the bounding number 𝔟 equals 𝔠. Under CH both sizes coincide.",
+      "status_notes": "The question asks for a family attaining the stated size. A bound on the supremum of the possible sizes alone would leave attainment open.",
+      "rank": 11740,
+      "id": "TBE-OP-11787",
+      "difficulty": "D3",
+      "difficulty_reason": "The construction in Theorem C uses the bounding number hypothesis. Even its conclusion gives only the smaller target when the two powers differ.",
+      "bounty": 60,
+      "literature_search": "Lambie-Hanson and Schrittesser ask both size questions after Theorem C. A December 2026 search for subsequent results on almost disjoint regular open families in ℕ* found no ZFC decision."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.FortCubeGluing122",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Gluing",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/Gluing.lean",
+      "lean_line": 61,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Clopen gluing on the deleted Fort cube with factor sizes (ℵ₁, ℵ₂, ℵ₂)",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Form X by taking the product of the one-point compactifications of three discrete spaces of sizes (ℵ₁, ℵ₂, ℵ₂) and deleting the all-infinity point. Let Uᵢ be the set where coordinate i differs from the added point. For i < j choose Cᵢⱼ clopen in Uᵢ ∩ Uⱼ so that each point of the triple intersection belongs to zero or two of the Cᵢⱼ. Consider the assertion that for every such choice there are sets Bᵢ clopen in Uᵢ with Cᵢⱼ = (Bᵢ △ Bⱼ) ∩ Uᵢ ∩ Uⱼ for every i < j. Is this assertion consistent with ZFC? Is its negation consistent with ZFC?",
+      "standing_assumptions": [
+        "Clopenness is relative to the indicated chart or overlap. The symbol △ denotes symmetric difference."
+      ],
+      "origin_authors": [
+        "Mark Schachner"
+      ],
+      "source_id": "schachner-2026-locally-profinite",
+      "locator": "Question 6.2, p. 23, (ℵ₁, ℵ₂, ℵ₂). See Proposition 2.4.",
+      "axioms_or_forcing_note": "The two consistency questions concern the same assertion. Its negation asks for a compatible triple that cannot be obtained from any choice of the three Bᵢ.",
+      "status_notes": "Schachner asks about H¹(X, ℤ/2). For the coordinate cover introduced after Remark 2.2 and used in Proposition 2.4, the parity condition expresses the cocycle equation and the gluing assertion expresses vanishing.",
+      "rank": 11741,
+      "id": "TBE-OP-11788",
+      "bounty": 60,
+      "literature_search": "Schachner lists these cases in Question 6.2 of the October 2026 revision. A December 2026 search for later calculations on these deleted products found no answer to the listed consistency questions."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.FortCubeGluing222",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Gluing",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/Gluing.lean",
+      "lean_line": 66,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Clopen gluing on the deleted Fort cube with factor sizes (ℵ₂, ℵ₂, ℵ₂)",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Form X by taking the product of the one-point compactifications of three discrete spaces of sizes (ℵ₂, ℵ₂, ℵ₂) and deleting the all-infinity point. Let Uᵢ be the set where coordinate i differs from the added point. For i < j choose Cᵢⱼ clopen in Uᵢ ∩ Uⱼ so that each point of the triple intersection belongs to zero or two of the Cᵢⱼ. Consider the assertion that for every such choice there are sets Bᵢ clopen in Uᵢ with Cᵢⱼ = (Bᵢ △ Bⱼ) ∩ Uᵢ ∩ Uⱼ for every i < j. Is this assertion consistent with ZFC? Is its negation consistent with ZFC?",
+      "standing_assumptions": [
+        "Clopenness is relative to the indicated chart or overlap. The symbol △ denotes symmetric difference."
+      ],
+      "origin_authors": [
+        "Mark Schachner"
+      ],
+      "source_id": "schachner-2026-locally-profinite",
+      "locator": "Question 6.2, p. 23, (ℵ₂, ℵ₂, ℵ₂). See Proposition 2.4.",
+      "axioms_or_forcing_note": "The two consistency questions concern the same assertion. Its negation asks for a compatible triple that cannot be obtained from any choice of the three Bᵢ.",
+      "status_notes": "Schachner asks about H¹(X, ℤ/2). For the coordinate cover introduced after Remark 2.2 and used in Proposition 2.4, the parity condition expresses the cocycle equation and the gluing assertion expresses vanishing.",
+      "rank": 11742,
+      "id": "TBE-OP-11789",
+      "bounty": 60,
+      "literature_search": "Schachner lists these cases in Question 6.2 of the October 2026 revision. A December 2026 search for later calculations on these deleted products found no answer to the listed consistency questions."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.FortCubeGluing123",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Gluing",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/Gluing.lean",
+      "lean_line": 72,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Consistency of clopen gluing on the deleted Fort cube with factor sizes (ℵ₁, ℵ₂, ℵ₃)",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Form X by taking the product of the one-point compactifications of three discrete spaces of sizes (ℵ₁, ℵ₂, ℵ₃) and deleting the all-infinity point. Let Uᵢ be the set where coordinate i differs from the added point. For i < j choose Cᵢⱼ clopen in Uᵢ ∩ Uⱼ so that each point of the triple intersection belongs to zero or two of the Cᵢⱼ. Is it consistent that for every such choice there are sets Bᵢ clopen in Uᵢ with Cᵢⱼ = (Bᵢ △ Bⱼ) ∩ Uᵢ ∩ Uⱼ for every i < j?",
+      "standing_assumptions": [
+        "Clopenness is relative to the indicated chart or overlap. The symbol △ denotes symmetric difference."
+      ],
+      "origin_authors": [
+        "Mark Schachner"
+      ],
+      "source_id": "schachner-2026-locally-profinite",
+      "locator": "Question 6.2, p. 23, (ℵ₁, ℵ₂, ℵ₃). See Proposition 2.4.",
+      "axioms_or_forcing_note": "The requested model has gluing. By Schachner’s Theorem A, gluing fails for this tuple whenever 2^{ℵ₁} ≥ ℵ₃.",
+      "status_notes": "Schachner asks about H¹(X, ℤ/2). For the coordinate cover introduced after Remark 2.2 and used in Proposition 2.4, the parity condition expresses the cocycle equation and the gluing assertion expresses vanishing.",
+      "rank": 11743,
+      "id": "TBE-OP-11790",
+      "model_question": "consistent",
+      "bounty": 60,
+      "literature_search": "Schachner lists these cases in Question 6.2 of the October 2026 revision. A December 2026 search for later calculations on these deleted products found no answer to the listed consistency questions."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.PolishBaireNotTopologicalBaire",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Baire",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/Baire.lean",
+      "lean_line": 65,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "A ZFC separation of universal Baireness for Polish domains from that for arbitrary topological domains",
+      "domain": "selection-principles-reals",
+      "domain_label": "Selection Principles & Special Sets of Reals",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Does ZFC prove that there are a Polish space X and a subset A such that every continuous map from a Polish space to X pulls A back to a set with the Baire property, yet some continuous map from a topological space to X pulls A back to a set without the Baire property?",
+      "standing_assumptions": [
+        "A subset has the Baire property if its symmetric difference with some open set is meagre.",
+        "The domain of the failing map need not satisfy any separation axiom."
+      ],
+      "origin_authors": [
+        "Márton Elekes",
+        "Máté Pálfy"
+      ],
+      "source_id": "elekes-palfy-2026-universally-baire",
+      "locator": "Question 14.1, p. 49",
+      "axioms_or_forcing_note": "Theorem 4.8 supplies examples under CH. The question asks for existence in ZFC alone.",
+      "status_notes": "Elekes and Pálfy ask for the set and the ambient Polish space together.",
+      "rank": 11744,
+      "id": "TBE-OP-11791",
+      "difficulty": "D3",
+      "difficulty_reason": "The examples in Theorem 4.8 use CH. A ZFC construction must give the separation without that cardinal arithmetic assumption.",
+      "bounty": 60,
+      "literature_search": "Elekes and Pálfy ask this in §14 of the November 2026 revision. A December 2026 search for follow-ups on their universal Baireness questions found no resolution."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.CompactHausdorffBaireNotTopologicalBaire",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Baire",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/Baire.lean",
+      "lean_line": 71,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "A ZFC separation of universal Baireness for compact Hausdorff domains from that for arbitrary topological domains",
+      "domain": "selection-principles-reals",
+      "domain_label": "Selection Principles & Special Sets of Reals",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Does ZFC prove that there are a Polish space X and a subset A such that every continuous map from a compact Hausdorff space to X pulls A back to a set with the Baire property, yet some continuous map from a topological space to X pulls A back to a set without the Baire property?",
+      "standing_assumptions": [
+        "A subset has the Baire property if its symmetric difference with some open set is meagre.",
+        "The domain of the failing map need not satisfy any separation axiom."
+      ],
+      "origin_authors": [
+        "Márton Elekes",
+        "Máté Pálfy"
+      ],
+      "source_id": "elekes-palfy-2026-universally-baire",
+      "locator": "Question 14.2, p. 49",
+      "axioms_or_forcing_note": "Theorem 4.8 supplies examples under CH. The question asks for existence in ZFC alone.",
+      "status_notes": "Claim 4.6 allows compact Hausdorff domains in place of compact domains for Polish targets.",
+      "rank": 11745,
+      "id": "TBE-OP-11792",
+      "difficulty": "D3",
+      "difficulty_reason": "The examples in Theorem 4.8 use CH. A ZFC construction must give the separation without that cardinal arithmetic assumption.",
+      "bounty": 60,
+      "literature_search": "Elekes and Pálfy ask this in §14 of the November 2026 revision. A December 2026 search for follow-ups on their universal Baireness questions found no resolution."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.CompactMetrizableBaireNotCompactHausdorffBaire",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Baire",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/Baire.lean",
+      "lean_line": 77,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "A ZFC separation of universal Baireness for compact metrizable domains from that for compact Hausdorff domains",
+      "domain": "selection-principles-reals",
+      "domain_label": "Selection Principles & Special Sets of Reals",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Does ZFC prove that there are a Polish space X and a subset A such that every continuous map from a compact metrizable space to X pulls A back to a set with the Baire property, yet some continuous map from a compact Hausdorff space to X pulls A back to a set without the Baire property?",
+      "standing_assumptions": [
+        "A subset has the Baire property if its symmetric difference with some open set is meagre."
+      ],
+      "origin_authors": [
+        "Márton Elekes",
+        "Máté Pálfy"
+      ],
+      "source_id": "elekes-palfy-2026-universally-baire",
+      "locator": "Question 14.3, p. 49",
+      "axioms_or_forcing_note": "Theorem 4.8 supplies examples under CH. The question asks for existence in ZFC alone.",
+      "status_notes": "Claim 4.6 allows compact Hausdorff domains in place of compact domains for Polish targets.",
+      "rank": 11746,
+      "id": "TBE-OP-11793",
+      "difficulty": "D3",
+      "difficulty_reason": "The examples in Theorem 4.8 use CH. A ZFC construction must give the separation without that cardinal arithmetic assumption.",
+      "bounty": 60,
+      "literature_search": "Elekes and Pálfy ask this in §14 of the November 2026 revision. A December 2026 search for follow-ups on their universal Baireness questions found no resolution."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.PolishBaireNotCompactHausdorffBaire",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Baire",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/Baire.lean",
+      "lean_line": 83,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "A ZFC separation of universal Baireness for Polish domains from that for compact Hausdorff domains",
+      "domain": "selection-principles-reals",
+      "domain_label": "Selection Principles & Special Sets of Reals",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Does ZFC prove that there are a Polish space X and a subset A such that every continuous map from a Polish space to X pulls A back to a set with the Baire property, yet some continuous map from a compact Hausdorff space to X pulls A back to a set without the Baire property?",
+      "standing_assumptions": [
+        "A subset has the Baire property if its symmetric difference with some open set is meagre."
+      ],
+      "origin_authors": [
+        "Márton Elekes",
+        "Máté Pálfy"
+      ],
+      "source_id": "elekes-palfy-2026-universally-baire",
+      "locator": "Question 14.4, p. 49",
+      "axioms_or_forcing_note": "Theorem 4.8 supplies examples under CH. The question asks for existence in ZFC alone.",
+      "status_notes": "Claim 4.6 allows compact Hausdorff domains in place of compact domains for Polish targets.",
+      "rank": 11747,
+      "id": "TBE-OP-11794",
+      "difficulty": "D3",
+      "difficulty_reason": "The examples in Theorem 4.8 use CH. A ZFC construction must give the separation without that cardinal arithmetic assumption.",
+      "bounty": 60,
+      "literature_search": "Elekes and Pálfy ask this in §14 of the November 2026 revision. A December 2026 search for follow-ups on their universal Baireness questions found no resolution."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.CompactHausdorffBaireNotPolishBaire",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Baire",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/Baire.lean",
+      "lean_line": 89,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "A ZFC separation of universal Baireness for compact Hausdorff domains from that for Polish domains",
+      "domain": "selection-principles-reals",
+      "domain_label": "Selection Principles & Special Sets of Reals",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Does ZFC prove that there are a Polish space X and a subset A such that every continuous map from a compact Hausdorff space to X pulls A back to a set with the Baire property, yet some continuous map from a Polish space to X pulls A back to a set without the Baire property?",
+      "standing_assumptions": [
+        "A subset has the Baire property if its symmetric difference with some open set is meagre."
+      ],
+      "origin_authors": [
+        "Márton Elekes",
+        "Máté Pálfy"
+      ],
+      "source_id": "elekes-palfy-2026-universally-baire",
+      "locator": "Question 14.5, p. 49",
+      "axioms_or_forcing_note": "Theorem 4.8 supplies examples under CH. The question asks for existence in ZFC alone.",
+      "status_notes": "Claim 4.6 allows compact Hausdorff domains in place of compact domains for Polish targets.",
+      "rank": 11748,
+      "id": "TBE-OP-11795",
+      "difficulty": "D3",
+      "difficulty_reason": "The examples in Theorem 4.8 use CH. A ZFC construction must give the separation without that cardinal arithmetic assumption.",
+      "bounty": 60,
+      "literature_search": "Elekes and Pálfy ask this in §14 of the November 2026 revision. A December 2026 search for follow-ups on their universal Baireness questions found no resolution."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.CompactMetrizableBaireNotTopologicalBaire",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Baire",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/Baire.lean",
+      "lean_line": 95,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "A ZFC separation of universal Baireness for compact metrizable domains from that for arbitrary topological domains",
+      "domain": "selection-principles-reals",
+      "domain_label": "Selection Principles & Special Sets of Reals",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Does ZFC prove that there are a Polish space X and a subset A such that every continuous map from a compact metrizable space to X pulls A back to a set with the Baire property, yet some continuous map from a topological space to X pulls A back to a set without the Baire property?",
+      "standing_assumptions": [
+        "A subset has the Baire property if its symmetric difference with some open set is meagre.",
+        "The domain of the failing map need not satisfy any separation axiom."
+      ],
+      "origin_authors": [
+        "Márton Elekes",
+        "Máté Pálfy"
+      ],
+      "source_id": "elekes-palfy-2026-universally-baire",
+      "locator": "Question 14.6, p. 49",
+      "axioms_or_forcing_note": "Theorem 4.8 supplies examples under CH. The question asks for existence in ZFC alone.",
+      "status_notes": "Elekes and Pálfy ask for the set and the ambient Polish space together.",
+      "rank": 11749,
+      "id": "TBE-OP-11796",
+      "difficulty": "D3",
+      "difficulty_reason": "The examples in Theorem 4.8 use CH. A ZFC construction must give the separation without that cardinal arithmetic assumption.",
+      "bounty": 60,
+      "literature_search": "Elekes and Pálfy ask this in §14 of the November 2026 revision. A December 2026 search for follow-ups on their universal Baireness questions found no resolution."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.CompactHausdorffBaireIffCantorCubeBaire",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Baire",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/Baire.lean",
+      "lean_line": 101,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Testing compact universal Baireness on Cantor cubes",
+      "domain": "selection-principles-reals",
+      "domain_label": "Selection Principles & Special Sets of Reals",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Let X be Polish and A ⊆ X. Do all continuous maps into X from compact Hausdorff spaces pull A back to a set with the Baire property if and only if all continuous maps into X from Cantor cubes do?",
+      "standing_assumptions": [
+        "A subset has the Baire property if its symmetric difference with some open set is meagre.",
+        "The cubes are products of arbitrarily many copies of the discrete two-point space."
+      ],
+      "origin_authors": [
+        "Márton Elekes",
+        "Máté Pálfy"
+      ],
+      "source_id": "elekes-palfy-2026-universally-baire",
+      "locator": "Question 14.9, p. 49",
+      "axioms_or_forcing_note": "The question asks for an equivalence in ZFC.",
+      "status_notes": "Claim 4.6 permits the compact Hausdorff formulation. The cube tests include uncountable products.",
+      "rank": 11750,
+      "id": "TBE-OP-11797",
+      "difficulty": "D3",
+      "difficulty_reason": "Every cube is compact Hausdorff. The converse requires the cube tests to detect failures on all compact Hausdorff domains.",
+      "bounty": 60,
+      "literature_search": "Elekes and Pálfy ask this in §14 of the November 2026 revision. A December 2026 search for follow-ups on their universal Baireness questions found no resolution."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.OpenSplittingLtMinNoConvSeqWeight",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Cardinals",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/Cardinals.lean",
+      "lean_line": 46,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Can the open splitting number be smaller than 𝔷?",
+      "domain": "cardinal-invariants-partitions",
+      "domain_label": "Cardinal Invariants, Scattered Spaces & Partitions",
+      "provenance": "literature",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 86,
+      "tier": "A",
+      "statement_prose": "Is it consistent, relative to large cardinals, that 𝔰(ℝ) < 𝔷?",
+      "standing_assumptions": [
+        "The open splitting number 𝔰(ℝ) is the least size of a family of open subsets of ℝ such that every infinite A ⊆ ℝ has both A ∩ U and A ∖ U infinite for some member U.",
+        "Write 𝔷 for the least weight of an infinite compact Hausdorff space without nontrivial convergent sequences."
+      ],
+      "origin_authors": [
+        "Will Brian",
+        "Alan Dow"
+      ],
+      "source_id": "brian-dow-2019-small-cardinals",
+      "locator": "Question 6.2, p. 31",
+      "axioms_or_forcing_note": "The authors allow large cardinals for the requested consistency result.",
+      "status_notes": "The comparison concerns weights of compact spaces with no nontrivial convergent sequences. Merely failing to be sequential is a weaker condition.",
+      "rank": 11751,
+      "id": "TBE-OP-11798",
+      "model_question": "consistent",
+      "bounty": 180,
+      "literature_search": "Brian and Dow pose the consistency question in §6. A December 2026 search for results on the open splitting number and small Efimov spaces found no answer to this question."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.OpenSplittingCountableCofinality",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Cardinals",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/Cardinals.lean",
+      "lean_line": 50,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Countable cofinality of the open splitting number",
+      "domain": "cardinal-invariants-partitions",
+      "domain_label": "Cardinal Invariants, Scattered Spaces & Partitions",
+      "provenance": "literature",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that the cofinality of 𝔰(ℝ) is ℵ₀?",
+      "standing_assumptions": [
+        "The open splitting number 𝔰(ℝ) is the least size of a family of open subsets of ℝ such that every infinite A ⊆ ℝ has both A ∩ U and A ∖ U infinite for some member U."
+      ],
+      "origin_authors": [
+        "Will Brian",
+        "Alan Dow"
+      ],
+      "source_id": "brian-dow-2019-small-cardinals",
+      "locator": "Question 6.3, p. 31",
+      "axioms_or_forcing_note": "The requested model must have countable cofinality for the open splitting number.",
+      "status_notes": "Brian and Dow give three lower bounds for 𝔰(ℝ), namely 𝔰, cov(ℳ) and 𝔟. Theorem 3.1 gives cov(ℳ), the covering number of the meagre ideal, despite the notation non(ℳ) on p. 32.",
+      "rank": 11752,
+      "id": "TBE-OP-11799",
+      "model_question": "consistent",
+      "bounty": 60,
+      "literature_search": "Brian and Dow pose the consistency question in §6. A December 2026 search for results on the open splitting number and small Efimov spaces found no answer to this question."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.NullUniformityLtMinNoConvSeqWeight",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Cardinals",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/Cardinals.lean",
+      "lean_line": 56,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Can the uniformity of the null ideal be smaller than 𝔷?",
+      "domain": "cardinal-invariants-partitions",
+      "domain_label": "Cardinal Invariants, Scattered Spaces & Partitions",
+      "provenance": "literature",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that non(𝒩) < 𝔷?",
+      "standing_assumptions": [
+        "Here non(𝒩) is the least cardinality of a subset of ℝ with positive Lebesgue outer measure.",
+        "Write 𝔷 for the least weight of an infinite compact Hausdorff space without nontrivial convergent sequences."
+      ],
+      "origin_authors": [
+        "Will Brian",
+        "Alan Dow"
+      ],
+      "source_id": "brian-dow-2019-small-cardinals",
+      "locator": "Question 6.4, p. 32",
+      "axioms_or_forcing_note": "The requested model must satisfy the strict inequality.",
+      "status_notes": "In the discussion following Question 6.4 the authors explain why the Laver model, where 𝔷 = ℵ₁, does not give this inequality.",
+      "rank": 11753,
+      "id": "TBE-OP-11800",
+      "model_question": "consistent",
+      "bounty": 60,
+      "literature_search": "Brian and Dow pose the consistency question in §6. A December 2026 search for results on the open splitting number and small Efimov spaces found no answer to this question."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.CompactCoveringImageHasPointCountableKCover",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.CompactCovering",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/CompactCovering.lean",
+      "lean_line": 40,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Point-countable k-covers by subspaces with countable k-networks",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "Let f be a continuous compact-covering surjection with separable fibres from a locally separable metric space onto a Hausdorff space X. Does X have a point-countable cover by subspaces with countable k-networks such that every compact subset of X is covered by finitely many members?",
+      "standing_assumptions": [
+        "Compact-covering means that every compact subset of the range is the image of a compact subset of the domain.",
+        "A k-network allows each compact subset of an open set to be covered by finitely many members whose union lies in that open set."
+      ],
+      "origin_authors": [
+        "Shou Lin",
+        "Jing Zhang"
+      ],
+      "source_id": "lin-zhang-2024-point-countable-covers",
+      "locator": "Question 32(2), §5, p. 12. See also Question 4.9(2) in the 2015 survey.",
+      "axioms_or_forcing_note": "ZFC question. The covering subspaces need only have a countable k-network.",
+      "status_notes": "TBE-OP-4372 required regular covering subspaces. Its counterexample is second countable and itself has a countable k-network, so it does not settle the survey’s question.",
+      "rank": 11754,
+      "id": "TBE-OP-11801",
+      "follow_up_to": "TBE-OP-4372",
+      "bounty": 60,
+      "literature_search": "The 2024 survey restates the question from arXiv:1512.08686. A December 2026 search on compact-covering maps and the relevant network conditions found no ZFC decision under the survey’s assumptions."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.HausdorffClosedMapSnNetworkCompactCovering",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.CompactCovering",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/CompactCovering.lean",
+      "lean_line": 50,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Compact-covering closed maps from regular Hausdorff spaces with a σ-point-discrete sn-network",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "Let X be a regular Hausdorff space with a σ-point-discrete sn-network. For every continuous closed surjection f from X onto a Hausdorff space Y, must each compact subset of Y be the image of some compact subset of X?",
+      "standing_assumptions": [
+        "Both spaces are Hausdorff.",
+        "An sn-network assigns to each x a nonempty family of sets containing x, directed downwards by inclusion. Each neighbourhood of x contains a member of the family, and every sequence converging to x is eventually in each member.",
+        "The sn-network is a countable union of point-discrete families. A family is point-discrete if choosing one point from each nonempty member always gives a closed discrete set."
+      ],
+      "origin_authors": [
+        "Shou Lin",
+        "Jing Zhang"
+      ],
+      "source_id": "lin-zhang-2024-point-countable-covers",
+      "locator": "Question 40, §6, p. 14. See also Question 5.5 in the 2015 survey.",
+      "axioms_or_forcing_note": "The ZFC question remains after the affirmative result under CH.",
+      "status_notes": "TBE-OP-4371 omits the survey’s Hausdorff assumptions. Its proof under CH applies here too. A counterexample to the survey must have a Hausdorff range.",
+      "rank": 11755,
+      "id": "TBE-OP-11802",
+      "follow_up_to": "TBE-OP-4371",
+      "difficulty": "D3",
+      "difficulty_reason": "The proof under CH uses a countable trace argument. Removing CH while retaining the compact lifting conclusion is the gap.",
+      "bounty": 60,
+      "literature_search": "The 2024 survey restates the question from arXiv:1512.08686. A December 2026 search on compact-covering maps and the relevant network conditions found no ZFC decision under the survey’s assumptions."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.CofinalAlephOneKurepaOnAlephOmega",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Cardinals",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/Cardinals.lean",
+      "lean_line": 72,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "A cofinal ℵ₁-Kurepa family on ℵ_ω",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Does ZFC prove the existence of a family 𝓕 of subsets of ℵ_ω, each of size at most ℵ₁, such that every A ⊆ ℵ_ω of size at most ℵ₁ lies inside some member of 𝓕 and the set of traces {F ∩ A | F ∈ 𝓕} has size at most ℵ₁ for each such A?",
+      "standing_assumptions": [
+        "The trace bound applies separately to each A. There is no prescribed size for the whole family."
+      ],
+      "origin_authors": [
+        "Dianthe Basak",
+        "Matteo Casarosa",
+        "Chris Lambie-Hanson",
+        "Pedro Marun",
+        "Boban Veličković",
+        "Alessandro Vignati"
+      ],
+      "source_id": "basak-et-al-kurepa-2026",
+      "locator": "Question 5.3, p. 35, highlighted case. See Definition 3.1.",
+      "axioms_or_forcing_note": "Corollary 3.16 gives existence under CH in this case.",
+      "status_notes": "The authors single out κ = ℵ₁ and θ = ℵ_ω in their discussion of Chang’s conjecture.",
+      "rank": 11756,
+      "id": "TBE-OP-11803",
+      "difficulty": "D3",
+      "difficulty_reason": "The proof under CH does not cover the case when there are more than ℵ₁ countable subsets of ℵ₁.",
+      "bounty": 60,
+      "literature_search": "Basak and coauthors ask this in Question 5.3. A December 2026 search for subsequent results on cofinal Kurepa families at these cardinals found no ZFC decision."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.CofinalKurepaBelowIteratedSuccessor",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Cardinals",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/Cardinals.lean",
+      "lean_line": 78,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Cofinal κ-Kurepa families below the κ-fold successor of κ",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 87,
+      "tier": "A",
+      "statement_prose": "Let κ be an infinite regular cardinal and let κ ≤ θ < κ^{+κ}. Does ZFC prove the existence of a family 𝓕 of subsets of θ, each of size at most κ, such that every A ⊆ θ of size at most κ lies inside some member of 𝓕 and the set of traces {F ∩ A | F ∈ 𝓕} has size at most κ for each such A?",
+      "standing_assumptions": [
+        "The upper endpoint κ^{+κ} is obtained by iterating cardinal successor κ times, taking suprema at limit stages.",
+        "The trace bound applies separately to each A. There is no prescribed size for the whole family."
+      ],
+      "origin_authors": [
+        "Dianthe Basak",
+        "Matteo Casarosa",
+        "Chris Lambie-Hanson",
+        "Pedro Marun",
+        "Boban Veličković",
+        "Alessandro Vignati"
+      ],
+      "source_id": "basak-et-al-kurepa-2026",
+      "locator": "Question 5.3, p. 35, general case. See Definition 3.1.",
+      "axioms_or_forcing_note": "Corollary 3.16 gives existence under κ^{<κ} = κ throughout this interval.",
+      "status_notes": "The question asks for the entire interval for each regular κ, including singular values of θ.",
+      "rank": 11757,
+      "id": "TBE-OP-11804",
+      "difficulty": "D3",
+      "difficulty_reason": "Corollary 3.16 uses a cardinal arithmetic hypothesis to obtain the trace bound. The question asks whether regularity alone suffices.",
+      "bounty": 180,
+      "literature_search": "Basak and coauthors ask this in Question 5.3. A December 2026 search for subsequent results on cofinal Kurepa families at these cardinals found no ZFC decision."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.NontrivialBinaryTwoCoherentOmegaTwo",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Gluing",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/Gluing.lean",
+      "lean_line": 99,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "A nontrivial binary 2-coherent family on ω₂",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 89,
+      "tier": "A",
+      "statement_prose": "Does ZFC prove that one can choose functions f_{αβ} from α to ℤ/2 for every α < β < ω₂ with the following two properties? For every α < β < γ < ω₂, the equation f_{αβ}(ξ) + f_{βγ}(ξ) = f_{αγ}(ξ) holds for all but finitely many ξ < α. There is no family of functions g_α from α to ℤ/2 for α < ω₂ such that for every α < β < ω₂ the equation f_{αβ}(ξ) = g_α(ξ) + g_β(ξ) holds for all but finitely many ξ < α.",
+      "standing_assumptions": [
+        "Addition is modulo two. Each comparison is on the smallest initial segment, and its finite exceptional set may depend on the indices."
+      ],
+      "origin_authors": [
+        "Jeffrey Bergfalk"
+      ],
+      "source_id": "bergfalk-2024-higher-walks",
+      "locator": "Question 11.2, p. 53, degree two with coefficients ℤ/2",
+      "axioms_or_forcing_note": "Bergfalk and Lambie-Hanson obtain nonvanishing under V = L (arXiv:1902.02736, Corollary 3.27). The question asks for a ZFC proof.",
+      "status_notes": "Bergfalk treats arbitrary fixed degrees greater than one and also asks about integer coefficients. The formulation by coherent families uses Definition 7.1 and Theorem 7.2 of arXiv:2008.03386.",
+      "rank": 11758,
+      "id": "TBE-OP-11805",
+      "difficulty": "D4",
+      "difficulty_reason": "Bergfalk explains in arXiv:2008.03386, pp. 34–35, that the passage to small coefficients preserves coherence in higher degrees but the argument for nontriviality no longer goes through. The construction retaining nontriviality uses a larger coefficient group.",
+      "bounty": 360,
+      "literature_search": "Bergfalk asks Question 11.2 for each degree greater than one. A December 2026 search for nonvanishing and binary coherent families on ω₂ found no ZFC decision for this coefficient group."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CondensedTopology.RowFiniteRemainderDoubleCoversOfCH",
+      "lean_module": "TopologyByExample.OpenProblems.CondensedTopology.Remainders",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CondensedTopology/Remainders.lean",
+      "lean_line": 74,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Double covers of the row-finite part of a Stone–Čech remainder under CH",
+      "domain": "beta-nat-ultrafilters",
+      "domain_label": "βℕ, ℕ*, Ultrafilters & MAD Families",
+      "provenance": "classification",
+      "logical_type": "Type B (Conditional)",
+      "importance_score": 79,
+      "tier": "B",
+      "statement_prose": "Assume the continuum hypothesis. For each infinite set Λ, give D = ℕ × Λ the discrete topology. Call A ⊆ D row-finite if A meets each row {n} × Λ in a finite set. Let Y_Λ be the subspace of βD ∖ D consisting of the points in the closure in βD of some row-finite set. Must every two-sheeted covering of Y_Λ be trivial for every infinite Λ?",
+      "standing_assumptions": [
+        "A covering is trivial if it is isomorphic over Y_Λ to the projection Y_Λ × {0, 1} → Y_Λ, with {0, 1} discrete."
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "double covers of Stone–Čech remainders, motivated by Question 5.1 of Basak et al. (arXiv:2611.18011v1, p. 35)",
+      "axioms_or_forcing_note": "A positive answer requires a proof from CH. A negative answer requires a model of CH with a nontrivial double cover for some infinite Λ. A model in which CH fails does not answer the question.",
+      "status_notes": "Basak, Casarosa, Lambie-Hanson, Marun, Veličković and Vignati ask whether certain derived limits vanish and conjecture a positive answer. The case with countably many rows, degree two and binary coefficients motivates this question. The authors do not pose the covering question, and no equivalence is asserted here.",
+      "rank": 11759,
+      "id": "TBE-OP-11806",
+      "model_question": "consistent_not",
+      "literature_search": "A December 2026 search for work on Question 5.1 and on double covers of open subsets of Stone–Čech remainders found no answer to this covering question.",
+      "bounty": 60
     }
   ],
   "legacy_points": {

@@ -4857,3 +4857,49 @@
   notes: >-
     Lemma 3.8 was checked directly. It credits McCoy and Ntantu, Topological Properties of
     Spaces of Continuous Functions (1988), which was not read.
+
+- id: lambie-hanson-schrittesser-2026-almost-disjoint
+  kind: reference
+  authors: [Chris Lambie-Hanson, David Schrittesser]
+  title: Generalized almost disjoint families and injective Banach spaces
+  year: 2026
+  url: https://arxiv.org/abs/2606.02040v1
+
+- id: schachner-2026-locally-profinite
+  kind: reference
+  authors: [Mark Schachner]
+  title: Computational techniques for sheaf cohomology of locally profinite sets
+  year: 2026
+  url: https://arxiv.org/abs/2602.02976v3
+
+- id: elekes-palfy-2026-universally-baire
+  kind: reference
+  authors: [Márton Elekes, Máté Pálfy]
+  title: On various notions of universally Baire sets and reflection of non-Baire property in Cantor sets
+  year: 2026
+  url: https://arxiv.org/abs/2610.36265v2
+
+- id: brian-dow-2019-small-cardinals
+  kind: reference
+  authors: [Will Brian, Alan Dow]
+  title: Small cardinals and small Efimov spaces
+  year: 2019
+  url: https://arxiv.org/abs/1901.06055v1
+
+- id: lin-zhang-2024-point-countable-covers
+  kind: reference
+  authors: [Shou Lin, Jing Zhang]
+  title: Recent Progress on Point-Countable Covers and Sequence-Covering Mappings
+  year: 2024
+  journal: Axioms
+  volume: '13'
+  pages: '728'
+  doi: 10.3390/axioms13100728
+  url: https://www.mdpi.com/2075-1680/13/10/728
+
+- id: bergfalk-2024-higher-walks
+  kind: reference
+  authors: [Jeffrey Bergfalk]
+  title: An introduction to higher walks
+  year: 2024
+  url: https://arxiv.org/abs/2410.00607v1
