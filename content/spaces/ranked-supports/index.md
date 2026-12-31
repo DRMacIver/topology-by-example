@@ -11,8 +11,8 @@ forms:
   subject: the space of ranked supports
 references:
   - source: tsaban-2026-d-space-v4
-    locator: 'Section 3'
-    note: 'A closely related construction, without labels.'
+    locator: 'Theorem 1.1, Sections 2–3'
+    note: 'The ZFC existence theorem predates the ranked-label construction; Tsaban recursively adds closed discrete sets of hereditarily countable sets, rather than labelled trees.'
 ---
 ## Definition
 

@@ -14,8 +14,8 @@ lean:
   module: TopologyByExample.Spaces.RankedSupportStudy
 references:
   - source: tsaban-2026-d-space-v4
-    locator: 'Sections 3–5 and 7, in particular Theorem 4.1'
-    note: 'The construction here uses labelled trees. Different labels can represent the same support.'
+    locator: 'Theorem 1.1, Theorem 4.1, Corollary 5.1 and Section 7'
+    note: 'Tsaban proves the ordinary and Boolean-ring examples and their countable powers in ZFC. The labelled-tree construction uses separate bounds for finitely many sparse pieces and permits mixed countable products.'
 ---
 ## Definition
 

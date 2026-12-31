@@ -2408,8 +2408,10 @@
     Lindelöf space that is not a D-space by adding closed discrete sets in
     ω₁ stages, and a variant that is an ideal and a topological Boolean ring.
     Section 5 shows that their countable powers are Lindelöf. Section 7 gives
-    covering and neighbourhood consequences. Section 6 contains announcements
-    only.
+    covering and neighbourhood consequences. Announcement 6.1 outlines a
+    zero-dimensional hereditarily Lindelöf non-D-space of cardinality continuum
+    using Moore’s colouring. Announcement 6.2 adds Lindelöfness of the countable
+    power. The author expressly defers the full proofs of both announcements.
 
 - id: tsaban-2026-d-space
   kind: reference
@@ -2425,8 +2427,8 @@
     cardinality ℵ₁ that is not a D-space, giving consistent negative answers to
     TBE-OP-0012, TBE-OP-0152, TBE-OP-0269, and TBE-OP-0297. Theorem 4.1
     announces, without proof, an example under CH whose countable power is
-    hereditarily Lindelöf. Theorem 4.4 announces the stronger pattern
-    conclusion under diamond.
+    hereditarily Lindelöf. Theorem 4.2 announces the equivalence of d = ℵ₁ with
+    existence of a regular (hereditarily) Lindelöf non-D-space of size ℵ₁. Theorem 4.4 announces the stronger pattern conclusion under diamond.
 
 - id: yokoyama-2026-degroot-dual
   kind: reference

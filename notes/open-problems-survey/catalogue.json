@@ -1749,7 +1749,7 @@
       "title": "A solution of the D-space Problem",
       "problems_cited": 0,
       "status": "resolution-paper",
-      "note": "2026 resolution paper (d = aleph_1 regular hereditarily Lindelof non-D space); used to reclassify D-space implications to Type C."
+      "note": "Historical resolution paper: v3 proved the CH counterexample and announced the d = aleph_1 extension. Version 4 (arXiv:2609.08039v4, 15 December 2026) proves ZFC counterexamples and their countable Lindelöf powers; Section 6 announces the hereditary variants. See the version-specific bibliography entries."
     },
     {
       "source_id": "van-douwen-1993-anti-hausdorff",
@@ -3538,11 +3538,11 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 10, Problem 14, p. 112; Ch. 13, Question 1, p. 130",
       "axioms_or_forcing_note": "ZFC (refuted).",
-      "status_notes": "Refuted in ZFC. The space of ranked supports is Lindelöf and not a D-space. Tsaban's preprint arXiv:2609.08039 gave a counterexample from CH in version 3 and a ZFC solution in version 4 (15 December 2026).",
+      "status_notes": "Boaz Tsaban proved the negative answer in ZFC in arXiv:2609.08039v4 (15 December 2026), Theorem 1.1, by recursively adding countable closed discrete sets of hereditarily countable sets. Version 3 proved a hereditary counterexample under CH; version 4 proves the ordinary existence statement without CH. The Lean resolution of 20 December uses a related but distinct construction with ranked labels.",
       "rank": 12,
       "id": "TBE-OP-0012",
       "difficulty": "D5",
-      "difficulty_reason": "The open direction (a ZFC counterexample, or the consistency of every regular Lindelof space being a D-space) is van Douwen's D-space problem, long-standing and resistant; the half already paid was the CH direction."
+      "difficulty_reason": "Historically resistant to weakening CH; Tsaban v4, Theorem 1.1, gives a ZFC counterexample, and the ranked-support resolution gives a checked alternative construction."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.SetTheoreticFlagship.WalterRudinHomogeneousConvergentSequence",
@@ -7563,12 +7563,12 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 13 (Eisworth), Question 1 (hereditarily Lindelöf case), p. 130",
-      "axioms_or_forcing_note": "ZFC problem; flagship test case of van Douwen's Lindelof D-space problem.",
-      "status_notes": "Tsaban (Sep 2026, tsaban-2026-d-space-solution) constructed under d = aleph_1 a regular hereditarily Lindelof non-D space; the open question is whether it is consistent that every regular hereditarily Lindelof space is D. Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 13 (Eisworth), Question 1 (hereditarily Lindelöf case), p. 130). Re-rated on 2026-12-14 from difficulty unknown to D5 (tier unchanged): the direction still open is van Douwen's D-space problem or a variant of it, while the half already paid was the CH direction.",
+      "axioms_or_forcing_note": "ZFC (refuted by the oscillating-support construction).",
+      "status_notes": "Tsaban v3, Theorem 1.1 (27 September 2026), proves a CH counterexample. Tsaban v4 (15 December 2026), Announcement 6.1, outlines a ZFC zero-dimensional hereditarily Lindelöf non-D-space of cardinality continuum using Moore’s colouring, but explicitly defers the full proof. The Lean resolution of 20 December proves the stated existence result via oscillating supports. Announcement 6.2 adds Lindelöfness of the countable power; this stronger claim is not part of this resolution.",
       "rank": 152,
       "id": "TBE-OP-0152",
       "difficulty": "D5",
-      "difficulty_reason": "The open direction (a ZFC counterexample, or the consistency of every hereditarily Lindelof space being a D-space) is a variant of van Douwen's D-space problem, long-standing and resistant; the half already paid was the CH direction."
+      "difficulty_reason": "Historically resistant to weakening CH; Tsaban v4 announced the ZFC counterexample, and the oscillating-support resolution gives a full checked proof of the existence statement."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.RecentProgress2.MichaelLscConvexClosedIntoGDeltaBanachHasSelection",
@@ -10933,12 +10933,12 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 13, Question 2, p. 130",
-      "axioms_or_forcing_note": "ZFC (stronger than the Lindelof D-space problem; see note on Tsaban's September 2026 preprint)",
-      "status_notes": "Tsaban (Sep 2026, tsaban-2026-d-space-solution) constructed under d = aleph_1 a zero-dimensional ultraparacompact (hence paracompact) non-D space; the open question is its consistency with ZFC. Open as of 2026 (even pending verification of Boaz Tsaban's September 2026 preprint on Lindelof D-spaces, the paracompact D-space problem is strictly stronger if Lindelof spaces are D-spaces, or resolved negatively if a regular Lindelof non-D-space is verified). Re-rated on 2026-12-14 from difficulty unknown to D5 (tier unchanged): the direction still open is van Douwen's D-space problem or a variant of it, while the half already paid was the CH direction.",
+      "axioms_or_forcing_note": "ZFC (refuted).",
+      "status_notes": "Tsaban v4 (15 December 2026), Theorem 1.1 and Section 7, give a regular Lindelöf non-D-space and hence a paracompact Hausdorff non-D-space in ZFC. The ranked-support resolution gives a related checked example.",
       "rank": 269,
       "id": "TBE-OP-0269",
       "difficulty": "D5",
-      "difficulty_reason": "The open direction (a ZFC counterexample, or the consistency of every paracompact space being a D-space) is a variant of van Douwen's D-space problem, long-standing and resistant; the half already paid was the CH direction."
+      "difficulty_reason": "Historically resistant to weakening CH; Tsaban v4, Theorem 1.1 and Section 7, give a ZFC counterexample."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.SetTheoreticFlagship.RudinNormalNonparacompactParalindelofNotCwn",
@@ -11737,8 +11737,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 13 (Eisworth), Question 3, p. 130",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open in ZFC. Every sigma-discrete regular space and every Moore space is subparacompact and a D-space; general subparacompact spaces remain open.",
+      "axioms_or_forcing_note": "ZFC (proved).",
+      "status_notes": "Tsaban v4 (15 December 2026), Theorem 1.1 and Section 7, give a regular Lindelöf non-D-space, which is subparacompact. The ranked-support resolution gives a related example in ZFC. Every sigma-discrete regular space and every Moore space is subparacompact and a D-space.",
       "rank": 297,
       "id": "TBE-OP-0297"
     },
@@ -25970,8 +25970,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 13 (Eisworth), Question 3, p. 130",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open in ZFC. Companion question to subparacompact D-spaces in Eisworth's survey.",
+      "axioms_or_forcing_note": "ZFC (proved).",
+      "status_notes": "Tsaban v4 (15 December 2026), Theorem 1.1 and Section 7, give a regular Lindelöf non-D-space, which is metacompact. The ranked-support resolution gives a related example in ZFC.",
       "rank": 798,
       "id": "TBE-OP-0798"
     },
@@ -31056,8 +31056,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 13, Question 3, p. 130",
-      "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Tsaban (Sep 2026, tsaban-2026-d-space-solution) constructed under d = aleph_1 a zero-dimensional ultraparacompact (hence subparacompact) non-D space; the open question is its consistency with ZFC. Open as of 2026 (closely linked to Question 1-2 of pearl-2007-open-problems-ii Ch. 13 and pending verification of Tsaban's September 2026 preprint on Lindelof D-spaces).",
+      "axioms_or_forcing_note": "ZFC (refuted).",
+      "status_notes": "Tsaban v4 (15 December 2026), Theorem 1.1 and Section 7, give a regular Lindelöf non-D-space, which is subparacompact. The ranked-support example refutes the implication in ZFC.",
       "rank": 978,
       "id": "TBE-OP-0978"
     },
@@ -54760,8 +54760,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 13 (Eisworth), Question 4, p. 130",
-      "axioms_or_forcing_note": "ZFC covering-to-D-space problem.",
-      "status_notes": "Tsaban (Sep 2026, tsaban-2026-d-space-solution) refuted the ZFC implication under d = aleph_1; the open question is whether this implication is consistent with ZFC. Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 13 (Eisworth), Question 4, p. 130). Also listed in hart-van-mill-simon-2014-recent-progress-iii (Szeptycki–Yajima, Covering Properties, Sec. 3, p. 802).",
+      "axioms_or_forcing_note": "ZFC (refuted).",
+      "status_notes": "Tsaban v4 (15 December 2026), Theorem 1.1 and Section 7, give a countably metacompact weakly θ-refinable Tychonoff non-D-space in ZFC. The ranked-support resolution gives a related example. Also listed in hart-van-mill-simon-2014-recent-progress-iii (Szeptycki–Yajima, Covering Properties, Sec. 3, p. 802).",
       "rank": 1816,
       "id": "TBE-OP-1816"
     },
@@ -89629,8 +89629,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 13 (Eisworth), Question 6, p. 130",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Tsaban (Sep 2026, tsaban-2026-d-space-solution) refuted the ZFC implication under d = aleph_1; the open question is whether this implication is consistent with ZFC. Open. Screenability (every open cover has a sigma-disjoint open refinement) generalizes strong paracompactness and Moore-like covering structure.",
+      "axioms_or_forcing_note": "ZFC (refuted).",
+      "status_notes": "Tsaban v4 (15 December 2026), Theorem 1.1 and Section 7, give a screenable Tychonoff non-D-space in ZFC. The ranked-support resolution gives a related example. Screenability means that every open cover has a sigma-disjoint open refinement.",
       "rank": 3053,
       "id": "TBE-OP-3053"
     },

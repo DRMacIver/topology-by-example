@@ -9,6 +9,10 @@ lean:
   module: TopologyByExample.Spaces.OscillatingSupports
 forms:
   subject: the space of oscillating supports
+references:
+  - source: tsaban-2026-d-space-v4
+    locator: 'Announcement 6.1, Section 6'
+    note: 'Tsaban announces the same existence result using Moore’s colouring, with a proof outline. The oscillating-support construction uses coded labels and changes confined locally to finitely many ranks. Announcement 6.2 additionally announces a Lindelöf countable power, which is not established by the cited construction.'
 ---
 ## Definition
 
