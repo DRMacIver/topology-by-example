@@ -1,5 +1,5 @@
 ---
-name: 'Acyclicity under countable metacompactness, two dimension bounds and local path connectedness'
+name: 'Acyclicity of nonempty path connected aspherical spaces with $H_1=0$ in dimension at most one under local path connectedness and semilocal simple connectedness and countable metacompactness and countable dimension'
 kind: implication
 hypotheses: [dim-at-most-one, locally-path-connected, semilocally-simply-connected, countably-metacompact, countable-dimensional, aspherical, path-connected, ~empty-space-property, trivial-first-homology]
 conclusion: acyclic

@@ -1,5 +1,5 @@
 ---
-name: 'Torsion-free homology under countable metacompactness, two dimension bounds and local path connectedness'
+name: 'Torsion-free homology for aspherical spaces in dimension at most one under local path connectedness and semilocal simple connectedness and countable metacompactness and countable dimension'
 kind: implication
 hypotheses: [dim-at-most-one, locally-path-connected, semilocally-simply-connected, countably-metacompact, countable-dimensional, aspherical]
 conclusion: torsion-free-homology

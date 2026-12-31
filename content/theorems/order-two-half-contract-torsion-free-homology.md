@@ -1,5 +1,5 @@
 ---
-name: 'Torsion-free homology in $T_{1/2}$ spaces of dimension at most one with semilocal contractibility'
+name: 'Torsion-free homology for aspherical spaces in dimension at most one under semilocal contractibility and $T_{1/2}$'
 kind: implication
 hypotheses: [dim-at-most-one, semilocally-contractible, t-half, aspherical]
 conclusion: torsion-free-homology

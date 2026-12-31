@@ -1,5 +1,5 @@
 ---
-name: 'Finite fundamental groups with compact neighbourhood closures and simply connected neighbourhoods'
+name: 'Finiteness of finitely generated fundamental groups when $H_1=0$ in dimension at most one under simply connected neighbourhoods and local relative compactness'
 kind: implication
 hypotheses: [dim-at-most-one, weakly-locally-simply-connected, locally-relatively-compact, finitely-generated-fundamental-group, trivial-first-homology]
 conclusion: finite-fundamental-group

@@ -1,5 +1,5 @@
 ---
-name: 'First countability from weak bases and $\alpha_4$ for $R_1$ spaces with only countable compact subsets'
+name: 'First countability from weak first countability, the Fréchet–Urysohn property and $\alpha_4$ for $R_1$ spaces with only countable compact subsets'
 kind: implication
 hypotheses: [weakly-first-countable, r1, alpha-4, compact-sets-countable, frechet-urysohn]
 conclusion: first-countable

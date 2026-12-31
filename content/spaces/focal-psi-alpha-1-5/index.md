@@ -18,10 +18,12 @@ forms:
 
 Assume the [continuum hypothesis](../../axioms/ch.md).
 Take the [matrix with the ultrafilter test in both positions](../matrix-alpha-1-5/index.md).
-Identify its countably infinite underlying set with $\mathbb N$ and
-choose a maximal almost disjoint family among the infinite sets
-converging to its corner. Form the corresponding
-[Ψ-space with two additional points](../../families/focal-psi-spaces/index.md).
+Choose an almost disjoint family of infinite subsets of $\mathbb N$
+so that the five global $\alpha$-properties of its
+[Ψ-space with two additional points](../../families/focal-psi-spaces/index.md)
+agree with the five local $\alpha$-properties at the corner of the given space.
+The [maximal family construction](../../theorems/alpha-weak-psi-model.md)
+gives such a choice. Take the resulting extension of the Ψ-space.
 
 ## Description
 

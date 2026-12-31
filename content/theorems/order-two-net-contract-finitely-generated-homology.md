@@ -1,5 +1,5 @@
 ---
-name: 'Finitely generated homology with a σ-locally finite network and countable metacompactness and semilocal contractibility'
+name: 'Finite generation of homology for path connected aspherical spaces with finitely generated $\pi_1$ in dimension at most one under semilocal contractibility and countable metacompactness and a $\sigma$-locally finite network'
 kind: implication
 hypotheses: [dim-at-most-one, semilocally-contractible, countably-metacompact, sigma-locally-finite-network, aspherical, path-connected, finitely-generated-fundamental-group]
 conclusion: finitely-generated-homology

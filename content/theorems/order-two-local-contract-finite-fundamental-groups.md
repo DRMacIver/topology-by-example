@@ -1,5 +1,5 @@
 ---
-name: 'Finite fundamental groups with compact neighbourhood closures and semilocal contractibility'
+name: 'Finiteness of finitely generated fundamental groups when $H_1=0$ in dimension at most one under semilocal contractibility and local relative compactness'
 kind: implication
 hypotheses: [dim-at-most-one, semilocally-contractible, locally-relatively-compact, finitely-generated-fundamental-group, trivial-first-homology]
 conclusion: finite-fundamental-group

@@ -1,5 +1,5 @@
 ---
-name: 'Finite fundamental groups in $T_{1/2}$ spaces of dimension at most one with simply connected neighbourhoods'
+name: 'Finiteness of finitely generated fundamental groups when $H_1=0$ in dimension at most one under simply connected neighbourhoods and $T_{1/2}$'
 kind: implication
 hypotheses: [dim-at-most-one, weakly-locally-simply-connected, t-half, finitely-generated-fundamental-group, trivial-first-homology]
 conclusion: finite-fundamental-group

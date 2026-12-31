@@ -1,5 +1,5 @@
 ---
-name: 'Strict Fréchet selection from fan tightness on scattered hereditarily paracompact spaces'
+name: 'Strict Fréchet selection from countable fan tightness on weakly first countable scattered hereditarily paracompact spaces'
 kind: implication
 hypotheses: [weakly-first-countable, hereditarily-paracompact, scattered, countable-fan-tightness]
 conclusion: strictly-frechet-urysohn

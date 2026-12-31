@@ -1,5 +1,5 @@
 ---
-name: 'Finite fundamental groups under countable metacompactness, two dimension bounds and local path connectedness'
+name: 'Finiteness of finitely generated fundamental groups when $H_1=0$ in dimension at most one under local path connectedness and semilocal simple connectedness and countable metacompactness and countable dimension'
 kind: implication
 hypotheses: [dim-at-most-one, locally-path-connected, semilocally-simply-connected, countably-metacompact, countable-dimensional, finitely-generated-fundamental-group, trivial-first-homology]
 conclusion: finite-fundamental-group

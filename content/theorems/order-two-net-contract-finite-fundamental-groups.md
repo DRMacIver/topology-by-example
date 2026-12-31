@@ -1,5 +1,5 @@
 ---
-name: 'Finite fundamental groups with a σ-locally finite network and countable metacompactness and semilocal contractibility'
+name: 'Finiteness of finitely generated fundamental groups when $H_1=0$ in dimension at most one under semilocal contractibility and countable metacompactness and a $\sigma$-locally finite network'
 kind: implication
 hypotheses: [dim-at-most-one, semilocally-contractible, countably-metacompact, sigma-locally-finite-network, finitely-generated-fundamental-group, trivial-first-homology]
 conclusion: finite-fundamental-group

@@ -1,5 +1,5 @@
 ---
-name: 'From $\alpha_4$ to $\alpha_1$ on σ-discrete hereditarily collectionwise normal spaces'
+name: 'From $\alpha_4$ to $\alpha_1$ on weakly first countable $\sigma$-discrete hereditarily collectionwise normal spaces'
 kind: implication
 hypotheses: [weakly-first-countable, hereditarily-collectionwise-normal, sigma-discrete, alpha-4]
 conclusion: alpha-1

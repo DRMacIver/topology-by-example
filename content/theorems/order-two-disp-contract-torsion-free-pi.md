@@ -1,5 +1,5 @@
 ---
-name: 'Torsion-free fundamental groups with countable dispersion and countable metacompactness and semilocal contractibility'
+name: 'Torsion-free $\pi_1$ in dimension at most one under semilocal contractibility and countable metacompactness and a countable dispersion set'
 kind: implication
 hypotheses: [dim-at-most-one, semilocally-contractible, countably-metacompact, has-countable-dispersion-set]
 conclusion: torsion-free-fundamental-group

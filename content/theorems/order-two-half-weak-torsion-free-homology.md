@@ -1,5 +1,5 @@
 ---
-name: 'Torsion-free homology in $T_{1/2}$ spaces of dimension at most one with simply connected neighbourhoods'
+name: 'Torsion-free homology for aspherical spaces in dimension at most one under simply connected neighbourhoods and $T_{1/2}$'
 kind: implication
 hypotheses: [dim-at-most-one, weakly-locally-simply-connected, t-half, aspherical]
 conclusion: torsion-free-homology

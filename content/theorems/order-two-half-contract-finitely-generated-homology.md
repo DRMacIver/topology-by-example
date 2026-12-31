@@ -1,5 +1,5 @@
 ---
-name: 'Finitely generated homology in $T_{1/2}$ spaces of dimension at most one with semilocal contractibility'
+name: 'Finite generation of homology for path connected aspherical spaces with finitely generated $\pi_1$ in dimension at most one under semilocal contractibility and $T_{1/2}$'
 kind: implication
 hypotheses: [dim-at-most-one, semilocally-contractible, t-half, aspherical, path-connected, finitely-generated-fundamental-group]
 conclusion: finitely-generated-homology

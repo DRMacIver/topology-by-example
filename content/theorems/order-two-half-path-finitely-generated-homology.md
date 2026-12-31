@@ -1,5 +1,5 @@
 ---
-name: 'Finitely generated homology in $T_{1/2}$ spaces of dimension at most one with local path connectedness'
+name: 'Finite generation of homology for path connected aspherical spaces with finitely generated $\pi_1$ in dimension at most one under local path connectedness and semilocal simple connectedness and $T_{1/2}$'
 kind: implication
 hypotheses: [dim-at-most-one, locally-path-connected, semilocally-simply-connected, t-half, aspherical, path-connected, finitely-generated-fundamental-group]
 conclusion: finitely-generated-homology

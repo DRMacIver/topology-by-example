@@ -1,5 +1,5 @@
 ---
-name: 'Acyclicity in $T_{1/2}$ spaces of dimension at most one with local path connectedness'
+name: 'Acyclicity of nonempty path connected aspherical spaces with $H_1=0$ in dimension at most one under local path connectedness and semilocal simple connectedness and $T_{1/2}$'
 kind: implication
 hypotheses: [dim-at-most-one, locally-path-connected, semilocally-simply-connected, t-half, aspherical, path-connected, ~empty-space-property, trivial-first-homology]
 conclusion: acyclic

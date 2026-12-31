@@ -1,5 +1,5 @@
 ---
-name: 'Ultraparacompactness under local countability in locally relatively compact pseudonormal spaces'
+name: 'Ultraparacompactness under local countability in strongly zero-dimensional locally relatively compact pseudonormal spaces with open components'
 kind: implication
 hypotheses: [pseudonormal, locally-countable, strongly-zero-dimensional, open-components, locally-relatively-compact]
 conclusion: ultraparacompact

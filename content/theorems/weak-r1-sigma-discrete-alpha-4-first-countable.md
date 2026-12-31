@@ -1,5 +1,5 @@
 ---
-name: 'First countability from weak bases and $\alpha_4$ for $R_1$ σ-discrete spaces'
+name: 'First countability from weak first countability, the Fréchet–Urysohn property and $\alpha_4$ for $R_1$ $\sigma$-discrete spaces'
 kind: implication
 hypotheses: [weakly-first-countable, r1, alpha-4, sigma-discrete, frechet-urysohn]
 conclusion: first-countable

@@ -1,5 +1,5 @@
 ---
-name: 'From $\alpha_4$ to $\alpha_1$ by shrinking at $G_\delta$ points'
+name: 'From $\alpha_4$ to $\alpha_1$ on hereditarily paracompact weakly first countable spaces with $G_\delta$ points'
 kind: implication
 hypotheses: [weakly-first-countable, hereditarily-paracompact, gdelta-points, alpha-4]
 conclusion: alpha-1

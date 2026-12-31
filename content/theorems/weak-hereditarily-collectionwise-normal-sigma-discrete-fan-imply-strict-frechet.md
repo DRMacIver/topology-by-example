@@ -1,5 +1,5 @@
 ---
-name: 'Strict Fréchet selection from fan tightness on σ-discrete hereditarily collectionwise normal spaces'
+name: 'Strict Fréchet selection from countable fan tightness on weakly first countable σ-discrete hereditarily collectionwise normal spaces'
 kind: implication
 hypotheses: [weakly-first-countable, hereditarily-collectionwise-normal, sigma-discrete, countable-fan-tightness]
 conclusion: strictly-frechet-urysohn

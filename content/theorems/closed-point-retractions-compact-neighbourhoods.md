@@ -24,7 +24,7 @@ since its image contains its intersection with $P$.
 In the second case $P$ is core-compact. Indeed, for an open neighbourhood
 $U$ of $p$ in $P$, take an open neighbourhood $V$ of $p$ in $X$ way
 below $r^{-1}(U)$. Pulling back any open cover of $U$ shows that
-$V\cap P$ is way below $U$. The Hausdorff space $P$ is sober, hence
+$V\cap P$ is way below $U$. The Hausdorff space $P$ is [sober](t2-implies-sober.md), hence
 [locally compact](sober-core-compact-implies-locally-compact.md).
 
 For any $x$, take a compact neighbourhood $K$ of $r(x)$ in $P$.

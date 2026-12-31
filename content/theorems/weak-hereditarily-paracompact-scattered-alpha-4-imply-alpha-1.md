@@ -1,5 +1,5 @@
 ---
-name: 'From $\alpha_4$ to $\alpha_1$ on scattered hereditarily paracompact spaces'
+name: 'From $\alpha_4$ to $\alpha_1$ on weakly first countable scattered hereditarily paracompact spaces'
 kind: implication
 hypotheses: [weakly-first-countable, hereditarily-paracompact, scattered, alpha-4]
 conclusion: alpha-1

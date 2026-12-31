@@ -1,5 +1,5 @@
 ---
-name: 'Torsion-free homology under countable metacompactness, two dimension bounds and semilocal contractibility'
+name: 'Torsion-free homology for aspherical spaces in dimension at most one under semilocal contractibility and countable metacompactness and countable dimension'
 kind: implication
 hypotheses: [dim-at-most-one, semilocally-contractible, countably-metacompact, countable-dimensional, aspherical]
 conclusion: torsion-free-homology

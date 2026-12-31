@@ -1,5 +1,5 @@
 ---
-name: 'Torsion-free fundamental groups under countable metacompactness, two dimension bounds and semilocal contractibility'
+name: 'Torsion-free $\pi_1$ in dimension at most one under semilocal contractibility and countable metacompactness and countable dimension'
 kind: implication
 hypotheses: [dim-at-most-one, semilocally-contractible, countably-metacompact, countable-dimensional]
 conclusion: torsion-free-fundamental-group

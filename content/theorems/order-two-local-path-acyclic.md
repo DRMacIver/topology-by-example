@@ -1,5 +1,5 @@
 ---
-name: 'Acyclicity with compact neighbourhood closures and local path connectedness'
+name: 'Acyclicity of nonempty path connected aspherical spaces with $H_1=0$ in dimension at most one under local path connectedness and semilocal simple connectedness and local relative compactness'
 kind: implication
 hypotheses: [dim-at-most-one, locally-path-connected, semilocally-simply-connected, locally-relatively-compact, aspherical, path-connected, ~empty-space-property, trivial-first-homology]
 conclusion: acyclic

@@ -1,5 +1,5 @@
 ---
-name: 'Torsion-free fundamental groups under countable metacompactness, two dimension bounds and simply connected neighbourhoods'
+name: 'Torsion-free $\pi_1$ in dimension at most one under simply connected neighbourhoods and countable metacompactness and countable dimension'
 kind: implication
 hypotheses: [dim-at-most-one, weakly-locally-simply-connected, countably-metacompact, countable-dimensional]
 conclusion: torsion-free-fundamental-group

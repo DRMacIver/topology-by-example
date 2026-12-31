@@ -1,5 +1,5 @@
 ---
-name: 'Torsion-free fundamental groups with countable dispersion and countable metacompactness and simply connected neighbourhoods'
+name: 'Torsion-free $\pi_1$ in dimension at most one under simply connected neighbourhoods and countable metacompactness and a countable dispersion set'
 kind: implication
 hypotheses: [dim-at-most-one, weakly-locally-simply-connected, countably-metacompact, has-countable-dispersion-set]
 conclusion: torsion-free-fundamental-group

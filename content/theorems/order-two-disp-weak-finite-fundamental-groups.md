@@ -1,5 +1,5 @@
 ---
-name: 'Finite fundamental groups with countable dispersion and countable metacompactness and simply connected neighbourhoods'
+name: 'Finiteness of finitely generated fundamental groups when $H_1=0$ in dimension at most one under simply connected neighbourhoods and countable metacompactness and a countable dispersion set'
 kind: implication
 hypotheses: [dim-at-most-one, weakly-locally-simply-connected, countably-metacompact, has-countable-dispersion-set, finitely-generated-fundamental-group, trivial-first-homology]
 conclusion: finite-fundamental-group

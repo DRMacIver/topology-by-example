@@ -1,5 +1,5 @@
 ---
-name: 'Acyclicity in $T_{1/2}$ spaces of dimension at most one with semilocal contractibility'
+name: 'Acyclicity of nonempty path connected aspherical spaces with $H_1=0$ in dimension at most one under semilocal contractibility and $T_{1/2}$'
 kind: implication
 hypotheses: [dim-at-most-one, semilocally-contractible, t-half, aspherical, path-connected, ~empty-space-property, trivial-first-homology]
 conclusion: acyclic

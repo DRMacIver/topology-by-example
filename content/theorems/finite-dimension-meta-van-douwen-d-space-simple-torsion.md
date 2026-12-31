@@ -20,7 +20,7 @@ then $X$ has [torsion-free fundamental groups](../properties/torsion-free-fundam
 
 ## Proof
 
-A D-space has a closed specialisation of each point. In finite
+A D-space has a [closed specialisation of each point](d-space-closed-subset-point.md). In finite
 dimension this gives [compact singleton closures](finite-dimensional-compact-point-closures.md).
 
 In the interior of a simply connected neighbourhood, paths with

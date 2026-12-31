@@ -1,5 +1,5 @@
 ---
-name: 'Ultraparacompactness under a countable dispersion set in locally relatively compact pseudonormal spaces'
+name: 'Ultraparacompactness under a countable dispersion set in strongly zero-dimensional locally relatively compact pseudonormal spaces with open components'
 kind: implication
 hypotheses: [pseudonormal, has-countable-dispersion-set, strongly-zero-dimensional, open-components, locally-relatively-compact]
 conclusion: ultraparacompact

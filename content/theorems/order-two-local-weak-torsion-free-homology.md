@@ -1,5 +1,5 @@
 ---
-name: 'Torsion-free homology with compact neighbourhood closures and simply connected neighbourhoods'
+name: 'Torsion-free homology for aspherical spaces in dimension at most one under simply connected neighbourhoods and local relative compactness'
 kind: implication
 hypotheses: [dim-at-most-one, weakly-locally-simply-connected, locally-relatively-compact, aspherical]
 conclusion: torsion-free-homology

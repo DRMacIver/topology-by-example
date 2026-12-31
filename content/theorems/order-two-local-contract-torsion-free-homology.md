@@ -1,5 +1,5 @@
 ---
-name: 'Torsion-free homology with compact neighbourhood closures and semilocal contractibility'
+name: 'Torsion-free homology for aspherical spaces in dimension at most one under semilocal contractibility and local relative compactness'
 kind: implication
 hypotheses: [dim-at-most-one, semilocally-contractible, locally-relatively-compact, aspherical]
 conclusion: torsion-free-homology

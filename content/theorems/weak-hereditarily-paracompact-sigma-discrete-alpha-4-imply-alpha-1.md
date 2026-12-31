@@ -1,5 +1,5 @@
 ---
-name: 'From $\alpha_4$ to $\alpha_1$ on σ-discrete hereditarily paracompact spaces'
+name: 'From $\alpha_4$ to $\alpha_1$ on weakly first countable $\sigma$-discrete hereditarily paracompact spaces'
 kind: implication
 hypotheses: [weakly-first-countable, hereditarily-paracompact, sigma-discrete, alpha-4]
 conclusion: alpha-1

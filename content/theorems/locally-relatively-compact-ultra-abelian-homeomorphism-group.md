@@ -1,5 +1,5 @@
 ---
-name: 'Ultraparacompactness under an abelian homeomorphism group in locally relatively compact pseudonormal spaces'
+name: 'Ultraparacompactness under an abelian homeomorphism group in strongly zero-dimensional locally relatively compact pseudonormal spaces with open components'
 kind: implication
 hypotheses: [pseudonormal, abelian-homeomorphism-group, strongly-zero-dimensional, open-components, locally-relatively-compact]
 conclusion: ultraparacompact

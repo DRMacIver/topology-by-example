@@ -1,5 +1,5 @@
 ---
-name: 'Ultraparacompactness under the absence of nontrivial convergent sequences in locally relatively compact pseudonormal spaces'
+name: 'Ultraparacompactness under the absence of nontrivial convergent sequences in strongly zero-dimensional locally relatively compact pseudonormal spaces with open components'
 kind: implication
 hypotheses: [pseudonormal, ~has-nontrivial-convergent-sequence, strongly-zero-dimensional, open-components, locally-relatively-compact]
 conclusion: ultraparacompact

@@ -1,5 +1,5 @@
 ---
-name: 'Finitely generated homology under countable metacompactness, two dimension bounds and simply connected neighbourhoods'
+name: 'Finite generation of homology for path connected aspherical spaces with finitely generated $\pi_1$ in dimension at most one under simply connected neighbourhoods and countable metacompactness and countable dimension'
 kind: implication
 hypotheses: [dim-at-most-one, weakly-locally-simply-connected, countably-metacompact, countable-dimensional, aspherical, path-connected, finitely-generated-fundamental-group]
 conclusion: finitely-generated-homology

@@ -1,5 +1,5 @@
 ---
-name: 'Acyclicity with countable dispersion and countable metacompactness and simply connected neighbourhoods'
+name: 'Acyclicity of nonempty path connected aspherical spaces with $H_1=0$ in dimension at most one under simply connected neighbourhoods and countable metacompactness and a countable dispersion set'
 kind: implication
 hypotheses: [dim-at-most-one, weakly-locally-simply-connected, countably-metacompact, has-countable-dispersion-set, aspherical, path-connected, ~empty-space-property, trivial-first-homology]
 conclusion: acyclic

@@ -1,5 +1,5 @@
 ---
-name: 'Finite fundamental groups in $T_{1/2}$ spaces of dimension at most one with semilocal contractibility'
+name: 'Finiteness of finitely generated fundamental groups when $H_1=0$ in dimension at most one under semilocal contractibility and $T_{1/2}$'
 kind: implication
 hypotheses: [dim-at-most-one, semilocally-contractible, t-half, finitely-generated-fundamental-group, trivial-first-homology]
 conclusion: finite-fundamental-group

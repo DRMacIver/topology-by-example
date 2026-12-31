@@ -16,10 +16,12 @@ forms:
 ## Definition
 
 Take the [tree of increasing words](../increasing-word-tree/index.md).
-Identify its countably infinite underlying set with $\mathbb N$ and
-choose a maximal almost disjoint family among the infinite sets
-converging to its empty word. Form the corresponding
-[Ψ-space with two additional points](../../families/focal-psi-spaces/index.md).
+Choose an almost disjoint family of infinite subsets of $\mathbb N$
+so that the five global $\alpha$-properties of its
+[Ψ-space with two additional points](../../families/focal-psi-spaces/index.md)
+agree with the five local $\alpha$-properties at the empty word of the given space.
+The [maximal family construction](../../theorems/alpha-weak-psi-model.md)
+gives such a choice. Take the resulting extension of the Ψ-space.
 
 ## Description
 

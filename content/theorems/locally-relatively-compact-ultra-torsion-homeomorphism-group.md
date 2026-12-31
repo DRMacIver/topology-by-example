@@ -1,5 +1,5 @@
 ---
-name: 'Ultraparacompactness under a torsion homeomorphism group in locally relatively compact pseudonormal spaces'
+name: 'Ultraparacompactness under a torsion homeomorphism group in strongly zero-dimensional locally relatively compact pseudonormal spaces with open components'
 kind: implication
 hypotheses: [pseudonormal, torsion-homeomorphism-group, strongly-zero-dimensional, open-components, locally-relatively-compact]
 conclusion: ultraparacompact

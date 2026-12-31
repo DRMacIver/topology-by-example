@@ -1,5 +1,5 @@
 ---
-name: 'Torsion-free homology with a σ-locally finite network and countable metacompactness and local path connectedness'
+name: 'Torsion-free homology for aspherical spaces in dimension at most one under local path connectedness and semilocal simple connectedness and countable metacompactness and a σ-locally finite network'
 kind: implication
 hypotheses: [dim-at-most-one, locally-path-connected, semilocally-simply-connected, countably-metacompact, sigma-locally-finite-network, aspherical]
 conclusion: torsion-free-homology

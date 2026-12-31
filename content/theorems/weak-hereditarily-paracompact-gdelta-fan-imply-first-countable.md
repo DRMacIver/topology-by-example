@@ -1,5 +1,5 @@
 ---
-name: 'First countability from fan tightness by shrinking at $G_\delta$ points'
+name: 'First countability from countable fan tightness on hereditarily paracompact weakly first countable spaces with $G_\delta$ points'
 kind: implication
 hypotheses: [weakly-first-countable, hereditarily-paracompact, gdelta-points, countable-fan-tightness]
 conclusion: first-countable
