@@ -6,7 +6,7 @@ These are the contributions to the library from this investigation. The sections
 
 ## Spaces
 
-The following six modules introduce 25 spaces. “Fails” refers to a proof of the negated property, with the same conventions on separation as the linked definition.
+The following six modules introduce 24 spaces. “Fails” refers to a proof of the negated property, with the same conventions on separation as the linked definition.
 
 ### [Bridged real lines (alternating lines)](../../lean/TopologyByExample/Spaces/BridgedRealLines.lean)
 
@@ -76,10 +76,12 @@ The following six modules introduce 25 spaces. “Fails” refers to a proof of 
 - Holds · [Connected](../../content/spaces/real-branching-line/connected.md) · [Cut-point space](../../content/spaces/real-branching-line/cut-point-space.md) · [Locally a Euclidean half-line](../../content/spaces/real-branching-line/locally-half-line.md) · [T₁](../../content/spaces/real-branching-line/t1.md)
 - Fails · [Countable extent](../../content/spaces/real-branching-line/countable-extent.md) · [Hausdorff](../../content/spaces/real-branching-line/t2.md)
 
-#### [Two-branch line](../../content/spaces/two-branch-line/index.md)
+#### [Forked real line](../../content/spaces/forked-real-line/index.md)
 
-- Holds · [Connected](../../content/spaces/two-branch-line/connected.md) · [Cut-point space](../../content/spaces/two-branch-line/cut-point-space.md) · [Locally a Euclidean half-line](../../content/spaces/two-branch-line/locally-half-line.md) · [Path connected](../../content/spaces/two-branch-line/path-connected.md) · [Second countable](../../content/spaces/two-branch-line/second-countable.md) · [T₁](../../content/spaces/two-branch-line/t1.md)
-- Fails · [Arc connected](../../content/spaces/two-branch-line/arc-connected.md) · [Countable dense homogeneous](../../content/spaces/two-branch-line/countable-dense-homogeneous.md) · [Hausdorff](../../content/spaces/two-branch-line/t2.md)
+This space was already in the library. The seven properties below are new.
+
+- Holds · [Cut-point space](../../content/spaces/forked-real-line/cut-point-space.md) · [Locally a Euclidean half-line](../../content/spaces/forked-real-line/locally-half-line.md) · [Second countable](../../content/spaces/forked-real-line/second-countable.md) · [T₁](../../content/spaces/forked-real-line/t1.md)
+- Fails · [Arc connected](../../content/spaces/forked-real-line/arc-connected.md) · [Countable dense homogeneous](../../content/spaces/forked-real-line/countable-dense-homogeneous.md) · [Hausdorff](../../content/spaces/forked-real-line/t2.md)
 
 ### [Punctured continua, finite fibres, ordered spaces and a Niemytzki fan](../../lean/TopologyByExample/Spaces/FrontierSpaces4.lean)
 

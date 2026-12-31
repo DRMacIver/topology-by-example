@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.TwoBranchLine.not_arcConnectedSpace
+lean: TopologyByExample.ForkedRealLine.not_arcConnectedSpace
 ---
 Suppose for a contradiction that there exists a continuous injection $\gamma : [0, 1] \to X$ with $\gamma(0) = s_0(0)$ and $\gamma(1) = s_1(0)$, and set $f = c \circ \gamma : [0, 1] \to \mathbb{R}$.
 

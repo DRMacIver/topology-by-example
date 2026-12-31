@@ -13,7 +13,7 @@ lean:
   type: TopologyByExample.SupercontinuumTwoSpheres.Space
   module: TopologyByExample.Spaces.FrontierSpaces
 forms:
-  subject: the supercontinuum many two-spheres
+  subject: the disjoint union of supercontinuum many two-spheres
 ---
 ## Definition
 
