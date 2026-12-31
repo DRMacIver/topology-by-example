@@ -7320,6 +7320,10 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Spaces.AlphaProductsNoethClosed
+public import TopologyByExample.Spaces.AlphaProductsNoethProfile
+public import TopologyByExample.Spaces.AlphaProductsNoethSquare
+public import TopologyByExample.Spaces.AlphaProductsNoethTree
 public import TopologyByExample.Theorems.AlphaWCountExtent
 public import TopologyByExample.Theorems.AlphaWCountHalf
 public import TopologyByExample.Theorems.AlphaWCountLocal

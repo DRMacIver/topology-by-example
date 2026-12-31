@@ -5526,6 +5526,12 @@ The `Theorems/AlphaWCount*` modules extract countable families of regular
 open neighbourhoods from the W-game and study the clopen Lindelöf sets
 obtained from strategies at the point at infinity.
 
+The `Spaces/AlphaProductsNoeth*` examples separate the lower two gaps
+among countable Noetherian spaces. The paired labels give a Fréchet–Urysohn
+α₄ space failing α₃ whose square and countable power are sequential and
+fail α₄. The convergence test and the criterion for closed blocks are in
+`Theorems/AlphaProductsNoethTransfer` and `Theorems/AlphaProductsNoethCriterion`.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
