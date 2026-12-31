@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1289
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemoteRationals.op1289
+points: 60
+notes: >-
+  Adjoin to ℕ × ℚ a Stone–Čech point missing the closures of all nowhere dense sets. For
+  each dense open set take closed refinements in the nth slice so that any n of them contain
+  a common basic open set. Compactness supplies the point. A set with no convergent
+  injective sequence meets the sum in a closed nowhere dense set, so is closed even in the
+  extension. Yet a sequence tending to the added point would itself have nowhere dense range
+  in the sum. This answers the space question in ZFC. The group version is separate.

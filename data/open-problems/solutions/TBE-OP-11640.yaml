@@ -1,0 +1,19 @@
+problem_id: TBE-OP-11640
+resolution: disproved
+points: 240
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CWHSpace.op11640
+notes: >-
+  A compact connected CW H-space with the fixed-point property is contractible, hence
+  rationally acyclic, so the requested space does not exist. A noncontractible compact
+  connected CW H-space has Euler characteristic zero. Decompose it into finitely many closed
+  path-connected CW subspaces meeting pairwise in finite sets. If the whole space had the
+  fixed-point property, some piece would have both that property and Euler characteristic
+  zero. Every piece of Euler characteristic zero admits a self-map without fixed points,
+  constructed using fixed-point indices on graph edges and successive disk attachments. The
+  argument allows arbitrary continuous attaching maps. It concerns continuous self-maps and
+  does not give a homeomorphism without fixed points.

@@ -17,8 +17,8 @@ stage to which both belong. The data of the pair at a countable ordinal `δ` are
 generic function of this stage on the block `δ`. All this is expressed by bounded formulas whose
 parameters are the generic filter and sets of the ground model.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -29,23 +29,36 @@ namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel Forcing.Book CccPrecaliber
 
-variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
+variable {M : CTM.{u}} {U : BookFrame M} {B : Book M U} {G : Set ZFSet.{u}}
   {α β a p q x y s r d c e h δ n : ZFSet.{u}}
 
 /-! ### The formulas -/
 
+/-- Ambient conditions for either width of iteration. -/
+noncomputable def ambient (M : CTM.{u}) : ZFSet.{u} :=
+  finPartialFunsIn M.carrier (aleph2In M.carrier) (aleph2In M.carrier)
+
+theorem ambient_mem : ambient M ∈ M.carrier :=
+  finPartialFunsIn_mem aleph2In_mem aleph2In_mem
+
+theorem mem_ambient (hα : B.Index α) (hp : p ∈ U.frame.conds α) : p ∈ ambient M := by
+  obtain ⟨hm, hs, hf, hd⟩ := (U.frame.mem_conds (B.index_mem hα)).mp hp
+  refine (mem_finPartialFunsIn aleph2In_mem aleph2In_mem).mpr ⟨hm, fun z hz ↦ ?_, hf, hd⟩
+  obtain ⟨a, ha, w, hw, rfl⟩ := ZFSet.mem_prod.mp (hs hz)
+  exact ZFSet.pair_mem_prod.mpr ⟨B.index_subset hα ha, U.upper hw⟩
+
 /-- The sets of pairs of a condition and a countable ordinal in the ground model. -/
 noncomputable def nameSets (M : CTM.{u}) : ZFSet.{u} :=
-  powersetIn M.carrier (ZFSet.prod (fsDomain M.carrier (aleph2In M.carrier)) (aleph1In M.carrier))
+  powersetIn M.carrier (ZFSet.prod (ambient M) (aleph1In M.carrier))
 
 theorem nameSets_mem : nameSets M ∈ M.carrier :=
-  powersetIn_mem (prod_mem (fsDomain_mem aleph2In_mem) aleph1In_mem)
+  powersetIn_mem (prod_mem ambient_mem aleph1In_mem)
 
 /-- The set `x` is given by a set of the ground model and the members of `g` whose domains are
 contained in `a`. -/
 def Lives (M : CTM.{u}) (g a x : ZFSet.{u}) : Prop :=
   ∃ τ ∈ nameSets M, ∀ η ∈ aleph1In M.carrier, η ∈ x ↔ ∃ p ∈ g,
-    (∀ b ∈ aleph2In M.carrier, ∀ w ∈ aleph1In M.carrier, ZFSet.pair b w ∈ p → b ∈ a) ∧
+    (∀ b ∈ aleph2In M.carrier, ∀ w ∈ aleph2In M.carrier, ZFSet.pair b w ∈ p → b ∈ a) ∧
       ZFSet.pair p η ∈ τ
 
 /-- The limit `a` is the level of the pair `(x, y)`. -/
@@ -54,7 +67,7 @@ def IsLevel (M : CTM.{u}) (g a x y : ZFSet.{u}) : Prop :=
 
 /-- The generic function of stage `a` takes the value `1` at the place `(δ, n)`. -/
 def BitAt (M : CTM.{u}) (d c g a δ n : ZFSet.{u}) : Prop :=
-  ∃ p ∈ g, ∃ w ∈ aleph1In M.carrier, ∃ q ∈ cohen M.carrier, ZFSet.pair a w ∈ p ∧
+  ∃ p ∈ g, ∃ w ∈ aleph2In M.carrier, ∃ q ∈ cohen M.carrier, ZFSet.pair a w ∈ p ∧
     ZFSet.pair w q ∈ c ∧ ∃ ξ ∈ aleph1In M.carrier, ZFSet.pair (ZFSet.pair δ n) ξ ∈ d ∧
       ZFSet.pair ξ {∅} ∈ q
 
@@ -112,12 +125,13 @@ variable (hG : IsGeneric (B.poset B.index_top) G)
 
 /-- A condition whose domain is contained in an earlier stage is a condition of this stage. -/
 theorem mem_domain_of_dom (hα : B.Index α) (hβ : B.Index β) (hs : β ⊆ α)
-    (hp : p ∈ fsDomain M.carrier α) (h : ∀ b w, ZFSet.pair b w ∈ p → b ∈ β) :
-    p ∈ fsDomain M.carrier β := by
+    (hp : p ∈ U.frame.conds α) (h : ∀ b w, ZFSet.pair b w ∈ p → b ∈ β) :
+    p ∈ U.frame.conds β := by
   have he : restrict p β = p := by
     ext z
     refine ⟨fun h ↦ (mem_restrict.mp h).1, fun hz ↦ ?_⟩
-    obtain ⟨b, -, w, -, rfl⟩ := ZFSet.mem_prod.mp (((mem_fsDomain (B.index_mem hα)).mp hp).2.1 hz)
+    obtain ⟨b, -, w, -, rfl⟩ :=
+      ZFSet.mem_prod.mp (((U.frame.mem_conds (B.index_mem hα)).mp hp).2.1 hz)
     exact mem_restrict.mpr ⟨hz, b, h b w hz, w, rfl⟩
   exact he ▸ restrict_mem_domain hα hβ hs hp
 
@@ -127,12 +141,12 @@ theorem lives_iff (hα : B.Index α) (ha : B.Index a) (hs : a ⊆ α) (hx : x �
     Lives M (gs (G := G) hα) a x ↔ x ∈ St hG ha := by
   have hO := aleph1In_mem (M := M.carrier)
   have hm {p : ZFSet.{u}} : (p ∈ gs (G := G) hα ∧ ∀ b ∈ aleph2In M.carrier,
-      ∀ w ∈ aleph1In M.carrier, ZFSet.pair b w ∈ p → b ∈ a) ↔ p ∈ gs (G := G) ha := by
+      ∀ w ∈ aleph2In M.carrier, ZFSet.pair b w ∈ p → b ∈ a) ↔ p ∈ gs (G := G) ha := by
     rw [mem_gs hG hα, mem_gs hG ha]
     refine ⟨fun ⟨⟨h1, h2⟩, h3⟩ ↦ ⟨h1, mem_domain_of_dom hα ha hs h2 fun b w h ↦ ?_⟩, fun ⟨h1, h2⟩ ↦
-      ⟨⟨h1, domain_mono hα ha hs h2⟩, fun b _ w _ h ↦ dom_subset ha h2 (mem_dom.mpr ⟨w, h⟩)⟩⟩
-    obtain ⟨h4, h5⟩ := ZFSet.pair_mem_prod.mp (((mem_fsDomain (B.index_mem hα)).mp h2).2.1 h)
-    exact h3 b (B.index_subset hα h4) w h5 h
+      ⟨⟨h1, domain_mono_label hα ha hs h2⟩, fun b _ w _ h ↦ dom_subset ha h2 (mem_dom.mpr ⟨w, h⟩)⟩⟩
+    obtain ⟨h4, h5⟩ := ZFSet.pair_mem_prod.mp (((U.frame.mem_conds (B.index_mem hα)).mp h2).2.1 h)
+    exact h3 b (B.index_subset hα h4) w (U.upper h5) h
   constructor
   · rintro ⟨τ, hτ, h⟩
     have hN := ground_subset hG ha
@@ -152,13 +166,13 @@ theorem lives_iff (hα : B.Index α) (ha : B.Index a) (hs : a ⊆ α) (hx : x �
     exact sep_mem_of_definable (by tvdef) h2
   · intro hxa
     obtain ⟨E, hE, hT⟩ := exists_ground_table hG ha hxa
-    have hD := prod_mem (fsDomain_mem (M := M.carrier) aleph2In_mem) hO
-    refine ⟨E ∩ ZFSet.prod (fsDomain M.carrier (aleph2In M.carrier)) (aleph1In M.carrier),
+    have hD := prod_mem ambient_mem hO
+    refine ⟨E ∩ ZFSet.prod (ambient M) (aleph1In M.carrier),
       (mem_powersetIn hD).mpr ⟨inter_mem hE hD, fun z hz ↦ (ZFSet.mem_inter.mp hz).2⟩,
         fun η hη ↦ ((hT ∅).mem_iff η hη).trans ⟨fun ⟨p, hp, h⟩ ↦ ?_, fun ⟨p, hp, h1, h2⟩ ↦ ?_⟩⟩
     · obtain ⟨h4, h6⟩ := hm.mpr ((mem_gs hG ha).mpr hp)
       exact ⟨p, h4, h6, ZFSet.mem_inter.mpr ⟨h, ZFSet.pair_mem_prod.mpr
-        ⟨domain_mono B.index_top ha (B.index_subset ha) hp.2, hη⟩⟩⟩
+        ⟨mem_ambient ha hp.2, hη⟩⟩⟩
     · exact ⟨p, (mem_gs hG ha).mp (hm.mp ⟨hp, h1⟩), (ZFSet.mem_inter.mp h2).1⟩
 
 /-- The meaning of the level of a pair. -/
@@ -190,7 +204,7 @@ theorem bitAt_iff (hα : B.Index α) (ha : a ∈ α) :
   constructor
   · rintro ⟨p, hp, h⟩
     obtain ⟨h1, h2⟩ := (mem_gs hG hα).mp hp
-    exact ⟨p, (mem_gs hG ht).mpr ⟨h1, domain_mono ht hα (B.index_subset hα) h2⟩, h⟩
+    exact ⟨p, (mem_gs hG ht).mpr ⟨h1, domain_mono_label ht hα (B.index_subset hα) h2⟩, h⟩
   · rintro ⟨p, hp, w, hw, q, hq, h1, h⟩
     obtain ⟨h2, -⟩ := (mem_gs hG ht).mp hp
     exact ⟨restrict p α, (mem_gs hG hα).mpr (restrict_mem_res ht hα (B.index_subset hα) hG h2), w,

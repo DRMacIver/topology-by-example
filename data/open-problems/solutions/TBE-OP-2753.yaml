@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2753
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DoubleRemainder.op2753
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH fix a point F of a dense subspace of Cₚ(Cₚ(ℕ*)). Approximate F on every finite
+  list of tests along ω₁. At each step extend a partial set of integers so that the clopen
+  indicators corresponding to its total extensions witness a gap of at least one from F.
+  Each countable family of the approximants has a common witness. This rules out countable
+  tightness for any such dense subspace. The partial sets, their ω₁-recursion and the
+  trace lemmas are from Deklan Webster’s proof of TBE-OP-1452. The ZFC question remains
+  open.

@@ -12,6 +12,7 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.TinyBundle026
 public import TopologyByExample.Theorems.TinyBundle048
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.SaturatedSubspaces
 
 /-!
 # Adjoining a point with cofinite neighbourhoods
@@ -204,25 +205,9 @@ theorem baireSpace_iff : BaireSpace (CofinitePoint X) ↔ BaireSpace X := by
   obtain ⟨q, hq, hq'⟩ := dense_iff_inter_open.mp (hd n) U hu ⟨p, hp⟩
   rwa [(he p hp).trans (he q hq).symm]
 
-private theorem saturated_image {K : Set X} (hk : IsSaturated K) :
-    IsSaturated (base '' K) := by
-  apply isSaturated_iff_forall_specLE.mpr
-  rintro _ ⟨x, hx, rfl⟩ y hy
-  have hr := specLE_iff_forall_isOpen.mp hy _ openEmbedding.isOpen_range ⟨x, rfl⟩
-  obtain ⟨z, rfl⟩ := hr
-  refine ⟨z, isSaturated_iff_forall_specLE.mp hk x hx z ?_, rfl⟩
-  apply specLE_iff_forall_isOpen.mpr
-  intro U hu hxu
-  exact base_injective.mem_set_image.mp
-    (specLE_iff_forall_isOpen.mp hy _ (openEmbedding.isOpenMap U hu) (mem_image_of_mem _ hxu))
-
 /-- Coherence of the extension implies coherence of the original space. -/
-theorem reflectCoherentSpace (h : CoherentSpace (CofinitePoint X)) : CoherentSpace X where
-  isCompact_inter K L hk hs hl ht := by
-    apply openEmbedding.isEmbedding.isCompact_iff.mpr
-    rw [image_inter base_injective]
-    exact h.isCompact_inter _ _ (hk.image openEmbedding.continuous) (saturated_image hs)
-      (hl.image openEmbedding.continuous) (saturated_image ht)
+theorem reflectCoherentSpace (h : CoherentSpace (CofinitePoint X)) : CoherentSpace X :=
+  .of_isOpenEmbedding (openEmbedding (X := X))
 
 /-- First countability passes to the original space. -/
 theorem reflectFirstCountable (h : FirstCountableTopology (CofinitePoint X)) :

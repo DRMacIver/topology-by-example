@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0844
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreCp.not_op0844
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 90
+notes: >-
+  The space is the separable example of TBE-OP-1108, so under diamond the answer is no even
+  for separable Moore spaces. It is essentially the example of A. Dow and P. Simon, Spaces of
+  continuous functions over a Ψ-space, Topology Appl. 153 (2006), 2260–2271, Theorem 5. They
+  do not state the consequence for Moore spaces. The consistency of a positive answer is not
+  settled here.

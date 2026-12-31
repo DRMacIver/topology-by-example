@@ -1,8 +1,242 @@
 # Where would a topologist want to live?
 
-22 December 2026
+30 December 2026
 
-I would start with **PFA** and **the iterated Sacks model over $L$**. These are
+The [retrospective](retrospective.md) tells how we came to these sixteen questions and
+what we learnt from trying to settle many more.
+
+Give me a compact Hausdorff space with at most continuum many points. I would
+like to be able to extract a convergent subsequence from any sequence in it.
+If I were looking for counterexamples, I would like this to go wrong even
+in a product of two-point spaces.
+
+We can arrange either. We can even make the **same cube**
+$2^{\omega_1}$ have the same cardinality, $\mathfrak c=\aleph_2$, in both
+worlds. Now ask for something else. Could we make every sequentially compact
+dyadic compactum metrizable? The cube is dyadic and nonmetrizable. The very
+first thing I asked for has made the second impossible.
+
+Here are the two universes I would choose if each of the sixteen theorems
+below counts for one point.
+
+* **For theorems**, take the [open colouring model](../../lean/TopologyByExample/Forcing/OCAZFC/Model.lean)
+  with $\mathrm{MA}(\aleph_1)$. It scores **10 out of 16**. Martin's axiom
+  at $\aleph_1$ with continuum $\aleph_2$ already suffices. Open colouring
+  also settles a [question about homeomorphisms of the Stone–Čech remainder](universe-properties.md#fourteen-properties-without-a-known-translation).
+* **For counterexamples**, take the [$Q$-set model with a uniformising tower](../../lean/TopologyByExample/Forcing/GradedFull/Models.lean)
+  with a Souslin tree, small meagre uniformity and no partition of Cantor
+  space into $\aleph_1$ nonempty closed sets. It scores **1 out of 16**.
+  Among its counterexamples are the cube, a Souslin line and a separable
+  first countable locally compact normal Hausdorff space with an
+  uncountable closed discrete set.
+
+Both constructions give $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$. Neither
+requires a large cardinal hypothesis. Both scores are optimal even if we
+allow the powers to vary.
+
+What if you care more about normal spaces than about sequences, or want
+to know which theorems you would have to sacrifice to keep a particular
+one? **Seven choices suffice for every increasing preference. Two suffice
+in the opposite direction.**
+
+## Sixteen questions
+
+The first ten are the [original experiment](#ten-questions). The other six
+complete the list of [thirteen exact translations](universe-properties.md#thirteen-properties-with-exact-translations),
+which omits W, T and K. W and D are logical opposites. We keep both to
+let a reader value them differently. With equal weights they contribute
+exactly one point between them.
+
+*Small* means of size at most $\aleph_1$. Only in W is this a bound on
+a base instead of the space. In C and E the class consists of small
+separable first countable locally compact normal Hausdorff spaces.
+
+| Code | What one hopes to prove |
+|---|---|
+| W | Every countably compact space with a small base is sequentially compact. |
+| D | Every sequentially compact dyadic compactum is metrizable. |
+| C | Every countably compact member of the class is compact. |
+| E | Every member of the class has countable extent. |
+| R | Every small Lindelöf space is Rothberger. |
+| Z | Every metrizable Rothberger space is countable. |
+| T | Every compact Hausdorff space of size at most $\mathfrak c$ is sequentially compact. |
+| K | Every hereditarily separable compact Hausdorff space is perfectly normal. |
+| O | Every linearly ordered ccc space is separable. |
+| M | Every small crowded separable metrizable space is meagre in itself. |
+| BN | Every nonmetrizable dyadic compactum contains a copy of $\beta\mathbb N$. |
+| X | Every extremally disconnected closed subspace of a separable compact Hausdorff space is ccc. |
+| Hu | Every small Lindelöf space is Hurewicz. |
+| Me | Every small Lindelöf space is Menger. |
+| Co | Every ccc Corson compactum is metrizable. |
+| Pa | Every uncountable space with the cofinite topology has a nonconstant path. |
+
+A space is ccc if every disjoint family of nonempty open sets is countable.
+Countable extent means that every closed discrete subspace is countable.
+A crowded space has no isolated points.
+
+## Which choices survive?
+
+List exactly the affirmative answers in each universe. A set is **maximal**
+if gaining any further answer costs one already present. It is **minimal**
+if losing any further answer forces a gain elsewhere. These are the two
+Pareto frontiers. Every law missing from a list below fails in that example.
+
+| Construction | Affirmative answers | Of 10 | Of 13 | Of 16 |
+|---|---|---:|---:|---:|
+| Open colouring and Martin's axiom | W C R T K O M Hu Me Co | 7 | 7 | 10 |
+| Mathias and Cohen | W E R T K O M X Hu Me | 7 | 7 | 10 |
+| Mathias | W E Z T K O M X Hu Me | 7 | 7 | 10 |
+| Hechler | D E R T K O M X Hu Me | 7 | 8 | 10 |
+| Laver | D E Z T K O M X Hu Me | 7 | 8 | 10 |
+| CH and Souslin's hypothesis | D E T O BN X Pa | 4 | 6 | 7 |
+| Closed partition and large meagre uniformity | D E T O M X Pa | 5 | 6 | 7 |
+| Uniformising tower and a Q-set | D | 1 | 1 | 1 |
+| Large splitting number and a Q-set | W M Me | 2 | 2 | 3 |
+
+The **first seven** are the maximal sets. The **last two** are the minimal
+sets. Each construction stands for a [particular joint model](#how-to-build-the-examples).
+In particular, the Laver entry here differs from the ordinary Laver
+iteration over $L$ in the earlier comparison.
+
+For example, if you want **both** countable extent in E and countability
+in Z, take the Mathias or Laver construction according to which side of
+the cube question you prefer. If you want **paths** in cofinite spaces,
+you can keep only seven laws. You still have a choice between finding
+$\beta\mathbb N$ in dyadic compacta and making small crowded metric
+spaces with a countable dense set meagre.
+
+To use weights, just add them along each list. At the nasty end the whole
+calculation is to compare the weight of D with the sum of the weights of
+W, M and Me. More generally, if a score can only increase on gaining
+theorems, it has a maximum on the first seven and a minimum on the last
+two. This includes giving zero weight to questions you don't care about.
+For the thirteen alone, **Hechler and Laver tie for first place**.
+Both also attain the maximum for the ten and the sixteen.
+
+## Why the list is complete
+
+First, [exactly one of W and D holds](../../content/theorems/small-weight-or-dyadic-metrizability.md).
+W says that the splitting number exceeds $\aleph_1$. Since
+$\mathfrak s\le\operatorname{non}(\mathcal M)$ and $\mathfrak s\le\mathfrak d$,
+W brings M and Me with it. Every set therefore contains one of the two
+minimal sets.
+
+For the other direction, the [translations](universe-properties.md#thirteen-properties-with-exact-translations)
+give a short case split.
+
+1. **Suppose C holds.** The tower number exceeds $\aleph_1$, so we get W
+   and R. We also get an uncountable $Q$-set, losing E and hence X. We
+   lose D by W, and Z by applying R to a set of $\aleph_1$ reals. R implies
+   Me, whereas Pa implies $\mathfrak d=\aleph_1$ and rules out Me. So Pa
+   fails and CH, which implies Pa, fails as well. This leaves at most the
+   first list.
+2. **Suppose C and Pa both fail.** Co implies C and BN implies Pa, so
+   neither survives. Of W and D take the one that holds. At most one of
+   R and Z holds, so choose that one if there is one. Keeping all eight
+   remaining laws gives one of the next four lists.
+3. **Suppose Pa holds.** We lose Me and everything that implies it.
+   This removes W, Hu and R, hence also C and Co. Both Z and K imply Hu,
+   so they go too. Of the eight questions left we cannot have both BN
+   and M, since CH makes $\operatorname{non}(\mathcal M)=\aleph_1$.
+   This gives the last two upper bounds.
+
+The seven upper bounds are pairwise incomparable, as are the two lower
+bounds. Once we realise them we are done. Settling further combinations
+between the bounds cannot change either answer.
+
+## How to build the examples
+
+In all nine constructions except the CH one we take $\mathfrak c=\aleph_2$.
+In the four named real-adding constructions and both examples with Pa,
+we have $2^{\aleph_1}>\mathfrak c$. This is X. It gives T by the
+[cardinality bound for a failure of sequential compactness](../../lean/TopologyByExample/Theorems/TopologicalAlternatives.lean).
+In particular, when D holds, the cube from the opening paragraph is now
+too large to refute T.
+
+* In the first construction, Martin's axiom gives K and makes
+  $\mathfrak t=\mathfrak c$, which gives T.
+* For the four choices between W and D and between R and Z, use the
+  [iterations without Souslin trees](../../lean/TopologyByExample/Forcing/FarRelationRows/JointRows.lean)
+  with [additional stages for points and thin sets](../../lean/TopologyByExample/Forcing/ThinSets/Joint/Result.lean).
+  The real-adding stages control $\mathfrak s$, category and Borel's
+  conjecture. In all four, $\mathfrak b>\aleph_1$. The extra stages
+  supply the [free sequence and point principles](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/CompactPointsRule.lean)
+  that make countably tight compact Hausdorff spaces sequential.
+  Together with the bounding number and the [thin set principle](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/ThinSetRule.lean)
+  this gives K. Knowing the cardinal characteristics alone would leave
+  this step unjustified.
+* For Pa, take [CH with no Souslin trees](../../lean/TopologyByExample/Forcing/NoNewReals/Main.lean)
+  or the [partition construction with large meagre uniformity](../../lean/TopologyByExample/Forcing/JointProfiles/Continuum.lean#L328).
+  Both have $\mathfrak b=\aleph_1$, refuting K.
+* For the two lower bounds take the uniformising tower construction
+  above or [the unsplit construction](../../lean/TopologyByExample/Forcing/JointProfiles/Continuum.lean#L458).
+  In both we have an uncountable $Q$-set, a Souslin tree,
+  $\mathfrak b=\aleph_1$ and $2^{\aleph_1}=\mathfrak c$. The last two facts
+  [rule out both K and T](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/TranslatedPropertyRules.lean).
+  In the second construction $\mathfrak s$ is large. Here a counterexample
+  to T must have weight greater than $\aleph_1$, by W.
+
+## How much survives on the longer list?
+
+The [27 questions](universe-properties.md) drop W and add twelve more.
+The exact optimisation above does not extend automatically. Here is what
+the recorded hypotheses of four individual constructions give, counting
+only conclusions obtained in that same construction.
+
+| Construction | Yes | No | Unsettled by the recorded rules |
+|---|---:|---:|---|
+| Open colouring and Martin's axiom | 15 | 10 | A I |
+| Hechler | 15 | 8 | L Hp F Tr |
+| PFA from a supercompact cardinal | 16 | 10 | I |
+| Uniformising tower and a Q-set | 1 | 24 | B V |
+
+The [recorded implications](universe-properties.md#combinations-of-all-the-properties)
+allow scores from a minimum of 1 to a maximum of 19. The upper bound is
+not known to be sharp here. The last construction leaves just two questions
+between us and the lower bound. Must completely normal compact Hausdorff
+spaces be sequentially compact (B)? Must a separable sequentially compact
+Hausdorff compactum have size at most $\mathfrak c$ (V)? We would need
+both counterexamples together. Separate models giving the two failures
+would not do.
+
+## What the classification proves
+
+The [Lean proof](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/Extremes.lean)
+has three parts. It proves necessary conditions on the sixteen topological
+statements, [classifies both frontiers](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/Extremes/Patterns.lean)
+of those conditions and [constructs one witness per extremum](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/Extremes/Models.lean).
+Each witness is a countable transitive model of ZFC satisfying a
+[single closed sentence](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/Extremes/Hypotheses.lean)
+of set theory. Read in the ambient universe, the hypotheses of that
+sentence imply exactly the specified sixteen answers. The
+[distinction matters](../../lean/TopologyByExample/Forcing/Certificates/Basic.lean).
+The topological deductions are Lean theorems in the ambient theory.
+We have not formalised their derivations inside each model of ZFC.
+
+The [regression check](../../tests/test_universe_rows.py) independently
+computes the frontiers from the recorded rules, requires a simultaneous
+witness for each, and checks both tables. The comparison on 27 properties
+is a finite calculation on those inputs. To reproduce the checks, run
+
+```sh
+(cd lean && lake build --wfail TopologyByExample.OpenProblems.Resolved.UniverseProperties.Extremes)
+uv run pytest -n 0 tests/test_universe_rows.py::test_topological_extremes
+```
+
+---
+
+## Earlier comparisons
+
+The comparison below, from 22 December 2026, asks a different question
+as well. How far apart can we make two universes? On the original ten,
+PFA and the iterated Sacks model disagree nine times. The two universes
+recommended above disagree eight times. Maximising the number of
+counterexamples and maximising disagreement lead to different choices.
+
+The model numbers, external arguments and references below belong to
+this earlier comparison.
+
+For maximum disagreement, start with **PFA** and **the iterated Sacks model over $L$**. These are
 Model 12 and Model B respectively. They even agree that
 $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$. Give a topologist a compact Hausdorff
 space with at most continuum many points. Under PFA every sequence has a
@@ -32,7 +266,7 @@ There is a mathematical obstacle to declaring any one universe the nicest.
 Sometimes the *same space* refutes one of two attractive principles, whichever
 way its undecided property goes.
 
-## Ten questions
+### Ten questions
 
 Here is one precise version of the experiment. Give equal weight to each of
 ten affirmative statements. I chose questions about compact spaces, separation,
@@ -104,7 +338,7 @@ possible, one has to give up being as different from PFA as possible.
 There is an [exact criterion](#what-it-takes-to-reach-each-end) for those
 nine failures, independent of how the model is built.
 
-## Why one through seven?
+### Why one through seven?
 
 **W versus D.** Take $2^{\omega_1}$. It has weight $\aleph_1$ and is a
 nonmetrizable dyadic compactum. If it is sequentially compact it refutes D.
@@ -186,7 +420,7 @@ and Dow–Tall if E matters more. For minimising the weight of theorems the
 Judah–Shelah example wins whenever D costs at most W and M together. Every
 model without D has both W and M.
 
-## What it takes to reach each end
+### What it takes to reach each end
 
 We can dispense with the names of forcing constructions.
 
@@ -214,7 +448,7 @@ seven questions needs only the two small category numbers and a Souslin
 line. B and Miller disagree about Luzin and Sierpiński sets. B and the
 Judah–Shelah model agree about both, yet differ over uncountable $Q$-sets.
 
-## Choosing the good world
+### Choosing the good world
 
 **How far does ordinary Martin’s axiom go?** Already
 $\mathrm{MA}(\aleph_1)+\mathfrak c=\aleph_2$ suffices for the first row.
@@ -267,7 +501,7 @@ convergent sequence nor a copy of $\beta\mathbb N$. By T it has to have
 least $2^{\mathfrak c}$ points by the bound $2^{\mathfrak t}$ for failure
 of sequential compactness.
 
-## Choosing the bad world
+### Choosing the bad world
 
 **Why not just take $L$?** If the aim is a counterexample *with countable
 tightness*, I would. Diamond gives [Fedorchuk’s hereditarily separable
@@ -363,7 +597,7 @@ checking every preservation argument again. The common Sacks property
 explains the shared examples, while **being the iterated Sacks model** has
 stronger consequences than that property.
 
-## What the existing catalogue favours
+### What the existing catalogue favours
 
 Suppose the examples and theorems themselves get to choose the questions.
 The **largest recorded split is between PFA and $L$**. In fact $L$ has
@@ -461,9 +695,9 @@ the full witness lists and the disjoint lists certifying the lower bounds.
 The propositional calculations use the SAT solver and the library's
 derivation of space properties. They do not create new Lean declarations.
 
-## Details behind the comparison
+### Details behind the comparison
 
-### Why E holds in the other extensions
+#### Why E holds in the other extensions
 
 In B and the Laver and Miller models, the proper countable-support iterations
 of Borel forcings satisfy the hypotheses of [Moore, Hrušák and Džamonja, Theorems
@@ -523,7 +757,7 @@ dense presentations of size at most $\aleph_1$ and CH. Each such pair
 can force at most one ground trace. This misses some $Y\subseteq Q$ in
 $V_0$, as claimed.
 
-### Why the Souslin-tree extension still satisfies T
+#### Why the Souslin-tree extension still satisfies T
 
 In the ground satisfying $\mathrm{PFA}(S)$ we have
 $\mathfrak c=2^{\aleph_1}=\aleph_2$ by [Dow and Tall, §3](https://doi.org/10.4153/CJM-2017-006-x)
@@ -585,7 +819,7 @@ compactness, contradicting the requirement at that very point. This proves
 T, even without Hausdorffness. Compare the lower bound by the Novák number
 of $\omega^*$ in [Bella and Nyikos, pp. 11–13](https://people.math.sc.edu/nyikos/B4.pdf).
 
-### Keeping a Souslin tree in the Judah–Shelah construction
+#### Keeping a Souslin tree in the Judah–Shelah construction
 
 This is an extra argument using the fusion in
 [Judah and Shelah, pp. 824–827](https://shelah.logic.at/files/95365/336.pdf#page=5).
@@ -659,7 +893,7 @@ still gives a Souslin line. The proof uses the reserved-bit construction
 for the **whole** iteration and makes no assumption that the individual
 coding posets are proper in isolation.
 
-### The Laver comparison
+#### The Laver comparison
 
 Model 11 illustrates why someone interested in subsets of the real line
 might choose a different universe. [Borel’s conjecture](../../content/theorems/borel-conjecture-laver.md)
@@ -696,7 +930,7 @@ at fusion step $n$. The front ensures predensity below the fusion paired
 with $t$. This proves preservation by the product criterion. Thus O fails
 and the compact S-space consequence of a Souslin tree cited above refutes K.
 
-### Miller without Luzin sets
+#### Miller without Luzin sets
 
 The [Miller iteration](../../lean/TopologyByExample/Forcing/Miller/Model.lean)
 has $\mathfrak b=\aleph_1<\mathfrak d$. More tellingly, [Moore, Hrušák
@@ -737,7 +971,7 @@ $\gamma$ selection property recalled just after that theorem lets us pick
 one such union per block so that together they cover the space. Keep the
 corresponding choices and fill in unused indices arbitrarily.
 
-### What changing the arithmetic buys
+#### What changing the arithmetic buys
 
 In Models [1](../../lean/TopologyByExample/Forcing/Cohen/Profiles.lean#L47)
 and [5a](../../lean/TopologyByExample/Forcing/CountablyClosed/Models.lean#L60)
@@ -779,7 +1013,7 @@ initial segment. Any finite continuation can now be prescribed on fresh
 coordinates. Thus the bits form a Cohen real over the earlier model, avoiding
 all the given meagre sets.
 
-### Why the large-continuum Martin’s axiom model loses T
+#### Why the large-continuum Martin’s axiom model loses T
 
 In [Model 10](../../lean/TopologyByExample/Forcing/Examples/LargeMAModel.lean)
 one still has the six consequences W, C, R, K, O and M of
@@ -827,7 +1061,7 @@ chosen family suffices. The splitting family gives a sequence with no
 convergent subsequence in the indicated cube, which has just continuum
 many points.
 
-## What has been checked
+### What has been checked
 
 * The [ten assertions and simultaneous implications](../../lean/TopologyByExample/Theorems/TopologicalAlternatives.lean)
   are formalised in Lean. They include the three incompatibilities, the

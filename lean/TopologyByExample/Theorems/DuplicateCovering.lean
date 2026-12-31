@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.DuplicateTransfers
-import all TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Theorems.Compactness
 
 /-!
@@ -140,7 +139,7 @@ theorem sigmaCompactSpace_iff :
     SigmaCompactSpace (AlexandroffDuplicate X) ↔ SigmaCompactSpace X := by
   refine ⟨fun _ ↦ closedInnerEmbedding.sigmaCompactSpace, fun h ↦ ?_⟩
   obtain ⟨K, hk, he⟩ := h.isSigmaCompact_univ
-  exact ⟨⟨fun n ↦ fst ⁻¹' K n, fun n ↦ compact_preimage (hk n), by
+  exact ⟨⟨fun n ↦ fst ⁻¹' K n, fun n ↦ isCompact_fst_preimage (hk n), by
     rw [← preimage_iUnion, he, preimage_univ]⟩⟩
 
 theorem locallyRelativelyCompactSpace_iff :
@@ -153,7 +152,7 @@ theorem locallyRelativelyCompactSpace_iff :
   | inner x =>
     obtain ⟨K, hm, hc, hk⟩ := locallyRelativelyCompactSpace_iff_closed.mp h x
     exact ⟨fst ⁻¹' K, continuous_fst.continuousAt.preimage_mem_nhds hm,
-      hc.preimage continuous_fst, compact_preimage hk⟩
+      hc.preimage continuous_fst, isCompact_fst_preimage hk⟩
 
 theorem omegaBounded_iff :
     (∀ S : Set (AlexandroffDuplicate X), S.Countable → IsCompact (closure S)) ↔
@@ -165,7 +164,7 @@ theorem omegaBounded_iff :
     rw [he]
     exact closedInnerEmbedding.isCompact_preimage (h _ (hs.image inner))
   · intro h S hs
-    exact (compact_preimage (h _ (hs.image fst))).of_isClosed_subset isClosed_closure
+    exact (isCompact_fst_preimage (h _ (hs.image fst))).of_isClosed_subset isClosed_closure
       (closure_minimal (subset_preimage_image _ _ |>.trans (preimage_mono subset_closure))
         (isClosed_closure.preimage continuous_fst))
 

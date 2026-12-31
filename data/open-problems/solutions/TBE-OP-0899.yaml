@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0899
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BohrRetract.op899
+points: 180
+notes: >-
+  Take the direct sum D of countably many cyclic groups of order four and its subgroup 2D. A
+  continuous retraction would give a family of locally constant scalar functions by
+  composition with the characters of 2D. A finite-index induction and Baire category yield
+  bounded lists of character extensions on a suitable region. A Hales–Jewett square forces
+  two extensions of distinct characters to have equal doubles, hence identical restrictions
+  to 2D. This excludes even a retraction with no homomorphism requirement.

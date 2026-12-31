@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1963
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwistedDetermination.op1963
+points: 60
+notes: >-
+  The product of two determined groups need not be determined, even when the factors are
+  equal, countable and precompact. Take both factors to be the group constructed for
+  TBE-OP-2009, a precompact copy of ℤ² which is determined but whose square is not. The square
+  has a dense subgroup on which suitable powers of a circle character converge to the trivial
+  character in the compact-open topology, although they do not converge on the whole square.
+  The proof uses Lucas Wiman's lemmas on characters of dense subgroups from the solution of
+  TBE-OP-1145 and TBE-OP-2393.

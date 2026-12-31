@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.ProperIteration.Stages
 public import TopologyByExample.Forcing.TreeNormality.UnpredictableModel
 public import TopologyByExample.Forcing.Unpredictable.Crossing
+import TopologyByExample.Forcing.CoherentNormality.Prediction
 import TopologyByExample.Forcing.Names.Basic
 import TopologyByExample.Forcing.Unpredictable.GoodModel
 import TopologyByExample.Forcing.Unpredictable.Sequence
@@ -32,8 +33,8 @@ countable elementary submodel `N` containing `p` and names for the functions, wi
 conditions of `N`, while exactly one of them puts `e` into `A`. The two values of `r` agree below
 `e`, so that they give the same prediction at `e`, which is a contradiction.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -79,22 +80,8 @@ private theorem false_of_predicts {W E Q A A' r r' h h' e : ZFSet.{u}} (he : e �
     (hp : Predicts W ZFSet.omega E Q A r h) (hp' : Predicts W ZFSet.omega E Q A' r' h')
     (hc : ClosedUnder W h e) (hc' : ClosedUnder W h' e) (heA : e ∈ A) (heA' : e ∉ A')
     (hr : ∀ a ∈ e, ∀ i ∈ W, ZFSet.pair a i ∈ r ↔ ZFSet.pair a i ∈ r') : False := by
-  have hAn (m) : Answers W Q r e m ↔ Answers W Q r' e m :=
-    exists_congr fun a ↦ and_congr_right fun ha ↦ exists_congr fun i ↦ and_congr_right fun hi ↦
-      and_congr_left fun _ ↦ hr a ha i hi
-  have h1 : ¬ ∀ n ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, n ∈ m ∧ ¬ Answers W Q r e m :=
-    fun h ↦ hp.2.2 ⟨e, he, heE, hc, .inl ⟨heA, h⟩⟩
-  have h2 : ¬ ∀ n ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega, n ∈ m ∧ Answers W Q r' e m :=
-    fun h ↦ hp'.2.2 ⟨e, he, heE, hc', .inr ⟨heA', h⟩⟩
-  push Not at h1 h2
-  obtain ⟨n, hn, h1⟩ := h1
-  obtain ⟨k, hk, h2⟩ := h2
-  obtain ⟨m, hm, hnm, hkm⟩ : ∃ m ∈ ZFSet.omega.{u}, n ∈ m ∧ k ∈ m := by
-    obtain ⟨i, rfl⟩ := mem_omega_iff.mp hn
-    obtain ⟨j, rfl⟩ := mem_omega_iff.mp hk
-    exact ⟨zfNat (i + j + 1), zfNat_mem_omega _, zfNat_mem_iff.mpr (by omega),
-      zfNat_mem_iff.mpr (by omega)⟩
-  exact h2 m hm hkm ((hAn m).mp (h1 m hm hnm))
+  exact heA' ((mem_iff_of_predictions (fun h ↦ hp.2.2 ⟨e, he, heE, hc, h⟩)
+    (fun h ↦ hp'.2.2 ⟨e, he, heE, hc', h⟩) hr (fun _ _ _ _ _ _ _ ↦ Iff.rfl)).mp heA)
 
 /-- A name for the set of the `e` such that the condition which `T` assigns to the stage `v e`
 belongs to the generic filter. -/

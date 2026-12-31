@@ -9,7 +9,10 @@ module
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import all TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
+import TopologyByExample.Theorems.DiamondArrays
 import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
+import TopologyByExample.Theorems.ProductStages
+import TopologyByExample.Theorems.IrreducibleBetween
 
 /-!
 # A compactum without crowded zero-dimensional closed subsets
@@ -34,7 +37,7 @@ open Set Filter Topology TopologicalSpace
 
 namespace TopologyByExample.OpenProblems.Resolved.ConnectedFibres
 
-open ConnectedFedorchuk OrdinalCombinatorics Solutions
+open ConnectedFedorchuk OrdinalCombinatorics ProductStages Solutions
 
 /-- The least countable ordinal. -/
 noncomputable local instance : OrderBot OrdinalCombinatorics.OmegaOne :=
@@ -159,11 +162,9 @@ private theorem isPreconnected_above (D : FedorchukData) {lam : StageOrd}
         exact (hx ⟨max lam β, le_max_left _ _, max_lt hlt h2⟩).1 γ (h1.trans_le (le_max_right _ _))
       rw [hEq]
       have : Nonempty (Ico lam α) := ⟨⟨lam, le_rfl, hlt⟩⟩
-      exact isPreconnected_iInter_of_directed
-        (fun β₁ β₂ ↦ ⟨⟨max β₁.val β₂.val, β₁.property.1.trans (le_max_left _ _),
-          max_lt β₁.property.2 β₂.property.2⟩,
-          above_anti D lam y (le_max_left _ _), above_anti D lam y (le_max_right _ _)⟩)
-        (fun β ↦ isClosed_above D _ _ _) fun β ↦ ih β.val β.property.2 β.property.1
+      exact isPreconnected_iInter_of_directed (s := fun β : Ico lam α ↦ above D lam y β.val)
+        (fun β ↦ isClosed_above D _ _ _) (fun β ↦ ih β.val β.property.2 β.property.1)
+        (Antitone.directed_ge fun _ _ h ↦ above_anti D lam y h)
 
 private theorem isPreconnected_fibre (D : FedorchukData) {lam : StageOrd}
     {y : StageOrd → unitInterval} (hy : y ∈ XStage D lam) :
@@ -182,11 +183,9 @@ private theorem isPreconnected_fibre (D : FedorchukData) {lam : StageOrd}
         ((Order.lt_succ γ).trans_le (le_max_right _ _))
   rw [hEq]
   have : Nonempty (Ici lam) := ⟨⟨lam, self_mem_Ici⟩⟩
-  exact isPreconnected_iInter_of_directed
-    (fun β₁ β₂ ↦ ⟨⟨max β₁.val β₂.val, mem_Ici.2 ((mem_Ici.1 β₁.property).trans
-      (le_max_left _ _))⟩,
-      above_anti D lam y (le_max_left _ _), above_anti D lam y (le_max_right _ _)⟩)
-    (fun β ↦ isClosed_above D _ _ _) fun β ↦ isPreconnected_above D hy β.val β.property
+  exact isPreconnected_iInter_of_directed (s := fun β : Ici lam ↦ above D lam y β.val)
+    (fun β ↦ isClosed_above D _ _ _) (fun β ↦ isPreconnected_above D hy β.val β.property)
+    (Antitone.directed_ge fun _ _ h ↦ above_anti D lam y h)
 
 /-- Infinite closed sets contain nontrivial connected sets. -/
 theorem exists_preconnected (h : Diamond) {F : Set (Space h)} (hF : IsClosed F)
@@ -205,13 +204,13 @@ theorem exists_preconnected (h : Diamond) {F : Set (Space h)} (hF : IsClosed F)
   have hCne : C.Nonempty := closure_nonempty_iff.1 ⟨x, hxC⟩
   obtain ⟨μ, hμ⟩ := exists_bound_of_countable (countable_range sepX)
   let C' : Set (XSet D) := C
-  obtain ⟨lam, hlam, hdec, -⟩ := exists_stage_decode_countable_pair D
-    (hCc.image (Subtype.val : XSet D → _)) (hCne.image _)
-    (hCc.image (Subtype.val : XSet D → _)) (hCne.image _) μ
+  obtain ⟨lam, hlam, -, hdec⟩ :=
+    D.d.guess_countable_set D.code.toEmbedding false
+      (hCc.image (Subtype.val : XSet D → _)) (hCne.image _) μ
   have hdec' : ∀ z ∈ decodeSet D false lam ∩ XStage D lam, ∃ c ∈ C', Agree lam z c.val := by
     intro z hz
     have hz1 := hz.1
-    rw [hdec] at hz1
+    rw [decodeSet, hdec] at hz1
     obtain ⟨_, ⟨c, hc, rfl⟩, hag⟩ := hz1
     exact ⟨c, hc, hag⟩
   have hacc : IsAccBelow lam (decodeSet D false lam ∩ XStage D lam) (x : XSet D).val := by
@@ -220,11 +219,11 @@ theorem exists_preconnected (h : Diamond) {F : Set (Space h)} (hF : IsClosed F)
       (hU.preimage (continuous_subtypeVal (p := fun z ↦ z ∈ XSet D))) hxU
     refine ⟨(c : XSet D).val, ⟨hcU, ?_, XSet_subset_XStage D lam (Subtype.property _)⟩,
       fun hag ↦ hsepX ⟨c, hcC⟩ (hag _ ((hμ (mem_range_self _)).trans hlam))⟩
-    rw [hdec]
+    rw [decodeSet, hdec]
     exact ⟨_, ⟨c, hcC, rfl⟩, agree_refl _ _⟩
   have hxs : (x : XSet D).val ∈ XStage D lam := XSet_subset_XStage D lam (Subtype.property _)
   refine ⟨{z : XSet D | Agree lam z.val (x : XSet D).val}, ?_, ?_, isPreconnected_fibre D hxs⟩
-  · exact (fiber_subset_closure_of_decode D hdec' hxs hacc).trans
+  · exact (fiber_subset_closure_of_decode D hdec' hacc).trans
       (closure_minimal (hCF.trans sdiff_subset) hF)
   · have h1 := two_pow_aleph_one_le_mk_fiber D hxs (by simp [Live, D, chosenData])
     have h2 : (1 : Cardinal.{0}) < 2 ^ Cardinal.aleph 1 :=

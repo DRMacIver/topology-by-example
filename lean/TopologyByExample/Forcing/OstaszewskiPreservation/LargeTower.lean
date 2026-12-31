@@ -11,6 +11,7 @@ import TopologyByExample.Forcing.OstaszewskiFull.Ground
 import TopologyByExample.Forcing.OstaszewskiPreservation.Antichain
 import TopologyByExample.Forcing.OstaszewskiPreservation.Discrete
 import TopologyByExample.Forcing.OstaszewskiPreservation.KeepBook
+import TopologyByExample.Forcing.Preservation.Power
 import TopologyByExample.Forcing.RandomExtension.Borel
 
 /-!
@@ -56,18 +57,11 @@ theorem exists_ctm_denseSystem_noSouslin :
     obtain ⟨Q, hQ, hQk, -, 𝒟, h𝒟, h𝒟i, h𝒟d, hno⟩ := Runs.exists_antichain_poset hS hSS
     obtain ⟨H, hH, hHQ, -, -, hHd, hHm⟩ := hMA Q hQ (hQk T hTN.2.2.2) 𝒟 h𝒟 h𝒟i h𝒟d
     exact hno H hH hHQ hHd hHm
-  have hCH : ¬ CHIn N.carrier := fun h ↦
-    ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hsc
-      (chIn_implies_boundingNumberEqAleph1In h)
-  have h2 : HasInjectionIn N.carrier (aleph2In N.carrier) (powersetIn N.carrier ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH
-  obtain ⟨h3, h4, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
-  have hc : ContinuumEqAleph2In N.carrier := ⟨h2, h3⟩
+  have hCH := hsc.not_chIn
+  obtain ⟨hc, hp₁⟩ := ccc_continuum_and_power hccc hasInjectionIn_fsDomain_aleph2 hG hGCH hCH
   exact ⟨N, hdN, ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc, hST,
     fun h ↦ not_existsDenseSystemIn_of_martinAxiomAleph1In h hdN, hCH, hc,
-    hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
-      h4 h2⟩
+    hp₁⟩
 
 /-- **A dense system of neighbourhoods in the row with `𝔱 > ℵ₁`, no Souslin tree and no
 `MA(ℵ₁)`.** -/

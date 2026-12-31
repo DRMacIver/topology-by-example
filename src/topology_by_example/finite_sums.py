@@ -146,55 +146,55 @@ def _row_key(row: Mapping[str, bool], var: Mapping[str, int]) -> bytes:
     return bytes(key)
 
 
+def _row_of_key(key: bytes, all_props: Sequence[str]) -> dict[str, bool]:
+    """The partial row that :func:`_row_key` encodes."""
+    return {p: sign == 1 for p, sign in zip(all_props, islice(key, 1, None)) if sign}
+
+
+#: Rows given to one call of the extension, whose inputs and results are lists of numbers.
+_FORCED_CHUNK = 4096
+
+
 def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
     """Deduplicate and add literals true in every completion of each partial row."""
-    seen = set()
     all_props = theory.all_props
     var = theory.var
     nvars = theory.nvars
-    cache: dict[bytes, dict[str, bool]] = theory.__dict__.setdefault("_forced_rows_cache", {})
-    ordered_keys: list[bytes] = []
-    pending: list[tuple[bytes, Mapping[str, bool]]] = []
-    for row in rows:
-        key = _row_key(row, var)
-        if key in seen:
-            continue
-        seen.add(key)
-        ordered_keys.append(key)
-        if key not in cache:
-            pending.append((key, row))
+    # There can be over a hundred thousand rows in each context. A key takes under
+    # half a kilobyte and a row about 20, so keep keys and yield fresh rows one at a time.
+    cache: dict[bytes, bytes] = theory.__dict__.setdefault("_forced_rows_cache", {})
+    ordered_keys = list(dict.fromkeys(_row_key(row, var) for row in rows))
+    pending = [key for key in ordered_keys if key not in cache]
+
+    def literals(key):
+        return sorted([i if sign == 1 else -i for i, sign in enumerate(key) if sign])
+
+    def inconsistent(key):
+        return ValueError(f"inconsistent sum input: {_row_of_key(key, all_props)}")
+
+    def store(key, forced):
+        closed = bytearray(key)
+        for lit in forced:
+            closed[abs(lit)] = 1 if lit > 0 else 2
+        cache[key] = bytes(closed)
+
     if pending:
         base_sat = theory._get_native_zfc_sat() if hasattr(theory, "_get_native_zfc_sat") else None
         if base_sat is not None and hasattr(base_sat, "forced_literals"):
             probe_vars = theory.__dict__.get("_forced_probe_vars")
             if probe_vars is None:
                 probe_vars = theory.__dict__["_forced_probe_vars"] = list(range(1, nvars + 1))
-            lit_to_kv = theory.__dict__.get("_forced_lit_to_kv")
-            if lit_to_kv is None:
-                lit_to_kv = {}
-                for i, p in enumerate(all_props, 1):
-                    lit_to_kv[i] = (p, True)
-                    lit_to_kv[-i] = (p, False)
-                theory.__dict__["_forced_lit_to_kv"] = lit_to_kv
-            lit_get = lit_to_kv.__getitem__
-            if len(pending) >= 4 and hasattr(base_sat, "forced_literals_batch"):
-                batch_known = [sorted([var[p] if v else -var[p] for p, v in row.items()]) for _, row in pending]
-                batch_res = base_sat.forced_literals_batch(batch_known, probe_vars)
-                for (key, row), res in zip(pending, batch_res, strict=True):
+            for start in range(0, len(pending), _FORCED_CHUNK):
+                chunk = pending[start:start + _FORCED_CHUNK]
+                known = [literals(key) for key in chunk]
+                if len(chunk) >= 4 and hasattr(base_sat, "forced_literals_batch"):
+                    results = base_sat.forced_literals_batch(known, probe_vars)
+                else:
+                    results = [base_sat.forced_literals(lits, probe_vars) for lits in known]
+                for key, res in zip(chunk, results, strict=True):
                     if res is None:
-                        raise ValueError(f"inconsistent sum input: {row}")
-                    result = dict(row)
-                    result.update(map(lit_get, res))
-                    cache[key] = result
-            else:
-                for key, row in pending:
-                    known = sorted([var[p] if v else -var[p] for p, v in row.items()])
-                    res = base_sat.forced_literals(known, probe_vars)
-                    if res is None:
-                        raise ValueError(f"inconsistent sum input: {row}")
-                    result = dict(row)
-                    result.update(map(lit_get, res))
-                    cache[key] = result
+                        raise inconsistent(key)
+                    store(key, res)
         else:
             import weakref
 
@@ -204,23 +204,20 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
                 solver.add_clause([nvars, -nvars])
                 theory.__dict__["_forced_rows_solver"] = solver
                 weakref.finalize(theory, solver.delete)
-            for key, row in pending:
-                known = sorted([var[p] if v else -var[p] for p, v in row.items()])
+            for key in pending:
+                known = literals(key)
                 ok, prop_lits = solver.propagate(assumptions=known)
                 if not ok:
-                    raise ValueError(f"inconsistent sum input: {row}")
-                result = dict(row)
+                    raise inconsistent(key)
+                settled = set(map(abs, known))
                 for l in prop_lits:
-                    idx = l if l > 0 else -l
-                    if idx <= nvars:
-                        p = all_props[idx - 1]
-                        if p not in result:
-                            result[p] = l > 0
-                            known.append(l)
+                    if abs(l) <= nvars and abs(l) not in settled:
+                        settled.add(abs(l))
+                        known.append(l)
                 if not solver.solve(assumptions=known):
-                    raise ValueError(f"inconsistent sum input: {row}")
+                    raise inconsistent(key)
                 model = solver.get_model()
-                rest = {model[i - 1] for p, i in var.items() if p not in result}
+                rest = {model[i - 1] for i in range(1, nvars + 1) if i not in settled}
                 while rest:
                     lit = rest.pop()
                     if solver.solve(assumptions=known + [-lit]):
@@ -228,10 +225,9 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
                         rest.intersection_update(solver.get_model())
                     else:
                         known.append(lit)
-                        result[all_props[abs(lit) - 1]] = lit > 0
-                cache[key] = result
+                store(key, known)
     for key in ordered_keys:
-        yield dict(cache[key])
+        yield _row_of_key(cache[key], all_props)
 
 
 class RowCode:
@@ -386,7 +382,14 @@ def _coded_products(products, eligible, partners, code):
     """
     factors = [[(row, _moves_clopens(row)) for row in rows if row.get(EMPTY) is False]
                for rows in (partners, eligible)]
-    coded = products.coded_results("product", *factors, code)
+    coded: set[tuple[str, bool]] | None = set()
+    # Each process makes a list of literals for every row, so take the rows in turn.
+    for start in range(0, len(factors[1]), _FORCED_CHUNK):
+        found = products.coded_results("product", factors[0], factors[1][start:start + _FORCED_CHUNK], code)
+        if found is None:
+            coded = None
+            break
+        coded |= found
     if coded is None:
         coded = set()
         for partner, partner_moves in factors[0]:

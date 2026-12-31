@@ -9,16 +9,13 @@ public import TopologyByExample.Forcing.GradedFull.Guess
 public import TopologyByExample.Forcing.GradedFull.OneStep
 public import TopologyByExample.Forcing.JointProfiles.QSets
 import TopologyByExample.Forcing.BoundedQSet.Realised
-import TopologyByExample.Forcing.PartitionQSet.Partition
-import TopologyByExample.Forcing.PartitionQSet.Realised
 
 /-!
 # Uncountable `Q`-sets and countably compact dense systems
 
-The iterations of coding forcings which give uncountable `Q`-sets with `𝔡 = ℵ₁` keep each system
-of neighbourhoods of the ground model which guesses graded families. Over the constructible model
-such a system exists for the tower used by the coding forcings. So there are models with an
-uncountable `Q`-set, a Souslin tree and `𝔠 = ℵ₂` which have a countably compact dense system.
+A system of neighbourhoods that guesses graded families in the ground model remains full
+through an iteration that guards the lists of hits at each stage. This gives a countably
+compact dense system in the extension.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -31,9 +28,8 @@ universe u
 namespace TopologyByExample.Forcing.GradedFull
 
 open TransitiveModel ProperIteration PPointLimit BoundedQSet PartitionForcing.Different
-open SubOstaszewski UniverseProfile
+open SubOstaszewski
 open LaverHitting.Successor (stage)
-open PartitionTight (Index)
 open PartitionForcing hiding stagePoset
 
 section Stages
@@ -87,81 +83,5 @@ theorem existsCompactDenseSystemIn_of_stages (hdia : DiamondStarIn M.carrier)
     (sub hwN) hTN hl
 
 end Stages
-
-/-- **An uncountable `Q`-set with small invariants, without partitions, and with a countably compact
-dense system.** The model also has a Souslin tree and satisfies `𝔠 = ℵ₂`. -/
-theorem exists_qSet_noPartition_compact : ∃ N : CTM.{u}, ContinuumEqAleph2In N.carrier ∧
-    (withQSet true false false false false false false false).Holds N.carrier ∧
-    ExistsCompactDenseSystemIn N.carrier := by
-  obtain ⟨M, -, hGCH, hstar, hdia⟩ := exists_ctm_constructible.{u}
-  have hM : IsGround M.carrier false := ⟨hdia, fun _ ↦ hGCH, fun h ↦ (Bool.false_ne_true h).elim⟩
-  have hCH := hM.ch
-  obtain ⟨b, hb, hbf, hbs⟩ := exists_book hGCH
-  obtain ⟨B, A, e, C⟩ := exists_setting hCH
-  let D : Ground M.carrier := ⟨B, A, e, C.memB, C.memA, C.meme⟩
-  have hT : IsBackdrop (spec M D hb) := ⟨supplies_task_isPicIn D hb,
-    supplies_task_givesBounding D hb, fun _ _ ↦ mixData_small M D⟩
-  have hAll := hT.allPic D hb
-  obtain ⟨G, hG, -⟩ := exists_generic M
-    (csIterPoset M (withTasks D hb (spec M D hb)) (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
-  obtain ⟨hQ, ha, hc, hp, hd⟩ := hT.last_model D hb C hGCH hbf hbs hG
-  have htree := existsSouslinTree_of_stages hM hAll (fun γ hγ K hK ↦ withTasks_stage D hb
-    (supplies_task_preservesSouslin D hb) (supplies_task_preservesSouslin D hb) hγ hK) hG
-  have hs := slalom_iteration_of_proper hAll.proper (fun γ hγ K hK H hH ↦
-    withTasks_stage D hb (supplies_task_slalom D hb) (supplies_task_slalom D hb) hγ hK H hH) _
-    (ZFSet.mem_insert _ _) G hG
-  have hn : MeagreUniformityEqAleph1In (M.extend _ hG).carrier := hs.meagreUniformityEqAleph1In
-    (subset_genericExtension _ hG.one_mem) hCH
-    (proper_preserves_aleph1 M _ (hAll.isProper_stage (ZFSet.mem_insert _ _)) hG)
-  exact ⟨M.extend _ hG, hc, holds_of_dominating _ hc hQ hd
-    (iff_of_false Bool.false_ne_true (not_not_intro hn))
-    (iff_of_false Bool.false_ne_true (not_closedPartitionIn_of_avoiding ha))
-    (iff_of_false Bool.false_ne_true (not_not_intro htree)),
-    existsCompactDenseSystemIn_of_stages D hstar C.tower (empty_mem M.carrier)
-      hAll.proper (fun γ hγ K hK ↦
-      withTasks_stage D hb (supplies_task_keepsLists D hb) (supplies_task_keepsLists D hb) hγ
-        hK) hG⟩
-
-/-- **An uncountable `Q`-set with small invariants, with partitions, and with a countably compact
-dense system.** The model also has a Souslin tree and satisfies `𝔠 = ℵ₂`. -/
-theorem exists_qSet_partition_compact : ∃ N : CTM.{u}, ContinuumEqAleph2In N.carrier ∧
-    (withQSet true false false false false false true false).Holds N.carrier ∧
-    ExistsCompactDenseSystemIn N.carrier := by
-  obtain ⟨M, -, hGCH, hstar, hdia⟩ := exists_ctm_constructible.{u}
-  have hM : IsGround M.carrier false := ⟨hdia, fun _ ↦ hGCH, fun h ↦ (Bool.false_ne_true h).elim⟩
-  have hCH := hM.ch
-  obtain ⟨b, hb, hbf, hbs⟩ := exists_book hGCH
-  have hf := isFunction_of_isFunc hbf
-  obtain ⟨C, B, A, e, X, L⟩ := PartitionQSet.exists_lines hCH
-  let D : Ground M.carrier := ⟨B, A, e, L.setting.memB, L.setting.memA, L.setting.meme⟩
-  obtain ⟨b', hb', hb0⟩ := PartitionQSet.exists_constant M
-  have hT := isBackdrop_spec D hb'
-  have hTL : Supplies (spec M D hb') fun N Q ↦
-      PartitionTight.PreservesLines N.carrier Q C (Index M.carrier) B X :=
-    PartitionQSet.supplies_codes_preservesLines D hb' L.params hb0
-  have hAll := PartitionQSet.allPic_withCodes D hb hT
-  obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M
-    (PartitionQSet.withCodes D hb (spec M D hb')) (ZFSet.mem_insert _ _))
-    (ForcingPoset.one_mem_P _)
-  obtain ⟨hQ, hc, hp, hd⟩ :=
-    PartitionQSet.withCodes_last_model D hb hT L.setting hGCH hbf hbs hG
-  have hP := L.closedPartitionIn hAll.proper (fun _ hγ _ hK ↦
-    PartitionQSet.withCodes_preservesLines D hb L.params hf hTL hγ hK) hG
-  have htree := existsSouslinTree_of_stages hM hAll (fun γ hγ K hK ↦
-    PartitionQSet.withCodes_stage D hb (supplies_task_preservesSouslin D hb)
-      (supplies_task_preservesSouslin D hb') hγ hK) hG
-  have hs := slalom_iteration_of_proper hAll.proper (fun γ hγ K hK H hH ↦
-    PartitionQSet.withCodes_stage D hb (supplies_task_slalom D hb) (supplies_task_slalom D hb') hγ
-      hK H hH) _ (ZFSet.mem_insert _ _) G hG
-  have hn : MeagreUniformityEqAleph1In (M.extend _ hG).carrier := hs.meagreUniformityEqAleph1In
-    (subset_genericExtension _ hG.one_mem) hCH
-    (proper_preserves_aleph1 M _ (hAll.isProper_stage (ZFSet.mem_insert _ _)) hG)
-  exact ⟨M.extend _ hG, hc, holds_of_dominating _ hc hQ hd
-    (iff_of_false Bool.false_ne_true (not_not_intro hn)) (iff_of_true rfl hP)
-    (iff_of_false Bool.false_ne_true (not_not_intro htree)),
-    existsCompactDenseSystemIn_of_stages D hstar L.setting.tower (empty_mem M.carrier)
-      hAll.proper (fun γ hγ K hK ↦
-      PartitionQSet.withCodes_stage D hb (supplies_task_keepsLists D hb)
-        (supplies_task_keepsLists D hb') hγ hK) hG⟩
 
 end TopologyByExample.Forcing.GradedFull

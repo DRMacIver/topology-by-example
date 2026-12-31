@@ -146,7 +146,7 @@ def Safe (V : Set ZFSet.{u}) [TransitiveModel V] (D : Params M)
 
 /-- For each set of prescribed indices a single bound works for all configurations. -/
 theorem safe_bound (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
-    (hl : Localizes M V S B) (hv : D.Valid V) (hy : Y ∈ V) (he : e ∈ V)
+    (hl : Localizes M V S B) (hv : D.Valid V Num.s') (hy : Y ∈ V) (he : e ∈ V)
     (hi : IsInjection (pool V) ZFSet.omega e) (hH : H ∈ B) (ha : a ∈ V) :
     ∃ ξ ∈ aleph1In M, Safe V D S Y e H a ξ := by
   obtain ⟨A, hb, ht⟩ := obstacle_table hmv F hs D hy he hi hH ha

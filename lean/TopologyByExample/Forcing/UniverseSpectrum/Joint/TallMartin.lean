@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.NarrowColumns.Columns
-public import TopologyByExample.Forcing.NarrowSplitting.Family
-public import TopologyByExample.Forcing.SmallSplitting.Reaping
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallNsv
+public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallStage
 import TopologyByExample.Forcing.NSVTower.Extension
-import TopologyByExample.Forcing.NarrowColumns.Tree
 
 /-!
 # The narrow Martin iteration over two grounds
@@ -40,17 +37,11 @@ theorem martin_step (M : CTM.{u}) (hp : TallPowers M) :
   let I := narrow M.carrier
   obtain ⟨book, hb, hbf, raw, h, hhit⟩ := exists_narrow M hp.2
   let P := I.poset book hb hbf I.L (ZFSet.mem_insert _ _)
-  have hcc (α) (hα : α ∈ insert I.L I.L) :
-      HasCCC M.carrier (I.poset book hb hbf α hα) := by
-    rcases ZFSet.mem_insert_iff.mp hα with rfl | hα
-    · exact h.ccc
-    · exact h.policy.before_ccc _ hα
   refine ⟨P, fun G hG ↦ ?_⟩
   obtain ⟨hma, ht, hc, hpow, hs⟩ := narrow_values hp.2 h hhit hG
-  have htest := I.boundedTestsIn hb hbf hG rfl rfl hp.1 hcc ht
+  have c := ColumnsStage.of_values hp h.policy.all_ccc hG ht hc hpow hs
   exact ⟨hp.strict hG hs.large, UniverseProfile.holds_martinAxiom hma, fun h ↦ hs.large h.2, hpow,
-    I.small_splitting hb hbf hG rfl rfl hp.1 hcc hs,
-    htest.splittingColumnsIn aleph2In_mem hc.1 hc.2 hpow, hs.reaping hc,
+    c.small, c.columns, c.reaping,
     fun hn ↦ hn.extend M P h.ccc hG⟩
 
 theorem builds_martin_columns :

@@ -12,6 +12,7 @@ import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TranslatedProp
 import TopologyByExample.OpenProblems.Solutions.QueryEngineIndependence
 import TopologyByExample.Theorems.CompactTestTightness
 import TopologyByExample.Theorems.LeafBundle027
+import TopologyByExample.Theorems.OpenColouring.Necessity
 import TopologyByExample.Theorems.TowerPerfectlyNormal
 import TopologyByExample.Theorems.UniverseProperties.SigmaCentredTower
 import TopologyByExample.Theorems.UniverseProperties.SmallCharacterSubsequence
@@ -59,10 +60,8 @@ theorem OC_imp_J (h : OC) : J :=
   separableCompletelyNormalTightness_of_ocaAlephOne (SetTheory.ocaAleph1_of_oca h)
 
 /-- Rule `martins-axiom-aleph-one, nsv-tower => ~J`. -/
-theorem MA1_and_NT_imp_not_J (h : MA1) (ht : NT) : ¬J := by
-  obtain ⟨A, hA, hC⟩ := ht
-  exact not_separableCompletelyNormalTightness_iff.mpr
-    ⟨A, hA, GammaNSpace.completelyNormalSpace_gammaN_of_maAlephOne_ccc h hA hC⟩
+theorem MA1_and_NT_imp_not_J (h : MA1) (ht : NT) : ¬J :=
+  fun hj ↦ (NSVTowers.tightness_iff_of_maAlephOne h).mp hj ht
 
 /-- Rule `sigma-centred-nsv-tower, martins-axiom-sigma-centred, ~ch => ~J`, from `𝔱 = 𝔠`. -/
 theorem NS_and_TC_and_not_ch_imp_not_J (h : NS) (ht : TC) (hn : ¬(𝔠 : Cardinal.{0}) = ℵ₁) :

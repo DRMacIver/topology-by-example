@@ -1,0 +1,12 @@
+problem_id: TBE-OP-0195
+resolution: disproved
+date: "2026-12-29"
+contributor: Vadim
+agent: Codex
+model: GPT-6.2 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HomogeneousCompacta.op0195_disproved
+points: 180
+notes: >-
+  Apply the homogeneous compact extension theorem to the ultrafilter compactification of the naturals, then take the first projection of the homogeneous compact product.
+  Mathematical construction developed with ChatGPT (GPT-6.3 Astra);
+  Lean formalization with Codex (GPT-6.2), under Vadim's direction.

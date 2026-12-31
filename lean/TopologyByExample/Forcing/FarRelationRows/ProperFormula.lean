@@ -19,8 +19,8 @@ import TopologyByExample.Forcing.Submodels.BoundedSeparation
   pairs of ordinals. The copy satisfies the isomorphism condition or is totally proper if the poset
   has this property.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -101,49 +101,8 @@ include C
 poset. -/
 theorem powerset_mem_of_copy (hθ : θ ∈ V) (hr : IsRegularCardinalIn V θ)
     (hω : ZFSet.omega.{u} ∈ θ) (hs : powersetIn V R.P ∈ heredCardLtIn V θ)
-    (hQ : Q.P ∈ heredCardLtIn V θ) : powersetIn V Q.P ∈ heredCardLtIn V θ := by
-  have hPR := powersetIn_mem R.P_mem
-  have hPQ := powersetIn_mem Q.P_mem
-  have hπV := C.mem
-  have hPV := R.P_mem
-  refine mem_heredCardLtIn_of_subset hθ hr hω hPQ (fun c hc ↦ ?_) ?_
-  · obtain ⟨hcV, hcs⟩ := (mem_powersetIn Q.P_mem).mp hc
-    exact subset_mem_heredCardLtIn_of_mem hθ hr.1 hcV hQ hcs
-  obtain ⟨-, μ, hμ, hi⟩ := (mem_heredCardLtIn hθ hr.1).mp hs
-  refine ⟨μ, hμ, hasInjectionIn_trans hPQ hPR (trans hθ hμ) ?_
-    (hasInjectionIn_trans hPR (tc_mem hPR) (trans hθ hμ)
-      (hasInjectionIn_of_subset hPR (subset_tc _)) hi)⟩
-  let E (c d : ZFSet.{u}) : Prop := ∀ a ∈ R.P, a ∈ d ↔ ∃ q ∈ c, ZFSet.pair a q ∈ π
-  have hE {c d : ZFSet.{u}} (h : ZFSet.pair c d ∈ ZFSet.pairSep E (powersetIn V Q.P)
-      (powersetIn V R.P)) : d ∈ powersetIn V R.P ∧ E c d := by
-    obtain ⟨_, -, _, hd, heq, h⟩ := ZFSet.mem_pairSep.mp h
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
-    exact ⟨hd, h⟩
-  refine ⟨ZFSet.pairSep E (powersetIn V Q.P) (powersetIn V R.P),
-    pairSep_mem (by unfold E; zfdef) hPQ hPR, ⟨fun z hz ↦ by
-      obtain ⟨c, hc, d, hd, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-      exact ZFSet.pair_mem_prod.mpr ⟨hc, hd⟩, fun c hc ↦ ?_⟩, fun c hc c' hc' d _ h h' ↦ ?_⟩
-  · have hcV := ((mem_powersetIn Q.P_mem).mp hc).1
-    have hE' : E c (ZFSet.sep (fun a ↦ ∃ q ∈ c, ZFSet.pair a q ∈ π) R.P) := fun a ha ↦
-      ZFSet.mem_sep.trans (and_iff_right ha)
-    refine ⟨_, ZFSet.mem_pairSep.mpr ⟨c, hc, _, (mem_powersetIn R.P_mem).mpr
-      ⟨sep_mem_of_definable (by zfdef) R.P_mem, ZFSet.sep_subset⟩, rfl, hE'⟩, fun d hd ↦ ?_⟩
-    obtain ⟨hd', h⟩ := hE hd
-    ext a
-    constructor
-    · intro ha
-      have haP := ((mem_powersetIn R.P_mem).mp hd').2 ha
-      exact (hE' a haP).mpr ((h a haP).mp ha)
-    · intro ha
-      have haP := (ZFSet.mem_sep.mp ha).1
-      exact (h a haP).mpr ((hE' a haP).mp ha)
-  · have hsub {c c' : ZFSet.{u}} (hc : c ∈ powersetIn V Q.P) (h : E c d) (h' : E c' d) :
-        c ⊆ c' := by
-      intro q hq
-      obtain ⟨a, ha, rfl⟩ := C.onto q (((mem_powersetIn Q.P_mem).mp hc).2 hq)
-      obtain ⟨q', hq', h1⟩ := (h' a ha).mp ((h a ha).mpr ⟨_, hq, (C.pair_iff ha).mpr rfl⟩)
-      exact ((C.pair_iff ha).mp h1) ▸ hq'
-    exact subset_antisymm (hsub hc (hE h).2 (hE h').2) (hsub hc' (hE h').2 (hE h).2)
+    (hQ : Q.P ∈ heredCardLtIn V θ) : powersetIn V Q.P ∈ heredCardLtIn V θ :=
+  C.powerset_mem hθ hr hω hs hQ
 
 /-- Total properness passes to a copy from which the poset and the map are definable. -/
 theorem totallyProper_of_copy (hQ : TotallyProper V Q)
@@ -190,14 +149,12 @@ theorem totallyProper_of_copy (hQ : TotallyProper V Q)
 
 end Copy
 
-/-- **Copies on pairs of ordinals.** Each poset with at most `ℵ₂` hereditary elements has a copy
-which is an order on a subset of the set of pairs of ordinals below `ω₂`. The copy satisfies the
-isomorphism condition or is totally proper if the poset has this property. -/
-theorem exists_copy {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V)
+/-- The coded copy inherits the isomorphism condition separately at each pair of submodels. -/
+theorem exists_copy_transfersPic {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V)
     (hQ : code Q ∈ heredCardLtIn V (aleph3In V)) :
     ∃ r, ∃ (hr : r ∈ V) (ho : IsOrderOn (pairs (aleph2In V)) r), ∃ π,
       IsCopy (orderPoset (pairs_mem aleph2In_mem) hr ho) Q π ∧
-        (IsPicIn V Q → IsPicIn V (orderPoset (pairs_mem aleph2In_mem) hr ho)) ∧
+        TransfersPic Q (orderPoset (pairs_mem aleph2In_mem) hr ho) ∧
           (TotallyProper V Q → TotallyProper V (orderPoset (pairs_mem aleph2In_mem) hr ho)) := by
   obtain ⟨s, hs, L⟩ := exists_lists hQ
   have C := L.isCopy aleph2In_mem hs
@@ -207,9 +164,21 @@ theorem exists_copy {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V)
     rw [mem_orderPoset, L.mem_codedOrder]
     exact ⟨fun h ↦ h.2.1, fun h ↦ ⟨(ZFSet.mem_sep.mp h).1, h, h,
       Q.le_refl _ (apply_mem_codomain L.isFunc_standsMap h)⟩⟩
-  refine ⟨_, codedOrder_mem aleph2In_mem hs, L.isOrderOn, _, C, fun h ↦ C.isPicIn h ?_,
+  refine ⟨_, codedOrder_mem aleph2In_mem hs, L.isOrderOn, _, C, C.transfersPic ?_,
     fun h ↦ totallyProper_of_copy C h ?_⟩ <;>
   · rw [hP]
     exact fun θ K₁ K₂ h H _ h2 _ h3 _ ↦ L.definable hs H h2 h3
+
+/-- **Copies on pairs of ordinals.** Each poset with at most `ℵ₂` hereditary elements has a copy
+which is an order on a subset of the set of pairs of ordinals below `ω₂`. The copy satisfies the
+isomorphism condition or is totally proper if the poset has this property. -/
+theorem exists_copy {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V)
+    (hQ : code Q ∈ heredCardLtIn V (aleph3In V)) :
+    ∃ r, ∃ (hr : r ∈ V) (ho : IsOrderOn (pairs (aleph2In V)) r), ∃ π,
+      IsCopy (orderPoset (pairs_mem aleph2In_mem) hr ho) Q π ∧
+        (IsPicIn V Q → IsPicIn V (orderPoset (pairs_mem aleph2In_mem) hr ho)) ∧
+          (TotallyProper V Q → TotallyProper V (orderPoset (pairs_mem aleph2In_mem) hr ho)) := by
+  obtain ⟨r, hr, ho, π, C, h, ht⟩ := exists_copy_transfersPic Q hQ
+  exact ⟨r, hr, ho, π, C, h.isPicIn, ht⟩
 
 end TopologyByExample.Forcing.FarRelationRows

@@ -19,8 +19,8 @@ So an iterand with these properties can be alternated with the poset which destr
 trees, and over a model of the continuum hypothesis the last model has a reaping family of size at
 most `ℵ₁`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -56,6 +56,15 @@ theorem _root_.TopologyByExample.Forcing.RowHitting.TotallyProper.preservesPPoin
     · exact ⟨w, hw, h'⟩
 
 variable {M : CTM.{u}}
+
+/-- A proper iteration preserving P-points over a ground model of CH has a small reaping family. -/
+theorem csIter_millerReaping {κ : ZFSet.{u}} {S : CSIterSpec M κ}
+    (hCH : CHIn M.carrier) (hprop : CSIterAllProper M S) (hS : Supplies S PreservesPPoints)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
+    MillerReapingIn (M.extend _ hG).carrier := by
+  obtain ⟨U, hu⟩ := exists_pPoint_of_ch hCH
+  exact hu.reaping hCH (csIter_isProper _ hprop) hG (csIter_generates hprop hS.stage hu _ _ G hG)
+
 variable {A : CSIterSpec M (aleph2In M.carrier)}
 
 /-- If the given iterand preserves P-points, then over a model of the continuum hypothesis the
@@ -64,14 +73,9 @@ theorem souslinFree_reaping (hCH : CHIn M.carrier)
     (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q) (hAp : Supplies A PreservesPPoints)
     {G : Set ZFSet.{u}}
     (hG : IsGeneric (csIterPoset M (souslinFree A) (ZFSet.mem_insert _ _)) G) :
-    MillerReapingIn (M.extend _ hG).carrier := by
-  obtain ⟨U, hu⟩ := exists_pPoint_of_ch hCH
-  have hprop := (allPic_souslinFree hA).proper
-  refine hu.reaping hCH (csIter_isProper _ hprop) hG
-    (csIter_generates hprop (fun γ hγ K hK ↦ ?_) hu _ _ G hG)
-  by_cases he : γ ∈ evens (aleph2In M.carrier)
-  · exact mix_of_mem (evens_mem A.κ_mem) hAp hγ he hK
-  · exact mix_of_notMem (evens_mem A.κ_mem)
-      ((supplies_treePoset_totallyProper _ _).mono fun _ _ h ↦ h.preservesPPoints) hγ he hK
+    MillerReapingIn (M.extend _ hG).carrier :=
+  csIter_millerReaping hCH (allPic_souslinFree hA).proper
+    (supplies_mix (evens_mem A.κ_mem) hAp ((supplies_treePoset_totallyProper _ _).mono
+      fun _ _ h ↦ h.preservesPPoints)) hG
 
 end TopologyByExample.Forcing.ProperIteration

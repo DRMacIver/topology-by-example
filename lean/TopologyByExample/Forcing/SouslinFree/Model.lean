@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.SouslinFree.Preserve
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.MixedIteration.Souslin
+import TopologyByExample.Forcing.Preservation.Power
 import TopologyByExample.Forcing.ProperIteration.Alternate
 import TopologyByExample.Forcing.RandomTreeIteration.SmallNumbers
 import TopologyByExample.Forcing.SouslinFree.Ground
@@ -188,12 +189,8 @@ theorem exists_ctm_noSouslin_noQSet_cohen :
   have hQ : ¬ ExistsQSetIn N.carrier := Book.not_existsQSetIn_of_keepsSpined hCH hG
     fun γ hγ hK r hr E _ hE _ ↦ hcatch hγ hK hE hr
   have hnCH : ¬ CHIn N.carrier := mt chIn_implies_meagreCoveringEqAleph1In hcov
-  have h2 : HasInjectionIn N.carrier (aleph2In N.carrier) (powersetIn N.carrier ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hnCH
-  obtain ⟨h3, h4, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
-  exact ⟨N, hST, hQ, hnon, hcov, ⟨h2, h3⟩, hasInjectionIn_trans (powersetIn_mem aleph1In_mem)
-    aleph2In_mem (powersetIn_mem omega_mem) h4 h2⟩
+  obtain ⟨hc₂, hp₁⟩ := ccc_continuum_and_power hccc hasInjectionIn_fsDomain_aleph2 hG hGCH hnCH
+  exact ⟨N, hST, hQ, hnon, hcov, hc₂, hp₁⟩
 
 /-- `𝔰 = 𝔟 = non(ℳ) = ℵ₁` and `𝔡, cov(ℳ) > ℵ₁`, with `2^ℵ₁ = 𝔠`, Souslin's hypothesis and no
 uncountable `Q`-set. -/

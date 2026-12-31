@@ -81,6 +81,32 @@ print(run_pool([], 2))
     ]
 
 
+def test_a_fresh_pool_has_a_process_for_each_task():
+    """A task finds the memory as the parent left it, not as another task did, and one whose
+    process ends without an answer costs only its own."""
+    out = _run("""
+import os
+from forked import run_pool
+seen = []
+def once(k):
+    seen.append(k)
+    assert seen == [k], seen
+    return os.getpid()
+def bad():
+    raise ValueError("bad")
+end = lambda: os._exit(0)
+got = run_pool([lambda k=k: once(k) for k in range(12)] + [bad, end, end, end, lambda: 7], 2, fresh=True)
+print(len({pid for error, pid in got[:12] if not error}), "ValueError: bad" in got[12][0], got[13:])
+print(run_pool([lambda: 1], 3, fresh=True), run_pool([], 2, fresh=True))
+try:
+    os.waitpid(-1, os.WNOHANG)
+except ChildProcessError:
+    print("no process left")
+""")
+    ended = ("the forked worker ended before it answered", 0)
+    assert out.splitlines() == [f"12 True {[ended] * 3 + [('', 7)]}", "[('', 1)] []", "no process left"]
+
+
 def test_the_result_cache_sees_a_fork():
     """What a child reads is not seen in this process, so a module that forks depends on
     everything."""

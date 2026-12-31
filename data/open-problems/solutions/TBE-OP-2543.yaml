@@ -1,16 +1,32 @@
 problem_id: TBE-OP-2543
-resolution: literature_resolution
-side: consistent
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave7A.seqCompactProductCardinalEqualsTower_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  Half-award consistency resolution under CH (c = aleph_1): countable products of
-  sequentially compact spaces are sequentially compact by diagonal subsequence
-  extraction (giving aleph_1 <= mu), while Bool^(N -> Bool) fails sequential
-  compactness (giving mu <= c = aleph_1 = t).
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave7A.seqCompactProductCardinalEqualsTower_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Half-award consistency resolution under CH (c = aleph_1): countable products of
+      sequentially compact spaces are sequentially compact by diagonal subsequence
+      extraction (giving aleph_1 <= mu), while Bool^(N -> Bool) fails sequential
+      compactness (giving mu <= c = aleph_1 = t).
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SequentialProducts.not_tower
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.DenseTower.consistent
+    points: 30
+    notes: >-
+      By the product theorem of Nyikos, Pelant and Simon and of Frič and Vojtáš, μ = 𝔥. The
+      dense chain model gives 2^𝔱 = 𝔠 and sequential compactness up to the continuum. Since a
+      compact Hausdorff counterexample to sequential compactness has size at most 2^𝔥, we have 𝔠
+      < 2^𝔥 and thus 𝔱 < μ in that model. This completes independence.

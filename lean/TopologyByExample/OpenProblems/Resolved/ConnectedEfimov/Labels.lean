@@ -7,8 +7,10 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.ConnectedEfimov.Seed
 public import TopologyByExample.Theorems.CompactHausdorffCore
+import TopologyByExample.Theorems.DiamondArrays
 import all TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import all TopologyByExample.OpenProblems.Resolved.ConnectedEfimov.Seed
+import TopologyByExample.Theorems.ProductStages
 
 /-!
 # A slowly varying label space
@@ -34,7 +36,7 @@ open scoped Cardinal
 
 namespace TopologyByExample.ConnectedEfimov
 
-open ConnectedFedorchuk OrdinalCombinatorics OnePoint
+open ConnectedFedorchuk OrdinalCombinatorics OnePoint ProductStages
 
 noncomputable section
 
@@ -90,9 +92,9 @@ theorem xset_separate (D : FedorchukData) {A B : Set (XSet D)} (hAB : Disjoint (
   have : Countable C := hCc.to_subtype
   have : Countable E := hEc.to_subtype
   obtain ⟨μ, hμ⟩ := exists_bound_of_countable (countable_range sepCoord)
-  obtain ⟨lam, hlamgt, hdecC, hdecE⟩ := exists_stage_decode_countable_pair D
-    (hCc.image Subtype.val) (hCne.image Subtype.val)
-    (hEc.image Subtype.val) (hEne.image Subtype.val) μ
+  obtain ⟨lam, hlamgt, _, hdecC, hdecE⟩ :=
+    D.d.guess_countable_pair D.code.toEmbedding (hCc.image Subtype.val) (hCne.image Subtype.val)
+      (hEc.image Subtype.val) (hEne.image Subtype.val) μ
   have hCEdisj_lam : ∀ c ∈ C, ∀ e ∈ E, ¬ Agree lam c.val e.val := by
     intro c hc e he hag
     have hξlam : sepCoord (⟨c, hc⟩, ⟨e, he⟩) < lam := (hμ (mem_range_self _)).trans hlamgt

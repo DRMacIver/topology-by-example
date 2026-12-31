@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1964
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BohrMonos.op1964
+points: 60
+notes: >-
+  A continuous injection between bounded Bohr groups gives cardinal inequalities on the
+  infinite layers of the p-torsion filtration. Construct height-preserving maps there with
+  finite kernel and extend prime by prime. The resulting homomorphism is injective on a
+  finite-index subgroup.

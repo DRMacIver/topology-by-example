@@ -24,8 +24,8 @@ a generic function for the poset which avoids the sets coded by `A` form a set w
 disjoint from the codes of the reals in `A` and meets each other code infinitely often. Hence `A`
 is a relative `F_σ` set.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -253,15 +253,17 @@ theorem often {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) :
   rw [dom_segment hx] at this
   exact ZFSet.mem_irrefl _ this
 
-/-- The codes of different reals are almost disjoint. -/
-theorem almost_disjoint {ξ η : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) (hη : η ∈ aleph1In N)
-    (hne : ξ ≠ η) : ¬ Often fun k ↦ ZFSet.pair ξ k ∈ B ∧ ZFSet.pair η k ∈ B := by
-  have hx := h.isFunc_real hξ
-  have hy := h.isFunc_real hη
-  obtain ⟨n, hn, hxy⟩ : ∃ n ∈ ZFSet.omega.{u}, apply (apply x ξ) n ≠ apply (apply x η) n := by
+omit [TransitiveModel N] h in
+/-- Distinct binary sequences have only finitely many common initial-segment codes. -/
+theorem finite_common {y : ZFSet.{u}} (hi : IsInjection rndBinSeqs ZFSet.omega i)
+    (hx : ZFSet.IsFunc ZFSet.omega (zfNat 2) x) (hy : ZFSet.IsFunc ZFSet.omega (zfNat 2) y)
+    (hne : x ≠ y) :
+    ¬ Often fun k ↦ (∃ s ∈ rndBinSeqs, s ⊆ x ∧ ZFSet.pair s k ∈ i) ∧
+      (∃ t ∈ rndBinSeqs, t ⊆ y ∧ ZFSet.pair t k ∈ i) := by
+  obtain ⟨n, hn, hxy⟩ : ∃ n ∈ ZFSet.omega.{u}, apply x n ≠ apply y n := by
     by_contra hno
     push Not at hno
-    refine hne (h.inj ξ hξ η hη (ZFSet.ext fun z ↦ ?_))
+    refine hne (ZFSet.ext fun z ↦ ?_)
     have key {a b : ZFSet.{u}} (ha : ZFSet.IsFunc ZFSet.omega (zfNat 2) a)
         (hb : ZFSet.IsFunc ZFSet.omega (zfNat 2) b)
         (hab : ∀ n ∈ ZFSet.omega.{u}, apply a n = apply b n) (hz : z ∈ a) : z ∈ b := by
@@ -270,20 +272,20 @@ theorem almost_disjoint {ξ η : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) (hη : η 
       exact pair_apply hb hn
     exact ⟨key hx hy hno, key hy hx fun n hn ↦ (hno n hn).symm⟩
   -- a common segment does not contain `n` in its domain
-  obtain ⟨b, hb, hbd⟩ := uniform (P := fun j b ↦ ∀ s ∈ rndBinSeqs.{u}, s ⊆ apply x ξ → dom s = j →
+  obtain ⟨b, hb, hbd⟩ := uniform (P := fun j b ↦ ∀ s ∈ rndBinSeqs.{u}, s ⊆ x → dom s = j →
     ∀ k, ZFSet.pair s k ∈ i → k ∈ b) (fun k b c hbc h s hs hx hd k hk ↦ hbc (h s hs hx hd k hk))
       (ZFSet.omega_succ hn) fun j hj ↦ by
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp
         (isOrdinal_omega.isTransitive _ (ZFSet.omega_succ hn) hj)
       have hs := restrict_mem_rndBinSeqs_of_cantor hx m
-      refine ⟨_, ZFSet.omega_succ (apply_mem_codomain h.num hs), fun s hs' hsx hd k hk ↦ ?_⟩
+      refine ⟨_, ZFSet.omega_succ (apply_mem_codomain hi.1 hs), fun s hs' hsx hd k hk ↦ ?_⟩
       rw [eq_restrict_of_subset_cantor hx hs' hsx, hd] at hk
-      exact apply_eq_of_mem (isFunction_of_isFunc h.num) hk ▸ ZFSet.mem_insert _ _
+      exact apply_eq_of_mem (isFunction_of_isFunc hi.1) hk ▸ ZFSet.mem_insert _ _
   intro ho
   obtain ⟨k, hk, hbk, h1, h2⟩ := ho b hb
-  obtain ⟨s, hs, hsx, hsk⟩ := (h.mem_iff ξ hξ k).mp h1
-  obtain ⟨t, ht, hty, htk⟩ := (h.mem_iff η hη k).mp h2
-  obtain rfl := h.num_inj s hs t ht k hsk htk
+  obtain ⟨s, hs, hsx, hsk⟩ := h1
+  obtain ⟨t, ht, hty, htk⟩ := h2
+  obtain rfl := hi.2 s hs t ht k hk hsk htk
   have hdw := finSeqs_dom_mem_omega (rndBinSeqs_subset_finSeqs hs)
   refine ZFSet.mem_asymm hbk (hbd (dom s) ?_ s hs hsx rfl k hsk)
   rcases (isOrdinal_omega.mem hdw).mem_trichotomous (isOrdinal_omega.mem hn) with hd | hd | hd
@@ -292,6 +294,16 @@ theorem almost_disjoint {ξ η : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) (hη : η 
   · obtain ⟨v, hv⟩ := mem_dom.mp hd
     exact (hxy ((apply_eq_of_mem (isFunction_of_isFunc hx) (hsx hv)).trans
       (apply_eq_of_mem (isFunction_of_isFunc hy) (hty hv)).symm)).elim
+
+/-- The codes of different reals are almost disjoint. -/
+theorem almost_disjoint {ξ η : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) (hη : η ∈ aleph1In N)
+    (hne : ξ ≠ η) : ¬ Often fun k ↦ ZFSet.pair ξ k ∈ B ∧ ZFSet.pair η k ∈ B := by
+  have hi : IsInjection rndBinSeqs ZFSet.omega i :=
+    ⟨h.num, fun s hs t ht k _ ↦ h.num_inj s hs t ht k⟩
+  intro ho
+  exact finite_common hi (h.isFunc_real hξ) (h.isFunc_real hη)
+    (fun e ↦ hne (h.inj _ hξ _ hη e))
+    (ho.mono fun k _ h' ↦ ⟨(h.mem_iff ξ hξ k).mp h'.1, (h.mem_iff η hη k).mp h'.2⟩)
 
 /-- A set of numbers in a larger model which is almost disjoint from the codes of the reals in `A`
 and from no other codes shows that `A` is a relative `F_σ` set. -/
@@ -334,6 +346,72 @@ theorem exists_family {K : Set ZFSet.{u}} [TransitiveModel K] (hNK : N ⊆ K)
 
 end Codes
 
+/-- A separating set of numbers for each nonempty subfamily suffices for a `Q`-set.
+The reals may be chosen in any smaller model with the same first uncountable ordinal. -/
+theorem Codes.existsQSetIn_of_separating {K : Set ZFSet.{u}} [TransitiveModel K]
+    {x i : ZFSet.{u}} (hB : Codes N x i B) (hsub : N ⊆ K) (e1 : aleph1In K = aleph1In N)
+    (hsep : ∀ S ∈ K, S ≠ ∅ → S ⊆ ZFSet.prod {∅} (aleph1In N) →
+      ∃ L ∈ K, ∀ ξ ∈ aleph1In N, ZFSet.pair ∅ ξ ∈ S ↔
+        ¬ Often fun k ↦ k ∈ L ∧ ZFSet.pair ξ k ∈ B) : ExistsQSetIn K := by
+  have h1M := aleph1In_mem (M := N)
+  have hw1 : ZFSet.omega.{u} ⊆ aleph1In N := omega_subset_aleph1In
+  have h0 : (∅ : ZFSet.{u}) ∈ aleph1In N := hw1 ZFSet.omega_zero
+  have hxK := hsub hB.x_mem
+  have hxF := isFunction_of_isFunc hB.func
+  refine ⟨ran x, ran_mem hxK, fun hc ↦ not_isCountableIn_aleph1In (M := K) ?_, fun y hy ↦ ?_,
+    fun A hA hAx ↦ ?_⟩
+  · rw [e1]
+    refine isCountableIn_of_hasInjectionIn (hsub h1M) (ran_mem hxK) ⟨x, hxK, ⟨fun z hz ↦ ?_,
+      hB.func.2⟩, fun a ha b hb y _ h h' ↦ hB.inj a ha b hb ?_⟩ hc
+    · obtain ⟨a, ha, y, -, rfl⟩ := ZFSet.mem_prod.mp (hB.func.1 hz)
+      exact ZFSet.pair_mem_prod.mpr ⟨ha, mem_ran.mpr ⟨a, hz⟩⟩
+    · rw [apply_eq_of_mem hxF h, apply_eq_of_mem hxF h']
+  · obtain ⟨a, ha⟩ := mem_ran.mp hy
+    obtain ⟨hyM, hyf⟩ := mem_cantorRealsIn.mp (ZFSet.pair_mem_prod.mp (hB.func.1 ha)).2
+    exact mem_cantorRealsIn.mpr ⟨hsub hyM, hyf⟩
+  -- the relation which codes `A`
+  let S := ZFSet.pairSep (fun z ξ ↦ z = ∅ ∧ ∃ y ∈ A, ZFSet.pair ξ y ∈ x) (aleph1In N)
+    (aleph1In N)
+  have hS : S ∈ K := pairSep_mem ((((PureDelta0.isEmpty 0).and (PureDelta0.bex 2
+    (PureDelta0.pair_mem 2 0 4))).toDefinable2 (M := K) [A, x]
+      (by simpa using ⟨hA, hxK⟩)).of_iff fun _ _ ↦ Iff.rfl) (hsub h1M) (hsub h1M)
+  have hSm {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) :
+      ZFSet.pair ∅ ξ ∈ S ↔ apply x ξ ∈ A := by
+    refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨h0, hξ, rfl, _, h, pair_apply hB.func hξ⟩⟩
+    rintro ⟨-, -, -, y, hy, hp⟩
+    rwa [apply_eq_of_mem hxF hp]
+  by_cases hS0 : S = ∅
+  · refine ⟨∅, empty_mem K, isCountableIn_empty, fun y hy ↦ iff_of_false (fun hyA ↦ ?_) ?_⟩
+    · obtain ⟨ξ, hξ⟩ := mem_ran.mp hy
+      have hξ1 := (ZFSet.pair_mem_prod.mp (hB.func.1 hξ)).1
+      exact ZFSet.notMem_empty _ (hS0 ▸ (hSm hξ1).mpr (apply_eq_of_mem hxF hξ ▸ hyA))
+    · rintro ⟨T, hT, -⟩
+      exact ZFSet.notMem_empty _ hT
+  obtain ⟨L, hL, h⟩ := hsep S hS hS0
+    (fun z hz ↦ let ⟨_, _, b, hb, hz, ha, _⟩ := ZFSet.mem_pairSep.mp hz
+      hz ▸ ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr ha, hb⟩)
+  exact hB.exists_family hsub hL fun ξ hξ ↦ (hSm hξ).symm.trans (h ξ hξ)
+
+/-- Every subset of `{∅} × ω₁` in the extension has a single name that evaluates
+correctly at all sufficiently late stages. -/
+theorem exists_row_name (M : CTM.{u}) {book S : ZFSet.{u}} (hb : book ∈ M.carrier)
+    (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (FilteredBook.final M hb hbf) G)
+    (hS : S ∈ (M.extend _ hG).carrier) (hs : S ⊆ ZFSet.prod {∅} (aleph1In M.carrier)) :
+    ∃ F ∈ fsNicePreorders M.carrier, ∃ α₀ ∈ aleph2In M.carrier,
+      ∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α → fsEvalRel M.carrier F
+        (genericSet (FSBook.before M hb hbf hα) {p | p ∈ G ∧ p ∈ fsDomain M.carrier α}) = S := by
+  have hs' : S ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) := by
+    intro z hz
+    obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hs hz)
+    obtain rfl := ZFSet.mem_singleton.mp ha
+    exact ZFSet.pair_mem_prod.mpr ⟨omega_subset_aleph1In ZFSet.omega_zero, hb⟩
+  obtain ⟨F, hF, α₀, hα₀, h⟩ := FilteredBook.exists_name hb hbf (Φ := fun _ _ ↦ True)
+    (σ := fun _ ↦ ∅) ((PureDelta0.eq 0 0).toPureFormula.of_iff
+      fun _ _ _ _ ↦ iff_of_true rfl trivial) (fun _ ↦ empty_mem M.carrier) (fun _ _ _ _ _ h ↦
+      h) (fun _ _ _ _ ↦ trivial) hG hS hs' trivial
+  exact ⟨F, hF, α₀, hα₀, fun α hα h' ↦ (h α hα h').2⟩
+
 /-- Suppose that for each name of a nonempty relation `{∅} × A` there is a late stage at which a
 copy of the poset avoiding this relation is used. Then the coded reals form an uncountable `Q`-set
 in the final model. -/
@@ -358,50 +436,11 @@ theorem existsQSetIn_of_late (M : CTM.{u}) {book x i B : ZFSet.{u}} (hb : book �
   have e1 : aleph1In N = aleph1In M.carrier :=
     ccc_aleph1In_eq M _ (fsIter_hasCCC M hb hbf _ _) hG
   have h1M := aleph1In_mem (M := M.carrier)
-  have hw1 : ZFSet.omega.{u} ⊆ aleph1In M.carrier := omega_subset_aleph1In
-  have h0 : (∅ : ZFSet.{u}) ∈ aleph1In M.carrier := hw1 ZFSet.omega_zero
-  have hxN := hsub hB.x_mem
-  have hxF := isFunction_of_isFunc hB.func
-  refine ⟨ran x, ran_mem hxN, fun hc ↦ not_isCountableIn_aleph1In (M := N) ?_, fun y hy ↦ ?_,
-    fun A hA hAx ↦ ?_⟩
-  · rw [e1]
-    refine isCountableIn_of_hasInjectionIn (hsub h1M) (ran_mem hxN) ⟨x, hxN, ⟨fun z hz ↦ ?_,
-      hB.func.2⟩, fun a ha b hb y _ h h' ↦ hB.inj a ha b hb ?_⟩ hc
-    · obtain ⟨a, ha, y, -, rfl⟩ := ZFSet.mem_prod.mp (hB.func.1 hz)
-      exact ZFSet.pair_mem_prod.mpr ⟨ha, mem_ran.mpr ⟨a, hz⟩⟩
-    · rw [apply_eq_of_mem hxF h, apply_eq_of_mem hxF h']
-  · obtain ⟨a, ha⟩ := mem_ran.mp hy
-    obtain ⟨hyM, hyf⟩ := mem_cantorRealsIn.mp (ZFSet.pair_mem_prod.mp (hB.func.1 ha)).2
-    exact mem_cantorRealsIn.mpr ⟨hsub hyM, hyf⟩
-  -- the relation which codes `A`
-  let S := ZFSet.pairSep (fun z ξ ↦ z = ∅ ∧ ∃ y ∈ A, ZFSet.pair ξ y ∈ x) (aleph1In M.carrier)
-    (aleph1In M.carrier)
-  have hS : S ∈ N := pairSep_mem ((((PureDelta0.isEmpty 0).and (PureDelta0.bex 2
-    (PureDelta0.pair_mem 2 0 4))).toDefinable2 (M := N) [A, x]
-      (by simpa using ⟨hA, hxN⟩)).of_iff fun _ _ ↦ Iff.rfl) (hsub h1M) (hsub h1M)
-  have hSm {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In M.carrier) :
-      ZFSet.pair ∅ ξ ∈ S ↔ apply x ξ ∈ A := by
-    refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨h0, hξ, rfl, _, h, pair_apply hB.func hξ⟩⟩
-    rintro ⟨-, -, -, y, hy, hp⟩
-    rwa [apply_eq_of_mem hxF hp]
-  by_cases hS0 : S = ∅
-  · refine ⟨∅, empty_mem N, isCountableIn_empty, fun y hy ↦ iff_of_false (fun hyA ↦ ?_) ?_⟩
-    · obtain ⟨ξ, hξ⟩ := mem_ran.mp hy
-      have hξ1 := (ZFSet.pair_mem_prod.mp (hB.func.1 hξ)).1
-      exact ZFSet.notMem_empty _ (hS0 ▸ (hSm hξ1).mpr (apply_eq_of_mem hxF hξ ▸ hyA))
-    · rintro ⟨T, hT, -⟩
-      exact ZFSet.notMem_empty _ hT
-  obtain ⟨F₀, hF₀, α₀, hα₀, hF₀α⟩ := FilteredBook.exists_name hb hbf (Φ := fun _ _ ↦ True)
-    (σ := fun _ ↦ ∅) ((PureDelta0.eq 0 0).toPureFormula.of_iff
-      fun _ _ _ _ ↦ iff_of_true rfl trivial) (fun _ ↦ empty_mem M.carrier) (fun _ _ _ _ _ h ↦
-      h) (fun _ _ _ _ ↦ trivial) hG hS
-      Filling.pairSep_subset trivial
-  obtain ⟨α, hα, hα₀α, hgood, e, heK, hc⟩ := hhit S hS0
-    (fun z hz ↦ let ⟨_, _, b, hb, hz, ha, _⟩ := ZFSet.mem_pairSep.mp hz
-      hz ▸ ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_singleton.mpr ha, hb⟩)
-    F₀ hF₀ α₀ hα₀ fun α hα h ↦ (hF₀α α hα h).2
+  refine hB.existsQSetIn_of_separating hsub e1 fun S hS hS0 hs ↦ ?_
+  obtain ⟨F₀, hF₀, α₀, hα₀, hF₀α⟩ := exists_row_name M hb hbf hG hS hs
+  obtain ⟨α, hα, hα₀α, hgood, e, heK, hc⟩ := hhit S hS0 hs F₀ hF₀ α₀ hα₀ hF₀α
   have hK := FilteredBook.isGeneric_stage M hb hbf hα hG
-  have he := (hF₀α α hα hα₀α).2
+  have he := hF₀α α hα hα₀α
   have hsK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have hSK : S ∈ (M.extend _ hK).carrier := he ▸
     fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hsK hF₀
@@ -411,12 +450,11 @@ theorem existsQSetIn_of_late (M : CTM.{u}) {book x i B : ZFSet.{u}} (hb : book �
       (fun _ h ↦ isOrdinal_aleph2In.isTransitive _ hα h) hK hG rfl
   obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ := fsIter_stage_generic_filter M hb hbf hα hgood hG
   have hBK := hsK hB.B_mem
-  refine hB.exists_family hsub (values_mem (hKN (small_mem hBK hSK)) (hKN heK) hH) fun ξ hξ ↦ ?_
-  rw [← hSm hξ]
+  refine ⟨_, values_mem (hKN (small_mem hBK hSK)) (hKN heK) hH, fun ξ hξ ↦ ?_⟩
   refine ⟨not_often_values hc hBK hSK (hsK h1M) heK hHO hdir hgen, fun hno ↦ ?_⟩
   by_contra hξS
   refine hno (often_values hc hBK hSK (hsK h1M) heK (hsK (trans h1M hξ)) hgen (hB.often hξ)
-    fun η hη ↦ hB.almost_disjoint hξ (pair_mem_pairSep.mp hη).2.1 fun he ↦ hξS (he ▸ hη))
+    fun η hη ↦ hB.almost_disjoint hξ (ZFSet.pair_mem_prod.mp (hs hη)).2 fun he ↦ hξS (he ▸ hη))
 
 /-- If copies of the avoiding posets are used after each stage for all names of relations
 `{∅} × A`, then the coded reals form an uncountable `Q`-set in the final model. -/

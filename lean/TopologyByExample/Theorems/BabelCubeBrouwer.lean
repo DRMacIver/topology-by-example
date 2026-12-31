@@ -9,6 +9,7 @@ public import TopologyByExample.Spaces.LeafBundle026
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.FinitePosetRefinement.Arbitrary
 public import TopologyByExample.Theorems.FinitePosetRefinement.BabelTail
+public import TopologyByExample.Theorems.SpectralSubspaces
 
 /-!
 # Intrinsic Brouwer-type characterisations of the Babel cubes
@@ -45,6 +46,8 @@ without assuming a priori that the space is given as a product of finite spaces.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
+The arguments about spectral subspaces were refactored by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -225,103 +228,6 @@ theorem dependsOnFiniteFactor_iff_spectralMapFactors (X : Type) [TopologicalSpac
     by_cases hx : x ∈ U <;> simp [f, hx]
 
 /-! ### Hereditary properties for complementary direct factors -/
-
-/-- Every nonempty finite T₀ space contains a closed point (minimal in the specialisation order). -/
-private theorem exists_isClosed_singleton_of_finite_t0 (G : Type*) [TopologicalSpace G] [Finite G]
-    [Nonempty G] [T0Space G] : ∃ g₀ : G, IsClosed ({g₀} : Set G) := by
-  classical
-  have : Fintype G := Fintype.ofFinite G
-  obtain ⟨g₀, _, hmin⟩ :=
-    Finset.univ.exists_min_image (fun g : G ↦ (Finset.univ.filter fun h : G ↦ g ⤳ h).card)
-      Finset.univ_nonempty
-  refine ⟨g₀, ?_⟩
-  rw [← closure_eq_iff_isClosed]
-  ext h
-  simp only [← specializes_iff_mem_closure, Set.mem_singleton_iff]
-  refine ⟨fun hh ↦ ?_, fun hh ↦ hh ▸ specializes_rfl⟩
-  have hsub : (Finset.univ.filter fun k : G ↦ h ⤳ k) ⊆ Finset.univ.filter fun k : G ↦ g₀ ⤳ k := by
-    intro k hk
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hk ⊢
-    exact hh.trans hk
-  have heq := Finset.eq_of_subset_of_card_le hsub (hmin h (Finset.mem_univ h))
-  have hg₀ : g₀ ∈ Finset.univ.filter fun k : G ↦ h ⤳ k := by
-    rw [heq]
-    simp only [Finset.mem_filter, Finset.mem_univ, specializes_rfl, and_self]
-  have hh' : h ⤳ g₀ := (Finset.mem_filter.mp hg₀).2
-  exact (hh'.antisymm hh).eq
-
-/-- The slice inclusion `y ↦ (g₀, y)` into `G × Y` is a closed embedding when `{g₀}` is closed. -/
-private theorem isClosedEmbedding_prodMk_right {G Y : Type*} [TopologicalSpace G]
-    [TopologicalSpace Y] {g₀ : G} (hg₀ : IsClosed ({g₀} : Set G)) :
-    IsClosedEmbedding (fun y : Y ↦ (g₀, y)) := by
-  refine ⟨⟨⟨?_⟩, fun _ _ h ↦ (Prod.mk.inj h).2⟩, ?_⟩
-  · ext s
-    constructor
-    · intro hs
-      exact ⟨Set.univ ×ˢ s, isOpen_univ.prod hs, by ext y; simp⟩
-    · rintro ⟨U, hU, rfl⟩
-      exact hU.preimage (continuous_const.prodMk continuous_id)
-  · have hrange : Set.range (fun y : Y ↦ (g₀, y)) = ({g₀} : Set G) ×ˢ Set.univ := by
-      ext ⟨g, y⟩
-      simp only [mem_range, Prod.mk.injEq, eq_comm, exists_and_left, ↓existsAndEq, and_true,
-          mem_prod, mem_singleton_iff, mem_univ]
-    rw [hrange]
-    exact hg₀.prod isClosed_univ
-
-/-- A closed subspace of a quasi-sober space is quasi-sober. -/
-private theorem quasiSober_of_isClosedEmbedding {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] [QuasiSober Y] {f : X → Y} (hf : IsClosedEmbedding f) :
-    QuasiSober X where
-  sober {S} hSirr hScl := by
-    have himg_irr : IsIrreducible (f '' S) := hSirr.image f hf.continuous.continuousOn
-    have himg_cl : IsClosed (f '' S) := hf.isClosedMap S hScl
-    obtain ⟨y, hy⟩ := QuasiSober.sober himg_irr himg_cl
-    have hy_mem : y ∈ f '' S := hy.mem
-    obtain ⟨x, hxS, rfl⟩ := hy_mem
-    refine ⟨x, ?_⟩
-    rw [isGenericPoint_iff_specializes]
-    intro z
-    rw [← hf.isInducing.specializes_iff]
-    have hz : f x ⤳ f z ↔ f z ∈ f '' S := (isGenericPoint_iff_specializes.mp hy) (f z)
-    rw [hz, hf.injective.mem_set_image]
-
-/-- If `X ≃ₜ G × Y` with `X` spectral and `G` nonempty finite T₀, then `Y` is also spectral. -/
-private theorem spectralSpace_of_homeomorph_prod_finite {X G Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace G] [TopologicalSpace Y] [SpectralSpace X] [Finite G] [Nonempty G]
-    [T0Space G] (e : X ≃ₜ G × Y) : SpectralSpace Y := by
-  obtain ⟨g₀, hg₀⟩ := exists_isClosed_singleton_of_finite_t0 G
-  have hcl : IsClosedEmbedding (fun y : Y ↦ e.symm (g₀, y)) :=
-    e.symm.isClosedEmbedding.comp (isClosedEmbedding_prodMk_right hg₀)
-  have : T0Space Y := hcl.isEmbedding.t0Space
-  have : CompactSpace Y := by
-    have hsurj : Surjective (fun x : X ↦ (e x).2) := fun y ↦ ⟨e.symm (g₀, y), by simp⟩
-    rw [← isCompact_univ_iff, ← hsurj.range_eq]
-    exact isCompact_range (continuous_snd.comp e.continuous)
-  have : QuasiSober Y := quasiSober_of_isClosedEmbedding hcl
-  have : PrespectralSpace Y := PrespectralSpace.of_isClosedEmbedding _ hcl
-  have : QuasiSeparatedSpace Y := by
-    refine ⟨fun U V hUo hUc hVo hVc ↦ ?_⟩
-    have h1 : IsCompact (e ⁻¹' ((Set.univ : Set G) ×ˢ U)) :=
-      e.isCompact_preimage.mpr (isCompact_univ.prod hUc)
-    have h2 : IsCompact (e ⁻¹' ((Set.univ : Set G) ×ˢ V)) :=
-      e.isCompact_preimage.mpr (isCompact_univ.prod hVc)
-    have h1o : IsOpen (e ⁻¹' ((Set.univ : Set G) ×ˢ U)) :=
-      (isOpen_univ.prod hUo).preimage e.continuous
-    have h2o : IsOpen (e ⁻¹' ((Set.univ : Set G) ×ˢ V)) :=
-      (isOpen_univ.prod hVo).preimage e.continuous
-    have hinter : IsCompact (e ⁻¹' ((Set.univ : Set G) ×ˢ U) ∩ e ⁻¹' ((Set.univ : Set G) ×ˢ V)) :=
-      QuasiSeparatedSpace.inter_isCompact _ _ h1o h1 h2o h2
-    have himg : (fun x ↦ (e x).2) ''
-        (e ⁻¹' ((Set.univ : Set G) ×ˢ U) ∩ e ⁻¹' ((Set.univ : Set G) ×ˢ V)) = U ∩ V := by
-      ext y
-      simp only [Set.mem_image, Set.mem_inter_iff, Set.mem_preimage, Set.mem_prod, Set.mem_univ,
-        true_and]
-      refine ⟨?_, fun ⟨hyU, hyV⟩ ↦ ⟨e.symm (g₀, y), by simp [hyU, hyV]⟩⟩
-      rintro ⟨x, ⟨hxU, hxV⟩, rfl⟩
-      exact ⟨hxU, hxV⟩
-    rw [← himg]
-    exact hinter.image (continuous_snd.comp e.continuous)
-  exact {}
 
 /-- `DependsOnFiniteFactor` passes from `X` to the complementary factor `Y` in any splitting
 `X ≃ₜ G × Y` with `G` nonempty finite T₀ and `X` compact. -/
@@ -591,7 +497,7 @@ private def mkNextStage {X : Type} [TopologicalSpace X] (st : Stage X) (U : Set 
     Classical.choose_spec h6
   haveI : Nonempty G := ⟨(step (Classical.arbitrary st.Y)).1⟩
   haveI : Nonempty Y' := ⟨(step (Classical.arbitrary st.Y)).2⟩
-  haveI : SpectralSpace Y' := spectralSpace_of_homeomorph_prod_finite step
+  haveI : SpectralSpace Y' := spectralSpace_of_homeomorph_prod step
   have hdepY' : DependsOnFiniteFactor Y' :=
     dependsOnFiniteFactor_of_homeomorph_prod_finite st.depY step
   let e' : X ≃ₜ (st.P × G) × Y' :=

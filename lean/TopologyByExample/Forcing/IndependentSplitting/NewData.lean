@@ -19,8 +19,8 @@ smaller model, and `h γ` consists, for all late `γ`, of the numbers at which t
 differs from the value of `s` at `γ`, then the covering property for `h` holds in the extension.
 It is essential that the reals for different `γ` are different.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -96,11 +96,10 @@ theorem place_inj (hd : IsBlocks N d) (hγ : γ ∈ aleph1In N) (hδ : δ ∈ al
     γ = δ ∧ n = m :=
   ZFSet.pair_inj.mp (hd.inj _ _ _ ((hd.pair_iff hγ hn).mpr rfl) ((hd.pair_iff hδ hm).mpr h))
 
-/-- For almost all `γ` the places of `γ` are not below `γ`, and the places of smaller ordinals
-are. -/
-theorem exists_club (hd : IsBlocks N d) : ∃ C ∈ N, IsClubIn N C ∧
-    ∀ δ ∈ C, ∀ n ∈ (insert ZFSet.omega ZFSet.omega : ZFSet.{u}), place d δ n ∉ δ ∧
-      ∀ γ ∈ δ, place d γ n ∈ δ := by
+/-- For almost all `δ` a place is below `δ` exactly when its block is. -/
+theorem exists_club_iff (hd : IsBlocks N d) : ∃ C ∈ N, IsClubIn N C ∧
+    ∀ δ ∈ C, ∀ γ ∈ aleph1In N, ∀ n ∈ (insert ZFSet.omega ZFSet.omega : ZFSet.{u}),
+      place d γ n ∈ δ ↔ γ ∈ δ := by
   have hO := aleph1In_mem (M := N)
   have hw := omega_mem (M := N)
   have hw1 : insert ZFSet.omega ZFSet.omega ∈ N := insert_mem hw hw
@@ -130,16 +129,26 @@ theorem exists_club (hd : IsBlocks N d) : ∃ C ∈ N, IsClubIn N C ∧
       · exact (hd.pair_iff hξ hn).mp h3 ▸ mem_aleph1In_trans hβ (h2 n hn) (hb α (.inr rfl))
     · refine ⟨α, hα, fun γ hγ n hn h' ↦ (h ⟨γ, hγ, n, hn, h'⟩).elim, fun n hn η _ h3 ↦
         (hd.pair_iff hξ hn).mp h3 ▸ h2 n hn⟩
-  refine ⟨C, hC, hCc, fun δ hδ n hn ↦ ⟨fun hp ↦ ?_, fun γ hγ ↦ ?_⟩⟩
-  · have hδ1 := hCc.1 hδ
+  refine ⟨C, hC, hCc, fun δ hδ γ hγ n hn ↦ ?_⟩
+  have hδ1 := hCc.1 hδ
+  constructor
+  · intro hp
     obtain ⟨β, hβ, -, β', hβ', h, -⟩ := (hCm δ hδ).2 _ hp
-    exact ZFSet.mem_irrefl _ (mem_aleph1In_trans hδ1 (h δ hδ1 n hn ((hd.pair_iff hδ1 hn).mpr rfl))
-      (mem_aleph1In_trans hδ1 hβ' hβ))
-  · have hδ1 := hCc.1 hδ
-    have hγ1 := mem_aleph1_trans hγ hδ1
-    obtain ⟨β, hβ, -, β', hβ', -, h⟩ := (hCm δ hδ).2 γ hγ
-    exact mem_aleph1In_trans hδ1 (h n hn _ (hd.place_mem hγ1 hn) ((hd.pair_iff hγ1 hn).mpr rfl))
+    exact mem_aleph1In_trans hδ1 (h γ hγ n hn ((hd.pair_iff hγ hn).mpr rfl))
       (mem_aleph1In_trans hδ1 hβ' hβ)
+  · intro hp
+    obtain ⟨β, hβ, -, β', hβ', -, h⟩ := (hCm δ hδ).2 γ hp
+    exact mem_aleph1In_trans hδ1 (h n hn _ (hd.place_mem hγ hn) ((hd.pair_iff hγ hn).mpr rfl))
+      (mem_aleph1In_trans hδ1 hβ' hβ)
+
+/-- For almost all `γ` the places of `γ` are not below `γ`, and the places of smaller ordinals
+are. -/
+theorem exists_club (hd : IsBlocks N d) : ∃ C ∈ N, IsClubIn N C ∧
+    ∀ δ ∈ C, ∀ n ∈ (insert ZFSet.omega ZFSet.omega : ZFSet.{u}), place d δ n ∉ δ ∧
+      ∀ γ ∈ δ, place d γ n ∈ δ := by
+  obtain ⟨C, hC, hCc, hc⟩ := hd.exists_club_iff
+  exact ⟨C, hC, hCc, fun δ hδ n hn ↦ ⟨(hc δ hδ δ (hCc.1 hδ) n hn).not.mpr (ZFSet.mem_irrefl _),
+    fun γ hγ ↦ (hc δ hδ γ (mem_aleph1_trans hγ (hCc.1 hδ)) n hn).mpr hγ⟩⟩
 
 end IsBlocks
 

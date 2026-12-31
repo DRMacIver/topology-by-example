@@ -1,13 +1,29 @@
 problem_id: TBE-OP-3401
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: "Deklan Webster"
-github: "deklanw"
-agent: "Codex"
-model: "GPT-6.3 Astra"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.CellularCoarseCH.op3401"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-points: 30
-notes: >-
-  Under CH the cellular structure for TBE-OP-1684 is indiscrete and has weight at most the continuum. A diagonal selection in every countable family of locally finite entourages gives an infinite discrete subset, so the minimum is aleph one, which equals the bounding number under CH. Consistency of inequality remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.CellularCoarseCH.op3401"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 30
+    notes: >-
+      Under CH the cellular structure for TBE-OP-1684 is indiscrete and has weight at most the continuum. A diagonal selection in every countable family of locally finite entourages gives an infinite discrete subset, so the minimum is aleph one, which equals the bounding number under CH. Consistency of inequality remains open.
+  - resolution: proved
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.UnboundedCuts.proved
+    points: 30
+    notes: >-
+      The equality holds in ZFC. From an unbounded family of size 𝔟 construct a centred family
+      of cuts whose next-cut functions are unbounded. If the finite maxima dominate, select
+      alternating intervals in a free ultrafilter. Otherwise take the sets where one function
+      exceeds the finite maxima of the increasing envelopes. The resulting interval partitions
+      give the upper bound. A common eventual bound on all row and column maxima of a smaller
+      base yields an infinite discrete subset.

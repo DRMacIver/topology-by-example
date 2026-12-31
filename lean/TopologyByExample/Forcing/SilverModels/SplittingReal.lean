@@ -22,8 +22,8 @@ answers. So `c` splits all infinite sets of the ground model.
 If this happens at arbitrarily late stages of an iteration of length `ω₂` then no family of `ℵ₁`
 infinite sets is unsplit in the last model.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -232,13 +232,13 @@ theorem addsSplitting_silver {M N : CTM.{u}} (hN : M.carrier ⊆ N.carrier) :
   · exact ⟨⟨_, hn, by tauto⟩, _, hm, h'⟩
 
 /-- **Cofinally many splitting reals** refute the reaping principle, that is, `𝔯 > ℵ₁`. -/
-theorem _root_.TopologyByExample.Forcing.ProperIteration.AllPic.not_millerReaping {M : CTM.{u}}
-    {spec : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}} (hCH : CHIn M.carrier)
-    (hAll : AllPic spec) (hG : IsGeneric (csIterPoset M spec (ZFSet.mem_insert _ _)) G)
+theorem _root_.TopologyByExample.Forcing.ProperIteration.CHStages.not_millerReaping {M : CTM.{u}}
+    {spec : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
+    (hAll : CHStages spec) (hG : IsGeneric (csIterPoset M spec (ZFSet.mem_insert _ _)) G)
     (h : Cofinally spec AddsSplitting) : ¬ MillerReapingIn (M.extend _ hG).carrier := by
   rintro ⟨B, hB, hi, hinf, hr⟩
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  obtain ⟨N, Q, hΦ, hN, H, hH, hsub⟩ := hAll.exists_catch hCH hG h hω
+  obtain ⟨N, Q, hΦ, hN, H, hH, hsub⟩ := hAll.exists_catch hG h hω
     (hasInjectionIn_of_subset hω (omega_subset_alephNatIn 1)) hB (fun S hS ↦ (hinf S hS).1) hi
   obtain ⟨c, hc, hcω, hs⟩ := hΦ H hH
   obtain ⟨b, hb, h⟩ := hr c ((mem_powersetIn omega_mem).mpr ⟨hsub hc, hcω⟩)
@@ -246,5 +246,12 @@ theorem _root_.TopologyByExample.Forcing.ProperIteration.AllPic.not_millerReapin
   rcases h with h | h
   · exact hnc (h hn)
   · exact ZFSet.notMem_empty m (h ▸ ZFSet.mem_inter.mpr ⟨hm, hmc⟩)
+
+@[inherit_doc CHStages.not_millerReaping]
+theorem _root_.TopologyByExample.Forcing.ProperIteration.AllPic.not_millerReaping {M : CTM.{u}}
+    {spec : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}} (hCH : CHIn M.carrier)
+    (hAll : AllPic spec) (hG : IsGeneric (csIterPoset M spec (ZFSet.mem_insert _ _)) G)
+    (h : Cofinally spec AddsSplitting) : ¬ MillerReapingIn (M.extend _ hG).carrier :=
+  (hAll.chStages hCH).not_millerReaping hG h
 
 end TopologyByExample.Forcing.Silver

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1547
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TrackSpace.op1547
+points: 60
+notes: >-
+  Embed X by straight paths of evaluations on C(X,ℝ) in a compact space of families of
+  Lipschitz paths. Exchange initial path segments up to a continuous stopping time
+  controlled by finitely many tests. With an array of spare paths these exchanges give
+  arbitrarily small homeomorphisms moving a labelled point to all nearby labelled points.
+  The graph of the action in the product of G and the compact-open homeomorphism group
+  therefore gives an equivariant embedding into the quotient by a point stabilizer.

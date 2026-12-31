@@ -164,7 +164,7 @@ theorem vec_realised (h : MixedHyp) (p : Recipe) (l : List Small) :
 /-- The joint rank includes the continuum at level four. -/
 def rank (p : SumRecipe) : Rank8 :=
   let v := vec p.1 p.2
-  denseRankNat8 ![0, 4, v 0, v 1, v 2, v 3, v 4, v 5]
+  denseRankRecipe 4 v
 
 theorem rank_realised (h : MixedHyp) (p : SumRecipe) :
     ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧

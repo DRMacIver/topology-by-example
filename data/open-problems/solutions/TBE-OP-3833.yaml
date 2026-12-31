@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3833
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SigmaNetworks.op3833
+points: 60
+notes: >-
+  Answers Lin’s Question 9 affirmatively. A countable union of locally finite closed network
+  levels for a countably compact cover can be replaced by a countable union of discrete
+  closed levels for the same cover. The argument also works without the Hausdorff
+  hypothesis.

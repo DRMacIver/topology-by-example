@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.NoNewReals.PairTower
 public import TopologyByExample.Forcing.NoNewReals.Single
-public import TopologyByExample.Forcing.NoNewReals.Tower
 
 /-!
 # Uniform extension of filters
@@ -17,8 +17,8 @@ that each lower bound which is generic for the tower in `[b, a)` extends to a lo
 new filter. We show that generic lower bounds can be restored, and that uniform extensions can be
 composed.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -32,11 +32,24 @@ open TransitiveModel CSIter PPointLimit TreePoset
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
   {θ θ₀ K N X n a b c d f g g' o p q r s t v w x y ξ : ZFSet.{u}}
 
-/-- The data of a tower for an iteration of the tree poset. The set `X` contains the parameters. -/
+/-- A uniform extension may use two auxiliary models at limits and their successors. -/
+def ExtendsAt (S : CSIterSpec M κ) (o θ K : ZFSet.{u}) {c : ZFSet.{u}} (hc : c ∈ κ) :
+    Prop :=
+  ExtendsFilters S o θ K hc ∨
+    PairStage c ∧ ExtendsFiltersWith S o θ K hc (· ∈ ·)
+
+/-- Chain properness handles the auxiliary models in a tower. The stronger
+filter extension property is needed only at the first model `K`. -/
+structure FusionIter (S : CSIterSpec M κ) (o : ZFSet.{u}) : Prop extends ChainIter S o where
+  setup : ∀ l : List ZFSet.{u}, (∀ x ∈ l, x ∈ M.carrier) →
+    ∃ θ K, Model M.carrier θ K ∧ (∀ x ∈ l, x ∈ K) ∧ ∀ c (hc : c ∈ κ), ExtendsAt S o θ K hc
+
+/-- Data of a tower for an iteration. The set `X` contains the parameters. -/
 structure Ctx (S : CSIterSpec M κ) (o θ₀ θ K X n : ZFSet.{u}) : Prop where
-  iter : TreeIter S o
+  iter : ChainIter S o
+  filters : ∀ c (hc : c ∈ κ), ExtendsAt S o θ₀ K hc
   base : Params S o θ₀ K
-  tower : Tower M.carrier θ κ X K n
+  tower : PairTower M.carrier θ κ X K n
   P_mem : (full S).P ∈ X
   le_mem : (full S).le ∈ X
   pow_mem : powersetIn M.carrier (full S).P ∈ X
@@ -60,13 +73,26 @@ def Unif (S : CSIterSpec M κ) (n b a g g' : ZFSet.{u}) : Prop :=
   ∀ q ∈ (full S).P, Suit S n b a g q →
     ∃ r ∈ (full S).P, dom r ⊆ a ∧ restrict r b = q ∧ LB S r g'
 
-/-- The filter `g` belongs to the member of the tower with index `b`. -/
+/-- The filter `g` belongs to every member of the tower with index `b`. -/
 def InTower (n b g : ZFSet.{u}) : Prop := ∀ N, ZFSet.pair b N ∈ n → g ∈ N
 
 /-- Filters for the stage `b` have uniform extensions to the stage `a`. -/
 def Step (S : CSIterSpec M κ) (K n b a : ZFSet.{u}) : Prop :=
   ∀ g, Filt S K b g → InTower n b g → ∀ p ∈ K, p ∈ (full S).P → dom p ⊆ a → restrict p b ∈ g →
     (∃ q, Suit S n b a g q) → ∃ g' ∈ M.carrier, Filt S K a g' ∧ p ∈ g' ∧ Unif S n b a g g'
+
+/-- The set of allowed filters belongs to the model shared by the auxiliary tower.
+The set can encode a property required of the trace of the generic filter. -/
+structure CtxWith (S : CSIterSpec M κ) (o θ₀ θ K X n T : ZFSet.{u}) : Prop
+    extends Ctx S o θ₀ θ K X n where
+  /-- The table is available at each subsequent choice. -/
+  allowed : T ∈ X
+
+/-- Uniform extension within a specified family of filters. -/
+def StepWith (S : CSIterSpec M κ) (K n b a T : ZFSet.{u}) : Prop :=
+  ∀ g, Filt S K b g → InTower n b g → g ∈ T → ∀ p ∈ K, p ∈ (full S).P → dom p ⊆ a →
+    restrict p b ∈ g → (∃ q, Suit S n b a g q) →
+      ∃ g' ∈ M.carrier, g' ∈ T ∧ Filt S K a g' ∧ p ∈ g' ∧ Unif S n b a g g'
 
 /-! ### Bounded formulas -/
 
@@ -195,8 +221,65 @@ theorem Ctx.K_sub (hξ : ZFSet.pair ξ N ∈ n) : K ⊆ N :=
 /-- Elements of members of the tower belong to the later members. -/
 theorem Ctx.inTower_mono (hb : b ∈ K) (hbκ : b ∈ insert κ κ) (hba : b ⊆ a) (hg : InTower n b g) :
     InTower n a g := fun N hN ↦ by
-  obtain ⟨N', hN'⟩ := h.tower.exists_model hb hbκ
-  exact h.tower.mono S.κ_ord hN' hN hba (hg N' hN')
+  obtain ⟨N', hN', -, hfirst⟩ := h.tower.first hb hbκ
+  exact hfirst a N hN hba (hg N' hN')
+
+/-- All filters are allowed in the ordinary context. -/
+theorem Ctx.allowAll : CtxWith S o θ₀ θ K X n (powersetIn M.carrier K) :=
+  ⟨h, h.powK_mem⟩
+
+theorem Ctx.filter_mem (hb : b ∈ K) (hbκ : b ∈ insert κ κ) (hg : Filt S K b g)
+    (hgt : InTower n b g) : g ∈ powersetIn M.carrier K := by
+  obtain ⟨N, hN⟩ := h.tower.exists_model hb hbκ
+  exact (mem_powersetIn h.base.model.elem.1).mpr
+    ⟨(h.params hN).model.trans (hgt N hN), fun t ht ↦ (hg.sub t ht).1⟩
+
+theorem Ctx.allow_step (hs : Step S K n b a) :
+    StepWith S K n b a (powersetIn M.carrier K) := by
+  intro g hg hgt _ p hpK hp hpa hpg hq
+  obtain ⟨g', hm, hf, hu⟩ := hs g hg hgt p hpK hp hpa hpg hq
+  exact ⟨g', hm, (mem_powersetIn h.base.model.elem.1).mpr
+    ⟨hm, fun t ht ↦ (hf.sub t ht).1⟩, hf, hu⟩
+
+theorem Ctx.step_of_all (hb : b ∈ K) (hbκ : b ∈ insert κ κ)
+    (hs : StepWith S K n b a (powersetIn M.carrier K)) : Step S K n b a := by
+  intro g hg hgt p hpK hp hpa hpg hq
+  obtain ⟨g', hm, -, hu⟩ := hs g hg hgt (h.filter_mem hb hbκ hg hgt) p hpK hp hpa hpg hq
+  exact ⟨g', hm, hu⟩
+
+end Context
+
+variable {T : ZFSet.{u}}
+
+/-- **Elementarity.** Uniform extensions can be found in the tower. -/
+theorem CtxWith.pick (h : CtxWith S o θ₀ θ K X n T) (hs : StepWith S K n b a T)
+    (hb : b ∈ K) (hbκ : b ∈ insert κ κ) (ha : a ∈ K)
+    (haκ : a ∈ insert κ κ) (hba : b ⊆ a) (hg : Filt S K b g) (hgt : InTower n b g)
+    (hgT : g ∈ T) (hpK : p ∈ K) (hp : p ∈ (full S).P) (hpa : dom p ⊆ a)
+    (hpg : restrict p b ∈ g) (hq : ∃ q, Suit S n b a g q) :
+    ∃ g', InTower n a g' ∧ g' ∈ T ∧ Filt S K a g' ∧ p ∈ g' ∧ Unif S n b a g g' := by
+  obtain ⟨g', -, hg'T, hg', hpg', hu⟩ := hs g hg hgt hgT p hpK hp hpa hpg hq
+  obtain ⟨N, hN, hpart, hfirst⟩ := h.tower.first ha haκ
+  have hNp := h.params hN
+  have hKN := h.K_sub hN
+  have hgN := h.inTower_mono hb hbκ hba hgt N hN
+  have hsN := h.tower.sub _ _ hN
+  -- `g' = 0`, `P = 1`, `le = 2`, `K = 3`, `a = 4`, `p = 5`, `n = 6`, `b = 7`, `g = 8`
+  obtain ⟨g₁, hg₁N, hg₁T, h₁, h₂, h₃⟩ := hNp.model.witness
+    (P := fun x ↦ Filt S K a x ∧ p ∈ x ∧ Unif S (restrict n a) b a g x) (hsN h.allowed)
+    ((pureDelta0_filt 1 2 3 4 0).and ((PureDelta0.mem 5 0).and (pureDelta0_unif 1 2 6 7 4 8 0)))
+    [(full S).P, (full S).le, K, a, p, restrict n a, b, g]
+    (by simp [hNp.P_mem, hNp.le_mem, hsN h.K_mem, hKN ha, hKN hpK, hpart, hKN hb,
+      hgN]) (fun x _ ↦ and_congr filt_iff.symm (and_congr Iff.rfl (unifR_iff rfl rfl)))
+      ⟨g', hg'T, hg', hpg', unif_restrict.mpr hu⟩
+  refine ⟨g₁, fun N' hN' ↦ ?_, hg₁T, h₁, h₂, unif_restrict.mp h₃⟩
+  exact hfirst _ _ hN' (fun _ h ↦ h) hg₁N
+
+section Context
+
+variable (h : Ctx S o θ₀ θ K X n)
+
+include h
 
 /-- **Elementarity.** Uniform extensions can be found in the tower. -/
 theorem Ctx.pick (hs : Step S K n b a) (hb : b ∈ K) (hbκ : b ∈ insert κ κ) (ha : a ∈ K)
@@ -204,24 +287,9 @@ theorem Ctx.pick (hs : Step S K n b a) (hb : b ∈ K) (hbκ : b ∈ insert κ κ
     (hp : p ∈ (full S).P) (hpa : dom p ⊆ a) (hpg : restrict p b ∈ g)
     (hq : ∃ q, Suit S n b a g q) :
     ∃ g', InTower n a g' ∧ Filt S K a g' ∧ p ∈ g' ∧ Unif S n b a g g' := by
-  obtain ⟨g', hg'M, hg', hpg', hu⟩ := hs g hg hgt p hpK hp hpa hpg hq
-  obtain ⟨N, hN⟩ := h.tower.exists_model ha haκ
-  have hNp := h.params hN
-  have hKN := h.K_sub hN
-  have hgN := h.inTower_mono hb hbκ hba hgt N hN
-  have hsN := h.tower.sub _ _ hN
-  have hKM := h.base.model.elem.1
-  -- `g' = 0`, `P = 1`, `le = 2`, `K = 3`, `a = 4`, `p = 5`, `n = 6`, `b = 7`, `g = 8`
-  obtain ⟨g₁, hg₁N, -, h₁, h₂, h₃⟩ := hNp.model.witness
-    (P := fun x ↦ Filt S K a x ∧ p ∈ x ∧ Unif S (restrict n a) b a g x) (hsN h.powK_mem)
-    ((pureDelta0_filt 1 2 3 4 0).and ((PureDelta0.mem 5 0).and (pureDelta0_unif 1 2 6 7 4 8 0)))
-    [(full S).P, (full S).le, K, a, p, restrict n a, b, g]
-    (by simp [hNp.P_mem, hNp.le_mem, hsN h.K_mem, hKN ha, hKN hpK, h.tower.part _ _ hN, hKN hb,
-      hgN]) (fun x _ ↦ and_congr filt_iff.symm (and_congr Iff.rfl (unifR_iff rfl rfl)))
-        ⟨g', (mem_powersetIn hKM).mpr ⟨hg'M, fun t ht ↦ (hg'.sub t ht).1⟩, hg', hpg',
-          unif_restrict.mpr hu⟩
-  refine ⟨g₁, fun N' hN' ↦ ?_, h₁, h₂, unif_restrict.mp h₃⟩
-  rwa [h.tower.func.2 _ _ _ hN' hN]
+  obtain ⟨g', ht, -, hu⟩ := h.allowAll.pick (h.allow_step hs) hb hbκ ha haκ hba hg hgt
+    (h.filter_mem hb hbκ hg hgt) hpK hp hpa hpg hq
+  exact ⟨g', ht, hu⟩
 
 /-- **Restoring genericity.** A suitable condition extends to a lower bound of the uniform extension
 which is generic for the rest of the tower. -/
@@ -238,7 +306,7 @@ theorem Ctx.restore (hb : b ∈ K) (hbκ : b ∈ insert κ κ) (hc : c ∈ K) (h
     exact ⟨r₀, suit_self hr₀ hr₀c hr₀l, hr₀b⟩
   have hcaM : c ∈ a := (((csIter_isOrdinal S hcκ).subset_iff_eq_or_mem
     (csIter_isOrdinal S haκ)).mp hca).resolve_left hca'
-  obtain ⟨N, hN⟩ := h.tower.exists_model hc hcκ
+  obtain ⟨N, hN, -, hfirst⟩ := h.tower.first hc hcκ
   have hNp := h.params hN
   have hKN := h.K_sub hN
   have hg'N := hgt N hN
@@ -284,8 +352,7 @@ theorem Ctx.restore (hb : b ∈ K) (hbκ : b ∈ insert κ κ) (hc : c ∈ K) (h
     refine hq'z z (hKN hzK) hzP hzc (fun e he ↦ (ZFSet.mem_sep.mp he).2.2 z hz) ?_
     rw [hqr, ← hr₀b]
     exact restrict_le hbκ (hr₀l z hz)
-  have haM := csIter_mem_M S haκ
-  have hch := h.tower.isChain S.κ_ord h.base.model.elem.2.1 h.K_mem hc haκ haM
+  have hch := h.tower.isChain hc hcκ haκ
   have hbc' : b ∈ insert c c := ZFSet.mem_insert_iff.mpr
     (((csIter_isOrdinal S hbκ).subset_iff_eq_or_mem (csIter_isOrdinal S hcκ)).mp hbc)
   obtain ⟨r, hrq, hrb, hrc, hrg⟩ := h.iter.extends h.P_mem h.le_mem h.pow_mem h.top_mem hcκ hbc'
@@ -293,7 +360,7 @@ theorem Ctx.restore (hb : b ∈ K) (hbκ : b ∈ insert κ κ) (hc : c ∈ K) (h
       obtain ⟨ξ, -, -, hξ⟩ := Tower.mem_seg.mp hL
       exact ⟨h.tower.sub _ _ hξ, h.K_sub hξ hc, h.K_sub hξ hb⟩) q' (fun L hL ↦ by
         obtain ⟨ξ, -, hcξ, hξ⟩ := Tower.mem_seg.mp hL
-        exact hq'L.mono (h.tower.mono S.κ_ord hN hξ hcξ)) hq'q.mem_left hq'L.2.1 fun L hL ↦ by
+        exact hq'L.mono (hfirst _ _ hξ hcξ)) hq'q.mem_left hq'L.2.1 fun L hL ↦ by
           obtain ⟨ξ, hξa, hcξ, hξ⟩ := Tower.mem_seg.mp hL
           rw [hq'b, hqr]
           exact hqn ξ L hξ (fun x hx ↦ hcξ (hbc hx)) hξa
@@ -301,21 +368,38 @@ theorem Ctx.restore (hb : b ∈ K) (hbκ : b ∈ insert κ κ) (hc : c ∈ K) (h
     hrg L (Tower.mem_seg.mpr ⟨ξ, hξa, hcξ, hξ⟩)⟩, ?_⟩
   rw [hrb, hq'b, hqr]
 
+end Context
+
+/-- **Composition.** -/
+theorem CtxWith.comp (h : CtxWith S o θ₀ θ K X n T) (hb : b ∈ K) (hbκ : b ∈ insert κ κ) (hc : c ∈ K)
+    (hcκ : c ∈ insert κ κ)
+    (hbc : b ⊆ c) (haκ : a ∈ insert κ κ) (hca : c ⊆ a) (h₁ : StepWith S K n b c T)
+    (h₂ : StepWith S K n c a T) : StepWith S K n b a T := by
+  intro g hg hgt hgT p hpK hp hpa hpg ⟨q, hq⟩
+  have hpc : restrict (restrict p c) b = restrict p b := restrict_restrict_of_subset hbc
+  obtain ⟨g₁, hg₁t, hg₁T, hg₁, hpg₁, hu₁⟩ := h.pick h₁ hb hbκ hc hcκ hbc hg hgt hgT
+    (h.base.model.restrict_mem hpK hc) (restrict_mem_P hcκ hp) dom_restrict_subset (by rwa [hpc])
+      ⟨q, hq.mono hca⟩
+  obtain ⟨r, hr, -⟩ := h.restore hb hbκ hc hcκ hbc haκ hca hg₁ hg₁t hu₁ hq
+  obtain ⟨g₂, hg₂M, hg₂T, hg₂, hpg₂, hu₂⟩ := h₂ g₁ hg₁ hg₁t hg₁T
+    p hpK hp hpa hpg₁ ⟨r, hr⟩
+  refine ⟨g₂, hg₂M, hg₂T, hg₂, hpg₂, fun q _ hq ↦ ?_⟩
+  obtain ⟨r, hr, hrb⟩ := h.restore hb hbκ hc hcκ hbc haκ hca hg₁ hg₁t hu₁ hq
+  obtain ⟨s, hs, hsa, hsr, hsl⟩ := hu₂ r hr.1 hr
+  exact ⟨s, hs, hsa, by rw [← hrb, ← hsr, restrict_restrict_of_subset hbc], hsl⟩
+
+section Context
+
+variable (h : Ctx S o θ₀ θ K X n)
+
+include h
+
 /-- **Composition.** -/
 theorem Ctx.comp (hb : b ∈ K) (hbκ : b ∈ insert κ κ) (hc : c ∈ K) (hcκ : c ∈ insert κ κ)
     (hbc : b ⊆ c) (haκ : a ∈ insert κ κ) (hca : c ⊆ a) (h₁ : Step S K n b c)
     (h₂ : Step S K n c a) : Step S K n b a := by
-  intro g hg hgt p hpK hp hpa hpg ⟨q, hq⟩
-  have hpc : restrict (restrict p c) b = restrict p b := restrict_restrict_of_subset hbc
-  obtain ⟨g₁, hg₁t, hg₁, hpg₁, hu₁⟩ := h.pick h₁ hb hbκ hc hcκ hbc hg hgt
-    (h.base.model.restrict_mem hpK hc) (restrict_mem_P hcκ hp) dom_restrict_subset (by rwa [hpc])
-      ⟨q, hq.mono hca⟩
-  obtain ⟨r, hr, -⟩ := h.restore hb hbκ hc hcκ hbc haκ hca hg₁ hg₁t hu₁ hq
-  obtain ⟨g₂, hg₂M, hg₂, hpg₂, hu₂⟩ := h₂ g₁ hg₁ hg₁t p hpK hp hpa hpg₁ ⟨r, hr⟩
-  refine ⟨g₂, hg₂M, hg₂, hpg₂, fun q _ hq ↦ ?_⟩
-  obtain ⟨r, hr, hrb⟩ := h.restore hb hbκ hc hcκ hbc haκ hca hg₁ hg₁t hu₁ hq
-  obtain ⟨s, hs, hsa, hsr, hsl⟩ := hu₂ r hr.1 hr
-  exact ⟨s, hs, hsa, by rw [← hrb, ← hsr, restrict_restrict_of_subset hbc], hsl⟩
+  exact h.step_of_all hb hbκ (h.allowAll.comp hb hbκ hc hcκ hbc haκ hca
+    (h.allow_step h₁) (h.allow_step h₂))
 
 /-- The empty extension. -/
 theorem Ctx.step_self (ha : a ∈ K) (haκ : a ∈ insert κ κ) : Step S K n a a := by
@@ -329,14 +413,23 @@ theorem Ctx.step_self (ha : a ∈ K) (haκ : a ∈ insert κ κ) : Step S K n a 
 theorem Ctx.step_succ (hc : c ∈ κ) (hcK : c ∈ K) (hnn : NoNew (before S hc)) :
     Step S K n c (insert c c) := by
   intro g hg hgt p hpK hp hpa hpg ⟨q, hq⟩
-  obtain ⟨N, hN⟩ := h.tower.exists_model hcK (ZFSet.mem_insert_of_mem κ hc)
-  have hs := h.tower.sub _ _ hN
-  have hgen {q} (hq : Suit S n c (insert c c) g q) : GenAt S c N q :=
+  have hgen {N q} (hN : ZFSet.pair c N ∈ n) (hq : Suit S n c (insert c c) g q) :
+      GenAt S c N q :=
     hq.2.2.2 c N hN (fun _ h ↦ h) (ZFSet.mem_insert _ _)
-  obtain ⟨g', h₁, h₂, h₃, h₄⟩ := exists_filter_succ h.iter hc hnn h.base (h.params hN) (hs h.K_mem)
-    hcK (hs h.codes_mem) ((h.params hN).model.trans (hgt N hN)) hg hp hpK hpa hpg
-      ⟨q, hq.1, hq.2.1, hq.2.2.1, hgen hq⟩
-  exact ⟨g', h₁, h₂, h₃, fun q hqP hq ↦ h₄ q hqP hq.2.1 hq.2.2.1 (hgen hq)⟩
+  rcases h.filters c hc with hf | ⟨hl, hf⟩
+  · obtain ⟨N, hN⟩ := h.tower.exists_model hcK (ZFSet.mem_insert_of_mem κ hc)
+    have hs := h.tower.sub _ _ hN
+    obtain ⟨g', h₁, h₂, h₃, h₄⟩ := hf hnn h.base (h.params hN) (hs h.K_mem)
+      hcK (hs h.codes_mem) ((h.params hN).model.trans (hgt N hN)) hg hp hpK hpa hpg
+        ⟨q, hq.1, hq.2.1, hq.2.2.1, hgen hN hq⟩
+    exact ⟨g', h₁, h₂, h₃, fun q hqP hq ↦ h₄ q hqP hq.2.1 hq.2.2.1 (hgen hN hq)⟩
+  · obtain ⟨N, J, hN, hJ, hNJ⟩ := h.tower.pair hcK hc hl
+    have hs := h.tower.sub _ _ hN
+    obtain ⟨g', h₁, h₂, h₃, h₄⟩ := hf hnn h.base (h.params hN) (h.params hJ) (hs h.K_mem)
+      (h.tower.sub _ _ hJ h.K_mem) hNJ hcK (hs h.codes_mem)
+      ((h.params hN).model.trans (hgt N hN)) hg hp hpK hpa hpg
+        ⟨q, hq.1, hq.2.1, hq.2.2.1, hgen hN hq, hgen hJ hq⟩
+    exact ⟨g', h₁, h₂, h₃, fun q hqP hq ↦ h₄ q hqP hq.2.1 hq.2.2.1 (hgen hN hq) (hgen hJ hq)⟩
 
 end Context
 

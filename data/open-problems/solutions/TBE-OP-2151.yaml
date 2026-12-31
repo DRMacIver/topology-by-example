@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2151
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.VekslerExtension.of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH enumerate the basic opens meeting the given nowhere dense set C. The almost
+  P-space property lets one choose discrete witnesses outside the closure of C whose closure
+  contains C. Adjoining them to C gives a nowhere dense set in which C is nowhere dense.
+  This proves the consistency of the extension property and leaves open its ZFC status.

@@ -240,11 +240,8 @@ theorem StageAt.exists_walk {k : ℕ} {s : CodeState} {l : List ℕ}
   have hG := (h.rows _).mpr ⟨s.1, rfl⟩
   have hE := (h.rows _).mpr ⟨s.2.1, rfl⟩
   obtain ⟨Dc', hD, hDN, hDc⟩ := hg.table k
-  have hconst {G : Set ℕ} (hG : G ∈ reals N) : ∃ F ∈ reals N, ∀ i, row F i = G := by
-    have h1 : Ar (reals N) fun n : ℕ ↦ n ∈ G := by simpa [Ar] using hG
-    exact exists_row_eq hA (F := fun _ ↦ G) (h1.comp hA (f := fun p : ℕ × ℕ ↦ p.2) .snd)
-  obtain ⟨F, hF, hFr⟩ := hconst hG
-  obtain ⟨E, hE', hEr⟩ := hconst hE
+  obtain ⟨F, hF, hFr⟩ := exists_repeated_rows hA hG
+  obtain ⟨E, hE', hEr⟩ := exists_repeated_rows hA hE
   have hw := ar_walk hA (T := fun i : ℕ ↦ treeOf (row F i)) (E := fun i : ℕ ↦ strings (row E i))
     (ar_treeOf hA hF) (ar_strings hA hE')
   have hc := ar_cut_decided hm hP hPN hDN hF fun i ↦ hFr i ▸ hs.carries.mem

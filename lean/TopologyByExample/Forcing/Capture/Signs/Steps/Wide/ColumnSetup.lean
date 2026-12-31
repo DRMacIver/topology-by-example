@@ -85,8 +85,8 @@ abbrev input := parameters (domain M.carrier) c.d (columnData c.spec c.m)
 
 /-- The remaining obligation is splitting on proper cuts. -/
 theorem history (h : SplitCuts M c.requirement (rows M) c.input c.X c.signs) :
-    ∃ N : CTM.{u}, (UniverseProfile.withQSet true true true false true false false true).Holds
-      N.carrier ∧ Nonempty (CTM.History M N) := by
+    ∃ N : CTM.{u}, CaptureResult M N
+      (UniverseProfile.withQSet true true true false true false false true) := by
   have s := column_service c.spec c.base c.numbering
   have g := c.initial
   exact (s.rules g.ch c.calendar.mem).history_columns c.spec.base c.spec.params c.spec.letters

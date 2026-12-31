@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
 public import TopologyByExample.Theorems.CompactParacompactProfiles
+import TopologyByExample.Theorems.OnePointTransfers
 
 /-!
 # Non-paracompact normal dispersion-point examples over `ω₁`
@@ -45,14 +46,7 @@ abbrev KnasterOmegaOneTychonoffBouquet : Type :=
 namespace KnasterOmegaOneTychonoffBouquet
 
 private theorem totallyDisconnectedBase : TotallyDisconnectedSpace OmegaOneSumTychonoffPlank := by
-  have : TotallySeparatedSpace OmegaOne := totallySeparatedSpace_of_wellFoundedLT
-  have : TotallySeparatedSpace (WithTop OmegaOne) := totallySeparatedSpace_of_wellFoundedLT
-  have : TotallyDisconnectedSpace (OnePoint OmegaOne) :=
-    (Homeomorph.totallyDisconnectedSpace_iff OmegaOnePlusOne.homeomorphWithTop).2 inferInstance
-  have : TotallySeparatedSpace (Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) :=
-    totallySeparatedSpace_of_wellFoundedLT
-  have : TotallyDisconnectedSpace (OnePoint ℕ) :=
-    (Homeomorph.totallyDisconnectedSpace_iff TychonoffPlank.natHomeomorphIio).2 inferInstance
+  have := OnePointTransfers.totallySeparatedSpace (Y := OmegaOne)
   exact totallyDisconnectedSpace_sum_iff.2 ⟨inferInstance, inferInstance⟩
 
 private theorem normalBase : NormalSpace OmegaOneSumTychonoffPlank := by
@@ -155,7 +149,6 @@ theorem not_paracompactSpace : ¬ParacompactSpace AttachedKnasterOmegaOneBouquet
 
 /-- `AttachedKnasterOmegaOneBouquet` has a dispersion point. -/
 theorem hasDispersionPoint : HasDispersionPoint AttachedKnasterOmegaOneBouquet := by
-  have : TotallySeparatedSpace OmegaOne := totallySeparatedSpace_of_wellFoundedLT
   have : PreconnectedSpace KnasterOmegaOneBouquet :=
     BiconnectedSpace.toPreconnectedSpace (X := KnasterOmegaOneBouquet)
   exact PointAttachment.hasDispersionPoint _
@@ -259,16 +252,7 @@ theorem not_paracompactSpace : ¬ParacompactSpace AttachedKnasterOmegaOneTychono
 
 /-- `AttachedKnasterOmegaOneTychonoffBouquet` has a dispersion point. -/
 theorem hasDispersionPoint : HasDispersionPoint AttachedKnasterOmegaOneTychonoffBouquet := by
-  have : TotallySeparatedSpace OmegaOne := totallySeparatedSpace_of_wellFoundedLT
-  have : TotallySeparatedSpace (WithTop OmegaOne) := totallySeparatedSpace_of_wellFoundedLT
-  have : TotallyDisconnectedSpace (OnePoint OmegaOne) :=
-    (Homeomorph.totallyDisconnectedSpace_iff OmegaOnePlusOne.homeomorphWithTop).2 inferInstance
-  have : TotallySeparatedSpace (Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) :=
-    totallySeparatedSpace_of_wellFoundedLT
-  have : TotallyDisconnectedSpace (OnePoint ℕ) :=
-    (Homeomorph.totallyDisconnectedSpace_iff TychonoffPlank.natHomeomorphIio).2 inferInstance
-  have : TotallyDisconnectedSpace OmegaOneSumTychonoffPlank :=
-    totallyDisconnectedSpace_sum_iff.2 ⟨inferInstance, inferInstance⟩
+  have := KnasterOmegaOneTychonoffBouquet.totallyDisconnectedBase
   have : HasDispersionPoint KnasterOmegaOneTychonoffBouquet :=
     KnasterOmegaOneTychonoffBouquet.hasDispersionPoint
   have : PreconnectedSpace KnasterOmegaOneTychonoffBouquet :=

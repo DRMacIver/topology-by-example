@@ -21,8 +21,8 @@ preserve it. The basic example uses Mathias forcing relative to the coideal of t
 stages of a given set, for instance at all even stages, and an arbitrary proper iterand at the
 other stages.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -116,6 +116,18 @@ theorem spaced_evens : SpacedBy (aleph2In M.carrier) (evens (aleph2In M.carrier)
     · exact ⟨_, h2, (succ_mem_evens (hsub h1) (hsub h2)).mpr h,
         ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert _ _)⟩
 
+/-- Properties of Mathias forcing relative to a selective coideal occur cofinally. -/
+theorem SelectiveSteps.cofinally {S : CSIterSpec M (aleph2In M.carrier)}
+    (hS : SelectiveSteps S E O) {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
+    (h : ∀ (N : CTM.{u}) H (hH : Coideal N.carrier H), Φ N (coidealPoset hH))
+    (hcof : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ β ∈ O) :
+    Cofinally S Φ := fun α hα ↦
+  let ⟨β, hβ, hαβ, hβO⟩ := hcof α hα
+  ⟨β, hβ, hαβ, fun hβ K hK ↦ by
+    rw [hS.ordinary β hβ hβO K hK, stepPoset_pos
+      (hS.selective β hβ (hS.ordinary_subset hβO) K hK)]
+    exact h _ _ _⟩
+
 variable {S : CSIterSpec M (aleph2In M.carrier)} (hS : UsesSteps S E O)
   (hE : SpacedBy (aleph2In M.carrier) E O) {G : Set ZFSet.{u}}
 
@@ -125,12 +137,8 @@ include hS hE
 theorem UsesSteps.cofinally {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
     (h : ∀ (N : CTM.{u}) H (hH : Coideal N.carrier H), Φ N (coidealPoset hH))
     (hcof : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ β ∈ O) :
-    Cofinally S Φ := fun α hα ↦
-  let ⟨β, hβ, hαβ, hβO⟩ := hcof α hα
-  ⟨β, hβ, hαβ, fun hβ K hK ↦ by
-    rw [hS.ordinary β hβ hβO K hK, stepPoset_pos
-      (selectiveAt hS hE β hβ (hS.ordinary_subset hβO) K hK)]
-    exact h _ _ _⟩
+    Cofinally S Φ :=
+  (hS.of_spaced hE).cofinally h hcof
 
 /-- A Souslin tree of the ground model remains Souslin if the iterands at the stages outside `E`
 preserve it. -/

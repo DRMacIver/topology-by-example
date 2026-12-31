@@ -42,11 +42,11 @@ open CreatureQSet hiding Avoiding
 
 /-- The splitting posets given by trees keep full systems. -/
 theorem CreatureModel.supplies_fullDescribed_keepsHit {M : CTM.{u}} {D : Params M.carrier}
-    {F : SplittingPoset M} {s b : ZFSet.{u}} {hs : Width M.carrier Num.s' s}
-    (hF : F.E = fullDescribed D hs) (hb : b ∈ M.carrier) :
+    {F : SplittingPoset M} {b : ZFSet.{u}}
+    (hF : F.E = fullDescribed D) (hb : b ∈ M.carrier) :
     Supplies (F.E.spec hb) (KeepsHit ⊤) := by
   rw [hF]
-  exact (fullDescribed D hs).supplies_spec hb fun N hN _ _ hc hg ↦
+  exact (fullDescribed D).supplies_spec hb fun N hN _ _ hc hg ↦
     keepsHit_top.mpr fun _ hT hd hf _ hH ↦ Params.poset_isFullIn N hN omega_mem
       (target_mem (hN aleph1In_mem) hc hg) hT hd hf hH
 
@@ -58,7 +58,7 @@ theorem exists_qSet_splitting_tree_compactDenseSystem :
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
   have hCH := hM.ch
   obtain ⟨D⟩ := exists_params hCH
-  obtain ⟨F, -, -, -, s, hs, hF⟩ := exists_splittingPoset_fullDescribed (CreatureTower.treeFacts D)
+  obtain ⟨F, -, -, -, -, hF⟩ := exists_splittingPoset_fullDescribed (CreatureTower.treeFacts D)
   obtain ⟨b, hb, hB⟩ : ∃ b ∈ M.carrier, IsBookkeeping M b := by
     obtain ⟨b, hb, hbf, hbs⟩ := PartitionForcing.exists_book (hM.gch rfl)
     exact ⟨b, hb, hbf, hbs⟩

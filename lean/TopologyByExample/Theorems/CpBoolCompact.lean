@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CpSeparable
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
-import Mathlib.Topology.MetricSpace.PiNat
+import TopologyByExample.Operators.CountablePower
 
 /-!
 # Compact subsets of pointwise function spaces on σ-compact domains
@@ -39,9 +39,6 @@ private theorem exists_countable_test_compact [CompactSpace X]
   have : Countable B := hc.to_subtype
   let e : X → B → Y := fun x g ↦ g.val.toFun x
   have he : Continuous e := continuous_pi fun g ↦ g.val.toContinuousMap.continuous
-  let := Encodable.ofCountable B
-  let := metrizableSpaceMetric Y
-  let := PiCountable.metricSpace (F := fun _ : B ↦ Y)
   have : CompactSpace (range e) := isCompact_iff_compactSpace.mp (isCompact_range he)
   let q : C(X, range e) := ⟨rangeFactorization e, he.subtype_mk _⟩
   have hq : IsQuotientMap q :=

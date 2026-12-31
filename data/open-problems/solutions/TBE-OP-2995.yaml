@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2995
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DecreasingCopies.of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  At each stage below ω₁ the intersection of the preceding decreasing infinite compacta in
+  βℕ is infinite and contains another copy of βℕ. Decide one subset of ℕ at each stage while
+  passing to a proper copy. CH makes the intersection a singleton. Embed the entire chain
+  into the remainder. This verifies the known CH case of the length ω₁ question. ZFC
+  existence at that length remains open.

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3935
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Visitors.op3935
+points: 60
+notes: >-
+  Start with an uncountable discrete space inside a compact product. At each stage add
+  tagged convergent sequences over missing limits. Fresh tags eliminate isolated points,
+  preserve a countable cover by closed discrete sets and force the generators in the Raĭkov
+  completion to extend over each compact stage closure. The free group embeds in the group
+  of words in these extensions with the final topology for compact sets of bounded word
+  length. These compact sets have countable tightness, so the free group does too.
+  Projection onto the first coordinate rules out separability.

@@ -9,6 +9,7 @@ public import TopologyByExample.Theorems.PartialLocal
 public import TopologyByExample.Theorems.FiniteDownsets
 import Mathlib.Topology.NhdsKer
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.CoveringClosures
 
 /-!
 # The compact-open group of the space of partial labels
@@ -54,23 +55,6 @@ theorem finite_closure_of_finite {a : Total G} (ha : {n | a.val n ≠ none}.Fini
 
 variable [Group G]
 
-private theorem finite_closure_project {a : Total G} (ha : (closure {a}).Finite) :
-    (closure {project a}).Finite := by
-  have hq := quotient_covering (G := G)
-  refine (ha.image project).subset ?_
-  intro y hy
-  obtain ⟨b, rfl⟩ := hq.surjective y
-  have h := specializes_iff_mem_closure.mpr hy
-  have hl := hq.isLocalHomeomorph
-  have hb : project b ∈ (hl.localInverseAt b).source := hl.apply_self_mem_localInverseAt_source
-  have hs := h.map_of_continuousAt ((hl.localInverseAt b).continuousAt hb)
-  rw [hl.localInverseAt_apply_self] at hs
-  have he := hl.apply_localInverseAt_of_mem (h.mem_open (hl.localInverseAt b).open_source hb)
-  obtain ⟨g, hg⟩ := hq.apply_eq_iff_mem_orbit.mp he.symm
-  refine ⟨g • b, specializes_iff_mem_closure.mp ?_, hq.map_smul g⟩
-  rw [← hg]
-  exact hs.map (hq.continuous_const_smul g)
-
 /-- Finite restrictions supply a basis of open principal upper sets whose
 generators have finite closure in the orbit space. -/
 theorem basis_finite (x : Space G) (U : Set (Space G)) (hU : IsOpen U) (hx : x ∈ U) :
@@ -79,7 +63,8 @@ theorem basis_finite (x : Space G) (U : Set (Space G)) (hU : IsOpen U) (hx : x �
   have h := (quotient_covering (G := G)).continuous
   obtain ⟨a, ha, hf, hs, ho⟩ :=
     exists_finite_restriction b ((hU.preimage h).mem_nhds hx)
-  refine ⟨project a, ha, hs.map h, ?_, finite_closure_project (finite_closure_of_finite hf)⟩
+  refine ⟨project a, ha, hs.map h, ?_,
+    quotient_covering.isCoveringMap.finite_closure (finite_closure_of_finite hf)⟩
   rw [saturation, ← nhdsKer_def]
   exact open_project_nhdsKer ho
 

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6329
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Motion.Many.op6329
+points: 60
+notes: >-
+  Add an involution commuting with the previous finite subgroup at each stage. The infinite
+  subproducts give uncountably many distinguishable homeomorphisms. The complementary
+  schedules force every homeomorphism to be a pointwise limit of permutations of bounded
+  exponent, hence periodic. The initial transposition acts without fixed points. A closed
+  discrete reserve destroys compactness while preserving a compact open base.

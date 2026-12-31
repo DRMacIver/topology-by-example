@@ -80,16 +80,6 @@ private theorem escapesThin_of_lastStep {W N : CTM.{u}} (h : LastStep W N) {b : 
     obtain ⟨z, hz, hzb, hzD⟩ := hW D hDW hDω hD1'
     exact ⟨z, h.subset hz, hzb, hzD⟩
 
-/-- The splitting posets with measured creatures, with their parameters. -/
-private theorem exists_parameters {M : CTM.{u}} (hCH : CHIn M.carrier) :
-    ∃ (U : ZFSet.{u} → Set ℕ) (D : Params M.carrier) (F : SplittingPoset M) (s : ZFSet.{u})
-      (hs : PartitionForcing.Width M.carrier Num.s' s), IsMeasured M U D ∧ F.𝒲 = widths M.carrier ∧
-        F.𝓑 = CreatureQSet.Bound M.carrier ∧ F.E = fullDescribed D hs := by
-  obtain ⟨ι, r, U, hB⟩ := MeasuredModel.exists_isBase hCH
-  obtain ⟨D, r', h, h1, h2, h3, h4, h5, h6, F, h𝒲, h𝓑, -, s, hs, hF⟩ :=
-    MeasuredQSet.exists_measuredSplitting_of hB.isFamily hB.avoiding
-  exact ⟨U, D, F, s, hs, ⟨⟨ι, r, hB⟩, h2, ⟨r', h, h1, h3⟩, h4, h5, h6⟩, h𝒲, h𝓑, hF⟩
-
 namespace UniverseProfile
 
 /-- **Borel's conjecture with a Souslin tree and `2^ℵ₁ > 𝔠 = ℵ₂`, with the profile**, and without
@@ -99,7 +89,7 @@ theorem realised_laver_power_not_hitting : ∃ N : CTM.{u},
       ContinuumEqAleph2In N.carrier ∧ ¬ SmallHittingSubfamiliesIn N.carrier := by
   obtain ⟨M, hM⟩ := exists_isGround.{u} true
   have hCH := hM.ch
-  obtain ⟨U, D, F, s, hs, hD, h𝒲, h𝓑, hF⟩ := exists_parameters hCH
+  obtain ⟨U, D, F, hD, hF, h𝒲, h𝓑⟩ := exists_measured_with_bounds hCH
   have hS := isMixed_alternate F (C := laverIterSpec M)
     (supplies_laver.mono fun _ _ h ↦ h ▸ isPicIn_laver) (supplies_laver.mono fun _ _ h ↦ .inl h)
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M _ (ZFSet.mem_insert _ _))
@@ -126,7 +116,7 @@ theorem realised_noSouslin_laver_not_hitting (power : Bool) : ∃ N : CTM.{u},
       ContinuumEqAleph2In N.carrier ∧ ¬ SmallHittingSubfamiliesIn N.carrier := by
   obtain ⟨M, hM⟩ := exists_isGround.{u} true
   have hCH := hM.ch
-  obtain ⟨U, D, F, s, hs, hD, h𝒲, h𝓑, hF⟩ := exists_parameters hCH
+  obtain ⟨U, D, F, hD, hF, h𝒲, h𝓑⟩ := exists_measured_with_bounds hCH
   have hκ : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
   have ho := isOrdinal_aleph2In (M := M.carrier)
   have hS := isMixed_alternate F (supplies_treePoset_isPicIn hκ ho)

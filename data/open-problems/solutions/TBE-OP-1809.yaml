@@ -1,0 +1,24 @@
+problem_id: TBE-OP-1809
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BoundedTraces.op1809
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH a first-countable Ψ-space has a closed discrete subset that is C*-embedded but
+  not C-embedded. Take the rows of the natural number grid and partial graphs of an
+  eventually strictly increasing dominating scale. Thin each graph so that all bounded
+  sequences listed by its stage converge along its rows. Each bounded function on the row
+  tips extends by cutting off its values below the graph at its own stage. The row numbers
+  have no extension because some graph eventually exceeds any thresholds for continuity on
+  the rows. The negative direction was already known: J. Kulesza, R. Levy and P. J. Nyikos,
+  Extending discrete-valued functions, Trans. Amer. Math. Soc. 324 (1991), 293–302, obtained
+  a counterexample from 𝔟 = 𝔰 = 𝔠, as recorded in Open Problems in Topology II, p. 35. The
+  proof here is a direct construction. The positive direction is not proved here. It is
+  known relative to a supercompact cardinal (D. Barman, A. Dow and R. Pichardo-Mendoza,
+  Topology Appl. 158 (2011), 1795–1801, as reported in arXiv:2211.16545).

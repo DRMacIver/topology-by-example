@@ -18,8 +18,8 @@ The selection for an iteration of two posets, applied to the poset with one cond
 of `Q` with an interpretation of a table which avoids the bad tests can be strengthened such that
 it fulfils a given task, and has again such an interpretation.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing.RandomGuess
 open TransitiveModel PPointLimit PartitionTight
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V} {T : TestSystem.{u}}
-  {θ N I A W D C g p x Z : ZFSet.{u}}
+  {θ N R I A W D C g p x Z : ZFSet.{u}}
 
 /-- The set `g` is a function from pairs of numbers to `A` with graph contained in `W`. -/
 structure Values (A W g : ZFSet.{u}) : Prop where
@@ -174,20 +174,18 @@ private theorem one_mem_model (hm : Model V θ N) (hQN : Has N Q) :
 
 /-- **Selection for one poset.** A condition with an interpretation which avoids the bad tests in
 the first `c` rows can be strengthened to fulfil a given task. -/
-theorem exists_switch (hm : Model V θ N) (hQN : Has N Q) (hT : T.Mem N) (hG : T.Good N) {c : ℕ}
-    (hW : Rated {T.W} W) (hWN : W ∈ N) (hD : Table Q natPairs T.A W D) (hDN : D ∈ N)
+theorem exists_switch (hm : Model V θ N) (hQN : Has N Q) (hT : T.Mem N) (hR : R ∈ N)
+    (hG : GoodR T R N) {c : ℕ}
+    (hW : Rated R W) (hWN : W ∈ N) (hD : Table Q natPairs T.A W D) (hDN : D ∈ N)
     (hg : Values T.A W g) (hgN : g ∈ N) (hZN : Z ∈ N) (hZ : Demand (zfNat c) Z) (hp : p ∈ Q.P)
     (hpN : p ∈ N) (hr : ReadsF T.A Q g D p) (hfree : FreeF T.bad g Z) (hx : x ∈ N) (j : ℕ) :
-    ∃ p' ∈ N, ∃ W' ∈ N, ∃ D' ∈ N, ∃ g' ∈ N, ∃ Z' ∈ N, Q.Le p' p ∧ Rated {T.W} W' ∧
+    ∃ p' ∈ N, ∃ W' ∈ N, ∃ D' ∈ N, ∃ g' ∈ N, ∃ Z' ∈ N, Q.Le p' p ∧ Rated R W' ∧
       Table Q natPairs T.A W' D' ∧ Values T.A W' g' ∧ Demand (zfNat (c + 1)) Z' ∧
       ReadsF T.A Q g' D' p' ∧ FreeF T.bad g' Z' ∧ Z ⊆ Z' ∧ SameRows (zfNat c) D D' ∧
-      Safe T.bad D' Z (zfNat j) p' ∧ Done T {T.W} Q x (zfNat j) (zfNat c) D' p' := by
+      Safe T.bad D' Z (zfNat j) p' ∧ Done T R Q x (zfNat j) (zfNat c) D' p' := by
   obtain ⟨h0, h1, hO⟩ := one_mem_model hm hQN
   have hne : ∃ a, a ∈ N := ⟨_, h0⟩
   have hP0 : (∅ : ZFSet.{u}) ∈ (pointPoset V).P := ZFSet.mem_singleton.mpr rfl
-  have hR : ({T.W} : ZFSet.{u}) ∈ N := by
-    have := elemSubmodel_upair_mem hm.mem hm.regular hm.omega hm.elem.2.2 hT.W hT.W
-    simpa using this
   have hle {u : ZFSet.{u}} (hu : (pointPoset V).Le u ∅) : u = ∅ :=
     (ForcingPoset.onePoint_le.mp hu).1
   have hq : IsNGenericIn V (pointPoset V) N ∅ := by
@@ -196,7 +194,7 @@ theorem exists_switch (hm : Model V θ N) (hQN : Has N Q) (hT : T.Mem N) (hG : T
     obtain ⟨d, hd, hd'⟩ := hXd ∅ hP0
     obtain rfl := hle hd'
     exact ⟨∅, ZFSet.mem_inter.mpr ⟨hd, h0⟩, ∅, hP0, .refl hP0, .refl hP0⟩
-  have hgood : GoodAt T {T.W} (pointPoset V) N ∅ := by
+  have hgood : GoodAt T R (pointPoset V) N ∅ := by
     have hgr := grid_in hm hQN
     have hωN := omega_in hm hQN
     have hA := hT.A
@@ -204,14 +202,14 @@ theorem exists_switch (hm : Model V θ N) (hQN : Has N Q) (hT : T.Mem N) (hG : T
     constructor
     · intro ρ hρ H hH hHt u hu
       obtain rfl := hle hu
-      obtain rfl := ZFSet.mem_singleton.mp hρ
       obtain ⟨h2, h3⟩ := exists_values hHt
       have hdom (i m : ℕ) : ZFSet.pair (zfNat.{u} i) (zfNat m) ∈ natPairs :=
         ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega i, zfNat_mem_omega m⟩
       have hfn := isFunction_of_isFunc h3.func
-      obtain ⟨k, hk⟩ := hG.avoid _ (sep_mem_model hm (Model.prod_mem hm hgr hA) (by bdef hne))
-        ⟨h3.func, fun i m ↦ (mem_wide.mp (h3.small _ (pair_apply_mem hfn
-          ((dom_eq_of_isFunc h3.func).symm ▸ hdom i m)))).2.2.2⟩
+      obtain ⟨k, hk⟩ := hG.avoid ρ hρ _
+        (sep_mem_model hm (Model.prod_mem hm hgr hA) (by bdef hne)) h3.func fun i m ↦
+          (mem_wide.mp (h3.small _ (pair_apply_mem hfn
+            ((dom_eq_of_isFunc h3.func).symm ▸ hdom i m)))).2.2.2
       refine ⟨∅, .refl hP0, k, fun i hi m hm w hw a ha ↦ ?_⟩
       obtain rfl := hle hw
       have h4 := hk i hi m hm

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.DomainTheorySpaces
-public import TopologyByExample.Theorems.PrivateExtension
+public import TopologyByExample.Theorems.PrivateHomeomorph
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.RigidT0
@@ -34,73 +34,11 @@ namespace PrivateExtension
 
 variable {X : Type*} [TopologicalSpace X]
 
-private theorem maps_base (e : PrivateExtension X ≃ₜ PrivateExtension X) (x : X) :
-    base (proj (e (base x))) = e (base x) := by
-  cases he : e (base x) with
-  | base _ => rfl
-  | leaf y i =>
-    have h : IsOpen ({base x} : Set (PrivateExtension X)) := by
-      rw [← e.isOpen_image, image_singleton, he]
-      exact open_leaf y i
-    exact absurd (h.2 x rfl true) (by simp)
-
-private theorem restrict_inverse (e : PrivateExtension X ≃ₜ PrivateExtension X) (x : X) :
-    proj (e.symm (base (proj (e (base x))))) = x := by
-  rw [maps_base, e.symm_apply_apply]
-  rfl
-
 /-- Every homeomorphism of the extension fixes each point of the rigid base. -/
 theorem fix_base [RigidSpace X] (e : PrivateExtension X ≃ₜ PrivateExtension X) (x : X) :
     e (base x) = base x := by
-  let f : X ≃ₜ X := {
-    toFun := fun y ↦ proj (e (base y))
-    invFun := fun y ↦ proj (e.symm (base y))
-    left_inv := restrict_inverse e
-    right_inv := restrict_inverse e.symm
-    continuous_toFun := continuous_proj.comp (e.continuous.comp embedding.continuous)
-    continuous_invFun := continuous_proj.comp (e.symm.continuous.comp embedding.continuous) }
-  exact (maps_base e x).symm.trans (congrArg base
-    (show f x = x by rw [RigidSpace.out f]; rfl))
-
-private theorem projection_specializes (e : PrivateExtension X ≃ₜ PrivateExtension X)
-    (fix : ∀ x, e (base x) = base x)
-    (z : PrivateExtension X) : proj (e z) ⤳ proj z := by
-  have hs : z ⤳ base (proj z) :=
-    specializes_iff_forall_open.mpr fun _ ho hz ↦ expand_subset ho hz
-  have h := hs.map e.continuous
-  rw [fix] at h
-  exact h.map continuous_proj
-
-private theorem other_leaf [T0Space X] (e : PrivateExtension X ≃ₜ PrivateExtension X)
-    (fix : ∀ x, e (base x) = base x)
-    (x : X) (i : Bool) (h : e (leaf x i) ≠ leaf x i) : e (leaf x i) = leaf x (!i) := by
-  have he : proj (e (leaf x i)) = x := by
-    have hr := projection_specializes e.symm
-      (fun y ↦ e.symm_apply_eq.mpr (fix y).symm) (e (leaf x i))
-    rw [e.symm_apply_apply] at hr
-    exact inseparable_iff_eq.mp ((projection_specializes e fix (leaf x i)).antisymm hr)
-  cases hm : e (leaf x i) with
-  | base y =>
-    rw [← fix y] at hm
-    exact absurd (e.injective hm) (by simp)
-  | leaf y j =>
-    rw [hm] at he h
-    change y = x at he
-    subst y
-    cases i <;> cases j <;> simp_all
-
-/-- A homeomorphism fixing a T₀ base pointwise acts by independent swaps of leaf pairs. -/
-theorem symm_eq_of_fix [T0Space X] (e : PrivateExtension X ≃ₜ PrivateExtension X)
-    (fix : ∀ x, e (base x) = base x) : e.symm = e := by
-  have back (x : X) : e.symm (base x) = base x := e.symm_apply_eq.mpr (fix x).symm
-  ext z
-  cases z with
-  | base x => rw [fix, back]
-  | leaf x i =>
-    by_cases h : e (leaf x i) = leaf x i
-    · exact (e.symm_apply_eq.mpr h.symm).trans h.symm
-    have hn : e.symm (leaf x i) ≠ leaf x i := fun he ↦ h (e.symm_apply_eq.mp he).symm
-    exact (other_leaf e.symm back x i hn).trans (other_leaf e fix x i h).symm
+  rw [← base_restrict, RigidSpace.out (restrictHomeomorph e)]
+  rfl
 
 variable [RigidSpace X]
 

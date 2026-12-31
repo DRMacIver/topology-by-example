@@ -1,0 +1,25 @@
+problem_id: TBE-OP-0475
+resolution: literature_resolution
+side: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UrysohnIsometries.op0475
+points: 180
+notes: >-
+  Yes. This is a published result: Z. Ghadernezhad and J. de la Nuez González, Group
+  topologies on automorphism groups of homogeneous structures, arXiv:1909.03136v3, Theorem C,
+  prove that the isometry group of the unbounded Urysohn space is totally minimal, and say
+  that this answers Uspenskij's question. The proof is in the arXiv version only; the journal
+  version (Pacific J. Math. 327 (2023), 83–105) mentions the result without proof. The Lean
+  proof covers minimality and follows a similar outline. Given a strictly coarser Hausdorff
+  group topology, some point is moved a fixed positive distance away from any given finite set
+  by arbitrarily small elements. Otherwise completeness and ultrafilter limits of the
+  isometries and of their inverses recover the pointwise topology. Finite universality and
+  ultrahomogeneity give motions that fix one finite set and spread out another. Conjugation
+  and repeated doubling then produce arbitrarily small elements moving any finite set
+  arbitrarily far from itself. Every isometry is therefore a product of two arbitrarily small
+  elements, each fixing one of two distant copies of a finite set, so the coarser topology
+  would be indiscrete.

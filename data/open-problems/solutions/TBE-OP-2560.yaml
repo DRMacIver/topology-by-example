@@ -1,14 +1,28 @@
 problem_id: TBE-OP-2560
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.CardinalObstructions.gap
-forcing_declaration: TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC
-points: 30
-notes: >-
-  A bounding number different from ℵ₁ falsifies the premise. A model with bounding
-  number ℵ₁ and no such tight gap is still required for the opposite side.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CardinalObstructions.gap
+    forcing_declaration: TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC
+    points: 30
+    notes: >-
+      A bounding number different from ℵ₁ falsifies the premise. A model with bounding
+      number ℵ₁ and no such tight gap is still required for the opposite side.
+  - resolution: proved
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TightGap.nyikos
+    points: 30
+    notes: >-
+      The tower number is ℵ₁ when the bounding number is ℵ₁. Put a capturing Hausdorff gap at
+      height one in ℕ × ℕ. The lower sets contain height zero and the upper sets contain all
+      heights above one. TightGap.exists_inseparable also proves the absence of any
+      interpolating subset by restricting it to height one.

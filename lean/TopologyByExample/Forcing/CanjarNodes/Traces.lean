@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CanjarQSet.Stage
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
 public import TopologyByExample.Forcing.PnRows.SetNames
-import TopologyByExample.Forcing.SouslinExtension.Basic
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.TraceTables
 
 /-!
 # Countable traces preserve labelled unboundedness
@@ -30,39 +30,7 @@ namespace TopologyByExample.Forcing.CanjarQSet
 open TransitiveModel CanjarIteration
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {Q : ForcingPoset N}
-  {Z F B D J : ZFSet.{u}}
-
-private theorem readers (hccc : HasCCC N Q) (hJ : J ∈ N) (hc : IsCountableIn N J)
-    (hD : D ∈ N) :
-    ∃ A ∈ N, A ⊆ Q.P ∧ IsCountableIn N A ∧
-      ∀ j ∈ J, ∀ p ∈ Q.P, ZFSet.pair p j ∈ D → ∃ q ∈ A, ZFSet.pair q j ∈ D ∧ Q.Compat q p := by
-  have hP := Q.P_mem
-  have hle := Q.le_mem
-  have hA := antichainsIn_mem Q
-  obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (M := N) (P := fun j A ↦
-      (∀ a ∈ A, ZFSet.pair a j ∈ D) ∧ ∀ p ∈ Q.P, ZFSet.pair p j ∈ D → ∃ a ∈ A, ∃ r ∈ Q.P,
-        ZFSet.pair r p ∈ Q.le ∧ ZFSet.pair r a ∈ Q.le) hJ hA (by zfdef) fun j hj ↦ by
-    have hjN := trans hJ hj
-    have hS : ZFSet.sep (fun p ↦ ZFSet.pair p j ∈ D) Q.P ∈ N :=
-      sep_mem_of_definable (by zfdef) hP
-    obtain ⟨A, hA, hAS, hAm⟩ := exists_max_antichain_in_subset Q hS ZFSet.sep_subset
-    exact ⟨A, hA, fun a ha ↦ (ZFSet.mem_sep.mp (hAS ha)).2, fun p hp h ↦
-      hAm p (ZFSet.mem_sep.mpr ⟨hp, h⟩)⟩
-  have hr := ran_mem hf
-  have hrA {a} (ha : a ∈ ran f) : a ∈ antichainsIn N Q := by
-    obtain ⟨j, hj⟩ := mem_ran.mp ha
-    exact (ZFSet.pair_mem_prod.mp (hff.1 hj)).2
-  refine ⟨_, sUnion_mem hr, fun q hq ↦ ?_, isCountableIn_sUnion_of_isCountableIn hr
-    (hasInjectionIn_trans hr hJ omega_mem (hasInjectionIn_ran_of_func hJ hf hff) hc)
-    (fun a ha ↦ ?_), fun j hj p hp hd ↦ ?_⟩
-  · obtain ⟨a, ha, hq⟩ := ZFSet.mem_sUnion.mp hq
-    exact ((mem_antichainsIn Q).mp (hrA ha)).2.1 hq
-  · obtain ⟨ha', hanti⟩ := (mem_antichainsIn Q).mp (hrA ha)
-    exact hccc a ha' hanti
-  · obtain ⟨q, hq, r, hr, hrp, hrq⟩ := (hfs j hj).2 p hp hd
-    have hj' := pair_apply_mem (isFunction_of_isFunc hff) (dom_eq_of_isFunc hff ▸ hj)
-    exact ⟨q, ZFSet.mem_sUnion.mpr ⟨_, mem_ran.mpr ⟨j, hj'⟩, hq⟩, (hfs j hj).1 q hq,
-      r, hr, hrq, hrp⟩
+  {Z F B D : ZFSet.{u}}
 
 /-- One section works simultaneously for all conditions and all labels. -/
 theorem select_section (hccc : HasCCC N Q) (htr : HasCountableTraces N Q) (hF : F ∈ N)
@@ -77,42 +45,24 @@ theorem select_section (hccc : HasCCC N Q) (htr : HasCountableTraces N Q) (hF : 
   have hJ := prod_mem hw (prod_mem hw hF)
   have hJc := isCountableIn_prod hw (prod_mem hw hF) isCountableIn_omega
     (isCountableIn_prod hw hF isCountableIn_omega hc)
-  obtain ⟨A, hA, hAP, hAc, hread⟩ := readers hccc hJ hJc hD
-  obtain ⟨L, hL, hLP, hLc, ht⟩ := htr A hA hAP hAc
-  have hP := Q.P_mem
-  have hl := Q.le_mem
-  let C (q : ZFSet.{u}) := ZFSet.sep (fun j ↦ ∃ a ∈ A, ZFSet.pair a j ∈ D ∧
-    ∃ r ∈ Q.P, ZFSet.pair r a ∈ Q.le ∧ ZFSet.pair r q ∈ Q.le)
-      (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega F))
-  have hC {q} (hq : q ∈ L) : C q ∈ N := by
-    have hqN := trans hL hq
-    exact sep_mem_of_definable (by zfdef) hJ
-  have hpow := powersetIn_mem hJ
-  obtain ⟨ρ, hρ, hs⟩ := exists_countable_bound hL hLc
-    (R := fun q ξ ↦ ∃ X ∈ powersetIn N (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega F)),
-      (∀ j ∈ ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega F), j ∈ X ↔ ∃ a ∈ A,
-        ZFSet.pair a j ∈ D ∧ ∃ r ∈ Q.P, ZFSet.pair r a ∈ Q.le ∧ ZFSet.pair r q ∈ Q.le) ∧
-      ∀ y ∈ Z, (∀ n ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u}, At F X y n v) →
-        Hits B ξ (At F X y)) (by unfold At Hits; zfdef) fun q hq ↦ by
-      obtain ⟨ξ, hξ, h⟩ := hu _ (hC hq)
-      exact ⟨ξ, hξ, _, (mem_powersetIn hJ).mpr ⟨hC hq, ZFSet.sep_subset⟩,
-        fun _ hj ↦ ZFSet.mem_sep.trans (and_iff_right hj), h⟩
+  obtain ⟨C, hC, hCc, ht⟩ := htr.exists_tables hccc hJ hJc hD
+  obtain ⟨ρ, hρ, hs⟩ := exists_countable_bound hC hCc
+    (R := fun X ξ ↦ ∀ y ∈ Z, (∀ n ∈ ZFSet.omega.{u}, ∃ v ∈ ZFSet.omega.{u}, At F X y n v) →
+      Hits B ξ (At F X y)) (by unfold At Hits; zfdef) fun X hX ↦ hu X (trans hC hX)
   refine ⟨ρ, hρ, fun p hp y hy htot ↦ ?_⟩
-  obtain ⟨q, hq, he⟩ := ht p hp
-  obtain ⟨ξ, hξ, X, -, hX, hh⟩ := hs q hq
+  obtain ⟨X, hx, hX⟩ := ht p hp
+  obtain ⟨ξ, hξ, hh⟩ := hs X hx
   have hj {n v U : ZFSet.{u}} (hn : n ∈ ZFSet.omega) (hv : v ∈ ZFSet.omega) (hU : U ∈ F) :
       ZFSet.pair n (ZFSet.pair v U) ∈ ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega F) :=
     ZFSet.pair_mem_prod.mpr ⟨hn, ZFSet.pair_mem_prod.mpr ⟨hv, hU⟩⟩
   have hh : Hits B ξ (At F X y) := hh y hy fun n hn ↦ by
     obtain ⟨a, ha, hap, v, hv, U, hU, hUy, hd⟩ := htot n hn
-    obtain ⟨k, hk, hkD, r, hr, hrk, hra⟩ := hread _ (hj hn hv hU) _ ha hd
-    exact ⟨v, hv, U, hU, hUy, (hX _ (hj hn hv hU)).mpr ⟨k, hk, hkD, (he _ hk).mp
-      ⟨r, hr, hrk, hra.trans hap⟩⟩⟩
+    exact ⟨v, hv, U, hU, hUy, (hX _ (hj hn hv hU)).1 a ha hap hd⟩
   intro m hm
   obtain ⟨n, hn, hmn, v, hv, ⟨U, hU, hUy, hx⟩, h⟩ :=
     hh.up hinc (isOrdinal_aleph1In.isTransitive _ hρ hξ) hρ hξ m hm
-  obtain ⟨a, ha, hD, hc⟩ := (hX _ (hj hn hv hU)).mp hx
-  exact ⟨n, hn, hmn, v, hv, ⟨a, hAP ha, (he a ha).mpr hc, U, hU, hUy, hD⟩, h⟩
+  obtain ⟨a, ha, hc, hD⟩ := (hX _ (hj hn hv hU)).2 hx
+  exact ⟨n, hn, hmn, v, hv, ⟨a, ha, hc, U, hU, hUy, hD⟩, h⟩
 
 /-- The countable traces of a killing order suffice at a successor stage. -/
 theorem keep_of_countableTraces {R : ZFSet.{u}} (hR : R ∈ N)
@@ -135,14 +85,7 @@ theorem keep_of_countableTraces {R : ZFSet.{u}} (hR : R ∈ N)
     le_trans := hc.trans
     le_one := hc.top }
   have hp : HasCCC N P := fun A hA ha ↦ hc.ccc A hA ha.1 ha.2
-  have ht : HasCountableTraces N P := by
-    intro A hA hA1 hAc
-    obtain ⟨δ, hδ, h⟩ := exists_bound_of_isCountableIn_aleph1 hA hA1 hAc
-    obtain ⟨γ, hγ, hg⟩ := htr δ hδ
-    refine ⟨_, trans aleph1In_mem hγ, isOrdinal_aleph1In.isTransitive _ hγ,
-      isCountableIn_of_mem_aleph1In hγ, fun p hp ↦ ?_⟩
-    obtain ⟨q, hq, he⟩ := hg p hp
-    exact ⟨q, hq, fun a ha ↦ he a (h a ha)⟩
+  have ht : HasCountableTraces N P := CountableTraces.hasCountableTraces rfl htr
   intro D hD
   obtain ⟨ρ, hρ, h⟩ := select_section hp ht hF hFc hZ hB hinc hu hD
   refine ⟨ρ, hρ, fun y hy ξ hξ hd η hη he m hm ↦ ?_⟩

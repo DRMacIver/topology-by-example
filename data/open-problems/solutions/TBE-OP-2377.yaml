@@ -1,0 +1,25 @@
+problem_id: TBE-OP-2377
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ForcedCoordinates.op2377
+points: 60
+notes: >-
+  For each countable ordinal i, read an integer word of finite support on ω₁ by its total sum
+  and its restriction through i. There are only countably many readings at i. Put a
+  three-point fibre over each of them. The first factor of the group consists of the families
+  of permutations of these bundles which shift all readings by one common word and are
+  otherwise arbitrary on the fibres. The second factor is a product of ω₁ copies of the
+  permutation group of three points. The group acts on countable sets, so stabilisers of
+  finite sets have countable index and give an ω-narrow Hausdorff group topology. In every
+  Hausdorff group topology the readings are locally constant. Two overlapping transpositions
+  in one fibre do not commute, but they do once the first is conjugated by an element moving
+  that fibre off itself. A real function tests a coordinate of the second factor, chosen as
+  the first nonzero coefficient of the word when its total is nonzero. It is continuous in
+  every Hausdorff group topology. A homomorphism through which it factors would keep a
+  noncommuting pair at each index, while pairs at different indices commute. This is
+  impossible in a second-countable Hausdorff group. For abelian groups the answer is
+  affirmative, by Problem 8.7.A of Arhangel'skii and Tkachenko.

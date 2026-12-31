@@ -24,8 +24,8 @@ Pressing down gives one bound for the parts of the supports of the `p_δ` below 
 finite set `F` of the predecessors whose bits at `μ_δ` are decided by `p_δ`. The other bits can be
 chosen freely, so that the least number of an element of a trace is caught by `δ`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -37,7 +37,7 @@ namespace TopologyByExample.IndependentSplitting
 open Forcing Forcing.TransitiveModel Forcing.Book CccPrecaliber
 open TopologyByExample.Forcing (mem_aleph1In_trans)
 
-variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
+variable {M : CTM.{u}} {U : BookFrame M} {B : Book M U} {G : Set ZFSet.{u}}
   {α a b p q s r d c e h i δ n w j ξ F v ζ E : ZFSet.{u}}
 
 theorem natural_mem_slot (hn : n ∈ ZFSet.omega.{u}) :
@@ -45,14 +45,15 @@ theorem natural_mem_slot (hn : n ∈ ZFSet.omega.{u}) :
 
 /-- A condition of the filter decides the bits which it mentions. -/
 theorem bitAt_iff_of_mem (hG : IsGeneric (B.poset B.index_top) G) (hd : IsBlocks M.carrier d)
-    (ha : a ∈ aleph2In M.carrier) (hg : B.Good a) (hc : IsCohenCode M c) (hC : CohenAt B c ha)
+    (ha : a ∈ aleph2In M.carrier) (hg : B.Good a)
+    (hc : IsCohenCode M c U.frame.W) (hC : CohenAt B c ha)
     (hδ : δ ∈ aleph1In M.carrier) (hn : n ∈ ZFSet.omega.{u}) (hp : p ∈ G)
     (hw : ZFSet.pair a w ∈ p) (hq : q ∈ cohen M.carrier) (hwq : ZFSet.pair w q ∈ c)
     (hj : ZFSet.pair (place d δ n) j ∈ q) :
     BitAt M d c (gs (G := G) B.index_top) a δ n ↔ j = {∅} := by
   have ht := B.index_top
-  have hw1 {p w : ZFSet.{u}} (hp : p ∈ G) (hw : ZFSet.pair a w ∈ p) : w ∈ aleph1In M.carrier :=
-    (ZFSet.pair_mem_prod.mp (((mem_fsDomain (B.index_mem ht)).mp (hG.subset hp)).2.1 hw)).2
+  have hw1 {p w : ZFSet.{u}} (hp : p ∈ G) (hw : ZFSet.pair a w ∈ p) : w ∈ U.frame.W :=
+    (ZFSet.pair_mem_prod.mp (((U.frame.mem_conds (B.index_mem ht)).mp (hG.subset hp)).2.1 hw)).2
   have hpl := (hd.pair_iff hδ (natural_mem_slot hn) (ξ := place d δ n)).mpr rfl
   constructor
   · rintro ⟨p', hp', w', -, q', hq', h1, h2, ξ, -, h3, h4⟩
@@ -69,24 +70,26 @@ theorem bitAt_iff_of_mem (hG : IsGeneric (B.poset B.index_top) G) (hd : IsBlocks
       refine ⟨hle.2.2.1 had, ?_⟩
       have := hle.2.2.2 a had hg
       rw [apply_eq ht (hG.subset hp) hw] at this
-      exact (fsNameMem_iff_forall_generic M B.mem B.func (B.index_lt ha) (name_mem ha) hrt.2
-        (dom_apply ht (hG.subset htG) (hle.2.2.1 had)).1 (hw1 hp hw)).mp this _ hK hrt
+      rw [rel_eq]
+      exact (U.frame.nameMem_iff_forall_generic B.mem B.func (B.index_lt ha)
+        (B.name_mem_label ha) hrt.2 (dom_apply_label ht (hG.subset htG) (hle.2.2.1 had)).1
+        (hw1 hp hw)).mp this _ hK hrt
     obtain ⟨h8, h9⟩ := h7 hp hw h5
     obtain ⟨-, h10⟩ := h7 hp' h1 h6
-    have h11 := (dom_apply ht (hG.subset htG) h8).1
+    have h11 := (dom_apply_label ht (hG.subset htG) h8).1
     obtain ⟨q'', hq'', h12⟩ := hc.total _ h11
     exact cohen_unique hq'' ((hC _ hK _ h11 _ (hw1 hp hw) _ hq'' _ hq h12 hwq).mp h9 hj)
       ((hC _ hK _ h11 _ (hw1 hp' h1) _ hq'' _ hq' h12 h2).mp h10 h4)
   · rintro rfl
-    exact ⟨p, (mem_gs hG ht).mpr ⟨hp, hG.subset hp⟩, w, hw1 hp hw, q, hq, hw, hwq, _,
+    exact ⟨p, (mem_gs hG ht).mpr ⟨hp, hG.subset hp⟩, w, U.upper (hw1 hp hw), q, hq, hw, hwq, _,
       hd.place_mem hδ (natural_mem_slot hn), hpl, hj⟩
 
 /-- The condition `p` forces `δ` into the set with table `E`, its support does not meet the interval
 between `ζ` and the level at `δ`, and its coordinate at this level mentions only bits of
 predecessors in `F`. -/
 def Ready (M : CTM.{u}) (α i E e d c ζ F p δ : ZFSet.{u}) : Prop :=
-  ZFSet.pair p δ ∈ E ∧ ∃ a ∈ α, IsLim a ∧ IsSup α i a δ ∧ (∀ b ∈ a, ∀ w ∈ aleph1In M.carrier,
-    ZFSet.pair b w ∈ p → b ∈ ζ) ∧ ∃ w ∈ aleph1In M.carrier, ZFSet.pair a w ∈ p ∧
+  ZFSet.pair p δ ∈ E ∧ ∃ a ∈ α, IsLim a ∧ IsSup α i a δ ∧ (∀ b ∈ a, ∀ w ∈ aleph2In M.carrier,
+    ZFSet.pair b w ∈ p → b ∈ ζ) ∧ ∃ w ∈ aleph2In M.carrier, ZFSet.pair a w ∈ p ∧
       ∃ q ∈ cohen M.carrier, ZFSet.pair w q ∈ c ∧ ∀ η ∈ δ, ∀ n ∈ ZFSet.omega.{u},
         ZFSet.pair (ZFSet.pair δ η) n ∈ e → ∀ ξ ∈ aleph1In M.carrier,
           ZFSet.pair (ZFSet.pair δ n) ξ ∈ d → ∀ j ∈ two, ZFSet.pair ξ j ∈ q → η ∈ F
@@ -95,7 +98,7 @@ def Ready (M : CTM.{u}) (α i E e d c ζ F p δ : ZFSet.{u}) : Prop :=
 predecessors of `δ` whose numbers are at most the number of `β`, except for those in `F`. -/
 def Catches (M : CTM.{u}) (α i E e d c F v q β : ZFSet.{u}) : Prop :=
   ∃ δ ∈ aleph1In M.carrier, β ∈ δ ∧ ZFSet.pair q δ ∈ E ∧ ∃ a ∈ α, IsSup α i a δ ∧
-    ∃ w ∈ aleph1In M.carrier, ZFSet.pair a w ∈ q ∧ ∃ k ∈ cohen M.carrier, ZFSet.pair w k ∈ c ∧
+    ∃ w ∈ aleph2In M.carrier, ZFSet.pair a w ∈ q ∧ ∃ k ∈ cohen M.carrier, ZFSet.pair w k ∈ c ∧
       ∀ η ∈ δ, ∀ n ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair δ η) n ∈ e →
         (∀ m ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair δ β) m ∈ e → m ∉ n) → η ∈ F ∨
           ∀ ξ ∈ aleph1In M.carrier, ZFSet.pair (ZFSet.pair δ n) ξ ∈ d → ZFSet.pair ξ v ∈ k
@@ -114,11 +117,12 @@ theorem definable_ready (hN : M.carrier ⊆ N) (hα : α ∈ N) (hi : i ∈ N) (
   have h1 := definable_isSup hα hi
   have h2 := hN (aleph1In_mem (M := M.carrier))
   have h3 := hN (cohen_mem (N := M.carrier))
+  have hA := hN (aleph2In_mem (M := M.carrier))
   have h4 := omega_mem (M := N)
   have h5 := two_mem N
   have h6 := definable_isLim (N := N)
   unfold Ready
-  generalize aleph1In M.carrier = O, cohen M.carrier = Q at *
+  generalize aleph1In M.carrier = O, aleph2In M.carrier = A, cohen M.carrier = Q at *
   tvdef [h1, h6]
 
 theorem definable_exists_ready (hN : M.carrier ⊆ N) (hα : α ∈ N) (hi : i ∈ N) (hE : E ∈ N)
@@ -127,11 +131,12 @@ theorem definable_exists_ready (hN : M.carrier ⊆ N) (hα : α ∈ N) (hi : i �
   have h1 := definable_isSup hα hi
   have h2 := hN (aleph1In_mem (M := M.carrier))
   have h3 := hN (cohen_mem (N := M.carrier))
+  have hA := hN (aleph2In_mem (M := M.carrier))
   have h4 := omega_mem (M := N)
   have h5 := two_mem N
   have h6 := definable_isLim (N := N)
   unfold Ready
-  generalize aleph1In M.carrier = O, cohen M.carrier = Q at *
+  generalize aleph1In M.carrier = O, aleph2In M.carrier = A, cohen M.carrier = Q at *
   tvdef [h1, h6]
 
 theorem definable_catches (hN : M.carrier ⊆ N) (hα : α ∈ N) (hi : i ∈ N) (hE : E ∈ N) (he : e ∈ N)
@@ -140,9 +145,10 @@ theorem definable_catches (hN : M.carrier ⊆ N) (hα : α ∈ N) (hi : i ∈ N)
   have h1 := definable_isSup hα hi
   have h2 := hN (aleph1In_mem (M := M.carrier))
   have h3 := hN (cohen_mem (N := M.carrier))
+  have hA := hN (aleph2In_mem (M := M.carrier))
   have h4 := omega_mem (M := N)
   unfold Catches
-  generalize aleph1In M.carrier = O, cohen M.carrier = Q at *
+  generalize aleph1In M.carrier = O, aleph2In M.carrier = A, cohen M.carrier = Q at *
   tvdef [h1]
 
 end Definable
@@ -150,10 +156,11 @@ end Definable
 /-- A ready condition and a condition with small support have a common extension which catches all
 predecessors outside `F` with small numbers. -/
 theorem Ready.exists_catches (hG : IsGeneric (B.poset B.index_top) G)
-    (hi : IsIndexing (aleph1In M.carrier) e) (hd : IsBlocks M.carrier d) (hc : IsCohenCode M c)
+    (hi : IsIndexing (aleph1In M.carrier) e) (hd : IsBlocks M.carrier d)
+    (hc : IsCohenCode M c U.frame.W)
     (hα : B.Index α) (hC : ∀ (a : ZFSet.{u}) (ha : a ∈ α), IsLim a →
       B.Good a ∧ CohenAt B c (B.index_subset hα ha)) (hξ : ξ ∈ α) (hζ : ζ ⊆ ξ)
-    (hE : ∀ p ∈ fsDomain M.carrier α, ∀ q ∈ fsDomain M.carrier α, ∀ δ, (B.poset hα).Le q p →
+    (hE : ∀ p ∈ U.frame.conds α, ∀ q ∈ U.frame.conds α, ∀ δ, (B.poset hα).Le q p →
       ZFSet.pair p δ ∈ E → ZFSet.pair q δ ∈ E) (hv : v ∈ two)
     (hq : q ∈ quot G (B.index_of_mem hα hξ) α) (hp : p ∈ quot G (B.index_of_mem hα hξ) α)
     (hδ : δ ∈ aleph1In M.carrier) (hr : Ready M α i E e d c ζ F p δ) {β : ZFSet.{u}} (hβ : β ∈ δ)
@@ -163,7 +170,7 @@ theorem Ready.exists_catches (hG : IsGeneric (B.poset B.index_top) G)
   have hξ' := B.index_of_mem hα hξ
   have hsub := B.subset_of_mem hα hξ
   have hm {p : ZFSet.{u}} := mem_quot (p := p) hG hξ' hα hsub
-  obtain ⟨hpE, a, ha, hal, hsup, hb, w, hw, hpw, k, hk, hwk, hF⟩ := hr
+  obtain ⟨hpE, a, ha, hal, hsup, hb, w, -, hpw, k, hk, hwk, hF⟩ := hr
   obtain ⟨hpd, hpG⟩ := hm.mp hp
   obtain ⟨hqd, hqG⟩ := hm.mp hq
   obtain ⟨hgood, hCa⟩ := hC a ha hal
@@ -177,7 +184,10 @@ theorem Ready.exists_catches (hG : IsGeneric (B.poset B.index_top) G)
     (⟨hpG, restrict_mem_domain hα hξ' hsub hpd⟩ : restrict p ξ ∈ B.res G ξ)
     ⟨hqG, restrict_mem_domain hα hξ' hsub hqd⟩
   obtain ⟨u, hu, hup, huq, hut, hum⟩ := exists_amalgam hα hξ' hsub hpd hqd (fun b h1 h2 ↦
-    hζ (hb b (hqa h2) _ (dom_apply hα hpd h1).1 (dom_apply hα hpd h1).2)) ht.2 htp htq
+    hζ (hb b (hqa h2) _ (U.upper (dom_apply_label hα hpd h1).1) (dom_apply_label hα hpd h1).2))
+      ht.2 htp htq
+  have hw : w ∈ U.frame.W :=
+    (ZFSet.pair_mem_prod.mp (((U.frame.mem_conds (B.index_mem hα)).mp hpd).2.1 hpw)).2
   have huw : ZFSet.pair a w ∈ u := (hum a w haξ).mpr (.inl hpw)
   -- strengthen the coordinate `a`
   let A := {ξ | (∀ j, ZFSet.pair ξ j ∉ k) ∧ ∃ η, (η ∈ δ ∧ idx e δ η < idx e δ β + 1) ∧
@@ -191,8 +201,8 @@ theorem Ready.exists_catches (hG : IsGeneric (B.poset B.index_top) G)
     (hCa.nameMem (restrict_mem_domain hα ha' (B.subset_of_mem hα ha) hu) hw' hw hk' hk hwk' hwk hkk)
   have hξs := B.subset_of_mem ha' hξa
   refine ⟨u', hm.mpr ⟨hu', ?_⟩, (B.poset hα).le_trans hle huq, δ, hδ, hβ,
-    hE p hpd u' hu' δ ((B.poset hα).le_trans hle hup) hpE, a, ha, hsup, w', hw', huw', k', hk',
-      hwk', fun η hη n hn h4 h5 ↦ ?_⟩
+    hE p hpd u' hu' δ ((B.poset hα).le_trans hle hup) hpE, a, ha, hsup, w',
+      U.upper hw', huw', k', hk', hwk', fun η hη n hn h4 h5 ↦ ?_⟩
   · rw [← restrict_restrict_of_subset hξs, hres, restrict_restrict_of_subset hξs, hut]
     exact ht.1
   · by_cases h6 : ∃ j, ZFSet.pair (place d δ n) j ∈ k
@@ -253,15 +263,15 @@ theorem sep_mem_of_definable2 {N : Set ZFSet.{u}} [TransitiveModel N]
   sep_mem_of_definable (by tvdef [hR]) hS
 
 /-- For stationarily many `δ` there are ready conditions with one bound and one finite set. -/
-theorem exists_ready (hG : IsGeneric (B.poset B.index_top) G)
+theorem exists_ready [Book.Ccc B] (hG : IsGeneric (B.poset B.index_top) G)
     (hi : IsIndexing (aleph1In M.carrier) e) (he : e ∈ M.carrier) (hd : IsBlocks M.carrier d)
-    (hc : IsCohenCode M c) (hα : B.Index α) (hi' : i ∈ M.carrier)
+    (hc : IsCohenCode M c U.frame.W) (hα : B.Index α) (hi' : i ∈ M.carrier)
     (hif : ZFSet.IsFunc α (aleph1In M.carrier) i) (h0 : ∅ ∈ α)
     (hii : ∀ β γ η, ZFSet.pair β η ∈ i → ZFSet.pair γ η ∈ i → β = γ)
     {T : ZFSet.{u}} (hT : T ∈ St hG hα)
     (hTs : IsStationaryIn (St hG hα) T) (hE : E ∈ M.carrier)
     (hTE : ∀ δ ∈ T, ∃ p ∈ B.res G α, ZFSet.pair p δ ∈ E)
-    (hEm : ∀ p ∈ fsDomain M.carrier α, ∀ q ∈ fsDomain M.carrier α, ∀ δ, (B.poset hα).Le q p →
+    (hEm : ∀ p ∈ U.frame.conds α, ∀ q ∈ U.frame.conds α, ∀ δ, (B.poset hα).Le q p →
       ZFSet.pair p δ ∈ E → ZFSet.pair q δ ∈ E)
     (hTa : ∀ δ ∈ T, ∃ a ∈ α, IsLim a ∧ IsSup α i a δ) :
     ∃ ζ ∈ α, ∃ F ∈ finSubsetsIn M.carrier (aleph1In M.carrier), ∃ T' ∈ St hG hα, T' ⊆ T ∧
@@ -273,6 +283,8 @@ theorem exists_ready (hG : IsGeneric (B.poset B.index_top) G)
   have hiN := hN hi'
   have hαN := hN (B.index_mem hα)
   have hO := hN (aleph1In_mem (M := M.carrier))
+  have hA := hN (aleph2In_mem (M := M.carrier))
+  have hW := hN U.frame.W_mem
   have hEN := hN hE
   have hsupd := definable_isSup hαN hiN
   have hlimd := definable_isLim (N := St hG hα)
@@ -283,8 +295,8 @@ theorem exists_ready (hG : IsGeneric (B.poset B.index_top) G)
   have hT0 : ZFSet.sep (fun δ ↦ apply i ∅ ∈ δ) T ∈ St hG hα := sep_mem_of_definable (by tvdef) hT
   have hR : Definable2 (St hG hα) (fun η δ ↦ ∃ ζ ∈ α, ZFSet.pair ζ η ∈ i ∧
       ∃ p ∈ gs (G := G) hα, ZFSet.pair p δ ∈ E ∧ ∃ a ∈ α, IsLim a ∧ IsSup α i a δ ∧
-        (∀ b ∈ a, ∀ w ∈ aleph1In M.carrier, ZFSet.pair b w ∈ p → b ∈ ζ) ∧
-          ∃ w ∈ aleph1In M.carrier, ZFSet.pair a w ∈ p) := by
+        (∀ b ∈ a, ∀ w ∈ aleph2In M.carrier, ZFSet.pair b w ∈ p → b ∈ ζ) ∧
+          ∃ w ∈ U.frame.W, ZFSet.pair a w ∈ p) := by
     tvdef [hsupd, hlimd]
   obtain ⟨η, hη, hs⟩ := (hTs.above (h1.symm ▸ hi01)).press hT0 hR fun δ hδ ↦ by
     obtain ⟨hδT, hδ0⟩ := ZFSet.mem_sep.mp hδ
@@ -297,13 +309,13 @@ theorem exists_ready (hG : IsGeneric (B.poset B.index_top) G)
       exacts [ha, B.subset_of_mem hα ha hz]
     obtain ⟨p₂, hp₂, had, -⟩ := exists_top ha2 (res_gen hG hai) (res_gen hG hai).one_mem
     obtain ⟨p, hp, h2, h3⟩ := hgα.directed hp₁
-      (⟨hp₂.1, domain_mono hα hai hs hp₂.2⟩ : p₂ ∈ B.res G α)
-    have hap := dom_apply hα hp.2 (((le_iff hα).mp h3).2.2.1 had)
+      (⟨hp₂.1, domain_mono_label hα hai hs hp₂.2⟩ : p₂ ∈ B.res G α)
+    have hap := dom_apply_label hα hp.2 (((le_iff hα).mp h3).2.2.1 had)
     obtain ⟨ζ, hζ, η, hη, h4, h5⟩ := hsup.exists_bound hα hδ0 h0 hi0
       (A := {b | b ∈ dom p ∧ b ∈ a}) ((dom_finite hα hp.2).subset fun _ h ↦ h.1) fun b h ↦ h.2
     exact ⟨η, hη, ζ, hζ, h4, p, (mem_gs hG hα).mpr hp, hEm p₁ hp₁.2 p hp.2 δ h2 hpE, a, ha, hal,
       hsup, fun b hb w _ h ↦ h5 b ⟨mem_dom.mpr ⟨w, h⟩, hb⟩, _, hap⟩
-  obtain ⟨δ₀, hδ₀⟩ : ∃ δ₀, δ₀ ∈ _ := 
+  obtain ⟨δ₀, hδ₀⟩ : ∃ δ₀, δ₀ ∈ _ :=
     let ⟨δ, h, _⟩ := hs.2 _ (isClubIn_above zero_mem_aleph1).1 (isClubIn_above zero_mem_aleph1).2
     ⟨δ, h⟩
   obtain ⟨-, ζ, hζ, hζη, -⟩ := ZFSet.mem_sep.mp hδ₀
@@ -325,8 +337,8 @@ theorem exists_ready (hG : IsGeneric (B.poset B.index_top) G)
           (natural_mem_slot (zfNat_mem_omega _)) (natural_mem_slot (zfNat_mem_omega _)) hab).2)
     obtain ⟨F, hF, hFm⟩ := exists_mem_finSubsetsIn (M := St hG hα) aleph1In_mem hfin fun η hη ↦
       h1.symm ▸ mem_aleph1_trans hη.1 hδ1
-    refine ⟨F, hF, fun η hη ↦ ((hFm η).mp hη).1, p, hp, hpE, a, ha, hal, hsup, h3, w, hw, hpw, q,
-      hq, hwq, fun η hη n hn h4 ξ _ h5 j _ h6 ↦ (hFm η).mpr ⟨hη, j, ?_⟩⟩
+    refine ⟨F, hF, fun η hη ↦ ((hFm η).mp hη).1, p, hp, hpE, a, ha, hal, hsup, h3, w,
+      U.upper hw, hpw, q, hq, hwq, fun η hη n hn h4 ξ _ h5 j _ h6 ↦ (hFm η).mpr ⟨hη, j, ?_⟩⟩
     obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
     rw [(hi.pair_mem_iff hδ1 hη).mp h4]
     rwa [(hd.pair_iff hδ1 (natural_mem_slot hn)).mp h5] at h6
@@ -346,9 +358,9 @@ theorem IsSup.unique (hα : B.Index α) (ha : a ∈ α) (hb : b ∈ α) (h1 : Is
 
 /-- The covering property holds for the data along a branch whose levels are smaller than the
 limit `α` and unbounded in `α`. -/
-theorem newBranch_stationaryCoveringIn (hG : IsGeneric (B.poset B.index_top) G)
+theorem newBranch_stationaryCoveringIn [Book.Ccc B] (hG : IsGeneric (B.poset B.index_top) G)
     (hi : IsIndexing (aleph1In M.carrier) e) (he : e ∈ M.carrier) (hd : IsBlocks M.carrier d)
-    (hc : IsCohenCode M c) (hα : α ∈ aleph2In M.carrier) (hl : IsLim α)
+    (hc : IsCohenCode M c U.frame.W) (hα : α ∈ aleph2In M.carrier) (hl : IsLim α)
     (hC : ∀ (a : ZFSet.{u}) (ha : a ∈ aleph2In M.carrier), a ∈ α → IsLim a →
       B.Good a ∧ CohenAt B c ha)
     (hs : s ⊆ aleph1In M.carrier) (hr : r ⊆ aleph1In M.carrier) (hsα : s ∈ St hG (B.index_lt hα))
@@ -377,9 +389,9 @@ theorem newBranch_stationaryCoveringIn (hG : IsGeneric (B.poset B.index_top) G)
   have hT := inter_mem hT₀ hCN
   obtain ⟨E, hE, hTE⟩ := exists_ground_table hG hα' hT
   have hTs := hT₀s.inter_club hCN hCc
-  have hEm : ∀ p ∈ fsDomain M.carrier α, ∀ q ∈ fsDomain M.carrier α, ∀ δ,
+  have hEm : ∀ p ∈ U.frame.conds α, ∀ q ∈ U.frame.conds α, ∀ δ,
       (B.poset hα').Le q p → ZFSet.pair p δ ∈ E → ZFSet.pair q δ ∈ E :=
-    (hTE (fsDomain M.carrier α)).mono
+    (hTE (U.frame.conds α)).mono
   have hlev {δ : ZFSet.{u}} (hδ : δ ∈ T₀ ∩ C) := hCa δ (ZFSet.mem_inter.mp hδ).2
   obtain ⟨ζ, hζ, F, hF, T', hT', -, hT's, hT'r⟩ := exists_ready hG hi he hd hc hα' hiM hif h0 hii
     hT hTs hE (fun δ hδ ↦ ((hTE ∅).mem_iff δ (h1 ▸ hTs.1 hδ)).mp hδ) hEm fun δ hδ ↦

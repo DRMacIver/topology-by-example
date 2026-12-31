@@ -127,9 +127,9 @@ open Set UniverseCode
 private noncomputable abbrev P := nat.pow
 private noncomputable abbrev W := ord aleph1In_univ
 
-private theorem isUltraOn_iff {U : ZFSet.{0} → Prop} :
+theorem isUltraOn_iff {U : ZFSet.{0} → Prop} :
     IsUltraOn ZFSet.omega (powersetIn univ ZFSet.omega) U ↔
-      ∃ v : Ultrafilter ℕ, ∀ A, U (P.enc A) ↔ A ∈ v := by
+      ∃ v : Ultrafilter ℕ, ∀ A, U (nat.pow.enc A) ↔ A ∈ v := by
   have hi {A B C : Set ℕ} :
       (∀ n ∈ ZFSet.omega, n ∈ P.enc C ↔ n ∈ P.enc A ∧ n ∈ P.enc B) ↔ C = A ∩ B :=
     nat.all_iff.trans (Iff.trans (forall_congr' fun _ ↦ iff_congr nat.enc_mem
@@ -193,7 +193,7 @@ private theorem isPoint_iff (hF : ∀ x A, ZFSet.pair (P.enc x) (P.enc A) ∈ F 
   simp only [IsPointOn, P.ex_iff, P.all_iff, hF, hz]
   rfl
 
-private theorem exists_isFreeSequence_iff : (∃ A ∈ (univ : Set ZFSet.{0}),
+theorem exists_isFreeSequence_iff : (∃ A ∈ (univ : Set ZFSet.{0}),
     ∃ B ∈ (univ : Set ZFSet.{0}), IsFreeSequenceOn univ (aleph1In univ)
       (powersetIn univ ZFSet.omega) ZFSet.omega R A B) ↔
         ∃ A B, IsFreeSequenceOfPairs (far R) A B := by

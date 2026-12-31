@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1697
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SuslinMoore.of_tree
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+points: 30
+notes: >-
+  Given a binary Souslin tree use a compact Suslin interval. It is first countable and
+  perfectly normal but nonseparable. Every Moore subspace is Lindelöf. Countably many stars
+  at each level of a development cover that subspace and their centres form a countable
+  dense set. Such a subspace cannot be dense in the interval. ZFC existence remains open.

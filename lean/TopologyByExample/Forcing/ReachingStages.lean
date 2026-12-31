@@ -16,16 +16,16 @@ import TopologyByExample.Forcing.SequentialModels.GroundBound
 A set `T` of ordinals below `ω₂` is called reaching in a model if for each closure test in the model
 some closed stage of uncountable cofinality belongs to `T`. The set `ω₂` is reaching. If the diamond
 principle for stationary systems holds, then some reaching set has a reaching complement. Countable
-support iterations of length `ω₂` over a model of CH, with iterands satisfying the isomorphism
-condition, preserve the reaching sets of the ground model.
+support iterations of length `ω₂` with proper iterands, the `ℵ₂` chain condition and CH at proper
+initial stages preserve the reaching sets of the ground model.
 
 * `Reaching`: the definition.
 * `Reaching.exists_above`: closed stages in `T` above a given stage.
 * `exists_reaching_split`: a reaching set with reaching complement.
 * `Reaching.extend`: preservation.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -37,19 +37,10 @@ namespace TopologyByExample.TrivialGluing
 open Forcing Forcing.TransitiveModel Forcing.MillerReflect TrivialAutomorphisms
   Forcing.OCAZFC
 
-/-- For each closure test some closed stage of uncountable cofinality belongs to `T`. -/
-@[expose] def Reaching (N : Set ZFSet.{u}) [TransitiveModel N] (T : ZFSet.{u}) : Prop :=
-  ∀ P, ClosureTest N P → ∃ α ∈ aleph2In N, α ∈ T ∧ CountablyBounded N α ∧ ClosedFor P α
-
 section Model
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {T β : ZFSet.{u}}
   {P : ZFSet.{u} → ZFSet.{u} → Prop}
-
-/-- All stages together form a reaching set. -/
-theorem reaching_aleph2 : Reaching N (aleph2In N) := fun _ hP ↦
-  let ⟨α, h1, _, h2⟩ := hP.exists_closed (isLimitOrdinal_aleph2In.2.2 _ aleph1In_mem_aleph2In)
-  ⟨α, h1, h1, h2⟩
 
 /-- There are arbitrarily large closed stages in a reaching set. -/
 theorem Reaching.exists_above (hT : Reaching N T) (hP : ClosureTest N P) (hβ : β ∈ aleph2In N) :
@@ -136,15 +127,15 @@ end Model
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}} {T : ZFSet.{u}}
 
 /-- **Iterations preserve reaching sets.** -/
-theorem Reaching.extend (hAll : ProperIteration.AllPic S) (hCH : CHIn M.carrier)
+theorem Reaching.extend_of_chStages (hAll : ProperIteration.CHStages S)
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) (hT : Reaching M.carrier T) :
     letI := (M.extend _ hG).model
     Reaching (M.extend _ hG).carrier T := by
   have := M.model
   have := (M.extend _ hG).model
   intro P hP
-  have e2 : aleph2In (M.extend _ hG).carrier = aleph2In M.carrier := hAll.alephNatIn_eq hCH hG 2
-  obtain ⟨g, hg, hgf, hgP⟩ := exists_ground_bound _ (hAll.aleph2CC hCH) hG hP.definable
+  have e2 : aleph2In (M.extend _ hG).carrier = aleph2In M.carrier := hAll.alephNatIn_eq hG 2
+  obtain ⟨g, hg, hgf, hgP⟩ := exists_ground_bound _ hAll.aleph2CC hG hP.definable
     fun x hx ↦ by
       obtain ⟨y, hy, -, h⟩ := hP.cofinal x (e2.symm ▸ hx)
       exact ⟨y, e2 ▸ hy, h⟩
@@ -161,5 +152,12 @@ theorem Reaching.extend (hAll : ProperIteration.AllPic S) (hCH : CHIn M.carrier)
   rw [← (pair_mem_iff_eq_apply hgf (hακ hγ)).mp hij] at hy
   have hyα := (isOrdinal_aleph2In.mem hα).isTransitive _ hj hy
   exact ⟨γ, hγ, hβγ, hP.mono γ (e2.symm ▸ hακ hγ) y (e2.symm ▸ hακ hyα) α (e2.symm ▸ hα) hyα hPy⟩
+
+@[inherit_doc Reaching.extend_of_chStages]
+theorem Reaching.extend (hAll : ProperIteration.AllPic S) (hCH : CHIn M.carrier)
+    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) (hT : Reaching M.carrier T) :
+    letI := (M.extend _ hG).model
+    Reaching (M.extend _ hG).carrier T :=
+  hT.extend_of_chStages (hAll.chStages hCH) hG
 
 end TopologyByExample.TrivialGluing

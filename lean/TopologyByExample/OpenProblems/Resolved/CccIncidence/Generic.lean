@@ -7,7 +7,7 @@ module
 
 
 public import TopologyByExample.Forcing.Cardinals.Finite
-public import TopologyByExample.Forcing.NoNewReals.Induct
+public import TopologyByExample.Forcing.NoNewReals.Total
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Conditions
 
 /-!
@@ -39,18 +39,8 @@ variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
 
 /-- Turn the elementary submodel formulation of total properness into the
 master hypothesis for the no-new-sequences theorem. -/
-theorem masters (ht : TotallyProper M.carrier P) : NoNewReals.HasMasters P := by
-  have := M.model
-  intro q hq l hl
-  obtain ⟨B, hb, hf, he⟩ := exists_isFiniteIn_of_finite (M := M.carrier)
-    (K := {x | x ∈ l}) (List.finite_toSet l) hl
-  obtain ⟨θ, hθ, hr, h1, hp, K, hk, hpk, hlk, hbk, hqk⟩ := RowHitting.exists_submodel P hb hq
-  have H : Model M.carrier θ K := ⟨hθ, hr, h1, hk⟩
-  obtain ⟨r, hle, hd⟩ := ht θ hθ hr h1 hp K hk hpk hlk q hq hqk
-  refine ⟨θ, K, H, fun x hx ↦ H.countable_subset hbk (isCountableIn_of_isFiniteIn hb hf)
-    ((he x).mpr hx), r, hle, fun D hm hs hden ↦ ?_⟩
-  obtain ⟨p, hpd, -, h⟩ := hd D hm hs hden
-  exact ⟨p, hpd, h⟩
+theorem masters (ht : TotallyProper M.carrier P) : NoNewReals.HasMasters P :=
+  ht.hasMasters
 
 /-- A nonempty countable subset of a ground set has a ground enumeration. -/
 theorem ground_enum (ht : TotallyProper M.carrier P) (hg : IsGeneric P G)
@@ -120,9 +110,9 @@ theorem capture {S : System M.carrier} (ht : TotallyProper M.carrier S.poset)
   obtain ⟨q, -, hpq, hdq⟩ := (hm n hn').resolve_right fun hno ↦ by
     obtain ⟨r, hrg, hxr⟩ := hs x hx
     obtain ⟨s, -, hsp, hsr⟩ := hg.directed hp hrg
-    exact hno s hsp.mem_left hsp (TreePoset.pair_mem_sep.mpr
+    exact hno s hsp.mem_left hsp (pair_mem_pairSep.mpr
       ⟨hsp.mem_left, hn', x, hxb, hn, (S.le_iff.mp hsr).2.2 hxr⟩)
-  obtain ⟨-, -, y, -, hy, hyq⟩ := TreePoset.pair_mem_sep.mp hdq
+  obtain ⟨-, -, y, -, hy, hyq⟩ := pair_mem_pairSep.mp hdq
   obtain rfl := (isFunction_of_isFunc hfx).2 _ _ _ hn hy
   exact (S.le_iff.mp hpq).2.2 hyq
 

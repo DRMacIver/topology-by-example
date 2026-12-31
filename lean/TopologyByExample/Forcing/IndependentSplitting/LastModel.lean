@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.IndependentSplitting.Claim
-import TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.Iteration.CaptureFamilies
+import TopologyByExample.Forcing.Iteration.FiniteSupport.LateNames
 import TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!
@@ -17,8 +18,8 @@ Each subset of `ω₁` in the last model belongs to an earlier stage. A stationa
 model is stationary in this stage, and a finite set which witnesses the covering property there is
 a witness in the last model. So the independent splitting principle holds in the last model.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -42,7 +43,11 @@ theorem covering_up (hN : N ⊆ N') (hO : aleph1In N' = aleph1In N)
   exact ⟨fin_up hN aleph1In_mem hF, fun β hβ ↦
     let ⟨T, hT, h2⟩ := h1 β hβ; ⟨T, fin_up hN aleph1In_mem hT, h2⟩⟩
 
-variable {M : CTM.{u}} {S : Setup M} {B : Book M} {G : Set ZFSet.{u}}
+variable {M : CTM.{u}} {S : Setup M} {G : Set ZFSet.{u}}
+
+section Stages
+
+variable {U : BookFrame M} {B : Book M U}
 
 /-- The stage `ω₂` is the extension by the whole filter. -/
 theorem st_top (hG : IsGeneric (B.poset B.index_top) G) :
@@ -53,6 +58,20 @@ theorem st_top (hG : IsGeneric (B.poset B.index_top) G) :
     rfl
   exact key _ (res_self B.index_top hG) _
 
+variable [Book.Ccc B]
+
+/-- Every subset of a ground-model set of size at most `ℵ₁` appears at a proper stage. -/
+theorem exists_stage_of_subset (hG : IsGeneric (B.poset B.index_top) G) {O x : ZFSet.{u}}
+    (hO : O ∈ M.carrier) (hi : HasInjectionIn M.carrier O (aleph1In M.carrier))
+    (hx : x ∈ St hG B.index_top) (hxs : x ⊆ O) :
+    ∃ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier), x ∈ St hG (B.index_lt hβ) := by
+  unfold St at hx
+  rw [st_top hG] at hx
+  obtain ⟨β, hβ, h⟩ := U.frame.exists_stage_mem (hb := B.mem) (hbf := B.func)
+    aleph1In_mem omega_subset_aleph1In long_fsFrame hO hi (B.hasCCC B.index_top) hG hx hxs
+  exact ⟨_, succ_mem_aleph2In hβ, h _ (succ_mem_aleph2In hβ) (ZFSet.mem_insert _ _)
+    (res_gen hG (B.index_succ hβ))⟩
+
 /-- The members of a family of at most `ℵ₁` subsets of `ω₁` in the last model belong to one limit
 stage before it. -/
 theorem exists_limit_stage_subset (hG : IsGeneric (B.poset B.index_top) G) {X : ZFSet.{u}}
@@ -62,16 +81,14 @@ theorem exists_limit_stage_subset (hG : IsGeneric (B.poset B.index_top) G) {X : 
       ∀ x ∈ X, x ∈ St hG (B.index_lt ha) := by
   have hO := aleph1In_mem (M := M.carrier)
   have hOt := ground_subset hG B.index_top hO
-  obtain ⟨b, hb, h⟩ := fsIter_aleph1_subset_stage M B.mem B.func hO (hasInjectionIn_refl hO)
-    (res_gen hG B.index_top) hX (fun x hx ↦ (mem_powersetIn hOt).mpr ⟨trans hX hx, hXO x hx⟩) hXi
+  obtain ⟨E, hE, hEO, hrec⟩ := StageCapture.family_code hOt hOt hX hXO
+    ((aleph1_st hG B.index_top) ▸ hXi)
+  obtain ⟨b, hb, h⟩ := exists_stage_of_subset hG (prod_mem hO hO)
+    (hasInjectionIn_card_prod_self hO isCardinalIn_aleph1In omega_subset_aleph1In) hE hEO
   obtain ⟨a, ha, hba, hl⟩ := ProperIteration.exists_limit_stage hb
-  refine ⟨a, ha, hl.2.2, fun w hw ↦ st_mono hG (B.index_lt ha) (B.index_lt hb) hba ?_⟩
-  have key (G' : Set ZFSet.{u}) (hG' : IsGeneric (B.poset (B.index_lt hb)) G')
-      (he : G' = B.res G b) (h : w ∈ (M.extend _ hG').carrier) : w ∈ St hG (B.index_lt hb) := by
-    subst he
-    exact h
-  exact key _ _ (res_res (B := B) (G := G) B.index_top (B.index_lt hb)
-    (B.index_subset (B.index_lt hb))) (h w hw)
+  have hOb := ground_subset hG (B.index_lt hb) hO
+  exact ⟨a, ha, hl.2.2, fun _ hw ↦ st_mono hG (B.index_lt ha) (B.index_lt hb) hba
+    (trans (hrec _ hOb hOb h) hw)⟩
 
 /-- Three subsets of `ω₁` in the last model belong to one limit stage before it. -/
 theorem exists_limit_stage_mem (hG : IsGeneric (B.poset B.index_top) G) {x y z : ZFSet.{u}}
@@ -92,6 +109,10 @@ theorem exists_limit_stage_mem (hG : IsGeneric (B.poset B.index_top) G) {x y z :
       (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In))
   exact ⟨a, ha, hl, h x (hm.mpr (.inl rfl)), h y (hm.mpr (.inr (.inl rfl))),
     h z (hm.mpr (.inr (.inr rfl)))⟩
+
+end Stages
+
+variable {B : Book M}
 
 /-- **The independent splitting principle holds in the last model of the iteration.** -/
 theorem IsBook.independentSplittingIn (hB : IsBook S B) (hCH : CHIn M.carrier)

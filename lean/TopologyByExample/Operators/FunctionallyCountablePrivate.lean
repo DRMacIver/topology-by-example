@@ -30,13 +30,6 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T1Space Y]
 
 namespace PrivateExtension
 
-/-- Continuous maps to a T₁ space factor through the projection. -/
-theorem factor_map {f : PrivateExtension X → Y} (hf : Continuous f) :
-    f ∘ base ∘ proj = f := by
-  funext z
-  have hs : z ⤳ base (proj z) := specializes_iff_forall_open.mpr fun _ ho h ↦ expand_subset ho h
-  exact (hs.map hf).eq.symm
-
 /-- Private leaves preserve and reflect functional countability. -/
 theorem functionallyCountable_iff :
     FunctionallyCountable (PrivateExtension X) ↔ FunctionallyCountable X := by

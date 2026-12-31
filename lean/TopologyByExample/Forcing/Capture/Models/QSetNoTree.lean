@@ -36,8 +36,7 @@ ordinal, the two forcing steps give the desired model. -/
 theorem history_capture_qset_noTree {M : CTM.{u}} (hd : DiamondIn M.carrier)
     (hp : HasInjectionIn M.carrier (powersetIn M.carrier (aleph1In M.carrier))
       (aleph2In M.carrier)) :
-    ∃ N : CTM.{u}, (withQSet false true true false true false false true).Holds N.carrier ∧
-      Nonempty (CTM.History M N) := by
+    ∃ N : CTM.{u}, CaptureResult M N (withQSet false true true false true false false true) := by
   obtain ⟨X, S, d, h, hf, hb, ⟨D⟩, ⟨P⟩, cal⟩ := graph_ground hd hp
   obtain ⟨m, hm⟩ := exists_numbering M.carrier
   have r := graph_service D P hb hm
@@ -48,8 +47,8 @@ theorem history_capture_qset_noTree {M : CTM.{u}} (hd : DiamondIn M.carrier)
 theorem realised_capture_qset_noTree :
     (withQSet false true true false true false false true).Realised.{u} := by
   obtain ⟨M, -, hg, -, hd⟩ := exists_ctm_constructible.{u}
-  obtain ⟨N, h, -⟩ := history_capture_qset_noTree hd
+  obtain ⟨N, h⟩ := history_capture_qset_noTree hd
     (hg _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In)
-  exact ⟨N, h⟩
+  exact ⟨N, h.profile⟩
 
 end TopologyByExample.Forcing.UniverseProfile

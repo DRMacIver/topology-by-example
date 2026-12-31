@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
 public import TopologyByExample.Forcing.Principles.TrivialAutomorphisms
 public import TopologyByExample.Forcing.TrivialAutomorphisms.RealNames
 import TopologyByExample.Forcing.Model.FunctionValues
+import TopologyByExample.Forcing.PartitionForcing.SmallSets
 
 /-!
 # Guessing and reflecting automorphisms
@@ -64,9 +65,8 @@ theorem pair_mem_below {x y : ZFSet.{u}} : ZFSet.pair x y ∈ below N F ↔
   rw [below, ZFSet.mem_sep, ZFSet.pair_mem_prod]
 
 theorem powersetIn_mono (hN : N ⊆ N') :
-    powersetIn N ZFSet.omega ⊆ powersetIn N' ZFSet.omega := fun _ h ↦
-  let ⟨h1, h2⟩ := (mem_powersetIn omega_mem).mp h
-  (mem_powersetIn omega_mem).mpr ⟨hN h1, h2⟩
+    powersetIn N ZFSet.omega ⊆ powersetIn N' ZFSet.omega :=
+  PartitionForcing.realsIn_mono hN
 
 /-- The restriction of a lifted automorphism to a model over which it is closed is a lifted
 automorphism. -/

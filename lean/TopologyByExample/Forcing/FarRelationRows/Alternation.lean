@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 public import TopologyByExample.Forcing.FarRelationRows.FreeStage
 public import TopologyByExample.Forcing.Iteration.Iterand.Mix
+public import TopologyByExample.Forcing.ProperModels.Offsets
 public import TopologyByExample.Forcing.SequentialModels.FarReflect
 import TopologyByExample.Forcing.Iteration.SequenceIterands
 import TopologyByExample.Forcing.Proper.AlephTwoChain
@@ -30,14 +31,14 @@ used at all limit stages either. Suppose that the guessing sequence has the valu
 `U` of stages. Then a relation which is guessed as a splitting relation is guessed at a stage in
 `U`, so the limit stages outside `U` are free for other iterands.
 
-* `AllPic.stage_facts`: cardinal arithmetic at the stages.
+* `stage_facts`: cardinal arithmetic at the stages.
 * `UsesFree.splittingFarHasFreeSequenceIn`: the general result on free sequences.
 * `withFree_rest`: the iterand of `withFree B A` at the other stages is a copy of `A`.
 * `withFree_totallyProper`: the new iterands are totally proper.
 * `splittingFarHasFreeSequenceIn_withFree`: the free sequences for `withFree B A`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -58,54 +59,33 @@ def NoLast (β : ZFSet.{u}) : Prop := ∀ y ∈ β, ∃ z ∈ β, y ∈ z
 
 variable (M) in
 /-- The stages without a largest element. -/
-def limits : ZFSet.{u} := ZFSet.sep NoLast (aleph2In M.carrier)
+abbrev limits : ZFSet.{u} := offsets M 0
 
 variable (M) in
 /-- The successors of stages without a largest element. -/
-def nexts : ZFSet.{u} :=
-  ZFSet.sep (fun β ↦ ∃ α ∈ β, (∀ w ∈ β, w = α ∨ w ∈ α) ∧ NoLast α) (aleph2In M.carrier)
+abbrev nexts : ZFSet.{u} := offsets M 1
 
-theorem limits_mem : limits M ∈ M.carrier :=
-  sep_mem_of_definable (by unfold NoLast; zfdef) aleph2In_mem
+theorem limits_mem : limits M ∈ M.carrier := offsets_mem M 0
 
-theorem nexts_mem : nexts M ∈ M.carrier :=
-  sep_mem_of_definable (by unfold NoLast; zfdef) aleph2In_mem
+theorem nexts_mem : nexts M ∈ M.carrier := offsets_mem M 1
 
-theorem succ_notMem_limits {α : ZFSet.{u}} : insert α α ∉ limits M := by
-  intro h
-  obtain ⟨z, hz, hαz⟩ := (ZFSet.mem_sep.mp h).2 α (ZFSet.mem_insert _ _)
-  rcases ZFSet.mem_insert_iff.mp hz with rfl | hz
-  · exact ZFSet.mem_irrefl _ hαz
-  · exact ZFSet.mem_asymm hz hαz
+theorem succ_notMem_limits {α : ZFSet.{u}} : insert α α ∉ limits M :=
+  succ_notMem_offsets_zero
 
 theorem succ_mem_nexts {α : ZFSet.{u}} (hs : insert α α ∈ aleph2In M.carrier) :
     insert α α ∈ nexts M ↔ NoLast α := by
-  refine ZFSet.mem_sep.trans ((and_iff_right hs).trans ⟨?_, fun h ↦
-    ⟨α, ZFSet.mem_insert _ _, fun w hw ↦ ZFSet.mem_insert_iff.mp hw, h⟩⟩)
-  rintro ⟨α', hα', hm, h⟩
-  obtain rfl : α = α' := by
-    rcases ZFSet.mem_insert_iff.mp hα' with rfl | h'
-    · rfl
-    · rcases hm α (ZFSet.mem_insert _ _) with h | h
-      · exact h
-      · exact (ZFSet.mem_asymm h h').elim
-  exact h
+  rw [nexts, succ_mem_offsets hs 0, offsets]
+  exact ZFSet.mem_sep.trans (and_iff_right
+    (isOrdinal_aleph2In.isTransitive _ hs (ZFSet.mem_insert _ _)))
 
 /-- Above each stage there are two consecutive stages of the third kind. -/
 theorem exists_rest {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) :
     ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ (β ∉ limits M ∧ β ∉ nexts M) ∧
       insert β β ∉ limits M ∧ insert β β ∉ nexts M := by
-  have hsub (x : ZFSet.{u}) : x ⊆ insert x x := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
-  have hn (x : ZFSet.{u}) : ¬NoLast (insert x x) := fun h ↦ by
-    obtain ⟨z, hz, hxz⟩ := h x (ZFSet.mem_insert _ _)
-    rcases ZFSet.mem_insert_iff.mp hz with rfl | hz
-    · exact ZFSet.mem_irrefl _ hxz
-    · exact ZFSet.mem_asymm hz hxz
-  have h1 := insert_self_mem_aleph2In hα
-  have h2 := insert_self_mem_aleph2In h1
-  exact ⟨_, h2, (hsub _).trans (hsub _), ⟨succ_notMem_limits, fun h ↦
-    hn _ ((succ_mem_nexts h2).mp h)⟩, succ_notMem_limits, fun h ↦
-      hn _ ((succ_mem_nexts (insert_self_mem_aleph2In h2)).mp h)⟩
+  obtain ⟨β, hβ, hs, ho, -⟩ := exists_offset hα 2
+  have h0 : β ∉ limits M := fun h ↦ (by decide : (2 : ℕ) ≠ 0) ((ho 0).mp h)
+  exact ⟨β, hβ, hs, ⟨h0, fun h ↦ (by decide : (2 : ℕ) ≠ 1) ((ho 1).mp h)⟩,
+    succ_notMem_limits, mt (succ_mem_offsets (insert_self_mem_aleph2In hβ) 0).mp h0⟩
 
 /-! ### The iteration -/
 
@@ -186,22 +166,21 @@ theorem allPic_withFree (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q) :
 
 section Facts
 
-variable {S : CSIterSpec M (aleph2In M.carrier)} (hAll : AllPic S) (hGCH : GCHIn M.carrier)
+variable {S : CSIterSpec M (aleph2In M.carrier)} (hAll : CHStages S) (hGCH : GCHIn M.carrier)
   (hS : (full S).P ⊆ PartitionForcing.Small M.carrier)
 
 include hAll hGCH hS
 
 /-- The models of the stages satisfy `2^ℵ₁ = ℵ₂` and have the same alephs as the ground model. The
 forcings have small antichains and small conditions. -/
-theorem stage_facts {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
+theorem stage_facts_of_chStages {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (poset (S := S) hα) K) :
     HasAleph2CC M.carrier (poset (S := S) hα) ∧
       (poset (S := S) hα).P ⊆ PartitionForcing.Small M.carrier ∧
       PowerOneLeTwoIn (M.extend _ hK).carrier ∧ CHIn (M.extend _ hK).carrier ∧
       aleph1In (M.extend _ hK).carrier = aleph1In M.carrier ∧
       aleph2In (M.extend _ hK).carrier = aleph2In M.carrier := by
-  have hCH := gchIn_implies_chIn hGCH
-  have hcc := csIter_stage_hasAleph2CC S (hAll.aleph2CC hCH) (ZFSet.mem_insert_of_mem _ hα)
+  have hcc := csIter_stage_hasAleph2CC S hAll.aleph2CC (ZFSet.mem_insert_of_mem _ hα)
   have hpr := hAll.isProper_stage (ZFSet.mem_insert_of_mem _ hα)
   have hs : (poset (S := S) hα).P ⊆ PartitionForcing.Small M.carrier :=
     fun p hp ↦ hS ((poset_iff (S := S) hα).mp hp).1
@@ -209,10 +188,22 @@ theorem stage_facts {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) {K : Set 
     aleph2In_mem (hasInjectionIn_of_subset (poset (S := S) hα).P_mem hs)
     (PartitionForcing.small_card hGCH)
   exact ⟨hcc, hs, powersetIn_aleph1_le_of_size M _ hGCH hpr hcc hsize hK,
-    ProperIteration.csIter_ch S hCH hAll hα hK, proper_preserves_aleph1 M _ hpr hK,
+    hAll.ch hα hK, proper_preserves_aleph1 M _ hpr hK,
     proper_and_aleph2CC_preserves_alephNat M _ hpr hcc hK 2⟩
 
 end Facts
+
+@[inherit_doc stage_facts_of_chStages]
+theorem stage_facts {S : CSIterSpec M (aleph2In M.carrier)} (hAll : AllPic S)
+    (hGCH : GCHIn M.carrier) (hS : (full S).P ⊆ PartitionForcing.Small M.carrier)
+    {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
+    (hK : IsGeneric (poset (S := S) hα) K) :
+    HasAleph2CC M.carrier (poset (S := S) hα) ∧
+      (poset (S := S) hα).P ⊆ PartitionForcing.Small M.carrier ∧
+      PowerOneLeTwoIn (M.extend _ hK).carrier ∧ CHIn (M.extend _ hK).carrier ∧
+      aleph1In (M.extend _ hK).carrier = aleph1In M.carrier ∧
+      aleph2In (M.extend _ hK).carrier = aleph2In M.carrier :=
+  stage_facts_of_chStages (hAll.chStages (gchIn_implies_chIn hGCH)) hGCH hS hα hK
 
 section Split
 
@@ -279,18 +270,17 @@ end Mix
 after limit stages. Then every relation of being far which is splitting has a free sequence of
 length `ω₁` in the last model. -/
 theorem UsesFree.splittingFarHasFreeSequenceIn {B : Book M} {U : ZFSet.{u}}
-    {S : CSIterSpec M (aleph2In M.carrier)} (hU : UsesFree B U S) (hAll : AllPic S)
+    {S : CSIterSpec M (aleph2In M.carrier)} (hU : UsesFree B U S) (hAll : CHStages S)
     (hGCH : GCHIn M.carrier) (hS : (full S).P ⊆ PartitionForcing.Small M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (full S) G) :
     SplittingFarHasFreeSequenceIn (finalModel hG).carrier := by
-  have hCH := gchIn_implies_chIn hGCH
   refine splittingFarHasFreeSequenceIn_of_subset fun R hR hRs hF hsp ↦ ?_
   -- A stage at which the relation is guessed.
   obtain ⟨c, hc, ⟨hcf, hcs⟩, hcl⟩ :=
     exists_list_of_small hGCH B.W_mem B.listing B.e_mem B.pairing hS
-  obtain ⟨ν, -, -, hν, hνG⟩ := exists_guessing_relations hAll hCH B.g_mem B.guessing B.e_mem
+  obtain ⟨ν, -, -, hν, hνG⟩ := exists_guessing_relations_of_chStages hAll B.g_mem B.guessing B.e_mem
     B.pairing hc hcf hcs B.i_mem B.tripling
-  obtain ⟨α, hα, hb, hRR, hF', hsp'⟩ := exists_stage_far hG hAll hCH (hνG G hG) hR hRs hF hsp
+  obtain ⟨α, hα, hb, hRR, hF', hsp'⟩ := exists_stage_far hG hAll (hνG G hG) hR hRs hF hsp
   -- Outside the set of the guesses the decoded relation is empty.
   have hαU : α ∈ U := by
     by_contra h
@@ -315,8 +305,10 @@ theorem UsesFree.splittingFarHasFreeSequenceIn {B : Book M} {U : ZFSet.{u}}
   have hs' := insert_self_mem_aleph2In hs
   have hl : α ∈ limits M := ZFSet.mem_sep.mpr ⟨hα, hlast⟩
   have hn : insert α α ∈ nexts M := (succ_mem_nexts hs).mpr hlast
-  obtain ⟨hcc0, hs0, hpw0, hCH0, h10, h20⟩ := stage_facts hAll hGCH hS hα (generic_upTo hG hα)
-  obtain ⟨hcc1, hs1, hpw1, hCH1, h11, h21⟩ := stage_facts hAll hGCH hS hs (generic_upTo hG hs)
+  obtain ⟨hcc0, hs0, hpw0, hCH0, h10, h20⟩ :=
+    stage_facts_of_chStages hAll hGCH hS hα (generic_upTo hG hα)
+  obtain ⟨hcc1, hs1, hpw1, hCH1, h11, h21⟩ :=
+    stage_facts_of_chStages hAll hGCH hS hs (generic_upTo hG hs)
   have hY : val (upTo (S := S) α G) (apply ν α) ∈ (stage hG hα).carrier :=
     ⟨_, trans (codes_mem _ triples_mem) (hν α hα).1, code_name _ triples_mem (hν α hα).1, rfl⟩
   have hαN : α ∈ (stage hG hα).carrier := ground_stage hG hα (trans aleph2In_mem hα)
@@ -330,7 +322,7 @@ theorem UsesFree.splittingFarHasFreeSequenceIn {B : Book M} {U : ZFSet.{u}}
   obtain ⟨U', hU', heU⟩ := C.exists_extend hH
   obtain ⟨⟨hr, h1⟩, hQ⟩ := exists_poset hCH0 hCH1 hRm (fun z hz ↦ (ZFSet.mem_sep.mp hz).1) hF' hsp'
     hU' (he.trans heU.symm)
-  have hf0 := stage_aleph1In_eq hG hAll hα
+  have hf0 := stage_aleph1In_eq_of_proper hG hAll.proper hα
   rcases hQ with hQ | ⟨Q, hQs, hQp, hQt, hQ⟩
   · exact (hQ.lift (stage_subset hG hα) (he ▸ subset_genericExtension _ hH.one_mem)
       (stage_subset hG hs) hf0 hRR)
@@ -358,7 +350,7 @@ theorem UsesFree.splittingFarHasFreeSequenceIn {B : Book M} {U : ZFSet.{u}}
     Q hQs hQp hQt (hdec ▸ hQ) hH'
   rw [hdec] at h
   exact h.lift (stage_subset hG hs) (subset_genericExtension _ hH'.one_mem)
-    (he' ▸ stage_subset hG hs') (stage_aleph1In_eq hG hAll hs)
+    (he' ▸ stage_subset hG hs') (stage_aleph1In_eq_of_proper hG hAll.proper hs)
     hRR
 
 section Final
@@ -420,8 +412,8 @@ model.** -/
 theorem splittingFarHasFreeSequenceIn_withFree {G : Set ZFSet.{u}}
     (hG : IsGeneric (full (withFree B A)) G) :
     SplittingFarHasFreeSequenceIn (finalModel hG).carrier :=
-  (usesFree_guessStages B).splittingFarHasFreeSequenceIn (allPic_withFree B hA) hGCH
-    (small_withFree B hA hGCH) hG
+  (usesFree_guessStages B).splittingFarHasFreeSequenceIn
+    ((allPic_withFree B hA).chStages (gchIn_implies_chIn hGCH)) hGCH (small_withFree B hA hGCH) hG
 
 end Final
 

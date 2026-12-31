@@ -12,9 +12,9 @@ public import TopologyByExample.Forcing.TowerAutomorphisms.Normal
 
 A finite support iteration of length `ω₂` uses the tower forcing of `TowerAutomorphisms` at the
 stages in a set `T` and any other forcings at the remaining stages, which we call *free*. Before
-each free stage there is a last stage in `T`. The promises have levels in `T`. A condition is
-*normal* if its stems and promises are as in `TowerAutomorphisms`, and with each free coordinate its
-support contains the last stage of `T` before it.
+each nonzero free stage there is a last stage in `T`. Promises have levels in `T`. A condition is
+*normal* if its stems and promises are as in `TowerAutomorphisms`, and with each nonzero free
+coordinate its support contains the last stage of `T` before it.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -61,7 +61,7 @@ structure Code.Ok (D : Code.{u}) (N : Set ZFSet.{u}) [TransitiveModel N] : Prop 
   empty : ∅ ∈ D.X
   union : ∀ L ∈ D.X, ∀ L' ∈ D.X, L ∪ L' ∈ D.X
   low : ∀ L ∈ D.X, ∀ γ ∈ insert (aleph2In N) (aleph2In N), low L γ ∈ D.X
-  prev : ∀ δ ∈ aleph2In N, δ ∉ D.T → ∃ θ, D.Prev δ θ
+  prev : ∀ δ ∈ aleph2In N, δ ∉ D.T → δ ≠ ∅ → ∃ θ, D.Prev δ θ
 
 /-- The levels of promises are stages with a tower forcing. -/
 theorem Code.Ok.level {D : Code.{u}} {N : Set ZFSet.{u}} [TransitiveModel N] (ok : D.Ok N) :
@@ -109,13 +109,13 @@ theorem Code.exists_next {D : Code.{u}} {ζ ζ' : ZFSet.{u}} (hζ : ζ ∈ D.T) 
 
 /-- All stems of `p` have height `n`, all levels of promises in `L` are in the support of `p`, and
 the promises of `p` at each coordinate in `D.T` are the members of `L` with smaller level. With each
-free coordinate the support contains the last stage of `D.T` before it. -/
+nonzero free coordinate the support contains the last stage of `D.T` before it. -/
 structure NormalAt (D : Code.{u}) (n : ℕ) (L p : ZFSet.{u}) : Prop where
   mem : L ∈ D.X
   level : ∀ ζ ν, ZFSet.pair ζ ν ∈ L → ζ ∈ dom p
   stem : ∀ γ ∈ dom p, γ ∈ D.T → IsStem n (D.st γ (apply p γ))
   prom : ∀ γ ∈ dom p, γ ∈ D.T → D.pr γ (apply p γ) = low L γ
-  prev : ∀ δ ∈ dom p, δ ∉ D.T → ∃ θ ∈ dom p, D.Prev δ θ
+  prev : ∀ δ ∈ dom p, δ ∉ D.T → δ ≠ ∅ → ∃ θ ∈ dom p, D.Prev δ θ
 
 /-- The condition `p` is normal. -/
 def Normal (D : Code.{u}) (p : ZFSet.{u}) : Prop := ∃ n L, NormalAt D n L p
@@ -188,14 +188,14 @@ theorem NormalAt.restrict {n : ℕ} {L p γ : ZFSet.{u}} (h : NormalAt D n L p) 
   have hd {ζ : ZFSet.{u}} : ζ ∈ dom (Forcing.restrict p γ) ↔ ζ ∈ dom p ∧ ζ ∈ γ := by
     rw [dom_restrict, ZFSet.mem_inter]
   refine ⟨hL, fun ζ ν hx ↦ ?_, fun ζ hζ hT ↦ ?_, fun ζ hζ hT ↦ ?_,
-    fun δ hδ hT ↦ ?_⟩
+    fun δ hδ hT hn ↦ ?_⟩
   · have := pair_mem_low.mp hx
     exact hd.mpr ⟨h.level ζ ν this.1, this.2⟩
   · rw [apply_restrict hp (hd.mp hζ).1 (hd.mp hζ).2]
     exact h.stem ζ (hd.mp hζ).1 hT
   · rw [apply_restrict hp (hd.mp hζ).1 (hd.mp hζ).2, h.prom ζ (hd.mp hζ).1 hT,
       low_low (hγ ζ (hd.mp hζ).2)]
-  · obtain ⟨θ, hθ, h'⟩ := h.prev δ (hd.mp hδ).1 hT
+  · obtain ⟨θ, hθ, h'⟩ := h.prev δ (hd.mp hδ).1 hT hn
     exact ⟨θ, hd.mpr ⟨hθ, hγ δ (hd.mp hδ).2 h'.2.1⟩, h'⟩
 
 end TopologyByExample.Forcing.MixedTower

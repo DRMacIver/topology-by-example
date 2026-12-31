@@ -9,6 +9,7 @@ public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Data.Finsupp.Defs
 public import Mathlib.Data.ZMod.Basic
 import Mathlib.Order.Filter.AtTopBot.Finset
+import TopologyByExample.OpenProblems.Resolved.Helpers.IntegerPath
 public import TopologyByExample.OpenProblems.Resolved.HomeomorphismProfilesPart06Engine
 
 /-!
@@ -76,73 +77,6 @@ private theorem zTouch_pair_iff (x y : ℤ) :
       have hx : x = y + 3 := by omega
       subst hx; ext w; simp only [Finset.mem_insert, Finset.mem_singleton]; omega
 
-private theorem int_line_iso (g : ℤ ≃ ℤ) (hg0 : g 0 = 0)
-    (hg_adj : ∀ x y : ℤ, |g y - g x| = 1 ↔ |y - x| = 1) :
-    (∀ n : ℤ, g n = n) ∨ (∀ n : ℤ, g n = -n) := by
-  have hbase : ∀ (φ : ℤ ≃ ℤ), φ 0 = 0 → φ 1 = 1 →
-      (∀ x y : ℤ, |φ y - φ x| = 1 ↔ |y - x| = 1) → ∀ n : ℤ, φ n = n := by
-    intro φ h0 h1 hadj
-    have hstep_pos : ∀ n : ℤ, φ n = n → φ (n - 1) = n - 1 → φ (n + 1) = n + 1 := by
-      intro n hn hnm1
-      have ha : |φ (n + 1) - φ n| = 1 := (hadj n (n + 1)).mpr (by
-        rw [add_sub_cancel_left]; decide)
-      rw [hn, abs_eq (by omega : (0 : ℤ) ≤ 1)] at ha
-      have hne : φ (n + 1) ≠ φ (n - 1) := φ.injective.ne (by omega)
-      omega
-    have hstep_neg : ∀ n : ℤ, φ n = n → φ (n + 1) = n + 1 → φ (n - 1) = n - 1 := by
-      intro n hn hnp1
-      have ha : |φ (n - 1) - φ n| = 1 := (hadj n (n - 1)).mpr (by
-        rw [sub_sub_cancel_left]; decide)
-      rw [hn, abs_eq (by omega : (0 : ℤ) ≤ 1)] at ha
-      have hne : φ (n - 1) ≠ φ (n + 1) := φ.injective.ne (by omega)
-      omega
-    have hpos : ∀ k : ℕ, φ (k : ℤ) = (k : ℤ) ∧ φ ((k + 1 : ℕ) : ℤ) = ((k + 1 : ℕ) : ℤ) := by
-      intro k
-      induction k with
-      | zero => exact ⟨h0, by simpa only [zero_add, Nat.cast_one] using h1⟩
-      | succ k ih =>
-        refine ⟨ih.2, ?_⟩
-        have := hstep_pos ((k + 1 : ℕ) : ℤ) ih.2 (by simpa using ih.1)
-        push_cast at this ⊢; exact this
-    have hm1 : φ (-1) = -1 := hstep_neg 0 h0 h1
-    have hneg : ∀ k : ℕ, φ (-(k : ℤ)) = -(k : ℤ) ∧
-        φ (-((k + 1 : ℕ) : ℤ)) = -((k + 1 : ℕ) : ℤ) := by
-      intro k
-      induction k with
-      | zero => exact ⟨by simpa using h0, by simpa using hm1⟩
-      | succ k ih =>
-        refine ⟨ih.2, ?_⟩
-        have := hstep_neg (-((k + 1 : ℕ) : ℤ)) ih.2 (by
-          have heq : -((k + 1 : ℕ) : ℤ) + 1 = -(k : ℤ) := by omega
-          rw [heq]; exact ih.1)
-        have heq : -((k + 1 : ℕ) : ℤ) - 1 = -((k + 2 : ℕ) : ℤ) := by omega
-        rwa [heq] at this
-    intro n
-    cases n with
-    | ofNat k => exact (hpos k).1
-    | negSucc k =>
-      have heq : Int.negSucc k = -((k + 1 : ℕ) : ℤ) := by omega
-      rw [heq]; exact (hneg k).2
-  have hg1 : g 1 = 1 ∨ g 1 = -1 := by
-    have := (hg_adj 0 1).mpr (by decide)
-    rw [hg0, sub_zero, abs_eq (by omega : (0 : ℤ) ≤ 1)] at this
-    exact this
-  rcases hg1 with h1 | h1
-  · exact Or.inl (hbase g hg0 h1 hg_adj)
-  · right
-    let g' : ℤ ≃ ℤ := g.trans (Equiv.neg ℤ)
-    have hg' : ∀ n : ℤ, g' n = n := hbase g' (by simp [g', hg0]) (by simp [g', h1])
-      fun x y ↦ by
-        simp only [g', Equiv.trans_apply, Equiv.neg_apply]
-        have habs : |-g y - -g x| = |g y - g x| := by
-          rw [sub_neg_eq_add, add_comm, ← sub_eq_add_neg, abs_sub_comm]
-        rw [habs]
-        exact hg_adj x y
-    intro n
-    have := hg' n
-    change -g n = n at this
-    omega
-
 public theorem zTouch_rigid (f : Multiplicative ℤ ≃ Multiplicative ℤ)
     (hf : ∀ a b c, zTouch (f a) (f b) (f c) ↔ zTouch a b c)
     (hf1 : f 1 = 1) : f = Equiv.refl (Multiplicative ℤ) := by
@@ -195,42 +129,33 @@ public theorem zTouch_rigid (f : Multiplicative ℤ ≃ Multiplicative ℤ)
     have hcases : y - x = 1 ∨ y - x = 2 ∨ y - x = 3 ∨
         y - x = -1 ∨ y - x = -2 ∨ y - x = -3 := by omega
     rcases hcases with h | h | h | h | h | h <;> rw [h] <;> decide
-  have hg_adj : ∀ x y : ℤ, |g y - g x| = 1 ↔ |y - x| = 1 := by
-    have fwd : ∀ (φ : ℤ ≃ ℤ),
-        (∀ x y, (φ x ≠ φ y ∧ |φ y - φ x| ≤ 3) ↔ (x ≠ y ∧ |y - x| ≤ 3)) →
-        ∀ x y : ℤ, |y - x| = 1 → |φ y - φ x| = 1 := by
-      intro φ hφ x y hxy
-      have habs := (abs_eq (by omega : (0 : ℤ) ≤ 1)).mp hxy
-      have hne : x ≠ y := by omega
-      have hle : |y - x| ≤ 3 := by rw [hxy]; decide
-      have hφxy := (hφ x y).mpr ⟨hne, hle⟩
-      rw [← hcard (φ x) (φ y) hφxy.1 hφxy.2]
-      have h4 := (hcard x y hne hle).mpr hxy
-      rw [← h4]
-      refine Finset.card_bij (fun w _ ↦ φ.symm w) ?_ (fun _ _ _ _ h ↦ φ.symm.injective h) ?_
-      · intro w hw
-        simp only [Finset.mem_filter, Finset.mem_Icc] at hw ⊢
-        have hwx := (hφ x (φ.symm w)).mp
-          (by simpa only [Equiv.apply_symm_apply, ne_eq] using ⟨hw.2.1.symm, hw.2.2.2.1⟩)
-        have hwy := (hφ y (φ.symm w)).mp
-          (by simpa only [Equiv.apply_symm_apply, ne_eq] using ⟨hw.2.2.1.symm, hw.2.2.2.2⟩)
-        have hwx_le := abs_le.mp hwx.2
-        exact ⟨⟨by omega, by omega⟩, hwx.1.symm, hwy.1.symm, hwx.2, hwy.2⟩
-      · intro u hu
-        simp only [Finset.mem_filter, Finset.mem_Icc] at hu
-        refine ⟨φ u, ?_, φ.symm_apply_apply u⟩
-        simp only [Finset.mem_filter, Finset.mem_Icc]
-        have hux := (hφ x u).mpr ⟨hu.2.1.symm, hu.2.2.2.1⟩
-        have huy := (hφ y u).mpr ⟨hu.2.2.1.symm, hu.2.2.2.2⟩
-        have hux_le := abs_le.mp hux.2
-        exact ⟨⟨by omega, by omega⟩, hux.1.symm, huy.1.symm, hux.2, huy.2⟩
-    intro x y
-    refine ⟨fun h ↦ ?_, fwd g hg_pair x y⟩
-    have hinv : ∀ a b, (g.symm a ≠ g.symm b ∧ |g.symm b - g.symm a| ≤ 3) ↔
-        (a ≠ b ∧ |b - a| ≤ 3) :=
-      fun a b ↦ by simpa using (hg_pair (g.symm a) (g.symm b)).symm
-    simpa only [Equiv.symm_apply_apply] using fwd g.symm hinv (g x) (g y) h
-  rcases int_line_iso g hg0 hg_adj with hid | hneg
+  have hstep (x : ℤ) : |g (x + 1) - g x| = 1 := by
+    let y := x + 1
+    have hxy : |y - x| = 1 := by simp [y]
+    have hne : x ≠ y := by simp [y]
+    have hle : |y - x| ≤ 3 := by rw [hxy]; decide
+    have hpair := (hg_pair x y).mpr ⟨hne, hle⟩
+    rw [← hcard (g x) (g y) hpair.1 hpair.2]
+    have h4 := (hcard x y hne hle).mpr hxy
+    rw [← h4]
+    refine Finset.card_bij (fun w _ ↦ g.symm w) ?_ (fun _ _ _ _ h ↦ g.symm.injective h) ?_
+    · intro w hw
+      simp only [Finset.mem_filter, Finset.mem_Icc] at hw ⊢
+      have hwx := (hg_pair x (g.symm w)).mp
+        (by simpa only [Equiv.apply_symm_apply, ne_eq] using ⟨hw.2.1.symm, hw.2.2.2.1⟩)
+      have hwy := (hg_pair y (g.symm w)).mp
+        (by simpa only [Equiv.apply_symm_apply, ne_eq] using ⟨hw.2.2.1.symm, hw.2.2.2.2⟩)
+      have hwx_le := abs_le.mp hwx.2
+      exact ⟨⟨by omega, by omega⟩, hwx.1.symm, hwy.1.symm, hwx.2, hwy.2⟩
+    · intro u hu
+      simp only [Finset.mem_filter, Finset.mem_Icc] at hu
+      refine ⟨g u, ?_, g.symm_apply_apply u⟩
+      simp only [Finset.mem_filter, Finset.mem_Icc]
+      have hux := (hg_pair x u).mpr ⟨hu.2.1.symm, hu.2.2.2.1⟩
+      have huy := (hg_pair y u).mpr ⟨hu.2.2.1.symm, hu.2.2.2.2⟩
+      have hux_le := abs_le.mp hux.2
+      exact ⟨⟨by omega, by omega⟩, hux.1.symm, huy.1.symm, hux.2, huy.2⟩
+  rcases IntegerPath.eq_self_or_neg g.injective hg0 hstep with hid | hneg
   · ext x
     simpa [g] using hid (Multiplicative.toAdd x)
   · exfalso

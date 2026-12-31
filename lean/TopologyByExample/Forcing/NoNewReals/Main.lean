@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.NoNewReals.Induct
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.NoNewReals.Sequences
 
 /-!
 # CH with Souslin's hypothesis
@@ -15,8 +16,8 @@ Jensen's theorem that CH is consistent with Souslin's hypothesis. Over a model o
 support iteration of length `ω₂` of the tree poset adds no countable subsets of sets of the ground
 model, so it preserves CH, and it destroys all Souslin trees.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -36,12 +37,7 @@ theorem NoNew.chIn {P : ForcingPoset M.carrier} (h : NoNew P) (hG : IsGeneric P 
     CHIn (M.extend P hG).carrier := by
   have hMV {z} (hz : z ∈ M.carrier) : z ∈ (M.extend P hG).carrier :=
     subset_genericExtension P hG.one_mem hz
-  have hP : powersetIn (M.extend P hG).carrier ZFSet.omega =
-      powersetIn M.carrier ZFSet.omega := by
-    ext x
-    rw [mem_powersetIn omega_mem, mem_powersetIn omega_mem]
-    refine ⟨fun ⟨hx, hs⟩ ↦ ⟨h G hG _ omega_mem x hx hs ?_, hs⟩, fun ⟨hx, hs⟩ ↦ ⟨hMV hx, hs⟩⟩
-    exact isCountableIn_of_subset hx omega_mem hs isCountableIn_omega
+  have hP := h.reals hG
   obtain ⟨f, hf, hfi⟩ := hCH
   unfold CHIn
   rw [hP, h1]

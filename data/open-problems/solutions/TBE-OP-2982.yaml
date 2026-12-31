@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2982
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallSorgenfrey.op2982
+forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+points: 30
+notes: >-
+  The source, Problem F2 in Rudin's lecture notes, records a positive answer under Martin's
+  axiom and the failure of CH. The construction behind that remark was not consulted. Here,
+  under Martin's axiom for σ-centred partial orders and the failure of CH, every subspace of
+  the Sorgenfrey line of cardinality at most ℵ₁ has perfectly normal countable power. The
+  proof uses the Q-set theorem in Evgenii Pavlov's StrongQSets. Take the square of a
+  symmetric subspace of size ℵ₁ containing a countable dense set. Its antidiagonal prevents
+  paracompactness, and interleaving coordinates gives perfect normality of its countable
+  power. Existence in ZFC, which the source asks for, is not addressed here.

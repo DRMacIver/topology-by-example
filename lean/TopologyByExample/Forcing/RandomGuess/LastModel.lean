@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.Iterand.Stages
 public import TopologyByExample.Forcing.RandomGuess.Assembly
 import TopologyByExample.Forcing.RandomGuess.CodeQSet
 import TopologyByExample.Forcing.RandomGuess.Uniformity
@@ -17,8 +18,8 @@ If the bookkeeping takes all small values arbitrarily late, then all sets of cou
 the last model are coded at some stage. So the points of the stages of the ground model give an
 uncountable `Q`-set. The good submodels show that `non(ℳ) = cov(ℳ) = ℵ₁`, and so `𝔟 = 𝔰 = ℵ₁`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -75,6 +76,14 @@ noncomputable abbrev spec (T : CSIterSpec M (aleph2In M.carrier)) :
     CSIterSpec M (aleph2In M.carrier) :=
   withCodes D.ground hb T
 
+/-- Verify a uniform requirement separately on coding tasks and on the companion iterand. -/
+theorem supplies {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
+    (hT : Supplies T Φ)
+    (hc : ∀ (N : CTM.{u}) (hN : M.carrier ⊆ N.carrier) (Y : ZFSet.{u}) (hY : Y ∈ N.carrier),
+      Φ N (codePoset D.ground hN hY)) : Supplies (D.spec hb T) Φ :=
+  supplies_mix (tasks_mem hb) ((supplies_code D.ground hb).mono fun N _ ⟨hN, Y, hY, he⟩ ↦
+    (congrArg (Φ N) he).mpr (hc N hN Y hY)) hT
+
 variable {D} (hT : D.Companion T)
 
 include hT
@@ -90,6 +99,20 @@ theorem catching {β : ZFSet.{u}} (hβ : β ∈ insert (aleph2In M.carrier) (ale
     (hG : IsGeneric (csIterPoset M (D.spec hb T) hβ) G) :
     Catching M.carrier (M.extend _ hG).carrier D.U :=
   catching_of_supplied (subset_genericExtension _ hG.one_mem) (supplied hb hT hβ hG)
+
+/-- Check a property using catching only at coding tasks. -/
+theorem atStages {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hΦ : Supplies T Φ)
+    (hc : ∀ (N : CTM.{u}) (hN : M.carrier ⊆ N.carrier) (Y : ZFSet.{u}) (hY : Y ∈ N.carrier),
+      Catching M.carrier N.carrier D.U → Φ N (codePoset D.ground hN hY)) :
+    AtStages (D.spec hb T) Φ := by
+  have h : AtStages (D.spec hb T) fun N _ ↦ Catching M.carrier N.carrier D.U :=
+    fun _ hγ _ hK ↦ catching hb hT (ZFSet.mem_insert_of_mem _ hγ) hK
+  exact h.apply (D.supplies hb (hΦ.mono fun _ _ h _ ↦ h) hc)
+
+/-- Souslin preservation for the mixed iteration. -/
+theorem preservesSouslin (hS : Supplies T PreservesSouslin) :
+    AtStages (D.spec hb T) PreservesSouslin :=
+  atStages hb hT hS fun _ hN _ hY ↦ preservesSouslin_codePoset D.ground hN hY
 
 /-- **Coding.** If the bookkeeping takes all small values arbitrarily late, then each set of
 countable ordinals in the last model is coded by a set of natural numbers. -/

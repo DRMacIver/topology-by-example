@@ -13,14 +13,14 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 /-!
 # Point families at the stages of an iteration
 
-Consider a countable support iteration of length `ω₂` over a model of CH whose iterands satisfy the
-isomorphism condition. A point family of the last model contains a point family of some stage of
-uncountable cofinality. So if every point family of such a stage has an uncountable free set of
-points in the last model, then every point family of the last model has one. Nothing is assumed
-about the size of the power set of `ω₁`.
+Consider a countable support iteration of proper posets of length `ω₂` with the `ℵ₂`-chain
+condition and CH at all proper initial stages. A point family of the last model contains one at a
+stage of uncountable cofinality in any reaching set. If each such family has an uncountable free
+set of points in the last model, then every point family of the last model has one. Nothing is
+assumed about the size of the power set of `ω₁`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -223,11 +223,13 @@ end
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
 /-- **Point families at the stages.** Every point family of the last model contains a point family
-of some stage of uncountable cofinality. -/
-theorem exists_isPointFamilyIn_stage (hAll : AllPic S) (hCH : CHIn M.carrier)
-    (hG : IsGeneric (full S) G) {T F : ZFSet.{u}} (hT : T ∈ (finalModel hG).carrier)
+of a stage of uncountable cofinality in any given reaching set. -/
+theorem exists_isPointFamilyIn_stage_on (hAll : CHStages S)
+    (hG : IsGeneric (full S) G) {R : ZFSet.{u}}
+    (hR : TrivialGluing.Reaching (finalModel hG).carrier R)
+    {T F : ZFSet.{u}} (hT : T ∈ (finalModel hG).carrier)
     (hF : F ∈ (finalModel hG).carrier) (h : IsPointFamilyIn (finalModel hG).carrier T F) :
-    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, CountablyBounded (finalModel hG).carrier α ∧
+    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, α ∈ R ∧ CountablyBounded (finalModel hG).carrier α ∧
       ∃ T' ∈ (stage hG hα).carrier, ∃ F' ∈ (stage hG hα).carrier, T' ⊆ T ∧ F' ⊆ F ∧
         IsPointFamilyIn (stage hG hα).carrier T' F' := by
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
@@ -236,8 +238,10 @@ theorem exists_isPointFamilyIn_stage (hAll : AllPic S) (hCH : CHIn M.carrier)
   have h3c : IsCountableIn M.carrier (ZFSet.prod ZFSet.omega natPairs) :=
     isCountableIn_prod hw hZ (hasInjectionIn_refl hw) hasInjectionIn_omega_prod_omega
   have hfin := ground_subset hG
-  obtain ⟨W, hWd, hWm, hWe, hWs⟩ := exists_trace hG hAll hCH hZ hasInjectionIn_omega_prod_omega hT
-  obtain ⟨W', hWd', hWm', hWe', hWs'⟩ := exists_trace hG hAll hCH hw (hasInjectionIn_refl hw) hF
+  obtain ⟨W, hWd, hWm, hWe, hWs⟩ :=
+    exists_trace_of_chStages hG hAll hZ hasInjectionIn_omega_prod_omega hT
+  obtain ⟨W', hWd', hWm', hWe', hWs'⟩ :=
+    exists_trace_of_chStages hG hAll hw (hasInjectionIn_refl hw) hF
   have hmax (β γ : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier) (hγ : γ ∈ aleph2In M.carrier) :
       ∃ δ ∈ aleph2In M.carrier, β ⊆ δ ∧ γ ⊆ δ := by
     have hβo := isOrdinal_aleph2In.mem hβ
@@ -265,7 +269,7 @@ theorem exists_isPointFamilyIn_stage (hAll : AllPic S) (hCH : CHIn M.carrier)
   have hd₂ : Definable2 (finalModel hG).carrier fun x α ↦ (∃ t ∈ T, W t α) ∧ Test₂ T W x α ∧
       Test₃ T F W' x α ∧ Test₄ T F (powersetIn (finalModel hG).carrier natPairs) W x α :=
     hd₁.and ((test₂_def hT hWd).and ((test₃_def hT hF hWd').and (test₄_def hT hF hP hWd)))
-  obtain ⟨α, hα, hcb, ht⟩ := reflect hG hAll hCH h3 h3c hd₂
+  obtain ⟨α, hα, hαR, hcb, ht⟩ := reflect_on hG hAll hR h3 h3c hd₂
     (fun x hx ↦ by
       obtain ⟨hxN, -⟩ := (mem_powersetIn (hfin h3)).mp hx
       obtain ⟨t, ht⟩ := h.nonempty
@@ -297,25 +301,58 @@ theorem exists_isPointFamilyIn_stage (hAll : AllPic S) (hCH : CHIn M.carrier)
   have hT' := sep_mem_of_definable hd (powersetIn_mem hZ')
   have hF' := sep_mem_of_definable hd' (powersetIn_mem hw')
   have h3' : ZFSet.prod ZFSet.omega natPairs ∈ (stage hG hα).carrier := prod_mem hw' hZ'
-  refine ⟨α, hα, hcb, _, hT', _, hF', fun t ht ↦ ((hmT t).mp ht).1, fun A hA ↦ ((hmF A).mp hA).1,
+  refine ⟨α, hα, hαR, hcb, _, hT', _, hF', fun t ht ↦ ((hmT t).mp ht).1,
+    fun A hA ↦ ((hmF A).mp hA).1,
     isPointFamilyIn_of_tests (stage_subset hG hα) h hT' hF' hmT hmF
       (ht ∅ ((mem_powersetIn h3').mpr ⟨empty_mem _, ZFSet.empty_subset _⟩)).1
       fun x hx hxs ↦ (ht x ((mem_powersetIn h3').mpr ⟨hx, hxs⟩)).2⟩
 
+/-- Every point family of the last model contains a point family of some stage of
+uncountable cofinality. -/
+theorem exists_isPointFamilyIn_stage (hAll : CHStages S)
+    (hG : IsGeneric (full S) G) {T F : ZFSet.{u}} (hT : T ∈ (finalModel hG).carrier)
+    (hF : F ∈ (finalModel hG).carrier) (h : IsPointFamilyIn (finalModel hG).carrier T F) :
+    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, CountablyBounded (finalModel hG).carrier α ∧
+      ∃ T' ∈ (stage hG hα).carrier, ∃ F' ∈ (stage hG hα).carrier, T' ⊆ T ∧ F' ⊆ F ∧
+        IsPointFamilyIn (stage hG hα).carrier T' F' :=
+  let ⟨α, ha, _, h⟩ := exists_isPointFamilyIn_stage_on hAll hG TrivialGluing.reaching_aleph2 hT hF h
+  ⟨α, ha, h⟩
+
+/-- It suffices to free point families from stages of uncountable cofinality in a reaching set. -/
+theorem ProperIteration.CHStages.pointFamiliesFreeIn_on (hAll : CHStages S)
+    (hG : IsGeneric (full S) G) {R : ZFSet.{u}}
+    (hR : TrivialGluing.Reaching (finalModel hG).carrier R)
+    (h : ∀ α (hα : α ∈ aleph2In M.carrier), α ∈ R → CountablyBounded (finalModel hG).carrier α →
+      ∀ T ∈ (stage hG hα).carrier, ∀ F ∈ (stage hG hα).carrier,
+        IsPointFamilyIn (stage hG hα).carrier T F → ∃ D ∈ (finalModel hG).carrier,
+          D ⊆ T ∧ ¬ IsCountableIn (finalModel hG).carrier D ∧ IsFreeIn D) :
+    PointFamiliesFreeIn (finalModel hG).carrier := by
+  intro T hT F hF hTF
+  obtain ⟨α, hα, hαR, hcb, T', hT', F', hF', hs, -, h'⟩ :=
+    exists_isPointFamilyIn_stage_on hAll hG hR hT hF hTF
+  obtain ⟨D, hD, hDT, hc, hf⟩ := h α hα hαR hcb T' hT' F' hF' h'
+  exact ⟨D, hD, fun _ h ↦ hs (hDT h), hc, hf⟩
+
 /-- **Reflection.** Suppose that every point family of a stage of uncountable cofinality has an
 uncountable free set of points in the last model. Then every point family of the last model has
 one. -/
+theorem ProperIteration.CHStages.pointFamiliesFreeIn (hAll : CHStages S)
+    (hG : IsGeneric (full S) G)
+    (h : ∀ α (hα : α ∈ aleph2In M.carrier), CountablyBounded (finalModel hG).carrier α →
+      ∀ T ∈ (stage hG hα).carrier, ∀ F ∈ (stage hG hα).carrier,
+        IsPointFamilyIn (stage hG hα).carrier T F → ∃ D ∈ (finalModel hG).carrier,
+          D ⊆ T ∧ ¬ IsCountableIn (finalModel hG).carrier D ∧ IsFreeIn D) :
+    PointFamiliesFreeIn (finalModel hG).carrier :=
+  hAll.pointFamiliesFreeIn_on hG TrivialGluing.reaching_aleph2 fun α hα _ ↦ h α hα
+
+@[inherit_doc ProperIteration.CHStages.pointFamiliesFreeIn]
 theorem ProperIteration.AllPic.pointFamiliesFreeIn (hAll : AllPic S) (hCH : CHIn M.carrier)
     (hG : IsGeneric (full S) G)
     (h : ∀ α (hα : α ∈ aleph2In M.carrier), CountablyBounded (finalModel hG).carrier α →
       ∀ T ∈ (stage hG hα).carrier, ∀ F ∈ (stage hG hα).carrier,
         IsPointFamilyIn (stage hG hα).carrier T F → ∃ D ∈ (finalModel hG).carrier,
           D ⊆ T ∧ ¬ IsCountableIn (finalModel hG).carrier D ∧ IsFreeIn D) :
-    PointFamiliesFreeIn (finalModel hG).carrier := by
-  intro T hT F hF hTF
-  obtain ⟨α, hα, hcb, T', hT', F', hF', hs, -, h'⟩ :=
-    exists_isPointFamilyIn_stage hAll hCH hG hT hF hTF
-  obtain ⟨D, hD, hDT, hc, hf⟩ := h α hα hcb T' hT' F' hF' h'
-  exact ⟨D, hD, fun _ h ↦ hs (hDT h), hc, hf⟩
+    PointFamiliesFreeIn (finalModel hG).carrier :=
+  (hAll.chStages hCH).pointFamiliesFreeIn hG h
 
 end TopologyByExample.Forcing

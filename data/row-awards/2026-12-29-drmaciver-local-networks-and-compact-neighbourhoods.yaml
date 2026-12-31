@@ -1,0 +1,18 @@
+id: 2026-12-29-drmaciver-local-networks-and-compact-neighbourhoods
+date: "2026-12-29"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-29-0532-174100e20
+head_snapshot: 2026-12-29-1516-ae2e1e1ad
+delta_bits_mature: 0.03453
+points: 103
+commit: "ae2e1e1ad"
+notes: >-
+  David R. MacIver directed the work that narrowed the bounds between the two measurements
+  (Codex), #2445, #2459, #2471 and #2475, merged in #2512: local networks, star covers,
+  isolated points, compact neighbourhoods and separation. The only other new content page,
+  from #2504, is a theorem about one space and excludes no combination. The counting method
+  did not change.

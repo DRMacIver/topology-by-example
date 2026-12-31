@@ -5,16 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.AutomorphismModels.Silver.Prepared
 public import TopologyByExample.Forcing.BoundedQSet.Avoid
 public import TopologyByExample.Forcing.BranchingTower.Stages
 public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
 public import TopologyByExample.Forcing.JointProfiles.Profiles
+public import TopologyByExample.Forcing.SilverModels.LimitSchedule
 public import TopologyByExample.Forcing.TrivialInPowerRows.Reflect
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.BranchingTower.Tower
 import TopologyByExample.Forcing.FSRandom.Bounding
-import TopologyByExample.Forcing.ProperModels.LimitStages
-import TopologyByExample.Forcing.SilverModels.FreeStages
 
 /-!
 # An uncountable `Q`-set over a branching tower with random and Silver reals
@@ -27,12 +27,10 @@ Souslin trees, also the Souslin trees given by the bookkeeping. In the last mode
 of `ℵ₁` disjoint nonempty closed sets. All iterands preserve the rows used for escaping pairs. At
 the stages of uncountable cofinality the iterand is random forcing or Silver forcing.
 
-* `Prepared`: the properties of the iteration which are used to show that all automorphisms of the
-  subsets of `ω` modulo finite sets are induced by functions.
 * `exists_prepared_qSet_noPartition_uniformity`: the models, with and without Souslin trees.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -46,40 +44,10 @@ open TrivialInPowerRows MillerReflect Silver
 
 variable {M : CTM.{u}}
 
-/-- An iteration of length `ω₂` over a model of CH whose iterands satisfy the isomorphism condition
-and preserve the rows used for escaping pairs, with Silver forcing at the stages of uncountable
-cofinality in one reaching set and separable iterands at those in another. -/
-structure Prepared (S : CSIterSpec M (aleph2In M.carrier)) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (last S) G) : Prop where
-  /-- All iterands satisfy the isomorphism condition. -/
-  pic : AllPic S
-  /-- The ground model satisfies the continuum hypothesis. -/
-  ch : CHIn M.carrier
-  /-- All iterands preserve the rows used for escaping pairs. -/
-  escape : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
-    (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) K),
-      KeepsEscape (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK)
-  /-- The stages with Silver forcing and with separable iterands. -/
-  stages : ∃ U U', Reaching M.carrier U ∧ Reaching M.carrier U' ∧
-    (∀ ξ (hξ : ξ ∈ aleph2In M.carrier), ξ ∈ U → CountablyBounded (M.extend _ hG).carrier ξ →
-      ∃ h : M.carrier ⊆ (At hξ hG).carrier,
-        (csIterStageQ M S hξ).eval (part_generic hξ hG) = Silver.silver h) ∧
-    ∀ ξ (hξ : ξ ∈ aleph2In M.carrier), ξ ∈ U' → CountablyBounded (M.extend _ hG).carrier ξ →
-      Separable (At hξ hG) ((csIterStageQ M S hξ).eval (part_generic hξ hG))
-
 section Iteration
 
 variable {b T P : ZFSet.{u}} (D : Ground M.carrier) (hb : b ∈ M.carrier)
   (hT : T ∈ M.carrier) {R : CSIterSpec M (aleph2In M.carrier)}
-
-/-- At the limit stages the iteration agrees with the mixture of random and Silver forcing. -/
-private theorem sameStage_limit (hB : IsBookkeeping M b) (hBe : SplitsFreeStages M b)
-    (hRs : ∀ β ∈ aleph2In M.carrier, ZFSet.pair β ∅ ∈ b → SameStage R (randomSilver hT) β)
-    {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) (hl : IsLimitOrdinal β) :
-    SameStage (withTasks D hb R) (randomSilver hT) β := by
-  have h := hBe.even β (mem_evens_of_isLimitOrdinal hβ hl) hβ
-  exact (SameStage.mix_right _ fun hs ↦
-    ((mem_tasks (isFunction_of_isFunc hB.1) hβ h).mp hs).1 rfl).trans (hRs β hβ h)
 
 /-- The iteration is prepared, and `non(ℳ) > ℵ₁` in its last model. -/
 private theorem prepared (hCH : CHIn M.carrier) (hB : IsBookkeeping M b)
@@ -91,22 +59,12 @@ private theorem prepared (hCH : CHIn M.carrier) (hB : IsBookkeeping M b)
     {G : Set ZFSet.{u}} (hG : IsGeneric (last (withTasks D hb R)) G) :
     Prepared (withTasks D hb R) hG ∧ ¬MeagreUniformityEqAleph1In (M.extend _ hG).carrier := by
   have hAll := hR.allPic D hb
-  have := (M.extend _ hG).model
-  have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have hl {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph2In M.carrier)
-      (h : CountablyBounded (M.extend _ hG).carrier ξ) : IsLimitOrdinal ξ :=
-    isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hξ)
-      (hsub (TransitiveModel.trans aleph2In_mem hξ)) h
-  refine ⟨⟨hAll, hCH, fun γ hγ K hK ↦ withTasks_keepsEscape D hb hR hRk hP hsep hγ hK,
-    _, _, h2, h1, fun ξ hξ hξT h ↦ ?_, fun ξ hξ hξT h ↦ ?_⟩,
-    hAll.not_meagreUniformity hCH hG fun α hα ↦ ?_⟩
-  · exact ((sameStage_limit D hb hT hB hBe hRs hξ (hl hξ h)).trans
-      (.mix_right _ (ZFSet.mem_sdiff.mp hξT).2)).stage supplies_silver hξ _
-  · exact ((sameStage_limit D hb hT hB hBe hRs hξ (hl hξ h)).trans
-      (.mix_left _ hξT)).stage (supplies_random_separable M) hξ _
-  · obtain ⟨β, hβ, hαβ, hβT, hβl⟩ := Reaching.exists_limit h1 hα
-    exact ⟨β, hβ, hαβ, fun hβ K hK ↦ ((sameStage_limit D hb hT hB hBe hRs hβ hβl).trans
-      (.mix_left _ hβT)).stage (supplies_random_makesMeagre M) hβ hK⟩
+  have hlim : SameOnLimits (withTasks D hb R) (randomSilver hT) :=
+    hBe.sameOnLimits fun β hβ ht ↦ (sameStage_tasks hb hB hβ ht).trans (hRs β hβ ht)
+  exact ⟨Prepared.of_limits hAll hCH
+    (fun _ hγ _ hK ↦ withTasks_keepsEscape D hb hR hRk hP hsep hγ hK)
+    hG h1 h2 hlim ((supplies_random_separable M).mono fun _ _ h ↦ h.catching),
+    hAll.not_meagreUniformity hCH hG (hlim.cofinally_left h1 (supplies_random_makesMeagre M))⟩
 
 end Iteration
 

@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.TowerAutomorphisms.Coding
 public import TopologyByExample.Forcing.TowerAutomorphisms.Order
 public import TopologyByExample.Forcing.TowerAutomorphisms.Principle
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.FiniteSupport
 import TopologyByExample.Forcing.TowerAutomorphisms.Automorphism
 import TopologyByExample.Forcing.TowerAutomorphisms.BoundingSplitting
@@ -71,9 +72,8 @@ theorem exists_tower_tree (power : Bool) :
     fun h ↦ hd (chIn_implies_dominatingNumberEqAleph1In h)
   obtain ⟨N, hN, h⟩ := hM.exists_withTree_of_ccc hccc hasInjectionIn_fsDomain_aleph2 hG hc
     (fun T hTM hTS ↦ hT T hTM hTS G hG)
-    (.of_large (iff_of_true rfl hs) (iff_of_false Bool.false_ne_true (not_not_intro hbd))
-      (iff_of_true rfl hcov) (iff_of_true rfl (Tower.not_meagreUniformity_tower hG ok hD ht)) hd
-      (not_borelIn_of_boundingNumberEqAleph1In hbd)) (by simp) (by simp)
+    (.of_iteratedRandom
+      hs hbd hcov (Tower.not_meagreUniformity_tower hG ok hD ht)) (by simp) (by simp)
   exact ⟨M, D, B, G, hG, N, hM, ok, hD, ht, hN, hN.continuumEqAleph2In hc,
     hN.sameReals.nontrivialAutomorphismIn (Tower.nontrivialAutomorphismIn_tower hG ok hD ht), h⟩
 

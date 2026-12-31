@@ -28,8 +28,8 @@ Hence `X` is sequentially compact if in addition countably tight compact Hausdor
 countable spread are hereditarily Lindelöf. By a theorem of Z. Szentmiklóssy this follows from
 Martin's axiom for `ℵ₁` dense sets.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -124,6 +124,34 @@ private theorem disjoint_closure_biUnion {I : Type*} {H : Set I} {A : Set X} {L 
   obtain ⟨O, hO, hLO, hAO⟩ := h i hi
   exact (hAO.closure_left hO).mono_right hLO
 
+/-- If the cluster sets of a family have separating open neighbourhoods, then splitting each
+member into two sets with disjoint cluster sets cannot produce an uncountable family of
+crossing pairs with distinct labels. -/
+theorem clusterSet_no_crossings [CompactSpace X] [CompletelyNormalSpace X]
+    {I J : Type*} {a : J → Set ℕ} {V : J → Set X} (hV : ∀ x, IsOpen (V x))
+    (haV : ∀ x, clusterSet d (a x) ⊆ V x)
+    (hdis : ∀ x y, x ≠ y → Disjoint (clusterSet d (a x)) (V y))
+    (p : I → J) {A B : I → Set ℕ} (hAB : ∀ i, Disjoint (A i) (B i))
+    (hLA : ∀ i, clusterSet d (A i) ⊆ clusterSet d (a (p i)))
+    (hLB : ∀ i, clusterSet d (B i) ⊆ clusterSet d (a (p i)))
+    (hLL : ∀ i, Disjoint (clusterSet d (A i)) (clusterSet d (B i)))
+    {H : Set I} (hH : ¬ H.Countable) (hhom : ∀ i ∈ H, ∀ j ∈ H, i ≠ j →
+      p i ≠ p j ∧ ((A i ∩ B j) ∪ (A j ∩ B i)).Nonempty) : False := by
+  have sep (D E : I → Set ℕ) (hD : ∀ i, clusterSet d (D i) ⊆ clusterSet d (a (p i)))
+      (hE : ∀ i, clusterSet d (E i) ⊆ clusterSet d (a (p i)))
+      (hDE : ∀ i, Disjoint (clusterSet d (D i)) (clusterSet d (E i))) :
+      Disjoint (closure (⋃ i ∈ H, clusterSet d (D i))) (⋃ i ∈ H, clusterSet d (E i)) := by
+    refine disjoint_closure_biUnion fun i hi ↦ ⟨V (p i) ∩ (clusterSet d (D i))ᶜ,
+      (hV _).inter (isClosed_clusterSet _ _).isOpen_compl,
+      fun z hz ↦ ⟨haV _ (hE i hz), fun hz' ↦ disjoint_left.mp (hDE i) hz' hz⟩,
+      disjoint_iUnion₂_left.mpr fun j hj ↦ disjoint_left.mpr fun z hz hz' ↦ ?_⟩
+    by_cases hij : j = i
+    · exact hz'.2 (hij ▸ hz)
+    · exact disjoint_left.mp (hdis _ _ (hhom j hj i hi hij).1) (hD j hz) hz'.1
+  obtain ⟨i, hi, j, hj, hij, hn⟩ := not_homogeneous hH hAB (sep A B hLA hLB hLL)
+    (sep B A hLB hLA fun i ↦ (hLL i).symm).symm
+  exact hn (hhom i hi j hj hij).2
+
 /-- Under `OCA(ℵ₁)`, let `d` be a sequence without convergent subsequence in a completely normal
 compact Hausdorff space. There are no infinite sets `a x` of integers, for `x < ω₁`, whose cluster
 sets have open neighbourhoods `V x` such that `V y` misses the cluster set along `a x` for
@@ -153,21 +181,7 @@ theorem NoConvergentSubsequence.no_separated_family (h : SetTheory.OCAAleph1) [C
   have hLA (i : I) : clusterSet d (A i) ⊆ clusterSet d (a i.1) := clusterSet_mono (sep_subset _ _)
   have hLB (i : I) : clusterSet d (B i) ⊆ clusterSet d (a i.1) := clusterSet_mono (sep_subset _ _)
   rcases colouring_of_ocaAleph1 h hI Prod.fst A B with ⟨H, hH, hhom⟩ | ⟨C, hC, hhom⟩
-  · -- For `D = A`, `E = B` or conversely, `V x` without `L (D i)` separates `L (E i)`.
-    have sep (D E : I → Set ℕ) (hD : ∀ i, clusterSet d (D i) ⊆ clusterSet d (a i.1))
-        (hE : ∀ i, clusterSet d (E i) ⊆ clusterSet d (a i.1))
-        (hDE : ∀ i, Disjoint (clusterSet d (D i)) (clusterSet d (E i))) :
-        Disjoint (closure (⋃ i ∈ H, clusterSet d (D i))) (⋃ i ∈ H, clusterSet d (E i)) := by
-      refine disjoint_closure_biUnion fun i hi ↦ ⟨V i.1 ∩ (clusterSet d (D i))ᶜ,
-        (hV _).inter (isClosed_clusterSet _ _).isOpen_compl,
-        fun z hz ↦ ⟨haV _ (hE i hz), fun hz' ↦ disjoint_left.mp (hDE i) hz' hz⟩,
-        disjoint_iUnion₂_left.mpr fun j hj ↦ disjoint_left.mpr fun z hz hz' ↦ ?_⟩
-      by_cases hij : j = i
-      · exact hz'.2 (hij ▸ hz)
-      · exact disjoint_left.mp (hdis _ _ (hhom j hj i hi hij).1) (hD j hz) hz'.1
-    obtain ⟨i, hi, j, hj, hij, hn⟩ := not_homogeneous hH hAB (sep A B hLA hLB hLL)
-      (sep B A hLB hLA fun i ↦ (hLL i).symm).symm
-    exact hn (hhom i hi j hj hij).2
+  · exact clusterSet_no_crossings hV haV hdis Prod.fst hAB hLA hLB hLL hH hhom
   · obtain ⟨y, P, hP⟩ := exists_index_separated Prod.fst A B C hhom
     refine not_countably_separated (isClosed_clusterSet d (a y)).isCompact (f y) (s y) (t y)
       (hs y) (ht y) (hst y) (hne y)
@@ -202,11 +216,13 @@ private theorem exists_injective_omegaOne {S : Set X} (hS : ¬S.Countable) :
   exact ⟨fun x ↦ (g ⟨x⟩).val,
     fun x y hxy ↦ ULift.up_injective (g.injective (Subtype.ext hxy)), fun x ↦ (g ⟨x⟩).property⟩
 
-/-- Under `OCA(ℵ₁)` and `ℵ₁ < 𝔭`, the closure of a sequence without convergent subsequence in a
-completely normal compact Hausdorff space has countable spread. -/
-theorem NoConvergentSubsequence.countableSpread_closure_range (h : SetTheory.OCAAleph1)
-    (hp : ℵ₁ < CardinalCharacteristics.pseudoIntersectionNumber) [CompactSpace X] [T2Space X]
-    [CompletelyNormalSpace X] (hd : NoConvergentSubsequence d) :
+/-- Under `ℵ₁ < 𝔭`, countable spread of the closure of a sequence follows if there is
+no family of `ℵ₁` infinite sets whose cluster sets have separating open neighbourhoods. -/
+theorem countableSpread_of_no_separated_family
+    (hp : ℵ₁ < CardinalCharacteristics.pseudoIntersectionNumber) [T3Space X]
+    (h : ∀ a : OmegaOne → Set ℕ, (∀ x, (a x).Infinite) → ∀ V : OmegaOne → Set X,
+      (∀ x, IsOpen (V x)) → (∀ x, clusterSet d (a x) ⊆ V x) →
+      (∀ x y, x ≠ y → Disjoint (clusterSet d (a x)) (V y)) → False) :
     CountableSpread (closure (range d)) := by
   refine ⟨fun S hS ↦ ?_⟩
   by_contra hSc
@@ -268,13 +284,39 @@ theorem NoConvergentSubsequence.countableSpread_closure_range (h : SetTheory.OCA
       exact (haF _ (mem_insert_of_mem _ ⟨⟨x, hx⟩, rfl⟩)).subset
         (by rintro k ⟨hk, hkV⟩; exact ⟨hk, fun hkW ↦ hkW (subset_closure (not_not.mp hkV))⟩)
   choose a ha haV hdis using hpick
-  exact hd.no_separated_family h a ha V hVo haV fun x y hxy ↦ hdis x y hxy.symm
+  exact h a ha V hVo haV fun x y hxy ↦ hdis x y hxy.symm
+
+/-- Under `OCA(ℵ₁)` and `ℵ₁ < 𝔭`, the closure of a sequence without convergent subsequence in a
+completely normal compact Hausdorff space has countable spread. -/
+theorem NoConvergentSubsequence.countableSpread_closure_range (h : SetTheory.OCAAleph1)
+    (hp : ℵ₁ < CardinalCharacteristics.pseudoIntersectionNumber) [CompactSpace X] [T2Space X]
+    [CompletelyNormalSpace X] (hd : NoConvergentSubsequence d) :
+    CountableSpread (closure (range d)) :=
+  countableSpread_of_no_separated_family hp (hd.no_separated_family h)
 
 /-- A compact Hausdorff space of countable spread is countably tight. -/
 theorem countablyTightSpace_of_countableSpread [CompactSpace X] [T2Space X] [CountableSpread X] :
     CountablyTightSpace X := by
   refine CompactRadialLayers.tight_of_closed fun A hA ↦ ?_
   simpa using (hA.compact_inter isCompact_univ).isClosed
+
+/-- Reduction of sequential compactness to countable spread for the closure of a sequence
+without convergent subsequences, assuming the conclusion of Szentmiklóssy's theorem. -/
+theorem seqCompactSpace_of_countableSpread_sequence [CompactSpace X] [T2Space X]
+    (hs : ∀ d : ℕ → X, NoConvergentSubsequence d → CountableSpread (closure (range d)))
+    (hL : ∀ K : Set X, IsClosed K → CountablyTightSpace K → CountableSpread K →
+      HereditarilyLindelofSpace K) : SeqCompactSpace X := by
+  refine ⟨fun d _ ↦ ?_⟩
+  by_contra hn
+  have hd : NoConvergentSubsequence d := fun z φ hφ hz ↦ hn ⟨z, mem_univ z, φ, hφ, hz⟩
+  have : CompactSpace (closure (range d)) :=
+    isCompact_iff_compactSpace.mp isClosed_closure.isCompact
+  have := hs d hd
+  have := hL _ isClosed_closure countablyTightSpace_of_countableSpread this
+  have := SequenceLimits.compactHL (X := closure (range d))
+  obtain ⟨x, -, φ, hφ, hx⟩ := isSeqCompact_univ (X := closure (range d))
+    (x := fun n ↦ ⟨d n, subset_closure (mem_range_self n)⟩) fun _ ↦ mem_univ _
+  exact hd x φ hφ ((continuous_subtypeVal.tendsto x).comp hx)
 
 /-- Assume `OCA(ℵ₁)` and `ℵ₁ < 𝔭`, and let `X` be a completely normal compact Hausdorff space. If
 every closed subspace of `X` which is countably tight and of countable spread is hereditarily
@@ -283,18 +325,9 @@ theorem seqCompactSpace_of_ocaAleph1 (h : SetTheory.OCAAleph1)
     (hp : ℵ₁ < CardinalCharacteristics.pseudoIntersectionNumber) [CompactSpace X] [T2Space X]
     [CompletelyNormalSpace X]
     (hL : ∀ K : Set X, IsClosed K → CountablyTightSpace K → CountableSpread K →
-      HereditarilyLindelofSpace K) : SeqCompactSpace X := by
-  refine ⟨fun d _ ↦ ?_⟩
-  by_contra hn
-  have hd : NoConvergentSubsequence d := fun z φ hφ hz ↦ hn ⟨z, mem_univ z, φ, hφ, hz⟩
-  have : CompactSpace (closure (range d)) :=
-    isCompact_iff_compactSpace.mp isClosed_closure.isCompact
-  have hs := hd.countableSpread_closure_range h hp
-  have := hL _ isClosed_closure countablyTightSpace_of_countableSpread hs
-  have := SequenceLimits.compactHL (X := closure (range d))
-  obtain ⟨x, -, φ, hφ, hx⟩ := isSeqCompact_univ (X := closure (range d))
-    (x := fun n ↦ ⟨d n, subset_closure (mem_range_self n)⟩) fun _ ↦ mem_univ _
-  exact hd x φ hφ ((continuous_subtypeVal.tendsto x).comp hx)
+      HereditarilyLindelofSpace K) : SeqCompactSpace X :=
+  seqCompactSpace_of_countableSpread_sequence
+    (fun _ hd ↦ hd.countableSpread_closure_range h hp) hL
 
 /-- Under `MA(ℵ₁)` and `OCA(ℵ₁)`, every completely normal compact Hausdorff space is sequentially
 compact. -/

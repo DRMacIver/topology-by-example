@@ -261,7 +261,7 @@ ground model if `δ ≤ l`. -/
 /-- **The data exist under CH for the measured creatures and the measured ground model.** -/
 theorem exists_measuredClubData (hCH : CHIn M.carrier) :
     ∃ (U : ZFSet.{u} → Set ℕ) (K : ClubData M.carrier), IsMeasured M U K.D ∧ K.Shuns U := by
-  obtain ⟨ι, r₀, U, hB⟩ := exists_isBase hCH
+  obtain ⟨ι, r₀, U, hB, hfew⟩ := exists_isBase_few hCH
   have ho := isOrdinal_aleph1In (M := M.carrier)
   have h1 := aleph1In_mem (M := M.carrier)
   have hω := omega_mem (M := M.carrier)
@@ -297,9 +297,8 @@ theorem exists_measuredClubData (hCH : CHIn M.carrier) :
     exact hs.mp hw ▸ h
   have hcard {v : ZFSet.{u}} (hv : v ∈ aleph1In M.carrier) (j : ℕ) :
       {a | ZFSet.pair v (ZFSet.pair (zfNat j) a) ∈ Q₀}.encard ≤ Num.s j := by
-    obtain ⟨G, -, hG, -⟩ := hB.stage v hv
     refine le_trans (le_of_eq_of_le ?_ (Set.encard_image_le (zfNat.{u}) _))
-      (few_iff.mp (hG.few j))
+      (few_iff.mp (hfew v hv j))
     refine congrArg _ (Set.ext fun a ↦ (hQi v _ a).trans ⟨?_, ?_⟩)
     · rintro ⟨-, i, a, hi, rfl, ha⟩
       obtain rfl := zfNat_injective hi

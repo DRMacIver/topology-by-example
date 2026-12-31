@@ -11,6 +11,7 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.SmallClasses
+import TopologyByExample.Theorems.LocalHomeomorphTransfers
 import TopologyByExample.Theorems.FiniteNeighbourhoods
 import TopologyByExample.Theorems.LeafBundle003
 import TopologyByExample.Theorems.LeafBundle025
@@ -35,12 +36,8 @@ namespace TopologyByExample.DualLabels
 variable {G : Type*} [Group G]
 
 /-- Each orbit lies in a T₀ open chart. -/
-theorem t0 : T0Space (Space G) := by
-  apply T0Space.of_open_cover
-  intro x
-  obtain ⟨a, rfl⟩ := quotient_covering.surjective x
-  obtain ⟨e, ha, he⟩ := quotient_covering.isCoveringMap.isLocalHomeomorph a
-  exact ⟨e.target, he.symm ▸ e.map_source ha, e.open_target, e.toHomeomorphSourceTarget.t0Space⟩
+theorem t0 : T0Space (Space G) :=
+  quotient_covering.isLocalHomeomorph.t0Space quotient_covering.surjective
 
 /-- The orbits of restrictions of a representative form a finite open neighbourhood. -/
 theorem locallyFinite : LocallyFiniteSpace (Space G) := by

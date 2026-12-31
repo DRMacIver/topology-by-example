@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3944
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MarkovLimits.not_precompact
+points: 60
+notes: >-
+  The group and the countable set constructed for TBE-OP-3987 also refute the precompact
+  version. The group is a product of copies of S₃ and a central factor {1,-1}, so it has a
+  compact Hausdorff group topology. The two topologies which put the identity and the central
+  element -1 in the closure of the set are both compact. Every superset closed in all
+  precompact Hausdorff group topologies therefore contains both points. No Hausdorff group
+  topology has both in the closure of the set, since closure at either point forces
+  convergence to it along a fixed free ultrafilter. In particular no precompact one does.

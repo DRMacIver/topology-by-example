@@ -44,19 +44,12 @@ variable {M : CTM.{u}}
 
 variable (M) in
 /-- The stages which come four steps after a stage without a largest element. -/
-def fifths : ZFSet.{u} :=
-  ZFSet.sep (fun β ↦ ∃ γ ∈ fourths M, γ ∈ β ∧ ∀ w ∈ β, w = γ ∨ w ∈ γ) (aleph2In M.carrier)
+abbrev fifths : ZFSet.{u} := offsets M 4
 
-theorem fifths_mem : fifths M ∈ M.carrier := by
-  have h := fourths_mem (M := M)
-  exact sep_mem_of_definable (by zfdef) aleph2In_mem
+theorem fifths_mem : fifths M ∈ M.carrier := offsets_mem M 4
 
 theorem succ_mem_fifths {γ : ZFSet.{u}} (hs : insert γ γ ∈ aleph2In M.carrier) :
-    insert γ γ ∈ fifths M ↔ γ ∈ fourths M := by
-  refine ZFSet.mem_sep.trans ((and_iff_right hs).trans ⟨?_, fun h ↦
-    ⟨γ, h, ZFSet.mem_insert _ _, fun w hw ↦ ZFSet.mem_insert_iff.mp hw⟩⟩)
-  rintro ⟨γ', h, hγ, hm⟩
-  exact eq_of_last hγ hm ▸ h
+    insert γ γ ∈ fifths M ↔ γ ∈ fourths M := succ_mem_offsets hs 3
 
 variable (M) in
 /-- The stage is of none of the five reserved kinds. -/
@@ -85,26 +78,11 @@ theorem isFree_of_five {x : ZFSet.{u}}
 /-- Above each stage there is a stage which is of none of the five kinds. -/
 theorem exists_isFree {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) :
     ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ IsFree M β := by
-  have hsub (x : ZFSet.{u}) : x ⊆ insert x x := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
-  have h1 := insert_self_mem_aleph2In hα
-  have h2 := insert_self_mem_aleph2In h1
-  have h3 := insert_self_mem_aleph2In h2
-  have h4 := insert_self_mem_aleph2In h3
-  have h5 := insert_self_mem_aleph2In h4
-  exact ⟨_, h5, (hsub _).trans ((hsub _).trans ((hsub _).trans ((hsub _).trans (hsub _)))),
-    isFree_of_five h2 rfl h3 h4 rfl h5⟩
+  obtain ⟨β, hβ, hs, ho, -⟩ := exists_offset hα 5
+  exact ⟨β, hβ, hs, ⟨(ho 0).not.mpr (by decide), (ho 1).not.mpr (by decide),
+    (ho 2).not.mpr (by decide)⟩, (ho 3).not.mpr (by decide), (ho 4).not.mpr (by decide)⟩
 
 /-! ### Earlier stages -/
-
-private theorem definable_sUnion {V : Set ZFSet.{u}} [TransitiveModel V] :
-    DefinablePred V fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = ZFSet.sUnion (ρ 1) := by
-  have h : DefinablePred V fun ρ : ℕ → ZFSet.{u} ↦
-      (∀ x ∈ ρ 0, ∃ y ∈ ρ 1, x ∈ y) ∧ ∀ y ∈ ρ 1, ∀ x ∈ y, x ∈ ρ 0 := by zfdef
-  refine h.of_iff fun ρ _ ↦ ⟨fun ⟨h, h'⟩ ↦ ZFSet.ext fun x ↦ ?_, fun h ↦ ?_⟩
-  · exact ⟨fun hx ↦ ZFSet.mem_sUnion.mpr (h x hx), fun hx ↦
-      let ⟨y, hy, hxy⟩ := ZFSet.mem_sUnion.mp hx; h' y hy x hxy⟩
-  · rw [h]
-    exact ⟨fun x hx ↦ ZFSet.mem_sUnion.mp hx, fun y hy x hx ↦ ZFSet.mem_sUnion.mpr ⟨y, hy, hx⟩⟩
 
 /-- The stage two steps earlier. -/
 def twoBack (β : ZFSet.{u}) : ZFSet.{u} := ZFSet.sUnion (ZFSet.sUnion β)
@@ -118,26 +96,13 @@ theorem twoBack_mem : ∀ β ∈ M.carrier, twoBack β ∈ M.carrier := fun _ h 
 theorem threeBack_mem : ∀ β ∈ M.carrier, threeBack β ∈ M.carrier := fun _ h ↦
   sUnion_mem (twoBack_mem _ h)
 
-private theorem definable_sUnion_comp {t : ZFSet.{u} → ZFSet.{u}}
-    (ht : ∀ β ∈ M.carrier, t β ∈ M.carrier)
-    (h : DefinablePred M.carrier fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = t (ρ 1)) :
-    DefinablePred M.carrier fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = ZFSet.sUnion (t (ρ 1)) := by
-  refine (DefinablePred.ex ((h.reindex (fun | 0 => 0 | _ => 2)).and
-    (definable_sUnion.reindex (fun | 0 => 1 | _ => 0)))).of_iff fun ρ hρ ↦ ?_
-  constructor
-  · rintro ⟨x, -, hx, h⟩
-    change x = t (ρ 1) at hx
-    change ρ 0 = ZFSet.sUnion x at h
-    rwa [hx] at h
-  · exact fun h ↦ ⟨_, ht _ (hρ 1), rfl, h⟩
-
 theorem definable_twoBack :
     DefinablePred M.carrier fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = twoBack (ρ 1) :=
-  definable_sUnion_comp (t := ZFSet.sUnion) (fun _ h ↦ sUnion_mem h) definable_sUnion
+  by unfold twoBack; zfdef
 
 theorem definable_threeBack :
     DefinablePred M.carrier fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = threeBack (ρ 1) :=
-  definable_sUnion_comp twoBack_mem definable_twoBack
+  by unfold threeBack twoBack; zfdef
 
 /-! ### The iteration -/
 

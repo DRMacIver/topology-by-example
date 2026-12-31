@@ -1,0 +1,22 @@
+problem_id: TBE-OP-2098
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SingularAttainment.compact
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points_waived: true
+points: 0
+notes: >-
+  Under GCH the singular cardinal is a strong limit. Choose discrete blocks of cofinally
+  increasing size. Each later block has constant membership in the neighbourhoods separating
+  pairs of earlier points. Linked families of traces bound the number of points to discard
+  from each block, leaving a discrete union of the required size. The strong limit argument
+  works without compactness. It leaves open the compact case at singular
+  cardinals of uncountable cofinality that are not strong limits. Points are waived because
+  ShelahSingular.attained already gave the compact case at singular strong limits.
+  The same theorem gives TBE-OP-1677, TBE-OP-2098 and TBE-OP-2101. The strong limit case is
+  due to Hajnal and Juhász (Handbook of Set-Theoretic Topology, Ch. 1, Theorem 12.3).

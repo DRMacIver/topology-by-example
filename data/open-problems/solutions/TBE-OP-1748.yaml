@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1748
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SimonRetract.not_retract_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH a map of ℕ* onto Simon’s separable extremally disconnected compactum has a
+  section by Gleason projectivity. Its construction excludes all sequences from the dense
+  tree that could witness a retraction of βℕ onto the image. A countable set outside the
+  tree is nowhere dense, so a putative retraction yields just such a sequence.

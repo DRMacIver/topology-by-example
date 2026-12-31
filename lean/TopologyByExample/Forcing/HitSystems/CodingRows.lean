@@ -23,8 +23,8 @@ The iterations of coding posets and Miller forcing which give models with an unc
 `non(ℳ) = ℵ₁ < 𝔡` keep a full system of neighbourhoods of the ground model. So there is such a model
 with a Souslin tree and a countably compact dense system.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -50,26 +50,13 @@ theorem exists_qSet_coding_tree_compactDenseSystem :
   have hT := RandomGuess.companion_miller D
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (D.spec hb (millerIterSpec M))
     (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
-  have htree := existsSouslinTree_of_stages hM (hT.allPic D.ground hb) (fun γ hγ K hK ↦ by
-    have hc := RandomGuess.CodingGround.catching hb hT (ZFSet.mem_insert_of_mem _ hγ) hK
-    by_cases hs : γ ∈ tasks M b
-    · obtain ⟨hN, Y, hY, he⟩ := mix_of_mem _ (RandomGuess.supplies_code D.ground hb) hγ hs hK
-      exact (congrArg (PreservesSouslin _) he).mpr
-        (RandomGuess.preservesSouslin_codePoset D.ground hN hY hc)
-    · exact (congrArg (PreservesSouslin _) (mix_of_notMem _ supplies_miller hγ hs hK)).mpr
-        (preservesSouslin_miller _)) hG
-  have hfull : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
-      (hK : IsGeneric (csIterPoset M (D.spec hb (millerIterSpec M))
-        (ZFSet.mem_insert_of_mem _ hγ)) K),
-      KeepsHit ⊤ (M.extend _ hK) ((csIterStageQ M (D.spec hb (millerIterSpec M)) hγ).eval hK) := by
-    intro γ hγ K hK
-    have hc := RandomGuess.CodingGround.catching hb hT (ZFSet.mem_insert_of_mem _ hγ) hK
-    by_cases hs : γ ∈ tasks M b
-    · obtain ⟨hN, Y, hY, he⟩ := mix_of_mem _ (RandomGuess.supplies_code D.ground hb) hγ hs hK
-      refine (congrArg (KeepsHit ⊤ _) he).mpr fun T hT hd hf H hH ↦ isHitIn_top.mpr ?_
-      exact RandomGuess.codePoset_isFullIn D.ground hN hY hc hT hd (isHitIn_top.mp hf) hH
-    · refine mix_of_notMem _ (supplies_miller_keepsFull.mono fun N Q h ↦ ?_) hγ hs hK
-      exact fun T hT hd hf H hH ↦ isHitIn_top.mpr (h T hT hd (isHitIn_top.mp hf) H hH)
+  have htree := existsSouslinTree_of_stages hM (hT.allPic D.ground hb)
+    (RandomGuess.CodingGround.preservesSouslin hb hT
+      (supplies_miller.mono fun N _ h ↦ h ▸ preservesSouslin_miller N)) hG
+  have hfull := RandomGuess.CodingGround.atStages hb hT
+    (supplies_miller_keepsFull.mono (Ψ := KeepsHit ⊤) fun _ _ ↦ keepsHit_top.mpr)
+    fun _ hN _ hY hc ↦ keepsHit_top.mpr fun _ hT hd hf _ hH ↦
+      RandomGuess.codePoset_isFullIn D.ground hN hY hc hT hd hf hH
   have hd := (hT.allPic D.ground hb).not_dominating hCH hG fun α hα ↦ by
     obtain ⟨β, hβ, hαβ, hβb⟩ := hbs ∅ small_empty α hα
     exact ⟨β, hβ, hαβ, fun hβ K hK ↦ mix_of_notMem _ supplies_miller_addsUnbounded hβ

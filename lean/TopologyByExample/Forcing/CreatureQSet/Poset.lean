@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CreatureQSet.Params
+public import TopologyByExample.Forcing.CreatureQSet.Budget
 public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Different.Nodes
@@ -25,8 +25,8 @@ means that its set contains the value of the function if and only if `l ∈ Y`.
 The poset is trivial if the family of functions does not avoid small slaloms in the model, or if
 the first uncountable ordinal has changed.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -131,12 +131,6 @@ structure IsCond (T Y p : ZFSet.{u}) : Prop where
   big : ∀ n : ℕ, ∃ k : ℕ, ∀ t ∈ p, k ≤ lh t → zfNat (lh t) ∈ T → D.BigAt (lh t) n (nums (lab p t))
   right : ∀ l ∈ aleph1In M, ∃ k : ℕ, ∀ t ∈ p, k ≤ lh t → zfNat (lh t) ∈ T →
     ∃ d : ℕ, snoc t (zfNat d) ∈ p ∧ D.Right Y l (lh t) d
-
-/-- The family of functions avoids small slaloms in the model `V`, which has the same first
-uncountable ordinal. -/
-structure Valid (V : Set ZFSet.{u}) [TransitiveModel V] : Prop where
-  aleph1 : aleph1In V = aleph1In M
-  avoiding : Avoiding V Num.s' D.x
 
 /-! ### The formula -/
 
@@ -341,8 +335,8 @@ theorem condOn_iff (hMV : M ⊆ V) (hp : p ∈ V) {y : ZFSet.{u} → Prop}
         h.trans (hy l hl).symm⟩
 
 /-- The formula describes the validity of the parameters. -/
-theorem validOn_iff {σ : ZFSet.{u}} (hMV : M ⊆ V) (hσ : Width M Num.s' σ) :
-    ValidOn V D.x (aleph1In M) ZFSet.omega σ ↔ D.Valid V := by
+theorem validOn_iff {w : ℕ → ℕ} {σ : ZFSet.{u}} (hMV : M ⊆ V) (hσ : Width M w σ) :
+    ValidOn V D.x (aleph1In M) ZFSet.omega σ ↔ D.Valid V w := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have h1 : (¬∃ f ∈ V, IsInjection (aleph1In M) ZFSet.omega f) ↔ aleph1In V = aleph1In M := by
     constructor
@@ -356,13 +350,13 @@ theorem validOn_iff {σ : ZFSet.{u}} (hMV : M ⊆ V) (hσ : Width M Num.s' σ) :
       ∃ a ∈ ZFSet.omega.{u}, q = ZFSet.pair n a) ∧ ∀ n ∈ ZFSet.omega.{u}, ∀ c ∈ ZFSet.omega.{u},
       ZFSet.pair n c ∈ σ → ∃ y ∈ V, (∀ a ∈ y, a ∈ ZFSet.omega) ∧
         (∀ a ∈ ZFSet.omega.{u}, a ∈ y ↔ ZFSet.pair n a ∈ S) ∧ ∃ f ∈ V, IsInjection y c f) ↔
-      Slim V ZFSet.omega Num.s' S := by
+      Slim V ZFSet.omega w S := by
     have hsz {y : ZFSet.{u}} {n : ℕ} (hy : y ∈ V) (hyω : ∀ a ∈ y, a ∈ ZFSet.omega)
         (hyi : ∀ a ∈ ZFSet.omega.{u}, a ∈ y ↔ ZFSet.pair (zfNat n) a ∈ S)
         (hS : ∀ a, ZFSet.pair (zfNat n) a ∈ S → a ∈ ZFSet.omega) :
-        (∃ f ∈ V, IsInjection y (zfNat (Num.s' n)) f) ↔ (slice S n).encard ≤ Num.s' n := by
+        (∃ f ∈ V, IsInjection y (zfNat (w n)) f) ↔ (slice S n).encard ≤ w n := by
       refine (hasInjectionIn_iff_size hy (zfNat_mem _)
-        (size_zfNat (Num.s' n) ▸ ENat.natCast_ne_top _)).trans ?_
+        (size_zfNat (w n) ▸ ENat.natCast_ne_top _)).trans ?_
       rw [size_zfNat]
       refine iff_of_eq (congrArg (· ≤ _) (congrArg Set.encard (Set.ext fun a ↦ ?_)))
       exact ⟨fun h ↦ (hyi a (hyω a h)).mp h, fun h ↦ (hyi a (hS a h)).mpr h⟩

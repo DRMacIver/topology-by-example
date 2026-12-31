@@ -7,17 +7,15 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Builds
 public import TopologyByExample.Forcing.MillerModels.Models
-import TopologyByExample.Forcing.MixedIteration.Souslin
-import TopologyByExample.Forcing.SmallSplitting.PairRow
+import TopologyByExample.Forcing.Boolean.Strict
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.QSet
 
 /-!
 # Forcing with one tree of a Souslin pair
 
-No filter in the ground meets the family of dense sets which asks
-for a branch. Thus the generic witnesses a strict extension, even
-though there are no new reals.
+The two immediate extensions of any node are incompatible. The generic
+therefore witnesses a strict extension, even though there are no new reals.
 
 This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
@@ -31,22 +29,12 @@ namespace TopologyByExample.Forcing.Signed
 
 open TransitiveModel UniverseProfile
 
+/-- Adding a branch through a Souslin tree gives a proper extension. -/
 theorem strict_souslin {M : CTM.{u}} {S : ZFSet.{u}} (hS : S ∈ M.carrier)
     (hT : IsBinarySouslinTreeIn M.carrier S) {G : Set ZFSet.{u}}
     (hG : IsGeneric (souslinTreePoset S hS hT) G) :
-    M.carrier ⊂ (M.extend _ hG).carrier := by
-  let P := souslinTreePoset S hS hT
-  refine ⟨subset_genericExtension P hG.one_mem, fun hs ↦ ?_⟩
-  obtain ⟨D, hD, -, hd, hno⟩ := hT.exists_not_filter hS
-  have hmem : genericSet P G ∈ M.carrier := hs (genericSet_mem_genericExtension P hG.toIsFilter)
-  refine hno _ hmem (fun _ hp ↦ hG.subset ((mem_genericSet hG.subset).mp hp)) ?_ ?_
-  · intro p hp q hq
-    obtain ⟨r, hr, hrp, hrq⟩ := hG.directed ((mem_genericSet hG.subset).mp hp)
-      ((mem_genericSet hG.subset).mp hq)
-    exact ⟨r, (mem_genericSet hG.subset).mpr hr, hrp, hrq⟩
-  · intro d h
-    obtain ⟨p, hp, hpd⟩ := hG.meets_dense d (trans hD h) (hd d h)
-    exact ⟨p, (mem_genericSet hG.subset).mpr hp, hpd⟩
+    M.carrier ⊂ (M.extend _ hG).carrier :=
+  (souslinTreePoset_splits hS hT).strict hG
 
 theorem next_of_pair (W : CTM.{u}) {s b d c n B P : Bool}
     (h : (withTree false s b d c n B P).Cell W.carrier) (hT : SouslinPairIn W.carrier)

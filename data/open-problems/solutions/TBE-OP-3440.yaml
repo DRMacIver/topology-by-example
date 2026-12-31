@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3440
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileOmegaTests.op3440
+points: 60
+notes: >-
+  Refine the open ω-cover by countably many closed sets and choose one cover member Uₙ for
+  each. Let the nth continuous test vanish on its closed set and equal n+1 outside Uₙ. The
+  zero function lies in the closure but is absent from the family, giving a sequence with a
+  p-limit outside the family by p-sequentiality. The chosen indices tend to infinity along
+  p. At each point the corresponding test values are bounded on a p-large set, forcing
+  membership in the selected cover members on a p-large set.

@@ -21,8 +21,8 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 
 Let `A` be a set of normal conditions of the stage `η + 1` with the same last stem, where `η` is in
 `D.T`, such that any two of their supports have only `η` and coordinates below `β` in common. Here
-`β` is `0`, or a stage in `D.T` such that the last stage `μ` of `D.T` before it belongs to all
-supports. Consider a sequence `p_j` of members of `A` in the extension by the stage `β`, whose
+either no tower stage precedes `β`, or `β` is a tower stage and its preceding tower stage `μ`
+belongs to all supports. Take a sequence `p_j` of members of `A` in the model at stage `β`, whose
 restrictions to `β` are in the generic filter. Suppose that for each `i ∈ e` almost all `p_j` force
 that `i` belongs to a certain set. Then below each member `p` of `A` whose restriction is in the
 generic filter some condition forces that `e` is a subset of this set.
@@ -58,7 +58,7 @@ include ok ht hη hηT hβ hβη
 /-- The condition `r` is compatible with `p` if the promises of `p` with levels below `β` agree up
 to the height of `r` with promises of level `μ` kept by the last stem of `r`. -/
 private theorem exists_common_below {p q r E L L' Lr : ZFSet.{u}} {n : ℕ}
-    (hβ0 : β = ∅ ∨ β ∈ D.T ∧ ∃ μ, D.Prev β μ ∧ μ ∈ dom p ∧ μ ∈ dom r)
+    (hβ0 : (∀ ζ ∈ β, ζ ∉ D.T) ∨ β ∈ D.T ∧ ∃ μ, D.Prev β μ ∧ μ ∈ dom p ∧ μ ∈ dom r)
     (hK : IsGeneric (B.poset hβ) K)
     (hp : p ∈ fsDomain N.carrier (insert η η)) (hq : q ∈ fsDomain N.carrier (insert η η))
     (hr : r ∈ fsDomain N.carrier (insert η η)) (hnp : NormalAt D k L p) (hnq : NormalAt D k L' q)
@@ -77,8 +77,9 @@ private theorem exists_common_below {p q r E L L' Lr : ZFSet.{u}} {n : ℕ}
   have hgα : ∀ γ ∈ insert η η, γ ∈ D.T → B.Good γ := fun _ _ hT ↦ good ok ht hT
   have hgβ : ∀ γ ∈ β, γ ∈ D.T → B.Good γ := fun _ _ hT ↦ good ok ht hT
   have hβc : D.Closed N.carrier β := by
-    rcases hβ0 with rfl | h
-    exacts [D.closed_empty _, ok.closed β h.1]
+    rcases hβ0 with h | h
+    · exact fun L hL ζ hζ ν hx ↦ (h _ hζ (ok.level L hL ζ ν hx)).elim
+    · exact ok.closed β h.1
   have hηβ : η ∉ β := fun h ↦ ZFSet.mem_irrefl _ (hβη h)
   have hηr : η ∈ dom r := dom_of_le hα hrq hηq
   have hq0 : restrict q (insert η η) = q := restrict_of_mem hα hq fun _ h ↦ h
@@ -103,8 +104,8 @@ private theorem exists_common_below {p q r E L L' Lr : ZFSet.{u}} {n : ℕ}
         Follows n G (tow D K ζ) (ev K ν)) ∧ ∀ μ, D.Prev β μ → ∀ K,
           IsGeneric (B.poset hβ) K → z ∈ K → ∀ i j, G i j → tow D K μ i j := by
     rcases hβ0 with h0 | ⟨-, μ, hμ, -, hμr⟩
-    · refine ⟨_, isStem_id m, cut_id hnm, fun ζ ν _ h ↦ (ZFSet.notMem_empty _ (h0 ▸ h)).elim,
-        fun μ h ↦ (ZFSet.notMem_empty μ (h0 ▸ h.2.1)).elim⟩
+    · exact ⟨_, isStem_id m, cut_id hnm, fun ζ ν hx h ↦
+        (h0 ζ h (ok.level _ hnr.mem ζ ν hx)).elim, fun μ h ↦ (h0 μ h.2.1 h.1).elim⟩
     have hμβ := hμ.2.1
     have hμT := hμ.1
     have hμz : μ ∈ dom z := dom_of_le hβ hzr (mem_dom_restrict.mpr ⟨hμr, hμβ⟩)
@@ -141,7 +142,7 @@ private theorem exists_common_below {p q r E L L' Lr : ZFSet.{u}} {n : ℕ}
     (fun γ hγ hγr ↦ (hdr₁ γ hγr).elim (fun h ↦ .inl (hdz h)) (hcom γ hγ)) hle₁p
     (fun i j h ↦ hr₁η ▸ .inl (hstr i j h)) fun K' hK' hrK' ζ ν hx hζ ↦ by
       rcases hβ0 with h0 | ⟨-, μ, hμ, hμp, -⟩
-      · exact (ZFSet.notMem_empty _ (h0 ▸ hζ)).elim
+      · exact (h0 ζ hζ (ok.level _ hnp.mem ζ ν hx)).elim
       have hμβ := hμ.2.1
       have hμT := hμ.1
       have hμη := hβη hμβ
@@ -171,7 +172,7 @@ private theorem exists_common_below {p q r E L L' Lr : ZFSet.{u}} {n : ℕ}
 /-- A sequence of members of `A` whose restrictions are in the generic filter has a condition below
 a given member of `A` which forces what almost all of its terms force. -/
 theorem exists_covers (hF : D.Full N.carrier)
-    (hβ0 : β = ∅ ∨ β ∈ D.T ∧ ∃ μ, D.Prev β μ ∧ ∀ q ∈ A, μ ∈ dom q)
+    (hβ0 : (∀ ζ ∈ β, ζ ∉ D.T) ∨ β ∈ D.T ∧ ∃ μ, D.Prev β μ ∧ ∀ q ∈ A, μ ∈ dom q)
     (hA : A ∈ N.carrier) (hAd : A ⊆ fsDomain N.carrier (insert η η))
     (hAn : ∀ q ∈ A, η ∈ dom q ∧ ∃ L, NormalAt D k L q)
     (hAs : ∀ q ∈ A, ∀ q' ∈ A, D.st η (apply q η) = D.st η (apply q' η))
@@ -211,7 +212,7 @@ theorem exists_covers (hF : D.Full N.carrier)
     exists_more_promises ok ht hα hpd hnp hE fun ζ ν h ↦ by
     have h1 := hEβ ζ ν h
     rcases hβ0 with h0 | ⟨-, μ, hμ, hμd⟩
-    · exact (ZFSet.notMem_empty ζ (h0 ▸ h1.2.1)).elim
+    · exact (h0 ζ h1.2.1 h1.1).elim
     · exact hμ.unique h1 ▸ hμd p hpA
   have hdq : dom p ⊆ dom q := fun x hx ↦ (hdq' x).mpr hx
   have hq0 := Book.restrict_mem_domain hα hβ hβα hq
@@ -228,7 +229,7 @@ theorem exists_covers (hF : D.Full N.carrier)
     hZ j hjZ hj ζ ν <| pair_mem_low.mpr
       ⟨hnj.prom η (hAn _ (hfA hj)).1 hηT ▸ pair_mem_low.mpr ⟨hx, hβη hζ⟩, hζ⟩
   have hμr {a r : ZFSet.{u}} (ha : a ∈ A) (hr : dom p ⊆ dom r) :
-      β = ∅ ∨ β ∈ D.T ∧ ∃ μ, D.Prev β μ ∧ μ ∈ dom a ∧ μ ∈ dom r :=
+      (∀ ζ ∈ β, ζ ∉ D.T) ∨ β ∈ D.T ∧ ∃ μ, D.Prev β μ ∧ μ ∈ dom a ∧ μ ∈ dom r :=
     hβ0.imp id fun ⟨h, μ, h1, h2⟩ ↦ ⟨h, μ, h1, h2 a ha, hr (h2 p hpA)⟩
   by_cases hc : ∃ q ∈ A, S q ∈ U
   · -- one condition is the value of almost all terms

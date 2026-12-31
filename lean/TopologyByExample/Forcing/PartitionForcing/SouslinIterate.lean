@@ -85,9 +85,14 @@ theorem NodeList.bounded (h : NodeList V T N δ e) (hE : Marks Q p T E)
   obtain ⟨t, ht, htE⟩ := hq i s hs
   exact ⟨t, ht, hE.up _ _ _ hx htE hi⟩
 
-/-- A named dense upward closed set can be decided on a whole level by a meeting poset. -/
-theorem Meeting.exists_bounded (M : CTM.{u}) {Q : ForcingPoset M.carrier}
-    (hQ : Meeting M.carrier Q) (hT : T ∈ M.carrier)
+/-- To decide a whole level it suffices to find a submodel with the meeting property
+containing any prescribed finite list of parameters. In particular one may restrict the
+height of the submodel to a suitable stationary set. -/
+theorem exists_bounded_of_meeting (M : CTM.{u}) {Q : ForcingPoset M.carrier}
+    (hQ : ∀ xs : List ZFSet.{u}, (∀ x ∈ xs, x ∈ M.carrier) →
+      ∃ θ N, Model M.carrier θ N ∧ (∀ x ∈ xs, x ∈ N) ∧
+        (Q.P ∈ N → Q.le ∈ N → MeetingAt M.carrier Q N))
+    (hT : T ∈ M.carrier)
     (hTS : IsBinarySouslinTreeIn M.carrier T) (hE : Marks Q p T E) (hp : p ∈ Q.P) :
     ∃ q, Q.Le q p ∧ ∃ γ ∈ aleph1In M.carrier, Bounded Q T E q γ := by
   have hP := Q.P_mem
@@ -104,7 +109,7 @@ theorem Meeting.exists_bounded (M : CTM.{u}) {Q : ForcingPoset M.carrier}
     (by zfdef [hle])
   obtain ⟨F, hF, hcF⟩ := code_sections (V := M.carrier) (domains := [Q.P]) hP
     (by simp [hP]) (R := fun ν ↦ Q.Le (ν 0) (ν 1) ∧ Q.Le (ν 0) p) (by zfdef [hle])
-  obtain ⟨θ, N, hm, hN⟩ := exists_model (V := M.carrier) (xs := [Q.P, Q.le, p, C, A, B, F]) (by
+  obtain ⟨θ, N, hm, hN, hmeet⟩ := hQ [Q.P, Q.le, p, C, A, B, F] (by
     simp [hP, Q.le_mem, hpV, hC, hA, hB, hF])
   have hPN := hN Q.P (by simp)
   have hpN := hN p (by simp)
@@ -146,7 +151,7 @@ theorem Meeting.exists_bounded (M : CTM.{u}) {Q : ForcingPoset M.carrier}
       ⟨s, ZFSet.mem_sep.mpr ⟨hs, hsr, h⟩⟩
     obtain ⟨-, hsr, h⟩ := ZFSet.mem_sep.mp hs
     exact ⟨s, hsN, hsr, hE.up _ _ _ (apply_mem_codomain hL.func (zfNat_mem_omega i)) h hae⟩
-  obtain ⟨q, hqp, hA'⟩ := hQ θ N hm hPN (hN Q.le (by simp)) D hD
+  obtain ⟨q, hqp, hA'⟩ := hmeet hPN (hN Q.le (by simp)) D hD
     (fun n a h ↦ ⟨(hDi.mp h).2.2.1, (hDi.mp h).2.1⟩) (fun n hn r hrN hr ↦ by
       obtain ⟨i, rfl⟩ := mem_omega_iff.mp hn
       by_cases h : ∃ t ∈ Q.P, Q.Le t r ∧ Q.Le t p
@@ -164,6 +169,15 @@ theorem Meeting.exists_bounded (M : CTM.{u}) {Q : ForcingPoset M.carrier}
   · exact (h ⟨v, hv, hva, hvs.trans (hs.trans hqp)⟩).elim
   · obtain rfl := apply_eq_of_mem (isFunction_of_isFunc hL.func) hx
     exact ⟨v, hvs, hE.down _ _ _ h hva⟩
+
+/-- A named dense upward closed set can be decided on a whole level by a meeting poset. -/
+theorem Meeting.exists_bounded (M : CTM.{u}) {Q : ForcingPoset M.carrier}
+    (hQ : Meeting M.carrier Q) (hT : T ∈ M.carrier)
+    (hTS : IsBinarySouslinTreeIn M.carrier T) (hE : Marks Q p T E) (hp : p ∈ Q.P) :
+    ∃ q, Q.Le q p ∧ ∃ γ ∈ aleph1In M.carrier, Bounded Q T E q γ := by
+  refine exists_bounded_of_meeting M (fun xs hxs ↦ ?_) hT hTS hE hp
+  obtain ⟨θ, N, hm, hN⟩ := exists_model hxs
+  exact ⟨θ, N, hm, hN, hQ θ N hm⟩
 
 /-- A named dense upward closed set can be decided on a whole level by a finitely decisive
 poset. -/

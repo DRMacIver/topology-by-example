@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.MetricSpace.Polish
+public import Mathlib.SetTheory.Cardinal.Continuum
 import Mathlib.Analysis.Real.Cardinality
 import TopologyByExample.OpenProblems.Resolved.LadderPoints
 import TopologyByExample.Spaces.BiconnectedGroups.Example
@@ -16,7 +17,7 @@ import TopologyByExample.Theorems.SparseTwin022
 # Selecting reals for a Scott space
 
 For countably many continuous real coordinates on each of countably many Polish spaces,
-we select an uncountable set of values. Every nonempty closed subspace has a point at which
+we select continuum many values. Every nonempty closed subspace has a point at which
 all coordinates taking selected values are locally constant on that subspace.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
@@ -98,7 +99,7 @@ and add one fresh real outside all reservations made so far. -/
 private theorem select_avoiding {T : Type} [Nonempty T] (hT : #T ≤ continuum)
     (P : T → Set ℝ → Prop) (step : ∀ t (Z : Set ℝ), #Z < continuum →
       ∃ B : Set ℝ, B.Countable ∧ Disjoint Z B ∧ ∀ A, Disjoint A B → P t A) :
-    ∃ A : Set ℝ, ¬ A.Countable ∧ ∀ t, P t A := by
+    ∃ A : Set ℝ, #A = continuum ∧ ∀ t, P t A := by
   classical
   obtain ⟨e⟩ := (Cardinal.le_def _ _).mp (hT.trans_eq cardinal_index.symm)
   let task := invFun e
@@ -130,8 +131,7 @@ private theorem select_avoiding {T : Type} [Nonempty T] (hT : #T ≤ continuum)
       · exact (((hx b).2.2.2 a h).2 (Or.inl he.symm)).elim
       · exact h
       · exact (((hx a).2.2.2 b h).2 (Or.inl he)).elim
-    rw [← le_aleph0_iff_set_countable, mk_range_eq _ hinj, cardinal_index]
-    exact aleph0_lt_continuum.not_ge
+    rw [mk_range_eq _ hinj, cardinal_index]
   · obtain ⟨a, rfl⟩ := invFun_surjective e.injective t
     apply (hx a).2.1
     refine disjoint_left.mpr ?_
@@ -155,12 +155,12 @@ private theorem mk_closed {X : Type} [TopologicalSpace X] [SecondCountableTopolo
   rw [mk_set, ← two_power_aleph0]
   exact power_le_power_left two_ne_zero (le_aleph0_iff_set_countable.mpr hB)
 
-/-- Choose an uncountable set of real values so that every nonempty closed subspace has a
+/-- Choose continuum many real values so that every nonempty closed subspace has a
 point at which every coordinate with a chosen value is locally constant. -/
-public theorem exists_sparse (E I : ℕ → Type) [∀ n, TopologicalSpace (E n)]
+public theorem exists_sparse_continuum (E I : ℕ → Type) [∀ n, TopologicalSpace (E n)]
     [∀ n, PolishSpace (E n)] [∀ n, Countable (I n)] (p : ∀ n, I n → E n → ℝ)
     (hp : ∀ n i, Continuous (p n i)) :
-    ∃ A : Set ℝ, ¬ A.Countable ∧ ∀ (n : ℕ) (F : Set (E n)), IsClosed F → F.Nonempty →
+    ∃ A : Set ℝ, #A = continuum ∧ ∀ (n : ℕ) (F : Set (E n)), IsClosed F → F.Nonempty →
       ∃ x : F, ∀ i, p n i x.val ∈ A → ∀ᶠ y : F in 𝓝 x, p n i y.val = p n i x.val := by
   let T := Σ n, {F : Set (E n) // IsClosed F}
   have : Nonempty T := ⟨⟨0, ∅, isClosed_empty⟩⟩
@@ -171,7 +171,7 @@ public theorem exists_sparse (E I : ℕ → Type) [∀ n, TopologicalSpace (E n)
     exact fun n ↦ mk_closed (X := E n)
   let P (t : T) (A : Set ℝ) := t.2.val.Nonempty → ∃ x : t.2.val, ∀ i, p t.1 i x.val ∈ A →
     ∀ᶠ y : t.2.val in 𝓝 x, p t.1 i y.val = p t.1 i x.val
-  suffices ∃ A : Set ℝ, ¬ A.Countable ∧ ∀ t, P t A by
+  suffices ∃ A : Set ℝ, #A = continuum ∧ ∀ t, P t A by
     obtain ⟨A, hA, hP⟩ := this
     exact ⟨A, hA, fun n F hF ↦ hP ⟨n, F, hF⟩⟩
   refine select_avoiding hT P ?_
@@ -185,5 +185,15 @@ public theorem exists_sparse (E I : ℕ → Type) [∀ n, TopologicalSpace (E n)
       disjoint_sdiff_right, fun A hA _ ↦ ⟨x, fun i hi ↦ hx i ?_⟩⟩
     exact Classical.byContradiction fun h ↦ disjoint_left.mp hA hi ⟨⟨i, rfl⟩, h⟩
   · exact ⟨∅, countable_empty, disjoint_empty _, fun _ _ h ↦ (hn h).elim⟩
+
+/-- In particular we can select uncountably many values. -/
+public theorem exists_sparse (E I : ℕ → Type) [∀ n, TopologicalSpace (E n)]
+    [∀ n, PolishSpace (E n)] [∀ n, Countable (I n)] (p : ∀ n, I n → E n → ℝ)
+    (hp : ∀ n i, Continuous (p n i)) :
+    ∃ A : Set ℝ, ¬ A.Countable ∧ ∀ (n : ℕ) (F : Set (E n)), IsClosed F → F.Nonempty →
+      ∃ x : F, ∀ i, p n i x.val ∈ A → ∀ᶠ y : F in 𝓝 x, p n i y.val = p n i x.val := by
+  obtain ⟨A, hA, hs⟩ := exists_sparse_continuum E I p hp
+  exact ⟨A, fun h ↦ aleph0_lt_continuum.not_ge
+    (hA.ge.trans (le_aleph0_iff_set_countable.mpr h)), hs⟩
 
 end TopologyByExample.OpenProblems.Resolved.ScottCover

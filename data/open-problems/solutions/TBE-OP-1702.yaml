@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1702
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.VaughanProducts.op1702
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The weak Novák number of the remainder is at most the continuum by choosing one point in
+  each nonempty basic clopen. For at most 𝔱 sequentially compact factors a free ultrafilter
+  can meet all the dense families of index sets giving convergent coordinate subsequences,
+  proving countable compactness. CH puts the required number of factors within this bound.
+  That a product of 𝔱 sequentially compact spaces is countably compact is a known theorem.
+  The ZFC question remains open.

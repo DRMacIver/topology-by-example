@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1840
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SequentialProduct.not_op1840
+points: 60
+notes: >-
+  Collapse two inseparable closed sets of Vaughan’s space separately. The two quotients are
+  Hausdorff, countably compact and sequential, hence cω. The image of the pair of quotient
+  maps is sequentially closed but misses the pair of collapsed points in its closure. Thus
+  the product fails to be sequential. This uses the Hausdorff convention of Hrušák and
+  Shibakov. The quotients are not both regular, and the question for regular factors is
+  recorded as TBE-OP-11759.

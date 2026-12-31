@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4655
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactWeak.op4655
+points: 20
+notes: >-
+  Test openness with sequences eventually in every assigned weak neighbourhood of their
+  limit. Trim each point-discrete layer at points of infinite incidence, retaining such a
+  point in a member if that member meets every assigned weak neighbourhood away from the
+  point. Adding singletons gives compact-finite layers still capturing these sequences.
+  Finite unions supply weak neighbourhoods, and restrictions using witnesses meeting only
+  finitely many members give the required weak base. No separation hypothesis is needed. The
+  question is Question 5.4 of S. Lin and J. Zhang, arXiv:1512.08686, where spaces are
+  assumed Hausdorff.

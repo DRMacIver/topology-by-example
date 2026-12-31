@@ -182,7 +182,7 @@ version for tests from an intermediate stage, which `MeasuredModel` uses. The re
 topological statements without an exact translation into cardinal invariants. The statements are
 listed with their letters in [universe-properties](../../../notes/forcing/universe-properties.md), the
 theorems in [universe-theorems.yaml](../../../notes/forcing/universe-theorems.yaml). Each principle has a
-form for models of ZFC, expressed by a closed sentence, and the models are in ``:
+form for models of ZFC, expressed by a closed sentence. The following directories contain the models.
 
 * perfect normality of compacta and L-spaces (L, N, K): `OstaszewskiFull`, `OstaszewskiModels`,
   `OstaszewskiTrees`, `GradedFull`, `HitSystems`, `SplittingCompacta`, `RandomSplitting`,
@@ -194,18 +194,21 @@ form for models of ZFC, expressed by a closed sentence, and the models are in ``
 * cardinality of separable compacta and compactness (T, V, I): `HereditaryRows`, `ColumnModels`,
   `ConvergenceModels`, `CompactnessFails`, `LongMixedTower`, `IndependentSplitting`,
   `ConvergentCompacta`, `GoodnessModels`;
-* normality (Hp, F): `CoherentNormality`, `LadderRows`, `UniformisingRows`, `Unpredictable`,
+* normality (Hp, F): `CoherentNormality`, `LadderRows`, `LadderPoints`, `UniformisingRows`, `Unpredictable`,
   `TreeNormality`, `DiamondModels`;
 * products and convergence (Mp, Al): `MillerModels`, `AlphaModels`, `UltrafilterTower`,
   `FanGuessing`, `SilverModels`;
 * automorphisms of the subsets of `ω` modulo finite sets (Tr): `TrivialAutomorphisms`,
   `TrivialGluing`, `TrivialMiller`, `TrivialInPowerRows`, `SplittingTrees`, `BranchingTower`,
-  `TowerAutomorphisms`, `FilledTowers`, `OCAZFC`, `OpenColouringRow`.
+  `TowerAutomorphisms`, `FilledTowers`, `AutomorphismModels`, `OCAZFC`, `OpenColouringRow`.
 
 `JointProfiles` proves several of these principles in one model with a given assignment to the
 thirteen exact properties. `Principles` has the closed sentences of these principles, and
-`GoodnessModels/Bounded` further tools for them. A note lists the [unfinished models](../../../notes/forcing/universe-unfinished.md)
-and where their files are.
+`GoodnessModels/Bounded` further tools for them. The [construction guide](../../../notes/forcing/topological-models/handoff.md)
+links the joint statements to the [matrix](../../../notes/forcing/topological-models/matrix.md).
+In particular, [ladder uniformisation](LadderPoints/Rows.lean) can be combined with compact points,
+and [weighted hits](HitSystems/Weighted/Rows.lean) give countably compact dense systems in the
+four profiles with Borel's conjecture and an uncountable $Q$-set.
 
 ## Models with a large power of ℵ₁
 

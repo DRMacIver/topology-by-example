@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2630
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.KalendaQSet.op2630
+forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+points: 30
+notes: >-
+  SPM Bulletin 12 records that the statement is true under Martin's axiom and the failure of
+  CH, citing O. Kalenda, Proceedings of the American Mathematical Society 130 (2002),
+  2139–2143. The paper itself was not consulted, and the argument here may differ. Martin's
+  axiom for σ-centred partial orders and the failure of CH suffice. The target is then a
+  Q-set, by Evgenii Pavlov's StrongQSets. If no fibre has interior, every nonempty open set
+  has uncountable image by Baire category. Recursively choose two fresh values for each
+  nonempty basic open set to split the target into two sets with dense preimages. Both
+  preimages are Gδ, a contradiction. Whether ZFC proves the statement is not addressed here.

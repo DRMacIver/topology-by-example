@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.MeasuredModel.Bounded
 public import TopologyByExample.Forcing.MeasuredModel.Coded
 public import TopologyByExample.Forcing.ProperPreservation.Iterate
 import TopologyByExample.Forcing.Arithmetic.Submodel
@@ -202,18 +203,32 @@ theorem powerset_prod_mem (hm : Model M.carrier θ N) (hl : l' ∈ M.carrier)
   exact powerset_mem hm hl hr hH (Model.prod_mem hm hω hA) (prod_mem_heredCardLtIn hl hr hωl hωH
     (subset_mem_heredCardLtIn_of_mem hl hr.1 (hm.trans hA) hωH hAω))
 
+/-- **The one-step property for a point** at any width allowing the required unions,
+if the parameter
+contains a set `H(l)`. -/
+theorem ReadsTables.point_pair {d : ℕ → ℕ}
+    (hL : ReadsTables Q (pointSystem x).A (rates l) d)
+    (hb : ∀ ρ ∈ rates.{u} l, IsBounded (pointSystem x) (rates l) inclusions ρ d)
+    (hQ : IsProperIn M.carrier Q)
+    (hx : {i | x i = true} ∈ reals M.carrier) (hl : l' ∈ M.carrier)
+    (hr : IsRegularCardinalIn M.carrier l') (h1 : aleph1In M.carrier ∈ l') :
+    OneStepR M (pointSystem x) (rates l) Q
+      (ZFSet.pair (ZFSet.pair z₀ inclusions) (heredCardLtIn M.carrier l')) := by
+  refine hL.oneStepR hQ (isIn_pointSystem hx) rfl
+    (fun _ _ h ↦ notMem_bad_of_inclusion h) hb fun θ N hm hz hA ↦ ?_
+  obtain ⟨hz, hH⟩ := elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 hz
+  exact ⟨(elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 hz).2,
+    powerset_prod_mem hm hl hr h1 hH hA (natSet_subset _)⟩
+
 /-- **The one-step property of posets with the Laver property for a point**, if the parameter
 contains a set `H(l)`. -/
 theorem oneStepR_point_pair (hL : HasLaverProperty Q) (hQ : IsProperIn M.carrier Q)
     (hx : {i | x i = true} ∈ reals M.carrier) (hl : l' ∈ M.carrier)
     (hr : IsRegularCardinalIn M.carrier l') (h1 : aleph1In M.carrier ∈ l') :
     OneStepR M (pointSystem x) (rates l) Q
-      (ZFSet.pair (ZFSet.pair z₀ inclusions) (heredCardLtIn M.carrier l')) := by
-  refine oneStepR_of_mem hL hQ (isIn_pointSystem hx) rfl
-    (fun _ _ h ↦ notMem_bad_of_inclusion h) (fun _ ↦ isBounded_rate) fun θ N hm hz hA ↦ ?_
-  obtain ⟨hz, hH⟩ := elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 hz
-  exact ⟨(elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 hz).2,
-    powerset_prod_mem hm hl hr h1 hH hA (natSet_subset _)⟩
+      (ZFSet.pair (ZFSet.pair z₀ inclusions) (heredCardLtIn M.carrier l')) :=
+  (ReadsTables.of_laver hL (T := pointSystem x) (R := rates l)
+    (O := inclusions) (fun _ ↦ isBounded_rate)).point_pair (fun _ ↦ isBounded_rate) hQ hx hl hr h1
 
 end Step
 

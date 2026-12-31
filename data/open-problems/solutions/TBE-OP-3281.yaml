@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3281
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ThinTransfer.op3281
+points: 60
+notes: >-
+  A two-thin subset of a group of size ℵ₁ need not split into two thin sets. Over a Luzin
+  almost disjoint family use triples with one designated pair having a horizontal difference
+  independent of the tag. Under a partition into two thin sets, only countably many families
+  can have a monochromatic designated pair. Vertical translations transfer opposition of
+  colours from the two kinds of subsheets to all but finitely many corresponding rows in the
+  base. There the designated base pair already has opposite colours. This separates two
+  inseparable subfamilies, a contradiction. The group is necessarily
+  non-abelian, since the source records a positive answer for abelian groups.

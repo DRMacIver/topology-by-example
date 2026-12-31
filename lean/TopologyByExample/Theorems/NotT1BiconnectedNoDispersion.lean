@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.TinyBundle008
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.PreconnectedPairs
 
 /-!
 # Non-T₁ biconnected spaces without a dispersion point have exactly three points
@@ -75,30 +76,12 @@ private theorem not_subsingleton_pair {u v : X} (h : u ≠ v) : ¬ ({u, v} : Set
   fun hs ↦ h (hs (mem_insert u {v}) (Or.inr (mem_singleton v)))
 
 private theorem isPreconnected_pair_of_specAdj {x y : X} (h : SpecAdj x y) :
-    IsPreconnected ({x, y} : Set X) := by
-  rcases h with hxy | hyx
-  · refine (isPreconnected_singleton (x := x)).subset_closure (by simp) ?_
-    exact insert_subset (subset_closure (mem_singleton x)) (singleton_subset_iff.mpr hxy)
-  · rw [pair_comm]
-    refine (isPreconnected_singleton (x := y)).subset_closure (by simp) ?_
-    exact insert_subset (subset_closure (mem_singleton y)) (singleton_subset_iff.mpr hyx)
+    IsPreconnected ({x, y} : Set X) :=
+  isPreconnected_pair_iff_mem_closure.mpr h
 
 private theorem specAdj_of_isPreconnected_pair {x y : X}
-    (h : IsPreconnected ({x, y} : Set X)) : SpecAdj x y := by
-  by_contra hnot
-  have hnot_yx : y ∉ closure ({x} : Set X) := fun hy ↦ hnot (Or.inl hy)
-  have hnot_xy : x ∉ closure ({y} : Set X) := fun hx ↦ hnot (Or.inr hx)
-  obtain ⟨z, hz, hz1, hz2⟩ := h (closure ({y} : Set X))ᶜ (closure ({x} : Set X))ᶜ
-    isClosed_closure.isOpen_compl isClosed_closure.isOpen_compl
-    (by
-      intro z hz
-      rcases hz with rfl | rfl
-      · exact Or.inl hnot_xy
-      · exact Or.inr hnot_yx)
-    ⟨x, by simp, hnot_xy⟩ ⟨y, by simp, hnot_yx⟩
-  rcases hz with rfl | rfl
-  · exact hz2 (subset_closure (mem_singleton z))
-  · exact hz1 (subset_closure (mem_singleton z))
+    (h : IsPreconnected ({x, y} : Set X)) : SpecAdj x y :=
+  isPreconnected_pair_iff_mem_closure.mp h
 
 /-- If `Y` is preconnected and `Y \ {q}` splits into two separated subsets `U` and `V` that are
 relatively closed in `Y \ {q}`, then `insert q U` is preconnected. -/

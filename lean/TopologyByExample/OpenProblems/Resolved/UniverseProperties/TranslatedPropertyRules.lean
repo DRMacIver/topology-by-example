@@ -16,7 +16,6 @@ import TopologyByExample.Theorems.UniverseProperties.ClosedPartition
 import TopologyByExample.Theorems.UniverseProperties.DistributivityBounds
 import TopologyByExample.Theorems.UniverseProperties.MengerProducts
 import TopologyByExample.Theorems.UniverseProperties.SlalomBounds
-import TopologyByExample.Theorems.UniverseProperties.SmallHittingSplitting
 import TopologyByExample.Theorems.UniverseProperties.SupportedSplittingNumber
 
 /-!
@@ -36,8 +35,8 @@ library has are not stated.
 Veličković that Martin's axiom holds at `ℵ₁` if every ccc poset of size at most `ℵ₁` has precaliber
 `ℵ₁`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -264,12 +263,46 @@ theorem T_and_not_Hu_imp_X (hT : T) (h : ¬Hu) : X := by
   exact X_iff.mpr ((T_iff_library.mp hT).lt_two_pow_distributivityNumber.trans_le
     (power_le_power_left two_ne_zero hb))
 
-/-- Rule `Al, C2 => D`. -/
-theorem Al_and_C2_imp_D (h : Al) (hc : C2) : D := by
+/-- The dominating number is at most the continuum. -/
+theorem C2_imp_D2 (h : C2) : dominatingNumber ≤ ℵ_ 2 :=
+  dominatingNumber_le_continuum.trans h.le
+
+/-- A dominating family of size `ℵ₁` also gives the upper bound `ℵ₂`. -/
+theorem not_Me_imp_D2 (h : ¬Me) : dominatingNumber ≤ ℵ_ 2 :=
+  (le_of_not_gt (mt Me_iff.mpr h)).trans (aleph_le_aleph.mpr one_le_two)
+
+/-- If `𝔟 = 𝔠` and `𝔡 ≤ ℵ₂`, then the continuum is either `ℵ₁` or `ℵ₂`. -/
+theorem BE_and_D2_and_not_BN_imp_C2 (h : BE) (hd : dominatingNumber ≤ ℵ_ 2) (hn : ¬BN) :
+    C2 :=
+  (h.ge.trans (boundingNumber_le_dominatingNumber.trans hd)).antisymm <| aleph_two_le
+    ((aleph_one_le_boundingNumber.trans_eq h).lt_of_ne' (mt BN_iff.mpr hn))
+
+/-- If `𝔡 ≤ ℵ₂` and every `α₂` space is `α₁`, then `𝔰 < 𝔟` gives `𝔰 = ℵ₁`. -/
+theorem D2_and_Al_imp_D (hd : dominatingNumber ≤ ℵ_ 2) (h : Al) : D := by
   refine D_iff.mpr (le_antisymm (le_of_not_gt fun hs ↦ ?_) aleph_one_le_splittingNumber)
-  obtain ⟨X, _, -, h2, h1⟩ := Alpha.exists_two_not_one_of_boundingNumber_le_splittingNumber
-    ((boundingNumber_le_continuum.trans hc.le).trans (aleph_two_le hs))
-  exact h1 (h X h2)
+  obtain ⟨X, _, -, h₂, h₁⟩ := Alpha.exists_two_not_one_of_boundingNumber_le_splittingNumber
+    ((boundingNumber_le_dominatingNumber.trans hd).trans (aleph_two_le hs))
+  exact h₁ (h X h₂)
+
+/-- If `2 ^ ℵ₂ ≤ 𝔠`, the same bound holds at `ℵ₁`. -/
+theorem P2_imp_not_X (h : (2 : Cardinal.{0}) ^ ℵ_ 2 ≤ 𝔠) : ¬X :=
+  fun hx ↦ (X_iff.mp hx).not_ge <|
+    (power_le_power_left two_ne_zero (aleph_le_aleph.mpr one_le_two)).trans h
+
+/-- A non-null set of size `ℵ₁` bounds the covering number of the meagre ideal. -/
+theorem NU_imp_not_R (h : NU) : ¬R :=
+  fun hr ↦ (R_iff.mp hr).not_ge (meagreCoveringNumber_le_nullUniformityNumber.trans_eq h)
+
+/-- A nonmeagre set of size `ℵ₁` bounds the covering number of the null ideal. -/
+theorem NE_and_not_M_imp_BN (hn : NE) (hm : ¬M) : BN :=
+  BN_iff.mpr <| le_antisymm
+    ((hn.ge.trans nullCoveringNumber_le_meagreUniformityNumber).trans
+      (le_of_not_gt (mt M_iff.mpr hm)))
+    (aleph_one_le_nullCoveringNumber.trans_eq hn)
+
+/-- Rule `Al, C2 => D`. -/
+theorem Al_and_C2_imp_D (h : Al) (hc : C2) : D :=
+  D2_and_Al_imp_D (C2_imp_D2 hc) h
 
 end TopologyByExample.UniverseProperty
 

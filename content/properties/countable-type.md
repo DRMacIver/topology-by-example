@@ -1,6 +1,6 @@
 ---
 name: Countable type
-role: secondary
+role: main
 counted: false
 lean: (TopologyByExample.CountableTypeSpace X)
 lean_invariant: TopologyByExample.CountableTypeSpace.invariant

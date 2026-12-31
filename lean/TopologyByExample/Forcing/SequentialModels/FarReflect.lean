@@ -15,7 +15,7 @@ public import TopologyByExample.Forcing.SequentialModels.Restrict
 Consider a countable support iteration of length `ω₂` over a model with `CH`, whose iterands satisfy
 the isomorphism condition, and a sequence of names which anticipates the relations between sets of
 natural numbers in the last model. Let `T` be a tree in the ground model which is closed under
-merging and remains a Souslin tree in the last model and in the models of all stages.
+prefix replacement and remains a Souslin tree at all stages and in the final model.
 
 Suppose that the iteration has the following property at each stage `α` whose countable subsets are
 bounded. If the anticipated relation is a splitting relation of being far in the model of the stage
@@ -25,8 +25,8 @@ which splits all infinite subsets of some infinite set has free sequences in all
 branch of `T`. For, at a suitable stage the anticipated relation is the intersection of the
 given relation with an intermediate model, and it is far and splitting there.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -99,16 +99,20 @@ variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u
   (hG : IsGeneric (full S) G)
 
 /-- The model of a stage has the same `ω₁` as the last model. -/
+theorem stage_aleph1In_eq_of_proper (hp : CSIterAllProper M S) {α : ZFSet.{u}}
+    (hα : α ∈ aleph2In M.carrier) :
+    aleph1In (finalModel hG).carrier = aleph1In (stage hG hα).carrier :=
+  (iter_aleph1 hp _ hG).trans (iter_aleph1 hp _ (generic_upTo hG hα)).symm
+
+@[inherit_doc stage_aleph1In_eq_of_proper]
 theorem stage_aleph1In_eq (hAll : AllPic S) {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) :
     aleph1In (finalModel hG).carrier = aleph1In (stage hG hα).carrier :=
-  (proper_preserves_aleph1 M _ (hAll.isProper_stage (ZFSet.mem_insert _ _)) hG).trans
-    (proper_preserves_aleph1 M _ (hAll.isProper_stage (ZFSet.mem_insert_of_mem _ hα))
-      (generic_upTo hG hα)).symm
+  stage_aleph1In_eq_of_proper hG hAll.proper hα
 
 /-- **Reflection of an increasing test.** An increasing definable test which is satisfied for each
 set of natural numbers of the last model at some stage is satisfied by one stage for all sets of
 natural numbers of an intermediate model. -/
-theorem exists_bound_reals (hAll : AllPic S) (hCH : CHIn M.carrier)
+theorem exists_bound_reals (hAll : CHStages S)
     {T : ZFSet.{u} → ZFSet.{u} → Prop}
     (hd : Definable2 (finalModel hG).carrier T)
     (hm : ∀ a, ∀ y y' : ZFSet.{u}, y ⊆ y' → T a y → T a y')
@@ -119,8 +123,9 @@ theorem exists_bound_reals (hAll : AllPic S) (hCH : CHIn M.carrier)
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hA : powersetIn (stage hG hρ).carrier ZFSet.omega ∈ (finalModel hG).carrier :=
     stage_subset hG hρ (powersetIn_mem omega_mem)
-  obtain ⟨y, hy, h'⟩ := exists_common_of_mono (ground_subset hG aleph2In_mem) (regular hG hAll hCH)
-    (first_lt hG hAll hCH) hA (small hG hAll hCH hρ hω (hasInjectionIn_refl hω)) hd
+  obtain ⟨y, hy, h'⟩ := exists_common_of_mono (ground_subset hG aleph2In_mem)
+    (regular_of_chStages hG hAll) (first_lt_of_chStages hG hAll) hA
+    (small_of_chStages hG hAll hρ hω (hasInjectionIn_refl hω)) hd
     (fun a _ y _ y' _ hyy ↦ hm a y y' hyy) fun a ha ↦ by
       obtain ⟨ha, hs⟩ := (mem_powersetIn omega_mem).mp ha
       exact h a ((mem_powersetIn omega_mem).mpr ⟨stage_subset hG hρ ha, hs⟩)
@@ -132,7 +137,7 @@ theorem exists_bound_reals (hAll : AllPic S) (hCH : CHIn M.carrier)
 model. Suppose that for each increasing definable test there is a stage with the property `C` which
 is closed under the test. Then there is a stage with the property `C` such that the restriction of
 `R` to the model of the stage is a splitting relation of being far there. -/
-theorem exists_stage_far_of_closed (hAll : AllPic S) (hCH : CHIn M.carrier) {R : ZFSet.{u}}
+theorem exists_stage_far_of_closed (hAll : CHStages S) {R : ZFSet.{u}}
     (hR : R ∈ (finalModel hG).carrier)
     (hF : IsFarOn ZFSet.omega (powersetIn (finalModel hG).carrier ZFSet.omega) R)
     (hsp : IsSplittingFarOn ZFSet.omega (powersetIn (finalModel hG).carrier ZFSet.omega) R)
@@ -159,7 +164,7 @@ theorem exists_stage_far_of_closed (hAll : AllPic S) (hCH : CHIn M.carrier) {R :
   have hAm {x β β' : ZFSet.{u}} (h : β ⊆ β') (h' : A x β) : A x β' := Appears.mono h' h
   have hAe {x : ZFSet.{u}} (hx : x ∈ P) : ∃ β ∈ κ, A x β :=
     let ⟨h, h'⟩ := (mem_powersetIn hωN).mp hx
-    appears hG hAll hCH hω (hasInjectionIn_refl hω) h h'
+    appears_of_chStages hG hAll hω (hasInjectionIn_refl hω) h h'
   -- The witnesses for the two properties.
   let T₁ (a b y : ZFSet.{u}) := ZFSet.pair a b ∈ R → ∃ C ∈ P, A C y ∧ ZFSet.pair a C ∈ R ∧
     ∃ D ∈ P, (∀ n ∈ ZFSet.omega, n ∈ D ↔ n ∉ C) ∧ ZFSet.pair D b ∈ R
@@ -191,14 +196,14 @@ theorem exists_stage_far_of_closed (hAll : AllPic S) (hCH : CHIn M.carrier) {R :
   let Q₂ (ρ y : ZFSet.{u}) := ∀ c ∈ P, A c ρ → T₂ c y
   have hQ₁ (ρ) (hρ : ρ ∈ κ) : ∃ y ∈ κ, Q₁ ρ y := by
     have hρN : ρ ∈ N := ground_subset hG (trans aleph2In_mem hρ)
-    refine exists_bound_reals hG hAll hCH (T := fun a y ↦ a ∈ P → ∀ b ∈ P, A b ρ → T₁ a b y)
+    refine exists_bound_reals hG hAll (T := fun a y ↦ a ∈ P → ∀ b ∈ P, A b ρ → T₁ a b y)
       (by zfdef [hA, hT₁]) (fun a y y' h h' ha b hb hbρ ↦ hm₁ a b y y' h (h' ha b hb hbρ))
       (fun a ha ↦ ?_) hρ |>.imp fun y h ↦ ⟨h.1, fun a ha haρ ↦ h.2 a ha haρ ha⟩
     have haN := trans hP ha
-    obtain ⟨y, hy, h⟩ := exists_bound_reals hG hAll hCH (T := T₁ a) (by zfdef [hT₁]) (hm₁ a)
+    obtain ⟨y, hy, h⟩ := exists_bound_reals hG hAll (T := T₁ a) (by zfdef [hT₁]) (hm₁ a)
       (he₁ a ha) hρ
     exact ⟨y, hy, fun _ ↦ h⟩
-  have hQ₂ (ρ) (hρ : ρ ∈ κ) : ∃ y ∈ κ, Q₂ ρ y := exists_bound_reals hG hAll hCH hT₂ hm₂ he₂ hρ
+  have hQ₂ (ρ) (hρ : ρ ∈ κ) : ∃ y ∈ κ, Q₂ ρ y := exists_bound_reals hG hAll hT₂ hm₂ he₂ hρ
   obtain ⟨α, hα, hαb, hαc, hαC⟩ := hC (fun ρ y ↦ Q₁ ρ y ∧ Q₂ ρ y)
     (by unfold Q₁ Q₂; zfdef [hA, hT₁, hT₂])
     (fun ρ hρ ↦ exists_and_of_mono hκo
@@ -260,7 +265,7 @@ theorem exists_stage_far_of_closed (hAll : AllPic S) (hCH : CHIn M.carrier) {R :
 
 /-- **A splitting relation of the last model is a splitting relation of some intermediate model**,
 and it is anticipated there. -/
-theorem exists_stage_far (hAll : AllPic S) (hCH : CHIn M.carrier) {ν : ZFSet.{u}}
+theorem exists_stage_far (hAll : CHStages S) {ν : ZFSet.{u}}
     (hν : Anticipates hG ν) {R : ZFSet.{u}} (hR : R ∈ (finalModel hG).carrier)
     (hRs : R ⊆ ZFSet.prod (powersetIn (finalModel hG).carrier ZFSet.omega)
       (powersetIn (finalModel hG).carrier ZFSet.omega))
@@ -270,7 +275,7 @@ theorem exists_stage_far (hAll : AllPic S) (hCH : CHIn M.carrier) {ν : ZFSet.{u
       let R' := decodeRel (stage hG hα).carrier α (val (upTo (S := S) α G) (apply ν α))
       R' ⊆ R ∧ IsFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R' ∧
         IsSplittingFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R' := by
-  obtain ⟨α, hα, hαb, hαR, h⟩ := exists_stage_far_of_closed hG hAll hCH hR hF hsp (hν R hR hRs)
+  obtain ⟨α, hα, hαb, hαR, h⟩ := exists_stage_far_of_closed hG hAll hR hF hsp (hν R hR hRs)
   exact ⟨α, hα, hαb, fun z hz ↦ ((hαR z).mp hz).1, h _ hαR⟩
 
 /-- **Free sequences in the last model.** Suppose that each anticipated splitting relation without
@@ -278,8 +283,7 @@ free sequences in the extensions by a branch of the tree receives a free sequenc
 iteration. Then in the last model every relation of being far which splits all infinite
 subsets of some infinite set has free sequences in all extensions by a branch of the tree. -/
 theorem farSequencesOverTree_finalModel (hAll : AllPic S) (hCH : CHIn M.carrier) {T ν : ZFSet.{u}}
-    (hTM : T ∈ M.carrier) (hTs : IsBinarySouslinTreeIn M.carrier T)
-    (hm : ClosedUnderMerging M.carrier T)
+    (hTM : T ∈ M.carrier) (hm : SelfTree.Patching T)
     (hTst : ∀ α (hα : α ∈ aleph2In M.carrier), IsBinarySouslinTreeIn (stage hG hα).carrier T)
     (hTN : IsBinarySouslinTreeIn (finalModel hG).carrier T) (hν : Anticipates hG ν)
     (hνc : ∀ α (hα : α ∈ aleph2In M.carrier),
@@ -293,7 +297,7 @@ theorem farSequencesOverTree_finalModel (hAll : AllPic S) (hCH : CHIn M.carrier)
       HasFreeSequenceOver (stage hG hα).carrier (finalModel hG).carrier R) :
     FarSequencesOverTree (finalModel hG) (ground_subset hG hTM) hTN := by
   refine farSequencesOverTree_of_splitting _ _ _ fun R hR hRs hF hsp b hb ↦ ?_
-  obtain ⟨α, hα, hαb, hsub, hF', hsp'⟩ := exists_stage_far hG hAll hCH hν hR hRs hF hsp
+  obtain ⟨α, hα, hαb, hsub, hF', hsp'⟩ := exists_stage_far hG (hAll.chStages hCH) hν hR hRs hF hsp
   let V := stage hG hα
   let N := finalModel hG
   let R' := decodeRel V.carrier α (val (upTo (S := S) α G) (apply ν α))
@@ -313,10 +317,7 @@ theorem farSequencesOverTree_finalModel (hAll : AllPic S) (hCH : CHIn M.carrier)
     have hbr := isBranch_of_isGeneric (ground_subset hG hTM) hTN hb
     have hbV : IsGeneric PV b :=
       IsBranch.isGeneric hTV (hTst α hα) ⟨hbr.subset, hbr.chain, hbr.down, h1 ▸ hbr.cofinal⟩
-    have hm' : ClosedUnderMerging V.carrier T := hm.mono hTM hTs
-      (proper_preserves_aleph1 M _ (hAll.isProper_stage (ZFSet.mem_insert_of_mem _ hα))
-        (generic_upTo hG hα))
-    have h' := h.all_branches V hTV (hTst α hα) hm' hR' hd hbV
+    have h' := h.all_branches V hTV (hTst α hα) hm hR' hd hbV
     refine h'.lift hVN (subset_genericExtension _ hbV.one_mem) ?_ h1 hsub
     exact genericExtension_subset_of_mem PV hbV.subset (N := (N.extend _ hb).carrier)
       (hVN.trans hNb) (genericSet_mem_genericExtension _ hb.toIsFilter)
@@ -327,8 +328,7 @@ theorem farSequencesOverTree_finalModel (hAll : AllPic S) (hCH : CHIn M.carrier)
 `ℵ₁` in the last model, then in each extension of the last model by a branch of the tree every
 splitting relation of being far has a free sequence of length `ω₁`. -/
 theorem splittingFarHasFreeSequenceIn_of_step (hAll : AllPic S) (hCH : CHIn M.carrier)
-    {T ν : ZFSet.{u}} (hTM : T ∈ M.carrier) (hTs : IsBinarySouslinTreeIn M.carrier T)
-    (hm : ClosedUnderMerging M.carrier T)
+    {T ν : ZFSet.{u}} (hTM : T ∈ M.carrier) (hm : SelfTree.Patching T)
     (hTst : ∀ α (hα : α ∈ aleph2In M.carrier), IsBinarySouslinTreeIn (stage hG hα).carrier T)
     (hTN : IsBinarySouslinTreeIn (finalModel hG).carrier T) (hν : Anticipates hG ν)
     (hνc : ∀ α (hα : α ∈ aleph2In M.carrier),
@@ -344,7 +344,7 @@ theorem splittingFarHasFreeSequenceIn_of_step (hAll : AllPic S) (hCH : CHIn M.ca
     (hb : IsGeneric (souslinTreePoset T (ground_subset hG hTM) hTN) b) :
     SplittingFarHasFreeSequenceIn ((finalModel hG).extend _ hb).carrier :=
   splittingFarHasFreeSequenceIn_extend _ _ _ ht
-    (farSequencesOverTree_finalModel hG hAll hCH hTM hTs hm hTst hTN hν hνc hstep) hb
+    (farSequencesOverTree_finalModel hG hAll hCH hTM hm hTst hTN hν hνc hstep) hb
 
 end StageReflect
 

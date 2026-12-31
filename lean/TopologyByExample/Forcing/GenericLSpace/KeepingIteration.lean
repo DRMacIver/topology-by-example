@@ -19,11 +19,11 @@ Let `Y` be a set of tight approximation systems in the ground model. Consider a 
 iteration of length `ω₂` in which each order belongs to the class of orders for `Y` or has a
 countable colouring with compatible conditions in each colour. Then the systems are tight at all
 stages. If each name for an order in the class is used, then in the final model a ccc poset of size
-at most `ℵ₁` which has countable traces and keeps the systems has filters which meet `ℵ₁` given
+at most `ℵ₁` which has uniform families and keeps the systems has filters which meet `ℵ₁` given
 dense sets.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and extended by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -97,18 +97,15 @@ theorem KeepsSystems.allTight (hB : B.KeepsSystems J Y) (hY : IsSystems M.carrie
     exact keeps_of_linked (hC.mono hs h1) hβt hc hcf hcl
 
 /-- **Martin's axiom for the class.** Suppose that the iteration uses each name for an order in the
-class. In the final model a ccc poset of size at most `ℵ₁` which has countable traces and keeps the
+class. In the final model a ccc poset of size at most `ℵ₁` which has uniform families and keeps the
 systems has a filter which meets any `ℵ₁` given dense sets. -/
 theorem KeepsSystems.exists_filter (hB : B.KeepsSystems J Y) (hY : IsSystems M.carrier J Y)
     (ht : AllTight M.carrier J Y)
-    (hhit : ∀ F ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier,
-      (∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α →
-        FSBook.Always M B.mem B.func InClass (ZFSet.pair J Y) F hα) →
-      ∃ α ∈ aleph2In M.carrier, α₀ ∈ α ∧ apply B.f α = F)
+    (hhit : B.SchedulesNames InClass (ZFSet.pair J Y))
     {G : Set ZFSet.{u}} (hG : IsGeneric (B.poset B.index_top) G)
     {Q : ForcingPoset (M.extend _ hG).carrier}
     (hQ : HasInjectionIn (M.extend _ hG).carrier Q.P (aleph1In (M.extend _ hG).carrier))
-    (hQc : HasCCC (M.extend _ hG).carrier Q) (hQt : HasCountableTraces (M.extend _ hG).carrier Q)
+    (hQc : HasCCC (M.extend _ hG).carrier Q) (hQt : HasUniformFamilies (M.extend _ hG).carrier Q)
     (hQk : ∀ U A P, ZFSet.pair U (ZFSet.pair A P) ∈ Y → KeepsSystem Q J U A P)
     {𝒟 : ZFSet.{u}} (h𝒟 : 𝒟 ∈ (M.extend _ hG).carrier)
     (h𝒟i : HasInjectionIn (M.extend _ hG).carrier 𝒟 (aleph1In (M.extend _ hG).carrier))

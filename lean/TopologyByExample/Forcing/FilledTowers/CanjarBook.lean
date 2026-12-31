@@ -9,9 +9,8 @@ public import TopologyByExample.Forcing.CanjarQSet.Book
 public import TopologyByExample.Forcing.FilledTowers.Book
 public import TopologyByExample.Forcing.FilledTowers.Order
 public import TopologyByExample.Forcing.QSetIteration.Bookkeeping
-import TopologyByExample.Forcing.FilledTowers.FreeBook
 import TopologyByExample.Forcing.FilledTowers.NiceBook
-import TopologyByExample.Forcing.SouslinFree.Ground
+import TopologyByExample.Forcing.FilledTowers.Schedule
 
 /-!
 # Tower forcings and ultrafilter posets
@@ -21,8 +20,8 @@ forcings with the posets given by ultrafilters which keep the family unbounded w
 model of the continuum hypothesis these posets can be used at all stages which are not used by
 tower forcings. Over a model of GCH the iteration can also use all nice relations.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -42,18 +41,8 @@ theorem exists_canjar_book (h : Input M₀ M d A) (hCH : CHIn M.carrier)
     ∃ B : Book M, IsTower D B ∧
       ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, β ∉ D.T → CompatibleAt B d A hβ := by
   obtain ⟨Ψ, hΨ, p, hp, h, hex⟩ := h.exists_formula hCH
-  obtain ⟨B, ht, hB⟩ := exists_free_book ok hΨ hp (empty_mem M.carrier)
-    (fun α F h ↦ (ZFSet.notMem_empty _ h).elim) (A := fun _ _ _ ↦ True) (by
-      have h : Definable1 M.carrier fun α : ZFSet.{u} ↦ α ∈ aleph2In M.carrier := 
-        ((PureDelta0.mem 0 1).toDefinable1 (M := M.carrier) [aleph2In M.carrier]
-          (by simp [aleph2In_mem])).of_iff fun _ _ ↦ Iff.rfl
-      have h' : Definable1 M.carrier fun F : ZFSet.{u} ↦ F ∈ fsNicePreorders M.carrier :=
-        ((PureDelta0.mem 0 1).toDefinable1 (M := M.carrier) [fsNicePreorders M.carrier]
-          (by simp [fsNicePreorders_mem])).of_iff fun _ _ ↦ Iff.rfl
-      exact ((h.reindex fun _ ↦ 0).and (h'.reindex fun _ ↦ 2)).of_iff fun _ _ ↦
-        ⟨fun h ↦ ⟨h.1, h.2, trivial⟩, fun h ↦ ⟨h.1, h.2.1⟩⟩) hex
-  exact ⟨B, ht, fun β hβ hT ↦ (h B β hβ).mpr ((hB β hβ hT).resolve_left fun h ↦
-    ZFSet.notMem_empty _ h.1).2⟩
+  obtain ⟨B, ht, hb⟩ := exists_default_book ok (Book.followable_has hΨ hp hex)
+  exact ⟨B, ht, fun β hβ hn ↦ (h B β hβ).mpr (hb β hβ hn).choose_spec.2⟩
 
 /-- Over a model of GCH there is an iteration with tower forcings at the stages which are not
 successors, and nice relations and labelled stages at the others. It returns to every name of a
@@ -69,7 +58,7 @@ theorem exists_nice_canjar_book (h : Input M₀ M d A) (hGCH : GCHIn M.carrier)
       ∀ γ ∈ aleph2In M.carrier, ∃ α, ∃ hα : α ∈ aleph2In M.carrier,
         γ ∈ α ∧ CompatibleAt B d A hα := by
   obtain ⟨Ψ, hΨ, p, hp, h', hex⟩ := h.exists_formula (gchIn_implies_chIn hGCH)
-  obtain ⟨B, ht, hB, hR, hB'⟩ := exists_nice_or_book hGCH s (h.niceParams_mem hI) h.index ok hDT hΨ
+  obtain ⟨B, ht, hB, hR, hB'⟩ := exists_nice_or_book hGCH s (h.niceParams_mem hI) ok hDT hΨ
     hp hex
   refine ⟨B, ht, fun β hβ hT ↦ (hB β hβ hT).imp_right (h' B β hβ).mpr, hR, fun γ hγ ↦ ?_⟩
   obtain ⟨α, hα, hγα, h⟩ := hB' γ hγ

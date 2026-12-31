@@ -57,8 +57,8 @@ iterand is one of the iterands of the alternation or is totally proper, that the
 conditions are small, and that Laver forcing is used arbitrarily late. Then `𝔰 = ℵ₁` and Borel's
 conjecture hold in the last model. -/
 theorem splitting_and_borel_of_totallyProper (hK : SplittingKeeps.{u}) (hCH : CHIn M.carrier)
-    (hD : IsMeasured M U D) {s : ZFSet.{u}} {hs : Width M.carrier Num.s' s}
-    (hF : F.E = fullDescribed D hs) (hAll : AllPic S)
+    (hD : IsMeasured M U D)
+    (hF : F.E = fullDescribed D) (hAll : AllPic S)
     (hB : Iterand.HasSmallNames S)
     (hstage : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
       (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) K),
@@ -123,7 +123,7 @@ theorem exists_qSet_measured_pointFamiliesFreeIn :
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
   have hCH := hM.ch
   obtain ⟨J, hJ⟩ := exists_isFreeing M
-  obtain ⟨U, D, F, s, hs, hD, hF⟩ := MeasuredModel.exists_isMeasured hCH
+  obtain ⟨U, D, F, hD, hF⟩ := MeasuredModel.exists_isMeasured hCH
   obtain ⟨b, hb, hB, hfree⟩ := exists_splitsFreeStages (hM.gch rfl)
   obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
   have hT := isLocalizing_withTrees hb hk

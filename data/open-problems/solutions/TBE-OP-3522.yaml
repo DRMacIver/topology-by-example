@@ -1,0 +1,38 @@
+problem_id: TBE-OP-3522
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3522.not_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Under CH a full Michael tower is a Tychonoff γ-space. Its function space is strictly
+      Fréchet and hence has α₂, giving the Ramsey property by TBE-OP-3191. The first-hit
+      tests refute α₁.₅ for that function space. The passage from γ-covers to selections
+      uses joint work with Lucas Wiman. A counterexample was already known: M. Sakai, The
+      Ramsey property for C_p(X), Acta Math. Hungar. 128 (2010), 96–105, shows that α₁ and
+      α₁.₅ agree for C_p(X) and that α₂ is the Ramsey property there, so the set of reals
+      constructed under 𝔱 = 𝔟 by M. Scheepers, C_p(X) and Arhangel'skii's α_i-spaces,
+      Topology Appl. 89 (1998), 265–275, answers the question negatively. This is stated in
+      Sakai's survey in RIMS Kôkyûroku 1681 (2010), 38–41. The example here is different.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3522.of_laver
+    forcing_declaration: TopologyByExample.Forcing.laverPrinciplesIndependentOfZFC
+    points: 30
+    notes: >-
+      Under the Laver principles use the equivalence of the Ramsey property with α₂ on these
+      function spaces from TBE-OP-3191, due to M. Sakai. The implication from α₂ to α₁ is
+      due to A. Dow, Two classes of Fréchet–Urysohn spaces, Proc. Amer. Math. Soc. 108
+      (1990), 241–247. With the general implications from α₁ to α₁.₅ to α₂ it gives the
+      equivalence. Together with the CH example this settles both consistency directions.

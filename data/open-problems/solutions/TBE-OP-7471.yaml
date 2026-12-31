@@ -1,0 +1,13 @@
+problem_id: TBE-OP-7471
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BiconnectedGraphs.op7471
+points: 30
+notes: >-
+  Use a nonseparable normed target of size at most the continuum. Testing cuts on lines
+  through pairs of points suffices to obtain a connected graph. Density transfers the
+  uncountable disjoint family of balls to the graph.

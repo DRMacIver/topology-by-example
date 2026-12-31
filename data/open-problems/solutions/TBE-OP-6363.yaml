@@ -1,0 +1,17 @@
+problem_id: TBE-OP-6363
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Motion.Reserve.op6363
+points: 60
+notes: >-
+  Start the construction for TBE-OP-11501 with the action on two points, recording this
+  action by a Boolean coordinate on each new point. The initial transposition extends to a
+  fixed-point-free homeomorphism. Making every subset of the reserve closed destroys
+  compactness and preserves the countable periodic group and strong local homogeneity.
+  Deleting all but at most one point of the reserve from an open set gives compact open
+  neighbourhoods. Periodicity then gives continuous group operations in the compact-open
+  topology.

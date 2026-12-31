@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3945
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeAction.not_op3945
+points: 60
+notes: >-
+  Let ℤ^ℕ act on itself by translation. Give the abstract free group the finest group
+  topology making the generator map and the action continuous. Discrete finite projections
+  separate words and recover the alphabet topology. The integer-valued function that starts
+  at coordinate zero and twice takes the absolute value of the entry as the next index lifts
+  continuously to the Markov free group. Joint continuity would force all sufficiently small
+  translates of that function to be equicontinuous at every point. A translation supported
+  on one high coordinate can force a lookup arbitrarily far out. Thus the canonical
+  bijection is not open. Both groups in this example are algebraically free, leaving
+  TBE-OP-4176 open.

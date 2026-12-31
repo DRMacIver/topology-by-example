@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Iteration.Mix
 public import TopologyByExample.Forcing.NoNewReals.Base
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Mixing conditions with control in both directions
@@ -17,8 +18,8 @@ equivalent to these `e`: densely below `s` there is some `t` such that, for cond
 `w ↾ b ≤ t`, being below `q` is the same as being below `e`, provided that the domain of `w` is
 large enough.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -107,39 +108,24 @@ private theorem below_mixture {hb : b ∈ insert κ κ}
 /-- The function `p ↦ pad o C b p` on a set of conditions. -/
 private theorem definable_pad (ho : o ∈ M.carrier) (hC : C ∈ M.carrier) (hb : b ∈ M.carrier) :
     Definable2 M.carrier (fun p y ↦ y = pad o C b p) := by
-  have hR : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 ⊆ ρ 1 ∧
-      (∀ z ∈ ρ 1, z ∈ ρ 0 ∨ ∃ ξ τ, z = ZFSet.pair ξ τ ∧ ξ ∈ ρ 3 ∧ ξ ∉ ρ 4 ∧ ξ ∉ dom (ρ 0) ∧
-        τ = ρ 2) ∧ ∀ ξ ∈ ρ 3, ξ ∉ ρ 4 → ξ ∈ dom (ρ 0) ∨ ZFSet.pair ξ (ρ 2) ∈ ρ 1) :=
-    (PureDelta0.subset 0 1).and ((PureDelta0.ball 1 ((PureDelta0.mem 0 1).or (.bex_pair 0
-      ((PureDelta0.mem 1 6).and ((PureDelta0.mem 1 7).not.and ((PureDelta0.mem_dom 1 3).not.and
-        (PureDelta0.eq 0 5))))))).and (.ball 3 ((PureDelta0.mem 0 5).not.imp
-          ((PureDelta0.mem_dom 0 1).or (PureDelta0.pair_mem 0 3 2)))))
-  refine (hR.toDefinable2 (M := M.carrier) [o, C, b] (by simp [ho, hC, hb])).of_iff
-    fun ρ _ ↦ ?_
-  generalize ρ 0 = p, ρ 1 = y
-  change (p ⊆ y ∧ (∀ z ∈ y, z ∈ p ∨ ∃ ξ τ, z = ZFSet.pair ξ τ ∧ ξ ∈ C ∧ ξ ∉ b ∧ ξ ∉ dom p ∧
-        τ = o) ∧ ∀ ξ ∈ C, ξ ∉ b → ξ ∈ dom p ∨ ZFSet.pair ξ o ∈ y) ↔ _
-  constructor
-  · rintro ⟨h₁, h₂, h₃⟩
-    ext z
-    constructor
-    · intro hz
-      rcases h₂ z hz with h | ⟨ξ, τ, rfl, hC, hb, hd, rfl⟩
-      exacts [ZFSet.mem_union.mpr (.inl h), pair_mem_pad.mpr (.inr ⟨hC, hb, hd, rfl⟩)]
-    · intro hz
-      rcases ZFSet.mem_union.mp hz with h | h
-      · exact h₁ h
-      · obtain ⟨-, ξ, τ, rfl, -⟩ := ZFSet.mem_sep.mp h
-        rcases pair_mem_pad.mp hz with h | ⟨hC, hb, hd, rfl⟩
-        exacts [h₁ h, (h₃ ξ hC hb).resolve_left hd]
-  · rintro rfl
-    refine ⟨fun z hz ↦ ZFSet.mem_union.mpr (.inl hz), fun z hz ↦ ?_, fun ξ hC hb ↦ ?_⟩
-    · rcases ZFSet.mem_union.mp hz with h | h
-      · exact .inl h
-      · obtain ⟨-, ξ, τ, rfl, -⟩ := ZFSet.mem_sep.mp h
-        exact (pair_mem_pad.mp hz).imp_right fun h ↦ ⟨ξ, τ, rfl, h⟩
-    · by_cases hd : ξ ∈ dom p
-      exacts [.inl hd, .inr (pair_mem_pad.mpr (.inr ⟨hC, hb, hd, rfl⟩))]
+  let T := restrict o C
+  let A (p z : ZFSet.{u}) := ∃ ξ τ, z = ZFSet.pair ξ τ ∧ ξ ∉ b ∧ ξ ∉ dom p
+  have hT := restrict_mem ho hC
+  have ha : Definable2 M.carrier A :=
+    ((PureDelta0.bex_pair 1 ((PureDelta0.mem 1 4).not.and
+      (PureDelta0.mem_dom 1 2).not)).toDefinable2 (M := M.carrier) [b] (by simp [hb])).of_iff
+        fun _ _ ↦ Iff.rfl
+  have h : Definable2 M.carrier fun p y ↦ p ⊆ y ∧
+      (∀ z ∈ y, z ∈ p ∨ z ∈ T ∧ A p z) ∧ ∀ z ∈ T, A p z → z ∈ y := by
+    change T ∈ M.carrier at hT
+    zfdef [ha]
+  refine h.of_iff fun ρ _ ↦ ⟨fun ⟨h₁, h₂, h₃⟩ ↦ ZFSet.ext fun z ↦ ?_, fun e ↦ ?_⟩
+  · rw [pad, ZFSet.mem_union, ZFSet.mem_sep]
+    exact ⟨h₂ z, fun h ↦ h.elim (fun hz ↦ h₁ hz) fun hz ↦ h₃ z hz.1 hz.2⟩
+  · rw [e]
+    exact ⟨fun _ hz ↦ ZFSet.mem_union.mpr (.inl hz),
+      fun _ hz ↦ (ZFSet.mem_union.mp hz).imp_right ZFSet.mem_sep.mp,
+      fun _ hz hu ↦ ZFSet.mem_union.mpr (.inr (ZFSet.mem_sep.mpr ⟨hz, hu⟩))⟩
 
 /-- **Mixing.** Conditions from a countable set `Y`, given densely below the condition `s` of the
 stage `b`, are combined to one condition with the initial segment `s`. -/
@@ -179,7 +165,7 @@ theorem exists_mix (ho : TopName S o) (hb : b ∈ insert κ κ) (hs : s ∈ (ful
   have hAe (a) (ha : a ∈ A) : P.Le a s ∧ ∃ e ∈ Y, R a e := (ZFSet.mem_sep.mp (hAW ha)).2
   have hpad (e) (he : e ∈ Y) := pad_le ho hC hCκ hCc hb (hYP e he).1
   -- the padded conditions
-  have hpd := definable_pad ho.1 hC hbM
+  have hpd := definable_pad ho.mem hC hbM
   obtain ⟨Y', hY', hYm⟩ := replacement_of_definable hpd hY fun e he ↦
     ⟨_, ⟨ht (full S).P_mem (hpad e he).mem_left, rfl⟩, fun _ h ↦ h.2⟩
   have hY'm (y) : y ∈ Y' ↔ ∃ e ∈ Y, y = pad o C b e := by
@@ -203,7 +189,8 @@ theorem exists_mix (ho : TopName S o) (hb : b ∈ insert κ κ) (hs : s ∈ (ful
   have hfa (a) (ha : a ∈ A) : ∃ e ∈ Y, R a e ∧ apply f a = pad o C b e :=
     hfR a _ (pair_apply_mem (isFunction_of_isFunc hff) ((dom_eq_of_isFunc hff).symm ▸ ha))
   have hdf (e) (he : e ∈ Y) (x) : x ∈ dom (pad o C b e) ↔ x ∈ dom e ∨ (x ∈ C ∧ x ∉ b) :=
-    mem_dom_pad
+    mem_dom_pad.trans (or_congr_right (and_congr_right fun hx ↦
+      ⟨And.left, fun h ↦ ⟨h, ho.dom_subset (hCκ hx)⟩⟩))
   have H : CSIterMix.Data S hb (ZFSet.mem_insert κ κ) s A f := by
     refine ⟨stage_subset S hb, hsP, hA, isCountableIn_of_subset (ran_mem hf) hY' ?_ hY'c, hAa,
       fun t hts ↦ ?_, hf, ⟨fun z hz ↦ ?_, hff.2⟩, fun a ha ↦ ?_⟩

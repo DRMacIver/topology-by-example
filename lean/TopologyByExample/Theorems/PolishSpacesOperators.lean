@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.Product
 public import TopologyByExample.Theorems.PolishSpacesCore
+import TopologyByExample.Theorems.PuncturedProducts
 
 /-!
 # Operator transfer theorems for Polish-space properties
@@ -1312,57 +1313,6 @@ theorem prod_not_embeddableInRealLine_of_right [Nonempty X] (h : ¬EmbeddableInR
     (Homeomorph.embeddableInRealLine_iff (Homeomorph.prodComm X Y)).1 inferInstance
   exact prod_not_embeddableInRealLine_of_left (X := Y) (Y := X) h inferInstance
 
-/-- Private helper: deleting a single point from the product of two non-subsingleton preconnected
-sets leaves a preconnected set. -/
-private theorem isPreconnected_prod_diff_singleton {S : Set X} {T : Set Y}
-    (hS : IsPreconnected S) (hT : IsPreconnected T)
-    {a b : X} (ha : a ∈ S) (hb : b ∈ S) (hab : a ≠ b)
-    {c d : Y} (hc : c ∈ T) (hd : d ∈ T) (hcd : c ≠ d)
-    (p₀ : X × Y) : IsPreconnected ((S ×ˢ T) \ {p₀}) := by
-  have hx₁ : ∃ x₁ ∈ S, x₁ ≠ p₀.1 := by
-    by_cases h1 : a = p₀.1
-    · exact ⟨b, hb, fun h2 ↦ hab (h1.trans h2.symm)⟩
-    · exact ⟨a, ha, h1⟩
-  have hy₁ : ∃ y₁ ∈ T, y₁ ≠ p₀.2 := by
-    by_cases h1 : c = p₀.2
-    · exact ⟨d, hd, fun h2 ↦ hcd (h1.trans h2.symm)⟩
-    · exact ⟨c, hc, h1⟩
-  obtain ⟨x₁, hx₁S, hx₁ne⟩ := hx₁
-  obtain ⟨y₁, hy₁T, hy₁ne⟩ := hy₁
-  let base : X × Y := (x₁, y₁)
-  have hbase_mem : base ∈ (S ×ˢ T) \ {p₀} :=
-    ⟨⟨hx₁S, hy₁T⟩, fun heq ↦ hx₁ne (congrArg Prod.fst heq)⟩
-  have hcol : ∀ x ∈ S, x ≠ p₀.1 → IsPreconnected ({x} ×ˢ T) ∧ ({x} ×ˢ T) ⊆ (S ×ˢ T) \ {p₀} :=
-    fun x hxS hxne ↦
-      ⟨isPreconnected_singleton.prod hT, fun p ⟨hpx, hpT⟩ ↦
-        ⟨⟨(mem_singleton_iff.1 hpx) ▸ hxS, hpT⟩,
-         fun heq ↦ hxne ((mem_singleton_iff.1 hpx).symm.trans (congrArg Prod.fst heq))⟩⟩
-  have hrow : ∀ y ∈ T, y ≠ p₀.2 → IsPreconnected (S ×ˢ {y}) ∧ (S ×ˢ {y}) ⊆ (S ×ˢ T) \ {p₀} :=
-    fun y hyT hyne ↦
-      ⟨hS.prod isPreconnected_singleton, fun p ⟨hpS, hpy⟩ ↦
-        ⟨⟨hpS, (mem_singleton_iff.1 hpy) ▸ hyT⟩,
-         fun heq ↦ hyne ((mem_singleton_iff.1 hpy).symm.trans (congrArg Prod.snd heq))⟩⟩
-  have hchain : ∀ p ∈ (S ×ˢ T) \ {p₀},
-      ∃ C : Set (X × Y), IsPreconnected C ∧ C ⊆ (S ×ˢ T) \ {p₀} ∧ p ∈ C ∧ base ∈ C := by
-    rintro ⟨x, y⟩ ⟨⟨hxS, hyT⟩, hne⟩
-    by_cases hx0 : x = p₀.1
-    · have hy0 : y ≠ p₀.2 := fun hy0 ↦ hne (Prod.ext hx0 hy0)
-      obtain ⟨hr_c, hr_sub⟩ := hrow y hyT hy0
-      obtain ⟨hc_c, hc_sub⟩ := hcol x₁ hx₁S hx₁ne
-      refine ⟨(S ×ˢ {y}) ∪ ({x₁} ×ˢ T), hr_c.union (x₁, y) ⟨hx₁S, rfl⟩ ⟨rfl, hyT⟩ hc_c,
-        union_subset hr_sub hc_sub, Or.inl ⟨hxS, rfl⟩, Or.inr ⟨rfl, hy₁T⟩⟩
-    · obtain ⟨hc_c, hc_sub⟩ := hcol x hxS hx0
-      obtain ⟨hr_c, hr_sub⟩ := hrow y₁ hy₁T hy₁ne
-      refine ⟨({x} ×ˢ T) ∪ (S ×ˢ {y₁}), hc_c.union (x, y₁) ⟨rfl, hy₁T⟩ ⟨hxS, rfl⟩ hr_c,
-        union_subset hc_sub hr_sub, Or.inl ⟨rfl, hyT⟩, Or.inr ⟨hx₁S, rfl⟩⟩
-  intro U V hUo hVo hcov ⟨p, hp, hpU⟩ ⟨q, hq, hqV⟩
-  obtain ⟨Cp, hCpc, hCpsub, hpCp, hbaseCp⟩ := hchain p hp
-  obtain ⟨Cq, hCqc, hCqsub, hqCq, hbaseCq⟩ := hchain q hq
-  have hU_union : IsPreconnected (Cp ∪ Cq) := hCpc.union base hbaseCp hbaseCq hCqc
-  obtain ⟨z, hz, hzUV⟩ := hU_union U V hUo hVo ((union_subset hCpsub hCqsub).trans hcov)
-    ⟨p, Or.inl hpCp, hpU⟩ ⟨q, Or.inr hqCq, hqV⟩
-  exact ⟨z, (union_subset hCpsub hCqsub) hz, hzUV⟩
-
 /-- If neither `X` nor `Y` is totally path-disconnected, then `X × Y` does not embed in `ℝ`. -/
 theorem prod_not_embeddableInRealLine_of_not_tpd (hX : ¬TotallyPathDisconnectedSpace X)
     (hY : ¬TotallyPathDisconnectedSpace Y) : ¬EmbeddableInRealLine (X × Y) := by
@@ -1408,7 +1358,7 @@ theorem prod_not_embeddableInRealLine_of_not_tpd (hX : ¬TotallyPathDisconnected
         · exact ⟨q₃, hq₃, q₂, hq₂, q₁, hq₁, h32lt, h21lt⟩
   obtain ⟨u, hu, v, hv, w, hw, huv, hvw⟩ := hmid
   have hconn : IsPreconnected ((S ×ˢ T) \ {v}) :=
-    isPreconnected_prod_diff_singleton hS hT ha hb hab hc hd hcd v
+    isPreconnected_prod_sdiff_singleton hS hT ⟨a, ha, b, hb, hab⟩ ⟨c, hc, d, hd, hcd⟩ v
   have himg_conn : IsPreconnected (f '' ((S ×ˢ T) \ {v})) :=
     hconn.image f hf.continuous.continuousOn
   have hu_mem : f u ∈ f '' ((S ×ˢ T) \ {v}) :=

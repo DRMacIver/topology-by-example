@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CreatureQSet.Step
 public import TopologyByExample.Forcing.Model.Sections
+import Mathlib.Order.Filter.Finite
 
 /-!
 # Fusion in countable elementary submodels
@@ -17,8 +18,8 @@ there is a sequence of such steps in `N` whose intersection is a condition. The 
 function which chooses the steps, and a relation which gives, for the sequence of steps chosen for
 all levels, a countable ordinal such that the functions with larger index are almost never fixed.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -113,20 +114,20 @@ private theorem exists_choice (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (h
     (hC : C ∈ V) (hΓ : Γ ∈ V) : ∃ 𝔉 ∈ V,
       ZFSet.IsFunc (ZFSet.prod (D.descriptions V T Y C) ZFSet.omega) (D.conds V T Y) 𝔉 ∧
       ∀ S ∈ D.conds V T Y, ∀ a ∈ powersetIn V (aleph1In M), ∀ n : ℕ, ∀ c ∈ C, ∀ l : ℕ,
-        (∃ S' ∈ V, D.Step T Y S a n l S' ∧ ZFSet.pair c (ZFSet.pair (zfNat l) S') ∈ Γ) →
+        (∃ S' ∈ V, D.Layer T Y S a n l S' ∧ ZFSet.pair c (ZFSet.pair (zfNat l) S') ∈ Γ) →
         ∃ S', ZFSet.pair (ZFSet.pair (ZFSet.pair S (ZFSet.pair a (ZFSet.pair (zfNat n) c)))
             (zfNat l)) S' ∈ 𝔉 ∧
-          D.Step T Y S a n l S' ∧ ZFSet.pair c (ZFSet.pair (zfNat l) S') ∈ Γ := by
+          D.Layer T Y S a n l S' ∧ ZFSet.pair c (ZFSet.pair (zfNat l) S') ∈ Γ := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hCV := D.conds_mem hMV hT hY
   have hAV : powersetIn V (aleph1In M) ∈ V := powersetIn_mem (hMV aleph1In_mem)
-  have hst := definable_stepOn (D := D) hMV hT hY
+  have hst := definable_layerOn (D := D) hMV hT hY
   let R (z S' : ZFSet.{u}) : Prop := ∀ S ∈ D.conds V T Y, ∀ a ∈ powersetIn V (aleph1In M),
     ∀ n ∈ ZFSet.omega.{u}, ∀ c ∈ C, ∀ l ∈ ZFSet.omega.{u},
       z = ZFSet.pair (ZFSet.pair S (ZFSet.pair a (ZFSet.pair n c))) l →
-        (∃ S₁ ∈ D.conds V T Y, D.StepOn V T Y S a n l S₁ ∧
+        (∃ S₁ ∈ D.conds V T Y, D.LayerOn V T Y S a n l S₁ ∧
           ZFSet.pair c (ZFSet.pair l S₁) ∈ Γ) →
-        D.StepOn V T Y S a n l S' ∧ ZFSet.pair c (ZFSet.pair l S') ∈ Γ
+        D.LayerOn V T Y S a n l S' ∧ ZFSet.pair c (ZFSet.pair l S') ∈ Γ
   have hR : Definable2 V R := by
     unfold R
     zfdef [hst]
@@ -135,7 +136,7 @@ private theorem exists_choice (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (h
   obtain ⟨𝔉, h𝔉, h𝔉f, h𝔉s⟩ := exists_selector_of_definable
     (prod_mem (descriptions_mem (D := D) hMV hT hY hC) hω) hCV hR fun z hz ↦ by
       by_cases h : ∃ S a n c l S₁, z = ZFSet.pair (ZFSet.pair S (ZFSet.pair a (ZFSet.pair n c))) l ∧
-          S₁ ∈ D.conds V T Y ∧ D.StepOn V T Y S a n l S₁ ∧ ZFSet.pair c (ZFSet.pair l S₁) ∈ Γ
+          S₁ ∈ D.conds V T Y ∧ D.LayerOn V T Y S a n l S₁ ∧ ZFSet.pair c (ZFSet.pair l S₁) ∈ Γ
       · obtain ⟨S, a, n, c, l, S₁, rfl, hS₁, h1, h2⟩ := h
         refine ⟨S₁, hS₁, fun S' _ a' _ n' _ c' _ l' _ he _ ↦ ?_⟩
         obtain ⟨he₁, rfl⟩ := ZFSet.pair_inj.mp he
@@ -153,10 +154,10 @@ private theorem exists_choice (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (h
     ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hS, ZFSet.pair_mem_prod.mpr ⟨ha,
       ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega n, hc⟩⟩⟩, zfNat_mem_omega l⟩
   have h := h𝔉s _ hz S hS a ha _ (zfNat_mem_omega n) c hc _ (zfNat_mem_omega l) rfl
-    ⟨S₁, (mem_conds_of_valid hMV hv).mpr ⟨hS₁V, h1.cond⟩, (stepOn_iff hv hMV hSt).mpr ⟨hS₁V, h1⟩,
+    ⟨S₁, (mem_conds_of_valid hMV hv).mpr ⟨hS₁V, h1.cond⟩, (layerOn_iff hv hMV hSt).mpr ⟨hS₁V, h1⟩,
       h2⟩
   exact ⟨_, pair_apply_mem (isFunction_of_isFunc h𝔉f) ((dom_eq_of_isFunc h𝔉f).symm ▸ hz),
-    ((stepOn_iff hv hMV hSt).mp h.1).2, h.2⟩
+    ((layerOn_iff hv hMV hSt).mp h.1).2, h.2⟩
 
 /-- The assignment given by the chosen conditions. -/
 private def stepLabels (D : Params M) (V : Set ZFSet.{u}) [TransitiveModel V]
@@ -243,6 +244,109 @@ private theorem exists_bounds (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (h
         fun hy ↦ (hKi y (trans (hK hz) hy)).mpr (ZFSet.mem_sep.mp hy)⟩
     exact this ▸ misses_iff.mp h
 
+/-- Make one choice for every description and starting level. Choices from the
+submodel remain in it, and points indexed above it eventually avoid the fixed
+values, uniformly in the starting level up to the current level. -/
+private theorem exists_choice_param (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V)
+    (hC : C ∈ V) (hΓ : Γ ∈ V) : ∃ π ∈ V, ∀ θ N, Model V θ N → π ∈ N → ∃ 𝔉 ∈ V,
+      ZFSet.IsFunc (ZFSet.prod (D.descriptions V T Y C) ZFSet.omega) (D.conds V T Y) 𝔉 ∧
+      (∀ S ∈ D.conds V T Y, ∀ a ∈ powersetIn V (aleph1In M), ∀ n : ℕ, ∀ c ∈ C, ∀ l : ℕ,
+        (∃ S' ∈ V, D.Layer T Y S a n l S' ∧ ZFSet.pair c (ZFSet.pair (zfNat l) S') ∈ Γ) →
+        ∃ S', ZFSet.pair (ZFSet.pair (ZFSet.pair S (ZFSet.pair a (ZFSet.pair (zfNat n) c)))
+            (zfNat l)) S' ∈ 𝔉 ∧
+          D.Layer T Y S a n l S' ∧ ZFSet.pair c (ZFSet.pair (zfNat l) S') ∈ Γ) ∧
+      (∀ {z S' : ZFSet.{u}} {l : ℕ}, z ∈ N ∩ D.descriptions V T Y C →
+        ZFSet.pair (ZFSet.pair z (zfNat l)) S' ∈ 𝔉 → S' ∈ N) ∧
+      ∀ z ∈ N ∩ D.descriptions V T Y C, ∀ α ∈ aleph1In M, Model.height V N ⊆ α →
+        ∀ᶠ j : ℕ in Filter.atTop,
+          Misses D.x α (D.fixedValues T (D.stepLabels V T Y 𝔉 z)) (zfNat j) := by
+  have hCV := D.conds_mem hMV hT hY
+  obtain ⟨𝔉, h𝔉V, h𝔉, h𝔉s⟩ := exists_choice (D := D) hv hMV hT hY hC hΓ
+  have hfn := isFunction_of_isFunc h𝔉
+  let I := D.descriptions V T Y C
+  have hI : I ∈ V := descriptions_mem hMV hT hY hC
+  obtain ⟨Ξ, hΞ, hΞe, hΞs⟩ := exists_bounds hv hMV hT hY hI h𝔉V h𝔉
+  refine ⟨ZFSet.pair 𝔉 (ZFSet.pair Ξ (D.conds V T Y)), pair_mem h𝔉V (pair_mem hΞ hCV),
+    fun θ N hN hπ ↦ ?_⟩
+  obtain ⟨h𝔉N, hπ'⟩ := hN.unpair hπ
+  obtain ⟨hΞN, hCN⟩ := hN.unpair hπ'
+  have hωN : ZFSet.omega ⊆ N :=
+    elemSubmodel_omega_subset hN.mem hN.regular hN.omega hN.elem.2.2 ⟨_, hCN⟩
+  have hnN (n : ℕ) : zfNat.{u} n ∈ N := hωN (zfNat_mem_omega n)
+  refine ⟨𝔉, h𝔉V, h𝔉, h𝔉s, ?_, ?_⟩
+  · intro z S' l hz hS'
+    obtain ⟨S₁, hS₁, h⟩ := hN.pick (hN.section_mem hCN h𝔉N
+      (hN.pair (ZFSet.mem_inter.mp hz).1 (hnN l)))
+      ⟨S', ZFSet.mem_sep.mpr ⟨(ZFSet.pair_mem_prod.mp (h𝔉.1 hS')).2, hS'⟩⟩
+    exact hfn.2 _ _ _ hS' (ZFSet.mem_sep.mp h).2 ▸ hS₁
+  · intro z hz α hα hδα
+    obtain ⟨hzN, hzI⟩ := ZFSet.mem_inter.mp hz
+    obtain ⟨ξ₁, hξ₁, hξΞ⟩ := hΞe _ hzI
+    obtain ⟨ξ, hξN, hξ⟩ := hN.pick (hN.section_mem (hN.aleph1 hCN) hΞN hzN)
+      ⟨ξ₁, ZFSet.mem_sep.mpr ⟨hv.aleph1 ▸ hξ₁, hξΞ⟩⟩
+    obtain ⟨hξ1, hξΞ⟩ := ZFSet.mem_sep.mp hξ
+    exact hΞs _ ξ hξΞ α hα fun _ hx ↦ hδα
+      ((isOrdinal_aleph1In.mem hN.height_mem).isTransitive.subset_of_mem
+        (ZFSet.mem_inter.mpr ⟨hξN, hξ1⟩) hx)
+
+/-- A requirement preserving finite sets of indices within the submodel can
+also be met there with right labels available for any external finite set.
+The starting level must now be sufficiently late for those external indices. -/
+theorem exists_offer_param (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V)
+    (hC : C ∈ V) (hΓ : Γ ∈ V) : ∃ π ∈ V, ∀ θ N, Model V θ N → π ∈ N →
+      ∀ S ∈ N, D.IsCond T Y S → ∀ c ∈ N, c ∈ C → ∀ n : ℕ,
+        (∀ b ∈ V, b ⊆ aleph1In M → {α | α ∈ b}.Finite → ∃ k, ∀ l ≥ k, ∃ S' ∈ V,
+          D.Step T Y S b n l S' ∧ ZFSet.pair c (ZFSet.pair (zfNat l) S') ∈ Γ) →
+        ∀ a : ZFSet.{u}, a ⊆ aleph1In M → {α | α ∈ a}.Finite → ∃ k, ∀ l ≥ k, ∃ S' ∈ N,
+          D.Layer T Y S a n l S' ∧ ZFSet.pair c (ZFSet.pair (zfNat l) S') ∈ Γ := by
+  obtain ⟨π, hπ, h⟩ := exists_choice_param (D := D) hv hMV hT hY hC hΓ
+  refine ⟨π, hπ, fun θ N hN hπN S hSN hS c hcN hc n hstep a ha haf ↦ ?_⟩
+  obtain ⟨𝔉, -, h𝔉, h𝔉s, hmem, hmiss⟩ := h θ N hN hπN
+  let b := a ∩ N
+  have hb : b ⊆ aleph1In M := fun _ h ↦ ha (ZFSet.mem_inter.mp h).1
+  have hbf : {α | α ∈ b}.Finite := haf.subset fun _ h ↦ (ZFSet.mem_inter.mp h).1
+  have hbN := hN.finite_mem hSN hbf fun _ h ↦ (ZFSet.mem_inter.mp h).2
+  have hbA := (mem_powersetIn (hMV aleph1In_mem)).mpr ⟨hN.trans hbN, hb⟩
+  have hSC := (mem_conds_of_valid hMV hv).mpr ⟨hN.trans hSN, hS⟩
+  have hnN := elemSubmodel_omega_subset hN.mem hN.regular hN.omega hN.elem.2.2
+    ⟨_, hSN⟩ (zfNat_mem_omega n)
+  let z := ZFSet.pair S (ZFSet.pair b (ZFSet.pair (zfNat n) c))
+  have hz : z ∈ N ∩ D.descriptions V T Y C :=
+    ZFSet.mem_inter.mpr ⟨hN.pair hSN (hN.pair hbN (hN.pair hnN hcN)),
+      ZFSet.pair_mem_prod.mpr ⟨hSC, ZFSet.pair_mem_prod.mpr ⟨hbA,
+        ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega n, hc⟩⟩⟩⟩
+  obtain ⟨k, hk⟩ := hstep b (hN.trans hbN) hb hbf
+  let K := D.stepLabels V T Y 𝔉 z
+  have hfree : ∀ᶠ j : ℕ in Filter.atTop, ∀ α ∈ haf.toFinset, α ∉ N → D.Free T K α j := by
+    refine (Filter.eventually_all_finset _).mpr fun α hα ↦ ?_
+    by_cases hin : α ∈ N
+    · exact .of_forall fun _ h ↦ (h hin).elim
+    have hα' := ha (haf.mem_toFinset.mp hα)
+    have hδα : Model.height V N ⊆ α := by
+      have hδ := isOrdinal_aleph1In.mem (show Model.height V N ∈ aleph1In M from
+        hv.aleph1 ▸ hN.height_mem)
+      have ho := isOrdinal_aleph1In.mem hα'
+      rcases hδ.mem_trichotomous ho with h | rfl | h
+      exacts [ho.isTransitive.subset_of_mem h, fun _ h ↦ h, (hin (ZFSet.mem_inter.mp h).1).elim]
+    exact (hmiss z hz α hα' hδα).mono fun _ h _ ↦ free_of_misses hα' h
+  obtain ⟨k', hk'⟩ := Filter.eventually_atTop.mp hfree
+  refine ⟨max k k', fun l hl ↦ ?_⟩
+  obtain ⟨r, hr, hs, hΓr⟩ := hk l (by omega)
+  obtain ⟨q, hq, hL, hΓq⟩ := h𝔉s S hSC b hbA n c hc l ⟨r, hr, hs.layer, hΓr⟩
+  have hqN := hmem hz hq
+  have hqC := (mem_conds_of_valid hMV hv).mpr ⟨hN.trans hqN, hL.cond⟩
+  refine ⟨q, hqN, ⟨hL.toStep, fun t ht hlt hj α hα ↦ ?_⟩, hΓq⟩
+  by_cases hin : α ∈ N
+  · exact hL.offers t ht hlt hj α (ZFSet.mem_inter.mpr ⟨hα, hin⟩)
+  have hbig := hL.big t ht hlt hj
+  have he : labels K l t = nums (lab q t) := Set.ext fun d ↦
+    (mem_stepLabels hMV hv (isFunction_of_isFunc h𝔉) hqC hq d).trans
+      ⟨fun h ↦ h.2.1, fun h ↦ ⟨ht, h, hbig.mono (Nat.zero_le _)⟩⟩
+  apply exists_right_of_not_fixes
+  rw [← he]
+  exact hk' _ (by omega) α (haf.mem_toFinset.mpr hα) hin hj _ hlt _ (hL.cond.sub ht) rfl
+    (he ▸ hbig.nonempty)
+
 /-- The result of a fusion in `N`: a sequence of steps in `N` with intersection `q`. -/
 structure IsFusion (D : Params M) (T Y N Γ 𝒞 p q : ZFSet.{u}) (𝒯 : ℕ → ZFSet.{u}) (ℓ : ℕ → ℕ) :
     Prop where
@@ -265,25 +369,24 @@ private theorem finite_initial {δ e : ZFSet.{u}} (h : ∀ i α, ZFSet.pair i α
 
 /-- **Fusion.** There is a parameter such that in countable elementary submodels containing it
 steps with given properties can be combined. -/
-theorem exists_fusion_param (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V)
+theorem exists_layer_fusion_param (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V)
     (hC : C ∈ V) (hΓ : Γ ∈ V) : ∃ π ∈ V, ∀ θ N, Model V θ N → π ∈ N → ∀ 𝒞 ∈ V, ∀ p ∈ N,
-      D.IsCond T Y p → (∀ n : ℕ, ∀ S ∈ N, D.IsCond T Y S → ∀ a ∈ N, a ⊆ aleph1In M →
+      D.IsCond T Y p → (∀ n : ℕ, ∀ S ∈ N, D.IsCond T Y S →
+        (S = p ∨ ∃ c ∈ C, ∃ l ∈ ZFSet.omega, ZFSet.pair c (ZFSet.pair l S) ∈ Γ) →
+        ∀ a ∈ N, a ⊆ aleph1In M →
         {z | z ∈ a}.Finite → ∃ c ∈ N, c ∈ C ∧ ZFSet.pair (zfNat n) c ∈ 𝒞 ∧ ∃ l₀, ∀ l ≥ l₀,
-          ∃ S' ∈ V, D.Step T Y S a n l S' ∧ ZFSet.pair c (ZFSet.pair (zfNat l) S') ∈ Γ) →
+          ∃ S' ∈ V, D.Layer T Y S a n l S' ∧ ZFSet.pair c (ZFSet.pair (zfNat l) S') ∈ Γ) →
       ∃ q ∈ V, D.IsCond T Y q ∧ ∃ 𝒯 ℓ, D.IsFusion T Y N Γ 𝒞 p q 𝒯 ℓ := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have h1V : aleph1In M ∈ V := hMV aleph1In_mem
   have hCV := D.conds_mem hMV hT hY
   have hAV : powersetIn V (aleph1In M) ∈ V := powersetIn_mem h1V
-  obtain ⟨𝔉, h𝔉V, h𝔉, h𝔉s⟩ := exists_choice (D := D) hv hMV hT hY hC hΓ
+  obtain ⟨π, hπ, h⟩ := exists_choice_param (D := D) hv hMV hT hY hC hΓ
+  refine ⟨π, hπ, fun θ N hN hπN 𝒞 h𝒞 p hpN hp hreq ↦ ?_⟩
+  obtain ⟨𝔉, h𝔉V, h𝔉, h𝔉s, h𝔉mem, hmiss⟩ := h θ N hN hπN
   have hfn := isFunction_of_isFunc h𝔉
   let I := D.descriptions V T Y C
   have hI : I ∈ V := descriptions_mem hMV hT hY hC
-  obtain ⟨Ξ, hΞ, hΞe, hΞs⟩ := exists_bounds hv hMV hT hY hI h𝔉V h𝔉
-  refine ⟨ZFSet.pair 𝔉 (ZFSet.pair Ξ (D.conds V T Y)), pair_mem h𝔉V (pair_mem hΞ hCV),
-    fun θ N hN hπ 𝒞 h𝒞 p hpN hp hreq ↦ ?_⟩
-  obtain ⟨h𝔉N, hπ'⟩ := hN.unpair hπ
-  obtain ⟨hΞN, hCN⟩ := hN.unpair hπ'
   have hNV : N ∈ V := hN.elem.1
   have hωN : ZFSet.omega ⊆ N :=
     elemSubmodel_omega_subset hN.mem hN.regular hN.omega hN.elem.2.2 ⟨_, hpN⟩
@@ -298,12 +401,6 @@ theorem exists_fusion_param (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY 
       ZFSet.pair_mem_prod.mpr ⟨(mem_conds_of_valid hMV hv).mpr ⟨hN.trans hSN, hS⟩,
         ZFSet.pair_mem_prod.mpr ⟨(mem_powersetIn h1V).mpr ⟨hN.trans haN, ha⟩,
           ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega n, hc⟩⟩⟩⟩
-  have h𝔉mem {z S' : ZFSet.{u}} {l : ℕ} (hz : z ∈ IN)
-      (hS' : ZFSet.pair (ZFSet.pair z (zfNat l)) S' ∈ 𝔉) : S' ∈ N := by
-    obtain ⟨S₁, hS₁, h⟩ := hN.pick (hN.section_mem hCN h𝔉N
-      (hN.pair (ZFSet.mem_inter.mp hz).1 (hnN l)))
-      ⟨S', ZFSet.mem_sep.mpr ⟨(ZFSet.pair_mem_prod.mp (h𝔉.1 hS')).2, hS'⟩⟩
-    exact hfn.2 _ _ _ hS' (ZFSet.mem_sep.mp h).2 ▸ hS₁
   -- The countable ordinal of the submodel.
   let δ := Model.height V N
   have hδ : δ ∈ aleph1In V := hN.height_mem
@@ -318,7 +415,7 @@ theorem exists_fusion_param (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY 
   have hbf (n : ℕ) : {z | z ∈ b n}.Finite := finite_initial (fun _ _ h ↦ heq h) n
   have hbN (n : ℕ) : b n ∈ N := hN.finite_mem hpN (hbf n) fun z hz ↦ hδN (hbδ n hz)
   have hbs (n : ℕ) : b n ⊆ aleph1In M := fun _ h ↦ hδs (hbδ n h)
-  obtain ⟨c₀, hc₀N, hc₀, -⟩ := hreq 0 p hpN hp _ (hbN 0) (hbs 0) (hbf 0)
+  obtain ⟨c₀, hc₀N, hc₀, -⟩ := hreq 0 p hpN hp (.inl rfl) _ (hbN 0) (hbs 0) (hbf 0)
   -- An enumeration of the descriptions, and a function bounding the exceptions.
   obtain ⟨ν, hν, hνf, hνs⟩ := exists_repeating hINV (isCountableIn_of_subset hINV hNV
     (fun _ h ↦ (ZFSet.mem_inter.mp h).1) hN.elem.2.1) (hdesc 0 hpN hp (hbN 0) (hbs 0) hc₀N hc₀)
@@ -341,39 +438,38 @@ theorem exists_fusion_param (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY 
   obtain ⟨g, hg, hgf, hgd⟩ := exists_dominating (D := D) hv hMV hT hKK hδ' (fun m ↦ by
       rw [hKs]
       exact tame_stepLabels hMV hv h𝔉 (ZFSet.mem_inter.mp (hνr m).2).2) fun m α hα hδα ↦ by
-    obtain ⟨hzN, hzI⟩ := ZFSet.mem_inter.mp (hνr m).2
-    obtain ⟨ξ₁, hξ₁, hξΞ⟩ := hΞe _ hzI
-    obtain ⟨ξ, hξN, hξ⟩ := hN.pick (hN.section_mem (hN.aleph1 hpN) hΞN hzN)
-      ⟨ξ₁, ZFSet.mem_sep.mpr ⟨hv.aleph1 ▸ hξ₁, hξΞ⟩⟩
-    obtain ⟨hξ1, hξΞ⟩ := ZFSet.mem_sep.mp hξ
     rw [hKs]
-    exact hΞs _ ξ hξΞ α hα fun _ hx ↦ hδα ((isOrdinal_aleph1In.mem hδ).isTransitive.subset_of_mem
-      (ZFSet.mem_inter.mpr ⟨hξN, hξ1⟩) hx)
+    exact hmiss _ (hνr m).2 α hα hδα
   -- The recursion.
-  have hst := definable_stepOn (D := D) hMV hT hY
+  have hst := definable_layerOn (D := D) hMV hT hY
   let R (n x y : ZFSet.{u}) : Prop := ∃ l ∈ ZFSet.omega.{u}, ∃ S ∈ D.conds V T Y,
     ∃ l' ∈ ZFSet.omega.{u}, ∃ S' ∈ D.conds V T Y, x = ZFSet.pair l S ∧ y = ZFSet.pair l' S' ∧
       l ∈ l' ∧ ∃ m ∈ ZFSet.omega.{u}, n ⊆ m ∧ (∀ k ∈ ZFSet.omega.{u}, ZFSet.pair m k ∈ g → k ⊆ l') ∧
       ∃ z ∈ IN, ZFSet.pair m z ∈ ν ∧ ZFSet.pair (ZFSet.pair z l') S' ∈ 𝔉 ∧
       ∃ a ∈ powersetIn V (aleph1In M), (∀ i ∈ n, ∀ α ∈ δ, ZFSet.pair i α ∈ e → α ∈ a) ∧
-        D.StepOn V T Y S a n l' S' ∧
+        D.LayerOn V T Y S a n l' S' ∧
         ∃ c ∈ C, ZFSet.pair n c ∈ 𝒞 ∧ ZFSet.pair c (ZFSet.pair l' S') ∈ Γ
   have hδV := trans h1V hδ'
   have hR : Definable3 V R := by
     unfold R
     zfdef [hst]
     exact hst.reindex fun | 0 => 5 | 1 => 0 | 2 => 7 | 3 => 4 | _ => 3
-  let A := ZFSet.prod ZFSet.omega (N ∩ D.conds V T Y)
-  have hA : A ∈ V := prod_mem hω (inter_mem hNV hCV)
+  -- Only the initial condition and outputs of requirements can occur in the recursion.
+  let A := ZFSet.prod ZFSet.omega (ZFSet.sep (fun S ↦ S = p ∨
+    ∃ c ∈ C, ∃ l ∈ ZFSet.omega, ZFSet.pair c (ZFSet.pair l S) ∈ Γ) (N ∩ D.conds V T Y))
+  have hpV := hN.trans hpN
+  have hA : A ∈ V := prod_mem hω (sep_mem_of_definable (by zfdef) (inter_mem hNV hCV))
   have hpA : ZFSet.pair ∅ p ∈ A := ZFSet.pair_mem_prod.mpr ⟨ZFSet.omega_zero,
-    ZFSet.mem_inter.mpr ⟨hpN, (mem_conds_of_valid hMV hv).mpr ⟨hN.trans hpN, hp⟩⟩⟩
+    ZFSet.mem_sep.mpr ⟨ZFSet.mem_inter.mpr ⟨hpN,
+      (mem_conds_of_valid hMV hv).mpr ⟨hpV, hp⟩⟩, .inl rfl⟩⟩
   obtain ⟨f, hf, hff, hf0, hfs⟩ := exists_sequence_of_definable hA hpA hR fun n hn x hx ↦ by
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
     obtain ⟨l, hl, S, hS, rfl⟩ := ZFSet.mem_prod.mp hx
     obtain ⟨l, rfl⟩ := mem_omega_iff.mp hl
+    obtain ⟨hS, hprior⟩ := ZFSet.mem_sep.mp hS
     obtain ⟨hSN, hSC⟩ := ZFSet.mem_inter.mp hS
     have hSc := ((mem_conds_of_valid hMV hv).mp hSC).2
-    obtain ⟨c, hcN, hc, hnc, l₀, hl₀⟩ := hreq n S hSN hSc _ (hbN n) (hbs n) (hbf n)
+    obtain ⟨c, hcN, hc, hnc, l₀, hl₀⟩ := hreq n S hSN hSc hprior _ (hbN n) (hbs n) (hbf n)
     have hz := hdesc n hSN hSc (hbN n) (hbs n) hcN hc
     obtain ⟨m, hm, hmz⟩ := hνs _ hz n
     obtain ⟨k, hk⟩ := mem_omega_iff.mp (apply_mem_codomain hgf (zfNat_mem_omega m))
@@ -383,25 +479,26 @@ theorem exists_fusion_param (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY 
       (hl₀ _ (by omega))
     have hS'N := h𝔉mem hz hS'
     have hS'C := (mem_conds_of_valid hMV hv).mpr ⟨hN.trans hS'N, hstep.cond⟩
-    refine ⟨_, ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega _, ZFSet.mem_inter.mpr ⟨hS'N, hS'C⟩⟩,
+    refine ⟨_, ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega _, ZFSet.mem_sep.mpr
+      ⟨ZFSet.mem_inter.mpr ⟨hS'N, hS'C⟩, .inr ⟨c, hc, _, zfNat_mem_omega _, hΓ'⟩⟩⟩,
       _, zfNat_mem_omega l, S, hSC, _, zfNat_mem_omega _, S', hS'C, rfl, rfl,
       zfNat_mem_iff.mpr (by omega), _, zfNat_mem_omega m, zfNat_subset_iff.mpr hm,
       fun k' _ hk' ↦ ?_, _, hz, hmz, hS', _, hbA,
       fun i hi α hα hiα ↦ ZFSet.mem_sep.mpr ⟨hα, i, hi, hiα⟩,
-      (stepOn_iff hv hMV hSc.tree).mpr ⟨hN.trans hS'N, hstep⟩, c, hc, hnc, hΓ'⟩
+      (layerOn_iff hv hMV hSc.tree).mpr ⟨hN.trans hS'N, hstep⟩, c, hc, hnc, hΓ'⟩
     rw [← apply_eq_of_mem (isFunction_of_isFunc hgf) hk', hk]
     exact zfNat_subset_iff.mpr (by omega)
   have hfn' (n : ℕ) : ∃ (l : ℕ) (S : ZFSet.{u}), S ∈ N ∧ D.IsCond T Y S ∧
       apply f (zfNat n) = ZFSet.pair (zfNat l) S := by
     obtain ⟨l, hl, S, hS, h⟩ := ZFSet.mem_prod.mp (apply_mem_codomain hff (zfNat_mem_omega n))
     obtain ⟨l, rfl⟩ := mem_omega_iff.mp hl
-    obtain ⟨hSN, hSC⟩ := ZFSet.mem_inter.mp hS
+    obtain ⟨hSN, hSC⟩ := ZFSet.mem_inter.mp (ZFSet.mem_sep.mp hS).1
     exact ⟨l, S, hSN, ((mem_conds_of_valid hMV hv).mp hSC).2, h⟩
   choose ℓ 𝒯 h𝒯N h𝒯 hf𝒯 using hfn'
   have h𝒯0 : 𝒯 0 = p := (ZFSet.pair_inj.mp ((hf𝒯 0).symm.trans hf0)).2
   have hsteps (n : ℕ) : ℓ n < ℓ (n + 1) ∧ (∃ m ≥ n, (∀ k, ZFSet.pair (zfNat m) (zfNat k) ∈ g →
       k ≤ ℓ (n + 1)) ∧ ZFSet.pair (ZFSet.pair (apply ν (zfNat m)) (zfNat (ℓ (n + 1))))
-        (𝒯 (n + 1)) ∈ 𝔉) ∧ (∃ a, b n ⊆ a ∧ D.Step T Y (𝒯 n) a n (ℓ (n + 1)) (𝒯 (n + 1))) ∧
+        (𝒯 (n + 1)) ∈ 𝔉) ∧ (∃ a, b n ⊆ a ∧ D.Layer T Y (𝒯 n) a n (ℓ (n + 1)) (𝒯 (n + 1))) ∧
       ∃ c, ZFSet.pair (zfNat n) c ∈ 𝒞 ∧
         ZFSet.pair c (ZFSet.pair (zfNat (ℓ (n + 1))) (𝒯 (n + 1))) ∈ Γ := by
     have h := hfs _ (zfNat_mem_omega n)
@@ -413,14 +510,14 @@ theorem exists_fusion_param (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY 
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
     refine ⟨zfNat_mem_iff.mp hll, ⟨m, zfNat_subset_iff.mp hnm, fun k hk ↦
       zfNat_subset_iff.mp (hgm _ (zfNat_mem_omega k) hk), ?_⟩, ⟨a, fun α hα ↦ ?_,
-      ((stepOn_iff hv hMV (h𝒯 n).tree).mp hstep).2⟩, c, hc, hcΓ⟩
+      ((layerOn_iff hv hMV (h𝒯 n).tree).mp hstep).2⟩, c, hc, hcΓ⟩
     · rwa [apply_eq_of_mem (isFunction_of_isFunc hνf) hmz]
     · obtain ⟨hα, i, hi, hiα⟩ := ZFSet.mem_sep.mp hα
       exact hba i hi α hα hiα
   have hℓ : StrictMono ℓ := strictMono_nat_of_lt_succ fun n ↦ (hsteps n).1
-  have hstep (n : ℕ) : D.Step T Y (𝒯 n) (b n) n (ℓ (n + 1)) (𝒯 (n + 1)) := by
+  have hstep (n : ℕ) : D.Layer T Y (𝒯 n) (b n) n (ℓ (n + 1)) (𝒯 (n + 1)) := by
     obtain ⟨a, hba, h⟩ := (hsteps n).2.2.1
-    exact { h with right := fun t ht hl hjT d hd α hα ↦ h.right t ht hl hjT d hd α (hba hα) }
+    exact { h with offers := fun t ht hl hjT α hα ↦ h.offers t ht hl hjT α (hba hα) }
   -- The intersection.
   let q := ZFSet.sep (fun t ↦ ∀ n ∈ ZFSet.omega.{u}, ∀ x ∈ A, ZFSet.pair n x ∈ f →
     ∀ l ∈ ZFSet.omega.{u}, ∀ S ∈ D.conds V T Y, x = ZFSet.pair l S → t ∈ S) p
@@ -460,9 +557,24 @@ theorem exists_fusion_param (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY 
         fun h ↦ ⟨ht, h, hbig.mono (Nat.zero_le _)⟩⟩
     exact he ▸ hi m (hn.trans hm) k hkg (lh t) ((hgm k hkg).trans hl) hjT _ hl t
       ((h𝒯 (n + 1)).sub ht) rfl (he ▸ hbig.nonempty)
-  obtain ⟨hqc, hql⟩ := isCond_of_steps (h𝒯 0) hℓ hstep hbα hfree hq
+  obtain ⟨hqc, hql⟩ := isCond_of_layers (h𝒯 0) hℓ hstep hbα hfree hq
   exact ⟨q, hqV, hqc, 𝒯, ℓ, h𝒯0, hℓ, fun n t ht ↦ (hq t).mp ht n, h𝒯N, h𝒯, hql,
     fun n ↦ (hsteps n).2.2.2⟩
+
+/-- Fusion for steps all of whose successors are right for the given indices. -/
+theorem exists_fusion_param (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V)
+    (hC : C ∈ V) (hΓ : Γ ∈ V) : ∃ π ∈ V, ∀ θ N, Model V θ N → π ∈ N → ∀ 𝒞 ∈ V, ∀ p ∈ N,
+      D.IsCond T Y p → (∀ n : ℕ, ∀ S ∈ N, D.IsCond T Y S → ∀ a ∈ N, a ⊆ aleph1In M →
+        {z | z ∈ a}.Finite → ∃ c ∈ N, c ∈ C ∧ ZFSet.pair (zfNat n) c ∈ 𝒞 ∧ ∃ l₀, ∀ l ≥ l₀,
+          ∃ S' ∈ V, D.Step T Y S a n l S' ∧ ZFSet.pair c (ZFSet.pair (zfNat l) S') ∈ Γ) →
+      ∃ q ∈ V, D.IsCond T Y q ∧ ∃ 𝒯 ℓ, D.IsFusion T Y N Γ 𝒞 p q 𝒯 ℓ := by
+  obtain ⟨π, hπ, h⟩ := exists_layer_fusion_param (D := D) hv hMV hT hY hC hΓ
+  refine ⟨π, hπ, fun θ N hm hπN 𝒞 h𝒞 p hpN hp hreq ↦ h θ N hm hπN 𝒞 h𝒞 p hpN hp ?_⟩
+  intro n S hSN hS _ a haN ha haf
+  obtain ⟨c, hcN, hc, hnc, l₀, hl⟩ := hreq n S hSN hS a haN ha haf
+  refine ⟨c, hcN, hc, hnc, l₀, fun l h ↦ ?_⟩
+  obtain ⟨S', hV, hs, h'⟩ := hl l h
+  exact ⟨_, hV, hs.layer, h'⟩
 
 end Params
 

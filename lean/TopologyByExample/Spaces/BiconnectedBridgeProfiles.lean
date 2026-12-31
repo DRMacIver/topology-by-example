@@ -9,6 +9,7 @@ public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
 public import TopologyByExample.Theorems.TinyBundle059
 public import TopologyByExample.Theorems.TinyBundle053
+import TopologyByExample.Theorems.OnePointTransfers
 
 /-!
 # Biconnected bridge trees over classical spaces
@@ -27,16 +28,7 @@ open Set Topology TopologicalSpace
 
 namespace TopologyByExample.BridgeProfiles
 
-private abbrev CompactPlank := OnePoint OmegaOne × OnePoint ℕ
-
-private instance : TotallyDisconnectedSpace CompactPlank := by
-  let : TotallySeparatedSpace (OnePoint OmegaOne) :=
-    (Homeomorph.totallySeparatedSpace_iff (onePointHomeomorphWithTop OmegaOne)).2
-      totallySeparatedSpace_of_wellFoundedLT
-  let : TotallySeparatedSpace (OnePoint ℕ) :=
-    (Homeomorph.totallySeparatedSpace_iff (onePointHomeomorphWithTop ℕ)).2
-      totallySeparatedSpace_of_wellFoundedLT
-  infer_instance
+attribute [local instance 100] OnePointTransfers.totallySeparatedSpace
 
 attribute [local instance] TychonoffCorkscrew.scatteredSpace
   DeletedTychonoffCorkscrew.totallySeparatedSpace TychonoffCorkscrew.countablyMetacompactSpace

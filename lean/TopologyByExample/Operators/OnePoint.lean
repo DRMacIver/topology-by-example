@@ -15,6 +15,7 @@ import TopologyByExample.Theorems.SeparationVariants
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Geometry.Convex.ConvexSpace.Defs
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.OnePointTransfers
 
 /-!
 # Countability and separation properties of the one-point compactification
@@ -114,15 +115,8 @@ theorem t2Space_onePoint_iff :
 
 /-- The one-point compactification of a separable space is separable: a countable dense subset of
 `X` together with the point at infinity is dense. -/
-instance [SeparableSpace X] : SeparableSpace (OnePoint X) := by
-  obtain ⟨D, hDc, hD⟩ := exists_countable_dense X
-  refine ⟨⟨insert ∞ ((↑) '' D), (hDc.image _).insert _, ?_⟩⟩
-  refine dense_iff_closure_eq.2 (eq_univ_of_forall fun z ↦ ?_)
-  cases z with
-  | infty => exact subset_closure (mem_insert _ _)
-  | coe x =>
-    refine closure_mono (subset_insert _ _) ?_
-    exact image_closure_subset_closure_image continuous_coe ⟨x, hD.closure_eq ▸ mem_univ x, rfl⟩
+instance [SeparableSpace X] : SeparableSpace (OnePoint X) :=
+  OnePointTransfers.separableSpace
 
 /-- The one-point compactification of `X` is separable if and only if `X` is. -/
 theorem separableSpace_onePoint_iff : SeparableSpace (OnePoint X) ↔ SeparableSpace X :=
@@ -221,22 +215,8 @@ variable {X : Type*} [TopologicalSpace X]
 /-- The one-point compactification of a sequentially compact space is sequentially compact: a
 sequence either takes the value `∞` infinitely often, or eventually lies in `X` and has a
 subsequence converging in `X`. -/
-instance seqCompactSpace_onePoint [SeqCompactSpace X] : SeqCompactSpace (OnePoint X) := by
-  refine ⟨fun u _ ↦ ?_⟩
-  by_cases hinf : ∃ᶠ n in atTop, u n = ∞
-  · obtain ⟨φ, hφ, hu⟩ := extraction_of_frequently_atTop hinf
-    exact ⟨∞, mem_univ _, φ, hφ, tendsto_const_nhds.congr fun n ↦ (hu n).symm⟩
-  · have hX : ∀ᶠ n in atTop, ∃ x : X, u n = x := (not_frequently.1 hinf).mono fun n hn ↦ by
-      cases h : u n with
-      | infty => exact absurd h hn
-      | coe x => exact ⟨x, rfl⟩
-    obtain ⟨φ, hφ, hu⟩ := extraction_of_eventually_atTop hX
-    choose v hv using hu
-    obtain ⟨a, -, ψ, hψ, ha⟩ := (isSeqCompact_univ : IsSeqCompact (univ : Set X))
-      (fun n ↦ mem_univ (v n))
-    refine ⟨a, mem_univ _, φ ∘ ψ, hφ.comp hψ, ((continuous_coe.tendsto a).comp ha).congr
-      fun n ↦ ?_⟩
-    simp [hv]
+instance seqCompactSpace_onePoint [SeqCompactSpace X] : SeqCompactSpace (OnePoint X) :=
+  OnePointTransfers.seqCompactSpace
 
 /-- If the point at infinity of the one-point compactification of a T₁ space `X` has a countable
 neighbourhood basis, then `X` is σ-compact: the complements of the basic neighbourhoods are

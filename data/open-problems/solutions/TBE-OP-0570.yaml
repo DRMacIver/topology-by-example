@@ -1,0 +1,24 @@
+problem_id: TBE-OP-0570
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MovingLadders.undetermined
+forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+points: 90
+notes: >-
+  In Model 7a choose disjoint stationary sets E and S of countable limit ordinals and label
+  E injectively by an uncountable Q-set. Attach a convergent ladder at each d in E with
+  isolated terms pairing its ordinals with initial segments of its label. Normality follows
+  by pulling back separations from the normal branch space. Against ONE keep the play below
+  a closed stage in S while exhausting it by finite sets of compact neighbourhoods to avoid.
+  Against TWO every sufficiently high singleton is attainable at each finite history, so at
+  a suitable stage in E a subsequence of the ladder can occur as responses. This is a
+  variant of a known example. G. Gruenhage and D. K. Ma, Baireness of C_k(X) for locally
+  compact X, Topology Appl. 80 (1997), 131–139, use a ladder system space on a stationary
+  set, which is normal under MA for ℵ₁ dense sets, as reported by F. D. Tall,
+  arXiv:1507.06717, Section 3. The unpaid half is a ZFC construction, which is what the
+  source asks for, or the consistency of there being no such space.

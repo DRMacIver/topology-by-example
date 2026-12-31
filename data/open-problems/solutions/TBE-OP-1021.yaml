@@ -1,15 +1,33 @@
 problem_id: TBE-OP-1021
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.EqualPowersAtAlephOne.compact
-forcing_declaration: TopologyByExample.Forcing.powerAleph1EqContinuumIndependentOfZFC
-points: 30
-notes: >-
-  Equality of 2^ℵ₀ and 2^ℵ₁ falsifies the strict inequality premise, so the
-  implication holds. A model satisfying 2^ℵ₀ < 2^ℵ₁ in which the conclusion fails is
-  still required for the other side.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.EqualPowersAtAlephOne.compact
+    forcing_declaration: TopologyByExample.Forcing.powerAleph1EqContinuumIndependentOfZFC
+    points: 30
+    notes: >-
+      Equality of 2^ℵ₀ and 2^ℵ₁ falsifies the strict inequality premise, so the
+      implication holds. A model satisfying 2^ℵ₀ < 2^ℵ₁ in which the conclusion fails is
+      still required for the other side.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.StrictPowers.compact
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.StrictPowers.compactConsistent
+    points: 30
+    notes: >-
+      The random extension has 2^ℵ₀ < 2^ℵ₁ and satisfies the free or bounded set principle,
+      which makes every countably tight compact Hausdorff space of countable spread separable.
+      This applies to perfectly normal compacta, so the implication fails, completing
+      independence. Separability of perfectly normal compacta after forcing with a measure
+      algebra over a model of MA(ℵ₁) is credited to Todorčević (Random set-mappings and
+      separability of compacta, Topology Appl. 74 (1996), 265–274).

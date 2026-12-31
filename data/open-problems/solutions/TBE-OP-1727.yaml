@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1727
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileTukeyColumns.op1727
+points: 60
+notes: >-
+  Pair the row sets and take the disjoint sum of the column sets. In any reduction to the
+  sum of countably many copies of ω₁, classify each copy by a side supplying cofinally many
+  columns. Either every left row has a partner sent to a left-classified copy, or a fixed
+  left row sends every partner to right-classified copies. This reduces one of the original
+  relations, a contradiction. The reductions and the direct sum are those of Moore,
+  arXiv:math/0501524, §6. His lower bound R ∧ S uses the product of the column sets, where
+  this one uses their disjoint sum.

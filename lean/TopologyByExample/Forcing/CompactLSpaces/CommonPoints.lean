@@ -22,8 +22,8 @@ submodel, and `o` passes through `(δ, t)`, then for each `k` the submodel conta
 incomparable. If `k` is larger than the number of elements of `ρ`, then one of the `ρ j` is
 incomparable with `ρ`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -83,9 +83,9 @@ private theorem encard_le_iff (hρ : ρ ∈ V) (hf : {x | x ∈ ρ}.Finite) :
     Nat.cast_le]
   omega
 
-namespace IsCopyData
+namespace IsCopySystem
 
-private theorem below_mem (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V) (hv : v ∈ V)
+private theorem below_mem (hD : IsCopySystem V S T R) (hb : b ∈ aleph1In V) (hv : v ∈ V)
     (hF : F ∈ V) (he : e ∈ V) : ZFSet.sep (Below V S T R b v F e)
       (ZFSet.prod (objects V S b) (powersetIn V T)) ∈ V := by
   have hA := hD.approx hb
@@ -103,7 +103,7 @@ private theorem below_mem (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V) (hv 
 
 /-- **Common points.** A wide family over a stem has any finite number of members with a common
 point and pairwise incomparable finite sets. -/
-theorem exists_common (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V) (k : ℕ) :
+theorem exists_common (hD : IsCopySystem V S T R) (hb : b ∈ aleph1In V) (k : ℕ) :
     ∀ {F}, IsFamily V S T b (tup m w) F n → WideFam V F → ∃ (H : ZFSet.{u}) (z : ℕ → ℕ),
       Stem V S b (tup m w) H (tup m z) ∧
         (∃ o ρ, ZFSet.pair o ρ ∈ F ∧ Tr (lefts V S b) o H (tup m z)) ∧
@@ -195,7 +195,7 @@ theorem exists_common (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V) (k : ℕ
 
 section Submodel
 
-variable (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V)
+variable (hD : IsCopySystem V S T R) (hb : b ∈ aleph1In V)
 include hD hb
 
 private theorem definable_passes {X : ZFSet.{u}} (hX : X ∈ V) :
@@ -340,15 +340,18 @@ holds for each countable elementary submodel `K` containing them, of height `δ`
 in `K` of pairs of a triple over `b` and a finite subset of the tree. Let `(o, ρ)` be a member of
 `F` such that `ρ` is disjoint from `K` and `o` passes through `(δ, t)`. Then for each `k` there are
 `k` members of `F` in `K` whose triples approximate `(δ, t)` and whose finite sets are pairwise
-incomparable. If `ρ` has less than `k` elements, then one of these sets is incomparable with `ρ`. -/
-theorem exists_copies : ∃ l : List ZFSet.{u}, (∀ x ∈ l, x ∈ V) ∧ ∀ θ K, Model V θ K →
+free for `R`. If `ρ` has at most `n` elements and `n * q < k`, then one of these sets is free
+from `ρ` for the relation `R₀` whose predecessors are bounded by `q`. -/
+theorem exists_copies {R₀ : ZFSet.{u}} {q : ℕ} (h₀ : IsThinRelation V T R₀)
+    (hq : BoundsPredecessors T R₀ R q) :
+    ∃ l : List ZFSet.{u}, (∀ x ∈ l, x ∈ V) ∧ ∀ θ K, Model V θ K →
     (∀ x ∈ l, x ∈ K) → ∀ F ∈ K, F ⊆ ZFSet.prod (objects V S b) (powersetIn V T) →
       (∀ o ρ, ZFSet.pair o ρ ∈ F → {x | x ∈ ρ}.Finite) → ∀ o ρ, ZFSet.pair o ρ ∈ F →
         (∀ x ∈ ρ, x ∉ K) → ∀ t, Tr (rights V S b) o (Model.height V K) t → ∀ k : ℕ,
           ∃ o' ρ' : Fin k → ZFSet.{u}, (∀ j, ZFSet.pair (o' j) (ρ' j) ∈ F ∧
             ZFSet.pair (o' j) (ρ' j) ∈ K ∧ Tr (lefts V S b) (o' j) (Model.height V K) t) ∧
               (∀ i j, i ≠ j → Free R (ρ' i) (ρ' j)) ∧
-                ({x | x ∈ ρ}.encard < k → ∃ j, Free R (ρ' j) ρ) := by
+                (∀ n : ℕ, {x | x ∈ ρ}.encard ≤ n → n * q < k → ∃ j, Free R₀ (ρ' j) ρ) := by
   have hoω := isOrdinal_aleph1In (M := V)
   have hA := hD.approx hb
   have hXV := prod_mem hA.obj_mem (powersetIn_mem hD.tree.mem)
@@ -356,12 +359,12 @@ theorem exists_copies : ∃ l : List ZFSet.{u}, (∀ x ∈ l, x ∈ V) ∧ ∀ �
   have hbV := TransitiveModel.trans aleph1In_mem hb
   obtain ⟨B₁, hB₁, htriple⟩ := hD.exists_triple_code hb
   obtain ⟨E, hE, hmE, B₂, hB₂, hch⟩ := exists_choices_code hXV (prod_mem hPX hA.obj_mem)
-    (hD.definable_fitsFst hb) (hD.definable_freeSnd hb)
+    (hD.definable_fitsFst hb) (hD.definable_freeSnd hb hD.tree.rel_mem)
   obtain ⟨B₃, hB₃, hsec⟩ := code_sections (V := V) (domains := [ZFSet.omega, powersetIn V
       (ZFSet.prod (objects V S b) (powersetIn V T))]) hA.obj_mem (by simp [omega_mem, hPX])
     (R := fun ν ↦ ZFSet.pair (ν 1) (ZFSet.pair (ν 2) (ν 0)) ∈ E) (by zfdef)
-  refine ⟨[b, T, R, B₁, B₂, B₃, Seqs, objects V S b, listing V S b, lefts V S b, rights V S b], by
-    simp [hbV, hD.tree.mem, hD.tree.rel_mem, hB₁, hB₂, hB₃, hA.label_mem, hA.obj_mem, hA.list_mem,
+  refine ⟨[b, T, R₀, B₁, B₂, B₃, Seqs, objects V S b, listing V S b, lefts V S b, rights V S b], by
+    simp [hbV, hD.tree.mem, h₀.rel_mem, hB₁, hB₂, hB₃, hA.label_mem, hA.obj_mem, hA.list_mem,
       hA.left_mem, hA.right_mem], fun θ K hK hl F hFK hFX hfin o ρ hc hρK t hR k ↦ ?_⟩
   simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hl
   obtain ⟨hbK, hTK, hRK, hB₁K, hB₂K, hB₃K, h1, h2, h3, h4, h5⟩ := hl
@@ -427,21 +430,37 @@ theorem exists_copies : ∃ l : List ZFSet.{u}, (∀ x ∈ l, x ∈ V) ∧ ∀ �
   choose o' ρ' hco ho' hρ' hcF hoL using key
   have hfr i j (hij : i ≠ j) : Free R (ρ' i) (ρ' j) :=
     hc₂ i j hij _ (ho' i) _ (hρ' i) _ (ho' j) _ (hρ' j) (hco i) (hco j)
-  refine ⟨o', ρ', fun j ↦ ⟨hco j ▸ hcF j, hco j ▸ hcK j, hoL j⟩, hfr, fun hlt ↦ ?_⟩
+  refine ⟨o', ρ', fun j ↦ ⟨hco j ▸ hcF j, hco j ▸ hcK j, hoL j⟩, hfr, fun n hn hlt ↦ ?_⟩
   have hρT := ((mem_powersetIn hD.tree.mem).mp (ZFSet.pair_mem_prod.mp (hFX hc)).2).2
-  obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp (hlt.trans_le le_top).ne
-  rw [← hn] at hlt
-  have hnk : n + 1 ≤ k := by exact_mod_cast hlt
-  obtain ⟨j, hj⟩ := hD.tree.exists_free_of_card hρT hn.symm.le (fun j ↦ ρ' (Fin.castLE hnk j))
+  have hnk : n * q + 1 ≤ k := hlt
+  obtain ⟨j, hj⟩ := hq.exists_free_of_card hρT hn (fun j ↦ ρ' (Fin.castLE hnk j))
     (fun j ↦ ((mem_powersetIn hD.tree.mem).mp (hρ' _)).2) (fun i j hij ↦ hfr _ _ fun h ↦
-      hij (Fin.castLE_injective hnk h)) fun j x hx y hy hyx ↦ hρK y hy (hD.mem_of_below hK hTK hRK
+      hij (Fin.castLE_injective hnk h)) fun j x hx y hy hyx ↦ hρK y hy (mem_of_below h₀ hK hTK hRK
         (hρ' _) (hK.unpair (hco _ ▸ hcK _)).2 (hfin _ _ (hco _ ▸ hcF _)) hx (hρT hy) hyx)
   exact ⟨_, hj⟩
 
 end Submodel
 
-end IsCopyData
+end IsCopySystem
 
-assert_standard_axioms IsCopyData.exists_copies
+/-- For a tree we need just one more copy than there are elements in the outside set. -/
+theorem IsCopyData.exists_copies (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V) :
+    ∃ l : List ZFSet.{u}, (∀ x ∈ l, x ∈ V) ∧ ∀ θ K, Model V θ K →
+    (∀ x ∈ l, x ∈ K) → ∀ F ∈ K, F ⊆ ZFSet.prod (objects V S b) (powersetIn V T) →
+      (∀ o ρ, ZFSet.pair o ρ ∈ F → {x | x ∈ ρ}.Finite) → ∀ o ρ, ZFSet.pair o ρ ∈ F →
+        (∀ x ∈ ρ, x ∉ K) → ∀ t, Tr (rights V S b) o (Model.height V K) t → ∀ k : ℕ,
+          ∃ o' ρ' : Fin k → ZFSet.{u}, (∀ j, ZFSet.pair (o' j) (ρ' j) ∈ F ∧
+            ZFSet.pair (o' j) (ρ' j) ∈ K ∧ Tr (lefts V S b) (o' j) (Model.height V K) t) ∧
+              (∀ i j, i ≠ j → Free R (ρ' i) (ρ' j)) ∧
+                ({x | x ∈ ρ}.encard < k → ∃ j, Free R (ρ' j) ρ) := by
+  obtain ⟨l, hl, hcop⟩ := hD.system.exists_copies hb hD.tree.thinRelation hD.tree.boundsPredecessors
+  refine ⟨l, hl, fun θ K hK hkl F hF hs hf o ρ h ho t ht k ↦ ?_⟩
+  obtain ⟨x, y, h1, h2, h3⟩ := hcop θ K hK hkl F hF hs hf o ρ h ho t ht k
+  refine ⟨x, y, h1, h2, fun hlt ↦ ?_⟩
+  obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp (hlt.trans_le le_top).ne
+  rw [← hn] at hlt
+  exact h3 n hn.symm.le (by rw [Nat.mul_one]; exact_mod_cast hlt)
+
+assert_standard_axioms IsCopySystem.exists_copies
 
 end TopologyByExample.Forcing.CompactLSpaces

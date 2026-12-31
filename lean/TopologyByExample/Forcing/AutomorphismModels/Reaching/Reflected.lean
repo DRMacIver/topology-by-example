@@ -27,8 +27,8 @@ to the model of the stage `ξ` has the following properties.
 
 The main definition is `StageReflects`, and the main result is `exists_stageReflects`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -199,7 +199,7 @@ automorphism. There are arbitrarily large stages `ξ` of uncountable cofinality 
 `U` to which `f` reflects. Moreover, if a sequence in the model of the stage `ξ` misses, modulo
 finite sets, some partial function which induces the automorphism in the last model, then it misses
 such a function in the model of the stage `ξ`. -/
-theorem exists_stageReflects (hAll : ProperIteration.AllPic S) (hCH : CHIn M.carrier)
+theorem exists_stageReflects_of_chStages (hAll : ProperIteration.CHStages S)
     (hG : IsGeneric (last S) G) (hU : letI := (M.extend _ hG).model
       Reaching (M.extend _ hG).carrier U) (hf : f ∈ M.carrier) (hfn : IsName (last S).P f)
     (hF : ZFSet.IsFunc (powersetIn (M.extend _ hG).carrier ZFSet.omega)
@@ -234,8 +234,8 @@ theorem exists_stageReflects (hAll : ProperIteration.AllPic S) (hCH : CHIn M.car
   have hap {a : ZFSet.{u}} (ha : a ∈ (M.extend _ hG).carrier) (haω : a ⊆ ZFSet.omega) :=
     (mem_powersetIn (M := (M.extend _ hG).carrier) omega_mem).mpr ⟨ha, haω⟩
   have h0e : (∅ : ZFSet.{u}) ⊆ ZFSet.omega := fun x hx ↦ (ZFSet.notMem_empty x hx).elim
-  obtain ⟨ξ, hξ, hξU, hβξ, hb, hR⟩ := exists_reflecting_stage (T := T) (d := d) hAll hCH hG hU
-    hf hfn
+  obtain ⟨ξ, hξ, hξU, hβξ, hb, hR⟩ := exists_reflecting_stage_of_chStages
+    (T := T) (d := d) hAll hG hU hf hfn
     (by
       intro i
       fin_cases i
@@ -384,5 +384,23 @@ theorem exists_stageReflects (hAll : ProperIteration.AllPic S) (hCH : CHIn M.car
       rw [← hval hG rfl hc]
       exact h8.1.2 c (hWH hG rfl hc) hcd
     · exact (h8 _ hX (st_subset X) ⟨(ind_iff hJ hF).mpr hXi, (unc_iff hJ).mpr hXh⟩).elim
+
+@[inherit_doc exists_stageReflects_of_chStages]
+theorem exists_stageReflects (hAll : ProperIteration.AllPic S) (hCH : CHIn M.carrier)
+    (hG : IsGeneric (last S) G) (hU : letI := (M.extend _ hG).model
+      Reaching (M.extend _ hG).carrier U) (hf : f ∈ M.carrier) (hfn : IsName (last S).P f)
+    (hF : ZFSet.IsFunc (powersetIn (M.extend _ hG).carrier ZFSet.omega)
+      (powersetIn (M.extend _ hG).carrier ZFSet.omega) (val G f))
+    (hL : LiftsAut (powersetIn (M.extend _ hG).carrier ZFSet.omega) ZFSet.omega (val G f))
+    (hβ₀ : β₀ ∈ aleph2In M.carrier) :
+    ∃ ξ, ∃ hξ : ξ ∈ aleph2In M.carrier, ξ ∈ U ∧ β₀ ∈ ξ ∧
+      CountablyBounded (M.extend _ hG).carrier ξ ∧ StageReflects S hξ hG f ∧
+      ∀ h : ℕ → Set (ℕ × ℕ), Real (At hξ hG).carrier {q : ℕ × ℕ × ℕ | q.2 ∈ h q.1} →
+        (∃ X, Real (M.extend _ hG).carrier X ∧ InducesOn (M.extend _ hG).carrier (val G f) X ∧
+          ∀ k, (X \ h k).Infinite) →
+        ∃ X, Real (At hξ hG).carrier X ∧
+          InducesOn (At hξ hG).carrier (below (At hξ hG).carrier (val G f)) X ∧
+            ∀ k, (X \ h k).Infinite :=
+  exists_stageReflects_of_chStages (hAll.chStages hCH) hG hU hf hfn hF hL hβ₀
 
 end TopologyByExample.TrivialGluing

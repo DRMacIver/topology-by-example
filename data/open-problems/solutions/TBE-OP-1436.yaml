@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1436
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileDenseFrechet.op1436
+points: 60
+notes: >-
+  A countably compact space is pseudocompact since each continuous real image is countably
+  compact and hence bounded. The peak argument of TBE-OP-3178 then gives scatteredness.

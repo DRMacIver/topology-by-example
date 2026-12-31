@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Lift.Trace
 public import TopologyByExample.Forcing.Capture.Mixed.NoNew.Projection
+public import TopologyByExample.Forcing.Capture.Mixed.Pictures.Guided
 
 /-!
 # Uniform trace extension at a successor
@@ -46,11 +47,6 @@ structure Parameters (P : ForcingPoset V) (θ K : ZFSet.{u}) : Prop where
   pow : powersetIn V P.P ∈ heredCardLtIn V θ
   pairs : binPairs V ∈ K
 
-/-- The interpreted second forcing is a sound marking order. -/
-def Marking (R : ForcedPosetData M P) :=
-  ∀ G, ∀ hg : IsGeneric P G, ∃ Q : ForcingPoset (M.extend _ hg).carrier, ∃ A,
-    ∃ h : CaptureMarks.Sound Q A, CaptureMarks.Quiet Q ∧ R.eval hg = CaptureMarks.poset Q h.mem
-
 /-- Recover the data of the uniform marking lemma. -/
 theorem scope (h : Tagged t₀ θ K) (hk : Parameters P θ K) (hn : Parameters P θ' N)
     (hf : CaptureMarks.Quiet P) (hr : Marking R)
@@ -58,16 +54,11 @@ theorem scope (h : Tagged t₀ θ K) (hk : Parameters P θ K) (hn : Parameters P
     ∃ C, ∃ S : CaptureMarks.Scope P C θ θ' K N g,
       ∀ G (hg : Suits P K N g G), R.eval hg.generic = S.order hg := by
   obtain ⟨C, hc, hc', hv⟩ := h.name
-  choose Q A hs he hq using hr
   have hK : NoNewReals.Base P C θ K :=
     ⟨hk.model, hk.points, hk.order, hk.top, hk.pow, hc, hk.pairs⟩
   have hN : NoNewReals.Base P C θ' N := ⟨hn.model, hn.points, hn.order, hn.top, hn.pow,
     hn.model.countable_subset hkn hk.model.elem.2.1 hc, hn.pairs⟩
-  have hval (G) (hg : IsGeneric P G) : val G C = CaptureMarks.conditions (Q G hg) (A G hg) := by
-    rw [hv G hg, hq G hg]
-    rfl
-  exact ⟨_, ⟨⟨hf, hc', Q, A, hs, he, hval⟩, hK, hN, hkn, hu, ht.meets⟩,
-    fun _ hg ↦ hq _ hg.generic⟩
+  exact ⟨C, hr.scope hf hc' hv hK hN hkn hu ht.meets⟩
 
 /-- A prefix generic through the event is a suitable realization for the marking stage. -/
 theorem suits (ht : Trace P K g) (hN : N ∈ T) (hg : IsGeneric P G)

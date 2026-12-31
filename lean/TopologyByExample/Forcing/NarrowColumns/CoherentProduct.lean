@@ -27,21 +27,6 @@ namespace TopologyByExample.Forcing.Tall
 
 open TransitiveModel CoherentTree FSFrame HechlerSouslin
 
-private theorem TreeUses.linked {N : Set ZFSet.{u}} [TransitiveModel N] {S W R D : ZFSet.{u}}
-    (h : TreeUses S W N R D) (hW : W = aleph1In N) (hS : S ∈ N)
-    (hT : IsBinarySouslinTreeIn N S) (hR : R ⊆ ZFSet.prod W W) :
-    Linked N S (aleph1In N) R := by
-  subst W
-  rcases h with ⟨ha, rfl⟩ | ⟨-, hall⟩
-  · exact ha.2
-  have he : R = ZFSet.prod (aleph1In N) (aleph1In N) := by
-    ext p
-    refine ⟨fun hp ↦ hR hp, fun hp ↦ ?_⟩
-    obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp hp
-    exact hall x hx y hy
-  rw [he]
-  exact (admissible_full hS hT).linked
-
 variable {M : CTM.{u}} {I : FSFrame M.carrier} {book raw S : ZFSet.{u}}
   {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book}
 
@@ -59,10 +44,11 @@ theorem TreeBook.prod_ccc (h : TreeBook I S hb hbf raw) (hW : I.W = aleph1In M.c
   have hW' := hW.trans (ccc_aleph1In_eq M _ (h β hβ).1 hK).symm
   have hT' := prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hS hT
     (ih β hβα (ZFSet.mem_insert_of_mem _ hβ)) hK
-  have hl := ((h β hβ).2 K hK).linked hW' (hs hS) hT' nameValue_subset
+  have hl := ((h β hβ).2 K hK).passes nameValue_subset
+    (hW'.symm ▸ (admissible_full (hs hS) hT').linked)
   exact Linked.prod_hasCCC (Q := I.stagePoset hb hbf (ZFSet.mem_insert_of_mem _ hβ)
     (apply_mem_codomain hbf hβ) hg hK) (T := T.lift hs) hW' rfl
-    (fun _ ha _ hb ↦ (tree_compat (hS := hS) (hT := hT) ha hb).mpr) hl
+    (fun _ ha _ hb ↦ (tree_compat (hS := hS) (hT := hT) ha hb).mpr) (hW' ▸ hl)
 
 /-- The tree remains Souslin. -/
 theorem TreeBook.preserves (h : TreeBook I S hb hbf raw) (hW : I.W = aleph1In M.carrier)

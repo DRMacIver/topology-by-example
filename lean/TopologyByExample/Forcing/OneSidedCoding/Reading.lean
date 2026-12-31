@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.Decide
 public import TopologyByExample.Forcing.Model.Elements
-public import TopologyByExample.Forcing.OneSidedCoding.Fusion
+public import TopologyByExample.Forcing.OneSidedCoding.Front
 public import TopologyByExample.Forcing.PartitionForcing.Slalom
 public import TopologyByExample.Forcing.SouslinFree.Countable.Iterand
 import Mathlib.Order.Filter.Finite
@@ -25,8 +25,8 @@ row they put a number of this row into the named set after finitely many zeros. 
 put into the set in this way form a set in the submodel which meets all rows, and any set which
 meets all such sets of the submodel can be hit after finitely many zeros.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -41,61 +41,6 @@ open BoundedQSet (Ev ev_iff Has Free IsCode IsTower Has.mono Free.mono definable
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
   {B A e Y p q r s w D E F H K θ N R n : ZFSet.{u}}
-
-/-- The places up to `K` at which `r` is not defined. -/
-def front (e r : ZFSet.{u}) (K : ℕ) : ZFSet.{u} := ZFSet.sep (Free e r) (zfNat (K + 1))
-
-/-- A place up to `K` belongs to the front if it is free. -/
-theorem mem_front {K k : ℕ} : zfNat k ∈ front e r K ↔ k ≤ K ∧ Free e r (zfNat k) :=
-  ZFSet.mem_sep.trans (and_congr_left' (zfNat_mem_iff.trans Nat.lt_succ_iff))
-
-/-- The front is finite. -/
-theorem front_subset {K : ℕ} : front e r K ⊆ zfNat (K + 1) := ZFSet.sep_subset
-
-/-- An extension defined on the front is defined up to `K`. -/
-theorem total_of_front (hsr : s ⊆ r) {K : ℕ} (h : ∀ k ∈ front e r K, ¬Free e s k) :
-    Total e s (zfNat K) := by
-  intro k hk hkK hf
-  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
-  exact h _ (mem_front.mpr ⟨zfNat_subset_iff.mp hkK, fun b hb hh ↦ hf b hb (hh.mono hsr)⟩) hf
-
-/-- An extension defined up to `K` is defined on the front. -/
-theorem Total.front {K : ℕ} (h : Total e s (zfNat K)) : ∀ k ∈ front e r K, ¬Free e s k := by
-  intro k hk
-  obtain ⟨k, -, rfl⟩ := mem_zfNat_nat_iff.mp (front_subset hk)
-  exact h _ (zfNat_mem_omega k) (zfNat_subset_iff.mpr (mem_front.mp hk).1)
-
-/-- Definability of the front. -/
-theorem front_mem (he : e ∈ V) (hr : r ∈ V) (K : ℕ) : front e r K ∈ V := by
-  have hf := definable_free he
-  exact sep_mem_of_definable (by zfdef [hf]) (trans omega_mem (zfNat_mem_omega _))
-
-/-- The pairs of a number and a condition with a given property. -/
-theorem pair_mem_sec {P : ZFSet.{u} → ZFSet.{u} → Prop} {C : ZFSet.{u}} :
-    ZFSet.pair K r ∈ ZFSet.sep (fun z ↦ ∃ K ∈ ZFSet.omega.{u}, ∃ r ∈ C, z = ZFSet.pair K r ∧ P K r)
-      (ZFSet.prod ZFSet.omega C) ↔ K ∈ ZFSet.omega ∧ r ∈ C ∧ P K r := by
-  refine ZFSet.mem_sep.trans ⟨?_, fun ⟨h₁, h₂, h₃⟩ ↦
-    ⟨ZFSet.pair_mem_prod.mpr ⟨h₁, h₂⟩, _, h₁, _, h₂, rfl, h₃⟩⟩
-  rintro ⟨-, K', h₁, r', h₂, h, h₃⟩
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
-  exact ⟨h₁, h₂, h₃⟩
-
-/-- All extensions of `r` defined up to `K` belong to `E`. -/
-def Decides (C e E K r : ZFSet.{u}) : Prop := ∀ s ∈ C, s ⊆ r → Total e s K → s ∈ E
-
-/-- The submodel contains the relation `Decides` for each of its sets of conditions. -/
-def DecideClosed (V : Set ZFSet.{u}) [TransitiveModel V] (N C e : ZFSet.{u}) : Prop :=
-  ClosedSections N (ZFSet.prod ZFSet.omega C) [powersetIn V C] fun ν ↦
-    ∃ K ∈ ZFSet.omega.{u}, ∃ r ∈ C, ν 0 = ZFSet.pair K r ∧ Decides C e (ν 1) K r
-
-/-- A single parameter gives closure under `Decides`. -/
-theorem exists_decideCode {C : ZFSet.{u}} (hC : C ∈ V) (he : e ∈ V) :
-    ∃ c ∈ V, ∀ θ N, Model V θ N → c ∈ N → DecideClosed V N C e := by
-  have hf := definable_free he
-  exact code_sections (V := V) (domains := [powersetIn V C]) (prod_mem omega_mem hC)
-    (by simp [powersetIn_mem hC])
-    (R := fun ν ↦ ∃ K ∈ ZFSet.omega.{u}, ∃ r ∈ C, ν 0 = ZFSet.pair K r ∧ Decides C e (ν 1) K r)
-    (by unfold Decides Total; zfdef [hf])
 
 /-- The condition `s` has the value `1` exactly at the places in `v`, among the free places of `r`
 up to `K`. -/
@@ -157,34 +102,17 @@ variable (S : Setting V B A e Y)
 
 include S
 
-/-- Every condition can be extended to be defined up to a given number. -/
-theorem exists_total_le (hs : s ∈ Cnd V B A e Y) (K : ℕ) :
-    ∃ t ∈ Cnd V B A e Y, t ⊆ s ∧ Total e t (zfNat K) := by
-  obtain ⟨t, ht, hts, h⟩ := S.coding.exists_total hs (K + 1)
-  refine ⟨t, ht, hts, fun k hk hkK ↦ ?_⟩
-  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
-  exact h _ (zfNat_mem_iff.mpr (Nat.lt_succ_iff.mpr (zfNat_subset_iff.mp hkK)))
-
 /-- Requirements given by dense open sets of the submodel can be met. -/
 theorem meets_open (hcl : DecideClosed V N (Cnd V B A e Y) e) (hE : Open (Cnd V B A e Y) p E)
     (hEV : E ∈ V) (hEN : E ∈ N) (hR : ∀ s ∈ E, ZFSet.pair n s ∈ R) (hr : r ∈ Cnd V B A e Y)
     (hrp : r ⊆ p) : Meets N (Cnd V B A e Y) e R n r := by
-  have hC := S.memC
-  have hDN : ZFSet.sep (fun z ↦ ∃ K ∈ ZFSet.omega.{u}, ∃ r ∈ Cnd V B A e Y, z = ZFSet.pair K r ∧
-      Decides (Cnd V B A e Y) e E K r) (ZFSet.prod ZFSet.omega (Cnd V B A e Y)) ∈ N :=
-    hcl [E] (.cons ⟨hEN, (mem_powersetIn hC).mpr ⟨hEV, hE.sub⟩⟩ .nil)
-  refine ⟨_, hDN, ZFSet.sep_subset, fun K ↦ ?_, fun K r' _ hr' _ ↦ ⟨0, fun s hs hsr hsK _ ↦
-    hR s ((pair_mem_sec.mp hr').2.2 s hs hsr hsK)⟩⟩
-  obtain ⟨-, -, t, ht, htr, htF, hdec⟩ := S.coding.exists_decided (σ := Unit) (p := r)
+  refine S.meets_decided hcl hEN hEV hE.sub hR fun K ↦ ?_
+  obtain ⟨-, -, h⟩ := S.decide_front (σ := Unit)
     (Γ := fun _ s ↦ s ∈ E) (fun _ s hs hsr ↦ by
       obtain ⟨s', hs', h⟩ := hE.dense s hs fun _ h ↦ hrp (hsr h)
       exact ⟨(), le_rfl, s', hE.sub hs', h, hs'⟩)
-    (fun _ _ s s' h _ hs' hss ↦ hE.down s h s' hs' hss) hr (fun _ h ↦ h)
-    (front_mem S.meme (trans hC hr) K) front_subset (fun k hk ↦ (ZFSet.mem_sep.mp hk).2) ()
-  refine ⟨t, ht, htr, fun k hk hkK hf ↦ ?_, pair_mem_sec.mpr ⟨zfNat_mem_omega K, ht,
-    fun s hs hst hsK ↦ hdec s hs hst hsK.front⟩⟩
-  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
-  exact htF _ (mem_front.mpr ⟨zfNat_subset_iff.mp hkK, hf⟩)
+    (fun _ _ s s' h _ hs' hss ↦ hE.down s h s' hs' hss) hr K ()
+  exact h
 
 /-- **Continuous reading.** For countably many dense open sets, given as the sections of `E`, each
 condition has an extension `q` without new values up to a given number, such that all extensions of

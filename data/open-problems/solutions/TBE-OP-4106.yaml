@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4106
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OpenCompactTables.op4106
+points: 60
+notes: >-
+  In the map of TBE-OP-1814 the source consists of a closed discrete set of principal points
+  and clopen convergent sequences. Its third derived set is empty. The range fails
+  metacompactness even though both spaces are perfectly normal and the source is
+  metacompact.

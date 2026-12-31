@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2001
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Rigidity.op2001
+points: 60
+notes: >-
+  Start from the sequence of group actions in Deklan Webster's nonminimal product
+  (TBE-OP-0470, TBE-OP-0686). Form a restricted product of affine groups, extend it by a
+  central subgroup of order two, and let the result act on a compact Boolean group. In the
+  semidirect product, double commutators with diagonal translations show that in any coarser
+  Hausdorff group topology the elements near the identity act trivially on a common tail.
+  Recovering the topology on the finitely many remaining coordinates gives minimality. The
+  group is Raĭkov complete. In its countable power, place one action in each copy. The
+  resulting retract has a strictly coarser topology from the original product construction,
+  and its conjugation action remains continuous, which gives a strictly coarser Hausdorff
+  group topology on the power.

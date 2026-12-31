@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Cardinals.Injection
 public import TopologyByExample.Forcing.FreePoints.Fusion
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
+import TopologyByExample.Forcing.NoNewReals.Chain
 import TopologyByExample.Forcing.TestSystems.TotallyProper
 
 /-!

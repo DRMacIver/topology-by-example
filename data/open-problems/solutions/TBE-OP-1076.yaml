@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1076
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitSquare.not_op1076
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  The space X constructed under diamond for TBE-OP-0076 has Cₚ(X) Lindelöf and a square that
+  is not Lindelöf. The countable power maps continuously onto the square by projection to two
+  coordinates, so it is not Lindelöf either. So a negative answer is consistent. The unpaid
+  half is the consistency of a positive answer.

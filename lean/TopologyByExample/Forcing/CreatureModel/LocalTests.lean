@@ -22,8 +22,8 @@ a member of the named set. A proper poset with local tests preserves the closed 
 intervals have local tests in every poset which adds no unbounded functions, as each member of a
 sequence of intervals of the extension lies in an interval given by a sequence of the model.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -127,12 +127,13 @@ theorem LocalTests.rowPreservingOn (hQ : IsProperIn V Q) (h : LocalTests V Q e r
   exact ⟨a, ZFSet.mem_sep.mpr ⟨ha, j, hHc i (hBs hi) j hj hij hiH, haj⟩, t', ht'P,
     ForcingPoset.Le.trans htt htξ, hta⟩
 
-/-- **Intervals in bounding extensions.** If a poset gives bounding extensions, then names for sets
-of intervals have local tests: some sequence of larger intervals with a constant value belongs to
-the model. -/
-theorem localTests_intervals {N : CTM.{u}} {Q : ForcingPoset N.carrier} (hb : GivesBounding N Q)
-    {p : ZFSet.{u}} (hpN : p ∈ N.carrier) (hp : IsTripleCode p) :
-    LocalTests N.carrier Q (intervalRows p) (shrinking p) := by
+/-- To get local tests it suffices to find a ground model test in each generic extension
+for every set meeting the rows. -/
+theorem LocalTests.of_generic {N : CTM.{u}} {Q : ForcingPoset N.carrier}
+    (he : e ∈ N.carrier) (hr : r ∈ N.carrier)
+    (h : ∀ G (hG : IsGeneric Q G), ∀ X ∈ (N.extend _ hG).carrier, MeetsSet e X →
+      ∃ B ∈ N.carrier, MeetsSet e B ∧ ∀ i ∈ B, ∃ j ∈ X, ZFSet.pair i j ∈ r) :
+    LocalTests N.carrier Q e r := by
   intro D hD ht d hd
   obtain ⟨G, hG, hdG⟩ := exists_generic N Q hd
   let W := (N.extend Q hG).carrier
@@ -141,28 +142,60 @@ theorem localTests_intervals {N : CTM.{u}} {Q : ForcingPoset N.carrier} (hb : Gi
   have hle := definable_le Q
   have hω : ZFSet.omega.{u} ∈ N.carrier := omega_mem
   have hωW : ZFSet.omega.{u} ∈ W := omega_mem
-  have h2 : zfNat.{u} 2 ∈ N.carrier := trans hω (zfNat_mem_omega 2)
-  have he := intervalRows_mem hpN
-  have hr := shrinking_mem hpN
   let g := genericSet Q G
   have hg : g ∈ W := genericSet_mem_genericExtension _ hG.toIsFilter
   have hgi {q} : q ∈ g ↔ q ∈ G := mem_genericSet hG.subset
-  -- The named set contains intervals beyond each number.
-  have hrow (m : ZFSet.{u}) (hm : m ∈ ZFSet.omega) : ∃ l ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u},
-      ∃ c ∈ zfNat.{u} 2, m ∈ l ∧ ∃ i ∈ ZFSet.omega.{u}, Codes p l k c i ∧
-        ∃ a ∈ g, ZFSet.pair a i ∈ D := by
+  let X := ZFSet.sep (fun i ↦ ∃ a ∈ g, ZFSet.pair a i ∈ D) ZFSet.omega
+  have hDW := hsub hD
+  have hX : X ∈ W := sep_mem_of_definable (by zfdef) hωW
+  have hmX : MeetsSet e X := by
+    refine ⟨ZFSet.sep_subset, fun m hm ↦ ?_⟩
     have hmN := trans hω hm
     obtain ⟨a, ha, ⟨i, hi, hmi, hai⟩, -⟩ := hG.meets_definable_denseBelow hdG
-      (Q := fun a ↦ ∃ i ∈ ZFSet.omega.{u}, ZFSet.pair m i ∈ intervalRows p ∧ ZFSet.pair a i ∈ D)
+      (Q := fun a ↦ ∃ i ∈ ZFSet.omega.{u}, ZFSet.pair m i ∈ e ∧ ZFSet.pair a i ∈ D)
       (by zfdef) fun q hq _ ↦ by
         obtain ⟨i, hi, hmi, a, ha, haq, hai⟩ := ht q hq m hm
         exact ⟨a, ha, haq, i, hi, hmi, hai⟩
-    obtain ⟨-, -, l, hl, k, hk, c, hc, hml, h⟩ := mem_intervalRows.mp hmi
-    exact ⟨l, hl, k, hk, c, hc, hml, i, hi, h, a, hgi.mpr ha, hai⟩
+    exact ⟨i, ZFSet.mem_sep.mpr ⟨hi, a, hgi.mpr ha, hai⟩, hmi⟩
+  obtain ⟨B, hB, hBm, hBX⟩ := h G hG X hX hmX
+  let Bad (q : ZFSet.{u}) := ∃ i ∈ B, ∀ t ∈ Q.P, Q.Le t q → ∀ a ∈ Q.P, Q.Le t a →
+    ∀ j ∈ ZFSet.omega.{u}, ZFSet.pair i j ∈ r → ZFSet.pair a j ∉ D
+  have hBad : Definable1 N.carrier Bad := by unfold Bad; zfdef [hle]
+  obtain ⟨q, hq, h, hqd⟩ := hG.meets_definable_denseBelow hdG
+    (Q := fun q ↦ Bad q ∨ ∀ q' ∈ Q.P, Q.Le q' q → ¬ Bad q') (by zfdef [hle, hBad])
+    fun q hq _ ↦ by
+      by_cases h : ∃ q' ∈ Q.P, Q.Le q' q ∧ Bad q'
+      · obtain ⟨q', hq', hle, h⟩ := h
+        exact ⟨q', hq', hle, .inl h⟩
+      · exact ⟨q, hq, .refl hq, .inr fun q' hq' hle hb ↦ h ⟨q', hq', hle, hb⟩⟩
+  have h : ∀ q' ∈ Q.P, Q.Le q' q → ¬ Bad q' := by
+    refine h.resolve_left ?_
+    rintro ⟨i, hi, hbad⟩
+    obtain ⟨j, hj, hij⟩ := hBX i hi
+    obtain ⟨hjω, a, ha, hai⟩ := ZFSet.mem_sep.mp hj
+    have ha := hgi.mp ha
+    obtain ⟨t, ht, htq, hta⟩ := hG.directed hq ha
+    exact hbad t (hG.subset ht) htq a (hG.subset ha) hta j hjω hij hai
+  refine ⟨q, hG.subset hq, hqd, B, hB, hBm.1, hBm.2, fun i hi s hs hsq ↦ ?_⟩
+  by_contra hno
+  refine h s hs hsq ⟨i, hi, fun t ht hts a ha hta j hj hij haj ↦ hno ?_⟩
+  exact ⟨t, ht, hts, a, ha, hta, j, hj, hij, haj⟩
+
+/-- **Intervals in bounding extensions.** A sequence of larger intervals with a constant
+value can be chosen in the ground model. -/
+theorem localTests_intervals {N : CTM.{u}} {Q : ForcingPoset N.carrier} (hb : GivesBounding N Q)
+    {p : ZFSet.{u}} (hpN : p ∈ N.carrier) (hp : IsTripleCode p) :
+    LocalTests N.carrier Q (intervalRows p) (shrinking p) := by
+  refine LocalTests.of_generic (intervalRows_mem hpN) (shrinking_mem hpN) fun G hG X hX hmX ↦ ?_
+  let W := (N.extend Q hG).carrier
+  have hsub : N.carrier ⊆ W := subset_genericExtension _ hG.one_mem
+  have hω : ZFSet.omega.{u} ∈ N.carrier := omega_mem
+  have hωW : ZFSet.omega.{u} ∈ W := omega_mem
+  have h2 : zfNat.{u} 2 ∈ N.carrier := trans hω (zfNat_mem_omega 2)
   -- One of the two values occurs arbitrarily late.
   obtain ⟨c, hc, hcr⟩ : ∃ c ∈ zfNat.{u} 2, ∀ m ∈ ZFSet.omega.{u}, ∃ i ∈ ZFSet.omega.{u},
       ∃ l ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u}, m ∈ l ∧ Codes p l k c i ∧
-        ∃ a ∈ g, ZFSet.pair a i ∈ D := by
+        i ∈ X := by
     by_contra hno
     push Not at hno
     choose! m hm hno using hno
@@ -176,16 +209,16 @@ theorem localTests_intervals {N : CTM.{u}} {Q : ForcingPoset N.carrier} (hb : Gi
       obtain rfl | rfl : j = 0 ∨ j = 1 := by omega
       · exact ha ▸ zfNat_subset_iff.mpr (le_max_left _ _)
       · exact hb ▸ zfNat_subset_iff.mpr (le_max_right _ _)
-    obtain ⟨l, hl, k, hk, c, hc, hml, i, hi, h, a, ha, hai⟩ := hrow _ (zfNat_mem_omega n)
-    refine hno c hc i hi l hl k hk ?_ h a ha hai
+    obtain ⟨i, hi, hni⟩ := hmX.2 _ (zfNat_mem_omega n)
+    obtain ⟨-, hiω, l, hl, k, hk, c, hc, hml, h⟩ := mem_intervalRows.mp hni
+    refine hno c hc i hiω l hl k hk ?_ h hi
     exact mem_of_subset_of_mem (hm c hc) hl (hn c hc) hml
   have hpW := hsub hpN
-  have hDW := hsub hD
   have hcN : c ∈ N.carrier := trans h2 hc
   have hcW := hsub hcN
   obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (P := fun m i ↦
     ∃ l ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u}, m ∈ l ∧ Codes p l k c i ∧
-      ∃ a ∈ g, ZFSet.pair a i ∈ D) hωW hωW (by unfold Codes; zfdef) hcr
+      i ∈ X) hωW hωW (by unfold Codes; zfdef) hcr
   obtain ⟨S, hS, hfS⟩ := hb G hG _ hω f hf hff
   have hSN := hS.mem
   let R (i : ZFSet.{u}) := ∃ m ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u},
@@ -211,34 +244,15 @@ theorem localTests_intervals {N : CTM.{u}} {Q : ForcingPoset N.carrier} (hb : Gi
     refine ⟨i, ZFSet.mem_sep.mpr ⟨hi, _, hm, _, zfNat_mem_omega n, h, fun i' _ hi' l hl k' hk h' ↦
       (hK i' l hl k' hk h').trans (zfNat_subset_iff.mpr (hn ⟨i', hi', rfl⟩))⟩,
       mem_intervalRows.mpr ⟨hm, hi, _, hm', _, zfNat_mem_omega n, c, hc, ZFSet.mem_insert _ _, h⟩⟩
-  let Bad (q : ZFSet.{u}) := ∃ i ∈ B, ∀ t ∈ Q.P, Q.Le t q → ∀ a ∈ Q.P, Q.Le t a →
-    ∀ j ∈ ZFSet.omega.{u}, ZFSet.pair i j ∈ shrinking p → ZFSet.pair a j ∉ D
-  have hBad : Definable1 N.carrier Bad := by unfold Bad; zfdef [hle]
-  obtain ⟨q, hq, h, hqd⟩ := hG.meets_definable_denseBelow hdG
-    (Q := fun q ↦ Bad q ∨ ∀ q' ∈ Q.P, Q.Le q' q → ¬ Bad q') (by zfdef [hle, hBad])
-    fun q hq _ ↦ by
-      by_cases h : ∃ q' ∈ Q.P, Q.Le q' q ∧ Bad q'
-      · obtain ⟨q', hq', hle, h⟩ := h
-        exact ⟨q', hq', hle, .inl h⟩
-      · exact ⟨q, hq, .refl hq, .inr fun q' hq' hle hb ↦ h ⟨q', hq', hle, hb⟩⟩
-  have h : ∀ q' ∈ Q.P, Q.Le q' q → ¬ Bad q' := by
-    refine h.resolve_left ?_
-    rintro ⟨i, hi, hbad⟩
-    obtain ⟨hiω, m, hm, k, hk, hci, hkS⟩ := ZFSet.mem_sep.mp hi
-    have hmf := pair_apply_mem (isFunction_of_isFunc hff) ((dom_eq_of_isFunc hff).symm ▸ hm)
-    obtain ⟨l, hl, k', hk', hml, hci', a, ha, hai⟩ := hfs m hm
-    have hjω := apply_mem_codomain hff hm
-    have ha := hgi.mp ha
-    obtain ⟨t, ht, htq, hta⟩ := hG.directed hq ha
-    refine hbad t (hG.subset ht) htq a (hG.subset ha) hta _ hjω (mem_shrinking.mpr ⟨hiω, hjω, _,
-      ZFSet.omega_succ hm, k, hk, l, hl, k', hk', c, hc, fun x hx ↦ ?_,
-      hkS _ hjω (hfS hmf) l hl k' hk' hci', hci, hci'⟩) hai
-    rcases ZFSet.mem_insert_iff.mp hx with rfl | hx
-    exacts [hml, (isOrdinal_omega.mem hl).isTransitive _ hml hx]
-  refine ⟨q, hG.subset hq, hqd, B, hB, ZFSet.sep_subset, hBm, fun i hi s hs hsq ↦ ?_⟩
-  by_contra hno
-  refine h s hs hsq ⟨i, hi, fun t ht hts a ha hta j hj hij haj ↦ hno ?_⟩
-  exact ⟨t, ht, hts, a, ha, hta, j, hj, hij, haj⟩
+  refine ⟨B, hB, ⟨ZFSet.sep_subset, hBm⟩, fun i hi ↦ ?_⟩
+  obtain ⟨hiω, m, hm, k, hk, hci, hkS⟩ := ZFSet.mem_sep.mp hi
+  have hmf := pair_apply_mem (isFunction_of_isFunc hff) ((dom_eq_of_isFunc hff).symm ▸ hm)
+  obtain ⟨l, hl, k', hk', hml, hci', hj⟩ := hfs m hm
+  have hjω := apply_mem_codomain hff hm
+  refine ⟨_, hj, mem_shrinking.mpr ⟨hiω, hjω, _, ZFSet.omega_succ hm, k, hk, l, hl, k', hk', c, hc,
+    fun x hx ↦ ?_, hkS _ hjω (hfS hmf) l hl k' hk' hci', hci, hci'⟩⟩
+  rcases ZFSet.mem_insert_iff.mp hx with rfl | hx
+  exacts [hml, (isOrdinal_omega.mem hl).isTransitive _ hml hx]
 
 /-- Proper posets which give bounding extensions preserve the sets of intervals which are closed
 under shrinking. -/

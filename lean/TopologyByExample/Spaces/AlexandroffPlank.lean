@@ -16,6 +16,7 @@ import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.Submetrizable
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.OnePointTransfers
 
 /-!
 # The Alexandroff plank
@@ -652,10 +653,7 @@ theorem not_totallyPathDisconnectedSpace : ¬TotallyPathDisconnectedSpace Alexan
 
 /-- `[0, ω₁]` is totally disconnected. -/
 theorem totallyDisconnectedSpace_onePoint : TotallyDisconnectedSpace (OnePoint OmegaOne) :=
-  have : TotallySeparatedSpace (WithTop OmegaOne) := totallySeparatedSpace_of_wellFoundedLT
-  have : TotallySeparatedSpace (OnePoint OmegaOne) :=
-    totallySeparatedSpace_of_injective (onePointHomeomorphWithTop OmegaOne).continuous
-      (onePointHomeomorphWithTop OmegaOne).injective
+  have := OnePointTransfers.totallySeparatedSpace (Y := OmegaOne)
   inferInstance
 
 /-- **The plank is not locally connected.** The component of the point `(ω₁, 1)` lies in the

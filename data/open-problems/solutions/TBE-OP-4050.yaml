@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4050
+resolution: equivalent
+equivalent_to: TBE-OP-1644
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BoundedMultiplicity.op4050_iff_op1644
+points: 60
+notes: >-
+  For m > n > 0, use n Urysohn functions to test a block of n closed pairs with n + 1 open
+  sets. Weights on a partial refinement of multiplicity at most n give n disjoint binary
+  choices covering the same region. This yields Smirnov weak infinite-dimensionality.
+  Conversely, stability under increasing m yields the required refinements by iteration.
+  Whether this stability holds remains open.

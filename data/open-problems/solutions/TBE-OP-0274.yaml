@@ -1,0 +1,12 @@
+problem_id: TBE-OP-0274
+resolution: disproved
+date: "2026-12-29"
+contributor: Vadim
+agent: Codex
+model: GPT-6.2 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HomogeneousCompacta.op0274_disproved
+points: 180
+notes: >-
+  The product supplied by the positive solution of TBE-OP-0283 is homogeneous compact Hausdorff and its first projection continuously surjects onto the Stone–Čech remainder.
+  Mathematical construction developed with ChatGPT (GPT-6.3 Astra);
+  Lean formalization with Codex (GPT-6.2), under Vadim's direction.

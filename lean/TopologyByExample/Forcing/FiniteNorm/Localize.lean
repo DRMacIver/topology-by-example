@@ -17,10 +17,11 @@ A function in the extension whose values at each place belong to a set of the gr
 number of elements bounded by an iterated exponential of the number of points, is captured by a
 small slalom of the ground model. For this we take a fusion such that the nodes below the end of
 each window decide all values up to there. In each window we shrink the finite family of
-large norm, so that few values are decided at each place.
+large norm, so that few values are decided at each place. Using the logarithm in the norm
+also gives slaloms narrow enough to preserve avoidance of lists of strings.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and extended by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -163,7 +164,7 @@ private theorem exists_slim_step (hE : Table (fkPoset V) (cd p) X E)
     (hF : ∀ j, (slice F j).encard ≤ b j) (hγ : Width V c γ) (he : e ≠ 0) (i : ℕ) {C : Pre}
     (hC : RealP V C) (hCp : FLe C p) (hCo : FCond C o) {w : ℕ} (hw : ∀ a ∈ o, a < w)
     (hew : e ≤ w) (hb : ∀ j, w ≤ j → b j ≤ tower a (CreatureQSet.Num.k j))
-    (hc : ∀ j, w ≤ j → CreatureQSet.Num.P j ≤ c j ^ e) :
+    (hc : ∀ j, w ≤ j → CreatureQSet.Num.k j ≤ c j ^ e) :
     ∃ q w', (RealP V q ∧ FLe q p) ∧ FCond q o ∧ Step i C w q w' ∧ Few V E X γ w w' q ∧
       ∀ t ∈ q.S, (∀ a ∈ t, a < w') → ∀ j < w', ∃ x, Val E j x (part t w' q) := by
   classical
@@ -252,7 +253,7 @@ private theorem exists_slim (hE : Table (fkPoset V) (cd p) X E)
     (hEF : ∀ s a, ZFSet.pair s a ∈ E → a ∈ F) (hFX : F ⊆ ZFSet.prod ZFSet.omega X)
     (hF : ∀ j, (slice F j).encard ≤ b j) (hγ : Width V c γ) (he : e ≠ 0) (hc1 : ∀ j, 1 ≤ c j)
     (hb : ∀ᶠ j in Filter.atTop, b j ≤ tower a (CreatureQSet.Num.k j))
-    (hc : ∀ᶠ j in Filter.atTop, CreatureQSet.Num.P j ≤ c j ^ e) :
+    (hc : ∀ᶠ j in Filter.atTop, CreatureQSet.Num.k j ≤ c j ^ e) :
     ∃ q, (fkPoset V).Le q (cd p) ∧ ∃ S, Slim V X c S ∧
       ∀ n ∈ ZFSet.omega, Hit (fkPoset V) E q S n := by
   have hEV := hE.mem
@@ -367,17 +368,18 @@ private theorem exists_slim (hE : Table (fkPoset V) (cd p) X E)
 
 /-- **Localization.** Functions in an extension by the forcing with good families, with values in
 the sections of a relation of the ground model of bounded size, are captured by slaloms of the
-ground model of all wide widths. -/
-theorem fkPoset_localizes {M N : CTM.{u}} (hMN : M.carrier ⊆ N.carrier) (H : Set ZFSet.{u})
+ground model whenever a power of the width eventually dominates the logarithm. -/
+theorem fkPoset_localizes_log {M N : CTM.{u}} (hMN : M.carrier ⊆ N.carrier) (H : Set ZFSet.{u})
     (hH : IsGeneric (fkPoset N.carrier) H) :
-    LocalizesIn (widths M.carrier) (Bound M.carrier) N.carrier (N.extend _ hH).carrier := by
+    LocalizesIn (CreatureQSet.widthsAbove CreatureQSet.Num.k M.carrier)
+      (Bound M.carrier) N.carrier (N.extend _ hH).carrier := by
   intro c γ hγ hcg hc1 hcw X hXM F hF hFX ⟨b, ⟨_, a, hb⟩, hFb⟩ f hf hfun hfF
   have hX := hMN hXM
   have hγN : Width N.carrier c γ := ⟨hMN hγ.mem, hγ.func, hγ.val⟩
   obtain ⟨p, hp, E, hE, hs, hEF, hsat⟩ := exists_saturated_table hH hX hF hf hfun hfF
   have hh := hE.definable_hit
   have hsl := definable_slim hγN hX
-  obtain ⟨e, hce⟩ : ∃ e, ∀ᶠ j in Filter.atTop, CreatureQSet.Num.P j ≤ c j ^ e := hcw
+  obtain ⟨e, hce⟩ : ∃ e, ∀ᶠ j in Filter.atTop, CreatureQSet.Num.k j ≤ c j ^ e := hcw
   obtain ⟨q, hq, ⟨S, -, hS, hhit⟩, -⟩ := hH.meets_definable_denseBelow hp
     (Q := fun q ↦ ∃ S ∈ N.carrier, Slim N.carrier X c S ∧
       ∀ n ∈ ZFSet.omega, Hit (fkPoset N.carrier) E q S n)
@@ -391,5 +393,14 @@ theorem fkPoset_localizes {M N : CTM.{u}} (hMN : M.carrier ⊆ N.carrier) (H : S
   refine ⟨S, hS, fun z hz ↦ ?_⟩
   obtain ⟨n, hn, x, -, rfl⟩ := ZFSet.mem_prod.mp (hfun.1 hz)
   exact hE.captured hS.mem hH hfun hs hq (hhit n hn) hz
+
+/-- In particular, the forcing localizes at all wide widths. -/
+theorem fkPoset_localizes {M N : CTM.{u}} (hMN : M.carrier ⊆ N.carrier) (H : Set ZFSet.{u})
+    (hH : IsGeneric (fkPoset N.carrier) H) :
+    LocalizesIn (widths M.carrier) (Bound M.carrier) N.carrier (N.extend _ hH).carrier := by
+  intro c γ hγ hcg hc1 hcw
+  obtain ⟨e, he⟩ := hcw
+  exact fkPoset_localizes_log hMN H hH c γ hγ hcg hc1
+    ⟨e, he.mono fun _ hj ↦ Nat.lt_two_pow_self.le.trans hj⟩
 
 end TopologyByExample.Forcing.FiniteNorm

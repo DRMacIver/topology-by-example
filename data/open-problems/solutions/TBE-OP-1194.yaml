@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1194
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ExactPowers.op1194
+points: 60
+notes: >-
+  A colouring of the real line controls membership in two families of components. Countably
+  many coordinate hyperplanes handle the part left over by ordinary open sets. Specifying
+  the finite set of values that occur in all components of the first family yields a clopen
+  partition into Lindelöf spaces up through power m. Two closed discrete diagonals obstruct
+  Lindelöfness at k + 1 and paracompactness at m + 1 respectively. The colouring uses the
+  avoidance lemma from Deklan Webster’s MixedLines construction. The printed problem also
+  allows m = ω, which the catalogue statement and this proof do not cover; that case is
+  TBE-OP-11770.

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.TinyBundle008
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.PreconnectedPairs
 
 /-!
 # Alexandrov biconnected spaces are coherent
@@ -37,10 +38,8 @@ variable {X : Type*} [TopologicalSpace X]
 
 /-- A two-point set whose first point specializes to the second is preconnected. -/
 theorem isPreconnected_pair_of_specializes {b a : X} (h : b ⤳ a) :
-    IsPreconnected ({b, a} : Set X) := by
-  apply (isPreconnected_singleton (x := b)).subset_closure (by simp)
-  exact insert_subset (subset_closure (by simp))
-    (singleton_subset_iff.2 (specializes_iff_mem_closure.1 h))
+    IsPreconnected ({b, a} : Set X) :=
+  isPreconnected_pair_iff.mpr (Or.inl h)
 
 variable [AlexandrovDiscrete X]
 

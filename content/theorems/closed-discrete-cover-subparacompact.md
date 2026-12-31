@@ -1,19 +1,20 @@
 ---
 name: A countable closed discrete cover gives subparacompactness
-kind: general
-concerns:
-  properties: [subparacompact]
+kind: implication
+hypotheses: [sigma-closed-discrete]
+conclusion: subparacompact
 status: lean
-lean: TopologyByExample.subparacompact_of_closed_discrete_cover
+lean: TopologyByExample.SigmaClosedDiscreteSpace.subparacompact
 ---
 ## Statement
 
-If $X=\bigcup_{n\in\mathbb N} D_n$ and each $D_n$ is closed and discrete
-in $X$, then $X$ is [subparacompact](../properties/subparacompact.md).
+Every [σ-closed-discrete](../properties/sigma-closed-discrete.md) space
+$X$ is [subparacompact](../properties/subparacompact.md).
 
 ## Proof
 
-Let $\mathcal U$ be an open cover of $X$. Fix $n$. The singletons of
+Write $X=\bigcup_{n\in\mathbb N} D_n$ with each $D_n$ closed and discrete
+in $X$. Let $\mathcal U$ be an open cover of $X$. Fix $n$. The singletons of
 points of $D_n$ form a pairwise disjoint family of closed sets, since
 every subset of $D_n$ is closed in $D_n$ and hence in $X$. This family
 is locally finite. Indeed, for each $x\in X$ the open neighbourhood

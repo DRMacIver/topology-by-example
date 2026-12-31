@@ -23,11 +23,11 @@ the finite support product of the posets of `A` for the clubs of `V₀`, and let
 * `ProductMartin.isSigmaCentredIn_nsvPoset`: the posets of the clubs of `V₀` are `σ`-centred in `N`.
 * `ProductMartin.existsMartinNSVTowerIn`: all restrictions of the posets of `A` satisfy Martin's
   axiom for `ℵ₁` dense sets.
-* `ProductMartin.hasCCC_souslinTree_prod`: if `U` is trivial, then the products of the Souslin trees
-  of `N` with `U × Π` are ccc.
+* `ProductMartin.hasCCC_prod`: if `U` is trivial, then every ccc poset of `N` has ccc product
+  with `U × Π`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -221,19 +221,19 @@ theorem existsMartinNSVTowerIn
   exact ⟨(isReduct_nsvPoset (fun _ h ↦ h) rfl _ _ _ hC hC₀C).isSigmaCentredIn (fun _ h ↦ h) h,
     hM.martinForRestrictedNSVIn hAV (hV hC₀) hC hC₀C h⟩
 
-/-- If `U` is trivial, then the product of `U × Π` with a Souslin
-tree of `N` is ccc in `N`. -/
-theorem hasCCC_souslinTree_prod
+/-- If `U` is trivial, then every ccc poset in `N` has ccc product with `U × Π`. -/
+theorem hasCCC_prod
     (hM : ProductMartin V N (prodPoset U (nsvProdPoset V₀ V hV hB hc)) I s)
     (h1 : aleph1In V = aleph1In V₀) (hU : ∀ x ∈ U.P, x = U.one)
     (hcover : ∀ F ∈ N, ∀ Z ∈ V, F ⊆ Z → HasInjectionIn N F (aleph1In N) →
       ∃ C ∈ V, HasInjectionIn V C (aleph1In V) ∧ C ⊆ Z ∧ F ⊆ C)
-    (S : ZFSet.{u}) (hS : S ∈ N) (hST : IsBinarySouslinTreeIn N S) :
-    HasCCC N (prodPoset (souslinTreePoset S hS hST)
+    (Y : ForcingPoset N) (hY : HasCCC N Y) :
+    HasCCC N (prodPoset Y
       ((prodPoset U (nsvProdPoset V₀ V hV hB hc)).lift hM.subset)) := by
   have hVN := hM.subset
   set Q := nsvProdPoset V₀ V hV hB hc with hQ
-  set Y := souslinTreePoset S hS hST with hY
+  let S := Y.P
+  have hS : S ∈ N := Y.P_mem
   have h1N := aleph1In_mem (M := N)
   have hQP := hVN Q.P_mem
   have hUP := hVN U.P_mem
@@ -267,7 +267,7 @@ theorem hasCCC_souslinTree_prod
   have hP := (hpart J hJ).1
   have hc1 := hcop.hasCCC_prod he hP hVN hM.thin
   have hsc := hcop.isSigmaCentredIn he hP hM hc1 (hasInjectionIn_nsvPart hV h1 hB hc hJ hJi)
-  -- the product of the tree, `U` and the part is ccc
+  -- the product of `Y`, `U` and the part is ccc
   let R := (prodPoset U hP.poset).lift hVN
   have hW : HasCCC N (prodPoset Y R) := by
     have hr : Definable2 N (fun x y ↦ ∃ t ∈ S, ∃ b ∈ R.P, ∃ x' ∈ U.P, ∃ p ∈ hP.poset.P,
@@ -277,7 +277,7 @@ theorem hasCCC_souslinTree_prod
           (PureDelta0.isPair 0 3 5))))))).toDefinable2 (M := N) [S, R.P, U.P, hP.poset.P]
             (by simp [hS, R.P_mem, hUP, hVN hP.poset.P_mem])).of_iff fun _ _ ↦ Iff.rfl
     refine HasCCC.of_relation (prod_hasCCC_of_sigmaCentred (hP.poset.lift hVN) Y
-      hsc (souslinTreePoset_hasCCC S hS hST)) hr (fun x hx ↦ ?_) ?_
+      hsc hY) hr (fun x hx ↦ ?_) ?_
     · obtain ⟨t, ht, b, hb, rfl⟩ := ZFSet.mem_prod.mp hx
       obtain ⟨x', hx', p, hp, rfl⟩ := ZFSet.mem_prod.mp hb
       exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hp, ht⟩, t, ht, _, hb, x', hx', p, hp, rfl, rfl, rfl⟩
@@ -319,6 +319,18 @@ theorem hasCCC_souslinTree_prod
   obtain ⟨x, hx, p, hp, rfl⟩ := ZFSet.mem_prod.mp hb
   exact ZFSet.pair_mem_prod.mpr ⟨ht, ZFSet.pair_mem_prod.mpr ⟨hx, hDJ (hXD (ZFSet.mem_sep.mpr
     ⟨hp, ξ, hξ, _, ha, hz, t, _, rfl, x, p, rfl, rfl⟩))⟩⟩
+
+/-- If `U` is trivial, then the product of `U × Π` with a Souslin
+tree of `N` is ccc in `N`. -/
+theorem hasCCC_souslinTree_prod
+    (hM : ProductMartin V N (prodPoset U (nsvProdPoset V₀ V hV hB hc)) I s)
+    (h1 : aleph1In V = aleph1In V₀) (hU : ∀ x ∈ U.P, x = U.one)
+    (hcover : ∀ F ∈ N, ∀ Z ∈ V, F ⊆ Z → HasInjectionIn N F (aleph1In N) →
+      ∃ C ∈ V, HasInjectionIn V C (aleph1In V) ∧ C ⊆ Z ∧ F ⊆ C)
+    (S : ZFSet.{u}) (hS : S ∈ N) (hST : IsBinarySouslinTreeIn N S) :
+    HasCCC N (prodPoset (souslinTreePoset S hS hST)
+      ((prodPoset U (nsvProdPoset V₀ V hV hB hc)).lift hM.subset)) :=
+  hM.hasCCC_prod h1 hU hcover _ (souslinTreePoset_hasCCC S hS hST)
 
 end ProductMartin
 

@@ -1,17 +1,33 @@
 problem_id: TBE-OP-0132
-resolution: literature_resolution
-side: consistent
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondExamples.op0132
-forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
-points: 90
-notes: >-
-  Under Jensen’s diamond, use Ostaszewski’s space from Spaces.CompactHausdorffOstaszewski.
-  The countable open initial segments of the ordinal construction witness local
-  countability. Every uncountable closed set contains a final segment, so every open set
-  is countable or cocountable. Diamond implies CH, so the implication has a genuine
-  witness.
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondExamples.op0132
+    forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+    points: 90
+    notes: >-
+      Under Jensen’s diamond, use Ostaszewski’s space from Spaces.CompactHausdorffOstaszewski.
+      The countable open initial segments of the ordinal construction witness local
+      countability. Every uncountable closed set contains a final segment, so every open set
+      is countable or cocountable. Diamond implies CH, so the implication has a genuine
+      witness.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ChFreePoints.no_ostaszewski
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.ChFreePoints.consistent
+    points: 90
+    notes: >-
+      In a regular countably compact space with countable neighbourhoods and every open set
+      countable or cocountable, disjoint closed sets have a compact member and every closed set
+      is a G-delta. The point family principle in the GCH ladder model makes such a perfectly
+      normal space compact. This rules out the example under CH and completes independence.

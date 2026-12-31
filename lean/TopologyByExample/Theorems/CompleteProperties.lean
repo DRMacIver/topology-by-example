@@ -15,6 +15,7 @@ public import TopologyByExample.Spaces.SparseTwin012
 public import TopologyByExample.Theorems.TinyBundle044
 public import TopologyByExample.Theorems.CozeroComplements
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.SeparableCompressionMaps
 
 /-!
 # Completeness and clopen separation
@@ -592,21 +593,13 @@ theorem cechComplete : CechCompleteSpace Niemytzki := by
 
 end Niemytzki
 
-private theorem compression_of_real_injection {f : X → ℝ} (hf : Continuous f)
-    (hi : Function.Injective f) : SeparableCompression X := by
-  refine ⟨⟨induced f inferInstance, continuous_iff_le_induced.mp hf, ?_⟩⟩
-  let : TopologicalSpace X := induced f inferInstance
-  have he : IsEmbedding f := ⟨⟨rfl⟩, hi⟩
-  have := he.isInducing.secondCountableTopology
-  exact ⟨he.metrizableSpace, inferInstance⟩
-
 /-- Forgetting the isolated irrationals gives a continuous injection into the real line. -/
 theorem MichaelLine.separableCompression : SeparableCompression MichaelLine :=
-  compression_of_real_injection continuous_toReal toReal.injective
+  SeparableCompression.of_injection continuous_toReal toReal.injective
 
 /-- Forgetting the lower-limit topology gives a continuous injection into the real line. -/
 theorem SorgenfreyLine.separableCompression : SeparableCompression SorgenfreyLine :=
-  compression_of_real_injection continuous_toReal toReal.injective
+  SeparableCompression.of_injection continuous_toReal toReal.injective
 
 
 private theorem cech_metrizable_aux [h : CechCompleteSpace X] [ParacompactSpace X]

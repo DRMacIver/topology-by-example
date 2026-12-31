@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.HechlerIteration.Reals
 public import TopologyByExample.Forcing.HechlerQSet.Book
 public import TopologyByExample.Forcing.Precaliber.Toolkit
-import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.MixedIteration.Book
 
@@ -88,7 +88,7 @@ private theorem exists_forbidden {f : ZFSet.{u}} (hf : f ∈ funsIn N FS.{u} ZFS
     exact (ZFSet.mem_asymm hj1 ((hm hu hj).mp (h j hj2))).elim
 
 /-- The stems of a generic filter are as for Hechler forcing. -/
-private theorem exists_stems_copy (h : Avoid.IsCopy (Avoid.small N B ∅) R O e) (hB : B ∈ N)
+theorem exists_stems_copy (h : Avoid.IsCopy (Avoid.small N B ∅) R O e) (hB : B ∈ N)
     (hR : R ∈ N) (hO : O ∈ N) (he : e ∈ N) {K : Set ZFSet.{u}} [TransitiveModel K] (hNK : N ⊆ K)
     (hH : H ∈ K) (hHO : H ⊆ O)
     (hdir : ∀ ξ ∈ H, ∀ η ∈ H, ∃ ζ ∈ H, ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R)

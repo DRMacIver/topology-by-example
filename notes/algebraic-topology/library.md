@@ -314,6 +314,16 @@ set onto that set induces an [isomorphism in degree $d$](../../content/theorems/
 over a field if the source group is nonzero. A single branch
 mapping homeomorphically would be insufficient.
 
+For a nonempty connected closed manifold with a CW structure the
+[Euler criterion](../../content/theorems/cw-topological-manifold-euler-isotopy.md)
+gives a fixed-point-free homeomorphism isotopic to the identity
+exactly when the Euler characteristic is zero. In dimension three the
+[triangulation theorem](pl-topology.md) supplies the CW structure
+and Euler characteristic zero. The [torsion argument](../../content/theorems/closed-three-manifold-torsion-free.md)
+applies when the first homology vanishes. In the simply connected
+case the contractible puncture and quaternion multiplication yield
+[an H-space structure](../../content/theorems/closed-three-manifold-h-space.md).
+
 The [CW fixed-point category argument](../../content/theorems/cw-fixed-point-second-category.md)
 does not need a finite trace. Even for an arbitrary CW-complex the
 fixed-point property implies second category. [The category proofs](../../lean/TopologyByExample/Theorems/CWFixedCategory.lean)

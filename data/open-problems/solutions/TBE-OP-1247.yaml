@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1247
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.Forcing.Triangle.not_weiss
+forcing_declaration: TopologyByExample.Forcing.Triangle.consistent
+points: 30
+notes: >-
+  Half solved: it is consistent that some regular T₁ Lindelöf space of size ℵ₂ has no Lindelöf
+  subspace of size ℵ₁. This is a theorem of P. Koszmider and F. D. Tall (A Lindelöf space with
+  no Lindelöf subspace of size ℵ₁, Proc. Amer. Math. Soc. 130 (2002), 2777–2787). The space
+  used here is the one described under TBE-OP-0755: the rows of a generic binary matrix
+  indexed by the finite subsets of ω₂, with the topology of agreement on finitely many bits.
+  It has size exactly ℵ₂. The unpaid half is the consistency of the positive answer for spaces
+  of size ℵ₂.

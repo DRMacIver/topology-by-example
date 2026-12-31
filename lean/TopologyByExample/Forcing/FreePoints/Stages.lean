@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FarRelationRows.AtStages
+public import TopologyByExample.Forcing.FreePoints.Delay
 public import TopologyByExample.Forcing.FreePoints.Iterand
 import TopologyByExample.Forcing.SequentialModels.SizeBound
-import TopologyByExample.Forcing.TestSystems.TotallyProper
 
 /-!
 # Free sets of points and free sequences in one model
@@ -24,8 +24,8 @@ has an uncountable free set of points, every splitting relation of being far has
 length `ω₁`, every increasing `ω₁`-tower has two classes of steps which no set separates, there are
 no Souslin trees and no uncountable `Q`-sets, and `𝔠 = 2^ℵ₁ = ℵ₂` and `𝔰 = 𝔟 = non(ℳ) = ℵ₁`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -38,17 +38,6 @@ open TransitiveModel ProperIteration StageReflect NamedOrder
 open FarRelationRows
 open RowHitting (TotallyProper)
 
-/-! ### Posets without new sequences -/
-
-/-- The poset adds no sequences of elements of sets in the ground model. -/
-def NoSequences (N : CTM.{u}) (Q : ForcingPoset N.carrier) : Prop :=
-  ∀ H (hH : IsGeneric Q H), ∀ Z ∈ N.carrier, ∀ f ∈ (N.extend Q hH).carrier,
-    ZFSet.IsFunc ZFSet.omega Z f → f ∈ N.carrier
-
-theorem noSequences_of_totallyProper {N : CTM.{u}} {Q : ForcingPoset N.carrier}
-    (h : TotallyProper N.carrier Q) : NoSequences N Q := fun _ hH _ hZ _ hf hfZ ↦
-  (RandomGuess.hasMasters_of_totallyProper h).sequence_mem hH hZ hf hfZ
-
 theorem passesToCopies_noSequences : PassesToCopies.{u} NoSequences := by
   intro N R Q π C h H hH Z hZ f hf hfZ
   obtain ⟨H', hH', he⟩ := C.exists_extend hH
@@ -58,14 +47,6 @@ theorem passesToCopies_addsFreeSets : PassesToCopies.{u} AddsFreeSets := by
   intro N R Q π C h hCH T hT F hF hTF H hH
   obtain ⟨H', hH', he⟩ := C.exists_extend hH
   exact he ▸ h hCH T hT F hF hTF H' hH'
-
-/-- A point family remains a point family if there are no new sequences. -/
-theorem _root_.TopologyByExample.Forcing.IsPointFamilyIn.mono {N N' : Set ZFSet.{u}}
-    {T F : ZFSet.{u}} (h : IsPointFamilyIn N T F) (hT : T ∈ N) (hF : F ∈ N)
-    (hs : ∀ Z ∈ N, ∀ f ∈ N', ZFSet.IsFunc ZFSet.omega Z f → f ∈ N) : IsPointFamilyIn N' T F :=
-  { h with
-    cluster := fun s hsN hf ↦ h.cluster s (hs T hT s hsN hf) hf
-    not_covered := fun a ha hf ↦ h.not_covered a (hs F hF a ha hf) hf }
 
 variable {M : CTM.{u}}
 
@@ -164,54 +145,18 @@ theorem cofinally_freeSets {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Pro
 theorem pointFamiliesFreeIn_freeSets {G : Set ZFSet.{u}}
     (hG : IsGeneric (full (freeSets B A)) G) : PointFamiliesFreeIn (finalModel hG).carrier := by
   have hAll := allPic_freeSets (B := B) hA
-  have hCH := gchIn_implies_chIn hGCH
-  refine hAll.pointFamiliesFreeIn hCH hG fun α hα hb T hT F hF hTF ↦ ?_
-  have hlast : NoLast α := fun y hy ↦ by
-    have hyN := trans (ground_subset hG (trans aleph2In_mem hα)) hy
-    obtain ⟨β, hβ, h⟩ := hb _ (singleton_mem hyN) (fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hy)
-      (isCountableIn_singleton hyN)
-    exact ⟨β, hβ, h (ZFSet.mem_singleton.mpr rfl)⟩
-  have h1 := insert_self_mem_aleph2In hα
-  have h2 := insert_self_mem_aleph2In h1
-  have h3 := insert_self_mem_aleph2In h2
-  have h4 := insert_self_mem_aleph2In h3
-  have hl : α ∈ limits M := ZFSet.mem_sep.mpr ⟨hα, hlast⟩
-  have hn : insert α α ∈ nexts M := (succ_mem_nexts h1).mpr hlast
-  have ht := (succ_succ_mem_thirds h2).mpr hlast
-  have hf := (succ_mem_fourths h3).mpr ht
-  have hn2 := fun h ↦ noLast_succ _ ((succ_mem_nexts h2).mp h)
-  have hn3 := fun h ↦ noLast_succ _ ((succ_mem_nexts h3).mp h)
-  have ht3 := fun h ↦ noLast_succ _ ((succ_succ_mem_thirds h3).mp h)
-  have hsub (x : ZFSet.{u}) : x ⊆ insert x x := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
-  -- The family remains a point family during three steps.
-  have step {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
-      (h : NoSequences (stage hG hβ) ((csIterStageQ M (freeSets B A) hβ).eval (generic_upTo hG hβ)))
-      (hTF : T ∈ (stage hG hβ).carrier ∧ F ∈ (stage hG hβ).carrier ∧
-        IsPointFamilyIn (stage hG hβ).carrier T F) :
-      T ∈ (stage hG (insert_self_mem_aleph2In hβ)).carrier ∧
-      F ∈ (stage hG (insert_self_mem_aleph2In hβ)).carrier ∧
-        IsPointFamilyIn (stage hG (insert_self_mem_aleph2In hβ)).carrier T F := by
-    obtain ⟨H, hH, he⟩ := exists_split_upTo hG hβ (insert_self_mem_aleph2In hβ)
-    have hm := stage_mono hG hβ (insert_self_mem_aleph2In hβ) (hsub β)
-    obtain ⟨hT, hF, hTF⟩ := hTF
-    refine ⟨hm hT, hm hF, hTF.mono hT hF fun Z hZ f hf hfZ ↦ ?_⟩
-    rw [he] at hf
-    exact h H hH Z hZ f hf hfZ
-  obtain ⟨hT, hF, hTF⟩ := step h2 (noSequences_third hA hGCH hs h2 succ_notMem_limits hn2 ht _)
-    (step h1 (noSequences_of_totallyProper (withFree_totallyProper h1 _ succ_notMem_limits hn))
-      (step hα (noSequences_of_totallyProper (stage_limit (Φ := fun N Q ↦ TotallyProper N.carrier Q)
-        hα _ supplies_inf_totallyProper hl)) ⟨hT, hF, hTF⟩))
-  obtain ⟨H, hH, he⟩ := exists_split_upTo hG h3 h4
-  obtain ⟨D, hD, hDT, hc, hDf⟩ := addsFreeSets_fourth hA hGCH hs h3 succ_notMem_limits hn3 ht3 hf
-    (generic_upTo hG h3) (ProperIteration.csIter_ch _ hCH hAll h3 (generic_upTo hG h3))
-      T hT F hF hTF H hH
-  rw [← he] at hD hc
-  have hsN := stage_subset hG h4
-  refine ⟨D, hsN hD, hDT, fun hDc ↦ ?_, hDf⟩
-  obtain ⟨e, he, hei⟩ := hasInjectionIn_aleph1_of_not_isCountableIn hD hc
-  have he' : HasInjectionIn (finalModel hG).carrier (aleph1In (finalModel hG).carrier) D :=
-    ⟨e, hsN he, stage_aleph1In_eq hG hAll h4 ▸ hei⟩
-  exact not_isCountableIn_aleph1In (hasInjectionIn_trans aleph1In_mem (hsN hD) omega_mem he' hDc)
+  refine hAll.pointFamiliesFreeIn_of_offset (gchIn_implies_chIn hGCH) hG 3 ?_ ?_
+  · intro i hi β hβ ho
+    interval_cases i
+    · exact noSequences_of_totallyProper (stage_limit (Φ := fun N Q ↦ TotallyProper N.carrier Q)
+        hβ _ supplies_inf_totallyProper ((ho 0).mpr rfl))
+    · exact noSequences_of_totallyProper
+        (withFree_totallyProper hβ _ ((ho 0).not.mpr (by decide)) ((ho 1).mpr rfl))
+    · exact noSequences_third hA hGCH hs hβ ((ho 0).not.mpr (by decide))
+        ((ho 1).not.mpr (by decide)) ((ho 2).mpr rfl) _
+  · intro β hβ ho
+    exact addsFreeSets_fourth hA hGCH hs hβ ((ho 0).not.mpr (by decide))
+      ((ho 1).not.mpr (by decide)) ((ho 2).not.mpr (by decide)) ((ho 3).mpr rfl) _
 
 end Final
 

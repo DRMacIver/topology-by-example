@@ -101,7 +101,7 @@ theorem Level.bound (h : Level a α) : Bound a α := fun c hc ↦ (h c hc).le
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier}
 
-/-- The pattern forcing preserves the Souslin trees to be destroyed. -/
+/-- The family consists of old Souslin trees and the pattern forcing is ccc. -/
 structure Sound (P : ForcingPoset M.carrier) (A : ZFSet.{u}) : Prop where
   /-- The family is a set in the model. -/
   mem : A ∈ M.carrier
@@ -109,7 +109,5 @@ structure Sound (P : ForcingPoset M.carrier) (A : ZFSet.{u}) : Prop where
   trees : A ⊆ TreePoset.trees M.carrier
   /-- The pattern order is ccc. -/
   ccc : HasCCC M.carrier P
-  /-- All the targets remain Souslin. -/
-  survives : ∀ G, ∀ hg : IsGeneric P G, A ⊆ TreePoset.trees (M.extend _ hg).carrier
 
 end TopologyByExample.Forcing.CaptureMarks

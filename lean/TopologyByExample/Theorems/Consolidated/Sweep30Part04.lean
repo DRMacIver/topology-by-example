@@ -22,6 +22,7 @@ import TopologyByExample.Theorems.PolishSpacesOperators2
 import TopologyByExample.Theorems.UniformConeCompact
 import Mathlib.Tactic.TypeStar
 import TopologyByExample.Theorems.Consolidated.Sweep30
+import TopologyByExample.Theorems.DenseInjectiveSequence
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sweep30Part04`
@@ -2438,14 +2439,11 @@ theorem rigidAttachment_pathPreconnected {K : Type*} [TopologicalSpace K]
       (RigidAttachment.isClosedEmbedding_baseIncl (d := d)).continuous
   exact h1.symm.trans (hbase.trans h2)
 
-/-- Every separable `T₂` preconnected nontrivial space admits a dense injective sequence. -/
-theorem exists_inj_dense_of_connected {K : Type*} [TopologicalSpace K] [T2Space K]
-    [SecondCountableTopology K] [PreconnectedSpace K] [Nontrivial K] :
-    ∃ d : ℕ → K, Injective d ∧ Dense (range d) := by
-  refine exists_injective_dense_seq fun hiso ↦ ?_
-  have _ := hiso
-  have _ : Subsingleton K := connected_t1_hasIsolatedPoint_subsingleton
-  exact false_of_nontrivial_of_subsingleton K
+/-- Every separable nontrivial preconnected `T₁` space admits a dense injective sequence. -/
+theorem exists_inj_dense_of_connected {K : Type*} [TopologicalSpace K] [T1Space K]
+    [SeparableSpace K] [PreconnectedSpace K] [Nontrivial K] :
+    ∃ d : ℕ → K, Injective d ∧ Dense (range d) :=
+  exists_injective_denseRange K
 
 /-- `CountableMetricHedgehog.Hedgehog` is preconnected. -/
 theorem hedgehog_preconnected : PreconnectedSpace Spaces.CountableMetricHedgehog.Hedgehog :=

@@ -94,3 +94,366 @@ homotopy, homology, and dimension:
     \Cref{chap:frontier} shows that a finite CW structure can nevertheless
     support infinitely many orbits, even in dimension two.
 \end{itemize}
+
+\section{Moving every point}
+\label{sec:cw-small-maps}
+
+A top-dimensional cell of a nonempty finite CW-complex contains
+an open Euclidean ball. If the complex is homogeneous, every point
+has such a neighbourhood. Thus the following result applies without
+any regularity assumption on the attaching maps.
+
+\begin{theorem}[Small maps, cf.\ \cite{samelson-small-maps}]
+\label{thm:cw-small-maps}
+Let $M$ be a nonempty compact connected topological manifold without
+boundary admitting a CW structure. Fix a compatible metric $d$.
+Then $\chi(M)=0$ if and only if for every $\varepsilon>0$ there is a
+continuous $g\colon M\to M$ homotopic to the identity with
+\[
+             0< d(x,g(x))<\varepsilon\qquad(x\in M).
+\]
+\end{theorem}
+
+\begin{proof}
+The Lefschetz number of a map homotopic to the identity is $\chi(M)$.
+A fixed-point-free map has Lefschetz number zero. Conversely, suppose
+$\chi(M)=0$. This rules out dimension zero. In dimension one take a
+small rotation of the circle. For $m=\dim M\ge2$ we give the argument
+in three steps. We use the maximum norm on $\R^m$ and denote its
+closed unit ball by $B$ and its unit sphere by $S$.
+
+\paragraph{Moving a proper compact set.}
+Given $z\notin K$ with $K$ compact, cover $K$ by finitely many chart
+images of the open half ball, with every chart $e\colon\R^m\to M$
+centred at $z$. To see why these charts suffice, fix $y\in K$.
+The set of points sharing a chart with $y$ is open and closed.
+Indeed, near any point other than $y$, small translations supported
+in a ball avoiding $y$ carry that point to all sufficiently close
+points. One may use $v\mapsto v+(1-\|v\|)_+a$ with $\|a\|<1$ in
+rescaled coordinates. The inverse equation is a contraction.
+Connectedness now gives a common chart for $z$ and $y$.
+
+Inductively move the parts of $K$ in the successive closed half
+balls. Suppose we can already move the union $P$ of the earlier
+parts by arbitrarily small maps homotopic to the identity.
+In the next chart choose such a map $f$ sufficiently small to write
+$f(e(x))=e(x+D(x))$ on $B$ with $\|D\|$ uniformly as small as desired.
+Approximate $D|_S$ by a map $H\colon S\to\R^m$ missing zero.
+Indeed a polynomial approximation has image of measure zero on
+the finitely many faces, so a small translation suffices.
+The displacement $C(ru)=rH(u)$ vanishes only at the centre.
+Choose the error on $S$ smaller than a positive lower bound of
+$\|D\|$ on $B\cap e^{-1}(P)$, with any positive bound if this set is
+empty. The same estimate for $C-D$ holds on a sufficiently thin
+collar of $S$. Interpolate there from $C$ on the inside to $D$ on
+the outside. This preserves motion on $P$, moves the next part since
+$z\notin K$, and fixes the boundary values of the map. Straight
+interpolation of the old and new displacements gives the homotopy.
+Uniform continuity on the closed ball of radius two gives the
+desired smallness in $M$. This proves the induction starting with
+the identity and $P=\emptyset$.
+
+\paragraph{One fixed point and its degree.}
+Choose a chart $e\colon\R^m\to M$ of image diameter less than
+$\varepsilon$. Apply the first step to the complement of
+$e(\Int B)$, taking $f$ sufficiently close to the identity to move
+points by less than $\varepsilon$ and to carry $e(B)$ into the chart.
+Again write $x+D(x)$ for the map in coordinates. Put
+$\varphi(u)=D(u)/\|D(u)\|$ on $S$. Replace the map on $B$ by
+\[
+ ru\longmapsto r\bigl((1-t)(u+D(u))+2t\varphi(u)\bigr),
+ \qquad t=\min(1,2-2r).
+\]
+This agrees on $S$ and is homotopic to the old map relative to the
+exterior. A fixed point with $r>0$ would imply
+$t=(1-t)\|D(u)\|+2t$, which is impossible. The modified map $F$
+has just one fixed point, with germ $ru\mapsto 2r\varphi(u)$.
+
+Here is a way to read the degree of $\varphi$ directly from this
+germ. On $Y=\R^m\cup\{\infty\}$ put $h(0)=0$ and
+$h(ru)=2r\varphi(u)$ for $0<r\le1$, replace $2r$ by $2r/(2-r)$
+for $1<r<2$, and send the rest to
+$\infty$. The resulting map $h$ fixes just $0$ and $\infty$, and
+is constant near $\infty$. We claim that
+\[
+                       L(h)=L(F)+1 .
+\]
+To compare maps on one space, take graph embeddings
+$i(x)=(x,a(x))$ and $j(y)=(b(y),y)$ into $M\times Y$.
+Choose $a\colon M\to\R^m$ and $v\colon Y\to\R^m$ by continuous
+extension of the coordinates on the two closed unit balls and put
+$b=e\circ v$. The second projection $q$ satisfies $qj=1_Y$.
+Modify the first projection to $p$ by setting
+\[
+ p(e(x),y)=e\bigl((1-\lambda(x))x+\lambda(x)v(y)\bigr)
+ \quad (x\in B)
+\]
+with $\lambda=1$ near zero and $\lambda=0$ on $S$. Then $pi=1_M$.
+The maps $iFp$ and $jhq$ agree near $(e(0),0)$, the only fixed
+point of $iFp$. The other fixed point of $jhq$ is $j(\infty)$,
+near which the map is constant. Local additivity of the Lefschetz
+number gives the claim by cyclicity of trace. In the small-chain
+proof of additivity one subtracts the chain maps of $iFp$ and the
+constant map from that of $jhq$. On sufficiently small simplices the
+coincident terms cancel, and each remaining term misses its input.
+The same finite approximation as in the Lefschetz fixed-point
+theorem therefore has alternating trace zero.
+
+Now $L(F)=0$, so $h$ acts by zero on $H_m(Y;\Q)$. Apply the
+Mayer--Vietoris boundary to the cover by the open ball of radius two
+and $Y\setminus\{0\}$, mapping to the cover by
+$Y\setminus\{\infty\}$ and $Y\setminus\{0\}$. The source boundary
+is onto in degree $m-1$. Naturality followed by radial projection
+shows that $\varphi$ acts by zero on $H_{m-1}(S;\Q)$.
+
+\paragraph{Removing the fixed point.}
+The degree is an integer, hence zero integrally. By the degree
+classification of maps of spheres, $\varphi$ extends to
+$P\colon B\to S$. In the original chart use
+\[
+                  x\longmapsto x+(\|D(x)\|+1-\|x\|)P(x).
+\]
+The coefficient is positive, including on $S$, where the old
+boundary values are recovered. Straight interpolation again gives
+a homotopy relative to the exterior. The chart diameter bounds
+the motion inside and the choice of $f$ bounds it outside.
+\end{proof}
+
+In particular a homogeneous compact connected CW-complex of Euler
+characteristic zero fails the fixed-point property. The empty space
+also fails it. Extending the direction map over the ball controls the
+zeros of the displacement. Injectivity of the resulting self-map
+would require a further argument.
+
+\section{Small isotopies in a differentiable atlas}
+\label{sec:cw-small-isotopies}
+
+Suppose the manifold in \Cref{thm:cw-small-maps} has a $C^1$ atlas.
+An isotopy starting at the identity is a family of homeomorphisms
+$H_t$, $0\le t\le1$, with $H_0=1_M$ and both $H_t(x)$ and $H_t^{-1}(x)$
+continuous in $(t,x)$.
+
+\begin{theorem}
+\label{thm:cw-small-isotopies}
+Under this additional hypothesis, $\chi(M)=0$ if and only if for every
+$\varepsilon>0$ there is an isotopy starting at the identity with
+\[
+            0<d(x,H_t(x))<\varepsilon\qquad(x\in M,\ 0<t\le1).
+\]
+\end{theorem}
+
+\begin{proof}
+The forward implication is the one requiring proof, since
+\Cref{thm:cw-small-maps} applies to the last homeomorphism of any
+such isotopy. Suppose $\chi(M)=0$. We use a small map $f$ without
+fixed points to specify the direction of a short step in each
+of finitely many coordinate balls. To keep successive steps from
+cancelling, we construct, locally, a single real function which
+increases strictly on every nearby nontrivial step.
+
+\paragraph{Uniform estimates in a finite atlas.}
+Choose charts $e_i$ and compact subsets $K_i$ of their domains
+which cover $M$, with $i$ in a finite set. For each $b$ choose
+one chart $E_b=e_i$ with $b\in K_i$. At a point $x$ fix a reference
+chart $R$. For each $i$ with $x\in K_i$ let $A_i$ be the derivative
+of $R e_i^{-1}$ at $e_i(x)$. There is a neighbourhood $U_x$ of $x$
+on which all these charts are defined and
+\[
+ \|R(z')-R(z)-A_i(e_i(z')-e_i(z))\|
+       \le \tfrac18\|R(z')-R(z)\|\qquad(z,z'\in U_x).
+\]
+Indeed the error divided by $\|e_i(z')-e_i(z)\|$ tends to zero as
+both arguments tend to $x$, by continuity of the derivative and the
+mean value inequality in a coordinate ball. The change from $R$ to
+$e_i$ is locally Lipschitz. We can also require that $U_x$ miss
+every $K_i$ not containing $x$. Hence the estimate holds for the
+chart $E_b$ of every $b\in U_x$.
+
+\paragraph{A common increasing function.}
+Use a Lebesgue number for the interiors of these neighbourhoods
+and \Cref{thm:cw-small-maps} to choose a continuous fixed-point-free
+$f$ so close to the identity that each pair $y,f(y)$ is in the
+interior of some $U_x$. Put $v_b=E_b(f(b))-E_b(b)$.
+
+For this $y$ and $U_x$, write $w_b=R(f(b))-R(b)$ for $b$ near $y$.
+Choose a norm-one linear functional $L$ with $L(w_y)=\|w_y\|$.
+On a neighbourhood $W_y$ we have $b,f(b)\in U_x$ and
+$L(w_b)>\|w_b\|/2$. Suppose $b,z,z'\in W_y$ and
+\[
+               E_b(z')-E_b(z)=a v_b,\qquad a>0.
+\]
+Putting $D=R(z')-R(z)$ and using the estimate for $E_b$ twice gives
+\[
+                 \|D-a w_b\|\le (\|D\|+a\|w_b\|)/8.
+\]
+Thus $\|D\|\le2a\|w_b\|$, so
+$L(D)>a\|w_b\|/2-3a\|w_b\|/8>0$. The required function is $L R$.
+
+\paragraph{The isotopy.}
+Take $\delta>0$ such that each ball of radius $\delta$ in $M$ is
+contained in some $W_y$. About $c=E_b(b)$ take a closed coordinate
+ball of radius $r>0$ whose preimage has diameter less than $\delta/3$.
+Use the following map in these coordinates, extending it by the identity outside the chart.
+\[
+       u\longmapsto u+t\max(0,r-\|u-c\|)\frac{v_b}{2\|v_b\|}.
+\]
+The added term has Lipschitz constant at most $1/2$, so the inverse
+at a given image point is the unique fixed point of a contraction.
+The same bound gives continuity in both time and the image point.
+
+Take a finite cover by the open balls thus obtained, and compose
+the corresponding isotopies in any order at common time $t$.
+For all sufficiently small $t$ every partial composition moves every
+point less than $\delta/3$, by compactness. Thus along the successive
+steps from any initial point all intermediate points and the centres
+of all balls on which a step moves the point lie in a common $W_y$.
+Every nontrivial step strictly increases $LR$. For $t>0$ there is at
+least one such step, since the initial point lies inside some ball.
+The composition moves every point. Shorten the interval once more
+to secure the uniform bound $\varepsilon$, and rescale it to $[0,1]$.
+\end{proof}
+
+\section{Moving a meagre set}
+\label{sec:cw-meagre}
+
+What can one do without differentiability? Let $M$ be a compact metric
+manifold without boundary of dimension $m\ge 1$. There is no assumption
+on $\chi(M)$ in this section. A chart box is an open cube in the
+coordinates of a chart from $\mathbb R^m$ onto an open subset of $M$.
+Use the maximum norm. By a small isotopy we mean one starting at the
+identity, with a bound on displacement throughout the isotopy.
+
+\begin{theorem}
+\label{thm:cw-meagre}
+Given a meagre subset $K$ of $M$, there is an arbitrarily small
+isotopy whose endpoint moves every point of $K$. Its endpoint fixed
+set admits a finite cover by pairwise disjoint chart boxes of diameter
+less than $\delta$ for every $\delta>0$.
+\end{theorem}
+
+The order of the quantifiers matters. One isotopy works at all scales,
+even when $K$ is dense. We first prove a perturbation lemma for a
+single face of a box.
+
+\begin{lemma}
+Let $A\subseteq\mathbb R^m$ be compact and contained in a finite union
+of coordinate hyperplanes $x_i=c$. Given an open neighbourhood $U$ of
+$A$ and a continuous map $f\colon\mathbb R^m\to\mathbb R^m$, there is
+an arbitrarily small isotopy $J_t$ fixing the complement of $U$ with
+$J_1(x)\ne f(x)$ for all $x\in A$.
+\end{lemma}
+
+\begin{proof}
+For $A=\varnothing$ take the stationary isotopy. Induct on $m$, the
+assertion being vacuous in dimension zero. We may
+treat one hyperplane at a time. Indeed, after treating a compact piece
+by $H_t$, use $H_1^{-1} f$ as the next target and compose the new
+isotopy on the right of $H_t$. On the old piece the new target has a
+positive minimum displacement, so a sufficiently small change preserves
+the inequality. Displacement bounds add.
+
+Write $A=\{c\}\times C$ in $\mathbb R\times V$ and
+$f(c,z)=(c+a(z),b(z))$. Choose $r>0$ and $W$ open with
+$C\subseteq W$ and $(c-r,c+r)\times W\subseteq U$. We can approximate
+$a$ as closely as desired on $C$ by a continuous $p$ whose zeros lie
+on finitely many coordinate hyperplanes in $V$. For $V=0$ use a
+nonzero constant. Otherwise take the minimum of finitely many functions
+\[
+ z\longmapsto a(w)+L\|z-w\|,\qquad w\in C.
+\]
+For $L$ large enough, all these functions lie above $a-\eta$ on
+$C$, by uniform continuity at small distances and boundedness at the
+remaining distances. Each lies below $a+\eta$ near its centre, so
+finitely many suffice. At a zero of the minimum one of the functions
+vanishes, placing the zero on a cube boundary or at its centre.
+
+Take $\eta<r/2$ and cut off $a-p$ to obtain a continuous $v$ equal to
+it on $C$, zero outside $W$, with $|v|<\eta$ everywhere. Apply the
+induction hypothesis to $C\cap p^{-1}(0)$ with target $b$ to obtain an
+arbitrarily small isotopy $k_t$ of $V$ fixing the complement of $W$.
+Choose $\lambda\colon\mathbb R\to[0,1]$ continuous, equal to one for
+$|y-c|\le r/2$ and zero for $|y-c|\ge r$. Put
+\[
+ y=u+t\max(1-|u-c|/r,0)v(z),\qquad
+ J_t(u,z)=(y,k_{t\lambda(y)}(z)).
+\]
+The first change is increasing on each line since the added term has
+Lipschitz constant less than $1/2$ in $u$. It is onto, and the inverse
+varies continuously by the same estimate. The second change is
+invertible on each slice of constant $y$. Thus $J_t$ is an isotopy
+with the required support and control. At $(c,z)\in A$ a coincidence
+at time one would force first $p(z)=0$, then $k_1(z)=b(z)$, a
+contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:cw-meagre}]
+Give the space of isotopies starting at the identity the maximum of the
+two uniform distances on $(t,x)\mapsto H_t(x)$ and $(t,x)\mapsto
+H_t^{-1}(x)$. This is a complete metric. Indeed, the equations for two
+continuous functions to be inverses at each time and for the initial
+map to be the identity are closed conditions in the product of the
+two complete function spaces.
+
+\paragraph{Coincidences.}
+Fix a continuous $f\colon M\to M$. On a chart box boundary we can
+avoid $f$ by an arbitrarily small isotopy. Extend the inverse chart
+coordinates from a larger closed cube to $M$ by Tietze's theorem,
+compose with $f$ in the target and apply the lemma in the source
+coordinates with support inside the larger cube. Paste with the
+identity outside the chart. A coincidence would contradict the
+coordinate inequality. Uniform continuity on the larger cube gives
+arbitrarily small displacement in $M$.
+
+Consequently, in every nonempty open family of isotopies we can
+choose one whose endpoint avoids $f$ on any finite list of box
+boundaries. Start with $H_t$ in the family and use the preceding
+construction with target $H_1^{-1} f$, composing on the right as in
+the lemma. The compositions are close to $H_t$ by uniform continuity,
+and the inverses are close since an isotopy and its inverse have the
+same displacement bound.
+
+\paragraph{Disjoint boxes.}
+For fixed $\delta>0$, having all endpoint coincidences with $f$ in
+finitely many disjoint boxes of diameter less than $\delta$ is an
+open condition. On the compact complement of a given cover the
+distance from the endpoint to $f$ has a positive lower bound if this
+complement is nonempty.
+
+It is also dense. First avoid coincidences on the boundaries of a
+finite cover by chart boxes. Assign each coincidence point to the
+first box containing it. This assignment is locally constant on the
+compact coincidence set. Each piece thus lies compactly in the open
+region obtained from its box by removing the closures of all earlier
+boxes. These regions are disjoint. In each box take a regular grid
+so fine that every closed grid cube meeting the piece lies in the
+corresponding region and has image of diameter less than $\delta$.
+These finitely many closed cubes cover a neighbourhood of the piece
+by local finiteness of the grid. Keep the coincidences in the interior
+of the union, an open condition, and avoid all the new cube boundaries.
+The open grid cubes now give the required disjoint cover.
+
+Baire's theorem gives these covers at all scales on a dense set of
+isotopies, even for countably many prescribed comparison maps at once.
+For the rest of the proof take $f$ to be the identity.
+
+\paragraph{Conjugation.}
+For a dense open $U\subseteq M$, having the entire endpoint fixed set
+in $U$ is again open. To see density, in any nonempty open family take
+$H_t$ admitting the disjoint covers at all scales. In each box of such
+a cover the part of the fixed set inside it is compact, since the
+other boxes cover its relative complement. Move this part into $U$
+by a homeomorphism fixing the exterior of the box. Indeed, a small
+supported translation can change the centre to a nearby point of $U$.
+In the resulting coordinates compress a smaller concentric closed
+cube containing the compact part into a neighbourhood of the centre
+in $U$, using an increasing piecewise linear change of radius.
+
+The product $\psi$ of these homeomorphisms moves each point by
+less than the prescribed mesh bound. The conjugate $\psi H_t\psi^{-1}$
+has endpoint fixed set in $U$ and remains in the chosen open family
+for sufficiently small boxes, by uniform continuity in both directions.
+Finally $M\setminus K$ contains a countable intersection of dense open
+sets. Apply Baire's theorem to their conditions and the box conditions
+at scales $1/n$ for $n\ge1$, in an arbitrarily small ball about the
+stationary isotopy.
+\end{proof}

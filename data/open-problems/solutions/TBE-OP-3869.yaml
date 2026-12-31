@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3869
+resolution: literature_resolution
+side: disproved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.TbeOp3869.disproved
+points: 60
+notes: >-
+  The space of Bao and Wen (arXiv:2612.18379) is well-filtered determined, but in its Smyth
+  power the compact sets projecting onto the whole interval witness failure of this property.

@@ -17,8 +17,8 @@ the trees of creatures avoid the thin sets of the earlier models. So in the last
 `ω`-hitting family has no hitting subfamily of size `ℵ₁`. This holds together with the full
 profile and `𝔠 = ℵ₂`, with and without Souslin trees.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -48,18 +48,15 @@ theorem CreatureModel.SplittingPoset.IsLocalizing.valid (hT : F.IsLocalizing T)
       (F.E.supplies_spec hb fun N hN _ _ hd hg ↦ F.localizes N hN hd hg) hT.localizes hγ hK H hH)
     (ZFSet.mem_insert_of_mem _ (omega_subset_alephNatIn 2 ZFSet.omega_zero)) hβ hG
   rw [h𝒲, h𝓑] at hL
-  obtain ⟨s, hs⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_s'
-  obtain ⟨π, hπ⟩ := (CreatureQSet.bound_P (M := M.carrier)).1
-  exact ⟨h1, D.avoiding.extend D.family hπ (fun _ h ↦ h)
-    (subset_genericExtension _ hG.one_mem) h1 hL (fun _ hb ↦ hb.pow)
-    CreatureQSet.bound_P hs grows_s'
-    (fun n ↦ (Nat.le_add_left 1 n).trans (Num.lt_s' n)) wide_s' hs fun n ↦ (Num.s'_mul n).le⟩
+  have hMV : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
+  exact (D.valid_of_localizes hMV h1 hL).for_trees
 
-/-- Posets avoiding thin sets are used arbitrarily late in the mixed iteration. -/
-theorem CreatureModel.SplittingPoset.IsLocalizing.cofinally_avoidsThin (hT : F.IsLocalizing T)
-    (hb : b ∈ M.carrier) (hB : IsBookkeeping M b) (h𝒲 : F.𝒲 = widths M.carrier)
-    (h𝓑 : F.𝓑 = CreatureQSet.Bound M.carrier) {s : ZFSet.{u}} {hs : Width M.carrier Num.s' s}
-    (hF : F.E = fullDescribed D hs) : Cofinally (F.withSplitting hb T) (AvoidsThin D.N) := by
+/-- Validity at the task stages suffices for arbitrarily late avoidance of thin sets. -/
+theorem CreatureModel.SplittingPoset.cofinally_avoidsThin_of_valid (hb : b ∈ M.carrier)
+    (hB : IsBookkeeping M b) (hF : F.E = fullDescribed D)
+    (hv : ∀ β (hβ : β ∈ aleph2In M.carrier) K (hK : IsGeneric
+      (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert_of_mem _ hβ)) K),
+      D.Valid (M.extend _ hK).carrier) : Cofinally (F.withSplitting hb T) (AvoidsThin D.N) := by
   intro α hα
   obtain ⟨β, hβ, hαβ, hβb⟩ := hB.2 {∅} (singleton_mem_heredCardLtIn aleph2In_mem
     PartitionForcing.aleph2_regular PartitionForcing.omega_mem_aleph2
@@ -67,13 +64,19 @@ theorem CreatureModel.SplittingPoset.IsLocalizing.cofinally_avoidsThin (hT : F.I
   refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
   rw [F.eval_task hb (isFunction_of_isFunc hB.1) hβ hβb tag_ne_empty
     (fun h ↦ tag_ne_empty (ZFSet.mem_singleton.mp h)) hK]
-  have hv := hT.valid (D := D) hb h𝒲 h𝓑 _ hK
-  have key (E : Iterand.Described M.carrier) (hE : E = fullDescribed D hs) {N : CTM.{u}}
-      (hN : M.carrier ⊆ N.carrier) {d g : ZFSet.{u}} (hd : d ∈ N.carrier) (hg : g ∈ N.carrier)
-      (hv : D.Valid N.carrier) : AvoidsThin D.N N (E.poset N.carrier hN hd hg) := by
-    subst hE
-    exact fullPoset_avoidsThin D N hN hd hg hv
-  exact key F.E hF _ _ _ hv
+  have step {N : CTM.{u}} (hN : M.carrier ⊆ N.carrier) {d g : ZFSet.{u}}
+      (hd : d ∈ N.carrier) (hg : g ∈ N.carrier) (h : D.Valid N.carrier) :
+      AvoidsThin D.N N (F.E.poset N.carrier hN hd hg) := by
+    rw [MeasuredModel.poset_eq hF hN hd hg]
+    exact fullPoset_avoidsThin D N hN hd hg h
+  exact step _ _ _ (hv β hβ K hK)
+
+/-- Posets avoiding thin sets are used arbitrarily late in the localizing iteration. -/
+theorem CreatureModel.SplittingPoset.IsLocalizing.cofinally_avoidsThin (hT : F.IsLocalizing T)
+    (hb : b ∈ M.carrier) (hB : IsBookkeeping M b) (h𝒲 : F.𝒲 = widths M.carrier)
+    (h𝓑 : F.𝓑 = CreatureQSet.Bound M.carrier)
+    (hF : F.E = fullDescribed D) : Cofinally (F.withSplitting hb T) (AvoidsThin D.N) :=
+  F.cofinally_avoidsThin_of_valid hb hB hF fun _ _ _ hK ↦ hT.valid hb h𝒲 h𝓑 _ hK
 
 namespace UniverseProfile
 
@@ -84,10 +87,7 @@ theorem exists_qSet_measured_not_hitting (sh : Bool) : ∃ N : CTM.{u},
     (withQSet true true true false true true false sh).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ ¬ SmallHittingSubfamiliesIn N.carrier := by
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
-  obtain ⟨ι, r, U, hB⟩ := MeasuredModel.exists_isBase hM.ch
-  obtain ⟨D, r', h, h1, h2, h3, h4, h5, h6, F, h𝒲, h𝓑, -, s, hs, hF⟩ :=
-    MeasuredQSet.exists_measuredSplitting_of hB.isFamily hB.avoiding
-  have hD : MeasuredModel.IsMeasured M U D := ⟨⟨ι, r, hB⟩, h2, ⟨r', h, h1, h3⟩, h4, h5, h6⟩
+  obtain ⟨U, D, F, hD, hF, h𝒲, h𝓑⟩ := MeasuredModel.exists_measured_with_bounds hM.ch
   obtain ⟨b, hb, hB⟩ := PartitionForcing.exists_book (hM.gch rfl)
   obtain ⟨T, hTL, hS, -, hT⟩ := F.exists_alternation sh hM hb hB
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M _ (ZFSet.mem_insert _ _))

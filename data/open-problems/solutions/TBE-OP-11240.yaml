@@ -1,0 +1,20 @@
+problem_id: TBE-OP-11240
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileVaughan.op11240
+points: 120
+notes: >-
+  Answers the Tychonoff version of Hrušák and Shibakov, Convergent sequences in groups and
+  ideals, QAGT 41 (2023), Question 20(c), p. 41. Every ω-bounded subspace of a Hausdorff
+  group of countable tightness is normal. For disjoint closed sets the identity misses the
+  closure of each countable family of quotients, since the representatives on each side have
+  disjoint compact closures. Countable tightness then gives separation. The first-countable
+  Tychonoff ω-bounded space of J. E. Vaughan, A countably compact, first countable,
+  nonnormal T₂-space, Proc. Amer. Math. Soc. 75 (1979), 339–342, is nonnormal. Sequential
+  spaces are countably tight, so it cannot embed in a Hausdorff sequential group. The normal
+  first-countable version, TBE-OP-11241, has a positive answer under diamond and is not
+  settled here in ZFC.

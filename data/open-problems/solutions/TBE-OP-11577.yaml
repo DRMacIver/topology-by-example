@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11577
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MadExtension.of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Extend a nowhere MAD family by recursion along ω₁ under CH. At each countable stage a
+  diagonal construction finds a new infinite almost disjoint subset of the next set whenever
+  it is positive modulo the ideal generated so far. The resulting extension is maximal and
+  every positive set contains a member. The proof does not need RPC(ω). Its sufficiency
+  without CH remains open.

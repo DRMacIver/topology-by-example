@@ -84,7 +84,7 @@ abbrev Params := Fin 12 × Fin 12
 
 /-- Compress the prescribed levels to the rank of the eight quantities. -/
 def rank (p : Params) : Rank8 :=
-  denseRankNat8 ![0, 7, p.1.val + 1, 13, 13, 0, p.2.val + 1, 13]
+  denseRankValues 0 7 (p.1.val + 1) 13 13 0 (p.2.val + 1) 13
 
 theorem rank_realised (h : Hyp) (p : Params) :
     ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧

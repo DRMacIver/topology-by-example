@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4184
+resolution: equivalent
+equivalent_to: TBE-OP-2841
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RetralSection.op4184
+points: 0
+points_waived: true
+notes: >-
+  Duplicate catalogue entries. Both questions ask whether every nonempty countable
+  Tychonoff Mal'tsev space is a retract of a Hausdorff topological group. The statements
+  differ only in asking for a continuous section or a closed embedding, and a continuous
+  section into a Hausdorff space is always a closed embedding. Evgenii Pavlov's solution of
+  TBE-OP-3582 already uses this argument for Lindelöf Σ-spaces, so the points are waived.
+  The question remains open as TBE-OP-2841.

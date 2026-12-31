@@ -133,7 +133,7 @@ theorem narrow_limit (hα : b.Index α) (hG : IsGeneric (b.poset hα) G)
   have hi := b.index_of_mem hα hδ
   have hsub := extend_mono hα hi (b.subset_of_mem hα hδ) hG hD
   have hs : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have h1 := ccc_aleph1In_eq M _ (fsIter_hasCCC M b.mem b.func α hα) hG
+  have h1 := ccc_aleph1In_eq M _ (b.hasCCC hα) hG
   obtain ⟨F, hF, -, he⟩ := exists_decisions M _ hG hx omega_mem
   obtain ⟨W, hW, hw⟩ := projected_mem (hs P.P_mem) (hs hF)
     (genericSet_mem_genericExtension _ hG.toIsFilter) (hs hK)

@@ -14,9 +14,11 @@ public import TopologyByExample.Forcing.RandomTrees.Frame
 public import TopologyByExample.Forcing.Sacks.Spec
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.PartitionTight.Sacks
 import TopologyByExample.Forcing.PartitionTight.SacksRows
+import TopologyByExample.Forcing.ProperModels.HechlerPoset
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.ProperPreservation.Model
 import TopologyByExample.Forcing.RandomTrees.OddStages
@@ -24,11 +26,11 @@ import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
-# Miller, Cohen and Sacks models with the principle for directed ideals
+# Ground models with the principle for directed ideals
 
-We alternate the poset for all good ideals with Miller forcing, Cohen forcing, Sacks forcing, and
-the forcing with promises. This gives four models of `𝔠 = ℵ₂ < 2^ℵ₁` and of the principle for
-directed ideals, in which `non(ℳ) = ℵ₁`:
+We alternate the poset for all good ideals with five different forcings. The resulting
+models satisfy `𝔠 = ℵ₂ < 2^ℵ₁` and the principle for directed ideals. Hechler forcing
+gives `𝔟 = cov(ℳ) = ℵ₂`. The other four yield `non(ℳ) = ℵ₁` with the following values.
 
 * Miller forcing: `cov(ℳ) = ℵ₁ < 𝔡`;
 * Cohen forcing: `cov(ℳ) = ℵ₂`;
@@ -39,8 +41,8 @@ directed ideals, in which `non(ℳ) = ℵ₁`:
 The first theorem for each forcing concerns the last model of the iteration over any ground model,
 and the second one says that there is such a model.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -62,6 +64,22 @@ private theorem exists_iteration (B : ∀ M : CTM.{u}, CSIterSpec M (aleph2In M.
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (withIdeals (B M)) (ZFSet.mem_insert _ _))
     (ForcingPoset.one_mem_P _)
   exact ⟨M, G, hM, hG⟩
+
+/-! ### Hechler forcing -/
+
+/-- Alternating with Hechler forcing gives a model of the principle for directed ideals
+with `𝔟 = cov(ℳ) = 𝔠 = ℵ₂ < 2^ℵ₁`. -/
+theorem exists_hechler_idealGround : ∃ W : CTM.{u}, IsIdealGround W.carrier ∧
+    ¬ BoundingNumberEqAleph1In W.carrier ∧ ¬ MeagreCoveringEqAleph1In W.carrier := by
+  obtain ⟨M, G, hM, hG⟩ := exists_iteration.{u} fun M ↦
+    hechlerSpec M aleph2In_mem isOrdinal_aleph2In
+  have hB := supplies_hechler_isPicIn M aleph2In_mem isOrdinal_aleph2In
+  have h := allPic_withIdeals hB
+  exact ⟨_, isIdealGround_withIdeals hM hB (supplies_hechler_addsReal M _ _) hG,
+    h.not_bounding hM.ch hG (supplies_hechler_addsDominating M _ _).cofinally_right,
+    h.not_meagreCovering hM.ch hG (supplies_hechler_addsCohen M _ _).cofinally_right⟩
+
+assert_standard_axioms exists_hechler_idealGround
 
 /-! ### Miller forcing -/
 
@@ -98,13 +116,8 @@ theorem cohen_withIdeals (hκ : aleph2In M.carrier ∈ M.carrier)
   have hn := withIdeals_meagreUniformityEqAleph1In hM.ch (supplies_cohen_rowPreserving M hκ ho) hG
   have hc := (allPic_withIdeals hB).not_meagreCovering hM.ch hG
     (supplies_cohen_addsCohen M hκ ho).cofinally_right
-  have hb := meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hn
-  have hf := Bool.false_ne_true
-  exact ⟨isIdealGround_withIdeals hM hB (supplies_cohen_addsReal M hκ ho) hG, .of_large
-    (iff_of_true rfl (meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hn))
-    (iff_of_false hf (not_not_intro hb)) (iff_of_true rfl hc) (iff_of_false hf (not_not_intro hn))
-    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hc)
-    (not_borelIn_of_boundingNumberEqAleph1In hb)⟩
+  exact ⟨isIdealGround_withIdeals hM hB (supplies_cohen_addsReal M hκ ho) hG, .of_small_uniformity
+    hn hc⟩
 
 /-- There is a model of the principle for directed ideals with `𝔠 = ℵ₂ < 2^ℵ₁` and
 `non(ℳ) = ℵ₁ < cov(ℳ)`. -/

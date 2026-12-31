@@ -10,6 +10,7 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Metacompactness
 public import Mathlib.Topology.AlexandrovDiscrete
+import TopologyByExample.Theorems.SpecializingRetractions
 
 /-!
 # Covering and separation properties of the chain extension
@@ -74,31 +75,21 @@ theorem countablyMetacompact_iff :
     ⟨fun _ ↦ (isClosedEmbedding_base (d := d)).countablyMetacompactSpace, fun h ↦ ⟨fun _ hu ho hc ↦
       lift_refinement ho hc fun W he ↦ h.pointFinite_refinement W (he ▸ hu.image _)⟩⟩
 
-/-- An open cover of an inverse image under the collapse covers it as soon as it covers the
-original points in it. -/
-private theorem compact_preimage {K : Set X} (hk : IsCompact K) :
-    IsCompact ((retract : Space d → X) ⁻¹' K) := by
-  refine isCompact_iff_finite_subcover.mpr fun U ho hcov ↦ ?_
-  have h : base '' K ⊆ (retract : Space d → X) ⁻¹' K := by
-    rintro _ ⟨x, hx, rfl⟩
-    exact hx
-  obtain ⟨F, hf⟩ := (hk.image continuous_base).elim_finite_subcover U ho (h.trans hcov)
-  exact ⟨F, fun z hz ↦ mem_of_retract (isOpen_biUnion fun i _ ↦ ho i)
-    (hf (mem_image_of_mem _ hz))⟩
+/-- Collapsing all chains to their base points is proper. -/
+theorem isProperMap_retract : IsProperMap (retract : Space d → X) :=
+  isProperMap_of_specializes continuous_base continuous_retract (fun _ ↦ rfl) specializes_retract
 
 /-- Compactness is preserved and reflected. -/
 theorem compact_iff : CompactSpace (ChainExtension X) ↔ CompactSpace X :=
   iff_of_sequences (P := fun T _ ↦ CompactSpace T) fun d ↦
     ⟨fun _ ↦ (isClosedEmbedding_base (d := d)).compactSpace, fun _ ↦
-      isCompact_univ_iff.mp (compact_preimage (X := X) isCompact_univ)⟩
+      isCompact_univ_iff.mp ((isProperMap_retract (d := d)).isCompact_preimage isCompact_univ)⟩
 
 /-- σ-compactness is preserved and reflected. -/
-theorem sigmaCompact_iff : SigmaCompactSpace (ChainExtension X) ↔ SigmaCompactSpace X := by
-  refine iff_of_sequences (P := fun T _ ↦ SigmaCompactSpace T) fun d ↦
-    ⟨fun _ ↦ (isClosedEmbedding_base (d := d)).sigmaCompactSpace, fun _ ↦ ⟨⟨fun n ↦
-      retract ⁻¹' compactCovering X n,
-      fun n ↦ compact_preimage (isCompact_compactCovering X n), ?_⟩⟩⟩
-  rw [← preimage_iUnion, iUnion_compactCovering, preimage_univ]
+theorem sigmaCompact_iff : SigmaCompactSpace (ChainExtension X) ↔ SigmaCompactSpace X :=
+  iff_of_sequences (P := fun T _ ↦ SigmaCompactSpace T) fun d ↦
+    ⟨fun _ ↦ (isClosedEmbedding_base (d := d)).sigmaCompactSpace,
+      fun _ ↦ (isProperMap_retract (d := d)).sigmaCompactSpace⟩
 
 /-- The Lindelöf property is preserved and reflected. -/
 theorem lindelof_iff : LindelofSpace (ChainExtension X) ↔ LindelofSpace X := by
@@ -154,7 +145,8 @@ theorem locallyCompact_iff : LocallyCompactSpace (ChainExtension X) ↔ LocallyC
   | base x =>
     obtain ⟨K, hk, hsub, hc⟩ := LocallyCompactSpace.local_compact_nhds x _ (ho.1.mem_nhds hz)
     exact ⟨_, continuous_retract.continuousAt.preimage_mem_nhds hk,
-      fun p hp ↦ hv (mem_of_retract ho (hsub hp)), compact_preimage hc⟩
+      fun p hp ↦ hv (mem_of_retract ho (hsub hp)),
+      isProperMap_retract.isCompact_preimage hc⟩
   | node n i =>
     exact ⟨_, (open_tail n i).mem_nhds ⟨i, mem_Ici.mpr le_rfl, rfl⟩,
       fun _ h ↦ hv ((specializes_node.mpr h).mem_open ho hz),
@@ -185,17 +177,6 @@ theorem quasiSober_iff : QuasiSober (ChainExtension X) ↔ QuasiSober X := by
     hc.closure_eq] at hg
   exact ⟨base x, hg⟩
 
-private theorem preconnected_preimage {S : Set X} (h : IsPreconnected S) :
-    IsPreconnected ((retract : Space d → X) ⁻¹' S) := by
-  apply isPreconnected_closed_iff.mpr
-  rintro A B ha hb hcov ⟨a, has, ha'⟩ ⟨b, hbs, hb'⟩
-  obtain ⟨x, hx, hxa, hxb⟩ := isPreconnected_closed_iff.mp h _ _
-    (ha.preimage continuous_base) (hb.preimage continuous_base)
-    (fun x hx ↦ hcov (show base x ∈ retract ⁻¹' S from hx))
-    ⟨retract a, has, (specializes_retract a).mem_closed ha ha'⟩
-    ⟨retract b, hbs, (specializes_retract b).mem_closed hb hb'⟩
-  exact ⟨base x, hx, hxa, hxb⟩
-
 /-- Local connectedness is preserved. -/
 theorem locallyConnected [LocallyConnectedSpace X] :
     LocallyConnectedSpace (ChainExtension X) := by
@@ -208,7 +189,8 @@ theorem locallyConnected [LocallyConnectedSpace X] :
     obtain ⟨S, hSW, ho, hx, hc⟩ := locallyConnectedSpace_iff_subsets_isOpen_isConnected.mp
       (inferInstance : LocallyConnectedSpace X) x _ (hW.1.mem_nhds hz)
     exact ⟨retract ⁻¹' S, (ho.preimage continuous_retract).mem_nhds hx,
-      preconnected_preimage hc.isPreconnected, fun a ha ↦ hWU (mem_of_retract hW (hSW ha))⟩
+      isPreconnected_preimage_of_specializes continuous_base (fun _ ↦ rfl)
+        specializes_retract hc.isPreconnected, fun a ha ↦ hWU (mem_of_retract hW (hSW ha))⟩
   | node n i =>
     have hi : node n i ∈ (node n : Fin (2 * n + 1) → Space d) '' Ici i :=
       ⟨i, mem_Ici.mpr le_rfl, rfl⟩

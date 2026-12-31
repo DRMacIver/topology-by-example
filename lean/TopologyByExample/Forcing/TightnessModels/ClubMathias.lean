@@ -81,17 +81,17 @@ theorem exists_qSet_mathias_uniformisingTower (sh : Bool) : ∃ N : CTM.{u},
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
   have hCH := hM.ch
   obtain ⟨U, K, hK, -⟩ := exists_measuredClubData hCH
-  obtain ⟨F, h𝒲, h𝓑, -, s, hs, hF⟩ := exists_splittingPoset_fullDescribed hK.facts
+  obtain ⟨F, h𝒲, h𝓑, -, -, hF⟩ := exists_splittingPoset_fullDescribed hK.facts
   obtain ⟨σ, hσ⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_s
   obtain ⟨b, hb, b', hb', hB, hfree⟩ := exists_servesFreeStages (hM.gch rfl)
   have hE := markedStages_mem (M := M) hb'
   let W := mix (mathiasIterSpec M) (laverIterSpec M) hE
-  have hR := isLocalizing_withClubs K hσ hs hb' h𝒲 h𝓑
+  have hR := isLocalizing_withClubs K hσ hb' h𝒲 h𝓑
     (SplittingPoset.IsLocalizing.mix hE isLocalizing_mathias (isLocalizing_laver F))
   let Ψ (N : CTM.{u}) (Q : ForcingPoset N.carrier) : Prop :=
     ∀ hN : M.carrier ⊆ N.carrier, IsClubIterand F K N hN Q ∨ Q = mathiasPoset N.carrier
-  have hRI : Supplies (withClubs K hσ hs hb' W) Ψ := supplies_withClubs K hσ hs hb'
-    ((supplies_clubSpec_isClubIterand hσ hs hb').mono fun _ _ h hN ↦ .inl (h hN))
+  have hRI : Supplies (withClubs K hσ hb' W) Ψ := supplies_withClubs K hσ hb'
+    ((supplies_clubSpec_isClubIterand hσ hb').mono fun _ _ h hN ↦ .inl (h hN))
     (supplies_mix _ (supplies_mathias.mono fun _ _ h _ ↦ .inr h)
       (supplies_laver.mono fun _ _ h _ ↦ .inl (.inl (.laver h))))
   have hW : Supplies W PreservesSouslin := supplies_mix _
@@ -101,11 +101,11 @@ theorem exists_qSet_mathias_uniformisingTower (sh : Bool) : ∃ N : CTM.{u},
       (hG : IsGeneric (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) G),
       (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier)) ∧
       ∀ β ∈ aleph2In M.carrier, ZFSet.pair β ∅ ∈ b →
-        SameStage (F.withSplitting hb T) (withClubs K hσ hs hb' W) β := by
+        SameStage (F.withSplitting hb T) (withClubs K hσ hb' W) β := by
     cases sh
     · exact ⟨_, hR, hRI, fun G hG ↦ iff_of_false Bool.false_ne_true (not_not_intro
         (existsSouslinTree_withSplitting hb hM hR
-          (supplies_withClubs_preservesSouslin K hσ hs hb' hW) hG)),
+          (supplies_withClubs_preservesSouslin K hσ hb' hW) hG)),
         fun β hβ h ↦ sameStage_withSplitting hb hB hβ h⟩
     · obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
       have hT := isLocalizing_withTrees hb hk hR
@@ -163,7 +163,7 @@ theorem exists_qSet_mathias_uniformisingTower (sh : Bool) : ∃ N : CTM.{u},
   have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
   refine ⟨_, holds_withQSet ?_ htree hQ
     (CreatureTower.towerNumberEqAleph1In_of_meagreCoveringEqAleph1In hcov), hc,
-    existsUniformisingTowerIn_withSplitting K hσ hs hb hb' hCH h𝒲 h𝓑 hT hfree hS hG⟩
+    existsUniformisingTowerIn_withSplitting K hσ hb hb' hCH h𝒲 h𝓑 hT hfree hS hG⟩
   constructor <;> simp [withQSet, withTree, *]
 
 assert_standard_axioms exists_qSet_mathias_uniformisingTower

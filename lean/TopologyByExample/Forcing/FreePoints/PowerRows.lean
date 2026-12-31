@@ -5,15 +5,20 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedLocalization.Models
+public import TopologyByExample.Forcing.ConvergenceModels.Power
 public import TopologyByExample.Forcing.PointFamilies.Internal
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.BoundedQSet.Uniformity
+import TopologyByExample.Forcing.ConvergenceModels.IterationModels
+import TopologyByExample.Forcing.ConvergenceModels.MoreIterationModels
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 import TopologyByExample.Forcing.FreePoints.Frame
 import TopologyByExample.Forcing.JointProfiles.Iterations
+import TopologyByExample.Forcing.JointProfiles.Reaping
 import TopologyByExample.Forcing.PartitionPromise.Uniformity
 import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.PartitionTight.Sacks
@@ -26,6 +31,7 @@ import TopologyByExample.Forcing.ProperPreservation.NarrowTests
 import TopologyByExample.Forcing.ProperPreservation.SparseAgreement
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
+import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting
 
@@ -49,8 +55,8 @@ points, with their profiles and with either truth value of `2^ℵ₁ > 𝔠`:
 * `exists_mathias_pointFamiliesFreeIn`: Mathias forcing, `ℵ₁ < 𝔰, 𝔟`, with Borel's conjecture;
 * `exists_mathias_cohen_pointFamiliesFreeIn`: Mathias and Cohen forcing, `ℵ₁ < 𝔰, 𝔟, cov(ℳ)`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -62,26 +68,49 @@ namespace TopologyByExample.Forcing
 open TransitiveModel ProperIteration ProperPreservation PartitionForcing RowHitting UniverseProfile
   PartitionPromise PartitionForcing.Different
 
+variable {M : CTM.{u}} {J A : CSIterSpec M (aleph2In M.carrier)}
+
+private theorem IsFreeing.indexedRows (hJ : IsFreeing J)
+    (hr : Supplies A fun N Q ↦ IndexedRows.RowPreserving N.carrier Q) :
+    Supplies (freeMix J A A) fun N Q ↦ IndexedRows.RowPreserving N.carrier Q :=
+  hJ.supplies_freeMix hr hr fun _ _ ↦ IndexedRows.rowPreserving_of_totallyProper
+
+private theorem IsFreeing.preservesTails (hJ : IsFreeing J)
+    (hr : Supplies A fun N Q ↦ RowPreservingFor N.carrier Q tailRows) :
+    Supplies (freeMix J A A) fun N Q ↦ RowPreservingFor N.carrier Q tailRows :=
+  hJ.supplies_freeMix hr hr fun _ _ h ↦ h.rowPreserving _
+
+private theorem IsFreeing.allLaver (hJ : IsFreeing J)
+    (hl : Supplies A fun _ Q ↦ HasLaverProperty Q) : AllLaver (freeMix J A A) :=
+  (hJ.supplies_freeMix hl hl fun _ _ ↦ hasLaverProperty_of_totallyProper).stage
+
+private theorem AfterPower.with_localization {W : CTM.{u}} {X : Bool → CTM.{u} → Prop}
+    (hx : AfterPower W X) (hb : BoundedLocalizationIn W.carrier) :
+    AfterPower W fun p N ↦ BoundedLocalizationIn N.carrier ∧ X p N :=
+  fun step hc ↦ ⟨step.last.boundedLocalizationIn hb, hx step hc⟩
+
 /-- **Sacks forcing with free sets of points**, without Souslin trees. -/
 theorem exists_sacks_pointFamiliesFreeIn (power : Bool) :
     ∃ N : CTM.{u}, (withoutTree power true false false false false false true).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier := by
-  refine exists_noTree_pointFamiliesFreeIn_one
+      ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier ∧
+      BoundedLocalizationIn N.carrier ∧ SplittingColumns.Hitting power N := by
+  refine exists_noTree_pointFamiliesFreeIn_one_with
+    (X := fun power N ↦ BoundedLocalizationIn N.carrier ∧ SplittingColumns.Hitting power N)
     sacksIterSpec (fun M ↦ supplies_sacks.mono fun _ _ h ↦ h ▸ isPicIn_sacks)
     (fun _ ↦ smallNames_sacks)
     (fun M ↦ supplies_sacks.mono fun _ _ h ↦ h ▸ addsReal_sacks _)
     (fun M J hCH hJ hAll G hG ↦ by
+      obtain ⟨hn, hx⟩ := hAll.uniformity_and_columns hCH
+        (hJ.indexedRows SplittingColumns.supplies_sacks_rowPreserving).stage hG
+      have hl := hJ.allLaver supplies_sacks_hasLaverProperty
       obtain ⟨C, B, A, e, X, h⟩ := PartitionQSet.exists_lines hCH
-      refine .of_sacks ?_ (h.closedPartitionIn hAll.proper (fun _ hγ _ hK ↦ hJ.freeMix_stage_one
+      refine ⟨.of_sacks hn ?_, hx.with_localization (hl.boundedLocalizationIn hAll hCH hG)⟩
+      exact h.closedPartitionIn hAll.proper (fun _ hγ _ hK ↦ hJ.freeMix_stage_one
         (Φ := fun N Q ↦ PartitionTight.PreservesLines N.carrier Q C
           (PartitionTight.Index M.carrier) B X)
         (supplies_sacks.mono fun N _ hQ ↦ hQ ▸ PartitionTight.preservesLines_sacksPoset
           fun θ N' hN hX ↦ (h.params N.carrier θ N' hN hX).2.2)
-        (fun _ _ h ↦ PartitionTight.preservesLines_of_totallyProper h) hγ hK) hG)
-      exact csIter_meagreUniformityEqAleph1In hCH isLimitOrdinal_aleph2In.2.2
-        (fun γ hγ K hK ↦ hJ.freeMix_stage_one (Φ := fun N Q ↦ RowPreserving N.carrier Q)
-          (supplies_sacks.mono fun _ _ h ↦ h ▸ PartitionTight.rowPreserving_sacks)
-          (fun _ _ h ↦ h.rowPreserving) hγ hK) (ZFSet.mem_insert _ _) hG) power
+        (fun _ _ h ↦ PartitionTight.preservesLines_of_totallyProper h) hγ hK) hG) power
 
 /-- **Wide trees with free sets of points**, without Souslin trees. -/
 theorem exists_wide_pointFamiliesFreeIn (power : Bool) :
@@ -108,44 +137,38 @@ theorem exists_wide_pointFamiliesFreeIn (power : Bool) :
 /-- **Miller forcing with free sets of points**, without Souslin trees. -/
 theorem exists_miller_pointFamiliesFreeIn (power : Bool) :
     ∃ N : CTM.{u}, (withoutTree power true false true false false false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier := by
-  refine exists_noTree_pointFamiliesFreeIn_one
+      ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier ∧
+      BoundedLocalizationIn N.carrier ∧ SplittingColumns.Hitting power N := by
+  refine exists_noTree_pointFamiliesFreeIn_one_with
+    (X := fun power N ↦ BoundedLocalizationIn N.carrier ∧ SplittingColumns.Hitting power N)
     millerIterSpec (fun M ↦ supplies_miller.mono fun _ _ h ↦ h ▸ isPicIn_miller)
     (fun _ ↦ smallNames_miller)
     (fun M ↦ supplies_miller.mono fun _ _ h ↦ h ▸ addsReal_miller _)
-    (fun M J hCH hJ hAll G hG ↦ .of_miller
-      (csIter_meagreUniformityEqAleph1In hCH isLimitOrdinal_aleph2In.2.2
-        (fun γ hγ K hK ↦ hJ.freeMix_stage_one (Φ := fun N Q ↦ RowPreserving N.carrier Q)
-          (supplies_miller.mono fun _ _ h ↦ h ▸ rowPreserving_miller)
-          (fun _ _ h ↦ h.rowPreserving) hγ hK) (ZFSet.mem_insert _ _) hG)
-      (AllLaver.meagreCoveringEqAleph1In (fun γ hγ K hK ↦ hJ.freeMix_stage_one
-        (Φ := fun _ Q ↦ HasLaverProperty Q) supplies_miller_hasLaverProperty
-        (fun _ _ h ↦ hasLaverProperty_of_totallyProper h) hγ hK) hAll.proper hCH hG)
-      (hAll.not_dominating hCH hG supplies_miller_addsUnbounded.cofinally_nonlimit)) power
+    (fun M J hCH hJ hAll G hG ↦ by
+      obtain ⟨hn, hx⟩ := hAll.uniformity_and_columns hCH
+        (hJ.indexedRows SplittingColumns.supplies_miller_rowPreserving).stage hG
+      have hl := hJ.allLaver supplies_miller_hasLaverProperty
+      exact ⟨.of_miller hn (hl.meagreCoveringEqAleph1In hAll.proper hCH hG)
+        (hAll.not_dominating hCH hG supplies_miller_addsUnbounded.cofinally_nonlimit),
+        hx.with_localization (hl.boundedLocalizationIn hAll hCH hG)⟩) power
 
 /-- **Cohen forcing with free sets of points**, without Souslin trees. -/
 theorem exists_cohen_pointFamiliesFreeIn (power : Bool) :
     ∃ N : CTM.{u}, (withoutTree power true false true true false false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier := by
-  refine exists_noTree_pointFamiliesFreeIn_one
+      ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier ∧
+      SplittingColumns.Hitting power N := by
+  refine exists_noTree_pointFamiliesFreeIn_one_with
+    (X := SplittingColumns.Hitting)
     (fun M ↦ cohenSpec M aleph2In_mem isOrdinal_aleph2In)
     (fun M ↦ supplies_cohen_isPicIn M _ _)
     (fun _ ↦ smallNames_cohen)
     (fun M ↦ supplies_cohen_addsReal M _ _)
     (fun M J hCH hJ hAll G hG ↦ by
-      have hn := csIter_meagreUniformityEqAleph1In hCH isLimitOrdinal_aleph2In.2.2
-        (fun γ hγ K hK ↦ hJ.freeMix_stage_one (Φ := fun N Q ↦ RowPreserving N.carrier Q)
-          (supplies_cohen_rowPreserving M _ _) (fun _ _ h ↦ h.rowPreserving) hγ hK)
-        (ZFSet.mem_insert _ _) hG
+      obtain ⟨hn, hx⟩ := hAll.uniformity_and_columns hCH
+        (hJ.indexedRows (SplittingColumns.supplies_cohen_rowPreserving _ _)).stage hG
       have hcov := hAll.not_meagreCovering hCH hG
         (supplies_cohen_addsCohen M _ _).cofinally_nonlimit
-      have hb := meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hn
-      exact .of_large
-        (iff_of_true rfl (meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hn))
-        (iff_of_false Bool.false_ne_true (not_not_intro hb))
-        (iff_of_true rfl hcov) (iff_of_false Bool.false_ne_true (not_not_intro hn))
-        (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-        (not_borelIn_of_boundingNumberEqAleph1In hb)) power
+      exact ⟨.of_small_uniformity hn hcov, hx⟩) power
 
 /-- **The model for `𝔰 = 𝔟 = ℵ₁ < cov(ℳ), non(ℳ)` with free sets of points**, without Souslin
 trees. -/
@@ -169,10 +192,7 @@ theorem exists_narrow_pointFamiliesFreeIn (power : Bool) :
           (supplies_narrow_rowPreservingOn M _ _ hpM hp)
           (fun _ _ h ↦ RowPreservingFor.on (h.rowPreserving _)) hγ hK)
         (ZFSet.mem_insert _ _) hG
-      exact .of_large (iff_of_true rfl hs) (iff_of_false Bool.false_ne_true (not_not_intro hb))
-        (iff_of_true rfl hcov) (iff_of_true rfl hn)
-        (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-        (not_borelIn_of_boundingNumberEqAleph1In hb)) power
+      exact .of_iteratedRandom hs hb hcov hn) power
 
 /-- **Filter Miller forcing with free sets of points**, without Souslin trees. -/
 theorem exists_bigFamilies_pointFamiliesFreeIn (power : Bool) :
@@ -189,13 +209,7 @@ theorem exists_bigFamilies_pointFamiliesFreeIn (power : Bool) :
         (csIter_generates hAll.proper (fun γ hγ K hK ↦ hJ.freeMix_stage_one (Φ := PreservesPPoints)
           FilterMiller.supplies_preservesPPoints (fun _ _ h ↦ h.preservesPPoints) hγ hK)
           hu _ _ G hG)
-      have hb := hr.boundingNumberEqAleph1In
-      have hf := Bool.false_ne_true
-      exact .of_large (iff_of_false hf hs) (iff_of_false hf (not_not_intro hb))
-        (iff_of_false hf (not_not_intro hr.meagreCoveringEqAleph1In))
-        (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs))
-        (mt dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hs)
-        (not_borelIn_of_boundingNumberEqAleph1In hb)) power
+      exact .of_reaping hs hr) power
 
 /-- **Filter Miller and Cohen forcing with free sets of points**, without Souslin trees. -/
 theorem exists_bigFamilies_cohen_pointFamiliesFreeIn (power : Bool) :
@@ -220,55 +234,46 @@ theorem exists_bigFamilies_cohen_pointFamiliesFreeIn (power : Bool) :
               fun _ _ h ↦ RowPreservingFor.on (h _))
             (fun _ _ h ↦ RowPreservingFor.on (h.rowPreserving _)) hγ hK)
           (ZFSet.mem_insert _ _) hG
-      exact .of_large (iff_of_false Bool.false_ne_true hs)
-        (iff_of_false Bool.false_ne_true (not_not_intro hb)) (iff_of_true rfl hcov)
-        (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs))
-        (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-        (not_borelIn_of_boundingNumberEqAleph1In hb)) power
+      exact .of_canjar hs hb hcov) power
 
 /-- **Laver forcing with free sets of points**, without Souslin trees. -/
 theorem exists_laver_pointFamiliesFreeIn (power : Bool) :
     ∃ N : CTM.{u}, (withoutTree power true true true false true true false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier := by
-  refine exists_noTree_pointFamiliesFreeIn_one
+      ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier ∧
+      BoundedLocalizationIn N.carrier ∧ SmallHittingIn N.carrier := by
+  refine exists_noTree_pointFamiliesFreeIn_one_with
+    (X := fun _ N ↦ BoundedLocalizationIn N.carrier ∧ SmallHittingIn N.carrier)
     laverIterSpec (fun M ↦ supplies_laver.mono fun _ _ h ↦ h ▸ isPicIn_laver)
     (fun _ ↦ smallNames_laver)
     (fun M ↦ supplies_laver.mono fun _ _ h ↦ h ▸ addsReal_laver _)
-    (fun M J hCH hJ hAll G hG ↦ .of_laver
-      (csIter_splittingNumberEqAleph1In hCH hAll.proper isLimitOrdinal_aleph2In.2.2
-        (fun γ hγ K hK ↦ hJ.freeMix_stage_one
-          (Φ := fun N Q ↦ RowPreservingFor N.carrier Q tailRows)
-          supplies_laver_rowPreservingFor (fun _ _ h ↦ h.rowPreserving _) hγ hK)
-        (ZFSet.mem_insert _ _) hG)
-      (hAll.not_bounding hCH hG supplies_laver_addsDominating.cofinally_nonlimit)
-      (AllLaver.borelIn (fun γ hγ K hK ↦ hJ.freeMix_stage_one
-        (Φ := fun _ Q ↦ HasLaverProperty Q) supplies_laver_hasLaverProperty
-        (fun _ _ h ↦ hasLaverProperty_of_totallyProper h) hγ hK) hAll hCH
-        supplies_laver_addsAvoiding.cofinally_nonlimit hG)) power
+    (fun M J hCH hJ hAll G hG ↦ by
+      obtain ⟨hs, hx⟩ := hAll.splitting_and_hitting hCH
+        (hJ.preservesTails supplies_laver_rowPreservingFor).stage hG
+      have hl := hJ.allLaver supplies_laver_hasLaverProperty
+      have hb := hAll.not_bounding hCH hG supplies_laver_addsDominating.cofinally_nonlimit
+      exact ⟨.of_laver hs hb (hl.borelIn hAll hCH
+        supplies_laver_addsAvoiding.cofinally_nonlimit hG),
+        hx.with_localization (hl.boundedLocalizationIn hAll hCH hG)⟩) power
 
 /-- **Hechler forcing with free sets of points**, without Souslin trees. -/
 theorem exists_hechler_pointFamiliesFreeIn (power : Bool) :
     ∃ N : CTM.{u}, (withoutTree power true true true true true false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier := by
-  refine exists_noTree_pointFamiliesFreeIn_one
+      ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier ∧
+      SmallHittingIn N.carrier := by
+  refine exists_noTree_pointFamiliesFreeIn_one_with
+    (X := fun _ N ↦ SmallHittingIn N.carrier)
     (fun M ↦ hechlerSpec M aleph2In_mem isOrdinal_aleph2In)
     (fun M ↦ supplies_hechler_isPicIn M _ _)
     (fun _ ↦ smallNames_hechler)
     (fun M ↦ supplies_hechler_addsReal M _ _)
     (fun M J hCH hJ hAll G hG ↦ by
+      obtain ⟨hs, hx⟩ := hAll.splitting_and_hitting hCH
+        (hJ.preservesTails (supplies_hechler_rowPreservingFor _ _)).stage hG
       have hcov := hAll.not_meagreCovering hCH hG
         (supplies_hechler_addsCohen M _ _).cofinally_nonlimit
       have hb := hAll.not_bounding hCH hG
         (supplies_hechler_addsDominating M _ _).cofinally_nonlimit
-      have hs := csIter_splittingNumberEqAleph1In hCH hAll.proper isLimitOrdinal_aleph2In.2.2
-        (fun γ hγ K hK ↦ hJ.freeMix_stage_one
-          (Φ := fun N Q ↦ RowPreservingFor N.carrier Q tailRows)
-          (supplies_hechler_rowPreservingFor _ _) (fun _ _ h ↦ h.rowPreserving _) hγ hK)
-        (ZFSet.mem_insert _ _) hG
-      exact .of_large (iff_of_true rfl hs) (iff_of_true rfl hb) (iff_of_true rfl hcov)
-        (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb))
-        (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb)
-        (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)) power
+      exact ⟨.of_hechler hs hb hcov, hx⟩) power
 
 /-- **Mathias forcing with free sets of points**, without Souslin trees. -/
 theorem exists_mathias_pointFamiliesFreeIn (power : Bool) :
@@ -301,11 +306,7 @@ theorem exists_mathias_cohen_pointFamiliesFreeIn (power : Bool) :
       have hs := hAll.not_splitting hCH hG supplies_mathias_addsUnsplit.cofinally_nonlimit
       have hcov := hAll.not_meagreCovering hCH hG
         (supplies_cohen_addsCohen M _ _).cofinally_limitSucc
-      exact .of_large (iff_of_false Bool.false_ne_true hs) (iff_of_true rfl hb)
-        (iff_of_true rfl hcov)
-        (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb))
-        (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb)
-        (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)) power
+      exact .of_allLarge hs hb hcov) power
 
 assert_standard_axioms exists_sacks_pointFamiliesFreeIn
 assert_standard_axioms exists_wide_pointFamiliesFreeIn

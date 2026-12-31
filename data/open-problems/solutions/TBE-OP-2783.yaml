@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2783
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BranchParity.op2783
+points: 60
+notes: >-
+  Use the same Hausdorff paracompact ω-narrow Boolean group as in TBE-OP-0861. The sets of
+  vectors whose supports have pairwise distinct prefixes of length n are closed discrete and
+  cover the group as n varies. The zeroth layer contains every generator, so Lindelöfness
+  fails. This is Open Problem 5.1.11 of Arhangel’skii and Tkachenko, Topological Groups and
+  Related Structures (2008), p. 296.

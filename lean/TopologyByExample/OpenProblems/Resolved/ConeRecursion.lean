@@ -17,7 +17,8 @@ every infinite set whose ranks converge to `ε` from below has infinitely many p
 some point of rank `ε + 1`. The new points are added one by one, and all countable sets are treated.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. Codex (OpenAI's AI model) separated the reusable insertion and
+completion steps under the direction of David R. MacIver.
 -/
 
 
@@ -172,33 +173,17 @@ theorem cones_part (hB : Cones (univ : Set T) B ρ) {S : OmegaOne → Set (Pt T)
   · obtain ⟨t, -⟩ := hB.top
     exact ⟨_, inl_mem_part t⟩
 
-/-- The step of the recursion. -/
-theorem exists_datum [Countable T] (hB : Cones (univ : Set T) B ρ) (S : OmegaOne → Set (Pt T))
-    (ξ : OmegaOne) (D : OmegaOne → Datum T) (h : ∀ c < ξ, Good B ρ S D c) :
-    ∃ t, Good B ρ S (Function.update D ξ t) ξ := by
+/-- Install an admissible point while retaining its cone and rank in the data. -/
+theorem exists_datum_for {ξ : OmegaOne} {S : OmegaOne → Set (Pt T)}
+    (hX : Cones (part T (Iio ξ)) (rel B D) (rank ρ D)) {x W μ}
+    (ha : Adm (part T (Iio ξ)) (rel B D) (rank ρ D) x W μ)
+    (hhit : S ξ ⊆ part T (Iio ξ) → ∀ ε, RankLim (rank ρ D) (S ξ) ε →
+      (∃ z ∈ part T (Iio ξ), rank ρ D z = ε + 1 ∧ {y ∈ S ξ | rel B D y z}.Infinite) ∨
+        μ = ε + 1 ∧ (S ξ ∩ W).Infinite) :
+    ∃ t, Good B ρ S (Function.update D ξ t) ξ ∧ t.2 = (W, μ) := by
   classical
-  have hX : Cones (part T (Iio ξ)) (rel B D) (rank ρ D) :=
-    cones_part hB (fun c hc d hd ↦ hd.trans_lt hc) h
-  have hXc : (part T (Iio ξ)).Countable :=
-    (countable_range _).union ((OmegaOne.countable_Iio ξ).image _)
-  obtain ⟨x, W, μ, ha, hhit⟩ : ∃ x W μ, Adm (part T (Iio ξ)) (rel B D) (rank ρ D) x W μ ∧
-      (S ξ ⊆ part T (Iio ξ) → ∀ ε, RankLim (rank ρ D) (S ξ) ε →
-        (∃ z ∈ part T (Iio ξ), rank ρ D z = ε + 1 ∧ {y ∈ S ξ | rel B D y z}.Infinite) ∨
-          μ = ε + 1 ∧ (S ξ ∩ W).Infinite) := by
-    by_cases hS : S ξ ⊆ part T (Iio ξ) ∧ ∃ ε, RankLim (rank ρ D) (S ξ) ε
-    · obtain ⟨hS, ε, hε⟩ := hS
-      obtain ⟨x, W, μ, ha, h1⟩ := hX.exists_step hXc hS hε
-      refine ⟨x, W, μ, ha, fun _ ε' hε' ↦ ?_⟩
-      obtain rfl : ε' = ε := by
-        have key {a b : Ordinal.{0}} (h1 : RankLim (rank ρ D) (S ξ) a)
-            (h2 : RankLim (rank ρ D) (S ξ) b) : ¬ a < b := fun hab ↦
-          h1.1 ((h2.2.2 a hab).subset fun y hy ↦ ⟨hy, h1.2.1 y hy⟩)
-        exact le_antisymm (not_lt.1 (key hε hε')) (not_lt.1 (key hε' hε))
-      exact h1
-    · obtain ⟨x, hx⟩ := hX.exists_adm
-      exact ⟨x, ∅, 0, hx, fun h1 ε h2 ↦ (hS ⟨h1, ε, h2⟩).elim⟩
   let t : Datum T := ({p ∈ part T (Iio ξ) | rel B D x p}, W, μ)
-  refine ⟨t, ?_⟩
+  refine ⟨t, ?_, rfl⟩
   let D' := Function.update D ξ t
   have hD' : ∀ c ∈ Iio ξ, D c = D' c := fun c hc ↦ (Function.update_of_ne (ne_of_lt hc) _ _).symm
   have hξ : D' ξ = t := Function.update_self _ _ _
@@ -230,6 +215,34 @@ theorem exists_datum [Countable T] (hB : Cones (univ : Set T) B ρ) (S : OmegaOn
     exact fun y hy ↦ ⟨hy.1, (rel_congr hD' (hS hy.1) hz).1 hy.2⟩
   · refine ⟨.inr ξ, inr_mem_part.2 self_mem_Iic, h3.trans hμ, hinf.mono ?_⟩
     exact fun y hy ↦ ⟨hy.1, (h2 y (hS hy.1)).2 hy.2⟩
+
+/-- The step of the recursion. -/
+theorem exists_datum [Countable T] (hB : Cones (univ : Set T) B ρ) (S : OmegaOne → Set (Pt T))
+    (ξ : OmegaOne) (D : OmegaOne → Datum T) (h : ∀ c < ξ, Good B ρ S D c) :
+    ∃ t, Good B ρ S (Function.update D ξ t) ξ := by
+  classical
+  have hX : Cones (part T (Iio ξ)) (rel B D) (rank ρ D) :=
+    cones_part hB (fun c hc d hd ↦ hd.trans_lt hc) h
+  have hXc : (part T (Iio ξ)).Countable :=
+    (countable_range _).union ((OmegaOne.countable_Iio ξ).image _)
+  obtain ⟨x, W, μ, ha, hhit⟩ : ∃ x W μ, Adm (part T (Iio ξ)) (rel B D) (rank ρ D) x W μ ∧
+      (S ξ ⊆ part T (Iio ξ) → ∀ ε, RankLim (rank ρ D) (S ξ) ε →
+        (∃ z ∈ part T (Iio ξ), rank ρ D z = ε + 1 ∧ {y ∈ S ξ | rel B D y z}.Infinite) ∨
+          μ = ε + 1 ∧ (S ξ ∩ W).Infinite) := by
+    by_cases hS : S ξ ⊆ part T (Iio ξ) ∧ ∃ ε, RankLim (rank ρ D) (S ξ) ε
+    · obtain ⟨hS, ε, hε⟩ := hS
+      obtain ⟨x, W, μ, ha, h1⟩ := hX.exists_step hXc hS hε
+      refine ⟨x, W, μ, ha, fun _ ε' hε' ↦ ?_⟩
+      obtain rfl : ε' = ε := by
+        have key {a b : Ordinal.{0}} (h1 : RankLim (rank ρ D) (S ξ) a)
+            (h2 : RankLim (rank ρ D) (S ξ) b) : ¬ a < b := fun hab ↦
+          h1.1 ((h2.2.2 a hab).subset fun y hy ↦ ⟨hy, h1.2.1 y hy⟩)
+        exact le_antisymm (not_lt.1 (key hε hε')) (not_lt.1 (key hε' hε))
+      exact h1
+    · obtain ⟨x, hx⟩ := hX.exists_adm
+      exact ⟨x, ∅, 0, hx, fun h1 ε h2 ↦ (hS ⟨h1, ε, h2⟩).elim⟩
+  obtain ⟨t, ht, -⟩ := exists_datum_for (S := S) hX ha hhit
+  exact ⟨t, ht⟩
 
 /-- Under CH the countable sets can be enumerated so that each appears after its elements. -/
 theorem exists_enumeration [Countable T] (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1) :
@@ -271,6 +284,26 @@ theorem exists_enumeration [Countable T] (hCH : Cardinal.continuum.{0} = Cardina
   rintro (a | η) hy
   exacts [inl_mem_part a, inr_mem_part.2 ((hα hy).trans_lt hξα)]
 
+/-- A recursion with the stated retractions preserves the original greatest cone. -/
+theorem complete {S : OmegaOne → Set (Pt T)} (hB : Cones Set.univ B ρ)
+    (hD : ∀ ξ, Good B ρ S D ξ) :
+    Cones Set.univ (rel B D) (rank ρ D) ∧
+      ∀ t, (∀ a, B a t) → ∀ y, rel B D y (.inl t) := by
+  have huniv : part T Set.univ = Set.univ := by
+    ext (a | c)
+    exacts [iff_of_true (inl_mem_part a) trivial, iff_of_true (inr_mem_part.2 trivial) trivial]
+  have hcon : Cones Set.univ (rel B D) (rank ρ D) :=
+    huniv ▸ cones_part (J := Set.univ) hB (fun _ _ _ _ ↦ trivial) fun c _ ↦ hD c
+  refine ⟨hcon, fun t ht ↦ ?_⟩
+  rintro (a | c)
+  · exact ht a
+  · induction c using (wellFounded_lt (α := OmegaOne)).induction with
+    | _ c ih =>
+      obtain ⟨x, hx, hxp⟩ := (hD c).retract
+      refine (hxp _ (inl_mem_part t)).2 ?_
+      rcases x with a | d
+      exacts [ht a, ih d (inr_mem_part.1 hx)]
+
 end Recursion
 
 open Recursion
@@ -288,20 +321,8 @@ theorem exists_extension {T : Type} [Countable T] (hCH : Cardinal.continuum.{0} 
   have : Nonempty (Datum T) := ⟨(∅, ∅, 0)⟩
   obtain ⟨D, hD⟩ := CoherentFinite.exists_rec (fun ξ D ↦ Good B ρ S D ξ)
     (fun _ _ _ h hD ↦ hD.congr h) fun ξ D h ↦ exists_datum hB S ξ D h
-  have huniv : part T Set.univ = Set.univ := by
-    ext (a | c)
-    exacts [iff_of_true (inl_mem_part a) trivial, iff_of_true (inr_mem_part.2 trivial) trivial]
-  have hcon : Cones Set.univ (rel B D) (rank ρ D) :=
-    huniv ▸ cones_part (J := Set.univ) hB (fun _ _ _ _ ↦ trivial) fun c _ ↦ hD c
-  refine ⟨rel B D, rank ρ D, hcon, fun _ ↦ rfl, fun t ht ↦ ?_, fun A ε hA ↦ ?_⟩
-  · rintro (a | c)
-    · exact ht a
-    · induction c using (wellFounded_lt (α := OmegaOne)).induction with
-      | _ c ih =>
-        obtain ⟨x, hx, hxp⟩ := (hD c).retract
-        refine (hxp _ (inl_mem_part t)).2 ?_
-        rcases x with a | d
-        exacts [ht a, ih d (inr_mem_part.1 hx)]
+  obtain ⟨hcon, htop⟩ := complete hB hD
+  refine ⟨rel B D, rank ρ D, hcon, fun _ ↦ rfl, htop, fun A ε hA ↦ ?_⟩
   · let s := hA.1.natEmbedding A
     have hA' : range (fun n ↦ (s n).val) ⊆ A := range_subset_iff.2 fun n ↦ (s n).property
     obtain ⟨ξ, hξ, hξp⟩ := hS _ (countable_range fun n ↦ (s n).val)

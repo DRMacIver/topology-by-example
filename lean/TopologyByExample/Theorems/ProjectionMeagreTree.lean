@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.RigidDendrite
-public import TopologyByExample.Theorems.ProjectionTag
+public import TopologyByExample.Theorems.ProjectionContraction
 import all TopologyByExample.Spaces.RigidDendrite
 import TopologyByExample.Theorems.SparseTwin007
 
@@ -93,7 +93,7 @@ def contraction : Tag.Contraction root where
     exact le_antisymm (coord_geodesic_le _ _ e) (coord_nonneg _ _)
 
 theorem contractible : ContractibleSpace Tree :=
-  (contractible_iff_id_nullhomotopic _).mpr ⟨root, ⟨contraction.toHomotopy.symm⟩⟩
+  contraction.contractibleSpace
 
 private theorem eventually_fixed (x : Tree) : ∀ᶠ n in atTop, trunc n x.val = x.val := by
   obtain ⟨N, hn⟩ := x.property

@@ -9,6 +9,7 @@ public import TopologyByExample.Spaces.AntipodalSequences
 import all TopologyByExample.Spaces.AntipodalSequences
 import all TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Theorems.HomologyPairs
+import TopologyByExample.Theorems.LocalHomeomorphTransfers
 import all TopologyByExample.Theorems.PairLoops
 
 /-!
@@ -329,12 +330,8 @@ theorem sheet_nontrivial : Nontrivial Sheet := by
 theorem sheet_nonempty : Nonempty Sheet := ⟨(east true).val⟩
 
 /-- The finite orbit space inherits T₀ from its covering charts. -/
-theorem t0 : T0Space Space := by
-  refine T0Space.of_open_cover fun x ↦ ?_
-  obtain ⟨v, rfl⟩ := quotient_covering.surjective x
-  obtain ⟨e, hv, he⟩ := quotient_covering.isCoveringMap.isLocalHomeomorph v
-  exact ⟨e.target, by rw [he]; exact e.map_source hv, e.open_target,
-    e.toHomeomorphSourceTarget.t0Space⟩
+theorem t0 : T0Space Space :=
+  quotient_covering.isLocalHomeomorph.t0Space quotient_covering.surjective
 
 private theorem pathConnected : PathConnectedSpace Space := by
   have := simplyConnected

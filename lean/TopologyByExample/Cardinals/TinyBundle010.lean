@@ -178,7 +178,7 @@ def triples : List (Fin 4 × Fin 4 × Fin 4) := [
 
 /-- Place the continuum above the three indices and compress the resulting order. -/
 def rank (p : Fin 4 × Fin 4 × Fin 4) : Rank8 :=
-  denseRankNat8 ![0, 7, p.1.val, 7, 7, p.2.1.val, p.2.2.val, 7]
+  denseRankValues 0 7 p.1.val 7 7 p.2.1.val p.2.2.val 7
 
 end TopGap
 

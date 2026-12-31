@@ -12,6 +12,7 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.OrdinalCardinalities
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.PreconnectedPairs
 
 /-!
 # Main-property closures for domain-theory and non-Hausdorff base spaces
@@ -62,19 +63,8 @@ private theorem joined_of_specLE {X : Type*} [TopologicalSpace X] {x y : X} (hxy
 
 /-- Any two points related by the specialisation order form a preconnected pair. -/
 private theorem isPreconnected_pair_of_specLE {X : Type*} [TopologicalSpace X] {x y : X}
-    (hxy : SpecLE x y) : IsPreconnected ({x, y} : Set X) := by
-  intro u v hu hv _ hxu hxv
-  have hyu : y ∈ u := by
-    obtain ⟨a, ha, hau⟩ := hxu
-    rcases ha with rfl | rfl
-    · exact specLE_iff_forall_isOpen.1 hxy u hu hau
-    · exact hau
-  have hyv : y ∈ v := by
-    obtain ⟨b, hb, hbv⟩ := hxv
-    rcases hb with rfl | rfl
-    · exact specLE_iff_forall_isOpen.1 hxy v hv hbv
-    · exact hbv
-  exact ⟨y, Or.inr rfl, hyu, hyv⟩
+    (hxy : SpecLE x y) : IsPreconnected ({x, y} : Set X) :=
+  isPreconnected_pair_iff_mem_closure.mpr (Or.inr hxy)
 
 /-- A space with a point belonging to every nonempty open set is hyperconnected. -/
 private theorem preirreducibleSpace_of_mem_every_nonempty_open {X : Type*} [TopologicalSpace X]

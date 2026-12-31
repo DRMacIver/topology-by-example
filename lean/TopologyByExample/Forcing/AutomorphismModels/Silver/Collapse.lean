@@ -5,14 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.JointProfiles.Power
 public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.PowerCollapse.Collapse
 public import TopologyByExample.Forcing.Principles.TrivialAutomorphisms
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Truth
-import TopologyByExample.Forcing.Universe.QSet
-import TopologyByExample.Forcing.Universe.Realised
 
 /-!
 # The collapse of `2^ℵ₁` preserves the triviality of automorphisms
@@ -31,8 +30,8 @@ No relation induces it, a contradiction.
 * `exists_collapse_automorphismsInduced`: from a model of `𝔠 = ℵ₂ < 2^ℵ₁` with a given profile to
   a model of `2^ℵ₁ = 𝔠` with the same other values.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -321,43 +320,22 @@ theorem automorphismsInducedIn_collapse (hc : ContinuumEqAleph2In M.carrier)
   obtain ⟨x, hx, x', hx', hxx, hs⟩ := hpR.2 t htV hft hfin
   exact hs (hind x hx x' hx' (hFm hp hxx))
 
+/-- The power coordinate can be chosen after establishing triviality of automorphisms. -/
+theorem automorphismsInducedIn_afterPower {W : CTM.{u}} (h : AutomorphismsInducedIn W.carrier) :
+    AfterPower W fun _ N ↦ AutomorphismsInducedIn N.carrier := by
+  intro _ _ step hc
+  cases step with
+  | keep => exact h
+  | collapse hG => exact automorphismsInducedIn_collapse W _ hG hc h
+
 /-- If a model of `𝔠 = ℵ₂ < 2^ℵ₁` with trivial automorphisms has the profile `v`, then another
 such model has the profile which differs from `v` only in that `2^ℵ₁ = 𝔠`. -/
 theorem exists_collapse_automorphismsInduced {v : UniverseProfile} (W : CTM.{u})
     (hv : v.largePower = true) (h : v.Holds W.carrier) (hc : ContinuumEqAleph2In W.carrier)
     (ha : AutomorphismsInducedIn W.carrier) :
     ∃ N : CTM.{u}, ({v with largePower := false} : UniverseProfile).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier := by
-  have hA : powersetIn W.carrier (aleph1In W.carrier) ∈ W.carrier := powersetIn_mem aleph1In_mem
-  obtain ⟨G, hG, -⟩ := exists_generic W (collapseAleph2Poset W.carrier _ hA)
-    (ForcingPoset.one_mem_P _)
-  have hN := collapseAleph2_noNewAleph1Sequences W hA hG
-  have hp : PowerAleph1EqContinuumIn (W.extend _ hG).carrier := by
-    unfold PowerAleph1EqContinuumIn
-    rw [hN.powersetIn_aleph1In_eq]
-    exact hasInjectionIn_trans (hN.subset hA) aleph2In_mem (powersetIn_mem omega_mem)
-      (collapseAleph2_hasInjectionIn W hA hG) (hN.continuumEqAleph2In hc).1
-  have hQW : ¬ ExistsQSetIn W.carrier := fun hQ ↦ h.largePower.mp hv hQ.powerAleph1EqContinuumIn
-  have hQ : ¬ ExistsQSetIn (W.extend _ hG).carrier := fun hQ ↦ hQW (hN.existsQSetIn hQ)
-  have hM {M : CTM.{u}} (hQ : ¬ ExistsQSetIn M.carrier) : ¬ MartinAxiomAleph1In M.carrier :=
-    fun h ↦ hQ (existsQSetIn_of_martinAxiomAleph1In h)
-  exact ⟨W.extend _ hG, {
-    ch := h.ch.trans hN.chIn_iff.symm
-    largePower := by simp [hp]
-    smallSplitting := h.smallSplitting.trans hN.splittingNumberEqAleph1In_iff.symm
-    largeTower := h.largeTower.trans (not_congr
-      (iff_of_true (UniverseProfile.tower hQW) (UniverseProfile.tower hQ)))
-    largeBounding := h.largeBounding.trans (not_congr hN.boundingNumberEqAleph1In_iff.symm)
-    largeDominating := h.largeDominating.trans (not_congr hN.dominatingNumberEqAleph1In_iff.symm)
-    largeCovering := h.largeCovering.trans (not_congr hN.meagreCoveringEqAleph1In_iff.symm)
-    largeUniformity := h.largeUniformity.trans (not_congr hN.meagreUniformityEqAleph1In_iff.symm)
-    noQSet := h.noQSet.trans (iff_of_true hQW hQ)
-    borel := h.borel.trans hN.borelIn_iff.symm
-    martin := h.martin.trans (iff_of_false (hM hQW) (hM hQ))
-    souslinHypothesis :=
-      h.souslinHypothesis.trans (not_congr hN.existsBinarySouslinTreeIn_iff.symm)
-    closedPartition := h.closedPartition.trans hN.closedPartitionIn_iff.symm },
-    hN.continuumEqAleph2In hc, automorphismsInducedIn_collapse W hA hG hc ha⟩
+      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier :=
+  h.choosePowerWith hv hc false (automorphismsInducedIn_afterPower ha)
 
 assert_standard_axioms automorphismsInducedIn_collapse
 assert_standard_axioms exists_collapse_automorphismsInduced

@@ -6,6 +6,7 @@ Authors: David R. MacIver, Deklan Webster
 module
 
 public import TopologyByExample.Theorems.CompactSequentiality
+public import TopologyByExample.Theorems.InducedTightness
 public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.TinyBundle015
@@ -42,18 +43,6 @@ open Set Topology Cardinal
 namespace TopologyByExample
 
 variable {X : Type*} [TopologicalSpace X]
-
-/-- Countable tightness is hereditary. -/
-theorem CountablyTightSpace.subtype [h : CountablyTightSpace X] (K : Set X) :
-    CountablyTightSpace K := by
-  refine ⟨fun A x hx ↦ ?_⟩
-  rw [IsEmbedding.subtypeVal.closure_eq_preimage_closure_image] at hx
-  obtain ⟨B, hB, hc, hb⟩ := h.out (Subtype.val '' A) x.val hx
-  refine ⟨Subtype.val ⁻¹' B, (preimage_mono hB).trans
-    (preimage_image_eq _ Subtype.val_injective).le, hc.preimage Subtype.val_injective, ?_⟩
-  rw [IsEmbedding.subtypeVal.closure_eq_preimage_closure_image,
-    image_preimage_eq_of_subset (hB.trans (image_subset_range _ _))]
-  exact hb
 
 /-- Sequential discreteness is hereditary. -/
 theorem SequentiallyDiscreteSpace.subtype [SequentiallyDiscreteSpace X] (K : Set X) :

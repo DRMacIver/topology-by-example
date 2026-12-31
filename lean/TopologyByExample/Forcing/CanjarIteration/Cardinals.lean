@@ -216,8 +216,9 @@ variable (M : CTM.{u}) {book : ZFSet.{u}} (hb : book ∈ M.carrier)
 
 /-- In an iteration of stages of length `ω₂` neither the splitting number nor the covering number
 of the meagre ideal is `ℵ₁`. -/
-theorem not_splitting_and_not_meagreCovering {B : ZFSet.{u}}
-    (hbook : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier) (K : Set ZFSet.{u})
+theorem not_splitting_and_not_meagreCovering_of_cofinal {B : ZFSet.{u}}
+    (hbook : ∀ γ ∈ aleph2In M.carrier, ∃ β, ∃ hβ : β ∈ aleph2In M.carrier, γ ⊆ β ∧
+      ∀ (K : Set ZFSet.{u})
       (hK : IsGeneric (FSBook.before M hb hbf hβ) K),
         Stage (M.extend _ hK).carrier (aleph1In M.carrier) ZFSet.omega rndBinSeqs B
           (fsEvalRel M.carrier (apply book β) (genericSet (FSBook.before M hb hbf hβ) K)))
@@ -230,14 +231,24 @@ theorem not_splitting_and_not_meagreCovering {B : ZFSet.{u}}
   have hwi {A : ZFSet.{u}} (hA : A ∈ M.carrier) (hc : IsCountableIn M.carrier A) :
       HasInjectionIn M.carrier A (aleph1In M.carrier) :=
     hasInjectionIn_trans hA hw aleph1In_mem hc (hasInjectionIn_of_subset hw omega_subset_aleph1In)
-  have hreals {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
-      (hK : IsGeneric (FSBook.before M hb hbf hβ) (FSCond.res M.carrier G β)) :
+  have hres {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) :
+      IsGeneric (FSBook.before M hb hbf hβ) (FSCond.res M.carrier G β) :=
+    fsIter_generic_restrict hb hbf (ZFSet.mem_insert _ _) (ZFSet.mem_insert_of_mem _ hβ)
+      (fun _ h ↦ isOrdinal_aleph2In.isTransitive _ hβ h) hG
+  have hreals {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier)
+      (hL : IsGeneric (FSBook.before M hb hbf hγ) (FSCond.res M.carrier G γ)) :
       (∃ x ∈ powersetIn (M.extend _ hG).carrier ZFSet.omega, IsInfiniteSubOmega x ∧
-        ∀ A ∈ (M.extend _ hK).carrier, A ⊆ ZFSet.omega →
+        ∀ A ∈ (M.extend _ hL).carrier, A ⊆ ZFSet.omega →
           IsInfiniteSubOmega (x ∩ A) → IsInfiniteSubOmega (x \ A) → False) ∧
-      ∃ x ∈ cantorRealsIn (M.extend _ hG).carrier, ∀ T ∈ (M.extend _ hK).carrier,
+      ∃ x ∈ cantorRealsIn (M.extend _ hG).carrier, ∀ T ∈ (M.extend _ hL).carrier,
         IsNowhereDenseTree T → ¬ InTreeBody x T := by
-    obtain ⟨hgood, -⟩ := stageGood M hb hbf hβ (hbook β hβ)
+    obtain ⟨β, hβ, hs, hbook⟩ := hbook γ hγ
+    have hK := hres hβ
+    have ht : (M.extend _ hL).carrier ⊆ (M.extend _ hK).carrier :=
+      fsIter_extend_subset hb hbf (ZFSet.mem_insert_of_mem _ hβ) (ZFSet.mem_insert_of_mem _ hγ)
+        hs hL hK (Set.ext fun _ ↦ ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, fsDomain_mono
+          (trans aleph2In_mem hγ) (trans aleph2In_mem hβ) hs h.2⟩, h.2⟩⟩)
+    obtain ⟨hgood, -⟩ := stageGood M hb hbf hβ hbook
     obtain ⟨H, hH, hHO, -, -, hdir, hgen⟩ := fsIter_stage_generic_filter M hb hbf hβ hgood hG
     have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     have hR := fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hsub (apply_mem_codomain hbf hβ)
@@ -245,15 +256,12 @@ theorem not_splitting_and_not_meagreCovering {B : ZFSet.{u}}
     have hNK : (M.extend _ hK).carrier ⊆ (M.extend _ hG).carrier :=
       fsIter_extend_subset hb hbf (ZFSet.mem_insert _ _) (ZFSet.mem_insert_of_mem _ hβ)
         (fun _ h ↦ isOrdinal_aleph2In.isTransitive _ hβ h) hK hG rfl
-    have h := hbook β hβ _ hK
+    have h := hbook _ hK
     have hg : Generic (M.extend _ hK).carrier (M.extend _ hG).carrier (aleph1In M.carrier) _ H :=
       ⟨hH, hHO, hdir, hgen⟩
-    exact ⟨exists_unsplit h (hsub aleph1In_mem) hR hNK hg,
-      exists_cohen h (hsub aleph1In_mem) hR hNK hg⟩
-  have hres {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) :
-      IsGeneric (FSBook.before M hb hbf hβ) (FSCond.res M.carrier G β) :=
-    fsIter_generic_restrict hb hbf (ZFSet.mem_insert _ _) (ZFSet.mem_insert_of_mem _ hβ)
-      (fun _ h ↦ isOrdinal_aleph2In.isTransitive _ hβ h) hG
+    obtain ⟨x, hx, hi, hxu⟩ := exists_unsplit h (hsub aleph1In_mem) hR hNK hg
+    obtain ⟨y, hy, hyc⟩ := exists_cohen h (hsub aleph1In_mem) hR hNK hg
+    exact ⟨⟨x, hx, hi, fun A ha ↦ hxu A (ht ha)⟩, y, hy, fun T hT ↦ hyc T (ht hT)⟩
   constructor
   · rintro ⟨F, hF, hFs, hFi, hFu⟩
     obtain ⟨β, hβ, hFβ⟩ := fsIter_aleph1_subset_stage M hb hbf hw (hwi hw isCountableIn_omega) hG
@@ -270,6 +278,19 @@ theorem not_splitting_and_not_meagreCovering {B : ZFSet.{u}}
     obtain ⟨-, c, hc, hd⟩ := hreals hβ (hres hβ)
     obtain ⟨T, hT, hcT⟩ := hFc c hc
     exact hd T (hFβ T hT) (hFn T hT) hcT
+
+/-- The special case where every stage adds both kinds of reals. -/
+theorem not_splitting_and_not_meagreCovering {B : ZFSet.{u}}
+    (hbook : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier) (K : Set ZFSet.{u})
+      (hK : IsGeneric (FSBook.before M hb hbf hβ) K),
+        Stage (M.extend _ hK).carrier (aleph1In M.carrier) ZFSet.omega rndBinSeqs B
+          (fsEvalRel M.carrier (apply book β) (genericSet (FSBook.before M hb hbf hβ) K)))
+    {G : Set ZFSet.{u}} (hG : IsGeneric (fsIterPoset M.carrier book hb hbf (aleph2In M.carrier)
+      (ZFSet.mem_insert _ _)) G) :
+    ¬ SplittingNumberEqAleph1In (M.extend _ hG).carrier ∧
+      ¬ MeagreCoveringEqAleph1In (M.extend _ hG).carrier :=
+  not_splitting_and_not_meagreCovering_of_cofinal M hb hbf
+    (fun γ hγ ↦ ⟨γ, hγ, fun _ h ↦ h, hbook γ hγ⟩) hG
 
 end Iteration
 

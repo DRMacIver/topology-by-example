@@ -23,8 +23,8 @@ construction of that name adapts the reading of tables for the Laver model writt
 
 For relations between natural numbers the notions have shorter names in the namespace `RowHitting`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -62,6 +62,22 @@ def RowPreservingFor (J : ZFSet.{u}) (V : Set ZFSet.{u}) [TransitiveModel V] (Q 
     T ∈ N → T ∈ Q.P →
     ∃ S, Q.Le S T ∧ IsNGenericIn V Q N S ∧
       ∀ D ∈ N, SetTable J Q e D → IsPredenseBelow Q (choices Q D H) S
+
+/-- Keep a particular hitting set. The submodel must contain the parameter `c`. -/
+def Retains (J : ZFSet.{u}) (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V)
+    (e c H : ZFSet.{u}) : Prop :=
+  ∀ {θ N T : ZFSet.{u}}, θ ∈ V → IsRegularCardinalIn V θ → aleph1In V ∈ θ →
+    powersetIn V Q.P ∈ heredCardLtIn V θ →
+    IsCountableElemSubmodel V N (heredCardLtIn V θ) → Q.P ∈ N → Q.le ∈ N → J ∈ N → e ∈ N → c ∈ N →
+    MeetsSet J e ZFSet.omega → H ∈ V → (∀ W ∈ N, MeetsSet J e W → ∃ i ∈ W, i ∈ H) →
+    T ∈ N → T ∈ Q.P →
+    ∃ S, Q.Le S T ∧ IsNGenericIn V Q N S ∧
+      ∀ D ∈ N, SetTable J Q e D → IsPredenseBelow Q (LaverHitting.choices Q D H) S
+
+/-- An unrestricted row preservation hypothesis can always be specialized. -/
+theorem RowPreservingFor.retains {J e c H : ZFSet.{u}} {V : Set ZFSet.{u}} [TransitiveModel V]
+    {Q : ForcingPoset V} (h : RowPreservingFor J V Q e) : Retains J V Q e c H :=
+  fun h1 h2 h3 h4 h5 h6 h7 h8 h9 _ ↦ h h1 h2 h3 h4 h5 h6 h7 h8 h9
 
 /-- The preservation property for every relation. -/
 def RowPreserving (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) : Prop :=

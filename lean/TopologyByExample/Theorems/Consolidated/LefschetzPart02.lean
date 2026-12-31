@@ -15,6 +15,8 @@ Consolidated from 4 open-problem solution module(s).
 
 This file was consolidated by Antigravity (Google's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
+Codex (OpenAI's AI model) separated the chain obstruction from its application to
+self-maps under the direction of David R. MacIver.
 -/
 
 -- Source: Lefschetz/Split.lean
@@ -345,41 +347,43 @@ private theorem separated_diagonal {n : ℕ} (k : ℕ) (s : Simplex X n) (c : Ch
   have hx : s (.single 0) ∈ range s := mem_range_self _
   exact disjoint_left.mp (h t ht) hx (sd_range t k s hs hx)
 
-/-- An approximation missing all its small input simplices forces zero Lefschetz number. -/
-theorem obstruction [CompactSpace X] {d m : ℕ} {δ : ℝ} {r : ℕ → ℝ}
-    {P : Scheme X m} {f : C(X, X)} (hd : 0 < δ)
-    (h : Control P f (d + 1) r δ)
-    (hf : ∀ x z, z ∈ Metric.ball x δ → dist (f z) (f x) < r 0)
-    (hm : ∀ x, r (d + 1) + δ ≤ dist (f x) x)
+/-- A chain approximation missing its small input simplices has zero alternating trace.
+Only the boundary identity on small simplices and the homology classes of sufficiently
+subdivided representatives are needed. In particular the operator may be a difference
+of approximations. -/
+theorem chain_obstruction [CompactSpace X] {d : ℕ} {δ : ℝ} (hd : 0 < δ)
+    (T : ∀ n, Ch X n →ₗ[ℚ] Ch X n)
+    (D : ∀ n, Module.End ℚ (SingularHomology ℚ X n))
+    (ht : ∀ n, FiniteOutput (T n)) (hz : ∀ n, d + 2 ≤ n → T n = 0)
+    (hb : ∀ n (s : Simplex X (n + 1)), (∃ x, range s ⊆ Metric.ball x δ) →
+      bd X n (T (n + 1) (vec s)) = T n (bd X n (vec s)))
+    (hm : ∀ n (s : Simplex X n), (∃ x, range s ⊆ Metric.ball x δ) →
+      ∀ t ∈ (T n (vec s)).support, Disjoint (range s) (range t))
+    (hc : ∀ (A : Retraction X) (n : ℕ), n ≤ d → ∀ k (z : SingularHomology ℚ X n),
+      (∀ s ∈ (((sdSingular ℚ X n) ^ k) (A.rep n z)).support,
+        ∃ x, range s ⊆ Metric.ball x δ) →
+      A.proj n (T n (((sdSingular ℚ X n) ^ k) (A.rep n z))) = D n z)
     (hfin : ∀ n, Module.Finite ℚ (SingularHomology ℚ X n))
     (hv : ∀ n, d < n → Subsingleton (SingularHomology ℚ X n)) :
-    number f = 0 := by
+    ∑ n ∈ Finset.range (d + 3), (-1 : ℚ) ^ n *
+      LinearMap.trace ℚ (SingularHomology ℚ X n) (D n) = 0 := by
   obtain ⟨A⟩ := exists_retraction X
-  let T := Control.truncate P (d + 1)
   let L (n : ℕ) := (A.hom n).comp (T n)
-  have hl (n : ℕ) : FiniteOutput (L n) := by
-    apply FiniteOutput.post
-    dsimp only [T, Control.truncate]
-    split
-    · exact P.finite_approx n
-    · exact ⟨∅, fun _ ↦ by simp⟩
+  have hl (n : ℕ) : FiniteOutput (L n) := (ht n).post _
   have hL (n : ℕ) (hn : d + 2 ≤ n) : L n = 0 := by
-    simp [L, T, Control.truncate, show ¬ n ≤ d + 1 by omega]
+    simp only [L, hz n hn, LinearMap.comp_zero]
   obtain ⟨k, hk, hj⟩ := ((uniform_small hd L hl ⟨d + 2, hL⟩).and
     (uniform_rep A hd hfin hv)).exists
   let R (n : ℕ) := ((sdSingular ℚ X (n + 1)) ^ k).comp (L n)
   let p (n : ℕ) := (A.proj n).comp (T n)
   let j (n : ℕ) := ((sdSingular ℚ X n) ^ k).comp (A.rep n)
-  have hp (n : ℕ) : (singularHomologyMap ℚ f n).hom = (p n).comp (j n) := by
+  have hp (n : ℕ) : D n = (p n).comp (j n) := by
     apply LinearMap.ext
     intro z
     by_cases hn : d < n
     · have := hv n hn
       exact Subsingleton.elim _ _
-    · dsimp only [p, j, T, LinearMap.comp_apply, Control.truncate]
-      rw [ite_eq_left (show n ≤ d + 1 by omega)]
-      exact (A.approx_class h hf n (by omega) k z (hj n z)).symm
-  rw [number_eq_sum f (d + 2) (fun n hn ↦ hv n (by omega))]
+    · exact (hc A n (le_of_not_gt hn) k z (hj n z)).symm
   simp only [hp]
   refine supertrace (Simplex X) (bd X) R (fun n ↦ (hl n).post _)
     (fun n ↦ ↥(SingularHomology ℚ X n)) p j ?_ ?_ (d + 3)
@@ -393,7 +397,7 @@ theorem obstruction [CompactSpace X] {d m : ℕ} {δ : ℝ} {r : ℕ → ℝ}
     change (bd X 0 (((sdSingular ℚ X 1) ^ k) (A.hom 0 (T 0 (vec s)))) +
       ((sdSingular ℚ X 0) ^ k) (A.rep 0 (A.proj 0 (T 0 (vec s))))) s = 0
     rw [bd_sd, ← map_add, A.zero]
-    exact separated_diagonal k s _ (h.separate hm 0 s hs)
+    exact separated_diagonal k s _ (hm 0 s hs)
   · intro n s
     by_cases hs : ∃ x, range s ⊆ Metric.ball x δ
     · change (bd X (n + 1) (((sdSingular ℚ X (n + 2)) ^ k)
@@ -401,9 +405,8 @@ theorem obstruction [CompactSpace X] {d m : ℕ} {δ : ℝ} {r : ℕ → ℝ}
         ((sdSingular ℚ X (n + 1)) ^ k) (A.hom n (T n (bd X n (vec s)))) +
         ((sdSingular ℚ X (n + 1)) ^ k)
           (A.rep (n + 1) (A.proj (n + 1) (T (n + 1) (vec s))))) s = 0
-      have hb : bd X n (T (n + 1) (vec s)) = T n (bd X n (vec s)) := h.chain n s hs
-      rw [bd_sd, ← hb, ← map_add, ← map_add, A.succ]
-      exact separated_diagonal k s _ (h.separate hm _ _ hs)
+      rw [bd_sd, ← hb n s hs, ← map_add, ← map_add, A.succ]
+      exact separated_diagonal k s _ (hm _ _ hs)
     · have hsum {a b c : ℚ} (ha : a = 0) (hb : b = 0) (hc : c = 0) : a + b + c = 0 := by
         simp [ha, hb, hc]
       rw [Finsupp.add_apply, Finsupp.add_apply]
@@ -419,6 +422,29 @@ theorem obstruction [CompactSpace X] {d m : ℕ} {δ : ℝ} {r : ℕ → ℝ}
         exact hx ⟨stdFaceMap i v, rfl⟩
       · exact Finsupp.notMem_support_iff.mp (fun ht ↦ hs (hk _ _ s ht))
       · exact Finsupp.notMem_support_iff.mp (fun ht ↦ hs (hj _ _ s ht))
+
+/-- An approximation missing all its small input simplices forces zero Lefschetz number. -/
+theorem obstruction [CompactSpace X] {d m : ℕ} {δ : ℝ} {r : ℕ → ℝ}
+    {P : Scheme X m} {f : C(X, X)} (hd : 0 < δ)
+    (h : Control P f (d + 1) r δ)
+    (hf : ∀ x z, z ∈ Metric.ball x δ → dist (f z) (f x) < r 0)
+    (hm : ∀ x, r (d + 1) + δ ≤ dist (f x) x)
+    (hfin : ∀ n, Module.Finite ℚ (SingularHomology ℚ X n))
+    (hv : ∀ n, d < n → Subsingleton (SingularHomology ℚ X n)) :
+    number f = 0 := by
+  rw [number_eq_sum f (d + 2) (fun n hn ↦ hv n (by omega))]
+  refine chain_obstruction hd (Control.truncate P (d + 1))
+    (fun n ↦ (singularHomologyMap ℚ f n).hom) ?_ ?_ h.chain (h.separate hm) ?_ hfin hv
+  · intro n
+    unfold Control.truncate
+    split
+    · exact P.finite_approx n
+    · exact ⟨∅, fun _ ↦ by simp only [LinearMap.zero_apply, Finsupp.support_zero,
+        Finset.empty_subset]⟩
+  · exact fun n hn ↦ ite_eq_right (by omega)
+  · intro A n hn k z hs
+    rw [Control.truncate, ite_eq_left (show n ≤ d + 1 by omega)]
+    exact A.approx_class h hf n (by omega) k z hs
 
 end TopologyByExample.Lefschetz
 

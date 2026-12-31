@@ -253,11 +253,12 @@ theorem branchAt_def (w O g s r h : ℕ) : PureFormula (fun T : Set ZFSet.{u} �
       (ball (w + 4) ((pair_mem 4 0 (h + 5)).iff
         ((rnd_pureDelta0_pairPairMem 4 1 0 (g + 5)).iff (mem 4 (s + 5))).not))).toPureFormula)))))
 
-private def StationaryAt (T : Set ZFSet.{u}) (O S : ZFSet.{u}) : Prop :=
+/-- Stationarity of `S` in `O`, testing the closed unbounded sets of `T`. -/
+def StationaryAt (T : Set ZFSet.{u}) (O S : ZFSet.{u}) : Prop :=
   S ⊆ O ∧ ∀ C ∈ T, (C ⊆ O ∧ (∀ α ∈ O, ∃ β ∈ C, α ∈ β) ∧
     ∀ α ∈ O, α ≠ ∅ → (∀ β ∈ α, ∃ γ ∈ C, β ∈ γ ∧ γ ∈ α) → α ∈ C) → ∃ α ∈ S, α ∈ C
 
-private theorem stationaryAt_def (O S : ℕ) :
+theorem stationaryAt_def (O S : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ StationaryAt T (ρ O) (ρ S)) :=
   (subset S O).toPureFormula.and (.all ((((subset 0 (O + 1)).and
     ((ball (O + 1) (bex 1 (mem 1 0))).and (ball (O + 1) ((isEmpty 0).not.imp

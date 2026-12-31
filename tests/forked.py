@@ -32,13 +32,19 @@ def exit_child(fd: int, payload: bytes, status: int = 0) -> NoReturn:
 
 def run_pool(tasks: Sequence[Callable[[], object]], n_workers: int,
              around: Callable[[], contextlib.AbstractContextManager] = contextlib.nullcontext,
-             ) -> list[tuple[str, int]]:
+             *, fresh: bool = False) -> list[tuple[str, int]]:
     """Run ``tasks`` in ``n_workers`` forked processes, each taking the next task when it has
     done one, inside ``around()``. For each task: its traceback ("" if it passed), and the
     number it returned (0 if it returned none). A task whose process ended before it answered,
-    or that no process was left to run, has failed."""
+    or that no process was left to run, has failed.
+
+    With ``fresh``, every task has a process of its own (``n_workers`` at a time). A process
+    copies each page of the shared memory that it touches, if only to count a reference, and
+    keeps the copies until it ends: where tasks each read a part of a model of gigabytes, a
+    process that runs many of them ends up with a copy of most of it."""
     workers = []  # (process, pipe of the numbers of its tasks, pipe of its answers)
-    for _ in range(min(n_workers, len(tasks))):
+
+    def start() -> None:
         task_r, task_w = os.pipe()
         answer_r, answer_w = os.pipe()
         pid = os.fork()
@@ -67,6 +73,16 @@ def run_pool(tasks: Sequence[Callable[[], object]], n_workers: int,
         os.close(answer_w)
         workers.append((pid, task_w, os.fdopen(answer_r, "rb")))
 
+    def end(worker) -> None:
+        pid, task_w, answers = worker
+        workers.remove(worker)
+        os.close(task_w)
+        answers.close()
+        os.waitpid(pid, 0)
+
+    for _ in range(min(n_workers, len(tasks))):
+        start()
+
     results = [("no forked worker was left to run this", 0)] * len(tasks)
     waiting = iter(range(len(tasks)))
     busy = {}  # the pipe of a worker's answers: the pipe of its tasks, and the task it has
@@ -82,6 +98,7 @@ def run_pool(tasks: Sequence[Callable[[], object]], n_workers: int,
     try:
         for _, task_w, answers in workers:
             give(task_w, answers)
+        given = len(workers)
         while busy:
             for answers in select.select(list(busy), [], [])[0]:
                 task_w, task = busy.pop(answers)
@@ -89,9 +106,16 @@ def run_pool(tasks: Sequence[Callable[[], object]], n_workers: int,
                 if line.endswith(b"\n"):
                     error, count = json.loads(line)
                     results[task] = error, count
-                    give(task_w, answers)
+                    if not fresh:
+                        give(task_w, answers)
+                if fresh:
+                    end(next(w for w in workers if w[2] is answers))
+                    if given < len(tasks):
+                        given += 1
+                        start()
+                        give(*workers[-1][1:])
     finally:
-        for _, task_w, answers in workers:
+        for _, task_w, answers in workers:  # (all of them, before one is waited for)
             os.close(task_w)
             answers.close()
         for pid, _, _ in workers:

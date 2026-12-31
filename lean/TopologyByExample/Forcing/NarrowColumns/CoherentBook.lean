@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Poset.Meets
-public import TopologyByExample.Forcing.Tall.Book
+public import TopologyByExample.Forcing.Tall.Test
 public import TopologyByExample.Forcing.HechlerSouslin.Admissible
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.LongMixedTower.WideParam
 
 /-!
 # Bookkeeping for an iteration preserving a fixed Souslin tree
@@ -29,74 +28,25 @@ universe u
 
 namespace TopologyByExample.Forcing.Tall
 
-open TransitiveModel CoherentTree FSFrame HechlerSouslin
+open TransitiveModel HechlerSouslin
 
 /-- The relations accepted when preserving the tree `S`. -/
 @[expose] def TreeAccept (S W : ZFSet.{u}) (N : Set ZFSet.{u}) (R : ZFSet.{u}) : Prop :=
   Accept N W W R ∧ Linked N S W R
 
-theorem TreeAccept.restrict {M N : Set ZFSet.{u}} {S W R : ZFSet.{u}}
-    (h : TreeAccept S W N R) (hs : M ⊆ N) : TreeAccept S W M R :=
-  ⟨h.1.restrict hs, fun A hA ↦ h.2 A (hs hA)⟩
-
-/-- Relation `R` is the outcome of testing `D` with the fixed tree. -/
-@[expose] def TreeUses (S W : ZFSet.{u}) (N : Set ZFSet.{u}) (R D : ZFSet.{u}) : Prop :=
-  (TreeAccept S W N D ∧ R = D) ∨
-    (¬ TreeAccept S W N D ∧ ∀ x ∈ W, ∀ y ∈ W, ZFSet.pair x y ∈ R)
-
-private theorem tree_formula : PureFormula.{u}
-    (fun N ρ ↦ TreeUses (ρ 3) (ρ 2) N (ρ 0) (ρ 1)) := by
-  have h := (accept_formula.{u}.reindex (fun | 1 => 1 | _ => 2)).and
-    (pureFormula_linked.reindex (fun | 0 => 1 | 1 => 2 | _ => 3))
-  exact (h.and (PureDelta0.eq 0 1).toPureFormula).or (h.not.and
-    (PureDelta0.ball 2 (PureDelta0.ball 3 (PureDelta0.pair_mem 1 0 2))).toPureFormula)
-
-private theorem TreeUses.self {S W R D : ZFSet.{u}} {N : Set ZFSet.{u}}
-    (h : TreeUses S W N R D) : Uses N W W R R := by
-  rcases h with ⟨ha, rfl⟩ | ⟨-, hall⟩
-  · exact Or.inl ⟨ha.1, rfl⟩
-  by_cases h : Accept N W W R
-  · exact Or.inl ⟨h, rfl⟩
-  exact Or.inr ⟨h, hall⟩
-
-variable {M : CTM.{u}} {I : FSFrame M.carrier} {book raw S : ZFSet.{u}}
-  {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {raw S : ZFSet.{u}}
 
 /-- The iteration checks products against a fixed tree. -/
-@[expose] def TreeBook (I : FSFrame M.carrier) (S : ZFSet.{u}) {book : ZFSet.{u}}
+abbrev TreeBook (I : FSFrame M.carrier) (S : ZFSet.{u}) {book : ZFSet.{u}}
     (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book) (raw : ZFSet.{u}) : Prop :=
-  ∀ α, ∀ hα : α ∈ I.L, HasCCC M.carrier (I.before hb hbf hα) ∧
-    ∀ K, ∀ hK : IsGeneric (I.before hb hbf hα) K, TreeUses S I.W (M.extend _ hK).carrier
-      (I.eval (apply book α) (genericSet (I.before hb hbf hα) K))
-      (I.eval (apply raw α) (genericSet (I.before hb hbf hα) K))
+  TestBook I (fun N R ↦ Linked N S I.W R) hb hbf raw
 
-/-- Build the iteration by the recursion for a first-order test with parameter. -/
+/-- Build the iteration by testing for a ccc product. -/
 theorem exists_treeBook (hW : I.W = aleph1In M.carrier)
     (hS : S ∈ M.carrier) (hr : raw ∈ M.carrier) (hrf : ZFSet.IsFunc I.L I.names raw) :
     ∃ (book : ZFSet.{u}) (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book),
-      TreeBook I S hb hbf raw := by
-  refine I.exists_param_book tree_formula hS hr hrf ?_ ?_
-  · intro book hb hbf α hα hc h
-    refine stage (raw := book) hα hc fun K hK ↦ ?_
-    rw [← hW]
-    exact TreeUses.self (h K hK)
-  · intro book hb hbf α hα _ K hK
-    have hs : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-    let D := I.eval (apply raw α) (genericSet (I.before hb hbf hα) K)
-    have hD : D ∈ (M.extend _ hK).carrier := I.eval_mem_ext hs (apply_mem_codomain hrf hα)
-      (genericSet_mem_genericExtension _ hK.toIsFilter)
-    by_cases h : TreeAccept S I.W (M.extend _ hK).carrier D
-    · exact ⟨D, hD, nameValue_subset, Or.inl ⟨h, rfl⟩⟩
-    exact ⟨_, prod_mem (hs I.W_mem) (hs I.W_mem), subset_rfl,
-      Or.inr ⟨h, fun x hx y hy ↦ ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩⟩⟩
-
-/-- Each selected order passes the ordinary preorder test. -/
-theorem TreeBook.toBook (h : TreeBook I S hb hbf raw) (hW : I.W = aleph1In M.carrier) :
-    Book I hb hbf book := by
-  intro α hα
-  refine ⟨(h α hα).1, fun K hK ↦ ?_⟩
-  rw [← hW]
-  exact ((h α hα).2 K hK).self
+      TreeBook I S hb hbf raw :=
+  exists_testBook (fun S W N R ↦ Linked N S W R) pureFormula_linked hW hS hr hrf
 
 end TopologyByExample.Forcing.Tall
 

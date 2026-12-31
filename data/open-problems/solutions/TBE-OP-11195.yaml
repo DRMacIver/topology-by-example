@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11195
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallIncomparables.op11195
+forcing_declaration: TopologyByExample.Forcing.SmallIncomparables.consistent
+points: 15
+notes: >-
+  The short mixed Hechler and Mathias iteration over a Cohen extension gives ℵ₁ = 𝔡 < 𝔠 and
+  a cover of the reals by ℵ₁ levels. Each level can be decided modulo finite sets inside any
+  infinite set. Build countably many small ultrafilter bases in parallel with gaps
+  prescribed by the dominating family. The gaps give pairwise Rudin–Keisler incomparability.
+  The two tree constructions therefore apply simultaneously.

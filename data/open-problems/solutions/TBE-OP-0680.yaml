@@ -1,0 +1,20 @@
+problem_id: TBE-OP-0680
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MaximalCoarse.maximal
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH enumerate the relations on a countable Boolean group. Build a proper group ideal
+  so that each relation has bounded displacements or carries a bounded set onto a large set
+  in one direction. At each countable stage grow finite subgroups while protecting a
+  translate of each member of a cofinal family in the old ideal. This allows the subgroup
+  union to become bounded without bounding the whole group. In the second case adjoining the
+  relation as an entourage bounds the whole space. This gives maximality. The result is due
+  to O. I. Protasova (Maximal balleans, Appl. Gen. Topol. 7 (2006), Example 4.3). ZFC
+  existence remains open.

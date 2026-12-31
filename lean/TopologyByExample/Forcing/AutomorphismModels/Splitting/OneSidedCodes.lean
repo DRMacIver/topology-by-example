@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PartitionQSet.Codes
 public import TopologyByExample.Forcing.AutomorphismModels.Splitting.OneSidedMix
+public import TopologyByExample.Forcing.PartitionQSet.Codes
 import TopologyByExample.Forcing.OneSidedCoding.LineLines
 
 /-!
@@ -46,7 +46,7 @@ theorem preservesLines_codePoset_index {N : CTM.{u}} {I B A e Y C Ω X : ZFSet.{
     {hY : Y ∈ N.carrier} (hi : BoundedQSet.IsIndex N.carrier I)
     (hX : ∀ θ N', ArithModel N.carrier θ N' → X ∈ N' → A ∈ N' ∧ e ∈ N' ∧ rndBinSeqs.{u} ∈ N') :
     PreservesLines N.carrier (codePoset N.carrier hI hB hA he hY) C Ω B X := by
-  by_cases ht : BoundedQSet.IsCode e ∧ BoundedQSet.IsTower N.carrier I B A
+  by_cases ht : BoundedQSet.IsCode e ∧ BoundedQSet.IsTower N.carrier I B A .unbounded
   · obtain rfl := ht.2.eq_aleph1 hI hB hi
     exact OneSidedLines.preservesLines_codePoset hX
   · exact PartitionQSet.preservesLines_of_single

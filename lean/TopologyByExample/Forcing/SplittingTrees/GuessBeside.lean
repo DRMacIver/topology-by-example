@@ -11,17 +11,18 @@ public import TopologyByExample.Forcing.Square.Poset
 import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
-# A guessing sequence on a set of stages beside two reaching sets
+# Guessing sequences on disjoint sets of stages
 
 The diamond principle for stationary systems gives a sequence which guesses functions from `ω₂` to
-`ω₂`. We let it guess a function together with one of three labels. The stages with the first and
-those with the second label form disjoint reaching sets. The sequence which uses the guesses only at
-the stages with the third label, and has the value `∅` elsewhere, is still a guessing sequence.
+`ω₂`. We let it guess a function with a label in `ℕ`. Read a label only where the guess
+has a unique value at zero. For each label we obtain a guessing sequence which has
+value `∅` outside the stages with that label.
 
-* `exists_guess_beside_reaching`: the three sets and the guessing sequence.
+* `exists_disjoint_guesses` gives the disjoint sets with a guessing sequence for each.
+* `exists_guess_beside_reaching` uses three of the sets.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -35,13 +36,12 @@ open Forcing Forcing.TransitiveModel Forcing.MillerReflect TrivialAutomorphisms
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
-/-- **Two reaching sets and a guessing sequence beside them.** There are two disjoint reaching sets
-and a guessing sequence whose values at the stages outside a third set `U`, disjoint from both, are
-empty. -/
-theorem exists_guess_beside_reaching (hD : DiamondStatIn N) :
-    ∃ T ∈ N, ∃ T' ∈ N, ∃ U ∈ N, ∃ g ∈ N, Reaching N T ∧ Reaching N T' ∧ IsGuessingSequence N g ∧
-      (∀ α ∈ T, α ∉ T' ∧ α ∉ U) ∧ (∀ α ∈ T', α ∉ U) ∧
-      ∀ α ∈ aleph2In N, α ∉ U → ZFSet.pair α ∅ ∈ g := by
+/-- **Guessing on disjoint sets.** Each of countably many disjoint reaching sets carries
+a guessing sequence which is empty at every other stage. -/
+theorem exists_disjoint_guesses (hD : DiamondStatIn N) :
+    ∃ U : ℕ → ZFSet.{u}, (∀ i j, i ≠ j → ∀ α ∈ U i, α ∉ U j) ∧
+      ∀ i, U i ∈ N ∧ Reaching N (U i) ∧ ∃ g ∈ N, IsGuessingSequence N g ∧
+        ∀ α ∈ aleph2In N, α ∉ U i → ZFSet.pair α ∅ ∈ g := by
   let κ := aleph2In N
   have h2 : κ ∈ N := aleph2In_mem
   have hκκ : ZFSet.prod κ κ ∈ N := prod_mem h2 h2
@@ -55,7 +55,8 @@ theorem exists_guess_beside_reaching (hD : DiamondStatIn N) :
   have h0κ : (∅ : ZFSet.{u}) ∈ κ := omega_subset_aleph2In ZFSet.omega_zero
   -- The label of a stage.
   let L (i : ℕ) (α : ZFSet.{u}) : Prop := ∃ h ∈ W, ZFSet.pair α h ∈ g₀ ∧ ∃ n ∈ κ,
-    ZFSet.pair ∅ n ∈ h ∧ ∃ y ∈ κ, ZFSet.pair (ZFSet.pair (zfNat i) y) n ∈ e
+    ZFSet.pair ∅ n ∈ h ∧ (∀ m ∈ κ, ZFSet.pair ∅ m ∈ h → m = n) ∧
+      ∃ y ∈ κ, ZFSet.pair (ZFSet.pair (zfNat i) y) n ∈ e
   have hL (i : ℕ) : Definable1 N (L i) := by
     have := hz i
     unfold L
@@ -88,7 +89,7 @@ theorem exists_guess_beside_reaching (hD : DiamondStatIn N) :
   -- The codes are guessed, and then the stage has the right label only.
   have key (i : ℕ) {f : ZFSet.{u}} (hf : f ∈ N) (hff : ZFSet.IsFunc κ κ f)
       {P : ZFSet.{u} → ZFSet.{u} → Prop} (hP : ClosureTest N P) :
-      ∃ α ∈ κ, CountablyBounded N α ∧ ClosedFor P α ∧ (∀ j, L j α ↔ j = i) ∧
+      ∃ α ∈ κ, CountablyBounded N α ∧ ClosedFor P α ∧ L i α ∧
         ZFSet.pair α (restrict (F i f) α) ∈ g₀ := by
     obtain ⟨α, hα, hb, hcl, hgα⟩ := hgs _ (hFN i hf) (hFf i hff) P hP.definable hP.cofinal hP.mono
     have hmem : ZFSet.pair α (restrict (F i f) α) ∈ g₀ :=
@@ -100,16 +101,11 @@ theorem exists_guess_beside_reaching (hD : DiamondStatIn N) :
       · exact h
       · exact (ZFSet.notMem_empty _ (h ▸ hβ)).elim
       · exact (ZFSet.notMem_empty _ h).elim
-    refine ⟨α, hα, hb, hcl, fun j ↦ ⟨?_, ?_⟩, hmem⟩
-    · rintro ⟨h, -, hh, n, hn, h0n, y, hy, hyn⟩
-      obtain rfl : h = restrict (F i f) α := ((pair_mem_iff_eq_apply hgf hα).mp hh).trans hgα
-      obtain ⟨-, -, y', hy', -, h'⟩ := hF.mp (pair_mem_restrict.mp h0n).1
-      exact (hinj hy hy' hn hyn h').1
-    · rintro rfl
-      obtain ⟨n, hn, -⟩ := (hFf j hff).2 ∅ h0κ
-      obtain ⟨-, hnκ, y, hy, -, h⟩ := hF.mp hn
-      exact ⟨_, hgα ▸ apply_mem_codomain hgf hα, hmem, n, hnκ, pair_mem_restrict.mpr ⟨hn, h0α⟩,
-        y, hy, h⟩
+    obtain ⟨n, hn, hu⟩ := (hFf i hff).2 ∅ h0κ
+    obtain ⟨-, hnκ, y, hy, -, h⟩ := hF.mp hn
+    exact ⟨α, hα, hb, hcl, ⟨_, hgα ▸ apply_mem_codomain hgf hα, hmem, n, hnκ,
+      pair_mem_restrict.mpr ⟨hn, h0α⟩, fun m _ hm ↦ hu m (pair_mem_restrict.mp hm).1,
+      y, hy, h⟩, hmem⟩
   let c := ZFSet.prod κ {(∅ : ZFSet.{u})}
   have hc : c ∈ N := prod_mem h2 (singleton_mem h0)
   have hcf : ZFSet.IsFunc κ κ c := by
@@ -118,21 +114,25 @@ theorem exists_guess_beside_reaching (hD : DiamondStatIn N) :
         ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hy).2⟩⟩
     obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp hp
     exact ZFSet.pair_mem_prod.mpr ⟨hx, ZFSet.mem_singleton.mp hy ▸ h0κ⟩
-  let V (α : ZFSet.{u}) : Prop := L 2 α ∧ ¬ L 0 α ∧ ¬ L 1 α
-  have hV : Definable1 N V := by
-    have h0 := hL 0
-    have h1 := hL 1
-    have h2 := hL 2
-    unfold V
-    zfdef [h0, h1, h2]
-  -- The guesses at the stages with the third label.
-  let R (α z : ZFSet.{u}) : Prop := V α ∧ ∃ h ∈ W, ZFSet.pair α h ∈ g₀ ∧ ∃ β ∈ κ, ∃ y ∈ κ,
+  refine ⟨fun i ↦ ZFSet.sep (L i) κ, ?_, fun i ↦ ⟨sep_mem_of_definable (hL i) h2,
+    fun P hP ↦ ?_, ?_⟩⟩
+  · intro i j hij α hα hα'
+    obtain ⟨_, h, -, hh, n, hn, -, hu, y, hy, he'⟩ := ZFSet.mem_sep.mp hα
+    obtain ⟨_, h', -, hh', m, hm, h0m, -, y', hy', he''⟩ := ZFSet.mem_sep.mp hα'
+    obtain rfl := (isFunction_of_isFunc hgf).2 _ _ _ hh hh'
+    obtain rfl := hu _ hm h0m
+    exact hij (hinj hy hy' hn he' he'').1
+  · obtain ⟨α, hα, hb, hcl, hl, -⟩ := key i hc hcf hP
+    exact ⟨α, hα, ZFSet.mem_sep.mpr ⟨hα, hl⟩, hb, hcl⟩
+  -- The guesses at the stages with label i.
+  let R (α z : ZFSet.{u}) : Prop := L i α ∧ ∃ h ∈ W, ZFSet.pair α h ∈ g₀ ∧ ∃ β ∈ κ, ∃ y ∈ κ,
     z = ZFSet.pair β y ∧ ∃ n ∈ κ, ZFSet.pair β n ∈ h ∧
-      ZFSet.pair (ZFSet.pair (zfNat 2) y) n ∈ e
+      ZFSet.pair (ZFSet.pair (zfNat i) y) n ∈ e
   have hR : Definable2 N R := by
-    have := hz 2
+    have := hz i
+    have hl := hL i
     unfold R
-    zfdef [hV]
+    zfdef [hl]
   let Γ (α : ZFSet.{u}) : ZFSet.{u} := ZFSet.sep (R α) (ZFSet.prod κ κ)
   have hΓ {α : ZFSet.{u}} (hα : α ∈ κ) : Γ α ∈ W :=
     have hαN := trans h2 hα
@@ -150,25 +150,14 @@ theorem exists_guess_beside_reaching (hD : DiamondStatIn N) :
     refine ⟨fun z hz ↦ ?_, fun α hα ↦ ⟨Γ α, (hgm hα).mpr rfl, fun G h ↦ (hgm hα).mp h⟩⟩
     obtain ⟨α, hα, G, hG, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hα, hG⟩
-  refine ⟨ZFSet.sep (L 0) κ, sep_mem_of_definable (hL 0) h2,
-    ZFSet.sep (fun α ↦ L 1 α ∧ ¬ L 0 α) κ,
-    sep_mem_of_definable (by have h0 := hL 0; have h1 := hL 1; zfdef [h0, h1]) h2,
-    ZFSet.sep V κ, sep_mem_of_definable hV h2, g, hg, fun P hP ↦ ?_, fun P hP ↦ ?_,
-    ⟨hgf', fun f hf hff P hP hcof hmono ↦ ?_⟩, fun α h ↦ ?_, fun α h h' ↦ ?_, fun α hα h ↦ ?_⟩
-  · obtain ⟨α, hα, hb, hcl, hl, -⟩ := key 0 hc hcf hP
-    exact ⟨α, hα, ZFSet.mem_sep.mpr ⟨hα, (hl 0).mpr rfl⟩, hb, hcl⟩
-  · obtain ⟨α, hα, hb, hcl, hl, -⟩ := key 1 hc hcf hP
-    exact ⟨α, hα, ZFSet.mem_sep.mpr ⟨hα, (hl 1).mpr rfl, fun h ↦ by simpa using (hl 0).mp h⟩,
-      hb, hcl⟩
-  · obtain ⟨α, hα, hb, hcl, hl, hm⟩ := key 2 hf hff ⟨hP, hcof, hmono⟩
+  refine ⟨g, hg, ⟨hgf', fun f hf hff P hP hcof hmono ↦ ?_⟩, fun α hα h ↦ ?_⟩
+  · obtain ⟨α, hα, hb, hcl, hVα, hm⟩ := key i hf hff ⟨hP, hcof, hmono⟩
     refine ⟨α, hα, hb, hcl, ((pair_mem_iff_eq_apply hgf' hα).mp ((hgm hα).mpr rfl)).symm.trans ?_⟩
-    have hVα : V α := ⟨(hl 2).mpr rfl, fun h ↦ by simpa using (hl 0).mp h,
-      fun h ↦ by simpa using (hl 1).mp h⟩
     ext z
     rw [ZFSet.mem_sep]
     constructor
     · rintro ⟨-, -, h, -, hh, β, hβ, y, hy, rfl, n, hn, hβn, he'⟩
-      obtain rfl : h = restrict (F 2 f) α := ((pair_mem_iff_eq_apply hgf hα).mp hh).trans
+      obtain rfl : h = restrict (F i f) α := ((pair_mem_iff_eq_apply hgf hα).mp hh).trans
         ((pair_mem_iff_eq_apply hgf hα).mp hm).symm
       obtain ⟨h1, h2⟩ := pair_mem_restrict.mp hβn
       obtain ⟨-, -, y', hy', hfy, h3⟩ := hF.mp h1
@@ -176,14 +165,21 @@ theorem exists_guess_beside_reaching (hD : DiamondStatIn N) :
     · intro hz
       obtain ⟨hz, x, hx, y, rfl⟩ := mem_restrict.mp hz
       obtain ⟨hxκ, hyκ⟩ := ZFSet.pair_mem_prod.mp (hff.1 hz)
-      obtain ⟨n, hn, -⟩ := hef.2 _ (hpair (i := 2) hyκ)
+      obtain ⟨n, hn, -⟩ := hef.2 _ (hpair (i := i) hyκ)
       have hnκ := (ZFSet.pair_mem_prod.mp (hef.1 hn)).2
       exact ⟨hff.1 hz, hVα, _, (ZFSet.pair_mem_prod.mp (hgf.1 hm)).2, hm, x, hxκ, y, hyκ, rfl, n,
         hnκ, pair_mem_restrict.mpr ⟨hF.mpr ⟨hxκ, hnκ, y, hyκ, hz, hn⟩, hx⟩, hn⟩
-  · have h := (ZFSet.mem_sep.mp h).2
-    exact ⟨fun h' ↦ (ZFSet.mem_sep.mp h').2.2 h, fun h' ↦ (ZFSet.mem_sep.mp h').2.2.1 h⟩
-  · exact (ZFSet.mem_sep.mp h').2.2.2 (ZFSet.mem_sep.mp h).2.1
   · refine (hgm hα).mpr (ZFSet.ext fun z ↦ iff_of_false (ZFSet.notMem_empty z) fun hz ↦ ?_)
     exact h (ZFSet.mem_sep.mpr ⟨hα, (ZFSet.mem_sep.mp hz).2.1⟩)
+
+/-- Two disjoint reaching sets and a guessing sequence empty outside a third set. -/
+theorem exists_guess_beside_reaching (hD : DiamondStatIn N) :
+    ∃ T ∈ N, ∃ T' ∈ N, ∃ U ∈ N, ∃ g ∈ N, Reaching N T ∧ Reaching N T' ∧ IsGuessingSequence N g ∧
+      (∀ α ∈ T, α ∉ T' ∧ α ∉ U) ∧ (∀ α ∈ T', α ∉ U) ∧
+      ∀ α ∈ aleph2In N, α ∉ U → ZFSet.pair α ∅ ∈ g := by
+  obtain ⟨U, hd, h⟩ := exists_disjoint_guesses hD
+  obtain ⟨g, hg, hgg, hu⟩ := (h 2).2.2
+  exact ⟨_, (h 0).1, _, (h 1).1, _, (h 2).1, g, hg, (h 0).2.1, (h 1).2.1, hgg,
+    fun α hα ↦ ⟨hd 0 1 (by decide) α hα, hd 0 2 (by decide) α hα⟩, hd 1 2 (by decide), hu⟩
 
 end TopologyByExample.TrivialGluing

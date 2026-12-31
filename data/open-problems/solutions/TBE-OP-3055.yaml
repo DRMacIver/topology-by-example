@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3055
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CsLift.op3055
+points: 60
+notes: >-
+  The images of basic open sets form a point-countable cs* network. On a compact subset, the
+  Fréchet property lets finite unions of network members at a point capture all other nearby
+  points in their interiors, and compact subsets are metrizable. Close the countable lists
+  of labels at each point under essential members of finite covers. The resulting lists give
+  a metrizable space of sequences with separable fibres. Finite families of closed patches
+  supply a compact lift of each compact subset.

@@ -1,16 +1,33 @@
 problem_id: TBE-OP-3439
-resolution: consistent
-side: consistent_not
-date: "2026-12-19"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.Miller.invariant"
-forcing_declaration: "TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC"
-points: 30
-notes: >-
-  In the Miller model every metrizable homomorphic image of a free group on a
-  Menger space is Menger. Encode open covers of the Lindelöf Tychonoff space
-  of the other generators in a metrizable group. This excludes the proposed
-  pair in that model.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.Miller.invariant"
+    forcing_declaration: "TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC"
+    points: 30
+    notes: >-
+      In the Miller model every metrizable homomorphic image of a free group on a
+      Menger space is Menger. Encode open covers of the Lindelöf Tychonoff space
+      of the other generators in a metrizable group. This excludes the proposed
+      pair in that model.
+  - resolution: literature_resolution
+    side: disproved
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MarkovMenger.invariant
+    points: 30
+    notes: >-
+      M-equivalence preserves the Menger property among Lindelöf Tychonoff spaces. Encode a
+      separable metrizable image by its point evaluations. A countable family of continuous
+      tests recovers each point of the image from a finite signed sum on a closed subspace of
+      the Menger space. The image is therefore Menger, and the projective criterion applies.
+      The result follows from M. Krupski, arXiv:2208.05547, Theorem 1.1, since M-equivalent
+      spaces are l-equivalent. The proof here is direct.

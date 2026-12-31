@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2281
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ConvexGap.op2281
+points: 0
+points_waived: true
+notes: >-
+  Evgenii Pavlov’s coherent gap counterexample for TBE-OP-1094 rules out closed embeddings
+  into arbitrary countably tight Hausdorff real topological vector spaces. Forgetting local
+  convexity would yield such an embedding. The printed Problem 17 does not ask for local
+  convexity. Its two parts are TBE-OP-1866 and TBE-OP-1868. Points waived as a direct
+  corollary of Pavlov’s proof.

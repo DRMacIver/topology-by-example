@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1164
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MaximalCoarse.indiscrete
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Apply the relation dichotomy for TBE-OP-0680 to the square of an unbounded set A. The
+  displacements are unbounded, so the group equals A times some bounded D. Translating by an
+  element outside D then gives a distinct neighbour in A for every point of A under one
+  entourage. The result is due to O. I. Protasova (Maximal balleans, Appl. Gen. Topol. 7
+  (2006), Example 4.2 and Theorem 3.1). ZFC existence remains open.

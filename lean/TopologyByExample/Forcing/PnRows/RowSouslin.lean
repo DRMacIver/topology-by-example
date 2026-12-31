@@ -100,8 +100,7 @@ theorem not_existsBinarySouslinTreeIn_of_destroys (B : Book M) {c : ZFSet.{u}}
   have hadd := (ht hSK).2 hSK
   have hRs : B.rel hα {p | p ∈ G ∧ p ∈ fsDomain M.carrier α} ⊆
       ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) := by
-    unfold Book.rel fsEvalRel
-    exact ZFSet.sep_subset
+    exact B.rel_subset hα _
   have hcc := (B.good_iff hα).mp (hgood α hα) _ hK
   -- the iterand as a poset, and its generic filter
   have hRK : B.rel hα {p | p ∈ G ∧ p ∈ fsDomain M.carrier α} ∈ N'.carrier :=

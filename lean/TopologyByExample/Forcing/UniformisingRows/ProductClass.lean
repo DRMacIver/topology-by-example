@@ -126,7 +126,8 @@ private theorem pureDelta0_pairsMeet (W R P L x y : ℕ) : PureDelta0 (fun ρ : 
         ((PureDelta0.pair_mem 5 2 (R + 6)).and ((PureDelta0.pair_mem 4 1 (L + 6)).and
           (PureDelta0.pair_mem 4 0 (L + 6))))))))))))
 
-private theorem pureFormula_thin (W R P L : ℕ) :
+/-- The product chain condition is a first-order property of the two relations. -/
+theorem pureFormula_productThin (W R P L : ℕ) :
     PureFormula (fun N : Set ZFSet.{u} ↦ fun ρ ↦ ProductThin N (ρ W) (ρ R) (ρ P) (ρ L)) :=
   PureFormula.all (((PureDelta0.ball 0 (PureDelta0.bex (W + 2) (PureDelta0.bex (P + 3)
     (PureDelta0.isPair 1 0 2)))).toPureFormula).imp (((PureDelta0.ball 0 (PureDelta0.ball 1
@@ -145,7 +146,7 @@ theorem exists_productNice_formula (s : Prop) :
   have h2 := (pureDelta0_compat.{u} 10 11 12 9).toPureFormula
   have h3 := (pureFormula_prop.{u} s).and (pureFormula_settles.{u}.reindex
     (fun | 0 => 11 | 3 => 12 | 7 => 7 | 10 => 5 | _ => 0))
-  have h4 := pureFormula_thin.{u} 12 11 3 1
+  have h4 := pureFormula_productThin.{u} 12 11 3 1
   refine ⟨_, .bex_pair 3 (.bex_pair 0 (.bex_pair 0 (.bex_pair 0 (.bex_pair 0
     (h1.and (h4.and (h2.or h3))))))), fun H P L I W R e N ↦ ?_⟩
   constructor

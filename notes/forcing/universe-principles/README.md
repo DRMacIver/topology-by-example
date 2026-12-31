@@ -33,8 +33,10 @@ uncountable $Q$-set) or "plain" (neither). SH is Souslin's hypothesis. "Model 7b
 | OUTLINE, SKETCH | an argument with steps left out |
 | LEAD, GUESS, HEURISTIC | not a proof |
 
-*What counts.* A combination of values counts as realised only when Lean proves it. A result which uses a large
-cardinal is a lead until both the axiom and the forcing model are formalised, and leads are left out of the tables.
+*What counts.* The [profile matrix](../topological-models/matrix.md) requires a Lean proof of each
+combination. A model using a supercompact cardinal retains this hypothesis in its statement and
+is marked † when it supplies a sign in the matrix. The informal tables also record constructions
+from large cardinals. Their `large_cardinal` field gives the additional ground hypothesis.
 An undecided combination is a candidate for the list of open problems only after several different attempts to
 realise it and to refute it, with the places where they fail written down, and after a search of the literature.
 
@@ -57,7 +59,7 @@ Other Lean paths in the manuscripts are those of the time of writing, and some f
 - [F and Hp, part 3: Hp does not imply F](normality-3.md); reports [1](normality-check-6.md), [2](normality-check-8.md), [3](normality-check-9.md)
 - [F and Hp, part 4: more rows with Hp and not F](normality-4.md); [report](normality-check-7.md)
 - [F and Hp, part 5: finite antichains](normality-5.md)
-- [Does F imply Hp?](f-implies-hp.md)
+- [Does F imply Hp?](f-implies-hp.md) The [full proof](../topological-models/first-countable.md) now gives F ⇒ Hp.
 
 ### L, N and K
 
@@ -218,4 +220,4 @@ Other Lean paths in the manuscripts are those of the time of writing, and some f
 - [Tr in the rows with a large power](notebooks/trivial-power.md) and [in cell 9 with a Q-set](notebooks/trivial-miller-q.md)
 - [The forcing axiom for the proper posets which keep a Souslin tree](notebooks/pfa-tree.md)
 
-These notes were written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+These notes were written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

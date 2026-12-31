@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2969
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BaumgartnerDimension.op2969
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 0
+points_waived: true
+notes: >-
+  Under CH the full Euclidean space and the complement of one point are both ℵ₁-dense in every
+  positive finite dimension, and no autohomeomorphism carries the former onto the latter. So
+  the premise fails in every source dimension and the implication holds vacuously. The lemma
+  was formalised by Deklan Webster for TBE-OP-2120 and TBE-OP-4255. Whether the implication
+  can fail in some model is left open. The points are waived because the implication is
+  vacuous here.

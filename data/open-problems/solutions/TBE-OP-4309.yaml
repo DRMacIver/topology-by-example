@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4309
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MetricConditionC.op4309
+points: 60
+notes: >-
+  For any compatible metric on a strongly infinite-dimensional compactum, inductively choose
+  closed balls of nonincreasing radii with centres outside all earlier balls. Maintain a
+  nested compact part of the boundaries on which the essential separation problem persists.
+  Compactness gives a common point. The distance between two centres is greater than either
+  distance to this point, contradicting the condition. Apply this to the Hilbert cube, whose
+  strong infinite-dimensionality was already in the library. Hattori's theorem, for
+  sequences with infinitely many terms at distance at least some positive δ from the point,
+  is unaffected.

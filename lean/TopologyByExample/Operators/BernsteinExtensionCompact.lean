@@ -10,6 +10,7 @@ public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.DomainTheoryProperties
 import TopologyByExample.Operators.ExtensionGames
 import TopologyByExample.Theorems.CoherentTotallyDisconnected
+import TopologyByExample.Theorems.SaturatedSubspaces
 
 /-!
 # Compact sets in the Bernstein extension
@@ -206,40 +207,6 @@ theorem kcSpace_iff (hX : Cardinal.mk X ≤ Cardinal.continuum) :
 
 /-! ### Well-filtered spaces -/
 
-private theorem isSaturated_preimage {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
-    {f : A → B} (hf : Continuous f) {S : Set B} (hS : IsSaturated S) : IsSaturated (f ⁻¹' S) :=
-  isSaturated_iff_forall_specLE.mpr fun _ hx _ hz ↦
-    isSaturated_iff_forall_specLE.mp hS _ hx _ (hz.map hf)
-
-private theorem isSaturated_image {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
-    {i : A → B} (hi : IsEmbedding i) (hup : ∀ a b, SpecLE (i a) b → b ∈ range i) {S : Set A}
-    (hS : IsSaturated S) : IsSaturated (i '' S) := by
-  refine isSaturated_iff_forall_specLE.mpr ?_
-  rintro _ ⟨a, ha, rfl⟩ b hb
-  obtain ⟨c, rfl⟩ := hup a b hb
-  refine mem_image_of_mem _ (isSaturated_iff_forall_specLE.mp hS _ ha _ ?_)
-  refine specLE_iff_forall_isOpen.mpr fun W hW h ↦ ?_
-  obtain ⟨V, hV, rfl⟩ := hi.isOpen_iff.mp hW
-  exact specLE_iff_forall_isOpen.mp hb V hV h
-
-private theorem wellFilteredSpace_of_isEmbedding {A : Type u} {B : Type v} [TopologicalSpace A]
-    [TopologicalSpace B] {i : A → B} (hi : IsEmbedding i)
-    (hup : ∀ a b, SpecLE (i a) b → b ∈ range i) [WellFilteredSpace B] : WellFilteredSpace A where
-  exists_subset_of_sInter_subset 𝒦 hne hd hK U hU hs := by
-    obtain ⟨V, hV, rfl⟩ := hi.isOpen_iff.mp hU
-    obtain ⟨_, ⟨K, hKm, rfl⟩, hKV⟩ := WellFilteredSpace.exists_subset_of_sInter_subset
-      (image i '' 𝒦) (hne.image _) (by
-        rintro _ ⟨K, hK, rfl⟩ _ ⟨L, hL, rfl⟩
-        obtain ⟨M, hM, h1, h2⟩ := hd K hK L hL
-        exact ⟨_, mem_image_of_mem _ hM, image_mono h1, image_mono h2⟩) (by
-        rintro _ ⟨K, hKm, rfl⟩
-        exact ⟨(hK K hKm).1.image hi.continuous, isSaturated_image hi hup (hK K hKm).2⟩)
-        V hV fun p hp ↦ by
-        obtain ⟨K₀, hK₀⟩ := hne
-        obtain ⟨a, -, rfl⟩ := hp _ (mem_image_of_mem _ hK₀)
-        exact hs fun K hK ↦ (hi.injective.mem_set_image).mp (hp _ (mem_image_of_mem _ hK))
-    exact ⟨K, hKm, image_subset_iff.mp hKV⟩
-
 /-- A compact set without points of `X` meets only finitely many copies. -/
 theorem finite_met {K : Set (BernsteinExtension X N)} (hK : IsCompact K) (h : ∀ x, base x ∉ K) :
     (met K).Finite := by
@@ -247,47 +214,28 @@ theorem finite_met {K : Set (BernsteinExtension X N)} (hK : IsCompact K) (h : �
   convert isOpen_copies (X := X) (N := N) (met K)ᶜ
   ext (x | ⟨j, n⟩) <;> simp
 
-private theorem mem_range_base_of_specLE (x : X) (p : BernsteinExtension X N)
-    (h : SpecLE (base x) p) : p ∈ range (base : X → BernsteinExtension X N) := by
-  cases p with
-  | base y => exact mem_range_self y
-  | copy j n =>
-    exact (specLE_iff_forall_isOpen.mp h _ (isClopen_copy j).1.isOpen_compl
+private theorem saturated_range_base :
+    IsSaturated (range (base : X → BernsteinExtension X N)) := by
+  apply isSaturated_range_iff.mpr
+  rintro x (y | ⟨j, n⟩) h
+  · exact mem_range_self y
+  · exact (specLE_iff_forall_isOpen.mp h _ (isClopen_copy j).1.isOpen_compl
       base_notMem_copies (by simp)).elim
-
-private theorem mem_range_copy_of_specLE {j : Index X} (n : N) (p : BernsteinExtension X N)
-    (h : SpecLE (copy j n) p) : p ∈ range (copy j : N → BernsteinExtension X N) := by
-  rw [range_copy]
-  exact specLE_iff_forall_isOpen.mp h _ (isOpen_copies _) (by simp)
-
-private theorem exists_trace_subset {A : Type*} [TopologicalSpace A] [WellFilteredSpace A]
-    {i : A → BernsteinExtension X N} (hi : IsClosedEmbedding i)
-    {𝒦 : Set (Set (BernsteinExtension X N))} (hne : 𝒦.Nonempty) (hd : DirectedOn (· ⊇ ·) 𝒦)
-    (hK : ∀ K ∈ 𝒦, IsCompact K ∧ IsSaturated K) {U : Set (BernsteinExtension X N)}
-    (hU : IsOpen U) (hs : ⋂₀ 𝒦 ⊆ U) : ∃ K ∈ 𝒦, i ⁻¹' K ⊆ i ⁻¹' U := by
-  obtain ⟨_, ⟨K, hKm, rfl⟩, h⟩ := WellFilteredSpace.exists_subset_of_sInter_subset
-    (preimage i '' 𝒦) (hne.image _) (by
-      rintro _ ⟨K, hK, rfl⟩ _ ⟨L, hL, rfl⟩
-      obtain ⟨M, hM, h1, h2⟩ := hd K hK L hL
-      exact ⟨_, mem_image_of_mem _ hM, preimage_mono h1, preimage_mono h2⟩) (by
-      rintro _ ⟨K, hKm, rfl⟩
-      exact ⟨hi.isCompact_preimage (hK K hKm).1,
-        isSaturated_preimage hi.continuous (hK K hKm).2⟩) _ (hU.preimage hi.continuous)
-    fun a ha ↦ hs fun K hK ↦ ha _ (mem_image_of_mem _ hK)
-  exact ⟨K, hKm, h⟩
 
 /-- The extension is well-filtered if and only if `X` and `N` are. -/
 theorem wellFilteredSpace_iff : WellFilteredSpace (BernsteinExtension X N) ↔
     WellFilteredSpace X ∧ WellFilteredSpace N := by
   classical
-  refine ⟨fun _ ↦ ⟨wellFilteredSpace_of_isEmbedding (isClosedEmbedding_base (N := N)).isEmbedding
-    mem_range_base_of_specLE, wellFilteredSpace_of_isEmbedding
-      (isOpenEmbedding_copy (X := X) (.inr (Classical.arbitrary I))).isEmbedding
-        mem_range_copy_of_specLE⟩, fun ⟨_, _⟩ ↦ ⟨fun 𝒦 hne hd hK U hU hs ↦ ?_⟩⟩
-  obtain ⟨K, hKm, hKU⟩ := exists_trace_subset isClosedEmbedding_base hne hd hK hU hs
+  refine ⟨fun _ ↦ ⟨WellFilteredSpace.of_saturated_range
+    (isClosedEmbedding_base (N := N)).isInducing saturated_range_base,
+    WellFilteredSpace.of_isOpenEmbedding
+      (isOpenEmbedding_copy (X := X) (.inr (Classical.arbitrary I)))⟩,
+    fun ⟨_, _⟩ ↦ ⟨fun 𝒦 hne hd hK U hU hs ↦ ?_⟩⟩
+  obtain ⟨K, hKm, hKU⟩ :=
+    WellFilteredSpace.exists_preimage_subset isClosedEmbedding_base.isProperMap hne hd hK hU hs
   have hfin := finite_met ((hK K hKm).1.diff hU) fun x hx ↦ hx.2 (hKU hx.1)
   choose L hL hLU using fun j ↦
-    exists_trace_subset (isClosedEmbedding_copy j) hne hd hK hU hs
+    WellFilteredSpace.exists_preimage_subset (isClosedEmbedding_copy j).isProperMap hne hd hK hU hs
   obtain ⟨M, hM, hMK, hML⟩ : ∃ M ∈ 𝒦, M ⊆ K ∧ ∀ j ∈ met (K \ U), M ⊆ L j := by
     refine hfin.induction_on (motive := fun s _ ↦ ∃ M ∈ 𝒦, M ⊆ K ∧ ∀ j ∈ s, M ⊆ L j) _
       ⟨K, hKm, Subset.rfl, by simp⟩ ?_
@@ -497,22 +445,13 @@ theorem closedRetracts [Nonempty N] [KCSpace X] [CompactlyCoherentSpace X]
 
 /-! ### Coherent spaces -/
 
-private theorem coherentSpace_of_isEmbedding {A : Type u} {B : Type v} [TopologicalSpace A]
-    [TopologicalSpace B] {i : A → B} (hi : IsEmbedding i)
-    (hup : ∀ a b, SpecLE (i a) b → b ∈ range i) [CoherentSpace B] : CoherentSpace A where
-  isCompact_inter K L hK hKs hL hLs := by
-    refine hi.isCompact_iff.mpr ?_
-    rw [image_inter hi.injective]
-    exact CoherentSpace.isCompact_inter _ _ (hK.image hi.continuous) (isSaturated_image hi hup hKs)
-      (hL.image hi.continuous) (isSaturated_image hi hup hLs)
-
 /-- If the extension is coherent, then so are `X` and `N`. -/
 theorem coherentSpace_reflect [CoherentSpace (BernsteinExtension X N)] :
     CoherentSpace X ∧ CoherentSpace N :=
-  ⟨coherentSpace_of_isEmbedding (isClosedEmbedding_base (N := N)).isEmbedding
-    mem_range_base_of_specLE, coherentSpace_of_isEmbedding
-      (isOpenEmbedding_copy (X := X) (.inr (Classical.arbitrary I))).isEmbedding
-        mem_range_copy_of_specLE⟩
+  ⟨CoherentSpace.of_saturated_range
+    (isClosedEmbedding_base (N := N)).isInducing saturated_range_base,
+    CoherentSpace.of_isOpenEmbedding
+      (isOpenEmbedding_copy (X := X) (.inr (Classical.arbitrary I)))⟩
 
 /-- Every infinite set in a well-filtered `T₁` space has a subset that is not compact. -/
 private theorem exists_not_isCompact [T1Space X] [WellFilteredSpace X] {S : Set X}
@@ -539,9 +478,9 @@ theorem coherentSpace [T1Space X] [WellFilteredSpace X] [CoherentSpace X] [Coher
     (isCompact_trace hK) (isSaturated_of_t1 _) (isCompact_trace hL) (isSaturated_of_t1 _)
   have hNc (j) : IsCompact (copy j ⁻¹' (K ∩ L) : Set N) := CoherentSpace.isCompact_inter _ _
     ((isClosedEmbedding_copy j).isCompact_preimage hK)
-    (isSaturated_preimage (continuous_copy j) hKs)
+    (hKs.preimage (continuous_copy j))
     ((isClosedEmbedding_copy j).isCompact_preimage hL)
-    (isSaturated_preimage (continuous_copy j) hLs)
+    (hLs.preimage (continuous_copy j))
   -- an open set containing the points of `X` contains almost all relevant copies
   have key (O : Set (BernsteinExtension X N)) (hO : IsOpen O)
       (hKO : ∀ x, base x ∈ K → base x ∈ L → base x ∈ O) :

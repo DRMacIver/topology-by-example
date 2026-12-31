@@ -14,8 +14,8 @@ The diamond principle gives two disjoint stationary sets `E` and `T` of countabl
 sets of the ordinals `δ` at which the diamond sequence guesses `ω₁` and the empty set. We may
 assume that `E` consists of limit ordinals, and so there is a system of ladders with indices in `E`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -70,11 +70,12 @@ private theorem exists_ladders (hE : E ∈ V) (hs : E ⊆ aleph1In V)
       exact ZFSet.pair_mem_prod.mpr ⟨hn, isOrdinal_aleph1In.isTransitive _ (hs hd) hy⟩
   exact ⟨h, hh, hl⟩
 
-/-- **The ground model.** Under the diamond principle there are a ladder system with a stationary
-set of indices, and a stationary set disjoint from the set of indices. -/
-theorem exists_ground (hD : DiamondIn V) : ∃ E L h T, System V E L ∧ Codes E L h ∧ h ∈ V ∧
-    IsStationaryIn V E ∧ T ∈ V ∧ IsStationaryIn V T ∧ ∀ δ ∈ T, δ ∉ E := by
-  obtain ⟨D, hDV, -, -, hg⟩ := hD
+/-- For a given diamond sequence take ladder indices only where it guesses the whole ordinal. -/
+theorem exists_ground_of_sequence {D : ZFSet.{u}} (hDV : D ∈ V)
+    (hg : ∀ A ∈ powersetIn V (aleph1In V),
+      IsStationaryIn V (ZFSet.sep (fun α ↦ apply D α = A ∩ α) (aleph1In V))) :
+    ∃ E L h T, System V E L ∧ Codes E L h ∧ h ∈ V ∧ IsStationaryIn V E ∧
+      T ∈ V ∧ IsStationaryIn V T ∧ (∀ δ ∈ T, δ ∉ E) ∧ ∀ δ ∈ E, apply D δ = δ := by
   have hw := aleph1In_mem (M := V)
   obtain ⟨C, hC, hCc, hCl⟩ := exists_club_limits (V := V)
   have h1 := hg _ ((mem_powersetIn hw).mpr ⟨hw, fun _ h ↦ h⟩)
@@ -85,11 +86,23 @@ theorem exists_ground (hD : DiamondIn V) : ∃ E L h T, System V E L ∧ Codes E
       IsLimitOrdinal d := hCl d (ZFSet.mem_inter.mp hd).2
   obtain ⟨h, hh, hl⟩ := exists_ladders hEV hEs.1 hEl
   obtain ⟨L, hS, hL⟩ := exists_codes hEV hEs.1 hh hl
-  refine ⟨_, L, h, _, hS, hL, hh, hEs, guesses_mem hDV (empty_mem V), h0, fun δ hδ hE ↦ ?_⟩
-  obtain ⟨hδ1, h2⟩ := ZFSet.mem_sep.mp hδ
-  have h3 := (ZFSet.mem_sep.mp (ZFSet.mem_inter.mp hE).1).2
-  refine (hEl δ hE).2.1 ((ZFSet.eq_empty _).mpr fun x hx ↦ ?_)
-  have hx1 := ZFSet.mem_inter.mpr ⟨isOrdinal_aleph1In.isTransitive _ hδ1 hx, hx⟩
-  exact ZFSet.notMem_empty _ (ZFSet.mem_inter.mp (h2.symm.trans h3 ▸ hx1)).1
+  have hall (δ) (hδ : δ ∈ ZFSet.sep (fun α ↦ apply D α = aleph1In V ∩ α) (aleph1In V) ∩ C) :
+      apply D δ = δ := by
+    obtain ⟨hδo, he⟩ := ZFSet.mem_sep.mp (ZFSet.mem_inter.mp hδ).1
+    rw [he]
+    exact ZFSet.ext fun x ↦ ZFSet.mem_inter.trans
+      (and_iff_right_of_imp (isOrdinal_aleph1In.isTransitive _ hδo ·))
+  refine ⟨_, L, h, _, hS, hL, hh, hEs, guesses_mem hDV (empty_mem V), h0,
+    fun δ hδ hE ↦ ?_, hall⟩
+  have he := (hall δ hE).symm.trans (ZFSet.mem_sep.mp hδ).2
+  exact (hEl δ hE).2.1 (he.trans (by simp))
+
+/-- **The ground model.** Under the diamond principle there are a ladder system with a stationary
+set of indices, and a stationary set disjoint from the set of indices. -/
+theorem exists_ground (hD : DiamondIn V) : ∃ E L h T, System V E L ∧ Codes E L h ∧ h ∈ V ∧
+    IsStationaryIn V E ∧ T ∈ V ∧ IsStationaryIn V T ∧ ∀ δ ∈ T, δ ∉ E := by
+  obtain ⟨_, hD, -, -, hg⟩ := hD
+  obtain ⟨E, L, h, T, hS, hL, hh, hE, hT, hTs, hd, -⟩ := exists_ground_of_sequence hD hg
+  exact ⟨E, L, h, T, hS, hL, hh, hE, hT, hTs, hd⟩
 
 end TopologyByExample.Forcing.LadderPoset

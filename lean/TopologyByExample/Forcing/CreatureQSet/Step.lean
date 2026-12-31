@@ -16,8 +16,8 @@ on, and uses only right labels for finitely many given functions from this level
 steps into open dense sets are possible from all late levels, and that the intersection of a
 sequence of steps is a condition.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -135,11 +135,59 @@ theorem IsCond.exists_step_decide (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : 
   obtain ⟨q, hqV, hq, hqr, hql, hqb, hf⟩ := hr.cond.exists_decide hv hMV hT hY hrV h𝒟 hr.big
   exact ⟨q, hqV, hr.trans hq hqr hql hqb, hf⟩
 
+/-- A step in which every prescribed function still has a right label at each
+node. Different functions may have different witnesses. -/
+structure Layer (D : Params M) (T Y S a : ZFSet.{u}) (n l : ℕ) (S' : ZFSet.{u}) : Prop
+    extends D.Step T Y S ∅ n l S' where
+  offers : ∀ t ∈ S', l ≤ lh t → zfNat (lh t) ∈ T → ∀ α ∈ a, ∃ d ∈ nums (lab S' t),
+    D.Right Y α (lh t) d
+
+/-- Usual steps give layers, since every node has a successor. -/
+theorem Step.layer (h : D.Step T Y S a n l S') : D.Layer T Y S a n l S' := by
+  refine ⟨{ h with right := fun _ _ _ _ _ _ α hα ↦ (ZFSet.notMem_empty α hα).elim },
+    fun t ht hl hT α hα ↦ ?_⟩
+  obtain ⟨d, hd⟩ := h.cond.next t ht
+  exact ⟨d, mem_nums_lab.mpr hd, h.right t ht hl hT _ (mem_nums_lab.mpr hd) α hα⟩
+
+/-- Layers are given by a formula of the model. -/
+def LayerOn (D : Params M) (V : Set ZFSet.{u}) [TransitiveModel V] (T Y S a n l S' : ZFSet.{u}) :
+    Prop :=
+  D.StepOn V T Y S ∅ n l S' ∧ ∀ t ∈ S', l ⊆ dom t → dom t ∈ T →
+    ∀ α ∈ a, ∃ d ∈ lab S' t, ZFSet.pair (ZFSet.pair α (dom t)) d ∈ D.E ↔ α ∈ Y
+
+theorem layerOn_iff (hv : D.Valid V) (hMV : M ⊆ V) (hS : D.IsTree S) :
+    D.LayerOn V T Y S a (zfNat n) (zfNat l) S' ↔ S' ∈ V ∧ D.Layer T Y S a n l S' := by
+  rw [LayerOn, stepOn_iff hv hMV hS]
+  constructor
+  · rintro ⟨⟨hV, h⟩, ho⟩
+    refine ⟨hV, h, fun t ht hl hT α hα ↦ ?_⟩
+    have h' := ho t ht
+    rw [dom_eq (h.cond.tree.seq ht), zfNat_subset_iff] at h'
+    obtain ⟨d, hd, hright⟩ := h' hl hT α hα
+    obtain ⟨k, rfl⟩ := mem_omega_iff.mp (ZFSet.mem_sep.mp hd).1
+    exact ⟨k, hd, hright⟩
+  · rintro ⟨hV, h⟩
+    refine ⟨⟨hV, h.toStep⟩, fun t ht ↦ ?_⟩
+    rw [dom_eq (h.cond.tree.seq ht), zfNat_subset_iff]
+    intro hl hT α hα
+    obtain ⟨d, hd, hright⟩ := h.offers t ht hl hT α hα
+    exact ⟨_, hd, hright⟩
+
+theorem definable_layerOn (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) :
+    DefinablePred V fun ρ ↦ D.LayerOn V T Y (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) := by
+  have h0 := empty_mem V
+  have hE := hMV D.E_mem
+  have hβ := hMV D.β_mem
+  have hC := D.conds_mem hMV hT hY
+  unfold LayerOn StepOn
+  zfdef
+  all_goals exact .lab (.var _) (.var _)
+
 /-- **Limits of fusions.** The intersection of a sequence of steps is a condition, if the functions
 with large index are not fixed by the steps. -/
-theorem isCond_of_steps {𝒯 : ℕ → ZFSet.{u}} {ℓ : ℕ → ℕ} {b : ℕ → ZFSet.{u}} {δ : ZFSet.{u}}
+theorem isCond_of_layers {𝒯 : ℕ → ZFSet.{u}} {ℓ : ℕ → ℕ} {b : ℕ → ZFSet.{u}} {δ : ZFSet.{u}}
     (h0 : D.IsCond T Y (𝒯 0)) (hℓ : StrictMono ℓ)
-    (hs : ∀ n, D.Step T Y (𝒯 n) (b n) n (ℓ (n + 1)) (𝒯 (n + 1)))
+    (hs : ∀ n, D.Layer T Y (𝒯 n) (b n) n (ℓ (n + 1)) (𝒯 (n + 1)))
     (hb : ∀ α ∈ δ, ∃ i, ∀ n ≥ i, α ∈ b n)
     (hδ : ∀ α ∈ aleph1In M, α ∉ δ → ∃ i, ∀ n ≥ i, ∀ t ∈ 𝒯 (n + 1), ℓ (n + 1) ≤ lh t →
       zfNat (lh t) ∈ T → ¬D.Fixes α (lh t) (nums (lab (𝒯 (n + 1)) t)))
@@ -187,9 +235,7 @@ theorem isCond_of_steps {𝒯 : ℕ → ZFSet.{u}} {ℓ : ℕ → ℕ} {b : ℕ 
         ∃ d ∈ nums (lab (𝒯 (n + 1)) t), D.Right Y α (lh t) d := by
       by_cases hαδ : α ∈ δ
       · refine (hb α hαδ).imp fun i hi n hn t ht hl hjT ↦ ?_
-        obtain ⟨d, hd⟩ := (hc (n + 1)).next t ht
-        have hd := mem_nums_lab.mpr hd
-        exact ⟨d, hd, (hs n).right t ht hl hjT d hd α (hi n hn)⟩
+        exact (hs n).offers t ht hl hjT α (hi n hn)
       · exact (hδ α hα hαδ).imp fun i hi n hn t ht hl hjT ↦
           exists_right_of_not_fixes (hi n hn t ht hl hjT)
     obtain ⟨i, hi⟩ := hfin
@@ -197,6 +243,17 @@ theorem isCond_of_steps {𝒯 : ℕ → ZFSet.{u}} {ℓ : ℕ → ℕ} {b : ℕ 
     obtain ⟨k, hk, hl1, hl2⟩ := hblock hl
     obtain ⟨d, hd, hr⟩ := hi k hk t (hqT _ ht) hl1 hjT
     exact ⟨d, mem_nums_lab.mp (hlab ht hl2 ▸ hd), hr⟩
+
+/-- Limits of fusions with all successors right for the prescribed functions. -/
+theorem isCond_of_steps {𝒯 : ℕ → ZFSet.{u}} {ℓ : ℕ → ℕ} {b : ℕ → ZFSet.{u}} {δ : ZFSet.{u}}
+    (h0 : D.IsCond T Y (𝒯 0)) (hℓ : StrictMono ℓ)
+    (hs : ∀ n, D.Step T Y (𝒯 n) (b n) n (ℓ (n + 1)) (𝒯 (n + 1)))
+    (hb : ∀ α ∈ δ, ∃ i, ∀ n ≥ i, α ∈ b n)
+    (hδ : ∀ α ∈ aleph1In M, α ∉ δ → ∃ i, ∀ n ≥ i, ∀ t ∈ 𝒯 (n + 1), ℓ (n + 1) ≤ lh t →
+      zfNat (lh t) ∈ T → ¬D.Fixes α (lh t) (nums (lab (𝒯 (n + 1)) t)))
+    (hq : ∀ t, t ∈ q ↔ ∀ n, t ∈ 𝒯 n) :
+    D.IsCond T Y q ∧ ∀ n, ∀ t ∈ 𝒯 n, lh t ≤ ℓ (n + 1) → t ∈ q := by
+  exact isCond_of_layers h0 hℓ (fun n ↦ (hs n).layer) hb hδ hq
 
 end Params
 

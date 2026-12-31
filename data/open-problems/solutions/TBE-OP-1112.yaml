@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1112
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactCpImages.op1112
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Fréchet–Urysohn spaces are countably tight, so the pattern argument for TBE-OP-0847
+  applies under CH. The ZFC question remains open.

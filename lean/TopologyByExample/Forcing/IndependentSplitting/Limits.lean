@@ -15,12 +15,12 @@ Suppose that a transitive model of the continuum hypothesis contains a guessing 
 subsets of `ω₁`, together with bits which differ from the values of a branch at stationarily many
 places where the guess is correct. For the guess at `δ` let `E_δ` consist of the numbers `j` for
 which the `j`-th guessed trace does not hit `δ` if the value of the branch differs from the bit.
-An ultrafilter which avoids the sets `E_δ` whenever possible has the following property: if `W_j`
-are nonempty traces at a branch with the covering property, then for some countable ordinal `β` the
-set of those `j` with `β ∈ W_j` belongs to the ultrafilter.
+An ultrafilter which avoids the sets `E_δ` whenever possible gives limits to sequences
+of traces covered by stationary sets with finite supplements. We can choose the ultrafilter
+before checking the covering hypothesis, even if it only holds for some sequences.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -42,6 +42,14 @@ structure IsTraceSeq (N : Set ZFSet.{u}) [TransitiveModel N] (e h J V : ZFSet.{u
 /-- The ultrafilter with base `U` gives a nonempty limit to each sequence of nonempty traces. -/
 def HasLimits (N : Set ZFSet.{u}) [TransitiveModel N] (e h U : ZFSet.{u}) : Prop :=
   ∀ V ∈ N, IsTraceSeq N e h ZFSet.omega V → ∃ β ∈ aleph1In N, ∃ D ∈ U, ∀ j ∈ D, ZFSet.pair j β ∈ V
+
+/-- Every sequence of traces either has a limit along the ultrafilter or eventually misses
+a stationary set of targets along a member of the ultrafilter. -/
+def HasAlternatives (N : Set ZFSet.{u}) [TransitiveModel N] (e h U : ZFSet.{u}) : Prop :=
+  ∀ V ∈ N, IsTraceSeq N e h ZFSet.omega V →
+    (∃ β ∈ aleph1In N, ∃ D ∈ U, ∀ j ∈ D, ZFSet.pair j β ∈ V) ∨
+      ∃ S ∈ N, IsStationaryIn N S ∧ ∃ D ∈ U, ∃ m ∈ ZFSet.omega.{u}, ∀ j ∈ ZFSet.omega.{u},
+        j ∈ D → m ∈ j → ∀ δ ∈ S, ¬ Strikes e h {x | ZFSet.pair j x ∈ V} δ
 
 /-- The two indices for the sets which form a branch, and the natural numbers. -/
 noncomputable def slots : ZFSet.{u} :=
@@ -139,14 +147,12 @@ private theorem reaches_iff (hi : IsIndexing (aleph1In N) e) (hs : s ∈ N) (hr 
     · rw [hG _ omega_mem_slots ζ hζ, hVs ζ (hsub hζ), ZFSet.mem_inter, and_iff_left hζ]
     · rw [hG _ succ_omega_mem_slots ζ hζ, hVr ζ (hsub hζ), ZFSet.mem_inter, and_iff_left hζ]
 
-/-- With a guessing sequence whose bits differ from the values of the branches in the class `K`,
-there is an ultrafilter which gives nonempty limits to all sequences of nonempty traces at the
-branches in `K` which have the covering property. -/
-theorem exists_hasLimits (hCH : CHIn N) (hi : IsIndexing (aleph1In N) e) (he : e ∈ N)
+/-- The guessing sequence gives a single ultrafilter working along all old branches. -/
+theorem exists_hasAlternatives (hCH : CHIn N) (hi : IsIndexing (aleph1In N) e) (he : e ∈ N)
     (hg : g ∈ N) {K : Set ZFSet.{u}} (hK : K ⊆ N) (hA : A ∈ N) (hc : c ∈ N)
     (hG : CoinGuess N K A c) :
     ∃ U ∈ N, IsUltraBase N U ∧ ∀ s ∈ K, ∀ r ∈ K, ∀ h ∈ N, IsBranchSet (aleph1In N) g s r h →
-      StationaryCoveringIn N e h → HasLimits N e h U := by
+      HasAlternatives N e h U := by
   have hw := omega_mem (M := N)
   have hw1 : insert ZFSet.omega ZFSet.omega ∈ N := insert_mem hw hw
   have hO := aleph1In_mem (M := N)
@@ -160,7 +166,7 @@ theorem exists_hasLimits (hCH : CHIn N) (hi : IsIndexing (aleph1In N) e) (he : e
       ZFSet.pair δ j ∈ E ↔ ¬ Reaches N A c e g δ j :=
     pair_mem_pairSep.trans (by simp [hδ, hj])
   obtain ⟨U, hU, hUb, T, hT, hTU, hTm, hTE⟩ := exists_ultraBase hCH hE
-  refine ⟨U, hU, hUb, fun s hsK r hrK h hh hb hcov W hW ht ↦ ?_⟩
+  refine ⟨U, hU, hUb, fun s hsK r hrK h hh hb W hW ht ↦ ?_⟩
   have hs := hK hsK
   have hr := hK hrK
   -- the sequence of traces together with the branch
@@ -190,7 +196,9 @@ theorem exists_hasLimits (hCH : CHIn N) (hi : IsIndexing (aleph1In N) e) (he : e
       (hG : Guesses A V δ) (hc : δ ∈ c ↔ δ ∉ s) :
       ZFSet.pair δ j ∈ E ↔ ¬ Strikes e h {x | ZFSet.pair j x ∈ W} δ := by
     rw [hEm hδ hj, reaches_iff hi hs hr hb hδ hj hG hVs hVr hc, hVW hj]
-  by_contra! hno
+  refine or_iff_not_imp_left.mpr ?_
+  intro hno
+  push Not at hno
   -- the places where the guess is correct
   let S := ZFSet.sep (fun δ ↦ Guesses A V δ ∧ (δ ∈ c ↔ δ ∉ s)) (aleph1In N)
   have hS : S ∈ N := sep_mem_of_definable (by unfold Guesses; tvdef) hO
@@ -215,8 +223,28 @@ theorem exists_hasLimits (hCH : CHIn N) (hi : IsIndexing (aleph1In N) e) (he : e
       (∀ ξ ∈ L, ∃ B ∈ powersetIn N ZFSet.omega.{u}, ZFSet.pair ξ B ∈ T ∧ j ∈ B) →
         ZFSet.pair δ j ∈ E) (by tvdef) fun δ hδ ↦ (ZFSet.mem_sep.mp hδ).2
   have hmN := trans hw hm
-  obtain ⟨F, hF, hFw⟩ := hcov.exists_works hi
-    (sep_mem_of_definable (by tvdef) (sep_mem_of_definable (by tvdef) hS)) hsm
+  obtain ⟨D, hD, h2⟩ := hUb.exists_finite (finite_of_mem_finSubsetsIn hO hL)
+    fun ξ hξ ↦ hTU ξ (subset_of_mem_finSubsetsIn hO hL hξ)
+  refine ⟨_, sep_mem_of_definable (by tvdef) (sep_mem_of_definable (by tvdef) hS), hsm,
+    D, hD, m, hm, fun j hjw hj hmj δ hδ ↦ ?_⟩
+  obtain ⟨hδ, h5⟩ := ZFSet.mem_sep.mp hδ
+  obtain ⟨hδ1, hδG, hδc⟩ := ZFSet.mem_sep.mp (ZFSet.mem_sep.mp hδ).1
+  exact (hstr hδ1 hjw hδG hδc).mp (h5 j hjw hmj fun ξ hξ ↦
+    (hTN (subset_of_mem_finSubsetsIn hO hL hξ) j).mp (h2 ξ hξ hj))
+
+/-- Stationary sets with finite supplements covering just the given sequence suffice. -/
+theorem HasAlternatives.exists_limit (ha : HasAlternatives N e h U) (hUb : IsUltraBase N U)
+    {W : ZFSet.{u}} (hW : W ∈ N) (ht : IsTraceSeq N e h ZFSet.omega W)
+    (hc : ∀ S ∈ N, IsStationaryIn N S → ∃ F ∈ finSubsetsIn N (aleph1In N),
+      ∀ j ∈ ZFSet.omega.{u}, (∃ η ∈ F, ZFSet.pair j η ∈ W) ∨
+        ∃ δ ∈ S, Strikes e h {x | ZFSet.pair j x ∈ W} δ) :
+    ∃ β ∈ aleph1In N, ∃ D ∈ U, ∀ j ∈ D, ZFSet.pair j β ∈ W := by
+  have hw := omega_mem (M := N)
+  have hO := aleph1In_mem (M := N)
+  rcases ha W hW ht with h | ⟨S, hS, hSs, D₂, hD₂, m, hm, hmiss⟩
+  · exact h
+  obtain ⟨F, hF, hFw⟩ := hc S hS hSs
+  by_contra! hno
   -- a member of the ultrafilter whose traces all miss `F`
   have hbad (β : ZFSet.{u}) (hβ : β ∈ aleph1In N) : ∃ D ∈ U, ∀ j ∈ D, ZFSet.pair j β ∉ W := by
     have hβN := trans hO hβ
@@ -229,18 +257,23 @@ theorem exists_hasLimits (hCH : CHIn N) (hi : IsIndexing (aleph1In N) e) (he : e
   choose! f hf hfW using hbad
   obtain ⟨D₁, hD₁, h1⟩ := hUb.exists_finite (finite_of_mem_finSubsetsIn hO hF)
     fun β hβ ↦ hf β (subset_of_mem_finSubsetsIn hO hF hβ)
-  obtain ⟨D₂, hD₂, h2⟩ := hUb.exists_finite (finite_of_mem_finSubsetsIn hO hL)
-    fun ξ hξ ↦ hTU ξ (subset_of_mem_finSubsetsIn hO hL hξ)
   obtain ⟨D, hD, h3, h4⟩ := hUb.directed D₁ hD₁ D₂ hD₂
   obtain ⟨j, hj, hmj⟩ := (hUb.infinite D hD).2 m hm
   have hjw := (hUb.infinite D hD).1 hj
-  obtain ⟨β, hβ⟩ := ht.nonempty j hjw
-  obtain ⟨Q, hQ, hQS, hQc⟩ := hFw.covers hi ((ht.trace j hjw).subset hβ)
-  rcases coversBy_apply hQc (ht.trace j hjw) hβ with ⟨η, hη, hηW⟩ | ⟨δ, hδ, hstrike⟩
+  rcases hFw j hjw with ⟨η, hη, hηW⟩ | ⟨δ, hδ, hstrike⟩
   · exact hfW η (subset_of_mem_finSubsetsIn hO hF hη) j (h1 η hη (h3 hj)) hηW
-  · obtain ⟨hδ, h5⟩ := ZFSet.mem_sep.mp (hQS hδ)
-    obtain ⟨hδ1, hδG, hδc⟩ := ZFSet.mem_sep.mp (ZFSet.mem_sep.mp hδ).1
-    exact (hstr hδ1 hjw hδG hδc).mp (h5 j hjw hmj fun ξ hξ ↦
-      (hTN (subset_of_mem_finSubsetsIn hO hL hξ) j).mp (h2 ξ hξ (h4 hj))) hstrike
+  · exact hmiss j hjw (h4 hj) hmj δ hδ hstrike
+
+/-- With full stationary covering, every sequence has a limit. -/
+theorem HasAlternatives.hasLimits (ha : HasAlternatives N e h U) (hUb : IsUltraBase N U)
+    (hi : IsIndexing (aleph1In N) e) (hcov : StationaryCoveringIn N e h) :
+    HasLimits N e h U := by
+  intro W hW ht
+  refine ha.exists_limit hUb hW ht fun S hS hSs ↦ ?_
+  obtain ⟨F, hF, hFw⟩ := hcov.exists_works hi hS hSs
+  refine ⟨F, hF, fun j hj ↦ ?_⟩
+  obtain ⟨β, hβ⟩ := ht.nonempty j hj
+  obtain ⟨Q, -, hQS, hQc⟩ := hFw.covers hi ((ht.trace j hj).subset hβ)
+  exact (coversBy_apply hQc (ht.trace j hj) hβ).imp_right fun ⟨δ, hδ, h⟩ ↦ ⟨δ, hQS hδ, h⟩
 
 end TopologyByExample.IndependentSplitting

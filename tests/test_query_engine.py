@@ -335,6 +335,41 @@ def synth_engine() -> QueryEngine:
     return QueryEngine(json.dumps(_synthetic_kb()))
 
 
+@pytest.mark.parametrize("width", [128, 129, 193])
+def test_wide_profiles_and_exclusions(width: int) -> None:
+    kb = _synthetic_kb()
+    start = len(kb["properties"])
+    props = [f"flag-{i}" for i in range(width)]
+    kb["properties"].extend(_prop(p, p, f"no {p}", "True") for p in props)
+    low, middle, high = 0, 64, width - 1
+    full = (1 << width) - 1
+    # Two named spaces differ only in the last bit. No other space has
+    # complete information on these properties.
+    for i, space in enumerate(kb["spaces"][:2]):
+        space["pos_props"].extend(range(start, start + width - i))
+        if i:
+            space["neg_props"].append(start + high)
+    kb["open_problems"][0]["facts"] = [[props[high], False], [props[middle], False]]
+    engine = QueryEngine(json.dumps(kb))
+    # Leave a three-dimensional cube, then exclude one edge by the open
+    # problem and one by an explicit signed mask in mixed decimal and hex.
+    exclusions = [(0, 1 << i) for i in range(width) if i not in (low, middle, high)]
+    exclusions += [(str(1 << high), "0X1"), (1 << (width + 80), 0)]
+    result = engine.enumerate_profiles(
+        props, max_depth=0, exclude_masks=exclusions, exclude_open_problems=True,
+    )
+    assert not result["unwitnessed_truncated"]
+    assert {w["mask_hex"] for w in result["verified_witnessed"]} == {
+        hex(full), hex(full ^ (1 << high)),
+    }
+    assert result["unwitnessed_count"] == 2
+    assert set(result["unwitnessed_masks_hex"]) == {
+        hex(full ^ (1 << middle)), hex(full ^ (1 << high) ^ 1),
+    }
+    with pytest.raises(ValueError, match="invalid hex mask"):
+        engine.enumerate_profiles(props, max_depth=0, exclude_masks=[("0xg", 0)])
+
+
 def test_parse_rejects_bare_property(synth_engine: QueryEngine) -> None:
     with pytest.raises(ValueError, match="requires an explicit space argument"):
         synth_engine.parse("connected & compact")
@@ -1406,7 +1441,7 @@ def _real_kb_prefetched(request, real_kb_engine: QueryEngine) -> dict[tuple[str,
             ("forall(x, ~finite(x) & compact(x) & t2(x) -> has-nontrivial-convergent-sequence(x) | contains-beta-nat(x))", {"sweep_axioms": True, "timeout_ms": 3000}),
             ("forall(y, compact(y) & metrizable(y) & surjects(cell-like, cantor-set, y) -> dim(y) <= 1)", {"sweep_axioms": True}),
             ("exists(x, compact(x) & t2(x) & ~metrizable(x) & compact(vietoris(x)))", {"sweep_axioms": True}),
-            ("exists(x, aleph_1 < |x|)", {"max_witnesses": 20, "include_partial": True}),
+            ("exists(x, aleph_1 < |x|)", {"max_witnesses": 20, "include_partial": True, "timeout_ms": 30_000}),
             ("exists(x, size(x) >= aleph_0 & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))", {"sweep_axioms": True, "max_witnesses": 200, "include_partial": True, "timeout_ms": 30_000}),
             ("exists(x, ~finite(x) & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))", {"sweep_axioms": True, "max_witnesses": 200, "include_partial": True, "timeout_ms": 30_000}),
             ("exists(x, compact(x) & t2(x) & ~finite(x) & ~has-nontrivial-convergent-sequence(x) & ~contains-beta-nat(x))", {"sweep_axioms": True}),
@@ -1629,13 +1664,16 @@ def test_real_content_kb_queries(real_kb_engine: QueryEngine, _real_kb_prefetche
     assert r_ef_card["impact"] == r_ef_prop["impact"]
     assert any(p["id"] == "TBE-OP-0001" for p in r_ef_card["impact"]["if_yes"])
 
-    # Multi-witness collection on ZFC existential queries
+    # A partial collection can have 20 entries while still missing witnesses
+    # whose cardinal bounds have to be proved from other invariants.
     r_many = engine.run(
         "exists(x, aleph_1 < |x|)",
         max_witnesses=20,
         include_partial=True,
+        timeout_ms=30_000,
     )
     assert r_many["status"] == "yes"
+    assert r_many["matches_incomplete"] is False
     assert len(r_many["matches"]) >= 3
     many_ids = [m["assignments"][0][1] for m in r_many["matches"]]
     assert "stone-cech-naturals" in many_ids

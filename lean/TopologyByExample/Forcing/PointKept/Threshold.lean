@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.PointKept.Enumerate
 public import TopologyByExample.Forcing.PointKept.Fix
 public import TopologyByExample.Forcing.PointKept.Patch
+import TopologyByExample.Forcing.Arithmetic.Submodel
 import TopologyByExample.Forcing.MeasuredModel.Family
 
 /-!
@@ -17,8 +18,8 @@ For almost all members of a sequence of conditions in the submodel the point is 
 function in the model bounds, for almost all sequences of the submodel, the places at which the
 value of a given function of the family is fixed by a choice of labels.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and revised by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -64,27 +65,8 @@ def slalom (D : Params M) (T : ZFSet.{u}) (l : ℕ → ℕ) (c : ℕ) (S F : ℕ
 def partSlalom (D : Params M) (T : ZFSet.{u}) (l : ℕ → ℕ) (S F : ℕ → ZFSet.{u}) (k j : ℕ) : Set ℕ :=
   {p | ∃ L ≤ j, p ∈ fixSet D T l k.unpair.2 (S (Nat.pair k L)) (F (Nat.pair k L)) j}
 
-/-- A width which is much smaller than that of the avoided slaloms. -/
-def smallWidth (j : ℕ) : ℕ := Num.s' j / (j + 1)
-
-/-- Functions in the submodel are arithmetical. -/
-theorem ar_of_mem (hN : ArithModel V θ N) {g : ZFSet.{u}} (hg : g ∈ N) :
-    Ar (reals N) fun p : ℕ × ℕ ↦ ZFSet.pair (zfNat p.1) (zfNat p.2) ∈ g := by
-  have h𝒩 := hN.arithClosed
-  have hne := hN.nonempty
-  have hω := hN.omega
-  obtain ⟨φ, hφ, hφi⟩ := exists_rel_model hN (R := fun n i v ↦ encode (i, v) = n)
-    (by arith h𝒩)
-  have h1 := ar_mem (hN.real (R := fun n ↦ ∃ i ∈ ZFSet.omega.{u},
-    ∃ v ∈ ZFSet.omega.{u}, ZFSet.pair n (ZFSet.pair i v) ∈ φ ∧ ZFSet.pair i v ∈ g) (by bdef hne))
-  refine (h1.comp h𝒩 Primrec.encode).of_iff fun ⟨i, v⟩ ↦ ?_
-  constructor
-  · rintro ⟨i', hi, v', hv, hn, h2⟩
-    obtain ⟨i', rfl⟩ := mem_omega_iff.mp hi
-    obtain ⟨v', rfl⟩ := mem_omega_iff.mp hv
-    obtain ⟨rfl, rfl⟩ := Prod.mk.inj (encode_injective ((hφi _ _ _).mp hn))
-    exact h2
-  · exact fun h2 ↦ ⟨_, zfNat_mem_omega i, _, zfNat_mem_omega v, (hφi _ _ _).mpr rfl, h2⟩
+/-- A width small enough to combine the first `j + 1` slaloms at place `j`. -/
+noncomputable def smallWidth (D : Params M) (j : ℕ) : ℕ := D.guardWidth j / (j + 1)
 
 namespace Setting
 
@@ -114,24 +96,20 @@ theorem eventually_light (hs : IsSeq (D.conds V T Y) H H s ℓ S F) (hsN : s ∈
   (h.readsSeq hs hsN (cs := fun _ ↦ c) (.const c)).eventually_not_heavy h.model.arithClosed
     (narrow_readWidth c c) hx (MeasuredModel.ar_isTest_of h.model.arithClosed h.ar)
 
-/-- The slalom of a sequence in the submodel is narrow. -/
-theorem encard_slalom_le (hs : IsSeq (D.conds V T Y) H H s ℓ S F) (hsN : s ∈ N) (c j : ℕ) :
-    (slalom D T l c S F j).encard ≤ fixedWidth (readWidth c c) D.sys.fix j :=
-  encard_fixedAt_le (h.readsSeq hs hsN (cs := fun _ ↦ c) (.const c)).reads
+/-- Counting only earlier heavy strings gives an eventual bound independent of `c`. -/
+theorem eventually_encard_slalom_le (hs : IsSeq (D.conds V T Y) H H s ℓ S F) (hsN : s ∈ N)
+    (c : ℕ) : ∀ᶠ j in atTop, (slalom D T l c S F j).encard ≤ fixedWidth nodes D.sys.fix j :=
+  eventually_encard_fixedAt_prior_le (B := BigIn D T) (F := fixedPts D T) (fx := D.sys.fix)
+    (h.readsSeq hs hsN (cs := fun _ ↦ c) (.const c)).reads (narrow_readWidth c c)
     (fun _ _ hO ↦ encard_fixedPts_le hO)
-    (fun L ↦ cut (BigIn D T) (labs l c (S L) (F L)) (rds l c (S L) (F L)) (levs l c (S L) (F L))) j
+    (fun L ↦ cut (BigIn D T) (labs l c (S L) (F L)) (rds l c (S L) (F L)) (levs l c (S L) (F L)))
 
-/-- The slalom of a sequence is much smaller than those which are avoided. -/
+/-- Each sequence eventually fits its share of the width used for validity. -/
 theorem eventually_small (hs : IsSeq (D.conds V T Y) H H s ℓ S F) (hsN : s ∈ N) (c : ℕ) :
-    ∀ᶠ j in atTop, (slalom D T l c S F j).encard ≤ (Num.s' j / (j + 1) : ℕ) := by
-  have hj : Narrow fun j ↦ j + 1 := (narrow_two_pow 1).mono (.of_forall fun j ↦ by
-    rw [pow_one]
-    exact (Nat.le_succ (j + 1)).trans Nat.lt_two_pow_self.le)
-  filter_upwards [((narrow_fixedWidth (narrow_readWidth c c) h.narrow).mul hj).eventually_pow_le 0]
-    with j h1
-  refine (h.encard_slalom_le hs hsN c j).trans (Nat.cast_le.mpr ?_)
-  rw [Nat.le_div_iff_mul_le (Nat.succ_pos j)]
-  simpa using h1
+    ∀ᶠ j in atTop, (slalom D T l c S F j).encard ≤ smallWidth D j := by
+  filter_upwards [h.eventually_encard_slalom_le hs hsN c, D.eventually_fixed_le_guardWidth h.narrow]
+    with j h₁ h₂
+  exact h₁.trans (Nat.cast_le.mpr h₂)
 
 /-- The functions whose index is not in the submodel avoid the slalom of a sequence. -/
 theorem eventually_avoids_slalom (hs : IsSeq (D.conds V T Y) H H s ℓ S F) (hsN : s ∈ N) (c : ℕ) :
@@ -140,16 +118,17 @@ theorem eventually_avoids_slalom (hs : IsSeq (D.conds V T Y) H H s ℓ S F) (hsN
   obtain ⟨Q, hQ, hQf⟩ : ∃ Q : ℕ × ℕ × ℕ → Prop, Ar (reals N) Q ∧ ∀ L j p,
     p ∈ fixSet D T l c (S L) (F L) j ↔ Q (L, j, p) :=
       ⟨_, h.ar_fixSet hs hsN (cs := fun _ ↦ c) (.const c), fun _ _ _ ↦ Iff.rfl⟩
-  refine eventually_avoids h.model h.valid h.env.Ω h.x_mem ?_
-    (narrow_fixedWidth (narrow_readWidth c c) h.narrow) (.of_forall (h.encard_slalom_le hs hsN c))
-  simp only [slalom, Set.mem_ofPred_eq, hQf]
-  arith h𝒩 [hQ]
+  refine eventually_avoids h.model h.valid h.env.Ω h.x_mem ?_ ?_
+  · simp only [slalom, Set.mem_ofPred_eq, hQf]
+    arith h𝒩 [hQ]
+  · filter_upwards [h.eventually_small hs hsN c] with j hj
+    exact hj.trans (Nat.cast_le.mpr (Nat.div_le_self _ _))
 
 /-- The slaloms of the parts of a sequence are arithmetical, and so is the condition that they are
 small. -/
 theorem ar_partSlalom (hf : IsSeq (D.conds V T Y) H H f ℓ S F) (hfN : f ∈ N) :
     (Ar (reals N) fun p : ℕ × ℕ × ℕ ↦ p.2.2 ∈ partSlalom D T l S F p.1 p.2.1) ∧
-      Ar (reals N) fun p : ℕ × ℕ ↦ (partSlalom D T l S F p.1 p.2).encard ≤ smallWidth p.2 := by
+      Ar (reals N) fun p : ℕ × ℕ ↦ (partSlalom D T l S F p.1 p.2).encard ≤ smallWidth D p.2 := by
   have h𝒩 := h.model.arithClosed
   have hc : Primrec fun i : ℕ ↦ i.unpair.1.unpair.2 :=
     Primrec.snd.comp (Primrec.unpair.comp (Primrec.fst.comp Primrec.unpair))
@@ -162,13 +141,12 @@ theorem ar_partSlalom (hf : IsSeq (D.conds V T Y) H H f ℓ S F) (hfN : f ∈ N)
     refine this.of_iff fun p ↦ exists_congr fun L ↦ and_congr_right fun _ ↦ ?_
     rw [← hQf, Nat.unpair_pair]
   refine ⟨h1, ?_⟩
-  have ht : Primrec smallWidth :=
-    Primrec.nat_div.comp (Primrec.nat_iff.mpr Num.primrec_s') .succ
+  have ht : Primrec (smallWidth D) := Primrec.nat_div.comp D.primrec_guardWidth .succ
   obtain ⟨Q, hQ, hQf⟩ : ∃ Q : ℕ × ℕ × ℕ → Prop, Ar (reals N) Q ∧ ∀ k j p,
     p ∈ partSlalom D T l S F k j ↔ Q (k, j, p) := ⟨_, h1, fun _ _ _ ↦ Iff.rfl⟩
   have : Ar (reals N) fun p : ℕ × ℕ ↦ ∀ q : List ℕ,
       (∀ a b : ℕ, a < b → b < q.length → q[a]? ≠ q[b]?) → (∀ s : ℕ, s ∈ q → Q (p.1, p.2, s)) →
-        q.length ≤ smallWidth p.2 := by
+        q.length ≤ smallWidth D p.2 := by
     arith h𝒩 [hQ, ht]
   refine this.of_iff fun p ↦ ?_
   rw [encard_le_iff_lists]
@@ -210,7 +188,7 @@ theorem exists_threshold (hf : IsSeq (D.conds V T Y) H H f ℓ S F) (hfV : f ∈
   obtain ⟨hWA, hSm⟩ := h₁.ar_partSlalom hf hfN₁
   -- The slaloms, truncated to a small width.
   let U (k j : ℕ) : Set ℕ :=
-    {p | (partSlalom D T l S F k j).encard ≤ smallWidth j ∧ p ∈ partSlalom D T l S F k j}
+    {p | (partSlalom D T l S F k j).encard ≤ smallWidth D j ∧ p ∈ partSlalom D T l S F k j}
   obtain ⟨φ, hφ, hφi⟩ := exists_rel_model h₁.model (R := fun k j p ↦ p ∈ U k j)
     (.and h𝒩₁ (hSm.comp h𝒩₁ (f := fun p : ℕ × ℕ × ℕ ↦ (p.1, p.2.1)) (by arith h𝒩₁)) hWA)
   have hφV := h₁.model.model.trans hφ
@@ -221,13 +199,13 @@ theorem exists_threshold (hf : IsSeq (D.conds V T Y) H H f ℓ S F) (hfV : f ∈
     exact ⟨fun h ↦ h.2.2, fun h ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega j, zfNat_mem_omega p⟩,
       ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega k, ZFSet.pair_mem_prod.mpr
         ⟨zfNat_mem_omega j, zfNat_mem_omega p⟩⟩, h⟩⟩
-  have hslim (k : ℕ) : Slim V ZFSet.omega smallWidth (part Z (zfNat k)) := by
+  have hslim (k : ℕ) : Slim V ZFSet.omega (smallWidth D) (part Z (zfNat k)) := by
     refine ⟨part_mem hZ (trans hω (zfNat_mem_omega k)), fun z hz ↦ (mem_part.mp hz).1, fun j ↦ ?_⟩
     have h1 : slice (part Z (zfNat k)) j ⊆ zfNat '' U k j := fun z hz ↦ by
       obtain ⟨p, rfl⟩ := mem_omega_iff.mp (ZFSet.pair_mem_prod.mp (mem_part.mp hz).1).2
       exact ⟨p, (hZi k j p).mp hz, rfl⟩
     refine (Set.encard_le_encard h1).trans ((Set.encard_image_le _ _).trans ?_)
-    by_cases h2 : (partSlalom D T l S F k j).encard ≤ smallWidth j
+    by_cases h2 : (partSlalom D T l S F k j).encard ≤ smallWidth D j
     · exact (Set.encard_le_encard (fun p (hp : p ∈ U k j) ↦ hp.2)).trans h2
     · have : U k j = ∅ := Set.eq_empty_of_forall_notMem fun p hp ↦ h2 hp.1
       simp [this]
@@ -240,7 +218,7 @@ theorem exists_threshold (hf : IsSeq (D.conds V T Y) H H f ℓ S F) (hfV : f ∈
     · exact fun h ↦ h _ ((pair_mem_x hα).mpr rfl)
     · intro h a ha
       rwa [(pair_mem_x hα).mp ha]
-  obtain ⟨g, hg, hgf, hgd⟩ := h.valid.avoiding.exists_uniform (s' := smallWidth)
+  obtain ⟨g, hg, hgf, hgd⟩ := h.valid.avoiding.exists_uniform (s' := smallWidth D)
     (d := N ∩ aleph1In M) (h.model.model.trans h.x_mem) hZ
     (fun j ↦ Nat.mul_div_le _ _) hslim (fun k α hα hd ↦ by
       rw [h.valid.aleph1] at hα
@@ -263,8 +241,8 @@ theorem exists_threshold (hf : IsSeq (D.conds V T Y) H H f ℓ S F) (hfV : f ∈
   have h𝒩₂ := h₂.model.arithClosed
   obtain ⟨-, hSm₂⟩ := h₂.ar_partSlalom hf hfN₂
   have hγA : Ar (reals N₂) fun p : ℕ × ℕ ↦ γ p.1 = p.2 :=
-    (ar_of_mem h₂.model hgN₂).of_iff fun p ↦ hγi p.1 p.2
-  let R (k m : ℕ) : Prop := γ k ≤ m ∧ ∀ j ≥ m, (partSlalom D T l S F k j).encard ≤ smallWidth j
+    (ar_pair_mem h₂.model hgN₂).of_iff fun p ↦ hγi p.1 p.2
+  let R (k m : ℕ) : Prop := γ k ≤ m ∧ ∀ j ≥ m, (partSlalom D T l S F k j).encard ≤ smallWidth D j
   have hR (k : ℕ) : ∃ m, R k m := by
     obtain ⟨s, hs, ℓ', S', F', h1, h2⟩ := hW k
     obtain ⟨m, hm⟩ := eventually_atTop.mp (h.eventually_small h1 hs k.unpair.2)
@@ -273,7 +251,7 @@ theorem exists_threshold (hf : IsSeq (D.conds V T Y) H H f ℓ S F) (hfV : f ∈
     obtain ⟨G, hG, hGg⟩ : ∃ G : ℕ × ℕ → Prop, Ar (reals N₂) G ∧ ∀ k v, γ k = v ↔ G (k, v) :=
       ⟨_, hγA, fun _ _ ↦ Iff.rfl⟩
     obtain ⟨Q, hQ, hQs⟩ : ∃ Q : ℕ × ℕ → Prop, Ar (reals N₂) Q ∧ ∀ k j,
-      (partSlalom D T l S F k j).encard ≤ smallWidth j ↔ Q (k, j) := ⟨_, hSm₂, fun _ _ ↦ Iff.rfl⟩
+      (partSlalom D T l S F k j).encard ≤ smallWidth D j ↔ Q (k, j) := ⟨_, hSm₂, fun _ _ ↦ Iff.rfl⟩
     have : Ar (reals N₂) fun p : ℕ × ℕ ↦ (∃ v ≤ p.2, G (p.1, v)) ∧ ∀ j ≥ p.2, Q (p.1, j) := by
       arith h𝒩₂ [hG, hQ]
     refine this.of_iff fun p ↦ ?_

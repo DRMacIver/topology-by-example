@@ -13,6 +13,7 @@ public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 public import Mathlib.Topology.Baire.LocallyCompactRegular
 import Mathlib.Topology.Connected.PathConnected
 import TopologyByExample.Spaces.LongSpaceCardinalities
+import TopologyByExample.Theorems.SpecializingRetractions
 
 /-!
 # Local topology of the pinched strip
@@ -79,16 +80,8 @@ instance : QuasiSober Space := by
     rwa [← hb y hy, he, hb x hx]
 
 private theorem connected_preimage {S : Set Core} (h : IsConnected S) :
-    IsConnected (proj ⁻¹' S) := by
-  obtain ⟨x, hx⟩ := h.1
-  refine ⟨⟨base x, hx⟩, isPreconnected_closed_iff.mpr ?_⟩
-  rintro A B ha hb hab ⟨a, has, ha'⟩ ⟨b, hbs, hb'⟩
-  obtain ⟨y, hy, hya, hyb⟩ := isPreconnected_closed_iff.mp h.2 _ _
-    (ha.preimage continuous_base) (hb.preimage continuous_base)
-    (fun z hz ↦ hab (a := base z) hz)
-    ⟨proj a, has, (specializes_proj a).mem_closed ha ha'⟩
-    ⟨proj b, hbs, (specializes_proj b).mem_closed hb hb'⟩
-  exact ⟨base y, hy, hya, hyb⟩
+    IsConnected (proj ⁻¹' S) :=
+  isConnected_preimage_of_specializes continuous_base proj_base specializes_proj h
 
 instance : ConnectedSpace Space where
   isPreconnected_univ := (connected_preimage isConnected_univ).2
@@ -210,13 +203,8 @@ theorem no_isolated : ¬HasIsolatedPoint Space := by
   · exact no_singleton open_tip.isEmbedding t ho
 
 /-- Disjoint closed sets can be separated by pulling back a separation on the strip. -/
-theorem normalSpace : NormalSpace Space where
-  normal A B ha hb hd := by
-    obtain ⟨U, V, hu, hv, hau, hbv, hd'⟩ := normal_separation
-      (ha.preimage continuous_base) (hb.preimage continuous_base) (hd.preimage base)
-    exact ⟨_, _, hu.preimage continuous_proj, hv.preimage continuous_proj,
-      fun x hx ↦ hau ((specializes_proj x).mem_closed ha hx),
-      fun x hx ↦ hbv ((specializes_proj x).mem_closed hb hx), hd'.preimage proj⟩
+theorem normalSpace : NormalSpace Space :=
+  normalSpace_of_specializes continuous_base continuous_proj specializes_proj
 
 /-- The compact pieces test each trace, and a path tests the endpoint condition. -/
 theorem compactlyGeneratedSpace : CompactlyGeneratedSpace Space := by

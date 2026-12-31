@@ -19,8 +19,8 @@ conditions, which is used at the stages without a task. The properties of the la
 not depend on the other iteration are collected in one theorem: there is an uncountable `Q`-set,
 point-countable families of closed sets omit points, and `𝔡 = ℵ₁` and `2^ℵ₁ = 𝔠 = ℵ₂`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -36,9 +36,11 @@ variable {M : CTM.{u}} (D : Ground M.carrier) {b : ZFSet.{u}} (hb : b ∈ M.carr
 /-! ### The iterands for the tasks -/
 
 /-- The iterands for the tasks satisfy the isomorphism condition. -/
-theorem supplies_task_isPicIn : Supplies (spec M D hb) fun N Q ↦ IsPicIn N.carrier Q :=
-  (mixData D).supplies_spec hb fun _ hN _ _ hc hg ↦
-    isPicIn_of_finSeqs (mixPoset_isProper (hc := hc) (hg := hg) (isIndex_of_subset hN))
+theorem supplies_task_isPicIn (mode : GapDemand := .rapid) :
+    Supplies (spec M D hb mode) fun N Q ↦ IsPicIn N.carrier Q :=
+  (mixData D mode).supplies_spec hb fun _ hN _ _ hc hg ↦
+    isPicIn_of_finSeqs
+      (mixPoset_isProper (hc := hc) (hg := hg) (mode := mode) (isIndex_of_subset hN))
       fun _ hT _ hx ↦ rndBinSeqs_subset_finSeqs (mixPoset_subset (hc := hc) (hg := hg) hT hx)
 
 /-- The iterands for the tasks have the slalom property. -/
@@ -48,13 +50,16 @@ theorem supplies_task_slalom : Supplies (spec M D hb) fun N Q ↦
     mixPoset_slalom (hc := hc) (hg := hg) (isIndex_of_subset hN) rfl hH
 
 /-- The iterands for the tasks give bounding extensions. -/
-theorem supplies_task_givesBounding : Supplies (spec M D hb) GivesBounding :=
-  (supplies_task_slalom D hb).mono fun _ _ h H hH ↦ (h H hH).bounding
+theorem supplies_task_givesBounding (mode : GapDemand := .rapid) :
+    Supplies (spec M D hb mode) GivesBounding :=
+  (mixData D mode).supplies_spec hb fun _ hN _ _ hc hg _ hH ↦
+    mixPoset_bounding (hc := hc) (hg := hg) (mode := mode) (isIndex_of_subset hN) rfl hH
 
 /-- The iterands for the tasks preserve Souslin trees. -/
-theorem supplies_task_preservesSouslin : Supplies (spec M D hb) PreservesSouslin :=
-  (mixData D).supplies_spec hb fun N hN _ _ hc hg _ hH _ hT hTS ↦
-    mixPoset_souslin N (hc := hc) (hg := hg) (isIndex_of_subset hN) rfl hT hTS hH
+theorem supplies_task_preservesSouslin (mode : GapDemand := .rapid) :
+    Supplies (spec M D hb mode) PreservesSouslin :=
+  (mixData D mode).supplies_spec hb fun N hN _ _ hc hg _ hH _ hT hTS ↦
+    mixPoset_souslin N (hc := hc) (hg := hg) (mode := mode) (isIndex_of_subset hN) rfl hT hTS hH
 
 /-! ### The mixed iteration -/
 
@@ -82,8 +87,8 @@ variable (T : CSIterSpec M (aleph2In M.carrier))
 
 /-- The iteration which uses the forcing for the task at the stages with a task, and the iterands
 of `T` at the others. -/
-noncomputable def withTasks : CSIterSpec M (aleph2In M.carrier) :=
-  mix (spec M D hb) T (tasks_mem hb)
+noncomputable def withTasks (mode : GapDemand := .rapid) : CSIterSpec M (aleph2In M.carrier) :=
+  mix (spec M D hb mode) T (tasks_mem hb)
 
 /-- A property of both kinds of iterands holds at all stages. -/
 theorem withTasks_stage {T : CSIterSpec M (aleph2In M.carrier)}

@@ -360,7 +360,7 @@ def branchCodes : List (ℕ × ℕ × ℕ) := [
 
 /-- Six profiles at density continuum and ten at density ℶ₃. -/
 def branchGaps : List Rank8 := branchCodes.map fun ⟨k, i, j⟩ ↦
-  denseRankNat8 ![0, 7, i, k, k + 2, j, k + 2, k + 1]
+  denseRankValues 0 7 i k (k + 2) j (k + 2) (k + 1)
 
 theorem branchGaps_length : branchGaps.length = 16 := by decide
 

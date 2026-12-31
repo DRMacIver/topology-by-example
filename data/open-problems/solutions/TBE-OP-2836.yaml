@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2836
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BohrEmbedding.op2836
+points: 60
+notes: >-
+  Take p = s = 2 and a sufficiently large index set. A continuous injection into the product
+  would give a family of coordinate tests on differences of doubles. Homogeneity for triples
+  makes the countable factor constant on the chosen differences and gives Boolean
+  coordinates recovering the individual bits of their finite sums. These tests contradict
+  the obstruction to a Bohr retraction onto the doubles of the countable direct sum of
+  cyclic groups of order four.

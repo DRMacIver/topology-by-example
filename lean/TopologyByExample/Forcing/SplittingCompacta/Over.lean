@@ -21,8 +21,8 @@ real splits the sets read off from names whose conditions have supports not cont
 These sets need not belong to a submodel, so this applies to iterations for which the extensions by
 part of the coordinates are not available. A second version uses submodels given by supports.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -95,11 +95,16 @@ private theorem transform (H : Supports M V P κ s g) {S E h : ZFSet.{u}} (hh : 
       obtain ⟨-, d, hd, hed, hdp⟩ := hF'.mp hep
       exact ⟨d, (hFE d hd).mpr ⟨p, hp, hdp⟩, hed⟩
 
-/-- If the rows of `r` split the infinite sets read off from names with supports not containing
-their index, and there are enough rows, then the extension splits with supports over the ground
-model. -/
-theorem splittingOver_of_names (H : Supports M V P κ s g) {r : ZFSet.{u}} (hr : r ∈ V)
-    (hc : HasInjectionIn V (powersetIn V ZFSet.omega) κ)
+/-- The family `r` splits with supports given by the conditions in names. -/
+@[expose] def Family (M V : Set ZFSet.{u}) [TransitiveModel M] [TransitiveModel V]
+    (P κ s g r : ZFSet.{u}) : Prop :=
+  ∃ N ∈ V, HasSupportsIn V ZFSet.omega (aleph1In V) κ r N ∧ ∀ S E,
+    ZFSet.pair S E ∈ N ↔ S ∈ cntSubsetsIn M κ ∧ E ∈ V ∧
+      E ⊆ ZFSet.prod (aleph1In M) (aleph1In M) ∧ SupportedBy M P κ s g S E
+
+/-- The splitting criterion on names suffices for the support relation. -/
+private theorem family_of_names (H : Supports M V P κ s g) {r : ZFSet.{u}}
+    (hκ : ∃ i, i ∈ κ)
     (hsplit : ∀ W ∈ cntSubsetsIn M κ,
       let N := powersetIn M (ZFSet.prod (ZFSet.prod (aleph1In M) (aleph1In M)) P)
       let Within F := ∀ e ∈ ZFSet.prod (aleph1In M) (aleph1In M), ∀ p ∈ P, ZFSet.pair e p ∈ F →
@@ -108,16 +113,13 @@ theorem splittingOver_of_names (H : Supports M V P κ s g) {r : ZFSet.{u}} (hr :
         ∀ j ∈ aleph1In M, ∀ γ ∈ aleph1In M, ∀ δ ∈ aleph1In M,
           SplitsAt ZFSet.omega r i (reading (aleph1In M) g X) (reading (aleph1In M) g L)
             (reading (aleph1In M) g Y) j γ δ) :
-    SplittingOver M V := by
+    Family M V P κ s g r := by
   have ho : aleph1In M ∈ M := aleph1In_mem
   obtain ⟨N, hN, hNm⟩ := H.exists_relation
-  have hκ : ∃ i, i ∈ κ := by
-    obtain ⟨f, -, hf, -⟩ := hc
-    exact ⟨_, apply_mem_codomain hf ((mem_powersetIn omega_mem).mpr ⟨omega_mem, fun _ h ↦ h⟩)⟩
   have hint {Z δ : ZFSet.{u}} (hZ : Z ∈ V) (hδ : δ ∈ aleph1In M) : Z ∩ ZFSet.prod δ δ ∈ V :=
     have := H.sub (trans ho hδ)
     inter_mem hZ (prod_mem this this)
-  refine ⟨κ, H.sub H.κ_mem, r, hr, N, hN, hc, ?_, ?_, ?_, ?_⟩
+  refine ⟨N, hN, ⟨?_, ?_, ?_⟩, hNm⟩
   · intro E hE hEr hEc
     rw [H.aleph, isRel_iff_subset] at hEr
     obtain ⟨β, hβ, hβE⟩ := exists_bound (V := V)
@@ -176,25 +178,52 @@ theorem splittingOver_of_names (H : Supports M V P κ s g) {r : ZFSet.{u}} (hr :
       fun u hu v hv ↦ ?_⟩
     rw [ZFSet.mem_inter]
     exact and_iff_left (ZFSet.pair_mem_prod.mpr ⟨hu, hv⟩)
+
+/-- If there are at least `𝔠` reals in this family, it witnesses splitting over the ground. -/
+theorem splittingOver_of_family (H : Supports M V P κ s g) {r : ZFSet.{u}} (hr : r ∈ V)
+    (hc : HasInjectionIn V (powersetIn V ZFSet.omega) κ) (h : Family M V P κ s g r) :
+    SplittingOver M V := by
+  have ho : aleph1In M ∈ M := aleph1In_mem
+  obtain ⟨N, hN, ⟨h₁, h₂, h₃⟩, hNm⟩ := h
+  refine ⟨κ, H.sub H.κ_mem, r, hr, N, hN, hc, h₁, h₂, h₃, ?_⟩
   · intro A E hAE h hh hho
     obtain ⟨hA, hE, hEr, hAE⟩ := (hNm _ _).mp hAE
     exact (hNm _ _).mpr ⟨hA, sep_mem_of_definable (by
       have := H.sub hh
       zfdef) (H.sub (prod_mem ho ho)), ZFSet.sep_subset, H.transform hh hAE hEr⟩
 
-/-- If the rows of `r` split the infinite sets of the submodels given
-by supports not containing their index, and there are enough rows, then the extension splits
-with supports over the ground model. -/
-theorem splittingOver (H : Supports M V P κ s g) {r : ZFSet.{u}} (hr : r ∈ V)
+private theorem inhabited_index (hc : HasInjectionIn V (powersetIn V ZFSet.omega) κ) :
+    ∃ i, i ∈ κ := by
+  obtain ⟨f, -, hf, -⟩ := hc
+  exact ⟨_, apply_mem_codomain hf ((mem_powersetIn omega_mem).mpr ⟨omega_mem, fun _ h ↦ h⟩)⟩
+
+/-- If the rows of `r` split the infinite sets read off from names with supports not containing
+their index, and there are enough rows, then the extension splits with supports over the ground
+model. -/
+theorem splittingOver_of_names (H : Supports M V P κ s g) {r : ZFSet.{u}} (hr : r ∈ V)
     (hc : HasInjectionIn V (powersetIn V ZFSet.omega) κ)
+    (hsplit : ∀ W ∈ cntSubsetsIn M κ,
+      let N := powersetIn M (ZFSet.prod (ZFSet.prod (aleph1In M) (aleph1In M)) P)
+      let Within F := ∀ e ∈ ZFSet.prod (aleph1In M) (aleph1In M), ∀ p ∈ P, ZFSet.pair e p ∈ F →
+        ∀ c ∈ cntSubsetsIn M κ, ZFSet.pair p c ∈ s → c ⊆ W
+      ∀ X ∈ N, ∀ L ∈ N, ∀ Y ∈ N, Within X → Within L → Within Y → ∀ i ∈ κ, i ∉ W →
+        ∀ j ∈ aleph1In M, ∀ γ ∈ aleph1In M, ∀ δ ∈ aleph1In M,
+          SplitsAt ZFSet.omega r i (reading (aleph1In M) g X) (reading (aleph1In M) g L)
+            (reading (aleph1In M) g Y) j γ δ) :
+    SplittingOver M V :=
+  H.splittingOver_of_family hr hc (H.family_of_names (inhabited_index hc) hsplit)
+
+/-- Splitting the infinite sets of the submodels given by supports suffices at every
+nonempty index set. -/
+theorem family (H : Supports M V P κ s g) {r : ZFSet.{u}} (hκ : ∃ i, i ∈ κ)
     (hsplit : ∀ W ∈ cntSubsetsIn M κ, ∃ N : Set ZFSet.{u}, ∃ _ : TransitiveModel N, M ⊆ N ∧
       (∃ G ∈ N, ∀ p, p ∈ G ↔ p ∈ g ∧ p ∈ P ∧ apply s p ⊆ W) ∧
       ∀ D ∈ N, D ⊆ ZFSet.omega → (∀ m ∈ ZFSet.omega, ∃ n ∈ D, m ∈ n) → ∀ i ∈ κ, i ∉ W →
         ∀ m ∈ ZFSet.omega, (∃ n ∈ D, m ∈ n ∧ ZFSet.pair i n ∈ r) ∧
           ∃ n ∈ D, m ∈ n ∧ ZFSet.pair i n ∉ r) :
-    SplittingOver M V := by
+    Family M V P κ s g r := by
   have ho : aleph1In M ∈ M := aleph1In_mem
-  refine H.splittingOver_of_names hr hc ?_
+  refine H.family_of_names hκ ?_
   intro W hW N₀ Within X hX L hL Y hY hXW hLW hYW i hi hiW j hj γ hγ δ hδ hinf
   obtain ⟨N', _, hMN, ⟨G, hG, hGm⟩, h⟩ := hsplit _ hW
   have hmem {F : ZFSet.{u}} (hF : F ∈ N₀) (hFW : Within F) : reading (aleph1In M) g F ∈ N' :=
@@ -216,6 +245,19 @@ theorem splittingOver (H : Supports M V P κ s g) {r : ZFSet.{u}} (hr : r ∈ V)
   obtain ⟨hn, hd⟩ := ZFSet.mem_sep.mp hn
   obtain ⟨hn', hd'⟩ := ZFSet.mem_sep.mp hn'
   exact ⟨⟨n, hn, hmn, hd, h₁⟩, n', hn', hmn', hd', h₂⟩
+
+/-- If the rows of `r` split the infinite sets of the submodels given
+by supports not containing their index, and there are enough rows, then the extension splits
+with supports over the ground model. -/
+theorem splittingOver (H : Supports M V P κ s g) {r : ZFSet.{u}} (hr : r ∈ V)
+    (hc : HasInjectionIn V (powersetIn V ZFSet.omega) κ)
+    (hsplit : ∀ W ∈ cntSubsetsIn M κ, ∃ N : Set ZFSet.{u}, ∃ _ : TransitiveModel N, M ⊆ N ∧
+      (∃ G ∈ N, ∀ p, p ∈ G ↔ p ∈ g ∧ p ∈ P ∧ apply s p ⊆ W) ∧
+      ∀ D ∈ N, D ⊆ ZFSet.omega → (∀ m ∈ ZFSet.omega, ∃ n ∈ D, m ∈ n) → ∀ i ∈ κ, i ∉ W →
+        ∀ m ∈ ZFSet.omega, (∃ n ∈ D, m ∈ n ∧ ZFSet.pair i n ∈ r) ∧
+          ∃ n ∈ D, m ∈ n ∧ ZFSet.pair i n ∉ r) :
+    SplittingOver M V :=
+  H.splittingOver_of_family hr hc (H.family (inhabited_index hc) hsplit)
 
 end Supports
 

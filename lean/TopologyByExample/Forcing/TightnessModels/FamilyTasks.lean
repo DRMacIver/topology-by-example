@@ -36,84 +36,84 @@ open TowerCoding (ServesFreeStages towerStages towerStages_mem mem_towerStages)
 open PartitionForcing hiding stagePoset
 open CreatureQSet hiding Avoiding part part_mem
 
-variable {M : CTM.{u}} (K : ClubData M.carrier) {σ s b b' : ZFSet.{u}}
-  (hσ : Width M.carrier Num.s σ) (hs : Width M.carrier Num.s' s) (hb : b ∈ M.carrier)
+variable {M : CTM.{u}} (K : ClubData M.carrier) {σ b b' : ZFSet.{u}}
+  (hσ : Width M.carrier Num.s σ) (hb : b ∈ M.carrier)
   (hb' : b' ∈ M.carrier)
 
 /-- The iteration of the posets for the codes given by `b'`. -/
-noncomputable abbrev clubSpec : CSIterSpec M (aleph2In M.carrier) := (K.described hσ hs).spec hb'
+noncomputable abbrev clubSpec : CSIterSpec M (aleph2In M.carrier) := (K.described hσ).spec hb'
 
 /-- The iteration which uses the posets for codes, and the iterands of `W` at the other stages. -/
 noncomputable def withClubs (W : CSIterSpec M (aleph2In M.carrier)) :
     CSIterSpec M (aleph2In M.carrier) :=
-  mix (clubSpec K hσ hs hb') W (towerStages_mem hb')
+  mix (clubSpec K hσ hb') W (towerStages_mem hb')
 
 variable {F : SplittingPoset M} {W : CSIterSpec M (aleph2In M.carrier)}
 
 /-- The posets for codes can be used together with splitting posets. -/
 theorem isPartner_clubSpec (h𝒲 : F.𝒲 = widths M.carrier)
-    (h𝓑 : F.𝓑 = CreatureQSet.Bound M.carrier) : F.IsPartner (clubSpec K hσ hs hb') where
-  pic := (K.described hσ hs).supplies_spec hb' fun _ hN _ _ hc hg ↦ K.isPicIn hN hc hg
-  localizes := (K.described hσ hs).supplies_spec hb' fun _ hN _ _ hc hg ↦ by
+    (h𝓑 : F.𝓑 = CreatureQSet.Bound M.carrier) : F.IsPartner (clubSpec K hσ hb') where
+  pic := (K.described hσ).supplies_spec hb' fun _ hN _ _ hc hg ↦ K.isPicIn hN hc hg
+  localizes := (K.described hσ).supplies_spec hb' fun _ hN _ _ hc hg ↦ by
     rw [h𝒲, h𝓑]
     exact K.localizes hN hc hg
   small _ _ hcc hs' := by
     have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
     have hF := finSeqs_mem_of_mem (M := M.carrier) hω
-    exact (K.described hσ hs).names_small hcc hs'
+    exact (K.described hσ).names_small hcc hs'
       (fun t ht ↦ small_trans (finSeqs_mem_heredCardLtIn aleph2In_mem aleph2_regular
         omega_mem_aleph2 omega_small) (Params.full_sub ht))
       (hasInjectionIn_trans Params.full_mem hF aleph1In_mem
         (hasInjectionIn_of_subset Params.full_mem Params.full_sub)
           (hasInjectionIn_trans hF hω aleph1In_mem isCountableIn_finSeqs_omega
             (hasInjectionIn_of_subset hω (omega_subset_alephNatIn 1))))
-  rows p hpM hp := (K.described hσ hs).supplies_spec hb' fun _ hN _ _ hc hg ↦
+  rows p hpM hp := (K.described hσ).supplies_spec hb' fun _ hN _ _ hc hg ↦
     rowPreservingOn_intervals (K.isPicIn hN hc hg).proper (K.bounding hN hc hg) (hN hpM) hp
 
 /-- The posets for codes are almost bounding. -/
 theorem isCompanion_clubSpec (h𝒲 : F.𝒲 = widths M.carrier)
     (h𝓑 : F.𝓑 = CreatureQSet.Bound M.carrier) :
-    FiniteNorm.IsCompanion F (clubSpec K hσ hs hb') where
-  toIsLocalizing := (isPartner_clubSpec K hσ hs hb' h𝒲 h𝓑).toIsLocalizing
-  almostBounding := (K.described hσ hs).supplies_spec hb' fun _ hN _ _ hc hg ↦
+    FiniteNorm.IsCompanion F (clubSpec K hσ hb') where
+  toIsLocalizing := (isPartner_clubSpec K hσ hb' h𝒲 h𝓑).toIsLocalizing
+  almostBounding := (K.described hσ).supplies_spec hb' fun _ hN _ _ hc hg ↦
     .of_givesBounding (K.bounding hN hc hg)
 
 /-- A property of the posets for codes and of the iterands of `W` is supplied by the mixed
 iteration. -/
 theorem supplies_withClubs {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
-    (h : Supplies (clubSpec K hσ hs hb') Φ) (h' : Supplies W Φ) :
-    Supplies (withClubs K hσ hs hb' W) Φ :=
+    (h : Supplies (clubSpec K hσ hb') Φ) (h' : Supplies W Φ) :
+    Supplies (withClubs K hσ hb' W) Φ :=
   supplies_mix _ h h'
 
 /-- The iterands preserve Souslin trees if those of `W` do. -/
 theorem supplies_withClubs_preservesSouslin (h : Supplies W PreservesSouslin) :
-    Supplies (withClubs K hσ hs hb' W) PreservesSouslin :=
-  supplies_withClubs K hσ hs hb' ((K.described hσ hs).supplies_spec hb' fun _ hN _ _ hc hg ↦
+    Supplies (withClubs K hσ hb' W) PreservesSouslin :=
+  supplies_withClubs K hσ hb' ((K.described hσ).supplies_spec hb' fun _ hN _ _ hc hg ↦
     K.souslin hN hc hg) h
 
 theorem isLocalizing_withClubs (h𝒲 : F.𝒲 = widths M.carrier)
     (h𝓑 : F.𝓑 = CreatureQSet.Bound M.carrier) (hW : F.IsLocalizing W) :
-    F.IsLocalizing (withClubs K hσ hs hb' W) where
-  pic := supplies_withClubs K hσ hs hb' (isPartner_clubSpec K hσ hs hb' h𝒲 h𝓑).pic hW.pic
-  localizes := supplies_withClubs K hσ hs hb' (isPartner_clubSpec K hσ hs hb' h𝒲 h𝓑).localizes
+    F.IsLocalizing (withClubs K hσ hb' W) where
+  pic := supplies_withClubs K hσ hb' (isPartner_clubSpec K hσ hb' h𝒲 h𝓑).pic hW.pic
+  localizes := supplies_withClubs K hσ hb' (isPartner_clubSpec K hσ hb' h𝒲 h𝓑).localizes
     hW.localizes
-  small := .mix _ (isPartner_clubSpec K hσ hs hb' h𝒲 h𝓑).small hW.small
+  small := .mix _ (isPartner_clubSpec K hσ hb' h𝒲 h𝓑).small hW.small
 
 /-- The posets for codes can be used together with a partner of the splitting posets. -/
 theorem isPartner_withClubs (h𝒲 : F.𝒲 = widths M.carrier)
     (h𝓑 : F.𝓑 = CreatureQSet.Bound M.carrier) (hW : F.IsPartner W) :
-    F.IsPartner (withClubs K hσ hs hb' W) where
-  toIsLocalizing := isLocalizing_withClubs K hσ hs hb' h𝒲 h𝓑 hW.toIsLocalizing
-  rows p hpM hp := supplies_withClubs K hσ hs hb'
-    ((isPartner_clubSpec K hσ hs hb' h𝒲 h𝓑).rows p hpM hp) (hW.rows p hpM hp)
+    F.IsPartner (withClubs K hσ hb' W) where
+  toIsLocalizing := isLocalizing_withClubs K hσ hb' h𝒲 h𝓑 hW.toIsLocalizing
+  rows p hpM hp := supplies_withClubs K hσ hb'
+    ((isPartner_clubSpec K hσ hb' h𝒲 h𝓑).rows p hpM hp) (hW.rows p hpM hp)
 
 /-- The posets for codes can be used together with a companion of the splitting posets. -/
 theorem isCompanion_withClubs (h𝒲 : F.𝒲 = widths M.carrier)
     (h𝓑 : F.𝓑 = CreatureQSet.Bound M.carrier) (hW : FiniteNorm.IsCompanion F W) :
-    FiniteNorm.IsCompanion F (withClubs K hσ hs hb' W) where
-  toIsLocalizing := isLocalizing_withClubs K hσ hs hb' h𝒲 h𝓑 hW.toIsLocalizing
-  almostBounding := supplies_withClubs K hσ hs hb'
-    (isCompanion_clubSpec K hσ hs hb' h𝒲 h𝓑).almostBounding hW.almostBounding
+    FiniteNorm.IsCompanion F (withClubs K hσ hb' W) where
+  toIsLocalizing := isLocalizing_withClubs K hσ hb' h𝒲 h𝓑 hW.toIsLocalizing
+  almostBounding := supplies_withClubs K hσ hb'
+    (isCompanion_clubSpec K hσ hb' h𝒲 h𝓑).almostBounding hW.almostBounding
 
 /-! ### The stages for codes -/
 
@@ -123,7 +123,7 @@ def ServesClubs (S : CSIterSpec M (aleph2In M.carrier)) : Prop :=
     ∃ β, ∃ hβ : β ∈ aleph2In M.carrier, α ⊆ β ∧ entry b' β = x ∧ ∀ L
       (hL : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)) L),
         (csIterStageQ M S hβ).eval hL =
-          (K.described hσ hs).stagePoset _ hL hb' (trans aleph2In_mem hβ)
+          (K.described hσ).stagePoset _ hL hb' (trans aleph2In_mem hβ)
 
 variable {S : CSIterSpec M (aleph2In M.carrier)}
 
@@ -131,13 +131,13 @@ variable {S : CSIterSpec M (aleph2In M.carrier)}
 set with the element `∅` describes the poset of arbitrarily late stages of `S`. -/
 theorem servesClubs_of_sameStage (hf : ServesFreeStages M b b')
     (hS : ∀ β ∈ aleph2In M.carrier, ZFSet.pair β ∅ ∈ b →
-      SameStage S (withClubs K hσ hs hb' W) β) : ServesClubs K hσ hs hb' S := by
+      SameStage S (withClubs K hσ hb' W) β) : ServesClubs K hσ hb' S := by
   intro x hx h0 α hα
   obtain ⟨β, hβ, hαβ, hβb, hβb'⟩ := hf.2 x hx α hα
   refine ⟨β, hβ, hαβ, entry_eq hf.1 hβb', fun L hL ↦ ?_⟩
   have h := (hS β hβ hβb).trans
     (.mix_left (towerStages_mem hb') ((mem_towerStages hf.1 hβ hβb').mpr h0))
-  exact (K.described hσ hs).eval_eq hb' (trans aleph2In_mem hβ) _ rfl _
+  exact (K.described hσ).eval_eq hb' (trans aleph2In_mem hβ) _ rfl _
     ((csIterStageQ_QP _ hβ).trans (congrFun₂ h.qp _ _))
     ((csIterStageQ_Qle _ hβ).trans (congrFun₂ h.qle _ _))
     ((csIterStageQ_Qone _ hβ).trans (congrFun₂ h.qone _ _)) hL
@@ -146,7 +146,7 @@ theorem servesClubs_of_sameStage (hf : ServesFreeStages M b b')
 supplies occurs at arbitrarily late stages of `S`. -/
 theorem cofinally_of_sameStage_clubs (hf : ServesFreeStages M b b')
     (hS : ∀ β ∈ aleph2In M.carrier, ZFSet.pair β ∅ ∈ b →
-      SameStage S (withClubs K hσ hs hb' W) β)
+      SameStage S (withClubs K hσ hb' W) β)
     {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hW : Supplies W Φ) : Cofinally S Φ := by
   intro α hα
   obtain ⟨β, hβ, hαβ, hβb, hβb'⟩ := hf.2 ∅ small_empty α hα
@@ -163,7 +163,7 @@ relation of the last model is split according to the set of indices. -/
 private theorem exists_splits (hprop : CSIterAllProper M S)
     (hcc : HasAleph2CC M.carrier (csIterPoset M S (ZFSet.mem_insert _ _)))
     (hPs : (csIterPoset M S (ZFSet.mem_insert _ _)).P ⊆ PartitionForcing.Small M.carrier)
-    (hst : ServesClubs K hσ hs hb' S)
+    (hst : ServesClubs K hσ hb' S)
     (hloc : ∀ β, ∀ hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier), ∀ L
       (hL : IsGeneric (csIterPoset M S hβ) L), LocalizesIn (widths M.carrier)
         (CreatureQSet.Bound M.carrier) M.carrier (M.extend _ hL).carrier)
@@ -256,6 +256,7 @@ private theorem exists_splits (hprop : CSIterAllProper M S)
     rw [hCd, hhd]
   have hgood : K.Good N (entry b' β) (genericSet P U) := by
     obtain ⟨π, hπ⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_P
+    obtain ⟨s, hs⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_s'
     refine ⟨h1N, K.tower.avoiding K.slaloms hMN h1N (target_mem (hMN h1) hcN hgN)
       ZFSet.sep_subset (TowerCoding.part_mem (hMN hZM) (zfNat_mem 1) hcN hgN)
       (hloc β _ _ hK) (fun _ hb ↦ hb.pow) bound_P hπ hs grows_s'
@@ -272,7 +273,7 @@ set describes the poset of arbitrarily late stages. -/
 theorem existsUniformisingTowerIn_of_servesClubs (hprop : CSIterAllProper M S)
     (hcc : HasAleph2CC M.carrier (csIterPoset M S (ZFSet.mem_insert _ _)))
     (hPs : (csIterPoset M S (ZFSet.mem_insert _ _)).P ⊆ PartitionForcing.Small M.carrier)
-    (hst : ServesClubs K hσ hs hb' S)
+    (hst : ServesClubs K hσ hb' S)
     (hloc : ∀ β, ∀ hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier), ∀ L
       (hL : IsGeneric (csIterPoset M S hβ) L), LocalizesIn (widths M.carrier)
         (CreatureQSet.Bound M.carrier) M.carrier (M.extend _ hL).carrier)
@@ -284,7 +285,7 @@ theorem existsUniformisingTowerIn_of_servesClubs (hprop : CSIterAllProper M S)
   refine ⟨A, hsub hA, hAt _ hsub h1, fun C hC hCc hCs g hg ↦ ?_⟩
   have hCI : C ⊆ aleph1In M.carrier := h1 ▸ hCc.1
   obtain ⟨h', hh', hh'K, hW⟩ := h _ hsub C hCI hCs g hg
-  obtain ⟨Δ, hΔ, hs'⟩ := exists_splits K hσ hs hb' hprop hcc hPs hst hloc hG hC hh' hCI hh'K
+  obtain ⟨Δ, hΔ, hs'⟩ := exists_splits K hσ hb' hprop hcc hPs hst hloc hG hC hh' hCI hh'K
   exact hW _ subset_rfl Δ hΔ hs'
 
 /-- The iterations of splitting posets with localizing iterands localize functions at all
@@ -308,12 +309,12 @@ theorem existsUniformisingTowerIn_withSplitting (hCH : CHIn M.carrier)
     (h𝒲 : F.𝒲 = widths M.carrier) (h𝓑 : F.𝓑 = CreatureQSet.Bound M.carrier)
     {T : CSIterSpec M (aleph2In M.carrier)} (hT : F.IsLocalizing T) (hf : ServesFreeStages M b b')
     (hS : ∀ β ∈ aleph2In M.carrier, ZFSet.pair β ∅ ∈ b →
-      SameStage (F.withSplitting hb T) (withClubs K hσ hs hb' W) β)
+      SameStage (F.withSplitting hb T) (withClubs K hσ hb' W) β)
     (hG : IsGeneric (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) G) :
     ExistsUniformisingTowerIn (M.extend _ hG).carrier :=
-  existsUniformisingTowerIn_of_servesClubs K hσ hs hb' (hT.allPic hb).proper
+  existsUniformisingTowerIn_of_servesClubs K hσ hb' (hT.allPic hb).proper
     ((hT.allPic hb).aleph2CC hCH) (hT.small_conditions hb hCH)
-    (servesClubs_of_sameStage K hσ hs hb' hf hS)
+    (servesClubs_of_sameStage K hσ hb' hf hS)
     (fun _ hβ _ hL ↦ localizesIn_withSplitting hb h𝒲 h𝓑 hT hβ hL) hG
 
 end TopologyByExample.Forcing.LevelCoding

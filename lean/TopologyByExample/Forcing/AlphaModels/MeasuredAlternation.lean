@@ -30,8 +30,8 @@ arbitrary totally proper posets. If the first two kinds are used arbitrarily lat
 `𝔰 = cov(ℳ) = ℵ₁ < 𝔟`, `𝔠 = ℵ₂`, Borel's conjecture holds, and `ℵ₁` thin sets are always avoided by
 the branch of some tree of creatures. No bookkeeping is needed, so `2^ℵ₁` may be large.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -63,45 +63,17 @@ structure IsMixed (F : SplittingPoset M) (S : CSIterSpec M (aleph2In M.carrier))
   split : Cofinally S fun N Q ↦ ∃ (hN : M.carrier ⊆ N.carrier) (d g : ZFSet.{u})
     (hd : d ∈ N.carrier) (hg : g ∈ N.carrier), Q = F.E.poset N.carrier hN hd hg
 
-/-- **A large regular cardinal** which stays regular at all stages, such that at all stages the
-second power sets of all possible iterands of the alternation belong to `H(l)`. -/
-private theorem exists_large (hprop : CSIterAllProper M S) (F : SplittingPoset M) :
-    ∃ l ∈ M.carrier, aleph1In M.carrier ∈ l ∧
-      ∀ β (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) G
-        (hG : IsGeneric (csIterPoset M S hβ) G), IsRegularCardinalIn (M.extend _ hG).carrier l ∧
-          ∀ Q, IsIterand F (M.extend _ hG) (subset_genericExtension _ hG.one_mem) Q →
-            powersetIn (M.extend _ hG).carrier (powersetIn (M.extend _ hG).carrier Q.P) ∈
-              heredCardLtIn (M.extend _ hG).carrier l := by
-  have hA : SuppliedRates.base F ∈ M.carrier := union_mem
-    (union_mem (finSeqs_mem_of_mem omega_mem) F.E.X_mem)
-    (prod_mem aleph1In_mem (trans omega_mem (zfNat_mem_omega 2)))
-  obtain ⟨l, hl, hr, h1, -, h⟩ := SuppliedRates.exists_large_power S hA (empty_mem _)
-  refine ⟨l, hl, h1, fun β hβ G hG ↦ ⟨(h β hβ G hG).1, fun Q hQ ↦ ?_⟩⟩
-  have hω₁ := ProperIteration.iter_aleph1 hprop hβ hG
-  obtain ⟨h2, h3⟩ := h β hβ G hG
-  have hAG : SuppliedRates.base F ∈ (M.extend _ hG).carrier :=
-    subset_genericExtension _ hG.one_mem hA
-  have hlG : l ∈ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem hl
-  have hpA := powersetIn_mem hAG
-  have hQ1 := Q.P_mem
-  have hQ2 := powersetIn_mem hQ1
-  refine subset_mem_heredCardLtIn_of_mem hlG h2.1 (powersetIn_mem hQ2) h3 fun Y hY ↦ ?_
-  obtain ⟨hY, hYs⟩ := (mem_powersetIn hQ2).mp hY
-  refine (mem_powersetIn (powersetIn_mem hpA)).mpr ⟨hY, fun X hX ↦ ?_⟩
-  obtain ⟨hX, hXs⟩ := (mem_powersetIn hQ1).mp (hYs hX)
-  exact (mem_powersetIn hpA).mpr ⟨hX, fun p hp ↦ (mem_powersetIn hAG).mpr
-    ⟨trans hQ1 (hXs hp), SuppliedRates.subset_base hω₁ hQ (hXs hp)⟩⟩
-
 /-- **The splitting number and Borel's conjecture after the iteration.** -/
 theorem IsMixed.splitting_and_borel (hS : IsMixed F S) (hCH : CHIn M.carrier)
-    (hD : IsMeasured M U D) {s : ZFSet.{u}} {hs : Width M.carrier Num.s' s}
-    (hF : F.E = fullDescribed D hs)
+    (hD : IsMeasured M U D)
+    (hF : F.E = fullDescribed D)
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
     SplittingNumberEqAleph1In (M.extend _ hG).carrier ∧ BorelIn (M.extend _ hG).carrier := by
   have hK := UniverseProfile.splittingKeeps.{u}
   have hprop := hS.allPic.proper
   have hκ := ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier)
-  obtain ⟨l, hl, h1, hlarge⟩ := exists_large hprop F
+  obtain ⟨l, hl, -, h1, -, hlarge⟩ :=
+    SuppliedRates.exists_large_of_proper F hprop (empty_mem _)
   obtain ⟨z₁, hz₁, h₁⟩ := exists_values_step (hK.values M U D hD) hD.base hF
   obtain ⟨z₂, hz₂, h₂⟩ := exists_points_step (hK.points M U D hD) hF
   have h1K {β : ZFSet.{u}} (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
@@ -172,17 +144,13 @@ theorem IsMixed.valid (hS : IsMixed F S) (h𝒲 : F.𝒲 = widths M.carrier)
     (fun γ hγ K hK H hH ↦ hS.localizes hγ hK hH)
     (ZFSet.mem_insert_of_mem _ (omega_subset_alephNatIn 2 ZFSet.omega_zero)) hβ hG
   rw [h𝒲, h𝓑] at hL
-  obtain ⟨s, hs⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_s'
-  obtain ⟨π, hπ⟩ := (CreatureQSet.bound_P (M := M.carrier)).1
-  exact ⟨h1, D.avoiding.extend D.family hπ (fun _ h ↦ h)
-    (subset_genericExtension _ hG.one_mem) h1 hL (fun _ hb ↦ hb.pow)
-    CreatureQSet.bound_P hs grows_s'
-    (fun n ↦ (Nat.le_add_left 1 n).trans (Num.lt_s' n)) wide_s' hs fun n ↦ (Num.s'_mul n).le⟩
+  have hMV : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
+  exact (D.valid_of_localizes hMV h1 hL).for_trees
 
 /-- Posets avoiding thin sets are used arbitrarily late. -/
 theorem IsMixed.cofinally_avoidsThin (hS : IsMixed F S) (h𝒲 : F.𝒲 = widths M.carrier)
-    (h𝓑 : F.𝓑 = CreatureQSet.Bound M.carrier) {s : ZFSet.{u}} {hs : Width M.carrier Num.s' s}
-    (hF : F.E = fullDescribed D hs) : Cofinally S (AvoidsThin D.N) := by
+    (h𝓑 : F.𝓑 = CreatureQSet.Bound M.carrier)
+    (hF : F.E = fullDescribed D) : Cofinally S (AvoidsThin D.N) := by
   intro α hα
   obtain ⟨β, hβ, hαβ, h⟩ := hS.split α hα
   refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
@@ -192,8 +160,8 @@ theorem IsMixed.cofinally_avoidsThin (hS : IsMixed F S) (h𝒲 : F.𝒲 = widths
 
 /-- The invariants of the last model. -/
 theorem IsMixed.invariantValues (hS : IsMixed F S) (hCH : CHIn M.carrier)
-    (hD : IsMeasured M U D) {s : ZFSet.{u}} {hs : Width M.carrier Num.s' s}
-    (hF : F.E = fullDescribed D hs)
+    (hD : IsMeasured M U D)
+    (hF : F.E = fullDescribed D)
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
     ContinuumEqAleph2In (M.extend _ hG).carrier ∧
       InvariantValues (M.extend _ hG).carrier true true true false true true false := by

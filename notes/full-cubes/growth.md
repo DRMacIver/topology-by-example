@@ -3081,12 +3081,6 @@ gives 55,753,306,227 assignments before the switches, or **223,013,224,908** aft
 Adaptive counting gives **273,489,119,888** with Rust and **288,231,140,068**
 with C++ (72,057,785,017 before switches).
 
-With the six rounds of frontier results included at `3cc49d675`, the
-546 inputs give 523 distinct terms. The fixed projection gives
-55,754,838,667 assignments before switches and **223,019,354,668**
-afterwards. The adaptive totals are **273,366,798,588** with Rust
-and **288,001,484,908** with C++ (72,000,371,227 before switches).
-
 The [product rules for $k$-networks](../../content/theorems/product-countable-k-network.md)
 settle further signs. The same 546 inputs give 517 terms. The fixed projection gives
 56,189,950,219 assignments before the switches, or **224,759,800,876** afterwards.
@@ -3177,13 +3171,6 @@ on the negative side and 603 on the positive side. The fixed projection gives 23
 26,818,187,018 and 93,403,836,080, for a total of **480,888,092,392**. With Rust the adaptive
 total is 456,539,148,044.
 
-At `3cc49d675` the same 1,188 inputs give 305 negative and 604 positive
-terms. The fixed projection gives 23,030,056,408 and 73,841,698,005
-before switches, or **387,487,017,652** in total. The adaptive C++
-calculation gives 26,819,315,290 and 93,404,778,677 before switches,
-or **480,896,375,868** in total. The Rust adaptive total is
-**456,568,578,908**.
-
 With the $k$-network rules the split has 1,187 input signatures. There are
 305 terms on the negative side and 596 on the positive side. Adaptive counting
 in Rust gives **458,231,954,352** including the two switches.
@@ -3235,17 +3222,29 @@ become neutral in three inputs, and the 546 inputs compress to
 gain these signs. The 1,185 inputs give 301 terms on the negative side
 and 590 on the positive side.
 
-Combining the six rounds of frontier results with the library at
-`1d5a42e16b` gives 513 terms from 546 inputs. The fixed projection counts
-58,232,372,488 assignments before the switches and **232,929,489,952**
-afterwards. Adaptive counting gives **288,584,427,968** with Rust and
-**302,184,139,716** with C++.
+### Further signs of the same summands
 
-Splitting by the H-space property gives 302 negative and 591 positive
-terms from 1,185 inputs. The fixed projection counts 24,452,010,383
-and 77,610,520,463 assignments before switches, or **408,250,123,384**
-in total. Adaptive counting gives **484,288,731,496** with Rust and
-**505,686,484,344** with C++.
+The [additional implications](../frontier-mathematics/README.md) give more
+information about the summands in the [101-coordinate calculation](covers/orbit101.json).
+For example, the homeomorphisms of the [radial interval](../../content/spaces/radial-interval/index.md)
+form a [topological group](../../content/properties/compact-open-homeo-group.md) in the
+compact-open topology. The [telophase space](../../content/spaces/telophase/index.md)
+has [finitely many orbits](../../content/properties/finitely-many-orbits.md).
+Both signs also pass to some of the products in the construction. The list of recipes
+is unchanged.
+
+The two calculations above give the following lower bounds, including
+both switches. The first line of each pair uses the library at
+`a3c2594ce1`. The second adds the six rounds of results in this study.
+The last column uses the adaptive Rust counter. In the split calculation
+the terms are listed in order of negative and positive H-space sign.
+
+| Calculation | Inputs | Terms | Fixed projection | Adaptive |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 546 | 511 | 231,939,414,580 | 288,721,022,460 |
+| With further signs | 546 | 512 | 237,985,690,188 | 294,353,568,808 |
+| Split by H-space | 1,178 | 298 and 587 | 404,498,143,484 | 482,070,217,956 |
+| Split with further signs | 1,178 | 299 and 588 | 415,363,301,548 | 492,298,293,376 |
 
 ### A consistent obstruction found by growing another family
 

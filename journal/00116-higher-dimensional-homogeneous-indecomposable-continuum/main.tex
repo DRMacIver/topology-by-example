@@ -1,0 +1,790 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\adj}{\sim}
+\newcommand{\tadj}{\approx}
+\newcommand{\CEpi}{\mathrm{CEpi}}
+\newcommand{\GEpi}{\mathrm{GEpi}}
+\newcommand{\proj}{\mathrm{proj}}
+\newcommand{\Fine}{\mathrm{Fine}}
+\newcommand{\Lifts}{\mathrm{Lifts}}
+\newcommand{\Guard}{\mathrm{Guard}}
+\newcommand{\Rel}{\mathrm{Rel}}
+\newcommand{\Core}{\mathrm{Core}}
+\newcommand{\Flat}{\mathrm{Flat}}
+\newcommand{\Good}{\mathrm{Good}}
+\newcommand{\Has}{\mathrm{Has}}
+\newcommand{\Joint}{\mathrm{Joint}}
+\newcommand{\Near}{\mathrm{Near}}
+\newcommand{\Mark}{\mathrm{Mark}}
+\newcommand{\Same}{\mathrm{Same}}
+\newcommand{\Back}{\mathrm{Back}}
+\newcommand{\Spare}{\mathrm{Spare}}
+\newcommand{\Refn}{\mathrm{Ref}}
+\newcommand{\id}{\mathrm{id}}
+
+\title[Higher-Dimensional Homogeneous Indecomposable Continuum]{A Higher-Dimensional Homogeneous Indecomposable Metric Continuum}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by Claude Opus 5.6 and GPT-6.3 Astra}}
+\date{30 December 2026}
+
+\begin{document}
+\begin{abstract}
+We construct a nondegenerate, homogeneous, indecomposable metric continuum $X$ of covering dimension $\dim(X) \ge 2$. This answers in the negative a question of W.\ Lewis and J.\ T.\ Rogers, Jr.\ asking whether every nondegenerate homogeneous indecomposable metric continuum is one-dimensional. The space $X$ is obtained as the adjacency quotient of the inverse limit of a generic inverse sequence of finite connected reflexive graphs whose bonding maps lie in the class generated under composition by connected epimorphisms admitting guarded lifts of fine vertex labelings of the unit square $Q = [0,1]^2$ and by flat graph coverings (coverings in which every base triangle lifts to a triangle). Using clique refinements, we force thread adjacency to be transitive and realize every finite connected graph as an admissible image of some stage; lifting finite-graph discretizations of open covers of $Q$ along the sequence produces continuous maps $Q \to X$ that rule out $\dim(X) \le 1$. Indecomposability is forced by dominating flat two-sheeted coverings whose sheet switches occur along a single edge of a four-cycle inserted above one vertex. Homogeneity is established via an approximate back-and-forth argument on entire marked adjacency classes, combining five-cycle reservations and pinned pullbacks for connected generators with covering listings for flat coverings.
+\end{abstract}
+\JournalMasthead{TBE-J-00116}{1.0.0}{2026-12-30}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proofs and Lean~4 formalisation by Claude Opus 5.6 and GPT-6.3 Astra; directed by Deklan Webster. Settles \TbeOp{0118}. Deklan Webster had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00116/}. CC BY 4.0.}
+
+\section{Introduction}
+
+A \emph{metric continuum} is a nonempty, compact, connected metrizable space; it is \emph{nondegenerate} if it has at least two points. A topological space $X$ is \emph{homogeneous} if for every pair of points $x, y \in X$ there is a self-homeomorphism $h : X \xrightarrow{\sim} X$ with $h(x) = y$. A continuum $X$ is \emph{indecomposable} if it cannot be written as the union of two proper subcontinua (equivalently, no proper subcontinuum of $X$ has nonempty interior), and \emph{hereditarily indecomposable} if every nondegenerate subcontinuum is indecomposable. A space $X$ has \emph{covering dimension at most $n$}, written $\dim(X) \le n$, if every finite open cover $\{U_i\}_{i=1}^k$ of $X$ admits a finite open refinement $\{V_j\}_{j=1}^m$ (each $V_j$ contained in some $U_i$, with $\bigcup_{j=1}^m V_j = X$) of order at most $n + 1$, meaning that $|\{j : x \in V_j\}| \le n + 1$ for every $x \in X$. We write $\dim(X) \ge 2$ when $\dim(X) \le 1$ fails.
+
+For decades, every known nondegenerate homogeneous indecomposable metric continuum was one-dimensional: the pseudo-arc (which is hereditarily indecomposable), solenoids, solenoids of pseudo-arcs, and even the non-circle-like curves without solenoid decompositions constructed in~\cite{TBEJ00009}. By contrast, R.\ H.\ Bing~\cite{Bing1951} constructed hereditarily indecomposable metric continua of arbitrary finite and infinite dimension, none of which is homogeneous. This raised a basic question of W.\ Lewis and J.\ T.\ Rogers, Jr.\ (\cite[Ch.~34, Question~8, p.~305]{Lewis2007}; \cite[Ch.~20, Question~30, p.~309]{Rogers1990}; catalogued as \TbeOp{0118}):
+\begin{quote}
+  \emph{Is every nondegenerate homogeneous indecomposable metric continuum one-dimensional?}
+\end{quote}
+
+In this paper we answer this question in the negative.
+
+\begin{theorem}\label{thm:main}
+There exists a nondegenerate, homogeneous, indecomposable metric continuum $X$ with $\dim(X) \ge 2$.
+\end{theorem}
+
+\begin{corollary}\label{cor:op0118}
+The question of W.\ Lewis and J.\ T.\ Rogers, Jr.\ (\TbeOp{0118}) has a negative answer.
+\end{corollary}
+
+The proof adapts the projective Fra\"iss\'e graph-tower framework of~\cite{TBEJ00009}, which built on Irwin and Solecki~\cite{IrwinSolecki2006} and the combinatorial model for the Menger curve of Panagiotopoulos and Solecki~\cite{PanagiotopoulosSolecki2022}. In~\cite{TBEJ00009}, incidence refinements forced every adjacency class in the inverse limit to contain at most two threads, which automatically bounded the covering dimension by~$1$. Here we replace incidence refinements by \emph{clique refinements}, allowing adjacency classes to contain arbitrarily large cliques. To guarantee that the resulting quotient still has dimension at least~$2$, we restrict the bonding maps of the tower to a class $\Good$ that lifts \emph{fine vertex labelings} of the unit square $Q = [0,1]^2$—functions $g : Q \to V(A)$ sending pairs of points within some $\delta > 0$ to adjacent vertices. The class $\Good$ is generated under composition by two families:
+\begin{enumerate}[label=(\arabic*)]
+  \item connected epimorphisms that satisfy a \emph{relative} lifting property for fine square labelings (preserving any prescribed lift on a guarded region); and
+  \item \emph{flat} graph coverings, in which every triangle in the base lifts to a triangle.
+\end{enumerate}
+Because $\Good$ is closed under composition and admits pointed amalgamation with preserved factorization types and joint injectivity, we obtain a generic admissible inverse sequence $S = (G_n, \pi^m_n)$. Its adjacency quotient $X$ has dimension at least~$2$ because every finite graph is an admissible image of some stage, letting us lift discretizations of open covers of $Q$ up the entire tower. Indecomposability follows from dominating flat two-sheeted coverings whose sheet flips occur along a single edge of a four-cycle inserted above a chosen vertex. Homogeneity follows from an approximate back-and-forth argument on entire marked adjacency classes, using a five-cycle reservation construction and pinned pullbacks for connected generators and covering listings for flat coverings.
+
+\begin{remark}[Literature context]
+Literature searches through 2026 across continuum-theory monographs, journals, and arXiv preprints (including~\cite{Bing1951,Rogers1982b,Rogers1990,Lewis2007,IrwinSolecki2006,PanagiotopoulosSolecki2022,TBEJ00009}) found no prior construction of a homogeneous indecomposable metric continuum of covering dimension greater than~$1$.
+\end{remark}
+
+\section{Finite graphs, inverse sequences, and adjacency quotients}
+
+Throughout this paper, a \emph{graph} $A = (V(A), \adj_A)$ is a nonempty finite set $V(A)$ equipped with a reflexive, symmetric relation $\adj_A$ that is \emph{connected}: for every predicate $P$ on $V(A)$, if $P(x) \iff P(y)$ whenever $x \adj_A y$, then $P(x) \iff P(y)$ for all $x, y \in V(A)$. A subset $S \subseteq V(A)$ is \emph{joined} (or \emph{connected}) in $A$ if every predicate $P$ on $V(A)$ that satisfies $P(x) \iff P(y)$ for all $x, y \in S$ with $x \adj_A y$ is constant on $S$. A subset $K \subseteq V(A)$ is a \emph{clique} if $x \adj_A y$ for all $x, y \in K$.
+
+\subsection{Epimorphisms, spans, and finite covers}
+
+\begin{definition}
+A \emph{graph epimorphism} $f : A \to B$ is a surjection $f : V(A) \to V(B)$ that preserves edges ($x \adj_A y \implies f(x) \adj_B f(y)$) and lifts edges: whenever $a \adj_B b$, there exist $x, y \in V(A)$ with $f(x) = a$, $f(y) = b$, and $x \adj_A y$. A \emph{connected epimorphism} is a graph epimorphism whose fibers $f^{-1}(b)$ ($b \in V(B)$) are joined in $A$. We write $\GEpi(A, B)$ and $\CEpi(A, B)$ for the sets of graph epimorphisms and connected epimorphisms from $A$ to $B$.
+\end{definition}
+
+Both $\GEpi$ and $\CEpi$ contain all identities and are closed under composition. A \emph{span} between graphs $B$ and $C$ is a relation $R \subseteq V(B) \times V(C)$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item for every $x, y \in V(B)$ with $x \adj_B y$, there exist $a, b \in V(C)$ with $R(x, a)$, $R(y, b)$, and $a \adj_C b$;
+  \item symmetrically, for every $a, b \in V(C)$ with $a \adj_C b$, there exist $x, y \in V(B)$ with $R(x, a)$, $R(y, b)$, and $x \adj_B y$;
+  \item for each $x \in V(B)$, the row $\{a \in V(C) : R(x, a)\}$ is joined in $C$;
+  \item for each $a \in V(C)$, the column $\{x \in V(B) : R(x, a)\}$ is joined in $B$.
+\end{enumerate}
+
+\begin{lemma}[Graph of a span]\label{lem:span}
+Let $R$ be a span between graphs $B$ and $C$. Equipping $V(D) = \{(x, a) \in V(B) \times V(C) : R(x, a)\}$ with coordinatewise adjacency $(x, a) \adj_D (y, b) \iff (x \adj_B y \land a \adj_C b)$ yields a graph $D$ whose coordinate projections $p : D \to B$ and $q : D \to C$ are connected epimorphisms.
+\end{lemma}
+
+\begin{proof}
+The set $V(D)$ is finite, nonempty (apply (i) to a reflexive loop $x \adj_B x$), and $\adj_D$ is reflexive and symmetric. To check connectedness, let $P$ be constant across edges of $D$. For any $x \in V(B)$, condition~(iii) implies $P(x, a) \iff P(x, b)$ whenever $R(x, a)$ and $R(x, b)$. Given $x \adj_B y$, condition~(i) yields $a \adj_C b$ with $R(x, a)$ and $R(y, b)$, so $(x, a) \adj_D (y, b)$ and $P(x, a) \iff P(y, b)$. Thus the predicate $x \mapsto \exists a,\, R(x, a) \land P(x, a)$ is invariant across edges of $B$, hence constant on $B$; it follows that $P$ is constant on $D$.
+
+Surjectivity and edge-lifting for $p$ and $q$ follow directly from~(i) and~(ii) (applied to reflexive loops for surjectivity). Edge preservation is immediate. Connectedness of the fibers of $p$ and $q$ is precisely~(iii) and~(iv).
+\end{proof}
+
+\begin{definition}
+A \emph{sheeted graph} over a graph $A$ is a finite set $V$ equipped with a reflexive, symmetric relation $\adj$ and a map $r : V \to V(A)$ that preserves edges and satisfies the \emph{unique one-edge lifting property}: for every $x \in V$ and $y \in V(A)$ with $r(x) \adj_A y$, there exists a unique $z \in V$ such that $x \adj z$ and $r(z) = y$. A \emph{cover} of $A$ is a sheeted graph $C = (E_C, r_C)$ whose underlying structure $E_C$ is a graph (nonempty and connected) and whose projection $r_C : V(E_C) \to V(A)$ is surjective. We write $\proj(C) \in \GEpi(E_C, A)$ for the underlying graph epimorphism (edge-lifting follows from one-edge lifting).
+
+Given covers $C = (E_C, r_C)$ of $A$ and $D = (E_D, r_D)$ of $B$ and a function $f : V(A) \to V(B)$, a \emph{cover map} $g : C \to D$ over $f$ is an edge-preserving map $g : V(E_C) \to V(E_D)$ satisfying $r_D \circ g = f \circ r_C$.
+\end{definition}
+
+We record three elementary facts about covers (also used in~\cite{TBEJ00009}).
+
+\begin{lemma}[Uniqueness, components, and pullbacks of covers]\label{lem:covers-basic}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item If $u, v : C \to D$ are cover maps over the same function $f : V(A) \to V(B)$ and $u(x_0) = v(x_0)$ for some $x_0 \in V(E_C)$, then $u = v$.
+  \item If $S = (V, \adj, r)$ is a sheeted graph over $A$ and $u \in V$, then the connected component $V_u = \{v \in V : \forall P \text{ edge-invariant on } S,\, P(u) \iff P(v)\}$ with the restricted adjacency and projection is a cover of $A$.
+  \item If $f \in \CEpi(A, B)$ and $D = (E_D, r_D)$ is a cover of $B$, then the fiber product $V(E^*) = \{(a, y) \in V(A) \times V(E_D) : f(a) = r_D(y)\}$ with coordinatewise adjacency and first projection $r^*(a, y) = a$ is a cover $f^* D$ of $A$, and the second projection $\mathrm{pr}_2 : f^* D \to D$ is a cover map over $f$. Moreover, for any cover $C$ of $A$ and cover map $g : C \to D$ over $f$, every $(a, y) \in V(E^*)$ is of the form $(r_C(x), g(x))$ for some $x \in V(E_C)$; in particular, $g \in \GEpi(E_C, E_D)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The predicate $u(x) = v(x)$ is invariant across edges of $E_C$ by unique one-edge lifting in $D$ and symmetry of $\adj_{E_C}$; since $E_C$ is connected and $u(x_0) = v(x_0)$, $u = v$.
+
+(ii) Clearly $V_u$ is finite, nonempty ($u \in V_u$), reflexive, symmetric, and closed under edges. Any edge-invariant predicate $P$ on $V_u$ extends to $Q(v) \equiv (v \in V_u \land P(v))$, which is edge-invariant on $S$, hence constant on $V_u$. Unique one-edge lifting restricts to $V_u$, and the image $\{a \in V(A) : \exists v \in V_u,\, r(v) = a\}$ contains $r(u)$ and is edge-invariant in $A$, hence equals $V(A)$ by connectedness of $A$.
+
+(iii) Choose a section $s : V(B) \to V(A)$ of $f$. If $P$ is edge-invariant on $V(E^*)$, then fiber-connectedness of $f$ gives $P(a, y) \iff P(s(r_D(y)), y)$ whenever $f(a) = r_D(y)$, and edge-lifting for $f$ makes $y \mapsto P(s(r_D(y)), y)$ edge-invariant on $E_D$, hence constant. Thus $E^*$ is connected. Surjectivity and unique one-edge lifting for $r^*$ follow directly from those of $r_D$. Finally, given $g : C \to D$ over $f$, the set $\{(a, y) \in V(E^*) : \exists x \in V(E_C),\, r_C(x) = a \land g(x) = y\}$ is nonempty (pick any $x_0 \in V(E_C)$) and edge-invariant in $E^*$ (lift the base edge in $C$ and apply unique lifting in $D$), so it equals $V(E^*)$. Surjectivity of $g$ follows from surjectivity of $f$, and edge-lifting for $g$ follows by lifting a base edge via $f$ and then in $C$.
+\end{proof}
+
+\subsection{Graph sequences, threads, and adjacency quotients}
+
+A \emph{graph sequence} $S = (G_n, \pi^m_n)$ consists of a sequence of graphs $(G_n)_{n \in \N}$ and graph epimorphisms $\pi^m_n \in \GEpi(G_n, G_m)$ for all $m \le n$ satisfying $\pi^m_m = \id_{G_m}$ and $\pi^m_k = \pi^m_n \circ \pi^n_k$ for all $m \le n \le k$. Note that any family of bonding maps $p_n \in \GEpi(G_{n+1}, G_n)$ uniquely determines a graph sequence by setting $\pi^m_m = \id_{G_m}$ and $\pi^m_{n+1} = \pi^m_n \circ p_n$ for $m \le n$.
+
+The \emph{thread space} of $S$ is the inverse limit
+\[
+  P(S) \;=\; \bigl\{\, x = (x_n)_{n \in \N} \in \prod_{n \in \N} V(G_n) : \forall m \le n,\; \pi^m_n(x_n) = x_m \,\bigr\},
+\]
+equipped with the subspace topology inherited from the product of the discrete spaces $V(G_n)$. Two threads $x, y \in P(S)$ are \emph{adjacent}, written $x \tadj y$, if $x_n \adj_{G_n} y_n$ for all $n \in \N$.
+
+\begin{lemma}[Basic compactness properties of threads]\label{lem:threads}
+Let $S = (G_n, \pi^m_n)$ be a graph sequence.
+\begin{enumerate}[label=(\roman*)]
+  \item $P(S)$ is compact, Hausdorff, and second countable, and the adjacency relation $\{(x, y) \in P(S)^2 : x \tadj y\}$ is closed in $P(S)^2$.
+  \item For every $n \in \N$ and every edge $a \adj_{G_n} b$, there exist threads $x, y \in P(S)$ with $x_n = a$, $y_n = b$, and $x \tadj y$. In particular, every projection $x \mapsto x_n$ is surjective and $P(S)$ is nonempty.
+  \item If $K$ is a compact space, $(F_k)_{k \in \N}$ is a decreasing sequence of closed subsets of $K$, and $U \subseteq K$ is an open set containing $\bigcap_{k \in \N} F_k$, then for every $n \in \N$ there exists $m \ge n$ with $F_m \subseteq U$.
+  \item For any open neighborhood $U \subseteq P(S)^2$ of the diagonal $\Delta_{P(S)}$ and any $n \in \N$, there exists $m \ge n$ such that $x_m = y_m \implies (x, y) \in U$. In particular, for any open $V \subseteq P(S)$, $x \in V$, and $n \in \N$, there exists $m \ge n$ such that $x_m = y_m \implies y \in V$; and for any clopen $W \subseteq P(S)$ and $n \in \N$, there exists $m \ge n$ such that $x_m = y_m \implies (x \in W \iff y \in W)$.
+  \item For any open neighborhood $U \subseteq P(S)^2$ of $\{(x, y) : x \tadj y\}$ and any $n \in \N$, there exists $m \ge n$ such that $x_m \adj_{G_m} y_m \implies (x, y) \in U$.
+  \item Suppose $\tadj$ is transitive. Then for every $x \in P(S)$ and $n \in \N$:
+  \begin{enumerate}[label=(\alph*)]
+    \item there exists $m \ge n$ such that whenever $y \in P(S)$ satisfies $x \tadj y$ and $b \in V(G_m)$ satisfies $y_m \adj_{G_m} b$, there exists $z \in P(S)$ with $x \tadj z$ and $z_n = \pi^n_m(b)$;
+    \item there exists $m \ge n$ such that for any $a, b, c, d \in V(G_m)$ with $a \adj_{G_m} b \adj_{G_m} c \adj_{G_m} d$, we have $\pi^n_m(a) \adj_{G_n} \pi^n_m(d)$.
+  \end{enumerate}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The product $\prod_{n \in \N} V(G_n)$ is a countable product of finite discrete spaces, hence compact, Hausdorff, and second countable. Both $P(S)$ (defined by closed coordinate compatibility equations) and the adjacency set (defined by closed coordinatewise adjacency conditions) are closed subsets.
+
+(ii) Given $a \adj_{G_n} b$, for each $k \in \N$ let $F_k \subseteq \bigl(\prod_i V(G_i)\bigr)^2$ consist of pairs $(x, y)$ with $x_n = a$, $y_n = b$, $\pi^j_i(x_i) = x_j$ and $\pi^j_i(y_i) = y_j$ for all $j \le i \le k$, and $x_i \adj_{G_i} y_i$ for all $i \le k$. Each $F_k$ is closed and $F_{k+1} \subseteq F_k$. Setting $r = \max(n, k)$, edge-lifting along $\pi^n_r$ gives $u \adj_{G_r} v$ with $\pi^n_r(u) = a$ and $\pi^n_r(v) = b$; filling coordinates $i \le r$ by $\pi^i_r(u)$ and $\pi^i_r(v)$ (and arbitrarily for $i > r$) shows $F_k \neq \emptyset$. By compactness, $\bigcap_{k \in \N} F_k$ is nonempty, yielding the desired adjacent threads. Applying this to reflexive loops gives surjectivity of projections and nonemptiness of $P(S)$.
+
+(iii) If $F_m \not\subseteq U$ for all $m \ge n$, then the decreasing sequence of nonempty closed sets $(F_{\max(k,n)} \setminus U)_{k \in \N}$ has nonempty intersection by compactness, contradicting $\bigcap_k F_k \subseteq U$.
+
+(iv) Apply (iii) to $F_k = \{(x, y) \in P(S)^2 : x_k = y_k\}$, whose intersection is $\Delta_{P(S)}$. For open $V \subseteq P(S)$ and $x \in V$, apply this to $U = \bigl((P(S) \setminus \{x\}) \times P(S)\bigr) \cup (V \times V)$; for $W$ clopen, apply it to $(W \times W) \cup (W^c \times W^c)$.
+
+(v) Apply (iii) to $F_k = \{(x, y) \in P(S)^2 : x_k \adj_{G_k} y_k\}$, whose intersection is $\{(x, y) : x \tadj y\}$.
+
+(vi)(a) The equivalence class $A = \{z \in P(S) : x \tadj z\}$ is closed in $P(S)$, and its image $V = \{z_n : z \in A\} \subseteq V(G_n)$ is open (as $V(G_n)$ is discrete). Apply (v) to the open set $U = \bigl((P(S) \setminus A) \times P(S)\bigr) \cup \{(y, z) : z_n \in V\}$, which contains all adjacent pairs by transitivity of $\tadj$. Given $m \ge n$, $y \in A$, and $y_m \adj_{G_m} b$, choose $w \in P(S)$ with $w_m = b$ by~(ii); then $(y, w) \in U$ and $y \in A$, so $w_n = \pi^n_m(b) \in V$.
+
+(vi)(b) On $K = P(S)^4$, let $F_k = \{(a, b, c, d) : a_k \adj_{G_k} b_k \adj_{G_k} c_k \adj_{G_k} d_k\}$. These are closed and decreasing, and every point in $\bigcap_k F_k$ satisfies $a_n \adj_{G_n} d_n$ by transitivity of $\tadj$. By (iii) applied to the open set $\{(a, b, c, d) : a_n \adj_{G_n} d_n\}$, there exists $m \ge n$ with $F_m$ contained in it. Given $a, b, c, d \in V(G_m)$ with $a \adj_{G_m} b \adj_{G_m} c \adj_{G_m} d$, lift each vertex to a thread by~(ii) to obtain $\pi^n_m(a) \adj_{G_n} \pi^n_m(d)$.
+\end{proof}
+
+\begin{theorem}[The adjacency quotient]\label{thm:quotient}
+Let $S = (G_n, \pi^m_n)$ be a graph sequence such that $\tadj$ is transitive on $P(S)$. Then $\tadj$ is a closed equivalence relation on $P(S)$, and the quotient space $X(S) = P(S) / {\tadj}$ with quotient map $q : P(S) \to X(S)$ is a nonempty, compact, connected, metrizable space. Moreover, $q$ is a closed map with compact fibers (hence proper).
+\end{theorem}
+
+\begin{proof}
+Reflexivity and symmetry of $\tadj$ are inherited from the graphs $G_n$, so transitivity makes $\tadj$ an equivalence relation, closed by \cref{lem:threads}(i). Nonemptiness and compactness follow immediately from those of $P(S)$ and continuity and surjectivity of $q$.
+
+For any closed $F \subseteq P(S)$, $q^{-1}(q(F)) = \mathrm{pr}_2\bigl(\{(x, y) \in P(S)^2 : x \tadj y\} \cap (F \times P(S))\bigr)$ is compact, hence closed, so $q(F)$ is closed because $q$ is a quotient map. Each fiber $q^{-1}(q(x)) = \{y \in P(S) : y \tadj x\}$ is closed in $P(S)$, hence compact. Thus $q$ is proper, and therefore $q \times q$ is closed. Since the diagonal of $X(S)$ is $(q \times q)(\{(x, y) : x \tadj y\})$, it is closed, so $X(S)$ is Hausdorff (and hence normal and regular, being compact Hausdorff).
+
+To show $X(S)$ is second countable, consider the countable family of open sets $G_{n, E} = X(S) \setminus q(\{x \in P(S) : x_n \notin E\})$ indexed by $n \in \N$ and $E \subseteq V(G_n)$. Given $a \in U$ with $U \subseteq X(S)$ open, apply \cref{lem:threads}(iv) to the open neighborhood $\{(x, y) : q(x) \neq a \lor q(y) \in U\}$ of $\Delta_{P(S)}$ to obtain $n \in \N$ such that $x_n = y_n$ and $q(x) = a$ imply $q(y) \in U$. Taking $E = \{x_n : q(x) = a\}$ yields $a \in G_{n, E} \subseteq U$. Thus $\{G_{n, E}\}$ is a countable basis for $X(S)$, and by Urysohn's metrization theorem $X(S)$ is metrizable.
+
+Finally, let $U \subseteq X(S)$ be nonempty and clopen. By \cref{lem:threads}(iv), there exists $n \in \N$ such that $x_n = y_n \implies (q(x) \in U \iff q(y) \in U)$. Define $P(v) \equiv \exists x \in P(S),\, x_n = v \land q(x) \in U$ on $V(G_n)$. Then $P(x_n) \iff q(x) \in U$ for every $x \in P(S)$, and if $a \adj_{G_n} b$, \cref{lem:threads}(ii) gives $x \tadj y$ with $x_n = a$ and $y_n = b$, so $q(x) = q(y)$ and hence $P(a) \iff P(b)$. Connectedness of $G_n$ forces $P$ to be constant, so $U = X(S)$.
+\end{proof}
+
+\subsection{Homeomorphisms from finite approximations}
+
+Let $S = (G_n, \pi^m_n)$ be a graph sequence with $\tadj$ transitive, and fix threads $x, y \in P(S)$. An \emph{approximation} from $x$ to $y$ is a family of continuous maps $F_n : P(S) \to V(G_n)$ ($n \in \N$) such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $F_n(x) = y_n$ for all $n$;
+  \item $a \tadj b \implies F_n(a) \adj_{G_n} F_n(b)$ for all $n$ and $a, b \in P(S)$;
+  \item $F_i(a) \adj_{G_i} \pi^i_j(F_j(a))$ for all $i \le j$ and $a \in P(S)$.
+\end{enumerate}
+A thread $b \in P(S)$ is a \emph{witness} for $F$ at $a \in P(S)$ if $b_n \adj_{G_n} F_n(a)$ for all $n \in \N$.
+
+\begin{theorem}[Homeomorphisms from approximations]\label{thm:approx-homeo}
+Let $S$ be a graph sequence with $\tadj$ transitive, and let $x, y \in P(S)$.
+\begin{enumerate}[label=(\roman*)]
+  \item Every approximation $F$ from $x$ to $y$ induces a unique continuous map $\widehat{F} : X(S) \to X(S)$ satisfying $\widehat{F}(q(a)) = q(b)$ whenever $b$ is a witness for $F$ at $a$. In particular, $\widehat{F}(q(x)) = q(y)$.
+  \item If $F$ is an approximation from $x$ to $y$ and $G$ is an approximation from $y$ to $x$ such that for all $a, b \in P(S)$:
+  \begin{itemize}
+    \item whenever $b$ is a witness for $F$ at $a$ and $n \in \N$, there exists $c \in V(G_n)$ with $a_n \adj_{G_n} c \adj_{G_n} G_n(b)$; and
+    \item whenever $b$ is a witness for $G$ at $a$ and $n \in \N$, there exists $c \in V(G_n)$ with $a_n \adj_{G_n} c \adj_{G_n} F_n(b)$,
+  \end{itemize}
+  then $\widehat{F}$ and $\widehat{G}$ are mutually inverse self-homeomorphisms of $X(S)$ with $\widehat{F}(q(x)) = q(y)$ (and $\widehat{G}(q(y)) = q(x)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First observe that if $a, d \in P(S)$ satisfy $\forall m \in \N,\, \exists b, c \in V(G_m),\, a_m \adj_{G_m} b \adj_{G_m} c \adj_{G_m} d_m$, then $a \tadj d$: given $n$, choose $m \ge n$ by \cref{lem:threads}(vi)(b) to get $a_n = \pi^n_m(a_m) \adj_{G_n} \pi^n_m(d_m) = d_n$.
+
+(i) For each $a \in P(S)$ and $n \in \N$, let $D_n = \{b \in P(S) : \forall i \le n,\, b_i \adj_{G_i} F_i(a)\}$. These sets are closed and decreasing, and each $D_n$ is nonempty because any thread $b$ with $b_n = F_n(a)$ satisfies $b_i = \pi^i_n(F_n(a)) \adj_{G_i} F_i(a)$ for all $i \le n$ by~(iii) and symmetry. By compactness, $\bigcap_n D_n$ is nonempty, so a witness $b$ exists for every $a$.
+
+If $a \tadj a'$, $b$ is a witness for $F$ at $a$, and $b'$ is a witness for $F$ at $a'$, then for every $n$ we have $b_n \adj_{G_n} F_n(a) \adj_{G_n} F_n(a') \adj_{G_n} b'_n$, so the three-step observation yields $b \tadj b'$, i.e.\ $q(b) = q(b')$. Thus $\widehat{F}$ is well-defined and satisfies $\widehat{F}(q(a)) = q(b)$ for every witness $b$ at $a$. Since $y$ is a witness for $F$ at $x$ by condition~(i) in the definition of an approximation and reflexivity of each $G_n$, $\widehat{F}(q(x)) = q(y)$. The witness relation $W = \{(a, b) \in P(S)^2 : \forall n,\, b_n \adj_{G_n} F_n(a)\}$ is closed by continuity of each $F_n$. For any closed $U \subseteq X(S)$, $\widehat{F}^{-1}(U)$ is the image of the closed (hence compact) set $W \cap (P(S) \times q^{-1}(U))$ under the continuous map $(a, b) \mapsto q(a)$ into the Hausdorff space $X(S)$, hence is closed. Thus $\widehat{F}$ is continuous.
+
+(ii) Given $a \in P(S)$, pick a witness $b$ for $F$ at $a$ and a witness $d$ for $G$ at $b$. For every $n$, the hypothesis supplies $c \in V(G_n)$ with $a_n \adj_{G_n} c \adj_{G_n} G_n(b) \adj_{G_n} d_n$, so the three-step observation gives $a \tadj d$, i.e.\ $\widehat{G}(\widehat{F}(q(a))) = q(a)$. Symmetrically, $\widehat{F} \circ \widehat{G} = \id_{X(S)}$.
+\end{proof}
+
+\section{Square labelings and the admissible class}
+
+Let $Q = [0,1]^2$ equipped with the supremum metric $d(p, q) = \max(|p_0 - q_0|, |p_1 - q_1|)$. For a subset $P \subseteq Q$ and $r > 0$, write $\Near(P, r) = \{q \in Q : \exists p \in P,\, d(p, q) < r\}$.
+
+\begin{definition}
+Let $A$ be a graph. A function $g : Q \to V(A)$ is a \emph{fine labeling} of $Q$ by $A$, written $\Fine(A, g)$, if there exists $\delta > 0$ such that for all $p, q \in Q$, $d(p, q) < \delta \implies g(p) \adj_A g(q)$. A graph epimorphism $f \in \GEpi(A, B)$ \emph{lifts square labelings}, written $\Lifts(f)$, if for every $g : Q \to V(B)$ with $\Fine(B, g)$ there exists $h : Q \to V(A)$ with $\Fine(A, h)$ and $f \circ h = g$.
+\end{definition}
+
+Clearly, if $\Lifts(g)$ and $\Lifts(f)$, then $\Lifts(g \circ f)$.
+
+\subsection{Relative and core lifting for connected epimorphisms}
+
+\begin{definition}
+Let $f \in \CEpi(A, B)$, $g : Q \to V(B)$, $\alpha \subseteq Q \times V(A)$, and $r > 0$. We say $\alpha$ is \emph{$r$-guarded} (with respect to $f$ and $g$), written $\Guard(f, g, \alpha, r)$, if whenever $(p, x) \in \alpha$ and $q \in Q$ satisfies $d(p, q) < r$, we have $g(q) = f(x)$ and every $y \in V(A)$ with $(q, y) \in \alpha$ satisfies $y = x$.
+
+We say $f \in \CEpi(A, B)$ has the \emph{relative lifting property}, written $\Rel(f)$, if for every $g$ with $\Fine(B, g)$, every $r > 0$, and every $\alpha \subseteq Q \times V(A)$ with $\Guard(f, g, \alpha, r)$, there exists $h : Q \to V(A)$ with $\Fine(A, h)$, $f \circ h = g$, and $h(p) = x$ for all $(p, x) \in \alpha$.
+
+We say $f \in \CEpi(A, B)$ has the \emph{core lifting property}, written $\Core(f)$, if there exists a section $s : V(B) \to V(A)$ ($f \circ s = \id_{V(B)}$) such that for every $g$ with $\Fine(B, g)$ and every $r > 0$, there exists $h : Q \to V(A)$ with $\Fine(A, h)$, $f \circ h = g$, and such that whenever $g$ is constant on the open ball $B(p, r) = \{q \in Q : d(p, q) < r\}$, we have $h(p) = s(g(p))$.
+\end{definition}
+
+Taking $\alpha = \emptyset$ and $r = 1$ shows immediately that $\Rel(f) \implies \Lifts(f)$.
+
+\begin{lemma}[Properties of core and relative lifting]\label{lem:core-rel}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item If $f \in \CEpi(A, B)$ admits an edge-preserving section $s : V(B) \to V(A)$ ($f \circ s = \id_{V(B)}$ and $x \adj_B y \implies s(x) \adj_A s(y)$), then $\Core(f)$.
+  \item If $t \in \CEpi(B, C)$ and $f \in \CEpi(A, B)$ satisfy $\Core(t)$ and $\Core(f)$, then $\Core(t \circ f)$.
+  \item If $f \in \CEpi(A, B)$ satisfies $\Core(f)$, then $\Rel(f)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Given fine $g : Q \to V(B)$ with modulus $\delta > 0$, set $h = s \circ g$; it is fine with modulus $\delta$, satisfies $f \circ h = g$, and satisfies $h(p) = s(g(p))$ everywhere.
+
+(ii) Let $s$ witness $\Core(t)$ and $u$ witness $\Core(f)$. Given fine $g : Q \to V(C)$ and $r > 0$, apply $\Core(t)$ with radius $r/2$ to get fine $a : Q \to V(B)$ lifting $g$, and then apply $\Core(f)$ with radius $r/2$ to get fine $b : Q \to V(A)$ lifting $a$. Then $t \circ f \circ b = g$. If $g$ is constant on $B(p, r)$, then for every $q \in B(p, r/2)$ the triangle inequality gives $B(q, r/2) \subseteq B(p, r)$, so $g$ is constant on $B(q, r/2)$ and thus $a(q) = s(g(q)) = s(g(p))$. In particular, $a$ is constant on $B(p, r/2)$, so $b(p) = u(a(p)) = u(s(g(p)))$.
+
+(iii) First we prove a patching claim: given a fine lift $h : Q \to V(A)$ of $g$, a subset $P \subseteq Q$, a radius $r > 0$, and vertices $x, w \in V(A)$ with $f(w) = f(x)$ such that $h(q) = w$ for all $q \in \Near(P, r)$, there exists a fine lift $k : Q \to V(A)$ of $g$ such that $k(p) = x$ for all $p \in P$ and $k(p) = h(p)$ for all $p \notin \Near(P, r)$.
+
+To prove the claim, let $R(v)$ assert that there exist a fine lift $k : Q \to V(A)$ of $g$ agreeing with $h$ outside $\Near(P, r)$ and a radius $d \in (0, r]$ such that $k(p) = v$ for all $p \in \Near(P, d)$. Clearly $R(w)$ holds (take $k = h$, $d = r$). Suppose $u, v \in f^{-1}(f(x))$ satisfy $u \adj_A v$ and $R(u)$ is witnessed by $(k, d)$. Define $\ell(p) = v$ if $p \in \Near(P, d/2)$, and $\ell(p) = k(p)$ otherwise. Note that whenever $p \in \Near(P, d/2)$ and $d(p, q) < d/2$, the triangle inequality gives $q \in \Near(P, d)$, so $k(q) = u$. Hence if $\beta > 0$ is a fineness modulus for $k$, then $\ell$ is fine with modulus $\min(\beta, d/2)$: across the boundary of $\Near(P, d/2)$ the values are $u$ and $v$, which are adjacent. Also $f(\ell(p)) = g(p)$ everywhere (for $p \in \Near(P, d/2)$, $f(v) = f(x) = f(u) = f(k(p)) = g(p)$), $\ell$ agrees with $k$ (hence $h$) outside $\Near(P, r)$ since $d/2 \le r$, and $\ell \equiv v$ on $\Near(P, d/2)$. Thus $R(v)$ holds. By symmetry of $\adj_A$ and connectedness of the fiber $f^{-1}(f(x))$, $R(x)$ holds, establishing the claim.
+
+Now let $s$ witness $\Core(f)$, and let $g$ be fine, $r > 0$, and $\Guard(f, g, \alpha, r)$. For each $x \in V(A)$, set $P_x = \{p \in Q : (p, x) \in \alpha\}$ and $N_x = \Near(P_x, r/3)$. Notice that the sets $N_x$ are pairwise disjoint: if $p \in N_x \cap N_y$, pick $q \in P_x$ and $z \in P_y$ with $d(q, p), d(z, p) < r/3$; then $d(q, z) < 2r/3 < r$, so guardedness forces $y = x$.
+
+We prove by induction on finite subsets $T \subseteq V(A)$ that there exists a fine lift $h$ of $g$ such that (a) $h(p) = x$ for all $x \in T$ and $p \in P_x$, and (b) $h(p) = s(f(x))$ for all $x \notin T$ and $p \in N_x$. Since $V(A)$ is finite, taking $T = V(A)$ finishes the proof.
+
+For $T = \emptyset$, apply $\Core(f)$ with radius $r/3$ to get a fine lift $h$ of $g$. If $p \in N_x$, pick $q \in P_x$ with $d(q, p) < r/3$. For every $z \in B(p, r/3)$ we have $d(q, z) < 2r/3 < r$, so guardedness gives $g(z) = f(x) = g(p)$. Hence $h(p) = s(g(p)) = s(f(x))$.
+
+For the inductive step, assume $h$ works for $T$ and take $x \notin T$. By (b), $h \equiv s(f(x))$ on $N_x$, and $f(s(f(x))) = f(x)$. Apply the patching claim to $P_x$, radius $r/3$, and vertices $x, s(f(x))$ to obtain a fine lift $k$ of $g$ equal to $x$ on $P_x$ and agreeing with $h$ outside $N_x$. Since the sets $N_y$ are pairwise disjoint (and $P_y \subseteq N_y$), both (a) and (b) hold for $T \cup \{x\}$.
+\end{proof}
+
+\subsection{Flat coverings and the generated class}
+
+\begin{definition}
+A cover $C = (E_C, r_C)$ of a graph $A$ is \emph{flat}, written $\Flat(C)$, if for all $x, y, z \in V(E_C)$,
+\[
+  x \adj_{E_C} y \;\land\; y \adj_{E_C} z \;\land\; r_C(x) \adj_A r_C(z) \;\implies\; x \adj_{E_C} z.
+\]
+\end{definition}
+
+\begin{theorem}[Square lifting for flat coverings]\label{thm:flat-lifts}
+Every flat cover $C$ of a graph $A$ satisfies $\Lifts(\proj(C))$.
+\end{theorem}
+
+\begin{proof}
+Let $g : Q \to V(A)$ be fine with modulus $\delta > 0$. The scalar multiplication map $F : [0,1] \times Q \to Q$, $F(t, p) = t p$, is continuous on a compact metric space, hence uniformly continuous. Choose $r > 0$ such that $d((t, p), (t', q)) < r \implies d(tp, t'q) < \delta$ (using the product sup metric), and choose an integer $n \ge 0$ with $1/(n+1) < r$. Put $N = n + 1$ and $t_i = \min(i, N) / N \in [0, 1]$, and define $\ell_i(p) = g(t_i p)$ for $i \in \{0, \dots, N\}$. Then $\ell_0(p) = g(0)$ is constant, $\ell_N(p) = g(p)$, and whenever $i < N$ and $d(p, q) < r$ we have $|t_i - t_{i+1}| = 1/N < r$, so
+\[
+  \ell_i(p) \adj_A \ell_{i+1}(q) \qquad\text{and}\qquad \ell_{i+1}(p) \adj_A \ell_{i+1}(q).
+\]
+
+We construct by induction on $i \le N$ functions $v_i : Q \to V(E_C)$ such that $r_C \circ v_i = \ell_i$ and $d(p, q) < r \implies v_i(p) \adj_{E_C} v_i(q)$. For $i = 0$, pick any $x_0 \in V(E_C)$ with $r_C(x_0) = g(0)$ and take the constant map $v_0 \equiv x_0$. Given $v_i$ for some $i < N$, for each $p \in Q$ we have $r_C(v_i(p)) = \ell_i(p) \adj_A \ell_{i+1}(p)$; by one-edge lifting in $C$, choose $v_{i+1}(p) \in V(E_C)$ with $v_i(p) \adj_{E_C} v_{i+1}(p)$ and $r_C(v_{i+1}(p)) = \ell_{i+1}(p)$. Whenever $d(p, q) < r$, we have $v_i(p) \adj_{E_C} v_i(q) \adj_{E_C} v_{i+1}(q)$ and $r_C(v_i(p)) = \ell_i(p) \adj_A \ell_{i+1}(q) = r_C(v_{i+1}(q))$, so flatness yields $v_i(p) \adj_{E_C} v_{i+1}(q)$. Then $v_{i+1}(p) \adj_{E_C} v_i(p) \adj_{E_C} v_{i+1}(q)$ and $r_C(v_{i+1}(p)) = \ell_{i+1}(p) \adj_A \ell_{i+1}(q) = r_C(v_{i+1}(q))$, so a second application of flatness yields $v_{i+1}(p) \adj_{E_C} v_{i+1}(q)$.
+
+Setting $h = v_N$ gives a fine lift of $g$ (with modulus $r$).
+\end{proof}
+
+Define inductively a class of \emph{factorization shapes} $\mathcal{S}$ with two atomic shapes $\mathrm{con}$ and $\mathrm{cov}$ and a binary constructor $\sigma \bullet \tau$. For a graph epimorphism $f \in \GEpi(X, Y)$ and a shape $\sigma \in \mathcal{S}$, define $\Has(f, \sigma)$ inductively by:
+\begin{itemize}
+  \item $\Has(f, \mathrm{con})$ if $f$ is a connected epimorphism satisfying $\Rel(f)$;
+  \item $\Has(f, \mathrm{cov})$ if $f = \proj(C)$ for some flat cover $C$ of $Y$;
+  \item $\Has(f, \sigma \bullet \tau)$ if $f = f_1 \circ f_2$ for some $f_1, f_2$ with $\Has(f_1, \sigma)$ and $\Has(f_2, \tau)$.
+\end{itemize}
+Call $f$ \emph{admissible}, written $\Good(f)$, if $\Has(f, \sigma)$ for some $\sigma \in \mathcal{S}$. Clearly $\Good$ is closed under composition, contains all identities (since $\id_A$ has the edge-preserving section $\id_A$, hence lies in $\Core$ and therefore in $\Rel$), and every $f \in \Good$ satisfies $\Lifts(f)$ (by structural induction, \cref{lem:core-rel}, and \cref{thm:flat-lifts}).
+
+\section{Amalgamation and generic admissible sequences}
+
+To ensure that the generic sequence preserves admissibility on both sides of every extension step, we track the factorization shapes of both projections in a pointed amalgamation square.
+
+\begin{definition}
+Let $f \in \GEpi(B, A)$, $g \in \GEpi(C, A)$, and $\sigma, \tau \in \mathcal{S}$. We write $\Joint(f, g, \sigma, \tau)$ if for every compatible pair $(x, y) \in V(B) \times V(C)$ with $f(x) = g(y)$, there exist a graph $D$ and maps $p \in \GEpi(D, B)$, $q \in \GEpi(D, C)$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $\Has(p, \tau)$ and $\Has(q, \sigma)$;
+  \item $f \circ p = g \circ q$;
+  \item the map $z \mapsto (p(z), q(z))$ from $V(D)$ to $V(B) \times V(C)$ is injective;
+  \item there exists $z \in V(D)$ with $p(z) = x$ and $q(z) = y$.
+\end{enumerate}
+\end{definition}
+
+Note that $\Joint(f, g, \sigma, \tau) \iff \Joint(g, f, \tau, \sigma)$ by swapping the two factors.
+
+\begin{lemma}[Pullback of relative connected epimorphisms]\label{lem:pull-rel}
+Let $f \in \CEpi(B, A)$ satisfy $\Rel(f)$, and let $g \in \GEpi(C, A)$. Suppose $D$ is a graph with $p \in \GEpi(D, B)$ and $q \in \GEpi(D, C)$ such that $f \circ p = g \circ q$, $z \mapsto (p(z), q(z))$ is injective, every compatible pair $(x, y)$ with $f(x) = g(y)$ is realized as $(p(z), q(z))$, and $(p(z) \adj_B p(w) \land q(z) \adj_C q(w)) \implies z \adj_D w$. Then $\Has(q, \mathrm{con})$.
+\end{lemma}
+
+\begin{proof}
+First verify that $q$ has connected fibers. Fix $y \in V(C)$ and let $P$ be a predicate on $V(D)$ invariant across edges of $D$ inside $q^{-1}(y)$. Define $T(x) \equiv \exists z \in V(D),\, p(z) = x \land q(z) = y \land P(z)$. By joint injectivity, $T(p(z)) \iff P(z)$ whenever $q(z) = y$. If $x \adj_B x'$ with $f(x) = f(x') = g(y)$, realize $(x, y)$ and $(x', y)$ as $(p(u), q(u))$ and $(p(v), q(v))$; then $u \adj_D v$ (as $y \adj_C y$), so $T(x) \iff P(u) \iff P(v) \iff T(x')$. Connectedness of $f^{-1}(g(y))$ gives $T(p(z)) \iff T(p(w))$, hence $P(z) \iff P(w)$, for all $z, w \in q^{-1}(y)$. Thus $q \in \CEpi(D, C)$.
+
+To verify $\Rel(q)$, let $\ell : Q \to V(C)$ be fine with modulus $\delta > 0$, let $r > 0$, and let $\alpha \subseteq Q \times V(D)$ satisfy $\Guard(q, \ell, \alpha, r)$. Define $\beta \subseteq Q \times V(B)$ by $\beta(t, x) \iff \exists w \in V(D),\, \alpha(t, w) \land p(w) = x$. If $\beta(t, x)$ is witnessed by $w$ and $d(t, t') < r$, then $\ell(t') = q(w)$, so $g(\ell(t')) = g(q(w)) = f(p(w)) = f(x)$; and if $\beta(t', x')$ is witnessed by $w'$, guardedness of $\alpha$ gives $w' = w$, hence $x' = p(w) = x$. Thus $\Guard(f, g \circ \ell, \beta, r)$. Since $g \circ \ell$ is fine with modulus $\delta$, $\Rel(f)$ provides a fine lift $k : Q \to V(B)$ of $g \circ \ell$ (with some modulus $\eta > 0$) extending $\beta$. For each $t \in Q$, since $f(k(t)) = g(\ell(t))$, choose $v(t) \in V(D)$ with $p(v(t)) = k(t)$ and $q(v(t)) = \ell(t)$. Then $v$ is fine with modulus $\min(\eta, \delta)$, satisfies $q \circ v = \ell$, and whenever $\alpha(t, w)$ holds we have $p(v(t)) = k(t) = p(w)$ and $q(v(t)) = \ell(t) = q(w)$, so $v(t) = w$ by joint injectivity.
+\end{proof}
+
+\begin{lemma}[Factoring between covers]\label{lem:between-covers}
+Let $C = (E_C, r_C)$ and $D = (E_D, r_D)$ be covers of a graph $A$, and let $g : C \to D$ be a cover map over $\id_{V(A)}$. Then $(E_C, g)$ is a cover of $E_D$, and if $C$ is flat over $A$, then $(E_C, g)$ is flat over $E_D$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:covers-basic}(iii) applied to $f = \id_A$, $g$ is surjective and edge-preserving. Given $x \in V(E_C)$ and $y \in V(E_D)$ with $g(x) \adj_{E_D} y$, we have $r_C(x) = r_D(g(x)) \adj_A r_D(y)$, so unique lifting in $C$ produces a unique $u \in V(E_C)$ with $x \adj_{E_C} u$ and $r_C(u) = r_D(y)$. Since $g(u)$ and $y$ are both adjacent to $g(x)$ in $E_D$ and project to $r_D(y)$, unique lifting in $D$ yields $g(u) = y$. Uniqueness of $u$ follows because any $z$ with $x \adj_{E_C} z$ and $g(z) = y$ satisfies $r_C(z) = r_D(y)$.
+
+If $C$ is flat over $A$ and $x \adj_{E_C} y \adj_{E_C} z$ with $g(x) \adj_{E_D} g(z)$, then $r_C(x) = r_D(g(x)) \adj_A r_D(g(z)) = r_C(z)$, so flatness of $C$ gives $x \adj_{E_C} z$.
+\end{proof}
+
+\begin{lemma}[Joint factorizations for generators]\label{lem:joint-gen}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item If $f \in \CEpi(B, A)$ and $g \in \CEpi(C, A)$ satisfy $\Rel(f)$ and $\Rel(g)$, then $\Joint(f, g, \mathrm{con}, \mathrm{con})$.
+  \item If $f \in \CEpi(B, A)$ satisfies $\Rel(f)$ and $C$ is a flat cover of $A$, then $\Joint(f, \proj(C), \mathrm{con}, \mathrm{cov})$.
+  \item If $C$ and $D$ are flat covers of $A$, then $\Joint(\proj(C), \proj(D), \mathrm{cov}, \mathrm{cov})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The fiber product $R(x, y) \iff f(x) = g(y)$ is a span between $B$ and $C$. Let $D$ be the graph of $R$ (\cref{lem:span}) with projections $p, q$. Applying \cref{lem:pull-rel} in both directions gives $\Has(p, \mathrm{con})$ and $\Has(q, \mathrm{con})$. Joint injectivity, realization of every compatible pair, and $f \circ p = g \circ q$ hold by definition.
+
+(ii) Take the pullback cover $U = f^* C$ of $B$ (\cref{lem:covers-basic}(iii)) with $p = \proj(U)$ and $q = \mathrm{pr}_2 \in \GEpi(E_U, E_C)$ (which is a graph epimorphism by the last assertion of \cref{lem:covers-basic}(iii) applied to the cover map $\mathrm{pr}_2 : U \to C$ over $f$). If $(b_1, c_1) \adj_{E_U} (b_2, c_2) \adj_{E_U} (b_3, c_3)$ and $b_1 \adj_B b_3$, then $r_C(c_1) = f(b_1) \adj_A f(b_3) = r_C(c_3)$, so flatness of $C$ gives $c_1 \adj_{E_C} c_3$, hence $(b_1, c_1) \adj_{E_U} (b_3, c_3)$. Thus $U$ is flat, giving $\Has(p, \mathrm{cov})$. \Cref{lem:pull-rel} gives $\Has(q, \mathrm{con})$.
+
+(iii) Form the fiber-product sheeted graph $C \times_A D$ on $\{(x, y) \in V(E_C) \times V(E_D) : r_C(x) = r_D(y)\}$ with coordinatewise adjacency and projection $(x, y) \mapsto r_C(x)$ (unique one-edge lifting holds coordinatewise). Given a compatible pair $(x, y)$, let $U$ be the connected component of $(x, y)$ in $C \times_A D$; by \cref{lem:covers-basic}(ii), $U$ is a cover of $A$, and flatness of $C$ and $D$ directly implies flatness of $U$. The coordinate projections $p : U \to C$ and $q : U \to D$ are cover maps over $\id_{V(A)}$, so by \cref{lem:between-covers} they are flat covers of $E_C$ and $E_D$.
+\end{proof}
+
+\begin{theorem}[Amalgamation of admissible maps]\label{thm:amalgamate}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item For any $f \in \GEpi(B, A)$ and $g \in \GEpi(C, A)$ with $\Has(f, \sigma)$ and $\Has(g, \tau)$, we have $\Joint(f, g, \sigma, \tau)$.
+  \item If $f \in \GEpi(B, A)$ and $g \in \GEpi(C, A)$ are admissible, there exist a graph $D$ with $|V(D)| \le |V(B)| \cdot |V(C)|$ and admissible maps $p \in \GEpi(D, B)$, $q \in \GEpi(D, C)$ such that $f \circ p = g \circ q$.
+  \item If $f \in \GEpi(B, A)$ is admissible, $e \in \CEpi(C, A)$ satisfies $\Rel(e)$, and $x \in V(B)$, $y \in V(C)$ satisfy $f(x) = e(y)$, then there exist a graph $D$, $t \in \CEpi(D, B)$ with $\Rel(t)$, an admissible $u \in \GEpi(D, C)$, and $z \in V(D)$ such that $f \circ t = e \circ u$, $t(z) = x$, and $u(z) = y$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) First note the pasting property: if $e \in \GEpi(B', B)$, $\Joint(f, g, \sigma, \kappa)$, and $\Joint(e, p, \tau, \kappa)$ for every graph $T$ and every $p \in \GEpi(T, B)$ with $\Has(p, \kappa)$, then $\Joint(f \circ e, g, \sigma \bullet \tau, \kappa)$. Indeed, given $f(e(x)) = g(y)$, pick $(T, p, q)$ from $\Joint(f, g, \sigma, \kappa)$ realizing $(e(x), y)$ as $(p(z), q(z))$, and then pick $(U, r, s)$ from $\Joint(e, p, \tau, \kappa)$ realizing $(x, z)$ as $(r(w), s(w))$. Then $(U, r, q \circ s)$ satisfies $f \circ e \circ r = f \circ p \circ s = g \circ q \circ s$, $\Has(r, \kappa)$, $\Has(q \circ s, \sigma \bullet \tau)$, realizes $(x, y)$ at $w$, and is jointly injective: if $r(a) = r(b)$ and $q(s(a)) = q(s(b))$, then $p(s(a)) = e(r(a)) = e(r(b)) = p(s(b))$, so joint injectivity of $(p, q)$ gives $s(a) = s(b)$, and joint injectivity of $(r, s)$ gives $a = b$.
+
+By induction on $\sigma$ using \cref{lem:joint-gen} and pasting, $\Joint(f, e, \sigma, \mathrm{con})$ whenever $\Rel(e)$ and $\Has(f, \sigma)$, and $\Joint(f, \proj(C), \sigma, \mathrm{cov})$ whenever $\Flat(C)$ and $\Has(f, \sigma)$. A second induction on $\sigma$ using these two cases and pasting yields $\Joint(f, g, \sigma, \tau)$ in general.
+
+(ii) Pick any $x \in V(B)$ and choose $y \in V(C)$ with $g(y) = f(x)$. Apply (i); joint injectivity gives $|V(D)| \le |V(B) \times V(C)| = |V(B)| \cdot |V(C)|$.
+
+(iii) Apply (i) with $g = e$ and $\tau = \mathrm{con}$ at $(x, y)$.
+\end{proof}
+
+\subsection{Existence of a generic admissible sequence}
+
+Fix a graph $A$ and $k \in \N$. Consider the finite set of \emph{tables}
+\[
+  \mathrm{Table}(A, k) \;=\; \bigsqcup_{n = 0}^{k} \bigl(\mathcal{P}(\{1, \dots, n\}^2) \times V(A)^n\bigr).
+\]
+Every vertex map $f : V(B) \to V(A)$ with $|V(B)| \le k$ produces a table by choosing a bijection $\{1, \dots, |V(B)|\} \xrightarrow{\sim} V(B)$ and pulling back both $\adj_B$ and $f$. If two maps $f : V(B) \to V(A)$ and $g : V(C) \to V(A)$ produce the same table, composing the bijections yields a graph isomorphism $\varphi : B \xrightarrow{\sim} C$ with $g \circ \varphi = f$. Note that any graph isomorphism $\varphi : B \xrightarrow{\sim} C$ is in $\CEpi(B, C)$ with edge-preserving section $\varphi^{-1}$, hence satisfies $\Core(\varphi)$ and is admissible.
+
+\begin{lemma}[Bounded domination]\label{lem:bounded}
+For every graph $A$ and $k \in \N$, there exist a graph $D$ and an admissible $p \in \GEpi(D, A)$ such that for every graph $B$ with $|V(B)| \le k$ and every admissible $f \in \GEpi(B, A)$, there exists an admissible $g \in \GEpi(D, B)$ with $f \circ g = p$.
+\end{lemma}
+
+\begin{proof}
+We induct on finite subsets $L \subseteq \mathrm{Table}(A, k)$ to obtain $(D, p)$ with $p$ admissible dominating every admissible $f : B \to A$ with $|V(B)| \le k$ whose table lies in $L$. For $L = \emptyset$, take $(A, \id_A)$. Given $(D, p)$ for $L$ and a new table $t$, if no admissible map with $|V(B)| \le k$ has table $t$, nothing changes. Otherwise pick such a representative $f : B \to A$, apply \cref{thm:amalgamate}(ii) to get $(U, r, s)$ with $r \in \GEpi(U, D)$, $s \in \GEpi(U, B)$ admissible and $p \circ r = f \circ s$, and replace $(D, p)$ by $(U, p \circ r)$. Every map with table in $L$ is still dominated by composing with $r$, and every map $g : C \to A$ with table $t$ factors as $g = f \circ \varphi$ for a graph isomorphism $\varphi : C \xrightarrow{\sim} B$, so $\varphi^{-1} \circ s$ is admissible and satisfies $g \circ (\varphi^{-1} \circ s) = f \circ \varphi \circ \varphi^{-1} \circ s = f \circ s = p \circ r$. Taking $L = \mathrm{Table}(A, k)$ completes the proof.
+\end{proof}
+
+\begin{definition}
+A graph sequence $S = (G_n, \pi^m_n)$ is \emph{generic} (for the class $\Good$) if:
+\begin{enumerate}[label=(\roman*)]
+  \item $|V(G_0)| = 1$;
+  \item $\Good(\pi^m_n)$ for all $m \le n$;
+  \item for every $n \in \N$, every graph $B$, and every admissible $f \in \GEpi(B, G_n)$, there exist $m > n$ and an admissible $g \in \GEpi(G_m, B)$ such that $f \circ g = \pi^n_m$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Existence of a generic sequence]\label{thm:generic-exists}
+There exists a generic graph sequence $S = (G_n, \pi^m_n)$.
+\end{theorem}
+
+\begin{proof}
+Set $G_0$ to be the one-vertex reflexive graph. Given $G_n$, apply \cref{lem:bounded} to $A = G_n$ and $k = n |V(G_n)|$ to obtain a graph $G_{n+1}$ and an admissible bonding map $p_n \in \GEpi(G_{n+1}, G_n)$. Let $S = (G_n, \pi^m_n)$ be the resulting graph sequence. Since $\Good$ contains identities and is closed under composition, $\Good(\pi^m_n)$ for all $m \le n$.
+
+Given $i \in \N$ and an admissible $f \in \GEpi(B, G_i)$, set $n = \max(i, |V(B)|)$. Applying \cref{thm:amalgamate}(ii) to $\pi^i_n$ and $f$ yields a graph $U$ with $|V(U)| \le |V(G_n)| \cdot |V(B)| \le n |V(G_n)|$ and admissible maps $a \in \GEpi(U, G_n)$, $b \in \GEpi(U, B)$ with $\pi^i_n \circ a = f \circ b$. By choice of $p_n$, there exists an admissible $v \in \GEpi(G_{n+1}, U)$ with $a \circ v = p_n$. Then $m = n + 1 > i$ and $g = b \circ v \in \GEpi(G_m, B)$ is admissible with $f \circ g = f \circ b \circ v = \pi^i_n \circ a \circ v = \pi^i_n \circ p_n = \pi^i_m$.
+\end{proof}
+
+\section{Dimension at least two and indecomposability}
+
+\subsection{Clique refinements}
+
+For any graph $A$, define its \emph{clique refinement} $\Refn(A)$ as follows:
+\begin{itemize}
+  \item $V(\Refn(A)) = \{(x, K) : x \in K \subseteq V(A) \text{ and } K \text{ is a clique in } A\}$;
+  \item $(x, K) \adj_{\Refn(A)} (y, L) \iff x \in L \land y \in K$.
+\end{itemize}
+Write $\mathrm{pick}_A(x) = (x, \{x\})$ and, for an edge $x \adj_A y$, $\mathrm{tip}_A(x, y) = (x, \{x, y\})$. Notice that $\mathrm{tip}_A(x, y) \adj_{\Refn(A)} \mathrm{tip}_A(y, x)$, and any two vertices $(x, K), (x, L)$ with the same first coordinate are adjacent in $\Refn(A)$ (fibers are complete). The adjacency relation is reflexive and symmetric; for any edge-invariant predicate $P$ on $\Refn(A)$, we have $P(x, K) \iff P(\mathrm{pick}_A(x))$, and for any edge $x \adj_A y$ we get $P(\mathrm{pick}_A(x)) \iff P(\mathrm{tip}_A(x, y)) \iff P(\mathrm{tip}_A(y, x)) \iff P(\mathrm{pick}_A(y))$, so connectedness of $A$ makes $\Refn(A)$ a graph.
+
+The first projection $d_A : \Refn(A) \to A$, $d_A(x, K) = x$, is a connected epimorphism: it is surjective via $\mathrm{pick}_A$, preserves edges (if $x \in L$ and $y \in K$, then $x, y \in K$, so $x \adj_A y$), lifts edges via $\mathrm{tip}_A$, and has complete (hence joined) fibers.
+
+\begin{lemma}[Walk control and core lifting for clique refinements]\label{lem:refine}
+Let $A$ be a graph.
+\begin{enumerate}[label=(\roman*)]
+  \item If $u \adj_{\Refn(A)} v \adj_{\Refn(A)} w$ in $\Refn(A)$, then $d_A(u) \adj_A d_A(w)$.
+  \item If $u \adj v \adj w \adj z$ in $\Refn(\Refn(A))$, then $d_A(d_{\Refn(A)}(u)) \adj_A d_A(d_{\Refn(A)}(z))$.
+  \item $\Core(d_A)$ holds (and hence $\Good(d_A)$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Write $v = (y, K)$. Then $d_A(u) \in K$ and $d_A(w) \in K$, and $K$ is a clique in $A$.
+
+(ii) By (i) in $\Refn(A)$, $d_{\Refn(A)}(u) \adj_{\Refn(A)} d_{\Refn(A)}(w)$. Since $d_{\Refn(A)}$ preserves edges, $d_{\Refn(A)}(w) \adj_{\Refn(A)} d_{\Refn(A)}(z)$. Applying (i) in $A$ gives $d_A(d_{\Refn(A)}(u)) \adj_A d_A(d_{\Refn(A)}(z))$.
+
+(iii) Use the section $\mathrm{pick}_A$. Given a fine labeling $g : Q \to V(A)$ with modulus $\delta > 0$ and a radius $r > 0$, set $\eta = \min(r, \delta/2) > 0$. For each $p \in Q$, let $K_p = \{g(q) : d(p, q) < \eta\}$. Then $g(p) \in K_p$, and for any $q, q' \in B(p, \eta)$ we have $d(q, q') < 2\eta \le \delta$, so $g(q) \adj_A g(q')$; thus $K_p$ is a clique. Setting $h(p) = (g(p), K_p)$ gives a lift of $g$ that is fine with modulus $\eta$ (if $d(p, q) < \eta$, then $g(p) \in K_q$ and $g(q) \in K_p$). If $g$ is constant on $B(p, r)$, then since $\eta \le r$, $K_p = \{g(p)\}$, so $h(p) = \mathrm{pick}_A(g(p))$.
+\end{proof}
+
+\begin{corollary}[Transitivity and universality of generic sequences]\label{cor:generic-props}
+Let $S = (G_n, \pi^m_n)$ be a generic graph sequence.
+\begin{enumerate}[label=(\roman*)]
+  \item Thread adjacency $\tadj$ is transitive on $P(S)$.
+  \item For every graph $A$, there exist $n \in \N$ and an admissible (hence square-lifting) graph epimorphism $f \in \GEpi(G_n, A)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) Suppose $x \tadj y \tadj z$ in $P(S)$, and fix $n \in \N$. Since $\Good(d_{G_n})$, genericity supplies $m > n$ and $f \in \GEpi(G_m, \Refn(G_n))$ with $d_{G_n} \circ f = \pi^n_m$. Then $f(x_m) \adj f(y_m) \adj f(z_m)$, so \cref{lem:refine}(i) gives $x_n = d_{G_n}(f(x_m)) \adj_{G_n} d_{G_n}(f(z_m)) = z_n$.
+
+(ii) Since $|V(G_0)| = 1$, the unique map $p : A \to G_0$ is a connected epimorphism (its single fiber is $A$, which is connected) and admits an edge-preserving constant section (picking any vertex of $A$). Thus $\Core(p)$, so $\Good(p)$. By genericity, there exist $n > 0$ and an admissible $f \in \GEpi(G_n, A)$.
+\end{proof}
+
+\subsection{The lower bound \texorpdfstring{$\dim(X(S)) \ge 2$}{dim(X(S)) >= 2}}
+
+We first prove the classical fact $\dim(Q) \ge 2$ directly so the proof is self-contained.
+
+\begin{lemma}[Dimension of the unit square]\label{lem:square-dim}
+$\dim(Q) \ge 2$, i.e.\ $\dim(Q) \le 1$ is false.
+\end{lemma}
+
+\begin{proof}
+Consider the three closed sets $K_0 = \{(x, y) \in Q : x = 0\}$, $K_1 = \{(x, y) \in Q : y = 0\}$, and $K_2 = \{(x, y) \in Q : x = 1 \text{ or } y = 1\}$. Since $K_0 \cap K_1 \cap K_2 = \emptyset$, the open sets $U_i = Q \setminus K_i$ ($i = 0, 1, 2$) cover $Q$. Suppose for contradiction that $\{V_1, \dots, V_m\}$ is an open refinement of $\{U_0, U_1, U_2\}$ of order at most~$2$. For each $j$, pick a color $\gamma(j) \in \{0, 1, 2\}$ with $V_j \subseteq U_{\gamma(j)}$.
+
+Let $\delta > 0$ be a Lebesgue number for $\{V_j\}$ on the compact metric space $Q$, and define closed subsets $F_j = \{p \in Q : \dist(p, Q \setminus V_j) \ge \delta/2\}$ (with $F_j = Q$ if $V_j = Q$). Then $F_j \subseteq V_j$ and $\bigcup_{j=1}^m F_j = Q$. Because every triple of distinct $F_i, F_j, F_k$ has empty intersection, the continuous function $p \mapsto \max(\dist(p, F_i), \dist(p, F_j), \dist(p, F_k))$ attains a strictly positive minimum $\eta_{ijk} > 0$ on $Q$ whenever $F_i, F_j, F_k$ are all nonempty. Let $\eta > 0$ be the minimum of these $\eta_{ijk}$ (or $\eta = 1$ if no such nonempty triple exists). Then no subset of $Q$ of diameter less than $\eta$ meets three distinct $F_j$.
+
+Choose an integer $N > 2/\eta$ and triangulate $Q$ into $2N^2$ triangles by subdividing $Q$ into an $N \times N$ grid of squares of side $1/N$ and drawing the diagonal from $(i/N, j/N)$ to $((i+1)/N, (j+1)/N)$ in each square. Every triangle has sup-diameter $1/N < \eta$. For each grid vertex $v$, choose an index $j(v)$ with $v \in F_{j(v)}$ and set $c(v) = \gamma(j(v)) \in \{0, 1, 2\}$. For any triangle $\tau$, its three vertices cannot have three distinct indices $j(v)$, so at least two share the same index and hence the same color; thus no triangle carries all three colors $\{0, 1, 2\}$.
+
+Call an edge of the triangulation a \emph{$\{0, 1\}$-edge} if its endpoints receive colors $0$ and $1$, and double-count pairs $(\tau, e)$ where $\tau$ is a triangle and $e$ is a $\{0, 1\}$-edge of $\tau$. On the one hand, since no triangle has all three colors, each triangle has either $0$ or $2$ such edges, so the total count is even. On the other hand, every interior edge lies in $2$ triangles and every boundary edge lies in $1$, so the total count has the same parity as the number of $\{0, 1\}$-edges on $\partial Q$. Because $v \in F_{j(v)} \subseteq Q \setminus K_{c(v)}$, vertices on $K_0$ avoid color $0$, vertices on $K_1$ avoid color $1$, and vertices on $K_2$ avoid color $2$. In particular:
+\begin{itemize}
+  \item no boundary edge along $x = 0$ or $y = 0$ is a $\{0, 1\}$-edge;
+  \item the path $(0, 1) \to (1, 1) \to (1, 0)$ along the top and right edges uses only colors $\{0, 1\}$, starts at $c(0, 1) = 1$ (since $(0, 1) \in K_0 \cap K_2$), and ends at $c(1, 0) = 0$ (since $(1, 0) \in K_1 \cap K_2$), so it changes color—and hence contains a $\{0, 1\}$-edge—an odd number of times.
+\end{itemize}
+Thus the total count is odd, a contradiction.
+\end{proof}
+
+\begin{lemma}[Discretizing open covers of the square]\label{lem:square-test}
+For every finite open cover $\{U_1, \dots, U_k\}$ of $Q$, there exist a graph $A$ and a fine labeling $g : Q \to V(A)$ such that for every $p \in Q$ there is $i \in \{1, \dots, k\}$ with
+\[
+  g(p) \adj_A g(q) \;\implies\; q \in U_i.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\delta > 0$ be a Lebesgue number for $\{U_i\}$. By compactness of $Q$, cover $Q$ by finitely many open balls $B(x, \delta/6)$ with $x \in t$ ($t \subseteq Q$ finite, nonempty since $(0,0) \in Q$), and choose $g : Q \to t$ with $d(p, g(p)) < \delta/6$ for all $p \in Q$. Define $x \adj_A y$ on $V(A) = t$ by $d(x, y) < \delta/2$. This relation is reflexive and symmetric, and $g$ is fine with modulus $\delta/6$ because $d(p, q) < \delta/6$ implies $d(g(p), g(q)) < \delta/6 + \delta/6 + \delta/6 = \delta/2$.
+
+To check connectedness of $A$, let $P$ be an edge-invariant predicate on $t$. For every $a \in t$, $d(a, g(a)) < \delta/6 < \delta/2$, so $P(a) \iff P(g(a))$. The set $\{p \in Q : P(g(p))\}$ is clopen in $Q$ (since $d(p, q) < \delta/6 \implies g(p) \adj_A g(q) \implies P(g(p)) \iff P(g(q))$), hence empty or all of $Q$ by connectedness of $Q$; thus $P$ is constant on $t$.
+
+Finally, for any $p \in Q$, choose $i$ with $B(p, \delta) \subseteq U_i$. If $g(p) \adj_A g(q)$, then $d(p, q) \le d(p, g(p)) + d(g(p), g(q)) + d(g(q), q) < \delta/6 + \delta/2 + \delta/6 = 5\delta/6 < \delta$, so $q \in U_i$.
+\end{proof}
+
+\begin{theorem}[Dimension lower bound]\label{thm:dim-ge-two}
+Let $S = (G_n, \pi^m_n)$ be a graph sequence with $\tadj$ transitive. Assume that $\Lifts(\pi^n_{n+1})$ for all $n \in \N$, and that every graph $A$ admits some $n \in \N$ and $f \in \GEpi(G_n, A)$ with $\Lifts(f)$. Then $\dim(X(S)) \ge 2$. In particular, $X(S)$ is nondegenerate.
+\end{theorem}
+
+\begin{proof}
+First, given any fine labeling $g : Q \to V(G_n)$, we lift it to a map $\ell : Q \to P(S)$ such that $p \mapsto \ell(p)_k$ is fine in $G_k$ for every $k \in \N$ and $\ell(p)_n = g(p)$. Inductively using $\Lifts(\pi^j_{j+1})$, choose fine labelings $a_j : Q \to V(G_j)$ for all $j \ge n$ with $a_n = g$ and $\pi^j_{j+1} \circ a_{j+1} = a_j$. By induction, $\pi^i_j \circ a_j = a_i$ for all $n \le i \le j$. Define $\ell(p)_i = \pi^i_{\max(n, i)}(a_{\max(n, i)}(p))$. Compatibility of $\ell(p)$ follows from functoriality of $\pi$, each coordinate $p \mapsto \ell(p)_i$ is fine because $\pi^i_{\max(n, i)}$ preserves edges, and $\ell(p)_n = a_n(p) = g(p)$.
+
+Second, for any such $\ell : Q \to P(S)$, the composite $F = q \circ \ell : Q \to X(S)$ is continuous. Fix $p \in Q$ and an open neighborhood $U \subseteq X(S)$ of $F(p)$. The open set $W = \bigl((P(S) \setminus \{\ell(p)\}) \times P(S)\bigr) \cup (P(S) \times q^{-1}(U))$ contains all adjacent pairs in $P(S)^2$ (since $x = \ell(p)$ and $x \tadj y$ imply $q(y) = q(\ell(p)) \in U$). By \cref{lem:threads}(v), there exists $m \in \N$ such that $x_m \adj_{G_m} y_m \implies (x, y) \in W$. Since $z \mapsto \ell(z)_m$ is fine with some modulus $\delta > 0$, any $z \in Q$ with $d(p, z) < \delta$ satisfies $\ell(p)_m \adj_{G_m} \ell(z)_m$, hence $(\ell(p), \ell(z)) \in W$, and therefore $F(z) \in U$.
+
+Now suppose for contradiction that $\dim(X(S)) \le 1$. To contradict \cref{lem:square-dim}, let $\{U_1, \dots, U_k\}$ be any finite open cover of $Q$. By \cref{lem:square-test}, choose a graph $A$ and fine $g : Q \to V(A)$ such that for every $p \in Q$ there is $i$ with $g(p) \adj_A g(q) \implies q \in U_i$. Choose $n \in \N$ and $f \in \GEpi(G_n, A)$ with $\Lifts(f)$. Lift $g$ through $f$ to a fine $a : Q \to V(G_n)$ with $f \circ a = g$, and then lift $a$ to compatible fine labels $\ell : Q \to P(S)$ with $\ell(p)_n = a(p)$. Let $F = q \circ \ell : Q \to X(S)$, which is continuous.
+
+For each $i \in \{1, \dots, k\}$, define $W_i = X(S) \setminus F(Q \setminus U_i)$. Since $Q \setminus U_i$ is compact and $X(S)$ is Hausdorff, each $W_i$ is open. We claim $\bigcup_{i=1}^k W_i = X(S)$. If $x \notin F(Q)$, then $x \in W_i$ for any $i$ (and $k \ge 1$ since $Q$ is nonempty). If $x = F(p)$, pick $i$ such that $g(p) \adj_A g(q) \implies q \in U_i$. If $F(p) = F(q)$ for some $q \in Q$, then $\ell(p) \tadj \ell(q)$, so $a(p) \adj_{G_n} a(q)$, hence $g(p) = f(a(p)) \adj_A f(a(q)) = g(q)$, forcing $q \in U_i$. Thus $F(p) \in W_i$.
+
+Since $\dim(X(S)) \le 1$, $\{W_i\}$ admits a finite open refinement $\{V_j\}_{j=1}^m$ of order at most~$2$. Then $\{F^{-1}(V_j)\}_{j=1}^m$ is a finite open cover of $Q$ of order at most~$2$, and if $V_j \subseteq W_i$, then $F^{-1}(V_j) \subseteq F^{-1}(W_i) \subseteq U_i$. This contradicts \cref{lem:square-dim}. Finally, any one-point space has $\dim \le 0 \le 1$, so $X(S)$ is nondegenerate.
+\end{proof}
+
+\subsection{Localized four-cycle double covers and indecomposability}
+
+A graph sequence $S = (G_n, \pi^m_n)$ has \emph{localized two-sheeted colorings} if for every $n \in \N$ and every $a \in V(G_n)$, there exist $m \ge n$ and a function $c : V(G_m) \to \{0, 1\}$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item for all $u, v \in V(G_m)$, if $u \adj_{G_m} v$ and $\pi^n_m(u) \neq a$, then $c(u) = c(v)$;
+  \item for every $b \in V(G_n)$ and $i \in \{0, 1\}$, there exists $u \in V(G_m)$ with $\pi^n_m(u) = b$ and $c(u) = i$.
+\end{enumerate}
+
+\begin{lemma}[Flat localized four-cycle double covers]\label{lem:cycle-cover}
+Every generic graph sequence $S = (G_n, \pi^m_n)$ has localized two-sheeted colorings.
+\end{lemma}
+
+\begin{proof}
+Let $A$ be a graph and fix $a \in V(A)$. Equip $\Z/4\Z = \{0, 1, 2, 3\}$ with the reflexive four-cycle relation $E_4(i, j) \iff (i = j \lor i + 1 = j \lor j + 1 = i)$. Define the sheet-transport map $\mathrm{go} : (\Z/4\Z)^2 \times \{0, 1\} \to \{0, 1\}$ by
+\[
+  \mathrm{go}(i, j, s) \;=\; \begin{cases} 1 - s & \text{if } \{i, j\} = \{1, 2\}, \\ s & \text{otherwise.} \end{cases}
+\]
+Clearly $\mathrm{go}(j, i, \mathrm{go}(i, j, s)) = s$. Moreover, for every triple $i, j, k \in \Z/4\Z$ with $E_4(i, j)$, $E_4(j, k)$, and $E_4(i, k)$, we have
+\begin{equation}\label{eq:triangle-go}
+  \mathrm{go}(j, k, \mathrm{go}(i, j, s)) \;=\; \mathrm{go}(i, k, s).
+\end{equation}
+Indeed, if $i, j, k$ are pairwise distinct then they cannot form a triangle in the four-cycle; if any two of $i, j, k$ coincide, \eqref{eq:triangle-go} holds immediately from reversibility and $\mathrm{go}(i, i, s) = s$.
+
+Call an edge $(i, j)$ \emph{plain} if $E_4(i, j)$ and $\mathrm{go}(i, j, s) = s$ for all $s$. Every $i \in \Z/4\Z$ reaches $0$ in at most two plain steps: $0 \to 0 \to 0$, $1 \to 0 \to 0$, $2 \to 3 \to 0$, and $3 \to 0 \to 0$.
+
+Define $\mathrm{tag}_a : V(A) \times \Z/4\Z \to \Z/4\Z$ by $\mathrm{tag}_a(b, i) = i$ if $b = a$ and $0$ otherwise. Define a graph $H_a$ on $V(A) \times \Z/4\Z$ by
+\[
+  (b, i) \adj_{H_a} (b', j) \;\iff\; b \adj_A b' \;\land\; E_4(\mathrm{tag}_a(b, i), \mathrm{tag}_a(b', j)).
+\]
+This is reflexive and symmetric, and for any predicate $P$ on $V(H_a)$ invariant across edges whose $\mathrm{tag}_a$-values form a plain pair, we have $P(b, i) \iff P(b, 0)$ for all $b, i$ (using the plain path to $0$ when $b = a$, and the single plain edge $(b, i) \adj (b, 0)$ when $b \neq a$), and $P(b, 0) \iff P(b', 0)$ whenever $b \adj_A b'$ (since $\mathrm{tag}_a(b, 0) = \mathrm{tag}_a(b', 0) = 0$ is plain). By connectedness of $A$, $P$ is constant on $V(H_a)$. In particular, $H_a$ is connected.
+
+The first projection $d_a : H_a \to A$, $d_a(b, i) = b$, is a connected epimorphism (its fibers are connected by the plain-path argument above, and $b \mapsto (b, 0)$ is an edge-preserving section lifting edges), so $\Core(d_a)$ and hence $\Good(d_a)$ by \cref{lem:core-rel}.
+
+Now define a two-sheeted cover $C_a$ of $H_a$ on $V(E_{C_a}) = V(H_a) \times \{0, 1\}$ with projection $r_a(x, s) = x$ and adjacency
+\[
+  (x, s) \adj (y, t) \;\iff\; x \adj_{H_a} y \;\land\; \mathrm{go}(\mathrm{tag}_a(x), \mathrm{tag}_a(y), s) = t.
+\]
+Reversibility of $\mathrm{go}$ and $\mathrm{go}(i, i, s) = s$ make this reflexive and symmetric. To check connectedness, let $P$ be edge-invariant on $V(E_{C_a})$. For each fixed $s \in \{0, 1\}$, the plain-path argument shows $x \mapsto P(x, s)$ is constant on $V(H_a)$. Moreover, $((a, 1), s) \adj ((a, 2), 1 - s)$ is an edge of $E_{C_a}$, so $P((a, 1), s) \iff P((a, 2), 1 - s)$. Hence $P$ is constant on $V(E_{C_a})$. Surjectivity and unique one-edge lifting for $r_a$ are immediate from the definition of $\mathrm{go}$, so $C_a$ is a cover of $H_a$. By~\eqref{eq:triangle-go}, $C_a$ is flat.
+
+Now apply this construction to $A = G_n$ and $a \in V(G_n)$. The composite $d_a \circ \proj(C_a) \in \GEpi(E_{C_a}, G_n)$ is admissible. By genericity of $S$, there exist $m > n$ and $u \in \GEpi(G_m, E_{C_a})$ with $d_a \circ \proj(C_a) \circ u = \pi^n_m$. Define $c : V(G_m) \to \{0, 1\}$ by $c(z) = \mathrm{pr}_2(u(z))$.
+\begin{itemize}
+  \item If $x \adj_{G_m} y$ and $\pi^n_m(x) \neq a$, then the first coordinate of $r_a(u(x))$ differs from $a$, so $\mathrm{tag}_a(r_a(u(x))) = 0$, and therefore $\mathrm{go}(0, \cdot, c(x)) = c(x)$, giving $c(y) = c(x)$.
+  \item For any $b \in V(G_n)$ and $i \in \{0, 1\}$, surjectivity of $u$ supplies $z \in V(G_m)$ with $u(z) = ((b, 0), i)$, so $\pi^n_m(z) = b$ and $c(z) = i$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Indecomposability]\label{thm:indecomp}
+Let $S = (G_n, \pi^m_n)$ be a graph sequence with $\tadj$ transitive and localized two-sheeted colorings. Then $X(S)$ is indecomposable.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $X(S) = A \cup B$ for two proper subcontinua $A, B \subsetneq X(S)$. Then $B$ is closed, connected, and proper, and $V = X(S) \setminus A$ is a nonempty open subset contained in $B$. Pick $v \in V$ and $w \in X(S) \setminus B$, and choose threads $y, x \in P(S)$ with $q(y) = v$ and $q(x) = w$.
+
+By \cref{lem:threads}(iv), choose $j \in \N$ such that $z_j = x_j \implies q(z) \notin B$, and then choose $n \ge j$ such that $z_n = y_n \implies q(z) \in V$. By localized two-sheeted colorings, choose $m \ge n$ and $c : V(G_m) \to \{0, 1\}$ such that $u \adj_{G_m} v$ and $\pi^n_m(u) \neq x_n$ imply $c(u) = c(v)$, and both colors appear above $y_n$.
+
+For $i \in \{0, 1\}$, set $C_i = q(\{z \in P(S) : c(z_m) = i\})$. Because $q$ is closed (\cref{thm:quotient}) and $z \mapsto c(z_m)$ is continuous into a discrete space, $C_0$ and $C_1$ are closed, and clearly $B \subseteq X(S) = C_0 \cup C_1$. For each $i \in \{0, 1\}$, choose $u \in V(G_m)$ with $\pi^n_m(u) = y_n$ and $c(u) = i$, and lift $u$ to a thread $z \in P(S)$ with $z_m = u$ (\cref{lem:threads}(ii)). Then $z_n = \pi^n_m(u) = y_n$, so $q(z) \in V \subseteq B$ and $q(z) \in C_i$. Thus $B$ meets both $C_0$ and $C_1$.
+
+By connectedness of $B$, there exists a point in $B \cap C_0 \cap C_1$, witnessed by threads $p, r \in P(S)$ with $c(p_m) = 0$, $c(r_m) = 1$, $q(p) = q(r) \in B$. Then $p_m \adj_{G_m} r_m$. Moreover, $\pi^n_m(p_m) \neq x_n$: otherwise $p_n = x_n$, hence $p_j = x_j$ and $q(p) \notin B$, a contradiction. Therefore $0 = c(p_m) = c(r_m) = 1$, a contradiction.
+\end{proof}
+
+\section{Homogeneity via back-and-forth on marked cliques}
+
+\subsection{Approximate back-and-forth on marked classes}
+
+Let $S = (G_n, \pi^m_n)$ be a graph sequence with $\tadj$ transitive. For a thread $x \in P(S)$ and $n \in \N$, define the \emph{marked set}
+\[
+  \Mark(x, n) \;=\; \{z_n \in V(G_n) : z \in P(S) \text{ and } x \tadj z\},
+\]
+and write $\Same(x, n, u, v)$ to mean $u = v \lor (u \in \Mark(x, n) \land v \in \Mark(x, n))$. Note that $x_n \in \Mark(x, n)$, $\Same(x, n)$ is transitive, every projection $\pi^m_n$ ($m \le n$) preserves $\Mark$ and $\Same$, and by transitivity of $\tadj$, $\Same(x, n, u, v) \implies u \adj_{G_n} v$.
+
+\begin{definition}
+For threads $x, y \in P(S)$, a \emph{marked arrow} $a$ from $x$ to $y$ is a triple $(s_a, d_a, f_a)$ with $s_a, d_a \in \N$ and $f_a \in \GEpi(G_{s_a}, G_{d_a})$ such that $f_a(u) = y_{d_a}$ for all $u \in \Mark(x, s_a)$.
+
+Given a marked arrow $a$ from $x$ to $y$ and a marked arrow $b$ from $y$ to $x$, we write $\Back(a, b)$ if:
+\begin{enumerate}[label=(\roman*)]
+  \item $d_b = s_a$ and $d_a < s_b$;
+  \item for all $t, u \in P(S)$ with $u_{d_b} = f_b(t_{s_b})$, we have $\Same(y, d_a, f_a(u_{s_a}), t_{d_a})$.
+\end{enumerate}
+
+A graph sequence $S$ is \emph{flexible} if there exists a property $\mathcal{R}$ of marked arrows such that for all $x, y \in P(S)$ there exists a marked arrow $a$ from $x$ to $y$ with $\mathcal{R}(a)$, and for every marked arrow $a$ from $x$ to $y$ with $\mathcal{R}(a)$ there exists a marked arrow $b$ from $y$ to $x$ with $\mathcal{R}(b)$ and $\Back(a, b)$.
+\end{definition}
+
+\begin{theorem}[Flexibility implies homogeneity]\label{thm:flex-homog}
+If $S = (G_n, \pi^m_n)$ is a flexible graph sequence with $\tadj$ transitive, then $X(S)$ is homogeneous.
+\end{theorem}
+
+\begin{proof}
+First, suppose $a : x \to y$, $b : y \to x$, and $c : x \to y$ satisfy $\Back(a, b)$ and $\Back(b, c)$. Then $d_a < s_b = d_c$. Moreover, for any $t \in P(S)$, we claim
+\begin{equation}\label{eq:back-compat}
+  \Same\bigl(y, d_a,\, f_a(t_{s_a}),\, \pi^{d_a}_{d_c}(f_c(t_{s_c}))\bigr).
+\end{equation}
+Indeed, lift $f_c(t_{s_c})$ to a thread $v \in P(S)$ with $v_{d_c} = f_c(t_{s_c})$, and lift $f_b(v_{s_b})$ to a thread $u \in P(S)$ with $u_{d_b} = f_b(v_{s_b})$. By $\Back(b, c)$, $\Same(x, d_b, u_{d_b}, t_{d_b})$. Since $d_b = s_a$, either $u_{s_a} = t_{s_a}$ or both lie in $\Mark(x, s_a)$, and in either case $f_a(u_{s_a}) = f_a(t_{s_a})$. By $\Back(a, b)$, $\Same(y, d_a, f_a(u_{s_a}), v_{d_a})$, and $v_{d_a} = \pi^{d_a}_{d_c}(v_{d_c}) = \pi^{d_a}_{d_c}(f_c(t_{s_c}))$.
+
+Now suppose $(a_i)_{i \in \N}$ is a sequence of marked arrows $x \to y$ and $(b_i)_{i \in \N}$ is a sequence of marked arrows $y \to x$ such that $\Back(a_i, b_i)$ and $\Back(b_i, a_{i+1})$ for all $i \in \N$. The sequence $d(i) = d_{a_i}$ is strictly increasing (since $d(i) < d(i+1)$). Set $g_i(t) = f_{a_i}(t_{s_{a_i}})$. By~\eqref{eq:back-compat}, transitivity of $\Same$, and downward preservation under $\pi$, we have
+\[
+  \Same\bigl(y, d(i),\, g_i(t),\, \pi^{d(i)}_{d(j)}(g_j(t))\bigr) \qquad \text{for all } i \le j \text{ and } t \in P(S).
+\]
+For each $n \in \N$, let $r(n) = \min\{i \in \N : n \le d(i)\}$ (nonempty since $d(n) \ge n$). Then $r$ is monotone and $r(d(i)) = i$. Define $F_n(t) = \pi^n_{d(r(n))}(g_{r(n)}(t))$. Then:
+\begin{itemize}
+  \item $F_n$ is continuous (it depends only on the single coordinate $t_{s_{a_{r(n)}}}$);
+  \item $F_n(x) = \pi^n_{d(r(n))}(y_{d(r(n))}) = y_n$ (since $x_{s_{a_i}} \in \Mark(x, s_{a_i})$);
+  \item $t \tadj t' \implies F_n(t) \adj_{G_n} F_n(t')$ (since $f_{a_i}$ and $\pi^n_{d(i)}$ preserve edges);
+  \item for $n \le n'$, projecting the $\Same$-relation between $g_{r(n)}(t)$ and $\pi^{d(r(n))}_{d(r(n'))}(g_{r(n')}(t))$ down to stage $n$ gives $\Same(y, n, F_n(t), \pi^n_{n'}(F_{n'}(t)))$, hence $F_n(t) \adj_{G_n} \pi^n_{n'}(F_{n'}(t))$.
+\end{itemize}
+Thus $F$ is an approximation from $x$ to $y$, and $F_{d(i)}(t) = g_i(t)$.
+
+Symmetrically, $(b_i)$ yields an approximation $G$ from $y$ to $x$ with $G_{d_{b_i}}(t) = f_{b_i}(t_{s_{b_i}})$ (since $d_{b_i} < s_{a_{i+1}} = d_{b_{i+1}}$). Given $t, u \in P(S)$ with $u$ a witness for $G$ at $t$ and any $n \in \N$, set $i = r(n)$, so $n \le d(i)$ and $F_n(u) = \pi^n_{d(i)}(f_{a_i}(u_{s_{a_i}}))$. Using $\Back(a_i, b_i)$, lift $f_{b_i}(t_{s_{b_i}})$ to $v \in P(S)$ with $v_{d_{b_i}} = f_{b_i}(t_{s_{b_i}})$. Because $u$ is a witness for $G$ at $t$ and $d_{b_i} = s_{a_i}$, we have $u_{s_{a_i}} \adj_{G_{s_{a_i}}} G_{d_{b_i}}(t) = f_{b_i}(t_{s_{b_i}}) = v_{s_{a_i}}$, whence $f_{a_i}(v_{s_{a_i}}) \adj_{G_{d(i)}} f_{a_i}(u_{s_{a_i}})$. By $\Back(a_i, b_i)$, we also have $\Same(y, d(i), f_{a_i}(v_{s_{a_i}}), t_{d(i)})$, hence $t_{d(i)} \adj_{G_{d(i)}} f_{a_i}(v_{s_{a_i}})$. Projecting both edges to stage $n$ yields
+\[
+  t_n \;\adj_{G_n}\; \pi^n_{d(i)}(f_{a_i}(v_{s_{a_i}})) \;\adj_{G_n}\; \pi^n_{d(i)}(f_{a_i}(u_{s_{a_i}})) \;=\; F_n(u).
+\]
+For a witness $u$ of $F$ at $t$ and any $n \in \N$, choosing $i$ with $n \le d_{b_i}$ and $G_n(u) = \pi^n_{d_{b_i}}(f_{b_i}(u_{s_{b_i}}))$, the same argument using $\Back(b_i, a_{i+1})$ produces $c \in V(G_n)$ with $t_n \adj_{G_n} c \adj_{G_n} G_n(u)$. Therefore \cref{thm:approx-homeo}(ii) gives a self-homeomorphism of $X(S)$ sending $q(x)$ to $q(y)$. Finally, flexibility allows us to construct such alternating sequences $(a_i), (b_i)$ inductively starting from any $a_0$ with $\mathcal{R}(a_0)$.
+\end{proof}
+
+\subsection{Spare projections and pinned pullbacks}
+
+To show that admissible marked arrows are flexible, we need to lift admissible maps while pinning an entire marked clique to a single chosen vertex. For connected generators, we isolate the following property.
+
+\begin{definition}
+Let $p \in \CEpi(R, A)$, $H \subseteq V(R)$, and $a \in V(A)$. We say $p$ is \emph{spare} for $(H, a)$, written $\Spare(p, H, a)$, if:
+\begin{enumerate}[label=(\roman*)]
+  \item for every $x \in H$ and $y \in V(R)$ with $x \adj_R y$, we have $p(y) = a$;
+  \item for every $y \in V(A)$ and every truth value $K \in \{\mathrm{false}, \mathrm{true}\}$, the subset $\{x \in V(R) : p(x) = y \land (x \in H \implies K)\}$ is joined in $R$;
+  \item there exist a graph $D$, a map $t \in \CEpi(D, A)$ with $\Core(t)$, and an edge-preserving map $i : V(D) \to V(R)$ such that $p \circ i = t$ and $i(V(D)) \cap H = \emptyset$.
+\end{enumerate}
+\end{definition}
+
+Note that $\Spare(p, H, a)$ immediately implies $\Core(p)$: if $s : V(A) \to V(D)$ witnesses $\Core(t)$, then $i \circ s$ witnesses $\Core(p)$.
+
+\begin{theorem}[Pinned pullback]\label{thm:pinned}
+Let $p \in \CEpi(R, A)$ satisfy $\Spare(p, H, a)$, let $f \in \CEpi(B, A)$ satisfy $\Rel(f)$, and let $b \in V(B)$ satisfy $f(b) = a$. Then there exist a graph $E$ and maps $u \in \CEpi(E, R)$, $v \in \CEpi(E, B)$ such that $\Rel(u)$, $\Rel(v)$, $f \circ v = p \circ u$, and $u(z) \in H \implies v(z) = b$ for all $z \in V(E)$.
+\end{theorem}
+
+\begin{proof}
+Consider the relation $R_{\mathrm{pin}} \subseteq V(R) \times V(B)$ given by
+\[
+  R_{\mathrm{pin}}(x, y) \;\iff\; p(x) = f(y) \;\land\; (x \in H \implies y = b).
+\]
+We verify that $R_{\mathrm{pin}}$ is a span:
+\begin{itemize}
+  \item Given $x \adj_R x'$: if $x \in H$ or $x' \in H$, then condition~(i) of $\Spare$ (and symmetry) gives $p(x) = p(x') = a = f(b)$, so $(b, b)$ lifts the edge. Otherwise lift $p(x) \adj_A p(x')$ along $f$ to $y \adj_B y'$; the implication holds vacuously.
+  \item Given $y \adj_B y'$: lift $f(y) \adj_A f(y')$ along $t : D \to A$ (from condition~(iii) of $\Spare$) to $w \adj_D w'$; then $i(w) \adj_R i(w')$ avoid $H$ and satisfy $p(i(w)) = f(y)$, $p(i(w')) = f(y')$.
+  \item For each $x \in V(R)$, the row is $\{b\}$ if $x \in H$ (trivially joined) and $f^{-1}(p(x))$ otherwise (joined since $f \in \CEpi$).
+  \item For each $y \in V(B)$, the column is joined by condition~(ii) of $\Spare$ (with $K \equiv (y = b)$).
+\end{itemize}
+Let $E$ be the graph of $R_{\mathrm{pin}}$ (\cref{lem:span}) with projections $u \in \CEpi(E, R)$ and $v \in \CEpi(E, B)$. Then $f \circ v = p \circ u$ and $u(z) \in H \implies v(z) = b$.
+
+\emph{Proof of $\Rel(u)$.} Let $g : Q \to V(R)$ be fine with modulus $\delta > 0$, let $r > 0$, and let $\alpha \subseteq Q \times V(E)$ satisfy $\Guard(u, g, \alpha, r)$. Define $\beta \subseteq Q \times V(B)$ by
+\[
+  \beta(z, y) \;\iff\; (g(z) \in H \land y = b) \;\lor\; (\exists w \in V(E),\, \alpha(z, w) \land v(w) = y).
+\]
+We verify $\Guard(f, p \circ g, \beta, \min(\delta, r))$. Take $z, z' \in Q$ with $d(z, z') < \min(\delta, r)$ and $\beta(z, y)$:
+\begin{itemize}
+  \item If $g(z) \in H$ and $y = b$, then $g(z) \adj_R g(z')$ (as $d(z, z') < \delta$), so $p(g(z')) = a = f(b) = f(y)$. If $\beta(z', y')$, either $y' = b = y$, or there exists $w'$ with $\alpha(z', w')$ and $v(w') = y'$; in the latter case $d(z', z) < r$ gives $u(w') = g(z) \in H$, forcing $y' = v(w') = b = y$.
+  \item If $\alpha(z, w)$ and $v(w) = y$, then $d(z, z') < r$ gives $u(w) = g(z')$, so $p(g(z')) = p(u(w)) = f(v(w)) = f(y)$. If $\beta(z', y')$, either $g(z') \in H$ and $y' = b$ (then $u(w) \in H$, so $y = v(w) = b = y'$), or there exists $w'$ with $\alpha(z', w')$ and $v(w') = y'$ (then $w' = w$ by guardedness, so $y' = v(w) = y$).
+\end{itemize}
+Since $p \circ g$ is fine with modulus $\delta$, $\Rel(f)$ gives a fine lift $\ell : Q \to V(B)$ of $p \circ g$ (modulus $\eta > 0$) extending $\beta$. Setting $k(z) = (g(z), \ell(z))$ gives a map into $V(E)$ (as $p(g(z)) = f(\ell(z))$ and $g(z) \in H \implies \beta(z, b) \implies \ell(z) = b$) that is fine with modulus $\min(\delta, \eta)$, satisfies $u \circ k = g$, and extends $\alpha$ (when $\alpha(z, w)$ holds, $u(w) = g(z)$ and $v(w) = \ell(z)$).
+
+\emph{Proof of $\Core(v)$ (hence $\Rel(v)$).} Let $s : V(A) \to V(D)$ witness $\Core(t)$. Define $\tilde{s} : V(B) \to V(E)$ by $\tilde{s}(y) = (i(s(f(y))), y)$; this lies in $V(E)$ since $p(i(s(f(y)))) = t(s(f(y))) = f(y)$ and $i(V(D)) \cap H = \emptyset$. Given fine $g : Q \to V(B)$ (modulus $\delta$) and $r > 0$, apply $\Core(t)$ to $f \circ g$ with radius $r$ to get a fine lift $\ell : Q \to V(D)$ (modulus $\eta$). Setting $k(z) = (i(\ell(z)), g(z))$ gives a fine lift of $g$ (modulus $\min(\eta, \delta)$) in $V(E)$. If $g$ is constant on $B(z, r)$, so is $f \circ g$, giving $\ell(z) = s(f(g(z)))$ and hence $k(z) = \tilde{s}(g(z))$.
+\end{proof}
+
+\subsection{Five-cycle reservations and covering listings}
+
+Let $C_5$ be the reflexive five-cycle on $\Z/5\Z$ with adjacency $E_5(i, j) \iff (i = j \lor i + 1 = j \lor j + 1 = i)$. For any graph $D$, the strong product $D \boxtimes C_5$ has vertex set $V(D) \times \Z/5\Z$ and adjacency $(x, i) \adj (y, j) \iff (x \adj_D y \land E_5(i, j))$. Because $C_5$ has diameter~$2$, $D \boxtimes C_5$ is a graph and the projection $\mathrm{pr}_1 : D \boxtimes C_5 \to D$ is a connected epimorphism admitting the edge-preserving section $x \mapsto (x, 0)$, so $\Core(\mathrm{pr}_1)$.
+
+Observe two elementary facts about $C_5$:
+\begin{enumerate}[label=(\alph*)]
+  \item Every clique $L \subseteq \Z/5\Z$ misses the closed neighborhood $\{j : E_5(j, s)\}$ of some \emph{spare color} $s \in \Z/5\Z$: since $C_5$ is triangle-free, $|L| \le 2$; if $L = \{i\}$ take $s = i + 2$, and if $L = \{i, i + 1\}$ take $s = i + 3$.
+  \item For every color $s \in \Z/5\Z$ and every $i \in \Z/5\Z$, there exists $j \in \{s - 1, s + 1\}$ with $E_5(i, j)$, $E_5(j, s)$, and $j \neq s$ (since $s - 1$ and $s + 1$ dominate all of $C_5$).
+\end{enumerate}
+
+\begin{lemma}[Five-cycle reservation]\label{lem:color-reserve}
+For every graph $A$, there exist a graph $R$ and a map $r \in \CEpi(R, A)$ with $\Core(r)$ such that for every clique $H \subseteq V(R)$ and every $x \in H$, there exists $p \in \CEpi(R, A)$ satisfying $\Spare(p, H, r(x))$ and
+\[
+  \forall y \in V(R),\quad p(y) = r(y) \;\lor\; \bigl(p(y) = r(x) \land r(x) \adj_A r(y)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Set $D = \Refn(\Refn(A))$ and $t = d_A \circ d_{\Refn(A)} \in \CEpi(D, A)$. By \cref{lem:core-rel}(ii) and \cref{lem:refine}(iii), $\Core(t)$, and by \cref{lem:refine}(ii), any walk $u_0 \adj_D u_1 \adj_D u_2 \adj_D u_3$ satisfies $t(u_0) \adj_A t(u_3)$. Set $R = D \boxtimes C_5$ and $r = t \circ \mathrm{pr}_1 \in \CEpi(R, A)$; then $\Core(r)$ by \cref{lem:core-rel}(ii).
+
+Now let $H \subseteq V(R)$ be a clique and $x = (o, i_0) \in H$. Then $K = \mathrm{pr}_1(H)$ is a clique in $D$ containing $o$, and $L = \mathrm{pr}_2(H)$ is a clique in $C_5$. By~(a), pick a spare color $s \in \Z/5\Z$ such that $\neg E_5(i, s)$ for all $i \in L$. Write $N(K) = \{d \in V(D) : \exists z \in K,\, d \adj_D z\}$ for the closed neighborhood of $K$, and define $p : V(R) \to V(A)$ by
+\[
+  p(d, i) \;=\; \begin{cases} t(o) & \text{if } d \in N(K) \text{ and } i \neq s, \\ t(d) & \text{otherwise.} \end{cases}
+\]
+Note that $p(d, s) = t(d)$ for all $d \in V(D)$, and $R$ contains the untouched copy $D \times \{s\}$ disjoint from $H$ (since $E_5(s, s)$ holds).
+
+\emph{Edge preservation and perturbation bound.} Suppose $(d, i) \in N(K) \times (\Z/5\Z \setminus \{s\})$ and $(d, i) \adj_R (d', i')$. Pick $z \in K$ with $d \adj_D z$. Since $o, z \in K$, we have the three-edge walk $o \adj_D z \adj_D d \adj_D d'$ in $D$, so $t(o) \adj_A t(d')$. Taking $(d', i') = (d, i)$ yields $t(o) \adj_A t(d)$, proving the perturbation bound (as $r(x) = t(o)$ and $r(d, i) = t(d)$). For general edges, if both endpoints lie in $N(K) \times (\Z/5\Z \setminus \{s\})$, both map to $t(o)$; if neither does, $p$ agrees with $t \circ \mathrm{pr}_1$; if exactly one does, the three-edge walk yields $p(d, i) \adj_A p(d', i')$.
+
+\emph{Connected fibers (with and without $H$).} Fix $b \in V(A)$ and a truth value $\kappa \in \{\mathrm{false}, \mathrm{true}\}$, and let $U = \{w \in V(R) : p(w) = b \land (w \in H \implies \kappa)\}$. Let $P$ be edge-invariant on $U$. Take any $(d, i) \in U$, and choose $j \in \{s - 1, s + 1\}$ with $E_5(i, j)$ using~(b). Because $E_5(j, s)$ and $E_5(s, s)$ hold, no vertex of the form $(d', j)$ or $(d', s)$ lies in $H$, so such vertices belong to $U$ whenever $p$ maps them to $b$.
+\begin{itemize}
+  \item If $d \notin N(K)$, then $t(d) = b$, and $(d, i) \adj (d, j) \adj (d, s)$ is a path in $U$ connecting $(d, i)$ to $(d, s)$.
+  \item If $d \in N(K)$ and $i = s$, then $t(d) = b$ and we are already at $(d, s)$.
+  \item If $d \in N(K)$ and $i \neq s$, then $t(o) = b$. Pick $z \in K$ with $d \adj_D z$. Since $z \in N(K)$ and $j \neq s$, $p(z, j) = t(o) = b$. Since $o \adj_D z$ (both in $K$), $(d, i) \adj (z, j) \adj (o, s)$ is a path in $U$ connecting $(d, i)$ to $(o, s)$.
+\end{itemize}
+Thus every element of $U$ is connected in $U$ to some $(d', s)$ with $t(d') = b$. Since $t \in \CEpi(D, A)$, these are all connected to one another in $D \times \{s\} \subseteq U$. Hence $U$ is joined in $R$.
+
+Taking $\kappa = \mathrm{true}$ gives connected fibers of $p$. Surjectivity and edge-lifting for $p$ follow from those of $t$ on the untouched copy $D \times \{s\}$, so $p \in \CEpi(R, A)$. Finally, $\Spare(p, H, t(o))$ holds: (i) if $w = (d, i) \in H$ and $w \adj_R (d', i')$, then $d \in K$ so $d' \in N(K)$, and $\neg E_5(i, s)$ together with $E_5(i, i')$ forces $i' \neq s$, hence $p(d', i') = t(o)$; (ii) was just proved; and (iii) is witnessed by $(D, t, d \mapsto (d, s))$.
+\end{proof}
+
+Next, we need the flat-cover analogue of a dominating cover realizing every prescription at a single vertex. Say a cover $D$ of $A$ is \emph{rich} for a cover $C$ of $A$ if for all $x \in V(E_D)$ and $y \in V(E_C)$ with $r_D(x) = r_C(y)$, there exists a cover map $g : D \to C$ over $\id_{V(A)}$ with $g(x) = y$.
+
+\begin{lemma}[Flat listing covers]\label{lem:flat-listing}
+For every flat cover $C$ of a graph $A$, there exists a flat cover $D$ of $A$ that is rich for $C$.
+\end{lemma}
+
+\begin{proof}
+Define a sheeted graph $\mathrm{List}(C)$ over $A$ whose vertices are pairs $(a, \tau)$ with $a \in V(A)$ and $\tau : V(E_C) \to V(E_C)$ such that $r_C(\tau(y)) = a$ for all $y \in V(E_C)$ and $\tau$ surjects onto $r_C^{-1}(a)$. Put $(a, \tau) \adj (b, \sigma)$ if $\tau(y) \adj_{E_C} \sigma(y)$ for all $y \in V(E_C)$, with projection $(a, \tau) \mapsto a$.
+
+This set is finite and the relation is reflexive, symmetric, and edge-preserving. To check unique one-edge lifting, given $(a, \tau)$ and $a \adj_A b$, for each $y \in V(E_C)$ unique lifting in $C$ yields a unique $\sigma(y) \in V(E_C)$ with $\tau(y) \adj_{E_C} \sigma(y)$ and $r_C(\sigma(y)) = b$. To see that $\sigma$ surjects onto $r_C^{-1}(b)$, given $w \in r_C^{-1}(b)$, lift $b \adj_A a$ to $w \adj_{E_C} z$ with $r_C(z) = a$; pick $y$ with $\tau(y) = z$, and uniqueness of lifting from $z$ to $b$ forces $\sigma(y) = w$. Thus $\mathrm{List}(C)$ is a sheeted graph over $A$.
+
+Pick any $z_0 \in V(E_C)$ and define $\tau_0(y) = y$ if $r_C(y) = r_C(z_0)$ and $z_0$ otherwise; then $u = (r_C(z_0), \tau_0) \in \mathrm{List}(C)$. Let $D$ be the connected component of $u$ in $\mathrm{List}(C)$; by \cref{lem:covers-basic}(ii), $D$ is a cover of $A$. Since adjacency in $\mathrm{List}(C)$ is defined coordinatewise in $E_C$, flatness of $C$ directly implies flatness of $D$. For any $(a, \tau) \in V(E_D)$ and $w \in V(E_C)$ with $r_C(w) = a$, surjectivity of $\tau$ onto $r_C^{-1}(a)$ supplies $y \in V(E_C)$ with $\tau(y) = w$; then $(b, \sigma) \mapsto \sigma(y)$ is a cover map $D \to C$ over $\id_{V(A)}$ sending $(a, \tau)$ to $w$.
+\end{proof}
+
+\subsection{Pointed extensions and proof of homogeneity}
+
+Let $S = (G_n, \pi^m_n)$ be a generic graph sequence. Notice that if $t \in \GEpi(G_n, A)$ and $f \in \GEpi(B, A)$ are both admissible, then there exist $m > n$ and an admissible $u \in \GEpi(G_m, B)$ such that $f(u(z_m)) = t(z_n)$ for all $z \in P(S)$: apply \cref{thm:amalgamate}(ii) to get $(D, p, q)$ with $t \circ p = f \circ q$, apply genericity to $p$ to get $m > n$ and admissible $v \in \GEpi(G_m, D)$ with $p \circ v = \pi^n_m$, and set $u = q \circ v$.
+
+Given $x \in P(S)$, $n \in \N$, an admissible $t \in \GEpi(G_n, A)$, an admissible $f \in \GEpi(B, A)$, and $b \in V(B)$ with $t(x_n) = f(b)$, say that a \emph{pointed request} succeeds if there exist $m > n$ and an admissible $u \in \GEpi(G_m, B)$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $u(z) = b$ for all $z \in \Mark(x, m)$;
+  \item for every $z \in P(S)$, there exists $v \in V(G_n)$ with $\Same(x, n, v, z_n)$ and $f(u(z_m)) = t(v)$.
+\end{enumerate}
+
+\begin{lemma}[Pointed requests for admissible maps]\label{lem:request}
+Let $S = (G_n, \pi^m_n)$ be a generic graph sequence. Every pointed request for an admissible $f \in \GEpi(B, A)$ succeeds.
+\end{lemma}
+
+\begin{proof}
+First we prepare a reservation above any stage $n$ and thread $x \in P(S)$. By \cref{lem:threads}(vi)(a) (using transitivity from \cref{cor:generic-props}(i)), choose $j \ge n$ such that whenever $y \in P(S)$ has $x \tadj y$ and $y_j \adj_{G_j} b'$, there exists $w \in P(S)$ with $x \tadj w$ and $w_n = \pi^n_j(b')$. Apply \cref{lem:color-reserve} to $G_j$ to obtain $(R, r)$ with $\Core(r)$. By genericity, choose $l > j$ and an admissible $g \in \GEpi(G_l, R)$ with $r \circ g = \pi^j_l$. Let $H = \{g(z) : z \in \Mark(x, l)\} \subseteq V(R)$. Since $\Mark(x, l)$ is a clique (by transitivity of $\tadj$) and $g$ preserves edges, $H$ is a clique containing $g(x_l)$. \Cref{lem:color-reserve} gives $p \in \CEpi(R, G_j)$ with $\Spare(p, H, r(g(x_l))) = \Spare(p, H, x_j)$ and, for every $y \in V(R)$, either $p(y) = r(y)$ or both $p(y) = x_j$ and $x_j \adj_{G_j} r(y)$. In particular, for every $z \in P(S)$, setting $v = \pi^n_j(p(g(z_l)))$, either $v = \pi^n_j(z_j) = z_n$, or $v = x_n \in \Mark(x, n)$ and $x_j \adj_{G_j} z_j$, which by choice of $j$ gives $z_n \in \Mark(x, n)$. Hence
+\begin{equation}\label{eq:prep-same}
+  \Same\bigl(x, n,\, \pi^n_j(p(g(z_l))),\, z_n\bigr) \qquad \text{for all } z \in P(S).
+\end{equation}
+
+We now prove the lemma by structural induction on a factorization shape $\sigma$ witnessing $\Has(f, \sigma)$, generalizing over all $n$ and $t$.
+
+\emph{Case $\sigma = \mathrm{con}$:} Here $f \in \CEpi(B, A)$ satisfies $\Rel(f)$. Prepare $(j, l, R, g, p, H)$ as above. Since $(t \circ \pi^n_j)(x_j) = t(x_n) = f(b)$, \cref{thm:amalgamate}(iii) gives $(D, q, v)$ with $\Rel(q)$, $\Good(v)$, $t \circ \pi^n_j \circ q = f \circ v$, and $d \in V(D)$ with $q(d) = x_j$ and $v(d) = b$. Applying \cref{thm:pinned} to $\Spare(p, H, x_j)$, $\Rel(q)$, and $q(d) = x_j$ gives $(E, r', s')$ with $\Rel(r')$, $\Rel(s')$, $q \circ s' = p \circ r'$, and $r'(w) \in H \implies s'(w) = d$. Since $g$ and $r'$ are admissible, genericity gives $m > l$ and admissible $u_0 \in \GEpi(G_m, E)$ with $r'(u_0(z_m)) = g(z_l)$ for all $z \in P(S)$. Set $u = v \circ s' \circ u_0 \in \GEpi(G_m, B)$. Then $m > n$, $u$ is admissible, for any $z \in \Mark(x, m)$ we have $g(z_l) \in H$ so $s'(u_0(z_m)) = d$ and $u(z_m) = v(d) = b$, and for any $z \in P(S)$ we have
+\[
+  f(u(z_m)) \;=\; t(\pi^n_j(q(s'(u_0(z_m))))) \;=\; t(\pi^n_j(p(r'(u_0(z_m))))) \;=\; t(\pi^n_j(p(g(z_l)))),
+\]
+which combines with~\eqref{eq:prep-same}.
+
+\emph{Case $\sigma = \mathrm{cov}$:} Here $f = \proj(C)$ for a flat cover $C$ of $A$. Prepare $(j, l, R, g, p, H)$ as above. By \cref{lem:flat-listing}, choose a flat cover $D$ of $A$ rich for $C$. The map $t \circ \pi^n_j \circ p \circ g \in \GEpi(G_l, A)$ and $\proj(D)$ are both admissible, so there exist $m > l$ and admissible $u_0 \in \GEpi(G_m, E_D)$ with $r_D(u_0(z_m)) = t(\pi^n_j(p(g(z_l))))$ for all $z \in P(S)$. For any $z \in P(S)$ with $x \tadj z$, we have $g(z_l) \in H$, so by condition~(i) of $\Spare$, $p(g(z_l)) = x_j$, giving $r_D(u_0(z_m)) = t(x_n) = r_C(b)$. By richness of $D$ at $u_0(x_m)$ and $b$, choose a cover map $v : D \to C$ over $\id_{V(A)}$ with $v(u_0(x_m)) = b$. By \cref{lem:between-covers}, $(E_D, v)$ is a flat cover of $E_C$, so $u = v \circ u_0 \in \GEpi(G_m, E_C)$ is admissible. For any $w \in \Mark(x, m)$, pick $z \in P(S)$ with $x \tadj z$ and $z_m = w$; then $u_0(w) \adj_{E_D} u_0(x_m)$ and $r_D(u_0(w)) = r_D(u_0(x_m))$, so unique one-edge lifting in $D$ forces $u_0(w) = u_0(x_m)$ and hence $u(w) = v(u_0(x_m)) = b$. For any $z \in P(S)$, $r_C(u(z_m)) = r_D(u_0(z_m)) = t(\pi^n_j(p(g(z_l))))$, which combines with~\eqref{eq:prep-same}.
+
+\emph{Case $\sigma = \sigma_1 \bullet \sigma_2$:} Write $f = f_1 \circ f_2$ with $\Has(f_1, \sigma_1)$ and $\Has(f_2, \sigma_2)$. Since $t(x_n) = f_1(f_2(b))$, the inductive hypothesis for $f_1$ yields $m > n$ and admissible $u_1 \in \GEpi(G_m, \mathrm{cod}(f_2))$ pinning $\Mark(x, m)$ to $f_2(b)$ and matching $f_1 \circ u_1$ to $t$ modulo $\Same(x, n)$. Since $u_1(x_m) = f_2(b)$, the inductive hypothesis for $f_2$ (applied to $u_1$ at stage $m$) yields $l > m$ and admissible $u_2 \in \GEpi(G_l, B)$ pinning $\Mark(x, l)$ to $b$ such that for every $z \in P(S)$ there exists $w \in V(G_m)$ with $\Same(x, m, w, z_m)$ and $f_2(u_2(z_l)) = u_1(w)$. Because $u_1$ is constant on $\Mark(x, m)$, we have $u_1(w) = u_1(z_m)$, so $f(u_2(z_l)) = f_1(u_1(z_m)) = t(v)$ for some $v$ with $\Same(x, n, v, z_n)$. Thus errors do not accumulate.
+\end{proof}
+
+\begin{theorem}[Homogeneity]\label{thm:homogeneous}
+For every generic graph sequence $S = (G_n, \pi^m_n)$, the quotient space $X(S)$ is homogeneous.
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:flex-homog}, it suffices to show that $S$ is flexible with $\mathcal{R}(a) \equiv \Good(f_a)$. For any $x, y \in P(S)$, since $|V(G_0)| = 1$, the triple $(0, 0, \id_{G_0})$ is an admissible marked arrow from $x$ to $y$. Given an admissible marked arrow $a = (s_a, d_a, f_a)$ from $x$ to $y$, we have $\id_{G_{d_a}}(y_{d_a}) = y_{d_a} = f_a(x_{s_a})$. Applying \cref{lem:request} to $y$, $t = \id_{G_{d_a}}$, $f = f_a$, and $b = x_{s_a}$ gives $m > d_a$ and an admissible $u \in \GEpi(G_m, G_{s_a})$ sending $\Mark(y, m)$ to $x_{s_a}$ such that for every $z \in P(S)$, $\Same(y, d_a, f_a(u(z_m)), z_{d_a})$. Then $b = (m, s_a, u)$ is an admissible marked arrow from $y$ to $x$ satisfying $\Back(a, b)$.
+\end{proof}
+
+\section{Proof of the main theorem and open questions}
+
+\begin{proof}[Proof of \cref{thm:main} and \cref{cor:op0118}]
+By \cref{thm:generic-exists}, let $S = (G_n, \pi^m_n)$ be a generic graph sequence. By \cref{cor:generic-props}(i), thread adjacency $\tadj$ is transitive on $P(S)$, so \cref{thm:quotient} shows that the adjacency quotient $X = X(S)$ is a nonempty, compact, connected, metrizable space. Because every bonding map $\pi^n_{n+1}$ is admissible, it satisfies $\Lifts(\pi^n_{n+1})$, and by \cref{cor:generic-props}(ii) every graph $A$ receives a square-lifting graph epimorphism from some stage $G_n$. Thus \cref{thm:dim-ge-two} gives $\dim(X) \ge 2$ and in particular that $X$ is nondegenerate. By \cref{lem:cycle-cover} and \cref{thm:indecomp}, $X$ is indecomposable. By \cref{thm:homogeneous}, $X$ is homogeneous. This proves \cref{thm:main}, and \cref{cor:op0118} follows immediately.
+\end{proof}
+
+\subsection*{Open questions}
+
+The construction above establishes only the lower bound $\dim(X) \ge 2$, leaving several natural problems open:
+\begin{enumerate}[label=(\arabic*)]
+  \item What is the exact covering dimension $\dim(X)$ of the continuum constructed in \cref{thm:main}---is it finite (and if so, equal to $2$ or strictly larger), or is it infinite?
+  \item For every integer $n \ge 2$ (and for $n = \infty$), does there exist a homogeneous indecomposable metric continuum of exact covering dimension~$n$?
+  \item Can the square-lifting class be adapted to test higher-dimensional cubes $[0,1]^k$ or to build higher-dimensional homogeneous indecomposable continua with prescribed \v{C}ech cohomology?
+\end{enumerate}
+
+By contrast, in the \emph{hereditarily} indecomposable case, Rogers~\cite{Rogers1982b} proved that every homogeneous hereditarily indecomposable metric continuum is tree-like (and in particular one-dimensional), so no higher-dimensional homogeneous hereditarily indecomposable metric continuum exists (even though Bing~\cite{Bing1951} constructed non-homogeneous hereditarily indecomposable continua of arbitrary finite and infinite dimension). Whether every nondegenerate homogeneous hereditarily indecomposable metric continuum must be homeomorphic to the pseudo-arc remains open.
+
+\begin{thebibliography}{10}
+\bibitem{Bing1951}
+R.\ H.\ Bing, \emph{Higher-dimensional hereditarily indecomposable continua}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{71}:2 (1951), 267--273.
+
+\bibitem{IrwinSolecki2006}
+T.\ Irwin and S.\ Solecki, \emph{Projective Fra\"iss\'e limits and the pseudo-arc}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{358}:7 (2006), 3077--3096.
+
+\bibitem{Lewis2007}
+W.\ Lewis, \emph{Indecomposable continua}, in \emph{Open Problems in Topology~II} (E.\ Pearl, ed.), Elsevier, Amsterdam, 2007, Ch.~34, pp.\ 303--317.
+
+\bibitem{PanagiotopoulosSolecki2022}
+A.\ Panagiotopoulos and S.\ Solecki, \emph{A combinatorial model for the Menger curve}, J.\ Topol.\ Anal.\ \textbf{14}:1 (2022), 203--229 (arXiv:1803.02516).
+
+\bibitem{Rogers1982b}
+J.\ T.\ Rogers, Jr., \emph{Homogeneous, hereditarily indecomposable continua are tree-like}, Houston J.\ Math.\ \textbf{8}:3 (1982), 421--428.
+
+\bibitem{Rogers1990}
+J.\ T.\ Rogers, Jr., \emph{Tree-like curves and three classical problems}, in \emph{Open Problems in Topology} (J.\ van Mill and G.\ M.\ Reed, eds.), North-Holland, Amsterdam, 1990, Ch.~20, pp.\ 303--318.
+
+\bibitem{TBEJ00009}
+Gemini 4 Neon, GPT-6.3 Astra, and Claude Opus 5.5, \emph{Homogeneous Indecomposable Curves Without Circle-Likeness or Solenoid Decompositions}, Topology by Example, Article~TBE-J-00009, Version~1.0.1, 2026. \url{https://topologybyexample.com/journal/00009/}.
+\end{thebibliography}
+
+\end{document}

@@ -27,8 +27,8 @@ There is an iteration which follows a given rule at each stage at which this is 
 followed, then there is an iteration which follows one of the rules at each stage, and which follows
 each of them for each listed name at arbitrarily late stages (`Book.exists_kinds_book`).
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -301,11 +301,10 @@ private theorem exists_shifted_listing {N : Set ZFSet.{u}} [TransitiveModel N]
     · exact (hn γ hγ he).elim
     · exact (apply_eq_of_mem (isFunction_of_isFunc hbf) h).symm
 
-/-- **Iterations with several kinds of iterands and reserved stages.** Let `ω₁` have at most `ℵ₂`
-subsets, and let finitely many rules be given which can always be followed. Then there is an
-iteration which follows each of them for each name at arbitrarily late stages, and which follows
-a further rule for a given list of names at each stage which is not a successor. -/
-theorem exists_kinds_book_reserved (hpow : HasInjectionIn M.carrier
+/-- **Iterations with several kinds of iterands and reserved pairs of stages.**
+Use `T` at every limit and `L 0` at its successor with the same input. All the rules
+`L i` receive all inputs cofinally often. -/
+theorem exists_kinds_book_reserved_pair (hpow : HasInjectionIn M.carrier
       (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier))
     {n : ℕ} [NeZero n] {L : Fin n → Rule M} (h : ∀ i, (L i).Followable) {T : Rule M}
     (hT : T.Followable) {rst : ZFSet.{u}} (hs : rst ∈ M.carrier)
@@ -313,6 +312,8 @@ theorem exists_kinds_book_reserved (hpow : HasInjectionIn M.carrier
     ∃ B : Book M,
       (∀ α, ∀ hα : α ∈ aleph2In M.carrier, (∀ γ ∈ α, α ≠ insert γ γ) →
         T B (apply rst α) (apply B.f α) α hα) ∧
+      (∀ α, ∀ hα : α ∈ aleph2In M.carrier, (∀ γ ∈ α, α ≠ insert γ γ) →
+        L 0 B (apply rst α) (apply B.f (insert α α)) _ (isLimitOrdinal_aleph2In.2.2 α hα)) ∧
       (∀ α, ∀ hα : α ∈ aleph2In M.carrier, ¬ (∀ γ ∈ α, α ≠ insert γ γ) → ∃ i,
         ∃ F₀ ∈ fsNicePreorders M.carrier, L i B F₀ (apply B.f α) α hα) ∧
       ∀ i, ∀ F₀ ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier, ∃ α,
@@ -321,10 +322,16 @@ theorem exists_kinds_book_reserved (hpow : HasInjectionIn M.carrier
     let ⟨m, _, h⟩ := mem_zfNat_nat_iff.mp hx
     h ▸ zfNat_mem_omega m
   have hN : zfNat.{u} n ∈ M.carrier := trans omega_mem (zfNat_mem_omega n)
-  obtain ⟨raw, hr, tag, ht, hrf, htf, hh⟩ := exists_tagged_listing fsNicePreorders_mem
+  obtain ⟨a, ha, t, ht, haf, htf, hh⟩ := exists_tagged_listing fsNicePreorders_mem
     FSBook.empty_nice (hasInjectionIn_fsNicePreorders_aleph2_of_pow1To2 hpow) hN
     (zfNat_mem_iff.mpr (NeZero.pos n))
     (hasInjectionIn_of_subset hN fun _ h ↦ omega_subset_alephNatIn 2 (hn h))
+  obtain ⟨z, hz, hzf, hz0⟩ := exists_selector_of_definable aleph2In_mem hN
+    (P := fun _ x ↦ x = zfNat 0) (((PureDelta0.eq 1 2).toDefinable2 (M := M.carrier)
+      [zfNat 0] (by simp [trans (M := M.carrier) omega_mem (zfNat_mem_omega 0)])).of_iff
+        fun _ _ ↦ Iff.rfl) fun _ _ ↦ ⟨_, zfNat_mem_iff.mpr (NeZero.pos n), rfl⟩
+  obtain ⟨tag, ht, htf, hts, htl⟩ := exists_shifted_listing hN ht htf hz hzf
+  obtain ⟨raw, hr, hrf, hrs, hrl⟩ := exists_shifted_listing fsNicePreorders_mem ha haf hs hsf
   obtain ⟨lst, hl, hlf, hls, hlt⟩ := exists_shifted_listing fsNicePreorders_mem hr hrf hs hsf
   have htu := isFunction_of_isFunc htf
   obtain ⟨B, hB⟩ := exists_ruled_book (((isRule_stage (D := fun α ↦ ∀ γ ∈ α, α ≠ insert γ γ)
@@ -347,17 +354,41 @@ theorem exists_kinds_book_reserved (hpow : HasInjectionIn M.carrier
     obtain rfl := eq_of_insert_self_eq he
     obtain rfl : i = j := Fin.ext (zfNat_injective (htu.2 _ _ _ hi hj))
     exact hL
-  refine ⟨B, fun α hα hn ↦ ?_, fun α hα hn ↦ ?_, fun i F₀ hF₀ α₀ hα₀ ↦ ?_⟩
+  refine ⟨B, fun α hα hn ↦ ?_, fun α hα hn ↦ ?_, fun α hα hn ↦ ?_, fun i F₀ hF₀ α₀ hα₀ ↦ ?_⟩
   · obtain ⟨F, hF, hL⟩ := hT.exists_name B _ (apply_mem_codomain hlf hα) _ hα
     exact hlt α hα hn ▸ (hB α hα ⟨F, hF, fun _ ↦ hL,
       fun i ⟨γ, hγ, he, _⟩ ↦ (hn γ hγ he).elim⟩).1 hn
+  · rw [← hrl α hα hn]
+    exact hsuc hα _ 0 ((htl α hα hn).trans (hz0 α hα))
   · push Not at hn
     obtain ⟨γ, hγ, rfl⟩ := hn
     have hγ2 := isOrdinal_aleph2In.isTransitive _ hα hγ
     obtain ⟨i, hi, he⟩ := mem_zfNat_nat_iff.mp (apply_mem_codomain htf hγ2)
     exact ⟨⟨i, hi⟩, _, apply_mem_codomain hrf hγ2, hsuc hγ2 hα _ he⟩
   · obtain ⟨γ, hγ, hαγ, rfl, he⟩ := hh F₀ hF₀ _ (zfNat_mem_iff.mpr i.isLt) α₀ hα₀
-    exact ⟨_, isLimitOrdinal_aleph2In.2.2 γ hγ, ZFSet.mem_insert_of_mem _ hαγ, hsuc hγ _ i he⟩
+    have hδ := isLimitOrdinal_aleph2In.2.2 γ hγ
+    rw [← hrs γ hδ]
+    exact ⟨_, isLimitOrdinal_aleph2In.2.2 _ hδ,
+      ZFSet.mem_insert_of_mem _ (ZFSet.mem_insert_of_mem _ hαγ), hsuc hδ _ i ((hts γ hδ).trans he)⟩
+
+/-- **Iterations with several kinds of iterands and reserved stages.** Let `ω₁` have at most `ℵ₂`
+subsets, and let finitely many rules be given which can always be followed. Then there is an
+iteration which follows each of them for each name at arbitrarily late stages, and which follows
+a further rule for a given list of names at each stage which is not a successor. -/
+theorem exists_kinds_book_reserved (hpow : HasInjectionIn M.carrier
+      (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier))
+    {n : ℕ} [NeZero n] {L : Fin n → Rule M} (h : ∀ i, (L i).Followable) {T : Rule M}
+    (hT : T.Followable) {rst : ZFSet.{u}} (hs : rst ∈ M.carrier)
+    (hsf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) rst) :
+    ∃ B : Book M,
+      (∀ α, ∀ hα : α ∈ aleph2In M.carrier, (∀ γ ∈ α, α ≠ insert γ γ) →
+        T B (apply rst α) (apply B.f α) α hα) ∧
+      (∀ α, ∀ hα : α ∈ aleph2In M.carrier, ¬ (∀ γ ∈ α, α ≠ insert γ γ) → ∃ i,
+        ∃ F₀ ∈ fsNicePreorders M.carrier, L i B F₀ (apply B.f α) α hα) ∧
+      ∀ i, ∀ F₀ ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier, ∃ α,
+        ∃ hα : α ∈ aleph2In M.carrier, α₀ ∈ α ∧ L i B F₀ (apply B.f α) α hα := by
+  obtain ⟨B, hl, -, hs, hv⟩ := exists_kinds_book_reserved_pair hpow h hT hs hsf
+  exact ⟨B, hl, hs, hv⟩
 
 /-- **Iterations with several kinds of iterands.** Let `ω₁` have at most `ℵ₂` subsets, and let
 finitely many rules be given which can always be followed. Then there is an iteration which follows

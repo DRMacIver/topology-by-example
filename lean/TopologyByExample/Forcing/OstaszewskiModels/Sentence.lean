@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FillingAxiom.Consistent
 public import TopologyByExample.Forcing.OstaszewskiModels.Ground
-public import TopologyByExample.Forcing.OstaszewskiModels.Guess
+public import TopologyByExample.Forcing.OstaszewskiModels.Guided
 
 /-!
 # A sentence for the guessing principle

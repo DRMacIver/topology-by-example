@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0896
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PowerSpectrum.spectrum_of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 90
+notes: >-
+  Under GCH, for every infinite α ≤ 2^𝔠, use 2^𝔠 inequivalent selective ultrafilters to
+  schedule limits of families of fewer than α sequences in a Boolean group. Linear tests
+  separate earlier subgroups from nonconstant limits along unused ultrafilters. The α
+  designated rows cannot have simultaneous limits because a single stage introduces fewer
+  than α independent cosets. The consistency of a positive answer for all these α is due
+  to A. H. Tomita (Fund. Math. 186, 2005), from 2^𝔠 selective ultrafilters and
+  2^{<2^𝔠} = 2^𝔠. This award does not treat the consistency of a negative answer.

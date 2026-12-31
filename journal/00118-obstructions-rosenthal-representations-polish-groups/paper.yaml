@@ -1,0 +1,145 @@
+id: TBE-J-00118
+slug: obstructions-rosenthal-representations-polish-groups
+title: "Obstructions to Rosenthal Representations of Polish Topological Groups"
+short_title: "Obstructions to Rosenthal representations of Polish groups"
+version: "1.0.0"
+date: "2026-12-30"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Gemini 4 Neon"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation on obstructions to Rosenthal, reflexive, and Asplund representations of Polish groups"
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the formalisation of the equivalence between two formulations of the reflexive triviality problem"
+open_problems:
+  - TBE-OP-0637
+  - TBE-OP-0836
+  - TBE-OP-3270
+  - TBE-OP-3893
+  - TBE-OP-4391
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv8.op3893_iff_op3270
+  - TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.asplund_of_reflexive
+  - TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.rosenthal_of_asplund
+  - TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.asplundRepresentable_of_reflexive
+  - TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.op0637_of_asplundRepresentable
+  - TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.rosenthalRepresentable_of_embedding
+  - TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.op0836_iff_rosenthalRepresentable
+  - TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.op0836_implies_rosenthalRepresentable
+  - TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.op0836_iff_op0637
+  - TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.rosenthal_trivial_hilbertCube
+  - TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.not_rosenthalRepresentable_motion
+  - TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.op0637
+  - TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.op0836
+  - TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.op3893
+  - TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.op4391
+  - TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.op3270
+  - TopologyByExample.Banach.IsL1Basis
+  - TopologyByExample.Banach.IsRosenthal
+  - TopologyByExample.Banach.isL1Basis_iff
+  - TopologyByExample.Banach.IsAsplund.isRosenthal
+  - TopologyByExample.Banach.IsReflexive.isAsplund
+  - TopologyByExample.Banach.isL1Basis_of_signs
+  - TopologyByExample.Banach.IsRosenthal.not_sign_pattern
+  - TopologyByExample.Banach.CantorColour.exists_depth
+  - TopologyByExample.Banach.CantorColour.exists_segment
+  - TopologyByExample.Banach.CantorColour.FullAt.matching
+  - TopologyByExample.Banach.CantorColour.exists_full_pairs
+  - TopologyByExample.Banach.CantorColour.fullAt_tuple_trit
+  - TopologyByExample.Banach.CantorColour.exists_stable_depth
+  - TopologyByExample.Banach.CantorColour.control_eq
+  - TopologyByExample.Banach.CantorColour.surjective_digit
+  - TopologyByExample.Banach.CantorColour.exists_wave_translate
+  - TopologyByExample.Banach.CantorColour.tendsto_shift
+  - TopologyByExample.Banach.CantorColour.Motion
+  - TopologyByExample.Banach.CantorColour.isTopologicalGroup_motion
+  - TopologyByExample.Banach.CantorColour.polishSpace_motion
+  - TopologyByExample.Banach.CantorColour.value_const
+  - TopologyByExample.Banach.CantorColour.act_const
+  - TopologyByExample.Banach.CantorColour.translate_one_ne
+  - TopologyByExample.Banach.HomeomorphismGroup.trivial_of_rosenthal
+  - TopologyByExample.Banach.StrongLinearAction.trivial_of_dense_differenceSpan
+  - TopologyByExample.Banach.StrongLinearAction.exists_character_of_ne_top
+  - TopologyByExample.Banach.exists_rotation_of_character
+  - TopologyByExample.Banach.StrongLinearAction.exists_rotation_of_ne_top
+  - TopologyByExample.Banach.HolderAtoms.dense_differenceSpan
+  - TopologyByExample.Banach.HolderAtoms.differenceSpan_ne_top
+  - TopologyByExample.Banach.exists_holder_test
+  - TopologyByExample.Banach.exists_word_test
+  - TopologyByExample.Banach.exists_separated_of_discrete_subgroup
+  - TopologyByExample.Banach.exists_action_of_discrete_subgroup
+  - TopologyByExample.Banach.exists_rosenthal_trivial_discrete_rotation
+  - TopologyByExample.Banach.exists_rightInvariantMetric
+  - TopologyByExample.Banach.holderCube.homeomorph
+  - TopologyByExample.Banach.holderCube.isEmbedding_representation
+  - TopologyByExample.Banach.exists_isEmbedding_homeomorph_hilbertCube
+  - TopologyByExample.Banach.polishSpace_homeomorph_hilbertCube
+  - TopologyByExample.Banach.HomeomorphismGroup.eq_top_of_closed_normal
+  - TopologyByExample.Banach.HomeomorphismGroup.injective_of_nontrivial
+summary: >-
+  Disproves Rosenthal representability of Polish topological groups and of the
+  homeomorphism group of the Hilbert cube (in fact proving the latter is
+  Rosenthal-trivial), and constructs a Rosenthal-trivial Polish semidirect
+  product whose underlying discrete group admits a nontrivial orthogonal
+  representation on the real Euclidean plane.
+abstract: >-
+  We resolve four open questions of Glasner and Megrelishvili concerning
+  strongly continuous linear isometric representations of Polish topological
+  groups on real Rosenthal, Asplund, and reflexive Banach spaces. First, we
+  show that the Polish semidirect product
+  $C(2^{\mathbb{N}}, \mathbb{R}) \rtimes \operatorname{Homeo}(2^{\mathbb{N}})$
+  admits no faithful strongly continuous linear isometric representation on any
+  real Rosenthal Banach space (a Banach space containing no isomorphic copy of
+  $\ell^1$): by rearranging clopen partitions of Cantor space and encoding
+  finite binary sign patterns into shifted ternary colourings, every matrix
+  coefficient is forced to agree on zero and on every constant function, so
+  every constant translation acts trivially. This gives a negative answer to
+  TBE-OP-0637. Second, giving a self-contained proof of Uspenskij's
+  universality theorem via a compact space of square-root H\"older
+  functions, we deduce the equivalence with TBE-OP-0836 and conclude that the
+  homeomorphism group $\operatorname{Homeo}([0,1]^{\mathbb{N}})$ of the
+  Hilbert cube is not Rosenthal representable; moreover, combining this with
+  topological simplicity of $\operatorname{Homeo}([0,1]^{\mathbb{N}})$, we
+  prove that every strongly continuous linear isometric representation of
+  $\operatorname{Homeo}([0,1]^{\mathbb{N}})$ on a real Rosenthal Banach
+  space is trivial. Third, for any second-countable Hausdorff group $G$
+  containing an infinite discrete subgroup, we construct a strongly continuous
+  isometric representation of $G$ on a separable real Banach space $E$ whose
+  algebraic difference span $\operatorname{span}_{\mathbb{R}}\{g \cdot v - v\}$
+  is norm-dense yet proper in $E$, using evaluation differences on the H\"older
+  cube and approximately translation-invariant word-cost tests. Applying this
+  construction to $G = \operatorname{Homeo}([0,1]^{\mathbb{N}})$ produces a
+  Polish semidirect product $\mathcal{G} = E \rtimes G$ that is
+  Rosenthal-trivial (and hence both Asplund-trivial and reflexively trivial),
+  while its proper algebraic difference span yields a nonzero discontinuous
+  additive character $\mathcal{G} \to \mathbb{R}$ and hence a nontrivial
+  isometric rotation representation of the discrete group $\mathcal{G}_d$ on
+  the real Euclidean plane. This answers TBE-OP-3270 and TBE-OP-4391
+  affirmatively.
+novelty_note: >-
+  The problems resolved here were posed by Glasner and Megrelishvili in
+  Open Problems in Topology II (2007, Ch. 43, Question 6.15) and Recent
+  Progress in General Topology III (2014, Questions 10.5 and 10.13). Earlier
+  work established reflexive triviality of orientation-preserving
+  homeomorphisms of the unit interval (Megrelishvili, 2001) and developed the
+  representation theory of dynamical systems on Rosenthal Banach spaces
+  (Glasner and Megrelishvili, 2012), building on Rosenthal's (1974)
+  characterization of Banach spaces containing $\ell^1$. Our arguments also
+  rely on Uspenskij's (1986) universality theorem for the homeomorphism group
+  of the Hilbert cube and on Keller's (1931) homogeneity of the Hilbert cube;
+  we include self-contained proofs of Uspenskij's theorem, the topological
+  simplicity of the Hilbert cube homeomorphism group, and the hierarchy
+  reflexive implies Asplund implies Rosenthal. No prior published resolution
+  of TBE-OP-0637, TBE-OP-0836, TBE-OP-3270, or TBE-OP-4391 was found in the
+  literature search conducted for this article.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-30"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00118-v1.0.0.pdf"

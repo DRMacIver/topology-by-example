@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HechlerSouslin.Antichain
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
+public import TopologyByExample.Forcing.MartinAxiom.Statement
 import TopologyByExample.Forcing.Combinatorics.UncountableFamilies
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
 
@@ -19,8 +20,8 @@ specialising poset of this kind. A generic colouring divides an uncountable set 
 sets of incomparable elements, and one of them is uncountable, which is impossible. So there is no
 Souslin tree in the extension by `S`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -71,12 +72,16 @@ theorem exists_family {N : Set ZFSet.{u}} [TransitiveModel N] {X D : ZFSet.{u}}
   · obtain ⟨x, hx⟩ := mem_ran.mp hA
     exact ⟨x, (ZFSet.pair_mem_prod.mp (hgf.1 hx)).1, he (hgs x A hx)⟩
 
-/-- **No Souslin tree after forcing with `S`.** If `S` is a coherent Souslin tree and Martin's axiom
-at `ℵ₁` holds for the posets with countable traces and a ccc product with `S`, then there is no
-Souslin tree in the extension by `S`. -/
-theorem not_existsBinarySouslinTreeIn (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ N.carrier)
+/-- To rule out Souslin trees in the extension, it suffices to find filters for
+the colourings of thin orders whose colour posets have ccc product with `S`. -/
+theorem noTree_of_colour (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ N.carrier)
     (hT : IsBinarySouslinTreeIn N.carrier S) (hc : Coherent S)
-    (hMA : MartinAxiomTraces N.carrier (souslinTreePoset S hS hT)) {b : Set ZFSet.{u}}
+    (hMA : ∀ X D, ∀ hX : X ∈ N.carrier, ∀ hD : D ∈ N.carrier,
+      ThinOrder N.carrier X D → HasInjectionIn N.carrier X (aleph1In N.carrier) →
+      let Q := colourPoset N.carrier X D hX hD
+      HasCCC N.carrier (prodPoset Q (souslinTreePoset S hS hT)) →
+      HasCountableTraces N.carrier Q → HasFiltersFor N.carrier Q (aleph1In N.carrier))
+    {b : Set ZFSet.{u}}
     (hb : IsGeneric (souslinTreePoset S hS hT) b) :
     ¬ ExistsBinarySouslinTreeIn (N.extend _ hb).carrier := by
   intro hsou
@@ -91,9 +96,13 @@ theorem not_existsBinarySouslinTreeIn (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ 
     (souslinTree_hasInjectionIn_iff N hS hT hb (sep_mem_of_definable
       (((PureDelta0.pair_mem 0 1 2).toDefinable1 (M := N.carrier) [y, D]
         (by simp [trans hX hy, hD])).of_iff fun _ _ ↦ Iff.rfl) hX) omega_mem).mp (hO.preds y hy)
+  have ht : ThinOrder N.carrier X D :=
+    ⟨hO.irrefl, hO.trans, hO.tree, hpred, fun C hC hs h ↦
+      (souslinTree_hasInjectionIn_iff N hS hT hb hC omega_mem).mp
+        (hO.chain C (subset_genericExtension _ hb.one_mem hC) hs h)⟩
   obtain ⟨F, hF, hFi, hFx, hFm⟩ := exists_family hX hD hXi
-  obtain ⟨H, hH, hHP, -, -, hdir, hmeet⟩ := hMA Q hprod (hasCountableTraces_colourPoset hXi
-    hO.irrefl hO.trans hO.tree hpred hanti) (hasInjectionIn_colourPoset hXi) F hF hFi
+  obtain ⟨H, hH, hHP, -, -, hdir, hmeet⟩ := hMA X D hX hD ht hXi hprod
+    (hasCountableTraces_colourPoset hXi hO.irrefl hO.trans hO.tree hpred hanti) F hF hFi
       fun A hA ↦ by
         obtain ⟨x, hx, rfl⟩ := hFm A hA
         exact coloured_dense hx (hO.irrefl x)
@@ -115,5 +124,16 @@ theorem not_existsBinarySouslinTreeIn (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ 
   obtain ⟨r, hr, hrp, hrq⟩ := hdir p hp q hq
   exact ((mem_colourConditions hX).mp (hHP hr)).2.2.2 _ ((colourPoset_le_iff.mp hrp).2.2 hxp) _
     ((colourPoset_le_iff.mp hrq).2.2 hyq) (mem_colourOrder.mpr ⟨x, hx, y, hy, n, hn, rfl, rfl, hxy⟩)
+
+/-- **No Souslin tree after forcing with `S`.** If `S` is a coherent Souslin tree and Martin's axiom
+at `ℵ₁` holds for the posets with countable traces and a ccc product with `S`, then there is no
+Souslin tree in the extension by `S`. -/
+theorem not_existsBinarySouslinTreeIn (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ N.carrier)
+    (hT : IsBinarySouslinTreeIn N.carrier S) (hc : Coherent S)
+    (hMA : MartinAxiomTraces N.carrier (souslinTreePoset S hS hT)) {b : Set ZFSet.{u}}
+    (hb : IsGeneric (souslinTreePoset S hS hT) b) :
+    ¬ ExistsBinarySouslinTreeIn (N.extend _ hb).carrier :=
+  noTree_of_colour N hS hT hc
+    (fun _ _ _ _ _ hi hp ht ↦ hMA _ hp ht (hasInjectionIn_colourPoset hi)) hb
 
 end TopologyByExample.Forcing.HechlerSouslin

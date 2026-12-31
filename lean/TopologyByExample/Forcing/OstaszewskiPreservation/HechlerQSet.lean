@@ -15,6 +15,7 @@ import TopologyByExample.Forcing.JointProfiles.FiniteSupport
 import TopologyByExample.Forcing.OstaszewskiFull.Ground
 import TopologyByExample.Forcing.OstaszewskiPreservation.SlimKeeps
 import TopologyByExample.Forcing.OstaszewskiPreservation.Stages
+import TopologyByExample.Forcing.Preservation.Power
 
 /-!
 # A dense system with a `Q`-set and `𝔰 = ℵ₁ < 𝔟`, without Souslin trees
@@ -77,11 +78,7 @@ theorem exists_ctm_denseSystem_hechler_qSet :
   have hS := hsplit.splittingNumberEqAleph1In (hsN hA)
   obtain ⟨hBn, hC⟩ := HechlerSouslin.not_bounding_and_not_meagreCovering M hb hbf hA hs hcof hG
   have hnCH : ¬ CHIn N := fun h ↦ hBn (chIn_implies_boundingNumberEqAleph1In h)
-  have h2 : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hnCH
-  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
-  have hc : ContinuumEqAleph2In N := ⟨h2, h0⟩
+  obtain ⟨hc, -⟩ := ccc_continuum_and_power hccc hasInjectionIn_fsDomain_aleph2 hG hGCH hnCH
   have hQ := Avoid.existsQSetIn M B.mem B.func hY
     (fun N R h ↦ ((hΨi N R _ T).mp h).1.refl) hsep hG
   have hST := not_existsBinarySouslinTreeIn_of_slimKeeps hΨ hΨi hT hTd.2.2.1 hdense hhit hG

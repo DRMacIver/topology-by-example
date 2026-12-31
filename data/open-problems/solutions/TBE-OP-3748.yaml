@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3748
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LindelofBranches.op3748
+points: 60
+notes: >-
+  The space from TBE-OP-3436 has a countable dense set of finite words. Its Lindelöf
+  property makes every closed discrete subset countable. Every point has arbitrarily small
+  closed neighbourhoods, so each point of such a subset has one containing no other point of
+  it. Removing the earlier closed neighbourhoods in an enumeration gives disjoint open
+  expansions. The same alternating comparisons preclude a coarser order topology. As in
+  TBE-OP-3436, the tournament and the alternating pairs come from Lucas Wiman’s
+  formalisation for TBE-OP-0906. No published answer was found in a brief search.

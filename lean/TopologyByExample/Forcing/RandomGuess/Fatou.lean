@@ -24,8 +24,8 @@ with `j ≤ l ≤ L`. If `L` is large then the measure of `D j L` is close to th
 arithmetically. The sets `G j` increase with `j` and have small measure, so the sets `D j L`, for
 these numbers `L`, have a union of small measure.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -317,25 +317,19 @@ theorem exists_fatou (h𝒩 : ArithClosed 𝒩) (c : ℕ) {A : ℕ → ℕ → �
     rw [length_seg] at h3
     exact hn K (by omega) (.inl ⟨i, hK⟩)
 
-/-- **Fatou's lemma holds for good submodels.** -/
-theorem fatouAt {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {θ N d : ZFSet.{u}}
-    {y : ℕ → Bool} {S : Set Str} (hm : ArithModel W θ N) (hT : (tests V y S d).Mem N)
-    (hG : (tests V y S d).Good N) : FatouAt (tests V y S d) N := by
-  intro h hh c hf hD
-  -- all values are given by an arithmetical function
-  have hval (i l e m : ℕ) : ∃ a : ℕ, apply (apply h (ZFSet.pair (zfNat i) (zfNat l)))
-      (ZFSet.pair (zfNat e) (zfNat m)) = zfNat a ∧ weight (listSet a) ≤ 2⁻¹ ^ m := by
-    have ha := apply_mem_codomain (hD i l).func (ZFSet.pair_mem_prod.mpr
-      ⟨zfNat_mem_omega e, zfNat_mem_omega m⟩)
-    obtain ⟨a, ha⟩ := mem_omega_iff.mp (natSet_subset _ ha)
-    exact ⟨a, ha, (mem_testsW.mp (ha ▸ (hD i l).small e m)).2⟩
-  choose a ha haw using hval
+/-- A double sequence of double sequences in the model gives an arithmetic function. -/
+theorem ar_quad {W : Set ZFSet.{u}} [TransitiveModel W] {θ N h A : ZFSet.{u}}
+    {a : ℕ → ℕ → ℕ → ℕ → ℕ} (hm : ArithModel W θ N) (hh : h ∈ N) (hf : IsFunction h)
+    (hD : ∀ i l : ℕ, ZFSet.IsFunc natPairs A (apply h (ZFSet.pair (zfNat i) (zfNat l))))
+    (ha : ∀ i l e m : ℕ, apply (apply h (ZFSet.pair (zfNat i) (zfNat l)))
+      (ZFSet.pair (zfNat e) (zfNat m)) = zfNat (a i l e m)) :
+    Ar (reals N) fun p : ℕ × ℕ × ℕ × ℕ × ℕ ↦ a p.1 p.2.1 p.2.2.1 p.2.2.2.1 = p.2.2.2.2 := by
   have hpair {p q : ZFSet.{u}} : ∃ c ∈ ZFSet.pair p q, p ∈ c ∧ q ∈ c :=
     ⟨{p, q}, by simp [ZFSet.pair], by simp, by simp⟩
   have hgr (i l e m b : ℕ) : (∃ v ∈ h, ∃ c ∈ v, ∃ p ∈ c, ∃ g ∈ c, v = ZFSet.pair p g ∧
       p = ZFSet.pair (zfNat i) (zfNat l) ∧ ∃ w ∈ g, ∃ c' ∈ w, ∃ p' ∈ c',
         w = ZFSet.pair p' (zfNat b) ∧ p' = ZFSet.pair (zfNat e) (zfNat m)) ↔ a i l e m = b := by
-    have hgf := (hD i l).func
+    have hgf := hD i l
     have hgn := isFunction_of_isFunc hgf
     have hp := pair_apply_mem hgn (a := ZFSet.pair (zfNat e) (zfNat m)) (by
       rw [dom_eq_of_isFunc hgf]
@@ -357,11 +351,26 @@ theorem fatouAt {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {�
       exact ⟨_, pair_apply_mem hf hdom, c₁, hc₁, _, h1, _, h2, rfl, rfl, _, hp, c₂, hc₂, _, h3,
         rfl, rfl⟩
   have hne := hm.nonempty
-  have hA := hm.arithClosed
   have h1 := ar_of_bdef hm (R := fun i l e m b ↦ ∃ v ∈ h, ∃ c ∈ v, ∃ p ∈ c, ∃ g ∈ c,
     v = ZFSet.pair p g ∧ p = ZFSet.pair i l ∧ ∃ w ∈ g, ∃ c' ∈ w, ∃ p' ∈ c',
       w = ZFSet.pair p' b ∧ p' = ZFSet.pair e m) (by bdef hne)
-  simp only [hgr] at h1
+  simpa only [hgr] using h1
+
+/-- **Fatou's lemma holds for good submodels.** -/
+theorem fatouAt {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {θ N d : ZFSet.{u}}
+    {y : ℕ → Bool} {S : Set Str} (hm : ArithModel W θ N) (hT : (tests V y S d).Mem N)
+    (hG : (tests V y S d).Good N) : FatouAt (tests V y S d) N := by
+  intro h hh c hf hD
+  -- all values are given by an arithmetical function
+  have hval (i l e m : ℕ) : ∃ a : ℕ, apply (apply h (ZFSet.pair (zfNat i) (zfNat l)))
+      (ZFSet.pair (zfNat e) (zfNat m)) = zfNat a ∧ weight (listSet a) ≤ 2⁻¹ ^ m := by
+    have ha := apply_mem_codomain (hD i l).func (ZFSet.pair_mem_prod.mpr
+      ⟨zfNat_mem_omega e, zfNat_mem_omega m⟩)
+    obtain ⟨a, ha⟩ := mem_omega_iff.mp (natSet_subset _ ha)
+    exact ⟨a, ha, (mem_testsW.mp (ha ▸ (hD i l).small e m)).2⟩
+  choose a ha haw using hval
+  have hA := hm.arithClosed
+  have h1 := ar_quad hm hh hf (fun i l ↦ (hD i l).func) ha
   have h2 : Ar (reals N) fun p : (ℕ × ℕ × ℕ × ℕ) × Str ↦
       p.2 ∈ listSet (a p.1.1 p.1.2.1 p.1.2.2.1 p.1.2.2.2) := by
     obtain ⟨Q, hQ, h⟩ : ∃ Q : ℕ × ℕ × ℕ × ℕ × ℕ → Prop, Ar (reals N) Q ∧

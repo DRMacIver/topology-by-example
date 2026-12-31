@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3303
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SuitableBoolean.not_op3303
+points: 60
+notes: >-
+  Use pairs of bits at continuum many rows. Two generators for each countable prescription
+  fill in one bit apiece, so the generated subgroup realises every countable pattern and is
+  pseudocompact. Elsewhere each bit tests equality with a designated generator. Each ordered
+  pair of tests occurs on uncountably many rows. Repeating one test isolates its generator.
+  Two distinct tests separate any product involving both generators from all single
+  generators. Thus the generating set is suitable and generates the whole group. Countably
+  many coordinates cannot isolate the identity, ruling out metrizability.

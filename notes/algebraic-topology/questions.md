@@ -10,8 +10,8 @@ satisfying the hypotheses.
 
 ## Answers and equivalences
 
-The fifteen entries in the [solution ledger](../../data/open-problems/solutions/)
-added relative to `1e7f54333` comprise five proofs, nine refutations
+The seventeen entries discussed below in the
+[solution ledger](../../data/open-problems/solutions/) comprise five proofs, eleven refutations
 and one equivalence. Some have a common example. The award records
 give the declarations and credit. The links below go to the arguments.
 
@@ -81,6 +81,26 @@ give the declarations and credit. The links below go to the arguments.
   avoids it away from the initial parameter in one space. Every
   sufficiently small perturbation in the other hits the point.
 
+### H-spaces and homogeneity
+
+* **11640, no.** A compact connected CW H-space with the
+  [fixed-point property is contractible](../../content/theorems/cw-compact-connected-h-space-euler-zero-no-fixed-point-property.md).
+  In particular it has trivial reduced rational homology. The
+  [catalogue proof](../../lean/TopologyByExample/OpenProblems/Resolved/CWHSpace.lean)
+  uses the Euler characteristic obstruction and a decomposition into
+  closed pieces with finite overlaps. No homogeneity or manifold
+  structure is required.
+
+* **11643, no.** Every compact homogeneous CW-complex with Euler
+  characteristic zero has a [fixed-point-free homeomorphism](../../content/theorems/cw-compact-homogeneous-euler-zero-no-homeomorphism-fixed-point-property.md).
+  A counterexample is necessarily nonempty and connected.
+  Homogeneity gives charts of a common finite dimension, so the
+  [isotopy criterion](../../content/theorems/cw-topological-manifold-euler-isotopy.md)
+  rules it out. In dimension three the proof uses
+  [triangulation and matching](pl-topology.md).
+  The [catalogue proof](../../lean/TopologyByExample/OpenProblems/Resolved/CWHomeomorphism.lean)
+  applies the stronger result without assuming connectedness.
+
 ### Two pairs of equivalent questions
 
 **4673 and 4674, both false.** For a homotopy starting at the identity,
@@ -116,6 +136,9 @@ importing the open problems.
   is now also marked solved on its question page. The
   [worked examples](examples.md) explain how the cubical and
   blow-up arguments give further families of witnesses.
+* **11641** already has [Deklan Webster’s solution](../../data/open-problems/solutions/TBE-OP-11641.yaml).
+  The [eighty-vertex order complex](../../content/spaces/eighty-vertex-order-complex/index.md)
+  supplies another example, with torsion-free integral homology.
 * For **8531** and **9076**, the theory gives
   [second category](../../content/theorems/cw-fixed-point-second-category.md) and
   [the Baire property](../../content/theorems/cw-fixed-point-baire.md) for CW-complexes
@@ -142,8 +165,9 @@ importing the open problems.
   [tree of rational choices](../../content/spaces/reduced-rational-tree/index.md) supplies the
   homogeneous contractible example without local connectedness, even
   with $T_0$ separation. The earlier [pull request 1886](https://github.com/DRMacIver/topology-by-example/pull/1886)
-  already addresses the triple. At this snapshot the ledger still
-  lists it as open. There is no duplicate award here.
+  already addresses the triple. The
+  [ledger](../../data/open-problems/solutions/TBE-OP-9275.yaml)
+  now records a solution.
 * **1615** was answered separately on main after the inventory.
   [Rigidity for products](../../lean/TopologyByExample/Spaces/PseudoArcFactors.lean)
   controls full products. A subcontinuum of a finite power need
@@ -194,16 +218,13 @@ than the least size of a compact partition of Baire space. Every
 compact second countable source would have smaller image than the
 whole space. See [both bounds](../../content/problems/toronto-fundamental-groups.md).
 
-**Compact connected CW-complexes, 11640 and 11643.** An H-space
-with nontrivial reduced rational homology in this setting has
-[Euler characteristic zero](../../content/theorems/path-connected-h-space-fg-homology-euler-zero.md).
-This leaves the existence of such a space with FPP open. The
-realised cases with Euler characteristic zero and FPP do not
-settle whether a homogeneous example with HFPP exists.
-[The outstanding assignments](examples.md) distinguish these
-conditions. Similarly, even a CW model up to homotopy would leave
-open the [existence of a cell structure on the given manifold](../../content/problems/manifold-cw-structures.md)
-in **11574** and **11575**.
+**Cell structures on manifolds, 11574 and 11575.** A
+[closed topological three-manifold admits a finite triangulation](../../content/theorems/closed-three-manifold-triangulation.md)
+and thus a [CW structure on the given space](../../content/theorems/closed-three-manifold-cw.md).
+Homotopy equivalence to a CW-complex would not suffice. The
+[general implications](../../content/problems/manifold-cw-structures.md)
+allow other dimensions and noncompact manifolds. The second also
+allows a boundary.
 
 **Other question pages.** The [Dowker question](../../content/problems/contractible-dowker.md)
 requires a contraction of the entire space. Weak contractibility
@@ -223,9 +244,12 @@ is recorded as solved elsewhere.
 
 ## A subject index to the remaining matches
 
-The [inventory](verification.md) assigns a core topic to 675 catalogue
-entries. The ledger marks 601 solved and six merged into other
-questions. Here are the 68 still marked open, grouped once each
+The [inventory](verification.md) at revision `634f5ce85` assigned
+a core topic to 675 catalogue entries. It recorded 601 solutions, six
+mergers and 68 open entries. Checking those 68 identifiers against the
+ledger on 29 December finds fifteen further solutions, to 0249, 0330,
+1598, 2054, 2074, 2088, 2530, 4242, 4467, 4608, 4736, 9275, 11598, 11640
+and 11643. Here are the remaining 53 from that inventory, grouped once each
 for lookup. For the original hypotheses, look up the identifier
 in `questions.csv` and follow its file and line number. A question
 can be indexed through a hypothesis or a construction even when
@@ -234,18 +258,16 @@ the requested conclusion concerns something else.
 | Topic | Identifiers |
 |---|---|
 | Manifold rigidity, cell structures, factors and absolute suspensions | 0032, 0507, 2064, 2496, 11574, 11575 |
-| Coverings, bundles, inverse limits and lifting | 0249, 0720, 0938, 1638, 1639, 4467 |
+| Coverings, bundles, inverse limits and lifting | 0720, 0938, 1638, 1639 |
 | Simple connectivity, disks, local connectivity and homogeneity of continua | 0251, 0908, 2084, 11257, 11262, 11269 |
 | Homogeneous contractible continua, cones and absolute retracts | 0173, 2079, 2500 |
-| Compacta, fixed points, periodic maps and deformations | 0330, 0505, 1227, 1228, 1598, 2074, 2076, 2901, 3648, 4040, 11598 |
-| Rational homology, Euler characteristic and fixed points on CW-complexes | 11640, 11643 |
+| Compacta, fixed points, periodic maps and deformations | 0505, 1227, 1228, 2076, 2901, 3648, 4040 |
 | Dendroids, fans, kernels, means and selections | 1614, 1618, 2043, 2487, 2896, 3618, 4007, 4008 |
 | Pseudo-contractions and pseudo-instability | 1601, 2049, 3609, 4202 |
-| Extension, selections and deformations of hyperspaces | 2054, 2088, 2530, 3478, 3659, 4242 |
+| Extension, selections and deformations of hyperspaces | 3478, 3659 |
 | Essential circle maps and acyclicity in plane decompositions | 2884, 4470 |
-| Ordinariness of polyhedra and suspensions | 4608, 4609, 4736 |
+| Ordinariness of polyhedra and suspensions | 4609 |
 | Contractibility and topological groups, including restrictions on the group structure | 1143, 1533, 1959, 3262, 3263, 5492, 5506 |
-| Homogeneity without local connectedness | 9275 |
 | Disjoint disks and dimension | 4026 |
 | Toronto spaces | 11570, 11571 |
 

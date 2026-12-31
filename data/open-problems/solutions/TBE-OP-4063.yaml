@@ -1,16 +1,34 @@
 problem_id: TBE-OP-4063
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: "Deklan Webster"
-github: "deklanw"
-agent: "Codex"
-model: "GPT-6.3 Astra"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.CleavableGCH.small_closure
-forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
-notes: >-
-  Each subset of the closure is coded by its image under a cleaving map and
-  the restriction of the map to the original set. For a set of size at most
-  continuum, GCH bounds the number of codes by the successor of continuum.
-  Cantor's theorem gives the claimed bound. A countermodel remains open.
-points: 30
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CleavableGCH.small_closure
+    forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+    notes: >-
+      Each subset of the closure is coded by its image under a cleaving map and
+      the restriction of the map to the original set. For a set of size at most
+      continuum, GCH bounds the number of codes by the successor of continuum.
+      Cantor's theorem gives the claimed bound. A countermodel remains open.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.PowerCleavers.largeClosure
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.PowerCleavers.closureModel
+    points: 30
+    notes: >-
+      Use a model of CH with 2^ℵ₂ ≤ 2^ℵ₁ obtained by adding subsets of ℵ₁ over GCH. There is an
+      example of size ℵ₂ with a dense subset of size continuum. When the larger and smaller sets
+      have equipotent power sets, independent rows on the smaller set realize arbitrary finite
+      patterns. On the larger set each block of coordinates eventually records membership in its
+      assigned subset, giving cleavability over Cantor space. Together with Deklan Webster’s
+      affirmative GCH result this gives independence.

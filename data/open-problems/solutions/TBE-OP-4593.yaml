@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4593
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CoverHeredity.op4593
+points: 20
+notes: >-
+  More generally every closed subspace of an sf-C space is lf-C. Split a locally finite
+  cover into disjoint layers using thresholds on a locally finite family of bump functions.
+  The sum of those functions controls the necessary layer at each point. Extend this height
+  to the ambient space and use bounded height bands to obtain a star-finite cover. Split its
+  refinements back into the original pieces. Every lf-C space is sf-C.

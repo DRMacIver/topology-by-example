@@ -15,8 +15,8 @@ import TopologyByExample.Forcing.SequentialModels.FreeCriterion
 # Free sequences in different extensions by a Souslin tree
 
 A free sequence of pairs for a relation is also one in every larger model. If a Souslin tree is
-closed under merging and one of its branches gives an extension in which a relation of the ground
-model has a free sequence, then this holds for each of its branches.
+closed under prefix replacement and one of its branches gives an extension in which a
+ground-model relation has a free sequence, then this holds for each of its branches.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -64,11 +64,11 @@ theorem HasFreeSequenceOver.mono {K L L' : Set ZFSet.{u}} [TransitiveModel K] [T
   let ⟨A, hA, B, hB, h⟩ := h
   ⟨A, hL hA, B, hL hB, (h.of_model_subset (hKL aleph1In_mem)).mono hR⟩
 
-/-- **Free sequences do not depend on the branch.** If the Souslin tree is closed under merging and
-a relation of the model has a free sequence in one extension by a branch, then it has one in
-each extension by a branch. -/
+/-- **Free sequences do not depend on the branch.** Suppose the Souslin tree allows prefix
+replacement. If a relation of the model has a free sequence in one branch extension, it has
+one in every branch extension. -/
 theorem HasFreeSequenceOver.all_branches (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ N.carrier)
-    (hT : IsBinarySouslinTreeIn N.carrier S) (hm : ClosedUnderMerging N.carrier S) {R : ZFSet.{u}}
+    (hT : IsBinarySouslinTreeIn N.carrier S) (hm : SelfTree.Patching S) {R : ZFSet.{u}}
     (hR : R ∈ N.carrier) {b G : Set ZFSet.{u}} (hb : IsGeneric (souslinTreePoset S hS hT) b)
     (hG : IsGeneric (souslinTreePoset S hS hT) G)
     (h : HasFreeSequenceOver N.carrier (N.extend _ hb).carrier R) :
@@ -98,7 +98,7 @@ theorem HasFreeSequenceOver.all_branches (N : CTM.{u}) {S : ZFSet.{u}} (hS : S �
         IsFreeSequenceOn _ (val b (c _)) (val b (c _)) (val b (c _)) (val b (c _)) A B
       rw [hv hb, hv hb, hv hb, hv hb]
       exact h)
-  obtain ⟨b', hb', hsb', hsub⟩ := hm.exists_branch N hS hT hG (hb.subset hs)
+  obtain ⟨b', hb', hsb', hsub⟩ := exists_branch_of_patching N hS hT hm hG (hb.subset hs)
   have h2 := h' b' hb' hsb'
   change ∃ A ∈ _, ∃ B ∈ _,
     IsFreeSequenceOn _ (val b' (c _)) (val b' (c _)) (val b' (c _)) (val b' (c _)) A B at h2

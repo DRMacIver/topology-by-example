@@ -1,0 +1,17 @@
+problem_id: TBE-OP-6620
+resolution: equivalent
+equivalent_to: TBE-OP-6612
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ProfilePunctures.op6620_iff_op6612
+points: 120
+notes: >-
+  Choose a noncompact homogeneous clopen orbit. If every homeomorphism of that orbit has a
+  fixed point, double a connected orbit or puncture two copies of a compact clopen subset in
+  the totally separated case. A homeomorphism whose square mixes the halves on a noncompact
+  set would yield homeomorphic clopen pieces inside one half. Otherwise the square extends
+  over both punctures. An isolated singleton or pair then controls the fixed point
+  condition. Existence of these spaces remains open.

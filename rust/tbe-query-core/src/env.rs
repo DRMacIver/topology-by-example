@@ -2449,15 +2449,19 @@ impl DpllEnv {
     /// activated. Try establishing the factors' own properties before applying
     /// the transfers, leaving implications on the result until last.
     fn try_transfer_shortcut(&mut self, core: Vec<Lit>) -> Vec<Lit> {
-        if core.len() <= 24 || self.spaces.len() == 1 {
+        // Even a short core can take a detour via an implication on the
+        // constructed space. Retry exactly when such a rule can be deferred.
+        let on_result = |space: usize| matches!(self.spaces[space].expr, SpaceExpr::Op { .. });
+        if self.spaces.len() == 1 || !core.iter().any(|&sel| {
+            matches!(self.stored_label_for(sel),
+                Some(StoredLabel::Implication { space, .. }) if on_result(*space))
+        }) {
             return core;
         }
         let mut ordered = self.selectors.clone();
         ordered.sort_by_key(|&sel| match self.stored_label_for(sel) {
-            Some(StoredLabel::Implication { space, .. }) => match self.spaces[*space].expr {
-                SpaceExpr::Op { .. } => 3,
-                _ => 1,
-            },
+            Some(StoredLabel::Implication { space, .. }) if on_result(*space) => 3,
+            Some(StoredLabel::Implication { .. }) => 1,
             Some(StoredLabel::Other(label)) if matches!(label.as_ref(), ClauseLabel::Transfer { .. }) => 2,
             _ => 0,
         });

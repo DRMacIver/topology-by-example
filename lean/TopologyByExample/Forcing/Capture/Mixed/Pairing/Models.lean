@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Capture.Mixed.Basic.Cofinality
 public import TopologyByExample.Forcing.Capture.Mixed.Basic.Layout
 public import TopologyByExample.Forcing.Capture.Mixed.Stages.Rules
 public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.TreePoset.Iso
 
 /-!
 # Isomorphic models with separated indices

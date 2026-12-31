@@ -68,7 +68,7 @@ theorem extra_iff (hmv : M ⊆ V) (h1 : aleph1In V = aleph1In M) (hL : Letters M
   rw [← h1]
   exact ⟨fun h ↦ ⟨h.1, h.2⟩, fun h ↦ ⟨h.high, h.right⟩⟩
 
-theorem data (hmv : M ⊆ V) (hL : Letters M L) (hv : D.Valid V) (hy : Y ∈ V) :
+theorem data (hmv : M ⊆ V) (hL : Letters M L) (hv : D.Valid V Num.s') (hy : Y ∈ V) :
     Data V L D.x Y := by
   refine ⟨hL.lift hmv, ⟨hmv D.family.mem, ?_, ?_, ?_⟩, hv.avoiding, hy⟩ <;> rw [hv.aleph1]
   exacts [D.family.sub, D.family.val, D.family.diff]

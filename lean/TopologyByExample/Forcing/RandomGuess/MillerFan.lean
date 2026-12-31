@@ -21,8 +21,8 @@ For each number `i` we choose a tree which agrees with the given interpretation 
 splitting node of this tree, and interpretations above infinitely many successors. The choices form
 a quadruple sequence in `N`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -34,7 +34,7 @@ namespace TopologyByExample.Forcing.RandomGuess
 open TransitiveModel PPointLimit PartitionTight
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V} {T : TestSystem.{u}}
-  {θ N A W D g p v Z f : ZFSet.{u}}
+  {θ N R A W D g p v Z f : ZFSet.{u}}
 
 private theorem bs (h : ∃ a, a ∈ N) (i j k : ℕ) : BDef N (fun ρ ↦ ρ i = snoc (ρ j) (ρ k)) :=
   BDef.isSnoc (.var h _) (.var h _) (.var h _)
@@ -206,11 +206,29 @@ private theorem free_of_agree {C r B : ZFSet.{u}} {c i : ℕ} (hD : Table Q natP
     exact hfree _ hz _ h1
   · exact apply_eq_of_mem hfn ha ▸ hF e' hec m hmi
 
+/-- Fatou's property with a common rate for each row of a family of interpretations. -/
+def FatouAtR (T : TestSystem.{u}) (R N : ZFSet.{u}) : Prop :=
+  ∀ W, Rated R W → ∀ h ∈ N, ∀ c : ℕ, IsFunction h →
+    (∀ i l : ℕ, Values T.A W (apply h (ZFSet.pair (zfNat i) (zfNat l)))) →
+    ∃ k : ℕ, ∀ i ≥ k, ∀ j : ℕ, ∃ l ≥ j, ∀ e < c,
+      T.Free (apply h (ZFSet.pair (zfNat i) (zfNat l))) e i
+
+/-- In the case of one rate it suffices to check all double sequences. -/
+theorem FatouAt.rated (h : FatouAt T N) : FatouAtR T {T.W} N := by
+  refine fun W hW g hg c hf hv ↦ h g hg c hf fun i l ↦ ?_
+  have h4 := hv i l
+  refine ⟨h4.func, fun e m ↦ ?_⟩
+  obtain ⟨ρ, hρ, h5⟩ := hW _ (zfNat_mem_omega e)
+  obtain rfl := ZFSet.mem_singleton.mp hρ
+  exact h5 _ _ (h4.small _ (pair_apply_mem (isFunction_of_isFunc h4.func)
+    ((dom_eq_of_isFunc h4.func).symm ▸ ZFSet.pair_mem_prod.mpr
+      ⟨zfNat_mem_omega e, zfNat_mem_omega m⟩)))
+
 /-- **Fans.** Above some node there are infinitely many immediate successors with stronger trees and
 interpretations which avoid the bad tests in the given places. -/
 theorem exists_successors (hm : Model V θ N) (hQN : Has N (millerPoset V)) (hT : T.Mem N)
-    (hF : FatouAt T N) (hB : powersetIn V (ZFSet.prod natPairs T.A) ∈ N) {c : ℕ}
-    (hW : Rated {T.W} W) (hWN : W ∈ N) (hD : Table (millerPoset V) natPairs T.A W D) (hDN : D ∈ N)
+    (hF : FatouAtR T R N) (hB : powersetIn V (ZFSet.prod natPairs T.A) ∈ N) {c : ℕ}
+    (hW : Rated R W) (hWN : W ∈ N) (hD : Table (millerPoset V) natPairs T.A W D) (hDN : D ∈ N)
     (hgN : g ∈ N) (hZ : Demand (zfNat c) Z)
     (hp : p ∈ (millerPoset V).P) (hpN : p ∈ N) (hr : ReadsF T.A (millerPoset V) g D p)
     (hfree : FreeF T.bad g Z) (hv : v ∈ p) (hc : ∀ t ∈ p, t ⊆ v ∨ v ⊆ t) :
@@ -284,16 +302,10 @@ theorem exists_successors (hm : Model V θ N) (hQN : Has N (millerPoset V)) (hT 
       (h1 : ZFSet.pair x f ∈ h) (h2 : ValB T.A W f) : Values T.A W (apply h x) := by
     rw [apply_eq_of_mem hhfn h1]
     exact (valB_iff ((mem_powersetIn hGA).mp hf).2).mp h2
-  obtain ⟨k, hk⟩ := hF h hhN c hhfn fun i l ↦ by
+  obtain ⟨k, hk⟩ := hF W hW h hhN c hhfn fun i l ↦ by
     obtain ⟨r, -, u, -, -, h1⟩ := hh.2 _ (zfNat_mem_omega i)
     obtain ⟨x, -, rfl, f, hf, h2, C, -, j, -, -, -, -, h3, -⟩ := h1 _ (zfNat_mem_omega l)
-    have h4 := hval hf h2 h3
-    refine ⟨h4.func, fun e m ↦ ?_⟩
-    obtain ⟨ρ, hρ, h5⟩ := hW _ (zfNat_mem_omega e)
-    obtain rfl := ZFSet.mem_singleton.mp hρ
-    exact h5 _ _ (h4.small _ (pair_apply_mem (isFunction_of_isFunc h4.func)
-      ((dom_eq_of_isFunc h4.func).symm ▸ ZFSet.pair_mem_prod.mpr
-        ⟨zfNat_mem_omega e, zfNat_mem_omega m⟩)))
+    exact hval hf h2 h3
   let i := max k c
   have hi := zfNat_mem_omega.{u} i
   have hiN := hωs hi

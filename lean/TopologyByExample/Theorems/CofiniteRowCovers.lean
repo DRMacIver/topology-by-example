@@ -31,13 +31,6 @@ open CoverGames
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- The row is a countable dense set. -/
-theorem separable : SeparableSpace (CofiniteRow X) := by
-  refine ⟨range dot, countable_range _, ?_⟩
-  rintro (x | n)
-  · exact mem_closure_of_tendsto (tendsto_dot x) (.of_forall mem_range_self)
-  exact subset_closure (mem_range_self n)
-
 /-- A countable point-finite refinement lifts along the closed base. -/
 theorem metacompact [SeparableSpace X] [MetacompactSpace X] :
     MetacompactSpace (CofiniteRow X) := by

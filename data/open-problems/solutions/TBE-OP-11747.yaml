@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11747
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MixedDowker.op11747
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 180
+notes: >-
+  A. Bešlagić obtained such a space from diamond in “A Dowker product”, Trans. Amer. Math.
+  Soc. 292 (1985), 519–530 (seen in abstract only). The space here is the disjoint sum of
+  the two normal countably paracompact spaces of TBE-OP-0971. The same diamond construction
+  handles relations in each monochromatic square as well as the mixed product, so all four
+  pieces of the square are normal. One clopen piece is Dowker. Existence in ZFC is not
+  settled here.

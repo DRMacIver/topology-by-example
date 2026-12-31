@@ -19,8 +19,8 @@ the other sets from which the conditions are defined. For a finite set `F ∈ K`
 to `y`. For otherwise `x` would have room in the family of the sets which contain the part over `F`
 of no such extension, and this family could be added as a promise.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -132,11 +132,13 @@ theorem model_prodIdeal_mem (hK : Model V θ K) (hP : idealConds V ∈ K) (hF : 
 
 /-! ### The extension -/
 
-/-- **The main lemma.** A dense set of the submodel is met below a given condition by a condition
-of the submodel whose new points over `F` belong to `y`. -/
-theorem exists_step (hK : Model V θ K) (hP : idealConds V ∈ K)
+/-- To find an extension in `D` inside the submodel, it is enough to have an extension in
+`D` respecting any one additional promise on `F`. -/
+theorem exists_step_of_room (hK : Model V θ K) (hP : idealConds V ∈ K)
     (hp : ZFSet.pair x S ∈ idealConds V) (hpK : ZFSet.pair x S ∈ K) (hD : D ∈ K)
-    (hd : (idealPoset V).IsDense D) (hF : F ⊆ goods V)
+    (hd : ∀ Y, ZFSet.pair F Y ∈ promises V → Holds V x F Y →
+      ∃ x' S', ZFSet.pair x' S' ∈ D ∧ CondLe (ZFSet.pair x' S') (ZFSet.pair x S) ∧
+        Holds V x' F Y) (hF : F ⊆ goods V)
     (hf : Set.Finite {I | I ∈ F}) (hFK : F ∈ K) (hb : ∀ z ∈ prodIdeal V F, z ∈ K → Almost z y) :
     ∃ x' S', ZFSet.pair x' S' ∈ D ∧ ZFSet.pair x' S' ∈ K ∧
       CondLe (ZFSet.pair x' S') (ZFSet.pair x S) ∧ ∀ I ∈ F, ∀ a ∈ aleph1In V,
@@ -187,15 +189,28 @@ theorem exists_step (hK : Model V θ K) (hP : idealConds V ∈ K)
     have hBV := hK.trans hB
     have hxV := hK.trans hx₀K
     exact sep_mem_of_definable (P := fun z ↦ x₀ ⊆ z ∧ z ∉ B) (by zfdef) hI.mem
-  have hp' := insert_promise hp (pair_mem_promises.mpr ⟨⟨hF, hf⟩, hYV, hYC⟩) hroom
+  obtain ⟨x', S', hqD, hqp, hholds⟩ := hd Y (pair_mem_promises.mpr ⟨⟨hF, hf⟩, hYV, hYC⟩)
+    hroom
+  obtain ⟨z, hz, hxz, -⟩ := hholds ∅ hI.empty_mem
+  exact (ZFSet.mem_sep.mp hz).2.2 (ZFSet.mem_sep.mpr ⟨hYC hz, _, hqD, hqp, x', S', rfl,
+    fun I hI a ha hm ↦ hxz (ZFSet.mem_inter.mpr ⟨hm, ZFSet.pair_mem_prod.mpr ⟨hI, ha⟩⟩)⟩)
+
+/-- **The main lemma.** A dense set of the submodel is met below a given condition by a condition
+of the submodel whose new points over `F` belong to `y`. -/
+theorem exists_step (hK : Model V θ K) (hP : idealConds V ∈ K)
+    (hp : ZFSet.pair x S ∈ idealConds V) (hpK : ZFSet.pair x S ∈ K) (hD : D ∈ K)
+    (hd : (idealPoset V).IsDense D) (hF : F ⊆ goods V)
+    (hf : Set.Finite {I | I ∈ F}) (hFK : F ∈ K) (hb : ∀ z ∈ prodIdeal V F, z ∈ K → Almost z y) :
+    ∃ x' S', ZFSet.pair x' S' ∈ D ∧ ZFSet.pair x' S' ∈ K ∧
+      CondLe (ZFSet.pair x' S') (ZFSet.pair x S) ∧ ∀ I ∈ F, ∀ a ∈ aleph1In V,
+        ZFSet.pair I a ∈ x' → ZFSet.pair I a ∈ x ∨ ZFSet.pair I a ∈ y := by
+  refine exists_step_of_room hK hP hp hpK hD (fun Y ht hroom ↦ ?_) hF hf hFK hb
+  have hp' := insert_promise hp ht hroom
   obtain ⟨q, hqD, hqp⟩ := hd _ hp'
   obtain ⟨hq, -, hqp⟩ := idealPoset_le_iff.mp hqp
   obtain ⟨x', S', rfl⟩ := exists_of_mem_idealConds hq
   obtain ⟨hxx, hSS⟩ := condLe_pair.mp hqp
-  obtain ⟨z, hz, hxz, -⟩ := (mem_idealConds.mp hq).2.2.2 F Y (hSS (ZFSet.mem_insert _ _)) ∅
-    hI.empty_mem
-  exact (ZFSet.mem_sep.mp hz).2.2 (ZFSet.mem_sep.mpr ⟨hYC hz, _, hqD, condLe_pair.mpr ⟨hxx,
-    fun _ h ↦ hSS (ZFSet.mem_insert_of_mem _ h)⟩, x', S', rfl, fun I hI a ha hm ↦
-      hxz (ZFSet.mem_inter.mpr ⟨hm, ZFSet.pair_mem_prod.mpr ⟨hI, ha⟩⟩)⟩)
+  exact ⟨_, _, hqD, condLe_pair.mpr ⟨hxx, fun _ h ↦ hSS (ZFSet.mem_insert_of_mem _ h)⟩,
+    (mem_idealConds.mp hq).2.2.2 F Y (hSS (ZFSet.mem_insert _ _))⟩
 
 end TopologyByExample.Forcing.RandomTrees

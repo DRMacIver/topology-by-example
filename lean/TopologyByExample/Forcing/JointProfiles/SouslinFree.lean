@@ -18,6 +18,7 @@ import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.BoundedQSet.Iterate
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
+import TopologyByExample.Forcing.JointProfiles.Reaping
 import TopologyByExample.Forcing.Miller.CardinalsReaping
 import TopologyByExample.Forcing.Miller.Category
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
@@ -89,10 +90,7 @@ theorem exists_mathias_cohen_noTree (power : Bool) :
   have hb := hAll.not_bounding hCH hG supplies_mathias_addsDominating.cofinally_limit
   have hs := hAll.not_splitting hCH hG supplies_mathias_addsUnsplit.cofinally_limit
   have hcov := hAll.not_meagreCovering hCH hG (supplies_cohen_addsCohen M _ _).cofinally_nonlimit
-  exact .of_large (iff_of_false Bool.false_ne_true hs) (iff_of_true rfl hb) (iff_of_true rfl hcov)
-    (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb))
-    (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb)
-    (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
+  exact .of_allLarge hs hb hcov
 
 /-- **The filter Miller model without Souslin trees, with the profile.** -/
 theorem exists_filterMiller_noTree (power : Bool) :
@@ -107,13 +105,7 @@ theorem exists_filterMiller_noTree (power : Bool) :
   have hs := hAll.not_splitting hCH hG FilterMiller.supplies_addsUnsplit.cofinally_left
   have hr := souslinFree_reaping hCH FilterMiller.supplies_isPicIn
     FilterMiller.supplies_preservesPPoints hG
-  have hb := hr.boundingNumberEqAleph1In
-  have hf := Bool.false_ne_true
-  exact .of_large (iff_of_false hf hs) (iff_of_false hf (not_not_intro hb))
-    (iff_of_false hf (not_not_intro hr.meagreCoveringEqAleph1In))
-    (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs))
-    (mt dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hs)
-    (not_borelIn_of_boundingNumberEqAleph1In hb)
+  exact .of_reaping hs hr
 
 /-- **Hechler forcing with countable support and without Souslin trees, with the profile.** -/
 theorem exists_hechler_souslinFree (power : Bool) :
@@ -128,11 +120,7 @@ theorem exists_hechler_souslinFree (power : Bool) :
     (fun M hCH hAll G hG ↦ ?_) power
   have hcov := hAll.not_meagreCovering hCH hG (supplies_hechler_addsCohen M _ _).cofinally_left
   have hb := hAll.not_bounding hCH hG (supplies_hechler_addsDominating M _ _).cofinally_left
-  exact .of_large (iff_of_true rfl (hechler_treePoset_splittingNumberEqAleph1In _ _ hCH hG))
-    (iff_of_true rfl hb) (iff_of_true rfl hcov)
-    (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb))
-    (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb)
-    (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
+  exact .of_hechler (hechler_treePoset_splittingNumberEqAleph1In _ _ hCH hG) hb hcov
 
 /-- **The model for `𝔰 = 𝔟 = ℵ₁ < cov(ℳ), non(ℳ)` without Souslin trees, with the profile.** -/
 theorem exists_narrow_noTree (power : Bool) :
@@ -148,10 +136,7 @@ theorem exists_narrow_noTree (power : Bool) :
   have hcov := hAll.not_meagreCovering hCH hG (supplies_narrow_addsCohen M _ _).cofinally_left
   have hn := hAll.not_meagreUniformity hCH hG (supplies_narrow_makesMeagre M _ _).cofinally_left
   obtain ⟨hb, hs⟩ := narrow_treePoset_bounding_splitting M _ _ hCH hG
-  exact .of_large (iff_of_true rfl hs) (iff_of_false Bool.false_ne_true (not_not_intro hb))
-    (iff_of_true rfl hcov) (iff_of_true rfl hn)
-    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-    (not_borelIn_of_boundingNumberEqAleph1In hb)
+  exact .of_iteratedRandom hs hb hcov hn
 
 /-- **Cohen forcing with countable support and without Souslin trees, with the profile.** -/
 theorem exists_cohen_noTree (power : Bool) :
@@ -166,13 +151,7 @@ theorem exists_cohen_noTree (power : Bool) :
     (fun M hCH hAll G hG ↦ ?_) power
   have hn := souslinFree_meagreUniformityEqAleph1In hCH (supplies_cohen_rowPreserving M _ _) hG
   have hcov := hAll.not_meagreCovering hCH hG (supplies_cohen_addsCohen M _ _).cofinally_left
-  have hb := meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hn
-  exact .of_large
-    (iff_of_true rfl (meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hn))
-    (iff_of_false Bool.false_ne_true (not_not_intro hb))
-    (iff_of_true rfl hcov) (iff_of_false Bool.false_ne_true (not_not_intro hn))
-    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-    (not_borelIn_of_boundingNumberEqAleph1In hb)
+  exact .of_small_uniformity hn hcov
 
 /-- The iterand which alternates filter Miller forcing at limit stages with Cohen forcing. -/
 noncomputable abbrev bigFamiliesCohenSpec (M : CTM.{u}) : CSIterSpec M (aleph2In M.carrier) :=
@@ -205,11 +184,7 @@ theorem exists_bigFamilies_cohen_noTree (power : Bool) :
     · exact mix_of_mem (evens_mem hκ) hAr hγ he hK
     · exact mix_of_notMem (evens_mem hκ) ((supplies_treePoset_rowPreserving _ _).mono
         fun _ _ h ↦ RowHitting.RowPreservingFor.on (h _)) hγ he hK
-  exact .of_large (iff_of_false Bool.false_ne_true hs)
-    (iff_of_false Bool.false_ne_true (not_not_intro hb)) (iff_of_true rfl hcov)
-    (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs))
-    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-    (not_borelIn_of_boundingNumberEqAleph1In hb)
+  exact .of_canjar hs hb hcov
 
 /-! ### Small dominating number -/
 

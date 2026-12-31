@@ -1,0 +1,22 @@
+problem_id: TBE-OP-0398
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfilePseudoradial.op398
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH every compact Hausdorff sequentially compact space is pseudoradial. Each nonempty
+  closed subspace has a point of countable relative π-character since the compactum cannot
+  map onto the ω₁-cube. Apply this in the intersection of the closures of a decreasing
+  family drawn from a nonclosed radially closed set. Compact Hausdorff pseudoradial spaces
+  are sequentially compact, a property preserved by finite products. The equivalence of
+  sequential compactness and pseudoradiality for compacta under CH is due to Šapirovskiĭ,
+  and Juhász and Szentmiklóssy extended it to 𝔠 ≤ ℵ₂. The proof uses Lucas Wiman's
+  formalisation of Šapirovskiĭ's mapping theorem and follows the sampling method in Evgenii
+  Pavlov's formalisation of a theorem of Juhász and Szentmiklóssy. The ZFC question remains
+  open.

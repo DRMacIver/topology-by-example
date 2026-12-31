@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0254
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OpenCardinality.of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 90
+notes: >-
+  Under GCH a failure of the countable power identity would make the number κ of open sets a
+  strong limit. A maximal disjoint family of nonempty open sets of size below κ has dense
+  union. Packing products of the individual open-set counts then bounds the countable power
+  of the size of this dense set by κ, a contradiction. The opposite half is
+  reported in the literature (Juhász 1980) but not yet formalised here.

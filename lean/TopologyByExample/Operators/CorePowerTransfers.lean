@@ -10,8 +10,10 @@ public import TopologyByExample.Spaces.NovakCofiniteExtension
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.KCSquare
+import TopologyByExample.Theorems.InducedTightness
 import TopologyByExample.Spaces.TinyBundle017
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.PuncturedPi
 
 /-!
 # Remaining transfer theorems and counterexamples for countable powers
@@ -73,41 +75,13 @@ private theorem isEmbedding_prod_to_pi_nat :
 
 /-- Countable tightness passes to subspaces (more generally, along inducing maps). -/
 theorem countablyTightSpace_of_isInducing {e : X → Y} (he : IsInducing e)
-    [CountablyTightSpace Y] : CountablyTightSpace X := by
-  refine ⟨fun A x hx ↦ ?_⟩
-  have hex : e x ∈ closure (e '' A) := by
-    rw [he.closure_eq_preimage_closure_image] at hx
-    exact hx
-  obtain ⟨C, hCA, hCc, hxC⟩ := CountablyTightSpace.out (e '' A) (e x) hex
-  have hmem : ∀ y ∈ C, ∃ a ∈ A, e a = y := fun y hy ↦ hCA hy
-  choose g hgA hge using hmem
-  let B : Set X := {a | ∃ y, ∃ hy : y ∈ C, g y hy = a}
-  refine ⟨B, ?_, ?_, ?_⟩
-  · rintro a ⟨y, hy, rfl⟩
-    exact hgA y hy
-  · have hBeq : B = range (fun y : C ↦ g y.val y.property) := by
-      ext a
-      simp only [mem_ofPred_eq, mem_range, Subtype.exists, B]
-    rw [hBeq]
-    have : Countable C := hCc.to_subtype
-    exact countable_range _
-  · rw [he.closure_eq_preimage_closure_image]
-    refine closure_mono (fun y hy ↦ ?_) hxC
-    exact ⟨g y hy, ⟨y, hy, rfl⟩, hge y hy⟩
+    [CountablyTightSpace Y] : CountablyTightSpace X :=
+  .of_isInducing he
 
 /-- The Fréchet–Urysohn property passes along inducing maps. -/
 theorem frechetUrysohnSpace_of_isInducing {e : X → Y} (he : IsInducing e)
-    [FrechetUrysohnSpace Y] : FrechetUrysohnSpace X := by
-  refine ⟨fun A x hx ↦ ?_⟩
-  have hex : e x ∈ closure (e '' A) := by
-    rw [he.closure_eq_preimage_closure_image] at hx
-    exact hx
-  obtain ⟨u, huA, hux⟩ := FrechetUrysohnSpace.closure_subset_seqClosure (e '' A) hex
-  have hmem : ∀ n, ∃ a ∈ A, e a = u n := fun n ↦ huA n
-  choose a haA hae using hmem
-  refine ⟨a, haA, ?_⟩
-  rw [he.tendsto_nhds_iff]
-  simpa only [comp_def, hae] using hux
+    [FrechetUrysohnSpace Y] : FrechetUrysohnSpace X :=
+  he.frechetUrysohnSpace
 
 /-- Sequentiality passes to continuous retracts. -/
 theorem sequentialSpace_of_retract {e : X → Y} {r : Y → X}
@@ -589,63 +563,8 @@ private def piNatHeadTailHomeomorph : (ℕ → X) ≃ₜ X × (ℕ → X) where
 /-- In a countable power of a connected space with at least two points, the complement of any point
 is preconnected. -/
 theorem isPreconnected_compl_singleton_pi_nat [PreconnectedSpace X] [Nontrivial X] (p : ℕ → X) :
-    IsPreconnected ({p}ᶜ : Set (ℕ → X)) := by
-  classical
-  have hex : ∀ n, ∃ b : X, b ≠ p n := fun n ↦ exists_ne (p n)
-  choose b hb using hex
-  have hslice : ∀ (k : ℕ) (c : X), c ≠ p k →
-      IsPreconnected {g : ℕ → X | g k = c} ∧ {g : ℕ → X | g k = c} ⊆ ({p}ᶜ : Set (ℕ → X)) := by
-    intro k c hc
-    constructor
-    · let e : (ℕ → X) → (ℕ → X) := fun g ↦ Function.update g k c
-      have hec : Continuous e := continuous_pi fun n ↦ by
-        by_cases hnk : n = k
-        · subst hnk; simpa [e] using continuous_const
-        · simpa [e, hnk] using continuous_apply n
-      have hrange : range e = {g : ℕ → X | g k = c} := by
-        ext g
-        constructor
-        · rintro ⟨f, rfl⟩; simp [e]
-        · intro hgk
-          refine ⟨g, funext fun n ↦ ?_⟩
-          by_cases hnk : n = k
-          · subst hnk; simpa [e] using hgk.symm
-          · simp [e, hnk]
-      rw [← hrange]
-      exact isPreconnected_range hec
-    · intro g hgk hgp
-      rw [mem_singleton_iff] at hgp
-      exact hc (hgp ▸ hgk.symm)
-  have hcover : ∀ f ∈ ({p}ᶜ : Set (ℕ → X)),
-      ∃ C : Set (ℕ → X), IsPreconnected C ∧ C ⊆ ({p}ᶜ : Set (ℕ → X)) ∧ b ∈ C ∧ f ∈ C := by
-    intro f hf
-    have hfne : f ≠ p := fun hfp ↦ hf (mem_singleton_iff.2 hfp)
-    have hexk : ∃ k, f k ≠ p k := by
-      by_contra h'
-      push Not at h'
-      exact hfne (funext h')
-    obtain ⟨k, hk⟩ := hexk
-    let m := k + 1
-    have hmk : m ≠ k := Nat.succ_ne_self k
-    let hpt : ℕ → X := Function.update b k (f k)
-    obtain ⟨hC1c, hC1sub⟩ := hslice k (f k) hk
-    obtain ⟨hC2c, hC2sub⟩ := hslice m (b m) (hb m)
-    refine ⟨{g : ℕ → X | g k = f k} ∪ {g : ℕ → X | g m = b m},
-      hC1c.union hpt (by simp [hpt]) (by simp [hpt, hmk]) hC2c,
-      union_subset hC1sub hC2sub, Or.inr rfl, Or.inl rfl⟩
-  choose C hCc hCsub hbC hfC using hcover
-  let 𝒞 : Set (Set (ℕ → X)) := range (fun f : ({p}ᶜ : Set (ℕ → X)) ↦ C f.val f.property)
-  have heq : ({p}ᶜ : Set (ℕ → X)) = ⋃₀ 𝒞 := by
-    ext f
-    constructor
-    · intro hf
-      exact mem_sUnion.2 ⟨C f hf, ⟨⟨f, hf⟩, rfl⟩, hfC f hf⟩
-    · intro hf
-      obtain ⟨s, ⟨g, rfl⟩, hfs⟩ := mem_sUnion.1 hf
-      exact hCsub g.val g.property hfs
-  rw [heq]
-  exact isPreconnected_sUnion b 𝒞 (by rintro _ ⟨g, rfl⟩; exact hbC g.val g.property)
-    (by rintro _ ⟨g, rfl⟩; exact hCc g.val g.property)
+    IsPreconnected ({p}ᶜ : Set (ℕ → X)) :=
+  isPreconnected_compl_singleton_pi p
 
 /-- A countable power is biconnected iff the base space has at most one point. -/
 theorem biconnectedSpace_pi_nat_iff : BiconnectedSpace (ℕ → X) ↔ Subsingleton X := by
@@ -662,29 +581,9 @@ theorem biconnectedSpace_pi_nat_iff : BiconnectedSpace (ℕ → X) ↔ Subsingle
     let T : Set (X × (ℕ → X)) := (univ ×ˢ {p}) ∪ (({a}ᶜ : Set X) ×ˢ univ)
     have hSc : IsPreconnected S :=
       isPreconnected_singleton.prod (isPreconnected_compl_singleton_pi_nat p)
-    have hTc : IsPreconnected T := by
-      have h1 : IsPreconnected ((univ : Set X) ×ˢ ({p} : Set (ℕ → X))) :=
-        isPreconnected_univ.prod isPreconnected_singleton
-      let pieces : Set (Set (X × (ℕ → X))) :=
-        range fun x : ({a}ᶜ : Set X) ↦ ((univ : Set X) ×ˢ {p}) ∪ ({x.val} ×ˢ (univ : Set (ℕ → X)))
-      have hT_eq : T = ⋃₀ pieces := by
-        ext ⟨x, g⟩
-        simp only [T, pieces, mem_union, mem_prod, mem_univ, true_and, mem_singleton_iff,
-          mem_compl_iff, and_true, mem_sUnion, mem_range, Subtype.exists]
-        constructor
-        · rintro (rfl | hx)
-          · exact ⟨_, ⟨b, hab.symm, rfl⟩, Or.inl ⟨mem_univ _, rfl⟩⟩
-          · exact ⟨_, ⟨x, hx, rfl⟩, Or.inr ⟨rfl, mem_univ _⟩⟩
-        · rintro ⟨_, ⟨y, hy, rfl⟩, ⟨-, hgp⟩ | ⟨hxy, -⟩⟩
-          · exact Or.inl hgp
-          · exact Or.inr (by change x = y at hxy; exact hxy ▸ hy)
-      rw [hT_eq]
-      refine isPreconnected_sUnion (a, p) pieces ?_ ?_
-      · rintro _ ⟨x, rfl⟩
-        exact Or.inl ⟨mem_univ _, rfl⟩
-      · rintro _ ⟨x, rfl⟩
-        exact h1.union (x.val, p) ⟨mem_univ _, rfl⟩ ⟨rfl, mem_univ _⟩
-          (isPreconnected_singleton.prod isPreconnected_univ)
+    have hTc : IsPreconnected T :=
+      isPreconnected_prod_cross isPreconnected_univ isPreconnected_univ
+        (subset_univ {a}ᶜ) (subset_univ {p}) ⟨b, hab.symm⟩ (singleton_nonempty _)
     have hdisj : Disjoint S T := by
       rw [Set.disjoint_left]
       rintro ⟨x, g⟩ ⟨hxa, hgp⟩ (⟨-, hgp'⟩ | ⟨hxne, -⟩)

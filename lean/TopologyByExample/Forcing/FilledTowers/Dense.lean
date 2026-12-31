@@ -15,11 +15,10 @@ import TopologyByExample.Forcing.Square.Closure
 # Normal conditions are dense
 
 Every condition of the iteration has a stronger normal condition whose height is as large as we
-like. The proof is by induction on the length. If the last coordinate of a condition is a condition
-of the tower forcing, then its promises are kept by the permutation of an earlier stage. This stage
-is added to the support, and the stem of the last coordinate is continued by its stem. If the last
-coordinate is free, its value is not changed, and the last stage of `D.T` before it is added to the
-support.
+like. The proof is by induction on the length. If a condition of the last tower forcing has
+nonempty promises, the permutation of an earlier stage keeps them. Add this stage to the support
+and use its stem to continue the last stem. For a free last coordinate keep its value and, if
+the coordinate is nonzero, add the last stage of `D.T` before it to the support.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -147,7 +146,7 @@ private theorem top_tower (ok : D.Ok N.carrier) (ht : IsTower D B) (hγ : γ ∈
     apply_eq_of_mem hqf' (ZFSet.mem_insert _ _)
   have haq {x : ZFSet.{u}} (hx : x ∈ dom q) : apply (insert (ZFSet.pair γ b) q) x = apply q x :=
     apply_eq_of_mem hqf' (ZFSet.mem_insert_of_mem _ (pair_apply_mem hqf hx))
-  refine ⟨hL.mem, fun ζ ν hx ↦ ?_, fun x hx hxT ↦ ?_, fun x hx hxT ↦ ?_, fun x hx hxT ↦ ?_⟩
+  refine ⟨hL.mem, fun ζ ν hx ↦ ?_, fun x hx hxT ↦ ?_, fun x hx hxT ↦ ?_, fun x hx hxT hx0 ↦ ?_⟩
   · rw [dom_insert_pair]
     exact ZFSet.mem_insert_of_mem _ (hL.level ζ ν hx)
   · rw [dom_insert_pair] at hx
@@ -162,7 +161,7 @@ private theorem top_tower (ok : D.Ok N.carrier) (ht : IsTower D B) (hγ : γ ∈
   · rw [dom_insert_pair] at hx ⊢
     rcases ZFSet.mem_insert_iff.mp hx with rfl | hx
     · exact (hxT hT).elim
-    · obtain ⟨θ, hθ, h⟩ := hL.prev x hx hxT
+    · obtain ⟨θ, hθ, h⟩ := hL.prev x hx hxT hx0
       exact ⟨θ, ZFSet.mem_insert_of_mem _ hθ, h⟩
 
 /-- Below a condition with one more coordinate there is a normal condition. -/
@@ -178,9 +177,9 @@ private theorem top (ok : D.Ok N.carrier) (ht : IsTower D B) (hγ : γ ∈ aleph
   · obtain ⟨q, hq, hqp, hd, b, hb, h, h'⟩ := top_tower ok ht hγ hT hg ih hp ha m
     exact ⟨q, hq, hqp, hd, b, hb, fun K hK hqK ↦ ⟨fun _ ↦ h K hK hqK, fun h ↦ (h hT).elim⟩, h'⟩
   have hi := B.index_lt hγ
-  obtain ⟨θ, hθ⟩ := ok.prev γ hγ hT
-  obtain ⟨p', hp', hpp, hd', hS⟩ := exists_larger (S := {θ}) ht hi hp (Set.finite_singleton θ)
-    fun x hx ↦ (Set.mem_singleton_iff.mp hx) ▸ hθ.2.1
+  -- At a free stage zero no earlier coordinate is needed.
+  have hs : {θ | D.Prev γ θ}.Subsingleton := fun _ h _ h' ↦ Code.Prev.unique h h'
+  obtain ⟨p', hp', hpp, hd', hS⟩ := exists_larger ht hi hp hs.finite fun _ h ↦ h.2.1
   obtain ⟨q, hq, hqp, hdq, n, hn, L, hL⟩ := ih m p' hp'
   refine ⟨q, hq, (B.poset hi).le_trans hqp hpp, fun _ h ↦ hdq (hd' h), a, ha,
     fun K hK _ ↦ Rel'.refl hK ha, n, hn, L, ?_⟩
@@ -193,15 +192,16 @@ private theorem top (ok : D.Ok N.carrier) (ht : IsTower D B) (hγ : γ ∈ aleph
       x ∈ dom q := by
     rw [dom_insert_pair] at hx
     exact (ZFSet.mem_insert_iff.mp hx).resolve_left fun h ↦ hT (h ▸ hxT)
-  refine ⟨hL.mem, fun ζ ν hx ↦ ?_, fun x hx hxT ↦ ?_, fun x hx hxT ↦ ?_, fun x hx hxT ↦ ?_⟩
+  refine ⟨hL.mem, fun ζ ν hx ↦ ?_, fun x hx hxT ↦ ?_, fun x hx hxT ↦ ?_, fun x hx hxT hx0 ↦ ?_⟩
   · rw [dom_insert_pair]
     exact ZFSet.mem_insert_of_mem _ (hL.level ζ ν hx)
   · exact haq (hdom hx hxT) ▸ hL.stem x (hdom hx hxT) hxT
   · exact haq (hdom hx hxT) ▸ hL.prom x (hdom hx hxT) hxT
   · rw [dom_insert_pair] at hx ⊢
     rcases ZFSet.mem_insert_iff.mp hx with rfl | hx
-    · exact ⟨θ, ZFSet.mem_insert_of_mem _ (hdq (hS θ rfl)), hθ⟩
-    · obtain ⟨θ, hθ, h⟩ := hL.prev x hx hxT
+    · obtain ⟨θ, hθ⟩ := ok.prev _ hγ hT hx0
+      exact ⟨θ, ZFSet.mem_insert_of_mem _ (hdq (hS θ hθ)), hθ⟩
+    · obtain ⟨θ, hθ, h⟩ := hL.prev x hx hxT hx0
       exact ⟨θ, ZFSet.mem_insert_of_mem _ hθ, h⟩
 
 /-- The normal conditions of large height are dense. -/

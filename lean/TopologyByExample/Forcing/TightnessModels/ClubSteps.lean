@@ -70,7 +70,7 @@ private theorem valid_codeParams (K : ClubData M) (hMV : M ⊆ V) (h1 : aleph1In
     (hC : C ∈ V) (hCI : C ⊆ aleph1In M) (hh : h ∈ V)
     (hav : CreatureQSet.Avoiding V Num.s (clubFamily (aleph1In M) C h K.B K.f K.y)) :
     (K.codeParams hMV h1 hC hCI hh hav).Valid V := by
-  refine ⟨rfl, hav.mono fun n ↦ ?_⟩
+  refine .of_avoiding rfl (hav.mono fun n ↦ ?_)
   rw [← Num.s'_mul]
   exact Nat.le_mul_of_pos_left _ ((Nat.succ_pos n).trans_le (Num.lt_s' n))
 

@@ -13,6 +13,7 @@ public import Mathlib.Topology.Compactification.OnePoint.Basic
 import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 import TopologyByExample.Theorems.SparseTwin009
 import TopologyByExample.Theorems.WedgeOfCopies
+import TopologyByExample.Theorems.OnePointTransfers
 
 /-!
 # Sequences with at most one infinite term
@@ -42,17 +43,8 @@ section OnePoint
 variable {Y : Type*} [TopologicalSpace Y]
 
 /-- The one-point compactification of a sequentially compact space is sequentially compact. -/
-theorem seqCompactSpace_onePoint [SeqCompactSpace Y] : SeqCompactSpace (OnePoint Y) := by
-  refine ⟨fun x _ ↦ ?_⟩
-  by_cases h : ∃ᶠ n in atTop, x n = OnePoint.infty
-  · obtain ⟨φ, hφ, h⟩ := extraction_of_frequently_atTop h
-    exact ⟨OnePoint.infty, trivial, φ, hφ, tendsto_const_nhds.congr fun n ↦ (h n).symm⟩
-  · rw [not_frequently] at h
-    obtain ⟨N, hN⟩ := eventually_atTop.1 h
-    choose y hy using fun n ↦ OnePoint.ne_infty_iff_exists.1 (hN (N + n) (Nat.le_add_right _ _))
-    obtain ⟨a, -, φ, hφ, ha⟩ := isSeqCompact_univ (x := y) fun _ ↦ trivial
-    refine ⟨a, trivial, fun n ↦ N + φ n, fun m n h ↦ Nat.add_lt_add_left (hφ h) N, ?_⟩
-    exact ((OnePoint.continuous_coe.tendsto a).comp ha).congr fun n ↦ hy (φ n)
+theorem seqCompactSpace_onePoint [SeqCompactSpace Y] : SeqCompactSpace (OnePoint Y) :=
+  OnePointTransfers.seqCompactSpace
 
 /-- A sequence that converges to the point at infinity is eventually constant. -/
 theorem eventually_eq_infty [SeqCompactSpace Y] [T2Space (OnePoint Y)] {x : ℕ → OnePoint Y}
@@ -68,26 +60,8 @@ theorem eventually_eq_infty [SeqCompactSpace Y] [T2Space (OnePoint Y)] {x : ℕ 
 /-- The one-point compactification of a locally compact zero-dimensional Hausdorff space is totally
 separated. -/
 theorem totallySeparatedSpace_onePoint [T2Space Y] [LocallyCompactSpace Y]
-    [TotallyDisconnectedSpace Y] : TotallySeparatedSpace (OnePoint Y) := by
-  have key (a : Y) (b : OnePoint Y) (h : ↑a ≠ b) :
-      ∃ U : Set (OnePoint Y), IsClopen U ∧ ↑a ∈ U ∧ b ∉ U := by
-    obtain ⟨K, hK, haK⟩ := exists_compact_mem_nhds a
-    have hb : IsOpen {y : Y | (y : OnePoint Y) ≠ b} :=
-      isClosed_singleton.isOpen_compl.preimage OnePoint.continuous_coe
-    obtain ⟨V, hV, haV, hVK⟩ := (isTopologicalBasis_isClopen (X := Y)).mem_nhds_iff.1
-      (inter_mem haK (hb.mem_nhds h))
-    have hVc : IsCompact V := hK.of_isClosed_subset hV.isClosed fun y hy ↦ (hVK hy).1
-    refine ⟨(↑) '' V, ⟨(hVc.image OnePoint.continuous_coe).isClosed,
-      OnePoint.isOpenEmbedding_coe.isOpenMap _ hV.isOpen⟩, mem_image_of_mem _ haV, ?_⟩
-    rintro ⟨y, hy, rfl⟩
-    exact (hVK hy).2 rfl
-  refine totallySeparatedSpace_iff_exists_isClopen.2 fun a b h ↦ ?_
-  induction a using OnePoint.rec with
-  | coe a => exact key a b h
-  | infty =>
-    obtain ⟨b, rfl⟩ := OnePoint.ne_infty_iff_exists.1 h.symm
-    obtain ⟨U, hU, h1, h2⟩ := key b _ h.symm
-    exact ⟨Uᶜ, hU.compl, h2, not_not.2 h1⟩
+    [TotallyDisconnectedSpace Y] : TotallySeparatedSpace (OnePoint Y) :=
+  OnePointTransfers.totallySeparatedSpace
 
 end OnePoint
 

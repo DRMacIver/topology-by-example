@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TestSystems.Successor
+import TopologyByExample.Forcing.NoNewReals.NameChain
 import TopologyByExample.Forcing.ProperPreservation.Decided
 import TopologyByExample.Forcing.TestSystems.TotallyProper
 import TopologyByExample.Forcing.ProperPreservation.Stages
@@ -82,7 +83,7 @@ structure Family (M : CTM.{u}) (𝒯 : Set TestSystem.{u}) (T₀ : TestSystem.{u
   rates_mem : R ∈ M.carrier
   up_mem : O ∈ M.carrier
   index_mem : J ∈ M.carrier
-  merges : ∀ T ∈ 𝒯, MergesR T R O J
+  merges : ∀ T ∈ 𝒯, EventuallyMerges T R O J
   test_mem : a₀ ∈ T₀.A
   test_small : ∃ ρ ∈ R, ∀ m : ℕ, ZFSet.pair (zfNat m) a₀ ∈ ρ
   param_mem : z₁ ∈ M.carrier

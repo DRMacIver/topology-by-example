@@ -24,8 +24,8 @@ and by a list of all countable sets of finite sequences, the poset with empty st
 chain condition (`exists_isCliquePoset`). In this case there is a stem such that each condition can
 be extended by arbitrarily large points (`IsCliquePoset.exists_unbounded`).
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -47,14 +47,10 @@ structure IsCliquePoset (O B y r : ZFSet.{u}) (Q : ForcingPoset M) : Prop where
   /-- The order is reverse inclusion. -/
   le_iff (F F' : ZFSet.{u}) : Q.Le F F' ↔ F ∈ Q.P ∧ F' ∈ Q.P ∧ F' ⊆ F
 
-/-- **The clique poset is ccc.** -/
-theorem exists_isCliquePoset {X B eW y : ZFSet.{u}} (hX : X ∈ M) (hB : B ∈ M) (hy : y ∈ M)
-    (hXs : X ⊆ omegaFunsIn M) (hsymm : OCABasisSymm B) (hyi : IsInjection (aleph1In M) X y)
-    (hes : ∀ W ∈ cntSubsetsIn M (finSeqs X), ∃ δ ∈ aleph1In M, apply eW δ = W)
-    (hya : ∀ α ∈ aleph1In M, ∀ δ ∈ α, ∀ n ∈ ZFSet.omega.{u}, ∀ k ∈ n,
-      ∀ z ∈ finSeqs (ran (restrict y α)), ZFSet.IsFunc k (ran (restrict y α)) z →
-      ∀ V ∈ finSeqs (finSeqs ZFSet.omega.{u}), ZFSet.IsFunc n (finSeqs ZFSet.omega.{u}) V →
-        ¬ ocaBadSlicePred X B (apply eW δ) n k z V (apply y α)) :
+/-- **The clique poset is ccc** under eventual avoidance of bad slices. -/
+theorem OCAEventuallyAvoids.exists_isCliquePoset {X B y : ZFSet.{u}}
+    (havoid : OCAEventuallyAvoids M X B y) (hX : X ∈ M) (hB : B ∈ M) (hy : y ∈ M)
+    (hXs : X ⊆ omegaFunsIn M) (hsymm : OCABasisSymm B) (hyi : IsInjection (aleph1In M) X y) :
     ∃ Q : ForcingPoset M, IsCliquePoset (aleph1In M) B y ∅ Q ∧ HasCCC M Q := by
   have hO := aleph1In_mem (M := M)
   let P := ZFSet.sep (fun F ↦ ∀ a ∈ F, ∀ b ∈ F, a ≠ b → OCAOpenPair B (apply y a) (apply y b))
@@ -81,7 +77,7 @@ theorem exists_isCliquePoset {X B eW y : ZFSet.{u}} (hX : X ∈ M) (hB : B ∈ M
   refine ⟨Q, hQ, fun A hA hanti ↦ ?_⟩
   by_contra hu
   have hAm {F} (h : F ∈ A) := ((hQ.mem_iff F).mp (hanti.1 h)).2
-  obtain ⟨F, hF, F', hF', hne, h⟩ := oca_finPoset_hasCCC hX hB hy hA hXs hsymm hyi hes hya
+  obtain ⟨F, hF, F', hF', hne, h⟩ := havoid.finPoset_hasCCC hX hB hy hA hXs hsymm hyi
     (fun F hF ↦ ⟨(hAm hF).1, isFiniteIn_of_finite (trans hA hF) (hAm hF).2.1⟩)
     (fun F hF ↦ (hAm hF).2.2) hu
   have hFF : F ∪ F' ∈ Q.P := (hQ.mem_iff _).mpr ⟨ZFSet.empty_subset _, fun a ha ↦
@@ -90,6 +86,17 @@ theorem exists_isCliquePoset {X B eW y : ZFSet.{u}} (hX : X ∈ M) (hB : B ∈ M
   exact hanti.2 F hF F' hF' hne ⟨_, hFF,
     (hQ.le_iff _ _).mpr ⟨hFF, hanti.1 hF, fun _ h ↦ ZFSet.mem_union.mpr (.inl h)⟩,
     (hQ.le_iff _ _).mpr ⟨hFF, hanti.1 hF', fun _ h ↦ ZFSet.mem_union.mpr (.inr h)⟩⟩
+
+/-- The clique poset is ccc when the avoidance bounds come from a listing. -/
+theorem exists_isCliquePoset {X B eW y : ZFSet.{u}} (hX : X ∈ M) (hB : B ∈ M) (hy : y ∈ M)
+    (hXs : X ⊆ omegaFunsIn M) (hsymm : OCABasisSymm B) (hyi : IsInjection (aleph1In M) X y)
+    (hes : ∀ W ∈ cntSubsetsIn M (finSeqs X), ∃ δ ∈ aleph1In M, apply eW δ = W)
+    (hya : ∀ α ∈ aleph1In M, ∀ δ ∈ α, ∀ n ∈ ZFSet.omega.{u}, ∀ k ∈ n,
+      ∀ z ∈ finSeqs (ran (restrict y α)), ZFSet.IsFunc k (ran (restrict y α)) z →
+      ∀ V ∈ finSeqs (finSeqs ZFSet.omega.{u}), ZFSet.IsFunc n (finSeqs ZFSet.omega.{u}) V →
+        ¬ ocaBadSlicePred X B (apply eW δ) n k z V (apply y α)) :
+    ∃ Q : ForcingPoset M, IsCliquePoset (aleph1In M) B y ∅ Q ∧ HasCCC M Q :=
+  (ocaEventuallyAvoids_of_list hes hya).exists_isCliquePoset hX hB hy hXs hsymm hyi
 
 /-- If a clique poset of a larger model is ccc there, then a clique poset of the smaller model with
 a larger stem has no uncountable antichains in the larger model. -/

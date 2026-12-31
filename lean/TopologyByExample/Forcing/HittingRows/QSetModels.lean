@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.JointProfiles.QSets
 public import TopologyByExample.Forcing.ProperModels.HechlerPoset
 public import TopologyByExample.Forcing.HittingRows.AvoidIteration
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
 import TopologyByExample.Forcing.HittingRows.Models
 
@@ -85,10 +86,7 @@ theorem exists_hechler_qSet (sh : Bool) :
   have hbd := hAll.not_bounding hCH hG hd
   have hcov := hAll.not_meagreCovering hCH hG hc
   have hv : InvariantValues (M.extend _ hG).carrier true true true true true false false :=
-    .of_large (iff_of_true rfl hs) (iff_of_true rfl hbd) (iff_of_true rfl hcov)
-      (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hbd))
-      (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hbd)
-      (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
+    .of_hechler hs hbd hcov
   exact ⟨M, x, i, B, hx, hB, b, hb, T, G, hG, hM, ⟨hbf, hbs⟩, hT, hc2, hsm, hv.holds_withQSet hc2 hQ
     (splittingNumberEqAleph1In_implies_towerNumberEqAleph1In hs) (htree G hG)⟩
 

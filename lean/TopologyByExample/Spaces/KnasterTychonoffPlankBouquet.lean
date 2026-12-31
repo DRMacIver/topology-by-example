@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
+import TopologyByExample.Theorems.OnePointTransfers
 
 /-!
 # The Knaster–Kuratowski bouquet over the Tychonoff plank
@@ -53,12 +54,7 @@ theorem countablyMetacompactSpace : CountablyMetacompactSpace KnasterTychonoffPl
 
 /-- `KnasterTychonoffPlankBouquet` has a dispersion point. -/
 theorem hasDispersionPoint : HasDispersionPoint KnasterTychonoffPlankBouquet := by
-  have : TotallySeparatedSpace (OnePoint OmegaOne) :=
-    (Homeomorph.totallySeparatedSpace_iff (onePointHomeomorphWithTop OmegaOne)).2
-      totallySeparatedSpace_of_wellFoundedLT
-  have : TotallySeparatedSpace (OnePoint ℕ) :=
-    (Homeomorph.totallySeparatedSpace_iff (onePointHomeomorphWithTop ℕ)).2
-      totallySeparatedSpace_of_wellFoundedLT
+  have := OnePointTransfers.totallySeparatedSpace (Y := OmegaOne)
   exact inferInstance
 
 /-- `KnasterTychonoffPlankBouquet` is not strongly connected. -/

@@ -39,15 +39,9 @@ theorem history_columns (D : Data M.carrier S X A) (P : CreatureQSet.Params M.ca
     (hf : Full M.carrier X) (hl : Localizes M.carrier M.carrier X)
     (h : GroundCalendar M.carrier (domain M.carrier) true d) (hCH : CHIn M.carrier)
     (hu : U ∈ M.carrier) (hU : SplitCuts M α B Z X U) :
-    ∃ N : CTM.{u}, (withQSet true true true false true false false true).Holds N.carrier ∧
-      Nonempty (CTM.History M N) := by
-  let Q := prep (aleph2In_mem (M := M.carrier)) true
-  obtain ⟨G, hg, -⟩ := exists_generic M Q Q.one_mem_P
-  obtain ⟨f, s⟩ := r.toLocalRules.sequence hb hx hf hl hz hg
-  obtain ⟨H, hh, -⟩ := exists_generic (M.extend _ hg) s.iter.poset s.iter.poset.one_mem_P
-  obtain ⟨hr, hc, ht⟩ := r.outcomes hb hx hf hl h hCH s hh
+    ∃ N : CTM.{u}, CaptureResult M N (withQSet true true true false true false false true) := by
+  refine r.model hb hx hf hl h hCH hz rfl fun s hh hr hc ht ↦ ?_
   have hs := hU.final r.toLocalRules hb hx hf hl h hCH s hh
-  exact ⟨_, FanRuns.holds_columns D P hL hr (hs.splitting (hr.sub hu)) hc ht,
-    ⟨.cons (.ofGeneric M Q hg) (.cons (.ofGeneric _ s.iter.poset hh) (.nil _))⟩⟩
+  exact FanRuns.holds_columns D P hL hr (hs.splitting (hr.sub hu)) hc ht
 
 end TopologyByExample.Forcing.CaptureWide.CalendarRules

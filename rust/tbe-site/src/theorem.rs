@@ -913,7 +913,7 @@ impl TheoremSite {
             (Some(idx), Some(et)) => et
                 .studies
                 .iter()
-                .map(|st| st.by_theorem.get(&idx).map_or(0, |v| v.len().min(THEOREM_LIMIT) * 140))
+                .map(|st| st.by_theorem.get(&idx).map_or(0, |uses| uses.listed.len() * 140))
                 .sum(),
             _ => 0,
         };
@@ -1130,7 +1130,7 @@ impl TheoremSite {
                 .studies
                 .iter()
                 .enumerate()
-                .filter_map(|(k, st)| st.by_theorem.get(&et_idx).map(|xs| (k as u32, xs.len())))
+                .filter_map(|(k, st)| st.by_theorem.get(&et_idx).map(|uses| (k as u32, uses.count)))
                 .collect(),
             _ => Vec::new(),
         };
@@ -1462,7 +1462,7 @@ impl TheoremSite {
                 (Some(idx), Some(et)) => et
                     .studies
                     .iter()
-                    .map(|st| st.by_theorem.get(&idx).map_or(0, |v| v.len().min(THEOREM_LIMIT)))
+                    .map(|st| st.by_theorem.get(&idx).map_or(0, |uses| uses.listed.len()))
                     .sum(),
                 _ => 0,
             };

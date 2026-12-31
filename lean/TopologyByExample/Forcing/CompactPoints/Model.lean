@@ -22,8 +22,8 @@ We consider an iteration of length `ω₂` over a model of GCH with a book of gu
   of points in the last model contains the points of all ultrafilters, unless the relation of being
   far has a free sequence of length `ω₁`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -49,17 +49,16 @@ relation of being far which it describes has a free sequence in the last model. 
 
 /-- **The principle on sequentially compact families.** If the guessed families are treated, then
 the last model satisfies the principle. -/
-theorem seqCompactPointsFullIn_of_freesGuesses {B : FarRelationRows.Book M} (hAll : AllPic S)
+theorem seqCompactPointsFullIn_of_chStages {B : FarRelationRows.Book M} (hAll : CHStages S)
     (hGCH : GCHIn M.carrier) (hS : (full S).P ⊆ PartitionForcing.Small M.carrier)
     (hG : IsGeneric (full S) G) (h : FreesGuesses B hG) :
     SeqCompactPointsFullIn (finalModel hG).carrier := by
   refine seqCompactPointsFullIn_of_counterexample fun R hR F hF z hz hc ↦ ?_
-  have hCH := gchIn_implies_chIn hGCH
   obtain ⟨c, hcm, ⟨hcf, hcs⟩, hcl⟩ :=
     exists_list_of_small hGCH B.W_mem B.listing B.e_mem B.pairing hS
-  obtain ⟨ν, -, -, hν, hνG⟩ := exists_guessing_relations hAll hCH B.g_mem B.guessing B.e_mem
+  obtain ⟨ν, -, -, hν, hνG⟩ := exists_guessing_relations_of_chStages hAll B.g_mem B.guessing B.e_mem
     B.pairing hcm hcf hcs B.i_mem B.tripling
-  obtain ⟨α, hα, hb, hRR, hc'⟩ := exists_stage_points hG hAll hCH (hνG G hG) hR hF hz hc
+  obtain ⟨α, hα, hb, hRR, hc'⟩ := exists_stage_points hG hAll (hνG G hG) hR hF hz hc
   have hlast : NoLast α := fun y hy ↦ by
     have hyN := trans (ground_subset hG (trans aleph2In_mem hα)) hy
     obtain ⟨β, hβ, h⟩ := hb _ (singleton_mem hyN) (fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hy)
@@ -74,6 +73,13 @@ theorem seqCompactPointsFullIn_of_freesGuesses {B : FarRelationRows.Book M} (hAl
   exact (h α hα (ZFSet.mem_sep.mpr ⟨hα, hlast⟩) _ _ (by rw [hv]) rfl
     ⟨⟨relOf_mem hCm, hc'.far⟩, famOf_mem hCm, hc'.ultra, hc'.family, ultOf_mem hCm,
       hc'.ultra_point, hc'.not_point⟩).lift (stage_subset hG hα) (stage_subset hG hα)
-        (fun _ h ↦ h) (stage_aleph1In_eq hG hAll hα) hRR
+        (fun _ h ↦ h) (stage_aleph1In_eq_of_proper hG hAll.proper hα) hRR
+
+@[inherit_doc seqCompactPointsFullIn_of_chStages]
+theorem seqCompactPointsFullIn_of_freesGuesses {B : FarRelationRows.Book M} (hAll : AllPic S)
+    (hGCH : GCHIn M.carrier) (hS : (full S).P ⊆ PartitionForcing.Small M.carrier)
+    (hG : IsGeneric (full S) G) (h : FreesGuesses B hG) :
+    SeqCompactPointsFullIn (finalModel hG).carrier :=
+  seqCompactPointsFullIn_of_chStages (hAll.chStages (gchIn_implies_chIn hGCH)) hGCH hS hG h
 
 end TopologyByExample.Forcing.CompactPoints

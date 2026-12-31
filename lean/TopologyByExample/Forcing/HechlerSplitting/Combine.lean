@@ -30,6 +30,10 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel Hechler
 
+/-- Restricting the empty relation leaves it unchanged. -/
+theorem restrict_empty_left (α : ZFSet.{u}) : restrict (∅ : ZFSet.{u}) α = ∅ :=
+  (ZFSet.eq_empty _).mpr fun _ hx ↦ ZFSet.notMem_empty _ (mem_restrict.mp hx).1
+
 namespace Book
 
 variable {M : CTM.{u}} {B : Book M} {α β γ δ p : ZFSet.{u}} {G H K : Set ZFSet.{u}}
@@ -144,10 +148,7 @@ theorem insert_mem_domain (B : Book M) (hβ : β ∈ aleph2In M.carrier) {u ζ :
     (hu : u ∈ fsDomain M.carrier β) (hζ : ζ ∈ aleph1In M.carrier) :
     insert (ZFSet.pair β ζ) u ∈ fsDomain M.carrier (insert β β) :=
   (insert_le hβ hu hζ (empty_mem_fsDomain (B.index_mem (B.index_succ hβ))) (by
-      have : restrict (∅ : ZFSet.{u}) β = ∅ := (ZFSet.eq_empty _).mpr fun x hx ↦
-        ZFSet.notMem_empty x (mem_restrict.mp hx).1
-      change (B.poset (B.index_lt hβ)).Le u (restrict ∅ β)
-      rw [this]
+      rw [restrict_empty_left]
       exact (B.poset (B.index_lt hβ)).le_one u hu) fun _ hd ↦ by
         obtain ⟨y, hy⟩ := mem_dom.mp hd
         exact (ZFSet.notMem_empty _ hy).elim).mem_left
@@ -220,8 +221,6 @@ theorem exists_combine (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good β)
   have hs := subset_insert_self β
   have hpre := rel_isPre hβ hgood hK
   have := ext_model hil hK
-  have hr0 : restrict (∅ : ZFSet.{u}) β = ∅ := (ZFSet.eq_empty _).mpr fun x hx ↦
-    ZFSet.notMem_empty x (mem_restrict.mp hx).1
   have hself {u : ZFSet.{u}} (hu : u ∈ fsDomain M.carrier β) : restrict u β = u :=
     (restrict_eq_iff B hβ (domain_mono hi hil hs hu) hu).mpr
       ⟨fun _ h ↦ h, fun z hz ↦ .inl hz⟩
@@ -260,7 +259,7 @@ theorem exists_combine (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good β)
   have hG : IsGeneric (B.poset hi) G := by
     refine ⟨⟨fun p hp ↦ hp.1, ?_, fun p q hp hq hle ↦ hup hp hq hle, fun p q hp hq ↦ ?_⟩,
       fun D hD hd ↦ ?_⟩
-    · exact ⟨(B.poset hi).one_mem_P, hr0.symm ▸ hK.one_mem,
+    · exact ⟨(B.poset hi).one_mem_P, (restrict_empty_left β).symm ▸ hK.one_mem,
         fun ζ hζ ↦ (ZFSet.notMem_empty _ hζ).elim⟩
     · obtain ⟨ζ₁, hζ₁, h1⟩ := hbelow hp
       obtain ⟨ζ₂, hζ₂, h2⟩ := hbelow hq

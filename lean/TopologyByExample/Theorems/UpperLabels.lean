@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Topology.AlexandrovDiscrete
 public import Mathlib.Topology.Covering.Quotient
+import TopologyByExample.Theorems.LocalHomeomorphTransfers
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -185,12 +186,8 @@ theorem project_specializes_iff :
     exact (specializes_iff.mpr hg).map quotient_covering.continuous
 
 /-- Each orbit has an open T₀ covering chart. -/
-instance t0 : T0Space (Space G) := by
-  apply T0Space.of_open_cover
-  intro x
-  obtain ⟨a, rfl⟩ := quotient_covering.surjective x
-  obtain ⟨e, ha, he⟩ := quotient_covering.isCoveringMap.isLocalHomeomorph a
-  exact ⟨e.target, he.symm ▸ e.map_source ha, e.open_target, e.toHomeomorphSourceTarget.t0Space⟩
+instance t0 : T0Space (Space G) :=
+  quotient_covering.isLocalHomeomorph.t0Space quotient_covering.surjective
 
 theorem alexandrov : AlexandrovDiscrete (Space G) := inferInstance
 

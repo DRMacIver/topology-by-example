@@ -201,11 +201,11 @@ theorem subset_base {F : SplittingPoset M} {N : CTM.{u}} {hN : M.carrier ⊆ N.c
   · obtain rfl := ZFSet.mem_singleton.mp hp
     exact (ZFSet.notMem_empty _ hz).elim
 
-/-- **A large regular cardinal for the alternation.** It stays regular at all stages, a given set
-`x` of the ground model belongs to `H(l)`, and at all stages the second power sets of all possible
-iterands belong to `H(l)`. -/
-theorem exists_large {F : SplittingPoset M} {S : CSIterSpec M (aleph2In M.carrier)}
-    (hS : IsAlternation F S) {x : ZFSet.{u}} (hx : x ∈ M.carrier) :
+/-- A large regular cardinal for the possible iterands of the alternation. It stays regular
+at all stages of any proper iteration, even one using additional forcing orders. It places
+`x` and the second power sets of the indicated iterands in `H(l)`. -/
+theorem exists_large_of_proper (F : SplittingPoset M) {S : CSIterSpec M (aleph2In M.carrier)}
+    (hprop : CSIterAllProper M S) {x : ZFSet.{u}} (hx : x ∈ M.carrier) :
     ∃ l ∈ M.carrier, IsRegularCardinalIn M.carrier l ∧ aleph1In M.carrier ∈ l ∧
       x ∈ heredCardLtIn M.carrier l ∧
         ∀ β (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) G
@@ -217,7 +217,6 @@ theorem exists_large {F : SplittingPoset M} {S : CSIterSpec M (aleph2In M.carrie
     (prod_mem aleph1In_mem (trans omega_mem (zfNat_mem_omega 2)))
   obtain ⟨l, hl, hr, h1, hxl, h⟩ := exists_large_power S hA hx
   refine ⟨l, hl, hr, h1, hxl, fun β hβ G hG ↦ ⟨(h β hβ G hG).1, fun Q hQ ↦ ?_⟩⟩
-  have hprop := hS.allPic.proper
   have hω₁ := proper_preserves_aleph1 M _
     (csIter_isProper_of_shelahIH S hβ (csIter_shelah_extension S hprop hβ)) hG
   obtain ⟨h2, h3⟩ := h β hβ G hG

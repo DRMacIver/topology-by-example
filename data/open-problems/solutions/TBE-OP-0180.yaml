@@ -1,0 +1,25 @@
+problem_id: TBE-OP-0180
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TallLevels.op0180
+forcing_declaration: TopologyByExample.Forcing.TallOrder.heightTwo
+points: 90
+notes: >-
+  Half solved: consistently there is a locally compact scattered Hausdorff space of height ω₂
+  with every level of size at most ℵ₁. This is known. J. E. Baumgartner and S. Shelah,
+  "Remarks on superatomic Boolean algebras" (Ann. Pure Appl. Logic 33 (1987) 109–129), force
+  one with countable levels. J. C. Martínez, "A consistency result on thin-tall superatomic
+  Boolean algebras" (Proc. Amer. Math. Soc. 115 (1992) 473–477), forces spaces of height κ⁺
+  and width κ. P. Koepke and J. C. Martínez, "Superatomic Boolean algebras constructed from
+  morasses" (J. Symbolic Logic 60 (1995) 940–951), obtain them in L. Here we force a partial
+  order on ω₂, with countable conditions, in which overlapping principal ideals meet in a
+  principal ideal. Countable supports give closure. Coding the conditions and reflecting at an
+  ordinal of cofinality ω₁ allows two conditions to be amalgamated, which gives the chain
+  condition. The principal ideals are made clopen and are compact by induction. Fresh
+  predecessors ensure that every derivative below the height contains a final segment, so each
+  level has size at most ℵ₁. The unpaid half is the consistency of there being no such space.

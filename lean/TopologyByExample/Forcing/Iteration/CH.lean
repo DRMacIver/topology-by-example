@@ -25,10 +25,11 @@ open TransitiveModel
 
 namespace CSIterCH
 
-/-- For a proper forcing it suffices to rule out injections of the ground
-model's second uncountable ordinal into the new subsets of ω. -/
-theorem ch_of_no_injection (M : CTM.{u}) (P : ForcingPoset M.carrier)
-    (hp : IsProperIn M.carrier P) {G : Set ZFSet.{u}} (hG : IsGeneric P G)
+/-- For a forcing preserving the first uncountable cardinal it suffices to rule out
+injections of the ground model's second uncountable ordinal into the new subsets of ω. -/
+theorem ch_of_no_injection_of_aleph1 (M : CTM.{u}) (P : ForcingPoset M.carrier)
+    {G : Set ZFSet.{u}} (hG : IsGeneric P G)
+    (he : aleph1In (M.extend P hG).carrier = aleph1In M.carrier)
     (hno : ¬ HasInjectionIn (M.extend P hG).carrier (aleph2In M.carrier)
       (powersetIn (M.extend P hG).carrier ZFSet.omega)) :
     CHIn (M.extend P hG).carrier := by
@@ -36,7 +37,6 @@ theorem ch_of_no_injection (M : CTM.{u}) (P : ForcingPoset M.carrier)
   have := M.model
   have : TransitiveModel N := (M.extend P hG).model
   have hsub : M.carrier ⊆ N := subset_genericExtension P hG.one_mem
-  have he : aleph1In N = aleph1In M.carrier := proper_preserves_aleph1 M P hp hG
   have hk : aleph2In M.carrier ⊆ aleph2In N := by
     rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_aleph2In (M := M.carrier))
         (isOrdinal_aleph2In (M := N)) with h | h | h
@@ -51,6 +51,15 @@ theorem ch_of_no_injection (M : CTM.{u}) (P : ForcingPoset M.carrier)
   exact hno (hasInjectionIn_trans (hsub aleph2In_mem) aleph2In_mem hw
     (hasInjectionIn_of_subset (hsub aleph2In_mem) hk)
     (hasInjectionIn_cardSuccIn_of_not_hasInjectionIn hw aleph1In_mem h))
+
+/-- For a proper forcing it suffices to rule out injections of the ground
+model's second uncountable ordinal into the new subsets of ω. -/
+theorem ch_of_no_injection (M : CTM.{u}) (P : ForcingPoset M.carrier)
+    (hp : IsProperIn M.carrier P) {G : Set ZFSet.{u}} (hG : IsGeneric P G)
+    (hno : ¬ HasInjectionIn (M.extend P hG).carrier (aleph2In M.carrier)
+      (powersetIn (M.extend P hG).carrier ZFSet.omega)) :
+    CHIn (M.extend P hG).carrier :=
+  ch_of_no_injection_of_aleph1 M P hG (proper_preserves_aleph1 M P hp hG) hno
 
 private theorem unpack {N : Set ZFSet.{u}} [TransitiveModel N] {θ A a b c d e f : ZFSet.{u}}
     (ht : θ ∈ N) (hr : IsRegularCardinalIn N θ)

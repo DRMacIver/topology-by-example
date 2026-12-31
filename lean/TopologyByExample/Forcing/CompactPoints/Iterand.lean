@@ -20,12 +20,13 @@ model.
 * `choiceAt hΨ B`: the iterand which at a stage `β` makes `Ψ` true for the relation which was
   guessed at the stage `⋃ (s β)`, if some good poset does so. Here `s` is a definable function.
 * `choiceAt_of_poset`: this iterand has the required property.
+* `choiceWith`: the same choice with a fixed parameter in place of `ω₁`.
 
 If the iterand for `AfterF hΨ` is used at one stage and the iterand for `Ψ` at the next, then `Ψ`
 becomes true whenever this can be done by two good posets.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -160,17 +161,17 @@ variable {M : CTM.{u}} (B : FarRelationRows.Book M) {s : ZFSet.{u} → ZFSet.{u}
   (hs : ∀ β ∈ M.carrier, s β ∈ M.carrier)
   (hsd : DefinablePred M.carrier fun ρ ↦ ρ 0 = s (ρ 1))
 
-/-- **The iterand which makes `Ψ` true** for the relation guessed at the stage `⋃ (s β)`. -/
-def choiceAt : Choice M (Pairs M) where
+/-- Choose a poset for the guessed relation and the ground parameter `z`. -/
+def choiceWith {z : ZFSet.{u}} (hz : z ∈ M.carrier) : Choice M (Pairs M) where
   form := GuessForm hΨ
   par
     | 0 => ZFSet.omega
-    | _ => aleph1In M.carrier
+    | _ => z
   aux β P _ := stageName B (s β) P
   pure := pure_guessForm hΨ
   par_mem i := by
     rcases i with _ | i
-    exacts [omega_mem, aleph1In_mem]
+    exacts [omega_mem, hz]
   X_mem := pairs_mem aleph2In_mem
   X_small := pairs_small
   empty_mem_X := ZFSet.mem_insert _ _
@@ -186,18 +187,75 @@ def choiceAt : Choice M (Pairs M) where
     · exact fun h ↦ ⟨_, hs _ (hρ 0), rfl, h⟩
   isName_aux hβ P ho := isName_stageName B P ho (hs _ hβ)
 
-/-- The iterand satisfies the isomorphism condition and is totally proper. -/
-theorem supplies_choiceAt : Supplies (choiceAt hΨ B hs hsd).orders.spec fun N Q ↦
+theorem supplies_choiceWith {z : ZFSet.{u}} (hz : z ∈ M.carrier) :
+    Supplies (choiceWith hΨ B hs hsd hz).orders.spec fun N Q ↦
     IsPicIn N.carrier Q ∧ TotallyProper N.carrier Q := by
   refine supplies_of_form _ fun β hβ P ho G hG r hX hr hor h ↦ ?_
   rcases h with h | h
   · exact GuessForm.good hΨ hX hr hor h
   · exact ⟨isPicIn_trivial h, totallyProper_trivial h⟩
 
+/-- **The iterand which makes `Ψ` true** for the relation guessed at the stage `⋃ (s β)`. -/
+def choiceAt : Choice M (Pairs M) := choiceWith hΨ B hs hsd aleph1In_mem
+
+/-- The iterand satisfies the isomorphism condition and is totally proper. -/
+theorem supplies_choiceAt : Supplies (choiceAt hΨ B hs hsd).orders.spec fun N Q ↦
+    IsPicIn N.carrier Q ∧ TotallyProper N.carrier Q :=
+  supplies_choiceWith hΨ B hs hsd aleph1In_mem
+
 section Stage
 
 variable {β : ZFSet.{u}} (hβ : β ∈ M.carrier) (P : ForcingPoset M.carrier)
   (ho : P.one = ∅) {G : Set ZFSet.{u}} (hG : IsGeneric P G)
+
+/-- The choice with a parameter succeeds whenever some good order works. -/
+theorem choiceWith_of_poset {z : ZFSet.{u}} (hz : z ∈ M.carrier) (hcc : HasAleph2CC M.carrier P)
+    (hPs : P.P ⊆ PartitionForcing.Small M.carrier) (hpw : PowerOneLeTwoIn (M.extend P hG).carrier)
+    (h2 : aleph2In (M.extend P hG).carrier = aleph2In M.carrier)
+    (Q : ForcingPoset (M.extend P hG).carrier)
+    (hQs : Q.P ⊆ PartitionForcing.Small (M.extend P hG).carrier)
+    (hQp : IsPicIn (M.extend P hG).carrier Q) (hQt : TotallyProper (M.extend P hG).carrier Q)
+    (hQ : ∀ H (hH : IsGeneric Q H), Ψ ((M.extend P hG).extend _ hH).carrier
+      (ZFSet.pair (ZFSet.pair z
+        (powersetIn (M.extend P hG).carrier ZFSet.omega)) (decodeRel (M.extend P hG).carrier
+          (ZFSet.sUnion (s β))
+        (val G (guessName B (ZFSet.sUnion (s β)) P.P)))))
+    {H : Set ZFSet.{u}}
+    (hH : IsGeneric ((choiceWith hΨ B hs hsd hz).orders.stagePoset P ho hG hβ) H) :
+    Ψ ((M.extend P hG).extend _ hH).carrier
+      (ZFSet.pair (ZFSet.pair z
+        (powersetIn (M.extend P hG).carrier ZFSet.omega)) (decodeRel (M.extend P hG).carrier
+          (ZFSet.sUnion (s β))
+        (val G (guessName B (ZFSet.sUnion (s β)) P.P)))) := by
+  let N := M.extend P hG
+  have hMN : M.carrier ⊆ N.carrier := subset_genericExtension P hG.one_mem
+  have hα : ZFSet.sUnion (s β) ∈ N.carrier := hMN (sUnion_mem (hs β hβ))
+  have hc := guessName_mem_codes B P ho (sUnion_mem (hs β hβ))
+  have hY : val G (guessName B (ZFSet.sUnion (s β)) P.P) ∈ N.carrier :=
+    ⟨_, guessName_mem B (sUnion_mem (hs β hβ)) P.P_mem,
+      MillerReflect.code_name P triples_mem hc, rfl⟩
+  let E := choiceWith hΨ B hs hsd hz
+  have hv : val G (E.aux β P.P P.le) = ZFSet.pair (ZFSet.sUnion (s β))
+      (val G (guessName B (ZFSet.sUnion (s β)) P.P)) := val_stageName B (ho ▸ hG.one_mem)
+  have key {r : ZFSet.{u}} (hr : r ∈ N.carrier) (hor : IsOrderOn (Pairs M) r) :=
+    guessForm_iff_of_mem hΨ N (par := E.par) rfl (hMN hz)
+      (hMN (pairs_mem aleph2In_mem)) hr hor hα hY
+  obtain ⟨r, hr, hor, π, C, hp, ht⟩ := exists_copy Q (code_mem_hered hpw Q hQs)
+  have hor' : IsOrderOn (pairs (aleph2In M.carrier)) r := by rwa [h2] at hor
+  have hex : E.form N.carrier (vars r (val G (E.aux β P.P P.le)) E.par) := by
+    rw [hv]
+    refine (key hr hor').mpr ?_
+    revert C hp ht
+    generalize pairs_mem (V := N.carrier) aleph2In_mem = hX
+    revert hor hX
+    rw [h2]
+    intro hor hX C hp ht
+    refine ⟨⟨hp hQp, ht hQt⟩, fun H hH ↦ ?_⟩
+    obtain ⟨H', hH', he⟩ := C.exists_extend hH
+    exact he ▸ hQ H' hH'
+  have h := form_of_exists E hβ P ho hcc hPs hG ⟨r, hr, hor', hex⟩
+  rw [hv] at h
+  exact ((key _ _).mp h).2 H hH
 
 /-- **The iterand makes `Ψ` true** if some poset of small conditions does so. -/
 theorem choiceAt_of_poset (hcc : HasAleph2CC M.carrier P)
@@ -218,34 +276,9 @@ theorem choiceAt_of_poset (hcc : HasAleph2CC M.carrier P)
         (powersetIn (M.extend P hG).carrier ZFSet.omega)) (decodeRel (M.extend P hG).carrier
           (ZFSet.sUnion (s β))
         (val G (guessName B (ZFSet.sUnion (s β)) P.P)))) := by
-  let N := M.extend P hG
-  have hMN : M.carrier ⊆ N.carrier := subset_genericExtension P hG.one_mem
-  have hα : ZFSet.sUnion (s β) ∈ N.carrier := hMN (sUnion_mem (hs β hβ))
-  have hc := guessName_mem_codes B P ho (sUnion_mem (hs β hβ))
-  have hY : val G (guessName B (ZFSet.sUnion (s β)) P.P) ∈ N.carrier :=
-    ⟨_, guessName_mem B (sUnion_mem (hs β hβ)) P.P_mem,
-      MillerReflect.code_name P triples_mem hc, rfl⟩
-  have hv : val G ((choiceAt hΨ B hs hsd).aux β P.P P.le) = ZFSet.pair (ZFSet.sUnion (s β))
-      (val G (guessName B (ZFSet.sUnion (s β)) P.P)) := val_stageName B (ho ▸ hG.one_mem)
-  have key {r : ZFSet.{u}} (hr : r ∈ N.carrier) (hor : IsOrderOn (Pairs M) r) := guessForm_iff hΨ N
-    (par := (choiceAt hΨ B hs hsd).par) rfl h1.symm (hMN (pairs_mem aleph2In_mem)) hr hor hα hY
-  obtain ⟨r, hr, hor, π, C, hp, ht⟩ := exists_copy Q (code_mem_hered hpw Q hQs)
-  have hor' : IsOrderOn (pairs (aleph2In M.carrier)) r := by rwa [h2] at hor
-  have hex : (choiceAt hΨ B hs hsd).form N.carrier
-      (vars r (val G ((choiceAt hΨ B hs hsd).aux β P.P P.le)) (choiceAt hΨ B hs hsd).par) := by
-    rw [hv]
-    refine (key hr hor').mpr ?_
-    revert C hp ht
-    generalize pairs_mem (V := N.carrier) aleph2In_mem = hX
-    revert hor hX
-    rw [h2]
-    intro hor hX C hp ht
-    refine ⟨⟨hp hQp, ht hQt⟩, fun H hH ↦ ?_⟩
-    obtain ⟨H', hH', he⟩ := C.exists_extend hH
-    exact he ▸ hQ H' hH'
-  have h := form_of_exists (choiceAt hΨ B hs hsd) hβ P ho hcc hPs hG ⟨r, hr, hor', hex⟩
-  rw [hv] at h
-  exact ((key _ _).mp h).2 H hH
+  rw [h1] at hQ ⊢
+  exact choiceWith_of_poset hΨ B hs hsd hβ P ho hG aleph1In_mem hcc hPs hpw h2 Q
+    hQs hQp hQt hQ hH
 
 end Stage
 

@@ -34,8 +34,12 @@ decide for each `s` in the tree whether the members with an element comparable w
 ones are to be kept, such that any finitely many decisions are obeyed by a wide subfamily. The
 elements of the first kind have no large antichains, so that there are only countably many of them.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This argument also works for relations with countable predecessor sets, provided that a second
+relation has arbitrarily large antichains in each uncountable set, and these antichains meet the
+predecessors of any one point in a bounded number of places. For trees the bound is one.
+
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -86,34 +90,36 @@ private theorem countable_biUnion {Z : ZFSet.{u}} (hZ : Z ∈ V) {P : ZFSet.{u} 
     (isCountableIn_of_isFiniteIn ha haf) hP fun x hx ↦ h x ((haA x).mp hx), fun z hz ⟨x, hx, hxz⟩ ↦
       ZFSet.mem_sep.mpr ⟨hz, x, (haA x).mpr hx, hxz⟩⟩
 
+/-- No `R'`-antichain of length `n * d + 1` is covered by the `R`-predecessors of `n` points. -/
+@[expose] def BoundsPredecessors (T R R' : ZFSet.{u}) (d : ℕ) : Prop :=
+  ∀ ⦃n : ℕ⦄ ⦃a⦄, a ⊆ T → {x | x ∈ a}.encard ≤ n → ∀ x : Fin (n * d + 1) → ZFSet.{u},
+    (∀ i, x i ∈ T) → (∀ i j, i ≠ j → ZFSet.pair (x i) (x j) ∉ R') →
+      ∃ i, ∀ y ∈ a, ZFSet.pair (x i) y ∉ R
+
+/-- An auxiliary relation has large finite antichains and bounds predecessor sets. -/
+structure IsThinRelation (V : Set ZFSet.{u}) [TransitiveModel V] (T R : ZFSet.{u}) : Prop where
+  mem : T ∈ V
+  rel_mem : R ∈ V
+  below : ∀ y ∈ T, IsCountableIn V (ZFSet.sep (fun x ↦ ZFSet.pair x y ∈ R) T)
+  bound : ∃ R' d, BoundsPredecessors T R R' d ∧ ∀ Z ∈ V, Z ⊆ T → ¬ IsCountableIn V Z →
+    ∀ k : ℕ, ∃ x : Fin (k + 1) → ZFSet.{u}, (∀ i, x i ∈ Z) ∧
+      ∀ i j, i ≠ j → ZFSet.pair (x i) (x j) ∉ R'
+
+/-- Among enough sets free for the auxiliary relation, one is free from a given `a` for the
+original relation, as long as none of the points of `a` is below any of their members. -/
+theorem BoundsPredecessors.exists_free_of_card {R' : ZFSet.{u}} {d : ℕ}
+    (h : BoundsPredecessors T R R' d) (haT : a ⊆ T) (han : {x | x ∈ a}.encard ≤ n)
+    (c : Fin (n * d + 1) → ZFSet.{u}) (hc : ∀ j, c j ⊆ T)
+    (hf : ∀ i j, i ≠ j → Free R' (c i) (c j))
+    (hac : ∀ j, ∀ x ∈ c j, ∀ y ∈ a, ZFSet.pair y x ∉ R) : ∃ j, Free R (c j) a := by
+  by_contra hno
+  simp only [not_exists, Free, not_forall] at hno
+  choose x hx y hy hxy using hno
+  obtain ⟨i, hi⟩ := h haT han x (fun i ↦ hc i (hx i)) fun i j hij ↦
+    (hf i j hij _ (hx i) _ (hx j)).1
+  exact hxy i ⟨hi _ (hy i), hac i _ (hx i) _ (hy i)⟩
+
 namespace IsThinTree
-
-/-- No element of `a` is comparable with `s`. -/
-private def Off (R a s : ZFSet.{u}) : Prop := ∀ x ∈ a, ZFSet.pair x s ∉ R ∧ ZFSet.pair s x ∉ R
-
-/-- There are no antichains with more than `n` elements among elements for which the members of a
-wide family have comparable elements. -/
-private theorem encard_bad (h : IsThinTree V T R) (hY : Wide V Y)
-    (hn : ∀ a ∈ Y, a ⊆ T ∧ {x | x ∈ a}.encard ≤ n) {A : Set ZFSet.{u}} (hA : A.Finite)
-    (hAT : ∀ s ∈ A, s ∈ T) (hAb : ∀ s ∈ A, ∀ a ∈ Y, ¬ Off R a s)
-    (hAi : ∀ s ∈ A, ∀ t ∈ A, s ≠ t → ZFSet.pair s t ∉ R) : A.encard ≤ n := by
-  have hR := h.rel_mem
-  obtain ⟨Q, hQ, hQc, hQA⟩ := countable_biUnion h.mem (P := fun s x ↦ ZFSet.pair x s ∈ R)
-    (by zfdef) hA (fun s hs ↦ TransitiveModel.trans h.mem (hAT s hs)) fun s hs ↦
-      h.below s (hAT s hs)
-  obtain ⟨a, ha, haQ⟩ := hY Q hQ hQc
-  have key s (hs : s ∈ A) : ∃ x ∈ a, ZFSet.pair s x ∈ R := by
-    by_contra hc
-    push Not at hc
-    exact hAb s hs a ha fun x hx ↦
-      ⟨fun hxs ↦ haQ x hx (hQA x ((hn a ha).1 hx) ⟨s, hs, hxs⟩), hc x hx⟩
-  choose! f hfa hf using key
-  refine (Set.encard_le_encard_of_injOn (f := f) (fun s hs ↦ hfa s hs) fun s hs t ht he ↦ ?_).trans
-    (hn a ha).2
-  by_contra hne
-  rcases h.tree s (hAT s hs) t (hAT t ht) (f s) ((hn a ha).1 (hfa s hs)) (hf s hs)
-    (he ▸ hf t ht) with h' | h'
-  exacts [hAi s hs t ht hne h', hAi t ht s hs (Ne.symm hne) h']
 
 /-- Sets whose antichains have a bounded number of elements are countable. -/
 theorem countable_of_antichains (h : IsThinTree V T R) {Z : ZFSet.{u}} (hZ : Z ∈ V) (hZT : Z ⊆ T)
@@ -190,10 +196,49 @@ theorem countable_of_antichains (h : IsThinTree V T R) {Z : ZFSet.{u}} (hZ : Z �
   · rw [Set.encard_insert_of_notMem fun h' ↦ hz₁ z h' (h.refl z (hZT hz)), hAk]
     rfl
 
+/-- Each point of a tree has at most one predecessor from an antichain. -/
+theorem boundsPredecessors (h : IsThinTree V T R) : BoundsPredecessors T R R 1 := by
+  intro n a ha han x hx hf
+  by_contra! hno
+  choose y hy hxy using hno
+  have hinj : Function.Injective y := fun i j hij ↦ by
+    by_contra hne
+    rcases h.tree _ (hx i) _ (hx j) _ (ha (hy i)) (hxy i) (hij ▸ hxy j) with h' | h'
+    exacts [hf i j hne h', hf j i (Ne.symm hne) h']
+  have h1 : (Set.range y).encard ≤ n := (Set.encard_le_encard (by
+    rintro _ ⟨j, rfl⟩
+    exact hy j)).trans han
+  rw [← Set.image_univ, hinj.injOn.encard_image, Set.encard_univ, ENat.card_eq_coe_fintype_card,
+    Fintype.card_fin] at h1
+  have h2 : n * 1 + 1 ≤ n := by exact_mod_cast h1
+  omega
+
+/-- A tree without uncountable branches is a thin relation. -/
+theorem thinRelation (h : IsThinTree V T R) : IsThinRelation V T R := by
+  refine ⟨h.mem, h.rel_mem, h.below, R, 1, h.boundsPredecessors, fun Z hZ hZT hu k ↦ ?_⟩
+  by_contra hn
+  refine hu (h.countable_of_antichains (n := k) hZ hZT fun A hA hAZ hi ↦ ?_)
+  by_contra! hlt
+  obtain ⟨x, hx, hxi⟩ := (Set.finite_univ (α := Fin (k + 1))).exists_injOn_of_encard_le
+    (t := A) (by
+      rw [Set.encard_univ, ENat.card_eq_coe_fintype_card, Fintype.card_fin]
+      rw [hA.encard_eq_coe_toFinset_card] at hlt ⊢
+      exact_mod_cast Nat.succ_le_of_lt (show k < hA.toFinset.card by exact_mod_cast hlt))
+  exact hn ⟨x, fun i ↦ hAZ _ (hx (Set.mem_univ i)), fun i j hij ↦
+    hi _ (hx (Set.mem_univ i)) _ (hx (Set.mem_univ j)) fun he ↦
+      hij (hxi (Set.mem_univ i) (Set.mem_univ j) he)⟩
+
+end IsThinTree
+
+namespace IsThinRelation
+
+/-- No element of `a` is comparable with `s`. -/
+private def Off (R a s : ZFSet.{u}) : Prop := ∀ x ∈ a, ZFSet.pair x s ∉ R ∧ ZFSet.pair s x ∉ R
+
 /-- **Families off finite sets.** For each wide family `Y` of sets with a bounded number of elements
 there is a countable set `Q` such that for each finite set `b` of elements outside `Q` the members
 of `Y` with no element comparable with an element of `b` contain a wide family. -/
-theorem exists_off (h : IsThinTree V T R) (hY : Y ∈ V) (hw : Wide V Y)
+theorem exists_off (h : IsThinRelation V T R) (hY : Y ∈ V) (hw : Wide V Y)
     (hn : ∀ a ∈ Y, a ⊆ T ∧ {x | x ∈ a}.encard ≤ n) :
     ∃ Q ∈ V, IsCountableIn V Q ∧ ∀ b : Set ZFSet.{u}, b.Finite → (∀ x ∈ b, x ∈ T ∧ x ∉ Q) →
       ∃ Y' ∈ V, Y' ⊆ Y ∧ Wide V Y' ∧
@@ -261,13 +306,24 @@ theorem exists_off (h : IsThinTree V T R) (hY : Y ∈ V) (hw : Wide V Y)
     (fun F hF ↦ ⟨Y, hYP, fun c hc ↦ by
       obtain rfl := ZFSet.mem_singleton.mp (hF c hc)
       exact hml.mpr ⟨hYP, hYP, fun _ h ↦ h⟩⟩)
-  refine ⟨Z, hZ, h.countable_of_antichains (n := n) hZ hZT fun A hA hAZ hAi ↦ ?_,
-    fun b hb hbZ ↦ ?_⟩
-  · obtain ⟨p, hp, -, hpA⟩ := hdec ∅ (by simp) hA.toFinset fun z hz ↦
-      hZT (hAZ z (hA.mem_toFinset.mp hz))
+  refine ⟨Z, hZ, ?_, fun b hb hbZ ↦ ?_⟩
+  · by_contra hu
+    obtain ⟨R', d, hd, ha⟩ := h.bound
+    obtain ⟨x, hx, hxi⟩ := ha Z hZ hZT hu (n * d)
+    have hA := Set.finite_range x
+    have hAz z (hz : z ∈ Set.range x) : z ∈ Z := by obtain ⟨i, rfl⟩ := hz; exact hx i
+    obtain ⟨p, hp, -, hpA⟩ := hdec ∅ (by simp) hA.toFinset fun z hz ↦
+      hZT (hAz z (hA.mem_toFinset.mp hz))
     obtain ⟨⟨-, hpY⟩, hpw⟩ := hmP.mp hp
-    exact h.encard_bad hpw (fun a ha ↦ hn a (hpY ha)) hA (fun s hs ↦ hZT (hAZ s hs))
-      (fun s hs ↦ (hmA.mp ((hpA s (hA.mem_toFinset.mpr hs)).1 (hAZ s hs))).2.2) hAi
+    obtain ⟨Q, hQ, hQc, hQA⟩ := countable_biUnion hT (P := fun s y ↦ ZFSet.pair y s ∈ R)
+      (by zfdef) hA (fun s hs ↦ TransitiveModel.trans hZ (hAz s hs)) fun s hs ↦
+        h.below s (hZT (hAz s hs))
+    obtain ⟨a, ha, haQ⟩ := hpw Q hQ hQc
+    obtain ⟨haT, han⟩ := hn a (hpY ha)
+    obtain ⟨i, hi⟩ := hd haT han x (fun i ↦ hZT (hx i)) hxi
+    have hix := Set.mem_range_self (f := x) i
+    exact (hmA.mp ((hpA _ (hA.mem_toFinset.mpr hix)).1 (hx i))).2.2 a ha fun y hy ↦
+      ⟨fun h' ↦ haQ y hy (hQA y (haT hy) ⟨_, hix, h'⟩), hi y hy⟩
   · obtain ⟨p, hp, -, hpB⟩ := hdec ∅ (by simp) hb.toFinset fun z hz ↦
       (hbZ z (hb.mem_toFinset.mp hz)).1
     obtain ⟨⟨hpV, hpY⟩, hpw⟩ := hmP.mp hp
@@ -277,7 +333,7 @@ theorem exists_off (h : IsThinTree V T R) (hY : Y ∈ V) (hw : Wide V Y)
 /-- **Incomparable members of wide families.** From finitely many wide families of sets with a
 bounded number of elements we can choose members such that elements of different members are
 incomparable. -/
-theorem exists_free (h : IsThinTree V T R) {k : ℕ} (Y : Fin k → ZFSet.{u}) (hY : ∀ i, Y i ∈ V)
+theorem exists_free (h : IsThinRelation V T R) {k : ℕ} (Y : Fin k → ZFSet.{u}) (hY : ∀ i, Y i ∈ V)
     (hw : ∀ i, Wide V (Y i)) (hn : ∀ i, ∀ a ∈ Y i, a ⊆ T ∧ {x | x ∈ a}.encard ≤ n) :
     ∃ a : Fin k → ZFSet.{u}, (∀ i, a i ∈ Y i) ∧ ∀ i j, i ≠ j → Free R (a i) (a j) := by
   induction k with
@@ -313,28 +369,32 @@ theorem exists_free (h : IsThinTree V T R) {k : ℕ} (Y : Fin k → ZFSet.{u}) (
       · exact fun _ ↦ h0 i
       · exact fun h ↦ hcf i j fun he ↦ h (he ▸ rfl)
 
+end IsThinRelation
+
+namespace IsThinTree
+
+/-- Find a wide subfamily avoiding finitely many tree nodes outside a countable set. -/
+theorem exists_off (h : IsThinTree V T R) (hY : Y ∈ V) (hw : Wide V Y)
+    (hn : ∀ a ∈ Y, a ⊆ T ∧ {x | x ∈ a}.encard ≤ n) :
+    ∃ Q ∈ V, IsCountableIn V Q ∧ ∀ b : Set ZFSet.{u}, b.Finite → (∀ x ∈ b, x ∈ T ∧ x ∉ Q) →
+      ∃ Y' ∈ V, Y' ⊆ Y ∧ Wide V Y' ∧
+        ∀ a ∈ Y', ∀ x ∈ a, ∀ y ∈ b, ZFSet.pair x y ∉ R ∧ ZFSet.pair y x ∉ R :=
+  h.thinRelation.exists_off hY hw hn
+
+/-- Choose pairwise incomparable members from finitely many wide families in a tree. -/
+theorem exists_free (h : IsThinTree V T R) {k : ℕ} (Y : Fin k → ZFSet.{u}) (hY : ∀ i, Y i ∈ V)
+    (hw : ∀ i, Wide V (Y i)) (hn : ∀ i, ∀ a ∈ Y i, a ⊆ T ∧ {x | x ∈ a}.encard ≤ n) :
+    ∃ a : Fin k → ZFSet.{u}, (∀ i, a i ∈ Y i) ∧ ∀ i j, i ≠ j → Free R (a i) (a j) :=
+  h.thinRelation.exists_free Y hY hw hn
+
 /-- Let `a` have at most `n` elements, none of which is below an element of one of `n + 1` pairwise
 incomparable sets. Then one of these sets is incomparable with `a`. -/
 theorem exists_free_of_card (h : IsThinTree V T R) (haT : a ⊆ T) (han : {x | x ∈ a}.encard ≤ n)
     (c : Fin (n + 1) → ZFSet.{u}) (hc : ∀ j, c j ⊆ T) (hf : ∀ i j, i ≠ j → Free R (c i) (c j))
     (hac : ∀ j, ∀ x ∈ c j, ∀ y ∈ a, ZFSet.pair y x ∉ R) : ∃ j, Free R (c j) a := by
-  by_contra hno
-  simp only [not_exists, Free, not_forall] at hno
-  choose x hx y hy hxy using hno
-  have hR j : ZFSet.pair (x j) (y j) ∈ R := by
-    by_contra h'
-    exact hxy j ⟨h', hac j _ (hx j) _ (hy j)⟩
-  have hinj : Function.Injective y := fun i j hij ↦ by
-    by_contra hne
-    rcases h.tree _ (hc i (hx i)) _ (hc j (hx j)) _ (haT (hy i)) (hR i) (hij ▸ hR j) with h' | h'
-    exacts [(hf i j hne _ (hx i) _ (hx j)).1 h', (hf i j hne _ (hx i) _ (hx j)).2 h']
-  have h1 : (Set.range y).encard ≤ n := (Set.encard_le_encard (by
-    rintro _ ⟨j, rfl⟩
-    exact hy j)).trans han
-  rw [← Set.image_univ, hinj.injOn.encard_image, Set.encard_univ, ENat.card_eq_coe_fintype_card,
-    Fintype.card_fin] at h1
-  have h2 : n + 1 ≤ n := by exact_mod_cast h1
-  omega
+  have h' := h.boundsPredecessors.exists_free_of_card haT han
+  rw [Nat.mul_one] at h'
+  exact h' c hc hf hac
 
 end IsThinTree
 

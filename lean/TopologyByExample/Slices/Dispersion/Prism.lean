@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Slices.Dispersion.Arm
 import all TopologyByExample.Slices.Dispersion.TailCover
-import all TopologyByExample.Theorems.PolishSpacesOperators
+import TopologyByExample.Theorems.PuncturedProducts
 import TopologyByExample.Theorems.TinyBundle007
 
 /-!
@@ -75,15 +75,11 @@ theorem square_no_dispersion : ¬ HasCountableDispersionSet (I × I) := by
     (mem_range_self 0) (mem_range_self 1)
   exact zero_ne_one (congrArg Prod.snd he)
 
-/-- A nondegenerate rectangular product remains connected after any deletion. -/
+/-- A nondegenerate rectangular product remains connected after deleting one point. -/
 theorem preconnected_punctured_prod [PreconnectedSpace X] [PreconnectedSpace Y]
     [Nontrivial X] [Nontrivial Y] (p : X × Y) :
-    IsPreconnected ({p}ᶜ : Set (X × Y)) := by
-  obtain ⟨x, y, hxy⟩ := exists_pair_ne X
-  obtain ⟨u, v, huv⟩ := exists_pair_ne Y
-  simpa [Set.sdiff_eq] using
-    isPreconnected_prod_diff_singleton isPreconnected_univ isPreconnected_univ
-    (mem_univ x) (mem_univ y) hxy (mem_univ u) (mem_univ v) huv p
+    IsPreconnected ({p}ᶜ : Set (X × Y)) :=
+  isPreconnected_compl_singleton_prod p
 
 /-- Brouwer on the square. -/
 theorem square_fixed : FixedPointProperty (I × I) :=

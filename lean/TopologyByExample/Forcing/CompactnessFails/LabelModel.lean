@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.Iteration.Listing
 import TopologyByExample.Forcing.CompactnessFails.LabelReals
 import TopologyByExample.Forcing.CompactnessFails.ShortHechler
 import TopologyByExample.Forcing.CompactnessFails.WideRuns
+import TopologyByExample.Forcing.RandomTreeIteration.Reals
 import TopologyByExample.Forcing.Universe.QSet
 
 /-!
@@ -157,12 +158,7 @@ theorem LabelGround.exists_model {K M₀ M : CTM.{u}} {d : EscapeData.{u}}
       obtain ⟨a, ha, F, hF, rfl⟩ := ZFSet.mem_prod.mp (hrf.1 hz)
       exact ZFSet.pair_mem_prod.mpr ⟨ha, (ZFSet.mem_sep.mp hF).1⟩, hrf.2⟩
   obtain ⟨J, hJ, hJi⟩ := isCountableIn_rndBinSeqs (M := M.carrier)
-  have hL : Narrow.levels J ∈ M.carrier := by
-    refine pairSep_mem (((PureDelta0.bex 2 ((PureDelta0.pair_mem 0 1 4).and ((PureDelta0.ball 2
-      (PureDelta0.mem_dom 0 1)).and (PureDelta0.ball_dom 0 (PureDelta0.mem 0 3))))).toDefinable2
-        (M := M.carrier) [rndBinSeqs, J] ?_).of_iff fun _ _ ↦ Iff.rfl) omega_mem omega_mem
-    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-    exact ⟨rndBinSeqs_mem, hJ⟩
+  have hL := Narrow.levels_mem hJ
   obtain ⟨book, hb, hbf, h⟩ :=
     exists_labelled_book hpow hr hrf' hd.data hd.index hL (T := T) rfl hTc
   have hcc := h.ccc hd.index hL rfl hTc hT

@@ -76,7 +76,7 @@ theorem loc_restrict (ho : TopName S o) (hN : Model M.carrier θ N)
           refine ZFSet.mem_inter.mpr ⟨hd ?_, hxb⟩
           rw [dom_restrict]
           exact ZFSet.mem_inter.mpr ⟨hx, hxb⟩
-        · exact mem_dom_pad.mpr (.inr ⟨hx, hxb⟩))
+        · exact mem_dom_pad.mpr (.inr ⟨hx, hxb, ho.dom_subset (hqs.2.2.1 hx)⟩))
     rw [hr'] at this
     exact (le_restrict hb' hw.mem_left).trans this
 

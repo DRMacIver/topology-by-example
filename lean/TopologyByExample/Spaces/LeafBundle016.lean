@@ -11,6 +11,7 @@ public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
 public import TopologyByExample.Theorems.EngelkingIntegration
+import TopologyByExample.Theorems.HomeomorphComponents
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle016`
@@ -1809,21 +1810,9 @@ private theorem mk_connectedComponent_inl_le (x : BoxRealPower.Space) :
     _ = #(BoxRealPower.Space) := Cardinal.mk_range_eq Sum.inl Sum.inl_injective
     _ = #(IterSet 1) := mk_boxRealPower
 
-private theorem homeomorph_image_connectedComponent (h : Point ≃ₜ Point) (p : Point) :
-    h '' connectedComponent p = connectedComponent (h p) := by
-  apply Subset.antisymm
-  · exact (isPreconnected_connectedComponent.image _
-      h.continuous.continuousOn).subset_connectedComponent ⟨p, mem_connectedComponent, rfl⟩
-  · intro y hy
-    refine ⟨h.symm y, ?_, h.apply_symm_apply y⟩
-    have := (isPreconnected_connectedComponent.image _
-      h.symm.continuous.continuousOn).subset_connectedComponent
-      ⟨h p, mem_connectedComponent, h.symm_apply_apply p⟩
-    exact this ⟨y, hy, rfl⟩
-
 private theorem mk_connectedComponent_homeomorph (h : Point ≃ₜ Point) (p : Point) :
     #(connectedComponent (h p)) = #(connectedComponent p) := by
-  rw [← homeomorph_image_connectedComponent h p]
+  rw [← h.image_connectedComponent_eq p]
   exact Cardinal.mk_image_eq h.injective
 
 private theorem homeomorph_inr_same_index (h : Point ≃ₜ Point) (n : ℕ) (f : RealPow n) :

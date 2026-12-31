@@ -1,0 +1,24 @@
+problem_id: TBE-OP-1846
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DenseLevels.op1846
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half solved: under CH every crowded monotonically normal space has continuum many dense sets
+  whose pairwise intersections are nowhere dense. This is the CH case of Theorem 2.5 of
+  Juhász, Soukup and Szentmiklóssy, Resolvability and monotone normality, Israel J. Math. 166
+  (2008), 1–16, which gives almost min(𝔠, ℵ₂)-resolvability in ZFC. As in their proof, build
+  successive discrete levels of centres of disjoint operator neighbourhoods inside an open
+  set, and stop when the earlier centres are somewhere dense. In some open patch every
+  nonempty open set then meets all sufficiently late levels. Under CH the levels have
+  continuum many cofinal index sets with finite pairwise intersections. The corresponding
+  unions of levels are dense in the patch and have pairwise nowhere dense intersections. Glue
+  these families over a maximal disjoint family of patches. The unpaid half is the consistency
+  of a crowded monotonically normal space that is not almost 𝔠-resolvable, which would need 𝔠
+  ≥ ℵ₃.

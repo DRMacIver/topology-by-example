@@ -1,0 +1,22 @@
+problem_id: TBE-OP-0437
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpStar.op0437
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Theorem 3.7 of Alas, Junqueira, Tkachuk and Wilson, Star countable spaces and ω-domination
+  of discrete subspaces (doi:10.1007/s13398-018-0515-y). Star countability of Cₚ(K) rules
+  out a convergent free sequence of length ω₁ in K, and under CH also a closed subset of K
+  mapping onto the Cantor cube of weight ω₁, so K is countably tight. Under CH the closure
+  of ℵ₁ evaluation sites then admits a separating family of size at most ℵ₁. Pairs of points
+  agreeing on initial segments of this family exclude an uncountable closed discrete
+  subspace of Cₚ(K), and Baturov’s theorem gives Lindelöfness. The paper instead shows that
+  K is ω₁-monolithic and quotes an earlier theorem for such spaces. The proof uses Lucas
+  Wiman’s theorem on convergent free sequences and Evgenii Pavlov’s proof of the countable
+  case of Baturov’s theorem. This supplies the positive consistency direction only.

@@ -1,0 +1,25 @@
+problem_id: TBE-OP-1387
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.KunenFibres.op1387
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under the Continuum Hypothesis Kunen's compact L-space (Topology Appl. 12 (1981), 283–287)
+  is a KLΣ(≤ω)-space with no dense metrizable subspace. So existence is consistent. The space
+  is a closed subset of the product of the Cantor set and a Boolean cube with ω₁ coordinates.
+  Each fibre of the projection to the Cantor set is a null set at the start of the
+  construction, so it is avoided by all splittings from some countable stage on. The fibre
+  therefore embeds in a countable Boolean cube and is metrizable. The fibres give an upper
+  semicontinuous compact-valued map from the Cantor set onto the space. A dense metrizable
+  subspace would be Lindelöf and hence separable, but the space is not separable. This is
+  known. P. Borodulin-Nadzieja notes that Kunen's space has metrizable fibres (Measures and
+  fibers, Topology Appl. 210 (2016), 201–215). W. Kubiś, O. Okunev and P. Szeptycki obtain an
+  example whenever MA(ω₁) fails from a theorem of Todorčević (On some classes of Lindelöf
+  Σ-spaces, Topology Appl. 153 (2006), 2574–2590). The unpaid half is the consistency of the
+  statement that no such space exists.

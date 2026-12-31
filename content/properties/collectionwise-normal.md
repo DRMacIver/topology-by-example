@@ -1,6 +1,6 @@
 ---
 name: Collectionwise normal
-role: secondary
+role: main
 cross_ids:
   pi-base: P000088
 lean: TopologyByExample.CollectionwiseNormalSpace X

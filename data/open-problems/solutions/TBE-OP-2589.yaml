@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2589
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileKatetov.op2589
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  Guzmán (Katětov order on MAD families, Corollary 88 and the answer to Problem 89)
+  constructed a weakly tight Katětov-maximal MAD family that is not tight under 𝔥 = 𝔠. Here
+  a different family is used. Under diamond the Katětov-maximal MAD family of TBE-OP-2590 is
+  not weakly tight, and hence not tight. It has a sequence of positive columns such that
+  each ideal member meets only finitely many of them in an infinite set. It remains open
+  whether it is consistent that every Katětov-maximal MAD family is tight.

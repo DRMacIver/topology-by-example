@@ -115,8 +115,7 @@ theorem exists_kind_book {S : ZFSet.{u}} (hS : IsGroundNodes M.carrier S)
             exact h
           refine (he B' hα hF₀ K hK _).mpr ⟨?_, (B'.good_iff hα).mp h2 K hK, fun _ ↦ h3 K hK hqK,
             fun h ↦ (h hs).elim, fun h ↦ (h hs).elim, fun h ↦ (h hs).elim⟩
-          unfold Book.rel fsEvalRel
-          exact ZFSet.sep_subset
+          exact B'.rel_subset hα K
         · refine ⟨p', hp', exists_next_centred B hα hP hΨ hF₀ hcp fun K hK hpK ↦ ?_⟩
           obtain ⟨e1, hCH'⟩ := FSBook.stage_ch M B.mem B.func hCH hα hK
           have h := h K hK hpK

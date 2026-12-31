@@ -185,8 +185,8 @@ theorem free_of_misses {j : ℕ} (hl : l ∈ aleph1In M)
 theorem Tame.exists_index (h : D.Tame T K) (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V)
     (hK : K ∈ V) : ∃ ξ ∈ aleph1In M, ∀ l ∈ aleph1In M, ξ ⊆ l →
       ∀ᶠ j : ℕ in Filter.atTop, Misses D.x l (D.fixedValues T K) (zfNat j) := by
-  have hs : ∀ j, D.W j ≤ Num.s' j := fun j ↦
-    (Nat.le_mul_of_pos_left _ (Nat.succ_pos j)).trans (D.mul_W_le j)
+  have hs : ∀ j, D.W j ≤ D.guardWidth j := fun j ↦
+    (Nat.le_mul_of_pos_left _ (Nat.succ_pos j)).trans (D.mul_W_le_guardWidth j)
   have := hv.avoiding _ ((h.slim hMV hT hK).mono hs)
   rwa [hv.aleph1] at this
 
@@ -239,7 +239,8 @@ theorem exists_dominating (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hK : 
     · intro hz
       have hz' : z ∈ ZFSet.prod ZFSet.omega ZFSet.omega := fixedValues_sub hz
       exact ⟨hz', _, zfNat_mem_omega m, _, hz', rfl, _, hsec m, fun y _ ↦ mem_sectionOf, hz⟩
-  obtain ⟨g, hg, hgf, h'⟩ := hv.avoiding.exists_uniform (s' := D.W) (d := δ) hx hS D.mul_W_le
+  obtain ⟨g, hg, hgf, h'⟩ :=
+    hv.avoiding.exists_uniform (s' := D.W) (d := δ) hx hS D.mul_W_le_guardWidth
     (fun m ↦ hpart m ▸ (hKt m).slim hMV hT (hsec m))
     (fun m l hl hδl ↦ hpart m ▸ h m l (hv.aleph1 ▸ hl) hδl) (hMV (trans aleph1In_mem hδ))
   refine ⟨g, hg, hgf, fun l hl hδl ↦ (h' l (hv.aleph1.symm ▸ hl) hδl).mono fun m hm b hb j hj ↦ ?_⟩

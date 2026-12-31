@@ -15,6 +15,7 @@ public import TopologyByExample.Spaces.ClosureComplementClosure
 public import TopologyByExample.Spaces.HyperbolicRegionProperties
 public import TopologyByExample.Spaces.RationalTangentDisc
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.HomeomorphComponents
 
 /-!
 # Small-strata exclusions and base-space evaluations for Polish spaces
@@ -736,22 +737,6 @@ theorem locallyConnected_embeddableInRealLine_locallyCompact [LocallyConnectedSp
         exact ⟨{x}, isCompact_singleton, (hCeq ▸ hCo).mem_nhds rfl⟩
   exact inferInstance
 
-/-- Helper: homeomorphisms preserve connected components. -/
-private theorem image_connectedComponent_homeo {Y : Type*} [TopologicalSpace Y] (e : X ≃ₜ Y)
-    (x : X) : e '' connectedComponent x = connectedComponent (e x) := by
-  apply Subset.antisymm
-  · exact (isPreconnected_connectedComponent.image e
-      e.continuous.continuousOn).subset_connectedComponent ⟨x, mem_connectedComponent, rfl⟩
-  · intro y hy
-    refine ⟨e.symm y, ?_, e.apply_symm_apply y⟩
-    have hsub : e.symm '' connectedComponent (e x) ⊆ connectedComponent x := by
-      have h := (isPreconnected_connectedComponent (x := e x)).image e.symm
-        e.symm.continuous.continuousOn
-      have hx : x ∈ e.symm '' connectedComponent (e x) :=
-        ⟨e x, mem_connectedComponent, e.symm_apply_apply x⟩
-      exact h.subset_connectedComponent hx
-    exact hsub ⟨y, hy, rfl⟩
-
 /-- Helper: in any space embeddable in `ℝ`, an interior point of a connected component disconnects
 that component, whereas a minimum or maximum of `f '' C` does not. -/
 private theorem isPreconnected_connectedComponent_sdiff_iff {f : X → ℝ}
@@ -825,13 +810,10 @@ theorem embeddableInRealLine_homogeneous_not_totallyDisconnected_linearlyOrderab
   have hex_nt : ∃ x₀ : X, (connectedComponent x₀).Nontrivial := by
     by_contra h; push Not at h; apply hntd
     exact ⟨fun s _ hs x hx y hy ↦ h x mem_connectedComponent (hs.subset_connectedComponent hx hy)⟩
-  obtain ⟨x₀, a, ha, b, hb, hab⟩ := hex_nt
+  obtain ⟨x₀, hx₀⟩ := hex_nt
   have hcomp_nt : ∀ x : X, (connectedComponent x).Nontrivial := fun x ↦ by
-    obtain ⟨e, he⟩ := HomogeneousSpace.out x₀ x
-    have himg : e '' connectedComponent x₀ = connectedComponent x :=
-      he ▸ image_connectedComponent_homeo e x₀
-    rw [← himg]
-    exact ⟨e a, ⟨a, ha, rfl⟩, e b, ⟨b, hb, rfl⟩, fun h ↦ hab (e.injective h)⟩
+    obtain ⟨e, rfl⟩ := HomogeneousSpace.out x₀ x
+    exact (e.nontrivial_connectedComponent_iff x₀).mpr hx₀
   have hno_end : ∀ x : X, ¬IsPreconnected (connectedComponent x \ {x}) := by
     intro x hxconn
     have hCord : (f '' connectedComponent x).OrdConnected :=
@@ -854,12 +836,8 @@ theorem embeddableInRealLine_homogeneous_not_totallyDisconnected_linearlyOrderab
       · exact haux hu hv hlt
       · exact haux hv hu hgt
     obtain ⟨q, hqC, hqnot⟩ := hmid_ex
-    obtain ⟨e, he⟩ := HomogeneousSpace.out x q
-    apply hqnot
-    have himg : e '' (connectedComponent x \ {x}) = connectedComponent q \ {q} := by
-      rw [image_sdiff e.injective, image_singleton, he, image_connectedComponent_homeo, he]
-    rw [← himg]
-    exact hxconn.image e e.continuous.continuousOn
+    obtain ⟨e, rfl⟩ := HomogeneousSpace.out x q
+    exact hqnot ((e.isPreconnected_punctured_component_iff x).mpr hxconn)
   have hrange_open : IsOpen (range f) := by
     have heq : range f = ⋃ x : X, f '' connectedComponent x := by
       ext r
@@ -933,29 +911,10 @@ theorem embeddableInRealLine_cdh_no_component_endpoints [EmbeddableInRealLine X]
     IsPreconnected (connectedComponent p \ {p})}
   have hE_inv : ∀ h : X ≃ₜ X, h '' E = E := by
     intro h
+    rw [h.image_eq_preimage_symm]
     ext y
-    simp only [mem_image, E, mem_ofPred_eq]
-    constructor
-    · rintro ⟨p, ⟨hnt_p, hconn_p⟩, rfl⟩
-      refine ⟨?_, ?_⟩
-      · rw [← image_connectedComponent_homeo h]
-        obtain ⟨a, ha, b, hb, hab⟩ := hnt_p
-        exact ⟨h a, ⟨a, ha, rfl⟩, h b, ⟨b, hb, rfl⟩, fun heq ↦ hab (h.injective heq)⟩
-      · have himg : h '' (connectedComponent p \ {p}) = connectedComponent (h p) \ {h p} := by
-          rw [image_sdiff h.injective, image_singleton, image_connectedComponent_homeo]
-        rw [← himg]
-        exact hconn_p.image h h.continuous.continuousOn
-    · rintro ⟨hnt_y, hconn_y⟩
-      refine ⟨h.symm y, ⟨?_, ?_⟩, h.apply_symm_apply y⟩
-      · rw [← image_connectedComponent_homeo h.symm]
-        obtain ⟨a, ha, b, hb, hab⟩ := hnt_y
-        exact ⟨h.symm a, ⟨a, ha, rfl⟩, h.symm b, ⟨b, hb, rfl⟩,
-          fun heq ↦ hab (h.symm.injective heq)⟩
-      · have himg : h.symm '' (connectedComponent y \ {y}) =
-            connectedComponent (h.symm y) \ {h.symm y} := by
-          rw [image_sdiff h.symm.injective, image_singleton, image_connectedComponent_homeo]
-        rw [← himg]
-        exact hconn_y.image h.symm h.symm.continuous.continuousOn
+    exact (h.symm.nontrivial_connectedComponent_iff y).and
+      (h.symm.isPreconnected_punctured_component_iff y)
   have hEc_dense : Dense Eᶜ := by
     rw [dense_iff_inter_open]
     intro O hOo ⟨p, hpO⟩
@@ -1968,19 +1927,9 @@ theorem not_locallyCompact_embeddableInRealLine_cdh_polish_linearlyOrderable
     exact hU_img_open.preimage hf.continuous
   have hU_inv : ∀ h : X ≃ₜ X, h '' U = U := by
     intro h
+    rw [h.image_eq_preimage_symm]
     ext y
-    simp only [mem_image, U, mem_ofPred_eq]
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      rw [← image_connectedComponent_homeo h]
-      obtain ⟨a, ha, b, hb, hab⟩ := hx
-      exact ⟨h a, ⟨a, ha, rfl⟩, h b, ⟨b, hb, rfl⟩, fun heq ↦ hab (h.injective heq)⟩
-    · intro hy
-      refine ⟨h.symm y, ?_, h.apply_symm_apply y⟩
-      rw [← image_connectedComponent_homeo h.symm]
-      obtain ⟨a, ha, b, hb, hab⟩ := hy
-      exact ⟨h.symm a, ⟨a, ha, rfl⟩, h.symm b, ⟨b, hb, rfl⟩,
-        fun heq ↦ hab (h.symm.injective heq)⟩
+    exact h.symm.nontrivial_connectedComponent_iff y
   have hUcl : IsClopen U := cdh_secondCountable_invariant_open_isClopen hUo hU_inv
   let Z : Set X := Uᶜ
   have hZcl : IsClopen Z := hUcl.compl

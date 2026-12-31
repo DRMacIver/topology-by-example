@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0865
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MoscowObstruction.op865
+points: 180
+notes: >-
+  No in ZFC. The question is Open Problem 6.8.1, p. 388, of Arhangel’skii and Tkachenko,
+  Topological Groups and Related Structures (2008), and Problem 6.8, p. 25, of
+  Arhangel’skii’s chapter in Recent Progress in General Topology II. Use the pointwise
+  isometry group of the real continuous functions on a compact product. Two families of
+  changes of variable converge to the identity, one indexed by finite sets of reals and one
+  by reals with the cofinite filter. In a Moscow group the closure of an open union of
+  translated tests around the first family must meet the second family. The resulting pair
+  of shifts doubles the range of possible differences. Reindexing the compact domain allows
+  iteration in an arbitrarily late coordinate. Thus a continuous homomorphism to a Moscow
+  group cannot pull back an identity neighbourhood inside the set of motions displacing zero
+  by less than one. This rules out an embedding.

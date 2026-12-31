@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3402
+resolution: literature_resolution
+side: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CellularMatchings.disproved3402
+points: 60
+notes: >-
+  The two-cycles of functions from a nonmeagre family in Baire space give ↑↓ ≤ non(ℳ). Every
+  inseparated finitary coarse structure is indiscrete, so the weight bound from TBE-OP-1685
+  gives non(ℳ) ≤ Σ. This rules out the proposed strict inequality in ZFC. The equality
+  also follows from Banakh's inequalities Σ ≤ ↑↓ ≤ non(ℳ) and the theorem of Brech, Brendle
+  and Telles that Δ = non(ℳ).

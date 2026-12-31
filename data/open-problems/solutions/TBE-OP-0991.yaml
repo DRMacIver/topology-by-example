@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0991
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CliqueSpace.example_space
+points: 60
+notes: >-
+  At level n take the compact block of sets of real sequences in which any two distinct
+  sequences first differ at n. Add a point per sequence x with neighbourhoods consisting of
+  that point and all sets containing x beyond a cut-off. TWO avoids previously visited
+  levels and the compact towers of sequences shared by any pair of earlier replies on
+  different levels. Each basic compact neighbourhood is visited at most twice. A
+  point-countable refinement of the natural cover would assign cut-offs to the sequences. At
+  each prefix only countably many next values could have a continuation whose cut-off had
+  been reached, since representatives for different values form a point of the corresponding
+  block. A sequence recursively avoiding those values contradicts its own cut-off.

@@ -18,6 +18,7 @@ public import TopologyByExample.Theorems.MediumCluster1MainClosures
 public import TopologyByExample.Theorems.ParaDirected
 
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.PreconnectedPairs
 
 /-!
 # Main-property closures for medium-cluster-2 base spaces
@@ -54,10 +55,8 @@ private theorem not_mem_hyperfilter_of_finite {α : Type*} [Infinite α] {s : Se
   exact Filter.empty_notMem _ hempty
 
 private theorem isPreconnected_pair_of_specializes {X : Type*} [TopologicalSpace X] {x y : X}
-    (h : x ⤳ y) : IsPreconnected ({x, y} : Set X) := by
-  apply (isPreconnected_singleton (x := x)).subset_closure (by simp)
-  apply insert_subset (subset_closure (mem_singleton x))
-  exact singleton_subset_iff.mpr (specializes_iff_mem_closure.mp h)
+    (h : x ⤳ y) : IsPreconnected ({x, y} : Set X) :=
+  isPreconnected_pair_iff.mpr (Or.inl h)
 
 /-! ## 1. `RationalIntervalsUpperSetSpace` -/
 

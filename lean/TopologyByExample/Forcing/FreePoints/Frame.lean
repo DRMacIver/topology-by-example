@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.FreePoints.Collapse
 public import TopologyByExample.Forcing.FreePoints.Partners
 public import TopologyByExample.Forcing.FreePoints.SmallNames
 public import TopologyByExample.Forcing.GradedFull.SmallSpec
+public import TopologyByExample.Forcing.JointProfiles.Power
 public import TopologyByExample.Forcing.LadderRows.TwoIterands
 import TopologyByExample.Forcing.CreatureTower.Assembly
 import TopologyByExample.Forcing.FreePoints.Iterand
@@ -28,8 +29,8 @@ gives a model with `2^ℵ₁ = 𝔠` and the same invariants.
 The freeing iterand and the poset destroying Souslin trees are totally proper. So the invariants of
 the last model are those which the iterands of `A` and `B` determine.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -100,6 +101,53 @@ theorem IsFreeing.pointFamiliesFreeIn_freeMix (hJ : IsFreeing J) (hCH : CHIn M.c
     ((SameStage.mix_left _ (mem_evens_of_isLimitOrdinal hβ hl)).trans
       (.mix_left _ (ZFSet.mem_sep.mpr ⟨hβ, hl⟩))) hK
 
+/-- The freeing iteration with additional conclusions after the optional collapse. -/
+theorem exists_noTree_pointFamiliesFreeIn_with
+    {X : Bool → CTM.{u} → Prop} {s b d c n Bo P : Bool}
+    (A B : ∀ M : CTM.{u}, CSIterSpec M (aleph2In M.carrier))
+    (hA : ∀ M, Supplies (A M) fun N Q ↦ IsPicIn N.carrier Q)
+    (hB : ∀ M, Supplies (B M) fun N Q ↦ IsPicIn N.carrier Q)
+    (hAs : ∀ M, SmallNames (A M)) (hBs : ∀ M, SmallNames (B M))
+    (hAr : ∀ M, Supplies (A M) AddsReal)
+    (h : ∀ (M : CTM.{u}) (J : CSIterSpec M (aleph2In M.carrier)), CHIn M.carrier → IsFreeing J →
+      AllPic (freeMix J (A M) (B M)) → ∀ (G : Set ZFSet.{u})
+        (hG : IsGeneric (csIterPoset M (freeMix J (A M) (B M)) (ZFSet.mem_insert _ _)) G),
+          InvariantValues (M.extend _ hG).carrier s b d c n Bo P ∧
+            AfterPower (M.extend _ hG) X) (power : Bool) :
+    ∃ N : CTM.{u}, (withoutTree power s b d c n Bo P).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier ∧ X power N := by
+  obtain ⟨M, hM⟩ := exists_isGround.{u} true
+  have hCH := hM.ch
+  obtain ⟨J, hJ⟩ := exists_isFreeing M
+  have hAll := hJ.allPic_freeMix (hA M) (hB M)
+  obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (freeMix J (A M) (B M))
+    (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
+  have hc := hAll.continuumEqAleph2In hCH hG (hAr M).cofinally_nonlimit
+  have hS := not_existsBinarySouslinTreeIn_of_smallTree hAll hCH
+    (fun _ h ↦ h.cofinally_not_limitSucc) hG
+  have hp := hAll.not_powerAleph1EqContinuumIn hCH hG (hM.large rfl)
+  obtain ⟨hv, hx⟩ := h M J hCH hJ hAll G hG
+  have hw := holds_withoutTree (hv.cell_withoutTree true hc (iff_of_true rfl hp)) hS
+    (fun hQ ↦ hp hQ.powerAleph1EqContinuumIn)
+  have hfree := hJ.pointFamiliesFreeIn_freeMix hCH hAll (hAs M) (hBs M) hG
+  exact hw.choosePowerWith (X := fun p N ↦ PointFamiliesFreeIn N.carrier ∧ X p N) rfl hc power
+    fun step c ↦ ⟨step.last.pointFamiliesFreeIn hS c hfree, hx step c⟩
+
+/-- The same iterand in both available sets of slots, retaining extra conclusions. -/
+theorem exists_noTree_pointFamiliesFreeIn_one_with
+    {X : Bool → CTM.{u} → Prop} {s b d c n Bo P : Bool}
+    (A : ∀ M : CTM.{u}, CSIterSpec M (aleph2In M.carrier))
+    (hA : ∀ M, Supplies (A M) fun N Q ↦ IsPicIn N.carrier Q) (hAs : ∀ M, SmallNames (A M))
+    (hAr : ∀ M, Supplies (A M) AddsReal)
+    (h : ∀ (M : CTM.{u}) (J : CSIterSpec M (aleph2In M.carrier)), CHIn M.carrier → IsFreeing J →
+      AllPic (freeMix J (A M) (A M)) → ∀ (G : Set ZFSet.{u})
+        (hG : IsGeneric (csIterPoset M (freeMix J (A M) (A M)) (ZFSet.mem_insert _ _)) G),
+          InvariantValues (M.extend _ hG).carrier s b d c n Bo P ∧
+            AfterPower (M.extend _ hG) X) (power : Bool) :
+    ∃ N : CTM.{u}, (withoutTree power s b d c n Bo P).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier ∧ X power N :=
+  exists_noTree_pointFamiliesFreeIn_with A A hA hA hAs hAs hAr h power
+
 /-- **The row theorem.** Over each ground model let `A M` and `B M` be iterands which satisfy the
 isomorphism condition, have small names and add reals. If the last models of the mixed iterations
 have the invariants of a profile, then the profile holds in a model without Souslin trees in which
@@ -116,20 +164,10 @@ theorem exists_noTree_pointFamiliesFreeIn {s b d c n Bo P : Bool}
           InvariantValues (M.extend _ hG).carrier s b d c n Bo P) (power : Bool) :
     ∃ N : CTM.{u}, (withoutTree power s b d c n Bo P).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier := by
-  obtain ⟨M, hM⟩ := exists_isGround.{u} true
-  have hCH := hM.ch
-  obtain ⟨J, hJ⟩ := exists_isFreeing M
-  have hAll := hJ.allPic_freeMix (hA M) (hB M)
-  obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (freeMix J (A M) (B M))
-    (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
-  have hc := hAll.continuumEqAleph2In hCH hG (hAr M).cofinally_nonlimit
-  have hS := not_existsBinarySouslinTreeIn_of_smallTree hAll hCH
-    (fun _ h ↦ h.cofinally_not_limitSucc) hG
-  have hp := hAll.not_powerAleph1EqContinuumIn hCH hG (hM.large rfl)
-  obtain ⟨N, hN, hv⟩ := exists_withoutTree_of_power power _
-    ((h M J hCH hJ hAll G hG).cell_withoutTree true hc (iff_of_true rfl hp)) hS hc
-  exact ⟨N, hv, hN.continuumEqAleph2In hc, hN.pointFamiliesFreeIn hS hc
-    (hJ.pointFamiliesFreeIn_freeMix hCH hAll (hAs M) (hBs M) hG)⟩
+  obtain ⟨N, hv, hc, hf, -⟩ := exists_noTree_pointFamiliesFreeIn_with (X := fun _ _ ↦ True)
+    A B hA hB hAs hBs hAr (fun M J hCH hJ hAll G hG ↦
+      ⟨h M J hCH hJ hAll G hG, fun _ _ ↦ trivial⟩) power
+  exact ⟨N, hv, hc, hf⟩
 
 /-- **The row theorem for one iterand**, which is used at the even stages which are not limits, and
 at the successors of limit stages. -/

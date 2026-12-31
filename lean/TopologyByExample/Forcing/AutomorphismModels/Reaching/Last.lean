@@ -35,8 +35,8 @@ the gluing theorem applies in the last model.
 * `exists_mix_automorphismsInducedIn`: the theorem for a mixture of two iterands.
 * `exists_cohen_automorphismsInducedIn`: the case in which the catching iterand is Cohen forcing.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -59,7 +59,7 @@ variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u
 
 /-- **One sequence contains all partial functions which induce the automorphism.** This holds in
 the last model if the iterands at the stages in a reaching set are catching. -/
-theorem exists_cover (hAll : AllPic S) (hCH : CHIn M.carrier)
+theorem exists_cover_of_chStages (hAll : CHStages S)
     (hrow : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K (hK : IsGeneric (stage S hγ) K),
       KeepsEscape (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK))
     (hG : IsGeneric (last S) G) (hU : letI := (M.extend _ hG).model
@@ -74,8 +74,8 @@ theorem exists_cover (hAll : AllPic S) (hCH : CHIn M.carrier)
     ∃ h : ℕ → Set (ℕ × ℕ), Real (M.extend _ hG).carrier {q : ℕ × ℕ × ℕ | q.2 ∈ h q.1} ∧
       (∀ k, PartialInj (h k)) ∧ ∀ X, Real (M.extend _ hG).carrier X →
         InducesOn (M.extend _ hG).carrier (val G f) X → ∃ k, (X \ h k).Finite := by
-  obtain ⟨ξ, hξ, hξU, -, hb, hR, hmiss⟩ := exists_stageReflects hAll hCH hG hU hf hfn hF hL
-    aleph1In_mem_aleph2In
+  obtain ⟨ξ, hξ, hξU, -, hb, hR, hmiss⟩ := exists_stageReflects_of_chStages hAll hG hU
+    hf hfn hF hL aleph1In_mem_aleph2In
   have hξs := isOrdinal_aleph2In.isTransitive _ hξ
   obtain ⟨h, h1, h2, h3⟩ := exists_candidates_of_name (α := aleph2In M.carrier) (f := f)
     (F := {X | Real (At hξ hG).carrier X ∧
@@ -91,6 +91,24 @@ theorem exists_cover (hAll : AllPic S) (hCH : CHIn M.carrier)
   obtain ⟨Y, hY, hYi, hYh⟩ := hmiss h h1 ⟨X, hX, hXi, hXh⟩
   obtain ⟨k, hk⟩ := h3 Y ⟨hY, hYi⟩
   exact hYh k hk
+
+@[inherit_doc exists_cover_of_chStages]
+theorem exists_cover (hAll : AllPic S) (hCH : CHIn M.carrier)
+    (hrow : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K (hK : IsGeneric (stage S hγ) K),
+      KeepsEscape (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK))
+    (hG : IsGeneric (last S) G) (hU : letI := (M.extend _ hG).model
+      Reaching (M.extend _ hG).carrier U)
+    (hS : ∀ ξ (hξ : ξ ∈ aleph2In M.carrier), ξ ∈ U →
+      CountablyBounded (M.extend _ hG).carrier ξ →
+        Catching (At hξ hG) ((csIterStageQ M S hξ).eval (part_generic hξ hG)))
+    (hf : f ∈ M.carrier) (hfn : IsName (last S).P f)
+    (hF : ZFSet.IsFunc (powersetIn (M.extend _ hG).carrier ZFSet.omega)
+      (powersetIn (M.extend _ hG).carrier ZFSet.omega) (val G f))
+    (hL : LiftsAut (powersetIn (M.extend _ hG).carrier ZFSet.omega) ZFSet.omega (val G f)) :
+    ∃ h : ℕ → Set (ℕ × ℕ), Real (M.extend _ hG).carrier {q : ℕ × ℕ × ℕ | q.2 ∈ h q.1} ∧
+      (∀ k, PartialInj (h k)) ∧ ∀ X, Real (M.extend _ hG).carrier X →
+        InducesOn (M.extend _ hG).carrier (val G f) X → ∃ k, (X \ h k).Finite :=
+  exists_cover_of_chStages (hAll.chStages hCH) hrow hG hU hS hf hfn hF hL
 
 /-- **The partial functions which induce the automorphism are dense in the last model**, if the
 automorphism is locally induced at the reflecting stages in a reaching set. -/

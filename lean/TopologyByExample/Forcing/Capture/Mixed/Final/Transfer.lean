@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.NoNewReals.Filter
+public import TopologyByExample.Forcing.NoNewReals.Criterion
 public import TopologyByExample.Forcing.RestrictedMartin.Covers
 import TopologyByExample.Forcing.Capture.Frame.Start.Prepared
 import TopologyByExample.Forcing.Proper.AlephTwoChain

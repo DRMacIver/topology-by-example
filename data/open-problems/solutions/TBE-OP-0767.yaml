@@ -1,0 +1,22 @@
+problem_id: TBE-OP-0767
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinLevels.op0767
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH every specified countable Borel level with at least two predecessors is attained,
+  so the proposed omission fails. The result under CH is due to Kunen (see Miller, On the
+  length of Borel hierarchies, 1979, and Descriptive Set Theory and Forcing, Corollary
+  10.4). The proof follows Miller's construction from a Luzin set in Theorem 13.3 of the
+  latter. Take a super Luzin set of proper colourings of a countable forest and retain the
+  topology of the leaf coordinates. Induction gives the exact order, including at limit
+  levels. The other consistency direction is also known but is not formalised here: by the
+  generalised form of Theorem 22 of Miller's 1979 paper, the orders of uncountable sets of
+  reals can be exactly those from 4 to ω₁, which omits 3 and attains 4. A gap above an
+  attained order of at least three is asked for in TBE-OP-11769.

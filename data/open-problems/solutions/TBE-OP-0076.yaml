@@ -1,0 +1,29 @@
+problem_id: TBE-OP-0076
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitSquare.not_op0076
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 270
+notes: >-
+  Under diamond there is a Tychonoff space X such that Cₚ(X) is Lindelöf and its square is
+  neither Lindelöf nor normal. So a negative answer is consistent. Start with the Cantor set
+  and choose ω₁ labels in it that are generic in every finite power. Replace some of these
+  labels by a copy of the plane and others by a single point which nearby labels approach
+  through two chosen directions only. Diamond predicts families of finite evaluation tests. A
+  continuous real function on X is constant on all but countably many fibres. If one escapes a
+  predicted family, it is kept continuous by giving each later plane up for a point with two
+  directions at which the function has equal values. Such directions exist because no
+  continuous real function on the plane is injective. Tests at later labels reflect to earlier
+  ones, and Cₚ(X) is Lindelöf. A pair of real functions can be injective on the plane, and the
+  square behaves differently. The projections to the remaining planes form an uncountable
+  closed discrete set in it. Near a label t a limit of these projections would be constant on
+  the fibre over t, yet continuity would force two distinct values there. For the use of
+  diamond compare A. Dow and P. Simon, Spaces of continuous functions over a Ψ-space, Topology
+  Appl. 153 (2006), 2260–2271. The proof that the square is not normal uses results of Deklan
+  Webster, see TBE-OP-0112. The space X is not compact, so TBE-OP-0157 is not affected. The
+  unpaid half is the consistency of a positive answer.

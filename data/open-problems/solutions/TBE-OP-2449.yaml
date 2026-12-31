@@ -1,0 +1,22 @@
+problem_id: TBE-OP-2449
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EssentialCC.op2449_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH take pointwise limits of rational evaluations with simultaneous approximation and
+  no integral relations on tails. Arrange these characters and a character of order two
+  along almost disjoint branches on ω₁, allowing countably supported corrections. Countably
+  many branches give only countably many membership patterns, so simultaneous approximation
+  gives countable compactness. The dense Σ-product of size continuum is essential by
+  Kronecker approximation. Every totally dense subgroup meets every fibre over the 2^𝔠
+  distinct Boolean branch patterns. The proof uses the library's Kronecker theorem, written
+  under the direction of Lucas Wiman, and a recursion lemma on ω₁ by Deklan Webster. The
+  source asks for an example in ZFC or under additional axioms, and this gives one under CH.
+  Existence in ZFC, which the catalogue statement asks for, is not settled here.

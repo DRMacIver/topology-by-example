@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4798
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IteratedSubmeta.op4798
+points: 20
+notes: >-
+  The second iterate alone suffices. As in TBE-OP-4660 its hereditary submetacompactness
+  forces the compact Hausdorff space X to be metrizable. Now Cₚ(X) is a continuous image of
+  a second countable space and hence is hereditarily Lindelöf and hereditarily metacompact.

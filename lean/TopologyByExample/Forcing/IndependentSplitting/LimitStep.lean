@@ -24,8 +24,8 @@ down the finite part below `γ` of the support of `p_γ`, transported to `ω₁`
 finite set the conditions with the property for `γ` whose supports begin after `γ` still exist for
 stationarily many `γ`. Then the results on finite supports apply.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -36,7 +36,8 @@ namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel Forcing.Book CccPrecaliber
 
-variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}} {α β ζ ζ₀ p q r x E S e h : ZFSet.{u}}
+variable {M : CTM.{u}} {U : BookFrame M} {B : Book M U} {G : Set ZFSet.{u}}
+  {α β ζ ζ₀ p q r x E S e h : ZFSet.{u}}
 
 /-- An ordinal which contains the successors of its elements. -/
 def IsLim (α : ZFSet.{u}) : Prop := ∀ β ∈ α, insert β β ∈ α
@@ -60,14 +61,15 @@ variable (hG : IsGeneric (B.poset B.index_top) G)
 
 /-- A set of countable ordinals has one table in the ground model for all earlier stages. -/
 theorem exists_ground_table (hα : B.Index α) {C : ZFSet.{u}} (hC : C ∈ St hG hα) :
-    ∃ E ∈ M.carrier, ∀ P : ZFSet.{u}, IsTable P (fsIterLe M.carrier B.f α) (B.res G α)
+    ∃ E ∈ M.carrier, ∀ P : ZFSet.{u}, IsTable P (U.frame.le B.f α) (B.res G α)
       (aleph1In M.carrier) C E := by
   obtain ⟨E, hE, hmono, hEm⟩ := exists_decisions M _ (res_gen hG hα) hC
     (aleph1In_mem (M := M.carrier))
   exact ⟨E, hE, fun P ↦ ⟨fun p _ q _ i h h' ↦ hmono p q i h h', hEm⟩⟩
 
 /-- Reflection of a stationary set of a limit stage to an earlier stage. -/
-theorem exists_reflect (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hζ : ζ ∈ α) {i : ZFSet.{u}}
+theorem exists_reflect [Book.Ccc B]
+    (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hζ : ζ ∈ α) {i : ZFSet.{u}}
     (hi : i ∈ M.carrier) (hif : ZFSet.IsFunc α (aleph1In M.carrier) i)
     (hii : ∀ β γ η, ZFSet.pair β η ∈ i → ZFSet.pair γ η ∈ i → β = γ)
     {Φ : ZFSet.{u} → ZFSet.{u} → Prop} (hΦ : Definable2 (St hG (B.index_lt hα)) Φ)
@@ -82,12 +84,12 @@ theorem exists_reflect (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hζ : 
   have hN := ground_subset hG hα'
   have hi' := hN hi
   have hαN := hN (B.index_mem hα')
-  have hO := hN (aleph1In_mem (M := M.carrier))
+  have hO := hN U.frame.W_mem
   have hg := gs_mem hG hα'
   have h1 := aleph1_st hG hα'
   have hiF := isFunction_of_isFunc hif
   obtain ⟨K, hK, hs⟩ := hSs.press_finite hS (R := fun K γ ↦ ∃ p ∈ gs (G := G) hα', Φ p γ ∧
-    ∀ β ∈ α, ∀ η ∈ γ, ZFSet.pair β η ∈ i → (∃ ξ ∈ aleph1In M.carrier, ZFSet.pair β ξ ∈ p) →
+    ∀ β ∈ α, ∀ η ∈ γ, ZFSet.pair β η ∈ i → (∃ ξ ∈ U.frame.W, ZFSet.pair β ξ ∈ p) →
       η ∈ K) (by tvdef [hΦ]) fun γ hγ ↦ by
     obtain ⟨p, hp, h2⟩ := h γ hγ
     have hpd := hp.2
@@ -117,7 +119,7 @@ theorem exists_reflect (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hζ : 
       (restrict_mem_res hα' hξ' hsub (res_gen hG hα') ⟨hpG, hpd⟩).1.1⟩, h2, fun η hη hsup ↦ ?_⟩
     obtain ⟨-, -, β, hβ, h4, h5⟩ := pair_mem_pairSep.mp hsup
     have hβα := dom_subset hα' hpd h5
-    have h6 := dom_apply hα' hpd h5
+    have h6 := dom_apply_label hα' hpd h5
     exact hβ (hb β ⟨hβα, η, h3 β hβα η hη h4 ⟨_, h6.1, h6.2⟩, h4⟩)
   · rw [aleph1_st hG hξ']
     exact ZFSet.sep_subset
@@ -133,7 +135,8 @@ theorem exists_stage_injection (hα : α ∈ aleph2In M.carrier) : ∃ i ∈ M.c
 
 /-- The covering property at all late stages below a limit gives the covering property at the
 limit. -/
-theorem limit_stationaryCoveringIn (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hζ : ζ ∈ α)
+theorem limit_stationaryCoveringIn [Book.Ccc B]
+    (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hζ : ζ ∈ α)
     (hi : IsIndexing (aleph1In M.carrier) e) (he : e ∈ M.carrier)
     (hh : h ∈ St hG (B.index_of_mem (B.index_lt hα) hζ))
     (hc : ∀ (ξ : ZFSet.{u}) (hξ : ξ ∈ α), ζ ∈ ξ →
@@ -172,51 +175,67 @@ theorem quot_anti (hα : B.Index α) (hζ : B.Index ζ) (hζ₀ : B.Index ζ₀)
 
 include hG in
 /-- A decision over an earlier stage is a decision over a later stage. -/
-theorem puts_mono (hα : B.Index α) (hζ : B.Index ζ) (hζ₀ : B.Index ζ₀) (hs : ζ ⊆ α)
+theorem puts_mono [Book.Ccc B] (hα : B.Index α) (hζ : B.Index ζ) (hζ₀ : B.Index ζ₀) (hs : ζ ⊆ α)
     (hs₀ : ζ₀ ⊆ ζ) (hE : E ∈ M.carrier) {η : ZFSet.{u}} (hη : η ∈ M.carrier)
-    (h : Puts (quot G hζ₀ α) (fsIterLe M.carrier B.f α) E p η) :
-    Puts (quot G hζ α) (fsIterLe M.carrier B.f α) E p η := by
+    (h : Puts (quot G hζ₀ α) (U.frame.le B.f α) E p η) :
+    Puts (quot G hζ α) (U.frame.le B.f α) E p η := by
   intro q hq hqp
   obtain ⟨hqd, hqG⟩ := (mem_quot hG hζ hα hs).mp hq
   have hs₁ : ζ₀ ⊆ α := fun _ h ↦ hs (hs₀ h)
   have hX := isGenExt_quot hG hζ₀ hζ hs₀
   have hN := ground_subset hG hζ₀
-  have hDα := hN (fsDomain_mem (M := M.carrier) (B.index_mem hα))
-  have hDζ := hN (fsDomain_mem (M := M.carrier) (B.index_mem hζ))
-  have hle : fsIterLe M.carrier B.f α ∈ St hG hζ₀ := hN (B.poset hα).le_mem
+  have hDα := hN (U.frame.conds_mem (B.index_mem hα))
+  have hDζ := hN (U.frame.conds_mem (B.index_mem hζ))
+  have hle : U.frame.le B.f α ∈ St hG hζ₀ := hN (B.poset hα).le_mem
   have hηM := hN hη
   have hE' := hN hE
   have hqM := trans hDα hqd
   have hζM := hN (B.index_mem hζ)
-  have h1M := hN (aleph1In_mem (M := M.carrier))
+  have h1M := hN U.frame.W_mem
   obtain ⟨s, hsG, -, r, hr, hsr, h2, h3, h4⟩ := hX.meets_below
-    (Φ := fun s ↦ ∃ r ∈ fsDomain M.carrier α, s ⊆ r ∧ (∀ β ∈ ζ, ∀ ξ ∈ aleph1In M.carrier,
-      ZFSet.pair β ξ ∈ r → ZFSet.pair β ξ ∈ s) ∧ ZFSet.pair r q ∈ fsIterLe M.carrier B.f α ∧
+    (Φ := fun s ↦ ∃ r ∈ U.frame.conds α, s ⊆ r ∧ (∀ β ∈ ζ, ∀ ξ ∈ U.frame.W,
+      ZFSet.pair β ξ ∈ r → ZFSet.pair β ξ ∈ s) ∧ ZFSet.pair r q ∈ U.frame.le B.f α ∧
         ZFSet.pair r η ∈ E) (by tvdef) (p := restrict q ζ)
           ⟨hqG, restrict_mem_domain hα hζ hs hqd⟩ fun s hsP hsq ↦ by
     obtain ⟨hsd, hsG⟩ := (mem_quot hG hζ₀ hζ hs₀).mp hsP
-    obtain ⟨h1, h2, h3, h4⟩ := fsIter_compat_of_le_restrict (book := B.f) hα hζ hs hqd hsd hsq
+    obtain ⟨h1, h2, h3, h4⟩ := U.frame.iter_compat_of_le_restrict (book := B.f) hα hζ hs hqd hsd hsq
     obtain ⟨r, hr, h5, h6⟩ := h _ ((mem_quot hG hζ₀ hα hs₁).mpr ⟨h1, by
       rw [← restrict_restrict_of_subset hs₀, h2]; exact hsG⟩) ((B.poset hα).le_trans h4 hqp)
     obtain ⟨hrd, hrG⟩ := (mem_quot hG hζ₀ hα hs₁).mp hr
     refine ⟨restrict r ζ, (mem_quot hG hζ₀ hζ hs₀).mpr ⟨restrict_mem_domain hα hζ hs hrd,
       (restrict_restrict_of_subset hs₀).symm ▸ hrG⟩, ?_, r, hrd, fun z hz ↦ (mem_restrict.mp hz).1,
         fun β hβ ξ _ h ↦ mem_restrict.mpr ⟨h, β, hβ, ξ, rfl⟩, (B.poset hα).le_trans h5 h4, h6⟩
-    have := fsIter_le_restrict (book := B.f) hα hζ hs h5
+    have := U.frame.iter_le_restrict (book := B.f) hα hζ hs h5
     rwa [h2] at this
   exact ⟨r, ZFSet.mem_sep.mpr ⟨hr, s, (mem_gs hG hζ).mpr hsG, hsr, h2⟩, h3, h4⟩
 
 /-- The relation used at `β` is `σ`-centred at the stage `β`. -/
 def CentredAt (hβ : β ∈ aleph2In M.carrier) : Prop := ∃ c ∈ St hG (B.index_lt hβ),
-  (∀ p ∈ aleph1In M.carrier, ∃ n ∈ (ZFSet.omega : ZFSet.{u}), ZFSet.pair n p ∈ c) ∧
-    ∀ n ∈ (ZFSet.omega : ZFSet.{u}), ∀ p ∈ aleph1In M.carrier, ∀ q ∈ aleph1In M.carrier,
-      ZFSet.pair n p ∈ c → ZFSet.pair n q ∈ c → ∃ r ∈ aleph1In M.carrier,
+  (∀ p ∈ U.frame.W, ∃ n ∈ (ZFSet.omega : ZFSet.{u}), ZFSet.pair n p ∈ c) ∧
+    ∀ n ∈ (ZFSet.omega : ZFSet.{u}), ∀ p ∈ U.frame.W, ∀ q ∈ U.frame.W,
+      ZFSet.pair n p ∈ c → ZFSet.pair n q ∈ c → ∃ r ∈ U.frame.W,
         ZFSet.pair r p ∈ B.rel hβ (B.res G β) ∧ ZFSet.pair r q ∈ B.rel hβ (B.res G β)
 
-/-- If all iterands are `σ`-centred, then a set of countable ordinals whose initial segments belong
+/-- This step adds no subset of `ω₁` all of whose initial segments are old. -/
+def NoBranchAt (hβ : β ∈ aleph2In M.carrier) : Prop :=
+  ∀ x ⊆ aleph1In M.carrier, x ∈ St hG (B.index_succ hβ) →
+    (∀ δ ∈ aleph1In M.carrier, ∃ w ∈ St hG (B.index_lt hβ), ∀ η ∈ δ, η ∈ w ↔ η ∈ x) →
+    x ∈ St hG (B.index_lt hβ)
+
+/-- A `σ`-centred step adds no such branch. -/
+theorem CentredAt.noBranchAt [Book.Ccc B] (hβ : β ∈ aleph2In M.carrier) (hg : B.Good β)
+    (hc : CentredAt hG hβ) : NoBranchAt hG hβ := by
+  intro x hx hxα hγ
+  obtain ⟨c, hcβ, hcP, hcc⟩ := hc
+  have h2 := aleph1_st hG (B.index_lt hβ)
+  exact (isGenExt_step hG hβ hg).mem_of_centred hcβ hcP hcc (exists_filter_step hG hβ) hxα
+    (h2 ▸ hx) fun γ h3 ↦ hγ γ (h2 ▸ h3)
+
+/-- If no iterand adds such a branch, then a set of countable ordinals whose initial segments belong
 to one stage belongs to this stage. -/
-theorem mem_of_initial (hα : α ∈ aleph2In M.carrier) (hζ : B.Index ζ) (hs : ζ ⊆ α)
-    (hc : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier), β ∈ α → B.Good β ∧ CentredAt hG hβ)
+theorem mem_of_initial_of_noBranch [Book.Ccc B]
+    (hα : α ∈ aleph2In M.carrier) (hζ : B.Index ζ) (hs : ζ ⊆ α)
+    (hc : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier), β ∈ α → NoBranchAt hG hβ)
     (hx : x ⊆ aleph1In M.carrier) (hxα : x ∈ St hG (B.index_lt hα))
     (hγ : ∀ γ ∈ aleph1In M.carrier, ∃ w ∈ St hG hζ, ∀ η ∈ γ, η ∈ w ↔ η ∈ x) : x ∈ St hG hζ := by
   induction α using ZFSet.inductionOn with
@@ -237,7 +256,7 @@ theorem mem_of_initial (hα : α ∈ aleph2In M.carrier) (hζ : B.Index ζ) (hs 
     have hN := ground_subset hG hα'
     have h1 := aleph1_st hG hα'
     have h1ζ := aleph1_st hG hζ
-    have hle : fsIterLe M.carrier B.f α ∈ M.carrier := (B.poset hα').le_mem
+    have hle : U.frame.le B.f α ∈ M.carrier := (B.poset hα').le_mem
     obtain ⟨ξ, hξ, hζξ, hst⟩ := exists_reflect hG hα hl hζα hiM hif hii
       (definable_decidesBelow (st_mono hG hα' hζ hs (quot_mem hG hζ hα')) (hN hle) (hN hE))
         aleph1In_mem isStationaryIn_aleph1 fun γ h2 ↦ by
@@ -273,7 +292,6 @@ theorem mem_of_initial (hα : α ∈ aleph2In M.carrier) (hζ : B.Index ζ) (hs 
         · exact (ZFSet.mem_irrefl _ (h1 ▸ hβ)).elim
         · exact (ZFSet.mem_asymm h1 hβ).elim
     subst he
-    obtain ⟨hg, c, hcβ, hcP, hcc⟩ := hc β hβ2 hβ
     by_cases hne : ζ = insert β β
     · subst hne; exact hxα
     have hζβ : ζ ⊆ β := by
@@ -285,10 +303,17 @@ theorem mem_of_initial (hα : α ∈ aleph2In M.carrier) (hζ : B.Index ζ) (hs 
         refine ⟨fun h ↦ hs h, fun h ↦ ?_⟩
         rcases ZFSet.mem_insert_iff.mp h with rfl | h
         exacts [h1, hoζ.isTransitive _ h1 h]
-    have h2 := aleph1_st hG hβ'
-    have hX := isGenExt_succ hG hβ2 hg
-    have hxβ := hX.mem_of_centred hcβ hcP hcc (exists_filter_succ hG hβ2) hxα (h2 ▸ hx)
-      fun γ h3 ↦ let ⟨w, hw, h4⟩ := hγ γ (h2 ▸ h3); ⟨w, st_mono hG hβ' hζ hζβ hw, h4⟩
+    have hxβ := hc β hβ2 hβ x hx hxα
+      fun γ h3 ↦ let ⟨w, hw, h4⟩ := hγ γ h3; ⟨w, st_mono hG hβ' hζ hζβ hw, h4⟩
     exact ih β hβ hβ2 hζβ (fun β' h h' ↦ hc β' h (ZFSet.mem_insert_of_mem _ h')) hxβ
+
+/-- If all iterands are `σ`-centred, then a set of countable ordinals whose initial segments belong
+to one stage belongs to this stage. -/
+theorem mem_of_initial [Book.Ccc B] (hα : α ∈ aleph2In M.carrier) (hζ : B.Index ζ) (hs : ζ ⊆ α)
+    (hc : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier), β ∈ α → B.Good β ∧ CentredAt hG hβ)
+    (hx : x ⊆ aleph1In M.carrier) (hxα : x ∈ St hG (B.index_lt hα))
+    (hγ : ∀ γ ∈ aleph1In M.carrier, ∃ w ∈ St hG hζ, ∀ η ∈ γ, η ∈ w ↔ η ∈ x) : x ∈ St hG hζ :=
+  mem_of_initial_of_noBranch hG hα hζ hs
+    (fun β hβ h ↦ (hc β hβ h).2.noBranchAt hG hβ (hc β hβ h).1) hx hxα hγ
 
 end TopologyByExample.IndependentSplitting

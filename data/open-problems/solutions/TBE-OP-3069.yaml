@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3069
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProductExtension.op3069
+points: 60
+notes: >-
+  Freezing the tail at marked points approximates the identity continuously. A continuous
+  majorant bounds the length needed for a given accuracy, so locally finite cutoffs combine
+  extensions from finite prefixes into uniform approximations on the subproduct. Summing
+  clipped successive corrections gives an exact extension.

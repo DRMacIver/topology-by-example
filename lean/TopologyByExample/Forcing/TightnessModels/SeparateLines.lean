@@ -20,8 +20,8 @@ its successive differences and every set of indices, a set of natural numbers se
 the family with index in the set from the other rows. If `B₀` is empty, then this holds for all
 towers.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -39,31 +39,32 @@ variable {M : CTM.{u}} {e B₀ b : ZFSet.{u}} (he : e ∈ M.carrier)
 
 /-- Every small set with the element `∅` describes the coding forcing, for towers which agree with
 `B₀`, of arbitrarily late stages of the iteration. -/
-def ServesLines (S : CSIterSpec M (aleph2In M.carrier)) : Prop :=
+def ServesLines (S : CSIterSpec M (aleph2In M.carrier)) (mode : GapDemand := .rapid) : Prop :=
   ∀ x ∈ PartitionForcing.Small M.carrier, ∅ ∈ x → ∀ α ∈ aleph2In M.carrier,
     ∃ β, ∃ hβ : β ∈ aleph2In M.carrier, α ⊆ β ∧ entry b β = x ∧ ∀ K
       (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)) K),
         (csIterStageQ M S hβ).eval hK =
-          (lineData he hB₀).stagePoset _ hK hb (trans aleph2In_mem hβ)
+          (lineData he hB₀ mode).stagePoset _ hK hb (trans aleph2In_mem hβ)
 
 /-- A tower is a tower in every smaller model which contains the first uncountable ordinal. -/
 theorem _root_.TopologyByExample.Forcing.BoundedQSet.IsTower.down {N W : Set ZFSet.{u}}
-    {I B A : ZFSet.{u}} (h : IsTower W I B A) (hNW : N ⊆ W) : IsTower N I B A :=
+    {I B A : ZFSet.{u}} {mode : GapDemand} (h : IsTower W I B A mode) (hNW : N ⊆ W) :
+    IsTower N I B A mode :=
   ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, fun g hg hgf ↦ h.2.2.2.2 g (hNW hg) hgf⟩
 
 variable {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
 /-- **All sets of indices can be separated for all towers of the last model which agree with
 `B₀`.** If `B₀` is empty, then this holds for all towers. -/
-theorem separates_of_lines (hprop : CSIterAllProper M S)
+theorem separates_of_lines {mode : GapDemand} (hprop : CSIterAllProper M S)
     (hcc : HasAleph2CC M.carrier (csIterPoset M S (ZFSet.mem_insert _ _)))
     (hPs : (csIterPoset M S (ZFSet.mem_insert _ _)).P ⊆ PartitionForcing.Small M.carrier)
-    (hst : ServesLines he hB₀ hb S) (hcode : IsCode e)
+    (hst : ServesLines he hB₀ hb S mode) (hcode : IsCode e)
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) {B A Y : ZFSet.{u}}
     (hB : B ∈ (M.extend _ hG).carrier) (hA : A ∈ (M.extend _ hG).carrier)
     (hY : Y ∈ (M.extend _ hG).carrier) (hBK : B ⊆ ZFSet.prod (aleph1In M.carrier) ZFSet.omega)
     (hAK : A ⊆ ZFSet.prod (aleph1In M.carrier) ZFSet.omega) (hYI : Y ⊆ aleph1In M.carrier)
-    (hT : IsTower (M.extend _ hG).carrier (aleph1In M.carrier) B A)
+    (hT : IsTower (M.extend _ hG).carrier (aleph1In M.carrier) B A mode)
     (hag : Fits (M.extend _ hG).carrier (aleph1In M.carrier) B₀ B) :
     ∃ P ∈ (M.extend _ hG).carrier, Separates (aleph1In M.carrier) A Y P := by
   obtain ⟨E₀, hE₀, hE₀I, hag⟩ : ∃ E₀ ∈ (M.extend _ hG).carrier, E₀ ⊆ aleph1In M.carrier ∧
@@ -194,12 +195,12 @@ theorem separates_of_lines (hprop : CSIterAllProper M S)
     hAN'
   have hYN := target_mem (hMN h1) hcN hgN
   have hev' : (csIterStageQ M S hβ).eval hK =
-      codePoset N (hMN h1) hBN hAN (hMN he) hYN :=
+      codePoset N (hMN h1) hBN hAN (hMN he) hYN mode :=
     (hev U hK).trans (mixPoset_code (hc := hcN) (hg := hgN) (hen.symm ▸ ZFSet.mem_insert ∅ E))
   have hS : Setting N (part K (zfNat 1) (entry b β) (genericSet P U))
       (gate N I B₀ (part K (zfNat 1) (entry b β) (genericSet P U))
         (part K (zfNat 2) (entry b β) (genericSet P U))) e
-      (target I (entry b β) (genericSet P U)) := by
+      (target I (entry b β) (genericSet P U)) mode := by
     refine ⟨hBN, hAN, hMN he, hYN, hcode, ?_⟩
     rw [hgate, hBd, h1N]
     exact hT.down hNW

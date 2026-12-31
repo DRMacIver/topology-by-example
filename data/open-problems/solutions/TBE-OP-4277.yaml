@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4277
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderMean.no_real_mean
+points: 60
+notes: >-
+  Rounding on disjoint intervals gives a retraction onto the copy of ℕ* on a neighbourhood
+  in ℝ*. Near a diagonal point a mean would therefore induce a continuous symmetric
+  operation on ℕ* that is locally idempotent. The local form of the argument for TBE-OP-2152
+  rules this out.

@@ -62,16 +62,10 @@ theorem codes_slaloms (sh : Bool) : (splitBD true false false).Codes.{u} sh := b
     exact iff_of_true rfl (not_existsBinarySouslinTreeIn_of_trees hb hk hkf hAll hCH
       (hT.small_conditions D.ground hb hCH) (usesTrees_mix hb hk hf) hbf hbs hG)
   | false =>
-    have hS := souslin_iteration_of_step hAll.proper (fun γ hγ K hK H hH hTK ↦ by
-      have hcatch := CodingGround.catching hb hT (ZFSet.mem_insert_of_mem _ hγ) hK
-      have hp : PreservesSouslin _ ((csIterStageQ M (D.spec hb T) hγ).eval hK) := by
-        by_cases ht : γ ∈ tasks M b
-        · obtain ⟨hN, Y, hY, he⟩ := mix_of_mem _ (supplies_code D.ground hb) hγ ht hK
-          exact (congrArg (PreservesSouslin _) he).mpr
-            (preservesSouslin_codePoset D.ground hN hY hcatch)
-        · exact (congrArg (PreservesSouslin _) (mix_of_notMem _ supplies_miller hγ ht hK)).mpr
-            (CreatureModel.preservesSouslin_miller _)
-      exact hp H hH W (subset_genericExtension _ hK.one_mem hW) hTK)
+    have hp := CodingGround.preservesSouslin hb hT
+      (supplies_miller.mono fun N _ h ↦ h ▸ CreatureModel.preservesSouslin_miller N)
+    have hS := souslin_iteration_of_step hAll.proper (fun γ hγ K hK H hH hTK ↦
+      hp γ hγ K hK H hH W (subset_genericExtension _ hK.one_mem hW) hTK)
       hW hWT _ (ZFSet.mem_insert _ _) G hG
     exact iff_of_false Bool.false_ne_true
       (not_not_intro ⟨W, subset_genericExtension _ hG.one_mem hW, hS⟩)

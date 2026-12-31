@@ -1,6 +1,6 @@
 ---
 name: Star-Lindelöf
-role: secondary
+role: main
 counted: false
 lean: (TopologyByExample.StarCover.StarLindelof X)
 lean_invariant: TopologyByExample.StarCover.StarLindelof.invariant

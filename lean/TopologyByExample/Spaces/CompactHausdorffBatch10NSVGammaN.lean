@@ -433,6 +433,30 @@ theorem isCompact_basic (hA : IsIncreasingOmega1Tower A) (g : WithBot OmegaOne) 
     | coe γ => exact isOpen_downSet hA γ
   exact ((isCompact_downSet hA α).diff hopen1).diff (isOpen_image_nat hA F)
 
+/-- If an open set contains the ordinal part of a basic set, only finitely many
+of its isolated points are left out. -/
+theorem finite_nat_diff_open (hA : IsIncreasingOmega1Tower A)
+    (ξ : WithBot OmegaOne) (α : OmegaOne) (F : Finset ℕ) {U : Set (GammaN A)} (hUo : IsOpen U)
+    (hsub : basic A ξ α F \ U ⊆ range nat) :
+    ({n : ℕ | nat n ∈ basic A ξ α F \ U}).Finite := by
+  classical
+  have hcomp : IsCompact (basic A ξ α F \ U) := (isCompact_basic hA _ _ _).diff hUo
+  have hopen : ∀ x : GammaN A, IsOpen (if ∃ n, x = nat n then {x} else ∅) := by
+    intro x; split_ifs with h
+    · obtain ⟨n, rfl⟩ := h; exact isOpen_singleton_nat hA n
+    · exact isOpen_empty
+  obtain ⟨t, ht⟩ := hcomp.elim_finite_subcover _ hopen fun x hx ↦ by
+    obtain ⟨n, rfl⟩ := hsub hx
+    refine mem_iUnion.2 ⟨nat n, ?_⟩
+    simp only [nat_inj, exists_eq', ↓reduceIte, mem_singleton_iff]
+  have hfin : (basic A ξ α F \ U).Finite := by
+    refine (t.finite_toSet).subset fun x hx ↦ ?_
+    obtain ⟨y, hyt, hxy⟩ := mem_iUnion₂.1 (ht hx)
+    split_ifs at hxy with hy
+    · rw [mem_singleton_iff.1 hxy]; exact hyt
+    · exact hxy.elim
+  exact hfin.preimage nat_injective.injOn
+
 /-- Every basic set `basic A g α F` is clopen. -/
 theorem isClosed_basic (hA : IsIncreasingOmega1Tower A) (g : WithBot OmegaOne) (α : OmegaOne)
     (F : Finset ℕ) : IsClosed (basic A g α F) := by
@@ -616,43 +640,18 @@ private theorem sep_in_downSet (hA : IsIncreasingOmega1Tower A) (α : OmegaOne)
     obtain ⟨n, rfl⟩ := hx
     exact mem_iUnion.2 ⟨n, hfV n⟩
 
-/-- Key bridge lemma: if two `nsvBasicSet`s are disjoint, then the corresponding `GammaN A` basic
-sets are also disjoint (their ordinal intervals cannot overlap, since any shared ordinal `γ`
-would yield infinitely many common natural numbers). -/
-private theorem disjoint_basic_of_disjoint_nsvBasicSet (hA : IsIncreasingOmega1Tower A)
+/-- Disjoint traces on the dense copy of the natural numbers suffice to
+separate two basic open sets. -/
+theorem disjoint_basic_of_disjoint_nsvBasicSet (hA : IsIncreasingOmega1Tower A)
     {ξ₀ α₀ ξ₁ α₁ : OmegaOne} {k₀ k₁ : ℕ}
     (hd : Disjoint (nsvBasicSet A ξ₀ α₀ k₀) (nsvBasicSet A ξ₁ α₁ k₁)) :
     Disjoint (basic A ξ₀ α₀ (Finset.range k₀)) (basic A ξ₁ α₁ (Finset.range k₁)) := by
-  rw [disjoint_left]
-  rintro (n | γ) hx₀ hx₁
-  · have h0 : n ∈ nsvBasicSet A ξ₀ α₀ k₀ := by
-      have := nat_mem_basic.1 hx₀
-      exact ⟨⟨this.1, this.2.1⟩, this.2.2⟩
-    have h1 : n ∈ nsvBasicSet A ξ₁ α₁ k₁ := by
-      have := nat_mem_basic.1 hx₁
-      exact ⟨⟨this.1, this.2.1⟩, this.2.2⟩
-    exact disjoint_left.1 hd h0 h1
-  · have h0 := idx_mem_basic.1 hx₀
-    have h1 := idx_mem_basic.1 hx₁
-    have hξ₀γ : ξ₀ < γ := WithBot.coe_lt_coe.1 h0.1
-    have hξ₁γ : ξ₁ < γ := WithBot.coe_lt_coe.1 h1.1
-    let ξ : OmegaOne := max ξ₀ ξ₁
-    have hξγ : ξ < γ := max_lt hξ₀γ hξ₁γ
-    have hinf : (A γ \ A ξ).Infinite := (hA.2 ξ γ hξγ).2
-    have hbad : ((A γ \ A α₀) ∪ (A γ \ A α₁) ∪ (A ξ₀ \ A ξ) ∪ (A ξ₁ \ A ξ) ∪
-        (Finset.range k₀ : Set ℕ) ∪ (Finset.range k₁ : Set ℕ)).Finite :=
-      (((((tower_almostSubset_le hA h0.2).union (tower_almostSubset_le hA h1.2)).union
-        (tower_almostSubset_le hA (le_max_left ξ₀ ξ₁))).union
-        (tower_almostSubset_le hA (le_max_right ξ₀ ξ₁))).union
-        (Finset.range k₀).finite_toSet).union (Finset.range k₁).finite_toSet
-    obtain ⟨n, ⟨hnγ, hnξ⟩, hnbad⟩ := (hinf.sdiff hbad).nonempty
-    simp only [mem_union, Set.mem_sdiff, not_or, not_and, not_not] at hnbad
-    obtain ⟨⟨⟨⟨⟨hnα₀, hnα₁⟩, hnξ₀⟩, hnξ₁⟩, hnk₀⟩, hnk₁⟩ := hnbad
-    have hmem0 : n ∈ nsvBasicSet A ξ₀ α₀ k₀ :=
-      ⟨⟨hnα₀ hnγ, fun h ↦ hnξ (hnξ₀ h)⟩, hnk₀⟩
-    have hmem1 : n ∈ nsvBasicSet A ξ₁ α₁ k₁ :=
-      ⟨⟨hnα₁ hnγ, fun h ↦ hnξ (hnξ₁ h)⟩, hnk₁⟩
-    exact disjoint_left.1 hd hmem0 hmem1
+  refine disjoint_left.mpr fun x hx hy ↦ ?_
+  obtain ⟨_, ⟨h₀, h₁⟩, n, rfl⟩ := dense_iff_inter_open.mp (dense_range_nat hA) _
+    ((isOpen_basic hA _ _ _).inter (isOpen_basic hA _ _ _)) ⟨x, hx, hy⟩
+  rw [nat_mem_basic] at h₀ h₁
+  have hn : n ∈ nsvBasicSet A ξ₀ α₀ k₀ := ⟨⟨h₀.1, h₀.2.1⟩, h₀.2.2⟩
+  exact disjoint_left.mp hd hn ⟨⟨h₁.1, h₁.2.1⟩, h₁.2.2⟩
 
 /-- Bounded-ordinal case for NSV Lemma 2.1: if `E', F' ⊆ GammaN A` are separated and the ordinal
 part `{α | idx α ∈ E'}` is bounded above by `β₀`, then `E'` and `F'` can be separated by disjoint
@@ -1719,28 +1718,6 @@ private lemma isOpen_ocaEdge : IsOpen {pq : CodeSpace × CodeSpace | ocaEdge pq.
         ((continuous_snd.comp continuous_snd).comp ((continuous_apply m).comp continuous_fst))
   exact h1.inter h2
 
-private lemma oca_finite_nat_diff_open {A : OmegaOne → Set ℕ} (hA : IsIncreasingOmega1Tower A)
-    (ξ : WithBot OmegaOne) (α : OmegaOne) {U : Set (GammaN A)} (hUo : IsOpen U)
-    (hsub : basic A ξ α ∅ \ U ⊆ range nat) :
-    ({n : ℕ | nat n ∈ basic A ξ α ∅ \ U}).Finite := by
-  classical
-  have hcomp : IsCompact (basic A ξ α ∅ \ U) := (isCompact_basic hA _ _ _).diff hUo
-  have hopen : ∀ x : GammaN A, IsOpen (if ∃ n, x = nat n then {x} else ∅) := by
-    intro x; split_ifs with h
-    · obtain ⟨n, rfl⟩ := h; exact isOpen_singleton_nat hA n
-    · exact isOpen_empty
-  obtain ⟨t, ht⟩ := hcomp.elim_finite_subcover _ hopen fun x hx ↦ by
-    obtain ⟨n, rfl⟩ := hsub hx
-    refine mem_iUnion.2 ⟨nat n, ?_⟩
-    simp only [nat_inj, exists_eq', ↓reduceIte, mem_singleton_iff]
-  have hfin : (basic A ξ α ∅ \ U).Finite := by
-    refine (t.finite_toSet).subset fun x hx ↦ ?_
-    obtain ⟨y, hyt, hxy⟩ := mem_iUnion₂.1 (ht hx)
-    split_ifs at hxy with hy
-    · rw [mem_singleton_iff.1 hxy]; exact hyt
-    · exact hxy.elim
-  exact hfin.preimage nat_injective.injOn
-
 private lemma oca_half1_fix_countable {A : OmegaOne → Set ℕ} (hA : IsIncreasingOmega1Tower A)
     {H : Set (range (tripleCode A))}
     (hHhom : ∀ x ∈ H, ∀ y ∈ H, x ≠ y →
@@ -1890,7 +1867,7 @@ private lemma oca_half1_contradiction {A : OmegaOne → Set ℕ} (hA : IsIncreas
     separatedNhds_iff_disjoint.2 (CompletelyNormalSpace.completely_normal hEF hFE)
   have hU_bound : ∀ α : OmegaOne, ∃ k : ℕ,
       ∀ n ∈ tripleV A (seq α) \ tripleU A (seq α), k ≤ n → nat n ∈ U := fun α ↦ by
-    have hfin := oca_finite_nat_diff_open hA (seq α).val.1 (seq α).val.2.1 hUo <| by
+    have hfin := finite_nat_diff_open hA (seq α).val.1 (seq α).val.2.1 ∅ hUo <| by
       rintro (n | γ) ⟨hxK, hxnotU⟩
       · exact ⟨n, rfl⟩
       · have hγ := idx_mem_basic.1 hxK
@@ -1904,7 +1881,7 @@ private lemma oca_half1_contradiction {A : OmegaOne → Set ℕ} (hA : IsIncreas
     omega
   have hV_bound : ∀ α : OmegaOne, ∃ m : ℕ,
       ∀ n ∈ tripleW A (seq α) \ tripleV A (seq α), m ≤ n → nat n ∈ V := fun α ↦ by
-    have hfin := oca_finite_nat_diff_open hA (seq α).val.2.1 (seq α).val.2.2 hVo <| by
+    have hfin := finite_nat_diff_open hA (seq α).val.2.1 (seq α).val.2.2 ∅ hVo <| by
       rintro (n | γ) ⟨hxK, hxnotV⟩
       · exact ⟨n, rfl⟩
       · have hγ := idx_mem_basic.1 hxK

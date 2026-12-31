@@ -38,8 +38,10 @@ use the iteration for further models.
    requests about trees as well, and `Response.tree` asks that each be resolved. Use
    `joint _ trees` with `treeChoice_exists` and `TreeChoice.read`, as in `graph_service`.
 3. **Iteration.** `Service.rules` gives `CalendarRules`. Then `CalendarRules.model` is a
-   universe with every request answered, `cov(ℳ) = ℵ₁` and no Souslin tree, and
-   `CalendarRules.outcomes` states this for every generic extension.
+   universe with every request answered, `cov(ℳ) = ℵ₁`, localisation for one bound and no
+   Souslin tree. It also gives `𝔠 ≤ ℵ₂`. The proof of `CalendarRules.outcomes` works
+   for every generic extension. See `Capture/Models/Joint` for uses of `CaptureResult`
+   after a further collapse, forcing with a tree or adding a random real.
 4. **Values.** `profile_holds` gives the values of all thirteen properties from four more
    facts: `𝔟 > ℵ₁`, the value of `𝔰 = ℵ₁`, an uncountable Q-set and the failure of Borel's
    conjecture. If the requests are answered by fans, `FanRuns.not_bounding` is the first.

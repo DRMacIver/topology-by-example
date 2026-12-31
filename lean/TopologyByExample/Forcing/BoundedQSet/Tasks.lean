@@ -17,12 +17,12 @@ function gives a set for each stage. The empty set and the sets with the element
 for other iterands. All other sets describe tasks. Suppose that each task is given at arbitrarily
 late stages at which the iterand adds a generic filter for the forcing of the task. Then
 point-countable families of closed sets omit points in the last model
-(`avoiding_of_tasksOccur`). If, moreover, new functions are dominated by functions of the ground
-model, then there is an uncountable `Q`-set (`existsQSetIn_of_tasksOccur`). In particular this holds
-if the iteration uses the forcing of the task at all stages at which a task is given.
+(`avoiding_of_tasksOccur`). Coding at a rapid tower gives an uncountable `Q`-set if the old
+functions dominate all new functions. When coding with unbounded gaps, it suffices that the
+old functions remain unbounded (`existsQSetIn_of_tasksOccur`).
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -77,12 +77,13 @@ def TasksOccur (Q : Iterand.Described M.carrier) (hb : b ∈ M.carrier)
 
 /-- If the bookkeeping takes all small values arbitrarily late and the iteration uses the forcing
 for the sets `c` with `T c`, then the tasks given by these sets occur. -/
-theorem tasksOccur_of_eval_eq {T : ZFSet.{u} → Prop}
+theorem tasksOccur_of_eval_eq {T : ZFSet.{u} → Prop} {mode : GapDemand}
     (h : ∀ β (hβ : β ∈ aleph2In M.carrier), ∀ c, ZFSet.pair β c ∈ b → T c → tag ∉ c → ∀ K
       (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)) K),
-        (csIterStageQ M S hβ).eval hK = stagePoset M D _ hK hb (trans aleph2In_mem hβ))
+        (csIterStageQ M S hβ).eval hK = stagePoset M D _ hK hb (trans aleph2In_mem hβ) mode)
     (hbs : ∀ x ∈ PartitionForcing.Small M.carrier, ∀ α ∈ aleph2In M.carrier,
-      ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ ZFSet.pair β x ∈ b) : TasksOccur (mixData D) hb S T := by
+      ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ ZFSet.pair β x ∈ b) :
+    TasksOccur (mixData D mode) hb S T := by
   intro x hx h0 h1 α hα
   obtain ⟨β, hβ, hαβ, hbβ⟩ := hbs x hx α hα
   refine ⟨β, hβ, hαβ, hbβ, fun K hK ↦ ?_⟩
@@ -158,20 +159,21 @@ theorem avoiding_of_tasksOccur {Q : Iterand.Described M.carrier}
 
 /-- The forcings which `Q` gives for the sets with the element `∅` add codes for the sets of
 indices. -/
-def AddsCodes (Q : Iterand.Described M.carrier) (D : Ground M.carrier) : Prop :=
+def AddsCodes (Q : Iterand.Described M.carrier) (D : Ground M.carrier)
+    (mode : GapDemand := .rapid) : Prop :=
   ∀ (N : CTM.{u}) (hN : M.carrier ⊆ N.carrier) {c g : ZFSet.{u}} (hc : c ∈ N.carrier)
     (hg : g ∈ N.carrier), ∅ ∈ c → aleph1In N.carrier = aleph1In M.carrier →
-    (∀ Z ∈ N.carrier, Setting N.carrier D.B D.A D.e Z) →
+    (∀ Z ∈ N.carrier, Setting N.carrier D.B D.A D.e Z mode) →
       ∀ H (hH : IsGeneric (Q.poset N.carrier hN hc hg) H), ∃ P ∈ (N.extend _ hH).carrier,
         Codes (aleph1In M.carrier) D.A (target (aleph1In M.carrier) c g) P
 
-/-- **An uncountable `Q`-set.** If tasks which add codes for all sets of indices occur and new
-functions are dominated by old ones, then there is an uncountable `Q`-set in the last model. -/
-theorem existsQSetIn_of_tasksOccur {Q : Iterand.Described M.carrier} (hcode : AddsCodes Q D)
+/-- **An uncountable `Q`-set.** If tasks for all sets of indices occur and the extensions
+preserve the required gap condition, there is an uncountable `Q`-set in the last model. -/
+theorem existsQSetIn_of_tasksOccur {Q : Iterand.Described M.carrier} {mode : GapDemand}
+    (hcode : AddsCodes Q D mode)
     (hD : Setting M.carrier D.B D.A D.e ∅)
     (hdom : ∀ β (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) K
-      (hK : IsGeneric (csIterPoset M S hβ) K), ∀ f ∈ omegaFunsIn (M.extend _ hK).carrier,
-        ∃ g ∈ omegaFunsIn M.carrier, ∀ n ∈ ZFSet.omega, apply f n ∈ apply g n)
+      (hK : IsGeneric (csIterPoset M S hβ) K), mode.extension M.carrier (M.extend _ hK).carrier)
     (hprop : CSIterAllProper M S)
     (hcc : HasAleph2CC M.carrier (csIterPoset M S (ZFSet.mem_insert _ _)))
     (hPs : (csIterPoset M S (ZFSet.mem_insert _ _)).P ⊆ PartitionForcing.Small M.carrier)
@@ -182,8 +184,8 @@ theorem existsQSetIn_of_tasksOccur {Q : Iterand.Described M.carrier} (hcode : Ad
   let W := (M.extend _ hG).carrier
   have hsub : M.carrier ⊆ W := subset_genericExtension _ hG.one_mem
   have h1W : aleph1In W = aleph1In M.carrier := iter_aleph1 hprop (ZFSet.mem_insert _ _) hG
-  have C : Setting W D.B D.A D.e ∅ := ⟨hsub D.memB, hsub D.memA, hsub D.meme, empty_mem _, hD.code,
-    h1W.symm ▸ hD.tower.extend_of_dominated (hdom _ _ G hG)⟩
+  have C : Setting W D.B D.A D.e ∅ mode := ⟨hsub D.memB, hsub D.memA, hsub D.meme, empty_mem _,
+    hD.code, h1W.symm ▸ hD.tower.extend (hdom _ _ G hG)⟩
   refine C.isAlmostDisjoint.existsQSetIn_of_codes fun Y hY _ ↦ ?_
   rw [h1W]
   obtain ⟨c, hcs, h0, hc1, α, hα, hcY⟩ := exists_targetCode hcc hPs hG hY
@@ -196,7 +198,7 @@ theorem existsQSetIn_of_tasksOccur {Q : Iterand.Described M.carrier} (hcode : Ad
   obtain ⟨H', hH', hsubH⟩ := htask _ hK H hH
   obtain ⟨P', hP', hs⟩ := hcode (M.extend _ hK) hMN (hMN (entry_mem hb (trans aleph2In_mem hβ)))
     (genericSet_mem_genericExtension _ hK.toIsFilter) h0 h1N (fun Z hZ ↦ ⟨hMN D.memB, hMN D.memA,
-      hMN D.meme, hZ, hD.code, h1N.symm ▸ hD.tower.extend_of_dominated (hdom β _ _ hK)⟩) H' hH'
+      hMN D.meme, hZ, hD.code, h1N.symm ▸ hD.tower.extend (hdom β _ _ hK)⟩) H' hH'
   exact ⟨P', hsubW (hsubH hP'), fun i hi ↦ (hcY β hβ hαβ i hi).symm.trans (hs i hi)⟩
 
 /-- If the bookkeeping takes all small values arbitrarily late, then point-countable families omit
@@ -214,9 +216,10 @@ theorem avoiding_of_tasks (hprop : CSIterAllProper M S)
     hcc hPs hbf (tasksOccur_of_eval_eq D hb hst hbs) hG
 
 /-- The coding forcings of `BoundedQSet` add codes. -/
-theorem addsCodes_mixData : AddsCodes (mixData D) D := by
+theorem addsCodes_mixData (mode : GapDemand := .rapid) : AddsCodes (mixData D mode) D mode := by
   intro N hN c g hc hg h0 h1 hS H
-  rw [show (mixData D).poset N.carrier hN hc hg = _ from mixPoset_code (hc := hc) (hg := hg) h0]
+  rw [show (mixData D mode).poset N.carrier hN hc hg = _ from
+    mixPoset_code (hc := hc) (hg := hg) h0]
   intro hH
   obtain ⟨P, hP, h⟩ := (hS _ (target_mem (hN aleph1In_mem) hc hg)).exists_separates N h1.symm hH
   exact ⟨P, hP, h1 ▸ (hS _ (empty_mem _)).isAlmostDisjoint.codes (h1.symm ▸ h)⟩

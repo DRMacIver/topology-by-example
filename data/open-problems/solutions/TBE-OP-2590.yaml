@@ -1,0 +1,21 @@
+problem_id: TBE-OP-2590
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileKatetov.op2590
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  This is Problem 102 of Guzmán (Katětov order on MAD families), who attributes it to
+  Arciga-Alejandre, Hrušák and Martínez-Ranero. Under diamond build a Katětov-uniform MAD
+  family such that for each uncountable collection of positive sets some ideal member meets
+  infinitely many of them in infinite sets. This suffices for Katětov maximality. Reflecting
+  finite ultrafilter patterns in the guesses lets us choose new rows meeting only finitely
+  many columns in infinite sets, even after earlier changes of coordinates. All columns stay
+  positive, so weak tightness fails. This uses Lucas Wiman’s ideal lemmas for TBE-OP-0201
+  and the initial partition from Evgenii Pavlov’s construction for TBE-OP-0425. It remains
+  open whether it is consistent that every Katětov-maximal MAD family is weakly tight.

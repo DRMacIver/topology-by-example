@@ -13,6 +13,7 @@ public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PolishSpacesCompactDim
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.HomeomorphComponents
 
 /-!
 # Glue theorems and cross-module corollaries for the Polish spaces study
@@ -273,20 +274,6 @@ private theorem unitInterval_cutPoint_iff (t : unitInterval) :
     obtain ⟨x, _, hxlt, hxgt⟩ := hsub
     exact lt_asymm hxlt hxgt
 
-private theorem homeomorph_image_connectedComponent {X : Type*} [TopologicalSpace X]
-    (h : X ≃ₜ X) (x : X) :
-    h '' connectedComponent x = connectedComponent (h x) := by
-  apply Subset.antisymm
-  · exact (isConnected_connectedComponent.isPreconnected.image h
-      h.continuous.continuousOn).subset_connectedComponent ⟨x, mem_connectedComponent, rfl⟩
-  · intro y hy
-    have hpre : h.symm y ∈ connectedComponent x := by
-      have := (isConnected_connectedComponent.isPreconnected.image h.symm
-        h.symm.continuous.continuousOn).subset_connectedComponent
-        (x := x) ⟨h x, mem_connectedComponent, h.symm_apply_apply x⟩
-      exact this ⟨y, hy, rfl⟩
-    exact ⟨h.symm y, hpre, h.apply_symm_apply y⟩
-
 private theorem not_cdh_of_unique_cut_component
     {X : Type*} [TopologicalSpace X] [SeparableSpace X] [T1Space X]
     (e : unitInterval → X) (he : Topology.IsEmbedding e)
@@ -424,7 +411,7 @@ private theorem not_cdh_of_unique_cut_component
       by_contra hnot
       have hcomp_img : connectedComponent (h (e mid)) = h '' range e := by
         rw [← hcomp (e mid) ⟨mid, rfl⟩]
-        exact (homeomorph_image_connectedComponent h (e mid)).symm
+        exact (h.image_connectedComponent_eq (e mid)).symm
       have hpc := huniq (h (e mid)) hnot (h (e mid)) mem_connectedComponent
       rw [hcomp_img] at hpc
       have hEq : h '' range e \ {h (e mid)} = h '' (range e \ {e mid}) := by
@@ -437,7 +424,7 @@ private theorem not_cdh_of_unique_cut_component
       rw [hEq] at hpc
       exact hmid ((h.isEmbedding.isInducing.isPreconnected_image (s := range e \ {e mid})).1 hpc)
     calc h '' range e = h '' connectedComponent (e mid) := by rw [hcomp (e mid) ⟨mid, rfl⟩]
-      _ = connectedComponent (h (e mid)) := homeomorph_image_connectedComponent h (e mid)
+      _ = connectedComponent (h (e mid)) := h.image_connectedComponent_eq (e mid)
       _ = range e := hcomp (h (e mid)) hmem
   have hp0_mem : h p0 ∈ ({p0, p1} : Set X) := by
     have hmem : h p0 ∈ range e := by

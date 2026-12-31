@@ -393,7 +393,7 @@ why it is useful to keep track of each theorem's hypotheses.
 
 ## 7. Regrouping the Split: Main Diagonal vs. Anti-Diagonal (Models A and B)
 
-[Where would a topologist want to live?](topological-extremes.md) compares the
+[Where would a topologist want to live?](topological-extremes.md#earlier-comparisons) compares the
 four models below with forcing axioms and two other constructions, using ten
 topological statements that cannot all hold or all fail together.
 

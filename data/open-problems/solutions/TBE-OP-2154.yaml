@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2154
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.JointContinuity.op2154
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH use the countable Boolean group times the integers. A recursion with punctured
+  subgroups, invariant sets and idempotent ultrafilters makes each two-colouring constant on
+  a rectangle belonging to two free ultrafilters. This gives joint continuity of
+  multiplication at their pair in the full product of compactifications. Zelenyuk's 2013
+  slides give an example under MA for the countable Boolean group. The proof here is direct
+  and uses a different group. Consistency of the negation is not formalised here.

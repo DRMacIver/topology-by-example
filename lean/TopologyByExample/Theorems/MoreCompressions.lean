@@ -13,9 +13,7 @@ public import TopologyByExample.Spaces.PostOfficeMetric
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.SparseTwin051
 public import TopologyByExample.Spaces.WheelWithoutHub
-public import TopologyByExample.Theorems.TinyBundle013
-import TopologyByExample.Operators.CountablePower
-import Mathlib.Tactic.TypeStar
+public import TopologyByExample.Theorems.SeparableCompressionMaps
 
 /-!
 # Continuous injections into separable metrizable spaces
@@ -29,48 +27,6 @@ public section
 open Topology TopologicalSpace Cardinal Function Set
 
 namespace TopologyByExample.SeparableCompression
-
-variable {X Y : Type*} [τ : TopologicalSpace X] [σ : TopologicalSpace Y]
-
-/-- Pull the target topology back along a continuous injection. -/
-theorem of_injection [MetrizableSpace Y] [SecondCountableTopology Y] {f : X → Y}
-    (hf : Continuous f) (hi : Injective f) : SeparableCompression X := by
-  refine ⟨⟨induced f inferInstance, continuous_iff_le_induced.mp hf, ?_⟩⟩
-  let : TopologicalSpace X := induced f inferInstance
-  have he : IsEmbedding f := ⟨⟨rfl⟩, hi⟩
-  have := he.isInducing.secondCountableTopology
-  exact ⟨he.metrizableSpace, inferInstance⟩
-
-/-- A small discrete space injects continuously into the real line. -/
-theorem discrete [DiscreteTopology X] (h : #X ≤ 𝔠) : SeparableCompression X := by
-  have he : Nonempty (X ↪ ℝ) := by
-    rw [← lift_mk_le', lift_uzero, mk_real, lift_continuum]
-    exact h
-  exact of_injection continuous_of_discreteTopology he.some.injective
-
-/-- Take the product of the two coarser topologies. -/
-theorem prod (hx : SeparableCompression X) (hy : SeparableCompression Y) :
-    SeparableCompression (X × Y) := by
-  obtain ⟨t, ht, hm, hs⟩ := hx.exists_topology
-  obtain ⟨s, hu, hn, hr⟩ := hy.exists_topology
-  let := τ
-  let := σ
-  constructor
-  refine Exists.intro (@instTopologicalSpaceProd X Y t s)
-    (And.intro (inf_le_inf (induced_mono ht) (induced_mono hu)) ?_)
-  let : TopologicalSpace X := t
-  let : TopologicalSpace Y := s
-  exact ⟨inferInstance, inferInstance⟩
-
-/-- Take a countable product of the coarser topology. -/
-theorem power (hx : SeparableCompression X) : SeparableCompression (ℕ → X) := by
-  obtain ⟨t, ht, hm, hs⟩ := hx.exists_topology
-  let := τ
-  constructor
-  refine Exists.intro (@Pi.topologicalSpace ℕ (fun _ ↦ X) (fun _ ↦ t))
-    (And.intro (iInf_mono fun i ↦ induced_mono ht) ?_)
-  let : TopologicalSpace X := t
-  exact ⟨inferInstance, inferInstance⟩
 
 /-- The usual real topology is coarser. -/
 theorem k : SeparableCompression KTopology :=

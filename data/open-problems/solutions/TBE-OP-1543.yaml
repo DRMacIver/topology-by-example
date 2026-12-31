@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1543
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FinalRows.op1543
+forcing_declaration: TopologyByExample.Forcing.FinalRows.consistent
+points: 30
+notes: >-
+  The catalogue attributes positive consistency to Dikranjan and Shakhmatov. Use the same
+  matrix model as for TBE-OP-0668. The independent generators realize countable projections
+  and regular sequences have dense tails. A sequence of countable projections gives
+  countable compactness, and countably many translates of one sequence give separability.
+  The cardinal bound and the two algebraic conditions are necessary in ZFC. Sufficiency in
+  ZFC remains open here.

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
 public import TopologyByExample.OpenProblems.Resolved.LadderBranches
 import all TopologyByExample.OpenProblems.Resolved.LadderBranches
-import TopologyByExample.Operators.DuplicateTransfers
+import TopologyByExample.Spaces.AlexandroffDuplicate
 
 /-!
 # A normal space of size `ℵ₁` with a point-countable base that is not perfect
@@ -39,27 +39,9 @@ open LadderBranches AlexandroffDuplicate
 theorem exists_open {X : Type} [TopologicalSpace X] [T1Space X]
     {W : Set (AlexandroffDuplicate X)} (hw : IsOpen W) {x : X} (hx : inner x ∈ W) :
     ∃ V : Set X, IsOpen V ∧ x ∈ V ∧ fst ⁻¹' V \ {outer x} ⊆ W := by
-  change GenerateOpen (generators X) W at hw
-  induction hw with
-  | basic W h =>
-    rcases h with (⟨U, hu, rfl⟩ | ⟨y, rfl⟩) | ⟨y, rfl⟩
-    · exact ⟨U, hu, hx, sdiff_subset⟩
-    · exact (inner_ne_outer x y hx).elim
-    · by_cases h : x = y
-      · subst h
-        exact ⟨univ, isOpen_univ, trivial, fun _ h ↦ h.2⟩
-      · refine ⟨{y}ᶜ, isOpen_compl_singleton, h, fun p hp he ↦ hp.1 ?_⟩
-        exact congrArg fst (show p = outer y from he)
-  | univ => exact ⟨univ, isOpen_univ, trivial, subset_univ _⟩
-  | inter A B _ _ ha hb =>
-    obtain ⟨U, hu, hxu, huA⟩ := ha hx.1
-    obtain ⟨V, hv, hxv, hvB⟩ := hb hx.2
-    exact ⟨U ∩ V, hu.inter hv, ⟨hxu, hxv⟩, fun p hp ↦
-      ⟨huA ⟨hp.1.1, hp.2⟩, hvB ⟨hp.1.2, hp.2⟩⟩⟩
-  | sUnion S _ ih =>
-    obtain ⟨W, hw, hx⟩ := hx
-    obtain ⟨U, hu, hxu, h⟩ := ih W hw hx
-    exact ⟨U, hu, hxu, h.trans (subset_sUnion_of_mem hw)⟩
+  obtain ⟨U, hu, hU⟩ := mem_nhds_inner_iff.mp (hw.mem_nhds hx)
+  obtain ⟨V, hv, ho, hxv⟩ := mem_nhds_iff.mp hu
+  exact ⟨V, ho, hxv, fun q hq ↦ hU q (hv hq.1) hq.2⟩
 
 /-- The duplicate. -/
 abbrev Y : Type := AlexandroffDuplicate Point
@@ -112,8 +94,6 @@ instance : ParacompactSpace Y := by
         have e₄ : q (fst y') = q (fst y) := Sum.inl_injective (e₃.symm.trans e₂)
         rw [e₄] at h'
         exact hVU _ ⟨hz _ (fst y) rfl e₄, h'⟩
-
-instance : T2Space Y := t2Space_iff.mpr inferInstance
 
 theorem hasPointCountableBase : HasPointCountableBase Y := by
   refine ⟨range (fun x : Point ↦ ({outer x} : Set Y)) ∪

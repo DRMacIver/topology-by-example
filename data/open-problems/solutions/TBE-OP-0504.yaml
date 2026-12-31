@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0504
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TournamentFilter.op0504
+points: 180
+notes: >-
+  Attach two discrete arms to a single point. One carries a uniform ultrafilter on ω₁, the
+  other tests finite sets of labels on levels below ω₂. The first candidate on each present
+  arm competes by label membership, giving a continuous zero-selection. All countable sets
+  are closed. Thus minima on nonempty closed sets rule out infinite descent and force a
+  well-order. No coarser well-order exists by the common-side obstruction of TBE-OP-4089.

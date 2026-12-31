@@ -21,8 +21,8 @@ an assumption on the size of the power set of `ω₁`.
 * `exists_large`: the hereditary elements of a set inject into `κ` if the set belongs to `H(l)` for
   some regular cardinal `l` such that `H(ω₂)` belongs to `H(l)`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -66,10 +66,12 @@ theorem exists_lists_of_size (hκ : κ ∈ V) (hxV : x ∈ V)
     · exact lt_irrefl _ h1
     · exact lt_asymm h1 (rank_lt_of_mem_tc hy)
 
-/-- The poset and the map are definable from the set of conditions of the copy. -/
-theorem definable_copy {Q : ForcingPoset V} {s : ZFSet.{u}} (hκ : κ ∈ V) (hs : s ∈ V)
+/-- The listing, the poset and the map are definable from the set of
+conditions of the copy. -/
+theorem definable_copy_data {Q : ForcingPoset V} {s : ZFSet.{u}} (hκ : κ ∈ V) (hs : s ∈ V)
     (L : Lists κ s (code Q)) {θ K₁ K₂ h : ZFSet.{u}} (H : IsoPair V θ K₁ K₂ h)
     (hK : coded s κ ∈ K₁) (hf : apply h (coded s κ) = coded s κ) :
+    κ ∈ K₁ ∧ s ∈ K₁ ∧ code Q ∈ K₁ ∧ Q.one ∈ K₁ ∧
     (standsMap Q s κ ∈ K₁ ∧ apply h (standsMap Q s κ) = standsMap Q s κ) ∧
       (Q.P ∈ K₁ ∧ apply h Q.P = Q.P) ∧ Q.le ∈ K₁ ∧ apply h Q.le = Q.le := by
   let P := coded s κ
@@ -115,7 +117,7 @@ theorem definable_copy {Q : ForcingPoset V} {s : ZFSet.{u}} (hκ : κ ∈ V) (hs
     (fun _ ↦ h3.2) (hHt _ hDH L.poset_mem.2) fun x ↦ tag_mem_code.2.1
   have h6 := mem_and_fixed H (PureDelta0.tagged_mem 2 0 1) (ρ := fun _ ↦ code Q) (fun _ ↦ h3.1)
     (fun _ ↦ h3.2) hoH fun x ↦ tag_mem_code.2.2
-  refine ⟨mem_and_fixed H Lists.delta_mapF
+  refine ⟨h1.1, h2.1, h3.1, h6.1, mem_and_fixed H Lists.delta_mapF
     (ρ := fun | 0 => P | 1 => Q.P | 2 => κ | 3 => s | _ => Q.one)
     (fun i ↦ by rcases i with _ | _ | _ | _ | i <;> [exact hK; exact h4.1; exact h1.1; exact h2.1;
       exact h6.1])
@@ -123,6 +125,14 @@ theorem definable_copy {Q : ForcingPoset V} {s : ZFSet.{u}} (hκ : κ ∈ V) (hs
       exact h6.2]) ?_ fun x ↦ Lists.mapF_iff, h4, h5⟩
   exact subset_mem_heredCardLtIn_of_mem hθ hr.1 (standsMap_mem hκ hs)
     (prod_mem_heredCardLtIn hθ hr H.omega hPH hAH) L.isFunc_standsMap.1
+
+/-- The poset and the map are definable from the set of conditions of the copy. -/
+theorem definable_copy {Q : ForcingPoset V} {s : ZFSet.{u}} (hκ : κ ∈ V) (hs : s ∈ V)
+    (L : Lists κ s (code Q)) {θ K₁ K₂ h : ZFSet.{u}} (H : IsoPair V θ K₁ K₂ h)
+    (hK : coded s κ ∈ K₁) (hf : apply h (coded s κ) = coded s κ) :
+    (standsMap Q s κ ∈ K₁ ∧ apply h (standsMap Q s κ) = standsMap Q s κ) ∧
+      (Q.P ∈ K₁ ∧ apply h Q.P = Q.P) ∧ Q.le ∈ K₁ ∧ apply h Q.le = Q.le :=
+  (definable_copy_data hκ hs L H hK hf).2.2.2.2
 
 /-- **Copies on pairs.** A poset whose hereditary elements inject into `κ` has a copy whose
 conditions are pairs of members of `κ`. The copy inherits the isomorphism condition and total
@@ -138,7 +148,7 @@ theorem exists_copy_of_size (hκ : κ ∈ V) (Q : ForcingPoset V)
     exact ⟨fun h ↦ h.2.1, fun h ↦ ⟨(ZFSet.mem_sep.mp h).1, h, h,
       Q.le_refl _ (apply_mem_codomain L.isFunc_standsMap h)⟩⟩
   refine ⟨_, codedOrder_mem hκ hs, L.isOrderOn, (FarRelationRows.copyF_iff (pairs_mem hκ)
-    (codedOrder_mem hκ hs) L.isOrderOn Q).mpr ⟨⟨_, C⟩, fun h ↦ C.isPicIn h ?_,
+    (codedOrder_mem hκ hs) L.isOrderOn Q).mpr ⟨⟨_, C⟩, C.transfersPic ?_,
       fun h ↦ FarRelationRows.totallyProper_of_copy C h ?_⟩⟩ <;>
   · rw [hP]
     exact fun θ K₁ K₂ h H _ h2 _ h3 _ ↦ definable_copy hκ hs L H h2 h3
@@ -242,5 +252,21 @@ theorem exists_large (hκ : κ ∈ V) (hpair : ∀ a ∈ κ, ∀ b ∈ κ, ZFSet
     have hμV := trans hl hμ
     exact hasInjectionIn_trans (tc_mem hxV) hμV hκ hi
       (hasInjectionIn_trans hμV hν hκ (hasInjectionIn_of_mem_cardSuccIn hν hμ) hνκ)
+
+/-- A listing of a forcing is small as soon as its set of conditions is small. -/
+theorem tc_injection {l : ZFSet.{u}} (hl : l ∈ V) (hr : IsRegularCardinalIn V l)
+    (hω : ZFSet.omega ∈ l) (hlt : ∀ x ∈ heredCardLtIn V l, HasInjectionIn V (tc x) κ)
+    {Q : ForcingPoset V} (hP : Q.P ∈ heredCardLtIn V l) :
+    HasInjectionIn V (tc ({code Q} : ZFSet.{u})) κ := by
+  have hle : Q.le ∈ heredCardLtIn V l := subset_mem_heredCardLtIn_of_mem hl hr.1
+    Q.le_mem (prod_mem_heredCardLtIn hl hr hω hP hP) Q.le_subset
+  have ho := heredCardLtIn_isTransitive hl hr.1 _ hP Q.one_mem_P
+  have hn (n : ℕ) : zfNat.{u} n ∈ heredCardLtIn V l :=
+    heredCardLtIn_isTransitive hl hr.1 _ (omega_mem_heredCardLtIn hl hr.1 hω) (zfNat_mem_omega n)
+  have hp {a b : ZFSet.{u}} (ha : a ∈ heredCardLtIn V l) (hb : b ∈ heredCardLtIn V l) :
+      ZFSet.pair a b ∈ heredCardLtIn V l := pair_mem_heredCardLtIn hl hr hω ha hb
+  exact hlt _ (singleton_mem_heredCardLtIn hl hr hω (insert_mem_heredCardLtIn hl hr hω
+    (hp (hn 0) hP) (insert_mem_heredCardLtIn hl hr hω (hp (hn 1) hle)
+      (singleton_mem_heredCardLtIn hl hr hω (hp (hn 2) ho)))))
 
 end TopologyByExample.Forcing.PointProduct.FreeCopy

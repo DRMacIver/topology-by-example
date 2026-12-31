@@ -6,15 +6,17 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Order.Filter.AtTopBot.Basic
-public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
 # Coding a subset of a sparse almost disjoint family
 
 Consider sets `B i` of natural numbers for `i < ω₁`, decreasing modulo finite sets and such that
-the gaps of some `B i` eventually exceed any given function, and infinite sets `A i`, almost
+for each function there are arbitrarily late cuts in one row `B i` whose next point exceeds the
+function at the cut. In the rapid case all sufficiently late points of that row work as cuts.
+Take infinite sets `A i`, almost
 contained in `B i` and almost disjoint from the later `B j`. For `Y ⊆ ω₁` consider the finite
 modifications of partial functions from `ω` to `2` whose domain is almost disjoint from some `B i`
 and which on each `A i` are almost equal to `1` if `i ∈ Y` and to `0` otherwise. Forcing with
@@ -24,8 +26,8 @@ The partial functions are represented by sets of finite binary sequences. A code
 sequence to each pair `(k, b)`, and a function is represented by the set of all sequences except
 those attached to the pairs in its graph.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -68,16 +70,53 @@ def IsCode (e : ZFSet.{u}) : Prop :=
     ∀ s ∈ rndBinSeqs.{u}, ZFSet.pair k (ZFSet.pair b s) ∈ e → ZFSet.pair l (ZFSet.pair c s) ∈ e →
       k = l ∧ b = c
 
+/-- The frequency of gaps needed in the tower. -/
+inductive GapDemand where
+  /-- Every sufficiently late point of a suitable row works. -/
+  | rapid
+  /-- A suitable row has arbitrarily late cuts. -/
+  | unbounded
+
+/-- The point of the row following a cut `x` must exceed `g(x)`. -/
+def GapDemand.gaps (d : GapDemand) (B i g : ZFSet.{u}) (w : ZFSet.{u} := ZFSet.omega) : Prop :=
+  let good := fun x ↦ ∀ y ∈ w, ZFSet.pair i y ∈ B → x ∈ y →
+    ∀ z ∈ w, ZFSet.pair x z ∈ g → z ∈ y
+  match d with
+  | .rapid => ∃ m ∈ w, ∀ x ∈ w, m ⊆ x → ZFSet.pair i x ∈ B → good x
+  | .unbounded => ∀ m ∈ w, ∃ x ∈ w, m ⊆ x ∧ good x
+
 /-- The rows of `B` form a tower with arbitrarily large gaps, and the rows of `A` lie in the
 successive differences. -/
-def IsTower (V : Set ZFSet.{u}) (I B A : ZFSet.{u}) : Prop :=
+def IsTower (V : Set ZFSet.{u}) (I B A : ZFSet.{u}) (d : GapDemand := .rapid) : Prop :=
   (∀ i ∈ I, ∀ j ∈ i, Ev fun k ↦ ZFSet.pair i k ∈ B → ZFSet.pair j k ∈ B) ∧
   (∀ i ∈ I, Ev fun k ↦ ZFSet.pair i k ∈ A → ZFSet.pair i k ∈ B) ∧
   (∀ i ∈ I, ∀ j ∈ i, Ev fun k ↦ ZFSet.pair j k ∈ A → ZFSet.pair i k ∉ B) ∧
   (∀ i ∈ I, ∀ m ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u}, m ⊆ k ∧ ZFSet.pair i k ∈ A) ∧
-  ∀ g ∈ V, ZFSet.IsFunc ZFSet.omega ZFSet.omega g → ∃ i ∈ I, Ev fun x ↦ ZFSet.pair i x ∈ B →
-    ∀ y ∈ ZFSet.omega.{u}, ZFSet.pair i y ∈ B → x ∈ y → ∀ z ∈ ZFSet.omega.{u},
-      ZFSet.pair x z ∈ g → z ∈ y
+  ∀ g ∈ V, ZFSet.IsFunc ZFSet.omega ZFSet.omega g → ∃ i ∈ I, d.gaps B i g
+
+/-- Either gap condition suffices for finding a single late cut. -/
+theorem IsTower.cuts {V : Set ZFSet.{u}} {I B A i g : ZFSet.{u}} {d : GapDemand}
+    (h : IsTower V I B A d) (hi : i ∈ I) (hgap : d.gaps B i g) :
+    GapDemand.unbounded.gaps B i g := by
+  cases d with
+  | unbounded => exact hgap
+  | rapid =>
+    intro m hm
+    obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
+    obtain ⟨k, hk⟩ := Filter.eventually_atTop.mp ((ev_iff.mp (h.2.1 i hi)).and
+      (ev_iff.mp hgap))
+    obtain ⟨x, hx, hmx, hxA⟩ := h.2.2.2.1 i hi _ (zfNat_mem_omega (max m k))
+    obtain ⟨x, rfl⟩ := mem_omega_iff.mp hx
+    have hmx := zfNat_subset_iff.mp hmx
+    exact ⟨_, zfNat_mem_omega x, zfNat_subset_iff.mpr (by omega),
+      (hk x (by omega)).2 ((hk x (by omega)).1 hxA)⟩
+
+/-- A tower with either frequency of gaps has unbounded gaps. -/
+theorem IsTower.unbounded {V : Set ZFSet.{u}} {I B A : ZFSet.{u}} {d : GapDemand}
+    (h : IsTower V I B A d) : IsTower V I B A .unbounded := by
+  refine ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, fun g hg hgf ↦ ?_⟩
+  obtain ⟨i, hi, hgap⟩ := h.2.2.2.2 g hg hgf
+  exact ⟨i, hi, h.cuts hi hgap⟩
 
 /-- The set `T` represents a partial function which codes the predicate `y`. -/
 def IsCoding (I B A e : ZFSet.{u}) (y : ZFSet.{u} → Prop) (T : ZFSet.{u}) : Prop :=
@@ -166,20 +205,22 @@ theorem definable_isCoding (hI : I ∈ V) (hB : B ∈ V) (hA : A ∈ V) (he : e 
 end Trees
 
 /-- The conditions: the set of all sequences, and the coding conditions if the rows form a tower. -/
-def IsCond (V : Set ZFSet.{u}) (I B A e : ZFSet.{u}) (y : ZFSet.{u} → Prop) (T : ZFSet.{u}) :
-    Prop :=
-  T = rndBinSeqs.{u} ∨ (IsCode e ∧ IsTower V I B A) ∧ IsCoding I B A e y T
+def IsCond (V : Set ZFSet.{u}) (I B A e : ZFSet.{u}) (y : ZFSet.{u} → Prop) (T : ZFSet.{u})
+    (d : GapDemand := .rapid) : Prop :=
+  T = rndBinSeqs.{u} ∨ (IsCode e ∧ IsTower V I B A d) ∧ IsCoding I B A e y T
 
 /-- The set of conditions. -/
-def codeP (V : Set ZFSet.{u}) [TransitiveModel V] (I B A e Y : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (IsCond V I B A e (· ∈ Y)) (powersetIn V rndBinSeqs.{u})
+def codeP (V : Set ZFSet.{u}) [TransitiveModel V] (I B A e Y : ZFSet.{u})
+    (d : GapDemand := .rapid) : ZFSet.{u} :=
+  ZFSet.sep (fun T ↦ IsCond V I B A e (· ∈ Y) T d) (powersetIn V rndBinSeqs.{u})
 
 section Poset
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {I B A e Y S T : ZFSet.{u}}
+  {d : GapDemand}
 
 /-- The members of the set of conditions. -/
-theorem mem_codeP : T ∈ codeP V I B A e Y ↔ T ∈ V ∧ IsCond V I B A e (· ∈ Y) T := by
+theorem mem_codeP : T ∈ codeP V I B A e Y d ↔ T ∈ V ∧ IsCond V I B A e (· ∈ Y) T d := by
   refine ZFSet.mem_sep.trans ⟨fun h ↦ ⟨((mem_powersetIn rndBinSeqs_mem).mp h.1).1, h.2⟩,
     fun h ↦ ⟨(mem_powersetIn rndBinSeqs_mem).mpr ⟨h.1, ?_⟩, h.2⟩⟩
   rcases h.2 with rfl | h
@@ -187,8 +228,8 @@ theorem mem_codeP : T ∈ codeP V I B A e Y ↔ T ∈ V ∧ IsCond V I B A e (·
   · exact h.2.1
 
 /-- The set of conditions belongs to the model. -/
-theorem codeP_mem (hI : I ∈ V) (hB : B ∈ V) (hA : A ∈ V) (he : e ∈ V) (hY : Y ∈ V) :
-    codeP V I B A e Y ∈ V := by
+theorem codeP_mem (hI : I ∈ V) (hB : B ∈ V) (hA : A ∈ V) (he : e ∈ V) (hY : Y ∈ V)
+    (d : GapDemand := .rapid) : codeP V I B A e Y d ∈ V := by
   have hr := rndBinSeqs_mem (M := V)
   have h := definable_isCoding (y := (· ∈ Y)) hI hB hA he (by zfdef)
   refine sep_mem_of_definable ?_ (powersetIn_mem hr)
@@ -196,19 +237,19 @@ theorem codeP_mem (hI : I ∈ V) (hB : B ∈ V) (hA : A ∈ V) (he : e ∈ V) (h
   zfdef [h]
 
 /-- Conditions consist of finite binary sequences. -/
-theorem codeP_subset (h : T ∈ codeP V I B A e Y) : T ⊆ rndBinSeqs.{u} :=
+theorem codeP_subset (h : T ∈ codeP V I B A e Y d) : T ⊆ rndBinSeqs.{u} :=
   ((mem_powersetIn rndBinSeqs_mem).mp (ZFSet.mem_sep.mp h).1).2
 
 /-- The forcing which codes the set `Y`. -/
 def codePoset (V : Set ZFSet.{u}) [TransitiveModel V] (hI : I ∈ V) (hB : B ∈ V) (hA : A ∈ V)
-    (he : e ∈ V) (hY : Y ∈ V) : ForcingPoset V :=
-  .ofInclusion (codeP_mem hI hB hA he hY) (mem_codeP.mpr ⟨rndBinSeqs_mem, .inl rfl⟩)
+    (he : e ∈ V) (hY : Y ∈ V) (d : GapDemand := .rapid) : ForcingPoset V :=
+  .ofInclusion (codeP_mem hI hB hA he hY d) (mem_codeP.mpr ⟨rndBinSeqs_mem, .inl rfl⟩)
     fun _ ↦ codeP_subset
 
 /-- The order of the coding forcing. -/
 theorem codePoset_le {hI : I ∈ V} {hB : B ∈ V} {hA : A ∈ V} {he : e ∈ V} {hY : Y ∈ V}
-    {s t : ZFSet.{u}} : (codePoset V hI hB hA he hY).Le s t ↔
-      s ∈ codeP V I B A e Y ∧ t ∈ codeP V I B A e Y ∧ s ⊆ t :=
+    {s t : ZFSet.{u}} : (codePoset V hI hB hA he hY d).Le s t ↔
+      s ∈ codeP V I B A e Y d ∧ t ∈ codeP V I B A e Y d ∧ s ⊆ t :=
   ForcingPoset.ofInclusion_le
 
 end Poset

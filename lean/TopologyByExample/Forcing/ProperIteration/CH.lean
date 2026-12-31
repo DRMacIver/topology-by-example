@@ -19,8 +19,8 @@ below `ω₂`.
 The argument adapts the proof for iterands with few conditions written by Codex (OpenAI's AI
 model) under the direction of David R. MacIver.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -38,11 +38,11 @@ theorem AllPic.isProper_stage {κ : ZFSet.{u}} {spec : CSIterSpec M κ} (h : All
     {α : ZFSet.{u}} (hα : α ∈ insert κ κ) : IsProperIn M.carrier (csIterPoset M spec hα) :=
   csIter_isProper_of_shelahIH spec hα (csIter_shelah_extension spec h.proper hα)
 
-/-- At a stage below `i` there is a condition which is generic for both submodels and forces the
-isomorphism to respect the generic filter. -/
-theorem Frame.exists_agree {spec : CSIterSpec M (aleph2In M.carrier)}
+/-- Assuming paired masters, at a stage below `i` there is a condition which is generic
+for both submodels and forces the isomorphism to respect the generic filter. -/
+theorem Frame.exists_agree_of_masters {spec : CSIterSpec M (aleph2In M.carrier)}
     {θ N₁ N₂ h i j α p : ZFSet.{u}} (F : Frame spec θ N₁ N₂ h i j)
-    (hprop : CSIterAllProper M spec) (hL : LiftsPic spec θ N₁ N₂ h i)
+    (hL : MasterFor spec N₁ h i)
     (hα : α ∈ aleph2In M.carrier) (hαi : α ∈ i) (hα₁ : α ∈ N₁) (hp : p ∈ csIterP M spec α)
     (hp₁ : p ∈ N₁) :
     ∃ r, (csIterPoset M spec (ZFSet.mem_insert_of_mem _ hα)).Le r p ∧
@@ -53,7 +53,7 @@ theorem Frame.exists_agree {spec : CSIterSpec M (aleph2In M.carrier)}
   have := M.model
   have hα' := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hα
   let P := csIterPoset M spec hα'
-  obtain ⟨r, hr, hg, hm⟩ := F.exists_master hprop hL (ZFSet.mem_insert_of_mem _ hαi) hα₁ hα
+  obtain ⟨r, hr, hg, hm⟩ := hL (ZFSet.mem_insert_of_mem _ hαi) hα₁ hα
     hp hp₁
   have hS₁ := F.stage₁ hα' hα₁
   have hf := F.fix_stage hαi hα₁
@@ -68,20 +68,33 @@ theorem Frame.exists_agree {spec : CSIterSpec M (aleph2In M.carrier)}
   have e₃ : apply h P.le = P.le := hf.2
   exact agree_of_moves (Q := P) (q := r) (G := K) F.iso e₁ e₂ e₃ hg hmv hK hrK a haP ha
 
-/-- A countable support iteration of length `ω₂` whose iterands are proper and satisfy the
-isomorphism condition in enough frames forces the continuum hypothesis at every stage below `ω₂`. -/
-theorem HasFrames.ch {spec : CSIterSpec M (aleph2In M.carrier)} (hS : HasFrames spec)
-    (hprop : CSIterAllProper M spec) {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier)
-    {G : Set ZFSet.{u}}
-    (hG : IsGeneric (csIterPoset M spec (ZFSet.mem_insert_of_mem _ hα)) G) :
+/-- At a stage below `i` there is a condition which is generic for both submodels and forces the
+isomorphism to respect the generic filter. -/
+theorem Frame.exists_agree {spec : CSIterSpec M (aleph2In M.carrier)}
+    {θ N₁ N₂ h i j α p : ZFSet.{u}} (F : Frame spec θ N₁ N₂ h i j)
+    (hprop : CSIterAllProper M spec) (hL : LiftsPic spec θ N₁ N₂ h i)
+    (hα : α ∈ aleph2In M.carrier) (hαi : α ∈ i) (hα₁ : α ∈ N₁) (hp : p ∈ csIterP M spec α)
+    (hp₁ : p ∈ N₁) :
+    ∃ r, (csIterPoset M spec (ZFSet.mem_insert_of_mem _ hα)).Le r p ∧
+      IsNGenericIn M.carrier (csIterPoset M spec (ZFSet.mem_insert_of_mem _ hα)) N₁ r ∧
+      IsNGenericIn M.carrier (csIterPoset M spec (ZFSet.mem_insert_of_mem _ hα)) N₂ r ∧
+      ∀ K, IsGeneric (csIterPoset M spec (ZFSet.mem_insert_of_mem _ hα)) K → r ∈ K →
+        ∀ a ∈ N₁, a ∈ csIterP M spec α → (a ∈ K ↔ apply h a ∈ K) :=
+  F.exists_agree_of_masters (fun {_ _} ↦ F.exists_master hprop hL) hα hαi hα₁ hp hp₁
+
+/-- Paired masters guarantee the continuum hypothesis at earlier stages once the
+first uncountable ordinal is preserved. -/
+theorem HasMasters.ch {spec : CSIterSpec M (aleph2In M.carrier)} (hS : HasMasters spec)
+    {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (csIterPoset M spec (ZFSet.mem_insert_of_mem _ hα)) G)
+    (h₁ : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier) :
     CHIn (M.extend _ hG).carrier := by
   have := M.model
   have hk : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hα' := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hα
   let P := csIterPoset M spec hα'
-  apply ch_of_no_injection M P (csIter_isProper_of_shelahIH spec hα'
-    (csIter_shelah_extension spec hprop hα')) hG
+  apply ch_of_no_injection_of_aleph1 M P hG h₁
   intro hinj
   obtain ⟨σ, hs, hn, p, hp, hdist⟩ := distinct_rows_name M P hG hk hinj
   obtain ⟨C, hc, hC, hd, he⟩ := mkFuncIn_mem (prod_mem hk hw)
@@ -98,7 +111,7 @@ theorem HasFrames.ch {spec : CSIterSpec M (aleph2In M.carrier)} (hS : HasFrames 
   obtain ⟨hs₁, hp₁, hα₁, hC₁⟩ := split F.iso.left h₁
   obtain ⟨hs₂, -, hα₂, hC₂⟩ := split F.iso.right h₂
   have hαi : α ∈ i := ((F.init α).mpr ⟨hα₂, hsub α hα₁ hα⟩).2
-  obtain ⟨r, hr, hg₁, hg₂, hag⟩ := F.exists_agree hprop hL hα hαi hα₁ hp hp₁
+  obtain ⟨r, hr, hg₁, hg₂, hag⟩ := F.exists_agree_of_masters hL hα hαi hα₁ hp hp₁
   have hS₁ := F.stage₁ hα' hα₁
   have hS₂ := F.stage₂ hα' hα₂
   obtain ⟨K, hK, hrK⟩ := exists_generic M P hr.mem_left
@@ -106,6 +119,16 @@ theorem HasFrames.ch {spec : CSIterSpec M (aleph2In M.carrier)} (hS : HasFrames 
     (rows_agree M P F.iso.mem F.iso.regular F.iso.omega hS₁.2.2 F.iso.left F.iso.right F.iso.iso
       F.fix hS₁.1 hS₁.2.1 hS₂.1 hS₂.2.1 hg₁ hg₂ hK hrK (hag K hK hrK)
       hn hs₁ hs₂ hC hC₁ hC₂ hd he F.left_mem F.map F.left F.right)
+
+/-- A countable support iteration of length `ω₂` whose iterands are proper and satisfy the
+isomorphism condition in enough frames forces the continuum hypothesis at every stage below `ω₂`. -/
+theorem HasFrames.ch {spec : CSIterSpec M (aleph2In M.carrier)} (hS : HasFrames spec)
+    (hprop : CSIterAllProper M spec) {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier)
+    {G : Set ZFSet.{u}}
+    (hG : IsGeneric (csIterPoset M spec (ZFSet.mem_insert_of_mem _ hα)) G) :
+    CHIn (M.extend _ hG).carrier :=
+  (hS.hasMasters hprop).ch hα hG (proper_preserves_aleph1 M _
+    (csIter_isProper_of_shelahIH spec _ (csIter_shelah_extension spec hprop _)) hG)
 
 /-- Over a model of the continuum hypothesis, a countable support iteration of length `ω₂` whose
 iterands satisfy the isomorphism condition forces the continuum hypothesis at every stage below

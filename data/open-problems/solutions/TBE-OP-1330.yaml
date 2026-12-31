@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1330
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.KalendaQSet.op1330
+forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+points: 30
+notes: >-
+  Kalenda's remarks in SPM Bulletin 12 already give this side under Martin's axiom and the
+  failure of CH: a partition as in the problem would refute the statement of TBE-OP-2630,
+  which holds under those axioms. The Lean proof follows that reduction in Model 7a. Label
+  the pieces by distinct points of a Q-set of size ℵ₁, supplied by Evgenii Pavlov's
+  StrongQSets. Every preimage has the Baire property, so the labelling is continuous on a
+  dense Gδ subspace, by a lemma of Lucas Wiman. The local constancy argument for TBE-OP-2630
+  then gives a nonempty relatively open set inside one fibre, which therefore cannot be
+  meagre. The source asks for the other side, the consistency of such a partition. That side
+  is not addressed here and needs large cardinals.

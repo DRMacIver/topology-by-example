@@ -112,7 +112,7 @@ theorem successor (hβ : β ∈ aleph2In M.carrier) (hg : b.Good β)
       ∃ ξ ∈ O, ∀ η ∈ O, ξ ∈ η → Hits A η (· ∈ x) := by
     have ht' : Narrow N A (aleph1In N) ∨ Traces (aleph1In N) B A ∧
         ∀ j q, ZFSet.pair j q ∈ Γ → Occurs F e q j := by rw [← h1]; exact ht
-    obtain ⟨ξ, hξ, h⟩ := hits_late hgen h1 hc he hB hA hΓ hs
+    obtain ⟨ξ, hξ, h⟩ := hits_late (N := N) hgen h1 hc he hB hA hΓ hs
       (ho.mono fun j hj ↦ (hm j hj).mp) ht'
     rw [← h1] at hξ h
     exact ⟨ξ, hξ, fun η hη hl ↦ (h η hη hl).mono fun j hj h ↦ ⟨h.1, (hm j hj).mpr h.2⟩⟩

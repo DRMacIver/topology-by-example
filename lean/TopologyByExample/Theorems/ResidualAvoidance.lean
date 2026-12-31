@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Topology.GDelta.Basic
 public import Mathlib.Topology.Connected.Clopen
+public import TopologyByExample.Theorems.PreconnectedSingletons
 import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Order.Filter.CountableInter
 
@@ -28,14 +29,6 @@ open Filter Set Topology
 namespace TopologyByExample
 
 variable {X : Type*} [TopologicalSpace X] [T1Space X]
-
-/-- No singleton can be open in a nontrivial connected T₁ space. -/
-theorem not_isOpen_singleton_of_preconnected [PreconnectedSpace X] [Nontrivial X]
-    (x : X) : ¬ IsOpen ({x} : Set X) := by
-  intro ho
-  have he := IsClopen.eq_univ ⟨isClosed_singleton, ho⟩ (singleton_nonempty x)
-  obtain ⟨y, hy⟩ := exists_ne x
-  exact hy (show y ∈ ({x} : Set X) by rw [he]; trivial)
 
 /-- A residual set avoids all points in a prescribed countable
 set if the ambient space has no isolated points. -/

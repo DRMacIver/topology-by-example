@@ -1,0 +1,11 @@
+problem_id: TBE-OP-0604
+resolution: proved
+date: '2026-12-29'
+contributor: Vadim
+agent: Codex
+model: GPT-6.2 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op0604_proved
+points: 180
+notes: The ultrafilter compactification of the natural numbers is infinite, extremally disconnected and zero-dimensional.
+  Mathematical construction developed with ChatGPT (GPT-6.3 Astra and GPT-6.2); formalization of these consequences
+  by GPT-6.2 under Vadim’s direction.

@@ -87,6 +87,10 @@ def test_paths():
     assert survey.layer(Path("lean/TopologyByExample/Wip/CW.lean")) == "work in progress"
     assert survey.layer(Path("lean/TopologyByExample.lean")) == "library"
     assert survey.module(Path("lean/HilbertSmith/TauCeti/X.lean")) == "TauCeti.X"
+    assert survey.module(Path("lean/Moise/DifferentialGeometry/Topology/X.lean")) == (
+        "DifferentialGeometry.Topology.X"
+    )
+    assert survey.module(Path("lean/ComplexDynamics/MLC/X.lean")) == "MLC.X"
     assert survey.module(Path("lean/OAI/A.lean")) == "OAI.A"
     assert survey.module(Path("lean/Textbooks/Engelking/X.lean")) == "Engelking.X"
 

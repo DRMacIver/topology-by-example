@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Antichains
 public import TopologyByExample.Forcing.Capture.Mixed.Marks.Promise
+public import TopologyByExample.Forcing.TreePoset.Main
 
 /-!
 # Pruning a conditional collection of tuples

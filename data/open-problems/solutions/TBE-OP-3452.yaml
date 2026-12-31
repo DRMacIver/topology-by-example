@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3452
+resolution: proved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp3452.proved
+points: 60
+notes: >-
+  Evaluation embeds each compact Hausdorff space into a space whose homeomorphisms are exactly
+  the right translations of a group.

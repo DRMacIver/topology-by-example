@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2834
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeWords.op2834
+points: 60
+notes: >-
+  The counterexample is countable. Test finite integral words by circle characters on ℓ¹,
+  residues on subsets of the naturals modulo powers of three, and total parity. The Baire
+  theorem bounds coefficients in any null sequence, and simultaneous vanishing of the
+  residue tests forces eventual triviality. Free limits of generators have powers tending to
+  a point outside the group, trivial in the character and residue coordinates but odd in the
+  parity coordinate. For each continuous homomorphism into a countably compact abelian
+  group, a cluster point of the corresponding powers lies over the missing point in the
+  closure of the graph. A product of such groups therefore cannot contain the group as a
+  closed subgroup.

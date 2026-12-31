@@ -1,7 +1,7 @@
 ---
 name: '$T_{1/2}$'
 aliases: ['T1/2']
-role: secondary
+role: main
 counted: false
 lean: (TopologyByExample.THalfSpace X)
 lean_invariant: TopologyByExample.THalfSpace.invariant

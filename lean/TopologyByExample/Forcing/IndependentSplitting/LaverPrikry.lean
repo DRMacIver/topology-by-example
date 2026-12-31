@@ -27,8 +27,8 @@ condition with first coordinate `t` forces into `S`. If a finite set works for `
 for the sets given by the immediate successors of `t`, with the exception of successors by
 elements of a member of `J`. All these exceptions are avoided by one condition.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -180,27 +180,210 @@ theorem strikes_iff (hi : IsIndexing O e) {W γ : ZFSet.{u}} (hW : W ⊆ O) (hγ
   by_contra hlt
   exact (h1 ζ (hW hζ) h2 (not_le.mp hlt)).2 hζ
 
+variable {C : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
+
 /-- Some condition with first coordinate `t` forces the elements of finite sets into the set with
 table `Y`, so that `K` works. -/
-private def Good (N : Set ZFSet.{u}) [TransitiveModel N] (e h F Y t K : ZFSet.{u}) : Prop :=
+def StemCover (N : Set ZFSet.{u}) [TransitiveModel N]
+    (C : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop) (F Y t K : ZFSet.{u}) : Prop :=
   ∀ β ∈ aleph1In N, ∃ T ∈ finSubsetsIn N (aleph1In N),
-    (∀ γ ∈ T, ∃ φ ∈ F, ZFSet.pair (ZFSet.pair t φ) γ ∈ Y) ∧ CovIn N (aleph1In N) e h K T β
+    (∀ γ ∈ T, ∃ φ ∈ F, ZFSet.pair (ZFSet.pair t φ) γ ∈ Y) ∧ C K T β
 
-private theorem definable_good (he : e ∈ N) (hh : h ∈ N) (hF : F ∈ N) (hY : Y ∈ N) :
-    Definable2 N (Good N e h F Y) := by
+private theorem definable_stemCover (hC : Definable3 N C) (hF : F ∈ N) (hY : Y ∈ N) :
+    Definable2 N (StemCover N C F Y) := by
   have hO := aleph1In_mem (M := N)
   have hFin := finSubsetsIn_mem hO
-  have hc := definable_covIn he hh
-  unfold Good
-  tvdef [hc]
+  unfold StemCover
+  tvdef [hC]
+
+/-- A finite set that works at a stem still works at its immediate successors outside
+one member of the ideal. The graph `f` records extensions of the stem by members of `X`. -/
+def KeepsStemCover (N : Set ZFSet.{u}) [TransitiveModel N]
+    (C : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop) (J F : ZFSet.{u}) : Prop :=
+  ∀ {Y}, Y ∈ N → (∀ p ∈ ZFSet.prod FS F, ∀ q ∈ ZFSet.prod FS F, ∀ i,
+    ZFSet.pair q p ∈ laverLe F → ZFSet.pair p i ∈ Y → ZFSet.pair q i ∈ Y) →
+    ∀ {K w X}, K ∈ finSubsetsIn N (aleph1In N) → w ∈ FS.{u} → StemCover N C F Y w K → X ∈ N →
+      (∀ k, k ∈ X ↔ k ∈ ZFSet.omega.{u} ∧ ¬ StemCover N C F Y (snoc w k) K) →
+      ∀ {f}, f ∈ N → (∀ k ∈ X, ZFSet.pair k (snoc w k) ∈ f) →
+        (∀ k v, ZFSet.pair k v ∈ f → v = snoc w k) → X ∈ J
+
+/-- Laver-Prikry forcing preserves any definable covering test that passes from a stem
+to almost all immediate successors. Both finite sets in the conclusion lie in the ground model. -/
+theorem IsGenExt.laver_cover
+    (hX : IsGenExt N N' (ZFSet.prod FS F) (laverLe F) H) (hH : ∃ G ∈ N', ∀ p, p ∈ G ↔ p ∈ H)
+    (hF : IsAssignments N J F) (hC : Definable3 N C) (hstep : KeepsStemCover N C J F)
+    (hc : ∀ {S}, S ∈ N → IsStationaryIn N S → ∃ K ∈ finSubsetsIn N (aleph1In N),
+      ∀ β ∈ aleph1In N, ∃ T ∈ finSubsetsIn N (aleph1In N), T ⊆ S ∧ C K T β) :
+    ∀ S ∈ N', IsStationaryIn N' S → ∃ K ∈ finSubsetsIn N (aleph1In N),
+      ∀ β ∈ aleph1In N, ∃ T ∈ finSubsetsIn N (aleph1In N), T ⊆ S ∧ C K T β := by
+  intro S hS hSs
+  have hO := aleph1In_mem (M := N)
+  have hw := omega_mem (M := N)
+  have hFin := finSubsetsIn_mem hO
+  have hFN := hF.mem
+  have hFS := FS_mem (N := N)
+  have h1 := hX.aleph1_eq
+  have hN := hX.subset_model
+  obtain ⟨G, hG, hGm⟩ := hH
+  obtain ⟨Y, hY, hT⟩ := hX.exists_table hS
+  have hgood := definable_stemCover hC hFN hY
+  -- finite sets which work at the finite sequences where this is possible
+  obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (M := N) (I := FS)
+    (B := finSubsetsIn N (aleph1In N)) (P := fun t K ↦
+      (∃ L ∈ finSubsetsIn N (aleph1In N), StemCover N C F Y t L) → StemCover N C F Y t K) hFS hFin
+    (by tvdef [hgood]) fun t _ ↦ by
+      by_cases h : ∃ L ∈ finSubsetsIn N (aleph1In N), StemCover N C F Y t L
+      · obtain ⟨L, hL, h2⟩ := h
+        exact ⟨L, hL, fun _ ↦ h2⟩
+      · obtain ⟨L, hL, -⟩ :=
+          exists_mem_finSubsetsIn hO (Set.finite_empty (α := ZFSet.{u})) fun _ h ↦ h.elim
+        exact ⟨L, hL, fun h' ↦ (h h').elim⟩
+  have hfF := isFunction_of_isFunc hff
+  have hfp {t K : ZFSet.{u}} (ht : t ∈ FS.{u}) : ZFSet.pair t K ∈ f ↔ K = apply f t :=
+    ⟨fun h ↦ (apply_eq_of_mem hfF h).symm, fun h ↦ h ▸ pair_apply_mem hfF
+      ((dom_eq_of_isFunc hff).symm ▸ ht)⟩
+  let sn := ZFSet.pairSep (fun z v ↦ ∃ r ∈ FS.{u}, ∃ k ∈ ZFSet.omega.{u}, z = ZFSet.pair r k ∧
+    v = snoc r k) (ZFSet.prod FS ZFSet.omega) FS
+  have hsn : sn ∈ N := pairSep_mem ((((PureDelta0.bex.{u} 2 (PureDelta0.bex 4
+    ((PureDelta0.isPair 1 0 2).and (PureDelta0.isSnoc 1 0 3)))).toDefinable2 (M := N)
+      [FS, ZFSet.omega] (by simp [hFS, hw])).of_iff fun _ _ ↦ Iff.rfl)) (prod_mem hFS hw) hFS
+  have hsnm {r k v : ZFSet.{u}} (hr : r ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u}) :
+      ZFSet.pair (ZFSet.pair r k) v ∈ sn ↔ v = snoc r k := by
+    refine pair_mem_pairSep.trans ⟨?_, ?_⟩
+    · rintro ⟨-, -, r', -, k', -, h2, h3⟩
+      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h2
+      exact h3
+    · rintro rfl
+      exact ⟨ZFSet.pair_mem_prod.mpr ⟨hr, hk⟩, snoc_mem_finSeqs hr hk, r, hr, k, hk, rfl, rfl⟩
+  -- the values to be avoided
+  let φs := ZFSet.pairSep (fun r k ↦ ∃ t ∈ FS.{u}, t ⊆ r ∧ ∃ K ∈ finSubsetsIn N (aleph1In N),
+    ZFSet.pair t K ∈ f ∧ StemCover N C F Y r K ∧ ∃ v ∈ FS.{u}, ZFSet.pair (ZFSet.pair r k) v ∈ sn ∧
+      ¬ StemCover N C F Y v K) FS ZFSet.omega
+  have hφsN : φs ∈ N := pairSep_mem (by tvdef [hgood]) hFS hw
+  have hφsm {t r k : ZFSet.{u}} (ht : t ∈ FS.{u}) (hr : r ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u})
+      (htr : t ⊆ r) (h2 : StemCover N C F Y r (apply f t)) (h3 : ZFSet.pair r k ∉ φs) :
+      StemCover N C F Y (snoc r k) (apply f t) := by
+    by_contra h4
+    exact h3 (pair_mem_pairSep.mpr ⟨hr, hk, t, ht, htr, _, apply_mem_codomain hff ht,
+      (hfp ht).mpr rfl, h2, _, snoc_mem_finSeqs hr hk, (hsnm hr hk).mpr rfl, h4⟩)
+  have hφs : φs ∈ F := by
+    refine (hF.mem_iff _).mpr ⟨hφsN, Filling.pairSep_subset, fun r hr ↦ ?_⟩
+    have hrN := trans hFS hr
+    let Bad (t : ZFSet.{u}) := ZFSet.sep (fun k ↦ StemCover N C F Y r (apply f t) ∧
+      ∃ v ∈ FS.{u}, ZFSet.pair (ZFSet.pair r k) v ∈ sn ∧
+        ¬ StemCover N C F Y v (apply f t)) ZFSet.omega
+    have hBad (t : ZFSet.{u}) (ht : t ∈ FS.{u}) : Bad t ∈ J := by
+      have hKF := apply_mem_codomain hff ht
+      have hKN := mem_of_mem_finSubsetsIn hO hKF
+      have hBN : Bad t ∈ N := sep_mem_of_definable (by tvdef [hgood]) hw
+      by_cases hg : StemCover N C F Y r (apply f t)
+      · refine hstep hY hT.mono hKF hr hg hBN (fun k ↦ ?_)
+          (f := ZFSet.pairSep (fun k v ↦ ZFSet.pair (ZFSet.pair r k) v ∈ sn) ZFSet.omega FS)
+          (pairSep_mem (by tvdef) hw hFS) (fun k hk ↦ ?_) fun k v hv ↦ ?_
+        · refine ZFSet.mem_sep.trans (and_congr_right fun hk ↦ ⟨fun ⟨_, v, _, h2, h3⟩ ↦
+            (hsnm hr hk).mp h2 ▸ h3, fun h2 ↦ ⟨hg, _, snoc_mem_finSeqs hr hk,
+              (hsnm hr hk).mpr rfl, h2⟩⟩)
+        · have hk := (ZFSet.mem_sep.mp hk).1
+          exact pair_mem_pairSep.mpr ⟨hk, snoc_mem_finSeqs hr hk, (hsnm hr hk).mpr rfl⟩
+        · obtain ⟨hk, -, h2⟩ := pair_mem_pairSep.mp hv
+          exact (hsnm hr hk).mp h2
+      · have : Bad t = ∅ := (ZFSet.eq_empty _).mpr fun k hk ↦ hg (ZFSet.mem_sep.mp hk).2.1
+        exact this ▸ hF.empty
+    refine hF.mem_of_finite (finite_initial hr) (f := Bad) (fun t ht ↦ hBad t ht.1)
+      (sep_mem_of_definable (by tvdef) hw) fun k hk ↦ ?_
+    obtain ⟨hk, hp⟩ := ZFSet.mem_sep.mp hk
+    obtain ⟨-, -, t, ht, htr, K, -, h2, h3⟩ := pair_mem_pairSep.mp hp
+    obtain rfl := (hfp ht).mp h2
+    exact ⟨t, ⟨ht, htr⟩, ZFSet.mem_sep.mpr ⟨hk, h3⟩⟩
+  have hle {s φ t ψ : ZFSet.{u}} := @pair_mem_laverLe F φ ψ s t
+  -- a condition which avoids these values
+  obtain ⟨p₁, hp₁, h2⟩ := hX.meets_dense (Φ := fun p ↦ ∃ t ∈ FS.{u}, ∃ φ ∈ F,
+    p = ZFSet.pair t φ ∧ φs ⊆ φ) (by tvdef) fun q hq ↦ by
+      obtain ⟨t, ht, φ, hφ, rfl⟩ := ZFSet.mem_prod.mp hq
+      have h3 := hF.union_mem hφ hφs
+      exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨ht, h3⟩, (hle ht h3 ht hφ).mpr (.of_subset fun z hz ↦
+        ZFSet.mem_union.mpr (.inl hz)), t, ht, _, h3, rfl, fun z hz ↦ ZFSet.mem_union.mpr (.inr hz)⟩
+  obtain ⟨t₁, ht₁, φ₁, hφ₁, rfl, hφ₁s⟩ := h2
+  -- a finite sequence for which stationarily many ordinals are forced into the set
+  have hFS' := hN hFS
+  have hFN' := hN hFN
+  have hY' := hN hY
+  have hL' := hN hX.R_mem
+  have hp₁' := hN (trans hX.P_mem (hX.subset _ hp₁))
+  have hcnt : IsCountableIn N' FS := isCountableIn_finSeqs_omega
+  obtain ⟨t₂, ht₂, hs₂⟩ := hSs.press_countable hS hFS' hcnt (R := fun t γ ↦ ∃ φ ∈ F,
+    ZFSet.pair t φ ∈ G ∧ ZFSet.pair (ZFSet.pair t φ) (ZFSet.pair t₁ φ₁) ∈ laverLe F ∧
+      ZFSet.pair (ZFSet.pair t φ) γ ∈ Y) (by tvdef) fun γ hγ ↦ by
+      have hγ1 := h1 ▸ hSs.1 hγ
+      obtain ⟨q, hq, hqY⟩ := (hT.mem_iff γ hγ1).mp hγ
+      obtain ⟨r, hr, h3, h4⟩ := hX.directed q hq _ hp₁
+      have hrP := hX.subset r hr
+      have h5 := hT.mono q (hX.subset q hq) r hrP γ h3 hqY
+      obtain ⟨t, ht, φ, hφ, rfl⟩ := ZFSet.mem_prod.mp hrP
+      exact ⟨t, ht, φ, hφ, (hGm _).mpr hr, h4, h5⟩
+  have ht₂N := trans hFS ht₂
+  obtain ⟨γ₀, hγ₀, -⟩ := hs₂.2 _ aleph1In_mem ⟨fun _ h ↦ h, fun α hα ↦
+    ⟨_, succ_mem_aleph1 hα, ZFSet.mem_insert _ _⟩, fun α hα _ _ ↦ hα⟩
+  obtain ⟨-, φ₂, hφ₂, hp₂, hle₂, -⟩ := ZFSet.mem_sep.mp hγ₀
+  have hp₂ := (hGm _).mp hp₂
+  have hle₂ := (hle ht₂ hφ₂ ht₁ hφ₁).mp hle₂
+  have hK := apply_mem_codomain hff ht₂
+  have hKN := mem_of_mem_finSubsetsIn hO hK
+  have hg₂ : StemCover N C F Y t₂ (apply f t₂) := by
+    refine hfs t₂ ht₂ ?_
+    obtain ⟨K, hK, hw⟩ := hc
+      (S := ZFSet.sep (fun γ ↦ ∃ φ ∈ F, ZFSet.pair (ZFSet.pair t₂ φ) γ ∈ Y) (aleph1In N))
+      (sep_mem_of_definable (by tvdef) hO) (isStationaryIn_down hN h1 hs₂ (fun γ hγ ↦ by
+        have hγ1 := h1 ▸ hs₂.1 hγ
+        obtain ⟨-, φ, hφ, -, -, h3⟩ := ZFSet.mem_sep.mp hγ
+        exact ZFSet.mem_sep.mpr ⟨hγ1, φ, hφ, h3⟩) ZFSet.sep_subset)
+    exact ⟨K, hK, fun β hβ ↦ let ⟨T, hT, hTS, h3⟩ := hw β hβ
+      ⟨T, hT, fun γ hγ ↦ (ZFSet.mem_sep.mp (hTS hγ)).2, h3⟩⟩
+  have hgt {t φ : ZFSet.{u}} (ht : t ∈ FS.{u}) (hal : ALe t φ t₂ φ₂) :
+      StemCover N C F Y t (apply f t₂) := by
+    have h3 : t₂ ⊆ t → (∀ r ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u}, t₂ ⊆ r → snoc r k ⊆ t →
+        ZFSet.pair r k ∉ φ₂) → StemCover N C F Y t (apply f t₂) := by
+      refine fs_induction (Q := fun t ↦ t₂ ⊆ t → (∀ r ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u}, t₂ ⊆ r →
+        snoc r k ⊆ t → ZFSet.pair r k ∉ φ₂) → StemCover N C F Y t (apply f t₂)) (fun h3 _ ↦ ?_)
+        (fun r hr k hk ih h3 h4 ↦ ?_) ht
+      · have : t₂ = ∅ := (ZFSet.eq_empty _).mpr fun x hx ↦ ZFSet.notMem_empty x (h3 hx)
+        rw [this] at hg₂ ⊢
+        exact hg₂
+      · rcases (subset_snoc_iff ht₂ hr hk).mp h3 with h5 | h5
+        · exact h5 ▸ hg₂
+        · exact hφsm ht₂ hr hk h5 (ih h5 fun r' hr' k' hk' h6 h7 ↦
+            h4 r' hr' k' hk' h6 (h7.trans (subset_snoc r k)))
+              fun h6 ↦ h4 r hr k hk h5 (fun _ h ↦ h) (hle₂.2.1 (hφ₁s h6))
+    exact h3 hal.1 hal.2.2
+  refine ⟨apply f t₂, hK, fun β hβ ↦ ?_⟩
+  have hβN := trans hO hβ
+  suffices h : ∃ q ∈ H, ∃ T ∈ finSubsetsIn N (aleph1In N),
+      (∀ γ ∈ T, ZFSet.pair q γ ∈ Y) ∧ C (apply f t₂) T β by
+    obtain ⟨q, hq, T, hTf, h3, h4⟩ := h
+    exact ⟨T, hTf, fun γ hγ ↦ (hT.mem_iff γ (subset_of_mem_finSubsetsIn hO hTf hγ)).mpr
+      ⟨q, hq, h3 γ hγ⟩, h4⟩
+  refine (hX.meets_below (Φ := fun q ↦ ∃ T ∈ finSubsetsIn N (aleph1In N),
+    (∀ γ ∈ T, ZFSet.pair q γ ∈ Y) ∧ C (apply f t₂) T β)
+    (by tvdef [hC, DefTerm.apply]) hp₂ (fun q hq hqp ↦ ?_)).imp
+      fun _ h ↦ ⟨h.1, h.2.2⟩
+  obtain ⟨t, ht, φ, hφ, rfl⟩ := ZFSet.mem_prod.mp hq
+  obtain ⟨T, hTf, h3, h4⟩ := hgt ht ((hle ht hφ ht₂ hφ₂).mp hqp) β hβ
+  choose! g hgF hgY using h3
+  obtain ⟨ψ, hψ, h5, h6⟩ := hF.exists_finite_union (finite_of_mem_finSubsetsIn hO hTf) (f :=
+    g) hgF hφ
+  have hψP := ZFSet.pair_mem_prod.mpr ⟨ht, hψ⟩
+  exact ⟨_, hψP, (hle ht hψ ht hφ).mpr (.of_subset h5), T, hTf, fun γ hγ ↦
+    hT.mono _ (ZFSet.pair_mem_prod.mpr ⟨ht, hgF γ hγ⟩) _ hψP γ
+      ((hle ht hψ ht (hgF γ hγ)).mpr (.of_subset (h6 γ hγ))) (hgY γ hγ), h4⟩
 
 /-- If `K` works at a finite sequence, then it works at almost all immediate successors. -/
 private theorem one_step (hF : IsAssignments N J F) (hpos : HasPositiveLimits N e h J)
     (hi : IsIndexing (aleph1In N) e) (he : e ∈ N) (hh : h ∈ N) (hY : Y ∈ N)
     (hmono : ∀ p ∈ ZFSet.prod FS F, ∀ q ∈ ZFSet.prod FS F, ∀ i, ZFSet.pair q p ∈ laverLe F →
       ZFSet.pair p i ∈ Y → ZFSet.pair q i ∈ Y) {K X : ZFSet.{u}}
-    (hK : K ∈ N) (hw : w ∈ FS.{u}) (hg : Good N e h F Y w K) (hX : X ∈ N)
-    (hXm : ∀ k, k ∈ X ↔ k ∈ ZFSet.omega.{u} ∧ ¬ Good N e h F Y (snoc w k) K)
+    (hK : K ∈ N) (hw : w ∈ FS.{u}) (hg : StemCover N (CovIn N (aleph1In N) e h) F Y w K)
+    (hX : X ∈ N) (hXm : ∀ k, k ∈ X ↔ k ∈ ZFSet.omega.{u} ∧
+      ¬ StemCover N (CovIn N (aleph1In N) e h) F Y (snoc w k) K)
     {f : ZFSet.{u}} (hf : f ∈ N) (hfm : ∀ k ∈ X, ZFSet.pair k (snoc w k) ∈ f)
     (hfu : ∀ k v, ZFSet.pair k v ∈ f → v = snoc w k) : X ∈ J := by
   by_contra hXJ
@@ -220,7 +403,7 @@ private theorem one_step (hF : IsAssignments N J F) (hpos : HasPositiveLimits N 
     hX hPO (by unfold HitsAt; tvdef) fun k hk ↦ by
       have hng := ((hXm k).mp hk).2
       have hsnN := trans hFS (hsn hk)
-      unfold Good at hng
+      unfold StemCover at hng
       push Not at hng
       obtain ⟨β, hβ, hn⟩ := hng
       obtain ⟨W, hW, hW1, hWt, hβW, hWK, hWS⟩ := exists_trace hi he hh hK
@@ -279,160 +462,17 @@ theorem IsGenExt.laver_stationaryCoveringIn
     (hF : IsAssignments N J F) (hpos : HasPositiveLimits N e h J)
     (hi : IsIndexing (aleph1In N) e) (he : e ∈ N) (hh : h ∈ N)
     (hc : StationaryCoveringIn N e h) : StationaryCoveringIn N' e h := by
+  have hstep : KeepsStemCover N (CovIn N (aleph1In N) e h) J F := by
+    intro Y hY hm K w X hK hw hg hX hXm f hf hfm hfu
+    exact one_step hF hpos hi he hh hY hm (mem_of_mem_finSubsetsIn aleph1In_mem hK)
+      hw hg hX hXm hf hfm hfu
   intro S hS hSs
-  have hO := aleph1In_mem (M := N)
-  have hw := omega_mem (M := N)
-  have hFin := finSubsetsIn_mem hO
-  have hFN := hF.mem
-  have hFS := FS_mem (N := N)
-  have h1 := hX.aleph1_eq
-  have hN := hX.subset_model
-  obtain ⟨G, hG, hGm⟩ := hH
-  obtain ⟨Y, hY, hT⟩ := hX.exists_table hS
-  have hgood := definable_good he hh hFN hY
-  -- finite sets which work at the finite sequences where this is possible
-  obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (M := N) (I := FS)
-    (B := finSubsetsIn N (aleph1In N)) (P := fun t K ↦
-      (∃ L ∈ finSubsetsIn N (aleph1In N), Good N e h F Y t L) → Good N e h F Y t K) hFS hFin
-    (by tvdef [hgood]) fun t _ ↦ by
-      by_cases h : ∃ L ∈ finSubsetsIn N (aleph1In N), Good N e h F Y t L
-      · obtain ⟨L, hL, h2⟩ := h
-        exact ⟨L, hL, fun _ ↦ h2⟩
-      · obtain ⟨L, hL, -⟩ :=
-          exists_mem_finSubsetsIn hO (Set.finite_empty (α := ZFSet.{u})) fun _ h ↦ h.elim
-        exact ⟨L, hL, fun h' ↦ (h h').elim⟩
-  have hfF := isFunction_of_isFunc hff
-  have hfp {t K : ZFSet.{u}} (ht : t ∈ FS.{u}) : ZFSet.pair t K ∈ f ↔ K = apply f t :=
-    ⟨fun h ↦ (apply_eq_of_mem hfF h).symm, fun h ↦ h ▸ pair_apply_mem hfF
-      ((dom_eq_of_isFunc hff).symm ▸ ht)⟩
-  let sn := ZFSet.pairSep (fun z v ↦ ∃ r ∈ FS.{u}, ∃ k ∈ ZFSet.omega.{u}, z = ZFSet.pair r k ∧
-    v = snoc r k) (ZFSet.prod FS ZFSet.omega) FS
-  have hsn : sn ∈ N := pairSep_mem ((((PureDelta0.bex.{u} 2 (PureDelta0.bex 4
-    ((PureDelta0.isPair 1 0 2).and (PureDelta0.isSnoc 1 0 3)))).toDefinable2 (M := N)
-      [FS, ZFSet.omega] (by simp [hFS, hw])).of_iff fun _ _ ↦ Iff.rfl)) (prod_mem hFS hw) hFS
-  have hsnm {r k v : ZFSet.{u}} (hr : r ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u}) :
-      ZFSet.pair (ZFSet.pair r k) v ∈ sn ↔ v = snoc r k := by
-    refine pair_mem_pairSep.trans ⟨?_, ?_⟩
-    · rintro ⟨-, -, r', -, k', -, h2, h3⟩
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h2
-      exact h3
-    · rintro rfl
-      exact ⟨ZFSet.pair_mem_prod.mpr ⟨hr, hk⟩, snoc_mem_finSeqs hr hk, r, hr, k, hk, rfl, rfl⟩
-  -- the values to be avoided
-  let φs := ZFSet.pairSep (fun r k ↦ ∃ t ∈ FS.{u}, t ⊆ r ∧ ∃ K ∈ finSubsetsIn N (aleph1In N),
-    ZFSet.pair t K ∈ f ∧ Good N e h F Y r K ∧ ∃ v ∈ FS.{u}, ZFSet.pair (ZFSet.pair r k) v ∈ sn ∧
-      ¬ Good N e h F Y v K) FS ZFSet.omega
-  have hφsN : φs ∈ N := pairSep_mem (by tvdef [hgood]) hFS hw
-  have hφsm {t r k : ZFSet.{u}} (ht : t ∈ FS.{u}) (hr : r ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u})
-      (htr : t ⊆ r) (h2 : Good N e h F Y r (apply f t)) (h3 : ZFSet.pair r k ∉ φs) :
-      Good N e h F Y (snoc r k) (apply f t) := by
-    by_contra h4
-    exact h3 (pair_mem_pairSep.mpr ⟨hr, hk, t, ht, htr, _, apply_mem_codomain hff ht,
-      (hfp ht).mpr rfl, h2, _, snoc_mem_finSeqs hr hk, (hsnm hr hk).mpr rfl, h4⟩)
-  have hφs : φs ∈ F := by
-    refine (hF.mem_iff _).mpr ⟨hφsN, Filling.pairSep_subset, fun r hr ↦ ?_⟩
-    have hrN := trans hFS hr
-    let Bad (t : ZFSet.{u}) := ZFSet.sep (fun k ↦ Good N e h F Y r (apply f t) ∧
-      ∃ v ∈ FS.{u}, ZFSet.pair (ZFSet.pair r k) v ∈ sn ∧ ¬ Good N e h F Y v (apply f t)) ZFSet.omega
-    have hBad (t : ZFSet.{u}) (ht : t ∈ FS.{u}) : Bad t ∈ J := by
-      have hKF := apply_mem_codomain hff ht
-      have hKN := mem_of_mem_finSubsetsIn hO hKF
-      have hBN : Bad t ∈ N := sep_mem_of_definable (by tvdef [hgood]) hw
-      by_cases hg : Good N e h F Y r (apply f t)
-      · refine one_step hF hpos hi he hh hY hT.mono hKN hr hg hBN (fun k ↦ ?_)
-          (f := ZFSet.pairSep (fun k v ↦ ZFSet.pair (ZFSet.pair r k) v ∈ sn) ZFSet.omega FS)
-          (pairSep_mem (by tvdef) hw hFS) (fun k hk ↦ ?_) fun k v hv ↦ ?_
-        · refine ZFSet.mem_sep.trans (and_congr_right fun hk ↦ ⟨fun ⟨_, v, _, h2, h3⟩ ↦
-            (hsnm hr hk).mp h2 ▸ h3, fun h2 ↦ ⟨hg, _, snoc_mem_finSeqs hr hk,
-              (hsnm hr hk).mpr rfl, h2⟩⟩)
-        · have hk := (ZFSet.mem_sep.mp hk).1
-          exact pair_mem_pairSep.mpr ⟨hk, snoc_mem_finSeqs hr hk, (hsnm hr hk).mpr rfl⟩
-        · obtain ⟨hk, -, h2⟩ := pair_mem_pairSep.mp hv
-          exact (hsnm hr hk).mp h2
-      · have : Bad t = ∅ := (ZFSet.eq_empty _).mpr fun k hk ↦ hg (ZFSet.mem_sep.mp hk).2.1
-        exact this ▸ hF.empty
-    refine hF.mem_of_finite (finite_initial hr) (f := Bad) (fun t ht ↦ hBad t ht.1)
-      (sep_mem_of_definable (by tvdef) hw) fun k hk ↦ ?_
-    obtain ⟨hk, hp⟩ := ZFSet.mem_sep.mp hk
-    obtain ⟨-, -, t, ht, htr, K, -, h2, h3⟩ := pair_mem_pairSep.mp hp
-    obtain rfl := (hfp ht).mp h2
-    exact ⟨t, ⟨ht, htr⟩, ZFSet.mem_sep.mpr ⟨hk, h3⟩⟩
-  have hle {s φ t ψ : ZFSet.{u}} := @pair_mem_laverLe F φ ψ s t
-  -- a condition which avoids these values
-  obtain ⟨p₁, hp₁, h2⟩ := hX.meets_dense (Φ := fun p ↦ ∃ t ∈ FS.{u}, ∃ φ ∈ F,
-    p = ZFSet.pair t φ ∧ φs ⊆ φ) (by tvdef) fun q hq ↦ by
-      obtain ⟨t, ht, φ, hφ, rfl⟩ := ZFSet.mem_prod.mp hq
-      have h3 := hF.union_mem hφ hφs
-      exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨ht, h3⟩, (hle ht h3 ht hφ).mpr (.of_subset fun z hz ↦
-        ZFSet.mem_union.mpr (.inl hz)), t, ht, _, h3, rfl, fun z hz ↦ ZFSet.mem_union.mpr (.inr hz)⟩
-  obtain ⟨t₁, ht₁, φ₁, hφ₁, rfl, hφ₁s⟩ := h2
-  -- a finite sequence for which stationarily many ordinals are forced into the set
-  have hFS' := hN hFS
-  have hFN' := hN hFN
-  have hY' := hN hY
-  have hL' := hN hX.R_mem
-  have hp₁' := hN (trans hX.P_mem (hX.subset _ hp₁))
-  have hcnt : IsCountableIn N' FS := isCountableIn_finSeqs_omega
-  obtain ⟨t₂, ht₂, hs₂⟩ := hSs.press_countable hS hFS' hcnt (R := fun t γ ↦ ∃ φ ∈ F,
-    ZFSet.pair t φ ∈ G ∧ ZFSet.pair (ZFSet.pair t φ) (ZFSet.pair t₁ φ₁) ∈ laverLe F ∧
-      ZFSet.pair (ZFSet.pair t φ) γ ∈ Y) (by tvdef) fun γ hγ ↦ by
-      have hγ1 := h1 ▸ hSs.1 hγ
-      obtain ⟨q, hq, hqY⟩ := (hT.mem_iff γ hγ1).mp hγ
-      obtain ⟨r, hr, h3, h4⟩ := hX.directed q hq _ hp₁
-      have hrP := hX.subset r hr
-      have h5 := hT.mono q (hX.subset q hq) r hrP γ h3 hqY
-      obtain ⟨t, ht, φ, hφ, rfl⟩ := ZFSet.mem_prod.mp hrP
-      exact ⟨t, ht, φ, hφ, (hGm _).mpr hr, h4, h5⟩
-  have ht₂N := trans hFS ht₂
-  obtain ⟨γ₀, hγ₀, -⟩ := hs₂.2 _ aleph1In_mem ⟨fun _ h ↦ h, fun α hα ↦
-    ⟨_, succ_mem_aleph1 hα, ZFSet.mem_insert _ _⟩, fun α hα _ _ ↦ hα⟩
-  obtain ⟨-, φ₂, hφ₂, hp₂, hle₂, -⟩ := ZFSet.mem_sep.mp hγ₀
-  have hp₂ := (hGm _).mp hp₂
-  have hle₂ := (hle ht₂ hφ₂ ht₁ hφ₁).mp hle₂
-  have hK := apply_mem_codomain hff ht₂
-  have hKN := mem_of_mem_finSubsetsIn hO hK
-  have hg₂ : Good N e h F Y t₂ (apply f t₂) := by
-    refine hfs t₂ ht₂ ?_
-    obtain ⟨K, hK, hw⟩ := hc.exists_works hi
-      (S := ZFSet.sep (fun γ ↦ ∃ φ ∈ F, ZFSet.pair (ZFSet.pair t₂ φ) γ ∈ Y) (aleph1In N))
-      (sep_mem_of_definable (by tvdef) hO) (isStationaryIn_down hN h1 hs₂ (fun γ hγ ↦ by
-        have hγ1 := h1 ▸ hs₂.1 hγ
-        obtain ⟨-, φ, hφ, -, -, h3⟩ := ZFSet.mem_sep.mp hγ
-        exact ZFSet.mem_sep.mpr ⟨hγ1, φ, hφ, h3⟩) ZFSet.sep_subset)
-    exact ⟨K, hK, fun β hβ ↦ let ⟨T, hT, hTS, h3⟩ := hw β hβ
-      ⟨T, hT, fun γ hγ ↦ (ZFSet.mem_sep.mp (hTS hγ)).2, h3⟩⟩
-  have hgt {t φ : ZFSet.{u}} (ht : t ∈ FS.{u}) (hal : ALe t φ t₂ φ₂) :
-      Good N e h F Y t (apply f t₂) := by
-    have h3 : t₂ ⊆ t → (∀ r ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u}, t₂ ⊆ r → snoc r k ⊆ t →
-        ZFSet.pair r k ∉ φ₂) → Good N e h F Y t (apply f t₂) := by
-      refine fs_induction (Q := fun t ↦ t₂ ⊆ t → (∀ r ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u}, t₂ ⊆ r →
-        snoc r k ⊆ t → ZFSet.pair r k ∉ φ₂) → Good N e h F Y t (apply f t₂)) (fun h3 _ ↦ ?_)
-        (fun r hr k hk ih h3 h4 ↦ ?_) ht
-      · have : t₂ = ∅ := (ZFSet.eq_empty _).mpr fun x hx ↦ ZFSet.notMem_empty x (h3 hx)
-        rw [this] at hg₂ ⊢
-        exact hg₂
-      · rcases (subset_snoc_iff ht₂ hr hk).mp h3 with h5 | h5
-        · exact h5 ▸ hg₂
-        · exact hφsm ht₂ hr hk h5 (ih h5 fun r' hr' k' hk' h6 h7 ↦
-            h4 r' hr' k' hk' h6 (h7.trans (subset_snoc r k)))
-              fun h6 ↦ h4 r hr k hk h5 (fun _ h ↦ h) (hle₂.2.1 (hφ₁s h6))
-    exact h3 hal.1 hal.2.2
-  have hcv := definable_covIn he hh
-  refine ⟨apply f t₂, h1.symm ▸ fin_up hN hO hK, (works_iff (h1.symm ▸ hi)).mp
-    (hX.works_of_dense hi (Φ := fun q β ↦ ∃ T ∈ finSubsetsIn N (aleph1In N),
-      (∀ γ ∈ T, ZFSet.pair q γ ∈ Y) ∧ CovIn N (aleph1In N) e h (apply f t₂) T β)
-      (by tvdef [hcv]) hp₂ (fun β hβ q hq hqp ↦ ?_) fun β hβ q hq ⟨T, hTf, h3, h4⟩ ↦
-        ⟨T, hTf, fun γ hγ ↦ (hT.mem_iff γ (subset_of_mem_finSubsetsIn hO hTf hγ)).mpr ⟨q, hq,
-          h3 γ hγ⟩,
-          (covIn_iff hi hO (subset_of_mem_finSubsetsIn hO hTf) hβ).mp h4⟩)⟩
-  obtain ⟨t, ht, φ, hφ, rfl⟩ := ZFSet.mem_prod.mp hq
-  obtain ⟨T, hTf, h3, h4⟩ := hgt ht ((hle ht hφ ht₂ hφ₂).mp hqp) β hβ
-  choose! g hgF hgY using h3
-  obtain ⟨ψ, hψ, h5, h6⟩ := hF.exists_finite_union (finite_of_mem_finSubsetsIn hO hTf) (f :=
-    g) hgF hφ
-  have hψP := ZFSet.pair_mem_prod.mpr ⟨ht, hψ⟩
-  exact ⟨_, hψP, (hle ht hψ ht hφ).mpr (.of_subset h5), T, hTf, fun γ hγ ↦
-    hT.mono _ (ZFSet.pair_mem_prod.mpr ⟨ht, hgF γ hγ⟩) _ hψP γ
-      ((hle ht hψ ht (hgF γ hγ)).mpr (.of_subset (h6 γ hγ))) (hgY γ hγ), h4⟩
+  obtain ⟨K, hK, hw⟩ := hX.laver_cover hH hF (definable_covIn he hh) hstep
+    (hc.exists_works hi) S hS hSs
+  rw [hX.aleph1_eq]
+  refine ⟨K, fin_up hX.subset_model aleph1In_mem hK, fun β hβ ↦ ?_⟩
+  obtain ⟨T, hT, hTS, hTc⟩ := hw β hβ
+  exact ⟨T, fin_up hX.subset_model aleph1In_mem hT, hTS,
+    (covIn_iff hi aleph1In_mem (subset_of_mem_finSubsetsIn aleph1In_mem hT) hβ).mp hTc⟩
 
 end TopologyByExample.IndependentSplitting

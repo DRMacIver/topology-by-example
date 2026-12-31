@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Basic.Ladder
 public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.NoNewReals.Chain
 
 /-!
 # Internal sequences and tables along a ladder

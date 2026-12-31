@@ -16,12 +16,35 @@ use rustc_hash::FxHashMap;
 
 use crate::engine::{has_math, DirDedup};
 
-/// A study: for each theorem (by its number), the examples that use it, in the study's order.
+/// The examples of a study that use a theorem: those its page lists, and how many there are.
+#[derive(Default)]
+pub struct Uses {
+    /// the first [`THEOREM_LIMIT`], in the study's order (all of them, for every theorem, are tens
+    /// of millions of numbers that no page shows)
+    pub listed: Vec<u32>,
+    pub count: usize,
+}
+
+/// A study: for each theorem (by its number), the examples that use it.
 #[derive(Default)]
 pub struct Study {
-    pub by_theorem: FxHashMap<u32, Vec<u32>>,
+    pub by_theorem: FxHashMap<u32, Uses>,
     /// the number of its examples
     pub len: usize,
+}
+
+impl Study {
+    /// Add the study's next example, which uses `theorems` (each named once).
+    pub fn push(&mut self, theorems: impl IntoIterator<Item = u32>) {
+        for t in theorems {
+            let uses = self.by_theorem.entry(t).or_default();
+            if uses.listed.len() < THEOREM_LIMIT {
+                uses.listed.push(self.len as u32);
+            }
+            uses.count += 1;
+        }
+        self.len += 1;
+    }
 }
 
 /// The items supplied for a study's examples on pages at one depth, by example.
@@ -60,20 +83,7 @@ pub enum List {
 }
 
 impl Table {
-    /// `uses`: for each study, the numbers of the theorems each of its examples uses.
-    pub fn new(uses: Vec<Vec<Vec<u32>>>) -> Table {
-        let studies = uses
-            .into_iter()
-            .map(|examples| {
-                let mut by_theorem: FxHashMap<u32, Vec<u32>> = FxHashMap::default();
-                for (k, theorems) in examples.iter().enumerate() {
-                    for &t in theorems {
-                        by_theorem.entry(t).or_default().push(k as u32);
-                    }
-                }
-                Study { by_theorem, len: examples.len() }
-            })
-            .collect();
+    pub fn new(studies: Vec<Study>) -> Table {
         Table { studies, supplied: RwLock::default(), any_math: AtomicBool::new(false) }
     }
 
@@ -89,7 +99,7 @@ impl Table {
             List::Theorem(t) => self.studies[study as usize]
                 .by_theorem
                 .get(t)
-                .map_or(&[], |xs| &xs[..xs.len().min(THEOREM_LIMIT)]),
+                .map_or(&[], |uses| &uses.listed),
             List::Own(xs) => xs,
         }
     }
@@ -281,11 +291,18 @@ impl minijinja::value::Object for Markup {
 mod tests {
     use super::*;
 
+    /// The table of one study, whose examples use these theorems.
+    fn table(examples: &[Vec<u32>]) -> Table {
+        let mut study = Study::default();
+        examples.iter().for_each(|theorems| study.push(theorems.iter().copied()));
+        Table::new(vec![study])
+    }
+
     #[test]
     fn theorem_list_is_limited() {
         let n = THEOREM_LIMIT + 5;
-        let table = Table::new(vec![vec![vec![0]; n]]);
-        assert_eq!(table.studies[0].by_theorem[&0].len(), n);
+        let table = table(&vec![vec![0]; n]);
+        assert_eq!(table.studies[0].by_theorem[&0].count, n);
         let listed: Vec<u32> = (0..THEOREM_LIMIT as u32).collect();
         assert_eq!(table.examples(0, &List::Theorem(0)), listed);
         assert_eq!(table.missing(0, 0, &List::Theorem(0)), listed);
@@ -296,7 +313,7 @@ mod tests {
     #[test]
     fn lists_by_theorem_and_own() {
         // two examples of one study: the first uses theorems 0 and 2, the second theorem 2
-        let table = Table::new(vec![vec![vec![0, 2], vec![2]]]);
+        let table = table(&[vec![0, 2], vec![2]]);
         let by = List::Theorem(2);
         assert_eq!(table.examples(0, &by), &[0, 1]);
         assert_eq!(table.examples(0, &List::Theorem(1)), &[] as &[u32]);

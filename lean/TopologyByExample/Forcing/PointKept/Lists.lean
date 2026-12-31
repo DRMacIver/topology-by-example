@@ -31,31 +31,6 @@ open MeasuredQSet PartitionTight CreatureQSet Encodable Filter
 
 /-! ### Counting -/
 
-/-- The largest of the first values of a function. -/
-def upTo (w : ℕ → ℕ) (i : ℕ) : ℕ := (Finset.range (i + 1)).sup w
-
-/-- The first values are at most the largest one. -/
-theorem le_upTo {w : ℕ → ℕ} {i j : ℕ} (h : j ≤ i) : w j ≤ upTo w i :=
-  Finset.le_sup (f := w) (Finset.mem_range.mpr (by omega))
-
-/-- **The largest of the first values of a narrow width is narrow.** -/
-theorem narrow_upTo {w : ℕ → ℕ} (h : Narrow w) : Narrow (upTo w) := by
-  obtain ⟨e, he⟩ := h
-  obtain ⟨m, hm⟩ := eventually_atTop.mp he
-  have h1 : Narrow fun i ↦ maxWidth e i + upTo w m := by
-    refine (narrow_maxWidth e).add ((narrow_two_pow 1).mono ?_)
-    filter_upwards [eventually_ge_atTop (upTo w m)] with i hi
-    exact hi.trans ((by rw [pow_one]; omega : i ≤ (i + 2) ^ 1).trans Nat.lt_two_pow_self.le)
-  refine h1.mono (.of_forall fun i ↦ Finset.sup_le fun j hj ↦ ?_)
-  have hj := Finset.mem_range.mp hj
-  rcases le_total j m with hjm | hjm
-  · exact (le_upTo hjm).trans (Nat.le_add_left _ _)
-  · refine le_trans (le_maxWidth ?_) (Nat.le_add_right _ _)
-    obtain ⟨L, h1, h2⟩ := hm j hjm
-    refine ⟨L, h1, h2.trans (Nat.pow_le_pow_left ?_ e)⟩
-    have := Num.P_mono (show j ≤ i by omega)
-    exact (Nat.pow_le_pow_iff_right one_lt_two).mp this
-
 /-- There are finitely many sequences of possible labels of a given length. -/
 theorem encard_full_le (n : ℕ) :
     {u : List ℕ | Full u ∧ u.length = n}.encard ≤ (∏ i ∈ Finset.range n, labels i : ℕ) := by
@@ -118,12 +93,6 @@ theorem Reads.encard_large_le (h : Reads O R e w) (j K : ℕ) (u : List ℕ) :
   have h5 : hfin.toFinset.card ≤ K * w j := by exact_mod_cast h4
   rw [h3, mul_comm] at h5
   omega
-
-/-- A bound for the number of heavy strings. -/
-def heavyWidth (w : ℕ → ℕ) (i : ℕ) : ℕ := (i + 2) * nodes i * upTo w i * 2 ^ (Num.k i).sqrt
-
-/-- The bound is narrow. -/
-theorem narrow_heavyWidth (h : Narrow w) : Narrow (heavyWidth w) := (narrow_upTo h).large_measure
 
 /-- **There are few heavy strings.** -/
 theorem Reads.encard_heavy_le (h : Reads O R e w) {i j : ℕ} (hj : j ≤ i) :

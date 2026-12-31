@@ -1,0 +1,635 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\dual}[1]{\widehat{#1}}
+\newcommand{\Code}{\mathcal{C}}
+\newcommand{\bohr}{^\#}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\RZ}{\R/\Z}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\WW}{\mathcal{W}}
+\newcommand{\Pfin}{\mathcal{P}_{\mathrm{fin}}}
+
+\title[A Countable Non-Retract in the Bohr Topology]{A Countable Subgroup Without a Continuous Retraction in the Bohr Topology}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6}}
+\date{30 December 2026}
+
+\begin{document}
+\begin{abstract}
+We resolve negatively a question of Dikranjan, Shakhmatov, and van Douwen (\emph{Open Problems in Topology~II}, Chapter~41, Question~54; \TbeOp{0899}), which asks whether every countable subgroup $H$ of an abelian group $G$ is a continuous retract of $G$ when both groups carry their Bohr topologies. More generally, we prove that if $D$ is any countable abelian group satisfying $4x = 0$ for all $x \in D$ and $H$ is an infinite subgroup of $D$ such that every element of $H$ has the form $2x$ for some $x \in D$, then there is no continuous retraction $r : D\bohr \to H\bohr$, with no homomorphism requirement imposed on $r$. Specializing to the countable direct sum $D = \bigoplus_{n \in \N} \Z/4\Z$ and its countably infinite subgroup $H = 2D \cong \bigoplus_{n \in \N} \Z/2\Z$ yields the counterexample. The proof studies a hypothetical retraction via its compositions with characters in the compact dual $\dual{H}$. Because $D$ has exponent dividing $4$, these compositions are locally constant and depend locally on common kernels of finite tuples of characters of $D$, whose indices are bounded. Three applications of the Baire category theorem in $\dual{H}$, combined with a finite-index induction on character extensions and a persistence argument passing finite lists of lifts to closures, yield a nonempty open set $U \subseteq \dual{H}$ and bounded finite parametrizations of character lifts covering sums $c + d \in U$ with $d$ persistent. Embedding a finite Boolean cube of persistent shifts into $U$ and applying the Hales--Jewett theorem to the four-element alphabet $\F_2 \times \F_2$ produces a monochromatic square of lifts whose doubles agree, hence whose restrictions to $H \subseteq 2D$ agree, contradicting injectivity along the cube. All arguments are self-contained, including complete proofs of character extension via divisibility of $\RZ$, the Baire category theorem for compact Hausdorff spaces, and the Hales--Jewett theorem.
+\end{abstract}
+\JournalMasthead{TBE-J-00121}{1.0.0}{2026-12-30}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI), based on original proofs and Lean~4 formalisations by GPT-6; directed by David R.\ MacIver, who had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00121/}. CC BY 4.0.}
+
+\section{Introduction}\label{sec:intro}
+
+For an abelian group $G$, the \emph{Bohr topology} $G\bohr$ is the coarsest topology on $G$ making every group homomorphism (character) $\chi : G \to \T$ into the circle group $\T = \{z \in \mathbb{C} : \card{z} = 1\}$ continuous; equivalently, it is the finest totally bounded group topology on $G$, inherited from its Bohr compactification. Initiated by van Douwen~\cite{vanDouwen1990}, the topological structure of $G\bohr$ exhibits a subtle interplay between general topology, duality, and additive combinatorics.
+
+A prominent theme in van Douwen's programme is which subsets and subgroups of $G\bohr$ are continuous retracts. Gladdines~\cite{Gladdines1995} showed that every abelian group containing an infinite Boolean subgroup contains a countable closed subset that is not a continuous retract of $G\bohr$, and Givens~\cite{Givens2003} extended this to prove that every infinite $G\bohr$ contains a countable closed non-retract. On the positive side, Comfort, Hern\'andez, and Trigos-Arrieta~\cite{ComfortHernandezTrigosArrieta2001} analyzed continuous cross-sections and splitting subgroups in the Bohr topology, showing that subgroups admitting a continuous cross-section are retracts and yield product decompositions of $G\bohr$. Meanwhile, Comfort, Raczkowski, and Trigos-Arrieta~\cite{ComfortRaczkowskiTrigosArrieta2006} developed general constructions of totally bounded group topologies with prescribed convergence behaviour, and Kunen~\cite{Kunen1998} introduced partition-theoretic methods to analyze the Bohr topology of bounded abelian groups and vector spaces over finite fields.
+
+In their survey in \emph{Open Problems in Topology~II} (Chapter~41, Question~54, p.~402; \TbeOp{0899}), Dikranjan and Shakhmatov~\cite{DikranjanShakhmatov2007} highlighted the subgroup version of van Douwen's retraction question:
+\begin{quote}
+  \emph{For every abelian group $G$ and every countable subgroup $H$ of $G$, must $H\bohr$ be a continuous retract of $G\bohr$?}
+\end{quote}
+That is, must there exist a continuous map $r : G\bohr \to H\bohr$ (not required to be a homomorphism) such that $r(h) = h$ for all $h \in H$? Note that the answer is affirmative when $H$ is finitely generated~\cite{ComfortHernandezTrigosArrieta2001,DikranjanShakhmatov2007}, and also whenever $H$ is an algebraic direct summand of $G$ (in which case the algebraic projection is automatically Bohr-continuous).
+
+In this paper we answer Question~54 negatively in $\ZFC$. In fact, we establish a general obstruction for countable groups of exponent dividing $4$.
+
+\begin{theorem}\label{thm:conflict}
+Let $D$ be a countable abelian group satisfying $4x = 0$ for all $x \in D$, and let $H$ be an infinite subgroup of $D$ such that every $v \in H$ can be written as $v = 2x$ for some $x \in D$. Then there is no continuous retraction $r : D\bohr \to H\bohr$.
+\end{theorem}
+
+Taking $D = \bigoplus_{n \in \N} \Z/4\Z$ and $H = 2D \cong \bigoplus_{n \in \N} \Z/2\Z$ immediately resolves Dikranjan, Shakhmatov, and van Douwen's question.
+
+\begin{corollary}\label{cor:main}
+There exist a countable abelian group $D$ and a countably infinite subgroup $H \le D$ such that $H\bohr$ is not a continuous retract of $D\bohr$. In particular, Question~54 of Dikranjan and Shakhmatov~\cite{DikranjanShakhmatov2007} (\TbeOp{0899}) has a negative answer in $\ZFC$.
+\end{corollary}
+
+For a prime $p$, Comfort, Hern\'andez, and Trigos-Arrieta~\cite{ComfortHernandezTrigosArrieta2001} asked whether the subgroup $\bigoplus_{n \in \N} \Z/p\Z$ of $\bigoplus_{n \in \N} \Z/p^2\Z$ is a retract in the Bohr topology; Dikranjan~\cite[Question~5.6(b)]{Dikranjan2002} recorded the question as open even for $p = 2$. The example constructed in the proof of \cref{cor:main} answers the case $p = 2$ negatively.
+
+The subgroup $H = 2D$ inside $D = \bigoplus_{n \in \N} \Z/4\Z$ is obviously not a direct summand of $D$, so it is not a homomorphic retract. The point of \cref{thm:conflict} is that it is not even a \emph{topological} retract: no continuous map $r : D\bohr \to H\bohr$ fixing $H$ pointwise exists at all.
+
+\subsection*{Overview of the proof}
+
+We identify $\T$ with the additive circle $\RZ$ and equip the character group $\dual{A} = \Hom(A, \RZ)$ of any abelian group $A$ with the topology of pointwise convergence, making $\dual{A}$ a compact Hausdorff abelian topological group. When $4x = 0$ for all $x \in D$, every character takes values in the finite four-torsion subgroup $T_4 = \{z \in \RZ : 4z = 0\}$, which is discrete in $\RZ$.
+
+Assuming a continuous retraction $r : D\bohr \to H\bohr$ exists, we proceed in four stages:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{Local tests and uniform bounds} (\cref{sec:uniform}). For each $b \in \dual{H}$, the composite $b \circ r : D\bohr \to \RZ$ is continuous and $T_4$-valued, hence locally constant. The definition of the Bohr topology turns this into a finite character test: for every $b \in \dual{H}$ and $v \in H$, there exists a finite tuple $y \in \dual{D}^n$ whose common kernel $K(y) = \bigcap_i \ker y_i$ satisfies $b(r(v + x)) = b(v)$ for all $x \in K(y)$. Taking $v = 0$, the sets $\Sig_{n,\emptyset} \subseteq \dual{H}$ of characters admitting a good test of length $n$ are closed and cover $\dual{H}$, so the Baire category theorem and compactness produce a uniform test length $m$. Using countability of $D$, Baire category also lets us shift any countable family in $\dual{H}$ so that every shifted character is \emph{$m$-persistent}: finite kernel specifications achieved at that character persist on a neighbourhood.
+  \item \emph{Bounded lists of character lifts} (\cref{sec:lists}). For each $b \in \dual{H}$, the function $f(x) = b(r(x))$ is constant on cosets of finite-index subgroups around each $v \in H$. Because common kernels of $m$-tuples have index at most $4^m$, the intersection $K(y) \cap K(z)$ of two such kernels has index at most $16^m$. An induction on subgroup index produces a finite list of lifts of $b$ to $\dual{D}$ such that every subgroup $A \le D$ of index at most $16^m$ on which $f$ vanishes lies in the kernel of at least one lift in the list. Passing to closures of valid $k$-tuples of lifts in $\dual{H} \times \dual{D}^k$ and applying Baire category yields a single length $k$ and a nonempty open set $U \subseteq \dual{H}$ carrying limit lists. Persistence allows us to recover the covering property at any sum $c + d \in U$ with $d$ being $m$-persistent. Splitting a covering lift across $K(y_c) \cap K(z_d)$ via divisibility of $\RZ$ expresses it as a sum of two characters parametrized by a fixed finite code set $\Code_m$ of size $4^{4^m}$.
+  \item \emph{A monochromatic square} (\cref{sec:square}). Every nonempty open set $U \subseteq \dual{H}$ contains a coset $a + L$ of an infinite subgroup $L \le \dual{H}$. Since $H$ has exponent dividing $2$, $L$ is an infinite vector space over $\F_2$ and contains an embedded cube $\F_2^I$ for any finite set $I$. Translating by a suitable $b \in \dual{H}$ gives maps $x, y : \F_2^I \to \dual{H}$ with $x$ injective, $x(i) + y(j) \in U$ depending only on $i + j$, and each $y(j)$ being $m$-persistent. Colouring $(i, j) \in \F_2^I \times \F_2^I$ by the triple in $\Code_m \times \Code_m \times \{1, \dots, k\}$ witnessing the decomposition of a lift of $x(i) + y(j)$, the Hales--Jewett theorem~\cite{HalesJewett1963} applied to $\F_2 \times \F_2$ yields a monochromatic square $(i, j), (u, v), (i, v), (u, j)$ with $i \neq u$, $i + j = u + v$, and $i + v = u + j$.
+  \item \emph{Contradiction via doubling} (\cref{sec:square}). Writing the common lifts over $x(i) + y(j)$ and $x(i) + y(v)$ as $w$ and $z$, the four equations of the monochromatic square imply $2w = 2z$ in $\dual{D}$. Since every $v \in H$ has the form $2x$ with $x \in D$, this forces $w|_H = z|_H$, so $x(i) + y(j) = x(i) + y(v) = x(u) + y(j)$, contradicting injectivity of $x$.
+\end{enumerate}
+
+The paper is completely self-contained. In \cref{sec:prelim} we prove character extension by divisibility of $\RZ$ and point separation, in \cref{sec:uniform} we include the short proof of the Baire category theorem for compact Hausdorff spaces, and in \cref{sec:square} we give a self-contained inductive proof of the Hales--Jewett theorem following Shelah~\cite{Shelah1988}. We conclude in \cref{sec:open} with brief remarks and open questions.
+
+\section{Preliminaries and Character Duality}\label{sec:prelim}
+
+Throughout, we write $\N = \{0, 1, 2, \dots\}$ and write all abelian groups additively (except when recalling the multiplicative circle group $\T$). Given an abelian group $A$ and an element $x \in A$, we write $nx$ ($n \in \Z$) for the $n$-fold multiple of $x$. We identify the circle group $\T = \{z \in \mathbb{C} : \card{z} = 1\}$ with the additive quotient group $\RZ$ via the topological group isomorphism $e : \RZ \to \T$, $e(t + \Z) = \exp(2\pi i t)$.
+
+For any abelian group $G$, the \emph{Bohr topology} on $G$, denoted $G\bohr$, is the initial topology induced by all group homomorphisms $\chi : G \to \T$; equivalently, a basic open neighbourhood of $a \in G$ in $G\bohr$ has the form
+\[
+  \bigcap_{i=1}^{n} \chi_i^{-1}(W_i)
+\]
+for finitely many homomorphisms $\chi_1, \dots, \chi_n : G \to \T$ and open neighbourhoods $W_i \subseteq \T$ of $\chi_i(a)$ (with $n = 0$ giving $G$). Using the isomorphism $e : \RZ \to \T$, we may equivalently define $G\bohr$ as the initial topology induced by all additive characters $\varphi : G \to \RZ$.
+
+\subsection*{The compact dual and four-torsion}
+
+For an abelian group $D$, let $\dual{D} = \Hom(D, \RZ)$ denote the abelian group of all group homomorphisms from $D$ to $\RZ$ under pointwise addition. We equip $\dual{D}$ with the \emph{topology of pointwise convergence}, that is, the subspace topology induced by the evaluation inclusion $\iota : \dual{D} \hookrightarrow (\RZ)^D$, $\iota(\varphi)(x) = \varphi(x)$, where $(\RZ)^D$ carries the product topology.
+
+\begin{lemma}\label{lem:dual-compact}
+For every abelian group $D$, the inclusion $\iota : \dual{D} \hookrightarrow (\RZ)^D$ is a closed topological embedding. Consequently, $\dual{D}$ is a compact Hausdorff abelian topological group, and for every $x \in D$ the evaluation map $\mathrm{ev}_x : \dual{D} \to \RZ$, $\mathrm{ev}_x(\varphi) = \varphi(x)$, is continuous.
+\end{lemma}
+
+\begin{proof}
+By definition, $\iota$ is a topological embedding. Its image is the set of all $f \in (\RZ)^D$ satisfying $f(0) = 0$ and $f(x + y) = f(x) + f(y)$ for all $x, y \in D$. Because $\RZ$ is Hausdorff and both addition on $\RZ$ and all coordinate projections $(\RZ)^D \to \RZ$ are continuous, each of these equations cuts out a closed subset of $(\RZ)^D$. Their intersection $\iota(\dual{D})$ is therefore closed. Since $\RZ$ is compact Hausdorff, Tychonoff's theorem implies that $(\RZ)^D$ is compact Hausdorff, and hence so is its closed subspace $\dual{D}$. Continuity of each $\mathrm{ev}_x$ is immediate from continuity of the coordinate projections. Finally, addition $(\varphi, \psi) \mapsto \varphi + \psi$ and negation $\varphi \mapsto -\varphi$ on $\dual{D}$ are continuous because composing them with each $\mathrm{ev}_x$ yields the continuous maps $(\varphi, \psi) \mapsto \varphi(x) + \psi(x)$ and $\varphi \mapsto -\varphi(x)$, respectively.
+\end{proof}
+
+Let
+\[
+  T_4 = \{z \in \RZ : 4z = 0\} = \{0, \tfrac{1}{4}, \tfrac{1}{2}, \tfrac{3}{4}\} + \Z
+\]
+be the four-torsion subgroup of $\RZ$. It is finite (of cardinality $4$) and Hausdorff, hence discrete.
+
+\begin{lemma}\label{lem:isolated}
+Let $X$ be a topological space and let $f : X \to \RZ$ be a continuous map satisfying $4f(x) = 0$ for all $x \in X$. Then $f$ is locally constant: for every $x \in X$, the set $\{y \in X : f(y) = f(x)\}$ is a neighbourhood of $x$ in $X$. In particular, if $4d = 0$ for all $d \in D$, then for every $x \in D$ and $\varphi \in \dual{D}$, the set $\{\psi \in \dual{D} : \psi(x) = \varphi(x)\}$ is a neighbourhood of $\varphi$ in $\dual{D}$.
+\end{lemma}
+
+\begin{proof}
+Fix $x \in X$. The set $S = T_4 \setminus \{f(x)\}$ is finite, hence closed in the Hausdorff space $\RZ$. Since $f(x) \in \RZ \setminus S$ and $f$ is continuous, $f^{-1}(\RZ \setminus S)$ is an open neighbourhood of $x$. For any $y \in f^{-1}(\RZ \setminus S)$, we have $f(y) \in T_4$ and $f(y) \notin T_4 \setminus \{f(x)\}$, so $f(y) = f(x)$. The second assertion follows by applying the first to the continuous map $\mathrm{ev}_x : \dual{D} \to \RZ$, noting that $4\psi(x) = \psi(4x) = \psi(0) = 0$ for all $\psi \in \dual{D}$.
+\end{proof}
+
+\subsection*{Extension, separation, and splitting of characters}
+
+The circle group $\RZ$ is \emph{divisible}: for every $z \in \RZ$ and every integer $n \ge 1$, there exists $w \in \RZ$ with $nw = z$ (if $z = t + \Z$, take $w = (t/n) + \Z$).
+
+\begin{lemma}\label{lem:baer}
+Let $S$ be a subgroup of an abelian group $E$. Every homomorphism $\chi : S \to \RZ$ extends to a homomorphism $\psi : E \to \RZ$.
+\end{lemma}
+
+\begin{proof}
+Consider the partially ordered set $\mathcal{P}$ of pairs $(M, \theta)$, where $S \le M \le E$ is a subgroup and $\theta : M \to \RZ$ is a homomorphism extending $\chi$, ordered by $(M_1, \theta_1) \le (M_2, \theta_2)$ if $M_1 \le M_2$ and $\theta_2|_{M_1} = \theta_1$. Then $(S, \chi) \in \mathcal{P}$, and every nonempty chain $\{(M_\alpha, \theta_\alpha)\}$ has an upper bound $(M, \theta)$ given by $M = \bigcup_\alpha M_\alpha$ and $\theta(x) = \theta_\alpha(x)$ for $x \in M_\alpha$. By Zorn's lemma, $\mathcal{P}$ has a maximal element $(M, \theta)$.
+
+We claim $M = E$. Suppose towards a contradiction that there exists $x \in E \setminus M$, and let $M' = M + \Z x$. Let $I = \{k \in \Z : kx \in M\}$, which is a subgroup of $\Z$.
+\begin{itemize}
+  \item If $I = \{0\}$, every element of $M'$ has a unique representation $m + kx$ with $m \in M$ and $k \in \Z$; defining $\theta'(m + kx) = \theta(m)$ yields a homomorphism $M' \to \RZ$ strictly extending $\theta$, contradicting maximality.
+  \item If $I \neq \{0\}$, write $I = n\Z$ with $n \ge 1$. Since $\RZ$ is divisible, choose $w \in \RZ$ with $nw = \theta(nx)$. Define $\theta'(m + kx) = \theta(m) + kw$ for $m \in M$ and $k \in \Z$. To see that $\theta'$ is well-defined, suppose $m_1 + k_1 x = m_2 + k_2 x$. Then $(k_1 - k_2)x = m_2 - m_1 \in M$, so $k_1 - k_2 = qn$ for some $q \in \Z$. Hence
+  \[
+    \theta(m_2) - \theta(m_1) = \theta(m_2 - m_1) = \theta(qnx) = q\theta(nx) = qnw = (k_1 - k_2)w,
+  \]
+  so $\theta(m_1) + k_1 w = \theta(m_2) + k_2 w$. Clearly $\theta'$ is a homomorphism strictly extending $\theta$, again contradicting maximality.
+\end{itemize}
+Thus $M = E$, and $\psi = \theta$ is the desired extension.
+\end{proof}
+
+\begin{corollary}\label{cor:dual-infinite}
+For every abelian group $A$ and every nonzero $a \in A$, there exists $\chi \in \dual{A}$ with $\chi(a) \neq 0$. Consequently, if $D$ is an infinite abelian group satisfying $4x = 0$ for all $x \in D$, then $\dual{D}$ is infinite.
+\end{corollary}
+
+\begin{proof}
+Given $a \in A \setminus \{0\}$, define a homomorphism $\chi_0 : \Z a \to \RZ$ as follows: if $a$ has infinite order, set $\chi_0(ka) = (k/2) + \Z$; if $a$ has finite order $n \ge 2$, set $\chi_0(ka) = (k/n) + \Z$ (which is well-defined because $ka = 0$ implies $n \mid k$). In both cases $\chi_0(a) \neq 0$. By \cref{lem:baer}, $\chi_0$ extends to a character $\chi \in \dual{A}$ with $\chi(a) \neq 0$.
+
+Now suppose $D$ is infinite and $4x = 0$ for all $x \in D$. Consider the map $\Phi : D \to T_4^{\dual{D}}$ given by $\Phi(x)(\varphi) = \varphi(x)$ (valid since $4\varphi(x) = \varphi(4x) = 0$). If $x \neq y$ in $D$, then $x - y \neq 0$, so choosing $\chi \in \dual{D}$ with $\chi(x - y) \neq 0$ gives $\chi(x) \neq \chi(y)$ and hence $\Phi(x) \neq \Phi(y)$. Thus $\Phi$ is injective. Since $T_4$ is finite and $D$ is infinite, $\dual{D}$ cannot be finite.
+\end{proof}
+
+\begin{lemma}\label{lem:extend}
+Let $f : D \to E$ be a homomorphism of abelian groups and let $\chi \in \dual{D}$ satisfy $\ker f \le \ker \chi$. Then there exists $\psi \in \dual{E}$ such that $\psi(f(d)) = \chi(d)$ for all $d \in D$.
+\end{lemma}
+
+\begin{proof}
+Since $\ker f \le \ker \chi$, the formula $\bar{\chi}(f(d)) = \chi(d)$ gives a well-defined homomorphism $\bar{\chi} : f(D) \to \RZ$. By \cref{lem:baer}, $\bar{\chi}$ extends to a homomorphism $\psi : E \to \RZ$, which satisfies $\psi(f(d)) = \bar{\chi}(f(d)) = \chi(d)$ for all $d \in D$.
+\end{proof}
+
+\begin{corollary}\label{cor:extend-mod}
+Let $H, L \le D$ be subgroups and let $b \in \dual{H}$. If $b(v) = 0$ for all $v \in H \cap L$, then there exists $w \in \dual{D}$ such that $w|_H = b$ and $L \le \ker w$.
+\end{corollary}
+
+\begin{proof}
+Let $\pi : D \to D/L$ be the quotient homomorphism. The restriction $\pi|_H : H \to D/L$ has kernel $H \cap L \le \ker b$, so \cref{lem:extend} supplies $\psi \in \dual{D/L}$ with $\psi(\pi(v)) = b(v)$ for all $v \in H$. Then $w = \psi \circ \pi \in \dual{D}$ satisfies $w|_H = b$, and for every $d \in L$ we have $w(d) = \psi(\pi(d)) = \psi(0) = 0$.
+\end{proof}
+
+\begin{corollary}\label{cor:split-char}
+Let $K, L \le D$ be subgroups and let $w \in \dual{D}$ satisfy $K \cap L \le \ker w$. Then there exist $u, v \in \dual{D}$ such that $K \le \ker u$, $L \le \ker v$, and $u + v = w$.
+\end{corollary}
+
+\begin{proof}
+Let $\pi : D \to D/K$ and $\rho : D \to D/L$ be the quotient homomorphisms. The product homomorphism $f = (\pi, \rho) : D \to (D/K) \times (D/L)$ has kernel $K \cap L \le \ker w$. By \cref{lem:extend}, there exists $\psi \in \dual{(D/K) \times (D/L)}$ such that $\psi(\pi(d), \rho(d)) = w(d)$ for all $d \in D$. Define $u, v \in \dual{D}$ by $u(d) = \psi(\pi(d), 0)$ and $v(d) = \psi(0, \rho(d))$. Then $K \le \ker u$, $L \le \ker v$, and for every $d \in D$,
+\[
+  u(d) + v(d) = \psi(\pi(d), 0) + \psi(0, \rho(d)) = \psi(\pi(d), \rho(d)) = w(d). \qedhere
+\]
+\end{proof}
+
+\subsection*{Common kernels and finite codes}
+
+For $n \in \N$, write $[n] = \{1, \dots, n\}$ (with $[0] = \emptyset$). Given a tuple $y = (y_i)_{i \in [n]} \in \dual{D}^n$, define the evaluation homomorphism $B_y : D \to (\RZ)^n$ by $B_y(x) = (y_i(x))_{i \in [n]}$, and denote its kernel by
+\[
+  K(y) = \ker B_y = \{x \in D : y_i(x) = 0 \text{ for all } i \in [n]\}.
+\]
+(When $n = 0$, the target is the trivial group and $K(y) = D$.) We also define the finite \emph{code space}
+\[
+  \Code_n = T_4^{(T_4^n)}
+\]
+of all functions from $T_4^n$ to $T_4$, which has cardinality $4^{4^n}$.
+
+\begin{lemma}\label{lem:bundle}
+Suppose $4x = 0$ for all $x \in D$. For every $n \in \N$ and every $y \in \dual{D}^n$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item The subgroup $K(y)$ has finite index in $D$, and $[D : K(y)] \le 4^n$.
+  \item There exists a map $\alpha : \Code_n \to \dual{D}$ whose image contains every character $w \in \dual{D}$ satisfying $K(y) \le \ker w$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For every $x \in D$ and $i \in [n]$, we have $4y_i(x) = y_i(4x) = 0$, so $B_y$ takes values in $T_4^n$.
+
+For (a), the first isomorphism theorem identifies $D / K(y)$ with the image $B_y(D) \subseteq T_4^n$, whence $[D : K(y)] = \card{B_y(D)} \le \card{T_4^n} = 4^n$.
+
+For (b), choose a map $s : T_4^n \to D$ such that $B_y(s(t)) = t$ for every $t \in B_y(D)$ (and $s(t) = 0$ for $t \notin B_y(D)$). Let $W = \{w \in \dual{D} : K(y) \le \ker w\}$, and define $\gamma : W \to \Code_n$ by $\gamma(w)(t) = w(s(t))$ (which lies in $T_4$ because $4s(t) = 0$). For every $w \in W$ and $x \in D$, we have $B_y(s(B_y(x)) - x) = B_y(x) - B_y(x) = 0$, so $s(B_y(x)) - x \in K(y) \le \ker w$ and therefore
+\[
+  \gamma(w)(B_y(x)) = w(s(B_y(x))) = w(x).
+\]
+Thus $\gamma : W \to \Code_n$ is injective. Defining $\alpha : \Code_n \to \dual{D}$ by $\alpha(c) = w$ when $c = \gamma(w)$ for the unique $w \in W$, and $\alpha(c) = 0$ when $c \notin \gamma(W)$, yields $\alpha(\gamma(w)) = w$ for all $w \in W$.
+\end{proof}
+
+\section{Finite Tests, Uniform Bounds, and Persistence}\label{sec:uniform}
+
+We begin by recording the Baire category theorem for compact Hausdorff spaces, whose proof requires only a few lines.
+
+\begin{lemma}[Baire category for compact Hausdorff spaces]\label{lem:baire}
+Let $X$ be a nonempty compact Hausdorff space, and let $(F_j)_{j \in J}$ be a countable family of closed subsets of $X$ such that $\bigcup_{j \in J} F_j = X$. Then at least one $F_j$ has nonempty interior in $X$.
+\end{lemma}
+
+\begin{proof}
+Since $X \neq \emptyset$, the index set $J$ is nonempty; choose a surjection $\N \to J$ to obtain a sequence $(F_n)_{n \in \N}$ of closed sets with $\bigcup_{n \in \N} F_n = X$. Suppose for a contradiction that every $F_n$ has empty interior, so each $U_n = X \setminus F_n$ is open and dense in $X$.
+
+We construct recursively a sequence of nonempty open sets $V_0, V_1, \dots \subseteq X$ such that $\cl{V_n} \subseteq U_n$ and $\cl{V_{n+1}} \subseteq V_n$ for all $n \in \N$. Since $U_0$ is nonempty and open, pick $x_0 \in U_0$; because compact Hausdorff spaces are regular, there is an open neighbourhood $V_0$ of $x_0$ with $\cl{V_0} \subseteq U_0$. Given a nonempty open set $V_n$, density of $U_{n+1}$ implies $V_n \cap U_{n+1} \neq \emptyset$; picking $x_{n+1} \in V_n \cap U_{n+1}$ and using regularity gives an open neighbourhood $V_{n+1}$ of $x_{n+1}$ with $\cl{V_{n+1}} \subseteq V_n \cap U_{n+1}$.
+
+Now $(\cl{V_n})_{n \in \N}$ is a decreasing sequence of nonempty closed subsets of the compact space $X$, so it has the finite intersection property and hence $\bigcap_{n \in \N} \cl{V_n} \neq \emptyset$. Any point $x$ in this intersection belongs to $\bigcap_{n \in \N} U_n = X \setminus \bigcup_{n \in \N} F_n$, a contradiction.
+\end{proof}
+
+\subsection*{Finite character tests for a retraction}
+
+Let $D$ be an abelian group and $H \le D$ a subgroup. We say that a map $r : D \to H$ (not assumed to be a homomorphism) satisfies the \emph{finite-test property} if for every $b \in \dual{H}$ and every $v \in H$, there exist $n \in \N$ and $y \in \dual{D}^n$ such that
+\[
+  b(r(v + x)) = b(v) \qquad \text{for all } x \in K(y).
+\]
+
+\begin{lemma}\label{lem:finite-test}
+If $U$ is a neighbourhood of $a \in D$ in $D\bohr$, then there exist $n \in \N$ and $y \in \dual{D}^n$ such that $a + x \in U$ for all $x \in K(y)$.
+\end{lemma}
+
+\begin{proof}
+By definition of the Bohr topology, there exist $n \in \N$, characters $y_1, \dots, y_n \in \dual{D}$, and open neighbourhoods $W_i \subseteq \RZ$ of $y_i(a)$ ($i \in [n]$) such that $\bigcap_{i \in [n]} y_i^{-1}(W_i) \subseteq U$. Set $y = (y_i)_{i \in [n]} \in \dual{D}^n$. For any $x \in K(y)$ and any $i \in [n]$, we have $y_i(a + x) = y_i(a) + y_i(x) = y_i(a) \in W_i$, so $a + x \in U$.
+\end{proof}
+
+\begin{proposition}\label{prop:test-of-retraction}
+Suppose $4x = 0$ for all $x \in D$, and let $H \le D$ be a subgroup. If $r : D\bohr \to H\bohr$ is a continuous retraction, then $r$ satisfies the finite-test property.
+\end{proposition}
+
+\begin{proof}
+Fix $b \in \dual{H}$ and $v \in H$. By definition of the Bohr topology on $H$ (via the homeomorphism $e : \RZ \to \T$), the character $b : H\bohr \to \RZ$ is continuous. Therefore the composite $f = b \circ r : D\bohr \to \RZ$ is continuous. For every $x \in D$, we have $r(x) \in H \subseteq D$, so $4r(x) = 0$ and hence $4f(x) = b(4r(x)) = 0$. By \cref{lem:isolated}, the set $U = \{x \in D : f(x) = f(v)\}$ is a neighbourhood of $v$ in $D\bohr$. By \cref{lem:finite-test}, there exist $n \in \N$ and $y \in \dual{D}^n$ such that $v + x \in U$ for all $x \in K(y)$. Since $r(v) = v$, this gives $b(r(v + x)) = f(v + x) = f(v) = b(r(v)) = b(v)$ for all $x \in K(y)$.
+\end{proof}
+
+\subsection*{Stages and closedness}
+
+Fix $r : D \to H$. For $n \in \N$, a parameter $b \in \dual{H}$, and a tuple $y \in \dual{D}^n$, we call $y$ a \emph{good test} for $b$ (at $0$) if $b(r(x)) = 0$ for all $x \in K(y)$. For $n \in \N$ and any subset $S \subseteq D$, define the \emph{stage}
+\[
+  \Sig_{n, S} = \{b \in \dual{H} : \text{there exists } y \in \dual{D}^n \text{ which is a good test for } b \text{ and satisfies } S \subseteq K(y)\}.
+\]
+We record the basic algebraic and topological properties of these stages.
+
+\begin{lemma}\label{lem:stages}
+Let $D$ be an abelian group, $H \le D$ a subgroup, and $r : D \to H$ a map.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $r$ satisfies the finite-test property, then $\dual{H} = \bigcup_{n \in \N} \Sig_{n, \emptyset}$.
+  \item If $n \le m$, then $\Sig_{n, \emptyset} \subseteq \Sig_{m, \emptyset}$.
+  \item If $a \in \Sig_{n, \emptyset}$ and $b \in \Sig_{m, \emptyset}$, then $a + b \in \Sig_{n+m, \emptyset}$.
+  \item If $4x = 0$ for all $x \in D$, then for every $n \in \N$ the set
+  \[
+    G_n = \{(b, y) \in \dual{H} \times \dual{D}^n : y \text{ is a good test for } b\}
+  \]
+  is closed in $\dual{H} \times \dual{D}^n$, and for every $S \subseteq D$ the stage $\Sig_{n, S}$ is closed in $\dual{H}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), apply the finite-test property to $b \in \dual{H}$ and $v = 0$, noting that $b(0) = 0$.
+
+For (b), given a good test $y \in \dual{D}^n$ for $b$, append $m - n$ copies of the zero character $0 \in \dual{D}$ to obtain $y' \in \dual{D}^m$. Then $K(y') = K(y)$, so $y'$ is a good test for $b$.
+
+For (c), let $y \in \dual{D}^n$ and $z \in \dual{D}^m$ be good tests for $a$ and $b$, respectively, and let $w \in \dual{D}^{n+m}$ be their concatenation. Then $K(w) = K(y) \cap K(z)$, so for every $x \in K(w)$ we have $(a + b)(r(x)) = a(r(x)) + b(r(x)) = 0$. Thus $w$ is a good test for $a + b$.
+
+For (d), to see that $G_n$ is closed, take $(b, y) \in (\dual{H} \times \dual{D}^n) \setminus G_n$. Then there exists $x \in K(y)$ with $b(r(x)) \neq 0$. By \cref{lem:dual-compact} and Hausdorffness of $\RZ$, the condition $b'(r(x)) \neq 0$ defines an open neighbourhood of $(b, y)$ in $\dual{H} \times \dual{D}^n$. For each $i \in [n]$, since $4x = 0$ and $y_i(x) = 0$, \cref{lem:isolated} implies that the condition $y'_i(x) = 0$ defines a neighbourhood of $(b, y)$. The intersection of these finitely many neighbourhoods is a neighbourhood of $(b, y)$ disjoint from $G_n$. Hence $G_n$ is closed.
+
+Finally, for any $S \subseteq D$, let
+\[
+  B_{n, S} = \bigcap_{x \in S} \bigcap_{i \in [n]} \{(b, y) \in \dual{H} \times \dual{D}^n : y_i(x) = 0\}.
+\]
+Each factor is closed by \cref{lem:dual-compact} and Hausdorffness of $\RZ$, so $G_n \cap B_{n, S}$ is closed in the compact space $\dual{H} \times \dual{D}^n$, hence compact. Its image under the continuous first projection $\pi_1 : \dual{H} \times \dual{D}^n \to \dual{H}$ is precisely $\Sig_{n, S}$, which is therefore compact and thus closed in the Hausdorff space $\dual{H}$.
+\end{proof}
+
+\subsection*{Uniform test length and persistence}
+
+\begin{proposition}\label{prop:uniform}
+Suppose $4x = 0$ for all $x \in D$, and suppose $r : D \to H$ satisfies the finite-test property. Then there exists $m \in \N$ such that $\Sig_{m, \emptyset} = \dual{H}$.
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:stages}(a) and (d), the compact Hausdorff space $\dual{H}$ is covered by the countably many closed sets $\Sig_{n, \emptyset}$ ($n \in \N$). Since $0 \in \dual{H}$, \cref{lem:baire} yields $n \in \N$ such that $\Int(\Sig_{n, \emptyset})$ is nonempty; pick $a \in \Int(\Sig_{n, \emptyset})$. For each $c \in \dual{H}$, the translate $V_c = \{z \in \dual{H} : z - c \in \Int(\Sig_{n, \emptyset})\}$ is open in $\dual{H}$ because $\dual{H}$ is a topological group. These open sets cover $\dual{H}$, since $z \in V_{z - a}$ for every $z \in \dual{H}$.
+
+By compactness of $\dual{H}$, there is a finite subset $F \subseteq \dual{H}$ such that $\dual{H} = \bigcup_{c \in F} V_c$. (Since $0 \in \dual{H}$, $F$ is nonempty.) By \cref{lem:stages}(a), for each $c \in F$ choose $k_c \in \N$ with $c \in \Sig_{k_c, \emptyset}$, and put $K_0 = \max_{c \in F} k_c$ and $m = n + K_0$. Given any $b \in \dual{H}$, choose $c \in F$ with $b \in V_c$. Then $b - c \in \Int(\Sig_{n, \emptyset}) \subseteq \Sig_{n, \emptyset}$, and by \cref{lem:stages}(b) we have $c \in \Sig_{K_0, \emptyset}$. Hence \cref{lem:stages}(c) gives $b = (b - c) + c \in \Sig_{n + K_0, \emptyset} = \Sig_{m, \emptyset}$.
+\end{proof}
+
+For $m \in \N$, a parameter $b \in \dual{H}$ is called \emph{$m$-persistent} (with respect to $r$) if for every finite subset $S \subseteq D$ with $b \in \Sig_{m, S}$, the set $\Sig_{m, S}$ is a neighbourhood of $b$ in $\dual{H}$ (equivalently, $b \in \Int(\Sig_{m, S})$).
+
+\begin{lemma}\label{lem:persistent-shifts}
+Suppose $D$ is countable and $4x = 0$ for all $x \in D$. Let $r : D \to H$ be any map, let $m \in \N$, let $I$ be a countable set, and let $(s_i)_{i \in I}$ be a family of elements of $\dual{H}$. Then there exists $b \in \dual{H}$ such that $b + s_i$ is $m$-persistent for every $i \in I$.
+\end{lemma}
+
+\begin{proof}
+Let $\Pfin(D)$ be the collection of all finite subsets of $D$; since $D$ is countable, $\Pfin(D)$ is countable, and hence $I \times \Pfin(D)$ is countable. For each $(i, S) \in I \times \Pfin(D)$, let $T_S = \Sig_{m, S}$ and define
+\[
+  E_{i, S} = \{b \in \dual{H} : b + s_i \in T_S \setminus \Int(T_S)\}.
+\]
+By \cref{lem:stages}(d), $T_S$ is closed, so $T_S \setminus \Int(T_S)$ is closed. Since the translation $\tau_i : b \mapsto b + s_i$ is a homeomorphism of $\dual{H}$, each $E_{i, S} = \tau_i^{-1}(T_S \setminus \Int(T_S))$ is closed.
+
+Suppose for a contradiction that no $b \in \dual{H}$ makes every $b + s_i$ $m$-persistent. Then for every $b \in \dual{H}$ there exist $i \in I$ and $S \in \Pfin(D)$ with $b + s_i \in T_S$ and $b + s_i \notin \Int(T_S)$, meaning $b \in E_{i, S}$. Thus $\dual{H} = \bigcup_{(i, S) \in I \times \Pfin(D)} E_{i, S}$. Since $0 \in \dual{H}$, \cref{lem:baire} supplies $(i, S)$ such that $\Int(E_{i, S})$ is nonempty; pick $x \in \Int(E_{i, S})$. Then $\tau_i(\Int(E_{i, S}))$ is an open subset of $\dual{H}$ contained in $T_S$, hence contained in $\Int(T_S)$. In particular $x + s_i \in \Int(T_S)$, contradicting $x \in E_{i, S}$.
+\end{proof}
+
+\section{Finite Lists of Character Lifts}\label{sec:lists}
+
+We now show that, given a finite-test map $r : D \to H$, every character $b \in \dual{H}$ admits a finite list of lifts to $\dual{D}$ covering the common kernels of all pairs of bounded-length tests summing to $b$, and that a single list length works uniformly on a nonempty open subset of $\dual{H}$.
+
+\subsection*{Finite-index induction}
+
+\begin{lemma}\label{lem:overgroups}
+Let $D$ be an abelian group.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $M \le D$ has finite index, then there are only finitely many subgroups $L \le D$ satisfying $M \le L$.
+  \item If $A \le B \subsetneq L$ are subgroups of $D$ and $[L : A]$ is finite, then $[B : A]$ is finite and $[B : A] < [L : A]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), let $\pi : D \to D/M$ be the quotient homomorphism. For any subgroup $L \le D$ with $M \le L$, we have $\pi^{-1}(\pi(L)) = L$. Thus the assignment $L \mapsto \pi(L)$ injects $\{L \le D : M \le L\}$ into the power set of the finite group $D/M$.
+
+For (b), multiplicativity of subgroup index gives $[L : A] = [L : B] \cdot [B : A]$. Since $[L : A]$ is finite and positive, both factors are finite and positive. Since $B \subsetneq L$, we have $[L : B] \ge 2$, and therefore $[B : A] < [L : B] \cdot [B : A] = [L : A]$.
+\end{proof}
+
+\begin{lemma}\label{lem:lifts-aux}
+Let $D$ be an abelian group, $H \le D$ a subgroup, $b \in \dual{H}$, and $f : D \to \RZ$ a function such that for every $v \in H$ there exists a finite-index subgroup $M \le D$ satisfying $f(v + z) = b(v)$ for all $z \in M$. Then for every $N \in \N$ and every subgroup $L \le D$, there exists a finite set $\WW \subseteq \dual{D}$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $w|_H = b$ for every $w \in \WW$;
+  \item for every subgroup $A \le L$ of finite index $[L : A] \le N$ such that $f(x) = 0$ for all $x \in A$, there exists $w \in \WW$ with $A \le \ker w$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $N$, simultaneously for all subgroups $L \le D$.
+
+For $N = 0$, take $\WW = \emptyset$. Condition (1) is vacuous, and condition (2) is vacuous because every subgroup $A \le L$ satisfies $[L : A] \ge 1$.
+
+Now assume the conclusion holds for $N$ and all subgroups of $D$, and fix $L \le D$.
+\begin{itemize}
+  \item \emph{Case 1: $b(v) = 0$ for every $v \in H \cap L$.} By \cref{cor:extend-mod}, there exists $w \in \dual{D}$ such that $w|_H = b$ and $L \le \ker w$. Taking $\WW = \{w\}$ satisfies both (1) and (2), since every $A \le L$ obeys $A \le L \le \ker w$.
+  \item \emph{Case 2: there exists $v \in H \cap L$ with $b(v) \neq 0$.} By hypothesis, choose a finite-index subgroup $M \le D$ such that $f(v + z) = b(v)$ for all $z \in M$. For each subgroup $J \le D$ with $M \le J$, apply the inductive hypothesis to $N$ and $L \cap J$ to obtain a finite set $\WW_J \subseteq \dual{D}$. Put
+  \[
+    \WW = \bigcup_{M \le J \le D} \WW_J.
+  \]
+  By \cref{lem:overgroups}(a), this is a finite union of finite sets, hence finite, and every $w \in \WW$ satisfies $w|_H = b$.
+
+  Now let $A \le L$ be a subgroup of finite index $[L : A] \le N + 1$ such that $f|_A = 0$. Set $J = A + M \le D$, so $M \le J$ and $A \le L \cap J \le L$. We claim that $L \cap J \subsetneq L$. Indeed, if $L \cap J = L$, then $v \in L \subseteq J = A + M$, so $v = a + m$ for some $a \in A$ and $m \in M$. Then $-m \in M$, whence
+  \[
+    b(v) = f(v + (-m)) = f(a) = 0,
+  \]
+  contradicting $b(v) \neq 0$. Thus $A \le L \cap J \subsetneq L$. By \cref{lem:overgroups}(b), $[L \cap J : A]$ is finite and strictly less than $[L : A] \le N + 1$, so $[L \cap J : A] \le N$. By the inductive hypothesis applied to $J$, there exists $w \in \WW_J \subseteq \WW$ with $A \le \ker w$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection*{Uniform lists and passing to closures}
+
+Fix $r : D \to H$. For integers $m, k \in \N$, define $\LL_{m, k} \subseteq \dual{H} \times \dual{D}^k$ to be the set of all pairs $(b, W)$ with $W = (w_1, \dots, w_k)$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $w_i|_H = b$ for all $i \in [k]$;
+  \item for all $c, d \in \dual{H}$ with $c + d = b$ and all good tests $y, z \in \dual{D}^m$ for $c$ and $d$, respectively, there exists $i \in [k]$ such that $K(y) \cap K(z) \le \ker w_i$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:list-bound}
+Suppose $4x = 0$ for all $x \in D$, and suppose $r : D \to H$ satisfies the finite-test property. Then for every $m \in \N$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item For every $b \in \dual{H}$, there exist $k \in \N$ and $W \in \dual{D}^k$ with $(b, W) \in \LL_{m, k}$.
+  \item There exist $k \in \N$ and a nonempty open set $U \subseteq \dual{H}$ such that for every $b \in U$, there exists $W \in \dual{D}^k$ with $(b, W) \in \cl{\LL_{m, k}}$ (where the closure is taken in $\dual{H} \times \dual{D}^k$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), fix $b \in \dual{H}$ and set $f(x) = b(r(x))$. For each $v \in H$, the finite-test property gives $n \in \N$ and $y \in \dual{D}^n$ such that $f(v + z) = b(v)$ for all $z \in K(y)$, and $K(y)$ has finite index in $D$ by \cref{lem:bundle}(a). Apply \cref{lem:lifts-aux} with $L = D$ and $N = 4^m \cdot 4^m = 16^m$ to obtain a finite set $\WW \subseteq \dual{D}$ of lifts of $b$ covering every subgroup $A \le D$ of index at most $16^m$ on which $f$ vanishes. Let $k = \card{\WW}$ and enumerate $\WW$ as $W = (w_1, \dots, w_k) \in \dual{D}^k$.
+
+Condition (i) holds by construction. For (ii), let $c, d \in \dual{H}$ satisfy $c + d = b$ and let $y, z \in \dual{D}^m$ be good tests for $c$ and $d$, respectively. Set $A = K(y) \cap K(z)$. For every $x \in A$, we have $f(x) = b(r(x)) = c(r(x)) + d(r(x)) = 0$. Moreover, the diagonal map $D \to (D / K(y)) \times (D / K(z))$ has kernel $A$, so $D / A$ embeds into $(D / K(y)) \times (D / K(z))$. Using \cref{lem:bundle}(a), this yields
+\[
+  [D : A] \le [D : K(y)] \cdot [D : K(z)] \le 4^m \cdot 4^m = 16^m.
+\]
+Hence there exists $w \in \WW$ with $A \le \ker w$, and writing $w = w_i$ verifies (ii).
+
+For (b), for each $k \in \N$ let $S_k = \pi_1(\cl{\LL_{m, k}}) \subseteq \dual{H}$, where $\pi_1 : \dual{H} \times \dual{D}^k \to \dual{H}$ is the first projection. By \cref{lem:dual-compact}, $\dual{H} \times \dual{D}^k$ is compact, so the closed subset $\cl{\LL_{m, k}}$ is compact, and hence its continuous image $S_k$ is compact and thus closed in the Hausdorff space $\dual{H}$. By (a), $\dual{H} = \bigcup_{k \in \N} S_k$. Since $0 \in \dual{H}$, \cref{lem:baire} supplies $k \in \N$ for which $U = \Int(S_k)$ is nonempty. Every $b \in U$ lies in $S_k$, so there exists $W \in \dual{D}^k$ with $(b, W) \in \cl{\LL_{m, k}}$.
+\end{proof}
+
+\begin{lemma}\label{lem:still}
+Let $m, k \in \N$, $b, c, d \in \dual{H}$, and $W = (w_1, \dots, w_k) \in \dual{D}^k$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $(b, W) \in \cl{\LL_{m, k}}$, then $w_i|_H = b$ for all $i \in [k]$.
+  \item If $(c + d, W) \in \cl{\LL_{m, k}}$, $d$ is $m$-persistent, and $y, z \in \dual{D}^m$ are good tests for $c$ and $d$, respectively, then there exists $i \in [k]$ such that $K(y) \cap K(z) \le \ker w_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), fix $i \in [k]$ and $v \in H$. The maps $(p, W') \mapsto w'_i(v)$ and $(p, W') \mapsto p(v)$ from $\dual{H} \times \dual{D}^k$ to the Hausdorff space $\RZ$ are continuous by \cref{lem:dual-compact}. Hence the set $\{(p, W') : w'_i(v) = p(v)\}$ is closed. It contains $\LL_{m, k}$ by definition, so it contains $\cl{\LL_{m, k}}$; in particular $w_i(v) = b(v)$.
+
+For (b), suppose towards a contradiction that $K(y) \cap K(z) \not\le \ker w_i$ for every $i \in [k]$. For each $i \in [k]$, choose $x_i \in K(y) \cap K(z)$ such that $w_i(x_i) \neq 0$, and let $S = \{x_i : i \in [k]\} \in \Pfin(D)$ (if $k = 0$, then $S = \emptyset$). Since $z$ is a good test for $d$ and $S \subseteq K(z)$, we have $d \in \Sig_{m, S}$. Because $d$ is $m$-persistent, $\Sig_{m, S}$ is a neighbourhood of $d$ in $\dual{H}$.
+
+Since the map $(p, W') \mapsto p - c$ from $\dual{H} \times \dual{D}^k$ to $\dual{H}$ is continuous and maps $(c + d, W)$ to $d$, the set $V_1 = \{(p, W') : p - c \in \Sig_{m, S}\}$ is a neighbourhood of $(c + d, W)$. For each $i \in [k]$, continuity of $(p, W') \mapsto w'_i(x_i)$ and Hausdorffness of $\RZ$ imply that $\{(p, W') : w'_i(x_i) \neq 0\}$ is an open neighbourhood of $(c + d, W)$. Thus
+\[
+  V = V_1 \cap \bigcap_{i \in [k]} \{(p, W') : w'_i(x_i) \neq 0\}
+\]
+is a neighbourhood of $(c + d, W)$ in $\dual{H} \times \dual{D}^k$. Because $(c + d, W) \in \cl{\LL_{m, k}}$, there exists $(p, W') \in V \cap \LL_{m, k}$, where $W' = (w'_1, \dots, w'_k)$. Since $p - c \in \Sig_{m, S}$, there exists a good test $z' \in \dual{D}^m$ for $p - c$ with $S \subseteq K(z')$. As $c + (p - c) = p$, membership $(p, W') \in \LL_{m, k}$ gives an index $i \in [k]$ such that $K(y) \cap K(z') \le \ker w'_i$. (In particular $k \ge 1$.) Since $x_i \in K(y)$ and $x_i \in S \subseteq K(z')$, it follows that $w'_i(x_i) = 0$, contradicting $(p, W') \in V$.
+\end{proof}
+
+Combining the preceding lemmas yields the finite parametrization used in the square argument.
+
+\begin{proposition}\label{prop:patches}
+Suppose $4x = 0$ for all $x \in D$, and suppose $r : D \to H$ satisfies the finite-test property. Then there exist integers $m, k \in \N$, a nonempty open set $U \subseteq \dual{H}$, maps $\alpha_b : \Code_m \to \dual{D}$ for every $b \in \dual{H}$, and tuples $W(b) = (w_1(b), \dots, w_k(b)) \in \dual{D}^k$ for every $b \in U$, such that:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $w_s(b)|_H = b$ for all $b \in U$ and all $s \in [k]$;
+  \item for all $c, d \in \dual{H}$ with $c + d \in U$ and $d$ being $m$-persistent, there exists a triple $(t_1, t_2, s) \in \Code_m \times \Code_m \times [k]$ such that
+  \[
+    \alpha_c(t_1) + \alpha_d(t_2) = w_s(c + d).
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By \cref{prop:uniform}, fix $m \in \N$ such that every $b \in \dual{H}$ admits a good test $y_b \in \dual{D}^m$. By \cref{lem:bundle}(b), for each $b \in \dual{H}$ choose a map $\alpha_b : \Code_m \to \dual{D}$ whose image contains every character in $\dual{D}$ vanishing on $K(y_b)$. By \cref{lem:list-bound}(b), choose $k \in \N$ and a nonempty open set $U \subseteq \dual{H}$ such that for every $b \in U$ there exists $W(b) = (w_1(b), \dots, w_k(b)) \in \dual{D}^k$ with $(b, W(b)) \in \cl{\LL_{m, k}}$.
+
+Property (1) follows immediately from \cref{lem:still}(a). For (2), let $c, d \in \dual{H}$ satisfy $c + d \in U$ and suppose $d$ is $m$-persistent. By \cref{lem:still}(b), there exists $s \in [k]$ such that $K(y_c) \cap K(y_d) \le \ker w_s(c + d)$. By \cref{cor:split-char}, there exist $u, v \in \dual{D}$ with $K(y_c) \le \ker u$, $K(y_d) \le \ker v$, and $u + v = w_s(c + d)$. By choice of $\alpha_c$ and $\alpha_d$, there exist $t_1, t_2 \in \Code_m$ with $\alpha_c(t_1) = u$ and $\alpha_d(t_2) = v$, giving $\alpha_c(t_1) + \alpha_d(t_2) = w_s(c + d)$.
+\end{proof}
+
+\section{Monochromatic Squares and the Main Obstruction}\label{sec:square}
+
+To force a collision among the finite parametrizations of \cref{prop:patches}, we first fit an embedded finite Boolean cube of persistent shifts into any nonempty open subset of $\dual{H}$, and then apply the Hales--Jewett theorem.
+
+\subsection*{Fitting a Boolean cube into an open set}
+
+\begin{lemma}\label{lem:window}
+Let $E$ be an infinite abelian group satisfying $4x = 0$ for all $x \in E$. Every nonempty open set $U \subseteq \dual{E}$ contains a coset $a + L$ of an infinite subgroup $L \le \dual{E}$.
+\end{lemma}
+
+\begin{proof}
+Choose $a \in U$. By definition of the pointwise topology on $\dual{E}$, there exist a finite subset $S \subseteq E$ and open neighbourhoods $W_x \subseteq \RZ$ of $a(x)$ ($x \in S$) such that $\{\psi \in \dual{E} : \psi(x) \in W_x \text{ for all } x \in S\} \subseteq U$. Consider the restriction homomorphism $\rho : \dual{E} \to T_4^S$, $\rho(\psi) = (\psi(x))_{x \in S}$ (whose values lie in $T_4$ since $4\psi(x) = \psi(4x) = 0$). Set $L = \ker \rho \le \dual{E}$. Since $S$ and $T_4$ are finite, the quotient $\dual{E}/L \cong \rho(\dual{E}) \subseteq T_4^S$ is finite. Because $\dual{E}$ is infinite by \cref{cor:dual-infinite}, the subgroup $L$ must be infinite. For any $b \in L$ and any $x \in S$, we have $(a + b)(x) = a(x) + 0 = a(x) \in W_x$, so $a + b \in U$.
+\end{proof}
+
+Write $\F_2 = \Z/2\Z$ for the two-element field. An abelian group $B$ satisfying $2b = 0$ for all $b \in B$ is naturally a vector space over $\F_2$ (with $0 \cdot b = 0$ and $1 \cdot b = b$).
+
+\begin{lemma}\label{lem:cube}
+Let $B$ be an infinite abelian group satisfying $2b = 0$ for all $b \in B$. For every finite set $I$, there exists an injective group homomorphism $f : \F_2^I \to B$.
+\end{lemma}
+
+\begin{proof}
+Regard $B$ as a vector space over $\F_2$ and choose a basis $\mathcal{B}$ (by Zorn's lemma). If $\mathcal{B}$ were finite of size $d$, then $B$ would have cardinality $2^d < \infty$, contradicting the assumption that $B$ is infinite. Thus $\mathcal{B}$ is infinite, so we may choose an injective map $i \mapsto e_i$ from $I$ into $\mathcal{B}$. The map $f : \F_2^I \to B$ defined by $f(\varepsilon) = \sum_{i \in I} \varepsilon_i e_i$ is an $\F_2$-linear map, hence a group homomorphism, and is injective by linear independence of $(e_i)_{i \in I}$.
+\end{proof}
+
+\begin{proposition}\label{prop:grid}
+Let $D$ be a countable abelian group satisfying $4x = 0$ for all $x \in D$, and let $H \le D$ be an infinite subgroup satisfying $2v = 0$ for all $v \in H$. Let $r : D \to H$ be any map, let $m \in \N$, let $U \subseteq \dual{H}$ be a nonempty open set, and let $I$ be a finite set. Then there exist maps $x, y : \F_2^I \to \dual{H}$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $x$ is injective;
+  \item $x(i) + y(j) \in U$ for all $i, j \in \F_2^I$;
+  \item $y(j)$ is $m$-persistent for all $j \in \F_2^I$;
+  \item for all $i, j, u, v \in \F_2^I$, if $i + j = u + v$, then $x(i) + y(j) = x(u) + y(v)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $H \le D$, we have $4v = 0$ for all $v \in H$. By \cref{lem:window}, there exist $a \in \dual{H}$ and an infinite subgroup $L \le \dual{H}$ such that $a + L \subseteq U$. Every $\psi \in L$ satisfies $2\psi(v) = \psi(2v) = 0$ for all $v \in H$, so $2\psi = 0$ in $L$. By \cref{lem:cube}, there exists an injective homomorphism $f : \F_2^I \to L \subseteq \dual{H}$. Since $\F_2^I$ is finite (hence countable) and $D$ is countable, \cref{lem:persistent-shifts} supplies $b \in \dual{H}$ such that $b + f(j)$ is $m$-persistent for every $j \in \F_2^I$.
+
+Define $x, y : \F_2^I \to \dual{H}$ by $x(i) = a - b + f(i)$ and $y(j) = b + f(j)$. Then $x$ is injective because $f$ is injective and translation cancels, and (3) holds by choice of $b$. Moreover, for all $i, j \in \F_2^I$,
+\[
+  x(i) + y(j) = (a - b + f(i)) + (b + f(j)) = a + f(i + j).
+\]
+Since $f(i + j) \in L$, this gives $x(i) + y(j) \in a + L \subseteq U$, establishing (2), and immediately implies (4).
+\end{proof}
+
+\subsection*{The Hales--Jewett theorem and monochromatic squares}
+
+For a finite nonempty alphabet $\Sigma$ and a finite set $I$, a \emph{combinatorial line} in $\Sigma^I$ is specified by a function $\lambda : I \to \Sigma \cup \{*\}$ (where $* \notin \Sigma$ is a wildcard symbol) taking the value $*$ at least once. For each letter $a \in \Sigma$, the point $\ell_\lambda(a) \in \Sigma^I$ is defined by
+\[
+  \ell_\lambda(a)_i = \begin{cases}
+    a & \text{if } \lambda(i) = *, \\
+    \lambda(i) & \text{if } \lambda(i) \in \Sigma.
+  \end{cases}
+\]
+A colouring $c : \Sigma^I \to A$ is \emph{monochromatic} on $\lambda$ if there exists $q \in A$ such that $c(\ell_\lambda(a)) = q$ for all $a \in \Sigma$.
+
+We include a short, self-contained proof of the Hales--Jewett theorem~\cite{HalesJewett1963}, following Shelah's elementary inductive argument~\cite{Shelah1988}.
+
+\begin{theorem}[Hales--Jewett]\label{thm:hales-jewett}
+For every finite nonempty alphabet $\Sigma$ and every finite set $A$, there exists a finite set $I$ such that every colouring $c : \Sigma^I \to A$ admits a monochromatic combinatorial line.
+\end{theorem}
+
+\begin{proof}
+Let $k = \card{\Sigma} \ge 1$ and $r = \card{A}$. Without loss of generality, identify $\Sigma$ with $\Sigma_k = \{0, 1, \dots, k - 1\}$. If $r = 0$, then $A = \emptyset$ and no colouring $\Sigma_k^I \to A$ exists for any finite set $I$, so $I = \{1\}$ works vacuously. Assume now that $r \ge 1$. We prove by induction on $k \ge 1$ that there exists $N = N(k, r) \ge 1$ such that every colouring $c : \Sigma_k^{[N]} \to A$ admits a monochromatic combinatorial line.
+
+For the base case $k = 1$, take $N = 1$ and let $\lambda : [1] \to \Sigma_1 \cup \{*\}$ be given by $\lambda(1) = *$. Since $\Sigma_1 = \{0\}$ has only one element, every colouring is trivially monochromatic on $\lambda$.
+
+Now assume $k \ge 2$ and that $m = N(k - 1, r) \ge 1$ exists. Define positive integers $n_1, n_2, \dots, n_m$ recursively by
+\[
+  n_i = r^{\,k^{n_1 + \dots + n_{i-1}} (k - 1)^{m - i}} \qquad (1 \le i \le m),
+\]
+where the empty sum for $i = 1$ is $0$ (so $n_1 = r^{(k-1)^{m-1}}$). Put $N = n_1 + \dots + n_m$ and identify $\Sigma_k^{[N]}$ with the product $\Sigma_k^{[n_1]} \times \dots \times \Sigma_k^{[n_m]}$. For any $n \ge 1$ and any $0 \le t \le n$, define the word $u_{n, t} \in \Sigma_k^{[n]}$ by
+\[
+  (u_{n, t})_p = \begin{cases}
+    k - 2 & \text{if } 1 \le p \le t, \\
+    k - 1 & \text{if } t + 1 \le p \le n.
+  \end{cases}
+\]
+For any pair $0 \le s < t \le n$, define a wildcard word $\lambda_{n; s, t} : [n] \to \Sigma_k \cup \{*\}$ by
+\[
+  \lambda_{n; s, t}(p) = \begin{cases}
+    k - 2 & \text{if } 1 \le p \le s, \\
+    *     & \text{if } s + 1 \le p \le t, \\
+    k - 1 & \text{if } t + 1 \le p \le n.
+  \end{cases}
+\]
+Because $s < t$, the wildcard set $\{s + 1, \dots, t\}$ is nonempty, and we have $\ell_{\lambda_{n; s, t}}(k - 2) = u_{n, t}$ and $\ell_{\lambda_{n; s, t}}(k - 1) = u_{n, s}$.
+
+Fix a colouring $c : \Sigma_k^{[n_1]} \times \dots \times \Sigma_k^{[n_m]} \to A$. Going downward from $i = m$ to $i = 1$, we construct pairs $0 \le s_i < t_i \le n_i$ such that, setting $\lambda_i = \lambda_{n_i; s_i, t_i}$, we have
+\begin{equation}\label{eq:shelah-swap}
+\begin{aligned}
+  &c\bigl(x_1, \dots, x_{i-1},\; \ell_{\lambda_i}(k - 1),\; \ell_{\lambda_{i+1}}(w_{i+1}), \dots, \ell_{\lambda_m}(w_m)\bigr) \\
+  &\qquad = c\bigl(x_1, \dots, x_{i-1},\; \ell_{\lambda_i}(k - 2),\; \ell_{\lambda_{i+1}}(w_{i+1}), \dots, \ell_{\lambda_m}(w_m)\bigr)
+\end{aligned}
+\end{equation}
+for all $x_j \in \Sigma_k^{[n_j]}$ ($1 \le j < i$) and all $w_j \in \Sigma_{k-1}$ ($i < j \le m$).
+
+At step $i$, the wildcard words $\lambda_{i+1}, \dots, \lambda_m$ are already fixed. Let
+\[
+  P_i = \Sigma_k^{[n_1]} \times \dots \times \Sigma_k^{[n_{i-1}]} \times \Sigma_{k-1}^{m - i},
+\]
+so $\card{P_i} = k^{n_1 + \dots + n_{i-1}} (k - 1)^{m - i}$. For each $t \in \{0, 1, \dots, n_i\}$, define $f_t : P_i \to A$ by
+\[
+  f_t(x_1, \dots, x_{i-1}, w_{i+1}, \dots, w_m) = c\bigl(x_1, \dots, x_{i-1},\; u_{n_i, t},\; \ell_{\lambda_{i+1}}(w_{i+1}), \dots, \ell_{\lambda_m}(w_m)\bigr).
+\]
+There are $r^{\card{P_i}} = n_i$ functions from $P_i$ to $A$, and $n_i + 1$ choices for $t$. By the pigeonhole principle, there exist $0 \le s_i < t_i \le n_i$ with $f_{s_i} = f_{t_i}$. Since $\ell_{\lambda_i}(k - 1) = u_{n_i, s_i}$ and $\ell_{\lambda_i}(k - 2) = u_{n_i, t_i}$, this is precisely~\eqref{eq:shelah-swap}.
+
+Having chosen $\lambda_1, \dots, \lambda_m$, define an induced colouring $\tilde{c} : \Sigma_{k-1}^{[m]} \to A$ by
+\[
+  \tilde{c}(w_1, \dots, w_m) = c\bigl(\ell_{\lambda_1}(w_1), \dots, \ell_{\lambda_m}(w_m)\bigr).
+\]
+By the inductive hypothesis for $k - 1$, there exist a combinatorial line $\mu : [m] \to \Sigma_{k-1} \cup \{*\}$ (with at least one wildcard) and a colour $q \in A$ such that $\tilde{c}(\ell_\mu(a)) = q$ for all $a \in \Sigma_{k-1}$.
+
+Define a wildcard word $\Lambda$ on $[n_1] \sqcup \dots \sqcup [n_m] \cong [N]$ whose $i$-th block is the fixed (wildcard-free) word $\ell_{\lambda_i}(\mu(i)) \in \Sigma_k^{[n_i]}$ when $\mu(i) \in \Sigma_{k-1}$, and the wildcard word $\lambda_i$ when $\mu(i) = *$. Since $\mu$ contains at least one $*$ and each $\lambda_i$ contains at least one $*$, $\Lambda$ is a combinatorial line in $\Sigma_k^{[N]}$. For every $a \in \Sigma_{k-1}$, the $i$-th block of $\ell_\Lambda(a)$ is $\ell_{\lambda_i}(\ell_\mu(a)_i)$, so
+\[
+  c(\ell_\Lambda(a)) = \tilde{c}(\ell_\mu(a)) = q.
+\]
+It remains to check that $c(\ell_\Lambda(k - 1)) = q$. List the wildcard indices of $\mu$ in increasing order as $1 \le i_1 < i_2 < \dots < i_d \le m$. For each $0 \le p \le d$, let $Z^{(p)} \in \Sigma_k^{[n_1]} \times \dots \times \Sigma_k^{[n_m]}$ be the word whose $j$-th block is:
+\[
+  Z^{(p)}_j = \begin{cases}
+    \ell_{\lambda_j}(\mu(j)) & \text{if } \mu(j) \in \Sigma_{k-1}, \\
+    \ell_{\lambda_j}(k - 1)  & \text{if } j \in \{i_1, \dots, i_p\}, \\
+    \ell_{\lambda_j}(k - 2)  & \text{if } j \in \{i_{p+1}, \dots, i_d\}.
+  \end{cases}
+\]
+Then $Z^{(0)} = \ell_\Lambda(k - 2)$ and $Z^{(d)} = \ell_\Lambda(k - 1)$. For each $1 \le p \le d$, setting $i = i_p$, the words $Z^{(p-1)}$ and $Z^{(p)}$ differ only in block $i$, where $Z^{(p-1)}$ has $\ell_{\lambda_i}(k - 2)$ and $Z^{(p)}$ has $\ell_{\lambda_i}(k - 1)$, while every block $j > i$ equals $\ell_{\lambda_j}(w_j)$ with $w_j \in \Sigma_{k-1}$ (namely $w_j = \mu(j)$ if $\mu(j) \in \Sigma_{k-1}$ and $w_j = k - 2$ if $\mu(j) = *$). Applying~\eqref{eq:shelah-swap} at index $i$ gives $c(Z^{(p)}) = c(Z^{(p-1)})$. Chaining these equalities yields
+\[
+  c(\ell_\Lambda(k - 1)) = c(Z^{(d)}) = \dots = c(Z^{(0)}) = c(\ell_\Lambda(k - 2)) = q.
+\]
+Hence $c$ is monochromatic on $\Lambda$, completing the induction.
+\end{proof}
+
+\begin{corollary}\label{cor:square}
+For every finite set $A$, there exists a finite set $I$ such that for every colouring $C : \F_2^I \times \F_2^I \to A$, there exist $i, j, u, v \in \F_2^I$ satisfying
+\[
+  i \neq u, \qquad i + j = u + v, \qquad i + v = u + j,
+\]
+and $C(i, j) = C(u, v) = C(i, v) = C(u, j)$.
+\end{corollary}
+
+\begin{proof}
+Apply \cref{thm:hales-jewett} to the four-element alphabet $\Sigma = \F_2 \times \F_2$ and the finite set $A$ to obtain a finite set $I$. Given $C : \F_2^I \times \F_2^I \to A$, define $c : (\F_2 \times \F_2)^I \to A$ by $c(z) = C(z^{(1)}, z^{(2)})$, where $z^{(1)}_t$ and $z^{(2)}_t$ denote the first and second coordinates of $z_t \in \F_2 \times \F_2$. By choice of $I$, there exist a combinatorial line $\lambda : I \to (\F_2 \times \F_2) \cup \{*\}$ and a colour $q \in A$ such that $c(\ell_\lambda(a, b)) = q$ for all $(a, b) \in \F_2 \times \F_2$.
+
+For each $a, b \in \F_2$, define $p(a), q'(b) \in \F_2^I$ coordinatewise by
+\[
+  p(a)_t = \begin{cases} a & \text{if } \lambda(t) = *, \\ \lambda(t)_1 & \text{otherwise}, \end{cases}
+  \qquad
+  q'(b)_t = \begin{cases} b & \text{if } \lambda(t) = *, \\ \lambda(t)_2 & \text{otherwise}. \end{cases}
+\]
+Then $\ell_\lambda(a, b)^{(1)} = p(a)$ and $\ell_\lambda(a, b)^{(2)} = q'(b)$, so $C(p(a), q'(b)) = c(\ell_\lambda(a, b)) = q$ for all $a, b \in \F_2$. Set $i = p(0)$, $j = q'(0)$, $u = p(1)$, and $v = q'(1)$. Then all four pairs $(i, j)$, $(u, v)$, $(i, v)$, $(u, j)$ receive colour $q$. Choosing $t \in I$ with $\lambda(t) = *$ gives $i_t = 0 \neq 1 = u_t$, so $i \neq u$. Finally, at every coordinate $t \in I$ with $\lambda(t) = *$, we have $0 + 0 = 1 + 1$ and $0 + 1 = 1 + 0$ in $\F_2$, while at every fixed coordinate $t$ both sides equal $\lambda(t)_1 + \lambda(t)_2$. Hence $i + j = u + v$ and $i + v = u + j$.
+\end{proof}
+
+\subsection*{Proof of the main results}
+
+\begin{lemma}\label{lem:equal-lifts}
+Let $D$ be an abelian group and $H \le D$ a subgroup such that every $v \in H$ equals $2x$ for some $x \in D$. If $a, b, c, d, w, z \in \dual{D}$ satisfy
+\[
+  a + b = w, \qquad c + d = w, \qquad a + d = z, \qquad c + b = z,
+\]
+then $w|_H = z|_H$.
+\end{lemma}
+
+\begin{proof}
+In the abelian group $\dual{D}$,
+\[
+  w + w = (a + b) + (c + d) = (a + d) + (c + b) = z + z.
+\]
+For any $v \in H$, write $v = 2x$ with $x \in D$. Then
+\[
+  w(v) = w(x + x) = w(x) + w(x) = z(x) + z(x) = z(x + x) = z(v). \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:conflict}]
+Note first that for every $v \in H$, writing $v = 2x$ with $x \in D$ gives $2v = 4x = 0$.
+
+Suppose towards a contradiction that there exists a continuous retraction $r : D\bohr \to H\bohr$. By \cref{prop:test-of-retraction}, $r$ satisfies the finite-test property. By \cref{prop:patches}, there exist $m, k \in \N$, a nonempty open set $U \subseteq \dual{H}$, maps $\alpha_b : \Code_m \to \dual{D}$ ($b \in \dual{H}$), and tuples $W(b) = (w_1(b), \dots, w_k(b)) \in \dual{D}^k$ ($b \in U$) such that:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $w_s(b)|_H = b$ for all $b \in U$ and $s \in [k]$;
+  \item for all $c, d \in \dual{H}$ with $c + d \in U$ and $d$ being $m$-persistent, there exists a triple $(t_1, t_2, s) \in A := \Code_m \times \Code_m \times [k]$ with $\alpha_c(t_1) + \alpha_d(t_2) = w_s(c + d)$.
+\end{enumerate}
+
+Apply \cref{cor:square} to the finite set $A$ to obtain a finite set $I$, and then apply \cref{prop:grid} to obtain maps $x, y : \F_2^I \to \dual{H}$ such that $x$ is injective, $x(i) + y(j) \in U$ for all $i, j \in \F_2^I$, every $y(j)$ is $m$-persistent, and $x(i) + y(j) = x(u) + y(v)$ whenever $i + j = u + v$.
+
+For each pair $(i, j) \in \F_2^I \times \F_2^I$, property~(2) allows us to choose a colour $C(i, j) = (t_1(i, j), t_2(i, j), s(i, j)) \in A$ such that
+\[
+  \alpha_{x(i)}(t_1(i, j)) + \alpha_{y(j)}(t_2(i, j)) = w_{s(i, j)}(x(i) + y(j)).
+\]
+By choice of $I$, there exist $i, j, u, v \in \F_2^I$ with $i \neq u$, $i + j = u + v$, and $i + v = u + j$ such that all four pairs $(i, j)$, $(u, v)$, $(i, v)$, $(u, j)$ receive the same colour $(t_1, t_2, s) \in A$. Set
+\[
+  a = \alpha_{x(i)}(t_1), \quad b = \alpha_{y(j)}(t_2), \quad c = \alpha_{x(u)}(t_1), \quad d = \alpha_{y(v)}(t_2),
+\]
+and set $w = w_s(x(i) + y(j))$ and $z = w_s(x(i) + y(v))$. Because $x(i) + y(j) = x(u) + y(v)$ and $x(i) + y(v) = x(u) + y(j)$, the defining equations of $C$ at the four corners of the square read
+\[
+  a + b = w, \qquad c + d = w, \qquad a + d = z, \qquad c + b = z.
+\]
+By \cref{lem:equal-lifts}, it follows that $w|_H = z|_H$. Using property~(1) at $x(i) + y(j) \in U$ and $x(i) + y(v) \in U$, we obtain
+\[
+  x(i) + y(j) = w|_H = z|_H = x(i) + y(v) = x(u) + y(j).
+\]
+Cancelling $y(j)$ gives $x(i) = x(u)$, which contradicts $i \neq u$ by injectivity of $x$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:main}]
+Let $D = \bigoplus_{n \in \N} \Z/4\Z$, which is a countable abelian group satisfying $4x = 0$ for all $x \in D$. Let $H = 2D = \{2x : x \in D\} \le D$. As a subgroup of the countable group $D$, $H$ is countable. For each $n \in \N$, let $e_n \in D$ denote the element with $1 \in \Z/4\Z$ in coordinate $n$ and $0$ in all other coordinates. The map $n \mapsto 2e_n$ from $\N$ to $H$ is injective: if $n \neq m$, the $n$-th coordinate of $2e_n$ is $2 \in \Z/4\Z$, whereas the $n$-th coordinate of $2e_m$ is $0 \in \Z/4\Z$. Hence $H$ is countably infinite (in fact $H \cong \bigoplus_{n \in \N} \Z/2\Z$). By definition every element of $H$ has the form $2x$ for some $x \in D$, so \cref{thm:conflict} implies that there is no continuous retraction $r : D\bohr \to H\bohr$.
+\end{proof}
+
+\section{Remarks and Open Questions}\label{sec:open}
+
+The counterexample $H = 2D$ inside $D = \bigoplus_{n \in \N} \Z/4\Z$ highlights the role of algebraic embedding conditions in the existence of Bohr retractions. Whenever a subgroup $H$ of an abelian group $G$ is an algebraic direct summand ($G = H \oplus K$), the projection $r : G \to H$ along $K$ is a group homomorphism and is therefore continuous from $G\bohr$ to $H\bohr$, since precomposing any character of $H$ with $r$ produces a character of $G$. In particular, every subgroup of an abelian group of prime exponent $p$ (a vector space over $\F_p$)—such as exponent $2$ or $3$—is a continuous, indeed homomorphic, retract in the Bohr topology. Thus exponent $4$ is the smallest bounded exponent in which a countable subgroup can fail to be a Bohr retract.
+
+Recall that a subgroup $H \le G$ is \emph{pure} if $nH = H \cap nG$ for every integer $n \ge 1$. Our counterexample fails purity completely, since every nonzero element of $H = 2D$ is divisible by $2$ in $D$ without being divisible by $2$ in $H$. (In a bounded abelian group, every pure subgroup is in fact an algebraic direct summand, hence automatically a Bohr retract.) We do not know whether purity suffices in general: must every countable pure subgroup $H$ of an arbitrary abelian group $G$ satisfy that $H\bohr$ is a continuous retract of $G\bohr$?
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,23 @@
+problem_id: TBE-OP-0593
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.InitialCompactGCH.of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 90
+notes: >-
+  Yes under GCH, as E. van Douwen showed according to the note to C37 in Pearl's
+  collection; see his paper The product of two normal initially κ-compact spaces, Trans.
+  Amer. Math. Soc. 336 (1993), which was not consulted for this proof. For each regular
+  infinite κ construct κ⁺ colourings of κ. Each sequence of bounded blocks escaping the
+  initial segments has arbitrarily late monochromatic blocks for any finite selection of
+  sufficiently late colourings and either prescribed colour. Take the two subspaces of βκ
+  consisting of the bounded ultrafilters together with those containing all sufficiently
+  late classes of the given colour. Both are initially κ-compact, but the diagonal of
+  principal ultrafilters in their product has no cluster point at infinity. For singular κ
+  use the theorem of Saks, Stephenson and Vaughan on singular strong limits, formalised by
+  Evgenii Pavlov for TBE-OP-2108. Whether ZFC proves the "only if" direction remains open.

@@ -13,6 +13,7 @@ public import TopologyByExample.Forcing.QSetIteration.Start
 public import TopologyByExample.Forcing.TightnessKept.Iterate
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.Continuum
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.QSetIteration.Model
@@ -99,12 +100,7 @@ private theorem holds {N : CTM.{u}} {sh : Bool} (hc : ContinuumEqAleph2In N.carr
     (hT : sh ↔ ¬ ExistsBinarySouslinTreeIn N.carrier) :
     (withQSet true false true true false false false sh).Holds N.carrier := by
   have hb := meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hn
-  exact (InvariantValues.of_large
-    (iff_of_true rfl (meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hn))
-    (iff_of_false Bool.false_ne_true (not_not_intro hb)) (iff_of_true rfl hcov)
-    (iff_of_false Bool.false_ne_true (not_not_intro hn))
-    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-    (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)).holds_withQSet hc hQ
+  exact (InvariantValues.of_small_uniformity hn hcov).holds_withQSet hc hQ
       (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb) hT
 
 /-- **An uncountable `Q`-set and a Souslin tree with inseparable steps.** In one model

@@ -65,15 +65,15 @@ structure System (r b : ℕ) (β : ℕ → ℕ) (I : Finset ℕ) (V : ℕ → Fi
   early : ∀ l ∈ I, ((I.filter (· < l)).biUnion V).card ≤ β l
 
 private theorem exists_root (M j : ℕ) :
-    ∃ w, w ^ (M + 1) ≤ Num.P j ∧ ∀ x, x ^ (M + 1) ≤ Num.P j → x ≤ w := by
+    ∃ w, w ^ (M + 1) ≤ Num.k j ∧ ∀ x, x ^ (M + 1) ≤ Num.k j → x ≤ w := by
   classical
-  exact ⟨Nat.findGreatest (fun x ↦ x ^ (M + 1) ≤ Num.P j) (Num.P j),
-    Nat.findGreatest_spec (P := fun x ↦ x ^ (M + 1) ≤ Num.P j) (Nat.zero_le _) (by simp),
+  exact ⟨Nat.findGreatest (fun x ↦ x ^ (M + 1) ≤ Num.k j) (Num.k j),
+    Nat.findGreatest_spec (P := fun x ↦ x ^ (M + 1) ≤ Num.k j) (Nat.zero_le _) (by simp),
     fun x hx ↦ Nat.le_findGreatest ((Nat.le_self_pow (by omega) x).trans hx) hx⟩
 
 /-- **The norm of the unions.** In a system of rank `r` whose size is at least `size r b`, and not
 too large, the unions of members of two families have the norm `r`. -/
-theorem System.nor_pairs {R K : ℕ} (hK : ∀ j, b ≤ j → (K ^ 2 * (j + 1)) ^ (2 * R + 2) ≤ Num.P j)
+theorem System.nor_pairs {R K : ℕ} (hK : ∀ j, b ≤ j → (K ^ 2 * (j + 1)) ^ (2 * R + 2) ≤ Num.k j)
     (r : ℕ) (hr : r ≤ R) (I : Finset ℕ) (V : ℕ → Finset (Finset ℕ)) (h : System r b β I V)
     (hI : size r b ≤ I.card) (hIK : I.card ≤ K) : Nor r b (pairs I V) := by
   classical
@@ -95,7 +95,7 @@ theorem System.nor_pairs {R K : ℕ} (hK : ∀ j, b ≤ j → (K ^ 2 * (j + 1)) 
         (∀ u ∈ (I.filter (· < l)).biUnion V, ∀ j < β l, ∀ z ∈ V₁, ∀ z' ∈ V₁,
           f j (z ∪ u) = f j (z' ∪ u)) ∧
         ∀ u ∈ (I.filter (· < l)).biUnion V, ∀ j, β l ≤ j →
-          (V₁.image fun z ↦ f j (z ∪ u)).card ^ (2 * r + 7 + 1) ≤ Num.P j := by
+          (V₁.image fun z ↦ f j (z ∪ u)).card ^ (2 * r + 7 + 1) ≤ Num.k j := by
       by_cases hl : l ∈ I
       · obtain ⟨V₁, h1⟩ := (h.nor l hl : Nor (2 * r + 7 + 1) _ _).unions (r := r) (by omega)
           (h.early l hl) (fun x ↦ (hc x).trans_le (hB l hl)) (fun z ↦ (hp z).trans_le (hB l hl)) hf
@@ -113,7 +113,7 @@ theorem System.nor_pairs {R K : ℕ} (hK : ∀ j, b ≤ j → (K ^ 2 * (j + 1)) 
         (∀ u ∈ I.image y₁, ∀ z ∈ V₂, ∀ z' ∈ V₂, p (z ∪ u) = p (z' ∪ u)) ∧
         (∀ u ∈ I.image y₁, ∀ j < β l, ∀ z ∈ V₂, ∀ z' ∈ V₂, f j (z ∪ u) = f j (z' ∪ u)) ∧
         ∀ u ∈ I.image y₁, ∀ j, β l ≤ j →
-          (V₂.image fun z ↦ f j (z ∪ u)).card ^ (2 * r + 6 + 1) ≤ Num.P j := by
+          (V₂.image fun z ↦ f j (z ∪ u)).card ^ (2 * r + 6 + 1) ≤ Num.k j := by
       by_cases hl : l ∈ I
       · obtain ⟨V₂, h2⟩ := ((h1 l hl).2.1 : Nor (2 * r + 6 + 1) _ _).unions (r := r) (by omega)
           (Finset.card_image_le.trans (h.card l hl)) (fun x ↦ (hc x).trans_le (hB l hl))
@@ -172,7 +172,7 @@ theorem System.nor_pairs {R K : ℕ} (hK : ∀ j, b ≤ j → (K ^ 2 * (j + 1)) 
       exact (hpc (hJ hl) (hJ hl') hlt hx hy).trans (heJ l hl l' hl' hlt)
     -- the number of values
     obtain ⟨w, hw, hmax⟩ := exists_root (2 * r + 6) j
-    have hP : 1 ≤ Num.P j := Nat.two_pow_pos _
+    have hP : 1 ≤ Num.k j := Num.k_pos j
     have hw1 : 1 ≤ w := hmax 1 (by simpa using hP)
     have hpair (l : ℕ) (hl : l ∈ J) (l' : ℕ) (hl' : l' ∈ J) (hlt : l < l') :
         ((V₂ l ×ˢ V₂ l').image fun q ↦ f j (q.1 ∪ q.2)).card ≤ (j + 1) * w := by

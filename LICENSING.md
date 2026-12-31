@@ -35,6 +35,15 @@ their text is not reproduced.
 
 ## Third-party material
 
+- **Three-dimensional PL approximation and triangulation** in
+  [lean/Moise/](lean/Moise/). The code comes from the DifferentialGeometry
+  contributors' [v1.0.0 release](https://github.com/qinz1yang/differential-geometry/tree/260d78bde1734eea2c25ed8b015c254d680f481f)
+  under [Apache-2.0](lean/Moise/LICENSE). The [port notes](lean/Moise/README.md)
+  and [original notice](lean/Moise/NOTICE) credit the incorporated work of
+  Álvaro Begué, Ayush Khaitan, the ClassificationOfSurfaces contributors,
+  Steven Sivek and Kai Lam. We selected the PL arguments, shortened and
+  split modules, narrowed imports and adapted the proofs to our Lean and
+  Mathlib versions.
 - **Quadratic complex dynamics** in [lean/ComplexDynamics/](lean/ComplexDynamics/).
   The [port notes](lean/ComplexDynamics/README.md) record the source revisions,
   licence files, proof dependencies, adaptations and the parts developed here.
@@ -137,13 +146,18 @@ their text is not reproduced.
   repaired for Mathlib API changes; upstream's `import Mathlib` replaced by specific imports; a few
   `private` declarations made public because public statements or exposed definitions use them;
   docstrings added where this repository's linters require them, the `@[simp]` attribute removed
-  from three lemmas that `simp` now proves, and three lemmas marked `@[nolint unusedArguments]`;
+  from three lemmas that `simp` now proves, and four lemmas marked `@[nolint unusedArguments]`;
   and, at the level of statements, only these changes of form: a set used as a predicate written
   `(· ∈ D)`, the subtype projection `.1` written `.val`, an unused `DecidableEq` instance argument
   dropped from two lemmas, two instance arguments made implicit in `Result`, and Mathlib's rename
   of `transfiniteIterate` to `supTransfiniteIterate` followed in one statement. The upstream files
   carry no per-file headers. The port was made by Claude (Anthropic's AI model) working under the
-  direction of Lucas Wiman; the upstream authors have not reviewed it.
+  direction of Lucas Wiman; the upstream authors have not reviewed it. A later generalisation
+  in `Spaces/SparseTwin015.lean` removes the unused torsion-freeness argument from
+  `boundedIndependent_insert_of_not_forbidden` and `bounded_deletion` in `FiniteCombinatorics`.
+  Under the same Apache-2.0 licence, `OpenProblems/Resolved/TbeOp2394.lean` adapts the
+  fusion and extension arguments from the local Wallace port to rational coefficients
+  with prescribed integral limit points.
 - **The Lean 4 companion of V. de O. Rodrigues, *Determining the Rearrangement Number***
   (arXiv:2607.18726, a preprint; Copyright 2026 Vinicius de Oliveira Rodrigues, Apache-2.0;
   <https://github.com/vo-rodrigues/rr-equals-nonmeager-paper>, directory `lean/NonMRR/`, commit
@@ -151,7 +165,8 @@ their text is not reproduced.
   copied). Adapted: all 27 files of `lean/NonMRR/` as
   `lean/TopologyByExample/Theorems/RearrangementNumber/*.lean`. Their headers keep the original
   copyright holder and author and add the repository owner; each module docstring carries a
-  Provenance section. Changes: ported from Lean 4.30.0 to this repository's pinned Lean and Mathlib
+  Provenance section. `OpenProblems/Resolved/CategoryEscape.lean` adapts two of these proofs
+  to the dual statement. Changes: ported from Lean 4.30.0 to this repository's pinned Lean and Mathlib
   and to the module system; namespace `NonMRR` renamed `TopologyByExample.RearrangementNumber`;
   deprecated Mathlib names updated (`continuous_subtypeVal`, `Set.mem_ofPred_eq`, `Set.ofPred_exists`,
   `ite_eq_left`, `ite_eq_right`, `dite_eq_left`, `dite_eq_right`, `ite_true`, `ite_false`); minor
@@ -317,3 +332,8 @@ pinned Mathlib. `DowkerWatson.lean` applies this project's product criterion
 and catalogue definitions. The [source notices](https://github.com/CARL-JOSEPH-LEE/dowker-spaces/blob/90450c46ea960b17e85f564ebf727fd0f4b87ae4/NOTICE)
 credit The Formal Conjectures Authors for the earlier problem statements and
 David R. MacIver and contributors for the Balogh developments consulted.
+
+`OpenProblems/Resolved/TbeOp0270.lean` adapts the coding, scheduling and
+reservation games from Li's `DowkerConstruction.lean` under the same Apache-2.0
+licence. It adds tests for separating discrete families of closed sets and
+allows the games to reserve the values of those tests.

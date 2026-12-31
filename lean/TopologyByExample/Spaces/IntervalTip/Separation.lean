@@ -9,6 +9,7 @@ public import TopologyByExample.Spaces.IntervalTip.Base
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 import Mathlib.Topology.Connected.PathConnected
+import TopologyByExample.Theorems.SpecializingRetractions
 
 /-!
 # Closed sets and compact tests on the ray with an extra interval
@@ -40,13 +41,8 @@ theorem td : TDSpace Space := by
       open_tip.isInducing open_tip.isOpen_range.isLocallyClosed
 
 /-- Disjoint closed sets can be separated by pulling back a separation on the ray. -/
-theorem normalSpace : NormalSpace Space where
-  normal A B ha hb hd := by
-    obtain ⟨U, V, hu, hv, hau, hbv, hd'⟩ := normal_separation
-      (ha.preimage continuous_base) (hb.preimage continuous_base) (hd.preimage base)
-    exact ⟨_, _, hu.preimage continuous_proj, hv.preimage continuous_proj,
-      fun x hx ↦ hau ((specializes_proj x).mem_closed ha hx),
-      fun x hx ↦ hbv ((specializes_proj x).mem_closed hb hx), hd'.preimage proj⟩
+theorem normalSpace : NormalSpace Space :=
+  normalSpace_of_specializes continuous_base continuous_proj specializes_proj
 
 private theorem compact_tip_trace {K : Set Space} (hk : IsCompact K) (hs : IsSaturated K) :
     IsCompact (tip ⁻¹' K) := by

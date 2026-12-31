@@ -4,6 +4,11 @@ This directory holds the forcing used for the consistency and independence resul
 extensions, iterations, Boolean completions, tools for definability, and the models. The arguments, plans and
 inventories of models are in [`notes/forcing/`](../../../notes/forcing/).
 
+For the models realising additional properties over the 101 exact profiles,
+see the [construction guide](../../../notes/forcing/topological-models/handoff.md).
+It links the joint model statements, the reusable preservation lemmas for
+measured trees and finitely decisive orders, and the checks for model data.
+
 ## General theory
 
 ### `Iteration/`
@@ -225,11 +230,13 @@ of its files. [MODELS.md](MODELS.md) groups them by subject. The table
 [universe-theorems.yaml](../../../notes/forcing/universe-theorems.yaml) lists the theorems which realise values of
 these properties, and `uv run python -m topology_by_example.universes table` prints the models.
 
-Four directories are the finished part of a construction whose last theorem is still missing, and nothing else in
-the library uses them so far: `GoodnessModels/`, `MeasuredTrees/`, `RandomAutomorphisms/` and `JointFar/`. The last
-has the posets for an iteration which would give `HasJointIterands`, the hypothesis under which
-`FarRelationRows/JointRows` proves its rows. What is missing in each case is in
-[universe-unfinished.md](../../../notes/forcing/universe-unfinished.md).
+[JointFar](JointFar/Iteration.lean) supplies the free-sequence iterands for
+[FarRelationRows](FarRelationRows/JointRows.lean). [MeasuredTrees](MeasuredTrees/Iterand.lean)
+provides the tree stages of the [automorphism construction](AutomorphismModels/Silver/SlotSchedule.lean).
+[Weighted hits](HitSystems/Weighted/Rows.lean) preserve a countably compact dense system
+through the splitting tasks, with Laver and optionally Mathias forcing.
+The [matrix](../../../notes/forcing/topological-models/matrix.md) lists witnesses and remaining gaps.
+[Universe unfinished](../../../notes/forcing/universe-unfinished.md) describes an earlier stage of the work.
 
 ## Notes
 

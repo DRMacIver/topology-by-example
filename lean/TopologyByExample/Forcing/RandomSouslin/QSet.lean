@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.Random.FairCoin
 public import TopologyByExample.Forcing.RandomExtension.Model
+public import TopologyByExample.Forcing.RandomSouslin.Bits
 public import TopologyByExample.Forcing.RandomSouslin.Points
 public import TopologyByExample.Forcing.RandomSouslin.Random
 public import TopologyByExample.Forcing.Universe.Rows
@@ -32,8 +33,8 @@ conditions decide countably many statements. For all but countably many `γ < ω
 deciding any one of the statements whose support omits `γ` are predense. So the truth of these
 statements at almost every point does not change with the coin at `γ`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -232,119 +233,6 @@ private theorem ae_flip_iff (M : CTM.{u}) (hκ : κ ∈ M.carrier) (hω : ZFSet.
       obtain ⟨r, hr, hrp, hrq⟩ := hF.directed hp hq
       exact hd r (hF.subset hr) hrp (hmono q r hrq h)
     exact iff_of_false (hF h2 hpx) (hF h3 hpx')
-
-/-! ### The condition for one coin -/
-
-/-- The condition `p` says that the coin at `γ` is `1`. -/
-@[expose] def IsCoin (M : Set ZFSet.{u}) (γ p : ZFSet.{u}) : Prop :=
-  ∃ e ∈ M, ∃ T ∈ M, p = ZFSet.pair e T ∧ ∃ i ∈ ZFSet.omega, ZFSet.pair i γ ∈ e ∧
-    ∀ t ∈ rndBinSeqs, t ∈ T ↔ (i ∈ dom t → ZFSet.pair i (zfNat 1) ∈ t)
-
-theorem definable2_isCoin : Definable2 M (IsCoin M) := by
-  have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ZFSet.pair (ρ 0) (ρ 6) ∈ ρ 5 ∧
-      ∀ t ∈ ρ 1, t ∈ ρ 4 ↔ (ρ 0 ∈ dom t → ZFSet.pair (ρ 0) (ρ 2) ∈ t)) :=
-    (PureDelta0.pair_mem 0 6 5).and (PureDelta0.ball 1 ((PureDelta0.mem 0 5).iff
-      ((PureDelta0.mem_dom 1 0).imp (PureDelta0.pair_mem 1 3 0))))
-  have h' : DefinablePred M (fun ρ ↦ ZFSet.pair (ρ 0) (ρ 3) ∈ ρ 2 ∧
-      ∀ t ∈ rndBinSeqs, t ∈ ρ 1 ↔ (ρ 0 ∈ dom t → ZFSet.pair (ρ 0) (zfNat 1) ∈ t)) := by
-    have h2 := (h.toDefinablePred (M := M)).reindex
-      (fun | 0 => 2 | 1 => 0 | 2 => 1 | 3 => 0 | 4 => 3 | 5 => 4 | _ => 5)
-    exact ((h2.spec rndBinSeqs_mem).spec
-      (trans omega_mem (zfNat_mem_omega 1))).of_iff fun _ _ ↦ Iff.rfl
-  exact DefinablePred.ex (DefinablePred.ex ((PureDelta0.isPair 1 0 3).toDefinablePred.and
-    (DefinablePred.bex_const trans omega_mem h')))
-
-private theorem branches_coin {e T γ : ZFSet.{u}} {k : ℕ} (hk : place e k = γ)
-    (h : ∀ t ∈ rndBinSeqs, t ∈ T ↔ (zfNat k ∈ dom t → ZFSet.pair (zfNat k) (zfNat 1) ∈ t)) :
-    branches (place e) T = {x | x γ = true} := by
-  have hw (x : ZFSet.{u} → Bool) (n : ℕ) :
-      rndOfFinBool (fun i : Fin n ↦ x (place e i)) ∈ rndBinSeqs.{u} :=
-    mem_finSeqs.mpr ⟨_, zfNat_mem_omega n, rndOfFinBool_isFunc _⟩
-  ext x
-  constructor
-  · intro hx
-    have h1 := (h _ (hw x _)).mp (hx (k + 1)) (by
-      rw [dom_eq_of_isFunc (rndOfFinBool_isFunc _)]
-      exact zfNat_mem_iff.mpr (Nat.lt_succ_self k))
-    obtain ⟨j, hj, hb⟩ := (pair_mem_rndOfFinBool_iff _ _ _).mp h1
-    rw [← zfNat_injective hj, hk] at hb
-    by_contra h0
-    exact zfNat_one_ne_empty (hb.trans (ite_eq_right h0))
-  · intro hx n
-    refine (h _ (hw x n)).mpr fun hd ↦ ?_
-    rw [dom_eq_of_isFunc (rndOfFinBool_isFunc _)] at hd
-    refine (pair_mem_rndOfFinBool_iff _ _ _).mpr ⟨⟨k, zfNat_mem_iff.mp hd⟩, rfl, ?_⟩
-    simp only [hk]
-    exact (ite_eq_left hx).symm
-
-theorem IsCoin.randomSet (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {γ p : ZFSet.{u}}
-    (hp : p ∈ (randomPoset M κ hκ hω).P) (h : IsCoin M γ p) :
-    randomSet p = {x | x γ = true} := by
-  obtain ⟨_, -, _, -, rfl, hi, -⟩ := (mem_randomPoset_P hκ hω).mp hp
-  obtain ⟨e, -, T, -, he, i, hiω, hiγ, h⟩ := h
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hiω
-  exact (randomSet_pair _ _).trans
-    (branches_coin (apply_eq_of_mem (isFunction_of_isFunc hi.1) hiγ) h)
-
-theorem exists_isCoin (hκ : κ ∈ M) (hω : ZFSet.omega ⊆ κ) {γ : ZFSet.{u}} (hγ : γ ∈ κ) :
-    ∃ p ∈ (randomPoset M κ hκ hω).P, IsCoin M γ p := by
-  have hγM := trans hκ hγ
-  have hB : rndBinSeqs.{u} ∈ M := rndBinSeqs_mem
-  obtain ⟨e, he, hi, hr⟩ := rnd_exists_enum_of_isCountableIn hκ (insert_mem hγM omega_mem)
-    (fun _ h ↦ ZFSet.mem_insert_of_mem _ h)
-    (fun x hx ↦ (ZFSet.mem_insert_iff.mp hx).elim (fun h ↦ h ▸ hγ) fun h ↦ hω h)
-    (isCountableIn_insert hγM omega_mem isCountableIn_omega)
-  have heM := ((mem_funsIn omega_mem hκ).mp he).1
-  obtain ⟨i, hiγ⟩ := mem_ran.mp (hr.symm ▸ ZFSet.mem_insert γ _)
-  have hiω := (ZFSet.pair_mem_prod.mp (hi.1.1 hiγ)).1
-  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hiω
-  have h1M : zfNat.{u} 1 ∈ M := trans omega_mem (zfNat_mem_omega 1)
-  let T := ZFSet.sep (fun t ↦ zfNat k ∈ dom t → ZFSet.pair (zfNat k) (zfNat 1) ∈ t) rndBinSeqs
-  have hT : T ∈ M := by
-    have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ρ 1 ∈ dom (ρ 0) →
-        ZFSet.pair (ρ 1) (ρ 2) ∈ ρ 0) := (PureDelta0.mem_dom 1 0).imp (PureDelta0.pair_mem 1 2 0)
-    exact sep_mem_of_definable ((h.toDefinable1 (M := M) [zfNat k, zfNat 1]
-      (by simp [h1M, trans omega_mem hiω])).of_iff fun _ _ ↦ Iff.rfl) hB
-  have hTi (t : ZFSet.{u}) (ht : t ∈ rndBinSeqs) :
-      t ∈ T ↔ (zfNat k ∈ dom t → ZFSet.pair (zfNat k) (zfNat 1) ∈ t) := by
-    rw [ZFSet.mem_sep, and_iff_right ht]
-  have hTt : rndIsTree T := by
-    refine ⟨ZFSet.sep_subset, fun s hs l hl hd ↦ ?_⟩
-    obtain ⟨hs, h⟩ := ZFSet.mem_sep.mp hs
-    refine ZFSet.mem_sep.mpr ⟨rndBinSeqs_isPrunedTree.1.2 s hs l hl hd, fun hk ↦ ?_⟩
-    obtain ⟨b, hb⟩ := mem_dom.mp hk
-    obtain ⟨hbs, j, hj, y, hjy⟩ := mem_restrict.mp hb
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hjy
-    exact mem_restrict.mpr ⟨h (mem_dom.mpr ⟨_, hbs⟩), _, hj, _, rfl⟩
-  have hTp : rndIsPrunedTree T := by
-    refine ⟨hTt, ZFSet.mem_sep.mpr ⟨rndBinSeqs_isPrunedTree.2.1, fun h ↦ ?_⟩, fun s hs ↦ ?_⟩
-    · obtain ⟨b, hb⟩ := mem_dom.mp h
-      exact (ZFSet.notMem_empty _ hb).elim
-    · obtain ⟨hs, h⟩ := ZFSet.mem_sep.mp hs
-      obtain ⟨n, hn, hf⟩ := mem_finSeqs.mp hs
-      have h12 : zfNat.{u} 1 ∈ zfNat.{u} 2 := zfNat_mem_iff.mpr (by omega)
-      rw [dom_eq_of_isFunc hf] at h ⊢
-      have hf' := insert_bin_isFunc (isOrdinal_omega.mem hn) hf h12
-      refine ⟨_, h12, ZFSet.mem_sep.mpr ⟨mem_finSeqs.mpr ⟨_, ZFSet.omega_succ hn, hf'⟩,
-        fun hk ↦ ?_⟩⟩
-      rw [dom_eq_of_isFunc hf'] at hk
-      rcases ZFSet.mem_insert_iff.mp hk with hk | hk
-      · exact ZFSet.mem_insert_iff.mpr (.inl (hk ▸ rfl))
-      · exact ZFSet.mem_insert_iff.mpr (.inr (h hk))
-  have hpos : 0 < rndMeas T := by
-    have hk : place e k = γ := apply_eq_of_mem (isFunction_of_isFunc hi.1) hiγ
-    rw [← coinMeasure_branches (place_injective hi) hTt, branches_coin hk hTi]
-    have he : {x : ZFSet.{u} → Bool | x γ = true} =
-        {x | (fun _ : Fin 1 ↦ x γ) = fun _ ↦ true} := by
-      ext x
-      simp [funext_iff]
-    rw [he, measureReal_def, coinMeasure_word (a := fun _ : Fin 1 ↦ γ)
-      (Function.injective_of_subsingleton _)]
-    norm_num
-  exact ⟨ZFSet.pair e T, (mem_randomPoset_P hκ hω).mpr ⟨e, he, T, (mem_powersetIn hB).mpr
-    ⟨hT, ZFSet.sep_subset⟩, rfl, hi, fun x hx ↦ hr ▸ ZFSet.mem_insert_of_mem _ hx, hTp, hpos⟩,
-    e, heM, T, hT, rfl, _, hiω, hiγ, hTi⟩
 
 /-! ### `Q`-sets -/
 

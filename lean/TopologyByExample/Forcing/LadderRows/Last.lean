@@ -97,7 +97,7 @@ theorem ladderUniformisationIn_last (hAll : CHStages spec) (hU : Cofinally spec 
 
 /-! ### The mixed iterations -/
 
-variable {A B C : CSIterSpec M (aleph2In M.carrier)}
+variable {A B : CSIterSpec M (aleph2In M.carrier)}
 
 /-- The property of the iterands which we need: properness and the isomorphism condition at the
 heights in `T`. -/
@@ -125,19 +125,5 @@ theorem picAt_alternate (hA : Supplies A (PicStep M T)) (hB : Supplies B (PicSte
     by_cases he : γ ∈ evens (aleph2In M.carrier)
     exacts [mix_of_mem _ hA hγ he hG, mix_of_notMem _ hB hγ he hG]
   exact ⟨fun γ hγ G hG ↦ (h γ hγ G hG).1, hTM, hTs, empty_mem _, fun γ hγ G hG ↦ (h γ hγ G hG).2⟩
-
-/-- The iteration with the iterand of `A` at limit stages, the poset uniformising a ladder system at
-the other even stages, and the poset destroying Souslin trees at odd stages. -/
-noncomputable abbrev System.mixed (S : System M.carrier E L)
-    (A : CSIterSpec M (aleph2In M.carrier)) : CSIterSpec M (aleph2In M.carrier) :=
-  souslinFree (limitMix A (S.spec A.κ_mem A.κ_ord))
-
-/-- The mixed iteration is proper, has the `ℵ₂`-chain condition and preserves CH before the last
-stage. -/
-theorem System.mixed_tame (S : System M.carrier E L) (hCH : CHIn M.carrier)
-    (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q) (hTM : T ∈ M.carrier)
-    (hTs : IsStationaryIn M.carrier T) (hT : ∀ δ ∈ T, δ ∉ E) : CHStages (S.mixed A) :=
-  (picAt_alternate (supplies_limitMix (picStep_of_isPicIn hA T) (S.supplies_picStep _ _ hT))
-    (picStep_of_isPicIn (supplies_treePoset_isPicIn _ _) T) hTM hTs).chStages hCH
 
 end TopologyByExample.Forcing.LadderPoset

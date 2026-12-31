@@ -410,6 +410,12 @@ noncomputable def translate (a e c : ZFSet.{u}) (x : ZFSet.{u} → Bool) (ξ : Z
 
 variable {a c : ZFSet.{u}}
 
+/-- A coordinate selected by at least one of the translated bits is flipped. -/
+theorem translate_of_mem {ξ : ZFSet.{u}}
+    (h : ∃ n ∈ value c (along x e), ZFSet.pair (zfNat n) ξ ∈ a) :
+    translate a e c x ξ = !x ξ := by
+  simp [translate, h]
+
 theorem translate_of_notMem {ξ : ZFSet.{u}} (h : ξ ∉ ran a) : translate a e c x ξ = x ξ := by
   have : ¬ ∃ n ∈ value c (along x e), ZFSet.pair (zfNat n) ξ ∈ a :=
     fun ⟨_, _, hn⟩ ↦ h (mem_ran.mpr ⟨_, hn⟩)

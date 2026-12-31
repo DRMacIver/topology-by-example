@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public meta import Lean.Elab.Tactic.Basic
+public meta import Lean.Meta.Tactic.Apply
 public import TopologyByExample.Forcing.Model.Functions
 public import TopologyByExample.Forcing.Model.Naturals
 public import TopologyByExample.Forcing.Poset.Basic
@@ -329,6 +331,53 @@ macro_rules
 | `(tactic| zfdef_const) =>
   `(tactic| with_reducible exact DefTerm.const TransitiveModel.omega_mem)
 
+meta section
+
+namespace ZFDef
+
+open Lean Meta Elab Tactic
+
+/-- Select an introduction rule from the outermost connective. Applying the rule
+still checks the entire goal, including the scope of bound variables. -/
+def predicateRules (e : Expr) : List Name :=
+  if !e.hasLooseBVars then [``DefinablePred.prop']
+  else if let .forallE _ dom _ _ := e then
+    if dom.isConstOf ``ZFSet then [``DefinablePred.all', ``DefinablePred.ball']
+    else [``DefinablePred.imp]
+  else match e.getAppFn.constName? with
+    | some ``And => [``DefinablePred.and]
+    | some ``Or => [``DefinablePred.or]
+    | some ``Iff => [``DefinablePred.iff]
+    | some ``Not => [``DefinablePred.not]
+    | some ``Eq => [``DefinablePred.eq']
+    | some ``Membership.mem => [``DefinablePred.mem']
+    | some ``HasSubset.Subset => [``DefinablePred.subset']
+    | some ``Exists => [``DefinablePred.ex', ``DefinablePred.bex']
+    | some ``ZFSet.IsFunc => [``DefinablePred.isFunc']
+    | some ``ZFSet.IsOrdinal => [``DefinablePred.isOrdinal']
+    | _ => []
+
+/-- Match the outermost constructor of a definability goal before attempting the
+general rules. If there is no match, let the enclosing tactic continue searching. -/
+elab (name := zfdefShape) "zfdef_shape" : tactic => withMainContext do
+  let t := (← instantiateMVars (← getMainTarget)).consumeMData
+  let some f := t.getAppArgs.back? | failure
+  let .lam _ _ b _ := f.consumeMData.headBeta.consumeMData | failure
+  let body := b.consumeMData.headBeta.consumeMData
+  -- For terms other than variables, leave priority to the supplied graph rules.
+  -- These can deliberately generate additional model-membership obligations.
+  let rules := if t.isAppOf ``DefTerm && body.getAppFn.isBVar then [``DefTerm.var]
+    else if t.isAppOf ``DefinablePred then predicateRules body else []
+  for rule in rules do
+    if ← tryTactic (withReducible do
+      liftMetaTactic fun goal ↦ do goal.apply (← mkConstWithFreshMVarLevels rule)) then
+      return
+  failure
+
+end ZFDef
+
+end
+
 /-- Derive definability over a transitive model from the shape of a formula. The optional list
 gives definability results for the relations occurring in it. -/
 syntax "zfdef" ("[" term,* "]")? : tactic
@@ -347,11 +396,7 @@ macro_rules
     | with_reducible apply DefTerm.app2 $h)
   let user ← alts.foldrM (init := ← `(tactic| fail)) fun a b ↦
     `(tactic| first | ($a:tactic) | ($b:tactic))
-  `(tactic| (
-    try unfold Definable1
-    try unfold Definable2
-    try unfold Definable3
-    repeat' ((try beta_reduce); first
+  let step ← `(tactic| ((try beta_reduce); first
       | with_reducible exact DefTerm.var _
       | with_reducible exact DefTerm.const (by assumption)
       | with_reducible exact DefTerm.const TransitiveModel.omega_mem
@@ -388,6 +433,15 @@ macro_rules
       | zfdef_const
       | with_reducible refine DefTerm.powersetIn ?_
       | with_reducible refine DefTerm.funsIn ?_ ?_
-      | with_reducible exact DefTerm.zfNat _)))
+      | with_reducible exact DefTerm.zfNat _))
+  -- If a goal remains, rerun the original search so that continuation tactics
+  -- see the same subgoals in the same order.
+  `(tactic| (
+    try unfold Definable1
+    try unfold Definable2
+    try unfold Definable3
+    first
+    | ((repeat' (first | zfdef_shape | ($step:tactic))); done)
+    | repeat' ($step:tactic)))
 
 end TopologyByExample.Forcing

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 public import TopologyByExample.Forcing.FilterMiller.Spec
+public import TopologyByExample.Forcing.Iteration.Iterand.Stages
 public import TopologyByExample.Forcing.MillerModels.IterationApproximation
 public import TopologyByExample.Forcing.MillerModels.UltraLimit
 public import TopologyByExample.Forcing.MillerModels.UltraPredictor
@@ -61,12 +62,6 @@ theorem hasUltraLaverProperty_fmPoset (N : CTM.{u}) :
 section Iteration
 
 variable {M : CTM.{u}} {κ U : ZFSet.{u}} {S : CSIterSpec M κ}
-
-/-- What holds for all extensions of stages by their iterands. -/
-@[expose] def AtStages (S : CSIterSpec M κ) (Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop) :
-    Prop :=
-  ∀ γ (hγ : γ ∈ κ) K (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem κ hγ)) K),
-    Φ (M.extend _ hK) ((csIterStageQ M S hγ).eval hK)
 
 /-- What both iterands supply holds at all stages of the alternating iteration. -/
 theorem atStages_alternate {A B : CSIterSpec M (aleph2In M.carrier)}

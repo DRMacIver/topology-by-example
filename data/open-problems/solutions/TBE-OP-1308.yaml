@@ -1,0 +1,22 @@
+problem_id: TBE-OP-1308
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RayRemainder.image_under_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half solved: under CH every continuum that is a continuous image of ℕ* is a continuous image
+  of ℍ*. In ZFC, every continuum of weight at most ℵ₁ is a continuous image of ℍ* (Alan Dow
+  and Klaas Pieter Hart, A universal continuum of weight ℵ, Trans. Amer. Math. Soc. 353
+  (2001), no. 5, 1819–1838, Theorem 1), and under CH every continuous Hausdorff image of ℕ*
+  has weight at most ℵ₁. The proof here approximates the continuum by loops in finite
+  projections, extends the sequence of loops over countably many coordinates at a time, and
+  concatenates the loops along the half-line. The unpaid half is the consistency of the
+  negation. It is a published theorem: under OCA some separable continuum is not a continuous
+  image of ℍ* (Dow and Hart, A separable non-remainder of ℍ, Proc. Amer. Math. Soc. 136
+  (2008), no. 11, 4057–4063). That proof is not formalised here.

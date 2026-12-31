@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0803
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FilteredBase.op0803
+points: 180
+notes: >-
+  The point-countable base obtained from the chain passes through the perfect map using
+  finite neighbourhood covers by basic images. For each image of a basic set only countably
+  many minimal neighbourhood covers of it need be considered, using point-countability of
+  the family of images and a finite induction with countably many choices at each step.
+  TBE-OP-0802 applies to the target. The perfect-map argument only needs T₁ separation of
+  the source. That perfect maps preserve point-countable bases is a known theorem of
+  Filippov, with a simpler proof by Burke and Michael. It is proved here directly from their
+  criterion.

@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Masters.Single
-public import TopologyByExample.Forcing.NoNewReals.Induct
+public import TopologyByExample.Forcing.NoNewReals.Criterion
+public import TopologyByExample.Forcing.NoNewReals.Tower
 
 /-!
 # Preservation of countable sets

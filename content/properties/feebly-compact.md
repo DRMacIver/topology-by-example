@@ -1,6 +1,6 @@
 ---
 name: Feebly compact
-role: secondary
+role: main
 counted: false
 lean: (TopologyByExample.FeeblyCompactSpace X)
 lean_invariant: TopologyByExample.FeeblyCompactSpace.invariant

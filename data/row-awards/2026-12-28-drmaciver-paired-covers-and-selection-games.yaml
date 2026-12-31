@@ -1,0 +1,19 @@
+id: 2026-12-28-drmaciver-paired-covers-and-selection-games
+date: "2026-12-28"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-28-1100-45b682677
+head_snapshot: 2026-12-28-1820-dbcac4232
+delta_bits_mature: 0.170787
+points: 512
+commit: "dbcac4232"
+notes: >-
+  David R. MacIver directed all the work that changed content between the two measurements. The
+  gains come from the Codex pull requests #2185, #2187, #2188, #2189, #2191 to #2195, #2197,
+  #2198 and #2203 to #2205, merged in #2206, and #2207 and #2208, merged in #2212: paired
+  implications, selection games, Lindelöf powers, base properties, small diagonals and cut-point
+  spaces. The other pull requests in #2212 are #1776, on the properties of a universe, #2210 and
+  #2211. The counting method did not change.

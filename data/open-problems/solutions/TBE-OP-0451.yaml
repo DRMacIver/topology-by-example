@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0451
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileTests.op451
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  On the countable Boolean group of finite binary supports, use neighbourhoods bounding
+  relative support sizes on finite blocks. Under CH protect convergent sequences witnessing
+  closure, while choosing sparse blocks that detect any proposed Cauchy limit with infinite
+  support. This gives a nondiscrete Raĭkov-complete Fréchet–Urysohn group. Metrizability
+  would make it a countable Baire group without isolated points. Arhangel’skii’s Problem
+  10.19 (Recent Progress in General Topology II) asks for an example in ZFC, which suggests
+  that consistent examples were known, but no reference was checked. Consistency of a
+  positive answer is not settled here. The theorem of Hrušák and Ramos-García (Malykhin’s
+  problem, Adv. Math. 262, 2014) covers only countable groups.

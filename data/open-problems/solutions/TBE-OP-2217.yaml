@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2217
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FilteredBase.op2217
+points: 60
+notes: >-
+  A point-countable base passes through each step of a T₁ chain, since compact subsets of
+  the domain meet only countably many basic sets. Apply the four maps of TBE-OP-0802 to the
+  final space. This yields the same bound for every length of input chain.

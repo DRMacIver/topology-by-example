@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.CreatureQSet.Params
 public import TopologyByExample.Forcing.JointProfiles.OneBoundInternal
 public import TopologyByExample.Forcing.JointProfiles.QSets
 public import TopologyByExample.Forcing.PartitionPromise.Iterand
+public import TopologyByExample.Forcing.ProperIteration.CH
 public import TopologyByExample.Forcing.ProperModels.LimitStages
 import TopologyByExample.Forcing.BoundedQSet.Ground
 import TopologyByExample.Forcing.CreatureModel.Instance
@@ -39,8 +40,8 @@ localisation below one bound holds.
 
 In all cases a Souslin tree remains, or we add iterands which destroy all Souslin trees.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -103,33 +104,34 @@ theorem supplies_localizes_of_slalom {A : CSIterSpec M (aleph2In M.carrier)}
   exact localizesIn_of_slalom (V := (M.extend P hK).carrier)
     (subset_genericExtension P hK.one_mem) (h β hβ P ho Q h₁ h₂ h₃ K hK H hH) _ _
 
-variable {F} {S : CSIterSpec M (aleph2In M.carrier)} (hAll : AllPic S)
+variable {F} {S : CSIterSpec M (aleph2In M.carrier)} (hprop : CSIterAllProper M S)
   (hL : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
     (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) K),
     F.Localizes (M.extend _ hK) ((csIterStageQ M S hγ).eval hK))
 
-include hAll hL
+include hprop hL
 
 /-- An iteration whose iterands localise functions localises functions over the ground model. -/
 theorem localizesIn_of_stages {β : ZFSet.{u}}
     (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) {G : Set ZFSet.{u}}
     (hG : IsGeneric (csIterPoset M S hβ) G) :
     CreatureQSet.LocalizesIn F.𝒲 F.𝓑 M.carrier (M.extend _ hG).carrier :=
-  CreatureQSet.localizesIn_iteration F.bound_width F.bound_pow ⟨_, F.bound_P⟩ hAll.proper hL
+  CreatureQSet.localizesIn_iteration F.bound_width F.bound_pow ⟨_, F.bound_P⟩ hprop hL
     (ZFSet.mem_insert_of_mem _ (omega_subset_alephNatIn 2 ZFSet.omega_zero)) hβ hG
 
+omit hprop in
 /-- If all iterands localise functions and splitting posets occur at arbitrarily late stages, then
 `non(ℳ) > ℵ₁` in the last model. -/
-theorem not_meagreUniformityEqAleph1In_of_stages (hCH : CHIn M.carrier)
+theorem not_meagreUniformityEqAleph1In_of_stages (hAll : CHStages S)
     (hc : Cofinally S F.MeagreIfAvoiding) {G : Set ZFSet.{u}}
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
     ¬ MeagreUniformityEqAleph1In (M.extend _ hG).carrier := by
-  refine hAll.not_meagreUniformity hCH hG fun α hα ↦ ?_
+  refine hAll.not_meagreUniformity hG fun α hα ↦ ?_
   obtain ⟨β, hβ, hαβ, h⟩ := hc α hα
   refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
   have h1 := ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert_of_mem _ hβ) hK
   exact h hβ K hK h1 (F.avoiding_extend (subset_genericExtension _ hK.one_mem) h1
-    (localizesIn_of_stages hAll hL _ hK))
+    (localizesIn_of_stages hAll.proper hL _ hK))
 
 /-- If all iterands localise functions for the widths and the bounds of the parameters, then
 localisation below one bound holds in the last model. -/
@@ -137,10 +139,10 @@ theorem oneBoundLocalizationIn_of_stages (h𝒲 : F.𝒲 = CreatureQSet.widths M
     (h𝓑 : F.𝓑 = CreatureQSet.Bound M.carrier) (hCH : CHIn M.carrier) {G : Set ZFSet.{u}}
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
     OneBoundLocalizationIn (M.extend _ hG).carrier := by
-  have h := localizesIn_of_stages hAll hL (ZFSet.mem_insert _ _) hG
+  have h := localizesIn_of_stages hprop hL (ZFSet.mem_insert _ _) hG
   rw [h𝒲, h𝓑] at h
   exact h.oneBoundLocalizationIn (subset_genericExtension _ hG.one_mem) hCH
-    (ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG)
+    (ProperIteration.iter_aleph1 hprop (ZFSet.mem_insert _ _) hG)
 
 end CreatureModel.SplittingPoset
 
@@ -197,13 +199,13 @@ theorem exists_qSet_noPartition_splitting (sh : Bool) :
   have hAll := hT.allPic D hb
   have hL := fun γ (hγ : γ ∈ aleph2In M.carrier) K hK ↦ withTasks_stage D hb
     (F.supplies_localizes_of_slalom (supplies_task_slalom D hb)) hTL hγ (K := K) hK
-  have hn := SplittingPoset.not_meagreUniformityEqAleph1In_of_stages hAll hL hCH hm hG
+  have hn := SplittingPoset.not_meagreUniformityEqAleph1In_of_stages hL (hAll.chStages hCH) hm hG
   exact ⟨M, D, b, hb, T, G, hG, hM, ⟨hbf, hbs⟩, hT,
     (InvariantValues.of_dominating hd (iff_of_true rfl hn) (iff_of_false Bool.false_ne_true
       (not_closedPartitionIn_of_avoiding ha))).holds_withQSet hc hQ
         (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In
           (dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hd)) htree, hc,
-    SplittingPoset.oneBoundLocalizationIn_of_stages hAll hL h𝒲 h𝓑 hCH hG⟩
+    SplittingPoset.oneBoundLocalizationIn_of_stages hAll.proper hL h𝒲 h𝓑 hCH hG⟩
 
 /-! ### Without uncountable `Q`-sets -/
 
@@ -241,7 +243,8 @@ theorem exists_noPartition_splitting_tree (power : Bool) :
   have hv : InvariantValues (M.extend _ hG).carrier true false false false true false false :=
     .of_dominating (alternate_dominatingNumberEqAleph1In hCH hAll
         (supplies_promise_givesBounding M hκ ho) (F.supplies_givesBounding hb) hG)
-      (iff_of_true rfl (SplittingPoset.not_meagreUniformityEqAleph1In_of_stages hAll hL hCH
+      (iff_of_true rfl (SplittingPoset.not_meagreUniformityEqAleph1In_of_stages hL
+        (hAll.chStages hCH)
         (F.supplies_meagreIfAvoiding hb).cofinally_right hG))
       (iff_of_false Bool.false_ne_true (not_closedPartitionIn_of_avoiding
         ((promiseStages_alternate hκ ho _).avoiding hCH hAll hG)))
@@ -256,7 +259,7 @@ theorem exists_noPartition_splitting_tree (power : Bool) :
     ⟨T, subset_genericExtension _ hG.one_mem hTM, hT⟩ hc
   exact ⟨M, F, _, hb, G, hG, N, hM, hc, hN, h, hN.continuumEqAleph2In hc,
     hN.sameReals.oneBoundLocalizationIn
-      (SplittingPoset.oneBoundLocalizationIn_of_stages hAll hL h𝒲 h𝓑 hCH hG)⟩
+      (SplittingPoset.oneBoundLocalizationIn_of_stages hAll.proper hL h𝒲 h𝓑 hCH hG)⟩
 
 /-- **Localisation below one bound with Souslin's hypothesis and `𝔡 = ℵ₁ < non(ℳ)`, without
 partitions, with the profile.** The forcing with promises is used at limit stages, splitting posets
@@ -299,7 +302,8 @@ theorem exists_noPartition_splitting_noTree (power : Bool) :
     .of_dominating (alternate_dominatingNumberEqAleph1In hCH hAll
         (supplies_limitMix (supplies_promise_givesBounding M hκ ho) (F.supplies_givesBounding hb))
         (supplies_treePoset_givesBounding _ _) hG)
-      (iff_of_true rfl (SplittingPoset.not_meagreUniformityEqAleph1In_of_stages hAll hL hCH
+      (iff_of_true rfl (SplittingPoset.not_meagreUniformityEqAleph1In_of_stages hL
+        (hAll.chStages hCH)
         (F.supplies_meagreIfAvoiding hb).cofinally_nonlimit hG))
       (iff_of_false Bool.false_ne_true (not_closedPartitionIn_of_avoiding
         ((promiseStages_limitMix hκ ho _ _).avoiding hCH hAll hG)))
@@ -307,7 +311,7 @@ theorem exists_noPartition_splitting_noTree (power : Bool) :
     (iff_of_true rfl (hAll.not_powerAleph1EqContinuumIn hCH hG (hM.large rfl)))) hS hc
   exact ⟨M, F, _, hb, G, hG, N, hM, hc, hN, h, hN.continuumEqAleph2In hc,
     hN.sameReals.oneBoundLocalizationIn
-      (SplittingPoset.oneBoundLocalizationIn_of_stages hAll hL h𝒲 h𝓑 hCH hG)⟩
+      (SplittingPoset.oneBoundLocalizationIn_of_stages hAll.proper hL h𝒲 h𝓑 hCH hG)⟩
 
 /-! ### The six profiles -/
 

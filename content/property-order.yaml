@@ -140,3 +140,33 @@
 - cozero-complemented
 # Sign separation and cardinality
 - cardinality-at-most-c
+# Local networks and π-bases
+- dense-isolated-points
+- locally-ccc
+- locally-lindelof
+- locally-separable
+- sigma-locally-finite-network
+- sigma-locally-finite-pi-base
+- locally-countable-network
+- locally-countable-k-network
+- sigma-locally-finite-k-network
+# Star covers and closed points
+- star-compact
+- star-lindelof
+- t-half
+- quasi-regular
+- r0
+- feebly-compact
+- collectionwise-normal
+- pseudonormal
+# Isolated points, clopen sets and real images
+- basically-disconnected
+- countably-many-clopen-sets
+- locally-sigma-compact
+- projectively-rothberger
+- weakly-first-countable
+# Compact neighbourhoods and separation
+- collectionwise-hausdorff
+- countable-type
+- sigma-discrete
+- strongly-star-compact

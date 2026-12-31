@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1048
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WatsonFamily.op1048
+points: 60
+notes: >-
+  On ω₁ times the space of free ultrafilters on the natural numbers use an injective
+  ultrafilter coordinate and binary markers for each topology. The markers at each point
+  isolate it in the combined topology of any two indices. Given an infinite set closed in
+  both topologies, take limits in one topology to clear finitely many markers for the other.
+  Taking limits in the other direction then reaches any prescribed basic open set, so the
+  common closed set is the whole space. The cardinal estimates and distinct representatives
+  are Lucas Wiman’s, from TBE-OP-2572. The question is item (2) in the notes to Watson’s
+  Problem 1 (Pearl 2003, p. 97), which attributes it to Steprāns and Watson and also
+  mentions completely regular spaces. The Lean statement asks for Hausdorff topologies.

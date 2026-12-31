@@ -34,17 +34,6 @@ variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {P : Forc
   {c d h p q s t u x y z α β γ η : ZFSet.{u}}
   {G : Set ZFSet.{u}}
 
-/-- The nodes below a finite tuple from the common trees do not
-change between the two models. -/
-theorem cut_subset (ha : A ⊆ trees W) (h : Within A t) : cut V t α ⊆ cut W t α := by
-  intro c hc
-  obtain ⟨hc, hl, d, hd, hcd⟩ := mem_cut.mp hc
-  refine mem_cut.mpr ⟨?_, hl, _, hd, hcd⟩
-  obtain ⟨T, -, x, hx, rfl⟩ := mem_nodes.mp hc
-  obtain ⟨S, hs, y, -, rfl⟩ := h _ hd
-  obtain rfl := (nodeLe_pair.mp hcd).1
-  exact pair_mem_nodes.mpr ⟨ha hs, hx⟩
-
 /-- The requirements on the conditional obstruction, before pruning. -/
 structure Subtree (P : ForcingPoset V) (A α s Z : ZFSet.{u}) : Prop
     extends Code P (space V) Z where
@@ -62,33 +51,33 @@ theorem Subtree.within (h : Subtree P A α s Z) (he : Gives Z p β t) : Within A
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier}
 
-/-- The pruned subtree is a conditional promise. -/
-theorem Subtree.promise (h : Subtree P A α s Z) (hp : Sound P A) :
+/-- The pruned subtree is a conditional promise, even for trees that
+cease to be Souslin after forcing with P. -/
+theorem Subtree.promise (h : Subtree P A α s Z) (hp : HasCCC M.carrier P) :
     Promise P A (prune P Z) := by
-  refine promise_of_read hp (prune_code h.toCode) h.finite h.labels
-    (fun _ _ _ _ _ _ he ↦ (h.shape ((gives_prune h.toCode).mp he).1).2.2) fun G hg ↦ ?_
-  have hs : eval (space M.carrier) Z G ⊆ space (M.extend _ hg).carrier := by
-    intro z hz
-    obtain ⟨β, hβ, t, ht, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.sep_subset hz)
-    obtain ⟨q, -, he⟩ := h.eval_iff.mp hz
-    unfold space
-    rw [ccc_aleph1In_eq _ _ hp.ccc hg]
-    exact ZFSet.pair_mem_prod.mpr ⟨hβ, (h.within he).finite (hp.survives _ hg) ht⟩
-  rw [prune_eval h.toCode hp.ccc hg hs]
-  refine hull_mem_proms (eval_mem hg space_mem h.mem) hs ?_ ?_
-  · intro β t ht
-    obtain ⟨p, -, he⟩ := h.eval_iff.mp ht
-    exact (h.shape he).2.1
-  intro β t γ u ht hu _ η hη hβη hηγ
-  obtain ⟨p, -, ht⟩ := h.eval_iff.mp ht
-  obtain ⟨q, hq, hu⟩ := h.eval_iff.mp hu
-  have hw := h.within hu
-  have he : cut (M.extend _ hg).carrier u η = cut M.carrier u η :=
-    ZFSet.ext fun _ ↦ ⟨fun hc ↦ cut_subset hp.trees hw hc,
-      fun hc ↦ cut_subset (hp.survives _ hg) hw hc⟩
-  rw [he]
-  rw [ccc_aleph1In_eq _ _ hp.ccc hg] at hη
-  exact h.eval_iff.mpr ⟨_, hq, h.project hu _ hη (fun _ hi ↦ hβη ((h.shape ht).1 hi)) hηγ⟩
+  have he := prune_code h.toCode
+  refine ⟨he, ⟨_, h.finite, h.labels,
+    fun _ _ _ _ _ _ hh ↦ (h.shape ((gives_prune h.toCode).mp hh).1).2.2⟩,
+    fun _ _ _ _ _ _ hh ↦ (h.shape ((gives_prune h.toCode).mp hh).1).2.1,
+    fun p hp' β hβ t ht hpt γ hγ hβγ ↦ ?_⟩
+  obtain ⟨G, hg, hpg⟩ := exists_generic M P hp'
+  have hh : IsPromise M.carrier (hull M.carrier (eval (space M.carrier) Z G)) := by
+    refine hull_isPromise (W := (M.extend _ hg).carrier) (subset_genericExtension _ hg.one_mem)
+      (ccc_aleph1In_eq _ _ hp hg)
+      (eval_mem hg space_mem h.mem) ?_ ?_
+    · intro β t ht
+      obtain ⟨p, -, ht⟩ := h.eval_iff.mp ht
+      exact (h.shape ht).2.1
+    intro β t γ u ht hu _ η hη hβη hηγ
+    obtain ⟨p, -, ht⟩ := h.eval_iff.mp ht
+    obtain ⟨q, hq, hu⟩ := h.eval_iff.mp hu
+    exact h.eval_iff.mpr ⟨_, hq, h.project hu _ hη (fun _ hi ↦ hβη ((h.shape ht).1 hi)) hηγ⟩
+  have eq {β t} : ZFSet.pair β t ∈ eval (space M.carrier) (prune P Z) G ↔
+      ZFSet.pair β t ∈ hull M.carrier (eval (space M.carrier) Z G) :=
+    (prune_iff h.toCode hg).trans mem_hull.symm
+  obtain ⟨u, hu, hu', hut⟩ := (hh β hβ t ht (eq.mp (he.eval_iff.mpr ⟨_, hpg, hpt⟩))).2 _ hγ hβγ
+  obtain ⟨q, hq, hqp, hq'⟩ := he.meet hg.toIsFilter hpg (he.eval_iff.mp (eq.mpr hu'))
+  exact ⟨_, hg.subset hq, hqp, _, hu, hq', hut⟩
 
 /-- If no pattern condition retains the root after pruning, the subtree
 is bounded at a common level above the root. -/

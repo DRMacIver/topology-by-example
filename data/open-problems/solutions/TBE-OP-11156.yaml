@@ -1,0 +1,21 @@
+problem_id: TBE-OP-11156
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileGap.op11156
+points: 60
+notes: >-
+  Answers the Fréchet–Urysohn version of Hrušák and Shibakov, Convergent sequences in groups
+  and ideals, QAGT 41 (2023), Question 20(a), p. 41. Form a countable Fréchet–Urysohn wedge
+  from a Hausdorff gap. Enlarge one side by the sets meeting each paired layer only
+  finitely. The paired unions are tall and countably directed modulo finite, by considering
+  separately the cases where the bounding number is ℵ₁ and where it is larger. In any
+  Hausdorff group containing the wedge, quotients of matched points accumulate at the
+  identity. In a sequential group their range together with the closures of its restrictions
+  to the paired layers is closed, and it omits the identity. The wedge construction, the
+  accumulation of the quotients and the obstruction for a single layer are adapted from
+  Evgenii Pavlov's proof for TBE-OP-11158. The gap and the sequential closure argument are
+  added here.

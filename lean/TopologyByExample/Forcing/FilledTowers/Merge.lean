@@ -34,7 +34,7 @@ variable {D : Code.{u}} {N : CTM.{u}} {B : Book N} {K : Set ZFSet.{u}}
 
 /-- There is a normal condition with given stems and promises and given free coordinates. -/
 theorem exists_normal (ok : D.Ok N.carrier) (hα : B.Index α) {S : Set ZFSet.{u}} (hS : S.Finite)
-    (hSα : S ⊆ {x | x ∈ α}) (hSp : ∀ δ ∈ S, δ ∉ D.T → ∃ θ ∈ S, D.Prev δ θ)
+    (hSα : S ⊆ {x | x ∈ α}) (hSp : ∀ δ ∈ S, δ ∉ D.T → δ ≠ ∅ → ∃ θ ∈ S, D.Prev δ θ)
     (g : ZFSet.{u} → ℕ → ℕ → Prop) (hg : ∀ γ ∈ S, γ ∈ D.T → IsStem n (g γ))
     (c : ZFSet.{u} → ZFSet.{u}) (hc : ∀ γ ∈ S, γ ∉ D.T → c γ ∈ aleph1In N.carrier)
     (hL : L ∈ D.X) (hLS : ∀ ζ ν, ZFSet.pair ζ ν ∈ L → ζ ∈ S) :
@@ -54,11 +54,11 @@ theorem exists_normal (ok : D.Ok N.carrier) (hα : B.Index α) {S : Set ZFSet.{u
   have hst' (γ : ZFSet.{u}) (hγ : γ ∈ S) (hT : γ ∈ D.T) : D.st γ (apply t γ) = g γ := by
     rw [hta γ hγ, (h1 γ hγ hT).1]
   refine ⟨t, ht, hd, ⟨hL, fun ζ ν hx ↦ (hd ζ).mpr (hLS ζ ν hx), fun γ hγ hT ↦ ?_,
-    fun γ hγ hT ↦ ?_, fun δ hδ hT ↦ ?_⟩, hst', fun γ hγ hT ↦ by rw [hta γ hγ, h2 γ hγ hT]⟩
+    fun γ hγ hT ↦ ?_, fun δ hδ hT hn ↦ ?_⟩, hst', fun γ hγ hT ↦ by rw [hta γ hγ, h2 γ hγ hT]⟩
   · rw [hst' γ ((hd γ).mp hγ) hT]
     exact hg γ ((hd γ).mp hγ) hT
   · rw [hta γ ((hd γ).mp hγ), (h1 γ ((hd γ).mp hγ) hT).2]
-  · obtain ⟨θ, hθ, h⟩ := hSp δ ((hd δ).mp hδ) hT
+  · obtain ⟨θ, hθ, h⟩ := hSp δ ((hd δ).mp hδ) hT hn
     exact ⟨θ, (hd θ).mpr hθ, h⟩
 
 /-- The condition `t` is stronger than `p` at each coordinate of the support of `p`. For stages in
@@ -175,9 +175,9 @@ theorem merge (hpd : p ∈ fsDomain N.carrier α) (hrd : r ∈ fsDomain N.carrie
   have hc2 {γ : ZFSet.{u}} (h : γ ∉ dom r) : c γ = apply p γ := ite_eq_right h
   obtain ⟨t, htd, hd, hnt, hst, hfr⟩ := exists_normal (S := {γ | γ ∈ dom p ∨ γ ∈ dom r}) (n := n)
     (L := L ∪ L') ok hα (hpf.union hrf) (fun γ hγ ↦ hγ.elim (fun h ↦ hps h) fun h ↦ hrs h)
-    (fun δ hδ hT ↦ hδ.elim
-      (fun h ↦ let ⟨θ, hθ, h'⟩ := hnp.prev δ h hT; ⟨θ, .inl hθ, h'⟩)
-      fun h ↦ let ⟨θ, hθ, h'⟩ := hnr.prev δ h hT; ⟨θ, .inr hθ, h'⟩) g
+    (fun δ hδ hT hn ↦ hδ.elim
+      (fun h ↦ let ⟨θ, hθ, h'⟩ := hnp.prev δ h hT hn; ⟨θ, .inl hθ, h'⟩)
+      fun h ↦ let ⟨θ, hθ, h'⟩ := hnr.prev δ h hT hn; ⟨θ, .inr hθ, h'⟩) g
     (fun γ hγ hT ↦ by
       by_cases h : γ ∈ dom r
       · exact hg1 h ▸ hnr.stem γ h hT

@@ -17,8 +17,8 @@ In the universe of all sets the internal statement is the statement about types.
 ordinals, indices and natural numbers are coded by sets, and subsets and functions by the sets of
 the codes.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -154,7 +154,7 @@ theorem val_num (n : ℕ) : val (num n) = zfNat n := by
 /-- The code of a pair of countable ordinals. -/
 def pr (p : OmegaOne × OmegaOne) : ZFSet.{0} := ZFSet.pair (val p.1) (val p.2)
 
-private theorem pr_injective : Function.Injective pr := fun _ _ h ↦
+theorem pr_injective : Function.Injective pr := fun _ _ h ↦
   Prod.ext (val_injective (ZFSet.pair_inj.mp h).1) (val_injective (ZFSet.pair_inj.mp h).2)
 
 theorem pair_mem_enc {E : Set (OmegaOne × OmegaOne)} {u v : OmegaOne} :
@@ -221,18 +221,14 @@ private theorem splitsAt_iff {r i : ZFSet.{0}} {R : Set ℕ}
 
 /-! ### The equivalence -/
 
-private theorem of_internal (h : SupportedSplittingIn U) : SupportedSplitting := by
-  obtain ⟨κ, -, r, -, N, -, hc, hs, hsp, hq⟩ := h
-  let I : Type := Shrink.{0} {x // x ∈ κ}
-  let e (i : I) : ZFSet.{0} := ((equivShrink _).symm i).val
-  have he : Function.Injective e := Subtype.val_injective.comp (equivShrink _).symm.injective
-  have hκ (x) : x ∈ κ ↔ ∃ i, e i = x := by
-    refine ⟨fun hx ↦ ⟨equivShrink _ ⟨x, hx⟩, ?_⟩, ?_⟩
-    · simp only [e, Equiv.symm_apply_apply]
-    · rintro ⟨i, rfl⟩
-      exact ((equivShrink _).symm i).property
-  refine ⟨I, fun i ↦ {n | ZFSet.pair (e i) (zfNat n) ∈ r},
-    fun A E ↦ ZFSet.pair (enc e A) (enc pr E) ∈ N, (continuum_iff he hκ).mp hc, ?_, ?_, ?_⟩
+/-- Interpret a support relation on sets using the chosen indexing type. -/
+theorem HasSupportsIn.read {I : Type} {e : I → ZFSet.{0}} {κ r N : ZFSet.{0}}
+    (he : Function.Injective e) (hκ : ∀ x, x ∈ κ ↔ ∃ i, e i = x)
+    (h : HasSupportsIn U ZFSet.omega (aleph1In U) κ r N) :
+    HasSupports (fun i ↦ {n | ZFSet.pair (e i) (zfNat n) ∈ r})
+      (fun A E ↦ ZFSet.pair (enc e A) (enc pr E) ∈ N) := by
+  obtain ⟨hs, hsp, hq⟩ := h
+  refine ⟨?_, ?_, ?_⟩
   · intro E hE
     obtain ⟨A, -, hA, hAc, hN⟩ :=
       hs _ (mem_univ _) (isRel_enc E) ((countable_enc pr_injective).mpr hE)
@@ -265,13 +261,14 @@ private theorem of_internal (h : SupportedSplittingIn U) : SupportedSplitting :=
       exact ⟨ξ, hξ, (haf _ _).mp h⟩
     · exact (hEZ _ (val_mem_val.mpr hu) _ (val_mem_val.mpr hv)).trans pair_mem_enc
 
-private theorem to_internal (h : SupportedSplitting) : SupportedSplittingIn U := by
-  obtain ⟨I, r, N, hc, hs, hsp, hq⟩ := h
-  obtain ⟨t⟩ : Nonempty (I ≃ (#I).ord.ToType) := Cardinal.eq.mp (mk_ord_toType _).symm
-  let e (i : I) : ZFSet.{0} := (toZFSetOrderIso _ (t i)).val
-  have he : Function.Injective e := fun i j h ↦ t.injective (toZFSetOrderIso_injective h)
-  let κ := ZFSet.range e
-  have hκ (x) : x ∈ κ ↔ ∃ i, e i = x := ZFSet.mem_range
+/-- Code a family of reals and its support relation as sets. -/
+theorem HasSupportsIn.encode {I : Type} {e : I → ZFSet.{0}} {κ : ZFSet.{0}}
+    (he : Function.Injective e) (hκ : ∀ x, x ∈ κ ↔ ∃ i, e i = x)
+    {r : I → Set ℕ} {N : Set I → Set (OmegaOne × OmegaOne) → Prop} (h : HasSupports r N) :
+    ∃ r' N', HasSupportsIn U ZFSet.omega (aleph1In U) κ r' N' ∧
+      (∀ i n, ZFSet.pair (e i) (zfNat n) ∈ r' ↔ n ∈ r i) ∧
+      ∀ x y, ZFSet.pair x y ∈ N' → ∃ A E, N A E ∧ enc e A = x ∧ enc pr E = y := by
+  obtain ⟨hs, hsp, hq⟩ := h
   let r' := enc (fun p : I × ℕ ↦ ZFSet.pair (e p.1) (zfNat p.2)) {p | p.2 ∈ r p.1}
   have hr (i : I) (n : ℕ) : ZFSet.pair (e i) (zfNat n) ∈ r' ↔ n ∈ r i :=
     code_mem_enc (g := fun p : I × ℕ ↦ ZFSet.pair (e p.1) (zfNat p.2)) (fun p q h ↦
@@ -282,7 +279,7 @@ private theorem to_internal (h : SupportedSplitting) : SupportedSplittingIn U :=
   have hread {x y} (h : ZFSet.pair x y ∈ N') : ∃ A E, N A E ∧ enc e A = x ∧ enc pr E = y := by
     obtain ⟨⟨A, E⟩, h, hp⟩ := mem_enc.mp h
     exact ⟨A, E, h, ZFSet.pair_inj.mp hp⟩
-  refine ⟨κ, mem_univ _, r', mem_univ _, N', mem_univ _, (continuum_iff he hκ).mpr hc, ?_, ?_, ?_⟩
+  refine ⟨r', N', ⟨?_, ?_, ?_⟩, hr, fun _ _ h ↦ hread h⟩
   · intro E _ hE hEc
     rw [← enc_read (isRel_iff.mp hE)] at hEc ⊢
     obtain ⟨A, hA, hN⟩ := hs _ ((countable_enc pr_injective).mp hEc)
@@ -316,6 +313,28 @@ private theorem to_internal (h : SupportedSplitting) : SupportedSplittingIn U :=
     · obtain ⟨u, hu, rfl⟩ := mem_val.mp hu'
       obtain ⟨v, hv, rfl⟩ := mem_val.mp hv'
       exact pair_mem_enc.trans (hE u hu v hv)
+
+private theorem of_internal (h : SupportedSplittingIn U) : SupportedSplitting := by
+  obtain ⟨κ, -, r, -, N, -, hc, hs⟩ := h
+  let I : Type := Shrink.{0} {x // x ∈ κ}
+  let e (i : I) : ZFSet.{0} := ((equivShrink _).symm i).val
+  have he : Function.Injective e := Subtype.val_injective.comp (equivShrink _).symm.injective
+  have hκ (x) : x ∈ κ ↔ ∃ i, e i = x := by
+    refine ⟨fun hx ↦ ⟨equivShrink _ ⟨x, hx⟩, ?_⟩, ?_⟩
+    · simp only [e, Equiv.symm_apply_apply]
+    · rintro ⟨i, rfl⟩
+      exact ((equivShrink _).symm i).property
+  exact ⟨I, _, _, (continuum_iff he hκ).mp hc, HasSupportsIn.read he hκ hs⟩
+
+private theorem to_internal (h : SupportedSplitting) : SupportedSplittingIn U := by
+  obtain ⟨I, r, N, hc, hs⟩ := h
+  obtain ⟨t⟩ : Nonempty (I ≃ (#I).ord.ToType) := Cardinal.eq.mp (mk_ord_toType _).symm
+  let e (i : I) : ZFSet.{0} := (toZFSetOrderIso _ (t i)).val
+  have he : Function.Injective e := fun i j h ↦ t.injective (toZFSetOrderIso_injective h)
+  let κ := ZFSet.range e
+  have hκ (x) : x ∈ κ ↔ ∃ i, e i = x := ZFSet.mem_range
+  obtain ⟨r', N', h, -⟩ := HasSupportsIn.encode he hκ hs
+  exact ⟨κ, mem_univ _, r', mem_univ _, N', mem_univ _, (continuum_iff he hκ).mpr hc, h⟩
 
 /-- In the universe the internal statement is the statement about types. -/
 theorem supportedSplittingIn_univ :

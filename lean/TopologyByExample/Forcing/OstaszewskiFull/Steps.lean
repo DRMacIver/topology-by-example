@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HitSystems.Steps
+public import TopologyByExample.Forcing.OstaszewskiFull.Meets
 
 /-!
 # Full systems of neighbourhoods in models without Souslin trees
@@ -50,6 +51,13 @@ theorem existsHitSystemIn_top {N : Set ZFSet.{u}} [TransitiveModel N] :
 theorem ExistsFullSystemIn.existsCompactDenseSystemIn {N : Set ZFSet.{u}} [TransitiveModel N]
     (h : ExistsFullSystemIn N) : ExistsCompactDenseSystemIn N :=
   (existsHitSystemIn_top.mpr h).existsCompactDenseSystemIn le_top
+
+open PartitionForcing in
+/-- Finitely decisive posets keep full systems. -/
+theorem keepsFull_of_finitelyDecisive {N : CTM.{u}} {Q : ForcingPoset N.carrier}
+    (hQ : FinitelyDecisive N.carrier Q) : KeepsFull N Q :=
+  fun _ hT h hf _ hH ↦ isFullIn_of_meetsDense (FinitelyDecisive.meeting hQ) hT h hf hH
+    (proper_preserves_aleph1 N Q hQ.isProper hH)
 
 /-- Countable proper posets keep full systems. -/
 theorem keepsFull_of_countable {N : CTM.{u}} {Q : ForcingPoset N.carrier}

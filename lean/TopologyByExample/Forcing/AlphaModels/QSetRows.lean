@@ -15,6 +15,7 @@ import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.HechlerQSet.Separate
 import TopologyByExample.Forcing.HechlerQSet.Slim
+import TopologyByExample.Forcing.Preservation.Power
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Partition
 
@@ -77,13 +78,8 @@ theorem exists_ctm_qset_not_hitting (s : Prop) :
   have hsplit := h1.eventuallySplits (hsN hX) h2 (hsN hY) hc
   obtain ⟨hBn, hC, hE⟩ := not_bounding_not_meagreCovering_escapes_of_cofinal M hb hbf hcof hG
   have hnCH : ¬ CHIn N := fun h ↦ hBn (chIn_implies_boundingNumberEqAleph1In h)
-  have h2 : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hnCH
-  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
-  refine ⟨M.extend P hG, ⟨h2, h0⟩,
-    hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
-      h1 h2, hsplit.splittingNumberEqAleph1In (hsN hX), hBn, hC,
+  obtain ⟨hc₂, hp₁⟩ := ccc_continuum_and_power hccc hasInjectionIn_fsDomain_aleph2 hG hGCH hnCH
+  refine ⟨M.extend P hG, hc₂, hp₁, hsplit.splittingNumberEqAleph1In (hsN hX), hBn, hC,
     existsQSetIn M hb hbf hB (fun T R h ↦ h.2.refl) hsep hG,
     ⟨fun h ↦ not_existsBinarySouslinTreeIn hb hbf h hhit hG, fun h ↦ ?_⟩,
     hE.not_smallHittingSubfamiliesIn⟩

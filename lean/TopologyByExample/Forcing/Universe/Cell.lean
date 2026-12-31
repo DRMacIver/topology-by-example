@@ -15,8 +15,8 @@ This file states them together, as `UniverseProfile.Cell`, and completes them to
 the presence of a Souslin tree when there is no uncountable `Q`-set. The passage from a model with a
 suitable pair of Souslin trees to one without uncountable `Q`-sets keeps the cell.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -62,9 +62,9 @@ theorem Cell.holds (h : v.Cell M) (hS : ExistsBinarySouslinTreeIn M) (hQ : ¬ Ex
   souslinHypothesis := by simp [h4, hS]
   closedPartition := h.closedPartition
 
-/-- Removing the uncountable `Q`-sets keeps the cell. -/
-theorem Cell.removesQSets {N : Set ZFSet.{u}} [TransitiveModel N] (h : v.Cell M)
-    (hN : RemovesQSets M N) (hB : v.borel = true → v.largeBounding = true)
+/-- Adding a branch keeps the cell if it preserves a negative partition value. -/
+theorem Cell.of_branch {N : Set ZFSet.{u}} [TransitiveModel N] (h : v.Cell M)
+    (hN : BranchProperties M N) (hB : v.borel = true → v.largeBounding = true)
     (hP : v.closedPartition = false → ¬ ClosedPartitionIn N) : v.Cell N where
   ch := h.ch.trans hN.ch.symm
   largePower := h.largePower.trans (not_congr hN.power.symm)
@@ -81,5 +81,11 @@ theorem Cell.removesQSets {N : Set ZFSet.{u}} [TransitiveModel N] (h : v.Cell M)
     refine ⟨fun hv ↦ hN.partition (h.closedPartition.mp hv), fun hp ↦ ?_⟩
     by_contra hv
     exact hP (by simpa using hv) hp
+
+/-- The case of a second Souslin tree surviving the branch extension. -/
+theorem Cell.removesQSets {N : Set ZFSet.{u}} [TransitiveModel N] (h : v.Cell M)
+    (hN : RemovesQSets M N) (hB : v.borel = true → v.largeBounding = true)
+    (hP : v.closedPartition = false → ¬ ClosedPartitionIn N) : v.Cell N :=
+  h.of_branch hN.toBranchProperties hB hP
 
 end TopologyByExample.Forcing.UniverseProfile

@@ -15,8 +15,7 @@ public import TopologyByExample.Forcing.RandomGuess.LastModel
 import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Facts
 import TopologyByExample.Forcing.FiniteNorm.AlternateModel
-import TopologyByExample.Forcing.FiniteNorm.Localize
-import TopologyByExample.Forcing.FiniteNorm.Souslin
+import TopologyByExample.Forcing.FiniteNorm.Schedule
 import TopologyByExample.Forcing.JointProfiles.QSetLocalization
 import TopologyByExample.Forcing.MillerModels.GoodFamilyGrouping
 import TopologyByExample.Forcing.ProperModels.TreeReals
@@ -102,16 +101,7 @@ whose iterands add unsplit reals, localize functions and are grouping. -/
 private theorem exists_unsplitIteration_addsGrouping (M : CTM.{u}) :
     ∃ U : FiniteNorm.UnsplitIteration M (widths M.carrier) (CreatureQSet.Bound M.carrier),
       Supplies U.T AddsGrouping := by
-  have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  refine ⟨.ofDescribed (FiniteNorm.fkDescribed M.carrier) (fun t ht ↦ small_trans
-    (finSeqs_mem_heredCardLtIn aleph2In_mem aleph2_regular omega_mem_aleph2 omega_small) ht)
-    (hasInjectionIn_trans (finSeqs_mem_of_mem hω) hω aleph1In_mem isCountableIn_finSeqs_omega
-      (hasInjectionIn_of_subset hω (omega_subset_alephNatIn 1)))
-    fun N hN _ _ _ _ ↦ ⟨FiniteNorm.fkPoset_isPicIn, FiniteNorm.fkPoset_almostBounding,
-      FiniteNorm.fkPoset_souslin N, FiniteNorm.fkPoset_localizes hN,
-      FiniteNorm.fkPoset_addsUnsplit N⟩, ?_⟩
-  exact (FiniteNorm.fkDescribed M.carrier).supplies_spec (empty_mem M.carrier)
-    fun N _ _ _ _ _ ↦ addsGrouping_fkPoset N
+  exact ⟨FiniteNorm.unsplitIteration M, FiniteNorm.supplies_fk addsGrouping_fkPoset⟩
 
 /-- The model of `Forcing.exists_qSet_unsplit`, with a bookkeeping function which gives grouping
 posets at the limit stages. The argument says whether there are no Souslin trees. -/
@@ -170,7 +160,7 @@ theorem exists_qSet_measured_atLimits :
       AtLimits S AddsGrouping ∧ ContinuumEqAleph2In (M.extend _ hG).carrier ∧
       (withQSet true true true false true true false sh).Holds (M.extend _ hG).carrier := by
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
-  obtain ⟨U, D, F, s, hs, hD, hF⟩ := MeasuredModel.exists_isMeasured hM.ch
+  obtain ⟨U, D, F, hD, hF⟩ := MeasuredModel.exists_isMeasured hM.ch
   obtain ⟨b, hb, hB, hl⟩ := exists_limitBook (hM.gch rfl)
   obtain ⟨T, -, hS, h, hT⟩ := F.exists_alternation sh hM hb hB
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M _ (ZFSet.mem_insert _ _))

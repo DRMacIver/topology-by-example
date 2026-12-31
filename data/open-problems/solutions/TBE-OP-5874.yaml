@@ -1,19 +1,32 @@
 problem_id: TBE-OP-5874
-resolution: consistent
-side: consistent_not
-date: "2026-12-14"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5874"
-forcing_declaration: "TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC"
-points: 0
-points_waived: true
-notes: >-
-  From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
-  already follows from a library theorem under a certified axiom. Under diamond for stationary
-  systems, the theorem
-  TopologyByExample.CompactHausdorff.diamondStat_corsonCompact_completelyNormal_hereditarilyParacompact
-  excludes every such space, so the nonexistence is consistent (half award); whether such a space
-  can exist is still open.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5874"
+    forcing_declaration: "TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
+      already follows from a library theorem under a certified axiom. Under diamond for stationary
+      systems, the theorem
+      TopologyByExample.CompactHausdorff.diamondStat_corsonCompact_completelyNormal_hereditarilyParacompact
+      excludes every such space, so the nonexistence is consistent (half award); whether such a space
+      can exist is still open.
+  - resolution: disproved
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileEberleinContinua.op5874
+    points: 120
+    notes: >-
+      The ZFC obstruction of TBE-OP-5801 also covers spaces of cardinality at most the continuum
+      that fail first countability. The reduction to collectionwise Hausdorffness and the
+      countability argument require no cardinality bound or local base hypothesis.

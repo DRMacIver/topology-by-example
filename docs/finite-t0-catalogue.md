@@ -262,15 +262,17 @@ torsion, four five-bundle examples and four unions.
 
 ### Fundamental group of the 80-point order
 
-Run `uv run pytest tests/test_gen_finite_t0*.py` to check the
-presentation data, then build `TopologyByExample.Wip.FiniteT0SeifertEnds`.
+The order, its fundamental group and integral homology now live under
+`TopologyByExample.Spaces.SeifertOrder`. Build `SeifertOrder.Manifold`
+and `SeifertOrder.Integral` to check the calculations and their transfer
+to the geometric realization. The tables are ordinary Lean source.
 The certificate starts with the comparability graph of `SmallOrders.sphere`,
 uses the spanning tree rooted at point 66, and verifies two changes of
 presentation in both directions. The result is
 $\langle a,b \mid aba=bab, (ab)^3=a^7\rangle$.
 
 The common power commutes with $a$ and $ab$, hence with both generators.
-To detect it, `FiniteT0SeifertAction` gives an action on 42 copies of
+To detect it, `SeifertOrder.Action` gives an action on 42 copies of
 $\mathbb Z^2$. Each generator permutes the sheets and acts on lattice
 coordinates by $(x,y)\mapsto(x+u,y+vx+w)$. The two relations hold on
 the affine coefficients. The common power translates vertically by four
@@ -288,7 +290,8 @@ This proves one-endedness.
 
 ### Asphericity of the 80-point order
 
-`Dual.aspherical_of_links` is a reusable criterion for finite orders.
+The modules under `TopologyByExample.Theorems.OrderDuality` provide
+`Dual.aspherical_of_links`, a reusable criterion for finite orders.
 It lifts the incidence, orientation and link conditions from the base to
 the simply connected cover. On that cover, an integral two-cycle specifies
 differences between the coefficients of adjacent oriented tetrahedra.
@@ -310,6 +313,16 @@ oppositely incident cofaces of each of 1,080 triangles, coverage of vertices
 and edges, connectivity of every vertex and edge star, and the forest
 eliminations at all 80 vertices. This uses only the actual order and its
 fundamental group. It requires no identification with a named manifold.
+
+The [geometric realization](../content/spaces/eighty-vertex-order-complex/index.md)
+has one vertex for each element of the order. Its open vertex stars
+admit explicit charts in three real coordinates. Inverse edge subdivisions
+reduce the sixteen representative link graphs to octahedra, and the
+fixed-point-free rotation of order five supplies the other charts.
+The greatest supported vertex compares the realization with the finite
+space, transferring homotopy groups and integral homology. The single free
+cell in the augmented homology calculation gives an infinite cyclic third
+homology group. All other positive homology groups vanish.
 
 ### Catalogue entries from the 80-point order
 

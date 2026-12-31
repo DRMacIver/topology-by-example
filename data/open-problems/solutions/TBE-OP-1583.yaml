@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1583
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Widths.op1583_of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 30
+notes: >-
+  Under GCH the cardinality of any infinite Hausdorff pseudocompact group is unchanged by
+  countable powers. For a torsion-free abelian group the same torsion-free condition holds
+  in sequence quotients by constants. The group supplies enough generators of infinite order
+  to realize countable compactness by the simultaneous character construction. This excludes
+  the requested group under GCH. The ZFC question remains open.

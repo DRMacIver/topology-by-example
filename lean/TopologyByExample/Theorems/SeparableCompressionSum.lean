@@ -12,6 +12,7 @@ import Mathlib.Topology.EMetricSpace.Paracompact
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import TopologyByExample.Theorems.ClosedCoverTransfers
 import TopologyByExample.Theorems.PairDensity
+import TopologyByExample.Theorems.SeparableCompressionMaps
 
 /-!
 # Separable metrizable compressions and density
@@ -84,11 +85,8 @@ private theorem of_coarser_metric {X : Type*} [τ : TopologicalSpace X]
     exact hcard
   let d := @metrizableSpaceMetric X t hm
   obtain ⟨f, hf, hi⟩ := @metric_injection X d D hd he.some
-  refine ⟨⟨induced f inferInstance, ht.trans (continuous_iff_le_induced.mp hf), ?_⟩⟩
-  let : TopologicalSpace X := induced f inferInstance
-  have hemb : IsEmbedding f := ⟨⟨rfl⟩, hi⟩
-  have := hemb.isInducing.secondCountableTopology
-  exact ⟨hemb.metrizableSpace, inferInstance⟩
+  refine of_injection (f := f) ?_ hi
+  exact continuous_iff_le_induced.mpr (ht.trans (continuous_iff_le_induced.mp hf))
 
 /-- A small dense set suffices for a separable metrizable compression of a
 submetrizable space. -/

@@ -21,8 +21,8 @@ and every set of indices is coded, then the characteristic functions of the rows
 almost contains the rows with index in `Z` and is almost disjoint from the others codes `Z`
 (`IsAlmostDisjoint.codes`).
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -202,7 +202,8 @@ theorem codes {P : ZFSet.{u}} (h : Separates (aleph1In V) A Y P) : Codes (aleph1
 end IsAlmostDisjoint
 
 /-- The rows of the almost disjoint family below a tower are infinite and almost disjoint. -/
-theorem Setting.isAlmostDisjoint (S : Setting V B A e Y) : IsAlmostDisjoint V A := by
+theorem Setting.isAlmostDisjoint {mode : GapDemand} (S : Setting V B A e Y mode) :
+    IsAlmostDisjoint V A := by
   refine ⟨S.memA, fun i hi n ↦ ?_, fun i hi j hj ↦ S.coding.disjoint hi hj⟩
   obtain ⟨k, hk, hnk, hkA⟩ := S.tower.2.2.2.1 i hi _ (zfNat_mem_omega n)
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk

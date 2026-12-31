@@ -1409,14 +1409,17 @@ pub fn eval_recipe_profile(
 }
 
 fn project_bits_hex(bits: &[u64], prop_indices: &[usize]) -> String {
-    let n_words = (prop_indices.len() + 63) / 64;
-    let mut out = vec![0u64; n_words.max(1)];
+    words_to_hex(&project_bits(bits, prop_indices))
+}
+
+fn project_bits(bits: &[u64], prop_indices: &[usize]) -> Vec<u64> {
+    let mut out = vec![0; prop_indices.len().div_ceil(64).max(1)];
     for (j, &pi) in prop_indices.iter().enumerate() {
         if has_bit(bits, pi) {
-            out[j / 64] |= 1u64 << (j % 64);
+            set_bit(&mut out, j);
         }
     }
-    words_to_hex(&out)
+    out
 }
 
 fn words_to_hex(words: &[u64]) -> String {
@@ -1431,18 +1434,33 @@ fn words_to_hex(words: &[u64]) -> String {
     format!("0x{s}")
 }
 
-fn u128_to_hex(v: u128) -> String {
-    format!("0x{v:x}")
-}
-
-fn parse_hex_u128(s: &str) -> Result<u128, String> {
+/// Parse the decimal or hexadecimal exclusion masks accepted by the query API.
+/// A mask requiring a bit beyond the projection can never match. In particular
+/// we must not turn such a mask into a shorter, more general exclusion.
+fn parse_profile_mask(s: &str, words: usize) -> Result<Option<Vec<u64>>, String> {
     let t = s.trim();
-    if let Some(hex) = t.strip_prefix("0x").or_else(|| t.strip_prefix("0X")) {
-        u128::from_str_radix(hex, 16).map_err(|_| format!("invalid hex mask `{s}`"))
+    let (digits, radix, kind) = if let Some(hex) = t.strip_prefix("0x").or_else(|| t.strip_prefix("0X")) {
+        (hex, 16, "hex")
     } else {
-        t.parse::<u128>()
-            .map_err(|_| format!("invalid integer mask `{s}`"))
+        (t, 10, "integer")
+    };
+    let digits = digits.strip_prefix('+').unwrap_or(digits);
+    let invalid = || format!("invalid {kind} mask `{s}`");
+    if digits.is_empty() {
+        return Err(invalid());
     }
+    let mut mask = vec![0u64; words];
+    let mut overflow = false;
+    for digit in digits.chars() {
+        let mut carry = u128::from(digit.to_digit(radix).ok_or_else(invalid)?);
+        for word in &mut mask {
+            let n = u128::from(*word) * u128::from(radix) + carry;
+            *word = n as u64;
+            carry = n >> 64;
+        }
+        overflow |= carry != 0;
+    }
+    Ok((!overflow).then_some(mask))
 }
 
 // ============================================================================
@@ -3085,11 +3103,11 @@ pub fn find_partial_matches(
 }
 
 // ============================================================================
-// Desiderata 2 & 5: Achievable & Unwitnessed Profile Enumeration (Compact u128)
+// Desiderata 2 & 5: Achievable & Unwitnessed Profile Enumeration
 // ============================================================================
 
-/// Fast trail-based watched-literal DPLL enumerator over up to 128 target properties
-/// (no selector variables -> ~500K–2M consistent assignments/sec in release Rust!).
+/// Trail-based watched-literal DPLL enumerator. Masks are indexed by the
+/// requested property order, independently of the knowledge base's bit order.
 struct FastProfileEnumerator {
     clauses: Vec<Vec<u32>>,      // lit = (var << 1) | neg
     watches: Vec<Vec<usize>>,    // indexed by lit
@@ -3100,11 +3118,11 @@ struct FastProfileEnumerator {
     ok: bool,
     target_vars: Vec<usize>,
     var_to_target_bit: Vec<Option<usize>>,
-    cur_pos: u128,
-    cur_neg: u128,
-    excluded: Vec<(u128, u128)>,
-    witnessed: HashSet<u128>,
-    out_masks: Vec<u128>,
+    cur_pos: Vec<u64>,
+    cur_neg: Vec<u64>,
+    excluded: Vec<(Vec<u64>, Vec<u64>)>,
+    witnessed: HashSet<Vec<u64>>,
+    out_masks: Vec<Vec<u64>>,
     total_unwitnessed: usize,
     max_unwitnessed: usize,
     truncated: bool,
@@ -3117,12 +3135,13 @@ impl FastProfileEnumerator {
         kb: &KbIndex,
         axioms: &HashSet<String>,
         target_vars: Vec<usize>,
-        excluded: Vec<(u128, u128)>,
-        witnessed: HashSet<u128>,
+        excluded: Vec<(Vec<u64>, Vec<u64>)>,
+        witnessed: HashSet<Vec<u64>>,
         max_unwitnessed: usize,
         deadline: Deadline,
     ) -> Self {
         let num_vars = kb.kb.properties.len();
+        let words = target_vars.len().div_ceil(64);
         let mut var_to_target_bit = vec![None; num_vars];
         for (bit, &v) in target_vars.iter().enumerate() {
             var_to_target_bit[v] = Some(bit);
@@ -3138,8 +3157,8 @@ impl FastProfileEnumerator {
             ok: true,
             target_vars,
             var_to_target_bit,
-            cur_pos: 0,
-            cur_neg: 0,
+            cur_pos: vec![0; words],
+            cur_neg: vec![0; words],
             excluded,
             witnessed,
             out_masks: Vec::new(),
@@ -3197,11 +3216,10 @@ impl FastProfileEnumerator {
         self.assigns[v] = val;
         self.trail.push(lit);
         if let Some(bit) = self.var_to_target_bit[v] {
-            let m = 1u128 << bit;
             if val == 1 {
-                self.cur_pos |= m;
+                set_bit(&mut self.cur_pos, bit);
             } else {
-                self.cur_neg |= m;
+                set_bit(&mut self.cur_neg, bit);
             }
         }
         true
@@ -3213,9 +3231,9 @@ impl FastProfileEnumerator {
             let v = (lit >> 1) as usize;
             self.assigns[v] = -1;
             if let Some(bit) = self.var_to_target_bit[v] {
-                let m = 1u128 << bit;
-                self.cur_pos &= !m;
-                self.cur_neg &= !m;
+                let keep = !(1u64 << (bit % 64));
+                self.cur_pos[bit / 64] &= keep;
+                self.cur_neg[bit / 64] &= keep;
             }
         }
         self.trail.truncate(lim);
@@ -3316,7 +3334,7 @@ impl FastProfileEnumerator {
     fn is_excluded(&self) -> bool {
         self.excluded
             .iter()
-            .any(|&(ep, en)| (self.cur_pos & ep) == ep && (self.cur_neg & en) == en)
+            .any(|(ep, en)| bits_entail(&self.cur_pos, &self.cur_neg, ep, en))
     }
 
     /// Verify that the current partial assignment can be extended to a full consistent assignment
@@ -3367,7 +3385,7 @@ impl FastProfileEnumerator {
             if !self.witnessed.contains(&self.cur_pos) && self.check_non_target_sat() {
                 self.total_unwitnessed += 1;
                 if self.out_masks.len() < self.max_unwitnessed {
-                    self.out_masks.push(self.cur_pos);
+                    self.out_masks.push(self.cur_pos.clone());
                 }
                 if self.total_unwitnessed >= self.max_unwitnessed {
                     self.truncated = true;
@@ -3425,12 +3443,6 @@ pub fn enumerate_profiles(
     if property_strs.is_empty() {
         return Err("`properties` must contain at least one property".to_string());
     }
-    if property_strs.len() > 128 {
-        return Err(format!(
-            "profile enumeration supports up to 128 properties at once (got {})",
-            property_strs.len()
-        ));
-    }
     let deadline = Deadline::from_ms(timeout_ms);
     let axioms = close_axioms(kb, axiom_lits)?;
 
@@ -3444,28 +3456,19 @@ pub fn enumerate_profiles(
         prop_indices.push(pi);
         prop_names.push(kb.kb.properties[pi].id.clone());
     }
-    let k = prop_indices.len();
-    let all_k_mask: u128 = if k == 128 { u128::MAX } else { (1u128 << k) - 1 };
-
-    let project_u128 = |pos: &[u64], neg: &[u64]| -> (u128, u128) {
-        let mut pm = 0u128;
-        let mut nm = 0u128;
-        for (bit, &pi) in prop_indices.iter().enumerate() {
-            if has_bit(pos, pi) {
-                pm |= 1u128 << bit;
-            } else if has_bit(neg, pi) {
-                nm |= 1u128 << bit;
-            }
-        }
-        (pm, nm)
+    let words = prop_indices.len().div_ceil(64);
+    // Most candidate constructions give partial profiles. Test completeness
+    // before allocating the projected mask.
+    let is_complete = |pos: &[u64], neg: &[u64]| {
+        prop_indices.iter().all(|&pi| has_bit(pos, pi) != has_bit(neg, pi))
     };
 
-    // Track simplest verified recipe & simplest hypothetical-only recipe per complete k-bit mask.
-    let mut verified_map: HashMap<u128, WitnessedProfileEntry> = HashMap::new();
-    let mut hyp_map: HashMap<u128, WitnessedProfileEntry> = HashMap::new();
+    type Witnesses = HashMap<Vec<u64>, WitnessedProfileEntry>;
+    let mut verified_map = Witnesses::new();
+    let mut hyp_map = Witnesses::new();
 
-    let record_witness = |ver_map: &mut HashMap<u128, WitnessedProfileEntry>,
-                          h_map: &mut HashMap<u128, WitnessedProfileEntry>,
+    let record_witness = |ver_map: &mut Witnesses,
+                          h_map: &mut Witnesses,
                           ev_pos: &[u64],
                           ev_neg: &[u64],
                           ver_pos: &[u64],
@@ -3474,39 +3477,41 @@ pub fn enumerate_profiles(
                           depth: usize,
                           uses_hyp: bool,
                           hyp_laws: &[String]| {
-        let (vpm, vnm) = project_u128(ver_pos, ver_neg);
-        if (vpm | vnm) == all_k_mask && (vpm & vnm) == 0 {
+        if is_complete(ver_pos, ver_neg) {
+            let vpm = project_bits(ver_pos, &prop_indices);
             let replace = match ver_map.get(&vpm) {
                 None => true,
                 Some(old) => (depth, recipe_str.len(), recipe_str) < (old.depth, old.recipe.len(), old.recipe.as_str()),
             };
             if replace {
+                h_map.remove(&vpm);
+                let mask_hex = words_to_hex(&vpm);
                 ver_map.insert(
                     vpm,
                     WitnessedProfileEntry {
-                        mask_hex: u128_to_hex(vpm),
+                        mask_hex,
                         recipe: recipe_str.to_string(),
                         depth,
                         uses_hypothetical: false,
                         hypothetical_laws_used: Vec::new(),
                     },
                 );
-                h_map.remove(&vpm);
             }
             return;
         }
-        if uses_hyp {
-            let (pm, nm) = project_u128(ev_pos, ev_neg);
-            if (pm | nm) == all_k_mask && (pm & nm) == 0 && !ver_map.contains_key(&pm) {
+        if uses_hyp && is_complete(ev_pos, ev_neg) {
+            let pm = project_bits(ev_pos, &prop_indices);
+            if !ver_map.contains_key(&pm) {
                 let replace = match h_map.get(&pm) {
                     None => true,
                     Some(old) => (depth, recipe_str.len(), recipe_str) < (old.depth, old.recipe.len(), old.recipe.as_str()),
                 };
                 if replace {
+                    let mask_hex = words_to_hex(&pm);
                     h_map.insert(
                         pm,
                         WitnessedProfileEntry {
-                            mask_hex: u128_to_hex(pm),
+                            mask_hex,
                             recipe: recipe_str.to_string(),
                             depth,
                             uses_hypothetical: true,
@@ -3543,8 +3548,7 @@ pub fn enumerate_profiles(
         }
         recipes_evaluated += 1;
         let (pos, neg, conds) = space_bits_under_axioms(kb, si, &axioms);
-        let (pm, nm) = project_u128(&pos, &neg);
-        if (pm | nm) != all_k_mask {
+        if !is_complete(&pos, &neg) {
             partial_named_spaces += 1;
         }
         record_witness(
@@ -3833,9 +3837,14 @@ pub fn enumerate_profiles(
     }
 
     // Build exclusion masks (`exclude_masks` + open-problem existence masks if requested)
-    let mut excluded: Vec<(u128, u128)> = Vec::new();
+    let mut excluded = Vec::new();
     for (p_str, n_str) in exclude_masks {
-        excluded.push((parse_hex_u128(p_str)?, parse_hex_u128(n_str)?));
+        if let (Some(p), Some(n)) = (
+            parse_profile_mask(p_str, words)?,
+            parse_profile_mask(n_str, words)?,
+        ) {
+            excluded.push((p, n));
+        }
     }
     if exclude_open_problems {
         let idx_by_pi: HashMap<usize, usize> = prop_indices
@@ -3850,16 +3859,16 @@ pub fn enumerate_profiles(
             if op.kind != "existence" && op.kind != "projection" {
                 continue;
             }
-            let mut ep = 0u128;
-            let mut en = 0u128;
+            let mut ep = vec![0; words];
+            let mut en = vec![0; words];
             let mut all_in_slice = true;
             for (pname, val) in &op.facts {
                 if let Some(&pi) = kb.prop_idx.get(pname) {
                     if let Some(&bit) = idx_by_pi.get(&pi) {
                         if *val {
-                            ep |= 1u128 << bit;
+                            set_bit(&mut ep, bit);
                         } else {
-                            en |= 1u128 << bit;
+                            set_bit(&mut en, bit);
                         }
                     } else {
                         all_in_slice = false;
@@ -3870,7 +3879,7 @@ pub fn enumerate_profiles(
                     break;
                 }
             }
-            if all_in_slice && (ep | en) != 0 {
+            if all_in_slice {
                 excluded.push((ep, en));
             }
         }
@@ -3881,10 +3890,10 @@ pub fn enumerate_profiles(
     let mut unwitnessed_truncated = false;
     let mut unwitnessed_masks_hex = Vec::new();
     if enumerate_unwitnessed && max_unwitnessed > 0 {
-        let mut witnessed_set: HashSet<u128> =
+        let mut witnessed_set: HashSet<Vec<u64>> =
             HashSet::with_capacity(verified_map.len() + hyp_map.len());
-        witnessed_set.extend(verified_map.keys().copied());
-        witnessed_set.extend(hyp_map.keys().copied());
+        witnessed_set.extend(verified_map.keys().cloned());
+        witnessed_set.extend(hyp_map.keys().cloned());
 
         let mut enumerator = FastProfileEnumerator::new(
             kb,
@@ -3901,7 +3910,7 @@ pub fn enumerate_profiles(
         unwitnessed_masks_hex = enumerator
             .out_masks
             .into_iter()
-            .map(u128_to_hex)
+            .map(|mask| words_to_hex(&mask))
             .collect();
     }
 

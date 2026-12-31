@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3052
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GroupStars.not_op3052
+points: 60
+notes: >-
+  Every open cover of a pseudocompact group admits a finite set whose star is dense. Close a
+  countable family of open tests under intersections, small translations and witnesses to
+  two tests meeting a common cover element. Around each point of an open set there is a test
+  all of whose nonempty subtests meet that open set. Using this for a cover element, nest
+  smaller tests to find a point whose star is dense in the given test. Pseudocompactness
+  gives both the point and a finite family of such tests with dense union. The second stars
+  cover. The general ccc question TBE-OP-4103 remains separate.

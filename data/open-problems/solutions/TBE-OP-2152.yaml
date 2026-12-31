@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2152
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderMean.no_mean
+points: 0
+points_waived: true
+notes: >-
+  On a small clopen square a continuous operation on ℕ* depends on at most one coordinate,
+  by Farah's theorem, formalised by Deklan Webster for TBE-OP-2962. Symmetry makes the operation constant there,
+  contradicting idempotence since ℕ* has no isolated points.
+  The points are waived because this is a short corollary of that theorem.

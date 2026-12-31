@@ -51,16 +51,15 @@ theorem exists_qSet_splitting_uniformisingTower (sh : Bool) : ∃ N : CTM.{u},
   obtain ⟨K, -⟩ := exists_clubData hCH
   obtain ⟨F, h𝒲, h𝓑⟩ := CreatureModel.exists_splittingPoset (CreatureTower.treeFacts K.D)
   obtain ⟨σ, hσ⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_s
-  obtain ⟨s, hs⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_s'
   obtain ⟨b, hb, b', hb', hB, hfree⟩ := exists_servesFreeStages (hM.gch rfl)
-  have hR := isPartner_withClubs K hσ hs hb' h𝒲 h𝓑 (isPartner_miller F)
+  have hR := isPartner_withClubs K hσ hb' h𝒲 h𝓑 (isPartner_miller F)
   obtain ⟨T, hT, hS, G, hG, hs'⟩ := F.exists_filler hb hM hB (fun _ h ↦ h.toIsLocalizing) hR
-    (fun _ hk ↦ isPartner_withTrees hb hk hR) (supplies_withClubs_preservesSouslin K hσ hs hb'
+    (fun _ hk ↦ isPartner_withTrees hb hk hR) (supplies_withClubs_preservesSouslin K hσ hb'
       (supplies_miller.mono fun N _ h ↦ h ▸ preservesSouslin_miller N)) sh
   obtain ⟨hc, h⟩ := hT.holds hb (hM.gch rfl) hB hG
-    (cofinally_of_sameStage_clubs K hσ hs hb' hfree hS supplies_miller_addsUnbounded) hs'
+    (cofinally_of_sameStage_clubs K hσ hb' hfree hS supplies_miller_addsUnbounded) hs'
   exact ⟨_, h, hc,
-    existsUniformisingTowerIn_withSplitting K hσ hs hb hb' hCH h𝒲 h𝓑 hT.toIsLocalizing hfree hS hG⟩
+    existsUniformisingTowerIn_withSplitting K hσ hb hb' hCH h𝒲 h𝓑 hT.toIsLocalizing hfree hS hG⟩
 
 /-- **Uniformising towers with an uncountable `Q`-set and `𝔟 = cov(ℳ) = ℵ₁ < 𝔰`.** The argument
 says whether there are no Souslin trees. -/
@@ -72,18 +71,17 @@ theorem exists_qSet_unsplit_uniformisingTower (sh : Bool) : ∃ N : CTM.{u},
   obtain ⟨K, -⟩ := exists_clubData hCH
   obtain ⟨F, h𝒲, h𝓑⟩ := CreatureModel.exists_splittingPoset (CreatureTower.treeFacts K.D)
   obtain ⟨σ, hσ⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_s
-  obtain ⟨s, hs⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_s'
   obtain ⟨U⟩ : Nonempty (FiniteNorm.UnsplitIteration M F.𝒲 F.𝓑) :=
     h𝒲 ▸ h𝓑 ▸ FiniteNorm.nonempty_unsplitIteration M
   obtain ⟨b, hb, b', hb', hB, hfree⟩ := exists_servesFreeStages (hM.gch rfl)
-  have hR := isCompanion_withClubs K hσ hs hb' h𝒲 h𝓑 (FiniteNorm.isCompanion_unsplit U)
+  have hR := isCompanion_withClubs K hσ hb' h𝒲 h𝓑 (FiniteNorm.isCompanion_unsplit U)
   obtain ⟨T, hT, hS, G, hG, hs'⟩ := F.exists_filler hb hM hB (fun _ h ↦ h.toIsLocalizing) hR
-    (fun _ hk ↦ isCompanion_withTrees hb hk hR) (supplies_withClubs_preservesSouslin K hσ hs hb'
+    (fun _ hk ↦ isCompanion_withTrees hb hk hR) (supplies_withClubs_preservesSouslin K hσ hb'
       (U.supplies.mono fun _ _ h ↦ h.souslin)) sh
   obtain ⟨hc, h⟩ := hT.holds hb (hM.gch rfl) hB hG
-    (cofinally_of_sameStage_clubs K hσ hs hb' hfree hS (U.supplies.mono fun _ _ h ↦ h.unsplit)) hs'
+    (cofinally_of_sameStage_clubs K hσ hb' hfree hS (U.supplies.mono fun _ _ h ↦ h.unsplit)) hs'
   exact ⟨_, h, hc,
-    existsUniformisingTowerIn_withSplitting K hσ hs hb hb' hCH h𝒲 h𝓑 hT.toIsLocalizing hfree hS hG⟩
+    existsUniformisingTowerIn_withSplitting K hσ hb hb' hCH h𝒲 h𝓑 hT.toIsLocalizing hfree hS hG⟩
 
 assert_standard_axioms exists_qSet_splitting_uniformisingTower
 assert_standard_axioms exists_qSet_unsplit_uniformisingTower

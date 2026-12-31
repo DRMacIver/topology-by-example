@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1053
+resolution: literature_resolution
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Price.op1053
+points: 60
+notes: >-
+  Start with countably many binary rows realising every finite pattern on continuum many
+  columns. For each target A reserve countably many columns and split the union of all cells
+  contained in A with a fresh column. This produces a preimage inside A while preserving the
+  requisite nonempty intersections of earlier conditions. The resulting extensive
+  union-preserving map is onto and moves at least one subset of ℕ. The existence of such a
+  map in ZFC is due to F. Galvin and P. Simon (A Čech function in ZFC, Fund. Math. 193
+  (2007), 181–188).

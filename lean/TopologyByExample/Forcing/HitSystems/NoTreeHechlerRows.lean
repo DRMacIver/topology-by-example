@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.CreatureTower.Assembly
 import TopologyByExample.Forcing.HitSystems.SmallTree
 import TopologyByExample.Forcing.HitSystems.StemKeeps
 import TopologyByExample.Forcing.HittingRows.Models
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.SilverModels.FreeStages
 
 /-!
@@ -110,10 +111,7 @@ theorem exists_qSet_hechler_compactDenseSystem (sh : Bool) :
   have hcov := hAll.not_meagreCovering hCH hG (hco AddsCohen
     (BoundedPoset.supplies _ _ _ fun _ hN ↦ addsCohen_hechler _ _ hN))
   have hv : InvariantValues (M.extend _ hG).carrier true true true true true false false :=
-    .of_large (iff_of_true rfl hs) (iff_of_true rfl hbd) (iff_of_true rfl hcov)
-      (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hbd))
-      (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hbd)
-      (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
+    .of_hechler hs hbd hcov
   exact ⟨M.extend _ hG, hv.holds_withQSet hc hQ
     (splittingNumberEqAleph1In_implies_towerNumberEqAleph1In hs) (htree G hG), hc,
     (existsHitSystemIn_iteration le_rfl hM.diamond hAll.proper (fun _ hγ _ hK ↦

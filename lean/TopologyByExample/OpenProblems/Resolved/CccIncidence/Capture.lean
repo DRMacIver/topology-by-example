@@ -5,7 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-
 public import TopologyByExample.OpenProblems.Resolved.CccIncidence.Generic
 
 /-!
@@ -58,9 +57,9 @@ theorem capture_forall (ht : TotallyProper M.carrier P) (hg : IsGeneric P G)
   obtain ⟨r, hrg, hxr⟩ := hw x hx'
   obtain ⟨q, -, hpq, hdq⟩ := (hm n hn').resolve_right fun hno ↦ by
     obtain ⟨s, -, hsp, hsr⟩ := hg.directed hp hrg
-    exact hno s hsp.mem_left hsp (TreePoset.pair_mem_sep.mpr
+    exact hno s hsp.mem_left hsp (pair_mem_pairSep.mpr
       ⟨hsp.mem_left, hn', x, hxb, hn, r, hsr.mem_right, hsr, hxr⟩)
-  obtain ⟨-, -, y, -, hy, u, hu, hqu, hyq⟩ := TreePoset.pair_mem_sep.mp hdq
+  obtain ⟨-, -, y, -, hy, u, hu, hqu, hyq⟩ := pair_mem_pairSep.mp hdq
   obtain rfl := (isFunction_of_isFunc hfx).2 _ _ _ hn hy
   exact ⟨u, hu, hpq.trans hqu, hyq⟩
 

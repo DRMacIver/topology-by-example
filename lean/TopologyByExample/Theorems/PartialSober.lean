@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Topology.Sober
 public import TopologyByExample.Theorems.PartialLabels
+import TopologyByExample.Theorems.LocalHomeomorphTransfers
 
 /-!
 # Sobriety of the space of partial labels
@@ -85,28 +86,14 @@ theorem total_quasiSober : QuasiSober (Total G) where
 
 variable [Group G]
 
-private theorem chart (x : Space G) :
-    ∃ e : OpenPartialHomeomorph (Total G) (Space G), x ∈ e.target := by
-  obtain ⟨y, rfl⟩ := quotient_covering.surjective x
-  obtain ⟨e, hy, he⟩ := quotient_covering.isCoveringMap.isLocalHomeomorph y
-  exact ⟨e, he.symm ▸ e.map_source hy⟩
-
 /-- Open charts on the orbit space are T₀. -/
 theorem t0 : T0Space (Space G) := by
   have : T0Space (Total G) := total_t0
-  apply T0Space.of_open_cover
-  intro x
-  obtain ⟨e, he⟩ := chart x
-  exact ⟨e.target, he, e.open_target, e.toHomeomorphSourceTarget.t0Space⟩
+  exact quotient_covering.isLocalHomeomorph.t0Space quotient_covering.surjective
 
 /-- Quasi-sobriety passes to the orbit space via its open charts. -/
 theorem quasiSober : QuasiSober (Space G) := by
   have : QuasiSober (Total G) := total_quasiSober
-  choose e he using chart (G := G)
-  have hcov : ⋃ x, (e x).target = univ := eq_univ_of_forall fun x ↦ mem_iUnion.mpr ⟨x, he x⟩
-  apply (IsOpenCover.of_sets (fun x ↦ (e x).open_target) hcov).quasiSober_iff_forall.mpr
-  intro x
-  have : QuasiSober (e x).source := (e x).open_source.isOpenEmbedding_subtypeVal.quasiSober
-  exact (e x).toHomeomorphSourceTarget.symm.isOpenEmbedding.quasiSober
+  exact quotient_covering.isLocalHomeomorph.quasiSober quotient_covering.surjective
 
 end TopologyByExample.PartialLabels

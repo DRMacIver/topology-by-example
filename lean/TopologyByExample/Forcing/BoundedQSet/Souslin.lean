@@ -15,8 +15,8 @@ A named dense upward closed subset of a Souslin tree contains, as forced by some
 nodes above some countable level. The condition is obtained by fusion, deciding one after the
 other the nodes of the tree at the height of a countable elementary submodel.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -37,19 +37,21 @@ def Puts (C e E r F y m w t : ZFSet.{u}) : Prop :=
 
 namespace Setting
 
-variable {M : CTM.{u}} (S : Setting M.carrier B A e Y)
+variable {M : CTM.{u}} {mode : GapDemand} (S : Setting M.carrier B A e Y mode)
+
+local notation "𝒞" => Cnd M.carrier B A e Y mode
 
 include S
 
 /-- Beyond some countable level all nodes can be put into the set, for given values below `m`. -/
 private theorem exists_level_one {Q : ForcingPoset M.carrier}
-    (hle : ∀ s t, Q.Le s t ↔ s ∈ Cnd M.carrier B A e Y ∧ t ∈ Cnd M.carrier B A e Y ∧ s ⊆ t)
+    (hle : ∀ s t, Q.Le s t ↔ s ∈ 𝒞 ∧ t ∈ 𝒞 ∧ s ⊆ t)
     (hT : T ∈ M.carrier) (hTS : IsBinarySouslinTreeIn M.carrier T) (hE : Marks Q p T E)
-    (hp : p ∈ Cnd M.carrier B A e Y)
-    (hr : r ∈ Cnd M.carrier B A e Y) (hrp : r ⊆ p) (hF : F ∈ M.carrier) {m₀ : ℕ}
+    (hp : p ∈ 𝒞)
+    (hr : r ∈ 𝒞) (hrp : r ⊆ p) (hF : F ∈ M.carrier) {m₀ : ℕ}
     (hFm : F ⊆ zfNat m₀) (hf : ∀ k ∈ F, Free e r k) (m : ℕ) {w : ZFSet.{u}} (hw : w ∈ M.carrier) :
     ∃ γ ∈ aleph1In M.carrier, ∀ y ∈ T, γ ⊆ dom y →
-      ∃ t ∈ Cnd M.carrier B A e Y, Puts (Cnd M.carrier B A e Y) e E r F y (zfNat m) w t := by
+      ∃ t ∈ 𝒞, Puts 𝒞 e E r F y (zfNat m) w t := by
   have hC := S.memC
   have hω := omega_mem (M := M.carrier)
   have hmV : zfNat.{u} m ∈ M.carrier := trans hω (zfNat_mem_omega m)
@@ -85,14 +87,14 @@ private theorem exists_level_one {Q : ForcingPoset M.carrier}
 
 /-- Beyond some countable level all nodes can be put into the set. -/
 private theorem exists_level_all {Q : ForcingPoset M.carrier}
-    (hle : ∀ s t, Q.Le s t ↔ s ∈ Cnd M.carrier B A e Y ∧ t ∈ Cnd M.carrier B A e Y ∧ s ⊆ t)
+    (hle : ∀ s t, Q.Le s t ↔ s ∈ 𝒞 ∧ t ∈ 𝒞 ∧ s ⊆ t)
     (hT : T ∈ M.carrier) (hTS : IsBinarySouslinTreeIn M.carrier T) (hE : Marks Q p T E)
-    (hp : p ∈ Cnd M.carrier B A e Y)
-    (hr : r ∈ Cnd M.carrier B A e Y) (hrp : r ⊆ p) (hF : F ∈ M.carrier) {m₀ : ℕ}
+    (hp : p ∈ 𝒞)
+    (hr : r ∈ 𝒞) (hrp : r ⊆ p) (hF : F ∈ M.carrier) {m₀ : ℕ}
     (hFm : F ⊆ zfNat m₀) (hf : ∀ k ∈ F, Free e r k) :
     ∃ γ ∈ aleph1In M.carrier, ∀ y ∈ T, γ ⊆ dom y → ∀ m ∈ ZFSet.omega.{u},
       ∀ w ∈ powersetIn M.carrier ZFSet.omega.{u}, w ⊆ m →
-        ∃ t ∈ Cnd M.carrier B A e Y, Puts (Cnd M.carrier B A e Y) e E r F y m w t := by
+        ∃ t ∈ 𝒞, Puts 𝒞 e E r F y m w t := by
   have hC := S.memC
   have hω := omega_mem (M := M.carrier)
   have hPω := powersetIn_mem hω
@@ -103,7 +105,7 @@ private theorem exists_level_all {Q : ForcingPoset M.carrier}
   have hfr := definable_free S.meme
   have ho := isOrdinal_aleph1In (M := M.carrier)
   let R m w γ := ∀ y ∈ T, γ ⊆ dom y →
-    ∃ t ∈ Cnd M.carrier B A e Y, Puts (Cnd M.carrier B A e Y) e E r F y m w t
+    ∃ t ∈ 𝒞, Puts 𝒞 e E r F y m w t
   have hR : Definable3 M.carrier R := by unfold R Puts Follows; zfdef [hh, hfr]
   have hmono {m w α β} (hαβ : α ∈ β) (hβ : β ∈ aleph1In M.carrier) (h : R m w α) : R m w β :=
     fun y hy hd ↦ h y hy fun _ hx ↦ hd ((ho.mem hβ).isTransitive _ hαβ hx)
@@ -125,9 +127,9 @@ private theorem exists_level_all {Q : ForcingPoset M.carrier}
 
 /-- A named dense upward closed set can be decided on a whole level. -/
 private theorem exists_bounded {Q : ForcingPoset M.carrier}
-    (hle : ∀ s t, Q.Le s t ↔ s ∈ Cnd M.carrier B A e Y ∧ t ∈ Cnd M.carrier B A e Y ∧ s ⊆ t)
+    (hle : ∀ s t, Q.Le s t ↔ s ∈ 𝒞 ∧ t ∈ 𝒞 ∧ s ⊆ t)
     (hT : T ∈ M.carrier) (hTS : IsBinarySouslinTreeIn M.carrier T) (hE : Marks Q p T E)
-    (hp : p ∈ Cnd M.carrier B A e Y) :
+    (hp : p ∈ 𝒞) :
     ∃ q, Q.Le q p ∧ ∃ γ ∈ aleph1In M.carrier, Bounded Q T E q γ := by
   have hC := S.memC
   have hω := omega_mem (M := M.carrier)
@@ -140,11 +142,11 @@ private theorem exists_bounded {Q : ForcingPoset M.carrier}
   have hfr := definable_free S.meme
   obtain ⟨c₀, hc₀, hstep⟩ := exists_stepCode hC S.memA S.memB S.meme
   obtain ⟨c₁, hc₁, hnodes⟩ := exists_nodeList M hT hTS
-  obtain ⟨c₂, hc₂, hlev⟩ := code_sections (V := M.carrier) (domains := [Cnd M.carrier B A e Y,
+  obtain ⟨c₂, hc₂, hlev⟩ := code_sections (V := M.carrier) (domains := [𝒞,
       powersetIn M.carrier ZFSet.omega]) h1M (by simp [hC, hPω])
     (R := fun ν ↦ ∀ y ∈ T, ν 0 ⊆ dom y → ∀ m ∈ ZFSet.omega.{u},
       ∀ w ∈ powersetIn M.carrier ZFSet.omega.{u}, w ⊆ m →
-        ∃ t ∈ Cnd M.carrier B A e Y, Puts (Cnd M.carrier B A e Y) e E (ν 1) (ν 2) y m w t)
+        ∃ t ∈ 𝒞, Puts 𝒞 e E (ν 1) (ν 2) y m w t)
     (by unfold Puts Follows; zfdef [hh, hfr])
   obtain ⟨c₃, hc₃, hsec⟩ := code_sections (V := M.carrier) (domains := [T]) hC (by simp [hT])
     (R := fun ν ↦ ZFSet.pair (ν 0) (ν 1) ∈ E) (by zfdef)
@@ -156,9 +158,9 @@ private theorem exists_bounded {Q : ForcingPoset M.carrier}
   replace hsec := hsec θ N hm (hN c₃ (by simp))
   have hfm := hL.mem
   let R := ZFSet.pairSep (fun i s ↦ ∃ x ∈ T, ZFSet.pair i x ∈ f ∧ ZFSet.pair s x ∈ E) ZFSet.omega
-    (Cnd M.carrier B A e Y)
+    𝒞
   have hR : R ∈ M.carrier := pairSep_mem (by zfdef) hω hC
-  have hRi {i s} : ZFSet.pair i s ∈ R ↔ i ∈ ZFSet.omega ∧ s ∈ Cnd M.carrier B A e Y ∧
+  have hRi {i s} : ZFSet.pair i s ∈ R ↔ i ∈ ZFSet.omega ∧ s ∈ 𝒞 ∧
       ∃ x ∈ T, ZFSet.pair i x ∈ f ∧ ZFSet.pair s x ∈ E := by
     constructor
     · intro h
@@ -205,10 +207,10 @@ end Setting
 theorem codePoset_souslin (M : CTM.{u}) {hB : B ∈ M.carrier} {hA : A ∈ M.carrier}
     {he : e ∈ M.carrier} {hY : Y ∈ M.carrier} (hT : T ∈ M.carrier)
     (hTS : IsBinarySouslinTreeIn M.carrier T) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (codePoset M.carrier aleph1In_mem hB hA he hY) G) :
+    {mode : GapDemand} (hG : IsGeneric (codePoset M.carrier aleph1In_mem hB hA he hY mode) G) :
     IsBinarySouslinTreeIn (M.extend _ hG).carrier T := by
-  by_cases h : IsCode e ∧ IsTower M.carrier (aleph1In M.carrier) B A
-  · have S : Setting M.carrier B A e Y := ⟨hB, hA, he, hY, h.1, h.2⟩
+  by_cases h : IsCode e ∧ IsTower M.carrier (aleph1In M.carrier) B A mode
+  · have S : Setting M.carrier B A e Y mode := ⟨hB, hA, he, hY, h.1, h.2⟩
     exact souslin_of_bounded M hG hT hTS (proper_preserves_aleph1 M _ codePoset_isProper hG)
       fun _ _ hE hp ↦ S.exists_bounded (fun _ _ ↦ codePoset_le) hT hTS hE hp
   · exact (codePoset_single h).souslin M hT hTS hG

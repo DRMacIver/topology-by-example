@@ -145,7 +145,7 @@ def vec (p : Recipe) (i : Fin 6) : Nat := max (p.1.vec i) (condRecipeVec p.2.1 p
 
 /-- Convert the levels to dense ranks, putting the continuum at level seven. -/
 def rank (p : Recipe) : Rank8 :=
-  denseRankNat8 ![0, 7, vec p 0, vec p 1, vec p 2, vec p 3, vec p 4, vec p 5]
+  denseRankRecipe 7 (vec p)
 
 /-- The rank calculation is sound for disjoint sums. -/
 theorem rank_realised (h : aleph.{0} 6 < (𝔠 : Cardinal.{0})) (p : Recipe) :
@@ -534,7 +534,7 @@ namespace TopologyByExample.Cardinals.IndependentCube
 /-- Index the chosen cellularity and density in a chain with continuum at index p. -/
 def rank (p : ℕ) (kj : ℕ × ℕ) : Rank8 :=
   let k := kj.1
-  denseRankNat8 ![0, p, kj.2, k, k + 3, k + 1, k + 3, k + 2]
+  denseRankValues 0 p kj.2 k (k + 3) (k + 1) (k + 3) (k + 2)
 
 theorem rank_realised {f : ℕ → Cardinal.{0}} (hf : StrictMono f) (h₀ : f 0 = ℵ₀)
     {p : ℕ} (hp : f p = 𝔠) (hpow : ∀ i, p ≤ i → f (i + 1) = 2 ^ f i)
@@ -564,8 +564,8 @@ theorem rank_realised {f : ℕ → Cardinal.{0}} (hf : StrictMono f) (h₀ : f 0
     fin_cases i <;> simp [hμ, hle, hf.monotone (show j ≤ k + 3 by omega),
       hf.monotone (show j ≤ k + 2 by omega), h₀.ge.trans (hf.monotone (Nat.zero_le (k + 1)))]
   refine ⟨X ⊕ FortCard (f j), inferInstance, inferInstance, inferInstance, ?_⟩
-  unfold rank
-  rw [← denseRank8_comp_strictMono hf]
+  dsimp only [rank]
+  rw [← denseRankNat8_vec, ← denseRank8_comp_strictMono hf]
   congr 1
   funext i
   fin_cases i

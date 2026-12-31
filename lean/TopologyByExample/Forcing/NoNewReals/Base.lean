@@ -14,8 +14,8 @@ The conditions of the stage `b` are the conditions of the whole iteration with d
 `b`, with the same order. This file states the basic operations (restriction, replacement of an
 initial segment, padding by top elements) for the poset of the last stage only.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -132,65 +132,91 @@ theorem le_splice (hb : b ∈ insert κ κ) (h : (full S).Le t (restrict p b)) (
     ((le_stage hb ht dom_restrict_subset).mpr h) hv
     ((le_stage hb dom_restrict_subset ht).mpr hvt)
 
-/-- The function `p` with the value `o` added at the coordinates of `C` outside `b`. -/
+/-- Fill unused coordinates of `C` outside `b` from the table `o` of names for top elements.
+In particular the top element need not be represented by the same name at every stage. -/
 def pad (o C b p : ZFSet.{u}) : ZFSet.{u} :=
-  p ∪ ZFSet.sep (fun z ↦ ∃ ξ τ, z = ZFSet.pair ξ τ ∧ ξ ∉ b ∧ ξ ∉ dom p) (ZFSet.prod C {o})
+  p ∪ ZFSet.sep (fun z ↦ ∃ ξ τ, z = ZFSet.pair ξ τ ∧ ξ ∉ b ∧ ξ ∉ dom p) (restrict o C)
 
 /-- The elements of a padded function. -/
 theorem pair_mem_pad : ZFSet.pair x y ∈ pad o C b p ↔
-    ZFSet.pair x y ∈ p ∨ (x ∈ C ∧ x ∉ b ∧ x ∉ dom p ∧ y = o) := by
-  rw [pad, ZFSet.mem_union, ZFSet.mem_sep, ZFSet.pair_mem_prod, ZFSet.mem_singleton]
-  refine or_congr_right ⟨?_, fun ⟨h, h₁, h₂, h₃⟩ ↦ ⟨⟨h, h₃⟩, x, y, rfl, h₁, h₂⟩⟩
-  rintro ⟨⟨h, h₃⟩, _, _, he, h₁, h₂⟩
+    ZFSet.pair x y ∈ p ∨ (x ∈ C ∧ x ∉ b ∧ x ∉ dom p ∧ ZFSet.pair x y ∈ o) := by
+  rw [pad, ZFSet.mem_union, ZFSet.mem_sep, pair_mem_restrict]
+  refine or_congr_right ⟨?_, fun ⟨h, h₁, h₂, h₃⟩ ↦ ⟨⟨h₃, h⟩, x, y, rfl, h₁, h₂⟩⟩
+  rintro ⟨⟨h₃, h⟩, _, _, he, h₁, h₂⟩
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
   exact ⟨h, h₁, h₂, h₃⟩
 
 /-- The domain of a padded function. -/
-theorem mem_dom_pad : x ∈ dom (pad o C b p) ↔ x ∈ dom p ∨ (x ∈ C ∧ x ∉ b) := by
+theorem mem_dom_pad : x ∈ dom (pad o C b p) ↔
+    x ∈ dom p ∨ (x ∈ C ∧ x ∉ b ∧ x ∈ dom o) := by
   simp only [mem_dom, pair_mem_pad]
   constructor
-  · rintro ⟨y, h | ⟨h, h', -⟩⟩
-    exacts [.inl ⟨y, h⟩, .inr ⟨h, h'⟩]
-  · rintro (⟨y, h⟩ | ⟨h, h'⟩)
+  · rintro ⟨y, h | ⟨h, h', -, hy⟩⟩
+    exacts [.inl ⟨y, h⟩, .inr ⟨h, h', y, hy⟩]
+  · rintro (⟨y, h⟩ | ⟨h, h', y, hy⟩)
     · exact ⟨y, .inl h⟩
     · by_cases hp : ∃ y, ZFSet.pair x y ∈ p
       · exact hp.imp fun _ ↦ .inl
-      · exact ⟨o, .inr ⟨h, h', hp, rfl⟩⟩
+      · exact ⟨y, .inr ⟨h, h', hp, hy⟩⟩
 
-/-- Every top element of the iterands has the name `o`. -/
-def TopName (S : CSIterSpec M κ) (o : ZFSet.{u}) : Prop :=
-  o ∈ M.carrier ∧ ∀ ξ (hξ : ξ ∈ κ), (csIterStageQ M S hξ).qOne = o
+/-- A ground-model table of names for the top elements of the iterands. -/
+structure TopName (S : CSIterSpec M κ) (o : ZFSet.{u}) : Prop where
+  mem : o ∈ M.carrier
+  func : IsFunction o
+  entry : ∀ ξ (hξ : ξ ∈ κ), ZFSet.pair ξ (csIterStageQ M S hξ).qOne ∈ o
+
+theorem TopName.dom_subset (h : TopName S o) : κ ⊆ dom o :=
+  fun _ hξ ↦ mem_dom.mpr ⟨_, h.entry _ hξ⟩
+
+theorem TopName.eq (h : TopName S o) (ξ) (hξ : ξ ∈ κ) :
+    (csIterStageQ M S hξ).qOne = apply o ξ :=
+  (apply_eq_of_mem h.func (h.entry ξ hξ)).symm
+
+/-- Constant tables cover iterations using a single representation of the top element. -/
+theorem TopName.constant (ho : o ∈ M.carrier)
+    (h : ∀ ξ (hξ : ξ ∈ κ), (csIterStageQ M S hξ).qOne = o) :
+    TopName S (ZFSet.prod κ {o}) := by
+  refine ⟨prod_mem S.κ_mem (singleton_mem ho), ⟨?_, ?_⟩, ?_⟩
+  · intro z hz
+    obtain ⟨x, -, y, -, he⟩ := ZFSet.mem_prod.mp hz
+    exact ⟨x, y, he⟩
+  · intro x y z hy hz
+    exact (ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hy).2).trans
+      (ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hz).2).symm
+  · exact fun ξ hξ ↦ ZFSet.pair_mem_prod.mpr ⟨hξ, ZFSet.mem_singleton.mpr (h ξ hξ)⟩
 
 /-- Conditions of an iterand are forced to be below the top element. -/
 theorem forces_le_top (ho : TopName S o) (hξ : ξ ∈ κ) {σ : ZFSet.{u}}
     (hσ : σ ∈ (csIterStageQ M S hξ).B)
     (h : ForcesMem (csIterPoset M S (ZFSet.mem_insert_of_mem _ hξ)) x σ
       (csIterStageQ M S hξ).qP) :
-    ForcesMem (csIterPoset M S (ZFSet.mem_insert_of_mem _ hξ)) x (opairName ∅ σ o)
+    ForcesMem (csIterPoset M S (ZFSet.mem_insert_of_mem _ hξ)) x (opairName ∅ σ (apply o ξ))
       (csIterStageQ M S hξ).qLe := by
   set P := csIterPoset M S (ZFSet.mem_insert_of_mem _ hξ)
   set Q := csIterStageQ M S hξ
-  have hoB : o ∈ Q.B := ho.2 ξ hξ ▸ Q.Q_one_mem_B
+  have hoB : apply o ξ ∈ Q.B := ho.eq ξ hξ ▸ Q.Q_one_mem_B
   have hσM := M.model.trans Q.B_mem hσ
-  refine (forcesMem_iff_forall_generic M P h.1 (opairName_mem P.one_mem hσM ho.1) Q.Q_le_mem
+  refine (forcesMem_iff_forall_generic M P h.1 (opairName_mem P.one_mem hσM
+    (M.model.trans Q.B_mem hoB)) Q.Q_le_mem
     (isName_opairName P.one_mem_P (Q.B_names _ hσ) (Q.B_names _ hoB)) Q.Q_le_name).mpr
     fun G hG hx ↦ ?_
   have hm := (forcesMem_iff_forall_generic M P h.1 hσM Q.Q_P_mem (Q.B_names _ hσ)
     Q.Q_P_name).mp h G hG hx
-  rw [val_opairName hG.one_mem, ← ho.2 ξ hξ, ← Q.eval_one hG, ← Q.eval_le hG]
+  rw [val_opairName hG.one_mem, ← ho.eq ξ hξ, ← Q.eval_one hG, ← Q.eval_le hG]
   exact (Q.eval hG).le_one _ (Q.eval_P hG ▸ hm)
 
 /-- The top name is forced to be a condition. -/
 theorem forces_top (ho : TopName S o) (hξ : ξ ∈ κ)
     (hx : x ∈ (csIterPoset M S (ZFSet.mem_insert_of_mem _ hξ)).P) :
-    ForcesMem (csIterPoset M S (ZFSet.mem_insert_of_mem _ hξ)) x o
+    ForcesMem (csIterPoset M S (ZFSet.mem_insert_of_mem _ hξ)) x (apply o ξ)
       (csIterStageQ M S hξ).qP := by
   set P := csIterPoset M S (ZFSet.mem_insert_of_mem _ hξ)
   set Q := csIterStageQ M S hξ
-  have hoB : o ∈ Q.B := ho.2 ξ hξ ▸ Q.Q_one_mem_B
-  refine (forcesMem_iff_forall_generic M P hx ho.1 Q.Q_P_mem (Q.B_names _ hoB) Q.Q_P_name).mpr
+  have hoB : apply o ξ ∈ Q.B := ho.eq ξ hξ ▸ Q.Q_one_mem_B
+  refine (forcesMem_iff_forall_generic M P hx (M.model.trans Q.B_mem hoB) Q.Q_P_mem
+     (Q.B_names _ hoB) Q.Q_P_name).mpr
     fun G hG _ ↦ ?_
-  rw [← ho.2 ξ hξ, ← Q.eval_one hG, ← Q.eval_P hG]
+  rw [← ho.eq ξ hξ, ← Q.eval_one hG, ← Q.eval_P hG]
   exact (Q.eval hG).one_mem_P
 
 /-- The poset of the stage before the coordinate `ξ`. -/
@@ -284,14 +310,14 @@ theorem pad_le (hb : b ∈ insert κ κ) (hp : p ∈ (full S).P) : (full S).Le (
     · rcases pair_mem_pad.mp h₁ with h₁ | ⟨-, -, h₁, he₁⟩ <;>
         rcases pair_mem_pad.mp h₂ with h₂ | ⟨-, -, h₂, he₂⟩
       exacts [hpf.2 _ _ _ h₁ h₂, (h₂ (mem_dom.mpr ⟨_, h₁⟩)).elim,
-        (h₁ (mem_dom.mpr ⟨_, h₂⟩)).elim, he₁.trans he₂.symm]
+        (h₁ (mem_dom.mpr ⟨_, h₂⟩)).elim, ho.func.2 _ _ _ he₁ he₂]
   have hM : pad o C b p ∈ M.carrier := by
     have hR : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ ξ τ, ρ 0 = ZFSet.pair ξ τ ∧ ξ ∉ ρ 1 ∧
         ξ ∉ ρ 2) :=
       .bex_pair 0 ((PureDelta0.mem 1 3).not.and (PureDelta0.mem 1 4).not)
     exact union_mem hpM (sep_mem_of_definable ((hR.toDefinable1 (M := M.carrier) [b, dom p] (by
       simp [csIter_mem_M S hb, dom_mem hpM])).of_iff fun _ _ ↦ Iff.rfl)
-        (prod_mem hC (singleton_mem ho.1)))
+        (restrict_mem ho.mem hC))
   have hsub : dom (pad o C b p) ⊆ dom p ∪ C := fun x hx ↦
     ZFSet.mem_union.mpr ((mem_dom_pad.mp hx).imp_right And.left)
   have happ {ξ} (hx : ξ ∈ dom p) : apply (pad o C b p) ξ = apply p ξ :=
@@ -322,10 +348,10 @@ theorem pad_le (hb : b ∈ insert κ κ) (hp : p ∈ (full S).P) : (full S).Le (
         · rw [happ hxp]
           exact ⟨(entry hp hξ hxp).1, (entry hp hξ hxp).2.mono hle⟩
         · obtain ⟨y, hy⟩ := mem_dom.mp hxd
-          rcases pair_mem_pad.mp hy with h | ⟨-, -, -, rfl⟩
+          rcases pair_mem_pad.mp hy with h | ⟨-, -, -, htop⟩
           · exact (hxp (mem_dom.mpr ⟨_, h⟩)).elim
-          rw [apply_eq_of_mem hf hy]
-          exact ⟨ho.2 ξ hξ ▸ (csIterStageQ M S hξ).Q_one_mem_B, forces_top ho hξ hle.mem_left⟩
+          rw [apply_eq_of_mem hf hy, ← apply_eq_of_mem ho.func htop]
+          exact ⟨ho.eq ξ hξ ▸ (csIterStageQ M S hξ).Q_one_mem_B, forces_top ho hξ hle.mem_left⟩
       · rw [dom_restrict] at hx ⊢
         obtain ⟨h₁, h₂⟩ := ZFSet.mem_inter.mp hx
         exact ZFSet.mem_inter.mpr ⟨hdp h₁, h₂⟩
@@ -345,13 +371,13 @@ theorem le_pad (hb : b ∈ insert κ κ) (h : (full S).Le w p)
   have hpad := (pad_le ho hC hCκ hCc hb hp).mem_left
   have hf := (spec_of hpad).2.1
   refine le_of_entries h.mem_left hpad (fun x hx ↦ ?_) fun ξ hξ hx _ ↦ ?_
-  · exact (mem_dom_pad.mp hx).elim (fun h' ↦ dom_subset_of_le h h') fun h' ↦ hd x h'.1 h'.2
+  · exact (mem_dom_pad.mp hx).elim (fun h' ↦ dom_subset_of_le h h') fun h' ↦ hd x h'.1 h'.2.1
   · obtain ⟨y, hy⟩ := mem_dom.mp hx
-    rcases pair_mem_pad.mp hy with hy' | ⟨h₁, h₂, -, rfl⟩
+    rcases pair_mem_pad.mp hy with hy' | ⟨h₁, h₂, -, htop⟩
     · have hxp := mem_dom.mpr ⟨_, hy'⟩
       rw [apply_eq_of_mem hf hy, ← apply_eq_of_mem (spec_of hp).2.1 hy']
       exact entry_le h hξ hxp
-    · rw [apply_eq_of_mem hf hy]
+    · rw [apply_eq_of_mem hf hy, ← apply_eq_of_mem ho.func htop]
       obtain ⟨h₃, h₄⟩ := entry h.mem_left hξ (hd ξ h₁ h₂)
       exact forces_le_top ho hξ h₃ h₄
 

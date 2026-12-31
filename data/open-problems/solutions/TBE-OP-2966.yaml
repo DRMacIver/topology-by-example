@@ -1,0 +1,21 @@
+problem_id: TBE-OP-2966
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.op2966
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.principleConsistent
+points: 0
+points_waived: true
+notes: >-
+  Half solved: consistently there is no such space, relative to a supercompact cardinal. A
+  point lies in at most one member of each of the countably many disjoint families forming the
+  base, so the space is first countable. After adding supercompact many Cohen reals, every
+  normal first countable space is collectionwise normal (FiniteControl.isCollectionwiseNormal,
+  formalised by Deklan Webster). This side was known: Nyikos (Proc. Amer. Math. Soc. 78
+  (1980)) obtained the same conclusion from the product measure extension axiom. The unpaid
+  half, a consistent example, is what the source asks for. The points are waived since this is
+  a short corollary of Webster's theorem.

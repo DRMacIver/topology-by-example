@@ -66,7 +66,8 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N]
 increasing have their first elements in a countable set. -/
 theorem exists_thin {R : ZFSet.{u}} (hR : R ∈ N) (hno : ∀ A ∈ N, A ⊆ aleph1In N →
     BoundedSetIn N (aleph1In N) R A → IsCountableIn N A) :
-    ∃ S, Thin N S ∧ ∃ z ∈ N, IsCountableIn N z ∧ ∀ α ∈ aleph1In N, ∀ β ∈ aleph1In N, α ∈ β →
+    ∃ S, Thin N S ∧ S ⊆ R ∧ ∃ z ∈ N, z ⊆ aleph1In N ∧ IsCountableIn N z ∧
+      ∀ α ∈ aleph1In N, ∀ β ∈ aleph1In N, α ∈ β →
       α ∉ z → ZFSet.pair α β ∈ R → ZFSet.pair α β ∈ S := by
   have h1 := aleph1In_mem (M := N)
   obtain ⟨U, hU, -⟩ := exists_isUniformUltrafilterIn (M := N) isCofinalAleph1In_aleph1In h1
@@ -99,7 +100,8 @@ theorem exists_thin {R : ZFSet.{u}} (hR : R ∈ N) (hno : ∀ A ∈ N, A ⊆ ale
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact ⟨hR, h⟩
   refine ⟨S, ⟨hS, fun p hp ↦ ?_, fun A hA hAW hb ↦ hno A hA hAW fun c hc hf ↦ ?_,
-    fun c hc hf γ hγ ↦ ?_⟩, z, hz, hzb, fun α hα β hβ hlt hαz h ↦
+    fun c hc hf γ hγ ↦ ?_⟩, ZFSet.sep_subset, z, hz, ZFSet.sep_subset, hzb,
+    fun α hα β hβ hlt hαz h ↦
       ZFSet.mem_sep.mpr ⟨h, α, hα, β, hβ, rfl, hlt, hαz⟩⟩
   · obtain ⟨-, α, hα, β, hβ, he, hlt, -⟩ := ZFSet.mem_sep.mp hp
     exact ⟨α, hα, β, hβ, he, hlt⟩
@@ -131,7 +133,7 @@ theorem freeOrBoundedIn_of_thin (h : ∀ S, Thin N S → S ≠ ∅ → ∃ A ∈
   · obtain ⟨A, hA, hAW, hAc, hb⟩ := hb
     exact ⟨A, hA, hAW, hAc, .inr hb⟩
   push Not at hb
-  obtain ⟨S, hS, z, hz, hzc, hRS⟩ := exists_thin hR fun A hA hAW hAb ↦ by
+  obtain ⟨S, hS, -, z, hz, -, hzc, hRS⟩ := exists_thin hR fun A hA hAW hAb ↦ by
     by_contra hc
     exact hb A hA hAW hc hAb
   obtain ⟨A, hA, hAW, hAc, hf⟩ : ∃ A ∈ N, A ⊆ aleph1In N ∧ ¬IsCountableIn N A ∧

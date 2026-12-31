@@ -204,6 +204,10 @@ Options: `--study ID` or `--properties p,q,...` (default: the main properties), 
 properties by brute force (its enumeration over 88 literals to size 6 grows about 60-fold, its construction
 closure quadratically in spaces): run it per study or property group (`--study`, `--properties`).
 
+For a seeded sample across all properties, see the [frontier tour](../frontier-tour.md).
+It freezes a finite witness inventory, gives named witnesses for every deletion,
+and can check that a set of proposed exclusions is SAT-irredundant.
+
 `python -m topology_by_example.remaining` is the worklist for adding a space and the grid phase's progress
 report. For a space of `content/`, a staged one (`staging/spaces/<id>/`, loaded on top by
 `content.load_staged_spaces`), or one not yet anywhere (`--pibase S…`, `--book N`, `--construction "op(a, b)"`;

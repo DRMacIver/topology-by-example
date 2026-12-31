@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Iteration.FiniteSupport.ForcingAxiom
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 import TopologyByExample.Forcing.Iteration.FiniteSupport.Bookkeeping
 import TopologyByExample.Forcing.Iteration.FiniteSupport.Transfer
+import TopologyByExample.Forcing.Model.Sections
 
 /-!
 # Iterating the posets of a definable class
@@ -26,8 +27,8 @@ relation with property `Φ` in the final model can be changed to one which has p
 extensions by late stages. The new name denotes the full relation below conditions incompatible
 with one which forces `Φ`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -188,6 +189,37 @@ theorem exists_transfer {N : Set ZFSet.{u}} [TransitiveModel N] (Q : ForcingPose
     exact ⟨η, hη, h, pair_mem_pairSep.mpr ⟨hη, hξ, h'⟩⟩
   · obtain ⟨γ, hγ, h⟩ := hED D hD
     exact ⟨γ, hγ, fun ξ _ ↦ h ξ⟩
+
+/-- Transfer the generic filter at one stage. The order is the pullback of `Q` by `π`.
+The dense sets in `𝒟` are covered by sections of a single relation in the stage model,
+as provided by `exists_transfer`. -/
+theorem filter_of_transfer {α π l E 𝒟 : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier)
+    (hg : FSStageGood M.carrier α (fsIterLe M.carrier book α) (apply book α))
+    {G : Set ZFSet.{u}} (hG : IsGeneric (final M hb hbf) G)
+    (hl : fsEvalRel M.carrier (apply book α) (genericSet (stage M hb hbf hα)
+      {p | p ∈ G ∧ p ∈ fsDomain M.carrier α}) = l)
+    (hE : E ∈ (M.extend _ (isGeneric_stage M hb hbf hα hG)).carrier)
+    (Q : ForcingPoset (M.extend _ hG).carrier) (hπ : π ∈ (M.extend _ hG).carrier)
+    (hπf : ZFSet.IsFunc (aleph1In M.carrier) Q.P π) (hπ0 : apply π ∅ = Q.one)
+    (hlπ : ∀ ξ ∈ aleph1In M.carrier, ∀ η ∈ aleph1In M.carrier,
+      ZFSet.pair ξ η ∈ l ↔ Q.Le (apply π ξ) (apply π η))
+    (hEd : ∀ γ ∈ aleph1In M.carrier, ∀ ξ ∈ aleph1In M.carrier, ∃ η ∈ aleph1In M.carrier,
+      ZFSet.pair γ η ∈ E ∧ ZFSet.pair η ξ ∈ l)
+    (hED : ∀ D ∈ 𝒟, ∃ γ ∈ aleph1In M.carrier, ∀ ξ ∈ aleph1In M.carrier,
+      ZFSet.pair γ ξ ∈ E → apply π ξ ∈ D) :
+    ∃ H ∈ (M.extend _ hG).carrier, H ⊆ Q.P ∧ Q.one ∈ H ∧
+      (∀ p ∈ H, ∀ q ∈ Q.P, Q.Le p q → q ∈ H) ∧
+      (∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, Q.Le r p ∧ Q.Le r q) ∧
+      ∀ D ∈ 𝒟, ∃ p ∈ H, p ∈ D := by
+  have hW : aleph1In M.carrier ∈ (M.extend _ (isGeneric_stage M hb hbf hα hG)).carrier :=
+    subset_genericExtension _ (isGeneric_stage M hb hbf hα hG).one_mem aleph1In_mem
+  obtain ⟨H, hH, hHs, hH0, -, hHd, hHm⟩ := fsIter_stage_generic_filter M hb hbf hα hg hG
+  rw [hl] at hHd hHm
+  refine fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlπ hED hH hHs hH0 hHd fun γ hγ ↦ ?_
+  obtain ⟨η, hη, hηE⟩ := hHm _ (sectionIn_mem hE hW (trans hW hγ)) fun ξ hξ ↦ by
+    obtain ⟨η, hη, h1, h2⟩ := hEd γ hγ ξ hξ
+    exact ⟨η, mem_sectionIn.mpr ⟨hη, h1⟩, hη, h2⟩
+  exact ⟨η, hη, (mem_sectionIn.mp hηE).2⟩
 
 /-- Suppose the book uses each name which satisfies `A` at all late stages. Let `Q` be a poset of
 size at most `ℵ₁` in the final model, and suppose the order on `ω₁` induced by any map onto `Q`

@@ -20,6 +20,7 @@ public import TopologyByExample.Theorems.SectionGames
 public import TopologyByExample.Theorems.TinyBundle048
 import all TopologyByExample.Theorems.CoverGames
 import all TopologyByExample.Theorems.PointGames
+import TopologyByExample.Theorems.SpecializingRetractions
 
 /-!
 # Selection games on extensions by isolated points
@@ -45,14 +46,6 @@ open CoverGames SelectionPrinciples
 variable {X : Type*} [TopologicalSpace X] {k : Kind} {r : Size} {m : Memory}
 
 namespace PrivateExtension
-
-/-- Every open set containing an original point contains its leaves. -/
-theorem specializes_base (y : PrivateExtension X) : y ⤳ base (proj y) :=
-  specializes_iff_forall_open.mpr fun _ hs h ↦ expand_subset hs h
-
-omit [TopologicalSpace X] in
-private theorem proj_base : Function.LeftInverse (proj : PrivateExtension X → X) base :=
-  fun _ ↦ rfl
 
 /-- A space and its private extension have the same cover games. -/
 theorem wins_iff : Wins k r m (PrivateExtension X) ↔ Wins k r m X :=
@@ -80,18 +73,8 @@ theorem stronglyChoquetSpace_iff :
 
 /-- A space is σ-compact if and only if its private extension is. -/
 theorem sigmaCompactSpace_iff :
-    SigmaCompactSpace (PrivateExtension X) ↔ SigmaCompactSpace X := by
-  refine ⟨fun _ ↦ embedding.sigmaCompactSpace, fun _ ↦ ?_⟩
-  refine ⟨fun n ↦ expand (compactCovering X n), fun n ↦ ?_, ?_⟩
-  · refine isCompact_iff_finite_subcover.mpr fun {ι} U ho hc ↦ ?_
-    obtain ⟨t, ht⟩ := (isCompact_compactCovering X n).elim_finite_subcover
-      (fun j ↦ base ⁻¹' U j) (fun j ↦ (ho j).preimage embedding.continuous)
-      fun x hx ↦ by simpa using hc (show base x ∈ expand (compactCovering X n) from hx)
-    refine ⟨t, fun y hy ↦ ?_⟩
-    obtain ⟨j, hj, hx⟩ := mem_iUnion₂.mp (ht (show proj y ∈ compactCovering X n from hy))
-    exact mem_iUnion₂.mpr ⟨j, hj, expand_subset (ho j) hx⟩
-  · exact eq_univ_of_forall fun y ↦ mem_iUnion.mpr
-      (iUnion_eq_univ_iff.mp (iUnion_compactCovering X) (proj y))
+    SigmaCompactSpace (PrivateExtension X) ↔ SigmaCompactSpace X :=
+  ⟨fun _ ↦ embedding.sigmaCompactSpace, fun _ ↦ (isProperMap_proj (X := X)).sigmaCompactSpace⟩
 
 /-- A space is core-compact if and only if its private extension is. -/
 theorem coreCompactSpace_iff :

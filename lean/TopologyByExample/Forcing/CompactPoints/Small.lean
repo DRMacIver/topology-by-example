@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Poset
 public import TopologyByExample.Forcing.LindelofCones.SlalomIn
-public import TopologyByExample.Forcing.PartitionForcing.Hereditary
+public import TopologyByExample.Forcing.PartitionForcing.SmallSets
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 
 /-!
@@ -29,11 +29,6 @@ namespace TopologyByExample.Forcing.CompactPoints
 open FarRelationRows TransitiveModel TreePoset PartitionForcing
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {R k I : ZFSet.{u}}
-
-/-- Under the continuum hypothesis the set of all sets of natural numbers is small. -/
-theorem reals_small (hCH : CHIn V) : realsIn V ∈ PartitionForcing.Small V :=
-  small_of_subset realsIn_mem (fun _ h ↦ subset_mem_heredCardLtIn_of_mem aleph2In_mem
-    aleph2_regular.1 (mem_reals.mp h).1 omega_small (mem_reals.mp h).2) hCH
 
 /-- **Each condition is hereditarily of size at most `ℵ₁`.** -/
 theorem PointSetting.conds_subset_small (S : PointSetting V R k I) (hCH : CHIn V)

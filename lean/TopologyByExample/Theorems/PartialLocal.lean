@@ -110,7 +110,7 @@ theorem bSpace : BSpace (Space G) where
     obtain ⟨a, ha, -, hs, ho⟩ := exists_finite_restriction y
       ((hU.preimage quotient_covering.continuous).mem_nhds hx)
     refine ⟨project a, ha, ?_⟩
-    rw [show saturation {project a} = nhdsKer {project a} from (nhdsKer_def _).symm]
+    rw [saturation, ← nhdsKer_def]
     exact ⟨open_project_nhdsKer ho, mem_nhdsKer_singleton.mpr
       (hs.map quotient_covering.continuous)⟩
 

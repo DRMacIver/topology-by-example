@@ -1,0 +1,20 @@
+problem_id: TBE-OP-1829
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PrueferDelta.op1829
+forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+points: 30
+notes: >-
+  In Model 7a take a Prüfer surface over an uncountable Q-set. By the crossing of rays, only
+  countably many boundary lines can meet both of two disjoint open sets. Thus only countably
+  many lines meet both a regular Gδ set and a closed set disjoint from it. Separate the
+  parts on those lines using the separation theorem for closed sets meeting countably many
+  boundary lines, and use the relative Gδ property on the remaining centres. This yields a
+  nonmetrizable locally compact, locally connected δ-normal Moore space. It is not normal,
+  in accordance with the Reed–Zenor theorem. The positive consistency direction is not
+  settled here.

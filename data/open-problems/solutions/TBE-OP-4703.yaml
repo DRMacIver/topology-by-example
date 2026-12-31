@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4703
+resolution: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp4603.proved4703
+points: 20
+notes: >-
+  By TBE-OP-4603, weak infinite dimension modulo the smaller target implies weak infinite
+  dimension modulo the ordinary target and hence Smirnov weak infinite dimension. The reverse
+  implication holds for all compact ANRs.

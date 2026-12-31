@@ -25,8 +25,8 @@ the labels are thinned out so that every node `t` of length less than `β'` alre
 values with index less than the length of `t`. This is done in all blocks of a sequence of levels
 at the same time, and a mixture of the assignments gives a condition.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -166,25 +166,24 @@ theorem IsTree.exists_homogeneous (hp : D.IsTree p) {b : ℕ → ℕ} {β β' : 
         (hO' hsp (by omega) fun s' hs' h ↦ hf s' hs' fun _ hx ↦ h (hts hx))
 
 /-- In a block of levels there is a homogeneous assignment, for each set `c` of indices. -/
-private theorem IsCond.exists_block_assignment (hp : D.IsCond T Y p) (hpV : p ∈ V)
-    {b : ℕ → ℕ} {β₀ β β' : ℕ} {c : ZFSet.{u}}
+theorem IsCond.exists_block_assignment (hp : D.IsCond T Y p) (hpV : p ∈ V)
+    {b : ℕ → ℕ} {β₀ β β' : ℕ} {a c : ZFSet.{u}}
     (hU : ∀ v i x, ZFSet.pair v (ZFSet.pair (zfNat i) x) ∈ U → x ∈ slice F i)
     (hF : ∀ i, (slice F i).encard ≤ b i) (hF0 : ∀ i, (slice F i).Nonempty)
     (hC : ∀ j, β₀ ≤ j → zfNat j ∈ T → ∏ i ∈ Finset.range j, b i ≤ Num.C j)
-    (hbig : ∀ t ∈ p, β₀ ≤ lh t → zfNat (lh t) ∈ T → D.BigAt (lh t) (n₀ + 1) (nums (lab p t)))
+    (hbig : ∀ t ∈ p, β₀ ≤ lh t → zfNat (lh t) ∈ T →
+      D.HasBig (lh t) (n₀ + 1) (D.rightOn Y a (lh t) (nums (lab p t))))
     (hβ : β₀ ≤ β) :
     ∃ E ∈ powersetIn V (ZFSet.prod p ZFSet.omega), ∀ t ∈ p, β ≤ lh t → lh t < β' →
-      ThinAt D (fun _ _ ↦ True) T Y p ∅ n₀ c t (sectionOf E t) ∧
+      ThinAt D (fun _ _ ↦ True) T Y p a n₀ c t (sectionOf E t) ∧
       ∀ i < lh t, DecidedAt U p β' i → Constant U F p β' (sectionOf E) t i := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hpt := hp.tree
   obtain ⟨O, hO⟩ := hpt.exists_homogeneous (β := β) (β' := β') hU hF hF0
-    (G := ThinAt D (fun _ _ ↦ True) T Y p ∅ n₀ c) fun t ht h1 _ κ hκ ↦ by
-      have hr : D.rightOn Y ∅ (lh t) (nums (lab p t)) = nums (lab p t) :=
-        Set.ext fun d ↦ and_iff_left fun α hα ↦ (ZFSet.notMem_empty α hα).elim
-      obtain ⟨O, -, h⟩ := exists_thinAt (D := D) (T := T) (n₀ := n₀) (a := ∅) (b := c)
+    (G := ThinAt D (fun _ _ ↦ True) T Y p a n₀ c) fun t ht h1 _ κ hκ ↦ by
+      obtain ⟨O, -, h⟩ := exists_thinAt (D := D) (T := T) (n₀ := n₀) (a := a) (b := c)
         (𝓗 := fun _ O ↦ ∀ d ∈ nums O, ∀ d' ∈ nums O, κ d = κ d') hpt hpV ht
-        (fun hjT ↦ hr.symm ▸ (hbig t ht (by omega) hjT).hasBig) (fun _ O _ hO ⟨x, hx⟩ ↦ by
+        (hbig t ht (by omega)) (fun _ O _ hO ⟨x, hx⟩ ↦ by
           refine ⟨{x}, fun y hy ↦ ZFSet.mem_singleton.mp hy ▸ hx, ⟨x, ZFSet.mem_singleton.mpr rfl⟩,
             fun d hd d' hd' ↦ ?_⟩
           exact congrArg κ (zfNat_injective
@@ -324,7 +323,11 @@ theorem IsCond.exists_pass (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V
   have hex : ∀ z ∈ ZFSet.prod A ZFSet.omega, ∃ E ∈ 𝓔, P z E := fun z hz ↦ by
     obtain ⟨c, hc, n, hn, rfl⟩ := ZFSet.mem_prod.mp hz
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-    obtain ⟨E, hE, h⟩ := hp.exists_block_assignment (n₀ := n₀) hpV hU hF hF0 hC hbig
+    obtain ⟨E, hE, h⟩ := hp.exists_block_assignment (n₀ := n₀) (a := ∅) (c := c) hpV hU hF hF0 hC
+      (fun t ht hl hT ↦ by
+        have hr : D.rightOn Y ∅ (lh t) (nums (lab p t)) = nums (lab p t) :=
+          Set.ext fun d ↦ and_iff_left fun α hα ↦ (ZFSet.notMem_empty α hα).elim
+        exact hr.symm ▸ (hbig t ht hl hT).hasBig)
       (β := s n) (β' := s (n + 1)) (hs.monotone (Nat.zero_le n))
     exact ⟨E, hE, (hP hc hE n).mpr fun t ht h1 h2 ↦ (h t ht h1 h2).imp_right fun h i hi hd ↦
       (h i hi hd).imp fun x hx ↦ ⟨hFX i x hx.1, hx.2⟩⟩

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4170
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ParaInversion.op4170
+points: 60
+notes: >-
+  In a regular pseudo-ℵ₁-compact paratopological P-group inversion is continuous. Otherwise
+  an ω₁-recursion on identity neighbourhoods yields an uncountable discrete family of
+  nonempty open sets. Open subgroups of countable index form a neighbourhood base at the
+  identity. Their normal cores stay open by the P-space property. The diagonal homomorphism
+  into the product of the resulting countable discrete quotients is an embedding.

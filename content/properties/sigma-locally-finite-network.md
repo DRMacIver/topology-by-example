@@ -1,7 +1,7 @@
 ---
 name: Has a σ-locally finite network
 aliases: []
-role: secondary
+role: main
 cross_ids:
   pi-base: P000117
 lean: TopologyByExample.SigmaLocallyFiniteNetwork X

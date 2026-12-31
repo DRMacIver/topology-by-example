@@ -1,16 +1,36 @@
 problem_id: TBE-OP-0458
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.LindelofGroupCellularity.op0458
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 90
-notes: >-
-  A countable cover for each open set controls the ternary group operation
-  on pairs from a common cover member. A closing-off argument then bounds
-  the cellularity of a Lindelöf group by the continuum. CH yields the
-  positive consistency direction. The opposite side remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LindelofGroupCellularity.op0458
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 90
+    notes: >-
+      A countable cover for each open set controls the ternary group operation
+      on pairs from a common cover member. A closing-off argument then bounds
+      the cellularity of a Lindelöf group by the continuum. CH yields the
+      positive consistency direction. The opposite side remains open.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SparseBranches.op458
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 90
+    notes: >-
+      The group from TBE-OP-0313 has continuum many disjoint open sets in ZFC. Under the
+      negation of CH this exceeds ℵ₁. A Lindelöf group of cellularity 𝔠 was already given by
+      P. M. Gartside, E. A. Reznichenko and O. V. Sipacheva, Mal’tsev and retral spaces,
+      Topology Appl. 80 (1997), 115–129, recorded as Problem 5.4.E of Arhangel’skii and
+      Tkachenko, Topological Groups and Related Structures (2008). The group used here is a
+      different construction. Together with the upper bound in the first award this shows
+      that the assertion is equivalent to CH, also checked as
+      SparseBranches.cellularity_bound_iff.

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Basic.Layout
 public import TopologyByExample.Forcing.Capture.Mixed.Transfer.Quotient
+public import TopologyByExample.Forcing.TreePoset.Iso
 
 /-!
 # Symmetry data for the final stage

@@ -35,12 +35,6 @@ namespace CofiniteRow
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- The isolated row is dense. -/
-theorem dense_dot : Dense (range (dot : ℕ → CofiniteRow X)) := by
-  rintro (x | n)
-  · exact mem_closure_of_tendsto (tendsto_dot x) (Eventually.of_forall fun n ↦ mem_range_self n)
-  exact subset_closure (mem_range_self n)
-
 /-- The clopen singletons on the dense row give quasi-regularity. -/
 theorem quasiRegular : QuasiRegularSpace (CofiniteRow X) :=
   QuasiRegularSpace.of_dense_clopen (dense_dot.mono (range_subset_iff.mpr clopen_dot))

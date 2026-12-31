@@ -1,5 +1,10 @@
 # Lean plan: trivial automorphisms in cell 6B with an uncountable Q-set (rows T and S)
 
+Both cases are now proved by
+[`BranchingTower.exists_qSet_measured_automorphismsInduced true sh`](../../../lean/TopologyByExample/Forcing/AutomorphismModels/Silver/Slotted.lean).
+The [construction](../topological-models/research.md#one-schedule-for-6bq-and-9q)
+also covers 9Q. The following estimates and module names describe the original plan.
+
 Mathematics: axioms-14.md sections 8-10 (section 10 is the final form), Report 29. Base: tr-cell10-lean-plan.md ("plan 10"; `Wip/MeasuredTrees`). Sizes are estimates in lines. READ = declaration read here; nothing was built for this plan.
 
 **Target** (READ, `MeasuredModel/Final.lean`, with the last conjunct added):

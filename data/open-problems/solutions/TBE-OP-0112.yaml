@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0112
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitSquare.not_op0112
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 90
+notes: >-
+  The space X constructed under diamond for TBE-OP-0076 has Cₚ(X) Lindelöf, hence normal,
+  while the square is not normal. So a negative answer is consistent. The square contains a
+  closed discrete set of size continuum, namely the projections to the plane fibres. It
+  satisfies the countable chain condition and has a base of size at most continuum, so
+  closures of its open sets are coded by countable sequences of basic sets and there are at
+  most continuum many of them. In a normal space the subsets of the closed discrete set would
+  need more. The coding and the bounds for the square are due to Deklan Webster, from the
+  solution of TBE-OP-0842. The space X is not compact, so TBE-OP-0222 is not affected. The
+  unpaid half is the consistency of a positive answer.

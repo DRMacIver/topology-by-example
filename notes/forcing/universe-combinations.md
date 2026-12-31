@@ -23,11 +23,11 @@ assignments are exactly the 101 of its list. The arguments below are the mathema
 model of ZFC has all thirteen given values
 ([definitions](../../lean/TopologyByExample/Forcing/Universe/Properties.lean)). Two points need care.
 
-* The values are those of the set-theoretic translations, read inside the model. The translations are
-  [proved in Lean](universe-properties.md#thirteen-properties-with-exact-translations) as well, except for part of
-  the one for Pa. In Lean the property for Pa is about closed partitions of Cantor space, not of $[0,1]$. The two are equivalent by a
-  theorem of Miller, which the library
-  [cites but does not prove](../../content/axioms/interval-aleph-one-closed-partition.md).
+* The values are those of the set-theoretic translations, read inside the model.
+  The [thirteen translations](universe-properties.md#thirteen-properties-with-exact-translations)
+  are proved in Lean in the ambient universe of sets. For Pa the
+  [proof](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/PartitionTranslation.lean)
+  passes from paths through partitions of $[0,1]$ to tree codes for partitions of Cantor space.
 * Lean's logic proves that countable transitive models of ZFC exist, which ZFC does not prove if it is consistent. So
   the theorems are not formal proofs of consistency relative to ZFC alone. For that one adds the usual
   argument with finitely many axioms at a time. No large cardinal is used.

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4557
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TrimCs.op4557
+points: 20
+notes: >-
+  For a point-discrete layer and a compact set K, all but finitely many members meet K
+  inside some fixed finite set. Otherwise representatives would include infinitely many
+  distinct points of K. At each point of infinite incidence admitting a convergent sequence
+  with infinite range, choose such a witness. Retain that point only in members containing
+  infinitely many distinct values of its witness. The trimmed layers are compact-finite.
+  Interleaving the witness with a given sequence preserves the cs-network property, with
+  singletons to handle eventually constant sequences.

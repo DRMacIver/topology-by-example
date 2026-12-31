@@ -26,8 +26,8 @@ under shrinking. In the last model `𝔰 = 𝔟 = cov(ℳ) = ℵ₁ < 𝔡 = non
 holds, and there is no uncountable `Q`-set. A Souslin tree of the ground model remains, or we add
 iterands which destroy all Souslin trees. A last step gives `2^ℵ₁ = 𝔠`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -60,7 +60,7 @@ theorem supplies_preservesIntervals {b : ZFSet.{u}} (hb : b ∈ M.carrier) :
 /-- **The last model of an iteration with splitting posets and unbounded reals.** The iterands
 localise functions and preserve the sets of intervals closed under shrinking, and splitting posets
 and iterands which add unbounded functions occur at arbitrarily late stages. -/
-theorem last_model_splitting_unbounded (hCH : CHIn M.carrier) (hAll : AllPic S)
+theorem last_model_splitting_unbounded (hCH : CHIn M.carrier) (hAll : CHStages S)
     (hL : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
       (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) K),
       F.Localizes (M.extend _ hK) ((csIterStageQ M S hγ).eval hK))
@@ -79,12 +79,12 @@ theorem last_model_splitting_unbounded (hCH : CHIn M.carrier) (hAll : AllPic S)
   obtain ⟨hbd, hsp⟩ := csIter_bounding_splitting hCH hAll.proper isLimitOrdinal_aleph2In.2.2 hpM hp
     (fun γ hγ K hK ↦ hr γ hγ K hK p hpM hp) (ZFSet.mem_insert _ _) hG
   refine ⟨.of_large (iff_of_true rfl hsp) (iff_of_false hf (not_not_intro hbd))
-      (iff_of_false hf (not_not_intro (meagreCoveringEqAleph1In_of_stages hAll hL hG)))
+      (iff_of_false hf (not_not_intro (meagreCoveringEqAleph1In_of_stages hAll.proper hL hG)))
       (iff_of_true rfl
-        (SplittingPoset.not_meagreUniformityEqAleph1In_of_stages hAll hL hCH hm hG))
-      (hAll.not_dominating hCH hG hu) (not_borelIn_of_boundingNumberEqAleph1In hbd),
-    hAll.continuumEqAleph2In hCH hG ha,
-    SplittingPoset.oneBoundLocalizationIn_of_stages hAll hL h𝒲 h𝓑 hCH hG⟩
+        (SplittingPoset.not_meagreUniformityEqAleph1In_of_stages hL hAll hm hG))
+      (hAll.not_dominating hG hu) (not_borelIn_of_boundingNumberEqAleph1In hbd),
+    hAll.continuumEqAleph2In hG ha,
+    SplittingPoset.oneBoundLocalizationIn_of_stages hAll.proper hL h𝒲 h𝓑 hCH hG⟩
 
 end Stages
 
@@ -122,7 +122,7 @@ theorem exists_splitting_miller_tree (power : Bool) :
     allPic_alternate (F.supplies_isPicIn hb) hs.pic
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (alternate (F.E.spec hb) (millerIterSpec M))
     (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
-  obtain ⟨hv, hc, hl⟩ := last_model_splitting_unbounded (F := F) hCH hAll
+  obtain ⟨hv, hc, hl⟩ := last_model_splitting_unbounded (F := F) hCH (hAll.chStages hCH)
     (fun _ hγ _ hK ↦ alternate_stage (Φ := F.Localizes) (F.supplies_localizes hb) hs.localizes
       hγ hK)
     (fun _ hγ _ hK ↦ alternate_stage (supplies_preservesIntervals F hb)
@@ -163,7 +163,7 @@ theorem exists_splitting_miller_noTree (power : Bool) :
     allPic_souslinFree (supplies_limitMix (F.supplies_isPicIn hb) hs.pic)
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (souslinFree
     (limitMix (F.E.spec hb) (millerIterSpec M))) (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
-  obtain ⟨hv, hc, hl⟩ := last_model_splitting_unbounded (F := F) hCH hAll
+  obtain ⟨hv, hc, hl⟩ := last_model_splitting_unbounded (F := F) hCH (hAll.chStages hCH)
     (fun _ hγ _ hK ↦ alternate_stage (Φ := F.Localizes)
       (supplies_limitMix (F.supplies_localizes hb) hs.localizes)
       (F.supplies_localizes_of_slalom ((supplies_treePoset_totallyProper hκ ho).mono

@@ -279,6 +279,17 @@ end Relative
 
 /-! ### Bad tests in the model -/
 
+/-- For preservation through an iteration it suffices to be able to merge tests at
+all sufficiently late indices. At the earlier indices it is enough to have a test
+of the right size. -/
+structure EventuallyMerges (T : TestSystem.{u}) (R O J : ZFSet.{u}) : Prop where
+  up : ∀ a b, ZFSet.pair a b ∈ O → b ∉ T.bad → a ∉ T.bad
+  relative : Relative.MergesR T R O J
+
+/-- Systems admitting mergers at every index satisfy the eventual requirement. -/
+theorem MergesR.eventually (h : MergesR T R O J) : EventuallyMerges T R O J :=
+  ⟨h.up, h.relative⟩
+
 /-- The set which makes the bad tests of `T` bad from the first stage on. -/
 private noncomputable def base (T : TestSystem.{u}) : ZFSet.{u} := ZFSet.prod {∅} T.bad
 
@@ -302,7 +313,7 @@ private theorem zero_mem (S : CSIterSpec M κ) : (∅ : ZFSet.{u}) ∈ insert κ
   · exact (ZFSet.notMem_empty _ h).elim
 
 private theorem badName_base (S : CSIterSpec M κ) (hI : T.IsIn M.carrier)
-    (hJ : MergesR T R O J) : BadName S (zero_mem S) O (base T) where
+    (hJ : EventuallyMerges T R O J) : BadName S (zero_mem S) O (base T) where
   mem := prod_mem (singleton_mem (trans (omega_mem (M := M.carrier)) (zfNat_mem_omega 0))) hI.bad
   down t t' a hle h := by
     obtain ⟨-, ha⟩ := ZFSet.pair_mem_prod.mp h
@@ -322,14 +333,15 @@ private theorem extendsAt_iff {α : ZFSet.{u}} {hα : α ∈ insert κ κ} :
 
 /-- **The limit step**, including the empty iteration. -/
 theorem extendsAt_limit {β : ZFSet.{u}} {hβ : β ∈ insert κ κ} (hI : T.IsIn M.carrier)
-    (hJ : MergesR T R O J) (hlim : ∀ γ ∈ β, insert γ γ ∈ β)
+    (hJ : EventuallyMerges T R O J) (hlim : ∀ γ ∈ β, insert γ γ ∈ β)
     (ih : ∀ l (hl : l ∈ insert κ κ), l ∈ β → ExtendsAt S T R O J z hl) :
     ExtendsAt S T R O J z hβ :=
   extendsAt_iff.mpr (Relative.extendsAt_limit hI (badName_base S hI hJ) hJ.relative hlim
     fun l hl h ↦ extendsAt_iff.mp (ih l hl h))
 
 /-- **The successor step.** -/
-theorem extendsAt_succ (hI : T.IsIn M.carrier) (hJ : MergesR T R O J) (hprop : CSIterAllProper M S)
+theorem extendsAt_succ (hI : T.IsIn M.carrier) (hJ : EventuallyMerges T R O J)
+    (hprop : CSIterAllProper M S)
     (hγ : γ ∈ κ) (hs : insert γ γ ∈ insert κ κ)
     (hstep : ∀ {θ N : ZFSet.{u}} K (hK : IsGeneric (stage S hγ) K), Ctx S hs T R O J z θ N →
       γ ∈ N → Model (M.extend _ hK).carrier θ (genericSubmodel (stage S hγ) N K) →
@@ -350,7 +362,8 @@ theorem extendsAt_all (hI : T.IsIn M.carrier) (hJ : MergesR T R O J) (hprop : CS
           ∃ ζ ∈ genericSubmodel (stage S hγ) N K,
             OneStepR (M.extend _ hK) T R ((csIterStageQ M S hγ).eval hK) ζ)
     {α : ZFSet.{u}} (hα : α ∈ insert κ κ) : ExtendsAt S T R O J z hα :=
-  extendsAt_iff.mpr (Relative.extendsAt_all hI (badName_base S hI hJ) hJ.relative hprop hlim
+  extendsAt_iff.mpr (Relative.extendsAt_all hI (badName_base S hI hJ.eventually) hJ.relative
+    hprop hlim
     (fun hγ hs _ K hK A hγN m ↦ (systemAt_base ⟨_, hK.one_mem⟩).symm ▸ hstep hγ hs K hK A hγN m) hα)
 
 end TopologyByExample.Forcing.RandomGuess

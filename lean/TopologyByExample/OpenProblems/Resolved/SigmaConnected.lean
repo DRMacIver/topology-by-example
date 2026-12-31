@@ -6,8 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.HoustonAndNadlerContinua
-import TopologyByExample.Theorems.Consolidated.DoubleMidset
-import Mathlib.Tactic
+import TopologyByExample.Theorems.BoundaryBumping
+import Mathlib.Tactic.Positivity
 
 /-!
 # Continua whose `σ`-connected subsets are semi-continua
@@ -19,7 +19,8 @@ theorem on countable partitions of continua and boundary bumping. This answers P
 of the Houston Problem Book, due to J. Grispolakis.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. The boundary bumping argument was refactored by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 open Set Topology Filter TopologicalSpace
@@ -100,41 +101,6 @@ private theorem join [T2Space X] (H : Hyp X) {T : Set X} (hT : Semi T) (hσ : Is
   exact ⟨fun h ↦ h.elim (fun h ↦ ⟨0, Or.inl h⟩) fun ⟨n, h⟩ ↦ ⟨n, Or.inr h⟩,
     fun ⟨n, h⟩ ↦ h.imp id fun h ↦ ⟨n, h⟩⟩
 
-/-- Boundary bumping for a relatively open part of a subcontinuum. -/
-private theorem bump [T2Space X] {Q O : Set X} (hQ : IsCompact Q) (hQc : IsConnected Q)
-    (hO : IsOpen O) (hne : ¬ Q ⊆ O) {z : X} (hzQ : z ∈ Q) (hzO : z ∈ O) :
-    ∃ C ⊆ closure O ∩ Q, IsCompact C ∧ IsConnected C ∧ z ∈ C ∧ ∃ w ∈ C, w ∉ O := by
-  have : CompactSpace Q := isCompact_iff_compactSpace.1 hQ
-  have : ConnectedSpace Q := isConnected_iff_connectedSpace.1 hQc
-  let U : Set Q := Subtype.val ⁻¹' O
-  have hU : IsOpen U := hO.preimage continuous_subtypeVal
-  have hUne : U ≠ univ := fun h ↦ hne fun y hy ↦ by
-    have : (⟨y, hy⟩ : Q) ∈ U := h ▸ mem_univ _
-    exact this
-  have hz : (⟨z, hzQ⟩ : Q) ∈ closure U := subset_closure hzO
-  obtain ⟨w, hw, hw'⟩ := DoubleMidset.boundary_bumping hU hUne hz
-  let C := Subtype.val '' connectedComponentIn (closure U) ⟨z, hzQ⟩
-  have hCc : IsConnected C :=
-    (isConnected_connectedComponentIn_iff.2 hz).image _ continuous_subtypeVal.continuousOn
-  have hsub : C ⊆ closure O ∩ Q := by
-    rintro _ ⟨y, hy, rfl⟩
-    refine ⟨?_, y.property⟩
-    have h2 := image_closure_subset_closure_image (continuous_subtypeVal (p := (· ∈ Q)))
-      (mem_image_of_mem _ (connectedComponentIn_subset _ _ hy))
-    exact closure_mono (image_preimage_subset _ _) h2
-  have hcl : closure C ⊆ closure O ∩ Q :=
-    closure_minimal hsub (isClosed_closure.inter hQ.isClosed)
-  exact ⟨closure C, hcl, hQ.of_isClosed_subset isClosed_closure fun y hy ↦ (hcl hy).2, hCc.closure,
-    subset_closure ⟨_, mem_connectedComponentIn hz, rfl⟩, w, subset_closure ⟨w, hw, rfl⟩, hw'.2⟩
-
-private theorem isClosed_component {F : Set X} (hF : IsClosed F) (z : X) :
-    IsClosed (connectedComponentIn F z) := by
-  by_cases hz : z ∈ F
-  · exact isClosed_of_closure_subset (isPreconnected_connectedComponentIn.closure
-      |>.subset_connectedComponentIn (subset_closure (mem_connectedComponentIn hz))
-        (closure_minimal (connectedComponentIn_subset _ _) hF))
-  · rw [connectedComponentIn_eq_empty hz]; exact isClosed_empty
-
 /-- A `σ`-compact semi-continuum disjoint from the component of `p` in a neighbourhood of `p` does
 not accumulate at `p`. -/
 private theorem notMem_closure [T2Space X] (H : Hyp X) {N : Set X} (hN : IsClosed N) {p : X}
@@ -146,12 +112,12 @@ private theorem notMem_closure [T2Space X] (H : Hyp X) {N : Set X} (hN : IsClose
   by_cases hDN : D ⊆ interior N
   · exact disjoint_left.1 hTK ht (hDc.isPreconnected.subset_connectedComponentIn hpD
       (hDN.trans interior_subset) htD)
-  · obtain ⟨C, hCN, -, hCc, hpC, w, hwC, hw⟩ := bump hD hDc isOpen_interior hDN hpD hp
-    have h1 : C ⊆ N := fun y hy ↦ closure_minimal interior_subset hN (hCN hy).1
-    have h2 := hCc.isPreconnected.subset_connectedComponentIn hpC h1 hwC
-    rcases hDT (hCN hwC).2 with rfl | h
-    · exact hw hp
-    · exact disjoint_left.1 hTK h h2
+  · obtain ⟨w, hw, hw'⟩ := hDc.isPreconnected.connectedComponentIn_sdiff_nonempty
+      (hD.inter_right hN) isOpen_interior (inter_subset_inter_right _ interior_subset)
+      hDN ⟨hpD, hpD, interior_subset hp⟩
+    rcases hDT (connectedComponentIn_subset _ _ hw).1 with rfl | h
+    · exact hw' hp
+    · exact disjoint_left.mp hTK h (connectedComponentIn_mono p inter_subset_right hw)
 
 /-- The union of the continua through `x` which miss `K`. -/
 private def tri (K : Set X) (x : X) : Set X :=
@@ -185,7 +151,8 @@ private theorem isFSigma_tri [CompactSpace X] [MetrizableSpace X] {K : Set X}
   let : MetricSpace X := metrizableSpaceMetric X
   let A (n : ℕ) : Set X := {y | 1 / ((n : ℝ) + 1) ≤ Metric.infDist y K}
   have hA (n) : IsClosed (A n) := isClosed_le continuous_const (Metric.continuous_infDist_pt K)
-  refine ⟨fun n ↦ connectedComponentIn (A n) x, fun n ↦ isClosed_component (hA n) x, ?_⟩
+  refine ⟨fun n ↦ connectedComponentIn (A n) x,
+    fun n ↦ isClosed_connectedComponentIn_of_isClosed (hA n) x, ?_⟩
   ext y
   rw [mem_iUnion]
   constructor
@@ -202,7 +169,8 @@ private theorem isFSigma_tri [CompactSpace X] [MetrizableSpace X] {K : Set X}
       by_contra h
       rw [connectedComponentIn_eq_empty h] at hn
       exact hn
-    refine ⟨_, (isClosed_component (hA n) x).isCompact, isConnected_connectedComponentIn_iff.2 hx,
+    refine ⟨_, (isClosed_connectedComponentIn_of_isClosed (hA n) x).isCompact,
+      isConnected_connectedComponentIn_iff.2 hx,
       disjoint_left.2 fun z hz hzK ↦ ?_, mem_connectedComponentIn hx, hn⟩
     have h1 : 1 / ((n : ℝ) + 1) ≤ Metric.infDist z K := connectedComponentIn_subset _ _ hz
     rw [Metric.infDist_zero_of_mem hzK] at h1
@@ -217,9 +185,10 @@ private theorem closure_tri [CompactSpace X] [T2Space X] [ConnectedSpace X] {K :
   obtain ⟨O, hO, hTO, hOK⟩ := normal_exists_closure_subset isClosed_closure hK.isOpen_compl
     hd.subset_compl_right
   obtain ⟨k, hk⟩ := hne
-  obtain ⟨C, hCO, hC, hCc, hxC, w, hwC, hw⟩ := bump isCompact_univ isConnected_univ hO
-    (fun h ↦ hOK (subset_closure (h (mem_univ k))) hk) (mem_univ x)
-    (hTO (subset_closure (mem_tri hx)))
+  obtain ⟨C, hCO, hC, hCc, hxC, w, hwC, hw⟩ :=
+    isPreconnected_univ.exists_compact_connected_sdiff isCompact_univ hO
+      (fun h ↦ hOK (subset_closure (h (mem_univ k))) hk)
+      ⟨mem_univ x, hTO (subset_closure (mem_tri hx))⟩
   refine hw (hTO (subset_closure (subset_tri hC hCc ?_ hxC hwC)))
   exact disjoint_left.2 fun y hy ↦ hOK (hCO hy).1
 
@@ -235,7 +204,7 @@ private theorem component_mem_nhds [CompactSpace X] [T2Space X] [ConnectedSpace 
   set K' := connectedComponentIn N' p
   have hpK' : p ∈ K' := mem_connectedComponentIn (interior_subset hp')
   have hK'N' : K' ⊆ N' := connectedComponentIn_subset _ _
-  have hK'c : IsClosed K' := isClosed_component hN'c p
+  have hK'c : IsClosed K' := isClosed_connectedComponentIn_of_isClosed hN'c p
   have hK'con : IsConnected K' := isConnected_connectedComponentIn_iff.2 (interior_subset hp')
   have hK'K : K' ⊆ K := hK'con.isPreconnected.subset_connectedComponentIn hpK'
     (hK'N'.trans (hN'N.trans interior_subset))
@@ -324,8 +293,9 @@ private theorem component_mem_nhds [CompactSpace X] [T2Space X] [ConnectedSpace 
     (mem_iUnion.2 ⟨0, hKE 0 hpK'⟩) hzT
   obtain ⟨W, hW, hzW, hWK⟩ := normal_exists_closure_subset (isClosed_singleton (x := z))
     hK'c.isOpen_compl (singleton_subset_iff.2 hzK')
-  obtain ⟨B, hBW, hB, hBc, hzB, w, hwB, hw⟩ := bump hD hDc hW
-    (fun h ↦ hWK (subset_closure (h hpD)) hpK') hzD (hzW rfl)
+  obtain ⟨B, hBW, hB, hBc, hzB, w, hwB, hw⟩ :=
+    hDc.isPreconnected.exists_compact_connected_sdiff hD hW
+      (fun h ↦ hWK (subset_closure (h hpD)) hpK') ⟨hzD, hzW rfl⟩
   let F : Option ℕ → Set X := fun o ↦ o.elim {z} fun n ↦ E n ∩ closure W
   have hF (o) : IsClosed (F o) := by
     cases o with

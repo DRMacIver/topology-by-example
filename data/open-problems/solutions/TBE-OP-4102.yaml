@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4102
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UncountableStratification.op4102
+points: 60
+notes: >-
+  At level β take open sets B such that every point whose first β + 1 assigned
+  neighbourhoods meet B in common belongs to B. Arbitrary unions within a level are closed.
+  Iterating the neighbourhood choice countably often and bounding the indices by regularity
+  gives a basis by κ-additivity. The resulting clopen basis serves as a closed quasi-base in
+  the definition of M₂.
+  The source already states this case, for κ-additive spaces, as a theorem. The question it
+  leaves open, without additivity, is TBE-OP-11753.

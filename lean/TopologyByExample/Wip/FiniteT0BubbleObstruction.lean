@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Wip.FiniteT0BubbleFaces
 public import TopologyByExample.Wip.FiniteT0LiftOctahedron
-public import TopologyByExample.Wip.FiniteT0DualCriterion
+public import TopologyByExample.Theorems.OrderDuality.Criterion
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

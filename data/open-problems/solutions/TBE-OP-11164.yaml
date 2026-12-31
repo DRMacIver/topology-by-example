@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11164
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CycleParity.not_conjugate_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 60
+notes: >-
+  The clopen two-colouring obstruction from TBE-OP-1745 applies in ZFC, so the two induced
+  maps are not conjugate in any model of CH. Such a model refutes the conditional statement.
+  The answer also follows from Theorem 5.5 of W. Brian and I. Farah, Conjugating trivial
+  automorphisms of P(N)/Fin (arXiv:2410.08789).

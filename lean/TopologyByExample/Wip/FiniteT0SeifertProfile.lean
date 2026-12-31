@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0SmallOrders.Free80
+public import TopologyByExample.Spaces.SeifertOrder.Homology
 public import TopologyByExample.Wip.FiniteT0SmallAspherical
 import TopologyByExample.Crosswalk.AssertDecl
 

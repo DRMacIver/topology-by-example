@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SouslinFree.Countable.Family
+public import TopologyByExample.Forcing.SouslinFree.Countable.PairRows
 public import TopologyByExample.Forcing.Unpredictable.Extend
 import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
@@ -42,21 +42,6 @@ open LaverHitting.Successor (stage)
 @[expose] def Escapes (N A z : ZFSet.{u}) : Prop :=
   ∀ d ∈ N, ∀ e ∈ N, d ⊆ ZFSet.omega → e ⊆ ZFSet.omega → ∃ j ∈ A, j ∈ d → ¬ (j ∈ e ↔ j ∈ z)
 
-/-- Two injections on the natural numbers with disjoint ranges. -/
-structure Digits (c₀ c₁ : ZFSet.{u}) : Prop where
-  zero : IsInjection ZFSet.omega ZFSet.omega c₀
-  one : IsInjection ZFSet.omega ZFSet.omega c₁
-  ne : ∀ i j n, ZFSet.pair i n ∈ c₀ → ZFSet.pair j n ∉ c₁
-
-/-- The poset preserves the rows given by each pair of injections with disjoint ranges. -/
-@[expose] def KeepsEscape (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) : Prop :=
-  ∀ c₀ c₁, Digits c₀ c₁ → RowPreservingFor V Q (c₀ ∪ c₁)
-
-/-- A poset which preserves all rows preserves those of two injections. -/
-theorem _root_.TopologyByExample.Forcing.RowHitting.RowPreserving.keepsEscape {V : Set ZFSet.{u}}
-    [TransitiveModel V] {Q : ForcingPoset V} (h : RowPreserving V Q) : KeepsEscape V Q :=
-  fun _ _ _ ↦ h _
-
 /-- The set of the codes of the values of `z` on `A`. -/
 noncomputable def codes (c₀ c₁ A z : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun i ↦ ∃ j ∈ A, (j ∉ z ∧ ZFSet.pair j i ∈ c₀) ∨ (j ∈ z ∧ ZFSet.pair j i ∈ c₁))
@@ -65,45 +50,6 @@ noncomputable def codes (c₀ c₁ A z : ZFSet.{u}) : ZFSet.{u} :=
 theorem codes_mem {V : Set ZFSet.{u}} [TransitiveModel V] {c₀ c₁ A z : ZFSet.{u}} (h₀ : c₀ ∈ V)
     (h₁ : c₁ ∈ V) (hA : A ∈ V) (hz : z ∈ V) : codes c₀ c₁ A z ∈ V :=
   sep_mem_of_definable (by zfdef) omega_mem
-
-/-- Two injections with disjoint ranges exist in every model. -/
-theorem exists_digits (V : Set ZFSet.{u}) [TransitiveModel V] :
-    ∃ c₀ ∈ V, ∃ c₁ ∈ V, Digits c₀ c₁ := by
-  have hω : ZFSet.omega.{u} ∈ V := omega_mem
-  obtain ⟨f, hf, hi⟩ := (hasInjectionIn_omega_prod_omega : HasInjectionIn V _ _)
-  have hff := isFunction_of_isFunc hi.1
-  let c (k : ℕ) := ZFSet.pairSep (fun j n ↦ ∀ v ∈ ZFSet.prod ZFSet.omega ZFSet.omega,
-    v = ZFSet.pair j (zfNat k) → ZFSet.pair v n ∈ f) ZFSet.omega ZFSet.omega
-  have hk (k : ℕ) : zfNat.{u} k ∈ V := trans omega_mem (zfNat_mem_omega k)
-  have hp := prod_mem hω hω
-  have hc (k : ℕ) : c k ∈ V := pairSep_mem (by have := hk k; zfdef) hω hω
-  have hm {k : ℕ} {j n : ZFSet.{u}} : ZFSet.pair j n ∈ c k ↔
-      j ∈ ZFSet.omega ∧ n ∈ ZFSet.omega ∧ ZFSet.pair (ZFSet.pair j (zfNat k)) n ∈ f := by
-    constructor
-    · intro h
-      obtain ⟨_, hj, _, hn, he, h⟩ := ZFSet.mem_pairSep.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      exact ⟨hj, hn, h _ (ZFSet.pair_mem_prod.mpr ⟨hj, zfNat_mem_omega k⟩) rfl⟩
-    · rintro ⟨hj, hn, h⟩
-      exact ZFSet.mem_pairSep.mpr ⟨j, hj, n, hn, rfl, fun v _ hv ↦ hv ▸ h⟩
-  have hin (k : ℕ) : IsInjection ZFSet.omega ZFSet.omega (c k) := by
-    refine ⟨⟨fun x hx ↦ ?_, fun j hj ↦ ?_⟩, fun i hi' j hj n _ h h' ↦ ?_⟩
-    · obtain ⟨j, hj, n, hn, rfl, -⟩ := ZFSet.mem_pairSep.mp hx
-      exact ZFSet.pair_mem_prod.mpr ⟨hj, hn⟩
-    · have hv := ZFSet.pair_mem_prod.mpr ⟨hj, zfNat_mem_omega k⟩
-      obtain ⟨n, hn, -⟩ := hi.1.2 _ hv
-      exact ⟨n, hm.mpr ⟨hj, (ZFSet.pair_mem_prod.mp (hi.1.1 hn)).2, hn⟩, fun m h ↦
-        hff.2 _ _ _ (hm.mp h).2.2 hn⟩
-    · obtain ⟨hi₁, hn, h⟩ := hm.mp h
-      obtain ⟨hj₁, -, h'⟩ := hm.mp h'
-      exact (ZFSet.pair_inj.mp (hi.2 _ (ZFSet.pair_mem_prod.mpr ⟨hi₁, zfNat_mem_omega k⟩) _
-        (ZFSet.pair_mem_prod.mpr ⟨hj₁, zfNat_mem_omega k⟩) n hn h h')).1
-  refine ⟨c 0, hc 0, c 1, hc 1, hin 0, hin 1, fun i j n h h' ↦ ?_⟩
-  obtain ⟨hi₁, hn, h⟩ := hm.mp h
-  obtain ⟨hj₁, -, h'⟩ := hm.mp h'
-  have := (ZFSet.pair_inj.mp (hi.2 _ (ZFSet.pair_mem_prod.mpr ⟨hi₁, zfNat_mem_omega 0⟩) _
-    (ZFSet.pair_mem_prod.mpr ⟨hj₁, zfNat_mem_omega 1⟩) n hn h h')).2
-  exact zero_ne_one (zfNat_injective this)
 
 section Codes
 

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0383
+resolution: disproved
+date: "2026-12-29"
+contributor: Vadim
+github: vvvbrrrbrr
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TBE0383.disproved
+points: 180
+notes: >-
+  Negative answer in ZFC. There are a subspace X of the free ultrafilters on the naturals and
+  a continuous real function f on X such that no clopen subset of X contains the zero set of f
+  and lies in {f < 1}. The cozero sets {f ≠ 0} and {f < 1} therefore cover X and have no
+  finite clopen refinement. The points are limits of sequences of finite approximations to
+  countable sets, coded into the remainder by an independent family. A diagonal labelling of
+  the countable sets and a Fubini limit contradict any clopen separator. The covering
+  dimension of X is not determined, so the secondary question of a bound on the dimension of
+  subspaces (TBE-OP-1749) stays open. Developed with ChatGPT under Vadim's direction.

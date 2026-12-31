@@ -16,14 +16,16 @@ import TopologyByExample.Forcing.TowerAutomorphisms.Pairs
 Among uncountably many normal conditions with last coordinate `η` two are compatible, in the sense
 that a condition of the stage `η` below both restrictions forces their last coordinates to be
 compatible. By the pigeonhole principle we may assume that all last stems are equal, and by the
-`Δ`-system lemma that the supports form a `Δ`-system. Let `μ` be the largest coordinate of the root
-below `η` in `D.T` and let `β` be the next stage of `D.T`. The root contains the last stage of `D.T`
-before each of its free members, so all its members below `η` are below `β`. The countable chain
-condition of the iteration of length `β` gives two conditions with compatible restrictions. The stem
-at `μ` keeps the promises of levels before `β`, so the two conditions can be amalgamated.
+`Δ`-system lemma that the supports form a `Δ`-system. The root contains the last tower stage before
+each of its nonzero free members. If the root has a largest tower stage `μ` below `η`, take the
+next tower stage for `β`. Otherwise only a free zero coordinate can lie in the root below `η`.
+Take `β = 1` if it does and `β = 0` otherwise. The root below `η` lies below `β`, so the countable
+chain condition of the iteration of length `β` gives two conditions with compatible restrictions.
+The stem at `μ` keeps the promises of levels before `β`. If there is no such `μ`, there are no
+such promises. In either case the two conditions can be amalgamated.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -104,19 +106,20 @@ theorem exists_stem_piece (ok : D.Ok N.carrier) (hη : η ∈ aleph2In N.carrier
   obtain ⟨hq', h4⟩ := ZFSet.mem_sep.mp hq'
   exact h (h2 s q (hAd hq) q' (hAd hq') (hAn q hq).1 (hAn q' hq').1 h3 h4)
 
-/-- The stage `β` is at most `η` and contains all members of `ρ` below `η`. It is `0`, or a stage
-in `D.T` such that some member of `ρ` is the last stage of `D.T` before `β`. -/
+/-- The stage `β` is at most `η` and contains all members of `ρ` below `η`. Either there is no
+earlier tower stage, or `β` belongs to `D.T` and the preceding tower stage belongs to `ρ`. -/
 structure IsRootStage (D : Code.{u}) (B : Book N) (η ρ β : ZFSet.{u}) : Prop where
   index : B.Index β
   subset : β ⊆ η
   mem : ∀ γ ∈ ρ, γ ∈ η → γ ∈ β
-  last : β = ∅ ∨ β ∈ D.T ∧ ∃ μ ∈ ρ, D.Prev β μ
+  last : (∀ ζ ∈ β, ζ ∉ D.T) ∨ β ∈ D.T ∧ ∃ μ ∈ ρ, D.Prev β μ
 
 /-- Promises of levels before the root stage use names of this stage. -/
 theorem IsRootStage.closed {ρ β : ZFSet.{u}} (h : IsRootStage D B η ρ β) (ok : D.Ok N.carrier) :
     D.Closed N.carrier β := by
-  rcases h.last with rfl | h
-  exacts [D.closed_empty _, ok.closed β h.1]
+  rcases h.last with h | h
+  · exact fun L hL ζ hζ ν hx ↦ (h _ hζ (ok.level L hL ζ ν hx)).elim
+  · exact ok.closed β h.1
 
 /-- For the common part `ρ` of the supports of two normal conditions there is such a stage. -/
 theorem exists_isRootStage (hη : η ∈ aleph2In N.carrier) (hηT : η ∈ D.T) {q q' ρ : ZFSet.{u}}
@@ -126,19 +129,16 @@ theorem exists_isRootStage (hη : η ∈ aleph2In N.carrier) (hηT : η ∈ D.T)
   have hα := B.index_succ hη
   have hi := B.index_lt hη
   have ho := B.index_ordinal hi
-  -- the common part contains the last stage of `D.T` before each free member
-  have hprev {δ : ZFSet.{u}} (hδ : δ ∈ ρ) (hδT : δ ∉ D.T) : ∃ θ ∈ ρ, D.Prev δ θ := by
+  -- The common part contains the last tower stage before each nonzero free member.
+  have hprev {δ : ZFSet.{u}} (hδ : δ ∈ ρ) (hδT : δ ∉ D.T) (h0 : δ ≠ ∅) :
+      ∃ θ ∈ ρ, D.Prev δ θ := by
     obtain ⟨hμq, hμq'⟩ := ZFSet.mem_inter.mp (hr.symm ▸ hδ : δ ∈ dom q ∩ dom q')
     obtain ⟨k, L, hn⟩ := hn
     obtain ⟨k', L', hn'⟩ := hn'
-    obtain ⟨θ, hθ, h1, h2, h3⟩ := hn.prev δ hμq hδT
-    obtain ⟨θ', hθ', h1', h2', h3'⟩ := hn'.prev δ hμq' hδT
-    obtain rfl : θ = θ' := by
-      rcases h3 θ' h1' h2' with h | h
-      · rcases h3' θ h1 h2 with h' | h'
-        exacts [(ZFSet.mem_asymm h h').elim, h']
-      · exact h.symm
-    exact ⟨θ, hr ▸ ZFSet.mem_inter.mpr ⟨hθ, hθ'⟩, h1, h2, h3⟩
+    obtain ⟨θ, hθ, h⟩ := hn.prev δ hμq hδT h0
+    obtain ⟨θ', hθ', h'⟩ := hn'.prev δ hμq' hδT h0
+    obtain rfl := h.unique h'
+    exact ⟨θ, hr ▸ ZFSet.mem_inter.mpr ⟨hθ, hθ'⟩, h⟩
   have hfin : {γ | γ ∈ ρ ∧ γ ∈ η ∧ γ ∈ D.T}.Finite :=
     (cond_spec hα hq).2.1.subset fun γ h ↦ (ZFSet.mem_inter.mp (hr ▸ h.1)).1
   by_cases h0 : {γ | γ ∈ ρ ∧ γ ∈ η ∧ γ ∈ D.T}.Nonempty
@@ -150,7 +150,10 @@ theorem exists_isRootStage (hη : η ∈ aleph2In N.carrier) (hηT : η ∈ D.T)
       h.elim (fun h ↦ (B.index_ordinal hβi).isTransitive _ hβ.2.1 h) fun h ↦ h ▸ hβ.2.1
     by_cases hγT : γ ∈ D.T
     · exact hle (hmax γ ⟨hγ, hγη, hγT⟩)
-    obtain ⟨θ, hθ, h1, h2, h3⟩ := hprev hγ hγT
+    by_cases hz : γ = ∅
+    · exact hz.symm ▸ empty_mem_of_isOrdinal (B.index_ordinal hβi)
+        (fun he ↦ ZFSet.notMem_empty _ (he ▸ hβ.2.1))
+    obtain ⟨θ, hθ, h1, h2, h3⟩ := hprev hγ hγT hz
     have hθμ := hmax θ ⟨hθ, ho.isTransitive _ hγη h2, h1⟩
     rcases (ho.mem hγη).mem_trichotomous (B.index_ordinal hβi) with h | rfl | h
     · exact h
@@ -158,12 +161,25 @@ theorem exists_isRootStage (hη : η ∈ aleph2In N.carrier) (hηT : η ∈ D.T)
     · have h4 := h3 β hβT h
       have h5 := hle hθμ
       exact (h4.elim (ZFSet.mem_asymm h5) fun h ↦ ZFSet.mem_irrefl _ (h ▸ h5)).elim
-  · refine ⟨∅, B.index_lt (omega_subset_alephNatIn 2 (zfNat_mem_omega 0)),
-      fun _ h ↦ (ZFSet.notMem_empty _ h).elim, fun γ h h' ↦ (h0 ?_).elim, .inl rfl⟩
-    by_cases hγT : γ ∈ D.T
-    · exact ⟨γ, h, h', hγT⟩
-    · obtain ⟨θ, hθ, h1, h2, -⟩ := hprev h hγT
-      exact ⟨θ, hθ, ho.isTransitive _ h' h2, h1⟩
+  · -- The only possible common coordinate below `η` is a free coordinate zero.
+    have hz (γ : ZFSet.{u}) (h : γ ∈ ρ) (h' : γ ∈ η) : γ = ∅ := by
+      by_contra hn
+      obtain ⟨θ, hθ, h1, h2, -⟩ := hprev h (fun hT ↦ h0 ⟨γ, h, h', hT⟩) hn
+      exact h0 ⟨θ, hθ, ho.isTransitive _ h' h2, h1⟩
+    have hi0 : ∅ ∈ aleph2In N.carrier := omega_subset_alephNatIn 2 (zfNat_mem_omega 0)
+    by_cases h : ∅ ∈ ρ ∧ ∅ ∈ η
+    · refine ⟨insert ∅ ∅, B.index_succ hi0, fun γ hγ ↦ ?_, fun γ hγ hγη ↦ ?_,
+        .inl fun γ hγ hT ↦ ?_⟩
+      · obtain rfl : γ = ∅ := by simpa using hγ
+        exact h.2
+      · rw [hz γ hγ hγη]
+        exact ZFSet.mem_insert _ _
+      · obtain rfl : γ = ∅ := by simpa using hγ
+        exact h0 ⟨∅, h.1, h.2, hT⟩
+    · refine ⟨∅, B.index_lt hi0, ZFSet.empty_subset _, fun γ hγ hγη ↦ ?_,
+        .inl fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
+      obtain rfl := hz γ hγ hγη
+      exact (h ⟨hγ, hγη⟩).elim
 
 /-- Finitely many normal conditions with the same height, the same last stem and the common part
 `ρ` of any two supports have a common stronger condition if their restrictions to the stage `β`
@@ -193,8 +209,9 @@ theorem exists_below (ok : D.Ok N.carrier) (ht : IsTower D B) (hη : η ∈ alep
     obtain ⟨G, hG, hc, h⟩ := h
     obtain ⟨t, ht, -, -, -, -, -, h⟩ := key G hG hc h
     exact ⟨t, ht, h⟩
-  rcases hβ.last with rfl | ⟨-, μ, hμ, hμT, hμβ, hμmax⟩
-  · exact ⟨_, isStem_id n, cut_id hn, fun v _ ζ ν _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
+  rcases hβ.last with h0 | ⟨-, μ, hμ, hμT, hμβ, hμmax⟩
+  · exact ⟨_, isStem_id n, cut_id hn, fun v hv ζ ν hx h ↦
+      (h0 ζ h (ok.level _ (hnp v hv).mem ζ ν hx)).elim⟩
   have hμz : μ ∈ dom z := dom_of_le hβ.index (h1 0 hm)
     (mem_dom_restrict.mpr ⟨hρ 0 hm hμ, hμβ⟩)
   refine ⟨D.st μ (apply z μ), hnz.stem μ hμz hμT, ((hnp 0 hm).stem μ (hρ 0 hm hμ) hμT).cut.mono

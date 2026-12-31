@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.Gaps
 public import TopologyByExample.Forcing.BoundedQSet.QSet
 public import TopologyByExample.Forcing.TightnessModels.AgreeingTower
 public import TopologyByExample.Forcing.TightnessModels.UniformisingTowerIn
@@ -26,8 +27,8 @@ They lie in the successive differences of a tower whose first row for each `γ` 
 In the increasing enumeration of the indices, the first index for `γ` has the number `γ`, for all
 `γ` in a closed unbounded set. So the first parts can be separated from the second parts.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section
@@ -42,28 +43,47 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 /-- In the model `V` every set of indices can be separated, for every tower with arbitrarily large
 gaps which agrees with `B₀` and every almost disjoint family in its successive differences. -/
-@[expose] def SeparatesAgreeingIn (V : Set ZFSet.{u}) [TransitiveModel V] (B₀ : ZFSet.{u}) : Prop :=
+@[expose] def SeparatesAgreeingIn (V : Set ZFSet.{u}) [TransitiveModel V] (B₀ : ZFSet.{u})
+    (mode : GapDemand := .rapid) : Prop :=
   ∀ B ∈ V, ∀ A ∈ V, ∀ Y ∈ V, B ⊆ ZFSet.prod (aleph1In V) ZFSet.omega →
     A ⊆ ZFSet.prod (aleph1In V) ZFSet.omega → Y ⊆ aleph1In V →
-      BoundedQSet.IsTower V (aleph1In V) B A → Agrees V (aleph1In V) B₀ B →
+      BoundedQSet.IsTower V (aleph1In V) B A mode → Agrees V (aleph1In V) B₀ B →
         ∃ P ∈ V, Separates (aleph1In V) A Y P
+
+variable {mode : GapDemand}
+
+/-- Separation for towers which agree with a given one codes all sets of indices of the almost
+disjoint family of the given tower itself. -/
+theorem SeparatesAgreeingIn.existsQSetIn {B A e Y : ZFSet.{u}} (h : SeparatesAgreeingIn V B mode)
+    (S : Setting V B A e Y mode) : ExistsQSetIn V := by
+  have h1 := aleph1In_mem (M := V)
+  have hK := prod_mem h1 omega_mem
+  have hc : PureDelta0.ClubAt (aleph1In V) (aleph1In V) :=
+    ⟨fun _ hx ↦ hx, fun i hi ↦ ⟨_, succ_mem_aleph1 hi, ZFSet.mem_insert i i⟩, fun _ hi _ _ ↦ hi⟩
+  have sub {R : ZFSet.{u}} : R ∩ ZFSet.prod (aleph1In V) ZFSet.omega ⊆
+      ZFSet.prod (aleph1In V) ZFSet.omega := fun _ hx ↦ (ZFSet.mem_inter.mp hx).2
+  refine S.isAlmostDisjoint.existsQSetIn_of_codes fun Z hZ hZs ↦ ?_
+  obtain ⟨P, hP, hsep⟩ := h _ (inter_mem S.memB hK) _ (inter_mem S.memA hK) Z hZ sub sub hZs
+    (S.tower.trim isOrdinal_aleph1In) ⟨_, h1, hc, fun i hi k hk ↦
+      ZFSet.mem_inter.trans (and_iff_left (ZFSet.pair_mem_prod.mpr ⟨hi, hk⟩))⟩
+  exact ⟨P, hP, S.isAlmostDisjoint.codes fun i hi ↦ (hsep i hi).mono fun k hk hkA ↦
+    hk (ZFSet.mem_inter.mpr ⟨hkA, ZFSet.pair_mem_prod.mpr ⟨hi, zfNat_mem_omega k⟩⟩)⟩
 
 /-- The relation `B` gives sets of natural numbers which decrease strictly modulo finite sets, have
 infinite complements and have arbitrarily large gaps. -/
-private structure IsGapTower (V : Set ZFSet.{u}) [TransitiveModel V] (B : ZFSet.{u}) : Prop where
+private structure IsGapTower (V : Set ZFSet.{u}) [TransitiveModel V] (B : ZFSet.{u})
+    (mode : GapDemand) : Prop where
   mem : B ∈ V
   dec : ∀ i ∈ aleph1In V, ∀ j ∈ i, ∀ᶠ k : ℕ in atTop,
     ZFSet.pair i (zfNat k) ∈ B → ZFSet.pair j (zfNat k) ∈ B
   strict : ∀ i ∈ aleph1In V, ∀ j ∈ i, ∃ᶠ k : ℕ in atTop,
     ZFSet.pair j (zfNat k) ∈ B ∧ ZFSet.pair i (zfNat k) ∉ B
   compl : ∀ i ∈ aleph1In V, ∃ᶠ k : ℕ in atTop, ZFSet.pair i (zfNat k) ∉ B
-  gap : ∀ g ∈ V, ZFSet.IsFunc ZFSet.omega ZFSet.omega g → ∃ i ∈ aleph1In V, ∀ᶠ x : ℕ in atTop,
-    ZFSet.pair i (zfNat x) ∈ B → ∀ y : ℕ, ZFSet.pair i (zfNat y) ∈ B → x < y →
-      ∀ z ∈ ZFSet.omega.{u}, ZFSet.pair (zfNat x) z ∈ g → z ∈ zfNat y
+  gap : ∀ g ∈ V, ZFSet.IsFunc ZFSet.omega ZFSet.omega g → ∃ i ∈ aleph1In V, mode.gaps B i g
 
 /-- After a shift of the indices below `ω` the rows of a tower have infinite complements. -/
 private theorem exists_isGapTower {B₀ A₀ : ZFSet.{u}} (hB₀ : B₀ ∈ V)
-    (hT : BoundedQSet.IsTower V (aleph1In V) B₀ A₀) : ∃ B, IsGapTower V B ∧
+    (hT : BoundedQSet.IsTower V (aleph1In V) B₀ A₀ mode) : ∃ B, IsGapTower V B mode ∧
       ∀ i ∈ aleph1In V, i ∉ ZFSet.omega.{u} → ∀ k : ℕ,
         ZFSet.pair i (zfNat k) ∈ B ↔ ZFSet.pair i (zfNat k) ∈ B₀ := by
   have h1 := aleph1In_mem (M := V)
@@ -139,23 +159,18 @@ private theorem exists_isGapTower {B₀ A₀ : ZFSet.{u}} (hB₀ : B₀ ∈ V)
     obtain ⟨j, hj⟩ := hne hi
     exact (hstrict (hs1 hi) hj).mono fun _ h ↦ h.2
   · obtain ⟨i, hi, h⟩ := hgap g hg hgf
-    refine ⟨i, hi, ?_⟩
+    refine ⟨i, hi, h.mono ?_⟩
     simp only [hBi hi]
-    have hle : ∀ᶠ k : ℕ in atTop, ZFSet.pair (s i) (zfNat k) ∈ B₀ →
-        ZFSet.pair i (zfNat k) ∈ B₀ := by
-      by_cases hiω : i ∈ ZFSet.omega.{u}
-      · simp only [s, hiω, ite_true]
-        exact ev_iff.mp (hdec _ (succ_mem_aleph1 hi) i (ZFSet.mem_insert i i))
-      · simp only [s, hiω, ite_false]
-        exact .of_forall fun _ ↦ id
-    obtain ⟨a, ha⟩ := eventually_atTop.mp hle
-    filter_upwards [ev_iff.mp h, eventually_ge_atTop a] with x hx hax hxB y hyB hxy
-    exact hx (ha x hax hxB) _ (zfNat_mem_omega y) (ha y (by omega) hyB) (zfNat_mem_iff.mpr hxy)
+    by_cases hiω : i ∈ ZFSet.omega.{u}
+    · simp only [s, hiω, ite_true]
+      exact ev_iff.mp (hdec _ (succ_mem_aleph1 hi) i (ZFSet.mem_insert i i))
+    · simp only [s, hiω, ite_false]
+      exact .of_forall fun _ ↦ id
   · simp only [hBi hi, s, hiω, ite_false]
 
 /-- Rows with indices in an unbounded set of countable ordinals can be separated. -/
-private theorem separate_rows {B₀ : ZFSet.{u}} (hsep : SeparatesAgreeingIn V B₀)
-    {B : ZFSet.{u}} (hB : IsGapTower V B)
+private theorem separate_rows {B₀ : ZFSet.{u}} (hsep : SeparatesAgreeingIn V B₀ mode)
+    {B : ZFSet.{u}} (hB : IsGapTower V B mode)
     {D C : ZFSet.{u}} (hD : D ∈ V) (hC : C ∈ V) (hDs : D ⊆ aleph1In V)
     (hu : ∀ α ∈ aleph1In V, ∃ β ∈ D, α ∈ β) {Q R : ZFSet.{u} → ZFSet.{u} → Prop}
     (hQ : Definable2 V Q) (hR : Definable2 V R)
@@ -210,13 +225,9 @@ private theorem separate_rows {B₀ : ZFSet.{u}} (hsep : SeparatesAgreeingIn V B
   · obtain ⟨i, hi, h⟩ := hB.gap g hg hgf
     obtain ⟨d, hd, hid⟩ := hu i hi
     obtain ⟨j, hj, rfl⟩ := hsur d hd
-    refine ⟨j, hj, ev_iff.mpr ?_⟩
-    obtain ⟨a, ha⟩ := eventually_atTop.mp (hQB _ hd i hid)
+    refine ⟨j, hj, h.mono ?_⟩
     simp only [hrow hj]
-    filter_upwards [h, eventually_ge_atTop a] with x hx hax hxQ y hy hyQ hxy
-    obtain ⟨y, rfl⟩ := mem_omega_iff.mp hy
-    have hxy := zfNat_mem_iff.mp hxy
-    exact hx (ha x hax hxQ) y (ha y (by omega) ((hrow hj y).mp hyQ)) hxy
+    exact hQB _ hd i hid
   · obtain ⟨E, hE, hEc, hEB⟩ := hag e he hef hinc hsur
     refine ⟨E, hE, hEc, fun d hd k hk ↦ ?_⟩
     obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
@@ -276,7 +287,7 @@ private theorem exists_club_first {C D e : ZFSet.{u}} (hC : C ∈ V) (hCc : IsCl
     exacts [hdD (h ▸ heD hd1), hge d hd1 h]
 
 /-- The complements of the rows form an increasing tower. -/
-private theorem exists_complements {B : ZFSet.{u}} (hB : IsGapTower V B) :
+private theorem exists_complements {B : ZFSet.{u}} (hB : IsGapTower V B mode) :
     ∃ T ∈ V, IsIncOmega1TowerIn V T ∧ ∀ {i}, i ∈ aleph1In V → ∀ k : ℕ,
       zfNat k ∈ apply T i ↔ ZFSet.pair i (zfNat k) ∉ B := by
   have hBV := hB.mem
@@ -314,8 +325,8 @@ private theorem exists_complements {B : ZFSet.{u}} (hB : IsGapTower V B) :
 
 /-- **Separation for towers which agree with a given one gives a uniformising tower.** -/
 theorem existsUniformisingTowerIn_of_separatesAgreeing {B₀ A₀ : ZFSet.{u}}
-    (hsep : SeparatesAgreeingIn V B₀)
-    (hB₀ : B₀ ∈ V) (hT : BoundedQSet.IsTower V (aleph1In V) B₀ A₀) :
+    (hsep : SeparatesAgreeingIn V B₀ mode)
+    (hB₀ : B₀ ∈ V) (hT : BoundedQSet.IsTower V (aleph1In V) B₀ A₀ mode) :
     ExistsUniformisingTowerIn V := by
   obtain ⟨B, hB, hBB₀⟩ := exists_isGapTower hB₀ hT
   have hBV := hB.mem

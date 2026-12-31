@@ -1,0 +1,21 @@
+problem_id: TBE-OP-4466
+resolution: literature_resolution
+side: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IncreasingCombs.op4466
+points: 60
+notes: >-
+  Yes, in ZFC. The problem section of Topology Proceedings 12 (1987), p. 358, reports that
+  G. Gruenhage found a first countable example, and a perfectly normal one under CH. Pearl’s
+  2003 collection repeats only the earlier remark that CH gives a positive answer. We found
+  no published proof, and the construction here is our own. The space is built from an
+  increasing family of products of planar combs, with uncountably many coordinates at each
+  critical time. A finite set of restrictions admits a slightly later noncritical slice,
+  which gives connected neighbourhoods. In a low open slab every nonempty open set has a
+  closure projecting onto a non-locally-connected comb at its supremal time, so that closure
+  is not locally connected. This space is not first countable, so it does not give the
+  stronger forms the source prefers. The perfectly normal form in ZFC is TBE-OP-11771.

@@ -6,11 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.CWComplexes
-public import TopologyByExample.OpenProblems.Resolved.SphOctonion
-import TopologyByExample.OpenProblems.Resolved.SphNoGroup
-import TopologyByExample.Spaces.CWManifoldBase
-import TopologyByExample.Spaces.CWCircleBase
-import Mathlib.Geometry.Manifold.Instances.Sphere
+public import TopologyByExample.Spaces.SevenSphere.Sphere
+import TopologyByExample.OpenProblems.Resolved.SphDimension
 
 /-!
 # The seven-sphere is a homogeneous H-space without a group structure
@@ -21,7 +18,7 @@ dimension. The fact that the spheres with a group structure are those of dimensi
 three is classical.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. Codex (OpenAI's AI model) adapted it under the direction of David R. MacIver.
 -/
 
 public section
@@ -59,7 +56,7 @@ theorem sphere_coveringDimLe : TopologyByExample.CoveringDimLe (EuclSphere 7) 7 
 /-- The covering dimension of the seven-sphere is not at most six. -/
 theorem sphere_not_coveringDimLe : ¬ TopologyByExample.CoveringDimLe (EuclSphere 7) 6 := by
   intro h
-  let v : EuclSphere 7 := unit
+  let v : EuclSphere 7 := TopologyByExample.SevenSphere.unit
   let e := stereographic' (E := EuclideanSpace ℝ (Fin (7 + 1))) 7 v
   have ht : e.target = univ := stereographic'_target v
   have hc : Continuous e.symm := by
@@ -72,21 +69,15 @@ theorem sphere_not_coveringDimLe : ¬ TopologyByExample.CoveringDimLe (EuclSpher
   have h2 := (EuclideanSpace.equiv (Fin 7) ℝ).symm.injective h1
   exact funext fun i ↦ Subtype.ext (congrFun h2 i)
 
-/-- The seven-sphere has no topological group structure. -/
-theorem sphere_not_group : ¬ AdmitsTopologicalGroupStructure (EuclSphere 7) := by
-  rintro ⟨_, _⟩
-  have : SimplyConnectedSpace (EuclSphere 7) := euclSphere_simplyConnected 5
-  have : LocallyPathConnectedSpace (EuclSphere 7) :=
-    ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 7))
-      (Metric.sphere (0 : EuclideanSpace ℝ (Fin (7 + 1))) 1)
-  exact sphere_not_coveringDimLe (coveringDimLe_six sphere_coveringDimLe)
-
 /-- There is a compact connected CW-complex that is a homogeneous H-space and admits no topological
 group structure. -/
 theorem op4975 :
     CompactConnectedCwComplexesRowMUA3x014HSpaceAndHomogeneousAndNotAdmitsTopH956207 := by
-  have : SimplyConnectedSpace (EuclSphere 7) := euclSphere_simplyConnected 5
-  exact ⟨EuclSphere 7, inferInstance, sphere_not_group, inferInstance, inferInstance,
-    euclSphere_cwComplexSpace 7 (by norm_num), admitsHSpaceStructure, sphere_homogeneous 7⟩
+  have := TopologyByExample.SevenSphere.simplyConnectedSpace
+  exact ⟨EuclSphere 7, inferInstance, TopologyByExample.SevenSphere.sphere_not_group,
+    TopologyByExample.SevenSphere.compactSpace, inferInstance,
+    TopologyByExample.SevenSphere.cwComplexSpace,
+    TopologyByExample.SevenSphere.admitsHSpaceStructure,
+    TopologyByExample.SevenSphere.homogeneousSpace⟩
 
 end TopologyByExample.OpenProblems.Resolved.SevenSphere

@@ -1278,9 +1278,9 @@ end ScaleCone
 
 /-- The two endpoint weights and one intermediate weight. -/
 def peakConeRanks : List Rank8 :=
-  [denseRankNat8 ![0, 1, 0, 3, 3, 0, 2, 4],
-    denseRankNat8 ![0, 1, 0, 3, 4, 0, 2, 4],
-    denseRankNat8 ![0, 1, 0, 3, 4, 0, 2, 5]]
+  [denseRankValues 0 1 0 3 3 0 2 4,
+    denseRankValues 0 1 0 3 4 0 2 4,
+    denseRankValues 0 1 0 3 4 0 2 5]
 
 theorem peakConeRanks_summary :
     peakConeRanks.length = 3 ∧ isStrictlySorted (peakConeRanks.map Rank8.key) = true ∧

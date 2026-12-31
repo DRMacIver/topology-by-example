@@ -172,7 +172,7 @@ theorem exists_family {M : CTM.{u}} (h : IsGround M.carrier ι r U) (hO : O ∈ 
       index_mem := hJ
       merges := by
         rintro _ ⟨δ, hδ, rfl⟩
-        exact hm _ ⟨δ, hδ, rfl⟩
+        exact (hm _ ⟨δ, hδ, rfl⟩).eventually
       test_mem := nil_mem_sys M.carrier U ∅
       test_small := ⟨_, ZFSet.mem_singleton.mpr rfl, nil_light M.carrier U ∅⟩
       param_mem := hz₁

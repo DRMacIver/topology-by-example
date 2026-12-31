@@ -24,8 +24,8 @@ makes `{A i : i ∈ Y}` relatively `F_σ` in the family of all `A i`. In contras
 `BoundedQSet/Coding.lean`, a condition can be extended by zeros at any finite set of places on all
 sets `A i`, and the generic function does not separate the two parts of the family.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -86,7 +86,7 @@ end Trees
 /-- The conditions: the set of all sequences, and the coding conditions if the rows form a tower. -/
 def IsCond (V : Set ZFSet.{u}) (I B A e : ZFSet.{u}) (y : ZFSet.{u} → Prop) (T : ZFSet.{u}) :
     Prop :=
-  T = rndBinSeqs.{u} ∨ (IsCode e ∧ IsTower V I B A) ∧ IsCoding I B A e y T
+  T = rndBinSeqs.{u} ∨ (IsCode e ∧ IsTower V I B A .unbounded) ∧ IsCoding I B A e y T
 
 /-- The set of conditions. -/
 def codeP (V : Set ZFSet.{u}) [TransitiveModel V] (I B A e Y : ZFSet.{u}) : ZFSet.{u} :=

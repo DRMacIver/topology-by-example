@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.IndependentSplitting.Centring
 public import TopologyByExample.Forcing.IndependentSplitting.StageFormula
 public import TopologyByExample.Forcing.Model.Elements
+import TopologyByExample.Forcing.Iteration.FiniteSupport.CentredStages
 import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
@@ -16,8 +17,8 @@ import TopologyByExample.Forcing.MixedIteration.Basic
 Under the continuum hypothesis there is a finite support iteration of length `ω₂` whose iterands
 have the property of the previous file at all stages. Each iterand is a `σ`-centred partial order.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -143,17 +144,24 @@ theorem IsStage.exists_centring (h : IsStage S N g α R) (hs : M.carrier ⊆ N)
 
 /-! ### Existence -/
 
+/-- A Cohen order in the ground model on its fixed enumeration of finite functions. -/
+theorem exists_cohenOrder {c : ZFSet.{u}} (hc : c ∈ M.carrier) :
+    ∃ R ∈ M.carrier, R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) ∧
+      IsCohenOrder M c R := by
+  have hO := aleph1In_mem (M := M.carrier)
+  have hQ := cohen_mem (N := M.carrier)
+  refine ⟨ZFSet.pairSep (fun ξ η ↦ ∃ p ∈ cohen M.carrier, ∃ q ∈ cohen M.carrier,
+    ZFSet.pair ξ p ∈ c ∧ ZFSet.pair η q ∈ c ∧ q ⊆ p) (aleph1In M.carrier) (aleph1In M.carrier),
+    pairSep_mem (by tvdef) hO hO, Filling.pairSep_subset, fun ξ hξ η hη ↦
+      pair_mem_pairSep.trans (by simp only [hξ, hη, true_and])⟩
+
 variable (hCH : CHIn M.carrier)
 
 include hCH in
 /-- The continuum hypothesis holds at all stages before the last one. -/
 theorem chIn_stage (B : Book M) (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
-    (hK : IsGeneric (B.poset (B.index_lt hα)) K) : CHIn (M.extend _ hK).carrier := by
-  have hccc := fsIter_hasCCC M B.mem B.func α (B.index_lt hα)
-  have := ch_ccc_powerset_omega_bound M _ hccc aleph1In_mem omega_subset_aleph1In
-    (hasInjectionIn_funsIn_omega_aleph1_of_ch hCH) (hasInjectionIn_fsDomain_aleph1 hα) hK
-  change HasInjectionIn _ (powersetIn _ ZFSet.omega) (aleph1In _)
-  rwa [ccc_aleph1In_eq M _ hccc hK]
+    (hK : IsGeneric (B.poset (B.index_lt hα)) K) : CHIn (M.extend _ hK).carrier :=
+  fsIter_chIn M B.mem B.func hα hCH hK
 
 include hCH in
 /-- There is an iterand with the property at each stage. -/
@@ -161,25 +169,17 @@ theorem exists_stage (S : Setup M) (B : Book M) (hα : α ∈ aleph2In M.carrier
     (hK : IsGeneric (B.poset (B.index_lt hα)) K) : ∃ R ∈ (M.extend _ hK).carrier,
       R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) ∧
       IsStage S (M.extend _ hK).carrier (genericSet (B.poset (B.index_lt hα)) K) α R := by
-  have hO := ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func α (B.index_lt hα)) hK
+  have hO := ccc_aleph1In_eq M _ (B.hasCCC (B.index_lt hα)) hK
   have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have hCH := chIn_stage hCH B hα hK
   have hg : genericSet (B.poset (B.index_lt hα)) K ∈ (M.extend _ hK).carrier :=
     genericSet_mem_genericExtension _ hK.toIsFilter
-  have h1M := aleph1In_mem (M := M.carrier)
   generalize genericSet (B.poset (B.index_lt hα)) K = g at *
   generalize M.extend _ hK = N at *
   have ho := isOrdinal_aleph2In.mem hα
   rcases isLim_or_succ ho with hl | ⟨b, hb, rfl⟩
-  · have hc := S.code.mem
-    have hQ := cohen_mem (N := M.carrier)
-    refine ⟨ZFSet.pairSep (fun ξ η ↦ ∃ p ∈ cohen M.carrier, ∃ q ∈ cohen M.carrier,
-      ZFSet.pair ξ p ∈ S.c ∧ ZFSet.pair η q ∈ S.c ∧ q ⊆ p) (aleph1In M.carrier)
-        (aleph1In M.carrier),
-        hsub (pairSep_mem ?_ h1M h1M), Filling.pairSep_subset, .inl ⟨hl, fun ξ hξ η hη ↦
-          pair_mem_pairSep.trans (by simp only [hξ, hη, true_and])⟩⟩
-    generalize cohen M.carrier = Q, S.c = c at *
-    tvdef
+  · obtain ⟨R, hR, hRs, hC⟩ := exists_cohenOrder S.code.mem
+    exact ⟨R, hsub hR, hRs, .inl ⟨hl, hC⟩⟩
   rcases isLim_or_succ (ho.mem hb) with hl | ⟨a, ha, rfl⟩
   · obtain ⟨U, hU, h1, h2, h3, h4⟩ : ∃ U ∈ N.carrier, (∃ D, D ∈ U) ∧ (∀ D ∈ U, D ⊆ ZFSet.omega) ∧
         (∀ D ∈ U, ∀ D' ∈ U, ∃ E ∈ U, E ⊆ D ∧ E ⊆ D') ∧
@@ -207,15 +207,14 @@ theorem exists_stage (S : Setup M) (B : Book M) (hα : α ∈ aleph2In M.carrier
     exact ⟨R, hR, hRs, .inr (.inr ⟨_, hb, a, ha, rfl, rfl, _,
       hsub (trans fsNicePreorders_mem hF₀), hF, h⟩)⟩
 
-/-- All iterands of the iteration have the property. -/
-@[expose] def IsBook (S : Setup M) (B : Book M) : Prop :=
-  ∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier) (K : Set ZFSet.{u})
-    (hK : IsGeneric (B.poset (B.index_lt hα)) K), IsStage S (M.extend _ hK).carrier
-      (genericSet (B.poset (B.index_lt hα)) K) α (B.rel hα K)
+/-- The prescribed iterand at a single stage of an arbitrary book. -/
+@[expose] def stageRule (S : Setup M) : Book.Rule M := fun B _ F α hα ↦
+  ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, IsStage S (M.extend _ hK).carrier
+    (genericSet (B.poset (B.index_lt hα)) K) α (B.listed (B.index_lt hα) F K)
 
 include hCH in
-/-- Under the continuum hypothesis there is an iteration of this kind. -/
-theorem exists_isBook (S : Setup M) : ∃ B : Book M, IsBook S B := by
+/-- Under the continuum hypothesis the rule can also be used in a mixed book. -/
+theorem followable_stageRule (S : Setup M) : (stageRule S).Followable := by
   obtain ⟨Φ, hΦ, hspec⟩ := exists_stage_formula M
   have key (B : Book M) {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
       (hK : IsGeneric (B.poset (B.index_lt hα)) K) (R : ZFSet.{u}) :=
@@ -228,10 +227,21 @@ theorem exists_isBook (S : Setup M) : ∃ B : Book M, IsBook S B := by
     rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
     exacts [omega_mem, FS_mem, S.e_mem, S.blocks.mem, S.code.mem, nameSets_mem, cohen_mem,
       aleph2In_mem, S.raw_mem, pair_mem FS_mem S.codes.B_mem, one_mem _]
-  obtain ⟨B, hB⟩ := exists_generic_book M hΦ hp fun B α hα K hK ↦ by
-    obtain ⟨R, hR, hRs, h⟩ := exists_stage hCH S B hα hK
-    exact ⟨R, hR, hRs, (key B hα hK R).mpr h⟩
-  exact ⟨B, fun α hα K hK ↦ (key B hα hK _).mp (hB α hα K hK)⟩
+  refine (Book.followable_filter hΦ hp ?_).congr fun B _ _ F _ α hα ↦
+    forall₂_congr fun K hK ↦ key B hα hK _
+  intro B α hα K hK
+  obtain ⟨R, hR, hRs, h⟩ := exists_stage hCH S B hα hK
+  exact ⟨R, hR, hRs, (key B hα hK R).mpr h⟩
+
+/-- All iterands of the iteration have the property. -/
+@[expose] def IsBook (S : Setup M) (B : Book M) : Prop :=
+  ∀ α, ∀ hα : α ∈ aleph2In M.carrier, stageRule S B ∅ (apply B.f α) α hα
+
+include hCH in
+/-- Under the continuum hypothesis there is an iteration of this kind. -/
+theorem exists_isBook (S : Setup M) : ∃ B : Book M, IsBook S B := by
+  obtain ⟨B, hB⟩ := (followable_stageRule hCH S).exists_book
+  exact ⟨B, fun α hα ↦ (hB α hα).choose_spec.2⟩
 
 /-! ### Goodness of the stages -/
 
@@ -243,15 +253,42 @@ theorem rel_subset (B : Book M) (hα : α ∈ aleph2In M.carrier) (K : Set ZFSet
   obtain ⟨hx, hy, -⟩ := mem_fsEvalRel.mp hz
   exact ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩
 
+variable {B : Book M}
+
+/-- The independent splitting iterands can be used at any stage of a mixed book. -/
+theorem good_of_isStage (hβ : β ∈ aleph2In M.carrier)
+    (h : ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K, IsStage S (M.extend _ hK).carrier
+      (genericSet (B.poset (B.index_lt hβ)) K) α (B.rel hβ K)) :
+    ∃ hg : B.Good β, ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
+      IsSigmaCentredIn (M.extend _ hK).carrier
+        (fsStagePoset M B.mem B.func (B.index_lt hβ) (Book.name_mem hβ) hg.1 hK) := by
+  refine fsIter_good_of_sigmaCentred M B.mem B.func hβ fun K hK ↦ ?_
+  obtain ⟨hr, ht, htr⟩ := (h K hK).preorder (rel_subset B hβ K)
+  obtain ⟨_, _, hcent⟩ := (h K hK).exists_centring (subset_genericExtension _ hK.one_mem)
+    (genericSet_mem_genericExtension _ hK.toIsFilter)
+  exact ⟨_, rfl, hr, ht, fun x _ y _ z _ ↦ htr x y z, fun _ ↦ hcent.isSigmaCentredIn⟩
+
+/-- A Cohen order has the same form as the initial stage, even on successor slots. -/
+theorem good_of_isCohenOrder (hβ : β ∈ aleph2In M.carrier)
+    (h : ∀ K, IsGeneric (B.poset (B.index_lt hβ)) K → IsCohenOrder M S.c (B.rel hβ K)) :
+    ∃ hg : B.Good β, ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
+      IsSigmaCentredIn (M.extend _ hK).carrier
+        (fsStagePoset M B.mem B.func (B.index_lt hβ) (Book.name_mem hβ) hg.1 hK) :=
+  good_of_isStage (S := S) (α := ∅) hβ fun K hK ↦
+    .inl ⟨fun _ h ↦ (ZFSet.notMem_empty _ h).elim, h K hK⟩
+
 namespace IsBook
 
-variable {B : Book M} (hB : IsBook S B)
+variable (hB : IsBook S B)
 include hB
+
+/-- All stages use their iterands. -/
+theorem good (hα : α ∈ aleph2In M.carrier) : B.Good α :=
+  (good_of_isStage hα (hB α hα)).choose
 
 theorem isPreorder (hα : α ∈ aleph2In M.carrier) :
     FSIsPreorder M.carrier α (fsIterLe M.carrier B.f α) (apply B.f α) :=
-  (fsIter_isPreorder_iff M B.mem B.func (B.index_lt hα) (Book.name_mem hα)).mpr fun K hK ↦
-    (hB α hα K hK).preorder (rel_subset B hα K)
+  (hB.good hα).1
 
 theorem exists_centring (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (B.poset (B.index_lt hα)) K) : ∃ I W, IsCentring (M.extend _ hK).carrier
@@ -263,14 +300,7 @@ theorem exists_centring (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
 theorem isSigmaCentredIn (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (B.poset (B.index_lt hα)) K) : IsSigmaCentredIn (M.extend _ hK).carrier
       (fsStagePoset M B.mem B.func (B.index_lt hα) (Book.name_mem hα) (hB.isPreorder hα) hK) :=
-  let ⟨_, _, h⟩ := hB.exists_centring hα hK
-  h.isSigmaCentredIn rfl rfl
-
-/-- All stages use their iterands. -/
-theorem good (hα : α ∈ aleph2In M.carrier) : B.Good α :=
-  ⟨hB.isPreorder hα, (fsIter_isCCC_iff M B.mem B.func (B.index_lt hα) (Book.name_mem hα)
-    (hB.isPreorder hα) (fsIter_hasCCC M B.mem B.func α (B.index_lt hα))).mpr fun _ hK ↦
-      isSigmaCentredIn_implies_hasCCC _ (hB.isSigmaCentredIn hα hK)⟩
+  (good_of_isStage hα (hB α hα)).choose_spec _ hK
 
 theorem centredAt {G : Set ZFSet.{u}} (hG : IsGeneric (B.poset B.index_top) G)
     (hα : α ∈ aleph2In M.carrier) : CentredAt hG hα := by

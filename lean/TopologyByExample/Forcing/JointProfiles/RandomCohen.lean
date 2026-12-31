@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 public import TopologyByExample.Forcing.JointProfiles.Values
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Models
 public import TopologyByExample.Forcing.RandomSouslin.Models
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.RandomExtension.Partition
 import TopologyByExample.Forcing.RandomSouslin.StrongLimit
 import TopologyByExample.Forcing.SouslinExtension.Models
@@ -66,9 +67,6 @@ theorem exists_cohen_tree (power : Bool) :
   obtain ⟨G, hG, -⟩ := exists_generic M (cohenAleph2 M) (cohenAleph2 M).one_mem_P
   have hCH := hM.ch
   have hc := cohenPoset_aleph2_continuumEqAleph2_of_ch M hCH hG
-  have hs := cohenPoset_preserves_splitting_aleph1 M hCH aleph2In_mem hG
-  have hb := cohenPoset_preserves_boundingNumberEqAleph1 M hCH aleph2In_mem hG
-  have hd := cohenPoset_aleph2_not_dominatingNumberEqAleph1In M hG
   have hcov := cohenPoset_not_meagreCoveringEqAleph1In M aleph2In_mem
     not_hasInjectionIn_aleph2In_aleph1In hG
   have hn := cohenPoset_meagreUniformityEqAleph1In M aleph2In_mem
@@ -76,9 +74,7 @@ theorem exists_cohen_tree (power : Bool) :
   obtain ⟨N, hN, h⟩ := hM.exists_withTree_of_ccc (cohenPoset_hasCCC aleph2In_mem)
     (cohenAleph2_card_le M) hG hc
     (fun _ hT hTS ↦ cohenPoset_preserves_binarySouslinTree M aleph2In_mem hG hT hTS)
-    (.of_large (iff_of_true rfl hs) (iff_of_false Bool.false_ne_true (not_not_intro hb))
-      (iff_of_true rfl hcov) (iff_of_false Bool.false_ne_true (not_not_intro hn)) hd
-      (not_borelIn_of_boundingNumberEqAleph1In hb)) (by simp) (by simp)
+    (.of_small_uniformity hn hcov) (by simp) (by simp)
   exact ⟨M, G, hG, N, hM, hc, hN, h⟩
 
 /-- **The random model with its profile.** The model `N` is obtained by a last step from the

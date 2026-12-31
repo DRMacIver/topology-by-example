@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CpCompactScattered
-import Mathlib.Topology.MetricSpace.PiNat
+import TopologyByExample.Operators.CountablePower
 
 /-!
 # Pointwise convergence on countable unions of scattered compacta
@@ -51,13 +51,8 @@ theorem metrizable_closure_of_scattered_cover {K : ℕ → Set X} (hk : ∀ n, I
   have : Countable B := hc.to_subtype
   let e : X → B → Y := fun x g ↦ g.val.toFun x
   have he : Continuous e := continuous_pi fun g ↦ g.val.toContinuousMap.continuous
-  let := Encodable.ofCountable B
-  let := metrizableSpaceMetric Y
-  let := PiCountable.metricSpace (F := fun _ : B ↦ Y)
   have : Countable (range e) :=
     (countable_range_of_scattered_cover hk hs hcov he).to_subtype
-  let := Encodable.ofCountable (range e)
-  let := PiCountable.metricSpace (F := fun _ : range e ↦ Y)
   obtain ⟨r, hr⟩ := (rangeFactorization_surjective (f := e)).hasRightInverse
   let p (g : closure B) (i : range e) := g.val.toFun (r i)
   let u (v : range e → Y) (x : X) := v (rangeFactorization e x)

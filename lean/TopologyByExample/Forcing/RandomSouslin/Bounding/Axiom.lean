@@ -105,7 +105,10 @@ section Formula
 private def Property (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
   ∃ W B, ρ 2 = ZFSet.pair W B ∧ KeepingOrder T (ρ 1) W B (ρ 0)
 
-private theorem pure_property : PureFormula (Property.{u}) := by
+/-- Keeping an increasing unbounded family is a uniform requirement on a relation.
+The variables encode the relation, its domain, the natural numbers and the family. -/
+theorem pure_keepingOrder (r o w b : ℕ) : PureFormula.{u} fun T ρ ↦
+    KeepingOrder T (ρ o) (ρ w) (ρ b) (ρ r) := by
   have h : PureFormula.{u} (fun T ρ ↦
       ∀ D ∈ T, (∀ ξ ∈ ρ 1, ∀ n ∈ ρ 2, ∃ η ∈ ρ 1, ZFSet.pair η ξ ∈ ρ 0 ∧ ∃ v ∈ ρ 2,
         ZFSet.pair η (ZFSet.pair n v) ∈ D) →
@@ -113,10 +116,12 @@ private theorem pure_property : PureFormula (Property.{u}) := by
         ZFSet.pair η (ZFSet.pair n v) ∈ D ∧ ZFSet.pair r (ZFSet.pair n v) ∈ ρ 3 ∧
           ∃ ζ ∈ ρ 1, ZFSet.pair ζ η ∈ ρ 0 ∧ ZFSet.pair ζ ξ ∈ ρ 0) := by
     pure_terms
-  exact (PureFormula.bex_pair 2 ((pureFormula_boundedPreorder' 2 3).and
-    (h.reindex (fun | 0 => 2 | 1 => 3 | 2 => 1 | _ => 0)))).of_iff fun _ _ _ _ ↦
-      exists₂_congr fun _ _ ↦ and_congr_right fun _ ↦ ⟨fun h ↦ ⟨h.1, h.2⟩, fun h ↦
-        ⟨h.toBoundedPreorder, h.keep⟩⟩
+  exact ((pureFormula_boundedPreorder' r o).and
+    (h.reindex (fun | 0 => r | 1 => o | 2 => w | _ => b))).of_iff fun _ _ _ _ ↦
+      ⟨fun h ↦ ⟨h.1, h.2⟩, fun h ↦ ⟨h.toBoundedPreorder, h.keep⟩⟩
+
+private theorem pure_property : PureFormula (Property.{u}) :=
+  PureFormula.bex_pair 2 (pure_keepingOrder 2 3 1 0)
 
 private theorem property_iff {T : Set ZFSet.{u}} {R O B : ZFSet.{u}} :
     Property T (FSBook.env R O (ZFSet.pair ZFSet.omega B)) ↔ KeepingOrder T O ZFSet.omega B R := by

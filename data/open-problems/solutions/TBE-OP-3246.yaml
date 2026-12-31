@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3246
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Squares.disproved
+points: 60
+notes: >-
+  The closure of the countable summand would be a compact separable Boolean group.
+  Projection onto the summand has sequentially closed kernel since its elements in the
+  closure are squares in the ambient group and square roots of a sequence have compact
+  closure. Identify the compact group with a cube indexed by a subset of Cantor space. A
+  null sequence factors through a countable product, where the kernel is closed and hence
+  open by Baire. An infinite image would give a null sequence outside the kernel by
+  splitting the index set successively by bits. Thus the projection cannot be onto. This
+  rules out ω-boundedness even under MA. Countable compactness is a different question.

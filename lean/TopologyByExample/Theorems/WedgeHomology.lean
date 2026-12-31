@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.SuspensionSphereGadgets
 public import TopologyByExample.Spaces.RigidBouquetPlane
-public import TopologyByExample.Theorems.Consolidated.CWFirstHomology
+public import TopologyByExample.Theorems.WedgeRegions
 public import TopologyByExample.Theorems.RigidCountableHomotopy
 
 /-!
@@ -56,30 +56,6 @@ theorem finiteFundamentalGroupSpace_of_retract {X Y : Type*} [TopologicalSpace X
 namespace WedgeAt
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] {x : X} {y : Y}
-
-/-- A wedge of path-connected spaces is path-connected. -/
-theorem pathConnectedSpace_of_summands [PathConnectedSpace X] [PathConnectedSpace Y] :
-    PathConnectedSpace (WedgeAt X Y x y) :=
-  ⟨inferInstance, (pathPreconnectedSpace_iff.2 ⟨inferInstance, inferInstance⟩).joined⟩
-
-omit [TopologicalSpace X] [TopologicalSpace Y] in
-/-- The summands, enlarged by neighbourhoods of the other basepoint, cover the wedge. -/
-theorem region_cover {A : Set X} {B : Set Y} (hx : x ∈ A) (hy : y ∈ B) :
-    wedgeRegion x y univ B ∪ wedgeRegion x y A univ = univ := by
-  apply eq_univ_of_forall
-  intro z
-  have hz : z ∈ range (inl (x₀ := x) (y₀ := y)) ∪ range inr := by
-    rw [range_inl_union_range_inr]; trivial
-  rcases hz with ⟨a, rfl⟩ | ⟨b, rfl⟩
-  · exact Or.inl (by simp [wedgeRegion, hy])
-  · exact Or.inr (by simp [wedgeRegion, hx])
-
-omit [TopologicalSpace X] [TopologicalSpace Y] in
-/-- The two enlarged summands meet in the wedge of the two neighbourhoods. -/
-theorem region_inter {A : Set X} {B : Set Y} :
-    wedgeRegion x y univ B ∩ wedgeRegion x y A univ = wedgeRegion x y A B := by
-  simp only [wedgeRegion, preimage_univ, subset_univ, inf_of_le_right, inf_of_le_left,
-    inter_comm]
 
 /-- **Rational acyclicity of a wedge** at points with contractible neighbourhoods. -/
 theorem rationallyAcyclicSpace_of_contractions [T1Space X] [T1Space Y]

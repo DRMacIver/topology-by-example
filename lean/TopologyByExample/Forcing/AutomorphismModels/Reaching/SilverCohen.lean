@@ -21,8 +21,8 @@ finite sets is induced by a relation with finite rows.
   in one reaching set and catching iterands at the stages in another.
 * `exists_silver_cohen_automorphismsInducedIn`: the mixture.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -43,8 +43,8 @@ variable {M : CTM.{u}}
 
 /-- **Silver forcing on a reaching set and catching iterands on another.** In the last model each
 automorphism of the subsets of `ω` modulo finite sets is induced by a relation with finite rows. -/
-theorem automorphismsInducedIn_of_silver {S : CSIterSpec M (aleph2In M.carrier)}
-    {G : Set ZFSet.{u}} {U U' : ZFSet.{u}} (hAll : AllPic S) (hCH : CHIn M.carrier)
+theorem automorphismsInducedIn_of_silver_of_chStages {S : CSIterSpec M (aleph2In M.carrier)}
+    {G : Set ZFSet.{u}} {U U' : ZFSet.{u}} (hAll : CHStages S)
     (hrow : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K (hK : IsGeneric (stage S hγ) K),
       KeepsEscape (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK))
     (hG : IsGeneric (last S) G)
@@ -61,13 +61,32 @@ theorem automorphismsInducedIn_of_silver {S : CSIterSpec M (aleph2In M.carrier)}
   have := (M.extend _ hG).model
   intro Φ hΦ hF hL
   obtain ⟨f, hf, hfn, rfl⟩ := id hΦ
-  obtain ⟨h, h1, h2, h3⟩ := exists_cover hAll hCH hrow hG (hU'.extend hAll hCH hG) hS hf hfn hF hL
+  obtain ⟨h, h1, h2, h3⟩ := exists_cover_of_chStages hAll hrow hG
+    (hU'.extend_of_chStages hAll hG) hS hf hfn hF hL
   refine exists_inducesMap_of_rows hΦ hF hL h1 h2 h3 fun c hc hci ↦ ?_
-  obtain ⟨b, hbc, hb, hbi, g, hg, hgf, hi⟩ := exists_inducedOn_last hAll hCH hrow hG
-    (hU.extend hAll hCH hG) hQ hΦ hF hL hc hci
+  obtain ⟨b, hbc, hb, hbi, g, hg, hgf, hi⟩ := exists_inducedOn_last_of_chStages hAll hrow hG
+    (hU.extend_of_chStages hAll hG) hQ hΦ hF hL hc hci
   exact ⟨b, g, hb, hbc, hbi, hg, hgf, fun d hd hdb ↦ by
     rw [image_eq_img]
     exact hi d hd hdb⟩
+
+@[inherit_doc automorphismsInducedIn_of_silver_of_chStages]
+theorem automorphismsInducedIn_of_silver {S : CSIterSpec M (aleph2In M.carrier)}
+    {G : Set ZFSet.{u}} {U U' : ZFSet.{u}} (hAll : AllPic S) (hCH : CHIn M.carrier)
+    (hrow : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K (hK : IsGeneric (stage S hγ) K),
+      KeepsEscape (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK))
+    (hG : IsGeneric (last S) G)
+    (hU : Reaching M.carrier U) (hU' : Reaching M.carrier U')
+    (hQ : ∀ ξ (hξ : ξ ∈ aleph2In M.carrier), ξ ∈ U →
+      CountablyBounded (M.extend _ hG).carrier ξ →
+        ∃ h : M.carrier ⊆ (At hξ hG).carrier,
+          (csIterStageQ M S hξ).eval (part_generic hξ hG) = Silver.silver h)
+    (hS : ∀ ξ (hξ : ξ ∈ aleph2In M.carrier), ξ ∈ U' →
+      CountablyBounded (M.extend _ hG).carrier ξ →
+        Catching (At hξ hG) ((csIterStageQ M S hξ).eval (part_generic hξ hG))) :
+    letI := (M.extend _ hG).model
+    AutomorphismsInducedIn (M.extend _ hG).carrier :=
+  automorphismsInducedIn_of_silver_of_chStages (hAll.chStages hCH) hrow hG hU hU' hQ hS
 
 /-- **The mixture of Silver and Cohen forcing.** Over a model of CH and of the diamond principle for
 stationary systems there is a set `T` of stages such that, in the last model of the iteration with

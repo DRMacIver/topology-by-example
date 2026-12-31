@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4500
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpTower.of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Use the γ-space obtained by Michael modification of a sparse tower under CH. Its pointwise
+  function space is Fréchet–Urysohn by Gerlits–Nagy, hence pseudoradial. A continuous
+  injection into Cantor space gives a countable family of cylinder indicators. Its closure
+  contains the singleton indicators of uncountably many isolated points. This discrete
+  subspace excludes a countable network, so the function space is not monolithic. The
+  source asks for a C_p(X) that is pseudoradial but not R-monolithic. This example is
+  Fréchet–Urysohn and hence R-monolithic, so that question, TBE-OP-11761, is untouched. ZFC
+  existence for the statement recorded here remains open.

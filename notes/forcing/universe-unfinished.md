@@ -1,5 +1,9 @@
 # Universe properties: unfinished Lean work
 
+This is a historical inventory at the base of the branch. Some constructions
+have since been integrated or replaced. Consult the [current handoff](topological-models/handoff.md)
+and [matrix](topological-models/matrix.md) before restoring old files.
+
 All 101 assignments to the thirteen exact [properties of a universe](universe-properties.md) are realised in
 Lean. This note is about the fourteen further properties. It lists the constructions which were begun in Lean and
 stop before a theorem about a row of the table, and those which are planned but not begun.
@@ -16,6 +20,9 @@ rests on them**. The arguments behind them are drafts in
 that there is a Souslin tree or none, "power" that $2^{\aleph_1}>\mathfrak c$, Q that there is an uncountable
 $Q$-set, and "plain" that neither holds.
 
+The [random real construction](topological-models/research.md#random-reals-and-free-sets)
+now gives L in cell 6, plain S and power S.
+
 ## Constructions begun in Lean
 
 Names of directories are relative to `lean/TopologyByExample/Wip/` at that commit. Where the finished part of the same
@@ -29,8 +36,7 @@ construction is in the library, it is linked.
 | N in cells 9 and 4 Q, T rows | `MergingFamilies` | the poset and its one-step mathematics | the iterand with its guesses, and the rows: steps 7 and 8 of the [plan](universe-principles/n-souslin-lean-plan.md) |
 | N in cells 8, 7 and 3 Q, S rows | `TowerCoding` | the poset for coding along the rows of a relation, and the guess | that coding keeps the guess, the iteration, the ground model, the rows ([notebook](universe-principles/notebooks/filter-laver.md)) |
 | K in S rows | `CountableTightness` (finished part: [`Forcing/CountableTightness`](../../lean/TopologyByExample/Forcing/CountableTightness)) | the relevant code of a space, and local $\pi$-bases of countable size | the iterand with names of ultrafilters, coherent ultrafilters, the reflection described [below](#k-reflecting-a-counterexample), the rows ([plan](universe-principles/k-lean-plan.md)) |
-| L in cell 6, S rows | `HereditaryRandom` | the one-step mathematics for "free or bounded" over random reals | the supports, which are the five steps at the end of the [notebook](universe-principles/notebooks/hereditary-random.md), and the assembly |
-| L in cell 5, S rows | `HereditaryRows` (finished part: [`Forcing/HereditaryRows`](../../lean/TopologyByExample/Forcing/HereditaryRows)) | "free or bounded" at the stages of an iteration of Hechler forcing | that $\mathfrak s=\aleph_1$, from the first values of the Hechler reals; the other values; the rows ([Theorem 1.6](universe-principles/perfect-normality-20.md)) |
+| L in cell 5, power S | [FreeHechler](../../lean/TopologyByExample/Forcing/FreeHechler/Endpoint.lean) | The mixed iteration gives FB and the full plain S profile, including $\mathfrak s=\aleph_1$. | The power row has more names for thin relations than there are stages of the iteration. See [Theorem 1.6](universe-principles/perfect-normality-20.md). |
 | A and B fail in cell 7 Q T | `LabelledCovering` | the labelled property implies the unlabelled one; it is kept by linked posets, by the poset for narrow sets, by Cohen stages with new branches, and at limits | the bookkeeping, the induction over the stages, the rows ([sections 3.1 to 3.3](universe-principles/property-B-8.md)); cell 8 Q T is done in the library |
 | B fails in cells 5, 7 and 8, S rows | `PermutedTrees` | the properties of the sorted relations | that $\sigma$-centred posets are sorted, reflection along the iteration, the models ([plan](universe-principles/ml-b-lean-plan.md)) |
 | B fails in cell 12, T rows | `FanCriterion` | the criterion, and the iteration (`exists_guide_extend`) | the run of the construction from $\diamondsuit$, an internal form of [`CapturingPrinciple`](../../lean/TopologyByExample/Theorems/FanGuessing/Principle.lean) in the last model, the rows ([notebook](universe-principles/notebooks/fan-criterion.md)); that A fails there is known |
@@ -44,12 +50,11 @@ construction is in the library, it is linked.
 | Tr in cell 9 Q | `TrivialMillerQ` | blocks of random reals and the family of sets built from them | a coding poset which keeps points random, the assembly ([notebook](universe-principles/notebooks/trivial-miller-q.md), and [below](#trivial-automorphisms-with-a-q-set)) |
 | $\mathfrak c=\aleph_2$ from the axiom for the proper posets which keep a Souslin tree | `ProperTreeAxiom` (finished part: [`Forcing/ProperTreeAxiom`](../../lean/TopologyByExample/Forcing/ProperTreeAxiom)) | a closed chain | fusion, properness, the bound on the continuum ([section 5 of the notebook](universe-principles/notebooks/pfa-tree.md)) |
 
-**A and B in the rows without Souslin trees and $Q$-sets.** One poset adds free sequences for all splitting
-relations of being far in a model of CH
-([`exists_stagePoset`](../../lean/TopologyByExample/Forcing/JointFar/Stage.lean)). The values for the rows are
-[proved](../../lean/TopologyByExample/Forcing/FarRelationRows/JointRows.lean) under the hypothesis
-`HasJointIterands`, that names of such posets for the stages of a countable-support iteration are given in the
-ground model. What is missing is this iteration.
+**A and B in the rows without Souslin trees and $Q$-sets.** The
+[joint iteration](../../lean/TopologyByExample/Forcing/JointFar/Iteration.lean) now supplies
+free sequences for all splitting relations of being far in 26 profiles.
+This gives SA, hence B using J. For A the missing step is sequentiality,
+which is stronger than sequential compactness.
 
 ## Constructions without Lean files
 
@@ -186,9 +191,13 @@ sequence $y$ of coded reals. This needs a limit theorem with $y$ as a further pa
 
 ### Uniformising ladders with a Souslin tree
 
-The principle UL is known in many S rows ([`Forcing/LadderRows`](../../lean/TopologyByExample/Forcing/LadderRows)).
-In the T rows one needs that the uniformising poset keeps Souslin trees, which is
-[Lemma 10 (iii)](universe-principles/normality.md). In cells 1, 3 and 11 two iterands have to be placed at the same
-stages, so another choice of the sets of stages is needed.
+The [preservation proof](../../lean/TopologyByExample/Forcing/LadderRows/Souslin.lean)
+now gives UL and a countably compact dense system in both tree variants
+and both powers of fourteen cells, including
+[cell 9](../../lean/TopologyByExample/Forcing/MixedRows/Splitting.lean).
+The [iteration without new reals](../../lean/TopologyByExample/Forcing/LadderRows/CH.lean)
+also gives both principles with CH and a Souslin tree. The capture
+profiles require separate arguments.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.

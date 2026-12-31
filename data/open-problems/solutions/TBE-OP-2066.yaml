@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2066
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Suslinian.op2066
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 30
+notes: >-
+  Under Martin’s axiom at ℵ₁ every Suslinian continuum is metrizable. T. Banakh, V. V.
+  Fedorchuk, J. Nikiel and M. Tuncali prove this under the Suslin hypothesis
+  (arXiv:0903.0813, Corollary 4); the locally connected case is Theorem 8 of D. Daniel, J.
+  Nikiel, L. B. Treybig, H. M. Tuncali and E. D. Tymchatyn (Canad. Math. Bull. 48 (2005),
+  195–202). The proof is the one described for TBE-OP-1648 and uses the lemma on Knaster’s
+  property formalised by Evgenii Pavlov. In the locally connected case metrizability yields
+  arcs through the specified points by the Peano continuum theorem. No answer in ZFC was
+  found.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0487
+resolution: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0487.proved
+points: 180
+notes: >-
+  A Tychonoff subspace X of a Cantor cube has zero-dimensional Čech–Stone compactification,
+  while the Čech–Stone compactification of the product of X with the irrationals has covering
+  dimension greater than zero.

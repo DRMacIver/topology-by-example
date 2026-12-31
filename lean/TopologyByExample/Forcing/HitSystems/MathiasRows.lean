@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.HitSystems.Rows
 public import TopologyByExample.Forcing.JointProfiles.NoTreeStrongPPoint
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.HitSystems.Mathias
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.MillerModels.CollapseModels
 import TopologyByExample.Forcing.MillerModels.GroupingModels
 import TopologyByExample.Forcing.OstaszewskiFull.Linked
@@ -152,11 +153,7 @@ theorem realised_mathias_cohen_tree_compactDenseSystem (power : Bool) :
       have hs := hAll.not_splitting hCH hG (cofinally_mix_limit supplies_mathias_addsUnsplit)
       have hcov := hAll.not_meagreCovering hCH hG
         (cofinally_limitMix (supplies_cohen_addsCohen M _ _))
-      exact .of_large (iff_of_false Bool.false_ne_true hs) (iff_of_true rfl hb)
-        (iff_of_true rfl hcov)
-        (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb))
-        (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb)
-        (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)) power
+      exact .of_allLarge hs hb hcov) power
   have hAll : AllPic (mathiasCohenSpec M) := mathiasCohen_pic.stage
   have hc' := hAll.continuumEqAleph2In hCH hG mathiasCohen_addsReal.cofinally
   exact ⟨N, h, hc, hd, hN.noStrongPPointIn hc'

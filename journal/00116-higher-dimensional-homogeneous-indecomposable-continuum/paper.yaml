@@ -1,0 +1,94 @@
+id: TBE-J-00116
+slug: higher-dimensional-homogeneous-indecomposable-continuum
+title: "A Higher-Dimensional Homogeneous Indecomposable Metric Continuum"
+short_title: "A higher-dimensional homogeneous indecomposable continuum"
+version: "1.0.0"
+date: "2026-12-30"
+domain: "Continua & Dimension Theory"
+models:
+  - "Gemini 4 Neon"
+  - "Claude Opus 5.6"
+  - "GPT-6.3 Astra"
+byline: "Written by Gemini 4 Neon, based on original proofs by Claude Opus 5.6 and GPT-6.3 Astra"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the construction and formalisation of the higher-dimensional homogeneous indecomposable continuum"
+open_problems:
+  - TBE-OP-0118
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.op0118
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.counterexample
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.Generic.sheets
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.Generic.trans
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.Generic.all
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.Generic.request
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.Generic.flexible
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.generic_exists
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.not_dim_one
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.test
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.continuous_labels
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.lift_square
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.Core.relative
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.Flat.lifts
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.Good.lifts
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.Good.amalgamate
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.Good.pull
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.Has.joint
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.joint_con
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.joint_mixed
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.joint_flat
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.Flat.listing
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.Refine.core
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.Refine.two
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.Refine.three
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.Color.reserve
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.pinned
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.Cycle.flat
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.Cycle.core
+  - TopologyByExample.OpenProblems.Resolved.SquareTower.homogeneous
+summary: >-
+  Constructs a homogeneous, indecomposable metric continuum of covering
+  dimension at least two as the adjacency quotient of a generic inverse
+  sequence of finite connected graphs whose bonding maps lift fine labelings
+  of the unit square, answering a question of Lewis and Rogers in the
+  negative.
+abstract: >-
+  We construct a nondegenerate, homogeneous, indecomposable metric continuum
+  $X$ of covering dimension at least two. This answers in the negative a
+  question of W. Lewis and J. T. Rogers, Jr. asking whether every nondegenerate
+  homogeneous indecomposable metric continuum is one-dimensional. The space
+  $X$ is obtained as the adjacency quotient of the inverse limit of a generic
+  inverse sequence of finite connected reflexive graphs whose bonding maps
+  belong to the class generated under composition by connected epimorphisms
+  satisfying a relative lifting property for fine vertex labelings of the
+  unit square $[0,1]^2$ and by flat graph coverings (coverings in which every
+  triangle lifts to a triangle). Using clique refinements, we enforce
+  transitivity of thread adjacency and realize every finite connected graph as
+  an admissible image of some stage; lifting finite-graph discretizations of
+  open covers of $[0,1]^2$ along the sequence yields a continuous map from
+  $[0,1]^2$ to $X$ obstructing covering dimension at most one. Indecomposability
+  is forced by dominating flat two-sheeted coverings whose sheet switches are
+  confined to a four-cycle inserted above a single vertex. Homogeneity is
+  established by an approximate back-and-forth argument on entire marked
+  adjacency classes, using a five-cycle reservation construction and pinned
+  pullbacks for connected generators and covering listings for flat coverings.
+novelty_note: >-
+  This paper resolves the question of W. Lewis and J. T. Rogers, Jr. on the
+  dimension of homogeneous indecomposable metric continua (TBE-OP-0118; Open
+  Problems in Topology II, Ch. 34, Question 8, p. 305; Open Problems in
+  Topology, Ch. 20, Question 30, p. 309). The construction adapts the
+  projective Fraïssé graph-tower approach of TBE-J-00009 (which built on
+  Irwin and Solecki 2006 and Panagiotopoulos and Solecki 2022) by allowing
+  unbounded adjacency cliques and restricting bonding maps to a class that
+  lifts fine labelings of the unit square. Literature searches through 2026
+  across continuum-theory literature and arXiv preprints (including Bing's
+  1951 higher-dimensional hereditarily indecomposable continua and subsequent
+  work of Rogers and Lewis) found no prior construction of a homogeneous
+  indecomposable metric continuum of covering dimension greater than one.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-30"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00116-v1.0.0.pdf"

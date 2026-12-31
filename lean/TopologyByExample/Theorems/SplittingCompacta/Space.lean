@@ -24,8 +24,8 @@ branches, restricted to a countable ordinal `δ`, has its infinite sets of level
 countably many nodes of length at least `δ`, and such that for a sequence of `ω₁` branches there
 are, on a stationary set of `δ`, no exceptions at all.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -240,39 +240,50 @@ theorem isClopen_nb (y : Branch) (b : OmegaOne) : IsClopen (nb S y b) := isClope
 theorem nb_mem_nhds (y : S.Space) (b : OmegaOne) : nb S y b ∈ 𝓝 y :=
   (isClopen_nb y b).isOpen.mem_nhds (side_self y b)
 
+/-- Agreement on a finite list of sides determines the level. -/
+theorem exists_diff_level_eq {z : Branch} (hsy : IsDiff s y d) (hd : d < a)
+    (hz : ∀ b ∈ {b | b < a ∧ S.index a b ≤ S.level s a d},
+      S.side s b z = S.side s b y) :
+    ∃ e < a, IsDiff s z e ∧ S.level s a e = S.level s a d := by
+  obtain ⟨b, hb, hi, hne⟩ := exists_index_eq_level (S := S) hsy hd
+  have hbz : S.side s b z ≠ s b := (hz b ⟨hb, hi.le⟩).trans_ne hne
+  have hsz : ¬ AgreeBelow s z a := fun h ↦ hbz (by
+    rw [side_of_agree (h.mono hb.le), h b hb])
+  obtain ⟨e, he, hsz⟩ := not_agreeBelow_iff.mp hsz
+  refine ⟨e, he, hsz, le_antisymm
+    (not_lt.mp fun hlt ↦ hbz (side_eq_of_index_lt hsz hb (hi.trans_lt hlt)))
+    (not_lt.mp fun hlt ↦ ?_)⟩
+  obtain ⟨c, hc, hci, hcne⟩ := exists_index_eq_level (S := S) hsz he
+  exact hcne ((hz c ⟨hc, hci.trans_le hlt.le⟩).trans
+    (side_eq_of_index_lt hsy hc (hci.trans_lt hlt)))
+
+/-- Convergence on the sides centred at a point through height `a` suffices for all sides
+at that height. -/
+theorem eventually_side_of_nb {F : Filter S.Space} {y : S.Space}
+    (hF : ∀ b ≤ a, nb S y b ∈ F) (s : Branch) : ∀ᶠ z in F, S.side s a z = S.side s a y := by
+  induction a using WellFoundedLT.induction with
+  | ind a ih =>
+    by_cases hs : AgreeBelow s y a
+    · filter_upwards [hF a le_rfl] with z hz
+      exact (side_congr_left hs z).trans
+        ((mem_nb.mp hz).trans ((side_self y a).symm.trans (side_congr_left hs y).symm))
+    · obtain ⟨d, hd, hsy⟩ := not_agreeBelow_iff.mp hs
+      have hall : ∀ᶠ z in F, ∀ b ∈ {b | b < a ∧ S.index a b ≤ S.level s a d},
+          S.side s b z = S.side s b y :=
+        (eventually_all_finite (finite_index_le S a _)).mpr fun b hb ↦
+          ih b hb.1 fun c hc ↦ hF c (hc.trans hb.1.le)
+      filter_upwards [hall] with z hz
+      obtain ⟨e, he, hsz, h⟩ := exists_diff_level_eq hsy hd hz
+      change S.side s a z = S.side s a y
+      rw [side_of_isDiff hsz he, side_of_isDiff hsy hd, h]
+
 /-- The sides at the restrictions of a point determine its neighbourhoods. -/
 theorem le_nhds_of_nb {F : Filter S.Space} {y : S.Space} (hF : ∀ b, nb S y b ∈ F) :
     F ≤ 𝓝 y := by
-  have key (a : OmegaOne) : ∀ s : Branch, ∀ᶠ z in F, S.side s a z = S.side s a y := by
-    induction a using WellFoundedLT.induction with
-    | ind a ih =>
-      intro s
-      by_cases hs : AgreeBelow s y a
-      · filter_upwards [hF a] with z hz
-        exact (side_congr_left hs z).trans
-          ((mem_nb.mp hz).trans ((side_self y a).symm.trans (side_congr_left hs y).symm))
-      · obtain ⟨d, hd, hsy⟩ := not_agreeBelow_iff.mp hs
-        have hall : ∀ᶠ z in F, ∀ b ∈ {b | b < a ∧ S.index a b ≤ S.level s a d},
-            S.side s b z = S.side s b y :=
-          (eventually_all_finite (finite_index_le S a _)).mpr fun b hb ↦ ih b hb.1 s
-        filter_upwards [hall] with z hz
-        obtain ⟨b, hb, hi, hne⟩ := exists_index_eq_level (S := S) hsy hd
-        have hbz : S.side s b z ≠ s b := (hz b ⟨hb, hi.le⟩).trans_ne hne
-        have hsz : ¬ AgreeBelow s z a := fun h ↦ hbz (by
-          rw [side_of_agree (h.mono hb.le), h b hb])
-        obtain ⟨e, he, hsz⟩ := not_agreeBelow_iff.mp hsz
-        change S.side s a z = S.side s a y
-        rw [side_of_isDiff hsz he, side_of_isDiff hsy hd]
-        congr 1
-        refine le_antisymm (not_lt.mp fun hlt ↦ hbz (side_eq_of_index_lt hsz hb (hi.trans_lt hlt)))
-          (not_lt.mp fun hlt ↦ ?_)
-        obtain ⟨c, hc, hci, hcne⟩ := exists_index_eq_level (S := S) hsz he
-        exact hcne ((hz c ⟨hc, hci.trans_le hlt.le⟩).trans
-          (side_eq_of_index_lt hsy hc (hci.trans_lt hlt)))
   rw [nhds_induced, ← tendsto_iff_comap, tendsto_pi_nhds]
   intro p
   rw [nhds_discrete, tendsto_pure]
-  exact key p.1 p.2
+  exact eventually_side_of_nb (a := p.1) (fun b _ ↦ hF b) p.2
 
 /-- Every neighbourhood of a point contains all points on its side at finitely many of its
 restrictions. -/

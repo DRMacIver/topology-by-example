@@ -8,6 +8,7 @@ module
 public import Mathlib.GroupTheory.SemidirectProduct
 import all TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.SignSphereHomotopy
+import TopologyByExample.Theorems.LocalHomeomorphTransfers
 
 /-!
 # A finite space with finite nonabelian fundamental group
@@ -129,12 +130,8 @@ theorem nontrivial : Nontrivial Space := by
   split at hg <;> exact congrArg Prod.snd hg
 
 /-- Covering charts transfer the T₀ property to the quotient. -/
-theorem t0 : T0Space Space := by
-  refine T0Space.of_open_cover fun x ↦ ?_
-  obtain ⟨v, rfl⟩ := covering.surjective x
-  obtain ⟨e, hv, he⟩ := covering.isCoveringMap.isLocalHomeomorph v
-  exact ⟨e.target, by rw [he]; exact e.map_source hv, e.open_target,
-    e.toHomeomorphSourceTarget.t0Space⟩
+theorem t0 : T0Space Space :=
+  covering.isLocalHomeomorph.t0Space covering.surjective
 
 private theorem simplyConnected : SimplyConnectedSpace Total :=
   CWComplexes.prod_simplyConnected_iff.mpr

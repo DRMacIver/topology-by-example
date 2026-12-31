@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2215
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.KunenFibres.op2215
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under the Continuum Hypothesis Kunen's compact L-space has no dense metrizable subspace and
+  is a KLΣ(≤ω)-space, see TBE-OP-1387. The Cantor set is second countable, so the same
+  compact-valued map shows that the space is an LΣ(≤ω)-space. So existence is consistent. This
+  is known, and holds whenever MA(ω₁) fails, by a theorem of Todorčević and the remarks of W.
+  Kubiś, O. Okunev and P. Szeptycki in On some classes of Lindelöf Σ-spaces, Topology Appl.
+  153 (2006), 2574–2590. The unpaid half is the consistency of the statement that no such
+  space exists.

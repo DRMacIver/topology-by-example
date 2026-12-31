@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.ProperModels.NarrowPoset
 public import TopologyByExample.Forcing.ProperPreservation.Intervals
+public import TopologyByExample.Forcing.SouslinFree.Countable.Chains
+import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
@@ -22,8 +24,12 @@ sets of a given width are compact. So for each `m` there is a number `n` such th
 `(s, Y)` with `Y` of this width allows a part of `[m + 1, n)` with the value `c`. The triples
 `(m + 1, n, c)` form a test which depends only on `s`, the width and `c`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+Compactness of the thin sets of a fixed width gives a finite bound
+on the answers needed to cover them. This both bounds the end point
+of an interval and yields tests for arbitrary families of chains.
+
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -167,39 +173,31 @@ private theorem exists_value (ht : SetTable Q (intervalRows p) D) {s : ZFSet.{u}
   · exact h2 l hl k hk (mem_of_subset_of_mem hn hl (fun _ h ↦ ZFSet.mem_union.mpr (.inr h)) hml)
       i hi hci (Puts.mono hP fun _ h ↦ ZFSet.mem_union.mpr (.inr h))
 
-/-- One interval serves all narrow sets of a given width. -/
-private theorem exists_interval (hL : L ∈ V) (he : e ∈ V) (hD : D ∈ V) (hpV : p ∈ V)
-    (hp : IsTripleCode p) {s c : ZFSet.{u}} (hs : s ∈ FS.{u}) (hc : c ∈ zfNat.{u} 2)
-    (hgood : ∀ Y ∈ V, IsNarrow ZFSet.omega FS L Y → ∀ m ∈ ZFSet.omega.{u},
-      ∃ l ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u}, m ∈ l ∧
-        ∃ i ∈ ZFSet.omega.{u}, Codes p l k c i ∧ Puts V L Q.P Q.le e D s Y i)
-    {w m : ZFSet.{u}} (hw : w ∈ ZFSet.omega.{u}) (hm : m ∈ ZFSet.omega.{u}) :
-    ∃ n ∈ ZFSet.omega.{u}, ∃ i ∈ ZFSet.omega.{u}, Codes p (insert m m) n c i ∧
-      ∀ Y ∈ V, Y ⊆ ZFSet.omega → Thin L w Y → ∃ j ∈ ZFSet.omega.{u},
-        ZFSet.pair i j ∈ shrinking p ∧ Puts V L Q.P Q.le e D s Y j := by
+/-- If every narrow side condition permits an answer with some parameter
+`k`, then at fixed width it suffices to consider finitely many parameters. -/
+private theorem finite_choices (hL : L ∈ V) (he : e ∈ V) (hD : D ∈ V)
+    {s w : ZFSet.{u}} (hs : s ∈ FS.{u}) (hw : w ∈ ZFSet.omega.{u})
+    {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 V R)
+    (hgood : ∀ Y ∈ V, IsNarrow ZFSet.omega FS L Y →
+      ∃ k ∈ ZFSet.omega.{u}, ∃ j ∈ ZFSet.omega.{u}, R k j ∧ Puts V L Q.P Q.le e D s Y j) :
+    ∃ n ∈ ZFSet.omega.{u}, ∀ Y ∈ V, Y ⊆ ZFSet.omega → Thin L w Y →
+      ∃ k ∈ n, ∃ j ∈ ZFSet.omega.{u}, R k j ∧ Puts V L Q.P Q.le e D s Y j := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hF : FS.{u} ∈ V := FS_mem
   have hP := Q.P_mem
   have hle := Q.le_mem
-  have hr := shrinking_mem hpV
   have hsV := TransitiveModel.trans hF hs
-  have hcV := TransitiveModel.trans (TransitiveModel.trans hω (zfNat_mem_omega 2)) hc
   have hwV := TransitiveModel.trans hω hw
-  have hmω := ZFSet.omega_succ hm
-  have hmV := TransitiveModel.trans hω hm
   have hPω : powersetIn V ZFSet.omega ∈ V := powersetIn_mem hω
   by_contra! hno
-  let B (n Y : ZFSet.{u}) := Thin L w Y ∧ ∀ i ∈ ZFSet.omega.{u}, Codes p (insert m m) n c i →
-    ∀ j ∈ ZFSet.omega.{u}, ZFSet.pair i j ∈ shrinking p → ¬ Puts V L Q.P Q.le e D s Y j
+  let B (n Y : ZFSet.{u}) := Thin L w Y ∧ ∀ k ∈ n,
+    ∀ j ∈ ZFSet.omega.{u}, R k j → ¬ Puts V L Q.P Q.le e D s Y j
   have hB : Definable2 V B := by
-    unfold B Thin Codes Puts IsNarrow NLe
-    zfdef
+    unfold B Thin Puts IsNarrow NLe
+    zfdef [hR]
   obtain ⟨f, hf, hff, hfB⟩ := exists_selector_of_definable hω hPω hB fun n hn ↦ by
-    obtain ⟨i, hi, hci⟩ := hp.exists_code hmω hn hc
-    obtain ⟨Y, hY, hYω, hYw, hbad⟩ := hno n hn i hi hci
-    refine ⟨Y, (mem_powersetIn hω).mpr ⟨hY, hYω⟩, hYw, fun i' _ hci' ↦ ?_⟩
-    obtain rfl : i = i' := (isFunction_of_isFunc hp.1).2 _ _ _ hci hci'
-    exact hbad
+    obtain ⟨Y, hY, hYω, hbad⟩ := hno n hn
+    exact ⟨Y, (mem_powersetIn hω).mpr ⟨hY, hYω⟩, hbad⟩
   have hfun := isFunction_of_isFunc hff
   have hfn {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega.{u}) :=
     (mem_powersetIn hω).mp (apply_mem_codomain hff hn)
@@ -217,8 +215,8 @@ private theorem exists_interval (hL : L ∈ V) (he : e ∈ V) (hD : D ∈ V) (hp
     refine thin_of_agree hYω fun k hk ↦ ?_
     obtain ⟨n, hn, -, hag⟩ := hcl k hk ∅ ZFSet.omega_zero
     exact ⟨_, (hfn hn).2, (hfB n hn).1, fun i hi hiY ↦ (hTm hn).mp ((hag i hi).mp hiY)⟩
-  obtain ⟨l, hl, k, hk, hml, j, hj, hcj, t, ht, v, hv, W, hW, hW', htv, hle', a, ha, haj, hta⟩ :=
-    hgood Y hY ⟨hYω, w, hw, hYw⟩ m hm
+  obtain ⟨k, hk, j, hj, hRj, t, ht, v, hv, W, hW, hW', htv, hle', a, ha, haj, hta⟩ :=
+    hgood Y hY ⟨hYω, w, hw, hYw⟩
   -- One of the sets avoids the new terms of the sequence.
   obtain ⟨b, hb, hbv⟩ := exists_omega_bound_finite (finite_ran_of_mem_finSeqs hv) fun i hi ↦ by
     obtain ⟨n, hn⟩ := mem_ran.mp hi
@@ -230,58 +228,118 @@ private theorem exists_interval (hL : L ∈ V) (he : e ∈ V) (hD : D ∈ V) (hp
   have hU := union_mem hW hZ
   have hU' := hW'.union hZ'
   obtain ⟨t', ht', htv'⟩ := h.surj v hv _ hU hU'
-  obtain ⟨i, hi, hci⟩ := hp.exists_code hmω hn hc
-  refine hbad i hi hci j hj (mem_shrinking.mpr ⟨hi, hj, _, hmω, n, hn, l, hl, k, hk, c, hc,
-    fun x hx ↦ ?_, (isOrdinal_omega.mem hn).isTransitive _ hkn, hci, hcj⟩)
+  refine hbad k hkn j hj hRj
     ⟨t', ht', v, hv, _, hU, hU', htv', ⟨hle'.1, fun _ h ↦ ZFSet.mem_union.mpr (.inr h),
       fun i hi q hq hqi ↦ ?_⟩, a, ha, haj, Q.le_trans ?_ hta⟩
-  · rcases ZFSet.mem_insert_iff.mp hx with rfl | hx
-    exacts [hml, (isOrdinal_omega.mem hl).isTransitive _ hml hx]
   · exact hle'.2.2 i ((hag i (hbv i (mem_ran.mpr ⟨q, hqi⟩))).mpr ((hTm hn).mpr hi)) q hq hqi
   · exact (h.le_iff t' ht' t ht v hv v hv _ hU W hW hU' hW' htv' htv).mpr
       ⟨fun _ h ↦ h, fun _ h ↦ ZFSet.mem_union.mpr (.inl h), fun _ _ _ _ h ↦ h⟩
 
-/-- A copy of the forcing with narrow sets has countably many tests for each set of triples. -/
-theorem hasTests_narrow (hL : L ∈ V) (he : e ∈ V) (hpV : p ∈ V) (hp : IsTripleCode p) :
-    HasTests V Q (intervalRows p) (shrinking p) := by
+/-- One test for each stem and width suffices. -/
+private theorem tests_of_choices (hL : L ∈ V) (he : e ∈ V)
+    {J R r : ZFSet.{u}} (hr : r ∈ V)
+    (hgood : ∀ D ∈ V, IndexedRows.SetTable J Q R D → ∀ s ∈ FS.{u}, ∀ w ∈ ZFSet.omega.{u},
+      ∀ m ∈ J, ∃ i ∈ ZFSet.omega.{u}, ZFSet.pair m i ∈ R ∧
+        ∀ Y ∈ V, Y ⊆ ZFSet.omega → Thin L w Y → ∃ j ∈ ZFSet.omega.{u},
+          ZFSet.pair i j ∈ r ∧ Puts V L Q.P Q.le e D s Y j) :
+    IndexedRows.HasTests J V Q R r := by
   intro D hD ht
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hF : FS.{u} ∈ V := FS_mem
   have hP := Q.P_mem
   have hle := Q.le_mem
-  have hr := shrinking_mem hpV
-  have h2 : zfNat.{u} 2 ∈ V := TransitiveModel.trans hω (zfNat_mem_omega 2)
-  let I := ZFSet.prod FS (ZFSet.prod ZFSet.omega.{u} (zfNat.{u} 2))
-  have hI : I ∈ V := prod_mem hF (prod_mem hω h2)
-  let U := ZFSet.pairSep (fun q i ↦ ∃ s ∈ FS.{u}, ∃ w ∈ ZFSet.omega.{u}, ∃ c ∈ zfNat.{u} 2,
-    q = ZFSet.pair s (ZFSet.pair w c) ∧ ∀ Y ∈ V, Y ⊆ ZFSet.omega → Thin L w Y →
-      ∃ j ∈ ZFSet.omega.{u}, ZFSet.pair i j ∈ shrinking p ∧ Puts V L Q.P Q.le e D s Y j)
+  let I := ZFSet.prod FS ZFSet.omega.{u}
+  have hI : I ∈ V := prod_mem hF hω
+  let U := ZFSet.pairSep (fun q i ↦ ∃ s ∈ FS.{u}, ∃ w ∈ ZFSet.omega.{u},
+    q = ZFSet.pair s w ∧ ∀ Y ∈ V, Y ⊆ ZFSet.omega → Thin L w Y →
+      ∃ j ∈ ZFSet.omega.{u}, ZFSet.pair i j ∈ r ∧ Puts V L Q.P Q.le e D s Y j)
         I ZFSet.omega
   have hU : U ∈ V := pairSep_mem (by unfold Thin Puts IsNarrow NLe; zfdef) hI hω
-  refine ⟨I, hI, isCountableIn_prod hF (prod_mem hω h2) isCountableIn_finSeqs_omega
-    (isCountableIn_prod hω h2 isCountableIn_omega
-      (hasInjectionIn_of_subset h2 (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2)))), U, hU,
-    fun H _ hH hit ξ hξ ↦ ?_⟩
+  refine ⟨I, hI, isCountableIn_prod hF hω isCountableIn_finSeqs_omega isCountableIn_omega,
+    U, hU, fun H _ hH hit ξ hξ ↦ ?_⟩
   obtain ⟨s, hs, Y, hY, hY', hξs⟩ := h.total ξ hξ
   obtain ⟨hYω, w, hw, hYw⟩ := hY'
-  obtain ⟨c, hc, hgood⟩ := exists_value h ht hs
-  have hq : ZFSet.pair s (ZFSet.pair w c) ∈ I :=
-    ZFSet.pair_mem_prod.mpr ⟨hs, ZFSet.pair_mem_prod.mpr ⟨hw, hc⟩⟩
+  have hq : ZFSet.pair s w ∈ I := ZFSet.pair_mem_prod.mpr ⟨hs, hw⟩
   obtain ⟨i, hi, hiH⟩ := hit _ hq ⟨ZFSet.sep_subset, fun m hm ↦ by
-    obtain ⟨n, hn, i, hi, hci, hall⟩ := exists_interval h hL he hD hpV hp hs hc hgood hw hm
-    exact ⟨i, ZFSet.mem_sep.mpr ⟨hi, pair_mem_pairSep.mpr ⟨hq, hi, s, hs, w, hw, c, hc,
-      rfl, hall⟩⟩, mem_intervalRows.mpr ⟨hm, hi, _, ZFSet.omega_succ hm, n, hn, c, hc,
-        ZFSet.mem_insert _ _, hci⟩⟩⟩
+    obtain ⟨i, hi, hmi, hall⟩ := hgood D hD ht s hs w hw m hm
+    exact ⟨i, ZFSet.mem_sep.mpr ⟨hi, pair_mem_pairSep.mpr ⟨hq, hi, s, hs, w, hw, rfl, hall⟩⟩,
+      hmi⟩⟩
   obtain ⟨hiω, hi⟩ := ZFSet.mem_sep.mp hi
-  obtain ⟨-, -, s', -, w', -, c', -, he', hall⟩ := pair_mem_pairSep.mp hi
+  obtain ⟨-, -, s', -, w', -, he', hall⟩ := pair_mem_pairSep.mp hi
   obtain ⟨h3, h4⟩ := ZFSet.pair_inj.mp he'
-  obtain ⟨h4, -⟩ := ZFSet.pair_inj.mp h4
   subst h3 h4
   obtain ⟨j, hj, hij, t, ht, v, hv, Z, hZ, hZ', htv, hle', a, ha, haj, hta⟩ := hall Y hY hYω hYw
   exact ⟨a, ZFSet.mem_sep.mpr ⟨ha, j, hH i hiω j hj hij hiH, haj⟩, t, ht,
     (h.le_iff t ht ξ hξ v hv s hs Z hZ Y hY hZ' ⟨hYω, w, hw, hYw⟩ htv hξs).mpr hle', hta⟩
 
+/-- For triples one can bound the right endpoint of the interval. -/
+theorem hasTests_narrow (hL : L ∈ V) (he : e ∈ V) (hpV : p ∈ V)
+    (hp : IsTripleCode p) : HasTests V Q (intervalRows p) (shrinking p) := by
+  refine tests_of_choices h hL he (J := ZFSet.omega) (R := intervalRows p)
+    (shrinking_mem hpV) ?_
+  intro D hD ht s hs w hw m hm
+  obtain ⟨c, hc, hg⟩ := exists_value h ht hs
+  have hω : ZFSet.omega.{u} ∈ V := omega_mem
+  have hcV := TransitiveModel.trans (TransitiveModel.trans hω (zfNat_mem_omega 2)) hc
+  have hmV := TransitiveModel.trans hω hm
+  obtain ⟨n, hn, hgood⟩ := finite_choices h hL he hD hs hw
+    (R := fun k j ↦ ∃ l ∈ ZFSet.omega, m ∈ l ∧ Codes p l k c j)
+    (by unfold Codes; zfdef) (fun Y hY hY' ↦ by
+      obtain ⟨l, hl, k, hk, hml, i, hi, hci, hi'⟩ := hg Y hY hY' m hm
+      exact ⟨k, hk, i, hi, ⟨l, hl, hml, hci⟩, hi'⟩)
+  have hmω := ZFSet.omega_succ hm
+  obtain ⟨i, hi, hci⟩ := hp.exists_code hmω hn hc
+  refine ⟨i, hi, mem_intervalRows.mpr ⟨hm, hi, _, hmω, n, hn, c, hc, ZFSet.mem_insert _ _, hci⟩,
+    fun Y hY hYω hYw ↦ ?_⟩
+  obtain ⟨k, hkn, j, hj, ⟨l, hl, hml, hcj⟩, hj'⟩ := hgood Y hY hYω hYw
+  refine ⟨j, hj, mem_shrinking.mpr ⟨hi, hj, _, hmω, n, hn, l, hl, k,
+    isOrdinal_omega.isTransitive _ hn hkn, c, hc, fun x hx ↦ ?_,
+    (isOrdinal_omega.mem hn).isTransitive _ hkn, hci, hcj⟩, hj'⟩
+  rcases ZFSet.mem_insert_iff.mp hx with rfl | hx
+  exacts [hml, (isOrdinal_omega.mem hl).isTransitive _ hml hx]
+
+/-- For chains one can bound the answer itself and take a common refinement. -/
+theorem hasTests_narrow_chains (hL : L ∈ V) (he : e ∈ V) {J R r : ZFSet.{u}}
+    (hJ : J ∈ V) (hR : R ∈ V) (hr : r ∈ V) (ht : IndexedRows.Transitive r)
+    (hc : IndexedRows.Chains ZFSet.omega J R r) : IndexedRows.HasTests J V Q R r := by
+  refine tests_of_choices h hL he hr ?_
+  intro D hD hd s hs w hw m hm
+  have hmV := TransitiveModel.trans hJ hm
+  obtain ⟨n, hn, hgood⟩ := finite_choices h hL he hD hs hw
+    (R := fun k j ↦ k = j ∧ ZFSet.pair m j ∈ R) (by zfdef) (fun Y hY hY' ↦ by
+      obtain ⟨ξ, hξ, hξs⟩ := h.surj s hs _ hY hY'
+      obtain ⟨i, hi, hmi, a, ha, haξ, hai⟩ := hd ξ hξ m hm
+      obtain ⟨v, hv, W, hW, hW', hav⟩ := h.total a ha
+      exact ⟨i, hi, i, hi, ⟨rfl, hmi⟩, a, ha, v, hv, W, hW, hW', hav,
+        (h.le_iff a ha ξ hξ v hv s hs W hW Y hY hW' hY' hav hξs).mp haξ, a, ha, hai,
+        Q.le_refl _ ha⟩)
+  obtain ⟨a, ha, hma, -⟩ := hd Q.one Q.one_mem_P m hm
+  let F := insert a {j | j ∈ n ∧ ZFSet.pair m j ∈ R}
+  have hf : F.Finite := by
+    refine Set.Finite.insert a ?_
+    exact (finite_of_mem_omega hn).subset fun _ hj ↦ hj.1
+  have hsF : ∀ i ∈ F, i ∈ ZFSet.omega ∧ ZFSet.pair m i ∈ R := by
+    rintro i (rfl | hi)
+    exacts [⟨ha, hma⟩, ⟨isOrdinal_omega.isTransitive _ hn hi.1, hi.2⟩]
+  obtain ⟨i, hi, hbest⟩ := hc.finite (f := id) ht hm hf ⟨a, Set.mem_insert _ _⟩ hsF
+  refine ⟨i, (hsF i hi).1, (hsF i hi).2, fun Y hY hYω hYw ↦ ?_⟩
+  obtain ⟨k, hk, j, hj, ⟨rfl, hmj⟩, hj'⟩ := hgood Y hY hYω hYw
+  exact ⟨_, hj, hbest _ (Set.mem_insert_of_mem a ⟨hk, hmj⟩), hj'⟩
+
 end Copy
+
+/-- Narrow forcing preserves chains, without an auxiliary parameter. -/
+theorem supplies_narrow_chainPreserving (M : CTM.{u}) {κ d : ZFSet.{u}} (hκ : κ ∈ M.carrier)
+    (ho : ZFSet.IsOrdinal κ) :
+    Supplies (narrowSpec M hκ ho) fun N Q ↦ IndexedRows.ChainPreserving N.carrier Q d :=
+  (narrowBounded M (levels_binCode_mem M)).supplies hκ ho fun _ hN ↦ by
+    obtain ⟨e, he, hc⟩ := exists_isCopy_narrow (levels_binCode_mem M) hN
+    intro J R r H ht hR hH θ N T hθ hreg h1 hp hn hP hl hJ hRN hrd
+    have hr := (elemSubmodel_pair_proj_mem hθ hreg hn.2.2 hrd).1
+    have hm {x : ZFSet.{u}} (hx : x ∈ N) := TransitiveModel.trans hn.1 hx
+    have h := hasTests_narrow_chains hc (hN (levels_binCode_mem M)) he
+      (hm hJ) (hm hRN) (hm hr) ht hR
+    exact h.retains (hasCCC_narrow _ hN) hH hθ hreg h1 hp hn hP hl hJ hRN hr
 
 section Models
 

@@ -27,6 +27,7 @@ public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
 public import TopologyByExample.Spaces.ScatteredDoubleSolomon
 public import TopologyByExample.Spaces.UltrafilterCofinite
 public import TopologyByExample.Theorems.KCSquare
+import TopologyByExample.Theorems.ProductStages
 
 /-!
 # Main-property closures for medium-cluster-10 base spaces
@@ -1703,10 +1704,10 @@ nontrivial path lying in `{x | Agree α x infty ∧ x α ≥ 1/2}`. -/
 private theorem connectedOstaszewski_stage_path (h : Diamond)
     (α : OrdinalCombinatorics.OmegaOne) :
     ∃ (f : unitInterval → ConnectedOstaszewski.Space h), Continuous f ∧
-      (∀ t, ConnectedOstaszewski.Agree α (f t).val ConnectedOstaszewski.infty) ∧
+      (∀ t, ProductStages.Agree α (f t).val ConnectedOstaszewski.infty) ∧
       (∀ t, (f t).val α = ⟨1 / 2 + (t : ℝ) / 2,
         by constructor <;> linarith [t.property.1, t.property.2]⟩) := by
-  open ConnectedOstaszewski in
+  open ConnectedOstaszewski ProductStages in
   let D := chosenData h
   let valOf (t : unitInterval) : unitInterval :=
     ⟨1 / 2 + (t : ℝ) / 2, by constructor <;> linarith [t.property.1, t.property.2]⟩

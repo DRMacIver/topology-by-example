@@ -1,0 +1,20 @@
+problem_id: TBE-OP-1528
+resolution: literature_resolution
+side: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FilterWords.op1528
+points: 60
+notes: >-
+  Arhangel’skii and Tkachenko, Topological Groups and Related Structures (2008), Open
+  Problem 7.4.1, p. 452. The countable sparse filter space from TBE-OP-3218 is σ-compact and
+  Tychonoff but fails to be a k-space. Its filter is a P-filter: countable families have
+  pseudointersections in the filter. Sipacheva’s Free Boolean Topological Groups (2015),
+  Theorem 5.2, states that the free topological group over the space of a filter on ω has
+  the direct limit property exactly when the filter is a P-filter, citing her 1996 paper On
+  free topological groups with the inductive limit topologies. The Lean proof establishes
+  the direction needed here. It tests closedness with compact word images built from a
+  cofinite compactification.

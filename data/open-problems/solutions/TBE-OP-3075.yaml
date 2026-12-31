@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3075
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CantorRows.op3075
+points: 60
+notes: >-
+  This is the subparacompactness part of Problem 14(c) of C. Liu and Y. Tanaka’s chapter in
+  Open Problems in Topology II (2007), p. 28, where all spaces are regular and T₁. The
+  answer is negative for the quotient in TBE-OP-2234. Each of its points has an open
+  neighbourhood meeting only countably many rows. Given a σ-discrete closed refinement of
+  the cover by such sets, enumerate the rows met by each member. The traces at a given
+  position and level have a closed union, so the union of the rows would be an Fσ set, a
+  contradiction. The source also asks whether the space must be a σ-space. It need not be,
+  since regular σ-spaces are subparacompact.

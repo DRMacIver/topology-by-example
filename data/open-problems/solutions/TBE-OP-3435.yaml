@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3435
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BranchSelections.op3435
+points: 60
+notes: >-
+  Extend the Hrušák–Martínez-Ruiz space of TBE-OP-0906 by two copies of a space of finite
+  prefixes and branches, and a countable set of test points. The original space, its
+  continuous weak selection and its failure of weak orderability are imported from Lucas
+  Wiman’s formalisation for TBE-OP-0906. That selection is reported not to be properly
+  continuous, so the extension is needed. Cross comparisons give compact open neighbourhoods
+  in the selection topology. This Hausdorff topology agrees with the original topology on
+  those compact sets, hence everywhere. A coarser linear order would restrict to one on the
+  original space. No published answer was found in a brief search.

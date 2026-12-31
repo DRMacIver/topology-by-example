@@ -109,7 +109,7 @@ theorem exists_ready (hA : Forced V A) (hB : Forced V B) (hAB : Total V A B)
     definable_good.and (by pdef)
   have hR : DefinablePred V fun ρ ↦ Below' (dp (ρ 3)) (dp (ρ 1)) ∧ ρ 2 ⊆ ρ 4 ∧
       (A (de ℕ (ρ 0)) (dp (ρ 3)) (ρ 4) ∨ B (de ℕ (ρ 0)) (dp (ρ 3)) (ρ 4)) := by
-    adef [app_nat_pre hA.defn, app_nat_pre hB.defn]
+    gdef [app_nat_pre hA.defn, app_nat_pre hB.defn]
   obtain ⟨P, C, h0, hC0, hP, hstep, hPt, hCt⟩ := exists_states
     (𝒳 := fun p 𝒜 ↦ Good V p 𝒜 ∧ Cond p o) h𝒳 (fun _ _ h ↦ h.1)
     (R := fun i p 𝒜 q ℬ ↦ Below' q p ∧ 𝒜 ⊆ ℬ ∧ (A i q ℬ ∨ B i q ℬ)) hR ⟨hp, hpo⟩

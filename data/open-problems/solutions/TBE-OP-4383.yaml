@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4383
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitSquare.not_op4383
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  The space X constructed under diamond for TBE-OP-0076 is infinite and has Cₚ(X) Lindelöf and
+  a square that is not Lindelöf. Continuous images of Lindelöf spaces are Lindelöf, so Cₚ(X)
+  has no continuous surjection onto its square. So a negative answer is consistent. The space
+  X is not compact, so TBE-OP-3871 is not affected. The unpaid half is the consistency of a
+  positive answer.

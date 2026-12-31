@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0749
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.Forcing.CoverRows.not_menger_bound
+forcing_declaration: TopologyByExample.Forcing.CoverRows.consistent
+points: 90
+notes: >-
+  Half solved: it is consistent with CH that a Menger Hausdorff space with Gδ points has
+  cardinality ℵ₂ > 𝔠. This was known. Scheepers and Tall, Lindelöf indestructibility,
+  topological games and selection principles, Fund. Math. 210 (2010), 1–46, Section 4, Example
+  3, show that Gorelic's large Lindelöf space with Gδ points is Rothberger, hence Menger. The
+  space here is the one constructed for TBE-OP-0009, by a variant of Gorelic's forcing. For a
+  sequence of open covers, a fusion argument chooses one basic set from each cover and adds
+  the chosen family to the condition as a promised cover, as in Scheepers and Tall. The unpaid
+  half is the consistency of the bound |X| ≤ 𝔠 for Menger Hausdorff spaces with Gδ points.
+  Scheepers obtained the bound for Rothberger spaces from a measurable cardinal.

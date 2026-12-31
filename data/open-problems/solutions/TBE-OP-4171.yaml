@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4171
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ParaInversion.op4171
+points: 60
+notes: >-
+  In a regular pseudo-ℵ₁-compact paratopological P-group inversion is continuous. Otherwise
+  an ω₁-recursion on identity neighbourhoods yields an uncountable discrete family of
+  nonempty open sets. A continuous real function is locally constant. If it fails to factor
+  through any open normal quotient, a decreasing chain of open normal subgroups gives pairs
+  in the same coset with different values. The lifting property of this chain makes the
+  corresponding smaller constancy cosets a forbidden uncountable discrete family. Once
+  inversion is continuous, the result also follows from Theorem 8.6.12 of Arhangel’skii and
+  Tkachenko’s book. The Lean proof is direct.

@@ -1,0 +1,26 @@
+problem_id: TBE-OP-2399
+resolution: literature_resolution
+side: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PlaneMotions.op2399
+points: 60
+notes: >-
+  The answer is published: T. Banakh, Categorically closed topological groups, Axioms 6
+  (2017), article 23, arXiv:1705.10127, Example 10.3, shows that the orientation-preserving
+  motion group of the Euclidean plane is solvable, h-complete and not compact, and states that
+  this answers the question. Solvable categorically compact groups are compact by a theorem of
+  Dikranjan and Uspenskij. The proof here uses the same group, which is metabelian, with a
+  direct argument for each part. In a continuous homomorphism to a Hausdorff group either the
+  translations are killed or, by conjugacy, the image of a circle of translations avoids the
+  identity. In the second case commutators of translations with small rotations show that only
+  bounded translations map into a sufficiently small identity neighbourhood. Compact balls
+  then give a closed translation image, and compactness of rotations gives a closed image for
+  the whole group. This proves h-completeness. For categorical compactness pair each integer
+  translation n with the function sending t to exp(int) in the product of circles indexed by
+  real t. The graph is closed but its projection is a countably infinite subgroup of a compact
+  group and cannot be closed. Total minimality of the same group was formalised earlier by
+  lucaswiman for TBE-OP-1173.

@@ -18,8 +18,8 @@ a stage `γ` on if they give the same extensions from this stage on and their la
 contain the codes of the same conditions. The extensions at the later stages are the same as soon
 as this is true at the stage `γ` and the coordinates correspond.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -53,7 +53,7 @@ theorem IsCoded.copy' (h : B.IsCoded C) (hβ : β ∈ aleph2In M.carrier)
 @[expose] noncomputable def relAt (B : Book M) (β : ZFSet.{u}) (K : Set ZFSet.{u}) : ZFSet.{u} :=
   fsEvalRel M.carrier (apply B.f β) (B.gset β K)
 
-theorem rel_eq (hβ : β ∈ aleph2In M.carrier) : B.rel hβ K = B.relAt β K := rfl
+theorem rel_eq_relAt (hβ : β ∈ aleph2In M.carrier) : B.rel hβ K = B.relAt β K := rfl
 
 /-- The coordinates of two filters at the stage `β` contain the codes of the same conditions. -/
 @[expose] def SameAt (B : Book M) (C β : ZFSet.{u}) (G G' : Set ZFSet.{u}) : Prop :=
@@ -166,22 +166,23 @@ private theorem mem_relAt {F : ZFSet.{u}} (hF : ∀ β ∈ α, ∀ ξ ∈ aleph1
   · rintro ⟨-, -, t, h2, h1, htK, -⟩
     exact ⟨t, (hS t h1).mpr htK, (hF β hβ ξ hξ n hn t).mpr ⟨h1, h2⟩⟩
 
-/-- Coordinates with the same codes give the same extension, one inclusion. -/
-private theorem ext_sub_of_same (h : B.IsCoded C) (hα : B.Index α) (hγ : γ ∈ α)
+/-- Suppose that the two filters give equal extensions at all prefixes from stage `γ` on.
+If membership in the second coordinate filter can be read from the second filter below
+that coordinate, uniformly in the first extension, the latter contains the second filter. -/
+theorem ext_subset_of_read (hα : B.Index α) (hγ : γ ∈ α)
     (hG : IsGeneric (B.poset hα) G) (hG' : IsGeneric (B.poset hα) G')
     (h1 : ∀ δ ∈ α, γ ⊆ δ → B.ext δ (B.res G δ) = B.ext δ (B.res G' δ))
-    (h2 : ∀ β ∈ α, γ ⊆ β → B.SameAt C β G G') : B.ext α G' ⊆ B.ext α G := by
+    {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} (hd : Definable3 (B.ext α G) R)
+    (hr : ∀ β ∈ α, γ ⊆ β → ∀ ζ ∈ aleph1In M.carrier, ∀ S,
+      (∀ t ∈ fsDomain M.carrier β, t ∈ S ↔ t ∈ G') → (R S β ζ ↔ ζ ∈ B.coord G' β)) :
+    B.ext α G' ⊆ B.ext α G := by
   have hV := ext_model hα hG
   have hMV := subset_ext hα hG
-  obtain ⟨F, hFM, hF⟩ := exists_flat B hα
   have hO' := aleph1In_mem (M := M.carrier)
   obtain ⟨O, hOd⟩ : ∃ O, O = aleph1In M.carrier := ⟨_, rfl⟩
   have hO : O ∈ B.ext α G := hOd ▸ hMV hO'
   obtain ⟨P, hP⟩ : ∃ P, P = fsDomain M.carrier α := ⟨_, rfl⟩
   have hPV : P ∈ B.ext α G := hP ▸ hMV (fsDomain_mem (B.index_mem hα))
-  obtain ⟨g, hg⟩ : ∃ g, g = B.gset α G := ⟨_, rfl⟩
-  have hgV : g ∈ B.ext α G := hg ▸ gset_mem_ext hα hG
-  have hgm {p : ZFSet.{u}} : p ∈ g ↔ p ∈ G := hg ▸ mem_gset hα hG
   have hγi := B.index_of_mem hα hγ
   have hγs := B.subset_of_mem hα hγ
   have hO1 := B.index_ordinal hα
@@ -193,64 +194,33 @@ private theorem ext_sub_of_same (h : B.IsCoded C) (hα : B.Index α) (hγ : γ �
     exact ext_res_subset hα hδi hδs hG this
   obtain ⟨k, hk⟩ : ∃ k, k = B.gset γ (B.res G' γ) := ⟨_, rfl⟩
   have hkV : k ∈ B.ext α G := hk ▸ hsub hγ fun _ h ↦ h
-  obtain ⟨I, hI⟩ : ∃ I, I = ran C := ⟨_, rfl⟩
-  have hIV : I ∈ B.ext α G := hI ▸ hMV (ran_mem h.mem)
-  have hIO {n : ZFSet.{u}} (hn : n ∈ I) : n ∈ aleph1In M.carrier := by
-    obtain ⟨x, hx⟩ := mem_ran.mp (hI ▸ hn)
-    have h0 : (∅ : ZFSet.{u}) ∈ aleph2In M.carrier := omega_subset_alephNatIn 2 ZFSet.omega_zero
-    obtain ⟨K, hK, -⟩ := exists_generic M _ (B.poset (B.index_lt h0)).one_mem_P
-    obtain ⟨e, -, he⟩ := h.copy _ h0 K hK
-    exact (ZFSet.pair_mem_prod.mp (he.code_sub hx)).2
   have hαV := hMV (B.index_mem hα)
   have hγV := hMV (B.index_mem hγi)
-  have hFV := hMV hFM
-  -- the equation for membership in the second filter
-  let E (S p : ZFSet.{u}) := restrict p γ ∈ k ∧ ∀ β ∈ α, γ ⊆ β → ∀ ζ ∈ O, ZFSet.pair β ζ ∈ p →
-    ∃ ξ ∈ O, (∃ q ∈ g, ZFSet.pair β ξ ∈ q) ∧ ∀ n ∈ I,
-      (∃ t ∈ g, ZFSet.pair (ZFSet.pair (ZFSet.pair β ξ) n) t ∈ F) ↔
-        ∃ t ∈ S, ZFSet.pair (ZFSet.pair (ZFSet.pair β ζ) n) t ∈ F
-  have hE {S ε p : ZFSet.{u}} (hp : p ∈ fsDomain M.carrier α) (hpε : dom p ⊆ insert ε ε)
-      (hε : ε ∈ α) (hS : ∀ t ∈ fsDomain M.carrier ε, t ∈ S ↔ t ∈ G') : E S p ↔ p ∈ G' := by
-    have hrel {β : ZFSet.{u}} (hβ : β ∈ α) (hβε : β ∈ insert ε ε) {ξ ζ : ZFSet.{u}} (hξ : ξ ∈ O)
-        (hζ : ζ ∈ O) : (∀ n ∈ I, (∃ t ∈ g, ZFSet.pair (ZFSet.pair (ZFSet.pair β ξ) n) t ∈ F) ↔
-          ∃ t ∈ S, ZFSet.pair (ZFSet.pair (ZFSet.pair β ζ) n) t ∈ F) ↔
-        SameCode (ran C) (B.relAt β (B.res G β)) (B.relAt β (B.res G' β)) ξ ζ := by
-      rw [SameCode, ← hI]
-      refine forall₂_congr fun n hn ↦ ?_
-      rw [mem_relAt hF hβ (hOd ▸ hξ) (hIO hn) (fun t _ ↦ hgm),
-        mem_relAt hF hβ (hOd ▸ hζ) (hIO hn) (K := G') fun t ht ↦ hS t ?_]
-      refine domain_mono (B.index_of_mem hα hε) (B.index_of_mem hα hβ) ?_ ht
-      rcases ZFSet.mem_insert_iff.mp hβε with rfl | h
-      exacts [fun _ h ↦ h, (hO1.mem hε).isTransitive _ h]
+  let E (S p : ZFSet.{u}) := restrict p γ ∈ k ∧ ∀ β ∈ α, γ ⊆ β → ∀ ζ ∈ O,
+    ZFSet.pair β ζ ∈ p → R S β ζ
+  have hE {S p : ZFSet.{u}} (hp : p ∈ fsDomain M.carrier α)
+      (hS : ∀ β ∈ dom p, ∀ t ∈ fsDomain M.carrier β, t ∈ S ↔ t ∈ G') : E S p ↔ p ∈ G' := by
+    have h0 := mem_gset (p := restrict p γ) hγi (res_generic hα hγi hγs hG')
     constructor
-    · rintro ⟨hr, hall⟩
+    · rintro ⟨hr', hall⟩
       refine (mem_iff_coord hα hG' hp).mpr fun β ζ hβζ ↦ ?_
-      have hd := pair_mem_condition hα hp hβζ
+      have he := pair_mem_condition hα hp hβζ
       by_cases hβγ : β ∈ γ
-      · have hr' : restrict p γ ∈ G' :=
-          ((mem_gset hγi (res_generic hα hγi hγs hG')).mp (hk ▸ hr)).1
-        exact mem_coord.mpr ⟨hd.2.1, _, hr', pair_mem_restrict.mpr ⟨hβζ, hβγ⟩⟩
-      · have hγβ := ((hO1.mem hd.1).notMem_iff_subset (B.index_ordinal hγi)).mp hβγ
-        obtain ⟨ξ, hξ, ⟨q, hq, hqξ⟩, hs⟩ := hall β hd.1 hγβ ζ (hOd ▸ hd.2.1) hβζ
-        exact (h2 β hd.1 hγβ ξ (hOd ▸ hξ) ζ hd.2.1 ((hrel hd.1 (hpε hd.2.2.1) hξ
-          (hOd ▸ hd.2.1)).mp hs)).mp (mem_coord.mpr ⟨hOd ▸ hξ, q, hgm.mp hq, hqξ⟩)
+      · have h' : restrict p γ ∈ G' := (h0.mp (hk ▸ hr')).1
+        exact mem_coord.mpr ⟨he.2.1, _, h', pair_mem_restrict.mpr ⟨hβζ, hβγ⟩⟩
+      have hγβ := ((hO1.mem he.1).notMem_iff_subset (B.index_ordinal hγi)).mp hβγ
+      exact (hr β he.1 hγβ ζ he.2.1 S (hS β he.2.2.1)).mp
+        (hall β he.1 hγβ ζ (hOd ▸ he.2.1) hβζ)
     · intro hpG
-      refine ⟨hk ▸ (mem_gset hγi (res_generic hα hγi hγs hG')).mpr
-        (restrict_mem_res hα hγi hγs hG' hpG), fun β hβ hγβ ζ hζ hβζ ↦ ?_⟩
-      have hd := pair_mem_condition hα hp hβζ
-      have hβ2 := B.index_subset hα hβ
-      have hβi := B.index_of_mem hα hβ
-      have hβs := B.subset_of_mem hα hβ
-      have hK := res_generic hα hβi hβs hG
-      have hK' := res_generic hα hβi hβs hG'
-      have := ext_model hβi hK
-      obtain ⟨e, -, he⟩ := h.copy' hβ2 hK rfl
-      obtain ⟨e', -, he'⟩ := h.copy' hβ2 hK' (h1 β hβ hγβ).symm
-      obtain ⟨ξ, hξ, hs⟩ := exists_sameCode he' he hd.2.1
-      have hξG := (h2 β hβ hγβ ξ hξ ζ hd.2.1 hs.symm).mpr
-        (mem_coord.mpr ⟨hd.2.1, p, hpG, hβζ⟩)
-      obtain ⟨-, q, hq, hqξ⟩ := mem_coord.mp hξG
-      exact ⟨ξ, hOd ▸ hξ, ⟨q, hgm.mpr hq, hqξ⟩, (hrel hβ (hpε hd.2.2.1) (hOd ▸ hξ) hζ).mpr hs.symm⟩
+      exact ⟨hk ▸ h0.mpr (restrict_mem_res hα hγi hγs hG' hpG), fun β hβ hs ζ hζ hβζ ↦
+        (hr β hβ hs ζ (hOd ▸ hζ) S (hS β (mem_dom.mpr ⟨ζ, hβζ⟩))).mpr
+          (mem_coord.mpr ⟨hOd ▸ hζ, p, hpG, hβζ⟩)⟩
+  have hE' {S ε p : ZFSet.{u}} (hp : p ∈ fsDomain M.carrier α) (hpε : dom p ⊆ insert ε ε)
+      (hε : ε ∈ α) (hS : ∀ t ∈ fsDomain M.carrier ε, t ∈ S ↔ t ∈ G') : E S p ↔ p ∈ G' := by
+    refine hE hp fun β hβ t ht ↦ hS _ (domain_mono (B.index_of_mem hα hε)
+      (B.index_of_mem hα ((pair_mem_condition hα hp (mem_dom.mp hβ).choose_spec).1)) ?_ ht)
+    rcases ZFSet.mem_insert_iff.mp (hpε hβ) with rfl | h
+    exacts [fun _ h ↦ h, (hO1.mem hε).isTransitive _ h]
   let Good (S ε : ZFSet.{u}) := ∀ p ∈ P, dom p ⊆ ε → (p ∈ S ↔ E S p)
   have hdom {ε p : ZFSet.{u}} (hε : ε ∈ α) :
       p ∈ fsDomain M.carrier ε ↔ p ∈ fsDomain M.carrier α ∧ dom p ⊆ ε :=
@@ -270,17 +240,7 @@ private theorem ext_sub_of_same (h : B.IsCoded C) (hα : B.Index α) (hγ : γ �
         exacts [fun _ h ↦ h, (hO1.mem hε).isTransitive _ h]
       obtain ⟨htα, htβ⟩ := (hdom hβα).mp ht
       rw [hS t (hP ▸ htα) (htβ.trans hβε)]
-      -- the equation only uses conditions of smaller stages
-      have hEE : E S t ↔ E (B.gset α G') t := by
-        refine and_congr_right fun _ ↦ forall₂_congr fun β' hβ' ↦ forall₄_congr
-          fun _ ζ hζ hβζ ↦ exists_congr fun ξ ↦ and_congr_right fun hξ ↦
-            and_congr_right fun _ ↦ forall₂_congr fun n hn ↦ ?_
-        have hβ'β := htβ (mem_dom.mpr ⟨ζ, hβζ⟩)
-        rw [mem_relAt hF hβ' (hOd ▸ hζ) (hIO hn) (S := S) (K := G')
-            (ih β' hβ'β (ZFSet.mem_insert_of_mem _ (hβε hβ'β))),
-          mem_relAt hF hβ' (hOd ▸ hζ) (hIO hn) (S := B.gset α G') (K := G')
-            fun _ _ ↦ mem_gset hα hG']
-      rw [hEE, hE htα (htβ.trans (hβε.trans (subset_insert_self ε))) hε fun _ _ ↦ mem_gset hα hG']
+      exact hE htα fun δ hδ ↦ ih δ (htβ hδ) (ZFSet.mem_insert_of_mem _ (hβε (htβ hδ)))
   refine ext_subset hα hG' hMV ?_
   have he : B.gset α G' = ZFSet.sep (fun p ↦ ∃ ε ∈ α, ∃ S ∈ B.ext α G, Good S ε ∧
       dom p ⊆ insert ε ε ∧ E S p) P := by
@@ -315,13 +275,60 @@ private theorem ext_sub_of_same (h : B.IsCoded C) (hα : B.Index α) (hγ : γ �
       have hS : ∀ t ∈ fsDomain M.carrier ε, t ∈ B.gset ε (B.res G' ε) ↔ t ∈ G' := fun t ht ↦
         (mem_gset hεi (res_generic hα hεi (B.subset_of_mem hα hε) hG')).trans
           ⟨And.left, fun h ↦ ⟨h, ht⟩⟩
-      refine ⟨hpα, ε, hε, _, hsub hε hγε, fun q hq hqε ↦ ?_, hpε, (hE hpα hpε hε hS).mpr hp⟩
+      refine ⟨hpα, ε, hε, _, hsub hε hγε, fun q hq hqε ↦ ?_, hpε, (hE' hpα hpε hε hS).mpr hp⟩
       have hqα : q ∈ fsDomain M.carrier α := hP ▸ hq
-      rw [hS q ((hdom hε).mpr ⟨hqα, hqε⟩), hE hqα (hqε.trans (subset_insert_self ε)) hε hS]
+      rw [hS q ((hdom hε).mpr ⟨hqα, hqε⟩), hE' hqα (hqε.trans (subset_insert_self ε)) hε hS]
     · rintro ⟨hp, ε, hε, S, -, hS, hpε, hEp⟩
-      exact (hE hp hpε hε (hgood hε hS ε (ZFSet.mem_insert _ _))).mp hEp
+      exact (hE' hp hpε hε (hgood hε hS ε (ZFSet.mem_insert _ _))).mp hEp
   rw [he]
-  exact sep_mem_of_definable (by zfdef) hPV
+  exact sep_mem_of_definable (by zfdef [hd]) hPV
+
+/-- Coordinates with the same codes give the same extension, one inclusion. -/
+private theorem ext_sub_of_same (h : B.IsCoded C) (hα : B.Index α) (hγ : γ ∈ α)
+    (hG : IsGeneric (B.poset hα) G) (hG' : IsGeneric (B.poset hα) G')
+    (h1 : ∀ δ ∈ α, γ ⊆ δ → B.ext δ (B.res G δ) = B.ext δ (B.res G' δ))
+    (h2 : ∀ β ∈ α, γ ⊆ β → B.SameAt C β G G') : B.ext α G' ⊆ B.ext α G := by
+  have hV := ext_model hα hG
+  have hMV := subset_ext hα hG
+  obtain ⟨F, hFM, hF⟩ := exists_flat B hα
+  have hFV := hMV hFM
+  have hO := hMV (aleph1In_mem (M := M.carrier))
+  have hg := gset_mem_ext hα hG
+  have hI := hMV (ran_mem h.mem)
+  have hIO {n : ZFSet.{u}} (hn : n ∈ ran C) : n ∈ aleph1In M.carrier := by
+    obtain ⟨x, hx⟩ := mem_ran.mp hn
+    have h0 : (∅ : ZFSet.{u}) ∈ aleph2In M.carrier := omega_subset_alephNatIn 2 ZFSet.omega_zero
+    obtain ⟨K, hK, -⟩ := exists_generic M _ (B.poset (B.index_lt h0)).one_mem_P
+    obtain ⟨e, -, he⟩ := h.copy _ h0 K hK
+    exact (ZFSet.pair_mem_prod.mp (he.code_sub hx)).2
+  let R (S β ζ : ZFSet.{u}) := ∃ ξ ∈ aleph1In M.carrier,
+    (∃ q ∈ B.gset α G, ZFSet.pair β ξ ∈ q) ∧ ∀ n ∈ ran C,
+      (∃ t ∈ B.gset α G, ZFSet.pair (ZFSet.pair (ZFSet.pair β ξ) n) t ∈ F) ↔
+        ∃ t ∈ S, ZFSet.pair (ZFSet.pair (ZFSet.pair β ζ) n) t ∈ F
+  refine ext_subset_of_read hα hγ hG hG' h1 (R := R) (by unfold R; zfdef)
+    fun β hβ hγβ ζ hζ S hS ↦ ?_
+  have hrel {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In M.carrier) :
+      (∀ n ∈ ran C, (∃ t ∈ B.gset α G, ZFSet.pair (ZFSet.pair (ZFSet.pair β ξ) n) t ∈ F) ↔
+        ∃ t ∈ S, ZFSet.pair (ZFSet.pair (ZFSet.pair β ζ) n) t ∈ F) ↔
+      SameCode (ran C) (B.relAt β (B.res G β)) (B.relAt β (B.res G' β)) ξ ζ := by
+    refine forall₂_congr fun n hn ↦ ?_
+    rw [mem_relAt hF hβ hξ (hIO hn) (K := G) (fun _ _ ↦ mem_gset hα hG),
+      mem_relAt hF hβ hζ (hIO hn) hS]
+  constructor
+  · rintro ⟨ξ, hξ, ⟨q, hq, hqξ⟩, hs⟩
+    exact (h2 β hβ hγβ ξ hξ ζ hζ ((hrel hξ).mp hs)).mp
+      (mem_coord.mpr ⟨hξ, q, (mem_gset hα hG).mp hq, hqξ⟩)
+  intro hz
+  have hi := B.index_of_mem hα hβ
+  have hs := B.subset_of_mem hα hβ
+  have hK := res_generic hα hi hs hG
+  have hK' := res_generic hα hi hs hG'
+  have := ext_model hi hK
+  obtain ⟨e, -, he⟩ := h.copy' (B.index_subset hα hβ) hK rfl
+  obtain ⟨e', -, he'⟩ := h.copy' (B.index_subset hα hβ) hK' (h1 β hβ hγβ).symm
+  obtain ⟨ξ, hξ, hm⟩ := exists_sameCode he' he hζ
+  obtain ⟨-, q, hq, hqξ⟩ := mem_coord.mp ((h2 β hβ hγβ ξ hξ ζ hζ hm.symm).mpr hz)
+  exact ⟨ξ, hξ, ⟨q, (mem_gset hα hG).mpr hq, hqξ⟩, (hrel hξ).mpr hm.symm⟩
 
 /-- Coordinates with the same codes give the same extension. -/
 theorem twin_of_same (h : B.IsCoded C) (hα : B.Index α) (hγ : γ ⊆ α) (hγi : B.Index γ)

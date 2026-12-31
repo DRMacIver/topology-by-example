@@ -130,6 +130,18 @@ theorem holds_souslin (M : CTM.{u})
       randomPoset_preserves_binarySouslinTree M _ _ hG hT hTS⟩
   simp [ht]
 
+/-- One random real lowers the splitting number while keeping the other twelve
+entries of the Q-set profile with a Souslin tree. -/
+theorem holds_souslin_of_profile (M : CTM.{u})
+    (hM : (withQSet false true true false true false false false).Holds M.carrier)
+    {G} (hG : IsGeneric (oneRandomPoset M) G) :
+    (withQSet true true true false true false false false).Holds (M.extend _ hG).carrier := by
+  refine holds_souslin M ?_ (hM.largeBounding.mp rfl) ?_ ?_ ?_ hG
+  · simpa [withQSet, withTree] using hM.largeCovering
+  · simpa [withQSet] using hM.noQSet
+  · simpa [withQSet, withTree] using hM.borel
+  · simpa [withQSet] using hM.souslinHypothesis
+
 /-- Adding one random real takes the large splitting profile with a Q-set and a
 Souslin tree to its small splitting counterpart. The change makes the step strict. -/
 theorem next_souslin (M : CTM.{u})
@@ -138,11 +150,7 @@ theorem next_souslin (M : CTM.{u})
   refine CTM.Next.of_change M (oneRandomPoset M)
     (fun h ↦ Bool.false_ne_true (hM.smallSplitting.mpr (h.smallSplitting.mp rfl))) ?_
   intro _ hG
-  refine holds_souslin M ?_ (hM.largeBounding.mp rfl) ?_ ?_ ?_ hG
-  · simpa [withQSet, withTree] using hM.largeCovering
-  · simpa [withQSet] using hM.noQSet
-  · simpa [withQSet, withTree] using hM.borel
-  · simpa [withQSet] using hM.souslinHypothesis
+  exact holds_souslin_of_profile M hM hG
 
 /-- Transfer from the large splitting profile with a Q-set and a Souslin tree to the
 corresponding small splitting profile. -/

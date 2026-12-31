@@ -18,34 +18,36 @@ preservation property of the iterand there and mix the witnesses below the prefi
 The argument adapts the proof for the hitting sets of the Laver model written by Codex
 (OpenAI's AI model) under the direction of David R. MacIver.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
 
 universe u
 
-namespace TopologyByExample.Forcing.IndexedRows.Successor
+namespace TopologyByExample.Forcing.IndexedRows
 
 open TransitiveModel PPointLimit
 
+namespace Successor
+
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} (Q : ForcedPosetData M P)
-  {J θ N q T H E : ZFSet.{u}}
+  {J θ N q T H E c : ZFSet.{u}}
 
 /-- Above a generic prefix hitting N, choose the next coordinate to
 retain genericity and hit the quotient tables. -/
-theorem coordinate (h : Model M.carrier θ N)
+theorem coordinateAt (h : Model M.carrier θ N)
     (hp : powersetIn M.carrier (twoStepP M P Q) ∈ heredCardLtIn M.carrier θ)
     (ha : twoStepP M P Q ∈ N) (hb : twoStepLe M P Q ∈ N)
-    (hpN : P.P ∈ N) (hlN : P.le ∈ N) (hoN : P.one ∈ N)
+    (hpN : P.P ∈ N) (hlN : P.le ∈ N) (hoN : P.one ∈ N) (hcN : c ∈ N)
     (hq : IsNGenericIn M.carrier P N q)
     (hh : H ∈ M.carrier) (hhn : IsName P.P H) (ho : P.one = ∅)
     (hj : J ∈ N) (hE : E ∈ N) (hfull : Full J P E)
     (hsub : ∀ c m i, ZFSet.pair c (ZFSet.pair m i) ∈ E → c ∈ P.P) (hit : HitAt J M P N E H q)
     (ht : T ∈ N) (htn : IsName P.P T) (hproper : IsProperIn M.carrier P)
     (heval : ∀ G (hg : IsGeneric P G) e, Evaluates J G E e →
-      RowPreservingFor J (M.extend P hg).carrier (Q.eval hg) e) :
+      Retains J (M.extend P hg).carrier (Q.eval hg) e c (val G H)) :
     ∃ ε, (∀ K, IsGeneric P K → ∀ m ∈ J, ∀ i ∈ ZFSet.omega,
       ZFSet.pair m i ∈ val K ε ↔ ∃ c ∈ K, ZFSet.pair c (ZFSet.pair m i) ∈ E) ∧
       ∃ S, ZFSet.pair q S ∈ twoStepP M P Q ∧
@@ -81,6 +83,8 @@ theorem coordinate (h : Model M.carrier θ N)
     have hhm : val G H ∈ V := ⟨_, hh, hhn, rfl⟩
     have heG : val G ε ∈ genericSubmodel P N G :=
       (mem_genericSubmodel_iff P hg.one_mem).mpr ⟨_, hεN, hεn, rfl⟩
+    have hcG : c ∈ genericSubmodel P N G := (mem_genericSubmodel_iff P hg.one_mem).mpr
+      ⟨_, h.check_mem hoN hcN, isName_check P.one_mem_P _, val_check hg.one_mem c⟩
     have hjG : J ∈ genericSubmodel P N G := 
       (mem_genericSubmodel_iff P hg.one_mem).mpr ⟨_, h.check_mem hoN hj, isName_check P.one_mem_P _,
         val_check hg.one_mem _⟩
@@ -94,7 +98,7 @@ theorem coordinate (h : Model M.carrier θ N)
       obtain ⟨i, hi, he'⟩ := hm.2 m hm'
       exact ⟨i, hi, (hε G hg m hm' i (hm.1 hi)).mp he'⟩
     have main {t : ZFSet.{u}} (htG : t ∈ genericSubmodel P N G) (htQ : t ∈ (Q.eval hg).P) :=
-      heval G hg _ (hv G hg) hθ hr h1 hpowQ he hc hd hjG heG hrows hhm hhg htG htQ
+      heval G hg _ (hv G hg) hθ hr h1 hpowQ he hc hd hjG heG hcG hrows hhm hhg htG htQ
     by_cases hv : val G T ∈ (Q.eval hg).P
     · have htG : val G T ∈ genericSubmodel P N G :=
         (mem_genericSubmodel_iff P hg.one_mem).mpr ⟨_, ht, htn, rfl⟩
@@ -113,4 +117,6 @@ theorem coordinate (h : Model M.carrier θ N)
   exact ⟨ε, hε, S, hpair, twoStep_isNGeneric_of_forced M P Q h.mem h.regular h.omega hp h.elem
     hpN hlN hpair hq (fun G hG hqG ↦ (hg G hG hqG).1), hg⟩
 
-end TopologyByExample.Forcing.IndexedRows.Successor
+end Successor
+
+end TopologyByExample.Forcing.IndexedRows

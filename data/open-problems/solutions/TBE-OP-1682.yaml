@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1682
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Pointed.finite_powers
+forcing_declaration: TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC
+points: 30
+notes: >-
+  Todorčević, Partition Problems in Topology, Theorems 3.4 and 3.5, pp. 30–31. At 𝔟 = ℵ₁ use
+  the noncosmic space of TBE-OP-0353. Matching the finite sets of rows and columns defining
+  neighbourhoods gives mutual incidence in all finite powers, ruling out uncountable weakly
+  separated subspaces. Todorčević also states (p. 30) that the implication follows from PFA.
+  That direction is not formalised here.

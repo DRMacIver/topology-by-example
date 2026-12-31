@@ -20,8 +20,14 @@ gives extensions `r` without new values up to `K`, and all extensions of `r` whi
 not be given by a function in `N`. Then there is a condition `q` such that the `n`-th requirement is
 met by all extensions of `q` which are defined up to some number depending on `n`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+There are two kinds of cuts. A move is made at an inner cut `K` late enough to leave the
+row at the height of the submodel free. We make this choice past an outer cut `x`, bounding
+the cost of all moves with inputs up to `x`. The outer cuts are chosen in turn so that the
+interval from `x` to this bound misses a fixed row of the tower. Both choices require only
+arbitrarily late gaps.
+
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -44,25 +50,25 @@ def Meets (N C e R n p : ZFSet.{u}) : Prop :=
       (∀ k : ℕ, K < k → k < m → Free e r (zfNat k) → Has e s (zfNat k) ∅) → ZFSet.pair n s ∈ R
 
 /-- The condition `s` can follow `p` at stage `n` of the construction, with new values only
-beyond `K`. -/
-def Move (V : Set ZFSet.{u}) [TransitiveModel V] (C A B e R ν δ n p K s : ZFSet.{u}) : Prop :=
-  (s ⊆ p ∧ Keeps e p s K ∧ ∀ t ∈ C, t ⊆ s → Total e t K → ZFSet.pair n t ∈ R) ∧
+beyond `x`. -/
+def Move (V : Set ZFSet.{u}) [TransitiveModel V] (C A B e R ν δ n p x s : ZFSet.{u}) : Prop :=
+  (s ⊆ p ∧ Keeps e p s x ∧ ∃ K ∈ ZFSet.omega.{u},
+    ∀ t ∈ C, t ⊆ s → Total e t K → ZFSet.pair n t ∈ R) ∧
   (∀ l ∈ aleph1In V, ZFSet.pair n l ∈ ν → Ev fun k ↦ ZFSet.pair l k ∈ A → ¬Free e s k) ∧
-  (∀ k ∈ ZFSet.omega.{u}, K ∈ k → ZFSet.pair δ k ∈ B → ¬Has e s k (zfNat 1)) ∧
+  (∀ k ∈ ZFSet.omega.{u}, x ∈ k → ZFSet.pair δ k ∈ B → ¬Has e s k (zfNat 1)) ∧
   (Ev fun k ↦ ZFSet.pair δ k ∈ B → Free e s k) ∧ ∃ c ∈ ZFSet.omega.{u}, ZFSet.pair c s ∈ ν
 
 /-- The number `M` is large enough to continue after the condition `s`. -/
 def Next (V : Set ZFSet.{u}) [TransitiveModel V] (C A B e R ν δ n p K M s : ZFSet.{u}) : Prop :=
   Move V C A B e R ν δ n p K s ∧
   (∀ k ∈ ZFSet.omega.{u}, M ⊆ k → ZFSet.pair δ k ∈ B → Free e s k) ∧
-  (∃ c ∈ M, ZFSet.pair c s ∈ ν) ∧
-  ∀ K' ∈ ZFSet.omega.{u}, M ⊆ K' → ZFSet.pair δ K' ∈ B →
-    ∃ s' ∈ C, Move V C A B e R ν δ (insert n n) s K' s'
+  ∃ c ∈ M, ZFSet.pair c s ∈ ν
 
 /-- The number `M` is large enough for all conditions and stages with numbers up to `x`. -/
 def MoveBound (V : Set ZFSet.{u}) [TransitiveModel V] (C A B e R ν δ p₀ x M : ZFSet.{u}) : Prop :=
   ∀ c ∈ insert x x, ∀ p ∈ C, ZFSet.pair c p ∈ ν → p ⊆ p₀ → ∀ n ∈ insert x x,
-    (∃ s ∈ C, Move V C A B e R ν δ n p x s) → ∃ s ∈ C, Next V C A B e R ν δ n p x M s
+    (∀ k ∈ ZFSet.omega.{u}, x ∈ k → ZFSet.pair δ k ∈ B → Free e p k) →
+      ∃ s ∈ C, Next V C A B e R ν δ n p x M s
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {B A e Y p p₀ q θ N R ν δ : ZFSet.{u}}
 
@@ -72,13 +78,13 @@ variable (S : Setting V B A e Y)
 
 include S
 
-/-- A next condition exists for almost all points of the row of the tower at the height of `N`. -/
+/-- Make a move beyond any cut past which the row at the height of `N` is free. -/
 private theorem exists_move (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y) A B e)
     (hν : IsSurjection ZFSet.omega N ν) (hp : p ∈ Cnd V B A e Y) (hpN : p ∈ N) (n : ℕ)
-    (h : Meets N (Cnd V B A e Y) e R (zfNat n) p) :
-    ∀ᶠ K : ℕ in Filter.atTop, ZFSet.pair (Model.height V N) (zfNat K) ∈ B →
-      ∃ s ∈ Cnd V B A e Y,
-        Move V (Cnd V B A e Y) A B e R ν (Model.height V N) (zfNat n) p (zfNat K) s := by
+    (h : Meets N (Cnd V B A e Y) e R (zfNat n) p) (x : ℕ)
+    (hf : ∀ k ∈ ZFSet.omega.{u}, zfNat x ∈ k → ZFSet.pair (Model.height V N) k ∈ B → Free e p k) :
+    ∃ s ∈ Cnd V B A e Y,
+      Move V (Cnd V B A e Y) A B e R ν (Model.height V N) (zfNat n) p (zfNat x) s := by
   obtain ⟨D, hDN, hD, hDr, hDm⟩ := h
   obtain ⟨l, hl, hlN, hln⟩ : ∃ l ∈ aleph1In V, l ∈ N ∧
       ∀ l' ∈ aleph1In V, ZFSet.pair (zfNat n) l' ∈ ν → l' = l := by
@@ -89,18 +95,21 @@ private theorem exists_move (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A
     · exact ⟨∅, omega_subset_alephNatIn 1 ZFSet.omega_zero, elemSubmodel_omega_subset hm.mem
         hm.regular hm.omega hm.elem.2.2 ⟨p, hpN⟩ ZFSet.omega_zero,
         fun l' hl' h ↦ (hex ⟨l', hl', h⟩).elim⟩
-  filter_upwards [S.exists_step hm hcl hp hpN hDN hD hDr] with K hK hKB
-  obtain ⟨r, hrN, hr, hrp, hrK, hrD, hrB⟩ := hK hKB
+  obtain ⟨K, hxK, r, hrN, hr, hrp, hrK, hrD, hrB⟩ := S.exists_step hm hcl hp hpN hDN hD hDr x
   obtain ⟨m, hm'⟩ := hDm K r hrN hrD hrp
   obtain ⟨M, s, hsN, hs, hsr, hsK, hs0, hsl, hs1, hsM⟩ :=
     S.exists_followed hm hcl hr hrN hl hlN hrB m
   obtain ⟨c, hc, hcs⟩ := hν.2 s hsN
-  refine ⟨s, hs, ⟨fun _ h ↦ hrp (hsr h), hrK.trans hsK, fun t ht hts htK ↦ ?_⟩,
-    fun l' hl' h ↦ hln l' hl' h ▸ ev_iff.mpr hsl, fun k hk hKk hkB ↦ ?_,
+  have hkeep := hrK.trans hsK
+  refine ⟨s, hs, ⟨fun _ h ↦ hrp (hsr h), fun k hk hkx ↦ hkeep k hk
+    (hkx.trans (zfNat_subset_iff.mpr hxK)), _, zfNat_mem_omega K, fun t ht hts htK ↦ ?_⟩,
+    fun l' hl' h ↦ hln l' hl' h ▸ ev_iff.mpr hsl, fun k hk hxk hkB ↦ ?_,
     ev_iff.mpr (Filter.eventually_atTop.mpr ⟨M, hsM⟩), c, hc, hcs⟩
   · exact hm' t ht (fun _ h ↦ hsr (hts h)) htK fun k h₁ h₂ h₃ ↦ (hs0 k h₁ h₂ h₃).mono hts
   · obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
-    exact hs1 k (zfNat_mem_iff.mp hKk) hkB
+    rcases le_or_gt k K with h | h
+    · exact hkeep _ hk (zfNat_subset_iff.mpr h) (hf _ hk hxk hkB) _ zfNat_one_mem_two
+    · exact hs1 k h hkB
 
 /-- There is a bound for the next conditions for all stages up to a given number. -/
 private theorem exists_bound (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y) A B e)
@@ -110,29 +119,25 @@ private theorem exists_bound (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B 
     ∃ M : ℕ, MoveBound V (Cnd V B A e Y) A B e R ν (Model.height V N) p₀ (zfNat x) (zfNat M) := by
   have key : ∀ᶠ M : ℕ in Filter.atTop, ∀ c ∈ Finset.range (x + 1), ∀ n ∈ Finset.range (x + 1),
       ∀ p ∈ Cnd V B A e Y, ZFSet.pair (zfNat c) p ∈ ν → p ⊆ p₀ →
-        (∃ s ∈ Cnd V B A e Y,
-          Move V (Cnd V B A e Y) A B e R ν (Model.height V N) (zfNat n) p (zfNat x) s) →
+        (∀ k ∈ ZFSet.omega.{u}, zfNat x ∈ k → ZFSet.pair (Model.height V N) k ∈ B → Free e p k) →
         ∃ s ∈ Cnd V B A e Y, Next V (Cnd V B A e Y) A B e R ν (Model.height V N) (zfNat n) p
           (zfNat x) (zfNat M) s := by
     refine (Filter.eventually_all_finset _).mpr fun c _ ↦
       (Filter.eventually_all_finset _).mpr fun n _ ↦ ?_
     by_cases hex : ∃ p ∈ Cnd V B A e Y, ZFSet.pair (zfNat c) p ∈ ν ∧ p ⊆ p₀ ∧
-        ∃ s ∈ Cnd V B A e Y,
-          Move V (Cnd V B A e Y) A B e R ν (Model.height V N) (zfNat n) p (zfNat x) s
-    · obtain ⟨p, -, hcp, hpp, s, hs, hmv⟩ := hex
+        ∀ k ∈ ZFSet.omega.{u}, zfNat x ∈ k → ZFSet.pair (Model.height V N) k ∈ B → Free e p k
+    · obtain ⟨p, hp, hcp, hpp, hf⟩ := hex
+      have hpN := (ZFSet.pair_mem_prod.mp (hν.1.1 hcp)).2
+      obtain ⟨s, hs, hmv⟩ := S.exists_move hm hcl hν hp hpN n (h n p hpN hp hpp) x hf
       obtain ⟨d, hd, hds⟩ := hmv.2.2.2.2
-      have hsN := (ZFSet.pair_mem_prod.mp (hν.1.1 hds)).2
       obtain ⟨d, rfl⟩ := mem_omega_iff.mp hd
-      obtain ⟨z, hz⟩ := Filter.eventually_atTop.mp ((ev_iff.mp hmv.2.2.2.1).and
-        (S.exists_move hm hcl hν hs hsN (n + 1) (h _ s hsN hs fun _ h ↦ hpp (hmv.1.1 h))))
+      obtain ⟨z, hz⟩ := Filter.eventually_atTop.mp (ev_iff.mp hmv.2.2.2.1)
       filter_upwards [Filter.eventually_ge_atTop z, Filter.eventually_gt_atTop d]
         with M hzM hdM p' _ hcp' _ _
       obtain rfl := (isFunction_of_isFunc hν.1).2 _ _ _ hcp hcp'
-      refine ⟨s, hs, hmv, fun k hk hMk ↦ ?_, ⟨_, zfNat_mem_iff.mpr hdM, hds⟩, fun k hk hMk ↦ ?_⟩
-      · obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
-        exact (hz k (hzM.trans (zfNat_subset_iff.mp hMk))).1
-      · obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
-        exact (hz k (hzM.trans (zfNat_subset_iff.mp hMk))).2
+      refine ⟨s, hs, hmv, fun k hk hMk ↦ ?_, _, zfNat_mem_iff.mpr hdM, hds⟩
+      obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
+      exact hz k (hzM.trans (zfNat_subset_iff.mp hMk))
     · exact .of_forall fun M p hp h₁ h₂ h₃ ↦ (hex ⟨p, hp, h₁, h₂, h₃⟩).elim
   obtain ⟨M, hM⟩ := key.exists
   refine ⟨M, fun c hc p hp hcp hpp n hn hs ↦ ?_⟩
@@ -157,7 +162,8 @@ private theorem exists_run (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A 
             Free e (a (i + 1)) (zfNat k)) ∧
         ∀ i, a i ∈ Cnd V B A e Y ∧ ∃ M : ℕ,
           Next V (Cnd V B A e Y) A B e R ν (Model.height V N) (zfNat i) (a i) (zfNat (b i))
-            (zfNat M) (a (i + 1)) ∧ ∀ y, b i < y → ZFSet.pair j (zfNat y) ∈ B → M < y := by
+            (zfNat M) (a (i + 1)) ∧ M ≤ b (i + 1) ∧
+              ∀ y, b i < y → ZFSet.pair j (zfNat y) ∈ B → M < y := by
   have hω := omega_mem (M := V)
   have hC := S.memC
   have hA := S.memA
@@ -169,7 +175,7 @@ private theorem exists_run (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A 
   have hfr := definable_free S.meme
   have hpV := trans hC hp
   have hn1 : zfNat.{u} 1 ∈ V := trans hω (zfNat_mem_omega 1)
-  obtain ⟨j, hj, hδj, hjδ, hgap⟩ := S.toSetting.exists_row (δ := Model.height V N)
+  obtain ⟨j, hj, hδj, C, hCV, hcut, hjδ, hgap⟩ := S.toSetting.exists_cuts (δ := Model.height V N)
     (P := MoveBound V (Cnd V B A e Y) A B e R ν (Model.height V N) p)
     (by unfold MoveBound Next Move Keeps Total Ev; zfdef [hh, hfr])
     (S.exists_bound hm hcl hν h) hδ
@@ -177,13 +183,14 @@ private theorem exists_run (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A 
   obtain ⟨σ, hσ, hσf, hσi⟩ := isCountableIn_of_mem_aleph1In hj
   obtain ⟨c₀, hc₀, hcp⟩ := hν.2 p hpN
   obtain ⟨c₀, rfl⟩ := mem_omega_iff.mp hc₀
-  obtain ⟨a₀, ha₀⟩ := Filter.eventually_atTop.mp ((hjδ.and hgap).and
-    (S.exists_move hm hcl hν hp hpN 0 (h 0 p hpN hp fun _ h ↦ h)))
-  obtain ⟨β₀, hβ₀, hβB⟩ := S.toSetting.exists_point hj (max a₀ (max c₀ K₀))
+  obtain ⟨a₀, ha₀⟩ := Filter.eventually_atTop.mp hjδ
+  obtain ⟨D, hDN, hD, hDr, -⟩ := h 0 p hpN hp fun _ h ↦ h
+  obtain ⟨K, -, r, -, -, hrp, -, -, hpFree⟩ := S.exists_step hm hcl hp hpN hDN hD hDr 0
+  obtain ⟨β₀, hβ₀, hβC⟩ := hcut (max a₀ (max c₀ (max K K₀)))
   let Rel n a b a' b' := (∃ M ∈ ZFSet.omega.{u},
-      Next V (Cnd V B A e Y) A B e R ν (Model.height V N) n a b M a' ∧
+      Next V (Cnd V B A e Y) A B e R ν (Model.height V N) n a b M a' ∧ M ⊆ b' ∧
         ∀ y ∈ ZFSet.omega.{u}, b ∈ y → ZFSet.pair j y ∈ B → M ∈ y) ∧
-    b ∈ b' ∧ ZFSet.pair j b' ∈ B ∧
+    b ∈ b' ∧ b' ∈ C ∧
     ∀ l ∈ j, (Model.height V N = l ∨ Model.height V N ∈ l) → ∀ x ∈ insert n n,
       ZFSet.pair l x ∈ σ → ∃ k ∈ ZFSet.omega.{u}, b ∈ k ∧ k ⊆ b' ∧ ZFSet.pair l k ∈ A ∧
         Free e a' k
@@ -197,29 +204,29 @@ private theorem exists_run (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A 
   -- the relation in terms of numbers
   have hrel i : Rel (zfNat i) (a i) (b i) (a (i + 1)) (b (i + 1)) →
       (∃ M : ℕ, Next V (Cnd V B A e Y) A B e R ν (Model.height V N) (zfNat i) (a i)
-        (zfNat (β i)) (zfNat M) (a (i + 1)) ∧
+        (zfNat (β i)) (zfNat M) (a (i + 1)) ∧ M ≤ β (i + 1) ∧
           ∀ y, β i < y → ZFSet.pair j (zfNat y) ∈ B → M < y) ∧ β i < β (i + 1) ∧
-      ZFSet.pair j (zfNat (β (i + 1))) ∈ B ∧
+      zfNat (β (i + 1)) ∈ C ∧
       ∀ l ∈ j, (Model.height V N = l ∨ Model.height V N ∈ l) → ∀ x ≤ i,
         ZFSet.pair l (zfNat x) ∈ σ → ∃ k, β i < k ∧ k ≤ β (i + 1) ∧ ZFSet.pair l (zfNat k) ∈ A ∧
           Free e (a (i + 1)) (zfNat k) := by
-    rintro ⟨⟨M, hM, hN, hy⟩, h₁, h₂, h₃⟩
+    rintro ⟨⟨M, hM, hN, hMb, hy⟩, h₁, h₂, h₃⟩
     obtain ⟨M, rfl⟩ := mem_omega_iff.mp hM
     rw [hβ i] at hN hy h₁ h₃
-    rw [hβ (i + 1)] at h₁ h₂ h₃
-    refine ⟨⟨M, hN, fun y h h' ↦ zfNat_mem_iff.mp (hy _ (zfNat_mem_omega y)
+    rw [hβ (i + 1)] at hMb h₁ h₂ h₃
+    refine ⟨⟨M, hN, zfNat_subset_iff.mp hMb, fun y h h' ↦ zfNat_mem_iff.mp (hy _ (zfNat_mem_omega y)
       (zfNat_mem_iff.mpr h) h')⟩, zfNat_mem_iff.mp h₁, h₂, fun l hl hδl x hx hlx ↦ ?_⟩
     obtain ⟨k, hk, h₄, h₅, h₆⟩ := h₃ l hl hδl _ (show zfNat x ∈ zfNat (i + 1) from
       zfNat_mem_iff.mpr (by omega)) hlx
     obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
     exact ⟨k, zfNat_mem_iff.mp h₄, zfNat_subset_iff.mp h₅, h₆⟩
-  let Inv i := a i ⊆ p ∧ ZFSet.pair j (zfNat (β i)) ∈ B ∧ β₀ ≤ β i ∧ i ≤ β i ∧
-    (∃ c ≤ β i, ZFSet.pair (zfNat c) (a i) ∈ ν) ∧ ∃ s ∈ Cnd V B A e Y,
-      Move V (Cnd V B A e Y) A B e R ν (Model.height V N) (zfNat i) (a i) (zfNat (β i)) s
+  let Inv i := a i ⊆ p ∧ zfNat (β i) ∈ C ∧ β₀ ≤ β i ∧ i ≤ β i ∧
+    (∃ c ≤ β i, ZFSet.pair (zfNat c) (a i) ∈ ν) ∧ ∀ k ∈ ZFSet.omega.{u}, zfNat (β i) ∈ k →
+      ZFSet.pair (Model.height V N) k ∈ B → Free e (a i) k
   have hmove i (hi : Inv i) : Rel (zfNat i) (a i) (b i) (a (i + 1)) (b (i + 1)) := by
     obtain ⟨h₁, h₂, h₃, h₄, ⟨c, hc, h₅⟩, h₆⟩ := hi
     refine hstep i ?_
-    obtain ⟨M, hM, hgap⟩ := (ha₀ (β i) (by omega)).1.2 h₂
+    obtain ⟨M, hM, hgap⟩ := hgap (β i) h₂
     obtain ⟨s, hs, hN⟩ := hM _ (show zfNat c ∈ zfNat (β i + 1) from zfNat_mem_iff.mpr (by omega))
       (a i) (hmem i).1 h₅ h₁ _ (show zfNat i ∈ zfNat (β i + 1) from zfNat_mem_iff.mpr (by omega))
       h₆
@@ -243,9 +250,10 @@ private theorem exists_run (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A 
         exact ⟨k, by omega, hy, hkA, hN.2.1 _ hk (zfNat_subset_iff.mpr (by omega)) (g₁ (g₂ hkA))⟩
       · exact .of_forall fun y l hl hδl hlx ↦ (hex ⟨l, hl, hδl, hlx⟩).elim
     obtain ⟨z, hz⟩ := Filter.eventually_atTop.mp hpts
-    obtain ⟨y, hy, hyB⟩ := S.toSetting.exists_point hj (max z (β i + 1))
-    refine ⟨s, hs, zfNat y, zfNat_mem_omega _, ⟨_, zfNat_mem_omega M, ?_, fun y hyω hlt hyB ↦ ?_⟩,
-      ?_, hyB, fun l hl hδl x hx hlx ↦ ?_⟩
+    obtain ⟨y, hy, hyC⟩ := hcut (max M (max z (β i + 1)))
+    refine ⟨s, hs, zfNat y, zfNat_mem_omega _, ⟨_, zfNat_mem_omega M, ?_,
+      zfNat_subset_iff.mpr (by omega), fun y hyω hlt hyB ↦ ?_⟩,
+      ?_, hyC, fun l hl hδl x hx hlx ↦ ?_⟩
     · rw [hβ i]; exact hN
     · obtain ⟨y, rfl⟩ := mem_omega_iff.mp hyω
       rw [hβ i] at hlt
@@ -261,18 +269,19 @@ private theorem exists_run (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A 
     | zero =>
       unfold Inv
       rw [hβ0, ha0]
-      obtain ⟨⟨h₁, -⟩, h₂⟩ := ha₀ β₀ (by omega)
-      exact ⟨fun _ h ↦ h, hβB, le_rfl, Nat.zero_le _, ⟨c₀, by omega, hcp⟩, h₂ (h₁ hβB)⟩
+      refine ⟨fun _ h ↦ h, hβC, le_rfl, Nat.zero_le _, ⟨c₀, by omega, hcp⟩, fun k hk hlt hkB ↦ ?_⟩
+      obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
+      exact (hpFree k (by have := zfNat_mem_iff.mp hlt; omega) hkB).mono hrp
     | succ i ih =>
-      obtain ⟨⟨M, ⟨hmv, -, ⟨c, hc, h₄⟩, h₅⟩, hgap⟩, hlt, hB', -⟩ := hrel i (hmove i ih)
+      obtain ⟨⟨M, ⟨hmv, h₅, c, hc, h₄⟩, hM, -⟩, hlt, hC', -⟩ := hrel i (hmove i ih)
       obtain ⟨c, hc, rfl⟩ := mem_zfNat_nat_iff.mp hc
       have hc := zfNat_mem_iff.mp hc
       obtain ⟨g₁, g₂, g₃, g₄, -, -⟩ := ih
-      have hM := hgap _ hlt hB'
-      exact ⟨fun _ h ↦ g₁ (hmv.1.1 h), hB', by omega, by omega, ⟨c, by omega, h₄⟩,
-        h₅ _ (zfNat_mem_omega _) (zfNat_subset_iff.mpr hM.le) ((ha₀ _ (by omega)).1.1 hB')⟩
+      refine ⟨fun _ h ↦ g₁ (hmv.1.1 h), hC', by omega, by omega, ⟨c, by omega, h₄⟩,
+        fun k hk hlt ↦ h₅ k hk ((zfNat_subset_iff.mpr hM).trans ?_)⟩
+      exact (isOrdinal_omega.mem hk).isTransitive _ hlt
   refine ⟨j, hj, hδj, f, hf, a, β, ha0, by omega, strictMono_nat_of_lt_succ fun i ↦
-    (hrel i (hmove i (hinv i))).2.1, fun i x ↦ ?_, fun k hk ↦ (ha₀ k (by omega)).1.1,
+    (hrel i (hmove i (hinv i))).2.1, fun i x ↦ ?_, fun k hk hB ↦ (ha₀ k (by omega) hB).1,
     fun l hl hδl ↦ ?_, fun i ↦ ⟨(hmem i).1, (hrel i (hmove i (hinv i))).1⟩⟩
   · have hfi : ZFSet.pair (zfNat i) (ZFSet.pair (a i) (b i)) ∈ f := hab i ▸ pair_apply_mem
       (isFunction_of_isFunc hff) ((dom_eq_of_isFunc hff).symm ▸ zfNat_mem_omega i)
@@ -361,7 +370,7 @@ theorem fusion (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y) A B e) 
   have hνN {c x} (h : ZFSet.pair c x ∈ ν) : x ∈ N := (ZFSet.pair_mem_prod.mp (hν.1.1 h)).2
   obtain ⟨j, hj, -, f, hf, a, b, ha0, hb0, hb, haf, hrow, hpts, hrun⟩ :=
     S.exists_run hm hcl hν hνV hR hp hpN h K₀
-  choose ha M hN hgap using hrun
+  choose ha M hN _ hgap using hrun
   have hanti : Antitone a := antitone_nat_of_succ_le fun i ↦ (hN i).1.1.1
   let P s := ∀ i ∈ ZFSet.omega.{u}, ∀ x ∈ Cnd V B A e Y, ∀ y ∈ ZFSet.omega.{u},
     ZFSet.pair i (ZFSet.pair x y) ∈ f → s ∈ x
@@ -399,8 +408,10 @@ theorem fusion (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y) A B e) 
         exact hkeep i k hk (fun _ h ↦ zfNat_subset_iff.mpr
           (hb0.trans (hb.monotone (Nat.zero_le i))) (hkK h)) ih
     exact hfi c hc ⟨s, hs, hse, hi⟩
-  · obtain ⟨c, -, hc⟩ := (hN n).2.2.1
-    exact ⟨b n, _, hνN hc, ha (n + 1), hqa _, ha0 ▸ hanti (Nat.zero_le _), (hN n).1.1.2.2⟩
+  · obtain ⟨c, -, hc⟩ := (hN n).2.2
+    obtain ⟨m, hm, htot⟩ := (hN n).1.1.2.2
+    obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
+    exact ⟨m, _, hνN hc, ha (n + 1), hqa _, ha0 ▸ hanti (Nat.zero_le _), htot⟩
 
 end Setting
 

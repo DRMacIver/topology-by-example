@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PointKept.Cuts
+public import TopologyByExample.Forcing.PointKept.Prior
 public import TopologyByExample.Forcing.PointKept.Readable
 
 /-!
@@ -15,8 +15,8 @@ If a tree does not decide narrow sets of strings, then we replace it by the full
 nothing. In this way every arithmetical family of trees yields a sequence to which the theorems on
 heavy strings and on choices of labels apply.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -206,11 +206,12 @@ theorem readsSeq_fix (h𝒩 : ArithClosed 𝒩) (hl : Ar 𝒩 fun p : ℕ × ℕ
   · simp only [fixCodes, hQd, Set.mem_ofPred_eq]
     arith h𝒩 [hQ, hA]
 
-/-- The fixed points of a tree at the level `i`. -/
+/-- The fixed points of cuts at level `i` for lists of earlier heavy strings.
+The cuts themselves still use all the tests. -/
 def FixedOf (B : ℕ → ℕ → Finset ℕ → Prop) (F : ℕ → Finset ℕ → Set ℕ) (O : List ℕ → Finset ℕ)
     (R : ℕ → List ℕ → Set Str) (e : ℕ → ℕ) (i : ℕ) : Set ℕ :=
-  {p | ∃ u τ, Full u ∧ u.length = i ∧ HeavyList O R e i τ ∧ B i 0 (cut B O R e u τ) ∧
-    p ∈ F i (cut B O R e u τ)}
+  {p | ∃ u τ, Full u ∧ u.length = i ∧ HeavyList O (prior i R) e i τ ∧
+    B i 0 (cut B O R e u τ) ∧ p ∈ F i (cut B O R e u τ)}
 
 /-- **The fixed points are arithmetical, uniformly in the tree.** -/
 theorem _root_.TopologyByExample.Forcing.PointKept.ReadsSeq.ar_fixedOf {w : ℕ → ℕ → ℕ}
@@ -233,12 +234,12 @@ theorem _root_.TopologyByExample.Forcing.PointKept.ReadsSeq.ar_fixedOf {w : ℕ 
   have hU := ar_full h𝒩
   have : Ar 𝒩 fun p : ℕ × ℕ × ℕ ↦ ∃ (u : List ℕ) (τ : List (Option Str)), Full u ∧
       u.length = p.2.1 ∧ (τ.length = p.2.1 + 1 ∧ ∀ (j : ℕ) (σ : Str), τ[j]? = some (some σ) →
-        H (p.1, p.2.1, j, σ)) ∧ ∃ o : List ℕ, D' ((p.1, u, τ), o) ∧ Bl (p.2.1, 0, o) ∧
-          F' (p.2.1, o, p.2.2) := by
+        j < p.2.1 ∧ H (p.1, p.2.1, j, σ)) ∧ ∃ o : List ℕ, D' ((p.1, u, τ), o) ∧
+          Bl (p.2.1, 0, o) ∧ F' (p.2.1, o, p.2.2) := by
     arith h𝒩 [hH, hBl, hF', hD', hU]
   refine this.of_iff fun p ↦ exists_congr fun u ↦ exists_congr fun τ ↦ and_congr_right fun _ ↦
     and_congr_right fun _ ↦ ?_
-  simp only [HeavyList, hHh]
+  simp only [HeavyList, heavy_prior_iff, hHh]
   refine and_congr_right fun _ ↦ ?_
   simp only [← hDd, ← hBb, ← hFf]
   constructor

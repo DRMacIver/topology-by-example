@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3812
+resolution: equivalent
+equivalent_to: TBE-OP-2666
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MinimalBases.op3812
+points: 60
+notes: >-
+  Apply TBE-OP-2666. Each layer of a σ-minimal base of a perfect compact space covers an
+  open Fσ set, hence a countable union of compact sets. Minimality forces the layer to equal
+  any countable subcover. The compact ordered space is thus second countable and metrizable.
+  Conversely metrizable spaces are perfect. Bennett and Lutzer already present the
+  recognition of perfect spaces as the key to this metrization problem. The common question
+  remains open.

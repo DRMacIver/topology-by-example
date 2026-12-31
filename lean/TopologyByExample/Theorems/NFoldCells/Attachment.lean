@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.NFoldCells.Ods
-public import TopologyByExample.Theorems.Consolidated.DoubleMidset
+public import TopologyByExample.Theorems.BoundaryBumping
+import TopologyByExample.Theorems.CompactConnections
 public import Mathlib.Data.Nat.Find
 
 /-!
@@ -33,34 +34,13 @@ theorem bump (hc : IsCompact D) (hp : IsConnected D) {U : Set X} (ho : IsOpen U)
     (hne : ¬ D ⊆ U) {x : X} (hx : x ∈ D) (hu : x ∈ U) :
     ∃ E ⊆ D ∩ closure U, IsCompact E ∧ IsConnected E ∧ (E \ U).Nonempty ∧
       ∀ Q ⊆ D ∩ U, x ∈ Q → IsPreconnected Q → Q ⊆ E := by
-  have : CompactSpace D := isCompact_iff_compactSpace.mp hc
-  have : ConnectedSpace D := isConnected_iff_connectedSpace.mp hp
-  let V := (Subtype.val : D → X) ⁻¹' U
-  have hv : IsOpen V := ho.preimage continuous_subtypeVal
-  have hv' : V ≠ univ := fun he ↦ hne fun y hy ↦
-    show (⟨y, hy⟩ : D) ∈ V from he.symm ▸ mem_univ _
-  let x' : D := ⟨x, hx⟩
-  have hx' : x' ∈ closure V := subset_closure hu
-  obtain ⟨w, hw, hw'⟩ := DoubleMidset.boundary_bumping hv hv' hx'
-  let F := Subtype.val '' connectedComponentIn (closure V) x'
-  have hf : IsPreconnected F :=
-    isPreconnected_connectedComponentIn.image _ continuous_subtypeVal.continuousOn
-  have hsub : F ⊆ D ∩ closure U := by
-    rintro _ ⟨y, hy, rfl⟩
-    have h := image_closure_subset_closure_image (continuous_subtypeVal (p := (· ∈ D)))
-      (mem_image_of_mem _ (connectedComponentIn_subset _ _ hy))
-    exact ⟨y.property, closure_mono (image_preimage_subset _ _) h⟩
-  let E := connectedComponentIn (D ∩ closure U) x
-  have he : E ⊆ D ∩ closure U := connectedComponentIn_subset _ _
-  have hxE : x ∈ E := mem_connectedComponentIn ⟨hx, subset_closure hu⟩
-  have hfe : F ⊆ E := hf.subset_connectedComponentIn ⟨x', mem_connectedComponentIn hx', rfl⟩ hsub
-  have hcl : IsClosed E := isClosed_of_closure_subset <|
-    isPreconnected_connectedComponentIn.closure.subset_connectedComponentIn
-      (subset_closure hxE) (closure_minimal he (hc.isClosed.inter isClosed_closure))
-  exact ⟨E, he, hc.of_isClosed_subset hcl (he.trans inter_subset_left),
-    ⟨⟨x, hxE⟩, isPreconnected_connectedComponentIn⟩, ⟨w, hfe ⟨w, hw, rfl⟩, hw'.2⟩,
-    fun _ hs hq h ↦ h.subset_connectedComponentIn hq
-      (hs.trans (inter_subset_inter_right _ subset_closure))⟩
+  have hK := hc.inter_right (isClosed_closure (s := U))
+  have hs : D ∩ U ⊆ D ∩ closure U := inter_subset_inter_right _ subset_closure
+  have hxK := hs ⟨hx, hu⟩
+  exact ⟨_, connectedComponentIn_subset _ _, isCompact_connectedComponentIn hK x,
+    isConnected_connectedComponentIn_iff.mpr hxK,
+    hp.isPreconnected.connectedComponentIn_sdiff_nonempty hK ho hs hne ⟨hx, hxK⟩,
+    fun _ h hq hconn ↦ hconn.subset_connectedComponentIn hq (h.trans hs)⟩
 
 variable [CompactSpace X] {m : ℕ}
 

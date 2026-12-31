@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2137
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BaireImplications.op2137
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+points: 0
+points_waived: true
+notes: >-
+  Under V = L there is no crowded Hausdorff irresolvable Baire space, a consequence of work
+  of Kunen, Szymański and Tall formalised by Deklan Webster. So the implication holds
+  vacuously in that model. Whether some model has a Hausdorff example and no regular one is
+  left open. The points are waived because the implication is vacuous here.

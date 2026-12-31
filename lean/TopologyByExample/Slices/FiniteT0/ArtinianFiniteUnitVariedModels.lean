@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitVariedLayout
-import all TopologyByExample.Theorems.PolishSpacesOperators
+import TopologyByExample.Theorems.PuncturedProducts
 import TopologyByExample.Operators.CoreProductTransfers
 import TopologyByExample.Theorems.LeafBundle025
 
@@ -100,12 +100,7 @@ theorem Layout.finish (g : Layout P Q A B H D) (f : Body X r p s)
     have : PreconnectedSpace X := projection.connected.mp hx
     have : PreconnectedSpace Z := preconnectedSpace_iff_comparability.mpr
       fun y z ↦ .trans y ⊥ z (.symm _ _ (.rel _ _ bot_le)) (.rel _ _ bot_le)
-    obtain ⟨x, x', hhx⟩ := exists_pair_ne X
-    obtain ⟨y, y', hhy⟩ := exists_pair_ne Z
-    apply hq
-    simpa [Set.sdiff_eq] using
-      PolishSpaces.isPreconnected_prod_diff_singleton isPreconnected_univ isPreconnected_univ
-        (mem_univ x) (mem_univ x') hhx (mem_univ y) (mem_univ y') hhy q
+    exact hq (isPreconnected_compl_singleton_prod q)
 
 /-- Every moving quotient can leave an extra set free without altering
 any of the endpoint data. -/

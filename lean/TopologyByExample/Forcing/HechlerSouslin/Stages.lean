@@ -8,21 +8,23 @@ module
 public import TopologyByExample.Forcing.Boolean.Lift
 public import TopologyByExample.Forcing.HechlerSouslin.Admissible
 public import TopologyByExample.Forcing.HechlerSouslin.Book
+public import TopologyByExample.Forcing.HechlerSouslin.Trees
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
-import TopologyByExample.Forcing.CoherentTree.Iteration
 public import TopologyByExample.Forcing.MixedIteration.NamedBook
+public import TopologyByExample.Forcing.MixedIteration.Reserve
+import TopologyByExample.Forcing.CoherentTree.Iteration
 
 /-!
-# Iterations of Hechler forcing and admissible orders
+# Iterations of σ-centred forcing and admissible orders
 
-Let `S` be a Souslin tree. Consider a finite support iteration of length `ω₂` whose iterands are
-copies of Hechler forcing or admissible orders on `ω₁`. The product of each stage with `S` is ccc,
+Let `S` be a Souslin tree. In a finite support iteration of length `ω₂`, let the active iterands be
+σ-centred or admissible orders on `ω₁`. The product of each stage with `S` is ccc,
 so that `S` remains a Souslin tree. If each name for an admissible order is used, then in the final
 model a poset of size at most `ℵ₁` with countable traces and a ccc product with `S` has filters
 which meet `ℵ₁` given dense sets.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -37,8 +39,23 @@ variable {M : CTM.{u}} {book : ZFSet.{u}} (hb : book ∈ M.carrier)
   (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
   {S : ZFSet.{u}} {hS : S ∈ M.carrier} {hT : IsBinarySouslinTreeIn M.carrier S}
 
-private theorem prodAt {α F : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier)
-    (h : FSBook.Always M hb hbf Adm S F hα ∨ AlwaysCopy M hb hbf F hα)
+/-- Every realisation of this name at the stage `α` is σ-centred. -/
+@[expose] def CentredStage {α : ZFSet.{u}} (F : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier) :
+    Prop :=
+  ∀ K, ∀ hK : IsGeneric (FSBook.before M hb hbf hα) K,
+    ∀ Q : ForcingPoset (M.extend _ hK).carrier, Q.P = aleph1In M.carrier →
+      Q.le = fsEvalRel M.carrier F (genericSet (FSBook.before M hb hbf hα) K) →
+        IsSigmaCentredIn (M.extend _ hK).carrier Q
+
+/-- This includes any name for a copy of Hechler forcing. -/
+theorem centredStage_of_hechler {α F : ZFSet.{u}} {hα : α ∈ aleph2In M.carrier}
+    (h : AlwaysCopy M hb hbf F hα) : CentredStage hb hbf F hα := by
+  intro K hK Q hQP hQl
+  obtain ⟨e, he, hc⟩ := h K hK
+  exact hc.isSigmaCentredIn hQP hQl he
+
+theorem prodAt {α F : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier)
+    (h : FSBook.Always M hb hbf Adm S F hα ∨ CentredStage hb hbf F hα)
     (hP : HasCCC M.carrier (prodPoset (FSBook.before M hb hbf hα)
       (souslinTreePoset S hS hT))) (K : Set ZFSet.{u})
     (hK : IsGeneric (FSBook.before M hb hbf hα) K) (Q : ForcingPoset (M.extend _ hK).carrier)
@@ -58,23 +75,45 @@ private theorem prodAt {α F : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier)
       (by rw [h1, hQl]; exact hA.linked)
     have hle := @souslinTreePoset_le_iff M.carrier _ S hS hT
     exact ⟨t, ht, hle.mpr ⟨ht, hs, h⟩, hle.mpr ⟨ht, hs', h'⟩⟩
-  · obtain ⟨e, he, hc⟩ := h K hK
-    have hTt := thinIn_of_prod_hasCCC hPc (prod_hasCCC_comm hP) hK
-    exact prod_hasCCC_of_sigmaCentred Q _ (hc.isSigmaCentredIn hQP hQl he)
+  · have hTt := thinIn_of_prod_hasCCC hPc (prod_hasCCC_comm hP) hK
+    exact prod_hasCCC_of_sigmaCentred Q _ (h K hK Q hQP hQl)
       fun A hA h ↦ hTt A hA h.1 h.2
 
+/-- The proof of the trace axiom is independent of how the tree is preserved. -/
+theorem trace_axiom (hhit : Book.SchedulesNames (M := M) ⟨book, hb, hbf⟩ Adm S)
+    (hS : S ∈ M.carrier)
+    (hkeep : ∀ α, ∀ hα : α ∈ aleph2In M.carrier, ∀ K,
+      ∀ hK : IsGeneric (FSBook.before M hb hbf hα) K,
+        IsBinarySouslinTreeIn (M.extend _ hK).carrier S)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (fsIterPoset M.carrier book hb hbf (aleph2In M.carrier)
+      (ZFSet.mem_insert _ _)) G)
+    {hSN : S ∈ (M.extend _ hG).carrier} {hTN : IsBinarySouslinTreeIn (M.extend _ hG).carrier S} :
+    MartinAxiomTraces (M.extend _ hG).carrier (souslinTreePoset S hSN hTN) := by
+  intro Q hQc hQt hQ 𝒟 h𝒟 h𝒟i h𝒟d
+  exact FSBook.exists_filter_always hb hbf pureFormula_adm hS
+    (fun _ _ h ↦ Admissible.toBoundedPreorder h) (fun _ _ hN _ h ↦ Admissible.anti hN h)
+    (fun α hα _ hK h1 ↦ by
+      have h := admissible_full (N := (M.extend _ hK).carrier)
+        (subset_genericExtension _ hK.one_mem hS) (hkeep α hα _ hK)
+      rwa [h1] at h) hhit hG hQ
+    (fun _ _ hπ _ _ hπf hπ0 hπs hlπ ↦ admissible_of_poset hQc hQt hπ hπf hπ0 hπs hlπ)
+    h𝒟 h𝒟i h𝒟d
+
 variable (hbook : ∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier),
-  FSBook.Always M hb hbf Adm S (apply book α) hα ∨ AlwaysCopy M hb hbf (apply book α) hα)
+  FSStageGood M.carrier α (fsIterLe M.carrier book α) (apply book α) →
+    FSBook.Always M hb hbf Adm S (apply book α) hα ∨ CentredStage hb hbf (apply book α) hα)
 include hbook
 
 /-- The product of each stage of the iteration with the tree is ccc. -/
 theorem stage_prod_hasCCC (α : ZFSet.{u})
     (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) :
     HasCCC M.carrier (prodPoset (fsIterPoset M.carrier book hb hbf α hα)
-      (souslinTreePoset S hS hT)) :=
-  prod_hasCCC_of_step (fsFrame M.carrier) hb hbf (T := fun _ : Unit ↦ souslinTreePoset S hS hT)
-    (fun _ ↦ souslinTreePoset_hasCCC S hS hT) (fun β hβ hP K hK Q hQP hQl _ ↦
-      prodAt hb hbf hβ (hbook β hβ) (hP ()) K hK Q hQP hQl) α hα ()
+      (souslinTreePoset S hS hT)) := by
+  induction α using ZFSet.inductionOn with
+  | _ α ih =>
+    exact (fsFrame M.carrier).prod_ccc hb hbf _ (souslinTreePoset_hasCCC S hS hT) α hα
+      fun β hβ hβα ↦ stageCCC_of_prod (fsFrame M.carrier) hb hbf hβ fun hg K hK ↦
+        prodAt hb hbf hβ (hbook β hβ hg) (ih β hβα _) K hK _ rfl rfl
 
 /-- The tree remains a Souslin tree at each stage of the iteration. -/
 theorem stage_souslin (hS : S ∈ M.carrier) (hT : IsBinarySouslinTreeIn M.carrier S) {α : ZFSet.{u}}
@@ -114,13 +153,8 @@ theorem exists_filter
       (∀ p ∈ H, ∀ q ∈ Q.P, Q.Le p q → q ∈ H) ∧
       (∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, Q.Le r p ∧ Q.Le r q) ∧
       ∀ D ∈ 𝒟, ∃ p ∈ H, p ∈ D :=
-  FSBook.exists_filter_always hb hbf pureFormula_adm hS
-    (fun _ _ h ↦ Admissible.toBoundedPreorder h) (fun _ _ hN _ h ↦ Admissible.anti hN h)
-    (fun α hα _ hK h1 ↦ by
-      have h := admissible_full (N := (M.extend _ hK).carrier)
-        (subset_genericExtension _ hK.one_mem hS)
-        (stage_souslin hb hbf hbook hS hT (ZFSet.mem_insert_of_mem _ hα) hK)
-      rwa [h1] at h) hhit hG hQ
-    (fun _ _ hπ _ _ hπf hπ0 hπs hlπ ↦ admissible_of_poset hQc hQt hπ hπf hπ0 hπs hlπ) h𝒟 h𝒟i h𝒟d
+  trace_axiom hb hbf hhit hS
+    (fun _ hα _ hK ↦ stage_souslin hb hbf hbook hS hT (ZFSet.mem_insert_of_mem _ hα) hK)
+    (hSN := hSN) (hTN := hTN) hG Q hQc hQt hQ 𝒟 h𝒟 h𝒟i h𝒟d
 
 end TopologyByExample.Forcing.HechlerSouslin

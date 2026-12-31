@@ -29,8 +29,8 @@ collapse of the power set of `ω₁` to `ω₂`, to obtain `2^ℵ₁ = 𝔠`. Th
 that `N` is obtained from `W` in one of these three ways. The last step adds no reals and preserves
 `𝔠 = ℵ₂`, so a principle about reals which holds in `W` also holds in `N`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -110,21 +110,8 @@ theorem SouslinPairIn.exists_lastStep (W : CTM.{u}) (h : SouslinPairIn W.carrier
     ∃ N, LastStep W N ∧ RemovesQSets W.carrier N.carrier := by
   obtain ⟨S, T, hS, hT, hSS, hTT, hc⟩ := h
   obtain ⟨G, hG, -⟩ := exists_generic W (souslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
-  exact ⟨W.extend _ hG, .souslinTree hS hSS hG, {
-    ch := souslinTree_chIn_iff W hS hSS hG
-    power := souslinTree_powerAleph1EqContinuumIn_iff W hS hSS hG
-    splitting := souslinTree_splittingNumberEqAleph1In_iff W hS hSS hG
-    tower := souslinTree_towerNumberEqAleph1In W hS hSS hG
-    bounding := souslinTree_boundingNumberEqAleph1In_iff W hS hSS hG
-    dominating := souslinTree_dominatingNumberEqAleph1In_iff W hS hSS hG
-    covering := souslinTree_meagreCoveringEqAleph1In_iff W hS hSS hG
-    uniformity := souslinTree_meagreUniformityEqAleph1In_iff W hS hSS hG
-    noQSet := souslinTree_not_existsQSetIn W hS hSS hG
-    not_borel := fun h h' ↦ h (borelIn_of_souslinTree W hS hSS hG h')
-    borel := fun hb h ↦ souslinTree_borelIn W hS hSS hG h hb
-    souslin := ⟨T, subset_genericExtension _ hG.one_mem hT,
-      prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree W _ hT hTT hc hG⟩
-    partition := souslinTree_closedPartitionIn W hS hSS hG }⟩
+  exact ⟨W.extend _ hG, .souslinTree hS hSS hG,
+    RemovesQSets.of_pair W hS hSS hG hT hTT hc⟩
 
 namespace UniverseProfile
 

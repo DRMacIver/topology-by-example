@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3745
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BranchSelections.op3745
+points: 60
+notes: >-
+  The extension in TBE-OP-3435 preserves separability, first countability and local
+  compactness. Pairs of convergent sequences belonging to a branch have clopen approximants
+  determined by a binary cylinder and finitely many isolated points. Thus only countably
+  many tests are needed, and each branch point retains a compact neighbourhood with a
+  countable base.

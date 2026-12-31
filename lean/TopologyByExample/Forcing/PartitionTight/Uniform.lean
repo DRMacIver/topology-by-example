@@ -274,36 +274,7 @@ open Lean in
 macro_rules
 | `(tactic| uarith) => `(tactic| uarith [])
 | `(tactic| uarith [$hs,*]) => do
-  let alts ← hs.getElems.mapM fun t ↦ `(tactic| first
-    | with_reducible exact $t
-    | with_reducible refine Primrec.comp $t ?_
-    | with_reducible refine Primrec₂.comp $t ?_ ?_
-    | with_reducible refine UAr.comp $t ?_)
-  let user ← alts.foldrM (init := ← `(tactic| fail)) fun a b ↦
-    `(tactic| first | ($a:tactic) | ($b:tactic))
-  `(tactic| repeat' ((try beta_reduce); first
-    | with_reducible exact primrec_self
-    | with_reducible exact Primrec.id
-    | with_reducible exact Primrec.fst
-    | with_reducible exact Primrec.snd
-    | with_reducible exact Primrec.const _
-    | ($user:tactic)
-    | with_reducible refine Primrec.fst.comp ?_
-    | with_reducible refine Primrec.snd.comp ?_
-    | with_reducible refine Primrec.pair ?_ ?_
-    | with_reducible refine Primrec.option_some.comp ?_
-    | with_reducible refine Primrec.option_getD.comp ?_ ?_
-    | with_reducible refine Primrec.encode.comp ?_
-    | with_reducible refine Primrec.decode.comp ?_
-    | with_reducible refine Primrec.list_getElem?.comp ?_ ?_
-    | with_reducible refine Primrec.list_append.comp ?_ ?_
-    | with_reducible refine Primrec.list_cons.comp ?_ ?_
-    | with_reducible refine Primrec.list_length.comp ?_
-    | with_reducible refine Primrec.list_take.comp ?_ ?_
-    | with_reducible refine Primrec.list_drop.comp ?_ ?_
-    | with_reducible refine Primrec.succ.comp ?_
-    | with_reducible refine Primrec.nat_add.comp ?_ ?_
-    | with_reducible refine Primrec.nat_sub.comp ?_ ?_
+  arithTactic hs.getElems (← `(term| UAr.comp)) (← `(tactic| first
     | with_reducible refine UAr.and ?_ ?_
     | with_reducible refine UAr.or ?_ ?_
     | with_reducible refine UAr.not ?_

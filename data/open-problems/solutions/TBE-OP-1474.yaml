@@ -1,0 +1,23 @@
+problem_id: TBE-OP-1474
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactTests.op1474
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half solved: under CH there is a nonseparable Fréchet–Urysohn space X such that, for every
+  subspace Y of X, all compact subsets of Cₚ(Y) are metrizable. Take a generic binary family
+  on ω₁ with prescribed initial segments, from Deklan Webster's module GenericCube. Its
+  transpose X is a nonseparable subspace of a Σ-product. Every uncountable subspace of X has a
+  point of condensation. A nonmetrizable compact subset of Cₚ(Y) would supply pairs of
+  functions agreeing on longer and longer initial segments of Y but separated at later points.
+  Two Δ-system thinnings and the generic finite patterns give an uncountable subspace of Y on
+  which these pairs realise every finite pattern of large and small differences. By
+  compactness one pair has a large difference at a point of condensation and small differences
+  at all other points of that subspace, which contradicts continuity. The unpaid half is the
+  consistency of there being no such space.

@@ -16,13 +16,15 @@ Forcing with splitting trees adds a branch through all trees in the generic filt
 This real is new. No condition ties two different late values of it to each other, so the poset
 catches the partial functions which copy the real.
 
-* `forces b`: the relation between places and the conditions forcing the digit `b` there.
+The argument applies to any definable family of splitting trees closed under taking cones.
+
+* `Presents.branch`: the branch is an untied name for a subset of the integers.
 * `exists_untied_split`, `catching_split`: the real has no tied late values.
 * `addsReal_split`: the real is new.
 * `supplies_split_catching`, `supplies_split_addsReal`: the versions for the iteration.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic’s AI model) and Codex (OpenAI’s AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section
@@ -63,118 +65,125 @@ theorem cone_le (hc : c ∈ (split hV).P) (hw : w ∈ tree c) :
   rw [h3]
   exact sep_mem_of_definable (by zfdef) omega_mem
 
-/-- The relation between the places and the conditions which force the digit `b` there: no node of
-the tree has the other digit there. -/
-noncomputable def forces (b : Bool) : ZFSet.{u} :=
-  ZFSet.pairSep (fun l c ↦ ∀ t ∈ ZFSet.omega.{u}, ZFSet.pair t l ∈ dig (!b) → t ∈ c)
-    ZFSet.omega (split hV).P
-
-theorem forces_mem (b : Bool) : forces hV b ∈ V := by
-  have h1 : dig.{u} (!b) ∈ V := dig_mem _
-  have h2 : ZFSet.omega.{u} ∈ V := omega_mem
-  exact pairSep_mem (by zfdef) h2 (split hV).P_mem
-
-theorem pair_mem_forces : ZFSet.pair (zfNat l) c ∈ forces hV b ↔
-    c ∈ (split hV).P ∧ ∀ t ∈ tree c, t[l]? ≠ some (!b) := by
-  have h : (∀ t ∈ ZFSet.omega.{u}, ZFSet.pair t (zfNat l) ∈ dig (!b) → t ∈ c) ↔
-      ∀ t ∈ tree c, t[l]? ≠ some (!b) := by
-    simp only [forall_omega, pair_mem_dig, mem_tree]
-    exact forall_congr' fun t ↦ not_imp_not.symm
-  constructor
-  · intro h1
-    obtain ⟨_, -, _, hc, he, h2⟩ := ZFSet.mem_pairSep.mp h1
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ⟨hc, h.mp h2⟩
-  · exact fun ⟨hc, h1⟩ ↦ ZFSet.mem_pairSep.mpr ⟨_, zfNat_mem_omega l, c, hc, rfl, h.mpr h1⟩
-
-/-- The cone of a node forces the digits of the node. -/
-theorem cone_forces (hc : c ∈ (split hV).P) (hw : w ∈ tree c) (hl : w[l]? = some b) :
-    ZFSet.pair (zfNat l) (co (cone (tree c) w)) ∈ forces hV b := by
-  refine (pair_mem_forces hV).mpr ⟨(cone_le hV hc hw).mem_left, fun t ht h ↦ ?_⟩
-  rw [tree_co] at ht
-  have h1 : some b = some (!b) := by
-    rcases ht.2 with ⟨r, rfl⟩ | ⟨r, rfl⟩
-    · rw [← h, ← hl, List.getElem?_append_left (List.getElem?_eq_some_iff.mp h).1]
-    · rw [← h, ← hl, List.getElem?_append_left (List.getElem?_eq_some_iff.mp hl).1]
-  simp at h1
-
-/-- Compatible conditions do not force different digits at the same place. -/
-theorem not_forces_of_compat (h : (split hV).Compat c d)
-    (hc : ZFSet.pair (zfNat l) c ∈ forces hV b) : ZFSet.pair (zfNat l) d ∉ forces hV (!b) := by
-  intro hd
-  obtain ⟨r, hr, hrc, hrd⟩ := h
-  have hrs := ((mem_split hV).mp hr).2.2
-  obtain ⟨hcP, h1⟩ := (pair_mem_forces hV).mp hc
-  obtain ⟨hdP, h2⟩ := (pair_mem_forces hV).mp hd
-  obtain ⟨t, ht, -, htl⟩ := hrs.exists_extension hrs.nil_mem (n := l + 1) (by simp)
-  have h3 := h1 t fun h ↦ ht (((split_le hV).mp hrc).2.2 h)
-  have h4 := h2 t fun h ↦ ht (((split_le hV).mp hrd).2.2 h)
-  rw [List.getElem?_eq_getElem (by omega)] at h3 h4
-  revert h3 h4
-  cases t[l] <;> cases b <;> simp
-
 end Conditions
 
-section Name
+variable {W : CTM.{u}} {Q : ForcingPoset W.carrier} {S : ZFSet.{u} → Set (List Bool)}
 
-variable {W : CTM.{u}} (h : M.carrier ⊆ W.carrier)
+/-- A definable family of splitting trees, smaller for stronger conditions. Above every
+node there is a stronger condition whose tree lies in the cone of that node. -/
+structure Presents (Q : ForcingPoset W.carrier) (S : ZFSet.{u} → Set (List Bool)) : Prop where
+  splits : ∀ ⦃p⦄, p ∈ Q.P → IsSplitting (S p)
+  mono : ∀ ⦃p q⦄, Q.Le q p → S q ⊆ S p
+  above : ∀ ⦃p⦄, p ∈ Q.P → ∀ ⦃w⦄, w ∈ S p → ∃ q, Q.Le q p ∧ S q ⊆ cone (S p) w
+  coded : ∃ R, Definable2 W.carrier R ∧ ∀ p ∈ Q.P, ∀ s, R p (en s) ↔ s ∈ S p
 
-/-- The name for the generic real. -/
-theorem exists_name : ∃ x ∈ W.carrier, IsName (split h).P x ∧ ∀ G, IsGeneric (split h) G →
-    (∀ e ∈ val G x, e ∈ ZFSet.omega) ∧
-      ∀ c ∈ G, ∀ l : ℕ, (ZFSet.pair (zfNat l) c ∈ forces h true → zfNat l ∈ val G x) ∧
-        (ZFSet.pair (zfNat l) c ∈ forces h false → zfNat l ∉ val G x) := by
-  have hsub : forces h true ⊆ ZFSet.prod ZFSet.omega (split h).P := fun z hz ↦ by
+/-- **The branch through the trees in the generic filter is untied.** -/
+theorem Presents.branch (h : Presents Q S) :
+    ∃ x F, Untied Q x F ∧ ∀ G, IsGeneric Q G → val G x ⊆ ZFSet.omega := by
+  obtain ⟨R, hR, hmem⟩ := h.coded
+  have hω : ZFSet.omega.{u} ∈ W.carrier := omega_mem
+  have hp := Q.P_mem
+  let A := ZFSet.pairSep (fun l c ↦ ∀ t ∈ ZFSet.omega.{u}, ZFSet.pair t l ∈ dig false → ¬ R c t)
+    ZFSet.omega Q.P
+  have hA : A ∈ W.carrier := by
+    have hd : dig.{u} false ∈ W.carrier := dig_mem _
+    exact pairSep_mem (by zfdef [hR]) hω hp
+  have hsub : A ⊆ ZFSet.prod ZFSet.omega Q.P := by
+    intro z hz
     obtain ⟨l, hl, c, hc, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hl, hc⟩
-  obtain ⟨x, hx, hxn, hxv⟩ := Unpredictable.exists_set_name (split h) (W := ZFSet.omega)
-    omega_mem (forces_mem h true) hsub
-  refine ⟨x, hx, hxn, fun G hG ↦ ⟨fun e he ↦ ?_, fun c hc l ↦ ⟨fun hl ↦ ?_, fun hl hx ↦ ?_⟩⟩⟩
-  · obtain ⟨c, -, hc⟩ := (hxv G hG e).mp he
-    exact (ZFSet.pair_mem_prod.mp (hsub hc)).1
-  · exact (hxv G hG _).mpr ⟨c, hc, hl⟩
-  · obtain ⟨d, hd, hdl⟩ := (hxv G hG _).mp hx
-    obtain ⟨r, hr, h1, h2⟩ := hG.directed hd hc
-    exact not_forces_of_compat h ⟨r, hG.subset hr, h1, h2⟩ hdl hl
+  have hbit {l : ℕ} {p} (hp : p ∈ Q.P) : ZFSet.pair (zfNat l) p ∈ A ↔
+      ∀ t ∈ S p, t[l]? ≠ some false := by
+    simp only [A, pair_mem_pairSep, zfNat_mem_omega, hp, true_and, forall_omega,
+      pair_mem_dig, hmem p hp]
+    exact forall_congr' fun t ↦ ⟨fun h h1 h2 ↦ h h2 h1, fun h h1 h2 ↦ h h2 h1⟩
+  obtain ⟨x, hx, hxn, hxv⟩ := Unpredictable.exists_set_name Q hω hA hsub
+  have hcone {w : List Bool} {p q} (hle : Q.Le q p) (hs : S q ⊆ cone (S p) w)
+      {G} (hG : IsGeneric Q G) (hq : q ∈ G) {l : ℕ} {b : Bool} (hb : w[l]? = some b) :
+      zfNat l ∈ val G x ↔ b := by
+    have hsame (t : List Bool) (ht : t ∈ S q) {a} (ha : t[l]? = some a) : a = b := by
+      apply Option.some.inj
+      rcases (hs ht).2 with ⟨r, rfl⟩ | ⟨r, rfl⟩
+      · rw [← ha, ← hb, List.getElem?_append_left (List.getElem?_eq_some_iff.mp ha).1]
+      · rw [← ha, ← hb, List.getElem?_append_left (List.getElem?_eq_some_iff.mp hb).1]
+    rw [hxv G hG]
+    constructor
+    · rintro ⟨d, hd, hdA⟩
+      obtain ⟨u, hu, huq, hud⟩ := hG.directed hq hd
+      have huS := h.splits (hG.subset hu)
+      obtain ⟨t, ht, -, htl⟩ := huS.exists_extension huS.nil_mem (n := l + 1) (by simp)
+      have h1 := (hbit (hG.subset hd)).mp hdA t (h.mono hud ht)
+      have h2 := hsame t (h.mono huq ht) (List.getElem?_eq_getElem (by omega : l < t.length))
+      rw [List.getElem?_eq_getElem (by omega), h2] at h1
+      cases b
+      · exact (h1 rfl).elim
+      · rfl
+    · rintro rfl
+      exact ⟨q, hq, (hbit hle.mem_left).mpr fun t ht hfalse ↦
+        Bool.false_ne_true (hsame t ht hfalse)⟩
+  have he : ext.{u} ∈ W.carrier := ext_mem
+  have hl : len.{u} ∈ W.carrier := len_mem
+  let F := ZFSet.pairSep (fun c n ↦ ∀ k ∈ ZFSet.omega.{u}, n ⊆ k →
+    ∃ t ∈ ZFSet.omega.{u}, ZFSet.pair t k ∈ len ∧ ∀ v ∈ ZFSet.omega.{u},
+      ZFSet.pair t v ∈ ext → R c v) Q.P ZFSet.omega
+  have hF : F ∈ W.carrier := pairSep_mem (by zfdef [hR]) hp hω
+  have hFi {p} (hp : p ∈ Q.P) {n : ℕ} : ZFSet.pair p (en n) ∈ F ↔
+      ∀ k ≥ n, Serves (S p) [] k := by
+    change ZFSet.pair p (zfNat n) ∈ F ↔ _
+    unfold F
+    rw [pair_mem_pairSep, and_iff_right hp,
+      and_iff_right (zfNat_mem_omega n), forall_mem_omega]
+    refine forall_congr' fun k ↦ imp_congr zfNat_subset_iff ?_
+    simp only [exists_omega, forall_omega, pair_mem_len,
+      pair_mem_ext, hmem p hp, Serves, List.nil_prefix, true_and]
+    exact exists_congr fun t ↦ and_congr_right fun _ ↦
+      ⟨fun h b ↦ h _ ⟨b, rfl⟩, fun h v ⟨b, hv⟩ ↦ hv ▸ h b⟩
+  refine ⟨x, F, ⟨hx, hxn, hF, fun p hp ↦ ?_, fun n p hp hpn l l' hl hl' hne ↦ ?_⟩,
+    fun G hG e he ↦ ?_⟩
+  · obtain ⟨K, hK⟩ := (h.splits hp).serves [] (h.splits hp).nil_mem
+    exact ⟨p, hp, .refl hp, K, (hFi hp).mpr hK⟩
+  · obtain ⟨t, ht, b, h5, h6⟩ := IsSplitting.exists_ne ((hFi hp).mp hpn) hl hl' hne
+    obtain ⟨q, hq, hs⟩ := h.above hp ht
+    obtain ⟨G, hG, hqG⟩ := exists_generic W Q hq.mem_left
+    refine ⟨G, hG, hG.upward hqG hp hq, ?_⟩
+    change ¬ (zfNat l ∈ val G x ↔ zfNat l' ∈ val G x)
+    rw [hcone hq hs hG hqG h5, hcone hq hs hG hqG h6]
+    cases b <;> simp
+  · obtain ⟨p, -, h⟩ := (hxv G hG _).mp he
+    exact (ZFSet.pair_mem_prod.mp (hsub h)).1
+
+/-- An untied name for a subset of the natural numbers must be new. -/
+theorem Presents.addsReal (h : Presents Q S) : AddsReal W Q := by
+  intro G hG
+  obtain ⟨x, F, hx, hs⟩ := h.branch
+  refine ⟨val G x, ⟨x, hx.name_mem, hx.isName, rfl⟩, fun e he ↦ hs G hG he, fun hX ↦ ?_⟩
+  have htr {H} (hH : IsGeneric Q H) := truth_eq hH hx.name_mem (check_mem Q.one_mem hX)
+    hx.isName (isName_check Q.one_mem_P _)
+  obtain ⟨p, hp, he⟩ := (htr hG).mp (val_check hG.one_mem _).symm
+  obtain ⟨q, hq, hqp, n, hn⟩ := hx.dense p (hG.subset hp)
+  have hdiff (i j : ℕ) (hi : n ≤ i) (hj : n ≤ j) (hne : i ≠ j) :
+      ¬ (i ∈ rd ℕ (val G x) ↔ j ∈ rd ℕ (val G x)) := by
+    obtain ⟨H, hH, hqH, hd⟩ := hx.split n q hq hn i j hi hj hne
+    have h1 := (htr hH).mpr ⟨p, hH.upward hqH (hG.subset hp) hqp, he⟩
+    rw [val_check hH.one_mem] at h1
+    rwa [h1] at hd
+  have h1 := hdiff n (n + 1) le_rfl (by omega) (by omega)
+  have h2 := hdiff n (n + 2) le_rfl (by omega) (by omega)
+  have h3 := hdiff (n + 1) (n + 2) (by omega) (by omega) (by omega)
+  tauto
+
+variable (h : M.carrier ⊆ W.carrier)
+
+theorem presents_split : Presents (split h) tree where
+  splits _ hp := ((mem_split h).mp hp).2.2
+  mono _ _ hle := (subset_iff ((mem_split h).mp hle.mem_right).2.1).mp ((split_le h).mp hle).2.2
+  above _ hp _ hw := ⟨_, cone_le h hp hw, by rw [tree_co]⟩
+  coded := ⟨fun c t ↦ t ∉ c, by zfdef, fun _ _ _ ↦ Iff.rfl⟩
 
 /-- **No condition ties two late values of the generic real.** -/
-theorem exists_untied_split : ∃ x F, Untied (split h) x F := by
-  obtain ⟨x, hx, hxn, hxv⟩ := exists_name h
-  have hω : ZFSet.omega.{u} ∈ W.carrier := omega_mem
-  have h1 : pre.{u} ∈ W.carrier := pre_mem
-  have h2 : ext.{u} ∈ W.carrier := ext_mem
-  have h3 : len.{u} ∈ W.carrier := len_mem
-  have h4 : en.{u} ([] : List Bool) ∈ W.carrier := trans hω (en_mem_omega _)
-  let F := ZFSet.pairSep (fun c n ↦ ∀ k ∈ ZFSet.omega.{u}, n ⊆ k → Srv c (en ([] : List Bool)) k)
-    (split h).P ZFSet.omega
-  have hF : F ∈ W.carrier := by
-    have hS : Definable3 W.carrier Srv := by unfold Srv; zfdef
-    exact pairSep_mem (by zfdef [hS]) (split h).P_mem hω
-  have hFi {c : ZFSet.{u}} {n : ℕ} : ZFSet.pair c (en n) ∈ F ↔
-      c ∈ (split h).P ∧ ∀ k ≥ n, Serves (tree c) [] k := by
-    have h5 : (∀ k ∈ ZFSet.omega.{u}, zfNat n ⊆ k → Srv c (en ([] : List Bool)) k) ↔
-        ∀ k ≥ n, Serves (tree c) [] k := by
-      simp only [forall_mem_omega, srv_iff, zfNat_subset_iff, ge_iff_le]
-    constructor
-    · intro h6
-      obtain ⟨_, hc, _, -, he, h7⟩ := ZFSet.mem_pairSep.mp h6
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      exact ⟨hc, h5.mp h7⟩
-    · exact fun ⟨hc, h6⟩ ↦ ZFSet.mem_pairSep.mpr ⟨c, hc, _, zfNat_mem_omega n, rfl, h5.mpr h6⟩
-  refine ⟨x, F, hx, hxn, hF, fun p hp ↦ ?_, fun n p hp hpn l l' hl hl' hne ↦ ?_⟩
-  · have hps := ((mem_split h).mp hp).2.2
-    obtain ⟨K, hK⟩ := hps.serves [] hps.nil_mem
-    exact ⟨p, hp, .refl hp, K, hFi.mpr ⟨hp, hK⟩⟩
-  · obtain ⟨t, ht, b, h5, h6⟩ := IsSplitting.exists_ne (hFi.mp hpn).2 hl hl' hne
-    have hr := cone_le h hp ht
-    obtain ⟨G, hG, hrG⟩ := exists_generic W (split h) hr.mem_left
-    have h7 := (hxv G hG).2 _ hrG l
-    have h8 := (hxv G hG).2 _ hrG l'
-    refine ⟨G, hG, hG.upward hrG hp hr, fun h9 ↦ ?_⟩
-    have h10 : zfNat l ∈ val G x ↔ zfNat l' ∈ val G x := h9
-    cases b
-    · exact h7.2 (cone_forces h hp ht h5) (h10.mpr (h8.1 (cone_forces h hp ht h6)))
-    · exact h8.2 (cone_forces h hp ht h6) (h10.mp (h7.1 (cone_forces h hp ht h5)))
+theorem exists_untied_split : ∃ x F, Untied (split h) x F :=
+  let ⟨x, F, hx, _⟩ := (presents_split h).branch
+  ⟨x, F, hx⟩
 
 /-- **Forcing with splitting trees catches the partial functions copying its generic real.** -/
 theorem catching_split : Catching W (split h) :=
@@ -182,37 +191,7 @@ theorem catching_split : Catching W (split h) :=
   hU.catching (split_finitelyMeeting h).meeting
 
 /-- **The generic real is new.** -/
-theorem addsReal_split : AddsReal W (split h) := by
-  intro H hH
-  obtain ⟨x, hx, hxn, hxv⟩ := exists_name h
-  obtain ⟨hxω, hxv⟩ := hxv H hH
-  refine ⟨val H x, ⟨x, hx, hxn, rfl⟩, fun e he ↦ hxω e he, fun hX ↦ ?_⟩
-  have h1 := forces_mem h true
-  have h2 := forces_mem h false
-  have hω : ZFSet.omega.{u} ∈ W.carrier := omega_mem
-  generalize hXx : val H x = X at hX hxv
-  let D := ZFSet.sep (fun c ↦ ∃ l ∈ ZFSet.omega.{u}, (ZFSet.pair l c ∈ forces h true ∧ l ∉ X) ∨
-    (ZFSet.pair l c ∈ forces h false ∧ l ∈ X)) (split h).P
-  have hD : D ∈ W.carrier := sep_mem_of_definable (by zfdef) (split h).P_mem
-  obtain ⟨c, hcH, hcD⟩ := hH.meets_dense D hD fun p hp ↦ by
-    have hps := ((mem_split h).mp hp).2.2
-    obtain ⟨l, hl⟩ := hps.serves [] hps.nil_mem
-    obtain ⟨t, -, htl, ht⟩ := hl l le_rfl
-    have h3 (b : Bool) : (t ++ [b])[l]? = some b := by simp [← htl]
-    by_cases hlX : zfNat l ∈ X
-    · have h4 := cone_le h hp (ht false)
-      exact ⟨_, ZFSet.mem_sep.mpr ⟨h4.mem_left, _, zfNat_mem_omega l,
-        .inr ⟨cone_forces h hp (ht false) (h3 false), hlX⟩⟩, h4⟩
-    · have h4 := cone_le h hp (ht true)
-      exact ⟨_, ZFSet.mem_sep.mpr ⟨h4.mem_left, _, zfNat_mem_omega l,
-        .inl ⟨cone_forces h hp (ht true) (h3 true), hlX⟩⟩, h4⟩
-  obtain ⟨-, l, hl, h3⟩ := ZFSet.mem_sep.mp hcD
-  obtain ⟨l, rfl⟩ := mem_omega_iff.mp hl
-  rcases h3 with ⟨h3, h4⟩ | ⟨h3, h4⟩
-  · exact h4 ((hxv c hcH l).1 h3)
-  · exact (hxv c hcH l).2 h3 h4
-
-end Name
+theorem addsReal_split : AddsReal W (split h) := (presents_split h).addsReal
 
 /-- The iterand catches the partial functions copying its generic real. -/
 theorem supplies_split_catching : Supplies (splitSpec M) Catching :=

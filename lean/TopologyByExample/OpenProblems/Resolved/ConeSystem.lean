@@ -24,7 +24,8 @@ contains the combinatorial part: a sequence in a countable cone system has a con
 subsequence, and if it converges to a point of too large rank, one can add a new limit point.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. Codex (OpenAI's AI model) generalised the cone insertion argument
+under the direction of David R. MacIver.
 -/
 
 
@@ -310,6 +311,76 @@ theorem Cones.exists_adm (h : Cones X R rk) : ∃ x, Adm X R rk x ∅ 0 := by
   exact ⟨t, ht, h0, fun _ h ↦ h.elim, fun _ _ ↦ (cov_empty _).mono fun _ _ hy ↦ hy.1.elim,
     fun _ h ↦ h.elim, fun _ _ _ _ ↦ (cov_empty _).mono fun _ _ hy ↦ hy.2.elim, Or.inl rfl⟩
 
+/-- Insert one cone containing a family of candidates. Only finitely many candidates
+may use any bounded number of tests for agreement with the reference point. -/
+theorem Cones.exists_adm_family (h : Cones X R rk) {x : P} (hx : x ∈ X)
+    {ε : Ordinal.{0}} (hxε : ε + 1 < rk x) {e : ℕ → P} (he : X = range e)
+    {ι : Type} (c : ι → P) (d : ι → ℕ) (hfin : ∀ i, {k | d k ≤ i}.Finite)
+    (hsX : ∀ k, c k ∈ X) (hcrk : ∀ k, rk (c k) < ε + 1)
+    (hc : ∀ k, R (c k) x ∧ ∀ i < d k, (R (c k) (e i) ↔ R x (e i)))
+    {A : Set P} (hA : A ⊆ range c) (hlim : RankLim rk A ε) :
+    ∃ W, Adm X R rk x W (ε + 1) ∧ range c ⊆ W := by
+  have heX (i) : e i ∈ X := he ▸ mem_range_self i
+  let B (k : ι) : Set P := {y | R y (c k) ∧ R y x ∧ ∀ i < d k, (R y (e i) ↔ R x (e i))}
+  let W : Set P := {y | y ∈ X ∧ ∃ k, y ∈ B k}
+  have hcW (k) : c k ∈ W := ⟨hsX k, k, h.refl _ (hsX k), (hc k).1, (hc k).2⟩
+  -- the traces of the sets `B k` on cones
+  have hB {q : P} (hq : q ∈ X) (k : ι) (hqk : q ∈ B k) :
+      Cov X R rk (rk q) {y | R y q ∧ y ∉ B k} := by
+    have h1 (i : ℕ) : Cov X R rk (rk q) {y | R y q ∧ i < d k ∧ ¬ (R y (e i) ↔ R x (e i))} := by
+      by_cases hik : i < d k
+      · have h2 := hqk.2.2 i hik
+        by_cases hxi : R x (e i)
+        · exact (h.diff q hq _ (heX i) (h2.2 hxi)).mono fun y _ hy ↦
+            ⟨hy.1, fun h3 ↦ hy.2.2 (iff_of_true h3 hxi)⟩
+        · exact (h.inter q hq _ (heX i) fun h3 ↦ hxi (h2.1 h3)).mono fun y _ hy ↦
+            ⟨hy.1, by_contra fun h3 ↦ hy.2.2 (iff_of_false h3 hxi)⟩
+      · exact (cov_empty _).mono fun y _ hy ↦ (hik hy.2.1).elim
+    refine (((h.diff q hq _ (hsX k) hqk.1).union (h.diff q hq x hx hqk.2.1)).union
+      (cov_iUnion (finite_Iio (d k)) fun i _ ↦ h1 i)).mono fun y _ hy ↦ ?_
+    by_contra hy'
+    simp only [mem_union, mem_ofPred_eq, mem_iUnion, not_or, not_and, not_not, not_exists] at hy'
+    exact hy.2 ⟨hy'.1.1 hy.1, hy'.1.2 hy.1, fun i hi ↦ hy'.2 i hi hy.1 hi⟩
+  have hB' {q : P} (hq : q ∈ X) (k : ι) (hqk : q ∉ B k) :
+      Cov X R rk (rk q) {y | R y q ∧ y ∈ B k} := by
+    by_cases h1 : R q (c k)
+    · by_cases h2 : R q x
+      · obtain ⟨i, hi, h3⟩ : ∃ i < d k, ¬ (R q (e i) ↔ R x (e i)) := by
+          by_contra! h3
+          exact hqk ⟨h1, h2, h3⟩
+        by_cases hxi : R x (e i)
+        · exact (h.inter q hq _ (heX i) fun h4 ↦ h3 (iff_of_true h4 hxi)).mono fun y _ hy ↦
+            ⟨hy.1, (hy.2.2.2 i hi).2 hxi⟩
+        · exact (h.diff q hq _ (heX i) (by_contra fun h4 ↦ h3 (iff_of_false h4 hxi))).mono
+            fun y _ hy ↦ ⟨hy.1, fun h4 ↦ hxi ((hy.2.2.2 i hi).1 h4)⟩
+      · exact (h.inter q hq x hx h2).mono fun y _ hy ↦ ⟨hy.1, hy.2.2.1⟩
+    · exact (h.inter q hq _ (hsX k) h1).mono fun y _ hy ↦ ⟨hy.1, hy.2.1⟩
+  refine ⟨W, ⟨hx, hxε, ?_, ?_, ?_, ?_, ?_⟩, ?_⟩
+  · rintro y ⟨hy, k, hyk⟩
+    refine ⟨hy, hyk.2.1, ?_⟩
+    by_cases hyc : y = c k
+    · exact hyc ▸ hcrk k
+    · exact (h.lt _ (hsX k) y hy hyk.1 hyc).trans (hcrk k)
+  · intro q hq
+    obtain ⟨i, rfl⟩ := he ▸ hq
+    refine ⟨c '' {k | d k ≤ i}, (hfin i).image _, ?_, ?_, ?_⟩
+    · rintro _ ⟨k, -, rfl⟩
+      exact hsX k
+    · rintro _ ⟨k, -, rfl⟩
+      exact hcrk k
+    · rintro y - ⟨⟨-, k, hyk⟩, hy⟩
+      exact ⟨c k, ⟨k, not_lt.1 (fun hik ↦ hy (hyk.2.2 i hik)), rfl⟩, hyk.1⟩
+  · rintro q ⟨hq, k, hqk⟩
+    exact (hB hq k hqk).mono fun y hyX hy ↦ ⟨hy.1, fun h1 ↦ hy.2 ⟨hyX, k, h1⟩⟩
+  · intro q hq hqW hxq
+    obtain ⟨i, hi⟩ : q ∈ range e := he ▸ hq
+    refine (cov_iUnion (hfin i) fun k _ ↦ hB' hq k fun h1 ↦ hqW ⟨hq, k, h1⟩).mono ?_
+    rintro y - ⟨hyq, -, k, hyk⟩
+    refine mem_iUnion₂.2 ⟨k, show d k ≤ i from not_lt.1 (fun hik ↦ hxq ?_), hyq, hyk⟩
+    exact hi ▸ (hyk.2.2 i hik).1 (hi.symm ▸ hyq)
+  · exact Or.inr ⟨ε, A, rfl, hA.trans (range_subset_iff.2 hcW), hlim⟩
+  · exact range_subset_iff.2 hcW
+
 /-- A sequence converging to a point of too large rank gets a new limit. -/
 theorem Cones.exists_adm_seq (h : Cones X R rk) (hX : X.Countable) {x : P} (hx : x ∈ X)
     {ε : Ordinal.{0}} (hxε : ε + 1 < rk x) {s : ℕ → P} (hs : Function.Injective s)
@@ -328,70 +399,14 @@ theorem Cones.exists_adm_seq (h : Cones X R rk) (hX : X.Countable) {x : P} (hx :
   let c (k : ℕ) : P := s (φ k)
   have hcrk (k) : rk (c k) < ε + 1 :=
     Order.lt_succ_iff.2 (hlim.2.1 _ (mem_range_self _))
-  let B (k : ℕ) : Set P := {y | R y (c k) ∧ R y x ∧ ∀ i < k, (R y (e i) ↔ R x (e i))}
-  let W : Set P := {y | y ∈ X ∧ ∃ k, y ∈ B k}
-  have hcW (k) : c k ∈ W := ⟨hsX _, k, h.refl _ (hsX _), (hφs k).1, (hφs k).2⟩
-  -- the traces of the sets `B k` on cones
-  have hB {q : P} (hq : q ∈ X) (k : ℕ) (hqk : q ∈ B k) :
-      Cov X R rk (rk q) {y | R y q ∧ y ∉ B k} := by
-    have h1 (i : ℕ) : Cov X R rk (rk q) {y | R y q ∧ i < k ∧ ¬ (R y (e i) ↔ R x (e i))} := by
-      by_cases hik : i < k
-      · have h2 := hqk.2.2 i hik
-        by_cases hxi : R x (e i)
-        · exact (h.diff q hq _ (heX i) (h2.2 hxi)).mono fun y _ hy ↦
-            ⟨hy.1, fun h3 ↦ hy.2.2 (iff_of_true h3 hxi)⟩
-        · exact (h.inter q hq _ (heX i) fun h3 ↦ hxi (h2.1 h3)).mono fun y _ hy ↦
-            ⟨hy.1, by_contra fun h3 ↦ hy.2.2 (iff_of_false h3 hxi)⟩
-      · exact (cov_empty _).mono fun y _ hy ↦ (hik hy.2.1).elim
-    refine (((h.diff q hq _ (hsX _) hqk.1).union (h.diff q hq x hx hqk.2.1)).union
-      (cov_iUnion (finite_Iio k) fun i _ ↦ h1 i)).mono fun y _ hy ↦ ?_
-    by_contra hy'
-    simp only [mem_union, mem_ofPred_eq, mem_iUnion, not_or, not_and, not_not, not_exists] at hy'
-    exact hy.2 ⟨hy'.1.1 hy.1, hy'.1.2 hy.1, fun i hi ↦ hy'.2 i hi hy.1 hi⟩
-  have hB' {q : P} (hq : q ∈ X) (k : ℕ) (hqk : q ∉ B k) :
-      Cov X R rk (rk q) {y | R y q ∧ y ∈ B k} := by
-    by_cases h1 : R q (c k)
-    · by_cases h2 : R q x
-      · obtain ⟨i, hi, h3⟩ : ∃ i < k, ¬ (R q (e i) ↔ R x (e i)) := by
-          by_contra! h3
-          exact hqk ⟨h1, h2, h3⟩
-        by_cases hxi : R x (e i)
-        · exact (h.inter q hq _ (heX i) fun h4 ↦ h3 (iff_of_true h4 hxi)).mono fun y _ hy ↦
-            ⟨hy.1, (hy.2.2.2 i hi).2 hxi⟩
-        · exact (h.diff q hq _ (heX i) (by_contra fun h4 ↦ h3 (iff_of_false h4 hxi))).mono
-            fun y _ hy ↦ ⟨hy.1, fun h4 ↦ hxi ((hy.2.2.2 i hi).1 h4)⟩
-      · exact (h.inter q hq x hx h2).mono fun y _ hy ↦ ⟨hy.1, hy.2.2.1⟩
-    · exact (h.inter q hq _ (hsX _) h1).mono fun y _ hy ↦ ⟨hy.1, hy.2.1⟩
-  refine ⟨W, ⟨hx, hxε, ?_, ?_, ?_, ?_, ?_⟩, ?_⟩
-  · rintro y ⟨hy, k, hyk⟩
-    refine ⟨hy, hyk.2.1, ?_⟩
-    by_cases hyc : y = c k
-    · exact hyc ▸ hcrk k
-    · exact (h.lt _ (hsX _) y hy hyk.1 hyc).trans (hcrk k)
-  · intro q hq
-    obtain ⟨i, rfl⟩ := he ▸ hq
-    refine ⟨c '' Iic i, (finite_Iic i).image _, ?_, ?_, ?_⟩
-    · rintro _ ⟨k, -, rfl⟩
-      exact hsX _
-    · rintro _ ⟨k, -, rfl⟩
-      exact hcrk k
-    · rintro y - ⟨⟨-, k, hyk⟩, hy⟩
-      exact ⟨c k, ⟨k, mem_Iic.2 (not_lt.1 fun hik ↦ hy (hyk.2.2 i hik)), rfl⟩, hyk.1⟩
-  · rintro q ⟨hq, k, hqk⟩
-    exact (hB hq k hqk).mono fun y hyX hy ↦ ⟨hy.1, fun h1 ↦ hy.2 ⟨hyX, k, h1⟩⟩
-  · intro q hq hqW hxq
-    obtain ⟨i, hi⟩ : q ∈ range e := he ▸ hq
-    refine (cov_iUnion (finite_Iic i) fun k _ ↦ hB' hq k fun h1 ↦ hqW ⟨hq, k, h1⟩).mono ?_
-    rintro y - ⟨hyq, -, k, hyk⟩
-    refine mem_iUnion₂.2 ⟨k, mem_Iic.2 (not_lt.1 fun hik ↦ hxq ?_), hyq, hyk⟩
-    exact hi ▸ (hyk.2.2 i hik).1 (hi.symm ▸ hyq)
-  · refine Or.inr ⟨ε, range c, rfl, range_subset_iff.2 hcW, hlim.subset ?_ ?_⟩
-    · rintro _ ⟨k, rfl⟩
-      exact mem_range_self _
-    · exact infinite_range_of_injective (hs.comp hφ.injective)
-  · refine (infinite_range_of_injective (hs.comp hφ.injective)).mono ?_
-    rintro _ ⟨k, rfl⟩
-    exact ⟨hcW k, mem_range_self _⟩
+  have hlim' : RankLim rk (range c) ε :=
+    hlim.subset (range_subset_iff.2 fun _ ↦ mem_range_self _)
+      (infinite_range_of_injective (hs.comp hφ.injective))
+  obtain ⟨W, hW, hcW⟩ := h.exists_adm_family hx hxε he c id (fun i ↦ finite_Iic i)
+    (fun _ ↦ hsX _) hcrk hφs subset_rfl hlim'
+  refine ⟨W, hW, hlim'.1.mono ?_⟩
+  rintro _ ⟨k, rfl⟩
+  exact ⟨hcW (mem_range_self _), mem_range_self _⟩
 
 /-- The step of the recursion: after adding one point, the set `S` has a limit of the right rank. -/
 theorem Cones.exists_step (h : Cones X R rk) (hX : X.Countable) {S : Set P} (hSX : S ⊆ X)

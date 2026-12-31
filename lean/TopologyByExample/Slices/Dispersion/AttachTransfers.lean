@@ -9,7 +9,7 @@ public import TopologyByExample.Slices.Dispersion.AttachTail
 public import TopologyByExample.Slices.Dispersion.TailStructure
 public import TopologyByExample.Theorems.LocalHomotopy
 import all TopologyByExample.Theorems.LocalHomotopy
-import all TopologyByExample.Theorems.PolishSpacesOperators
+import TopologyByExample.Theorems.PuncturedProducts
 
 /-!
 # Semilocal contractibility and punctures after attachment
@@ -73,10 +73,7 @@ theorem preconnected_puncture [PreconnectedSpace X] [PreconnectedSpace Y] [Nontr
     (hc : IsPreconnected S) (hs : S.Nontrivial) (p : Attach S a) :
     IsPreconnected ({p}ᶜ : Set (Attach S a)) := by
   obtain ⟨x, hx, hn⟩ := hs.exists_ne (proj p)
-  obtain ⟨y, hy⟩ := exists_ne a
-  have hp := isPreconnected_prod_diff_singleton hc isPreconnected_univ
-    (hs.exists_ne x).choose_spec.1 hx (hs.exists_ne x).choose_spec.2
-    (mem_univ y) (mem_univ a) hy p.val
+  have hp := isPreconnected_prod_sdiff_singleton hc isPreconnected_univ hs nontrivial_univ p.val
   let g (b : X) := (b, a)
   let V := {b : X | g b ≠ p.val}
   have hv : IsPreconnected V := by

@@ -10,6 +10,7 @@ import all TopologyByExample.Spaces.RigidBouquetPlane
 import all TopologyByExample.Theorems.RigidRetraction
 import TopologyByExample.Operators.Sum
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.SpecializingRetractions
 
 /-!
 # Local connectedness after attaching finite chains
@@ -39,17 +40,6 @@ private theorem specializes_retract (z : Space X) : z ⤳ includeBase (retract z
   | base _ => exact specializes_refl _
   | node n i => exact node_specializes_base n i
 
-private theorem preconnected_preimage {S : Set X} (h : IsPreconnected S) :
-    IsPreconnected (retract ⁻¹' S) := by
-  apply isPreconnected_closed_iff.mpr
-  rintro A B ha hb hcov ⟨a, has, ha'⟩ ⟨b, hbs, hb'⟩
-  obtain ⟨x, hx, hxa, hxb⟩ := isPreconnected_closed_iff.mp h _ _
-    (ha.preimage continuous_includeBase) (hb.preimage continuous_includeBase)
-    (fun x hx ↦ hcov (show includeBase x ∈ retract ⁻¹' S from hx))
-    ⟨retract a, has, (specializes_retract a).mem_closed ha ha'⟩
-    ⟨retract b, hbs, (specializes_retract b).mem_closed hb hb'⟩
-  exact ⟨includeBase x, hx, hxa, hxb⟩
-
 /-- Connected neighbourhoods lift over the base, and at a node the upward
 tail of its chain is a connected open neighbourhood. -/
 theorem locallyConnectedSpace [LocallyConnectedSpace X] : LocallyConnectedSpace (Space X) := by
@@ -61,7 +51,8 @@ theorem locallyConnectedSpace [LocallyConnectedSpace X] : LocallyConnectedSpace 
     obtain ⟨S, hSW, ho, hx, hc⟩ := locallyConnectedSpace_iff_subsets_isOpen_isConnected.mp
       (inferInstance : LocallyConnectedSpace X) x _ (hW.1.mem_nhds hz)
     exact ⟨retract ⁻¹' S, (ho.preimage continuous_retract).mem_nhds hx,
-      preconnected_preimage hc.isPreconnected,
+      isPreconnected_preimage_of_specializes continuous_includeBase (fun _ ↦ rfl)
+        specializes_retract hc.isPreconnected,
       fun a ha ↦ hWU ((specializes_retract a).mem_open hW (hSW ha))⟩
   | node n i =>
     have hi : node n i ∈ (node n : Fin (n + 1) → Space X) '' Ici i :=

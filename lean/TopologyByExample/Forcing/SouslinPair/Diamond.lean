@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.Cohen.Poset
 public import TopologyByExample.Forcing.Poset.Product
 public import TopologyByExample.Forcing.Souslin.Poset
 import TopologyByExample.Forcing.Definability.Choice
-import TopologyByExample.Forcing.SouslinPair.Coherent
-import TopologyByExample.Forcing.SouslinPair.Doubling
+public import TopologyByExample.Forcing.SouslinPair.Coherent
+public import TopologyByExample.Forcing.SouslinPair.Doubling
 
 /-!
 # Two Souslin trees with a ccc product
@@ -41,21 +41,26 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {W : ZFSet.{u}}
 
 /-- Choice of the even or the odd half: an injection of the countable ordinals which
 sends each index to the corresponding even ordinal or to its successor. -/
-private structure Track (M : Set ZFSet.{u}) [TransitiveModel M] (h : ZFSet.{u} → ZFSet.{u}) :
+structure Track (M : Set ZFSet.{u}) [TransitiveModel M] (h : ZFSet.{u} → ZFSet.{u}) :
     Prop where
+  /-- The graph belongs to the model. -/
   graph : ∃ g ∈ M, ∀ ξ ∈ aleph1In M, ∀ η, ZFSet.pair ξ η ∈ g ↔ η = h ξ
+  /-- The entry selected at each index. -/
   cases : ∀ α, h α = double M α ∨ h α = insert (double M α) (double M α)
 
-private theorem Track.lt {h} (H : Track M h) (hα : α ∈ aleph1In M) (hξ : ξ ∈ α) :
+/-- The selected entry lies below the doubling of any greater index. -/
+theorem Track.lt {h} (H : Track M h) (hα : α ∈ aleph1In M) (hξ : ξ ∈ α) :
     h ξ ∈ double M α := by
   rcases H.cases ξ with he | he <;> rw [he]
   · exact double_lt hα hξ
   exact succ_double_lt hα hξ
 
-private theorem track_even : Track M (double M) :=
+/-- Reading the even entries. -/
+theorem track_even : Track M (double M) :=
   ⟨⟨_, doubleGraph_mem, fun _ hξ _ ↦ mem_doubleGraph hξ⟩, fun _ ↦ Or.inl rfl⟩
 
-private theorem track_odd : Track M (fun α ↦ insert (double M α) (double M α)) := by
+/-- Reading the odd entries. -/
+theorem track_odd : Track M (fun α ↦ insert (double M α) (double M α)) := by
   have ht := TransitiveModel.trans (M := M)
   have hn := TransitiveModel.nonempty (M := M)
   have h1 := aleph1In_mem (M := M)
@@ -74,15 +79,16 @@ private theorem track_odd : Track M (fun α ↦ insert (double M α) (double M �
     (mem_doubleGraph hξ).mpr rfl, rfl⟩
 
 /-- The first sequence is read off from the second along the function `h`. -/
-private def Proj (h : ZFSet.{u} → ZFSet.{u}) (s w : ZFSet.{u}) : Prop :=
+@[expose] def Proj (h : ZFSet.{u} → ZFSet.{u}) (s w : ZFSet.{u}) : Prop :=
   ∀ ξ b, ZFSet.pair ξ b ∈ s → ZFSet.pair (h ξ) b ∈ w
 
 /-- The first sequence is part of the half of the second selected by `h`. -/
-private def Lies (M : Set ZFSet.{u}) [TransitiveModel M] (h : ZFSet.{u} → ZFSet.{u})
+@[expose] def Lies (M : Set ZFSet.{u}) [TransitiveModel M] (h : ZFSet.{u} → ZFSet.{u})
     (s w : ZFSet.{u}) : Prop :=
   ∃ γ ∈ aleph1In M, ∃ α ∈ aleph1In M, α ⊆ γ ∧ Bin (double M γ) w ∧ Bin α s ∧ Proj h s w
 
-private theorem lies_def {h} (H : Track M h) : Definable2 M (Lies M h) := by
+/-- Lying along a chosen half is definable. -/
+theorem lies_def {h} (H : Track M h) : Definable2 M (Lies M h) := by
   have ht := TransitiveModel.trans (M := M)
   have hn := TransitiveModel.nonempty (M := M)
   have h1 := aleph1In_mem (M := M)
@@ -115,7 +121,8 @@ private theorem lies_def {h} (H : Track M h) : Definable2 M (Lies M h) := by
   exact ⟨ξ, hξ1, b, hb', _, isOrdinal_aleph1In.isTransitive.mem_trans (H.lt hα hξ)
     (double_mem hα), rfl, (hgm ξ hξ1 _).mpr rfl, hp ξ b hz⟩
 
-private theorem exists_half {h} (H : Track M h) (hα : α ∈ aleph1In M) (hw : w ∈ M)
+/-- A node of even length determines a sequence of half its length. -/
+theorem exists_half {h} (H : Track M h) (hα : α ∈ aleph1In M) (hw : w ∈ M)
     (hb : Bin (double M α) w) : ∃ s ∈ M, Bin α s ∧ Proj h s w := by
   have ht := TransitiveModel.trans (M := M)
   have hn := TransitiveModel.nonempty (M := M)
@@ -142,7 +149,8 @@ private theorem exists_half {h} (H : Track M h) (hα : α ∈ aleph1In M) (hw : 
     ho.isTransitive.mem_trans hl (double_mem hα),
     (hgm ξ (ho.isTransitive.mem_trans hξ hα) _).mpr rfl, hz⟩⟩
 
-private theorem proj_subset {h} (hs : Bin α s) (ht : Bin β t) (hx : Bin γ x) (hαβ : α ⊆ β)
+/-- Projection preserves the initial segment relation. -/
+theorem proj_subset {h} (hs : Bin α s) (ht : Bin β t) (hx : Bin γ x) (hαβ : α ⊆ β)
     (hsw : Proj h s w) (htx : Proj h t x) (hwx : w ⊆ x) : s ⊆ t := by
   intro z hz
   obtain ⟨ξ, hξ, b, -, rfl⟩ := hs.cases hz
@@ -165,7 +173,7 @@ private theorem mem_halves {h} : s ∈ halves M h W ↔ s ∈ M ∧ ∃ w ∈ W,
     ⟨⟨hs, h.elim fun _ h ↦ h.2.imp fun _ h ↦ ⟨h.1, h.2.2.2.1⟩⟩, w, hw, h⟩⟩
 
 /-- Restriction of a node of a normal tree. -/
-private theorem NormalTree.cut (hT : NormalTree (aleph1In M) W) (hw : w ∈ W) (hb : Bin β w)
+theorem NormalTree.cut (hT : NormalTree (aleph1In M) W) (hw : w ∈ W) (hb : Bin β w)
     (hβ : β ∈ aleph1In M) (h : α ⊆ β) (hα : α ∈ aleph1In M) :
     restrictBin w α ∈ W ∧ Bin α (restrictBin w α) := by
   have ho := isOrdinal_aleph1In (M := M)
@@ -176,7 +184,7 @@ private theorem NormalTree.cut (hT : NormalTree (aleph1In M) W) (hw : w ∈ W) (
   exact (ZFSet.mem_irrefl _ (h h')).elim
 
 /-- Extension of a node of a normal tree. -/
-private theorem NormalTree.extend (hT : NormalTree (aleph1In M) W) (hw : w ∈ W) (hb : Bin α w)
+theorem NormalTree.extend (hT : NormalTree (aleph1In M) W) (hw : w ∈ W) (hb : Bin α w)
     (hβ : β ∈ aleph1In M) (h : α ⊆ β) : ∃ x ∈ W, Bin β x ∧ w ⊆ x := by
   obtain ⟨x, hx, hd, hwx⟩ := hT.2.2.2.2 w hw β hβ (hb.dom_eq.symm ▸ h)
   obtain ⟨γ, -, hγ⟩ := hT.1 x hx

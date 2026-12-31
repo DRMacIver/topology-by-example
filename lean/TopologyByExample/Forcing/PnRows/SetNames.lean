@@ -122,10 +122,8 @@ theorem exists_lower (B : Book M) {α ζ : ZFSet.{u}} (hα : α ∈ aleph2In M.c
 /-- Two iterations with the same values of the bookkeeping function below a stage have the same
 stage. -/
 theorem poset_congr {B B' : Book M} {α : ZFSet.{u}} (hα : B.Index α)
-    (h : ∀ β ∈ α, apply B'.f β = apply B.f β) : B'.poset hα = B.poset hα := by
-  have h := fsIterLe_congr hα h
-  dsimp only [poset, fsIterPoset]
-  congr 1
+    (h : ∀ β ∈ α, apply B'.f β = apply B.f β) : B'.poset hα = B.poset hα :=
+  ForcingPoset.ext rfl (fsIterLe_congr hα h) rfl
 
 /-- **Forcing first-order statements about named relations.** The conditions which force a statement
 about two named relations and a member of the ground model form a set of the ground model. -/

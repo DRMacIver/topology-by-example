@@ -1,0 +1,12 @@
+problem_id: TBE-OP-0400
+resolution: proved
+date: "2026-12-29"
+contributor: Vadim
+agent: Codex
+model: GPT-6.2 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HomogeneousCompacta.op0400_proved
+points: 180
+notes: >-
+  A well-founded exception-term construction gives a pointed splitting space for every point of every nonempty zero-dimensional compact Hausdorff space. Countably many levels of their products give a homogeneous compactum with the given space as a direct factor. The cofactor is also zero-dimensional.
+  Mathematical construction developed with ChatGPT (GPT-6.3 Astra);
+  Lean formalization with Codex (GPT-6.2), under Vadim's direction.

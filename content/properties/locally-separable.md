@@ -1,6 +1,6 @@
 ---
 name: "Locally separable"
-role: secondary
+role: main
 counted: false
 lean: TopologyByExample.LocallySeparableSpace X
 lean_invariant: TopologyByExample.LocallySeparableSpace.invariant

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4719
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeakSymmetry.not_nowhere_weakly_symmetric
+forcing_declaration: TopologyByExample.Forcing.continuumGeAlephOmegaIndependentOfZFC
+points: 10
+notes: >-
+  If the continuum is at least aleph-omega, every finite colouring of the real line has a
+  point of weak symmetric continuity. Otherwise assign a positive rational exclusion radius
+  at each point. An induction on finite configurations and a cardinal pigeonhole argument
+  yield too many pairwise distinct colours. This gives the negative side. Existence in a
+  different model remains open here.

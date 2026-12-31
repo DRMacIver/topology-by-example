@@ -20,10 +20,12 @@ the members which have a common point with `c`, and whose finite sets are incomp
 `c`, form a wide family. For the proof we take a member outside a countable elementary submodel,
 split its nodes into `n + 1` sequences of separated nodes, find for each of them a member with a
 point there such that the finite sets are pairwise incomparable, and reflect the `n + 1` members to
-the submodel by the tightness for sequences which are `n + 1` times as long.
+the submodel by the tightness for sequences which are `n + 1` times as long. The same argument
+works for a thin relation if a second thin relation bounds its predecessors by `d`. In this case
+we reflect `n * d + 1` members whose finite sets are pairwise free for the second relation.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -41,6 +43,18 @@ structure IsCopyData (V : Set ZFSet.{u}) [TransitiveModel V] (S T R : ZFSet.{u})
   nodes : IsSplittingNodes V S
   tree : IsThinTree V T R
   tight : ∀ b ∈ aleph1In V, IsTight V Seqs (objects V S b) (lefts V S b) (rights V S b)
+
+/-- Data for the common point argument with two thin relations. -/
+structure IsCopySystem (V : Set ZFSet.{u}) [TransitiveModel V] (S T R : ZFSet.{u}) : Prop where
+  nodes : IsSplittingNodes V S
+  tree : IsThinRelation V T R
+  tight : ∀ b ∈ aleph1In V, IsTight V Seqs (objects V S b) (lefts V S b) (rights V S b)
+  bound : ∃ R' d, IsThinRelation V T R' ∧ BoundsPredecessors T R R' d
+
+/-- On a tree take the same order for both relations. -/
+theorem IsCopyData.system {V : Set ZFSet.{u}} [TransitiveModel V] {S T R : ZFSet.{u}}
+    (h : IsCopyData V S T R) : IsCopySystem V S T R :=
+  ⟨h.nodes, h.tree.thinRelation, h.tight, R, 1, h.tree.thinRelation, h.tree.boundsPredecessors⟩
 
 /-- A family of pairs of a triple over the stem `(b, v)` and a subset of `T` with at most `n`
 elements. -/
@@ -125,16 +139,16 @@ private theorem exists_raises (hS : IsSplittingNodes V S) (hb : b ∈ aleph1In V
     have h1 k l := hs' k l x ((mem_finSets.mp hg).1 hx) (.inl (hgd x hx))
     exact ⟨x, hx, fun h'' ↦ h' ((h1 j i).symm.trans (h''.trans (h1 j' i')))⟩
 
-namespace IsCopyData
+namespace IsCopySystem
 
 /-- The approximation system over `b`. -/
-theorem approx (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V) :
+theorem approx (hD : IsCopySystem V S T R) (hb : b ∈ aleph1In V) :
     IsApprox V Seqs (objects V S b) (listing V S b) (lefts V S b) (rights V S b) :=
   isApprox hD.nodes.mem (TransitiveModel.trans aleph1In_mem hb) hD.nodes.coherent
 
 section Definable
 
-variable (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V)
+variable (hD : IsCopySystem V S T R) (hb : b ∈ aleph1In V)
 include hD hb
 
 private theorem definable_meets (hv : v ∈ V) : Definable2 V (Meets V S b v) := by
@@ -175,20 +189,19 @@ theorem definable_partFits (m j : ℕ) : Definable2 V (PartFits V S T b m j) := 
   generalize tup m (fun i ↦ j * m + i) = σ at ht
   zfdef [hL]
 
-theorem definable_freeSnd : Definable2 V (FreeSnd V S T R b) := by
+theorem definable_freeSnd {Q : ZFSet.{u}} (hQ : Q ∈ V) : Definable2 V (FreeSnd V S T Q b) := by
   have hO := (hD.approx hb).obj_mem
   have hP := powersetIn_mem hD.tree.mem
-  have hR := hD.tree.rel_mem
   unfold FreeSnd Free
   zfdef
 
 end Definable
 
 /-- The set of ordinals and elements of the tree. -/
-private theorem base_mem (hD : IsCopyData V S T R) : aleph1In V ∪ T ∈ V :=
+private theorem base_mem (hD : IsCopySystem V S T R) : aleph1In V ∪ T ∈ V :=
   union_mem aleph1In_mem hD.tree.mem
 
-private theorem sub_base (hD : IsCopyData V S T R)
+private theorem sub_base (hD : IsCopySystem V S T R)
     (hF : F ⊆ ZFSet.prod (objects V S b) (powersetIn V T)) :
     F ⊆ ZFSet.prod (ZFSet.prod (aleph1In V ∪ T) (ZFSet.prod Seqs (finSets V)))
       (powersetIn V (aleph1In V ∪ T)) := fun x hx ↦ by
@@ -201,7 +214,7 @@ private theorem sub_base (hD : IsCopyData V S T R)
       ZFSet.mem_union.mpr (.inr (hρT h))⟩⟩
 
 /-- Sections with a member avoiding a submodel are wide. -/
-theorem exists_wide_code (hD : IsCopyData V S T R) (hFV : F ∈ V)
+theorem exists_wide_code (hD : IsCopySystem V S T R) (hFV : F ∈ V)
     (hF : F ⊆ ZFSet.prod (objects V S b) (powersetIn V T)) {I : ZFSet.{u}} (hI : I ∈ V)
     {P : ZFSet.{u} → ZFSet.{u} → Prop} (hP : Definable2 V P) :
     ∃ B ∈ V, ∀ θ K, Model V θ K → B ∈ K → ∀ i ∈ K, i ∈ I → ∀ d q a,
@@ -221,7 +234,7 @@ theorem _root_.TopologyByExample.Forcing.CompactLSpaces.height_le (hK : Model V 
 /-- **Members with points in a box.** Let a member of the family avoid a suitable countable
 elementary submodel, and let it have a common point with a triple at that point. Then the members
 which have a common point with this triple form a wide family. -/
-theorem exists_meets_code (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V)
+theorem exists_meets_code (hD : IsCopySystem V S T R) (hb : b ∈ aleph1In V)
     (hF : IsFamily V S T b (tup m w) F n) : ∃ l : List ZFSet.{u}, (∀ x ∈ l, x ∈ V) ∧
       ∀ θ K, Model V θ K → (∀ x ∈ l, x ∈ K) → ∀ d q ρ, ZFSet.pair (ZFSet.pair d q) ρ ∈ F →
         d ∉ K → (∀ x ∈ ρ, x ∉ K) → ∀ h z a, ZFSet.pair h (ZFSet.pair (tup m z) a) ∈
@@ -263,13 +276,14 @@ theorem exists_meets_code (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V)
 of `N` triples at `h` be wide families. Then there are members `(o j, ρ j)` with pairwise
 incomparable finite sets, and points at one ordinal which are approximated by `o j` and by the
 triple with number `j`. -/
-private theorem exists_members (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V)
+private theorem exists_members (hD : IsCopySystem V S T R) (hb : b ∈ aleph1In V)
+    {Q : ZFSet.{u}} (hQ : IsThinRelation V T Q)
     (hF : IsFamily V S T b (tup m w) F n) (g : Fin N → ZFSet.{u})
     (hg : ∀ j, WideFam V (ZFSet.sep (MeetsFst V S T b (tup m w) (g j)) F)) :
     ∃ (H : ZFSet.{u}) (o ρ : Fin N → ZFSet.{u}) (z : Fin N → ℕ → ℕ), H ∈ aleph1In V ∧
       (∀ j, ZFSet.pair (o j) (ρ j) ∈ F ∧ Stem V S b (tup m w) H (tup m (z j)) ∧
         Tr (lefts V S b) (g j) H (tup m (z j)) ∧ Tr (lefts V S b) (o j) H (tup m (z j))) ∧
-      ∀ i j, i ≠ j → Free R (ρ i) (ρ j) := by
+      ∀ i j, i ≠ j → Free Q (ρ i) (ρ j) := by
   have hM := hD.definable_meetsFst hb (TransitiveModel.trans natSeqs_mem (tup_mem m w)) (T := T)
   have hO := (hD.approx hb).obj_mem
   have hPT := powersetIn_mem hD.tree.mem
@@ -281,7 +295,7 @@ private theorem exists_members (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V)
     obtain ⟨d, q, a, ha, -⟩ := hg j ∅ (empty_mem V) isCountableIn_empty
     obtain ⟨-, o, -, ρ, -, -, h, -, t, -, -, hL, -⟩ := ZFSet.mem_sep.mp ha
     exact TransitiveModel.trans hO (mem_of_lefts hL).1
-  obtain ⟨ρ, hρ, hρf⟩ := hD.tree.exists_free (n := n) Y (fun j ↦ by
+  obtain ⟨ρ, hρ, hρf⟩ := hQ.exists_free (n := n) Y (fun j ↦ by
       have := hgV j
       exact sep_mem_of_definable (by zfdef [hM]) hPT) (fun j Q hQ hQc ↦ by
       obtain ⟨d, q, a, ha, -, haQ⟩ := hg j Q hQ hQc
@@ -322,23 +336,24 @@ private theorem exists_join (z : Fin N → ℕ → ℕ) : ∃ x : ℕ → ℕ,
       exact (Nat.div_add_mod i m).symm⟩
 
 /-- **Separated points of a member.** Let a member `c` of the family avoid a suitable submodel. Then
-there are `n + 1` sequences of nodes at an ordinal `H`, which are points of `c` and of members of
+there are `N + 1` sequences of nodes at an ordinal `H`, which are points of `c` and of members of
 the family with pairwise incomparable finite sets, and whose nodes are all separated from each other
 up to `e`. -/
-private theorem exists_points (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V)
+private theorem exists_points (hD : IsCopySystem V S T R) (hb : b ∈ aleph1In V)
+    {Q : ZFSet.{u}} (hQ : IsThinRelation V T Q)
     (hF : IsFamily V S T b (tup m w) F n) (hK : Model V θ K) (he : e ∈ aleph1In V) (heK : e ∈ K)
-    (hsp : Raises V S b e (n + 1)) (hbox : ∀ d q ρ, ZFSet.pair (ZFSet.pair d q) ρ ∈ F →
+    (hsp : Raises V S b e (N + 1)) (hbox : ∀ d q ρ, ZFSet.pair (ZFSet.pair d q) ρ ∈ F →
       d ∉ K → (∀ x ∈ ρ, x ∉ K) → ∀ h z a, ZFSet.pair h (ZFSet.pair (tup m z) a) ∈
         objects V S b → Stem V S b (tup m w) h (tup m z) →
           Tr (lefts V S b) (ZFSet.pair d q) h (tup m z) → WideFam V (ZFSet.sep
             (MeetsFst V S T b (tup m w) (ZFSet.pair h (ZFSet.pair (tup m z) a))) F))
     {q : ZFSet.{u}} (hc : ZFSet.pair (ZFSet.pair d q) ρ ∈ F) (hdK : d ∉ K)
     (hρK : ∀ x ∈ ρ, x ∉ K) :
-    ∃ (H : ZFSet.{u}) (o ρ' : Fin (n + 1) → ZFSet.{u}) (z : Fin (n + 1) → ℕ → ℕ),
+    ∃ (H : ZFSet.{u}) (o ρ' : Fin (N + 1) → ZFSet.{u}) (z : Fin (N + 1) → ℕ → ℕ),
       H ∈ aleph1In V ∧ Model.height V K ∈ H ∧ (∀ j, ZFSet.pair (o j) (ρ' j) ∈ F ∧
         Stem V S b (tup m w) H (tup m (z j)) ∧ Tr (lefts V S b) (o j) H (tup m (z j)) ∧
           Tr (lefts V S b) (ZFSet.pair d q) H (tup m (z j))) ∧
-      (∀ i j, i ≠ j → Free R (ρ' i) (ρ' j)) ∧ ∀ (j j' : Fin (n + 1)), ∀ i < m, ∀ i' < m,
+      (∀ i j, i ≠ j → Free Q (ρ' i) (ρ' j)) ∧ ∀ (j j' : Fin (N + 1)), ∀ i < m, ∀ i' < m,
         (j, i) ≠ (j', i') → ∃ x ∈ aleph1In V, (x ∈ e ∨ x = e) ∧
           ¬ Same S H (zfNat (z j i)) H (zfNat (z j' i')) x := by
   have ho := isOrdinal_aleph1In (M := V)
@@ -354,14 +369,14 @@ private theorem exists_points (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V)
     rcases hδd with h' | h'
     exacts [(ho.mem hd).isTransitive.mem_trans h h', h' ▸ h]
   obtain ⟨h, hh, hdh, s, g, hg, hge, hs, hsg⟩ := hsp d hd hed m' r hap a ha had
-  obtain ⟨H, o, ρ', z, hH, hz, hρf⟩ := hD.exists_members hb hF
-    (fun j : Fin (n + 1) ↦ ZFSet.pair h (ZFSet.pair (tup m' (s j)) (a ∪ g))) fun j ↦
+  obtain ⟨H, o, ρ', z, hH, hz, hρf⟩ := hD.exists_members hb hQ hF
+    (fun j : Fin (N + 1) ↦ ZFSet.pair h (ZFSet.pair (tup m' (s j)) (a ∪ g))) fun j ↦
       have hj := hs j j.isLt
       have hO := mem_objects.mp hj.1
       hbox _ _ _ hc hdK hρK h (s j) _ hj.1 (stem_tup.mpr ⟨hb, hh, hO.2.2.2.1, hO.2.2.2.2.2,
         fun i hi x hx hxb ↦ (hj.2.1 i x hx hxb).trans (hrw i hi x hx hxb)⟩)
         ((tr_lefts_tup hcO).mpr ⟨hh, hdh, fun i _ x hx ↦ hj.2.2 i x hx⟩)
-  have hzs (j : Fin (n + 1)) := (tr_lefts_tup (hs j.val j.isLt).1).mp (hz j).2.2.1
+  have hzs (j : Fin (N + 1)) := (tr_lefts_tup (hs j.val j.isLt).1).mp (hz j).2.2.1
   have hdH : d ∈ H := (ho.mem hH).isTransitive.mem_trans hdh (hzs 0).2.1
   refine ⟨H, o, ρ', z, hH, ?_, fun j ↦ ⟨(hz j).1, (hz j).2.1, (hz j).2.2.2, ?_⟩, hρf,
     fun j j' i hi i' hi' hne ↦ ?_⟩
@@ -431,30 +446,32 @@ private theorem exists_long (hF : F ⊆ ZFSet.prod (objects V S b)
       exact hρf i j hij⟩
 
 /-- Elements below an element of a finite set in the submodel are in the submodel. -/
-theorem mem_of_below (hD : IsCopyData V S T R) (hK : Model V θ K) (hTK : T ∈ K) (hRK : R ∈ K)
+theorem mem_of_below (hD : IsThinRelation V T R) (hK : Model V θ K) (hTK : T ∈ K) (hRK : R ∈ K)
     (hρ : ρ ∈ powersetIn V T) (hρK : ρ ∈ K) (hf : {x | x ∈ ρ}.Finite) (hx : x ∈ ρ)
     {y : ZFSet.{u}} (hy : y ∈ T) (hyx : ZFSet.pair y x ∈ R) : y ∈ K := by
-  obtain ⟨hρV, hρT⟩ := (mem_powersetIn hD.tree.mem).mp hρ
+  obtain ⟨hρV, hρT⟩ := (mem_powersetIn hD.mem).mp hρ
   have hxK := hK.countable_subset hρK
     (isCountableIn_of_isFiniteIn hρV (isFiniteIn_of_finite hρV hf)) hx
   exact hK.countable_subset (hK.sep hTK (PureDelta0.pair_mem 0 1 2) [x, R]
-    (by simp [hxK, hRK]) fun _ _ ↦ Iff.rfl) (hD.tree.below x (hρT hx))
+    (by simp [hxK, hRK]) fun _ _ ↦ Iff.rfl) (hD.below x (hρT hx))
       (ZFSet.mem_sep.mpr ⟨hy, hyx⟩)
 
 /-- **Members with common points.** A wide family has a member such that the members which have a
 common point with it, and whose finite sets are incomparable with that of the member, form a wide
 family. -/
-theorem exists_linked (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V)
+theorem exists_linked (hD : IsCopySystem V S T R) (hb : b ∈ aleph1In V)
     (hF : IsFamily V S T b (tup m w) F n) (hw : WideFam V F) :
     ∃ e ∈ F, WideFam V (ZFSet.sep (Linked V S T R b (tup m w) e) F) := by
   have ho := isOrdinal_aleph1In (M := V)
   have hvV := TransitiveModel.trans (natSeqs_mem (V := V)) (tup_mem m w)
-  obtain ⟨e, he, -, hsp⟩ := exists_raises hD.nodes hb (n + 1)
+  obtain ⟨Q, r, hQ, hr⟩ := hD.bound
+  obtain ⟨e, he, -, hsp⟩ := exists_raises hD.nodes hb (n * r + 1)
   have hA := hD.approx he
   obtain ⟨l, hl, hbox⟩ := hD.exists_meets_code hb hF
   -- the triples with parts which fit below incomparable members
   obtain ⟨E, hE, hmE, B, hB, hEB⟩ := exists_choice_code hF.mem hA.obj_mem
-    (P := PartFits V S T b m) (hD.definable_partFits hb m) (hD.definable_freeSnd hb) (n + 1)
+    (P := PartFits V S T b m) (hD.definable_partFits hb m)
+    (hD.definable_freeSnd hb hQ.rel_mem) (n * r + 1)
   obtain ⟨B', hB', hwc⟩ := hD.exists_wide_code hF.mem hF.sub hF.mem (hD.definable_linked hb hvV)
   obtain ⟨θ, K, hK, hlK⟩ := exists_model_list (V := V) ([e, E, B, B', R, T, Seqs, objects V S e,
     listing V S e, lefts V S e, rights V S e] ++ l) (by
@@ -474,7 +491,7 @@ theorem exists_linked (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V)
   obtain ⟨d, q, ρ, hc, hdK, hρK⟩ := hw K hK.elem.1 hK.elem.2.1
   obtain ⟨hcO, hρP⟩ := ZFSet.pair_mem_prod.mp (hF.sub hc)
   have hρT := ((mem_powersetIn hD.tree.mem).mp hρP).2
-  obtain ⟨H, o, ρ', z, hH, hδH, hz, hρf, hsep⟩ := hD.exists_points hb hF hK he heK hsp
+  obtain ⟨H, o, ρ', z, hH, hδH, hz, hρf, hsep⟩ := hD.exists_points hb hQ hF hK he heK hsp
     (hbox θ K hK hlK') hc hdK hρK
   obtain ⟨X, Â, hX, hÔ, hÔE⟩ := exists_long hF.sub hH ((ho.mem hH).isTransitive.mem_trans
     (mem_height heK he) hδH) (fun j ↦ ⟨(hz j).1, (hz j).2.2.1⟩) hρf hsep
@@ -497,10 +514,10 @@ theorem exists_linked (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V)
     rw [← h₂] at hpart
     rw [(isPart_iff j.isLt (ht j)).mp hpart, ← h₁, ← h₃] at hfit
     refine hfit.lefts hH (.inl ((ho.mem hH).isTransitive.mem_trans hd₁δ hδH)) fun i hi x hx ↦ ?_
-    have hlt : j * m + i < (n + 1) * m :=
+    have hlt : j * m + i < (n * r + 1) * m :=
       calc j * m + i < j * m + m := by omega
         _ = (j + 1) * m := by ring
-        _ ≤ (n + 1) * m := Nat.mul_le_mul_right m j.isLt
+        _ ≤ (n * r + 1) * m := Nat.mul_le_mul_right m j.isLt
     have hxδ : x ∈ Model.height V K := by
       rcases had₁ x hx with h' | rfl
       exacts [(ho.mem hK.height_mem).isTransitive.mem_trans h' hd₁δ, hd₁δ]
@@ -508,13 +525,18 @@ theorem exists_linked (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V)
     exact (hy _ x ((mem_finSets.mp ha₁).1 hx) (.inl hxδ)).trans (hyr _ hlt x hx)
   have hρ₂T j := ((mem_powersetIn hD.tree.mem).mp (hρ₂ j)).2
   have hbelow j x (hx : x ∈ ρ₂ j) y (hy : y ∈ ρ) : ZFSet.pair y x ∉ R := fun hyx ↦
-    hρK y hy (hD.mem_of_below hK hTK hRK (hρ₂ j) (hK.unpair (hco j ▸ hcK j)).2
+    hρK y hy (mem_of_below hD.tree hK hTK hRK (hρ₂ j) (hK.unpair (hco j ▸ hcK j)).2
       (Set.finite_of_encard_le_coe (hF.card _ _ (hco j ▸ hcF' j))) hx (hρT hy) hyx)
-  obtain ⟨j, hj⟩ := hD.tree.exists_free_of_card hρT (hF.card _ _ hc) ρ₂ hρ₂T
+  obtain ⟨j, hj⟩ := hr.exists_free_of_card hρT (hF.card _ _ hc) ρ₂ hρ₂T
     (fun i j hij ↦ hcfree i j hij _ (ho₂ i) _ (hρ₂ i) _ (ho₂ j) _ (hρ₂ j) (hco i) (hco j)) hbelow
   exact ⟨c j, hcF' j, hwc θ K hK hBK' (c j) (hcK j) (hcF' j) _ _ _ hc ⟨_, ho₂ j, _, hρ₂ j, hco j,
     _, hcO, _, hρP, rfl, ⟨H, hH, _, tup_mem _ _, (hz j).2.1, hpt j, (hz j).2.2.2⟩, hj⟩ hdK hρK⟩
 
-end IsCopyData
+end IsCopySystem
+
+/-- The approximation system over `b` for the tree case. -/
+theorem IsCopyData.approx (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V) :
+    IsApprox V Seqs (objects V S b) (listing V S b) (lefts V S b) (rights V S b) :=
+  hD.system.approx hb
 
 end TopologyByExample.Forcing.CompactLSpaces

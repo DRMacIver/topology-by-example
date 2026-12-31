@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.FibrePatchTests
-public import TopologyByExample.Theorems.MoreCompressions
+public import TopologyByExample.Theorems.SeparableCompressionMaps
 
 /-!
 # Zero-set diagonals when the square has countable extent

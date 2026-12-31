@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0271
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileEscape.op271
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH, for each free ultrafilter construct a sequentially compact Hausdorff Boolean
+  group containing a sequence with no limit along that ultrafilter. At each countable stage,
+  adjoin countably many characters that exclude the designated limit and vanish on a common
+  subsequence of a prescribed sequence, and capture that subsequence in a compact metrizable
+  subgroup. The diagonal sequence in the product over all free ultrafilters has no cluster
+  point. The use of one factor for each ultrafilter, the schedule and the diagonal argument
+  are adapted from Evgenii Pavlov's formalisation of the CH counterexample for spaces
+  (TBE-OP-0011). This does not give a counterexample in ZFC, and the consistency of a
+  positive answer is not addressed.

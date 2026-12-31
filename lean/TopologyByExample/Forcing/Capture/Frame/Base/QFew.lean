@@ -122,7 +122,7 @@ theorem sample_few (h : Domain S) (hm : Matrix S B b E)
 
 /-- Adjoining the common list requirement preserves positivity for Q-set coding. -/
 theorem adds_lists (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
-    (hl : Localizes M V S B) (hv : D.Valid V) (hy : Y ∈ V) :
+    (hl : Localizes M V S B) (hv : D.Valid V Num.s') (hy : Y ∈ V) :
     AddsLists M V S B (Large D Y) := by
   intro c hc b hb E hm Γ hΓ v hv' hd
   obtain ⟨H, hH, ha⟩ := arrange F hs hm hΓ.test hv'

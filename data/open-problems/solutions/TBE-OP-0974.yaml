@@ -1,0 +1,20 @@
+problem_id: TBE-OP-0974
+resolution: equivalent
+equivalent_to: TBE-OP-0533
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TallTrees.equivalent
+points: 60
+notes: >-
+  This formalises a known characterisation, from F. D. Tall, On the cardinality of Lindelöf
+  spaces with points G_δ, Theorem 3, and M. Scheepers and F. D. Tall, arXiv:0902.1944,
+  Theorem 1. A strategy for ONE gives a covering tree by enumerating a countable subcover at
+  every position. A covering branch gives a covering play. Conversely, given a tree without a
+  covering branch, ONE offers each successive family of children, recovering an index for
+  each response. Lindelöfness would bound any covering play at a countable stage. The
+  equivalence does not decide either question. A. Dow, Comment. Math. Univ. Carolin. 56
+  (2015), 223–230, obtains a counterexample from ♦*, so a negative answer is consistent even
+  with CH. That example is not formalised here.

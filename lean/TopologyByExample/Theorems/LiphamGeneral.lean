@@ -13,6 +13,7 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.TinyBundle024
+import TopologyByExample.Theorems.PreconnectedSingletons
 
 /-!
 # General facts about Lipham spaces
@@ -121,10 +122,8 @@ theorem not_countableDenseHomogeneousSpace_of_not_homogeneousSpace [SecondCounta
 
 /-- A nondegenerate preconnected `T₁` space has no isolated points. -/
 theorem not_isOpen_singleton_of_preconnectedSpace [T1Space X] [PreconnectedSpace X]
-    [Nontrivial X] (x : X) : ¬IsOpen ({x} : Set X) := fun h ↦ by
-  obtain ⟨y, hy⟩ := exists_ne x
-  have := (isClopen_iff.mp ⟨isClosed_singleton, h⟩).resolve_left (singleton_nonempty x).ne_empty
-  exact hy (this ▸ mem_univ y : y ∈ ({x} : Set X))
+    [Nontrivial X] (x : X) : ¬IsOpen ({x} : Set X) :=
+  not_isOpen_singleton_of_preconnected x
 
 /-- In a nondegenerate preconnected `T₁` space, a set all of whose subsets are closed is not the
 whole space. -/

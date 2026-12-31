@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PrivateOrbits
-import all TopologyByExample.Theorems.PrivateOrbits
-import all TopologyByExample.Theorems.PrivateGroup
+public import TopologyByExample.Theorems.PrivateHomeomorph
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 import Mathlib.Topology.DiscreteSubset
 import Mathlib.Tactic.TypeStar
 
@@ -45,9 +44,6 @@ private theorem continuous_restrict :
     continuous_induced_dom
   exact (ContinuousMap.continuous_postcomp p).comp
     ((ContinuousMap.continuous_precomp b).comp h)
-
-private theorem base_restrict (e : Y ≃ₜ Y) (x : X) :
-    base (restrictHomeomorph e x) = e (base x) := maps_base e x
 
 private theorem continuous_of_restrict {T : Type*} [TopologicalSpace T]
     {f : T → (Y ≃ₜ Y)} (hr : Continuous (restrictHomeomorph ∘ f))

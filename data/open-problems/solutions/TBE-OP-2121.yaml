@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2121
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CechMoore.op2121
+forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+points: 30
+notes: >-
+  Use the normal nonmetrizable Moore space over a Q-set in Model 7a, with the Moore and
+  nonmetrizability lemmas of Evgenii Pavlov's solution of TBE-OP-0069. The missing boundary
+  points form a closed subset of the Niemytzki plane, so this space is open in the plane. It
+  inherits local connectedness and Čech completeness. D. R. Traylor (Pacific J. Math. 17
+  (1966)) had shown that a nonmetrizable normal complete Moore space gives a connected,
+  locally connected one. The positive side is not formalised here. It follows from the
+  product measure extension axiom, under which every normal Moore space is metrizable
+  (Nyikos), and so is consistent relative to a strongly compact cardinal.

@@ -14,8 +14,8 @@ import TopologyByExample.Forcing.TowerAutomorphisms.Permutations
 /-!
 # The nontrivial automorphism given by tower forcings at some stages
 
-If a finite support iteration of length `ω₂` uses tower forcings at all stages which are not
-successors, then the permutations of these stages form a coherent tower, whatever the other
+If a finite support iteration of length `ω₂` uses tower forcings at cofinally many stages,
+then the permutations of these stages form a coherent tower, whatever the other
 iterands are. So the last model contains a nontrivial automorphism of the sets of natural numbers
 modulo finite sets.
 
@@ -51,9 +51,9 @@ theorem exists_small (ok : D.Ok N.carrier) (ht : IsTower D B) (hζT : ζ ∈ D.T
       rwa [← (hf j y).mp h9]
   exact ⟨p.1, hmp, p.2, hl _ _ hpl, (hQg _ _).mp hz ▸ hzp⟩
 
-/-- Tower forcings at the stages which are not successors give a coherent tower of
-permutations. -/
-theorem exists_permTower (hT : D.T = limitStages N.carrier) (ok : D.Ok N.carrier)
+/-- A cofinal set of tower stages produces a coherent tower of permutations. -/
+theorem exists_permTower_of_cofinal (hT : ∀ β ∈ aleph2In N.carrier, ∃ ζ ∈ D.T, β ∈ ζ)
+    (ok : D.Ok N.carrier)
     (hD : D.Full N.carrier) (ht : IsTower D B) :
     ∃ f W, PermTower (N.extend _ hG).carrier D.T f W := by
   classical
@@ -66,7 +66,7 @@ theorem exists_permTower (hT : D.T = limitStages N.carrier) (ok : D.Ok N.carrier
       ∃ β, D.Prev ζ β ∧ x ∈ reals (St hG (B.index_lt (ok.T_sub hζ))) := by
     obtain ⟨γ, hγ, -, h⟩ := exists_stage_reals hG hx
       (omega_subset_alephNatIn 2 (zfNat_mem_omega 0))
-    obtain ⟨ζ, hζ, β, hγβ, hβ⟩ := exists_prev_above hT hγ
+    obtain ⟨ζ, hζ, β, hγβ, hβ⟩ := exists_prev_above_of_cofinal hT ok.T_sub hγ
     refine ⟨ζ, hζ, β, hβ, st_mono hG (B.index_lt (ok.T_sub hζ)) (B.index_succ hγ)
       (fun z hz ↦ ?_) h⟩
     have hζo := hord.mem (ok.T_sub hζ)
@@ -98,6 +98,20 @@ theorem exists_permTower (hT : D.T = limitStages N.carrier) (ok : D.Ok N.carrier
     refine ⟨ζ, hζ, ⟨hζ, hsucc hζ h⟩, fun m ↦ ?_⟩
     obtain ⟨i, hi, y, hy, hlt⟩ := exists_small hG ok ht hζ hβ h m
     exact ⟨i, hi, (hf _ hζ i y).mp hy ▸ hlt⟩
+
+/-- Tower forcings at the stages which are not successors give a coherent tower of
+permutations. -/
+theorem exists_permTower (hT : D.T = limitStages N.carrier) (ok : D.Ok N.carrier)
+    (hD : D.Full N.carrier) (ht : IsTower D B) :
+    ∃ f W, PermTower (N.extend _ hG).carrier D.T f W :=
+  exists_permTower_of_cofinal hG (by rw [hT]; exact fun _ ↦ exists_limitStage_above) ok hD ht
+
+/-- Tower forcings at cofinally many stages give a nontrivial automorphism in the final model. -/
+theorem nontrivialAutomorphismIn_of_cofinal (hT : ∀ β ∈ aleph2In N.carrier, ∃ ζ ∈ D.T, β ∈ ζ)
+    (ok : D.Ok N.carrier) (hD : D.Full N.carrier) (ht : IsTower D B) :
+    NontrivialAutomorphismIn (N.extend _ hG).carrier :=
+  let ⟨_, _, h⟩ := exists_permTower_of_cofinal hG hT ok hD ht
+  h.nontrivialAutomorphismIn
 
 /-- If tower forcings are used at all stages which are not successors, then in the last model some
 automorphism of the subsets of `ω` modulo finite sets is not given by a self-map of `ω`. -/

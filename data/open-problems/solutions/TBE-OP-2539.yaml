@@ -1,0 +1,24 @@
+problem_id: TBE-OP-2539
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GluedHeights.op2539
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 30
+notes: >-
+  Half solved: consistently there are locally compact scattered Hausdorff spaces of every
+  positive height below ω₃ with exactly ℵ₁ isolated points. This is known, and the failure of
+  CH is enough. I. Juhász, S. Shelah, L. Soukup and Z. Szentmiklóssy, "A tall space with a
+  small bottom" (Proc. Amer. Math. Soc. 131 (2003) 1907–1916), construct spaces of every
+  height below (2^ℵ₀)⁺ with countably many isolated points, and a discrete summand of size ℵ₁
+  can be added. The proof here follows the same pattern with ω₁ in place of ω, under Martin's
+  axiom at ℵ₁. The axiom gives ℵ₂ uncountable subsets of ω₁ with pairwise finite
+  intersections: each new graph avoids the earlier ones up to countably many rows, and a ccc
+  partial order thins it to finite intersections. At limit heights the earlier spaces are
+  glued along these sets of isolated points, and finite intersections keep each piece clopen.
+  At successors a countable sum is compactified. The unpaid half is the consistency of some
+  height being missing, which requires CH.

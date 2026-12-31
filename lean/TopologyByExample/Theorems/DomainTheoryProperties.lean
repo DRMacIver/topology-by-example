@@ -113,18 +113,13 @@ def IsSaturated (S : Set X) : Prop := saturation S = S
 theorem subset_saturation (S : Set X) : S ⊆ saturation S :=
   fun _ hx _ hU ↦ hU.2 hx
 
+private theorem saturation_eq_nhdsKer (S : Set X) : saturation S = nhdsKer S :=
+  (nhdsKer_def S).symm
+
 /-- A point lies in `saturation S` iff it lies above some element of `S` in `SpecLE`. -/
 theorem mem_saturation_iff {S : Set X} {y : X} :
     y ∈ saturation S ↔ ∃ x ∈ S, SpecLE x y := by
-  constructor
-  · intro hy
-    by_contra h
-    push Not at h
-    have hsub : S ⊆ (closure ({y} : Set X))ᶜ := fun x hx ↦ h x hx
-    have hmem := hy (closure ({y} : Set X))ᶜ ⟨isClosed_closure.isOpen_compl, hsub⟩
-    exact hmem (subset_closure rfl)
-  · rintro ⟨x, hx, hxy⟩ U ⟨hU, hSU⟩
-    exact specLE_iff_forall_isOpen.1 hxy U hU (hSU hx)
+  simp only [saturation_eq_nhdsKer, mem_nhdsKer_iff_specializes, specLE_iff_specializes]
 
 /-- The saturation of a singleton `{y}` is the principal upper set `{z | SpecLE y z}`. -/
 theorem saturation_singleton_eq (y : X) : saturation ({y} : Set X) = {z : X | SpecLE y z} := by
@@ -150,13 +145,12 @@ theorem isSaturated_iff_forall_specLE {S : Set X} :
 
 /-- Every open set is saturated. -/
 theorem IsOpen.isSaturated {U : Set X} (hU : IsOpen U) : IsSaturated U :=
-  isSaturated_iff_forall_specLE.2 fun _ hx _ hxy ↦ specLE_iff_forall_isOpen.1 hxy U hU hx
+  (saturation_eq_nhdsKer U).trans hU.nhdsKer_eq
 
 /-- The saturation of any set is saturated. -/
-theorem isSaturated_saturation (S : Set X) : IsSaturated (saturation S) :=
-  isSaturated_iff_forall_specLE.2 fun _ hx _ hxy ↦ by
-    obtain ⟨a, ha, hax⟩ := mem_saturation_iff.1 hx
-    exact mem_saturation_iff.2 ⟨a, ha, hax.trans hxy⟩
+theorem isSaturated_saturation (S : Set X) : IsSaturated (saturation S) := by
+  change saturation (saturation S) = saturation S
+  simp only [saturation_eq_nhdsKer, nhdsKer_nhdsKer]
 
 /-- The intersection of two saturated sets is saturated. -/
 theorem IsSaturated.inter {S T : Set X} (hS : IsSaturated S) (hT : IsSaturated T) :
@@ -180,22 +174,12 @@ theorem IsSaturated.union {S T : Set X} (hS : IsSaturated S) (hT : IsSaturated T
 
 /-- Every principal upper set `saturation {y}` is compact (even supercompact). -/
 theorem isCompact_saturation_singleton (y : X) : IsCompact (saturation ({y} : Set X)) := by
-  refine isCompact_iff_finite_subcover.2 fun U hU hcov ↦ ?_
-  have hy : y ∈ ⋃ i, U i := hcov (mem_saturation_singleton y)
-  obtain ⟨i, hi⟩ := mem_iUnion.1 hy
-  refine ⟨{i}, fun z hz ↦ ?_⟩
-  have hyz : SpecLE y z := by simpa [saturation_singleton_eq] using hz
-  exact mem_biUnion (Finset.mem_singleton_self i) (specLE_iff_forall_isOpen.1 hyz (U i) (hU i) hi)
+  rw [saturation_eq_nhdsKer, IsCompact.nhdsKer_iff]
+  exact isCompact_singleton
 
 /-- The saturation of a compact set is compact. -/
 theorem IsCompact.saturation {K : Set X} (hK : IsCompact K) : IsCompact (saturation K) := by
-  refine isCompact_iff_finite_subcover.2 fun U hU hcov ↦ ?_
-  have hKcov : K ⊆ ⋃ i, U i := (subset_saturation K).trans hcov
-  obtain ⟨t, ht⟩ := hK.elim_finite_subcover U hU hKcov
-  refine ⟨t, fun z hz ↦ ?_⟩
-  obtain ⟨x, hx, hxz⟩ := mem_saturation_iff.1 hz
-  have hopen : IsOpen (⋃ i ∈ t, U i) := isOpen_biUnion fun i _ ↦ hU i
-  exact specLE_iff_forall_isOpen.1 hxz _ hopen (ht hx)
+  rwa [saturation_eq_nhdsKer, IsCompact.nhdsKer_iff]
 
 /-- Saturation commutes with homeomorphisms. -/
 theorem Homeomorph.image_saturation (e : X ≃ₜ Y) (S : Set X) :

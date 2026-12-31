@@ -27,7 +27,6 @@ universe u
 
 namespace TopologyByExample.Forcing.Cichon
 
-open Reflection
 open UniverseProfile (profiles continuumHypothesis)
 
 variable {M N : CTM.{u}} {e : Thinning.Pattern 4} {sh : Bool}
@@ -50,7 +49,7 @@ theorem CHVisit.not_ccc (h : CHVisit M sh N) (hp : PatternIn M.carrier e)
 /-- Return to a specified full profile. Record the switch history separately
 so that the endpoint of the first part remains available. -/
 def Returns (M : CTM.{u}) (v : UniverseProfile) : Prop :=
-  ∃ N : CTM.{u}, SameReals M.carrier N.carrier ∧ PatternIn N.carrier ⊥ ∧
+  ∃ N : CTM.{u}, Reflection.SameReals M.carrier N.carrier ∧ PatternIn N.carrier ⊥ ∧
     ExactIn N.carrier (fun _ ↦ aleph1In M.carrier) ∧
     v.Holds N.carrier ∧ Projected N.carrier v ∧ projectProfile ⊥ v = v ∧
     (∃ t : M.History N, t.StrictBoolean ∧ t.length ≤ 2 ∧ (t.length = 0 ↔ v.Holds M.carrier)) ∧

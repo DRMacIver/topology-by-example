@@ -1,0 +1,24 @@
+problem_id: TBE-OP-0009
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.Forcing.CoverRows.not_lindelof_bound
+forcing_declaration: TopologyByExample.Forcing.CoverRows.consistent
+points: 270
+notes: >-
+  Half solved: it is consistent with CH that a Lindelöf Hausdorff space with Gδ points has
+  cardinality ℵ₂ > 𝔠. This was known. Shelah forced such a space of size ℵ₂, and Gorelic, The
+  Baire category and forcing large Lindelöf spaces with points Gδ, Proc. Amer. Math. Soc. 118
+  (1993), 603–607, one of size 2^ℵ₁. The proof here is a variant of Gorelic's method. Starting
+  in a constructible model of GCH, force with countable squares of bits indexed by ω₂,
+  preserving CH and ℵ₂. Each point is the only row vanishing on its own countable column.
+  Conditions promise that certain families of basic sets cover all rows, and each promise
+  stays dense along the initial segments up to the diagonal. A fusion argument chooses one
+  basic set from each cover of a sequence and adds the chosen family as a promise. The space
+  of rows is zero-dimensional and Rothberger, hence Lindelöf. The unpaid half is the
+  consistency of the bound |X| ≤ 𝔠. Usuba, Fund. Math. 237 (2017), 249–260, shows that with CH
+  the bound for regular spaces needs at least the consistency of a weakly compact cardinal.

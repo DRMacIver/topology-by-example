@@ -12,6 +12,7 @@ import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.FilterMiller.Model
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
+import TopologyByExample.Forcing.JointProfiles.Reaping
 import TopologyByExample.Forcing.MillerModels.Souslin
 import TopologyByExample.Forcing.MillerModels.SouslinHitting
 import TopologyByExample.Forcing.Universe.Partition
@@ -26,8 +27,8 @@ of small `ω`-hitting subfamilies. So Miller reaping holds with the full profile
 by the forcing with big families, with a Souslin tree and without one, for both values of
 `2^ℵ₁ = 𝔠`. It also holds in the Miller models without Souslin trees.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -76,19 +77,6 @@ theorem smallHittingIn_iff (h : LastStep W N) (hc : ContinuumEqAleph2In W.carrie
   | collapse hG => exact collapseAleph2_smallHittingIn_iff W _ hG hc
 
 end LastStep
-
-/-- The invariants of a model with `𝔰 > ℵ₁` in which Miller reaping holds. -/
-private theorem InvariantValues.of_reaping {N : Set ZFSet.{u}} [TransitiveModel N]
-    (hs : ¬ SplittingNumberEqAleph1In N) (hr : MillerReapingIn N) :
-    InvariantValues N false false true false true false false := by
-  have hb := hr.boundingNumberEqAleph1In
-  have hd := mt dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hs
-  have hf := Bool.false_ne_true
-  exact ⟨iff_of_false hf hs, iff_of_false hf (not_not_intro hb), iff_of_true rfl hd,
-    iff_of_false hf (not_not_intro hr.meagreCoveringEqAleph1In),
-    iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs),
-    iff_of_false hf (not_borelIn_of_boundingNumberEqAleph1In hb),
-    iff_of_false hf (not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd)⟩
 
 namespace UniverseProfile
 

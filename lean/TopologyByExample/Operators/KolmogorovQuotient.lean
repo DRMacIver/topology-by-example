@@ -49,8 +49,8 @@ separation quotients:
 * `TopologyByExample.IndiscreteDouble.*`: transfers for `IndiscreteDouble X`.
 * `TopologyByExample.SinglePointBlowUp.*`: transfers for `SinglePointBlowUp X`.
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver.
+This file was written by Gemini (Google's AI model) and refactored by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -76,117 +76,56 @@ theorem mk_mkSection (z : SeparationQuotient X) :
     SeparationQuotient.mk (mkSection z) = z :=
   Function.surjInv_eq SeparationQuotient.surjective_mk z
 
+private theorem leftInverse_mkSection :
+    LeftInverse SeparationQuotient.mk (mkSection (X := X)) :=
+  mk_mkSection
+
 theorem mkSection_injective : Function.Injective (mkSection (X := X)) :=
-  Function.HasLeftInverse.injective ⟨SeparationQuotient.mk, mk_mkSection⟩
+  leftInverse_mkSection.injective
 
 /-- Any open set pulls back along `mkSection` to its image under `SeparationQuotient.mk`. -/
 theorem preimage_mkSection_open {U : Set X} (hU : IsOpen U) :
     mkSection ⁻¹' U = SeparationQuotient.mk '' U := by
-  ext z
-  constructor
-  · intro hz
-    exact ⟨mkSection z, hz, mk_mkSection z⟩
-  · rintro ⟨x, hx, rfl⟩
-    have h := SeparationQuotient.mk_eq_mk.1 (mk_mkSection (SeparationQuotient.mk x))
-    exact (h.mem_open_iff hU).2 hx
+  conv_lhs => rw [← SeparationQuotient.preimage_image_mk_open hU]
+  exact leftInverse_mkSection.preimage_preimage _
+
+theorem isInducing_mkSection : IsInducing (mkSection (X := X)) := by
+  rw [← SeparationQuotient.isInducing_mk.of_comp_iff, leftInverse_mkSection.comp_eq_id]
+  exact .id
 
 /-- The canonical section `mkSection` is continuous. -/
-theorem continuous_mkSection : Continuous (mkSection (X := X)) := by
-  rw [continuous_def]
-  intro U hU
-  rw [preimage_mkSection_open hU]
-  exact SeparationQuotient.isOpenMap_mk U hU
+theorem continuous_mkSection : Continuous (mkSection (X := X)) :=
+  isInducing_mkSection.continuous
 
 /-- The canonical section `mkSection` is a topological embedding. -/
-theorem isEmbedding_mkSection : IsEmbedding (mkSection (X := X)) where
-  eq_induced := by
-    refine le_antisymm (continuous_iff_le_induced.1 continuous_mkSection) ?_
-    intro s hs
-    refine ⟨SeparationQuotient.mk ⁻¹' s, hs.preimage SeparationQuotient.continuous_mk, ?_⟩
-    ext z
-    simp only [mem_preimage, mk_mkSection]
-  injective := mkSection_injective
-
-theorem isInducing_mkSection : IsInducing (mkSection (X := X)) :=
-  isEmbedding_mkSection.isInducing
+theorem isEmbedding_mkSection : IsEmbedding (mkSection (X := X)) :=
+  ⟨isInducing_mkSection, mkSection_injective⟩
 
 /-- A subset of `SeparationQuotient X` is compact iff its preimage in `X` is compact. -/
 theorem isCompact_preimage_mk_iff {K : Set (SeparationQuotient X)} :
     IsCompact (SeparationQuotient.mk ⁻¹' K) ↔ IsCompact K := by
-  constructor
-  · intro hK
-    have := hK.image SeparationQuotient.continuous_mk
-    rwa [Set.image_preimage_eq K SeparationQuotient.surjective_mk] at this
-  · intro hK
-    rw [isCompact_iff_finite_subcover] at hK ⊢
-    intro ι U hUo hKU
-    obtain ⟨t, ht⟩ := hK (fun i ↦ SeparationQuotient.mk '' U i)
-      (fun i ↦ SeparationQuotient.isOpenMap_mk _ (hUo i)) (by
-        intro z hz
-        obtain ⟨x, rfl⟩ := SeparationQuotient.surjective_mk z
-        obtain ⟨i, hi⟩ := mem_iUnion.1 (hKU hz)
-        exact mem_iUnion.2 ⟨i, x, hi, rfl⟩)
-    refine ⟨t, fun x hx ↦ ?_⟩
-    obtain ⟨i, hi, y, hy, hyx⟩ := mem_iUnion₂.1 (ht hx)
-    exact mem_iUnion₂.2 ⟨i, hi,
-      ((SeparationQuotient.mk_eq_mk.1 hyx).mem_open_iff (hUo i)).1 hy⟩
+  rw [SeparationQuotient.isInducing_mk.isCompact_iff,
+    image_preimage_eq _ SeparationQuotient.surjective_mk]
 
 /-- A subset of `X` is compact iff its image in `SeparationQuotient X` is compact. -/
 theorem isCompact_image_mk_iff {K : Set X} :
-    IsCompact (SeparationQuotient.mk '' K) ↔ IsCompact K := by
-  constructor
-  · intro hK
-    rw [isCompact_iff_finite_subcover] at hK ⊢
-    intro ι U hUo hKU
-    obtain ⟨t, ht⟩ := hK (fun i ↦ SeparationQuotient.mk '' U i)
-      (fun i ↦ SeparationQuotient.isOpenMap_mk _ (hUo i)) (by
-        rintro _ ⟨x, hx, rfl⟩
-        obtain ⟨i, hi⟩ := mem_iUnion.1 (hKU hx)
-        exact mem_iUnion.2 ⟨i, x, hi, rfl⟩)
-    refine ⟨t, fun x hx ↦ ?_⟩
-    obtain ⟨i, hi, y, hy, hyx⟩ := mem_iUnion₂.1 (ht ⟨x, hx, rfl⟩)
-    exact mem_iUnion₂.2 ⟨i, hi,
-      ((SeparationQuotient.mk_eq_mk.1 hyx).mem_open_iff (hUo i)).1 hy⟩
-  · exact fun hK ↦ hK.image SeparationQuotient.continuous_mk
+    IsCompact (SeparationQuotient.mk '' K) ↔ IsCompact K :=
+  SeparationQuotient.isInducing_mk.isCompact_iff.symm
 
 /-- Preimage of a preconnected set along `SeparationQuotient.mk` is preconnected. -/
 theorem isPreconnected_preimage_mk {u : Set (SeparationQuotient X)} (hu : IsPreconnected u) :
     IsPreconnected (SeparationQuotient.mk ⁻¹' u) := by
-  intro U V hUo hVo hcov hneU hneV
-  obtain ⟨xU, hxUu, hxU⟩ := hneU
-  obtain ⟨xV, hxVu, hxV⟩ := hneV
-  obtain ⟨z, hzu, ⟨a, haU, rfl⟩, ⟨b, hbV, hba⟩⟩ :=
-    hu (SeparationQuotient.mk '' U) (SeparationQuotient.mk '' V)
-      (SeparationQuotient.isOpenMap_mk U hUo) (SeparationQuotient.isOpenMap_mk V hVo)
-      (by
-        intro w hwu
-        obtain ⟨x, rfl⟩ := SeparationQuotient.surjective_mk w
-        rcases hcov hwu with hxU' | hxV'
-        · exact Or.inl ⟨x, hxU', rfl⟩
-        · exact Or.inr ⟨x, hxV', rfl⟩)
-      ⟨SeparationQuotient.mk xU, hxUu, xU, hxU, rfl⟩
-      ⟨SeparationQuotient.mk xV, hxVu, xV, hxV, rfl⟩
-  have hbU : b ∈ U := ((SeparationQuotient.mk_eq_mk.1 hba).mem_open_iff hUo).2 haU
-  have hbu : SeparationQuotient.mk b ∈ u := by rwa [hba]
-  exact ⟨b, hbu, hbU, hbV⟩
+  rwa [← SeparationQuotient.isInducing_mk.isPreconnected_image,
+    image_preimage_eq _ SeparationQuotient.surjective_mk]
 
 /-- Preimage along `SeparationQuotient.mk` preserves and reflects `LocallyFinite`. -/
 theorem locallyFinite_preimage_mk_iff {ι : Type*} {f : ι → Set (SeparationQuotient X)} :
     LocallyFinite (fun i ↦ SeparationQuotient.mk ⁻¹' f i) ↔ LocallyFinite f := by
   constructor
-  · intro hf z
-    obtain ⟨x, rfl⟩ := SeparationQuotient.surjective_mk z
-    obtain ⟨t, ht, hfin⟩ := hf x
-    obtain ⟨u, hut, huo, hxu⟩ := mem_nhds_iff.1 ht
-    refine ⟨SeparationQuotient.mk '' u,
-      (SeparationQuotient.isOpenMap_mk u huo).mem_nhds ⟨x, hxu, rfl⟩,
-      hfin.subset fun i hi ↦ ?_⟩
-    obtain ⟨z', hzf, y, hyu, rfl⟩ := hi
-    exact ⟨y, hzf, hut hyu⟩
-  · intro hf x
-    obtain ⟨t, ht, hfin⟩ := hf (SeparationQuotient.mk x)
-    refine ⟨SeparationQuotient.mk ⁻¹' t, SeparationQuotient.continuous_mk.continuousAt ht,
-      hfin.subset fun i ⟨y, hyf, hyt⟩ ↦ ⟨SeparationQuotient.mk y, hyf, hyt⟩⟩
+  · intro hf
+    simpa only [leftInverse_mkSection.preimage_preimage] using
+      hf.preimage_continuous continuous_mkSection
+  · exact fun hf ↦ hf.preimage_continuous SeparationQuotient.continuous_mk
 
 /-- Image along `SeparationQuotient.mk` preserves `LocallyFinite` for families of open sets. -/
 theorem locallyFinite_image_mk_of_open {ι : Type*} {f : ι → Set X}
@@ -200,21 +139,9 @@ theorem isTopologicalBasis_preimage_mk_iff {B : Set (Set (SeparationQuotient X))
     IsTopologicalBasis ((fun s ↦ SeparationQuotient.mk ⁻¹' s) '' B) ↔ IsTopologicalBasis B := by
   constructor
   · intro hB
-    refine isTopologicalBasis_of_isOpen_of_nhds ?_ ?_
-    · rintro s hs
-      have hopen : IsOpen (SeparationQuotient.mk ⁻¹' s) := hB.isOpen ⟨s, hs, rfl⟩
-      rwa [← SeparationQuotient.isQuotientMap_mk.isOpen_preimage]
-    · intro z U hz hU
-      obtain ⟨x, rfl⟩ := SeparationQuotient.surjective_mk z
-      obtain ⟨_, ⟨s, hs, rfl⟩, hxs, hsU⟩ :=
-        hB.exists_subset_of_mem_open hz (hU.preimage SeparationQuotient.continuous_mk)
-      refine ⟨s, hs, hxs, ?_⟩
-      rintro w hw
-      obtain ⟨y, rfl⟩ := SeparationQuotient.surjective_mk w
-      exact hsU hw
-  · intro hB
-    have h := hB.induced SeparationQuotient.mk
-    rwa [← SeparationQuotient.isInducing_mk.eq_induced] at h
+    simpa only [image_image, leftInverse_mkSection.preimage_preimage, image_id'] using
+      isInducing_mkSection.isTopologicalBasis hB
+  · exact SeparationQuotient.isInducing_mk.isTopologicalBasis
 
 /-- A saturated subset of `SeparationQuotient X` corresponds to a saturated preimage in `X`. -/
 theorem isSaturated_preimage_mk_iff {S : Set (SeparationQuotient X)} :
@@ -309,9 +236,9 @@ theorem coherentSpace_iff : CoherentSpace (SeparationQuotient X) ↔ CoherentSpa
 
 /-- `SeparationQuotient X` is compact iff `X` is compact. -/
 theorem compactSpace_iff : CompactSpace (SeparationQuotient X) ↔ CompactSpace X := by
-  simp only [← isCompact_univ_iff]
-  simpa only [preimage_univ] using
-    isCompact_preimage_mk_iff (K := (univ : Set (SeparationQuotient X))).symm
+  rw [← isCompact_univ_iff, ← isCompact_univ_iff,
+    (SeparationQuotient.isInducing_mk (X := X)).isCompact_iff, image_univ,
+    SeparationQuotient.range_mk]
 
 /-- `SeparationQuotient X` is completely normal iff `X` is completely normal. -/
 theorem completelyNormalSpace_iff :
@@ -328,14 +255,9 @@ theorem completelyRegularSpace_iff :
 /-- `SeparationQuotient X` is preconnected iff `X` is preconnected. -/
 theorem preconnectedSpace_iff :
     PreconnectedSpace (SeparationQuotient X) ↔ PreconnectedSpace X := by
-  constructor
-  · intro _
-    rw [preconnectedSpace_iff_univ]
-    simpa only [preimage_univ] using
-      isPreconnected_preimage_mk (PreconnectedSpace.isPreconnected_univ (α := SeparationQuotient X))
-  · intro _
-    exact SeparationQuotient.surjective_mk.denseRange.preconnectedSpace
-      SeparationQuotient.continuous_mk
+  rw [preconnectedSpace_iff_univ, preconnectedSpace_iff_univ,
+    ← (SeparationQuotient.isInducing_mk (X := X)).isPreconnected_image, image_univ,
+    SeparationQuotient.range_mk]
 
 /-- `SeparationQuotient X` satisfies the countable chain condition iff `X` does. -/
 theorem countableChainCondition_iff :
@@ -431,30 +353,9 @@ theorem countablyTightSpace_iff :
 /-- `SeparationQuotient X` is countably compact iff `X` is countably compact. -/
 theorem countablyCompactSpace_iff :
     CountablyCompactSpace (SeparationQuotient X) ↔ CountablyCompactSpace X := by
-  constructor
-  · intro h
-    refine ⟨isCountablyCompact_iff_countable_open_cover.2 fun U hUo hUcov ↦ ?_⟩
-    obtain ⟨t, ht⟩ := isCountablyCompact_iff_countable_open_cover.1 h.isCountablyCompact_univ
-      (fun i ↦ SeparationQuotient.mk '' U i)
-      (fun i ↦ SeparationQuotient.isOpenMap_mk _ (hUo i)) (by
-        intro z _
-        obtain ⟨x, rfl⟩ := SeparationQuotient.surjective_mk z
-        obtain ⟨i, hi⟩ := mem_iUnion.1 (hUcov (mem_univ x))
-        exact mem_iUnion.2 ⟨i, x, hi, rfl⟩)
-    refine ⟨t, fun x _ ↦ ?_⟩
-    obtain ⟨i, hi, y, hy, hyx⟩ := mem_iUnion₂.1 (ht (mem_univ (SeparationQuotient.mk x)))
-    exact mem_iUnion₂.2 ⟨i, hi, ((SeparationQuotient.mk_eq_mk.1 hyx).mem_open_iff (hUo i)).1 hy⟩
-  · intro h
-    refine ⟨isCountablyCompact_iff_countable_open_cover.2 fun U hUo hUcov ↦ ?_⟩
-    obtain ⟨t, ht⟩ := isCountablyCompact_iff_countable_open_cover.1 h.isCountablyCompact_univ
-      (fun i ↦ SeparationQuotient.mk ⁻¹' U i)
-      (fun i ↦ (hUo i).preimage SeparationQuotient.continuous_mk) (by
-        intro x _
-        obtain ⟨i, hi⟩ := mem_iUnion.1 (hUcov (mem_univ (SeparationQuotient.mk x)))
-        exact mem_iUnion.2 ⟨i, hi⟩)
-    refine ⟨t, fun z _ ↦ ?_⟩
-    obtain ⟨x, rfl⟩ := SeparationQuotient.surjective_mk z
-    simpa only [mem_iUnion, mem_preimage] using ht (mem_univ x)
+  rw [← isCountablyCompact_univ_iff, ← isCountablyCompact_univ_iff,
+    (SeparationQuotient.isInducing_mk (X := X)).isCountablyCompact_iff, image_univ,
+    SeparationQuotient.range_mk]
 
 /-- `SeparationQuotient X` is countably metacompact iff `X` is countably metacompact. -/
 theorem countablyMetacompactSpace_iff :
@@ -621,36 +522,9 @@ theorem firstCountableTopology_iff :
 
 /-- `SeparationQuotient X` is Fréchet–Urysohn iff `X` is Fréchet–Urysohn. -/
 theorem frechetUrysohnSpace_iff :
-    FrechetUrysohnSpace (SeparationQuotient X) ↔ FrechetUrysohnSpace X := by
-  constructor
-  · intro h
-    refine ⟨fun s x hx ↦ ?_⟩
-    have hmx : SeparationQuotient.mk x ∈ closure (SeparationQuotient.mk '' s) := by
-      rw [← SeparationQuotient.image_mk_closure]
-      exact ⟨x, hx, rfl⟩
-    obtain ⟨u, hu, hlim⟩ := h.closure_subset_seqClosure (SeparationQuotient.mk '' s) hmx
-    classical
-    let v : ℕ → X := fun n ↦
-      if hn : ∃ a ∈ s, SeparationQuotient.mk a = u n then hn.choose else x
-    refine ⟨v, fun n ↦ ?_, ?_⟩
-    · have hex : ∃ a ∈ s, SeparationQuotient.mk a = u n := hu n
-      have hvn : v n = hex.choose := by simp only [v, hex, ↓reduceDIte]
-      rw [hvn]
-      exact hex.choose_spec.1
-    · rw [← SeparationQuotient.comap_mk_nhds_mk, tendsto_comap_iff]
-      convert hlim using 1
-      ext n
-      have hex : ∃ a ∈ s, SeparationQuotient.mk a = u n := hu n
-      simp only [Function.comp_apply, v, hex, ↓reduceDIte, hex.choose_spec.2]
-  · intro h
-    refine ⟨fun s z hz ↦ ?_⟩
-    obtain ⟨x, rfl⟩ := SeparationQuotient.surjective_mk z
-    have hpre : x ∈ closure (SeparationQuotient.mk ⁻¹' s) := by
-      rw [← SeparationQuotient.preimage_mk_closure]
-      exact hz
-    obtain ⟨u, hu, hlim⟩ := h.closure_subset_seqClosure (SeparationQuotient.mk ⁻¹' s) hpre
-    exact ⟨fun n ↦ SeparationQuotient.mk (u n), fun n ↦ hu n,
-      (SeparationQuotient.continuous_mk.continuousAt.tendsto).comp hlim⟩
+    FrechetUrysohnSpace (SeparationQuotient X) ↔ FrechetUrysohnSpace X :=
+  ⟨fun _ ↦ SeparationQuotient.isInducing_mk.frechetUrysohnSpace,
+    fun _ ↦ isInducing_mkSection.frechetUrysohnSpace⟩
 
 /-- `SeparationQuotient X` is fully T₄ iff `X` is fully T₄. -/
 theorem fullyT4Space_iff : FullyT4Space (SeparationQuotient X) ↔ FullyT4Space X := by
@@ -706,153 +580,68 @@ theorem fullyT4Space_iff : FullyT4Space (SeparationQuotient X) ↔ FullyT4Space 
 /-- `SeparationQuotient X` is hyperconnected (preirreducible) iff `X` is. -/
 theorem preirreducibleSpace_iff :
     PreirreducibleSpace (SeparationQuotient X) ↔ PreirreducibleSpace X := by
+  rw [preirreducibleSpace_iff_open_dense, preirreducibleSpace_iff_open_dense]
   constructor
-  · intro h
-    refine ⟨fun u v hu hv hne_u hne_v ↦ ?_⟩
-    obtain ⟨xu, _, hxu⟩ := hne_u
-    obtain ⟨xv, _, hxv⟩ := hne_v
-    obtain ⟨z, _, ⟨x, hxu', rfl⟩, ⟨y, hyv, hyx⟩⟩ :=
-      h.isPreirreducible_univ (SeparationQuotient.mk '' u) (SeparationQuotient.mk '' v)
-        (SeparationQuotient.isOpenMap_mk u hu) (SeparationQuotient.isOpenMap_mk v hv)
-        ⟨SeparationQuotient.mk xu, trivial, xu, hxu, rfl⟩
-        ⟨SeparationQuotient.mk xv, trivial, xv, hxv, rfl⟩
-    exact ⟨y, trivial, ((SeparationQuotient.mk_eq_mk.1 hyx).mem_open_iff hu).2 hxu', hyv⟩
-  · intro h
-    refine ⟨fun u v hu hv hne_u hne_v ↦ ?_⟩
-    obtain ⟨zu, _, hzu⟩ := hne_u
-    obtain ⟨xu, rfl⟩ := SeparationQuotient.surjective_mk zu
-    obtain ⟨zv, _, hzv⟩ := hne_v
-    obtain ⟨xv, rfl⟩ := SeparationQuotient.surjective_mk zv
-    obtain ⟨x, _, hxu, hxv⟩ :=
-      h.isPreirreducible_univ (SeparationQuotient.mk ⁻¹' u) (SeparationQuotient.mk ⁻¹' v)
-        (hu.preimage SeparationQuotient.continuous_mk)
-        (hv.preimage SeparationQuotient.continuous_mk)
-        ⟨xu, trivial, hzu⟩ ⟨xv, trivial, hzv⟩
-    exact ⟨SeparationQuotient.mk x, trivial, hxu, hxv⟩
+  · intro h U ho hn
+    obtain ⟨V, hv, rfl⟩ := SeparationQuotient.isInducing_mk.isOpen_iff.mp ho
+    exact SeparationQuotient.isOpenQuotientMap_mk.dense_preimage_iff.mpr
+      (h hv ⟨SeparationQuotient.mk hn.choose, hn.choose_spec⟩)
+  · intro h U ho hn
+    exact SeparationQuotient.isOpenQuotientMap_mk.dense_preimage_iff.mp
+      (h (ho.preimage SeparationQuotient.continuous_mk)
+        (hn.preimage SeparationQuotient.surjective_mk))
 
 /-- `SeparationQuotient X` is Lindelöf iff `X` is Lindelöf. -/
 theorem lindelofSpace_iff : LindelofSpace (SeparationQuotient X) ↔ LindelofSpace X := by
-  simp only [← isLindelof_univ_iff, isLindelof_iff_countable_subcover]
-  constructor
-  · intro h ι U hUo hUcov
-    obtain ⟨t, htc, htcov⟩ := h (fun i ↦ SeparationQuotient.mk '' U i)
-      (fun i ↦ SeparationQuotient.isOpenMap_mk _ (hUo i)) (by
-        intro z _
-        obtain ⟨x, rfl⟩ := SeparationQuotient.surjective_mk z
-        obtain ⟨i, hi⟩ := mem_iUnion.1 (hUcov (mem_univ x))
-        exact mem_iUnion.2 ⟨i, x, hi, rfl⟩)
-    refine ⟨t, htc, fun x _ ↦ ?_⟩
-    obtain ⟨i, hi, y, hy, hyx⟩ := mem_iUnion₂.1 (htcov (mem_univ (SeparationQuotient.mk x)))
-    exact mem_iUnion₂.2 ⟨i, hi, ((SeparationQuotient.mk_eq_mk.1 hyx).mem_open_iff (hUo i)).1 hy⟩
-  · intro h ι U hUo hUcov
-    obtain ⟨t, htc, htcov⟩ := h (fun i ↦ SeparationQuotient.mk ⁻¹' U i)
-      (fun i ↦ (hUo i).preimage SeparationQuotient.continuous_mk) (by
-        intro x _
-        obtain ⟨i, hi⟩ := mem_iUnion.1 (hUcov (mem_univ (SeparationQuotient.mk x)))
-        exact mem_iUnion.2 ⟨i, hi⟩)
-    refine ⟨t, htc, fun z _ ↦ ?_⟩
-    obtain ⟨x, rfl⟩ := SeparationQuotient.surjective_mk z
-    simpa only [mem_iUnion, mem_preimage] using htcov (mem_univ x)
+  rw [← isLindelof_univ_iff, ← isLindelof_univ_iff,
+    (SeparationQuotient.isInducing_mk (X := X)).isLindelof_iff, image_univ,
+    SeparationQuotient.range_mk]
 
 /-- `SeparationQuotient X` is locally compact iff `X` is locally compact. -/
 theorem locallyCompactSpace_iff :
     LocallyCompactSpace (SeparationQuotient X) ↔ LocallyCompactSpace X := by
   constructor
-  · intro h
-    refine ⟨fun x s hs ↦ ?_⟩
-    rw [← SeparationQuotient.comap_mk_nhds_mk, mem_comap] at hs
-    obtain ⟨t, ht, hts⟩ := hs
-    obtain ⟨K, hKnhd, hKt, hKc⟩ := h.local_compact_nhds (SeparationQuotient.mk x) t ht
-    exact ⟨SeparationQuotient.mk ⁻¹' K,
-      SeparationQuotient.continuous_mk.continuousAt hKnhd,
-      (preimage_mono hKt).trans hts, isCompact_preimage_mk_iff.2 hKc⟩
-  · intro h
-    refine ⟨fun z s hs ↦ ?_⟩
-    obtain ⟨x, rfl⟩ := SeparationQuotient.surjective_mk z
-    obtain ⟨K, hKnhd, hKs, hKc⟩ :=
-      h.local_compact_nhds x (SeparationQuotient.mk ⁻¹' s)
-        (SeparationQuotient.continuous_mk.continuousAt hs)
-    refine ⟨SeparationQuotient.mk '' K, ?_, image_subset_iff.2 hKs,
-      hKc.image SeparationQuotient.continuous_mk⟩
-    rw [← SeparationQuotient.map_mk_nhds]
-    exact image_mem_map hKnhd
+  · intro _
+    apply SeparationQuotient.isInducing_mk.locallyCompactSpace
+    rw [SeparationQuotient.range_mk]
+    exact isClosed_univ.isLocallyClosed
+  · intro _
+    exact SeparationQuotient.isOpenQuotientMap_mk.locallyCompactSpace
 
 /-- `SeparationQuotient X` is locally connected iff `X` is locally connected. -/
 theorem locallyConnectedSpace_iff :
     LocallyConnectedSpace (SeparationQuotient X) ↔ LocallyConnectedSpace X := by
-  simp only [locallyConnectedSpace_iff_subsets_isOpen_isConnected]
   constructor
-  · intro h x U hU
+  · intro h
+    rw [locallyConnectedSpace_iff_subsets_isOpen_isConnected] at h ⊢
+    intro x U hU
     rw [← SeparationQuotient.comap_mk_nhds_mk, mem_comap] at hU
     obtain ⟨V, hV, hVU⟩ := hU
     obtain ⟨W, hWV, hWo, hxW, hWconn⟩ := h (SeparationQuotient.mk x) V hV
     refine ⟨SeparationQuotient.mk ⁻¹' W, (preimage_mono hWV).trans hVU,
       hWo.preimage SeparationQuotient.continuous_mk, hxW,
       ⟨⟨x, hxW⟩, isPreconnected_preimage_mk hWconn.isPreconnected⟩⟩
-  · intro h z U hU
-    obtain ⟨x, rfl⟩ := SeparationQuotient.surjective_mk z
-    obtain ⟨W, hWU, hWo, hxW, hWconn⟩ :=
-      h x (SeparationQuotient.mk ⁻¹' U) (SeparationQuotient.continuous_mk.continuousAt hU)
-    exact ⟨SeparationQuotient.mk '' W, image_subset_iff.2 hWU,
-      SeparationQuotient.isOpenMap_mk W hWo, ⟨x, hxW, rfl⟩,
-      hWconn.image _ SeparationQuotient.continuous_mk.continuousOn⟩
+  · intro _
+    exact SeparationQuotient.isQuotientMap_mk.isCoinducing.locallyConnectedSpace
 
 /-- `SeparationQuotient X` is locally path connected iff `X` is locally path connected. -/
 theorem locallyPathConnectedSpace_iff :
     LocallyPathConnectedSpace (SeparationQuotient X) ↔ LocallyPathConnectedSpace X := by
   constructor
-  · intro h
+  · intro _
     refine LocallyPathConnectedSpace.of_bases
       (p := fun x s ↦ s ∈ 𝓝 x ∧ IsPathConnected s) (fun x ↦ ?_) (fun _ _ hs ↦ hs.2)
     have hb := LocallyPathConnectedSpace.path_connected_basis (SeparationQuotient.mk x)
-    refine ⟨fun U ↦ ?_⟩
-    constructor
-    · intro hU
-      rw [← SeparationQuotient.comap_mk_nhds_mk, mem_comap] at hU
-      obtain ⟨V, hV, hVU⟩ := hU
-      obtain ⟨W, ⟨hWnhd, hWpc⟩, hWV⟩ := hb.mem_iff.1 hV
-      refine ⟨SeparationQuotient.mk ⁻¹' W,
-        ⟨SeparationQuotient.continuous_mk.continuousAt hWnhd, ?_⟩,
-        (preimage_mono hWV).trans hVU⟩
-      refine ⟨x, show SeparationQuotient.mk x ∈ W from mem_of_mem_nhds hWnhd, fun b hb' ↦ ?_⟩
-      obtain ⟨γ, hγ⟩ := hWpc.joinedIn (SeparationQuotient.mk x) (mem_of_mem_nhds hWnhd)
-        (SeparationQuotient.mk b) hb'
-      classical
-      let f : unitInterval → X := fun t ↦
-        if t = 0 then x else if t = 1 then b else mkSection (γ t)
-      have hf_insep : ∀ t, Inseparable (f t) (mkSection (γ t)) := by
-        intro t
-        simp only [f]
-        split_ifs with h0 h1
-        · subst h0; rw [← SeparationQuotient.mk_eq_mk, mk_mkSection, γ.source]
-        · subst h1; rw [← SeparationQuotient.mk_eq_mk, mk_mkSection, γ.target]
-        · exact Inseparable.refl _
-      have hf_cont : Continuous f :=
-        (continuous_congr_of_inseparable hf_insep).2 (continuous_mkSection.comp γ.continuous)
-      refine ⟨⟨⟨f, hf_cont⟩, by simp [f], by simp [f, zero_ne_one.symm]⟩, fun t ↦ ?_⟩
-      change SeparationQuotient.mk (f t) ∈ W
-      have : SeparationQuotient.mk (f t) = γ t := by
-        rw [SeparationQuotient.mk_eq_mk.2 (hf_insep t), mk_mkSection]
-      rw [this]
-      exact hγ t
-    · rintro ⟨W, ⟨hWnhd, _⟩, hWU⟩
-      exact mem_of_superset hWnhd hWU
-  · intro h
-    refine LocallyPathConnectedSpace.of_bases
-      (p := fun z s ↦ s ∈ 𝓝 z ∧ IsPathConnected s) (fun z ↦ ?_) (fun _ _ hs ↦ hs.2)
-    obtain ⟨x, rfl⟩ := SeparationQuotient.surjective_mk z
-    have hb := LocallyPathConnectedSpace.path_connected_basis x
-    refine ⟨fun U ↦ ?_⟩
-    constructor
-    · intro hU
-      obtain ⟨W, ⟨hWnhd, hWpc⟩, hWU⟩ :=
-        hb.mem_iff.1 (SeparationQuotient.continuous_mk.continuousAt hU)
-      refine ⟨SeparationQuotient.mk '' W, ?_, image_subset_iff.2 hWU⟩
-      refine ⟨?_, hWpc.image' SeparationQuotient.continuous_mk.continuousOn⟩
-      rw [← SeparationQuotient.map_mk_nhds]
-      exact image_mem_map hWnhd
-    · rintro ⟨W, ⟨hWnhd, _⟩, hWU⟩
-      exact mem_of_superset hWnhd hWU
+    refine ⟨fun U ↦ ⟨fun hU ↦ ?_, fun ⟨_, ⟨hn, _⟩, hsub⟩ ↦ mem_of_superset hn hsub⟩⟩
+    rw [← SeparationQuotient.comap_mk_nhds_mk, mem_comap] at hU
+    obtain ⟨V, hV, hVU⟩ := hU
+    obtain ⟨W, ⟨hWnhd, hWpc⟩, hWV⟩ := hb.mem_iff.mp hV
+    refine ⟨SeparationQuotient.mk ⁻¹' W,
+      ⟨SeparationQuotient.continuous_mk.continuousAt hWnhd, ?_⟩, (preimage_mono hWV).trans hVU⟩
+    rwa [SeparationQuotient.isInducing_mk.isPathConnected_iff,
+      image_preimage_eq _ SeparationQuotient.surjective_mk]
+  · intro _
+    exact SeparationQuotient.isQuotientMap_mk.locallyPathConnectedSpace
 
 /-- `SeparationQuotient X` is locally relatively compact iff `X` is. -/
 theorem locallyRelativelyCompactSpace_iff :
@@ -1009,20 +798,9 @@ theorem pathPreconnectedSpace_iff :
   constructor
   · intro h
     refine ⟨fun a b ↦ ?_⟩
-    obtain ⟨γ⟩ := h.joined (SeparationQuotient.mk a) (SeparationQuotient.mk b)
-    classical
-    let f : unitInterval → X := fun t ↦
-      if t = 0 then a else if t = 1 then b else mkSection (γ t)
-    have hf_insep : ∀ t, Inseparable (f t) (mkSection (γ t)) := by
-      intro t
-      simp only [f]
-      split_ifs with h0 h1
-      · subst h0; rw [← SeparationQuotient.mk_eq_mk, mk_mkSection, γ.source]
-      · subst h1; rw [← SeparationQuotient.mk_eq_mk, mk_mkSection, γ.target]
-      · exact Inseparable.refl _
-    have hf_cont : Continuous f :=
-      (continuous_congr_of_inseparable hf_insep).2 (continuous_mkSection.comp γ.continuous)
-    exact ⟨⟨⟨f, hf_cont⟩, by simp [f], by simp [f, zero_ne_one.symm]⟩⟩
+    rw [← joinedIn_univ, ← SeparationQuotient.isInducing_mk.joinedIn_image
+      (mem_univ a) (mem_univ b), image_univ, SeparationQuotient.range_mk, joinedIn_univ]
+    exact h.joined _ _
   · intro h
     refine ⟨fun z₁ z₂ ↦ ?_⟩
     obtain ⟨x₁, rfl⟩ := SeparationQuotient.surjective_mk z₁
@@ -1115,100 +893,39 @@ theorem semiregularSpace_iff : SemiregularSpace (SeparationQuotient X) ↔ Semir
   rw [← hset, isTopologicalBasis_preimage_mk_iff]
 
 /-- `SeparationQuotient X` is separable iff `X` is separable. -/
-theorem separableSpace_iff : SeparableSpace (SeparationQuotient X) ↔ SeparableSpace X := by
-  constructor
-  · intro h
-    obtain ⟨s, hsc, hsd⟩ := h.exists_countable_dense
-    refine ⟨⟨mkSection '' s, hsc.image _, ?_⟩⟩
-    intro x
-    have hmx : SeparationQuotient.mk x ∈ closure s := hsd (SeparationQuotient.mk x)
-    have himg : SeparationQuotient.mk '' (mkSection '' s) = s := by
-      ext z
-      simp only [mem_image]
-      constructor
-      · rintro ⟨_, ⟨w, hw, rfl⟩, rfl⟩; rwa [mk_mkSection]
-      · intro hz; exact ⟨mkSection z, ⟨z, hz, rfl⟩, mk_mkSection z⟩
-    have hmem : SeparationQuotient.mk x ∈ SeparationQuotient.mk '' closure (mkSection '' s) := by
-      rwa [SeparationQuotient.image_mk_closure, himg]
-    have hpre : x ∈ SeparationQuotient.mk ⁻¹' (SeparationQuotient.mk '' closure (mkSection '' s)) :=
-      hmem
-    rwa [SeparationQuotient.preimage_image_mk_closed isClosed_closure] at hpre
-  · intro _
-    exact SeparationQuotient.surjective_mk.denseRange.separableSpace
-      SeparationQuotient.continuous_mk
+theorem separableSpace_iff : SeparableSpace (SeparationQuotient X) ↔ SeparableSpace X :=
+  ⟨fun _ ↦ SeparationQuotient.isOpenMap_mk.separableSpace_of_isInducing
+      SeparationQuotient.isInducing_mk,
+    fun _ ↦ SeparationQuotient.isQuotientMap_mk.separableSpace⟩
 
 /-- `SeparationQuotient X` is sequential iff `X` is sequential. -/
 theorem sequentialSpace_iff : SequentialSpace (SeparationQuotient X) ↔ SequentialSpace X := by
   constructor
-  · intro h
+  · intro _
     refine ⟨fun s hs ↦ ?_⟩
-    have hsat : SeparationQuotient.mk ⁻¹' (SeparationQuotient.mk '' s) = s := by
-      refine Subset.antisymm ?_ (subset_preimage_image _ _)
-      rintro x ⟨y, hys, hxy⟩
-      refine hs (x := fun _ ↦ y) (p := x) (fun _ ↦ hys) ?_
-      rw [← SeparationQuotient.comap_mk_nhds_mk, tendsto_comap_iff]
-      have heq : (SeparationQuotient.mk ∘ fun _ : ℕ ↦ y) = fun _ ↦ SeparationQuotient.mk x := by
-        ext _; exact hxy
-      rw [heq]
-      exact tendsto_const_nhds
-    have hseq : IsSeqClosed (SeparationQuotient.mk '' s) := by
-      intro u z hu hlim
-      obtain ⟨x, rfl⟩ := SeparationQuotient.surjective_mk z
-      classical
-      let v : ℕ → X := fun n ↦
-        if hn : ∃ y ∈ s, SeparationQuotient.mk y = u n then hn.choose else x
-      have hv : ∀ n, v n ∈ s := fun n ↦ by
-        have hex : ∃ y ∈ s, SeparationQuotient.mk y = u n := hu n
-        have hvn : v n = hex.choose := by simp only [v, hex, ↓reduceDIte]
-        rw [hvn]
-        exact hex.choose_spec.1
-      have hvlim : Tendsto v atTop (𝓝 x) := by
-        rw [← SeparationQuotient.comap_mk_nhds_mk, tendsto_comap_iff]
-        convert hlim using 1
-        ext n
-        have hex : ∃ y ∈ s, SeparationQuotient.mk y = u n := hu n
-        simp only [Function.comp_apply, v, hex, ↓reduceDIte, hex.choose_spec.2]
-      exact ⟨x, hs hv hvlim, rfl⟩
+    have hsat : SeparationQuotient.mk ⁻¹' (mkSection ⁻¹' s) = s := by
+      ext x
+      have h := SeparationQuotient.mk_eq_mk.mp (mk_mkSection (SeparationQuotient.mk x))
+      exact ⟨fun hx ↦ hs (fun _ ↦ hx) (tendsto_const_nhds.mono_right h.le),
+        fun hx ↦ hs (fun _ ↦ hx) (tendsto_const_nhds.mono_right h.ge)⟩
     rw [← hsat]
-    exact (h.isClosed_of_seq _ hseq).preimage SeparationQuotient.continuous_mk
-  · intro h
-    refine ⟨fun s hs ↦ ?_⟩
-    rw [← SeparationQuotient.isQuotientMap_mk.isClosed_preimage]
-    refine h.isClosed_of_seq _ fun u x hu hlim ↦ ?_
-    exact hs (fun n ↦ hu n) ((SeparationQuotient.continuous_mk.continuousAt.tendsto).comp hlim)
+    exact (hs.preimage continuous_mkSection.seqContinuous).isClosed.preimage
+      SeparationQuotient.continuous_mk
+  · intro _
+    exact SeparationQuotient.isQuotientMap_mk.sequentialSpace
 
 /-- `SeparationQuotient X` is sequentially compact iff `X` is sequentially compact. -/
 theorem seqCompactSpace_iff : SeqCompactSpace (SeparationQuotient X) ↔ SeqCompactSpace X := by
-  simp only [← isSeqCompact_univ_iff]
-  constructor
-  · intro h u _
-    obtain ⟨z, _, φ, hφ, hlim⟩ := h (fun n ↦ mem_univ (SeparationQuotient.mk (u n)))
-    obtain ⟨x, rfl⟩ := SeparationQuotient.surjective_mk z
-    refine ⟨x, mem_univ x, φ, hφ, ?_⟩
-    rw [← SeparationQuotient.comap_mk_nhds_mk, tendsto_comap_iff]
-    exact hlim
-  · intro h u _
-    obtain ⟨x, _, φ, hφ, hlim⟩ := h (fun n ↦ mem_univ (mkSection (u n)))
-    refine ⟨SeparationQuotient.mk x, mem_univ _, φ, hφ, ?_⟩
-    have hcomp : (SeparationQuotient.mk ∘ mkSection ∘ u ∘ φ) = u ∘ φ := by
-      ext n; exact mk_mkSection (u (φ n))
-    rw [← hcomp]
-    exact (SeparationQuotient.continuous_mk.continuousAt.tendsto).comp hlim
+  rw [← isSeqCompact_univ_iff, ← isSeqCompact_univ_iff,
+    (SeparationQuotient.isInducing_mk (X := X)).isSeqCompact_iff, image_univ,
+    SeparationQuotient.range_mk]
 
 /-- `SeparationQuotient X` is σ-compact iff `X` is σ-compact. -/
 theorem sigmaCompactSpace_iff :
     SigmaCompactSpace (SeparationQuotient X) ↔ SigmaCompactSpace X := by
-  constructor
-  · intro h
-    refine ⟨⟨fun n ↦ SeparationQuotient.mk ⁻¹' h.exists_compact_covering.choose n,
-      fun n ↦ isCompact_preimage_mk_iff.2 (h.exists_compact_covering.choose_spec.1 n), ?_⟩⟩
-    rw [← preimage_iUnion, h.exists_compact_covering.choose_spec.2, preimage_univ]
-  · intro h
-    refine ⟨⟨fun n ↦ SeparationQuotient.mk '' h.exists_compact_covering.choose n,
-      fun n ↦ (h.exists_compact_covering.choose_spec.1 n).image SeparationQuotient.continuous_mk,
-      ?_⟩⟩
-    rw [← image_iUnion, h.exists_compact_covering.choose_spec.2, image_univ,
-      SeparationQuotient.range_mk]
+  rw [← isSigmaCompact_univ_iff, ← isSigmaCompact_univ_iff,
+    (SeparationQuotient.isInducing_mk (X := X)).isSigmaCompact_iff, image_univ,
+    SeparationQuotient.range_mk]
 
 /-- `SeparationQuotient X` has a σ-locally finite base iff `X` does. -/
 theorem sigmaLocallyFiniteBase_iff :
@@ -1313,13 +1030,8 @@ theorem weaklyLocallyCompactSpace_iff :
     obtain ⟨K, hKc, hKnhd⟩ := h.exists_compact_mem_nhds (SeparationQuotient.mk x)
     exact ⟨SeparationQuotient.mk ⁻¹' K, isCompact_preimage_mk_iff.2 hKc,
       SeparationQuotient.continuous_mk.continuousAt hKnhd⟩
-  · intro h
-    refine ⟨fun z ↦ ?_⟩
-    obtain ⟨x, rfl⟩ := SeparationQuotient.surjective_mk z
-    obtain ⟨K, hKc, hKnhd⟩ := h.exists_compact_mem_nhds x
-    refine ⟨SeparationQuotient.mk '' K, hKc.image SeparationQuotient.continuous_mk, ?_⟩
-    rw [← SeparationQuotient.map_mk_nhds]
-    exact image_mem_map hKnhd
+  · intro _
+    exact SeparationQuotient.isOpenQuotientMap_mk.weaklyLocallyCompactSpace
 
 /-- `SeparationQuotient X` is σ-locally compact iff `X` is. -/
 theorem sigmaLocallyCompactSpace_iff :

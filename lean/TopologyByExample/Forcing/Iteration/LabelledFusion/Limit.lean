@@ -23,8 +23,8 @@ task.
 The argument adapts the proof for the hitting sets of the Laver model written by Codex (OpenAI's
 AI model) under the direction of David R. MacIver.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -43,7 +43,7 @@ namespace Rules
 
 variable {Good : ZFSet.{u} → ZFSet.{u} → Prop}
   {Sup Pre Ref : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
-  (E : Rules S hβ θ N w L Good Sup Pre Ref)
+  (E : Rules S hβ θ N w L Good Sup Pre Ref (BranchMix S w Good))
 
 include E
 
@@ -148,15 +148,15 @@ private theorem mix_labels (i : ℕ) (hq : IsNGenericIn M.carrier (P S (E.index 
     rw [he] at hvq
     obtain ⟨w, hwv, a, ha', hwa⟩ := splice_predense hkl hd hv.mem_left hvq
     exact ⟨w, hwv, a, ha', hbranch w (hwv.trans hv) a ha' hwa⟩
-  refine ⟨q', ⟨hq', ?_⟩, E.mixed (i + 1) hl q' hq' fun v hv ↦ ?_, he, ?_⟩
+  refine ⟨q', ⟨hq', ?_⟩, E.mixed i hk hl q q' A hG hq' he hA hd ?_, he, ?_⟩
   · intro D hdn hds hdd v hv
     obtain ⟨w, hwv, a, ha', hwe⟩ := hcase v hv
     obtain ⟨_, -, _, -, -, h, -⟩ := hmaster a ha'
     obtain ⟨d, hd', u, hu, huw, hud⟩ := h.2.1.2 D hdn hds hdd w hwe
     exact ⟨d, hd', u, hu, huw.trans hwv, hud⟩
-  · obtain ⟨w, hwv, a, ha', hwe⟩ := hcase v hv
-    obtain ⟨_, -, _, -, -, -, h, -⟩ := hmaster a ha'
-    exact ⟨w, _, hwv, hwe, h⟩
+  · intro a ha'
+    obtain ⟨_, -, _, -, -, h1, h2, -⟩ := hmaster a ha'
+    exact ⟨_, h1.2.1.1, h2, fun v hv ↦ hbranch v hv a ha'⟩
   intro a ha' s y hlab v hv hva
   obtain ⟨hr1, hr2⟩ := hres a ha' s y hlab
   obtain ⟨s', hs', y', -, hlab', h1, -, h2⟩ := hmaster a ha'
@@ -506,9 +506,11 @@ private theorem start (hq : q₀ ∈ (P S (E.index 0)).P) (hp : ZFSet.pair p y �
 
 /-- **The labelled fusion.** Let `q₀` be a good generic condition at the first stage. There is a
 condition `r` which extends `q₀`, lies below `p` as soon as its restriction does, and for which each
-generic set determines a sequence of labels, each of them refining its predecessor. If the generic
+generic set determines a sequence of labels, each of them refining its predecessor.
+The prefixes on the sequence
+are good. If the generic
 set supports the label `y` of `p`, then the sequence starts with this label. -/
-theorem exists_fusion (hq : IsNGenericIn M.carrier (P S (E.index 0)) N q₀)
+theorem exists_fusion_trace (hq : IsNGenericIn M.carrier (P S (E.index 0)) N q₀)
     (hG₀ : Good (zfNat 0) q₀) (hp : ZFSet.pair p y ∈ L)
     (hy₁ : ZFSet.pair p x₀ ∈ L) (hy₂ : ZFSet.pair ∅ x₁ ∈ L)
     (h₁ : ∀ t, (P S hβ).Le t (restrict p (stage w 0)) → Sup (zfNat 0) (ZFSet.pair p x₀) t)
@@ -517,6 +519,7 @@ theorem exists_fusion (hq : IsNGenericIn M.carrier (P S (E.index 0)) N q₀)
       (∀ v, (P S hβ).Le v r →
         (P S (E.index 0)).Le (restrict v (stage w 0)) (restrict p (stage w 0)) →
           (P S hβ).Le v p) ∧
+      (∀ i : ℕ, Good (zfNat i) (restrict r (stage w i))) ∧
       ∀ G, IsGeneric (P S hβ) G → r ∈ G → ∃ x : ℕ → ZFSet.{u}, (∀ i, x i ∈ L) ∧
         (∀ i s y, x i = ZFSet.pair s y → s ∈ G) ∧ (∀ i, Ref (zfNat i) (x (i + 1)) (x i)) ∧
         (∀ i, ∃ a ∈ G, a ∈ (P S (E.index i)).P ∧ Sup (zfNat i) (x i) a) ∧
@@ -577,7 +580,8 @@ theorem exists_fusion (hq : IsNGenericIn M.carrier (P S (E.index 0)) N q₀)
       ⟨E.model, E.index, E.sub, E.grow, E.cof⟩ ∅ ∅ ∅ r q F :=
     ⟨hr, hres, fun i ↦ M.model.trans (pool_mem S hβ) (hFp i), fun i ↦ (hv' i).2.2.1,
       fun i ↦ (hstep i).2.2.2.2.1⟩
-  refine ⟨r, hr, hres 0, fun v hvr hvp ↦ ?_, fun G hG hrG ↦ ?_⟩
+  refine ⟨r, hr, hres 0, fun v hvr hvp ↦ ?_, fun i ↦ by rw [hres]; exact (hv' i).2.1,
+    fun G hG hrG ↦ ?_⟩
   · have hv := hvr.mem_left
     exact D.below_choice 0 hvr (res_mem (E.index 0) hv)
       (csIter_le_restrict_self S (E.index 0) hβ (E.sub 0) hv) hpP
@@ -615,6 +619,44 @@ theorem exists_fusion (hq : IsNGenericIn M.carrier (P S (E.index 0)) N q₀)
     have h := (hv' i).2.2.2.label _ (hG.subset (haG i)) s hsP y hyM (he ▸ hax i)
     exact ⟨a i, haG i, haP i, he ▸ h.2⟩
   · exact huniq 0 a ha _ hp (hH0 ▸ hstart a h1 h2)
+
+omit E
+
+variable (R : Rules S hβ θ N w L Good Sup Pre Ref)
+
+include R
+
+private theorem branchRules : Rules S hβ θ N w L Good Sup Pre Ref (BranchMix S w Good) := by
+  refine { R with mixed := ?_ }
+  intro i hi hl q q' A _ hq' he _ hd hb
+  apply R.mixed (i + 1) hl q' hq'
+  intro v hv
+  have hvq := csIter_le_restrict S hi hl hv
+  rw [he] at hvq
+  obtain ⟨w, hwv, a, ha, hwa⟩ := splice_predense (R.grow i) hd hv.mem_left hvq
+  obtain ⟨e, -, hG, hv'⟩ := hb a ha
+  exact ⟨w, e, hwv, hv' w (hwv.trans hv) hwa, hG⟩
+
+/-- **The labelled fusion.** Let `q₀` be a good generic condition at the first stage. There is a
+condition `r` which extends `q₀`, lies below `p` as soon as its restriction does, and for which each
+generic set determines a sequence of labels, each of them refining its predecessor. If the generic
+set supports the label `y` of `p`, then the sequence starts with this label. -/
+theorem exists_fusion (hq : IsNGenericIn M.carrier (P S (R.index 0)) N q₀)
+    (hG₀ : Good (zfNat 0) q₀) (hp : ZFSet.pair p y ∈ L)
+    (hy₁ : ZFSet.pair p x₀ ∈ L) (hy₂ : ZFSet.pair ∅ x₁ ∈ L)
+    (h₁ : ∀ t, (P S hβ).Le t (restrict p (stage w 0)) → Sup (zfNat 0) (ZFSet.pair p x₀) t)
+    (h₂ : ∀ t ∈ (P S (R.index 0)).P, Sup (zfNat 0) (ZFSet.pair ∅ x₁) t) :
+    ∃ r ∈ (P S hβ).P, restrict r (stage w 0) = q₀ ∧
+      (∀ v, (P S hβ).Le v r →
+        (P S (R.index 0)).Le (restrict v (stage w 0)) (restrict p (stage w 0)) →
+          (P S hβ).Le v p) ∧
+      ∀ G, IsGeneric (P S hβ) G → r ∈ G → ∃ x : ℕ → ZFSet.{u}, (∀ i, x i ∈ L) ∧
+        (∀ i s y, x i = ZFSet.pair s y → s ∈ G) ∧ (∀ i, Ref (zfNat i) (x (i + 1)) (x i)) ∧
+        (∀ i, ∃ a ∈ G, a ∈ (P S (R.index i)).P ∧ Sup (zfNat i) (x i) a) ∧
+        ∀ a ∈ G, (P S (R.index 0)).Le a (restrict p (stage w 0)) →
+          Sup (zfNat 0) (ZFSet.pair p y) a → x 0 = ZFSet.pair p y := by
+  obtain ⟨r, hr, he, hv, -, hg⟩ := R.branchRules.exists_fusion_trace hq hG₀ hp hy₁ hy₂ h₁ h₂
+  exact ⟨r, hr, he, hv, hg⟩
 
 end Rules
 

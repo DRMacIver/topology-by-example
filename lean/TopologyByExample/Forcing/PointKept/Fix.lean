@@ -14,10 +14,10 @@ public import TopologyByExample.Forcing.PointKept.Steps
 
 The big sets of labels at the levels in a set `T`, and the values of the functions of the family
 which are fixed by a set of labels, are arithmetical in the reals of a countable elementary
-submodel. All functions whose index is not in the submodel avoid the narrow slaloms of the submodel.
+submodel. Functions indexed outside the submodel avoid its slaloms of the prescribed width.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -193,11 +193,11 @@ theorem ar_fixedPts (hN : ArithModel V θ N) (hK : (env D V T Y H).In {x | x ∈
     obtain ⟨d', rfl⟩ := mem_omega_iff.mp h2
     exact (h d (ho.mpr ((hd d).mp h3)) d' (ho.mpr ((hd d').mp h4))).mp
 
-/-- **All functions whose index is not in the submodel avoid the narrow slaloms of the
-submodel.** -/
+/-- Functions indexed outside the submodel avoid its slaloms whose sizes eventually fit
+the width used for validity. -/
 theorem eventually_avoids (hN : ArithModel V θ N) (hv : D.Valid V) (hΩ : aleph1In M ∈ N)
-    (hx : D.x ∈ N) {W : ℕ → Set ℕ} (hW : Ar (reals N) fun p : ℕ × ℕ ↦ p.2 ∈ W p.1) {w : ℕ → ℕ}
-    (hw : Narrow w) (hc : ∀ᶠ j in atTop, (W j).encard ≤ w j) :
+    (hx : D.x ∈ N) {W : ℕ → Set ℕ} (hW : Ar (reals N) fun p : ℕ × ℕ ↦ p.2 ∈ W p.1)
+    (hc : ∀ᶠ j in atTop, (W j).encard ≤ D.guardWidth j) :
     ∀ α ∈ aleph1In M, α ∉ N → ∀ᶠ j in atTop, D.pt α j ∉ W j := by
   have h𝒩 := hN.arithClosed
   have hne := hN.nonempty
@@ -217,13 +217,12 @@ theorem eventually_avoids (hN : ArithModel V θ N) (hv : D.Valid V) (hΩ : aleph
   have hSs : S ⊆ ZFSet.prod ZFSet.omega ZFSet.omega := fun z hz ↦ by
     obtain ⟨j, hj, p, hp, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hj, hp⟩
-  have hb : ∀ᶠ j : ℕ in atTop, (slice S j).encard ≤ Num.s' j := by
-    filter_upwards [hc, hw.eventually_pow_le 0] with j h1 h2
+  have hb : ∀ᶠ j : ℕ in atTop, (slice S j).encard ≤ D.guardWidth j := by
+    filter_upwards [hc] with j h1
     have h3 : slice S j ⊆ zfNat '' W j := fun z hz ↦ by
       obtain ⟨p, rfl⟩ := mem_omega_iff.mp (ZFSet.pair_mem_prod.mp (hSs hz)).2
       exact ⟨p, (hSi j p).mp hz, rfl⟩
-    refine (Set.encard_le_encard h3).trans ((Set.encard_image_le _ _).trans (h1.trans ?_))
-    exact_mod_cast (by simpa using h2)
+    exact (Set.encard_le_encard h3).trans ((Set.encard_image_le _ _).trans h1)
   obtain ⟨ξ, hξ, h1⟩ := hv.avoiding.of_eventually hS hSs hb
   rw [hv.aleph1] at hξ h1
   let Q (ξ : ZFSet.{u}) : Prop := ∀ l ∈ aleph1In M, (∀ y ∈ ξ, y ∈ l) → ∃ k ∈ ZFSet.omega.{u},

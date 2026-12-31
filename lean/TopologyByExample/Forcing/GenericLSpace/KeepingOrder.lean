@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.GenericLSpace.KeepsTight
+public import TopologyByExample.Forcing.GenericLSpace.UniformTraces
 public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.BoundedPreorder
@@ -15,12 +16,12 @@ public import TopologyByExample.Forcing.Poset.Meets
 # The class of orders which keep a set of approximation systems
 
 Let `Y` be a set of approximation systems with labels in `J`. A preorder on `ω₁` with greatest
-element `∅` belongs to the class if it has bounded antichains and countable traces and keeps all
+element `∅` belongs to the class if it has bounded antichains and uniform traces and keeps all
 systems in `Y`. The class is given by a first-order property which passes to smaller models with the
 same `ω₁`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and extended by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -31,11 +32,11 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel Runs Approximation
 
-/-- A preorder on `O` with greatest element `∅` which has bounded antichains and countable traces,
+/-- A preorder on `O` with greatest element `∅` which has bounded antichains and uniform traces,
 and keeps the systems in `Y` with labels in `J`. -/
 structure KeepingOrder (T : Set ZFSet.{u}) (J Y O R : ZFSet.{u}) : Prop
     extends BoundedPreorder T O R where
-  traces : CountableTraces O R
+  traces : UniformTraces T O R
   keeps : ∀ U ∈ T, ∀ w ∈ T, ZFSet.pair U w ∈ Y → ∀ A ∈ T, ∀ P ∈ T, w = ZFSet.pair A P →
     KeepsSequences T O R J U A P
 
@@ -61,14 +62,14 @@ theorem pureFormula_inClass : PureFormula (InClass.{u}) := by
   have h8 := ((PureDelta0.pair_mem 1 0 2).toPureFormula.imp
     (((PureDelta0.isPair 1 0 2).toPureFormula.imp h7.toPureFormula.all).all.all)).all.all
   exact (PureFormula.bex_pair 2 ((pureFormula_boundedPreorder' 2 3).and
-    ((pureDelta0_countableTraces 3 2).toPureFormula.and h8))).of_iff fun _ _ _ _ ↦
+    ((pureFormula_uniformTraces 3 2).and h8))).of_iff fun _ _ _ _ ↦
       exists₂_congr fun _ _ ↦ and_congr_right fun _ ↦
         ⟨fun ⟨a, b, c⟩ ↦ ⟨a, b, c⟩, fun ⟨a, b, c⟩ ↦ ⟨a, b, c⟩⟩
 
 /-- The class passes to smaller models. -/
 theorem KeepingOrder.anti {T T' : Set ZFSet.{u}} (hs : T ⊆ T') {J Y O R : ZFSet.{u}}
     (h : KeepingOrder T' J Y O R) : KeepingOrder T J Y O R :=
-  ⟨h.toBoundedPreorder.anti hs, h.traces, fun U hU w hw hUw A hA P hP e ↦
+  ⟨h.toBoundedPreorder.anti hs, h.traces.anti hs, fun U hU w hw hUw A hA P hP e ↦
     (h.keeps U (hs hU) w (hs hw) hUw A (hs hA) P (hs hP) e).anti hs⟩
 
 /-- Every system in `Y` is tight in `N`. -/
@@ -125,10 +126,10 @@ theorem KeepsSystem.keeps {Q : ForcingPoset N} (hQ : KeepsSystem Q J U A P) (hU 
   obtain rfl := apply_eq_of_mem hπi hπξ
   exact ⟨ξ', hξ', o', ho', hξD, hoA, ρ, hρ, (hl ρ hρ ξ hξ).mpr h2, (hl ρ hρ ξ' hξ').mpr h3⟩
 
-/-- The order on `ω₁` induced by a map onto a ccc poset with countable traces which keeps the
+/-- The order on `ω₁` induced by a map onto a ccc poset with uniform families which keeps the
 systems belongs to the class. -/
 theorem keepingOrder_of_poset {Q : ForcingPoset N} (hQ : HasCCC N Q)
-    (hQt : HasCountableTraces N Q)
+    (hQt : HasUniformFamilies N Q)
     (hQk : ∀ U A P, ZFSet.pair U (ZFSet.pair A P) ∈ Y → KeepsSystem Q J U A P)
     {π l : ZFSet.{u}} (hπ : π ∈ N) (hπf : ZFSet.IsFunc (aleph1In N) Q.P π)
     (hπ0 : apply π ∅ = Q.one) (hπs : ∀ p ∈ Q.P, ∃ ξ ∈ aleph1In N, apply π ξ = p)
@@ -146,7 +147,7 @@ theorem keepingOrder_full_of_allTight (hY : IsSystems N J Y) (ht : AllTight N J 
   have hm {ξ η : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) (hη : η ∈ aleph1In N) :
       Meets (aleph1In N) (ZFSet.prod (aleph1In N) (aleph1In N)) ξ η :=
     ⟨∅, h0, ZFSet.pair_mem_prod.mpr ⟨h0, hξ⟩, ZFSet.pair_mem_prod.mpr ⟨h0, hη⟩⟩
-  refine ⟨boundedPreorder_prod h0, countableTraces_full, ?_⟩
+  refine ⟨boundedPreorder_prod h0, countableTraces_full.uniform (prod_mem h1 h1), ?_⟩
   rintro U - _ - hy A - P - rfl
   obtain ⟨C, hC⟩ := hY.approx U A P hy
   have hz : ({∅} : ZFSet.{u}) ⊆ ZFSet.omega := fun x hx ↦

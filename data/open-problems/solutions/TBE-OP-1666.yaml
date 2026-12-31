@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1666
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClopenRamsey.op1666_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  For each clopen colouring, trees of finite stems with ultrafilter-large sets of successors
+  classify stems by whether they can avoid forcing the colour. A diagonal choice for
+  countably many colourings gives a common infinite set homogeneous on a tail for each one.
+  Thus the Galvin–Prikry number is uncountable. Colouring by membership of the least point
+  gives the splitting number as an upper bound. CH now gives equality with min(𝔟, 𝔰). Strict
+  inequality remains a consistency question.

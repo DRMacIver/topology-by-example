@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PrivateExtension
+public import TopologyByExample.Theorems.PrivateHomeomorph
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-import all TopologyByExample.Theorems.PrivateGroup
 
 /-!
 # Homeomorphism orbits of a private extension
@@ -61,15 +60,6 @@ theorem finitelyManyOrbits [FinitelyManyOrbitsSpace X] :
   · obtain ⟨s, hs, e, rfl⟩ := h x
     exact ⟨leaf s i, .inr (mem_iUnion.mpr ⟨i, mem_image_of_mem _ hs⟩), liftHomeomorph e, rfl⟩
 
-/-- Restrict a homeomorphism of the extension to the original space. -/
-def restrictHomeomorph (e : PrivateExtension X ≃ₜ PrivateExtension X) : X ≃ₜ X where
-  toFun x := proj (e (base x))
-  invFun x := proj (e.symm (base x))
-  left_inv := restrict_inverse e
-  right_inv := restrict_inverse e.symm
-  continuous_toFun := continuous_proj.comp (e.continuous.comp embedding.continuous)
-  continuous_invFun := continuous_proj.comp (e.symm.continuous.comp embedding.continuous)
-
 /-- Projecting a finite set of representatives suffices since each orbit
 meeting the base is contained in it. -/
 theorem finitelyManyOrbits_of_extension [FinitelyManyOrbitsSpace (PrivateExtension X)] :
@@ -79,9 +69,8 @@ theorem finitelyManyOrbits_of_extension [FinitelyManyOrbitsSpace (PrivateExtensi
   refine finitelyManyOrbitsSpace_iff_exists_finite_set.mpr ⟨proj '' S, hS.image _, fun x ↦ ?_⟩
   obtain ⟨s, hs, e, he⟩ := h (base x)
   refine ⟨proj s, mem_image_of_mem _ hs, restrictHomeomorph e, ?_⟩
-  change proj (e (base (proj s))) = x
-  rw [← e.symm_apply_eq.mpr he.symm, maps_base, e.apply_symm_apply]
-  rfl
+  rw [← e.symm_apply_eq.mpr he.symm]
+  exact (restrictHomeomorph e).apply_symm_apply x
 
 /-- Private extension preserves and reflects finiteness of the orbit space. -/
 theorem finitelyManyOrbits_iff :
@@ -99,7 +88,7 @@ theorem torsion [T0Space X] [TorsionHomeomorphismGroup X] :
     | zero => rfl
     | succ m ih =>
       rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih]
-      exact (maps_base e _).symm
+      exact (base_restrict e _).symm
   have iter (m : ℕ) : ⇑(e ^ m) = e^[m] := by
     induction m with
     | zero => rfl

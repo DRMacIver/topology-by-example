@@ -40,15 +40,18 @@ namespace TopologyByExample.Forcing.PartitionForcing
 
 open TransitiveModel PPointLimit
 
-/-- Countably many sets of conditions which are dense in the part of the poset in a countable
-elementary submodel are predense below some condition. The sequence of these sets need not belong
-to the submodel. -/
-def Meeting (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) : Prop :=
-  ∀ θ N, Model V θ N → Q.P ∈ N → Q.le ∈ N → ∀ D ∈ V,
+/-- Countably many sets dense in the part of `Q` in `N` are predense below a single extension
+of a given condition in `N`. The sequence of these sets need not belong to `N`. -/
+def MeetingAt (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) (N : ZFSet.{u}) : Prop :=
+  ∀ D ∈ V,
     (∀ n a, ZFSet.pair n a ∈ D → a ∈ N ∧ a ∈ Q.P) →
     (∀ n ∈ ZFSet.omega.{u}, ∀ r ∈ N, r ∈ Q.P → ∃ a, ZFSet.pair n a ∈ D ∧ Q.Le a r) →
     ∀ p ∈ N, p ∈ Q.P → ∃ q, Q.Le q p ∧
       ∀ n : ℕ, ∀ r, Q.Le r q → ∃ a, ZFSet.pair (zfNat n) a ∈ D ∧ Q.Compat r a
+
+/-- The meeting property holds at every countable elementary submodel containing the poset. -/
+def Meeting (V : Set ZFSet.{u}) [TransitiveModel V] (Q : ForcingPoset V) : Prop :=
+  ∀ θ N, Model V θ N → Q.P ∈ N → Q.le ∈ N → MeetingAt V Q N
 
 /-- Countably many requirements, each dense in a countable elementary submodel `N`, are met below
 some condition by finite subsets of `N`. -/

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2402
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BohrLocal.op2402
+points: 60
+notes: >-
+  The countable sum D of cyclic groups of order four and its product with the countable
+  Boolean sum E admit injective homomorphisms in both directions, hence mutual Bohr
+  embeddings. A homeomorphism would make the Boolean factor a continuous retract of D,
+  contradicting the local preservation of two-torsion and doubles.

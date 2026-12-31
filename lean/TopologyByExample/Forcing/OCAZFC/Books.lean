@@ -18,10 +18,11 @@ and `τB`. A guess for the restriction of this function to a stage `α` determin
 the first `α` entries of `τ`, and these are re-indexed along a surjection of `ω₁` onto `α`.
 
 * `ocaNamesSeq`: nice names for sequences of `ω₂` reals.
+* `HasGuesses`: the guessing principle at `ω₂` needed to build the lists.
 * `exists_guessing_books`: the ground model data of the iteration.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -294,10 +295,19 @@ theorem not_countablyBounded_succ {β : ZFSet.{u}} (hβ : β ∈ M) :
   · exact ZFSet.mem_irrefl _ hβγ
   · exact ZFSet.mem_asymm h hβγ
 
-/-- **Ground model bookkeeping.** Each preorder name is listed at cofinally many stages, and each
-name for a sequence of `ω₂` reals is guessed at a countably bounded stage closed under any given
-definable monotone test. -/
-theorem exists_guessing_books (hGCH : GCHIn M) (hD : DiamondStatIn M) :
+/-- Guess restrictions of functions at countably bounded closure points in `ω₂`. -/
+def HasGuesses (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
+  ∃ g ∈ M, ZFSet.IsFunc (aleph2In M) (powersetIn M (ZFSet.prod (aleph2In M) (aleph2In M))) g ∧
+    ∀ f ∈ M, ZFSet.IsFunc (aleph2In M) (aleph2In M) f →
+      ∀ P : ZFSet.{u} → ZFSet.{u} → Prop, Definable2 M P →
+        (∀ x ∈ aleph2In M, ∃ y ∈ aleph2In M, x ∈ y ∧ P x y) →
+        (∀ x ∈ aleph2In M, ∀ y ∈ aleph2In M, ∀ z ∈ aleph2In M, y ∈ z → P x y → P x z) →
+        ∃ α ∈ aleph2In M, CountablyBounded M α ∧ (∀ β ∈ α, ∃ γ ∈ α, β ∈ γ ∧ P γ α) ∧
+          apply g α = restrict f α
+
+/-- Lists returning to all preorder names and guessing every name for a sequence of
+`ω₂` reals at a countably bounded stage closed under any given definable monotone test. -/
+abbrev GuessingBooks (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
     ∃ tag ∈ M, ZFSet.IsFunc (aleph2In M) (zfNat.{u} 2) tag ∧
       ∃ maBook ∈ M, ZFSet.IsFunc (aleph2In M) (fsNicePreorders M) maBook ∧
       ∃ ocaBook ∈ M, ZFSet.IsFunc (aleph2In M) (ocaInstances M) ocaBook ∧
@@ -313,7 +323,10 @@ theorem exists_guessing_books (hGCH : GCHIn M) (hD : DiamondStatIn M) :
               (∀ i ∈ α, ∃ ξ ∈ aleph1In M, apply e ξ = i) ∧
               ∃ τX ∈ ocaNamesX M, apply ocaBook α = ZFSet.pair p₁ (ZFSet.pair τX τB) ∧
                 ∀ ξ ∈ aleph1In M, ∀ k ∈ ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u},
-                  apply τX (ZFSet.pair ξ k) = apply τ (ZFSet.pair (apply e ξ) k) := by
+                  apply τX (ZFSet.pair ξ k) = apply τ (ZFSet.pair (apply e ξ) k)
+
+/-- The guessing principle at `ω₂` alone suffices for the bookkeeping under GCH. -/
+theorem HasGuesses.books (hg : HasGuesses M) (hGCH : GCHIn M) : GuessingBooks M := by
   classical
   have h1 := aleph1In_mem (M := M)
   have h2 := aleph2In_mem (M := M)
@@ -337,7 +350,7 @@ theorem exists_guessing_books (hGCH : GCHIn M) (hD : DiamondStatIn M) :
   replace hEs (I) (hI : I ∈ ocaInstances M) : ∃ β ∈ aleph2In M, apply E β = I :=
     let ⟨β, hβ, h⟩ := hEs I hI
     ⟨β, hβ, ((pair_mem_iff_eq_apply hEf hβ).mp h).symm⟩
-  obtain ⟨g, hg, hgf, hgs⟩ := exists_guessing_sequence hD
+  obtain ⟨g, hg, hgf, hgs⟩ := hg
   have hn2 : zfNat.{u} 2 ∈ M := TransitiveModel.trans omega_mem (zfNat_mem_omega 2)
   have hn0 : zfNat.{u} 0 ∈ M := TransitiveModel.trans omega_mem (zfNat_mem_omega 0)
   have hn1 : zfNat.{u} 1 ∈ M := TransitiveModel.trans omega_mem (zfNat_mem_omega 1)
@@ -400,5 +413,9 @@ theorem exists_guessing_books (hGCH : GCHIn M) (hD : DiamondStatIn M) :
       rcases hoBs α hα with h | h
       · exact decoded_eq hEf hgf hff hfl hτ hα hne hguess (apply_mem_codomain hoBf hα) h
       · exact (h I hI hdec).elim
+
+/-- **Ground model bookkeeping.** Diamond for stationary systems supplies the required lists. -/
+theorem exists_guessing_books (hGCH : GCHIn M) (hD : DiamondStatIn M) : GuessingBooks M :=
+  HasGuesses.books (exists_guessing_sequence hD) hGCH
 
 end TopologyByExample.Forcing.OCAZFC

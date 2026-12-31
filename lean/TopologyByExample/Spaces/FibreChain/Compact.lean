@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.FibreChain.Base
 public import TopologyByExample.Theorems.DomainTheoryProperties
+import TopologyByExample.Theorems.SaturatedSubspaces
 import Mathlib.Data.Set.Finite.Lemmas
 import Mathlib.Topology.Compactness.LocallyCompact
 import Mathlib.Topology.Baire.Lemmas
@@ -93,30 +94,21 @@ theorem image_base_eq_preimage_top {K : Set (Space n)} (h : IsSaturated K) :
       (specializes_top z))
   exact fun hx ↦ ⟨top n x, hx, rfl⟩
 
-private theorem saturated_preimage {Y : Type} [TopologicalSpace Y] {f : X → Y}
-    (hf : Continuous f) {S : Set Y} (hs : IsSaturated S) : IsSaturated (f ⁻¹' S) :=
-  isSaturated_iff_forall_specLE.mpr fun _ hx _ hxy ↦
-    isSaturated_iff_forall_specLE.mp hs _ hx _ (hxy.map hf)
-
 /-- On saturated sets the projection commutes with intersections, so
 coherence passes in both directions. -/
 theorem coherentSpace_iff : CoherentSpace (Space n) ↔ CoherentSpace X := by
   constructor
   · intro _
-    constructor
-    intro K L hk sk hl sl
-    rw [← isCompact_preimage_base_iff (n := n), preimage_inter]
-    exact CoherentSpace.isCompact_inter _ _ (isCompact_preimage_base_iff.mpr hk)
-      (saturated_preimage continuous_base sk) (isCompact_preimage_base_iff.mpr hl)
-      (saturated_preimage continuous_base sl)
+    exact .of_surjective continuous_base (isOpenQuotientMap_base (n := n)).surjective
+      isCompact_preimage_base_iff.mpr
   intro _
   constructor
   intro K L hk sk hl sl
   rw [isCompact_iff, image_base_eq_preimage_top (sk.inter sl), preimage_inter]
   rw [isCompact_iff, image_base_eq_preimage_top sk] at hk
   rw [isCompact_iff, image_base_eq_preimage_top sl] at hl
-  exact CoherentSpace.isCompact_inter _ _ hk (saturated_preimage continuous_top sk)
-    hl (saturated_preimage continuous_top sl)
+  exact CoherentSpace.isCompact_inter _ _ hk (sk.preimage continuous_top) hl
+    (sl.preimage continuous_top)
 
 /-- The top section of the projection has dense range. -/
 theorem denseRange_top : DenseRange (top n) :=

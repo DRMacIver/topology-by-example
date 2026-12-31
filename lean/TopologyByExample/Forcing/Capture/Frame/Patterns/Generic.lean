@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Priority
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Patterns
-public import TopologyByExample.Forcing.NoNewReals.Filter
+public import TopologyByExample.Forcing.NoNewReals.Criterion
 
 /-!
 # The generic coherent system

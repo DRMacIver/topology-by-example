@@ -6,19 +6,21 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Decide
+public import TopologyByExample.Forcing.PartitionForcing.Different.Bounding
 public import TopologyByExample.Forcing.PartitionForcing.OneStepSlalom
 import Mathlib.Data.Set.Card
 import Mathlib.Data.Set.Finite.Powerset
 
 /-!
-# The slalom property of the coding forcing
+# Bounding and slaloms for the coding forcing
 
 A condition obtained by fusion decides the `n`-th of a sequence of names for ordinals or other
-elements of the ground model up to `2 ^ n` possibilities, one for each function on a set of `n`
-numbers. Hence the coding forcing has the slalom property.
+elements of the ground model up to finitely many possibilities, one for each assignment on a
+finite set of reserved points. Thus the forcing is bounding. For a rapid tower the set has
+at most `n` members, giving the slalom property.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -28,25 +30,28 @@ universe u
 namespace TopologyByExample.Forcing.BoundedQSet
 
 open TransitiveModel PartitionForcing PPointLimit
+open PartitionForcing.Different (Fat Bounding bounding_of_hit)
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {B A e Y p q F D X γ : ZFSet.{u}}
 
 namespace Setting
 
-variable (S : Setting V B A e Y)
+variable {mode : GapDemand} (S : Setting V B A e Y mode)
+
+local notation "𝒞" => Cnd V B A e Y mode
 
 include S
 
 /-- If all extensions of `r` defined on a set of `n` numbers decide a value, then the extensions of
 `r` decide at most `2 ^ n` values. -/
-private theorem count_values {r : ZFSet.{u}} (hr : r ∈ Cnd V B A e Y) (hF : F ∈ V) {m n : ℕ}
+private theorem count_values {r : ZFSet.{u}} (hr : r ∈ 𝒞) (hF : F ∈ V) {m n : ℕ}
     (hFm : F ⊆ zfNat m) (hn : size F ≤ n) (hf : ∀ k ∈ F, Free e r k)
     {K : ZFSet.{u} → ZFSet.{u} → Prop}
-    (hdown : ∀ s t x, K s x → t ∈ Cnd V B A e Y → t ⊆ s → K t x)
+    (hdown : ∀ s t x, K s x → t ∈ 𝒞 → t ⊆ s → K t x)
     (huniq : ∀ s x y, K s x → K s y → x = y)
-    (hdec : ∀ s ∈ Cnd V B A e Y, s ⊆ r → (∀ k ∈ F, ¬Free e s k) → ∃ x, K s x) :
-    {x | ∃ s ∈ Cnd V B A e Y, s ⊆ r ∧ K s x}.encard ≤ (2 ^ n : ℕ) := by
-  have key : ∀ x ∈ {x | ∃ s ∈ Cnd V B A e Y, s ⊆ r ∧ K s x}, ∃ s ∈ Cnd V B A e Y, s ⊆ r ∧
+    (hdec : ∀ s ∈ 𝒞, s ⊆ r → (∀ k ∈ F, ¬Free e s k) → ∃ x, K s x) :
+    {x | ∃ s ∈ 𝒞, s ⊆ r ∧ K s x}.encard ≤ (2 ^ n : ℕ) := by
+  have key : ∀ x ∈ {x | ∃ s ∈ 𝒞, s ⊆ r ∧ K s x}, ∃ s ∈ 𝒞, s ⊆ r ∧
       (∀ k ∈ F, ¬Free e s k) ∧ K s x := by
     rintro x ⟨s, hs, hsr, hx⟩
     obtain ⟨t, ht, hts, h⟩ := S.coding.exists_total hs m
@@ -71,13 +76,13 @@ private theorem count_values {r : ZFSet.{u}} (hr : r ∈ Cnd V B A e Y) (hF : F 
     refine Nat.cast_le.mpr (Nat.pow_le_pow_right (by omega) ?_)
     exact_mod_cast hfin.cast_ncard_eq.trans_le hn
 
-/-- Tables for the coding forcing hit slaloms of any width. -/
+/-- Each table hits a sequence of finite sets. Given a rapid tower, scheduling the
+`i`-th decision at move `r i` gives at most `2 ^ r i` possible values. -/
 private theorem exists_hit {Q : ForcingPoset V}
-    (hle : ∀ s t, Q.Le s t ↔ s ∈ Cnd V B A e Y ∧ t ∈ Cnd V B A e Y ∧ s ⊆ t) {c : ℕ → ℕ}
-    (hc : Width V c γ) (hg : Grows c) (h1 : ∀ n, 1 ≤ c n) (hD : Table Q p X D)
-    (hp : p ∈ Cnd V B A e Y) :
-    ∃ q, Q.Le q p ∧ ∃ Z, Slim V X c Z ∧ ∀ n ∈ ZFSet.omega, Hit Q D q Z n := by
-  obtain ⟨r, ρ, hr, hrg, hrc⟩ := hc.exists_log hg h1
+    (hle : ∀ s t, Q.Le s t ↔ s ∈ 𝒞 ∧ t ∈ 𝒞 ∧ s ⊆ t) {r : ℕ → ℕ} {ρ : ZFSet.{u}}
+    (hr : Width V r ρ) (hrg : Grows r) (hD : Table Q p X D) (hp : p ∈ 𝒞) :
+    ∃ q, Q.Le q p ∧ ∃ Z, Fat V X Z ∧
+      (mode = .rapid → Slim V X (fun i ↦ 2 ^ r i) Z) ∧ ∀ n ∈ ZFSet.omega, Hit Q D q Z n := by
   have hDm := hD.mem
   have hX := hD.set
   have hC := S.memC
@@ -86,9 +91,9 @@ private theorem exists_hit {Q : ForcingPoset V}
   have hpV := trans hC hp
   let P j s := s ⊆ p ∧ ∀ i ∈ ZFSet.omega.{u}, ∀ a ∈ ZFSet.omega.{u}, ZFSet.pair i a ∈ ρ → a ⊆ j →
       ∃ x ∈ X, ZFSet.pair s (ZFSet.pair i x) ∈ D
-  let E := ZFSet.pairSep P ZFSet.omega (Cnd V B A e Y)
+  let E := ZFSet.pairSep P ZFSet.omega 𝒞
   have hE : E ∈ V := pairSep_mem (by unfold P; zfdef) hω hC
-  have hEi {j s} : ZFSet.pair j s ∈ E ↔ j ∈ ZFSet.omega ∧ s ∈ Cnd V B A e Y ∧ P j s := by
+  have hEi {j s} : ZFSet.pair j s ∈ E ↔ j ∈ ZFSet.omega ∧ s ∈ 𝒞 ∧ P j s := by
     constructor
     · intro h
       obtain ⟨_, hj, _, hs, heq, h⟩ := ZFSet.mem_pairSep.mp h
@@ -97,13 +102,13 @@ private theorem exists_hit {Q : ForcingPoset V}
     · rintro ⟨hj, hs, h⟩
       exact ZFSet.mem_pairSep.mpr ⟨_, hj, _, hs, rfl, h⟩
   obtain ⟨c₀, hc₀, hstep⟩ := exists_stepCode hC S.memA S.memB S.meme
-  obtain ⟨θ, N, hm, hN⟩ := exists_model (V := V) (xs := [Cnd V B A e Y, E, p, c₀]) (by
+  obtain ⟨θ, N, hm, hN⟩ := exists_model (V := V) (xs := [𝒞, E, p, c₀]) (by
     simp [hC, hE, hpV, hc₀])
-  have hCN := hN (Cnd V B A e Y) (by simp)
+  have hCN := hN 𝒞 (by simp)
   have hEN := hN E (by simp)
   have hpN := hN p (by simp)
-  have hopen (n : ℕ) : Open (Cnd V B A e Y) p
-      (ZFSet.sep (fun s ↦ ZFSet.pair (zfNat n) s ∈ E) (Cnd V B A e Y)) := by
+  have hopen (n : ℕ) : Open 𝒞 p
+      (ZFSet.sep (fun s ↦ ZFSet.pair (zfNat n) s ∈ E) 𝒞) := by
     refine ⟨ZFSet.sep_subset, fun s hs t ht hts ↦ ?_, fun s hs hsp ↦ ?_⟩
     · obtain ⟨hs, h⟩ := ZFSet.mem_sep.mp hs
       obtain ⟨hn, -, hsp, h⟩ := hEi.mp h
@@ -126,7 +131,7 @@ private theorem exists_hit {Q : ForcingPoset V}
       (hm.section_mem hCN hEN (elemSubmodel_omega_subset hm.mem hm.regular hm.omega hm.elem.2.2
         ⟨_, hpN⟩ (zfNat_mem_omega n))) (fun _ h ↦ (ZFSet.mem_sep.mp h).2) hs hsp hF hFm hf
   have hqV := trans hC hq
-  let K i x := ∃ s ∈ Cnd V B A e Y, s ⊆ q ∧ ZFSet.pair s (ZFSet.pair i x) ∈ D
+  let K i x := ∃ s ∈ 𝒞, s ⊆ q ∧ ZFSet.pair s (ZFSet.pair i x) ∈ D
   let Z := ZFSet.pairSep K ZFSet.omega X
   have hZ : Z ∈ V := pairSep_mem (by unfold K; zfdef) hω hX
   have hZi {i x} : ZFSet.pair i x ∈ Z ↔ i ∈ ZFSet.omega ∧ x ∈ X ∧ K i x := by
@@ -140,19 +145,31 @@ private theorem exists_hit {Q : ForcingPoset V}
   have hdecide (i : ℕ) {s} (h : ZFSet.pair (zfNat (r i)) s ∈ E) :
       ∃ x ∈ X, ZFSet.pair s (ZFSet.pair (zfNat i) x) ∈ D :=
     (hEi.mp h).2.2.2 _ (zfNat_mem_omega i) _ (zfNat_mem_omega _) (hr.val i) fun _ h ↦ h
-  refine ⟨q, (hle _ _).mpr ⟨hq, hp, hqp⟩, Z, ⟨hZ, fun z hz ↦ ?_, fun i ↦ ?_⟩, fun i hi s hs ↦ ?_⟩
-  · obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
+  have hsub : Z ⊆ ZFSet.prod ZFSet.omega X := by
+    intro z hz
+    obtain ⟨n, hn, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
-  · obtain ⟨F, hF, m, hFm, hsize, t, -, ht, hqt, htF, hdec⟩ := hfus (r i)
-    refine (Set.encard_le_encard fun x hx ↦ ?_).trans ((S.count_values ht hF hFm hsize htF
-      (K := fun s x ↦ s ∈ Cnd V B A e Y ∧ ZFSet.pair s (ZFSet.pair (zfNat i) x) ∈ D)
+  have hbound (i : ℕ) : ∃ n : ℕ, (slice Z i).encard ≤ (2 ^ n : ℕ) ∧
+      (mode = .rapid → n = r i) := by
+    obtain ⟨F, hF, m, hFm, hsize, t, -, ht, hqt, htF, hdec⟩ := hfus (r i)
+    obtain ⟨n, hn, hne⟩ : ∃ n : ℕ, size F ≤ n ∧ (mode = .rapid → n = r i) := by
+      cases mode
+      · exact ⟨r i, hsize, fun _ ↦ rfl⟩
+      · exact ⟨m, (size_mono hFm).trans (size_zfNat m).le, fun h ↦ nomatch h⟩
+    refine ⟨n, (Set.encard_le_encard fun x hx ↦ ?_).trans (S.count_values ht hF hFm hn htF
+      (K := fun s x ↦ s ∈ 𝒞 ∧ ZFSet.pair s (ZFSet.pair (zfNat i) x) ∈ D)
       (fun s t x hs ht hts ↦ ⟨ht, hD.down _ _ _ _ hs.2 ((hle _ _).mpr ⟨ht, hs.1, hts⟩)⟩)
-      (fun s x y hx hy ↦ hD.uniq _ _ _ _ hx.2 hy.2) fun s hs hst hsF ↦ ?_).trans ?_)
+      (fun s x y hx hy ↦ hD.uniq _ _ _ _ hx.2 hy.2) fun s hs hst hsF ↦ ?_), hne⟩
     · obtain ⟨-, -, s, hs, hsq, h⟩ := hZi.mp hx
       exact ⟨s, hs, fun _ h ↦ hqt (hsq h), hs, h⟩
     · obtain ⟨x, -, hx⟩ := hdecide i (hdec s hs hst hsF)
       exact ⟨x, hs, hx⟩
-    · exact_mod_cast hrc i
+  refine ⟨q, (hle _ _).mpr ⟨hq, hp, hqp⟩, Z, ⟨hZ, hsub, fun i ↦ ?_⟩,
+    fun h ↦ ⟨hZ, hsub, fun i ↦ ?_⟩, fun i hi s hs ↦ ?_⟩
+  · obtain ⟨n, hn, -⟩ := hbound i
+    exact Set.finite_of_encard_le_coe hn
+  · obtain ⟨n, hn, hne⟩ := hbound i
+    exact hne h ▸ hn
   · obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
     obtain ⟨F, hF, m, hFm, -, t, -, ht, hqt, -, hdec⟩ := hfus (r i)
     obtain ⟨hs, -, hsq⟩ := (hle _ _).mp hs
@@ -164,14 +181,32 @@ private theorem exists_hit {Q : ForcingPoset V}
 
 end Setting
 
+/-- **Bounding for either gap assumption.** A name for a sequence of ground model elements
+is caught by a ground model sequence of finite sets. -/
+theorem codePoset_bounding {hB : B ∈ V} {hA : A ∈ V} {he : e ∈ V} {hY : Y ∈ V}
+    {mode : GapDemand} {G : Set ZFSet.{u}}
+    (hG : IsGeneric (codePoset V aleph1In_mem hB hA he hY mode) G) :
+    Bounding V (genericExtension V (codePoset V aleph1In_mem hB hA he hY mode).P G) := by
+  by_cases h : IsCode e ∧ IsTower V (aleph1In V) B A mode
+  · have S : Setting V B A e Y mode := ⟨hB, hA, he, hY, h.1, h.2⟩
+    obtain ⟨γ, hγ⟩ := exists_width (V := V) (c := id) (R := fun x y ↦ y = x)
+      (by zfdef) fun _ _ ↦ ⟨fun h ↦ zfNat_injective h, fun h ↦ h ▸ rfl⟩
+    refine bounding_of_hit hG fun _ _ _ hD hp ↦ ?_
+    obtain ⟨q, hq, Z, hZ, -, hh⟩ := S.exists_hit (fun _ _ ↦ codePoset_le) hγ
+      (fun n ↦ ⟨n, fun _ h ↦ h⟩) hD hp
+    exact ⟨q, hq, Z, hZ, hh⟩
+  · exact (codePoset_single h).reflecting.bounding hG
+
 /-- **The coding forcing has the slalom property.** -/
 theorem codePoset_slalom {hB : B ∈ V} {hA : A ∈ V} {he : e ∈ V} {hY : Y ∈ V}
     {G : Set ZFSet.{u}} (hG : IsGeneric (codePoset V aleph1In_mem hB hA he hY) G) :
     Slalom V (genericExtension V (codePoset V aleph1In_mem hB hA he hY).P G) := by
   by_cases h : IsCode e ∧ IsTower V (aleph1In V) B A
   · have S : Setting V B A e Y := ⟨hB, hA, he, hY, h.1, h.2⟩
-    exact slalom_of_hit hG fun _ _ hc hg h1 _ _ _ hD hp ↦
-      S.exists_hit (fun _ _ ↦ codePoset_le) hc hg h1 hD hp
+    refine slalom_of_hit hG fun _ _ hc hg h1 _ _ _ hD hp ↦ ?_
+    obtain ⟨r, ρ, hr, hrg, hrc⟩ := hc.exists_log hg h1
+    obtain ⟨q, hq, Z, -, hZ, hh⟩ := S.exists_hit (fun _ _ ↦ codePoset_le) hr hrg hD hp
+    exact ⟨q, hq, Z, (hZ rfl).mono hrc, hh⟩
   · exact (codePoset_single h).slalom hG
 
 end TopologyByExample.Forcing.BoundedQSet

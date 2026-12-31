@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3905
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PlaneSquares.op3905
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH strengthen Deklan Webster’s matrix colouring for TBE-OP-11242 so that
+  sufficiently late tuples realize the prescribed matrix against infinitely many tuples of
+  each listed sequence. The space is his union of planes, and the uncountable discrete
+  subspace of the square is also his. The resulting pointwise function space is hereditarily
+  Lindelöf, hence hereditarily metacompact. Every uncountable family of nonempty open
+  rectangles in its square has an infinite subfamily with a common point. An uncountable
+  discrete subspace of the square therefore gives an open subspace with no point-finite open
+  refinement of a suitable cover. Positive consistency remains open.

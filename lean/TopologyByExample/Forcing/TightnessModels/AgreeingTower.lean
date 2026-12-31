@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.BoundedQSet.Mixed
 public import TopologyByExample.Forcing.Definability.PureNotions
 public import TopologyByExample.Forcing.PartitionQSet.Preserve
+import TopologyByExample.Forcing.Boolean.Elementary.Height
 import TopologyByExample.Forcing.Boolean.Equality
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
@@ -20,8 +21,8 @@ closed unbounded set. If a countable elementary submodel contains the forcing, t
 a tower and such a set. The height of the submodel belongs to the closed unbounded set, so the
 two towers have the same row at the height, and the given line is a line for the second tower.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -164,21 +165,22 @@ private theorem eq_of_le {V : Set ZFSet.{u}} [TransitiveModel V] {Q Q' : Forcing
       exact (ZFSet.pair_mem_prod.mp (Q.le_subset (hl ▸ Q'.le_refl p hp))).1
   exact ForcingPoset.ext_fields hP hl h1
 
-/-- **Preservation of lines for a second tower.** The coding forcing for a tower whose rows are
-those of `B₀` at all indices in a closed unbounded set preserves the lines whose marks are given by
-`B₀`. The submodels need not contain the tower. -/
-theorem preservesLines_mixPoset_of_agrees (hi : IsIndex M.carrier I) (h0 : ∅ ∈ c)
+/-- A submodel containing the order and the first tower can recover a presentation of
+the coding poset. The recovered tower agrees with the first one on a club, in particular
+at the height of the submodel. The original coding parameters need not belong to it. -/
+theorem reflect_code_of_agrees {θ N : ZFSet.{u}} (hi : IsIndex M.carrier I) (h0 : ∅ ∈ c)
     (hBK : B ⊆ ZFSet.prod I ZFSet.omega) (hAK : A ⊆ ZFSet.prod I ZFSet.omega)
-    (hag : BoundedQSet.IsTower M.carrier I B A → Agrees M.carrier I B₀ B)
-    (hX : ∀ θ N, ArithModel M.carrier θ N → X ∈ N → e ∈ N ∧ rndBinSeqs.{u} ∈ N) :
-    PreservesLines M.carrier (mixPoset M.carrier hI hB hA he hc hg) C Ω B₀ X := by
-  by_cases hset : IsCode e ∧ BoundedQSet.IsTower M.carrier I B A
-  swap
-  · rw [mixPoset_code h0]
-    exact preservesLines_of_single (fun p hp ↦ (mem_codeP.mp hp).2.resolve_right fun h ↦ hset h.1)
-      C Ω B₀ X
-  obtain rfl := hset.2.eq_aleph1 hI hB hi
-  obtain ⟨E, hE, hEc, hEB⟩ := hag hset.2
+    (ht : BoundedQSet.IsTower M.carrier I B A) (hag : Agrees M.carrier I B₀ B)
+    (hm : Model M.carrier θ N) (hl : (mixPoset M.carrier hI hB hA he hc hg).le ∈ N)
+    (hBN : B₀ ∈ N) (heN : e ∈ N) (hr : rndBinSeqs.{u} ∈ N) :
+    ∃ B₁ ∈ N, ∃ A₁ ∈ N, ∃ Y, ∃ (hB₁ : B₁ ∈ M.carrier) (hA₁ : A₁ ∈ M.carrier)
+      (hY : Y ∈ M.carrier),
+      mixPoset M.carrier hI hB hA he hc hg = codePoset M.carrier aleph1In_mem hB₁ hA₁ he hY ∧
+      Agrees M.carrier (aleph1In M.carrier) B₀ B₁ ∧
+      ∀ k ∈ ZFSet.omega, ZFSet.pair (Model.height M.carrier N) k ∈ B₁ ↔
+        ZFSet.pair (Model.height M.carrier N) k ∈ B₀ := by
+  obtain rfl := ht.eq_aleph1 hI hB hi
+  obtain ⟨E, hE, hEc, hEB⟩ := hag
   -- A small code for the decoded set.
   have h1 := aleph1In_mem (M := M.carrier)
   have hone : zfNat.{u} 1 ∈ M.carrier := trans omega_mem (zfNat_mem_omega 1)
@@ -208,12 +210,10 @@ theorem preservesLines_mixPoset_of_agrees (hi : IsIndex M.carrier I) (h0 : ∅ �
     rw [mixPoset_code h0, mixPoset_code hcc]
     congr 1
     exact hYc.symm
-  rw [hQ]
-  clear hQ
-  intro θ N ℓ h hpow hPN hl hC hΩ hBN hXN hℓ hF
-  obtain ⟨heN, hr⟩ := hX θ N h hXN
-  have hm := h.model
-  have hne := h.nonempty
+  rw [hQ] at hl ⊢
+  have hne : ∃ x, x ∈ N := ⟨_, hBN⟩
+  have hω := hm.omega_mem hBN
+  have hn (n : ℕ) := hm.countable_subset hω isCountableIn_omega (zfNat_mem_omega n)
   have hreg := hm.regular
   have hHω := omega_mem_heredCardLtIn hm.mem hreg.1 hm.omega
   have hH1 := hm.elem.2.2.1 (elemSubmodel_aleph1In_mem hm.mem hreg hm.large hm.elem.2.2 hne)
@@ -223,18 +223,18 @@ theorem preservesLines_mixPoset_of_agrees (hi : IsIndex M.carrier I) (h0 : ∅ �
     subset_mem_heredCardLtIn_of_mem hm.mem hreg.1 hx hy hxy
   have hHM {x : ZFSet.{u}} (hx : x ∈ heredCardLtIn M.carrier θ) : x ∈ M.carrier :=
     ((mem_heredCardLtIn hm.mem hreg.1).mp hx).1
-  have hKN := Model.prod_mem hm h1N h.omega
+  have hKN := Model.prod_mem hm h1N hω
   have hcN : c' ∈ heredCardLtIn M.carrier θ := by
     refine hsubH hc' (hm.elem.2.2.1 (elemSubmodel_insert_mem hm.mem hreg hm.omega hm.elem.2.2
-      (h.nat 0) (Model.prod_mem hm (h.nat 1)
-        (Model.prod_mem hm h1N (h.nat 1))))) fun z hz ↦ ?_
+      (hn 0) (Model.prod_mem hm (hn 1)
+        (Model.prod_mem hm h1N (hn 1))))) fun z hz ↦ ?_
     rcases ZFSet.mem_insert_iff.mp hz with hz | hz
     · exact ZFSet.mem_insert_iff.mpr (.inl hz)
     · obtain ⟨p, hp, x, hx, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
       exact ZFSet.mem_insert_iff.mpr (.inr (ZFSet.pair_mem_prod.mpr ⟨hp, hx⟩))
   have hfun (f) (hf : ZFSet.IsFunc ZFSet.omega ZFSet.omega f) :
       f ∈ {z | z ∈ heredCardLtIn M.carrier θ} ↔ f ∈ M.carrier :=
-    ⟨hHM, fun h' ↦ hsubH h' (hm.elem.2.2.1 (Model.prod_mem hm h.omega h.omega))
+    ⟨hHM, fun h' ↦ hsubH h' (hm.elem.2.2.1 (Model.prod_mem hm hω hω))
       hf.1⟩
   have hrH := hm.elem.2.2.1 hr
   -- The order of the forcing is given by the formula in the large set.
@@ -254,7 +254,7 @@ theorem preservesLines_mixPoset_of_agrees (hi : IsIndex M.carrier I) (h0 : ∅ �
   set Q := mixPoset M.carrier hI hB hA he hc' hone with hQdef
   have hconst (i) : consts (aleph1In M.carrier) e Q.le B₀ i ∈ N := by
     rcases i with _ | _ | _ | _ | _ | _ | _ | _ | i
-    exacts [hr, h.nat 0, h.nat 1, h.nat 2, h1N, h.omega, heN, hl, hBN]
+    exacts [hr, hn 0, hn 1, hn 2, h1N, hω, heN, hl, hBN]
   have hcons {x : ZFSet.{u}} {ρ : ℕ → ZFSet.{u}} (hx : x ∈ N) (hρ : ∀ i, ρ i ∈ N) (i) :
       envCons x ρ i ∈ N := by
     cases i
@@ -267,7 +267,7 @@ theorem preservesLines_mixPoset_of_agrees (hi : IsIndex M.carrier I) (h0 : ∅ �
   -- Witnesses in the submodel.
   obtain ⟨B₁, hB₁, h₁⟩ := reflect_witness hm pure_desc.ex.ex.ex.ex hconst
     ⟨B, hsubH hB (hm.elem.2.2.1 hKN) hBK, A, hsubH hA (hm.elem.2.2.1 hKN) hAK, c', hcN, zfNat 1,
-      hm.elem.2.2.1 (h.nat 1), E, hsubH hE hH1 hEc.1, hcc, fun S hS U hU ↦ by
+      hm.elem.2.2.1 (hn 1), E, hsubH hE hH1 hEc.1, hcc, fun S hS U hU ↦ by
         rw [comp_place]
         exact (hdesc hB hA hc' hone hcc (hHM hS) (hHM hU)).symm, hEc, hEB⟩
   obtain ⟨A₁, hA₁, h₁⟩ := reflect_witness hm pure_desc.ex.ex.ex (hcons hB₁ hconst) h₁
@@ -297,24 +297,36 @@ theorem preservesLines_mixPoset_of_agrees (hi : IsIndex M.carrier I) (h0 : ∅ �
       exact (hle (hQle hz).1 (hQle hz).2).mp hz
     · obtain ⟨S, hS, U, hU, rfl⟩ := ZFSet.mem_prod.mp (ForcingPoset.le_subset _ hz)
       exact (hle (hsub₁ hS) (hsub₁ hU)).mpr hz
-  -- The height of the submodel belongs to the closed unbounded set.
-  have hδ : N ∩ aleph1In M.carrier ∈ E₁ := by
-    refine hE₁c.2.2 _ (elemSubmodel_inter_aleph1In_isOrdinal hm.mem hreg hm.large hm.elem).2
-      (fun h' ↦ ?_) fun β hβ ↦ ?_
-    · have h0 : (∅ : ZFSet.{u}) ∈ N ∩ aleph1In M.carrier := ZFSet.mem_inter.mpr
-        ⟨h.nat 0, omega_subset_alephNatIn 1 (zfNat_mem_omega 0)⟩
-      exact ZFSet.notMem_empty ∅ (h'.subst (motive := fun x ↦ ∅ ∈ x) h0)
-    obtain ⟨hβN, hβ1⟩ := ZFSet.mem_inter.mp hβ
-    obtain ⟨γ, hγ, hβγ⟩ := hE₁c.2.1 β hβ1
-    obtain ⟨γ, hγN, hγ⟩ := hm.pick (sep_mem_model hm hE₁ (R := fun γ ↦ β ∈ γ) (by bdef hne))
-      ⟨γ, ZFSet.mem_sep.mpr ⟨hγ, hβγ⟩⟩
-    obtain ⟨hγ, hβγ⟩ := ZFSet.mem_sep.mp hγ
-    exact ⟨γ, hγ, hβγ, ZFSet.mem_inter.mpr ⟨hγN, hE₁c.1 hγ⟩⟩
+  have hδ := (Elementary.CountableElemModel.ofIsCountableElemSubmodel
+    ⟨hm.mem, hm.regular, hm.large⟩ hm.elem hne).height_mem_club hE₁ hE₁c
+  exact ⟨B₁, hB₁, A₁, hA₁, _, hm.trans hB₁, hm.trans hA₁,
+    target_mem hI (hm.trans hc₁) (hm.trans hg₁), hQ₁.trans (mixPoset_code h₀),
+    ⟨E₁, hm.trans hE₁, hE₁c, hE₁B⟩, hE₁B _ hδ⟩
+
+/-- **Preservation of lines for a second tower.** The coding forcing for a tower whose rows are
+those of `B₀` at all indices in a closed unbounded set preserves the lines whose marks are given by
+`B₀`. The submodels need not contain the tower. -/
+theorem preservesLines_mixPoset_of_agrees (hi : IsIndex M.carrier I) (h0 : ∅ ∈ c)
+    (hBK : B ⊆ ZFSet.prod I ZFSet.omega) (hAK : A ⊆ ZFSet.prod I ZFSet.omega)
+    (hag : BoundedQSet.IsTower M.carrier I B A → Agrees M.carrier I B₀ B)
+    (hX : ∀ θ N, ArithModel M.carrier θ N → X ∈ N → e ∈ N ∧ rndBinSeqs.{u} ∈ N) :
+    PreservesLines M.carrier (mixPoset M.carrier hI hB hA he hc hg) C Ω B₀ X := by
+  by_cases hset : IsCode e ∧ BoundedQSet.IsTower M.carrier I B A
+  swap
+  · rw [mixPoset_code h0]
+    exact preservesLines_of_single (fun p hp ↦ (mem_codeP.mp hp).2.resolve_right fun h ↦ hset h.1)
+      C Ω B₀ X
+  intro θ N ℓ h hpow hPN hl hC hΩ hBN hXN hℓ hF
+  obtain ⟨heN, hr⟩ := hX θ N h hXN
+  have hm := h.model
+  have hreg := hm.regular
+  obtain ⟨B₁, hB₁, A₁, hA₁, Y, hB₁M, hA₁M, hY, hQ₁, -, hδ⟩ :=
+    reflect_code_of_agrees hi h0 hBK hAK hset.2 (hag hset.2) hm hl hBN heN hr
   have hℓ₁ : IsLine M.carrier C Ω B₁ N ℓ := ⟨hℓ.idx, hℓ.steep, hℓ.arith, hℓ.mono, hℓ.bound,
-    fun k ↦ (hE₁B _ hδ _ (zfNat_mem_omega k)).trans (hℓ.marks k)⟩
-  have key : PreservesLines M.carrier Q C Ω B₁
+    fun k ↦ (hδ _ (zfNat_mem_omega k)).trans (hℓ.marks k)⟩
+  have key : PreservesLines M.carrier (mixPoset M.carrier hI hB hA he hc hg) C Ω B₁
       (ZFSet.pair A₁ (ZFSet.pair e rndBinSeqs)) := by
-    rw [hQ₁, mixPoset_code h₀]
+    rw [hQ₁]
     refine preservesLines_codePoset fun θ N h hN ↦ ?_
     have hp {x y : ZFSet.{u}} (h' : ZFSet.pair x y ∈ N) :=
       elemSubmodel_pair_proj_mem h.model.mem h.model.regular h.model.elem.2.2 h'

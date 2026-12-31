@@ -184,7 +184,9 @@ private theorem horProfile_of_built_lift {M_e M_p : CTM.{u}}
   have hprof : HorProfile (M_e.extend _ hH').carrier := by
     refine ⟨hnb H hH', B.iter.covering hC_ch hC_ccc hH' (hloc H hH'),
       B.not_bounding hC_len hC_ccc hH', B.not_splitting hC_len hC_ccc hH',
-      B.continuum hC_len hC_ch hC_ccc hH', ?_⟩
+      B.continuum hC_len hC_ch hC_ccc hH', ?_,
+      (hloc H hH').oneBoundLocalizationIn (subset_genericExtension _ hH'.one_mem) hC_ch
+        (ccc_aleph1In_eq M_e _ hc' hH')⟩
     rw [ccc_alephNatIn_eq M_e _ hc' hH' 3, ccc_aleph1In_eq M_e _ hc' hH']
     exact injection_powersetIn_up h3 (subset_genericExtension _ hH'.one_mem) (alephNatIn_mem 3)
       aleph1In_mem

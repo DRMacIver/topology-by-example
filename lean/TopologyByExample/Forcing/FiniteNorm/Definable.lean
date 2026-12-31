@@ -115,7 +115,7 @@ theorem exists_fam (N : Finset (Finset ℕ)) : ∃ F, fam F = N :=
 def Answers (m b : ℕ) (w₁ w₂ w₃ : Finset ℕ) (J : ℕ) (F' : Finset ℕ) : Prop :=
   (∃ a, ∀ z ∈ F', ∀ x ∈ fs z, fn w₁ x = a) ∧ (∃ a, ∀ z ∈ F', fn w₂ z = a) ∧
     ∀ j < J, b ≤ j → ∃ A : Finset ℕ, (∀ z ∈ F', fn w₃ (Nat.pair j z) ∈ A) ∧
-      A.card ^ (m + 1) ≤ Num.P j
+      A.card ^ (m + 1) ≤ Num.k j
 
 /-- The three finite sets give colourings with few colours. -/
 def IsTest (m b : ℕ) (w₁ w₂ w₃ : Finset ℕ) : Prop :=
@@ -145,7 +145,7 @@ theorem nor_succ_iff {m b : ℕ} {F : Finset ℕ} : Nor (m + 1) b (fam F) ↔
     have hpos : 0 < base m b := (Nat.zero_le _).trans_lt (lt_base m b)
     have hJ (J : ℕ) : ∃ F' ⊆ F, Nor m b (fam F') ∧ (∃ a, ∀ z ∈ F', ∀ x ∈ fs z, c x = a) ∧
         (∃ a, ∀ z ∈ F', p (fs z) = a) ∧ ∀ j < J, b ≤ j →
-          ((fam F').image (f j)).card ^ (m + 1) ≤ Num.P j := by
+          ((fam F').image (f j)).card ^ (m + 1) ≤ Num.k j := by
       obtain ⟨w₃, h₃, h₃'⟩ := exists_fn ((Finset.range J ×ˢ F).image fun q ↦ Nat.pair q.1 q.2)
         fun n ↦ f n.unpair.1 (fs n.unpair.2)
       have ht : IsTest m b w₁ w₂ w₃ := by
@@ -174,7 +174,7 @@ theorem nor_succ_iff {m b : ℕ} {F : Finset ℕ} : Nor (m + 1) b (fam F) ↔
     -- one subset works for infinitely many bounds
     obtain ⟨F', hF', hinf⟩ : ∃ F' ⊆ F, ∀ J₀, ∃ J ≥ J₀, Nor m b (fam F') ∧
         (∃ a, ∀ z ∈ F', ∀ x ∈ fs z, c x = a) ∧ (∃ a, ∀ z ∈ F', p (fs z) = a) ∧
-          ∀ j < J, b ≤ j → ((fam F').image (f j)).card ^ (m + 1) ≤ Num.P j := by
+          ∀ j < J, b ≤ j → ((fam F').image (f j)).card ^ (m + 1) ≤ Num.k j := by
       by_contra! hne
       choose! J₀ hJ₀ using hne
       obtain ⟨F', hF', hN, h1, h2, h3⟩ := hJ (F.powerset.sup J₀)
@@ -227,10 +227,8 @@ theorem _root_.TopologyByExample.Forcing.FilterMiller.Term.tower (ht : Term N t)
 
 /-- The logarithms of the numbers of points are definable. -/
 theorem _root_.TopologyByExample.Forcing.FilterMiller.Term.numK (ht : Term N t) :
-    Term N (fun ρ ↦ Num.k (t ρ)) := by
-  have h : DefinablePred N (fun ρ ↦ 2 ^ de ℕ (ρ 0) = Num.P (t fun n ↦ ρ (n + 1))) :=
-    Term.eq (.pow (.const 2) (.ofDef (.var 0))) (.primrec Num.primrec_P ht.shift)
-  exact h.of_iff fun ρ _ ↦ ⟨fun h ↦ Nat.pow_right_injective le_rfl h, fun h ↦ h ▸ rfl⟩
+    Term N (fun ρ ↦ Num.k (t ρ)) :=
+  .primrec (Primrec.nat_iff.mp Num.primrec_k') ht
 
 /-- The logarithms of the numbers of points at the previous places are definable. -/
 theorem _root_.TopologyByExample.Forcing.FilterMiller.Term.numPrev (ht : Term N t) :
@@ -297,7 +295,7 @@ private theorem def_answers (ht : Term N t) (hs : Term N s) (hf : Term N f) (hg 
     DefinablePred N (fun ρ ↦ Answers (t ρ) (s ρ) (f ρ) (g ρ) (h ρ) (J ρ) (F ρ)) := by
   unfold Answers
   rdef [ht, hs, hf, hg, hh, hJ, hF, Term.fn, Term.finCard, Term.natPair,
-    Term.primrec Num.primrec_P]
+    Term.numK]
 
 private theorem def_isTest (ht : Term N t) (hs : Term N s) (hf : Term N f) (hg : Term N g)
     (hh : Term N h) : DefinablePred N (fun ρ ↦ IsTest (t ρ) (s ρ) (f ρ) (g ρ) (h ρ)) := by

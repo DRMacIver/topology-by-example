@@ -73,6 +73,16 @@ theorem closed_base : IsClosedEmbedding (base : X → CofiniteRow X) := by
 theorem tendsto_dot (x : X) : Tendsto dot atTop (𝓝 (base x)) :=
   tendsto_nhds.mpr fun _ h hx ↦ h.2 _ hx
 
+/-- Every nonempty open set meets the row. -/
+theorem dense_dot : Dense (range (dot : ℕ → CofiniteRow X)) := by
+  rintro (x | n)
+  · exact mem_closure_of_tendsto (tendsto_dot x) (.of_forall mem_range_self)
+  exact subset_closure (mem_range_self n)
+
+/-- The row is a countable dense set. -/
+theorem separable : SeparableSpace (CofiniteRow X) :=
+  ⟨range dot, countable_range _, dense_dot⟩
+
 /-- Each isolated point is clopen even when the original space is not T₁. -/
 theorem clopen_dot (n : ℕ) : IsClopen ({dot n} : Set (CofiniteRow X)) := by
   refine ⟨isOpen_compl_iff.mp ⟨by simp [preimage], fun _ _ ↦ ?_⟩,

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Boolean.Elementary.VStageReflect
 public import TopologyByExample.Forcing.Capture.Mixed.Final.TreeBounds
 import TopologyByExample.Forcing.Boolean.Elementary.Skolem
+import TopologyByExample.Forcing.Logic.Relativize
 
 /-!
 # Reflection for the recursion of the vertical orders

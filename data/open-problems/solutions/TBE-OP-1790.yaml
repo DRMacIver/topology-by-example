@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1790
+resolution: literature_resolution
+side: disproved
+date: '2026-12-29'
+contributor: Vadim
+agent: Codex
+model: GPT-6.2
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HomogeneousCosetCounterexample.op1790_disproved
+points: 60
+notes: Negative answer. A variant of the circle resolution over a product of finite cyclic groups of increasing
+  orders is compact and homogeneous. Its connected-fibre projection onto a totally disconnected base is not
+  open, whereas any retract of a coset space has open saturation for such a projection. The counterexample
+  and homogeneity are proved in Lean. J. van Mill and G. J. Ridderbos, Notes on Retracts of Coset Spaces (2005),
+  Example 4.1, https://staff.fnwi.uva.nl/j.vanmill/papers/papers2005/powerhom.pdf. Formalized by ChatGPT GPT-6.2
+  under Vadim’s direction.

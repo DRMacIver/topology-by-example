@@ -20,8 +20,8 @@ Consequences of the covering property for stationary sets, proved in a transitiv
 * `StationaryCoveringIn.exists_often`: some countable ordinal belongs to infinitely many of the
   members of an infinite sequence of nonempty traces.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -202,12 +202,12 @@ theorem isStationaryIn_aleph1 : IsStationaryIn M (aleph1In M) := ⟨fun _ h ↦ 
   obtain ⟨β, hβ, -⟩ := hCc.2.1 ∅ zero_mem_aleph1
   exact ⟨β, hCc.1 hβ, hβ⟩⟩
 
-/-- Among infinitely many nonempty traces, some countable ordinal belongs to infinitely many. -/
-theorem StationaryCoveringIn.exists_often (hc : StationaryCoveringIn M e h)
-    (hi : IsIndexing (aleph1In M) e) {D V : ZFSet.{u}} (hD : D ∈ M) (hDω : D ⊆ ZFSet.omega)
+/-- If every stationary set can be completed by finitely many ordinals to meet each
+row of an infinite sequence, some ordinal belongs to infinitely many rows. -/
+theorem exists_often_of_cover {D V : ZFSet.{u}} (hD : D ∈ M) (hDω : D ⊆ ZFSet.omega)
     (hDi : {j | j ∈ D}.Infinite) (hV : V ∈ M)
-    (ht : ∀ j ∈ D, Trace (aleph1In M) e h {x | ZFSet.pair j x ∈ V})
-    (hn : ∀ j ∈ D, ∃ β, ZFSet.pair j β ∈ V) :
+    (hc : ∀ S ∈ M, IsStationaryIn M S → ∃ F ∈ finSubsetsIn M (aleph1In M),
+      ∀ j ∈ D, (∃ η ∈ F, ZFSet.pair j η ∈ V) ∨ ∃ γ ∈ S, ZFSet.pair j γ ∈ V) :
     ∃ β ∈ aleph1In M, {j | j ∈ D ∧ ZFSet.pair j β ∈ V}.Infinite := by
   have hO := aleph1In_mem (M := M)
   have hw := omega_mem (M := M)
@@ -222,16 +222,27 @@ theorem StationaryCoveringIn.exists_often (hc : StationaryCoveringIn M e h)
         obtain ⟨E, h1, h2⟩ := exists_mem_finSubsetsIn hw (hfin hβ) fun j hj ↦ hDω hj.1
         exact ⟨E, h1, fun j hj hp ↦ (h2 j).mpr ⟨hj, hp⟩⟩
   have hEM := trans hFω hE
-  obtain ⟨F, hF, hFw⟩ := hc.exists_works hi (sep_mem_of_definable (by tvdef) hO) hs
+  obtain ⟨F, hF, hFw⟩ := hc _ (sep_mem_of_definable (by tvdef) hO) hs
   obtain ⟨j, hj, hjn⟩ := (hDi.sdiff (((finite_of_mem_finSubsetsIn hO hF).biUnion fun η hη ↦
     hfin (subset_of_mem_finSubsetsIn hO hF hη)).union (finite_of_mem_finSubsetsIn hw hE))).nonempty
-  have hj : j ∈ D := hj
+  rcases hFw j hj with ⟨η, hη, hηW⟩ | ⟨γ, hγ, hh⟩
+  · exact hjn (.inl (Set.mem_iUnion₂.mpr ⟨η, hη, hj, hηW⟩))
+  exact hjn (.inr ((ZFSet.mem_sep.mp hγ).2 j hj hh))
+
+/-- Among infinitely many nonempty traces, some countable ordinal belongs to infinitely many. -/
+theorem StationaryCoveringIn.exists_often (hc : StationaryCoveringIn M e h)
+    (hi : IsIndexing (aleph1In M) e) {D V : ZFSet.{u}} (hD : D ∈ M) (hDω : D ⊆ ZFSet.omega)
+    (hDi : {j | j ∈ D}.Infinite) (hV : V ∈ M)
+    (ht : ∀ j ∈ D, Trace (aleph1In M) e h {x | ZFSet.pair j x ∈ V})
+    (hn : ∀ j ∈ D, ∃ β, ZFSet.pair j β ∈ V) :
+    ∃ β ∈ aleph1In M, {j | j ∈ D ∧ ZFSet.pair j β ∈ V}.Infinite := by
+  refine exists_often_of_cover hD hDω hDi hV fun S hS hs ↦ ?_
+  obtain ⟨F, hF, hFw⟩ := hc.exists_works hi hS hs
+  refine ⟨F, hF, fun j hj ↦ ?_⟩
   obtain ⟨β, hβ⟩ := hn j hj
   obtain ⟨T, hT, hTS, hTc⟩ := hFw.covers hi ((ht j hj).subset hβ)
-  rcases coversBy_apply hTc (ht j hj) hβ with ⟨η, hη, hηW⟩ | ⟨γ, hγ, hh⟩
-  · exact hjn (.inl (Set.mem_iUnion₂.mpr ⟨η, hη, hj, hηW⟩))
-  · obtain ⟨hγ1, hγE⟩ := ZFSet.mem_sep.mp (hTS hγ)
-    exact hjn (.inr (hγE j hj ((ht j hj).mem_of_hits γ hγ1 hh)))
+  exact (coversBy_apply hTc (ht j hj) hβ).imp_right fun ⟨γ, hγ, hh⟩ ↦
+    ⟨γ, hTS hγ, (ht j hj).mem_of_hits γ (hs.1 (hTS hγ)) hh⟩
 
 end Property
 

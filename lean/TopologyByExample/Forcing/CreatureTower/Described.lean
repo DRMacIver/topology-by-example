@@ -21,8 +21,8 @@ and use the poset of trees with big sets of labels at the levels in the set of t
 is given by one formula in all models. So the properties of the posets of trees give the structure
 which is used in the iteration.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -216,7 +216,7 @@ def treePoset (D : Params M) (N : Set ZFSet.{u}) [TransitiveModel N] (hN : M ⊆
   D.poset hN (levels_mem hc hg) (indices_mem (hN (aleph1In_mem (M := M))) hc hg)
 
 /-- The formula describes the order of the posets of trees. -/
-theorem treeOn_iff (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s)
+theorem treeOn_iff (D : Params M) {s : ZFSet.{u}} (hs : Width M D.guardWidth s)
     (N : Set ZFSet.{u}) [TransitiveModel N] (hN : M ⊆ N) {c g : ZFSet.{u}} (hc : c ∈ N)
     (hg : g ∈ N) {σ τ : ZFSet.{u}} (hσ : σ ∈ N) (hτ : τ ∈ N) :
     TreeOn N (Iterand.assign (treeConsts D s) c g σ τ) ↔ (treePoset D N hN hc hg).Le σ τ := by
@@ -237,7 +237,7 @@ theorem treeOn_iff (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s)
       empty_mem N, rfl, h⟩
 
 /-- The posets of trees, given by a formula. -/
-def treeDescribed (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s) :
+def treeDescribed (D : Params M) {s : ZFSet.{u}} (hs : Width M D.guardWidth s) :
     Iterand.Described M where
   form := TreeOn
   par := treeConsts D s
@@ -273,10 +273,10 @@ structure TreeFacts {M : CTM.{u}} (D : Params M.carrier) : Prop where
       ∀ H (hH : IsGeneric (D.poset hN hT hY) H), ∃ Δ ∈ (N.extend _ hH).carrier,
         SplitsAlong T (aleph1In M.carrier) D.x Δ Y
 
-/-- The posets of trees can be used in the iteration. -/
-theorem TreeFacts.nonempty_splittingAlong {M : CTM.{u}} {D : Params M.carrier}
-    (h : TreeFacts D) : Nonempty (SplittingAlong D) := by
-  obtain ⟨s, hs⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_s'
+/-- Retain the description so that other properties of these trees can be used. -/
+theorem TreeFacts.exists_splittingAlong {M : CTM.{u}} {D : Params M.carrier}
+    (h : TreeFacts D) {s : ZFSet.{u}} (hs : Width M.carrier D.guardWidth s) :
+    ∃ F : SplittingAlong D, F.E = treeDescribed D hs := by
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hF := finSeqs_mem_of_mem (M := M.carrier) hω
   have hI (N : CTM.{u}) (hN : M.carrier ⊆ N.carrier) {c g : ZFSet.{u}} (hc : c ∈ N.carrier)
@@ -297,14 +297,22 @@ theorem TreeFacts.nonempty_splittingAlong {M : CTM.{u}} {D : Params M.carrier}
         rw [hct, levels_pair]
         exact h𝓑)
     meagre := fun N hN c g δ t hc hg hct h1 hx hT ↦
-      h.meagre N hN (levels_mem hc hg) (hI N hN hc hg) ⟨h1, hx⟩ (by
+      h.meagre N hN (levels_mem hc hg) (hI N hN hc hg) (.of_avoiding h1 hx) (by
         rw [hct, levels_pair]
         exact hT)
     splits := fun N hN c g δ t hc hg hct h1 hx hT H hH ↦ by
-      obtain ⟨Δ, hΔ, h'⟩ := h.splits N hN (levels_mem hc hg) (hI N hN hc hg) ⟨h1, hx⟩ (by
-        rw [hct, levels_pair]
-        exact hT) H hH
+      obtain ⟨Δ, hΔ, h'⟩ :=
+        h.splits N hN (levels_mem hc hg) (hI N hN hc hg) (.of_avoiding h1 hx) (by
+          rw [hct, levels_pair]
+          exact hT) H hH
       refine ⟨Δ, hΔ, ?_⟩
-      rwa [hct, levels_pair, indices_pair] at h' }⟩
+      rwa [hct, levels_pair, indices_pair] at h' }, rfl⟩
+
+/-- The posets of trees can be used in the iteration. -/
+theorem TreeFacts.nonempty_splittingAlong {M : CTM.{u}} {D : Params M.carrier}
+    (h : TreeFacts D) : Nonempty (SplittingAlong D) := by
+  obtain ⟨_, hs⟩ := D.exists_guardWidth
+  obtain ⟨F, -⟩ := h.exists_splittingAlong hs
+  exact ⟨F⟩
 
 end TopologyByExample.Forcing.CreatureTower

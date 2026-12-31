@@ -10,7 +10,9 @@ public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
 public import TopologyByExample.Forcing.LaverHitting.Witness
 public import TopologyByExample.Forcing.SouslinFree.Countable.Successor
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
+import TopologyByExample.Forcing.Iteration.CS.ExtendGeneric
 import TopologyByExample.Forcing.Iteration.Splice
+import TopologyByExample.Forcing.Names.MixTwo
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
@@ -24,11 +26,16 @@ member of `F` meets every set of the sequence. We show that proper iterations wi
 iterands keep this property. It suffices that the iterands preserve the rows of the relation in
 question.
 
+The hypothesis on an iterand can use a first-order relation between the rows
+and each member of the family. A name for the hitting set, restricted to the
+cone on which it witnesses the property, is empty outside it. Whenever a step
+of the iteration really has to preserve this name the relation therefore holds.
+
 The argument adapts the proof for the hitting sets of the Laver model written by Codex
 (OpenAI's AI model) under the direction of David R. MacIver.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -369,18 +376,70 @@ theorem row_mem {V : Set ZFSet.{u}} [TransitiveModel V] {θ N D n : ZFSet.{u}}
   rintro _ (rfl | rfl)
   exacts [elemSubmodel_omega_subset hθ hr hw hn.2.2 ⟨_, hD⟩ hnω, hD]
 
-/-- A countable support iteration of proper posets which preserve the rows of a relation named at
-an intermediate stage keeps every family in the intermediate model which catches the rows of this
-relation. The indices of the rows form a set of the ground model. -/
-theorem CatchesRows.preserved_of_rows (hproper : CSIterAllProper M S)
+/-- Two readings of a name and a table in a common generic agree. -/
+private theorem same_reading {γ E τ : ZFSet.{u}} {hγ : γ ∈ κ} {hb : β ∈ insert κ κ}
+    {K : Set ZFSet.{u}} (hK : IsGeneric (stage S hγ) K)
+    (hn : IsName (stage S hγ).P τ) (hn' : IsName (csIterPoset M S hb).P τ)
+    (hs : ∀ a m i, ZFSet.pair a (ZFSet.pair m i) ∈ E → a ∈ (stage S hγ).P)
+    (hs' : ∀ a m i, ZFSet.pair a (ZFSet.pair m i) ∈ E → a ∈ (csIterPoset M S hb).P)
+    (hev : Evaluates J K E e) :
+    ∃ L, IsGeneric (csIterPoset M S hb) L ∧ val K τ = val L τ ∧ Evaluates J L E e := by
+  obtain ⟨G, hG, hsub, href⟩ := csIter_extend_tail_generic S _ hK
+  have hβκ : β ⊆ κ := by
+    rcases ZFSet.mem_insert_iff.mp hb with rfl | hh
+    exacts [fun _ h ↦ h, S.κ_ord.isTransitive _ hh]
+  have he : K = {p | p ∈ (stage S hγ).P ∧ p ∈ G} :=
+    Set.ext fun p ↦ ⟨fun h ↦ ⟨hK.subset h, hsub _ h⟩, fun h ↦ href _ h.1 h.2⟩
+  refine ⟨_, csIter_generic_restrict S hb _ hβκ hG, ?_, hev.1, fun m hm i hi ↦ ?_⟩
+  · rw [he, prefix_val hn, prefix_val hn']
+  rw [hev.2 _ hm _ hi]
+  exact ⟨fun ⟨a, ha, h⟩ ↦ ⟨a, ⟨hs' a m i h, hsub _ ha⟩, h⟩,
+    fun ⟨a, ha, h⟩ ↦ ⟨a, href _ (hs a m i h) ha.2, h⟩⟩
+
+/-- An evaluation of a name table is the value of its name for nonempty rows. -/
+private theorem Evaluates.nameTable_eq {P : ForcingPoset M.carrier} {L : Set ZFSet.{u}}
+    {ε : ZFSet.{u}} (h : Evaluates J L (nameTable P J ε) e) (hL : IsGeneric P L)
+    (hj : J ∈ M.carrier) (hε : ε ∈ M.carrier) (hnε : IsName P.P ε)
+    (hne : NonemptyRows ZFSet.omega J (val L ε)) : e = val L ε := by
+  have hh {m i} (hm : m ∈ J) (hi : i ∈ ZFSet.omega) :
+      ZFSet.pair m i ∈ e ↔ ZFSet.pair m i ∈ val L ε := by
+    obtain ⟨j, hj', hjε⟩ := hne.2 _ hm
+    exact (h.2 m hm i hi).trans ((nameTable_iff hL hj hε hnε hm hi).trans
+      (or_iff_left fun hbad ↦ hbad j hj' hjε))
+  ext z
+  constructor
+  · intro hz
+    obtain ⟨m, hm, i, hi, rfl⟩ := ZFSet.mem_prod.mp (h.1 hz)
+    exact (hh hm hi).mp hz
+  · intro hz
+    obtain ⟨m, hm, i, hi, rfl⟩ := ZFSet.mem_prod.mp (hne.1 hz)
+    exact (hh hm hi).mpr hz
+
+/-- If a name is empty, the hitting hypothesis cannot hold. -/
+private theorem retains_of_ne {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
+    {c H : ZFSet.{u}} (h : H ≠ ∅ → Retains J V Q e c H) :
+    Retains J V Q e c H := by
+  intro θ N T hθ hr h1 hp hel hP hl hj he hc hrows hH hit
+  have hw := hr.1.1.isTransitive.mem_trans omega_mem_aleph1In h1
+  obtain ⟨i, -, hi⟩ := hit _ (elemSubmodel_omega_mem hθ hr hw hel.2.2 ⟨_, hj⟩) hrows
+  exact h (fun heq ↦ ZFSet.notMem_empty _ (heq ▸ hi)) hθ hr h1 hp hel hP hl hj he hc hrows hH hit
+
+/-- Preservation for a family at an intermediate stage. It suffices to retain each
+member assuming a first-order relation `R` between that member and the rows. -/
+theorem CatchesRows.preserved_if (hproper : CSIterAllProper M S)
     (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ) (hb : β ∈ insert κ κ) (hα : α ∈ insert κ κ) (hba : β ⊆ α)
     (hj : J ∈ M.carrier) {G : Set ZFSet.{u}} (hG : IsGeneric (csIterPoset M S hα) G)
     {ε : ZFSet.{u}} (hε : ε ∈ M.carrier) (hnε : IsName (csIterPoset M S hb).P ε)
+    {c r : ZFSet.{u}} (hc : c ∈ M.carrier) (hr : r ∈ M.carrier)
+    {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
+    (hR : PureFormula fun _ ρ ↦ ∀ H ∈ ρ 0, R (ρ 4) (ρ 5) (ρ 3) (ρ 1) H)
     (hrow : ∀ γ (hγ : γ ∈ κ) K (hK : IsGeneric (stage S hγ) K) e',
       Evaluates J K (nameTable (csIterPoset M S hb) J ε) e' →
-        RowPreservingFor J (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK) e')
+      ∀ H, R ZFSet.omega J e' r H →
+        Retains J (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK) e' c H)
     (he : val G ε = e) (hne : NonemptyRows ZFSet.omega J e)
     (hf : F ∈ (M.extend _ (csIter_generic_restrict S hb hα hba hG)).carrier)
+    (hF : ∀ H ∈ F, R ZFSet.omega J e r H)
     (hh : CatchesRows (M.extend _ (csIter_generic_restrict S hb hα hba hG)).carrier
       ZFSet.omega J e F) :
     CatchesRows (M.extend _ hG).carrier ZFSet.omega J e F := by
@@ -389,13 +448,14 @@ theorem CatchesRows.preserved_of_rows (hproper : CSIterAllProper M S)
   have hpre := csIter_generic_restrict S hb hα hba hG
   obtain ⟨σ, hs, hn, rfl⟩ := hf
   subst he
-  rw [← prefix_val hnε] at hne hh
+  rw [← prefix_val hnε] at hne hh hF
   have hE : nameTable P J ε ∈ M.carrier := nameTable_mem hj hε
-  obtain ⟨a, ha, hgood⟩ := localize (R := fun V w J e F _ _ ↦ CatchesRows V w J e F ∧
-    (∀ z ∈ e, ∃ m ∈ J, ∃ i ∈ w, z = ZFSet.pair m i) ∧ ∀ m ∈ J, ∃ i ∈ w, ZFSet.pair m i ∈ e)
-    hpre hj hε hnε hs hn hs hn hs hn
-    ((def_catchesRows 4 5 3 0).and (def_nonemptyRows 4 5 3).toPureFormula)
-    ⟨hh, nonemptyRows_iff.mp hne⟩
+  obtain ⟨a, ha, hgood⟩ := localize (R := fun V w J e F r _ ↦ CatchesRows V w J e F ∧
+    ((∀ z ∈ e, ∃ m ∈ J, ∃ i ∈ w, z = ZFSet.pair m i) ∧ ∀ m ∈ J, ∃ i ∈ w, ZFSet.pair m i ∈ e) ∧
+      ∀ H ∈ F, R w J e r H)
+    hpre hj hε hnε hs hn (check_mem P.one_mem hr) (isName_check P.one_mem_P _) hs hn
+    ((def_catchesRows 4 5 3 0).and ((def_nonemptyRows 4 5 3).toPureFormula.and hR))
+    ⟨hh, nonemptyRows_iff.mp hne, by rwa [val_check hpre.one_mem]⟩
   rw [prefix_val hn]
   intro D hD htests
   obtain ⟨δ, hd, hnd, rfl⟩ := hD
@@ -413,27 +473,44 @@ theorem CatchesRows.preserved_of_rows (hproper : CSIterAllProper M S)
     rwa [CSIter.restrict_self ha'.2.1 ha'.2.2.1] at h
   -- Put the relation into the submodel together with the name for the sequence.
   obtain ⟨θ, N, h⟩ := exists_parameters M P Q (csIter_mem_M S hb) (hG.subset hpg)
-    (pair_mem hd (pair_mem hj hE))
+    (pair_mem hd (pair_mem hj (pair_mem hE hc)))
   have hw := h.regular.1.1.isTransitive.mem_trans omega_mem_aleph1In h.large
   obtain ⟨hdN, hEN⟩ := elemSubmodel_pair_proj_mem h.mem h.regular h.elem.2.2 h.name
   obtain ⟨hjN, hEN⟩ := elemSubmodel_pair_proj_mem h.mem h.regular h.elem.2.2 hEN
+  obtain ⟨hEN, hcN⟩ := elemSubmodel_pair_proj_mem h.mem h.regular h.elem.2.2 hEN
   have hP := csIter_isProper_of_shelahIH S hb (csIter_shelah_extension S hproper hb)
   obtain ⟨t, ht, htp, hg⟩ := hP θ h.mem h.regular h.large h.prefixPower N h.elem
     h.prefixSet h.prefixOrder _ hres.mem_left h.restriction
   obtain ⟨L, hL, htL⟩ := exists_generic M P ht
   obtain ⟨τ, hτ, hnt, s, hsL, hval, hit⟩ := local_witness hL hj hε hnε
-    (fun K hK h ↦ nonemptyRows_iff.mpr (hgood K hK h).2) (hL.upward htL ha.1 (htp.trans hres))
+    (fun K hK h ↦ nonemptyRows_iff.mpr (hgood K hK h).2.1) (hL.upward htL ha.1 (htp.trans hres))
     hs hn h.elem.1 h.elem.2.1 (hgood L hL (hL.upward htL ha.1 (htp.trans hres))).1
   obtain ⟨q, hq, hqt, hqs⟩ := hL.directed htL hsL
   have hgen : IsNGenericIn M.carrier P N q :=
     ⟨hL.subset hq, fun D hD hd he s hsq ↦ hg.2 D hD hd he s (hsq.trans hqt)⟩
   have hrows : Rows J S hb N (nameTable P J ε) :=
     ⟨hjN, hEN, fun c m i hc ↦ (pair_nameTable.mp hc).1, nameTable_full hj hε hnε⟩
-  have hext : ConditionalExtension J M S (nameTable P J ε) hα :=
-    conditionalExtension_of_rows S hproper hlim hrow hα
+  let ν := mixTwo P q τ ∅
+  have hν : ν ∈ M.carrier := mixTwo_mem P (trans P.P_mem hgen.1) hτ (empty_mem _)
+  have hnν : IsName P.P ν := isName_mixTwo P hnt (isName_empty _)
+  have hext : ExtendsAt J M S (nameTable P J ε) c ν hα := by
+    refine extendsAt_of_rows S hproper hlim ?_ hα
+    intro γ hγ hname hsub K hK e' hev
+    refine retains_of_ne fun hne ↦ hrow γ hγ K hK e' hev _ ?_
+    obtain ⟨Y, hY, hνY, heY⟩ := same_reading hK hname hnν hsub hrows.sub hev
+    have hqY : q ∈ Y := by
+      by_contra hnq
+      exact hne (hνY.trans ((val_mixTwo_of_notMem P hgen.1 hY hnq).trans (val_empty _)))
+    have hY' := hgood Y hY (hY.upward hqY ha.1 (hqt.trans (htp.trans hres)))
+    rw [hνY, show val Y ν = val Y τ from val_mixTwo_of_mem P hY hqY,
+      heY.nameTable_eq hY hj hε hnε (nonemptyRows_iff.mpr hY'.2.1)]
+    have hvalY := hY'.2.2 _ (hval Y hY (hY.upward hqY (hL.subset hsL) hqs))
+    rwa [val_check hY.one_mem] at hvalY
   obtain ⟨r, ⟨hrq, hng, hr⟩, hkeep⟩ := hext h.mem h.regular h.large h.power h.elem
-    h.fullSet h.fullOrder hb hba h.index hrows hgen.1 hgen hτ hnt
-    (fun K hK hk ↦ hit K hK (hK.upward hk (hL.subset hsL) hqs)) h.cond (hG.subset hpg)
+    h.fullSet h.fullOrder hcN hb hba h.index hrows hgen.1 hgen hν hnν
+    (fun K hK hk ↦ by
+      rw [show val K ν = val K τ from val_mixTwo_of_mem P hK hk]
+      exact hit K hK (hK.upward hk (hL.subset hsL) hqs)) h.cond (hG.subset hpg)
   have hrr := csIter_le_restrict_self S hb hα hba hng.1
   rw [hrq] at hrr
   have hrp := hr r hng.1 (.refl hng.1) (hrr.trans (lift_le hα hba (hqt.trans htp)))
@@ -459,7 +536,30 @@ theorem CatchesRows.preserved_of_rows (hproper : CSIterAllProper M S)
         (.inl (by rwa [prefix_val hnε]))
       exact ⟨i, ZFSet.mem_sep.mpr ⟨hi, hiD⟩, c, hc.2, hcE⟩⟩
   obtain ⟨hi, hiD⟩ := ZFSet.mem_sep.mp hi
+  have hqK := hK.upward hrK hrr.mem_right hrr
+  rw [← prefix_val hnν, val_mixTwo_of_mem P (csIter_generic_restrict S hb hα hba hK)
+    (show q ∈ {p | p ∈ P.P ∧ p ∈ K} from ⟨hgen.1, hqK⟩), prefix_val hnt] at hiB
   exact ⟨i, hi, hiD, hiB⟩
+
+/-- A countable support iteration of proper posets which preserve the rows of a relation named at
+an intermediate stage keeps every family in the intermediate model which catches the rows of this
+relation. The indices of the rows form a set of the ground model. -/
+theorem CatchesRows.preserved_of_rows (hproper : CSIterAllProper M S)
+    (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ) (hb : β ∈ insert κ κ) (hα : α ∈ insert κ κ) (hba : β ⊆ α)
+    (hj : J ∈ M.carrier) {G : Set ZFSet.{u}} (hG : IsGeneric (csIterPoset M S hα) G)
+    {ε : ZFSet.{u}} (hε : ε ∈ M.carrier) (hnε : IsName (csIterPoset M S hb).P ε)
+    (hrow : ∀ γ (hγ : γ ∈ κ) K (hK : IsGeneric (stage S hγ) K) e',
+      Evaluates J K (nameTable (csIterPoset M S hb) J ε) e' →
+        RowPreservingFor J (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK) e')
+    (he : val G ε = e) (hne : NonemptyRows ZFSet.omega J e)
+    (hf : F ∈ (M.extend _ (csIter_generic_restrict S hb hα hba hG)).carrier)
+    (hh : CatchesRows (M.extend _ (csIter_generic_restrict S hb hα hba hG)).carrier
+      ZFSet.omega J e F) :
+    CatchesRows (M.extend _ hG).carrier ZFSet.omega J e F :=
+  .preserved_if (R := fun _ _ _ _ H ↦ H = H) hproper hlim hb hα hba hj hG hε hnε
+    (empty_mem _) (empty_mem _) (PureDelta0.ball 0 (.eq 0 0)).toPureFormula
+    (fun γ hγ K hK e' hev _ _ ↦ RowPreservingFor.retains (hrow γ hγ K hK e' hev))
+    he hne hf (fun _ _ ↦ rfl) hh
 
 /-- A countable support iteration of proper posets which are row preserving keeps every family in
 an intermediate model which catches the rows of a relation of this model. The indices of the rows

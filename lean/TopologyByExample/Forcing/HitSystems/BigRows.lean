@@ -12,6 +12,7 @@ import TopologyByExample.Forcing.FilterMiller.Model
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.HitSystems.BigFull
 import TopologyByExample.Forcing.HitSystems.MathiasRows
+import TopologyByExample.Forcing.JointProfiles.Reaping
 import TopologyByExample.Forcing.OstaszewskiFull.Linked
 import TopologyByExample.Forcing.OstaszewskiFull.MoreRows
 import TopologyByExample.Forcing.ProperModels.Subgraphs
@@ -26,8 +27,8 @@ trees. So there are models of `𝔟 = cov(ℳ) = ℵ₁ < 𝔰` and of `𝔟 = �
 compact dense system of neighbourhoods on `ω₁`, with and without a Souslin tree and for both sizes
 of the power set of `ω₁`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -85,17 +86,6 @@ private theorem supplies_fmPoset_preservesSouslin :
   FilterMiller.supplies_fmPoset.mono fun N _ h ↦ h ▸ fun _ hH _ hT hTS ↦
     FilterMiller.fmPoset_souslin N hT hTS hH
 
-/-- The invariants of a model with `𝔟 = ℵ₁ < 𝔰`. -/
-private theorem invariantValues_of_bounding {N : Set ZFSet.{u}} [TransitiveModel N] {c : Bool}
-    (hs : ¬ SplittingNumberEqAleph1In N) (hb : BoundingNumberEqAleph1In N)
-    (hc : c ↔ ¬ MeagreCoveringEqAleph1In N) :
-    InvariantValues N false false true c true false false :=
-  .of_large (iff_of_false Bool.false_ne_true hs)
-    (iff_of_false Bool.false_ne_true (not_not_intro hb)) hc
-    (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs))
-    (mt dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hs)
-    (not_borelIn_of_boundingNumberEqAleph1In hb)
-
 /-- **`𝔟 = cov(ℳ) = ℵ₁ < 𝔰` with a Souslin tree and a countably compact dense system.** The model
 has `𝔠 = ℵ₂` and no uncountable `Q`-sets, with either value of `2^ℵ₁ > 𝔠`. -/
 theorem realised_filterMiller_tree_compactDenseSystem (power : Bool) :
@@ -105,9 +95,7 @@ theorem realised_filterMiller_tree_compactDenseSystem (power : Bool) :
     (fun _ ↦ supplies_fmPoset_addsReal) (fun _ ↦ supplies_fmPoset_preservesSouslin)
     (fun _ ↦ supplies_fmPoset_keepsHit) (fun M hCH _ G hG ↦ by
       have hr : MillerReapingIn (M.extend _ hG).carrier := FilterMiller.iter_reaping M hCH hG
-      exact invariantValues_of_bounding (FilterMiller.not_splittingNumberEqAleph1In M hG hCH)
-        hr.boundingNumberEqAleph1In
-        (iff_of_false Bool.false_ne_true (not_not_intro hr.meagreCoveringEqAleph1In))) power
+      exact .of_reaping (FilterMiller.not_splittingNumberEqAleph1In M hG hCH) hr) power
 
 /-- **`𝔟 = cov(ℳ) = ℵ₁ < 𝔰` without Souslin trees and with a countably compact dense system.** The
 model has `𝔠 = ℵ₂` and no uncountable `Q`-sets, with either value of `2^ℵ₁ > 𝔠`. -/
@@ -152,7 +140,7 @@ theorem realised_bigFamilies_cohen_tree_compactDenseSystem (power : Bool) :
             FilterMiller.fmPoset_rowPreservingOn directedRows lowerRight_mem)
           ((supplies_cohen_rowPreserving M _ _).mono
             fun _ _ h ↦ RowHitting.RowPreservingFor.on (h _))
-      exact invariantValues_of_bounding hs (csIter_bounding hCH hAll.proper
+      exact .of_bounding hs (csIter_bounding hCH hAll.proper
         isLimitOrdinal_aleph2In.2.2 hAr.stage (ZFSet.mem_insert _ _) hG)
           (iff_of_true rfl hcov)) power
 

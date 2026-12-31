@@ -9,7 +9,7 @@ public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitRigidSeed
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitPairs
 import all TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitMarkers
 import all TopologyByExample.Slices.FiniteT0.PromotedCorePart02
-import all TopologyByExample.Theorems.PolishSpacesOperators
+import TopologyByExample.Theorems.PuncturedProducts
 import TopologyByExample.Operators.CoreProductTransfers
 import Mathlib.Tactic.FinCases
 
@@ -123,12 +123,7 @@ theorem LeafModel.product (hl : LeafModel d p g a t s) {u v w : Bool}
   have hh : ¬ HasCutPoint (X × Y) := by
     intro k
     obtain ⟨q, hq⟩ := k.exists_point
-    obtain ⟨x, x', hhx⟩ := exists_pair_ne X
-    obtain ⟨y, y', hhy⟩ := exists_pair_ne Y
-    apply hq
-    simpa [Set.sdiff_eq] using
-      PolishSpaces.isPreconnected_prod_diff_singleton isPreconnected_univ isPreconnected_univ
-        (mem_univ x) (mem_univ x') hhx (mem_univ y) (mem_univ y') hhy q
+    exact hq (isPreconnected_compl_singleton_prod q)
   refine ⟨X × Y, inferInstance, inferInstance, inferInstance, inferInstance, ?_, hh, ?_,
     Contracts.product.trans hp, noBeat (Rigidify.noIsolated nn)⟩
   · apply projection.row (rig := g && u) (ab := a && v) (semi := t) (hf := true) h

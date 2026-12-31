@@ -1,7 +1,7 @@
 ---
 name: "Countably many clopen sets"
 aliases: ["countable clopen algebra"]
-role: secondary
+role: main
 counted: false
 lean: TopologyByExample.CountablyManyClopenSets X
 lean_invariant: TopologyByExample.CountablyManyClopenSets.invariant

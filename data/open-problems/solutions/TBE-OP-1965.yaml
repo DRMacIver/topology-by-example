@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1965
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BohrUncountable.op1965
+points: 60
+notes: >-
+  The obstruction works on every uncountable index set. Choose a minimal compact lift of
+  tests for the Boolean component. A Δ-system provides private coordinates and a countable
+  tree of representatives followed by Ramsey thinning makes their local test values
+  compatible. After translation the marked differences produce the forbidden retraction
+  tests of TBE-OP-0899. Only countability of the range of the second component is needed.

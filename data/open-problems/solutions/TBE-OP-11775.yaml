@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11775
+resolution: proved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp11775.proved
+points: 60
+notes: >-
+  An infinite antichain in the specialization order contains a discrete or cofinite copy of the
+  natural numbers. In the absence of such an antichain, the space is second countable and embeds
+  in a fixed countable space.

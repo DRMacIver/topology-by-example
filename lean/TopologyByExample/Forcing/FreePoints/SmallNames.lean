@@ -18,16 +18,16 @@ public import TopologyByExample.Forcing.Sacks.Spec
 /-!
 # Iterands with small names for their conditions
 
-An iterand has small names if the names of its conditions are small whenever it is used over a poset
-with the `ℵ₂`-chain condition and small conditions which preserves `ω₁` and forces CH. In an
-iteration of proper posets with the isomorphism condition over a model of CH, all stages below `ω₂`
-are such posets. So the conditions of the iteration are small.
-Laver, Mathias, Miller, Sacks and filter Miller forcing have this property. Cohen forcing, Hechler
+An iterand has small names if the names of its conditions are small whenever it is used over a
+poset with the `ℵ₂`-chain condition and small conditions which preserves `ω₁` and forces CH. In a
+countable support iteration of proper posets of length `ω₂` with the `ℵ₂`-chain condition and CH
+at the proper initial stages, these hypotheses give small conditions by induction. Laver,
+Mathias, Miller, Sacks and filter Miller forcing have this property. Cohen forcing, Hechler
 forcing and the forcing with narrow sets have it if we use nice names for the conditions. The
 iterands stay the same, so they supply the same properties.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -65,10 +65,10 @@ theorem SmallNames.mix {A B : CSIterSpec M (aleph2In M.carrier)} (hA : SmallName
   · simp only [ProperIteration.mix, ite_eq_right h]
     exact hB γ P ho hcc hP h1 hCH
 
-/-- **Small conditions.** Consider an iteration of iterands with the isomorphism condition over a
-model of CH. If the iterands have small names, then the conditions of the iteration are small. -/
-theorem SmallNames.conditions {S : CSIterSpec M (aleph2In M.carrier)} (hS : SmallNames S)
-    (hAll : AllPic S) (hCH : CHIn M.carrier) :
+/-- **Small conditions.** If CH holds at each proper initial stage and the iteration has the
+`ℵ₂`-chain condition, small names for the iterands give small conditions for the iteration. -/
+theorem SmallNames.conditions_of_chStages {S : CSIterSpec M (aleph2In M.carrier)}
+    (hS : SmallNames S) (hAll : CHStages S) :
     ∀ α (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)),
       (csIterPoset M S hα).P ⊆ PartitionForcing.Small M.carrier := by
   intro α
@@ -90,9 +90,9 @@ theorem SmallNames.conditions {S : CSIterSpec M (aleph2In M.carrier)} (hS : Smal
       have h := (hv β hβα hβd).1
       rw [apply_eq_of_mem hpf hz, csIterStageQ_B] at h
       exact PartitionForcing.small_pair (ordinal_mem_heredCardLtIn h2 isCardinalIn_aleph2In hβ)
-        (hS β (csIterPoset M S hβ') rfl (csIter_stage_hasAleph2CC S (hAll.aleph2CC hCH) _)
+        (hS β (csIterPoset M S hβ') rfl (csIter_stage_hasAleph2CC S hAll.aleph2CC _)
           (ih β hβα _) (fun _ hK ↦ iter_aleph1 hAll.proper hβ' hK)
-            (fun _ hK ↦ csIter_ch S hCH hAll hβ hK) h)
+            (fun _ hK ↦ hAll.ch hβ hK) h)
     · obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable
         (P := fun z β ↦ ∃ y ∈ M.carrier, z = ZFSet.pair β y) hpM (dom_mem hpM) (by zfdef)
         (fun z hz ↦ by
@@ -107,6 +107,13 @@ theorem SmallNames.conditions {S : CSIterSpec M (aleph2In M.carrier)} (hS : Smal
       rw [apply_eq_of_mem hn h'] at hy'
       subst hy hy'
       rw [hpf.2 _ _ _ hz hz']
+
+@[inherit_doc SmallNames.conditions_of_chStages]
+theorem SmallNames.conditions {S : CSIterSpec M (aleph2In M.carrier)} (hS : SmallNames S)
+    (hAll : AllPic S) (hCH : CHIn M.carrier) :
+    ∀ α (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)),
+      (csIterPoset M S hα).P ⊆ PartitionForcing.Small M.carrier :=
+  hS.conditions_of_chStages (hAll.chStages hCH)
 
 /-! ### Forcing with trees -/
 
@@ -128,7 +135,6 @@ theorem smallNames_sacks : SmallNames (sacksIterSpec M) :=
 
 /-- Filter Miller forcing has small names. -/
 theorem smallNames_filterMiller : SmallNames (FilterMiller.iterSpec M) :=
-  
   .of_forall fun _ _ ↦ Iterand.small_niceName
 
 /-! ### Forcing with subsets of a countable set -/

@@ -152,11 +152,21 @@ theorem isCentredOrder_of_isSigmaCentred (hR : R ∈ N)
   exact ⟨hs, hr, ht, htr, exists_colours (h (preorderPoset hO h0 hR hs hr ht htr) rfl rfl) hπ hπf
     (fun p hp ↦ ⟨p, hp, ha hp⟩) fun ξ hξ η hη ↦ by rw [ha hξ, ha hη]; rfl⟩
 
+/-- A presentation of Hechler forcing on the first uncountable cardinal is σ-centred. -/
+theorem _root_.TopologyByExample.Forcing.Hechler.IsCopy.isCentredOrder
+    {V : Set ZFSet.{u}} [TransitiveModel V] {R e : ZFSet.{u}}
+    (h : Hechler.IsCopy V R (aleph1In V) e) (he : e ∈ V) (hR : R ∈ V)
+    (hs : R ⊆ ZFSet.prod (aleph1In V) (aleph1In V)) : IsCentredOrder V (aleph1In V) R := by
+  refine isCentredOrder_of_isSigmaCentred hR hs (fun _ ↦ h.refl)
+    (fun _ ↦ h.le_zero (omega_subset_aleph1In ZFSet.omega_zero))
+    (fun x y z hxy hyz ↦ ?_) fun _ hp hr ↦ h.isSigmaCentredIn hp hr he
+  obtain ⟨hx, hy⟩ := ZFSet.pair_mem_prod.mp (hs hxy)
+  exact h.trans hx hy (ZFSet.pair_mem_prod.mp (hs hyz)).2 hxy hyz
+
 /-- A σ-centred iterand for a relation which is not a Souslin order. -/
 theorem exists_centred_kind (hCH : CHIn N) (hB : B ∈ N) (hS : S ∈ N)
     (hns : ¬ IsSouslinOrder N (aleph1In N) S) :
     ∃ R ∈ N, IsCentredOrder N (aleph1In N) R ∧ IsKind N A B m (aleph1In N) R S := by
-  have h0 : (∅ : ZFSet.{u}) ∈ aleph1In N := omega_subset_aleph1In ZFSet.omega_zero
   by_cases hm : S = m
   · obtain ⟨R, hR, hs, h⟩ := Tower.exists_prikry hCH A
     obtain ⟨h1, h2, h3⟩ := h.preorder hs
@@ -166,11 +176,7 @@ theorem exists_centred_kind (hCH : CHIn N) (hB : B ∈ N) (hS : S ∈ N)
       fun _ h ↦ (h hm).elim, fun _ h ↦ (h hm).elim⟩
   by_cases he : S = ∅
   · obtain ⟨R, hR, hs, e, heN, h⟩ := Hechler.exists_isCopy hCH
-    have hc := isCentredOrder_of_isSigmaCentred hR hs (fun ξ hξ ↦ h.refl hξ)
-      (fun ξ hξ ↦ h.le_zero h0 hξ) (fun ξ η ζ h1 h2 ↦ by
-        obtain ⟨hξ, hη⟩ := ZFSet.pair_mem_prod.mp (hs h1)
-        exact h.trans hξ hη (ZFSet.pair_mem_prod.mp (hs h2)).2 h1 h2)
-      fun P hP hle ↦ h.isSigmaCentredIn hP hle heN
+    have hc := h.isCentredOrder heN hR hs
     exact ⟨R, hR, hc, hs, hc.isCccOrder, fun h ↦ (hns h).elim, fun _ h ↦ (hm h).elim,
       fun _ _ _ ↦ ⟨e, heN, h⟩, fun _ _ h ↦ (h he).elim⟩
   · obtain ⟨R, hR, hs, e, heN, h⟩ := Avoid.exists_isCopy hCH hB hS

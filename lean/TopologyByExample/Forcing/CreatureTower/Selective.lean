@@ -24,8 +24,8 @@ model, and the set added at an ordinary stage above decides it. At the other sta
 countable base. So the coideal of the tower is selective at all stages, although the sets added at
 the stages which are not ordinary need not decide any sequence.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -130,16 +130,26 @@ theorem exists_countable_support (hprop : CSIterAllProper M S) (hG : IsGeneric (
     ZFSet.mem_sep.mpr ⟨ZFSet.mem_sep.mpr ⟨(mem_powersetIn hγM).mpr ⟨dom_mem hpM, hd⟩, p, hpB,
       rfl⟩, hdc⟩, hx⟩), hdc, fun β hβ hβd ↦ hall β (hδγ hβ) hβd⟩
 
+/-- At the given stage either the tower has a last member (allowing the
+initial member), or ordinary stages are cofinal. -/
+@[expose] def SpacedAt (γ E O : ZFSet.{u}) : Prop := (∀ ξ ∈ γ, ξ ∉ E) ∨
+  (∃ ξ ∈ γ, ξ ∈ E ∧ ∀ ξ' ∈ γ, ξ' ∈ E → ξ' ⊆ ξ) ∨ ∀ c ∈ γ, ∃ ξ ∈ γ, ξ ∈ O ∧ c ∈ ξ
+
+/-- The two sufficient criteria for selectivity of the positive coideal. -/
+abbrev BaseOrDecides (N : CTM.{u}) (T : ZFSet.{u}) : Prop :=
+  HasCountableBase N.carrier T ∨ DecidesSequences N.carrier T
+
 /-- Below each member of `E`, the set `E` is empty, or has a largest element, or the set `O` is
 cofinal. -/
-@[expose] def SpacedBy (κ E O : ZFSet.{u}) : Prop := ∀ γ ∈ κ, γ ∈ E → (∀ ξ ∈ γ, ξ ∉ E) ∨
-  (∃ ξ ∈ γ, ξ ∈ E ∧ ∀ ξ' ∈ γ, ξ' ∈ E → ξ' ⊆ ξ) ∨ ∀ c ∈ γ, ∃ ξ ∈ γ, ξ ∈ O ∧ c ∈ ξ
+@[expose] def SpacedBy (κ E O : ZFSet.{u}) : Prop := ∀ γ ∈ κ, γ ∈ E → SpacedAt γ E O
 
 /-- The coideal of the tower at the stage `ξ` is selective in all models. -/
 @[expose] def SelectiveAt (S : CSIterSpec M κ) (E : ZFSet.{u}) (hξ : ξ ∈ κ) : Prop :=
   ∀ K (hK : IsGeneric (P S (ZFSet.mem_insert_of_mem κ hξ)) K),
     Coideal (M.extend _ hK).carrier (positive (M.extend _ hK).carrier
       (tower (M.extend _ hK).carrier E (genericSet (P S (ZFSet.mem_insert_of_mem κ hξ)) K)))
+
+section
 
 variable (hS : UsesSteps S E O)
 
@@ -391,6 +401,30 @@ private theorem decides_of_not_countable
   obtain rfl := apply_eq_of_mem hfi hz
   exact ZFSet.pair_mem_prod.mpr ⟨hn, hsl n⟩
 
+/-- The ordinary proof of selectivity at a single stage. -/
+theorem UsesSteps.base_or_decides
+    (hsel : ∀ ξ (hξ : ξ ∈ κ), ξ ∈ E → ξ ∈ γ → SelectiveAt S E hξ)
+    (hG : IsGeneric (P S hγ) G) (hs : SpacedAt γ E O) :
+    BaseOrDecides (M.extend _ hG) (tower (M.extend _ hG).carrier E (genericSet (P S hγ) G)) := by
+  have hdir := directed_tower hS hsel hG
+  have hmem {T : ZFSet.{u}} := mem_tower_iff (T := T) hS hG hsel
+  rcases hs with h | ⟨ξ, hξ, hξE, h⟩ | h
+  · refine .inl (hasCountableBase_of_min hdir.mem hdir.top fun B hB ↦ ?_)
+    rcases hmem.mp hB with rfl | ⟨ξ, hξ, hξE, -⟩
+    · exact .of_subset fun _ h ↦ h
+    · exact (h ξ hξ hξE).elim
+  · refine .inl (hasCountableBase_of_min hdir.mem (hmem.mpr (.inr ⟨ξ, hξ, hξE, rfl⟩))
+      fun B hB ↦ ?_)
+    rcases hmem.mp hB with rfl | ⟨ξ', hξ', hξE', rfl⟩
+    · exact .of_subset ZFSet.sep_subset
+    · exact coordSet_almostSubset hS hsel hG hξ hξE hξ' hξE' (h ξ' hξ' hξE')
+  · by_cases hc : ∃ C ∈ (M.extend _ hG).carrier, IsCountableIn (M.extend _ hG).carrier C ∧
+        C ⊆ γ ∧ ∀ ξ ∈ γ, ξ ∈ E → ∃ c ∈ C, ξ ⊆ c
+    · obtain ⟨C, hC, hCc, hCγ, hcof⟩ := hc
+      exact .inl (base_of_countable hS hsel hG (fun c hc ↦
+        let ⟨ξ, hξ, hξO, h⟩ := h c hc; ⟨ξ, hξ, hS.ordinary_subset hξO, h⟩) hC hCc hCγ hcof)
+    · exact .inr (decides_of_not_countable hS h hsel hG hc)
+
 /-- **Selectivity.** At all stages in `E` the coideal of the tower is selective. -/
 theorem selectiveAt (hE : SpacedBy κ E O) : ∀ γ (hγ : γ ∈ κ), γ ∈ E → SelectiveAt S E hγ := by
   intro γ
@@ -398,24 +432,19 @@ theorem selectiveAt (hE : SpacedBy κ E O) : ∀ γ (hγ : γ ∈ κ), γ ∈ E 
   | _ γ ih =>
     intro hγκ hγE G hG
     have hsel ξ (hξ : ξ ∈ κ) (hξE : ξ ∈ E) (hξγ : ξ ∈ γ) : SelectiveAt S E hξ := ih ξ hξγ hξ hξE
-    have hdir := directed_tower hS hsel hG
-    refine coideal_positive hdir ?_
-    have hmem {T : ZFSet.{u}} := mem_tower_iff (T := T) hS hG hsel
-    rcases hE γ hγκ hγE with h | ⟨ξ, hξ, hξE, h⟩ | h
-    · refine .inl (hasCountableBase_of_min hdir.mem hdir.top fun B hB ↦ ?_)
-      rcases hmem.mp hB with rfl | ⟨ξ, hξ, hξE, -⟩
-      · exact .of_subset fun _ h ↦ h
-      · exact (h ξ hξ hξE).elim
-    · refine .inl (hasCountableBase_of_min hdir.mem (hmem.mpr (.inr ⟨ξ, hξ, hξE, rfl⟩))
-        fun B hB ↦ ?_)
-      rcases hmem.mp hB with rfl | ⟨ξ', hξ', hξE', rfl⟩
-      · exact .of_subset ZFSet.sep_subset
-      · exact coordSet_almostSubset hS hsel hG hξ hξE hξ' hξE' (h ξ' hξ' hξE')
-    · by_cases hc : ∃ C ∈ (M.extend _ hG).carrier, IsCountableIn (M.extend _ hG).carrier C ∧
-          C ⊆ γ ∧ ∀ ξ ∈ γ, ξ ∈ E → ∃ c ∈ C, ξ ⊆ c
-      · obtain ⟨C, hC, hCc, hCγ, hcof⟩ := hc
-        exact .inl (base_of_countable hS hsel hG (fun c hc ↦
-          let ⟨ξ, hξ, hξO, h⟩ := h c hc; ⟨ξ, hξ, hS.ordinary_subset hξO, h⟩) hC hCc hCγ hcof)
-      · exact .inr (decides_of_not_countable hS h hsel hG hc)
+    exact coideal_positive (directed_tower hS hsel hG) (hS.base_or_decides hsel hG (hE γ hγκ hγE))
+
+end
+
+/-- The ordinary tower steps are present and the coideal is selective
+whenever the iteration uses it. -/
+structure SelectiveSteps (S : CSIterSpec M κ) (E O : ZFSet.{u}) : Prop extends UsesSteps S E O where
+  /-- Selectivity before each tower stage. -/
+  selective : ∀ γ (hγ : γ ∈ κ), γ ∈ E → SelectiveAt S E hγ
+
+/-- When no gaps occur, the original spacing assumption suffices. -/
+theorem UsesSteps.of_spaced (hS : UsesSteps S E O) (hE : SpacedBy κ E O) :
+    SelectiveSteps S E O :=
+  ⟨hS, selectiveAt hS hE⟩
 
 end TopologyByExample.Forcing.CreatureTower

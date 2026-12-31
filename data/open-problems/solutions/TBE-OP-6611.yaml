@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6611
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Motion.Many.op6611
+points: 120
+notes: >-
+  Adjoin a discrete pair to the space for TBE-OP-6329. The isolated points form an invariant
+  orbit. Acting by their swap and a fixed-point-free homeomorphism of the other summand
+  moves every point. Uncountability, periodicity and continuity of operations in the
+  compact-open topology are preserved.

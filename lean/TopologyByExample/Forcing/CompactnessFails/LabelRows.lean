@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyInternal
-public import TopologyByExample.Forcing.Universe.Realised
+public import TopologyByExample.Forcing.TreeNormality.Traces
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.CompactnessFails.LabelModel
@@ -18,10 +18,11 @@ import TopologyByExample.Forcing.Universe.Partition
 
 There are models of `𝔰 = 𝔟 = ℵ₁ < cov(ℳ), non(ℳ)` with `2^ℵ₁ = 𝔠 = ℵ₂` which have a large tower
 family. We can prescribe whether there is an uncountable `Q`-set and whether there is a Souslin
-tree.
+tree. Forcing with a branch of a coherent Souslin tree in the case with neither also gives
+the separation and unpredictability principles.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -125,35 +126,35 @@ theorem realised_narrow_tree_towerFamily :
   have hcN := hWN.lastStep.continuumEqAleph2In hv.continuum
   exact ⟨N, h, hcN, (hW.trans hWN.keepsCardinals).largeTowerFamilyIn ht hCH hcN.2⟩
 
+/-- A large tower family, missed Borel guesses, separation and unpredictability together
+with Souslin's hypothesis and `𝔰 = 𝔟 = ℵ₁ < cov(ℳ), non(ℳ)`. -/
+theorem realised_narrow_noTree_towerFamily_separation :
+    ∃ N : CTM.{u}, (withoutTree false true false true true true false false).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ LargeTowerFamilyIn N.carrier ∧
+      BorelGuessesMissedIn N.carrier ∧ CoherentNormality.SeparationPrincipleIn N.carrier ∧
+      CoherentNormality.UnpredictabilityPrincipleIn N.carrier := by
+  obtain ⟨K, M₀, hKM, hK, h1, ht, hCH, hc, hp, S, hS, hco, hST⟩ := exists_coherent_tower.{u}
+  obtain ⟨M, d, hd, hsub, hT⟩ := exists_labelGround hKM hK h1 ht hCH hc hp
+  obtain ⟨W, hW, -, -, ⟨hc', hp', hs, hb, -, hn⟩, -, hSW, hTW, hMA⟩ :=
+    hd.exists_souslin (hsub hS) (hT S hS hST)
+  obtain ⟨N, hWN, hN⟩ := hMA.exists_withoutTree (V := W) (s := true) (n := true) hco hc' hp'
+    (iff_of_true rfl hs) (iff_of_false Bool.false_ne_true (not_not_intro hb)) (iff_of_true rfl hn)
+  have hcN := hWN.continuumEqAleph2In hc'
+  exact ⟨N, hN, hcN, (hW.trans hWN.treeStep.keepsCardinals).largeTowerFamilyIn ht hCH hcN.2,
+    hWN.borelGuessesMissedIn, hWN.separationPrincipleIn, hWN.unpredictabilityPrincipleIn⟩
+
 /-- `𝔰 = 𝔟 = ℵ₁ < cov(ℳ), non(ℳ)`, with `2^ℵ₁ = 𝔠 = ℵ₂`, no uncountable `Q`-set, no Souslin tree
 and a large tower family. -/
 theorem realised_narrow_noTree_towerFamily :
     ∃ N : CTM.{u}, (withoutTree false true false true true true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ LargeTowerFamilyIn N.carrier := by
-  obtain ⟨K, M₀, hKM, hK, h1, ht, hCH, hc, hp, S, hS, hco, hST⟩ := exists_coherent_tower.{u}
-  obtain ⟨M, d, hd, hsub, hT⟩ := exists_labelGround hKM hK h1 ht hCH hc hp
-  obtain ⟨W, hW, -, -, ⟨hc', hp', hs, hb, hC, hn⟩, -, hSW, hTW, hMA⟩ :=
-    hd.exists_souslin (hsub hS) (hT S hS hST)
-  obtain ⟨G, hG, -⟩ := exists_generic W (souslinTreePoset S hSW hTW) (ForcingPoset.one_mem_P _)
-  have hWN : TreeStep W (W.extend _ hG) := .souslinTree hSW hTW hG
-  have hcN := hWN.lastStep.continuumEqAleph2In hc'
-  have h0 := continuumEqAleph2In_implies_not_chIn hcN
-  have hpN := (souslinTree_powerAleph1EqContinuumIn_iff W hSW hTW hG).mpr hp'
-  have hsN := (souslinTree_splittingNumberEqAleph1In_iff W hSW hTW hG).mpr hs
-  have hbN := (souslinTree_boundingNumberEqAleph1In_iff W hSW hTW hG).mpr hb
-  have hCN := mt (souslinTree_meagreCoveringEqAleph1In_iff W hSW hTW hG).mp hC
-  have hnN := mt (souslinTree_meagreUniformityEqAleph1In_iff W hSW hTW hG).mp hn
-  have hdN := mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hCN
-  have hB := not_borelIn_of_boundingNumberEqAleph1In hbN
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hdN
-  exact ⟨_, holds_withoutTree (by constructor <;> simp [withoutTree, withTree, *])
-    (HechlerSouslin.not_existsBinarySouslinTreeIn W hSW hTW hco hMA hG)
-    (souslinTree_not_existsQSetIn W hSW hTW hG), hcN,
-    (hW.trans hWN.keepsCardinals).largeTowerFamilyIn ht hCH hcN.2⟩
+  obtain ⟨N, hN, hc, hF, -⟩ := realised_narrow_noTree_towerFamily_separation.{u}
+  exact ⟨N, hN, hc, hF⟩
 
 assert_standard_axioms realised_narrow_qset_tree_towerFamily
 assert_standard_axioms realised_narrow_qset_noTree_towerFamily
 assert_standard_axioms realised_narrow_tree_towerFamily
 assert_standard_axioms realised_narrow_noTree_towerFamily
+assert_standard_axioms realised_narrow_noTree_towerFamily_separation
 
 end TopologyByExample.Forcing.CompactnessFails

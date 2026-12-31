@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Start.Prepared
 public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Split
 public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.TreePoset.Iso
 
 /-!
 # The symmetry preparation forcing

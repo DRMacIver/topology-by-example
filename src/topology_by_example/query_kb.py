@@ -11,6 +11,7 @@ import hashlib
 import json
 import re
 from collections.abc import Iterable
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -1422,6 +1423,44 @@ def _parse_binders(params: str) -> list[tuple[str, str]] | None:
     return out
 
 
+@lru_cache(maxsize=256)
+def _section_contexts(path: Path, mtime_ns: int, size: int) -> dict[str, tuple[str, ...]]:
+    """Read section variables only for files with a candidate transfer.
+
+    The fast declaration index records just the text after the theorem name.
+    An instance in scope can be an additional hypothesis even when the
+    theorem never mentions it explicitly.
+    """
+    from .lean_index import parse_lean_file
+
+    return {d.name: d.context_variables for d in parse_lean_file(path).decls}
+
+
+def _section_instances(mod: str, decl: str) -> list[str] | None:
+    """Return ambient instance binders other than topologies, or fail closed."""
+    path = LEAN_DIR.joinpath(*mod.split(".")).with_suffix(".lean")
+    try:
+        st = path.stat()
+        context = _section_contexts(path, st.st_mtime_ns, st.st_size).get(decl)
+    except OSError:
+        return None
+    if context is None:
+        return None
+    binders = _parse_binders(" ".join(context))
+    if binders is None:
+        return None
+    # `include` can put an explicit section hypothesis in force as well.
+    if any(
+        kind == "(" and not re.search(r":\s*(?:Type\b|\w+\s*→)", group)
+        for kind, group in binders
+    ):
+        return None
+    return [
+        group for kind, group in binders
+        if kind == "[" and not re.fullmatch(r"(?:\w+\s*:\s*)?TopologicalSpace\s+\w+", group)
+    ]
+
+
 def _merge_discovered_relational_transfers(
     content: Content,
     base_transfers: list[dict[str, Any]],
@@ -1649,13 +1688,6 @@ def _merge_discovered_relational_transfers(
                 (i for i in premise_candidates if prop_binders[i][1] == concl_prop),
                 premise_candidates[0],
             )
-            premise_prop = prop_binders[prem_idx][1]
-            guards = []
-            for i, (_, pid, vn) in enumerate(prop_binders):
-                if i == prem_idx:
-                    continue
-                role = "source" if vn == concl_var else "target"
-                guards.append([role, pid, True])
         elif has_quot or (has_cont and (has_surj or has_dense_range or has_open_map)):
             # Surjections have dense range. Theorems about all continuous
             # open maps in particular apply to the surjective ones.
@@ -1678,21 +1710,33 @@ def _merge_discovered_relational_transfers(
                 (i for i in premise_candidates if prop_binders[i][1] == concl_prop),
                 premise_candidates[0],
             )
-            premise_prop = prop_binders[prem_idx][1]
-            guards = []
-            for i, (_, pid, vn) in enumerate(prop_binders):
-                if i == prem_idx:
-                    continue
-                role = "target" if vn == concl_var else "source"
-                guards.append([role, pid, True])
         else:
             continue
 
-        # Only accept guarded transfers whose guard binders are typeclasses (so `let := hg` supplies them).
-        guard_explicit = any(
-            prop_binders[i][0] == "(" for i in range(len(prop_binders)) if i != prem_idx
-        )
-        if guard_explicit:
+        # The written premise remains the premise. Section instances are extra
+        # guards, never a reason to change the order of the explicit arguments.
+        instances = _section_instances(mod, decl)
+        if instances is None:
+            continue
+        for group in instances:
+            m = re.fullmatch(r"(?:\w+\s*:\s*)?([\w.]+)\s+(\w+)", group)
+            if not m or m[1] not in prop_by_head:
+                valid = False
+                break
+            prop_binders.append(("[", prop_by_head[m[1]], m[2]))
+        _, premise_prop, premise_var = prop_binders[prem_idx]
+        roles = {premise_var: "source", concl_var: "target"}
+        if relation == "embeds":
+            roles = {premise_var: "target", concl_var: "source"}
+        guards = []
+        for i, (kind, pid, vn) in enumerate(prop_binders):
+            if i == prem_idx:
+                continue
+            if kind != "[" or vn not in roles:
+                valid = False
+                break
+            guards.append([roles[vn], pid, True])
+        if not valid:
             continue
 
         final_args = [
@@ -1998,7 +2042,8 @@ def _discover_operator_relations(
                 if decl_ns == full_h or decl_ns.endswith("." + head):
                     matched_op = oid
                     break
-        if matched_op is None:
+        # An embedding with section instances is not unconditional.
+        if matched_op is None or _section_instances(mod, decl) != []:
             continue
         eq = {
             "closed": emb_kind == "IsClosedEmbedding",
@@ -3015,7 +3060,9 @@ def _kb_inputs_stat_key(*, lean_only: bool, include_open_problems: bool) -> str:
         Path(__file__),
         Path(card_mod.__file__),
         Path(__file__).with_name("content_lean.py"),
+        Path(__file__).with_name("lean_index.py"),
         Path(__file__).with_name("query_relations.py"),
+        LEAN_DIR / "TopologyByExample",
         REPO_ROOT / "content",
     ]
     if include_open_problems:

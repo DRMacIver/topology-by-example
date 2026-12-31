@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.BoundedLocalization.Internal
-public import TopologyByExample.Forcing.LindelofCones.SlalomIn
+public import TopologyByExample.Forcing.JointProfiles.SlalomValues
 public import TopologyByExample.Forcing.ProperIteration.Frame
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.JointProfiles.NoPartition
@@ -35,17 +34,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel ProperIteration PartitionForcing PartitionForcing.Different PartitionPromise
-
-/-- If a proper iteration over a model of the continuum hypothesis has the slalom property over it,
-then the slalom property and bounded localisation hold in the extension. -/
-theorem ProperIteration.AllPic.principles_of_slalom {M : CTM.{u}}
-    {S : CSIterSpec M (aleph2In M.carrier)} (hS : AllPic S) (hCH : CHIn M.carrier)
-    {G : Set ZFSet.{u}} (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G)
-    (h : Slalom M.carrier (M.extend _ hG).carrier) :
-    SlalomPropertyIn (M.extend _ hG).carrier ∧ BoundedLocalizationIn (M.extend _ hG).carrier :=
-  have hsub := subset_genericExtension _ hG.one_mem
-  have h1 := ProperIteration.iter_aleph1 hS.proper (ZFSet.mem_insert _ _) hG
-  ⟨h.slalomPropertyIn hsub hCH h1, h.boundedLocalizationIn hsub hCH h1⟩
 
 namespace UniverseProfile
 

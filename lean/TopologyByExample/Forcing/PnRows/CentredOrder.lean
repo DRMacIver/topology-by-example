@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.MartinAxiom.CentredColours
 public import TopologyByExample.Forcing.OstaszewskiFull.Basic
 public import TopologyByExample.Forcing.PnRows.SetNames
 import TopologyByExample.Crosswalk.AssertDecl
@@ -154,6 +155,18 @@ private theorem coloursForm_iff {R E : ZFSet.{u}} :
       have hx := haf.mem_toFinset.mp hx
       ⟨haO hx, hE x hx⟩
     exact ⟨z, hz, fun x hx ↦ h x (haf.mem_toFinset.mpr hx)⟩
+
+/-- A colouring of a presentation on the ground `ω₁` gives a σ-centred
+cover in the extension. -/
+theorem IsCentredOrder.isSigmaCentredIn {T : Set ZFSet.{u}} [TransitiveModel T]
+    {P : ForcingPoset T} {R : ZFSet.{u}}
+    (h : IsCentredOrder T (aleph1In M.carrier) R) (hP : P.P = aleph1In M.carrier)
+    (hl : P.le = R) : IsSigmaCentredIn T P := by
+  obtain ⟨E, hE, hc⟩ := h.colours
+  refine isSigmaCentredIn_of_covering_colours (M := M.carrier) P
+    (hP ▸ aleph1In_mem) hE (hP ▸ hc.total) ?_
+  rw [hP, hl]
+  exact (coloursForm_iff.mpr hc).2.2
 
 /-- The first-order form of `IsCentredOrder`. -/
 @[expose] def OrderForm (T : Set ZFSet.{u}) (O R w Φ : ZFSet.{u}) : Prop :=

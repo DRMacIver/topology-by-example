@@ -7,12 +7,16 @@ module
 
 public import TopologyByExample.Forcing.HereditaryRows.Colouring
 public import TopologyByExample.Forcing.HereditaryRows.Principle
+public import TopologyByExample.Forcing.Preservation.Chains
 import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CoherentTree.Specialise
 import TopologyByExample.Forcing.CoherentTree.Truth
 import TopologyByExample.Forcing.Combinatorics.UncountableFamilies
+import TopologyByExample.Forcing.Extension.ReadName
+import TopologyByExample.Forcing.FormulaMeta.Forcing
 import TopologyByExample.Forcing.Names.Pools
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Free and bounded sets after forcing with a coherent Souslin tree
@@ -34,7 +38,8 @@ which is free for `R`.
 
 * `freeOrBoundedIn_extend`: the statement after forcing with `S`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of
 David R. MacIver.
 -/
 
@@ -177,61 +182,31 @@ variable {N : CTM.{u}} {S : ZFSet.{u}} {hS : S ∈ N.carrier}
 
 private theorem exists_reading (hb : IsGeneric (souslinTreePoset S hS hT) b) {R₀ : ZFSet.{u}}
     (hR₀ : R₀ ∈ (N.extend _ hb).carrier)
-    (hsm : ∀ A ∈ (N.extend _ hb).carrier, A ⊆ aleph1In N.carrier →
-      BoundedSetIn (N.extend _ hb).carrier (aleph1In N.carrier) R₀ A →
-        IsCountableIn (N.extend _ hb).carrier A) :
-    ∃ E s₀ R, BoundReading N hS hT E s₀ R ∧ s₀ ∈ b ∧ R b = R₀ := by
+    (hno : ∀ A ∈ (N.extend _ hb).carrier, A ⊆ aleph1In N.carrier →
+      ¬ IsCountableIn (N.extend _ hb).carrier A →
+        (∃ i ∈ A, ∃ j ∈ A, i ∈ j ∧ ZFSet.pair i j ∈ R₀) ∧
+        ¬ BoundedSetIn (N.extend _ hb).carrier (aleph1In N.carrier) R₀ A) :
+    ∃ E s₀ R, BoundReading N hS hT E s₀ R ∧ s₀ ∈ b ∧ R b = R₀ ∧
+      ∀ G, ∀ hG : IsGeneric (souslinTreePoset S hS hT) G, s₀ ∈ G →
+        ∀ A ∈ (N.extend _ hG).carrier, A ⊆ aleph1In N.carrier →
+          ¬ IsCountableIn (N.extend _ hG).carrier A →
+            ∃ i ∈ A, ∃ j ∈ A, i ∈ j ∧ ZFSet.pair i j ∈ R G := by
   let P := souslinTreePoset S hS hT
-  let κ := aleph1In N.carrier
-  have hκ : κ ∈ N.carrier := aleph1In_mem
-  have hκκ := prod_mem hκ hκ
-  obtain ⟨σ, hσ, hσn, rfl⟩ := hR₀
-  let ρ : ℕ → ZFSet.{u} := fun | 0 => σ | 1 => check P.one κ | _ => check P.one ZFSet.omega
-  have hw : ZFSet.omega.{u} ∈ N.carrier := omega_mem
-  have hv (b) (hb : IsGeneric P b) (x : ZFSet.{u}) : val b (check P.one x) = x :=
-    val_check hb.one_mem x
-  have hform : PureFormula (fun T (ρ : ℕ → ZFSet.{u}) ↦ ∀ A ∈ T, A ⊆ ρ 1 →
-      (ρ 2 = ZFSet.omega → BoundedSetIn T (ρ 1) (ρ 0) A) → HasInjectionIn T A (ρ 2)) :=
-    PureFormula.all ((PureDelta0.subset 0 2).toPureFormula.imp
-      ((BoundedSetIn.pureFormula 2 3 1 0).imp (PureFormula.hasInjectionIn 0 3)))
-  obtain ⟨s₀, hs₀, hf⟩ := hform.exists_forcing N P hb (ρ := ρ)
-    (fun i ↦ by
-      rcases i with _ | _ | i
-      exacts [hσ, check_mem P.one_mem hκ, check_mem P.one_mem hw])
-    (fun i ↦ by
-      rcases i with _ | _ | i
-      exacts [hσn, isName_check P.one_mem_P _, isName_check P.one_mem_P _])
-    (by
-      change ∀ A ∈ _, A ⊆ val b (check P.one κ) → (val b (check P.one ZFSet.omega) = _ →
-        BoundedSetIn _ (val b (check P.one κ)) (val b σ) A) →
-          HasInjectionIn _ A (val b (check P.one ZFSet.omega))
-      simp only [hv b hb, forall_const]
-      exact hsm)
-  let R (p z : ZFSet.{u}) := z ∈ ZFSet.prod κ κ ∧ ForcesMem P p (check P.one z) σ
-  have hR : Definable2 N.carrier R := (((definable3_forcesMem_check N P hκκ).reindex
-    (fun | 0 => 1 | 1 => 0 | n => n)).spec hσ).of_iff fun _ _ ↦ Iff.rfl
-  have hE (p z) : ZFSet.pair p z ∈ ZFSet.pairSep R S (ZFSet.prod κ κ) ↔
-      p ∈ S ∧ z ∈ ZFSet.prod κ κ ∧ ForcesMem P p (check P.one z) σ := by
-    rw [ZFSet.mem_pairSep]
-    exact ⟨fun ⟨a, ha, b, hb, he, h⟩ ↦ by
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      exact ⟨ha, hb, h.2⟩, fun ⟨ha, hb, h⟩ ↦ ⟨p, ha, z, hb, rfl, hb, h⟩⟩
-  refine ⟨_, s₀, fun b ↦ val b σ, ⟨pairSep_mem hR hS hκκ, hb.subset hs₀, fun s hs t ht h z hz ↦ ?_,
-    fun b hb α hα β hβ ↦ ?_, fun b hb h ↦ ?_⟩, hs₀, rfl⟩
-  · obtain ⟨-, hz, h'⟩ := (hE s z).mp hz
-    exact (hE t z).mpr ⟨ht, hz, h'.mono ((souslinTreePoset_le_iff hS hT).mpr ⟨ht, hs, h⟩)⟩
-  · have hz := ZFSet.pair_mem_prod.mpr ⟨hα, hβ⟩
-    have h := truth_mem hb (check_mem P.one_mem (N.model.trans hκκ hz)) hσ
-      (isName_check P.one_mem_P _) hσn
-    rw [val_check hb.one_mem] at h
-    exact h.trans ⟨fun ⟨p, hp, h⟩ ↦ ⟨p, hp, (hE p _).mpr ⟨hb.subset hp, hz, h⟩⟩,
-      fun ⟨p, hp, h⟩ ↦ ⟨p, hp, ((hE p _).mp h).2.2⟩⟩
-  have := hf b hb h
-  change ∀ A ∈ _, A ⊆ val b (check P.one κ) → (val b (check P.one ZFSet.omega) = _ →
-    BoundedSetIn _ (val b (check P.one κ)) (val b σ) A) →
-      HasInjectionIn _ A (val b (check P.one ZFSet.omega)) at this
-  simp only [hv b hb, forall_const] at this
-  exact this
+  have ho := aleph1In_mem (M := N.carrier)
+  obtain ⟨σ, hσ, ht, rfl⟩ := hR₀
+  have h := (cone% P [d := (⟨σ, hσ, ht⟩ : P.Name), k := P.checkName ho] in V =>
+    ∀ A ∈ V, A ⊆ k → ¬ IsCountableIn V A →
+      (∃ i ∈ A, ∃ j ∈ A, i ∈ j ∧ ZFSet.pair i j ∈ d) ∧
+      ¬ (∀ c ∈ V, (c ⊆ A ∧ ∃ n ∈ ZFSet.omega, HasInjectionIn V c n) →
+        ∃ j ∈ k, ∀ i ∈ c, i ∈ j ∧ ZFSet.pair i j ∈ d)) hb
+  simp only [forcing_simps] at h
+  obtain ⟨s₀, hs₀, hf⟩ := h hno
+  obtain ⟨E, hE, hm, he⟩ := P.exists_decisions_of_name hσ ht (prod_mem ho ho)
+  refine ⟨E, s₀, fun G ↦ val G σ, ⟨hE, hb.subset hs₀, fun s hs t ht h z ↦
+    hm s t z ((souslinTreePoset_le_iff hS hT).mpr ⟨ht, hs, h⟩),
+    fun G hG _ hi _ hj ↦ he _ hG _ (ZFSet.pair_mem_prod.mpr ⟨hi, hj⟩),
+    fun G hG hs A ha hao hb ↦ by_contra fun hn ↦ (hf G hG hs A ha hao hn).2 hb⟩, hs₀, rfl,
+    fun G hG hs A ha hao hn ↦ (hf G hG hs A ha hao hn).1⟩
 
 namespace BoundReading
 
@@ -530,6 +505,57 @@ private theorem exists_node (hb : IsGeneric (souslinTreePoset S hS hT) b) (h₀ 
 
 end BoundReading
 
+/-- A counterexample to free or bounded sets gives a relation on a set of
+decisions. It keeps all bounded sets countable over every branch, and no
+choice of one decision per rank admits an uncountable free set. -/
+theorem exists_bounded_decisions (hc : Coherent S) (hb : IsGeneric (souslinTreePoset S hS hT) b)
+    (h : ¬ FreeOrBoundedIn (N.extend _ hb).carrier) :
+    ∃ X ∈ N.carrier, ∃ D ∈ N.carrier,
+      (∀ G, ∀ hG : IsGeneric (souslinTreePoset S hS hT) G,
+        BoundedThin (N.extend _ hG).carrier X D) ∧
+      (∀ i ∈ aleph1In N.carrier, ∃ s ∈ S, ZFSet.pair s i ∈ X) ∧
+      (∀ s i t j, ZFSet.pair (ZFSet.pair s i) (ZFSet.pair t j) ∈ D → i ∈ j) ∧
+      ∀ f ∈ N.carrier, (∀ i ∈ aleph1In N.carrier, ∃ s ∈ S,
+        apply f i = ZFSet.pair s i ∧ ZFSet.pair s i ∈ X) →
+        ∀ A ∈ N.carrier, A ⊆ aleph1In N.carrier → ¬ IsCountableIn N.carrier A →
+          ∃ i ∈ A, ∃ j ∈ A, ZFSet.pair (apply f i) (apply f j) ∈ D := by
+  have ht := souslinTreePoset_hasCCC S hS hT
+  unfold FreeOrBoundedIn at h
+  push Not at h
+  rw [ccc_aleph1In_eq N _ ht hb] at h
+  obtain ⟨R₀, hR₀, hno⟩ := h
+  obtain ⟨E, s₀, R, r, h₀, _, hfree⟩ := exists_reading hb hR₀ hno
+  refine ⟨r.X, r.X_mem, r.D, r.D_mem, fun G hG ↦ r.thin hc hG,
+    fun i hi ↦ ?_, fun _ _ _ _ h ↦ (mem_order.mp h).2.2.1,
+    fun f hf he A ha hao hn ↦ ?_⟩
+  · obtain ⟨s, hs, h⟩ := r.exists_node hb h₀ hi
+    exact ⟨s, hb.subset hs, h⟩
+  let W := ZFSet.pairSep (fun i s ↦ apply f i = ZFSet.pair s i) A S
+  have hw : W ∈ N.carrier := pairSep_mem (by zfdef) ha hS
+  obtain ⟨G, hG, B, hB, hbo, hbn, hread⟩ := Filling.exists_generic_uncountable ht hw
+    fun γ hγ ↦ by
+      obtain ⟨i, hi, hγi⟩ := unbounded_of_uncountable_aleph1 ha hao hn γ hγ
+      obtain ⟨s, hs, hsi, _⟩ := he i (hao hi)
+      exact ⟨i, hao hi, s, hs, hγi, pair_mem_pairSep.mpr ⟨hi, hs, hsi⟩⟩
+  have read (i) (hi : i ∈ B) : i ∈ A ∧ ∃ s ∈ G, apply f i = ZFSet.pair s i ∧
+      ZFSet.pair s i ∈ r.X := by
+    obtain ⟨s, hs, h⟩ := hread i hi
+    obtain ⟨hiA, _, e⟩ := pair_mem_pairSep.mp h
+    obtain ⟨t, _, e', ht⟩ := he i (hbo hi)
+    obtain rfl := (ZFSet.pair_inj.mp (e.symm.trans e')).1
+    exact ⟨hiA, s, hs, e, ht⟩
+  have hs₀ : s₀ ∈ G := by
+    rcases ZFSet.eq_empty_or_nonempty B with rfl | ⟨i, hi⟩
+    · exact (hbn isCountableIn_empty).elim
+    obtain ⟨_, s, hs, _, hsi⟩ := read i hi
+    exact (isBranch_of_isGeneric hS hT hG).down _ hs _ r.node (mem_nodes.mp hsi).2.2.1.1
+  obtain ⟨i, hi, j, hj, hij, hR⟩ := hfree G hG hs₀ B hB hbo hbn
+  obtain ⟨hiA, s, hs, ei, hsi⟩ := read i hi
+  obtain ⟨hjA, t, ht, ej, htj⟩ := read j hj
+  refine ⟨i, hiA, j, hjA, ?_⟩
+  rw [ei, ej]
+  exact r.order_of_mem hG hsi htj hs ht hij hR
+
 /-- **Free and bounded sets after forcing with `S`.** If `S` is a coherent Souslin tree and Martin's
 axiom at `ℵ₁` holds for the posets with a ccc product with `S`, then in the extension by `S` there
 is for each relation on `ω₁` an uncountable set which is free or all of whose finite subsets have
@@ -546,9 +572,7 @@ theorem freeOrBoundedIn_extend (N : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ N.carri
   by_contra hno
   push Not at hno
   rw [h1] at hno
-  obtain ⟨E, s₀, R, r, h₀, rfl⟩ := exists_reading hb hR₀ fun A hA hAκ hAb ↦ by
-    by_contra hu
-    exact (hno A hA hAκ hu).2 hAb
+  obtain ⟨E, s₀, R, r, h₀, rfl, _⟩ := exists_reading hb hR₀ hno
   have hκN : κ ∈ N.carrier := aleph1In_mem
   obtain ⟨c, hcN, hcX, hcD⟩ := exists_colouring N hS hT hMA r.X_mem r.D_mem
     (hasInjectionIn_trans r.X_mem (prod_mem hκN hκN) hκN (hasInjectionIn_trans r.X_mem

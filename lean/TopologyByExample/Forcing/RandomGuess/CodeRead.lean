@@ -255,9 +255,13 @@ theorem ar_decided {A : ZFSet.{u}} (hAW : A ∈ W) (hA : ∀ F e m a, Dc F e m a
     exact h
   · exact fun h ↦ ⟨e, m, a, _, rfl, rfl, h⟩
 
-/-- **Conditions which read names continuously.** -/
+/-- **Continuous reading of dense choices.** This also applies to relations with several
+possible values at a place. -/
 theorem exists_readsC (h : IsGround V ι r U) (hc : Catching V W U) (hY : Y ∈ W) (hPW : P ∈ W)
-    (hP : IsCodes V W (points V U) (indices V Y) P) (hD : Decided P Dc) {A : ZFSet.{u}}
+    (hP : IsCodes V W (points V U) (indices V Y) P)
+    (down : ∀ {F G e m a}, natSet F ∈ P → F ⊆ G → Dc G e m a → Dc F e m a)
+    (dense : ∀ F, natSet F ∈ P → ∀ e m, ∃ F' ⊆ F, natSet F' ∈ P ∧ ∃ a, Dc F' e m a)
+    {A : ZFSet.{u}}
     (hAW : A ∈ W) (hA : ∀ F e m a, Dc F e m a ↔ ZFSet.pair (natSet F)
       (ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) (zfNat a)) ∈ A)
     {F : Set ℕ} (hF : natSet F ∈ P) (d : ℕ) : ∃ F' ⊆ F, natSet F' ∈ P ∧ ReadsC Dc F' d := by
@@ -291,7 +295,7 @@ theorem exists_readsC (h : IsGround V ι r U) (hc : Catching V W U) (hY : Y ∈ 
       refine ⟨fun _ F ↦ ∃ g ∈ ZFSet.prod ZFSet.omega ZFSet.omega,
         g = ZFSet.pair (zfNat k.unpair.1) (zfNat k.unpair.2) ∧ ∃ a ∈ ZFSet.omega,
           ZFSet.pair F (ZFSet.pair g a) ∈ A, by bdef hne, fun i t ht ↦ ?_, fun i _ F hF ↦ ?_⟩
-      · obtain ⟨F', hF', hF'P, a, ha⟩ := hD.dense _ (hP.cut_mem hGP ht) k.unpair.1 k.unpair.2
+      · obtain ⟨F', hF', hF'P, a, ha⟩ := dense _ (hP.cut_mem hGP ht) k.unpair.1 k.unpair.2
         exact ⟨F', hF'P, fun s hs ↦ treeOf_cut G t ▸ hF' hs, _, ZFSet.pair_mem_prod.mpr
           ⟨zfNat_mem_omega _, zfNat_mem_omega _⟩, rfl, _, zfNat_mem_omega a, (hA _ _ _ _).mp ha⟩
       · rintro ⟨g, -, rfl, a, ha, h3⟩
@@ -301,6 +305,6 @@ theorem exists_readsC (h : IsGround V ι r U) (hc : Catching V W U) (hY : Y ∈ 
   obtain ⟨F', -, -, ⟨a, ha⟩, h1⟩ := hn t ht hl
   rw [Nat.unpair_pair] at ha
   have h2 := hP.cut_mem hG ht
-  exact ⟨a, hD.down h2 (hP.subset h2 (treeOf_cut G t ▸ h1)) ha⟩
+  exact ⟨a, down h2 (hP.subset h2 (treeOf_cut G t ▸ h1)) ha⟩
 
 end TopologyByExample.Forcing.RandomGuess

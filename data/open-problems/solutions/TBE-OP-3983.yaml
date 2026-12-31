@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3983
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SummableTests.op3983
+points: 60
+notes: >-
+  Use the subgroup of elements on which a weighted sum of chord lengths of characters is
+  finite. It is Fσ, and the graph of the sum supplies a Polish group topology. Choose
+  characters oscillating near the identity with small values on earlier points, using finite
+  nets of their restrictions. Any character sequence tending to one on the subgroup is
+  equicontinuous there by Baire. Form partial products of small elements concentrating the sum
+  on separate coordinates at harmonic scales. Every cluster point lies outside the subgroup.
+  On successive blocks of indices equicontinuity, finite continuity constraints and
+  convergence on the earlier partial products imply convergence to one at this point as well.
+  So no sequence of characters characterizes the subgroup. The proof uses Lucas Wiman's
+  theorem that characters separate the points of a compact abelian group.

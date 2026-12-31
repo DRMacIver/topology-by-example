@@ -9,14 +9,14 @@ public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.LindelofCones.Sentences
 
 /-!
-# Ladder uniformisation in extensions without new sequences of length `ω₁`
+# Ladder uniformisation and diamond without new sequences of length `ω₁`
 
 If a model `N ⊇ M` has no new functions from `ω₁` into sets of `M`, then ladder uniformisation in
-`M` implies ladder uniformisation in `N`. This applies to the last step of the constructions of
-models without Souslin trees.
+`M` implies ladder uniformisation in `N`. Every subset of `ω₁` and every club in the extension
+belongs to the ground, so diamond also persists.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -26,6 +26,20 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel UniverseProfile
+
+/-- Diamond persists when no new sequences of length `ω₁` are added. -/
+theorem NoNewAleph1Sequences.diamondIn {M N : Set ZFSet.{u}} [TransitiveModel M]
+    [TransitiveModel N] (h : NoNewAleph1Sequences M N) (hd : DiamondIn M) : DiamondIn N := by
+  obtain ⟨D, hm, hf, hb, hg⟩ := hd
+  refine ⟨D, h.subset hm, ?_⟩
+  rw [h.powersetIn_aleph1In_eq, h.aleph1In_eq]
+  refine ⟨hf, hb, ?_⟩
+  intro A ha
+  unfold IsStationaryIn
+  rw [h.aleph1In_eq]
+  refine ⟨(hg A ha).1, fun C hc hC ↦ (hg A ha).2 C ?_ hC⟩
+  exact (h.small_mem hc aleph1In_mem hC.1
+    (h.aleph1In_eq ▸ hasInjectionIn_of_subset hc hC.1)).1
 
 /-- Ladder uniformisation goes up to models without new sequences of length `ω₁`. -/
 theorem NoNewAleph1Sequences.ladderUniformisationIn {M N : Set ZFSet.{u}} [TransitiveModel M]

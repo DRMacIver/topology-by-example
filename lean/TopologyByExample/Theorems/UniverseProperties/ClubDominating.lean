@@ -22,8 +22,13 @@ index `b > x` such that no member of `Z` contains `A b \ A x` and is disjoint fr
 `A (b + 1) \ A b`. If the poset of the club `C` is `σ`-centred, then some countable `Z` separates
 the two sets of each condition, so `b + 1` is not below the next member of `C` after `x`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+Below the least size of a club dominating family one can fit prescribed intervals into two
+disjoint open sets of countable ordinals. Use a function exceeding each prescribed endpoint on
+a stationary set, then another function doing the same after this change of starting point.
+Take the starting ordinals from a common club of closure points.
+
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -36,21 +41,23 @@ namespace NSVTowers
 
 open OrdinalCombinatorics
 
-/-- There is a family of at most `𝔠` functions from `ω₁` to `ω₁` such that every function from `ω₁`
-to `ω₁` is bounded by a member of the family on a club. -/
-@[expose] def ClubDominatingContinuum : Prop :=
-  ∃ F : Set (OmegaOne → OmegaOne), #F ≤ 𝔠 ∧
-    ∀ g : OmegaOne → OmegaOne, ∃ f ∈ F, ∃ C, IsClub C ∧ ∀ x ∈ C, g x ≤ f x
+/-- Every function from `ω₁` to `ω₁` is bounded by a member of the family on a club. -/
+@[expose] def IsClubDominating (F : Set (OmegaOne → OmegaOne)) : Prop :=
+  ∀ g : OmegaOne → OmegaOne, ∃ f ∈ F, ∃ C, IsClub C ∧ ∀ x ∈ C, g x ≤ f x
 
-/-- Under the continuum hypothesis no family of at most `𝔠` functions is club dominating. -/
-theorem not_clubDominatingContinuum_of_ch (hCH : (𝔠 : Cardinal.{0}) = ℵ₁) :
-    ¬ClubDominatingContinuum := by
-  rintro ⟨F, hF, hdom⟩
+/-- There is a club dominating family of at most `𝔠` functions from `ω₁` to `ω₁`. -/
+@[expose] def ClubDominatingContinuum : Prop :=
+  ∃ F : Set (OmegaOne → OmegaOne), #F ≤ 𝔠 ∧ IsClubDominating F
+
+/-- No family of at most `ℵ₁` functions is club dominating. -/
+theorem not_isClubDominating_of_le_aleph_one {F : Set (OmegaOne → OmegaOne)} (hF : #F ≤ ℵ₁) :
+    ¬IsClubDominating F := by
+  intro hdom
   obtain ⟨f₀, hf₀, -⟩ := hdom id
   have : Nonempty F := ⟨⟨f₀, hf₀⟩⟩
   obtain ⟨e⟩ : Nonempty (F ↪ OmegaOne) := by
     rw [← Cardinal.le_def, OrdinalCardinalities.omegaOne]
-    exact hF.trans_eq hCH
+    exact hF
   let l : OmegaOne → F := Function.invFun e
   have hl : Function.Surjective l := Function.invFun_surjective e.injective
   choose g hg using fun x ↦ exists_strict_bound
@@ -61,6 +68,40 @@ theorem not_clubDominatingContinuum_of_ch (hCH : (𝔠 : Cardinal.{0}) = ℵ₁)
   have : (l v).val x < g x := hg x _ ⟨v, hvx, rfl⟩
   rw [hv] at this
   exact (h x hx).not_gt this
+
+/-- Under the continuum hypothesis no family of at most `𝔠` functions is club dominating. -/
+theorem not_clubDominatingContinuum_of_ch (hCH : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ¬ClubDominatingContinuum := by
+  rintro ⟨F, hF, hdom⟩
+  exact not_isClubDominating_of_le_aleph_one (hF.trans_eq hCH) hdom
+
+private theorem exists_exceeding_on_clubs {ι : Type} {f : ι → OmegaOne → OmegaOne}
+    (hf : ¬IsClubDominating (range f)) :
+    ∃ g : OmegaOne → OmegaOne, ∀ i C, IsClub C → ∃ x ∈ C, f i x < g x := by
+  by_contra! h
+  refine hf fun g ↦ ?_
+  obtain ⟨i, C, hC, hle⟩ := h g
+  exact ⟨f i, mem_range_self i, C, hC, hle⟩
+
+/-- Below the least size of a club dominating family, one can choose two intervals with
+prescribed right endpoints for each index, keeping the first family disjoint from the second. -/
+theorem disjoint_intervals_of_not_clubDominating {ι : Type}
+    (h : ∀ f : ι → OmegaOne → OmegaOne, ¬IsClubDominating (range f))
+    (f : ι → OmegaOne → OmegaOne) :
+    ∃ s t : ι → OmegaOne, ∀ i j, Disjoint (Ioc (s i) (f i (s i))) (Ioc (t j) (f j (t j))) := by
+  obtain ⟨g₀, hg⟩ := exists_exceeding_on_clubs (h f)
+  let g (x : OmegaOne) := max (g₀ x) x
+  obtain ⟨u, hu⟩ := exists_exceeding_on_clubs (h fun i x ↦ f i (g x))
+  have hC := (isClub_closed_under g).inter cof_omegaOne_ne (isClub_closed_under u)
+  choose s hs hsg using fun i ↦ hg i _ hC
+  choose v hv hvu using fun i ↦ hu i _ hC
+  refine ⟨s, fun j ↦ g (v j), fun i j ↦ disjoint_left.mpr fun x hi hj ↦ ?_⟩
+  rcases lt_trichotomy (s i) (v j) with hlt | he | hlt
+  · exact hj.1.not_ge (hi.2.trans ((hsg i).le.trans ((le_max_left _ _).trans
+      (((hv j).1 _ hlt).le.trans (le_max_right ..)))))
+  · exact hj.1.not_ge (hi.2.trans ((hsg i).le.trans
+      ((le_max_left _ _).trans_eq (congrArg g he))))
+  · exact hi.1.not_ge (hj.2.trans ((hvu j).le.trans ((hs i).2 _ hlt).le))
 
 /-- An increasing `ω₁`-tower whose posets of Nyikos, Soukup and Veličković are all `σ`-centred gives
 a club dominating family of at most `𝔠` functions. -/

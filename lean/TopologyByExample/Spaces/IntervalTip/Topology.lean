@@ -9,6 +9,7 @@ public import TopologyByExample.Spaces.IntervalTip.Base
 public import TopologyByExample.Theorems.Connectedness
 public import Mathlib.Topology.Sober
 public import Mathlib.Topology.Baire.LocallyCompactRegular
+import TopologyByExample.Theorems.SpecializingRetractions
 
 /-!
 # Local topology of the ray with an open interval
@@ -64,16 +65,8 @@ instance : QuasiSober Space := by
     rwa [← hb y hy, he, hb x hx]
 
 private theorem connected_preimage {S : Set (OnePoint LongRay)} (h : IsConnected S) :
-    IsConnected (proj ⁻¹' S) := by
-  obtain ⟨x, hx⟩ := h.1
-  refine ⟨⟨base x, hx⟩, isPreconnected_closed_iff.mpr ?_⟩
-  rintro A B ha hb hab ⟨a, has, ha'⟩ ⟨b, hbs, hb'⟩
-  obtain ⟨y, hy, hya, hyb⟩ := isPreconnected_closed_iff.mp h.2 _ _
-    (ha.preimage continuous_base) (hb.preimage continuous_base)
-    (fun z hz ↦ hab (a := base z) hz)
-    ⟨proj a, has, (specializes_proj a).mem_closed ha ha'⟩
-    ⟨proj b, hbs, (specializes_proj b).mem_closed hb hb'⟩
-  exact ⟨base y, hy, hya, hyb⟩
+    IsConnected (proj ⁻¹' S) :=
+  isConnected_preimage_of_specializes continuous_base proj_base specializes_proj h
 
 instance : ConnectedSpace Space where
   isPreconnected_univ := (connected_preimage isConnected_univ).2

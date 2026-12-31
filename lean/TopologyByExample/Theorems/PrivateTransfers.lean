@@ -69,10 +69,8 @@ theorem stronglyConnected_iff :
       (f.comp ⟨proj, continuous_proj⟩) (base x) (base y)⟩
   intro _
   refine ⟨fun f x y ↦ ?_⟩
-  have he (z : PrivateExtension X) : f z = f (base (proj z)) := by
-    have hs : z ⤳ base (proj z) :=
-      specializes_iff_forall_open.mpr fun _ ho hz ↦ expand_subset ho hz
-    exact (hs.map f.continuous).eq
+  have he (z : PrivateExtension X) : f z = f (base (proj z)) :=
+    congrFun (factor_map f.continuous).symm z
   exact (he x).trans ((StronglyConnectedSpace.apply_eq_apply
     (f.comp ⟨base, embedding.continuous⟩) (proj x) (proj y)).trans (he y).symm)
 

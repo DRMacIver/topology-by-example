@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0353
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Pointed.noncosmic
+forcing_declaration: TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC
+points: 90
+notes: >-
+  Todorčević, Partition Problems in Topology, Theorem 3.5, pp. 30–31. At 𝔟 = ℵ₁ take the rows
+  of the strong colouring at the bounding number with diagonal colour 0. Matching finite tests
+  gives mutual incidence for each neighbourhood assignment indexed by ω₁. A countable network
+  would give uncountably many rows sharing a network member subordinate to their diagonal
+  neighbourhoods. Matching with the spare colour 1 rules this out. The space
+  TodorcevicPairs.Threshold.Space 1, already in the library, also has both properties.
+  Consistency of the universal implication, which is what the source asks, remains open.

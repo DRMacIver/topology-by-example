@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MixedIteration.Rule
+public import TopologyByExample.Forcing.MixedIteration.Reserve
 
 /-!
 # Iterations which mix two first-order properties
@@ -43,10 +43,7 @@ theorem exists_mixed (M : CTM.{u}) (hGCH : GCHIn M.carrier)
         Φ (M.extend _ hK).carrier (FSBook.env R (aleph1In M.carrier) q)) :
     ∃ B : Book M,
       (∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), B.Uses Ψ p hα ∨ B.Uses Φ q hα) ∧
-      (∀ F ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier,
-        (∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α →
-          FSBook.Always M B.mem B.func Ψ p F hα) →
-        ∃ α ∈ aleph2In M.carrier, α₀ ∈ α ∧ apply B.f α = F) ∧
+      B.SchedulesNames Ψ p ∧
       ∀ α₀ ∈ aleph2In M.carrier, ∃ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α ∧
         B.Uses Φ q hα := by
   have h := followable_has hΦ hq hex

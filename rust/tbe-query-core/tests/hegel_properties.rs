@@ -849,6 +849,29 @@ fn assert_not_proved(query: &str) {
     );
 }
 
+/// Instances bound in the surrounding Lean section still constrain the image theorem.
+#[test]
+fn image_transfers_require_section_instances() {
+    let proofs = [
+        yes_proof("forall(x, y, (surjects(x, y) & compact(x) & scattered(x) & t2(y)) -> scattered(y))"),
+        yes_proof(
+            "forall(x, y, (surjects(x, y) & almost-lindelof(x) & weakly-locally-compact(x) & t2(y)) -> sigma-compact(y))",
+        ),
+        yes_proof(
+            "forall(x, y, (surjects(x, y) & strongly-star-compact(x) & sigma-locally-finite-network(x) & t2(y)) -> countable-network(y))",
+        ),
+    ];
+    verify_batch(&proofs);
+    for query in [
+        "forall(x, y, (surjects(x, y) & scattered(x) & t2(y)) -> scattered(y))",
+        "forall(x, y, (surjects(x, y) & almost-lindelof(x) & t2(y)) -> sigma-compact(y))",
+        "forall(x, y, (surjects(x, y) & strongly-star-compact(x) & t2(y)) -> countable-network(y))",
+        "forall(x, y, (surjects(x, y) & strongly-star-compact(x) & sigma-locally-finite-network(x)) -> countable-network(y))",
+    ] {
+        assert_not_proved(query);
+    }
+}
+
 /// A tilde in the list concerns this copy. Outside, it rules out every such copy.
 #[test]
 fn signed_image_placements() {

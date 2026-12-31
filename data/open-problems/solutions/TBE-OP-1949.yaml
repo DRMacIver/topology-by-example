@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1949
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BranchGroup.of_L
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+points: 30
+notes: >-
+  Under V=L choose a tree of height ω₁ with countable levels and more than continuum many
+  branches. The tree is the one constructed by Deklan Webster in FanLargeCofinality. In the
+  power of the Cantor Boolean group indexed by the branches take the functions factoring
+  through a level. Each level group is compact, every countable subset lies in one level
+  group and their union has size continuum. A local base at the identity must test every
+  branch since any branch can be separated from finitely many others at one level. The
+  weight exceeds continuum. ZFC existence remains open.

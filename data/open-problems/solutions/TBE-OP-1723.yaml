@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1723
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileVietoris.op1723
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under 𝔭 = 𝔠 every MAD family has this property, by Theorem 8.4 of the source chapter. This
+  is a direct construction of one such family under CH. Fix a free P-point and build a MAD
+  family containing a member in each of its free images. Every sequence from the isolated
+  points of the Ψ-space then has a limit along the P-point. For a sequence of nonempty
+  closed sets of isolated points take the closure of the limits of their selections. This
+  gives a Vietoris limit, hence pseudocompactness by density. Existence in ZFC remains open.

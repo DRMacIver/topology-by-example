@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4768
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CoverHeredity.op4768
+points: 20
+notes: >-
+  The proof of TBE-OP-4593 shows that the closed subspace is even lf-C. Every star-finite
+  open cover is locally finite, giving sf-C.

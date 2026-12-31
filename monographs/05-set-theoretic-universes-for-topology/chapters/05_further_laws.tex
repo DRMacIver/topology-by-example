@@ -1,0 +1,451 @@
+\chapter{The Finer Laws and the Full-Suite Implication System}
+\label{ch:further-laws}
+
+The exact laws of \cref{ch:exact-laws} are completely classified by pure set
+theory. Yet many of the central open problems of general topology---whether
+countably tight compacta are sequential, whether perfectly normal compacta
+are separable, whether normal first-countable spaces are
+$\aleph_1$-collectionwise Hausdorff, or whether every autohomeomorphism of
+$\beta\N\setminus\N$ is trivial---have no known exact set-theoretic
+translation. In this chapter we introduce fourteen such statements---the
+\emph{finer laws}---prove the minimal generating set of \NumFullBasis\ $\ZFC$
+implications connecting the full 27-law suite, and examine the conditional
+implications that emerge under $\CH$, $\GCH$, and $\frakt > \aleph_1$.
+
+\section{The Finer Topological Laws}
+\label{sec:further-definitions}
+
+Each law below is known to hold in one forcing universe and fail in another,
+without a known set-theoretic equivalence. We group them into four themes.
+
+\begin{table}[htbp]
+\centering
+\caption{The fourteen finer topological laws without known exact set-theoretic translations.}
+\label{tab:fourteen-further}
+\small
+\begin{tabular}{@{}lp{7.3cm}p{4.8cm}@{}}
+\toprule
+Code & Topological Law & Sample Witnesses ($+$ / $-$) \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Compact Hausdorff spaces: separability, convergence, normality}} \\
+\law{L}  & Every perfectly normal compact Hausdorff space is separable. & $\MA(\aleph_1)$ / Souslin tree \\
+\law{N}  & Every perfectly normal countably compact space is compact. & $\frakt > \aleph_1$ / $\Diam$ \\
+\law{K}  & Every hereditarily separable compact Hausdorff space is perfectly normal. & $\MA(\aleph_1)$ / $\frakb = \aleph_1$ \\
+\law{T}  & Every compact Hausdorff space of size $\le \cont$ is sequentially compact. & $2^{\aleph_1} > \cont$ or $\frakt = \cont$ / $\fraks = \aleph_1, 2^{\aleph_1} = \cont$ \\
+\law{A}  & Every countably tight compact Hausdorff space is sequential. & $\PFA + \frakt = \cont$ / $\Diam$ \\
+\law{B}  & Every completely normal compact Hausdorff space is sequentially compact. & $\PFA + \frakt = \cont$ / $\Diam$ \\
+\law{J}  & Every separable completely normal compact Hausdorff space is countably tight. & no $Q$-set / $\MA(\aleph_1)$ + NSV tower \\
+\law{V}  & Every separable sequentially compact Hausdorff compactum has size $\le \cont$. & two-column / $2^{\frakt} > \cont$ \\
+\law{I}  & Every infinite compact Hausdorff space contains $\beta\N$, a point of countable $\pi$-character, or a nontrivial convergent sequence. & $\CH$ / $\fraks = \aleph_1, \neg\CH$ \\
+\law{Hp} & Every completely normal Corson compactum is hereditarily paracompact. & \law{F} ($\DiamStat$) / $Q$-set + Souslin tree \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{First-countable separation}} \\
+\law{F}  & Every normal first-countable $T_1$ space is $\aleph_1$-collectionwise Hausdorff. & $\DiamStat$ / $\MA(\sigma\text{-centred}), \neg\CH$ \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Selection principles and convergence properties}} \\
+\law{Mp} & The product of two Menger subspaces of $\R$ is Menger. & Miller / $\CH$ \\
+\law{Al} & Every $\alpha_2$ space is $\alpha_1$. & Laver / $\frakt = \frakb$ \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Stone--\v{C}ech remainder rigidity}} \\
+\law{Tr} & Every autohomeomorphism of $\beta\N\setminus\N$ is induced by a bijection between cofinite subsets of $\N$. & $\OCA$ / $\CH$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Recall the definitions of the less familiar properties appearing in
+\cref{tab:fourteen-further}:
+\begin{itemize}
+  \item A space $X$ has \emph{countable tightness} if whenever $x \in \cl{A}$
+    for $A \subseteq X$, there is a countable subset $C \subseteq A$ with
+    $x \in \cl{C}$. It is \emph{sequential} if every sequentially closed
+    subset is closed.
+  \item A point $x \in X$ has \emph{countable $\pi$-character} if there is a
+    countable family $\mathcal{P}$ of nonempty open sets such that every open
+    neighbourhood of $x$ contains some member of $\mathcal{P}$.
+  \item A space $X$ is \emph{$\aleph_1$-collectionwise Hausdorff} if every
+    closed discrete subspace $D \subseteq X$ of cardinality at most $\aleph_1$
+    admits a pairwise disjoint family of open neighbourhoods
+    $\{U_x : x \in D\}$ with $x \in U_x$.
+  \item A space $X$ is \emph{$\alpha_1$} (respectively, \emph{$\alpha_2$})
+    if for every point $x \in X$ and every countable family of sequences
+    converging to $x$, there exists a sequence converging to $x$ that
+    contains all but finitely many terms of every sequence (respectively,
+    infinitely many terms of every sequence) in the family.
+\end{itemize}
+
+\section{Generating Implications for the Full Suite}
+\label{sec:twenty-seven-clause-proofs}
+
+All $\ZFC$ implications among the twenty-seven laws in the full suite follow
+from a minimal generating set of \textbf{\NumFullBasis\ implications}, listed
+in full in \cref{tab:app-basis-all} (generating 225 minimal exclusions, none
+involving more than five laws).
+
+Restricted to the fourteen finer laws alone, every $\ZFC$ implication follows
+from a minimal generating set of \textbf{\NumFurtherBasis\ implications}:
+\begin{enumerate}
+  \item $\law{F} \Rightarrow \law{J}$ (proved via the intermediate exact law
+    \law{E}: \cref{thm:F-implies-E-implies-J});
+  \item $\law{F} \Rightarrow \law{Hp}$ (\cref{thm:F-implies-Hp});
+  \item $\law{A} \land \law{J} \Rightarrow \law{B}$ (immediate: in a
+    completely normal compact Hausdorff space, the closure of any sequence is
+    a separable completely normal compactum, hence countably tight by \law{J},
+    hence sequential by \law{A}, and a sequential compactum is sequentially
+    compact);
+  \item $\law{Al} \Rightarrow \neg \law{Mp}$, and $\law{T} \land \law{V}
+    \Rightarrow \neg \law{Al} \land \neg \law{Mp}$
+    (\cref{prop:selection-and-tv-clauses}).
+\end{enumerate}
+The seventh minimal exclusion, $\law{A} \land \law{F} \Rightarrow \law{B}$,
+follows by combining (1) and (3). Observe how essential it is to retain the
+exact laws when deriving consequences among the finer laws: discarding rules
+mentioning \law{E} would lose the two-step proof of
+$\law{F} \Rightarrow \law{J}$.
+
+We now prove the non-obvious implications in this generating set.
+
+\begin{theorem}[First-countable separation implies \law{E} and \law{J}]
+\label{thm:F-implies-E-implies-J}
+In $\ZFC$, $\law{F} \Rightarrow \law{E}$ and $\law{E} \Rightarrow \law{J}$;
+consequently $\law{F} \Rightarrow \law{J}$.
+\end{theorem}
+
+\begin{proof}
+\emph{$\law{F} \Rightarrow \law{E}$:} Suppose \law{E} fails, so by
+\cref{thm:law-E} there exists a separable, first countable, locally compact,
+normal Hausdorff space $X$ of size $\aleph_1$ with an uncountable closed
+discrete subset $Y \subseteq X$ (namely the Cantor-tree $\Psi$-space over a
+$Q$-set of size $\aleph_1$). In particular, $X$ is normal, first countable,
+and $T_1$. If \law{F} held, the points of $Y$ would have pairwise disjoint
+open neighbourhoods, each meeting a fixed countable dense set $D \subseteq X$
+in a distinct point, contradicting $|Y| = \aleph_1 > \aleph_0 = |D|$.
+
+\emph{$\law{E} \Rightarrow \law{J}$:} Suppose \law{J} fails, and let $K$ be
+a separable completely normal compact Hausdorff space of uncountable
+tightness. Fix a countable dense set $D \subseteq K$. Choose a point
+$p \in K$ and a subset $A \subseteq K$ such that $p \in \cl{A}$ yet
+$p \notin \cl{C}$ for every countable $C \subseteq A$. By transfinite recursion on $\alpha < \omega_1$, a separable completely
+normal compactum of uncountable tightness produces a strictly
+$\subseteq^*$-increasing $\omega_1$-tower $(S_\alpha)_{\alpha < \omega_1}$
+whose tower space is completely normal; retaining the countable dense set
+and the successor ordinals yields an uncountable closed discrete subset of a
+separable, first countable, locally compact, normal Hausdorff space of size
+$\aleph_1$. By \cref{thm:law-E}, this produces an uncountable $Q$-set,
+contradicting \law{E}. The construction of the tower, which we use without
+proof, is due to Nyikos, Soukup, and Veli\v{c}kovi\'c
+\cite{nyikos-soukup-velickovic-1995}.
+\end{proof}
+
+\begin{theorem}[First-countable separation implies \law{Hp}]
+\label{thm:F-implies-Hp}
+In $\ZFC$, if every normal first-countable $T_1$ space is
+$\aleph_1$-collectionwise Hausdorff (\law{F}), then every completely normal
+Corson compactum is hereditarily paracompact (\law{Hp}).
+\end{theorem}
+
+\begin{proof}
+We give an outline. Suppose $K$ is a completely normal Corson compactum that is
+not hereditarily paracompact. We split into two cases at the bounding number
+$\frakb$:
+
+\emph{Case 1: $\frakb > \aleph_1$.} By taking a stationary obstruction to
+metrizability inside the Corson compactum, a failure of \law{Hp} yields a
+stationary set $S \subseteq \omega_1$ and a system of finite words that
+\emph{predicts} every subset of $S$ (for every $A \subseteq S$, a club of
+$\alpha \in S$ records $A \cap \alpha$ inside the finite-word closure).
+Attaching the corresponding sequences of finite words to their limit points
+in $\omega_1$ produces a normal first-countable $T_1$ space in which the
+stationary set $S$ is closed and discrete and cannot be separated by pairwise
+disjoint open neighbourhoods (by the Pressing Down Lemma on the finite-word
+support), contradicting \law{F}.
+
+\emph{Case 2: $\frakb = \aleph_1$.} Some open subspace of $K$ is not
+paracompact. Open subspaces of $K$ are normal, locally compact, Hausdorff, and
+meta-Lindel\"of, and by a theorem of Gruenhage and Koszmider
+\cite{gruenhage-koszmider-1996} such a space is paracompact once the points of
+each closed discrete subset of size at most $\aleph_1$ have pairwise disjoint
+open neighbourhoods. Using retractions of $K$, one may therefore fix an open
+subspace $U$ of a completely normal compactum in $\Sigma(\R^{\omega_1})$ and a
+closed discrete set $D \subseteq U$ of size at most $\aleph_1$ whose points have
+no such neighbourhoods.
+
+The law \law{F} is applied as follows. For each $d \in D$ let
+$T_d(0) \supseteq T_d(1) \supseteq \cdots$ be subsets of $U \setminus \{d\}$
+that are eventually contained in each neighbourhood of $d$. Take a discrete
+copy of $U$, and attach for each $d$ a new point $d^*$ with basic neighbourhoods
+$\{d^*\} \cup T_d(n)$. This space is $T_1$ and first countable. It is normal,
+because complementary subsets of $D$ have disjoint open neighbourhoods in $U$.
+The points $d^*$ form a closed discrete set, so \law{F} supplies $n_d < \omega$
+for which the sets $T_d(n_d)$ are pairwise disjoint.
+
+On the other hand, choose for each $d \in D$ a compact neighbourhood $B_d$
+meeting $D$ only in $d$. Since the points of $D$ cannot be separated, there are
+sequences $T_d$ as above such that, for all neighbourhoods $U_d$ of $d$, all
+cutoffs $n_d$, and every colouring of $D$ by countably many colours, some
+$(B_d \setminus \{d\}) \cap U_d \cap T_e(n_e)$ is nonempty for distinct $d, e$ of
+the same colour. By \law{F}, each $B_d \setminus \{d\}$ is the union of a
+relatively closed set and its complement, each of which is partitioned into at
+most $\aleph_1$ relatively clopen pieces lying inside $\sigma$-compact subsets
+of $B_d \setminus \{d\}$. Label the pieces by distinct members of an unbounded
+$\le^*$-increasing sequence of length $\frakb = \aleph_1$ in $\omega^\omega$, so
+that a pointwise bounded set of labels belongs to only countably many pieces.
+Applying \law{F} to the countably many sequences of sets that the labels define,
+first on the closed parts and then on what remains, one covers the punctured
+neighbourhoods by countably many families in each of which such intersections
+can be avoided. A suitable countable colouring of $D$ then avoids all of them, a
+contradiction.
+\end{proof}
+
+\begin{theorem}[Countable spread characterisation of \law{L}]
+\label{thm:countable-spread-L}
+In $\ZFC$, the following are equivalent:
+\begin{enumerate}
+  \item Every perfectly normal compact Hausdorff space is separable (\law{L}).
+  \item Every compact Hausdorff space of countable spread (i.e.\ containing no
+    uncountable discrete subspace) is hereditarily separable.
+\end{enumerate}
+Consequently, $\law{K} \land \law{L} \land \law{X} \Rightarrow \law{B}$, and
+hence $\law{D} \land \law{K} \land \law{L} \land \law{T} \Rightarrow \law{B}$.
+\end{theorem}
+
+\begin{proof}
+$(2) \Rightarrow (1)$: Every perfectly normal compact Hausdorff space is
+hereditarily Lindel\"of, hence has countable spread, hence is hereditarily
+separable by (2), and in particular separable.
+
+$(1) \Rightarrow (2)$: Assume \law{L}, and suppose $K$ is a compact Hausdorff
+space of countable spread containing a nonseparable subspace $Y \subseteq K$.
+By transfinite recursion, pick points $x_\alpha \in Y$ ($\alpha < \omega_1$)
+with $x_\alpha \notin \cl{\{x_\beta : \beta < \alpha\}}$. By regularity,
+choose continuous functions $f_\alpha : K \to [0,1]$ with $f_\alpha(x_\alpha) = 1$
+and $f_\alpha(x_\beta) = 0$ for all $\beta < \alpha$. Consider the continuous
+map $\Phi : K \to [0,1]^{\omega_1}$ given by $\Phi(x) = (f_\alpha(x))_\alpha$,
+and let $M = \Phi(\cl{\{x_\alpha : \alpha < \omega_1\}})$. Because $K$ is a
+compact Hausdorff space of countable spread, $K$ has countable tightness (by
+a theorem of \v{S}apirovski\u{\i}, see \cite{juhasz-1980-cardinal}). Hence
+every point $y \in \cl{\{x_\alpha : \alpha < \omega_1\}}$ belongs to
+$\cl{\{x_\beta : \beta < \gamma\}}$ for some $\gamma < \omega_1$, which
+implies $f_\alpha(y) = 0$ for all $\alpha \ge \gamma$. Thus $M$ lies in the
+union of the increasing chain of closed metrizable subspaces
+$M_\gamma = \{z \in M : \forall \alpha \ge \gamma,\; z(\alpha) = 0\}$
+($\gamma < \omega_1$). Notice that $M$ is nonseparable (any countable subset
+lies in some $M_\gamma$, missing $\Phi(x_\gamma)$ since
+$f_\gamma(x_\gamma) = 1$). On the other hand, $M$ is hereditarily Lindel\"of:
+if $M$ contained an uncountable right-separated sequence
+$(z_\xi)_{\xi < \omega_1}$, then each $M_\gamma$ (being second countable)
+could contain only countably many $z_\xi$. Thin the sequence so that
+$z_{\xi_\eta} \in M_{\gamma_\eta} \setminus M_{\delta_\eta}$, where
+$\delta_\eta = \sup_{\zeta < \eta} \gamma_\zeta$. Each $z_{\xi_\eta}$ has an
+open neighbourhood missing all later terms (by right-separation) and missing
+all earlier ones (they lie in the closed set $M_{\delta_\eta}$). This gives an
+uncountable discrete subspace of $M$, and choosing preimages gives one in $K$,
+a contradiction. Being a hereditarily
+Lindel\"of compact Hausdorff space, $M$ is perfectly normal, contradicting
+\law{L}.
+
+For the corollary, assume \law{K}, \law{L}, and \law{X}, and let $K$ be a
+completely normal compact Hausdorff space. Let $(x_n)_{n<\omega}$ be a
+sequence in $K$, and put $S = \cl{\{x_n : n < \omega\}}$. Then $S$ is a
+separable completely normal compact Hausdorff space. By \law{X} ($2^{\aleph_1} > \cont$), every separable completely normal
+compactum has countable spread: an uncountable discrete subspace $D_0$ yields
+$2^{\aleph_1}$ pairwise distinct subsets $A \subseteq D_0$, each separated
+from $D_0 \setminus A$ by disjoint open sets whose traces on a fixed
+countable dense set distinguish distinct subsets $A$, forcing
+$2^{\aleph_1} \le \cont$. By \law{L} and the
+equivalence just proved, $S$ is hereditarily separable. By \law{K}, $S$ is
+perfectly normal and hence first countable. Compactness of $S$ now yields a
+convergent subsequence of $(x_n)$, proving \law{B}.
+
+Finally, $\law{D} \land \law{T} \Rightarrow \law{X}$ (if $2^{\aleph_1} = \cont$
+and $\fraks = \aleph_1$, then the Cantor cube $2^{\omega_1}$ has size
+$\cont$ and is not sequentially compact, refuting \law{T}). Combining with
+$\law{K} \land \law{L} \land \law{X} \Rightarrow \law{B}$ yields the unique
+five-law minimal exclusion
+\[
+  \law{D} \land \law{K} \land \law{L} \land \law{T} \Rightarrow \law{B}.
+  \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Further generating implications for the full suite]
+\label{prop:selection-and-tv-clauses}
+In $\ZFC$, the following implications hold:
+\begin{enumerate}
+  \item $\law{BN} \Rightarrow \law{I}$, $\neg \law{L}$, $\neg \law{Tr}$, and
+    \law{T}; and $\law{D} \land \law{I} \Rightarrow \law{BN}$.
+  \item $\law{X} \Rightarrow \law{T}$ and $\law{V} \Rightarrow \neg \law{X}$.
+  \item $\law{C} \Rightarrow \law{N}$ and $\neg \law{Al}$;
+    $\law{Co} \Rightarrow \law{L}$, $\law{K}$, and $\law{Hp}$.
+  \item $\law{K} \Rightarrow \law{Hu}$ and $\law{O}$;
+    $\law{L} \Rightarrow \law{M}$ and $\law{O}$.
+  \item $\law{A} \land \law{C} \Rightarrow \law{B}$,
+    $\law{A} \land \law{X} \Rightarrow \law{O}$,
+    $\law{N} \land \law{X} \Rightarrow \law{O}$,
+    $\law{A} \land \law{E} \land \law{Hu} \Rightarrow \law{O}$, and
+    $\law{E} \land \law{Hu} \land \law{N} \Rightarrow \law{O}$.
+  \item $\law{Hp} \land \neg \law{E} \Rightarrow \law{M} \land \law{O}$.
+  \item $\law{T} \land \neg \law{Hu} \Rightarrow \law{X}$.
+  \item $\law{Mp} \Rightarrow \law{Me}$, $\law{Al} \Rightarrow \law{Hu}$,
+    $\law{Al} \Rightarrow \neg \law{Mp}$, and
+    $\law{T} \land \law{V} \Rightarrow \neg \law{Al} \land \neg \law{Mp}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We outline the key arguments for each item, using several constructions without
+proof (detailed formalisations are indexed in \cref{app:provenance}).
+
+(1) Under $\CH$ (\law{BN}): every infinite compact Hausdorff space without a
+nontrivial convergent sequence or a point of countable $\pi$-character
+contains $\beta\N$ (by a theorem of \v{S}apirovski\u{\i}, giving \law{I});
+under $\CH$ there is a nonseparable perfectly normal compact Hausdorff space
+($\neg \law{L}$, obtained via a Luzin set / Kunen's $\CH$ line construction); gluing a
+$P$-point (which exists under $\CH$ by \cref{thm:ketonen}) to its image
+under a fixed-point-free involution produces an autohomeomorphism of
+$\beta\N\setminus\N$ with a \emph{unique} fixed point, whereas every
+autohomeomorphism induced by a bijection between cofinite subsets of $\N$
+fixes a clopen neighbourhood of each of its fixed points ($\neg \law{Tr}$);
+and $\frakt = \cont$ under $\CH$ implies \law{T} (by the standard bound
+$2^{\frakt}$ on the cardinality of any compact Hausdorff space failing
+sequential compactness). For $\law{D} \land \law{I} \Rightarrow \law{BN}$, if
+$\fraks = \aleph_1$ and $\CH$ fails, we use without proof the following
+refinement of a construction of Fedorchuk. A splitting family of size $\aleph_1$
+guides an inverse limit of length $\omega_1$ that has an infinite closed
+subspace $X$ with no nontrivial convergent sequence and no point of countable
+$\pi$-character, while every point of every subspace of $X$ has $\pi$-character
+at most $\aleph_1$ in that subspace. It remains to see that $X$ contains no copy
+of $\beta\N$. An independent family of $\cont$ subsets of $\N$ gives a continuous
+surjection $\beta\N \to 2^\cont$. By Zorn's lemma it restricts to an irreducible
+surjection $g : K \to 2^\cont$ on some closed $K \subseteq \beta\N$. If
+$\mathcal{P}$ is a local $\pi$-base at a point $p \in K$, then the sets
+$\{y : g^{-1}(\{y\}) \subseteq P\}$ for $P \in \mathcal{P}$ are open, are
+nonempty by irreducibility, and form a local $\pi$-base at $g(p)$. Every local
+$\pi$-base in $2^\cont$ has size at least $\cont$, so $p$ has $\pi$-character at
+least $\cont > \aleph_1$ in $K$. Hence $K$, and so $\beta\N$, does not embed in
+$X$, and \law{I} fails.
+
+(2) Every compact Hausdorff space failing sequential compactness has
+cardinality at least $2^{\frakt}$ (and in fact at least $2^{\aleph_1}$ when
+$\fraks = \aleph_1$), so $2^{\aleph_1} > \cont$ (\law{X}) implies \law{T}.
+Conversely, when $\law{X}$ holds ($2^{\aleph_1} > \cont$), a separable
+sequentially compact Hausdorff compactum of size $2^{\aleph_1} > \cont$
+refutes \law{V}.
+
+(3) $\frakt > \aleph_1$ (\law{C}) implies \law{N} by a theorem of Weiss and
+Nyikos (every perfectly normal countably compact space is compact under
+$\frakp > \aleph_1$, which equals $\frakt > \aleph_1$). Moreover,
+$\frakt > \aleph_1$ implies $\neg\law{Al}$ via a tower-based $\alpha_2$
+non-$\alpha_1$ construction. Under $\MA(\aleph_1)$ (\law{Co}), every compact
+Hausdorff space of countable spread is hereditarily separable (\law{L}) and
+every hereditarily separable compact Hausdorff space is perfectly normal
+(\law{K}, by Szentmikl\'ossy's theorem \cite{szentmiklossy-1980}). Finally,
+under $\MA(\aleph_1)$ every normal, locally compact, meta-Lindel\"of Hausdorff space
+is paracompact, by a theorem of Gruenhage and Koszmider
+\cite{gruenhage-koszmider-1996}. Open subspaces of a completely normal Corson
+compactum have these properties, so \law{Hp} holds.
+
+(4) A Souslin tree ($\neg\law{O}$) produces both a hereditarily separable
+compact Hausdorff space that is not perfectly normal ($\neg\law{K}$) and a
+perfectly normal compact Hausdorff space that is not separable ($\neg\law{L}$,
+via a compactified Souslin line). Together with
+\cref{prop:extremes-admissible}(8) ($\law{K} \Rightarrow \law{Hu}$) and
+$\law{L} \Rightarrow \law{M}$ (a nonmeagre set of size $\aleph_1$ yields a
+compact $L$-space), this establishes (4).
+
+(5)--(7) For $\law{A} \land \law{C} \Rightarrow \law{B}$, let $S$ be the closure
+of a sequence without convergent subsequences in a completely normal compact
+Hausdorff space. If $S$ were not countably tight, it would contain a free
+sequence of length $\omega_1$ converging to a point $p$, and complete normality
+gives an open set of $S$ with $p$ in its boundary and with $p$ of
+pseudocharacter at most $\aleph_1$ in its closure. Since $\frakp = \frakt >
+\aleph_1$, a subsequence of the given sequence would converge to $p$. So $S$ is
+countably tight, hence sequential by \law{A}, hence sequentially compact, a
+contradiction. In the implications with conclusion \law{O}, a Souslin tree
+together with the stated arithmetic hypotheses is used to construct
+compactifications or tree spaces that contradict \law{A}, \law{N}, or \law{Hp}
+(in particular, a Souslin tree combined with an uncountable $Q$-set refutes
+\law{Hp}). Similarly, a nonmeagre set of size $\aleph_1$ together with an
+uncountable $Q$-set refutes \law{Hp}, which gives
+$\law{Hp} \land \neg\law{E} \Rightarrow \law{M} \land \law{O}$.
+
+For (7), we show that some compact Hausdorff space of size at most $2^{\frakh}$
+is not sequentially compact, so that \law{T} implies $\cont < 2^{\frakh}$. Take
+$\frakh$ dense open families and an infinite $Y \subseteq \omega$ with no
+infinite subset in all of them, and choose a maximal almost disjoint family
+inside each. The closure of $\omega$ in the Cantor cube indexed by the members
+of these almost disjoint families, where $n$ is sent to its indicator of
+membership, has at most $2^{\frakh}$ points, since a point outside the image of
+$\omega$ takes the value $1$ at no more than one member of each family. Every
+infinite subset of $Y$ is split by a member of one of the families, so the
+sequence of points of $Y$ has no convergent subsequence. If \law{Hu} also fails,
+then $\frakh \le \frakb = \aleph_1$, so $\cont < 2^{\aleph_1}$, which is \law{X}.
+
+(8) The failure of \law{Me} ($\frakd = \aleph_1$) implies the failure of
+\law{Mp} because whenever $\frakd \le \frakr$ (and in particular whenever
+$\frakd = \aleph_1$), two Menger subsets of $\R$ have non-Menger product
+(Szewczak--Tsaban--Zdomskyy \cite{szewczak-tsaban-zdomskyy-2019},
+Theorem~2.1). If
+$\frakb = \aleph_1$ ($\neg\law{Hu}$), a $\frakb$-scale yields an $\alpha_2$
+space failing $\alpha_1$ ($\neg\law{Al}$). We use two
+further constructions without proof: there is an $\alpha_2$ space that is not
+$\alpha_1$ whenever $\frakb < \frakd$, and also whenever $\frakb \le \fraks$.
+Now \law{Mp} implies $\frakr < \frakd$ by the theorem just cited, so
+$\frakb \le \frakr < \frakd$ and \law{Al} fails.
+
+Finally, assume \law{T} and \law{V}. By the argument for (7), \law{T} gives
+$\cont < 2^{\frakh}$. For every $\kappa < \fraks$ with $\kappa \le \cont$ the
+cube $2^\kappa$ is separable and sequentially compact, so \law{V} gives
+$2^\kappa \le \cont$. Hence $\frakh < \fraks$ is impossible, and
+$\frakh = \fraks \le \frakb$. A further construction, which we also use without
+proof, shows that \law{T} and \law{V} together imply $\frakh = \frakd$. Thus
+$\fraks = \frakb = \frakd$. Then $\frakb \le \fraks$ refutes \law{Al}, and
+$\frakd = \frakb \le \frakr$ refutes \law{Mp}.
+\end{proof}
+
+\section{Conditional Implications and What Rules Alone Decide}
+\label{sec:conditional-implications}
+
+Imposing one or more of the exact laws collapses many of the remaining
+degrees of freedom among the fourteen finer laws.
+
+\begin{proposition}[Conditional implications under $\CH$, $\GCH$, and $\frakt > \aleph_1$]
+\label{prop:conditional-ch-t}
+\begin{enumerate}
+  \item Under $\CH$ (and hence under $\GCH$), nine of the fourteen finer
+    laws are completely fixed: \law{T}, \law{J}, and \law{I} hold, while
+    \law{L}, \law{K}, \law{V}, \law{Mp}, \law{Al}, and \law{Tr} fail. Among
+    the five remaining laws (\law{N}, \law{A}, \law{B}, \law{Hp}, \law{F}),
+    we have $\law{F} \Rightarrow \law{Hp}$ and $\law{A} \Rightarrow \law{B}$.
+  \item Under $\frakt > \aleph_1$ (\law{C}), we have $\law{A} \Rightarrow \law{B}$
+    even without assuming \law{J}.
+  \item Across all \NumExactProfiles\ exact profiles and all fourteen finer
+    laws ($\NumMatrixTotal$ entries in the profile--law matrix), the
+    \NumFullBasis\ generating implications alone decide exactly
+    \NumMatrixImplied\ entries positively and \NumMatrixRefuted\ entries
+    negatively (\NumMatrixImplied\ $+$ \NumMatrixRefuted\ $= 599$ forced
+    answers). These implications leave \NumFullAllowed\ admissible truth-value
+    combinations on the full suite (and \NumFurtherAllowed\ on the finer laws
+    alone).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Under $\CH$, $\law{BN}$ holds; \cref{thm:exact-18-clauses} and
+\cref{prop:selection-and-tv-clauses} fix $\law{X}, \law{D}, \law{Pa}$ true
+and $\law{C}, \law{Hu}, \law{Me}, \law{R}, \law{M}, \law{Co}, \law{Z}$ false,
+while \law{X} gives \law{E} (no uncountable $Q$-set), hence \law{J}, and
+\law{BN} fixes \law{T}, \law{I} true and \law{L}, \law{K}, \law{V}, \law{Mp},
+\law{Al}, \law{Tr} false. Since \law{J} holds, $\law{A} \land \law{J}
+\Rightarrow \law{B}$ simplifies to $\law{A} \Rightarrow \law{B}$, and
+$\law{F} \Rightarrow \law{Hp}$ holds outright. (2) Already listed in
+\cref{prop:selection-and-tv-clauses}(5) as $\law{A} \land \law{C} \Rightarrow
+\law{B}$. (3) Follows by direct logical deduction and enumeration over the
+\NumFullBasis\ generating implications.
+\end{proof}
+
+In Part~\ref{part:universes} we shall see that all eighteen remaining directed
+implications among the five variable laws under $\CH$ (and even under $\GCH$)
+are refuted by forcing models, that \NumMatrixIndep\ of the remaining $815$
+matrix cells are genuinely independent at a fixed exact profile, and that
+\NumCompleteModels\ of the \NumFullAllowed\ Boolean candidates are already
+realised as complete simultaneous models.

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3666
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TallStationary.small_covers
+forcing_declaration: TopologyByExample.Forcing.squareOmegaOneConsistentWithZFC
+points: 30
+notes: >-
+  Under square at ω₁ choose a stationary subspace of ω₂ consisting of ordinals of countable
+  cofinality. The square sequence gives cuts which permit locally constant choices from open
+  covers on bounded segments. An open cover of size at most ℵ₁ has a member containing a
+  tail, so it has a disjoint open refinement. Pressing down precludes a locally finite
+  refinement of the cover by bounded initial segments. Existence in ZFC remains open.

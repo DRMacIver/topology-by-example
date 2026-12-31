@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.AlexandroffDuplicate
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import Mathlib.Topology.Separation.GDelta

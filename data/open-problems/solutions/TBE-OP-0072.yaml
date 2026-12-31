@@ -1,0 +1,12 @@
+problem_id: TBE-OP-0072
+resolution: proved
+date: "2026-12-29"
+contributor: Vadim
+agent: Codex
+model: GPT-6.2 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HomogeneousCompacta.op0072_proved
+points: 540
+notes: >-
+  For a nonempty compact Hausdorff space take the ultrafilter compactification of its underlying discrete set. It is a continuous image of a homogeneous compact product by the extension theorem; the extension of the identity map then gives the desired continuous surjection.
+  Mathematical construction developed with ChatGPT (GPT-6.3 Astra);
+  Lean formalization with Codex (GPT-6.2), under Vadim's direction.

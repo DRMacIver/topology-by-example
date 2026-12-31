@@ -25,8 +25,12 @@ of `D`, we obtain a promise which no member of `D` below `p` can keep.
 For a countable elementary submodel this gives, for each good set `O`, a member of `D` below `p`
 in the submodel, all of whose new points contain `O`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+The same conclusion holds for a family of conditions which can keep
+every single promise below `p`. This includes the simultaneous masters
+for a chain of elementary submodels.
+
+This file was written by Claude (Anthropic's AI model) and Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -40,6 +44,14 @@ open PartitionTight hiding reals
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {R k I : ZFSet.{u}}
 variable {D K O T W Z δ θ α β ζ η ξ f g p q : ZFSet.{u}}
+
+/-- Every new point of `q` over `p` contains `W`. -/
+@[expose] def Adds (k q p W : ZFSet.{u}) : Prop :=
+  ∀ η ∈ sup q, η ∉ sup p → In k η W
+
+/-- In `D` one can keep any single promise below `p`. -/
+@[expose] def Catches (V : Set ZFSet.{u}) [TransitiveModel V] (R k I D p : ZFSet.{u}) : Prop :=
+  ∀ f ∈ proms V R k I, ∃ q ∈ D, CondLe k I q p ∧ Often V (Adds k q p) f
 
 namespace PointSetting
 
@@ -65,10 +77,37 @@ theorem insert_promise (hp : p ∈ conds V R k I) (hf : f ∈ proms V R k I) :
     · rw [sup_mk, pro_mk, restr_self]
       exact ZFSet.mem_insert_of_mem _ hg
 
-/-- **Dense sets.** Below a condition a dense set has a countable subset whose members add
-points containing any given set around the late points. -/
-theorem exists_countable_catch (hCH : CHIn V) (hp : p ∈ conds V R k I) (hDV : D ∈ V)
-    (hDs : D ⊆ conds V R k I) (hd : ∀ q ∈ conds V R k I, ∃ r ∈ D, CondLe k I r q) :
+theorem catches_of_dense (hp : p ∈ conds V R k I) (hDs : D ⊆ conds V R k I)
+    (hd : ∀ q ∈ conds V R k I, ∃ r ∈ D, CondLe k I r q) : Catches V R k I D p := by
+  intro f hf
+  obtain ⟨hp', hle'⟩ := S.insert_promise hp hf
+  obtain ⟨q, hq, hqp⟩ := hd _ hp'
+  have hkeep := hqp.2.2.2 f (by rw [pro_mk]; exact ZFSet.mem_insert _ _)
+  rw [sup_mk] at hkeep
+  obtain ⟨-, -, -, hoft⟩ := mem_proms.mp
+    (((mem_ctbl S.proms_mem).mp (mem_conds (hDs hq)).2.2.1).2.1 hkeep)
+  exact ⟨q, hq, S.condLe_trans hp hqp hle', hoft.mono fun _ _ _ h _ ↦ pair_mem_restr.mp h⟩
+
+theorem exists_promise : ∃ f, f ∈ proms V R k I := by
+  have hω : ZFSet.omega ∈ realsIn V := omega_reals
+  have h0 : co (ZFSet.omega : ZFSet.{u}) = ∅ :=
+    (ZFSet.eq_empty _).mpr fun _ h ↦ (mem_co.mp h).2 (mem_co.mp h).1
+  refine ⟨ZFSet.prod (aleph1In V) {ZFSet.omega}, mem_proms.mpr
+    ⟨prod_mem aleph1In_mem (singleton_mem omega_mem), fun z hz ↦ ?_, ?_, fun γ hγ ↦ ?_⟩⟩
+  · obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp hz
+    exact ZFSet.pair_mem_prod.mpr ⟨hx, ZFSet.mem_singleton.mp hy ▸ hω⟩
+  · intro α hα W _ h
+    obtain rfl := ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp h).2
+    obtain ⟨ξ, hξ, h⟩ := S.exists_at hα
+    exact ⟨ξ, hξ, h, _, hω, S.in_omega hξ, h0 ▸ S.far_empty⟩
+  · have h := isLimitOrdinal_aleph1In.2.2 γ hγ
+    exact ⟨_, h, _, hω, ZFSet.pair_mem_prod.mpr ⟨h, ZFSet.mem_singleton.mpr rfl⟩,
+      trivial, ZFSet.mem_insert _ _⟩
+
+/-- **A countable family of extensions** catches every neighbourhood of a sufficiently late
+point, provided the original family could keep each promise. -/
+theorem exists_countable_catch_of_promises (hCH : CHIn V) (hp : p ∈ conds V R k I)
+    (hDV : D ∈ V) (hDs : D ⊆ conds V R k I) (hd : Catches V R k I D p) :
     ∃ T ∈ V, T ⊆ D ∧ IsCountableIn V T ∧ ∃ β ∈ aleph1In V, ∀ ξ ∈ aleph1In V,
       At I ξ β → ∀ W ∈ realsIn V, Inside V R k ξ W →
         ∃ q ∈ T, CondLe k I q p ∧ ∀ η ∈ sup q, η ∉ sup p → In k η W := by
@@ -96,7 +135,8 @@ theorem exists_countable_catch (hCH : CHIn V) (hp : p ∈ conds V R k I) (hDV : 
           η ∈ apply e ζ ↔ η ∈ sup r ∧ η ∉ sup p
       · obtain ⟨r, hr, hrp, h⟩ := h
         exact ⟨r, hr, hrp, fun Z _ hZ _ ↦ apply_eq_of_mem heF hZ ▸ h⟩
-      · obtain ⟨r, hr, hrp⟩ := hd p hp
+      · obtain ⟨f, hf⟩ := S.exists_promise
+        obtain ⟨r, hr, hrp, -⟩ := hd f hf
         exact ⟨r, hr, hrp, fun Z _ hZ h' ↦ (h (apply_eq_of_mem heF hZ ▸ h')).elim⟩
   have hFF := isFunction_of_isFunc hFf
   have hFm {ζ} (hζ : ζ ∈ aleph1In V) : ZFSet.pair ζ (apply F ζ) ∈ F :=
@@ -137,23 +177,17 @@ theorem exists_countable_catch (hCH : CHIn V) (hp : p ∈ conds V R k I) (hDV : 
         ⟨insert γ γ, isLimitOrdinal_aleph1In.2.2 γ hγ, ZFSet.mem_insert _ _⟩
       exact ⟨α, hα, apply G α, apply_mem_codomain hGf hα,
         pair_apply_mem hGF ((dom_eq_of_isFunc hGf).symm ▸ hα), trivial, hγα⟩
-  -- a member of the dense set which keeps the promise
-  obtain ⟨hp', hle'⟩ := S.insert_promise hp hGp
-  obtain ⟨q, hq, hqp⟩ := hd _ hp'
-  have hqp' := S.condLe_trans hp hqp hle'
+  -- a member of the given family which keeps the promise
+  obtain ⟨q, hq, hqp', hoft⟩ := hd _ hGp
   have hqc := mem_conds (hDs hq)
   have hsq := (mem_ctbl h1).mp hqc.1
-  have hkeep := hqp.2.2.2 G (by rw [pro_mk]; exact ZFSet.mem_insert _ _)
-  rw [sup_mk] at hkeep
   have hZ : sup q \ sup p ∈ supps V := by
     have h := sdiff_mem hsq.1 hsV
     have hs : sup q \ sup p ⊆ sup q := fun _ h ↦ (ZFSet.mem_sdiff.mp h).1
     exact (mem_ctbl h1).mpr ⟨h, fun _ h ↦ hsq.2.1 (hs h),
       isCountableIn_of_subset h hsq.1 hs hsq.2.2⟩
   obtain ⟨ζ, hζ, hζe⟩ := hes.2 _ hZ
-  obtain ⟨-, -, -, hoft⟩ := mem_proms.mp (((mem_ctbl S.proms_mem).mp hqc.2.2.1).2.1 hkeep)
-  obtain ⟨α, hα, W, hW, h, -, hζα⟩ := hoft ζ hζ
-  obtain ⟨hαW, h⟩ := pair_mem_restr.mp h
+  obtain ⟨α, hα, W, hW, hαW, h, hζα⟩ := hoft ζ hζ
   have hr := (hFs ζ hζ).2 _ hZ hζe ⟨q, hq, hqp', fun η _ ↦ ZFSet.mem_sdiff⟩
   have hFD := apply_mem_codomain hFf hζ
   obtain ⟨η, hη, hηp, hηW⟩ := (hGs α hα).2 ζ hζα _ hFD (hFm hζ)
@@ -161,6 +195,15 @@ theorem exists_countable_catch (hCH : CHIn V) (hp : p ∈ conds V R k I) (hDV : 
   have hη1 := ((mem_ctbl h1).mp (mem_conds (hDs hFD)).1).2.1 hη
   obtain ⟨h3, h4⟩ := ZFSet.mem_sdiff.mp ((hr η hη1).mpr ⟨hη, hηp⟩)
   exact hηW (h η h3 h4)
+
+/-- **Dense sets.** Below a condition a dense set has a countable subset whose members add
+points containing any given set around the late points. -/
+theorem exists_countable_catch (hCH : CHIn V) (hp : p ∈ conds V R k I) (hDV : D ∈ V)
+    (hDs : D ⊆ conds V R k I) (hd : ∀ q ∈ conds V R k I, ∃ r ∈ D, CondLe k I r q) :
+    ∃ T ∈ V, T ⊆ D ∧ IsCountableIn V T ∧ ∃ β ∈ aleph1In V, ∀ ξ ∈ aleph1In V,
+      At I ξ β → ∀ W ∈ realsIn V, Inside V R k ξ W →
+        ∃ q ∈ T, CondLe k I q p ∧ ∀ η ∈ sup q, η ∉ sup p → In k η W :=
+  S.exists_countable_catch_of_promises hCH hp hDV hDs (S.catches_of_dense hp hDs hd)
 
 /-! ### Elementary submodels -/
 
@@ -201,10 +244,15 @@ private theorem mem_points : ZFSet.pair q η ∈ points V D ↔ q ∈ D ∧ η �
     exact ⟨_, _, rfl, a, b, rfl, s, t, he, hη⟩
 
 omit S in
-private theorem points_mem_model (hK : Model V θ K) (hD : D ∈ K) : points V D ∈ K :=
-  hK.sep (Model.prod_mem hK hD (hK.aleph1 hD)) (R := fun ρ ↦ ∃ q η, ρ 0 = ZFSet.pair q η ∧
+/-- The submodel can read off the supports of all conditions in a set. -/
+theorem exists_points_model (hK : Model V θ K) (hD : D ∈ K) (hDs : D ⊆ conds V R k I) :
+    ∃ E ∈ K, ∀ q ∈ D, ∀ η, ZFSet.pair q η ∈ E ↔ η ∈ sup q := by
+  refine ⟨points V D, ?_, fun q hq η ↦ ?_⟩
+  · exact hK.sep (Model.prod_mem hK hD (hK.aleph1 hD)) (R := fun ρ ↦ ∃ q η, ρ 0 = ZFSet.pair q η ∧
       ∃ a b, q = ZFSet.pair a b ∧ ∃ s t, a = ZFSet.pair s t ∧ η ∈ s)
-    (.bex_pair 0 (.bex_pair 1 (.bex_pair 1 (PureDelta0.mem 4 1)))) [] (by simp) fun _ _ ↦ Iff.rfl
+      (.bex_pair 0 (.bex_pair 1 (.bex_pair 1 (PureDelta0.mem 4 1)))) [] (by simp) fun _ _ ↦ Iff.rfl
+  · rw [mem_points, and_iff_right hq, and_iff_right_of_imp]
+    exact fun h ↦ ((mem_ctbl aleph1In_mem).mp (mem_conds (hDs hq)).1).2.1 h
 
 /-- The bound of a promise of the submodel can be found in the submodel. -/
 theorem exists_bound_model (hC : Close V R k I) (hK : Model V θ K) (hp : p ∈ conds V R k I)
@@ -231,11 +279,11 @@ theorem exists_bound_model (hC : Close V R k I) (hK : Model V θ K) (hp : p ∈ 
   obtain ⟨hβ', h'⟩ := ZFSet.mem_sep.mp hβ'
   exact ⟨β', ZFSet.mem_inter.mpr ⟨hβ'K, hβ'⟩, (hiff hβ').mpr h'⟩
 
-/-- **Dense sets of a submodel.** For a good set `O` there is an extension in the dense set and in
-the submodel all of whose new points contain `O`. -/
-theorem exists_dense_step (hCH : CHIn V) (hK : Model V θ K) (hL : S.poset.le ∈ K)
+/-- A family in the submodel keeping arbitrary promises admits an extension in the
+submodel with new points confined to any given good set. -/
+theorem exists_step_of_promises (hCH : CHIn V) (hK : Model V θ K) (hL : S.poset.le ∈ K)
     (hp : p ∈ conds V R k I) (hpK : p ∈ K) (hDK : D ∈ K) (hDs : D ⊆ conds V R k I)
-    (hd : ∀ q ∈ conds V R k I, ∃ r ∈ D, CondLe k I r q) (h0 : ∅ ∈ Model.height V K)
+    (hd : Catches V R k I D p) (h0 : ∅ ∈ Model.height V K)
     (hO : O ∈ realsIn V) (hOg : Good V R k I (Model.height V K) O) :
     ∃ q ∈ D, q ∈ K ∧ CondLe k I q p ∧ ∀ η ∈ sup q, η ∉ sup p → In k η O := by
   obtain ⟨⟨hR, hk, hB, hP⟩, hpa, hs, -, -⟩ := pars_mem_model hK hp hpK
@@ -243,12 +291,9 @@ theorem exists_dense_step (hCH : CHIn V) (hK : Model V θ K) (hL : S.poset.le �
   have hω := hK.omega_mem hpK
   have hne : ∃ x, x ∈ K := ⟨p, hpK⟩
   obtain ⟨T, hT, hTD, ⟨j, hj, hjf, hji⟩, β, hβ, h⟩ :=
-    S.exists_countable_catch hCH hp (hK.trans hDK) hDs hd
-  have hE := points_mem_model hK hDK
-  have hsup {q η} (hq : q ∈ D) : ZFSet.pair q η ∈ points V D ↔ η ∈ sup q := by
-    rw [mem_points, and_iff_right hq, and_iff_right_of_imp]
-    exact fun h ↦ ((mem_ctbl aleph1In_mem).mp (mem_conds (hDs hq)).1).2.1 h
-  set E := points V D
+    S.exists_countable_catch_of_promises hCH hp (hK.trans hDK) hDs hd
+  obtain ⟨E, hE, hη⟩ := exists_points_model hK hDK hDs
+  have hsup {q η} (hq : q ∈ D) : ZFSet.pair q η ∈ E ↔ η ∈ sup q := hη q hq η
   let R₁ (β g : ZFSet.{u}) : Prop := ∀ ξ ∈ aleph1In V,
     ZFSet.pair ξ β ∈ I → ∀ W ∈ realsIn V,
       (∃ F ∈ realsIn V, ZFSet.pair ξ F ∈ k ∧ ∃ C ∈ realsIn V,
@@ -298,6 +343,16 @@ theorem exists_dense_step (hCH : CHIn V) (hK : Model V θ K) (hL : S.poset.le �
   obtain rfl := hgu n hn q hqD q' hq'D hnq hnq'
   exact ⟨q, hqD, hq'K, (S.le_iff.mp hqp).2.2, fun η hηq hηp ↦ hη η
     (((mem_ctbl aleph1In_mem).mp (mem_conds (hDs hqD)).1).2.1 hηq) hηp ((hsup hqD).mpr hηq)⟩
+
+/-- **Dense sets of a submodel.** For a good set `O` there is an extension in the dense set and in
+the submodel all of whose new points contain `O`. -/
+theorem exists_dense_step (hCH : CHIn V) (hK : Model V θ K) (hL : S.poset.le ∈ K)
+    (hp : p ∈ conds V R k I) (hpK : p ∈ K) (hDK : D ∈ K) (hDs : D ⊆ conds V R k I)
+    (hd : ∀ q ∈ conds V R k I, ∃ r ∈ D, CondLe k I r q) (h0 : ∅ ∈ Model.height V K)
+    (hO : O ∈ realsIn V) (hOg : Good V R k I (Model.height V K) O) :
+    ∃ q ∈ D, q ∈ K ∧ CondLe k I q p ∧ ∀ η ∈ sup q, η ∉ sup p → In k η O :=
+  S.exists_step_of_promises hCH hK hL hp hpK hDK hDs
+    (S.catches_of_dense hp hDs hd) h0 hO hOg
 
 end PointSetting
 

@@ -22,8 +22,8 @@ This assumption gives a splitting system by recursion on the length of the node:
 real of a node avoids the supports of the node and of its levels, and different nodes have
 different indices.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -53,12 +53,9 @@ theorem num_injective : Function.Injective num := fun m n h ↦ by
 /-- The set `r` splits `A`. -/
 @[expose] def SplitsSet (r A : Set ℕ) : Prop := (A ∩ r).Infinite ∧ (A \ r).Infinite
 
-/-- There are at least `𝔠` reals and a relation of support between countable sets of indices and
-countable subsets of `ω₁ × ω₁`, such that a real splits the sets read off from data whose supports
-do not contain its index, and such that every subset of `ω₁ × ω₁` is supported by a sequence. -/
-@[expose] def SupportedSplitting : Prop :=
-  ∃ (I : Type) (r : I → Set ℕ) (N : Set I → Set (OmegaOne × OmegaOne) → Prop),
-    (∃ f : Set ℕ → I, Function.Injective f) ∧
+/-- Supports for a family of splitting reals, with no restriction on its cardinality. -/
+@[expose] def HasSupports {I : Type} (r : I → Set ℕ)
+    (N : Set I → Set (OmegaOne × OmegaOne) → Prop) : Prop :=
     (∀ E : Set (OmegaOne × OmegaOne), E.Countable → ∃ A : Set I, A.Countable ∧ N A E) ∧
     (∀ A B C X L Y, N A X → N B L → N C Y → ∀ i, i ∉ A → i ∉ B → i ∉ C → ∀ j γ δ,
       (firstDiffs X L Y j γ δ).Infinite → SplitsSet (r i) (firstDiffs X L Y j γ δ)) ∧
@@ -66,12 +63,22 @@ do not contain its index, and such that every subset of `ω₁ × ω₁` is supp
       (∃ ξ, ξ < δ) ∧ (∀ ξ < δ, f ξ < δ) ∧ ∃ A E, N A E ∧ (∀ i ∈ A, ∃ ξ < δ, a ξ = i) ∧
         ∀ u < δ, ∀ v < δ, ((u, v) ∈ E ↔ (u, v) ∈ Z)
 
+/-- There are at least `𝔠` reals and a relation of support between countable sets of indices and
+countable subsets of `ω₁ × ω₁`, such that a real splits the sets read off from data whose supports
+do not contain its index, and such that every subset of `ω₁ × ω₁` is supported by a sequence. -/
+@[expose] def SupportedSplitting : Prop :=
+  ∃ (I : Type) (r : I → Set ℕ) (N : Set I → Set (OmegaOne × OmegaOne) → Prop),
+    (∃ f : Set ℕ → I, Function.Injective f) ∧ HasSupports r N
+
+namespace Coding
+
 /-- A node is a binary sequence of countable length. -/
-private abbrev Node := Σ a : OmegaOne, (Iio a → Bool)
+abbrev Node := Σ a : OmegaOne, (Iio a → Bool)
 
-private def node (a : OmegaOne) (x : Branch) : Node := ⟨a, fun b ↦ x b⟩
+/-- The node of length `a` on the branch `x`. -/
+@[expose] def node (a : OmegaOne) (x : Branch) : Node := ⟨a, fun b ↦ x b⟩
 
-private theorem node_eq_iff {a b : OmegaOne} {x y : Branch} :
+theorem node_eq_iff {a b : OmegaOne} {x y : Branch} :
     node a x = node b y ↔ a = b ∧ AgreeBelow x y a := by
   constructor
   · intro h
@@ -93,19 +100,19 @@ private theorem mk_node_le : #Node ≤ 𝔠 := by
   exact (power_le_power_left two_ne_zero mk_le_aleph0).trans_eq two_power_aleph0
 
 /-- The data describing a node. -/
-private def nodeSet (t : Node) : Set (OmegaOne × OmegaOne) :=
+@[expose] def nodeSet (t : Node) : Set (OmegaOne × OmegaOne) :=
   {p | p.1 = num 0 ∧ ∃ h : p.2 < t.1, t.2 ⟨p.2, h⟩ = true}
 
 /-- The data describing the levels at a node. -/
-private def levelSet (a : OmegaOne) (l : OmegaOne → ℕ) : Set (OmegaOne × OmegaOne) :=
+@[expose] def levelSet (a : OmegaOne) (l : OmegaOne → ℕ) : Set (OmegaOne × OmegaOne) :=
   {p | p.1 < a ∧ p.2 = num (l p.1)}
 
-private theorem countable_nodeSet (t : Node) : (nodeSet t).Countable := by
+theorem countable_nodeSet (t : Node) : (nodeSet t).Countable := by
   refine Countable.mono ?_ ((countable_Iio t.1).image fun b ↦ (num 0, b))
   rintro ⟨_, b⟩ ⟨rfl, hb, _⟩
   exact ⟨b, hb, rfl⟩
 
-private theorem countable_levelSet (a : OmegaOne) (l : OmegaOne → ℕ) :
+theorem countable_levelSet (a : OmegaOne) (l : OmegaOne → ℕ) :
     (levelSet a l).Countable := by
   refine Countable.mono ?_ ((countable_Iio a).image fun b ↦ (b, num (l b)))
   rintro ⟨b, c⟩ ⟨hb, hc⟩
@@ -139,7 +146,7 @@ private theorem exists_pick {D : Type*} (hI : ∃ f : Set ℕ → I, Function.In
   exact ⟨fun t l ↦ e (t, ξ t l), hξ, fun t l t' l' h ↦ (Prod.mk.inj (e.injective h)).1⟩
 
 /-- The recursion producing the system. -/
-private theorem exists_system (r : I → Set ℕ) (i : Node → (OmegaOne → ℕ) → I) :
+theorem exists_system (r : I → Set ℕ) (i : Node → (OmegaOne → ℕ) → I) :
     ∃ S : System, ∀ a x, S.real a x = fun n ↦
       open Classical in decide (n ∈ r (i (node a x) (S.level x a))) := by
   classical
@@ -195,7 +202,7 @@ private theorem exists_system (r : I → Set ℕ) (i : Node → (OmegaOne → �
   rw [hl]
   exact hR1 a x
 
-private theorem firstDiffs_eq (S : System) {Y : Set (OmegaOne × OmegaOne)} {a γ δ : OmegaOne}
+theorem firstDiffs_eq (S : System) {Y : Set (OmegaOne × OmegaOne)} {a γ δ : OmegaOne}
     (hδ : δ ≤ a) (x : Branch) (y : OmegaOne → Branch)
     (hY : ∀ k < γ, ∀ b < δ, ((k, b) ∈ Y ↔ y k b = true)) :
     firstDiffs (nodeSet (node a x)) (levelSet a (S.level x a)) Y (num 0) γ δ =
@@ -219,11 +226,43 @@ private theorem firstDiffs_eq (S : System) {Y : Set (OmegaOne × OmegaOne)} {a �
       cases x d <;> cases y k d <;> simp
     · rw [hX (hbd.trans (hd.trans_le hδ)), hY k hk b (hbd.trans hd), h.1 b hbd]
 
-private theorem splits_of_splitsSet {A r : Set ℕ} (h : SplitsSet r A) :
+theorem splits_of_splitsSet {A r : Set ℕ} (h : SplitsSet r A) :
     Splits A (open Classical in fun n ↦ decide (n ∈ r)) := by
   rintro (_ | _)
   · exact h.2.mono fun n (hn : n ∈ A \ r) ↦ ⟨hn.1, by classical exact decide_eq_false hn.2⟩
   · exact h.1.mono fun n (hn : n ∈ A ∩ r) ↦ ⟨hn.1, by classical exact decide_eq_true hn.2⟩
+
+/-- A countable set of branches can be coded as a countable relation for the
+first-difference tests below a given height. -/
+theorem exists_rows {Y : Set Branch} (hY : Y.Countable) (hne : Y.Nonempty) (δ : OmegaOne) :
+    ∃ (y : OmegaOne → Branch) (γ : OmegaOne) (Z : Set (OmegaOne × OmegaOne)),
+      y '' Iio γ = Y ∧ Z.Countable ∧ ∀ k < γ, ∀ b < δ, ((k, b) ∈ Z ↔ y k b = true) := by
+  classical
+  obtain ⟨z, rfl⟩ := hY.exists_eq_range hne
+  obtain ⟨γ, hγ⟩ := exists_forall_lt (countable_range num)
+  let y (k : OmegaOne) : Branch := if h : ∃ n, num n = k then z h.choose else z 0
+  have hy : y '' Iio γ = range z := by
+    ext w
+    constructor
+    · rintro ⟨k, -, rfl⟩
+      change (if h : ∃ n, num n = k then z h.choose else z 0) ∈ range z
+      split
+      · exact mem_range_self _
+      · exact mem_range_self _
+    · rintro ⟨n, rfl⟩
+      have hex : ∃ m, num m = num n := ⟨n, rfl⟩
+      refine ⟨num n, hγ _ (mem_range_self n), ?_⟩
+      exact (dite_eq_left hex).trans (congrArg z (num_injective hex.choose_spec))
+  let Z : Set (OmegaOne × OmegaOne) := {p | p.1 < γ ∧ p.2 < δ ∧ y p.1 p.2 = true}
+  have hZ : Z.Countable := by
+    refine Countable.mono ?_ ((countable_Iio γ).prod (countable_Iio δ))
+    rintro p ⟨h, h', _⟩
+    exact ⟨h, h'⟩
+  exact ⟨y, γ, Z, hy, hZ, fun _ hk _ hb ↦ ⟨fun h ↦ h.2.2, fun h ↦ ⟨hk, hb, h⟩⟩⟩
+
+end Coding
+
+open Coding
 
 /-- Splitting reals with supports give the splitting principle. -/
 theorem SupportedSplitting.splittingPrinciple (h : SupportedSplitting) : SplittingPrinciple := by
@@ -252,31 +291,11 @@ theorem SupportedSplitting.splittingPrinciple (h : SupportedSplitting) : Splitti
     · refine ⟨∅, countable_empty, fun a _ x _ h ↦ (h ?_).elim⟩
       convert finite_empty
       exact eq_empty_of_forall_notMem fun _ ⟨_, h, _⟩ ↦ h
-    obtain ⟨z, rfl⟩ := hY.exists_eq_range hne
-    obtain ⟨γ, hγ⟩ := exists_forall_lt (countable_range num)
-    let y (k : OmegaOne) : Branch := if h : ∃ n, num n = k then z h.choose else z 0
-    have hy : y '' Iio γ = range z := by
-      ext w
-      constructor
-      · rintro ⟨k, -, rfl⟩
-        change (if h : ∃ n, num n = k then z h.choose else z 0) ∈ range z
-        split
-        · exact mem_range_self _
-        · exact mem_range_self _
-      · rintro ⟨n, rfl⟩
-        have hex : ∃ m, num m = num n := ⟨n, rfl⟩
-        refine ⟨num n, hγ _ (mem_range_self n), ?_⟩
-        exact (dite_eq_left hex).trans (congrArg z (num_injective hex.choose_spec))
-    let Z : Set (OmegaOne × OmegaOne) := {p | p.1 < γ ∧ p.2 < δ ∧ y p.1 p.2 = true}
-    have hZ : Z.Countable := by
-      refine Countable.mono ?_ ((countable_Iio γ).prod (countable_Iio δ))
-      rintro p ⟨h, h', _⟩
-      exact ⟨h, h'⟩
+    obtain ⟨y, γ, Z, hy, hZ, hmem⟩ := exists_rows hY hne δ
     refine ⟨(fun k : I ↦ if h : ∃ p : OmegaOne × Branch, j p.1 p.2 = k then h.choose else
-      (δ, z 0)) '' A Z, (hAc Z hZ).image _, fun a ha x hx ↦ ?_⟩
+      (δ, hne.choose)) '' A Z, (hAc Z hZ).image _, fun a ha x hx ↦ ?_⟩
     rw [← hy]
-    refine hgood (Y := Z) (hA Z hZ) ha x (fun hmem ↦ ?_) y fun k hk b hb ↦
-      ⟨fun h ↦ h.2.2, fun h ↦ ⟨hk, hb, h⟩⟩
+    refine hgood (Y := Z) (hA Z hZ) ha x (fun hmem ↦ ?_) y hmem
     have hex : ∃ p : OmegaOne × Branch, j p.1 p.2 = j a x := ⟨(a, x), rfl⟩
     have he := node_eq_iff.mp (hinj _ _ _ _ hex.choose_spec)
     exact hx _ ⟨j a x, hmem, dite_eq_left hex⟩ he.1 (he.2.mono he.1.ge)

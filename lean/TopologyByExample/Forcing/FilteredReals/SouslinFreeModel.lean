@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.FilteredReals.Internal
+public import TopologyByExample.Forcing.TraceForest.Model
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.RandomTreeIteration.SmallNumbers
@@ -25,6 +26,9 @@ reals remain nonmeagre, and `cov(ℳ) = 𝔠 = 2^ℵ₁ = ℵ₂`. The subsets o
 length `ω₂` with countable traces. The iteration is the one of
 `TopologyByExample.Forcing.SouslinFree.Model`, with questions about all finite binary sequences and
 all natural numbers.
+
+For the corresponding profile with `𝔠 < 2^ℵ₁`, see `TraceForest.exists_noTree`. This uses
+specialisation orders with countably many compatibility traces.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.

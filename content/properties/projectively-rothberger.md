@@ -1,7 +1,7 @@
 ---
 name: Projectively Rothberger
 aliases: [projective Rothberger property]
-role: secondary
+role: main
 counted: false
 lean: (TopologyByExample.ProjectivelyRothberger X)
 lean_invariant: TopologyByExample.Projectively.invariant

@@ -90,7 +90,9 @@ in the [Cantor-tree Mrówka space](../../spaces/mrowka-qset/index.md).
 
 Both the [scale graphs](../../spaces/psi-scale-graphs/index.md) and
 [branches coded by those graphs](../../spaces/psi-scale-branches/index.md)
-give pseudonormal spaces of size $\mathfrak b$. Taking
+give pseudonormal spaces of size $\mathfrak b$. A
+[Luzin family with separated initial segments](../../spaces/luzin-traces/index.md)
+gives a pseudonormal space with $\aleph_1$ tips. Taking
 [all binary branches](../../spaces/psi-full-tree/index.md) gives a
 space of size $\mathfrak c$ which is
 [not pseudonormal](values/not-pseudonormal.md).

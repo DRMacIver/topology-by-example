@@ -17,8 +17,8 @@ public import TopologyByExample.Forcing.SequentialModels.LeastOrder
 One formula says that an order satisfies the isomorphism condition, is totally proper, and adds a
 free sequence of length `ω₁` for the relation which is described by a set of triples of ordinals.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and extended by Codex (OpenAI's AI
+model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -64,6 +64,30 @@ theorem freePsi_iff (N : CTM.{u}) (P : ForcingPoset N.carrier) (ho : P.one = ∅
     (forcedF_iff (fun T hT ↦ (pure_hasFreeF.{u}).exists_formula.choose_spec T hT.trans) N P ho hx)
   rintro (_ | _ | i)
   exacts [P.P_mem, P.le_mem, hx]
+
+/-- The order with carrier `P`, relation `le` and top `∅` adds a free sequence for the
+relation encoded in `x`, using the ground values of the cardinals and reals encoded there. -/
+def ForcesFree (T : Set ZFSet.{u}) (P le x : ZFSet.{u}) : Prop :=
+  freePsi T (envCons P (envCons le fun _ ↦ x))
+
+theorem pure_forcesFree (p l x : ℕ) :
+    PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦ ForcesFree T (ρ p) (ρ l) (ρ x) := by
+  have hpsi : PureFormula (freePsi.{u}) :=
+    (modelFormula_forcedF.{u} (pure_hasFreeF.{u}).exists_formula.choose 0 1 2).choose_spec.1
+  refine (hpsi.reindex (fun | 0 => p | 1 => l | _ => x)).of_iff fun T _ ρ _ ↦ ?_
+  refine Iff.of_eq (congrArg _ (funext fun i ↦ ?_))
+  rcases i with _ | _ | i <;> rfl
+
+theorem forcesFree_iff {K : Set ZFSet.{u}} [TransitiveModel K] {N : CTM.{u}}
+    {P : ForcingPoset N.carrier} (ho : P.one = ∅) (hs : K ⊆ N.carrier) {R} (hR : R ∈ K) :
+    ForcesFree N.carrier P.P P.le (ZFSet.pair (ZFSet.pair (aleph1In K)
+      (powersetIn K ZFSet.omega)) R) ↔
+      ∀ H (hH : IsGeneric P H), HasFreeSequenceOver K (N.extend P hH).carrier R := by
+  have hp := powersetIn_mem (M := K) omega_mem
+  refine (freePsi_iff N P ho (hs (pair_mem (pair_mem aleph1In_mem hp) hR))).trans ?_
+  refine forall₂_congr fun H hH ↦ ?_
+  have ht := hs.trans (subset_genericExtension _ hH.one_mem)
+  exact hasFreeF_iff (T := (N.extend P hH).carrier) (ht aleph1In_mem) (ht hp) (ht hR)
 
 /-- The set `p` consists of all sets of natural numbers, and `R` is the relation described by
 `Y`. -/
@@ -133,17 +157,11 @@ def FreeForm (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
         freePsi T (envCons R (envCons (ρ 0) fun _ ↦ x))
 
 theorem pure_freeForm : PureFormula (FreeForm.{u}) := by
-  have hpsi : PureFormula (freePsi.{u}) :=
-    (modelFormula_forcedF.{u} (pure_hasFreeF.{u}).exists_formula.choose 0 1 2).choose_spec.1
-  refine pure_ex (.and (.and (pure_fieldF 1 0) (.and (pure_picF 0 1) (pure_totF 0 1)))
+  exact pure_ex (.and (.and (pure_fieldF 1 0) (.and (pure_picF 0 1) (pure_totF 0 1)))
     (pure_ex (pure_ex (.and (PureDelta0.isPair 1 0 4).toPureFormula (pure_ex (.and
       (PureDelta0.isEmpty 0).toPureFormula (pure_ex (pure_ex (.and (pure_decodeF 8 2 4 3 1 0)
         (pure_ex (.and (PureDelta0.isPair 10 2 0).toPureFormula (pure_ex (.and
-          (PureDelta0.isPair 1 2 0).toPureFormula ?_)))))))))))))
-  refine (hpsi.reindex (fun | 0 => 7 | 1 => 8 | _ => 0)).of_iff fun T _ ρ _ ↦ ?_
-  refine Iff.of_eq (congrArg _ ?_)
-  funext i
-  rcases i with _ | _ | i <;> rfl
+          (PureDelta0.isPair 1 2 0).toPureFormula (pure_forcesFree 7 8 0))))))))))))))
 
 /-- The orders satisfy the isomorphism condition and are totally proper. -/
 theorem FreeForm.good {V : Set ZFSet.{u}} [TransitiveModel V] {X r a : ZFSet.{u}}

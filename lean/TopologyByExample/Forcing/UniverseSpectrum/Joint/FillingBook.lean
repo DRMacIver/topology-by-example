@@ -26,17 +26,18 @@ universe u
 
 namespace TopologyByExample.Forcing.Signed
 
+open TransitiveModel
+
 /-- Over every model of GCH one strict forcing gives Martin's axiom for filling posets, without
 Souslin trees and with failure of `MA(ℵ₁)`. -/
 theorem next_filling (M : CTM.{u}) (hg : GCHIn M.carrier) : M.Next FillingResult := by
   have hCH := gchIn_implies_chIn hg
   obtain ⟨f, hf, hff, hfill, hrec⟩ := Filling.exists_fills_of_chIn hCH
-  obtain ⟨book, hb, hbf, hbs, hhit⟩ :=
-    FilteredBook.exists_book hg (Filling.definable_stageFills hf)
-  let B : Book M := ⟨book, hb, hbf⟩
-  have hs := Filling.fillsRel_fsIter hb hbf (isFunction_of_isFunc hff) hfill hbs
-  refine CTM.Next.of_change M (B.poset B.index_top) (fun h ↦ h.not_ch hCH) fun _ hG ↦ ?_
-  exact filling_values B hg hf hff hrec hs hhit hG
+  obtain ⟨B, hB⟩ := Filling.exists_output
+    (hg _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In)
+    hf (isFunction_of_isFunc hff) hfill hrec
+  refine CTM.Next.of_change M (B.poset B.index_top) (fun h ↦ h.not_ch hCH) fun G hG ↦ ?_
+  exact FillingResult.of_output (B := B) hf hff hG (hB G hG)
 
 theorem builds_filling : CTM.Builds Ground.{u} FillingResult :=
   .single fun M hg ↦ next_filling M hg.1

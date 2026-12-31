@@ -45,6 +45,44 @@ independent formal statement. For these, the check establishes that the named
 declaration exists and audits its axioms. It cannot verify the prose.
 The Mathlib crosswalk also checks declaration kinds and defining modules.
 
+For the forcing tables, `uv run python -m topology_by_example.catalogue
+universe-profiles universe-interpretations universe-rules universe-joint`
+checks the thirteen Boolean values of each exact profile, their interpretation,
+each signed implication, and every listed joint model. The interpretation
+check reads the internal predicates in the universe of sets. It checks the
+field order of the whole profile against the topological statements. For
+each other predicate it checks an equivalence with a signed proposition
+or, for a sufficient condition, the implication in the direction used.
+The latter cannot supply a witness to the opposite sign.
+
+Each rule uses the ordinary propositions from the table and
+the named theorem must have the full type of the implication. If the
+mathematical proof uses a cardinal equality or a different formulation
+of a counterexample, prove the conversion in Lean. A joint claim uses a
+single existential quantifier over countable transitive models. If it names
+a profile, all thirteen values and the listed extra principles must hold
+in that same model. A partial claim gives only the listed predicates.
+[The table](../notes/forcing/universe-theorems.yaml) records the arguments
+and any projection needed to select fields of a stronger theorem. A
+construction starting from a model with a supercompact cardinal retains
+this hypothesis in the checked claim. The interpretation theorem concerns
+the universe of sets. We do not assert that the external universe and a
+countable transitive model satisfy the same principles. Computation of
+consequences from these inputs is external to Lean. Applying a rule
+inside a countable transitive model also assumes that its proof can be
+carried out in ZFC. The checker does not verify this. The `universes matrix --csv` test
+replays each deduction with only its cited rules. For each witnessed
+sign it starts with a single checked model claim and verifies that the
+cited rules give both the sign and all thirteen exact values.
+The `universes matrix --full --csv` export gives one witness for each
+distinct assignment to all 27 properties. Its replay starts with that
+claim alone and checks every sign using only the listed rules. If several
+claims suffice, an unconditional witness takes priority.
+The `universes matrix --summary` command counts answers by property and marks
+cases where a sign has only conditional witnesses. With `--csv` the columns
+are disjoint. Each question contributes exactly once, so each row sums to
+the number of profiles selected.
+
 [The award checker](../tools/check_awards.lean) compares the type of the
 actual solution with the catalogue statement, its recorded polarity, and
 any additional equivalence or consistency evidence. The Lean job includes

@@ -36,7 +36,7 @@ theorem preservesLines_codePoset {hB : B ∈ M.carrier} {hA : A ∈ M.carrier} {
     {hY : Y ∈ M.carrier} (hX : ∀ θ N, ArithModel M.carrier θ N → X ∈ N →
       A ∈ N ∧ e ∈ N ∧ rndBinSeqs.{u} ∈ N) :
     PreservesLines M.carrier (codePoset M.carrier aleph1In_mem hB hA he hY) C Ω B X := by
-  by_cases hset : IsCode e ∧ IsTower M.carrier (aleph1In M.carrier) B A
+  by_cases hset : IsCode e ∧ IsTower M.carrier (aleph1In M.carrier) B A .unbounded
   · exact preservesLines_of_rowCoding
       (OneSidedCoding.Setting.coding ⟨⟨hB, hA, he, hY, hset.1, hset.2⟩⟩)
       (fun a ha b hb ↦ codePoset_le.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨ha, hb, h⟩⟩) rfl hX

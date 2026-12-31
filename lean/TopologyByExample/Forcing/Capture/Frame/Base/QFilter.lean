@@ -76,7 +76,7 @@ theorem codes (hmv : M ⊆ V) (h : Domain S)
 
 /-- The filter for a coding stage, including all the preservation requirements. -/
 theorem node_coding (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
-    (hl : Localizes M V S B) (hv : D.Valid V) (hy : Y ∈ V) :
+    (hl : Localizes M V S B) (hv : D.Valid V Num.s') (hy : Y ∈ V) :
     ∃ U, NodeFilter M V S B U ∧ Codes D Y U := by
   obtain ⟨I, hI⟩ := presents hmv D hy
   obtain ⟨U, hu, hh, -⟩ := guide_lists hmv F hs (positive hmv F hs hl hv hy)

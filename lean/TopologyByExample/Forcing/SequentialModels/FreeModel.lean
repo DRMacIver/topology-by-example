@@ -18,8 +18,8 @@ There is a model with a Souslin tree `S` in which Martin's axiom holds for the p
 with `S` is ccc, such that in the extension by a branch of `S` each splitting relation of being far
 between sets of natural numbers has a free sequence of length `ω₁`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -30,20 +30,20 @@ namespace TopologyByExample.Forcing.NamedOrder
 
 open TransitiveModel ProperIteration StageReflect MillerReflect CodedMartin CoherentTree
 
-/-- **Martin's axiom for a Souslin tree and free sequences.** There is a model of `𝔠 = 2 ^ ℵ₁ = ℵ₂`
-with a coherent Souslin tree `S` such that Martin's axiom at `ℵ₁` holds for the posets whose product
-with `S` is ccc, and such that in each extension by a generic branch of `S` every splitting relation
-of being far has a free sequence. -/
-theorem exists_ctm_martinAxiomFor_free :
-    ∃ (V : CTM.{u}) (S : ZFSet.{u}) (hS : S ∈ V.carrier) (hT : IsBinarySouslinTreeIn V.carrier S),
-      Coherent S ∧ MartinAxiomFor V.carrier (souslinTreePoset S hS hT) ∧ ¬ CHIn V.carrier ∧
+/-- Preserve a given tree closed under prefix replacement while obtaining Martin's axiom
+for the posets whose product with the tree is ccc. In each branch extension every
+splitting relation of being far has a free sequence. -/
+theorem exists_ctm_martinAxiomFor_free_of_tree {M : CTM.{u}} (hGCH : GCHIn M.carrier)
+    (hD : DiamondStatIn M.carrier) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
+    (hT : IsBinarySouslinTreeIn M.carrier S) (hm : SelfTree.Patching S) :
+    ∃ (V : CTM.{u}) (hSV : S ∈ V.carrier) (hTV : IsBinarySouslinTreeIn V.carrier S),
+      aleph1In V.carrier = aleph1In M.carrier ∧
+      MartinAxiomFor V.carrier (souslinTreePoset S hSV hTV) ∧ ¬ CHIn V.carrier ∧
       ContinuumEqAleph2In V.carrier ∧ PowerAleph1EqContinuumIn V.carrier ∧
-      ∀ d (hd : IsGeneric (souslinTreePoset S hS hT) d),
+      ∀ d (hd : IsGeneric (souslinTreePoset S hSV hTV) d),
         SplittingFarHasFreeSequenceIn (V.extend _ hd).carrier := by
-  obtain ⟨M, hL, hGCH, -, hdia⟩ := exists_ctm_constructible.{u}
   have hCH := gchIn_implies_chIn hGCH
-  obtain ⟨S, hS, hT, hm⟩ := exists_closedUnderMerging hdia
-  obtain ⟨D⟩ := exists_guides (diamondStatIn_of_satisfies_axL hL)
+  obtain ⟨D⟩ := exists_guides (M := M) hD
   obtain ⟨θ, Λ, f, h, hC⟩ := exists_isCode (souslinTreePoset S hS hT)
     (souslinTree_empty_and_inj hS hT).2
   have hΛ := hC.mem'
@@ -91,13 +91,30 @@ theorem exists_ctm_martinAxiomFor_free :
     not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hnCH h
       (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn
         (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hSC))
-  refine ⟨V, S, hSV, hTV, hm.coherent hS hT, hMA, hnCH, hc2, hp, fun d hd ↦ ?_⟩
+  refine ⟨V, hSV, hTV, proper_preserves_aleph1 M _ hprop hG, hMA, hnCH, hc2, hp,
+    fun d hd ↦ ?_⟩
   have hst : ∀ α (hα : α ∈ aleph2In M.carrier), IsBinarySouslinTreeIn (stage hG hα).carrier S :=
     fun α hα ↦ souslin_withMartin hΛ hb hS hT hC hAll hkeep (ZFSet.mem_insert_of_mem _ hα)
       (ProperIteration.generic_upTo hG hα)
-  exact splittingFarHasFreeSequenceIn_of_step hG hAll hCH hS hT hm hst hTV (hant G hG)
+  exact splittingFarHasFreeSequenceIn_of_step hG hAll hCH hS hm hst hTV (hant G hG)
     (fun α hα ↦ (hν α hα).1) (fun α hα hcb ↦ hasFreeSequenceOver_mixed D hS hΛ hb hGCH hbk hbe hAll
       hPs hc hν hG hα (ne_succ_of_countablyBounded (ground_subset hG (trans aleph2In_mem hα)) hcb)
         (hst α hα)) ht hd
+
+/-- **Martin's axiom for a Souslin tree and free sequences.** There is a model of `𝔠 = 2 ^ ℵ₁ = ℵ₂`
+with a coherent Souslin tree `S` such that Martin's axiom at `ℵ₁` holds for the posets whose product
+with `S` is ccc, and such that in each extension by a generic branch of `S` every splitting relation
+of being far has a free sequence. -/
+theorem exists_ctm_martinAxiomFor_free :
+    ∃ (V : CTM.{u}) (S : ZFSet.{u}) (hS : S ∈ V.carrier) (hT : IsBinarySouslinTreeIn V.carrier S),
+      Coherent S ∧ MartinAxiomFor V.carrier (souslinTreePoset S hS hT) ∧ ¬ CHIn V.carrier ∧
+      ContinuumEqAleph2In V.carrier ∧ PowerAleph1EqContinuumIn V.carrier ∧
+      ∀ d (hd : IsGeneric (souslinTreePoset S hS hT) d),
+        SplittingFarHasFreeSequenceIn (V.extend _ hd).carrier := by
+  obtain ⟨M, hL, hGCH, -, hdia⟩ := exists_ctm_constructible.{u}
+  obtain ⟨S, hS, hT, hm⟩ := exists_closedUnderMerging hdia
+  obtain ⟨V, hSV, hTV, -, h⟩ := exists_ctm_martinAxiomFor_free_of_tree hGCH
+    (diamondStatIn_of_satisfies_axL hL) hS hT (hm.patching hS hT)
+  exact ⟨V, S, hSV, hTV, hm.coherent hS hT, h⟩
 
 end TopologyByExample.Forcing.NamedOrder

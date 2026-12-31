@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.TightnessKept.Internal
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.HechlerQSet.Model
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.SouslinExtension.Models
 
@@ -42,11 +43,7 @@ private theorem realised (sh : Bool) : ∃ N : CTM.{u},
   obtain ⟨B, hU, h⟩ := exists_stems_extension (sh = true) M hGCH ⟨W, hW, hWT⟩
   obtain ⟨G, hG, -⟩ := exists_generic M _ (B.poset B.index_top).one_mem_P
   obtain ⟨hc, -, hs, hb, hcov, hQ, hT⟩ := h G hG
-  have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb
-  have hn := mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb
-  exact ⟨M.extend _ hG, (InvariantValues.of_large (iff_of_true rfl hs)
-    (iff_of_true rfl hb) (iff_of_true rfl hcov) (iff_of_true rfl hn) hd
-    (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)).holds_withQSet hc hQ
+  exact ⟨M.extend _ hG, (InvariantValues.of_hechler hs hb hcov).holds_withQSet hc hQ
       (splittingNumberEqAleph1In_implies_towerNumberEqAleph1In hs) hT, hc,
     hU.inseparableStepsIn (gchIn_implies_chIn hGCH) hG⟩
 

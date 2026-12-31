@@ -1,0 +1,24 @@
+problem_id: TBE-OP-1174
+resolution: literature_resolution
+side: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SparsePairing.op1174
+points: 60
+notes: >-
+  The answer is published: M. V. Ferrer, S. Hernández and M. Tkachenko, On convergent
+  sequences in dual groups, RACSAM 114 (2020), article 71, Theorem 3.9, give a precompact
+  reflexive abelian group of the first category. The proof here uses a different group. A
+  symmetric matrix of signs has rows whose negative entries meet marked finite blocks in
+  uniformly bounded numbers. On countable sets of columns it realises every such pattern. The
+  row span is a Boolean group, precompact as a subgroup of a power of the circle. It is meagre
+  since a prescribed bound defines a closed set of empty interior. In the product of any
+  infinite compact subset with itself there would be words with disjoint supports meeting
+  disjoint blocks. A sparse test choosing one entry per support excludes the identity as a
+  cluster point. Singleton tests exclude every nonidentity element, so compact subsets must be
+  finite. Every character factors through finitely many coordinates. The symmetric pairing
+  thus identifies the group with its dual algebraically and topologically, and evaluation
+  identifies it with its bidual.

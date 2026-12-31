@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1393
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Gruenhage.op1393
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 30
+notes: >-
+  Under GCH construct a Tychonoff space of ℵ₁ rows in the product of ω₂ real lines. Only
+  2^ℵ₀ = ℵ₁ and 2^ℵ₁ = ℵ₂ are used. Stationary repetitions preserve countable patterns of
+  nonzero values. For each uncountable set of rows and each pair of distinct rows, some
+  coordinate has opposite signs at the pair and vanishes only on rows in the set; its zero
+  rows project densely to the later coordinates. The connected sets with at least two points
+  are exactly the cocountable subsets. The connectedness argument adapts Deklan Webster’s
+  cofinite construction for TBE-OP-2577. This does not settle existence in ZFC.

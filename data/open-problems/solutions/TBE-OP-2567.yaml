@@ -1,0 +1,24 @@
+problem_id: TBE-OP-2567
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactSupportFilters.op2567
+points: 60
+notes: >-
+  Yes in ZFC. J. E. Vaughan, Small uncountable cardinals and topology, in Open Problems in
+  Topology (1990), Problem 13.4, pp. 211–212, from E. K. van Douwen, The integers and
+  topology (1984), Questions 13.6. Van Douwen proved the statement under 𝔟 = 𝔠. Take all
+  ultrafilters on the underlying set that contain a compact subset, with their topology as
+  an open subspace of the ultrafilter space. Map each ultrafilter to its limit. Along a
+  sequence with convergent images, shrinking compact supports inside a decreasing closed
+  neighbourhood base yields a common compact support for a subsequence. This gives
+  closedness and countable compactness of the fibres. The proof needs no bound on the
+  cardinality of the image, so it also answers the second question printed there. The
+  question asks only that the source of the map be locally compact, and the proof does not
+  show that it is first countable or locally countable. How far first countability of the
+  image can be weakened is not treated. P. Nyikos and L. Zdomskyy, Locally compact,
+  ω₁-compact spaces (arXiv:1712.03906), Problem 8, still list the question as open. A short
+  literature search found no published answer.

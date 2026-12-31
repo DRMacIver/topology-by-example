@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2953
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RadialDensity.of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 30
+notes: >-
+  Under CH the points of countable π-character are dense by Šapirovskiĭ’s theorem applied
+  inside regular closed subsets and the exclusion of βℕ from compact radial spaces. Closing
+  off under choices outside closures of unions of at most κ basic open sets gives density at
+  most 2^κ for infinite cellularity κ. GCH yields the successor bound. The general ZFC
+  inequality remains unresolved.

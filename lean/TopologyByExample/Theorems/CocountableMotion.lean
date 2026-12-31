@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Theorems.CoarseningGlobal
 public import TopologyByExample.Theorems.SparseTwin091
 import TopologyByExample.Theorems.CountableDeletionTransfer
+import TopologyByExample.Theorems.ProductDeletion
 
 /-!
 # Moving points after cocountable coarsening
@@ -37,33 +38,15 @@ theorem isPreconnected_of_countable_compl_prod [CompletelyRegularSpace X] [T1Spa
     IsPreconnected S := by
   obtain ⟨x₀, x₁, hxx⟩ := exists_pair_ne X
   obtain ⟨y₀, y₁, hyy⟩ := exists_pair_ne Y
-  obtain ⟨a, ha⟩ : ∃ a, a ∉ Prod.fst '' Sᶜ := by
-    by_contra! h
+  apply isPreconnected_of_dense_compl_snd
+  · by_contra h
     exact CountableDeletionTransfer.notCountableOfPreconnected hxx isOpen_univ univ_nonempty
-      ((hs.image Prod.fst).mono fun x _ ↦ h x)
-  let T := (Prod.snd '' Sᶜ)ᶜ
-  let V := range fun y : Y ↦ (a, y)
-  let H (t : T) := range fun x : X ↦ (x, t.val)
-  have hv : IsPreconnected V := isPreconnected_range (continuous_const.prodMk continuous_id)
-  have hc : IsPreconnected (⋃ t : T, V ∪ H t) := by
-    refine isPreconnected_iUnion ⟨(a, y₀), mem_iInter.mpr fun _ ↦ Or.inl ⟨y₀, rfl⟩⟩ fun t ↦ ?_
-    exact hv.union (a, t.val) ⟨t.val, rfl⟩ ⟨a, rfl⟩
-      (isPreconnected_range (continuous_id.prodMk continuous_const))
-  refine hc.subset_closure (iUnion_subset fun t ↦ union_subset ?_ ?_) ?_
-  · rintro _ ⟨y, rfl⟩
-    exact not_not.mp fun h ↦ ha ⟨(a, y), h, rfl⟩
-  · rintro _ ⟨x, rfl⟩
-    exact not_not.mp fun h ↦ t.property ⟨(x, t.val), h, rfl⟩
-  rintro ⟨x, y⟩ _
-  apply mem_closure_iff.mpr
-  intro U hu hxy
-  let D := (fun b : Y ↦ (x, b)) ⁻¹' U
-  have hd : IsOpen D := hu.preimage (continuous_const.prodMk continuous_id)
-  obtain ⟨t, ht, ht'⟩ : ∃ t ∈ D, t ∈ T := by
-    by_contra! h
-    exact CountableDeletionTransfer.notCountableOfPreconnected hyy hd ⟨y, hxy⟩
-      ((hs.image Prod.snd).mono fun b hb ↦ not_not.mp (h b hb))
-  exact ⟨(x, t), ht, mem_iUnion.mpr ⟨⟨t, ht'⟩, Or.inr ⟨x, rfl⟩⟩⟩
+      ((hs.image Prod.fst).mono fun x _ ↦ not_not.mp fun hx ↦ h ⟨x, hx⟩)
+  rw [dense_iff_inter_open]
+  intro U hu hne
+  by_contra h
+  exact CountableDeletionTransfer.notCountableOfPreconnected hyy hu hne
+    ((hs.image Prod.snd).mono fun y hy ↦ not_not.mp fun he ↦ h ⟨y, hy, he⟩)
 
 namespace CocountableOpens
 

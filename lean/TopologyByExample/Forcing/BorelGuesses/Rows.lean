@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BorelGuesses.Steps
+public import TopologyByExample.Forcing.DenseChains.Souslin
 public import TopologyByExample.Forcing.JointProfiles.StrongPPointInternal
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.MathiasStrongPPoint
 import TopologyByExample.Forcing.JointProfiles.RandomCohen
 import TopologyByExample.Forcing.JointProfiles.StrongPPointCollapse
@@ -252,27 +254,25 @@ theorem realised_random_bounding_borelGuessesMissed :
 
 /-- **Martin's axiom for σ-centred posets, followed by a Souslin tree.**
 `𝔰, 𝔟, 𝔡, cov(ℳ), non(ℳ) > ℵ₁`, Miller grouping and the separation and unpredictability principles
-hold, and Borel guesses are missed, with `2^ℵ₁ = 𝔠`. -/
+hold, and Borel guesses are missed, with `2^ℵ₁ = 𝔠`. The ground tower family survives, and
+there are chains meeting all the listed dense families. -/
 theorem realised_all_large_borelGuessesMissed :
     ∃ N : CTM.{u}, (withTree false false true true true true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ BorelGuessesMissedIn N.carrier ∧
       MillerGroupingIn N.carrier ∧ SeparationPrincipleIn N.carrier ∧
-      UnpredictabilityPrincipleIn N.carrier := by
+      UnpredictabilityPrincipleIn N.carrier ∧ TowerFamily.LargeTowerFamilyIn N.carrier ∧
+      DenseChain.PrincipleIn N.carrier := by
   obtain ⟨W, ⟨T, hT, hTS, hN⟩, hc, hp, hMA, hCH, ht, hb⟩ := exists_ctm_sigmaCentred_souslinPair.{u}
   have hcov := martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In hMA hCH
-  have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb
   have hv : InvariantValues W.carrier false true true true true false false :=
-    .of_large (iff_of_false Bool.false_ne_true
-        (mt splittingNumberEqAleph1In_implies_towerNumberEqAleph1In ht))
-      (iff_of_true rfl hb) (iff_of_true rfl hcov)
-      (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb)) hd
-      (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
+    .of_allLarge (mt splittingNumberEqAleph1In_implies_towerNumberEqAleph1In ht) hb hcov
   obtain ⟨N, hWN, h⟩ := exists_treeExtension_of_pair W
     (hv.cell_withTree false hc (iff_of_false Bool.false_ne_true (not_not_intro hp)))
     (hN W.carrier subset_rfl rfl hTS) (by simp) (by simp)
   exact ⟨N, h, hWN.continuumEqAleph2In hc, hWN.borelGuessesMissedIn,
     hWN.treeStep.millerGroupingIn_iff.mpr (millerGroupingIn_of_not_towerNumberEqAleph1In ht),
-    hWN.separationPrincipleIn, hWN.unpredictabilityPrincipleIn⟩
+    hWN.separationPrincipleIn, hWN.unpredictabilityPrincipleIn,
+    DenseChain.of_treeExtension hWN (TowerFamily.towerNumberEqContinuumIn_of_martin hMA) hc⟩
 
 assert_standard_axioms realised_laver_borelGuessesMissed
 assert_standard_axioms realised_mathias_borelGuessesMissed

@@ -1,0 +1,1308 @@
+\chapter{Aspherical Manifolds and Fixed Points}
+\label{chap:cw-aspherical}
+
+How much does the homology of a closed aspherical manifold
+tell us about fixed points? Consider manifolds with nonzero
+Euler characteristic and vanishing first integral homology.
+In each row of \Cref{tab:cw-aspherical}
+the two examples have the same answers to both fixed-point
+questions, but only the second has torsion in integral homology.
+Reading down either column gives all three possible pairs of
+answers.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Fixed points guaranteed for & Torsion-free & With torsion\\
+\midrule
+Neither class & Octagon of pages & Five-letter surface bundle\\
+Homeomorphisms only & Triple triangle manifold & Reflected power bundle\\
+All continuous maps & Triangle fibre product & Permuted power bundle\\
+\bottomrule
+\end{tabular}
+\caption{Aspherical manifolds with $H_1=0$ and $\chi\ne0$.
+The first column specifies which classes of self-maps must
+have a fixed point.}
+\label{tab:cw-aspherical}
+\end{table}
+
+All six spaces are compact connected CW-complexes.
+Each has Euclidean charts of a single dimension, so is
+homogeneous. We also describe a four-dimensional example
+with infinite first homology in which every homeomorphism
+has a fixed point but some continuous map has none.
+
+\section{The Octagon of Pages}
+
+The construction starts with two maps $a_b\colon F\to K_b$,
+$b=0,1$, from one surface to two spines. Individually these
+maps inject on fundamental groups. Together they give an
+isomorphism
+\[
+   P=(P_0,P_1)\colon H_1(F;\Z)
+       \longrightarrow H_1(K_0;\Z)\oplus H_1(K_1;\Z),
+       \qquad P_b=(a_b)_*.
+\]
+The first feature keeps the spaces aspherical through a sequence
+of gluings. The second lets us kill first homology completely.
+
+\paragraph{The surface and the two spines.}
+Take two vertices joined by three directed edges numbered
+modulo three, all going from the first vertex to the second.
+Call the graph $\Theta$. The circuit $\gamma_i$ goes out on
+edge $i+1$ and back on edge $i+2$, spending half a turn on
+each. In what follows an angle $x$ belongs to $\R/\Z$.
+
+Join two copies of $\Theta$ by three annuli, attaching both
+ends of annulus $i$ by $\gamma_i$. This is $F$. There are two
+half-disks at each open edge and six sectors cyclically arranged
+at each vertex. Thus $F$ is a surface with $\chi(F)=-2$.
+The map $\tau$ given on annuli by
+\[
+          (i,t,x)\longmapsto(-i,1-t,x+1/2)
+\]
+extends over the graphs by exchanging them, negating edge
+labels and reversing edge parameters. It is a free involution.
+
+Use the three lists
+\[
+          p^0=(3,4,3),\qquad p^1=(4,5,5),\qquad q=(-1,1,-1).
+\]
+To form $K_b$, join just one copy of $\Theta$ to three separate
+core circles. Attach cylinder $i$ at the graph by $\gamma_i$
+and at its core by multiplication by $p_i^b$. The map $a_b$
+takes both graphs to this graph. Along annulus $i$ at angle $x$
+it first goes out along the cylinder at angle $x$, then around
+the core by $u\mapsto p_i^b x+q_i u$ for $0\le u\le1$, and
+then retraces the cylinder. These three stages occupy a third
+of the interval each.
+
+\paragraph{Injectivity.}
+On a sheet of a covering of $K_b$ take a copy of the graph
+and all the cylinders. Divide $60$ sheets, numbered from zero,
+into consecutive blocks of size $p_i^b$ for core $i$. Use a
+single circle above that core per block. Its covering map
+multiplies angles by $p_i^b$. Attach sheet $j$ within the block
+by $x\mapsto x+q_i j/p_i^b$, starting at $j=0$. This is a
+covering since the $p_i^b$ incident arcs over a short core arc
+are all distinct. The two graphs of $F$ lift into sheets zero
+and one. On the middle third of an annulus the lifted angle
+is $x+q_i u/p_i^b$.
+
+Map the cover back to $F$ by taking sheet one's graph to the
+second graph and all others to the first. Map each lifted core
+to the middle circle of its annulus with the same angle.
+Interpolate over the cylinders, adding the angular offset
+$q_i j/p_i^b$ gradually. The composite on $F$ fixes the graphs.
+On each annulus it differs from the identity by a change of
+height and a continuous real angular displacement zero at both
+ends. Interpolating back gives a homotopy to the identity.
+This proves injectivity for the lift and hence for $a_b$.
+
+\paragraph{The integral calculation.}
+Write $V=H_1(F;\Z)$. The circuit classes $\alpha_i$ sum to
+zero and any two form a basis on the graph. The annuli identify
+the two sets of circuit classes. In Mayer--Vietoris the remaining
+part of $V$ comes from the zero-sum triples in degree zero on
+the annuli. Thus a basis is $\alpha_0,\alpha_1,\beta_0,\beta_1$,
+where $\beta_i$ crosses annulus $i$ at angle zero and returns
+along annulus two. Also $H_2(F;\Z)=\Z$ from the single
+relation among the circuit classes.
+
+Abbreviate $p_i^b$ to $p_i$ and write $e_i$ for the core classes.
+The relations $\alpha_i=p_i e_i$ give
+\[
+ H_1(K_b;\Z)=\Z^3/\langle(p_0,p_1,p_2)\rangle,\qquad
+ P_b\beta_i=q_i e_i-q_2 e_2 .
+\]
+There is no second homology since the three degrees on the
+cores are nonzero. As $p_1-p_0=1$, a basis in degree one is
+$e_0+e_1,e_2$. The combined matrix of $P$ is
+\[
+   \begin{pmatrix}
+   12&-12&-4&-3\\ 9&-12&-2&-2\\
+   20&-20&-5&-4\\ 20&-25&-4&-4
+   \end{pmatrix}.
+\]
+Its determinant is one. In particular the two kernels in $V$
+are complementary.
+
+\paragraph{Gluing the pages.}
+The mapping cylinder $W_b$ of $a_b$ is a page with face $F$
+at the free end. Away from the core circles its interior has
+three-dimensional charts. In particular over the rest of the
+spine the two sheets give opposite signs of the normal coordinate.
+Near a short arc on core $i$, take a transverse section at angle
+$\theta$. A small link consists of $p_i$ successive paths, each
+with three pieces. Starting on the spoke at angle
+$(\theta-q_i j)/p_i$, travel up the first third, across the middle
+third with angle $(\theta-q_i(j+u))/p_i$, and back down the last
+third on spoke $j+1$. The height above the spine plus distance
+along the spoke is the link radius. These paths form a circle,
+so its cone is a disk.
+
+Glue one page of each type along the common face to get a double
+$D$. Use two of each type to make a book $B$, writing $R_{bc}$
+for copy $c$ of type $b$. For $j=(b,c)$ take
+$s_j\colon D\to B$ using pages $R_{0c}$ and $R_{1,b+c}$, with
+indices modulo two. Now start with $F\times B$. For each $j$ attach
+a cylinder on $F\times D$ leading to a separate $K_b\times D$,
+using at the two ends
+\[
+        (x,z)\longmapsto(x,s_j(z)),\qquad
+        (x,z)\longmapsto(a_b(\tau^c x),z).
+\]
+Each new cylinder with its final end is a left page $L_{bc}$
+times $D$, with its face parametrised using $\tau^c$.
+This is the octagon $X$. The products of page interiors have
+dimension six. Across each single seam exactly two collars
+meet, giving a signed normal coordinate. At $F\times F$ the
+link in the transverse plane has eight sectors
+(\Cref{fig:cw-octagon}). Thus the same dimension holds there.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92]
+\foreach \i/\lab in {0/00,1/00,2/11,3/11,4/01,5/01,6/10,7/10}{
+  \pgfmathtruncatemacro{\ty}{mod(\i+floor(\i/2),2)}
+  \pgfmathsetmacro{\ang}{90-45*\i}
+  \ifodd\i\def\fillcolor{accentteal!14}\else\def\fillcolor{amber!14}\fi
+  \draw[fill=\fillcolor,draw=linknavy] (0,0) -- (\ang:2.25)
+    -- ({\ang-45}:2.25) -- cycle;
+  \node[font=\small] at ({\ang-22.5}:1.44) {$\lab,\ty$};
+}
+\foreach \i/\lab in {0/00,1/00,2/10,3/11,4/01,5/01,6/11,7/10}{
+  \ifodd\i
+    \node[text=accentteal] at ({90-45*\i}:2.58) {$L_{\lab}$};
+  \else
+    \node[text=linknavy] at ({90-45*\i}:2.58) {$R_{\lab}$};
+  \fi
+}
+\fill[linknavy] (0,0) circle (1.4pt);
+\end{tikzpicture}
+\caption{A sector $(bc,a)$ belongs to the left page $L_{bc}$
+and right page of type $a$ selected by $s_{bc}$. The rays
+record which page remains when one of the two collar heights
+vanishes. The half-turn exchanges the two copies of each type.}
+\label{fig:cw-octagon}
+\end{figure}
+
+Subdivide each circle at $0$ and $1/2$. All attaching maps
+preserve or lower cell dimensions. In particular a radial edge
+of an annulus under $a_b$ stays in the one-skeleton. Taking
+products and one interval cell over each cell of an attaching
+space gives finite CW structures throughout. A cylinder between
+two spaces subtracts the Euler characteristic of the attaching
+space from the sum for the ends. Thus
+\[
+  \chi(K_b)=-1,\quad \chi(D)=0,\quad \chi(B)=2,\qquad
+  \chi(X)=\chi(F)\chi(B)=-4 .
+\]
+A free involution exchanges $c$ with $1-c$, acts by $\tau$ on
+the $F$ coordinate and interchanges the respective final ends
+by the identity in their coordinates. Indeed, exchanging copies
+in $B$ carries $s_{bc}$ to $s_{b,1-c}$, and
+$\tau^{1-c}\tau=\tau^c$.
+
+For asphericity we use the union theorem for aspherical pieces
+with attaching maps injective on fundamental groups. The
+circuits admit retractions from the graph, and the power maps
+are coverings. This deals with the spines. For $F$, both graphs
+retract from $F$ by collapsing each annulus to its circuit,
+so the graphs and the three overlap circles inject on
+fundamental groups. Whitehead's union theorem applies.
+For $D$ and $B$ use the injectivity of the $a_b$.
+Each $s_j$ has a left inverse forgetting copy numbers. Hence
+both ends of each product cylinder induce injections as well.
+Successive attachments preserve injectivity of the central
+piece and give asphericity of $X$.
+
+\paragraph{Eliminating torsion.}
+All homology in the next calculation is integral. In $D$ and
+$B$ the face covers the first homology of each spine and the
+two kernels kill $V$. Thus $H_1(D)=H_1(B)=0$. The same argument
+at the final four cylinders gives $H_1(X)=0$, using $00$ and
+$10$ to kill the central copy of $V$.
+
+Mayer--Vietoris embeds the second homology of the double or
+book in a direct sum of copies of $V$, by covering the central
+$H_2(F)$ from the overlaps. For $D$ its image consists of pairs
+$(u,-u)$ with $P_0u=P_1u=0$, so $H_2(D)=0$. In degree three
+one gets the zero-sum tuples of page coefficients, and all
+higher groups vanish. Thus $H_3(D)=\Z$ and in label order
+$00,01,10,11$ the images of its generator in $H_3(B)$ are
+\[
+   w_0=e_{00}-e_{10},\quad w_1=e_{01}-e_{11},\quad
+   w_2=e_{00}-e_{11},\quad w_3=e_{01}-e_{10}.
+\]
+The first three form a basis, with $w_3=w_0+w_1-w_2$.
+
+Use the integral cross product bases on the ends and overlaps
+of the final cylinders. The map to each outer end is surjective
+on homology. Thus to compute the cokernel of the overlap map we
+need only divide the homology of $F\times B$ by the images of
+the corresponding kernels. On crossing with a point of $D$ the
+kernels are zero in degree zero,
+$N_{bc}=\ker (a_b\tau^c)_*$ in degree one and $H_2(F)$ in degree
+two. They repeat three degrees higher on crossing with the
+fundamental class of $D$, using the $w_j$ to map into $B$.
+In degrees one, two and five the relations kill whole direct
+summands. In degree four they lie in $V\otimes H_3(B)$ and
+have the form
+\[
+     (u_0+t,u_1+t,u_2-t),\qquad
+     (u_0,u_1,u_2,t)\in N_{00}\times N_{01}\times N_{10}\times N_{11}.
+\]
+If this equals $m(v_0,v_1,v_2)$ with $m>0$, solve
+$P_0s=P_0v_0$ and $P_1s=-P_1v_2$. The first and third
+coordinates give $t=ms$. The four kernels have torsion-free
+quotients, so $v_0-s,v_1-s,v_2+s,s$ belong to the respective
+kernels. This proves saturation, meaning divisibility in the
+ambient group cannot create a further relation. The cokernel
+is therefore torsion-free in every degree. By exactness a
+torsion class of $X$ would have to come from this cokernel,
+which embeds in the homology of $X$.
+
+\section{The Five-Letter Surface Bundle}
+
+We can introduce torsion without losing the free involution.
+Project $X$ onto the double $D$ by retaining its coordinate
+on each cylinder and final end, and forgetting the $F$ coordinate
+and page copy numbers in $F\times B$. A section takes $z$ to
+$(o,s_{00}(z))$ for a chosen basepoint $o\in F$. The projection
+is invariant under the half-turn.
+
+Use the letters $L=\{0,1,2,3,4\}$ and permutations
+\[
+       e=(0\,2\,4),\qquad h=(0\,1)(2\,3),\qquad
+       r=eh=(0\,1\,2\,3\,4),
+\]
+composed from right to left. Take a five-sheeted cover of the
+double with core permutations
+\[
+   (g_{00},g_{01},g_{02})=(1,h,e),\qquad
+   (g_{10},g_{11},g_{12})=(h,1,r).
+\]
+Indeed $g_{bi}^{p_i^b}=1$ permits the graph and all collars to
+lift in five separate copies, joining them around core $i$ by
+$g_{bi}$. Passage across annulus $i$ applies $g_{bi}^{q_i}$.
+Since $g_{1i}^{q_i}=h g_{0i}^{q_i}$, the two pullbacks match on
+the common face by the identity on the first graph and $h$ on
+the second. Pull the monodromy back to $X$. With the convention
+of deck actions by prepending paths, use the inverse of the
+permutation along a loop. The resulting homomorphism
+$\rho\colon\pi_1(X)\to\operatorname{Sym}(L)$ has $e,h$ in
+its image by the section and core circuits.
+
+For each three-element subset $A$ of $L$ take a copy $F_A$
+of $F$, its three indices labelled by $A$. The permutation $\rho(g)$ sends
+$F_A$ to $F_{\rho(g)A}$ by relabelling, preserving edge
+parameters and the height in the annuli. The effect on angles
+is $x\mapsto x$ or $x\mapsto -x$ according to the order of
+the two edges. With $U$ the universal cover, form
+\[
+       (U\times\prod_{|A|=3} F_A)/\pi_1(X)
+\]
+under the simultaneous deck and permutation actions. This
+flat bundle is locally a product, of dimension $6+10\cdot2=26$.
+Its cover before taking orbits is aspherical. Lifting the
+characteristic disks on the base and multiplying by the
+fibre cells gives the CW structure, since relabellings preserve
+cell dimensions. The Euler characteristic is $(-4)(-2)^{10}
+=-4096$. The bundle is pulled back from the double, so the
+half-turn acts on its base coordinate alone in the pullback
+description, giving a free involution.
+
+\paragraph{The effect of the permutations.}
+Use the first graph's initial vertex in each factor. The
+fundamental group is $N\rtimes\pi_1(X)$ with
+$N=\prod_A\pi_1(F_A)$. The permutation group acts transitively
+on ordered triples. Indeed $r$ moves $4$ to any letter, $h$
+fixes $4$ and takes $0$ to $1$, and $er^2e=(1\,3\,2)$ cycles
+the remaining letters fixing $4$ and $0$. Thus a homomorphism
+to an abelian group is invariant on each factor under every
+relabelling of that triple. It kills the base group by
+$H_1(X)=0$. On the fibre it kills all differences of graph
+edges and all differences of paths across annuli. Within
+each family all ordered differences of distinct paths have
+the same image $a$, and adding two consecutive differences
+gives $a+a=a$. These classes generate, proving vanishing
+of first homology.
+
+For second homology take the vector of annular crossings in
+each factor, given by the connecting map for $F$ and reduced
+modulo two. Extend by zero off the triple and sum over all
+factors. This gives an equivariant homomorphism
+$N\to\mathbb F_2^L$. Applied to the $N$ coordinate it gives
+a crossed homomorphism on the semidirect product. In the
+factor $\{4,0,2\}$ take the loop crossing at $4$ and returning
+at $0$, and take its conjugate under $(1,g)$ with $g\in\pi_1(X)$
+chosen so that $\rho(g)=h$. These
+commute since the second lies on $\{4,1,3\}$, and conjugation
+interchanges them. Their crossing vectors have supports
+$\{4,0\}$ and $\{4,1\}$. Of the four ordered pairs of letters
+in the product of these supports, three have unequal entries.
+Thus the sign cocycle of \Cref{sec:cw-seifert-torus} takes
+different values in the two orders. The alternating cycle
+of this commuting pair is nonzero and is negated by conjugation.
+It gives an element of order two in integral second homology.
+
+\section{A Pair of Triangle Groups}
+
+We turn to a four-manifold $M$ for which the only homotopy
+classes of self-maps are the identity and the constant class.
+The main ingredients are a sharp inequality in a plane and
+two permutation actions on seventeen letters.
+
+\subsection*{The planes and their tilings}
+
+Throughout this construction use either
+$n=(2,17,55)$ or $n'=(3,7,13)$, marking the objects for the
+second triple with primes. With cyclic subscripts put
+\[
+ W=\langle s_0,s_1,s_2\mid s_i^2=(s_{i+1}s_{i+2})^{n_i}=1\rangle,
+ \qquad r_i=s_{i+1}s_{i+2}.
+\]
+The even subgroup $D$ has the three rotations $r_i$ as generators,
+with their power relations and $r_0r_1r_2=1$. One can see this
+presentation by inserting $s_2s_2$ between successive pairs
+and keeping track of the parity of prefixes. Each of these
+even groups is perfect. In an abelian quotient the three images
+sum to zero and their orders divide pairwise coprime integers.
+
+Write $\alpha_i=\pi/n_i$, $a_i=\cos\alpha_i$ and
+$\delta=\sum_i a_i^2+2a_0a_1a_2-1>0$. Use the symmetric form
+$(\, ,\, )$ on $\R^3$ with
+\[
+ (e_i,e_i)=1-a_i^2,\qquad (e_i,e_j)=a_k+a_i a_j
+ \quad\text{for distinct }i,j,k.
+\]
+On the sheet $P$ specified by $(x,x)=1$ and $(e_0,x)>0$,
+the last two coordinates are global coordinates. Indeed for
+$f_i(x)=(e_i,x)$ the identity
+\[
+ f_i(x)^2-(1-a_i^2)(x,x)=
+       \delta(x_j^2+2a_i x_jx_k+x_k^2)
+\]
+gives the unique positive choice of $f_0$. The other $f_i$
+are positive by connectedness. The form has signature $(1,2)$.
+Reflecting by $s_i$ negates $x_i$ and adds $2a_k x_i$ to
+each $x_j$ with $j\ne i$ and $k$ the remaining index. These
+reflections preserve the form and the sheet. On the two
+coordinates other than $x_i$, the reflections incident to
+vertex $i$ preserve $u^2+2a_iuv+v^2$ and reflect in the
+coordinate axes, meeting at angle $\alpha_i$. Both fix
+$f_i$, so their product has order exactly $n_i$. The chamber
+$T=\{x\in P:x_i\ge0\}$ is a closed triangle by radial
+normalisation, with vertices $v_i=e_i/\sin\alpha_i$.
+
+\paragraph{Reducing a point.}
+Reflect a negative coordinate. This decreases $\sum f_i$ by
+$2\delta|x_i|$ and leaves the other two $f_j$ unchanged.
+An infinite sequence would have summable increments, hence
+a limit in the sheet. Each coordinate used infinitely often
+would vanish at the limit. Thus a tail could involve at most
+two reflections, impossible in a finite dihedral group with
+strictly decreasing height.
+
+Carry a label $w$, multiplying on the left by the reflection
+at every step. The terminal point and label are unique. For
+two negative coordinates $u=x_{i+1},v=x_{i+2}$ the alternating
+sequence beginning with the first uses at step $k+1$ the value
+\[
+       \frac{u\sin((k+1)\alpha_i)+v\sin(k\alpha_i)}
+            {\sin\alpha_i},\qquad 0\le k<n_i .
+\]
+The sine recurrence gives the formula. All these moves are
+allowed. The other start exchanges $u,v$, and the alternating
+words of length $n_i$ are equal. Induction on the terminating
+relation now joins any two reductions.
+
+Near $x\in T$ only walls through $x$ are needed, since the
+finite group they generate keeps the other coordinates positive
+on a small neighbourhood. If $x,wx\in T$, perturb $x$ so no
+letter of the word for $w$ meets its wall exactly. The excluded
+sets are finitely many plane sections. Each step or its reverse
+is then allowed. Comparing terminal labels from both ends
+gives $b w=a$, where $a$ fixes $x$ and $b$ fixes $wx$ and both
+lie in the corresponding wall subgroups. Thus $wx=x$ and $w$
+lies in the wall subgroup at $x$. This also gives local finiteness
+of the tiling, since a sufficiently small neighbourhood meets
+only the chambers through its centre. A finite-order element
+fixes the normalised sum of a finite orbit. The only nontrivial
+even stabilisers are therefore the cyclic groups at vertices
+and their conjugates, with the indicated exact orders.
+
+\subsection*{The two labels}
+
+Use $A=A_{17}$ acting on $0,\ldots,16$. Define
+$\lambda\colon D\to A$ and $\lambda'\colon D'\to A$
+by the following images of the first two rotations.
+\[
+\begin{aligned}
+ a&=(0\,3)(7\,11),\qquad b(i)=i+13\pmod {17},\\
+ c&=(0\,1\,12)(3\,7\,10)(4\,13\,11)(5\,9\,16)(8\,15\,14),\\
+ d&=(0\,13\,11\,2\,16\,9\,5)(1\,6\,15\,4\,10\,7\,12).
+\end{aligned}
+\]
+The orders of $a,b,ab$ and $c,d,cd$ are exactly the entries
+of the two triples. For the first pair $b^4$ is the cyclic
+successor and $(b^{-4}a)^{20}=(0\,1\,2)$. For the second pair
+the same two permutations are $(cdcdc^{-1}d)^5$ and
+$(dcdc^{-1})^{13}$. Thus both maps are onto, since the consecutive
+three-cycles generate the alternating group.
+
+Put
+\[
+ \Gamma=\{(u,v)\in D\times D':\lambda(u)=\lambda'(v)\},
+ \qquad M=(P\times P')/\Gamma.
+\]
+Any stabiliser element projects to rotations about vertices
+or identities. The common permutation has order dividing entries
+of both triples, hence is trivial. Preservation of rotation
+orders makes both projections trivial. The action is free
+and properly discontinuous by local finiteness. There are
+finitely many chamber pairs up to the action since $\Gamma$
+has finite index. The products of the chamber cells give a
+finite CW structure on the quotient. Thus $M$ is an aspherical
+closed four-manifold, with universal cover homeomorphic to
+$\R^4$ and fundamental group $\Gamma$.
+
+\subsection*{Perfectness and the homology computation}
+
+We need a small central extension calculation. Suppose a perfect
+group $E$ maps onto $A$ with central kernel $Z$. The group $A$
+has a presentation on $x_i=(0\,1\,i)$, $2\le i\le16$, with
+\[
+         x_i^3=1,\qquad (x_i x_j)^2=1\quad(i\ne j).
+\]
+For example, to check completeness, on adding $x_k$ reduce
+to the representatives $1,x_k,x_k^{-1},x_i^{-1}x_k$ for $i<k$
+times words on earlier generators. The relations keep these
+forms closed under left multiplication by a generator. They
+have distinct images of $k$, which proves the claim by induction.
+
+Take the three double transpositions
+$(0\,1)(2\,3),(0\,1)(4\,5),(0\,1)(6\,7)$.
+For each $i$ choose one inverting $x_i$ and take lifts
+$t_i,u_i$ of this inverter and of $x_i$. Then
+$y_i=[t_i,u_i]$ lifts $x_i$ and $y_i^3=1$ since
+$t_i u_i t_i^{-1}$ is a central multiple of $u_i^{-1}$
+and $u_i^3$ is central. Each of the listed double transpositions
+that inverts $x_i$ also inverts $y_i$ on lifting. Indeed it
+commutes with the chosen inverter modulo the centre, so in
+the commutator only the second argument is inverted modulo
+central factors. Each pair has a common inverter,
+so each central defect $(y_i y_j)^2$ equals its inverse.
+The $y_i$ generate $E$ since they generate modulo the centre
+and $E$ is perfect. Thus the presentation makes $Z$ of
+exponent dividing two. All lifts of double transpositions
+now have the same square by conjugacy. If one such lift
+is an involution, every defect vanishes and $Z=1$.
+
+Apply this to $D/[D,N]$ for $N=\ker\lambda$. The first rotation
+lifts $a$ to an involution, so $N=[D,N]$. In $\Gamma$ any
+commutator $[u,n]$ with $n\in N$ is realised in the first
+factor by $[(u,v),(n,1)]$, taking $\lambda'(v)=\lambda(u)$.
+The quotient by $N\times\{1\}$ is the perfect group $D'$,
+so $\Gamma$ is perfect as well. In particular $H_1(M;\Z)=0$.
+
+\paragraph{Integration around the walls.}
+For a chamber $w$ use the boundary
+$\partial w=\sum_i e_i(w)$ with
+$\partial e_i(w)=v_{i+2}(w)-v_{i+1}(w)$, identifying shared
+edges with the same orientation. A step between chambers
+crosses an edge. Directed weights that change sign upon
+reversal and sum to zero around every vertex are differences
+of a potential on chambers, taking the value at the start of
+the step minus the value at the end. Indeed the sign and sum conditions
+give zero around the relators $s_i^2$ and
+$(s_{i+1}s_{i+2})^{n_i}$, so integration along a word
+is independent of its spelling.
+
+Take the product tiling. Its augmented complex is a free
+resolution over $\Z[\Gamma]$, by contractibility upstairs and
+freeness on cells. Passing to orbits therefore computes integral
+homology. A four-cycle has opposite coefficients on adjacent
+pairs of chambers. The product $\epsilon$ of the two chamber
+parity signs descends and generates these cycles. Thus $H_4$
+is infinite cyclic.
+
+We claim that every three-cycle with coefficients in $\Z$
+or $\Z/m\Z$ bounds. Read its coefficients upstairs on
+edge--triangle and triangle--edge prisms. Multiply by the
+sign $\epsilon$ of the starting chamber pair to get directed
+weights across walls. The boundary equations at a vertex
+times a chamber, in either order, give zero sum round the
+vertex. At an edge times an edge they give zero round the
+square obtained by crossing the two walls in either order.
+Integrate in the first factor and then in the second. The
+square equations propagate the first differences throughout
+the product. For any $g\in\Gamma$ the potential changes under
+$g$ by a constant. These constants define a homomorphism into
+the coefficient group, necessarily zero. Multiplying the
+potential by $\epsilon$ gives a four-chain downstairs filling
+the cycle.
+
+Thus $H_3=0$. If $mz=\partial w$ with $z$ an integral
+two-cycle and $m>0$, fill $w$ modulo $m$ and lift the filling
+to an integral four-chain $t$. Then $w-\partial t=m w'$ and
+$z=\partial w'$. This proves torsion-freeness and gives
+\[
+             \chi(M)=2+\dim_{\Q}H_2(M;\Q)\ge2 .
+\]
+
+\subsection*{Controlling all the endomorphisms}
+
+We give the two geometric facts needed to show that every
+nontrivial endomorphism of $\Gamma$ is inner.
+
+\paragraph{Separating the two projections.}
+In a perfect subgroup $H$ of an even triangle group, two
+commuting normal subgroups cannot both be nontrivial.
+Here are details accounting also for elements of infinite order.
+For $g^2\ne1$, write $K_g=g-g^{-1}$. This is a nonzero
+skew-adjoint operator. Its associated alternating form is
+\[
+                  (K_g u,w)=\det(v_g,u,w)
+\]
+for a unique nonzero vector $v_g$. The kernel of $K_g$ is the
+line spanned by $v_g$. Since the determinant of every even
+word is one, conjugating $g$ transports $v_g$ by the same
+linear change of coordinates. Thus anyone commuting with $g$
+fixes $v_g$, and anyone fixing $v_g$ commutes with $K_g$.
+
+A subgroup fixing a nonzero vector is abelian. This is
+immediate if all elements square to one. Otherwise choose
+$g$ as above. The common vector belongs to the line of
+$v_g$, so the subgroup commutes with $K_g$. Choose $z$ of
+positive square with $(v_g,z)\ne0$ and $K_g z\ne0$.
+Then $z,K_g z,K_g^2 z$ are independent. Pair a relation
+first with $v_g$, then with $K_g z$, which has negative square
+as it is perpendicular to $z$. Finally
+$(K_g^2 z,z)=-(K_g z,K_g z)\ne0$. Thus each operator commuting
+with $K_g$ is a polynomial in $K_g$, as one sees from its
+value on the cyclic vector $z$.
+
+Take nonidentity elements $x,y$ from the two proposed normal
+subgroups. If $y$ is an involution it fixes a unique point
+of the sheet. All conjugates of $x$ must fix that point, so
+uniqueness for $x$ implies $H$ fixes it. Otherwise take $v_x$
+if $x^2\ne1$, or the unique fixed point of $x$ on the sheet
+if $x^2=1$. Every conjugate of $y$ fixes this vector. Its
+$H$-orbit therefore lies on the line of $v_y$. In both cases
+$H$ preserves a line. Perfection kills the scalar action
+on it, then forces $H$ trivial by the abelian stabiliser
+calculation. This proves the assertion.
+
+The images of the two projection kernels under a homomorphism
+from $\Gamma$ into either triangle group commute and are
+normal in the perfect image. Thus the homomorphism factors
+through one projection. No nontrivial homomorphism can pass
+between the two even groups, by the coprimality of orders
+across the triples. Hence every endomorphism of $\Gamma$
+is componentwise.
+
+\paragraph{Aligning rotation centres.}
+For a nontrivial endomorphism $f$ of $D$ no $r_i$ can die,
+since the other two would then be mutually inverse of coprime
+orders. Every $f(r_i)$ is conjugate to $r_i^{k_i}$ with
+$1\le k_i<n_i$ by the stabiliser description and coprimality
+within the triple. Write $U,V,W_*$ for their centres and put
+\[
+ X=(U,V),\quad Y=(V,W_*),\quad Z=(W_*,U),\qquad
+ p^2=X^2-1,\quad q^2=Y^2-1,\quad r^2=Z^2-1,
+\]
+taking positive square roots. Pairings of distinct points of
+the sheet exceed one by orthogonal decomposition along either
+point. Set $s_i^*=\sin(k_i\alpha_i)$. The point
+$S=f(r_1)W_*=f(r_0)^{-1}W_*$ has the same pairings with
+$U,V$ as $W_*$. Its midpoint with $W_*$ in $\R^3$ has
+square $1+(s_0^*)^2r^2$ by the rotation formula in the
+plane perpendicular to $U$.
+
+Apply Cauchy--Schwarz in that plane to the perpendicular
+projections of the midpoint and $V$. With $A_0=XZ-Y$,
+$A_1=XY-Z$ and $A_2=YZ-X$ this gives
+\[
+     A_0^2\le(1-(s_0^*)^2)p^2r^2\le a_0^2p^2r^2
+\]
+and two cyclic analogues. For
+$\Delta=1+2XYZ-X^2-Y^2-Z^2$ we have
+\[
+     \Delta=p^2r^2-A_0^2=p^2q^2-A_1^2,\qquad
+     X\Delta=A_2p^2+A_0A_1 .
+\]
+The geometric mean of the two lower bounds for $\Delta$ gives
+$\Delta\ge s_0^*s_1^*p^2qr$. Consequently
+\[
+       X\sin\alpha_0\sin\alpha_1
+           \le Xs_0^*s_1^*\le a_2+a_0a_1 .
+\]
+But after moving $U$ to $v_0$, reduce the image of $V$ into
+the chamber. It must end at $v_1$. The pairing with $v_0$
+never increases. Hence $X\ge(v_0,v_1)$, which equals
+$(a_2+a_0a_1)/(\sin\alpha_0\sin\alpha_1)$. Equality throughout
+forces $k_i=\pm1\bmod n_i$ for $i=0,1$. No reduction could
+use $s_0$, so both centres are aligned at once. A final
+$s_2$ if necessary makes the aligning word even. The result
+holds also for $D'$.
+
+\paragraph{The finite tests.}
+Each component preserves its label kernel by testing elements
+supported on that factor. This remains true after conjugating
+its output, so test the possible inversions on the permutations.
+In the first pair $a=a^{-1}$ and $(ababbab^{-1})^{39}=1$,
+where inverting $b$ breaks the relation. In the second pair
+inverting one generator breaks $(cd)^{13}=1$ and inverting
+both breaks $(cdc^{-1}dd)^{15}=1$. Hence each nontrivial
+component is inner. A single nontrivial component is impossible
+by surjectivity. If both are inner their conjugators have
+the same permutation label since $A$ has trivial centre.
+Together they give a conjugator in $\Gamma$.
+
+Lifting a self-map of $M$ to its contractible universal cover
+gives an equivariant map for an endomorphism of $\Gamma$.
+Two lifts with the same equivariance give homotopic maps
+downstairs, by extending the homotopy over successive lifted
+cells. For an inner endomorphism change the lift by a deck
+transformation to compare with the identity. For a trivial
+one compare with a constant. The Lefschetz number is therefore
+$\chi(M)$ or $1$. Every continuous self-map fixes a point.
+
+\section{Permuting Seventeen Copies}
+
+Write $U=P\times P'$ and $L=\{0,\ldots,16\}$. Over $M$
+take the bundle
+\[
+       E=(U\times M^L)/\Gamma,\qquad
+       (g z)_i=z_{\rho(g)^{-1}i}
+\]
+where $\rho$ is the common label. Projection $p$ has a
+section $s_m$ for each $m\in M$ by using the constant tuple.
+The universal cover is $U\times U^L$ with group
+$G=\Gamma^L\rtimes\Gamma$. This is a perfect group since the
+base group and all fibre groups are perfect. As for the
+five-letter bundle, the cell count multiplies. The dimension
+is $72$ and $\chi(E)=\chi(M)^{18}$.
+
+\paragraph{The Lefschetz numbers.}
+Every homomorphism $G\to\Gamma$ kills the fibre group.
+Indeed, on each coordinate it is trivial or inner. As the
+factors are conjugate, a single nontrivial restriction would
+give commuting surjections from distinct factors, impossible
+since $\Gamma$ is nonabelian. Thus an endomorphism $F$ of $G$
+induces one on the base group. If this is trivial, apply the
+same argument to every output coordinate. Then $F$ factors
+through the base. Otherwise we can arrange by conjugation
+that $F$ induces the identity on the base.
+
+In this case at most one input coordinate acts nontrivially
+on any given output coordinate of the fibre group. The set
+of active outputs is invariant under $A$. If nonempty it
+is all of $L$, and the assignment of input to output
+commutes with $A$. Only the identity does this, since
+the stabiliser of a letter fixes no other letter. Another
+conjugation, this time by a tuple, makes $F$ the identity
+on the fibre group. Now $z^{-1}F(z)$ belongs to that group
+and centralises it for every $z$. Its centre is trivial by
+projection to the perfect triangle groups and the commuting
+subgroups calculation. Thus $F$ was inner.
+
+It follows by comparison of lifts that each self-map $f$
+is homotopic to the identity or to $f s_m p$. In the latter
+case cyclicity of trace gives $L(f)=L(p f s_m)$.
+Since the three possibilities occur for a constant, $s_m p$
+and the identity, the exact set of Lefschetz numbers is
+\[
+                  \{1,\chi(M),\chi(M)^{18}\}.
+\]
+In particular $E$ has the fixed-point property.
+
+\paragraph{Detecting a class in degree five.}
+Let $K$ be the stabiliser in $\Gamma$ of letter $1$, and
+$\widehat M=U/K$. This is a seventeen-sheeted cover.
+Lift the permutations $a,b$ of the first plane to signed
+letters by changing signs only at $1,2$ for $a$ and nowhere
+for $b$. The two special letters are fixed by $a$ and occur
+in the same cycle of $ab$. Hence all power relations hold.
+Reading the sign above $1$ gives a character of $K$.
+
+Put $x=r_0$, and choose $z\in D$ with label $(9\,1\,13)$.
+This permutation commutes with $a$. Thus $x'=zxz^{-1}$
+has the same label as $x$ but preserves the sign at $1$.
+Hence $(x'x,1)\in K$ has nontrivial character. Conjugation
+by $(x,y)\in K$, with $y$ of label $a$, inverts this element.
+It has order two in the abelianisation. Cross this first
+homology class with a generator of $H_4(M;\Z)$. The result
+$w$ has order two in $H_5(\widehat M\times M;\Z)$, since
+crossing with the chosen generator has a left inverse by
+the integral cross product splitting for a second factor
+with free homology.
+
+Insert $v\in M$ in the marked coordinate and fill all others
+with $m$. This gives $j\colon\widehat M\times M\to E$.
+There is a homology map $T$ in the reverse direction with
+\[
+            Tj_*=\mathrm{id}-(e_m)_*,\qquad
+            e_m(b,v)=(b,m).
+\]
+To see this choose $t_i\in\Gamma$ sending $i$ to $1$ and
+use the family $(u,z)\mapsto([t_i u]_K,z_i)$. The group
+permutes these maps. Lift each singular simplex in $E$,
+apply the family and sum over $i$. This is independent of
+the lift and commutes with taking faces. Apply $\mathrm{id}
+-(e_m)_*$ to this sum on homology. After insertion, every
+term except the marked one cancels, giving the formula.
+The class $w$ projects to zero on $\widehat M$, so $Tj_*w=w$.
+This proves the required torsion in $E$.
+
+\subsection*{A free symmetry that does not lift to a homeomorphism}
+
+Write $x=r'_0,y=r'_1$. Give the second plane another label
+$\sigma$ by
+\[
+\begin{aligned}
+ X=\sigma(x)&=(0\,8\,16)(3\,4\,12)(5\,9\,13)(6\,10\,14)(7\,11\,15),\\
+ Y=\sigma(y)&=(0\,16\,11\,2\,14\,9\,8)(1\,13\,12\,4\,3\,15\,10).
+\end{aligned}
+\]
+The element $(Y^{-1}X)^2$ gives the successor and
+$(X^{-1}Y^2XY^{-1})^{20}$ gives $(0\,1\,2)$. The rotation
+orders are preserved. Put
+\[
+          R=(0\,4)(1\,2)(3\,8)(5\,7)(9\,15)(10\,14)(11\,13)(12\,16).
+\]
+It inverts both $X$ and $Y$ by conjugation, so $RY,XR,R$
+extend the label to $s'_0,s'_1,s'_2$. Use the base
+\[
+        B=U/\Pi,\qquad
+        \Pi=\{(u,v)\in D\times D':\lambda(u)=\sigma(v)\}.
+\]
+The covering, perfectness and homology arguments for $M$
+still apply. In particular $\chi(B)=2+\dim_\Q H_2(B;\Q)$.
+
+Choose an odd word $w\in W'$ of trivial label by multiplying
+$s'_2$ by an even word with label $R$. Then $(1,w)$ normalises
+$\Pi$ and induces a homeomorphism of $B$. If it had a fixed
+point we could compose with a deck transformation to obtain
+a pair fixing a point upstairs. An odd word fixing a point
+is conjugate to a wall reflection, since all three vertex
+orders of the second triangle are odd. Each wall label fixes
+just one letter. But the only possible first-plane stabiliser
+label of order two is conjugate to $a$, which fixes thirteen.
+Hence this homeomorphism has no fixed point.
+
+Over $B$ take the same fibre $M^L$ as before, permuted now by
+$\rho(u,v)=\lambda'(v)$. The projection still has a section,
+so composing through the fixed-point-free homeomorphism of $B$
+gives a continuous self-map without fixed points. We claim
+every homeomorphism of the total space fixes a point.
+
+An automorphism of $\Gamma^L\rtimes\Pi$ preserves the fibre
+subgroup. Indeed, projecting its image to either triangle
+group gives commuting images of the factors, normal in the
+perfect image of the fibre subgroup. At most one can act
+nontrivially, and all are conjugate. Apply the same argument
+to the inverse. In the quotient $\Pi$ we can recognise
+$\ker\rho$ as the elements with a lift centralising the fibre
+subgroup. Thus the induced automorphism of $\Pi$ also preserves
+this kernel. It is componentwise by the two projection argument.
+Its first component preserves $\ker\lambda$ and the second
+preserves $\ker\lambda'$ by the description of $\ker\rho$.
+The finite tests for $M$ now force both to be inner. Their
+conjugators have matching $\lambda,\sigma$ labels. After
+removing this conjugation the same coordinate argument as for
+$E$ shows that the automorphism itself is inner. A homeomorphism
+is therefore homotopic to the identity and has Lefschetz number
+$\chi(B)\chi(M)^{17}>0$.
+
+In this example the fibre and base groups are again perfect.
+Torsion is visible in degree five using a marked letter as
+before, but now use letter $2$ and a fibre of signs in $\Z/3$.
+Over the original action $\lambda'$ let $x$ add one above $2$
+and subtract one above $6$, and let $y$ leave signs unchanged.
+Both exceptional letters are fixed by $c$ and belong to the
+same thirteen-cycle of $cd$. Thus this defines an action.
+On the stabiliser of $2$ the translation gives a character.
+The word $w=(x^{-1}y^{-1}xy)^6$ has $\sigma(w)=1$ and
+$\lambda'(w)6=2$. Choose $u\in D$ with $\lambda(u)=\sigma(x)$.
+The elements $(u,x)$ and $(u,wxw^{-1})$ belong to the
+stabiliser, have equal cubes and give different translations.
+Their difference in the abelianisation has order three.
+Crossing with the top class of $M$ and applying the same
+transfer gives an element of order three in fifth homology.
+
+\section{A Torsion-Free Six-Manifold}
+
+Retain the reflected base $B$ and the two generators $x,y$
+of $D'$. A third plane can be coupled to the second in a way
+that preserves the retraction while preventing any nontrivial
+outer automorphism. The crucial extra calculation is integral
+homology with coefficients in the first homology of a surface.
+
+Give $D'$ the additional label $\mu$ defined by
+\[
+\begin{aligned}
+   A_0=\mu(x)&=(0\,5\,4)(1\,6\,2)(8\,16\,12)(10\,15\,11),\\
+   C=\mu(y)&=(0\,4\,8\,3\,7\,6\,1)(9\,13\,12\,16\,15\,10\,14).
+\end{aligned}
+\]
+Again the rotation orders are preserved. We have
+$C^{-2}A_0^{-1}$ equal to the successor and
+$(A_0^{-1}C^{-1}A_0 C)^{14}=(0\,1\,2)$.
+The two labels $\mu,\sigma$ are independent. Indeed
+$(xy^{-1})^{30}$ has trivial $\mu$-label but its $\sigma$-label
+moves $0$. Simplicity gives $\sigma(\ker\mu)=A$.
+Form
+\[
+ T=\{(a,b,c)\in D\times D'\times D':
+       \lambda(a)=\sigma(b),\ \mu(b)=\mu(c)\},\qquad
+ E_3=(P\times P'\times P')/T .
+\]
+The action is free by freeness on the first two planes for
+$\Pi$ and preservation of the third-plane rotation orders for
+$\mu$. This gives a compact aspherical six-manifold with a
+finite CW structure. Projection to the first two planes
+descends to $E_3\to B$ with section $[u,v]\mapsto[u,v,v]$.
+Thus $E_3$ has a continuous self-map without fixed points.
+
+\subsection*{The obstruction to a central lift}
+
+Write $K=\ker\mu$. We show $[D',K]=K$.
+In the perfect central extension $D'/[D',K]$ of $A$ write $z$
+for the common square of lifts of double transpositions.
+As seen above the central kernel has exponent dividing two,
+so an odd-order element has a unique lift of the same order.
+This lift commutes with every lift of any element centralising
+the given element. We must show $z=1$.
+
+Use the list
+\[
+     (a_0,\ldots,a_{12})=(16,11,10,14,9,13,8,3,7,2,1,5,4)
+\]
+and lift $(a_{i-1}\,a_i)(0\,6)$ to $s_i$ for $1\le i\le12$,
+choosing successively so that $(s_i s_{i+1})^3=z$. The
+choices are possible since multiplying a lift by a central
+kernel element multiplies the cube by the same element.
+Now $s_i^2=z$, adjacent generators braid and distant generators
+satisfy $s_i s_j=z s_j s_i$, since the product downstairs
+in that case is a double transposition. For $P_r=s_1\cdots s_r$
+we get $P_r s_i=z^{r-2}s_{i+1}P_r$ for $i<r$, hence
+\[
+   P_r^k=z^{(r-2)\binom{k}{2}}P_{r-1}^k
+        s_r s_{r-1}\cdots s_{r-k+1}\quad(0\le k\le r,\ r\ge2).
+\]
+Indeed each next $P_r$ moves left past the descending string
+at a cost of $z^{(r-2)k}$. Multiplying once more at $k=r$
+cancels that string at a cost of $z^r$. Starting at $P_1^2=z$
+this gives $P_6^7=1$ and $P_{12}^{13}=z$. The last six
+generators likewise have product of seventh power one.
+
+To apply this calculation take
+\[
+\begin{aligned}
+ C_1&=(12\,16\,15\,10\,14\,9\,13), & T_1&=(12\,8)(15\,11),\\
+ C_2&=(6\,1\,0\,4\,8\,3\,7), & T_2&=(6\,2)(0\,5).
+\end{aligned}
+\]
+Let $c_i$ lift $C_i$ with order seven, $t_i$ lift $T_i$ and
+$u_i=[t_i,c_i]=t_i c_i t_i^{-1}c_i^{-1}$. The even permutation
+\[
+ (0\,9\,3\,12\,6\,15)(1\,10\,4\,13\,7\,16)(2\,11\,5\,14\,8)
+\]
+conjugates the first pair to the second. Thus $u_1,u_2$
+are conjugate. Their images have order three and disjoint
+supports, so they commute. As their cubes agree in the central
+kernel, $u_1u_2$ is the order-three lift of $A_0$. Also
+$c_1c_2$ is the order-seven lift of $C$. The images of $u_2$
+and $c_1$ commute. Hence
+\[
+   (u_1u_2)(c_1c_2)=(t_1 c_1t_1^{-1})(t_2 c_2t_2^{-1})=P_{12}.
+\]
+For the last equality the conjugated cycles run through
+the first and last seven letters of the list respectively,
+so the two lifts are $s_1\cdots s_6$ and $s_7\cdots s_{12}$
+by uniqueness. The relation $(xy)^{13}=1$ forces $z=1$.
+This proves $[D',K]=K$. Lifting commutators and using
+perfection of the quotient $\Pi$ shows that $T$ is perfect.
+
+\subsection*{Automorphisms and the Euler characteristic}
+
+Use the commuting normal subgroup argument first on the
+projection to $\Pi$ and the last factor, then on $\Pi$.
+Each component of an automorphism of $T$ depends on one
+coordinate. Coprimality forces the first component to use
+the first coordinate. Independence of the labels makes the
+first and third coordinates independently prescribable.
+Thus the second component cannot use the third, since its
+$\sigma$-label must match the first component. The last must
+use the third, by injectivity. The first endomorphism preserves
+$\ker\lambda$ and the other two preserve $\ker\mu$. For the
+second of these tests use triples $(a,b,1)$ with $b\in K$.
+
+For $\mu$ either single inversion breaks $(A_0 C)^{13}=1$
+and simultaneous inversion breaks
+$(A_0^{-1}C^{-2}A_0 C)^{10}=1$. The alignment and the first
+label test therefore make each component inner. The two
+label equalities and triviality of the centre of $A$ put
+the tuple of conjugators in $T$.
+
+Over each cell of $B$ the vertical cells are those of the
+third plane modulo $K$. Put $N=|A|$. There are $2N$ chambers,
+$3N$ edges and $N/3+N/7+N/13$ vertices there. Hence
+\[
+ \chi(E_3)=\chi(B)N\left(\frac13+\frac17+\frac1{13}-1\right)
+          =-\frac{122N}{273}\chi(B)<0 .
+\]
+Every homeomorphism is homotopic to the identity, so its
+Lefschetz number is this same nonzero integer.
+
+\subsection*{The surface coefficients}
+
+Let $F_*$ be the integral complex on the vertical cells and
+$V=H_1(F_*)$. We need the following three facts about its
+$D'$-action, where $r$ is any one of $x,y,(xy)^{-1}$ and
+$N_r=1+r+\cdots+r^{\operatorname{ord}(r)-1}$.
+\[
+          V_{D'}=0,\qquad (V/mV)^{D'}=0\quad(m\in\Z),
+          \qquad V^r=N_r V .
+\]
+The first group is the quotient by all $gv-v$, called the
+coinvariants. To prove it vanishes, join a vertex upstairs
+to its translate by $k\in K$ by an edge chain. Its class
+downstairs is independent of the chain by exactness, and
+independent of the vertex since changing it adds a path and
+the negative of its translate. The resulting map $K\to V$
+is additive and equivariant for conjugation on $K$.
+It is onto. Indeed, on lifting a cycle its boundary is a sum
+of differences of vertices in the same orbit, and subtracting
+the corresponding edge chains gives a cycle upstairs. Now
+use $[D',K]=K$.
+
+For the second assertion integrate a cycle $a$ across the
+walls of the third plane. This gives a chamber potential $p$
+with
+\[
+       p(w)-p(ws_i)=\epsilon(w)a(e_i(w)),
+\]
+where $\epsilon$ is chamber parity. The periods
+$p(kw)-p(w)$ define a homomorphism on $K$. Boundaries
+have zero periods. Conversely if the periods vanish,
+$\epsilon p$ descends and fills the cycle. This embeds
+$V$ in $\operatorname{Hom}(K,\Z)$, so $V$ is free by finite
+generation. If the periods vanish modulo $m\ne0$, lift the
+descended chamber coefficients modulo $m$ to integers and
+subtract their boundary. What remains is $m$ times a cycle.
+Thus periods also detect $V/mV$. A fixed class has periods
+invariant by conjugation, vanishing again on $[D',K]=K$.
+
+Finally suppose $ra-a=\partial b$. Then
+$p(r^{-1}w)-p(w)$ and $\epsilon(w)b(w)$ differ by a constant.
+Adjust $b$ by a multiple of the signed chamber sum to make
+them equal. Telescoping gives $N_r b=0$. For a permuted
+basis the kernel of the norm is the image of $r-1$, by
+summing coefficients around each cyclic orbit. Thus
+$b=(r-1)c$ and $a-\partial c$ is fixed. The edge orbits
+have full length, so this last chain equals $N_r w$
+for some edge chain $w$. Write $\partial w=(r-1)v$ by
+the kernel calculation on vertices. Subtract a multiple
+of a vertex fixed by $r$ so that $v$ has augmentation zero,
+and write $v=\partial e$. Now $w-(r-1)e$ is a cycle with
+the required norm.
+
+\subsection*{Saturation on the first two planes}
+
+Use horizontal chains $C_i(A')$ on the first two planes
+with coefficients in a $\Pi$-module $A'$. Impose linearity
+and the relations $[gs,gv]=[s,v]$ on pairs of cells and
+coefficients. Write $d[s,v]=[\partial s,v]$. These groups
+are finite direct sums of copies of $A'$ since the action
+on cells is free with finitely many orbits. Equivalently
+read coefficients upstairs as equivariant functions on cells.
+For $V$ let $(a,b)\in\Pi$ act by $b$. We show that every
+boundary image in $C_*(V)$ is saturated.
+
+When equivariant differences have a primitive $p$ upstairs,
+the defect $p(gu)-gp(u)=c(g)$ is independent of the vertex
+$u$ by connectedness and satisfies $c(gh)=c(g)+gc(h)$.
+For coefficients $V/mV$ and $\operatorname{Hom}(V,D_0)$,
+where $D_0$ is any abelian group and $(gf)(v)=f(g^{-1}v)$,
+such a defect factors through $D'$. Indeed the kernel of
+$\Pi\to D'$ acts trivially and commutes with all $(1,b)$
+for $b\in\ker\sigma$. These act with the full image on
+coefficients by independence of the labels. Evaluating the
+defect on both orders of the product shows that its value
+on the kernel is fixed. The fixed groups vanish by the
+calculation above, using coinvariants for the Hom group.
+
+The values $a,b,c$ of a crossed homomorphism at $x,y,z=(xy)^{-1}$
+are characterised by
+\[
+       N_x a=N_y b=N_z c=0,\qquad a+xb+xyc=0 .
+\]
+These are precisely the presentation relations on the affine
+maps with linear parts $x,y,z$ and translations $a,b,c$.
+In degree zero paths leave only the coinvariants, which vanish.
+
+\paragraph{Degree one.}
+Take $D_0=C_1(V)/d C_2(V)$. Evaluate an edge $s$ upstairs by
+the map $v\mapsto[s,v]\bmod d C_2(V)$. This closed equivariant
+cochain integrates to a potential on vertices by exactness
+upstairs. For its defect in $\operatorname{Hom}(V,D_0)$ put
+\[
+\begin{aligned}
+ L&=(V/V^x)\oplus(V/V^y)\oplus(V/V^z),\\
+ \delta(v)&=([v],[x^{-1}v],[(xy)^{-1}v]),\qquad Q=L/\delta(V).
+\end{aligned}
+\]
+Each summand of $L$ embeds into $V$ by the corresponding
+difference operator. If $\delta(v)$ is divisible by $m>0$,
+then $v$ and $x^{-1}v$ are fixed modulo $mV$ by $x$ and $y$
+respectively. Hence $v$ is fixed there by both, and lies
+in $mV$. Cancelling $m$ in $L$ shows $Q$ is torsion-free.
+
+By the norm identities the three values annihilate the three
+fixed groups. The product equation makes the induced map from
+$L$ to $D_0$ factor through $Q$. Conversely the three coordinate
+maps to $Q$ satisfy the displayed relations. Thus we can lift
+the defect to coefficients in $\operatorname{Hom}(V,D_1)$
+where $D_1$ is $Q$ plus a free summand ensuring surjectivity
+onto $D_0$. Since $V$ is free, lift the potential at each
+orbit representative and extend by the lifted affine action.
+Taking differences gives a closed equivariant cochain lifting
+the original one. This splits $D_1\to D_0$, so $D_0$ is
+torsion-free.
+
+\paragraph{Degrees two and three.}
+If $dw=m v$ in degree two with $m>0$, integrate the prism weights of
+$w\bmod m$ as for the two-plane computation. This time the
+potential on chamber pairs has a defect in $V/mV$. Lift its
+three generator values to $V$. Each norm error is $m$ times
+a fixed vector, so using $V^r=N_r V$ we can subtract $m$
+times suitable vectors to kill all norm errors. The product
+error is now $m u$. Vanishing of coinvariants gives
+\[
+        V=(x-1)V+(y-1)V=(x-1)V+x(y-1)V .
+\]
+Write $u=(x-1)u_1+x(y-1)u_2$ and subtract
+$m(x-1)u_1,m(y-1)u_2$ from the first two values. This preserves
+the norm equations and kills the product error. Now lift the
+potential on orbit representatives and extend by the lifted
+affine action. Signed differences give a three-cycle $w'$
+lifting $w\bmod m$. Thus $v=d((w-w')/m)$.
+
+A four-cycle modulo $m$ is constant after multiplication by
+parity. This constant must be fixed, so is zero. Consequently
+if a four-chain has boundary divisible by $m$, it is itself
+divisible by $m$. There are no higher chains.
+
+\subsection*{Putting the three planes together}
+
+In total degree $j$ the orbit complex has three components
+\[
+ C_j(F_0)\oplus C_{j-1}(F_1)\oplus C_{j-2}(F_2)
+\]
+with negative indices interpreted as zero. Indeed, after a
+horizontal cell has been fixed only $K$ acts on vertical cells.
+With the vertical factor first, the differential is
+\[
+ D(y_0,y_1,y_2)=(d y_0+\partial y_1,\ \partial y_2-d y_1,\ d y_2).
+\]
+Take $D y=m z$, $m>0$, in positive degree. Then $Dz=0$
+by torsion-freeness of the chain groups. Subtracting $D u$
+from $z$ replaces $y$ by $y-mu$.
+
+Apply the vertical augmentation to the first equation.
+The ordinary horizontal complex computes homology of $B$,
+which is torsion-free. Thus the augmentation of $z_0$ bounds.
+Lift a primitive at horizontal orbit representatives, subtract
+its total boundary and then use vertical paths to eliminate
+the remaining augmentation-zero part of $z_0$.
+
+Now $\partial z_1=0$. Write $\pi$ for the class map from
+vertical one-cycles to $V$. There is an equivariant map
+$f\colon F_1\to V$ agreeing with $N\pi$ on cycles.
+Indeed the vertical boundary image is free, so retract onto
+cycles, compose with $\pi$ and sum the $N$ conjugates under
+$D'/K$. This kills boundaries. Hence
+$mN\pi z_1=-d f y_1$. The saturation just proved gives
+$\pi z_1=d b$. Lift $b$ to $u_1$ with coefficients in cycles.
+Then $z_1-d u_1=\partial u_2$, so subtracting
+$D(0,-u_1,u_2)$ eliminates $z_1$ while preserving $z_0=0$.
+
+Finally $\partial z_2=0$, so $z_2=a\Omega$ with $\Omega$ the
+signed chamber sum and $a$ an ordinary horizontal chain.
+The signed sum of vertical coefficients takes $\Omega$ to
+$2N$. Applied to the last equation it makes $2Nm a$ a
+horizontal boundary. Hence $a=d b$ and $D(0,0,b\Omega)$
+eliminates the last component. This proves torsion-freeness
+of integral homology of $E_3$ and completes the six examples
+of \Cref{tab:cw-aspherical}.
+
+\section{Marking a Vertex in a Finite Cover}
+
+What happens if first homology is allowed to be infinite?
+Here is a $221$-sheeted cover $X$ of $M$ with torsion-free
+homology where only homeomorphisms are forced to fix a point.
+In this section let $a,b,c$ denote the rotations of $D$ in
+order, with $c=(ab)^{-1}$. Give $D$ a second action, on
+the numbers $0,\ldots,220$ arranged in thirteen consecutive
+rows of seventeen. Let $b$ act as cyclic successor $t$ in
+each row, and let $a$ act by the following involution $s$,
+fixing $0$.
+{\scriptsize
+\[
+\begin{aligned}
+ &(1\,2)(3\,51)(4\,68)(5\,85)(6\,102)(7\,119)(8\,136)(9\,153)(10\,170)(11\,187)\\
+ &(12\,204)(13\,30)(14\,17)(15\,19)(16\,34)(18\,203)(20\,37)(21\,146)(22\,67)(23\,113)\\
+ &(24\,144)(25\,209)(26\,148)(27\,150)(28\,181)(29\,157)(31\,156)(32\,111)(33\,207)(35\,142)\\
+ &(36\,134)(38\,114)(39\,202)(40\,96)(41\,218)(42\,45)(43\,186)(44\,101)(46\,195)(47\,93)\\
+ &(48\,52)(49\,112)(50\,107)(53\,98)(54\,167)(55\,127)(56\,62)(57\,75)(58\,145)(59\,116)\\
+ &(60\,80)(61\,171)(63\,161)(64\,95)(65\,196)(66\,173)(69\,172)(70\,198)(71\,188)(72\,79)\\
+ &(73\,183)(74\,154)(76\,210)(77\,123)(78\,192)(81\,206)(82\,110)(83\,212)(84\,176)(86\,220)\\
+ &(87\,100)(88\,199)(89\,158)(90\,152)(91\,149)(92\,191)(94\,108)(97\,174)(99\,175)(103\,208)\\
+ &(104\,164)(105\,121)(106\,124)(109\,162)(115\,214)(117\,130)(118\,200)(120\,213)(122\,160)(125\,165)\\
+ &(126\,185)(128\,190)(129\,169)(131\,201)(132\,159)(133\,137)(135\,215)(138\,168)(139\,184)(140\,155)\\
+ &(141\,147)(143\,189)(151\,205)(163\,177)(166\,180)(178\,216)(179\,193)(182\,219)(194\,197)(211\,217)
+\end{aligned}
+\]
+}
+Directly, $st$ fixes $1$ and has four cycles of length $55$
+starting at $0,3,4,5$. The relations hold. Every later row
+has its first entry paired with a member of the first row,
+so the action is transitive. Put $H=\operatorname{Stab}_D(1)$
+and
+\[
+ \Lambda=\{(u,v)\in H\times D':\lambda(u)=\lambda'(v)\},
+ \qquad X=(P\times P')/\Lambda.
+\]
+This is the stated cover since $\Gamma$ projects onto $D$.
+In particular $\chi(X)=221\chi(M)$.
+The word $w=(ab^3ab^{-3})^2$ takes sheet $0$ to $1$ and
+has trivial label under $\lambda$. Thus $H$ contains
+$waw^{-1}$ and $ab$, so $\lambda(H)=A$.
+
+\paragraph{First homology and the higher groups.}
+An abelian character of $H$ can be described by an array
+$z_i$ on the sheets, with $z_{s(i)}=-z_i$, $z_0=0$ and
+each row sum zero. Indeed choose $d_i$ taking $1$ to $i$
+with $d_1=1$, $d_0=w^{-1}$ and $d_{st(i)}=ab\,d_i$ for
+$i\ne1$. For a character $f$ write
+$L_g(i)=f(d_{gi}^{-1}g d_i)$. Then
+$L_{gh}(i)=L_g(hi)+L_h(i)$. The sum over the sheets
+vanishes by perfection of $D$. For $ab$ only the term at
+$1$ could be nonzero, so $L_{ab}=0$. Consequently
+$L_a(i)=z_i$, $L_b(i)=-z_{t(i)}$ with the asserted relations
+by $a^2=b^{17}=1$ and the vanishing sum for $a$. Conversely
+these arrays give characters by the same composition rule
+and the three power relations.
+
+The assignment $z_{56}=1,z_{62}=-1$, zero elsewhere, gives
+a character onto $\Z$. Indeed $s(56)=62=(st)^{16}(56)$,
+so $(ab)^{-16}a$ fixes $56$ with value one, and conjugating
+back to sheet $1$ retains this value. Any array lifts through
+a surjection of abelian groups. Lift each paired entry with
+the negative for its partner. In each row after the first,
+correct the row sum at the initial entry and make the opposite
+change at its partner in the first row. The total sum is zero,
+so the first row is then correct too.
+
+Put $K=\ker(\lambda|_H)$ and $J=\ker\lambda'$. Every abelian
+character of $\Lambda$ factors through $H$. In fact the
+commutator subgroup of $H/[H,K]$ is a perfect central
+extension of $A$, since it maps onto $A$ and every element
+of $H/[H,K]$ differs from a commutator product by a central
+element. The involution $waw^{-1}$ has zero value under every
+abelian character by $z_0=0$, so it gives the required
+involutory lift in this subgroup. The central extension test
+gives $K\cap[H,H]=[H,K]$. For an element of $\Lambda$ with
+trivial first coordinate, first match its second coordinate
+by a commutator product in $\Lambda$, using perfection of
+$D'$. The remaining first coordinate lies in $[H,K]$ and
+these commutators lift with second coordinate one.
+
+Thus $H_1(X;\Z)$ maps onto $\Z$ and is free, since a surjection
+onto it from a free group in the category of abelian groups
+splits by character lifting. The higher homology is torsion-free
+as well. In the prism integration argument the defect of a
+potential modulo $m$ may now be a nonzero character. Lift
+this character to integers, lift the potential on each orbit
+representative and extend by the lifted character. Its signed
+differences lift the given cycle. Four-cycles lift by lifting
+the coefficient of the signed chamber sum. This excludes
+torsion in degrees two and three, and the top group is free.
+In particular $X$ fails the fixed-point property by the
+first homology obstruction.
+
+\paragraph{A fixed point upstairs.}
+Every automorphism of $\Lambda$ is componentwise. For the
+projection to $H$ use the commuting normal subgroup argument
+up to the invariant line. The commutator subgroup would fix
+the line pointwise, hence be abelian, whereas it maps onto
+$A$. This first component cannot factor through the perfect
+group $D'$ because $H$ has an infinite cyclic quotient.
+The second cannot also use the first projection, since then
+the nontrivial subgroup $\{1\}\times J$ would be killed.
+The second automorphism is inner by preservation of $J$ and
+the finite tests. After composing with an inner automorphism
+of $\Lambda$ the action is $(\alpha,\mathrm{id})$, where
+$\alpha$ preserves $\lambda$ on $H$.
+
+Consider the action of $H$ on first-plane vertices.
+The cycle lengths of $s,t,st$ give exactly two exceptional
+orbits, with stabilisers of orders $2$ and $55$. In particular
+$\alpha(c)=d c^j d^{-1}$ for $d\in H$ and $j$ prime to $55$.
+Let $v$ be the vertex fixed by $c$. The automorphism
+$\beta=d^{-1}\alpha(-)d$ permits a twisted vertex permutation
+fixing $v$, by matching stabilisers in each orbit. Extend it
+to a $\beta$-equivariant chain map $F$ by joining endpoints
+and filling cycles on representatives of the free edge and
+chamber orbits.
+
+Write $C=\lambda(c)$, $Q=\{h\in H:\lambda(h)\in\langle C\rangle\}$
+and $\lambda(h)=C^{\theta(h)}$ there, with angles in $\Z/55$.
+Then $\theta\beta=j\theta$. On the complex of $Q$-orbits the
+map $F$ sends the signed chamber sum $Z$ to $\delta Z$ with
+$\delta=\pm1$. Indeed the inverse vertex permutation extends
+in the same way with inverse twist. For the composite, fill
+the difference from the identity on each representative edge,
+then use injectivity of the chamber boundary upstairs to
+obtain a chain homotopy on orbit chains. Thus the degree is
+a unit.
+
+Give the three edges of each even chamber $g\in Q$ weights
+$\theta(g),-\theta(g),0$ in order, and all other edges
+weight zero. Denote this cochain by $b_*$ and write $V$ for
+the indicator of $Qv$. The endpoint formula gives
+$b_*(he)=b_*(e)+\theta(h)V(\partial e)$ for $h\in Q$.
+Its coboundary vanishes on even chambers and takes value
+$-1$ on odd chambers $gs_0$ with $g\in Q$, zero on the others.
+Indeed the two relevant even neighbours are $g,gc$.
+It therefore evaluates to one on $Z$. As $VF_0=V$, the
+cochain $b_* F_1-jb_*$ is invariant. Evaluating its coboundary
+on $Z$ gives $\delta=j\bmod55$.
+
+The permutation $C$ has cycles of lengths $11,5,1$. Its
+centraliser consists of its powers, since the two nontrivial
+lengths are coprime. A reverser uses five plus two swaps up
+to such a power, so is odd. Hence $\lambda(d)^{-1}C\lambda(d)
+=C^j$ forces $j=1\bmod55$ and $\lambda(d)\in\langle C\rangle$.
+Thus the $\alpha$-equivariant chain map $dF$ fixes the $K$-orbit
+of $v$. On $K$-orbit chains its diagonal entries are constant
+on $A$-orbits. With $N=|A|$ the exceptional orbit at $v$
+contributes $N/55$ to the alternating trace, and every other
+orbit contributes a multiple of $N/2$. The trace cannot vanish.
+
+A homeomorphism lifts after the preceding choice of conjugation
+to the finite cover $(P\times P')/(K\times J)$. On its product
+resolution the twisted chain map on the first plane and the
+identity on the second compute the Lefschetz number of the lift.
+Indeed equivariant maps of the free resolutions preserving the
+augmentation are chain homotopic by successive lifting of cycles,
+and the trace on the product multiplies. The second trace is
+$-122N/273$ by the same cell count as for the third plane of
+$E_3$. Both factors are nonzero. A fixed point of the lift
+now projects to a fixed point of the original homeomorphism.

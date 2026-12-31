@@ -141,14 +141,11 @@ omit hV in
 numbering is the indexing of the iteration. -/
 theorem exists_isNodeModel (hCH : CHIn M.carrier) : ∃ I, IsNodeModel hG I d c ∧
     ∀ b ∈ aleph1In M.carrier, ∀ c ∈ b, ∀ n ∈ ZFSet.omega.{u},
-      Tr I b c n ↔ ZFSet.pair (ZFSet.pair b c) n ∈ e := by
-  obtain ⟨I, hI, hIn, hIe⟩ := exists_isNumbering S.indexing aleph1In_mem S.e_mem
-    fun b hb c hc ↦ mem_aleph1_trans hc hb
-  exact ⟨I, ⟨S.blocks, hIn, hI, S.code.mem, fun β hβ ↦
-    stepAt_of_centredAt hG hβ (S.good hB hβ) (S.centredAt hB hG hβ), fun β hβ ↦
-      chIn_stage hCH B hβ (res_gen hG (B.index_lt hβ)), fun β hβ hl ↦
-        let ⟨H, h₁, h₂, h₃⟩ := isGenExt_cohen hG S.code hβ (S.good hB hβ) (S.cohenAt hB hβ hl)
-        ⟨H, h₁, h₂, h₃ d S.blocks⟩⟩, hIe⟩
+      Tr I b c n ↔ ZFSet.pair (ZFSet.pair b c) n ∈ e :=
+  exists_isNodeModel_of_sorted hG hCH S.indexing S.e_mem S.blocks S.code
+    (fun _ hβ ↦ S.good hB hβ)
+    (fun _ hβ ↦ Sorted.sortedAt_of_centredAt hG hβ (S.good hB hβ) (S.centredAt hB hG hβ))
+    (fun _ hβ ↦ S.cohenAt hB hβ)
 
 end IsCodingSetup
 
