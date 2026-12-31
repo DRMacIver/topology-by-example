@@ -5496,6 +5496,11 @@ spaces, and selection and extension tests at the point at infinity.
 `Theorems/AlphaTwoRadialGroup` uses two countable neighbourhood tests to prove
 that every radial topological group is Fréchet–Urysohn or a P-space.
 
+The `Theorems/AlphaProductsLeading*` modules compare dense subspaces of
+countable powers of leading-index groups with their label powers. A ZFC
+example retains countable strong fan tightness in countable powers, while
+every dense subspace already fails α₄ and sequentiality in the square.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
