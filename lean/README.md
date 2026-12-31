@@ -3191,6 +3191,7 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
 - `TopologyByExample/Spaces/CompactLeafLimit.lean` adds a limit at infinity to the rational duplicate.
 - `TopologyByExample/Theorems/DispersionCompact.lean` proves focal point criteria for countable biconnected spaces.
 - `TopologyByExample/Theorems/DoubleLayer.lean`, `DoubleLayerCompact` and `DoubleLayerRegular` provide the two-sheet construction used in `DoubleLower`.
+- `TopologyByExample/Spaces/OrdinalTipTree.lean` defines a binary tree with branches indexed by the countable ordinals and the order topology on its tips. In `OrdinalTipTree/`, `Closed` shows that the tips and the rays are closed, `Levels` that all lower levels are finite, and `Bounds` that the tree has a countable dispersion set and is not contractible. `Maps` and `Radial` contract all maps from first-countable locally connected spaces, and `Weak` deduces that the tree is weakly contractible.
 - `TopologyByExample/Spaces/ShrinkingTreeWedge.lean` adds a convergent sequence to a union of trees of ultrafilter blocks.
 - `TopologyByExample/Spaces/ParityTree.lean` defines the parity tree. `ParityTreeBasis`, `ParityTreeLocal`, `ParityTreeLimits`, `ParityPath` and `ParityTreePoints` prove the neighbourhood, compactness, connectedness, coherence and path results.
 - `TopologyByExample/Spaces/RayTip.lean` adjoins a limit to the isolated vertices of a Khalimsky ray.

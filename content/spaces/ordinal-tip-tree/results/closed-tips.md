@@ -1,13 +1,15 @@
 ---
-name: The tips form a closed copy of the countable ordinals
+name: 'The tips form a closed copy of $\omega_1$ and the rays are closed arcs'
 status: lean
-lean: TopologyByExample.OrdinalTree.tip_closed
+lean: TopologyByExample.OrdinalTipTree.closed_copies
 order: 1
 ---
 ## Statement
 
-The map $E:\omega_1\to X$ in the [definition](../index.md)
-is a closed embedding. Each ray is a closed embedding as well.
+In the [binary tree with ordinal tips](../index.md), the map $E$ sending
+$\alpha<\omega_1$ to the tip of the ray $R_\alpha$ is a closed embedding of
+[$\omega_1$](../../omega-one/index.md) with its order topology. Each ray
+$R_\alpha:[0,1]\to X$ is a closed embedding as well.
 
 ## Proof
 

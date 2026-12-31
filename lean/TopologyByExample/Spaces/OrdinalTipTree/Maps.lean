@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.OrdinalTree.Levels
+public import TopologyByExample.Spaces.OrdinalTipTree.Levels
 
 /-!
 # Local behaviour of maps reaching the tips of the ordinal tree
@@ -18,7 +18,7 @@ public section
 
 open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.OrdinalTree
+namespace TopologyByExample.OrdinalTipTree
 
 noncomputable section
 
@@ -87,4 +87,4 @@ theorem near_ray [LocallyConnectedSpace Z] (hg : Continuous g) (ht : g t = tip a
 
 end
 
-end TopologyByExample.OrdinalTree
+end TopologyByExample.OrdinalTipTree

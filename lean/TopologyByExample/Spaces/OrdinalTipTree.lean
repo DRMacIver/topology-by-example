@@ -20,7 +20,7 @@ public section
 
 open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.OrdinalTree
+namespace TopologyByExample.OrdinalTipTree
 
 noncomputable section
 
@@ -53,6 +53,7 @@ def ray (a : OmegaOne) (s : I) : Space := ⟨pt (code a) s, (a, s), rfl⟩
 /-- Tips are labelled in ordinal order, independently of the branch coding. -/
 @[expose] def tip (a : OmegaOne) := ray a 1
 
+/-- The final topology for the rays and the ordinal copy of the tips. -/
 instance : TopologicalSpace Space :=
   TopologicalSpace.coinduced tip inferInstance ⊔
     ⨆ a, TopologicalSpace.coinduced (ray a) inferInstance
@@ -97,4 +98,4 @@ instance : Nontrivial Space :=
 
 end
 
-end TopologyByExample.OrdinalTree
+end TopologyByExample.OrdinalTipTree

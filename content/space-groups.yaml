@@ -127,7 +127,8 @@
            arens-fort-tagged-pairs, crowded-split-rows]
 - id: hedgehogs
   name: Hedgehogs and wedges
-  spaces: [post-office-metric, radial-metric, radial-interval, wheel-without-hub, circle-with-attached-lines, countable-bouquet-of-circles, sphere-necklace, compact-supercontinuum-star, uniform-corkscrew-cone, suslin-cantor-cone, cocountable-wedge, branch-hedgehog]
+  spaces: [post-office-metric, radial-metric, radial-interval, wheel-without-hub, circle-with-attached-lines, countable-bouquet-of-circles, sphere-necklace, compact-supercontinuum-star, uniform-corkscrew-cone, suslin-cantor-cone, cocountable-wedge, branch-hedgehog,
+           ordinal-tip-tree]
 - id: continua
   name: Plane continua and related spaces
   spaces: [fixed-point-pseudocircle, comb-space, topologists-sine-curve, closed-topologists-sine-curve,

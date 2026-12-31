@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.OrdinalTree.not_contractible
+lean: TopologyByExample.OrdinalTipTree.not_contractible
 ---
 ## Proof
 

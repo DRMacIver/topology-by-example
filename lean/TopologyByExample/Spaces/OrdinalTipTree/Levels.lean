@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.OrdinalTree.Closed
+public import TopologyByExample.Spaces.OrdinalTipTree.Closed
 
 /-!
 # The top level and finite lower levels of the ordinal tree
@@ -18,7 +18,7 @@ public section
 
 open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.OrdinalTree
+namespace TopologyByExample.OrdinalTipTree
 
 noncomputable section
 
@@ -90,4 +90,4 @@ theorem lower_finite {z : I} (hz : z ≠ 1) : {x | level x = z}.Finite := by
 
 end
 
-end TopologyByExample.OrdinalTree
+end TopologyByExample.OrdinalTipTree

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.OrdinalTree.Levels
+public import TopologyByExample.Spaces.OrdinalTipTree.Levels
 public import TopologyByExample.Theorems.OrdinalFibres
 public import TopologyByExample.Theorems.DispersionLevels
 public import Mathlib.Topology.Algebra.Module.Cardinality
@@ -21,7 +21,7 @@ public section
 
 open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.OrdinalTree
+namespace TopologyByExample.OrdinalTipTree
 
 noncomputable section
 
@@ -61,4 +61,4 @@ theorem not_contractible : ¬ContractibleSpace Space := by
 
 end
 
-end TopologyByExample.OrdinalTree
+end TopologyByExample.OrdinalTipTree

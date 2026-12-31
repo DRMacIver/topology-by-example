@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.OrdinalTree.dispersion
+lean: TopologyByExample.OrdinalTipTree.dispersion
 ---
 ## Proof
 

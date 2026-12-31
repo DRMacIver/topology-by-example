@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.OrdinalTree.stronglyKC
+lean: TopologyByExample.OrdinalTipTree.stronglyKC
 ---
 ## Proof
 

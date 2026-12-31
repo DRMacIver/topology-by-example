@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.OrdinalTree.Radial
+public import TopologyByExample.Spaces.OrdinalTipTree.Radial
 public import Mathlib.Analysis.Normed.Module.Normalize
 public import Mathlib.Analysis.Convex.PathConnected
 import all TopologyByExample.Theorems.LocalHomotopy
@@ -21,7 +21,7 @@ public section
 
 open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.OrdinalTree
+namespace TopologyByExample.OrdinalTipTree
 
 noncomputable section
 
@@ -57,4 +57,4 @@ theorem weakly_contractible : LocalHomotopy.WeakContractible Space := by
 
 end
 
-end TopologyByExample.OrdinalTree
+end TopologyByExample.OrdinalTipTree

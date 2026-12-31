@@ -6,8 +6,8 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
-  type: TopologyByExample.OrdinalTree.Space
-  module: TopologyByExample.Spaces.OrdinalTree
+  type: TopologyByExample.OrdinalTipTree.Space
+  module: TopologyByExample.Spaces.OrdinalTipTree.Profile
 forms:
   subject: the binary tree with ordinal tips
 ---
@@ -39,4 +39,5 @@ precomposition with every map from a locally connected first-countable
 space. Thus the tree is [weakly contractible](weakly-contractible.md),
 hence [simply connected](../../theorems/weakly-contractible-implies-simply-connected.md).
 A [global contraction](contractible.md) would have to move a whole
-tail of the tips at once, which is impossible.
+tail of the tips at once, which is impossible. So the tree is weakly
+contractible but not contractible.

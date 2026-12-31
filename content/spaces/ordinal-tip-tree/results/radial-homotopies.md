@@ -1,14 +1,15 @@
 ---
-name: Radial contraction of maps into the tree
+name: 'Maps from first-countable locally connected spaces into the tree are null-homotopic'
 status: lean
-lean: TopologyByExample.OrdinalTree.nullhomotopic
+lean: TopologyByExample.OrdinalTipTree.nullhomotopic
 order: 2
 ---
 ## Statement
 
-For every first-countable locally connected space $Z$, each continuous
-map $g:Z\to X$ to the [binary tree with ordinal tips](../index.md) is
-null-homotopic.
+Let $X$ be the [binary tree with ordinal tips](../index.md) and let $Z$ be a
+[first countable](../../../properties/first-countable.md)
+[locally connected](../../../properties/locally-connected.md) space. Every
+continuous map $g:Z\to X$ is homotopic to a constant map.
 
 ## Proof
 

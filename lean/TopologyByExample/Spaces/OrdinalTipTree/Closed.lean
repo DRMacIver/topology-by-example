@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.OrdinalTree
+public import TopologyByExample.Spaces.OrdinalTipTree
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.SparseTwin006
 public import TopologyByExample.Theorems.DowkerTransfers
@@ -23,7 +23,7 @@ public section
 
 open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.OrdinalTree
+namespace TopologyByExample.OrdinalTipTree
 
 noncomputable section
 
@@ -52,6 +52,10 @@ theorem ray_closed (a : OmegaOne) : IsClosedEmbedding (ray a) := by
       simp only [mem_preimage, mem_image, ray_eq_iff, pt_eq_iff]
     rw [eq]
     exact (hA.isCompact.image (cpt a)).isClosed.preimage (cpt b)
+
+/-- The tips are a closed copy of the countable ordinals, and every ray is a closed arc. -/
+theorem closed_copies : IsClosedEmbedding tip ∧ ∀ a, IsClosedEmbedding (ray a) :=
+  ⟨tip_closed, ray_closed⟩
 
 /-- Closedness can be tested in the closed first-countable Hausdorff pieces. -/
 theorem stronglyKC : StronglyKCSpace Space := by
@@ -82,4 +86,4 @@ instance : T1Space Space := by
 
 end
 
-end TopologyByExample.OrdinalTree
+end TopologyByExample.OrdinalTipTree

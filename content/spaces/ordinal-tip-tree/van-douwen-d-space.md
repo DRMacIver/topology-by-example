@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.OrdinalTree.not_vanDouwen
+lean: TopologyByExample.OrdinalTipTree.not_vanDouwen
 ---
 ## Proof
 

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.OrdinalTree.Maps
+public import TopologyByExample.Spaces.OrdinalTipTree.Maps
 public import TopologyByExample.Theorems.LocalHomotopy
 
 /-!
@@ -19,7 +19,7 @@ public section
 
 open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.OrdinalTree
+namespace TopologyByExample.OrdinalTipTree
 
 noncomputable section
 
@@ -34,7 +34,7 @@ theorem start (a : OmegaOne) : ray a 0 = root :=
 
 /-- Radial expansion, continuous in time for each point. -/
 def radial (x : Space) : C(I, Space) :=
-  ⟨fun s ↦ ray (branch x) (level x * s), (OrdinalTree.continuous_ray _).comp
+  ⟨fun s ↦ ray (branch x) (level x * s), (OrdinalTipTree.continuous_ray _).comp
     (continuous_const.mul continuous_id)⟩
 
 theorem radial_ray (a : OmegaOne) (t s : I) : radial (ray a t) s = ray a (t * s) := by
@@ -43,7 +43,7 @@ theorem radial_ray (a : OmegaOne) (t s : I) : radial (ray a t) s = ray a (t * s)
   exact mul_le_of_le_one_right (level _).property.1 s.property.2
 
 theorem radial_on_ray (a : OmegaOne) : Continuous (radial ∘ ray a) := by
-  let k : C(I × I, Space) := ⟨fun u ↦ ray a (u.1 * u.2), (OrdinalTree.continuous_ray _).comp
+  let k : C(I × I, Space) := ⟨fun u ↦ ray a (u.1 * u.2), (OrdinalTipTree.continuous_ray _).comp
     (continuous_fst.mul continuous_snd)⟩
   have eq : radial ∘ ray a = k.curry := funext fun t ↦ ContinuousMap.ext fun s ↦ radial_ray a t s
   exact eq.symm ▸ k.curry.continuous
@@ -55,8 +55,8 @@ theorem radial_below {x : Space} (h : x ∉ range tip) : ContinuousAt radial x :
   have H : IsOpen ((range tip)ᶜ ∩ radial ⁻¹' U) := by
     refine (isOpen_iff _).mpr ⟨?_, fun a ↦ ?_⟩
     · simp
-    · exact (tip_closed.isClosed_range.isOpen_compl.preimage (OrdinalTree.continuous_ray a)).inter
-        (ho.preimage (radial_on_ray a))
+    · exact (tip_closed.isClosed_range.isOpen_compl.preimage
+        (OrdinalTipTree.continuous_ray a)).inter (ho.preimage (radial_on_ray a))
   exact mem_of_superset (H.mem_nhds ⟨h, hm⟩) fun y hy ↦ hu hy.2
 
 variable {Z : Type*} [TopologicalSpace Z] [FirstCountableTopology Z] [LocallyConnectedSpace Z]
@@ -87,4 +87,4 @@ theorem nullhomotopic (f : C(Z, Space)) : f.Nullhomotopic := by
 
 end
 
-end TopologyByExample.OrdinalTree
+end TopologyByExample.OrdinalTipTree
