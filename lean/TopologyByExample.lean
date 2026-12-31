@@ -10328,9 +10328,9 @@ public import TopologyByExample.Spaces.CodedPoints
 public import TopologyByExample.Operators.MaximalIdealProfiles
 public import TopologyByExample.Operators.MaximalIdealRefinement
 public import TopologyByExample.Operators.WidelyConnectedRefinements
+public import TopologyByExample.Spaces.BridgedRealLines
 public import TopologyByExample.Spaces.BucketHandleRefinements
 public import TopologyByExample.Spaces.BucketHandleTower
-public import TopologyByExample.Spaces.BridgedRealLines
 public import TopologyByExample.Spaces.CantorTreeRefinement
 public import TopologyByExample.Spaces.FrontierSpaces
 public import TopologyByExample.Spaces.FrontierSpaces2

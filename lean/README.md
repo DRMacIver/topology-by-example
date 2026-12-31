@@ -6722,3 +6722,23 @@ sequences in its complement and study self-maps of connected spaces.
   integral and rational homology but has no homotopy left inverse.
   `Spaces/LongRaySphere` gives half-space charts on the product of the three-sphere
   and the long ray.
+- `Spaces/BridgedRealLines` joins copies of the real line by bridge points and gives three
+  non-Hausdorff examples with charts in the line.
+- `Spaces/FrontierSpaces` treats large Cantor cubes, `[0, 1]^ω₁` and a large sum of
+  spheres. `FrontierSpaces2` treats left rays, a Fortissimo space with two limit points,
+  cofinite extensions and a half-line with countably many origins. `FrontierSpaces3`
+  treats branching lines and the plane with two origins, `FrontierSpaces4` a punctured
+  gated continuum, finite indiscrete fibres, ordered spaces and a Niemytzki fan, and
+  `FrontierSpaces5` products, Σ-products and cones.
+- `Theorems/FrontierTheorems1` to `FrontierTheorems10` prove implications between
+  properties.
+  - `1` to `3` concern order, convergence, local charts, covering dimension and local
+    metrizability of ordered spaces.
+  - `4` to `6` concern local finiteness, Kolmogorov quotients, rigidity, finite
+    Cantor–Bendixson rank and local paths in topological groups.
+  - `7` and `8` concern F-spaces, pseudocompact groups, fan tightness, dispersion sets and
+    homeomorphism groups of spaces with half-space charts.
+  - `9` and `10` concern cardinal bounds, CW-complexes, local homogeneity, `k`-networks and
+    countable dense homogeneity.
+- `Theorems/SymmetricSquareFixedPoints` gives a ten-point T₀ space with the fixed point
+  property whose symmetric square has a fixed-point-free self-map.
