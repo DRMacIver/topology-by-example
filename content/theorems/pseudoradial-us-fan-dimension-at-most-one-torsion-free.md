@@ -1,5 +1,5 @@
 ---
-name: 'Torsion-free fundamental groups for pseudoradial spaces with unique limits and fan tightness of dimension at most one'
+name: 'Torsion-free fundamental groups for pseudoradial spaces of dimension at most one with unique sequential limits and countable fan tightness'
 kind: implication
 hypotheses: [dim-at-most-one, pseudoradial, countable-fan-tightness, unique-sequential-limits]
 conclusion: torsion-free-fundamental-group

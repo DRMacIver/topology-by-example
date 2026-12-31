@@ -1,5 +1,5 @@
 ---
-name: 'Finite generation of homology for coherent well-filtered $R_0$ spaces with pseudoradiality and fan tightness of dimension at most one'
+name: 'From finitely generated fundamental groups to finitely generated homology for coherent well-filtered $R_0$ spaces of dimension at most one with pseudoradiality and countable fan tightness'
 kind: implication
 hypotheses: [dim-at-most-one, r0, well-filtered, coherent, pseudoradial, countable-fan-tightness, path-connected, finitely-generated-fundamental-group]
 conclusion: finitely-generated-homology

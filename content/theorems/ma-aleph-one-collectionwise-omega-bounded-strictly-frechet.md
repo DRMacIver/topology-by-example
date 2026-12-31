@@ -1,5 +1,5 @@
 ---
-name: 'Strict Fréchet selection in $\omega$-bounded spaces of countable tightness under $\mathsf{MA}(\aleph_1)$'
+name: 'Strict Fréchet selection under $\mathsf{MA}(\aleph_1)$ for hereditarily collectionwise normal $R_1$ spaces that are $\omega$-bounded with countable tightness'
 kind: implication
 hypotheses: [r1, hereditarily-collectionwise-normal, omega-bounded, countable-tightness]
 conclusion: strictly-frechet-urysohn

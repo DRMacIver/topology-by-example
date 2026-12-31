@@ -1,5 +1,5 @@
 ---
-name: 'Torsion-free integral homology for coherent well-filtered $R_0$ spaces with pseudoradiality and fan tightness of dimension at most one'
+name: 'Torsion-free integral homology for coherent well-filtered $R_0$ spaces of dimension at most one with pseudoradiality and countable fan tightness'
 kind: implication
 hypotheses: [dim-at-most-one, r0, well-filtered, coherent, pseudoradial, countable-fan-tightness]
 conclusion: torsion-free-homology

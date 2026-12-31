@@ -1,5 +1,5 @@
 ---
-name: 'Strict Fréchet selection at countable tightness and pointwise countable type under $\mathsf{MA}(\aleph_1)$'
+name: 'Strict Fréchet selection under $\mathsf{MA}(\aleph_1)$ for hereditarily collectionwise normal $R_1$ spaces of pointwise countable type with countable tightness'
 kind: implication
 hypotheses: [r1, hereditarily-collectionwise-normal, pointwise-countable-type, countable-tightness]
 conclusion: strictly-frechet-urysohn

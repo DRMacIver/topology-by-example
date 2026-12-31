@@ -1,5 +1,5 @@
 ---
-name: 'Fréchet selection in sequential hereditarily Lindelöf locally Hausdorff spaces'
+name: 'Fréchet selection from countable fan tightness in sequential hereditarily Lindelöf locally Hausdorff spaces'
 kind: implication
 hypotheses: [countable-fan-tightness, sequential, hereditarily-lindelof, locally-hausdorff]
 conclusion: frechet-urysohn

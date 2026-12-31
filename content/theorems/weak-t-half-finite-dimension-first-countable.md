@@ -1,5 +1,5 @@
 ---
-name: 'First countability from weak first countability in finite-dimensional $T_{1/2}$ spaces'
+name: 'First countability from weak first countability in finite-dimensional $T_{1/2}$ Fréchet–Urysohn spaces'
 kind: implication
 hypotheses: [weakly-first-countable, t-half, finite-dimensional, frechet-urysohn]
 conclusion: first-countable

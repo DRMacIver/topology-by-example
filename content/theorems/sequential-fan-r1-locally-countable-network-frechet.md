@@ -1,5 +1,5 @@
 ---
-name: 'Fréchet selection in sequential $R_1$ spaces locally having a countable network'
+name: 'Fréchet selection from countable fan tightness in sequential $R_1$ spaces locally having a countable network'
 kind: implication
 hypotheses: [countable-fan-tightness, sequential, locally-countable-network, r1]
 conclusion: frechet-urysohn

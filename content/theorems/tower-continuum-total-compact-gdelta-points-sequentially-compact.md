@@ -1,5 +1,5 @@
 ---
-name: 'Sequential compactness with $G_\delta$ points under $\mathfrak t=\mathfrak c$'
+name: 'Sequential compactness of totally countably compact spaces with $G_\delta$ points under $\mathfrak t=\mathfrak c$'
 kind: implication
 hypotheses: [totally-countably-compact, gdelta-points]
 conclusion: sequentially-compact

@@ -1,5 +1,5 @@
 ---
-name: 'Core-compact completely normal $\sigma$-discrete spaces have $\alpha_1$ without uncountable $Q$-sets'
+name: 'Core-compact completely normal $\sigma$-discrete $T_1$ spaces have $\alpha_1$ without uncountable $Q$-sets'
 kind: implication
 hypotheses: [completely-normal, t1, sigma-discrete, core-compact]
 conclusion: alpha-1

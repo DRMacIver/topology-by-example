@@ -1,5 +1,5 @@
 ---
-name: 'First countability from weak first countability in well-filtered hereditarily paracompact $T_{1/2}$ spaces'
+name: 'First countability from weak first countability in well-filtered hereditarily paracompact $T_{1/2}$ Fréchet–Urysohn spaces'
 kind: implication
 hypotheses: [weakly-first-countable, t-half, well-filtered, hereditarily-paracompact, frechet-urysohn]
 conclusion: first-countable

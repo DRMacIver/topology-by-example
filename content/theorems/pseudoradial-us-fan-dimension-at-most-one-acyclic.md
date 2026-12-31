@@ -1,5 +1,5 @@
 ---
-name: 'Acyclicity from trivial first homology for pseudoradial spaces with unique limits and fan tightness of dimension at most one'
+name: 'Acyclicity from trivial first homology for pseudoradial spaces of dimension at most one with unique sequential limits and countable fan tightness'
 kind: implication
 hypotheses: [dim-at-most-one, pseudoradial, countable-fan-tightness, unique-sequential-limits, path-connected, trivial-first-homology, ~empty-space-property]
 conclusion: acyclic

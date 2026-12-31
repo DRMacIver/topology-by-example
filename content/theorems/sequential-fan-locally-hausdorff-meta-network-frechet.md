@@ -1,5 +1,5 @@
 ---
-name: 'Fréchet selection in meta-Lindelöf locally Hausdorff spaces with a $\sigma$-locally finite network'
+name: 'Fréchet selection from countable fan tightness in sequential meta-Lindelöf locally Hausdorff spaces with a $\sigma$-locally finite network'
 kind: implication
 hypotheses: [countable-fan-tightness, sequential, meta-lindelof, sigma-locally-finite-network, locally-hausdorff]
 conclusion: frechet-urysohn

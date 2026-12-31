@@ -1,5 +1,5 @@
 ---
-name: 'Open orbits and coherence give $\alpha_1$ with a countable dispersion set and weak bases'
+name: 'Open orbits and coherence upgrade $\alpha_4$ to $\alpha_1$ with a countable dispersion set and weak bases'
 kind: implication
 hypotheses: [open-orbits, has-countable-dispersion-set, weakly-first-countable, alpha-4, coherent]
 conclusion: alpha-1

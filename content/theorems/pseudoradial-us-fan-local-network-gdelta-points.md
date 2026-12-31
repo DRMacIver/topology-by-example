@@ -1,5 +1,5 @@
 ---
-name: '$G_\delta$ points in pseudoradial spaces with unique limits with fan tightness and local countable networks'
+name: '$G_\delta$ points in pseudoradial spaces with unique sequential limits, countable fan tightness and local countable networks'
 kind: implication
 hypotheses: [pseudoradial, unique-sequential-limits, countable-fan-tightness, locally-countable-network]
 conclusion: gdelta-points

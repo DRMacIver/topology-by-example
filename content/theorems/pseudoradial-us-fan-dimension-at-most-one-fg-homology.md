@@ -1,5 +1,5 @@
 ---
-name: 'Finite generation of homology for pseudoradial spaces with unique limits and fan tightness of dimension at most one'
+name: 'From finitely generated fundamental groups to finitely generated homology for pseudoradial spaces of dimension at most one with unique sequential limits and countable fan tightness'
 kind: implication
 hypotheses: [dim-at-most-one, pseudoradial, countable-fan-tightness, unique-sequential-limits, path-connected, finitely-generated-fundamental-group]
 conclusion: finitely-generated-homology

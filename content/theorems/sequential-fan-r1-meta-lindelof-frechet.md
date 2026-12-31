@@ -1,5 +1,5 @@
 ---
-name: 'Fréchet selection in sequential meta-Lindelöf $R_1$ $G_\delta$ spaces'
+name: 'Fréchet selection from countable fan tightness in sequential meta-Lindelöf $R_1$ $G_\delta$ spaces'
 kind: implication
 hypotheses: [countable-fan-tightness, sequential, meta-lindelof, gdelta-space, r1]
 conclusion: frechet-urysohn

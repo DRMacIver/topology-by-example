@@ -1,5 +1,5 @@
 ---
-name: 'Fréchet selection in sequential locally Hausdorff spaces locally having a countable network'
+name: 'Fréchet selection from countable fan tightness in sequential locally Hausdorff spaces locally having a countable network'
 kind: implication
 hypotheses: [countable-fan-tightness, sequential, locally-countable-network, locally-hausdorff]
 conclusion: frechet-urysohn

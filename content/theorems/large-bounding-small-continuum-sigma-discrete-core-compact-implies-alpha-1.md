@@ -1,5 +1,5 @@
 ---
-name: 'Core-compact completely normal $\sigma$-discrete spaces have $\alpha_1$ under $\aleph_1<\mathfrak b\le\mathfrak c\le\aleph_2$'
+name: 'Core-compact completely normal $\sigma$-discrete $T_1$ spaces have $\alpha_1$ under $\aleph_1<\mathfrak b\le\mathfrak c\le\aleph_2$'
 kind: implication
 hypotheses: [completely-normal, t1, sigma-discrete, core-compact]
 conclusion: alpha-1

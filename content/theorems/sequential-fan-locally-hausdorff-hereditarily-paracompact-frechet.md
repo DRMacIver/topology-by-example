@@ -1,5 +1,5 @@
 ---
-name: 'Fréchet selection in sequential hereditarily paracompact locally Hausdorff spaces'
+name: 'Fréchet selection from countable fan tightness in sequential hereditarily paracompact locally Hausdorff spaces'
 kind: implication
 hypotheses: [countable-fan-tightness, sequential, hereditarily-paracompact, locally-hausdorff]
 conclusion: frechet-urysohn

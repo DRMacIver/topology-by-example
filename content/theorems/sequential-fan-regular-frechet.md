@@ -1,5 +1,5 @@
 ---
-name: 'Fréchet selection in regular sequential $G_\delta$ spaces'
+name: 'Fréchet selection from countable fan tightness in regular sequential $G_\delta$ spaces'
 kind: implication
 hypotheses: [countable-fan-tightness, sequential, regular, gdelta-space]
 conclusion: frechet-urysohn

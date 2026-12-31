@@ -1,5 +1,5 @@
 ---
-name: 'A $G_\delta$ diagonal for pseudoradial spaces with unique limits with compact neighbourhood closures'
+name: 'A $G_\delta$ diagonal for pseudoradial spaces with unique sequential limits, countable fan tightness, a σ-locally finite network and compact neighbourhood closures'
 kind: implication
 hypotheses: [pseudoradial, unique-sequential-limits, countable-fan-tightness, sigma-locally-finite-network, locally-relatively-compact]
 conclusion: gdelta-diagonal
