@@ -16,8 +16,11 @@ pytestmark = pytest.mark.skipif(
 )
 
 
-def test_reject_bad_proofs_without_poisoning_the_next_record():
+def test_reject_bad_proofs_without_poisoning_the_next_record(capfd):
     checks = [
+        # The argument suggestion uses offsets into the proof. In the JSON
+        # those offsets land in the middle of multibyte characters in the label.
+        claim("π" * 26, [], "True ∧ True", "And.intro (typo := True.intro) True.intro"),
         claim("wrong", [], "False", "True.intro"),
         claim("incomplete", [], "False", "by sorry"),
         claim("missing", [], None, "NoSuchDeclaration"),
@@ -27,6 +30,9 @@ def test_reject_bad_proofs_without_poisoning_the_next_record():
     assert run_checks(checks, [MODULE], "probe") == {"ok": None}
     with pytest.raises(subprocess.CalledProcessError):
         run_checks(checks, [MODULE])
+    diagnostics = capfd.readouterr().err
+    assert "Invalid argument name" in diagnostics
+    assert "PANIC" not in diagnostics
 
 
 def test_award_rejects_wrong_side():
