@@ -7,8 +7,7 @@ module
 
 public import TopologyByExample.Theorems.AlphaAnalyticTests
 public import TopologyByExample.Theorems.AlphaTestBase
-import all TopologyByExample.Theorems.AlphaCountableTests
-import all TopologyByExample.Theorems.AlphaProperties
+import all TopologyByExample.Theorems.AlphaAnalyticTests
 import all TopologyByExample.Theorems.AlphaInjection
 
 /-!
@@ -80,49 +79,53 @@ theorem analytic_openCodes_of_first [FirstCountableTopology X] (f : ℕ → X) :
   rw [he]
   exact AnalyticSet.iInter fun i ↦ AnalyticSet.iUnion fun j ↦ (hc i j).analyticSet
 
+/-- Traces missing a neighbourhood can be coded by a closed incidence
+condition, as long as the support includes the limit. -/
+theorem analytic_avoidingFamily_of_openCodes
+    (hx : x ∈ range f) (ha : AnalyticSet (openCodes f)) :
+    AnalyticSet (codes (avoidingFamily x f)) := by
+  classical
+  obtain ⟨i, rfl⟩ := hx
+  obtain ⟨P, t, hp, g, hg, he⟩ := analyticSet_iff_exists_polishSpace_range.mp ha
+  have : PolishSpace (ℕ → Bool) := {}
+  let K : Set ((ℕ → Bool) × P) :=
+    {z | g z.2 i = true} ∩ ⋂ j, ({z | z.1 j = true} ∩ {z | g z.2 j = true})ᶜ
+  have hK : IsClosed K := by
+    refine (isClosed_eq (((continuous_apply i).comp hg).comp continuous_snd)
+      continuous_const).inter (isClosed_iInter fun j ↦ IsOpen.isClosed_compl ?_)
+    exact ((isOpen_discrete ({true} : Set Bool)).preimage
+      ((continuous_apply j).comp
+        (show Continuous (Prod.fst : (ℕ → Bool) × P → ℕ → Bool) from continuous_fst))).inter
+      ((isOpen_discrete ({true} : Set Bool)).preimage
+        (((continuous_apply j).comp hg).comp continuous_snd))
+  have hk : Prod.fst '' K = TallIdeal.codes (avoidingFamily (f i) f) := by
+    ext z
+    constructor
+    · rintro ⟨⟨z, p⟩, ⟨hi, h⟩, rfl⟩
+      obtain ⟨V, hv, hv'⟩ : ∃ V : Set X, IsOpen V ∧ decode (g p) = f ⁻¹' V :=
+        he.subset (mem_range_self p)
+      exact ⟨V, hv.mem_nhds (hv'.subset hi),
+        fun j hj hm ↦ mem_iInter.mp h j ⟨hj, hv'.symm.subset hm⟩⟩
+    rintro ⟨U, hu, hn⟩
+    obtain ⟨V, hv, ho, hxv⟩ := mem_nhds_iff.mp hu
+    let w (n) := decide (f n ∈ V)
+    have hw : decode w = f ⁻¹' V := by
+      ext n
+      simp only [decode, mem_ofPred, w, decide_eq_true_eq, mem_preimage]
+    obtain ⟨p, hp⟩ := he.symm.subset ⟨V, ho, hw⟩
+    have he' : decode (g p) = f ⁻¹' V := (congrArg decode hp).trans hw
+    exact ⟨(z, p), ⟨he'.symm.subset hxv, mem_iInter.mpr fun j hj ↦
+      hn j hj.1 (hv (he'.subset hj.2))⟩, rfl⟩
+  rw [← hk]
+  exact hK.analyticSet.image_of_continuous continuous_fst
+
 /-- On a space with an analytic topology, α₂ at a point implies countable
 control of the converging sets at that point. -/
 theorem Selects.countablyTested_of_analytic_opens (h : Selects .two x) (hf : Surjective f)
     (ha : AnalyticSet (openCodes f)) : CountablyTested x univ := by
-  obtain ⟨i, hi⟩ := hf x
-  obtain ⟨P, t, hp, g, hg, he⟩ := analyticSet_iff_exists_polishSpace_range.mp ha
-  let K := {p : P | g p i = true}
-  have hK : IsClosed K := isClosed_eq ((continuous_apply i).comp hg) continuous_const
-  have : PolishSpace K := hK.polishSpace
-  have hex (p : K) : ∃ U, IsOpen U ∧ decode (g p.val) = f ⁻¹' U :=
-    he.subset (mem_range_self p.val)
-  choose U hu hU using hex
-  have hx (p : K) : x ∈ U p := hi ▸ (show f i ∈ U p from (hU p).subset p.property)
-  let B (p : K) := (U p)ᶜ
-  have ht : TestedBy x univ B := by
-    refine fun A _ ↦ ⟨fun hl p ↦ hl _ ((hu p).mem_nhds (hx p)), fun ht W hw ↦ ?_⟩
-    obtain ⟨V, hv, ho, hxv⟩ := mem_nhds_iff.mp hw
-    let z (n) := @decide (f n ∈ V) (Classical.propDecidable _)
-    have hz : decode z = f ⁻¹' V := by
-      ext n
-      simp only [decode, mem_ofPred, z, decide_eq_true_eq, mem_preimage]
-    obtain ⟨p, he⟩ := he.symm.subset ⟨V, ho, hz⟩
-    have hpk : p ∈ K := by
-      change i ∈ decode (g p)
-      rw [he, hz]
-      exact show f i ∈ V from hi.symm ▸ hxv
-    let q : K := ⟨p, hpk⟩
-    have eq : U q = V := by
-      apply (preimage_injective.mpr hf)
-      exact (hU q).symm.trans ((congrArg decode he).trans hz)
-    exact (ht q).subset fun _ h ↦ ⟨h.1, fun hu ↦ h.2 (hv (eq ▸ hu))⟩
-  refine (h.on univ).countablyTested_of_tests (fun A hA ↦ by
-    have : PolishSpace A := hA.polishSpace
-    infer_instance) ht ?_
-  intro z _
-  obtain ⟨j, rfl⟩ := hf z
-  have ho : IsOpen {p : K | g p.val j ≠ true} :=
-    (isClosed_eq (((continuous_apply j).comp hg).comp continuous_subtypeVal)
-      continuous_const).isOpen_compl
-  convert ho using 1
-  ext p
-  change (j ∉ f ⁻¹' U p) ↔ (j ∉ decode (g p.val))
-  rw [hU]
+  have he := (h.on _).countablyTested_of_analytic
+    (Or.inr (analytic_avoidingFamily_of_openCodes (hf x) ha))
+  rwa [hf.range_eq] at he
 
 /-- In a countable Fréchet–Urysohn α₂ space the analytic topologies
 are exactly the second countable ones. -/

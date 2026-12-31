@@ -89,11 +89,12 @@ theorem testedBy_avoidingFamily (x : X) (f : ℕ → X) :
   obtain ⟨i, rfl⟩ := ha hz.1
   exact ⟨i, hz.2, rfl⟩
 
-/-- Any analytic family of tests detecting convergence suffices.
-The family may be much smaller than all neighbourhood complements. -/
-theorem SelectsOn.countablyTested_of_analytic_tests (h : SelectsOn .two x (range f))
+/-- Parametrize analytic tests by a Polish space. -/
+theorem Tests.negative_family
     (ht : TestedBy x (range f) (fun I : J ↦ f '' I.val))
-    (ha : AnalyticSet (codes J)) : CountablyTested x (range f) := by
+    (ha : AnalyticSet (codes J)) :
+    ∃ (P : Type) (_ : TopologicalSpace P) (_ : PolishSpace P) (B : P → Set X),
+      (∀ z, IsOpen {p | z ∈ B p}) ∧ TestedBy x (range f) B := by
   obtain ⟨P, t, hp, B, ho, he⟩ := Tests.analytic_family f ha
   have hb : TestedBy x (range f) B := by
     intro A hA
@@ -108,17 +109,15 @@ theorem SelectsOn.countablyTested_of_analytic_tests (h : SelectsOn .two x (range
     change (A ∩ (f '' I.val)).Finite
     rw [← hp]
     exact g p
-  exact h.countablyTested_of_tests (fun K hk ↦ by
-    have : PolishSpace K := hk.polishSpace
-    infer_instance) hb (fun z _ ↦ ho z)
+  exact ⟨P, t, hp, B, ho, hb⟩
 
-/-- Analyticity of the converging family itself also suffices. -/
-theorem SelectsOn.countablyTested_of_analytic_convergence (h : SelectsOn .two x (range f))
-    (ha : AnalyticSet (codes (convergingFamily x f))) : CountablyTested x (range f) := by
+/-- A Polish parametrization of a cofinal family of converging sets. -/
+theorem Tests.positive_family (ha : AnalyticSet (codes (convergingFamily x f))) :
+    ∃ (P : Type) (_ : TopologicalSpace P) (_ : PolishSpace P) (B : P → Set X),
+      (∀ z, IsOpen {p | z ∈ B p}) ∧ (∀ p, Converges x (B p)) ∧
+      ∀ A ⊆ range f, Converges x A → ∃ p, A ⊆ B p := by
   obtain ⟨P, t, hp, B, ho, he⟩ := Tests.analytic_family f ha
-  refine h.countablyTested_of_positive (fun K hk ↦ by
-    have : PolishSpace K := hk.polishSpace
-    infer_instance) (B := B) (fun z _ ↦ ho z) (fun p ↦ ?_) (fun A hA _ hl ↦ ?_)
+  refine ⟨P, t, hp, B, ho, fun p ↦ ?_, fun A hA hl ↦ ?_⟩
   · obtain ⟨I, hi, he⟩ := he.subset (mem_range_self p)
     rw [← he]
     exact hi
@@ -126,6 +125,24 @@ theorem SelectsOn.countablyTested_of_analytic_convergence (h : SelectsOn .two x 
   have hm : f ⁻¹' A ∈ convergingFamily x f := show Converges x (f '' (f ⁻¹' A)) from him.symm ▸ hl
   obtain ⟨p, hp⟩ := he.symm.subset ⟨_, hm, him⟩
   exact ⟨p, hp.symm.subset⟩
+
+/-- Any analytic family of tests detecting convergence suffices.
+The family may be much smaller than all neighbourhood complements. -/
+theorem SelectsOn.countablyTested_of_analytic_tests (h : SelectsOn .two x (range f))
+    (ht : TestedBy x (range f) (fun I : J ↦ f '' I.val))
+    (ha : AnalyticSet (codes J)) : CountablyTested x (range f) := by
+  obtain ⟨P, t, hp, B, ho, hb⟩ := Tests.negative_family ht ha
+  exact h.countablyTested_of_tests (fun K hk ↦ by
+    have : PolishSpace K := hk.polishSpace
+    infer_instance) hb (fun z _ ↦ ho z)
+
+/-- Analyticity of the converging family itself also suffices. -/
+theorem SelectsOn.countablyTested_of_analytic_convergence (h : SelectsOn .two x (range f))
+    (ha : AnalyticSet (codes (convergingFamily x f))) : CountablyTested x (range f) := by
+  obtain ⟨P, t, hp, B, ho, hb, hc⟩ := Tests.positive_family ha
+  exact h.countablyTested_of_positive (fun K hk ↦ by
+    have : PolishSpace K := hk.polishSpace
+    infer_instance) (B := B) (fun z _ ↦ ho z) hb (fun A hA _ hl ↦ hc A hA hl)
 
 /-- Either positive or negative analytic data turns α₂ into countable control. -/
 theorem SelectsOn.countablyTested_of_analytic (h : SelectsOn .two x (range f))
