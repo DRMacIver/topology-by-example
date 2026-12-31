@@ -87,7 +87,7 @@ theorem closed_discrete_relations (S : Set Branch) (r s : Free) :
     obtain ⟨n, hn, hn'⟩ := Ultrafilter.nonempty_of_mem hm
     change n % 2 = a at hn
     change n % 2 = b at hn'
-    exact if_pos (hn.symm.trans hn')
+    exact ite_eq_left (hn.symm.trans hn')
   refine ⟨d, by unfold d; split <;> decide, heq, fun k ↦ ⟨closed_relation S r s d k, ?_⟩⟩
   let A := {n : ℕ | n % 2 = a} ∩ Ici (k + d)
   let B := {n : ℕ | n % 2 = b} ∩ Ici k
