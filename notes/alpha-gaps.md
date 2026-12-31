@@ -95,6 +95,38 @@ holds after integrating `dffd78b28e`. These comparisons concern the
 known implications. They give no way to change an actual space from
 one gap to another.
 
+### Comparison with the integrated base
+
+The [snapshot](../data/bounds-history/snapshots.yaml) at `432f7a86a`
+records the bounds for the base integrated here. Its successor
+`dffd78b28e` added just the snapshot. On this base the 130-property
+ZFC count falls from **20,383,421,475,615** to **19,942,478,201,882**,
+a reduction of **440,943,273,733**. In the order $\alpha_2$, gap 3,
+gap 4 and $\neg\alpha_4$, the four disjoint counts are 5,327,769,404,617,
+4,791,434,584,715, 4,788,314,072,555 and 5,034,960,139,995.
+
+The four gaps on the full projection now contain **558,356,679,180,865,436**
+assignments in total. The third and fourth differ in size by
+3,244,593,678,476. Here are the integrated counts in chain order.
+
+| Band | Profiles on 273 properties |
+|---|---:|
+| $\alpha_1$ | 155,759,081,733,804,554 |
+| Gap 1 | 139,573,534,904,681,248 |
+| Gap 2 | 139,595,462,956,620,888 |
+| Gap 3 | 139,595,462,956,620,888 |
+| Gap 4 | 139,592,218,362,942,412 |
+| $\neg\alpha_4$ | 142,828,070,266,981,400 |
+| **Total** | **856,943,831,181,651,390** |
+
+The integrated theory implies the projected clauses at `f15032fcf3`.
+This was checked by SAT with identical property numbering. The counts
+use the exclusions from 255 additional projected clauses, counting
+the equal middle bands once and copying the result.
+The decrease from the snapshot's 879,076,205,552,243,061 is
+**22,132,374,370,591,671**. This comparison allows for overlap
+with the intervening changes to the base branch.
+
 ### Reproduction
 
 Run `uv run --with pyganak python notes/alpha-gaps.py` for the
