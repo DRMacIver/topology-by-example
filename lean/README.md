@@ -5613,6 +5613,12 @@ pseudoradial spaces via the Kolmogorov quotient.
 Σ-spaces by counting indistinguishability classes. The compact subset
 bound in `LindelofSigmaBounds` works without separation hypotheses.
 
+`Theorems/SequentialCore` controls specialisations of terms of convergent
+sequences in the core of a decreasing closed family. In dimension at most
+one, `Theorems/SequentialOrderTwo` obtains partial lifts of the fundamental
+groups from compact point closures and the local path condition. The
+parameter spaces of the finite relations are compact and sequential.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

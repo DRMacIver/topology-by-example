@@ -7320,6 +7320,7 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.SequentialOrderTwo
 public import TopologyByExample.Theorems.LindelofSigmaQuotient
 public import TopologyByExample.Theorems.FanQuotientClosures
 public import TopologyByExample.Theorems.AlphaScatteredTests

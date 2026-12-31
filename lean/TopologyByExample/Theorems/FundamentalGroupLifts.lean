@@ -12,7 +12,7 @@ import all TopologyByExample.Theorems.DimensionSheets
 import TopologyByExample.Theorems.PathDevelopment
 import TopologyByExample.Theorems.PathDevelopmentTrans
 import TopologyByExample.Theorems.PathDevelopmentHomotopy
-import TopologyByExample.Theorems.FundamentalGroupSupports
+public import TopologyByExample.Theorems.FundamentalGroupSupports
 import TopologyByExample.Theorems.FreeChartLabels
 import Mathlib.Topology.Subpath
 import Mathlib.Tactic.TypeStar
@@ -94,15 +94,16 @@ private theorem project {g : ι → X → G} {k : ι → X → FreeGroup G}
   rwa [Path.subpath_zero_one, cast_value v] at h
 
 /-- Free lifts of finite multiplication tables of loops, from order-two
-refinements of open charts on which parallel paths are homotopic. -/
-theorem partial_lifts (hs : CWComplexes.SemilocallySimple X)
-    (hb : ∀ K : Set X, IsCompact K → CoverSheetColour.BoundedRefinements K 1)
+refinements of open charts on compact sequential images. -/
+theorem partial_lifts_sequential (hs : CWComplexes.SemilocallySimple X)
+    (hb : ∀ K : Set X, IsCompact K → SequentialSupport K →
+      CoverSheetColour.BoundedRefinements K 1)
     (x : X) : PartialLifts (FundamentalGroup X x) := by
   classical
   intro S
-  obtain ⟨p, K, hc, hp, hm, hrel⟩ := finite_relations x S
+  obtain ⟨p, K, hc, hK, hp, hm, hrel⟩ := sequential_relations x S
   obtain ⟨W, g, v, ho, hw, hg, ht, hl, -, hh⟩ := routes x hs
-  obtain ⟨m, U, r, hu, hr, hcov, h₂⟩ := hb K hc W ho hw
+  obtain ⟨m, U, r, hu, hr, hcov, h₂⟩ := hb K hc hK W ho hw
   have hv (i : Fin m) {a b : X} (q : Path a b) (hq : ∀ t, q t ∈ U i) :
       (g (r i) b)⁻¹ * g (r i) a = v q := hg _ _ fun t ↦ hr i (hq t)
   obtain ⟨k, hk, hinc⟩ := liftCharts U (g ∘ r) h₂
@@ -128,5 +129,12 @@ theorem partial_lifts (hs : CWComplexes.SemilocallySimple X)
     (ha _ ((p b).trans (p a)).continuous)
   refine (same_endpoint hu ha H (fun z ↦ hcov _ (hH z)) (hd _ h'') he' (hz _ h'') he₀).trans ?_
   exact develops_trans _ _ (hd b h') (hd a h) he' (hz b h') (hz a h) he₀ hu (hpc b h') (hpc a h)
+
+/-- Free lifts of finite multiplication tables of loops, from order-two
+refinements of open charts on which parallel paths are homotopic. -/
+theorem partial_lifts (hs : CWComplexes.SemilocallySimple X)
+    (hb : ∀ K : Set X, IsCompact K → CoverSheetColour.BoundedRefinements K 1)
+    (x : X) : PartialLifts (FundamentalGroup X x) :=
+  partial_lifts_sequential hs (fun K hk _ ↦ hb K hk) x
 
 end TopologyByExample.FreeCharts
