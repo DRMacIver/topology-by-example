@@ -1,14 +1,29 @@
 problem_id: TBE-OP-8057
-resolution: consistent
-side: consistent
-date: "2026-12-19"
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Resolved.widePerfect
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 5
-notes: >-
-  Under CH the row space of a Cantor cube has weight greater than the
-  continuum. It is Lindelöf and perfectly normal.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-19"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.widePerfect
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 5
+    notes: >-
+      Under CH the row space of a Cantor cube has weight greater than the
+      continuum. It is Lindelöf and perfectly normal.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-31"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallBases.perfect
+    forcing_declaration: TopologyByExample.Forcing.continuumPartitionConsistentOfSupercompact
+    points: 5
+    notes: >-
+      Lindelöf perfectly normal spaces are regular and hereditarily
+      Lindelöf, so the bound of Dow and Juhász applies. This supplies the
+      other consistency direction relative to a supercompact cardinal.

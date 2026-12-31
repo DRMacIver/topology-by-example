@@ -27,11 +27,12 @@ open Set Filter TopologicalSpace
 
 namespace TopologyByExample.CoverGames
 
-variable {X : Type*} [TopologicalSpace X] [CompactlyCoherentSpace X]
+variable {X : Type*} [TopologicalSpace X]
 
-private theorem finite_near_compact {D : Set X} (hd : D ∈ compactFinite X)
+private theorem finite_near_compact (hl : compactFinite.LocalFiniteness X)
+    {D : Set X} (hd : D ∈ compactFinite X)
     {K : Set X} (hk : IsCompact K) : ∃ U : Set X, IsOpen U ∧ (D ∩ U).Finite ∧ K ⊆ U := by
-  choose V ho hx hf using compactFinite.locally_finite hd
+  choose V ho hx hf using hl _ hd
   obtain ⟨s, hs⟩ := hk.elim_finite_subcover V ho fun x _ ↦ mem_iUnion.mpr ⟨x, hx x⟩
   refine ⟨_, isOpen_biUnion fun i _ ↦ ho i, ?_, hs⟩
   refine (s.finite_toSet.biUnion (fun i _ ↦ hf i)).subset ?_
@@ -39,14 +40,14 @@ private theorem finite_near_compact {D : Set X} (hd : D ∈ compactFinite X)
   obtain ⟨i, hi, hx⟩ := mem_iUnion₂.mp hv
   exact mem_iUnion₂.mpr ⟨i, hi, hdx, hx⟩
 
-/-- Eventual finite selections for compact covers suffice for directedness
-modulo finite of the compact-finite subsets. -/
-theorem EventualCompactSelection.directed (h : EventualCompactSelection X) :
-    DirectedModFinite (compactFinite X) := by
+/-- If compact-finite sets are locally finite then eventual finite selections for
+compact covers give directedness modulo finite. -/
+theorem EventualCompactSelection.directed_of_localFiniteness (h : EventualCompactSelection X)
+    (hl : compactFinite.LocalFiniteness X) : DirectedModFinite (compactFinite X) := by
   intro D hd
   let U (n : ℕ) := {V : Set X | IsOpen V ∧ (D n ∩ V).Finite}
   have hc (n) (K : Set X) (hk : IsCompact K) : ∃ V ∈ U n, K ⊆ V := by
-    obtain ⟨V, ho, hf, hs⟩ := finite_near_compact (hd n) hk
+    obtain ⟨V, ho, hf, hs⟩ := finite_near_compact hl (hd n) hk
     exact ⟨V, ⟨ho, hf⟩, hs⟩
   obtain ⟨W, hw, he⟩ := h.select U (fun _ _ hv ↦ hv.1) hc
   let R (n : ℕ) := D n \ ⋃₀ W n
@@ -64,11 +65,26 @@ theorem EventualCompactSelection.directed (h : EventualCompactSelection X) :
   obtain ⟨V, hv, hxV⟩ := mem_sUnion.mp hW
   exact mem_iUnion₂.mpr ⟨V, hv, hx, hxV⟩
 
+/-- Eventual selections and the P-ideal dichotomy give a relatively compact
+exhaustion when compact-finite sets are locally finite. -/
+theorem EventualCompactSelection.sigmaRelative_of_localFiniteness
+    (h : EventualCompactSelection X) (hl : compactFinite.LocalFiniteness X)
+    (pid : PIdealDichotomy X) : SigmaRelative X := by
+  have : LindelofSpace X := menger_lindelof h.kMenger.point_finite
+  exact hl.sigmaRelative pid (h.directed_of_localFiniteness hl)
+
+variable [CompactlyCoherentSpace X]
+
+/-- Eventual finite selections for compact covers suffice for directedness
+modulo finite of the compact-finite subsets. -/
+theorem EventualCompactSelection.directed (h : EventualCompactSelection X) :
+    DirectedModFinite (compactFinite X) :=
+  h.directed_of_localFiniteness compactFinite.of_compactlyCoherent
+
 /-- The P-ideal dichotomy gives a relatively compact exhaustion from eventual
 selections without any regularity hypothesis on the traces. -/
 theorem EventualCompactSelection.sigmaRelative (h : EventualCompactSelection X)
-    (pid : PIdealDichotomy X) : SigmaRelative X := by
-  have : LindelofSpace X := menger_lindelof h.kMenger.point_finite
-  exact compactFinite.sigmaRelative pid h.directed
+    (pid : PIdealDichotomy X) : SigmaRelative X :=
+  h.sigmaRelative_of_localFiniteness compactFinite.of_compactlyCoherent pid
 
 end TopologyByExample.CoverGames

@@ -6,6 +6,7 @@ conclusion: sequential
 status: lean
 axioms: [pfa]
 lean: TopologyByExample.CompactHausdorff.sequential_of_pfa
+lean_proof: "TopologyByExample.CompactHausdorff.sequential_of_pfa (TopologyByExample.SetTheory.PFAFor.base a1)"
 references:
   - source: balogh-1989-compact-countable-tightness
     locator: Theorem 2.1

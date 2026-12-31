@@ -71,7 +71,12 @@ theorem eventual_compact_selection (h : Wins .compact .fin .history X)
     simp [play, i, hj, a, min_eq_left (hφ.monotone hj.le)]
   exact hmiss m ⟨W, mem_iUnion₂.mpr ⟨i, a, eq ▸ hm⟩, hkw⟩
 
-private theorem closed_diagonal (h : Wins .compact .fin .history X)
+variable (hsel : ∀ U : ℕ → Set (Set X), (∀ n, Legal .compact (U n)) →
+  ∃ V : ℕ → Set (Set X), (∀ n, V n ⊆ U n ∧ (V n).Finite) ∧
+    ∀ K : Set X, IsCompact K → ∀ᶠ n in atTop, ∃ W ∈ V n, K ⊆ W)
+
+include hsel in
+private theorem closed_diagonal
     (E : ℕ → ℕ → Set X) (hc : ∀ n m, IsClosed (E n m)) (ha : ∀ n, Antitone (E n))
     (he : ∀ n, ⋂ m, E n m = ∅) (hm : ∀ i j, i ≤ j → ∀ m, E i m ⊆ E j m) :
     ∃ f : ℕ → ℕ, ∀ K : Set X, IsCompact K → ∀ᶠ n in atTop, K ⊆ (E n (f n))ᶜ := by
@@ -94,7 +99,7 @@ private theorem closed_diagonal (h : Wins .compact .fin .history X)
       (fun _ ↦ (hc ..).isOpen_compl)
       (by simp only [W, ← compl_iInter, he, compl_empty, subset_univ]) (hw n).directed_le
     exact ⟨_, mem_range_self m, hs⟩
-  obtain ⟨V, hv, hcov⟩ := eventual_compact_selection h _ hu
+  obtain ⟨V, hv, hcov⟩ := hsel _ hu
   have bound (n) : ∃ m, ∀ v ∈ V n, v ⊆ W n m := by
     choose! i hi using fun v hv' ↦ show ∃ i, W n i = v from (hv n).1 hv'
     obtain ⟨m, hle⟩ := ((hv n).2.image i).bddAbove
@@ -152,8 +157,9 @@ private theorem closed_expansions (A : ℕ → Set X) (hc : ∀ m, IsClosed (A m
   exact ⟨fun n ↦ (R n).val, rfl, fun n ↦ (R n).property.1,
     fun n ↦ (R n).property.2.1, fun n ↦ (R n).property.2.2, fun n ↦ hn (R n)⟩
 
+include hsel in
 private theorem open_exhaustion (ht : CompactlyCoherentSpace X ∨ RadialMore.Pseudo X)
-    (h : Wins .compact .fin .history X) (U : ℕ → Set X) (ho : ∀ n, IsOpen (U n))
+    (U : ℕ → Set X) (ho : ∀ n, IsOpen (U n))
     (hu : univ ⊆ ⋃ n, U n) :
     ∃ (O : ℕ → Set X) (f : ℕ → ℕ), (∀ n, IsOpen (O n)) ∧ (∀ x, ∃ n, x ∈ O n) ∧
       (∀ n, closure (O n) ⊆ O (n + 1)) ∧ ∀ n, O n ⊆ ⋃ i ≤ f n, U i := by
@@ -169,7 +175,7 @@ private theorem open_exhaustion (ht : CompactlyCoherentSpace X ∨ RadialMore.Ps
   obtain ⟨E, h0, hc', ha', he', hs⟩ := closed_expansions A hc ha he
   have hm (m) : Monotone (fun n ↦ E n m) := monotone_nat_of_le_succ
     fun n ↦ (hs n m).trans interior_subset
-  obtain ⟨f, hf⟩ := closed_diagonal h E hc' ha' he' (fun _ _ hle m ↦ hm m hle)
+  obtain ⟨f, hf⟩ := closed_diagonal hsel E hc' ha' he' (fun _ _ hle m ↦ hm m hle)
   let D (n : ℕ) := ⋃ j, E j (f (n + j))
   have hd (n) : IsClosed (D n) := by
     apply closed_union_of_finite_trace ht _ (fun j ↦ hc' ..)
@@ -191,11 +197,12 @@ private theorem open_exhaustion (ht : CompactlyCoherentSpace X ∨ RadialMore.Ps
     by_contra hx'
     exact hx (mem_iUnion.mpr ⟨0, by rw [h0, Nat.add_zero]; exact hx'⟩)
 
-private theorem star_refinement (ht : CompactlyCoherentSpace X ∨ RadialMore.Pseudo X)
-    (h : Wins .compact .fin .history X) : StronglyParacompactSpace X := by
+include hsel in
+/-- Eventual compact selections give star-finite refinements in a countably
+paracompact Lindelöf space with either compact coherence or pseudoradiality. -/
+theorem stronglyParacompact_of_eventual_selections [LindelofSpace X]
+    (ht : CompactlyCoherentSpace X ∨ RadialMore.Pseudo X) : StronglyParacompactSpace X := by
   classical
-  have : LindelofSpace X := menger_lindelof (point_of_finite_choices (k := .compact)
-    (fun _ hs ↦ hs) (fun _ ↦ isCompact_singleton) (fun _ ↦ trivial) h.selection)
   constructor
   intro U ho hc
   rcases U.eq_empty_or_nonempty with rfl | hu
@@ -203,7 +210,7 @@ private theorem star_refinement (ht : CompactlyCoherentSpace X ∨ RadialMore.Ps
   have : Nonempty U := hu.to_subtype
   obtain ⟨u, hu'⟩ := isLindelof_univ.indexed_countable_subcover (fun u : U ↦ u.val)
     (fun u ↦ ho _ u.property) (by rw [← sUnion_eq_iUnion, hc])
-  obtain ⟨O, f, hO, hcov, hcl, hsub⟩ := open_exhaustion ht h _
+  obtain ⟨O, f, hO, hcov, hcl, hsub⟩ := open_exhaustion hsel ht _
     (fun n ↦ ho _ (u n).property) hu'
   have hm : Monotone O := monotone_nat_of_le_succ fun n ↦ subset_closure.trans (hcl n)
   let C (n : ℕ) := if 2 ≤ n then closure (O (n - 2)) else ∅
@@ -250,6 +257,12 @@ private theorem star_refinement (ht : CompactlyCoherentSpace X ∨ RadialMore.Ps
     have hc' : C q.1 = closure (O (q.1 - 2)) := ite_eq_left (by omega)
     exact (hV hxq).2.2.2 (hc'.symm ▸ subset_closure (hm (by omega : p.1 ≤ q.1 - 2) (hV hxp).2.1))
   exact ⟨q, ⟨hq, (hV hxq).1.trans (hM (mem_image_of_mem f hq))⟩, rfl⟩
+
+private theorem star_refinement (ht : CompactlyCoherentSpace X ∨ RadialMore.Pseudo X)
+    (h : Wins .compact .fin .history X) : StronglyParacompactSpace X := by
+  have : LindelofSpace X := menger_lindelof (point_of_finite_choices (k := .compact)
+    (fun _ hs ↦ hs) (fun _ ↦ isCompact_singleton) (fun _ ↦ trivial) h.selection)
+  exact stronglyParacompact_of_eventual_selections (eventual_compact_selection h) ht
 
 /-- The k-Menger strategy gives star-finite refinements in a countably
 paracompact compactly coherent space. -/

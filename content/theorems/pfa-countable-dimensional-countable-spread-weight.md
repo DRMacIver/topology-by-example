@@ -6,6 +6,7 @@ conclusion: cardinality-at-most-c
 axioms: [pfa]
 status: lean
 lean: TopologyByExample.CompactHausdorff.pfa_dimensional_spread_weight
+lean_proof: "TopologyByExample.CompactHausdorff.pfa_dimensional_spread_weight (TopologyByExample.SetTheory.PFAFor.base a1)"
 references:
 - source: dow-juhasz-2023
   locator: Theorem 3.3 in the arXiv version

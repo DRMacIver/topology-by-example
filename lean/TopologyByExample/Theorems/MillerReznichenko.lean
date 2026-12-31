@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Theorems.MillerProductPrinciples
 public import TopologyByExample.Theorems.CpFan
 public import TopologyByExample.Theorems.ReznichenkoBasic
+import TopologyByExample.Theorems.MillerCardinals
 import all TopologyByExample.Theorems.CoverGames
 import Mathlib.Basic.Denumerable
 import Mathlib.Data.Nat.Nth
@@ -15,13 +16,14 @@ import Mathlib.Data.Nat.Find
 import Mathlib.Data.Fintype.Card
 
 /-!
-# Strong fan tightness and the Reznichenko property under the Miller principles
+# Strong fan tightness and the Reznichenko property from reaping and grouping
 
 We adapt the gap and cut-point lemmas from David R. MacIver’s PairAlphaMiller
 for neighbourhood traces. Instead of a cover game, we apply strong fan
 tightness once to sufficiently late tails. The chosen points then occupy
 too few intervals to contain the projection of any member of a small
-reaping family.
+reaping family. The grouping assumption already gives the large dominating
+number needed to place the thresholds.
 
 This file was written by Codex (OpenAI's GPT-6) working under the direction of
 Evgenii Pavlov.
@@ -38,13 +40,15 @@ variable {X : Type*} [TopologicalSpace X] {v : ℕ → X} {x : X}
 
 /-- One fixed sequence of thresholds makes every selection miss at least
 one value of each prescribed increasing sequence. -/
-private theorem sparse_thresholds (ha : MillerApproximation) {ι : Type}
+private theorem sparse_thresholds (hg : MillerGrouping) {ι : Type}
     (hi : Cardinal.mk ι ≤ Cardinal.aleph 1) (f : ι → ℕ → ℕ) (hf : ∀ i, StrictMono (f i)) :
     ∃ d : ℕ → ℕ, ∀ q : ℕ → ℕ, (∀ m, d m ≤ q m) → ∀ i, ¬range (f i) ⊆ range q := by
-  obtain ⟨g, hg⟩ := ha (fun _ ↦ range f) (fun _ ↦ Cardinal.mk_range_le.trans hi)
-  obtain ⟨_, he⟩ := hg ∅
+  obtain ⟨g, he⟩ := CardinalCharacteristics.exists_not_dominated_of_cardinal_lt
+    (Cardinal.mk_range_le (f := f) |>.trans_lt (hi.trans_lt hg.lt_dominatingNumber))
   refine ⟨fun m ↦ (Finset.Iic m).sup g, fun q hq i hsub ↦ ?_⟩
-  obtain ⟨n, hn, -⟩ := he _ (mem_range_self i)
+  obtain ⟨n, hn⟩ : ∃ n, f i n < g n := by
+    by_contra! h
+    exact he _ (mem_range_self i) (Eventually.of_forall h)
   choose r hr using fun j : ℕ ↦ hsub (mem_range_self j)
   have hrlt (j : Fin (n + 1)) : r j < n := by
     by_contra! h
@@ -131,11 +135,12 @@ private theorem project_gaps (hg : MillerGrouping) (hgap : HasGaps v x)
   exact ⟨_, hmem z (p i), le_antisymm (Nat.findGreatest_mono_right _ hnext)
     (Nat.le_findGreatest (hlt z (p i)).le hpc)⟩
 
-private theorem no_gaps (hm : MillerPrinciples) [T1Space X] [FanTightness .one X]
+private theorem no_gaps (hr : MillerReaping) (hg : MillerGrouping)
+    [T1Space X] [FanTightness .one X]
     (hx : x ∈ closure (range v)) (hn : x ∉ range v) : ¬HasGaps v x := by
   intro hgap
-  obtain ⟨B, hc, hi, hr⟩ := hm.1
-  obtain ⟨p, hp, hu⟩ := project_gaps hm.2.1 hgap hc hi
+  obtain ⟨B, hc, hi, hr⟩ := hr
+  obtain ⟨p, hp, hu⟩ := project_gaps hg hgap hc hi
   have hinf (b : B) : (p '' b.val).Infinite := by
     intro hfin
     obtain ⟨t, ht⟩ := hfin.bddAbove
@@ -144,7 +149,7 @@ private theorem no_gaps (hm : MillerPrinciples) [T1Space X] [FanTightness .one X
     exact Nat.not_succ_le_self t ((hm i hi.le).trans (ht (mem_image_of_mem p hib)))
   let f (b : B) := Nat.nth (· ∈ p '' b.val)
   have hf (b : B) : StrictMono (f b) := Nat.nth_strictMono (hinf b)
-  obtain ⟨d, hd⟩ := sparse_thresholds hm.2.2 hc f hf
+  obtain ⟨d, hd⟩ := sparse_thresholds hg hc f hf
   obtain ⟨j, hj, hdj⟩ := choose_late hx hn p hp d
   obtain ⟨b, hb, hR⟩ := hr (p ⁻¹' range (p ∘ j))
   rcases hR with hsub | hdis
@@ -161,10 +166,10 @@ private theorem no_gaps (hm : MillerPrinciples) [T1Space X] [FanTightness .one X
     obtain ⟨i, hi, he⟩ := hlate (j n) hmn hV
     exact disjoint_left.mp hdis hi (show p i ∈ range (p ∘ j) from ⟨n, he.symm⟩)
 
-/-- Under the Miller principles, countable strong fan tightness on a T₁
+/-- Under reaping and grouping, countable strong fan tightness on a T₁
 space supplies disjoint finite blocks converging to every external closure point. -/
-theorem of_strongFan_miller (hm : MillerPrinciples) [T1Space X] [h : FanTightness .one X] :
-    ReznichenkoSpace X := by
+theorem of_strongFan_reaping_grouping (hr : MillerReaping) (hg : MillerGrouping)
+    [T1Space X] [h : FanTightness .one X] : ReznichenkoSpace X := by
   classical
   apply iff_sets.mpr
   intro A x hx ha
@@ -177,7 +182,7 @@ theorem of_strongFan_miller (hm : MillerPrinciples) [T1Space X] [h : FanTightnes
   have hR : range v = S := by
     refine Subset.antisymm (range_subset_iff.mpr fun i ↦ (e i).property) fun y hy ↦ ?_
     exact ⟨e.symm ⟨y, hy⟩, by simp [v]⟩
-  have hng := no_gaps hm (v := v) (x := x) (by rw [hR]; exact hcl)
+  have hng := no_gaps hr hg (v := v) (x := x) (by rw [hR]; exact hcl)
     (by rw [hR]; exact fun h ↦ ha (hs h))
   unfold HasGaps at hng
   push Not at hng
@@ -201,5 +206,11 @@ theorem of_strongFan_miller (hm : MillerPrinciples) [T1Space X] [h : FanTightnes
   obtain ⟨i, hi, hiv⟩ := hU (k n) (hn.trans (hkm.id_le n))
   exact ⟨_, mem_image_of_mem v (show i ∈ Ico (k n) (k (n + 1)) from
     ⟨hi.1, by rw [hk]; exact Nat.lt_succ_of_le (hi.2.trans (le_max_right _ _))⟩), hiv⟩
+
+/-- Under the Miller principles, countable strong fan tightness on a T₁
+space supplies disjoint finite blocks converging to every external closure point. -/
+theorem of_strongFan_miller (hm : MillerPrinciples) [T1Space X] [FanTightness .one X] :
+    ReznichenkoSpace X :=
+  of_strongFan_reaping_grouping hm.1 hm.2.1
 
 end TopologyByExample.ReznichenkoSpace

@@ -6,6 +6,7 @@ conclusion: anticompact
 axioms: [pfa, tower-number-continuum]
 status: lean
 lean: TopologyByExample.CompactHausdorff.anticompact_of_pfa_tower_kcSquare
+lean_proof: "TopologyByExample.CompactHausdorff.anticompact_of_pfa_tower_kcSquare (TopologyByExample.SetTheory.PFAFor.base a1) a2"
 ---
 ## Statement
 

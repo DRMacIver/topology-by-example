@@ -1,14 +1,30 @@
 problem_id: TBE-OP-2547
-resolution: consistent
-side: consistent
-date: "2026-12-19"
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Resolved.wideLindelof
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  Under CH a regular hereditarily Lindelöf subspace of a Cantor cube has
-  weight greater than the continuum. This leaves the ZFC question open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-19"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.wideLindelof
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Under CH a regular hereditarily Lindelöf subspace of a Cantor cube has
+      weight greater than the continuum. This leaves the ZFC question open.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-31"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallBases.rudin
+    forcing_declaration: TopologyByExample.Forcing.continuumPartitionConsistentOfSupercompact
+    points: 30
+    notes: >-
+      The partition principle at the continuum bounds the weight of regular
+      hereditarily Lindelöf spaces by the continuum, as in Dow and Juhász,
+      Corollary 2.6. This supplies the other consistency direction relative
+      to a supercompact cardinal.

@@ -2,7 +2,7 @@
 name: The Proper Forcing Axiom implies the Open Coloring Axiom
 kind: general
 status: lean
-lean: TopologyByExample.SetTheory.oca_of_pfa
+lean: TopologyByExample.SetTheory.PFAFor.oca
 axiom_implication:
   hypothesis: pfa
   conclusion: oca

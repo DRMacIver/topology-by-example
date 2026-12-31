@@ -2,7 +2,7 @@
 name: The Proper Forcing Axiom implies Martin’s axiom at $\aleph_1$
 kind: general
 status: lean
-lean: TopologyByExample.SetTheory.martinsAxiomKappa_alephOne_of_pfa
+lean: TopologyByExample.SetTheory.PFAFor.martin
 axiom_implication:
   hypothesis: pfa
   conclusion: martins-axiom-aleph-one
