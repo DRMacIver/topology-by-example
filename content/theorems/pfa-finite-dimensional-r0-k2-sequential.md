@@ -6,6 +6,7 @@ conclusion: sequential
 axioms: [pfa, continuum-aleph-two]
 status: lean
 lean: TopologyByExample.OrdinalCopies.sequential_finite_r0
+lean_proof: "TopologyByExample.OrdinalCopies.sequential_finite_r0 (TopologyByExample.SetTheory.PFAFor.base a1) a2"
 references:
 - source: bella-dow-hernandez-gutierrez-2019
   locator: 'Section “Forcing copies of $\omega_1$”'

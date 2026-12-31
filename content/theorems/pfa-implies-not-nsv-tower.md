@@ -2,7 +2,7 @@
 name: The Proper Forcing Axiom refutes the existence of an NSV ccc tower
 kind: general
 status: lean
-lean: TopologyByExample.SetTheory.not_existsNSVTower_of_pfa
+lean: TopologyByExample.SetTheory.PFAFor.no_tower
 axiom_implication:
   hypothesis: pfa
   conclusion: ~nsv-tower

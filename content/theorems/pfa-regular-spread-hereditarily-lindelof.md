@@ -6,6 +6,7 @@ conclusion: hereditarily-lindelof
 axioms: [pfa]
 status: lean
 lean: TopologyByExample.NoS.pfa_regular
+lean_proof: "TopologyByExample.NoS.pfa_regular (TopologyByExample.SetTheory.PFAFor.base a1)"
 references:
 - source: yorioka-2012-s-spaces
   locator: Slides 12–15

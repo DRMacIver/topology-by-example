@@ -6,6 +6,7 @@ conclusion: anticompact
 axioms: [pfa, tower-number-continuum]
 status: lean
 lean: TopologyByExample.anticompactSpace_of_pfa_tower_completelyNormal
+lean_proof: "TopologyByExample.anticompactSpace_of_pfa_tower_completelyNormal (TopologyByExample.SetTheory.PFAFor.base a1) a2"
 ---
 ## Statement
 

@@ -6,6 +6,7 @@ conclusion: cardinality-at-most-c
 axioms: [pfa]
 status: lean
 lean: TopologyByExample.DeltaHeight.cardinal_pfa
+lean_proof: "TopologyByExample.DeltaHeight.cardinal_pfa (TopologyByExample.SetTheory.PFAFor.base a1)"
 ---
 ## Statement
 

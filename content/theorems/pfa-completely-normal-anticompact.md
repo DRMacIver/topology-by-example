@@ -6,6 +6,7 @@ conclusion: anticompact
 status: lean
 axioms: [pfa]
 lean: TopologyByExample.CompactHausdorff.anticompact_of_pfa_completelyNormal
+lean_proof: "TopologyByExample.CompactHausdorff.anticompact_of_pfa_completelyNormal (TopologyByExample.SetTheory.PFAFor.base a1)"
 ---
 ## Statement
 

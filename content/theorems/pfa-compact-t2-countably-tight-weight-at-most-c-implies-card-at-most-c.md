@@ -12,6 +12,7 @@ status: lean
 axioms:
 - pfa
 lean: TopologyByExample.CompactHausdorff.pfa_compact_t2_countablyTight_weightAtMostContinuum_cardAtMostContinuum
+lean_proof: "TopologyByExample.CompactHausdorff.pfa_compact_t2_countablyTight_weightAtMostContinuum_cardAtMostContinuum (TopologyByExample.SetTheory.PFAFor.base a1)"
 references:
 - source: dow-juhasz-2023
   locator: Lemma 2.2, Theorem 3.1, and Theorem 3.2

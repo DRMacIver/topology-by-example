@@ -6,6 +6,7 @@ conclusion: coherent
 status: lean
 axioms: [pfa, continuum-aleph-two]
 lean: TopologyByExample.CompactGDelta.coherent_finite
+lean_proof: "TopologyByExample.CompactGDelta.coherent_finite (TopologyByExample.SetTheory.PFAFor.base a1) a2"
 ---
 ## Statement
 

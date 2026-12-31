@@ -6,6 +6,7 @@ conclusion: almost-hereditarily-lindelof
 axioms: [pfa]
 status: lean
 lean: TopologyByExample.NoS.pfa_almostHereditarilyLindelof
+lean_proof: "TopologyByExample.NoS.pfa_almostHereditarilyLindelof (TopologyByExample.SetTheory.PFAFor.base a1)"
 ---
 ## Statement
 

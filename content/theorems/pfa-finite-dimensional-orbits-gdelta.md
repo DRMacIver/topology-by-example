@@ -6,6 +6,7 @@ conclusion: gdelta-points
 axioms: [pfa]
 status: lean
 lean: TopologyByExample.DeltaHeight.of_pfa
+lean_proof: "TopologyByExample.DeltaHeight.of_pfa (TopologyByExample.SetTheory.PFAFor.base a1)"
 ---
 ## Statement
 

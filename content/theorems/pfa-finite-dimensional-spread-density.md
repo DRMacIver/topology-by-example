@@ -6,6 +6,7 @@ conclusion: density-at-most-c
 axioms: [pfa]
 status: lean
 lean: TopologyByExample.DeltaHeight.density_pfa
+lean_proof: "TopologyByExample.DeltaHeight.density_pfa (TopologyByExample.SetTheory.PFAFor.base a1)"
 ---
 ## Statement
 

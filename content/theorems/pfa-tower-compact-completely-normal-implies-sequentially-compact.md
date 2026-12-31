@@ -6,6 +6,7 @@ conclusion: sequentially-compact
 axioms: [pfa, tower-number-continuum]
 status: lean
 lean: TopologyByExample.seqCompactSpace_of_pfa_tower_completelyNormal
+lean_proof: "TopologyByExample.seqCompactSpace_of_pfa_tower_completelyNormal (TopologyByExample.SetTheory.PFAFor.base a1) a2"
 ---
 ## Statement
 

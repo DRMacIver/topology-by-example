@@ -6,6 +6,7 @@ conclusion: pseudoradial
 axioms: [pfa, continuum-aleph-two]
 status: lean
 lean: TopologyByExample.PfaPseudoradial.coherent_dispersion
+lean_proof: "TopologyByExample.PfaPseudoradial.coherent_dispersion (TopologyByExample.SetTheory.PFAFor.base a1) a2"
 ---
 ## Statement
 
