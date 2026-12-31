@@ -4496,6 +4496,7 @@ public import TopologyByExample.Spaces.SigmaCantorTrace
 public import TopologyByExample.Spaces.SigmaCantorTrace.Basic
 public import TopologyByExample.Spaces.SingleInfinity
 public import TopologyByExample.Spaces.SingularTorontoNeighbourhoods
+public import TopologyByExample.Spaces.SingularTorontoProfile
 public import TopologyByExample.Spaces.SmallDenseCubeValues
 public import TopologyByExample.Spaces.SorgenfreyCountableType
 public import TopologyByExample.Spaces.SplitArensFort
@@ -5675,6 +5676,7 @@ public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.ForkTips
 public import TopologyByExample.Spaces.ForkTools
 public import TopologyByExample.Spaces.ForkedRealLine
+public import TopologyByExample.Spaces.ForkedRealLineSheets
 public import TopologyByExample.Spaces.FortBeta
 public import TopologyByExample.Spaces.FortPlank
 public import TopologyByExample.Spaces.FortissimoGraph
@@ -7706,6 +7708,7 @@ public import TopologyByExample.Spaces.TwoLimitLattice
 public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.TychonoffCorkscrewBernsteinSpace
+public import TopologyByExample.Spaces.TychonoffCubeOmegaOneProfile
 public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.UltraCopies
 public import TopologyByExample.Spaces.UltraLine

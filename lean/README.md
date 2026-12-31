@@ -6722,6 +6722,8 @@ sequences in its complement and study self-maps of connected spaces.
   integral and rational homology but has no homotopy left inverse.
   `Spaces/LongRaySphere` gives half-space charts on the product of the three-sphere
   and the long ray.
+- `Spaces/ForkedRealLineSheets` identifies the two-sheet model of the branching line with
+  two real lines glued along an open ray.
 - `Spaces/BridgedRealLines` joins copies of the real line by bridge points and gives three
   non-Hausdorff examples with charts in the line.
 - `Spaces/FrontierSpaces` treats `[0, 1]^ω₁` and a large sum of
