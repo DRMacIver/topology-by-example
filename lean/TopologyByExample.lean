@@ -7320,6 +7320,7 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Spaces.AlphaTwoDual
 public import TopologyByExample.Theorems.AlphaProductsNoethDense
 public import TopologyByExample.Theorems.AlphaProductsNoethPowers
 public import TopologyByExample.Theorems.CompactLayerLimits

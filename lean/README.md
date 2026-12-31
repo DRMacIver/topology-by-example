@@ -5596,6 +5596,10 @@ and `Theorems/AlphaProductsNoethPowers` proves that α₃ and countable
 tightness give the Fréchet–Urysohn property if every discrete subspace
 is finite. It suffices that the countable power have α₄.
 
+`Spaces/AlphaTwoDual` uses the diamond group to separate compact-open
+selection from the k-space tests. Its character group has only finite compact
+subsets, countable strong fan tightness and a nondiscrete topology.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
