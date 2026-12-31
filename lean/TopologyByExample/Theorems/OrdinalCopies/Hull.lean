@@ -26,7 +26,9 @@ namespace TopologyByExample.OrdinalCopies
 
 open SetTheory
 
-variable {I A : Type}
+universe v
+
+variable {I A : Type v}
 
 /-- A finite subset of an increasing union already lies in a member. -/
 theorem finite_stage {s : ℕ → Set A} (hs : Monotone s) {t : Set A}
@@ -39,7 +41,7 @@ theorem finite_stage {s : ℕ → Set A} (hs : Monotone s) {t : Set A}
     exact ⟨max n m, insert_subset (hs (le_max_right _ _) hm) (hn.trans (hs (le_max_left _ _)))⟩
 
 /-- Finitary rules taking an auxiliary parameter from a set of indices. -/
-structure Rules (I A : Type) where
+structure Rules (I A : Type v) where
   /-- Consequences applicable without an auxiliary parameter. -/
   base : Set A → Set A
   /-- Consequences associated to each parameter. -/
