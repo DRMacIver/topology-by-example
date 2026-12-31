@@ -90,10 +90,6 @@ theorem definable2_finPartialFunsIn {W : ZFSet.{u}} (hW : W ∈ M) :
   · rw [h, mem_finPartialFunsIn (hρ 1) hW]
     exact and_iff_right hp
 
-/-- Evaluation is definable. -/
-theorem definable3_apply : Definable3 M fun y f x ↦ y = apply f x :=
-  (DefTerm.apply (.var 0) (.var 1)).graph
-
 /-- Forced membership in a named relation is definable. -/
 theorem definable_nameMem {P l F p ξ η : (ℕ → ZFSet.{u}) → ZFSet.{u}} (hP : DefTerm M P)
     (hl : DefTerm M l) (hF : DefTerm M F) (hp : DefTerm M p) (hξ : DefTerm M ξ)

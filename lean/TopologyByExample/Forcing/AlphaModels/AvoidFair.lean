@@ -38,7 +38,7 @@ private theorem exists_codes : ∃ κ ∈ N, ∀ (l : List ℕ) (n : ℕ),
     ZFSet.pair (node.{u} l) (zfNat n) ∈ κ ↔ n = encode l := by
   have h𝒩 : ArithClosed (reals N) := arithClosed_reals
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
-  have hFS : FS.{u} ∈ N := FS_mem
+  have hFS : natSeqs.{u} ∈ N := natSeqs_mem
   obtain ⟨π, hπ, hpi⟩ := exists_graph_of_primrec (V := N) Primrec₂.natPair
   let T : Set ℕ := {n | ∃ a : List ℕ × ℕ × ℕ, n = encode a ∧ a.1[a.2.1]? = some a.2.2}
   let V : Set ℕ := {n | ∃ l : List ℕ, n = encode l}
@@ -140,11 +140,11 @@ private theorem IsCopy.stems (h : IsCopy (small N B S) R O e) (hB : B ∈ N) (hS
     (hO : O ∈ N) (hR : R ∈ N) (he : e ∈ N) (hRO : R ⊆ ZFSet.prod O O) :
     ∃ st, Stems N R O st (Sm N B S) := by
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
-  have hFS : FS.{u} ∈ N := FS_mem
+  have hFS : natSeqs.{u} ∈ N := natSeqs_mem
   have hF := small_mem hB hS
   set F := small N B S with hFd
   obtain ⟨κ, hκ, hκi⟩ := exists_codes (N := N)
-  let st := ZFSet.pairSep (fun ξ n ↦ ∃ s ∈ FS.{u}, ∃ φ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e ∧
+  let st := ZFSet.pairSep (fun ξ n ↦ ∃ s ∈ natSeqs.{u}, ∃ φ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e ∧
     ZFSet.pair s n ∈ κ) O ZFSet.omega
   have hst : st ∈ N := pairSep_mem (by zfdef) hO hw
   have hsti {ξ : ZFSet.{u}} (hξ : ξ ∈ O) {l : List ℕ} : ZFSet.pair ξ (zfNat (encode l)) ∈ st ↔
@@ -202,7 +202,7 @@ private theorem IsCopy.stems (h : IsCopy (small N B S) R O e) (hB : B ∈ N) (hS
   · obtain ⟨π, hπ, hpi⟩ := exists_graph_of_primrec (V := N) Primrec₂.natPair
     have hT' : natSet T ∈ N := hT
     let φ := ZFSet.pairSep (fun s k ↦ ∃ n ∈ ZFSet.omega.{u}, ZFSet.pair s n ∈ κ ∧
-      ∃ c ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair n k) c ∈ π ∧ c ∈ natSet T) FS ZFSet.omega
+      ∃ c ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair n k) c ∈ π ∧ c ∈ natSet T) natSeqs ZFSet.omega
     have hφN : φ ∈ N := pairSep_mem (by zfdef) hFS hw
     have hφi (l : List ℕ) (k : ℕ) : ZFSet.pair (node l) (zfNat k) ∈ φ ↔
         Nat.pair (encode l) k ∈ T := by

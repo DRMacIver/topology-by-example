@@ -46,18 +46,18 @@ theorem Book.exists_companion_name (B : Book M) (hα : α ∈ aleph2In M.carrier
     (hF₀ : F₀ ∈ fsNicePreorders M.carrier) (hc : c ∈ M.carrier)
     (hex : ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, ∃ R ∈ (M.extend _ hK).carrier,
       R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) ∧ Θ (M.extend _ hK).carrier
-        (Avoid.env R (B.listed (B.index_lt hα) F₀ K) (aleph1In M.carrier) c)) :
+        (env4 R (B.listed (B.index_lt hα) F₀ K) (aleph1In M.carrier) c)) :
     ∃ F ∈ fsNicePreorders M.carrier, ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K,
-      Θ (M.extend _ hK).carrier (Avoid.env (B.listed (B.index_lt hα) F K)
+      Θ (M.extend _ hK).carrier (env4 (B.listed (B.index_lt hα) F K)
         (B.listed (B.index_lt hα) F₀ K) (aleph1In M.carrier) c) := by
   obtain ⟨θ, hθ⟩ := FSBook.exists_formula_pair hΘ
   have hNM : fsNicePreorders M.carrier ∈ M.carrier := fsNicePreorders_mem
   have hp : ZFSet.pair F₀ c ∈ M.carrier := pair_mem (trans hNM hF₀) hc
   have hreal {F : ZFSet.{u}} (hF : F ∈ fsNicePreorders M.carrier) (K : Set ZFSet.{u})
       (hK : IsGeneric (FSBook.before M B.mem B.func hα) K) : Realize
-        (M.extend _ hK).carrier θ (FSBook.env' F (genericSet (FSBook.before M B.mem B.func hα) K)
+        (M.extend _ hK).carrier θ (env4 F (genericSet (FSBook.before M B.mem B.func hα) K)
           (aleph1In M.carrier) (ZFSet.pair F₀ c)) ↔ Θ (M.extend _ hK).carrier
-            (Avoid.env (fsEvalRel M.carrier F (genericSet (FSBook.before M B.mem B.func hα) K))
+            (env4 (fsEvalRel M.carrier F (genericSet (FSBook.before M B.mem B.func hα) K))
               (fsEvalRel M.carrier F₀ (genericSet (FSBook.before M B.mem B.func hα) K))
               (aleph1In M.carrier) c) := by
     have hs : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
@@ -69,7 +69,7 @@ theorem Book.exists_companion_name (B : Book M) (hα : α ∈ aleph2In M.carrier
       (hs (trans hNM hF₀)) _ hG _ (hs aleph1In_mem) c (hs hc) (hs hp) _ (hE hF) _ (hE hF₀)
       (FSBook.mem_evalRel_iff hF) (FSBook.mem_evalRel_iff hF₀)
   obtain ⟨F, hF, hl⟩ := FSBook.exists_loc_of_realize M θ hp B.mem B.func hα
-    (Q := fun K hK R ↦ Θ (M.extend _ hK).carrier (Avoid.env R
+    (Q := fun K hK R ↦ Θ (M.extend _ hK).carrier (env4 R
       (fsEvalRel M.carrier F₀ (genericSet (FSBook.before M B.mem B.func hα) K))
         (aleph1In M.carrier) c)) (fun K hK F hF ↦ hreal hF K hK) hex
   exact ⟨F, hF, fun K hK ↦ (hreal hF K hK).mp
@@ -222,7 +222,7 @@ theorem exists_colours_name (B : Book M) (hα : α ∈ aleph2In M.carrier)
   have hΘ : PureFormula Θ :=
     .bex_pair 3 (.bex_pair 0 (coloursForm_def 6 5 4 1 0).toPureFormula)
   have he (T : Set ZFSet.{u}) (E R : ZFSet.{u}) :
-      Θ T (Avoid.env E R (aleph1In M.carrier) (params M ∅)) ↔ Colours (aleph1In M.carrier) R E := by
+      Θ T (env4 E R (aleph1In M.carrier) (params M ∅)) ↔ Colours (aleph1In M.carrier) R E := by
     rw [← coloursForm_iff]
     constructor
     · rintro ⟨c, q, h1, w, f, h2, h⟩
@@ -249,21 +249,21 @@ theorem exists_centred_name (B : Book M) (hα : α ∈ aleph2In M.carrier)
         ((∃ R ∈ (M.extend _ hK).carrier,
           IsCentredOrder (M.extend _ hK).carrier (aleph1In M.carrier) R ∧
             Θ (M.extend _ hK).carrier
-              (Avoid.env R (B.listed (B.index_lt hα) F₀ K) (aleph1In M.carrier) c)) →
-          Θ (M.extend _ hK).carrier (Avoid.env (B.listed (B.index_lt hα) F K)
+              (env4 R (B.listed (B.index_lt hα) F₀ K) (aleph1In M.carrier) c)) →
+          Θ (M.extend _ hK).carrier (env4 (B.listed (B.index_lt hα) F K)
             (B.listed (B.index_lt hα) F₀ K) (aleph1In M.carrier) c)) := by
   let Ψ (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop := ∃ c q, ρ 3 = ZFSet.pair c q ∧
     ∃ w f, q = ZFSet.pair w f ∧ OrderForm T (ρ 2) (ρ 0) w f ∧
-      ((∃ R ∈ T, OrderForm T (ρ 2) R w f ∧ Θ T (Avoid.env R (ρ 1) (ρ 2) c)) →
-        Θ T (Avoid.env (ρ 0) (ρ 1) (ρ 2) c))
+      ((∃ R ∈ T, OrderForm T (ρ 2) R w f ∧ Θ T (env4 R (ρ 1) (ρ 2) c)) →
+        Θ T (env4 (ρ 0) (ρ 1) (ρ 2) c))
   have hr (ρ : ℕ → ZFSet.{u}) (r s o c : ℕ) :
       (ρ ∘ fun | 0 => r | 1 => s | 2 => o | _ => c : ℕ → ZFSet.{u}) =
-        Avoid.env (ρ r) (ρ s) (ρ o) (ρ c) := by
+        env4 (ρ r) (ρ s) (ρ o) (ρ c) := by
     funext i
     match i with
     | 0 | 1 | 2 | _ + 3 => rfl
   have hΘr (r s o c : ℕ) : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦
-      Θ T (Avoid.env (ρ r) (ρ s) (ρ o) (ρ c)) := by
+      Θ T (env4 (ρ r) (ρ s) (ρ o) (ρ c)) := by
     have h := hΘ.reindex fun | 0 => r | 1 => s | 2 => o | _ => c
     simpa only [hr] using h
   have hΨ : PureFormula Ψ :=
@@ -271,11 +271,11 @@ theorem exists_centred_name (B : Book M) (hα : α ∈ aleph2In M.carrier)
     .bex_pair 3 (.bex_pair 0 ((orderForm_def 6 4 1 0).and
       ((PureFormula.ex ((orderForm_def 7 0 2 1).and (hΘr 0 6 7 4))).imp (hΘr 4 5 6 3))))
   have he (T : Set ZFSet.{u}) (R S : ZFSet.{u}) :
-      Ψ T (Avoid.env R S (aleph1In M.carrier) (params M c)) ↔
+      Ψ T (env4 R S (aleph1In M.carrier) (params M c)) ↔
         IsCentredOrder T (aleph1In M.carrier) R ∧
           ((∃ R ∈ T, IsCentredOrder T (aleph1In M.carrier) R ∧
-            Θ T (Avoid.env R S (aleph1In M.carrier) c)) →
-              Θ T (Avoid.env R S (aleph1In M.carrier) c)) := by
+            Θ T (env4 R S (aleph1In M.carrier) c)) →
+              Θ T (env4 R S (aleph1In M.carrier) c)) := by
     simp only [← orderForm_iff]
     constructor
     · rintro ⟨c', q, h1, w, f, h2, h⟩
@@ -289,7 +289,7 @@ theorem exists_centred_name (B : Book M) (hα : α ∈ aleph2In M.carrier)
     by_cases h : ∃ R ∈ (M.extend _ hK).carrier,
         IsCentredOrder (M.extend _ hK).carrier (aleph1In M.carrier) R ∧
           Θ (M.extend _ hK).carrier
-            (Avoid.env R (B.listed (B.index_lt hα) F₀ K) (aleph1In M.carrier) c)
+            (env4 R (B.listed (B.index_lt hα) F₀ K) (aleph1In M.carrier) c)
     · obtain ⟨R, hR, hc, hΘR⟩ := h
       exact ⟨R, hR, hc.subset, (he _ _ _).mpr ⟨hc, fun _ ↦ hΘR⟩⟩
     · exact ⟨_, prod_mem hO hO, fun _ h ↦ h, (he _ _ _).mpr ⟨isCentredOrder_prod hO

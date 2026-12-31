@@ -107,7 +107,7 @@ theorem Describes.view {U : Set ZFSet.{u}} [TransitiveModel U]
     exact ⟨_, hcut, _, hn, _, hS, _, he, _, ha, _, hp, rfl, _, hs, _, hF, hi, rfl⟩
   rcases h with ⟨-, -, rfl, rfl, h⟩ | ⟨-, -, -, rfl, rfl, h⟩ | ⟨-, -, rfl, rfl, h⟩
   · obtain ⟨s, hs, f, hf, hc⟩ := h.total _ hi
-    exact ⟨_, hs, _, hf, hc, trans Hechler.FS_mem hs⟩
+    exact ⟨_, hs, _, hf, hc, trans natSeqs_mem hs⟩
   · obtain ⟨s, hs, f, hf, hc⟩ := h.total _ hi
     obtain ⟨-, hsub, hfin, -⟩ := FreePoset.mem_freeParts.mp hs
     rw [ho] at hsub

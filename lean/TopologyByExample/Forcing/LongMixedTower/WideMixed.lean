@@ -54,31 +54,31 @@ theorem proposalRows_mem {N : Set ZFSet.{u}} {B S : ZFSet.{u}} (hB : B ∈ N) (h
 
 private theorem exists_rows_property : ∃ Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop,
     PureFormula Φ ∧ ∀ (N : Set ZFSet.{u}) [TransitiveModel N] (R O B S : ZFSet.{u}), B ∈ N →
-      S ∈ N → (Φ N (Avoid.env R S O (ZFSet.pair Hechler.FS B)) ↔
+      S ∈ N → (Φ N (env4 R S O (ZFSet.pair natSeqs B)) ↔
         ∃ e ∈ N, Avoid.IsCopy (Avoid.small N (proposalRows B S) S) R O e) := by
   obtain ⟨Θ, hΘ, hs⟩ := Avoid.exists_property.{u}
   have ht := (PureDelta0.bex_pair_mem.{u} 1 (PureDelta0.isEmpty 1).not).toPureFormula
-  have hr : PureFormula (fun T ρ ↦ Θ T (Avoid.env (ρ 3) (ρ 4) (ρ 5) (ρ 0))) := by
+  have hr : PureFormula (fun T ρ ↦ Θ T (env4 (ρ 3) (ρ 4) (ρ 5) (ρ 0))) := by
     refine (hΘ.reindex (fun | 0 => 3 | 1 => 4 | 2 => 5 | _ => 0)).of_iff fun T _ ρ _ ↦ ?_
     suffices ρ ∘ (fun | 0 => 3 | 1 => 4 | 2 => 5 | _ => 0 : ℕ → ℕ) =
-        Avoid.env (ρ 3) (ρ 4) (ρ 5) (ρ 0) by rw [this]
+        env4 (ρ 3) (ρ 4) (ρ 5) (ρ 0) by rw [this]
     funext i
     rcases i with _ | _ | _ | _ <;> rfl
   have h := (ht.not.and hΘ).or (ht.and (PureFormula.bex_pair 3
     (.ex ((PureDelta0.isPair 2 4 0).toPureFormula.and hr))))
   refine ⟨_, h, fun N _ R O B S hB hS ↦ ?_⟩
-  have aux : (∃ f b, ZFSet.pair Hechler.FS B = ZFSet.pair f b ∧
-      ∃ p ∈ N, p = ZFSet.pair f S ∧ Θ N (Avoid.env R S O p)) ↔
-      Θ N (Avoid.env R S O (ZFSet.pair Hechler.FS S)) := by
+  have aux : (∃ f b, ZFSet.pair natSeqs B = ZFSet.pair f b ∧
+      ∃ p ∈ N, p = ZFSet.pair f S ∧ Θ N (env4 R S O p)) ↔
+      Θ N (env4 R S O (ZFSet.pair natSeqs S)) := by
     constructor
     · rintro ⟨f, b, he, p, -, rfl, h⟩
       rwa [← (ZFSet.pair_inj.mp he).1] at h
-    · exact fun h ↦ ⟨_, _, rfl, _, pair_mem Hechler.FS_mem hS, rfl, h⟩
+    · exact fun h ↦ ⟨_, _, rfl, _, pair_mem natSeqs_mem hS, rfl, h⟩
   change (¬ (∃ x y, ZFSet.pair x y ∈ S ∧ x ≠ ∅) ∧
-      Θ N (Avoid.env R S O (ZFSet.pair Hechler.FS B)) ∨
+      Θ N (env4 R S O (ZFSet.pair natSeqs B)) ∨
       (∃ x y, ZFSet.pair x y ∈ S ∧ x ≠ ∅) ∧
-      (∃ f b, ZFSet.pair Hechler.FS B = ZFSet.pair f b ∧
-        ∃ p ∈ N, p = ZFSet.pair f S ∧ Θ N (Avoid.env R S O p))) ↔ _
+      (∃ f b, ZFSet.pair natSeqs B = ZFSet.pair f b ∧
+        ∃ p ∈ N, p = ZFSet.pair f S ∧ Θ N (env4 R S O p))) ↔ _
   rw [aux, hs _ _ _ _ _ hB hS, hs _ _ _ _ _ hS hS]
   unfold proposalRows
   split
@@ -138,7 +138,7 @@ traces, or a copy of the avoiding poset determined by `proposalRows B S` and `S`
 private theorem exists_mixed_property (J : Admission.{u}) :
     ∃ Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop,
     PureFormula Φ ∧ ∀ (N : Set ZFSet.{u}) [TransitiveModel N] (o B t S O R : ZFSet.{u}), B ∈ N →
-      S ∈ N → (Φ N (Avoid.env R S O (ZFSet.pair Hechler.FS (ZFSet.pair (ZFSet.pair Hechler.FS B)
+      S ∈ N → (Φ N (env4 R S O (ZFSet.pair natSeqs (ZFSet.pair (ZFSet.pair natSeqs B)
         (ZFSet.pair t o)))) ↔ Mixed N o B t S O R J) := by
   obtain ⟨Φ, hΦ, hs⟩ := Hechler.exists_property.{u}
   obtain ⟨Θ, hΘ, hsΘ⟩ := exists_rows_property.{u}
@@ -152,9 +152,9 @@ private theorem exists_mixed_property (J : Admission.{u}) :
   refine ⟨_, h, fun N _ o B t S O R hB hS ↦ ?_⟩
   have key (o' t' x q y p : ZFSet.{u}) (c : ZFSet.{u}) :
       let ρ := envCons o' (envCons t' (envCons x (envCons q (envCons y (envCons p
-        (Avoid.env R S O c))))))
+        (env4 R S O c))))))
       ρ ∘ (fun | 0 => 6 | 1 => 8 | _ => 5 : ℕ → ℕ) = FSBook.env R O p ∧
-      ρ ∘ (fun | 0 => 6 | 1 => 7 | 2 => 8 | _ => 3 : ℕ → ℕ) = Avoid.env R S O q := by
+      ρ ∘ (fun | 0 => 6 | 1 => 7 | 2 => 8 | _ => 3 : ℕ → ℕ) = env4 R S O q := by
     refine ⟨funext fun i ↦ ?_, funext fun i ↦ ?_⟩
     · match i with
       | 0 => rfl
@@ -170,15 +170,15 @@ private theorem exists_mixed_property (J : Admission.{u}) :
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (show ZFSet.pair _ _ = ZFSet.pair p y from h1)
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (show ZFSet.pair _ _ = ZFSet.pair q x from h2)
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (show ZFSet.pair _ _ = ZFSet.pair t' o' from h3)
-    obtain ⟨k1, k3⟩ := key o t (ZFSet.pair t o) (ZFSet.pair Hechler.FS B) (ZFSet.pair
-      (ZFSet.pair Hechler.FS B) (ZFSet.pair t o)) Hechler.FS _
+    obtain ⟨k1, k3⟩ := key o t (ZFSet.pair t o) (ZFSet.pair natSeqs B) (ZFSet.pair
+      (ZFSet.pair natSeqs B) (ZFSet.pair t o)) natSeqs _
     rw [k1, k3, hs, hsΘ _ _ _ _ _ hB hS] at h
     exact h
   · intro h
     refine ⟨_, _, rfl, _, _, rfl, _, _, rfl, ?_⟩
-    obtain ⟨k1, k3⟩ := key o t (ZFSet.pair t o) (ZFSet.pair Hechler.FS B) (ZFSet.pair
-      (ZFSet.pair Hechler.FS B) (ZFSet.pair t o)) Hechler.FS (ZFSet.pair Hechler.FS (ZFSet.pair
-        (ZFSet.pair Hechler.FS B) (ZFSet.pair t o)))
+    obtain ⟨k1, k3⟩ := key o t (ZFSet.pair t o) (ZFSet.pair natSeqs B) (ZFSet.pair
+      (ZFSet.pair natSeqs B) (ZFSet.pair t o)) natSeqs (ZFSet.pair natSeqs (ZFSet.pair
+        (ZFSet.pair natSeqs B) (ZFSet.pair t o)))
     rw [k1, k3, hs, hsΘ _ _ _ _ _ hB hS]
     exact h
 
@@ -274,7 +274,7 @@ theorem exists_mixed_book_for (J : Admission.{u}) (hpow : HasInjectionIn M.carri
   have hWW : HasInjectionIn M.carrier (ZFSet.prod I.W I.W) I.W :=
     hasInjectionIn_card_prod_self aleph2In_mem isCardinalIn_aleph2In (omega_subset_alephNatIn 2)
   obtain ⟨Φ, hΦ, hs⟩ := exists_mixed_property J
-  refine (I.exists_param_book hΦ (pair_mem Hechler.FS_mem (pair_mem (pair_mem Hechler.FS_mem hB)
+  refine (I.exists_param_book hΦ (pair_mem natSeqs_mem (pair_mem (pair_mem natSeqs_mem hB)
     (pair_mem ht ho))) hr hrf (fun book hb hbf α hα hc h ↦ ?_)
       fun book hb hbf α hα hc K hK ↦ ?_).imp fun book ↦ Exists.imp fun hb ↦ Exists.imp
         fun hbf h β hβ ↦ ⟨(h β hβ).1, fun K hK ↦ ?_⟩

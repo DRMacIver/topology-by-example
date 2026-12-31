@@ -47,15 +47,16 @@ sequences. -/
 structure IsAssignments (N : Set ZFSet.{u}) [TransitiveModel N] (J F : ZFSet.{u}) : Prop where
   mem : F ∈ N
   ideal_mem : J ∈ N
-  mem_iff : ∀ φ, φ ∈ F ↔ φ ∈ N ∧ φ ⊆ ZFSet.prod FS ZFSet.omega ∧ ∀ w ∈ FS.{u}, natSection φ w ∈ J
+  mem_iff : ∀ φ, φ ∈ F ↔ φ ∈ N ∧ φ ⊆ ZFSet.prod natSeqs ZFSet.omega ∧
+    ∀ w ∈ natSeqs.{u}, natSection φ w ∈ J
   down : ∀ X ∈ J, ∀ Z ∈ N, Z ⊆ X → Z ∈ J
   union : ∀ X ∈ J, ∀ Z ∈ J, X ∪ Z ∈ J
   empty : ∅ ∈ J
 
 /-- The order of the pairs of a finite sequence and an assignment. -/
 noncomputable def laverLe (F : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.pairSep (fun p q ↦ ∃ s ∈ FS.{u}, ∃ φ ∈ F, ∃ t ∈ FS.{u}, ∃ ψ ∈ F, p = ZFSet.pair s φ ∧
-    q = ZFSet.pair t ψ ∧ ALe s φ t ψ) (ZFSet.prod FS F) (ZFSet.prod FS F)
+  ZFSet.pairSep (fun p q ↦ ∃ s ∈ natSeqs, ∃ φ ∈ F, ∃ t ∈ natSeqs, ∃ ψ ∈ F, p = ZFSet.pair s φ ∧
+    q = ZFSet.pair t ψ ∧ ALe s φ t ψ) (ZFSet.prod natSeqs F) (ZFSet.prod natSeqs F)
 
 /-- For each sequence of nonempty traces indexed by a positive set, some countable ordinal belongs
 to the traces with indices in a positive set. -/
@@ -63,7 +64,7 @@ def HasPositiveLimits (N : Set ZFSet.{u}) [TransitiveModel N] (e h J : ZFSet.{u}
   ∀ X ∈ N, X ⊆ ZFSet.omega → X ∉ J → ∀ V ∈ N, IsTraceSeq N e h X V →
     ∃ β ∈ aleph1In N, ZFSet.sep (fun j ↦ ZFSet.pair j β ∈ V) X ∉ J
 
-theorem pair_mem_laverLe (hs : s ∈ FS.{u}) (hφ : φ ∈ F) (ht : t ∈ FS.{u}) (hψ : ψ ∈ F) :
+theorem pair_mem_laverLe (hs : s ∈ natSeqs.{u}) (hφ : φ ∈ F) (ht : t ∈ natSeqs.{u}) (hψ : ψ ∈ F) :
     ZFSet.pair (ZFSet.pair s φ) (ZFSet.pair t ψ) ∈ laverLe F ↔ ALe s φ t ψ := by
   refine pair_mem_pairSep.trans ⟨?_, fun h ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨hs, hφ⟩,
     ZFSet.pair_mem_prod.mpr ⟨ht, hψ⟩, s, hs, φ, hφ, t, ht, ψ, hψ, rfl, rfl, h⟩⟩
@@ -73,19 +74,19 @@ theorem pair_mem_laverLe (hs : s ∈ FS.{u}) (hφ : φ ∈ F) (ht : t ∈ FS.{u}
   exact h
 
 theorem laverLe_mem (hF : F ∈ N) : laverLe F ∈ N := by
-  have hP := prod_mem (FS_mem (N := N)) hF
+  have hP := prod_mem (natSeqs_mem (V := N)) hF
   have hraw := PureDelta0.bex.{u} 2 (PureDelta0.bex 4 (PureDelta0.bex 4 (PureDelta0.bex 6
     ((PureDelta0.isPair 3 2 4).and ((PureDelta0.isPair 1 0 5).and
       (delta0_ale 8 6 1 3 2 0))))))
-  refine pairSep_mem ((hraw.toDefinable2 (M := N) [FS, F, ZFSet.omega]
-    (by simp [FS_mem, hF, omega_mem])).of_iff fun ρ _ ↦ ?_) hP hP
+  refine pairSep_mem ((hraw.toDefinable2 (M := N) [natSeqs, F, ZFSet.omega]
+    (by simp [natSeqs_mem, hF, omega_mem])).of_iff fun ρ _ ↦ ?_) hP hP
   refine exists_congr fun s ↦ and_congr_right fun _ ↦ exists_congr fun φ ↦ and_congr_right
     fun _ ↦ exists_congr fun t ↦ and_congr_right fun _ ↦ exists_congr fun ψ ↦
       and_congr_right fun _ ↦ and_congr_right fun _ ↦ and_congr_right fun _ ↦ ale_iff
 
 /-- Induction on finite sequences. -/
 theorem fs_induction {Q : ZFSet.{u} → Prop} (h0 : Q ∅)
-    (hs : ∀ r ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u}, Q r → Q (snoc r k)) (ht : t ∈ FS.{u}) : Q t := by
+    (hs : ∀ r ∈ natSeqs, ∀ k ∈ ZFSet.omega.{u}, Q r → Q (snoc r k)) (ht : t ∈ natSeqs) : Q t := by
   generalize hd : dom t = d
   induction d using ZFSet.inductionOn generalizing t with
   | h d ih =>
@@ -93,8 +94,8 @@ theorem fs_induction {Q : ZFSet.{u} → Prop} (h0 : Q ∅)
     · exact h0
     · exact hs r hr k hk (ih (dom r) (hd ▸ dom_snoc hr hk ▸ ZFSet.mem_insert _ _) hr rfl)
 
-theorem finite_initial (ht : t ∈ FS.{u}) : {s | s ∈ FS.{u} ∧ s ⊆ t}.Finite := by
-  refine fs_induction (Q := fun t ↦ {s | s ∈ FS.{u} ∧ s ⊆ t}.Finite) ?_
+theorem finite_initial (ht : t ∈ natSeqs.{u}) : {s | s ∈ natSeqs.{u} ∧ s ⊆ t}.Finite := by
+  refine fs_induction (Q := fun t ↦ {s | s ∈ natSeqs.{u} ∧ s ⊆ t}.Finite) ?_
     (fun r hr k hk ih ↦ ?_) ht
   · exact (Set.finite_singleton ∅).subset fun s hs ↦
       (ZFSet.eq_empty s).mpr fun x hx ↦ ZFSet.notMem_empty x (hs.2 hx)
@@ -200,9 +201,9 @@ private theorem definable_stemCover (hC : Definable3 N C) (hF : F ∈ N) (hY : Y
 one member of the ideal. The graph `f` records extensions of the stem by members of `X`. -/
 def KeepsStemCover (N : Set ZFSet.{u}) [TransitiveModel N]
     (C : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop) (J F : ZFSet.{u}) : Prop :=
-  ∀ {Y}, Y ∈ N → (∀ p ∈ ZFSet.prod FS F, ∀ q ∈ ZFSet.prod FS F, ∀ i,
+  ∀ {Y}, Y ∈ N → (∀ p ∈ ZFSet.prod natSeqs F, ∀ q ∈ ZFSet.prod natSeqs F, ∀ i,
     ZFSet.pair q p ∈ laverLe F → ZFSet.pair p i ∈ Y → ZFSet.pair q i ∈ Y) →
-    ∀ {K w X}, K ∈ finSubsetsIn N (aleph1In N) → w ∈ FS.{u} → StemCover N C F Y w K → X ∈ N →
+    ∀ {K w X}, K ∈ finSubsetsIn N (aleph1In N) → w ∈ natSeqs.{u} → StemCover N C F Y w K → X ∈ N →
       (∀ k, k ∈ X ↔ k ∈ ZFSet.omega.{u} ∧ ¬ StemCover N C F Y (snoc w k) K) →
       ∀ {f}, f ∈ N → (∀ k ∈ X, ZFSet.pair k (snoc w k) ∈ f) →
         (∀ k v, ZFSet.pair k v ∈ f → v = snoc w k) → X ∈ J
@@ -210,7 +211,7 @@ def KeepsStemCover (N : Set ZFSet.{u}) [TransitiveModel N]
 /-- Laver-Prikry forcing preserves any definable covering test that passes from a stem
 to almost all immediate successors. Both finite sets in the conclusion lie in the ground model. -/
 theorem IsGenExt.laver_cover
-    (hX : IsGenExt N N' (ZFSet.prod FS F) (laverLe F) H) (hH : ∃ G ∈ N', ∀ p, p ∈ G ↔ p ∈ H)
+    (hX : IsGenExt N N' (ZFSet.prod natSeqs F) (laverLe F) H) (hH : ∃ G ∈ N', ∀ p, p ∈ G ↔ p ∈ H)
     (hF : IsAssignments N J F) (hC : Definable3 N C) (hstep : KeepsStemCover N C J F)
     (hc : ∀ {S}, S ∈ N → IsStationaryIn N S → ∃ K ∈ finSubsetsIn N (aleph1In N),
       ∀ β ∈ aleph1In N, ∃ T ∈ finSubsetsIn N (aleph1In N), T ⊆ S ∧ C K T β) :
@@ -221,14 +222,14 @@ theorem IsGenExt.laver_cover
   have hw := omega_mem (M := N)
   have hFin := finSubsetsIn_mem hO
   have hFN := hF.mem
-  have hFS := FS_mem (N := N)
+  have hFS := natSeqs_mem (V := N)
   have h1 := hX.aleph1_eq
   have hN := hX.subset_model
   obtain ⟨G, hG, hGm⟩ := hH
   obtain ⟨Y, hY, hT⟩ := hX.exists_table hS
   have hgood := definable_stemCover hC hFN hY
   -- finite sets which work at the finite sequences where this is possible
-  obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (M := N) (I := FS)
+  obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (M := N) (I := natSeqs)
     (B := finSubsetsIn N (aleph1In N)) (P := fun t K ↦
       (∃ L ∈ finSubsetsIn N (aleph1In N), StemCover N C F Y t L) → StemCover N C F Y t K) hFS hFin
     (by zfdef [hgood]) fun t _ ↦ by
@@ -239,15 +240,15 @@ theorem IsGenExt.laver_cover
           exists_mem_finSubsetsIn hO (Set.finite_empty (α := ZFSet.{u})) fun _ h ↦ h.elim
         exact ⟨L, hL, fun h' ↦ (h h').elim⟩
   have hfF := isFunction_of_isFunc hff
-  have hfp {t K : ZFSet.{u}} (ht : t ∈ FS.{u}) : ZFSet.pair t K ∈ f ↔ K = apply f t :=
+  have hfp {t K : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) : ZFSet.pair t K ∈ f ↔ K = apply f t :=
     ⟨fun h ↦ (apply_eq_of_mem hfF h).symm, fun h ↦ h ▸ pair_apply_mem hfF
       ((dom_eq_of_isFunc hff).symm ▸ ht)⟩
-  let sn := ZFSet.pairSep (fun z v ↦ ∃ r ∈ FS.{u}, ∃ k ∈ ZFSet.omega.{u}, z = ZFSet.pair r k ∧
-    v = snoc r k) (ZFSet.prod FS ZFSet.omega) FS
+  let sn := ZFSet.pairSep (fun z v ↦ ∃ r ∈ natSeqs.{u}, ∃ k ∈ ZFSet.omega.{u}, z = ZFSet.pair r k ∧
+    v = snoc r k) (ZFSet.prod natSeqs ZFSet.omega) natSeqs
   have hsn : sn ∈ N := pairSep_mem ((((PureDelta0.bex.{u} 2 (PureDelta0.bex 4
     ((PureDelta0.isPair 1 0 2).and (PureDelta0.isSnoc 1 0 3)))).toDefinable2 (M := N)
-      [FS, ZFSet.omega] (by simp [hFS, hw])).of_iff fun _ _ ↦ Iff.rfl)) (prod_mem hFS hw) hFS
-  have hsnm {r k v : ZFSet.{u}} (hr : r ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u}) :
+      [natSeqs, ZFSet.omega] (by simp [hFS, hw])).of_iff fun _ _ ↦ Iff.rfl)) (prod_mem hFS hw) hFS
+  have hsnm {r k v : ZFSet.{u}} (hr : r ∈ natSeqs.{u}) (hk : k ∈ ZFSet.omega.{u}) :
       ZFSet.pair (ZFSet.pair r k) v ∈ sn ↔ v = snoc r k := by
     refine pair_mem_pairSep.trans ⟨?_, ?_⟩
     · rintro ⟨-, -, r', -, k', -, h2, h3⟩
@@ -256,11 +257,11 @@ theorem IsGenExt.laver_cover
     · rintro rfl
       exact ⟨ZFSet.pair_mem_prod.mpr ⟨hr, hk⟩, snoc_mem_finSeqs hr hk, r, hr, k, hk, rfl, rfl⟩
   -- the values to be avoided
-  let φs := ZFSet.pairSep (fun r k ↦ ∃ t ∈ FS.{u}, t ⊆ r ∧ ∃ K ∈ finSubsetsIn N (aleph1In N),
-    ZFSet.pair t K ∈ f ∧ StemCover N C F Y r K ∧ ∃ v ∈ FS.{u}, ZFSet.pair (ZFSet.pair r k) v ∈ sn ∧
-      ¬ StemCover N C F Y v K) FS ZFSet.omega
+  let φs := ZFSet.pairSep (fun r k ↦ ∃ t ∈ natSeqs.{u}, t ⊆ r ∧ ∃ K ∈ finSubsetsIn N (aleph1In N),
+    ZFSet.pair t K ∈ f ∧ StemCover N C F Y r K ∧ ∃ v ∈ natSeqs, ZFSet.pair (ZFSet.pair r k) v ∈ sn ∧
+      ¬ StemCover N C F Y v K) natSeqs ZFSet.omega
   have hφsN : φs ∈ N := pairSep_mem (by zfdef [hgood]) hFS hw
-  have hφsm {t r k : ZFSet.{u}} (ht : t ∈ FS.{u}) (hr : r ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u})
+  have hφsm {t r k : ZFSet.{u}} (ht : t ∈ natSeqs) (hr : r ∈ natSeqs) (hk : k ∈ ZFSet.omega.{u})
       (htr : t ⊆ r) (h2 : StemCover N C F Y r (apply f t)) (h3 : ZFSet.pair r k ∉ φs) :
       StemCover N C F Y (snoc r k) (apply f t) := by
     by_contra h4
@@ -270,15 +271,15 @@ theorem IsGenExt.laver_cover
     refine (hF.mem_iff _).mpr ⟨hφsN, Filling.pairSep_subset, fun r hr ↦ ?_⟩
     have hrN := trans hFS hr
     let Bad (t : ZFSet.{u}) := ZFSet.sep (fun k ↦ StemCover N C F Y r (apply f t) ∧
-      ∃ v ∈ FS.{u}, ZFSet.pair (ZFSet.pair r k) v ∈ sn ∧
+      ∃ v ∈ natSeqs.{u}, ZFSet.pair (ZFSet.pair r k) v ∈ sn ∧
         ¬ StemCover N C F Y v (apply f t)) ZFSet.omega
-    have hBad (t : ZFSet.{u}) (ht : t ∈ FS.{u}) : Bad t ∈ J := by
+    have hBad (t : ZFSet.{u}) (ht : t ∈ natSeqs.{u}) : Bad t ∈ J := by
       have hKF := apply_mem_codomain hff ht
       have hKN := mem_of_mem_finSubsetsIn hO hKF
       have hBN : Bad t ∈ N := sep_mem_of_definable (by zfdef [hgood]) hw
       by_cases hg : StemCover N C F Y r (apply f t)
       · refine hstep hY hT.mono hKF hr hg hBN (fun k ↦ ?_)
-          (f := ZFSet.pairSep (fun k v ↦ ZFSet.pair (ZFSet.pair r k) v ∈ sn) ZFSet.omega FS)
+          (f := ZFSet.pairSep (fun k v ↦ ZFSet.pair (ZFSet.pair r k) v ∈ sn) ZFSet.omega natSeqs)
           (pairSep_mem (by zfdef) hw hFS) (fun k hk ↦ ?_) fun k v hv ↦ ?_
         · refine ZFSet.mem_sep.trans (and_congr_right fun hk ↦ ⟨fun ⟨_, v, _, h2, h3⟩ ↦
             (hsnm hr hk).mp h2 ▸ h3, fun h2 ↦ ⟨hg, _, snoc_mem_finSeqs hr hk,
@@ -297,7 +298,7 @@ theorem IsGenExt.laver_cover
     exact ⟨t, ⟨ht, htr⟩, ZFSet.mem_sep.mpr ⟨hk, h3⟩⟩
   have hle {s φ t ψ : ZFSet.{u}} := @pair_mem_laverLe F φ ψ s t
   -- a condition which avoids these values
-  obtain ⟨p₁, hp₁, h2⟩ := hX.meets_dense (Φ := fun p ↦ ∃ t ∈ FS.{u}, ∃ φ ∈ F,
+  obtain ⟨p₁, hp₁, h2⟩ := hX.meets_dense (Φ := fun p ↦ ∃ t ∈ natSeqs.{u}, ∃ φ ∈ F,
     p = ZFSet.pair t φ ∧ φs ⊆ φ) (by zfdef) fun q hq ↦ by
       obtain ⟨t, ht, φ, hφ, rfl⟩ := ZFSet.mem_prod.mp hq
       have h3 := hF.union_mem hφ hφs
@@ -310,7 +311,7 @@ theorem IsGenExt.laver_cover
   have hY' := hN hY
   have hL' := hN hX.R_mem
   have hp₁' := hN (trans hX.P_mem (hX.subset _ hp₁))
-  have hcnt : IsCountableIn N' FS := isCountableIn_finSeqs_omega
+  have hcnt : IsCountableIn N' natSeqs := isCountableIn_finSeqs_omega
   obtain ⟨t₂, ht₂, hs₂⟩ := hSs.press_countable hS hFS' hcnt (R := fun t γ ↦ ∃ φ ∈ F,
     ZFSet.pair t φ ∈ G ∧ ZFSet.pair (ZFSet.pair t φ) (ZFSet.pair t₁ φ₁) ∈ laverLe F ∧
       ZFSet.pair (ZFSet.pair t φ) γ ∈ Y) (by zfdef) fun γ hγ ↦ by
@@ -339,11 +340,11 @@ theorem IsGenExt.laver_cover
         exact ZFSet.mem_sep.mpr ⟨hγ1, φ, hφ, h3⟩) ZFSet.sep_subset)
     exact ⟨K, hK, fun β hβ ↦ let ⟨T, hT, hTS, h3⟩ := hw β hβ
       ⟨T, hT, fun γ hγ ↦ (ZFSet.mem_sep.mp (hTS hγ)).2, h3⟩⟩
-  have hgt {t φ : ZFSet.{u}} (ht : t ∈ FS.{u}) (hal : ALe t φ t₂ φ₂) :
+  have hgt {t φ : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) (hal : ALe t φ t₂ φ₂) :
       StemCover N C F Y t (apply f t₂) := by
-    have h3 : t₂ ⊆ t → (∀ r ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u}, t₂ ⊆ r → snoc r k ⊆ t →
+    have h3 : t₂ ⊆ t → (∀ r ∈ natSeqs.{u}, ∀ k ∈ ZFSet.omega.{u}, t₂ ⊆ r → snoc r k ⊆ t →
         ZFSet.pair r k ∉ φ₂) → StemCover N C F Y t (apply f t₂) := by
-      refine fs_induction (Q := fun t ↦ t₂ ⊆ t → (∀ r ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u}, t₂ ⊆ r →
+      refine fs_induction (Q := fun t ↦ t₂ ⊆ t → (∀ r ∈ natSeqs.{u}, ∀ k ∈ ZFSet.omega.{u}, t₂ ⊆ r →
         snoc r k ⊆ t → ZFSet.pair r k ∉ φ₂) → StemCover N C F Y t (apply f t₂)) (fun h3 _ ↦ ?_)
         (fun r hr k hk ih h3 h4 ↦ ?_) ht
       · have : t₂ = ∅ := (ZFSet.eq_empty _).mpr fun x hx ↦ ZFSet.notMem_empty x (h3 hx)
@@ -379,9 +380,10 @@ theorem IsGenExt.laver_cover
 /-- If `K` works at a finite sequence, then it works at almost all immediate successors. -/
 private theorem one_step (hF : IsAssignments N J F) (hpos : HasPositiveLimits N e h J)
     (hi : IsIndexing (aleph1In N) e) (he : e ∈ N) (hh : h ∈ N) (hY : Y ∈ N)
-    (hmono : ∀ p ∈ ZFSet.prod FS F, ∀ q ∈ ZFSet.prod FS F, ∀ i, ZFSet.pair q p ∈ laverLe F →
+    (hmono : ∀ p ∈ ZFSet.prod natSeqs F, ∀ q ∈ ZFSet.prod natSeqs F,
+      ∀ i, ZFSet.pair q p ∈ laverLe F →
       ZFSet.pair p i ∈ Y → ZFSet.pair q i ∈ Y) {K X : ZFSet.{u}}
-    (hK : K ∈ N) (hw : w ∈ FS.{u}) (hg : StemCover N (CovIn N (aleph1In N) e h) F Y w K)
+    (hK : K ∈ N) (hw : w ∈ natSeqs.{u}) (hg : StemCover N (CovIn N (aleph1In N) e h) F Y w K)
     (hX : X ∈ N) (hXm : ∀ k, k ∈ X ↔ k ∈ ZFSet.omega.{u} ∧
       ¬ StemCover N (CovIn N (aleph1In N) e h) F Y (snoc w k) K)
     {f : ZFSet.{u}} (hf : f ∈ N) (hfm : ∀ k ∈ X, ZFSet.pair k (snoc w k) ∈ f)
@@ -391,13 +393,14 @@ private theorem one_step (hF : IsAssignments N J F) (hpos : HasPositiveLimits N 
   have hωN := omega_mem (M := N)
   have hPO := powersetIn_mem hO
   have hFN := hF.mem
-  have hFS := FS_mem (N := N)
-  have hsn {k : ZFSet.{u}} (hk : k ∈ X) : snoc w k ∈ FS := snoc_mem_finSeqs hw ((hXm k).mp hk).1
+  have hFS := natSeqs_mem (V := N)
+  have hsn {k : ZFSet.{u}} (hk : k ∈ X) : snoc w k ∈ natSeqs :=
+    snoc_mem_finSeqs hw ((hXm k).mp hk).1
   -- traces which are not covered
   obtain ⟨g, hgN, hgf, hgs⟩ := exists_selector_of_definable (M := N) (I := X)
     (B := powersetIn N (aleph1In N)) (P := fun k W ↦ (∀ γ ∈ aleph1In N,
       HitsAt ZFSet.omega (aleph1In N) e h (aleph1In N) W γ → γ ∈ W) ∧ (∃ β ∈ aleph1In N, β ∈ W) ∧
-        (∀ η ∈ K, η ∉ W) ∧ ∀ v ∈ FS.{u}, ZFSet.pair k v ∈ f → ∀ γ ∈ aleph1In N, ∀ φ ∈ F,
+        (∀ η ∈ K, η ∉ W) ∧ ∀ v ∈ natSeqs.{u}, ZFSet.pair k v ∈ f → ∀ γ ∈ aleph1In N, ∀ φ ∈ F,
           ZFSet.pair (ZFSet.pair v φ) γ ∈ Y →
             ¬ HitsAt ZFSet.omega (aleph1In N) e h (aleph1In N) W γ)
     hX hPO (by unfold HitsAt; zfdef) fun k hk ↦ by
@@ -458,7 +461,7 @@ private theorem one_step (hF : IsAssignments N J F) (hpos : HasPositiveLimits N 
 /-- Laver-Prikry forcing with an ideal for which traces have positive limits keeps the covering
 property. -/
 theorem IsGenExt.laver_stationaryCoveringIn
-    (hX : IsGenExt N N' (ZFSet.prod FS F) (laverLe F) H) (hH : ∃ G ∈ N', ∀ p, p ∈ G ↔ p ∈ H)
+    (hX : IsGenExt N N' (ZFSet.prod natSeqs F) (laverLe F) H) (hH : ∃ G ∈ N', ∀ p, p ∈ G ↔ p ∈ H)
     (hF : IsAssignments N J F) (hpos : HasPositiveLimits N e h J)
     (hi : IsIndexing (aleph1In N) e) (he : e ∈ N) (hh : h ∈ N)
     (hc : StationaryCoveringIn N e h) : StationaryCoveringIn N' e h := by

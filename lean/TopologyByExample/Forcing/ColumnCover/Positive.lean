@@ -168,9 +168,9 @@ private theorem PositiveColumns.keepsStemCover (hc : PositiveColumns N W J) (hW 
   have hO := aleph1In_mem (M := N)
   have hKN := mem_of_mem_finSubsetsIn hO hK
   have hFN := hF.mem
-  have hFS := FS_mem (N := N)
+  have hFS := natSeqs_mem (V := N)
   obtain ⟨g, hg, hgf, hbad⟩ := exists_selector_of_definable (M := N) (I := X) (B := aleph1In N)
-    (P := fun k d ↦ ¬ MeetsColumn W d K ∧ ∀ v ∈ FS.{u}, ZFSet.pair k v ∈ f →
+    (P := fun k d ↦ ¬ MeetsColumn W d K ∧ ∀ v ∈ natSeqs.{u}, ZFSet.pair k v ∈ f →
       ∀ γ ∈ aleph1In N, ∀ φ ∈ F, ZFSet.pair (ZFSet.pair v φ) γ ∈ Y → ZFSet.pair d γ ∉ W)
     hX hO (by unfold MeetsColumn; zfdef) fun k hk ↦ by
       have hno := ((hXm k).mp hk).2
@@ -203,7 +203,7 @@ private theorem PositiveColumns.keepsStemCover (hc : PositiveColumns N W J) (hW 
 /-- Laver-Prikry forcing preserves covers of matrices with positive columns. -/
 theorem ColumnCover.laver_of_positive {H : Set ZFSet.{u}} (hc : ColumnCover N W) (hW : W ∈ N)
     (hl : LocalColumns (aleph1In N) W) (hF : IsAssignments N J F) (hp : PositiveColumns N W J)
-    (hX : IsGenExt N N' (ZFSet.prod FS F) (IndependentSplitting.laverLe F) H)
+    (hX : IsGenExt N N' (ZFSet.prod natSeqs F) (IndependentSplitting.laverLe F) H)
     (hH : ∃ G ∈ N', ∀ p, p ∈ G ↔ p ∈ H) : ColumnCover N' W := by
   have hO := aleph1In_mem (M := N)
   intro A hA hs
@@ -219,7 +219,7 @@ theorem ColumnCover.laver_of_positive {H : Set ZFSet.{u}} (hc : ColumnCover N W)
 /-- Avoiding forcing, including the case of the finite ideal, preserves column covers. -/
 theorem ColumnCover.laver {H : Set ZFSet.{u}} (hc : ColumnCover N W) (hW : W ∈ N)
     (hl : LocalColumns (aleph1In N) W) (hF : IsAssignments N (smallIdeal N B S) F)
-    (hX : IsGenExt N N' (ZFSet.prod FS F) (IndependentSplitting.laverLe F) H)
+    (hX : IsGenExt N N' (ZFSet.prod natSeqs F) (IndependentSplitting.laverLe F) H)
     (hH : ∃ G ∈ N', ∀ p, p ∈ G ↔ p ∈ H) : ColumnCover N' W :=
   hc.laver_of_positive hW hl hF hc.positive_small hX hH
 

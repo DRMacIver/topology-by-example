@@ -52,7 +52,7 @@ continuum hypothesis. -/
 theorem followable_alwaysCopy (hCH : CHIn M.carrier) :
     Book.Rule.Followable (M := M) fun B _ F _ hα ↦ AlwaysCopy M B.mem B.func F hα := by
   obtain ⟨Φ, hΦ, hspec⟩ := exists_property.{u}
-  refine (Book.followable_has hΦ FS_mem fun B α hα K hK ↦ ?_).congr fun B _ _ F _ α hα ↦
+  refine (Book.followable_has hΦ natSeqs_mem fun B α hα K hK ↦ ?_).congr fun B _ _ F _ α hα ↦
     forall₂_congr fun K hK ↦ hspec _ _ _
   obtain ⟨R, hR, hRs, h⟩ := exists_copy M B.mem B.func hCH hα hK
   exact ⟨R, hR, hRs, (hspec _ _ _).mpr h⟩

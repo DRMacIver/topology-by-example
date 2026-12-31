@@ -43,7 +43,7 @@ theorem settles_of_stems (hC : IsStemCopy V L F Q.le Q.P e)
   have hP := Q.P_mem
   have hF := hC.F_mem
   have he := hC.e_mem
-  have hFS : FS.{u} ∈ V := FS_mem
+  have hFS : natSeqs.{u} ∈ V := natSeqs_mem
   have hqV := trans hP hq
   let R t a := ∀ r ∈ Q.P, Q.Le r q → ∀ φ ∈ F, ZFSet.pair r (ZFSet.pair t φ) ∈ e →
     ∀ x ∈ A.T.X, A.T.At p a x → ∀ b ∈ A.T.B, x ∈ b → Possible Q F e D q t b

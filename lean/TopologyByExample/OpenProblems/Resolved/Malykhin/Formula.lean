@@ -49,7 +49,7 @@ private theorem represented_formula : Uniform.{u} fun V _ ρ ↦
   uform_auto
 
 private theorem request_iff {V : Set ZFSet.{u}} [TransitiveModel V] (R S O : ZFSet.{u}) :
-    Request V (Avoid.env R S O FS) ↔
+    Request V (env4 R S O natSeqs) ↔
       ∃ I ∈ V, Represents V O S I ∧ ∃ e ∈ V, Avoid.IsCopy (assignments V I) R O e := by
   constructor
   · rintro ⟨I, hi, hr, F, hf, he, e, h, hc⟩
@@ -66,7 +66,7 @@ private theorem request_iff {V : Set ZFSet.{u}} [TransitiveModel V] (R S O : ZFS
 /-- The choice is expressed by one formula in all transitive models. -/
 theorem exists_property : ∃ Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop, PureFormula Φ ∧
     ∀ (V : Set ZFSet.{u}) [TransitiveModel V] (R S O : ZFSet.{u}), R ∈ V → S ∈ V → O ∈ V →
-      (Φ V (Avoid.env R S O FS) ↔ Fits V R S O) := by
+      (Φ V (env4 R S O natSeqs) ↔ Fits V R S O) := by
   obtain ⟨φ, hφ⟩ := request_formula.{u}
   obtain ⟨ψ, hψ⟩ := represented_formula.{u}
   have hf : PureFormula.{u} (fun T ↦ Realize T φ) := ⟨_, fun _ _ _ _ ↦ Iff.rfl⟩
@@ -74,14 +74,14 @@ theorem exists_property : ∃ Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Pro
   obtain ⟨Φ, hΦ, h⟩ := Hechler.exists_property.{u}
   refine ⟨_, hf.or (hg.not.and (hΦ.reindex (fun | 0 => 0 | 1 => 2 | _ => 3))),
     fun V _ R S O hR hS hO ↦ ?_⟩
-  have hρ (i : ℕ) : Avoid.env R S O FS i ∈ V := by
+  have hρ (i : ℕ) : env4 R S O natSeqs i ∈ V := by
     match i with
     | 0 => exact hR
     | 1 => exact hS
     | 2 => exact hO
-    | _ + 3 => exact FS_mem
-  have he : Avoid.env R S O FS ∘ (fun | 0 => 0 | 1 => 2 | _ => 3 : ℕ → ℕ) =
-      FSBook.env R O FS := by
+    | _ + 3 => exact natSeqs_mem
+  have he : env4 R S O natSeqs ∘ (fun | 0 => 0 | 1 => 2 | _ => 3 : ℕ → ℕ) =
+      FSBook.env R O natSeqs := by
     funext i
     match i with
     | 0 => rfl

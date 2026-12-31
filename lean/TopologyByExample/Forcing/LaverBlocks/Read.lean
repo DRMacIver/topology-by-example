@@ -85,7 +85,7 @@ private theorem prune_step (hT : IsLaverTree V T) (h : Blocks D) (hD : D ∈ V) 
     ∃ β ∈ aleph1In V, Mark R (snoc t k) a β
   have hu : Often fun k ↦ ∃ b ∈ D, P k b := by
     intro n hn'
-    obtain ⟨k, hk, hnk, hv⟩ := hs.2.2 t ht hst _ (omega_union hn' hcw)
+    obtain ⟨k, hk, hnk, hv⟩ := hs.2.2 t ht hst _ (union_mem_omega hn' hcw)
     have hv' : Above D (aleph1In V) R (snoc t k) m := by
       by_contra ha
       have hck := mem_of_subset_of_mem hcw hk

@@ -43,15 +43,15 @@ abbrev Codes (J u l c : ZFSet.{u}) : Prop := ZFSet.pair (ZFSet.pair u l) c ∈ J
 /-- The set `x` represents the pair `(s, φ)`. -/
 def Reads (J x s φ : ZFSet.{u}) : Prop :=
   HasStem s x ∧
-    (∀ c ∈ ZFSet.omega.{u}, c ∈ x → ∃ u ∈ FS.{u}, ∃ l ∈ ZFSet.omega.{u}, Codes J u l c) ∧
-      ∀ u ∈ FS.{u}, ∀ m ∈ ZFSet.omega.{u}, ZFSet.pair u m ∈ φ → ∀ l ∈ ZFSet.omega.{u},
+    (∀ c ∈ ZFSet.omega.{u}, c ∈ x → ∃ u ∈ natSeqs.{u}, ∃ l ∈ ZFSet.omega.{u}, Codes J u l c) ∧
+      ∀ u ∈ natSeqs.{u}, ∀ m ∈ ZFSet.omega.{u}, ZFSet.pair u m ∈ φ → ∀ l ∈ ZFSet.omega.{u},
         ∀ c ∈ ZFSet.omega.{u}, Codes J u l c → (c ∈ x ↔ l ∈ m)
 
 /-- The codes in `x` are given by the values of `φ`. -/
-theorem Reads.code_mem_iff (h : Reads J x s φ) (hφ : ZFSet.IsFunc FS ZFSet.omega φ)
-    {u l c : ZFSet.{u}} (hu : u ∈ FS.{u}) (hl : l ∈ ZFSet.omega.{u}) (hc : c ∈ ZFSet.omega.{u})
+theorem Reads.code_mem_iff (h : Reads J x s φ) (hφ : ZFSet.IsFunc natSeqs ZFSet.omega φ)
+    {u l c : ZFSet.{u}} (hu : u ∈ natSeqs.{u}) (hl : l ∈ ZFSet.omega.{u}) (hc : c ∈ ZFSet.omega.{u})
     (hj : Codes J u l c) : c ∈ x ↔ l ∈ apply φ u :=
-  h.2.2 u hu _ (apply_mem_codomain hφ hu) ((mem_iff_apply hφ hu).mpr rfl) l hl c hc hj
+  h.2.2 u hu _ (apply_mem_codomain hφ hu) ((pair_mem_iff_eq_apply hφ hu).mpr rfl) l hl c hc hj
 
 /-- The formula for the conditions. The variables are a set, `ω`, the set of finite sequences and
 the coding function. -/
@@ -88,30 +88,30 @@ theorem hechlerOrder_def : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
 /-- The function represented by `x`. -/
 def readFun (J x : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.pairSep (fun u m ↦ ∀ l ∈ ZFSet.omega.{u}, ∀ c ∈ ZFSet.omega.{u}, Codes J u l c →
-    (c ∈ x ↔ l ∈ m)) FS ZFSet.omega
+    (c ∈ x ↔ l ∈ m)) natSeqs ZFSet.omega
 
 /-- The function represented by an element of a model belongs to the model. -/
 theorem readFun_mem {V : Set ZFSet.{u}} [TransitiveModel V] (hJ : J ∈ V) (hx : x ∈ V) :
     readFun J x ∈ V := by
-  have hF : FS.{u} ∈ V := FS_mem
+  have hF : natSeqs.{u} ∈ V := natSeqs_mem
   exact pairSep_mem (by
     unfold Definable2 Codes
     zfdef) hF omega_mem
 
 section Coding
 
-variable (hJ : IsInjection (ZFSet.prod FS ZFSet.omega) ZFSet.omega J)
+variable (hJ : IsInjection (ZFSet.prod natSeqs ZFSet.omega) ZFSet.omega J)
 
 include hJ
 
-private theorem exists_code {u l : ZFSet.{u}} (hu : u ∈ FS.{u}) (hl : l ∈ ZFSet.omega.{u}) :
+private theorem exists_code {u l : ZFSet.{u}} (hu : u ∈ natSeqs.{u}) (hl : l ∈ ZFSet.omega.{u}) :
     ∃ c ∈ ZFSet.omega.{u}, Codes J u l c := by
   obtain ⟨c, hc, -⟩ := hJ.1.2 _ (ZFSet.pair_mem_prod.mpr ⟨hu, hl⟩)
   exact ⟨c, (ZFSet.pair_mem_prod.mp (hJ.1.1 hc)).2, hc⟩
 
 /-- Every condition represents a pair. -/
-theorem HechlerCond.exists_reads (h : HechlerCond x ZFSet.omega FS J) :
-    ZFSet.IsFunc FS ZFSet.omega (readFun J x) ∧ ∃ s ∈ FS.{u}, Reads J x s (readFun J x) := by
+theorem HechlerCond.exists_reads (h : HechlerCond x ZFSet.omega natSeqs J) :
+    ZFSet.IsFunc natSeqs ZFSet.omega (readFun J x) ∧ ∃ s ∈ natSeqs, Reads J x s (readFun J x) := by
   obtain ⟨s, hs, hst, hc, hm⟩ := h
   refine ⟨⟨fun z hz ↦ ?_, fun u hu ↦ ?_⟩, s, hs, hst, hc, fun u _ m _ hum ↦
     (pair_mem_pairSep.mp hum).2.2⟩
@@ -131,16 +131,17 @@ theorem HechlerCond.exists_reads (h : HechlerCond x ZFSet.omega FS J) :
 
 omit hJ in
 /-- A set which represents a pair is a condition. -/
-theorem Reads.cond (h : Reads J x s φ) (hs : s ∈ FS.{u}) (hφ : ZFSet.IsFunc FS ZFSet.omega φ) :
-    HechlerCond x ZFSet.omega FS J :=
+theorem Reads.cond (h : Reads J x s φ) (hs : s ∈ natSeqs.{u})
+    (hφ : ZFSet.IsFunc natSeqs ZFSet.omega φ) :
+    HechlerCond x ZFSet.omega natSeqs J :=
   ⟨s, hs, h.1, h.2.1, fun _ hu ↦ ⟨_, apply_mem_codomain hφ hu, fun _ hl _ hc hj ↦
     h.code_mem_iff hφ hu hl hc hj⟩⟩
 
 /-- The order between the represented pairs. -/
-theorem Reads.order_iff (h : Reads J x s φ) (h' : Reads J y t ψ) (ht : t ∈ FS.{u})
-    (hφ : ZFSet.IsFunc FS ZFSet.omega φ) (hψ : ZFSet.IsFunc FS ZFSet.omega ψ) :
-    HechlerOrder x y ZFSet.omega FS J ↔ HLe s φ t ψ := by
-  have hlt {u l : ZFSet.{u}} (hu : u ∈ FS.{u}) (hl : l ∈ apply ψ u) : l ∈ ZFSet.omega.{u} :=
+theorem Reads.order_iff (h : Reads J x s φ) (h' : Reads J y t ψ) (ht : t ∈ natSeqs.{u})
+    (hφ : ZFSet.IsFunc natSeqs ZFSet.omega φ) (hψ : ZFSet.IsFunc natSeqs ZFSet.omega ψ) :
+    HechlerOrder x y ZFSet.omega natSeqs J ↔ HLe s φ t ψ := by
+  have hlt {u l : ZFSet.{u}} (hu : u ∈ natSeqs.{u}) (hl : l ∈ apply ψ u) : l ∈ ZFSet.omega.{u} :=
     isOrdinal_omega.isTransitive _ (apply_mem_codomain hψ hu) hl
   constructor
   · rintro ⟨hxy, h3⟩
@@ -162,11 +163,11 @@ theorem Reads.order_iff (h : Reads J x s φ) (h' : Reads J y t ψ) (ht : t ∈ F
         ((h.1.subset_iff hv).mp hvx) ((h'.code_mem_iff hψ hu hl hc hj).mp hcy)
 
 /-- Every pair is represented. -/
-theorem exists_reads {V : Set ZFSet.{u}} [TransitiveModel V] (hJV : J ∈ V) (hs : s ∈ FS.{u})
-    (hφV : φ ∈ V) (hφ : ZFSet.IsFunc FS ZFSet.omega φ) :
+theorem exists_reads {V : Set ZFSet.{u}} [TransitiveModel V] (hJV : J ∈ V) (hs : s ∈ natSeqs.{u})
+    (hφV : φ ∈ V) (hφ : ZFSet.IsFunc natSeqs ZFSet.omega φ) :
     ∃ x ∈ V, x ⊆ base ∧ Reads J x s φ := by
-  have hF : FS.{u} ∈ V := FS_mem
-  let Y := ZFSet.sep (fun c ↦ ∃ u ∈ FS.{u}, ∃ l ∈ ZFSet.omega.{u}, Codes J u l c ∧
+  have hF : natSeqs.{u} ∈ V := natSeqs_mem
+  let Y := ZFSet.sep (fun c ↦ ∃ u ∈ natSeqs.{u}, ∃ l ∈ ZFSet.omega.{u}, Codes J u l c ∧
     ∃ m ∈ ZFSet.omega.{u}, ZFSet.pair u m ∈ φ ∧ l ∈ m) ZFSet.omega
   have hY : Y ∈ V := sep_mem' omega_mem (by
     unfold Codes
@@ -187,14 +188,14 @@ theorem exists_reads {V : Set ZFSet.{u}} [TransitiveModel V] (hJV : J ∈ V) (hs
 end Coding
 
 /-- The empty set represents the empty sequence and the function with value `0`. -/
-theorem reads_empty : Reads J ∅ ∅ (ZFSet.prod FS {∅}) := by
+theorem reads_empty : Reads J ∅ ∅ (ZFSet.prod natSeqs {∅}) := by
   refine ⟨⟨fun _ h ↦ h, fun _ h ↦ .inl h⟩, fun _ _ h ↦ (ZFSet.notMem_empty _ h).elim,
     fun u _ m _ hum l _ c _ _ ↦ ?_⟩
   obtain rfl := ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hum).2
   exact iff_of_false (ZFSet.notMem_empty _) (ZFSet.notMem_empty _)
 
 /-- The function with value `0`. -/
-theorem isFunc_zero : ZFSet.IsFunc FS.{u} ZFSet.omega (ZFSet.prod FS {∅}) := by
+theorem isFunc_zero : ZFSet.IsFunc natSeqs.{u} ZFSet.omega (ZFSet.prod natSeqs {∅}) := by
   refine ⟨fun z hz ↦ ?_, fun u hu ↦ ⟨∅, ZFSet.pair_mem_prod.mpr
     ⟨hu, ZFSet.mem_singleton.mpr rfl⟩, fun m hm ↦
       ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hm).2⟩⟩
@@ -203,11 +204,11 @@ theorem isFunc_zero : ZFSet.IsFunc FS.{u} ZFSet.omega (ZFSet.prod FS {∅}) := b
 
 /-- The formulas for the conditions of Hechler forcing. -/
 def hechlerBounded (M : CTM.{u}) (hJM : J ∈ M.carrier)
-    (hJ : IsInjection (ZFSet.prod FS ZFSet.omega) ZFSet.omega J) : BoundedPoset M where
-  env := fun | 0 => ZFSet.omega | 1 => FS | _ => J
+    (hJ : IsInjection (ZFSet.prod natSeqs ZFSet.omega) ZFSet.omega J) : BoundedPoset M where
+  env := fun | 0 => ZFSet.omega | 1 => natSeqs | _ => J
   env_mem := by
     rintro (_ | _ | i)
-    exacts [omega_mem, FS_mem, hJM]
+    exacts [omega_mem, natSeqs_mem, hJM]
   C := fun ρ ↦ HechlerCond (ρ 0) (ρ 1) (ρ 2) (ρ 3)
   C_def := hechlerCond_def
   L := fun ρ ↦ HechlerOrder (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4)
@@ -228,21 +229,21 @@ def hechlerBounded (M : CTM.{u}) (hJM : J ∈ M.carrier)
 section Poset
 
 variable {M : CTM.{u}} (hJM : J ∈ M.carrier)
-  (hJ : IsInjection (ZFSet.prod FS ZFSet.omega) ZFSet.omega J) {V : Set ZFSet.{u}}
+  (hJ : IsInjection (ZFSet.prod natSeqs ZFSet.omega) ZFSet.omega J) {V : Set ZFSet.{u}}
   [TransitiveModel V] (hV : M.carrier ⊆ V)
 
-private theorem mem_funs : φ ∈ funsIn V FS.{u} ZFSet.omega.{u} ↔
-    φ ∈ V ∧ ZFSet.IsFunc FS ZFSet.omega φ := mem_funsIn FS_mem omega_mem
+private theorem mem_funs : φ ∈ funsIn V natSeqs.{u} ZFSet.omega.{u} ↔
+    φ ∈ V ∧ ZFSet.IsFunc natSeqs ZFSet.omega φ := mem_funsIn natSeqs_mem omega_mem
 
 /-- Every condition represents a pair in the model. -/
 theorem hechler_reads (hx : x ∈ ((hechlerBounded M hJM hJ).poset hV).P) :
-    ∃ s ∈ FS.{u}, ∃ φ ∈ funsIn V FS.{u} ZFSet.omega.{u}, Reads J x s φ := by
+    ∃ s ∈ natSeqs.{u}, ∃ φ ∈ funsIn V natSeqs.{u} ZFSet.omega.{u}, Reads J x s φ := by
   obtain ⟨hxV, -, hx⟩ := (BoundedPoset.mem_poset hV).mp hx
   obtain ⟨hf, s, hs, h⟩ := HechlerCond.exists_reads hJ hx
   exact ⟨s, hs, _, mem_funs.mpr ⟨readFun_mem (hV hJM) hxV, hf⟩, h⟩
 
 /-- Every pair in the model is represented by a condition. -/
-theorem exists_hechler (hs : s ∈ FS.{u}) (hφ : φ ∈ funsIn V FS.{u} ZFSet.omega.{u}) :
+theorem exists_hechler (hs : s ∈ natSeqs.{u}) (hφ : φ ∈ funsIn V natSeqs.{u} ZFSet.omega.{u}) :
     ∃ x ∈ ((hechlerBounded M hJM hJ).poset hV).P, Reads J x s φ := by
   obtain ⟨hφV, hf⟩ := mem_funs.mp hφ
   obtain ⟨x, hxV, hxb, h⟩ := exists_reads hJ (hV hJM) hs hφV hf
@@ -251,8 +252,8 @@ theorem exists_hechler (hs : s ∈ FS.{u}) (hφ : φ ∈ funsIn V FS.{u} ZFSet.o
 /-- The order of the poset is the order of the represented pairs. -/
 theorem hechler_le (hx : x ∈ ((hechlerBounded M hJM hJ).poset hV).P)
     (hy : y ∈ ((hechlerBounded M hJM hJ).poset hV).P) (h : Reads J x s φ) (h' : Reads J y t ψ)
-    (ht : t ∈ FS.{u}) (hφ : φ ∈ funsIn V FS.{u} ZFSet.omega.{u})
-    (hψ : ψ ∈ funsIn V FS.{u} ZFSet.omega.{u}) :
+    (ht : t ∈ natSeqs.{u}) (hφ : φ ∈ funsIn V natSeqs.{u} ZFSet.omega.{u})
+    (hψ : ψ ∈ funsIn V natSeqs.{u} ZFSet.omega.{u}) :
     ((hechlerBounded M hJM hJ).poset hV).Le x y ↔ HLe s φ t ψ := by
   have hx := (BoundedPoset.mem_poset hV).mp hx
   have hy := (BoundedPoset.mem_poset hV).mp hy
@@ -284,27 +285,28 @@ theorem exists_isCopy_hechler : ∃ e ∈ V, Hechler.IsCopy V
   let Q := (hechlerBounded M hJM hJ).poset hV
   have hP : Q.P ∈ V := Q.P_mem
   have hJV := hV hJM
-  have hF : FS.{u} ∈ V := FS_mem
-  have hf : funsIn V FS.{u} ZFSet.omega.{u} ∈ V := funsIn_mem hF omega_mem
-  let e := ZFSet.pairSep (fun x q ↦ ∃ s ∈ FS.{u}, ∃ φ ∈ funsIn V FS.{u} ZFSet.omega.{u},
-    q = ZFSet.pair s φ ∧ Reads J x s φ) Q.P (ZFSet.prod FS (funsIn V FS ZFSet.omega))
+  have hF : natSeqs.{u} ∈ V := natSeqs_mem
+  have hf : funsIn V natSeqs.{u} ZFSet.omega.{u} ∈ V := funsIn_mem hF omega_mem
+  let e := ZFSet.pairSep (fun x q ↦ ∃ s ∈ natSeqs.{u}, ∃ φ ∈ funsIn V natSeqs.{u} ZFSet.omega.{u},
+    q = ZFSet.pair s φ ∧ Reads J x s φ) Q.P (ZFSet.prod natSeqs (funsIn V natSeqs ZFSet.omega))
   have he : e ∈ V := pairSep_mem (by
     unfold Definable2 Reads HasStem Codes
     zfdef) hP (prod_mem hF hf)
   have hm {x s φ : ZFSet.{u}} : ZFSet.pair x (ZFSet.pair s φ) ∈ e ↔
-      x ∈ Q.P ∧ s ∈ FS.{u} ∧ φ ∈ funsIn V FS.{u} ZFSet.omega.{u} ∧ Reads J x s φ := by
+      x ∈ Q.P ∧ s ∈ natSeqs.{u} ∧ φ ∈ funsIn V natSeqs.{u} ZFSet.omega.{u} ∧ Reads J x s φ := by
     refine pair_mem_pairSep.trans (and_congr_right fun _ ↦ ⟨?_, ?_⟩)
     · rintro ⟨-, s', hs, φ', hφ, h, hx⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
       exact ⟨hs, hφ, hx⟩
     · exact fun ⟨hs, hφ, hx⟩ ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨hs, hφ⟩, s, hs, φ, hφ, rfl, hx⟩
-  refine ⟨e, he, fun x hx ↦ ?_, fun s hs φ hφ ↦ ?_, ⟨ZFSet.prod FS {∅}, ?_, fun u hu ↦ ?_, ?_⟩, ?_⟩
+  refine ⟨e, he, fun x hx ↦ ?_, fun s hs φ hφ ↦ ?_,
+    ⟨ZFSet.prod natSeqs {∅}, ?_, fun u hu ↦ ?_, ?_⟩, ?_⟩
   · obtain ⟨s, hs, φ, hφ, h⟩ := hechler_reads hJM hJ hV hx
     exact ⟨s, hs, φ, hφ, hm.mpr ⟨hx, hs, hφ, h⟩⟩
   · obtain ⟨x, hx, h⟩ := exists_hechler hJM hJ hV hs hφ
     exact ⟨x, hx, hm.mpr ⟨hx, hs, hφ, h⟩⟩
   · exact mem_funs.mpr ⟨prod_mem hF (singleton_mem (empty_mem V)), isFunc_zero⟩
-  · exact ((mem_iff_apply isFunc_zero hu).mp (ZFSet.pair_mem_prod.mpr
+  · exact ((pair_mem_iff_eq_apply isFunc_zero hu).mp (ZFSet.pair_mem_prod.mpr
       ⟨hu, ZFSet.mem_singleton.mpr rfl⟩)).symm
   · exact hm.mpr ⟨Q.one_mem_P, empty_mem_finSeqs_omega, mem_funs.mpr
       ⟨prod_mem hF (singleton_mem (empty_mem V)), isFunc_zero⟩, reads_empty⟩
@@ -316,7 +318,7 @@ end Poset
 section Reals
 
 variable {M N : CTM.{u}} (hJM : J ∈ M.carrier)
-  (hJ : IsInjection (ZFSet.prod FS ZFSet.omega) ZFSet.omega J) (hN : M.carrier ⊆ N.carrier)
+  (hJ : IsInjection (ZFSet.prod natSeqs ZFSet.omega) ZFSet.omega J) (hN : M.carrier ⊆ N.carrier)
 
 private theorem exists_hechler_stems {H : Set ZFSet.{u}}
     (hH : IsGeneric ((hechlerBounded M hJM hJ).poset hN) H) :
@@ -359,8 +361,8 @@ end Reals
 
 /-- There are countably many pairs of a finite sequence and a natural number. -/
 theorem isCountableIn_pairs (M : CTM.{u}) :
-    IsCountableIn M.carrier (ZFSet.prod FS.{u} ZFSet.omega) :=
-  isCountableIn_prod FS_mem omega_mem isCountableIn_finSeqs_omega isCountableIn_omega
+    IsCountableIn M.carrier (ZFSet.prod natSeqs.{u} ZFSet.omega) :=
+  isCountableIn_prod natSeqs_mem omega_mem isCountableIn_finSeqs_omega isCountableIn_omega
 
 /-- A code in the model for the pairs of a finite sequence and a natural number. -/
 def pairCode (M : CTM.{u}) : ZFSet.{u} :=
@@ -372,7 +374,7 @@ theorem pairCode_mem (M : CTM.{u}) : pairCode M ∈ M.carrier :=
 
 /-- The code of the pairs is injective. -/
 theorem isInjection_pairCode (M : CTM.{u}) :
-    IsInjection (ZFSet.prod FS ZFSet.omega) ZFSet.omega (pairCode M) :=
+    IsInjection (ZFSet.prod natSeqs ZFSet.omega) ZFSet.omega (pairCode M) :=
   (Classical.choose_spec (isCountableIn_pairs M)).2
 
 section Spec

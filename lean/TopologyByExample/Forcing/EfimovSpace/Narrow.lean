@@ -35,13 +35,13 @@ namespace Narrow
 /-- Choose a copy of the forcing of finite sequences avoiding narrow sets. -/
 def rule (L : ZFSet.{u}) : Book.Rule M := fun B _ F _ hβ ↦
   ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K, ∃ e ∈ (M.extend _ hK).carrier,
-    IsCopy (M.extend _ hK).carrier ZFSet.omega FS L (B.listed (B.index_lt hβ) F K)
+    IsCopy (M.extend _ hK).carrier ZFSet.omega natSeqs L (B.listed (B.index_lt hβ) F K)
       (aleph1In M.carrier) e
 
 theorem followable (hCH : CHIn M.carrier) (hL : L ∈ M.carrier) :
     (rule (M := M) L).Followable := by
   obtain ⟨Φ, hΦ, hspec⟩ := exists_property.{u}
-  have hp := pair_mem omega_mem (pair_mem FS_mem hL)
+  have hp := pair_mem omega_mem (pair_mem natSeqs_mem hL)
   refine (followable_has hΦ hp ?_).congr fun B _ _ F _ α hα ↦
     forall₂_congr fun K hK ↦ hspec _ _ _ _ (subset_genericExtension _ hK.one_mem hL)
   intro B α hα K hK

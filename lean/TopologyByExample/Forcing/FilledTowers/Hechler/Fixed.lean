@@ -69,7 +69,7 @@ theorem fixed (ok : D.Ok M.carrier) (ha : Listing M.carrier A)
   obtain ⟨s, -, ν, hn, hν⟩ := ha.total β hβ i hi
   rw [hν] at hl
   have hm := ((mem_cntSubsetsIn (prod_mem (fsDomain_mem (trans aleph2In_mem hβ))
-    (prod_mem FS_mem omega_mem))).mp hn).2.2
+    (prod_mem natSeqs_mem omega_mem))).mp hn).2.2
   have hsub := k.countable_sub (k.unpair hl).2 hm
   have hgr : graph (B.gset β G) ν = graph (B.gset β H) ν := by
     refine ZFSet.ext fun _ ↦ ZFSet.mem_sep.trans (Iff.trans (and_congr_right fun _ ↦ ?_)

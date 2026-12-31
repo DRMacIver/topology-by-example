@@ -57,7 +57,7 @@ theorem builds_hechler_noTree_coveredNodes :
     · obtain ⟨z, hz, hc, -⟩ := (h.1 ht).presentation
       exact ⟨z, hz, hc⟩
     obtain ⟨e, he, hc⟩ := h.2 ht
-    have hF := Hechler.FS_mem (N := V)
+    have hF := natSeqs_mem (V := V)
     have hp := funsIn_mem hF omega_mem
     exact ⟨_, pair_mem (pair_mem (empty_mem V) he) (pair_mem hF hp), _,
       empty_mem _, _, he, _, hF, _, hp, rfl, .inl ⟨rfl, rfl, rfl, hc⟩⟩

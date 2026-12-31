@@ -68,12 +68,12 @@ theorem exists_rule :
     ∃ Ψ, PureFormula.{u} Ψ ∧ ∀ (V : Set ZFSet.{u}) [TransitiveModel V]
       (S H α R A C F D z j k L e : ZFSet.{u}), S ∈ V → H ∈ V → α ∈ V → R ∈ V → A ∈ V →
       C ∈ V → F ∈ V → D ∈ V → z ∈ V → j ∈ V → k ∈ V → L ∈ V → e ∈ V →
-      (Ψ V (stageEnv S H (aleph1In V) (ZFSet.pair α (pack R A C F D z j k L e))) ↔
+      (Ψ V (env4 S H (aleph1In V) (ZFSet.pair α (pack R A C F D z j k L e))) ↔
         Rule V S H α R A C F D z j k L e) := by
   obtain ⟨φ, hφ⟩ := uniform_stage.{u}
   refine ⟨fun V ρ ↦ Realize V φ ρ, ⟨φ, fun _ _ _ _ ↦ Iff.rfl⟩, ?_⟩
   intro V _ S H α R A C F D z j k L e hs hh hα hr ha hc hf hd hz hj hk hl he
-  have hρ : ∀ i, stageEnv S H (aleph1In V) (ZFSet.pair α (pack R A C F D z j k L e)) i ∈ V
+  have hρ : ∀ i, env4 S H (aleph1In V) (ZFSet.pair α (pack R A C F D z j k L e)) i ∈ V
     | 0 => hs
     | 1 => hh
     | 2 => aleph1In_mem

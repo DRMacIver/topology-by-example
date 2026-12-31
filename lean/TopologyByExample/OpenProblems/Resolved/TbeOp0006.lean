@@ -6494,7 +6494,7 @@ private theorem small_finite (hm : m ∈ NatSet) : {c | SmallCell m c}.Finite :=
   obtain ⟨m,rfl⟩ := mem_omega_iff.mp hm
   refine Set.Finite.of_injOn (f := fun c : ZFSet.{u} ↦ {p | p ∈ c})
     (t := 𝒫 (Set.image2 ZFSet.pair {s | s ∈ Bin ∧ dom s ⊆ zfNat m}
-      {b | b ∈ zfNat (m+1)})) ?_ ?_ ((finite_level m).image2 _ (finite_nat (m+1))).powerset
+      {b | b ∈ zfNat (m+1)})) ?_ ?_ ((finite_level m).image2 _ (finite_zfNat (m+1))).powerset
   · intro c hc p hp
     obtain ⟨s,hs,hd,b,hb,rfl⟩ := hc _ hp
     exact ⟨s,⟨hs,hd⟩,b,hb,rfl⟩
@@ -6715,7 +6715,7 @@ private theorem short_finite (hm : m ∈ NatSet) : {w | w ∈ finSeqs Bin ∧ Sh
   obtain ⟨m,rfl⟩ := mem_omega_iff.mp hm
   refine Set.Finite.of_injOn (f := fun w : ZFSet.{u} ↦ {p | p ∈ w})
     (t := 𝒫 (Set.image2 ZFSet.pair {i | i ∈ zfNat m} {s | s ∈ Bin ∧ dom s ⊆ zfNat m}))
-    ?_ ?_ ((finite_nat m).image2 _ (finite_level m)).powerset
+    ?_ ?_ ((finite_zfNat m).image2 _ (finite_level m)).powerset
   · rintro w ⟨hw,hd,h⟩ p hp
     have hf := word_func hw
     obtain ⟨i,hi,s,hs,rfl⟩ := ZFSet.mem_prod.mp (hf.1 hp)
@@ -9492,7 +9492,7 @@ private theorem ray_jump (hread : ReadInterface V) (hjump : JumpInterface V)
     exact ⟨z,hz',w,hw,hp,ray_unbounded (hs (L_subset hk hy)) hg hw' hu⟩)
     (by
       intro n hn
-      refine (finite_nat 1).subset ?_
+      refine (finite_zfNat 1).subset ?_
       rintro _ ⟨z,hz,_,_,_,rfl⟩
       exact apply_mem_codomain ((mem_funsIn omega_mem hY).mp hz).2 hn)
     (by

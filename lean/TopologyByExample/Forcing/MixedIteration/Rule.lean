@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.QSetIteration.Stage
+import TopologyByExample.Forcing.Iteration.FiniteSupport.SouslinTree
 import TopologyByExample.Forcing.Iteration.Listing
 import TopologyByExample.Forcing.TestSystems.Tables
 
@@ -145,9 +146,9 @@ theorem isRule_stage {D : ZFSet.{u} → Prop} (hD : Definable1 M.carrier D) :
 private theorem realize_pair {Θ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} (hΘ : PureFormula Θ) :
     ∃ θ : ZFFormula, ∀ (B : Book M) {F₀ F α c : ZFSet.{u}}, F₀ ∈ fsNicePreorders M.carrier →
       F ∈ fsNicePreorders M.carrier → c ∈ M.carrier → ∀ (hα : B.Index α) (K : Set ZFSet.{u})
-        (hK : IsGeneric (B.poset hα) K), Realize (M.extend _ hK).carrier θ (FSBook.env' F
+        (hK : IsGeneric (B.poset hα) K), Realize (M.extend _ hK).carrier θ (env4 F
           (genericSet (B.poset hα) K) (aleph1In M.carrier) (ZFSet.pair F₀ c)) ↔
-            Θ (M.extend _ hK).carrier (Avoid.env (B.listed hα F K) (B.listed hα F₀ K)
+            Θ (M.extend _ hK).carrier (env4 (B.listed hα F K) (B.listed hα F₀ K)
               (aleph1In M.carrier) c) := by
   obtain ⟨θ, hθ⟩ := FSBook.exists_formula_pair hΘ
   refine ⟨θ, fun B F₀ F α c hF₀ hF hc hα K hK ↦ ?_⟩
@@ -162,7 +163,7 @@ private theorem realize_pair {Θ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Pro
 @[expose] def CompanionRule (Θ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop) (c : ZFSet.{u}) :
     Rule M :=
   fun B F₀ F _ hα ↦ ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, Θ (M.extend _ hK).carrier
-    (Avoid.env (B.listed (B.index_lt hα) F K) (B.listed (B.index_lt hα) F₀ K) (aleph1In M.carrier)
+    (env4 (B.listed (B.index_lt hα) F K) (B.listed (B.index_lt hα) F₀ K) (aleph1In M.carrier)
       c)
 
 /-- The relation `F` at the stage has the property `Φ`. -/
@@ -205,14 +206,14 @@ theorem followable_companion (hΘ : PureFormula Θ) (hc : c ∈ M.carrier)
       (hK : IsGeneric (B.poset (B.index_lt hα)) K), ∀ S ∈ (M.extend _ hK).carrier,
         S ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) →
         ∃ R ∈ (M.extend _ hK).carrier, R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) ∧
-          Θ (M.extend _ hK).carrier (Avoid.env R S (aleph1In M.carrier) c)) :
+          Θ (M.extend _ hK).carrier (env4 R S (aleph1In M.carrier) c)) :
     (CompanionRule (M := M) Θ c).Followable := by
   refine ⟨isRule_companion hΘ hc, fun B F₀ hF₀ α hα ↦ ?_⟩
   obtain ⟨θ, hθ⟩ := realize_pair (M := M) hΘ
   have hcM := pair_mem (trans fsNicePreorders_mem hF₀) hc
   obtain ⟨F, hF, h⟩ := FSBook.exists_loc_of_realize M θ hcM B.mem B.func hα
     (Q := fun K hK R ↦ Θ (M.extend _ hK).carrier
-      (Avoid.env R (B.listed (B.index_lt hα) F₀ K) (aleph1In M.carrier) c))
+      (env4 R (B.listed (B.index_lt hα) F₀ K) (aleph1In M.carrier) c))
     (fun K hK F hF ↦ hθ B hF₀ hF hc (B.index_lt hα) K hK) fun K hK ↦
       hex B α hα K hK _ (B.listed_mem _ hF₀ hK) (B.listed_subset _ _ _)
   exact ⟨F, hF, fun K hK ↦ (hθ B hF₀ hF hc (B.index_lt hα) K hK).mp

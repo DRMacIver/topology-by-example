@@ -45,7 +45,7 @@ private theorem pure_formula : PureFormula Formula.{u} := by
   exact (h.imp Hechler.pureFormula_raw).and (h.not.imp ShortMathias.pure_raw)
 
 private theorem formula_iff {N : Set ZFSet.{u}} [TransitiveModel N] {R O α : ZFSet.{u}} :
-    Formula N (env R O FS.{u} α) ↔ Alternating N α O R := by
+    Formula N (env4 R O natSeqs.{u} α) ↔ Alternating N α O R := by
   refine and_congr (imp_congr Iff.rfl Hechler.raw_iff) (imp_congr Iff.rfl ?_)
   exact ⟨fun ⟨_, _, he, h⟩ ↦ he ▸ h, fun h ↦ ⟨_, omega_mem, rfl, h⟩⟩
 
@@ -88,7 +88,7 @@ theorem exists_hechler_mathias_book [I.AllPreorders] (hW : ZFSet.omega ⊆ I.W)
         (M.extend _ hK).carrier (powersetIn (M.extend _ hK).carrier ZFSet.omega) I.W) :
     ∃ (book : ZFSet.{u}) (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book),
       I.IsMixedBook hb hbf := by
-  obtain ⟨book, hb, hbf, h⟩ := I.exists_book pure_formula.{u} (p := FS) FS_mem
+  obtain ⟨book, hb, hbf, h⟩ := I.exists_book pure_formula.{u} (p := natSeqs) natSeqs_mem
     (fun book hb hbf α hα h ↦ (I.mixed_stage hb hbf hα fun K hK ↦
       formula_iff.mp (h K hK)).2 _) fun book hb hbf α hα hccc K hK ↦ by
       have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem

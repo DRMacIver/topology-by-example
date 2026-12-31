@@ -69,7 +69,7 @@ theorem exists_next_destroys (hN : IsThinning M Nice) (B : Book M) (hα : α ∈
     ∃ p', (B.poset (B.index_lt hα)).Le p' p ∧
       ∃ B' : Book M, (∀ β ∈ α, apply B'.f β = apply B.f β) ∧ B'.Good α ∧
         (∀ K, ∀ hK : IsGeneric (B'.poset (B'.index_lt hα)) K, p' ∈ K →
-          Destroys (M.extend _ hK).carrier (Avoid.env (B'.rel hα K)
+          Destroys (M.extend _ hK).carrier (env4 (B'.rel hα K)
             (B'.listed (B'.index_lt hα) F₀ K) (aleph1In M.carrier) c)) ∧
         HasCentred M Nice (B'.poset (B'.index_succ hα)) := by
   obtain ⟨U₀, hU₀, hUF⟩ := exists_valRel_listed B hα hF₀

@@ -152,7 +152,7 @@ theorem gen_dense {hκ : κ ∈ M} {h0 : ∅ ∈ κ} {G : Set ZFSet.{u}} {E D F 
         pair_apply_mem hfn ((dom_eq_of_isFunc hff).symm ▸ hx), hu⟩
   have hle := definable_le (treePoset M κ hκ h0)
   obtain ⟨r, hr, A, -, δ, -, s, -, rfl, hbA, c, hc, η, hη, hcA, hηδ, hag, u, hu, hw, hru⟩ :=
-    CohenSymmetry.meets_of_cofinal hG (Q := fun r ↦ ∃ A ∈ M, ∃ δ ∈ M, ∃ s ∈ M,
+    hG.meets_of_refinements (F := fun r ↦ ∃ A ∈ M, ∃ δ ∈ M, ∃ s ∈ M,
       r = tr A δ s ∧ b ∈ A ∧ ∃ c ∈ aleph1In M, ∃ η ∈ aleph1In M, c ∈ A ∧ η ⊆ δ ∧ Agr s η c b ∧
         ∃ u ∈ (treePoset M κ hκ h0).P, Wit M F c η u ∧ (treePoset M κ hκ h0).Le r u)
       (by unfold tr Agr Wit; zfdef [hle]) fun p hp ↦ by

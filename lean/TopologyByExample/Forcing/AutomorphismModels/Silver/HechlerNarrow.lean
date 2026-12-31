@@ -54,13 +54,13 @@ private theorem supplies_narrow_keepsEscape {M : CTM.{u}} {κ : ZFSet.{u}} (hκ 
     Supplies (narrowSpec M hκ ho) fun N Q ↦ KeepsEscape N.carrier Q :=
   (narrowBounded M (levels_binCode_mem M)).supplies hκ ho fun N hN ↦ by
     have hL := levels_binCode_mem M
-    have hF : FS.{u} ∈ N.carrier := FS_mem
+    have hF : natSeqs.{u} ∈ N.carrier := natSeqs_mem
     have hP := ((narrowBounded M hL).poset hN).P_mem
     obtain ⟨f, hf, hff, hfi⟩ := isCountableIn_finSeqs_omega (M := N.carrier)
-    let C := ZFSet.pairSep (fun x n ↦ ∃ s ∈ FS.{u}, HasStem s x ∧ ZFSet.pair s n ∈ f)
+    let C := ZFSet.pairSep (fun x n ↦ ∃ s ∈ natSeqs.{u}, HasStem s x ∧ ZFSet.pair s n ∈ f)
       ((narrowBounded M hL).poset hN).P ZFSet.omega
     have hm {x n : ZFSet.{u}} (h : ZFSet.pair x n ∈ C) :
-        ∃ s ∈ FS.{u}, HasStem s x ∧ ZFSet.pair s n ∈ f := by
+        ∃ s ∈ natSeqs.{u}, HasStem s x ∧ ZFSet.pair s n ∈ f := by
       obtain ⟨x', -, n', -, he, h⟩ := ZFSet.mem_pairSep.mp h
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       exact h

@@ -133,7 +133,7 @@ theorem exists_forcingSet (B : Book M) {α : ZFSet.{u}} (hα : α ∈ aleph2In M
     (hc : c ∈ M.carrier) :
     ∃ Z ∈ M.carrier, Z ⊆ (B.poset (B.index_lt hα)).P ∧ ∀ K,
       ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, Θ (M.extend _ hK).carrier
-        (Avoid.env (B.listed (B.index_lt hα) F K) (B.listed (B.index_lt hα) F₀ K)
+        (env4 (B.listed (B.index_lt hα) F K) (B.listed (B.index_lt hα) F₀ K)
           (aleph1In M.carrier) c) ↔ ∃ q ∈ K, q ∈ Z := by
   obtain ⟨θ, hθ⟩ := FSBook.exists_formula_pair hΘ
   have hNM : fsNicePreorders M.carrier ∈ M.carrier := fsNicePreorders_mem

@@ -39,10 +39,10 @@ def Diag (W s k : ZFSet.{u}) : Prop := ZFSet.pair (snoc s k) k ∈ W
 def block (I W : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.pairSep (fun s k ↦
     (¬ Positive I (Diag W s)) ∧ Diag W s k ∨ ∃ j ∈ ran s, Avoid.Gap W s k j)
-    FS ZFSet.omega
+    natSeqs ZFSet.omega
 
 theorem mem_block : ZFSet.pair s k ∈ block I W ↔
-    s ∈ FS ∧ k ∈ ZFSet.omega ∧
+    s ∈ natSeqs ∧ k ∈ ZFSet.omega ∧
       ((¬ Positive I (Diag W s)) ∧ Diag W s k ∨ ∃ j ∈ ran s, Avoid.Gap W s k j) :=
   pair_mem_pairSep
 
@@ -52,7 +52,7 @@ variable (g : Run V I O R e H)
 
 include g
 
-theorem old_gaps (hm : Marks R O (assignments V I) e Y p W) (hs : s ∈ FS.{u}) :
+theorem old_gaps (hm : Marks R O (assignments V I) e Y p W) (hs : s ∈ natSeqs.{u}) :
     ¬ Positive I fun k ↦ ∃ j ∈ ran s, Avoid.Gap W s k j := by
   obtain ⟨m, hm', hb⟩ := exists_bound_ran hs
   suffices ∀ i ∈ ZFSet.omega.{u}, ¬ Positive I fun k ↦ ∃ j ∈ i, Avoid.Gap W s k j from
@@ -77,7 +77,7 @@ theorem block_mem (hw : W ∈ V) (hm : Marks R O (assignments V I) e Y p W) :
     block I W ∈ assignments V I := by
   have hi := g.imem
   refine mem_assignments.mpr ⟨?_, Filling.pairSep_subset, fun s hs h ↦ ?_⟩
-  · refine pairSep_mem ?_ FS_mem omega_mem
+  · refine pairSep_mem ?_ natSeqs_mem omega_mem
     unfold Positive Diag Avoid.Gap snoc
     zfdef
   · have h' := split_positive g.ideal h (g.old_gaps hm hs)
@@ -91,11 +91,11 @@ end Run
 
 /-- A marked number appearing beyond a condition that carries the
 assignment must come from a positive diagonal. -/
-theorem marked_extension (hs : s ∈ FS.{u}) (ht : t ∈ FS.{u})
-    (hst : s ⊆ t) (hb : ∀ u ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u}, s ⊆ u →
+theorem marked_extension (hs : s ∈ natSeqs.{u}) (ht : t ∈ natSeqs.{u})
+    (hst : s ⊆ t) (hb : ∀ u ∈ natSeqs.{u}, ∀ k ∈ ZFSet.omega.{u}, s ⊆ u →
       snoc u k ⊆ t → ZFSet.pair u k ∉ block I W)
     (hj : j ∈ ran t) (hjs : j ∉ ran s) (hm : ZFSet.pair t j ∈ W) :
-    ∃ u ∈ FS.{u}, s ⊆ u ∧ snoc u j ⊆ t ∧ Positive I (Diag W u) := by
+    ∃ u ∈ natSeqs.{u}, s ⊆ u ∧ snoc u j ⊆ t ∧ Positive I (Diag W u) := by
   induction ht using finSeqs_induction with
   | h0 =>
     obtain ⟨_, h⟩ := mem_ran.mp hj

@@ -257,17 +257,17 @@ theorem exists_companions_of_invariant (M : CTM.{u}) (hGCH : GCHIn M.carrier)
         ∀ F₀ ∈ fsNicePreorders M.carrier, ∃ B' : Book M,
           (∀ β ∈ α, apply B'.f β = apply B.f β) ∧
           (∀ K, ∀ hK : IsGeneric (B'.poset (B'.index_lt hα)) K, Θ (M.extend _ hK).carrier
-            (Avoid.env (B'.rel hα K) (B'.listed (B'.index_lt hα) F₀ K) (aleph1In M.carrier) c)) ∧
+            (env4 (B'.rel hα K) (B'.listed (B'.index_lt hα) F₀ K) (aleph1In M.carrier) c)) ∧
           Inv (fsDomain M.carrier (insert α α)) (fsIterLe M.carrier B'.f (insert α α))) :
     ∃ B : Book M,
       (∀ α, B.Index α → Inv (fsDomain M.carrier α) (fsIterLe M.carrier B.f α)) ∧
       (∀ α, ∀ hα : α ∈ aleph2In M.carrier, ∃ F ∈ fsNicePreorders M.carrier, ∀ K,
         ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, Θ (M.extend _ hK).carrier
-          (Avoid.env (B.rel hα K) (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c)) ∧
+          (env4 (B.rel hα K) (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c)) ∧
       ∀ F ∈ fsNicePreorders M.carrier, ∀ γ ∈ aleph2In M.carrier, ∃ α,
         ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧ ∀ K,
           ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, Θ (M.extend _ hK).carrier
-            (Avoid.env (B.rel hα K) (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c) := by
+            (env4 (B.rel hα K) (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c) := by
   obtain ⟨raw, hr, hrf, hrh⟩ := exists_fsBookkeeping_of_gch (M := M.carrier) hGCH
   obtain ⟨I, hI, hIB⟩ := exists_definable_next hInv
   have hR := isRule_companion (M := M) hΘ hc

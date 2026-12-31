@@ -53,12 +53,12 @@ of the poset which avoids narrow sets otherwise. -/
 @[expose] def Labelled (N : Set ZFSet.{u}) (o t : ZFSet.{u})
     (d : EscapeData.{u}) (Fn L S O R : ZFSet.{u}) : Prop :=
   (Settled N o t d Fn S ∧ R = pad o S O) ∨
-  (¬ Settled N o t d Fn S ∧ ∃ e ∈ N, Narrow.IsCopy N ZFSet.omega Hechler.FS L R O e)
+  (¬ Settled N o t d Fn S ∧ ∃ e ∈ N, Narrow.IsCopy N ZFSet.omega natSeqs L R O e)
 
 /-- The parameters in the definition. -/
 private noncomputable def labelParams (o t : ZFSet.{u}) (d : EscapeData.{u}) (Fn L : ZFSet.{u}) :
     List ZFSet.{u} :=
-  [t, o, ZFSet.omega, ZFSet.pair ZFSet.omega (ZFSet.pair Hechler.FS L), d.W, d.Z, d.F, Fn, ∅,
+  [t, o, ZFSet.omega, ZFSet.pair ZFSet.omega (ZFSet.pair natSeqs L), d.W, d.Z, d.F, Fn, ∅,
     ZFSet.prod d.W ∅]
 
 /-- The variables of the formula for linked relations. -/
@@ -77,27 +77,27 @@ private def niceVar : ℕ → ℕ
 private theorem exists_labelled_property : ∃ Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop,
     PureFormula Φ ∧ ∀ (N : Set ZFSet.{u}) [TransitiveModel N] (o t : ZFSet.{u})
       (d : EscapeData.{u}) (Fn L S O R : ZFSet.{u}), L ∈ N →
-      (Φ N (Avoid.env R S O (tuple (labelParams o t d Fn L))) ↔ Labelled N o t d Fn L S O R) := by
+      (Φ N (env4 R S O (tuple (labelParams o t d Fn L))) ↔ Labelled N o t d Fn L S O R) := by
   obtain ⟨Φ, hΦ, hs⟩ := Narrow.exists_property.{u}
   obtain ⟨Θ, hΘ, hsΘ⟩ := exists_niceBy_formula.{u} False 0 1 2 3
-  -- the variables are `W × ∅, ∅, Fn, F, Z, W, (ω, FS, L), ω, o, t, R, S, O`
+  -- the variables are `W × ∅, ∅, Fn, F, Z, W, (ω, natSeqs, L), ω, o, t, R, S, O`
   have hA := pureFormula_adm.{u}.reindex (fun | 0 => 11 | 1 => 8 | _ => 9)
   have hB := PureFormula.ex (PureFormula.ex (hΘ.reindex niceVar))
   have hS := hA.or hB
   obtain ⟨Ψ, hΨ, hsΨ⟩ := exists_tuple_formula ((hS.and (pureDelta0_pad 10 8 11 12).toPureFormula).or
     (hS.not.and (hΦ.reindex (fun | 0 => 10 | 1 => 12 | _ => 6)))) 10
   refine ⟨_, hΨ.reindex (fun | 0 => 3 | n + 1 => n), fun N _ o t d Fn L S O R hL ↦ ?_⟩
-  have he : Avoid.env R S O (tuple (labelParams o t d Fn L)) ∘
+  have he : env4 R S O (tuple (labelParams o t d Fn L)) ∘
       (fun | 0 => 3 | n + 1 => n : ℕ → ℕ) = envCons (tuple (labelParams o t d Fn L))
-        (Avoid.env R S O (tuple (labelParams o t d Fn L))) := by
+        (env4 R S O (tuple (labelParams o t d Fn L))) := by
     funext i
     match i with
     | 0 => rfl
     | _ + 1 => rfl
   rw [he, hsΨ N _ _ rfl]
-  let ρ := tupleEnv (labelParams o t d Fn L) (Avoid.env R S O (tuple (labelParams o t d Fn L)))
+  let ρ := tupleEnv (labelParams o t d Fn L) (env4 R S O (tuple (labelParams o t d Fn L)))
   have h1 : ρ ∘ (fun | 0 => 10 | 1 => 12 | _ => 6 : ℕ → ℕ) =
-      FSBook.env R O (ZFSet.pair ZFSet.omega (ZFSet.pair Hechler.FS L)) := by
+      FSBook.env R O (ZFSet.pair ZFSet.omega (ZFSet.pair natSeqs L)) := by
     funext i
     match i with
     | 0 => rfl
@@ -127,7 +127,7 @@ private theorem labelParams_mem {N : Set ZFSet.{u}} [TransitiveModel N] {o t : Z
     (hL : L ∈ N) : tuple (labelParams o t d Fn L) ∈ N := by
   refine tuple_mem ?_
   simp only [labelParams, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-  exact ⟨ht, ho, omega_mem, pair_mem omega_mem (pair_mem Hechler.FS_mem hL), hd.W, hd.Z, hd.F, hFn,
+  exact ⟨ht, ho, omega_mem, pair_mem omega_mem (pair_mem natSeqs_mem hL), hd.W, hd.Z, hd.F, hFn,
     empty_mem N, prod_mem hd.W (empty_mem N)⟩
 
 namespace Settled

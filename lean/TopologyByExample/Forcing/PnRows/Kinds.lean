@@ -42,7 +42,7 @@ structure IsKind (T : Set ZFSet.{u}) [TransitiveModel T] (A B m O R S : ZFSet.{u
   /-- The iterand satisfies the countable chain condition. -/
   ccc : Book.IsCccOrder T O R
   /-- A Souslin order is destroyed. -/
-  souslin : IsSouslinOrder T O S → Destroys T (Avoid.env R S O ∅)
+  souslin : IsSouslinOrder T O S → Destroys T (env4 R S O ∅)
   /-- For the marked relation a copy of a Laver–Prikry poset is used. -/
   prikry : ¬ IsSouslinOrder T O S → S = m → Tower.Prikry T A R O
   /-- For the empty relation a copy of Hechler forcing is used. -/
@@ -53,19 +53,19 @@ structure IsKind (T : Set ZFSet.{u}) [TransitiveModel T] (A B m O R S : ZFSet.{u
 
 /-- The parameters of the condition on the iterands. -/
 @[expose] noncomputable def kindParams (A B m : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.pair (ZFSet.pair Hechler.FS B) (ZFSet.pair (ZFSet.pair Hechler.FS A)
-    (ZFSet.pair Hechler.FS (ZFSet.pair ZFSet.omega m)))
+  ZFSet.pair (ZFSet.pair natSeqs B) (ZFSet.pair (ZFSet.pair natSeqs A)
+    (ZFSet.pair natSeqs (ZFSet.pair ZFSet.omega m)))
 
 theorem kindParams_mem {T : Set ZFSet.{u}} [TransitiveModel T] {A B m : ZFSet.{u}} (hA : A ∈ T)
     (hB : B ∈ T) (hm : m ∈ T) : kindParams A B m ∈ T :=
-  have hF : Hechler.FS.{u} ∈ T := Hechler.FS_mem
+  have hF : natSeqs.{u} ∈ T := natSeqs_mem
   pair_mem (pair_mem hF hB) (pair_mem (pair_mem hF hA) (pair_mem hF (pair_mem omega_mem hm)))
 
 /-- The condition on the iterand is first-order. -/
 theorem exists_kind_formula (M : CTM.{u}) (A B m : ZFSet.{u}) :
     ∃ Ψ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop, PureFormula Ψ ∧
       ∀ (T : Set ZFSet.{u}) [TransitiveModel T], ∀ R S, B ∈ T → S ∈ T →
-        (Ψ T (Avoid.env R S (aleph1In M.carrier) (kindParams A B m)) ↔
+        (Ψ T (env4 R S (aleph1In M.carrier) (kindParams A B m)) ↔
           IsKind T A B m (aleph1In M.carrier) R S) := by
   obtain ⟨Φh, hΦh, hh⟩ := Hechler.exists_property.{u}
   obtain ⟨Φa, hΦa, ha⟩ := Avoid.exists_property.{u}
@@ -73,14 +73,14 @@ theorem exists_kind_formula (M : CTM.{u}) (A B m : ZFSet.{u}) :
   let Ψ (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop := ∃ a q, ρ 3 = ZFSet.pair a q ∧
     ∃ b q', q = ZFSet.pair b q' ∧ ∃ f q'', q' = ZFSet.pair f q'' ∧ ∃ w m, q'' = ZFSet.pair w m ∧
       Book.CccForm T (ρ 2) (ρ 0) w ∧
-      (IsSouslinOrder T (ρ 2) (ρ 1) → Destroys T (Avoid.env (ρ 0) (ρ 1) (ρ 2) m)) ∧
+      (IsSouslinOrder T (ρ 2) (ρ 1) → Destroys T (env4 (ρ 0) (ρ 1) (ρ 2) m)) ∧
       (¬ IsSouslinOrder T (ρ 2) (ρ 1) →
         (ρ 1 = m → Φp T (FSBook.env (ρ 0) (ρ 2) b)) ∧
         (¬ ρ 1 = m → (ρ 1 = ∅ → Φh T (FSBook.env (ρ 0) (ρ 2) f)) ∧
-          (¬ ρ 1 = ∅ → Φa T (Avoid.env (ρ 0) (ρ 1) (ρ 2) a))))
+          (¬ ρ 1 = ∅ → Φa T (env4 (ρ 0) (ρ 1) (ρ 2) a))))
   have e1 (ρ : ℕ → ZFSet.{u}) (i j k l : ℕ) :
       (ρ ∘ fun | 0 => i | 1 => j | 2 => k | _ => l : ℕ → ZFSet.{u}) =
-        Avoid.env (ρ i) (ρ j) (ρ k) (ρ l) := by
+        env4 (ρ i) (ρ j) (ρ k) (ρ l) := by
     funext n
     match n with
     | 0 | 1 | 2 | _ + 3 => rfl
@@ -90,7 +90,7 @@ theorem exists_kind_formula (M : CTM.{u}) (A B m : ZFSet.{u}) :
     match n with
     | 0 | 1 | _ + 2 => rfl
   have h1 : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦
-      Destroys T (Avoid.env (ρ 8) (ρ 9) (ρ 10) (ρ 0)) := by
+      Destroys T (env4 (ρ 8) (ρ 9) (ρ 10) (ρ 0)) := by
     refine (pureFormula_destroys.reindex fun | 0 => 8 | 1 => 9 | 2 => 10 | _ => 0).of_iff
       fun T _ ρ _ ↦ ?_
     rw [← e1]
@@ -99,7 +99,7 @@ theorem exists_kind_formula (M : CTM.{u}) (A B m : ZFSet.{u}) :
   have h3 : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦ Φh T (FSBook.env (ρ 8) (ρ 10) (ρ 3)) := by
     simpa only [e2] using hΦh.reindex fun | 0 => 8 | 1 => 10 | _ => 3
   have h4 : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦
-      Φa T (Avoid.env (ρ 8) (ρ 9) (ρ 10) (ρ 7)) := by
+      Φa T (env4 (ρ 8) (ρ 9) (ρ 10) (ρ 7)) := by
     simpa only [e1] using hΦa.reindex fun | 0 => 8 | 1 => 9 | 2 => 10 | _ => 7
   have hs := pureFormula_isSouslinOrder.{u} 10 9
   have hm := (PureDelta0.eq.{u} 9 0).toPureFormula

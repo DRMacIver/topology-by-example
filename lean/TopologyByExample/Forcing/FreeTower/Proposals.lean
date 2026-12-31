@@ -97,14 +97,14 @@ private theorem isRule_order (h : c.Valid M) : Book.IsRule (orderRule (M := M) c
   have hx := genericSet_mem_genericExtension _ hg.toIsFilter
   refine (hθ M.carrier N.carrier (trans (M := N.carrier)) _ (hm (trans fsNicePreorders_mem hF))
     hF _ hx (hm aleph1In_mem) _ (hm hp) hf).trans ?_
-  have he := hφ N.carrier (stageEnv (B.listed (B.index_lt hα) F G)
+  have he := hφ N.carrier (env4 (B.listed (B.index_lt hα) F G)
     (genericSet (B.poset (B.index_lt hα)) G) (aleph1In M.carrier)
     (ZFSet.pair (ZFSet.pair α F₀) c.pack)) fun
       | 0 => hf
       | 1 => hx
       | 2 => hm aleph1In_mem
       | _ + 3 => hm hp
-  simp only [stageEnv, envCons_zero, envCons_succ, pairFst_pair, pairSnd_pair, patch_pack] at he
+  simp only [env4, envCons_zero, envCons_succ, pairFst_pair, pairSnd_pair, patch_pack] at he
   exact he
 
 theorem followable_order (h : c.Valid M) : (orderRule (M := M) c).Followable := by

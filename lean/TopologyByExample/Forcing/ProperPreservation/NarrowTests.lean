@@ -93,14 +93,14 @@ theorem exists_clusterPoint {T : ZFSet.{u}} (hT : T ∈ V) : ∃ Y ∈ V, Y ⊆ 
             ZFSet.pair i (zfNat 1) ∈ snoc s c ↔ ZFSet.pair n i ∈ T := by
         by_contra! hyes
         exact hno c hc (ZFSet.mem_sep.mpr ⟨snoc_mem_rndBinSeqs hs hc, hyes⟩)
-      obtain ⟨m, hm, h2⟩ := hno empty_mem_zfNat_two
+      obtain ⟨m, hm, h2⟩ := hno zero_mem_two
       obtain ⟨m', hm', h3⟩ := hno zfNat_one_mem_two
-      obtain ⟨n, hn, hmn, h⟩ := h _ (omega_union hm hm')
+      obtain ⟨n, hn, hmn, h⟩ := h _ (union_mem_omega hm hm')
       by_cases hd : ZFSet.pair n (dom s) ∈ T
       · exact h3 n hn (mem_of_subset_of_mem hm' hn (fun _ h ↦ ZFSet.mem_union.mpr (.inr h)) hmn)
           (hsnoc hs zfNat_one_mem_two h (iff_of_true rfl hd))
       · exact h2 n hn (mem_of_subset_of_mem hm hn (fun _ h ↦ ZFSet.mem_union.mpr (.inl h)) hmn)
-          (hsnoc hs empty_mem_zfNat_two h (iff_of_false empty_ne_zfNat_one.symm hd))
+          (hsnoc hs zero_mem_two h (iff_of_false empty_ne_zfNat_one.symm hd))
   obtain ⟨x, hx, hxS⟩ := exists_branch_of_rndIsPrunedTree hS hPr
   obtain ⟨hxV, hxf⟩ := mem_cantorRealsIn.mp hx
   refine ⟨ZFSet.sep (fun i ↦ ZFSet.pair i (zfNat 1) ∈ x) ZFSet.omega,
@@ -135,14 +135,14 @@ theorem thin_of_agree {L Y : ZFSet.{u}} {w : ℕ} (hYω : Y ⊆ ZFSet.omega)
 
 /-- Some extension of the condition `(s, Y)` puts `i` into the set named by the table `D`. -/
 private def Puts (V : Set ZFSet.{u}) (L P R e D s Y i : ZFSet.{u}) : Prop :=
-  ∃ t ∈ P, ∃ v ∈ FS.{u}, ∃ Z ∈ V, IsNarrow ZFSet.omega FS L Z ∧
+  ∃ t ∈ P, ∃ v ∈ natSeqs.{u}, ∃ Z ∈ V, IsNarrow ZFSet.omega natSeqs L Z ∧
     ZFSet.pair t (ZFSet.pair v Z) ∈ e ∧ NLe ZFSet.omega v Z s Y ∧
       ∃ a ∈ P, ZFSet.pair a i ∈ D ∧ ZFSet.pair t a ∈ R
 
 section Copy
 
 variable {L e D p : ZFSet.{u}} {Q : ForcingPoset V}
-  (h : IsCopy V ZFSet.omega FS L Q.le Q.P e)
+  (h : IsCopy V ZFSet.omega natSeqs L Q.le Q.P e)
 include h
 
 omit h in
@@ -153,16 +153,16 @@ private theorem Puts.mono {s Y Z i : ZFSet.{u}} (hi : Puts V L Q.P Q.le e D s Y 
 
 /-- For each finite sequence there is a value which no narrow set bounds. -/
 private theorem exists_value (ht : SetTable Q (intervalRows p) D) {s : ZFSet.{u}}
-    (hs : s ∈ FS.{u}) : ∃ c ∈ zfNat.{u} 2, ∀ Y ∈ V, IsNarrow ZFSet.omega FS L Y →
+    (hs : s ∈ natSeqs.{u}) : ∃ c ∈ zfNat.{u} 2, ∀ Y ∈ V, IsNarrow ZFSet.omega natSeqs L Y →
       ∀ m ∈ ZFSet.omega.{u}, ∃ l ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u}, m ∈ l ∧
         ∃ i ∈ ZFSet.omega.{u}, Codes p l k c i ∧ Puts V L Q.P Q.le e D s Y i := by
   by_contra! hno
-  obtain ⟨Y, hY, hY', m, hm, h1⟩ := hno _ empty_mem_zfNat_two
+  obtain ⟨Y, hY, hY', m, hm, h1⟩ := hno _ zero_mem_two
   obtain ⟨Z, hZ, hZ', n, hn, h2⟩ := hno _ zfNat_one_mem_two
   have hU := union_mem hY hZ
   have hU' := hY'.union hZ'
   obtain ⟨ξ, hξ, hξs⟩ := h.surj s hs _ hU hU'
-  obtain ⟨i, hi, hrow, a, ha, haξ, hai⟩ := ht ξ hξ _ (omega_union hm hn)
+  obtain ⟨i, hi, hrow, a, ha, haξ, hai⟩ := ht ξ hξ _ (union_mem_omega hm hn)
   obtain ⟨-, -, l, hl, k, hk, c, hc, hml, hci⟩ := mem_intervalRows.mp hrow
   obtain ⟨v, hv, W, hW, hW', hav⟩ := h.total a ha
   have hP : Puts V L Q.P Q.le e D s (Y ∪ Z) i := ⟨a, ha, v, hv, W, hW, hW', hav,
@@ -176,14 +176,14 @@ private theorem exists_value (ht : SetTable Q (intervalRows p) D) {s : ZFSet.{u}
 /-- If every narrow side condition permits an answer with some parameter
 `k`, then at fixed width it suffices to consider finitely many parameters. -/
 private theorem finite_choices (hL : L ∈ V) (he : e ∈ V) (hD : D ∈ V)
-    {s w : ZFSet.{u}} (hs : s ∈ FS.{u}) (hw : w ∈ ZFSet.omega.{u})
+    {s w : ZFSet.{u}} (hs : s ∈ natSeqs.{u}) (hw : w ∈ ZFSet.omega.{u})
     {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 V R)
-    (hgood : ∀ Y ∈ V, IsNarrow ZFSet.omega FS L Y →
+    (hgood : ∀ Y ∈ V, IsNarrow ZFSet.omega natSeqs L Y →
       ∃ k ∈ ZFSet.omega.{u}, ∃ j ∈ ZFSet.omega.{u}, R k j ∧ Puts V L Q.P Q.le e D s Y j) :
     ∃ n ∈ ZFSet.omega.{u}, ∀ Y ∈ V, Y ⊆ ZFSet.omega → Thin L w Y →
       ∃ k ∈ n, ∃ j ∈ ZFSet.omega.{u}, R k j ∧ Puts V L Q.P Q.le e D s Y j := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
-  have hF : FS.{u} ∈ V := FS_mem
+  have hF : natSeqs.{u} ∈ V := natSeqs_mem
   have hP := Q.P_mem
   have hle := Q.le_mem
   have hsV := TransitiveModel.trans hF hs
@@ -224,7 +224,7 @@ private theorem finite_choices (hL : L ∈ V) (he : e ∈ V) (hD : D ∈ V)
   obtain ⟨n, hn, hkn, hag⟩ := hcl b hb k hk
   obtain ⟨hZw, hbad⟩ := hfB n hn
   obtain ⟨hZ, hZω⟩ := hfn hn
-  have hZ' : IsNarrow ZFSet.omega FS L (apply f n) := ⟨hZω, w, hw, hZw⟩
+  have hZ' : IsNarrow ZFSet.omega natSeqs L (apply f n) := ⟨hZω, w, hw, hZw⟩
   have hU := union_mem hW hZ
   have hU' := hW'.union hZ'
   obtain ⟨t', ht', htv'⟩ := h.surj v hv _ hU hU'
@@ -238,19 +238,19 @@ private theorem finite_choices (hL : L ∈ V) (he : e ∈ V) (hD : D ∈ V)
 /-- One test for each stem and width suffices. -/
 private theorem tests_of_choices (hL : L ∈ V) (he : e ∈ V)
     {J R r : ZFSet.{u}} (hr : r ∈ V)
-    (hgood : ∀ D ∈ V, IndexedRows.SetTable J Q R D → ∀ s ∈ FS.{u}, ∀ w ∈ ZFSet.omega.{u},
+    (hgood : ∀ D ∈ V, IndexedRows.SetTable J Q R D → ∀ s ∈ natSeqs.{u}, ∀ w ∈ ZFSet.omega.{u},
       ∀ m ∈ J, ∃ i ∈ ZFSet.omega.{u}, ZFSet.pair m i ∈ R ∧
         ∀ Y ∈ V, Y ⊆ ZFSet.omega → Thin L w Y → ∃ j ∈ ZFSet.omega.{u},
           ZFSet.pair i j ∈ r ∧ Puts V L Q.P Q.le e D s Y j) :
     IndexedRows.HasTests J V Q R r := by
   intro D hD ht
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
-  have hF : FS.{u} ∈ V := FS_mem
+  have hF : natSeqs.{u} ∈ V := natSeqs_mem
   have hP := Q.P_mem
   have hle := Q.le_mem
-  let I := ZFSet.prod FS ZFSet.omega.{u}
+  let I := ZFSet.prod natSeqs ZFSet.omega.{u}
   have hI : I ∈ V := prod_mem hF hω
-  let U := ZFSet.pairSep (fun q i ↦ ∃ s ∈ FS.{u}, ∃ w ∈ ZFSet.omega.{u},
+  let U := ZFSet.pairSep (fun q i ↦ ∃ s ∈ natSeqs.{u}, ∃ w ∈ ZFSet.omega.{u},
     q = ZFSet.pair s w ∧ ∀ Y ∈ V, Y ⊆ ZFSet.omega → Thin L w Y →
       ∃ j ∈ ZFSet.omega.{u}, ZFSet.pair i j ∈ r ∧ Puts V L Q.P Q.le e D s Y j)
         I ZFSet.omega

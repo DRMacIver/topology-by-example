@@ -43,11 +43,11 @@ variable {s t r v φ ψ χ : ZFSet.{u}}
 /-- The condition `(s, φ)` is stronger than `(t, ψ)`. Here `φ` and `ψ` are sets of pairs of a finite
 sequence and a value to be avoided. -/
 @[expose] def ALe (s φ t ψ : ZFSet.{u}) : Prop :=
-  t ⊆ s ∧ ψ ⊆ φ ∧ ∀ u ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u}, t ⊆ u → snoc u k ⊆ s →
+  t ⊆ s ∧ ψ ⊆ φ ∧ ∀ u ∈ natSeqs.{u}, ∀ k ∈ ZFSet.omega.{u}, t ⊆ u → snoc u k ⊆ s →
     ZFSet.pair u k ∉ ψ
 
 /-- The order is transitive. -/
-theorem ALe.trans (h : ALe s φ t ψ) (h' : ALe t ψ r χ) (hs : s ∈ FS.{u}) (ht : t ∈ FS.{u}) :
+theorem ALe.trans (h : ALe s φ t ψ) (h' : ALe t ψ r χ) (hs : s ∈ natSeqs) (ht : t ∈ natSeqs) :
     ALe s φ r χ := by
   refine ⟨h'.1.trans h.1, h'.2.1.trans h.2.1, fun u hu k hk hru hus ↦ ?_⟩
   rcases finSeqs_prefix_linear (snoc_mem_finSeqs hu hk) ht hs hus h.1 with h1 | h1
@@ -66,7 +66,7 @@ theorem ALe.of_subset (h : ψ ⊆ φ) : ALe s φ s ψ := by
 theorem ALe.refl : ALe s φ s φ := .of_subset fun _ h ↦ h
 
 /-- One more value may be added if it is not to be avoided. -/
-theorem ALe.step (ht : t ∈ FS.{u}) {k : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u})
+theorem ALe.step (ht : t ∈ natSeqs.{u}) {k : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u})
     (h : ZFSet.pair t k ∉ φ) : ALe (snoc t k) φ t φ := by
   refine ⟨subset_snoc _ _, fun _ h ↦ h, fun u hu j hj h1 h2 ↦ ?_⟩
   rcases (subset_snoc_iff (snoc_mem_finSeqs hu hj) ht hk).mp h2 with h3 | h3
@@ -77,11 +77,11 @@ theorem ALe.step (ht : t ∈ FS.{u}) {k : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}
 /-- The relation `R` on `O` is a copy of the poset whose conditions have second coordinate in `F`.
 The set `e` pairs each element of `O` with a condition. -/
 structure IsCopy (F R O e : ZFSet.{u}) : Prop where
-  total : ∀ ξ ∈ O, ∃ s ∈ FS.{u}, ∃ φ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e
-  surj : ∀ s ∈ FS.{u}, ∀ φ ∈ F, ∃ ξ ∈ O, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e
+  total : ∀ ξ ∈ O, ∃ s ∈ natSeqs.{u}, ∃ φ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e
+  surj : ∀ s ∈ natSeqs.{u}, ∀ φ ∈ F, ∃ ξ ∈ O, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e
   zero : ∃ z ∈ O, z = ∅ ∧ ZFSet.pair z (ZFSet.pair z z) ∈ e
   empty : ∃ z ∈ F, z = ∅
-  le_iff : ∀ ξ ∈ O, ∀ η ∈ O, ∀ s ∈ FS.{u}, ∀ t ∈ FS.{u}, ∀ φ ∈ F, ∀ ψ ∈ F,
+  le_iff : ∀ ξ ∈ O, ∀ η ∈ O, ∀ s ∈ natSeqs.{u}, ∀ t ∈ natSeqs.{u}, ∀ φ ∈ F, ∀ ψ ∈ F,
     ZFSet.pair ξ (ZFSet.pair s φ) ∈ e → ZFSet.pair η (ZFSet.pair t ψ) ∈ e →
       (ZFSet.pair ξ η ∈ R ↔ ALe s φ t ψ)
 
@@ -95,8 +95,8 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {R O B S F e : ZFSet.{u}}
 /-- The sets of pairs `(u, k)` whose sections at finite sequences `u` are small. -/
 @[expose] noncomputable def small (N : Set ZFSet.{u}) [TransitiveModel N] (B S : ZFSet.{u}) :
     ZFSet.{u} :=
-  ZFSet.sep (fun φ ↦ ∀ u ∈ FS.{u}, ∀ D ∈ powersetIn N ZFSet.omega.{u}, Often (· ∈ D) →
-    (∀ k ∈ D, ZFSet.pair u k ∈ φ) → Caught B S D) (powersetIn N (ZFSet.prod FS ZFSet.omega))
+  ZFSet.sep (fun φ ↦ ∀ u ∈ natSeqs.{u}, ∀ D ∈ powersetIn N ZFSet.omega.{u}, Often (· ∈ D) →
+    (∀ k ∈ D, ZFSet.pair u k ∈ φ) → Caught B S D) (powersetIn N (ZFSet.prod natSeqs ZFSet.omega))
 
 theorem delta0_caught (w B S D : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     ∃ z ∈ ρ w, z = ∅ ∧ ∃ ξ ∈ ran (ρ S), ZFSet.pair z ξ ∈ ρ S ∧ ∀ m ∈ ρ w, ∃ j ∈ ρ w, m ∈ j ∧
@@ -120,12 +120,12 @@ private theorem delta0_small (φ w p P B S : ℕ) : PureDelta0 (fun ρ : ℕ →
     ((PureDelta0.mem 1 0).and (PureDelta0.mem 0 2)))).imp ((PureDelta0.ball 0
       (PureDelta0.pair_mem 2 0 (φ + 3))).imp (delta0_caught (w + 2) (B + 2) (S + 2) 0))))
 
-private theorem small_pred {φ : ZFSet.{u}} : (∀ u ∈ FS.{u}, ∀ D ∈ powersetIn N ZFSet.omega.{u},
+private theorem small_pred {φ : ZFSet.{u}} : (∀ u ∈ natSeqs.{u}, ∀ D ∈ powersetIn N ZFSet.omega.{u},
     (∀ m ∈ ZFSet.omega.{u}, ∃ j ∈ ZFSet.omega.{u}, m ∈ j ∧ j ∈ D) →
       (∀ k ∈ D, ZFSet.pair u k ∈ φ) →
         ∃ z ∈ ZFSet.omega.{u}, z = ∅ ∧ ∃ ξ ∈ ran S, ZFSet.pair z ξ ∈ S ∧ ∀ m ∈ ZFSet.omega.{u},
           ∃ j ∈ ZFSet.omega.{u}, m ∈ j ∧ j ∈ D ∧ ZFSet.pair ξ j ∈ B) ↔
-    ∀ u ∈ FS.{u}, ∀ D ∈ powersetIn N ZFSet.omega.{u}, Often (· ∈ D) →
+    ∀ u ∈ natSeqs.{u}, ∀ D ∈ powersetIn N ZFSet.omega.{u}, Often (· ∈ D) →
       (∀ k ∈ D, ZFSet.pair u k ∈ φ) → Caught B S D := by
   simp only [caught_iff]
   exact Iff.rfl
@@ -133,23 +133,23 @@ private theorem small_pred {φ : ZFSet.{u}} : (∀ u ∈ FS.{u}, ∀ D ∈ power
 /-- The set of assignments of small sets belongs to the model. -/
 theorem small_mem (hB : B ∈ N) (hS : S ∈ N) : small N B S ∈ N := by
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
-  have h : Definable1 N (fun φ ↦ ∀ u ∈ FS.{u}, ∀ D ∈ powersetIn N ZFSet.omega.{u},
+  have h : Definable1 N (fun φ ↦ ∀ u ∈ natSeqs.{u}, ∀ D ∈ powersetIn N ZFSet.omega.{u},
       Often (· ∈ D) → (∀ k ∈ D, ZFSet.pair u k ∈ φ) → Caught B S D) := by
     refine ((delta0_small 0 1 2 3 4 5).toDefinable1 (M := N)
-      [ZFSet.omega, FS, powersetIn N ZFSet.omega, B, S] fun z hz ↦ ?_).of_iff fun ρ _ ↦
+      [ZFSet.omega, natSeqs, powersetIn N ZFSet.omega, B, S] fun z hz ↦ ?_).of_iff fun ρ _ ↦
         small_pred (φ := ρ 0)
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
     rcases hz with rfl | rfl | rfl | rfl | rfl
-    exacts [hw, FS_mem, powersetIn_mem hw, hB, hS]
-  exact sep_mem_of_definable h (powersetIn_mem (prod_mem FS_mem hw))
+    exacts [hw, natSeqs_mem, powersetIn_mem hw, hB, hS]
+  exact sep_mem_of_definable h (powersetIn_mem (prod_mem natSeqs_mem hw))
 
 /-- Membership in the set of assignments of small sets. -/
-theorem mem_small : φ ∈ small N B S ↔ φ ∈ N ∧ φ ⊆ ZFSet.prod FS ZFSet.omega ∧
-    ∀ u ∈ FS.{u}, ∀ D ∈ N, D ⊆ ZFSet.omega.{u} → Often (· ∈ D) →
+theorem mem_small : φ ∈ small N B S ↔ φ ∈ N ∧ φ ⊆ ZFSet.prod natSeqs ZFSet.omega ∧
+    ∀ u ∈ natSeqs.{u}, ∀ D ∈ N, D ⊆ ZFSet.omega.{u} → Often (· ∈ D) →
       (∀ k ∈ D, ZFSet.pair u k ∈ φ) → Caught B S D := by
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   refine ZFSet.mem_sep.trans ?_
-  rw [mem_powersetIn (prod_mem FS_mem hw), and_assoc]
+  rw [mem_powersetIn (prod_mem natSeqs_mem hw), and_assoc]
   refine and_congr_right fun _ ↦ and_congr_right fun _ ↦ forall₂_congr fun u hu ↦ ?_
   simp only [mem_powersetIn hw, and_imp]
 
@@ -165,7 +165,7 @@ theorem often_or {P Q : ZFSet.{u} → Prop} (h : Often fun j ↦ P j ∨ Q j) : 
   obtain ⟨h1, h2⟩ := not_or.mp hn
   obtain ⟨a, ha, h1⟩ := not_often h1
   obtain ⟨b, hb, h2⟩ := not_often h2
-  obtain ⟨j, hj, hm, hP⟩ := h _ (omega_union ha hb)
+  obtain ⟨j, hj, hm, hP⟩ := h _ (union_mem_omega ha hb)
   rcases hP with hP | hP
   · exact ZFSet.mem_asymm (h1 j hj hP)
       (mem_of_subset_of_mem ha hj (fun _ h ↦ ZFSet.mem_union.mpr (.inl h)) hm)
@@ -184,12 +184,12 @@ theorem union_small (hφ : φ ∈ small N B S) (hψ : ψ ∈ small N B S) : φ �
   obtain ⟨hψN, hψs, hψ⟩ := mem_small.mp hψ
   refine mem_small.mpr ⟨union_mem hφN hψN, fun z hz ↦ (ZFSet.mem_union.mp hz).elim (hφs ·) (hψs ·),
     fun u hu D hD hDw ho h ↦ ?_⟩
-  have key {χ : ZFSet.{u}} (hχN : χ ∈ N) (hχ : ∀ u ∈ FS.{u}, ∀ D ∈ N, D ⊆ ZFSet.omega.{u} →
+  have key {χ : ZFSet.{u}} (hχN : χ ∈ N) (hχ : ∀ u ∈ natSeqs.{u}, ∀ D ∈ N, D ⊆ ZFSet.omega.{u} →
       Often (· ∈ D) → (∀ k ∈ D, ZFSet.pair u k ∈ χ) → Caught B S D)
       (ho : Often fun j ↦ j ∈ D ∧ ZFSet.pair u j ∈ χ) : Caught B S D := by
     let D' := ZFSet.sep (fun k ↦ ZFSet.pair u k ∈ χ) D
     have hD' : D' ∈ N := sep_mem_of_definable (((PureDelta0.pair_mem 1 0 2).toDefinable1 (M := N)
-      [u, χ] (by simp [TransitiveModel.trans FS_mem hu, hχN])).of_iff fun _ _ ↦ Iff.rfl) hD
+      [u, χ] (by simp [TransitiveModel.trans natSeqs_mem hu, hχN])).of_iff fun _ _ ↦ Iff.rfl) hD
     refine (hχ u hu D' hD' (fun _ h ↦ hDw (ZFSet.mem_sep.mp h).1) (fun m hm ↦ ?_)
       fun k hk ↦ (ZFSet.mem_sep.mp hk).2).mono fun k hk ↦ (ZFSet.mem_sep.mp hk).1
     obtain ⟨j, hj, hmj, h⟩ := ho m hm
@@ -208,8 +208,8 @@ theorem delta0_ale (w p t s φ ψ : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u
       ((PureDelta0.bex (p + 2) ((PureDelta0.isSnoc 2 1 0).and (PureDelta0.subset 0 (s + 3)))).imp
         (PureDelta0.pair_mem 1 0 (ψ + 2)).not)))))
 
-theorem ale_iff : (t ⊆ s ∧ ψ ⊆ φ ∧ ∀ u ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u}, t ⊆ u →
-    (∃ v ∈ FS.{u}, v = snoc u k ∧ v ⊆ s) → ZFSet.pair u k ∉ ψ) ↔ ALe s φ t ψ := by
+theorem ale_iff : (t ⊆ s ∧ ψ ⊆ φ ∧ ∀ u ∈ natSeqs.{u}, ∀ k ∈ ZFSet.omega.{u}, t ⊆ u →
+    (∃ v ∈ natSeqs.{u}, v = snoc u k ∧ v ⊆ s) → ZFSet.pair u k ∉ ψ) ↔ ALe s φ t ψ := by
   refine and_congr_right fun _ ↦ and_congr_right fun _ ↦ forall₂_congr fun u hu ↦
     forall₂_congr fun k hk ↦ imp_congr_right fun _ ↦ ⟨fun h h' ↦
       h ⟨_, snoc_mem_finSeqs hu hk, rfl, h'⟩, ?_⟩
@@ -239,7 +239,7 @@ theorem delta0_copyRaw (F R O e p w : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.
         ((pair_pair_mem 4 2 0 (e + 6)).imp ((PureDelta0.pair_mem 5 4 (R + 6)).iff
           (delta0_ale (w + 6) (p + 6) 2 3 1 0)))))))))))))
 
-theorem copyRaw_iff : CopyRaw F R O e FS ZFSet.omega ↔ IsCopy F R O e := by
+theorem copyRaw_iff : CopyRaw F R O e natSeqs ZFSet.omega ↔ IsCopy F R O e := by
   unfold CopyRaw
   simp only [ale_iff]
   exact ⟨fun ⟨a, b, c, d, e⟩ ↦ ⟨a, b, c, d, e⟩, fun ⟨a, b, c, d, e⟩ ↦ ⟨a, b, c, d, e⟩⟩
@@ -264,38 +264,38 @@ private theorem pureFormula_raw : PureFormula Raw.{u} := by
   exact PureFormula.bex_pair 3 (PureFormula.ex ((PureDelta0.isOmega 0).toPureFormula.and
     (PureFormula.ex (h1.and (PureFormula.ex (h2.and h3))))))
 
-private theorem raw_iff (hB : B ∈ N) (hS : S ∈ N) : Raw N (env R S O (ZFSet.pair FS B)) ↔
+private theorem raw_iff (hB : B ∈ N) (hS : S ∈ N) : Raw N (env4 R S O (ZFSet.pair natSeqs B)) ↔
     ∃ e ∈ N, IsCopy (small N B S) R O e := by
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   have hP {D : ZFSet.{u}} (hD : D ∈ N) : D ∈ powersetIn N ZFSet.omega ↔ D ⊆ ZFSet.omega.{u} :=
     (mem_powersetIn hw).trans (and_iff_right hD)
   have hF {φ : ZFSet.{u}} (hφ : φ ∈ N) : φ ∈ small N B S ↔
-      (∀ z ∈ φ, ∃ u ∈ FS.{u}, ∃ k ∈ ZFSet.omega.{u}, z = ZFSet.pair u k) ∧
-      ∀ u ∈ FS.{u}, ∀ D ∈ powersetIn N ZFSet.omega.{u}, Often (· ∈ D) →
+      (∀ z ∈ φ, ∃ u ∈ natSeqs.{u}, ∃ k ∈ ZFSet.omega.{u}, z = ZFSet.pair u k) ∧
+      ∀ u ∈ natSeqs.{u}, ∀ D ∈ powersetIn N ZFSet.omega.{u}, Often (· ∈ D) →
         (∀ k ∈ D, ZFSet.pair u k ∈ φ) → Caught B S D := by
     refine ZFSet.mem_sep.trans (and_congr_left fun _ ↦ ?_)
-    rw [mem_powersetIn (prod_mem FS_mem hw), and_iff_right hφ]
+    rw [mem_powersetIn (prod_mem natSeqs_mem hw), and_iff_right hφ]
     exact forall₂_congr fun z _ ↦ ZFSet.mem_prod
   have hext {X Y : ZFSet.{u}} (hX : X ∈ N) (hY : Y ∈ N) (h : ∀ x ∈ N, x ∈ X ↔ x ∈ Y) : X = Y :=
     ZFSet.ext fun x ↦ ⟨fun hx ↦ (h x (TransitiveModel.trans hX hx)).mp hx,
       fun hx ↦ (h x (TransitiveModel.trans hY hx)).mpr hx⟩
   constructor
   · rintro ⟨p, B', he, _, -, rfl, P, hPN, hPP, F, hFN, hFF, e, heN, hc⟩
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (show ZFSet.pair FS B = ZFSet.pair p B' from he)
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (show ZFSet.pair natSeqs B = ZFSet.pair p B' from he)
     obtain rfl : P = powersetIn N ZFSet.omega := hext hPN (powersetIn_mem hw) fun D hD ↦
       (hPP D hD).trans (hP hD).symm
     obtain rfl : F = small N B S := hext hFN (small_mem hB hS) fun φ hφ ↦
       (hFF φ hφ).trans ((and_congr_right fun _ ↦ small_pred).trans (hF hφ).symm)
     exact ⟨e, heN, copyRaw_iff.mp hc⟩
   · rintro ⟨e, he, hc⟩
-    exact ⟨FS, B, rfl, _, hw, rfl, _, powersetIn_mem hw, fun D hD ↦ hP hD, _, small_mem hB hS,
+    exact ⟨natSeqs, B, rfl, _, hw, rfl, _, powersetIn_mem hw, fun D hD ↦ hP hD, _, small_mem hB hS,
       fun φ hφ ↦ (hF hφ).trans (and_congr_right fun _ ↦ small_pred.symm), e, he,
         copyRaw_iff.mpr hc⟩
 
 /-- The first-order property that defines the iterands. -/
 theorem exists_property : ∃ Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop, PureFormula Φ ∧
     ∀ (N : Set ZFSet.{u}) [TransitiveModel N] (R O B S : ZFSet.{u}), B ∈ N → S ∈ N →
-      (Φ N (env R S O (ZFSet.pair FS B)) ↔ ∃ e ∈ N, IsCopy (small N B S) R O e) :=
+      (Φ N (env4 R S O (ZFSet.pair natSeqs B)) ↔ ∃ e ∈ N, IsCopy (small N B S) R O e) :=
   ⟨Raw, pureFormula_raw, fun _ _ _ _ _ _ hB hS ↦ raw_iff hB hS⟩
 
 /-- **Copies for a set of assignments.** Let `F` be a set of assignments which contains the empty
@@ -304,10 +304,10 @@ set `O` of size at least the continuum with `O × O` of the size of `O`. -/
 theorem exists_isCopy_of_subset (hO : O ∈ N) (hωO : ZFSet.omega ⊆ O)
     (hOO : HasInjectionIn N (ZFSet.prod O O) O)
     (hp : HasInjectionIn N (powersetIn N ZFSet.omega) O) (hF : F ∈ N)
-    (hFs : F ⊆ powersetIn N (ZFSet.prod FS ZFSet.omega)) (hz : ∅ ∈ F) :
+    (hFs : F ⊆ powersetIn N (ZFSet.prod natSeqs ZFSet.omega)) (hz : ∅ ∈ F) :
     ∃ R ∈ N, R ⊆ ZFSet.prod O O ∧ ∃ e ∈ N, IsCopy F R O e := by
   have hW : ZFSet.omega.{u} ∈ N := omega_mem
-  have hFS : FS.{u} ∈ N := FS_mem
+  have hFS : natSeqs.{u} ∈ N := natSeqs_mem
   have h0 := hωO ZFSet.omega_zero
   obtain ⟨hFi, hPi⟩ := hasInjectionIn_finSeqs_and_powersetIn hO hωO hp
   obtain ⟨R, hR, hRO, e, he, -, h1, h2, h3, h4⟩ := exists_relation_copy_prod hO hFS hF hOO hFi
@@ -365,10 +365,11 @@ theorem trans {ξ η ζ : ZFSet.{u}} (hξ : ξ ∈ O) (hη : η ∈ O) (hζ : ζ
 sequence form a directed set. -/
 theorem isCentring (hF : F ∈ N) (h0 : ∅ ∈ F)
     (hu : ∀ φ ∈ F, ∀ ψ ∈ F, φ ∪ ψ ∈ F) (hO : O ∈ N) (he : e ∈ N) :
-    IsCentring N O R FS (ZFSet.pairSep (fun s ξ ↦ ∃ φ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) FS
+    IsCentring N O R natSeqs
+      (ZFSet.pairSep (fun s ξ ↦ ∃ φ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) natSeqs
       O) where
-  index_mem := FS_mem
-  mem := pairSep_mem (by have hFS := FS_mem (N := N); zfdef) FS_mem hO
+  index_mem := natSeqs_mem
+  mem := pairSep_mem (by have hFS := natSeqs_mem (V := N); zfdef) natSeqs_mem hO
   countable := isCountableIn_finSeqs_omega
   total ξ hξ := by
     obtain ⟨s, hs, φ, hφ, h1⟩ := h.total ξ hξ

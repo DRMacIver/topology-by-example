@@ -38,25 +38,26 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {W R F e : ZFSet.{u}}
 locally compatible if stems can be extended without a change of the side condition and elements with
 the same stem have a common lower bound. -/
 theorem exists_locallyCompatible_of_stems (hW : W ∈ N) (hR : R ∈ N) (hF : F ∈ N) (he : e ∈ N)
-    (htotal : ∀ ξ ∈ W, ∃ s ∈ FS.{u}, ∃ φ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e)
+    (htotal : ∀ ξ ∈ W, ∃ s ∈ natSeqs.{u}, ∃ φ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e)
     (htrans : ∀ ξ ∈ W, ∀ η ∈ W, ∀ ζ ∈ W, ZFSet.pair ξ η ∈ R → ZFSet.pair η ζ ∈ R →
       ZFSet.pair ξ ζ ∈ R)
-    (hstem : ∀ ζ ∈ W, ∀ η ∈ W, ∀ s ∈ FS.{u}, ∀ t ∈ FS.{u}, ∀ φ ∈ F, ∀ ψ ∈ F,
+    (hstem : ∀ ζ ∈ W, ∀ η ∈ W, ∀ s ∈ natSeqs.{u}, ∀ t ∈ natSeqs.{u}, ∀ φ ∈ F, ∀ ψ ∈ F,
       ZFSet.pair ζ (ZFSet.pair s φ) ∈ e → ZFSet.pair η (ZFSet.pair t ψ) ∈ e →
         ZFSet.pair ζ η ∈ R → ∃ ρ ∈ W, ZFSet.pair ρ (ZFSet.pair s ψ) ∈ e ∧ ZFSet.pair ρ η ∈ R)
-    (hsame : ∀ ζ ∈ W, ∀ η ∈ W, ∀ s ∈ FS.{u}, ∀ φ ∈ F, ∀ ψ ∈ F,
+    (hsame : ∀ ζ ∈ W, ∀ η ∈ W, ∀ s ∈ natSeqs.{u}, ∀ φ ∈ F, ∀ ψ ∈ F,
       ZFSet.pair ζ (ZFSet.pair s φ) ∈ e → ZFSet.pair η (ZFSet.pair s ψ) ∈ e →
         ∃ ρ ∈ W, ZFSet.pair ρ ζ ∈ R ∧ ZFSet.pair ρ η ∈ R) :
     ∃ J ∈ N, ∃ V ∈ N, IsCountableIn N J ∧ LocallyCompatible W R J V := by
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
-  have hS : FS.{u} ∈ N := FS_mem
+  have hS : natSeqs.{u} ∈ N := natSeqs_mem
   have hJ := prod_mem hS hS
-  have hc : IsCountableIn N FS.{u} := isCountableIn_finSeqs_omega
-  let V := ZFSet.pairSep (fun ξ j ↦ ∃ t ∈ FS.{u}, ∃ s ∈ FS.{u}, j = ZFSet.pair t s ∧
+  have hc : IsCountableIn N natSeqs.{u} := isCountableIn_finSeqs_omega
+  let V := ZFSet.pairSep (fun ξ j ↦ ∃ t ∈ natSeqs.{u}, ∃ s ∈ natSeqs.{u}, j = ZFSet.pair t s ∧
     ∃ ψ ∈ F, ZFSet.pair ξ (ZFSet.pair t ψ) ∈ e ∧
-      ∃ ρ ∈ W, ZFSet.pair ρ (ZFSet.pair s ψ) ∈ e ∧ ZFSet.pair ρ ξ ∈ R) W (ZFSet.prod FS FS)
+      ∃ ρ ∈ W, ZFSet.pair ρ (ZFSet.pair s ψ) ∈ e ∧ ZFSet.pair ρ ξ ∈ R)
+        W (ZFSet.prod natSeqs natSeqs)
   have hV {ξ t s : ZFSet.{u}} : ZFSet.pair ξ (ZFSet.pair t s) ∈ V ↔
-      ξ ∈ W ∧ t ∈ FS.{u} ∧ s ∈ FS.{u} ∧ ∃ ψ ∈ F, ZFSet.pair ξ (ZFSet.pair t ψ) ∈ e ∧
+      ξ ∈ W ∧ t ∈ natSeqs.{u} ∧ s ∈ natSeqs.{u} ∧ ∃ ψ ∈ F, ZFSet.pair ξ (ZFSet.pair t ψ) ∈ e ∧
         ∃ ρ ∈ W, ZFSet.pair ρ (ZFSet.pair s ψ) ∈ e ∧ ZFSet.pair ρ ξ ∈ R := by
     rw [ZFSet.mem_pairSep]
     constructor
@@ -80,7 +81,7 @@ theorem exists_locallyCompatible_of_stems (hW : W ∈ N) (hR : R ∈ N) (hF : F 
 theorem Hechler.IsCopy.exists_locallyCompatible (h : Hechler.IsCopy N R W e) (hW : W ∈ N)
     (hR : R ∈ N) (he : e ∈ N) :
     ∃ J ∈ N, ∃ V ∈ N, IsCountableIn N J ∧ LocallyCompatible W R J V := by
-  refine exists_locallyCompatible_of_stems hW hR (funsIn_mem FS_mem omega_mem) he h.total
+  refine exists_locallyCompatible_of_stems hW hR (funsIn_mem natSeqs_mem omega_mem) he h.total
     (fun ξ hξ η hη ζ hζ ↦ h.trans hξ hη hζ) (fun ζ hζ η hη s hs t ht φ hφ ψ hψ hζe hηe hle ↦ ?_)
     fun ζ hζ η hη s hs φ hφ ψ hψ hζe hηe ↦ ?_
   · obtain ⟨ρ, hρ, hρe⟩ := h.surj s hs ψ hψ
@@ -114,13 +115,13 @@ theorem Avoid.IsCopy.exists_locallyCompatible (h : Avoid.IsCopy F R W e) (hF : F
 
 /-- Copies of the poset of finite sequences that avoid narrow sets are locally compatible. -/
 theorem Narrow.IsCopy.exists_locallyCompatible {L : ZFSet.{u}}
-    (h : Narrow.IsCopy N ZFSet.omega FS L R W e) (hL : L ∈ N) (hW : W ∈ N) (hR : R ∈ N)
+    (h : Narrow.IsCopy N ZFSet.omega natSeqs L R W e) (hL : L ∈ N) (hW : W ∈ N) (hR : R ∈ N)
     (he : e ∈ N) : ∃ J ∈ N, ∃ V ∈ N, IsCountableIn N J ∧ LocallyCompatible W R J V := by
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
-  have hS : FS.{u} ∈ N := FS_mem
-  let F := ZFSet.sep (fun Y ↦ Narrow.IsNarrow ZFSet.omega FS L Y) (powersetIn N ZFSet.omega)
+  have hS : natSeqs.{u} ∈ N := natSeqs_mem
+  let F := ZFSet.sep (fun Y ↦ Narrow.IsNarrow ZFSet.omega natSeqs L Y) (powersetIn N ZFSet.omega)
   have hF : F ∈ N := sep_mem_of_definable (by unfold Narrow.IsNarrow; zfdef) (powersetIn_mem hω)
-  have hm {Y : ZFSet.{u}} : Y ∈ F ↔ Y ∈ N ∧ Narrow.IsNarrow ZFSet.omega FS L Y :=
+  have hm {Y : ZFSet.{u}} : Y ∈ F ↔ Y ∈ N ∧ Narrow.IsNarrow ZFSet.omega natSeqs L Y :=
     ZFSet.mem_sep.trans ((and_congr_left fun h ↦
       (mem_powersetIn hω).trans (and_iff_left h.1)))
   refine exists_locallyCompatible_of_stems hW hR hF he (fun ξ hξ ↦ ?_)

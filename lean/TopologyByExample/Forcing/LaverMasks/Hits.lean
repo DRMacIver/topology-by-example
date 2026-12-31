@@ -62,7 +62,7 @@ private theorem common_hit (hh : H ∈ W) (hD : D ∈ M) (hctr : Meets W H D)
   have hx (x) (hx : x ∈ E) : ∃ N ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega, N ⊆ n → P x n := by
     obtain ⟨N, hN, h⟩ := hal _ hx g hg hgf
     obtain ⟨L, hL, h'⟩ := hd x (heh hx)
-    refine ⟨_, omega_union hN hL, fun n hn hle ↦ ?_⟩
+    refine ⟨_, union_mem_omega hN hL, fun n hn hle ↦ ?_⟩
     obtain ⟨ht, hn', hm, u, hu, he⟩ := h n hn fun _ h ↦ hle (ZFSet.mem_union.mpr (.inl h))
     refine ⟨ht, hn', hm, u, hu, ?_, he⟩
     apply (h' _ ht (hn'.symm ▸ (show L ⊆ n from

@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.OCAZFC.Books
 public import TopologyByExample.Forcing.OpenColouring.CliqueMap
 import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
+import TopologyByExample.Forcing.Iteration.FiniteSupport.SouslinTree
 
 /-!
 # A rule for iterands which add uncountable cliques
@@ -172,7 +173,7 @@ private theorem form_def (hC : C.Definable) : PureFormula (Form C) := by
 private theorem form_iff {M : CTM.{u}} {N : Set ZFSet.{u}} [TransitiveModel N]
     (hMN : M.carrier ⊆ N) {R g p₁ τX τB c : ZFSet.{u}}
     (hg : g ∈ N) (hX : τX ∈ ocaNamesX M.carrier) (hB : τB ∈ ocaNamesB M.carrier) :
-    Form C N (Avoid.env R g (aleph1In M.carrier)
+    Form C N (env4 R g (aleph1In M.carrier)
       (ZFSet.pair (ZFSet.pair p₁ (ZFSet.pair τX τB)) c)) ↔
         IsAnswerFor C c N (aleph1In M.carrier) (nameValue (ZFSet.prod (aleph1In M.carrier)
           (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τX g)
@@ -219,7 +220,7 @@ private theorem exists_answerFormula (hC : C.Definable) :
     ∃ φ : ZFFormula, ∀ (M : CTM.{u}) {N : Set ZFSet.{u}}
     [TransitiveModel N], M.carrier ⊆ N → ∀ F ∈ fsNicePreorders M.carrier, ∀ g ∈ N, ∀ p₁ ∈ M.carrier,
       ∀ τX ∈ ocaNamesX M.carrier, ∀ τB ∈ ocaNamesB M.carrier, ∀ c ∈ M.carrier,
-        (Realize N φ (FSBook.env' F g (aleph1In M.carrier)
+        (Realize N φ (env4 F g (aleph1In M.carrier)
           (ZFSet.pair (ZFSet.pair p₁ (ZFSet.pair τX τB)) c)) ↔
             IsAnswerFor C c N (aleph1In M.carrier) (nameValue (ZFSet.prod (aleph1In M.carrier)
               (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})) τX g)
@@ -233,15 +234,15 @@ private theorem exists_answerFormula (hC : C.Definable) :
   obtain ⟨hFM, hFf⟩ := (mem_funsIn hOO (cntSubsetsIn_mem (fsDomain_mem aleph2In_mem))).mp hF
   have hc := pair_mem (pair_mem hp₁ (pair_mem (trans ocaNamesX_mem hX) (trans ocaNamesB_mem hB)))
     hcM
-  have he {R c : ZFSet.{u}} : envCons R (FSBook.env' F g (aleph1In M.carrier) c) ∘
-      (fun | 0 => 0 | 1 => 2 | 2 => 3 | _ => 4 : ℕ → ℕ) = Avoid.env R g (aleph1In M.carrier) c := by
+  have he {R c : ZFSet.{u}} : envCons R (env4 F g (aleph1In M.carrier) c) ∘
+      (fun | 0 => 0 | 1 => 2 | 2 => 3 | _ => 4 : ℕ → ℕ) = env4 R g (aleph1In M.carrier) c := by
     funext i
     match i with
     | 0 => rfl
     | 1 => rfl
     | 2 => rfl
     | _ + 3 => rfl
-  rw [hφ N trans _ (FSBook.env'_mem (hMN hFM) hg (hMN hO) (hMN hc))]
+  rw [hφ N trans _ (env4_mem (hMN hFM) hg (hMN hO) (hMN hc))]
   have hR : fsEvalRel M.carrier F g ∈ N := ocaVal_mem (hMN hOO) (hMN hFM) hg
   constructor
   · rintro ⟨R, hR', h1, h2⟩

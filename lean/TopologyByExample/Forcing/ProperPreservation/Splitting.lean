@@ -150,7 +150,7 @@ private theorem splitting_of_catches (hVW : V ⊆ W) (h1 : aleph1In W = aleph1In
     · obtain ⟨m, c, hc⟩ := hc
       obtain ⟨hm, hc2⟩ := ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hp.1.1 hc)).1
       obtain ⟨b, hb, hbj⟩ := places_bounded hp (ZFSet.omega_succ hm₀)
-      obtain ⟨j, hjA, hj⟩ := hAi.2 _ (omega_union hb hm)
+      obtain ⟨j, hjA, hj⟩ := hAi.2 _ (union_mem_omega hb hm)
       have hjω := hAi.1 hjA
       obtain ⟨i, hi, hji⟩ := exists_code hp hjω hc2
       refine ⟨i, hi, mem_tailRows.mpr ⟨hm₀, hi, ?_⟩, pair_mem_pairSep.mpr
@@ -190,7 +190,7 @@ private theorem splitting_of_catches (hVW : V ⊆ W) (h1 : aleph1In W = aleph1In
     x, hx, fun j hj ↦ hma hj⟩, h1', fun j hj ↦ hAi.1 (ZFSet.mem_sdiff.mp hj).1, fun N hN ↦ ?_⟩
   · obtain ⟨j, hj, hNj⟩ := h1'.2 N hN
     exact ⟨j, (ZFSet.mem_inter.mp hj).2, hNj⟩
-  · obtain ⟨j, hj, hNj, hjx⟩ := key hN empty_mem_zfNat_two
+  · obtain ⟨j, hj, hNj, hjx⟩ := key hN zero_mem_two
     exact ⟨j, ZFSet.mem_sdiff.mpr ⟨hj, fun hja ↦
       empty_ne_zfNat_one (hxf.2 _ _ _ hjx ((hma (hAi.1 hj)).mp hja))⟩, hNj⟩
 

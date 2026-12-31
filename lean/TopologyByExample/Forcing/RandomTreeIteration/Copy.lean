@@ -109,38 +109,38 @@ private theorem pure_property : PureFormula (Property.{u}) := by
 /-- The first-order property that defines the copies. -/
 theorem exists_property : ∃ Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop, PureFormula Φ ∧
     ∀ (N : Set ZFSet.{u}) [TransitiveModel N] (L R O : ZFSet.{u}), L ∈ N →
-      (Φ N (FSBook.env R O (ZFSet.pair ZFSet.omega (ZFSet.pair FS L))) ↔
-        ∃ e ∈ N, IsCopy N ZFSet.omega FS L R O e) := by
+      (Φ N (FSBook.env R O (ZFSet.pair ZFSet.omega (ZFSet.pair natSeqs L))) ↔
+        ∃ e ∈ N, IsCopy N ZFSet.omega natSeqs L R O e) := by
   refine ⟨Property, pure_property, fun N _ L R O hL ↦ ⟨?_, ?_⟩⟩
   · rintro ⟨W, _, Q, _, L', _, q, _, e, he, hq, hp, h⟩
     subst hq
     obtain ⟨h₁, h₂⟩ := ZFSet.pair_inj.mp
-      (show ZFSet.pair ZFSet.omega (ZFSet.pair FS L) = _ from hp)
+      (show ZFSet.pair ZFSet.omega (ZFSet.pair natSeqs L) = _ from hp)
     obtain ⟨h₂, h₃⟩ := ZFSet.pair_inj.mp h₂
     subst h₁ h₂ h₃
     exact ⟨e, he, h⟩
   · exact fun ⟨e, he, h⟩ ↦
-      ⟨_, omega_mem, FS, FS_mem, L, hL, _, pair_mem FS_mem hL, e, he, rfl, rfl, h⟩
+      ⟨_, omega_mem, natSeqs, natSeqs_mem, L, hL, _, pair_mem natSeqs_mem hL, e, he, rfl, rfl, h⟩
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {L : ZFSet.{u}}
 
 /-- Narrow sets are the sets of some finite width. -/
-theorem isNarrow_iff {Y : ZFSet.{u}} : IsNarrow ZFSet.omega FS L Y ↔
+theorem isNarrow_iff {Y : ZFSet.{u}} : IsNarrow ZFSet.omega natSeqs L Y ↔
     Y ⊆ ZFSet.omega ∧ ∃ k : ℕ, Thin L (zfNat.{u} k) Y := by
   refine and_congr_right fun _ ↦ ⟨fun ⟨k, hk, h⟩ ↦ ?_, fun ⟨k, h⟩ ↦ ⟨_, zfNat_mem_omega k, h⟩⟩
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
   exact ⟨k, h⟩
 
 /-- The union of two narrow sets is narrow. -/
-theorem IsNarrow.union {Y Z : ZFSet.{u}} (hY : IsNarrow ZFSet.omega FS L Y)
-    (hZ : IsNarrow ZFSet.omega FS L Z) : IsNarrow ZFSet.omega FS L (Y ∪ Z) := by
+theorem IsNarrow.union {Y Z : ZFSet.{u}} (hY : IsNarrow ZFSet.omega natSeqs L Y)
+    (hZ : IsNarrow ZFSet.omega natSeqs L Z) : IsNarrow ZFSet.omega natSeqs L (Y ∪ Z) := by
   rw [isNarrow_iff] at *
   obtain ⟨h1, k, h2⟩ := hY
   obtain ⟨h3, l, h4⟩ := hZ
   exact ⟨fun i hi ↦ (ZFSet.mem_union.mp hi).elim (h1 ·) (h3 ·), _, h2.union h1 h3 h4⟩
 
 /-- The empty set is narrow. -/
-theorem isNarrow_empty : IsNarrow ZFSet.omega FS L (∅ : ZFSet.{u}) :=
+theorem isNarrow_empty : IsNarrow ZFSet.omega natSeqs L (∅ : ZFSet.{u}) :=
   ⟨ZFSet.empty_subset _, ∅, ZFSet.omega_zero, fun _ _ ↦ ⟨∅, empty_mem_finSeqs_omega,
     fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩⟩
 
@@ -166,15 +166,15 @@ the size of `O`. -/
 theorem exists_isCopy_of_power {O : ZFSet.{u}} (h1 : O ∈ N) (hωO : ZFSet.omega ⊆ O)
     (hOO : HasInjectionIn N (ZFSet.prod O O) O)
     (hCH : HasInjectionIn N (powersetIn N ZFSet.omega) O) (hL : L ∈ N) :
-    ∃ R ∈ N, R ⊆ ZFSet.prod O O ∧ ∃ e ∈ N, IsCopy N ZFSet.omega FS L R O e := by
+    ∃ R ∈ N, R ⊆ ZFSet.prod O O ∧ ∃ e ∈ N, IsCopy N ZFSet.omega natSeqs L R O e := by
   have hW : ZFSet.omega.{u} ∈ N := omega_mem
-  have hFS : FS.{u} ∈ N := FS_mem
-  let F := ZFSet.sep (fun Y ↦ IsNarrow ZFSet.omega FS L Y) (powersetIn N ZFSet.omega)
+  have hFS : natSeqs.{u} ∈ N := natSeqs_mem
+  let F := ZFSet.sep (fun Y ↦ IsNarrow ZFSet.omega natSeqs L Y) (powersetIn N ZFSet.omega)
   have hFM : F ∈ N := by
     refine sep_mem' (powersetIn_mem hW) ?_
     unfold IsNarrow
     zfdef
-  have hF {Y : ZFSet.{u}} : Y ∈ F ↔ Y ∈ N ∧ IsNarrow ZFSet.omega FS L Y :=
+  have hF {Y : ZFSet.{u}} : Y ∈ F ↔ Y ∈ N ∧ IsNarrow ZFSet.omega natSeqs L Y :=
     ZFSet.mem_sep.trans ⟨fun h ↦ ⟨((mem_powersetIn hW).mp h.1).1, h.2⟩, fun h ↦
       ⟨(mem_powersetIn hW).mpr ⟨h.1, h.2.1⟩, h.2⟩⟩
   have hFi : HasInjectionIn N F O := hasInjectionIn_trans hFM (powersetIn_mem hW) h1
@@ -193,13 +193,13 @@ theorem exists_isCopy_of_power {O : ZFSet.{u}} (h1 : O ∈ N) (hωO : ZFSet.omeg
 /-- Under the continuum hypothesis the forcing has a copy on `ω₁`. -/
 theorem exists_isCopy (hCH : CHIn N) (hL : L ∈ N) :
     ∃ R ∈ N, R ⊆ ZFSet.prod (aleph1In N) (aleph1In N) ∧
-      ∃ e ∈ N, IsCopy N ZFSet.omega FS L R (aleph1In N) e :=
+      ∃ e ∈ N, IsCopy N ZFSet.omega natSeqs L R (aleph1In N) e :=
   exists_isCopy_of_power aleph1In_mem omega_subset_aleph1In
     (hasInjectionIn_card_prod_self aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In) hCH hL
 
 namespace IsCopy
 
-variable {R O e : ZFSet.{u}} (h : IsCopy N ZFSet.omega FS L R O e)
+variable {R O e : ZFSet.{u}} (h : IsCopy N ZFSet.omega natSeqs L R O e)
 include h
 
 omit [TransitiveModel N] in
@@ -231,9 +231,9 @@ theorem trans {ξ η ζ : ZFSet.{u}} (hξ : ξ ∈ O) (hη : η ∈ O) (hζ : ζ
 
 omit [TransitiveModel N] in
 /-- An element of `O` codes only one condition. -/
-theorem unique {ξ s t Y Z : ZFSet.{u}} (hξ : ξ ∈ O) (hs : s ∈ FS.{u}) (ht : t ∈ FS.{u})
-    (hY : Y ∈ N) (hZ : Z ∈ N) (hY' : IsNarrow ZFSet.omega FS L Y)
-    (hZ' : IsNarrow ZFSet.omega FS L Z) (h1 : ZFSet.pair ξ (ZFSet.pair s Y) ∈ e)
+theorem unique {ξ s t Y Z : ZFSet.{u}} (hξ : ξ ∈ O) (hs : s ∈ natSeqs.{u}) (ht : t ∈ natSeqs.{u})
+    (hY : Y ∈ N) (hZ : Z ∈ N) (hY' : IsNarrow ZFSet.omega natSeqs L Y)
+    (hZ' : IsNarrow ZFSet.omega natSeqs L Z) (h1 : ZFSet.pair ξ (ZFSet.pair s Y) ∈ e)
     (h2 : ZFSet.pair ξ (ZFSet.pair t Z) ∈ e) : s = t ∧ Y = Z := by
   have h3 := (h.le_iff ξ hξ ξ hξ s hs t ht Y hY Z hZ hY' hZ' h1 h2).mp (h.refl hξ)
   have h4 := (h.le_iff ξ hξ ξ hξ t ht s hs Z hZ Y hY hZ' hY' h2 h1).mp (h.refl hξ)
@@ -241,9 +241,9 @@ theorem unique {ξ s t Y Z : ZFSet.{u}} (hξ : ξ ∈ O) (hs : s ∈ FS.{u}) (ht
 
 /-- Two conditions are compatible when the sequence of one extends that of the other by terms
 outside the narrow set of the other. -/
-theorem exists_common {ξ η s t Y Z : ZFSet.{u}} (hξ : ξ ∈ O) (hη : η ∈ O) (hs : s ∈ FS.{u})
-    (ht : t ∈ FS.{u}) (hY : Y ∈ N) (hZ : Z ∈ N) (hY' : IsNarrow ZFSet.omega FS L Y)
-    (hZ' : IsNarrow ZFSet.omega FS L Z) (h1 : ZFSet.pair ξ (ZFSet.pair s Y) ∈ e)
+theorem exists_common {ξ η s t Y Z : ZFSet.{u}} (hξ : ξ ∈ O) (hη : η ∈ O) (hs : s ∈ natSeqs.{u})
+    (ht : t ∈ natSeqs.{u}) (hY : Y ∈ N) (hZ : Z ∈ N) (hY' : IsNarrow ZFSet.omega natSeqs L Y)
+    (hZ' : IsNarrow ZFSet.omega natSeqs L Z) (h1 : ZFSet.pair ξ (ZFSet.pair s Y) ∈ e)
     (h2 : ZFSet.pair η (ZFSet.pair t Z) ∈ e) (hst : t ⊆ s)
     (hav : ∀ j ∈ Z, ∀ i ∈ ZFSet.omega.{u}, ZFSet.pair i j ∈ s → ZFSet.pair i j ∈ t) :
     ∃ ρ ∈ O, ZFSet.pair ρ ξ ∈ R ∧ ZFSet.pair ρ η ∈ R := by
@@ -258,7 +258,7 @@ theorem exists_common {ξ η s t Y Z : ZFSet.{u}} (hξ : ξ ∈ O) (hη : η ∈
 omit h [TransitiveModel N] in
 /-- The colour of a condition codes its sequence and a width of its narrow set. -/
 private def Col (N : Set ZFSet.{u}) (L e J ξ n : ZFSet.{u}) : Prop :=
-  ∃ s ∈ FS.{u}, ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair s k) n ∈ J ∧
+  ∃ s ∈ natSeqs.{u}, ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair s k) n ∈ J ∧
     ∃ Y ∈ N, Y ⊆ ZFSet.omega ∧ Thin L k Y ∧ ZFSet.pair ξ (ZFSet.pair s Y) ∈ e
 
 /-- There is a clustered colouring such that finitely many elements of one colour have a common
@@ -269,8 +269,8 @@ theorem exists_clustered (hL : L ∈ N) (hO : O ∈ N) (he : e ∈ N) :
       ∀ A : Set ZFSet.{u}, A.Finite → ∀ n, (∀ ξ ∈ A, ZFSet.pair ξ n ∈ c) →
         ∃ ρ ∈ O, ∀ ξ ∈ A, ZFSet.pair ρ ξ ∈ R := by
   have hW : ZFSet.omega.{u} ∈ N := omega_mem
-  have hFS : FS.{u} ∈ N := FS_mem
-  obtain ⟨J, hJ, hJi⟩ : HasInjectionIn N (ZFSet.prod FS.{u} ZFSet.omega) ZFSet.omega :=
+  have hFS : natSeqs.{u} ∈ N := natSeqs_mem
+  obtain ⟨J, hJ, hJi⟩ : HasInjectionIn N (ZFSet.prod natSeqs.{u} ZFSet.omega) ZFSet.omega :=
     hasInjectionIn_trans (prod_mem hFS hW) (prod_mem hW hW) hW
       (hasInjectionIn_prod_map hFS hW hW hW isCountableIn_finSeqs_omega (hasInjectionIn_refl hW))
       (hasInjectionIn_card_prod_self hW (isCardinalIn_alephNatIn 0) fun _ h ↦ h)
@@ -282,7 +282,7 @@ theorem exists_clustered (hL : L ∈ N) (hO : O ∈ N) (he : e ∈ N) :
     obtain ⟨n, hn, -⟩ := hJi.1.2 _ (ZFSet.pair_mem_prod.mpr ⟨hs, hk⟩)
     exact ⟨n, (ZFSet.pair_mem_prod.mp (hJi.1.1 hn)).2, s, hs, k, hk, hn, Y, hY, hY'.1, hYk, h1⟩
   -- The sequence and the width are determined by the colour.
-  have hcol {ξ n s k : ZFSet.{u}} (hs : s ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u})
+  have hcol {ξ n s k : ZFSet.{u}} (hs : s ∈ natSeqs.{u}) (hk : k ∈ ZFSet.omega.{u})
       (hn : ZFSet.pair (ZFSet.pair s k) n ∈ J) (hξn : ZFSet.pair ξ n ∈ c) : ξ ∈ O ∧
         ∃ Y ∈ N, Y ⊆ ZFSet.omega ∧ Thin L k Y ∧ ZFSet.pair ξ (ZFSet.pair s Y) ∈ e := by
     have hξ := (ZFSet.pair_mem_prod.mp (hcf.1 hξn)).1
@@ -291,7 +291,7 @@ theorem exists_clustered (hL : L ∈ N) (hO : O ∈ N) (he : e ∈ N) :
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (hJi.2 _ (ZFSet.pair_mem_prod.mpr ⟨hs, hk⟩) _
       (ZFSet.pair_mem_prod.mpr ⟨ht, hl⟩) n (ZFSet.pair_mem_prod.mp (hJi.1.1 hn)).2 hn htl)
     exact ⟨hξ, h1⟩
-  have hdec {ξ n : ZFSet.{u}} (hξn : ZFSet.pair ξ n ∈ c) : ∃ s ∈ FS.{u}, ∃ k ∈ ZFSet.omega.{u},
+  have hdec {ξ n : ZFSet.{u}} (hξn : ZFSet.pair ξ n ∈ c) : ∃ s ∈ natSeqs.{u}, ∃ k ∈ ZFSet.omega.{u},
       ZFSet.pair (ZFSet.pair s k) n ∈ J := by
     obtain ⟨t, ht, l, hl, htl, -⟩ := hcs ξ (ZFSet.pair_mem_prod.mp (hcf.1 hξn)).1
     exact ⟨t, ht, l, hl, apply_eq_of_mem (isFunction_of_isFunc hcf) hξn ▸ htl⟩
@@ -309,15 +309,15 @@ theorem exists_clustered (hL : L ∈ N) (hO : O ∈ N) (he : e ∈ N) :
       exact ⟨ρ, hρ, fun _ h ↦ h.elim⟩
     obtain ⟨s, hs, k, hk, hn⟩ := hdec (hAn ξ hξ)
     -- One narrow set contains those of all the conditions.
-    obtain ⟨Z, hZ, hZ', hZA⟩ : ∃ Z ∈ N, IsNarrow ZFSet.omega FS L Z ∧ ∀ η ∈ A, ∃ Y ∈ N,
-        IsNarrow ZFSet.omega FS L Y ∧ ZFSet.pair η (ZFSet.pair s Y) ∈ e ∧ Y ⊆ Z := by
+    obtain ⟨Z, hZ, hZ', hZA⟩ : ∃ Z ∈ N, IsNarrow ZFSet.omega natSeqs L Z ∧ ∀ η ∈ A, ∃ Y ∈ N,
+        IsNarrow ZFSet.omega natSeqs L Y ∧ ZFSet.pair η (ZFSet.pair s Y) ∈ e ∧ Y ⊆ Z := by
       clear hξ
       induction A, hA using Set.Finite.induction_on with
       | empty => exact ⟨∅, empty_mem N, isNarrow_empty, fun _ h ↦ h.elim⟩
       | @insert η A _ _ ih =>
         obtain ⟨Z, hZ, hZ', hZA⟩ := ih fun ξ hξ ↦ hAn ξ (.inr hξ)
         obtain ⟨-, Y, hY, hYω, hYk, h3⟩ := hcol hs hk hn (hAn η (.inl rfl))
-        have hY' : IsNarrow ZFSet.omega FS L Y := ⟨hYω, k, hk, hYk⟩
+        have hY' : IsNarrow ZFSet.omega natSeqs L Y := ⟨hYω, k, hk, hYk⟩
         refine ⟨Y ∪ Z, union_mem hY hZ, hY'.union hZ', fun ζ hζ ↦ ?_⟩
         rcases hζ with rfl | hζ
         · exact ⟨Y, hY, hY', h3, fun _ h ↦ ZFSet.mem_union.mpr (.inl h)⟩
@@ -330,7 +330,7 @@ theorem exists_clustered (hL : L ∈ N) (hO : O ∈ N) (he : e ∈ N) :
       ⟨fun _ h ↦ h, hYZ, fun _ _ _ _ h ↦ h⟩
   obtain ⟨s, hs, k, hk, hsk⟩ := hdec hηc
   obtain ⟨-, Z, hZ, hZω, hZk, hηZ⟩ := hcol hs hk hsk hηc
-  have hZ' : IsNarrow ZFSet.omega FS L Z := ⟨hZω, k, hk, hZk⟩
+  have hZ' : IsNarrow ZFSet.omega natSeqs L Z := ⟨hZω, k, hk, hZk⟩
   have hzY (j : ZFSet.{u}) (hj : j ∈ ZFSet.omega.{u}) := hcol hs hk hsk (hzc j hj)
   have hzp {j : ZFSet.{u}} (hj : j ∈ ZFSet.omega.{u}) : ZFSet.pair j (apply z j) ∈ z :=
     pair_apply_mem (isFunction_of_isFunc hzf) ((dom_eq_of_isFunc hzf).symm ▸ hj)
@@ -371,7 +371,7 @@ theorem exists_clustered (hL : L ∈ N) (hO : O ∈ N) (he : e ∈ N) :
     refine hu.thin_lim fun j hj ↦ ?_
     obtain ⟨-, Y, hY, hYω, hYk, h1⟩ := hzY j hj
     exact ⟨Y, hYω, hYk, fun i hi ↦ (hTm hj hY hYω hYk h1).mp hi⟩
-  have hlim' : IsNarrow ZFSet.omega FS L (lim U T ∪ Z) :=
+  have hlim' : IsNarrow ZFSet.omega natSeqs L (lim U T ∪ Z) :=
     IsNarrow.union ⟨ZFSet.sep_subset, k, hk, hlimk⟩ hZ'
   have hlimZ := union_mem hlim hZ
   obtain ⟨q, hq, hqs⟩ := h.surj s hs _ hlimZ hlim'

@@ -165,7 +165,7 @@ private theorem exists_formula (s : Prop) {Φ : Set ZFSet.{u} → (ℕ → ZFSet
     (hΦ : PureFormula Φ) : ∃ Θ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop, PureFormula Θ ∧
       ∀ (r : StageRule.{u}), r.settling = s → r.default = Φ → ∀ (N : Set ZFSet.{u})
         [TransitiveModel N], r.In N → ∀ R S, S ∈ N →
-          (Θ N (Avoid.env R S (aleph1In N) (code r.params)) ↔ r.Companion N R S) := by
+          (Θ N (env4 R S (aleph1In N) (code r.params)) ↔ r.Companion N R S) := by
   obtain ⟨T, hT, hTs⟩ := exists_niceBy_formula.{u} s 0 1 2 3
   obtain ⟨Φ₁, Ψ₁, hΦ₁, hΨ₁, hF⟩ := FreePoset.exists_property.{u}
   -- the variables are `Z, F, Fn, I, ω, ∅, W × I, p, R, S, W`
@@ -181,14 +181,14 @@ private theorem exists_formula (s : Prop) {Φ : Set ZFSet.{u} → (ℕ → ZFSet
   obtain rfl : s' = s := hs'
   obtain rfl : Φ' = Φ := hΦ'
   let r : StageRule.{u} := ⟨d, Fn, I, s', Φ', p⟩
-  have hc : (Avoid.env R S (aleph1In N) (code r.params) ∘ fun | 0 => 3 | i + 1 => i :
-      ℕ → ZFSet.{u}) = envCons (code r.params) (Avoid.env R S (aleph1In N) (code r.params)) := by
+  have hc : (env4 R S (aleph1In N) (code r.params) ∘ fun | 0 => 3 | i + 1 => i :
+      ℕ → ZFSet.{u}) = envCons (code r.params) (env4 R S (aleph1In N) (code r.params)) := by
     funext i
     cases i <;> rfl
-  have key := h N r.params rfl hr.params_mem (Avoid.env R S (aleph1In N) (code r.params))
+  have key := h N r.params rfl hr.params_mem (env4 R S (aleph1In N) (code r.params))
   rw [← hc] at key
   refine Iff.trans key ?_
-  let v := push r.params (Avoid.env R S (aleph1In N) (code r.params))
+  let v := push r.params (env4 R S (aleph1In N) (code r.params))
   obtain ⟨hT₁, hC₁⟩ := hF N (v ∘ fun | 0 => 8 | 1 => 9 | 2 => 10 | _ => 4) hS rfl rfl
   have hn : (∃ c ∈ N, ∃ e ∈ N, T N (envCons e (envCons c v) ∘ niceVars)) ↔
       r.IsNice N S := by
@@ -269,7 +269,7 @@ theorem exists_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) (hr : r.In M.carrier)
   have hsp (B : Book M) {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
       (hK : IsGeneric (B.poset (B.index_lt hα)) K) (R : ZFSet.{u}) {S : ZFSet.{u}}
       (hS : S ∈ (M.extend _ hK).carrier) : Θ (M.extend _ hK).carrier
-        (Avoid.env R S (aleph1In M.carrier) (code r.params)) ↔
+        (env4 R S (aleph1In M.carrier) (code r.params)) ↔
           r.Companion (M.extend _ hK).carrier R S := by
     have h1 := B.aleph1_stage (B.index_lt hα) hK
     rw [← h1]

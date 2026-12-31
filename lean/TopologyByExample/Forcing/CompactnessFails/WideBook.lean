@@ -31,9 +31,6 @@ open TransitiveModel ZFFormula
 
 namespace FSFrame
 
-/-- The assignment `R, W, p, α, α, …`. -/
-def env (R O p a : ZFSet.{u}) : ℕ → ZFSet.{u} := envCons R (envCons O (envCons p fun _ ↦ a))
-
 theorem empty_nice {M : Set ZFSet.{u}} [TransitiveModel M] (I : FSFrame M) :
     ZFSet.prod (ZFSet.prod I.W I.W) {∅} ∈ I.names :=
   I.emptyName_mem
@@ -49,21 +46,21 @@ theorem exists_book {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} (hΦ :
     (hccc : ∀ (book : ZFSet.{u}) (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book)
       (α : ZFSet.{u}) (hα : α ∈ I.L),
       (∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hα) K),
-        Φ (M.extend _ hK).carrier (env (I.eval (apply book α)
+        Φ (M.extend _ hK).carrier (env4 (I.eval (apply book α)
           (genericSet (I.before hb hbf hα) K)) I.W p α)) →
       I.StageCCC hb hbf (pointPoset M.carrier) hα)
     (hex : ∀ (book : ZFSet.{u}) (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book)
       (α : ZFSet.{u}) (hα : α ∈ I.L), HasCCC M.carrier (I.before hb hbf hα) →
       ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hα) K),
         ∃ R ∈ (M.extend _ hK).carrier, R ⊆ ZFSet.prod I.W I.W ∧
-          Φ (M.extend _ hK).carrier (env R I.W p α)) :
+          Φ (M.extend _ hK).carrier (env4 R I.W p α)) :
     ∃ (book : ZFSet.{u}) (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book),
       ∀ (α : ZFSet.{u}) (hα : α ∈ I.L), HasCCC M.carrier (I.before hb hbf hα) ∧
         ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hα) K),
-          Φ (M.extend _ hK).carrier (env (I.eval (apply book α)
+          Φ (M.extend _ hK).carrier (env4 (I.eval (apply book α)
             (genericSet (I.before hb hbf hα) K)) I.W p α) := by
   have he (R α : ZFSet.{u}) : (envCons R (envCons α (envCons I.W fun _ ↦ p))) ∘
-      (fun | 0 => 0 | 1 => 2 | 2 => 3 | _ => 1 : ℕ → ℕ) = env R I.W p α := by
+      (fun | 0 => 0 | 1 => 2 | 2 => 3 | _ => 1 : ℕ → ℕ) = env4 R I.W p α := by
     funext i
     match i with
     | 0 => rfl

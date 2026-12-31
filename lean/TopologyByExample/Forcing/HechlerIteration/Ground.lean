@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -13,6 +13,7 @@ public import TopologyByExample.Forcing.Cohen.Covering
 public import TopologyByExample.Forcing.Cohen.Luzin
 public import TopologyByExample.Forcing.Cohen.Reals
 public import TopologyByExample.Forcing.HechlerIteration.Step
+public import TopologyByExample.Forcing.Model.Sections
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Sequence.Binary
 
@@ -24,6 +25,8 @@ every infinite set of natural numbers is split by all members of the sequence fr
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The use of the shared forcing lemmas was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -52,21 +55,13 @@ theorem Cuts.congr {A η : ZFSet.{u}} {P Q : ZFSet.{u} → Prop} (h : Cuts A η 
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
-/-- The row `i` of the relation `W` in `B`. -/
-@[expose] noncomputable def sec (W B i : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun j ↦ ZFSet.pair i j ∈ W) B
-
-theorem sec_mem {W B i : ZFSet.{u}} (hW : W ∈ N) (hB : B ∈ N) (hi : i ∈ N) :
-    sec W B i ∈ N :=
-  sep_mem_of_definable (((PureDelta0.pair_mem 2 0 1).toDefinable1 (M := N) [W, i] (by
-    simp [hW, hi])).of_iff fun _ _ ↦ Iff.rfl) hB
-
 /-- The sections of a set form a set of the model, which is no larger than the index set. -/
 theorem exists_family {W I B : ZFSet.{u}} (hW : W ∈ N) (hI : I ∈ N) (hB : B ∈ N) :
-    ∃ F ∈ N, HasInjectionIn N F I ∧ (∀ i ∈ I, sec W B i ∈ F) ∧ ∀ T ∈ F, ∃ i ∈ I, T = sec W B i := by
+    ∃ F ∈ N, HasInjectionIn N F I ∧ (∀ i ∈ I, sectionIn W B i ∈ F) ∧
+      ∀ T ∈ F, ∃ i ∈ I, T = sectionIn W B i := by
   have hQ := powersetIn_mem hB
-  have hC {i : ZFSet.{u}} (hi : i ∈ I) : sec W B i ∈ powersetIn N B :=
-    (mem_powersetIn hB).mpr ⟨sec_mem hW hB (trans hI hi), ZFSet.sep_subset⟩
+  have hC {i : ZFSet.{u}} (hi : i ∈ I) : sectionIn W B i ∈ powersetIn N B :=
+    (mem_powersetIn hB).mpr ⟨sectionIn_mem hW hB (trans hI hi), ZFSet.sep_subset⟩
   let g := ZFSet.sep (fun p ↦ ∃ i ∈ I, ∃ X ∈ powersetIn N B, p = ZFSet.pair i X ∧
     ∀ ξ ∈ B, ξ ∈ X ↔ ZFSet.pair i ξ ∈ W) (ZFSet.prod I (powersetIn N B))
   have hg : g ∈ N := by
@@ -76,7 +71,7 @@ theorem exists_family {W I B : ZFSet.{u}} (hW : W ∈ N) (hI : I ∈ N) (hB : B 
       fun z hz ↦ ?_).of_iff fun p hp ↦ Iff.rfl) (prod_mem hI hQ)
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
     rcases hz with rfl | rfl | rfl | rfl <;> assumption
-  have hgm {s X : ZFSet.{u}} : ZFSet.pair s X ∈ g ↔ s ∈ I ∧ X = sec W B s := by
+  have hgm {s X : ZFSet.{u}} : ZFSet.pair s X ∈ g ↔ s ∈ I ∧ X = sectionIn W B s := by
     constructor
     · intro hp
       obtain ⟨hp, s', hs, X', hX, he, hi⟩ := ZFSet.mem_sep.mp hp
@@ -161,13 +156,13 @@ private theorem exists_splits {D I : ZFSet.{u}} (hD : D ∈ N) (hI : I ∈ N) (h
     have hk : ZFSet.pair i (ZFSet.pair m b) ∈ K :=
       ZFSet.pair_mem_prod.mpr ⟨hi, ZFSet.pair_mem_prod.mpr ⟨hm, hbw⟩⟩
     have hsm {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs.{u}) :
-        s ∈ sec W rndBinSeqs (ZFSet.pair i (ZFSet.pair m b)) ↔ T i m b s :=
+        s ∈ sectionIn W rndBinSeqs (ZFSet.pair i (ZFSet.pair m b)) ↔ T i m b s :=
       ZFSet.mem_sep.trans ((and_iff_right hs).trans (hWm hi hm hbw hs))
-    have hnwd : IsNowhereDenseTree (sec W rndBinSeqs (ZFSet.pair i (ZFSet.pair m b))) := by
+    have hnwd : IsNowhereDenseTree (sectionIn W rndBinSeqs (ZFSet.pair i (ZFSet.pair m b))) := by
       refine ⟨ZFSet.sep_subset, fun s hs ↦ ?_⟩
       have hds : dom s ∈ ZFSet.omega.{u} :=
         finSeqs_dom_mem_omega (rndBinSeqs_subset_finSeqs hs)
-      obtain ⟨j, hj, hmj, hjD⟩ := ho _ (omega_union hm hds)
+      obtain ⟨j, hj, hmj, hjD⟩ := ho _ (union_mem_omega hm hds)
       have hu : m ⊆ m ∪ dom s := fun _ h ↦ ZFSet.mem_union.mpr (Or.inl h)
       have hu' : dom s ⊆ m ∪ dom s := fun _ h ↦ ZFSet.mem_union.mpr (Or.inr h)
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hj
@@ -187,7 +182,7 @@ private theorem exists_splits {D I : ZFSet.{u}} (hD : D ∈ N) (hI : I ∈ N) (h
     ⟨fun m hm ↦ ?_, fun m hm ↦ ?_⟩⟩
   · exact sep_mem_of_definable (((PureDelta0.pair_mem 0 2 1).toDefinable1 (M := N) [x, ∅] (by
       simp [hxf.1, empty_mem N])).of_iff fun _ _ ↦ Iff.rfl) hw
-  · obtain ⟨j, hj, hmj, hjD, hjx⟩ := key hi ho hm empty_mem_zfNat_two
+  · obtain ⟨j, hj, hmj, hjD, hjx⟩ := key hi ho hm zero_mem_two
     exact ⟨j, hj, hmj, ZFSet.mem_sep.mpr ⟨hj, hjx⟩, hjD⟩
   · obtain ⟨j, hj, hmj, hjD, hjx⟩ := key hi ho hm zfNat_one_mem_two
     refine ⟨j, hj, hmj, fun h ↦ empty_ne_zfNat_one ?_, hjD⟩

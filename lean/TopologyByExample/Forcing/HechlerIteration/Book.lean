@@ -37,32 +37,17 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel ZFFormula
 
-/-- The assignment `R, S, O, c, c, …`. -/
-@[expose] def Avoid.env (R S O c : ZFSet.{u}) : ℕ → ZFSet.{u} :=
-  envCons R (envCons S (envCons O fun _ ↦ c))
-
 namespace FSBook
 
 /-- The assignment `R, O, p, p, …`. -/
 @[expose] def env (R O p : ZFSet.{u}) : ℕ → ZFSet.{u} := envCons R (envCons O fun _ ↦ p)
-
-/-- The assignment `F`, `G`, `O`, `p`, `p`, … of values to the variables. -/
-@[expose] def env' (F G O p : ZFSet.{u}) : ℕ → ZFSet.{u} :=
-  envCons F (envCons G (envCons O fun _ ↦ p))
-
-theorem env'_mem {T : Set ZFSet.{u}} {F G O p : ZFSet.{u}} (hF : F ∈ T) (hG : G ∈ T)
-    (hO : O ∈ T) (hp : p ∈ T) : ∀ i, env' F G O p i ∈ T
-  | 0 => hF
-  | 1 => hG
-  | 2 => hO
-  | _ + 3 => hp
 
 /-- The formula `φ` says about a name for a relation on `O` that the relation has property `Φ`. -/
 abbrev Expresses (φ : ZFFormula) (Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop) : Prop :=
   ∀ T : Set ZFSet.{u}, IsTransitiveClass T → ∀ F ∈ T, ∀ G ∈ T, ∀ O ∈ T, ∀ p ∈ T, ∀ R ∈ T,
     (∀ z, z ∈ R ↔ (∃ a ∈ O, ∃ b ∈ O, z = ZFSet.pair a b) ∧
       ∃ A ∈ ran F, ZFSet.pair z A ∈ F ∧ ∃ t ∈ A, t ∈ G) →
-    (Realize T φ (env' F G O p) ↔ Φ T (env R O p))
+    (Realize T φ (env4 F G O p) ↔ Φ T (env R O p))
 
 theorem exists_formula {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
     (hΦ : PureFormula Φ) : ∃ φ : ZFFormula, Expresses φ Φ := by
@@ -82,8 +67,8 @@ theorem exists_formula {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
   obtain ⟨φ, h⟩ := ((h3.and h4).toPureFormula.and
     (hΦ.reindex (fun | 0 => 0 | 1 => 3 | _ => 4))).ex
   refine ⟨φ, fun T hT F hF G hG O hO p hp R hR hs ↦ ?_⟩
-  rw [h T hT _ (env'_mem hF hG hO hp)]
-  have he (S : ZFSet.{u}) : (envCons S (env' F G O p)) ∘ (fun | 0 => 0 | 1 => 3 | _ => 4) =
+  rw [h T hT _ (env4_mem hF hG hO hp)]
+  have he (S : ZFSet.{u}) : (envCons S (env4 F G O p)) ∘ (fun | 0 => 0 | 1 => 3 | _ => 4) =
       env S O p := by
     funext i
     match i with
@@ -108,7 +93,7 @@ theorem exists_formula_pair {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop
           ∃ A ∈ ran F, ZFSet.pair z A ∈ F ∧ ∃ t ∈ A, t ∈ G) →
         (∀ z, z ∈ S ↔ (∃ a ∈ O, ∃ b ∈ O, z = ZFSet.pair a b) ∧
           ∃ A ∈ ran F₀, ZFSet.pair z A ∈ F₀ ∧ ∃ t ∈ A, t ∈ G) →
-        (Realize T φ (env' F G O (ZFSet.pair F₀ c)) ↔ Φ T (Avoid.env R S O c)) := by
+        (Realize T φ (env4 F G O (ZFSet.pair F₀ c)) ↔ Φ T (env4 R S O c)) := by
   -- the assertion that `R` is the relation named by `F`
   have h (R F G O : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
       (∀ z ∈ ρ R, (∃ a ∈ ρ O, ∃ b ∈ ρ O, z = ZFSet.pair a b) ∧
@@ -138,10 +123,10 @@ theorem exists_formula_pair {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop
     ((h 0 3 5 6).toPureFormula.and
       (hΦ.reindex (fun | 0 => 1 | 1 => 0 | 2 => 6 | _ => 2))).ex).ex
   refine ⟨φ, fun T hT F hF F₀ hF₀ G hG O hO c hc hp R hR S hS hRe hSe ↦ ?_⟩
-  rw [hφ T hT _ (env'_mem hF hG hO hp)]
+  rw [hφ T hT _ (env4_mem hF hG hO hp)]
   have he (R S : ZFSet.{u}) : (envCons S (envCons R (envCons c (envCons F₀
-      (env' F G O (ZFSet.pair F₀ c)))))) ∘ (fun | 0 => 1 | 1 => 0 | 2 => 6 | _ => 2 : ℕ → ℕ) =
-      Avoid.env R S O c := by
+      (env4 F G O (ZFSet.pair F₀ c)))))) ∘ (fun | 0 => 1 | 1 => 0 | 2 => 6 | _ => 2 : ℕ → ℕ) =
+      env4 R S O c := by
     funext i
     match i with
     | 0 => rfl
@@ -175,7 +160,7 @@ theorem mem_evalRel_iff {M : Set ZFSet.{u}} [TransitiveModel M] {F G : ZFSet.{u}
 
 /-- The assignment of the names for `F`, the generic filter, `O` and `p`. -/
 @[expose] def names (P F O p : ZFSet.{u}) : ℕ → ZFSet.{u} :=
-  env' (check ∅ F) (gDot P ∅) (check ∅ O) (check ∅ p)
+  env4 (check ∅ F) (gDot P ∅) (check ∅ O) (check ∅ p)
 
 section Stage
 
@@ -192,7 +177,7 @@ include hb hbf hα
 private theorem names_mem {F : ZFSet.{u}} (hF : F ∈ M.carrier) (hp : p ∈ M.carrier) (i : ℕ) :
     names (fsDomain M.carrier α) F (aleph1In M.carrier) p i ∈ M.carrier :=
   have h0 := empty_mem M.carrier
-  env'_mem (check_mem h0 hF) (gDot_mem (before M hb hbf hα)) (check_mem h0 aleph1In_mem)
+  env4_mem (check_mem h0 hF) (gDot_mem (before M hb hbf hα)) (check_mem h0 aleph1In_mem)
     (check_mem h0 hp) i
 
 private theorem names_isName {F : ZFSet.{u}} : ∀ i, IsName (fsDomain M.carrier α)
@@ -205,7 +190,7 @@ private theorem names_isName {F : ZFSet.{u}} : ∀ i, IsName (fsDomain M.carrier
 private theorem val_names {F : ZFSet.{u}} {K : Set ZFSet.{u}}
     (hK : IsGeneric (before M hb hbf hα) K) :
     val K ∘ names (fsDomain M.carrier α) F (aleph1In M.carrier) p =
-      env' F (genericSet (before M hb hbf hα) K) (aleph1In M.carrier) p := by
+      env4 F (genericSet (before M hb hbf hα) K) (aleph1In M.carrier) p := by
   funext i
   match i with
   | 0 => exact val_check hK.one_mem _
@@ -216,7 +201,7 @@ private theorem val_names {F : ZFSet.{u}} {K : Set ZFSet.{u}}
 theorem realize_iff (φ : ZFFormula) (hp : p ∈ M.carrier) {F : ZFSet.{u}}
     (hF : F ∈ M.carrier) {K : Set ZFSet.{u}} (hK : IsGeneric (before M hb hbf hα) K) :
     Realize (M.extend _ hK).carrier φ
-        (env' F (genericSet (before M hb hbf hα) K) (aleph1In M.carrier) p) ↔
+        (env4 F (genericSet (before M hb hbf hα) K) (aleph1In M.carrier) p) ↔
       ∃ q ∈ K, UniformForces M.carrier (fsDomain M.carrier α) (fsIterLe M.carrier book α) φ q
         (names (fsDomain M.carrier α) F (aleph1In M.carrier) p) := by
   have hnm := names_mem M hb hbf hα hF hp
@@ -229,7 +214,7 @@ private theorem realize_env {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop
     (hφ : Expresses φ Φ) (hp : p ∈ M.carrier) {F : ZFSet.{u}} (hF : F ∈ fsNicePreorders M.carrier)
     {K : Set ZFSet.{u}} (hK : IsGeneric (before M hb hbf hα) K) :
     Realize (M.extend _ hK).carrier φ
-        (env' F (genericSet (before M hb hbf hα) K) (aleph1In M.carrier) p) ↔
+        (env4 F (genericSet (before M hb hbf hα) K) (aleph1In M.carrier) p) ↔
       Φ (M.extend _ hK).carrier (env (fsEvalRel M.carrier F
         (genericSet (before M hb hbf hα) K)) (aleph1In M.carrier) p) := by
   have hs : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
@@ -333,13 +318,13 @@ private theorem definable_forces_names (φ : ZFFormula)
   have h1 : DefinablePred M (fun ρ ↦ ρ 4 = check ∅ (ρ (p + 5)) ∧ ρ 3 = check ∅ (aleph1In M) ∧
       ρ 2 = check ∅ (ρ (F + 5)) ∧ (ρ (a + 5) ∈ aleph2In M ∧ ρ 1 = fsDomain M (ρ (a + 5))) ∧
       ρ 0 = gDot (ρ 1) ∅ ∧ UniformForces M (ρ 1) (ρ (l + 5)) φ (ρ (q + 5))
-        (env' (ρ 2) (ρ 0) (ρ 3) (ρ 4))) := by
+        (env4 (ρ 2) (ρ 0) (ρ 3) (ρ 4))) := by
     refine (hck.reindex (fun | 0 => p + 5 | _ => 4)).and
       ((DefinablePred.eq_const (check_mem h0 aleph1In_mem) 3).and
       ((hck.reindex (fun | 0 => F + 5 | _ => 2)).and
       ((hD.reindex (fun | 0 => 1 | i + 1 => i + 5)).and (hΓ.and (hU.of_iff fun ρ _ ↦ ?_)))))
     have : (ρ ∘ (fun | 0 => 2 | 1 => 0 | 2 => 3 | _ => 4 : ℕ → ℕ)) =
-        env' (ρ 2) (ρ 0) (ρ 3) (ρ 4) := by
+        env4 (ρ 2) (ρ 0) (ρ 3) (ρ 4) := by
       funext i
       match i with
       | 0 => rfl
@@ -400,7 +385,7 @@ theorem exists_loc_of_realize (M : CTM.{u}) (φ : ZFFormula)
     {Q : ∀ K, IsGeneric (before M hb hbf hα) K → ZFSet.{u} → Prop}
     (hφ : ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (before M hb hbf hα) K),
       ∀ F ∈ fsNicePreorders M.carrier, (Realize (M.extend _ hK).carrier φ
-        (env' F (genericSet (before M hb hbf hα) K) (aleph1In M.carrier) p) ↔
+        (env4 F (genericSet (before M hb hbf hα) K) (aleph1In M.carrier) p) ↔
           Q K hK (fsEvalRel M.carrier F (genericSet (before M hb hbf hα) K))))
     (hex : ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (before M hb hbf hα) K),
       ∃ R ∈ (M.extend _ hK).carrier,
@@ -466,7 +451,7 @@ theorem loc_iff_realize (M : CTM.{u}) {φ : ZFFormula} {book p F α : ZFSet.{u}}
     Loc M.carrier φ p α (fsIterLe M.carrier book α) ∅ F ↔
       ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (before M hb hbf hα) K),
         Realize (M.extend _ hK).carrier φ
-          (env' F (genericSet (before M hb hbf hα) K) (aleph1In M.carrier) p) :=
+          (env4 F (genericSet (before M hb hbf hα) K) (aleph1In M.carrier) p) :=
   have hFM := trans fsNicePreorders_mem hF
   ⟨fun h _ hK ↦ (realize_iff M hb hbf hα φ hp hFM hK).mpr ⟨∅, hK.one_mem, h.2⟩,
     fun h ↦ ⟨hα, of_all_generic M hb hbf hα hFM hp

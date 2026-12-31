@@ -52,7 +52,7 @@ structure PresentationFamily where
   projects : ∀ {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {θ K R R' z}
     (b : ElemBridge V W θ K), CountableElemModel V θ K → aleph1In V = aleph1In W →
     b.map (aleph1In V) = aleph1In W → (∀ x ∈ K ∩ aleph1In V, b.map x = x) →
-    (∀ x ∈ Hechler.FS, b.map x = x) → R ∈ V → R' ∈ W →
+    (∀ x ∈ natSeqs, b.map x = x) → R ∈ V → R' ∈ W →
     IsPre (aleph1In V) R → IsPre (aleph1In V) R' → z ∈ K →
     holds V R z → holds W R' (b.map z) → JointProjection V W R R' K z (b.map z)
 

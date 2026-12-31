@@ -1,12 +1,11 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
 public import TopologyByExample.Forcing.MartinAxiom.Centred
-import TopologyByExample.Forcing.Cardinals.CountableCovers
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -17,6 +16,8 @@ are directed for the relation. A poset whose order has this property is `σ`-cen
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The use of the shared forcing lemmas was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -56,49 +57,9 @@ theorem up {N' : Set ZFSet.{u}} [TransitiveModel N'] (h : IsCentring N O R I W) 
 theorem isSigmaCentredIn (h : IsCentring N O R I W) {P : ForcingPoset N} (hP : P.P = O)
     (hR : P.le = R) : IsSigmaCentredIn N P := by
   subst hP hR
-  have hO := P.P_mem
-  have hQ := powersetIn_mem hO
-  have hI := h.index_mem
   have hW := h.mem
-  have hD : Definable2 N (fun a X ↦ ∀ ξ ∈ P.P, ξ ∈ X ↔ ZFSet.pair a ξ ∈ W) := by zfdef
-  let 𝒞 := ZFSet.sep (fun X ↦ ∃ a ∈ I, ∀ ξ ∈ P.P, ξ ∈ X ↔ ZFSet.pair a ξ ∈ W) (powersetIn N P.P)
-  have h𝒞 : 𝒞 ∈ N := sep_mem_of_definable (by zfdef [hD]) hQ
-  refine ⟨𝒞, h𝒞, isCountableIn_of_injective h𝒞 hI h.countable hD
-    (fun X hX ↦ (ZFSet.mem_sep.mp hX).2) (fun a _ X hX Y hY h1 h2 ↦ ?_), fun X hX ↦ ?_,
-      fun ξ hξ ↦ ?_⟩
-  · have hs {X : ZFSet.{u}} (hX : X ∈ 𝒞) := ((mem_powersetIn hO).mp (ZFSet.mem_sep.mp hX).1).2
-    ext ξ
-    exact ⟨fun h ↦ (h2 ξ (hs hX h)).mpr ((h1 ξ (hs hX h)).mp h),
-      fun h ↦ (h1 ξ (hs hY h)).mpr ((h2 ξ (hs hY h)).mp h)⟩
-  · obtain ⟨hX, a, ha, hXa⟩ := ZFSet.mem_sep.mp hX
-    have hXs := ((mem_powersetIn hO).mp hX).2
-    refine ⟨hXs, fun A _ hA hf ↦ ?_⟩
-    suffices ∀ S : Set ZFSet.{u}, S.Finite → S ⊆ {x | x ∈ X} →
-        ∃ q ∈ X, ∀ p ∈ S, ZFSet.pair q p ∈ P.le by
-      obtain ⟨q, hq, h1⟩ := this _ (IsFiniteIn.finite hf) fun _ h ↦ hA h
-      exact ⟨q, hXs hq, h1⟩
-    intro S hS
-    induction S, hS using Set.Finite.induction_on with
-    | empty =>
-      intro _
-      obtain ⟨ξ, hξ, h1⟩ := h.nonempty a ha
-      exact ⟨ξ, (hXa ξ hξ).mpr h1, fun p hp ↦ hp.elim⟩
-    | @insert p S _ _ ih =>
-      intro hs
-      obtain ⟨q, hq, h1⟩ := ih fun x hx ↦ hs (.inr hx)
-      have hp : p ∈ X := hs (.inl rfl)
-      obtain ⟨r, hr, h2, h3, h4⟩ := h.directed a ha q (hXs hq) p (hXs hp)
-        ((hXa q (hXs hq)).mp hq) ((hXa p (hXs hp)).mp hp)
-      refine ⟨r, (hXa r hr).mpr h2, fun x hx ↦ ?_⟩
-      rcases hx with rfl | hx
-      · exact h4
-      · exact P.le_trans h3 (h1 x hx)
-  · obtain ⟨a, ha, h1⟩ := h.total ξ hξ
-    refine ⟨ZFSet.sep (fun ξ ↦ ZFSet.pair a ξ ∈ W) P.P, ZFSet.mem_sep.mpr
-      ⟨(mem_powersetIn hO).mpr ⟨?_, ZFSet.sep_subset⟩, a, ha, fun η hη ↦
-        ZFSet.mem_sep.trans (and_iff_right hη)⟩, ZFSet.mem_sep.mpr ⟨hξ, h1⟩⟩
-    have ha' := trans hI ha
-    exact sep_mem_of_definable (by zfdef) hO
+  exact isSigmaCentredIn_of_directed_stems (R := fun a ξ ↦ ZFSet.pair a ξ ∈ W)
+    h.index_mem h.countable (by zfdef) h.total h.directed
 
 /-- The index set of a centring can be replaced by the natural numbers. -/
 theorem exists_map (h : IsCentring N O R I W) (hO : O ∈ N) : ∃ c ∈ N,

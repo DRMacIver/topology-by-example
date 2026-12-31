@@ -225,8 +225,8 @@ theorem followable_stageRule (S : Setup M) : (stageRule S).Followable := by
     refine tuple_mem fun x hx ↦ ?_
     simp only [Setup.params, List.mem_cons, List.not_mem_nil, or_false] at hx
     rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    exacts [omega_mem, FS_mem, S.e_mem, S.blocks.mem, S.code.mem, nameSets_mem, cohen_mem,
-      aleph2In_mem, S.raw_mem, pair_mem FS_mem S.codes.B_mem, one_mem _]
+    exacts [omega_mem, natSeqs_mem, S.e_mem, S.blocks.mem, S.code.mem, nameSets_mem, cohen_mem,
+      aleph2In_mem, S.raw_mem, pair_mem natSeqs_mem S.codes.B_mem, one_mem _]
   refine (Book.followable_filter hΦ hp ?_).congr fun B _ _ F _ α hα ↦
     forall₂_congr fun K hK ↦ key B hα hK _
   intro B α hα K hK

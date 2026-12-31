@@ -112,12 +112,12 @@ supplied in the parameter of the iteration. -/
 theorem exists_rule (hΦ : PureFormula Φ) :
     ∃ Ψ, PureFormula.{u} Ψ ∧ ∀ (V : Set ZFSet.{u}) [TransitiveModel V]
       (R G α D J a : ZFSet.{u}), R ∈ V → G ∈ V → α ∈ V → D ∈ V → J ∈ V → a ∈ V →
-      (Ψ V (stageEnv R G (aleph1In V) (ZFSet.pair α (ZFSet.pair D (ZFSet.pair J a)))) ↔
+      (Ψ V (env4 R G (aleph1In V) (ZFSet.pair α (ZFSet.pair D (ZFSet.pair J a)))) ↔
         Rule Φ V R G α D J a) := by
   obtain ⟨φ, hφ⟩ := uniform_stage hΦ
   refine ⟨fun V ρ ↦ Realize V φ ρ, ⟨φ, fun _ _ _ _ ↦ Iff.rfl⟩, ?_⟩
   intro V _ R G α D J a hr hg ha hd hj hm
-  have hρ : ∀ i, stageEnv R G (aleph1In V) (ZFSet.pair α (ZFSet.pair D (ZFSet.pair J a))) i ∈ V
+  have hρ : ∀ i, env4 R G (aleph1In V) (ZFSet.pair α (ZFSet.pair D (ZFSet.pair J a))) i ∈ V
     | 0 => hr
     | 1 => hg
     | 2 => aleph1In_mem

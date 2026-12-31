@@ -59,7 +59,7 @@ theorem Presentation.exists_stem {U : Set ZFSet.{u}} [TransitiveModel U]
   obtain ⟨S, hS, e, he, A, hA, P, hP, rfl, h⟩ := h
   rcases h with ⟨-, rfl, rfl, h⟩ | ⟨-, -, rfl, rfl, h⟩
   · obtain ⟨s, hs, hc⟩ := h.total _ hp
-    exact ⟨s, trans Hechler.FS_mem hs, S, hS, e, he, _, hA, _, hP, rfl, hs, hc⟩
+    exact ⟨s, trans natSeqs_mem hs, S, hS, e, he, _, hA, _, hP, rfl, hs, hc⟩
   · obtain ⟨s, hs, hc⟩ := h.total _ hp
     obtain ⟨-, hs', hf, -⟩ := FreePoset.mem_freeParts.mp hs
     rw [ho] at hs'
@@ -115,11 +115,11 @@ open Hechler FreePoset
 
 /-- The bridge fixes a Hechler bound since it fixes each finite stem. -/
 theorem fixed_bound (b : ElemBridge V W θ K)
-    (hfs : ∀ x ∈ FS, b.map x = x) {φ : ZFSet.{u}} (hφ : φ ∈ K)
-    (h : φ ∈ funsIn V FS ZFSet.omega) : b.map φ = φ := by
-  obtain ⟨hv, hf⟩ := (mem_funsIn FS_mem omega_mem).mp h
-  have hc := isCountableIn_of_subset hv (prod_mem FS_mem omega_mem) hf.1
-    (isCountableIn_prod FS_mem omega_mem isCountableIn_finSeqs_omega isCountableIn_omega)
+    (hfs : ∀ x ∈ natSeqs, b.map x = x) {φ : ZFSet.{u}} (hφ : φ ∈ K)
+    (h : φ ∈ funsIn V natSeqs ZFSet.omega) : b.map φ = φ := by
+  obtain ⟨hv, hf⟩ := (mem_funsIn natSeqs_mem omega_mem).mp h
+  have hc := isCountableIn_of_subset hv (prod_mem natSeqs_mem omega_mem) hf.1
+    (isCountableIn_prod natSeqs_mem omega_mem isCountableIn_finSeqs_omega isCountableIn_omega)
   refine b.fixed_countable hφ hc fun x hx ↦ ?_
   obtain ⟨s, hs, n, hn, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hx)
   obtain ⟨hk, hk'⟩ := b.source.unpair (b.source.countable_sub hφ hc hx)
@@ -147,7 +147,7 @@ for a code, both sides may be required to contain that code. -/
 theorem Presentation.exists_projects (b : ElemBridge V W θ K)
     (hk : CountableElemModel V θ K) (ho : aleph1In V = aleph1In W)
     (hb : b.map (aleph1In V) = aleph1In W)
-    (hfix : ∀ x ∈ K ∩ aleph1In V, b.map x = x) (hfs : ∀ x ∈ FS, b.map x = x)
+    (hfix : ∀ x ∈ K ∩ aleph1In V, b.map x = x) (hfs : ∀ x ∈ natSeqs, b.map x = x)
     (hr : R ∈ V) (hr' : R' ∈ W) (hpre : IsPre (aleph1In V) R)
     (hpre' : IsPre (aleph1In V) R') (hz : z ∈ K)
     (h : Presentation V R z) (h' : Presentation W R' (b.map z)) :

@@ -84,7 +84,7 @@ private theorem followable_alwaysFits (hCH : CHIn M.carrier) :
   have hs {P : ForcingPoset M.carrier} {K : Set ZFSet.{u}} (hK : IsGeneric P K) :
       aleph1In M.carrier ∈ (M.extend P hK).carrier :=
     subset_genericExtension _ hK.one_mem aleph1In_mem
-  refine (Book.followable_companion hΞ Hechler.FS_mem fun B α hα K hK S hS _ ↦ ?_).congr
+  refine (Book.followable_companion hΞ natSeqs_mem fun B α hα K hK S hS _ ↦ ?_).congr
     fun B F₀ hF₀ F _ α hα ↦ forall₂_congr fun K hK ↦
       hspec _ _ _ _ (B.listed_mem _ hF₀ hK) (hs hK)
   obtain ⟨h1, hCH'⟩ := FSBook.stage_ch M B.mem B.func hCH hα hK

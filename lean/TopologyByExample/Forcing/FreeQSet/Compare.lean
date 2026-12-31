@@ -46,7 +46,7 @@ open Book in
 reals excluded from promises that occur in both models. -/
 theorem compares {θ K : ZFSet.{u}} (b : ElemBridge V W θ K) (hk : CountableElemModel V θ K)
     (hb : b.map O = O) (hd : δ = K ∩ aleph1In V) (hfix : ∀ x ∈ δ, b.map x = x)
-    (hfs : ∀ x ∈ Hechler.FS, b.map x = x) (hz : z ∈ K) (heq : b.map z = z')
+    (hfs : ∀ x ∈ natSeqs, b.map x = x) (hz : z ∈ K) (heq : b.map z = z')
     (hx : d.S = d'.S ∨ (d.Q → ∀ x ∈ cantorRealsIn V, x ∉ d.S → x ∈ W → x ∈ K)) :
     Compares d d' δ := by
   subst δ

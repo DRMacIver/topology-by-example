@@ -36,32 +36,32 @@ open TransitiveModel Hechler Avoid
 variable {x y s t c g W B : ZFSet.{u}}
 
 /-- The set whose subsets are used as conditions. -/
-def cells : ZFSet.{u} := ZFSet.prod FS (insert ZFSet.omega ZFSet.omega)
+def cells : ZFSet.{u} := ZFSet.prod natSeqs (insert ZFSet.omega ZFSet.omega)
 
 /-- The set of cells belongs to every model. -/
 theorem cells_mem {N : Set ZFSet.{u}} [TransitiveModel N] : cells.{u} ∈ N :=
-  prod_mem FS_mem (insert_mem omega_mem omega_mem)
+  prod_mem natSeqs_mem (insert_mem omega_mem omega_mem)
 
 /-- The values to be avoided according to the condition `x`. -/
 def avoided (x : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (· ∈ ZFSet.prod FS ZFSet.omega) x
+  ZFSet.sep (· ∈ ZFSet.prod natSeqs ZFSet.omega) x
 
 /-- Membership in the set of values to be avoided. -/
-theorem pair_mem_avoided {v k : ZFSet.{u}} (hv : v ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u}) :
+theorem pair_mem_avoided {v k : ZFSet.{u}} (hv : v ∈ natSeqs.{u}) (hk : k ∈ ZFSet.omega.{u}) :
     ZFSet.pair v k ∈ avoided x ↔ ZFSet.pair v k ∈ x :=
   ZFSet.mem_sep.trans (and_iff_left (ZFSet.pair_mem_prod.mpr ⟨hv, hk⟩))
 
 /-- The set of values to be avoided belongs to the model. -/
 theorem avoided_mem {N : Set ZFSet.{u}} [TransitiveModel N] (hx : x ∈ N) : avoided x ∈ N := by
-  have h : ZFSet.prod FS.{u} ZFSet.omega ∈ N := prod_mem FS_mem omega_mem
+  have h : ZFSet.prod natSeqs.{u} ZFSet.omega ∈ N := prod_mem natSeqs_mem omega_mem
   exact sep_mem_of_definable (by zfdef) hx
 
 /-- The marker of the condition `x` shows that its finite sequence is `s`. -/
 def Stem (x s : ZFSet.{u}) : Prop :=
-  ∀ v ∈ FS.{u}, ZFSet.pair v ZFSet.omega ∈ x ↔ v = s ∧ v ≠ ∅
+  ∀ v ∈ natSeqs.{u}, ZFSet.pair v ZFSet.omega ∈ x ↔ v = s ∧ v ≠ ∅
 
 /-- A condition has at most one finite sequence. -/
-theorem Stem.unique (h : Stem x s) (h' : Stem x t) (hs : s ∈ FS.{u}) (ht : t ∈ FS.{u}) :
+theorem Stem.unique (h : Stem x s) (h' : Stem x t) (hs : s ∈ natSeqs.{u}) (ht : t ∈ natSeqs.{u}) :
     s = t := by
   by_cases h0 : s = ∅
   · by_contra hne
@@ -126,7 +126,7 @@ theorem pure_avoidOn : PureFormula AvoidOn.{u} := by
 /-- The parameters of the formula. -/
 def par (W B : ZFSet.{u}) : ℕ → ZFSet.{u}
   | 2 => cells
-  | 3 => FS
+  | 3 => natSeqs
   | 4 => ZFSet.omega
   | 6 => W
   | 7 => B
@@ -137,7 +137,7 @@ theorem par_mem {N : Set ZFSet.{u}} [TransitiveModel N] (hW : W ∈ N) (hB : B �
     par W B i ∈ N := by
   unfold par
   split
-  exacts [cells_mem, FS_mem, omega_mem, hW, hB, empty_mem N]
+  exacts [cells_mem, natSeqs_mem, omega_mem, hW, hB, empty_mem N]
 
 /-- The condition `x` is below `y`. -/
 def Below (N : Set ZFSet.{u}) (W B c g x y : ZFSet.{u}) : Prop :=
@@ -149,15 +149,15 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
 /-- The set `x` is a condition with the finite sequence `s`. -/
 structure IsCond (N : Set ZFSet.{u}) [TransitiveModel N] (W B c g x s : ZFSet.{u}) : Prop where
-  stem_mem : s ∈ FS.{u}
+  stem_mem : s ∈ natSeqs.{u}
   subset : x ⊆ cells
   stem : Stem x s
   small : avoided x ∈ small N B (rel W c g)
 
-private theorem condOn_iff (hx : x ∈ N) (hs : s ∈ FS.{u}) :
-    CondOn N cells FS ZFSet.omega W B c g x s ↔ IsCond N W B c g x s := by
-  have key : SmallOn N FS ZFSet.omega W B c g x ↔ avoided x ∈ small N B (rel W c g) := by
-    have hs : avoided x ⊆ ZFSet.prod FS ZFSet.omega := fun _ h ↦ (ZFSet.mem_sep.mp h).2
+private theorem condOn_iff (hx : x ∈ N) (hs : s ∈ natSeqs.{u}) :
+    CondOn N cells natSeqs ZFSet.omega W B c g x s ↔ IsCond N W B c g x s := by
+  have key : SmallOn N natSeqs ZFSet.omega W B c g x ↔ avoided x ∈ small N B (rel W c g) := by
+    have hs : avoided x ⊆ ZFSet.prod natSeqs ZFSet.omega := fun _ h ↦ (ZFSet.mem_sep.mp h).2
     rw [mem_small, and_iff_right (avoided_mem hx), and_iff_right hs]
     refine forall₂_congr fun v hv ↦ forall₂_congr fun D _ ↦ forall_congr' fun hD ↦
       imp_congr_right fun _ ↦ imp_congr (forall₂_congr fun k hk ↦
@@ -176,9 +176,9 @@ private theorem condOn_iff (hx : x ∈ N) (hs : s ∈ FS.{u}) :
 /-- The meaning of the formula. -/
 theorem below_iff (hx : x ∈ N) (hy : y ∈ N) : Below N W B c g x y ↔
     ∃ s t, IsCond N W B c g x s ∧ IsCond N W B c g y t ∧ ALe s (avoided x) t (avoided y) := by
-  have h (s) (hs : s ∈ FS.{u}) (t) (ht : t ∈ FS.{u}) : (t ⊆ s ∧
-      (∀ v ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair v k ∈ y → ZFSet.pair v k ∈ x) ∧
-      ∀ v ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u}, t ⊆ v → (∃ r ∈ FS.{u}, r = snoc v k ∧ r ⊆ s) →
+  have h (s) (hs : s ∈ natSeqs.{u}) (t) (ht : t ∈ natSeqs.{u}) : (t ⊆ s ∧
+      (∀ v ∈ natSeqs.{u}, ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair v k ∈ y → ZFSet.pair v k ∈ x) ∧
+      ∀ v ∈ natSeqs.{u}, ∀ k ∈ ZFSet.omega.{u}, t ⊆ v → (∃ r ∈ natSeqs.{u}, r = snoc v k ∧ r ⊆ s) →
         ¬ ZFSet.pair v k ∈ y) ↔ ALe s (avoided x) t (avoided y) := by
     rw [← ale_iff]
     refine and_congr_right fun _ ↦ and_congr ⟨fun h z hz ↦ ?_, fun h v hv k hk hy ↦ ?_⟩
@@ -216,12 +216,12 @@ theorem definable_below (hW : W ∈ N) (hB : B ∈ N) (hc : c ∈ N) (hg : g ∈
 def code (s φ : ZFSet.{u}) : ZFSet.{u} :=
   φ ∪ ZFSet.sep (fun _ ↦ s ≠ ∅) {ZFSet.pair s ZFSet.omega}
 
-theorem code_mem {φ : ZFSet.{u}} (hs : s ∈ FS.{u}) (hφ : φ ∈ N) : code s φ ∈ N :=
+theorem code_mem {φ : ZFSet.{u}} (hs : s ∈ natSeqs.{u}) (hφ : φ ∈ N) : code s φ ∈ N :=
   union_mem hφ (sep_mem_of_definable (by zfdef)
-    (singleton_mem (pair_mem (trans FS_mem hs) omega_mem)))
+    (singleton_mem (pair_mem (trans natSeqs_mem hs) omega_mem)))
 
 /-- The code of `(s, φ)` is a condition with the finite sequence `s`. -/
-theorem isCond_code {φ : ZFSet.{u}} (hs : s ∈ FS.{u}) (hφ : φ ∈ small N B (rel W c g)) :
+theorem isCond_code {φ : ZFSet.{u}} (hs : s ∈ natSeqs.{u}) (hφ : φ ∈ small N B (rel W c g)) :
     IsCond N W B c g (code s φ) s ∧ avoided (code s φ) = φ := by
   have hφs := (mem_small.mp hφ).2.1
   have hm {z : ZFSet.{u}} : z ∈ code s φ ↔ z ∈ φ ∨ z = ZFSet.pair s ZFSet.omega ∧ s ≠ ∅ :=
@@ -332,14 +332,14 @@ theorem exists_isCopy : ∃ e ∈ N, IsCopy (small N B (rel W c g)) (poset hW hB
   let F := small N B (rel W c g)
   have hP : Q.P ∈ N := Q.P_mem
   have hFN : F ∈ N := small_mem hB (rel_mem hW hc hg)
-  have hFS : FS.{u} ∈ N := FS_mem
+  have hFS : natSeqs.{u} ∈ N := natSeqs_mem
   have hF {φ : ZFSet.{u}} (h : φ ∈ F) := mem_small.mp h
-  let e := ZFSet.pairSep (fun x q ↦ ∃ s ∈ FS.{u}, ∃ φ ∈ F, q = ZFSet.pair s φ ∧
-    (∀ v ∈ FS.{u}, ZFSet.pair v ZFSet.omega ∈ x ↔ v = s ∧ ¬ v = ∅) ∧ ∀ v ∈ FS.{u},
-      ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair v k ∈ φ ↔ ZFSet.pair v k ∈ x) Q.P (ZFSet.prod FS F)
+  let e := ZFSet.pairSep (fun x q ↦ ∃ s ∈ natSeqs.{u}, ∃ φ ∈ F, q = ZFSet.pair s φ ∧
+    (∀ v ∈ natSeqs.{u}, ZFSet.pair v ZFSet.omega ∈ x ↔ v = s ∧ ¬ v = ∅) ∧ ∀ v ∈ natSeqs.{u},
+      ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair v k ∈ φ ↔ ZFSet.pair v k ∈ x) Q.P (ZFSet.prod natSeqs F)
   have he : e ∈ N := pairSep_mem (by zfdef) hP (prod_mem hFS hFN)
   have hm {x s φ : ZFSet.{u}} : ZFSet.pair x (ZFSet.pair s φ) ∈ e ↔
-      x ∈ Q.P ∧ s ∈ FS.{u} ∧ φ ∈ F ∧ Stem x s ∧ φ = avoided x := by
+      x ∈ Q.P ∧ s ∈ natSeqs.{u} ∧ φ ∈ F ∧ Stem x s ∧ φ = avoided x := by
     refine pair_mem_pairSep.trans (and_congr_right fun _ ↦ ⟨?_, ?_⟩)
     · rintro ⟨-, s', hs, φ', hφ, h, h1, h2⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h

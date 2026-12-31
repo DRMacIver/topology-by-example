@@ -56,20 +56,20 @@ theorem exists_companions_returning (M : CTM.{u}) (hGCH : GCHIn M.carrier)
       (hK : IsGeneric (B.poset (B.index_lt hα)) K), ∀ S ∈ (M.extend _ hK).carrier,
         S ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) →
         ∃ R ∈ (M.extend _ hK).carrier, R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) ∧
-          Θ (M.extend _ hK).carrier (Avoid.env R S (aleph1In M.carrier) c)) :
+          Θ (M.extend _ hK).carrier (env4 R S (aleph1In M.carrier) c)) :
     ∃ B : Book M,
       (∀ F ∈ fsNicePreorders M.carrier, ∀ γ ∈ aleph2In M.carrier,
         (∀ α, ∀ hα : α ∈ aleph2In M.carrier, γ ∈ α → ∀ K,
           ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, Θ (M.extend _ hK).carrier
-            (Avoid.env (B.listed (B.index_lt hα) F K) (B.listed (B.index_lt hα) F K)
+            (env4 (B.listed (B.index_lt hα) F K) (B.listed (B.index_lt hα) F K)
               (aleph1In M.carrier) c)) → ∃ α ∈ aleph2In M.carrier, γ ∈ α ∧ apply B.f α = F) ∧
       (∀ α, ∀ hα : α ∈ aleph2In M.carrier, ∃ F ∈ fsNicePreorders M.carrier, ∀ K,
         ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, Θ (M.extend _ hK).carrier
-          (Avoid.env (B.rel hα K) (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c)) ∧
+          (env4 (B.rel hα K) (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c)) ∧
       ∀ F ∈ fsNicePreorders M.carrier, ∀ γ ∈ aleph2In M.carrier, ∃ α,
         ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧ ∀ K,
           ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, Θ (M.extend _ hK).carrier
-            (Avoid.env (B.rel hα K) (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c) := by
+            (env4 (B.rel hα K) (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c) := by
   obtain ⟨B, h1, h2⟩ := exists_kinds_book
     (hGCH _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In)
     fun _ : Fin 1 ↦ (followable_companion hΘ hc hex).keep (isRule_companion hΘ hc)
@@ -92,15 +92,15 @@ theorem exists_companions (M : CTM.{u}) (hGCH : GCHIn M.carrier)
       (hK : IsGeneric (B.poset (B.index_lt hα)) K), ∀ S ∈ (M.extend _ hK).carrier,
         S ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) →
         ∃ R ∈ (M.extend _ hK).carrier, R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) ∧
-          Θ (M.extend _ hK).carrier (Avoid.env R S (aleph1In M.carrier) c)) :
+          Θ (M.extend _ hK).carrier (env4 R S (aleph1In M.carrier) c)) :
     ∃ B : Book M,
       (∀ α, ∀ hα : α ∈ aleph2In M.carrier, ∃ F ∈ fsNicePreorders M.carrier, ∀ K,
         ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, Θ (M.extend _ hK).carrier
-          (Avoid.env (B.rel hα K) (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c)) ∧
+          (env4 (B.rel hα K) (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c)) ∧
       ∀ F ∈ fsNicePreorders M.carrier, ∀ γ ∈ aleph2In M.carrier, ∃ α,
         ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧ ∀ K,
           ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, Θ (M.extend _ hK).carrier
-            (Avoid.env (B.rel hα K) (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c) :=
+            (env4 (B.rel hα K) (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c) :=
   let ⟨B, _, h⟩ := exists_companions_returning M hGCH hΘ hc hex
   ⟨B, h⟩
 

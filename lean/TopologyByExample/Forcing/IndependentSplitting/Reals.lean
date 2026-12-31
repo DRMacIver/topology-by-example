@@ -42,14 +42,14 @@ private theorem not_caught {D : ZFSet.{u}} : ¬ Avoid.Caught B ∅ D := fun ⟨_
 
 /-- The forbidden values are bounded by a function. -/
 private theorem exists_bound {φ : ZFSet.{u}} (hφ : φ ∈ Avoid.small N B ∅) :
-    ∃ f ∈ funsIn N FS.{u} ZFSet.omega.{u}, ∀ v ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u},
+    ∃ f ∈ funsIn N natSeqs.{u} ZFSet.omega.{u}, ∀ v ∈ natSeqs.{u}, ∀ k ∈ ZFSet.omega.{u},
       ZFSet.pair v k ∈ φ → k ∈ apply f v := by
   obtain ⟨hφN, -, h⟩ := Avoid.mem_small.mp hφ
   have hw := omega_mem (M := N)
-  obtain ⟨f, hf, hff, h1⟩ := exists_selector_of_definable (M := N) (I := FS) FS_mem hw
+  obtain ⟨f, hf, hff, h1⟩ := exists_selector_of_definable (M := N) (I := natSeqs) natSeqs_mem hw
     (P := fun v m ↦ ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair v k ∈ φ → k ∈ m) (by zfdef) fun v hv ↦ by
       let D := ZFSet.sep (fun k ↦ ZFSet.pair v k ∈ φ) ZFSet.omega
-      have hvN := trans (FS_mem (N := N)) hv
+      have hvN := trans (natSeqs_mem (V := N)) hv
       have hD : D ∈ N := sep_mem_of_definable (by zfdef) hw
       have hn : ¬ Often (· ∈ D) := fun ho ↦ not_caught (h v hv D hD ZFSet.sep_subset ho fun k hk ↦
         (ZFSet.mem_sep.mp hk).2)
@@ -64,18 +64,18 @@ private theorem exists_bound {φ : ZFSet.{u}} (hφ : φ ∈ Avoid.small N B ∅)
       · exact hkm (ZFSet.mem_insert_of_mem _ h3)
       · exact hkm (ZFSet.mem_insert _ _)
       · exact h2 k hk h3 (ZFSet.mem_sep.mpr ⟨hk, hp⟩)
-  exact ⟨f, (mem_funsIn FS_mem hw).mpr ⟨hf, hff⟩, h1⟩
+  exact ⟨f, (mem_funsIn natSeqs_mem hw).mpr ⟨hf, hff⟩, h1⟩
 
 /-- The values below those of a function form a set of forbidden values. -/
-private theorem exists_forbidden {f : ZFSet.{u}} (hf : f ∈ funsIn N FS.{u} ZFSet.omega.{u}) :
-    ∃ φ ∈ Avoid.small N B ∅, ∀ v ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u},
+private theorem exists_forbidden {f : ZFSet.{u}} (hf : f ∈ funsIn N natSeqs.{u} ZFSet.omega.{u}) :
+    ∃ φ ∈ Avoid.small N B ∅, ∀ v ∈ natSeqs.{u}, ∀ k ∈ ZFSet.omega.{u},
       ZFSet.pair v k ∈ φ ↔ k ∈ apply f v := by
   have hw := omega_mem (M := N)
-  have hF := FS_mem (N := N)
+  have hF := natSeqs_mem (V := N)
   obtain ⟨hfN, hff⟩ := (mem_funsIn hF hw).mp hf
-  have hm {v k : ZFSet.{u}} (hv : v ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u}) :
+  have hm {v k : ZFSet.{u}} (hv : v ∈ natSeqs.{u}) (hk : k ∈ ZFSet.omega.{u}) :
       ZFSet.pair v k ∈ ZFSet.pairSep
-        (fun v k ↦ ∃ m ∈ ZFSet.omega.{u}, ZFSet.pair v m ∈ f ∧ k ∈ m) FS ZFSet.omega ↔
+        (fun v k ↦ ∃ m ∈ ZFSet.omega.{u}, ZFSet.pair v m ∈ f ∧ k ∈ m) natSeqs ZFSet.omega ↔
           k ∈ apply f v := by
     refine pair_mem_pairSep.trans ⟨fun ⟨_, _, m, _, h, hkm⟩ ↦ ?_, fun h ↦ ⟨hv, hk, _,
       apply_mem_codomain hff hv,
@@ -94,10 +94,10 @@ theorem exists_stems_copy (h : Avoid.IsCopy (Avoid.small N B ∅) R O e) (hB : B
     (hdir : ∀ ξ ∈ H, ∀ η ∈ H, ∃ ζ ∈ H, ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R)
     (hgen : ∀ D ∈ N, (∀ ξ ∈ O, ∃ η ∈ D, η ∈ O ∧ ZFSet.pair η ξ ∈ R) → ∃ ξ ∈ H, ξ ∈ D) :
     ∃ S ∈ K, IsStems N S := by
-  have hFS : FS.{u} ∈ N := FS_mem
+  have hFS : natSeqs.{u} ∈ N := natSeqs_mem
   have hF : Avoid.small N B ∅ ∈ N := Avoid.small_mem hB (empty_mem N)
   let S := ZFSet.sep (fun s ↦ ∃ ξ ∈ H, ∃ φ ∈ Avoid.small N B ∅,
-    ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) FS
+    ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) natSeqs
   have hS : S ∈ K := by
     have h1 := hNK hF
     have h2 := hNK he
@@ -112,12 +112,12 @@ theorem exists_stems_copy (h : Avoid.IsCopy (Avoid.small N B ∅) R O e) (hB : B
     exact ⟨r, ZFSet.mem_sep.mpr ⟨hr, ζ, hζ, χ, hχ, hζr⟩,
       ((h.le_iff ζ (hHO hζ) ξ (hHO hξ) r hr s hsF χ hχ φ hφ hζr hξs).mp h1).1,
       ((h.le_iff ζ (hHO hζ) η (hHO hη) r hr t htF χ hχ ψ hψ hζr hηt).mp h2).1⟩
-  · let D' := ZFSet.sep (fun ξ ↦ ∃ s ∈ FS.{u}, ∃ φ ∈ Avoid.small N B ∅,
+  · let D' := ZFSet.sep (fun ξ ↦ ∃ s ∈ natSeqs.{u}, ∃ φ ∈ Avoid.small N B ∅,
       ZFSet.pair ξ (ZFSet.pair s φ) ∈ e ∧ s ∈ D) O
     have hD' : D' ∈ N := by
       refine sep_mem_of_definable ?_ hO
       generalize Avoid.small N B ∅ = F at *
-      generalize FS = Q at *
+      generalize natSeqs = Q at *
       zfdef
     obtain ⟨ξ, hξ, hξD⟩ := hgen D' hD' fun ξ hξ ↦ by
       obtain ⟨s, hs, φ, hφ, hξs⟩ := h.total ξ hξ
@@ -132,11 +132,11 @@ theorem exists_stems_copy (h : Avoid.IsCopy (Avoid.small N B ∅) R O e) (hB : B
     exact ⟨s, ZFSet.mem_sep.mpr ⟨hs, ξ, hξ, φ, hφ, hξs⟩, hsD⟩
   · obtain ⟨φ, hφ, hφf⟩ := exists_forbidden (B := B) hf
     have hφN := trans hF hφ
-    let D' := ZFSet.sep (fun ξ ↦ ∃ s ∈ FS.{u}, ∃ η ∈ O, ZFSet.pair η (ZFSet.pair s φ) ∈ e ∧
+    let D' := ZFSet.sep (fun ξ ↦ ∃ s ∈ natSeqs.{u}, ∃ η ∈ O, ZFSet.pair η (ZFSet.pair s φ) ∈ e ∧
       ZFSet.pair ξ η ∈ R) O
     have hD' : D' ∈ N := by
       refine sep_mem_of_definable ?_ hO
-      generalize FS = Q at *
+      generalize natSeqs = Q at *
       zfdef
     obtain ⟨ξ, hξ, hξD⟩ := hgen D' hD' fun ξ hξ ↦ by
       obtain ⟨s, hs, ψ, hψ, hξs⟩ := h.total ξ hξ

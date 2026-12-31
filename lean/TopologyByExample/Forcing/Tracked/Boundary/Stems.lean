@@ -61,7 +61,7 @@ theorem kernel_mem (hT : A.T.Internal V) (hD : D ∈ V) (hq : q ∈ V) (ht : t �
   sep_mem_of_definable (by zfdef [def_possible hC hD hq]) hT.b_mem
 
 /-- Conditions with the same stem admit a common extension with that stem. -/
-theorem same_stem {r s φ ψ : ZFSet.{u}} (ht : t ∈ FS.{u}) (hφ : φ ∈ F) (hψ : ψ ∈ F)
+theorem same_stem {r s φ ψ : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) (hφ : φ ∈ F) (hψ : ψ ∈ F)
     (hr : r ∈ Q.P) (hs : s ∈ Q.P) (htr : ZFSet.pair r (ZFSet.pair t φ) ∈ e)
     (hts : ZFSet.pair s (ZFSet.pair t ψ) ∈ e) :
     ∃ χ ∈ F, ∃ u ∈ Q.P, ZFSet.pair u (ZFSet.pair t χ) ∈ e ∧ Q.Le u r ∧ Q.Le u s := by
@@ -70,7 +70,7 @@ theorem same_stem {r s φ ψ : ZFSet.{u}} (ht : t ∈ FS.{u}) (hφ : φ ∈ F) (
   exact ⟨χ, hχ, u, hq, he, (hC.le_iff u hq r hr t ht t ht χ hχ φ hφ he htr).mpr (hu t ht).1,
     (hC.le_iff u hq s hs t ht t ht χ hχ ψ hψ he hts).mpr (hu t ht).2⟩
 
-private theorem avoid_finite (ht : t ∈ FS.{u}) {S : Set ZFSet.{u}} (hf : S.Finite)
+private theorem avoid_finite (ht : t ∈ natSeqs.{u}) {S : Set ZFSet.{u}} (hf : S.Finite)
     (h : ∀ b ∈ S, ¬ Possible Q F e D q t b) :
     ∃ φ ∈ F, ∃ r ∈ Q.P, ZFSet.pair r (ZFSet.pair t φ) ∈ e ∧
       ∀ s ∈ Q.P, Q.Le s r → Q.Le s q → ∀ b ∈ S, ZFSet.pair s b ∉ D := by
@@ -92,7 +92,7 @@ private theorem avoid_finite (ht : t ∈ FS.{u}) {S : Set ZFSet.{u}} (hf : S.Fin
     · exact hh v hv (hvu.trans hur) hvq c hc
 
 /-- The basic clopens accessible at a stem pass the finite cover test. -/
-theorem hit_kernel (hB : A.T.B ∈ V) (ht : t ∈ FS.{u}) (ho : A.Offers Q p D q) :
+theorem hit_kernel (hB : A.T.B ∈ V) (ht : t ∈ natSeqs.{u}) (ho : A.Offers Q p D q) :
     A.Hit (A.kernel Q F e D q t) := by
   refine ⟨ZFSet.sep_subset, fun b hb S hf hS hcover ↦ ?_⟩
   by_contra! hn
@@ -105,7 +105,7 @@ theorem hit_kernel (hB : A.T.B ∈ V) (ht : t ∈ FS.{u}) (ho : A.Offers Q p D q
   exact hh u hu (hus.trans hsr) (hus.trans hsq) c hc huc
 
 /-- An actual decision remains accessible with its stem. -/
-theorem possible_of_decision {φ r : ZFSet.{u}} (ht : t ∈ FS.{u}) (hφ : φ ∈ F)
+theorem possible_of_decision {φ r : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) (hφ : φ ∈ F)
     (hr : r ∈ Q.P) (htr : ZFSet.pair r (ZFSet.pair t φ) ∈ e) (hrq : Q.Le r q)
     (hD : IsFamily Q A.T.B D) (hrb : ZFSet.pair r b ∈ D) :
     Possible Q F e D q t b := by

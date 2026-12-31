@@ -50,12 +50,12 @@ private theorem pureFormula_raw : PureFormula Raw.{u} := by
   exact PureFormula.ex ((PureDelta0.isOmega 0).toPureFormula.and
     ((isSequentialAt_def 0 3 2).and (PureFormula.ex (h1.and h2))))
 
-private theorem raw_iff (hO : O ∈ N) (hS : S ∈ N) : Raw N (Avoid.env R S O FS) ↔
+private theorem raw_iff (hO : O ∈ N) (hS : S ∈ N) : Raw N (env4 R S O natSeqs) ↔
     IsSequentialIn N O S ∧ ∃ e ∈ N, Avoid.IsCopy (null N O S) R O e := by
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   have hF {φ : ZFSet.{u}} (hφ : φ ∈ N) : φ ∈ null N O S ↔
-      (∀ z ∈ φ, ∃ u ∈ FS.{u}, ∃ k ∈ ZFSet.omega.{u}, z = ZFSet.pair u k) ∧
-      ∀ u ∈ FS.{u}, ¬ MeetsAllRows ZFSet.omega O S fun k ↦ ZFSet.pair u k ∈ φ := by
+      (∀ z ∈ φ, ∃ u ∈ natSeqs.{u}, ∃ k ∈ ZFSet.omega.{u}, z = ZFSet.pair u k) ∧
+      ∀ u ∈ natSeqs.{u}, ¬ MeetsAllRows ZFSet.omega O S fun k ↦ ZFSet.pair u k ∈ φ := by
     rw [mem_null, and_iff_right hφ]
     exact and_congr_left fun _ ↦ forall₂_congr fun z _ ↦ ZFSet.mem_prod
   constructor
@@ -71,21 +71,22 @@ private theorem raw_iff (hO : O ∈ N) (hS : S ∈ N) : Raw N (Avoid.env R S O F
 /-- The property is first-order. -/
 theorem exists_property : ∃ Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop, PureFormula Φ ∧
     ∀ (N : Set ZFSet.{u}) [TransitiveModel N] (R S O : ZFSet.{u}), S ∈ N → O ∈ N →
-      (Φ N (Avoid.env R S O FS) ↔ Fits N R S O) := by
+      (Φ N (env4 R S O natSeqs) ↔ Fits N R S O) := by
   obtain ⟨Φ, hΦ, h⟩ := Hechler.exists_property.{u}
   have h1 : PureFormula (fun (T : Set ZFSet.{u}) ρ ↦ ∃ w ∈ T, w = ZFSet.omega ∧
       IsSequentialAt T w (ρ 2) (ρ 1)) :=
     PureFormula.ex ((PureDelta0.isOmega 0).toPureFormula.and (isSequentialAt_def 0 3 2))
   refine ⟨_, pureFormula_raw.or (h1.not.and (hΦ.reindex (fun | 0 => 0 | 1 => 2 | _ => 3))),
     fun N _ R S O hS hO ↦ ?_⟩
-  have he : Avoid.env R S O FS ∘ (fun | 0 => 0 | 1 => 2 | _ => 3 : ℕ → ℕ) = FSBook.env R O FS := by
+  have he : env4 R S O natSeqs ∘ (fun | 0 => 0 | 1 => 2 | _ => 3 : ℕ → ℕ) =
+    FSBook.env R O natSeqs := by
     funext i
     match i with
     | 0 => rfl
     | 1 => rfl
     | _ + 2 => rfl
-  have h2 : (∃ w ∈ N, w = ZFSet.omega ∧ IsSequentialAt N w (Avoid.env R S O FS 2)
-      (Avoid.env R S O FS 1)) ↔ IsSequentialIn N O S :=
+  have h2 : (∃ w ∈ N, w = ZFSet.omega ∧ IsSequentialAt N w (env4 R S O natSeqs 2)
+      (env4 R S O natSeqs 1)) ↔ IsSequentialIn N O S :=
     ⟨fun ⟨_, _, hw, h⟩ ↦ isSequentialAt_iff.mp (hw ▸ h),
       fun h ↦ ⟨_, omega_mem, rfl, isSequentialAt_iff.mpr h⟩⟩
   exact or_congr (raw_iff hO hS) (and_congr (not_congr h2) (he ▸ h N R O))

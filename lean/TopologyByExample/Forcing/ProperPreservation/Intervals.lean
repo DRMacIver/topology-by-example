@@ -109,9 +109,9 @@ theorem nonemptyRows_intervalRows : NonemptyRows (intervalRows p) := by
   refine ⟨fun z hz ↦ ?_, fun m hm ↦ ?_⟩
   · obtain ⟨m, hm, i, hi, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hm, hi⟩
-  · obtain ⟨i, hi, h⟩ := hp.exists_code (ZFSet.omega_succ hm) hm empty_mem_zfNat_two
+  · obtain ⟨i, hi, h⟩ := hp.exists_code (ZFSet.omega_succ hm) hm zero_mem_two
     exact ⟨i, hi, mem_intervalRows.mpr ⟨hm, hi, _, ZFSet.omega_succ hm, m, hm, _,
-      empty_mem_zfNat_two, ZFSet.mem_insert _ _, h⟩⟩
+      zero_mem_two, ZFSet.mem_insert _ _, h⟩⟩
 
 end Code
 
@@ -164,10 +164,10 @@ private theorem exists_constant (hpW : p ∈ W) (hp : IsTripleCode p)
     · obtain ⟨m, c, hc⟩ := hc
       obtain ⟨hm, hc2⟩ := ZFSet.pair_mem_prod.mp (ZFSet.pair_mem_prod.mp (hp.1.1 hc)).1
       have hm := (ZFSet.pair_mem_prod.mp hm).1
-      obtain ⟨l, hlA, hl⟩ := hAi.2 _ (omega_union hm₀ hm)
+      obtain ⟨l, hlA, hl⟩ := hAi.2 _ (union_mem_omega hm₀ hm)
       have hlω := hAi.1 hlA
       have hy := apply_mem_codomain hff hlω
-      have hU := omega_union hlω hy
+      have hU := union_mem_omega hlω hy
       obtain ⟨i, hi, hci⟩ := hp.exists_code hlω (ZFSet.omega_succ hU) hc2
       have hin {a b : ZFSet.{u}} (ha : a ∈ ZFSet.omega.{u}) (hb : b ∈ ZFSet.omega.{u})
           (h : a ⊆ b) : a ∈ insert b b := mem_of_subset_of_mem ha (ZFSet.omega_succ hb) h
@@ -239,7 +239,7 @@ private theorem splitting_of_constant
     x, hx, fun j hj ↦ hma hj⟩, h1', fun j hj ↦ hAi.1 (ZFSet.mem_sdiff.mp hj).1, fun N hN ↦ ?_⟩
   · obtain ⟨j, hj, hNj⟩ := h1'.2 N hN
     exact ⟨j, (ZFSet.mem_inter.mp hj).2, hNj⟩
-  · obtain ⟨j, hj, hNj, k, -, hjk, -, hjx⟩ := key N hN _ empty_mem_zfNat_two
+  · obtain ⟨j, hj, hNj, k, -, hjk, -, hjx⟩ := key N hN _ zero_mem_two
     exact ⟨j, ZFSet.mem_sdiff.mpr ⟨hj, fun hja ↦ empty_ne_zfNat_one
       (hxf.2 _ _ _ (hjx j hjk (ZFSet.mem_irrefl _)) ((hma (hAi.1 hj)).mp hja))⟩, hNj⟩
 
@@ -283,7 +283,7 @@ private theorem bounding_of_constant
     exact ZFSet.pair_mem_prod.mpr ⟨hn, hy⟩
   have hgf : ZFSet.IsFunc ZFSet.omega ZFSet.omega g := by
     refine ⟨hgs, fun n hn ↦ ?_⟩
-    obtain ⟨l, hl, hnl, k, -, hlk, -, hlx⟩ := key n hn _ empty_mem_zfNat_two
+    obtain ⟨l, hl, hnl, k, -, hlk, -, hlx⟩ := key n hn _ zero_mem_two
     obtain ⟨y, hy, hny, hmin⟩ := exists_least (P := fun y ↦ n ⊆ y ∧ ZFSet.pair y ∅ ∈ x) hl
       ⟨(isOrdinal_omega.mem hl).isTransitive _ hnl, hlx l hlk (ZFSet.mem_irrefl _)⟩
     refine ⟨y, (hmg hn hy).mpr ⟨hny, hmin⟩, fun z hz ↦ ?_⟩

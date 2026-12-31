@@ -63,16 +63,16 @@ theorem positive_often (h : IdealIn V I) (hp : Positive I P) : Often P := by
 
 /-- Side conditions, viewed as tables on the stems. -/
 def assignments (V : Set ZFSet.{u}) [TransitiveModel V] (I : ZFSet.{u}) :=
-  ZFSet.sep (fun φ ↦ ∀ u ∈ FS.{u}, ¬ Positive I fun k ↦ ZFSet.pair u k ∈ φ)
-    (powersetIn V (ZFSet.prod FS ZFSet.omega))
+  ZFSet.sep (fun φ ↦ ∀ u ∈ natSeqs.{u}, ¬ Positive I fun k ↦ ZFSet.pair u k ∈ φ)
+    (powersetIn V (ZFSet.prod natSeqs ZFSet.omega))
 
 theorem mem_assignments : φ ∈ assignments V I ↔
-    φ ∈ V ∧ φ ⊆ ZFSet.prod FS ZFSet.omega ∧
-      ∀ u ∈ FS.{u}, ¬ Positive I fun k ↦ ZFSet.pair u k ∈ φ :=
-  ZFSet.mem_sep.trans (by rw [mem_powersetIn (prod_mem FS_mem omega_mem), and_assoc])
+    φ ∈ V ∧ φ ⊆ ZFSet.prod natSeqs ZFSet.omega ∧
+      ∀ u ∈ natSeqs.{u}, ¬ Positive I fun k ↦ ZFSet.pair u k ∈ φ :=
+  ZFSet.mem_sep.trans (by rw [mem_powersetIn (prod_mem natSeqs_mem omega_mem), and_assoc])
 
 theorem assignments_mem (hI : I ∈ V) : assignments V I ∈ V := by
-  have hs : FS.{u} ∈ V := FS_mem
+  have hs : natSeqs.{u} ∈ V := natSeqs_mem
   exact sep_mem_of_definable (by unfold Positive; zfdef) (powersetIn_mem (prod_mem hs omega_mem))
 
 theorem empty_assignments (h : IdealIn V I) : ∅ ∈ assignments V I :=

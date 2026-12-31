@@ -88,7 +88,7 @@ theorem exists_filled_extension (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.carrier
   obtain ⟨Λ, hΛ, hspec⟩ := Tower.exists_property.{u}
   obtain ⟨b, hb, hbf, hbook', hhit, hcof, hcofP', hsep, hstat⟩ := exists_filter_book M hGCH hD
     (Avoid.pureFormula_slimIf s) (empty_mem M.carrier) hB.B_mem hΛ
-    (pair_mem Hechler.FS_mem hA) fun N _ hCH ↦
+    (pair_mem natSeqs_mem hA) fun N _ hCH ↦
       let ⟨R, hR, hRs, h⟩ := exists_prikry hCH A
       ⟨R, hR, hRs, (hspec _ _ _ _).mpr h⟩
   have hbook (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier) :
