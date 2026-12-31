@@ -5517,6 +5517,11 @@ bounds for components under countable dispersion. `NormalSmallDispersion`
 and `DispersionPartitionDimension` obtain covering dimension at most one
 by separating two closed pairs, then gluing shrinkings on clopen pieces.
 
+The `Theorems/AlphaTwoK*` modules characterise the stronger α-properties
+using compact subgroups in nonarchimedean k-Menger groups with α₄.
+The σ-compact Hausdorff case has α₁. `Spaces/AlphaTwoKExamples` excludes
+k-Menger for the two countable Boolean examples.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

@@ -7320,6 +7320,9 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Spaces.AlphaTwoKExamples
+public import TopologyByExample.Theorems.AlphaTwoKCriterion
+public import TopologyByExample.Theorems.AlphaTwoKSigma
 public import TopologyByExample.Theorems.DispersionLindelof
 public import TopologyByExample.Theorems.LocalCompactDispersion
 public import TopologyByExample.Theorems.OpenComponentBase
