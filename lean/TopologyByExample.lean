@@ -7320,6 +7320,9 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Spaces.AlphaProductsNoethTowerAlpha
+public import TopologyByExample.Spaces.AlphaProductsNoethTowerProfile
+public import TopologyByExample.Spaces.AlphaProductsNoethTowerTests
 public import TopologyByExample.Theorems.CurveQuotientTests
 public import TopologyByExample.Spaces.AlphaProductsNoethClosed
 public import TopologyByExample.Spaces.AlphaProductsNoethProfile

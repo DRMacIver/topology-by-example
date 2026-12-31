@@ -5538,6 +5538,11 @@ spaces. `FanTightCurves` and `CurveQuotientTests` apply this to curves in
 dimension at most one. Another test uses Gδ points in the Kolmogorov
 quotient. Both give restrictions on homotopy and integral homology.
 
+The `Spaces/AlphaProductsNoethTower*` construction uses labelled blocks
+over ordinal rows. It gives the α₄ versus α₃ gap on an uncountable
+Noetherian Baire T₁ space with a countable network. Compact Hausdorff
+tests generate the topology although ordinary sequences do not.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
