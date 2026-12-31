@@ -7320,6 +7320,11 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Spaces.AlphaTwoTorusBranch
+public import TopologyByExample.Spaces.AlphaTwoTorusCompact
+public import TopologyByExample.Spaces.AlphaTwoTorusGaps
+public import TopologyByExample.Spaces.AlphaTwoTorusLarge
+public import TopologyByExample.Theorems.AlphaTwoTorusTest
 public import TopologyByExample.Spaces.OrdinalPair
 public import TopologyByExample.Theorems.CoherentMultiplicity
 public import TopologyByExample.Theorems.AlphaOneCoverComplete

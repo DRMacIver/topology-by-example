@@ -5335,6 +5335,11 @@ uniqueness of limits even among compact Baire $T_1$ spaces with $\alpha_1$. Ever
 infinite set has at most two limits. `Theorems/CoherentMultiplicity` explains why
 no finite multiplicity above one can occur in a coherent $T_1$ space.
 
+`Theorems/AlphaTwoTorusTest` tests all pairs of $\alpha$ properties on connected
+pseudocompact Tychonoff spaces. `Spaces/AlphaTwoTorus*` exhibits all four gaps in
+this class, the first two under additional hypotheses. The construction preserves
+Ramsey selection and has a version for subgroups of products of circles.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
