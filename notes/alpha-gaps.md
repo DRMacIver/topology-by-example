@@ -1,5 +1,126 @@
 # Where the α-chain breaks
 
+The implication chain is
+$\alpha_1\Rightarrow\alpha_{1.5}\Rightarrow\alpha_2\Rightarrow\alpha_3\Rightarrow\alpha_4$.
+Number the four gaps from left to right. In gap $i$ the property on
+the right of arrow $i$ holds and the property on the left fails.
+
+## What the further implications change
+
+The third and fourth gaps **can no longer be interchanged**. For
+example, [countable tightness, $\alpha_3$ and the absence of an infinite
+discrete subspace imply the Fréchet–Urysohn property](../content/theorems/alpha-3-no-infinite-discrete-subspace-tight-frechet.md).
+The [ordinal rows with labelled blocks](../content/spaces/ordinal-labelled-rows/index.md)
+give a ZFC counterexample with $\alpha_4$ in place of $\alpha_3$.
+They have a countable network, hence countable tightness. Their
+[Noetherian topology makes every discrete subspace finite](../content/theorems/noetherian-implies-no-infinite-discrete-subspace.md). They fail
+even sequentiality.
+
+A completely normal $R_0$ space of pointwise countable type which is
+[$\sigma$-discrete](../content/theorems/completely-normal-r0-sigma-discrete-pointwise-countable-type-alpha-3.md)
+or a [$\Delta$-space](../content/theorems/completely-normal-r0-delta-set-space-pointwise-countable-type-alpha-3.md)
+cannot lie in gap 4. For completely normal compact Hausdorff spaces
+of finite Cantor–Bendixson rank, ruling out gap 3 as well is
+[equivalent to every $Q$-set in Cantor space having cardinality below
+$\mathfrak b$](../content/theorems/q-set-finite-rank-alpha-2-criterion.md).
+
+### Restrictions affecting several gaps
+
+* In a topological group, [$\alpha_{1.5}$ forces $\alpha_1$](../content/theorems/alpha-1-5-group-implies-alpha-1.md).
+  Even $\alpha_4$ suffices if the group is
+  [$\omega$-bounded](../content/theorems/alpha-4-omega-bounded-group-implies-alpha-1.md),
+  of [pointwise countable type](../content/theorems/alpha-4-pointwise-countable-type-group-implies-alpha-1.md)
+  or [strategically $k$-Menger](../content/theorems/alpha-4-strategic-k-menger-group-implies-alpha-1.md).
+  Countable compactness alone cannot replace these hypotheses in ZFC,
+  as shown by the [Boolean group in gap 3 under CH](../content/spaces/countably-compact-ramsey-group/index.md).
+* On [dyadic compacta](../content/theorems/dyadic-alpha-weight-criterion.md)
+  all five properties are equivalent to weight below $\mathfrak b$.
+  On a weakly first countable hereditarily paracompact space,
+  [scatteredness](../content/theorems/weak-hereditarily-paracompact-scattered-alpha-4-imply-alpha-1.md)
+  or [$\sigma$-discreteness](../content/theorems/weak-hereditarily-paracompact-sigma-discrete-alpha-4-imply-alpha-1.md)
+  also makes $\alpha_4$ imply $\alpha_1$.
+* [The countable power has $\alpha_{1.5}$ exactly when the factor
+  has $\alpha_1$](../content/theorems/countable-power-alpha-1-5.md).
+  Gap 3 survives squaring. In gap 4 even a countable Fréchet–Urysohn
+  $T_1$ space can have a [nonsequential square failing $\alpha_4$
+  with countable strong fan tightness](../content/theorems/alpha-4-incompatible-fan-zfc.md).
+  A [separable compact Hausdorff example](../content/theorems/compact-alpha-4-square-failure.md)
+  has a sequential square that still loses $\alpha_4$.
+* Compactness and weak Hausdorffness still permit [gap 4 with countable
+  fan tightness and failure of countable strong fan tightness](../content/spaces/three-ideal-points/index.md).
+  The [polar gap example](../content/spaces/polar-gap-two/index.md)
+  is countable, compact, KC and strictly Fréchet–Urysohn. Its square
+  retains $\alpha_2$ and fails sequentiality.
+
+Two useful general tests reduce universal implications to
+[compactifications of Ψ-spaces](../content/theorems/alpha-compact-psi-test.md)
+or [coherent weakly first countable spaces with a focal point](../content/theorems/alpha-weak-compact-test.md).
+For homogeneous witnesses in gaps 3 and 4 see the
+[leading-index construction](../content/families/leading-index-groups/index.md)
+following Deklan Webster's example for TBE-OP-4190. These examples
+have continuous multiplication. The group implications above require
+continuous inversion as well.
+
+### Numerical effect
+
+This comparison holds the base branch fixed. It starts after the initial
+nine rules at `a5d53e2f56` and ends at `f15032fcf3`, before integrating
+other work from `main`. These are **raw ZFC upper bounds** on the 273
+counted properties. An assignment must extend to the uncounted
+coordinates. The count includes all the implications in the change,
+including those on covering properties, separation, compact subsets and
+homotopy that constrain a band without mentioning its α-properties.
+
+| Band | Initial audit | Further implications | Removed |
+|---|---:|---:|---:|
+| $\alpha_1$ | 163,558,202,028,213,803 | 157,799,233,208,587,450 | 5,758,968,819,626,353 |
+| $\alpha_{1.5}\setminus\alpha_1$ | 144,363,325,613,052,815 | 140,914,280,560,111,416 | 3,449,045,052,941,399 |
+| $\alpha_2\setminus\alpha_{1.5}$ | 144,363,530,538,528,496 | 140,936,254,659,643,714 | 3,427,275,878,884,782 |
+| $\alpha_3\setminus\alpha_2$ | 144,363,530,538,528,496 | 140,936,254,659,643,714 | 3,427,275,878,884,782 |
+| $\alpha_4\setminus\alpha_3$ | 144,363,530,538,528,496 | 140,933,013,296,239,706 | 3,430,517,242,288,790 |
+| $\neg\alpha_4$ | 147,446,195,143,973,885 | 144,233,944,715,403,152 | 3,212,250,428,570,733 |
+| **Total** | **888,458,314,400,825,991** | **865,752,981,099,629,152** | **22,705,333,301,196,839** |
+
+The four gaps account for **13,734,114,052,999,753** of the exclusions.
+The reduction is **2.56%** of the initial total. On the 130 main
+coordinates the corresponding total fell from 20,414,781,558,159 to
+19,973,735,192,397. Only the last three α-properties are visible there.
+
+Fix the five α-coordinates and compare the allowed assignments to the
+other 268 counted properties by SAT. **Gaps 2 and 3 still have identical
+sets of assignments.** Gap 1 gives a proper subset of this common set.
+Gap 4 is incomparable with it in both directions, despite a difference
+of only 3,241,363,404,008 in their sizes. The same inclusion pattern
+holds after integrating `dffd78b28e`. These comparisons concern the
+known implications. They give no way to change an actual space from
+one gap to another.
+
+### Reproduction
+
+Run `uv run --with pyganak python notes/alpha-gaps.py` for the
+inclusions. Use `--main` for the main projection, `--count` for all
+six bands on the full projection, or `--witnesses` to list the named
+examples. To compare historical revisions, use the same copy of the
+[script](alpha-gaps.py) in each checkout, with that checkout's content
+and Python package. The reproduction instructions at the end refer
+to the original version of the script.
+
+The audit eliminates uncounted coordinates by resolution, testing
+redundancy by SAT. It checks inclusion by asking whether a model of
+one residual formula falsifies any clause of the other. For equal
+residual formulas, changing the fixed α-coordinates is a bijection.
+The full count uses the repository's split model counter on the
+projected clauses. Equivalently, at each step one can count assignments
+satisfying the earlier theory and violating at least one added clause.
+A fresh variable equivalent to the violation of each clause has a
+unique value for every assignment, so this also counts each loss once.
+
+## Initial audit at `a5d53e2f56`
+
+The remainder of this note records the initial comparison against
+`90801d0030`. Its symmetry conclusions and counts apply to that pair
+of revisions.
+
 The four intermediate cases account for **65.0% of the raw ZFC upper bound**
 on the 273 counted properties. The restrictions below remove about 0.0054%
 of the total. The large unresolved contribution comes from the theory
@@ -13,7 +134,7 @@ $\alpha_1\Rightarrow\alpha_{1.5}\Rightarrow\alpha_2\Rightarrow\alpha_3\Rightarro
 A gap means the property on the right holds and the one on the left fails.
 The comparison below uses the theory at `90801d0030` as the baseline.
 
-## A test for each gap
+### A test for each gap
 
 Use countably infinite sets $S_n$ converging to the same point $x$.
 They can be taken pairwise disjoint in **all four** tests. Write
@@ -55,7 +176,7 @@ The [countable Fréchet test](../content/theorems/alpha-countable-frechet-test.m
 explains why small spaces suffice to separate the properties. It
 changes the topology, so it need not preserve unrelated properties.
 
-## Restrictions and ways of constructing examples
+### Restrictions and ways of constructing examples
 
 * **First gap.** A [compatible group structure](../content/theorems/alpha-1-5-group-implies-alpha-1.md)
   rules it out, with no separation hypothesis. This uses the perturbation
@@ -85,8 +206,8 @@ changes the topology, so it need not preserve unrelated properties.
   Multiplication by any nonempty $\alpha_3$ space preserves this gap
   exactly. An example obtained by one-point compactification must lack
   compact neighbourhoods somewhere in the original space or fail
-  submetrizability there. These tests leave the square of a general
-  fourth-gap space undecided.
+  submetrizability there. The [square counterexample](../content/theorems/alpha-4-square-failure.md)
+  in the later comparison shows that $\alpha_4$ can be lost.
 
 See also the [formal product consequences](../lean/TopologyByExample/Theorems/AlphaGapProducts.lean).
 
@@ -107,10 +228,10 @@ the first two gaps are empty. Under $\mathfrak b=\aleph_1$
 [dyadic spaces](../content/theorems/bounding-aleph-one-dyadic-alpha-4.md)
 cannot be in any gap. The two restrictions use different hypotheses.
 
-## Named examples
+### Named examples
 
-These are the named spaces with both adjacent values certified after
-the changes. The table omits examples known only to separate
+The following named spaces had both adjacent values certified at
+`a5d53e2f56`. The table omits examples known only to separate
 nonadjacent levels and expressions built from several spaces.
 
 | Gap | ZFC | Under CH |
@@ -120,7 +241,7 @@ nonadjacent levels and expressions built from several spaces.
 | $\alpha_3\land\neg\alpha_2$ | [Increasing words](../content/spaces/increasing-word-tree/index.md), [compactified branch Ψ-space](../content/spaces/compact-psi-full-tree/index.md) | [Matrix](../content/spaces/matrix-alpha-3/index.md) |
 | $\alpha_4\land\neg\alpha_3$ | [Labelled almost-disjoint family](../content/spaces/labelled-almost-disjoint-space/index.md), [labelled closed sets](../content/spaces/labelled-closed-sets/index.md), [punctured van Douwen space](../content/spaces/punctured-van-douwen/index.md) | [Matrix](../content/spaces/matrix-alpha-4/index.md) |
 
-## Counting the room left by the theory
+### Counting the room left by the theory
 
 An assignment here satisfies the checked implication clauses after
 existentially eliminating the uncounted properties. Existence of a
@@ -182,7 +303,7 @@ is zero. Each gap thus loses 9,276,061,177,015 assignments, going from
 101,709,883,789,615,382 to 101,700,607,728,438,367 across contexts.
 These losses do not add to the ZFC loss above.
 
-A substantial remaining opportunity is to distinguish the last two gaps
+At this stage the main opportunity was to distinguish the last two gaps
 on the counted coordinates. Any further consequence just of
 $\alpha_4\land\neg\alpha_1$ acts on all four bands at once. The
 [sequences and compact covers study](../content/slices/sequences-and-k-covers.md)
@@ -193,13 +314,14 @@ The game argument uses two properties outside this list, Hausdorffness
 and $G_\delta$ points. For a fourth-gap example, the simultaneous selections
 above give a more specific test to use on proposed constructions.
 
-## Reproduction
+### Reproduction
 
-From the repository root run `uv run --with pyganak python notes/alpha-gaps.py --witnesses --gains`.
+From the repository root at `a5d53e2f56` run
+`uv run --with pyganak python notes/alpha-gaps.py --witnesses --gains`.
 Add `--count` to count the large bands from scratch. Use `--main` for the
 130 main coordinates, `--study` for the twenty-property study and
 `--conditional` for the last two gaps across axiom contexts.
-[The audit](alpha-gaps.py) omits the nine implication and transfer
+The original audit omits the nine implication and transfer
 records in this batch for its baseline, then reloads the full content.
 It eliminates uncounted variables by resolution, dropping only clauses
 already implied by those retained. It checks both inclusions by SAT
