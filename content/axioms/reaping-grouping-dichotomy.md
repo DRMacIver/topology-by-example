@@ -5,7 +5,7 @@ consistency: 'Consistent relative to the existence of a supercompact cardinal, b
 references:
 - source: raghavan-todorcevic-2013-dichotomies
   locator: 'Proof of Theorem 43, pp. 20–21'
-  note: 'consistency by the same iteration scheme, using Miller forcing for the real-adding stages in place of Laver forcing. The joint assertion uses the preservation results below.'
+  note: 'consistency via a related countable support iteration. The joint assertion uses the preservation results below and a forcing axiom restricted to orders preserving one P-point.'
 - source: goldstern-judah-shelah-1993-strong-measure-zero
   locator: 'Definition 1.4 and Lemma 1.5, p. 1328'
   note: 'Properness of Miller forcing and preservation of P-points at successor stages.'
@@ -31,3 +31,7 @@ holds on every set.
   upper bound modulo finite sets. Either some uncountable subset of $X$
   has all its countable subsets in $\mathcal I$, or $X$ is a countable
   union of sets meeting each member of $\mathcal I$ in a finite set.
+
+A [model of all three assertions](../theorems/reaping-grouping-dichotomy-model.md)
+is obtained from a supercompact cardinal by preserving a single
+$P$-point through a proper forcing iteration.

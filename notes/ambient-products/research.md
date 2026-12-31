@@ -68,58 +68,49 @@ first factor to be strongly connected. For the last two, the obstruction
 is basic disconnectedness of the second factor. The script uses the
 catalogue's operator clauses throughout.
 
-## Interleaving the dichotomy and Miller forcing
+## A joint forcing certificate
 
-[Reaping, grouping and the dichotomy](../../content/axioms/reaping-grouping-dichotomy.md)
-are needed in a single extension. The topological implication is
-[checked with this joint hypothesis](../../content/theorems/reaping-grouping-dichotomy-markov.md).
-Here is the relative consistency argument by combining the cited
-iteration and preservation results. This is an application of their
-proofs. The precise joint statement is not the conclusion of Theorem 43,
-and this calculation does not supply a formal forcing certificate.
+The [joint model](../../content/theorems/reaping-grouping-dichotomy-model.md)
+supplies all three hypotheses of the
+[Markov Menger implication](../../content/theorems/reaping-grouping-dichotomy-markov.md).
+The iteration underlying the proof of Theorem 43 of
+[Raghavan and Todorčević](https://arxiv.org/abs/1305.5783v1) suggested
+the construction. The joint statement needs an additional argument.
 
-Use the iteration in the [proof of Theorem 43 of Raghavan and
-Todorčević](https://arxiv.org/abs/1305.5783v1), starting with CH and
-a supercompact $\kappa$ with a Laver function. The proof uses proper
-posets adding no reals for the individual $P$-ideals. Keep these
-stages, replacing the real-adding forcing by Miller forcing. Reserve
-the ordinals of ground-model cofinality $\omega_1$ for Miller forcing.
-This restriction leaves the Laver bookkeeping argument unchanged.
-In the supercompactness embedding, $\kappa$ itself is regular above
-$\omega_1$ in the target before forcing, so stage $\kappa$ is available
-for the guessed ideal. The required hypotheses at the other stages
-are properness, countable supports and initial segments of size below
-$\kappa$ using names in $V_\kappa$. These are as in the cited argument.
-The dichotomy follows by the same argument. In particular we have
-no use for the additional Laver property that gives the cofinality
-calculation there.
+Starting with a countable transitive model with a supercompact cardinal,
+first force diamond and fix a $P$-point in the resulting model of CH.
+Use the supercompact iteration to obtain a forcing axiom for proper
+orders preserving generation of a $P$-point by that fixed family.
+This yields a small reaping family. Apply the axiom to Miller forcing
+for grouping, and to the totally proper ideal forcing for the dichotomy.
+Both applications take place in the same model.
 
-For reaping take a ground-model $P$-point, which exists by CH. The
-stages adding no reals leave its generated filter a $P$-point, since
-countable sequences of subsets of $\mathbb N$ are coded by reals.
-At the Miller stages use Lemma 1.5 of Goldstern, Judah and Shelah,
-and at all limits use Lemma 3.2 and Theorem 4.1 of Blass and Shelah.
-Thus the original $\aleph_1$ members still generate an ultrafilter.
-They reap every subset of $\mathbb N$.
+The [certificate](../../lean/TopologyByExample/Axioms/Independence/ReapingGroupingDichotomy.lean)
+gives a first-order sentence, its agreement in the universe with
+the three hypotheses, and the model construction relative to a
+supercompact. In particular the ideal quantifier ranges over
+arbitrary sets.
 
-For grouping use the [reflection and tree argument for the Miller
-model](../../content/theorems/miller-model.md). The proper iteration
-has the $\kappa$ chain condition, $\kappa$ stays regular, and each
-initial segment adds fewer than $\kappa$ reals. The last bound follows
-by counting names below $\kappa$ in the ground model. Given at most
-$\aleph_1$ families in the extension, close under choices of interval
-witnesses and conditions forcing membership for the functions in
-each initial segment. This gives a club below $\kappa$. Choose a point
-$\alpha$ of this club of cofinality $\omega_1$. It has ground-model
-cofinality $\omega_1$ as well, since we may take it to be the supremum of
-a ground-model increasing sequence of length $\omega_1$ in a ground-model
-subclub, using the chain condition. Every real present at $\alpha$ occurs
-earlier. For each family, the old names whose membership is forced by
-an initial condition in the generic give a subfamily in the stage
-$\alpha$ model witnessing the interval condition there. The strict
-record values of the Miller real added at $\alpha$ give the required
-infinite set by the tree argument, and almost inclusion is absolute
-to the rest of the iteration.
+## Selecting points from a countable set
+
+For a point in the closure of a countable set enumerate that set without
+repetitions. Its subsets whose closure misses the point form an ideal on
+the integers. In a $T_1$ space the ideal contains the finite sets. A
+failure of the Pytkeev property makes it $\omega$-hitting. Countable
+strong fan tightness gives positive selections, one point per positive
+set in an arbitrary sequence. The
+[block argument](../../content/theorems/schreier-strong-fan-pytkeev.md)
+uses these selections twice. The first use, when the ideal fails to
+capture certain tests on finite blocks, allows restriction to a positive
+set with arbitrarily large gaps. The second contradicts a bound on the
+possible growth of positive selections.
+
+Unlike the two principles considered in the comparison counts below,
+the [Schreier set principles](../../content/axioms/schreier-principles.md)
+have a [formal forcing argument](../../content/theorems/schreier-laver-model.md)
+using the Laver iteration. The implication concerns one model. In
+particular, the counts do not identify countable strong fan tightness
+and the Pytkeev property in ZFC.
 
 ## Counting complete assignments
 
@@ -127,8 +118,10 @@ The catalogue snapshot of the all-properties scope records
 427,587,579,247,780,475 candidates that survive all recorded conditional
 tests. Of these, the 121 signs select 343,022,031,909,038,842, about
 80.22%. The following counts keep the original coordinates and signs
-fixed. The last line omits the extra partition principle to isolate the
-part of the calculation that does not use its cited consistency result.
+fixed. The comparison runs omit the continuum partition and reaping
+grouping principles to measure their contribution to the reduction.
+From the Laver calculation onwards both runs retain the Schreier
+principles and their checked model.
 
 | Revision and scope | Surviving candidates | Cumulative exclusions | Fraction excluded |
 | --- | ---: | ---: | ---: |
@@ -139,6 +132,14 @@ part of the calculation that does not use its cited consistency result.
 | `6d26d42c0c` omitting `continuum-partition` | 317,111,254,748,811,790 | 25,910,777,160,227,052 | 7.5537% |
 | `cfdc322e4f` | 304,007,588,983,722,598 | 39,014,442,925,316,244 | 11.3737% |
 | `48e6892e90` | 301,458,648,590,112,032 | 41,563,383,318,926,810 | 12.1168% |
+| `31e764fba5` | 291,084,625,097,671,296 | 51,937,406,811,367,546 | 15.1411% |
+| `31e764fba5` omitting both additional principles | 310,113,053,471,917,890 | 32,908,978,437,120,952 | 9.5938% |
+| `66d8aa4ef4` | 286,882,583,768,591,756 | 56,139,448,140,447,086 | 16.3661% |
+| `a390949844` | 276,929,846,438,038,198 | 66,092,185,471,000,644 | 19.2676% |
+| `a390949844` omitting both additional principles | 299,009,542,719,522,662 | 44,012,489,189,516,180 | 12.8308% |
+| `52469316b2` | 265,600,465,522,742,774 | 77,421,566,386,296,068 | 22.5704% |
+| `70855c0ec0` | 264,348,434,237,289,258 | 78,673,597,671,749,584 | 22.9354% |
+| `70855c0ec0` omitting both additional principles | 285,562,684,290,186,230 | 57,459,347,618,852,612 | 16.7509% |
 
 For each revision, run the current [counting program](count.py) with
 the repository root of that revision as the working directory. Keep
@@ -147,6 +148,7 @@ the repository root of that revision as the working directory. Keep
 ~~~sh
 uv run python notes/ambient-products/count.py
 uv run python notes/ambient-products/count.py --omit continuum-partition
+uv run python notes/ambient-products/count.py --omit continuum-partition --omit reaping-grouping-dichotomy
 ~~~
 
 The conditional count tests the existence of an extension to the
