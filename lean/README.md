@@ -5344,6 +5344,10 @@ Ramsey selection and has a version for subgroups of products of circles.
 space to prove that countably compact subsets are finite in a Rothberger space
 without injective convergent sequences.
 
+`Theorems/AlphaOneExact*` characterizes KC, strong KC and sequential compactness
+at infinity. In particular the one-point compactification is KC exactly when
+the original space is a KC $k_1$-space.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
