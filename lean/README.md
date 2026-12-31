@@ -5295,6 +5295,11 @@ particular, α₁.₅ of the countable power is equivalent to α₁ of the space
 The matrix constructions in `AlphaProductsLabels` and `AlphaProductsStrongPower`
 separate preservation of Fréchet–Urysohn, α₄ and strong fan tightness in powers.
 
+`Theorems/PiCategory` gives a common generisation for each countable set in
+a hyperconnected space of second category with countable π-character. This
+forces the indiscrete topology under R₀ and a generic point under either
+separability or well-filteredness.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
