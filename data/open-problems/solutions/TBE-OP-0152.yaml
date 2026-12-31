@@ -30,3 +30,8 @@ awards:
       The oscillating support construction uses Moore’s oscillations to match finite patterns
       above a countable rank. The space is hereditarily Lindelöf and the diagonal
       neighbourhood assignment has no closed discrete kernel.
+      Boaz Tsaban announced this ZFC existence result in arXiv:2609.08039v4
+      (15 December 2026), Announcement 6.1, using Moore’s colouring; the paper
+      includes an outline, not the full proof. The checked oscillating-support
+      construction establishes that statement. It does not establish the
+      additional countable-power conclusion of Announcement 6.2.

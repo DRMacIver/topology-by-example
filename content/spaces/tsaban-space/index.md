@@ -11,7 +11,7 @@ lean:
   type: TopologyByExample.TsabanSpace
   module: TopologyByExample.Spaces.TsabanDSpace
 references:
-  - {source: tsaban-2026-d-space, locator: "Theorem 1.1, Sections 2–3", note: "the construction"}
+  - {source: tsaban-2026-d-space, locator: "Theorem 1.1, Sections 2–3", note: "the historical CH construction in version 3; the ZFC constructions in version 4 are different"}
 forms:
   subject: Tsaban's space
 ---
