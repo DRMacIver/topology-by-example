@@ -194,6 +194,26 @@ same conclusion without a winning strategy for the second player. For
 spaces of countable spread this gives separability in countable dimension
 and countable π-weight under semiregularity or quasi-regularity.
 
+## Playing against prescribed sets
+
+A winning Menger strategy and a $G_\delta$-diagonal give a countable
+family of closed sets separating ordered pairs. A filter argument
+using this family gives
+[hereditary Lindelöfness](../../content/theorems/strategic-diagonal-hereditarily-lindelof.md).
+To [count the open sets](../../content/theorems/strategic-diagonal-open-sets.md)
+close the family under finite intersections. Given an open set $U$,
+record the labels $N$ for which the second player can be made to
+select sets with union in $U\cup(X\setminus N)$. Pick one such move
+for each label and repeat after that move. A point belongs to $U$ if
+and only if there is a branch on which every label contains that point.
+
+The [Hurewicz argument](../../content/theorems/hurewicz-finite-dense-region.md)
+uses a sequence of covers, one for each test open set, with repetitions.
+Second category gives a nonempty open set in the closures of the finite
+selections at all late stages. In a paracompact space this leads to a
+compact neighbourhood if there is a countable π-base or, under PFA,
+if the space has countable spread.
+
 ## Counting complete assignments
 
 The catalogue snapshot of the all-properties scope records
@@ -227,6 +247,7 @@ principles and their checked model.
 | `3341a37f1e` | 237,243,999,060,208,162 | 105,778,032,848,830,680 | 30.8371% |
 | `5550c5884d` | 232,799,446,833,980,638 | 110,222,585,075,058,204 | 32.1328% |
 | `600dc512f0` | 231,763,325,496,521,006 | 111,258,706,412,517,836 | 32.4349% |
+| `dced858201` | 230,013,407,596,028,302 | 113,008,624,313,010,540 | 32.9450% |
 
 For each revision, run the current [counting program](count.py) with
 the repository root of that revision as the working directory. Keep
