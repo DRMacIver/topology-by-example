@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.Definability.Choice
-public import TopologyByExample.Forcing.Examples.LargeMAModel
+public import TopologyByExample.Forcing.MartinAxiom.LargeContinuum
 public import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
@@ -15,7 +15,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 # Cohen reals of the large-continuum iteration stay splitting
 
 We work in the ground model of the finite-support iteration of length `ℵ_{ω+1}` of
-`TopologyByExample.Forcing.Examples.LargeMAModel`. A name for a set of natural numbers is given by
+`Forcing.MartinAxiom.LargeContinuum`. A name for a set of natural numbers is given by
 a set `X` of pairs `(m, t)`, where the condition `t` puts `m` into the set. A condition is good for
 the stage `ξ` if it forces that the set is infinite and avoids the set of the numbers which a fixed
 relation `W` relates to the generic value at `ξ`.
