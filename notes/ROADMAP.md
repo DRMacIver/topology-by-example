@@ -18,7 +18,7 @@ the current gaps and the commands for checking the model claims.
 
 The [guide](forcing/boolean/README.md) describes the Boolean completions of the library, and
 [another note](forcing/boolean/rodrigues.md) the arguments adapted from Vinicius de Oliveira Rodrigues.
-The first two items below are proved. The third is open.
+Lean checks the density estimate, the capture theorems and the coverage of the model search.
 
 1. **The density of a finite-support iteration.** [Theorem 16.4.12](forcing/boolean/rodrigues.md#how-large-a-dense-presentation-is-needed)
    is proved in [`FSFrame.dense_bound_of_size`](../lean/TopologyByExample/Forcing/Iteration/FiniteSupport/Density.lean).
@@ -36,10 +36,18 @@ The first two items below are proved. The third is open.
 3. **Searching for forcing models.** The [constructor search](forcing/boolean/search.md) records ground
    hypotheses, witnesses, preservation, limit arguments and available density and symmetry results.
    [Coverage](../lean/TopologyByExample/Forcing/UniverseSpectrum/Search/Coverage.lean) proves that the search
-   from GCH and a binary Souslin tree finds every matching profile among the 101. With the usual Cohen constructor hidden, Lean checks a
+   from GCH and a binary Souslin tree finds every matching profile among the 101. With the usual
+   Cohen constructor hidden, Lean checks a
    [four-step reconstruction](../lean/TopologyByExample/Forcing/UniverseSpectrum/Search/Random.lean).
    The [test for names](../lean/TopologyByExample/Forcing/UniverseSpectrum/Search/Named.lean) uses dense
    homogeneity to restrict the profiles and a joint Boolean meet to keep the requests on one run.
+
+### Shared forcing arguments
+
+The [library guide](forcing/library-follow-ups.md) records the follow-ups to the overhaul.
+It links the common tree measure and finite-support arguments, the uniform forcing formula
+and selector, the shared limit argument for labelled fusion, and the countable-closure
+and model constructions. It also lists where to find the shared definitions and lemmas.
 
 ## Algebraic topology, 27 December
 
