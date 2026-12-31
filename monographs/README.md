@@ -14,11 +14,13 @@ series build tooling (`build.py`) for the *Topology by Example* monographs.
   - **Volume 3:** `03-finite-t0-spaces/` —
     *Topology by Example 3: Finite T0 Spaces*.
   - **Volume 4** is [*Cardinal Functions of Topological Spaces*](04-cardinal-functions/).
+  - **Volume 5:** `05-set-theoretic-universes-for-topology/` —
+    *Topology by Example 5: Set-Theoretic Universes for Topology* (subsuming
+    and replacing the former companion work *Set Theory by Example*).
 - `monographs/companions/<slug>/` — standalone companion monographs
   (`status: companion`, no `volume` field) providing shared mathematical
-  foundations for the series.
-  - **Companion Work:** `companions/set-theory-by-example/` —
-    *Set Theory by Example*.
+  foundations for the series (currently empty since *Set Theory by Example*
+  was subsumed into Volume 5).
 - `monographs/wip/<slug>/` — unnumbered work-in-progress monographs
   (`status: wip`, no `volume` field). WIP monographs are still versioned and
   dated, but are expected to be split, merged, or deprecated as work evolves

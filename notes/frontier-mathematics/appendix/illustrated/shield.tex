@@ -1,0 +1,167 @@
+\def\notetitle{The first difference between two trees}
+\def\shorttitle{Samples and moments}
+\def\subject{Metric trees with identical low moments at all sample sizes and an exact first difference}
+\input{form.tex}
+\newcommand{\fig}[1]{\par\begin{center}\includegraphics[width=.99\linewidth]{sh-#1.pdf}\end{center}}
+\newcommand{\captionnote}[1]{{\small\color{mute}#1\par}}
+\newcommand{\dd}{\,d}
+\newcommand{\MM}{\mathcal M}
+\pdfbookmark[0]{The first difference between two trees}{intro}
+{\fontsize{23}{27}\selectfont\bfseries The first difference between two trees}\par
+
+From a finite metric tree choose $n$ independent points with uniform length law. On these points take a minimum spanning tree, paying the original path distance for each link. Call the cost $M_n$. Extra junctions are forbidden.
+
+\fig{main}
+\captionnote{Each segment between consecutive dots counts as one unit. Hollow dots mark subdivisions. The central link joins two sites. Each site holds two branches, in green or copper. The trees have 25 unit edges apiece.}
+
+At one, two or three samples, even the \emph{full labelled distance matrix} has the same distribution on these two trees. Take as many more samples as you like. The mean and variance of the cost still agree. Yet at four samples,
+\[
+                \mathbb E_{\rm I} M_4^3-\mathbb E_{\rm II} M_4^3
+                    =-\frac{576}{390625}.
+\]
+
+\itemhead{The general question}
+Do the separate laws of $M_n$ over all $n$ determine the tree up to isometry? This remains undecided here. The examples in this note make the first unequal sample size and the first unequal moment order simultaneously large. We calculate both exactly. The essential trick is to use long stems, so that every branch connects to the rest of the sample through a single point.
+
+\newsect{1}{An exact threshold}
+Let $m\ge1$ be a power of two. Write
+\[
+                       N=\frac{28m^2-18m-1}{3}.
+\]
+\itemhead{Claim}
+There are two trees of degree at most three, each consisting of $N$ unit edges, with the following properties.
+
+\begin{itemize}
+\item For $n<2m$ the full labelled distance matrices of the samples have identical laws.
+\item For \emph{every} $n$ the moments of $M_n$ agree through order $2m-2$.
+\item At the first exceptional size and order,
+\[
+   \mathbb E_{\rm I} M_{2m}^{2m-1}-\mathbb E_{\rm II} M_{2m}^{2m-1}
+       =-\frac{(2m)!\,(2m-1)!\,4^{m-1}}{N^{2m}}.                    \tag{1}
+\]
+\end{itemize}
+In particular the trees are nonisometric. Vertices of degree two may be suppressed to give trees with positive integer lengths.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}r@{\qquad}r@{\qquad}r@{\qquad}r@{}}
+$m$ & Length & First sample size & First moment order\\ \hline
+1&3&2&1\\
+2&25&4&3\\
+4&125&8&7\\
+8&549&16&15\\
+16&2293&32&31
+\end{tabular}
+\end{center}
+
+\itemhead{A joint version}
+In any finite labelled sample, mark $b$ labels. Evaluate a bounded Borel function of the matrix on just those labels and multiply it by $a$ costs. Each cost uses an arbitrary nonempty subset of \emph{all} the labels, allowing overlaps and repetitions. The two expectations agree when
+\[
+                   a+b<2m-\mathbf1_{\{b=0\}}.                       \tag{2}
+\]
+This includes the first two assertions. We use (2) to make the induction work. Costs of zero or one point are set equal to zero.
+\newsect{2}{The branches}
+
+Start with two branches $A_1,B_1$. Both have a root, a stem of length two ending in a fork, and two unit arms from there to two \emph{sites}. Give the first branch two terminal unit edges at the first site and none at the second. In the second branch put one such edge at each site.
+\fig{base}
+
+Each branch has length six and height four, where height is the largest distance to the root. The two length measures give exactly the same distribution of radii from the root.
+
+\itemhead{Doubling}
+To make $A_{2m},B_{2m}$ use a new stem, fork and unit arms. Attach two branches at each site, by the roots. Each of the four positions is called a slot.
+\[
+\begin{aligned}
+              A_{2m}&=(A_m,A_m\mid B_m,B_m),\\
+              B_{2m}&=(A_m,B_m\mid A_m,B_m).
+\end{aligned}
+\]
+The bar separates the two sites. Make the new stem length $1+H_m$, where $H_m$ is the common height at index $m$. Thus $H_{2m}=2(1+H_m)$, and total length satisfies $L_{2m}=4L_m+H_m+3$. In particular
+\[
+             H_m=6m-2,\qquad L_m=(28m^2-9m-1)/3 .
+\]
+The distributions of radii still agree. The stem now has exactly half the height.
+
+\itemhead{The last step}
+When the desired index is reached, remove its stem, suppress its fork and shorten the resulting edge between sites to one unit. Take its midpoint as root. Call these the \emph{finished} trees. At $m=1$ these are the three-arm star and the interval of length three. At every subsequent $m$ the length is $4L_{m/2}+1=N$. The branches attached at the sites retain their long stems.
+\newsect{3}{Only one point connects outside}
+
+Inside an unfinished branch take any nonempty part of the sample. Let its \emph{representative} be the point of smallest radius, say $x$. Minimizers are unique almost surely. If another point has radius $y$, the paths to the root share length at least $\min(x,H_m/2)\ge x/2$. The two points therefore have distance at most $x+y-2(x/2)=y$.
+
+\fig{cut}
+\captionnote{The representative is green. Distances to any external point go through the root. The dashed edge is longer than both solid edges in the triangle.}
+
+Take any external sample point. Its distance from the point of radius $y$ is strictly greater than $y$ almost surely, and strictly greater than its distance from the representative. Thus every external link from a nonrepresentative is the unique longest edge in a triangle. Such an edge cannot belong to any minimum tree.
+
+\itemhead{Splitting the cost}
+Consider the four slots in one doubling. The points in each occupied slot must be internally connected, since only their representative can link outside. The total cost is the sum of the internal costs and one more cost computed on
+\begin{itemize}
+\item the representatives of the occupied slots, and
+\item any samples on the new edges.
+\end{itemize}
+Indeed any such trees fit together, and replacing any one with a cheaper tree improves the result. The extra cost depends on slot positions, radii and the samples on new edges. No distances internal to a slot are required for it.
+
+This applies to each selected subset of labels separately, even when the representatives differ for different subsets. It is immaterial whether the final step uses the long stem or the single connecting edge.
+\newsect{4}{Why a difference needs two slots}
+
+Strengthen (2) by giving the test function \emph{every} labelled radius from the root as well as the matrix on the $b$ marked labels. For $m=1$ only $a=0$ and $b\le1$ are required. These tests use just radii, which have the same law on the two branches, also after finishing.
+
+For a doubling integrate with unnormalized length. Allocate the full set of labels to the four slots and to the new edges. For every list of labels let $P,Q$ be the measures of the rooted distance data in an $A_m,B_m$ slot. Use mass one on the empty list. All calculations use only these data and positions on the new edges.
+
+The integral summed over allocations is multilinear in the four families of measures. Swapping the sites or the slots at either site preserves it. Put $\Delta=P-Q$. Substituting $P=Q+\Delta$ leaves just two terms in the difference of the two integrals,
+\[
+        (\Delta,\Delta\mid Q,Q)-(\Delta,Q\mid\Delta,Q).               \tag{3}
+\]
+Indeed terms with no difference or a single difference cancel by symmetry.
+\fig{group}
+
+For each allocation expand all costs as on the previous page. Suppose a difference slot holds $b_i$ marked labels and $a_i$ factors are assigned to its internal costs. Fixing everything else, the test uses just these costs, the $b_i$-point matrix and all its radii. Cross distances use only radii within the slot. By induction a term vanishes unless in \emph{both} difference slots
+\[
+                        a_i+b_i\ge2m-\mathbf1_{\{b_i=0\}}.
+\]
+\newsect{5}{What the remaining terms can see}
+
+For the new index assume $a+b<4m-\mathbf1_{\{b=0\}}$. There are three cases.
+
+\itemhead{Both difference slots contain marks}
+Each requires at least $2m$ in the preceding count, so no term survives.
+
+\itemhead{Just one contains marks}
+The two slots together need at least $4m-1$. There is no spare count. All marks are in one slot and every cost is internal to one of the two difference slots.
+
+\itemhead{Neither contains marks}
+The two slots need at least $4m-2$ internal costs. This leaves room for at most one mark and no extra costs. In particular if $b=0$, then $a<4m-1$.
+
+In each surviving term all cost factors are internal to difference slots. No tested distances between slots, or from a slot to a new edge, can occur. Interchange slots two and three in the sum over allocations in (3), carrying their labels and internal cost choices along. This pairs all surviving terms with opposite signs. Although the interchange can change distances between slots, it preserves every radius from the new root, since the sites are equally far from that root.
+
+This proves (2) for the doubled pair and its finished version. Divide by the common power of length to normalize.
+
+\itemhead{At the first exceptional size}
+Take $2m$ points. Form the difference of the two integrals over labelled samples with weight $\exp(sM_{2m})$, recording the minimum radius $x$. Use unnormalized length and divide by $(2m)!$. Denote the resulting signed measure by $f_m(s,\dd x)$. We shall use the same notation before and after finishing, with the last step specified.
+
+\fig{one}
+\captionnote{At index one only hits on different terminal edges matter. The distances $u,v$ from their sites add. In the second tree one must cross to the other site.}
+\newsect{6}{The first moment that differs}
+
+Let $d$ be the distance between the two sites and $h$ their common radius. For index one, $(d,h)=(2,3)$, or $(1,1/2)$ on finishing. Contributions with one terminal hit agree by symmetry of the earlier edges after integrating their samples. Two hits on one terminal give the same result for either terminal. Two hits on different terminals supply two orders, cancelling the divisor $2!$. Hence
+\[
+ f_1(s,\cdot)=(1-e^{ds})\int_{[0,1]^2}e^{s(u+v)}
+                     \delta_{h+\min(u,v)}\,\dd u\,\dd v .
+\]
+
+At a doubling use (3) again. A difference slot with fewer than $2m$ labels gives zero by the full rooted matrix law just established. Thus at $4m$ points the slots carrying differences receive exactly $2m$ each, leaving none elsewhere.
+
+Only the representatives can link the two slots. The extra cost is the sum of their radii $x,y$ for the first placement and $x+y+d$ for the second. All interleavings give the same minimum radius and cost. Using
+$\binom{4m}{2m}/(4m)!=1/((2m)!)^2$ gives
+\[
+ f_{2m}(s,\cdot)=(1-e^{ds})\iint e^{s(x+y)}
+          \delta_{h+\min(x,y)} f_m(s,\dd x) f_m(s,\dd y).
+\]
+Here $(d,h)=(2,2+H_m)$, or $(1,1/2)$ on finishing.
+
+\itemhead{Extracting the coefficient}
+Before finishing we obtain $2m-1$ copies of the factor $1-e^{2s}$. On finishing we replace just the last one by $1-e^s$. The total mass of the remaining integral is analytic in $s$ by boundedness, and equals one at zero, by induction. So the coefficient at order $2m-1$ in the finished mass is $-4^{m-1}$. Taking the derivative, removing the divisor and normalizing by $N^{2m}$ gives (1).
+
+The construction builds on the grouping argument in \emph{How long can two trees look alike?} and the calculation at the first exceptional size in its separate review.
+\disclosure
+\end{document}

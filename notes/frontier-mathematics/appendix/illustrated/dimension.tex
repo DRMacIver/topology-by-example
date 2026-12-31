@@ -1,0 +1,234 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{amsmath,amssymb,graphicx,xcolor,microtype}
+\usepackage[top=25mm,bottom=25mm,left=26mm,right=26mm,headheight=25pt,headsep=20pt,footskip=34pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{172C42}
+\definecolor{pool}{HTML}{006659}
+\definecolor{mute}{HTML}{535F6B}
+\definecolor{line}{HTML}{B6C9CB}
+\hypersetup{colorlinks=true,urlcolor=pool,linkcolor=pool,pdftitle={Dimension and Lipschitz free spaces},pdfauthor={Codex, under the direction of David R. MacIver},pdfsubject={Working note on an obstruction to linear embeddings}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{pool}\small\sffamily\bfseries INFORMAL RESEARCH NOTE}
+\fancyhead[R]{\color{mute}\small\sffamily Lipschitz free spaces\quad/\quad 30 December 2026}
+\fancyfoot[L]{\color{mute}\small\sffamily Informal argument\enspace $\cdot$ \enspace For mathematical review}
+\fancyfoot[R]{\color{ink}\sffamily\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .6pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parskip}{5.3pt plus 0.8pt minus 0.5pt}
+\setlength{\parindent}{0pt}
+\linespread{1.068}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\Lip}{\operatorname{Lip}_0}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\itemhead}[1]{\textbf{\color{pool}#1}\enspace}
+\newcommand{\sect}[2]{\pdfbookmark[1]{#2}{pg#1}{\color{pool}\sffamily\bfseries #1\quad}{\color{ink}\fontsize{19}{22}\selectfont\bfseries #2}\par\vspace{3pt}}
+\newcommand{\paper}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt plus 1pt minus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt minus 1pt}
+\pdfbookmark[1]{The question and the obstruction}{start}
+{\fontsize{25}{29}\selectfont\bfseries Dimension and Lipschitz free spaces\par}
+\vspace{3pt}
+{\color{pool}\fontsize{14}{17}\selectfont An obstruction to linear embeddings by directional oscillation\par}
+\vspace{9pt}
+\begin{minipage}[c]{.704\linewidth}
+Can the Lipschitz free space of the Sierpi\'nski carpet
+contain a complemented copy of the free space of the
+square? The proposed obstruction rules out even an
+uncomplemented copy. It also suggests an answer to the
+question about the plane and three-space discussed by
+Aliaga in \href{https://arxiv.org/abs/2612.39652v1}{\S1 after Theorem 1.5}.
+\end{minipage}\hfill
+\begin{minipage}[c]{.25\linewidth}\raggedleft
+\includegraphics[width=.90\linewidth]{carpet.pdf}
+\end{minipage}
+\par\vspace{4pt}
+\itemhead{Proposed theorem.}Let $X\subset\R^n$ be compact with positive Lebesgue measure.
+Let $K\subset\R^m$ be nonempty and closed. All distances are Euclidean and $m,n\ge1$.
+Suppose one of the following holds.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\setlength{\topsep}{1pt}
+\item $m<n$.
+\item $m=n$ and $K$ has Lebesgue measure zero.
+\item $m>n$ and almost every orthogonal projection of $K$ onto an $n$-plane has zero $n$-dimensional measure, using the invariant probability on the Grassmannian.
+\end{itemize}
+Then no bounded linear map $\F(X)\to\F(K)$ is bounded below.
+
+\itemhead{Consequences.}For $n>m$, the free space of $\R^n$ cannot embed linearly and isomorphically into that of $\R^m$. Restrict a putative embedding to the free space of the unit cube. The inclusion of a subspace induces an isometry of free spaces by real Lipschitz extension. In the other direction, inclusion of a coordinate plane has a contractive left inverse induced by coordinate projection.
+
+The carpet is the intersection of the closed sets obtained by successively removing open middle ninths. At step $r$ the remaining area is $(8/9)^r$. The second case therefore applies. The last case includes every closed $K$ of Hausdorff dimension less than $n$ in a higher-dimensional ambient space.
+
+\itemhead{Idea.}Represent the adjoint on smooth gradients by one matrix measure on $X\times\R^m$. A typical direction in $\R^n$ misses almost all the matrix ranges. Test with waves in that direction. Localization in the second variable forces the response into the very line that the ranges miss.
+
+\itemhead{Reading guide.}Pages 2--4 give the entire argument for $m<n$ using ordinary real and functional analysis. Page 5 treats null sets using structure theorems for measures satisfying differential equations. Page 6 records the inputs and limitations.
+
+\newpage
+\sect{1}{Directional derivatives on a compact set}
+
+For a pointed metric space $(Z,z_0)$ write $\Lip(Z)$ for real Lipschitz functions vanishing at $z_0$, with norm the Lipschitz constant. Complete the span of point mass differences $\delta_z-\delta_{z_0}$ under the norm
+\[
+ \|q\|=\sup_{\lip(f)\le1}|\langle q,f\rangle|.
+\]
+This is $\F(Z)$. Its dual is $\Lip(Z)$ isometrically. Indeed the distance function gives $\|\delta_z-\delta_w\|=d(z,w)$, so evaluation of a functional on the indicated differences yields just such a function. Every such function acts by the definition of the norm. A bounded sequence in $\Lip(Z)$ converging pointwise converges weak-star, by density of finite sums in the predual.
+
+\itemhead{Gradients.}For $f\in\Lip(X)$ take any Lipschitz extension to $\R^n$ and restrict its gradient to $X$, up to a Lebesgue null set. Denote this by $Df$. At a density point of $X$ where the difference of two extensions is differentiable its gradient must vanish. A nonzero derivative would give a cone of positive relative volume on which the difference is nonzero near the point. Thus $Df$ is well defined by Rademacher's theorem and the density theorem. It is linear and $\|Df\|_\infty\le\lip(f)$ by norm-preserving real extension. Write $D_bf=b\cdot Df$.
+
+\itemhead{Predual functionals.}For $a\in L^1(X)$ and $b\in\R^n$,
+\[
+ f\longmapsto\int_X a(x)D_bf(x)\,dx
+ \tag{1}
+\]
+belongs to $\F(X)$. First work on $\R^n$, using $a$ extended by zero. Approximate in $L^1$ by smooth compactly supported functions. The errors in functional norm are bounded by $|b|$ times the $L^1$ errors. For a smooth approximation, integration by parts gives a compactly supported signed measure of total mass zero. Such a measure belongs to the free space by discretizing on small cells, with error at most the largest diameter times its total variation.
+
+The resulting element of $\F(\R^n)$ annihilates all Lipschitz functions vanishing on $X$. Use a basepoint in $X$. The annihilator of the closed copy of $\F(X)$ in $\Lip(\R^n)$ consists precisely of these functions. Hahn--Banach therefore puts the element in that copy, proving (1).
+
+\itemhead{The test sequence.}For a unit vector $\theta$ and positive integers $j$, set
+\[
+ c_j(x)=\cos(j\theta\cdot x),\qquad
+ \gamma_j(f)=\int_X c_j(x)D_\theta f(x)\,dx .
+ \tag{2}
+\]
+These vectors in $\F(X)$ are weakly null by the Riemann--Lebesgue lemma. They have norm at most $|X|$. Testing on $j^{-1}\sin(j\theta\cdot x)$, with its basepoint value subtracted, gives
+\[
+ \liminf_{j\to\infty}\|\gamma_j\|\ \ge\
+ \lim_{j\to\infty}\int_X c_j(x)^2\,dx=\tfrac12|X|>0 .
+\]
+
+\newpage
+\sect{2}{One joint measure for the operator}
+
+Fix a bounded linear map $A\colon\F(X)\to\F(K)$. Write $T=A^*$ and choose $k_0\in K$. For $g\in C_c^\infty(\R^m)$ put
+\[
+ Pg=T\big((g-g(k_0))|_K\big),\qquad
+ \lip(Pg)\le\|T\|\|\nabla g\|_\infty.
+\]
+Use column gradients. There is a finite positive measure $\sigma$ on $X\times\R^m$ with first marginal bounded by $nm\|T\|\,dx$ on $X$, and a bounded Borel field $H$ of $n$ by $m$ matrices, such that for every such $g$ and Borel $E\subset X$
+\[
+ \int_E DPg(x)\,dx
+   = \int_{E\times\R^m} H(x,y)\nabla g(y)\,d\sigma(x,y).
+ \tag{3}
+\]
+
+\itemhead{Construction.}On finite sums $F(x,y)=\sum_s a_s(x)\nabla g_s(y)$, with $a_s$ continuous on $X$, set
+\[
+ L_i(F)=\int_X \sum_s a_s(x)D_{e_i}Pg_s(x)\,dx .
+\]
+For each fixed real vector $(t_s)$, the gradient bound for $P$ gives
+\[
+ \left|\sum_s t_sD_{e_i}Pg_s(x)\right|
+  \le \|T\|\sup_y\left|\sum_s t_s\nabla g_s(y)\right|
+ \quad\text{for almost every }x\in X .
+\]
+First use rational vectors, then continuity in this finite list of scalars. Outside a single null set for this list of functions we may take $t_s=a_s(x)$. This proves well-definedness and the estimate
+\[
+ |L_i(F)|\le\|T\|\int_X\sup_y|F(x,y)|\,dx .
+\]
+
+Extend with that bound to $C_0(X\times\R^m,\R^m)$ by Hahn--Banach. The bound implies continuity in the supremum norm. By Riesz representation there are finite signed coordinate measures $M_{ik}$. For $a\in C(X)$ nonnegative, test against $e_k a(x)q(x,y)$ and take the supremum over $q\in C_0$ with $|q|\le1$. This gives $\int a(x)\,d|M_{ik}|\le\|T\|\int_X a\,dx$. Put
+\[
+ M=(M_{ik}),\qquad \sigma=\sum_{i,k}|M_{ik}|,\qquad H=dM/d\sigma .
+\]
+Testing with continuous coefficients of $x$ and using uniqueness of measures proves (3), also for bounded Borel weights in place of the indicator of $E$.
+
+\itemhead{Choice of direction.}On $X\times K$ we will have $\rank H<n$ almost everywhere for $\sigma$. This is automatic if $m<n$ and proved on page 5 otherwise. Choose a unit $\theta$ lying outside $\operatorname{range}H$ at almost every such pair. Almost every direction works by Fubini. A proper subspace meets the sphere in a null set, and membership amounts to equality of ranks before and after adjoining the column $\theta$.
+
+\newpage
+\sect{3}{Why the response must vanish}
+
+For the direction just chosen we claim $\|A\gamma_j\|\to0$. Take any sequence of smooth compactly supported $g_j$ on $\R^m$ with uniformly bounded Lipschitz constants and bounded $g_j(k_0)$. We will show
+\[
+ \int_X c_j(x) DPg_j(x)\,dx\longrightarrow 0.
+ \tag{4}
+\]
+From any subsequence extract a further one such that $g_j$ converges locally uniformly and
+\[
+ c_j(x)\nabla g_j(y)\ \overset{*}{\rightharpoonup}\ V(x,y)
+ \quad\text{in }L^\infty(\sigma,\R^m).
+\]
+This uses Arzel\`a--Ascoli and separability of $L^1(\sigma)$. Take any $u\in C_c^\infty(\R^m)$ and $a\in C(X)$. On this same subsequence (3) gives
+\[
+ \lim_j\int_X a c_j D P(ug_j)\,dx
+ =\int_{X\times\R^m} a(x)u(y) H(x,y)V(x,y)\,d\sigma(x,y).
+ \tag{5}
+\]
+Indeed $g_j\nabla u$ converges uniformly. The term from its limit tends to zero after multiplication by $c_j$, since the first marginal bound gives an integrable density in $x$ to which Riemann--Lebesgue applies.
+
+For $b\perp\theta$ the component along $b$ on the left of (5) tends to zero. To see this, extend $P(ug_j)$ to functions $w_j$ on $\R^n$ with uniformly bounded Lipschitz constants. Approximate $a1_X$ in $L^1(\R^n)$ by a smooth compactly supported $\psi$. The error is uniformly controlled by the gradient bound. Integration by parts gives
+\[
+ \int_{\R^n}\psi c_j\,\partial_b w_j\,dx
+    =-\int_{\R^n} w_j c_j\,\partial_b\psi\,dx\longrightarrow0 ,
+\]
+since $\partial_b c_j=0$. The $w_j$ vanish at the fixed basepoint in $X$, hence are precompact uniformly on the support of $\psi$. Apply Riemann--Lebesgue along any uniformly convergent subsequence there.
+
+Products $a(x)u(y)$ determine finite measures by uniform approximation. Testing against a basis of $\theta^\perp$ therefore shows that $HV$ lies in $\R\theta$ almost everywhere. Taking $u$ supported off $K$ makes $P(ug_j)=0$, forcing $HV=0$ off $X\times K$. On $X\times K$ the choice of $\theta$ forces the same conclusion. Testing the weak-star limit against $H$ itself in (3) gives (4) on the extracted subsequence, hence on the whole sequence.
+
+Finally choose anchored unit-ball tests for $A\gamma_j$ within $1/j$ of its norm. Each can be replaced within $1/j$ in this pairing by a $g_j$ as above, reanchored on $K$. Extend with constant one, multiply by a smooth cutoff at radius $R$ about $k_0$ with gradient $O(1/R)$, then mollify at scale $1/R$. The Lipschitz bounds stay uniform as the function grows at most linearly. Use pointwise convergence as $R\to\infty$ for each fixed $j$. Now (4) gives the claim. The lower bound on page 2 finishes the argument.
+
+\newpage
+\sect{4}{The rank bound on a null target}
+
+Suppose $m\ge n$ under the hypotheses on page 1. Then $K$ has zero $m$-dimensional measure, by Fubini along a projection in the third case. We verify the rank bound used on page 3. We need the following input, explained on page 6.
+
+\itemhead{Structure theorem.}If $N$ is a finite $n$ by $m$ matrix measure on $\R^m$ whose rows are distributionally divergence free, its polar $dN/d|N|$ has rank less than $n$ for $|N|$-almost every point in $K$.
+
+Partition $X$ by intersecting with successive dyadic grids, assigning faces consistently. For each cell $E$ put $M_E(B)=M(E\times B)$, using the matrix measure of (3). Pairing each row of $M_E$ against $\nabla g$ amounts to applying an element of $\F(K)$ to the anchored restriction of $g$. Indeed, apply $A$ to (1) with $a=1_E$ and $b=e_i$.
+
+\itemhead{Removing an integrable field.}Every $q\in\F(K)$ has a representation
+\[
+ q=\sum_s t_s(\delta_{a_s}-\delta_{b_s}),\qquad
+ \sum_s |t_s|\,|a_s-b_s|<\infty .
+\]
+For a finite support with at least two points, the convex hull of normalized point differences has polar the Lipschitz unit ball modulo constants. Finite-dimensional duality and real Lipschitz extension therefore give a decomposition with cost equal to the norm. Telescope finite approximants with summable errors to get the series.
+
+For $a\ne b$ choose $z$ uniformly in the ball of radius $d=|a-b|$ about $a$. Average the vector measures of the oriented broken lines $b\to z\to a$, integrating velocity against tests of position. The variation is at most $3d$. At each interior parameter on either segment, position has a density since it depends affinely on $z$ with nonzero scalar coefficient. Fubini gives absolute continuity. The pairing with $\nabla g$ is $g(a)-g(b)$ by the fundamental theorem of calculus. Summing in $L^1$ row by row gives a matrix field $G_E$ such that $M_E-G_E\,dy$ has divergence-free rows on all of $\R^m$.
+
+On $K$ this difference measure equals $M_E$. Thus for $\sigma_E(B)=\sigma(E\times B)$, the density $B_E=dM_E/d\sigma_E$ has rank less than $n$ almost everywhere on $K$ for $\sigma_E$. Indeed it is a scalar multiple of the polar wherever it is nonzero.
+
+\itemhead{Returning to both variables.}At level $r$ set $H_r(x,y)=B_E(y)$ for $x\in E$. This is precisely the conditional expectation of $H$ for $\sigma$ given the cell in $x$ and the full $y$ coordinate, by testing on $E\times B$. The increasing sigma fields generate the product Borel sets. Hence $H_r\to H$ almost everywhere by martingale convergence for a finite measure. Since rank below $n$ is a closed condition and there are countably many cells, the bound passes to $H$ almost everywhere on $X\times K$.
+
+\newpage
+\sect{5}{Inputs, scope and provenance}
+
+\itemhead{Translating the structure theorem.}The symbol of row divergence at a nonzero frequency $\xi\in\R^m$ sends a matrix $B$ to $B\xi$ up to a nonzero scalar. In the square case the wave cone consists of matrices that kill a nonzero vector, exactly the singular matrices. Theorem 1.1 of [1] puts the polar of the singular part of a divergence-free matrix measure in that cone almost everywhere for the singular variation. On a Lebesgue null set this is the required assertion.
+
+For $m>n$ use Definition 1.2 and Theorem 1.3 of [2]. The integral-geometric measure of order $n$ integrates the cardinality of each projection fibre in $K$ over the receiving $n$-plane and then over the Grassmannian. Almost every projected set is null, so this measure vanishes on $K$. The theorem puts the polar on $K$ in
+\[
+ \bigcap_{L\in\operatorname{Gr}(n,m)}
+ \ \bigcup_{\xi\in L\setminus\{0\}}
+       \{ B\in\R^{n\times m}: B\xi=0\}.
+\]
+A matrix is in this cone exactly when its kernel meets every $n$-plane nontrivially. This is equivalent to rank less than $n$. In particular, a matrix of full row rank is injective on the orthogonal complement of its kernel.
+
+\itemhead{Scope.}The adjoint of an operator between free spaces was essential when testing its values by smooth functions. The argument gives no analogous assertion about arbitrary isomorphisms of the dual spaces of Lipschitz functions. Nor does it distinguish the free spaces of integer lattices. For closed sets, it shows the necessity of positive measure for the isomorphism discussed in [3, \S7]. Sufficiency is a separate question. Closedness matters here. A countable dense set has the same free space as its completion, by extension of Lipschitz functions and approximation of point masses. The passage from cubes to the whole of Euclidean space can also use [4, Corollary 3.3], though restriction suffices here.
+
+\itemhead{References.}Links give the versions used in the argument.
+
+{\small
+\newcommand{\refentry}[2]{\noindent\hangindent=1.7em\hangafter=1\makebox[1.7em][l]{\color{pool}\textbf{[#1]}}#2\par}
+\refentry{1}{G. De Philippis and F. Rindler.
+\paper{1601.06543v2}{On the structure of $\mathcal A$-free measures and applications}.
+\newline arXiv:1601.06543v2.}
+\refentry{2}{A. Arroyo-Rabasa, G. De Philippis, J. Hirsch and F. Rindler.
+\paper{1811.01847v2}{Dimensional estimates and rectifiability for measures satisfying linear PDE constraints}. \newline arXiv:1811.01847v2.}
+\refentry{3}{R. J. Aliaga.
+\paper{2612.39652v1}{Isomorphisms between Lipschitz and Lipschitz-free spaces}. \newline arXiv:2612.39652v1.}
+\refentry{4}{P. L. Kaufmann.
+\paper{1403.6605v2}{Products of Lipschitz-free spaces and applications}. \newline arXiv:1403.6605v2.}
+}
+\vspace{3pt}
+{\color{mute}\small\itshape
+This note grew out of an embedding problem for the Sierpi\'nski carpet. It is an informal proof proposal, with no claim about priority. It has no formal verification. Written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.\par}
+\end{document}

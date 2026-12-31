@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3777
+resolution: disproved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp3777.disproved
+notes: >-
+  At ℵ₁ the comparison with all smaller cardinals holds automatically because the predicate
+  requires an uncountable bound. The identity functor contradicts the power conclusion on a
+  two-point space. TBE-OP-11782 asks for the actual least weight bound to be uncountable.
+points: 60

@@ -1,0 +1,265 @@
+\def\notetitle{Recovering a boundary from its Lipschitz-free space}
+\def\shorttitle{Recovering a boundary}
+\def\subject{A rigidity argument using contact points of interior balls}
+\input{form.tex}
+\newcommand{\fig}[1]{\par\begin{center}\includegraphics[width=.99\linewidth]{bdry-#1.pdf}\end{center}}
+\newcommand{\captionnote}[1]{{\small\color{mute}#1\par}}
+\newcommand{\eval}[1]{e_{#1}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\pdfbookmark[0]{Recovering a boundary}{intro}
+{\fontsize{24}{28}\selectfont\bfseries Recovering a boundary from its\\[3pt] Lipschitz-free space}\par
+
+Suppose two Jordan curves with Euclidean chord distances have linearly isometric real Lipschitz-free spaces. Must the curves be similar?
+
+The argument here gives a positive answer. A Jordan curve bounds a domain, and the interior lets us draw chords whose interiors miss the curve. These particular chords are visible in the geometry of the unit ball. We recover small pieces of the curve and compare them even when their overlap consists of just one point.
+
+\fig{front}
+\captionnote{Each of three points sees each of three others. The incidence information in this configuration survives a surjective linear isometry.}
+
+\itemhead{Proposed theorem}
+Let $K$ be the boundary of a nonempty bounded connected open set in $\R^d$, $d\ge 2$, with the distance of a strictly convex norm. Let $N$ be any complete metric space. Every surjective linear isometry $T\colon\F(K)\to\F(N)$ has the form
+\[
+ T(\eval{x}-\eval{y})=s(\eval{j(x)}-\eval{j(y)}),\qquad
+ \rho(j(x),j(y))=d_K(x,y)/|s|,
+\]
+for some $s\in\R\setminus\{0\}$ and a bijection $j\colon K\to N$, where $\rho$ is the metric of $N$. In particular one can recognize the boundary up to similarity even without being told what kind of space the other side is.
+
+\newsect{1}{Recognizing a difference}
+
+For a metric space $M$ fix a base point $o$ and write $\eval{x}=\delta_x-\delta_o$. Take the space of finitely supported real measures of total mass zero, and complete it for the norm
+\[
+             \|u\|=\sup_{\lip(f)\le1}|\pair{f}{u}|.
+\]
+This is $\F(M)$. Differences have norm $\|\eval{x}-\eval{y}\|=d_M(x,y)$, as one sees by testing distance to $y$. The span of the differences on a finite subset has exactly the norm defined on that subset by real Lipschitz extension. In particular finite linear relations can be checked by counting ordinary point masses, since one can prescribe arbitrary values on finitely many points.
+
+\itemhead{Molecules}
+For distinct $x,y$ put $m_{xy}=(\eval{x}-\eval{y})/d_M(x,y)$. We use \paper{2402.08266v1}{C\'uth, Doucha and Titkos, Fact 2.2}. For complete $M$ with at least two points, each unit ball point still extreme in the bidual ball is a molecule. Both spaces here qualify since $\F(K)$ is nonzero. For compact $M$, $m_{xy}$ has this property whenever the metric interval
+\[
+ [x,y]_M=\{w\in M:d_M(x,w)+d_M(w,y)=d_M(x,y)\}
+\]
+contains just $x,y$. Indeed the strict inequality is uniform away from the two ends by compactness. A surjective linear isometry preserves this property by its bidual isometry.
+
+Call a chord \emph{clear} for $K$ if its open straight segment misses $K$. By strict convexity, every metric interval is contained in the ordinary segment. Thus every clear difference maps to a nonzero multiple of a difference.
+
+\itemhead{Limits}
+In any complete target normalized molecules form a norm-closed set. For $L=\rho(a,b)\ge H=\rho(c,d)>0$,
+\[
+ \|m_{ab}-m_{cd}\|=\min\{2,\,(L-H+\rho(a,c)+\rho(b,d))/L\}.
+\]
+Indeed the norm on finite signed measures of mass zero is minimum transport cost by finite Kantorovich duality. Here the sources are $a,d$, the sinks $b,c$, and the two extreme allocations send none or all of the $1/L$ units at $a$ to $c$. Repeated labels can be kept at zero distance.
+
+In a Cauchy sequence, comparison with a fixed late term bounds the lengths above and away from zero. Then both ordered endpoints are Cauchy by the same formula, and their limits are distinct.
+
+\newsect{2}{A configuration of chords}
+
+Let $U,V\subset K$ be disjoint sets of at least three points each. We call them a configuration if every difference across the two parts maps to a nonzero multiple of an evaluation difference. The claim is that for some $s\ne0$, $b\in\F(N)$ and injection $j\colon U\cup V\to N$ we have
+\begin{equation}
+                    T\eval{x}=b+s\eval{j(x)}
+                    \qquad(x\in U\cup V).                 \tag{1}
+\end{equation}
+In particular the distance formula follows on this entire set by subtraction.
+
+\itemhead{Recognizing incidence}
+Think of the cross pairs as the edges of a complete bipartite graph. Their images give distinct unoriented edges since different pairs give different lines in the vector space. The finite minimal dependencies of edge vectors are precisely the simple cycles. One can add around a cycle, and the edges of a finite forest are independent by removing leaves. Thus rectangles map to four-cycles, and no three image edges form a triangle.
+
+\fig{stars}
+
+Two incident edges lie in two rectangles with just these two edges in common. If the image edges were disjoint, each image rectangle would have to complete them on their four endpoints. The two different completions together give a triangle. Hence incident edges map to incident edges.
+
+Each star therefore maps to a star. Three pairwise incident edges without a common endpoint would give a triangle. Write $j(x)$ for the centre of the image star at $x$. Adjacent centres differ, since otherwise three edges of an image rectangle would meet at one point. Two vertices in the same part have different centres by using a common neighbour and distinctness of the image edges.
+
+\itemhead{Recognizing coefficients}
+Write $T(\eval{x}-\eval{y})=s_{xy}(\eval{j(x)}-\eval{j(y)})$ across the parts. Summing around a rectangle and comparing masses at its four vertices gives equality of its four signed coefficients. Any two cross edges lie on a common rectangle. We get one scalar $s$, and connectedness now gives (1).
+
+\newsect{3}{Two intervals meeting at a point}
+
+Call $\xi$ an additive part of $u$ when $\|\xi\|+\|u-\xi\|=\|u\|$. In a compact metric space $M$, suppose the intervals $[p,q]_M$ and $[p,r]_M$ meet only at $p$. Then $\eval{p}-\eval{q}$ and $\eval{p}-\eval{r}$ have no common nonzero additive part.
+\fig{shared}
+
+Indeed, for a common part $\xi$, every 1-Lipschitz test $f$ satisfying $f(p)-f(q)=d_M(p,q)$ also satisfies $\pair{f}{\xi}=\|\xi\|$. The same holds with $r$ in place of $q$.
+
+\itemhead{Local tests}
+Write $L=d_M(p,q)$. At any point off $[p,q]_M$ choose a ball $U$ about it and a constant $c$ with
+\[
+                 L-d_M(p,x)<c<d_M(q,x) \quad(x\in U),
+\]
+with both gaps bounded below by some $\eta>0$. For a real 1-Lipschitz function $\phi$ set
+\[
+ f_\phi(x)=\max\{L-d_M(p,x),\,\min(\phi(x),d_M(q,x))\}.
+\]
+This function is 1-Lipschitz and norms $\eval{p}-\eval{q}$ since the bounds coincide at both ends. For a Lipschitz $g$ supported in $U$, take $\tau>0$ with $\tau\|g\|_\infty\le\eta$ and $\lip(\tau g)\le1$. Then $f_{c+\tau g}-f_c=\tau g$. On $U$ both inputs lie between the bounds, and outside $U$ they agree. Thus $\pair{g}{\xi}=0$.
+
+\itemhead{Exhaustion}
+Such tests exist locally everywhere but $p$ by using one interval or the other. Any Lipschitz function vanishing near $p$ splits into finitely many such tests. Cover its support by smaller open balls whose closures lie in the test balls. Multiply by the distances from their complements divided by the sum of the distances, clipping the denominator from below at a positive lower bound on the support.
+
+Finally any Lipschitz function vanishing at $p$ can be truncated towards zero by $\eps>0$, replacing each value $t$ by $\operatorname{sgn}(t)(|t|-\eps)_+$. As $\eps\to0$, pointwise convergence with bounded Lipschitz constants gives convergence against $\xi$ by norm approximation by finite vectors. Hence $\xi=0$.
+
+\newsect{4}{Agreement at a single point}
+
+Suppose two configurations meet at $p$. In the first let $x_n\ne p$ approach $p$, and in the second choose three points $w$ in distinct directions from $p$. We claim that the two descriptions in (1) agree at $p$ with identical $s,b$.
+
+\itemhead{The same endpoint}
+Put $A=j_1(p)$ and $B=j_2(p)$. If $A\ne B$, at most one of the three intervals $[B,j_2(w)]_N$ can contain $A$. Otherwise
+\[
+                     \xi=s_2T^{-1}(\eval{B}-\eval{A})
+\]
+would be a common nonzero additive part of two differences $\eval{p}-\eval{w}$, forbidden by Section 3 since distinct rays meet only at $p$.
+
+For the other two choices of $w$ the triangle inequality through $A$ is strict. Write
+\[
+ T(\eval{x_n}-\eval{w})=s_1(\eval{j_1(x_n)}-\eval{A})-
+                         s_2(\eval{j_2(w)}-\eval{B}).
+\]
+The two terms have additive norms for all large $n$. Both endpoints of the short pair tend to $A$, so exchanging any weight between the two transport pairs then costs strictly more, regardless of their orientations.
+
+Thus $p$ lies between $x_n$ and $w$ for two different directions simultaneously. This is impossible, proving $A=B$.
+
+\itemhead{The same signed coefficient}
+Take $x=x_n$ and choose $w$ noncollinear with $p,x$. The isometry restricts to a surjective isometry of the free spaces of two triples
+\[
+          \{p,x,w\} \quad\text{and}\quad \{A,j_1(x),j_2(w)\}.
+\]
+Indeed the two independent differences from $p$ map to nonzero multiples of the two differences from $A$. Every finite free space ball is the convex hull of its molecules by polarity. All six molecules of the first triple are extreme by the strict triangle inequalities. Hence $T(\eval{x}-\eval{w})$ must have just two atoms. Its three coefficients are $s_1,-s_2,s_2-s_1$. Thus $s_1=s_2$, and evaluating at $p$ gives $b_1=b_2$.
+
+We shall also use the easy case of three distinct common points, without any limiting sequence. Compare (1) on two pairs from one of the three. Each matching of formal differences either matches the endpoints and signed coefficients, or interchanges endpoints and negates the coefficient. Interchange for both pairs contradicts injectivity. Thus $s,b$ agree again.
+
+\newsect{5}{Filling a countable set}
+
+Write $K=\partial D$. Let $P$ consist of those points of $K$ at which every neighbourhood contains uncountably many points of $K$. It is closed. The set $S=K\setminus P$ is countable by a countable base, so each relative neighbourhood in $P$ of any of its points is uncountable.
+
+\itemhead{Enlarging the domain}
+The set $D_0=D\cup S$ is open. Around a point of $S$ take a ball missing $P$. The ball minus $S$ is path connected. Two points there can be joined by two segments through a point avoiding countably many lines through either of them. The ball minus $S$ meets $D$ and misses $\partial D$, hence lies in $D$. This proves openness. Since $D\subset D_0\subset\overline D$, the set $D_0$ is connected, has the same closure and has boundary $P$.
+
+\fig{count}
+
+\itemhead{Approximating a chord}
+Suppose $p,q\in P$ are distinct, the open chord $pq$ misses $P$, and at least one end has points of $P$ arbitrarily near off the line $pq$. Then $T(\eval{p}-\eval{q})$ is a multiple of a difference.
+
+Indeed, choose points $p',q'$ arbitrarily close in $P$ whose whole line misses $S$. If no choice worked in disjoint relative neighbourhoods $U,V$ of $p,q$, then for each $x\in U$ the set $V$ would lie on the countably many lines from $x$ through $S$. Intersect these unions for two distinct $x_1,x_2\in U$. Apart from the line $x_1x_2$ the intersection is countable. Thus $V$ lies entirely on that line, as any point of $V$ off it has uncountably many neighbours there off the line. Using two points of $V$ now gives the same conclusion for $U$, a contradiction.
+
+On each sufficiently close approximating chord keep the free interval around the midpoint up to its first hits of $K$ on either side. Its endpoints converge to $p,q$ since every fixed middle portion eventually misses $P$ by compactness, and $S$ is avoided altogether. These clear chords give the assertion by Section 1.
+
+\newsect{6}{Standing at the boundary}
+
+From now on take the ordinary Euclidean geometry of $\R^d$ to build configurations. An inward cone at $p\in P$ about direction $e$ means that all rays in an open spherical neighbourhood of $e$ lie in $D_0$ up to some common positive length, except for their initial point.
+
+A configuration \emph{based at} $p$ will consist of $p$ and a sequence of distinct points $p_j\in P\setminus\{p\}$ tending to $p$ in one part, and a finite set of targets in $P$ in at least three distinct directions from $p$ in the other part.
+
+It suffices that all open cross chords miss $P$. To see why, fix a target $w$. On any ray from $w$ at most one point of the first part can see $w$ by such a chord. Thus points off the line $pw$ tend to $p$. If $P$ at $w$ lies locally in a line it is a unique line and contains at most two $p_j$. Discard these for each target. Now Section 5 applies to every cross pair.
+
+\fig{cone}
+
+\itemhead{Targets}
+Suppose $p$ has an inward cone. Within any smaller open patch of directions choose a target $w\in P$ such that the open segment $pw$ is in $D_0$ and there is an inward cone at $w$ towards $p$.
+
+To do so take a nonnegative smooth bump $\phi$ supported in that patch, positive somewhere. In polar coordinates $p+r\theta$ minimize $r/\phi(\theta)$ over points of $P$ with $r,\phi(\theta)>0$. Boundedness gives candidates along every such ray. The radii are bounded below by the cone, so finite sublevels are compact. At the minimum value $t$ the whole region $0<r<t\phi(\theta)$ lies in $D_0$ by following rays. At a minimizing point the radial direction is transverse to the smooth surface $r=t\phi(\theta)$, giving the required backward cone.
+
+We will use the following stability of visibility. If $p_j\to p$ have a common truncated open cone containing the direction of $w-p$, the open chords $p_jw$ miss $P$ eventually. Use that cone near $p_j$, the backward cone near $w$, and positive distance to $P$ on a compact middle segment.
+
+\newsect{7}{Contacts and their neighbours}
+
+\itemhead{Translating a cone}
+Take any $p$ with an inward cone, and choose $a_j\in P\setminus\{p\}$ tending to $p$ in directions converging to $v$. Inside the inward directions choose a circular cone of axis $e$ and half-angle $\beta<\pi/2$, with closure strictly inside those directions and missing $-v$ even on the closure.
+
+In a sufficiently small fixed closed Euclidean ball about $p$ maximize over $u\in P$
+\[
+                  e\cdot(u-a_j)-(\cos\beta)|u-a_j|.
+\]
+The maximum is nonnegative by $a_j$. The value at $p$ is strictly negative eventually. Maximizers $p_j$ tend to $p$ by strict negativity of the limiting expression away from $p$. A further point of $P$ inside the translated open cone from $p_j$ would improve the objective by the triangle inequality. Thus these maximizers have a common empty cone up to a fixed length, sufficient for the visibility argument of Section 6. Passing to distinct points and choosing three targets gives a based configuration. By Section 4 the data $s,b$ at $p$ are independent of the choices.
+
+\fig{contacts}
+
+\itemhead{Contacts}
+For $z\in D_0$ call a closest point $p\in P$ a contact. All directions making an acute angle with $z-p$ are inward. The ball about $z$ gives uniform lengths on compact patches by its chord formula. The data are stable for nearby pairs $(z',p')$ with $p'$ a contact of $z'$.
+
+Indeed choose two triples of targets for $p$ in two smaller cones with disjoint closures strictly inside the preceding circular cone. For all sufficiently close pairs, $p'$ sees both triples by its ball, the backward cones and the compact middles. Their directions stay distinct and within the two smaller cones. For any limiting direction $v'$ at $p'$, at least one of the smaller closed cones misses $-v'$. The maximization then gives a based configuration at $p'$ with the corresponding triple. Agreement follows by the three shared points.
+
+\newsect{8}{Insisting on one particular target}
+
+Call $pq$ usable if its open segment lies in $D_0$ and at each end there is an inward cone along the chord. We show that $p,q$ have the same data. First suppose points of $P$ off the line approach $p$. The difficulty is that the maximization on the last page may have to avoid the very direction we want.
+
+Choose Euclidean coordinates $p=(0,0)$, $q=(L,0)$ in $\R\times\R^{d-1}$, and put
+\[
+                  t=y/(L-x),\qquad H=x-M|t|.
+\]
+On a small closed ball about $p$ of radius less than $L/2$, nearby points of $P$ with $x>0$ satisfy $|y|\ge\gamma x$ for some $\gamma>0$ by the cone. Take $M>L/\gamma$ so that $H<0$ on $P$ in the ball except at $p$.
+
+\fig{cone2}
+
+Choose a unit vector $a$ approached by normalized nonzero transverse components of points of $P$ tending to $p$. Maximize $H$ on $P$ in the ball subject to $a\cdot t\ge h$ for small $h>0$. As $h\downarrow0$ the maxima tend to zero by those points. Thus the maximizers $p_h$ approach $p$ off the line. Towards $q$ the vector $t$ is constant and $H$ strictly increases. This gives a fixed initial length avoiding $P$. The far cone and the compact middle give visibility of $q$.
+
+Choose a small open patch of slopes $m$ with $a\cdot m>0$ and $|m|<L/(4M)$, pointing strictly into the cone at $p$. On rays of these slopes from $p_h$,
+\[
+             \frac{dt}{dx}=\frac{m+t}{L-x}.
+\]
+The condition $a\cdot t\ge h$ persists and $|dt/dx|<1/M$ in a fixed smaller ball, so $H$ strictly increases. We may therefore add three targets from this patch to get a configuration based at $p$ containing $q$.
+
+The infinitely many members of the sequence see $q$ in distinct directions as viewed from $q$. Compare with a configuration based at $q$ by Section 4. This proves agreement if either end has such off-line approaches.
+
+\newsect{9}{Two straight ends}
+
+Suppose now that $P$ is locally contained in the chord line at both ends. In the same coordinates as before minimize
+\[
+          \frac{|y|}{x(L-x)}\qquad
+             ((x,y)\in P,\ 0<x<L,\ y\ne0).
+\]
+A perpendicular ray from the midpoint gives a candidate since $D_0$ is bounded. A finite sublevel cannot accumulate on the open chord or at the two ends. Thus the minimum $c$ is positive and attained, say at $w$.
+
+\fig{lens}
+\captionnote{A plane section through the minimizing point. The two segments to $w$ enter the region strictly at both ends.}
+
+The open region $0<x<L$, $|y|<cx(L-x)$ lies in $D_0$ by connectedness and absence of boundary there. The open chords from $w$ to $p,q$ lie in this region by strict concavity of the radius. At $w$ the chords point strictly inside the tangent hyperplane by the strict tangent inequality. At $p$ and $q$ the initial radial slope of the region is strictly greater than the corresponding chord slope. Hence both chords are usable.
+
+Each now has an end admitting off-line approaches, since the points of $P$ approaching $p$ or $q$ along the old axis are off the new line. Apply Section 8 through $w$ to get agreement.
+
+\itemhead{The data are constant on contacts}
+In particular any two distinct contacts of one interior ball give the same $s,b$. Its open chords lie inside and each chord points strictly inward at both ends. We can therefore assign the pair $s,b$ to the centre $z\in D_0$.
+
+This assignment is locally constant. Otherwise choose $z_j\to z$ with different data and take one contact for each. A subsequence tends to a contact of $z$ by compactness and continuity of distance to $P$, contradicting the stability on page 8. Connectedness now gives a single $s,b$ throughout $D_0$.
+
+\newsect{10}{Recovering every point}
+
+\itemhead{All of the perfect part}
+For the common $s,b$ the equation $T\eval{p}=b+s\eval{j(p)}$ determines $j(p)$ uniquely on contacts. Subtracting shows that distances scale by $1/|s|$ between \emph{any} contacts.
+
+Each $x\in P$ is a limit of $z_j\in D_0$. Their contacts $p_j$ satisfy $|p_j-x|\le 2|z_j-x|$, so the contacts are dense. Completeness extends $j$ to $P$, and continuity of the evaluation maps gives (1) there with the same distance formula.
+
+\itemhead{Restoring the countable set}
+For $u\in S$ almost every direction, indeed all but countably many, avoids every other member of $S$ on its open ray from $u$. Since $u\in D_0$, the ray first exits $D_0$ at some $w\in P$. The chord $uw$ is clear for the original $K$. This gives infinitely many different $w$ since $d\ge2$.
+
+Each difference
+\[
+                  T\eval{u}-b-s\eval{j(w)}
+\]
+is a nonzero multiple of a difference of evaluations. One such $w$ already shows that $T\eval{u}-b$ has a finite representative of total mass zero. Add mass $s$ at the chosen base point of $N$ to this representative to obtain an ordinary signed measure $\eta$ of mass $s$. Thus for each of these $w$,
+\[
+                   \eta-s\delta_{j(w)}
+\]
+has support of size two. Choose $j(w)$ outside the finite support of $\eta$. We see that $\eta$ has support of size one, say $\eta=s\delta_{j(u)}$. This proves (1) also at $u$, independently for every $u\in S$.
+
+\itemhead{Surjectivity}
+Equation (1) now gives the distance formula on all of $K$. If $j(K)$ were a proper compact subset of $N$, distance to it would be a nonconstant Lipschitz function inducing a functional annihilating every image difference. By density it would annihilate the entire range of $T$. This contradicts surjectivity, since the functional is nonzero on a difference from an outside point to an image point. The theorem follows.\hfill$\square$
+
+\itemhead{Adding points}
+The same proof works for a compact source obtained by adding any countable set to such a boundary, even outside the closure of the domain. Form $P,D_0$ from the original boundary. In approximating chords avoid lines passing through any point of the enlarged countable remainder. For an added point in $D_0$ use the same exit argument. For an outside point use the open set of directions meeting a fixed interior ball. Avoid the other remainder points and take the first hit of $P$ on each ray, which occurs before reaching the ball. Again this gives the infinitely many clear chords required above.
+
+\newsect{11}{Scope and related results}
+
+\itemhead{For the original question}
+The Jordan curve theorem in its plane separation form gives a bounded domain with the given simple closed curve as its boundary. All the hypotheses hold for the Euclidean chord metric. A similarity of two such curves as metric spaces is the restriction of a plane similarity. Match three noncollinear points by the scaled orthogonal map given by their side vectors and Gram matrix. Distances to the three image points determine each remaining point by subtraction of squared distances.
+
+\itemhead{A metric version}
+Only two properties of the chosen metric on $K$ are used. It induces the ordinary topology and
+\[
+           [x,y]_K\ \subseteq\ K\cap\{(1-t)x+ty:0\le t\le1\}.
+\]
+The inclusion ensures that a clear chord gives a trivial metric interval, distinct directions have intervals meeting only at their common base, two simultaneous opposite directions in Section 4 are impossible, and the noncollinear source triple has strict triangle inequalities. All choices of balls and cones use an auxiliary Euclidean structure.
+
+\itemhead{Why dimension matters}
+The boundary of an interval consists of two points. Its one-dimensional free space has a different elementary explanation. Without a boundary hypothesis on the source, even the interval itself has free space $L^1[0,1]$, where arbitrary measurable sign changes act isometrically. Indeed send $\eval{x}$ with base point zero to the indicator of $[0,x]$. Testing against derivatives of Lipschitz functions gives the $L^1$ norm, and step functions give density. A sign change on just half the interval cannot send all point differences to scalar multiples of point differences.
+
+\itemhead{Inputs}
+The preserved extreme point criterion and a global graph approach to rigidity are discussed by \paper{2402.08266v1}{C\'uth, Doucha and Titkos, Fact 2.2 and Theorem 4.9}. The argument here needs the criterion and works locally with overlapping configurations of chords. For whole real Banach spaces of dimension at least two see \paper{2612.20322v1}{Longfa Sun and Yinghua Sun, Theorem 1.1 and Corollary 4.8}. No classification for whole Banach spaces is needed here.
+
+\disclosure
+\end{document}

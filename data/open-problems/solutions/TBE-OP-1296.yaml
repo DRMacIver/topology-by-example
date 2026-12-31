@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1296
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0737.disproved1296
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The Moore surface used for TBE-OP-0737 under CH is locally compact, locally connected and
+  pseudocompact. A closed line prevents countable compactness and thus metrizability. This
+  supplies the negative consistency direction following Tree and Watson, Two Moore manifolds.

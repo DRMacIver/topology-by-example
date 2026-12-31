@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11770
+resolution: proved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp11770.proved
+points: 10
+notes: >-
+  A countable set of labels in the construction of exact Lindelöf powers allows a label to be
+  missed by any finite tuple. The resulting finite powers are paracompact, while the diagonal in
+  the countable power precludes paracompactness.

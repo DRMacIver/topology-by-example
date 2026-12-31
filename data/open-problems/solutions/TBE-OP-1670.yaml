@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1670
+resolution: literature_resolution
+side: disproved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Opus 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1670.disproved
+points: 60
+notes: >-
+  Dranishnikov and Levin give the negative answer in Dimension of the product and classical
+  formulae of dimension theory (arXiv:1112.1974, Problem 1.5 and Theorem 1.8). This proof
+  gives a direct construction for dimension five. Signed counts survive successive replacements
+  of pairs of triangles in a subdivided simplex. The resulting compact metric space has
+  dimension five. The bonding degrees allow the product of the two nonempty pieces to be
+  approximated using at most four vertices at a time, giving covering dimension at most three.

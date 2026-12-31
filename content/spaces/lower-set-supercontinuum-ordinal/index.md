@@ -7,7 +7,7 @@ conditions:
     lean: TopologyByExample.LowerOrdinal.nonempty
 lean:
   type: TopologyByExample.LowerOrdinal.Space
-  module: TopologyByExample.Spaces.LeafBundle019
+  module: TopologyByExample.Spaces.LowerOrdinals
 forms:
   subject: the lower-set topology on the successor of the continuum
 ---
@@ -23,3 +23,5 @@ is open if it contains every predecessor of each of its points.
 The open sets are well ordered by inclusion, so this space is
 [Artinian](artinian.md). The least open neighbourhoods of different
 points are distinct, giving [weight greater than the continuum](weight-at-most-c.md).
+It is [hereditarily connected](hereditarily-connected.md) and
+[Toronto](toronto.md), but [not Lindelöf](lindelof.md).

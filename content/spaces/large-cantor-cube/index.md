@@ -18,4 +18,7 @@ of copies of the discrete two-point space indexed by $I$.
 ## Description
 
 This [dyadic](dyadic.md) space is large enough that [every dense subset
-has cardinality greater than the continuum](density-at-most-c.md).
+has cardinality greater than the continuum](density-at-most-c.md). It is
+[zero-dimensional](zero-dimensional.md) and
+[admits a topological group structure](admits-topological-group-structure.md), and
+[its cardinality exceeds $2^{\mathfrak c}$](cardinality-at-most-2-to-c.md).

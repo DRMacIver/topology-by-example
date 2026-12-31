@@ -137,16 +137,30 @@ private def proofTerm (c : Claim) : TermElabM Term := do
       | _ => `($pr $v)
   return pr
 
+private def reportErrors : MetaM Unit := do
+  if (← Core.getMessageLog).hasErrors then
+    for msg in (← Core.getMessageLog).toList do
+      if msg.severity == .error then
+        throwError "{msg.pos.line}:{msg.pos.column + 1}: {← msg.data.toString}"
+
 private def verify (verified : IO.Ref (Std.HashSet Name)) (c : Claim) (xs : Array Expr) :
     TermElabM Unit := do
   let expected ← elabType (← formula c.target)
   let pr ← proofTerm c
-  let e ← elabTermEnsuringType pr expected
-  synthesizeSyntheticMVarsNoPostponing
+  -- Tactic diagnostics and argument suggestions use byte offsets into the
+  -- parsed proof, so resolve them with the file map of that text.
+  let e ← withTheReader Core.Context ({ · with fileMap := FileMap.ofString c.proof }) do
+    let e ← elabTermEnsuringType pr expected
+    synthesizeSyntheticMVarsNoPostponing
+    pure e
   -- Check the expected type and its inhabitant together, in a closed context.
   let t ← instantiateMVars (← mkLambdaFVars xs (.letE `w expected e (.bvar 0) false))
   let t ← levelMVarToParam t
-  if t.hasMVar || t.hasFVar || t.hasSorry then throwError "incomplete proof"
+  if t.hasMVar || t.hasFVar || t.hasSorry then
+    -- A tactic can log a specific error and return a placeholder. Keep that
+    -- diagnostic instead of masking it with the incomplete-term check.
+    reportErrors
+    throwError "incomplete proof"
   if let .error _ := Kernel.check (← getEnv) {} t then
     throwError "kernel rejected the proof of {expected}"
   for n in t.getUsedConstants do standard verified n
@@ -223,9 +237,7 @@ def test (checks : Array Claim) (scopes : List Name) (mode : String) : MetaM Nat
           else do
             (withoutErrToSorry <| checkClaim verified c).run'
             pure Json.null
-        if (← Core.getMessageLog).hasErrors then
-          for msg in (← Core.getMessageLog).toList do
-            if msg.severity == .error then throwError "{← msg.data.toString}"
+        reportErrors
         if mode != "check" then IO.println (toJson (c.label, data)).compress
     catch e =>
       if mode != "probe" && failures < 30 then

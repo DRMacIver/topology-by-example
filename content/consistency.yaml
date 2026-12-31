@@ -80,7 +80,7 @@
   references:
   - source: blass-2003-combinatorial-cardinal
     locator: §11
-  note: Hechler or Mathias forcing of length $\omega_2$ over a model with $2^{\aleph_1}>\aleph_2$ yields $\mathfrak s=\mathfrak c=\aleph_2>\aleph_1$ with $2^{\aleph_1}>\mathfrak c$.
+  note: A countable-support iteration of Mathias forcing of length $\omega_2$ over a model of CH with $2^{\aleph_1}>\aleph_2$ yields $\mathfrak s=\mathfrak c=\aleph_2>\aleph_1$ with $2^{\aleph_1}>\mathfrak c$.
 - axioms:
   - martins-axiom-sigma-centred
   - ~ch
@@ -117,7 +117,7 @@
     locator: Chapter V, Lemma 7.12 and Chapter VII, Exercise H10
   - source: blass-2003-combinatorial-cardinal
     locator: §11
-  note: Forcing over $L$ first with $\mathrm{Add}(\omega_1,\aleph_3)$ and then with a length-$\omega_2$ finite-support iteration of $\sigma$-centred Mathias–Prikry or Hechler forcings preserves a ground-model Souslin tree while yielding $\mathfrak s=\mathfrak c=\aleph_2>\aleph_1$ and $2^{\aleph_1}=\aleph_3>\mathfrak c$.
+  note: Forcing over $L$ first with $\mathrm{Add}(\omega_1,\aleph_3)$ and then with a length-$\omega_2$ finite-support iteration of products of $\sigma$-centred Mathias–Prikry and Hechler forcings preserves a ground-model Souslin tree while yielding $\mathfrak s=\mathfrak c=\aleph_2>\aleph_1$ and $2^{\aleph_1}=\aleph_3>\mathfrak c$.
 - axioms:
   - binary-souslin-tree
   - martins-axiom-sigma-centred
@@ -175,3 +175,16 @@
   references:
   - {source: halbeisen-2011-combinatorial-set-theory, locator: 'Related Result 119'}
   note: 'Adding $\aleph_2$ random reals over a model of CH gives $\mathfrak d=\aleph_1<\mathfrak c=\aleph_2$.'
+- axioms: ['~bounding-number-aleph-one', '~continuum-power-aleph-one']
+  references:
+  - {source: godel-1940, locator: 'consistency of GCH'}
+  - {source: friedman-honzik-2008, locator: 'Definition 3.1 and Theorem 3.8'}
+  - {source: blass-2003-combinatorial-cardinal, locator: '§§11.1 and 11.6, pp. 80 and 88'}
+  note: >-
+    Start with CH and $2^{\aleph_1}=\aleph_3$ by Easton's theorem over GCH.
+    Iterate Hechler forcing with finite support for $\omega_2$ steps. The
+    countable chain condition preserves cardinals. Every family of $\aleph_1$
+    functions occurs by a bounded stage, so a later Hechler real dominates it.
+    Since CH gives $\aleph_2^{\aleph_0}=\aleph_2$, counting nice names at each
+    stage gives at most $\aleph_2$ reals. Thus $\mathfrak b=\mathfrak c=\aleph_2$
+    while the ground-model subsets give $2^{\aleph_1}\ge\aleph_3$.
