@@ -4282,6 +4282,13 @@ public import TopologyByExample.Spaces.DispersionBouquets
 public import TopologyByExample.Spaces.EndTree
 public import TopologyByExample.Spaces.EndTreeEnds
 public import TopologyByExample.Spaces.EndTreeValues
+public import TopologyByExample.Spaces.OrdinalTree
+public import TopologyByExample.Spaces.OrdinalTree.Bounds
+public import TopologyByExample.Spaces.OrdinalTree.Closed
+public import TopologyByExample.Spaces.OrdinalTree.Levels
+public import TopologyByExample.Spaces.OrdinalTree.Maps
+public import TopologyByExample.Spaces.OrdinalTree.Radial
+public import TopologyByExample.Spaces.OrdinalTree.Weak
 public import TopologyByExample.Spaces.EvenTails
 public import TopologyByExample.Spaces.EventuallyConstantGraphValues
 public import TopologyByExample.Spaces.Fedorchuk77NotLocallyConnected
