@@ -29,13 +29,9 @@ open CaptureCanonical CaptureCuts CaptureThreads CaptureStages
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [TransitiveModel W]
   {P : ForcingPoset V} {D E I K T Z p q r u x z θ : ZFSet.{u}}
 
-/-- Density tested on a specified set of conditions and a specified relation. -/
-def DenseOn (I E D : ZFSet.{u}) :=
-  ∀ p ∈ I, ∃ q ∈ D, ZFSet.pair q p ∈ E
-
 /-- Density of a model set is equivalent to density on the model conditions. -/
 theorem dense_iff (hk : Model V θ K) (hp : P.P ∈ K) (hl : P.le ∈ K) (hd : D ∈ K) :
-    P.IsDense D ↔ DenseOn (P.P ∩ K) P.le (D ∩ (P.P ∩ K)) := by
+    P.IsDense D ↔ IsDenseRel (P.P ∩ K) P.le (D ∩ (P.P ∩ K)) := by
   constructor
   · intro h p hpk
     obtain ⟨ha, hb⟩ := ZFSet.mem_inter.mp hpk
@@ -63,10 +59,10 @@ theorem filter_dense (hk : Model V θ K) (hp : P.P ∈ K) (hl : P.le ∈ K)
     (ht : T ∈ W) (hc : IsCountableIn W T)
     (hs : ∀ z, z ∈ T ↔ ∃ D ∈ K, z = D ∩ (P.P ∩ K)) :
     Traced W P K := by
-  let Z := ZFSet.sep (DenseOn (P.P ∩ K) E) T
-  have hz : Z ∈ W := sep_mem_of_definable (by unfold DenseOn; zfdef) ht
+  let Z := ZFSet.sep (IsDenseRel (P.P ∩ K) E) T
+  have hz : Z ∈ W := sep_mem_of_definable (by unfold IsDenseRel; zfdef) ht
   have hv (D) (hd : D ∈ K) :
-      DenseOn (P.P ∩ K) E (D ∩ (P.P ∩ K)) ↔ P.IsDense D := by
+      IsDenseRel (P.P ∩ K) E (D ∩ (P.P ∩ K)) ↔ P.IsDense D := by
     rw [dense_iff hk hp hl hd]
     exact forall_congr' fun p ↦ forall_congr' fun hpk ↦ exists_congr fun q ↦
       and_congr_right fun hq ↦ ho _ (ZFSet.mem_inter.mp hq).2 _ hpk

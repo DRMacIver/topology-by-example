@@ -50,9 +50,10 @@ structure Ground (N : CTM.{u}) (D : ZFSet.{u}) : Prop where
   lists : FreeBook.Lists N D
   available : Available N D
 
-variable {M : CTM.{u}} {A B : CSIterSpec M (aleph2In M.carrier)} {H : Set ZFSet.{u}}
+variable {M : CTM.{u}} {H : Set ZFSet.{u}}
 
-private theorem bound (ha : AllPic (alternate A B)) (hd : Supplies B Dom.AddsBound)
+private theorem bound {A B : CSIterSpec M (aleph2In M.carrier)}
+    (ha : AllPic (alternate A B)) (hd : Supplies B Dom.AddsBound)
     (hh : IsGeneric (full (alternate A B)) H) {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) :
     let N := stage hh hβ
     let W := aleph1In N.carrier
@@ -75,7 +76,8 @@ private theorem bound (ha : AllPic (alternate A B)) (hd : Supplies B Dom.AddsBou
     (hw ▸ aleph1In_mem (M := (stage hh hγ).carrier))).mpr
     ⟨FarRelationRows.stage_mono hh hβ hγ hβγ hm', hf'⟩
 
-private theorem available (hCH : CHIn M.carrier) (ha : AllPic (alternate A B))
+private theorem available {A B : CSIterSpec M (aleph2In M.carrier)}
+    (hCH : CHIn M.carrier) (ha : AllPic (alternate A B))
     (hc : Supplies (alternate A B) fun N Q ↦ IsCountablyClosedIn N.carrier Q)
     (hp : Supplies A FreeBook.Prepares) (hd : Supplies B Dom.AddsBound)
     (hh : IsGeneric (full (alternate A B)) H) :

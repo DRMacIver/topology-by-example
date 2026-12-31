@@ -12,7 +12,7 @@ public import TopologyByExample.Forcing.Cardinals.AlephOne
 
 Formulas, uniform in all transitive classes, for the notions from which combinatorial principles
 are built: injections, the least ordinal without an injection into a given set, values of functions,
-triples, relations between two sets, clubs, finite subsets, and infinite and almost included sets of
+relations between two sets, clubs, finite subsets, and infinite and almost included sets of
 natural numbers.
 
 This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
@@ -86,18 +86,6 @@ theorem finitePart (s a w : ℕ) : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ
 end PureFormula
 
 namespace PureDelta0
-
-/-- Membership of a triple in a set is given by a formula with bounded quantifiers. -/
-theorem tripleMem (a b c r : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-    ZFSet.pair (ZFSet.pair (ρ a) (ρ b)) (ρ c) ∈ ρ r) := by
-  refine (bex r (bex 0 (bex 0 ((isPair (a + 3) (b + 3) 0).and
-    (isPair 0 (c + 3) 2))))).of_iff fun ρ ↦ ⟨?_, fun h ↦ ?_⟩
-  · rintro ⟨z, hz, t, -, x, -, h1, h2⟩
-    have h1 : x = ZFSet.pair (ρ a) (ρ b) := h1
-    have h2 : z = ZFSet.pair x (ρ c) := h2
-    exact h1 ▸ h2 ▸ hz
-  · exact ⟨_, h, {ZFSet.pair (ρ a) (ρ b)}, ZFSet.mem_pair.mpr (.inl rfl), _,
-      ZFSet.mem_singleton.mpr rfl, rfl, rfl⟩
 
 /-- Being a relation between two sets is given by a formula with bounded quantifiers. -/
 theorem subsetProd (r a b : ℕ) :

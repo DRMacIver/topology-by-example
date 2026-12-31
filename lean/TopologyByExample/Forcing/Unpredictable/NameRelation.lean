@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Definability.Pure
 public import TopologyByExample.Forcing.Extension.Model
+public import TopologyByExample.Forcing.Forces.Semantic
 import TopologyByExample.Forcing.Iteration.UniformForces
 
 /-!

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.CS.Poset
 public import TopologyByExample.Forcing.Iteration.Iterand.Names
 import TopologyByExample.Forcing.Boolean.Equality
 
