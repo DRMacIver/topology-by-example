@@ -4543,6 +4543,7 @@ public import TopologyByExample.Theorems.RaySpaceTopology
 public import TopologyByExample.Theorems.RelativeSpecialization
 public import TopologyByExample.Theorems.SmallPathThreshold
 public import TopologyByExample.Theorems.SymmetricSquareCircle
+public import TopologyByExample.Theorems.SymmetricSquareFixedPoints
 public import TopologyByExample.Theorems.ThinSets.Normality
 public import TopologyByExample.Theorems.TorontoCompactImages
 public import TopologyByExample.Theorems.TorontoHomotopyConsequences
