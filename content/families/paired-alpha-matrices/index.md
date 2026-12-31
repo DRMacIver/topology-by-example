@@ -26,7 +26,9 @@ in only finitely many points. We require four conditions.
    $E\cap U_0\cap U_1\ne\varnothing$ whenever each $U_i$ contains
    all but finitely many points of every set admissible on side $i$.
 
-Such families [exist when the bounding number equals the continuum](../../theorems/alpha-4-incompatible-tests.md).
+Such families [exist in ZFC](../../theorems/alpha-4-incompatible-labelled-tests.md).
+There is also a [direct recursion](../../theorems/alpha-4-incompatible-tests.md)
+when the bounding number equals the continuum.
 
 Take two copies of $D$ and identify their corners $(0,0)$ to a point
 $o$. Each other point is isolated. A set containing $o$ is open if

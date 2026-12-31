@@ -7320,6 +7320,7 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.AlphaCrossedSquare
 public import TopologyByExample.Theorems.AlphaOneKernelCompact
 public import TopologyByExample.Theorems.AlphaOneKernelSelection
 public import TopologyByExample.Theorems.LocalCompactWeight

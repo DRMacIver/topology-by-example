@@ -5433,6 +5433,12 @@ separable closed subsets of collectionwise Hausdorff D-spaces. This
 gives countable neighbourhood bases on countable traces at infinity
 and transfers for all five α-properties.
 
+The `Theorems/AlphaCrossed*` construction separates the two matrix
+selections in ZFC. Countably many members of a labelled maximal almost
+disjoint family supply rows, and a positive pseudointersection witnesses
+failure of sequentiality in the square and countable power of a
+countable Fréchet α₄ space with one nonisolated point.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

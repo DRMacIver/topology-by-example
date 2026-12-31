@@ -5,20 +5,20 @@ concerns:
   properties: [countable, t1, almost-discrete, frechet-urysohn, alpha-4, sequential]
   operators: [product, countable-power]
 status: lean
-lean: TopologyByExample.Alpha.Crossed.one_corner
+lean: TopologyByExample.Alpha.Crossed.one_corner_zfc
 ---
 ## Statement
 
-Assume that the [bounding number](../axioms/bounding-number-aleph-one.md)
-equals the continuum. There is a countable $T_1$
+There is a countable $T_1$
 [Fréchet–Urysohn](../properties/frechet-urysohn.md) space $X$ with
-exactly one nonisolated point and [$\alpha_4$](../properties/alpha-4.md)
-such that neither $X^2$ nor $X^{\mathbb N}$ has $\alpha_4$, and neither is
-[sequential](../properties/sequential.md).
+exactly one nonisolated point. It has [$\alpha_4$](../properties/alpha-4.md)
+and [fails $\alpha_3$](../families/paired-alpha-matrices/values/alpha-3.md).
+Its square and countable power both fail $\alpha_4$ and
+[sequentiality](../properties/sequential.md).
 
 ## Proof
 
-Choose [two families of tests](alpha-4-incompatible-tests.md) on
+Choose [two families of tests](alpha-4-incompatible-labelled-tests.md) on
 $\mathbb N^2$ and form the
 [matrix space with incompatible diagonals](../families/paired-alpha-matrices/index.md)
 by identifying the two corners to a point $o$. Each side is closed,
@@ -26,9 +26,10 @@ is [Fréchet–Urysohn](frechet-from-converging-sets.md) and has $\alpha_4$
 by the second condition on the tests. The union is Fréchet–Urysohn,
 since closure commutes with finite unions, and it has
 [$\alpha_4$ by the closed cover argument](alpha-3-4-closed-cover.md).
-It is countable. Removing a point preserves the neighbourhood
-condition at $o$, so the space is $T_1$. The rows converge to $o$
-and all remaining points are isolated.
+It fails $\alpha_3$ since either side does. The union is countable.
+Deleting any noncorner point leaves a neighbourhood of $o$.
+The complement of $\{o\}$ is open since every other point is isolated.
+Thus $X$ is $T_1$. The rows converge to $o$.
 
 In the square, pair each cell of one matrix with the corresponding
 cell of the other. Every row converges to $(o,o)$. By the
