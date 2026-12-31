@@ -5619,6 +5619,8 @@ one, `Theorems/SequentialOrderTwo` obtains partial lifts of the fundamental
 groups from compact point closures and the local path condition. The
 parameter spaces of the finite relations are compact and sequential.
 
+`Theorems/AlphaWeakClosure*` tests weak bases on the limits of a countable set. It uses hereditary paracompactness, hereditary collectionwise normality, and the codes of limits in completely normal spaces to recover α₁ or strict Fréchet selection.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
