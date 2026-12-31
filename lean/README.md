@@ -5586,6 +5586,11 @@ Fréchet–Urysohn example with α₂. Under 𝔱 = 𝔠 a second gap gives
 α₁. The squares and countable powers retain the corresponding
 selection property and fail sequentiality.
 
+On Δ-spaces and σ-discrete spaces, compactness and sequential
+compactness agree on all subsets. `Theorems/CompactLayerLimits`
+uses this to deduce coherence and well-filteredness from uniqueness
+of sequential limits.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
