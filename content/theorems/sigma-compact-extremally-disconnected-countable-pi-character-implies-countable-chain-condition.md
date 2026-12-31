@@ -1,14 +1,14 @@
 ---
-name: Sigma-compact extremally disconnected spaces with countable pi-character have the countable chain condition
+name: 'σ-compact extremally disconnected spaces of countable $\pi$-character have the countable chain condition'
 kind: implication
 hypotheses:
-  - sigma-compact
-  - extremally-disconnected
   - countable-pi-character
+  - extremally-disconnected
+  - sigma-compact
 conclusion: countable-chain-condition
 status: lean
 lean: TopologyByExample.ccc_of_sigmaCompact_of_extremallyDisconnected_of_countablePiCharacter
-lean_proof: "fun U hU hD => @TopologyByExample.ccc_of_sigmaCompact_of_extremallyDisconnected_of_countablePiCharacter _ _ h3 h2 h1 U (fun s hs => (hU s hs).1) (fun s hs => (hU s hs).2) hD"
+lean_proof: "fun U hU hD => @TopologyByExample.ccc_of_sigmaCompact_of_extremallyDisconnected_of_countablePiCharacter _ _ h1 h2 h3 U (fun s hs => (hU s hs).1) (fun s hs => (hU s hs).2) hD"
 ---
 ## Statement
 

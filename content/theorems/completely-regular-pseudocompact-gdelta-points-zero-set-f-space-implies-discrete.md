@@ -4,8 +4,8 @@ kind: implication
 hypotheses:
   - completely-regular
   - pseudocompact
-  - gdelta-points
   - zero-set-f-space
+  - gdelta-points
 conclusion: discrete
 status: lean
 lean: TopologyByExample.discrete_of_tychonoff_pseudocompact_gdeltaPoints_zeroSetFSpace

@@ -1,10 +1,10 @@
 ---
-name: Sigma-connected locally pseudometrizable GO-spaces have density at most the continuum
+name: 'σ-connected locally pseudometrizable GO-spaces have density at most the continuum'
 kind: implication
 hypotheses:
   - go-space
-  - sigma-connected
   - locally-pseudometrizable
+  - sigma-connected
 conclusion: density-at-most-c
 status: lean
 lean: TopologyByExample.density_le_continuum_of_goSpace_of_sigmaConnected_of_locallyPseudoMetrizable

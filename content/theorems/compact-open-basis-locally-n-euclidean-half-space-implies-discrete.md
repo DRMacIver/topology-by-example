@@ -1,5 +1,5 @@
 ---
-name: Prespectral spaces locally homeomorphic to an n-dimensional Euclidean half-space are discrete
+name: 'Prespectral spaces locally homeomorphic to an $n$-dimensional Euclidean half-space are discrete'
 kind: implication
 hypotheses:
   - compact-open-basis

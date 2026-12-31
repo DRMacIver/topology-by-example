@@ -18,7 +18,7 @@ Write $s'$ for the derived set of $s \subseteq X$ and $s^{(n)}$ for its $n$-th i
 
 *Base case $n = 0$.* Here $Y = \emptyset$, so $\emptyset$ is a clopen separator for any pair of closed subsets.
 
-*Inductive step.* Assume the statement holds for $n$, and let $Y$ be a normal space with $Y^{(n+1)} = \emptyset$. Let $A, B \subseteq Y$ be disjoint closed sets. Set $D = Y'$. A point $z \in Y$ lies outside $D$ if and only if $\{z\}$ is open in $Y$; hence $D$ is closed in $Y$. Being a closed subspace of a normal space, $D$ is normal. For any subset $s \subseteq D$, its derived set in $D$ agrees with its derived set in $Y$ (since $s'_Y \subseteq s \subseteq D$ and $\overline{s \setminus \{x\}}^D = \overline{s \setminus \{x\}}^Y \cap D$), so by induction $D^{(n)} = Y^{(n+1)} = \emptyset$.
+*Inductive step.* Assume the statement holds for $n$, and let $Y$ be a normal space with $Y^{(n+1)} = \emptyset$. Let $A, B \subseteq Y$ be disjoint closed sets. Set $D = Y'$. A point $z \in Y$ lies outside $D$ if and only if $\{z\}$ is open in $Y$; hence $D$ is closed in $Y$. Being a closed subspace of a normal space, $D$ is normal. For any subset $s \subseteq D$, its derived set in $D$ agrees with its derived set in $Y$ (since $s'_Y \subseteq \overline{s} \subseteq D$ and $\overline{s \setminus \{x\}}^D = \overline{s \setminus \{x\}}^Y \cap D$), so by induction $D^{(n)} = Y^{(n+1)} = \emptyset$.
 
 By the induction hypothesis applied to the disjoint closed subsets $A \cap D$ and $B \cap D$ of $D$, there exists a clopen subset $K$ of $D$ containing $A \cap D$ and disjoint from $B \cap D$. Since $D$ is closed in $Y$, both $K$ and $D \setminus K$ are closed in $Y$, and the closed sets $A \cup K$ and $B \cup (D \setminus K)$ are disjoint.
 

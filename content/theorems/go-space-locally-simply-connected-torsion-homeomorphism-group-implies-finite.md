@@ -3,12 +3,12 @@ name: Locally simply connected GO-spaces with torsion homeomorphism group are fi
 kind: implication
 hypotheses:
   - go-space
-  - locally-simply-connected
   - torsion-homeomorphism-group
+  - locally-simply-connected
 conclusion: finite
 status: lean
 lean: TopologyByExample.finite_of_goSpace_of_locallySimplyConnected_of_torsionHomeo
-lean_proof: "@TopologyByExample.finite_of_goSpace_of_locallySimplyConnected_of_torsionHomeo _ _ h1 h3 h2"
+lean_proof: "@TopologyByExample.finite_of_goSpace_of_locallySimplyConnected_of_torsionHomeo _ _ h1 h2 h3"
 ---
 ## Statement
 

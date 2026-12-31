@@ -1,11 +1,11 @@
 ---
-name: Sigma-compact extremally disconnected Hausdorff spaces with countable pi-character have cardinality at most 2^c
+name: 'σ-compact extremally disconnected Hausdorff spaces of countable $\pi$-character have cardinality at most $2^{\mathfrak{c}}$'
 kind: implication
 hypotheses:
-  - sigma-compact
-  - extremally-disconnected
-  - t2
   - countable-pi-character
+  - extremally-disconnected
+  - sigma-compact
+  - t2
 conclusion: cardinality-at-most-2-to-c
 status: lean
 lean: TopologyByExample.card_le_two_pow_continuum_of_sigmaCompact_of_extremallyDisconnected_of_t2_of_piChar

@@ -1,5 +1,5 @@
 ---
-name: Omega-bounded B-spaces are compact
+name: 'ω-bounded $B$-spaces are compact'
 kind: implication
 hypotheses:
   - omega-bounded
