@@ -214,6 +214,50 @@ selections at all late stages. In a paracompact space this leads to a
 compact neighbourhood if there is a countable π-base or, under PFA,
 if the space has countable spread.
 
+## Two applications of closed points
+
+For a point-countable open refinement choose a maximal set of closed
+points meeting each member at most once. This set is closed discrete.
+Under countable extent only countably many members meet it and they
+cover all closed points. A countable homeomorphism group leaves only
+finitely many points with an indistinguishable partner. Under
+[countable metacompactness](../../content/theorems/countable-homeo-meta-metacompact-extent.md)
+one can therefore cover all singleton closures by adding only finitely
+many members. The same argument works with compact local closures.
+
+In the [PFA argument for countable paracompactness](../../content/theorems/pfa-closed-points-countably-paracompact.md)
+the closed points give a different kind of test. From decreasing closed
+sets with empty intersection one can choose a sequence of closed points
+which eventually misses every compact set. Separability supplies a common
+countable set on which to compare tests by compact sets and by open sets.
+
+## Two coarsenings of the countable ordinals
+
+The questions about unique sequential limits and hereditary separability
+led to [two examples](../../lean/TopologyByExample/Spaces/OrdinalRaysCompact.lean)
+in ZFC. Call a set sparse if, outside any open neighbourhood of a fixed
+finite set in the order topology, only finitely many of its points remain.
+Use order-open sets which at each of their points omit only a sparse set
+of predecessors. Additionally require a neighbourhood of each designated
+point to contain a final segment.
+
+In every uncountable subset find countably many pairwise disjoint bounded
+clopen intervals each containing infinitely many of its points. The part
+up to a common bound is countable and dense in the subset. Indeed, a
+sparse exception cannot contain all these intersections. Convergent
+sequences in the order topology, together with their limits, remain closed.
+Every sequence has an order-convergent subsequence, so the coarsening has
+unique sequential limits.
+
+Any order-closed set containing a designated point is compact. A single
+member of its open cover leaves at most a bounded part to cover. With all
+points designated, the nonempty compact final segments have empty
+intersection, answering TBE-OP-9695. Designating just the first two
+ordinals makes each of their complements compact. The intersection has
+an open cover by bounded initial segments relative to it with no finite
+subcover, answering TBE-OP-10456. Neither witness is counted as a complete
+ambient assignment.
+
 ## Counting complete assignments
 
 The catalogue snapshot of the all-properties scope records
@@ -248,6 +292,7 @@ principles and their checked model.
 | `5550c5884d` | 232,799,446,833,980,638 | 110,222,585,075,058,204 | 32.1328% |
 | `600dc512f0` | 231,763,325,496,521,006 | 111,258,706,412,517,836 | 32.4349% |
 | `dced858201` | 230,013,407,596,028,302 | 113,008,624,313,010,540 | 32.9450% |
+| `900313ba11` | 228,004,664,249,617,766 | 115,017,367,659,421,076 | 33.5306% |
 
 For each revision, run the current [counting program](count.py) with
 the repository root of that revision as the working directory. Keep
