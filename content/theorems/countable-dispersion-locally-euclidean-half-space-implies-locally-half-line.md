@@ -1,5 +1,5 @@
 ---
-name: Non-discrete fixed-dimension half-space manifolds with countable dispersion set are locally half-lines
+name: Non-discrete spaces with a countable dispersion set and half-space charts of one fixed dimension are locally half-lines
 kind: implication
 hypotheses: [has-countable-dispersion-set, locally-n-euclidean-half-space, ~discrete]
 conclusion: locally-half-line

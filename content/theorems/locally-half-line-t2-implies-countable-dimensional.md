@@ -1,14 +1,14 @@
 ---
 name: Hausdorff locally half-line spaces are countable-dimensional
 kind: implication
-hypotheses: [locally-half-line, t2]
+hypotheses: [t2, locally-half-line]
 conclusion: countable-dimensional
 status: lean
 lean: TopologyByExample.countableDimensional_of_locallyHalfLine_of_t2
 ---
 ## Statement
 
-Every [Hausdorff](../properties/t2.md) [locally a Euclidean half-line](../properties/locally-half-line.md) space is [countable-dimensional](../properties/countable-dimensional.md).
+Every [Hausdorff](../properties/t2.md) space that is [locally a Euclidean half-line](../properties/locally-half-line.md) is [countable-dimensional](../properties/countable-dimensional.md).
 
 ## Proof
 

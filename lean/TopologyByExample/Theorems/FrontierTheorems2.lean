@@ -12,6 +12,7 @@ public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.BinaryHomology
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CozeroComplements
@@ -74,14 +75,6 @@ private theorem card_iUnion_le_mul_zero {I : Type 0} {Y : Type u} (A : I → Set
 variable {X : Type*} [TopologicalSpace X]
 
 /-! ### 1. `ω`-bounded separable spaces and cardinality bounds -/
-
-/-- Every separable `ω`-bounded space is compact: the closure of a countable dense
-subset is compact and equals the whole space. -/
-theorem compactSpace_of_omegaBounded_of_separable
-    (hω : ∀ s : Set X, s.Countable → IsCompact (closure s)) [hS : SeparableSpace X] :
-    CompactSpace X := by
-  obtain ⟨D, hDc, hDd⟩ := hS.exists_countable_dense
-  exact isCompact_univ_iff.mp (hDd.closure_eq ▸ hω D hDc)
 
 /-- Every separable Hausdorff space has cardinality at most `2 ^ 𝔠`. -/
 private theorem card_le_two_pow_continuum_of_separable_t2
@@ -146,7 +139,7 @@ theorem card_le_two_pow_continuum_of_locallyOrderable_of_omegaBounded_of_separab
     [LocallyOrderableSpace X]
     (hω : ∀ s : Set X, s.Countable → IsCompact (closure s)) [SeparableSpace X] :
     #X ≤ 2 ^ 𝔠 := by
-  have : CompactSpace X := compactSpace_of_omegaBounded_of_separable hω
+  have : CompactSpace X := compactSpace_of_separableSpace_of_omegaBounded hω
   have : LocallyHausdorffSpace X := LocallyOrderableSpace.locally_hausdorff
   exact card_le_two_pow_continuum_of_compact_of_locallyHausdorff_of_separable
 
@@ -621,7 +614,7 @@ set_option linter.longDeclaration false in
 /-- Constant-multiplicity Baire patch lemma: a non-discrete metacompact locally
 Euclidean (possibly with boundary) space contains a nonempty open patch `W` homeomorphic
 to an open ball in `ℝⁿ` (`n ≥ 1`) such that every compact subset of `W` is closed in `X`. -/
-private theorem exists_euclidean_patch_compact_isClosed
+theorem exists_euclidean_patch_compact_isClosed
     [hMC : MetacompactSpace X] (hM : LocalModels.Variable true X) (hnd : ¬DiscreteTopology X) :
     ∃ (n : ℕ) (W : Set X) (φ : OpenPartialHomeomorph X (Fin (n + 1) → ℝ)),
       IsOpen W ∧ W ⊆ φ.source ∧ φ '' W = Metric.ball (0 : Fin (n + 1) → ℝ) 1 ∧

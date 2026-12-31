@@ -27,7 +27,8 @@ import Mathlib.Tactic.TypeStar
 
 Proves that locally orderable locally path-connected spaces and GO-spaces with
 contractible neighbourhoods are locally metrizable (hence first-countable and
-compactly generated).
+compactly generated). It also proves that Hausdorff spaces with half-line charts
+are countable-dimensional and that completely regular F-spaces are `α₁`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.

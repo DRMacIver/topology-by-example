@@ -12,4 +12,4 @@ Every [locally orderable](../properties/locally-orderable.md), [$\omega$-bounded
 
 ## Proof
 
-Being $\omega$-bounded and separable forces $X$ to be compact (see [$\omega$-bounded separable spaces are compact](omega-bounded-separable-implies-compact.md)), and every [locally orderable space is locally Hausdorff](locally-orderable-implies-locally-hausdorff.md). Therefore $X$ has cardinality at most $2^{\mathfrak{c}}$ by [compact locally Hausdorff separable spaces have cardinality at most $2^{\mathfrak{c}}$](compact-locally-hausdorff-separable-implies-cardinality-at-most-2-to-c.md). $\blacksquare$
+Being $\omega$-bounded and separable forces $X$ to be compact (see [$\omega$-bounded separable spaces are compact](separable-omega-bounded-implies-compact.md)), and every [locally orderable space is locally Hausdorff](locally-orderable-implies-locally-hausdorff.md). Therefore $X$ has cardinality at most $2^{\mathfrak{c}}$ by [compact locally Hausdorff separable spaces have cardinality at most $2^{\mathfrak{c}}$](compact-locally-hausdorff-separable-implies-cardinality-at-most-2-to-c.md). $\blacksquare$

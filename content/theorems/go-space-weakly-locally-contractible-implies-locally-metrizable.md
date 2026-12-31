@@ -12,7 +12,7 @@ Every [generalised ordered space](../properties/go-space.md) that is [weakly loc
 
 ## Proof
 
-Let $X$ be a generalised ordered space with linear order $\le$, so open order-convex sets form a local basis at every point, and in particular every open ray $(a, \infty)$ and $(-\infty, b)$ is open. Consequently every closed interval $[a, b] = X \setminus ((-\infty, a) \cup (b, \infty))$ is closed, and $X$ is Hausdorff (given $u < v$, either some $z$ satisfies $u < z < v$ so $(-\infty, z)$ and $(z, \infty)$ separate them, or else $(-\infty, v)$ and $(u, \infty)$ are disjoint open neighbourhoods).
+Let $X$ be a generalised ordered space with linear order $\le$, so points are closed and every point has a neighbourhood base of order-convex sets. If $a < c$, then $c$ has an order-convex neighbourhood that misses $a$, and this neighbourhood lies in $(a, \infty)$. Hence every ray $(a, \infty)$ is open, and likewise every ray $(-\infty, b)$. Consequently every closed interval $[a, b] = X \setminus ((-\infty, a) \cup (b, \infty))$ is closed, and $X$ is Hausdorff (given $u < v$, either some $z$ satisfies $u < z < v$ so $(-\infty, z)$ and $(z, \infty)$ separate them, or else $(-\infty, v)$ and $(u, \infty)$ are disjoint open neighbourhoods).
 
 Fix $x \in X$ and choose a contractible (hence path-connected) neighbourhood $N$ of $x$. Pick an order-convex neighbourhood $C \subseteq N$ of $x$.
 

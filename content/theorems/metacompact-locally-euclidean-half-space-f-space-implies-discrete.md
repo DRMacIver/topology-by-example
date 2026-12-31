@@ -12,7 +12,12 @@ Every [metacompact](../properties/metacompact.md) [$F$-space](../properties/f-sp
 
 ## Proof
 
-If $X$ is not discrete, some point $x_0$ has a chart of positive dimension $n + 1$, giving an open Euclidean ball $B_0 \subseteq \mathbb{R}^{n+1}$ embedded as an open set of $X$ (shifting into the interior $\mathbb{R}^n \times (0, \infty)$ if needed). Take a point-finite open refinement $\mathcal{V}$ of a cover of $X$ by open Hausdorff chart neighbourhoods. The closed sets $F_k = \{p \in B_0 : |\{v \in \mathcal{V} : p \in v\}| \le k\}$ cover $B_0$, so by the Baire category theorem some $F_k$ has nonempty interior; picking a point in that interior maximising the number of members of $\mathcal{V}$ containing it and shrinking to an open ball contained both in this interior and in the pullback of their intersection gives a nonempty open patch $W \subseteq X$ mapped homeomorphically by a chart $\varphi$ onto the open unit ball $B(0, 1) \subseteq \mathbb{R}^{n+1}$ such that every $v \in \mathcal{V}$ meeting $W$ contains all of $W$. Every compact subset $K \subseteq W$ is then closed in $X$ (any $y \notin K$ lies in some $v \in \mathcal{V}$, which either misses $W$ or contains $W$ and hence $K$ as a closed subset of the Hausdorff open set $v$).
+Suppose that $X$ is not discrete. By the
+[existence of an open cube whose compact subsets are closed](metacompact-locally-euclidean-half-space-closed-compacta-cube.md),
+there are $n\ge 1$, an open set $W\subseteq X$ and a homeomorphism
+$\varphi:W\to(-1,1)^n$ such that every compact subset of $W$ is closed in $X$.
+Write $\|\cdot\|$ for the maximum norm on $\mathbb R^n$ and $\overline{B}(0,r)$
+for its closed ball of radius $r$ around $0$. Write $t_0$ for the first coordinate of $t\in\mathbb R^n$.
 
 Let $K = \varphi^{-1}(\overline{B}(0, 1/2)) \subseteq W$, which is compact and hence closed in $X$. Define $f_1, f_2 : X \to \mathbb{R}$ by
 $$f_1(x) = \max(0, \varphi(x)_0)\max(0, 1/2 - \|\varphi(x)\|), \qquad f_2(x) = \max(0, -\varphi(x)_0)\max(0, 1/2 - \|\varphi(x)\|)$$

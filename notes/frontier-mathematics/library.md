@@ -221,19 +221,19 @@ There are 111 implications, two transfer theorems and a result about a symmetric
 
 ### [Cardinality, local half-space charts and covering dimension](../../lean/TopologyByExample/Theorems/FrontierTheorems2.lean)
 
-- [Separable ω-bounded spaces are compact](../../content/theorems/omega-bounded-separable-implies-compact.md)
 - [Compact locally Hausdorff separable spaces have cardinality at most 2ᶜ](../../content/theorems/compact-locally-hausdorff-separable-implies-cardinality-at-most-2-to-c.md)
 - [Locally orderable ω-bounded separable spaces have cardinality at most 2ᶜ](../../content/theorems/locally-orderable-omega-bounded-separable-implies-cardinality-at-most-2-to-c.md)
 - [Zero-dimensional spaces with finitely generated homology have finitely many open sets](../../content/theorems/zero-dimensional-finitely-generated-homology-implies-finitely-many-open-sets.md)
 - [Lindelöf locally metrizable spaces have cardinality at most continuum](../../content/theorems/lindelof-locally-metrizable-implies-cardinality-at-most-c.md)
 - [Connected Hausdorff locally Euclidean (possibly with boundary) spaces have cardinality at most continuum](../../content/theorems/connected-locally-euclidean-half-space-t2-implies-cardinality-at-most-c.md)
 - [Pseudocompact Hausdorff locally Euclidean (possibly with boundary) spaces have cardinality at most continuum](../../content/theorems/pseudocompact-locally-euclidean-half-space-t2-implies-cardinality-at-most-c.md)
+- [A non-discrete metacompact space with half-space charts contains an open cube whose compact subsets are closed](../../content/theorems/metacompact-locally-euclidean-half-space-closed-compacta-cube.md)
 - [Metacompact strongly connected locally Euclidean spaces with boundary are discrete](../../content/theorems/metacompact-locally-euclidean-half-space-strongly-connected-implies-discrete.md)
 - [Metacompact basically disconnected locally Euclidean spaces with boundary are discrete](../../content/theorems/metacompact-locally-euclidean-half-space-basically-disconnected-implies-discrete.md)
 - [Metacompact F-spaces that are locally Euclidean with boundary are discrete](../../content/theorems/metacompact-locally-euclidean-half-space-f-space-implies-discrete.md)
 - [Metacompact strongly zero-dimensional locally Euclidean spaces with boundary are discrete](../../content/theorems/metacompact-locally-euclidean-half-space-strongly-zero-dimensional-implies-discrete.md)
-- [Non-discrete fixed-dimension half-space manifolds with countable dispersion set are locally half-lines](../../content/theorems/countable-dispersion-locally-euclidean-half-space-implies-locally-half-line.md)
-- [Metrizable spaces with a compact open basis have dimension at most one](../../content/theorems/compact-open-basis-metrizable-implies-finite-dimensional.md)
+- [Non-discrete spaces with a countable dispersion set and half-space charts of one fixed dimension are locally half-lines](../../content/theorems/countable-dispersion-locally-euclidean-half-space-implies-locally-half-line.md)
+- [Metrizable spaces with a compact open basis have dimension at most one](../../content/theorems/compact-open-basis-metrizable-implies-dim-at-most-one.md)
 
 ### [GO-spaces and locally orderable spaces with path-connected neighbourhoods](../../lean/TopologyByExample/Theorems/FrontierTheorems3.lean)
 
@@ -265,7 +265,7 @@ There are 111 implications, two transfer theorems and a result about a symmetric
 - [Noetherian spaces with a countable $k$-network are Markov Rothberger](../../content/theorems/noetherian-countable-k-network-implies-markov-rothberger.md)
 - [Noetherian spaces with a countable $k$-network are countable-dimensional](../../content/theorems/noetherian-countable-k-network-implies-countable-dimensional.md)
 - [Countably compact $G_\delta$-spaces have countable spread](../../content/theorems/countably-compact-gdelta-space-implies-countable-spread.md)
-- [Disjoint union of a discrete space and a space without isolated points](../../content/theorems/sum-discrete-no-isolated-point.md)
+- [A sum of a discrete space and one without isolated points keeps homeomorphism groups finite, countable, abelian or torsion](../../content/theorems/sum-discrete-no-isolated-point.md)
 - [Knaster–Kuratowski quotient over countable discrete spaces is an $\aleph_0$-space](../../content/theorems/knaster-quotient-countable-discrete-aleph-zero.md)
 
 ### [Compactness, rigidity, homogeneity and finite rank](../../lean/TopologyByExample/Theorems/FrontierTheorems5.lean)

@@ -1,5 +1,5 @@
 ---
-name: Disjoint union of a discrete space and a space without isolated points
+name: A sum of a discrete space and one without isolated points keeps homeomorphism groups finite, countable, abelian or torsion
 kind: transfer
 operator: sum
 exchange: true

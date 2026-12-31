@@ -1,7 +1,7 @@
 ---
 name: Pseudocompact Hausdorff locally Euclidean (possibly with boundary) spaces have cardinality at most continuum
 kind: implication
-hypotheses: [pseudocompact, locally-euclidean-half-space, t2]
+hypotheses: [pseudocompact, t2, locally-euclidean-half-space]
 conclusion: cardinality-at-most-c
 status: lean
 lean: TopologyByExample.card_le_continuum_of_pseudocompact_of_locallyEuclideanHalf_of_t2

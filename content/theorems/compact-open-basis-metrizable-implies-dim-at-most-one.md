@@ -8,7 +8,7 @@ lean: TopologyByExample.dimAtMostOne_of_prespectral_of_metrizable
 ---
 ## Statement
 
-Every [metrizable](../properties/metrizable.md) space with a [basis of compact open sets](../properties/compact-open-basis.md) has [covering dimension at most $1$](../properties/dim-at-most-one.md) (in fact, covering dimension at most $0$).
+Every [metrizable](../properties/metrizable.md) space with a [basis of compact open sets](../properties/compact-open-basis.md) has [covering dimension at most $1$](../properties/dim-at-most-one.md).
 
 ## Proof
 
@@ -29,4 +29,4 @@ and satisfy $C_i\subseteq U_i$. Now
 $V_{D,i}=C_i\setminus\bigcup_{j<i} C_j$ are disjoint and cover $D$.
 As the pieces are open and pairwise disjoint, the sets
 $V_i=\bigcup_D V_{D,i}$ give a pairwise disjoint open shrinking of
-the original cover. Thus $X$ has covering dimension at most zero. $\blacksquare$
+the original cover. Thus $X$ has covering dimension at most zero, and in particular at most one. $\blacksquare$
