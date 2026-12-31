@@ -5,15 +5,15 @@
 
 Classical topology spends almost all of its energy on spaces that satisfy at
 least the Hausdorff axiom $T_2$, and usually much more. Yet when one enumerates
-the logically consistent profiles of hundreds of binary topological invariants
-under Zermelo--Fraenkel choice ($\ZFC$), the Hausdorff world accounts for a
-tiny fraction of the landscape: more than ninety-eight percent of consistent
-property combinations lie outside $T_2$, and a substantial share already fails
-$T_1$ while remaining $T_0$.
+the profiles of hundreds of binary topological invariants under
+Zermelo--Fraenkel set theory with choice ($\ZFC$), the Hausdorff world accounts
+for a tiny fraction of the landscape: in one snapshot of the classification,
+with $312$ properties, more than ninety-eight percent of the combinations not
+yet excluded by a known theorem lie outside $T_2$.
 
 Much of that vast non-Hausdorff terra incognita is noisy at first contact. If
-arbitrary spaces without $T_0$ are permitted, almost any wild algebraic
-topology can be manufactured trivially by taking products with an indiscrete
+arbitrary spaces without $T_0$ are permitted, many unusual combinations of
+properties can be manufactured trivially by taking products with an indiscrete
 pair or passing to coarse partition topologies. Imposing the single axiom $T_0$
 cuts away those trivialities in one stroke: distinct points now have distinct
 neighbourhood filters, so the \emph{specialisation relation}
@@ -33,9 +33,9 @@ than ad-hoc tricks:
     Here spaces have nontrivial specialisation order or convergent sequences
     with multiple limits, yet still carry subtle one-dimensionality, domain
     completeness, finite homotopy models, or cut-point rigidity. Removing
-    Hausdorffness forces us to invent new tools---compact-preserving
+    Hausdorffness calls for other tools---compact-preserving
     coarsenings, adherence cores, finite-contact monotone--light theorems,
-    and interleaved topological games---and those new tools unify phenomena
+    and interleaved topological games---and those tools unify phenomena
     that looked unrelated on the surface.
   \item \textbf{Pathological $T_1$ and Hausdorff refinements:}
     Even inside regular, completely normal, or extremally disconnected
@@ -49,7 +49,7 @@ than ad-hoc tricks:
 \section{Conventions Fixed Throughout}
 
 To prevent subtle ambiguities across subfields where authors follow opposite
-conventions, we fix five standing conventions:
+conventions, we fix six standing conventions:
 \begin{itemize}
   \item \textbf{Kolmogorov ambient assumption:} Every topological space in a
     featured construction or example satisfies $T_0$. When a general theorem is
@@ -106,7 +106,8 @@ Before plunging into proofs, here is a quick sampling of the payoffs ahead:
   \item Yet if a weak Hausdorff space has covering dimension at most $1$---or
     if a space merely has unique sequential limits and a countable dispersion
     set---then no torsion can exist in $\pi_1$, all higher homotopy groups
-    vanish, and any cut-point-free locally path-connected specimen whose $H_1$
+    vanish, and any connected, cut-point-free, locally path-connected specimen
+    with at least two points whose $H_1$
     has finite rank over even a single nonzero ring must in fact be a
     \emph{compact Hausdorff finite graph} (\cref{ch:one-dim-nonhausdorff}).
   \item Drop Hausdorffness in a domain-theoretic setting, and a coherent
@@ -118,14 +119,14 @@ Before plunging into proofs, here is a quick sampling of the payoffs ahead:
     hereditarily compact (\cref{ch:core-compact}).
   \item Turn covering games into point games on the upper Vietoris space
     $\mathcal{T}(X)$ and sums immediately become products; meanwhile, on the
-    Fortissimo cylinder $L \times [0,1]$, remembering only the last two
+    square $L^2$ of the Fortissimo space, remembering only the last two
     covers fails Menger, whereas remembering two \emph{nonconsecutive} covers
     wins the single-choice $k$-Rothberger game (\cref{ch:covering-games}).
   \item Every Artinian $T_0$ space retracts by deformation onto a finite $T_0$
-    subspace keeping any finite mark set fixed, while a $145$-point finite
-    $T_0$ poset manages to have the integral homology of a point without being
-    aspherical by hiding Higman's infinite simple quotient group inside a
-    Banach algebra inverse (\cref{ch:finite-models}).
+    subspace keeping any finite mark set fixed, while a finite $T_0$ poset
+    (a computed model has $145$ points) has the integral homology of a point
+    and Higman's infinite group as its fundamental group without being
+    aspherical, as an inverse taken in a Banach algebra shows (\cref{ch:finite-models}).
 \end{itemize}
 Between those big stories sit three crisp gems: the strictly $T_0$ Babel cubes
 $\mathcal{B}$ and $\mathcal{C}$ (\cref{ch:babel-cubes}), a uniform four-step

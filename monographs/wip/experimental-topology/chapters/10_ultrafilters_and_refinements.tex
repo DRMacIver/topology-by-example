@@ -2,8 +2,9 @@
 \label{ch:refinements}
 
 \begin{remark}[Frontier survey status]
-The results in this chapter synthesise three tightly linked pure-$\ZFC$
-theories staged across recent repository developments. Rather than reproducing
+The results in this chapter synthesise three tightly linked $\ZFC$
+theories staged across recent repository developments (the few statements that
+use a further hypothesis say so). Rather than reproducing
 all intermediate lemmas at full length, we record exact theorem statements,
 constructions, and the guiding proof mechanisms.
 \end{remark}
@@ -33,8 +34,8 @@ combinatorial ultrafilter properties: $\mathcal{U}$ is a \emph{$P$-point} if
 every countable family $(A_n)_{n \in \N}$ in $\mathcal{U}$ admits a
 \emph{pseudointersection} $B \in \mathcal{U}$ almost contained in every $A_n$
 ($|B \setminus A_n| < \aleph_0$), and a \emph{rapid $P$-point} if it is a
-$P$-point whose members have increasing enumerations eventually dominating any
-prescribed function $\N \to \N$.
+$P$-point such that for every function $f \colon \N \to \N$ the increasing
+enumeration of some member of $\mathcal{U}$ eventually dominates $f$.
 
 Combinatorially, single-ultrafilter spaces correspond cleanly to these two
 ultrafilter properties via an indexed-partition test:
@@ -58,8 +59,9 @@ Let $X$ be a Hausdorff space.
     every subset of nonisolated points of $X$ is closed (in particular, $X$ is
     scattered and \emph{submaximal}---meaning every dense subset is open).
   \item $X$ is extremally disconnected with countable fan tightness if and only
-    if every nonisolated point of $X$ has an open neighbourhood modeled on a
-    single $P$-point ultrafilter; replacing countable fan tightness by countable
+    if every nonisolated point $x$ of $X$ has an open neighbourhood
+    homeomorphic to $\N \cup \{\mathcal{U}\}$ for some $P$-point $\mathcal{U}$,
+    with $x$ corresponding to $\mathcal{U}$; replacing countable fan tightness by countable
     strong fan tightness replaces $P$-points by rapid $P$-points.
   \item Consequently, in $\ZFC$, a nondiscrete Hausdorff extremally
     disconnected space of countable (resp.\ strong) fan tightness exists if
@@ -106,11 +108,14 @@ measure refinement}:
     Recall that a \emph{Sierpi{\'n}ski set} is an uncountable subset of $\R$
     meeting every Lebesgue null set in at most a countable set. Inside this
     refined interval, existence of a dense Lindel{\"o}f subspace is equivalent
-    in $\ZFC$ to the existence of a Sierpi{\'n}ski set! Whenever a
-    Sierpi{\'n}ski set exists (and avoiding null tuples via summable errors),
-    every subspace of every finite power is Hurewicz and the countable power is
-    hereditarily Lindel{\"o}f, yet every power with at least two coordinates is
-    meagre in itself via the difference map.
+    in $\ZFC$ to the existence of a Sierpi{\'n}ski set! When one exists, some
+    dense subspace has all its subspaces Hurewicz. Under $\CH$ one can choose a
+    Sierpi{\'n}ski set $S$ with a stronger property: for each $m \ge 1$ and each
+    null $N \subseteq \R^m$, all $m$-tuples of distinct points of $S$ outside
+    some countable set avoid $N$. For the clopen measure refinement of such an
+    $S$, every subspace of every finite power is Hurewicz and the countable
+    power is hereditarily Lindel{\"o}f, yet every power with at least two
+    coordinates is meagre in itself via the difference map.
 \end{itemize}
 
 \section{Ultrafilter-Coded Rigid Baire Traces}
@@ -143,8 +148,8 @@ Under the ultrafilter branch coding refinement of $\N^{\N}$:
 \end{theorem}
 
 On any subspace of a \emph{nodec} space (every nowhere dense set is closed and
-discrete) with countable \emph{$\pi$-weight} (a countable family of nonempty
-open sets inside which every nonempty open set contains at least one member),
+discrete) with countable \emph{$\pi$-weight} (there is a countable family of
+nonempty open sets such that every nonempty open set contains a member of it),
 countable extent, countable spread, hereditary separability, Lindel{\"o}fness,
 and the hereditary Rothberger property all collapse to one invariant, tightly
 linking the subspace theory of these rigid traces to classical covering

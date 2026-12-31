@@ -7,7 +7,7 @@ homotopy types of finite simplicial complexes. Even better, finite $T_0$ posets
 turn out to act as exact deformation-retract skeletons for huge infinite classes
 of $T_0$ spaces, while also housing compact pathological algebraic objects
 such as an acyclic, non-aspherical poset whose fundamental group is Higman's
-infinite simple quotient group~\cite{higman1951,bdh1980}.
+infinite four-generator group~\cite{higman1951,bdh1980}.
 
 \section{Artinian Finite Homotopy Models and Well-Partial-Orders}
 \label{sec:artinian-models}
@@ -15,7 +15,7 @@ infinite simple quotient group~\cite{higman1951,bdh1980}.
 Place two incomparable points $a$ and $b$ above the chain of natural numbers,
 with open sets being the lower sets. Even though the chain is infinite,
 sending every natural number to $0$ defines a \emph{deformation retraction}
-onto the $3$-point space $\{0, a, b\}$ keeping $a$ and $b$ fixed: a continuous
+onto the $3$-point subspace $S = \{0, a, b\}$ keeping $S$ fixed: a continuous
 homotopy $H \colon X \times [0,1] \to X$ starting at $H(\cdot, 0) =
 \mathrm{id}_X$, ending inside $S$ at time $1$, and keeping every point of
 $S$ stationary ($H(s, t) = s$) throughout. Here we keep points fixed at
@@ -23,13 +23,15 @@ time $t = 0$ and snap immediately to the retraction at every $t > 0$
 (continuous at $0$ because points move only downwards in the lower-set
 order!). Whenever $X$ deformation retracts onto $S$, every homotopy and
 homology invariant of $X$ coincides with that of $S$. This simple trick
-generalises to every Artinian $T_0$ space.
+generalises to every Artinian $T_0$ space, provided we only ask the homotopy
+to fix a prescribed finite set of points rather than all of $S$.
 
 \begin{definition}[Artinian space]
 A topological space $X$ is \emph{Artinian} if every strictly descending sequence
 of open sets stabilises (equivalently, every nonempty family of open sets has
-a minimal member, or every point $x$ has a least open neighbourhood $U_x$ in
-the Alexandrov topology).
+a minimal member). In particular every point $x$ has a least open neighbourhood
+$U_x$, so the topology is Alexandrov. The converse fails: an infinite discrete
+space is Alexandrov but not Artinian.
 \end{definition}
 
 In this chapter's convention for Alexandrov and Artinian spaces, write
@@ -40,8 +42,10 @@ of $U$ has an upper bound in $U$.
 \begin{theorem}[Pointed Artinian finite homotopy model theorem]
 \label{thm:artinian-model}
 Let $X$ be an Artinian $T_0$ space and let $D \subseteq X$ be any finite set of
-marks. Then $X$ deformation retracts onto a finite $T_0$ subspace $S \supseteq
-D$ keeping $D$ pointwise fixed throughout the homotopy. Consequently:
+marks. Then there are a finite $T_0$ subspace $S \supseteq D$, a retraction
+$r \colon X \to S$, and a homotopy in $X$ from $\mathrm{id}_X$ to $r$ keeping
+$D$ pointwise fixed throughout (the other points of $S$ may move at
+intermediate times). Moreover $S$ can be chosen so that:
 \begin{enumerate}
   \item $X$ contracts to a point $d \in D$ keeping $d$ fixed if and only if
     $S$ does;
@@ -60,16 +64,17 @@ to a least member of the family.
 Choose one representative point in each family member in order of increasing
 inclusion: in each member $M$, directedness allows us to pick a representative
 dominating every mark in $M$ as well as the representatives of all strictly
-smaller members (and lying outside those smaller members unless forced).
+smaller members and lying outside those smaller members (a directed open set
+is never a finite union of strictly smaller open sets).
 Sending each $x$ to the representative of its least member defines a
 continuous retraction onto a finite $T_0$ subspace $S \supseteq D$ fixing $D$.
 
 Now iterate this family refinement infinitely many times, at each stage
 inserting an intermediate family whose representatives dominate both adjacent
-stages' representatives (making successive retractions $r_n, r_{n+1}$
-pointwise comparable, $r_{n+1}(x)$ and $r_n(x)$ ordered cleanly) and refining
+stages' representatives (so that successive retractions $r_n, r_{n+1}$ lie
+pointwise below a common map $s_n$, giving $r_n \le s_n \ge r_{n+1}$) and refining
 around each earlier image point $y$ so every $x$ with $y \not\le x$ lies in a
-member missing $y$. Because the least open neighbourhoods containing $x$ form a
+member missing $y$. Because the least family members containing $x$ form a
 descending chain in the Artinian space $X$, they stabilise at every single
 point $x$, forcing every sufficiently late image of $x$ to satisfy
 $r_n(x) \le x$. Even though the stabilisation index depends on $x$,
@@ -80,8 +85,8 @@ retraction $r_0$ keeping every mark in $D$ fixed at all times!
 
 What happens if we relax the Artinian assumption while forbidding infinite
 antichains? A poset is a \emph{well-partial-order} (WPO) if it is
-well-founded and has no infinite antichains (so under our lower-set topology, a
-WPO is an Artinian poset with no infinite antichain). Using Dickson's lemma on
+well-founded and has no infinite antichains (so the lower-set topology of a
+poset is Artinian exactly when the poset is a WPO). Using Dickson's lemma on
 products of WPOs yields a clean criterion for finite order retracts across
 partitions:
 
@@ -96,9 +101,12 @@ decreases $b \in B$, preserving both $b \le a$ and $a \not\le b$. Since
 $A \times B^{\mathrm{op}}$ is a WPO by Dickson's lemma, those upper conditions
 are generated by finitely many minimal pairs; adding those coordinates as marks
 for separate finite order retracts on $A$ and $B$ guarantees that comparisons
-across the partition are both preserved and reflected! (Together with dual
-chain constructions, this finite homotopy skeleton classified $1{,}132{,}635$
-$T_0$ Artinian profiles across $49$ distinguishing properties.)
+across the partition are both preserved and reflected! (In the companion study
+of Artinian spaces, $1{,}132{,}635$ $T_0$ profiles survive the known exclusions,
+and $49$ properties suffice to tell surviving profiles apart. Of these profiles
+$293{,}072$ are realised in $\ZFC$, while each of the others exists exactly under
+a stated cardinal hypothesis, in some cases the existence of a measurable
+cardinal.)
 
 \section{An Acyclic, Non-Aspherical Finite Poset with Higman's Group}
 \label{sec:higman-poset}
@@ -117,8 +125,8 @@ homotopically intricate, recall three mechanisms~\cite{hatcher2002}:
     ($G = [G, G]$, where every element is a product of commutators
     $aba^{-1}b^{-1}$) has $H_1 = 0$ and becomes invisible to integral
     $1$-homology.
-  \item \textbf{Balanced presentation complexes are acyclic:} Given a
-    finite presentation $\langle g_1, \dots, g_r \mid w_1, \dots, w_s \rangle$,
+  \item \textbf{Balanced presentations of perfect groups give acyclic
+    complexes:} Given a finite presentation $G = \langle g_1, \dots, g_r \mid w_1, \dots, w_s \rangle$,
     glue $r$ loops ($1$-cells) to one base vertex ($0$-cell) and attach $s$
     disks ($2$-cells) along the relator loops $w_j$. The resulting
     \emph{presentation complex} $K$ has $\pi_1(K) \cong G$. When $r = s$
@@ -167,12 +175,19 @@ $\varphi \colon S^2 \to Y$ representing $[\varphi] = 2\iota - g \cdot \iota \in
 \]
 
 \begin{theorem}[Banach-algebra obstruction to asphericity]
-The finite CW-complex $X$ (and via McCord's functor~\cite{mccord1966} its
-barycentric finite $T_0$ poset model, which realises this in as few as $145$
-points) is integrally acyclic, has fundamental group $\pi_1(X) \cong G$
-(infinite, torsion-free, nonabelian), yet has $\pi_2(X) \ne 0$, so $X$ is not
-aspherical.
+The finite CW-complex $X$ (and hence, by McCord's theorem~\cite{mccord1966},
+any finite $T_0$ poset weakly equivalent to it) is integrally acyclic, has
+fundamental group $\pi_1(X) \cong G$ (infinite, torsion-free, nonabelian), yet
+has $\pi_2(X) \ne 0$, so $X$ is not aspherical.
 \end{theorem}
+
+A direct mapping-cylinder construction gives a poset model of $X$ with only
+$145$ points, its homology checked by computer rather than in Lean. The
+repository also contains an $84$-point finite $T_0$ space which is proved in
+Lean to be integrally acyclic, to have fundamental group $G$ and not to be
+aspherical. That proof uses a twisted cocycle on the universal cover instead of
+the argument below, and we do not claim that the $84$-point space is weakly
+equivalent to $X$.
 
 \begin{proof}
 Since attaching a $2$-sphere and a $3$-cell preserves $\pi_1$~\cite{hatcher2002},
@@ -198,8 +213,8 @@ series
 \[
   u = \sum_{n=0}^{\infty} 2^{-n-1} g^n \in \ell^1(G).
 \]
-If $b(2 - g) = 1$ for some $b \in \Z G$, multiplying on the right by $u$ in
-$\ell^1(G)$ forces $b = u$. Yet since $g$ has infinite order, the coefficient
+If $v(2 - g) = 1$ for some $v \in \Z G$, multiplying on the right by $u$ in
+$\ell^1(G)$ forces $v = u$. Yet since $g$ has infinite order, the coefficient
 of $u$ at the identity $1 \in G$ is $1/2 \notin \Z$, a contradiction! In one
 line: $2 - g$ has augmentation $1$, so killing it kills $H_2$; yet it is not a
 unit in $\Z G$, so $\pi_2(X)$ survives!
@@ -209,20 +224,23 @@ unit in $\Z G$, so $\pi_2(X)$ survives!
 \label{sec:local-homotopy}
 
 In another direction, local homotopy properties also fracture into clean
-poset-model obstructions. Distinguish \emph{weakly locally contractible}
-(every neighbourhood contains a subneighbourhood contracting inside the outer
-one) from \emph{locally simply connected} (a neighbourhood basis of simply
-connected opens) and \emph{locally contractible} (a neighbourhood basis of
-contractible opens). By attaching a chain of descending circles $M_1, M_2$ in
-a $6$-point finite $T_0$ core (retracting each neighbourhood via straight-line
-homotopies in the specialisation order onto $M_1$ or $M_2$), or forming
-descending two-spheres over a convergent sequence, one obtains compact
-first-countable $T_0$ spaces in which every point has a basis of simply
-connected open neighbourhoods (each contracting inside the next larger shell)
-yet \emph{no contractible neighbourhood exists at all}. Combined with open
-extensions of countable powers of $S^1$ and $S^2$ and disjoint sums, just
-twenty-two generators realise all $6{,}384$ realizable profiles of eight
-local-homotopy and twelve context properties!
+poset-model obstructions. Distinguish \emph{LC} spaces (every neighbourhood
+of a point contains a smaller one contracting inside the outer
+one) from \emph{locally simply connected} ones (a neighbourhood basis of simply
+connected opens) and \emph{locally contractible} ones (a neighbourhood basis of
+contractible opens). Arranging copies of the $4$-point circle so that they
+descend to a limit point $p$, one obtains two countable compact first-countable
+$T_0$ spaces, both LC. In the \emph{descending two-spheres}, $p$ and a chain
+point below each circle complete it to a $6$-point model of $S^2$. Every point
+then has a basis of simply connected open neighbourhoods (at $p$, each
+contracting inside the next larger shell), yet every neighbourhood of $p$
+retracts onto a $6$-point sphere, so \emph{$p$ has no contractible neighbourhood
+at all}. In the \emph{descending circles}, every neighbourhood of $p$ retracts
+onto a $4$-point circle, so $p$ does not even have a simply connected
+neighbourhood. Variants of these, open extensions of countable powers of $S^1$
+and $S^2$, and other known examples supply twenty-two generators whose finite
+disjoint sums, together with the one-point space, realise all $6{,}384$
+realisable profiles of eight local-homotopy and twelve context properties!
 
 \section{Marked Singular Chains in Arbitrary Aspherical Spaces}
 \label{sec:marked-chains}

@@ -47,7 +47,7 @@ generalised tube lemma) and coordinate projections pass between
 $\mathcal{T}(X) \times \mathcal{T}(Y)$ and $\mathcal{T}(X \times Y)$.
 
 An \emph{observation rule} is a map $H \colon \N \to \pow{\N}$ with
-$n \in H(n)$ specifying which earlier innings' covers Player~II may consult at
+$n \in H(n) \subseteq \{0, \dots, n\}$ specifying which earlier innings' covers Player~II may consult at
 turn~$n$ ($H(n) = \{0,\dots,n\}$ is full history; $H(n) = \{n\}$ is a
 \emph{Markov} strategy; $H(n) = \{n-1, n\}$ is \emph{$2$-Markov}). Let
 $r \in \{1, \mathrm{fin}, \mathrm{ct}\}$ specify single, finite, or countable
@@ -74,8 +74,12 @@ game and $S_1(\mathcal{A})$ for the non-interactive single-selection principle.
     $Y$ in $k$-games), then $X \sqcup Y$ has the exact same winning rules of
     size $r$ as $X$ alone, and every winning rule on $X$ transfers to
     $X \times Y$. If Player~II has a full-history winning strategy of size
-    $r \in \{1, \mathrm{fin}\}$ on $X$, multiplying or summing with $Y$
-    preserves every winning observation rule of $Y$.
+    $r \in \{1, \mathrm{fin}\}$ on $X$, then multiplying or summing with $Y$
+    preserves a full-history winning strategy of size $r$ on $Y$, the
+    corresponding selection principle for $Y$, and the property that every
+    cover of $Y$ of the given kind has a countable subcover of that kind.
+    (Shorter memory is not preserved: a one-point $Y$ has a Markov winning
+    strategy, while $X \times Y \cong X$ need not.)
 \end{enumerate}
 \end{theorem}
 
@@ -94,7 +98,7 @@ as already witnessed on the uncountable Fort space!
 
 Let $L = \omega_1 \cup \{\infty\}$ be the Fortissimo space (countable ordinals
 isolated, neighbourhoods of $\infty$ cocountable). Asking whether every
-winning Menger strategy can be compressed to $2$-Markov memory~\cite{pearl-2007-open-problems-ii}
+winning Menger strategy can be compressed to $2$-Markov memory~\cite{clontz-dow-2018-almost-compatible}
 receives a dramatic negative answer on $L^2$---accompanied by an equally
 dramatic reversal when the two visible covers are allowed to be nonconsecutive.
 
@@ -155,7 +159,7 @@ principles? Two distinct mechanisms collapse the hierarchy cleanly:
     quotient.)
   \item \textbf{Local filter games for $k$-covers:} Playing the local
     neighbourhood-filter game at $x$ against a fixed compact target $K$ collapses
-    $k$-Menger spaces to locally compact hemicompact spaces (where countably
+    $k$-Menger spaces to weakly locally compact hemicompact spaces (where countably
     many compact sets swallow all compact subsets)! Whenever every point wins
     this local game---including every $W$-space and every space of
     \emph{pointwise countable type} (each point lies in a compact set admitting
@@ -182,7 +186,7 @@ compact sets and strategic upgrades in Rothberger and $k$-Menger spaces:
   \item Yet non-regularity separates $k$-Menger from $k$-Rothberger in size
     $\cont$: equipping $[0,1]$ with the cocountable refinement $\tau_{\mathrm{cc}}$
     (open sets $U \setminus C$, $U$ Euclidean open, $C$ countable) produces a
-    functionally Hausdorff ($T_{2.5}$), anti-compact space where Player~II
+    functionally Hausdorff, anti-compact space where Player~II
     wins the $k$-Menger game (even though $[0,1]$ has uncountable size and
     shrinking Euclidean covers of Lebesgue measure $< 2^{-(n+2)}$ defeat
     $k$-Rothberger!).

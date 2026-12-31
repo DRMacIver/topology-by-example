@@ -10,7 +10,7 @@ clopen subsets containing $x$ (which always contains the connected component,
 and can be strictly larger in non-compact spaces); and the \emph{compact-open
 topology} on $\Homeo(X)$ has subbasis $\{h : h(K) \subseteq U\}$ for compact
 $K$ and open $U$ (on compact Hausdorff spaces this always makes $\Homeo(X)$ a
-topological group, whereas on disconnected or non-Hausdorff spaces composition
+topological group, whereas on non-compact or non-Hausdorff spaces composition
 or inversion can fail continuity!). Once trivial non-$T_0$ permutations are set
 aside, four algebraic mechanisms govern $\Homeo(X)$ across wide classes of
 spaces.
@@ -69,7 +69,7 @@ $X \sqcup Y$ is homeomorphic across finitely many matching chains:
 $\Homeo(Y^+ \sqcup Y) \cong (\mathrm{Fin}(\N), \triangle)$, countably
 infinite and discrete in the compact-open topology! By contrast, shrinking
 every $C_n$ to a single point produces a convergent sequence $L$ and discrete
-countable $R$ whose sum $L \sqcup R$ recovers Robert Israel's counterexample
+countable $R$ whose sum $L \sqcup R$ is a locally compact metrizable space
 where inversion fails compact-open continuity.
 \end{example}
 
@@ -92,7 +92,7 @@ stabilisers.
   \item In any connected space with a torsion homeomorphism group, no cut
     point can separate two points of its own orbit. On the other hand, in any
     nonempty connected \emph{cut-point space} (in which every point is a cut
-    point), fixing a root $b$ and choosing a component side $F(p)$ of $X
+    point), fixing a root $b$ and choosing a side $F(p)$ of a separation of $X
     \setminus \{p\}$ missing $b$ produces a nested family ($q \in F(p)
     \implies F(q) \cup \{q\} \subseteq F(p)$) forcing every finite colouring
     to admit a cut point separating two points of the same colour. Hence
@@ -104,15 +104,18 @@ stabilisers.
 \end{enumerate}
 \end{theorem}
 
-At the opposite, finite $T_0$ end of the spectrum sits a tiny sharpness result:
+At the opposite, finite end of the spectrum sits a tiny result showing what the
+$T_0$ axiom does to generic points:
 
-\begin{example}[A minimal four-point $T_0$ fixed-point-free mover]
-Consider a $T_0$ space whose homeomorphism group moves both a dense singleton
-(a generic point) and a closed singleton without fixed points. By extracting
-four pairwise distinct points from the dense orbit and closed orbit, no space
-with fewer than four points can achieve this: the minimal $T_0$ example has
-exactly four points, featuring an involution exchanging a pair of dense points
-and a pair of closed points.
+\begin{example}[Generic points and fixed-point-free homeomorphisms]
+In a $T_0$ space at most one singleton is dense, so every homeomorphism fixes a
+generic point. A space with a generic point $g$ and a fixed-point-free
+homeomorphism $h$ is therefore never $T_0$. If it also has a closed point $c$,
+then $g, h(g), c, h(c)$ are four distinct points. Four points suffice: on
+$\{g_0, g_1, c_0, c_1\}$, let the nonempty open sets be those containing both
+$g_0$ and $g_1$, and exchange $g_0$ with $g_1$ and $c_0$ with $c_1$. This is the
+one non-$T_0$ space of the chapter, included only to show why the axiom matters
+here.
 \end{example}
 
 \section{Sheet Cancellation and Exponent-Six Railway Trees}
@@ -131,7 +134,7 @@ the $X$-coordinate:
     $\sigma_x \in \Sym(I)$ and $x \mapsto \sigma_x(i)$ continuous. When $I$ is
     finite, $\Homeo(X \times I) \cong \LCmap(X, \Sym(I))$, the group of
     locally constant maps into $\Sym(I)$. Consequently, finite discrete
-    factors cancel: if $Y \times I \cong X \times I$ for finite $I$, then
+    factors cancel: if $Y \times I \cong X \times I$ for finite nonempty $I$, then
     $Y \cong X$.
   \item For any infinite totally separated Polish space $Z$, building a
     totally disconnected separable $G_\delta$ tree $W(Z)$ by attaching pieces
@@ -166,28 +169,30 @@ centres (for instance $\R$ with rational marks) and adjoin translated rows of
 \emph{bridge points} governed by a nonempty set $S$ of offsets, keeping
 all marks distinct. Several clean laws emerge at once:
 \begin{itemize}
-  \item \textbf{Period rigidity:} Every self-homeomorphism comes from a
+  \item \textbf{Period rigidity:} Over the line $\R$, every self-homeomorphism comes from a
     translational period of the offset set $S$, giving a free action of a
     torsion-free abelian group whose bridges are isolated in their orbits
     (hence discrete in the compact-open topology).
   \item \textbf{Two landmark lines:} Taking $S = \{n \sqrt{2} : n \in \N\}$
-    gives a strongly connected, second-countable, $1$-dimensional \emph{locally
-    Euclidean} non-Hausdorff manifold (every point has a neighbourhood
+    gives a strongly connected, second-countable, \emph{locally
+    Euclidean} non-Hausdorff $1$-manifold of infinite covering dimension (every point has a neighbourhood
     homeomorphic to an open interval of $\R$, just like the line with two
     origins, except here infinitely many bridge origins prevent $T_2$) that is
     \emph{rigid} yet admits a \emph{fixed-point-free open self-embedding}
-    (shifting by $\sqrt{2}$)! Taking $S = \Q$ gives a second-countable locally
-    Euclidean line whose homeomorphism group is $(\Q, +)$ acting freely with
+    (shifting by $\sqrt{2}$)! Taking $S = \Q\sqrt{2}$ (not $\Q$ itself, for which the
+    marks over rational centres would coincide) gives a second-countable locally
+    Euclidean line whose homeomorphism group is isomorphic to $(\Q, +)$, acting freely with
     dense orbits on the real line.
   \item \textbf{Strong connectedness, paths, and homotopy:} Whenever a dense
     row of marks and its bridges survives, every continuous real-valued
     function is constant; hence every finite deletion leaves both lines
     strongly connected (in particular, cut-point-free). A jump condition
     (bridges jumping from arbitrarily high marks to arbitrarily low ones)
-    connects every pair of points by an injective continuous path while
+    connects every pair of distinct points by an injective continuous path while
     obstructing any embedded arc between a bridge and its first mark. Each
-    bridge adds one free generator to $\pi_1$ and $H_1(-;\Z)$ with vanishing
-    higher homotopy and homology. Extending the same construction to the
+    bridge adds one free generator to $\pi_1$ and $H_1(-;\Z)$, and over a
+    contractible, locally path connected base such as $\R$ the higher homotopy
+    and homology vanish. Extending the same construction to the
     Hawaiian earring yields a rigid bridged Hawaiian earring that remains
     strongly connected after every finite deletion and is locally path
     connected while failing local simple connectivity.

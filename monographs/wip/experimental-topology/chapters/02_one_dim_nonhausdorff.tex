@@ -34,7 +34,8 @@ notions govern this chapter:
     projective plane $\R\mathrm{P}^2$ (a disk with opposite boundary points
     glued together), a diameter from one boundary point to its antipode closes
     up into a non-shrinkable loop $a \ne 1$, yet going round $a$ \emph{twice}
-    traces the entire boundary circle, which bounds the interior disk, so
+    is homotopic to traversing the entire boundary circle, which bounds the
+    interior disk, so
     $a^2 = 1$. Torsion in $\pi_1$ is therefore the algebraic fingerprint of a
     two-dimensional twist.
   \item \textbf{Higher homotopy groups $\pi_n(X, x)$ ($n \ge 2$).} Replace the
@@ -74,8 +75,8 @@ For separable metrizable spaces of covering dimension at most~$1$ (every finite
 open cover shrinks to multiplicity at most~$2$, so no point lies in three sets
 at once), Curtis and Fort proved that the $1$-dimensional vanishing and
 torsion-free properties still hold by approximating open covers with
-polyhedral nerves; Eda and Kawamura extended this to one-dimensional normal
-Hausdorff spaces.
+polyhedral nerves; Eda and Kawamura later embedded the fundamental groups of
+one-dimensional spaces in their \v{C}ech homotopy groups.
 
 Below Hausdorffness, however, three classical pillars collapse at once: the
 compact image of a singular simplex need not be closed and its closure need not
@@ -95,7 +96,7 @@ Hausdorff space, any disk killing $a^m$ in $X$ is forgotten. The remedy is to
 test the \emph{entire relation witness} at once. Attach the boundary of the
 disk $D^2$ to $S^1$ via $z \mapsto z^m$ to form a compact metrizable locally
 connected mapping cone $M_m$ capturing the relation $a^m = 1$; similarly, glue
-finitely many $2$-simplices along a finite $1$-complex to encode any relation
+finitely many simplices along their faces to encode any relation
 $m v = 0$ in singular homology.
 
 \begin{definition}[Compact locally connected test class]
@@ -120,21 +121,22 @@ Suppose $X \in \mathcal{T}(\mathcal{C}_1)$. Then for every basepoint $x \in X$:
 \end{theorem}
 
 \begin{proof}[Proof outline]
-By compactness and metrizability of the test domain $A$ (such as $I^n$, $M_m$,
-or a finite simplex-gluing complex capturing $m v = 0$), any homotopy or
-homology relation in $X$ lifts along a single continuous map $f \colon A \to X$.
+Each test domain $A$ is compact and metrizable (it is $S^n$, $M_m$,
+or a finite simplex-gluing complex capturing $m v = 0$), and any homotopy class or
+homology relation in $X$ is carried by a single continuous map
+$f \colon A \to X$.
 Choosing a free-homotopy factorisation $f \simeq i \circ g$ with
-$g \colon A \to B$ and $B \in \mathcal{C}_1$, first note that any free homotopy
-preserving an $n$-sphere or relation complex kills the invariant in $X$
-provided it vanishes in $B$. Applying classical Eilenberg--Whyburn
+$g \colon A \to B$ and $B \in \mathcal{C}_1$, first note that a free homotopy
+changes induced maps only by a change of basepoint, so any class of $A$ killed
+by $g$ is also killed by $f$. Applying classical Eilenberg--Whyburn
 monotone--light factorisation to $g$ into the Hausdorff space $B$ yields a
 monotone quotient $p \colon A \to Y$ followed by a light map $q \colon Y \to B$
 with $Y$ compact metrizable, locally connected, and satisfying $\dim Y \le 1$.
 
 For higher homotopy groups and torsion in $\pi_1$, every continuous circle-valued
-map on the domain (the cube $I^n$ for $n \ge 2$, or the mapping cone $M_m$, both
+map on the domain (the sphere $S^n$ for $n \ge 2$, or the mapping cone $M_m$, both
 of which satisfy $H^1(A; \Z) = 0$---meaning every continuous map $A \to S^1$
-unwraps continuously to $\R$, because on $I^n$ there are no loops at all and on
+unwraps continuously to $\R$, because on $S^n$ every loop contracts and on
 $M_m$ an $m$-multiple of the boundary loop bounds a disk while $\Z$ has no
 torsion) admits a continuous real argument. Because the
 fibres of $p$ are connected, real arguments descend across $p$, and since
@@ -159,9 +161,10 @@ Surprisingly many non-Hausdorff spaces belong to $\mathcal{T}(\mathcal{C}_1)$:
   \item Every weak Hausdorff space with $\dim X \le 1$ (since $f(A)$ is itself
     compact Hausdorff with $\dim f(A) \le 1$).
   \item Every US space with a countable dispersion set, with \emph{no} dimension
-    hypothesis (as we prove in \cref{sec:monotone-light-nonhausdorff}, the
-    coincidence quotient $Y = A/{\sim}$ injects continuously into $X$ and
-    inherits $\dim Y \le 1$ by pulling back the countable dispersion set via
+    hypothesis (the relation $f(a) = f(b)$ is closed in $A \times A$, because
+    $A$ is metrizable and sequential limits in $X$ are unique, so the
+    coincidence quotient $Y = A/{\sim}$ is compact Hausdorff; it injects
+    continuously into $X$ and inherits $\dim Y \le 1$ by pulling back the countable dispersion set via
     Urysohn partitions).
   \item Every space of dimension at most~$1$ (or with a countable dispersion set)
     in which every point has a closed specialisation and closed points can be
@@ -244,8 +247,9 @@ of \cref{thm:tc1-main}.
 
 The $1$-dimensional package sharpens dramatically when cut points are absent.
 In classical continuum theory, Eda classified the first homology of
-$1$-dimensional Peano continua and S{\o}rensen--Thiel characterised finite graphs
-via finite generation of $\pi_1$. Under either weak Hausdorffness with
+$1$-dimensional Peano continua, and S{\o}rensen and Thiel characterised the
+absolute neighbourhood retracts among Peano continua of dimension at most~$1$
+by finite generation of $\pi_1$. Under either weak Hausdorffness with
 $\dim X \le 1$ or the US axiom with a countable dispersion set, \emph{neither
 compactness nor Hausdorffness needs to be assumed}: both follow as
 conclusions.
@@ -346,11 +350,11 @@ into $G$ lifts along $F(G) \twoheadrightarrow G$.
 
 \begin{proof}[Proof sketch]
 If $H = \langle T \rangle \le G$ ($T$ finite) is generated in a group with
-finite partial lifts, choose a free quotient $H_0 = F(T)/N_0$ through which
+finite partial lifts, choose a free quotient $H_0 = F(T)/N_0$ of $F(T)$ through which
 $q \colon F(T) \twoheadrightarrow H$ factors, picking $H_0$ of minimal finite
 rank (bounded by $|T|$). If $N_0 \subsetneq \ker q$, a finite section for
 $H_0$ writes $N_0$ as the normal closure of a finite set $E_0$. Applying a
-finite partial lift to $T \cup T^{-1}$ and all suffix evaluations of
+finite partial lift to $\{1\} \cup T \cup T^{-1}$ and all suffix evaluations of
 $E_0 \cup \{w\}$ for one $w \in \ker q \setminus N_0$ produces a homomorphism
 $F(T) \to F(G)$ factoring $q$ whose kernel $N_1$ strictly contains $N_0$. Since
 $H_1 = F(T)/N_1$ embeds inside $F(G)$, the Nielsen--Schreier theorem (every
@@ -366,7 +370,8 @@ Topologically, suppose $X$ has \emph{local control of parallel paths}: every
 point has an open neighbourhood in which any two paths sharing endpoints are
 homotopic in $X$ relative to endpoints. On any open cover $(U_i)_{i \in I}$ of
 order at most~$2$ covering a compact set (or all of $X$), a fixed choice
-function $\alpha(z) \in \{i : z \in U_i\}$ is constant on every double overlap
+function $\alpha(z) \in \{i : z \in U_i\}$, depending only on the set
+$\{i : z \in U_i\}$, is constant on every double overlap
 $U_i \cap U_j$ ($i \ne j$), so route-valued chart labels $g_i(z) \in
 \pi_1(X,x)$ lift to $[g_{\alpha(z)}(z)] \cdot [g_{\alpha(z)}(z)^{-1} g_i(z)]
 \in F(\pi_1(X,x))$ with cancelling increments on overlaps!

@@ -62,7 +62,9 @@ homeomorphic to $\mathcal{B}$.
 
 What connects $\mathcal{B}$ and $\mathcal{C}$? Each connected finite $T_0$
 factor has trivial $\pi_0$, while every disconnected finite $T_0$ space $F$
-splits its components across the finite discrete space $\pi_0(F)$. Regrouping
+splits its components across the finite discrete space $\pi_0(F)$. Absorption
+turns each component into a copy of $\mathcal{C}$, so that
+$F \times \mathcal{C} \cong \pi_0(F) \times \mathcal{C}$. Regrouping
 the nontrivial $\pi_0$ quotients and applying Brouwer's characterisation of
 the Cantor set~\cite{brouwer-1910} (a nonempty compact, totally disconnected,
 second-countable, crowded Hausdorff space) splits $\mathcal{B}$ cleanly:
@@ -107,12 +109,11 @@ Notice why restricting to $T_0$ is essential and natural here: an arbitrary
 non-$T_0$ space would need indiscrete coordinates to separate indistinguishable
 points, whereas $\Sierp^{\N}$ already embeds every second-countable $T_0$
 space cleanly. Meanwhile, the unit interval $[0,1]$ (hence the Hilbert cube
-$[0,1]^{\N}$) also maps continuously onto $\mathcal{C}$: applying the
-Hahn--Mazurkiewicz theorem to each finite connected $T_0$ factor---or more
-elegantly, factoring each connected finite $T_0$ space through a finite
-path-connected polyhedron and projecting from $[0,1]^{\N}$ via
-Hahn--Mazurkiewicz---produces a continuous Peano surjection $[0,1] \to
-\mathcal{C}$. Yet in stark contrast, $\mathcal{C}$ is \emph{strongly connected}:
+$[0,1]^{\N}$) also maps continuously onto $\mathcal{C}$. Each connected finite
+$T_0$ space is path connected, so a path running through its finitely many
+points maps $[0,1]$ onto it. The product of these maps sends $[0,1]^{\N}$ onto
+$\mathcal{C}$, and the Hahn--Mazurkiewicz theorem maps $[0,1]$ onto
+$[0,1]^{\N}$. Yet in stark contrast, $\mathcal{C}$ is \emph{strongly connected}:
 
 \begin{proposition}[Constant maps to $T_1$]
 Every continuous map from $\mathcal{C}$ (and in fact from any product of finite
@@ -121,9 +122,9 @@ preconnected spaces) into any $T_1$ space is constant.
 
 The reason is elementary: in a finite preconnected space $F$, any two points
 are joined by a finite zig-zag in the specialisation order, and a continuous
-map to a $T_1$ space collapses specialisation edges to equality; hence finite
-subproducts depend on no coordinates inside a dense set, forcing global
-constancy.
+map to a $T_1$ space collapses specialisation edges to equality. Hence the map
+is constant on the dense set of points differing from a fixed point in only
+finitely many coordinates, and its fibres are closed, so it is constant.
 
 \section{Every Finitely Presented Fundamental Group Simultaneously}
 
@@ -140,8 +141,9 @@ $4$-edge square, giving it the homotopy and homology of $S^1$! Because the
 fundamental groupoid of a finite poset is a quotient of its free path
 groupoid, any finite group presentation $\langle x_1, \dots, x_k \mid r_1,
 \dots, r_m \rangle$ is realised by a finite connected $T_0$ space (explicitly,
-a wedge of $4L$-point pseudocircles representing generators and relators of
-length $L$, topped by a cone point killing each relator loop). Since $\pi_n$
+the poset of simplices of a finite triangulated complex homotopy equivalent to
+the presentation complex, with a loop for each generator and a disk attached
+along each relator). Since $\pi_n$
 commutes with arbitrary Cartesian products:
 
 \begin{theorem}[Homotopy of the connected Babel cube]
@@ -152,9 +154,9 @@ For every basepoint $x \in \mathcal{C}$,
 where $\mathcal{G}_{\mathrm{fp}}$ ranges over isomorphism classes of finitely
 presented groups, and for $n \ge 1$, $\pi_n(\mathcal{C}, x)$ is the product
 of $\pi_n$ across all connected finite $T_0$ order complexes, each factor
-occurring infinitely many times. Moreover, every open neighbourhood of $x$
-carries a direct factor isomorphic to the entire group $\pi_n(\mathcal{C}, x)$,
-while the intersection of the images of $\pi_n(U, x)$ over all neighbourhoods
+occurring infinitely many times. Moreover, for every open neighbourhood $U$ of
+$x$ the image of $\pi_n(U, x)$ in $\pi_n(\mathcal{C}, x)$ contains a direct
+factor isomorphic to the entire group $\pi_n(\mathcal{C}, x)$, while the intersection of the images of $\pi_n(U, x)$ over all neighbourhoods
 $U$ of $x$ is trivial.
 \end{theorem}
 
