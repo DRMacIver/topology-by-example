@@ -5478,6 +5478,11 @@ almost containment of infinitely many rows.
 cosets with dense union to obtain the countable chain condition and give
 separability criteria in the absence of a copy of βℕ.
 
+`Theorems/CompactCarrierBound` builds a tree of closed carriers without
+separation hypotheses. `StrongKCSelection` and `CompactSequentialTests`
+apply the bound to total countable compactness and to compact subspaces of
+strongly KC spaces whenever the continuum is smaller than 2^𝔱.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
