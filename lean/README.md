@@ -5392,6 +5392,12 @@ criterion at the point at infinity, derive countable extent, and use
 hemicompactness and compact covering games to control all five alpha
 properties of the one-point compactification.
 
+`Spaces/AlphaTwoCompact` constructs under CH a separable countably
+compact Fréchet–Urysohn Boolean group with the Ramsey property and
+α₃ but without α₂. The construction allows countable corrections to
+the graph of a family of characters. `Theorems/AlphaTwoCompactFibres`
+gives the sequentiality criterion used for the projection.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

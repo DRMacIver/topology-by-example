@@ -7320,6 +7320,8 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Spaces.AlphaTwoCompact
+public import TopologyByExample.Theorems.AlphaTwoCompactFibres
 public import TopologyByExample.Theorems.AlphaOneWeakSmall
 public import TopologyByExample.Theorems.SequentialFanCharts
 public import TopologyByExample.Theorems.AlphaTwoUpgradeRules
