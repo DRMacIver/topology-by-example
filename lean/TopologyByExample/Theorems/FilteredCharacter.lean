@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.SeparationMore
+public import TopologyByExample.Theorems.LocalProperties
 
 /-!
 # Countable outer bases for compact sets
@@ -106,5 +107,25 @@ theorem first_of_closed [LocallyCompactSpace X] [WellFilteredSpace X] [GDeltaSpa
     exact (specializes_iff_mem_closure.mpr hxy).mem_open hU.1 (hU.2 rfl)
   rw [he]
   exact GDeltaSpace.out isClosed_closure
+
+/-- Inside a countable neighbourhood one can exclude every point
+outside the saturation separately. No separation axiom is needed. -/
+theorem first_of_locallyCountable [LocallyCompactSpace X] [WellFilteredSpace X]
+    [h : LocallyCountableSpace X] : FirstCountableTopology X := by
+  apply first_iff.mpr
+  intro x
+  obtain ⟨D, hd, hc⟩ := h.out x
+  let A := D \ saturation ({x} : Set X)
+  have hx : x ∈ interior D := mem_interior_iff_mem_nhds.mpr hd
+  have he : saturation ({x} : Set X) = interior D ∩ ⋂ y ∈ A, (closure {y})ᶜ := by
+    refine Subset.antisymm (fun z hz ↦
+      ⟨hz _ ⟨isOpen_interior, singleton_subset_iff.mpr hx⟩, mem_iInter₂.mpr fun y hy ↦ ?_⟩) ?_
+    · intro hzy
+      exact hy.2 fun U hu ↦ (specializes_iff_mem_closure.mpr hzy).mem_open hu.1 (hz U hu)
+    rintro y ⟨hy, hi⟩
+    exact by_contra fun hn ↦ mem_iInter₂.mp hi y ⟨interior_subset hy, hn⟩ (subset_closure rfl)
+  rw [he]
+  exact isOpen_interior.isGδ.inter (IsGδ.biInter_of_isOpen (hc.mono (show A ⊆ D from sdiff_subset))
+    fun _ _ ↦ isClosed_closure.isOpen_compl)
 
 end TopologyByExample.FilteredCharacter
