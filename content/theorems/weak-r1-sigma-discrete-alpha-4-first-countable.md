@@ -1,0 +1,26 @@
+---
+name: 'First countability from weak bases and $\alpha_4$ for $R_1$ σ-discrete spaces'
+kind: implication
+hypotheses: [weakly-first-countable, r1, alpha-4, sigma-discrete, frechet-urysohn]
+conclusion: first-countable
+status: lean
+lean: TopologyByExample.RadialMore.Weak.selection_of_r1_layers
+lean_proof: >-
+  (@TopologyByExample.RadialMore.Weak.selection_of_r1_layers X t h1 h2 h3 h4).2 h5
+---
+## Statement
+
+Suppose $X$ is [weakly first countable](../properties/weakly-first-countable.md),
+is [$R_1$](../properties/r1.md) and has [$\alpha_4$](../properties/alpha-4.md).
+Suppose also that $X$ is [$\sigma$-discrete](../properties/sigma-discrete.md).
+If $X$ is [Fréchet–Urysohn](../properties/frechet-urysohn.md), it is
+[first countable](../properties/first-countable.md).
+
+## Proof
+
+In an $R_1$ space the points that cannot be separated from $x$
+by disjoint neighbourhoods are exactly the points indistinguishable from $x$. Each
+discrete layer contains at most one of these points.
+The [weak base criterion](weak-base-countable-cluster-points.md)
+now gives countable $cs^*$-character. Apply the
+[selection theorem for $\alpha_4$ and countable $cs^*$-character](alpha-4-countable-cs-star-no-separation.md). $\blacksquare$

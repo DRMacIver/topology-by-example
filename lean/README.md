@@ -5623,6 +5623,11 @@ parameter spaces of the finite relations are compact and sequential.
 
 `Theorems/UnderSet*` adjoins one point below a prescribed subset. `Theorems/AlphaUnderPsi*` and `Spaces/RootedPsi` represent all five local α-properties by a separable compact coherent weakly first countable Fréchet space with a focal point. The tree and the labelled family give the two lower gaps in ZFC and the matrices give the upper gaps under CH.
 
+The `Theorems/AlphaCondensation*` modules count compact sets using
+weak bases and condensation points. They also show that scattered
+symmetrizable spaces are σ-closed-discrete and give first countability
+tests for weak bases in the presence of fan tightness or α₄.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
