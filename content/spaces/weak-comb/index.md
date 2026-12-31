@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.WeakComb
-  module: TopologyByExample.Spaces.WeakComb
+  module: TopologyByExample.Spaces.WeakCombCuts
 forms:
   subject: the comb of lines with the weak topology
 ---

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0341
+resolution: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0341.proved
+points: 180
+notes: >-
+  Every compact metrizable zero-dimensional group acts continuously and faithfully on the
+  pseudo-arc. Finite quotients act on stars with permuted arms, and the bonding maps yield a
+  chainable hereditarily indecomposable limit. The existing equivalence also answers
+  TBE-OP-1656.

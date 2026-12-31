@@ -1,17 +1,30 @@
 problem_id: TBE-OP-1563
-resolution: consistent
-side: consistent
-date: "2026-12-28"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileSlalom.op1563
-forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
-points: 30
-notes: >-
-  The projective topology from TBE-OP-1562 refutes the Definable Ideal Axiom under V = L, so
-  the implication holds vacuously. This is an immediate consequence of the same theorem. It
-  says nothing about strongly groomed groups when the axiom holds. Hrušák and Shibakov
-  (Invariant Ideal Axiom and Definable Topology, 2026, Theorem 14) prove the conclusion
-  under large cardinals.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileSlalom.op1563
+    forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+    points: 30
+    notes: >-
+      The projective topology from TBE-OP-1562 refutes the Definable Ideal Axiom under V = L, so
+      the implication holds vacuously. This is an immediate consequence of the same theorem. It
+      says nothing about strongly groomed groups when the axiom holds. Hrušák and Shibakov
+      (Invariant Ideal Axiom and Definable Topology, 2026, Theorem 14) prove the conclusion
+      under large cardinals.
+  - resolution: proved
+    date: "2026-12-29"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Claude Code / Codex
+    model: Claude Sonnet 5.6 / GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1562.proved1563
+    points: 30
+    notes: >-
+      The same non-Hausdorff example as for TBE-OP-1562 refutes the catalogue axiom in ZFC. The
+      implication holds vacuously. This argument does not address strong grooming under the axiom
+      for Hausdorff spaces with ordinary Baire coding.

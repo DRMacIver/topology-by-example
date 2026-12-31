@@ -1,0 +1,50 @@
+\documentclass[12pt,a4paper]{article}
+\providecommand{\notedate}{30 December 2026}
+\providecommand{\rubric}{INFORMAL RESEARCH NOTE}
+\providecommand{\footlabel}{Informal argument\enspace $\cdot$ \enspace For mathematical review}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{amsmath,amssymb,graphicx,xcolor,microtype}
+\usepackage[top=25mm,bottom=25mm,left=26mm,right=26mm,headheight=25pt,headsep=20pt,footskip=34pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{172C42}
+\definecolor{pool}{HTML}{006659}
+\definecolor{mute}{HTML}{535F6B}
+\definecolor{line}{HTML}{B6C9CB}
+\hypersetup{colorlinks=true,urlcolor=pool,linkcolor=pool,pdftitle={\notetitle},pdfauthor={Codex, under the direction of David R. MacIver},pdfsubject={\subject}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{pool}\small\sffamily\bfseries \rubric}
+\fancyhead[R]{\color{mute}\small\sffamily \shorttitle\quad/\quad \notedate}
+\fancyfoot[L]{\color{mute}\small\sffamily \footlabel}
+\fancyfoot[R]{\color{ink}\sffamily\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .6pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parskip}{5.3pt plus 0.8pt minus 0.5pt}
+\setlength{\parindent}{0pt}
+\linespread{1.068}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\Lip}{\operatorname{Lip}_0}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\itemhead}[1]{\textbf{\color{pool}#1}\enspace}
+\newcommand{\sect}[2]{\pdfbookmark[1]{#2}{pg#1}{\color{pool}\sffamily\bfseries #1\quad}{\color{ink}\fontsize{19}{22}\selectfont\bfseries #2}\par\vspace{3pt}}
+\newcommand{\paper}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\newsect}[2]{\newpage\sect{#1}{#2}}
+\newcommand{\disclosure}{{\vfill\color{line}\hrule}\vspace{4pt}{\small\color{mute}Written by Codex (OpenAI's AI model) working under the direction of David R. MacIver. This is an informal research note for independent review.}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt plus 1pt minus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt minus 1pt}

@@ -1,0 +1,957 @@
+\chapter{Normality, Moore Spaces, and Dowker Filters}
+\label{ch:normality-moore-dowker}
+
+Few questions shaped twentieth-century general topology as deeply as the
+Normal Moore Space Conjecture: must every normal Moore space be metrizable?
+By Bing's metrization theorem, a Moore space is metrizable if and only if it
+is collectionwise normal. In this chapter we examine the supercompact
+Cohen-real solution to the Normal Moore Space Conjecture (and its
+consequences for normal manifolds and point-countable bases), nonreflection
+under closure-free $\square_{\omega_1}$ on $\omega_2$, Dowker's 1952 filter
+conjecture, linearly Lindel\"of spaces and Hajnal--Juh\'asz subspaces,
+monotone dual countability and $D$-spaces, and universal Alexandroff
+$T_0$-spaces.
+
+\section{The Normal Moore Space Conjecture and Finite-Control Cohen Reals}
+\label{sec:app-normal-moore}
+
+Recall that a space is \emph{collectionwise normal} if every discrete family
+of closed sets admits a pairwise disjoint family of open expansions, and
+\emph{submetrizable} if it admits a continuous bijection onto a metrizable
+space. Adding $\kappa$ Cohen reals for a supercompact cardinal $\kappa$
+yields the strongest positive consistency result for normal first-countable
+spaces (compare Nyikos \cite{nyikos-1980-normal-moore} from the product
+measure extension axiom, and Dow--Tall--Weiss \cite{dow-tall-weiss-1990}
+using Cohen reals).
+
+\begin{theorem}[Supercompact Cohen reals and normal first-countable spaces \cite{nyikos-1980-normal-moore,dow-tall-weiss-1990}]
+\label{thm:app-normal-moore}
+Relative to the existence of a supercompact cardinal $\kappa$, after forcing
+with $\Add(\omega, \kappa)$ every normal first-countable space is
+collectionwise normal. In particular, in this model:
+\begin{enumerate}
+  \item Every normal Moore space is metrizable (and therefore submetrizable),
+    regardless of cardinality.
+  \item Every normal manifold is collectionwise normal.
+  \item Every normal space with a point-countable base is collectionwise
+    Hausdorff.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We say a set $J$ has \emph{finite control} if for every function
+$F : J \times \pow{J} \to \N$ there exist finite exceptional sets
+$E : J \times \N \to [J]^{<\omega}$ and bounds $n : J \times \N \to \N$
+such that for all $x, y \in J$, all $k, l \in \N$ with $n(x, k) \le l$,
+and all finite sets $a \subseteq t \subseteq J$ with $|t| \le l$ and
+$|t \cap E(x, k)| \le k$, there exists $z \subseteq J$ satisfying
+\[
+  z \cap t = a, \qquad F(x, z) \le n(x, k), \qquad F(y, z) \le n(y, l).
+\]
+Notice that finite control is inherited by subsets (extend $F$ by $0$
+outside the image of an injection) and yields a \emph{pair-separation
+form}: for any $F : A \times \pow{C} \to \N$ when $A \sqcup C$ has finite
+control, setting $m(x) = \max(n(x, 2),\, n(x, \max(2, n(x, 2))))$ ensures
+that for all $x, y \in A$ and distinct $i, j \in C$, there exists
+$z \subseteq C$ with $i \in z$, $j \notin z$, $F(x, z) \le m(x)$, and
+$F(y, z) \le m(y)$ (assuming without loss of generality $n(x, 2) \le
+n(y, 2)$, apply finite control with $k = 2$, $l = \max(2, n(y, 2))$,
+$t = \{i, j\}$, $a = \{i\}$).
+
+\emph{Step~1: Consistency of finite control from supercompact-many Cohen
+reals.}
+Let $M$ be a countable transitive model containing a supercompact cardinal
+$\kappa$, and force with $\mathbb{P} = \Add(\omega, \kappa)^M$ (finite
+consistent sets of bits $((\xi, m), b) \in (\kappa \times \omega) \times
+2$, ordered by reverse inclusion). Every set $A \in M[G]$ injects into
+$\lambda = \gamma \cup \kappa \in M$ for some ordinal $\gamma$, so by
+downward inheritance it suffices to show that every ordinal $\lambda \ge
+\kappa$ in $M$ has finite control in $M[G]$.
+
+Fix $\lambda \ge \kappa$, a normal fine $\kappa$-complete ultrafilter
+$\mathcal{U} \in M$ on $I = [\lambda]^{<\kappa}$ (in $M$), and a function
+$F : \lambda \times \pow{\lambda} \to \omega$ in $M[G]$.
+\begin{itemize}
+  \item \emph{Slots:} Fix an injection $h : \kappa \times \kappa
+    \hookrightarrow \kappa$ in $M$. For each $S \in I$, since $|S|^M <
+    \kappa$, there exist $\delta(S) < \kappa$ with $h[\{\delta(S)\} \times
+    \kappa] \cap S = \emptyset$ and an injection $f_S : S \hookrightarrow
+    \kappa$. Put $\mathrm{slot}(S, i) = h(\delta(S), f_S(i)) \in \kappa
+    \setminus S$; then $i \mapsto \mathrm{slot}(S, i)$ is injective on $S$.
+  \item \emph{Coding:} Let $g = \bigcup G : \kappa \times \omega \to 2$.
+    For each $S \in I$, set $z_S = \{i \in S : g(\mathrm{slot}(S, i), 0) =
+    1\} \subseteq \lambda$, and put $\Phi(S, x) = F(x, z_S)$. Fix $p_0 \in
+    G$ below which every value $\dot{\Phi}(S, x)$ is densely decided by
+    conditions extending $p_0$.
+  \item \emph{Cohen endowment lemma:} For any dense monotone decision
+    relation $D(r, t, v)$ (with preordered parameter $r$, finite
+    consistent bit-set $t$, and value $v \in \N$), we prove by induction
+    on $N \in \N$ that for every condition $u$ and parameter $r$, there
+    exist $r' \le r$, $v \in \N$, and a finite set of bits $B$ such that
+    every consistent $t \supseteq u$ with $|(t \setminus u) \cap B| \le N$
+    is compatible with some $t' \subseteq B$ satisfying $D(r', t', v)$.
+    For $N = 0$, extend $(r, u)$ to $(r', t', v)$ with $D(r', t', v)$ and
+    set $B = t' \cup \neg t'$ (where $\neg$ flips the bit value). For
+    $N \to N + 1$, extend $(r, u)$ to $(r_0, t_0, v_0)$ with $D(r_0, t_0,
+    v_0)$, successively apply the induction hypothesis for $N$ to
+    $u \cup \{\neg z\}$ for each $z \in t_0 \setminus u$ (shrinking the
+    parameter and taking the union of supports $B$ and maximum of bounds
+    $v$), and set $B^* = t_0 \cup \neg t_0 \cup B$ and bound $\max(v_0,
+    v)$. Any $t \supseteq u$ with $|(t \setminus u) \cap B^*| \le N + 1$
+    is either compatible with $t_0 \subseteq B^*$, or contains $\neg z$
+    for some $z \in t_0 \setminus u$, leaving $|(t \setminus (u \cup
+    \{\neg z\})) \cap B| \le N$ and triggering the induction hypothesis.
+  \item \emph{Good triples off $S$:} Call a bit $((\xi, m), b)$ \emph{on
+    $S$} if $\xi \in S$ and \emph{off $S$} otherwise, and call an off-$S$
+    bit \emph{free} if it has the form $((\mathrm{slot}(S, i), 0), b)$
+    with $i \in S \setminus E$. Call $(r, E, m)$ (with $r$ on $S$,
+    $E \subseteq S$ finite, $m \in \omega$) \emph{good} for $(S, x, k)$ if
+    every off-$S$ condition $t$ covered by two off-$S$ conditions of size
+    $\le k$ plus free bits has an off-$S$ extension $w \supseteq t$
+    containing some $t' \subseteq w$ with $|t'| \le m$ such that
+    $r \cup t'$ forces $\dot{\Phi}(S, x) \le m$. Applying the endowment
+    lemma with $N = 2k$ to the off-$S$ decision problem (defining $E =
+    \{i \in S : \exists b,\; ((\mathrm{slot}(S, i), 0), b) \in B\}$ and
+    $m = \max(v, |B|)$) shows that good triples are dense above any
+    $p \supseteq p_0$ supported on $S$. Moreover, two good triples
+    $(r, E, m)$ for $(S, x, k)$ and $(r', E', m')$ for $(S, y, l)$ with
+    $r, r' \subseteq g$ (on $S$) and $m \le l$ can be realized
+    simultaneously for any finite $a \subseteq t \subseteq S$ with
+    $|t| \le l$ and $|t \cap E| \le k$: the off-$S$ condition $t_S$
+    setting $(\mathrm{slot}(S, i), 0) = \mathbf{1}_{i \in a}$ ($i \in t$)
+    has at most $k$ non-free bits, so extend it off $S$ using goodness for
+    $(S, x, k)$ to include $t'$ ($|t'| \le m \le l$) forcing
+    $\dot{\Phi}(S, x) \le m$; then $t_S \cup t'$ is covered by two
+    conditions of size $\le l$, so extend it off $S$ using goodness for
+    $(S, y, l)$ to include $t''$ forcing $\dot{\Phi}(S, y) \le m'$.
+  \item \emph{Stabilizing via $\mathcal{U}$:} Call $(r, E, m)$
+    \emph{stable} for $(x, k)$ if for $\mathcal{U}$-a.e.\ $S \in I$, $r$
+    is supported on $S$ and $(r, E, m)$ is good for $(S, x, k)$. By
+    fineness, $\kappa$-completeness ($\kappa > \omega$), and normality of
+    $\mathcal{U}$, any choice of a finite bit-set on $S$, finite subset
+    $E_S \subseteq S$, and $m_S \in \omega$ is constant on a
+    $\mathcal{U}$-large set, so stable triples are dense below $p_0$. In
+    $M[G]$, pick $(E(x, k), n(x, k))$ from a stable triple $(r, E, m)$ with
+    $r \in G$. Given $x, y \in \lambda$, $n(x, k) \le l$, and finite
+    $a \subseteq t \subseteq \lambda$ with $|t| \le l$ and $|t \cap
+    E(x, k)| \le k$, fineness and simultaneous goodness make it dense
+    below $G$ to find $S \in I$ containing $t$ such that $z_S \cap t = a$,
+    $F(x, z_S) \le n(x, k)$, and $F(y, z_S) \le n(y, l)$.
+\end{itemize}
+
+\emph{Step~2: Normal first-countable spaces are collectionwise normal.}
+Let $X$ be a normal first-countable space with a decreasing neighbourhood
+base $(B(x, n))_{n < \omega}$ at each $x \in X$, and let
+$\{F_i : i \in \iota\}$ be a discrete family of closed subsets of $X$.
+Then the $F_i$ are pairwise disjoint, and every subunion
+$H(z) = \bigcup_{i \in z} F_i$ ($z \subseteq \iota$) is closed. By
+normality, choose disjoint open sets $U(z) \supseteq H(z)$ and
+$V(z) \supseteq H(\iota \setminus z)$. Define $f : X \times \pow{\iota}
+\to \N$ by letting $f(x, z)$ be the least $n$ with $B(x, n) \subseteq
+U(z)$ if $x \in F_i$ with $i \in z$, the least $n$ with $B(x, n)
+\subseteq V(z)$ if $x \in F_i$ with $i \notin z$, and $0$ otherwise. By
+the pair-separation form of finite control on $X \sqcup \iota$, obtain
+$m : X \to \N$ such that for all $x, y \in X$ and distinct $i, j \in
+\iota$, some $z \subseteq \iota$ has $i \in z$, $j \notin z$,
+$f(x, z) \le m(x)$, and $f(y, z) \le m(y)$. Put
+\[
+  W_i = \bigcup_{x \in F_i} \Int(B(x, m(x))).
+\]
+Each $W_i$ is open and contains $F_i$. If $p \in W_i \cap W_j$ for
+$i \neq j$, pick $x \in F_i$ and $y \in F_j$ with $p \in B(x, m(x)) \cap
+B(y, m(y))$, and take $z$ for $(x, y, i, j)$; then $p \in B(x, f(x, z))
+\subseteq U(z)$ and $p \in B(y, f(y, z)) \subseteq V(z)$, contradicting
+$U(z) \cap V(z) = \emptyset$. Thus $X$ is collectionwise normal.
+
+Consequences (1)--(3) follow immediately: (1) every Moore space is first
+countable, so collectionwise normality implies metrizability by Bing's
+theorem (and hence submetrizability); (2) every manifold is locally
+Euclidean and hence first countable; (3) every space with a point-countable
+base is first countable, and collectionwise normality implies
+collectionwise Hausdorffness.
+\end{proof}
+
+By contrast, in any model containing an uncountable $Q$-set (for instance,
+the special profile of \cref{thm:realise-special-five} with
+$\frakt > \aleph_1$ and a Souslin tree, or under $\MA(\aleph_1)$), the
+tangent-disk (Niemytzki) plane over a $Q$-set of size $\aleph_1$ is a normal,
+nonmetrizable Moore space of cardinality at most $\cont$
+(\cref{thm:law-E}). Similarly, Silver observed that under $\MA(\aleph_1)$
+the branch space over a $Q$-set of size $\aleph_1$ gives a perfectly normal
+space with a point-countable base that fails collectionwise Hausdorffness.
+Some large cardinal hypothesis is needed for the first statement of
+\cref{thm:app-normal-moore}: Fleissner \cite{fleissner-1982-normal-moore}
+showed that if every normal Moore space is metrizable, then there is an inner
+model with a measurable cardinal. We do not address the corresponding question
+for normal manifolds, and the consistency of a normal non-submetrizable Moore
+space remains open.
+
+\section{\texorpdfstring{Nonreflection Under $\square_{\omega_1}$}{Nonreflection Under square\_(omega\_1)}}
+\label{sec:app-square-cwh}
+
+A space is \emph{$<\aleph_2$-collectionwise Hausdorff} if every closed
+discrete subspace of size at most $\aleph_1$ can be separated by pairwise
+disjoint open sets. Does this imply $\aleph_2$-collectionwise Hausdorffness
+for Moore (or first-countable) spaces? Under closure-free
+$\square_{\omega_1}$ on $\omega_2$, the answer is no (compare Fleissner
+\cite{fleissner-1974-normal-moore}).
+
+\begin{theorem}[Failure of reflection at $\omega_2$ under $\square_{\omega_1}$]
+\label{thm:app-square-cwh}
+Under the closure-free square principle $\square_{\omega_1}$ on $\omega_2$
+(which is consistent with $\ZFC$, holding in $L$), there exists a
+pseudonormal, zero-dimensional, metacompact Moore space of cardinality
+$\aleph_2$ (the coherence graph of ordinal walks on $\omega_2$) that is
+$<\aleph_2$-collectionwise Hausdorff (every subspace of size at most
+$\aleph_1$ is metrizable), yet is neither collectionwise Hausdorff nor
+normal (nor countably paracompact), and contains no expandable closed
+discrete subset of size $\aleph_2$.
+\end{theorem}
+
+\begin{proof}
+A \emph{closure-free $\square_{\omega_1}$-sequence on $\omega_2$} is a
+sequence $(C_\beta)_{\beta < \omega_2}$ such that for every $\beta <
+\omega_2$: (1) $C_\beta \subseteq \beta$ is cofinal in $\beta$; (2) for
+every $c \in C_\beta$, $C_\beta \cap c$ is countable; and (3) whenever
+$\mu < \beta$ is an accumulation point of $C_\beta$, we have
+$C_\mu = C_\beta \cap \mu$.
+
+\emph{Step~1: Ordinal walks and coherence.}
+For $\xi < \eta < \omega_2$, put $\mathrm{nxt}(\xi, \eta) =
+\min(C_\eta \cap [\xi, \eta)) < \eta$, and define $\rho_2(\xi, \eta) \in
+\N$ recursively on $\eta$ by $\rho_2(\xi, \eta) = 0$ for $\eta \le \xi$
+and $\rho_2(\xi, \eta) = 1 + \rho_2(\xi, \mathrm{nxt}(\xi, \eta))$ for
+$\xi < \eta$. We show by induction on $\beta$ that for all $\alpha <
+\beta < \omega_2$, there is $N \in \N$ with $|\rho_2(\xi, \alpha) -
+\rho_2(\xi, \beta)| \le N$ for all $\xi \le \alpha$. Let $\lambda \le
+\alpha$ be least such that $C_\beta$ has no accumulation point in
+$(\lambda, \alpha]$. Then $C_\lambda = C_\beta \cap \lambda$ (so
+$\rho_2(\xi, \beta) = \rho_2(\xi, \lambda)$ for $\xi < \lambda$), and
+$C_\beta \cap [\lambda, \alpha)$ is finite. By induction, take coherence
+bounds $N_\lambda$ for $(\lambda, \alpha)$, $N_F$ bounding all
+$(f, \alpha)$ with $f \in C_\beta \cap [\lambda, \alpha)$, and $N_1$ for
+$(\alpha, \mathrm{nxt}(\alpha, \beta))$. Then $N = N_\lambda + N_F +
+N_1 + 1 + \rho_2(\alpha, \beta)$ works for every $\xi \le \alpha$: for
+$\xi = \alpha$ use $\rho_2(\alpha, \alpha) = 0$; for $\xi < \lambda$ use
+$N_\lambda$; for $\lambda \le \xi < \alpha$, set $m = \mathrm{nxt}(\xi,
+\beta)$, using $N_F$ if $m < \alpha$ and $m = \mathrm{nxt}(\alpha, \beta)$
+with $N_1$ if $m \ge \alpha$.
+
+Let $d(\alpha, \beta)$ be the least such bound $N$ (with $d(\alpha, \alpha)
+= 0$). Setting $\xi = \alpha$ yields $\rho_2(\alpha, \beta) \le
+d(\alpha, \beta)$ for $\alpha \le \beta$, and for $\alpha \le \beta,
+\gamma$ we have the triangle inequality $d(\alpha, \beta) \le
+d(\alpha, \gamma) + d(\beta, \gamma)$.
+
+\emph{Step~2: The walk coherence graph space.}
+Take vertex set $V = \omega_2$ and edge set $E = \{(\alpha, \beta) :
+\alpha < \beta < \omega_2\}$, attaching level $d(\alpha, \beta)$ at both
+endpoints of $e = (\alpha, \beta)$. Topologise $X = V \sqcup E$ (of size
+$\aleph_2$) by making every edge isolated and taking as basic
+neighbourhoods of a vertex $\alpha$ the stars
+\[
+  \mathrm{star}(\alpha, k) = \{\alpha\} \cup \{e = (\gamma, \delta) \in E :
+  (\gamma = \alpha \lor \delta = \alpha) \land k \le d(\gamma, \delta)\}
+  \qquad (k \in \N).
+\]
+Each star is clopen (any two distinct vertices have only one edge between
+them), $V$ is closed discrete, and setting $\mathrm{cell}_k(\alpha) =
+\mathrm{star}(\alpha, k)$ and $\mathrm{cell}_k(e) = \{e\}$ gives a
+development in which every point lies in at most three cells of stage $k$.
+Hence $X$ is a zero-dimensional, Hausdorff, metacompact Moore space with a
+point-countable base.
+
+\emph{Step~3: $<\aleph_2$-collectionwise Hausdorffness and
+pseudonormality.}
+Let $S \subseteq \omega_2$ satisfy $|S| \le \aleph_1$. Pick $z < \omega_2$
+strictly above $S$, and set $f(x) = 2 d(x, z) + 1$. For any edge
+$e = (x, y)$ ($x < y$) with at least one endpoint in $S$, we have
+$x \le z$, so the triangle inequality gives
+\[
+  d(x, y) \le d(x, z) + d(y, z) < \max(2 d(x, z) + 1,\; 2 d(y, z) + 1)
+  = \max(f(x), f(y)).
+\]
+Hence the stars $\mathrm{star}(x, f(x))$ ($x \in S$) are pairwise disjoint
+and even isolate $S$ from all edges to $V \setminus S$. Therefore every
+subset of $V$ of size $\le \aleph_1$ expands (so $X$ is
+$<\aleph_2$-collectionwise Hausdorff and every subspace of size $\le
+\aleph_1$ is metrizable), and taking countable $S$ shows that $X$ is
+pseudonormal.
+
+\emph{Step~4: Crossings, failure of normality, and nonreflection.}
+We prove Todor\v{c}evi\'c's unbounded-family lemma by induction on
+$n \in \N$: for every unbounded $H \subseteq \omega_2$ and every family of
+countable sets $a(\eta) \subseteq [\eta, \omega_2)$ ($\eta \in H$), there
+exists an unbounded $H' \subseteq H$ such that for all $\eta < \eta'$ in
+$H'$, $\sup a(\eta) < \eta'$ and $\rho_2(x, y) > n$ for all $x \in
+a(\eta)$ and $y \in a(\eta')$. For $n = 0$, thin greedily so
+$\sup a(\eta) < \eta'$, giving $\rho_2(x, y) \ge 1$. For $n \to n + 1$,
+for each $\xi < \omega_2$ of cofinality $\omega_1$, pick $z(\xi) \in H$
+above $\xi$. Every $\beta \in a(z(\xi))$ exceeds $\xi$, so $C_\beta \cap
+\xi$ is countable; hence $\bigcup_{\beta \in a(z(\xi))} (C_\beta \cap
+\xi)$ is bounded by some $g(\xi) < \xi$. By Fodor's lemma, $g(\xi) =
+\gamma$ is constant on an unbounded set, so for every $\eta < \omega_2$
+pick $\zeta(\eta) \in H$ above $\eta$ with $C_\beta \cap \eta \subseteq
+\gamma$ for all $\beta \in a(\zeta(\eta))$. Set $H_0 = (\gamma, \omega_2)$
+and $a'(\eta) = \{\zeta(\eta)\} \cup a(\zeta(\eta)) \cup
+\{\mathrm{nxt}(\eta, \beta) : \beta \in a(\zeta(\eta))\}$ (countable).
+Apply induction for $n$ to $(H_0, a')$ to get $H_1$, and put
+$H' = \{\zeta(\eta) : \eta \in H_1\}$. For $\eta_1 < \eta_2$ in $H_1$,
+$x \in a(\zeta(\eta_1))$, and $y \in a(\zeta(\eta_2))$, we have
+$\gamma < \eta_1 < x < \eta_2 < y$ and $C_y \cap [x, \eta_2) = \emptyset$,
+so $\mathrm{nxt}(x, y) = \mathrm{nxt}(\eta_2, y) \in a'(\eta_2)$ and
+$\rho_2(x, y) = 1 + \rho_2(x, \mathrm{nxt}(\eta_2, y)) > n + 1$.
+
+Now for any $S, T \subseteq \omega_2$ of size $\aleph_2$ and any
+$n \in \N$, pick $x_i \in S$ and $y_i \in T$ above each $i \in S$ and
+apply the lemma to $a(i) = \{x_i, y_i\}$ to obtain $i < j$ with
+$x_i < y_j$ and $d(x_i, y_j) \ge \rho_2(x_i, y_j) > n$. Consequently, for
+any $f, g : V \to \N$ and any $S, T \subseteq V$ of size $\aleph_2$,
+pigeonholing $f \upharpoonright S$ and $g \upharpoonright T$ onto
+fibres of size $\aleph_2$ with constant values $n, m$ and applying this
+crossing property at $\max(n, m)$ produces an edge $(x, y)$ from $S$ to
+$T$ with $d(x, y) \ge \max(f(x), g(y))$. Therefore no two disjoint subsets
+of $V$ of size $\aleph_2$ can be separated by open sets (so $X$ is neither
+normal nor countably paracompact), and no subset of $V$ of size $\aleph_2$
+expands to pairwise disjoint open sets (so $X$ is not collectionwise
+Hausdorff and fails even weak reflection at $\aleph_2$).
+
+(Under $\MA(\aleph_1)$, by contrast, recording the intersections of
+trimmed local bases around the $\aleph_1$ tips of the Mr\'owka branch
+space $\Psi(Q)$ over a $Q$-set $Q \subseteq 2^\omega$ yields a perfectly
+normal, metacompact, non-collectionwise Hausdorff Moore space of size
+$\aleph_1$ with a point-countable base: normality of the recorded graph
+space is equivalent to $Q$ being a $Q$-set, while separability of $\Psi(Q)$
+forbids expanding all $\aleph_1$ tips.)
+\end{proof}
+
+\section{Dowker's 1952 Filter Conjecture}
+\label{sec:app-dowker-filter}
+
+In 1952 C.~H.~Dowker \cite{dowker-1952-filter} asked whether there is a
+filter with the two combinatorial properties below. Balogh and Gruenhage
+\cite{balogh-gruenhage-1991-dowker} showed that it is consistent that there
+is one on $\omega_2$.
+
+\begin{theorem}[Consistent Dowker filter \cite{balogh-gruenhage-1991-dowker}]
+\label{thm:app-dowker-filter}
+It is consistent with $\ZFC$ (no large cardinals are needed) that there are
+a set $S$ of size $\aleph_2$ and a proper filter $\mathcal{F}$ on $S$ such
+that
+\begin{enumerate}
+  \item for every $f : S \to \mathcal{F}$ there are distinct $x, y \in S$
+    with $y \in f(x)$ and $x \in f(y)$;
+  \item for every $X \subseteq S$ there is $f : S \to \mathcal{F}$ such that,
+    for all $x \in X$ and $y \in S \setminus X$, either $y \notin f(x)$ or
+    $x \notin f(y)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We construct $S$ and $\mathcal{F}$ by forcing. We call (1) the \emph{mutual-hit}
+property and (2) \emph{bipartition separation}.
+
+\emph{Step~1: The countably closed forcing and simultaneous pattern
+property.}
+Work over a countable transitive model $M \models \GCH$ (e.g.\ $L$). Set
+$I = \omega_3^M$, $S = \omega_2^M$, and $K = (I \times S) \times S$. Force
+with $\mathbb{P} = \mathrm{Fn}(K, 2, \omega_1)^M$, the poset of countable
+partial functions $p : K \rightharpoonup \{0, 1\}$ ordered by reverse
+inclusion. Then $\mathbb{P}$ is countably closed (adds no new countable
+subsets of ground-model sets), and under $\CH$ it is $\aleph_2$-cc (by the
+$\Delta$-system lemma for countable domains, since $2^{\aleph_0} =
+\aleph_1$). Thus $\omega_1$ and $\omega_2$ are preserved, and by $\GCH$ in
+$M$ we have $|\mathbb{P}|^M \le \aleph_3^{\aleph_0} = \aleph_3$ and
+$(2^{\aleph_2})^{M[G]} \le \aleph_3^{\aleph_2} = \aleph_3 = |I|$, so
+$\pow{S}$ injects into $I$.
+
+Let $F = \bigcup G : K \rightharpoonup \{0, 1\}$ be the generic function,
+and define the directed relation
+\[
+  \mathrm{Fires}(p, (i, u), x) \iff p((i, u), x) = 1 \land p((i, x), u) = 0,
+\]
+writing $R(l, x) = \mathrm{Fires}(F, l, x)$. Since $F$ is a function, $R$
+is \emph{asymmetric}: $R((i, x), y) \implies \neg R((i, y), x)$. For a
+record $a = (x, A) \in S \times [I \times S]^{\le \aleph_0}$, countable
+$B \subseteq I \times S$, $y \in S$, and $t \in \{0, 1\}$, write
+$\mathrm{Ready}(p, (x, A), B, y)$ if $\mathrm{Fires}(p, l, y)$ for all
+$l \in A$ and $\mathrm{Fires}(p, l, x)$ for all $l \in B$, and write
+$\mathrm{Allow}(t, d, y)$ for $y = d$ (when $t = 1$) or $y \ge d$ (when
+$t = 0$).
+
+We verify the \emph{simultaneous pattern property}: for every block $D$
+of records with $|D| \le \aleph_1$, there exists $E \subseteq K$ with
+$|E| \le \aleph_1$ such that for all countable $B \subseteq I \times S$,
+$d \in S$, and $t \in \{0, 1\}$, if every countable $C \subseteq K$ admits
+$a \in D$, $y \in S$ with $\mathrm{Allow}(t, d, y)$, and $q \in
+\mathbb{P}$ with $\mathrm{dom}(q) \cap (E \cup C) = \emptyset$ and
+$\mathrm{Ready}(q, a, B, y)$, then there exist $a \in D$ and $y \in S$
+with $\mathrm{Allow}(t, d, y)$ and $\mathrm{Ready}(F, a, B, y)$. Indeed,
+by countable closure and $\aleph_2$-cc, cover $D$ by a ground-model set
+$X$ of size $\le \aleph_1$ with a nice antichain map $f : X \to
+\mathrm{Antichains}(\mathbb{P})$ naming $D$, and put $E = \bigcup_{a \in
+X} \bigcup_{w \in f(a)} \mathrm{dom}(w)$ (size $\le \aleph_1$ by
+$\aleph_2$-cc). For any $p \in G$, applying the hypothesis to $C =
+\mathrm{dom}(p)$ yields $a \in D$, $y$, and $q \in \mathbb{P}$ (in $M$ by
+countable closure) disjoint from $E \cup \mathrm{dom}(p)$ with
+$\mathrm{Ready}(q, a, B, y)$; picking $w \in f(a) \cap G$, the union
+$p \cup w \cup q \in \mathbb{P}$ extends $p$ and forces the desired
+witness. Genericity completes the claim.
+
+\emph{Step~2: Richness and definition of the filter $\mathcal{F}$.}
+Applying the pattern property to a singleton record $D = \{(z, H)\}$ in
+mode $t = 0$ shows that $S$ is \emph{positive}: for every countable
+$H \subseteq I \times S$ and $B \subseteq S$ with $|B| \le \aleph_1$,
+there exists $x \in S \setminus B$ with $R(l, x)$ for all $l \in H$.
+Applying it in mode $t = 1$ yields \emph{block tests}: for any $D
+\subseteq S$ with $|D| \le \aleph_1$ and finite $H : S \to [I \times
+S]^{<\omega}$, there exists $E \subseteq K$ with $|E| \le \aleph_1$ such
+that for any $y \in S$ and finite $B \subseteq I \times S$, if every
+countable $C \subseteq K$ admits $x \in D$ making the arrows
+$\{(l, y) : l \in H(x)\} \cup \{(l, x) : l \in B\}$ reverse-free and
+fresh (both the arrow and its flip outside $E \cup C$), then some
+$x \in D$ satisfies $R(l, y)$ for all $l \in H(x)$ and $R(l, x)$ for all
+$l \in B$.
+
+Fix an injection $e : \pow{S} \hookrightarrow I$ with left inverse
+$c : I \to \pow{S}$. For $l = (i, u) \in I \times S$, put
+\[
+  U_l = \{x \in S : R(l, x) \lor (u \in c(i) \leftrightarrow x \in c(i))\},
+\]
+and let $\mathcal{F}$ be the filter on $S$ generated by finite
+intersections of the sets $U_l$. By positivity of $S$, every finite
+intersection of $U_l$ is nonempty, so $\mathcal{F}$ is proper. For
+bipartition separation, given $X \subseteq S$, put $i = e(X)$ and
+$f(x) = U_{(i, x)} \in \mathcal{F}$: for $x \in X$ and $y \notin X$,
+$y \in f(x)$ and $x \in f(y)$ would force $R((i, x), y)$ and
+$R((i, y), x)$, contradicting asymmetry.
+
+\emph{Step~3: Verification of the mutual-hit property.}
+Call $A \subseteq S$ \emph{positive} if for every countable $H \subseteq
+I \times S$ and $B \subseteq S$ with $|B| \le \aleph_1$, some $x \in
+A \setminus B$ satisfies $R(l, x)$ for all $l \in H$. Positivity is
+countably partition regular, preserved by imposing countably many
+$R$-conditions, and satisfies a \emph{root lemma}: for any positive $A$
+and $g : S \to [T]^{<\omega}$, fix a constant size $|g(x)| = n$ on a
+positive $C \subseteq A$ and choose $K_0 \subseteq T$ of maximal size
+$\le n$ making $B = \{x \in C : K_0 \subseteq g(x)\}$ positive; then for
+every $t \notin K_0$, $\{x \in B : t \in g(x)\}$ is non-positive.
+
+Given $f : S \to \mathcal{F}$, choose finite $f_0(x) \subseteq I \times S$
+with $\bigcap_{l \in f_0(x)} U_l \subseteq f(x)$. Apply the root lemma to
+$f_0$ to get finite $K_0$ and positive $A_1$, then apply it to
+$\{i : (i, x) \in f_0(x)\}$ on $A_1$ to get finite $L_0$ and positive
+$B \subseteq A_1$, and colour $B$ by $x \mapsto (\mathbf{1}_{x \in c(i)})_{i
+\in L_0} \in 2^{L_0}$ to get a monochromatic positive $W \subseteq B$.
+Put $Z = \{x \in W : \forall l \in K_0,\; R(l, x)\}$ (positive) and
+$H(x) = \{l \in f_0(x) : l \notin K_0 \land (l_2 = x \to l_1 \notin L_0)\}$.
+Then for all $x, y \in Z$, $(\forall l \in H(x),\; R(l, y)) \implies y \in
+f(x)$, and every single token in $\mathrm{tokens}_H(x) = \{x\} \cup
+\{l : l \in H(x)\} \cup \{\mathrm{diag}(i) : (i, x) \in H(x)\}$ appears
+only on a non-positive subset of $Z$.
+
+For each finite $Q \subseteq I \times S$, set $Z_Q = \{x \in Z : \forall
+l \in Q,\; R(l, x)\}$ (positive). Recursively pick an $\omega_1$-sequence
+$D_Q = \{x_\alpha : \alpha < \omega_1\} \subseteq Z_Q$ with pairwise
+disjoint token sets (so every countable set of tokens misses
+$\mathrm{tokens}_H(x)$ for some $x \in D_Q$). Apply block tests to
+$(D_Q, H)$ to get $E_Q$ (size $\le \aleph_1$), let $L_Q$ be the set of first
+coordinates of members of $E_Q$, and let $Z'_Q$ be the union of $D_Q$, the vertices of $E_Q$, and
+the second coordinates of $H[D_Q]$ (size $\le \aleph_1$). Now close
+$\emptyset$ in $\omega$ steps under $Q \mapsto L_Q$ ($Q$ finite) to get
+$D^* \subseteq I \times S$ of size $\le \aleph_1$ with $L_Q \subseteq D^*$
+for all finite $Q \subseteq D^*$. Since $|\bigcup_{Q \in [D^*]^{<\omega}}
+Z'_Q| \le \aleph_1$, pick $y \in Z$ outside this union and put
+$Q = H(y) \cap D^*$. Then $y \notin Z'_Q$ and $H(y) \cap L_Q \subseteq Q$.
+Putting $B = H(y) \setminus L_Q$, every countable $C \subseteq K$ leaves
+some $x \in D_Q$ whose tokens miss $C$ and $B$, making the test arrows
+reverse-free and fresh for $E_Q, C$. Block tests therefore yield
+$x \in D_Q \subseteq Z_Q$ ($x \neq y$) with $R(l, y)$ for all $l \in H(x)$
+and $R(l, x)$ for all $l \in B$ (and also for all $l \in H(y) \cap L_Q
+\subseteq Q$ since $x \in Z_Q$). Hence $y \in f(x)$ and $x \in f(y)$.
+(Whether such a filter exists in $\ZFC$ alone remains open.)
+\end{proof}
+
+\section{Linearly Lindel\"of Spaces and Hajnal--Juh\'asz Subspaces}
+\label{sec:app-linearly-lindelof}
+
+A space $X$ is \emph{linearly Lindel\"of} if every open cover that is
+linearly ordered by inclusion has a countable subcover (equivalently, every
+uncountable subset of regular cardinality has a complete accumulation point).
+Two classical questions ask: (1) must every first-countable linearly
+Lindel\"of Hausdorff space be Lindel\"of? and (2) must every uncountable
+regular $T_1$ Lindel\"of space contain a Lindel\"of subspace of size
+$\aleph_1$ (Hajnal--Juh\'asz)?
+
+\begin{theorem}[Independence for first-countable linearly Lindel\"of spaces]
+\label{thm:app-linearly-lindelof}
+The statement ``every first-countable linearly Lindel\"of Hausdorff space is
+Lindel\"of'' is independent of $\ZFC$ (without large cardinals).
+\end{theorem}
+
+\begin{proof}
+\emph{Affirmation under $\CH$.}
+Let $X$ be a first-countable, linearly Lindel\"of Hausdorff space, and let
+$\{V_i\}$ be an open cover of $X$. For each $x \in X$, choose an open
+member $U(x) = V_{\tau(x)}$ containing $x$. For any subset $C \subseteq X$,
+let $w(C) = \{x_C\}$ if there is some $x_C \notin \bigcup_{c \in C} U(c)$,
+and $w(C) = \emptyset$ otherwise. Set $\mathrm{step}(S) = \cl{S} \cup
+\bigcup \{w(C) : C \subseteq S,\; |C| \le \aleph_0\}$. Because $X$ is
+first countable and Hausdorff, $|\cl{S}| \le |S|^{\aleph_0}$; under $\CH$,
+$|S| \le \aleph_1$ therefore implies $|\mathrm{step}(S)| \le \aleph_1$.
+Recursively define $A_\alpha = \bigcup_{\beta < \alpha}
+\mathrm{step}(A_\beta)$ ($\alpha < \omega_1$), and put $F =
+\bigcup_{\alpha < \omega_1} A_\alpha$. Then $|F| \le \aleph_1$, every
+countable subset of $F$ lies in some $A_\beta$, and $F$ is closed (any
+convergent sequence in $F$ lies in some $A_\beta$, so its limit lies in
+$\cl{A_\beta} \subseteq A_{\beta+1} \subseteq F$). Fix an injection
+$e : F \hookrightarrow \omega_1$, and consider the increasing open cover
+$W_\xi = (X \setminus F) \cup \bigcup \{U(y) : y \in F,\; e(y) < \xi\}$
+($\xi < \omega_1$). By linear Lindel\"ofness, a countable subfamily
+$\{W_{\xi_n}\}$ covers $X$, yielding a countable $C = \{y \in F : \exists
+n,\; e(y) < \xi_n\} \subseteq F$ covering $F$. Picking $\beta < \omega_1$
+with $C \subseteq A_\beta$, if $\bigcup_{c \in C} U(c) \neq X$, its
+witness $x_C \in w(C) \subseteq \mathrm{step}(A_\beta) \subseteq F$
+contradicts $F \subseteq \bigcup_{c \in C} U(c)$. Hence $\{V_{\tau(c)} :
+c \in C\}$ is a countable subcover of $X$.
+
+\emph{Refutation from a $\subseteq^*$-tower of length $\omega_\omega$ and
+$\covM > \aleph_\omega$.}
+First construct the two-step ccc forcing (no large cardinals). Over a
+countable transitive model $M \models \ZFC$, put $\kappa = \omega_\omega^M$
+and define $\mathbb{P}_{\mathrm{chain}}$: conditions are finite partial
+functions $p : (\kappa \cup \{\kappa\}) \times \omega \rightharpoonup
+\{0, 1\}$ with a height $k \in \omega$ such that on the tag row $\kappa$,
+$p(\kappa, m) = 0$ for all $m < k$ and $p(\kappa, k) = 1$, while every row
+$\alpha < \kappa$ is either empty or has domain $\{0, \dots, k - 1\}$.
+Order by $p \le q$ if $p$ extends $q$ on all $\kappa$-rows, and whenever
+$\beta < \alpha < \kappa$ are both active in $q$ and $m \notin
+\mathrm{dom}(q(\beta, \cdot))$, we have $p(\beta, m) = 1 \implies
+p(\alpha, m) = 1$. Any two conditions compatible as functions must share
+the same height $k$ (by the tag row $\kappa$), so their union is a common
+extension; thus every antichain of $\mathbb{P}_{\mathrm{chain}}$ is an
+antichain of $\Add(\omega, \kappa \cup \{\kappa\})$, making
+$\mathbb{P}_{\mathrm{chain}}$ ccc (preserving $\omega_\omega$). Setting
+$A_\alpha = \{m : \exists p \in G,\; p(\alpha, m) = 1\}$ yields a strictly
+$\subseteq^*$-increasing chain $(A_\alpha)_{\alpha < \omega_\omega}$ of
+subsets of $\omega$ (density extends height $k$ to $N + 1$ with
+$q(\xi, N) = 1 \iff \xi \ge \alpha$). Next force with
+$\Add(\omega, \aleph_{\omega+1})$, which is ccc (preserving
+$\omega_\omega$ and the chain) and yields $\covM > \aleph_\omega$ (any
+$\aleph_\omega$-sized family of nowhere dense trees has nice-name support
+of size $\le \aleph_\omega < \aleph_{\omega+1}$, so a fresh Cohen real
+avoids all of them).
+
+Set $W = \omega_\omega + 1$ ($\top = \omega_\omega$, $A_\top = \omega$),
+and define the rank $\rho(z) = \min\{\alpha \in W : z \subseteq^*
+A_\alpha\}$ for $z \in 2^\omega$ (so $\rho(A_\alpha) = \alpha$ for
+$\alpha < \omega_\omega$). For $s \in 2^{<\omega}$ and $\alpha \in W$,
+define the $2^\omega$-closed cone $\mathrm{cone}(s, \alpha) = \{z \in
+2^\omega : z \upharpoonright |s| = s \land \forall m \ge |s|,\; z(m) \le
+A_\alpha(m)\}$. Consider the subspace
+\[
+  Y = \{x \in (2^\omega)^\omega : \exists k \in \N,\; \forall n \ge k,\;
+  \rho(x_n) < \omega_{n+1}\},
+\]
+with the zero-dimensional Tychonoff topology generated by the product
+topology on $(2^\omega)^\omega$ together with the clopen sets
+$\{x \in Y : x_n \in \mathrm{cone}(s, \alpha)\}$.
+\begin{itemize}
+  \item \emph{First countable:} Given $x \in \mathrm{cone}(s, \alpha)$ and
+    $l_0 \in \N$, pick $k$ with $A_{\rho(x)}(m) \le A_\alpha(m)$ for all
+    $m \ge k$ and put $l_1 = \max(l_0, k, |s|)$; then any $z$ agreeing with
+    $x$ on $l \ge l_1$ and bounded by $A_{\rho(x)}$ above $l_0$ lies in
+    $\mathrm{cone}(s, \alpha)$. Choosing $l_0(n)$ with $x_n(m) \le
+    A_{\rho(x_n)}(m)$ for $m \ge l_0(n)$, the countable family of boxes
+    $O \cap \bigcap_{i < n} \{y : y_i \in \mathrm{cone}(x_i \upharpoonright
+    \max(l, l_0(i)), \rho(x_i))\}$ ($O$ in a countable base of
+    $(2^\omega)^\omega$) is a local base at $x$.
+  \item \emph{Linearly Lindel\"of:} First note a cluster-point lemma: for
+    any $f : \N \to W$, the set $\mathrm{Bounded}(f) = \{x \in
+    (2^\omega)^\omega : \forall n,\; \rho(x_n) \le f(n)\}$ is Borel in
+    $(2^\omega)^\omega$, hence closed in a finer Polish topology $\tau$.
+    For any proper filter $\mathcal{F}$ with countable intersection
+    property containing $\mathrm{Bounded}(f) \subseteq Y$, let $H$ be the
+    intersection of $\mathrm{Bounded}(f)$ with all complements of basic
+    $\tau$-open sets outside $\mathcal{F}$; since $|\N \times \N \times
+    W| = \aleph_\omega < \covM$, either $H$ has an isolated point or some
+    $y \in H$ avoids the boundaries in $H$ of all sets
+    $S(n, l, \alpha) = \{x : \forall m \ge l,\; x_n(m) \le A_\alpha(m)\}$,
+    yielding a cluster point $y \in Y$ of $\mathcal{F}$. Now suppose a
+    linearly ordered open cover $\mathcal{U}$ of $Y$ had no countable
+    subcover. Index the $\le \aleph_\omega$ basic boxes refining members
+    $V_j \in \mathcal{U}$, partition them into countably many pieces of
+    size $\le \aleph_{m+1}$, and pick one cofinal piece $J'_m$. Pick
+    $p_j \in Y \setminus V_j$, partition $J'_m$ by the tail index $k'$ of
+    $p_j$, and pick a cofinal slice $L$ with fixed $k = \max(k', m + 1)$.
+    For every $n \ge k > m$, $|L| \le \aleph_{m+1} < \aleph_{n+1} =
+    \cf(\omega_{n+1})$, so pick $\beta_n < \omega_{n+1}$ bounding
+    $\rho((p_j)_n)$ over $j \in L$; put $f(n) = \beta_n$ ($n \ge k$) and
+    $f(n) = \top$ ($n < k$). Then all $p_j$ ($j \in L$) lie in
+    $\mathrm{Bounded}(f) \subseteq Y$, so the tail filter
+    $\{\{p_j : j \in L,\; U \subseteq V_j\} : U \in \mathcal{U}\}$ has a
+    cluster point $x \in Y$; picking $U \in \mathcal{U}$ with $x \in U$
+    gives $p_j \in U \subseteq V_j$, contradiction.
+  \item \emph{Not Lindel\"of:} The open sets $\{x \in Y : \rho(x_n) \le
+    \alpha\}$ ($n \in \N$, $\alpha < \omega_{n+1}$) cover $Y$. Any
+    countable subfamily leaves each coordinate bounded by some $\beta_n <
+    \omega_{n+1}$, missing the point $(A_{\beta_n})_{n < \omega} \in Y$.
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Koszmider--Tall's Lindel\"of space \cite{koszmider-tall-2002}]
+\label{thm:app-koszmider-tall}
+Relative to $\ZFC$ (without large cardinals), it is consistent that there
+exists a regular $T_1$ Lindel\"of space of cardinality $\aleph_2$ containing
+no Lindel\"of subspace of cardinality $\aleph_1$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step~1: Triangular matrix forcing.}
+Work over a countable transitive model $M \models \GCH$ (e.g.\ $L$).
+Define a forcing poset $\mathbb{P}$ in $M$ whose conditions are pairs
+$p = (A_p, m_p)$ with $A_p \subseteq \omega_2$ countable and
+$m_p \subseteq [A_p]^{<\omega} \times A_p^2$ (writing $\mathrm{row}(p, s)
+= \{b \in A_p^2 : (s, b) \in m_p\}$) such that:
+\begin{enumerate}
+  \item $(j, i) \in \mathrm{row}(p, s) \implies j \notin s \land i <
+    \omega_1$;
+  \item (\emph{triangularity}) whenever $s, t \in [A_p]^{<\omega}$ satisfy
+    $s \cap (j + 1) = t \cap (j + 1)$, we have $(j, i) \in
+    \mathrm{row}(p, s) \iff (j, i) \in \mathrm{row}(p, t)$.
+\end{enumerate}
+Order $\mathbb{P}$ by $q \le p$ if: (i) $A_p \subseteq A_q$; (ii)
+$\mathrm{row}(q, s) \cap A_p^2 = \mathrm{row}(p, s)$ for all $s \in
+[A_p]^{<\omega}$; and (iii) (\emph{projection}) for every $s \in
+[A_q]^{<\omega}$, there exists $t \in [A_p]^{<\omega}$ with
+$\mathrm{row}(q, s) \cap A_p^2 = \mathrm{row}(p, t)$.
+
+Four basic lemmas establish the forcing properties:
+\begin{itemize}
+  \item \emph{Expansion:} For any countable $A \supseteq A_p$ in
+    $\omega_2$, extending $p$ to $q = (A, m_q)$ by copying
+    $\mathrm{row}(p, s \cap A_p)$ on $A_p^2$ and setting $(j, i) \in
+    \mathrm{row}(q, s) \iff j \notin s \land i < \omega_1$ on
+    $A^2 \setminus A_p^2$ gives $q \le p$.
+  \item \emph{Countable closure:} The union $(\bigcup_n A_{p_n}, \bigcup_n
+    m_{p_n})$ of any descending $\omega$-chain lies in $\mathbb{P}$ and
+    extends every $p_n$.
+  \item \emph{Restriction and locking amalgamation:} For $d < \omega_2$,
+    the restriction $r = p \upharpoonright d$ (to $A_r = A_p \cap d$)
+    satisfies $p \le r$ (using $t = s \cap d$ and triangularity).
+    Moreover, if $\omega_1 \subseteq d$, $r = p \upharpoonright d$, and
+    $q \le r$ satisfies $A_q \subseteq d$, define $f : [A_q]^{<\omega} \to
+    [A_p]^{<\omega}$ by $f(s) = s$ if $s \subseteq A_r$, and otherwise
+    pick $t \in [A_r]^{<\omega}$ with $\mathrm{row}(q, s) \cap A_r^2 =
+    \mathrm{row}(p, t)$ and set $f(s) = t \cup \{d\}$ if $d \in A_p$ (else
+    $t$). Putting $\mathrm{send}(s) = f(s \cap A_q) \cup (s \setminus d)$
+    and defining $u = (A_p \cup A_q, m_u)$ by $(j, i) \in
+    \mathrm{row}(u, s) \iff (j, i) \in \mathrm{row}(q, s \cap A_q)$ for
+    $j < d$ and $(j, i) \in \mathrm{row}(p, \mathrm{send}(s))$ for
+    $j \ge d$, triangularity gives $u \le p$, $u \le q$, and the
+    \emph{locking property}: if $d \in A_p$ and $s \in [A_q]^{<\omega}$
+    satisfies $s \not\subseteq A_r$, then $d \in \mathrm{send}(s)$, so
+    $(d, i) \notin \mathrm{row}(u, s)$ for all $i \in A_p$.
+  \item \emph{Reflection and $\aleph_2$-cc:} Under $\GCH$, there are at
+    most $\aleph_1$ conditions supported below any $d < \omega_2$. Closing
+    off in $\omega_1$ steps reflects any definable relation $H(p, q)$
+    above $a < \omega_2$ to a cut $d > a$ ($\omega_1 \subseteq d$,
+    $\cf(d) = \omega_1$). Applying this to compatibility with an antichain
+    $T$ (via amalgamation) traps $T$ below $d$, showing $|T| \le \aleph_1$.
+    Hence $\mathbb{P}$ is $\aleph_2$-cc and preserves $\omega_1, \omega_2$.
+\end{itemize}
+
+For the generic matrix $m = \bigcup_{p \in G} m_p$, write
+$\mathrm{line}(s) = \{b \in \omega_2^2 : (s, b) \in m\}$. Three properties
+follow by density and countable closure:
+\begin{enumerate}
+  \item (\emph{detection}) for all $s \in [\omega_2]^{<\omega}$ and
+    $j < \omega_2$, $(\exists i < \omega_1,\; (j, i) \in \mathrm{line}(s))
+    \iff j \notin s$ (from condition~(1) and expansion adding $i \in
+    \omega_1 \setminus A_p$);
+  \item (\emph{capture}) for every total relation $U \subseteq
+    [\omega_2]^{<\omega} \times [\omega_2^2]^{<\omega}$, there is a
+    countable $A \subseteq \omega_2$ such that every $t \in [A]^{<\omega}$
+    has some $u \in [A^2]^{<\omega}$ with $(t, u) \in U$, and every
+    $s \in [\omega_2]^{<\omega}$ matches some $t \in [A]^{<\omega}$ on
+    $A^2$ (build a descending $\omega$-chain deciding $U$ on all finite
+    subsets of earlier stages, take its limit $q \in G$, and set
+    $A = A_q$);
+  \item (\emph{escape}) for every uncountable $Y \subseteq
+    [\omega_2]^{<\omega}$ and $a < \omega_2$, there exists $d \in
+    (a, \omega_2)$ such that for every $i < \omega_1$, some $s \in Y$
+    satisfies $(d, j) \notin \mathrm{line}(s)$ for all $j < i$ (reflect
+    the fresh-element relation $q \le p \land \exists s \in [A_q]^{<\omega}
+    \setminus [A_p]^{<\omega},\; q \Vdash s \in \dot{Y}$ to a cut $d > a$
+    with $\omega_1 \subseteq d$; given $i < \omega_1$ and $p \in G$,
+    extend to $w$ with $d \in A_w$ and $i \subseteq A_w$, reflect at
+    $r = w \upharpoonright d$ to get $q \le r$ below $d$ adding $t
+    \not\subseteq A_r$ with $t \in Y$, and apply locking amalgamation to
+    force $(d, j) \notin \mathrm{row}(u, t)$ for all $j \in A_w \supseteq
+    i$).
+\end{enumerate}
+
+\emph{Step~2: The space and its properties.}
+Let $X = [\omega_2]^{<\omega}$ (of size $\aleph_2$) with the topology
+induced by $s \mapsto \mathrm{line}(s) \in 2^{\omega_2 \times \omega_2}$,
+whose basic clopen cylinders are $C(s, u) = \{t \in X : \mathrm{line}(t)
+\cap u = \mathrm{line}(s) \cap u\}$ for finite $u \subseteq \omega_2^2$.
+\begin{itemize}
+  \item \emph{Regular and $T_1$:} Basic cylinders are clopen, so $X$ is
+    zero-dimensional (hence regular). For distinct $x, y \in X$, pick
+    $j \in x \triangle y$; by detection, some $i < \omega_1$ makes bit
+    $(j, i)$ distinguish $\mathrm{line}(x)$ from $\mathrm{line}(y)$.
+  \item \emph{Lindel\"of:} Given an open cover $\{V_\alpha\}$, set
+    $U = \{(s, u) : \exists \alpha,\; C(s, u) \subseteq V_\alpha\}$. By
+    capture, pick countable $A \subseteq \omega_2$ so each $t \in
+    [A]^{<\omega}$ has $u_t \in [A^2]^{<\omega}$ and $f(t)$ with
+    $C(t, u_t) \subseteq V_{f(t)}$, and every $s \in X$ matches some
+    $t \in [A]^{<\omega}$ on $A^2 \supseteq u_t$, hence $s \in V_{f(t)}$.
+    Thus $\{V_{f(t)} : t \in [A]^{<\omega}\}$ is a countable subcover.
+  \item \emph{No Lindel\"of subspace of size $\aleph_1$:} Given
+    $S \subseteq X$ with $|S| = \aleph_1$, pick $a < \omega_2$ strictly
+    above $\bigcup S$ (size $\le \aleph_1$). By escape, pick $d \in
+    (a, \omega_2)$ (so $d \notin s$ for all $s \in S$) such that for
+    every $i < \omega_1$, some $s \in S$ has $(d, j) \notin
+    \mathrm{line}(s)$ for all $j < i$. By detection, the open sets
+    $U_i = \{s \in S : (d, i) \in \mathrm{line}(s)\}$ ($i < \omega_1$)
+    cover $S$; yet any countable $T \subseteq \omega_1$ is bounded by
+    some $i_0 < \omega_1$, whose witness $s \in S$ lies outside
+    $\bigcup_{j \in T} U_j$.
+\end{itemize}
+(Consistency of the positive answer remains open.)
+\end{proof}
+
+\section{\texorpdfstring{Monotone Dual Countability and $D$-Spaces}{Monotone Dual Countability and D-Spaces}}
+\label{sec:app-monotone-dual}
+
+Following Porter \cite{qagt-v28n2-p161-porter}, a space $X$ is
+\emph{monotonically dually countable} if one can assign to every open
+neighbourhood assignment $N : X \to \tau(X)$ ($x \in N(x)$) a countable
+subset $K(N) \subseteq X$ (the \emph{kernel}) such that $\bigcup_{x \in K(N)}
+N(x) = X$, monotonically: if $N_1(x) \subseteq N_2(x)$ for all $x$, then
+$K(N_2) \subseteq K(N_1)$. Recall also that
+$X$ is a \emph{$D$-space} if every open neighbourhood assignment $N$ has a
+closed discrete kernel $D \subseteq X$ with $\bigcup_{x \in D} N(x) = X$
+(see Gruenhage \cite{gruenhage-2011-d-spaces}).
+
+\begin{theorem}[Monotone dual countability of the Cantor set and $D$-spaces]
+\label{thm:app-monotone-dual}
+Both of the following statements are independent of $\ZFC$ (without large
+cardinals):
+\begin{enumerate}
+  \item The Cantor set $2^\omega$ is monotonically dually countable
+    \cite{qagt-v28n2-p161-porter}.
+  \item Every monotonically dually countable $T_1$ space is a $D$-space.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Recall that $X$ is monotonically dually countable if there is an operator
+$s$ assigning to each open neighbourhood assignment $U$ ($x \in U(x)$ open)
+a countable subset $s(U) \subseteq X$ with $\bigcup_{x \in s(U)} U(x) = X$
+such that $V(x) \subseteq U(x)$ for all $x$ implies $s(U) \subseteq s(V)$
+(in particular, $X$ is Lindel\"of).
+
+\emph{Reflection lemma for $\frakb > \aleph_1$.}
+Suppose $\frakb > \aleph_1$ and $D : \N^X \to \pow{X}$ is monotone
+($f \le g \implies D(f) \subseteq D(g)$) with countable values. For
+$C \subseteq X$, define $\mathrm{cut}(C, f)(x) = f(x)$ if $x \in C$ and
+$0$ otherwise. For any countable $C \subseteq X$, the union $U_C =
+\bigcup_{f \in \N^X} D(\mathrm{cut}(C, f))$ is countable: if not, pick
+$T \subseteq U_C$ of size $\aleph_1$ with $t \in D(\mathrm{cut}(C, f_t))$,
+inject $e : C \hookrightarrow \N$, extend $f_t \circ e^{-1}$ to
+$\varphi_t : \N \to \N$, pick $g \in \N^\N$ eventually dominating all
+$\varphi_t$ (using $\aleph_1 < \frakb$), and put $G_k(x) = g(e(x)) + k$ on
+$C$ and $0$ outside; then $T \subseteq \bigcup_{k \in \N}
+D(\mathrm{cut}(C, G_k))$, a countable union of countable sets, contradiction.
+Recursively put $C_\alpha = \bigcup_{\beta < \alpha} (C_\beta \cup
+\bigcup_f D(\mathrm{cut}(C_\beta, f)))$ ($\alpha < \omega_1$) and
+$Z = \bigcup_{\alpha < \omega_1} C_\alpha$ (so $|Z| \le \aleph_1$). For
+any $f \in \N^X$, $D(f) \cap Z$ is countable, hence contained in some
+$C_\alpha$; putting $f' = \mathrm{cut}(C_\alpha, f)$ gives
+$D(f') \subseteq C_{\alpha+1} \subseteq Z$ and $D(f') \subseteq D(f) \cap
+Z \subseteq C_\alpha$, so $f'$ agrees with $f$ on $D(f')$. In particular,
+given decreasing open neighbourhoods $B(x, n) \ni x$ on a monotonically
+dually countable space $X$, taking $D(f) = s(x \mapsto B(x, f(x)))$
+yields a subset $Z \subseteq X$ of size $\le \aleph_1$ such that
+\[
+  \forall f \in \N^X,\; \forall y \in X,\; \exists z \in Z,\;
+  y \in B(z, f(z)).
+\]
+
+\emph{Proof of (1).}
+Under $\CH$, every first-countable Lindel\"of Hausdorff space $X$ (in
+particular $2^\omega$) has size $\le \cont = \aleph_1$. Fix an injection
+$r : X \hookrightarrow \omega_1$; assigning to each open neighbourhood
+assignment $U$ the countable initial segment $\{x \in X : r(x) <
+\alpha(U)\}$, where $\alpha(U) < \omega_1$ is least such that
+$\bigcup_{r(x) < \alpha(U)} U(x) = X$ (existing by Lindel\"ofness and
+$\cf(\omega_1) > \aleph_0$), is monotone (Porter
+\cite{qagt-v28n2-p161-porter}, Theorem~5). Conversely, if $\frakb >
+\aleph_1$ and $X$ is any first-countable $T_1$ space of size $> \aleph_1$
+(in particular $2^\omega$), take decreasing local bases $B(x, n)$; if $X$
+were monotonically dually countable, the reflection lemma would give $Z$
+of size $\le \aleph_1$, and picking $y \in X \setminus Z$ and $f(z)$ with
+$y \notin B(z, f(z))$ for all $z \in Z$ would contradict reflection.
+
+\emph{Proof of (2).}
+First assume $\frakb > \aleph_1$ and let $X$ be a monotonically dually
+countable $T_1$ space. We show that $X$ is Menger: given open covers
+$\mathcal{U}_n$, extract countable subcovers $\{u_{n, k}\}_k$
+(Lindel\"ofness), pick $\varphi(x)(n)$ with $x \in u_{n, \varphi(x)(n)}$,
+and put $W(n, m) = \bigcup_{k \le m} u_{n, k}$ and $B(x, i) =
+\bigcap_{n \le i} W(n, \varphi(x)(n))$. Let $Z$ ($|Z| \le \aleph_1$) be
+given by reflection, and pick $g \in \N^\N$ eventually dominating
+$\varphi[Z]$ ($\aleph_1 < \frakb$). For any $y \in X$, choosing $f(z)$ so
+that $\varphi(z)(f(z)) \le g(f(z))$ for all $z \in Z$ yields $z \in Z$
+with $y \in B(z, f(z)) \subseteq W(f(z), g(f(z)))$, proving Menger.
+Next, every Menger $T_1$ space is a $D$-space (Aurichi
+\cite{aurichi-2010-d-spaces}): given an open neighbourhood assignment $N$,
+write $A(D) = \bigcup_{d \in D} N(d)$. For each finite $D \subseteq X$,
+Lindel\"ofness gives a countable $S(D) \subseteq X \setminus A(D)$ with
+$X \setminus A(D) \subseteq A(S(D))$; fix an increasing finite exhaustion
+$E(D, i) \uparrow S(D)$ and put $\mathrm{step}(D, i) = D \cup E(D, i)$ and
+$U(D, i) = A(\mathrm{step}(D, i))$. Build finite reachable families
+$B(0, k) = \{\emptyset\}$, $B(n + 1, k) = \bigcup_{D \in B(n, k)}
+\{\mathrm{step}(D, j) : j \le k\}$, and open covers $V(0, k) = X$,
+$V(n + 1, k) = \bigcup_{i \le k} (V(n, i) \cap \bigcap_{D \in B(n, i)}
+U(D, k))$. Applying Menger to the covers $\{V(n + 1, k) : k \in \N\}$
+yields $b : \N \to \N$ such that $\{V(n + 1, k) : n \in \N,\; k \le b(n)\}$
+covers $X$; setting $D_0 = \emptyset$ and $D_{n+1} = \mathrm{step}(D_n,
+b(n))$, we get $\bigcup_n A(D_n) = X$. Since $D_{m+1} \setminus D_m
+\subseteq X \setminus A(D_m)$ and each $D_n$ is finite in a $T_1$ space,
+$K = \bigcup_n D_n$ is closed discrete with $A(K) = X$.
+
+Conversely, under $\CH$ we build a Lindel\"of zero-dimensional Tychonoff
+space $X$ of size $\le \cont = \aleph_1$ (hence monotonically dually
+countable by the enumeration argument in~(1)) that is not a $D$-space
+(following Tsaban \cite{tsaban-2026-d-space}). Consider well-founded
+trees $\mathrm{Label}$ of the form $\mathrm{node}(r, S, f)$ with rank
+$r < \omega_1$, $S \subseteq \N$, and $f : S \to \mathrm{Label}$, so each
+label has countable support $\mathrm{supp}(a) = \mathrm{range}(f)$ and
+characteristic function $\mathrm{code}(a) \in 2^{\mathrm{Label}}$; note
+$|\mathrm{Label}| \le \cont$. Call a set $T \subseteq \mathrm{Label}$
+\emph{sparse at $b$} if some finite $K \subseteq \mathrm{Label}$ satisfies
+$\forall d \in T,\; (\mathrm{code}(d) \upharpoonright K = \mathrm{code}(b)
+\upharpoonright K \implies d \in K)$. Define \emph{validity} recursively
+on rank: $a$ is valid if every $d \in \mathrm{supp}(a)$ is valid with
+$\mathrm{rank}(d) < \mathrm{rank}(a)$, and $\mathrm{supp}(a)$ is sparse
+at every valid $b$ with $\mathrm{rank}(b) < \mathrm{rank}(a)$. Put
+$X = \{\mathrm{code}(a) : a \text{ valid}\} \subseteq 2^{\mathrm{Label}}$
+with the pointwise topology.
+\begin{itemize}
+  \item \emph{Lindel\"of:} Truncating $\mathrm{supp}(a)$ to
+    $\mathrm{supp}(a) \cap M$ preserves rank and validity. Given an open
+    cover $\{U_i\}$, say $(r, P, N)$ refines $U_i$ if all valid $b$ of
+    rank $\le r$ with $P \subseteq \mathrm{supp}(b)$ and $N \cap
+    \mathrm{supp}(b) = \emptyset$ lie in $U_i$. Closing $\emptyset$ in
+    $\omega$ steps under finite-pattern avoiding representatives for all
+    $m$-tuples of labels and their supports produces a countable set
+    $M \subseteq \mathrm{Label}$ such that every valid $a$ truncates to a
+    valid $b$ on $M$ lying in some $U_i$, and the finitely many negative
+    constraints $N \setminus M$ on a basic cylinder around $b$ inside
+    $U_i$ reflect into $M$, yielding a countable refining subcover indexed
+    by $\mathrm{bounds}(M) \times [M]^{<\omega} \times [M]^{<\omega}$.
+  \item \emph{Not a $D$-space:} Choose a valid representative
+    $\mathrm{rep}(x)$ for each $x \in X$, and assign the open
+    neighbourhood $N(x) = \{y \in X : y(\mathrm{rep}(x)) = 0\}$
+    ($x \in N(x)$ because rank strictly decreases into support). If
+    $D \subseteq X$ is closed discrete, Lindel\"ofness makes $D$
+    countable; pick $r < \omega_1$ above $\mathrm{rank}(\mathrm{rep}[D])$
+    and form the label $a$ with rank $r$ and support $\mathrm{rep}[D]$.
+    Closed discreteness of $D$ makes $\mathrm{rep}[D]$ sparse at every
+    valid $b$, so $a$ is valid and $\mathrm{code}(a) \in X$ satisfies
+    $\mathrm{code}(a)(\mathrm{rep}(x)) = 1$ for all $x \in D$, missing
+    $\bigcup_{x \in D} N(x)$.
+\end{itemize}
+\end{proof}
+
+\section{\texorpdfstring{Universal Alexandroff $T_0$-Spaces}{Universal Alexandroff T\_0-Spaces}}
+\label{sec:app-alexandroff}
+
+An \emph{Alexandroff $T_0$-space} is a partially ordered set $(P, \le)$
+equipped with the topology of upper sets. For infinite weight $\tau$, its
+weight equals $|P|$. Adding a least element to $(P, \le)$ makes its covering
+dimension $\dim$ equal to $0$.
+
+\begin{theorem}[Independence of universal Alexandroff $T_0$-spaces]
+\label{thm:app-alexandroff}
+The existence of a universal space in the class of Alexandroff $T_0$-spaces
+of weight at most $\aleph_1$ and dimension $\dim = 0$ is independent of
+$\ZFC$ (without large cardinals): it holds under $\GCH$ and fails after
+adding $\aleph_2$ Cohen reals.
+\end{theorem}
+
+\begin{proof}
+Alexandroff $T_0$-spaces correspond bijectively to posets $(P, \le)$ with
+the upper-set topology (basis $\{{\uparrow} x : x \in P\}$): topological
+embeddings correspond to order-embeddings, $w(P) = |P|$ for infinite $P$,
+and adjoining a least element $\bot$ produces $P_\bot = P \cup \{\bot\}$ with
+$\dim = \mathrm{Ind} = 0$ (since ${\uparrow} \bot$ is the only open set
+containing $\bot$, and every nonempty closed set contains $\bot$).
+
+\emph{Universality under $\GCH$.}
+Let $\tau = \aleph_1$ (the same construction works for every infinite
+cardinal $\tau$ under $\GCH$, where $2^c \le \tau$ for all $c < \tau$).
+Set $I = \tau$ (so $|I_{\le b}| < \tau$ for every $b \in I$). Define the
+poset $\mathrm{Node}$ of pairs $x = (x.\mathrm{top}, x.\mathrm{rel})$
+where $x.\mathrm{top} \in I$ and $x.\mathrm{rel}$ is a partial order on
+$I_{\le x.\mathrm{top}}$. Say $x$ and $y$ \emph{agree below $e$} if
+$e \le x.\mathrm{top}, y.\mathrm{top}$ and $x.\mathrm{rel}, y.\mathrm{rel}$
+coincide on $I_{\le e}$, and order $\mathrm{Node}$ by
+\[
+  x \le y \iff \exists e \in I,\; x \text{ and } y \text{ agree below } e
+  \land x.\mathrm{rel}(x.\mathrm{top}, e) \land y.\mathrm{rel}(e,
+  y.\mathrm{top}).
+\]
+Comparing witnesses $b, e$ via $\min(b, e)$ verifies transitivity and
+antisymmetry. For each $b \in I$, there are at most $2^{|I_{\le b}|^2} \le
+\tau$ nodes with top $b$, so $|\mathrm{Node}| \le \tau$. Given any poset
+$(P, \le)$ of size $\le \tau$, fix an injection $j : P \hookrightarrow I$,
+transport the order onto $j[P]$, and map $p \in P$ to its restriction to
+$I_{\le j(p)}$; taking $e = \min(j(p), j(q))$ shows this is an
+order-embedding into $\mathrm{Node}$. Thus $\mathrm{Node}_\bot$
+is a universal Alexandroff $T_0$-space of weight $\aleph_1$ and dimension
+$\dim = 0$.
+
+\emph{Non-universality in the Cohen model.}
+Force with $\Add(\omega, \omega_2)$ over a countable transitive model
+$M \models \GCH$. Recall from \cref{thm:app-seq-order} that this model
+satisfies the Cohen-evasion principle: for every rule book $R \subseteq
+\omega_1 \times \omega \times \omega \times [\omega_1]^{<\omega}$ (writing
+$\mathrm{Offers}(R, X, t, n, k)$ if some finite $s \subseteq X \cap t$ has
+$(t, n, k, s) \in R$), there exists $g : \omega_1 \to \omega^\omega$ such
+that for every bounded $X \subseteq \delta < \omega_1$, there exists
+$a < \omega_1$ such that at every stage $t < \omega_1$ where $R$ is total
+on $X$ ($\forall n\, \exists k,\; \mathrm{Offers}(R, X, t, n, k)$), there
+are infinitely many $n$ admitting $k < g_a(n)$ with
+$\mathrm{Offers}(R, X, t, n, k)$. (Indeed, choose an injection
+$j : \omega_1 \hookrightarrow \omega_2$ avoiding the $\le \aleph_1$-sized
+support of a nice name for $R$, define $g_a(n)$ as the first $k$ where
+the $j(a)$-th Cohen real takes value $1$ at $\pi(n, k)$ for a fixed
+pairing $\pi : \omega^2 \hookrightarrow \omega$, and given $X \subseteq
+\delta$, pick $\beta < \omega_1$ so $j(\beta)$ avoids the countable
+support of a nice name for $X$.)
+
+Now let $(T, \le)$ be any poset of size $\le \aleph_1$. Fix injections
+$c : (\omega^2 \times T) \hookrightarrow \omega_1$ and
+$d : (\omega_1 \times T) \hookrightarrow \omega_1$, and define
+\[
+  R = \{(d(i, x), n, m, \{c((n, m), y)\}) : y \not\le x\}.
+\]
+Let $g : \omega_1 \to \omega^\omega$ be given by Cohen evasion for $R$.
+Define the height-$1$ bipartite poset $G_g = (\omega \times \omega)
+\sqcup \omega_1$ with $(n, m) < a \iff m < g_a(n)$; then
+$|G_g| = \aleph_1$, so $(G_g)_\bot$ is an Alexandroff
+$T_0$-space of weight $\aleph_1$ and dimension $\dim = 0$. Suppose for a
+contradiction that $G_g$ embeds into $T$, giving $e : \omega^2 \to T$ and
+$f : \omega_1 \to T$ with $e(n, m) \le f(a) \iff m < g_a(n)$. Set
+$X = \{c(q, e(q)) : q \in \omega^2\} \subseteq \delta < \omega_1$, let
+$a < \omega_1$ be the escaping index for $X$, and choose $i < \omega_1$
+with $t = d(i, f(a)) \ge \delta$. At stage $t$, for every $n \in \omega$
+we have $e(n, g_a(n)) \not\le f(a)$, so $R$ offers $g_a(n)$ via
+$\{c((n, g_a(n)), e(n, g_a(n)))\} \subseteq X \cap t$, making $R$ total
+on $X$ at $t$. Evasion yields $n$ and $m < g_a(n)$ offered at stage $t$,
+forcing $e(n, m) \not\le f(a)$, contradicting $m < g_a(n)$.
+\end{proof}

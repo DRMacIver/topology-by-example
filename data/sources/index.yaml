@@ -183,6 +183,18 @@
     The preprint describes the Cantor fan both as a union of segments
     and as a quotient collapsing one end of a Cantor cylinder.
 
+- id: banakh-bokalo-tkachuk-2020-scattered-compact-sets
+  kind: reference
+  authors: [Taras Banakh, Bogdan Bokalo, Vladimir Tkachuk]
+  title: Scattered compact sets in continuous images of Čech-complete spaces
+  year: 2020
+  journal: Topology and its Applications
+  volume: 281
+  pages: '107213'
+  doi: 10.1016/j.topol.2020.107213
+  url: https://arxiv.org/abs/1904.08969v2
+  notes: Theorem 4 and its proof were checked directly in the arXiv version.
+
 - id: banakh-guran-protasov-permutation-topologies
   kind: reference
   authors:
@@ -1206,6 +1218,18 @@
     The original edition. The source works with completely regular Hausdorff
     spaces. Section 5.9 introduces realcompactness algebraically; Theorem 11.12
     identifies it with closed embeddability in a product of real lines.
+
+- id: gruenhage-products-frechet
+  kind: reference
+  authors: [Gary Gruenhage]
+  title: Products of Fréchet spaces
+  url: http://webhome.auburn.edu/~gruengf/preprints/frechprodd.pdf
+  notes: >-
+    Author-hosted survey of material presented at the 2005 Summer Conference on
+    Topology and its Applications. Definition 2.9 and Theorem 2.10 were checked
+    directly. It attributes countable products of bisequential spaces to
+    E. Michael and property α₃ to A. V. Arhangel'skii. Its spaces are regular
+    and T₁.
 
 - id: nyikos-antidiamond-draft
   kind: reference
@@ -4297,6 +4321,18 @@
   pages: 565–576
   url: https://dml.cz/handle/10338.dmlcz/118863
 
+- id: garcia-ferreira-tamariz-mascarua-1994-p-sequential
+  kind: reference
+  authors: [Salvador García-Ferreira, Angel Tamariz-Mascarúa]
+  title: p-sequential like properties in function spaces
+  year: 1994
+  journal: Commentationes Mathematicae Universitatis Carolinae
+  volume: 35
+  issue: 4
+  pages: 753–771
+  url: https://dml.cz/handle/10338.dmlcz/118717
+  notes: The definitions on pp. 753–757 and Lemma 2.11 and Theorem 2.12 on p. 765 were checked directly.
+
 - id: farhangi-katznelson-2026
   kind: reference
   authors: [Sohail Farhangi]
@@ -4676,3 +4712,110 @@
   publisher: arXiv
   url: https://arxiv.org/abs/1711.01304
   notes: Lemma numbers are those of arXiv version 5.
+
+- id: encyclopedia-of-mathematics-luzin-space
+  kind: reference
+  authors: [Encyclopedia of Mathematics]
+  title: Luzin space
+  year: null
+  publisher: European Mathematical Society and EMS Press
+  url: https://encyclopediaofmath.org/wiki/Luzin_space
+  notes: Online article, consulted in December 2026.
+
+- id: tall-1976-density-topology
+  kind: reference
+  authors: [Franklin D. Tall]
+  title: The density topology
+  year: 1976
+  journal: Pacific Journal of Mathematics
+  volume: 62
+  number: 1
+  pages: 275–284
+  doi: 10.2140/pjm.1976.62.275
+  url: https://msp.org/pjm/1976/62-1/pjm-v62-n1-p25-s.pdf
+  notes: Theorems 2.6–2.10, 3.7, 4.2, 4.10 and 4.13, Corollary 3.8 and the remarks on p. 282 were checked directly.
+
+- id: van-douwen-1981-remote-points
+  kind: reference
+  authors: [Eric K. van Douwen]
+  title: Remote points
+  year: 1981
+  journal: Dissertationes Mathematicae
+  volume: 188
+  pages: 1–45
+  notes: Not consulted directly. Known here from the bibliography and discussion of Juhász and van Mill (arXiv 1702.03714).
+
+- id: watson-1986-uniformization-suslin
+  kind: reference
+  authors: [Stephen Watson]
+  title: "Locally compact normal meta-Lindelöf spaces may not be paracompact: an application of uniformization and Suslin lines"
+  year: 1986
+  journal: Proceedings of the American Mathematical Society
+  volume: 98
+  number: 4
+  pages: 676–680
+  doi: 10.1090/S0002-9939-1986-0861774-1
+  notes: Known here from the published abstract only.
+
+- id: baillif-non-hausdorff-manifolds
+  kind: reference
+  authors: [Mathieu Baillif]
+  title: On non-Hausdorff manifolds
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2502.17707v5
+  notes: Section and page numbers are those of arXiv version 5, dated 25 March 2026.
+
+- id: kunen-1972-ultrafilters-independent-sets
+  kind: reference
+  authors: [Kenneth Kunen]
+  title: Ultrafilters and independent sets
+  year: 1972
+  journal: Transactions of the American Mathematical Society
+  volume: 172
+  pages: 299–306
+  doi: 10.1090/S0002-9947-1972-0314619-7
+  notes: Definition 3.1 and Theorems 3.2 and 3.4 were checked directly.
+
+- id: engelking-1966-cartesian-products
+  kind: reference
+  authors: [Ryszard Engelking]
+  title: On functions defined on Cartesian products
+  year: 1966
+  journal: Fundamenta Mathematicae
+  volume: 59
+  number: 2
+  pages: 221–231
+  doi: 10.4064/fm-59-2-221-231
+  notes: Theorem 1 (p. 224) and Corollary 1 (p. 225) were checked directly. They concern Σ-products.
+
+- id: reznichenko-tkachenko-2025-korovin-orbits
+  kind: reference
+  authors: [Evgenii Reznichenko, Mikhail Tkachenko]
+  title: Regular rigid Korovin orbits
+  year: 2025
+  publisher: arXiv
+  url: https://arxiv.org/abs/2502.00570v1
+  notes: Propositions 2.2 and 3.5 were checked directly.
+
+- id: kunen-1976-luzin-spaces
+  kind: reference
+  authors: [Kenneth Kunen]
+  title: Luzin spaces
+  year: 1976
+  journal: Topology Proceedings
+  volume: 1
+  pages: 191–199
+  url: https://topology.nipissingu.ca/tp/reprints/v01/tp01021s.pdf
+  notes: Theorem 0.0 and Lemmas 1.0, 1.3 and 2.0–2.3 were checked directly.
+
+- id: osipov-2018-compact-open-selection
+  kind: reference
+  authors: [Alexander V. Osipov]
+  title: Selection principles in function spaces with the compact-open topology
+  year: 2018
+  publisher: arXiv
+  url: https://arxiv.org/abs/1805.04363v1
+  notes: >-
+    Lemma 3.8 was checked directly. It credits McCoy and Ntantu, Topological Properties of
+    Spaces of Continuous Functions (1988), which was not read.

@@ -1,0 +1,6 @@
+---
+value: true
+status: lean
+lean: TopologyByExample.HalfLineCountableOrigins.contractibleSpace
+---
+Define $H : [0, 1] \times X \to X$ by $H(0, z) = z$, $H(t, r) = (1 - t)r + t$ for $t > 0$ and $r \in (0, \infty)$, and $H(t, n) = t$ for $t > 0$ and $n \in \mathbb{N}$. Then $H(0, \cdot) = \mathrm{id}_X$ and $H(1, \cdot)$ is constant at $1 \in (0, \infty)$. Continuity holds at every $(t, z) \in [0, 1] \times X$ for any open neighbourhood $U$ of $H(t, z)$: for $t = 0$ and $r > 0$ via continuity of $(t', r') \mapsto (1 - t')r' + t'$ on $[0, 1] \times (0, \infty)$; for $t = 0$ and an origin $n$, choose $\varepsilon > 0$ with $(0, \varepsilon) \subseteq U$, and then $t' \in [0, 1] \cap [0, \varepsilon/2)$ together with $z' = n$ or $z' = r' \in (0, \varepsilon/2)$ maps into $U$ (since $(1 - t')r' + t' \le r' + t' < \varepsilon$); for $t > 0$ and $r > 0$ inside the open subspace $(0, \infty)$; and for $t > 0$ and an origin $n$, choose $\delta > 0$ with $(t - \delta, t + \delta) \cap (0, \infty) \subseteq U$, and then $t' > 0$ with $|t' - t| < \delta/2$ together with $z' = n$ or $z' = r' \in (0, \delta/2)$ satisfies $|(1 - t')r' + t' - t| \le r' + |t' - t| < \delta$, mapping into $U$. $\blacksquare$

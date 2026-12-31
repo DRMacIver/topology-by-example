@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1101
+resolution: proved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1101.proved
+points: 60
+notes: >-
+  For finite spaces the first function spaces are Euclidean. Invariance of covering dimension
+  under t-equivalence distinguishes their finite dimensions. TBE-OP-0843 handles the infinite
+  case and shows that finiteness is preserved.

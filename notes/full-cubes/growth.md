@@ -3222,6 +3222,30 @@ become neutral in three inputs, and the 546 inputs compress to
 gain these signs. The 1,185 inputs give 301 terms on the negative side
 and 590 on the positive side.
 
+### Further signs of the same summands
+
+The [additional implications](../frontier-mathematics/README.md) give more
+information about the summands in the [101-coordinate calculation](covers/orbit101.json).
+For example, the homeomorphisms of the [radial interval](../../content/spaces/radial-interval/index.md)
+form a [topological group](../../content/properties/compact-open-homeo-group.md) in the
+compact-open topology. The [telophase space](../../content/spaces/telophase/index.md)
+has [finitely many orbits](../../content/properties/finitely-many-orbits.md).
+Both signs also pass to some of the products in the construction. The list of recipes
+is unchanged.
+
+The two calculations above give the following lower bounds, including
+both switches. The first line of each pair uses the library at
+`a3c2594ce1`. The second adds the six rounds of results in this study.
+The last column uses the adaptive Rust counter. In the split calculation
+the terms are listed in order of negative and positive H-space sign.
+
+| Calculation | Inputs | Terms | Fixed projection | Adaptive |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 546 | 511 | 231,939,414,580 | 288,721,022,460 |
+| With further signs | 546 | 512 | 237,985,690,188 | 294,353,568,808 |
+| Split by H-space | 1,178 | 298 and 587 | 404,498,143,484 | 482,070,217,956 |
+| Split with further signs | 1,178 | 299 and 588 | 415,363,301,548 | 492,298,293,376 |
+
 ### A consistent obstruction found by growing another family
 
 There is another way to get 44 starting sets of 28 coordinates.

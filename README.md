@@ -112,20 +112,17 @@ deployment to the site (`monographs/README.md`):
   orders of the Classic Six on infinite Hausdorff spaces. Exactly 304 occur under GCH,
   with 303 unconditional constructions. The [web companion](https://topologybyexample.com/cardinals/)
   compares individual spaces and indexes orders by hypotheses, examples and exclusions.
-- **Companion Work — [*Set Theory by Example*](monographs/companions/set-theory-by-example/):**
-  Develops cardinal characteristics and van Douwen's diagram ($\mathfrak{p}, \mathfrak{t},
-  \mathfrak{b}, \mathfrak{d}, \mathfrak{s}, \mathfrak{r}, \mathfrak{a}$), $\Delta$-systems,
-  $\diamondsuit$-to-Souslin, $\mathsf{MA}$, Ketonen's $P$-point theorem, Luzin sets, internal
-  $H(\theta)$, Axiom A, Laver forcing, countable-support iterated proper forcing with Shelah's
-  preservation theorem, and internal ultrapowers with Laver's diamond. Constructs **15 countable
-  transitive models of ZFC** (within Lean's ambient universe hierarchy, including Gödel's $L$ with
-  $\diamondsuit_{\mathrm{stat}}$, the Souslin-preserving $\sigma$-centred NSV model, the Laver
-  model, and Baumgartner's $\mathsf{PFA}$ model from a supercompact cardinal), verifies **257/330
-  cells** of their simultaneous-satisfiability matrix, establishes unprovability in the library's
-  first-order ZFC calculus (proved sound for transitive models) for **19 core axiom sentences**,
-  and certifies **all 16 joint consistency regimes** in `content/consistency.yaml`, including the
-  joint PFA and tower-number regime relative to a supercompact cardinal (see
-  `Forcing/Certificates/Basic.lean` for the exact scope of these certificates).
+- **Volume 5 — [*Set-Theoretic Universes for Topology*](monographs/05-set-theoretic-universes-for-topology/)**
+  (subsuming and replacing *Set Theory by Example*) treats models of set theory as examples
+  and universal topological laws as properties: proves exact translations for thirteen laws and
+  reduces them to 101 admissible profiles, classifies both Pareto frontiers for sixteen laws
+  (scores 1 and 10 at $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$ without large cardinals), develops
+  forcing, proper iterations, and Cichoń's maximum with its 512-model cube, realises all 101
+  profiles as the exact spectrum of a single Boolean forcing, settles 1,000 of 1,414 profile–law
+  cells with 23 complete 27-law models, and synthesises forcing-driven resolutions across
+  compact Hausdorff spaces, topological groups, Moore spaces and Dowker filters, selection
+  principles and $C_p(X)$, and $\beta\mathbb{N}\setminus\mathbb{N}$ (see
+  `Forcing/Certificates/Basic.lean` for the exact scope of the Lean 4 certificates).
 - **Work-in-progress monographs (`monographs/wip/`):**
   - ***[Non-Hausdorff Topology and Domain Theory](monographs/wip/non-hausdorff-domain-theory/)***:
     23 properties of $T_0$ spaces, formalising Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's
@@ -266,8 +263,8 @@ data/
 AGENTS.md, docs/agents/    the guide for agents (AI or human) working in the repository
 content/                   canonical layer: spaces, families, properties, theorems, operators,
                            axioms, consistency regimes, slices, certificates, and open problems
-monographs/                LaTeX sources, generators, and series builder (build.py) for Volumes 1–4,
-                           Companion Work (Set Theory by Example), and WIP monographs
+monographs/                LaTeX sources, generators, and series builder (build.py) for Volumes 1–5
+                           and WIP monographs
 journal/                   standalone, human-readable mathematical papers (LaTeX + immutable PDFs)
 rust/                      Rust/Python/WASM first-order query engine (tbe-query-core, -py, -wasm)
 lean/

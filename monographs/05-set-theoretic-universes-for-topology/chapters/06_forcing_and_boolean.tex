@@ -1,0 +1,835 @@
+\chapter{Forcing, Boolean Completions, and Factorisation Diagrams}
+\label{ch:forcing-and-boolean}
+
+Having established the topological laws and their $\ZFC$ implications in
+Part~\ref{part:laws}, we now build the method used to construct universes of
+set theory in which prescribed combinations of laws hold or fail. Before
+giving the formal definitions, we begin with a concrete example showing what
+forcing actually does to the real line and why it separates topological laws.
+
+\section{A Concrete First Example: Adding a Cohen Real}
+\label{sec:forcing-cohen-intro}
+
+Suppose we start with a universe $M$ in which the Continuum Hypothesis holds,
+and we want to enlarge $M$ to a new universe $M[G]$ containing a new infinite
+binary sequence $c \in 2^\omega \setminus M$ without collapsing any
+cardinals. Think of building $c$ by finite approximations: a \emph{condition}
+is simply a finite binary string $p \in 2^{<\omega}$, promising that $c$ will
+begin with $p$. A longer string $q \supseteq p$ carries more information and
+is therefore \emph{stronger} (written $q \le p$). This poset is Cohen forcing
+$\Add(\omega, 1)$.
+
+Every requirement we want $c$ to satisfy corresponds to a \emph{dense} set of
+finite strings---a property that can always be ensured by lengthening any
+given prefix:
+\begin{itemize}
+  \item For each $n < \omega$, the set $D_n = \{p \in 2^{<\omega} : |p| > n\}$
+    is dense: it forces $c$ to be a total function $\omega \to 2$.
+  \item For each sequence $x \in 2^\omega \cap M$, the set
+    $E_x = \{p \in 2^{<\omega} : \exists n < |p|,\; p(n) \neq x(n)\}$ is
+    dense: it forces $c \neq x$.
+  \item More generally, for every closed nowhere dense set $F \subseteq 2^\omega$
+    coded in $M$, the set $E_F = \{p \in 2^{<\omega} : [p] \cap F = \emptyset\}$
+    is dense, where $[p] = \{y \in 2^\omega : p \subseteq y\}$ is the basic
+    clopen cylinder determined by $p$. It forces $c \notin F$.
+\end{itemize}
+A \emph{generic filter} $G \subseteq 2^{<\omega}$ over $M$ is a compatible
+collection of prefixes meeting every dense set definable inside $M$. Because
+all elements of $G$ agree on their overlap and $G$ meets every $D_n$, the
+union $c = \bigcup G$ is an element of $2^\omega$. Because $G$ meets every
+$E_F$, $c$ escapes \emph{every meagre Borel set coded in $M$}.
+
+The subtlety of forcing is that $M[G]$ must contain not just $c$, but every
+set definable from $c$ and elements of $M$---for instance, the real numbers
+computed from $c$ by Turing reductions or Borel maps. Rather than trying to
+guess $G$ in advance, we describe every element of $M[G]$ inside $M$ as a
+\emph{name}: a recipe telling us which previously constructed sets enter the
+new set, and which finite prefixes $p \in 2^{<\omega}$ validate each
+membership. Evaluating every recipe along $G$ produces the extension $M[G]$.
+Repeating this construction with $\aleph_2$ independent coordinates adds
+$\aleph_2$ new reals simultaneously, refuting $\CH$ (and hence \law{BN}).
+Any $\aleph_1$ meagre Borel sets of the extension are coded using only
+$\aleph_1$ of the coordinates, and the Cohen real at any other coordinate
+avoids them all. So $\covM > \aleph_1$, and \law{R} holds.
+
+The rest of this chapter turns this picture into rigorous mathematics, using
+countable transitive models \cite{cohen-1963,kunen-1980-independence-proofs,
+jech-2003-set-theory,halbeisen-2025-combinatorial-set-theory} together with
+complete Boolean algebras and factorisation diagrams
+\cite{rodrigues-teoria-dos-conjuntos}.
+
+\section{Countable Transitive Models and Generic Extensions}
+\label{sec:forcing-basics}
+
+A set $M$ is \emph{transitive} if every element of an element of $M$ belongs
+to $M$ ($x \in y \in M \implies x \in M$). A countable transitive model of
+$\ZFC$ (or, strictly inside first-order $\ZFC$, of a sufficiently large
+finite fragment of $\ZFC$ supplied by the Reflection Theorem) supports exact
+agreement of all $\Delta_0$ concepts---ordered pairs, empty set, unions,
+functions, $\omega$, and ordinal order---with the ambient universe. Starting
+from any \emph{well-founded} set model of $\ZFC$, Downward
+L\"owenheim--Skolem yields a countable elementary submodel, and the Mostowski
+collapse \cite{mostowski-1949} turns it into an isomorphic countable transitive
+model. (An ill-founded model has no transitive collapse, so the existence of a
+countable transitive model is a stronger hypothesis than the consistency of
+$\ZFC$.)
+
+Let $M$ be a countable transitive model of $\ZFC$, and let
+$\mathbb{P} = (P, \le, \mathbf{1}) \in M$ be a \emph{forcing poset}: a
+preorder with greatest (weakest) element $\mathbf{1}$, where $q \le p$ means
+that $q$ is stronger than $p$. Two conditions $p, q \in P$ are
+\emph{compatible} if they share a common extension $r \le p, q$, and
+\emph{incompatible} ($p \perp q$) otherwise. A subset $D \subseteq P$ is
+\emph{dense} if every $p \in P$ has an extension $q \le p$ in $D$, and
+\emph{open} if $q \le p \in D$ implies $q \in D$. An \emph{antichain} is a
+set of pairwise incompatible conditions; it is \emph{maximal} if every
+condition in $P$ is compatible with some element of it.
+
+A subset $G \subseteq P$ is a \emph{filter} if $\mathbf{1} \in G$, $G$ is
+upward closed ($p \le q$ and $p \in G \implies q \in G$), and any two
+elements of $G$ have a common extension in $G$. It is \emph{$M$-generic}
+(or $\mathbb{P}$-generic over $M$) if $G \cap D \neq \emptyset$ for every
+dense set $D \in M$ (equivalently, $G \cap A \neq \emptyset$ for every
+maximal antichain $A \in M$).
+
+\begin{lemma}[Rasiowa--Sikorski \cite{rasiowa-sikorski-1950}]
+\label{lem:rasiowa-sikorski}
+Let $M$ be a countable transitive model of $\ZFC$ and $\mathbb{P} \in M$ a
+forcing poset. For every condition $p \in P$, there exists a $\mathbb{P}$-generic
+filter $G$ over $M$ with $p \in G$.
+\end{lemma}
+
+\begin{proof}
+Since $M$ is countable, enumerate all dense subsets of $P$ belonging to $M$
+as $(D_n)_{n<\omega}$. Define inductively a descending sequence
+$p = p_0 \ge p_1 \ge p_2 \ge \cdots$ in $P$ by picking $p_{n+1} \le p_n$ with
+$p_{n+1} \in D_n$. The upward closure $G = \{q \in P : \exists n < \omega,\;
+p_n \le q\}$ is a filter containing $p$ and meeting every $D_n$.
+\end{proof}
+
+By transfinite recursion on rank inside $M$, a \emph{$\mathbb{P}$-name} is a
+set $\tau \in M$ all of whose elements are ordered pairs $(\sigma, p)$ with
+$\sigma$ a $\mathbb{P}$-name and $p \in P$. For each $x \in M$, its
+\emph{canonical (check) name} is defined recursively by
+$\check{x} = \{(\check{y}, \mathbf{1}) : y \in x\}$. For any filter
+$G \subseteq P$, the \emph{valuation} $\tau^G$ of a $\mathbb{P}$-name $\tau$
+is defined recursively by
+\[
+  \tau^G = \{\sigma^G : \exists p \in G,\; (\sigma, p) \in \tau\},
+\]
+and the generic extension is $M[G] = \{\tau^G : \tau \in M^{\mathbb{P}}\}$,
+where $M^{\mathbb{P}}$ denotes the class of all $\mathbb{P}$-names in $M$.
+Then $M \subseteq M[G]$ (since $\check{x}^G = x$), $G \in M[G]$ (via the
+canonical name $\dot{G} = \{(\check{p}, p) : p \in P\}$), $M[G]$ is a
+countable transitive set, and $\Ord \cap M[G] = \Ord \cap M$.
+
+For a first-order formula $\varphi(x_1, \dots, x_n)$ in the language of set
+theory, conditions $p \in P$, and names $\tau_1, \dots, \tau_n \in M^{\mathbb{P}}$,
+one writes $p \forces_{\mathbb{P}} \varphi(\tau_1, \dots, \tau_n)$ if
+$M[G] \models \varphi(\tau_1^G, \dots, \tau_n^G)$ for every
+$\mathbb{P}$-generic filter $G$ over $M$ containing $p$.
+
+\begin{theorem}[Fundamental Theorem of Forcing \cite{cohen-1963,kunen-1980-independence-proofs}]
+\label{thm:forcing-fundamental}
+Let $M$ be a countable transitive model of $\ZFC$ and $\mathbb{P} \in M$ a
+forcing poset.
+\begin{enumerate}
+  \item \textbf{Definability Lemma:} The forcing relation
+    $p \forces^* \varphi(\tau_1, \dots, \tau_n)$ defined syntactically inside
+    $M$ is first-order definable over $M$ (with parameter $\mathbb{P}$).
+  \item \textbf{Truth Lemma:} For every $\mathbb{P}$-generic filter $G$ over
+    $M$ and every formula $\varphi(\tau_1, \dots, \tau_n)$,
+    \[
+      M[G] \models \varphi(\tau_1^G, \dots, \tau_n^G)
+      \iff \exists p \in G,\; p \forces^* \varphi(\tau_1, \dots, \tau_n).
+    \]
+    In particular, the semantic and syntactic forcing relations coincide:
+    $p \forces_{\mathbb{P}} \varphi \iff p \forces^* \varphi$.
+  \item \textbf{Maximum Principle:} If $p \forces_{\mathbb{P}} \exists x\,
+    \varphi(x, \vec{\tau})$, then there exists a $\mathbb{P}$-name $\dot{a} \in
+    M^{\mathbb{P}}$ such that $p \forces_{\mathbb{P}} \varphi(\dot{a}, \vec{\tau})$.
+  \item \textbf{Preservation of $\ZFC$:} For every $\mathbb{P}$-generic
+    filter $G$ over $M$, $M[G]$ is a countable transitive model of $\ZFC$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Work first inside $M$, fixing the parameter $\mathbb{P} = (P, \le, \mathbf{1})$.
+For a set $D \subseteq P$ and $p \in P$, say that $D$ is \emph{dense below
+$p$} if every $q \le p$ has an extension $r \le q$ in $D$.
+
+\medskip
+\noindent\textbf{1. Definability of the syntactic forcing relation.}
+Define $p \forces^* \tau_1 = \tau_2$ and $p \forces^* \tau_1 \in \tau_2$
+simultaneously for all $p \in P$ and $\tau_1, \tau_2 \in M^{\mathbb{P}}$ by
+well-founded transfinite recursion on the pair of ranks
+$(\operatorname{rank}(\tau_1), \operatorname{rank}(\tau_2))$ (ordered so
+that both $(\operatorname{rank}(\sigma), \operatorname{rank}(\rho))$ for
+$\sigma \in \dom(\tau_1), \rho \in \dom(\tau_2)$ and
+$(\operatorname{rank}(\tau_1), \operatorname{rank}(\sigma))$ for
+$\sigma \in \dom(\tau_2)$ strictly precede it, e.g.\ lexicographically on
+$\max$ and the pair):
+\begin{align*}
+  p \forces^* \tau_1 = \tau_2 &\iff
+    \forall (\sigma, r) \in \tau_1,\;
+      \{q \le p : q \le r \Rightarrow \exists (\rho, s) \in \tau_2,\;
+        q \le s \land q \forces^* \sigma = \rho\} \text{ is dense below } p, \\
+  &\qquad\quad \text{and symmetrically with } \tau_1 \text{ and } \tau_2
+      \text{ interchanged;} \\
+  p \forces^* \tau_1 \in \tau_2 &\iff
+    \{q \le p : \exists (\sigma, r) \in \tau_2,\;
+      q \le r \land q \forces^* \tau_1 = \sigma\} \text{ is dense below } p.
+\end{align*}
+Next extend $\forces^*$ to all first-order formulas (written using the
+complete connective set $\land, \neg, \exists$) by recursion on syntactic
+complexity:
+\begin{align*}
+  p \forces^* \varphi \land \psi &\iff
+    p \forces^* \varphi \text{ and } p \forces^* \psi, \\
+  p \forces^* \neg\varphi &\iff
+    \neg \exists q \le p,\; q \forces^* \varphi, \\
+  p \forces^* \exists x\,\varphi(x, \vec{\tau}) &\iff
+    \{q \le p : \exists \sigma \in M^{\mathbb{P}},\;
+      q \forces^* \varphi(\sigma, \vec{\tau})\} \text{ is dense below } p.
+\end{align*}
+For each fixed meta-theoretic formula $\varphi$, the atomic relation is
+defined by set-theoretic transfinite recursion inside $M$ (with parameter
+$\mathbb{P}$), and the remaining clauses are finitely many first-order
+operations on top of it. Thus $p \forces^* \varphi(\vec{\tau})$ is
+first-order definable over $M$ with parameter $\mathbb{P}$, proving (1).
+
+We verify two elementary properties by induction on rank (for atomic
+formulas) and then formula complexity:
+\begin{itemize}
+  \item \emph{Extension:} if $p \forces^* \varphi$ and $q \le p$, then
+    $q \forces^* \varphi$ (immediate from the fact that a set dense below
+    $p$ is dense below every $q \le p$, and directly for $\land$ and $\neg$).
+  \item \emph{Density:} if $\{q \le p : q \forces^* \varphi\}$ is dense
+    below $p$, then $p \forces^* \varphi$. For atomic formulas and $\exists$,
+    a dense union of sets dense below $q$ is dense below $p$; for $\land$,
+    intersecting two open dense sets below $p$ is dense below $p$; for
+    $\neg\varphi$, if some $r \le p$ satisfied $r \forces^* \varphi$, density
+    would yield $q \le r$ with $q \forces^* \neg\varphi$, contradicting
+    extension for $\varphi$.
+\end{itemize}
+Note also \emph{consistency}: never do both $p \forces^* \varphi$ and
+$p \forces^* \neg\varphi$ hold (by definition of $\forces^* \neg\varphi$).
+
+\medskip
+\noindent\textbf{2. Truth Lemma and equivalence with semantic forcing.}
+Let $G$ be $\mathbb{P}$-generic over $M$. First prove the atomic cases by
+well-founded induction on $(\operatorname{rank}(\tau_1),
+\operatorname{rank}(\tau_2))$:
+\begin{itemize}
+  \item Suppose $p \in G$ and $p \forces^* \tau_1 = \tau_2$. To show
+    $\tau_1^G \subseteq \tau_2^G$, take $(\sigma, r) \in \tau_1$ with
+    $r \in G$. Choose $p_0 \in G$ extending both $p$ and $r$. The set
+    $D = \{q \in P : q \perp p_0 \text{ or } (q \le p_0 \land
+    \exists (\rho, s) \in \tau_2,\; q \le s \land q \forces^* \sigma = \rho)\}$
+    lies in $M$ (by Definability) and is dense in $P$ (since
+    $p \forces^* \tau_1 = \tau_2$). By genericity, pick $q \in G \cap D$;
+    compatibility with $p_0 \in G$ gives $(\rho, s) \in \tau_2$ with
+    $q \le s$ (hence $s \in G$) and $q \forces^* \sigma = \rho$. By the
+    inductive hypothesis, $\sigma^G = \rho^G \in \tau_2^G$. Symmetry yields
+    $\tau_2^G \subseteq \tau_1^G$.
+  \item Conversely, suppose $\tau_1^G = \tau_2^G$. Consider the set $D \in M$
+    of all $q \in P$ such that either $q \forces^* \tau_1 = \tau_2$, or
+    there is $(\sigma, r) \in \tau_1$ with $q \le r$ such that no $q' \le q$
+    and $(\rho, s) \in \tau_2$ satisfy $q' \le s$ and $q' \forces^* \sigma =
+    \rho$, or symmetrically with $\tau_1, \tau_2$ swapped. We check $D$ is
+    dense: if $p$ has no extension in the second or third clauses, then
+    every extension $q \le p$ satisfies the density requirement in the
+    definition of $q \forces^* \tau_1 = \tau_2$, so $p \forces^* \tau_1 =
+    \tau_2$ and $p \in D$. Pick $q \in G \cap D$. The second clause cannot
+    hold: otherwise $(\sigma, r) \in \tau_1$ has $r \in G$, so
+    $\sigma^G \in \tau_1^G = \tau_2^G$, giving $(\rho, s) \in \tau_2$ with
+    $s \in G$ and $\sigma^G = \rho^G$; by the inductive hypothesis some
+    $t \in G$ forces $\sigma = \rho$, and a common extension $q' \in G$ of
+    $q, s, t$ refutes the second clause. Symmetrically the third clause
+    fails, so $q \forces^* \tau_1 = \tau_2$.
+  \item For $\tau_1 \in \tau_2$: if $p \in G$ forces $\tau_1 \in \tau_2$,
+    genericity meets $\{q \in P : q \perp p \text{ or } \exists (\sigma, r)
+    \in \tau_2,\; q \le r \land q \forces^* \tau_1 = \sigma\}$ in $G$, giving
+    $(\sigma, r) \in \tau_2$ with $r \in G$ and $\tau_1^G = \sigma^G$ by the
+    equality case, hence $\tau_1^G \in \tau_2^G$. Conversely, if
+    $\tau_1^G \in \tau_2^G$, pick $(\sigma, r) \in \tau_2$ with $r \in G$ and
+    $\tau_1^G = \sigma^G$; by the equality case pick $t \in G$ with
+    $t \forces^* \tau_1 = \sigma$, and let $q \in G$ extend both $r$ and $t$.
+    Then $q \forces^* \tau_1 \in \tau_2$.
+\end{itemize}
+Now induct on formula complexity:
+\begin{itemize}
+  \item \emph{Conjunction:} $(\exists p \in G,\; p \forces^* \varphi \land
+    \psi) \iff (\exists p_1, p_2 \in G,\; p_1 \forces^* \varphi \text{ and }
+    p_2 \forces^* \psi)$ (using directedness of $G$ and extension).
+  \item \emph{Negation:} If $p \in G$ forces $\neg\varphi$, no $q \in G$ can
+    force $\varphi$ (a common extension would contradict consistency), so
+    $M[G] \not\models \varphi$. Conversely, the set
+    $D = \{q \in P : q \forces^* \varphi \text{ or } q \forces^* \neg\varphi\}$
+    belongs to $M$ and is dense (if no $q \le p$ forces $\varphi$, then
+    $p \forces^* \neg\varphi$); pick $q \in G \cap D$, and if
+    $M[G] \not\models \varphi$ the inductive hypothesis rules out
+    $q \forces^* \varphi$, leaving $q \forces^* \neg\varphi$.
+  \item \emph{Existential quantification:} If $p \in G$ forces
+    $\exists x\,\varphi(x, \vec{\tau})$, genericity meets
+    $\{q \in P : q \perp p \text{ or } \exists \sigma \in M^{\mathbb{P}},\;
+    q \forces^* \varphi(\sigma, \vec{\tau})\} \in M$ at some $q \in G$ with
+    $q \forces^* \varphi(\sigma, \vec{\tau})$, so
+    $M[G] \models \varphi(\sigma^G, \vec{\tau}^G)$. Conversely, if
+    $M[G] \models \varphi(\sigma^G, \vec{\tau}^G)$ for some
+    $\sigma \in M^{\mathbb{P}}$, the inductive hypothesis yields $p \in G$
+    with $p \forces^* \varphi(\sigma, \vec{\tau})$, and extension implies
+    $p \forces^* \exists x\,\varphi(x, \vec{\tau})$.
+\end{itemize}
+Finally, $p \forces^* \varphi \implies p \forces_{\mathbb{P}} \varphi$
+follows immediately from the Truth Lemma. Conversely, if
+$p \not\forces^* \varphi$, then by the Density property some $q \le p$ has
+no extension forcing $\varphi$, i.e.\ $q \forces^* \neg\varphi$. By
+Rasiowa--Sikorski (\cref{lem:rasiowa-sikorski}), choose a
+$\mathbb{P}$-generic filter $G$ over $M$ with $q \in G$. Then $p \in G$ and
+$M[G] \models \neg\varphi$, so $p \not\forces_{\mathbb{P}} \varphi$.
+
+\medskip
+\noindent\textbf{3. Maximum Principle (Mixing Lemma).}
+Assume $p \forces_{\mathbb{P}} \exists x\,\varphi(x, \vec{\tau})$. By
+Definability, the set $D = \{q \le p : \exists \sigma \in M^{\mathbb{P}},\;
+q \forces^* \varphi(\sigma, \vec{\tau})\}$ lies in $M$ and is dense below
+$p$. By Zorn's lemma in $M$, pick a maximal antichain $A \subseteq D$ inside
+$M$ (so $A$ is predense below $p$). Using Choice in $M$, select for each
+$q \in A$ a name $\sigma_q \in M^{\mathbb{P}}$ such that
+$q \forces^* \varphi(\sigma_q, \vec{\tau})$. Set
+\[
+  \dot{a} = \bigl\{(\rho, r) : \exists q \in A,\;
+    \rho \in \dom(\sigma_q),\; r \le q,\text{ and }
+    r \forces^* \rho \in \sigma_q\bigr\} \in M^{\mathbb{P}}.
+\]
+For any $\mathbb{P}$-generic filter $G$ over $M$ with $p \in G$, genericity
+and predensity give a unique $q \in A \cap G$ (since $A$ is an antichain).
+If $\rho^G \in \dot{a}^G$, then $(\rho, r) \in \dot{a}$ for some $r \in G$
+and some $q' \in A$ with $r \le q'$; upward closure gives $q' \in A \cap G$,
+so $q' = q$ and $r \forces^* \rho \in \sigma_q$, yielding
+$\rho^G \in \sigma_q^G$. Conversely, if $x \in \sigma_q^G$, pick
+$(\rho, s) \in \sigma_q$ with $s \in G$ and $\rho^G = x$; then
+$s \forces^* \rho \in \sigma_q$, so a common extension $r \in G$ of $q$ and
+$s$ satisfies $(\rho, r) \in \dot{a}$, yielding $x = \rho^G \in \dot{a}^G$.
+Thus $\dot{a}^G = \sigma_q^G$, and since $q \forces^* \varphi(\sigma_q,
+\vec{\tau})$, we obtain $M[G] \models \varphi(\dot{a}^G, \vec{\tau}^G)$.
+Hence $p \forces_{\mathbb{P}} \varphi(\dot{a}, \vec{\tau})$.
+
+\medskip
+\noindent\textbf{4. Preservation of $\ZFC$.}
+Let $G$ be $\mathbb{P}$-generic over $M$. Because $M$ is countable and
+$M[G] = \{\tau^G : \tau \in M^{\mathbb{P}}\}$, $M[G]$ is countable; by
+induction on rank, every element of $\tau^G$ is of the form $\sigma^G \in
+M[G]$, so $M[G]$ is transitive.
+\begin{itemize}
+  \item \emph{Extensionality and Foundation:} hold in every transitive set.
+  \item \emph{Pairing:} for $\sigma^G, \tau^G \in M[G]$, the name
+    $\{(\sigma, \mathbf{1}), (\tau, \mathbf{1})\} \in M^{\mathbb{P}}$
+    evaluates to $\{\sigma^G, \tau^G\}$.
+  \item \emph{Union:} for $\tau^G \in M[G]$, the name
+    $\{(\rho, r) : \exists (\sigma, p) \in \tau,\; \exists (\rho, q) \in
+    \sigma,\; r \le p, q\} \in M^{\mathbb{P}}$ evaluates to $\bigcup \tau^G$
+    (using directedness of $G$).
+  \item \emph{Infinity:} $\check{\omega} \in M^{\mathbb{P}}$ evaluates to
+    $\omega \in M[G]$.
+  \item \emph{Separation:} given $\tau, \vec{\pi} \in M^{\mathbb{P}}$ and a
+    formula $\varphi(x, y, \vec{z})$, define inside $M$ (using Definability
+    and Separation in $M$)
+    \[
+      \mu = \bigl\{(\sigma, p) \in \dom(\tau) \times P :
+        p \forces^* \sigma \in \tau \land \varphi(\sigma, \vec{\pi})\bigr\}
+      \in M^{\mathbb{P}}.
+    \]
+    By the Truth Lemma, $\mu^G = \{x \in \tau^G : M[G] \models
+    \varphi(x, \vec{\pi}^G)\}$.
+  \item \emph{Power Set:} given $\tau \in M^{\mathbb{P}}$, let $N \in M$ be
+    the set of all names $\bigcup_{\sigma \in \dom(\tau)} (\{\sigma\} \times
+    C_\sigma)$ with each $C_\sigma \in M$ an antichain in $P$, and set $\dot{S} = N \times \{\mathbf{1}\} \in
+    M^{\mathbb{P}}$. For any $X \in M[G]$ with $X \subseteq \tau^G$, pick a
+    name $\dot{X}$ for $X$; for each $\sigma \in \dom(\tau)$ choose a
+    maximal antichain $C_\sigma$ inside $\{p \in P : p \forces^* \sigma \in
+    \dot{X} \land \sigma \in \tau\}$. The name
+    $\nu = \bigcup_{\sigma \in \dom(\tau)} (\{\sigma\} \times C_\sigma)$
+    belongs to $N$ and satisfies $\nu^G = X$, so $X \in \dot{S}^G$.
+    (Intersecting with $\pow{\tau^G}$ via Separation gives the exact power
+    set in $M[G]$.)
+  \item \emph{Replacement (via Collection):} suppose
+    $M[G] \models \forall x \in \tau^G\,\exists y\,\varphi(x, y, \vec{\pi}^G)$.
+    For each $\sigma \in \dom(\tau)$ and $p \in P$, say that $\sigma, p$
+    \emph{require a witness} if $p \forces^* \exists y\,\varphi(\sigma, y,
+    \vec{\pi})$. By Collection and Replacement in $M$ (using Definability),
+    there exists a set $B \in M$ of $\mathbb{P}$-names such that for every
+    $(\sigma, p) \in \dom(\tau) \times P$ requiring a witness, there is
+    $\rho \in B$ with $p \forces^* \varphi(\sigma, \rho, \vec{\pi})$ (take
+    a sufficiently high rank $V_\alpha^M$ bounding the least-rank witness in
+    $M^{\mathbb{P}}$). Then the name $\dot{B} = B \times \{\mathbf{1}\}$
+    evaluates to a set in $M[G]$ containing a witness $y$ for every
+    $x \in \tau^G$; Separation yields the exact image set.
+  \item \emph{Choice:} given $\tau \in M^{\mathbb{P}}$, use Choice in $M$ to
+    enumerate $\dom(\tau) = \{\sigma_\xi : \xi < \kappa\}$ for an ordinal
+    $\kappa \in M$. Using the pairing-name construction, form
+    $\dot{f} = \{(\mathrm{op}(\check{\xi}, \sigma_\xi), \mathbf{1}) :
+    \xi < \kappa\} \in M^{\mathbb{P}}$. Its valuation $\dot{f}^G \in M[G]$
+    maps $\kappa$ onto a superset of $\tau^G$, so $\tau^G$ is well-orderable
+    in $M[G]$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{definition}[Chain conditions, closure, and nice names]
+\label{def:chain-closure}
+Let $\mathbb{P} = (P, \le, \mathbf{1}) \in M$ and let $\kappa \in M$ be an
+infinite cardinal.
+\begin{enumerate}
+  \item $\mathbb{P}$ satisfies the \emph{$\kappa$-chain condition}
+    ($\kappa$-cc) in $M$ if every antichain $A \subseteq P$ in $M$ satisfies
+    $|A|^M < \kappa$. The $\aleph_1$-cc is the \emph{countable chain
+    condition} (ccc).
+  \item $\mathbb{P}$ is \emph{$\kappa$-closed} in $M$ if for every ordinal
+    $\gamma < \kappa$ and every descending sequence $(p_\xi)_{\xi < \gamma}$
+    in $P$ belonging to $M$, there exists $q \in P$ with $q \le p_\xi$ for
+    all $\xi < \gamma$. ($\aleph_1$-closed is called \emph{countably closed}
+    or \emph{$\sigma$-closed}.)
+  \item Given $A \in M$, a \emph{nice name} for a subset of $A$ is a
+    $\mathbb{P}$-name of the form $\bigcup_{a \in A} (\{\check{a}\} \times C_a)$,
+    where each $C_a \subseteq P$ is an antichain in $M$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Cardinal preservation and nice-name counting]
+\label{thm:nice-names}
+Let $M$ be a countable transitive model of $\ZFC$, $\mathbb{P} \in M$, and
+$G$ $\mathbb{P}$-generic over $M$.
+\begin{enumerate}
+  \item If $\mathbb{P}$ is $\kappa$-cc in $M$ (with $\kappa$ regular in $M$),
+    then every cardinal and cofinality $\ge \kappa$ of $M$ is preserved in
+    $M[G]$. In particular, ccc forcings preserve all cardinals and cofinalities.
+  \item Every $\mathbb{P}$-name $\dot{X}$ for a subset of $A \in M$ is forced
+    by $\mathbf{1}$ to equal a nice name for a subset of $A$. Consequently, if
+    $\mathbb{P}$ is $\kappa$-cc in $M$, then
+    \[
+      (2^{|A|})^{M[G]} \le \bigl((|P|^{<\kappa})^{|A|}\bigr)^M.
+    \]
+  \item If $\mathbb{P}$ is $\kappa$-closed in $M$, then $M[G]$ adds no new
+    sequences of elements of $M$ of length strictly less than $\kappa$. In
+    particular, countably closed forcings add no new reals and preserve
+    $\omega_1$, and $\kappa$-closed forcings preserve all cardinals and
+    cofinalities $\le \kappa$. (The set of reals is unchanged, but its
+    cardinality may drop: $\Col(\omega_1, \cont)$ forces $\CH$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) If $\dot{f} \in M^{\mathbb{P}}$ is forced by $p$ to map an ordinal
+$\alpha < \lambda$ ($\lambda \ge \kappa$ regular in $M$) into an ordinal
+$\beta$, set $B_\xi = \{\eta < \beta : \exists q \le p,\; q \forces
+\dot{f}(\check{\xi}) = \check{\eta}\}$. For each $\xi < \alpha$, choosing one
+condition $q_\eta \le p$ per $\eta \in B_\xi$ yields an antichain in $P$
+belonging to $M$, so $|B_\xi|^M < \kappa$. Thus
+$B = \bigcup_{\xi < \alpha} B_\xi \in M$ has size $< \lambda$ and bounds
+$\dot{f}^G$. Hence $\lambda$ remains regular (and therefore a cardinal) in
+$M[G]$.
+
+(2) For each $a \in A$, choose by Zorn's lemma in $M$ a maximal antichain
+$C_a$ inside $\{p \in P : p \forces \check{a} \in \dot{X}\}$. By the Truth
+Lemma, the resulting nice name $\bigcup_{a \in A} (\{\check{a}\} \times C_a)$
+has the same valuation as $\dot{X}$ for every generic $G$. Since each $C_a$
+has size $< \kappa$, there are at most $(|P|^{<\kappa})^M$ choices for
+$C_a$ and hence at most $((|P|^{<\kappa})^{|A|})^M$ nice names.
+
+(3) Given $\gamma < \kappa$ and $p \forces \dot{f} : \check{\gamma} \to \check{B}$
+with $B \in M$, build inductively in $M$ a descending sequence
+$(p_\xi)_{\xi \le \gamma}$ below $p$ such that $p_{\xi+1}$ decides
+$\dot{f}(\check{\xi}) = \check{b}_\xi$, taking lower bounds at limits
+$\xi \le \gamma$ by $\kappa$-closure. Then $p_\gamma \forces \dot{f} =
+\check{g}$ where $g(\xi) = b_\xi$ lies in $M$.
+\end{proof}
+
+\section{Boolean Completions, Complete Embeddings, and Factorisation Diagrams}
+\label{sec:boolean-diagrams}
+
+An individual countable transitive model is only the endpoint of a forcing
+construction. To combine properties in a single extension, reason about
+intermediate models, and pack multiple outcomes into one forcing, we view a
+construction as a \emph{diagram of forcing orders} over a fixed ground model
+$M$.
+
+\begin{definition}[Regular-open algebra and complete completion]
+\label{def:ro-completion}
+Let $\mathbb{P} = (P, \le, \mathbf{1}) \in M$ be a forcing poset. A subset
+$U \subseteq P$ is \emph{regular open} if it is downward closed and
+\[
+  U = \bigl\{p \in P : \forall q \le p,\; \exists r \le q,\; r \in U\bigr\}
+  = \Int(\cl{U}).
+\]
+The family $\mathrm{ro}(\mathbb{P})^M$ of all regular open subsets of $P$
+belonging to $M$, ordered by inclusion, is a Boolean algebra in $M$ that is
+complete for all families coded in $M$ (with joins given by
+$\bigvee \mathcal{A} = \Int(\cl{\bigcup \mathcal{A}})$ and meets by
+intersection). The map $p \mapsto \Int(\cl{\{q : q \le p\}})$ is a dense
+embedding of $\mathbb{P}$ into the positive elements
+$\mathrm{ro}(\mathbb{P})^M \setminus \{\emptyset\}$, identifying their
+generic filters and yielding identical generic extensions $M[G]$ with
+identical valuations of all names.
+\end{definition}
+
+Keeping both the literal poset $\mathbb{P}$ and its completion
+$\mathbb{B} = \mathrm{ro}(\mathbb{P})^M$ in view separates two distinct
+jobs: the literal poset carries combinatorial arguments (fusion, closure,
+support bounds, and dense-set sizes), while the Boolean completion assigns
+every closed sentence $\varphi$ a canonical truth value
+\[
+  \llbracket \varphi \rrbracket_{\mathbb{P}} =
+  \Int(\cl{\{p \in P : p \forces_{\mathbb{P}} \varphi\}}) \in \mathbb{B}.
+\]
+In particular, $\llbracket \varphi \land \psi \rrbracket =
+\llbracket \varphi \rrbracket \land \llbracket \psi \rrbracket$: two
+statements hold \emph{simultaneously} in some generic extension of $M$ by
+$\mathbb{P}$ if and only if their Boolean meet is nonzero.
+
+\begin{summarybox}[Caution: Boolean values do not amalgamate]
+Separate existence proofs cannot be amalgamated. For a concrete example, let
+$\mathbb{P} = \mathrm{Add}(\omega, 1)$ add a single Cohen real $\dot{c} \in
+2^\omega$. The two sentences ``$\dot{c}(0) = 0$'' and ``$\dot{c}(0) = 1$''
+each have nonzero Boolean value, so each holds in some generic extension of
+$M$; yet their meet is $\bot$, so no single generic satisfies both.
+\end{summarybox}
+
+\begin{definition}[Complete embeddings, quotients, and homogeneity]
+\label{def:complete-embedding}
+Let $\mathbb{P}, \mathbb{Q} \in M$ be forcing posets. A map
+$i : P \to Q$ in $M$ is a \emph{complete embedding} if:
+\begin{enumerate}
+  \item $p_1 \le_{\mathbb{P}} p_2 \implies i(p_1) \le_{\mathbb{Q}} i(p_2)$;
+  \item $p_1 \perp_{\mathbb{P}} p_2 \implies i(p_1) \perp_{\mathbb{Q}} i(p_2)$;
+  \item every maximal antichain $A \in M$ of $\mathbb{P}$ maps to a maximal
+    antichain $i[A]$ of $\mathbb{Q}$. (Equivalently, every $q \in Q$ admits a
+    \emph{reduction} $p \in P$ such that every $p' \le p$ has $i(p')$
+    compatible with $q$.)
+\end{enumerate}
+\end{definition}
+
+When $i : \mathbb{P} \to \mathbb{Q}$ is a complete embedding and $H$ is
+$\mathbb{Q}$-generic over $M$, the pullback $G_0 = i^{-1}[H]$ is
+$\mathbb{P}$-generic over $M$. Inside $M[G_0]$, define the \emph{quotient
+poset}
+\[
+  \mathbb{Q} / G_0 = \{q \in Q : \forall p \in P,\; p \text{ reduces } q
+  \implies p \in G_0\},
+\]
+equivalently $\{q \in Q : \text{for every } p \in G_0,\; i(p) \text{ is
+compatible with } q\}$. Then $H$ is $(\mathbb{Q}/G_0)$-generic over $M[G_0]$
+and $M[H] = M[G_0][H]$. Conversely, any two-step iteration
+$\mathbb{P} * \dot{\mathbb{R}}$ admits a canonical complete embedding of
+$\mathbb{P}$ whose quotient is forcing-equivalent to $\dot{\mathbb{R}}^{G_0}$.
+
+This factorisation underpins three recurring tools in
+Parts~\ref{part:forcing}--\ref{part:universes}:
+\begin{itemize}
+  \item \textbf{Testing membership in an earlier stage.} Given a complete
+    embedding $i : \mathbb{P} \to \mathbb{Q}$ and a $\mathbb{Q}$-name $\tau$,
+    take the class $\mathcal{C}_i$ of all $\mathbb{Q}$-names hereditarily
+    supported on $i[P]$. The regular open set of conditions deciding
+    equality of $\tau$ with some member of $\mathcal{C}_i$ gives a Boolean
+    value $b_i(\tau) \in \mathrm{ro}(\mathbb{Q})^M$ such that for every
+    $\mathbb{Q}$-generic $H$,
+    \[
+      H \models b_i(\tau) \iff \tau^H \in M[i^{-1}[H]].
+    \]
+    For two cuts $i : \mathbb{P}_1 \to \mathbb{P}_2$ and
+    $j : \mathbb{P}_2 \to \mathbb{Q}$, the difference
+    $b_j(\tau) \setminus b_{j \circ i}(\tau)$ tests whether $\tau^H$ appears
+    strictly between the two intermediate models. (See
+    \cite{rodrigues-teoria-dos-conjuntos}, Definition~15.6.9.)
+  \item \textbf{Dense homogeneity and zero-one laws.} A forcing $\mathbb{P}$
+    is \emph{weakly homogeneous} in $M$ if for all $p, q \in P$ there is an
+    automorphism $\pi \in M$ of $\mathbb{P}$ such that $\pi(p)$ and $q$ are
+    compatible. If $\mathbb{P}$ is weakly homogeneous and $\varphi(\check{a}_1,
+    \dots, \check{a}_n)$ mentions only ground-model parameters, then either
+    $\mathbf{1} \forces \varphi$ or $\mathbf{1} \forces \neg\varphi$: every
+    generic produces the exact same truth value for $\varphi$.
+  \item \textbf{Boolean lottery forcings.} Given a nonempty finite collection
+    of forcing posets $\mathbb{P}_1, \dots, \mathbb{P}_k \in M$, their
+    \emph{lottery sum} (coproduct)
+    $\bigoplus_{j=1}^k \mathbb{P}_j = \{\mathbf{1}\} \cup \bigsqcup_{j=1}^k P_j$
+    (with $\mathbf{1}$ weaker than every element of every $P_j$, and distinct
+    summands incompatible) chooses one $\mathbb{P}_j$ generically: every
+    generic extension equals $M[G_j]$ for a unique $j$, and every $j$ occurs
+    with positive Boolean value. If $\mathbb{P}_j$ forces a property $\varphi_j$
+    (mentioning only ground-model parameters)
+    and the $\varphi_j$ are pairwise incompatible, the truth values
+    $\llbracket \varphi_j \rrbracket$ form a partition of unity in the
+    completion: nonzero, pairwise disjoint, and with least upper bound
+    $\top$. Note that such a lottery is never weakly homogeneous when
+    $k \ge 2$.
+\end{itemize}
+
+\begin{theorem}[Capturing small sets at limits \cite{rodrigues-teoria-dos-conjuntos}]
+\label{thm:stage-capture}
+Let $(i_\alpha : \mathbb{P}_\alpha \to \mathbb{P})_{\alpha < \delta}$ be an
+increasing chain of complete embeddings into $\mathbb{P}$ inside $M$ with
+$\delta$ a limit ordinal, such that every condition in $\mathbb{P}$ (or a
+dense set of conditions) lies in $\bigcup_{\alpha < \delta} i_\alpha[P_\alpha]$.
+Let $G$ be $\mathbb{P}$-generic over $M$, let $A \in M$, and let
+$X \subseteq A$ belong to $M[G]$. If every function $f : X \to \delta$ in
+$M[G]$ has bounded range below $\delta$ (for instance, if $\delta$ is regular
+in $M[G]$ and $|X|^{M[G]} < \delta$), then there exists $\alpha < \delta$
+such that $X \in M[i_\alpha^{-1}[G]]$.
+\end{theorem}
+
+\begin{proof}
+Fix a $\mathbb{P}$-name $\dot{X}$ for $X$, and replace it by a nice name
+$\bigcup_{a \in A} (\{\check{a}\} \times C_a)$. For each $a \in X$, choose a
+condition $p_a \in G \cap C_a$ (which exists by the Truth Lemma) and let
+$\alpha(a) < \delta$ be the least ordinal such that $p_a$ belongs to
+$i_{\alpha(a)}[P_{\alpha(a)}]$ (if only a dense union is assumed, first
+replace $p_a$ by a condition of $G$ in the union that extends a member of
+$C_a$). By hypothesis, the map
+$a \mapsto \alpha(a)$ in $M[G]$ is bounded below some $\alpha < \delta$.
+Let $E_a \in M$ be the set of $u \in P_\alpha$ such that $i_\alpha(u)$ extends
+a member of $C_a$. Then $X = \{a \in A : E_a \cap i_\alpha^{-1}[G] \neq
+\emptyset\}$: every $a \in X$ has a witness $u$ with $i_\alpha(u) = p_a$, and
+if $u \in E_a \cap i_\alpha^{-1}[G]$, then upward closure puts a member of
+$C_a$ in $G$, so $a \in X$. Because $(E_a)_{a \in A} \in M$, it follows that
+$X \in M[i_\alpha^{-1}[G]]$.
+\end{proof}
+
+Notice that \cref{thm:stage-capture} places no bound on the cardinality of
+the ambient ground set $A$. Moreover, by encoding any nonempty family
+$\mathcal{F}$ of subsets of a ground set $B$ of size $\le \aleph_1$ as a
+single binary relation $R \subseteq \omega_1 \times B$ whose sections are the
+members of $\mathcal{F}$, applying \cref{thm:stage-capture} to
+$A = \omega_1 \times B$ shows that at $\delta = \omega_2$ (when $\omega_1$
+and $\omega_2$ are preserved), \emph{every family $\mathcal{F}$ of size at
+most $\aleph_1$ of subsets of $B$ appears in some intermediate model
+$M[G_\alpha]$ with $\alpha < \omega_2$}.
+
+\section{Classical Ground Models and One-Step Forcings}
+\label{sec:classical-models}
+
+We record the foundational inner model and four elementary one-step forcing
+notions that serve as building blocks throughout the rest of the book.
+
+\begin{theorem}[G\"odel's constructible universe $L$ \cite{godel-1940,jensen-1972-fine-structure}]
+\label{thm:godel-L}
+Every transitive model $M$ of $\ZFC$ contains a minimal transitive inner
+model $L^M$ of $\ZFC$ with the same ordinals, in which the Generalized
+Continuum Hypothesis ($\GCH$: $2^\kappa = \kappa^+$ for all infinite cardinals
+$\kappa$), Jensen's $\Diam$, Fleissner's $\DiamStat$ at every regular
+uncountable cardinal, and the existence of a normal binary Souslin tree
+($\neg\law{O}$) all hold.
+\end{theorem}
+
+\begin{proof}
+Inside $M$, define the constructible hierarchy $(L_\alpha)_{\alpha \in \Ord}$
+by transfinite recursion: $L_0 = \emptyset$, $L_{\alpha+1} =
+\mathrm{Def}(L_\alpha)$ (the set of all subsets of $L_\alpha$ first-order
+definable over $(L_\alpha, \in)$ with parameters from $L_\alpha$), and
+$L_\lambda = \bigcup_{\alpha < \lambda} L_\alpha$ for limit ordinals
+$\lambda$. Set $L^M = \bigcup_{\alpha \in \Ord \cap M} L_\alpha$. By
+induction on $\alpha$, each $L_\alpha$ is transitive, $L_\alpha \subseteq
+L_\beta$ for $\alpha < \beta$, $\alpha \in L_{\alpha+1} \setminus L_\alpha$
+(so $\Ord \cap L_\alpha = \alpha$ and $\Ord \cap L^M = \Ord \cap M$), and
+each $L_\alpha$ carries a canonical definable well-ordering $<_\alpha$
+extending $<_\beta$ for $\beta < \alpha$ (at step $\alpha + 1$, order new
+elements by the G\"odel number of their defining formula and then
+lexicographically by their parameter tuple under $<_\alpha$). Let $<_L =
+\bigcup_\alpha <_\alpha$.
+
+\medskip
+\noindent\textbf{1. $L^M$ is a minimal inner model of $\ZFC$.}
+Extensionality and Foundation hold by transitivity. Pairing and Union hold
+because if $x, y \in L_\alpha$ then $\{x, y\}, \bigcup x \in L_{\alpha+1}$.
+Infinity holds because $\omega \in L_{\omega+1}$. For Separation, given
+$a, \vec{p} \in L^M$ and a formula $\varphi(x, \vec{p})$, pick $\alpha$
+with $a, \vec{p} \in L_\alpha$; by the Reflection Theorem applied to the
+cumulative hierarchy $(L_\xi)$ inside $M$, pick a limit $\beta > \alpha$
+such that $\varphi$ is absolute between $L_\beta$ and $L^M$ for parameters
+in $L_\beta$; then $\{x \in a : L^M \models \varphi(x, \vec{p})\} =
+\{x \in a : L_\beta \models \varphi(x, \vec{p})\} \in L_{\beta+1} \subseteq
+L^M$. For Replacement, given $a \in L^M$ and a functional formula $\varphi$,
+use Replacement in $M$ to find an ordinal $\beta$ bounding the least
+$L$-stage of every image element, then cut out the range inside $L_\beta$
+by Separation. For Power Set, given $a \in L^M$, use Replacement in $M$ on
+the set $\pow{a}^M \cap L^M$ to bound the least $L$-stage $\beta$ containing
+all constructible subsets of $a$; then $\pow{a}^{L^M} = \pow{a}^M \cap
+L_\beta \in L_{\beta+1}$. Choice holds because the recursion defining $<_\alpha$ can be
+carried out inside $L^M$, so $<_\alpha$ belongs to $L^M$ and well-orders every
+$a \in L_\alpha$. Finally, the recursion
+$\alpha \mapsto L_\alpha$ is $\Delta_1$-definable and hence absolute across
+every transitive model $N \models \ZFC$ with $\Ord \cap N = \Ord \cap M$,
+giving $L^M = L^N \subseteq N$ (minimality).
+
+\medskip
+\noindent\textbf{2. G\"odel's Condensation Lemma.}
+Let $\lambda$ be a limit ordinal and let $H \prec (L_\lambda, \in)$ be an
+elementary submodel. Let $\pi : H \xrightarrow{\sim} \overline{H}$ be the
+Mostowski collapse of $H$ onto a transitive set $\overline{H}$. We claim
+that $\overline{H} = L_\beta$ for $\beta = \Ord \cap \overline{H} \le
+\lambda$. Indeed, the statement ``$\forall x\,\exists \alpha \in \Ord\;
+(x \in L_\alpha)$'' (together with the finite $\Sigma_1$ fragment of set
+theory validating the $\alpha \mapsto L_\alpha$ recursion, denoted $V = L$)
+holds in $L_\lambda$ for every limit $\lambda > \omega$ (and for $\lambda =
+\omega$, $H = L_\omega$ trivially). By elementarity of $\pi$, $\overline{H}$
+satisfies the same sentence; because $\overline{H}$ is transitive, the
+absoluteness of the $L$-hierarchy gives $L_\alpha^{\overline{H}} = L_\alpha$
+for every $\alpha \in \Ord \cap \overline{H} = \beta$, so
+$\overline{H} = \bigcup_{\alpha < \beta} L_\alpha = L_\beta$.
+
+\medskip
+\noindent\textbf{3. $\GCH$ in $L^M$.}
+Work inside $L^M$, let $\kappa$ be an infinite cardinal, and let
+$X \subseteq \kappa$. Fix a limit ordinal $\lambda > \kappa$ with
+$X \in L_\lambda$. Using the definable well-ordering $<_L$ to supply
+canonical Skolem functions, form the countable-signature Skolem hull
+$H = \operatorname{Hull}^{L_\lambda}(\kappa \cup \{X\}) \prec
+(L_\lambda, \in)$. Then $|H| = |\kappa \cup \{X\}| = \kappa$. Let
+$\pi : H \xrightarrow{\sim} L_\beta$ be its Mostowski collapse (by
+Condensation). Because $\kappa \subseteq H$ is transitive, $\pi$ fixes every
+$\xi < \kappa$ pointwise, and therefore $\pi(X) = \{\pi(\xi) : \xi \in X
+\cap H\} = X \in L_\beta$. Since $|L_\beta| = |H| = \kappa$ and
+$\beta \subseteq L_\beta$, we have $|\beta| \le \kappa$, hence
+$\beta < \kappa^+$, so $X \in L_{\kappa^+}$. Thus
+$\pow{\kappa}^{L^M} \subseteq L_{\kappa^+}$. Since $|L_\alpha| =
+\max(\aleph_0, |\alpha|)$ for all infinite $\alpha$ (by induction on
+$\alpha$, as each $L_{\alpha+1} = \mathrm{Def}(L_\alpha)$ adds only
+$|L_\alpha|$-many definable sets), we obtain
+$|\pow{\kappa}^{L^M}| \le |L_{\kappa^+}| = \kappa^+$.
+
+\medskip
+\noindent\textbf{4. $\Diam$, $\DiamStat$, and a Souslin tree in $L^M$.}
+Work inside $L^M$ (where $\GCH$ holds). Construct a sequence
+$(A_\alpha, C_\alpha)_{\alpha < \omega_1}$ by transfinite recursion: at a
+limit ordinal $\alpha < \omega_1$, if there exist subsets $A, C \subseteq
+\alpha$ such that $C$ is closed and unbounded in $\alpha$ and
+$A \cap \beta \neq A_\beta$ for every $\beta \in C$, let
+$(A_\alpha, C_\alpha)$ be the $<_L$-least such pair (which exists in
+$L_{\omega_1}$ since $\pow{\alpha} \subseteq L_{\omega_1}$); otherwise set
+$A_\alpha = C_\alpha = \emptyset$.
+
+We claim that $(A_\alpha)_{\alpha < \omega_1}$ is a $\Diam$-sequence: for
+every $A \subseteq \omega_1$ and every club $C \subseteq \omega_1$, there
+exists $\alpha \in C$ with $A \cap \alpha = A_\alpha$. Suppose for a
+contradiction that some counterexample $(A, C)$ exists, and let $(A, C)$ be
+the $<_L$-least counterexample. Notice that $(A, C) \in L_{\omega_2}$ (by
+step~3, since $\omega_1 < \omega_2$) and $(A, C)$ is uniquely definable
+inside $L_{\omega_2}$ from the parameter $\omega_1$ (using the absoluteness
+of the construction of $(A_\alpha)_{\alpha < \omega_1}$ and $<_L$). Form an
+increasing continuous chain $(H_\xi)_{\xi < \omega_1}$ of countable
+elementary submodels of $(L_{\omega_2}, \in)$ containing $\omega_1, A, C$
+and all previously constructed points, with $\alpha_\xi = H_\xi \cap
+\omega_1$ strictly increasing. Because $C$ is club in $\omega_1$ and
+$\xi \mapsto \alpha_\xi$ is continuous and unbounded, pick a limit $\xi$
+such that $\alpha := \alpha_\xi \in C$. Let $\pi : H_\xi \xrightarrow{\sim}
+L_\beta$ be the Mostowski collapse (by Condensation). Since $H_\xi \cap
+\omega_1 = \alpha$, we have $\pi(\omega_1) = \alpha$, $\pi(A) = A \cap
+\alpha$, $\pi(C) = C \cap \alpha$, and $\pi((A_\gamma)_{\gamma < \omega_1})
+= (A_\gamma)_{\gamma < \alpha}$. By elementarity of $\pi$, $L_\beta$
+satisfies that $(A \cap \alpha, C \cap \alpha)$ is the $<_L$-least pair of
+subsets of $\alpha$ with $C \cap \alpha$ club in $\alpha$ and
+$(A \cap \alpha) \cap \gamma \neq A_\gamma$ for all $\gamma \in C \cap
+\alpha$. Since $\beta < \omega_1$ and $L_\beta$ agrees with $L_{\omega_1}$
+on $<_L$ and on the definition of $(A_\gamma)_{\gamma < \alpha}$, the pair
+$(A \cap \alpha, C \cap \alpha)$ really is the $<_L$-least such pair in
+$L_{\omega_1}$ (note that the $<_L$-least witness lies in $L_\beta$, and
+any earlier witness in $<_L$ would also lie in $L_\beta$). Thus
+$A_\alpha = A \cap \alpha$ while $\alpha \in C$, contradicting that $(A, C)$
+is a counterexample.
+
+The identical hull-and-condensation argument at any regular uncountable
+cardinal $\kappa$ (defining $(A_\alpha, C_\alpha)$ on $\alpha \in \kappa$
+and guessing stationary subsets of $\kappa$ with $L_{\kappa^+}$) yields
+Fleissner's $\DiamStat$ (see \cite{handbook-set-theoretic-topology},
+Chapter~15). Finally, $\Diam$ produces a normal binary Souslin tree by
+\cref{thm:diamond-to-souslin}.
+\end{proof}
+
+\begin{construction}[Cohen forcing $\Add(\omega, \lambda)$]
+\label{con:cohen}
+For any ordinal $\lambda$, $\Add(\omega, \lambda) = \mathrm{Fn}(\lambda \times \omega, 2)$
+consists of all finite partial functions from $\lambda \times \omega$ to $2$,
+ordered by reverse inclusion ($q \le p \iff p \subseteq q$). By the
+$\Delta$-system lemma (\cref{lem:delta-system}), $\Add(\omega, \lambda)$ is
+ccc (in fact $\sigma$-centred when $\lambda \le \cont$); it is also weakly
+homogeneous (via finite coordinate permutations and bit flips). Over a model
+$M$ of $\GCH$, forcing with $\Add(\omega, \lambda)$ adds $\lambda$ new reals
+(giving $\cont = \lambda^{\aleph_0}$), preserves all cardinals and
+cofinalities, and preserves every ground-model binary Souslin tree because
+$\Add(\omega, \lambda)$ is \emph{Knaster} (every uncountable subset has an
+uncountable pairwise compatible subfamily, and the product of any Knaster
+poset with a ccc poset is ccc). Moreover, every meagre set of the
+extension is contained in a meagre Borel set coded using only countably many
+coordinates, and the Cohen reals at all other coordinates avoid it. So any
+$\aleph_1$ of the added reals form a Luzin set, yielding $\nonM = \frakb = \fraks = \aleph_1$ while
+$\covM = \frakd = \cont = \lambda$ whenever $\lambda$ is regular and at
+least $\aleph_2$.
+\end{construction}
+
+\begin{construction}[Random forcing $\Random(\lambda)$]
+\label{con:random}
+For any cardinal $\lambda$, endow $2^\lambda$ with its standard product Haar
+probability measure $\mu$. The \emph{measure algebra} $\Random(\lambda)$
+consists of all Borel (or Baire) subsets of $2^\lambda$ of strictly positive
+measure modulo null sets, ordered by inclusion modulo null sets ($[B] \le [A]
+\iff \mu(B \setminus A) = 0$). It is ccc because any family of pairwise
+disjoint positive-measure sets contains at most $n$ sets of measure $\ge 1/n$,
+so it is a countable union of finite sets. It is also \emph{measure-preserving}
+and hence $\omega^\omega$-bounding (every new function $f \in \omega^\omega$
+is dominated by a ground-model function): given a name $\dot{f}$ and a
+condition $B$ of positive measure, for each $n$ pick $k_n$ such that
+$\mu(B \cap \{x : \dot{f}(n) \le k_n\}) > \mu(B)(1 - \varepsilon 2^{-n})$;
+intersecting over all $n$ leaves a positive-measure condition forcing
+$\dot{f} \le \check{k}$ everywhere. Thus over $M \models \GCH$,
+$\Random(\lambda)$ (for $\lambda \ge \aleph_2$ with $\lambda^{\aleph_0} = \lambda$)
+yields $\frakb = \frakd = \fraks = \covM = \aleph_1 < \nonM = \covN = \cont = \lambda$,
+preserves ground-model Souslin trees, and adds a Sierpi\'nski set of size
+$\aleph_1$ (each null set of the extension is contained in one coded using
+countably many coordinates, and the random reals at all other coordinates
+avoid it).
+\end{construction}
+
+\begin{construction}[Countably closed power raising and collapsing]
+\label{con:countably-closed}
+To make $2^{\aleph_1}$ large without adding reals or changing $\cont$,
+force with $\mathrm{Fn}_{\omega_1}(\kappa \times \omega_1, 2)$ (countable
+partial functions ordered by reverse inclusion) over a model of $\CH$, for any
+$\kappa \ge \aleph_2$ (e.g.\ $\kappa = \aleph_3$ over $M \models \GCH$).
+Being countably closed, it adds no new reals and preserves $\omega_1$ and
+$\CH$; by $\CH$ in $M$ and the $\Delta$-system lemma for countable sets it is
+$\aleph_2$-cc, so it preserves all cardinals while setting
+$2^{\aleph_1} \ge \kappa$. The hypothesis $\CH$ is needed: over a model of
+$\neg\CH$ this forcing collapses $\cont$ to $\aleph_1$. To obtain
+$2^{\aleph_1} > \cont > \aleph_1$, force with it first for some
+$\kappa \ge \aleph_3$, and then add $\aleph_2$ Cohen reals.
+
+Conversely, to \emph{collapse} $2^{\aleph_1}$ down to $\aleph_2$ (when
+$\cont = \aleph_2$) without adding reals or disturbing cardinals $\le \aleph_2$,
+force with the L\'evy-style collapse $\Col(\omega_2, 2^{\aleph_1})$ of
+partial functions of size $< \omega_2$ from $\omega_2$ to $2^{\aleph_1}$
+(which is $\aleph_2$-closed, so it adds no new subsets of $\omega_1$ or
+$\omega$ and preserves $\omega_1, \omega_2$, and all cardinals $\le \aleph_2$,
+while surjecting $\omega_2$ onto the old $2^{\aleph_1}$ and hence yielding
+$2^{\aleph_1} = \aleph_2 = \cont$). This clean orthogonal transform allows
+any model with $2^{\aleph_1} > \cont = \aleph_2$ to be turned into one with
+$2^{\aleph_1} = \cont = \aleph_2$ and still no uncountable $Q$-set, while preserving all cardinal characteristics, Borel's
+conjecture, closed partitions, and Souslin trees.
+\end{construction}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the inner model and one-step forcing building blocks
+over a ground model $M \models \GCH$.}
+\label{tab:one-step-blocks}
+\small
+\begin{tabular}{@{}p{3.1cm}p{2.7cm}p{3.8cm}p{3.5cm}@{}}
+\toprule
+Construction & Key property & Cardinals / reals changed & Primary laws affected \\
+\midrule
+G\"odel's $L$ & Inner model, $\GCH$, $\Diam$, $\DiamStat$ & All characteristics $=\aleph_1$; Souslin tree & $\law{BN}, \law{X}, \law{D}, \law{E}, \law{Pa}$; $\neg\law{O}, \neg\law{M}$ \\
+Cohen $\Add(\omega, \lambda)$\newline ($\lambda \ge \aleph_2$ reg.) & ccc, Knaster, adds $\lambda$ Cohen reals & $\cont = \covM = \frakd = \lambda$; $\frakb = \fraks = \nonM = \aleph_1$ & $\law{R}, \law{Me}, \neg\law{BN}, \neg\law{M}, \neg\law{Z}$; keeps $\neg\law{O}$ \\
+$\Random(\lambda)$\newline ($\lambda^{\aleph_0}=\lambda \ge \aleph_2$) & ccc, $\omega^\omega$-bounding, adds $\lambda$ random reals & $\cont = \nonM = \covN = \lambda$; $\frakb = \frakd = \fraks = \covM = \aleph_1$ & $\law{M}, \neg\law{BN}, \neg\law{R}, \neg\law{Me}$; keeps $\neg\law{O}$ \\
+$\mathrm{Fn}_{\omega_1}(\kappa \times \omega_1, 2)$\newline (over $\CH$, $\kappa \ge \aleph_2$) & $\sigma$-closed, $\aleph_2$-cc & No new reals; raises $2^{\aleph_1} \ge \kappa$ & Keeps $\law{BN}, \law{X}, \law{E}, \law{T}$; for $\kappa \ge \aleph_3$, $\law{X}$ then survives adding $\aleph_2$ Cohen reals \\
+$\Col(\omega_2, 2^{\aleph_1})$\newline ($\cont = \aleph_2$) & $\aleph_2$-closed & No new subsets of $\omega_1$; sets $2^{\aleph_1} = \aleph_2$ & Turns off $\law{X}$ while preserving $\law{E}$, $\law{O}$, and characteristics \\
+\bottomrule
+\end{tabular}
+\end{table}

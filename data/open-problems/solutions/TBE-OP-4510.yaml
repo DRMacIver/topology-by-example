@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4510
+resolution: proved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp4510.proved
+points: 20
+notes: >-
+  Keeping the intermediate derivative as a coordinate gives a connected lifted graph on each
+  interval. Projection gives the connectivity property of the composition.

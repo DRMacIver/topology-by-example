@@ -1,0 +1,19 @@
+id: 2026-12-30-drmaciver-bridged-lines-and-forbidden-words
+date: "2026-12-30"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-30-2156-2268d4677
+head_snapshot: 2026-12-30-2318-1c4ba7f90
+delta_bits_mature: 0.004355
+points: 13
+commit: "1c4ba7f90"
+notes: >-
+  David R. MacIver directed the work that changed content between the two measurements
+  (Codex), the pull requests #2875 to #2903 merged in #2972: countably compact Toronto
+  spaces, bridged lines, finite row complements, Souslin trees with one forbidden word,
+  connected anticompact spaces with the fixed-point property, and cozero complements.
+  #2863, by Deklan Webster, was merged with them and has its own open-problem awards. It
+  changes no content. The counting method did not change.

@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.FilterTree.ProductTree
-  module: TopologyByExample.Spaces.FilterTree
+  module: TopologyByExample.Theorems.FilterWords.CountableValues
 forms:
   subject: the tree of the product ideal
 ---

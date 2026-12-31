@@ -1,22 +1,40 @@
 problem_id: TBE-OP-0994
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-27"
-contributor: "Deklan Webster"
-github: deklanw
-agent: "Claude Code"
-model: "Claude Opus 5.6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelLifting.op0994
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-notes: >-
-  Under the continuum hypothesis Lebesgue measure on the real line has a Borel lifting: one
-  can choose Borel representatives for the classes of Borel sets modulo null sets so that
-  the choice is a homomorphism of Boolean algebras. The representatives are chosen by a
-  recursion of length ω₁ in which every stage has to respect only countably many relations.
-  This is a theorem of J. von Neumann and M. H. Stone, The determination of representative
-  elements in the residual classes of a Boolean algebra, Fund. Math. 25 (1935), 353-378. S.
-  Shelah, Lifting problem of the measure algebra, Israel J. Math. 45 (1983), 90-96, proved
-  that it is also consistent that there is no Borel lifting; that part is not proved here,
-  and the question whether the Open Coloring Axiom excludes a Borel lifting is not
-  addressed.
-points: 30
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelLifting.op0994
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under the continuum hypothesis Lebesgue measure on the real line has a Borel lifting: one
+      can choose Borel representatives for the classes of Borel sets modulo null sets so that
+      the choice is a homomorphism of Boolean algebras. The representatives are chosen by a
+      recursion of length ω₁ in which every stage has to respect only countably many relations.
+      This is a theorem of J. von Neumann and M. H. Stone, The determination of representative
+      elements in the residual classes of a Boolean algebra, Fund. Math. 25 (1935), 353-378. S.
+      Shelah, Lifting problem of the measure algebra, Israel J. Math. 45 (1983), 90-96, proved
+      that it is also consistent that there is no Borel lifting; that part is not proved here,
+      and the question whether the Open Coloring Axiom excludes a Borel lifting is not
+      addressed.
+    points: 30
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-30"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Claude Code
+    model: Claude Opus 5.6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0994.proved
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0994.consistent
+    points: 30
+    notes: >-
+      This gives the consistency of no Borel lifting, a theorem of S. Shelah, Lifting problem
+      of the measure algebra, Israel J. Math. 45 (1983), 90–96. A single forcing of finite
+      conditions produces labelled points in Cantor space. Any lifting would give a Borel
+      separator for two sets of these points, contradicting the Baire property. Together with
+      the earlier CH argument this gives both consistency directions. The conditional problems
+      under OCA and under MA with the negation of CH are separate.
