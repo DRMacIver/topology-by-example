@@ -7320,6 +7320,10 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.AlphaTypeOneDelta
+public import TopologyByExample.Theorems.AlphaTypeOneMeta
+public import TopologyByExample.Theorems.AlphaTypeOnePracompact
+public import TopologyByExample.Theorems.AlphaTypeOneSigma
 public import TopologyByExample.Theorems.SequentialNetwork
 public import TopologyByExample.Theorems.AlphaProductsAxesModel
 public import TopologyByExample.Spaces.OrdinalGridNetwork

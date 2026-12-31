@@ -5315,6 +5315,11 @@ intersections to handle sequentially open covers. Uniqueness of sequential
 limits then forces well-filteredness whenever every compact subspace has a
 countable network, giving sequentiality for the corresponding k₂-spaces.
 
+The `Theorems/AlphaTypeOne` modules give tests at infinity for Fréchet–Urysohn
+selection, sequentiality and the α hierarchy. They include all five α transfers
+for locally relatively compact meta-Lindelöf spaces and compact neighbourhood
+tests from α₄ in pointwise countable type.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
