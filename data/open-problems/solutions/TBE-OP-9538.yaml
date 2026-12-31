@@ -1,17 +1,31 @@
 problem_id: TBE-OP-9538
-resolution: consistent
-side: consistent
-date: '2026-12-20'
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongSFunctionGroups.op9538
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 5
-notes: Under CH take the pointwise group of continuous integer-valued functions on
-  Todorčević’s strong S-space. Hereditary separability of finite powers of the domain
-  gives hereditary Lindelöfness of the function space. The constant one is in the
-  closure of the countably supported functions but of no countable subfamily. The
-  integer-valued functions have a basis of clopen cylinders. Consistency of nonexistence
-  remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: '2026-12-20'
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongSFunctionGroups.op9538
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 5
+    notes: Under CH take the pointwise group of continuous integer-valued functions on
+      Todorčević’s strong S-space. Hereditary separability of finite powers of the domain
+      gives hereditary Lindelöfness of the function space. The constant one is in the
+      closure of the countably supported functions but of no countable subfamily. The
+      integer-valued functions have a basis of clopen cylinders. Consistency of nonexistence
+      remains open.
+  - resolution: proved
+    date: "2026-12-31"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code / Codex"
+    model: "Claude Opus 5.6 / GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.OscillatingTightness.op9538
+    points: 5
+    notes: >-
+      In ZFC, take the Arens–Fort extension of the oscillating pairs of rows. It is
+      hereditarily Lindelöf and has a clopen base.
+      It contains an uncountable Lindelöf space whose countable subsets are closed, as a
+      closed subspace, so its tightness is uncountable.

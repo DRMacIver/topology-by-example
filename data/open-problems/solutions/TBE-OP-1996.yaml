@@ -28,4 +28,6 @@ awards:
       following Deklan Webster's construction for TBE-OP-4190, has a clopen base
       and jointly continuous addition. The group is bisequential, hence Fréchet,
       and contains a copy of the tree of increasing words. Failure of α₂ on that
-      tree rules out first countability.
+      tree rules out first countability. The countable groups constructed there
+      for TBE-OP-2425 and TBE-OP-4190 are also regular, Fréchet–Urysohn and not
+      first countable, so either of them answers this question as well.
