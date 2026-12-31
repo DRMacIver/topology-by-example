@@ -141,10 +141,9 @@ capture certain tests on finite blocks, allows restriction to a positive
 set with arbitrarily large gaps. The second contradicts a bound on the
 possible growth of positive selections.
 
-Unlike the two principles considered in the comparison counts below,
-the [Schreier set principles](../../content/axioms/schreier-principles.md)
-have a [formal forcing argument](../../content/theorems/schreier-laver-model.md)
-using the Laver iteration. The implication concerns one model. In
+The [Schreier set principles](../../content/axioms/schreier-principles.md)
+hold in the [Laver iteration](../../content/theorems/schreier-laver-model.md).
+The implication concerns one model. In
 particular, the counts do not identify countable strong fan tightness
 and the Pytkeev property in ZFC.
 
