@@ -137,6 +137,38 @@ using the Laver iteration. The implication concerns one model. In
 particular, the counts do not identify countable strong fan tightness
 and the Pytkeev property in ZFC.
 
+## Finite intersections and compact traces
+
+In the [Laver extension](../../content/theorems/laver-intersections-model.md)
+one can pass from bounds on the membership patterns of individual points
+in a sequence of open sets to simultaneous bounds for finite sets of
+points. This gives [Hurewicz finite powers](../../content/theorems/laver-hurewicz-powers.md)
+for Hurewicz spaces with the $\omega$-Lindelöf property. In this same
+model the Schreier argument gives the
+[Hurewicz property for Rothberger spaces](../../content/theorems/schreier-rothberger-hurewicz.md),
+so the finite intersection argument applies to them as well.
+
+Under PFA a [compact trace](../../content/theorems/bisequential-trace.md)
+on a countable subset of a $k$-Menger space is bisequential. Given an
+ultrafilter avoiding the compact sets, a decreasing countable family
+in it already suffices to avoid them. This gives an infinite
+compact-finite subset of any countable set without a compact bound.
+In a $k_1$-space or a pseudoradial space this leads to
+[compact bounds for relatively compact sets](../../content/theorems/bisequential-compact-bounds.md).
+With countable fan tightness we obtain
+[compact neighbourhoods](../../content/theorems/bisequential-compact-neighbourhoods.md).
+
+## Countable spread and strong Choquet games
+
+Under PFA the simultaneous play of strong Choquet games gives a
+[countable family of open sets](../../content/theorems/pfa-choquet-spread-open-closures.md)
+refining the closures of all nonempty open sets in a strongly Choquet
+space of countable spread. Semiregularity turns this into a countable
+$\pi$-base. In countable dimension, use the Baire property to work
+in the interiors of the closures of the zero-dimensional pieces.
+Choosing points on each of these pieces gives
+[separability](../../content/theorems/pfa-choquet-spread-dimensional-separable.md).
+
 ## Counting complete assignments
 
 The catalogue snapshot of the all-properties scope records
@@ -166,6 +198,8 @@ principles and their checked model.
 | `70855c0ec0` | 264,348,434,237,289,258 | 78,673,597,671,749,584 | 22.9354% |
 | `70855c0ec0` omitting both additional principles | 285,562,684,290,186,230 | 57,459,347,618,852,612 | 16.7509% |
 | `8c45050aa7` | 259,994,496,217,894,486 | 83,027,535,691,144,356 | 24.2047% |
+| `671454d9cb` | 240,239,827,172,104,894 | 102,782,204,736,933,948 | 29.9637% |
+| `3341a37f1e` | 237,243,999,060,208,162 | 105,778,032,848,830,680 | 30.8371% |
 
 For each revision, run the current [counting program](count.py) with
 the repository root of that revision as the working directory. Keep
