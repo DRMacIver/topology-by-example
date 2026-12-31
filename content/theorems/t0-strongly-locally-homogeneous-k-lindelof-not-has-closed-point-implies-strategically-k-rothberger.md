@@ -19,7 +19,7 @@ Every [T₀](../properties/t0.md), [strongly locally homogeneous](../properties/
 
 If $X$ is empty, then there are no $k$-covers of $X$ (since the empty set equals $X$ and is excluded from a $k$-cover), so the second player wins vacuously. Assume therefore that $X$ is nonempty.
 
-Write $x \le y$ for the specialisation order ($y \in \overline{\{x\}}$, equivalently that every open neighbourhood of $y$ contains $x$). Because $X$ is T₀, $\le$ is a partial order. Because $X$ has no closed point, for every $x \in X$ there exists $z \ne x$ with $z \in \overline{\{x\}}$.
+Write $x \le y$ for the reverse of the [specialisation order](../glossary/specialisation-preorder.md) ($y \in \overline{\{x\}}$, equivalently that every open neighbourhood of $y$ contains $x$). Because $X$ is T₀, $\le$ is a partial order. Because $X$ has no closed point, for every $x \in X$ there exists $z \ne x$ with $z \in \overline{\{x\}}$.
 
 For each $z \in X$, set $L(z) = \{w \in X : z \in \overline{\{w\}}\}$. Then $L(z)$ is compact: any open cover of $L(z)$ contains a set $O$ with $z \in O$, and by definition of the specialisation order every $w \in L(z)$ belongs to $O$.
 

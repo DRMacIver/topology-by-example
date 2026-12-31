@@ -12,4 +12,12 @@ Every [Noetherian](../properties/noetherian.md) space with a [countable $k$-netw
 
 ## Proof
 
-Passing to the Kolmogorov quotient $X_0$ preserves Noetherianness and the existence of a countable $k$-network $\mathcal{N}$. Every open set $U \subseteq X_0$ is compact because $X_0$ is Noetherian, so by the $k$-network property (applied to the compact set $U$ inside $U$) $U$ is a finite union of members of $\mathcal{N}$ contained in $U$. Because $\mathcal{N}$ is countable, it has only countably many finite subfamilies, so $X_0$ has only countably many open sets in total; in particular, $X_0$ has a countable basis $\mathcal{B}$. Each open set $X_0 \setminus \overline{\{x\}}$ is a finite union of elements of $\mathcal{B}$, so choosing a finite subfamily $\mathcal{F}_x \subseteq \mathcal{B}$ with union $X_0 \setminus \overline{\{x\}}$ injects $X_0$ into the countable set of finite subsets of $\mathcal{B}$ (if $\mathcal{F}_x = \mathcal{F}_y$, then $\overline{\{x\}} = \overline{\{y\}}$, whence $x = y$ by $T_0$). Thus $X_0$ is countable, hence [Markov Rothberger](countable-implies-markov-rothberger.md), and the winning strategy pulls back along the quotient map $X \to X_0$. $\blacksquare$
+The Kolmogorov quotient $X_0$ is [Noetherian](kolmogorov-quotient-noetherian.md)
+and has a [countable $k$-network](kolmogorov-quotient-countable-k-network.md)
+$\mathcal{N}$. Each open set $U$ in $X_0$ is compact. Applying the $k$-network
+property to $U$ inside itself expresses $U$ as a finite union of members of
+$\mathcal{N}$. There are only countably many such unions. Since $X_0$ is $T_0$,
+the map $x\mapsto X_0\setminus\overline{\{x\}}$ injects $X_0$ into this countable
+topology. Hence $X_0$ is countable and therefore
+[Markov Rothberger](countable-implies-markov-rothberger.md). The winning
+strategy [pulls back to $X$](kolmogorov-quotient-markov-rothberger.md). $\blacksquare$

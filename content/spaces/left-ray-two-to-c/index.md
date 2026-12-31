@@ -16,4 +16,4 @@ Equip the initial ordinal of cardinality $2^{\mathfrak{c}}$ with the lower-set (
 
 ## Description
 
-This space is [T₀](t0.md), [Alexandrov](alexandrov.md), [hyperconnected](hyperconnected.md) and [hereditarily separable](hereditarily-separable.md), has [cardinality $2^{\mathfrak{c}}$](cardinality-2-to-c.md), fails [T₁](t1.md) and is rigid, so it fails [nontrivial point stabilizers](nontrivial-point-stabilizers.md).
+This space is [T₀](t0.md), [Alexandrov](alexandrov.md), [hyperconnected](hyperconnected.md) and [hereditarily separable](hereditarily-separable.md), has [cardinality $2^{\mathfrak{c}}$](cardinality-2-to-c.md), fails [T₁](t1.md) and is [rigid](nontrivial-point-stabilizers.md), so all its point stabilisers are trivial.

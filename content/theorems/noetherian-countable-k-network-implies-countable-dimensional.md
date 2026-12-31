@@ -12,4 +12,4 @@ Every [Noetherian](../properties/noetherian.md) space with a [countable $k$-netw
 
 ## Proof
 
-As in the [Markov Rothberger theorem](noetherian-countable-k-network-implies-markov-rothberger.md), the Kolmogorov quotient $X_0$ is countable. Every [countable space is countable-dimensional](countable-implies-countable-dimensional.md), and countable-dimensionality passes back from $X_0$ to $X$ because the quotient map $X \to X_0$ identifies only topologically indistinguishable points. $\blacksquare$
+As in the [Markov Rothberger theorem](noetherian-countable-k-network-implies-markov-rothberger.md), the Kolmogorov quotient $X_0$ is countable. Every [countable space is countable-dimensional](countable-implies-countable-dimensional.md), and [countable-dimensionality passes back from $X_0$ to $X$](kolmogorov-quotient-countable-dimensional.md) because the quotient map $X \to X_0$ identifies only topologically indistinguishable points. $\blacksquare$

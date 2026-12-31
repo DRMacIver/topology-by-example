@@ -3,6 +3,25 @@ value: false
 status: lean
 lean: TopologyByExample.NiemytzkiFanCantor.not_dispersionFree
 ---
-Let $F_+$ be the positive-height part of the Knaster–Kuratowski fan $F$, written as $F_+ = \bigcup_{n \in \mathbb{N}} d_n(F)$ for the apex-centred affine dilations $d_n(x, y) = (\delta_n + s_n x,\, \delta_n + s_n y)$ with $\delta_n = \frac{1}{2(n + 2)}$ and $s_n = 1 - 2\delta_n$. Since $F$ is [connected](../knaster-kuratowski-fan/connected.md), each continuous image $d_n(F)$ is connected and contains the apex $p$, so $F_+$ is connected. Its continuous image in $X$ is dense in $X$ (as every tangent-disc neighbourhood at $(c, 0)$ meets the ray toward $(c, 0)$ in points of positive height), so $X$ is connected.
+Write $F$ for the [Knaster–Kuratowski fan](../knaster-kuratowski-fan/index.md)
+and $F_+$ for its positive-height part. For $n\in\mathbb N$ put
+$\delta_n=1/(2n+4)$ and $s_n=1-2\delta_n$. The dilation
+$d_n(x,y)=(\delta_n+s_n x,\delta_n+s_n y)$ fixes the apex $p$ and
+preserves each ray. It maps the height interval $[0,1/2]$ onto
+$[\delta_n,1/2]$, preserving rationality in both directions. Thus
+$F_+=\bigcup_n d_n(F)$. These are continuous images of the
+[connected fan](../knaster-kuratowski-fan/connected.md) in the
+[Euclidean part](../niemytzki-plane/results/open-half-plane-euclidean.md)
+of the plane. They share $p$, so their union is connected.
+As $F_+$ is [dense in $X$](separable.md), $X$ is connected.
 
-Because the Niemytzki topology is [finer than the Euclidean topology](../niemytzki-plane/results/finer-than-euclidean.md), the radial projection from $p$ to the Cantor set $C$ and the height coordinate are continuous on $X \setminus \{p\}$. Since $C$ is totally disconnected, every connected subset $T \subseteq X \setminus \{p\}$ lies on a single ray toward some $c \in C$. By the intermediate value theorem on the height coordinate, if $T$ contained two points of distinct heights then it would contain points of both rational and irrational positive heights on the same ray, impossible since points of positive height on a single ray all have the same rationality type. Because ray and height together uniquely determine a point of $X \setminus \{p\}$, every connected subset $T$ is a singleton, so $p$ is a dispersion point of $X$. $\blacksquare$
+On $X\setminus\{p\}$ the maps $(a,y)\mapsto (a-y)/(1-2y)\in C$ and
+$(a,y)\mapsto y$ are continuous, since the Niemytzki topology is
+[finer than the Euclidean topology](../niemytzki-plane/results/finer-than-euclidean.md).
+The first is constant on each nonempty connected subset $T$ because the
+Cantor set is totally disconnected. Thus $T$ lies on a single ray. If its
+heights included two distinct numbers, the interval between them would
+include both rational and irrational positive heights. The fan permits
+only one of these kinds of positive height below the apex on any one ray.
+Hence $T$ has constant height. Every connected subset of the punctured
+space has at most one point, so $p$ is a dispersion point. $\blacksquare$

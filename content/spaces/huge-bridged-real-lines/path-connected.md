@@ -4,4 +4,10 @@ status: lean
 lean: TopologyByExample.BridgedRealLines.HugeBridgedRealLines.pathConnectedSpace
 lean_proof: "TopologyByExample.pathPreconnectedSpace_iff_isEmpty_or_pathConnectedSpace.mpr (Or.inr TopologyByExample.BridgedRealLines.HugeBridgedRealLines.pathConnectedSpace)"
 ---
-Each real line is path-connected, each bridge $b$ with left endpoint $(i_1, a_1)$ and right endpoint $(i_2, a_2)$ connects by a path to $(i_1, a_1 - 1)$ on the left and $(i_2, a_2 + 1)$ on the right (hence along the real lines to both endpoints), and the bridges joining $(i_0, 0)$ to $(i, 1)$ connect every line and bridge to $(i_0, 0)$. $\blacksquare$
+For a bridge $b$ from $(i_1,a_1)$ to $(i_2,a_2)$ take two paths on
+$[0,1]$ starting at $b$. For $t>0$ give them the respective values
+$(i_1,a_1-t)$ and $(i_2,a_2+t)$. Every neighbourhood of $b$ contains
+the two required one-sided intervals, so both paths are continuous at $0$.
+Thus $b$ belongs to the path component of each of the two lines. Each line
+is path-connected and the bridges from $(i_0,0)$ to $(i,1)$ join every
+line to the same component. $\blacksquare$

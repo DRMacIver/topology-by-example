@@ -12,4 +12,4 @@ Every [generalised ordered space](../properties/go-space.md) that is [weakly loc
 
 ## Proof
 
-Every [weakly locally contractible GO-space is first countable](go-space-weakly-locally-contractible-implies-first-countable.md), and every first-countable space is sequential and hence compactly generated ($k_2$). $\blacksquare$
+Every [weakly locally contractible GO-space is first countable](go-space-weakly-locally-contractible-implies-first-countable.md), and every first-countable space is sequential and hence [compactly generated ($k_2$)](sequential-implies-k2-space.md). $\blacksquare$

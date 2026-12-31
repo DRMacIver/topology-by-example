@@ -21,7 +21,7 @@ Suppose for a contradiction that $X$ is not discrete. If every point had a $0$-d
 
 Every nonempty open subset of $\mathbb{R}^k \times [0, \infty)$ contains a point whose last coordinate is strictly positive, because otherwise its projection onto $[0, \infty)$ would be the open singleton $\{0\}$, impossible by connectedness of $[0, \infty)$. Using the homeomorphism $\exp : \mathbb{R} \to (0, \infty)$, we obtain a point $p \in X$ and an open neighbourhood $U$ of $p$ homeomorphic to an open subset of $\mathbb{R}^{k+1}$.
 
-Because $\mathbb{R}^{k+1}$ is [strongly locally homogeneous](../properties/strongly-locally-homogeneous.md) and strong local homogeneity passes to open subsets, the subspace $U$ is strongly locally homogeneous. Moreover, $p$ is not isolated in $X$, since a singleton is not open in the connected space $\mathbb{R}^{k+1}$.
+Because $\mathbb{R}^{k+1}$ is [strongly locally homogeneous](euclidean-strong-local-homogeneity.md) and strong local homogeneity [passes to open subsets](open-subspace-strongly-locally-homogeneous.md), the subspace $U$ is strongly locally homogeneous. Moreover, $p$ is not isolated in $X$, since a singleton is not open in the connected space $\mathbb{R}^{k+1}$.
 
 By regularity of $X$, choose a closed neighbourhood $K$ of $p$ in $X$ with $K \subseteq U$. Applying strong local homogeneity of $U$ to the open neighbourhood $\operatorname{int}(K)$ of $p$ yields an open neighbourhood $V_1 \subseteq \operatorname{int}(K)$ of $p$ in $U$ such that any point of $V_1$ can be carried to $p$ (and vice versa) by an autohomeomorphism of $U$ fixing $U \setminus V_1$. Since $p$ is not isolated, pick $c \in V_1 \setminus \{p\}$.
 

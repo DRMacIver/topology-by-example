@@ -12,7 +12,13 @@ forms:
 ---
 ## Definition
 
-For each finite binary word $w \in \{0, 1\}^*$, let $f_w : \mathbb{R} \to \mathbb{R}$ be the composition of the affine contractions $x \mapsto x / 3$ (for $0$) and $x \mapsto (2 + x) / 3$ (for $1$), and let $I_w = f_w([\tfrac{1}{3}, \tfrac{2}{3}])$ be the corresponding closed middle-thirds interval of the Cantor set (with $f_{\varepsilon}$ the identity for the empty word $\varepsilon$). Put $Y = \bigcup_{w \in \{0, 1\}^*} I_w$ with the subspace topology from $\mathbb{R}$, and take the product $X = \mathbb{R}_{\mathrm{disc}} \times Y$, where $\mathbb{R}_{\mathrm{disc}}$ carries the discrete topology.
+Put $f_0(x)=x/3$ and $f_1(x)=(2+x)/3$. For finite binary words define
+$f_{\varepsilon}$ to be the identity for the empty word and
+$f_{uv}=f_u\circ f_v$. The interval $I_w=f_w([1/3,2/3])$ is the closure
+of the open middle third removed from $f_w([0,1])$ in the Cantor
+construction. Give $Y=\bigcup_{w\in\{0,1\}^*}I_w$ the subspace topology
+from $\mathbb R$ and take $X=\mathbb R_{\mathrm{disc}}\times Y$ with the
+product topology, where $\mathbb R_{\mathrm{disc}}$ is discrete.
 
 ## Description
 

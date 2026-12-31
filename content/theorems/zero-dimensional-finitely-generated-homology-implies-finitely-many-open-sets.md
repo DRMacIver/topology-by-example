@@ -8,7 +8,7 @@ lean: TopologyByExample.finite_opens_of_zeroDimensional_of_finitelyGeneratedHomo
 ---
 ## Statement
 
-Every [zero-dimensional](../properties/zero-dimensional.md) space with [finitely generated homology](../properties/finitely-generated-homology.md) has [finitely many open sets](../properties/finitely-many-open-sets.md).
+Every [zero-dimensional](../properties/zero-dimensional.md) space with [finitely generated total homology](../properties/finitely-generated-homology.md) has [finitely many open sets](../properties/finitely-many-open-sets.md).
 
 ## Proof
 

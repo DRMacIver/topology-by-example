@@ -35,7 +35,16 @@ $$B = \{z \in (m, M) : \text{some continuous } f : I \to K \text{ satisfies } [z
 
 Set $L = \{m\} \cup A$. By compactness of $\overline{L}$ in $K$, $\overline{L}$ has a greatest element $c$. If $z \in (m, c)$, then the open ray $(z, \infty)$ meets $L$ at some $a > z$; necessarily $a \in A$, so $z \in A$. If $z \in (c, M)$, then $z \notin A$ by maximality of $c$, so $z \in B$ by the claim.
 
-Every $z \in A$ has $[m, z]$ separable (being contained in the continuous image of the separable space $I$), and every $z \in B$ has $[z, M]$ separable. If $m < c$, then $c \in \overline{(m, c)}$ because $(K, <)$ is densely ordered; by first countability of $K$, a sequence $(u_n)_{n \in \mathbb{N}}$ in $(m, c)$ converges to $c$, so $[m, c) \subseteq \bigcup_{n=0}^\infty [m, u_n]$ is separable (and if $m = c$ then $[m, c) = \emptyset$ is separable). By the same argument applied to the reversed order on $K$, $(c, M]$ is separable. Hence $K = [m, c) \cup \{c\} \cup (c, M]$ is separable.
+For $z\in A$, compose a witnessing map $f:I\to K$ with the
+continuous map $t\mapsto\min(t,z)$. The image is exactly $[m,z]$,
+so this interval is separable. For $z\in B$ the map $t\mapsto\max(t,z)$
+gives separability of $[z,M]$ in the same way.
+
+If $m<c$, first countability and density of the order give a sequence
+$(u_n)$ in $(m,c)$ converging to $c$. It is cofinal below $c$, so
+$[m,c)=\bigcup_n[m,u_n]$ is separable. For $m=c$ the interval is empty.
+Reversing the order gives separability of $(c,M]$. Adding the point $c$
+shows that $K$ is separable.
 
 A [connected separable linearly orderable space is second countable](linearly-orderable-connected-separable-implies-second-countable.md), so $K$ is second countable, and its subspace $W$ is an open second countable neighbourhood of $x_0$ in $C$. Because $C$ is open in $X$, $W$ is also open in $X$.
 

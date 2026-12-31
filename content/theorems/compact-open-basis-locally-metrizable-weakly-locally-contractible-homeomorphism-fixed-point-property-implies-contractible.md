@@ -20,4 +20,6 @@ We first show that every continuous path $\gamma : I \to X$ is constant. Extend 
 
 Next, $X$ is discrete. Given any $x \in X$, weak local contractibility provides a contractible (hence path-connected) neighbourhood $s$ of $x$. Every $y \in s$ is joined to $x$ by a path in $s$ and hence in $X$, forcing $y = x$. Therefore $s = \{x\}$, so $\{x\}$ is open.
 
-Finally, applying the homeomorphism fixed-point property to the identity map shows that $X$ is nonempty. If $X$ contained two distinct points, swapping them and fixing all remaining points would define a fixed-point-free autohomeomorphism (as $X$ is discrete), a contradiction. Hence $X$ is a one-point space, and therefore contractible. $\blacksquare$
+Applying the homeomorphism fixed-point property to the identity gives
+a point of $X$. A [discrete space with this property has at most one point](discrete-hfpp-implies-subsingleton.md).
+Thus $X$ is a one-point space and is contractible. $\blacksquare$

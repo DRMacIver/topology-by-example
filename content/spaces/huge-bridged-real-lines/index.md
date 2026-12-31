@@ -17,7 +17,7 @@ forms:
 ---
 ## Definition
 
-Let $I = \mathcal{P}(\mathcal{P}(\mathbb{R}))$ be a set of cardinality $2^{2^{\mathfrak{c}}}$ with a chosen base index $i_0 \in I$. Take the disjoint union $I \times \mathbb{R}$, adjoin a bridge point with left endpoint $(i, q_1)$ and right endpoint $(i, q_2)$ for each $i \in I$ and each ordered pair of distinct rationals $(q_1, q_2)$, and adjoin a bridge point with left endpoint $(i_0, 0)$ and right endpoint $(i, 1)$ for each $i \in I$. Open sets are open on each real line and contain an open interval $(a_1 - \varepsilon, a_1)$ to the left of the left endpoint and an open interval $(a_2, a_2 + \varepsilon)$ to the right of the right endpoint (for some $\varepsilon > 0$) at every included bridge point.
+Let $I = \mathcal{P}(\mathcal{P}(\mathbb{R}))$ be a set of cardinality $2^{2^{\mathfrak{c}}}$ with a chosen base index $i_0 \in I$. Take the disjoint union $I \times \mathbb{R}$, adjoin a bridge point with left endpoint $(i, q_1)$ and right endpoint $(i, q_2)$ for each $i \in I$ and each ordered pair of distinct rationals $(q_1, q_2)$, and adjoin a bridge point with left endpoint $(i_0, 0)$ and right endpoint $(i, 1)$ for each $i \in I$. For $i=i_0$ the second family supplies an additional bridge distinct from the one with the same endpoints in the first family. Open sets are open on each real line and contain an open interval $(a_1 - \varepsilon, a_1)$ to the left of the left endpoint and an open interval $(a_2, a_2 + \varepsilon)$ to the right of the right endpoint (for some $\varepsilon > 0$) at every included bridge point.
 
 ## Description
 

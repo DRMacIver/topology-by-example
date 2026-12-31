@@ -3,6 +3,19 @@ value: true
 status: lean
 lean: TopologyByExample.NiemytzkiFanCantor.separableSpace
 ---
-Let $F_+$ be the positive-height part of the Knaster–Kuratowski fan $F$, equipped with the Euclidean topology. For each $n \in \mathbb{N}$, set $\delta_n = \frac{1}{2(n + 2)} \in \mathbb{Q}$ and $s_n = 1 - 2\delta_n \in \mathbb{Q}$, and define the apex-centred affine dilation $d_n(x, y) = (\delta_n + s_n x,\, \delta_n + s_n y)$. Since $\delta_n, s_n \in \mathbb{Q}$ and $s_n > 0$, each $d_n$ maps $F$ into $F_+$ while preserving the rationality of the height coordinate along each ray. Conversely, every point of $F_+$ has height $y > 0$ and so satisfies $\delta_n \le y$ for sufficiently large $n$, giving $F_+ = \bigcup_{n \in \mathbb{N}} d_n(F)$. Because $F_+$ inherits the Euclidean topology from $\mathbb{R}^2$, it is second countable and hence separable.
+Let $F_+$ be the part of the fan at positive height. The Niemytzki plane
+has the [Euclidean topology above the axis](../niemytzki-plane/results/open-half-plane-euclidean.md),
+so $F_+$ is second countable and hence separable.
 
-The inclusion $F_+ \hookrightarrow X$ is continuous because the Niemytzki plane agrees with the Euclidean topology on the open upper half-plane. For any $c \in C$ and any radius $r > 0$, choose a point of $F_+$ on the ray toward $(c, 0)$ with height $y \in (0, \min(\tfrac{1}{2}, r))$; writing its first coordinate as $(1 - 2y)c + y$, its squared distance to $(c, r)$ satisfies $y^2((1 - 2c)^2 + 1) \le 2y^2 < 2ry$ (since $c \in [0, 1]$), so it lies in the open tangent disc of radius $r$ at $(c, 0)$. Hence $F_+$ is dense in $X$, and $X$ is separable. $\blacksquare$
+Fix $c\in C$ and $r>0$. Choose a point of $F_+$ on the ray towards
+$(c,0)$ at height $0<y<\min(1/2,r)$. Such a height exists since both the
+rationals and the irrationals are dense. The point has first coordinate
+$a=(1-2y)c+y$. Its squared distance to the centre $(c,r)$ of the tangent
+disc is
+$$
+(a-c)^2+(y-r)^2
+= r^2-2ry+y^2\bigl((1-2c)^2+1\bigr)
+\le r^2-2ry+2y^2 < r^2.
+$$
+Thus every basic neighbourhood of every point on the axis meets $F_+$.
+A countable dense subset of $F_+$ is therefore dense in $X$. $\blacksquare$

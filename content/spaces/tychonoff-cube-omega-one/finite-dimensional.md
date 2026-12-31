@@ -3,4 +3,9 @@ value: false
 status: lean
 lean: TopologyByExample.TychonoffCubeOmegaOne.not_finiteDimensionalSpace
 ---
-Embedding $\mathbb{N}$ into $\omega_1$ yields a closed copy of the Hilbert cube $[0, 1]^{\mathbb{N}}$ inside $[0, 1]^{\omega_1}$, which is not finite-dimensional. $\blacksquare$
+Setting all coordinates outside $\omega$ equal to zero gives a closed copy
+of the Hilbert cube. If $[0,1]^{\omega_1}$ were finite-dimensional, so
+[would this closed subspace](../../theorems/closed-subspace-finite-dimensional.md).
+The Hilbert cube is metrizable and hence normal. It would therefore be
+[weakly infinite-dimensional](../../theorems/normal-finite-dimensional-implies-weakly-infinite-dimensional.md),
+[which it is not](../hilbert-cube/weakly-infinite-dimensional.md). $\blacksquare$

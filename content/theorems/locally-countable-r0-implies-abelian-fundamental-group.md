@@ -12,4 +12,4 @@ Every [locally countable](../properties/locally-countable.md) [$R_0$](../propert
 
 ## Proof
 
-The Kolmogorov quotient $X_0$ is $T_1$ and locally countable, hence totally path-disconnected (by the argument in [locally countable $R_0$ spaces are aspherical](locally-countable-r0-implies-aspherical.md)). Every totally path-disconnected space has [abelian fundamental groups](totally-path-disconnected-implies-abelian-fundamental-group.md), and the property passes back from $X_0$ to $X$. $\blacksquare$
+The Kolmogorov quotient $X_0$ is $T_1$ and locally countable, hence totally path-disconnected (by the argument in [locally countable $R_0$ spaces are aspherical](locally-countable-r0-implies-aspherical.md)). Every totally path-disconnected space has [abelian fundamental groups](totally-path-disconnected-implies-abelian-fundamental-group.md), and the property [passes back from $X_0$ to $X$](kolmogorov-quotient-abelian-fundamental-group.md). $\blacksquare$

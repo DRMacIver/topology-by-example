@@ -12,4 +12,4 @@ Every [locally countable](../properties/locally-countable.md) [$R_0$](../propert
 
 ## Proof
 
-The Kolmogorov quotient $X_0$ is $T_1$ and locally countable, hence totally path-disconnected (by the argument in [locally countable $R_0$ spaces are aspherical](locally-countable-r0-implies-aspherical.md)). Every totally path-disconnected space has [trivial first homology](totally-path-disconnected-implies-trivial-first-homology.md), and triviality of $H_1$ passes back from $X_0$ to $X$. $\blacksquare$
+The Kolmogorov quotient $X_0$ is $T_1$ and locally countable, hence totally path-disconnected (by the argument in [locally countable $R_0$ spaces are aspherical](locally-countable-r0-implies-aspherical.md)). Every totally path-disconnected space has [trivial first homology](totally-path-disconnected-implies-trivial-first-homology.md), and triviality of $H_1$ [passes back from $X_0$ to $X$](kolmogorov-quotient-trivial-first-homology.md). $\blacksquare$

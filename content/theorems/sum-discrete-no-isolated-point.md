@@ -14,7 +14,14 @@ lean_proof: "⟨fun h1 h2 h3 ↦ Or.elim (Classical.em (TopologyByExample.HasIso
 ---
 ## Statement
 
-If $X$ is [discrete](../properties/discrete.md) and $Y$ [has no isolated points](../properties/has-isolated-point.md), then the disjoint union $X \sqcup Y$ preserves having a [finite](../properties/finite-homeomorphism-group.md), [countable](../properties/countable-homeomorphism-group.md), [abelian](../properties/abelian-homeomorphism-group.md) or [torsion](../properties/torsion-homeomorphism-group.md) homeomorphism group.
+Suppose that $X$ is [discrete](../properties/discrete.md) and $Y$
+[has no isolated points](../properties/has-isolated-point.md). If the
+homeomorphism groups of $X$ and $Y$ are both
+[finite](../properties/finite-homeomorphism-group.md), then so is the
+homeomorphism group of $X\sqcup Y$. This also holds for each of the properties
+[countable](../properties/countable-homeomorphism-group.md),
+[abelian](../properties/abelian-homeomorphism-group.md) and
+[torsion](../properties/torsion-homeomorphism-group.md).
 
 The same holds with the two summands exchanged.
 
