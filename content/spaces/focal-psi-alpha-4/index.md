@@ -1,0 +1,31 @@
+---
+name: 'Compact weakly first countable $\alpha_{4}$ space failing $\alpha_{3}$ with a focal point'
+family: focal-psi-spaces
+hypothesis: []
+order: 4
+witness:
+  A: TopologyByExample.Alpha.RootedPsi.fourth
+example: 'an almost disjoint family representing the point zero of the space of a labelled almost-disjoint family'
+example_name: 'the focal extension representing the point zero of the space of a labelled almost-disjoint family'
+construction: base
+lean:
+  module: TopologyByExample.Spaces.RootedPsi
+forms:
+  subject: 'the focal extension representing the point zero of the space of a labelled almost-disjoint family'
+---
+## Definition
+
+Take the [space of a labelled almost-disjoint family](../labelled-almost-disjoint-space/index.md).
+Identify its countably infinite underlying set with $\mathbb N$ and
+choose a maximal almost disjoint family among the infinite sets
+converging to its point zero. Form the corresponding
+[Ψ-space with two additional points](../../families/focal-psi-spaces/index.md).
+
+## Description
+
+This space has [$\alpha_{4}$](alpha-4.md) and
+[fails $\alpha_{3}$](alpha-3.md). It has
+[weak first countability](../../families/focal-psi-spaces/values/weakly-first-countable.md)
+and the [Fréchet–Urysohn property](../../families/focal-psi-spaces/values/frechet-urysohn.md)
+along with [coherence](../../families/focal-psi-spaces/values/coherent.md)
+and a [focal point](../../families/focal-psi-spaces/values/has-focal-point.md).

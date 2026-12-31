@@ -7320,6 +7320,7 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Spaces.RootedPsi
 public import TopologyByExample.Theorems.AlphaWeakClosureContact
 public import TopologyByExample.Theorems.AlphaWeakClosureTests
 public import TopologyByExample.Theorems.AlphaWeakClosureSelection

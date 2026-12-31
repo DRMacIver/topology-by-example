@@ -5621,6 +5621,8 @@ parameter spaces of the finite relations are compact and sequential.
 
 `Theorems/AlphaWeakClosure*` tests weak bases on the limits of a countable set. It uses hereditary paracompactness, hereditary collectionwise normality, and the codes of limits in completely normal spaces to recover α₁ or strict Fréchet selection.
 
+`Theorems/UnderSet*` adjoins one point below a prescribed subset. `Theorems/AlphaUnderPsi*` and `Spaces/RootedPsi` represent all five local α-properties by a separable compact coherent weakly first countable Fréchet space with a focal point. The tree and the labelled family give the two lower gaps in ZFC and the matrices give the upper gaps under CH.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
