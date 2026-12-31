@@ -5387,6 +5387,11 @@ punctures each suffice. `Theorems/SequentialFanLocal` and
 `Theorems/SequentialFanCharts` transfer the result through open charts
 and closed separable subspaces.
 
+`Theorems/AlphaOneWeakSmall` and its dependencies give a weak base
+criterion at the point at infinity, derive countable extent, and use
+hemicompactness and compact covering games to control all five alpha
+properties of the one-point compactification.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
