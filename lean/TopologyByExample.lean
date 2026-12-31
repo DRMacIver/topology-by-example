@@ -7320,6 +7320,7 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.LocalCompactWeight
 public import TopologyByExample.Theorems.ChoquetGroupType
 public import TopologyByExample.Theorems.SequentialFanNetwork
 public import TopologyByExample.Theorems.AlphaOneStagesBounds

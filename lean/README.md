@@ -5424,6 +5424,10 @@ space with countable fan tightness a σ-locally finite network and
 meta-Lindelöfness suffice for the Fréchet property under preregularity
 or local Hausdorffness.
 
+In `Theorems/LocalCompactWeight`, the ccc weight bound for compact
+Hausdorff spaces omitting βℕ extends to preregular spaces with compact
+neighbourhoods by passing to the Hausdorff quotient and compactifying.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
