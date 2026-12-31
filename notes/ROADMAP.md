@@ -33,10 +33,13 @@ The first two items below are proved. The third is open.
    works uniformly over generics even at countable cofinality. For Cichoń's maximum,
    [each sufficiently late rectangle](../lean/TopologyByExample/Forcing/Cichon/Preparation/FamilySlot.lean)
    has a slot for the family of names, chosen before the generic assignment.
-3. **What a search for models can use.** Index each constructor by its hypotheses on the ground, its named witnesses,
-   its preservation results, the hypotheses at limits, and any dense set or symmetry proof. Dense homogeneity rules out
-   two profiles over the same ground, and signed conditions about one witness can be tested by a joint meet on one run.
-   A good test is to hide one recipe, reconstruct its profile from shorter constructors, and let Lean check the result.
+3. **Searching for forcing models.** The [constructor search](forcing/boolean/search.md) records ground
+   hypotheses, witnesses, preservation, limit arguments and available density and symmetry results.
+   [Coverage](../lean/TopologyByExample/Forcing/UniverseSpectrum/Search/Coverage.lean) proves that the search
+   finds every matching profile among the 101. With the usual Cohen constructor hidden, Lean checks a
+   [four-step reconstruction](../lean/TopologyByExample/Forcing/UniverseSpectrum/Search/Random.lean).
+   The [test for names](../lean/TopologyByExample/Forcing/UniverseSpectrum/Search/Named.lean) uses dense
+   homogeneity to restrict the profiles and a joint Boolean meet to keep the requests on one run.
 
 ## Algebraic topology, 27 December
 

@@ -27,6 +27,7 @@ cofinality `ω₁` with `κ^ω = κ` gives a continuum with larger `ℵ₁`-powe
 
 This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
+The separate step was extracted by Codex under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -58,12 +59,12 @@ theorem holds_random (M : CTM.{u}) (hb : b ↔ ¬ BoundingNumberEqAleph1In M.car
   exact hf.ordinary (mt chIn_implies_dominatingNumberEqAleph1In (hv.dominating.mp rfl)) hp ht
     (randomPoset_not_existsQSetIn M hκ hω h1 hG)
 
-/-- Attach a random extension to *any* large-power recipe with a tree and large covering.
-The new recipe again admits the power collapse. -/
-theorem Raised.random {x : Pattern} (h : x.Raised.{u} false) (hx : x.covering) :
-    (randomResult x.bounding).Raised.{u} false := by
-  apply CTM.Builds.step h
-  rintro M ⟨hc, hv⟩
+/-- A random step over any large-power model with a tree, large covering and `𝔠 = ℵ₂`. -/
+theorem next_random {x : Pattern} (hx : x.covering) (M : CTM.{u})
+    (h : ContinuumEqAleph2In M.carrier ∧ (x.ordinary true false).Holds M.carrier) :
+    M.Next fun N ↦ ContinuumEqAleph2In N.carrier ∧
+      ((randomResult x.bounding).ordinary true false).Holds N.carrier := by
+  obtain ⟨hc, hv⟩ := h
   have hC := hv.largeCovering.mp hx
   have hT : ExistsBinarySouslinTreeIn M.carrier :=
     not_not.mp fun ht ↦ Bool.false_ne_true (hv.souslinHypothesis.mpr ht)
@@ -77,6 +78,12 @@ theorem Raised.random {x : Pattern} (h : x.Raised.{u} false) (hx : x.covering) :
   exact ⟨randomAleph2_continuum M hG hc.2,
     holds_random M hv.largeBounding hC aleph2In_mem isOrdinal_aleph2In (omega_subset_alephNatIn 2)
       (fun _ h ↦ h) hG (iff_of_true rfl hp) (iff_of_false Bool.false_ne_true (not_not_intro hT'))⟩
+
+/-- Attach a random extension to *any* large-power recipe with a tree and large covering.
+The new recipe again admits the power collapse. -/
+theorem Raised.random {x : Pattern} (h : x.Raised.{u} false) (hx : x.covering) :
+    (randomResult x.bounding).Raised.{u} false :=
+  CTM.Builds.step h (next_random hx)
 
 /-- With a ground ensuring Souslin's hypothesis, varying the number of random reals
 changes the power while keeping the other entries. -/

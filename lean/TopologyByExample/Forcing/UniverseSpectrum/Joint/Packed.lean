@@ -12,7 +12,7 @@ public import TopologyByExample.Forcing.UniverseSpectrum.Spectrum.Lottery
 # One Boolean forcing for all profiles and the joint witnesses
 
 Over a ground satisfying GCH and diamond, `Lottery.pack_recipes` gives a single Boolean forcing
-whose possible profiles are precisely those in `profiles`. For each of the nineteen joint
+whose possible profiles are precisely those in `profiles`. For each of the twenty joint
 requirements it also has an outcome which satisfies the whole requirement, not only its profile.
 
 This file was written by Gemini (Google's AI model) working under the direction of
@@ -28,7 +28,7 @@ universe u
 open UniverseProfile
 
 /-- One Boolean forcing over any `Signed.Ground` has exactly the realised profiles as its possible
-outcomes and also has an outcome for each of the nineteen joint requirements. -/
+outcomes and also has an outcome for each of the twenty joint requirements. -/
 theorem packed_spectrum {M : CTM.{u}} (hM : Ground M) :
     ∃ P : ForcingPoset M.carrier,
       Spectrum P.booleanPoset profiles ∧

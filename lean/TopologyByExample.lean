@@ -1093,6 +1093,7 @@ public import TopologyByExample.Forcing.Cohen.AlephOmega
 public import TopologyByExample.Forcing.Cohen.AlephTwo
 public import TopologyByExample.Forcing.Cohen.AlephTwoModel
 public import TopologyByExample.Forcing.Cohen.CCC
+public import TopologyByExample.Forcing.Cohen.Homogeneity
 public import TopologyByExample.Forcing.Cohen.NotCH
 public import TopologyByExample.Forcing.Cohen.Poset
 public import TopologyByExample.Forcing.Cohen.Power
@@ -3741,6 +3742,13 @@ public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Random
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Special
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Table
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Tagged
+public import TopologyByExample.Forcing.UniverseSpectrum.Search.Additional
+public import TopologyByExample.Forcing.UniverseSpectrum.Search.Basic
+public import TopologyByExample.Forcing.UniverseSpectrum.Search.Constructors
+public import TopologyByExample.Forcing.UniverseSpectrum.Search.Coverage
+public import TopologyByExample.Forcing.UniverseSpectrum.Search.Named
+public import TopologyByExample.Forcing.UniverseSpectrum.Search.Random
+public import TopologyByExample.Forcing.UniverseSpectrum.Search.Signed
 public import TopologyByExample.Forcing.UniverseSpectrum.Spectrum.Homogeneity
 public import TopologyByExample.Forcing.UniverseSpectrum.Spectrum.Lottery
 public import TopologyByExample.Forcing.UniverseSpectrum.Spectrum.Questions
