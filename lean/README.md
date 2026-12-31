@@ -5405,6 +5405,12 @@ type, and transfers strong fan tightness from compact subspaces.
 of countable spread. `Theorems/SequentialNormalQuotient` obtains
 Fréchet selection and closed refinements via the Kolmogorov quotient.
 
+`Theorems/CompactSequenceBeta` excludes copies of βℕ by transferring
+subsequence selection to compact Hausdorff subspaces. This works in
+k₂-Hausdorff spaces for Rothberger selection, pseudoradiality or
+sequential compactness. `Theorems/CompactTraceSequential` proves
+sequentiality of KC k₁-spaces with discrete layers or the Δ property.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
