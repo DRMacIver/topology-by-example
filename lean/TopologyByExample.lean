@@ -7320,6 +7320,11 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.AlphaProductsFeatherCovers
+public import TopologyByExample.Theorems.AlphaProductsFeatherEvaluation
+public import TopologyByExample.Theorems.AlphaProductsFeatherFinite
+public import TopologyByExample.Theorems.AlphaProductsFeatherOrbits
+public import TopologyByExample.Theorems.AlphaProductsFeatherSeparable
 public import TopologyByExample.Theorems.AlphaCrossedCompact
 public import TopologyByExample.Theorems.AlphaTwoLargeRules
 public import TopologyByExample.Theorems.AlphaProductsSelection

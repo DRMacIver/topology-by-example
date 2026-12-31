@@ -5456,6 +5456,12 @@ The two compactifications in `Theorems/AlphaCrossedCompact` give a
 separable compact Hausdorff Fréchet α₄ space whose square and countable
 power are sequential but fail both the Fréchet property and α₄.
 
+In `Theorems/AlphaProductsFeather*`, groups of pointwise countable
+type are paracompact. Further consequences include the k-Lindelöf
+property of Čech-complete Lindelöf spaces and local finiteness of
+weakly locally compact preregular spaces with open orbits and
+commuting homeomorphisms.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
