@@ -6,10 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CompleteProperties
-public import TopologyByExample.Theorems.AlphaProperties
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-import all TopologyByExample.Theorems.AlphaThreeSelection
-import all TopologyByExample.Operators.AlphaTransfers
+public import TopologyByExample.Theorems.AlphaOnePointFilters
 import Mathlib.Topology.UniformSpace.Cauchy
 
 /-!
@@ -26,7 +23,7 @@ of David R. MacIver.
 
 public section
 
-open Set Filter Topology TopologicalSpace OnePoint
+open Set Filter Topology TopologicalSpace
 
 namespace TopologyByExample.Alpha
 
@@ -62,70 +59,20 @@ private theorem uniform_filter [UniformSpace X] {p : Ultrafilter X}
   obtain ⟨y, hy, hxy⟩ := mem_iUnion₂.mp (hcov ⟨hx.1, hxk⟩)
   exact mem_iInter₂.mp hx.2 y hy hxy
 
-/-- The trace of an ultrafilter at infinity is not Cauchy, since otherwise
-it would converge to a point having a compact neighbourhood. -/
-private theorem filter_at_infinity [UniformSpace X] [CompleteSpace X]
-    [WeaklyLocallyCompactSpace X] {p : Ultrafilter (OnePoint X)}
-    (hp : (p : Filter (OnePoint X)) ≤ 𝓝 ∞) (hr : range ((↑) : X → OnePoint X) ∈ p)
-    {C : Set (OnePoint X)} (hc : C.Countable) (hpc : C ∈ p) :
-    ∃ f : Filter (OnePoint X), f.IsCountablyGenerated ∧ (p : Filter (OnePoint X)) ≤ f ∧
-      f ≤ 𝓝 ∞ := by
-  let j := ((↑) : X → OnePoint X)
-  let q := p.comap coe_injective hr
-  have hn : ¬ Cauchy (q : Filter X) := by
-    intro h
-    obtain ⟨x, hx⟩ := cauchy_iff_exists_le_nhds.mp h
-    obtain ⟨K, hk, hkn⟩ := exists_compact_mem_nhds x
-    have hm : closure K ∈ q := hx (mem_of_superset hkn subset_closure)
-    exact ultrafilter_le_nhds_infty.mp hp _ isClosed_closure hk.closure
-      ((p.mem_comap coe_injective hr).mp hm)
-  have hqc : j ⁻¹' C ∈ q := preimage_mem_comap hpc
-  obtain ⟨f, hf, hqf, hfi⟩ := uniform_filter hn (hc.preimage coe_injective) hqc
-  refine ⟨map j f, inferInstance, ?_, tendsto_coe_infty.mono_left hfi⟩
-  rw [← map_comap_of_mem (show range j ∈ (p : Filter (OnePoint X)) from hr)]
-  exact map_mono hqf
-
-/-- A witness to the third α-property gives a countably generated filter
-meeting the same rows infinitely. -/
-private theorem filter_of_selection [TopologicalSpace X] {x : X} {s : ℕ → Set X}
-    {A : Set X} (hc : A.Countable) (ha : Converges x A) (hk : Captures s A .three) :
-    ∃ f : Filter X, f.IsCountablyGenerated ∧ f ≤ 𝓝 x ∧
-      ∀ P ∈ f, ∀ j : ℕ, ∃ n > j, (s n ∩ P).Infinite := by
-  have : Countable A := hc.to_subtype
-  let f := map (Subtype.val : A → X) cofinite
-  refine ⟨f, inferInstance, ?_, ?_⟩
-  · intro W hw
-    apply mem_cofinite.mpr
-    exact ((ha W hw).preimage Subtype.val_injective.injOn).subset fun a h ↦ ⟨a.property, h⟩
-  intro P hP j
-  have hfin : (A \ P).Finite := by
-    have ht : ((Subtype.val : A → X) ⁻¹' P)ᶜ.Finite := mem_cofinite.mp hP
-    exact (ht.image Subtype.val).subset fun y hy ↦ ⟨⟨y, hy.1⟩, hy.2, rfl⟩
-  have hmany : {n | (s n ∩ A).Infinite}.Infinite := hk
-  obtain ⟨n, hn, hj⟩ := hmany.exists_gt j
-  exact ⟨n, hj, (hn.inter_of_finite_sdiff (t := P)
-    (hfin.subset (sdiff_subset_sdiff_left inter_subset_right))).mono
-      (inter_subset_inter_left _ inter_subset_left)⟩
-
 /-- Dieudonné completeness and weak local compactness suffice for preservation
 of the third α-property under one-point compactification. -/
 theorem three_onePoint_dieudonne [t : TopologicalSpace X] [DieudonneCompleteSpace X]
     [WeaklyLocallyCompactSpace X] [h : Space .three X] : Space .three (OnePoint X) := by
   obtain ⟨u, he, hu⟩ := DieudonneCompleteSpace.out (X := X)
   subst t
-  apply three_of_row_filters
-  intro x s hs
-  cases x with
-  | coe x =>
-    obtain ⟨A, -, hc, -, ha, hk⟩ := amalgamate OnePoint.isOpenEmbedding_coe h x s hs
-      (fun he ↦ nomatch he)
-    exact filter_of_selection hc ha hk
-  | infty =>
-    have hv (n : ℕ) : (s n \ range ((↑) : X → OnePoint X)).Finite :=
-      (finite_singleton _).subset fun _ hy ↦ OnePoint.notMem_range_coe_iff.mp hy.2
-    obtain ⟨p, hp, hc, hr, hit⟩ := row_ultrafilter hs hv
-    obtain ⟨f, hf, hpf, hfx⟩ := filter_at_infinity hp hr (countable_iUnion fun n ↦
-      (hs n).1) hc
-    exact ⟨f, hf, hfx, fun P hP ↦ hit P (hpf hP)⟩
+  apply three_onePoint_of_filter
+  intro q hq C hpc hc
+  apply uniform_filter _ hc hpc
+  intro h
+  obtain ⟨x, hx⟩ := cauchy_iff_exists_le_nhds.mp h
+  obtain ⟨K, hk, hkn⟩ := exists_compact_mem_nhds x
+  have hm : closure K ∈ q := hx (mem_of_superset hkn subset_closure)
+  exact Ultrafilter.compl_mem_iff_notMem.mp
+    (hasBasis_coclosedCompact.ge_iff.mp hq _ ⟨isClosed_closure, hk.closure⟩) hm
 
 end TopologyByExample.Alpha
