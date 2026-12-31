@@ -1,16 +1,32 @@
-# Frontier Questions 1.0.0
+# Frontier Questions experiment (retired)
+
+The proposed evaluation was abandoned on 31 December 2026. The unreleased
+archive, its manifest and its site page have been removed. There is no
+replacement release or pending trial. The [blind trial](audit.md) left
+40 of 120 questions unanswered. The later [pilots](revision.md) informed
+the model and cannot serve as independent validation.
+
+The useful output for the project is the mathematics. See the
+[research notes](../frontier-mathematics/README.md) for constructions,
+proof attempts, corrections and the distinction between informal arguments
+and checked results.
+
+The rest of this directory records the experiment for reproducibility.
+References to an archive or a release describe the historical candidate.
+The instructions below refer to the original inputs and revisions.
+
+## Original design
 
 When does a topological space satisfy several prescribed conditions at once?
 A question gives three to six signed predicates. The same space must
 satisfy all the conditions. A negative sign negates the whole predicate.
 The underlying type can be empty.
 
-This directory documents the choice of 10,000 questions. It contains the
+This directory documents the choice of the initial 10,000 questions. It contains the
 [fitted model](model.md), the [search commands](search.sh), an
 [independent check](crosscheck.py), a [joint test of constructions](images.py)
-and the [validation protocol](validation.md). The archive includes the questions,
-a glossary and Lean propositions. Neither the public archive nor these
-instructions give answers to individual questions.
+and the [validation protocol](validation.md). The trial archive included
+the questions, a glossary and Lean propositions without answers.
 
 ## What counts as a gap
 
@@ -603,7 +619,7 @@ checkout with the same inputs, binary and unpacked bundle. Set
 
 Checking operator paths through discarded candidates requires the
 graph from the search. The full graph check runs before export.
-Compare the SHA-256 of the archive with the digest on the evaluation page.
+The [trial report](audit.md) records the SHA-256 of the historical archive.
 
 To check the printed propositions, build the library at the same revision
 and run the following.

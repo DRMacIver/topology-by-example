@@ -1,4 +1,7 @@
-# Validation protocol for Frontier Questions 1.0.0
+# Historical validation protocol for Frontier Questions
+
+The [experiment ended](README.md) before a fresh evaluation of the
+1,000-question proposal. No further draws are planned.
 
 The selection model predicts whether a reader will leave a question
 unanswered. A reader can propose an incorrect answer. We therefore record

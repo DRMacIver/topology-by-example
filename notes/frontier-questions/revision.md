@@ -1,5 +1,8 @@
 # Revising the Frontier Questions selection
 
+This is a record of an [abandoned proposal](README.md). The smaller
+selection was never released or evaluated on a fresh trial.
+
 In the [first prerelease trial](https://github.com/DRMacIver/topology-by-example/blob/065cdcfc7b7d1d745c8bceaf2c7705445edca91f/notes/frontier-questions/audit.md)
 the model predicted that readers would leave 57.6% of the sample unanswered.
 They left 40 of 120 unanswered (33.3%). Predictions were too high in
