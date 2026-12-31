@@ -5271,6 +5271,13 @@ compactifications of Ψ-spaces on a countable ground set.
 `Spaces/CompactPsiSliceFacts` gives a separable compact Hausdorff
 Fréchet–Urysohn example of rank at most three satisfying α₄ but failing α₃.
 
+The `Spaces/AlphaTwoLeading` modules transfer local α-properties to
+dense subspaces of countable regular paratopological groups. The
+leading index construction follows Deklan Webster's example for
+TBE-OP-4190. The examples labelled by increasing words and by the
+zero-labelled family give Fréchet–Urysohn groups in the last two
+gaps. The former is bisequential and answers TBE-OP-1996 in ZFC.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

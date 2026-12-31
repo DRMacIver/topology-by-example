@@ -7317,6 +7317,10 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Spaces.AlphaTwoLeadingHalf
+public import TopologyByExample.Spaces.AlphaTwoLeadingSlice
+public import TopologyByExample.Spaces.AlphaTwoLeadingTest
+public import TopologyByExample.Spaces.AlphaTwoLeadingTree
 public import TopologyByExample.Theorems.HittingPrinciples
 public import TopologyByExample.Theorems.AlphaHitting
 public import TopologyByExample.Theorems.PairAlphaCopies
