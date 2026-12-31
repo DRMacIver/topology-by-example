@@ -148,7 +148,7 @@ private def verify (verified : IO.Ref (Std.HashSet Name)) (c : Claim) (xs : Arra
   let expected ← elabType (← formula c.target)
   let pr ← proofTerm c
   -- Tactic diagnostics and argument suggestions use byte offsets into the
-  -- parsed proof. The same offsets can split a UTF-8 character in the JSON.
+  -- parsed proof, so resolve them with the file map of that text.
   let e ← withTheReader Core.Context ({ · with fileMap := FileMap.ofString c.proof }) do
     let e ← elabTermEnsuringType pr expected
     synthesizeSyntheticMVarsNoPostponing
