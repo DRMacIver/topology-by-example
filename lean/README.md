@@ -5638,6 +5638,13 @@ In `Theorems/QuotientComponentTests`, thin fibres of the Kolmogorov
 quotient allow the separation and open-component tests to apply beyond
 the T₀ case.
 
+The refinement in `Theorems/EscapeCover` and `Theorems/EscapeTorsion`
+uses only countable compactness of singleton closures in a meta-Lindelöf
+space. `Theorems/EscapePointCriteria` applies it with minimal
+specialisations. `Theorems/QuotientSequentialTorsion` uses compact
+Hausdorff tests on coherent R₀ spaces and unique limits in their
+Kolmogorov quotients.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
