@@ -30,7 +30,7 @@ namespace TopologyByExample
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- The preimage of a pseudoradial space by an open embedding is pseudoradial. -/
-theorem RadialMore.Pseudo.of_openEmbedding [h : RadialMore.Pseudo Y] {f : X → Y}
+private theorem pseudo_of_openEmbedding [h : RadialMore.Pseudo Y] {f : X → Y}
     (hf : IsOpenEmbedding f) : RadialMore.Pseudo X := by
   constructor
   intro A ha
@@ -61,7 +61,7 @@ namespace OnePointTests
 
 /-- Pseudoradiality passes back to the ordinary points. -/
 theorem pseudo_of_onePoint [RadialMore.Pseudo (OnePoint X)] : RadialMore.Pseudo X :=
-  RadialMore.Pseudo.of_openEmbedding isOpenEmbedding_coe
+  pseudo_of_openEmbedding isOpenEmbedding_coe
 
 /-- Sequential compactness of the compactification is detected by
 closed compact subsets of the original space. -/
