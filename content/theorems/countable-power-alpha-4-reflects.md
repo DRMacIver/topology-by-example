@@ -20,6 +20,6 @@ $\blacksquare$
 
 ## Notes
 
-When the bounding number equals the continuum the converse
-[can fail](alpha-4-square-failure.md) even for a countable
-Fréchet–Urysohn space.
+The converse [can fail](alpha-4-square-failure.md) even for a
+countable Fréchet–Urysohn space. The countable power in this example
+can also have [countable strong fan tightness](alpha-4-incompatible-fan-zfc.md).

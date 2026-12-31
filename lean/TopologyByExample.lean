@@ -7320,6 +7320,7 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.AlphaCrossedFan
 public import TopologyByExample.Theorems.AlphaProductsFeatherCovers
 public import TopologyByExample.Theorems.AlphaProductsFeatherEvaluation
 public import TopologyByExample.Theorems.AlphaProductsFeatherFinite

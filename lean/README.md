@@ -5462,6 +5462,12 @@ property of Čech-complete Lindelöf spaces and local finiteness of
 weakly locally compact preregular spaces with open orbits and
 commuting homeomorphisms.
 
+The two embeddings in `Theorems/AlphaCrossedEmbedding` and
+`Theorems/AlphaWedgeAxes` put the countable example inside a compact
+Hausdorff sequential space. `Theorems/AlphaCrossedFan` uses this to
+prove countable strong fan tightness of the square and countable
+power in ZFC.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

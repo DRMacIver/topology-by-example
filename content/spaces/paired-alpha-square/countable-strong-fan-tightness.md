@@ -1,8 +1,8 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.Alpha.Crossed.Strong.model_square
-lean_proof: TopologyByExample.Alpha.Crossed.Strong.model_square required_pos_tower_2d_number_2d_continuum
+lean: TopologyByExample.Alpha.Crossed.Labels.fan_square
+lean_proof: TopologyByExample.Alpha.Crossed.Labels.fan_square
 ---
 The map $(x,y)\mapsto(x,y,y,\ldots)$ embeds the square in the
 [countable power](../paired-alpha-power/index.md), with inverse on

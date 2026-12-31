@@ -4,14 +4,13 @@ construction:
   operator: countable-power
   args: [paired-alpha-matrix]
 lean:
-  type: 'ℕ → TopologyByExample.Alpha.Crossed.Joined (TopologyByExample.Alpha.Crossed.Strong.model required_pos_tower_2d_number_2d_continuum)'
-  module: TopologyByExample.Theorems.AlphaProductsStrongPower
+  type: 'ℕ → TopologyByExample.Alpha.Crossed.Joined (TopologyByExample.Alpha.Crossed.Labels.incompatible)'
+  module: TopologyByExample.Theorems.AlphaCrossedFan
 forms:
   subject: the countable power of the matrix with incompatible diagonals
 ---
 ## Definition
 
-Assume [the tower number equals the continuum](../../axioms/tower-number-continuum.md).
 Let $X$ be the specific [matrix with incompatible diagonals](../paired-alpha-matrix/index.md).
 The space is the [countable power](../../operators/countable-power.md)
 $X^{\mathbb N}$ with the product topology.
