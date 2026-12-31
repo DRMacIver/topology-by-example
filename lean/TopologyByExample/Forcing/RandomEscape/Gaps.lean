@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FSRandom.Real
+public import TopologyByExample.Forcing.FSRandom.Coordinate
 public import TopologyByExample.Forcing.Model.FunctionValues
-import Mathlib.Data.Set.Finite.Lattice
-import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CohenSymmetry.Bounds
 import TopologyByExample.Forcing.Definability.Choice
-import TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.Iteration.FiniteSupport.Coordinates
 
 /-!
 # Column gaps from the first bits of iterated random reals
@@ -22,6 +20,8 @@ the first such positions into a family of functions in the extension.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
+The common iteration lemmas were applied by Codex under the direction of
+Vinicius de Oliveira Rodrigues.
 -/
 
 public noncomputable section
@@ -125,16 +125,12 @@ private theorem fresh_position {M : Set ZFSet.{u}} [TransitiveModel M]
       (ZFSet.pair_mem_prod.mpr ⟨ha, ZFSet.pair_mem_prod.mpr ⟨hn, zfNat_mem_omega i⟩⟩)
       (ZFSet.pair_mem_prod.mpr ⟨ha, ZFSet.pair_mem_prod.mpr ⟨hn, zfNat_mem_omega k⟩⟩) h
     exact zfNat_injective (ZFSet.pair_inj.mp (ZFSet.pair_inj.mp he).2).2
-  have hf := IsFiniteIn.finite ((mem_fsDomain aleph2In_mem).mp hp).2.2.2
-  obtain ⟨m, hm⟩ := (hf.preimage hinj.injOn).bddAbove
-  exact ⟨_, zfNat_mem_omega (m + 1), fun h ↦ Nat.not_succ_le_self m
-    (hm (show m + 1 ∈ f ⁻¹' {x | x ∈ dom p} from h))⟩
+  obtain ⟨m, hm⟩ := fsDomain_avoids_tail hinj hp
+  exact ⟨_, zfNat_mem_omega m, hm m le_rfl⟩
 
 private theorem column_hit (M : CTM.{u}) {book bit j a n : ZFSet.{u}}
     (hbm : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
-    (hgood : ∀ β ∈ aleph2In M.carrier,
-      FSStageGood M.carrier β (fsIterLe M.carrier book β) (apply book β))
     (hb : bit ∈ M.carrier)
     (hbit : ZFSet.IsFunc
       (ZFSet.prod (aleph2In M.carrier) (ZFSet.prod ZFSet.omega (zfNat 2)))
@@ -176,7 +172,7 @@ private theorem column_hit (M : CTM.{u}) {book bit j a n : ZFSet.{u}}
     have hdb := ZFSet.pair_mem_prod.mpr ⟨hβ, ZFSet.pair_mem_prod.mpr
       ⟨zfNat_mem_omega 0, zfNat_mem_iff.mpr (show 1 < 2 from by decide)⟩⟩
     have hξ := apply_mem_codomain hbit hdb
-    obtain ⟨hq, hqp, _⟩ := fsIter_insert_fresh_le M hbm hbf hgood hp hβ hξ hfree
+    obtain ⟨hq, hqp, _⟩ := fsIter_insert_fresh_le (book := book) hp hβ hξ hfree
     exact ⟨_, ZFSet.mem_sep.mpr ⟨hq, k, hk, _, hβ, pair_apply_mem_of_isFunc hi.1 hdj, _, hξ,
       pair_apply_mem_of_isFunc hbit hdb, ZFSet.mem_insert _ _⟩, hqp⟩
   obtain ⟨p, hpg, hps⟩ := hG.meets_dense _ (sep_mem_of_definable hd P.P_mem) dense
@@ -203,7 +199,7 @@ theorem gap_sequence (M : CTM.{u}) {book eBook bitIdx j : ZFSet.{u}}
     (hBitSpec : ∀ γ ∈ aleph2In M.carrier, ∀ n ∈ ZFSet.omega, ∀ b ∈ zfNat 2,
       let ξ := apply bitIdx (ZFSet.pair γ (ZFSet.pair n b))
       ξ ∈ aleph1In M.carrier ∧ ξ ≠ ∅ ∧
-        ZFSet.pair ξ (fsRndConstName (fsRndBitTree n b)) ∈ apply eBook γ)
+        ZFSet.pair ξ (fsRndConstName (rndBitTree n b)) ∈ apply eBook γ)
     (hj : j ∈ M.carrier)
     (hi : IsInjection
       (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega ZFSet.omega))
@@ -224,7 +220,7 @@ theorem gap_sequence (M : CTM.{u}) {book eBook bitIdx j : ZFSet.{u}}
   have h₁ : aleph1In M.carrier ∈ E := hsub aleph1In_mem
   obtain ⟨g, hg, hfirst⟩ := gaps_of_hits (hsub aleph2In_mem) h₁ (hsub hj) (hsub hBitM)
     (sUnion_mem (genericSet_mem_genericExtension P hG.toIsFilter))
-    (fun _ ha _ hn ↦ column_hit M hBookM hBookFunc hAllGood hBitM hBitFunc hj hi hG ha hn)
+    (fun _ ha _ hn ↦ column_hit M hBookM hBookFunc hBitM hBitFunc hj hi hG ha hn)
   refine ⟨g, hg, ?_⟩
   intro a ha n hn k hk hzero
   have hgf := (mem_funsIn h₁ omegaFunsIn_mem).mp hg |>.2

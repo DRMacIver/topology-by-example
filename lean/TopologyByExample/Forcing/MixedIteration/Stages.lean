@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.MixedIteration.Basic
-import TopologyByExample.Forcing.FSRandom.Exhaust
 
 /-!
 # Filling families in finite-support iterations

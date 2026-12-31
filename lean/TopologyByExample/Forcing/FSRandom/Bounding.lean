@@ -27,6 +27,8 @@ countable transitive model of the continuum hypothesis.
 
 This file was written by Gemini (Google's AI model), Codex (OpenAI's AI model) and Claude
 (Anthropic's AI model) working under the direction of David R. MacIver.
+The common tree measure was applied by Codex (OpenAI's AI model) under the direction of
+Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public section
@@ -142,11 +144,10 @@ theorem fsRandom_ground_bound (M : CTM.{u})
     fun _ h ↦ h
   obtain ⟨hle, hsur⟩ := fsRandomStageWith_eval_spec M hBookM hBookFunc hβ (hen hβ) hstage K hK
   refine ⟨Q, rfl, rfl, (fsIter_isCCC_iff M hBookM hBookFunc _ hF hgood.1 hc).mp hgood.2 K hK,
-    addsNoUnbounded_of_trees h1N Q.le_subset hΛ hΛS (fun ξ hξ ↦ ⟨?_, ?_, ?_⟩) hle
-      fun T hT hp hm ↦ hsur T hT hp (fsRndMeas_eq_rndMeas T ▸ hm)⟩
+    addsNoUnbounded_of_trees h1N Q.le_subset hΛ hΛS (fun ξ hξ ↦ ⟨?_, ?_, ?_⟩) hle hsur⟩
   · exact fsRndEffTree_mem_ext hsub (trans h2 hβ) hstage.2.2.1 hξ hKN
   · exact fsRndEffTree_isPrunedTree _ _ _
-  · exact fsRndMeas_eq_rndMeas _ ▸ fsRndEffTree_posMeas _ _ _
+  · exact fsRndEffTree_posMeas _ _ _
 
 /-- **The bounding number is `ℵ₁`** in the extension. The functions of the ground model stay
 unbounded, since the successor of an eventual bound cannot itself lie below it. -/

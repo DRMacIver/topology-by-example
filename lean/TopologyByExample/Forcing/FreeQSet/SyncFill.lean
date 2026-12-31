@@ -43,7 +43,7 @@ private theorem decode_iff {l r : ZFSet.{u}} (hl : l ∈ zfNat 2) (hr : r ∈ zf
 private theorem decode_onto (a d : Bool) : ∃ l ∈ zfNat.{u} 2, decode a l = d := by
   have hn : zfNat.{u} 1 ≠ ∅ := fun h ↦ Nat.one_ne_zero (zfNat_injective h)
   by_cases h : a = d
-  · exact ⟨_, zfNat_zero_mem_two, by change decode a ∅ = d; simp [decode, h]⟩
+  · exact ⟨_, zero_mem_two, by simp [decode, h]⟩
   exact ⟨_, zfNat_one_mem_two, by cases a <;> cases d <;> simp_all [decode]⟩
 
 /-- A single assignment on side `i` agrees with all the current assignments. -/

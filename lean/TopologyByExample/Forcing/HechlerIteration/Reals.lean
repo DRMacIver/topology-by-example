@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HechlerIteration.Cond
 public import TopologyByExample.Forcing.HechlerIteration.Ground
-import TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.Iteration.CaptureFamilies
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Sequence.Binary
 

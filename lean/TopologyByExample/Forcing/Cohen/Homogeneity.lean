@@ -115,7 +115,7 @@ private theorem apply_bit (hp : p ∈ (cohenPoset M κ hk).P) (x : ZFSet.{u}) :
   · obtain ⟨-, hs, hf, -⟩ := (mem_cohenPoset_P hk).mp hp
     exact (pair_mem_prod.mp (hs (pair_apply_mem hf hx))).2
   rw [apply_eq_empty_of_notMem_dom hx]
-  exact zfNat_zero_mem_two
+  exact zero_mem_two
 
 include hp hq in
 private theorem swap_bit [DecidableEq ZFSet.{u}] (x : ZFSet.{u}) (hi : i ∈ zfNat 2) :

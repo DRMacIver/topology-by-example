@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 public import TopologyByExample.Forcing.RandomTreeIteration.Step
+import TopologyByExample.Forcing.CantorSpace.Rothberger
 import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.RandomTreeIteration.Runs
 import TopologyByExample.Forcing.SouslinFree.Ground

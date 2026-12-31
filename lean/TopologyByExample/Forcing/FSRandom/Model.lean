@@ -31,6 +31,8 @@ existence theorem (`exists_ctm_finiteSupportRandom`):
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
 Codex (OpenAI's AI model) added the splitting number under the same direction.
+The common tree measure was applied by Codex (OpenAI's AI model) under the direction of
+Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public section
@@ -78,7 +80,7 @@ private theorem fsRandom_prod_succ_no_posMeas (M : CTM.{u}) {book β A A₁ e f 
             (ZFSet.mem_insert_of_mem _ hβ2)) { p | ∃ q ∈ Tpos.P, ZFSet.pair p q ∈ H }) η) ∧
       (∀ Q ∈ (M.extend (fsIterPoset M.carrier book hBookM hBookFunc β
             (ZFSet.mem_insert_of_mem _ hβ2)) (prodPoset_fst_generic hH).1).carrier,
-        rndIsPrunedTree Q → 0 < fsRndMeas Q →
+        rndIsPrunedTree Q → 0 < rndMeas Q →
         ∃ ξ ∈ aleph1In M.carrier,
           fsRndEffTree eβ (genericSet (fsIterPoset M.carrier book hBookM hBookFunc β
             (ZFSet.mem_insert_of_mem _ hβ2)) { p | ∃ q ∈ Tpos.P, ZFSet.pair p q ∈ H }) ξ = Q))
@@ -94,7 +96,7 @@ private theorem fsRandom_prod_succ_no_posMeas (M : CTM.{u}) {book β A A₁ e f 
     (hy₂H : y₂ ∈ H) (hξ₂y₂ : ZFSet.pair ξ₂ y₂ ∈ f) :
     let Pβ := fsIterPoset M.carrier book hBookM hBookFunc β (ZFSet.mem_insert_of_mem _ hβ2)
     let GSet := genericSet Pβ { p | ∃ q ∈ Tpos.P, ZFSet.pair p q ∈ H }
-    fsRndMeas (fsRndEffTree eβ GSet η₁ ∩ fsRndEffTree eβ GSet η₂) = 0 := by
+    rndMeas (fsRndEffTree eβ GSet η₁ ∩ fsRndEffTree eβ GSet η₂) = 0 := by
   let Pβ := fsIterPoset M.carrier book hBookM hBookFunc β (ZFSet.mem_insert_of_mem _ hβ2)
   let Prodβ := prodPoset Pβ Tpos
   have : TransitiveModel M.carrier := M.model
@@ -108,8 +110,8 @@ private theorem fsRandom_prod_succ_no_posMeas (M : CTM.{u}) {book β A A₁ e f 
   have : TransitiveModel MK := (M.extend Pβ hGβ).model
   have hSubK : M.carrier ⊆ MK := subset_genericExtension Pβ hGβ.toIsFilter.one_mem
   have hGSetMK : GSet ∈ MK := genericSet_mem_genericExtension Pβ hGβ.toIsFilter
-  have hPos : 0 < fsRndMeas (fsRndEffTree eβ GSet η₁ ∩ fsRndEffTree eβ GSet η₂) :=
-    lt_of_le_of_ne (fsRndMeas_eq_rndMeas _ ▸ rndMeas_nonneg _) (Ne.symm hne0)
+  have hPos : 0 < rndMeas (fsRndEffTree eβ GSet η₁ ∩ fsRndEffTree eβ GSet η₂) :=
+    lt_of_le_of_ne (rndMeas_nonneg _) (Ne.symm hne0)
   have hITree : rndIsTree (fsRndEffTree eβ GSet η₁ ∩ fsRndEffTree eβ GSet η₂) :=
     rndIsTree_inter (fsRndEffTree_isPrunedTree eβ GSet η₁).1
       (fsRndEffTree_isPrunedTree eβ GSet η₂).1
@@ -117,10 +119,9 @@ private theorem fsRandom_prod_succ_no_posMeas (M : CTM.{u}) {book β A A₁ e f 
   have hQMK : Q ∈ MK := rndPrune_mem (TransitiveModel.inter_mem
     (fsRndEffTree_mem_ext hSubK hβM heβFunc hη₁1 hGSetMK)
     (fsRndEffTree_mem_ext hSubK hβM heβFunc hη₂1 hGSetMK))
-  have hQPr : rndIsPrunedTree Q := rndPrune_isPrunedTree_of_pos hITree
-    (fsRndMeas_eq_rndMeas _ ▸ hPos)
-  have hQPos : 0 < fsRndMeas Q := by
-    rw [fsRndMeas_eq_rndMeas, rndMeas_rndPrune hITree]; exact fsRndMeas_eq_rndMeas _ ▸ hPos
+  have hQPr : rndIsPrunedTree Q := rndPrune_isPrunedTree_of_pos hITree hPos
+  have hQPos : 0 < rndMeas Q := by
+    rw [rndMeas_rndPrune hITree]; exact hPos
   obtain ⟨hRel, hSurj⟩ := hEvalAt
   obtain ⟨ζ, hζ1, hζEq⟩ := hSurj Q hQMK hQPr hQPos
   have hζ1' := (hRel ζ hζ1 η₁ hη₁1).mpr
@@ -290,7 +291,7 @@ private theorem fsRandom_prod_succ_bounded (M : CTM.{u}) {book β A A₁ e f : Z
       (TransitiveModel.prod_mem hSHMH (hSubH h1M))
   have hNoPosMeas : ∀ ξ₁ ∈ SH, ∀ ξ₂ ∈ SH, ξ₁ ≠ ξ₂ → ∀ η₁ η₂,
       ZFSet.pair ξ₁ η₁ ∈ mapEta → ZFSet.pair ξ₂ η₂ ∈ mapEta →
-      fsRndMeas (fsRndEffTree eβ GSet η₁ ∩ fsRndEffTree eβ GSet η₂) = 0 := by
+      rndMeas (fsRndEffTree eβ GSet η₁ ∩ fsRndEffTree eβ GSet η₂) = 0 := by
     intro ξ₁ hξ₁SH ξ₂ hξ₂SH hne η₁ η₂ h1 h2
     obtain ⟨_, _, _, _, hη₁1, hp1, p₁, hp₁P, t₁, ht₁T, hξ₁e, hβη₁⟩ := ZFSet.mem_sep.mp h1
     obtain ⟨_, _, _, _, hη₂1, hp2, p₂, hp₂P, t₂, ht₂T, hξ₂e, hβη₂⟩ := ZFSet.mem_sep.mp h2

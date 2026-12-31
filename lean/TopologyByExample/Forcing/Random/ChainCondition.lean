@@ -233,18 +233,6 @@ theorem rnd_no_k_plus_2_antichain {κ : ZFSet.{u}} (hκM : κ ∈ M) (hωκ : ZF
     linarith
   linarith
 
-/-- A tree `T` has measure at least `1 / (k + 1)` if and only if the `n`-th level of the full binary
-tree embeds in `k + 1` copies of the `n`-th level of `T`, for all `n`. -/
-theorem le_rndMeas_iff_hasInjectionIn {T : ZFSet.{u}} (hT : T ∈ M) (k : ℕ) :
-    (1 : ℝ) / ((k : ℝ) + 1) ≤ rndMeas T ↔ ∀ n ∈ ZFSet.omega.{u}, HasInjectionIn M (rndLevel n)
-      (ZFSet.prod (insert (zfNat k) (zfNat k)) (T ∩ rndLevel n)) := by
-  rw [le_rndMeas_iff, forall_mem_omega]
-  refine forall_congr' fun n ↦ ?_
-  rw [show insert (zfNat.{u} k) (zfNat k) = zfNat (k + 1) from rfl, rnd_level_inj_iff hT k n,
-    rndDensity, div_le_div_iff₀ (by positivity) (by positivity), ← Nat.cast_le (α := ℝ)]
-  push_cast
-  constructor <;> intro h <;> linarith
-
 /-- Random forcing has property (K). -/
 theorem randomPoset_hasPropertyK {κ : ZFSet.{u}} (hκM : κ ∈ M) (hωκ : ZFSet.omega.{u} ⊆ κ) :
     HasPropertyKIn M (randomPoset M κ hκM hωκ) := by

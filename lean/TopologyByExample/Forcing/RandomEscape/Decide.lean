@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RandomEscape.Bits
+import TopologyByExample.Forcing.FSRandom.Coordinate
 
 /-!
 # Deciding the first bit at a coordinate

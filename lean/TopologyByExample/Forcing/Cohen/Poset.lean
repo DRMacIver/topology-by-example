@@ -24,15 +24,6 @@ namespace TopologyByExample.Forcing
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-theorem zfNat_two_mem : zfNat.{u} 2 ∈ M :=
-  TransitiveModel.trans TransitiveModel.omega_mem (zfNat_mem_omega 2)
-
-theorem zfNat_zero_mem_two : zfNat.{u} 0 ∈ zfNat.{u} 2 :=
-  zfNat_mem_iff.mpr (by omega)
-
-theorem zfNat_one_mem_two : zfNat.{u} 1 ∈ zfNat.{u} 2 :=
-  zfNat_mem_iff.mpr (by omega)
-
 /-- The Cohen forcing poset `Add(ω, κ)` in `M`: finite partial functions `κ × ω ⇀ 2`, ordered
 by reverse inclusion (`p ≤ q ↔ q ⊆ p`) with top element `∅`. -/
 def cohenPoset (M : Set ZFSet.{u}) [TransitiveModel M] (κ : ZFSet.{u}) (hκM : κ ∈ M) :

@@ -18,6 +18,8 @@ Its sections recover the whole family in the earlier model, even when some membe
 of that family are new subsets of a ground set.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+The pointwise corollary from `FSRandom.Cichon` was moved here by Codex working under the
+direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -130,3 +132,26 @@ theorem countableSupport_family {V : CTM.{u}} (S : CSIterSpec V (aleph2In V.carr
   exact ⟨β, hβ, hrec (V.extend _ hk).carrier (subset_genericExtension _ hk.one_mem) he'⟩
 
 end TopologyByExample.Forcing.StageCapture
+
+namespace TopologyByExample.Forcing
+
+/-- Every member of a small family of subsets of a small ground set belongs to one stage.
+The stronger `StageCapture.finiteSupport_family` also puts the family itself in that model. -/
+theorem fsIter_aleph1_subset_stage (M : CTM.{u}) {book B A : ZFSet.{u}}
+    (hBookM : book ∈ M.carrier)
+    (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
+    (hBM : B ∈ M.carrier) (hBInj : HasInjectionIn M.carrier B (aleph1In M.carrier))
+    {G : Set ZFSet.{u}}
+    (hG : IsGeneric (fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier)
+      (ZFSet.mem_insert _ _)) G)
+    (hAMG : A ∈ (M.extend _ hG).carrier)
+    (hASub : A ⊆ TransitiveModel.powersetIn (M.extend _ hG).carrier B)
+    (hAInj : HasInjectionIn (M.extend _ hG).carrier A (aleph1In (M.extend _ hG).carrier)) :
+    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, ∀ X ∈ A,
+      X ∈ (M.extend _ (fsIter_generic_restrict hBookM hBookFunc (ZFSet.mem_insert _ _)
+        (ZFSet.mem_insert_of_mem _ hα) (isOrdinal_aleph2In.isTransitive _ hα) hG)).carrier := by
+  obtain ⟨α, hα, hA⟩ := StageCapture.finiteSupport_family hBookM hBookFunc hG hBM hBInj
+    hAMG hASub hAInj
+  exact ⟨α, hα, fun _ h ↦ TransitiveModel.trans hA h⟩
+
+end TopologyByExample.Forcing

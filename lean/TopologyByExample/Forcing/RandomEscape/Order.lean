@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomEscape.Evaluation
 public import TopologyByExample.Forcing.RandomEscape.Total
+import TopologyByExample.Forcing.FSRandom.TreeSpec
 import TopologyByExample.Forcing.RandomEscape.Transfer
 
 /-!

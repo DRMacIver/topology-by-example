@@ -64,7 +64,7 @@ theorem Meet.continuum (h : Meet N) : ContinuumGtAleph2In N := by
         · rw [dom_insert_pair]
           exact isFiniteIn_insert hu (dom_mem hpm) hpd
       by_cases han : n ∈ a
-      · have hq := add _ zfNat_zero_mem_two
+      · have hq := add _ zero_mem_two
         exact ⟨_, hq, ⟨n, hn, Or.inl ⟨han, ZFSet.mem_insert _ _⟩⟩,
           (cohenPoset_le_iff hW).mpr ⟨hq, hp, fun _ h ↦ ZFSet.mem_insert_of_mem _ h⟩⟩
       have hq := add _ zfNat_one_mem_two

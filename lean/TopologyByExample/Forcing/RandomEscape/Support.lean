@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FSRandom.TreeSpec
+public import TopologyByExample.Forcing.FSRandom.Names
 public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.AddOmegaTwo.Closed
 import TopologyByExample.Forcing.CohenSymmetry.Sequence

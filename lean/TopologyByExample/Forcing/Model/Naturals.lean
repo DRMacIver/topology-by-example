@@ -148,4 +148,10 @@ theorem mem_zfNat_two_iff {b : ZFSet.{u}} : b ∈ zfNat.{u} 2 ↔ b = ∅ ∨ b 
 theorem zero_mem_two : (∅ : ZFSet.{u}) ∈ zfNat.{u} 2 :=
   mem_zfNat_two_iff.mpr (.inl rfl)
 
+theorem zfNat_one_mem_two : zfNat.{u} 1 ∈ zfNat.{u} 2 :=
+  mem_zfNat_two_iff.mpr (.inr rfl)
+
+theorem zfNat_two_mem {M : Set ZFSet.{u}} [TransitiveModel M] : zfNat.{u} 2 ∈ M :=
+  TransitiveModel.trans TransitiveModel.omega_mem (zfNat_mem_omega 2)
+
 end TopologyByExample.Forcing

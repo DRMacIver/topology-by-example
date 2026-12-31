@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -19,6 +19,8 @@ Sierpiński set gives `cov(ℳ) = ℵ₁`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
+Codex (OpenAI's AI model) simplified the level count
+under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -464,23 +466,11 @@ private theorem xorRothTree_density {π y : ZFSet.{u}}
   have hComplSub : Finset.univ \ L ⊆ Kn.biUnion Bad := by
     intro f hf
     have hfNotL : f ∉ L := (Finset.mem_sdiff.mp hf).2
-    have hBin : rndOfFinBool.{u} f ∈ rndBinSeqs.{u} :=
-      mem_finSeqs.mpr ⟨zfNat n, zfNat_mem_omega n, rndOfFinBool_isFunc f⟩
+    have hBin := rndOfFinBool_mem_binSeqs.{u} f
     have hDomF : dom (rndOfFinBool.{u} f) = zfNat.{u} n :=
       dom_eq_of_isFunc (rndOfFinBool_isFunc f)
-    have hEqSep : rndOfFinBool.{u} f = ZFSet.sep (fun pr => ∃ i : Fin n,
-        pr = ZFSet.pair (zfNat.{u} i.val) (if f i then zfNat.{u} 1 else ∅))
-        (ZFSet.prod (zfNat.{u} n) (zfNat.{u} 2)) := by
-      apply ZFSet.ext; intro pr; rw [ZFSet.mem_sep]; constructor
-      · intro hpr
-        obtain ⟨a, _, b, _, rfl⟩ := ZFSet.mem_prod.mp ((rndOfFinBool_isFunc f).1 hpr)
-        obtain ⟨i, rfl, rfl⟩ := (pair_mem_rndOfFinBool_iff f _ _).mp hpr
-        refine ⟨ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_iff.mpr i.isLt, ?_⟩, i, rfl⟩
-        cases f i <;> [exact zero_mem_two; exact zfNat_mem_iff.mpr (by omega)]
-      · rintro ⟨_, i, rfl⟩
-        exact (pair_mem_rndOfFinBool_iff f _ _).mpr ⟨i, rfl, rfl⟩
-    have hNotInTree : rndOfFinBool.{u} f ∉ xorRothTree π y (zfNat.{u} k) := fun hIn =>
-      hfNotL (Finset.mem_filter.mpr ⟨Finset.mem_univ f, hEqSep ▸ hIn⟩)
+    have hNotInTree : rndOfFinBool.{u} f ∉ xorRothTree π y (zfNat.{u} k) :=
+      fun hIn ↦ hfNotL (mem_rndLevelSet.mpr hIn)
     have hNotCond : ¬ (∀ m ∈ ZFSet.omega.{u}, zfNat.{u} k ⊆ m →
         (∀ j ∈ insert (insert m m) (insert m m),
           ∃ a ∈ dom (rndOfFinBool.{u} f), ZFSet.pair (ZFSet.pair m j) a ∈ π) →

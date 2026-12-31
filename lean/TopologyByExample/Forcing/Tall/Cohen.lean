@@ -120,7 +120,7 @@ private theorem split_of_cohen (hs : K ⊆ N) {H : ZFSet.{u}} (hH : H ∈ N)
     ⟨fun _ h ↦ hy.1 (ZFSet.mem_sdiff.mp h).1, fun n hn ↦ ?_⟩⟩
   · obtain ⟨m, hm, hnm, hit⟩ := key n _ hn zfNat_one_mem_two
     exact ⟨m, ZFSet.mem_inter.mpr ⟨hm, ZFSet.mem_sep.mpr ⟨hy.1 hm, hit⟩⟩, hnm⟩
-  · obtain ⟨m, hm, hnm, p, hp, h₀⟩ := key n _ hn zfNat_zero_mem_two
+  · obtain ⟨m, hm, hnm, p, hp, h₀⟩ := key n _ hn zero_mem_two
     refine ⟨m, ZFSet.mem_sdiff.mpr ⟨hm, fun h ↦ ?_⟩, hnm⟩
     obtain ⟨-, q, hq, h₁⟩ := ZFSet.mem_sep.mp h
     obtain ⟨r, hr, hrp, hrq⟩ := hdir p hp q hq

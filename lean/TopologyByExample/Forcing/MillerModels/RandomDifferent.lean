@@ -8,7 +8,8 @@ module
 public import TopologyByExample.Forcing.MillerModels.EventuallyDifferent
 public import TopologyByExample.Forcing.RandomEscape.Decide
 public import TopologyByExample.Forcing.RandomEscape.Evaluation
-import TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.FSRandom.Real
+import TopologyByExample.Forcing.Iteration.CaptureFamilies
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SplittingCompacta.Random
 

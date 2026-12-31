@@ -108,7 +108,7 @@ theorem separate (hp : p ∈ (poset hk).P) (hi : i ∈ κ) (hj : j ∈ κ) (hne 
     rintro _ ⟨n, rfl⟩
     exact or_iff_not_imp_left.mpr (h _ (zfNat_mem_omega n))
   obtain ⟨r, hr, hrp, hri, hbit, he⟩ := extend_bit hp hi hn zfNat_one_mem_two hni
-  obtain ⟨q, hq, hqr, hqj, hbit', -⟩ := extend_bit hr hj hn zfNat_zero_mem_two
+  obtain ⟨q, hq, hqr, hqj, hbit', -⟩ := extend_bit hr hj hn zero_mem_two
     (by rw [he j hne.symm]; exact hnj)
   exact ⟨q, hq, hqr.trans hrp, n, hn, Bit.mono ⟨hri, hbit⟩ hqr, hqj, hbit'⟩
 

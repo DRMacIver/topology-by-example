@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.RandomSplitting.CodingBook
 public import TopologyByExample.Forcing.RandomSplitting.Separate
 public import TopologyByExample.Forcing.Sequence.Binary
-import TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.Iteration.CaptureFamilies
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.ProperModels.LimitStages
 import TopologyByExample.Forcing.QSetIteration.Ground

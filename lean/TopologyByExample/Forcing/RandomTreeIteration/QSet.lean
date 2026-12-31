@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.RandomTreeIteration.Runs
 public import TopologyByExample.Forcing.Sequence.Binary
 public import TopologyByExample.Forcing.TightnessKept.Steps
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.CohenGround
+import TopologyByExample.Forcing.Iteration.FiniteSupport.SouslinTree
 import TopologyByExample.Forcing.MartinAxiom.CentredColours
 import TopologyByExample.Forcing.RandomTreeIteration.Model
 

@@ -10,7 +10,8 @@ public import TopologyByExample.Forcing.Examples.StemForcing.Model
 public import TopologyByExample.Forcing.RandomExtension.Model
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Extension.ProductComm
-import TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.Iteration.CaptureFamilies
+import TopologyByExample.Forcing.Iteration.FiniteSupport.Coordinates
 import TopologyByExample.Forcing.MartinAxiom.CentredModel
 import TopologyByExample.Forcing.Model.Naturals
 import TopologyByExample.Forcing.RandomExtension.Bounding
@@ -27,6 +28,8 @@ one of Martin's axiom for σ-centred posets and one given by a finite-support it
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver. The proof of `exists_ctm_souslin_predicts` is adapted from
 `Forcing/Examples/StemForcing/Model.lean`, written by Gemini (Google's AI model).
+The common iteration lemmas were applied by Codex (OpenAI's AI model) under the direction of
+Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -239,7 +242,7 @@ private theorem exists_guess (M : CTM.{u}) {book α s c : ZFSet.{u}} (hb : book 
       exact hiξ
   have hrP : r ∈ fsDomain M.carrier (aleph2In M.carrier) := hG.subset hr
   have hrα := (fsIter_stage_filter_basic M hb hbf hα (hgood α hα) hG).2.2.2.2.2 r hr
-  obtain ⟨L, hL⟩ := fsRandom_exists_bound_dom_seq hlt hrP
+  obtain ⟨L, hL⟩ := fsDomain_avoids_increasing hlt hrP
   let n := max N L
   have hz : ZFSet.pair (zfNat.{u} n) (zfNat (a n)) ∈ ZFSet.prod W W :=
     ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega _, zfNat_mem_omega _⟩
@@ -254,7 +257,7 @@ private theorem exists_guess (M : CTM.{u}) {book α s c : ZFSet.{u}} (hb : book 
     · exact ZFSet.mem_irrefl _ (hsub n (ZFSet.pair_mem_prod.mp
         (((mem_fsDomain (TransitiveModel.trans aleph2In_mem hα)).mp hv.2).2.1 hy)).1)
     · exact hL n (le_max_right _ _) (mem_dom.mpr ⟨y, (ZFSet.mem_sdiff.mp hy).1⟩)
-  obtain ⟨hq, hqr', -⟩ := fsIter_insert_fresh_le M hb hbf hgood hr' hγ hξ hfresh
+  obtain ⟨hq, hqr', -⟩ := fsIter_insert_fresh_le (book := book) hr' hγ hξ hfresh
   have hvw' : P.Le v w := (fsIter_le_iff_of_mem hω2Ins hαIns hαSub hv.2 hwG.2).mpr hvw
   refine hrE _ hq (P.le_trans hqr' hr'r) (ZFSet.mem_sep.mpr ⟨hq, _, zfNat_mem_omega n, _,
     zfNat_mem_omega (a n), _, hz, rfl, zfNat_subset_iff.mpr (le_max_left _ _),
@@ -305,7 +308,7 @@ theorem stemForcing_book_predicts (M : CTM.{u}) {book e : ZFSet.{u}} (hb : book 
     fsIter_generic_restrict hb hbf hω2Ins hαIns (isOrdinal_aleph2In.isTransitive _ hα) hG
   let L := (M.extend Q hGα).carrier
   have hfL : code f ∈ L := hXα _ (ZFSet.mem_union.mpr (Or.inr (ZFSet.mem_singleton.mpr rfl)))
-  obtain ⟨s, hs, hsf, -, -, hlt, hsub⟩ := exists_fsRandom_succSeq hα
+  obtain ⟨s, hs, hsf, -, -, hlt, hsub⟩ := exists_aleph2In_succSeq hα
   obtain ⟨c, hc, hcf, hcs⟩ := exists_stem_fun he hes
   have huniq (n j k : ℕ) (hj : ∃ p ∈ G, ZFSet.pair (apply s (zfNat n)) (apply c (zfNat j)) ∈ p)
       (hk : ∃ p ∈ G, ZFSet.pair (apply s (zfNat n)) (apply c (zfNat k)) ∈ p) : j = k := by
