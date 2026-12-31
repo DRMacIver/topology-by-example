@@ -5411,6 +5411,12 @@ k₂-Hausdorff spaces for Rothberger selection, pseudoradiality or
 sequential compactness. `Theorems/CompactTraceSequential` proves
 sequentiality of KC k₁-spaces with discrete layers or the Δ property.
 
+`Theorems/AlphaOneStagesBounds`, `AlphaOneStagesOrbits` and
+`AlphaOneStagesSpecial` use compact-finite subsets to study weak
+first countability of the one-point compactification. Applications
+include σ-relative compactness, hemicompactness and countable stars
+of open covers.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
