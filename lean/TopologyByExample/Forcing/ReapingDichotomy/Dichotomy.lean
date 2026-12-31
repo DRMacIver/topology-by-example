@@ -28,8 +28,7 @@ namespace TopologyByExample.Forcing
 open TransitiveModel ThinSets TreePoset FormulaMeta
 
 /-- An uncountable set whose countable subsets belong to the given ideal. -/
-@[expose] def ThinSets.HasHomogeneous (V : Set ZFSet.{u}) [TransitiveModel V]
-    (X I : ZFSet.{u}) : Prop :=
+@[expose] def ThinSets.HasHomogeneous (V : Set ZFSet.{u}) (X I : ZFSet.{u}) : Prop :=
   ∃ B ∈ V, B ⊆ X ∧ ¬ IsCountableIn V B ∧ ∀ A ∈ V, A ⊆ B → IsCountableIn V A → A ∈ I
 
 /-- The P-ideal dichotomy for ideals on every set of the model. -/

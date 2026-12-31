@@ -32,7 +32,7 @@ open TransitiveModel AgreementSlalom
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {T S s Z w τ : ZFSet.{u}}
 
 /-- A list of the required width, with its deciding condition. -/
-def ListAt (M : Set ZFSet.{u}) [TransitiveModel M] (Z w V n k a : ZFSet.{u}) : Prop :=
+def ListAt (M : Set ZFSet.{u}) (Z w V n k a : ZFSet.{u}) : Prop :=
   HasInjectionIn M a (apply w n) ∧ ZFSet.pair n (ZFSet.pair V (ZFSet.pair k a)) ∈ Z
 
 /-- A decision in a condition containing the cone at a child. -/

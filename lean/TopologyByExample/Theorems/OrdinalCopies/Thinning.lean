@@ -112,7 +112,7 @@ private theorem bounded_limits [NoMaxOrder I] [CountableDimensionalSpace X]
   rw [hvC] at h₂
   exact h₂ h₁
 
-private theorem exists_avoiding [Nonempty I] [WellFoundedLT I] (h : FromBelow u) (i : I) :
+private theorem exists_avoiding [Nonempty I] (h : FromBelow u) (i : I) :
     ∃ S : Set I, IsClub S ∧ (¬Tendsto u atTop (𝓝 (u i)) →
       ∃ U : Set X, IsOpen U ∧ u i ∈ U ∧ ∀ j ∈ S, u j ∉ U) := by
   by_cases he : Tendsto u atTop (𝓝 (u i))
