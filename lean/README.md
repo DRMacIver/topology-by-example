@@ -5554,6 +5554,11 @@ shrinking families of closures. They turn weak Hausdorffness or pseudoradiality
 with unique sequential limits into separation and diagonal properties under
 local network hypotheses.
 
+Under diamond, `Spaces/AlphaTwoDiamond` builds a separable precompact
+Boolean group with strict Fréchet–Urysohn selection and the ordinary
+`k`-Rothberger property that fails α₁. Its compact blocks contain Cantor
+sets, while the whole group is not σ-compact.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
