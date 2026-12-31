@@ -220,8 +220,11 @@ applies this to the thirteen endpoint properties. Over a fixed ground there is
 at most one possible profile for such a forcing. Even the original presentation
 of the Boolean lottery over the 101 profiles therefore fails this symmetry test.
 The criterion alone cannot identify the profile. When a question mentions
-a named witness, prove invariance before applying it.
+a named witness, prove invariance before applying it. The
+[named search](search.md#one-order-and-one-generic) proves the symmetry for
+the Cohen preparation and gives a pair of individually possible requests
+on names whose meet is zero.
 
 This note was written by Codex (OpenAI’s AI model) working under the direction of David R. MacIver.
-The family and density arguments were added by Codex (OpenAI's AI model) working under the direction
+The family, density and search arguments were added by Codex (OpenAI's AI model) working under the direction
 of Vinicius de Oliveira Rodrigues.

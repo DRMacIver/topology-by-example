@@ -175,7 +175,10 @@ which expresses it, and its meaning in the universe. `Coding` and `Sentences` ha
   `UniverseProfile.realised_iff`, that a profile is realised if and only if it is in the list. `Spectrum/` states a
   profile as one closed sentence and combines the recipes into one Boolean forcing whose possible outcomes are exactly
   these profiles (`exists_spectrum_profiles`). `Joint/` does the same with joint requirements on further properties
-  (`packed_spectrum`). `TreeSentences/` has the sentences for uncountable Q-sets and for partitions of Cantor space
+  (`packed_spectrum`). [Search/](../../../notes/forcing/boolean/search.md) composes the construction steps.
+  `Search.find_iff` proves that the default search from a common ground finds exactly the realised profiles
+  matching a query. `Search.possible_iff` tests requests about named objects against a single generic.
+  `TreeSentences/` has the sentences for uncountable Q-sets and for partitions of Cantor space
   into $\aleph_1$ closed sets; the one for Borel's conjecture is in `Principles/BorelConjecture`.
 
 ## Cichoń's maximum

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Bounds
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.PowerBase
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Preserving
 import TopologyByExample.Forcing.PartitionForcing.Cardinals
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
@@ -13,7 +14,6 @@ import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 import TopologyByExample.Forcing.RandomExtension.Bounding
 import TopologyByExample.Forcing.RandomExtension.Partition
 import TopologyByExample.Forcing.ShortIteration.Model
-import TopologyByExample.Forcing.UniverseSpectrum.Rows.PowerBase
 
 /-!
 # The partition cases with a tree
@@ -24,6 +24,7 @@ the diamond principle available at the end of the common first step.
 
 This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
+The separate step was extracted by Codex under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -101,10 +102,10 @@ theorem preserving_random : (smallD true true).Preserving.{u} := by
     fun _ hT hTS ↦ randomPoset_preserves_binarySouslinTree M aleph2In_mem hω hG hT hTS,
     fits_smallD hd (iff_of_true rfl hn) (iff_of_true rfl (randomAleph2_closedPartitionIn M hG hCH))⟩
 
-/-- The Sacks iteration over a diamond ground gives a partition and small uniformity. -/
-theorem raised_sacks : (smallD false true).Raised.{u} false := by
-  apply CTM.Builds.step builds_powerBase
-  rintro M ⟨hCH, hD, hp⟩
+/-- The Sacks step uses diamond to obtain a closed partition. -/
+theorem next_sacks_of_powerBase (M : CTM.{u}) (hM : PowerBase M) :
+    M.Next fun N ↦ ContinuumEqAleph2In N.carrier ∧ (sacks.ordinary true false).Holds N.carrier := by
+  obtain ⟨hCH, hD, hp⟩ := hM
   obtain ⟨T, hT, hTS⟩ := diamondIn_implies_existsBinarySouslinTreeIn hD
   refine Raised.of_ch M (sacksIterPoset M) hCH ?_
   intro G hG
@@ -114,5 +115,9 @@ theorem raised_sacks : (smallD false true).Raised.{u} false := by
   exact ⟨hc, not_powerAleph1EqContinuumIn_of_extension M _ hG ha hc.2 hp,
     iff_of_false Bool.false_ne_true (not_not_intro ht),
     fits_smallD hd (iff_of_false Bool.false_ne_true (not_not_intro hn)) (iff_of_true rfl hP)⟩
+
+/-- The Sacks iteration over a diamond ground gives a partition and small uniformity. -/
+theorem raised_sacks : (smallD false true).Raised.{u} false :=
+  CTM.Builds.step builds_powerBase next_sacks_of_powerBase
 
 end TopologyByExample.Forcing.UniverseProfile.Pattern

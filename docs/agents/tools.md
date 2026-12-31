@@ -38,6 +38,10 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
     witnesses, `--informative` to allow gaps with forced answers, `--include-partial` to enumerate possible
     answers in the gaps, and `--joint lean` or `--joint paper` to find the largest groups that fit the same
     model records together.
+- `forcing_search.lean` (a Lean program, run from `lean/` with `lake env lean --run`) lists the proved
+  forcing constructions which reach a given profile of a universe, with their hypotheses. It only
+  prints. See [the guide](../../notes/forcing/boolean/search.md) for the build it needs, the options
+  and the exit codes.
 - `full_cubes.py --expanded --marked --frontier` searches for full ZFC projections by
   growing small finite-sum certificates. Use `--replay notes/full-cubes/ray24.json`
   to check a saved construction and add `--frontier --pairs` to bound its extensions.

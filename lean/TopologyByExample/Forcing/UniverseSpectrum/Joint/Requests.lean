@@ -20,7 +20,7 @@ public import TopologyByExample.Forcing.UniverseSpectrum.Joint.TallTree
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Table
 
 /-!
-# Nineteen joint requirements
+# Twenty joint requirements
 
 Each requirement is a conclusion about one model, with a uniform construction over every ground
 satisfying GCH and diamond, and the profile of thirteen properties which it implies. All of them and
@@ -54,7 +54,7 @@ structure Joint where
   /-- Every model meeting the full requirement has the profile. -/
   implies : ∀ N : CTM.{u}, target N → profile.Holds N.carrier
 
-/-- The nineteen joint requirements. -/
+/-- The twenty joint requirements. -/
 def requests : List Joint.{u} :=
   [⟨_, nodes_large,
     largeTowerNumber true, by decide +kernel, fun _ h => h.1⟩,
