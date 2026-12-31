@@ -23,11 +23,11 @@ public import TopologyByExample.Theorems.SparseTwin042
 import Mathlib.Tactic.TypeStar
 
 /-!
-# General-topology implications surfaced by frontier mining
+# Order, convergence and the structure of open sets
 
 A collection of elementary ZFC implications connecting B-spaces, C-spaces,
 generic points, endomorphism countability, partition topologies, door spaces,
-Noetherian arc-connected spaces, and countably-sets-closed spaces.
+Noetherian arc-connected spaces, and spaces in which countable sets are closed.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.

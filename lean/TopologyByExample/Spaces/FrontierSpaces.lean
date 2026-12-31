@@ -24,10 +24,7 @@ public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SizeTwoGapResolutions
 
 /-!
-# High-leverage frontier spaces
-
-Adds verified properties and constructions closing the highest-impact gaps identified by frontier
-mining:
+# Large Cantor cubes, interval cubes and sums of spheres
 
 1. Extra properties on `TychonoffCubeOmegaOne.Space` (`[0, 1]^{ω₁}`): contractible, locally
    contractible, not a `Gδ`-space, and not finite-dimensional (plus re-exporting its existing

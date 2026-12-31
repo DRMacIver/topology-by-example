@@ -68,9 +68,8 @@ public import TopologyByExample.Theorems.TinyBundle009
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!
-# Round 6 Frontier Theorems (Harvested from `pilot_hard_v4`, `pilot_segments_v5`, `pilot_hard_v6`)
+# Cardinal bounds, symmetries of CW-complexes and local homogeneity
 
-Twelve general ZFC theorems harvested from the blinded evaluation audits:
 1. Well-based, countably compact, `T₁` topological group ⇒ `|X| ≤ 𝔠` (hence `≤ 2^𝔠`).
 2. Basically disconnected, well-based, `σ`-compact, strongly Choquet, Hausdorff ⇒ countable and
    discrete.

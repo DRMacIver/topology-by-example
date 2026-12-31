@@ -52,10 +52,8 @@ public import TopologyByExample.Theorems.UniformConeCovering
 public import TopologyByExample.Theorems.UniformConeTransfers
 
 /-!
-# Round 5 Frontier Spaces (Harvested from Waves 3 and 4)
+# Products, cones and a sum with an isolated point
 
-Eight verified witness spaces harvested from the Wave 3 (`pilot_hard_v3`) and Wave 4
-(`pilot_hardcore_k5`) evaluation audits:
 1. `TopologyByExample.DoubleArrowProdDiscReal.Space`: `DoubleArrow × WithDiscreteTopology ℝ`
    (`closed-discrete-continuum`, `~embeds-in-w-group`, `gdelta-space`, `homogeneous`,
    `locally-compact`, `~proximal`, `t2`).

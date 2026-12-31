@@ -25,9 +25,8 @@ public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.SeparationMore
 
 /-!
-# Round 6 Additional Frontier Theorems (Harvested from `pilot_hard_v7`)
+# Networks, local compactness and countable dense homogeneity
 
-Six general ZFC theorems extracted from the `pilot_hard_v7` blinded evaluation audits:
 1. Prespectral space with a countable `k`-network ⇒ second countable.
 2. Core-compact, hereditarily paracompact space ⇒ locally compact.
 3. Connected, core-compact, hereditarily paracompact space with a `σ`-locally finite

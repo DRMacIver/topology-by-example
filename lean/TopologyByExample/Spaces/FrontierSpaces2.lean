@@ -24,10 +24,9 @@ public import TopologyByExample.Theorems.SparseTwin009
 import Mathlib.Tactic.TypeStar
 
 /-!
-# Round 2 frontier spaces and missing facts on audited spaces
+# Left rays, Fortissimo points, cofinite extensions and half-lines
 
-Adds missing facts on audited spaces (`SingularToronto`, `GolombFan`) and five
-reusable elementary spaces:
+We study the singular Toronto space and the Golomb fan, then construct five spaces.
 
 1. `LeftRayTwoToC`: initial ordinal `2^𝔠` with the left-ray topology.
 2. `DoublePointedFortissimo`: `ω₁ ⊕ Bool` with isolated `ω₁` points and
@@ -51,7 +50,7 @@ open scoped unitInterval
 
 namespace TopologyByExample
 
-/-! ### Part 1: Missing facts on audited spaces -/
+/-! ### Part 1: Singular Toronto spaces and the Golomb fan -/
 
 namespace SingularToronto
 

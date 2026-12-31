@@ -38,10 +38,7 @@ public import TopologyByExample.Theorems.SparseTwin060
 import Mathlib.Tactic.TypeStar
 
 /-!
-# Round 2 frontier implications and operator transfers
-
-Proves ZFC implications and operator transfers discovered during frontier
-evaluation auditing:
+# Local finiteness, separated quotients and covering properties
 
 1. Anticompact normal spaces are semilocally simply connected (without `T₁`),
    via a normality focal-point lemma on finite connected subsets.

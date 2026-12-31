@@ -57,9 +57,8 @@ public import TopologyByExample.Theorems.SparseTwin022
 public import TopologyByExample.Theorems.TinyBundle003
 
 /-!
-# Round 5 Frontier Theorems A (Harvested from `pilot_hardcore_k5`)
+# F-spaces, pseudocompact groups and fan tightness
 
-General ZFC theorems harvested from the Wave 4 `pilot_hardcore_k5` audit:
 1. Completely regular, countably tight F-spaces are extremally disconnected; Tychonoff,
    pseudocompact, countably tight F-spaces are finite.
 2. Completely regular, pseudocompact zero-set F-spaces with `Gδ` points are discrete.

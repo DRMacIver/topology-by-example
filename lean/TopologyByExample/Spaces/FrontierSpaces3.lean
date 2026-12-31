@@ -31,9 +31,7 @@ public import TopologyByExample.Theorems.TinyBundle013
 import Mathlib.Topology.Homeomorph.Lemmas
 
 /-!
-# Space additions for frontier mining (R3)
-
-This file formalizes space additions from Round 3 and harvested Wave 1 pilot proofs:
+# Branching lines, a plane with two origins and dispersion sets
 
 1. `TopologyByExample.PlaneTwoOrigins`: the plane `ℝ × ℝ` with two origins
    (`WithOrigins (ℝ × ℝ) 0 Bool`), which is nontrivial, locally 2-Euclidean, T₁, non-Hausdorff,
@@ -47,7 +45,7 @@ This file formalizes space additions from Round 3 and harvested Wave 1 pilot pro
 5. `TopologyByExample.TwoBranchLine`: two copies of `ℝ` glued along `(-∞, 0)`.
 6. `TopologyByExample.RealBranchingLine`: `ℝ`-many copies of `ℝ` glued along `(-∞, 0)`.
 7. `TopologyByExample.Alpha.Slice.Point`, `Alpha.Tree.Point`, and `TorontoRows.Space`:
-   harvested verified properties (`sigma-space`, `separable-compression`, `~weak-hausdorff`,
+   additional properties (`sigma-space`, `separable-compression`, `~weak-hausdorff`,
    `~compact-open-homeo-group`).
 
 This file was written by Gemini (Google's AI model) working under the direction of
@@ -1357,7 +1355,7 @@ theorem not_countableExtent :
 
 end RealBranchingLine
 
-/-! ### 7. Harvested verified facts on existing spaces -/
+/-! ### 7. Labelled almost disjoint spaces and Toronto rows -/
 
 namespace Alpha.Slice
 

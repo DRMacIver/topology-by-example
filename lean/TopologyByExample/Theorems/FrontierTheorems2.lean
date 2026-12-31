@@ -33,7 +33,7 @@ public import TopologyByExample.Theorems.PolishSpacesProperties
 import Mathlib.Tactic.TypeStar
 
 /-!
-# Further general-topology implications surfaced by frontier mining
+# Cardinality, local half-space charts and covering dimension
 
 Formalises ZFC implications connecting `ω`-boundedness, local orderability,
 generalised ordered spaces, local metrizability, manifold charts,
@@ -1700,7 +1700,7 @@ theorem locallyHalfLine_of_countableDispersion_of_not_discrete_of_fixedHalf
         have := congrArg (fun p : Metric.ball c₀ ε ↦ p.val.1 0) (hembed_inj heq)
         simp [line] at this; linarith [hs₁.2, hs₂.1]
 
-/-! ### 8. Metrizable spaces with a compact open basis have covering dimension ≤ 1 -/
+/-! ### 7. Metrizable spaces with a compact open basis have covering dimension ≤ 1 -/
 
 private theorem coveringDimLe_zero_of_compact_zeroDim
     {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] [ZeroDimensionalSpace Y] :

@@ -21,9 +21,8 @@ public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.SparseTwin016
 
 /-!
-# Round 4 Frontier Spaces (Harvested from `pilot_k45`)
+# Punctured continua, finite fibres, ordered spaces and a Niemytzki fan
 
-Five verified witness spaces harvested from the Wave 2 `pilot_k45` evaluation audit:
 1. `TopologyByExample.GatedContinuumPunctured`: the open subspace `{p ∈ Gated.Space | p.val.1 ≠ 0}`
    of the gated continuum (`tychonoff-space`, `separable`, `locally-connected`, `~countable-extent`,
    `~has-nontrivial-convergent-sequence`).

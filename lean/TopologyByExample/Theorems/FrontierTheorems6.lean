@@ -38,9 +38,8 @@ public import TopologyByExample.Theorems.SparseTwin021
 public import TopologyByExample.Theorems.SparseTwin059
 
 /-!
-# Round 4 Frontier Theorems (Harvested from `pilot_k45`)
+# Local paths in topological groups, ordered spaces and scattered spaces
 
-General ZFC theorems harvested from the Wave 2 `pilot_k45` evaluation audit:
 1. Locally path-connected topological group that is not locally injectively path-connected has a
    discrete Kolmogorov quotient, and therefore is paracompact, extremally disconnected,
    pseudometrizable, Alexandrov discrete, and ultranormal.

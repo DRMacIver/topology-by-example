@@ -46,9 +46,8 @@ public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SparseTwin010
 
 /-!
-# Round 5 Frontier Theorems B (Harvested from `pilot_hard_v3`)
+# Local order, dispersion sets and symmetries of half-space charts
 
-Eight general ZFC theorems harvested from the Wave 3 `pilot_hard_v3` evaluation audit:
 1. Basically disconnected, completely normal, Hausdorff, ω-bounded ⇒ finite.
 2. Contractible, ω-bounded, locally compact, locally metrizable ⇒ compact.
 3. Compact, Hausdorff, first countable, locally orderable, weakly locally simply connected ⇒

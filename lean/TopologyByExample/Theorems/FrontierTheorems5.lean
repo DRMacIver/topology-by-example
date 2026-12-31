@@ -47,10 +47,8 @@ public import TopologyByExample.Theorems.TinyBundle013
 public import TopologyByExample.Theorems.TinyBundle021
 
 /-!
-# Round 3 Frontier Theorems
+# Compactness, rigidity, homogeneity and finite rank
 
-Twelve ZFC theorems resolving leaks discovered during the Round 2 frontier evaluation audits
-and the Wave 1 Lean-verified pilot:
 1. Sequentially compact + weakly infinite-dimensional ⇒ collectionwise normal.
 2. Markov Rothberger + not countably tight ⇒ has a nontrivial convergent sequence.
 3. Locally half-line + strongly locally homogeneous ⇒ locally `n`-Euclidean.
@@ -67,7 +65,7 @@ and the Wave 1 Lean-verified pilot:
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
 -/
 
-/-! ## Part A -/
+/-! ## Compactness, convergence and local charts -/
 
 
 
@@ -401,7 +399,7 @@ theorem compactSpace_of_omegaBounded_of_bSpace
 
 end TopologyByExample
 
-/-! ## Part B -/
+/-! ## Continuous self-maps and rigidity -/
 
 
 
@@ -890,7 +888,7 @@ theorem totallyPathDisconnected_of_goSpace_of_rigid
 
 end TopologyByExample
 
-/-! ## Part C -/
+/-! ## Homeomorphism groups and quasicomponents -/
 
 
 
@@ -1139,7 +1137,7 @@ theorem connectedQuasicomponents_of_extremallyDisconnected_of_pseudoradial
 
 end ExtremallyDisconnectedPseudoradial
 
-/-! ## Harvested Pilot Theorems (Q10 & Q21) -/
+/-! ## Compact open bases and finite Cantor–Bendixson rank -/
 
 /-- A prespectral space that is locally an `n`-dimensional Euclidean half-space is discrete:
 for `n = 0` every singleton is open, and for `n = k + 1` no point exists because a compact open
