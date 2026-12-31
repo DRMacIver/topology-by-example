@@ -1125,6 +1125,13 @@
     set number satisfies |X| <= w(X)^omega; in particular w(X) <= c implies
     |X| <= c). Checked directly against the arXiv:2202.00356 LaTeX source.
 
+- id: bella-dow-hernandez-gutierrez-2019
+  kind: reference
+  authors: [Angelo Bella, Alan Dow, Rodrigo Hernández-Gutiérrez]
+  title: 'Pseudoradial spaces and copies of $\omega_1+1$'
+  year: 2019
+  url: https://arxiv.org/abs/1904.04416
+
 - id: dow-juhasz-2025
   kind: reference
   authors: [Alan Dow, István Juhász]
