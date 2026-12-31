@@ -9,9 +9,9 @@ public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
+public import TopologyByExample.OpenProblems.FrontierMined.RankedTriples01
 public import TopologyByExample.OpenProblems.FrontierMined.RankedTriples02
-public import TopologyByExample.Theorems.SpreadRegularOpens
-public import TopologyByExample.Theorems.ContinuumPartitions
+public import TopologyByExample.Theorems.SpreadClosedCovers
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.Separation
 import Mathlib.Topology.Algebra.Group.Basic
@@ -71,6 +71,11 @@ theorem group (hp : ContinuumPartition) : ¬ Curated100Frontier9485 := by
 theorem zero (hp : ContinuumPartition) : ¬ Curated100Frontier9492 := by
   rintro ⟨X, t, hl, hz, h⟩
   exact h (ContinuumPartition.regular hp)
+
+/-- The negative direction for TBE-OP-11332. -/
+theorem dimensional (hp : ContinuumPartition) : ¬ RankedTriple0340 := by
+  rintro ⟨X, t, hd, hc, h⟩
+  exact h (ContinuumPartition.spread_dimensional hp)
 
 /-- The negative direction for TBE-OP-11358. -/
 theorem density (hp : ContinuumPartition) : ¬ RankedTriple0477 := by

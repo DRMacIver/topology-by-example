@@ -143,9 +143,10 @@ theorem opens_of_weight (hw : WeightAtMostContinuum X) : #{U : Set X | IsOpen U}
   refine Or.inr ⟨s, Subset.antisymm (iUnion_subset fun i ↦ hd (mem_range_self i)) ?_⟩
   simpa only [biUnion_range, f] using hcov
 
+omit [HereditarilyLindelofSpace X] in
 /-- Count open sets piece by piece without any closedness assumption on the pieces. -/
-theorem opens_regular_cover (hp : ContinuumPartition)
-    (A : ℕ → Set X) (ha : ⋃ n, A n = univ) (hr : ∀ n, RegularSpace (A n)) :
+theorem opens_cover (A : ℕ → Set X) (ha : ⋃ n, A n = univ)
+    (h : ∀ n, #{U : Set (A n) | IsOpen U} ≤ 𝔠) :
     #{U : Set X | IsOpen U} ≤ 𝔠 := by
   let O (Y : Type u) [TopologicalSpace Y] := {U : Set Y | IsOpen U}
   let f (U : O X) (n : ℕ) : O (A n) :=
@@ -158,9 +159,14 @@ theorem opens_regular_cover (hp : ContinuumPartition)
     exact Set.ext_iff.mp (congrArg Subtype.val (congrFun h n)) ⟨x, hn⟩
   refine (mk_le_of_injective hi).trans ?_
   rw [mk_pi]
-  refine (Cardinal.prod_le_prod _ (fun _ : ℕ ↦ (𝔠 : Cardinal.{u}))
-    (fun n ↦ opens_of_weight (X := A n) (regular hp))).trans ?_
+  refine (Cardinal.prod_le_prod _ (fun _ : ℕ ↦ (𝔠 : Cardinal.{u})) h).trans ?_
   rw [Cardinal.prod_const, lift_uzero, mk_nat, lift_aleph0, continuum_power_aleph0]
+
+/-- A countable cover by regular subspaces suffices in a hereditarily Lindelöf space. -/
+theorem opens_regular_cover (hp : ContinuumPartition)
+    (A : ℕ → Set X) (ha : ⋃ n, A n = univ) (hr : ∀ n, RegularSpace (A n)) :
+    #{U : Set X | IsOpen U} ≤ 𝔠 :=
+  opens_cover A ha (fun n ↦ opens_of_weight (X := A n) (regular hp))
 
 /-- The countable-dimensional consequence of the continuum partition principle. -/
 theorem dimensional (hp : ContinuumPartition) [CountableDimensionalSpace X] :

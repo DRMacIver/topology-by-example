@@ -105,7 +105,15 @@ checks the sentence as well as the model. The
 lets the award checker use the result. Its
 [applications](../../lean/TopologyByExample/OpenProblems/Resolved/SmallBases.lean)
 give the negative direction for TBE-OP-2547, 8057, 8164, 9001, 9485,
-9492 and 11358. All except 9485 already had the positive direction.
+9492, 11332 and 11358. All except 9485 already had the positive direction.
+
+For 11332, the bound on regular open sets combines with a
+[short closed cover argument](../../content/theorems/continuum-partition-theta-opens.md)
+in the same partition model. This bounds all relatively open sets on
+each zero-dimensional piece. The previous conditional projection already
+removed the complete assignments in question using hereditary Lindelöfness
+as an intermediate property in two separate models. The single-model
+proof also settles the partial assignment.
 
 The [Cohen trace model](../../content/theorems/cohen-row-traces-extension.md)
 uses ordinary finite conditions. It has a different purpose. A countable
@@ -169,6 +177,12 @@ in the interiors of the closures of the zero-dimensional pieces.
 Choosing points on each of these pieces gives
 [separability](../../content/theorems/pfa-choquet-spread-dimensional-separable.md).
 
+The [Baire version](../../content/theorems/pfa-baire-spread-open-closures.md)
+uses a class of families of open sets and a proper forcing to get the
+same conclusion without a winning strategy for the second player. For
+spaces of countable spread this gives separability in countable dimension
+and countable π-weight under semiregularity or quasi-regularity.
+
 ## Counting complete assignments
 
 The catalogue snapshot of the all-properties scope records
@@ -200,6 +214,7 @@ principles and their checked model.
 | `8c45050aa7` | 259,994,496,217,894,486 | 83,027,535,691,144,356 | 24.2047% |
 | `671454d9cb` | 240,239,827,172,104,894 | 102,782,204,736,933,948 | 29.9637% |
 | `3341a37f1e` | 237,243,999,060,208,162 | 105,778,032,848,830,680 | 30.8371% |
+| `5550c5884d` | 232,799,446,833,980,638 | 110,222,585,075,058,204 | 32.1328% |
 
 For each revision, run the current [counting program](count.py) with
 the repository root of that revision as the working directory. Keep
