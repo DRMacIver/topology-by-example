@@ -1,0 +1,167 @@
+\chapter{Interlude I: The \texorpdfstring{$T_0$}{T0} Babel Cubes}
+\label{ch:babel-cubes}
+
+What happens if you take one homeomorphism representative of \emph{every}
+nonempty finite $T_0$ space and multiply them all together?
+
+At first sight this sounds like an unprincipled stunt: a countable product of
+finite posets, piled into a single compact space. Yet the resulting
+\emph{Babel cube} $\mathcal{B}$ and its connected sibling $\mathcal{C}$ turn
+out to be canonically characterised, rigidly self-similar universal $T_0$
+spaces whose homotopy groups realise every finitely presented group
+infinitely many times at every point.
+
+\begin{definition}[The $T_0$ Babel cubes]
+Let $\mathcal{F}_{T_0}$ be a set of representatives containing one space from
+each homeomorphism class of nonempty finite $T_0$ topological spaces, and let
+$\mathcal{F}^{\mathrm{conn}}_{T_0} \subseteq \mathcal{F}_{T_0}$ be the subset
+of connected ones. Define
+\[
+  \mathcal{B} = \prod_{F \in \mathcal{F}_{T_0}} F,
+  \qquad
+  \mathcal{C} = \prod_{F \in \mathcal{F}^{\mathrm{conn}}_{T_0}} F.
+\]
+\end{definition}
+
+By \emph{retract} here, recall that a subspace $A \subseteq X$ is a retract
+if there exists a continuous map $r \colon X \to A$ fixing $A$ pointwise;
+every finite $T_0$ space $F$ is a retract of $\mathcal{B}$ (just pick a base
+point in every other factor!), and every connected finite $T_0$ space is a
+retract of $\mathcal{C}$, immediately transporting non-normality, nontrivial
+homotopy, and failure of $T_1$ into the cubes.
+
+Because every factor is finite and $T_0$ (hence second-countable and compact,
+with no indiscrete pairs sneaking into the product), both $\mathcal{B}$ and
+$\mathcal{C}$ are compact, locally compact, second-countable, Baire $T_0$
+spaces of cardinality $\cont$. Neither is $T_1$ (the Sierpi{\'n}ski space
+$\Sierp$ is a factor), and neither is semiregular or extremally disconnected.
+
+\section{Self-Similarity and Cantor Decomposition}
+
+Because every nonempty finite $T_0$ space $F$ appears in $\mathcal{F}_{T_0}$,
+the same space also appears inside infinitely many distinct homeomorphism
+classes---for example, taking the product of $F$ with a finite chain $C_p$ of
+prime cardinality $p \ge 2$ yields pairwise non-homeomorphic finite $T_0$ spaces
+each admitting $F$ as a factor. Grouping all countable copies of finite $T_0$
+spaces and reindexing coordinates gives a normal form:
+
+\begin{proposition}[Self-similarity and absorption]
+Both cubes absorb countable products of their defining factors:
+\[
+  \mathcal{B} \cong \mathcal{B}^{\N}, \qquad \mathcal{C} \cong \mathcal{C}^{\N}.
+\]
+Furthermore, $\mathcal{B} \times P \cong \mathcal{B}$ for every countable
+product $P$ of nonempty finite $T_0$ spaces, $\mathcal{C} \times Q \cong
+\mathcal{C}$ for every countable product $Q$ of nonempty connected finite $T_0$
+spaces, and omitting finitely many coordinates from $\mathcal{B}$ or
+$\mathcal{C}$ leaves a space homeomorphic to the original cube. Consequently,
+every point has a neighbourhood base of open copies of $\mathcal{B}$ (or
+$\mathcal{C}$), and every nonempty compact open subset of $\mathcal{B}$ is
+homeomorphic to $\mathcal{B}$.
+\end{proposition}
+
+What connects $\mathcal{B}$ and $\mathcal{C}$? Each connected finite $T_0$
+factor has trivial $\pi_0$, while every disconnected finite $T_0$ space $F$
+splits its components across the finite discrete space $\pi_0(F)$. Absorption
+turns each component into a copy of $\mathcal{C}$, so that
+$F \times \mathcal{C} \cong \pi_0(F) \times \mathcal{C}$. Regrouping
+the nontrivial $\pi_0$ quotients and applying Brouwer's characterisation of
+the Cantor set~\cite{brouwer-1910} (a nonempty compact, totally disconnected,
+second-countable, crowded Hausdorff space) splits $\mathcal{B}$ cleanly:
+
+\begin{theorem}[Component decomposition]
+The space of connected components of $\mathcal{B}$ is homeomorphic to the
+Cantor set $2^{\N}$, and
+\[
+  \mathcal{B} \cong 2^{\N} \times \mathcal{C}.
+\]
+In particular, every connected component of $\mathcal{B}$ is homeomorphic to
+$\mathcal{C}$.
+\end{theorem}
+
+\section{Universality Without Indiscrete Padding}
+
+Does restricting $\mathcal{C}$ to $T_0$ factors weaken its universality?
+Not at all---provided we ask only to embed $T_0$ spaces! Recall that the
+Sierpi{\'n}ski space $\Sierp = \{0, 1\}$ with $\{1\}$ open is a connected
+two-point $T_0$ space belonging to $\mathcal{F}^{\mathrm{conn}}_{T_0}$.
+
+\begin{proposition}[Universal second-countable $T_0$ object]
+\label{prop:babel-universal}
+Every second-countable $T_0$ topological space $X$ embeds into $\mathcal{C}$
+(and hence into $\mathcal{B}$).
+\end{proposition}
+
+\begin{proof}
+Let $(U_n)_{n \in \N}$ be a countable open base of $X$ (if $X$ has only
+finitely many basic open sets, repeat one). For each $n$, the characteristic map
+$\chi_{U_n} \colon X \to \Sierp$ sending $U_n$ to $1$ and $X \setminus U_n$ to
+$0$ is continuous. Because $(U_n)$ is a base, the product map
+$\Phi \colon X \to \Sierp^{\N}$ has $\Phi^{-1}(\{y : y_n = 1\}) = U_n$, so
+$\Phi$ is open onto its image; because $X$ is $T_0$, distinct points differ on
+some $U_n$, making $\Phi$ injective and hence an embedding. Since $\Sierp \in
+\mathcal{F}^{\mathrm{conn}}_{T_0}$, absorption gives
+$\mathcal{C} \times \Sierp^{\N} \cong \mathcal{C}$, embedding $X$ inside
+$\mathcal{C}$.
+\end{proof}
+
+Notice why restricting to $T_0$ is essential and natural here: an arbitrary
+non-$T_0$ space would need indiscrete coordinates to separate indistinguishable
+points, whereas $\Sierp^{\N}$ already embeds every second-countable $T_0$
+space cleanly. Meanwhile, the unit interval $[0,1]$ (hence the Hilbert cube
+$[0,1]^{\N}$) also maps continuously onto $\mathcal{C}$. Each connected finite
+$T_0$ space is path connected, so a path running through its finitely many
+points maps $[0,1]$ onto it. The product of these maps sends $[0,1]^{\N}$ onto
+$\mathcal{C}$, and the Hahn--Mazurkiewicz theorem maps $[0,1]$ onto
+$[0,1]^{\N}$. Yet in stark contrast, $\mathcal{C}$ is \emph{strongly connected}:
+
+\begin{proposition}[Constant maps to $T_1$]
+Every continuous map from $\mathcal{C}$ (and in fact from any product of finite
+preconnected spaces) into any $T_1$ space is constant.
+\end{proposition}
+
+The reason is elementary: in a finite preconnected space $F$, any two points
+are joined by a finite zig-zag in the specialisation order, and a continuous
+map to a $T_1$ space collapses specialisation edges to equality. Hence the map
+is constant on the dense set of points differing from a fixed point in only
+finitely many coordinates, and its fibres are closed, so it is constant.
+
+\section{Every Finitely Presented Fundamental Group Simultaneously}
+
+By McCord's theorem~\cite{mccord1966,barmak2011}, every finite $T_0$ space $F$
+corresponds to a geometric simplicial complex---its \emph{order complex}
+$\mathcal{K}(F)$, whose $k$-simplices are strictly ascending chains
+$x_0 < x_1 < \dots < x_k$ in the specialisation order---together with a
+canonical weak homotopy equivalence $|\mathcal{K}(F)| \to F$ inducing
+isomorphisms on every homotopy group $\pi_n$ and every singular homology
+group. For example, the $4$-point \emph{pseudocircle} consists of two
+incomparable minimal points and two incomparable maximal points, with each
+maximal point above both minimal points; its order complex is literally a
+$4$-edge square, giving it the homotopy and homology of $S^1$! Because the
+fundamental groupoid of a finite poset is a quotient of its free path
+groupoid, any finite group presentation $\langle x_1, \dots, x_k \mid r_1,
+\dots, r_m \rangle$ is realised by a finite connected $T_0$ space (explicitly,
+the poset of simplices of a finite triangulated complex homotopy equivalent to
+the presentation complex, with a loop for each generator and a disk attached
+along each relator). Since $\pi_n$
+commutes with arbitrary Cartesian products:
+
+\begin{theorem}[Homotopy of the connected Babel cube]
+For every basepoint $x \in \mathcal{C}$,
+\[
+  \pi_1(\mathcal{C}, x) \cong \prod_{(G, n) \in \mathcal{G}_{\mathrm{fp}} \times \N} G,
+\]
+where $\mathcal{G}_{\mathrm{fp}}$ ranges over isomorphism classes of finitely
+presented groups, and for $n \ge 1$, $\pi_n(\mathcal{C}, x)$ is the product
+of $\pi_n$ across all connected finite $T_0$ order complexes, each factor
+occurring infinitely many times. Moreover, for every open neighbourhood $U$ of
+$x$ the image of $\pi_n(U, x)$ in $\pi_n(\mathcal{C}, x)$ contains a direct
+factor isomorphic to the entire group $\pi_n(\mathcal{C}, x)$, while the intersection of the images of $\pi_n(U, x)$ over all neighbourhoods
+$U$ of $x$ is trivial.
+\end{theorem}
+
+Here is the compact $T_0$ space in its full absurdity: a Peano-surjective,
+second-countable, self-similar compact space embedding every second-countable
+$T_0$ space, admitting zero nonconstant continuous maps into $\R$, yet hiding
+infinitely many copies of every finitely presented group in every open
+neighbourhood of every point.

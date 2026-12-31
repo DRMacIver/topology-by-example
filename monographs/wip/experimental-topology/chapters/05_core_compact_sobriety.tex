@@ -1,0 +1,254 @@
+\chapter{Non-Hausdorff Core-Compactness, Way-Below Tails, and Sobriety}
+\label{ch:core-compact}
+
+In a Hausdorff space, local compactness simply means that every point has a
+neighbourhood basis of compact sets. Outside $T_2$, compact neighbourhoods
+fracture into a subtle lattice of competing properties~\cite{gierz-hofmann-keimel-lawson-mislove-scott-2003,goubault-larrecq2013}:
+\emph{core-compactness}, \emph{coherence}, the \emph{$d$-space} axiom,
+\emph{well-filteredness}, and \emph{sobriety}. Mapping the non-Hausdorff
+landscape revealed a remarkably sharp boundary between positive collapse
+theorems---where topological games, countability, or diagonal sequences force
+local compactness and sobriety---and an ascending ladder of $T_0$ and $T_1$
+constructions proving that none of the hypotheses can be dropped.
+
+\section{Lattice Continuity, Coherence, and Sobriety}
+
+Outside Hausdorff spaces, compact sets need not be closed, and points need not
+be distinguishable by disjoint open sets. In theoretical computer science,
+algebraic geometry (prime spectra $\Spec R$), and domain theory, a $T_0$ space
+acts as a space of observable properties ordered by information content:
+$x \le y$ iff $x \in \cl{\{y\}}$. Rather than asking for compact neighbourhoods
+directly, domain theory replaces them by a lattice-theoretic relation on open
+sets---$V \llopen U$ says $V$ behaves as if it were relatively compact inside
+$U$---and replaces Hausdorffness by \emph{sobriety}, which rules out ghostly
+limit structures that fail to correspond to actual points.
+
+Recall that in a $T_0$ space $X$, a subset $S \subseteq X$ is \emph{saturated}
+if it equals the intersection of its open supersets (equivalently, $S = \up S$
+in the specialisation order $x \le y \iff x \in \cl{\{y\}}$). A closed set $F$
+is \emph{irreducible} if $F \ne \emptyset$ and whenever $F = A \cup B$ with
+$A, B$ closed, either $F = A$ or $F = B$ (in a Hausdorff space, the only
+irreducible closed sets are singletons). Let us collect the five standard
+domain-theoretic notions:
+\begin{itemize}
+  \item $X$ is \emph{core-compact} if for every open $U \subseteq X$ and
+    $x \in U$ there exists an open $V \ni x$ that is \emph{way below} $U$
+    (written $V \llopen U$), meaning that every open cover of $U$ admits a
+    finite subcover of $V$.
+  \item $X$ is \emph{coherent} if the intersection of any two compact saturated
+    subsets of $X$ is compact (for $T_1$ spaces, every subset is saturated, so
+    coherence says compact sets are closed under finite intersections).
+  \item $X$ is a \emph{$d$-space} if it is $T_0$ and every nonempty directed
+    subset in the specialisation order has a supremum lying in its closure
+    (automatic for every $T_1$ space).
+  \item $X$ is \emph{well-filtered} if whenever a filtered family
+    $(K_i)_{i \in I}$ of compact saturated subsets satisfies
+    $\bigcap_{i \in I} K_i \subseteq U$ for an open set $U$, some $K_i$
+    already lies in $U$.
+  \item $X$ is \emph{sober} if it is $T_0$ and every nonempty irreducible
+    closed subset $F$ has a unique generic point $x$ with $F = \cl{\{x\}}$.
+\end{itemize}
+
+Hofmann and Lawson proved that every sober core-compact space is locally
+compact, and Lawson--Wu--Xi and Shen--Xi--Xu--Zhao weakened the sobriety hypothesis to
+well-filteredness~\cite{xu-zhao-2020-well-filtered-sober-problems}. What
+happens between well-filtered spaces and coherent $d$-spaces?
+
+\section{Three Regimes Where Local Compactness and Sobriety Collapse}
+\label{sec:core-compact-collapse}
+
+For $C \subseteq X$, write $R_C = \{(x,y) \in X^2 : \up x \cap \up y \cap C \ne
+\emptyset\}$ for the relation of having a common upper bound in $C$.
+
+\begin{theorem}[Positive collapse theorems for local compactness]
+\label{thm:core-compact-collapse}
+Let $X$ be a coherent, core-compact $d$-space. Then $X$ is locally compact in
+any of the following three regimes:
+\begin{enumerate}
+  \item $X$ is countable (in which case $X$ even has a basis of compact open
+    sets);
+  \item $X$ is first-countable;
+  \item $X^3$ is Fr{\'e}chet--Urysohn (in particular, whenever $X$ is a
+    Gruenhage $W$-space).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof mechanisms]
+Given $x \in U$ open and $V \llopen U$ with $x \in V$, form the intersection
+$K$ of all open sets $O$ with $V \llopen O$ (which is saturated and satisfies
+$V \subseteq K \subseteq U$). It suffices to prove $K$ compact, for which we
+show every ultrafilter $\mathcal{F}$ on $K$ has a cluster point in $K$. Notice
+that if the limit set $D(\mathcal{F})$ of $\mathcal{F}$ in $X$ satisfies
+$D(\mathcal{F}) \notin \mathcal{F}$, and we can extract a sequence $(s_n)$ in
+$K$ converging to two distinct limits $a, b \in D(\mathcal{F})$ while escaping
+closed hulls in $\mathcal{F}$, coherence applied to the compact saturated
+sets $\up(\{a\} \cup \{s_n\})$ and $\up(\{b\} \cup \{s_n\})$ forces $a$ and $b$
+to share a common upper bound in $D(\mathcal{F})$! Thus $D(\mathcal{F})$ is
+directed in the specialisation order, and the $d$-space axiom supplies its
+supremum, which lies in $K$.
+
+In case~(1), countability lets us thin any sequence directly and interpolate
+member by member to make $K$ both open and compact. In case~(2), first
+countability diagonalises across two limits $a, b \in D(\mathcal{F})$ while
+avoiding open neighbourhoods of earlier terms. In case~(3), when $X^3$ is
+Fr{\'e}chet--Urysohn, passing to triples $(b_{ij}, b_{ij}, v_i) \in X^3$---where
+the third coordinate comes from row zero converging to $a$ outside $\up a$---drives
+row indices to infinity along a diagonal sequence converging simultaneously to
+$a$ and $b$ while clustering at none of its own terms. (Notice the hypothesis
+$D(\mathcal{F}) \notin \mathcal{F}$ is genuinely needed in~(3): on the
+cofinite topology on $\R$, a coherent $T_1$ $W$-space, any free ultrafilter
+converges everywhere and its limit set lies in the ultrafilter and fails to be
+directed.)
+\end{proof}
+
+Game-theoretic hypotheses and Scott completeness also yield strong sobriety
+and decomposition theorems without Hausdorffness. Recall three notions used
+below: in Gruenhage's \emph{$W$-game} at $x \in X$, Player~I offers open
+neighbourhoods $U_n \ni x$ and Player~II picks points $x_n \in U_n$; $X$ is a
+\emph{$W$-space} if at every $x$, Player~I has a strategy forcing $x_n \to x$
+(a game-theoretic strengthening of first countability). In the \emph{strong
+Choquet game}, Player~I proposes nested pairs $(x_n, U_n)$ with $x_n \in U_n$
+open, Player~II shrinks to an open $V_n$ with $x_n \in V_n \subseteq U_n$,
+requiring $U_{n+1} \subseteq V_n$, and Player~II wins if $\bigcap_n V_n \ne
+\emptyset$ (a completeness property holding on all locally compact Hausdorff
+and all completely metrizable spaces, though not on every locally compact $T_1$
+space: the cofinite topology on $\N$ is a counterexample). Finally, a \emph{dcpo} is a poset in which
+every nonempty directed subset has a supremum, and its \emph{Scott topology}
+consists of all upper sets $U = \up U$ inaccessible by directed suprema
+($\sup D \in U \implies D \cap U \ne \emptyset$).
+
+\begin{theorem}[Sobriety from topological games and Scott orders]
+\label{thm:game-sobriety}
+\begin{enumerate}
+  \item Every first-countable coherent Scott dcpo that is locally compact or
+    core-compact is sober (resolving the coherent case of Zhengmao He's
+    question~\cite{he-2026-locally-compact-dcpo,he-zhang-2026-scott}, via a
+    nested compact intersection theorem for first-countable coherent Scott
+    dcpos).
+  \item Every well-filtered $W$-space is quasi-sober, hence sober whenever
+    $T_0$: in any irreducible closed set $F$, playing Player~I's winning
+    $W$-game neighbourhood strategies simultaneously at $a, b \in F$ and at all
+    previously chosen sequence terms (using padded histories) builds a single
+    sequence $(s_n)$ in $F$ converging simultaneously to $a$, $b$, and every
+    $s_j$; compactness of its tails lets well-filteredness produce a common
+    upper bound in $F$.
+  \item Every strongly Choquet space in which every point closure
+    $\cl{\{x\}}$ is $G_\delta$ is quasi-sober (via a countable closed-cover
+    trapping lemma inside irreducible closed sets).
+  \item In any Scott space or $C$-space (locally supercompact space),
+    comparability-invariant sets are clopen. Under subparacompactness, every
+    open cover admits a member containing an entire point closure $\down x$,
+    forcing every $\down x$ to possess a least element $m$; the principal
+    upper sets $\up m$ then partition the space into compact clopen pieces
+    refining every open cover. (Likewise, every paracompact Scott space admits
+    star-finite open refinements, even though arbitrary countable paracompact
+    $T_0$ spaces need not.)
+\end{enumerate}
+\end{theorem}
+
+\section{The Separation-Free Way-Below Hierarchy}
+
+Before turning to counterexamples, notice how far core-compactness alone
+pushes local convergence theory without the Hausdorff axiom:
+
+\begin{theorem}[{\v{S}}apirovski\u{\i}, Malykhin--Tironi, and Arhangel'ski\u{\i}--Bella without Hausdorffness]
+Let $X$ be a space of countable tightness (every $x \in \cl{A}$ lies in
+$\cl{B}$ for a countable $B \subseteq A$).
+\begin{enumerate}
+  \item If $X$ is semiregular and core-compact, then $X$ has countable
+    $\pi$-character at every point.
+  \item If $X$ is $T_1$ and core-compact, or $T_1$ and compactly generated
+    (a $k_2$-space), or KC and a $k_1$-space, then $X$ has the Pytkeev property
+    (for $x \in \cl{A} \setminus A$, there is a countable family of infinite
+    subsets of $A$ such that every neighbourhood of $x$ contains a member of the
+    family).
+  \item If $X$ is core-compact---with \emph{no} separation axiom whatsoever---$X$
+    has countable strong fan tightness: whenever $x \in \bigcap_{n \in \N}
+    \cl{A_n}$, one can pick $a_n \in A_n$ with $x \in \cl{\{a_n : n \in \N\}}$.
+\end{enumerate}
+\end{theorem}
+
+Two mechanisms drive this: an $\omega_1$ closed-tail obstruction on decreasing
+way-below chains $V_{m+1} \llopen V_m$ (producing an increasing closed union
+via countable tightness that defeats cross-selections of finite open covers),
+and almost-disjoint initial-segment coding of countable selections
+$f \in \prod_n B_n$ amalgamated by priority across countably many cluster
+witnesses.
+
+\section{A Counterexample Ladder Through \texorpdfstring{$T_0$, $T_D$, and $T_1$}{T0, TD, and T1}}
+\label{sec:core-compact-ladder}
+
+\cref{thm:core-compact-collapse} left open what happens when coherence is
+dropped in second-countable $T_1$ spaces, when the $d$-space axiom is dropped
+in coherent second-countable $T_0$ spaces, or when first countability is
+breached in coherent core-compact $T_1$ spaces. Every single remaining rung of
+the ladder turns out to be inhabited by a $\ZFC$ construction.
+
+\begin{construction}[Coded cylinder: dropping coherence]
+On the countable set $2^{<\N}$ of finite binary words, equip each word with a
+rational height depending only on length and a nonempty closed support inside
+its cylinder of the Cantor set $2^{\N}$, gated by an infinite-path coding
+rule. Basic open sets restrict supports to a clopen region of $2^{\N}$, impose
+a strict upper bound on height, and omit finitely many points. Lowering the
+height bound witnesses $V \llopen U$, so the space is countable,
+second-countable, $T_1$, and core-compact. Yet coding any candidate
+neighbourhood $K$ of the empty word along an infinite binary path forces the
+elements of $K$ in the closed slice over that path to have no greatest height,
+defeating compactness of $K$ (and cutting coherence on two slices intersecting
+in a lower ray).
+\end{construction}
+
+\begin{construction}[Finite lower Vietoris query cylinder: dropping the $d$-space axiom]
+For any space $X$, give the set $\Ffin(X)$ of nonempty finite subsets of $X$
+the lower Vietoris topology generated by $H(U) = \{A \in \Ffin(X) : A \cap U
+\ne \emptyset\}$. Because binary union is continuous and maps $K \times L$
+onto $K \cap L$ for saturated sets $K, L$, $\Ffin(X)$ is \emph{automatically
+coherent} for every $X$, and is core-compact iff $X$ is core-compact, $T_D$
+(every point is locally closed) iff $X$ is $T_1$, and a $d$-space iff $X$ is
+finite and $T_1$! Building a countable, second-countable, $T_1$, core-compact query
+cylinder $X$ whose Cantor paths test finite sets in a candidate neighbourhood
+$K$ of $\{e\} \in \Ffin(X)$ produces a countable, second-countable, coherent,
+core-compact $T_D$ space in which every bounded directed set has a greatest
+element and binary joins are continuous, yet $\{e\}$ has no compact
+neighbourhood.
+\end{construction}
+
+\begin{construction}[Lift-hull trees: coherent core-compact $T_1$ without compact neighbourhoods]
+\label{con:lift-hull}
+What if we demand $T_1$ (hence $d$-space), coherence, and core-compactness at
+once? By \cref{thm:core-compact-collapse}, any non-locally-compact example
+must be uncountable and fail first countability (and fail $W$-space). Build
+$X$ out of well-founded rooted trees whose roots carry a rational height
+$q \in \Q \cap (0,1)$ and a real tag $r \in \R$, each internal node storing an
+injective sequence of lower-height children $u \colon \N \to X$ and a free
+ultrafilter $g$ on $\N$ so that $u(n)$ has height bounded below some $c < q$
+along a member of $g$. Define the \emph{lift hull} $H(S)$ of $S \subseteq X$
+by closing recursively under valid lifts along ultrafilters supported in the
+hull, and choose a maximal admissible family $\mathcal{A}$ of countably
+infinite generators converging in height, taking open sets to be height cuts
+$X_{<a}$ minus finitely many points and finitely many hulls $H(A)$ ($A \in
+\mathcal{A}$).
+
+Then $X$ is a nonempty core-compact $T_1$ space of cardinality $2^{\cont}$
+with astonishingly skewed smallness properties:
+\begin{enumerate}
+  \item Every nonempty open set (and indeed every nonempty $G_\delta$ set) is
+    uncountable, and every free ultrafilter below height $b$ admits
+    continuum-many lifts at any rational height $q > b$, certifying
+    core-compactness.
+  \item Yet every compact subset $K \subseteq X$ meets each height finitely
+    and is therefore countable (if $K$ contained a generator $A \in
+    \mathcal{A}$, all $2^{\cont}$ ultrafilters on $A$ would realise distinct
+    limits above $A$ in $K$).
+  \item Maximality of $\mathcal{A}$ forces every subset of a compact set $K$
+    to be compact! Hence $X$ is trivially coherent (compact sets are closed
+    under subset and intersection), while no point has a compact
+    neighbourhood.
+\end{enumerate}
+Adjoining one cofinite point $\infty$ preserves coherence precisely because
+every compact subset of $X$ is hereditarily compact; adding a disjoint
+cofinite layer, and summing with the Sierpi{\'n}ski space or with a Scott chain
+that is not $T_D$, realises all
+twelve combinations of compactness, Baireness, and separation across $T_1$,
+$T_D \setminus T_1$, and $T_0 \setminus T_D$.
+\end{construction}

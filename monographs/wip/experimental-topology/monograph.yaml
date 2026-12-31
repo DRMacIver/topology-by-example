@@ -1,0 +1,22 @@
+id: experimental-topology
+series: Topology by Example
+status: wip
+title: Weird Shit
+subtitle: Emergent T0 Theories and Unusual Constructions from the Topological Classification
+version: "0.1.0"
+date: "2026-12-31"
+summary: >-
+  An unnumbered, work-in-progress experimental monograph touring the
+  unexpectedly coherent T0 theories and strange constructions uncovered while
+  pushing a multi-hundred-property topological classification past its familiar
+  Hausdorff core. Excluding set-theoretic forcing comparisons (treated in
+  Set-Theoretic Universes for Topology) and non-T0 or indiscrete artifacts,
+  this first draft organizes seven emerging T0 bodies of theory---non-Hausdorff
+  one-dimensional homotopy and monotone-light factorization, compact-preserving
+  coarsenings and marked multigraphs, non-Hausdorff core-compactness and
+  sobriety games, upper-Vietoris covering games, cut-point and bridge rigidity
+  for homeomorphism groups, Artinian finite homotopy models and Higman posets,
+  and pure-ZFC P-point, measure-density, and rigid-trace refinements---alongside
+  three shorter interludes on the T0 Babel cubes, four-step MOBI
+  factorizations, and dense colour graphs, finite-row complements, Boolean
+  gamma-permanence, and T0/T1 Toronto spaces.

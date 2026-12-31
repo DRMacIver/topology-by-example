@@ -1,0 +1,238 @@
+\chapter{Compact-Preserving Coarsenings and Marked Multigraphs}
+\label{ch:coarsenings}
+
+Take the ordinary $2$-sphere $S^2$, mark its north pole $p$, keep every open set
+missing $p$, and retain an open neighbourhood of $p$ only when its complement
+in $S^2$ is countable. Calling this coarsened space $\mathcal{C}_p(S^2)$, the
+antipodal map immediately ceases to be continuous, the covering dimension
+crashes from $2$ to $1$, and every continuous self-map must fix a point. Yet
+a map into $S^2$ from any metric space, sequential space, or compactly
+generated space is continuous if and only if it is continuous into
+$\mathcal{C}_p(S^2)$! Because standard $n$-simplices $\Delta^n$ (triangles, tetrahedra,
+and higher simplices), unit cubes $I^n$, and disks are all compact metric
+spaces, not one convergent sequence, compact subset, singular simplex (a
+continuous map $\Delta^n \to X$, together with how its boundary faces match up),
+homotopy group, or homology group changes!
+
+This trick turns out not to be an isolated dirty hack. Generalised to arbitrary
+marked sets $X[A]$, global cocountable coarsenings $\mathcal{G}(X)$, and marked
+multigraphs $|G|[M]$, it forms a razor-sharp theory that simultaneously maps
+the exact boundary of \cref{ch:one-dim-nonhausdorff} and separates fixed points,
+homeomorphism groups, and covering dimension with zero change to compact
+test maps.
+
+\section{Countable Closed Sets Control Compact Maps}
+\label{sec:countable-closed-lifting}
+
+\begin{definition}[Marked and global cocountable coarsenings]
+For a space $X$ and subset $A \subseteq X$, the \emph{marked cocountable
+coarsening} $X[A]$ has the topology whose open sets are those open subsets of
+$X$ that either miss $A$ or have countable complement in $X$. When $A = \{p\}$,
+we write $\mathcal{C}_p(X) = X[\{p\}]$; when $A = X$, we obtain the
+\emph{global cocountable coarsening} $\mathcal{G}(X)$, whose open sets are
+$\emptyset$ and the open sets of $X$ with countable complement.
+\end{definition}
+
+Why do convergent sequences and compactly generated domains ignore the massive
+loss of open sets around $A$?
+
+\begin{lemma}[Countable-closed-set lifting]
+\label{lem:countable-closed-lift}
+Let $X$ be a sequential US space (every convergent sequence has a unique limit).
+\begin{enumerate}
+  \item Every countable compact subset of $X$---in particular, the hull
+    $\{z\} \cup \{w_n : n \in \N\}$ of a convergent sequence---is closed in $X$.
+  \item If $Y$ is sequential and $f \colon Y \to X$ pulls back every countable
+    closed subset of $X$ to a closed subset of $Y$, then $f$ is continuous.
+  \item If moreover every closed countably compact subset of $X$ is compact
+    (for example when $X$ is Lindel{\"o}f or metrizable), then every map
+    $f \colon Y \to X$ from a compactly generated domain $Y$ pulling back
+    countable closed sets to closed sets is continuous.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Every countable compact space is sequentially compact. In a sequential US space,
+if a sequence inside a countable compact set $K$ converges in $X$ to $x$, a
+subsequence converges inside $K$ to $y \in K$, forcing $x = y$ by uniqueness of
+limits; hence $K$ is sequentially closed and thus closed.
+
+Now suppose $f \colon Y \to X$ pulls back countable closed sets to closed sets.
+If $(y_n)$ converges to $y$ in $Y$ while $f(y_n)$ failed to converge to $f(y)$,
+passing to a subsequence gives an open neighbourhood $U \ni f(y)$ avoiding all
+$f(y_n)$. If some further subsequence of $(f(y_n))$ converges to a point
+$z \in X$ (necessarily $z \ne f(y)$, as $z \notin U$), then its countable
+closed hull $\{z\} \cup \{f(y_{n_k})\}$ pulls back to a closed set in $Y$
+containing all $y_{n_k}$ yet missing $y$, contradicting $y_n \to y$. If no
+subsequence converges in $X$, any infinite subset of $\{f(y_n)\}$ is closed and
+discrete in $X$, again pulling back to a closed set missing $y$. Thus $f$ is
+sequentially continuous, which is full continuity when $Y$ is sequential.
+
+Finally, suppose closed countably compact sets in $X$ are compact. Since $Y$ is
+compactly generated, it is enough to show that $g = f \circ h$ is continuous for
+every continuous $h \colon K \to Y$ from a compact Hausdorff space $K$. The map
+$g$ also pulls countable closed sets back to closed sets. First, $g(L)$ is closed
+for every compact $L \subseteq K$: if a sequence in $g(L)$ converges to $x$, its
+hull $D$ is countable and closed, $g$ is continuous on $g^{-1}(D)$ because every
+relatively closed subset of $D$ is countable and closed in $X$, and so
+$g(L) \cap D$ is countable and compact, hence closed, and contains $x$. Next,
+$g(K)$ is countably compact, since otherwise it would contain an infinite
+countable set $D$ closed and discrete in $X$, and the compact set $g^{-1}(D)$
+would map continuously onto $D$. Hence $g(K)$ is compact. Now let $U$ be an open
+neighbourhood of $g(k)$. For each $z \in g(K) \setminus U$ the fibre
+$g^{-1}(\{z\})$ is closed and misses $k$, so regularity gives a closed
+neighbourhood $S_z$ of $k$ missing it, and $g(S_z)$ is a closed set missing $z$.
+Finitely many of the open sets $X \setminus g(S_z)$ cover the compact set
+$g(K) \setminus U$, and the intersection of the corresponding $S_z$ is a
+neighbourhood of $k$ mapped into $U$.
+\end{proof}
+
+Since every countable closed subset $F$ of $X$ remains closed in $X[A]$ and in
+$\mathcal{G}(X)$ (its complement is open in $X$ and misses only countably many
+points), \cref{lem:countable-closed-lift} applies verbatim to the identity map
+between $X$, $X[A]$, and $\mathcal{G}(X)$:
+
+\begin{theorem}[Invariance of singular invariants and dimension prescription]
+\label{thm:coarsening-main}
+Let $X$ be a sequential US space in which closed countably compact sets are
+compact (e.g.\ metrizable).
+\begin{enumerate}
+  \item For every $A \subseteq X$, $X$ and $X[A]$ (as well as $\mathcal{G}(X)$)
+    have the exact same convergent sequences, compact subsets, continuous maps
+    from compactly generated spaces, singular simplicial sets, homotopy groups
+    $\pi_n(-, x)$ ($n \ge 1$), and singular homology groups $H_n(-; R)$.
+  \item When $X$ is regular, $T_1$, and has no nonempty countable open subset,
+    for every nonempty $A \subseteq X$ and integer $n \ge 0$,
+    \[
+      \dim X[A] \le n \iff |A| \le n.
+    \]
+    Thus every finite nonzero mark set sets the covering dimension to $|A|$
+    exactly, while infinite mark sets give infinite covering dimension.
+  \item When $X$ is uncountable, sequential, US, and has $G_\delta$ points, a
+    map $f \colon X[A] \to Y[B]$ (under the same hypotheses on $Y$) is
+    homeomorphic iff $f \colon X \to Y$ is a homeomorphism mapping $\cl{A}$ onto
+    $\cl{B}$. In particular, $\Homeo(X[A])$ equals the setwise stabiliser of
+    $\cl{A}$ in $\Homeo(X)$.
+\end{enumerate}
+\end{theorem}
+
+The dimension lower bound uses $(n+1)$ marks plus one extra point lacking
+countable neighbourhoods: the $(n+2)$ cofinite open sets each omitting all but
+one of these points form an open cover whose shrinkings must meet in a point of
+multiplicity $n+2$. For the upper bound when $1 \le |A| \le n$, taking one
+cover member per mark already leaves at most a countable remainder $L$; using
+regularity to cover $L$ inductively by pairwise disjoint open sets missing $A$
+produces a refinement of multiplicity at most $n+1$. Meanwhile, in an
+uncountable space with $G_\delta$ points, countable intersections of
+cocountable sets stay cocountable, so the non-$G_\delta$ points of $X[A]$
+recover $\cl{A}$ topologically!
+
+\begin{example}[Why weak Hausdorffness cannot be weakened to $k_2$-Hausdorff]
+For $d \ge 2$ and any basepoint $p$, the pointed coarsening $\mathcal{C}_p(S^d)$
+is compact, $k_2$-Hausdorff (any two continuous maps from a compact Hausdorff
+space agree on a closed set, preserved here by \cref{lem:countable-closed-lift}
+since $S^d$ is metrizable), of covering dimension
+$\dim \mathcal{C}_p(S^d) = 1$, and has the fixed-point property---every
+continuous self-map fixes a point (more generally, for a nonempty sequential
+US Baire space $X$ with $G_\delta$ points, $\mathcal{C}_p(X)$ has the fixed-point property iff it is
+connected, iff no point except possibly $p$ is isolated). Yet $\mathcal{C}_p(S^d)$
+preserves $H_d(-; R) \cong R$ and $\pi_d \ne 0$, and $\mathcal{C}_p(\R\mathrm{P}^2)$
+preserves the order-$2$ twist in $\pi_1(\R\mathrm{P}^2) \cong \Z/2\Z$ and
+$H_1(\R\mathrm{P}^2; \Z) \cong \Z/2\Z$! So in dimension at most~$1$, neither
+$k_2$-Hausdorff nor US can replace weak Hausdorffness as a sufficient condition
+for the conclusions of \cref{thm:tc1-main}.
+
+Similarly, applying $\mathcal{G}$ to an appropriate product of spheres yields a
+strongly zero-dimensional space that nonetheless preserves $\pi_1 = \Z$ and
+nontrivial higher homotopy groups.
+\end{example}
+
+\begin{example}[An arcless, contractible, locally path-connected $k_2$-Hausdorff Hilbert cube]
+Applying $\mathcal{G}$ to the Hilbert cube $Q = [0,1]^{\N \times \N}$ yields
+$\mathcal{G}(Q)$, which retains every compact subset of $Q$ and stays
+$k_2$-Hausdorff, yet contains \emph{no arc} because every Hausdorff subspace of
+$\mathcal{G}(X)$ is countable. Remarkable though it seems, the standard
+row-shifting and scaling contraction
+$H(t, \cdot)$ on $Q$ (which displays $t(1-t)$ in column zero of sufficiently
+high rows and is injective on every slice $0 < t < 1$) remains jointly
+continuous as a map $[0,1] \times \mathcal{G}(Q) \to \mathcal{G}(Q)$! A moving-fibre
+criterion explains why: for a compact regular hereditarily Lindel{\"o}f
+parameter space $T$ and $T_1$ target $Y$, an originally continuous homotopy
+$H \colon T \times X \to Y$ descends continuously to
+$T \times \mathcal{G}(X) \to \mathcal{G}(Y)$ iff for every $y \in Y$, the set
+$E_y$ of points $x \in X$ with $H(t, x) = y$ for some $t$ whose slice
+$H(t, \cdot)$ is nonconstant is countable. That makes $\mathcal{G}(Q)$ contractible and locally path connected
+while utterly devoid of embedded arcs.
+\end{example}
+
+\section{Combinatorics of Marked Multigraphs}
+\label{sec:marked-graphs}
+
+Let $G = (V, E)$ be a finite multigraph without isolated vertices, let $|G|$ be
+its usual topological realisation (gluing intervals along vertices), and fix a
+marked vertex subset $M \subseteq V$ to form $|G|[M]$. By
+\cref{thm:coarsening-main}, $|G|[M]$ has the exact same compact subsets and
+continuous maps from compact Hausdorff spaces as $|G|$, yet sliding the marks
+separates the \emph{fixed-point property} (every continuous self-map has a
+fixed point) from the \emph{homeomorphism fixed-point property} (every
+autohomeomorphism has a fixed point). Recall that a \emph{bridge} in a graph is
+an edge whose removal increases the number of connected components (such as a
+leaf stem, whereas an edge lying on a cycle is not a bridge).
+
+\begin{theorem}[Marked multigraph classification]
+\label{thm:marked-graphs}
+\begin{enumerate}
+  \item \textbf{Avoiding-walk criterion:} A vertex map $f \colon V \to V$
+    extends to a continuous fixed-point-free self-map of $|G|[V]$ if and only
+    if $f(v) \ne v$ for all $v \in V$ and, for every edge $e \in E$ with
+    endpoints $a_e, b_e$, the vertices $f(a_e)$ and $f(b_e)$ lie in the same
+    connected component of $G \setminus e$. Whenever this holds, a single
+    finite-fibre extension is simultaneously continuous on $|G|[M]$ for every
+    mark set $M \subseteq V$ preserved by $f$.
+  \item \textbf{Trees modulo loops:} $|G|[V]$ has the fixed-point property if
+    and only if deleting all loops from $G$ leaves a tree. Merely marking the
+    two endpoints of a single bridge already forces the fixed-point property.
+  \item \textbf{Homeomorphisms:} If $G$ has an edge and every vertex of degree
+    $0$ or $2$ is marked (loops counting twice), every homeomorphism of
+    $|G|[M]$ induces an automorphism of $(G, M)$, and every automorphism of
+    $(G, M)$ is induced by a homeomorphism; hence $|G|[M]$ has
+    the homeomorphism fixed-point property iff every automorphism of $(G, M)$
+    fixes a vertex or sends some edge to itself.
+\end{enumerate}
+\end{theorem}
+
+The avoiding-walk necessity is proved by a lovely moving cut along the edge
+$e$: colour the component of $f(a_e)$ in $G \setminus e$ red and all other
+vertices blue. At time $t \in [0,1]$, assign the initial segment
+$d([0,t])$ of every edge $d$ to the colour of its start vertex and $d([t,1])$
+to its end vertex. The red and blue sets cover $|G|$ and meet solely at $e(t)$;
+if a continuous path $t \mapsto \tilde{f}(e(t))$ avoids $e(t)$ everywhere,
+compactness forces red and blue times to be disjoint closed subsets covering
+$[0,1]$, keeping $f(a_e)$ and $f(b_e)$ in the same component of $G \setminus e$.
+Conversely, mapping each edge affinely along an avoiding walk, with an
+out-and-back trip along an adjacent edge when $f(a_e) = f(b_e)$, supplies a
+finite-fibre extension.
+
+\begin{example}[Sliding two marks through all three fixed-point outcomes]
+Form a four-vertex multigraph $G$ from a circle of two parallel edges between
+$0$ and $1$, plus pendant leaves $2$ at $0$ and $3$ at $1$. Marking any two
+vertices yields a compact connected space of covering dimension~$2$ with the
+exact same compact Hausdorff test maps as $|G|$, yet sliding the two marks
+realises all three consistent `(fixed-point property, homeomorphism fixed-point
+property)` combinations:
+\begin{itemize}
+  \item $M = \{0, 2\}$: the edge between $0$ and $2$ is a bridge whose endpoints
+    are both marked, so every continuous self-map has a fixed point.
+  \item $M = \{0, 3\}$: every graph automorphism of $(G, \{0,3\})$ fixes all
+    four vertices (exchanging at most the two parallel edges), so $|G|[M]$ has
+    the homeomorphism fixed-point property; yet the vertex map
+    $0 \mapsto 3,\; 1 \mapsto 0,\; 2 \mapsto 3,\; 3 \mapsto 0$ preserves
+    $M = \{0,3\}$ and satisfies the avoiding-walk criterion on every edge and
+    bridge, extending to a continuous fixed-point-free self-map of $|G|[M]$.
+  \item $M = \{0, 1\}$: interchanging $(0,2) \leftrightarrow (1,3)$ together
+    with the two parallel edges is an automorphism of $(G, \{0,1\})$ that moves
+    every vertex and every edge, so it gives a fixed-point-free involution of
+    $|G|[M]$. (Without exchanging the parallel edges, their midpoints would
+    be fixed.)
+\end{itemize}
+\end{example}

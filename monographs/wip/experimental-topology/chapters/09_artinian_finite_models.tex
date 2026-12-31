@@ -1,0 +1,283 @@
+\chapter{Artinian Homotopy Models, Higman Posets, and Local Homotopy}
+\label{ch:finite-models}
+
+Finite $T_0$ spaces look like discrete poset combinatorics until McCord's
+theorem~\cite{mccord1966,barmak2011} translates them directly into the weak
+homotopy types of finite simplicial complexes. Even better, finite $T_0$ posets
+turn out to act as exact deformation-retract skeletons for huge infinite classes
+of $T_0$ spaces, while also housing compact pathological algebraic objects
+such as an acyclic, non-aspherical poset whose fundamental group is Higman's
+infinite four-generator group~\cite{higman1951,bdh1980}.
+
+\section{Artinian Finite Homotopy Models and Well-Partial-Orders}
+\label{sec:artinian-models}
+
+Place two incomparable points $a$ and $b$ above the chain of natural numbers,
+with open sets being the lower sets. Even though the chain is infinite,
+sending every natural number to $0$ defines a \emph{deformation retraction}
+onto the $3$-point subspace $S = \{0, a, b\}$ keeping $S$ fixed: a continuous
+homotopy $H \colon X \times [0,1] \to X$ starting at $H(\cdot, 0) =
+\mathrm{id}_X$, ending inside $S$ at time $1$, and keeping every point of
+$S$ stationary ($H(s, t) = s$) throughout. Here we keep points fixed at
+time $t = 0$ and snap immediately to the retraction at every $t > 0$
+(continuous at $0$ because points move only downwards in the lower-set
+order!). Whenever $X$ deformation retracts onto $S$, every homotopy and
+homology invariant of $X$ coincides with that of $S$. This simple trick
+generalises to every Artinian $T_0$ space, provided we only ask the homotopy
+to fix a prescribed finite set of points rather than all of $S$.
+
+\begin{definition}[Artinian space]
+A topological space $X$ is \emph{Artinian} if every strictly descending sequence
+of open sets stabilises (equivalently, every nonempty family of open sets has
+a minimal member). In particular every point $x$ has a least open neighbourhood
+$U_x$, so the topology is Alexandrov. The converse fails: an infinite discrete
+space is Alexandrov but not Artinian.
+\end{definition}
+
+In this chapter's convention for Alexandrov and Artinian spaces, write
+$x \le y$ when every open neighbourhood of $y$ contains $x$, so open sets are
+precisely the lower sets. A set $U$ is \emph{directed} if every finite subset
+of $U$ has an upper bound in $U$.
+
+\begin{theorem}[Pointed Artinian finite homotopy model theorem]
+\label{thm:artinian-model}
+Let $X$ be an Artinian $T_0$ space and let $D \subseteq X$ be any finite set of
+marks. Then there are a finite $T_0$ subspace $S \supseteq D$, a retraction
+$r \colon X \to S$, and a homotopy in $X$ from $\mathrm{id}_X$ to $r$ keeping
+$D$ pointwise fixed throughout (the other points of $S$ may move at
+intermediate times). Moreover $S$ can be chosen so that:
+\begin{enumerate}
+  \item $X$ contracts to a point $d \in D$ keeping $d$ fixed if and only if
+    $S$ does;
+  \item $S$ has the exact same covering dimension as $X$;
+  \item any two points of $D$ belong to the same path component in $X$ iff they
+    do in $S$, and $S$ preserves all pointed homotopy and homology groups.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline (Kukie{\l}a interpolation)]
+Start with the least open neighbourhoods $\{U_d : d \in D\}$ of the marks.
+Using the Artinian descending-chain condition, enlarge this finite family by
+adding finitely many directed open sets so that every point $x \in X$ belongs
+to a least member of the family.
+
+Choose one representative point in each family member in order of increasing
+inclusion: in each member $M$, directedness allows us to pick a representative
+dominating every mark in $M$ as well as the representatives of all strictly
+smaller members and lying outside those smaller members (a directed open set
+is never a finite union of strictly smaller open sets).
+Sending each $x$ to the representative of its least member defines a
+continuous retraction onto a finite $T_0$ subspace $S \supseteq D$ fixing $D$.
+
+Now iterate this family refinement infinitely many times, at each stage
+inserting an intermediate family whose representatives dominate both adjacent
+stages' representatives (so that successive retractions $r_n, r_{n+1}$ lie
+pointwise below a common map $s_n$, giving $r_n \le s_n \ge r_{n+1}$) and refining
+around each earlier image point $y$ so every $x$ with $y \not\le x$ lies in a
+member missing $y$. Because the least family members containing $x$ form a
+descending chain in the Artinian space $X$, they stabilise at every single
+point $x$, forcing every sufficiently late image of $x$ to satisfy
+$r_n(x) \le x$. Even though the stabilisation index depends on $x$,
+Kukie{\l}a's continuous step-function interpolation across $[0, 1]$ stitches
+the retractions into a single homotopy from $\mathrm{id}_X$ to the first finite
+retraction $r_0$ keeping every mark in $D$ fixed at all times!
+\end{proof}
+
+What happens if we relax the Artinian assumption while forbidding infinite
+antichains? A poset is a \emph{well-partial-order} (WPO) if it is
+well-founded and has no infinite antichains (so the lower-set topology of a
+poset is Artinian exactly when the poset is a WPO). Using Dickson's lemma on
+products of WPOs yields a clean criterion for finite order retracts across
+partitions:
+
+\begin{proposition}[WPO partition retracts]
+Suppose a poset $P$ partitions into $A \sqcup B$ where $A$ and $B^{\mathrm{op}}$
+are both well-partial-orders. Then every finite subset $F \subseteq P$ lies in
+a finite order retract of $P$.
+\end{proposition}
+
+Indeed, in $A \times B^{\mathrm{op}}$, moving upwards increases $a \in A$ and
+decreases $b \in B$, preserving both $b \le a$ and $a \not\le b$. Since
+$A \times B^{\mathrm{op}}$ is a WPO by Dickson's lemma, those upper conditions
+are generated by finitely many minimal pairs; adding those coordinates as marks
+for separate finite order retracts on $A$ and $B$ guarantees that comparisons
+across the partition are both preserved and reflected! (In the companion study
+of Artinian spaces, $1{,}132{,}635$ $T_0$ profiles survive the known exclusions,
+and $49$ properties suffice to tell surviving profiles apart. Of these profiles
+$293{,}072$ are realised in $\ZFC$, while each of the others exists exactly under
+a stated cardinal hypothesis, in some cases the existence of a measurable
+cardinal.)
+
+\section{An Acyclic, Non-Aspherical Finite Poset with Higman's Group}
+\label{sec:higman-poset}
+
+Can a finite connected space have the exact integral singular homology of a
+point---$H_n(X; \Z) = 0$ for all $n \ge 1$, called \emph{integrally
+acyclic}---while still trapping unfillable $2$-dimensional spheres
+($\pi_2(X) \ne 0$, so not \emph{aspherical}) and carrying an infinite,
+torsion-free, nonabelian fundamental group?
+
+To see how a space can fool singular homology completely while remaining
+homotopically intricate, recall three mechanisms~\cite{hatcher2002}:
+\begin{enumerate}
+  \item \textbf{Perfect groups vanish in $H_1$:} Because $H_1(X; \Z)$ is
+    the abelianisation $\pi_1 / [\pi_1, \pi_1]$, any \emph{perfect} group
+    ($G = [G, G]$, where every element is a product of commutators
+    $aba^{-1}b^{-1}$) has $H_1 = 0$ and becomes invisible to integral
+    $1$-homology.
+  \item \textbf{Balanced presentations of perfect groups give acyclic
+    complexes:} Given a finite presentation $G = \langle g_1, \dots, g_r \mid w_1, \dots, w_s \rangle$,
+    glue $r$ loops ($1$-cells) to one base vertex ($0$-cell) and attach $s$
+    disks ($2$-cells) along the relator loops $w_j$. The resulting
+    \emph{presentation complex} $K$ has $\pi_1(K) \cong G$. When $r = s$
+    (\emph{balanced}), its Euler characteristic is $\chi(K) = 1 - r + r = 1$.
+    Since Euler characteristic equals the alternating sum
+    $1 - \operatorname{rank} H_1 + \operatorname{rank} H_2$ and $H_2$ of a
+    $2$-complex is free abelian, any balanced presentation of a perfect group
+    automatically yields an acyclic $2$-complex ($H_1 = H_2 = 0$).
+  \item \textbf{Universal covers unmask $\pi_2$ via Hurewicz:} For a CW
+    complex $X$, the \emph{universal covering space} $\widetilde{X} \to X$
+    unwraps every loop so that $\pi_1(\widetilde{X}) = 1$ while keeping
+    $\pi_n(\widetilde{X}) \cong \pi_n(X)$ for $n \ge 2$ and carrying a free
+    deck action of $G = \pi_1(X)$. By the \emph{Hurewicz theorem}, the first
+    nonvanishing homotopy group of a simply connected space coincides with
+    its integral homology: $\pi_2(X) \cong \pi_2(\widetilde{X}) \cong
+    H_2(\widetilde{X}; \Z)$. Keeping track of deck-group translates inside
+    $\widetilde{X}$ turns homology classes into modules over the integer group
+    ring $\Z G$!
+\end{enumerate}
+
+Now let
+\[
+  G = \langle a, b, c, d \mid bab^{-1} = a^2,\; cbc^{-1} = b^2,\;
+  dcd^{-1} = c^2,\; ada^{-1} = d^2 \rangle
+\]
+be Graham Higman's famous $4$-generator $4$-relator group~\cite{higman1951},
+and let $K$ be its $2$-dimensional presentation complex. Three facts about $G$
+and $K$ are classical~\cite{bdh1980}:
+\begin{enumerate}
+  \item $G$ is infinite and torsion-free (it splits as an amalgamated product
+    of two torsion-free $BS(1,2)$ amalgams over a free rank-$2$ subgroup $C$),
+    and $a$ has infinite order.
+  \item $G$ is perfect (each generator is a commutator: $a = [b, a]$, and
+    cyclically), hence nonabelian with $H_1(K; \Z) = 0$.
+  \item Since the presentation is balanced ($4$ generators, $4$ relators),
+    $\chi(K) = 1$, forcing $H_2(K; \Z)$ to be free abelian of rank
+    $\chi - 1 + \operatorname{rank} H_1 = 0$; hence $K$ is integrally acyclic.
+\end{enumerate}
+
+Now form $Y = K \vee S^2$ with inclusion $\iota \colon S^2 \to Y$, pick a
+nontrivial element $g \in G$ (say $g = a$), and attach a $3$-cell along a map
+$\varphi \colon S^2 \to Y$ representing $[\varphi] = 2\iota - g \cdot \iota \in
+\pi_2(Y)$:
+\[
+  X = (K \vee S^2) \cup_\varphi e^3.
+\]
+
+\begin{theorem}[Banach-algebra obstruction to asphericity]
+The finite CW-complex $X$ (and hence, by McCord's theorem~\cite{mccord1966},
+any finite $T_0$ poset weakly equivalent to it) is integrally acyclic, has
+fundamental group $\pi_1(X) \cong G$ (infinite, torsion-free, nonabelian), yet
+has $\pi_2(X) \ne 0$, so $X$ is not aspherical.
+\end{theorem}
+
+A direct mapping-cylinder construction gives a poset model of $X$ with only
+$145$ points, its homology checked by computer rather than in Lean. The
+repository also contains an $84$-point finite $T_0$ space which is proved in
+Lean to be integrally acyclic, to have fundamental group $G$ and not to be
+aspherical. That proof uses a twisted cocycle on the universal cover instead of
+the argument below, and we do not claim that the $84$-point space is weakly
+equivalent to $X$.
+
+\begin{proof}
+Since attaching a $2$-sphere and a $3$-cell preserves $\pi_1$~\cite{hatcher2002},
+$\pi_1(X) \cong \pi_1(K) = G$. On integral homology, $\pi_1(Y)$ acts
+trivially on $H_2(Y; \Z) \cong \Z$, so $\varphi_*$ sends the generator of
+$H_2(S^2)$ to $2 - 1 = 1$. Thus the cellular boundary $\partial_3 \colon
+\Z \to \Z$ is an isomorphism, giving $H_2(X; \Z) = H_3(X; \Z) = 0$ as well as
+$H_1(X; \Z) = 0$: $X$ is integrally acyclic!
+
+To see that $\pi_2(X) \ne 0$, pass to universal covers $\widetilde{X} \supset
+\widetilde{Y} \supset \widetilde{K}$. Because $\widetilde{Y} / \widetilde{K}$
+is a wedge of spheres $g \cdot S^2$ ($g \in G$) and $H_1(\widetilde{K}; \Z) =
+0$, we have $H_2(\widetilde{Y}; \Z) \twoheadrightarrow
+H_2(\widetilde{Y}, \widetilde{K}; \Z) \cong \Z G$ as a left $\Z G$-module,
+where the lifts $h \cdot \tilde{\varphi}$ map to $h \cdot (2 - g)$. Passing
+to cokernels, $H_2(\widetilde{X}; \Z)$ surjects onto $\Z G / \Z G \cdot (2 - g)$.
+By Hurewicz's theorem on the simply connected space $\widetilde{X}$,
+$\pi_2(X) \cong \pi_2(\widetilde{X}) \cong H_2(\widetilde{X}; \Z)$. Could
+$2 - g$ be a left unit in $\Z G$? Embed $\Z G$ into the Banach algebra
+$\ell^1(G)$. Because $\|g/2\|_1 = 1/2 < 1$, the element $2 - g$ has a
+\emph{two-sided inverse} in $\ell^1(G)$ given by the convergent Neumann
+series
+\[
+  u = \sum_{n=0}^{\infty} 2^{-n-1} g^n \in \ell^1(G).
+\]
+If $v(2 - g) = 1$ for some $v \in \Z G$, multiplying on the right by $u$ in
+$\ell^1(G)$ forces $v = u$. Yet since $g$ has infinite order, the coefficient
+of $u$ at the identity $1 \in G$ is $1/2 \notin \Z$, a contradiction! In one
+line: $2 - g$ has augmentation $1$, so killing it kills $H_2$; yet it is not a
+unit in $\Z G$, so $\pi_2(X)$ survives!
+\end{proof}
+
+\section{Descending Finite Models for Local Homotopy}
+\label{sec:local-homotopy}
+
+In another direction, local homotopy properties also fracture into clean
+poset-model obstructions. Distinguish \emph{LC} spaces (every neighbourhood
+of a point contains a smaller one contracting inside the outer
+one) from \emph{locally simply connected} ones (a neighbourhood basis of simply
+connected opens) and \emph{locally contractible} ones (a neighbourhood basis of
+contractible opens). Arranging copies of the $4$-point circle so that they
+descend to a limit point $p$, one obtains two countable compact first-countable
+$T_0$ spaces, both LC. In the \emph{descending two-spheres}, $p$ and a chain
+point below each circle complete it to a $6$-point model of $S^2$. Every point
+then has a basis of simply connected open neighbourhoods (at $p$, each
+contracting inside the next larger shell), yet every neighbourhood of $p$
+retracts onto a $6$-point sphere, so \emph{$p$ has no contractible neighbourhood
+at all}. In the \emph{descending circles}, every neighbourhood of $p$ retracts
+onto a $4$-point circle, so $p$ does not even have a simply connected
+neighbourhood. Variants of these, open extensions of countable powers of $S^1$
+and $S^2$, and other known examples supply twenty-two generators whose finite
+disjoint sums, together with the one-point space, realise all $6{,}384$
+realisable profiles of eight local-homotopy and twelve context properties!
+
+\section{Marked Singular Chains in Arbitrary Aspherical Spaces}
+\label{sec:marked-chains}
+
+Finite posets are not the only places where homological torsion interacts
+subtly with $\pi_1$. Take \emph{any} path-connected aspherical space $X$
+($\pi_j(X,x)=0$ for all $j \ge 2$), with \emph{zero} separation assumptions,
+no CW structure, and no universal cover. In classical topology, an aspherical
+space with $\pi_1 \cong \Z/p\Z$ (the infinite projective/lens space model)
+has homology $\Z/p\Z$ recurring in every positive odd degree. Must torsion---or
+even a finite quotient split back to $\pi_1$---always force periodic
+odd-degree homology in \emph{arbitrary} topological spaces where universal
+covers do not even exist?
+
+Rather than building a topological covering space, we imitate it purely at
+the chain level! Mark every singular simplex $\sigma \colon \Delta^j \to X$ by
+assigning to each $t \in \Delta^j$ a relative homotopy class of paths from the
+basepoint $x$ to $\sigma(t)$ compatibly with paths inside $\Delta^j$.
+Convexity of $\Delta^j$ fixes the mark uniquely from one vertex, while loop
+concatenation makes $G = \pi_1(X, x)$ act freely and transitively on the
+marks of each simplex. The resulting chain complex $A$ of marked singular
+chains plays the role of the singular chains of a universal cover: it is a
+\emph{free $\Z G$-resolution of $\Z$} (an exact complex of free $\Z G$-modules
+whose $0$-th homology is $\Z$, contracted by inductively filling marked
+vertices, edges, and higher $j$-spheres using asphericity), and passing to
+$G$-coinvariants $A_G$ (identifying each chain with all its $G$-translates)
+forgets the marks and recovers $C_*(X; \Z)$ canonically! Comparing $A$ against
+a finite product $T$ of polygonal $2$-cells acted on by a finite quotient $Q$
+of $G$ proves:
+
+\begin{theorem}[Periodic odd-degree torsion from lifted finite quotients]
+Let $X$ be path connected and aspherical, let $\varphi \colon \pi_1(X, x)
+\twoheadrightarrow Q$ surject onto a finite group, and suppose $H \le Q$ is a
+subgroup of prime order $p$ lifting homomorphically back to $\pi_1(X, x)$.
+Writing $k \ge 1$ for the number of $H$-fixed left cosets in $Q/H$,
+$H_{2km-1}(X; \Z)$ contains an element of order $p$ for every $m \ge 1$.
+(In particular, nontrivial finite $\pi_1$ forces periodic torsion in
+arbitrarily high odd degrees, whereas if every $\pi_1(X,x)$ is torsion-free
+abelian then every $H_j(X; \Z)$ is torsion-free!)
+\end{theorem}
