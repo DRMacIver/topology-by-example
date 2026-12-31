@@ -91,6 +91,31 @@ the three hypotheses, and the model construction relative to a
 supercompact. In particular the ideal quantifier ranges over
 arbitrary sets.
 
+## The partition model and the Cohen model
+
+The [partition model](../../content/theorems/continuum-partition-model.md)
+starts with a countable transitive model with a weakly compact cardinal.
+The argument uses countable domains and finite partial binary functions
+at the coordinates, allowing only finitely many old coordinates to change
+in an extension. Countable covering and a partition argument on triples
+give the two alternatives needed for bounding the number of regular open
+sets. The [certificate](../../lean/TopologyByExample/Forcing/ContinuumPartition/Consistent.lean)
+checks the sentence as well as the model. The
+[specialisation to a supercompact](../../lean/TopologyByExample/Axioms/Independence/ContinuumPartition.lean)
+lets the award checker use the result. Its
+[applications](../../lean/TopologyByExample/OpenProblems/Resolved/SmallBases.lean)
+give the negative direction for TBE-OP-2547, 8057, 8164, 9001, 9485,
+9492 and 11358. All except 9485 already had the positive direction.
+
+The [Cohen trace model](../../content/theorems/cohen-row-traces-extension.md)
+uses ordinary finite conditions. It has a different purpose. A countable
+collection of possible traces gives a small set of representatives
+for any countable family of open sets in a Rothberger space with bounded
+selections. The covering number of the meagre ideal in this same model
+then gives [single selections from ω-covers](../../content/theorems/cohen-groupable-omega-rothberger.md).
+Its [certificate](../../lean/TopologyByExample/Axioms/Independence/CohenRowTraces.lean)
+requires no large cardinal.
+
 ## Selecting points from a countable set
 
 For a point in the closure of a countable set enumerate that set without
@@ -140,6 +165,7 @@ principles and their checked model.
 | `52469316b2` | 265,600,465,522,742,774 | 77,421,566,386,296,068 | 22.5704% |
 | `70855c0ec0` | 264,348,434,237,289,258 | 78,673,597,671,749,584 | 22.9354% |
 | `70855c0ec0` omitting both additional principles | 285,562,684,290,186,230 | 57,459,347,618,852,612 | 16.7509% |
+| `8c45050aa7` | 259,994,496,217,894,486 | 83,027,535,691,144,356 | 24.2047% |
 
 For each revision, run the current [counting program](count.py) with
 the repository root of that revision as the working directory. Keep
