@@ -3437,5 +3437,25 @@ also give Lindelöfness under strong paracompactness or under core compactness
 and para-Lindelöfness. Replacing para-Lindelöfness by meta-Lindelöfness
 requires a separate argument.
 
+### Replay after the α-property implications
+
+With the α-property implications combined with the rules at
+`dffd78b28e`, the [doubled-star construction](covers/doubled45.json)
+still gives 260 maximal sets of 30 coordinates. Adding the double ray
+and tail limits gives ten sets of 31. The same ten acquire the
+pseudocompactness coordinate in the [wings construction](wings32.json).
+
+| Construction | Coarse outputs | Fine outputs | Overlap | Combined |
+|---|---:|---:|---:|---:|
+| Double ray and tail limits | 12,735,387,648 | 14,387,548,160 | 12,677,748,736 | 14,445,187,072 |
+| With wings | 19,928,610,816 | 23,017,154,048 | 19,894,088,448 | 23,051,676,416 |
+
+The overlap counts distinct projections of the fine outputs onto the
+coarse coordinates. In the [101-coordinate calculation](covers/orbit101.json),
+the split by the H-space property gives 300 neutral and 588 changed
+terms from 1,178 inputs. Run
+`uv run pytest -n 0 tests/test_full_cubes.py -k 'doubled_star or marked_euler_count'`
+to replay these calculations.
+
 This note was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
