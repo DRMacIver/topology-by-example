@@ -132,6 +132,17 @@ nonmetrizable groups. The two stronger patterns with strong $2$-homogeneity
 remain covered by other questions. There are now 2,104 complete examples and
 850 remaining profiles. The list has 74 questions with 391 deletions.
 
+The $\alpha$-topology on the Euclidean plane (`nd-full-plane`), the uniform-height
+cone over $\beta\mathbb{N}$ (`uniform-cone(stone-cech-naturals)`), and the
+Sierpiński join of van Mill's Boolean group with the open extension of the
+paired-leaf order (`sierpinski-join(van-mill-boolean-group, open-extension-paired-leaf-order)`)
+realise three more complete profiles, answering four unnumbered study
+refinements. Six new inclusion-minimal refinements replace them using only
+complete witnesses in their deletions. There are now 2,107 complete examples
+and 847 remaining profiles. The list has 76 questions (37 in `obstructions.json`
+and 39 in `refinements.json`) with 398 deletions, 13 of them verified by
+solution recipes.
+
 Informal arguments answer two of the new refinements positively. In the
 cocountable refinement of the real projective plane, inversion of
 homeomorphisms appears to be discontinuous, which would answer the question about
@@ -193,12 +204,11 @@ deletion witnesses, all on a single page. A
 question mark leaves the corresponding property free. The entries of
 `deletions` follow the specified positions in order. A binary word
 points to a full example in the [certificate](../../content/certificates/homeomorphism-groups/witnesses.json).
-Sixteen deletions use recipes directly because only the shorter list is
-needed. Fifteen of these use solutions of retired questions, one each, and
-the other uses `van-mill-remainder`. These recipes have no bearing on the
+Thirteen deletions use recipes directly because only the shorter list is
+needed. All thirteen use solutions of retired questions, one each. These recipes have no bearing on the
 count of complete profiles.
 The test in [test_sparse_study_data.py](../../tests/test_sparse_study_data.py)
-checks all 403 deletions, the match with the problem pages, the catalogue
+checks all 398 deletions, the match with the problem pages, the catalogue
 statements for numbered questions, and equality of the union with the complement of the witnesses
 inside the projection. The ordinary study replay checks the projection
 and complete recipes. No exception allowing unassigned profiles is needed.
@@ -220,10 +230,10 @@ lexicographically and append a line feed to each word before hashing.
 The SHA-256 digests are
 
 * candidates `16ed9e02f558d7c6cdfefbe10610a5d59237ccaaeeccf9995d866a927221d762`
-* complete witnesses `8eb4a8fc59f52805b3db65c21f821543f41b1c37419381c89fa0be674436c8bf`
+* complete witnesses `4b7b1969c7c6e485918ce2efb649864a69783f7ba60aad1427901d1534ea9159`
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 The update for version 0.23.0 was written by Codex under the direction of Deklan Webster.
 The refinement after TBE-OP-11560 was written by Codex under the direction of Deklan Webster.
-The refresh for version 0.26.0 was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+The refresh for version 0.26.0 and the later witness and refinement update were written by Gemini (Google's AI model) working under the direction of David R. MacIver.
 The refinement after products with recognisable fibres was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

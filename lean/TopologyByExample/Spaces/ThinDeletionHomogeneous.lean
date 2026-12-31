@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.ThinDeletionLift
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
@@ -59,6 +60,13 @@ theorem homogeneous [HomogeneousSpace X] : HomogeneousSpace (Space X κ) := by
 theorem bihomogeneous [BihomogeneousSpace X] : BihomogeneousSpace (Space X κ) := by
   refine ⟨fun x y ↦ ?_⟩
   obtain ⟨e, h, h'⟩ := BihomogeneousSpace.out (toBase x) (toBase y)
+  exact ⟨lift κ e, toBase.injective h, toBase.injective h'⟩
+
+theorem stronglyTwoHomogeneous [StronglyTwoHomogeneousSpace X] :
+    StronglyTwoHomogeneousSpace (Space X κ) := by
+  refine ⟨fun x y z w hxy hzw ↦ ?_⟩
+  obtain ⟨e, h, h'⟩ := StronglyTwoHomogeneousSpace.out (toBase x) (toBase y) (toBase z) (toBase w)
+    (toBase.injective.ne hxy) (toBase.injective.ne hzw)
   exact ⟨lift κ e, toBase.injective h, toBase.injective h'⟩
 
 end TopologyByExample.ThinDeletion

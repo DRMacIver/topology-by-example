@@ -5595,3 +5595,21 @@ General results extracted from solutions of open problems:
 - `Theorems/HittingFilter` constructs a filter under CH preserving finite blocks
   of selectors. `Spaces/HittingFilterSpace` realises countable strong fan tightness
   and the Reznichenko property without the Pytkeev property.
+- `Operators/SierpinskiJoin` defines the binary Sierpiński join `X ◁ Y` (`SierpinskiJoin X Y`),
+  placing `Y` as an open subspace below the complementary closed subspace `X`, and proves its
+  separation, countability, connectedness, Baire, compactness, and covering transfers;
+  `Theorems/SierpinskiJoinHomeo` establishes its homeomorphism-group embeddings, layer
+  invariance under `R0Space`, and homeomorphism-group transfers and obstructions.
+- `Operators/HalfIntervalExtension` defines `HalfIntervalExtension X` (`X ⊔ (0, 1]`), attaching an
+  open unit half-interval whose punctured neighbourhoods near `0` accumulate at every point of
+  `X`, yielding `T₁` non-Hausdorff, separable, path-connected, locally path-connected extensions
+  transferring countability and compactness properties.
+- `Theorems/PeanoT0Normal` lifts Hahn–Mazurkiewicz along `ClosedPointRetraction` and
+  `SeparationQuotient` to show that every compact `T₀` pseudonormal (and hence every compact
+  normal) connected, locally connected, second-countable space is path connected.
+- `Theorems/NotNormalBetaAlexandrov` proves that `X × Y` fails to be normal whenever `X` is a
+  compact Hausdorff space containing `βℕ` and `Y` is a non-compact Alexandrov space of weight at
+  most `𝔠` with a generic point.
+- `Theorems/ThinDeletionCompactOpen` proves that bounded nowhere-dense deletion refinements of
+  `ℝ × ℝ` and `Circle × Circle` fail `CompactOpenHomeoGroup`, and that refinements of connected
+  Polish countable dense homogeneous spaces are strongly 2-homogeneous.

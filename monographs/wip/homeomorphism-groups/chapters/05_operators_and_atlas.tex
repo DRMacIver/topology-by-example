@@ -163,6 +163,40 @@ Equivalently, the complement must be finite whenever the set contains
 either added point. Interchanging the two new points always gives a
 homeomorphism.
 
+\subsection{Sierpi\'nski Join and Uniform-Height Cones}
+
+Given spaces $X$ and $Y$, the Sierpi\'nski join $X \triangleleft Y$ places $Y$
+as an open subspace and $X$ as its closed complement on $X \sqcup Y$, with
+every open neighbourhood of a point in $X$ containing all of $Y$. This
+generalises both extensions in Proposition~\ref{prop:ext-homeo}:
+$\{*\}\triangleleft Y \cong \OpExt{Y}$ and $X \triangleleft \{*\} \cong \ClExt{X}$.
+Every algebraic and compact-open topological group property of $\Homeo$ reflects
+along the canonical embeddings of $\Homeo(X)$ and $\Homeo(Y)$ into
+$\Homeo(X \triangleleft Y)$, and whenever at least one factor satisfies $R_0$,
+every autohomeomorphism preserves $X$ and $Y$ setwise, yielding a compact-open
+topological group isomorphism
+\[
+  \Homeo(X \triangleleft Y) \cong \Homeo(X) \times \Homeo(Y).
+\]
+Applying this to van Mill's Boolean group $V$ and the open extension
+$\OpExt{\mathrm{PLO}}$ of the paired-leaf finite-subset order produces a
+noncompact connected non-$\Tone$ space $V \triangleleft \OpExt{\mathrm{PLO}}$
+that is countable dense homogeneous with finitely many orbits, the
+homeomorphism fixed-point property, and a torsion homeomorphism group that is
+topological in the compact-open topology.
+
+On compact Hausdorff bases, the uniform-height cone $\mathrm{Cone}(X)$ adds a
+compact metrizable open cylinder $X \times (0,1]$ whose height coordinate is
+preserved by apex-fixing symmetries, and every homeomorphism of $\mathrm{Cone}(\beta\mathbb{N})$
+fixes the apex. Thus $\mathrm{Cone}(\beta\mathbb{N})$ supplies a compact
+connected nonmetrizable Hausdorff space with infinitely many orbits, an element
+of infinite order in $\Homeo$, the homeomorphism fixed-point property, and no
+countable dense homogeneity. In a complementary direction, deleting a maximal
+nowhere dense subset from the Euclidean plane yields the $\alpha$-topology
+(\texttt{nd-full-plane}), which is connected, strongly $2$-homogeneous, and
+countable dense homogeneous while failing strong local homogeneity and
+admitting no compatible topological group structure.
+
 \section{Atlas of Landmark Spaces}
 
 \subsection{Finite \texorpdfstring{$\Tzero$}{T0} Spaces and Posets}
