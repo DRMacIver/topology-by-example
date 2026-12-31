@@ -7320,6 +7320,9 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.AlphaWeakRankBound
+public import TopologyByExample.Theorems.AlphaWeakRankCover
+public import TopologyByExample.Theorems.AlphaWeakRankLocal
 public import TopologyByExample.Spaces.AlphaProductsNoethTowerAlpha
 public import TopologyByExample.Spaces.AlphaProductsNoethTowerProfile
 public import TopologyByExample.Spaces.AlphaProductsNoethTowerTests

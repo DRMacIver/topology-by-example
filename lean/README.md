@@ -5543,6 +5543,11 @@ over ordinal rows. It gives the α₄ versus α₃ gap on an uncountable
 Noetherian Baire T₁ space with a countable network. Compact Hausdorff
 tests generate the topology although ordinary sequences do not.
 
+In `Theorems/AlphaWeakRank*`, weak bases yield bounds on isolated
+points in terms of the next derivative. These give countability tests
+for spaces of finite rank, including a criterion using the k-Menger
+property and a separate one assuming 𝔟 is greater than ℵ₁.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
