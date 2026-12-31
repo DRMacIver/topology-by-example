@@ -1,0 +1,19 @@
+id: 2026-12-31-drmaciver-sierpinski-joins-and-collectionwise-restrictions
+date: "2026-12-31"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini
+scope: all
+base_snapshot: 2026-12-31-1056-a16d6b1d4
+head_snapshot: 2026-12-31-1423-f688e65ea
+delta_bits_mature: 0.004946
+points: 14
+commit: "f688e65ea"
+notes: >-
+  David R. MacIver directed the work that changed content between the two measurements
+  (Antigravity), the pull requests #3077, merged in #3079, and #3080, merged in #3081:
+  Sierpiński joins, half-interval extensions, path connectedness of compact normal spaces,
+  and restrictions on collectionwise Hausdorff and ultraconnected spaces. The snapshot
+  between the two merges timed out, so one award covers both. The counting method did not
+  change.

@@ -14,8 +14,8 @@ lean:
   module: TopologyByExample.Spaces.RankedSupportStudy
 references:
   - source: tsaban-2026-d-space-v4
-    locator: 'Sections 3–5 and 7, in particular Theorem 4.1'
-    note: 'The construction here uses labelled trees. Different labels can represent the same support.'
+    locator: 'Theorem 1.1, Theorem 4.1, Corollary 5.1 and Section 7'
+    note: 'Tsaban constructs both kinds of example in ZFC, the second by taking finite unions at each stage, and proves that their countable powers are Lindelöf. The construction here uses labelled trees, so different labels can represent the same support, and also treats mixed products.'
 ---
 ## Definition
 

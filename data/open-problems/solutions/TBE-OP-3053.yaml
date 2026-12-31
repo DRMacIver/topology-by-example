@@ -29,3 +29,6 @@ awards:
     notes: >-
       Apply the Lindelöf screenability lemma to the space of ranked supports. This gives a
       screenable Tychonoff non-D-space.
+      The mathematical consequence was already proved in Boaz Tsaban,
+      arXiv:2609.08039v4 (15 December 2026), Theorem 1.1 and Section 7.
+      This award records the subsequent checked ranked-support example.

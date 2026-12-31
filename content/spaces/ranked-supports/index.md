@@ -11,8 +11,8 @@ forms:
   subject: the space of ranked supports
 references:
   - source: tsaban-2026-d-space-v4
-    locator: 'Section 3'
-    note: 'A closely related construction, without labels.'
+    locator: 'Theorem 1.1, Sections 2–3'
+    note: 'The existence theorem in ZFC, with a closely related construction. Tsaban recursively adds countable closed discrete sets as points, using hereditarily countable sets in place of labelled trees.'
 ---
 ## Definition
 
