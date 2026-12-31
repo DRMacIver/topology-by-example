@@ -5340,6 +5340,10 @@ pseudocompact Tychonoff spaces. `Spaces/AlphaTwoTorus*` exhibits all four gaps i
 this class, the first two under additional hypotheses. The construction preserves
 Ramsey selection and has a version for subgroups of products of circles.
 
+`Theorems/RothbergerCompactTraces` uses clustering subsequences in the ambient
+space to prove that countably compact subsets are finite in a Rothberger space
+without injective convergent sequences.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

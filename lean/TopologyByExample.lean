@@ -7320,6 +7320,7 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.RothbergerCompactTraces
 public import TopologyByExample.Spaces.AlphaTwoTorusBranch
 public import TopologyByExample.Spaces.AlphaTwoTorusCompact
 public import TopologyByExample.Spaces.AlphaTwoTorusGaps
