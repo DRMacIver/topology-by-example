@@ -12,4 +12,4 @@ Every [ultraconnected](../properties/ultraconnected.md), [locally connected](../
 
 ## Proof
 
-By the [excluded point characterisation for such spaces](ultraconnected-has-dispersion-point-locally-connected-at-least-three-points-excluded-point.md), there is a point $p \in X$ such that every singleton $\{y\}$ with $y \neq p$ is open. Hence no point other than $p$ is a limit point of $X$, so the first Cantor–Bendixson derived set satisfies $X^{(1)} \subseteq \{p\}$. The second derived set $(X^{(1)})'$ is therefore empty, so $X$ has Cantor–Bendixson rank at most $2$. $\blacksquare$
+By the [excluded point characterisation for such spaces](ultraconnected-has-dispersion-point-locally-connected-at-least-three-points-excluded-point.md), there is a point $p \in X$ such that every singleton $\{y\}$ with $y \neq p$ is open. Hence every point other than $p$ is isolated, so the first Cantor–Bendixson derivative satisfies $X^{(1)} \subseteq \{p\}$. A set with at most one point has no nonisolated points, so $X^{(2)} = (X^{(1)})' = \varnothing$. $\blacksquare$

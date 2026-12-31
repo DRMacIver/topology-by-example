@@ -7214,3 +7214,13 @@ sequences in its complement and study self-maps of connected spaces.
 - `Theorems/ThinDeletionCompactOpen` proves that bounded nowhere-dense deletion refinements of
   `ℝ × ℝ` and `Circle × Circle` fail `CompactOpenHomeoGroup`, and that refinements of connected
   Polish countable dense homogeneous spaces are strongly 2-homogeneous.
+- `Theorems/LimitPointCompactR1` and `Theorems/ParaLindelofCollectionwise` prove that limit point
+  compact `R₁` spaces, and regular or pseudonormal para-Lindelöf spaces, are collectionwise
+  Hausdorff.
+- `Theorems/UltraconnectedBiconnectedLocallyConnected` shows that an ultraconnected, locally
+  connected space with a dispersion point and at least three points has an excluded point
+  topology, so it is a spectral door space of finite Cantor–Bendixson rank. It deduces that
+  ultraconnected, biconnected, locally connected spaces are Alexandrov-discrete, and that the
+  uncountable ones fail the countable chain condition.
+- `Theorems/WeaklyLocallyCompactShrinking` proves that weakly locally compact shrinking spaces
+  are locally relatively compact.

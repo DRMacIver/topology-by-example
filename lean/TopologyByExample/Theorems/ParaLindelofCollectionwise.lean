@@ -7,16 +7,17 @@ module
 
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.Refinements
+public import TopologyByExample.Theorems.SeparationMore
 
 /-!
-# Regular and normal para-Lindelöf spaces are collectionwise Hausdorff
+# Regular and pseudonormal para-Lindelöf spaces are collectionwise Hausdorff
 
-Every regular para-Lindelöf space, and every normal para-Lindelöf space, is collectionwise
+Every regular para-Lindelöf space, and every pseudonormal para-Lindelöf space, is collectionwise
 Hausdorff. Given a closed discrete set `D`, a locally countable open refinement of the cover by
 complements of `D \ {d}` and `Dᶜ` yields a locally countable open expansion `{W d}` with
 `W d ∩ D = {d}`. Intersecting each `W d` with a neighbourhood meeting only countably many others
 partitions `D` into countable connected components of the overlap graph, within each of which a
-regular or normal shrinking inductively removes finitely many previous closures.
+shrinking of each neighbourhood removes finitely many previous closures.
 
 This file was written by Antigravity (Google's AI model) working under the direction of
 David R. MacIver.
@@ -180,9 +181,9 @@ theorem collectionwiseHausdorffSpace_of_regularSpace_of_paraLindelofSpace
     exact ⟨interior K, isOpen_interior, mem_interior_iff_mem_nhds.mpr hKnhd,
       (closure_minimal interior_subset hKc).trans hKH⟩
 
-/-- Every normal para-Lindelöf space is collectionwise Hausdorff. -/
-theorem collectionwiseHausdorffSpace_of_normalSpace_of_paraLindelofSpace
-    [NormalSpace X] [ParaLindelofSpace X] : CollectionwiseHausdorffSpace X :=
+/-- Every pseudonormal para-Lindelöf space is collectionwise Hausdorff. -/
+theorem collectionwiseHausdorffSpace_of_pseudonormalSpace_of_paraLindelofSpace
+    [PseudonormalSpace X] [ParaLindelofSpace X] : CollectionwiseHausdorffSpace X :=
   collectionwiseHausdorff_of_paraLindelof_of_sep fun D hc hd d hdD H hHo hdH ↦ by
     have hcl_single : IsClosed ({d} : Set X) := by
       rw [← closure_eq_iff_isClosed]
@@ -195,7 +196,7 @@ theorem collectionwiseHausdorffSpace_of_normalSpace_of_paraLindelofSpace
       subst hyd
       exact hxd (mem_singleton_iff.mp (hDV.le ⟨hyV, hdD⟩)).symm
     obtain ⟨A, B, hAo, hBo, hdA, hHB, hAB⟩ :=
-      normal_separation hcl_single hHo.isClosed_compl
+      PseudonormalSpace.out (countable_singleton d) hcl_single hHo.isClosed_compl
         (disjoint_singleton_left.mpr (not_not.mpr hdH))
     refine ⟨A, hAo, hdA (mem_singleton d), (closure_minimal hAB.subset_compl_right
       hBo.isClosed_compl).trans fun y (hy : y ∉ B) ↦ by_contra fun hyH ↦ hy (hHB hyH)⟩
