@@ -166,6 +166,17 @@ In a $k_1$-space or a pseudoradial space this leads to
 With countable fan tightness we obtain
 [compact neighbourhoods](../../content/theorems/bisequential-compact-neighbourhoods.md).
 
+For a $k$-Lindelöf space with countable fan tightness in which
+compact-finite sets are locally finite, PFA also gives a
+[compact witness for each closure point](../../content/theorems/bisequential-compact-witness.md).
+In particular the [pseudoradial case](../../content/theorems/pfa-pseudoradial-fan-k-lindelof-coherent.md)
+is compactly coherent. Countable tightness alone does not suffice.
+The [one-point Lindelöf extension of a Bernstein set](../../content/theorems/lindelof-bernstein-tightness.md)
+is a pseudoradial KC space with a countable $k$-network where the
+added point is isolated in every compact set containing it, but is in
+the closure of the original subspace. The example tests the hypothesis
+and is outside the fixed ambient conditions.
+
 ## Countable spread and strong Choquet games
 
 Under PFA the simultaneous play of strong Choquet games gives a
@@ -215,6 +226,7 @@ principles and their checked model.
 | `671454d9cb` | 240,239,827,172,104,894 | 102,782,204,736,933,948 | 29.9637% |
 | `3341a37f1e` | 237,243,999,060,208,162 | 105,778,032,848,830,680 | 30.8371% |
 | `5550c5884d` | 232,799,446,833,980,638 | 110,222,585,075,058,204 | 32.1328% |
+| `600dc512f0` | 231,763,325,496,521,006 | 111,258,706,412,517,836 | 32.4349% |
 
 For each revision, run the current [counting program](count.py) with
 the repository root of that revision as the working directory. Keep
