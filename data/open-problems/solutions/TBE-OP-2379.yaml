@@ -1,19 +1,36 @@
 problem_id: TBE-OP-2379
-resolution: consistent
-side: consistent_not
-date: "2026-12-27"
-contributor: "Deklan Webster"
-github: deklanw
-agent: "Claude Code"
-model: "Claude Opus 5.6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongGroup.op2379_not
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-notes: >-
-  Under the Continuum Hypothesis there is a generic subgroup of the power of the two-element
-  group with exponent omega_1 which has full countable projections and all of whose finite
-  powers are hereditarily separable. The group is countably compact and not compact, so it
-  is not metrizable. By a theorem of Velichko and Zenor its space of continuous real
-  functions with the topology of pointwise convergence is hereditarily Lindelöf, so it is
-  Lindelöf. Whether every such group can consistently be metrizable is not treated.
-  TBE-OP-2797 is equivalent to this problem.
-points: 30
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongGroup.op2379_not
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under the Continuum Hypothesis there is a generic subgroup of the power of the two-element
+      group with exponent omega_1 which has full countable projections and all of whose finite
+      powers are hereditarily separable. The group is countably compact and not compact, so it
+      is not metrizable. By a theorem of Velichko and Zenor its space of continuous real
+      functions with the topology of pointwise convergence is hereditarily Lindelöf, so it is
+      Lindelöf. Whether every such group can consistently be metrizable is not treated.
+      TBE-OP-2797 is equivalent to this problem.
+    points: 30
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-31"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LargeTower.op2379
+    forcing_declaration: TopologyByExample.Forcing.towerNumberEqAleph1IndependentOfZFC
+    points: 30
+    notes: >-
+      When the tower number exceeds ℵ₁, normality of Cₚ(G) implies metrizability
+      of a separable countably compact Hausdorff group G by the argument for
+      TBE-OP-2380. Regularity of Cₚ(G) makes Lindelöfness sufficient. Together
+      with Deklan Webster’s CH counterexample this gives independence and supplies
+      the answer to the equivalent TBE-OP-2797.
