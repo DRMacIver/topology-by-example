@@ -5330,6 +5330,11 @@ criteria to radiality, tightness and countable covers. They also give
 Fréchet selection in sequential nodec spaces under R₀ or T_D and sequentiality
 in nodec k₁-spaces under R₁ or k₁-Hausdorffness.
 
+`Spaces/OrdinalPair` shows the countable network criterion for sequentiality needs
+uniqueness of limits even among compact Baire $T_1$ spaces with $\alpha_1$. Every
+infinite set has at most two limits. `Theorems/CoherentMultiplicity` explains why
+no finite multiplicity above one can occur in a coherent $T_1$ space.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

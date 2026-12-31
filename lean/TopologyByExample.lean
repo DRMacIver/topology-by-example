@@ -7320,6 +7320,8 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Spaces.OrdinalPair
+public import TopologyByExample.Theorems.CoherentMultiplicity
 public import TopologyByExample.Theorems.AlphaOneCoverComplete
 public import TopologyByExample.Theorems.AlphaOneCoverNodecReal
 public import TopologyByExample.Theorems.AlphaOneCoverNodecSequence
