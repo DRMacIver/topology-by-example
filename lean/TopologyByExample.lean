@@ -7320,6 +7320,9 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.CompactFanSelection
+public import TopologyByExample.Theorems.OmegaBoundedSpread
+public import TopologyByExample.Theorems.SequentialNormalQuotient
 public import TopologyByExample.Spaces.AlphaTwoCompact
 public import TopologyByExample.Theorems.AlphaTwoCompactFibres
 public import TopologyByExample.Theorems.AlphaOneWeakSmall

@@ -5398,6 +5398,13 @@ compact Fréchet–Urysohn Boolean group with the Ramsey property and
 the graph of a family of characters. `Theorems/AlphaTwoCompactFibres`
 gives the sequentiality criterion used for the projection.
 
+`Theorems/CompactFanSelection` gives simultaneous compact witnesses
+for countably many closures, using ω-boundedness or pointwise countable
+type, and transfers strong fan tightness from compact subspaces.
+`Theorems/OmegaBoundedSpread` proves compactness for ω-bounded spaces
+of countable spread. `Theorems/SequentialNormalQuotient` obtains
+Fréchet selection and closed refinements via the Kolmogorov quotient.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
