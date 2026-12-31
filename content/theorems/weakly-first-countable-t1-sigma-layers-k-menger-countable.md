@@ -1,5 +1,5 @@
 ---
-name: 'Weak bases and $k$-Menger selections in weakly σ-discrete spaces'
+name: 'Weak first countability and $k$-Menger selections in weakly $\sigma$-discrete spaces'
 kind: implication
 hypotheses: [weakly-first-countable, t1, weakly-sigma-discrete, k-menger]
 conclusion: countable

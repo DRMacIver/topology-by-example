@@ -1,5 +1,5 @@
 ---
-name: 'From $\alpha_4$ to $\alpha_1$ with weak bases for $R_1$ spaces with only countable compact subsets'
+name: 'From $\alpha_4$ to $\alpha_1$ with weak first countability for $R_1$ spaces with only countable compact subsets'
 kind: implication
 hypotheses: [weakly-first-countable, r1, alpha-4, compact-sets-countable]
 conclusion: alpha-1

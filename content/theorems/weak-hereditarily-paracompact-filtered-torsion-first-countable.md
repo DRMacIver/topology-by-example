@@ -1,5 +1,5 @@
 ---
-name: 'First countability from weak bases and a torsion homeomorphism group under hereditary paracompactness and well-filteredness'
+name: 'First countability from weak first countability and a torsion homeomorphism group in well-filtered hereditarily paracompact $R_0$ Fréchet–Urysohn spaces'
 kind: implication
 hypotheses: [hereditarily-paracompact, well-filtered, r0, weakly-first-countable, torsion-homeomorphism-group, frechet-urysohn]
 conclusion: first-countable

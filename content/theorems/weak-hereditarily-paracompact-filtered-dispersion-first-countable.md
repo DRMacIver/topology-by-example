@@ -1,5 +1,5 @@
 ---
-name: 'First countability from weak bases and countable dispersion under hereditary paracompactness and well-filteredness'
+name: 'First countability from weak first countability and countable dispersion with $\alpha_4$ in well-filtered hereditarily paracompact $R_0$ Fréchet–Urysohn spaces'
 kind: implication
 hypotheses: [hereditarily-paracompact, well-filtered, r0, weakly-first-countable, has-countable-dispersion-set, alpha-4, frechet-urysohn]
 conclusion: first-countable

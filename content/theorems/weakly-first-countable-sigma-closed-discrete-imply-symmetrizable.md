@@ -1,5 +1,5 @@
 ---
-name: 'Symmetric balls from weak bases on σ-closed-discrete spaces'
+name: 'Symmetric balls from weak first countability on σ-closed-discrete spaces'
 kind: implication
 hypotheses: [weakly-first-countable, sigma-closed-discrete]
 conclusion: symmetrizable

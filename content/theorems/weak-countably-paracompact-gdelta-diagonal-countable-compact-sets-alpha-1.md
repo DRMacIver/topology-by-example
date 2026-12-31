@@ -1,5 +1,5 @@
 ---
-name: 'From $\alpha_4$ to $\alpha_1$ with weak bases, countable paracompactness, countable compact sets and a $G_\delta$-diagonal'
+name: '$\alpha_1$ from $\alpha_4$ and weak first countability in countably paracompact spaces with a $G_\delta$ diagonal whose compact subsets are countable'
 kind: implication
 hypotheses: [weakly-first-countable, countably-paracompact, alpha-4, gdelta-diagonal, compact-sets-countable]
 conclusion: alpha-1

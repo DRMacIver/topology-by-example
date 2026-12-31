@@ -1,5 +1,5 @@
 ---
-name: 'Weak bases give $\alpha_1$ in well-filtered hereditarily paracompact $T_1$ spaces'
+name: 'Weak first countability gives $\alpha_1$ in well-filtered hereditarily paracompact $T_1$ spaces'
 kind: implication
 hypotheses: [hereditarily-paracompact, well-filtered, t1, weakly-first-countable]
 conclusion: alpha-1

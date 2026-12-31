@@ -1,5 +1,5 @@
 ---
-name: 'From $\alpha_4$ to $\alpha_1$ with weak bases for $R_1$ σ-discrete spaces'
+name: 'From $\alpha_4$ to $\alpha_1$ with weak first countability for $R_1$ $\sigma$-discrete spaces'
 kind: implication
 hypotheses: [weakly-first-countable, r1, alpha-4, sigma-discrete]
 conclusion: alpha-1

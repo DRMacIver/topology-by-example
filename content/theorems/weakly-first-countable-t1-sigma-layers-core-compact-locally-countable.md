@@ -1,5 +1,5 @@
 ---
-name: 'Local countability from core-compactness and weak bases'
+name: 'Local countability from core-compactness and weak first countability in weakly $\sigma$-discrete $T_1$ spaces'
 kind: implication
 hypotheses: [weakly-first-countable, weakly-sigma-discrete, t1, core-compact]
 conclusion: locally-countable

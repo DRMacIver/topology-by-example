@@ -1,5 +1,5 @@
 ---
-name: 'Semimetrizability from symmetric balls and well-filtered hereditary paracompactness'
+name: 'Semimetrizability in well-filtered hereditarily paracompact symmetrizable Fréchet–Urysohn spaces'
 kind: implication
 hypotheses: [symmetrizable, frechet-urysohn, hereditarily-paracompact, well-filtered]
 conclusion: semimetrizable

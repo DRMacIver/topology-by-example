@@ -1,5 +1,5 @@
 ---
-name: 'Open orbits and finite dimension upgrade $\alpha_4$ to $\alpha_1$ with a countable dispersion set and weak bases'
+name: 'Open orbits and finite dimension upgrade $\alpha_4$ to $\alpha_1$ with a countable dispersion set and weak first countability'
 kind: implication
 hypotheses: [open-orbits, has-countable-dispersion-set, weakly-first-countable, alpha-4, finite-dimensional]
 conclusion: alpha-1

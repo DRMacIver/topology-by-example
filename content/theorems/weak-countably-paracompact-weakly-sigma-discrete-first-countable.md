@@ -1,5 +1,5 @@
 ---
-name: 'First countability from $\alpha_4$ and weak bases on weakly σ-discrete spaces'
+name: 'First countability from $\alpha_4$ and weak first countability in countably paracompact Fréchet–Urysohn weakly $\sigma$-discrete $T_{1/2}$ spaces'
 kind: implication
 hypotheses: [weakly-first-countable, countably-paracompact, alpha-4, weakly-sigma-discrete, t-half, frechet-urysohn]
 conclusion: first-countable

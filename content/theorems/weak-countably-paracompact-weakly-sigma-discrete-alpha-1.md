@@ -1,5 +1,5 @@
 ---
-name: 'From $\alpha_4$ to $\alpha_1$ with weak bases on weakly σ-discrete spaces'
+name: '$\alpha_1$ from $\alpha_4$ and weak first countability in countably paracompact weakly $\sigma$-discrete $T_{1/2}$ spaces'
 kind: implication
 hypotheses: [weakly-first-countable, countably-paracompact, alpha-4, weakly-sigma-discrete, t-half]
 conclusion: alpha-1

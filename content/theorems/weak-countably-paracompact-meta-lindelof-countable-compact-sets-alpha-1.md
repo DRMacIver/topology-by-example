@@ -1,5 +1,5 @@
 ---
-name: 'From $\alpha_4$ to $\alpha_1$ with weak bases in meta-Lindelöf spaces'
+name: '$\alpha_1$ from $\alpha_4$ and weak first countability in countably paracompact meta-Lindelöf spaces whose compact subsets are countable'
 kind: implication
 hypotheses: [weakly-first-countable, countably-paracompact, alpha-4, meta-lindelof, compact-sets-countable]
 conclusion: alpha-1

@@ -1,5 +1,5 @@
 ---
-name: 'First countability from $\alpha_4$ and weak bases with a $G_\delta$ diagonal'
+name: 'First countability from $\alpha_4$ and weak first countability in countably paracompact Fréchet–Urysohn spaces with a $G_\delta$ diagonal whose compact subsets are countable'
 kind: implication
 hypotheses: [weakly-first-countable, countably-paracompact, alpha-4, gdelta-diagonal, compact-sets-countable, frechet-urysohn]
 conclusion: first-countable

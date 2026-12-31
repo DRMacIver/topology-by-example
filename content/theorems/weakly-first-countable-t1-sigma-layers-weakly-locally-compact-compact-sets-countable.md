@@ -1,5 +1,5 @@
 ---
-name: 'Counting compact sets with compact neighbourhoods and weak bases'
+name: 'Counting compact sets with compact neighbourhoods and weak first countability'
 kind: implication
 hypotheses: [weakly-first-countable, weakly-sigma-discrete, t1, weakly-locally-compact]
 conclusion: compact-sets-countable

@@ -1,5 +1,5 @@
 ---
-name: 'First countability in Fréchet–Urysohn nodec spaces with weak bases'
+name: 'First countability from weak first countability in countably paracompact Fréchet–Urysohn nodec spaces whose compact subsets are countable'
 kind: implication
 hypotheses: [weakly-first-countable, countably-paracompact, frechet-urysohn, nodec, compact-sets-countable]
 conclusion: first-countable

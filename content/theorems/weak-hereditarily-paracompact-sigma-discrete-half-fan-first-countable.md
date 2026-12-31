@@ -1,5 +1,5 @@
 ---
-name: 'First countability from weak bases and countable fan tightness in hereditarily paracompact $\sigma$-discrete $T_{1/2}$ spaces'
+name: 'First countability from weak first countability and countable fan tightness in hereditarily paracompact $\sigma$-discrete $T_{1/2}$ spaces'
 kind: implication
 hypotheses: [weakly-first-countable, hereditarily-paracompact, sigma-discrete, t-half, countable-fan-tightness]
 conclusion: first-countable

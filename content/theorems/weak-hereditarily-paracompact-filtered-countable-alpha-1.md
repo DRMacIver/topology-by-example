@@ -1,5 +1,5 @@
 ---
-name: '$\alpha_1$ from weak bases and a countable homeomorphism group under hereditary paracompactness and well-filteredness'
+name: '$\alpha_1$ from weak first countability and a countable homeomorphism group in well-filtered hereditarily paracompact $R_0$ spaces'
 kind: implication
 hypotheses: [hereditarily-paracompact, well-filtered, r0, weakly-first-countable, countable-homeomorphism-group]
 conclusion: alpha-1

@@ -1,5 +1,5 @@
 ---
-name: 'Weak bases give $\alpha_1$ in countably paracompact nodec spaces'
+name: '$\alpha_1$ from weak first countability in countably paracompact nodec spaces'
 kind: implication
 hypotheses: [countably-paracompact, weakly-first-countable, nodec]
 conclusion: alpha-1

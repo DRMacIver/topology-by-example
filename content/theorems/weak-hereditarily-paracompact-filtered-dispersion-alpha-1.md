@@ -1,5 +1,5 @@
 ---
-name: '$\alpha_1$ from weak bases and countable dispersion under hereditary paracompactness and well-filteredness'
+name: '$\alpha_1$ from weak first countability and countable dispersion with $\alpha_4$ in well-filtered hereditarily paracompact $R_0$ spaces'
 kind: implication
 hypotheses: [hereditarily-paracompact, well-filtered, r0, weakly-first-countable, has-countable-dispersion-set, alpha-4]
 conclusion: alpha-1

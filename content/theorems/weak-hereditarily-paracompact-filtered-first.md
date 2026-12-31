@@ -1,5 +1,5 @@
 ---
-name: 'First countability from weak bases in well-filtered hereditarily paracompact $T_1$ Fréchet–Urysohn spaces'
+name: 'First countability from weak first countability in well-filtered hereditarily paracompact $T_1$ Fréchet–Urysohn spaces'
 kind: implication
 hypotheses: [hereditarily-paracompact, well-filtered, t1, weakly-first-countable, frechet-urysohn]
 conclusion: first-countable
