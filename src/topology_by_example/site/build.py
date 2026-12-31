@@ -634,7 +634,7 @@ class BibBacklink:
     group: str
     href: str
     label: Markup
-    locator: str = ""
+    locator: Markup | str = ""
 
 
 #: how many derived rows of expressions (examples of studies) a site keeps at a time
@@ -5428,6 +5428,9 @@ class Site:
         rendered = self.renderer.inline(text, ctx)
         return self._link_open_problems(rendered, root) if root is not None else rendered
 
+    def journal_plain(self, text: str, ctx: str = "journal") -> str:
+        return plain_text(text, ctx)
+
     def journal_source_url(self, paper: JournalPaper) -> str | None:
         if not self.config.source_base_url:
             return None
@@ -5668,9 +5671,9 @@ class Site:
             name = self.pibase_name(r.locator[:1], r.locator) if r.locator[:1] in ("P", "S") else None
             named = f': {escape(inline(name, f"π-Base {r.locator}"))}' if name else ""
             return Markup(f"{src_lbl}, {loc}{named}{note}")
-        head = str(escape(r.short_authors))
+        head = str(escape(r.short_authors) if r.authors else escape(inline(r.short_authors, f"reference {r.source}")))
         if r.title:
-            cite = f"<cite>{escape(r.title)}</cite>"
+            cite = f'<cite>{escape(inline(r.title, f"reference {r.source}"))}</cite>'
             if bib_href:
                 cite = f'<a href="{escape(bib_href)}">{cite}</a>'
             head = f"{head}, {cite}"
@@ -5680,7 +5683,8 @@ class Site:
             head += f", {escape(r.short_edition)}"
         if r.year:
             head += f" ({escape(r.year)})"
-        return Markup(f"{head}, {escape(r.locator)}{note}")
+        loc = escape(inline(r.locator, f"reference {r.source}"))
+        return Markup(f"{head}, {loc}{note}")
 
     # ----- sources
 
@@ -5705,7 +5709,11 @@ class Site:
 
     def bib_citation(self, e: dict) -> Markup:
         authors = ", ".join(e.get("authors") or [])
-        bits = [escape(authors) + "," if authors else "", Markup("<cite>{}</cite>").format(e.get("title", e["id"]))]
+        title = e.get("title")
+        cite = Markup("<cite>{}</cite>").format(
+            self.renderer.inline(title, f"bib {e['id']}") if title else e["id"]
+        )
+        bits = [escape(authors) + "," if authors else "", cite]
         tail_parts: list[str] = []
         if e.get("edition"):
             tail_parts.append(str(e["edition"]))
@@ -5777,19 +5785,29 @@ class Site:
         by_src: dict[str, list[BibBacklink]] = {bid: [] for bid in bib_ids}
         seen: dict[tuple[str, str], int] = {}
 
-        def add(sid: str, group: str, href: str, label: Markup, locator: str = "") -> None:
+        loc_inline = self.renderer.inline
+
+        def add(sid: str, group: str, href: str, label: Markup,
+                locator: str = "", *, notation: str | None = None) -> None:
             if sid not in by_src:
                 return
+            if locator:
+                loc_html: Markup | str = (
+                    notation_html(locator, notation) if notation is not None
+                    else loc_inline(locator, f"reference {sid}")
+                )
+            else:
+                loc_html = ""
             key = (sid, href)
             if key in seen:
                 idx = seen[key]
                 old = by_src[sid][idx]
-                if locator and locator not in old.locator.split("; "):
-                    merged = f"{old.locator}; {locator}" if old.locator else locator
+                if loc_html and str(loc_html) not in str(old.locator).split("; "):
+                    merged = Markup("{}; {}").format(old.locator, loc_html) if old.locator else loc_html
                     by_src[sid][idx] = BibBacklink(old.group, old.href, old.label, merged)
                 return
             seen[key] = len(by_src[sid])
-            by_src[sid].append(BibBacklink(group, href, label, locator))
+            by_src[sid].append(BibBacklink(group, href, label, loc_html))
 
         c = self.c
         # 1. Spaces (description, results, shown value proofs)
@@ -5895,7 +5913,7 @@ class Site:
             for entry in self.catalogue.problems:
                 if entry.source_id in by_src:
                     label = Markup(f"<code>{escape(entry.id)}</code>: {escape(notation_html(entry.title, entry.id))}")
-                    add(entry.source_id, "problem", entry.page_path, label, entry.locator)
+                    add(entry.source_id, "problem", entry.page_path, label, entry.locator, notation=entry.id)
 
         # 6. Core site pages (About, Errata, Lean library)
         add("pi-base", "site", "about.html#pi-base-credit", Markup("About this project — π-Base"))
@@ -6437,7 +6455,10 @@ class Site:
                 if kind in catalogue_only and self.catalogue is None:
                     continue
                 if kind == "journal":
-                    children = [(p.page_href, f"{p.id}: {p.short_title}") for p in self.journal_papers_newest_first]
+                    children = [
+                        (p.page_href, Markup("{}: {}").format(p.id, self.journal_inline(p.short_title, p.id)))
+                        for p in self.journal_papers_newest_first
+                    ]
                 elif kind == "slice":
                     if self.monographs:
                         children = [(m.page_href, m.short_title) for m in self.monographs if m.page_href]
@@ -6782,8 +6803,8 @@ class Site:
                 out.append({"k": "Monograph", "n": mono.full_title, "h": mono.page_href,
                             "a": [mono.title, mono.short_title, mono.id]})
         for paper in self.journal_papers:
-            out.append({"k": f"Journal ({paper.id})", "n": paper.title, "h": paper.page_href,
-                        "a": [paper.id, paper.short_title, paper.slug, paper.domain,
+            out.append({"k": f"Journal ({paper.id})", "n": plain_text(paper.title, paper.id), "h": paper.page_href,
+                        "a": [paper.id, paper.short_title, paper.title, paper.slug, paper.domain,
                               *paper.open_problems, *(c.name for c in paper.contributors)]})
         if self.catalogue is not None:
             out.append({"k": "Progress", "n": "Leaderboard",

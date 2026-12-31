@@ -922,6 +922,14 @@ def _check_references_sections(built, content, *, threads: int = 0):
     checked = 0
     spaces_seen = []
     content = built.site.c
+
+    import html as _html
+
+    def _expected_locator(r) -> str:
+        if r.source == "pi-base":
+            return r.locator
+        rendered = str(built.site.renderer.inline(r.locator, f"reference {r.source}"))
+        return _html.unescape(re.sub(r"<[^>]+>", "", rendered))
     records = []
     jobs = []
     family_spaces = []
@@ -965,7 +973,7 @@ def _check_references_sections(built, content, *, threads: int = 0):
             continue
         assert items is not None and len(items) == len(refs), rec.id
         for item, r in zip(items, refs):
-            assert r.locator in item, (rec.id, item)
+            assert _expected_locator(r) in item, (rec.id, item)
             if r.source == "steen-seebach-2e":
                 assert item.startswith("Steen and Seebach, Counterexamples in Topology, 2nd ed. (1978), "), item
         checked += 1
@@ -1002,7 +1010,7 @@ def _check_references_sections(built, content, *, threads: int = 0):
                     continue
                 assert items is not None and len(items) == len(refs), rec.id
                 for item, r in zip(items, refs):
-                    assert r.locator in item, (rec.id, item)
+                    assert _expected_locator(r) in item, (rec.id, item)
                     if r.source == "steen-seebach-2e":
                         assert item.startswith("Steen and Seebach, Counterexamples in Topology, 2nd ed. (1978), "), item
                 checked += 1
