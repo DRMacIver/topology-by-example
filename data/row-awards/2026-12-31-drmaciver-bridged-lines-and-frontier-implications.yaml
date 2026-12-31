@@ -1,0 +1,18 @@
+id: 2026-12-31-drmaciver-bridged-lines-and-frontier-implications
+date: "2026-12-31"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: Gemini / GPT-6
+scope: all
+base_snapshot: 2026-12-31-0402-2967513dc
+head_snapshot: 2026-12-31-0511-432f7a86a
+delta_bits_mature: 0.002437
+points: 7
+commit: "432f7a86a"
+notes: >-
+  David R. MacIver directed the work that changed content between the two measurements,
+  #1773, merged in #3071: 24 spaces, 109 implications and a fixed-point counterexample
+  for symmetric squares. As the pull request records, Gemini (version unrecorded)
+  contributed the initial mathematics, and Codex (GPT-6) continued the constructions and
+  proofs. The counting method did not change.
