@@ -5,7 +5,7 @@ consistency: Both principles hold in the extension by the countable support iter
 references:
   - source: repovs-zdomskyy-productively-hurewicz
     locator: '§2'
-    note: 'Related consistency result on Hurewicz products in the Laver model and the method of finite sets of limits. The selection statement below is proved in Finite intersections after iterating Laver forcing.'
+    note: 'consistency via the Laver model. Section 2 treats Hurewicz products using finite sets of limits. The proof for the selection principle here is given in Finite intersections after iterating Laver forcing.'
 ---
 ## Statement
 
