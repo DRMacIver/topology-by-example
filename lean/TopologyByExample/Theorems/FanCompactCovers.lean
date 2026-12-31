@@ -120,14 +120,16 @@ private theorem escapes_history (F : (ℕ → Set (Set X)) → ℕ → Set (Set 
   rw [← hstep, ← hF U _ n (fun i hi ↦ (hplay _ _ (Nat.lt_succ_of_le hi)).symm)]
   exact hkw.trans (subset_sUnion_of_mem hn)
 
-private theorem relative_at_of_diagonal (h : Wins .compact .fin .history X) (x : X)
-    (ht : ∀ T : Set X, x ∈ closure T → ∃ E ⊆ T, E.Countable ∧ x ∈ closure E)
-    (hd : ∀ S : ℕ → Set X, (∀ n, (S n).Countable ∧ x ∈ closure (S n) ∧
+-- The game only needs a class of countable tests admitting compact diagonals.
+private theorem relative_meets_tests (h : Wins .compact .fin .history X) (x : X)
+    (P : Set X → Prop)
+    (hd : ∀ S : ℕ → Set X, (∀ n, (S n).Countable ∧ P (S n) ∧
       ∀ y ∈ S n, x ∉ closure ({y} : Set X)) →
       ∃ K : Set X, IsCompact K ∧ {n | (S n ∩ K).Nonempty}.Infinite) :
-    ∃ V ∈ 𝓝 x, WayBelowOpen V univ := by
+    ∃ V, WayBelowOpen V univ ∧ saturation {x} ⊆ V ∧
+      ∀ E : Set X, E ⊆ Vᶜ → E.Countable → ¬ P E := by
   classical
-  by_contra! hn
+  by_contra hn
   obtain ⟨F, hF, hw⟩ := h.out
   let B (s : History X) := {y | ∀ U, Legal .compact U →
     y ∈ ⋃₀ F (extend s.val.1 s.val.2 U) s.val.2}
@@ -165,12 +167,10 @@ private theorem relative_at_of_diagonal (h : Wins .compact .fin .history X) (x :
         simpa only [id_eq, sUnion_eq_biUnion] using hcov).trans (sUnion_mono subset_union_left)
     exact iUnion₂_subset fun s hsi ↦ (hs s).trans (sUnion_mono (fun _ h ↦
       Or.inr (mem_iUnion₂.mpr ⟨s, hsi, h⟩)))
-  have hxc (I) : x ∈ closure (A I)ᶜ :=
-    mem_closure_iff_nhds.mpr fun U hu ↦ by
-      obtain ⟨y, hy, hy'⟩ := not_subset.mp
-        (show ¬ U ⊆ A I from fun h ↦ hn _ (mem_of_superset hu h) (ha I))
-      exact ⟨y, hy, hy'⟩
-  choose E he hc hx using fun I ↦ ht _ (hxc I)
+  have hbad (I) : ∃ E ⊆ (A I)ᶜ, E.Countable ∧ P E := by
+    by_contra! hE
+    exact hn ⟨A I, ha I, subset_union_left, hE⟩
+  choose E he hc hx using hbad
   have hmiss (I) (s) (hs : s ∈ I) (y) (hy : y ∈ E I) : y ∉ B s :=
     fun h ↦ he I hy (.inr (mem_iUnion₂.mpr ⟨s, hs, h⟩))
   have hdiag (g : ℕ → Finset (History X)) :=
@@ -190,6 +190,19 @@ private theorem relative_at_of_diagonal (h : Wins .compact .fin .history X) (x :
   obtain ⟨y, hy, hm, ht⟩ := hs s hsd
   rw [show T s y = _ from dite_eq_left hm] at ht
   exact ⟨_, fun hsub ↦ (reply s y hm).choose_spec (hsub hy), ht⟩
+
+private theorem relative_at_of_diagonal (h : Wins .compact .fin .history X) (x : X)
+    (ht : ∀ T : Set X, x ∈ closure T → ∃ E ⊆ T, E.Countable ∧ x ∈ closure E)
+    (hd : ∀ S : ℕ → Set X, (∀ n, (S n).Countable ∧ x ∈ closure (S n) ∧
+      ∀ y ∈ S n, x ∉ closure ({y} : Set X)) →
+      ∃ K : Set X, IsCompact K ∧ {n | (S n ∩ K).Nonempty}.Infinite) :
+    ∃ V ∈ 𝓝 x, WayBelowOpen V univ := by
+  obtain ⟨V, hv, -, he⟩ := relative_meets_tests h x (fun S ↦ x ∈ closure S) hd
+  refine ⟨V, ?_, hv⟩
+  rw [← mem_interior_iff_mem_nhds, interior_eq_compl_closure_compl]
+  intro hx
+  obtain ⟨E, hE, hc, hx'⟩ := ht _ hx
+  exact he E hE hc hx'
 
 /-- Countable fan tightness at a point suffices for a relatively compact
 neighbourhood in a compactly coherent, strategically k-Menger space. -/

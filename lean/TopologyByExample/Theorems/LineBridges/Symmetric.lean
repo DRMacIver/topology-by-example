@@ -38,7 +38,7 @@ private theorem semi_of_absorption
   have hF : WeakLimits.Absorbs F := by
     rcases h with h | h
     · exact WeakLimits.absorbs_local ha ho fun x n ↦ hr n x
-    · exact WeakLimits.absorbs_dimension ha ho fun x n ↦ hr n x
+    · exact WeakLimits.absorbs_bounded ha ho (fun x n ↦ hr n x) WeakLimits.bounded_of_dimension
   refine ⟨inferInstance, B, hs, fun x ↦ ?_⟩
   have hb (n : ℕ) : B n x ∈ 𝓝 x := by
     by_contra hn

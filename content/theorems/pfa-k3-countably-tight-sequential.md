@@ -6,6 +6,7 @@ conclusion: sequential
 status: lean
 axioms: [pfa]
 lean: TopologyByExample.CompactHausdorff.sequential_of_pfa_kThree
+lean_proof: "TopologyByExample.CompactHausdorff.sequential_of_pfa_kThree (TopologyByExample.SetTheory.PFAFor.base a1)"
 ---
 ## Statement
 

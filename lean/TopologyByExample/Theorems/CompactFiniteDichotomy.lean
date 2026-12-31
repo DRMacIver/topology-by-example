@@ -46,6 +46,10 @@ namespace compactFinite
 
 variable {X : Type*} [TopologicalSpace X] {D : Set X}
 
+/-- Every subset meeting each compact set finitely is locally finite. -/
+@[expose] def LocalFiniteness (Y : Type*) [TopologicalSpace Y] : Prop :=
+  ∀ D ∈ compactFinite Y, ∀ x : Y, ∃ U : Set Y, IsOpen U ∧ x ∈ U ∧ (D ∩ U).Finite
+
 /-- In a compactly coherent space, a compact-finite set is locally finite. -/
 theorem locally_finite [CompactlyCoherentSpace X] (h : D ∈ compactFinite X) (x : X) :
     ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ (D ∩ U).Finite := by
@@ -78,16 +82,25 @@ theorem locally_finite [CompactlyCoherentSpace X] (h : D ∈ compactFinite X) (x
   by_contra hn
   exact hd.2 (mem_iUnion₂.mpr ⟨d, ⟨hd.1, hn⟩, subset_closure rfl⟩)
 
-/-- Every compact-finite set in a compactly coherent Lindelöf space is countable. -/
-theorem countable [CompactlyCoherentSpace X] [LindelofSpace X] (h : D ∈ compactFinite X) :
-    D.Countable := by
-  choose U ho hx hf using locally_finite h
+/-- Compact coherence gives local finiteness of all compact-finite sets. -/
+theorem of_compactlyCoherent [CompactlyCoherentSpace X] : LocalFiniteness X :=
+  fun _ ↦ locally_finite
+
+/-- Local finiteness gives countability in a Lindelöf space. -/
+theorem LocalFiniteness.countable [LindelofSpace X] (hl : LocalFiniteness X)
+    (h : D ∈ compactFinite X) : D.Countable := by
+  choose U ho hx hf using hl _ h
   obtain ⟨s, hs, hc⟩ := isLindelof_univ.elim_countable_subcover U ho
     fun x _ ↦ mem_iUnion.mpr ⟨x, hx x⟩
   refine (hs.biUnion (fun i _ ↦ (hf i).countable)).mono ?_
   intro x hd
   obtain ⟨i, hi, hu⟩ := mem_iUnion₂.mp (hc (mem_univ x))
   exact mem_iUnion₂.mpr ⟨i, hi, hd, hu⟩
+
+/-- Every compact-finite set in a compactly coherent Lindelöf space is countable. -/
+theorem countable [CompactlyCoherentSpace X] [LindelofSpace X] (h : D ∈ compactFinite X) :
+    D.Countable :=
+  of_compactlyCoherent.countable h
 
 /-- Orthogonality to all compact-finite sets implies relative compactness
 in a Lindelöf space. -/
@@ -127,9 +140,9 @@ theorem wayBelow [LindelofSpace X] {B : Set X}
   have hr : (range f).Finite := (h _ hd).subset fun x hx ↦ ⟨range_subset_iff.mpr hf hx, hx⟩
   exact infinite_univ (α := ℕ) ((finite _ hr.isCompact).subset fun i _ ↦ mem_range_self i)
 
-/-- Under the P-ideal dichotomy, directedness modulo finite of compact-finite
-sets suffices for a relatively compact exhaustion. -/
-theorem sigmaRelative [CompactlyCoherentSpace X] [LindelofSpace X]
+/-- With local finiteness, the P-ideal dichotomy applied to compact-finite
+sets gives a relatively compact exhaustion. -/
+theorem LocalFiniteness.sigmaRelative [LindelofSpace X] (hl : LocalFiniteness X)
     (pid : PIdealDichotomy X) (hp : DirectedModFinite (compactFinite X)) :
     SigmaRelative X := by
   have hsub (A B : Set X) (hs : A ⊆ B) (hb : B ∈ compactFinite X) :
@@ -140,11 +153,11 @@ theorem sigmaRelative [CompactlyCoherentSpace X] [LindelofSpace X]
     intro K hk
     rw [union_inter_distrib_right]
     exact (ha K hk).union (hb K hk)
-  rcases pid _ (fun _ hf _ _ ↦ hf.inter_of_left _) (fun _ ↦ countable) hsub hu hp with
+  rcases pid _ (fun _ hf _ _ ↦ hf.inter_of_left _) (fun _ ↦ hl.countable) hsub hu hp with
     ⟨Y, hy, hY⟩ | ⟨C, hc, hC⟩
   · exfalso
     apply hy
-    apply countable
+    apply hl.countable
     intro K hk
     by_contra hin
     obtain ⟨T, ht, hct, hti⟩ := Set.Infinite.exists_subset_countable_infinite hin
@@ -153,6 +166,13 @@ theorem sigmaRelative [CompactlyCoherentSpace X] [LindelofSpace X]
   intro x _
   obtain ⟨V, hv, hx⟩ := hU.2.2.2 {x} ⟨x, rfl⟩
   exact ⟨V, hv, hx rfl⟩
+
+/-- Under the P-ideal dichotomy, directedness modulo finite of compact-finite
+sets suffices for a relatively compact exhaustion. -/
+theorem sigmaRelative [CompactlyCoherentSpace X] [LindelofSpace X]
+    (pid : PIdealDichotomy X) (hp : DirectedModFinite (compactFinite X)) :
+    SigmaRelative X :=
+  of_compactlyCoherent.sigmaRelative pid hp
 
 end compactFinite
 

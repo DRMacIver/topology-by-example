@@ -8,29 +8,31 @@ module
 public import TopologyByExample.Theorems.BelowMeasurable
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.SubmetaCover
 
 /-!
-# Regularity of countably paracompact metacompact Hausdorff spaces
+# Regularity of countably paracompact submetacompact Hausdorff spaces
 
-A countably paracompact metacompact Hausdorff space is regular if its cardinality is below every
-measurable cardinal, and also if it has countable tightness.
+A countably paracompact submetacompact Hausdorff space is regular if every closed discrete
+subspace is below every measurable cardinal, and also if it has countable tightness.
 
 Fix a point `x`. The closed sets that can be separated from `x` by open sets are closed under
 countable unions, and a decreasing sequence of closed sets with empty intersection reaches one of
 them. If a closed set is the union of a discrete family of such sets, but is not separated from `x`
 itself, these two facts give a free countably complete ultrafilter on the index set. This is
 impossible for small spaces. In a countably tight space the ultrafilter glues separating open sets
-of initial parts of the family to a separating open set of the whole. A point-finite open cover
-reduces an arbitrary closed set to countably many discrete families.
+of initial parts of the family to a separating open set of the whole. The finite-order layers of
+submetacompact refinements reduce an arbitrary closed set to countably many discrete families.
 
 ## Main statements
 
+* `TopologyByExample.MetacompactRegularity.of_submetacompact`: the general result.
 * `TopologyByExample.regularSpace_of_metacompactSpace_of_belowMeasurable`: small spaces.
 * `TopologyByExample.regularSpace_of_metacompactSpace_of_countablyTightSpace`: countably tight
   spaces.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and extended by Codex (OpenAI's AI
+model) under the direction of David R. MacIver.
 -/
 
 public section
@@ -114,20 +116,20 @@ private theorem exists_sep_of_iInter_eq_empty [CountablyParacompactSpace X] (x :
 
 section Discrete
 
-variable [CountablyParacompactSpace X] {x : X} {G : Set X} {q : X → X}
+variable [CountablyParacompactSpace X] {x : X} {G : Set X} {I : Type u} {q : X → I}
 
 /-- The indices of a discrete family with no separated union carry a countably complete
 ultrafilter that contains the complement of every set of indices with a separated union. -/
-private theorem exists_ultrafilter (hG : ∀ A : Set X, IsClosed (G ∩ q ⁻¹' A)) {A : Set X}
+private theorem exists_ultrafilter (hG : ∀ A : Set I, IsClosed (G ∩ q ⁻¹' A)) {A : Set I}
     (hA : ¬ Sep x (G ∩ q ⁻¹' A)) :
-    ∃ u : Ultrafilter X, CountableInterFilter (u : Filter X) ∧ A ∈ u ∧
+    ∃ u : Ultrafilter I, CountableInterFilter (u : Filter I) ∧ A ∈ u ∧
       ∀ C, Sep x (G ∩ q ⁻¹' C) → Cᶜ ∈ u := by
   -- Some set of indices cannot be split into two sets with nonseparated unions.
   obtain ⟨B, hBA, hB, hat⟩ : ∃ B ⊆ A, ¬ Sep x (G ∩ q ⁻¹' B) ∧
       ∀ C ⊆ B, Sep x (G ∩ q ⁻¹' C) ∨ Sep x (G ∩ q ⁻¹' (B \ C)) := by
     by_contra! h
     choose! c hcB hc hc' using h
-    let S : ℕ → {B : Set X // B ⊆ A ∧ ¬ Sep x (G ∩ q ⁻¹' B)} := fun n ↦
+    let S : ℕ → {B : Set I // B ⊆ A ∧ ¬ Sep x (G ∩ q ⁻¹' B)} := fun n ↦
       n.rec ⟨A, subset_rfl, hA⟩ fun _ B ↦
         ⟨B.val \ c B.val, sdiff_subset.trans B.property.1, hc' B.val B.property.1 B.property.2⟩
     have hS (n : ℕ) : (S (n + 1)).val = (S n).val \ c (S n).val := rfl
@@ -147,11 +149,11 @@ private theorem exists_ultrafilter (hG : ∀ A : Set X, IsClosed (G ∩ q ⁻¹'
         exact hy'.2 hm)
     exact hc _ (S n).property.1 (S n).property.2 (hn.mono (inter_subset_inter_right _ (preimage_mono
       (subset_iUnion₂_of_subset n le_rfl subset_rfl))))
-  have hU {ι : Type} [Countable ι] {s : ι → Set X} (hs : ∀ i, Sep x (G ∩ q ⁻¹' (B \ s i))) :
+  have hU {ι : Type} [Countable ι] {s : ι → Set I} (hs : ∀ i, Sep x (G ∩ q ⁻¹' (B \ s i))) :
       Sep x (G ∩ q ⁻¹' (B \ ⋂ i, s i)) := by
     refine sep_of_subset_iUnion (hG _) hs ?_
     rw [sdiff_iInter, preimage_iUnion, inter_iUnion]
-  let f : Filter X :=
+  let f : Filter I :=
     { sets := {s | Sep x (G ∩ q ⁻¹' (B \ s))}
       univ_sets := by simpa using sep_empty x
       sets_of_superset := fun {s t} hs hst ↦
@@ -159,15 +161,15 @@ private theorem exists_ultrafilter (hG : ∀ A : Set X, IsClosed (G ∩ q ⁻¹'
       inter_sets := fun {s t} hs ht ↦ by
         have := Sep.union hs ht
         rwa [← inter_union_distrib_left, ← preimage_union, ← sdiff_inter] at this }
-  have hf (s : Set X) : s ∈ f ↔ Sep x (G ∩ q ⁻¹' (B \ s)) := Iff.rfl
-  let u : Ultrafilter X := Ultrafilter.ofComplNotMemIff f fun s ↦ by
+  have hf (s : Set I) : s ∈ f ↔ Sep x (G ∩ q ⁻¹' (B \ s)) := Iff.rfl
+  let u : Ultrafilter I := Ultrafilter.ofComplNotMemIff f fun s ↦ by
     rw [hf, hf, Set.sdiff_compl]
     refine ⟨fun h ↦ ?_, fun h h' ↦ hB ?_⟩
     · have := (hat (B ∩ s) inter_subset_left).resolve_left h
       rwa [sdiff_self_inter] at this
     · have := Sep.union h' h
       rwa [← inter_union_distrib_left, ← preimage_union, inter_union_sdiff] at this
-  have hu (s : Set X) : s ∈ u ↔ Sep x (G ∩ q ⁻¹' (B \ s)) := Iff.rfl
+  have hu (s : Set I) : s ∈ u ↔ Sep x (G ∩ q ⁻¹' (B \ s)) := Iff.rfl
   refine ⟨u, ⟨fun S hS hSu ↦ ?_⟩, ?_, fun C hC ↦ ?_⟩
   · rcases S.eq_empty_or_nonempty with rfl | hne
     · simp
@@ -180,15 +182,15 @@ private theorem exists_ultrafilter (hG : ∀ A : Set X, IsClosed (G ∩ q ⁻¹'
     exact hC.mono (inter_subset_inter_right _ (preimage_mono inter_subset_right))
 
 /-- The union of a discrete family of separated sets is separated. -/
-private theorem sep_of_discrete (h : BelowMeasurable X ∨ CountablyTightSpace X)
-    (hG : ∀ A : Set X, IsClosed (G ∩ q ⁻¹' A)) (hq : ∀ i, Sep x (G ∩ q ⁻¹' {i})) : Sep x G := by
+private theorem sep_of_discrete (h : BelowMeasurable I ∨ CountablyTightSpace X)
+    (hG : ∀ A : Set I, IsClosed (G ∩ q ⁻¹' A)) (hq : ∀ i, Sep x (G ∩ q ⁻¹' {i})) : Sep x G := by
   by_contra hx
-  obtain ⟨_, _⟩ := exists_wellFoundedLT X
+  obtain ⟨_, _⟩ := exists_wellFoundedLT I
   -- A set of indices with nonseparated union whose proper initial segments are separated.
-  obtain ⟨A, hA, hAi⟩ : ∃ A : Set X, ¬ Sep x (G ∩ q ⁻¹' A) ∧
+  obtain ⟨A, hA, hAi⟩ : ∃ A : Set I, ¬ Sep x (G ∩ q ⁻¹' A) ∧
       ∀ i ∈ A, Sep x (G ∩ q ⁻¹' Iio i) := by
     by_cases hj : ∃ j, ¬ Sep x (G ∩ q ⁻¹' Iio j)
-    · obtain ⟨j, hj, hmin⟩ := WellFounded.has_min (wellFounded_lt (α := X))
+    · obtain ⟨j, hj, hmin⟩ := WellFounded.has_min (wellFounded_lt (α := I))
         {j | ¬ Sep x (G ∩ q ⁻¹' Iio j)} hj
       exact ⟨Iio j, hj, fun i hi ↦ by_contra fun h ↦ hmin i h hi⟩
     · push Not at hj
@@ -199,10 +201,10 @@ private theorem sep_of_discrete (h : BelowMeasurable X ∨ CountablyTightSpace X
     obtain ⟨j, hj, hj'⟩ := u.nonempty_of_mem (inter_mem hi (huC _ (hq i)))
     exact hj' hj
   · choose! O hO hEO hxO using hAi
-    let P : Set X := {z | ∀ᶠ a in (u : Filter X), z ∈ O a}
+    let P : Set X := {z | ∀ᶠ a in (u : Filter I), z ∈ O a}
     have hP {z : X} (hz : z ∈ closure Pᶜ) : z ∉ P := fun hzP ↦ by
       obtain ⟨C, hCP, hC, hzC⟩ := h.out _ _ hz
-      have hCu : ∀ᶠ a in (u : Filter X), ∀ c ∈ C, c ∉ O a :=
+      have hCu : ∀ᶠ a in (u : Filter I), ∀ c ∈ C, c ∉ O a :=
         (eventually_countable_ball hC).2 fun c hc ↦ Ultrafilter.eventually_not.2 (hCP hc)
       obtain ⟨a, haA, haz, haC⟩ := (Filter.Eventually.and hAu (hzP.and hCu)).exists
       obtain ⟨c, hca, hc⟩ := mem_closure_iff.1 hzC _ (hO a haA) haz
@@ -219,93 +221,70 @@ private theorem sep_of_discrete (h : BelowMeasurable X ∨ CountablyTightSpace X
       simp only [mem_compl_iff, mem_union, mem_Iio, mem_singleton_iff, not_or, not_lt] at ha
       exact lt_of_le_of_ne ha.1 (Ne.symm ha.2)
     · obtain ⟨C, hCP, hC, hxC⟩ := h.out _ _ hxP
-      have hCu : ∀ᶠ a in (u : Filter X), ∀ c ∈ C, c ∈ O a :=
+      have hCu : ∀ᶠ a in (u : Filter I), ∀ c ∈ C, c ∈ O a :=
         (eventually_countable_ball hC).2 fun c hc ↦ hCP hc
       obtain ⟨a, haA, haC⟩ := (Filter.Eventually.and hAu hCu).exists
       exact hxO a haA (closure_mono haC hxC)
 
 end Discrete
 
-/-- Regularity from a point-finite open cover by separated sets. -/
-private theorem regularSpace [T2Space X] [CountablyParacompactSpace X] [MetacompactSpace X]
-    (h : BelowMeasurable X ∨ CountablyTightSpace X) : RegularSpace X := by
+/-- In a submetacompact space the discrete case suffices at each finite order. -/
+theorem of_submetacompact [T2Space X] [CountablyParacompactSpace X] [SubmetacompactSpace X]
+    (h : (∀ D : Set X, IsClosed D → IsDiscrete D → BelowMeasurable D) ∨
+      CountablyTightSpace X) : RegularSpace X := by
   refine ⟨fun {F x} hF hx ↦ ?_⟩
   suffices hs : Sep x F by
     obtain ⟨O, hO, hFO, hxO⟩ := hs
     exact disjoint_of_disjoint_of_mem disjoint_compl_right (hO.mem_nhdsSet.2 hFO)
       (mem_of_superset (isClosed_closure.isOpen_compl.mem_nhds hxO)
         (compl_subset_compl.2 subset_closure))
-  obtain ⟨V, hVo, hV, hVf, hVU⟩ := MetacompactSpace.pointFinite_refinement
-    (insert Fᶜ {O : Set X | IsOpen O ∧ x ∉ closure O})
-    (by rintro _ (rfl | hO); exacts [hF.isOpen_compl, hO.1])
-    (by
-      refine eq_univ_of_forall fun y ↦ ?_
-      by_cases hy : y ∈ F
-      · obtain ⟨O, P, hO, hP, hyO, hxP, hOP⟩ := t2_separation (ne_of_mem_of_not_mem hy hx)
-        exact ⟨O, .inr ⟨hO, fun hxO ↦ (hOP.closure_left hP).le_bot ⟨hxO, hxP⟩⟩, hyO⟩
-      · exact ⟨Fᶜ, mem_insert _ _, hy⟩)
-  -- The members of the cover that contain `y`.
-  let m : X → Set (Set X) := fun y ↦ {v ∈ V | y ∈ v}
-  have hm (y : X) : (m y).Finite := by
-    refine ((hVf y).image Subtype.val).subset ?_
-    rintro v ⟨hv, hyv⟩
-    exact ⟨⟨v, hv⟩, hyv, rfl⟩
-  have hmo (y : X) : ∀ᶠ z in 𝓝 y, m y ⊆ m z := by
-    filter_upwards [(biInter_mem (hm y)).2 fun v hv ↦ (hVo v hv.1).mem_nhds hv.2] with z hz v hv
-    exact ⟨hv.1, mem_iInter₂.1 hz v hv⟩
-  have hpos {y : X} (hy : y ∈ F) : ∃ v ∈ m y, x ∉ closure v := by
-    obtain ⟨v, hv, hyv⟩ := mem_sUnion.1 (hV ▸ mem_univ y)
-    obtain ⟨_, rfl | hO, hvO⟩ := hVU v hv
-    · exact absurd hy (hvO hyv)
-    · exact ⟨v, ⟨hv, hyv⟩, fun hxv ↦ hO.2 (closure_mono hvO hxv)⟩
-  have hFc (n : ℕ) : IsClosed {y ∈ F | (m y).ncard ≤ n} := by
-    refine hF.inter (s₂ := {y | (m y).ncard ≤ n})
-      (isOpen_compl_iff.1 (isOpen_iff_mem_nhds.2 fun y hy ↦ ?_))
-    filter_upwards [hmo y] with z hz
-    simp only [mem_compl_iff, mem_ofPred_eq, not_le] at hy ⊢
-    exact hy.trans_le (ncard_le_ncard hz (hm z))
-  have hsep (n : ℕ) : Sep x {y ∈ F | (m y).ncard ≤ n} := by
-    induction n with
-    | zero =>
-      refine (sep_empty x).mono fun y hy ↦ ?_
-      obtain ⟨v, hv, -⟩ := hpos hy.1
-      have := (ncard_eq_zero (hm y)).1 (Nat.le_zero.1 hy.2)
-      exact (this ▸ hv : v ∈ (∅ : Set (Set X)))
-    | succ n ih =>
-      obtain ⟨O, hO, hFO, hxO⟩ := ih
-      set G : Set X := {y ∈ F | (m y).ncard ≤ n + 1} \ O with hGdef
-      have hGc : IsClosed G := (hFc (n + 1)).sdiff hO
-      have hGn {y : X} (hy : y ∈ G) : (m y).ncard = n + 1 :=
-        le_antisymm hy.1.2 (Nat.lt_of_not_le fun hn ↦ hy.2 (hFO ⟨hy.1.1, hn⟩))
-      have hGm {y z : X} (hy : y ∈ G) (hz : z ∈ G) (hyz : m y ⊆ m z) : m y = m z :=
-        eq_of_subset_of_ncard_le hyz ((hGn hz).trans (hGn hy).symm).le (hm z)
-      -- A representative of the set of points in the same members of the cover.
-      have : Nonempty X := ⟨x⟩
-      let q : X → X := fun y ↦ Function.invFun m (m y)
-      have hq (y : X) : m (q y) = m y := Function.invFun_eq (f := m) ⟨y, rfl⟩
-      have hGs : Sep x G := by
-        refine sep_of_discrete (q := q) h (fun A ↦ ?_) fun i ↦ ?_
-        · refine isOpen_compl_iff.1 (isOpen_iff_mem_nhds.2 fun y hy ↦ ?_)
-          by_cases hyG : y ∈ G
-          · filter_upwards [hmo y] with z hz hzA
-            have hyA : q y ∉ A := fun h ↦ hy ⟨hyG, h⟩
-            refine hyA ?_
-            change Function.invFun m (m y) ∈ A
-            rw [hGm hyG hzA.1 hz]
-            exact hzA.2
-          · exact mem_of_superset (hGc.isOpen_compl.mem_nhds hyG) fun z hz hzA ↦ hz hzA.1
-        · rcases (G ∩ q ⁻¹' {i}).eq_empty_or_nonempty with h0 | ⟨y, hyG, hy⟩
-          · exact h0 ▸ sep_empty x
-          · obtain ⟨v, hv, hxv⟩ := hpos hyG.1.1
-            refine ⟨v, hVo v hv.1, fun z hz ↦ ?_, hxv⟩
-            have : m z = m y := by
-              rw [← hq z, ← hq y, show q z = i from hz.2, show q y = i from hy]
-            exact (this ▸ hv : v ∈ m z).2
-      refine (Sep.union ⟨O, hO, subset_rfl, hxO⟩ hGs).mono fun y hy ↦ ?_
-      by_cases hyO : y ∈ O
-      · exact .inl hyO
-      · exact .inr ⟨hy, hyO⟩
-  exact sep_of_subset_iUnion hF hsep fun y hy ↦ mem_iUnion.2 ⟨(m y).ncard, hy, le_rfl⟩
+  let P (U : Set X) := x ∉ closure U
+  suffices SubmetaCover.Covered P F by
+    obtain ⟨D, hc, hp, hs⟩ := this
+    have := hc.to_subtype
+    rw [sUnion_eq_iUnion] at hs
+    exact sep_of_subset_iUnion hF (F := fun U : D ↦ U.val) (fun U ↦
+      ⟨_, (hp U.val U.property).1, subset_rfl, (hp U.val U.property).2⟩) hs
+  refine SubmetaCover.of_discrete (fun hh hv hu ↦ hv (closure_mono hh hu)) ?_ hF ?_
+  · intro I C hc hn hd J ho
+    have hb : BelowMeasurable I ∨ CountablyTightSpace X := h.imp_left fun h ↦ by
+      obtain ⟨f, hi, hfc, hfd⟩ := SubmetaCover.representatives hn hd
+      exact BelowMeasurable.of_injective
+        (f := Set.rangeFactorization f) (fun _ _ he ↦ hi (congrArg Subtype.val he))
+        (h _ hfc hfd)
+    let G := ⋃ i ∈ J, C i
+    suffices Sep x G by
+      obtain ⟨U, hu, hsub, hxu⟩ := this
+      exact (SubmetaCover.Covered.single (P := P) hu hxu).mono hsub
+    rcases isEmpty_or_nonempty I with hi | hi
+    · simpa [G] using sep_empty x
+    have key (y : X) : ∃ i, ∀ j, y ∈ C j → i = j := by
+      by_cases hy : ∃ i, y ∈ C i
+      · obtain ⟨i, hy⟩ := hy
+        exact ⟨i, fun _ h' ↦ SubmetaCover.unique_index hd hy h'⟩
+      exact ⟨hi.some, fun j h' ↦ (hy ⟨j, h'⟩).elim⟩
+    choose q hq using key
+    have eq (S : Set I) : G ∩ q ⁻¹' S = ⋃ i ∈ J ∩ S, C i := by
+      ext y
+      constructor
+      · rintro ⟨hy, hS⟩
+        obtain ⟨i, hj, hiy⟩ := mem_iUnion₂.mp hy
+        exact mem_iUnion₂.mpr ⟨i, ⟨hj, hq y i hiy ▸ (show q y ∈ S from hS)⟩, hiy⟩
+      intro hy
+      obtain ⟨i, hi, hy⟩ := mem_iUnion₂.mp hy
+      exact ⟨mem_iUnion₂.mpr ⟨i, hi.1, hy⟩, show q y ∈ S by rw [hq y i hy]; exact hi.2⟩
+    refine sep_of_discrete (q := q) hb (fun S ↦ ?_) ?_
+    · rw [eq]
+      exact SubmetaCover.closed_union hc hd _
+    intro i
+    rw [eq]
+    by_cases hi : i ∈ J
+    · obtain ⟨U, hu, hp, hsub⟩ := ho i hi
+      simpa [hi] using (show Sep x (C i) from ⟨U, hu, hsub, hp⟩)
+    simpa [hi] using sep_empty x
+  intro y hy
+  obtain ⟨O, V, ho, hv, hyo, hxv, hdis⟩ := t2_separation (ne_of_mem_of_not_mem hy hx)
+  exact ⟨O, ho, fun h ↦ (hdis.closure_left hv).le_bot ⟨h, hxv⟩, hyo⟩
 
 end MetacompactRegularity
 
@@ -313,13 +292,16 @@ end MetacompactRegularity
 cardinal is regular. -/
 theorem regularSpace_of_metacompactSpace_of_belowMeasurable [T2Space X]
     [CountablyParacompactSpace X] [MetacompactSpace X] [h : BelowMeasurable X] :
-    RegularSpace X :=
-  MetacompactRegularity.regularSpace (.inl h)
+    RegularSpace X := by
+  have : SubmetacompactSpace X := submeta_of_metacompact
+  exact MetacompactRegularity.of_submetacompact (.inl fun _ _ _ ↦
+    BelowMeasurable.of_injective Subtype.val_injective h)
 
 /-- A countably tight countably paracompact metacompact Hausdorff space is regular. -/
 theorem regularSpace_of_metacompactSpace_of_countablyTightSpace [T2Space X]
     [CountablyParacompactSpace X] [MetacompactSpace X] [h : CountablyTightSpace X] :
-    RegularSpace X :=
-  MetacompactRegularity.regularSpace (.inr h)
+    RegularSpace X := by
+  have : SubmetacompactSpace X := submeta_of_metacompact
+  exact MetacompactRegularity.of_submetacompact (.inr h)
 
 end TopologyByExample

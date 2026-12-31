@@ -6,6 +6,7 @@ conclusion: sequential
 axioms: [pfa, tower-number-continuum]
 status: lean
 lean: TopologyByExample.CompactHausdorff.sequential_of_pfa_tower_t2_weaklyLocallyCompact
+lean_proof: "TopologyByExample.CompactHausdorff.sequential_of_pfa_tower_t2_weaklyLocallyCompact (TopologyByExample.SetTheory.PFAFor.base a1) a2"
 ---
 ## Statement
 

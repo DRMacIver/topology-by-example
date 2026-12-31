@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Topology.Sequences
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -23,11 +24,19 @@ open Set
 
 namespace TopologyByExample.FreeCharts
 
-/-- A finite part of the multiplication table of the fundamental group can be
-realised by loops and homotopies all supported in a single compact set. -/
-theorem finite_relations {X : Type*} [TopologicalSpace X] (x : X)
+open scoped unitInterval
+
+universe u
+
+/-- A continuous image of a compact sequential space. -/
+@[expose] def SequentialSupport {X : Type u} [TopologicalSpace X] (K : Set X) : Prop :=
+  ∃ (Y : Type u) (_ : TopologicalSpace Y) (_ : CompactSpace Y) (_ : SequentialSpace Y)
+    (f : Y → X), Continuous f ∧ range f = K
+
+/-- Representatives and homotopies on a finite disjoint union of squares. -/
+theorem sequential_relations {X : Type u} [TopologicalSpace X] (x : X)
     (S : Finset (FundamentalGroup X x)) :
-    ∃ (p : FundamentalGroup X x → Path x x) (K : Set X), IsCompact K ∧
+    ∃ (p : FundamentalGroup X x → Path x x) (K : Set X), IsCompact K ∧ SequentialSupport K ∧
       (∀ a, FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (p a)) = a) ∧
       (∀ a ∈ S, ∀ t, p a t ∈ K) ∧
       ∀ a ∈ S, ∀ b ∈ S, a * b ∈ S →
@@ -40,13 +49,33 @@ theorem finite_relations {X : Type*} [TopologicalSpace X] (x : X)
     rw [hp, Path.Homotopic.Quotient.mk_trans, hp, hp]
     rfl
   let H (a b : FundamentalGroup X x) := Classical.choice (rel a b)
-  refine ⟨p, (⋃ a ∈ S, range (p a)) ∪ (⋃ a ∈ S, ⋃ b ∈ S, range (H a b)), ?_,
+  let A := S ⊕ (S × S)
+  let : TopologicalSpace A := ⊥
+  have : DiscreteTopology A := ⟨rfl⟩
+  have : Finite A := inferInstanceAs (Finite (S ⊕ (S × S)))
+  let f : A × I × I → X := fun z ↦ Sum.elim
+    (fun a : S ↦ p a.val z.2.1) (fun ab : S × S ↦ H ab.1.val ab.2.val z.2) z.1
+  have hf : Continuous f := by
+    apply continuous_prod_of_discrete_left.mpr
+    rintro (a | ab)
+    · exact (p a.val).continuous.comp continuous_fst
+    · exact (H ab.1.val ab.2.val).continuous
+  refine ⟨p, range f, isCompact_range hf, ⟨_, _, inferInstance, inferInstance, f, hf, rfl⟩,
     fun a ↦ congrArg FundamentalGroup.fromPath (hp a), ?_, ?_⟩
-  · exact (S.isCompact_biUnion fun a _ ↦ isCompact_range (p a).continuous).union
-      (S.isCompact_biUnion fun a _ ↦ S.isCompact_biUnion fun b _ ↦
-        isCompact_range (H a b).continuous)
-  · exact fun a ha t ↦ Or.inl (mem_iUnion₂.mpr ⟨a, ha, mem_range_self t⟩)
-  · exact fun a ha b hb _ ↦ ⟨H a b, fun z ↦ Or.inr
-      (mem_iUnion₂.mpr ⟨a, ha, mem_iUnion₂.mpr ⟨b, hb, mem_range_self z⟩⟩)⟩
+  · exact fun a ha t ↦ ⟨(Sum.inl ⟨a, ha⟩, t, 0), rfl⟩
+  · exact fun a ha b hb _ ↦ ⟨H a b, fun z ↦
+      ⟨(Sum.inr (⟨a, ha⟩, ⟨b, hb⟩), z), rfl⟩⟩
+
+/-- A finite part of the multiplication table of the fundamental group can be
+realised by loops and homotopies all supported in a single compact set. -/
+theorem finite_relations {X : Type*} [TopologicalSpace X] (x : X)
+    (S : Finset (FundamentalGroup X x)) :
+    ∃ (p : FundamentalGroup X x → Path x x) (K : Set X), IsCompact K ∧
+      (∀ a, FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (p a)) = a) ∧
+      (∀ a ∈ S, ∀ t, p a t ∈ K) ∧
+      ∀ a ∈ S, ∀ b ∈ S, a * b ∈ S →
+        ∃ H : Path.Homotopy (p (a * b)) ((p b).trans (p a)), ∀ z, H z ∈ K := by
+  obtain ⟨p, K, hc, -, hp, hm, hrel⟩ := sequential_relations x S
+  exact ⟨p, K, hc, hp, hm, hrel⟩
 
 end TopologyByExample.FreeCharts

@@ -6,7 +6,7 @@ conclusion: reznichenko
 axioms: [miller-principles]
 status: lean
 lean: TopologyByExample.ReznichenkoSpace.of_strongFan_miller
-lean_proof: "TopologyByExample.ReznichenkoSpace.of_strongFan_miller (X := X) (h := h2) a1"
+lean_proof: "TopologyByExample.ReznichenkoSpace.of_strongFan_miller (X := X) a1"
 ---
 ## Statement
 

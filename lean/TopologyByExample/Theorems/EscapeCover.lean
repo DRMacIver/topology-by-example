@@ -13,7 +13,8 @@ import Mathlib.Tactic.TypeStar
 
 A point-countable open refinement has only countably many members meeting
 a separable image. These members cover its closure. The parts left uncovered
-by successively larger finite subfamilies eventually miss each point closure.
+by successively larger finite subfamilies eventually miss each countably compact
+point closure.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -53,12 +54,13 @@ private theorem cover_indices [SecondCountableTopology M] [hm : MetaLindelofSpac
   let t : T := ⟨v, hmv, mem_closure_iff.mp hx v ((hv 0).isOpen v hmv) hxv⟩
   exact ⟨p t, mem_range_self t, hp t hxv⟩
 
-private theorem misses_closure [CountablyMetacompactSpace X] {D : ℕ → Set X}
+private theorem misses_closure (hp : ∀ x : X, IsCountablyCompact (closure ({x} : Set X)))
+    {D : ℕ → Set X}
     (hm : Antitone D) (hc : ∀ n, IsClosed (D n)) (he : ∀ x, ∃ n, x ∉ D n) (x : X) :
     ∃ n, Disjoint (closure {x}) (D n) := by
   have hcov : closure {x} ⊆ ⋃ n, (D n)ᶜ := fun y _ ↦ mem_iUnion.mpr (he y)
   obtain ⟨t, ht⟩ := isCountablyCompact_iff_countable_open_cover.mp
-    (isCountablyCompact_closure_singleton_of_countablyMetacompact x)
+    (hp x)
     (fun n ↦ (D n)ᶜ) (fun n ↦ (hc n).isOpen_compl) hcov
   refine ⟨t.sup id, Set.disjoint_left.mpr fun y hy hd ↦ ?_⟩
   obtain ⟨n, hn, hny⟩ := mem_iUnion₂.mp (ht hy)
@@ -67,7 +69,8 @@ private theorem misses_closure [CountablyMetacompactSpace X] {D : ℕ → Set X}
 /-- A neighbourhood assignment covers the closure of the image by finitely many
 members outside each of a decreasing sequence of closed sets. Every point closure
 eventually misses these sets. -/
-theorem tails [SecondCountableTopology M] [MetaLindelofSpace X] [CountablyMetacompactSpace X]
+theorem tails_of_points [SecondCountableTopology M] [MetaLindelofSpace X]
+    (hp : ∀ x : X, IsCountablyCompact (closure ({x} : Set X)))
     {f : M → X} (hf : Continuous f) (W : X → Set X) (ho : ∀ x, IsOpen (W x))
     (hw : ∀ x, x ∈ W x) :
     ∃ D : ℕ → Set X, Antitone D ∧ (∀ n, IsClosed (D n)) ∧ (∀ x, ∃ n, x ∉ D n) ∧
@@ -91,10 +94,19 @@ theorem tails [SecondCountableTopology M] [MetaLindelofSpace X] [CountablyMetaco
       have hi : i ∈ s (e a) := ⟨a, mem_preimage.mpr (mem_Iic.mpr le_rfl), rfl⟩
       exact ⟨e a, fun h ↦ h.2 (mem_iUnion₂.mpr ⟨i, hi, hxi⟩)⟩
     exact ⟨0, fun h ↦ hx h.1⟩
-  refine ⟨D, ha, hc, he, misses_closure ha hc he, fun n ↦ ⟨(hfin n).toFinset, ?_⟩⟩
+  refine ⟨D, ha, hc, he, misses_closure hp ha hc he, fun n ↦ ⟨(hfin n).toFinset, ?_⟩⟩
   intro x hx
   have hu : x ∈ ⋃ i ∈ s n, W i := by_contra fun h ↦ hx.2 ⟨hx.1, h⟩
   obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp hu
   exact mem_iUnion₂.mpr ⟨i, (hfin n).mem_toFinset.mpr hi, hxi⟩
+
+/-- Countable metacompactness supplies the countably compact point closures. -/
+theorem tails [SecondCountableTopology M] [MetaLindelofSpace X] [CountablyMetacompactSpace X]
+    {f : M → X} (hf : Continuous f) (W : X → Set X) (ho : ∀ x, IsOpen (W x))
+    (hw : ∀ x, x ∈ W x) :
+    ∃ D : ℕ → Set X, Antitone D ∧ (∀ n, IsClosed (D n)) ∧ (∀ x, ∃ n, x ∉ D n) ∧
+      (∀ x : X, ∃ n, Disjoint (closure {x}) (D n)) ∧
+      ∀ n, ∃ s : Finset X, closure (range f) \ D n ⊆ ⋃ x ∈ s, W x :=
+  tails_of_points isCountablyCompact_closure_singleton_of_countablyMetacompact hf W ho hw
 
 end TopologyByExample.Escape

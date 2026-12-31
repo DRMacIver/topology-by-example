@@ -1,15 +1,34 @@
 problem_id: TBE-OP-11332
-resolution: consistent
-date: "2026-12-19"
-contributor: "Deklan Webster"
-github: "deklanw"
-agent: "Codex"
-model: "GPT-6.3 Astra"
-lean_declaration: "TopologyByExample.OpenProblems.op11332"
-side: consistent
-forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
-points: 5
-notes: >-
-  Under diamond adjoin a point with cofinite neighbourhoods to Fedorchuk’s hereditarily
-  separable zero-dimensional compactum. A local base at the new point must have size
-  greater than the continuum, since its finite complements cover the old space.
+awards:
+  - resolution: consistent
+    date: "2026-12-19"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.op11332"
+    side: consistent
+    forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+    points: 5
+    notes: >-
+      Under diamond adjoin a point with cofinite neighbourhoods to Fedorchuk’s hereditarily
+      separable zero-dimensional compactum. A local base at the new point must have size
+      greater than the continuum, since its finite complements cover the old space.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-31"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallBases.dimensional
+    forcing_declaration: TopologyByExample.Forcing.continuumPartitionConsistentOfSupercompact
+    points: 5
+    notes: >-
+      Under the partition principle, any set containing a closed
+      neighbourhood of each of its points can be described by a short
+      sequence of regular open sets. On each zero-dimensional piece this
+      bounds the number of relatively open sets by the continuum. Traces
+      on the countably many pieces determine each open set of the whole
+      space. This gives the other consistency direction relative to a
+      supercompact cardinal.

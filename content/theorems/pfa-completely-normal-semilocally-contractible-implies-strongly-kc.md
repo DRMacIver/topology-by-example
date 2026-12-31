@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [t2, completely-normal, semilocally-contractible]
 conclusion: strongly-kc
 axioms: [pfa]
-lean_proof: "TopologyByExample.OrdinalContraction.stronglyKC h3 (fun A hA s hs ↦ (@TopologyByExample.CompactHausdorff.closure_compact_tight_of_pfa_t5 A _ inferInstance inferInstance (isCountablyCompact_iff_countablyCompactSpace.mp hA) a1 s hs).1)"
+lean_proof: "TopologyByExample.OrdinalContraction.stronglyKC h3 (fun A hA s hs ↦ (@TopologyByExample.CompactHausdorff.closure_compact_tight_of_pfa_t5 A _ inferInstance inferInstance (isCountablyCompact_iff_countablyCompactSpace.mp hA) (TopologyByExample.SetTheory.PFAFor.base a1) s hs).1)"
 status: lean
 lean: TopologyByExample.OrdinalContraction.stronglyKC
 ---

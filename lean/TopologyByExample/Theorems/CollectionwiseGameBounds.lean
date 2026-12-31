@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.AlmostHereditarilyLindelof
 public import TopologyByExample.Theorems.RelativeClosedPoints
 public import TopologyByExample.Theorems.CompactGameBounds
 public import TopologyByExample.Theorems.MengerCategory
@@ -97,10 +98,16 @@ theorem hemi_of_cwh_markovKMenger (hd : VanDouwenDSpace X)
   obtain ⟨n, hn⟩ := hcov K hk
   exact ⟨n, hn.trans subset_closure⟩
 
-variable [HereditarilyLindelofSpace X]
-
-private theorem compact_targets {k : Kind} (hk : ∀ C : Set X, k.target C → IsCompact C)
-    (hd : VanDouwenDSpace X) (hm : Wins k .fin .history X) :
+omit [CollectionwiseHausdorffSpace X] in
+/-- A countable tree of responses suffices if countably many closures cover
+the union of each family of open sets, and finite selections covering a
+closed set densely suffice for compactness. -/
+theorem compact_targets_of_closures {k : Kind} (hk : ∀ C : Set X, k.target C → IsCompact C)
+    (hL : AlmostHereditarilyLindelof X)
+    (compact : ∀ C : Set X, IsClosed C →
+      (∀ U : Set (Set X), Legal .point U →
+        ∃ V ⊆ U, V.Finite ∧ C ⊆ closure (⋃₀ V)) → IsCompact C)
+    (hm : Wins k .fin .history X) :
     ∃ A : ℕ → Set X, (∀ n, IsCompact (A n)) ∧ ∀ C : Set X, k.target C → ∃ n, C ⊆ A n := by
   classical
   obtain ⟨F, hF, hw⟩ := hm.out
@@ -108,7 +115,7 @@ private theorem compact_targets {k : Kind} (hk : ∀ C : Set X, k.target C → I
   let K (p : ℕ → Set (Set X)) (n : ℕ) := ⋂ U : D, closure (resp F p n U.val)
   have hc (p n) : IsClosed (K p n) := isClosed_iInter fun _ ↦ isClosed_closure
   have hcomp {p n} (hp : ∀ i < n, Legal k (p i)) : IsCompact (K p n) := by
-    refine compact_of_finite_dense hd (hc p n) fun U hu ↦ ?_
+    refine compact _ (hc p n) fun U hu ↦ ?_
     by_cases h : univ ∈ unions U
     · obtain ⟨V, hv, hf, he⟩ := h
       exact ⟨V, hv, hf, by rw [he, closure_univ]; exact subset_univ _⟩
@@ -130,11 +137,18 @@ private theorem compact_targets {k : Kind} (hk : ∀ C : Set X, k.target C → I
     exact ⟨fun _ ↦ univ, fun _ ↦ hu, fun _ _ ↦ ⟨0, subset_univ _⟩⟩
   have choices (p n) :
       ∃ e : ℕ → Set (Set X), (∀ j, Legal k (e j)) ∧
-        (K p n)ᶜ ⊆ ⋃ j, (closure (resp F p n (e j)))ᶜ := by
-    obtain ⟨f, hf⟩ := (HereditarilyLindelofSpace.isLindelof (K p n)ᶜ).indexed_countable_subcover
-      (fun U : D ↦ (closure (resp F p n U.val))ᶜ)
-      (fun _ ↦ isClosed_closure.isOpen_compl) (by unfold K; rw [compl_iInter])
-    exact ⟨fun j ↦ (f j).val, fun j ↦ (f j).property, hf⟩
+        (K p n)ᶜ ⊆ ⋃ j, closure (closure (resp F p n (e j)))ᶜ := by
+    obtain ⟨S, hs, hf⟩ := hL.elim (fun U : D ↦ (closure (resp F p n U.val))ᶜ)
+      fun _ ↦ isClosed_closure.isOpen_compl
+    let d := Classical.arbitrary D
+    obtain ⟨f, he⟩ := (hs.insert d).exists_eq_range (insert_nonempty d S)
+    unfold K
+    rw [compl_iInter]
+    refine ⟨fun j ↦ (f j).val, fun j ↦ (f j).property, hf.trans ?_⟩
+    intro x hx
+    obtain ⟨i, hi, hix⟩ := mem_iUnion₂.mp hx
+    obtain ⟨j, rfl⟩ := (show i ∈ range f by rw [← he]; exact mem_insert_of_mem d hi)
+    exact mem_iUnion.mpr ⟨j, hix⟩
   choose c legal miss using choices
   have hnode (s : List ℕ) : ∀ i < s.length, Legal k (node c s i) := by
     induction s with
@@ -164,7 +178,19 @@ private theorem compact_targets {k : Kind} (hk : ∀ C : Set X, k.target C → I
   rw [length_path] at hmiss
   rw [response_play (fun U V n he ↦ hF U V n he) g n,
     play_def (c := c) (g := g) (n := n)] at hn
-  exact hmiss (subset_closure ⟨u, hn, hcu (hx _)⟩)
+  have hopen : IsOpen (⋃₀ F (play c g) n) := isOpen_sUnion fun u hu ↦
+    (hp n).2.1 _ (((hw _ hp).1 n).1 hu)
+  rw [response_play (fun U V n he ↦ hF U V n he) g n,
+    play_def (c := c) (g := g) (n := n)] at hopen
+  exact (closure_minimal (compl_subset_compl.mpr subset_closure)
+    hopen.isClosed_compl hmiss) ⟨u, hn, hcu (hx _)⟩
+
+variable [HereditarilyLindelofSpace X]
+
+private theorem compact_targets {k : Kind} (hk : ∀ C : Set X, k.target C → IsCompact C)
+    (hd : VanDouwenDSpace X) (hm : Wins k .fin .history X) :
+    ∃ A : ℕ → Set X, (∀ n, IsCompact (A n)) ∧ ∀ C : Set X, k.target C → ∃ n, C ⊆ A n :=
+  compact_targets_of_closures hk .of_hereditarilyLindelof (fun _ ↦ compact_of_finite_dense hd) hm
 
 /-- In a hereditarily Lindelöf collectionwise Hausdorff D-space the
 Menger strategy gives a countable compact cover. -/

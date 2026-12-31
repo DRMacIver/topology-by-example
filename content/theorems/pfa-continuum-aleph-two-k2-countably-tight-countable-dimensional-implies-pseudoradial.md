@@ -6,6 +6,7 @@ conclusion: pseudoradial
 axioms: [pfa, continuum-aleph-two]
 status: lean
 lean: TopologyByExample.PfaPseudoradial.pseudoradial
+lean_proof: "TopologyByExample.PfaPseudoradial.pseudoradial (TopologyByExample.SetTheory.PFAFor.base a1) a2"
 ---
 ## Statement
 

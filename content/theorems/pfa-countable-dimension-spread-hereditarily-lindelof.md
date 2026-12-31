@@ -6,6 +6,7 @@ conclusion: hereditarily-lindelof
 axioms: [pfa]
 status: lean
 lean: TopologyByExample.NoS.pfa_dimensional
+lean_proof: "TopologyByExample.NoS.pfa_dimensional (TopologyByExample.SetTheory.PFAFor.base a1)"
 ---
 ## Statement
 

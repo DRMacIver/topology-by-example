@@ -1,0 +1,39 @@
+---
+name: 'Finite fundamental groups from vanishing first homology in dimension at most one under simply connected neighbourhoods'
+kind: implication
+hypotheses: [dim-at-most-one, countably-paracompact, meta-lindelof, weakly-locally-simply-connected, trivial-first-homology]
+conclusion: finite-fundamental-group
+status: lean
+lean: TopologyByExample.CWComplexes.SemilocallySimple.finite_pi1
+lean_proof: "@TopologyByExample.CWComplexes.SemilocallySimple.finite_pi1 X t h1 h2 h3 h5 (@TopologyByExample.LiftedGroups.weak X t h4)"
+---
+## Statement
+
+Let $X$ be a [countably paracompact](../properties/countably-paracompact.md)
+[meta-Lindelöf](../properties/meta-lindelof.md) space of
+[dimension at most one](../properties/dim-at-most-one.md).
+Suppose $X$ is [weakly locally simply connected](../properties/weakly-locally-simply-connected.md).
+If $X$ has [trivial first homology](../properties/trivial-first-homology.md),
+then it has [finite fundamental groups](../properties/finite-fundamental-group.md).
+
+## Proof
+
+At each point take an open neighbourhood contained in a simply
+connected neighbourhood. Every loop in the smaller neighbourhood
+contracts in the larger one.
+Consequently any two paths in this open neighbourhood with the same
+endpoints are homotopic relative to their endpoints in $X$.
+Thus for each $x\in X$, every
+[countable subgroup](order-two-countable-subgroups.md) of
+$G=\pi_1(X,x)$ is free.
+
+The abelianisation of $G$ is the first integral homology of the path
+component of $x$. This is a direct summand of $H_1(X;\mathbb Z)$
+by the decomposition of singular chains over path components.
+Hence the abelianisation of $G$ vanishes.
+
+Every countable subgroup whose abelianisation embeds in that of $G$
+is then trivial, since a nontrivial free group has nonzero
+abelianisation. The [criterion using countable subgroups](countable-subgroups-finite-generation.md)
+shows that $G$ is finitely generated. It is therefore itself countable,
+so the same argument applies to $G$ and shows that it is trivial. $\blacksquare$

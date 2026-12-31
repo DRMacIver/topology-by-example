@@ -6,6 +6,7 @@ hypotheses: [compact, t2, small-diagonal]
 conclusion: metrizable
 status: lean
 lean: TopologyByExample.SmallDiagonal.metrizable_of_pfa
+lean_proof: "TopologyByExample.SmallDiagonal.metrizable_of_pfa (TopologyByExample.SetTheory.PFAFor.base a1) h3"
 references:
 - source: dow-pavlov-2006
   locator: Theorem 9

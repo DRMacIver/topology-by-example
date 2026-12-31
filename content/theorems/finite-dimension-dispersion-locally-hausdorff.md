@@ -1,0 +1,24 @@
+---
+name: Hausdorff neighbourhoods under finite dimension and countable dispersion
+kind: implication
+hypotheses: [t1, finite-dimensional, has-countable-dispersion-set, locally-injectively-path-connected, semilocally-simply-connected]
+conclusion: locally-hausdorff
+status: lean
+lean: TopologyByExample.MonotoneLight.locallyHausdorff_of_dimension
+---
+## Statement
+
+Let $X$ be a [finite-dimensional](../properties/finite-dimensional.md)
+[$T_1$](../properties/t1.md) space with a
+[countable dispersion set](../properties/has-countable-dispersion-set.md).
+If $X$ is [locally injectively path connected](../properties/locally-injectively-path-connected.md)
+and [semilocally simply connected](../properties/semilocally-simply-connected.md),
+then it is [locally Hausdorff](../properties/locally-hausdorff.md).
+
+## Proof
+
+As in the [$T_1$ case of local simple connectivity](finite-dimension-dispersion-local-simple.md),
+every map of the square into $X$ factors through a Hausdorff space
+without a simple closed curve by a map to $X$ with totally disconnected
+fibres. Apply the [criterion for Hausdorff neighbourhoods](square-factorisation-locally-hausdorff.md).
+$\blacksquare$

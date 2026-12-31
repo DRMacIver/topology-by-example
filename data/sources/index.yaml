@@ -1284,6 +1284,36 @@
     set number satisfies |X| <= w(X)^omega; in particular w(X) <= c implies
     |X| <= c). Checked directly against the arXiv:2202.00356 LaTeX source.
 
+- id: bella-dow-hernandez-gutierrez-2019
+  kind: reference
+  authors: [Angelo Bella, Alan Dow, Rodrigo Hernández-Gutiérrez]
+  title: 'Pseudoradial spaces and copies of $\omega_1+1$'
+  year: 2019
+  url: https://arxiv.org/abs/1904.04416
+
+- id: dow-juhasz-2025
+  kind: reference
+  authors: [Alan Dow, István Juhász]
+  title: All spaces of countable spread can be small
+  year: 2025
+  url: https://arxiv.org/abs/2512.23544
+  notes: >-
+    Proposition 3.3 and Theorem 4.5 give the cardinal arithmetic and partition
+    property together in the extension described in Section 3. Corollary 2.6
+    gives the bound for regular spaces of countable spread.
+
+- id: raghavan-todorcevic-2013-dichotomies
+  kind: reference
+  authors: [Dilip Raghavan, Stevo Todorčević]
+  title: Combinatorial dichotomies and cardinal invariants
+  edition: arXiv version 1305.5783v1
+  year: 2013
+  url: https://arxiv.org/abs/1305.5783v1
+  notes: >-
+    The proof of Theorem 43 interleaves proper forcings adding no reals
+    for the P-ideal dichotomy with other proper forcings. Its first
+    application uses Laver forcing at the other stages.
+
 - id: blass-rupprecht-ultrafilters
   kind: reference
   authors: [Andreas Blass, Nicholas Rupprecht]
@@ -4675,6 +4705,14 @@
   edition: arXiv version 1507.06362v3
   year: 2015
   url: https://arxiv.org/abs/1507.06362v3
+
+- id: repovs-zdomskyy-productively-hurewicz
+  kind: reference
+  authors: [Dušan D. Repovš, Lyubomyr Zdomskyy]
+  title: 'On the interplay between productively Menger and productively Hurewicz spaces in models of $\mathfrak b=\mathfrak d$'
+  edition: arXiv version 2503.17969v1
+  year: 2025
+  url: https://arxiv.org/abs/2503.17969v1
 
 - id: manka-2012-tree-like-fixed-points
   kind: reference

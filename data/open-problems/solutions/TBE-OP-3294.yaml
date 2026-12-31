@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3294
+resolution: consistent
+side: consistent_not
+date: "2026-12-31"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RamseyBoolean.not_two
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The countable Hausdorff Fréchet Boolean group under 𝔭 = 𝔠 from TBE-OP-3291 already
+  gives a counterexample among Hausdorff topological groups. Its Ramsey property
+  holds for arbitrary iterated limits, while the basis rows witness failure of α₂.
+  The declaration specializes not_two_of_p to CH for the consistency argument.
+  Consistency of the assertion for all Hausdorff topological groups remains open here.

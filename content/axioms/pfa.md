@@ -3,7 +3,7 @@ name: Proper Forcing Axiom
 abbreviation: '$\mathsf{PFA}$'
 negation: '$\mathsf{PFA}$ fails'
 consistency: 'Consistent together with $\mathfrak{c} = 2^{\aleph_1} = \aleph_2$, $\mathsf{MA}(\aleph_1)$, and $\mathsf{OCA}$ relative to the existence of a supercompact cardinal (Baumgartner 1984); its negation follows from $\mathrm{CH}$ (since $\mathsf{PFA}$ implies $\mathsf{MA}(\aleph_1)$ and hence $\neg\mathrm{CH}$).'
-lean: TopologyByExample.SetTheory.PFA
+lean: TopologyByExample.SetTheory.PFAFor.{u}
 references:
 - source: handbook-set-theoretic-topology
   locator: Chapter 21 (Baumgartner), Section 3, Theorem 3.1
