@@ -13,7 +13,7 @@ import TopologyByExample.Theorems.GDeltaProperties
 /-!
 # Cardinality of Lindelöf Σ-spaces
 
-In a T₁ Lindelöf Σ-space, compact intersections of subfamilies of
+In a Lindelöf Σ-space, compact intersections of subfamilies of
 the countable network cover the space. This transfers a bound on
 the size of compact subspaces to a bound on the entire space. In
 particular, Gδ points force size at most the continuum.
@@ -33,9 +33,9 @@ universe u
 
 variable {X : Type u} [TopologicalSpace X]
 
-/-- The cardinality of a T₁ Lindelöf Σ-space is bounded by the continuum times
+/-- The cardinality of a Lindelöf Σ-space is bounded by the continuum times
 any uniform bound on the cardinalities of its compact subsets. -/
-theorem cardinality_of_compact_bound [T1Space X] (h : LindelofSigma X) {κ : Cardinal.{u}}
+theorem cardinality_of_compact_bound (h : LindelofSigma X) {κ : Cardinal.{u}}
     (hb : ∀ K : Set X, IsCompact K → #K ≤ κ) : #X ≤ 𝔠 * κ := by
   obtain ⟨N, hn, h⟩ := h
   let meet (A : Set N) : Set X := ⋂ V ∈ A, V.val
@@ -43,13 +43,15 @@ theorem cardinality_of_compact_bound [T1Space X] (h : LindelofSigma X) {κ : Car
   have hcover : ⋃₀ C = univ := by
     refine eq_univ_of_forall fun x ↦ ?_
     obtain ⟨K, hx, hk, href⟩ := h x
-    refine mem_sUnion.mpr ⟨K, ⟨⟨{V | K ⊆ V.val}, ?_⟩, hk⟩, hx⟩
-    refine Subset.antisymm ?_ (subset_iInter₂ fun V hv ↦ hv)
-    intro y hy
-    by_contra hny
-    have hs : K ⊆ ({y}ᶜ : Set X) := fun z hz hzy ↦ hny ((show z = y from hzy) ▸ hz)
-    obtain ⟨V, hv, hkv, hvy⟩ := href _ (isClosed_singleton.isOpen_compl.mem_nhdsSet.mpr hs)
-    exact hvy (mem_iInter₂.mp hy ⟨V, hv⟩ hkv) rfl
+    let A : Set N := {V | K ⊆ V.val}
+    have hs : K ⊆ meet A := subset_iInter₂ fun V hv ↦ hv
+    have hh (U : Set X) (ho : IsOpen U) (hu : K ⊆ U) : meet A ⊆ U := by
+      obtain ⟨V, hv, hkv, hvu⟩ := href _ (ho.mem_nhdsSet.mpr hu)
+      exact fun _ hy ↦ hvu (mem_iInter₂.mp hy ⟨V, hv⟩ hkv)
+    refine mem_sUnion.mpr ⟨meet A, ⟨mem_range_self _, ?_⟩, hs hx⟩
+    refine isCompact_iff_finite_subcover.mpr fun U ho hu ↦ ?_
+    obtain ⟨t, ht⟩ := hk.elim_finite_subcover U ho (hs.trans hu)
+    exact ⟨t, hh _ (isOpen_biUnion fun i _ ↦ ho i) ht⟩
   have hc : #C ≤ 𝔠 := by
     calc
       #C ≤ #(range meet) := mk_le_mk_of_subset fun _ hK ↦ hK.1
@@ -63,7 +65,6 @@ theorem cardinality_of_compact_bound [T1Space X] (h : LindelofSigma X) {κ : Car
 /-- Every Lindelöf Σ-space with Gδ points has size at most the continuum. -/
 theorem cardinality_of_gdeltaPoints (hg : ∀ x : X, IsGδ ({x} : Set X))
     (h : LindelofSigma X) : #X ≤ 𝔠 := by
-  have : T1Space X := t1Space_of_gdeltaPoints hg
   rw [← continuum_mul_self]
   apply h.cardinality_of_compact_bound
   intro K hk

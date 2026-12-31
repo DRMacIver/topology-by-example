@@ -5609,6 +5609,10 @@ scattered spaces with Gδ points.
 network tests for Gδ sets and the diagonal, including applications to
 pseudoradial spaces via the Kolmogorov quotient.
 
+`Theorems/LindelofSigmaQuotient` bounds the weight and size of Lindelöf
+Σ-spaces by counting indistinguishability classes. The compact subset
+bound in `LindelofSigmaBounds` works without separation hypotheses.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
