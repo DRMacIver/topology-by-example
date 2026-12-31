@@ -21,6 +21,7 @@ def test_reject_bad_proofs_without_poisoning_the_next_record(capfd):
         # The argument suggestion uses offsets into the proof. In the JSON
         # those offsets land in the middle of multibyte characters in the label.
         claim("π" * 26, [], "True ∧ True", "And.intro (typo := True.intro) True.intro"),
+        claim("unfinished", [], "False", "by\n  skip"),
         claim("wrong", [], "False", "True.intro"),
         claim("incomplete", [], "False", "by sorry"),
         claim("missing", [], None, "NoSuchDeclaration"),
@@ -32,6 +33,7 @@ def test_reject_bad_proofs_without_poisoning_the_next_record(capfd):
         run_checks(checks, [MODULE])
     diagnostics = capfd.readouterr().err
     assert "Invalid argument name" in diagnostics
+    assert "unsolved goals" in diagnostics
     assert "PANIC" not in diagnostics
 
 
