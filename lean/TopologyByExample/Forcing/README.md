@@ -163,7 +163,7 @@ which expresses it, and its meaning in the universe. `Coding` and `Sentences` ha
   `HighSplitting/`, `Square/`, `Sacks/`, `Miller/`, `Laver/`, `Mathias/`: the basic posets with their models.
   `Mathias/Coideal*` treats Mathias forcing with a selective coideal, and plain Mathias forcing is its case for the
   coideal of all infinite sets.
-- [Random/TreeMeasure](Random/TreeMeasure.lean) defines the measure used for both trees and null codes.
+- [Random/TreeMeasure](Random/TreeMeasure.lean) defines the measure of a tree, used for random forcing and to bound null codes.
   For the finite-support iteration, see the [guide to FSRandom](../../../notes/forcing/library-follow-ups.md#random-forcing).
 - `CantorSpace/`: nowhere dense trees and codes of null sets inside a model, Luzin and Sierpiński sets, and the
   inequalities between the characteristics of category and measure.

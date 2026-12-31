@@ -9,7 +9,8 @@ For the model constructions and the Boolean arguments, see the
 
 [TreeMeasure](../../lean/TopologyByExample/Forcing/Random/TreeMeasure.lean) defines the density
 of a tree at a finite level and its measure, the infimum of those densities. For a tree, these densities
-are nonincreasing. The null codes and the forcing use the same levels and the same measure.
+are nonincreasing. The forcing uses this measure. A null code is defined by counting nodes on the same
+levels, and by `IsNullCodeIn.le_rndMeas` its tree with index $k$ has measure at least $k/(k+1)$.
 The estimates in [TreeEstimates](../../lean/TopologyByExample/Forcing/Random/TreeEstimates.lean)
 and the [finite exhaustion argument](../../lean/TopologyByExample/Forcing/Random/CylinderExhaustion.lean)
 are independent of any particular iteration.
@@ -128,6 +129,10 @@ the old domain, including when that domain is an ordinal in a higher Souslin tre
 If a proof used `Append`, `Finite` or `Binary` to bring in results from `Proper`,
 `Laver` or `Random`, import the modules defining those results directly.
 
+Two older names remain as restatements of the shared lemmas: `rnd_pureDelta0_pairPairMem` of
+`PureDelta0.tripleMem`, which many proofs still use, and `rnd_pureDelta0_domEq` of `pureDelta0_dom_eq`.
+Use the shared names in new proofs.
+
 | Use | Module | Declaration |
 |---|---|---|
 | Sections of a relation | `Model/Sections` | `sectionIn` |
@@ -154,7 +159,8 @@ If a proof used `Append`, `Finite` or `Binary` to bring in results from `Proper`
 The theorem `isCountablyClosedIn_iff_funsIn` gives the test on internal graphs.
 Use `ClosedBelow.bound` for the bound below a given ordinal. The theorems
 `chain_bound`, `closedBelow`, `sequences`, `exists_lower_generic`,
-`mem_of_subset_countable` and `lift_hasCCC` are in the namespace `IsCountablyClosedIn`.
+`mem_of_subset_countable` and `lift_hasCCC` are in the namespace `IsCountablyClosedIn`. The last of these is
+in [ClosedCCC](../../lean/TopologyByExample/Forcing/Preservation/ClosedCCC.lean).
 Field notation such as `hc.chain_bound` also works for `hc : IsSigmaClosed M P`.
 
 [CountablyClosed/Models](../../lean/TopologyByExample/Forcing/CountablyClosed/Models.lean)
