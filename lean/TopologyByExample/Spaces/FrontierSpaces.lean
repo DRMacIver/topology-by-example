@@ -24,16 +24,13 @@ public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SizeTwoGapResolutions
 
 /-!
-# Large Cantor cubes, interval cubes and sums of spheres
+# Interval cubes and sums of spheres
 
 1. Extra properties on `TychonoffCubeOmegaOne.Space` (`[0, 1]^{ω₁}`): contractible, locally
    contractible, not a `Gδ`-space, and not finite-dimensional (plus re-exporting its existing
    failure of countable tightness).
 2. `SupercontinuumTwoSpheres := DiscreteSuperContinuum × EuclSphere 2`: metrizable, locally
    2-Euclidean, non-aspherical, not `ω`-bounded, cardinality `> 2 ^ 𝔠`, and weight `> 𝔠`.
-3. `GiantCantorCube := DiscreteSuperContinuum → Bool`: compact Hausdorff, zero-dimensional,
-   admits a topological group structure, bihomogeneous, ccc, density `> 𝔠`, cardinality `> 2 ^ 𝔠`,
-   not countably tight, and not sequential.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
@@ -355,124 +352,5 @@ theorem not_weightAtMostContinuum : ¬WeightAtMostContinuum Space := fun hW ↦ 
     ((hle.trans hBcard).trans (Cardinal.cantor 𝔠).le)
 
 end SupercontinuumTwoSpheres
-
-/-! ### 3. `GiantCantorCube` (`giantcube`) -/
-
-namespace GiantCantorCube
-
-/-- Index set of cardinality greater than `2 ^ 𝔠` for `GiantCantorCube`. -/
-abbrev ι : Type := SizeTwoGapResolutions.DiscreteSuperContinuum
-/-- The Cantor cube `2 ^ ι` over `DiscreteSuperContinuum`. -/
-abbrev Space : Type := ι → Bool
-
-theorem nonempty : Nonempty Space := ⟨fun _ ↦ false⟩
-
-theorem nontrivial : Nontrivial Space := by
-  let _ : Uncountable ι := SizeTwoGapResolutions.discreteSuperContinuum_uncountable
-  let i := Classical.arbitrary ι
-  exact ⟨fun _ ↦ false, fun _ ↦ true, fun h ↦ by have := congrFun h i; cases this⟩
-
-theorem compactSpace : CompactSpace Space := inferInstance
-
-theorem t2Space : T2Space Space := inferInstance
-
-theorem zeroDimensionalSpace : ZeroDimensionalSpace Space := inferInstance
-
-theorem admitsTopologicalGroupStructure : AdmitsTopologicalGroupStructure Space :=
-  boolPower_admitsTopologicalGroupStructure
-
-theorem bihomogeneousSpace : BihomogeneousSpace Space :=
-  have := admitsTopologicalGroupStructure
-  PolishSpaces.admitsTopologicalGroupStructure_bihomogeneous
-
-theorem countableChainCondition :
-    ∀ S : Set (Set Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
-      S.Countable :=
-  ccc_pi_of_separable (Y := fun _ : ι ↦ Bool)
-
-theorem not_card_le_two_pow_continuum : ¬(#Space ≤ 2 ^ 𝔠) := fun h ↦ by
-  have hinj : Injective (fun i : ι ↦ (fun j : ι ↦ decide (j = i) : Space)) := fun i j hEq ↦ by
-    have := congrFun hEq i
-    simpa using this
-  exact SizeTwoGapResolutions.discreteSuperContinuum_not_cardinalityAtMostTwoToContinuum
-    ((Cardinal.mk_le_of_injective hinj).trans h)
-
-theorem not_density_le_continuum : ¬(Cardinals.density Space ≤ 𝔠) := by
-  intro hd
-  rw [Cardinals.density_le_iff Cardinal.aleph0_le_continuum] at hd
-  obtain ⟨D, hDdense, hDcard⟩ := hd
-  let φ : ι → Set D := fun i ↦ {d : D | d.val i = true}
-  have hφinj : Injective φ := by
-    intro i j hEq
-    by_contra hij
-    let U : Set Space := {x | x i = true ∧ x j = false}
-    have hUo : IsOpen U := by
-      change IsOpen ((fun p : Space ↦ p i) ⁻¹' {true} ∩ (fun p : Space ↦ p j) ⁻¹' {false})
-      exact ((isOpen_discrete ({true} : Set Bool)).preimage (continuous_apply i)).inter
-        ((isOpen_discrete ({false} : Set Bool)).preimage (continuous_apply j))
-    have hUne : U.Nonempty := ⟨fun k ↦ decide (k = i), by simp [U, Ne.symm hij]⟩
-    obtain ⟨d, hdU, hdD⟩ := hDdense.inter_open_nonempty U hUo hUne
-    have h1 : (⟨d, hdD⟩ : D) ∈ φ i := hdU.1
-    rw [hEq] at h1
-    exact Bool.false_ne_true (hdU.2.symm.trans h1)
-  have hle : #ι ≤ (2 : Cardinal.{0}) ^ 𝔠 := calc
-    #ι ≤ #(Set D) := Cardinal.mk_le_of_injective hφinj
-    _ = 2 ^ #D := by rw [Cardinal.mk_set]
-    _ ≤ 2 ^ 𝔠 := Cardinal.power_le_power_left (by norm_num) hDcard
-  exact SizeTwoGapResolutions.discreteSuperContinuum_not_cardinalityAtMostTwoToContinuum hle
-
-private theorem isClosedEmbedding_cantorCubeOmegaOne :
-    ∃ f : CantorCubeOmegaOne.Space → Space, IsClosedEmbedding f := by
-  have hΩ_le : #OmegaOne ≤ #ι := by
-    have h1 : #OmegaOne = Cardinal.aleph 1 := by
-      change #(Ordinal.omega 1).ToType = _
-      rw [Cardinal.mk_toType, Ordinal.card_omega]
-    have h2 : Cardinal.aleph 1 ≤ 𝔠 := Cardinal.aleph_one_le_continuum
-    exact (h1.le.trans h2).trans ((Cardinal.cantor 𝔠).le.trans (by
-      by_contra hlt; push Not at hlt
-      exact SizeTwoGapResolutions.discreteSuperContinuum_not_cardinalityAtMostTwoToContinuum
-        hlt.le))
-  obtain ⟨e⟩ := (Cardinal.le_def OmegaOne ι).mp hΩ_le
-  classical
-  let f : CantorCubeOmegaOne.Space → Space := fun x i ↦
-    if h : ∃ α : OmegaOne, e α = i then x h.choose else false
-  have hf_cont : Continuous f := by
-    refine continuous_pi fun i ↦ ?_
-    by_cases h : ∃ α : OmegaOne, e α = i
-    · simpa [f, dite_eq_left h] using continuous_apply h.choose
-    · simpa [f, dite_eq_right h] using continuous_const
-  have hf_inj : Injective f := fun x y hEq ↦ by
-    funext α
-    have := congrFun hEq (e α)
-    have h : ∃ β : OmegaOne, e β = e α := ⟨α, rfl⟩
-    simp only [f, dite_eq_left h] at this
-    rwa [e.injective h.choose_spec] at this
-  exact ⟨f, hf_cont.isClosedEmbedding hf_inj⟩
-
-theorem not_countablyTightSpace : ¬CountablyTightSpace Space := fun _ ↦ by
-  obtain ⟨f, hce⟩ := isClosedEmbedding_cantorCubeOmegaOne
-  exact CantorCubeOmegaOne.not_countablyTightSpace
-    (SatV3.countablyTightSpace_of_isEmbedding hce.isEmbedding)
-
-theorem not_sequentialSpace : ¬SequentialSpace Space := fun _ ↦ by
-  obtain ⟨f, hce⟩ := isClosedEmbedding_cantorCubeOmegaOne
-  have hseq : SequentialSpace CantorCubeOmegaOne.Space := by
-    refine ⟨fun s hs ↦ ?_⟩
-    rw [hce.isClosed_iff_image_isClosed]
-    apply IsSeqClosed.isClosed
-    intro u y hu hlim
-    have hcl_r : IsClosed (range f) := hce.isClosed_range
-    have hyr : y ∈ range f := hcl_r.mem_of_tendsto hlim
-      (Eventually.of_forall fun n ↦ by obtain ⟨x, _, hfx⟩ := hu n; exact ⟨x, hfx⟩)
-    obtain ⟨x, rfl⟩ := hyr
-    choose g hg hgf using hu
-    have hg_lim : Tendsto g atTop (𝓝 x) :=
-      hce.isEmbedding.tendsto_nhds_iff.mpr (by simpa only [Function.comp_def, hgf] using hlim)
-    exact ⟨x, hs hg hg_lim, rfl⟩
-  have hct : CountablyTightSpace CantorCubeOmegaOne.Space :=
-    @CompactHausdorff.sequential_countablyTight _ _ hseq
-  exact CantorCubeOmegaOne.not_countablyTightSpace hct
-
-end GiantCantorCube
 
 end TopologyByExample

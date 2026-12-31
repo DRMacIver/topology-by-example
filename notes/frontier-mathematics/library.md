@@ -6,7 +6,7 @@ These are the contributions to the library from this investigation. The sections
 
 ## Spaces
 
-The following six modules introduce 26 spaces. “Fails” refers to a proof of the negated property, with the same conventions on separation as the linked definition.
+The following six modules introduce 25 spaces. “Fails” refers to a proof of the negated property, with the same conventions on separation as the linked definition.
 
 ### [Bridged real lines (alternating lines)](../../lean/TopologyByExample/Spaces/BridgedRealLines.lean)
 
@@ -25,12 +25,12 @@ The following six modules introduce 26 spaces. “Fails” refers to a proof of 
 - Holds · [Locally 1-Euclidean](../../content/spaces/uncountable-sum-bridged-real-lines/locally-one-euclidean.md) · [Meta-Lindelöf](../../content/spaces/uncountable-sum-bridged-real-lines/meta-lindelof.md) · [Strongly zero-dimensional](../../content/spaces/uncountable-sum-bridged-real-lines/strongly-zero-dimensional.md) · [T₁](../../content/spaces/uncountable-sum-bridged-real-lines/t1.md)
 - Fails · [Hausdorff](../../content/spaces/uncountable-sum-bridged-real-lines/t2.md) · [Separable](../../content/spaces/uncountable-sum-bridged-real-lines/separable.md)
 
-### [Large Cantor cubes, interval cubes and sums of spheres](../../lean/TopologyByExample/Spaces/FrontierSpaces.lean)
+### [Interval cubes and sums of spheres](../../lean/TopologyByExample/Spaces/FrontierSpaces.lean)
 
-#### [Giant Cantor cube](../../content/spaces/giant-cantor-cube/index.md)
+#### [Cantor cube indexed by the double power set of the reals](../../content/spaces/large-cantor-cube/index.md)
 
-- Holds · [Admits a topological group structure](../../content/spaces/giant-cantor-cube/admits-topological-group-structure.md) · [Bihomogeneous](../../content/spaces/giant-cantor-cube/bihomogeneous.md) · [Compact](../../content/spaces/giant-cantor-cube/compact.md) · [Countable chain condition](../../content/spaces/giant-cantor-cube/countable-chain-condition.md) · [Hausdorff](../../content/spaces/giant-cantor-cube/t2.md) · [Zero-dimensional](../../content/spaces/giant-cantor-cube/zero-dimensional.md)
-- Fails · [Cardinality at most $2^{\mathfrak{c}}$](../../content/spaces/giant-cantor-cube/cardinality-at-most-2-to-c.md) · [Countable tightness](../../content/spaces/giant-cantor-cube/countable-tightness.md) · [Has density at most continuum](../../content/spaces/giant-cantor-cube/density-at-most-c.md) · [Sequential](../../content/spaces/giant-cantor-cube/sequential.md)
+- Holds · [Admits a topological group structure](../../content/spaces/large-cantor-cube/admits-topological-group-structure.md) · [Zero-dimensional](../../content/spaces/large-cantor-cube/zero-dimensional.md)
+- Fails · [Cardinality at most $2^{\mathfrak{c}}$](../../content/spaces/large-cantor-cube/cardinality-at-most-2-to-c.md)
 
 #### [Supercontinuum many two-spheres](../../content/spaces/supercontinuum-two-spheres/index.md)
 

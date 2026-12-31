@@ -165,6 +165,7 @@ def proj : IsolatedPlusFiniteFibers → ℕ
   | .iso k => 2 * k
   | .fiber n _ _ => 2 * n + 1
 
+/-- The topology induced by `proj` from the discrete topology on `ℕ`. -/
 instance instTopologicalSpace : TopologicalSpace IsolatedPlusFiniteFibers :=
   TopologicalSpace.induced proj inferInstance
 
@@ -502,6 +503,7 @@ structure DiscReal where
 private lemma DiscReal.ext {a b : DiscReal} (h : a.val = b.val) : a = b := by
   cases a; cases b; cases h; rfl
 
+/-- The discrete topology. -/
 instance : TopologicalSpace DiscReal := ⊥
 instance : DiscreteTopology DiscReal := ⟨rfl⟩
 

@@ -308,6 +308,7 @@ inductive DoublePointedFortissimo : Type
 
 namespace DoublePointedFortissimo
 
+/-- A neighbourhood of either limit point omits only countably many isolated points. -/
 instance : TopologicalSpace DoublePointedFortissimo where
   IsOpen U := ∀ b : Bool, lim b ∈ U → {α : OmegaOne | pt α ∉ U}.Countable
   isOpen_univ _ _ := by
@@ -471,6 +472,7 @@ inductive CofiniteNatTwoSphere : Type
 
 namespace CofiniteNatTwoSphere
 
+/-- A nonempty open set is open on the sphere and omits only finitely many natural numbers. -/
 instance : TopologicalSpace CofiniteNatTwoSphere where
   IsOpen U := U = ∅ ∨ (IsOpen (sphere ⁻¹' U) ∧ (nat ⁻¹' U)ᶜ.Finite)
   isOpen_univ := Or.inr ⟨isOpen_univ, by
@@ -1028,6 +1030,7 @@ inductive HalfLineCountableOrigins : Type
 
 namespace HalfLineCountableOrigins
 
+/-- An open set containing an origin contains an initial interval of the half-line. -/
 instance : TopologicalSpace HalfLineCountableOrigins where
   IsOpen U := IsOpen (pos ⁻¹' U) ∧
     ∀ n : ℕ, origin n ∈ U → ∃ ε : ℝ, 0 < ε ∧ ∀ r : Set.Ioi (0 : ℝ), r.val < ε → pos r ∈ U

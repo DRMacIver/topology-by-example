@@ -1888,6 +1888,11 @@ theorem dyadic : DyadicSpace Space :=
 theorem size : #Space = 2 ^ ((2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ 𝔠)) := by
   rw [Space, mk_arrow, lift_id, lift_id, mk_bool, mk_set, mk_set, mk_real]
 
+/-- The cardinality exceeds the power of the continuum. -/
+theorem not_card_le_two_pow_continuum : ¬#Space ≤ (2 : Cardinal.{0}) ^ 𝔠 := by
+  rw [size, not_le]
+  exact (cantor _).trans (cantor _)
+
 /-- Pospíšil's bound rules out any dense subset of size at most continuum. -/
 theorem large_density : ¬Cardinals.density Space ≤ 𝔠 := by
   intro h
