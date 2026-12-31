@@ -137,31 +137,12 @@ private def proofTerm (c : Claim) : TermElabM Term := do
       | _ => `($pr $v)
   return pr
 
-private def checkErrors : MetaM Unit := do
-  if (← Core.getMessageLog).hasErrors then
-    for msg in (← Core.getMessageLog).toList do
-      if msg.severity == .error then
-        throwError "{msg.pos.line}:{msg.pos.column + 1}: {← msg.data.toString}"
-
 private def verify (verified : IO.Ref (Std.HashSet Name)) (c : Claim) (xs : Array Expr) :
     TermElabM Unit := do
   let expected ← elabType (← formula c.target)
   let pr ← proofTerm c
-  -- Tactics use the positions in the parsed proof to format diagnostics, including
-  -- suggestions. Those byte offsets refer to this field, not the surrounding JSON.
-  let source := FileMap.ofString c.proof
-  let e ← withTheReader Core.Context ({ · with fileMap := source }) do
-    let e ← try
-      let e ← elabTermEnsuringType pr expected
-      synthesizeSyntheticMVarsNoPostponing
-      pure e
-    catch ex =>
-      let some offset := ex.getRef.getPos? | throw ex
-      let pos := source.toPosition offset
-      throwError "{pos.line}:{pos.column + 1}: {ex.toMessageData}"
-    -- A failed tactic may log its error and leave a placeholder in the term.
-    checkErrors
-    pure e
+  let e ← elabTermEnsuringType pr expected
+  synthesizeSyntheticMVarsNoPostponing
   -- Check the expected type and its inhabitant together, in a closed context.
   let t ← instantiateMVars (← mkLambdaFVars xs (.letE `w expected e (.bvar 0) false))
   let t ← levelMVarToParam t
@@ -242,7 +223,9 @@ def test (checks : Array Claim) (scopes : List Name) (mode : String) : MetaM Nat
           else do
             (withoutErrToSorry <| checkClaim verified c).run'
             pure Json.null
-        checkErrors
+        if (← Core.getMessageLog).hasErrors then
+          for msg in (← Core.getMessageLog).toList do
+            if msg.severity == .error then throwError "{← msg.data.toString}"
         if mode != "check" then IO.println (toJson (c.label, data)).compress
     catch e =>
       if mode != "probe" && failures < 30 then
@@ -267,87 +250,21 @@ def probeIndices (checks : Array (Nat × Claim)) (scopes : List Name) : MetaM (A
 
 end Catalogue
 
--- Without Lake's import plan even an exported import maps every private olean
--- part. For the whole library this can exceed the system's file mapping limit.
--- A cached setup may come from another checkout. Resolve each module locally.
-private def publicArtifacts (modules : Array String) : IO (NameMap ImportArtifacts) := do
-  let path : System.FilePath := ".lake/build/ir/TopologyByExample.setup.json"
-  if !modules.contains "TopologyByExample" || !(← path.pathExists) then return {}
-  let setup ← ModuleSetup.load path
-  unless setup.isModule && setup.name == `TopologyByExample do return {}
-  let mut arts : NameMap ImportArtifacts := {}
-  for (name, files) in setup.importArts do
-    if files.olean? == some (← findOLean name) then arts := arts.insert name files
-  return arts
-
--- Lake's plan for the library root omits private olean parts. An `import all`
--- can need those parts even on a transitive dependency. Let Lean load the
--- requested full imports first, then extend the same import state with the
--- ordinary imports using Lake's plan. This avoids mapping every private part
--- of the library for a proof that unfolds a few definitions.
-private def importForChecks (modules full : Array String) (useModules : Bool) : IO Environment := do
-  let ordinary := modules.filter fun m => !full.contains m
-  let deps : Array Import := ordinary.map fun m => { module := m.toName }
-  let extra : Array Import := full.map fun m =>
-    { module := m.toName, importAll := true, isExported := false }
-  let level := if useModules then OLeanLevel.exported else OLeanLevel.private
-  let arts ← if useModules then publicArtifacts ordinary else pure {}
-  if extra.isEmpty || Std.TreeMap.isEmpty arts then
-    return ← importModules (deps ++ extra) {} (loadExts := true) (level := level) (arts := arts)
-  let imports := extra ++ deps
-  for i in imports do
-    if i.module.isAnonymous then throw <| IO.userError "expected a module name"
-  withImporting do
-    let (_, s) ← (importModulesCore extra level).run
-    let (_, s) ← (importModulesCore deps level arts).run s
-    finalizeImport s imports {} (leakEnv := false) (loadExts := true) (level := level)
-
 unsafe def main (args : List String) : IO UInt32 := do
   let path :: imports :: modes := args | throw <| IO.userError "expected claim and module lists"
-  -- A published statement must work for a reader using the Lean module system.
-  -- Import only what the named modules expose, retaining the kernel and axiom checks.
   let mode := modes.headD "check"
-  let useModules := modes[1]? == some "--public"
-  unless modes.length ≤ 1 || useModules do throw <| IO.userError "unexpected checker option"
-  -- A proof may need a definition that Lean keeps opaque across an ordinary
-  -- module boundary. Honour explicit `import all` directives for proofs only.
-  let mut full : Array String := #[]
-  for arg in modes.drop 2 do
-    let flag := "--import-all="
-    let name := (arg.drop flag.length).toString
-    unless (mode == "probe" || mode == "stream") && arg.startsWith flag && !name.isEmpty do
-      throw <| IO.userError s!"unexpected checker option: {arg}"
-    full := full.push name
-  unless ["check", "terms", "probe", "probe-indices", "stream"].contains mode do
+  unless ["check", "terms", "probe", "probe-indices"].contains mode do
     throw <| IO.userError "invalid mode"
-  let checks : Array Catalogue.Claim ← if mode == "stream" then do
-      unless path == "-" do throw <| IO.userError "stream expects - for standard input"
-      pure #[]
-    else do
-      IO.ofExcept (Json.parse (← IO.FS.readFile path) >>= fromJson?)
+  let raw ← IO.FS.readFile path
+  let checks : Array Catalogue.Claim ← IO.ofExcept (Json.parse raw >>= fromJson?)
   let modules : Array String ← IO.ofExcept (Json.parse (← IO.FS.readFile imports) >>= fromJson?)
   initSearchPath (← findSysroot)
   enableInitializersExecution
-  let env ← importForChecks modules full useModules
+  let env ← importModules (modules.map fun m => { module := m.toName }) {} (loadExts := true)
   let scopes := [`Cardinal, `Topology, `Filter, `Set]
   let ctx : Core.Context := {
     fileName := path, fileMap := default, maxHeartbeats := 0,
     maxRecDepth := 8000, openDecls := scopes.map fun n => .simple n [] }
-  if mode == "stream" then
-    -- Reuse imports for interactive proof development. Each line still gets a
-    -- fresh checker state, including the cache of audited declarations.
-    let input ← IO.getStdin
-    let output ← IO.getStdout
-    let mut failed := false
-    repeat
-      let line ← input.getLine
-      if line.isEmpty then break
-      let batch : Array Catalogue.Claim ← IO.ofExcept (Json.parse line >>= fromJson?)
-      let (count, _, _) ← (Catalogue.test batch scopes mode).toIO ctx {env}
-      output.putStrLn (Json.mkObj [("failures", toJson count)]).compress
-      output.flush
-      failed := failed || count != 0
-    return if failed then 1 else 0
   if mode == "probe-indices" then
     let nWorkers := ((← IO.getEnv "TBX_CHECK_WORKERS").bind String.toNat?).getD 4 |>.max 1 |>.min 8
     let mut buckets : Array (Array (Nat × Catalogue.Claim)) := Array.replicate nWorkers #[]

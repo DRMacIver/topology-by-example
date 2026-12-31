@@ -50,68 +50,6 @@ actual solution with the catalogue statement, its recorded polarity, and
 any additional equivalence or consistency evidence. The Lean job includes
 negative tests for incorrect, missing and unfinished proofs and wrong sides.
 
-### Checking evaluation statements
-
-Set `release` to the archive path and run this at the revision recorded
-in the manifest.
-
-```sh
-uv run python -m topology_by_example.frontier_dataset typecheck-lean --questions "$release"
-```
-
-The check uses the public exports of the modules listed in the
-archive (`check --public`). This is what a reader gets with a Lean `module`
-header and ordinary imports. The checker proves by reflexivity that each
-printed proposition agrees with the conjunction built from the signed
-predicates. It checks the proof in the kernel and audits its axioms as
-above. The existence question itself is left unanswered.
-
-### Checking successive proof attempts
-
-When developing answers to evaluation questions, you can reuse the imported
-modules across attempts. From `lean/`, run
-`lake env lean --run ../tools/check_catalogue.lean - modules.json stream --public`
-with a JSON array of module names in `modules.json`. Send one JSON array of
-claims per line on standard input, using the format of `catalogue.claim`.
-The `--public` flag matches the default import visibility used by
-`verify-answers`.
-Only check trusted proof terms. Elaborating Lean code can execute tactics.
-
-Some definitions have a public name and an opaque body. If a proof uses
-Lean's `import all Foo` to unfold one of them, pass `--import-all Foo` to
-`verify-answers`, or append `--import-all=Foo` after `stream --public`
-for an interactive session. Use `--module` for each ordinary proof import.
-Both options are repeatable. Specifying either gives the import list in
-place of the default `TopologyByExample`. Record the chosen modules with
-the attempt. These options affect proof elaboration only. The statement
-check always uses the modules' public interfaces.
-
-For each batch, the checker prints `[label, null]` for each success, reports
-errors on standard error and ends with a line such as `{"failures":1}`.
-For errors with a source location, the line and column refer to the
-submitted proof string and both start at one.
-Each batch starts with fresh elaboration and axiom-checking state. At end
-of input the exit status is nonzero if any batch failed. Restart after
-rebuilding any imported module. Use the regular one-shot checker for the
-final submissions.
-
-### Interpreting a checked answer
-
-`verify-answers` checks an existence proof against the released proposition
-`P` and a refutation against `¬ P`. For an independence submission it checks
-`Nonempty (TopologyByExample.Forcing.IndependentOfZFC P)`. The
-[certificate](../lean/TopologyByExample/Forcing/Certificates/Basic.lean)
-supplies a closed sentence of set theory and two countable transitive
-models of ZFC that disagree about the sentence.
-
-Review the translation of the question into that sentence before accepting
-an independence submission. The certificate relates the sentence to `P`
-by an equivalence in the ambient universe. Agreement there alone cannot
-establish that the sentence expresses the question in the two models.
-For instance, a different independent sentence or its negation could have
-the same truth value as `P` in the ambient universe. Also, two Lean
-implications from different hypotheses do not supply the required models.
-
 ## What the external checks establish
 
 For [profile families](../content/README.md#families-of-profiles-profile-familiesidmd),
