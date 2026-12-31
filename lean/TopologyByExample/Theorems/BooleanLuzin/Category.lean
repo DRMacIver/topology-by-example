@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.BooleanLuzin.Powers
 public import TopologyByExample.Theorems.BooleanLuzin.Separability
+public import TopologyByExample.Theorems.DenseSets
 public import TopologyByExample.Theorems.PiBases
 
 /-!
@@ -49,6 +50,23 @@ theorem nowhereDense_image [RegularSpace A] (hd : Dense S) {D : Set (Space q S)}
     interior_maximal (fun _ h ↦ (hasOpenShadows q S).mem_closure h)
       (isOpen_interior.preimage continuous_project) ha
   exact (show _ ∉ interior (closure D) from by rw [hn]; exact notMem_empty _) hm
+
+/-- If each chosen ultrafilter contains open sets whose closures lie in a given
+dense open set, except possibly for the centre, the refinement is nodec. -/
+theorem nodec_of_remote [RegularSpace A] (hd : Dense S)
+    (hr : ∀ x ∈ S, ∀ D : Set A, IsOpen D → Dense D →
+      ∃ V ∈ q.point x, IsOpen V ∧ closure V ⊆ insert x D) :
+    NodecSpace (Space q S) := by
+  intro E hn
+  have h := nowhereDense_image q hd hn
+  have ho := isClosed_closure (s := project '' E) |>.isOpen_compl
+  have hd' := interior_eq_empty_iff_dense_compl.mp h
+  refine isOpen_compl_iff.mp ((model q S).isOpen_iff.mpr fun x hx ↦ ?_)
+  obtain ⟨V, hv, hv', hs⟩ := hr (project x) x.val.property _ ho hd'
+  refine ⟨V, hv', hv, fun z hz ha ↦ ?_⟩
+  rcases hs (BooleanLuzin.mem_closure hz) with he | hm
+  · exact hx (project_injective he ▸ ha)
+  exact hm (subset_closure (mem_image_of_mem _ ha))
 
 /-- Every nowhere dense subset of the refinement of a dense Luzin set
 is countable. -/

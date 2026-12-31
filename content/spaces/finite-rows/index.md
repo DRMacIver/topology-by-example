@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.FiniteRows.Space
-  module: TopologyByExample.Spaces.FiniteRows
+  module: TopologyByExample.Spaces.FiniteRows.Completion
 forms:
   subject: the space of countable rows
 ---

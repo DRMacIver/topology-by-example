@@ -72,17 +72,8 @@ theorem nowhere_iff (hd : Dense S) {A : Set (Lift S)} :
 
 /-- The shell construction lets us separate each excluded point from
 an entire nowhere dense set. -/
-theorem nodec (hd : Dense S) : NodecSpace (Lift S) := by
-  intro A hn
-  have h := (nowhere_iff hd).mp hn
-  have ho := isClosed_closure (s := project '' A) |>.isOpen_compl
-  have hd' := interior_eq_empty_iff_dense_compl.mp h
-  refine isOpen_compl_iff.mp ((model direction S).isOpen_iff.mpr fun x hx ↦ ?_)
-  obtain ⟨V, hv, hv', hs⟩ := direction_remote (project x) ho hd'
-  refine ⟨V, hv', hv, fun z hz ha ↦ ?_⟩
-  rcases hs (BooleanLuzin.mem_closure hz) with he | hm
-  · exact hx (project_injective he ▸ ha)
-  exact hm (subset_closure (mem_image_of_mem _ ha))
+theorem nodec (hd : Dense S) : NodecSpace (Lift S) :=
+  nodec_of_remote direction hd fun x _ _ ho hd' ↦ direction_remote x ho hd'
 
 /-- The refinement has the ordinary nowhere dense sets, and all of
 them are closed and discrete. -/

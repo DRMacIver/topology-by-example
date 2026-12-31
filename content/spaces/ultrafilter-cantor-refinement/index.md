@@ -57,6 +57,8 @@ The designated rows nevertheless guarantee
 [simultaneous closure points](results/common-closure.md), giving
 [ultranormality](ultranormal.md) and
 [countable paracompactness](countably-paracompact.md).
+The space is neither [$\sigma$-discrete](sigma-discrete.md) nor a
+[$\Delta$-space](delta-set-space.md).
 
 [Shrinking](shrinking.md) is equivalent to the
 [continuum hypothesis](../../axioms/ch.md). Under that assumption
