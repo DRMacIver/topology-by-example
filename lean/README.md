@@ -5954,6 +5954,20 @@ cardinality continuum fails both realcompactness and Dieudonné completeness.
 
 ## Implications in the alpha hierarchy
 
+`Theorems/AlphaGapProducts`, `AlphaDyadic` and `AlphaOnePointExample`
+give tests using products, dyadic compacta and one-point extensions.
+`AlphaOpenOrbits` and `AlphaOrbitDispersion` relate weak first
+countability to the homeomorphism group. `AlphaThreeCriterion`
+characterizes the second α-property on completely normal compact
+Hausdorff spaces of finite rank by the size of Q-sets.
+
+`AlphaNormalSelection`, the `AlphaTypeThree` modules and the
+`AlphaSpread` modules study the effects of separation and compact
+covers on selections. `FilteredCharacter` treats countable outer
+bases of compact sets, `NormalNested` treats nested neighbourhood bases,
+and `SubmetaRegularity` derives regularity from covering and size
+hypotheses.
+
 `Theorems/AlphaFrechet` reduces every universal implication in the five-level
 α hierarchy to countable Hausdorff Fréchet–Urysohn spaces.
 
