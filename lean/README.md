@@ -5605,6 +5605,10 @@ layers, with applications to compact neighbourhoods, selection games and
 countable extent. `Theorems/AlphaScatteredCompact` counts compact sets in
 scattered spaces with Gδ points.
 
+`Theorems/FanQuotientClosures` gives the countably paracompact form of the
+network tests for Gδ sets and the diagonal, including applications to
+pseudoradial spaces via the Kolmogorov quotient.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
