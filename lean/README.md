@@ -5488,6 +5488,11 @@ strategically k-Menger groups via compact subgroups and convergence
 at the identity. Ordered products supply the compact subgroup used to
 obtain α₁ from α₄.
 
+The `Theorems/AlphaCwhType*` modules use countable outer bases to separate
+points from closed sets and shrink neighbourhoods. They treat countably
+paracompact $R_1$ spaces, compact closures in collectionwise Hausdorff
+spaces, and selection and extension tests at the point at infinity.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
