@@ -4,4 +4,9 @@ status: lean
 lean: TopologyByExample.ThinDeletion.plane_not_compactOpenHomeoGroup
 lean_proof: 'TopologyByExample.ThinDeletion.plane_not_compactOpenHomeoGroup Cardinal.aleph0'
 ---
-With countably bounded nowhere dense deletions, the plane is [anticompact](../../families/nowhere-dense-deletions/values/anticompact.md), so the compact-open topology on its homeomorphism group agrees with pointwise convergence. Because the ordinary Euclidean plane is strongly locally homogeneous and remains connected after removing any finite set of points, lifted autohomeomorphisms fixing finite sets witness discontinuity of composition at the identity. $\blacksquare$
+The [Euclidean plane](../plane/index.md) is Hausdorff without isolated points and is
+[strongly locally homogeneous](../plane/strongly-locally-homogeneous.md). It stays connected
+after the removal of a finite set $F$. Indeed, through any two remaining points there are
+nonparallel lines that miss $F$, and these lines intersect. Hence
+[composition of homeomorphisms is discontinuous](../../families/nowhere-dense-deletions/results/compact-open-composition.md)
+in the compact-open topology of the refinement. $\blacksquare$

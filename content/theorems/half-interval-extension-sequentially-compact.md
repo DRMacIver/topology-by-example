@@ -1,5 +1,5 @@
 ---
-name: Sequential compactness of a half-interval extension
+name: The half-interval extension of a nonempty space is sequentially compact iff the space is
 kind: transfer
 operator: half-interval-extension
 conditions: [arg1.nonempty]
@@ -12,7 +12,7 @@ lean_proof: "⟨TopologyByExample.HalfIntervalExtension.seqCompactSpace_iff.mpr,
 ---
 ## Statement
 
-When $X$ is nonempty, $X \cup (0, 1]$ is [sequentially compact](../properties/sequentially-compact.md) if and only if $X$ is sequentially compact.
+If $X$ is nonempty, its [half-interval extension](../operators/half-interval-extension.md) $X \cup (0, 1]$ is [sequentially compact](../properties/sequentially-compact.md) if and only if $X$ is.
 
 ## Proof
 

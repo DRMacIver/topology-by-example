@@ -16,4 +16,4 @@ If $X$ and $Y$ are nonempty, then $X \triangleleft Y$ [admits no topological gro
 
 ## Proof
 
-If $X \triangleleft Y$ carried a compatible group multiplication, choosing $x \in X$ and $y \in Y$ would yield an autohomeomorphism $z \mapsto x z^{-1} y$ interchanging $y$ and $x$, contradicting that $y$ specialises to $x$ while $x$ does not specialise to $y$. $\blacksquare$
+If $X \triangleleft Y$ carried a compatible group multiplication, choosing $x \in X$ and $y \in Y$ would yield an autohomeomorphism $z \mapsto x z^{-1} y$ interchanging $y$ and $x$, contradicting that $y$ [specialises](../operators/sierpinski-join.md) to $x$ while $x$ does not specialise to $y$. $\blacksquare$

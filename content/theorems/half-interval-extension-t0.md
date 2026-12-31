@@ -9,7 +9,7 @@ lean: TopologyByExample.HalfIntervalExtension.t0Space_iff
 ---
 ## Statement
 
-$X \cup (0, 1]$ is [$T_0$](../properties/t0.md) if and only if $X$ is $T_0$.
+The [half-interval extension](../operators/half-interval-extension.md) $X \cup (0, 1]$ of a space $X$ is [$T_0$](../properties/t0.md) if and only if $X$ is.
 
 ## Proof
 

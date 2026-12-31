@@ -17,4 +17,4 @@ If $Y$ is nonempty and [locally path connected](../properties/locally-path-conne
 
 ## Proof
 
-Points of the open subspace $Y$ inherit path-connected open neighbourhood bases from $Y$. Any open neighbourhood $U$ of $x \in X$ contains all of $Y$; picking $y_0 \in Y$, every point of $U$ joins by a specialisation path to $x$ or $y_0$ inside $U$, so $U$ itself is path connected. $\blacksquare$
+Points of the open subspace $Y$ inherit path-connected open neighbourhood bases from $Y$. Any open neighbourhood $U$ of $x \in X$ contains all of $Y$; picking $y_0 \in Y$, every point of $Y$ [specialises](../operators/sierpinski-join.md) to $x$, and $y_0$ specialises to every point of $U \cap X$. If $a$ specialises to $b$, the map equal to $a$ on $[0, 1)$ and to $b$ at $1$ is a path from $a$ to $b$. So every point of $U$ is joined inside $U$ to $x$ or to $y_0$, and $y_0$ is joined to $x$; hence $U$ is path connected. $\blacksquare$

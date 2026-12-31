@@ -1,5 +1,5 @@
 ---
-name: Complete normality of a Sierpiński join
+name: Complete normality of a Sierpiński join passes to both summands, and conversely if the upper summand is hereditarily connected
 kind: transfer
 operator: sierpinski-join
 clauses:
@@ -22,4 +22,4 @@ If $X \triangleleft Y$ is [completely normal](../properties/completely-normal.md
 
 Complete normality is hereditary, so it passes from $X \triangleleft Y$ to both subspaces $X$ and $Y$.
 
-Conversely, suppose $X$ is hereditarily connected and $Y$ is completely normal, and let $A, B \subseteq X \triangleleft Y$ be separated. If $A$ meets $Y$, then $\overline{A}$ contains all of $X$, so $B$ cannot meet $X$; similarly, if $B$ meets $Y$, $A$ cannot meet $X$. Hence either $A, B \subseteq X$ (where one of them is empty because $X$ is hereditarily connected), one of $A$ and $B$ is empty, or $A, B \subseteq Y$, in which case disjoint open separating sets in the open subspace $Y$ remain open in $X \triangleleft Y$ and separate $A$ and $B$. $\blacksquare$
+Conversely, suppose $X$ is hereditarily connected and $Y$ is completely normal, and let $A, B \subseteq X \triangleleft Y$ be separated. If $A$ meets $Y$, then $\overline{A}$ contains all of $X$, so $B$ cannot meet $X$; similarly, if $B$ meets $Y$, $A$ cannot meet $X$. Hence either $A, B \subseteq X$ (where one of them is empty, because the union of two nonempty separated sets is disconnected and $X$ is hereditarily connected), one of $A$ and $B$ is empty, or $A, B \subseteq Y$, in which case disjoint open separating sets in the open subspace $Y$ remain open in $X \triangleleft Y$ and separate $A$ and $B$. $\blacksquare$

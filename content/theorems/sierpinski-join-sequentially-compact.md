@@ -1,5 +1,5 @@
 ---
-name: Sequential compactness of a Sierpiński join
+name: A Sierpiński join is sequentially compact when the upper summand is nonempty and sequentially compact
 kind: transfer
 operator: sierpinski-join
 conditions:

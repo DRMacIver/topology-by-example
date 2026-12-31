@@ -1,5 +1,5 @@
 ---
-name: Sierpiński join with an R₀ summand inherits the homeomorphism fixed-point property from the left
+name: A Sierpiński join with an R₀ summand has the homeomorphism fixed-point property when the upper summand does
 kind: transfer
 operator: sierpinski-join
 clauses:
@@ -19,4 +19,4 @@ If at least one of $X$ and $Y$ is [$R_0$](../properties/r0.md) and $X$ has the [
 
 ## Proof
 
-Every autohomeomorphism of $X \triangleleft Y$ preserves $X$ and restricts to an autohomeomorphism of $X$, which fixes some point of $X$. $\blacksquare$
+Since one summand is $R_0$, [every autohomeomorphism of $X \triangleleft Y$ preserves $X$ and $Y$](../operators/sierpinski-join.md), so it restricts to an autohomeomorphism of $X$, which fixes some point of $X$. $\blacksquare$

@@ -1,5 +1,5 @@
 ---
-name: Half-interval extension is path connected and not totally disconnected
+name: Half-interval extensions are path connected and not totally disconnected
 kind: transfer
 operator: half-interval-extension
 clauses:
@@ -7,7 +7,7 @@ clauses:
   - [result.path-connected]
   - [~result.totally-disconnected]
 status: lean
-lean: TopologyByExample.HalfIntervalExtension.pathPreconnectedSpace
+lean: TopologyByExample.HalfIntervalExtension.path_connected_properties
 lean_proof: "⟨TopologyByExample.HalfIntervalExtension.preconnectedSpace, TopologyByExample.HalfIntervalExtension.pathPreconnectedSpace, TopologyByExample.HalfIntervalExtension.not_totallyDisconnectedSpace⟩"
 ---
 ## Statement

@@ -1,5 +1,5 @@
 ---
-name: Separability of a private sequence extension
+name: A private sequence extension is separable iff the original space is countable
 kind: transfer
 operator: finite-leaf-extension
 clauses:
@@ -15,4 +15,4 @@ The [private sequence extension](../operators/finite-leaf-extension.md) of a spa
 
 ## Proof
 
-If $X$ is countable, the extension has only countably many points and is therefore separable. Conversely, each $x \in X$ admits the isolated leaf $(x, 0)$ as a nonempty clopen singleton, so any dense subset of the extension must contain $(x, 0)$ for every $x \in X$. A countable dense subset therefore maps injectively from $X$, forcing $X$ to be countable. $\blacksquare$
+If $X$ is countable, the extension has only countably many points and is therefore separable. Conversely, each $x \in X$ has the isolated added point $d(x, 0)$, which every dense subset of the extension must contain. These points are distinct for distinct $x$, so a countable dense subset forces $X$ to be countable. $\blacksquare$

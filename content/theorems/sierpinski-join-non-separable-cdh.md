@@ -11,8 +11,8 @@ lean_proof: "Or.elim (Classical.em (TopologicalSpace.SeparableSpace Y)) Or.inl f
 ---
 ## Statement
 
-If $Y$ is not [separable](../properties/separable.md), then $X \triangleleft Y$ is vacuously [countable dense homogeneous](../properties/countable-dense-homogeneous.md).
+If $Y$ is not [separable](../properties/separable.md), then $X \triangleleft Y$ is [countable dense homogeneous](../properties/countable-dense-homogeneous.md).
 
 ## Proof
 
-Because separability reflects from $X \triangleleft Y$ to $Y$, the space $X \triangleleft Y$ has no countable dense subset, so the condition for countable dense homogeneity holds vacuously. $\blacksquare$
+Since [separability of $X \triangleleft Y$ would pass to $Y$](sierpinski-join-separable-reflects.md), the space $X \triangleleft Y$ has no countable dense subset, so the condition for countable dense homogeneity holds vacuously. $\blacksquare$

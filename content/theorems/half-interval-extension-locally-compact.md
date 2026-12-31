@@ -9,7 +9,7 @@ lean: TopologyByExample.HalfIntervalExtension.locallyCompactSpace_iff
 ---
 ## Statement
 
-$X \cup (0, 1]$ is [locally compact](../properties/locally-compact.md) if and only if $X$ is locally compact.
+The [half-interval extension](../operators/half-interval-extension.md) $X \cup (0, 1]$ of a space $X$ is [locally compact](../properties/locally-compact.md) if and only if $X$ is.
 
 ## Proof
 

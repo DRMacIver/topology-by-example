@@ -97,7 +97,7 @@ Suppose every homeomorphism of $X$ is periodic. Can any of the following occur?
   fixed-point property, and no strong $2$-homogeneity.
 
 The [Sierpiński join](../operators/sierpinski-join.md) of
-[van Mill’s Boolean group](../spaces/van-mill-boolean-group/index.md) and
+[van Mill's Boolean group](../spaces/van-mill-boolean-group/index.md) and
 [the finite-subset order with paired leaves and a least point](../spaces/open-extension-paired-leaf-order/index.md)
 is noncompact, connected, and nonmetrizable with a torsion homeomorphism group
 that is topological in the compact-open topology, finitely many orbits, the
@@ -195,7 +195,11 @@ strong local homogeneity. The
 [$\alpha$-topology on the Euclidean plane](../spaces/nd-full-plane/index.md)
 is connected, strongly $2$-homogeneous, and countable dense homogeneous, fails
 strong local homogeneity and admits no compatible topological group structure,
-with uncountably many homeomorphisms. Under [CH](../axioms/ch.md) the
+with uncountably many homeomorphisms. Under [CH](../axioms/ch.md) a
+[countable dense homogeneous Jones group](../spaces/cdh-additive-jones-graph/index.md)
+is connected, strongly $2$-homogeneous and countable dense homogeneous, admits a
+compatible topological group structure, and fails strong local homogeneity.
+Also under CH, the
 [oriented Jones graph](../spaces/oriented-jones-graph/index.md) is connected,
 metrizable and homogeneous, and is neither bihomogeneous nor uniquely
 homogeneous.

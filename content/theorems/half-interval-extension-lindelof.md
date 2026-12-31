@@ -9,7 +9,7 @@ lean: TopologyByExample.HalfIntervalExtension.lindelofSpace_iff
 ---
 ## Statement
 
-$X \cup (0, 1]$ is [Lindelöf](../properties/lindelof.md) if and only if $X$ is Lindelöf.
+The [half-interval extension](../operators/half-interval-extension.md) $X \cup (0, 1]$ of a space $X$ is [Lindelöf](../properties/lindelof.md) if and only if $X$ is.
 
 ## Proof
 

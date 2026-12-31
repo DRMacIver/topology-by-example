@@ -16,4 +16,4 @@ If $X$ and $Y$ are nonempty, then $X \triangleleft Y$ is not [bihomogeneous](../
 
 ## Proof
 
-Choose $x \in X$ and $y \in Y$. Then $y$ specialises to $x$, whereas $x$ does not specialise to $y$. Since every autohomeomorphism preserves specialisation, no autohomeomorphism swaps $x$ and $y$. $\blacksquare$
+Choose $x \in X$ and $y \in Y$. Then $y$ [specialises](../operators/sierpinski-join.md) to $x$, whereas $x$ does not specialise to $y$. Since every autohomeomorphism preserves specialisation, no autohomeomorphism swaps $x$ and $y$. $\blacksquare$

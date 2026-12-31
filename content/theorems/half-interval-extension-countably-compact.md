@@ -1,5 +1,5 @@
 ---
-name: Countable compactness of a half-interval extension
+name: The half-interval extension of a nonempty space is countably compact iff the space is
 kind: transfer
 operator: half-interval-extension
 conditions: [arg1.nonempty]
@@ -12,7 +12,7 @@ lean_proof: "⟨TopologyByExample.HalfIntervalExtension.countablyCompactSpace_if
 ---
 ## Statement
 
-When $X$ is nonempty, $X \cup (0, 1]$ is [countably compact](../properties/countably-compact.md) if and only if $X$ is countably compact.
+If $X$ is nonempty, its [half-interval extension](../operators/half-interval-extension.md) $X \cup (0, 1]$ is [countably compact](../properties/countably-compact.md) if and only if $X$ is.
 
 ## Proof
 

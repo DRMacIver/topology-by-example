@@ -2388,8 +2388,8 @@
   note: Our Lean-verified implication theory rules out every combination excluded
     by the pinned π-Base projection and 697 additional combinations. Four of these
     violate second countability of locally connected zero-dimensional Lindelöf
-    spaces, and four more are compact normal connected locally connected second-countable
-    spaces lacking path connectedness. Other obstructions carry theorems on Hausdorff or metrizable spaces to
+    spaces, and four more ask for a compact normal
+    connected locally connected second-countable space that is not path connected. Other obstructions carry theorems on Hausdorff or metrizable spaces to
     spaces without T0 through the Kolmogorov quotient, such as countable compactness
     of normal pseudocompact R0 spaces and local path connectedness of locally
     compact, locally connected pseudometrizable spaces.

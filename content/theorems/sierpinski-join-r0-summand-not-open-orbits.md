@@ -20,4 +20,4 @@ If $X$ and $Y$ are nonempty and at least one of them is [$R_0$](../properties/r0
 
 ## Proof
 
-Pick $x \in X$. Every autohomeomorphism preserves $X$, so the orbit of $x$ is contained in $X$. Any open subset of $X \triangleleft Y$ containing $x$ must also contain the nonempty set $Y$, so the orbit of $x$ is not open. $\blacksquare$
+Pick $x \in X$. Since one summand is $R_0$, [every autohomeomorphism of $X \triangleleft Y$ preserves $X$ and $Y$](../operators/sierpinski-join.md), so the orbit of $x$ is contained in $X$. Any open subset of $X \triangleleft Y$ containing $x$ must also contain the nonempty set $Y$, so the orbit of $x$ is not open. $\blacksquare$

@@ -20,4 +20,4 @@ If $X$ and $Y$ are nonempty and at least one of them is [$R_0$](../properties/r0
 
 ## Proof
 
-Every open neighbourhood $U$ of $x \in X$ contains all of $Y$; choosing $y \in Y$, no autohomeomorphism can send $x$ to $y$ because every autohomeomorphism preserves $X$. $\blacksquare$
+Choose $x \in X$ and $y \in Y$. Every open neighbourhood of $x$ contains $Y$ and hence $y$. Since one summand is $R_0$, [every autohomeomorphism of $X \triangleleft Y$ preserves $X$ and $Y$](../operators/sierpinski-join.md), so none maps $x$ to $y$. Thus no open set $U$ containing $x$ has the property that any two of its points are related by an autohomeomorphism supported in $U$. $\blacksquare$

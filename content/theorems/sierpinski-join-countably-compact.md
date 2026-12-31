@@ -1,5 +1,5 @@
 ---
-name: Countable compactness of a Sierpiński join
+name: A Sierpiński join is countably compact when the upper summand is nonempty and countably compact
 kind: transfer
 operator: sierpinski-join
 conditions:

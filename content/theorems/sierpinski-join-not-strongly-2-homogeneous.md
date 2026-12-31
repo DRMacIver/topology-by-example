@@ -16,4 +16,4 @@ If $X$ and $Y$ are nonempty, then $X \triangleleft Y$ is not [strongly 2-homogen
 
 ## Proof
 
-Choose $x \in X$ and $y \in Y$. Since $y$ specialises to $x$ and $x$ does not specialise to $y$, no autohomeomorphism maps $(x, y)$ to $(y, x)$. $\blacksquare$
+Choose $x \in X$ and $y \in Y$. Since $y$ [specialises](../operators/sierpinski-join.md) to $x$ and $x$ does not specialise to $y$, no autohomeomorphism maps $(x, y)$ to $(y, x)$. $\blacksquare$

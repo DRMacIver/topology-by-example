@@ -22,4 +22,4 @@ If $X$ and $Y$ are nonempty, $Y$ is [separable](../properties/separable.md), and
 
 ## Proof
 
-Let $D$ be a countable dense subset of $Y$, and pick $x \in X$. Then both $D$ and $D \cup \{x\}$ are countable dense subsets of $X \triangleleft Y$, yet every autohomeomorphism preserves $Y$ and therefore cannot map $D$ onto $D \cup \{x\}$. $\blacksquare$
+Let $D$ be a countable dense subset of $Y$, and pick $x \in X$. Then both $D$ and $D \cup \{x\}$ are countable dense subsets of $X \triangleleft Y$, yet [every autohomeomorphism of $X \triangleleft Y$ preserves $X$ and $Y$](../operators/sierpinski-join.md), because one of them is $R_0$, and therefore none can map $D$ onto $D \cup \{x\}$. $\blacksquare$

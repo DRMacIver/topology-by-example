@@ -12,4 +12,12 @@ Every [compact](../properties/compact.md) [normal](../properties/normal.md) [con
 
 ## Proof
 
-Passing to the Kolmogorov quotient preserves compactness, normality, connectedness, local connectedness, and second countability, and produces a [$T_0$](../properties/t0.md) space. By the [$T_0$ compact pseudonormal theorem](t0-compact-pseudonormal-connected-locally-connected-second-countable-implies-path-connected.md), that quotient is path connected. Since the Kolmogorov quotient reflects path connectedness, $X$ is path connected. $\blacksquare$
+The [Kolmogorov quotient](../operators/kolmogorov-quotient.md) $Q$ of $X$ is
+$T_0$, and it is [compact](kolmogorov-quotient-compact.md),
+[normal](kolmogorov-quotient-normal.md),
+[connected](kolmogorov-quotient-connected.md),
+[locally connected](kolmogorov-quotient-locally-connected.md) and
+[second countable](kolmogorov-quotient-second-countable.md) because $X$ is.
+Normal spaces are [pseudonormal](normal-implies-pseudonormal.md), so $Q$ is
+[path connected](t0-compact-pseudonormal-connected-locally-connected-second-countable-implies-path-connected.md).
+Hence [$X$ is path connected](kolmogorov-quotient-path-connected.md). $\blacksquare$

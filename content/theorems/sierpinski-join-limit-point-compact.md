@@ -1,5 +1,5 @@
 ---
-name: Limit point compactness of a Sierpiński join
+name: A Sierpiński join is limit point compact when the upper summand is nonempty and limit point compact
 kind: transfer
 operator: sierpinski-join
 conditions:

@@ -7200,16 +7200,15 @@ sequences in its complement and study self-maps of connected spaces.
   separation, countability, connectedness, Baire, compactness, and covering transfers;
   `Theorems/SierpinskiJoinHomeo` establishes its homeomorphism-group embeddings, layer
   invariance under `R0Space`, and homeomorphism-group transfers and obstructions.
-- `Operators/HalfIntervalExtension` defines `HalfIntervalExtension X` (`X ⊔ (0, 1]`), attaching an
-  open unit half-interval whose punctured neighbourhoods near `0` accumulate at every point of
-  `X`, yielding `T₁` non-Hausdorff, separable, path-connected, locally path-connected extensions
-  transferring countability and compactness properties.
+- `Operators/HalfIntervalExtension` defines `HalfIntervalExtension X` (`X ⊔ (0, 1]`), attaching the interval `(0, 1]` so that its initial segments accumulate at every point of
+  `X`. The extension is separable, path connected and locally path connected, is not Hausdorff
+  when `X` has two points, and for nonempty `X` inherits and reflects first and second
+  countability, the Lindelöf property and the compactness properties.
 - `Theorems/PeanoT0Normal` lifts Hahn–Mazurkiewicz along `ClosedPointRetraction` and
   `SeparationQuotient` to show that every compact `T₀` pseudonormal (and hence every compact
   normal) connected, locally connected, second-countable space is path connected.
 - `Theorems/NotNormalBetaAlexandrov` proves that `X × Y` fails to be normal whenever `X` is a
-  compact Hausdorff space containing `βℕ` and `Y` is a non-compact Alexandrov space of weight at
-  most `𝔠` with a generic point.
+  compact Hausdorff space containing `βℕ` and `Y` is a non-compact Alexandrov space of weight at most `𝔠` with a generic point, and likewise for `Y × X`.
 - `Theorems/ThinDeletionCompactOpen` proves that bounded nowhere-dense deletion refinements of
   `ℝ × ℝ` and `Circle × Circle` fail `CompactOpenHomeoGroup`, and that refinements of connected
   Polish countable dense homogeneous spaces are strongly 2-homogeneous.

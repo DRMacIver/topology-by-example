@@ -1,5 +1,5 @@
 ---
-name: Compactness of a half-interval extension
+name: The half-interval extension of a nonempty space is compact iff the space is
 kind: transfer
 operator: half-interval-extension
 conditions: [arg1.nonempty]
@@ -12,7 +12,7 @@ lean_proof: "⟨TopologyByExample.HalfIntervalExtension.compactSpace_iff.mpr, To
 ---
 ## Statement
 
-When $X$ is nonempty, $X \cup (0, 1]$ is [compact](../properties/compact.md) if and only if $X$ is compact.
+If $X$ is nonempty, its [half-interval extension](../operators/half-interval-extension.md) $X \cup (0, 1]$ is [compact](../properties/compact.md) if and only if $X$ is.
 
 ## Proof
 

@@ -15,4 +15,4 @@ If $X \triangleleft Y$ is [ultraconnected](../properties/ultraconnected.md), the
 
 ## Proof
 
-If $x_1, x_2 \in X$, any point $z \in X \triangleleft Y$ in the intersection of their closures cannot lie in $Y$ because no point of $X$ specialises to a point of $Y$. Hence $z \in X$, and since $X$ is a closed subspace, $z$ lies in the closures of $\{x_1\}$ and $\{x_2\}$ in $X$. $\blacksquare$
+If $x_1, x_2 \in X$, any point $z \in X \triangleleft Y$ in the intersection of their closures cannot lie in $Y$ because no point of $X$ [specialises](../operators/sierpinski-join.md) to a point of $Y$. Hence $z \in X$, and since $X$ is a closed subspace, $z$ lies in the closures of $\{x_1\}$ and $\{x_2\}$ in $X$. $\blacksquare$

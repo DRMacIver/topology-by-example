@@ -1,5 +1,5 @@
 ---
-name: Sierpiński join with an R₀ summand reflects having finitely many orbits
+name: A Sierpiński join with an R₀ summand reflects having finitely many orbits to both summands
 kind: transfer
 operator: sierpinski-join
 clauses:
@@ -25,4 +25,4 @@ If at least one of $X$ and $Y$ is [$R_0$](../properties/r0.md) and $X \trianglel
 
 ## Proof
 
-Because every autohomeomorphism of $X \triangleleft Y$ preserves $X$ and $Y$, the orbits of $X \triangleleft Y$ are the orbits of $X$ together with the orbits of $Y$. $\blacksquare$
+Since one summand is $R_0$, [every autohomeomorphism of $X \triangleleft Y$ preserves $X$ and $Y$](../operators/sierpinski-join.md). So every autohomeomorphism of $X \triangleleft Y$ restricts to autohomeomorphisms of $X$ and $Y$, and every autohomeomorphism of $X$ or $Y$ extends to $X \triangleleft Y$ by the identity on the other summand. The orbits of $X \triangleleft Y$ are therefore the orbits of $X$ together with the orbits of $Y$. $\blacksquare$

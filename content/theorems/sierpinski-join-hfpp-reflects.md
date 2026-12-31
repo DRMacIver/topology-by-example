@@ -16,4 +16,4 @@ If $X \triangleleft Y$ has the [homeomorphism fixed-point property](../propertie
 
 ## Proof
 
-If $f \in \operatorname{Homeo}(X)$ and $g \in \operatorname{Homeo}(Y)$ are fixed-point-free, then their join $f \triangleleft g$ is a fixed-point-free autohomeomorphism of $X \triangleleft Y$. $\blacksquare$
+If $f \in \operatorname{Homeo}(X)$ and $g \in \operatorname{Homeo}(Y)$ are fixed-point-free, then the map acting as $f$ on $X$ and as $g$ on $Y$ is a fixed-point-free autohomeomorphism of $X \triangleleft Y$. $\blacksquare$

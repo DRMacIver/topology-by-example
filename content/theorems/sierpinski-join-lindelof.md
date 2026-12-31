@@ -1,5 +1,5 @@
 ---
-name: The Lindelöf property of a Sierpiński join
+name: A Sierpiński join is Lindelöf when the upper summand is nonempty and Lindelöf
 kind: transfer
 operator: sierpinski-join
 conditions:

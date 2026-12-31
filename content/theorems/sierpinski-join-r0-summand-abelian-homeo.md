@@ -1,5 +1,5 @@
 ---
-name: Abelian homeomorphism group of a Sierpiński join with an R₀ summand
+name: A Sierpiński join with an R₀ summand has an abelian homeomorphism group when both summands do
 kind: transfer
 operator: sierpinski-join
 clauses:
@@ -21,4 +21,4 @@ If at least one of $X$ and $Y$ is [$R_0$](../properties/r0.md), and both $X$ and
 
 ## Proof
 
-Since one summand is $R_0$, $\operatorname{Homeo}(X \triangleleft Y) \cong \operatorname{Homeo}(X) \times \operatorname{Homeo}(Y)$, and the product of two abelian groups is abelian. $\blacksquare$
+Since one summand is $R_0$, [every autohomeomorphism of $X \triangleleft Y$ preserves $X$ and $Y$](../operators/sierpinski-join.md), so $\operatorname{Homeo}(X \triangleleft Y) \cong \operatorname{Homeo}(X) \times \operatorname{Homeo}(Y)$, and the product of two abelian groups is abelian. $\blacksquare$

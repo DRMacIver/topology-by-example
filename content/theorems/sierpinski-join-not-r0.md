@@ -16,4 +16,4 @@ If $X$ and $Y$ are nonempty, then $X \triangleleft Y$ is not [$R_0$](../properti
 
 ## Proof
 
-Choose $x \in X$ and $y \in Y$. Every open set containing $x$ contains all of $Y$ and hence $y$, so $y$ specialises to $x$. Yet $Y$ is open and excludes $x$, so $x$ does not specialise to $y$. $\blacksquare$
+Choose $x \in X$ and $y \in Y$. Every open set containing $x$ contains all of $Y$ and hence $y$, so $y$ [specialises](../operators/sierpinski-join.md) to $x$. Yet $Y$ is open and excludes $x$, so $x$ does not specialise to $y$. $\blacksquare$

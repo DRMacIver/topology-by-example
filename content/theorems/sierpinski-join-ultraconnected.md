@@ -1,5 +1,5 @@
 ---
-name: A Sierpiński join is ultraconnected when the upper summand is nonempty ultraconnected
+name: A Sierpiński join is ultraconnected when the upper summand is nonempty and ultraconnected
 kind: transfer
 operator: sierpinski-join
 conditions:

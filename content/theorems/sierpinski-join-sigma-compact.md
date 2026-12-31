@@ -1,5 +1,5 @@
 ---
-name: $\sigma$-compactness of a Sierpiński join
+name: A Sierpiński join is σ-compact when the upper summand is nonempty and σ-compact
 kind: transfer
 operator: sierpinski-join
 conditions:

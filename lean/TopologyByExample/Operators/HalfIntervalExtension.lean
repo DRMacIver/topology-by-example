@@ -366,6 +366,11 @@ theorem not_normalSpace [Nontrivial X] [T1Space X] : ¬NormalSpace (HalfInterval
   obtain ⟨w, hwU, hwV⟩ := disjoint_nhds_inl hUo hVo (hxU rfl) (hyV rfl)
   exact disjoint_left.mp hUV hwU hwV
 
+/-- The half-interval extension of a `T₁` space with two points is neither regular nor normal. -/
+theorem not_regular_not_normal [Nontrivial X] [T1Space X] :
+    ¬RegularSpace (HalfIntervalExtension X) ∧ ¬NormalSpace (HalfIntervalExtension X) :=
+  ⟨not_regularSpace, not_normalSpace⟩
+
 /-! ### Connectedness and local connectedness -/
 
 private noncomputable def pathInlToInr (x : X) (r : Ioc (0 : ℝ) 1) : Path (inl x) (inr r) where
@@ -543,6 +548,22 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace (HalfIntervalExten
 instance locallyConnectedSpace : LocallyConnectedSpace (HalfIntervalExtension X) := by
   have : LocallyPathConnectedSpace (HalfIntervalExtension X) := locallyPathConnectedSpace
   infer_instance
+
+/-- Every half-interval extension is infinite, uncountable, separable, locally connected and
+locally path connected. -/
+theorem basic_properties :
+    ¬Finite (HalfIntervalExtension X) ∧ ¬Countable (HalfIntervalExtension X) ∧
+      SeparableSpace (HalfIntervalExtension X) ∧
+      LocallyConnectedSpace (HalfIntervalExtension X) ∧
+      LocallyPathConnectedSpace (HalfIntervalExtension X) :=
+  ⟨not_finite, not_countable, separableSpace, locallyConnectedSpace, locallyPathConnectedSpace⟩
+
+/-- Every half-interval extension is connected, path connected and not totally disconnected. -/
+theorem path_connected_properties :
+    PreconnectedSpace (HalfIntervalExtension X) ∧
+      PathPreconnectedSpace (HalfIntervalExtension X) ∧
+      ¬TotallyDisconnectedSpace (HalfIntervalExtension X) :=
+  ⟨preconnectedSpace, pathPreconnectedSpace, not_totallyDisconnectedSpace⟩
 
 /-! ### Countability axioms -/
 

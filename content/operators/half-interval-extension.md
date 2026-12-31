@@ -11,6 +11,25 @@ For a space $X$, the **half-interval extension** $X \cup (0, 1]$ is the disjoint
 
 ## Notes
 
-The space $X$ embeds as a closed subspace and $(0, 1]$ sits inside $X \cup (0, 1]$ as a dense open subspace, so every half-interval extension is [separable](../theorems/half-interval-extension-basic.md), [locally connected](../theorems/half-interval-extension-basic.md), [locally path connected](../theorems/half-interval-extension-basic.md), infinite, and uncountable. Whenever $X$ is nonempty, $X \cup (0, 1]$ is [path connected](../theorems/half-interval-extension-connected.md) and not totally disconnected.
+The set $X$ is closed in $X \cup (0, 1]$, and $(0, 1]$ is open and dense. Every
+half-interval extension is
+[uncountable, separable and locally path connected](../theorems/half-interval-extension-basic.md),
+and it is [path connected](../theorems/half-interval-extension-connected.md).
 
-Because every point $x \in X$ has arbitrary intervals $(0, \varepsilon)$ inside each of its neighbourhoods, any two points of $X$ share every neighbourhood of their attached ray, so $X \cup (0, 1]$ is [not Hausdorff](../theorems/half-interval-extension-t2.md) whenever $X$ has at least two points, while preserving [$T_0$](../theorems/half-interval-extension-t0.md) and [$T_1$](../theorems/half-interval-extension-t1.md). Meanwhile $X \cup (0, 1]$ is [first countable](../theorems/half-interval-extension-first-countable.md), [second countable](../theorems/half-interval-extension-second-countable.md), [Lindelöf](../theorems/half-interval-extension-lindelof.md), [$\sigma$-compact](../theorems/half-interval-extension-sigma-compact.md), [locally compact](../theorems/half-interval-extension-locally-compact.md), [weakly locally compact](../theorems/half-interval-extension-weakly-locally-compact.md), [compact](../theorems/half-interval-extension-compact.md), [countably compact](../theorems/half-interval-extension-countably-compact.md) or [sequentially compact](../theorems/half-interval-extension-sequentially-compact.md) exactly when $X$ has the corresponding property (with nonemptiness assumed for compactness, countable compactness and sequential compactness). $\blacksquare$
+Neighbourhoods of two points of $X$ both contain an interval $(0, \varepsilon)$.
+Thus $X \cup (0, 1]$ is
+[not Hausdorff](../theorems/half-interval-extension-t2.md) when $X$ has at least
+two points, although it is [$T_0$](../theorems/half-interval-extension-t0.md) or
+[$T_1$](../theorems/half-interval-extension-t1.md) exactly when $X$ is.
+
+The extension is
+[first countable](../theorems/half-interval-extension-first-countable.md),
+[second countable](../theorems/half-interval-extension-second-countable.md),
+[Lindelöf](../theorems/half-interval-extension-lindelof.md),
+[$\sigma$-compact](../theorems/half-interval-extension-sigma-compact.md),
+[locally compact](../theorems/half-interval-extension-locally-compact.md) or
+[weakly locally compact](../theorems/half-interval-extension-weakly-locally-compact.md)
+exactly when $X$ has the same property. For nonempty $X$ the same holds for
+[compactness](../theorems/half-interval-extension-compact.md),
+[countable compactness](../theorems/half-interval-extension-countably-compact.md) and
+[sequential compactness](../theorems/half-interval-extension-sequentially-compact.md).

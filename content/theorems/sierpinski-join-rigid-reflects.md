@@ -17,4 +17,4 @@ If $X \triangleleft Y$ is [rigid](../properties/rigid.md), then both $X$ and $Y$
 
 ## Proof
 
-Every autohomeomorphism of $X$ extends by the identity on $Y$ to an autohomeomorphism of $X \triangleleft Y$, and symmetrically every autohomeomorphism of $Y$ extends by the identity on $X$. $\blacksquare$
+Every autohomeomorphism of $X$ extends by the identity on $Y$ to an autohomeomorphism of $X \triangleleft Y$, and symmetrically every autohomeomorphism of $Y$ extends by the identity on $X$. If $X \triangleleft Y$ is rigid, these extensions are the identity, and hence so are the maps extended. $\blacksquare$

@@ -1,5 +1,5 @@
 ---
-name: Weak local compactness of a Sierpiński join
+name: A Sierpiński join is weakly locally compact when the upper summand is nonempty and weakly locally compact
 kind: transfer
 operator: sierpinski-join
 conditions:

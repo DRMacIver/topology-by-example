@@ -20,4 +20,4 @@ If $X$ and $Y$ are nonempty and at least one of them is [$R_0$](../properties/r0
 
 ## Proof
 
-Every autohomeomorphism preserves $X$, so no autohomeomorphism maps a point of $X$ into the nonempty summand $Y$. $\blacksquare$
+Since one summand is $R_0$, [every autohomeomorphism of $X \triangleleft Y$ preserves $X$ and $Y$](../operators/sierpinski-join.md). So no autohomeomorphism maps a point of the nonempty summand $X$ into the nonempty summand $Y$. $\blacksquare$

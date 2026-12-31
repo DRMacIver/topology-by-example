@@ -1,5 +1,5 @@
 ---
-name: Rigidity of a Sierpiński join with an R₀ summand
+name: A Sierpiński join with an R₀ summand is rigid when both summands are
 kind: transfer
 operator: sierpinski-join
 clauses:
@@ -21,4 +21,4 @@ If at least one of $X$ and $Y$ is [$R_0$](../properties/r0.md), and both $X$ and
 
 ## Proof
 
-Because one of the summands is $R_0$, every autohomeomorphism of $X \triangleleft Y$ maps $X$ onto $X$ and $Y$ onto $Y$ and therefore restricts to a pair of autohomeomorphisms of $X$ and $Y$. When both summands are rigid, only the identity occurs. $\blacksquare$
+Since one summand is $R_0$, [every autohomeomorphism of $X \triangleleft Y$ preserves $X$ and $Y$](../operators/sierpinski-join.md) and so restricts to autohomeomorphisms of $X$ and of $Y$. When both summands are rigid, both restrictions are identity maps, so the autohomeomorphism is the identity. $\blacksquare$

@@ -9,7 +9,7 @@ lean: TopologyByExample.HalfIntervalExtension.secondCountableTopology_iff
 ---
 ## Statement
 
-$X \cup (0, 1]$ is [second countable](../properties/second-countable.md) if and only if $X$ is second countable.
+The [half-interval extension](../operators/half-interval-extension.md) $X \cup (0, 1]$ of a space $X$ is [second countable](../properties/second-countable.md) if and only if $X$ is.
 
 ## Proof
 

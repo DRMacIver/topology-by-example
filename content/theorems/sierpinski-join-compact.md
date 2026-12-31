@@ -1,5 +1,5 @@
 ---
-name: Compactness of a Sierpiński join
+name: A Sierpiński join is compact when the upper summand is nonempty and compact
 kind: transfer
 operator: sierpinski-join
 conditions:

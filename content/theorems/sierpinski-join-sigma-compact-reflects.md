@@ -1,5 +1,5 @@
 ---
-name: A Sierpiński join reflects $\sigma$-compactness to the upper summand
+name: A Sierpiński join reflects σ-compactness to the upper summand
 kind: transfer
 operator: sierpinski-join
 clauses:

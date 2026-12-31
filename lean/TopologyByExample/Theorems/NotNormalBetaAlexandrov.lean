@@ -390,4 +390,13 @@ theorem alexandrov_prod_compact_t2_containsBetaNat_not_normal {Y : Type v} {X : 
     normalSpace_of_isClosedEmbedding (_root_.Homeomorph.prodComm X Y).isClosedEmbedding
   exact compact_t2_containsBetaNat_prod_alexandrov_not_normal (X := X) (Y := Y) hnc hn
 
+/-- Neither product of a compact Hausdorff space containing `βℕ` with a non-compact Alexandrov
+space of weight at most `𝔠` with a generic point is normal. -/
+theorem compact_t2_containsBetaNat_alexandrov_products_not_normal {X : Type u} {Y : Type v}
+    [TopologicalSpace X] [TopologicalSpace Y] [CompactSpace X] [T2Space X] [ContainsBetaNat X]
+    [AlexandrovDiscrete Y] [HasGenericPoint Y] (hnc : ¬CompactSpace Y)
+    [WeightAtMostContinuum Y] : ¬NormalSpace (X × Y) ∧ ¬NormalSpace (Y × X) :=
+  ⟨compact_t2_containsBetaNat_prod_alexandrov_not_normal hnc,
+    alexandrov_prod_compact_t2_containsBetaNat_not_normal hnc⟩
+
 end TopologyByExample

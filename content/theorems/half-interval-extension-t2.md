@@ -1,5 +1,5 @@
 ---
-name: Half-interval extension of a nontrivial space is not Hausdorff
+name: The half-interval extension of a space with two points is not Hausdorff
 kind: transfer
 operator: half-interval-extension
 conditions: [arg1.nontrivial]
@@ -10,7 +10,7 @@ lean: TopologyByExample.HalfIntervalExtension.not_t2Space
 ---
 ## Statement
 
-If $X$ has at least two points, then $X \cup (0, 1]$ is not [Hausdorff](../properties/t2.md).
+If $X$ has at least two points, its [half-interval extension](../operators/half-interval-extension.md) $X \cup (0, 1]$ is not [Hausdorff](../properties/t2.md).
 
 ## Proof
 

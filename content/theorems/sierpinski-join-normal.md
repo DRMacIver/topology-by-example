@@ -1,5 +1,5 @@
 ---
-name: Normality of a Sierpiński join
+name: A Sierpiński join is normal when the upper summand is nonempty and ultraconnected
 kind: transfer
 operator: sierpinski-join
 conditions:
