@@ -5380,6 +5380,13 @@ groups of pointwise countable type all five α-properties are equivalent
 to character below the bounding number. For ω-bounded groups, compact
 subgroups containing separable subspaces suffice to pass from α₄ to α₁.
 
+In `Theorems/SequentialFanSelection`, finite selections on decreasing
+sets with a single common adherent point yield Fréchet selection in a
+sequential T₁ space. Countable closed pseudocharacter and realcompact
+punctures each suffice. `Theorems/SequentialFanLocal` and
+`Theorems/SequentialFanCharts` transfer the result through open charts
+and closed separable subspaces.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
