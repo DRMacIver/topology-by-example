@@ -32,5 +32,5 @@ gives a homeomorphism of infinite order. Finally, choose countably
 infinitely many disjoint pairs in the fibre. Swapping the pairs in
 each chosen subfamily gives uncountably many homeomorphisms.
 Thus each group hypothesis forces all fibres to be finite. Apply
-the [finite-to-one quotient theorem](weak-base-finite-quotient.md).
+the [finite-to-one quotient theorem](weak-first-countable-finite-quotient.md).
 $\blacksquare$

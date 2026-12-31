@@ -1,5 +1,5 @@
 ---
-name: 'A lower bound on extent from failure of regularity'
+name: 'Countably paracompact submetacompact Hausdorff spaces without closed discrete sets of size continuum are regular'
 kind: implication
 hypotheses: [t2, countably-paracompact, submetacompact, ~closed-discrete-continuum]
 conclusion: regular

@@ -1,5 +1,5 @@
 ---
-name: Compact tests from quasi-sobriety and fan tightness
+name: 'Pseudoradial hereditarily Lindelöf countably metacompact quasi-sober spaces with countable fan tightness are $k_1$-spaces'
 kind: implication
 hypotheses: [pseudoradial, hereditarily-lindelof, countably-metacompact, quasi-sober, countable-fan-tightness]
 conclusion: k1-space

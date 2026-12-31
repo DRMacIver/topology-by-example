@@ -1,5 +1,5 @@
 ---
-name: 'Pseudonormality and the W-game for D-spaces in the sense of van Douwen'
+name: 'Countably paracompact collectionwise Hausdorff W-spaces that are D-spaces in the sense of van Douwen are pseudonormal'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, countably-paracompact, van-douwen-d-space]
 conclusion: pseudonormal

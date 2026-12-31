@@ -1,5 +1,5 @@
 ---
-name: Rothberger spaces are Hurewicz in the Laver model
+name: Rothberger spaces are Hurewicz under the selection principles for Schreier sets
 kind: implication
 hypotheses: [rothberger]
 conclusion: hurewicz
@@ -34,10 +34,11 @@ many infinite parts and apply the Rothberger property on each part to
 the covers $\{V_i:i\in A_n,\ i\ge n\}$. Since $i_n\ge n$, the range of
 the selection is positive.
 
-Now apply the [argument with Schreier sets in the proof of the Pytkeev property](schreier-strong-fan-pytkeev.md).
-The contradiction to $\omega$-hitting there uses only the three facts
-just proved about $J$, without requiring closure under unions. Thus
-there are infinite sets $Y_j\subseteq\mathbb N$, $j\in\mathbb N$,
+Suppose that for any infinite sets $Y_j\subseteq\mathbb N$, $j\in\mathbb N$,
+some member of $J$ meets every $Y_j$ in an infinite set. The
+[argument with Schreier sets in the proof of the Pytkeev property](schreier-strong-fan-pytkeev.md)
+then gives a contradiction. It uses only the facts just proved about $J$,
+without requiring closure under unions. Thus there are infinite sets $Y_j\subseteq\mathbb N$, $j\in\mathbb N$,
 such that each member of $J$ meets some $Y_j$ in a finite set.
 Apply this to $\{i:x\notin V_i\}$ for each $x\in X$.
 

@@ -1,5 +1,5 @@
 ---
-name: 'Paracompactness and the W-game for countably metacompact T₀ spaces of countable dimension'
+name: 'Almost Lindelöf collectionwise Hausdorff W-spaces that are countably metacompact T₀ spaces of countable dimension are paracompact'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, almost-lindelof, t0, countably-metacompact, countable-dimensional]
 conclusion: paracompact
@@ -21,5 +21,5 @@ then $X$ is [paracompact](../properties/paracompact.md).
 
 ## Proof
 
-The dimension bound gives [closed specialisations](t0-countably-metacompact-countable-dimensional-closed-point.md).
+Countable dimension gives [closed specialisations](t0-countably-metacompact-countable-dimensional-closed-point.md).
 Apply the [paracompactness criterion](w-space-collectionwise-hausdorff-paracompact-test.md). $\blacksquare$

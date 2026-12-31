@@ -1,5 +1,5 @@
 ---
-name: 'A compact subgroup from ordered products'
+name: 'Limits of ordered tail products in a compact set form a compact subgroup'
 kind: general
 concerns:
   properties: [admits-topological-group-structure, t2, compact]

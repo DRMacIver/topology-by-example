@@ -1,5 +1,5 @@
 ---
-name: 'The $k$-Menger game on completely normal $\sigma$-discrete $R_0$ spaces with $\aleph_1<\mathfrak b\le\mathfrak c\le\aleph_2$'
+name: 'From $\alpha_4$ to $\alpha_1$ on completely normal $\sigma$-discrete $R_0$ spaces by the $k$-Menger game under $\aleph_1<\mathfrak b\le\mathfrak c\le\aleph_2$'
 kind: implication
 hypotheses: [r0, sigma-discrete, completely-normal, alpha-4, strategically-k-menger]
 conclusion: alpha-1

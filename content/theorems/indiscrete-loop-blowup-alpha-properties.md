@@ -1,5 +1,5 @@
 ---
-name: 'The $\alpha$-properties of the indiscrete loop blow-up'
+name: 'The indiscrete loop blow-up preserves and reflects the five $\alpha$-properties'
 kind: transfer
 operator: indiscrete-loop-blowup
 clauses:
@@ -30,8 +30,10 @@ lean_proof: >-
 ## Statement
 
 Suppose $X$ has a [closed point](../properties/has-closed-point.md).
-Each of $\alpha_1$, $\alpha_{1.5}$, $\alpha_2$, $\alpha_3$ and
-$\alpha_4$ holds in the [indiscrete loop blow-up](../operators/indiscrete-loop-blowup.md)
+Each of [$\alpha_1$](../properties/alpha-1.md),
+[$\alpha_{1.5}$](../properties/alpha-1-5.md),
+[$\alpha_2$](../properties/alpha-2.md), [$\alpha_3$](../properties/alpha-3.md)
+and [$\alpha_4$](../properties/alpha-4.md) holds in the [indiscrete loop blow-up](../operators/indiscrete-loop-blowup.md)
 of $X$ if and only if it holds in $X$.
 
 ## Proof

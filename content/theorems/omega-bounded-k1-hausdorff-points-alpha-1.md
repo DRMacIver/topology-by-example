@@ -1,12 +1,12 @@
 ---
 name: '$\alpha_1$ in $\omega$-bounded $k_1$-Hausdorff spaces with $G_\delta$ points'
 kind: implication
-hypotheses: [omega-bounded, gdelta-points, k1-hausdorff]
+hypotheses: [k1-hausdorff, omega-bounded, gdelta-points]
 conclusion: alpha-1
 status: lean
 lean: TopologyByExample.Alpha.omega_points
 lean_proof: >-
-  (@TopologyByExample.Alpha.omega_points X t h3 h1 h2).1
+  (@TopologyByExample.Alpha.omega_points X t h1 h2 h3).1
 ---
 ## Statement
 

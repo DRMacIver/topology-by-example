@@ -1,5 +1,5 @@
 ---
-name: 'Local countable networks give $G_\delta$ points at pointwise countable type under $k_1$-Hausdorffness'
+name: '$k_1$-Hausdorff spaces of pointwise countable type locally having a countable network have $G_\delta$ points'
 kind: implication
 hypotheses: [k1-hausdorff, pointwise-countable-type, locally-countable-network]
 conclusion: gdelta-points
@@ -17,9 +17,15 @@ has [$G_\delta$ points](../properties/gdelta-points.md).
 ## Proof
 
 The network condition passes to each compact subspace, giving a
-[countable network there](locally-countable-network-lindelof-implies-countable-network.md)
-and thus [hereditary Lindelöfness](countable-network-implies-hereditarily-lindelof.md).
-As in the [proof for a $\sigma$-locally finite network](k1-hausdorff-pointwise-countable-type-sigma-network-gdelta.md),
-the compact subspaces are therefore first countable and the
-[compact subspace test](pointwise-countable-type-compact-first-countable-points.md)
-gives the claim. $\blacksquare$
+[countable network
+there](locally-countable-network-lindelof-implies-countable-network.md)
+and thus [hereditary
+Lindelöfness](countable-network-implies-hereditarily-lindelof.md).
+The compact subspaces are Hausdorff, so they have
+[$G_\delta$ points](t2-hereditarily-lindelof-implies-gdelta-points.md)
+and are [first countable](pointwise-countable-type-gdelta-points-first-countable.md),
+each being its own compact witness at every point.
+The ambient space is [KC](k1-hausdorff-implies-kc-space.md), hence $T_1$.
+Apply the [compact subspace
+test](pointwise-countable-type-compact-first-countable-points.md).
+$\blacksquare$

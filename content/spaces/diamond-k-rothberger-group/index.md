@@ -10,7 +10,7 @@ conditions:
     lean_proof: TopologyByExample.Alpha.DiamondGroup.nontrivial required_pos_diamond
 lean:
   type: TopologyByExample.Alpha.DiamondGroup.Carrier required_pos_diamond
-  module: TopologyByExample.Spaces.AlphaTwoDiamond
+  module: TopologyByExample.Spaces.AlphaTwoDual
 forms:
   subject: 'the $k$-Rothberger Boolean group constructed under diamond'
 ---

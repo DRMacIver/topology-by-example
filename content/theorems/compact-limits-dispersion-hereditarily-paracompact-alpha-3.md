@@ -1,18 +1,18 @@
 ---
-name: '$\alpha_3$ in locally compact hereditarily paracompact well-filtered spaces with a countable dispersion set'
+name: 'Locally compact, well-filtered, hereditarily paracompact spaces with a countable dispersion set have $\alpha_3$'
 kind: implication
-hypotheses: [locally-compact, well-filtered, has-countable-dispersion-set, hereditarily-paracompact]
+hypotheses: [locally-compact, well-filtered, hereditarily-paracompact, has-countable-dispersion-set]
 conclusion: alpha-3
 status: lean
 lean: TopologyByExample.Alpha.CapturesLimits.selection_paracompact
 lean_proof: >-
-  (@TopologyByExample.Alpha.CapturesLimits.selection_paracompact X t h1 h2 h4 (.inr (.inr (.inr h3)))).1
+  (@TopologyByExample.Alpha.CapturesLimits.selection_paracompact X t h1 h2 h3 (.inr (.inr (.inr h4)))).1
 ---
 ## Statement
 
 Every [locally compact](../properties/locally-compact.md)
-[hereditarily paracompact](../properties/hereditarily-paracompact.md)
 [well-filtered](../properties/well-filtered.md)
+[hereditarily paracompact](../properties/hereditarily-paracompact.md)
 space with a [countable dispersion set](../properties/has-countable-dispersion-set.md)
 has [$\alpha_3$](../properties/alpha-3.md).
 

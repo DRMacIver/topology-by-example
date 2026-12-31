@@ -1,5 +1,5 @@
 ---
-name: 'Countably compact dense subspaces of dyadic compacta when $\mathfrak p>\aleph_1$'
+name: 'Separable countably compact dense subspaces of countable tightness fill dyadic compacta when $\mathfrak p>\aleph_1$'
 kind: general
 concerns:
   properties: [dyadic, countably-compact, countable-tightness, separable, metrizable]

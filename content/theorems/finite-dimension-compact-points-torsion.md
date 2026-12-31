@@ -1,5 +1,5 @@
 ---
-name: Path homotopies and torsion under compactness of point closures
+name: 'Torsion-free fundamental groups from local path homotopies and compact point closures'
 kind: general
 concerns: {properties: [finite-dimensional, meta-lindelof, aspherical, compact, torsion-free-fundamental-group]}
 status: lean

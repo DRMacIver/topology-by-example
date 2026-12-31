@@ -1,5 +1,5 @@
 ---
-name: 'The height of the $G_\delta$ modification'
+name: 'Repeatedly deleting relative $G_\delta$ points exhausts a $T_1$ space of dimension at most $d$ in $d+1$ steps'
 kind: general
 concerns: {properties: [finite-dimensional, t1, almost-hereditarily-lindelof, gdelta-points]}
 status: lean
@@ -14,11 +14,6 @@ and every subspace is
 Let $A_0,A_1,\ldots$ be subsets of $X$ such that for every
 $x\in A_{n+1}$, every $G_\delta$ set containing $x$ meets
 $A_n\setminus\{x\}$. Then $A_{d+1}=\varnothing$.
-
-In particular, making the $G_\delta$ sets a basis gives a scattered space
-of height at most $d+1$. Every nonempty subset has a relative
-[$G_\delta$ point](../properties/gdelta-points.md), since otherwise
-the constant sequence of that subset would violate the bound.
 
 ## Proof
 
@@ -46,3 +41,10 @@ open expansions with empty intersection. Indeed, cover $X$ by the $d+2$
 open sets each omitting just the other $d+1$ points. Shrink this cover
 to one of multiplicity at most $d+1$. Each point must stay in the only
 member containing it, a contradiction. $\blacksquare$
+
+In particular every nonempty $E\subseteq X$ has a relative
+[$G_\delta$ point](../properties/gdelta-points.md), that is, a point $x$
+with $E\cap G=\{x\}$ for some $G_\delta$ set $G$. Otherwise the constant
+sequence $A_n=E$ would satisfy the hypothesis, giving $E=\varnothing$.
+Moreover, starting with $X$ and repeatedly deleting all the relative
+$G_\delta$ points leaves nothing after $d+1$ steps.

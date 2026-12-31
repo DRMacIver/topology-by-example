@@ -1,5 +1,5 @@
 ---
-name: Density in finite-dimensional spaces of countable spread under PFA
+name: 'Under PFA finite-dimensional $R_0$ spaces of countable spread have density at most $\mathfrak c$'
 kind: implication
 hypotheses: [r0, finite-dimensional, countable-spread]
 conclusion: density-at-most-c

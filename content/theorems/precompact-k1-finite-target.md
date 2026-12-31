@@ -1,5 +1,5 @@
 ---
-name: Compact families of homomorphisms from precompact groups to finite groups
+name: 'Continuous homomorphisms from a precompact $k_1$-group to a finite group form an anticompact space'
 kind: general
 concerns:
   properties: [admits-topological-group-structure, k1-space, finite, discrete, anticompact]

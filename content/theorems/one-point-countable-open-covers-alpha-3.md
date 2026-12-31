@@ -8,7 +8,8 @@ lean: TopologyByExample.Alpha.three_onePoint_of_open_covers
 ---
 ## Statement
 
-Suppose $X$ is [locally relatively compact](../properties/locally-relatively-compact.md)
+Suppose $X$ is [locally relatively
+compact](../properties/locally-relatively-compact.md)
 and has [$\alpha_3$](../properties/alpha-3.md). Assume that for each
 [ultrafilter](../glossary/filter-and-ultrafilter.md) $p$ on $X$ containing
 a countable set and having no limit, there is a countable open cover of $X$
@@ -34,7 +35,7 @@ $X\setminus B_j$ would belong to the original filter. The set
 $$
 A=\bigcup_j(S_{n_j}\cap B_j)
 $$
-meets infinitely many rows in infinite sets. Each closed compact subset
+meets infinitely many of the $S_n$ in infinite sets. Each closed compact subset
 of $X$ misses all sufficiently late $B_j$ by compactness and meets each
-of the finitely many earlier rows in only finitely many points.
+of the finitely many earlier $S_{n_j}$ in only finitely many points.
 Thus $A$ converges to $\infty$. $\blacksquare$

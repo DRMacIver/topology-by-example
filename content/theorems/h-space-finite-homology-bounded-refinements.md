@@ -11,8 +11,8 @@ Suppose $X$ is a [path connected](../properties/path-connected.md),
 [semilocally contractible](../properties/semilocally-contractible.md)
 [H-space](../properties/h-space.md). Suppose there is a positive integer
 $b$ with the following property. For each finite family of singular
-simplices of the same dimension and each open neighbourhood assignment
-$(W_x)_{x\in X}$, there are finitely many open sets covering their images,
+simplices of the same dimension and each choice of open neighbourhoods $W_x$ of the points $x\in X$,
+there are finitely many open sets covering the images of the simplices,
 each contained in some $W_x$, with no point in more than $b$ of them.
 
 Over every field $k$ the total singular homology of $X$ is finite

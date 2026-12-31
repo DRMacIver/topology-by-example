@@ -101,6 +101,7 @@ structure Chain (D : Setup X) where
 
 namespace Chain
 
+/-- The empty chain of depth zero is a condition. -/
 instance : Nonempty (D.Chain) :=
   ⟨⟨∅, finite_empty, fun _ h ↦ h.elim, fun _ h ↦ h.elim, 0⟩⟩
 
@@ -144,6 +145,7 @@ theorem ext_trans {p r s : D.Chain} (h : p.extendsChain r) (g : r.extendsChain s
   · exact h.2.2 M he hn N hN hl n hk
   exact g.2.2 M hm he N (h.1 hN) hl n (hk.trans_le h.2.1)
 
+/-- Conditions are ordered by extension of chains and increase of depth. -/
 instance : Preorder D.Chain where
   le := extendsChain
   le_refl p := ⟨Subset.rfl, le_rfl, fun _ h hn ↦ (hn h).elim⟩

@@ -24,8 +24,9 @@ lift a countable open neighbourhood in the given subspace.
 
 *Converging sets.* The weak base restricts to $V$ by intersecting its
 members with $V$, since $V$ is open. The
-[weak base test for countable $cs^*$-character](weak-base-countable-cluster-points.md)
-applies in $V$. The same family at $x$ works in $X$, since every
+[weak base criterion](weak-base-countable-cluster-points.md) applies in
+$V$ and gives a countable family of sets witnessing convergence to $x$.
+The same family at $x$ works in $X$, since every
 infinite set converging to $x$ has all but finitely many points in $V$.
 Now use the [consequence of $\alpha_4$](alpha-4-countable-cs-star-no-separation.md).
 

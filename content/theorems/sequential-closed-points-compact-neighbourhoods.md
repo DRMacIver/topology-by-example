@@ -21,12 +21,21 @@ Two distinct closed points form a closed discrete set and hence
 have disjoint open neighbourhoods. Thus the closed points form a
 Hausdorff subspace and each $x$ has a unique closed specialisation $r(x)$.
 
-For $x_n\to x$, restrict to the compact convergent sequence with
-its limit, mapping the terms to $x_n$ and the limit to $x$.
-The [closed-specialisation argument for sequential images](compact-closures-of-sequential-images.md)
-shows that $r(x_n)\to r(x)$. In that argument one separates a
-closed point from a closed discrete set missing it, which is possible
-here by adjoining the point to the set and using collectionwise
-Hausdorffness. Sequentiality now makes $r$ continuous. Apply the
+We show that $x_n\to x$ implies $r(x_n)\to r(x)$. Otherwise, after
+passing to a subsequence, some open neighbourhood $O$ of $r(x)$ contains
+no $r(x_n)$. Put $D=\{r(x_n):n\in\mathbb N\}$. Let $q\ne r(x)$ be a
+closed point and take disjoint open neighbourhoods $G$ of $r(x)$ and
+$H$ of $q$. Then $x\in G$, so $x_n\in G$ for all large $n$. For these
+$n$ we have $x_n\notin H$ and hence $r(x_n)\notin H$. Thus every closed
+point has an open neighbourhood containing only finitely many points of
+$D$, which is $O$ in the case of $r(x)$. Any $y\in X$ belongs to every
+neighbourhood of $r(y)$, so the same holds at $y$. As the points of $D$
+are closed, $D$ is closed and discrete, and so is $D\cup\{r(x)\}$.
+
+Expand $D\cup\{r(x)\}$ to pairwise disjoint open neighbourhoods. The one
+at $r(x)$ contains $x$ and hence some $x_n$. The one at $r(x_n)$ also
+contains $x_n$, a contradiction.
+
+Sequentiality now makes $r$ continuous. Apply the
 [closed-point retraction criterion](closed-point-retractions-compact-neighbourhoods.md).
 $\blacksquare$

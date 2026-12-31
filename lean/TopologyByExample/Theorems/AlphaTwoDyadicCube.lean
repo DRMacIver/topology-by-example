@@ -34,6 +34,7 @@ universe u
 
 variable {X I : Type u} [TopologicalSpace X] {f : (I → Bool) → X}
 
+/-- The coordinates on which the value of `f` depends. -/
 private def essential (f : (I → Bool) → X) : Set I :=
   {i | ∃ x y, (∀ j, j ≠ i → x j = y j) ∧ f x ≠ f y}
 

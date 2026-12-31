@@ -1,5 +1,5 @@
 ---
-name: 'Local relative compactness from diagonal selection and covering conditions'
+name: 'Local relative compactness of collectionwise Hausdorff W-spaces from $\alpha_4$ at infinity and covering conditions'
 kind: transfer
 operator: one-point-compactification
 clauses:

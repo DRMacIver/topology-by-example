@@ -61,7 +61,7 @@ The third condition therefore gives $P$ at the corner. The first two
 make the rows a witness against $Q$. The fourth condition makes the
 [countable power Fréchet–Urysohn](results/power.md).
 
-When [the tower number equals the continuum](../../axioms/tower-number-continuum.md),
+When [the pseudo-intersection number equals the continuum](../../axioms/pseudo-intersection-number-continuum.md),
 [tests exist](results/tests.md) for every such choice of $P,Q,\mathcal I$.
 The four examples use the same ideals as the original matrix spaces.
 Their families of tests include the extra requirement on countable powers.

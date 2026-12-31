@@ -1,5 +1,5 @@
 ---
-name: 'A finite bound on simultaneous limits in coherent $T_1$ spaces'
+name: 'Coherent $T_1$ spaces with a finite bound on simultaneous limits have unique sequential limits'
 kind: general
 concerns:
   properties: [t1, coherent, unique-sequential-limits]
@@ -9,9 +9,8 @@ lean: TopologyByExample.WeakLimits.Bounded.unique
 ## Statement
 
 Let $X$ be a [coherent](../properties/coherent.md)
-[$T_1$](../properties/t1.md) space. Suppose there is a finite bound
-on the number of points to which any one infinite subset converges,
-in the sense that each neighbourhood of the point misses only finitely
+[$T_1$](../properties/t1.md) space. Suppose there is a natural number $m$ such that no
+infinite subset converges to $m$ distinct points, in the sense that each neighbourhood of the point misses only finitely
 many members of the subset. Then $X$ has
 [unique sequential limits](../properties/unique-sequential-limits.md).
 

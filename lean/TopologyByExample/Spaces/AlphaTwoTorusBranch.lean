@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Theorems.AlphaTwoTorusTest
 public import TopologyByExample.Spaces.AlphaTwoTorusExamples
+public import TopologyByExample.Spaces.AlphaTwoTorusLarge
+public import TopologyByExample.Spaces.AlphaTwoTorusCompact
 public import TopologyByExample.Spaces.AlphaTwoTree
 public import TopologyByExample.Spaces.AlphaRoot
 public import TopologyByExample.Theorems.AlphaProductsTestSpace

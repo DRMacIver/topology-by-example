@@ -1,5 +1,5 @@
 ---
-name: 'Pseudonormality and the W-game for T₀ spaces of countable dimension'
+name: 'Countably paracompact collectionwise Hausdorff W-spaces that are T₀ spaces of countable dimension are pseudonormal'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, countably-paracompact, t0, countable-dimensional]
 conclusion: pseudonormal
@@ -22,5 +22,5 @@ then $X$ is [pseudonormal](../properties/pseudonormal.md).
 
 Countable paracompactness gives
 [countable metacompactness](countably-paracompact-implies-countably-metacompact.md).
-The dimension bound gives [closed specialisations](t0-countably-metacompact-countable-dimensional-closed-point.md).
+Countable dimension gives [closed specialisations](t0-countably-metacompact-countable-dimensional-closed-point.md).
 Apply the [pseudonormality criterion](w-space-collectionwise-hausdorff-pseudonormal-test.md). $\blacksquare$

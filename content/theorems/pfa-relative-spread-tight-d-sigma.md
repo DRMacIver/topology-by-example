@@ -1,5 +1,5 @@
 ---
-name: 'From σ-relative compactness to σ-compactness in finite dimension under PFA (countable tightness and the D-space property)'
+name: 'Under $\mathsf{PFA}$ and $\mathfrak c=\aleph_2$, σ-relatively compact finite-dimensional $k$-Menger D-spaces of countable tightness are σ-compact'
 kind: implication
 hypotheses: [finite-dimensional, countable-tightness, van-douwen-d-space, k-menger, sigma-relatively-compact]
 conclusion: sigma-compact

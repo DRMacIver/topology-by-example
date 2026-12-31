@@ -1,5 +1,5 @@
 ---
-name: 'Radiality and fan tightness at infinity from a point-countable cover'
+name: 'Radiality and fan tightness pass to the one-point compactification of a locally relatively compact meta-Lindelöf space'
 kind: transfer
 operator: one-point-compactification
 clauses:

@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LabelledClosed.Point
-  module: TopologyByExample.Spaces.LabelledClosedSets
+  module: TopologyByExample.Spaces.AlphaProductsNoethClosed
 forms:
   subject: the space of labelled closed sets
 ---
@@ -33,6 +33,7 @@ These sets include $\mathbb N$ and are closed under finite intersections.
 
 ## Description
 
+This [$T_1$](t1.md) space is [hyperconnected](hyperconnected.md).
 Every discrete subspace is [finite](no-infinite-discrete-subspace.md).
 The space is [strongly Fréchet–Urysohn](strongly-frechet-urysohn.md)
 but [fails $\alpha_3$](alpha-3.md) at $0$.

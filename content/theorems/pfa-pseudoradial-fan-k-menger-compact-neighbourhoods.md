@@ -18,5 +18,5 @@ is [weakly locally compact](../properties/weakly-locally-compact.md).
 
 ## Proof
 
-Apply the [compact neighbourhood theorem](bisequential-compact-neighbourhoods.md)
-using pseudoradiality at each point. $\blacksquare$
+This is the case of pseudoradial spaces in the
+[compact neighbourhood theorem](bisequential-compact-neighbourhoods.md). $\blacksquare$

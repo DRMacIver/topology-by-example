@@ -10,8 +10,8 @@ lean: TopologyByExample.FanTightness.irreducible_subset
 Let $X$ be [pseudoradial](../properties/pseudoradial.md) and
 [hereditarily Lindelöf](../properties/hereditarily-lindelof.md) with
 [countable fan tightness](../properties/countable-fan-tightness.md).
-Suppose $A\subseteq X$ is sequentially closed and
-$x\in\overline A\setminus A$. Then some irreducible $B\subseteq A$
+Suppose $A\subseteq X$ is [sequentially closed](../properties/sequential.md) and
+$x\in\overline A\setminus A$. Then some [irreducible](../glossary/irreducible-closed-set.md) $B\subseteq A$
 has $x\in\overline B$.
 
 ## Proof

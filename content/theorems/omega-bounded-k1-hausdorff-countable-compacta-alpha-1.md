@@ -1,12 +1,12 @@
 ---
 name: '$\alpha_1$ in $\omega$-bounded $k_1$-Hausdorff spaces with only countable compact sets'
 kind: implication
-hypotheses: [omega-bounded, compact-sets-countable, k1-hausdorff]
+hypotheses: [k1-hausdorff, omega-bounded, compact-sets-countable]
 conclusion: alpha-1
 status: lean
 lean: TopologyByExample.Alpha.omega_countable
 lean_proof: >-
-  (@TopologyByExample.Alpha.omega_countable X t (.inr h3) h1 h2).1
+  (@TopologyByExample.Alpha.omega_countable X t (.inr h1) h2 h3).1
 ---
 ## Statement
 

@@ -1,5 +1,5 @@
 ---
-name: A cardinal bound from finite dimension and countable spread under PFA
+name: 'Under PFA finite-dimensional $T_1$ spaces of countable spread have cardinality at most $\mathfrak c$'
 kind: implication
 hypotheses: [t1, finite-dimensional, countable-spread]
 conclusion: cardinality-at-most-c

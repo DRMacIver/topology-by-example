@@ -1,5 +1,5 @@
 ---
-name: 'Compact sets in weakly first countable hereditarily realcompact scattered spaces'
+name: 'Countable compact subsets in weakly first countable hereditarily realcompact scattered spaces'
 kind: implication
 hypotheses: [weakly-first-countable, scattered, hereditarily-realcompact]
 conclusion: compact-sets-countable

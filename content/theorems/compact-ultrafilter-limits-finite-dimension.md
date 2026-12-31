@@ -1,5 +1,5 @@
 ---
-name: 'Isolating filter limits in finite dimension'
+name: 'Compact neighbourhoods isolate filter limits in locally compact finite-dimensional $R_0$ spaces'
 kind: general
 concerns:
   properties: [r0, finite-dimensional, locally-compact]

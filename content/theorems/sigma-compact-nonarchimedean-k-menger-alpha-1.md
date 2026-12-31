@@ -1,5 +1,5 @@
 ---
-name: 'The $k$-Menger property upgrades $\alpha_4$ in $\sigma$-compact nonarchimedean groups'
+name: 'σ-compact nonarchimedean $k$-Menger groups with $\alpha_4$ have $\alpha_1$'
 kind: general
 concerns:
   properties: [admits-topological-group-structure, t2, sigma-compact, k-menger, alpha-4, alpha-1]

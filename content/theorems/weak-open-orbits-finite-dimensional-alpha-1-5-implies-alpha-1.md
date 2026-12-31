@@ -22,7 +22,7 @@ Then [$\alpha_{1.5}$](../properties/alpha-1-5.md) implies
 
 The Kolmogorov quotient $Q$ of $X$ is [$T_1$](kolmogorov-quotient-r0.md).
 The quotient [retains finite dimension](kolmogorov-quotient-finite-dimensional.md).
-Hence it has a [finite bound on simultaneous limits](finite-dimension-simultaneous-limits.md).
+Hence it has a [finite bound on simultaneous limits](t-half-dimension-limits.md).
 
 Fix an orbit $O$. Each indistinguishability class meeting $O$
 lies inside it since $O$ is open. Homeomorphisms carrying one point
@@ -38,7 +38,7 @@ gives $\alpha_1$ in $O$.
 sets with $O$. This gives a weak base since $O$ is open and the
 original sets at each of its points eventually lie in $O$.
 Thus the Kolmogorov quotient of $O$ is
-[weakly first countable](weak-base-finite-quotient.md). It identifies
+[weakly first countable](weak-first-countable-finite-quotient.md). It identifies
 with the open subspace of $Q$ corresponding to $O$ and inherits
 the bound on simultaneous limits. For its weak base the
 [simultaneous limits lemma](weak-base-many-limits.md) shows that each

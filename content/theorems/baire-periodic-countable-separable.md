@@ -53,4 +53,4 @@ Take $k$ to be the order of $g$. Thus $V$ meets $D_p$, as required.
 
 All the conditions together still form a countable family. Their
 intersection is dense by the Baire property and is contained in
-the closure of the countable union of the sets $D_p$.
+the closure of the countable union of the sets $D_p$. $\blacksquare$

@@ -1,5 +1,5 @@
 ---
-name: 'First countability from fan tightness and compact neighbourhoods'
+name: 'First countability from countable fan tightness in weakly locally compact, weakly first countable, weakly σ-discrete $T_{1/2}$ spaces'
 kind: implication
 hypotheses: [weakly-first-countable, weakly-sigma-discrete, weakly-locally-compact, t-half, countable-fan-tightness]
 conclusion: first-countable

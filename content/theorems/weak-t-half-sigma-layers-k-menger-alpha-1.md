@@ -1,5 +1,5 @@
 ---
-name: '$\alpha_1$ from $\alpha_4$ and $k$-Menger selections'
+name: '$\alpha_1$ from $\alpha_4$ in $k$-Menger, weakly first countable, weakly σ-discrete $T_{1/2}$ spaces'
 kind: implication
 hypotheses: [weakly-first-countable, weakly-sigma-discrete, k-menger, t-half, alpha-4]
 conclusion: alpha-1

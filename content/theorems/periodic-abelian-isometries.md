@@ -1,5 +1,5 @@
 ---
-name: Periodic isometries with finitely many dense orbits
+name: 'A compact connected pseudometric vanishes under a periodic abelian isometric action with finitely many orbits, all dense'
 kind: general
 concerns: {properties: [compact, connected, finitely-many-orbits, torsion-homeomorphism-group, abelian-homeomorphism-group]}
 status: lean

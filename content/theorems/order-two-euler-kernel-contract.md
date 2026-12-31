@@ -1,5 +1,5 @@
 ---
-name: Commutativity at Euler characteristic zero in van Douwen D-spaces of dimension at most one under semilocal contractibility
+name: Abelian fundamental groups at Euler characteristic zero in van Douwen D-spaces of dimension at most one under semilocal contractibility
 kind: implication
 hypotheses: [dim-at-most-one, semilocally-contractible, van-douwen-d-space, path-connected, aspherical, euler-characteristic-zero, finitely-generated-fundamental-group]
 conclusion: abelian-fundamental-group

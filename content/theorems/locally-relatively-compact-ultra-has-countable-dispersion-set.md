@@ -22,7 +22,8 @@ then $X$ is [ultraparacompact](../properties/ultraparacompact.md).
 ## Proof
 
 At most one point in each indistinguishability class lies outside
-the dispersion set. Two such points would form a connected pair.
+the dispersion set, since two such points would form a connected pair.
+Hence each class is countable.
 Thus the [Kolmogorov quotient is pseudonormal](kolmogorov-quotient-pseudonormal.md).
 It is $T_0$ and [locally relatively compact](kolmogorov-quotient-locally-relatively-compact.md).
 It retains [strong zero-dimensionality](kolmogorov-quotient-strongly-zero-dimensional.md)

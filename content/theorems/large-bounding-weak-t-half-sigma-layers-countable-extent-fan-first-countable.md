@@ -1,5 +1,5 @@
 ---
-name: 'First countability from fan tightness and countable extent when $\mathfrak b>\aleph_1$'
+name: 'First countability from countable fan tightness in weakly first countable, weakly σ-discrete $T_{1/2}$ spaces of countable extent when $\mathfrak b>\aleph_1$'
 kind: implication
 hypotheses: [weakly-first-countable, weakly-sigma-discrete, countable-extent, t-half, countable-fan-tightness]
 conclusion: first-countable

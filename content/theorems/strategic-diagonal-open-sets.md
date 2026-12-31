@@ -1,5 +1,5 @@
 ---
-name: Counting open sets by trees of finite selections
+name: 'Strategically Menger spaces with a $G_\delta$-diagonal have at most $\mathfrak c$ open sets'
 kind: general
 concerns: {properties: [strategically-menger, gdelta-diagonal, weight-at-most-c]}
 status: lean

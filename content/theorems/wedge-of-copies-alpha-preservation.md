@@ -21,10 +21,12 @@ lean_proof: >-
 ## Statement
 
 Suppose $X$ is nonempty and [$T_1$](../properties/t1.md).
-If $X$ and $L$ both have $\alpha_k$ for $k=1,2,3$, then the
-[wedge of copies](../operators/wedge-of-copies.md) $X\bowtie L$
-has $\alpha_k$. If one factor has $\alpha_3$ and the other has
-$\alpha_4$, the wedge has $\alpha_4$.
+If both $X$ and $L$ have [$\alpha_1$](../properties/alpha-1.md),
+then so does the [wedge of copies](../operators/wedge-of-copies.md)
+$X\bowtie L$. The same holds for [$\alpha_2$](../properties/alpha-2.md)
+and for [$\alpha_3$](../properties/alpha-3.md).
+If one of $X$ and $L$ has $\alpha_3$ and the other has
+[$\alpha_4$](../properties/alpha-4.md), the wedge has $\alpha_4$.
 
 ## Proof
 

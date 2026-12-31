@@ -1,5 +1,5 @@
 ---
-name: 'Pseudonormality and the W-game for T₀ spaces with a countable dispersion set'
+name: 'Countably paracompact collectionwise Hausdorff W-spaces that are T₀ spaces with a countable dispersion set are pseudonormal'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, countably-paracompact, t0, has-countable-dispersion-set]
 conclusion: pseudonormal

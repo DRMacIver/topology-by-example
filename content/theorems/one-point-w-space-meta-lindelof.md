@@ -1,5 +1,5 @@
 ---
-name: 'The W-game on the one-point compactification'
+name: 'When the one-point compactification is a W-space'
 kind: transfer
 operator: one-point-compactification
 clauses:

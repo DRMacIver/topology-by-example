@@ -14,8 +14,7 @@ For any two of [$\alpha_1$](../properties/alpha-1.md),
 their implication holds in all spaces if it holds on the
 [one-point compactifications](../operators/one-point-compactification.md)
 of all [Ψ-spaces](../families/psi-spaces/index.md) of almost disjoint
-families on $\mathbb N$. These are separable compact Hausdorff spaces
-of Cantor–Bendixson rank at most three.
+families on $\mathbb N$.
 
 ## Proof
 
@@ -36,9 +35,10 @@ detects [convergence to infinity](compact-psi-convergence.md). The
 [injection test](alpha-injection-test.md) identifies all five local
 properties at $x$ with those at $\infty$. The other points of the
 compactification are first countable, so this is a counterexample.
+$\blacksquare$
 
-The basic branches are compact open sets and distinct tips separate
+These compactifications are separable compact Hausdorff spaces of
+Cantor–Bendixson rank at most three. The basic branches are compact open sets and distinct tips separate
 by deleting their finite overlap. Hence the Ψ-space is locally compact
 Hausdorff. The natural points are countable and dense there, and adding
-$\infty$ keeps the space separable. Removing isolated points leaves at
-most the tips and $\infty$, then at most $\infty$. $\blacksquare$
+$\infty$ keeps the space separable. Removing isolated points leaves at most the tips and $\infty$, then at most $\infty$.

@@ -34,6 +34,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
   {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
   {e F D C : ZFSet.{u}}
 
+/-- If X is a sequence of tests, some set of codes in V meets every test and satisfies P at α. -/
 private def Request (V : Set ZFSet.{u}) [TransitiveModel V] (e : ZFSet.{u})
     (P : ZFSet.{u} → ZFSet.{u} → Prop) (X α : ZFSet.{u}) : Prop :=
   Sequence ZFSet.omega ZFSet.omega e X →

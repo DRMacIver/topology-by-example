@@ -1,5 +1,5 @@
 ---
-name: Rational acyclicity and first homology in R₀ spaces of dimension at most one under simply connected neighbourhoods
+name: Rationally acyclic, weakly locally simply connected R₀ spaces of dimension at most one have trivial first homology
 kind: implication
 hypotheses: [dim-at-most-one, weakly-locally-simply-connected, r0, rationally-acyclic]
 conclusion: trivial-first-homology

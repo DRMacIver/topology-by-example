@@ -1,5 +1,5 @@
 ---
-name: Compact tests from fixed points and fan tightness in finite dimension
+name: 'Pseudoradial hereditarily Lindelöf finite-dimensional spaces with the fixed point property and countable fan tightness are $k_1$-spaces'
 kind: implication
 hypotheses: [pseudoradial, hereditarily-lindelof, finite-dimensional, fixed-point-property, countable-fan-tightness]
 conclusion: k1-space

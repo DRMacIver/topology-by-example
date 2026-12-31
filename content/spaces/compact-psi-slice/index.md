@@ -27,8 +27,8 @@ Its [compactification](../../theorems/one-point-compactification-compact.md)
 is therefore [Hausdorff](../../theorems/one-point-compactification-t2.md).
 It is [Fréchet–Urysohn](frechet-urysohn.md)
 and has [$\alpha_4$](alpha-4.md), but [fails $\alpha_3$](alpha-3.md).
-The two selection properties differ
-[only at $\infty$](../../theorems/compact-psi-alpha-correspondence.md).
+Every other point has a countable neighbourhood base, so the failure
+occurs at $\infty$.
 
 The natural numbers are dense. Each
 [basic neighbourhood of a tip](../../families/psi-spaces/index.md)

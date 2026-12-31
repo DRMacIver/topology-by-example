@@ -1,5 +1,5 @@
 ---
-name: Rational acyclicity and first homology in submetacompact spaces of dimension at most one under semilocal contractibility
+name: Rationally acyclic, semilocally contractible submetacompact spaces of dimension at most one have trivial first homology
 kind: implication
 hypotheses: [dim-at-most-one, semilocally-contractible, submetacompact, rationally-acyclic]
 conclusion: trivial-first-homology
@@ -17,10 +17,14 @@ then it has [trivial first homology](../properties/trivial-first-homology.md).
 
 ## Proof
 
-Submetacompactness gives
-[compact point closures](t0-submetacompact-nonempty-implies-has-closed-point.md).
-It passes to closed subspaces, so each closed countably compact
-subset is [compact](countably-compact-submetacompact-implies-compact.md).
+Point closures are compact. Indeed, add $X\setminus\overline{\{x\}}$
+to a cover of $\overline{\{x\}}$ by open sets of $X$. By submetacompactness
+there is an open refinement with only finitely many members containing $x$.
+These cover $\overline{\{x\}}$, since every open set meeting the closure
+contains $x$.
+
+Submetacompactness passes to closed subspaces, so each closed countably
+compact subset is [compact](countably-compact-submetacompact-implies-compact.md).
 
 Each point has an open neighbourhood whose inclusion into $X$ is
 nullhomotopic. Thus any loop there contracts freely in $X$, so its

@@ -1,5 +1,5 @@
 ---
-name: 'Pseudonormality and the W-game for meta-Lindelöf T₀ spaces'
+name: 'Countably paracompact collectionwise Hausdorff W-spaces that are meta-Lindelöf T₀ spaces are pseudonormal'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, countably-paracompact, t0, meta-lindelof]
 conclusion: pseudonormal

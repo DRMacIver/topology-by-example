@@ -1,5 +1,5 @@
 ---
-name: 'The five $\alpha$-properties at infinity over an $\omega$-bounded space'
+name: 'The five $\alpha$-properties pass to the one-point compactification of an $\omega$-bounded space'
 kind: transfer
 operator: one-point-compactification
 clauses:

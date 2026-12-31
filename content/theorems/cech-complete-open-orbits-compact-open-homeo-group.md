@@ -1,5 +1,5 @@
 ---
-name: 'The compact-open homeomorphism group on Čech-complete spaces with open orbits and commuting homeomorphisms'
+name: 'The compact-open homeomorphism group is a topological group on Čech-complete spaces with open orbits and commuting homeomorphisms'
 kind: implication
 hypotheses: [open-orbits, abelian-homeomorphism-group, cech-complete]
 conclusion: compact-open-homeo-group

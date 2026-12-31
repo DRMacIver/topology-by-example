@@ -14,9 +14,6 @@ There exists a
 [matrix space with incompatible diagonals](../families/paired-alpha-matrices/index.md)
 $X$ whose countable power has
 [countable strong fan tightness](../properties/countable-strong-fan-tightness.md).
-The family gives [$\alpha_4$ on $X$](../families/paired-alpha-matrices/values/alpha-4.md)
-and a [nonsequential](../families/paired-alpha-matrices/results/nonsequential-power.md)
-power [failing $\alpha_4$](../families/paired-alpha-matrices/results/power.md).
 
 ## Proof
 
@@ -133,3 +130,8 @@ finite feasibility in each row. By joint approximation the selected
 points have $z$ in their closure. They come from distinct rows, so
 we can finish by choosing arbitrarily in each unused row.
 $\blacksquare$
+
+Every such $X$ has [$\alpha_4$](../families/paired-alpha-matrices/values/alpha-4.md),
+while its countable power is
+[not sequential](../families/paired-alpha-matrices/results/nonsequential-power.md)
+and [fails $\alpha_4$](../families/paired-alpha-matrices/results/power.md).

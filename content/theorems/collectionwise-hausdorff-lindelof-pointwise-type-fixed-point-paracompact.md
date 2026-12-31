@@ -1,5 +1,5 @@
 ---
-name: 'Paracompactness from pointwise countable type and the fixed-point property'
+name: 'Paracompactness of Lindelöf collectionwise Hausdorff spaces of pointwise countable type with the fixed-point property'
 kind: implication
 hypotheses: [collectionwise-hausdorff, lindelof, fixed-point-property, pointwise-countable-type]
 conclusion: paracompact

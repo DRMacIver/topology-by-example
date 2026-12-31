@@ -1,5 +1,5 @@
 ---
-name: 'Realcompactness after adjoining one point'
+name: 'A Tychonoff space is realcompact if it has a realcompact open subspace omitting at most one point'
 kind: general
 concerns:
   properties: [realcompact, tychonoff-space]

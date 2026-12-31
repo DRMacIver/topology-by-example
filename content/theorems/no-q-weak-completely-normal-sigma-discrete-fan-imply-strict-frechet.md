@@ -1,5 +1,5 @@
 ---
-name: 'Strict Fréchet selection on discrete layers without uncountable $Q$-sets'
+name: 'Strict Fréchet selection from countable fan tightness on weakly first countable completely normal σ-discrete spaces when every $Q$-set is countable'
 kind: implication
 hypotheses: [weakly-first-countable, completely-normal, sigma-discrete, countable-fan-tightness]
 conclusion: strictly-frechet-urysohn

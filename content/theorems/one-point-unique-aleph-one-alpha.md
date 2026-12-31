@@ -48,5 +48,5 @@ A compact subset is sequentially compact whether it is
 [countable](compact-countable-implies-sequentially-compact.md)
 or has [cardinality $\aleph_1$](compact-aleph-one-sequentially-compact.md).
 By the [sequential compactness test](one-point-alpha-sequential-compact-test.md)
-each row converging to $\infty$ meets every compact subset of $X$
+each countably infinite set converging to $\infty$ meets every compact subset of $X$
 finitely. Apply the [compact-finiteness test](one-point-alpha-compact-finite-test.md). $\blacksquare$

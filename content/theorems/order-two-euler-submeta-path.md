@@ -1,5 +1,5 @@
 ---
-name: Commutativity at Euler characteristic zero in submetacompact spaces of dimension at most one under local path connectedness
+name: Abelian fundamental groups at Euler characteristic zero in submetacompact spaces of dimension at most one under local path connectedness
 kind: implication
 hypotheses: [dim-at-most-one, locally-path-connected, semilocally-simply-connected, submetacompact, path-connected, aspherical, euler-characteristic-zero, finitely-generated-fundamental-group]
 conclusion: abelian-fundamental-group
@@ -21,9 +21,12 @@ then $X$ has [abelian fundamental groups](../properties/abelian-fundamental-grou
 
 ## Proof
 
-Submetacompactness gives
-[compact point closures](t0-submetacompact-nonempty-implies-has-closed-point.md).
-It passes to closed subspaces, so each closed countably compact
+Every point $x$ has compact closure. Indeed, given a cover of
+$\overline{\{x\}}$ by open sets of $X$, adjoin the complement of the
+closure. By submetacompactness the resulting cover of $X$ has an open
+refinement with only finitely many members containing $x$. Every member
+meeting $\overline{\{x\}}$ contains $x$, so these finitely many cover it.
+Submetacompactness passes to closed subspaces, so each closed countably compact
 subset is [compact](countably-compact-submetacompact-implies-compact.md).
 
 Take a path connected open neighbourhood in which all loops based

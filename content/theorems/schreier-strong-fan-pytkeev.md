@@ -1,5 +1,5 @@
 ---
-name: Strong fan tightness and the Pytkeev property in the Laver model
+name: T₁ spaces of countable strong fan tightness have the Pytkeev property under the selection principles for Schreier sets
 kind: implication
 hypotheses: [t1, countable-strong-fan-tightness]
 conclusion: pytkeev
@@ -27,9 +27,9 @@ This is a proper ideal containing the finite sets. Call a set outside
 $J$ positive. Every sequence of positive sets has a selector with
 positive range, by strong fan tightness.
 
-Suppose the Pytkeev conclusion fails for $A,x$. Then $J$ is
-$\omega$-hitting. Indeed, given infinite sets $Y_n\subseteq\mathbb N$,
-use all the sets $\{x_i:i\in Y_n,\ i>m\}$ as candidates. Some open
+Suppose the Pytkeev conclusion fails for $A,x$. Then $J$ is *$\omega$-hitting*. That is, for any infinite sets
+$Y_n\subseteq\mathbb N$, $n\in\mathbb N$, some member of $J$ meets every
+$Y_n$ in an infinite set. Indeed, use all the sets $\{x_i:i\in Y_n,\ i>m\}$ as candidates. Some open
 neighbourhood $U$ of $x$ contains none of these sets. Thus
 $\{i:x_i\notin U\}\in J$ meets every $Y_n$ infinitely often.
 
@@ -81,4 +81,4 @@ $$
 Subsets of blocks are blocks. A single $H(B,f)$ meets all these tests.
 Take $m$ beyond the exceptions to $f\le r$. Each intersection obtained
 for this $m$ is fast for $f$, so it lies in $B$. Hence an entire block
-of each $V_n$ lies in $B\cup(\mathbb N\setminus S)$, as required.
+of each $V_n$ lies in $B\cup(\mathbb N\setminus S)$, as required. $\blacksquare$ $\blacksquare$

@@ -1,5 +1,5 @@
 ---
-name: 'Core-compactness and the W-game for countably metacompact T₀ spaces of countable dimension'
+name: 'Core-compact collectionwise Hausdorff W-spaces that are countably metacompact T₀ spaces of countable dimension are locally relatively compact'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, core-compact, t0, countably-metacompact, countable-dimensional]
 conclusion: locally-relatively-compact
@@ -21,5 +21,5 @@ then $X$ is [locally relatively compact](../properties/locally-relatively-compac
 
 ## Proof
 
-The dimension bound gives [closed specialisations](t0-countably-metacompact-countable-dimensional-closed-point.md).
+Countable dimension gives [closed specialisations](t0-countably-metacompact-countable-dimensional-closed-point.md).
 Apply the [core-compactness criterion](w-space-collectionwise-hausdorff-core-test.md). $\blacksquare$

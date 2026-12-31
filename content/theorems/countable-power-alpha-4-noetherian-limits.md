@@ -1,5 +1,5 @@
 ---
-name: Finitely many sequences suffice in Noetherian spaces with a countable power test
+name: 'Finitely many sequences reach the closure of a countable set in a Noetherian space whose countable power has $\alpha_4$'
 kind: general
 concerns:
   properties: [alpha-4, noetherian, frechet-urysohn]

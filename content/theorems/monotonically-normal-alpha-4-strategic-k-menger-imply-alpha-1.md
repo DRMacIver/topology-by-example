@@ -1,5 +1,5 @@
 ---
-name: 'The $k$-Menger game and $\alpha_1$ in monotonically normal spaces'
+name: 'Monotonically normal strategically $k$-Menger spaces with $\alpha_4$ have $\alpha_1$'
 kind: implication
 hypotheses: [monotonically-normal, alpha-4, strategically-k-menger]
 conclusion: alpha-1

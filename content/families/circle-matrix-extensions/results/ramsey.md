@@ -1,5 +1,5 @@
 ---
-name: Ramsey selection in the extension
+name: 'The extension is Ramsey exactly when the input is'
 order: 3
 status: lean
 lean: TopologyByExample.Alpha.Torus.Branch.ramsey

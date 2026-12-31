@@ -1,5 +1,5 @@
 ---
-name: A countable intersection property for cozero sets in pseudocompact spaces
+name: 'In a pseudocompact space, countably many cozero sets that meet every nonempty cozero set have an intersection that does so too'
 kind: general
 concerns: {properties: [pseudocompact, cozero-complemented, baire]}
 status: lean

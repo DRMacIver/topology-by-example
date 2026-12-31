@@ -64,6 +64,7 @@ theorem Block.finite (a : Block) : a.val.Finite := by
   exact finite_coe_iff.mp (mk_lt_aleph0_iff.mp
     ((a.property i hi).trans_lt natCast_lt_aleph0))
 
+/-- The points i for which the test W has a block contained in {i}. -/
 private def singles (W : Set Block) : Set ℕ :=
   {i | ∃ a ∈ W, a.val ⊆ {i}}
 

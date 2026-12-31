@@ -1,5 +1,5 @@
 ---
-name: 'A weight bound for weakly Lindelöf $\alpha_4$ groups of pointwise countable type'
+name: 'Weakly Lindelöf $\alpha_4$ groups of pointwise countable type have weight at most the continuum'
 kind: implication
 hypotheses: [admits-topological-group-structure, weakly-lindelof, alpha-4, pointwise-countable-type]
 conclusion: weight-at-most-c

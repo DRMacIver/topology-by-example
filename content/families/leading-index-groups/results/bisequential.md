@@ -1,5 +1,5 @@
 ---
-name: Lifting bisequentiality
+name: 'Bisequential labels give a bisequential group'
 order: 5
 when: [bisequential]
 status: lean

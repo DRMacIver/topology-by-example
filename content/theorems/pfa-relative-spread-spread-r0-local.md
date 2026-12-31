@@ -1,5 +1,5 @@
 ---
-name: 'From core-compactness to compact neighbourhoods in finite dimension under PFA (countable spread and $R_0$)'
+name: 'Under $\mathsf{PFA}$, core-compact finite-dimensional $k$-Menger $R_0$ spaces of countable spread are weakly locally compact'
 kind: implication
 hypotheses: [finite-dimensional, countable-spread, r0, k-menger, core-compact]
 conclusion: weakly-locally-compact

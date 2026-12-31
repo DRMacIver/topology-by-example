@@ -37,8 +37,11 @@ def tests (b : ℕ) : Set (Set D) :=
 /-- A copy of the matrix with the topology of a particular side. -/
 def Side (_P : Supports I) (_b : ℕ) := D
 
+/-- The matrix topology given by the tests on this side. -/
 instance (b : ℕ) : TopologicalSpace (Side P b) := grid (tests P b)
+/-- Each side has countably many cells. -/
 instance (b : ℕ) : Countable (Side P b) := inferInstanceAs (Countable D)
+/-- Deleting a single cell from an open set leaves it open. -/
 instance (b : ℕ) : T1Space (Side P b) where
   t1 := fun {x} ↦ isOpen_compl_iff.mp fun _ _ _ ↦
     (finite_singleton x).subset fun _ h ↦ not_not.mp h.2

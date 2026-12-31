@@ -13,8 +13,7 @@ lean_proof: >-
 Every [weakly first countable](../properties/weakly-first-countable.md)
 [finite-dimensional](../properties/finite-dimensional.md)
 [$T_{1/2}$](../properties/t-half.md)
-[Fréchet–Urysohn](../properties/frechet-urysohn.md) space has
-[first countability](../properties/first-countable.md).
+[Fréchet–Urysohn](../properties/frechet-urysohn.md) space is [first countable](../properties/first-countable.md).
 
 ## Proof
 

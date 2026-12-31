@@ -1,5 +1,5 @@
 ---
-name: Compact tests from $R_0$ and fan tightness in finite dimension
+name: 'Pseudoradial hereditarily Lindelöf finite-dimensional $R_0$ spaces with countable fan tightness are $k_1$-spaces'
 kind: implication
 hypotheses: [pseudoradial, hereditarily-lindelof, finite-dimensional, r0, countable-fan-tightness]
 conclusion: k1-space

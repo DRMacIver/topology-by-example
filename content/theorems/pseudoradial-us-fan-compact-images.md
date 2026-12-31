@@ -1,5 +1,5 @@
 ---
-name: Closed images of first countable compacta by fan tightness
+name: 'Compact sets in first countable spaces have closed images in pseudoradial spaces with unique sequential limits and countable fan tightness'
 kind: general
 concerns: {properties: [pseudoradial, unique-sequential-limits, countable-fan-tightness, first-countable, compact]}
 status: lean
@@ -18,8 +18,10 @@ then $f[K]$ is closed in $X$ for every [compact](../properties/compact.md) subse
 First, every countable compact subset $L$ of $X$ is
 [sequentially compact](pseudoradial-us-countably-compact-subsets.md).
 A sequence in $L$ converging in $X$ therefore has a subsequence converging in $L$,
-so its limit belongs to $L$. This makes $L$ closed by pseudoradiality, since
-a well-order on a countable subset of $L$ has a countable cofinal sequence.
+so its limit belongs to $L$. This makes $L$ closed by pseudoradiality. Indeed, a transfinite sequence in
+the countable set $L$ either takes one value cofinally often or has a cofinal
+subsequence of order type $\omega$. In the first case the constant sequence at
+that value has the same limit, so in both cases the limit belongs to $L$.
 
 Suppose $z\in\overline{f[K]}$. The sets $K\cap f^{-1}[U]$, for neighbourhoods $U$
 of $z$, have the finite intersection property. By compactness there is a point

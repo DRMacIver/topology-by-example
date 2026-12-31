@@ -8,7 +8,10 @@ lean: TopologyByExample.Alpha.of_local_coordinate
 ---
 ## Statement
 
-Fix $k\in\{1,2,3,4\}$ and suppose $Y$ has $\alpha_k$. For each
+Let $\alpha_k$ be one of the properties [$\alpha_1$](../properties/alpha-1.md),
+[$\alpha_2$](../properties/alpha-2.md), [$\alpha_3$](../properties/alpha-3.md)
+and [$\alpha_4$](../properties/alpha-4.md),
+and suppose $Y$ has it. For each
 $x\in X$, suppose there are a continuous map $f:X\to Y$ and
 decreasing neighbourhoods $B_n$ of $x$ such that each neighbourhood
 of $x$ contains $B_n\cap f^{-1}(U)$ for some $n$ and some
@@ -29,7 +32,7 @@ of $f(x)$. Include all points of the rows with unavoidable values.
 For every other value its fibre meets each row finitely, by continuity
 and convergence.
 
-For [$\alpha_1$](../properties/alpha-1.md), take a countable set $C$
+For $\alpha_1$, take a countable set $C$
 containing almost all of each image $f[T_i]$ such that
 $C\setminus U$ is finite for every neighbourhood $U$ of $f(x)$.
 Apply $\alpha_1$ to the infinite images, repeating them if necessary.
@@ -40,9 +43,7 @@ Only finitely many avoidable values were lost in that row, hence only
 finitely many points. Each $C\setminus U$ is finite, and each of
 these values contributes points from only finitely many rows.
 
-For [$\alpha_2$](../properties/alpha-2.md),
-[$\alpha_3$](../properties/alpha-3.md) or
-[$\alpha_4$](../properties/alpha-4.md), each row with finite image
+For $\alpha_2$, $\alpha_3$ or $\alpha_4$, each row with finite image
 already contributes infinitely many points with unavoidable values.
 If only finitely many rows have infinite image, include those rows
 in full. Otherwise thin each infinite image to an infinite set so

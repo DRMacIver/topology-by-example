@@ -1,5 +1,5 @@
 ---
-name: 'The countable single-point blow-up and $\alpha_{1.5}$'
+name: 'The countable single-point blow-up has $\alpha_{1.5}$ exactly when the space does'
 kind: transfer
 operator: single-point-countable-blowup
 rule: iff-all

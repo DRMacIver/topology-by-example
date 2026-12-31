@@ -1,5 +1,5 @@
 ---
-name: σ-compactness in finite-dimensional $k$-Menger spaces with $G_\delta$ points
+name: 'σ-compactness of finite-dimensional σ-relatively compact $k$-Menger spaces with $G_\delta$ points'
 kind: implication
 hypotheses: [finite-dimensional, sigma-relatively-compact, k-menger, gdelta-points]
 conclusion: sigma-compact

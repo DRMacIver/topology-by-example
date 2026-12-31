@@ -8,13 +8,12 @@ lean: TopologyByExample.SubmetaCover.of_discrete
 ---
 ## Statement
 
-Let $X$ be [submetacompact](../properties/submetacompact.md). Call certain sets
-*good*, with every subset of a good set good. Suppose that whenever a discrete
-family of nonempty closed sets has each member contained in a good open set,
-its union is covered by countably many good open sets. Then every closed set
-covered by good open sets is covered by countably many good open sets.
-
-The countable cover may use any good open sets.
+Let $X$ be [submetacompact](../properties/submetacompact.md). Fix a class
+of subsets of $X$, called *good*, that contains every subset of each of
+its members. Suppose that whenever a discrete family of nonempty closed
+sets has each member contained in a good open set, its union is covered
+by countably many good open sets. Then every closed set covered by good
+open sets is covered by countably many good open sets.
 
 ## Proof
 

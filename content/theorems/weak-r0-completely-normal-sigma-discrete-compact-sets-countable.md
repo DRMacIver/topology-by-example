@@ -1,5 +1,5 @@
 ---
-name: 'Compact sets in weakly first countable completely normal $R_0$ σ-discrete spaces'
+name: 'Countable compact subsets in weakly first countable completely normal $R_0$ σ-discrete spaces'
 kind: implication
 hypotheses: [weakly-first-countable, r0, completely-normal, sigma-discrete]
 conclusion: compact-sets-countable

@@ -1,5 +1,5 @@
 ---
-name: Convergence at the tip
+name: 'A set converges to the tip exactly when its trace is small'
 status: lean
 lean: TopologyByExample.Alpha.Rothberger.System.converges_iff
 order: 3

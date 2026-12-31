@@ -1,5 +1,5 @@
 ---
-name: 'The $G_\delta$ property for countably paracompact weak Hausdorff spaces'
+name: 'The $G_\delta$ property for countably paracompact weak Hausdorff spaces with countable fan tightness and a σ-locally finite network'
 kind: implication
 hypotheses: [weak-hausdorff, countable-fan-tightness, countably-paracompact, sigma-locally-finite-network]
 conclusion: gdelta-space

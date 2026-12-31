@@ -10,7 +10,8 @@ lean: TopologyByExample.Alpha.NormalLimits.capture
 
 Let $X$ be [locally compact](../properties/locally-compact.md) and
 [completely normal](../properties/completely-normal.md), and suppose
-the generic points in each singleton closure form a relative $G_\delta$.
+the generic points of each singleton closure, that is, the points with
+the same closure as the singleton, form a relative $G_\delta$.
 For each $x$ and each [ultrafilter](../glossary/filter-and-ultrafilter.md) $p$
 converging to $x$ there are decreasing compact sets $K_n\in p$ such
 that for every open neighbourhood $U$ of $x$, some $K_n$ contains

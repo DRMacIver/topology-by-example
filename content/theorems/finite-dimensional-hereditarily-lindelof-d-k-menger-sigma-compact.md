@@ -1,5 +1,5 @@
 ---
-name: σ-compactness from the D-space property and compact sets of limits
+name: 'σ-compactness of finite-dimensional hereditarily Lindelöf $k$-Menger D-spaces that are σ-relatively compact'
 kind: implication
 hypotheses: [finite-dimensional, hereditarily-lindelof, sigma-relatively-compact, van-douwen-d-space, k-menger]
 conclusion: sigma-compact

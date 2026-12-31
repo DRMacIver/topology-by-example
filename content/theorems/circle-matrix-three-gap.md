@@ -5,7 +5,7 @@ concerns:
   properties: [alpha-2, alpha-3, countable, admits-topological-group-structure, connected, pseudocompact]
 status: lean
 axioms: [pseudo-intersection-number-continuum]
-lean: TopologyByExample.Alpha.Torus.three_gap
+lean: TopologyByExample.Alpha.Torus.three_gap_extension
 ---
 ## Statement
 

@@ -9,7 +9,8 @@ lean: TopologyByExample.LaverMasks.Principles.groupable_of_hurewicz
 ---
 ## Statement
 
-Assume the [selection principle for finite intersections](../axioms/laver-intersections.md).
+Assume the
+[selection principles for finite intersections and Schreier sets](../axioms/laver-intersections.md).
 Every [Hurewicz](../properties/hurewicz.md)
 [ω-Lindelöf](../properties/omega-lindelof.md) space has the
 [groupable ω-subcover property](../properties/omega-choose-groupable.md).

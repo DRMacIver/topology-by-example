@@ -12,7 +12,8 @@ Suppose a group $G$ embeds as a topological group in a product
 of at most $\mathfrak c$ circles. It embeds as a closed subgroup
 of a [connected](../properties/connected.md)
 [pseudocompact](../properties/pseudocompact.md) subgroup $H$ of
-$K\times K$ for $K=\mathbb T^{\omega_1\times\mathbb R}$.
+$K\times K$, where $K=\mathbb T^{\omega_1\times\mathbb R}$ and
+$\mathbb T=\mathbb R/\mathbb Z$.
 The groups $G$ and $H$ agree on all five
 [$\alpha$ properties](alpha-sequentially-open-copies.md) and on
 the [Ramsey property](bisequential-ramsey.md).

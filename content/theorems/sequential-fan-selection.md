@@ -1,5 +1,5 @@
 ---
-name: 'Reaching a prescribed limit by finite selections'
+name: 'Sequences with a prescribed limit in sequential $T_1$ spaces of countable fan tightness'
 kind: general
 concerns:
   properties: [countable-fan-tightness, sequential, frechet-urysohn, t1]
@@ -17,8 +17,7 @@ $$
 x\in\overline{A\cap V_n}\quad\text{for every }n,\qquad
 \bigcap_n\overline{V_n}=\{x\}.
 $$
-Then a sequence in $A$ converges to $x$. The sets $V_n$ need not
-be neighbourhoods.
+Then a sequence in $A$ converges to $x$.
 
 ## Proof
 

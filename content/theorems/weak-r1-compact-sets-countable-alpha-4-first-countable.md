@@ -23,5 +23,6 @@ by disjoint neighbourhoods are exactly the points indistinguishable from $x$. Th
 form a compact set since any open set containing $x$ contains them all.
 Hence this set is countable.
 The [weak base criterion](weak-base-countable-cluster-points.md)
-now gives countable $cs^*$-character. Apply the
-[selection theorem for $\alpha_4$ and countable $cs^*$-character](alpha-4-countable-cs-star-no-separation.md). $\blacksquare$
+now gives each point a countable family of sets witnessing convergence
+to it. Apply the
+[selection theorem for $\alpha_4$ and such families](alpha-4-countable-cs-star-no-separation.md). $\blacksquare$

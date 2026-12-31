@@ -1,5 +1,5 @@
 ---
-name: 'The $\alpha_4$ property for ultrametrizable targets'
+name: '$\alpha_4$ implies $\alpha_2$ in pointwise function spaces with ultrametrizable target'
 kind: transfer
 operator: pointwise-function-space
 clauses:

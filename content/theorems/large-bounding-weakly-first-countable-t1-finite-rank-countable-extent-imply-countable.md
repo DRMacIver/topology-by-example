@@ -1,5 +1,5 @@
 ---
-name: 'Countable extent and weak first countability in finite rank when $\mathfrak b>\aleph_1$'
+name: 'Countability of weakly first countable $T_1$ spaces of finite rank and countable extent when $\mathfrak b>\aleph_1$'
 kind: implication
 hypotheses: [weakly-first-countable, t1, finite-cantor-bendixson-rank, countable-extent]
 conclusion: countable

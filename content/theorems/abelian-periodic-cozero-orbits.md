@@ -1,5 +1,5 @@
 ---
-name: Orbits meeting every nonempty cozero set
+name: 'Orbits of commuting periodic homeomorphisms meet every nonempty cozero set in connected Lindelöf pseudocompact spaces with finitely many orbits'
 kind: general
 concerns: {properties: [lindelof, pseudocompact, connected, abelian-homeomorphism-group, torsion-homeomorphism-group, finitely-many-orbits]}
 status: lean

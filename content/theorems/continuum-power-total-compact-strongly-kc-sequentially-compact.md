@@ -17,7 +17,8 @@ Every [totally countably compact](../properties/totally-countably-compact.md)
 
 ## Proof
 
-Since $\aleph_1\le\mathfrak t$, we have
+The [tower number](../axioms/tower-number-aleph-one.md) $\mathfrak t$
+is at least $\aleph_1$, so
 $\mathfrak c<2^{\aleph_1}\le2^{\mathfrak t}$.
 Pass to a subsequence lying in a compact set. The strongly KC property
 is hereditary, so the [strongly KC selection theorem](strongly-kc-power-gap-selection.md)

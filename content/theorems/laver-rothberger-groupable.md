@@ -9,7 +9,8 @@ lean: TopologyByExample.LaverMasks.Principles.groupable
 ---
 ## Statement
 
-Assume the [joint selection principles](../axioms/laver-intersections.md).
+Assume the
+[selection principles for finite intersections and Schreier sets](../axioms/laver-intersections.md).
 Every [Rothberger](../properties/rothberger.md)
 [ω-Lindelöf](../properties/omega-lindelof.md) space has the
 [groupable ω-subcover property](../properties/omega-choose-groupable.md).

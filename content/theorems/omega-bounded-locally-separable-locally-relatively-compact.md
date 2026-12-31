@@ -1,5 +1,5 @@
 ---
-name: 'Closed compact neighbourhoods in locally separable $\omega$-bounded spaces'
+name: 'Locally separable $\omega$-bounded spaces are locally relatively compact'
 kind: implication
 hypotheses: [locally-separable, omega-bounded]
 conclusion: locally-relatively-compact

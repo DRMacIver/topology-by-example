@@ -1,5 +1,5 @@
 ---
-name: 'Counting scattered compact sets by Fréchet selection'
+name: 'Countability of scattered compact sets from Fréchet selection'
 kind: general
 concerns:
   properties: [weakly-first-countable, scattered, t2, frechet-urysohn, compact-sets-countable]

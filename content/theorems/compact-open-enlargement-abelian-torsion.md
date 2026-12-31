@@ -1,5 +1,5 @@
 ---
-name: 'Compact open enlargements in abelian torsion groups'
+name: 'Compact identity neighbourhoods in abelian torsion groups lie in compact open sets'
 kind: general
 concerns:
   properties: [admits-topological-group-structure, compact, weakly-locally-compact]

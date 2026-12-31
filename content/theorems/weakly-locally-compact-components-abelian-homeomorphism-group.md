@@ -1,5 +1,5 @@
 ---
-name: 'Separation with open components under an abelian homeomorphism group in weakly locally compact pseudonormal spaces'
+name: 'Collectionwise Hausdorffness of weakly locally compact pseudonormal strongly zero-dimensional spaces with open components and an abelian homeomorphism group'
 kind: implication
 hypotheses: [pseudonormal, abelian-homeomorphism-group, strongly-zero-dimensional, open-components, weakly-locally-compact]
 conclusion: collectionwise-hausdorff

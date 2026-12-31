@@ -96,6 +96,16 @@ theorem sigma_of_exceptions {E : Set X} (he : E.Countable)
   obtain ⟨V, hv, hf, hs⟩ := (hw n).2 U hu.2.1 hc
   exact ⟨V, hv, hf, fun _ hx ↦ hx _ ⟨isOpen_sUnion fun _ he ↦ hu.2.1 _ (hv he), hs⟩⟩
 
+/-- The controlling sets are relatively compact, and countably many exceptional
+points are allowed when they are used to cover the space. -/
+theorem relative_sigma :
+    (∃ D : ℕ → Set X, (∀ K : Set X, IsCompact (closure K) → ∃ n, K ⊆ D n) ∧
+      ∀ n, WayBelowOpen (D n) univ) ∧
+    ∀ E : Set X, E.Countable →
+      (∀ x : X, ∃ p ∈ closure ({x} : Set X), IsCompact (closure {p}) ∨ p ∈ E) →
+        SigmaRelative X :=
+  ⟨relative_stages, fun _ he h ↦ sigma_of_exceptions he h⟩
+
 /-- Saturating the relatively compact sets covers every point having a
 specialisation with compact closure. -/
 theorem sigma_of_stages

@@ -1,5 +1,5 @@
 ---
-name: 'Involutions on Čech-complete spaces with open orbits'
+name: 'Commuting homeomorphisms of Čech-complete spaces with open orbits are involutions'
 kind: general
 concerns:
   properties: [cech-complete, abelian-homeomorphism-group, open-orbits, torsion-homeomorphism-group]

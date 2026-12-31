@@ -1,5 +1,5 @@
 ---
-name: Sequentiality under hereditary paracompactness for well-filtered $R_0$-spaces
+name: 'Sequentiality of hereditarily paracompact compactly generated well-filtered $R_0$ spaces'
 kind: implication
 hypotheses: [hereditarily-paracompact, k2-space, well-filtered, r0]
 conclusion: sequential

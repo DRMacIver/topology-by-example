@@ -21,7 +21,7 @@ and the other has [$\alpha_3$](../properties/alpha-3.md).
 
 Let $X$ be the core-compact factor.
 For a point $x$ in an open set $U$ of $X$ choose a
-neighbourhood $V\ll U$. Every sequence in $V$ clusters in $U$.
+neighbourhood [$V\ll U$](../glossary/way-below-relation.md). Every sequence in $V$ clusters in $U$.
 Otherwise the open sets containing only finitely many terms would
 cover $U$, and finitely many would cover $V$. Use the constant
 sequence $V_n=V$ in the

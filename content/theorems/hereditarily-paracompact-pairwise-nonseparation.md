@@ -12,8 +12,6 @@ Let $X$ be [hereditarily paracompact](../properties/hereditarily-paracompact.md)
 and $A\subseteq X$. If no two points of $A$ have disjoint neighbourhoods
 in $X$, then $A$ is a [Noetherian](../properties/noetherian.md) subspace.
 
-In particular the set of limits of any proper filter on $X$ is Noetherian.
-
 ## Proof
 
 The hypothesis passes to subsets of $A$, so it suffices to prove
@@ -28,7 +26,8 @@ and adjoin $Z\setminus A$ to each member. Take a locally finite open
 refinement in $Z$. Fix $a\in A$ and a neighbourhood of $a$ meeting only
 finitely many members of the refinement. Every member that meets $A$
 must meet this neighbourhood. The corresponding finitely many original
-open sets therefore cover $A$.
+open sets therefore cover $A$. $\blacksquare$
 
-Two neighbourhoods of limits of the same proper filter belong to the
-filter, so they meet. $\blacksquare$
+In particular the set of limits of any proper filter on $X$ is
+Noetherian. Indeed, neighbourhoods of two limits both belong to the
+filter, so they meet.

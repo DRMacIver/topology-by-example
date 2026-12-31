@@ -1,5 +1,5 @@
 ---
-name: 'The five $\alpha$-properties in strategically $k$-Menger groups'
+name: 'The five $\alpha$-properties coincide in strategically $k$-Menger groups'
 kind: general
 concerns:
   properties: [admits-topological-group-structure, t2, strategically-k-menger, alpha-1, alpha-1-5, alpha-2, alpha-3, alpha-4]

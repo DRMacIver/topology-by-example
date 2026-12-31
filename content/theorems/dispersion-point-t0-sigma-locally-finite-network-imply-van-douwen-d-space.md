@@ -1,5 +1,5 @@
 ---
-name: 'A dispersion point and a σ-locally finite network in a T₀ space give the D-space property'
+name: 'T₀ spaces with a dispersion point and a σ-locally finite network are D-spaces'
 kind: implication
 hypotheses: [t0, has-dispersion-point, sigma-locally-finite-network]
 conclusion: van-douwen-d-space

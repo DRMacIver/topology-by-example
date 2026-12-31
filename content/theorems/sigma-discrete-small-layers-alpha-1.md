@@ -1,5 +1,5 @@
 ---
-name: 'Small discrete subspaces and $\alpha_1$'
+name: '$\alpha_1$ from discrete subspaces smaller than $\mathfrak b$ in $\sigma$-discrete Hausdorff spaces'
 kind: general
 concerns:
   properties: [t2, sigma-discrete, alpha-1]

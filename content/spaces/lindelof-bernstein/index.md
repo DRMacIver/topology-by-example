@@ -21,12 +21,14 @@ complements of countable relatively closed subsets of $B$.
 ## Description
 
 A subset of $B$ has $\infty$ in its closure precisely when its
-closure in $B$ is uncountable. Thus a countable dense subset of $B$
-approaches $\infty$ in the sense of closure. In contrast, the point
+closure in $B$ is uncountable. Thus $\infty$ lies in the closure of every
+dense subset of $B$, including the countable ones. In contrast, the point
 $\infty$ is isolated in each compact subspace containing it, since the
 [trace on $B$ is compact](../../theorems/one-point-lindelof-extension-compact-trace.md)
 and [countable](../bernstein-set/compact-sets-countable.md).
 
 The space is [pseudoradial with countable tightness](../../theorems/lindelof-bernstein-tightness.md)
-and has a countable $k$-network. It fails both compact coherence and
-countable fan tightness.
+and has a [countable $k$-network](../../properties/countable-k-network.md).
+By the same theorem it is neither
+[compactly coherent](../../properties/k1-space.md) nor of
+[countable fan tightness](../../properties/countable-fan-tightness.md).

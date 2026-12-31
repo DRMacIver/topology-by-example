@@ -1,5 +1,5 @@
 ---
-name: 'Separation in projectively Rothberger F-spaces under a countable homeomorphism group in core-compact pseudonormal spaces'
+name: 'Collectionwise Hausdorffness of core-compact pseudonormal projectively Rothberger F-spaces with a countable homeomorphism group'
 kind: implication
 hypotheses: [pseudonormal, countable-homeomorphism-group, f-space, projectively-rothberger, core-compact]
 conclusion: collectionwise-hausdorff

@@ -1,5 +1,5 @@
 ---
-name: 'First countability in core-compact weakly σ-discrete $T_{1/2}$ spaces'
+name: 'First countability from weak first countability in core-compact weakly σ-discrete $T_{1/2}$ spaces'
 kind: implication
 hypotheses: [weakly-first-countable, weakly-sigma-discrete, core-compact, t-half]
 conclusion: first-countable
@@ -18,7 +18,9 @@ Every [weakly first countable](../properties/weakly-first-countable.md),
 
 The [nonisolated points](weak-base-on-closed-nonisolated-subspace.md)
 form a closed $T_1$ subspace $Y$ retaining weak first countability
-and weak σ-discreteness. Given $y\in Y\cap U$ for $U$ open
+and weak σ-discreteness. Write $V\ll U$ when $V\subseteq U$ and every
+open cover of $U$ has a finite subfamily covering $V$. Given
+$y\in Y\cap U$ for $U$ open
 in $X$, take an open $V$ with $y\in V\ll U$. Then
 $Y\cap V\ll Y\cap U$ in $Y$, since an open cover of $Y\cap U$ lifts
 to one of $U$ by adjoining $X\setminus Y$ to each lift. Thus $Y$ is

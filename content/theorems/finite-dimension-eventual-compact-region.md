@@ -15,6 +15,8 @@ and compact point closures. Suppose $X$ is a
 [$k_1$-space](../properties/k1-space.md) or
 [pseudoradial](../properties/pseudoradial.md).
 
+A *$k$-cover* of $X$ is a family of proper open subsets such that every
+compact subset of $X$ lies in a member of the family.
 Suppose that from every sequence of $k$-covers one can select finitely
 many members at each round so that every compact set is contained in a
 selected member at every sufficiently late round. Then every nonempty

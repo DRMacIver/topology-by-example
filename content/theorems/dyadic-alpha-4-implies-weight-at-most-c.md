@@ -17,6 +17,4 @@ Every [dyadic](../properties/dyadic.md) space satisfying
 
 The [weight criterion](dyadic-alpha-weight-criterion.md) bounds the
 weight strictly below $\mathfrak b$, and
-[$\mathfrak b\le\mathfrak c$](bounding-number-bounds.md). In particular,
-the space is [separable](dyadic-weight-at-most-c-implies-separable.md).
-$\blacksquare$
+[$\mathfrak b\le\mathfrak c$](bounding-number-bounds.md). $\blacksquare$

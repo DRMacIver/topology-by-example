@@ -19,9 +19,12 @@ then its [Euler characteristic vanishes](../properties/euler-characteristic-zero
 
 ## Proof
 
-Submetacompactness gives
-[compact point closures](t0-submetacompact-nonempty-implies-has-closed-point.md).
-It passes to closed subspaces, so each closed countably compact
+Every point $x$ has compact closure. Indeed, given a cover of
+$\overline{\{x\}}$ by open sets of $X$, adjoin the complement of the
+closure. By submetacompactness the resulting cover of $X$ has an open
+refinement with only finitely many members containing $x$. Every member
+meeting $\overline{\{x\}}$ contains $x$, so these finitely many cover it.
+Submetacompactness passes to closed subspaces, so each closed countably compact
 subset is [compact](countably-compact-submetacompact-implies-compact.md).
 
 These conditions give the [bound on adherence](dimension-one-bounded-core.md)

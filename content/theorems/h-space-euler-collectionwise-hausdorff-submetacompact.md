@@ -22,8 +22,8 @@ then its [Euler characteristic vanishes](../properties/euler-characteristic-zero
 
 ## Proof
 
-[Submetacompactness makes singleton closures compact](t0-submetacompact-nonempty-implies-has-closed-point.md).
-Each therefore contains a closed point by the $T_0$ assumption.
+In a $T_0$ submetacompact space
+[every point specialises to a closed point](t0-submetacompact-nonempty-implies-has-closed-point.md).
 
 Adjoin a closed point to a closed discrete set missing it. The
 result is still closed discrete. Expand its points to pairwise

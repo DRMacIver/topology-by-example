@@ -1,5 +1,5 @@
 ---
-name: 'Counting distinguishable points in $G_\delta$ Lindelöf Σ-spaces'
+name: '$G_\delta$ Lindelöf Σ-spaces have at most continuum many classes of indistinguishable points'
 kind: general
 concerns:
   properties: [lindelof-sigma, gdelta-space, cardinality-at-most-c]

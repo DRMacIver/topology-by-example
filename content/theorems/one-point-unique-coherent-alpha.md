@@ -44,7 +44,7 @@ passes from $X$ to $X^*$.
 
 ## Proof
 
-Let a countably infinite row $S$ converge to $\infty$, and let $K$
+Let a countably infinite set $S$ converge to $\infty$, and let $K$
 be compact in $X$. The set $S\cup\{\infty\}$ is compact, since a
 member of an open cover containing $\infty$ leaves only finitely many
 points uncovered. The space $X^*$ is [$T_1$](unique-sequential-limits-implies-t1.md),

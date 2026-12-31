@@ -1,5 +1,5 @@
 ---
-name: 'Size of $G_\delta$ Lindelöf Σ-spaces with a torsion homeomorphism group'
+name: '$G_\delta$ Lindelöf Σ-spaces with a torsion homeomorphism group have size at most the continuum'
 kind: implication
 hypotheses: [gdelta-space, torsion-homeomorphism-group, lindelof-sigma]
 conclusion: cardinality-at-most-c

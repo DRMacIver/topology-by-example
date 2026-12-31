@@ -1,12 +1,12 @@
 ---
 name: 'Strict Fréchet selection in $\omega$-bounded $R_1$ spaces with only countable compact sets and countable tightness'
 kind: implication
-hypotheses: [omega-bounded, compact-sets-countable, r1, countable-tightness]
+hypotheses: [r1, omega-bounded, compact-sets-countable, countable-tightness]
 conclusion: strictly-frechet-urysohn
 status: lean
 lean: TopologyByExample.Alpha.omega_countable
 lean_proof: >-
-  (@TopologyByExample.Alpha.omega_countable X t (.inl h3) h1 h2).2 h4
+  (@TopologyByExample.Alpha.omega_countable X t (.inl h1) h2 h3).2 h4
 ---
 ## Statement
 

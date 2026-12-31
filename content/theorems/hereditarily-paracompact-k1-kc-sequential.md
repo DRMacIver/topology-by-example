@@ -15,6 +15,6 @@ is [sequential](../properties/sequential.md).
 ## Proof
 
 Let $A$ be sequentially closed. Its intersection with each compact
-subspace $C$ is [compact](hereditarily-paracompact-compact-intersections.md),
+subspace $C$ is [compact](hereditary-compact-tests-sequences.md),
 hence closed by the KC property. In particular it is closed in $C$.
 The $k_1$ test now shows that $A$ is closed. $\blacksquare$

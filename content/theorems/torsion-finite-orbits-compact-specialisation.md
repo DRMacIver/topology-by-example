@@ -1,5 +1,5 @@
 ---
-name: 'Compact singleton closures in the specialisation preorder under finite orbit height'
+name: 'Specialisation to points with compact closure under a torsion homeomorphism group with finitely many orbits'
 kind: general
 concerns:
   properties: [torsion-homeomorphism-group, finitely-many-orbits, compact]

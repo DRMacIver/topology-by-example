@@ -1,5 +1,5 @@
 ---
-name: Closed refinements in dimension at most one
+name: 'Subparacompactness of countably metacompact, almost hereditarily Lindelöf, Lindelöf $R_0$ spaces of dimension at most one'
 kind: implication
 hypotheses: [r0, dim-at-most-one, almost-hereditarily-lindelof, lindelof, countably-metacompact]
 conclusion: subparacompact
@@ -46,4 +46,6 @@ of the original cover.
 
 For each closed piece in turn, keep one original member containing it
 and subtract the piece from all the other members. This open refinement
-has order one throughout the piece.
+of the original cover has exactly one member at each point of the piece.
+Every point of $X$ lies in some piece, so the countably many refinements
+obtained in this way show that $X$ is subparacompact. $\blacksquare$

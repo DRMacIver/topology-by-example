@@ -1,5 +1,5 @@
 ---
-name: 'Paracompactness and the W-game for countably metacompact T₀ spaces with a countable dispersion set'
+name: 'Almost Lindelöf collectionwise Hausdorff W-spaces that are countably metacompact T₀ spaces with a countable dispersion set are paracompact'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, almost-lindelof, t0, countably-metacompact, has-countable-dispersion-set]
 conclusion: paracompact

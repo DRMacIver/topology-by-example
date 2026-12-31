@@ -101,6 +101,7 @@ abbrev Cone (t : Y) := Collapse {p : X × Y | p.2 = t}
 
 variable {X} (t : Y)
 
+/-- The height function on the cylinder with a collapsed fibre. -/
 private def height : Cone X t → Y :=
   Quotient.lift Prod.snd fun a b h ↦ by
     rcases h with rfl | ⟨ha, hb⟩
@@ -110,8 +111,10 @@ private def height : Cone X t → Y :=
 private theorem continuous_height : Continuous (height (X := X) t) :=
   continuous_quot_lift _ continuous_snd
 
+/-- The heights other than the collapsed one. -/
 private abbrev Puncture := ↥({t} : Set Y)ᶜ
 
+/-- The inclusion of the part of the cylinder off the collapsed fibre. -/
 private def liftPositive (z : X × Puncture t) : Cone X t :=
   Collapse.mk _ (z.1, z.2.val)
 

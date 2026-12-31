@@ -1,5 +1,5 @@
 ---
-name: How converging sets use the two topologies
+name: Converging sets lie almost inside the union of an order neighbourhood and a label neighbourhood
 status: lean
 lean: TopologyByExample.OrdinalPair.absorbs
 ---

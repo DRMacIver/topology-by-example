@@ -14,7 +14,8 @@ is [sequentially compact](../properties/sequentially-compact.md).
 
 ## Proof
 
-Since $\aleph_1\le\mathfrak t$, Cantor's theorem gives
+The [tower number](../axioms/tower-number-aleph-one.md) $\mathfrak t$
+is at least $\aleph_1$, so Cantor's theorem gives
 $\aleph_1<2^{\aleph_1}\le 2^{\mathfrak t}$. Apply the
 [cardinal criterion for total countable compactness](total-compact-carrier-criterion.md).
 $\blacksquare$

@@ -1,5 +1,5 @@
 ---
-name: Simply connected neighbourhoods and torsion in finite-dimensional spaces with periodic homeomorphisms and finitely many orbits
+name: Torsion-free fundamental groups from simply connected neighbourhoods in finite-dimensional spaces with periodic homeomorphisms and finitely many orbits
 kind: implication
 hypotheses: [weakly-locally-simply-connected, torsion-homeomorphism-group, finitely-many-orbits, finite-dimensional, aspherical, meta-lindelof]
 conclusion: torsion-free-fundamental-group

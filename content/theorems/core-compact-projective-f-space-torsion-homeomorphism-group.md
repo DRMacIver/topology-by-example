@@ -1,5 +1,5 @@
 ---
-name: 'Separation in projectively Rothberger F-spaces under a torsion homeomorphism group in core-compact pseudonormal spaces'
+name: 'Collectionwise Hausdorffness of core-compact pseudonormal projectively Rothberger F-spaces with a torsion homeomorphism group'
 kind: implication
 hypotheses: [pseudonormal, torsion-homeomorphism-group, f-space, projectively-rothberger, core-compact]
 conclusion: collectionwise-hausdorff
@@ -20,7 +20,7 @@ then $X$ is [collectionwise Hausdorff](../properties/collectionwise-hausdorff.md
 
 ## Proof
 
-An infinite class of indistinguishable points would admit a shift
+Each class of indistinguishable points is finite, since an infinite one would admit a shift
 of a copy of the integers, giving a homeomorphism of infinite order.
 Thus the [Kolmogorov quotient is pseudonormal](kolmogorov-quotient-pseudonormal.md).
 It is $T_0$ and [core-compact](kolmogorov-quotient-core-compact.md).

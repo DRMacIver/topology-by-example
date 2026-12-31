@@ -1,5 +1,5 @@
 ---
-name: Countably compact subsets of finite-dimensional pseudoradial $R_0$ spaces
+name: Countably compact subsets of finite-dimensional pseudoradial $R_0$ spaces are sequentially compact
 kind: general
 concerns:
   properties: [pseudoradial, finite-dimensional, r0, countably-compact, sequentially-compact]

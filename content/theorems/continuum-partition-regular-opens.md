@@ -1,5 +1,5 @@
 ---
-name: Counting regular open sets in spaces of countable spread
+name: 'At most $\mathfrak c$ regular open sets in spaces of countable spread under a partition principle'
 kind: general
 concerns: {properties: [countable-spread, semiregular, weight-at-most-c]}
 status: lean
@@ -8,6 +8,7 @@ references:
 - source: dow-juhasz-2025
   locator: 'Proposition 2.3 and Definition 4.2'
   note: 'The obstruction to a long strongly left separated sequence.'
+axioms: [continuum-partition]
 ---
 ## Statement
 
@@ -32,9 +33,14 @@ of colour zero would give an uncountable discrete subspace.
 
 Take the cofinal set $S$ from the second alternative. Assign to $x_j$
 the open neighbourhood $X\setminus\overline{V_{r(j)}}$, choosing
-$r(j)\in S$ with $j<r(j)$. By the
-[covering lemma for countable spread](r1-countable-spread-implies-density-at-most-c.md)
-there is a countable set $A$ of indices such that the assigned
+$r(j)\in S$ with $j<r(j)$. We use the following covering lemma. Given a subset $Y$ of a space of
+countable spread and an open neighbourhood $G_y$ of each $y\in Y$, there
+is a countable $C\subseteq Y$ with
+$Y\subseteq\overline C\cup\bigcup_{y\in C}G_y$. Otherwise we could choose
+points $y_\alpha\in Y$ for $\alpha<\omega_1$, each outside the closure of
+its predecessors and outside their assigned neighbourhoods. The points
+$y_\alpha$ would form an uncountable discrete subspace.
+By this lemma there is a countable set $A$ of indices such that the assigned
 neighbourhoods for $j\in A$, together with the closure of
 $\{x_j:j\in A\}$, cover the sequence.
 

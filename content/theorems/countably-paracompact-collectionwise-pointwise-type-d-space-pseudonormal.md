@@ -16,6 +16,6 @@ is [pseudonormal](../properties/pseudonormal.md).
 
 ## Proof
 
-Each point [specialises to a closed point](paracompact-collectionwise-hausdorff-van-douwen-d-space-implies-normal.md)
+Each point [specialises to a closed point](d-space-closed-subset-point.md)
 and [compact sets have compact closure](van-douwen-d-space-cwh-weak-implies-locally-relatively-compact.md).
 Apply the [pseudonormality criterion](countably-paracompact-collectionwise-pointwise-type-pseudonormal-test.md). $\blacksquare$

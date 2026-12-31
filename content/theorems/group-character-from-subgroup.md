@@ -1,5 +1,5 @@
 ---
-name: 'Character controlled by a subgroup'
+name: 'The character of a group is at most the weight of a subgroup of countable outer character'
 kind: general
 concerns:
   properties: [admits-topological-group-structure, first-countable]

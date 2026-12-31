@@ -1,5 +1,5 @@
 ---
-name: 'Paracompactness and the W-game for T₁⁄₂ spaces'
+name: 'Almost Lindelöf collectionwise Hausdorff W-spaces that are T₁⁄₂ spaces are paracompact'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, almost-lindelof, t-half]
 conclusion: paracompact

@@ -1,5 +1,5 @@
 ---
-name: 'Ramsey selection from paths in a testing target'
+name: 'A path in the target makes $\alpha_4$ give the Ramsey property in pointwise function spaces'
 kind: general
 concerns:
   properties: [alpha-4, t1, totally-path-disconnected, pseudometrizable]
@@ -9,10 +9,12 @@ lean: TopologyByExample.PointwiseFunctionSpace.ramsey_of_path
 ---
 ## Statement
 
-If $Y$ is $T_1$ and contains a path with distinct endpoints,
-then $\alpha_4$ of $C_p(X,Y)$ implies the
-[Ramsey property](bisequential-ramsey.md) of $C_p(X,Z)$ for every
-pseudometrizable space $Z$.
+Let $Y$ be a [$T_1$](../properties/t1.md) space containing a path with
+distinct endpoints. If the
+[pointwise function space](../operators/pointwise-function-space.md)
+$C_p(X,Y)$ has [$\alpha_4$](../properties/alpha-4.md), then $C_p(X,Z)$
+has the [Ramsey property](bisequential-ramsey.md) for every
+[pseudometrizable](../properties/pseudometrizable.md) space $Z$.
 
 ## Proof
 

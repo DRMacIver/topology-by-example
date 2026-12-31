@@ -1,5 +1,5 @@
 ---
-name: Predicting tables of choices
+name: 'Diamond gives a list predicting every table of choices'
 status: lean
 axioms: [diamond]
 lean: TopologyByExample.Alpha.Rothberger.exists_predictor

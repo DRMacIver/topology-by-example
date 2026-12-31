@@ -1,7 +1,7 @@
 ---
 name: Hausdorff neighbourhoods in dimension one with Gδ points
 kind: implication
-hypotheses: [dim-at-most-one, gdelta-points, locally-injectively-path-connected, semilocally-simply-connected]
+hypotheses: [dim-at-most-one, locally-injectively-path-connected, gdelta-points, semilocally-simply-connected]
 conclusion: locally-hausdorff
 status: lean
 lean: TopologyByExample.MonotoneLight.locallyHausdorff_of_gdelta

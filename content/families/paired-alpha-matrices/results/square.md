@@ -1,5 +1,5 @@
 ---
-name: 'The paired rows obstruct $\alpha_4$ in the square'
+name: 'The square fails $\alpha_4$'
 order: 1
 status: lean
 lean: TopologyByExample.Alpha.Crossed.not_four_joined_square

@@ -36,7 +36,7 @@ contains some $B_j$.
 For each $j$ choose $n_j>j$ with $S_{n_j}\cap B_j$ infinite.
 Otherwise $X\setminus B_j$ would belong to the original filter.
 The union of these intersections is countably infinite and meets
-infinitely many rows in infinite sets. Each neighbourhood contains
+infinitely many of the $S_n$ in infinite sets. Each neighbourhood contains
 all but finitely many of the intersections entirely and misses
 only finitely many points of each of the others. The union therefore
 converges to $x$. $\blacksquare$

@@ -1,5 +1,5 @@
 ---
-name: 'Locally separable semi-Hausdorff W-spaces have countable pseudocharacter'
+name: 'Locally separable semi-Hausdorff W-spaces have $G_\delta$ points'
 kind: implication
 hypotheses: [w-space, locally-separable, semi-hausdorff]
 conclusion: gdelta-points

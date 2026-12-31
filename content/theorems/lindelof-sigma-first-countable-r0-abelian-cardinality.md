@@ -1,5 +1,5 @@
 ---
-name: 'Size of first-countable R₀ Lindelöf Σ-spaces with an abelian homeomorphism group'
+name: 'First-countable R₀ Lindelöf Σ-spaces with an abelian homeomorphism group have size at most the continuum'
 kind: implication
 hypotheses: [first-countable, r0, abelian-homeomorphism-group, lindelof-sigma]
 conclusion: cardinality-at-most-c

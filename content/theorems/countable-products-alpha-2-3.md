@@ -20,25 +20,25 @@ in the product. List the coordinates as $i_0,i_1,\ldots$, allowing
 repetitions. The empty product is a singleton and needs no argument.
 
 Starting with the whole product $B_0$, construct decreasing sets $B_n$.
-At step $n$ take the infinite traces $S_j\cap B_n$. Keep every row
-index for $\alpha_2$, or infinitely many indices for $\alpha_3$.
+At step $n$ take the infinite traces $S_j\cap B_n$. Keep every index $j$ for
+$\alpha_2$, or infinitely many indices for $\alpha_3$.
 The first-coordinate step of the corresponding binary product proof
 for [$\alpha_2$](product-alpha-2.md) or
 [$\alpha_3$](product-alpha-3.md), applied to coordinate $i_n$, gives a
 subset $B_{n+1}$ of the union of these traces. For each neighbourhood
 of $x_{i_n}$ only finitely many points of $B_{n+1}$ project outside
-it. The traces on $B_{n+1}$ are still infinite for every row in the
-first case and for infinitely many rows in the second.
+it. The traces on $B_{n+1}$ are still infinite for every $j$ in the first case
+and for infinitely many $j$ in the second.
 
 For $\alpha_2$ take $j_n=n$. For $\alpha_3$ choose any $j_n\ge n$
 such that $S_{j_n}\cap B_{n+1}$ is infinite. Put
 $$
 A=\bigcup_n(S_{j_n}\cap B_{n+1}).
 $$
-This countably infinite set meets the required rows in infinite sets.
+This countably infinite set meets the required $S_j$ in infinite sets.
 To check convergence at coordinate $i_m$, the terms of the union
-with $n\ge m$ lie in $B_{m+1}$. Each earlier term lies in one
-converging row. Together they therefore give only finitely many
+with $n\ge m$ lie in $B_{m+1}$. Each earlier term lies in one of the
+converging sets $S_j$. Together they therefore give only finitely many
 exceptions to any neighbourhood condition at $i_m$. Taking finite
 intersections proves convergence in the product. $\blacksquare$
 

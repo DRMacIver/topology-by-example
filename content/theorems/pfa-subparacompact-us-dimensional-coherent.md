@@ -1,5 +1,5 @@
 ---
-name: Coherence in countable dimension under PFA
+name: 'Coherence of countable-dimensional subparacompact spaces with unique sequential limits under PFA'
 kind: implication
 hypotheses: [subparacompact, unique-sequential-limits, countable-tightness, countable-dimensional]
 conclusion: coherent

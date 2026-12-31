@@ -1,5 +1,5 @@
 ---
-name: Selection for finite intersections in the Laver model
+name: Selection principles for finite intersections and Schreier sets
 lean: TopologyByExample.LaverMasks.Principles
 consistency: Both principles hold in the extension by the countable support iteration of Laver forcing of length $\omega_2$ over a model of CH.
 references:
@@ -27,10 +27,10 @@ these hypotheses there is a function $d\colon\mathbb N\to\mathbb N$
 such that each finite intersection meets
 $D_n\cap\{j:j<d(n)\}$ for all sufficiently large $n$.
 
-We assume this together with the
+The axiom is the conjunction of this principle and the
 [selection principles for Schreier sets](schreier-principles.md).
-The [Laver model](../theorems/laver-intersections-model.md) satisfies
-both requirements. The latter fails under [CH](ch.md).
+Both hold in the [Laver model](../theorems/laver-intersections-model.md).
+The principles for Schreier sets fail under [CH](ch.md).
 
 ## Motivation
 

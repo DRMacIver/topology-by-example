@@ -1,5 +1,5 @@
 ---
-name: 'Compact neighbourhoods and local countability in finite rank'
+name: 'Weakly locally compact, weakly first countable $T_1$ spaces of finite Cantor–Bendixson rank are locally countable'
 kind: implication
 hypotheses: [weakly-first-countable, t1, finite-cantor-bendixson-rank, weakly-locally-compact]
 conclusion: locally-countable

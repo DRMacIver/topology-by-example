@@ -30,4 +30,5 @@ This space has [$\alpha_{3}$](alpha-3.md) and
 [weak first countability](../../families/focal-psi-spaces/values/weakly-first-countable.md)
 and the [Fréchet–Urysohn property](../../families/focal-psi-spaces/values/frechet-urysohn.md)
 along with [coherence](../../families/focal-psi-spaces/values/coherent.md)
-and a [focal point](../../families/focal-psi-spaces/values/has-focal-point.md).
+and a [focal point](../../families/focal-psi-spaces/values/has-focal-point.md),
+so it is [compact](../../theorems/has-focal-point-implies-compact.md).

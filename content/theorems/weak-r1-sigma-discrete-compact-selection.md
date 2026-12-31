@@ -1,5 +1,5 @@
 ---
-name: 'Counting compact sets using selection on σ-discrete compact subspaces'
+name: 'Countability of compact sets from selection on σ-discrete compact subspaces'
 kind: general
 concerns:
   properties: [weakly-first-countable, r1, sigma-discrete, alpha-4, frechet-urysohn, compact-sets-countable]

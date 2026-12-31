@@ -1,5 +1,5 @@
 ---
-name: A closed copy of the input
+name: 'The input embeds as a closed subspace'
 order: 1
 status: lean
 lean: TopologyByExample.Alpha.Torus.Branch.closed

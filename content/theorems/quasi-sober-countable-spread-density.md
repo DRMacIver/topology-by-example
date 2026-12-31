@@ -1,5 +1,5 @@
 ---
-name: Density of quasi-sober spaces of countable spread
+name: Quasi-sober spaces of countable spread have density at most the continuum
 kind: implication
 hypotheses: [countable-spread, quasi-sober]
 conclusion: density-at-most-c

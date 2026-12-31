@@ -1,5 +1,5 @@
 ---
-name: 'Weight of compact groups with $\alpha_4$'
+name: 'Compact groups with $\alpha_4$ have weight below $\mathfrak b$'
 kind: general
 concerns:
   properties: [compact, admits-topological-group-structure, alpha-4]

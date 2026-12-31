@@ -1,5 +1,5 @@
 ---
-name: 'Pseudonormality and the W-game for spaces with the fixed-point property'
+name: 'Countably paracompact collectionwise Hausdorff W-spaces with the fixed-point property are pseudonormal'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, countably-paracompact, fixed-point-property]
 conclusion: pseudonormal

@@ -1,5 +1,5 @@
 ---
-name: 'Joint evaluation on open orbits admitting group structures'
+name: 'Evaluation is jointly continuous when open orbits admit group structures'
 kind: general
 concerns:
   properties: [open-orbits, abelian-homeomorphism-group, admits-topological-group-structure, compact-open-homeo-group]

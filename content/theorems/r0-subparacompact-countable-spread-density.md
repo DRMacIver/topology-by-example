@@ -1,5 +1,5 @@
 ---
-name: Density of subparacompact R₀ spaces of countable spread
+name: Subparacompact R₀ spaces of countable spread have density at most the continuum
 kind: implication
 hypotheses: [countable-spread, r0, subparacompact]
 conclusion: density-at-most-c

@@ -1,5 +1,5 @@
 ---
-name: Periodic abelian actions with finitely many dense orbits
+name: 'A compact connected Hausdorff space with a periodic abelian action and finitely many orbits, all dense, has at most one point'
 kind: general
 concerns: {properties: [compact, connected, t2, finitely-many-orbits, torsion-homeomorphism-group, abelian-homeomorphism-group, subsingleton]}
 status: lean

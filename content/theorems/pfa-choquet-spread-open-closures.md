@@ -1,5 +1,5 @@
 ---
-name: Countable refinement of open set closures under PFA
+name: 'Refining open set closures in strongly Choquet spaces of countable spread under PFA'
 kind: general
 concerns:
   properties: [strongly-choquet, countable-spread, countable-pi-weight]

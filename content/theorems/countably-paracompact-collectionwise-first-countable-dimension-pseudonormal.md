@@ -1,5 +1,5 @@
 ---
-name: 'Pseudonormality from first countability and countable dimension'
+name: 'Pseudonormality of first countable countably paracompact collectionwise Hausdorff $T_0$ spaces of countable dimension'
 kind: implication
 hypotheses: [collectionwise-hausdorff, countably-paracompact, first-countable, t0, countable-dimensional]
 conclusion: pseudonormal

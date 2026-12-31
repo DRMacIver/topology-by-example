@@ -1,5 +1,5 @@
 ---
-name: 'A $G_\delta$ diagonal for weak Hausdorff spaces with compact neighbourhood closures'
+name: 'A $G_\delta$ diagonal for weak Hausdorff spaces with countable fan tightness, a σ-locally finite network and compact neighbourhood closures'
 kind: implication
 hypotheses: [weak-hausdorff, countable-fan-tightness, sigma-locally-finite-network, locally-relatively-compact]
 conclusion: gdelta-diagonal

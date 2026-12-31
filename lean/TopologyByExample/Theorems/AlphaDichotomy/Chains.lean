@@ -48,6 +48,7 @@ structure Chain (D : System X) where
 
 namespace Chain
 
+/-- The empty chain is a condition. -/
 instance : Nonempty D.Chain :=
   ⟨⟨∅, finite_empty, fun _ h ↦ h.elim, fun _ h ↦ h.elim⟩⟩
 
@@ -88,6 +89,7 @@ theorem ext_trans {p r s : D.Chain} (h : p.extendsChain r) (g : r.extendsChain s
   · exact h.2 M he hn N hN hl
   exact g.2 M hm he N (h.1 hN) hl
 
+/-- Conditions are ordered by extension of chains. -/
 instance : Preorder D.Chain where
   le := extendsChain
   le_refl p := ⟨Subset.rfl, fun _ h hn ↦ (hn h).elim⟩

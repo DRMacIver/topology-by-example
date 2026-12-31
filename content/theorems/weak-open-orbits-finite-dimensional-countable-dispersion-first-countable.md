@@ -1,5 +1,5 @@
 ---
-name: 'First countability from open orbits and finite dimension'
+name: 'First countability of weakly first countable Fréchet–Urysohn $\alpha_4$ spaces from open orbits, finite dimension and a countable dispersion set'
 kind: implication
 hypotheses: [open-orbits, has-countable-dispersion-set, weakly-first-countable, alpha-4, finite-dimensional, frechet-urysohn]
 conclusion: first-countable

@@ -1,5 +1,5 @@
 ---
-name: Compact tests for finite-dimensional D-spaces with fan tightness
+name: 'Pseudoradial hereditarily Lindelöf finite-dimensional D-spaces with countable fan tightness are $k_1$-spaces'
 kind: implication
 hypotheses: [pseudoradial, hereditarily-lindelof, finite-dimensional, van-douwen-d-space, countable-fan-tightness]
 conclusion: k1-space

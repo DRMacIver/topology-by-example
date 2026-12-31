@@ -11,6 +11,8 @@ lean: TopologyByExample.CoverGames.EventualCompactSelection.open_region
 Suppose $X$ has [countable $\pi$-character](../properties/countable-pi-character.md)
 and is a [$k_1$-space](../properties/k1-space.md) or
 [pseudoradial](../properties/pseudoradial.md).
+A *$k$-cover* of $X$ is a family of proper open subsets such that every
+compact subset of $X$ lies in a member of the family.
 Suppose that for every sequence of $k$-covers one can select finitely
 many members at each round so that every compact subset lies in a
 selected member at every sufficiently late round.

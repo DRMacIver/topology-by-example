@@ -1,11 +1,11 @@
 ---
-name: 'The exact size bound for products of $\alpha_1$ spaces'
+name: 'A product has $\alpha_1$ exactly when its factors do and fewer than $\mathfrak b$ of them are not indiscrete'
 kind: general
 concerns:
   properties: [alpha-1, alpha-4, indiscrete]
   operators: [product, countable-power]
 status: lean
-lean: TopologyByExample.Alpha.one_pi_iff
+lean: TopologyByExample.Alpha.one_pi_bounds
 ---
 ## Statement
 
@@ -14,7 +14,8 @@ indices where $X_i$ is not [indiscrete](../properties/indiscrete.md).
 Then $X$ has [$\alpha_1$](../properties/alpha-1.md) if and only if
 every $X_i$ has $\alpha_1$ and $|J|$ is less than the
 [bounding number](../axioms/bounding-number-aleph-one.md) $\mathfrak b$.
-The size bound is necessary even for [$\alpha_4$](../properties/alpha-4.md).
+If $X$ has just [$\alpha_4$](../properties/alpha-4.md), then still
+$|J|<\mathfrak b$.
 
 ## Proof
 

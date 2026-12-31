@@ -1,5 +1,5 @@
 ---
-name: 'Paracompactness and the W-game for T₀ spaces with torsion homeomorphism group and finitely many orbits'
+name: 'Almost Lindelöf collectionwise Hausdorff W-spaces that are T₀ spaces with torsion homeomorphism group and finitely many orbits are paracompact'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, almost-lindelof, t0, torsion-homeomorphism-group, finitely-many-orbits]
 conclusion: paracompact

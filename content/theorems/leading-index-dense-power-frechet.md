@@ -1,5 +1,5 @@
 ---
-name: 'Fréchet dense subspaces of countable powers of leading-index groups'
+name: 'Dense subspaces of countable powers of leading-index groups are Fréchet–Urysohn exactly when the full power is'
 kind: general
 concerns:
   properties: [countable, t1, countable-network, countable-tightness, frechet-urysohn]
@@ -38,6 +38,7 @@ and $G^I$ embeds in that power by fixing all unused coordinates.
 Consequently $G^I$ has a countable network and is
 [countably tight](locally-countable-network-implies-countable-tightness.md).
 Apply the [Fréchet transfer theorem](countable-traces-frechet.md).
+$\blacksquare$
 
 Together with [agreement on the five $\alpha$-properties](leading-index-dense-power-alpha.md)
 this also gives agreement on the strong and strict Fréchet properties.
@@ -47,4 +48,3 @@ to [$\alpha_4$](strongly-frechet-urysohn-implies-alpha-4.md), and
 the strict property is
 [equivalent](frechet-urysohn-alpha-2-implies-strictly-frechet-urysohn.md)
 to [$\alpha_2$](strictly-frechet-urysohn-implies-alpha-2.md).
-$\blacksquare$

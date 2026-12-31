@@ -18,7 +18,9 @@ is [anticompact](../properties/anticompact.md).
 
 ## Proof
 
-We have $|X|\le\mathfrak c<2^{\aleph_1}\le 2^{\mathfrak t}$.
+We have $|X|\le\mathfrak c<2^{\aleph_1}\le 2^{\mathfrak t}$,
+where $\mathfrak t$ is the
+[tower number](../axioms/tower-number-aleph-one.md).
 Each compact subset is [sequentially compact](compact-carrier-tree-bound.md).
 If it were infinite, a sequence of distinct points in it would have a
 convergent subsequence, contrary to hypothesis. $\blacksquare$

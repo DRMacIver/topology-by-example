@@ -1,18 +1,18 @@
 ---
-name: '$\alpha_3$ in locally compact hereditarily paracompact well-filtered $T_D$ spaces'
+name: 'Locally compact, well-filtered, hereditarily paracompact $T_D$ spaces have $\alpha_3$'
 kind: implication
-hypotheses: [locally-compact, well-filtered, t-d, hereditarily-paracompact]
+hypotheses: [locally-compact, well-filtered, hereditarily-paracompact, t-d]
 conclusion: alpha-3
 status: lean
 lean: TopologyByExample.Alpha.CapturesLimits.selection_paracompact
 lean_proof: >-
-  (@TopologyByExample.Alpha.CapturesLimits.selection_paracompact X t h1 h2 h4 (.inr (.inl h3))).1
+  (@TopologyByExample.Alpha.CapturesLimits.selection_paracompact X t h1 h2 h3 (.inr (.inl h4))).1
 ---
 ## Statement
 
 Every [locally compact](../properties/locally-compact.md)
-[hereditarily paracompact](../properties/hereditarily-paracompact.md)
 [well-filtered](../properties/well-filtered.md)
+[hereditarily paracompact](../properties/hereditarily-paracompact.md)
 [$T_D$](../properties/t-d.md)
 space has [$\alpha_3$](../properties/alpha-3.md).
 

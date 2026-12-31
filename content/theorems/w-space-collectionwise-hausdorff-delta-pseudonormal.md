@@ -1,5 +1,5 @@
 ---
-name: 'Pseudonormality and the W-game for T₀ Δ-spaces'
+name: 'Countably paracompact collectionwise Hausdorff W-spaces that are T₀ Δ-spaces are pseudonormal'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, countably-paracompact, t0, delta-set-space]
 conclusion: pseudonormal

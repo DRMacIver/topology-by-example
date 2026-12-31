@@ -1,5 +1,5 @@
 ---
-name: 'The first alpha property when the tower number exceeds $\aleph_1$'
+name: 'Every polar space has $\alpha_1$ when $\mathfrak t>\aleph_1$'
 order: 4
 status: lean
 lean: TopologyByExample.Alpha.PolarGap.large

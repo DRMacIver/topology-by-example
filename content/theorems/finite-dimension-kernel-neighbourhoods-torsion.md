@@ -1,5 +1,5 @@
 ---
-name: Simply connected neighbourhoods and torsion in finite-dimensional van Douwen D-spaces
+name: Torsion-free fundamental groups from simply connected neighbourhoods in finite-dimensional van Douwen D-spaces
 kind: implication
 hypotheses: [weakly-locally-simply-connected, van-douwen-d-space, finite-dimensional, aspherical, meta-lindelof]
 conclusion: torsion-free-fundamental-group

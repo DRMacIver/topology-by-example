@@ -1,5 +1,5 @@
 ---
-name: 'Separation with open components under a countable homeomorphism group in core-compact pseudonormal spaces'
+name: 'Collectionwise Hausdorffness of core-compact pseudonormal strongly zero-dimensional spaces with open components and a countable homeomorphism group'
 kind: implication
 hypotheses: [pseudonormal, countable-homeomorphism-group, strongly-zero-dimensional, open-components, core-compact]
 conclusion: collectionwise-hausdorff

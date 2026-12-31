@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Alpha.TowerGroup.Carrier required_pos_ch
-  module: TopologyByExample.Spaces.AlphaTwoTower
+  module: TopologyByExample.Spaces.AlphaTwoKExamples
 forms:
   subject: the Boolean group on a sparse tower
 ---

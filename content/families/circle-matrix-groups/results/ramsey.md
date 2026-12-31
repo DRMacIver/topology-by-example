@@ -1,5 +1,5 @@
 ---
-name: Ramsey selection in the circle matrix group
+name: 'Every circle matrix group is Ramsey'
 order: 1
 status: lean
 lean: TopologyByExample.Alpha.Torus.Base.selection

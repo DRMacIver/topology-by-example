@@ -1,5 +1,5 @@
 ---
-name: Fréchet convergence in finite-dimensional hereditarily Lindelöf spaces
+name: 'Finite-dimensional pseudoradial hereditarily Lindelöf $R_0$ spaces with countable fan tightness are Fréchet–Urysohn'
 kind: implication
 hypotheses: [finite-dimensional, r0, pseudoradial, hereditarily-lindelof, countable-fan-tightness]
 conclusion: frechet-urysohn
@@ -20,10 +20,12 @@ is [Fréchet–Urysohn](../properties/frechet-urysohn.md).
 Given $x\in\overline A$, choose an ultrafilter $p$ containing $A$
 and converging to $x$. By $R_0$, the closures of two singletons
 are equal or disjoint. Only finitely many distinct point closures
-occur among the limits of $p$. Indeed, if $\dim X\le d$, any $d+2$
-pairwise disjoint such closures admit
-[open expansions with empty intersection](finite-dimensional-compact-filter-limits.md),
-whereas all these open sets belong to $p$.
+occur among the limits of $p$. Indeed, suppose $\dim X\le d$ and take $d+2$
+pairwise disjoint such closures. The complements of the unions of
+$d+1$ of them cover $X$. Shrink this cover to one with at most $d+1$
+members at each point. Each closure stays in the one member that can
+meet it, so every member is a neighbourhood of a limit of $p$ and
+belongs to $p$. But the $d+2$ members have empty intersection.
 
 Remove the finitely many closures different from $\overline{\{x\}}$.
 The resulting open neighbourhood of $x$ contains a

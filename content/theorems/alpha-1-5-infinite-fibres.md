@@ -1,5 +1,5 @@
 ---
-name: 'Indistinguishable copies and $\alpha_{1.5}$'
+name: '$\alpha_{1.5}$ implies $\alpha_1$ when every class of indistinguishable points is infinite'
 kind: general
 concerns:
   properties: [alpha-1-5, alpha-1]

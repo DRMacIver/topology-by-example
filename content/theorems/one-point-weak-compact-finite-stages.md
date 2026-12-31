@@ -1,5 +1,5 @@
 ---
-name: 'Compact-finite sets and a weak base at infinity'
+name: 'A countable family of sets controlling compact-finite sets when infinity has a weak base'
 kind: general
 concerns:
   properties: [weakly-first-countable, compact]

@@ -1,5 +1,5 @@
 ---
-name: 'Pseudonormality and the W-game for T₀ spaces with torsion homeomorphism group and finitely many orbits'
+name: 'Countably paracompact collectionwise Hausdorff W-spaces that are T₀ spaces with torsion homeomorphism group and finitely many orbits are pseudonormal'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, countably-paracompact, t0, torsion-homeomorphism-group, finitely-many-orbits]
 conclusion: pseudonormal

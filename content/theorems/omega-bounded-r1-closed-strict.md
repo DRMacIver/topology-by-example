@@ -1,12 +1,12 @@
 ---
 name: 'Strict Fréchet selection in $\omega$-bounded $R_1$ spaces with $G_\delta$ closed sets and countable tightness'
 kind: implication
-hypotheses: [omega-bounded, gdelta-space, r1, countable-tightness]
+hypotheses: [r1, gdelta-space, omega-bounded, countable-tightness]
 conclusion: strictly-frechet-urysohn
 status: lean
 lean: TopologyByExample.Alpha.omega_closed
 lean_proof: >-
-  (@TopologyByExample.Alpha.omega_closed X t h3 h2 h1).2.2 h4
+  (@TopologyByExample.Alpha.omega_closed X t h1 h2 h3).2.2 h4
 ---
 ## Statement
 

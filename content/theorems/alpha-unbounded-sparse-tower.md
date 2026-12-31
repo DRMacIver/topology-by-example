@@ -7,11 +7,13 @@ lean: TopologyByExample.Alpha.SparseScale.exists_tower
 ## Statement
 
 Suppose the [pseudo-intersection number](../axioms/pseudo-intersection-number-continuum.md)
-equals the [bounding number](../axioms/bounding-number-aleph-one.md).
+$\mathfrak p$ equals the
+[bounding number](../axioms/bounding-number-aleph-one.md) $\mathfrak b$.
 There is an almost decreasing family $(x_\alpha)_{\alpha<\mathfrak b}$
 of distinct infinite subsets of $\mathbb N$ such that for each
 strictly increasing sequence $(m_i)$ of natural numbers, arbitrarily
 late $x_\alpha$ miss infinitely many intervals $(m_i,m_{i+1})$.
+Such a family is called a *sparse tower*.
 
 ## Proof
 

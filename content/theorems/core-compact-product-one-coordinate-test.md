@@ -20,7 +20,7 @@ then $A$ is closed.
 
 For $z\in Y$, the set $U_z=\{w:(w,z)\notin A\}$ is open in $X$,
 using a one-point test. Given $(x,y)\notin A$ choose an open
-neighbourhood $V$ of $x$ with $V\ll U_y$.
+neighbourhood $V$ of $x$ with [$V\ll U_y$](../glossary/way-below-relation.md).
 We show that $B=\{z:V\ll U_z\}$ is open in $Y$.
 
 Fix a test $g:K\to Y$ and $t\in g^{-1}(B)$. By

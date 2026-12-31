@@ -1,5 +1,5 @@
 ---
-name: σ-compactness from R₀ and compact sets of limits
+name: 'σ-compactness of finite-dimensional hereditarily Lindelöf $k$-Menger $R_0$ spaces that are σ-relatively compact'
 kind: implication
 hypotheses: [finite-dimensional, hereditarily-lindelof, sigma-relatively-compact, r0, k-menger]
 conclusion: sigma-compact

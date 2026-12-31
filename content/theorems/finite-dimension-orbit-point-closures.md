@@ -1,5 +1,5 @@
 ---
-name: Compact point closures in finite dimension under periodic homeomorphisms
+name: 'Compact point closures in finite dimension from periodic homeomorphisms with finitely many orbits'
 kind: general
 concerns: {properties: [finite-dimensional, finitely-many-orbits, torsion-homeomorphism-group, compact]}
 status: lean

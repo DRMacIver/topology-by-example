@@ -1,5 +1,5 @@
 ---
-name: 'The property $\alpha_1$ in countable powers'
+name: 'A countable power has $\alpha_1$ exactly when its base does'
 kind: transfer
 operator: countable-power
 rule: iff-all

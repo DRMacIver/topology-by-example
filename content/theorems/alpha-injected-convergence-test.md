@@ -15,14 +15,17 @@ if and only if $f[A]$ converges to $y$. Here convergence of a set
 means that every neighbourhood of the limit misses only finitely
 many of its points. The point $y$ need not equal $f(x)$.
 
-For $k\in\{1,1.5,2,3,4\}$, if $Y$ has $\alpha_k$ then so does $X$.
+If $Y$ has one of the properties [$\alpha_1$](../properties/alpha-1.md),
+[$\alpha_{1.5}$](../properties/alpha-1-5.md),
+[$\alpha_2$](../properties/alpha-2.md), [$\alpha_3$](../properties/alpha-3.md)
+and [$\alpha_4$](../properties/alpha-4.md),
+then so does $X$.
 
 ## Proof
 
 An infinite set cannot converge to an isolated point, so take rows
 converging to $x$. Their images converge to $y$ and remain pairwise
-disjoint if the original rows were disjoint. Apply $\alpha_k$ to
-these images. The selected set lies in the union of the images, so
+disjoint if the original rows were disjoint. Apply the property to these images. The selected set lies in the union of the images, so
 its inverse image is countably infinite and converges to $x$.
 All the intersection and difference conditions on the rows follow
 by injectivity.

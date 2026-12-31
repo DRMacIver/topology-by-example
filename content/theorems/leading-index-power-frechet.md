@@ -1,5 +1,5 @@
 ---
-name: 'Fréchet powers of leading-index groups'
+name: 'Powers of leading-index groups are Fréchet–Urysohn exactly when the label powers are'
 kind: general
 concerns:
   properties: [countable, t1, almost-discrete, frechet-urysohn]

@@ -5,7 +5,7 @@ concerns:
   properties: [weakly-first-countable, lindelof, compact, sigma-relatively-compact]
   operators: [one-point-compactification]
 status: lean
-lean: TopologyByExample.OnePointTests.relative_stages
+lean: TopologyByExample.OnePointTests.relative_sigma
 ---
 ## Statement
 

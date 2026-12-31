@@ -1,5 +1,5 @@
 ---
-name: 'The W-game at a point and diagonal selection at infinity'
+name: 'Compact neighbourhood closures in W-spaces from $\alpha_4$ at infinity'
 kind: general
 concerns:
   properties: [w-space, compact, sequential, alpha-4, locally-relatively-compact]

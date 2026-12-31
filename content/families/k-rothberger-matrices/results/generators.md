@@ -1,5 +1,5 @@
 ---
-name: Generators preserving choices from compact covers
+name: 'Suitable generators exist under CH'
 status: lean
 axioms: [ch]
 lean: TopologyByExample.Alpha.Rothberger.exists_system

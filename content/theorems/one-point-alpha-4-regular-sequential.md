@@ -33,7 +33,6 @@ By [diagonal selection](alpha-4-subsequence-diagonal.md) choose
 strictly increasing $n_i$ and points $x_i\in F_{n_i}$ with
 $x_i\to\infty$. Then $K\cup\{x_i:i\in\mathbb N\}$ is compact, since
 finitely many members of any open cover covering $K$ already cover
-some $F_n$. Its closure in $X$ is
-[compact](one-point-alpha-4-pointwise-countable-type-local.md)
-because regular spaces are $R_1$. This contradicts convergence to
+some $F_n$. By regularity each point of its closure in $X$ is indistinguishable
+from one of its points, so the closure is compact. This contradicts convergence to
 $\infty$. $\blacksquare$

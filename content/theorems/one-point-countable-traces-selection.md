@@ -5,7 +5,7 @@ concerns:
   properties: [countable-tightness, alpha-1, alpha-1-5, alpha-2, alpha-3, alpha-4]
   operators: [one-point-compactification]
 status: lean
-lean: TopologyByExample.OnePointTests.alpha_of_traces
+lean: TopologyByExample.OnePointTests.of_traces
 ---
 ## Statement
 
@@ -25,11 +25,11 @@ we may choose $a_n\in A_n$ with $a_n\to\infty$.
 ## Proof
 
 At ordinary points use the given selection property on the open
-subspace $X$, discarding the added point from the rows.
-For countably infinite rows $S_n$ converging to $\infty$ take a
+subspace $X$, discarding the added point from the given sets.
+For countably infinite sets $S_n$ converging to $\infty$ take a
 decreasing neighbourhood base $V_n$ on the trace $\bigcup_n S_n$.
 Then $\bigcup_n(S_n\cap V_n)$ contains all but finitely many points
-of each row and converges to $\infty$. Indeed its part outside
+of each $S_n$ and converges to $\infty$. Indeed its part outside
 $V_m$ is contained in $\bigcup_{n<m}(S_n\setminus V_m)$, a finite
 union of finite sets. This satisfies all five selection requirements.
 

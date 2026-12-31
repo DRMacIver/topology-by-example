@@ -1,5 +1,5 @@
 ---
-name: 'Core-compactness and the W-game for T₀ spaces with torsion homeomorphism group and finitely many orbits'
+name: 'Core-compact collectionwise Hausdorff W-spaces that are T₀ spaces with torsion homeomorphism group and finitely many orbits are locally relatively compact'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, core-compact, t0, torsion-homeomorphism-group, finitely-many-orbits]
 conclusion: locally-relatively-compact

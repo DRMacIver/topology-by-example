@@ -1,5 +1,5 @@
 ---
-name: Convergent combinations of symmetric circle rows
+name: Integer combinations of the circle rows converging to zero are eventually trivial
 kind: general
 concerns:
   properties: [alpha-3]

@@ -1,5 +1,5 @@
 ---
-name: 'Weight of weakly Lindelöf subspaces of groups'
+name: 'Weakly Lindelöf subspaces of a group have weight at most its character'
 kind: general
 concerns:
   properties: [weakly-lindelof, admits-topological-group-structure]

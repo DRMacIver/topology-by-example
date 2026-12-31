@@ -22,8 +22,8 @@ then its [Euler characteristic vanishes](../properties/euler-characteristic-zero
 
 ## Proof
 
-[Submetacompactness makes singleton closures compact](t0-submetacompact-nonempty-implies-has-closed-point.md).
-Each therefore contains a closed point by the $T_0$ assumption.
+In a $T_0$ submetacompact space
+[every point specialises to a closed point](t0-submetacompact-nonempty-implies-has-closed-point.md).
 
 A closed singleton is countable. Hence it can be separated
 by disjoint open neighbourhoods from a closed discrete set missing it.

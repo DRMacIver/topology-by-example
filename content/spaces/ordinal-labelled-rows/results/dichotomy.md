@@ -1,5 +1,5 @@
 ---
-name: 'The possible exception to sequential detection'
+name: 'Sequentially closed sets are closed or contain every node'
 status: lean
 lean: TopologyByExample.Alpha.NoethTower.dichotomy
 ---

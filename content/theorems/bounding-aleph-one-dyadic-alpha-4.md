@@ -17,10 +17,9 @@ Every [dyadic](../properties/dyadic.md) space having
 
 ## Proof
 
-A nonmetrizable dyadic space contains a copy of the
-[Cantor cube $2^{\omega_1}$](../spaces/cantor-cube-omega-one/index.md)
-by the [dyadic embedding argument](small-weight-or-dyadic-metrizability.md).
-This cube fails $\alpha_4$ by the
-[bounding number criterion for powers](power-alpha-properties.md).
-But $\alpha_4$ passes to every subspace, since the witnessing set
-lies in the union of the given sets. $\blacksquare$
+The [weight criterion](dyadic-alpha-weight-criterion.md) bounds the
+weight strictly below $\mathfrak b=\aleph_1$, so the space has a
+countable base. A compact Hausdorff space is regular, and a regular
+Hausdorff space with a countable base is
+[metrizable](regular-t2-second-countable-implies-metrizable.md).
+$\blacksquare$

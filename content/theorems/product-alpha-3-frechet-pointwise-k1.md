@@ -1,5 +1,5 @@
 ---
-name: 'A compactly coherent product with an $\alpha_3$ factor and pointwise countable type'
+name: 'Fréchet–Urysohn $k_1$-products of an $\alpha_3$ space and a $k_1$-Hausdorff space of pointwise countable type'
 kind: transfer
 operator: product
 clauses:

@@ -1,5 +1,5 @@
 ---
-name: 'The $k$-Menger game and $\alpha_1$ in countably paracompact nodec $k_1$-Hausdorff spaces'
+name: 'From $\alpha_4$ to $\alpha_1$ by the $k$-Menger game in countably paracompact nodec $k_1$-Hausdorff spaces'
 kind: implication
 hypotheses: [countably-paracompact, alpha-4, nodec, k1-hausdorff, strategically-k-menger]
 conclusion: alpha-1

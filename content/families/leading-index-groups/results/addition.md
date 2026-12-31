@@ -1,5 +1,5 @@
 ---
-name: Joint continuity of addition
+name: 'Addition is jointly continuous'
 order: 1
 status: lean
 lean: TopologyByExample.Alpha.Leading.addition

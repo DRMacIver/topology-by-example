@@ -1,5 +1,5 @@
 ---
-name: 'Countable $\pi$-character in hyperconnected $R_0$ spaces of second category'
+name: 'Hyperconnected $R_0$ spaces of second category and countable $\pi$-character are indiscrete'
 kind: implication
 hypotheses: [hyperconnected, second-category, countable-pi-character, r0]
 conclusion: indiscrete

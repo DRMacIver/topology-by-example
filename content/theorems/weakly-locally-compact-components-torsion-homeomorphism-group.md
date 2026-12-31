@@ -1,5 +1,5 @@
 ---
-name: 'Separation with open components under a torsion homeomorphism group in weakly locally compact pseudonormal spaces'
+name: 'Collectionwise Hausdorffness of weakly locally compact pseudonormal strongly zero-dimensional spaces with open components and a torsion homeomorphism group'
 kind: implication
 hypotheses: [pseudonormal, torsion-homeomorphism-group, strongly-zero-dimensional, open-components, weakly-locally-compact]
 conclusion: collectionwise-hausdorff
@@ -21,7 +21,7 @@ then $X$ is [collectionwise Hausdorff](../properties/collectionwise-hausdorff.md
 
 ## Proof
 
-An infinite class of indistinguishable points would admit a shift
+Each class of indistinguishable points is finite, since an infinite one would admit a shift
 of a copy of the integers, giving a homeomorphism of infinite order.
 Thus the [Kolmogorov quotient is pseudonormal](kolmogorov-quotient-pseudonormal.md).
 It is $T_0$ and [weakly locally compact](kolmogorov-quotient-weakly-locally-compact.md).

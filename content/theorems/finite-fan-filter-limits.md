@@ -9,7 +9,7 @@ lean: TopologyByExample.FanTightness.sequence_at_filter_limit
 
 Let $X$ be [pseudoradial](../properties/pseudoradial.md) with
 [countable fan tightness](../properties/countable-fan-tightness.md).
-Suppose an ultrafilter $p$ converges to $x$ and contains $A\subseteq X$.
+Suppose an [ultrafilter](../glossary/filter-and-ultrafilter.md) $p$ converges to $x$ and contains $A\subseteq X$.
 Let $L$ be the set of all limits of $p$.
 If $\overline A\setminus L$ is [Lindelöf](../properties/lindelof.md),
 then each open neighbourhood of $x$ contains a point of $L$

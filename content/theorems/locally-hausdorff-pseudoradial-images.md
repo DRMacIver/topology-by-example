@@ -1,5 +1,5 @@
 ---
-name: Compact Hausdorff images in locally Hausdorff pseudoradial spaces
+name: Compact Hausdorff images in locally Hausdorff pseudoradial spaces are sequentially compact
 kind: general
 concerns:
   properties: [pseudoradial, locally-hausdorff, compact, t2, sequentially-compact]

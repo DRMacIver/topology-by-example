@@ -10,7 +10,9 @@ lean: TopologyByExample.CompactSplitting.total
 
 A [totally countably compact](../properties/totally-countably-compact.md)
 space of cardinality less than $2^{\mathfrak t}$ is
-[sequentially compact](../properties/sequentially-compact.md).
+[sequentially compact](../properties/sequentially-compact.md),
+where $\mathfrak t$ is the
+[tower number](../axioms/tower-number-aleph-one.md).
 
 ## Proof
 

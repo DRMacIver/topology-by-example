@@ -1,6 +1,9 @@
 ---
-name: Hausdorff-valued functions on a factor of a strongly locally homogeneous product
+name: Hausdorff-valued functions on a factor of a strongly locally homogeneous product are locally constant when the other factor fails R₁
 kind: general
+concerns:
+  operators: [product]
+  properties: [strongly-locally-homogeneous, r1, t2]
 status: lean
 lean: TopologyByExample.StrongLocalProducts.locallyConstant
 ---

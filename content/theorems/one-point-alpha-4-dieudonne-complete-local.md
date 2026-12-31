@@ -1,5 +1,5 @@
 ---
-name: 'The fourth $\alpha$-property at infinity in a Dieudonné complete space of pointwise countable type'
+name: 'Dieudonné complete spaces of pointwise countable type are weakly locally compact if their one-point compactification has $\alpha_4$'
 kind: transfer
 operator: one-point-compactification
 clauses:
@@ -21,8 +21,9 @@ has [$\alpha_4$](../properties/alpha-4.md), then $X$ is
 A compatible complete uniformity gives
 [Fréchet selection at infinity](one-point-dieudonne-complete-frechet.md)
 regardless of the selection properties at ordinary points.
-Since uniform spaces are regular, compact sets have compact closure
-as in the [$R_1$ case](one-point-alpha-4-pointwise-countable-type-local.md).
+Uniform spaces are regular. Hence each point in the closure of a
+compact set is indistinguishable from a point of the set, and the
+closure is compact.
 Each point of $X$ lies in a compact set with a countable outer base,
 so the [compact neighbourhood test](one-point-alpha-4-compact-neighbourhood-test.md)
 gives the conclusion. $\blacksquare$

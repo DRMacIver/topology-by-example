@@ -13,8 +13,9 @@ Suppose the closure of every compact subset of $X$ is compact.
 Assume the [one-point compactification](../operators/one-point-compactification.md)
 $X^*$ has [$\alpha_4$](../properties/alpha-4.md), and that whenever
 $\infty$ belongs to the closure of a set there is a sequence in that
-set converging to $\infty$. Then every compact subset $K$ of $X$ with
-a countable outer base has a compact neighbourhood.
+set converging to $\infty$. Let $K$ be a compact subset of $X$ with a countable outer base, meaning countably many open neighbourhoods of
+$K$ such that each open neighbourhood of $K$ contains one of them.
+Then $K$ has a compact neighbourhood.
 
 ## Proof
 

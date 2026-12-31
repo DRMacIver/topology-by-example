@@ -1,5 +1,5 @@
 ---
-name: Commutativity at Euler characteristic zero in countably metacompact meta-Lindelöf spaces of dimension at most one under semilocal contractibility
+name: Abelian fundamental groups at Euler characteristic zero in countably metacompact meta-Lindelöf spaces of dimension at most one under semilocal contractibility
 kind: implication
 hypotheses: [dim-at-most-one, semilocally-contractible, countably-metacompact, meta-lindelof, path-connected, aspherical, euler-characteristic-zero, finitely-generated-fundamental-group]
 conclusion: abelian-fundamental-group

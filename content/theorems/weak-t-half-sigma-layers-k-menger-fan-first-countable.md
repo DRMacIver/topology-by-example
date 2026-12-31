@@ -1,5 +1,5 @@
 ---
-name: 'First countability from fan tightness and $k$-Menger selections'
+name: 'First countability from countable fan tightness in $k$-Menger, weakly first countable, weakly σ-discrete $T_{1/2}$ spaces'
 kind: implication
 hypotheses: [weakly-first-countable, weakly-sigma-discrete, k-menger, t-half, countable-fan-tightness]
 conclusion: first-countable

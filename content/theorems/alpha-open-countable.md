@@ -1,5 +1,5 @@
 ---
-name: 'The $\alpha$-properties off points of countable character'
+name: 'Adjoining points of countable character to an open subspace preserves the $\alpha$-properties'
 kind: general
 concerns:
   properties: [alpha-1, alpha-1-5, alpha-2, alpha-3, alpha-4, first-countable]
@@ -10,14 +10,17 @@ lean: TopologyByExample.Alpha.open_countable_iff
 
 Let $U$ be an open subspace of $X$. Suppose every point of
 $X\setminus U$ has a countable neighbourhood base in $X$.
-For each $k\in\{1,1.5,2,3,4\}$, $X$ has $\alpha_k$ if and only if
-$U$ does.
+Then each of [$\alpha_1$](../properties/alpha-1.md),
+[$\alpha_{1.5}$](../properties/alpha-1-5.md),
+[$\alpha_2$](../properties/alpha-2.md), [$\alpha_3$](../properties/alpha-3.md)
+and [$\alpha_4$](../properties/alpha-4.md)
+holds in $X$ if and only if it holds in $U$.
 
 ## Proof
 
 The forward implication follows by
-[heredity](alpha-properties-hereditary.md). Conversely, consider
-eligible sets $S_n$ converging to $x\in X$. If $x\in U$, each
+[heredity](alpha-properties-hereditary.md). Conversely, let $S_n$ be countably infinite sets converging to $x\in X$, pairwise
+disjoint in the case of $\alpha_{1.5}$. If $x\in U$, each
 $S_n\cap U$ omits only finitely many points of $S_n$. These traces
 remain infinite and converge to $x$ in $U$. Disjointness is preserved
 when required. Any amalgamation of the traces converges to $x$ in $X$

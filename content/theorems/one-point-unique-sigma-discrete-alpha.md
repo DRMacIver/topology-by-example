@@ -48,5 +48,5 @@ Every compact subset inherits a countable cover by discrete subspaces.
 It is totally countably compact and hence
 [sequentially compact](sigma-discrete-totally-countably-compact-imply-sequentially-compact.md).
 By the [sequential compactness test](one-point-alpha-sequential-compact-test.md)
-each row converging to $\infty$ meets every compact subset of $X$
-finitely. Apply the [compact-finiteness test](one-point-alpha-compact-finite-test.md). $\blacksquare$
+each countably infinite set converging to $\infty$ meets every compact
+subset of $X$ finitely. Apply the [compact-finiteness test](one-point-alpha-compact-finite-test.md). $\blacksquare$

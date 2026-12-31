@@ -1,5 +1,5 @@
 ---
-name: 'Compact saturated intersections after adding a point below the nonisolated points'
+name: 'Adding a point below the nonisolated points of a Hausdorff space gives a coherent space'
 kind: general
 concerns:
   properties: [coherent, t2]

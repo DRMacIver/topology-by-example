@@ -125,11 +125,10 @@ Finally, given $g$ in the final extension with $g(i)>d(i)$, form
 $$
 E_n=\{g(i):i\le n,\ g(i)\le d(n)\}.
 $$
-The codes of the $E_n$ have a bound in the one-step extension. The
-Laver property of the remaining iteration puts them on lists of
-at most $n+1$ possibilities there. Discard impossible sizes and
+The codes of the $E_n$ have a bound in the one-step extension. [Localization](laver-localization.md) puts them on lists of at most
+$v(n)$ possibilities there, for a function $v$ in the ground model. Discard impossible sizes and
 values and take the union of the possible sets at each coordinate.
-This gives $L_n$ as above with $w(n)=(n+1)^2$ and $E_n\subseteq L_n$.
+This gives $L_n$ as above with $w(n)=(n+1)v(n)$ and $E_n\subseteq L_n$.
 For each sufficiently large $i$ take the first $k>i$ with
 $d(k)\ge g(i)$. Then $g(i)\in L_k$ and $g(i)>d(k-1)$, so $g(i)\in B$.
-This proves the second principle.
+This proves the second principle. $\blacksquare$

@@ -1,5 +1,5 @@
 ---
-name: 'Four conditions giving sequentially compact closed compact subspaces'
+name: 'Four conditions making the one-point compactification sequentially compact'
 kind: transfer
 operator: one-point-compactification
 clauses:

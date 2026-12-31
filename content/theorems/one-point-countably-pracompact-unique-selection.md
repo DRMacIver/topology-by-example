@@ -1,5 +1,5 @@
 ---
-name: 'Countable pracompactness forces compactness under Fréchet selection at infinity and uniqueness of limits'
+name: 'Countably pracompact spaces with Fréchet–Urysohn one-point compactification are compact under $R_1$ or unique sequential limits'
 kind: transfer
 operator: one-point-compactification
 clauses:
@@ -32,7 +32,7 @@ in $X$.
 
 This contradicts uniqueness of sequential limits if $X^*$ has that
 property. In the $R_1$ case, the range of the subsequence together
-with its ordinary limit is compact and has
-[compact closure in $X$](one-point-alpha-4-pointwise-countable-type-local.md).
-Its complement in $X^*$ is a neighbourhood of $\infty$ missing the
+with its ordinary limit is compact. By the $R_1$ property, every point of its closure in $X$
+is indistinguishable from one of its points, so this closure is compact.
+The complement of the closure in $X^*$ is a neighbourhood of $\infty$ missing the
 subsequence, again a contradiction. $\blacksquare$

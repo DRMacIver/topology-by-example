@@ -13,8 +13,9 @@ continuous multiplication is a topological group.
 
 ## Proof
 
-Use the neighbourhoods $U_n(x)$ from the neighbourhood cover criterion
-for Čech completeness. If a sequence eventually belongs to some
+By the [cover criterion for Čech completeness](cech-complete-cover-criterion.md)
+there are neighbourhoods $U_n(x)$ such that every ultrafilter containing
+some $U_n(x_n)$ for each $n$ converges. If a sequence eventually belongs to some
 $U_n(x_n)$ for each $n$, the image of any free ultrafilter on
 $\mathbb N$ along the sequence contains every $U_n(x_n)$.
 It therefore converges and its limit is a cluster point of the sequence.

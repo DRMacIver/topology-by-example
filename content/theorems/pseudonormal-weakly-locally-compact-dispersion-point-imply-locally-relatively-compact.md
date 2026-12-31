@@ -1,5 +1,5 @@
 ---
-name: 'Closed compact neighbourhoods in pseudonormal spaces with a dispersion point'
+name: 'Pseudonormal weakly locally compact spaces with a dispersion point are locally relatively compact'
 kind: implication
 hypotheses: [pseudonormal, has-dispersion-point, weakly-locally-compact]
 conclusion: locally-relatively-compact

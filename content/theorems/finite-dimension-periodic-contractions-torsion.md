@@ -1,5 +1,5 @@
 ---
-name: Semilocal contractions and torsion in finite-dimensional spaces with periodic homeomorphisms and finitely many orbits
+name: Torsion-free fundamental groups from semilocal contractions in finite-dimensional spaces with periodic homeomorphisms and finitely many orbits
 kind: implication
 hypotheses: [semilocally-contractible, torsion-homeomorphism-group, finitely-many-orbits, finite-dimensional, aspherical, meta-lindelof]
 conclusion: torsion-free-fundamental-group

@@ -1,5 +1,5 @@
 ---
-name: 'Preserving the $\alpha$-properties when rows at infinity meet compact sets finitely'
+name: 'Preserving the $\alpha$-properties when sets converging to infinity meet compact sets finitely'
 kind: general
 concerns:
   properties: [compact, hemicompact, strategically-k-menger, k1-space, pseudoradial, alpha-1, alpha-1-5, alpha-2, alpha-3, alpha-4]
@@ -17,10 +17,10 @@ is compact-finite in $X$, and assume one of the following.
 
 * $X$ is [hemicompact](../properties/hemicompact.md).
 * $X$ is a [$k_1$-space](../properties/k1-space.md) or
-  [pseudoradial](../properties/pseudoradial.md), and admits
-  [eventual finite selections from $k$-covers](one-point-alpha-open-game-test.md).
-  In particular it suffices in this case for $X$ to be
-  [strategically $k$-Menger](../properties/strategically-k-menger.md).
+  [pseudoradial](../properties/pseudoradial.md), and admits [eventual finite selections from $k$-covers](one-point-alpha-open-game-test.md).
+  That is, from each sequence of $k$-covers $\mathcal U_n$ one can choose finite
+  $\mathcal V_n\subseteq\mathcal U_n$ so that every compact set lies in one
+  member of $\mathcal V_n$ for all sufficiently large $n$.
 
 Then each of [$\alpha_1$](../properties/alpha-1.md),
 [$\alpha_{1.5}$](../properties/alpha-1-5.md), [$\alpha_2$](../properties/alpha-2.md),
@@ -31,12 +31,12 @@ passes from $X$ to $X^*$.
 
 Ordinary points use the open copy of $X$. In the hemicompact case take
 an increasing sequence of compact sets $K_n$ cofinal among all compact
-subsets. For rows $S_n$ converging to $\infty$ take
-$\bigcup_n(S_n\setminus K_n)$. This contains almost all of every row,
+subsets. For countably infinite sets $S_n$ converging to $\infty$ take
+$\bigcup_n(S_n\setminus K_n)$. This contains almost all of every $S_n$,
 and each compact set meets only finitely many terms, each finitely.
 Thus the union converges to $\infty$.
 
-For the second case fix one row $S$ and a compact $K\subseteq X$.
+For the second case fix a countably infinite set $S$ converging to $\infty$ and a compact $K\subseteq X$.
 The saturation $K^\uparrow$ of $K$ is compact, since any finite family
 of open sets covering $K$ covers the saturation too. Put
 $$B=(S\cap X)\setminus K^\uparrow,\qquad
@@ -58,3 +58,6 @@ sequence gives a contradiction to sequential closedness.
 Thus $X\setminus F$ is an open neighbourhood of $K$ meeting $S$ only
 in the finite set $S\cap K^\uparrow$. Apply the
 [open neighbourhood test](one-point-alpha-open-game-test.md). $\blacksquare$
+
+[Strategically $k$-Menger](../properties/strategically-k-menger.md) spaces
+[admit eventual finite selections from $k$-covers](eventual-compact-selections.md).

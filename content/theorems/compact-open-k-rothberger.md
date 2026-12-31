@@ -1,5 +1,5 @@
 ---
-name: 'Strong fan tightness for compact-open maps to finite discrete spaces'
+name: 'Spaces of maps from a $k$-Rothberger space to a finite discrete space have countable strong fan tightness'
 kind: general
 concerns:
   properties: [k-rothberger, finite, discrete, countable-strong-fan-tightness]

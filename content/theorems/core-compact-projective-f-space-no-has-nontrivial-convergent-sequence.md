@@ -1,5 +1,5 @@
 ---
-name: 'Separation in projectively Rothberger F-spaces under the absence of nontrivial convergent sequences in core-compact pseudonormal spaces'
+name: 'Collectionwise Hausdorffness of core-compact pseudonormal projectively Rothberger F-spaces with no nontrivial convergent sequence'
 kind: implication
 hypotheses: [pseudonormal, ~has-nontrivial-convergent-sequence, f-space, projectively-rothberger, core-compact]
 conclusion: collectionwise-hausdorff
@@ -20,7 +20,7 @@ then $X$ is [collectionwise Hausdorff](../properties/collectionwise-hausdorff.md
 
 ## Proof
 
-An infinite class of indistinguishable points would contain an
+Each class of indistinguishable points is finite, since an infinite one would contain an
 injective sequence converging to each point of the class.
 Thus the [Kolmogorov quotient is pseudonormal](kolmogorov-quotient-pseudonormal.md).
 It is $T_0$ and [core-compact](kolmogorov-quotient-core-compact.md).

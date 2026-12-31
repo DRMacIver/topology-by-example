@@ -10,10 +10,9 @@ lean_proof: >-
 ---
 ## Statement
 
-In a [hyperconnected](../properties/hyperconnected.md) space of
+A [hyperconnected](../properties/hyperconnected.md) space of
 [second category](../properties/second-category.md) with
-[countable $\pi$-character](../properties/countable-pi-character.md), every nonempty open set
-is simply connected. In particular the space is
+[countable $\pi$-character](../properties/countable-pi-character.md) is
 [locally simply connected](../properties/locally-simply-connected.md).
 
 ## Proof
@@ -21,4 +20,5 @@ is simply connected. In particular the space is
 Any two points have a [common generisation](hyperconnected-pi-common-generisation.md), so
 [every subspace with nonempty interior is weakly contractible](directed-specialisation-neighbourhoods.md),
 hence [simply connected](weakly-contractible-implies-simply-connected.md).
-$\blacksquare$
+This applies to every nonempty open set, so the simply connected open
+sets form a basis. $\blacksquare$

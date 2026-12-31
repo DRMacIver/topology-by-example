@@ -1,5 +1,5 @@
 ---
-name: Semilocal contractions and torsion in finite-dimensional spaces with the fixed point property
+name: Torsion-free fundamental groups from semilocal contractions in finite-dimensional spaces with the fixed point property
 kind: implication
 hypotheses: [semilocally-contractible, fixed-point-property, finite-dimensional, aspherical, meta-lindelof]
 conclusion: torsion-free-fundamental-group

@@ -1,5 +1,5 @@
 ---
-name: Fan tightness and arc connectedness in pseudoradial spaces
+name: 'Path connected pseudoradial spaces with unique sequential limits and countable fan tightness are arc connected'
 kind: implication
 hypotheses: [pseudoradial, unique-sequential-limits, countable-fan-tightness, path-connected]
 conclusion: arc-connected

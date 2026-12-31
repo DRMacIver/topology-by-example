@@ -1,7 +1,7 @@
 ---
 name: Local simple connectivity in dimension one with Gδ points
 kind: implication
-hypotheses: [dim-at-most-one, gdelta-points, locally-path-connected, semilocally-simply-connected]
+hypotheses: [dim-at-most-one, locally-path-connected, gdelta-points, semilocally-simply-connected]
 conclusion: locally-simply-connected
 status: lean
 lean: TopologyByExample.MonotoneLight.localSimple_of_gdelta

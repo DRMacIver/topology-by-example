@@ -72,7 +72,8 @@
            altered-long-ray, long-circle, three-sphere-times-long-ray, large-discrete-lex-long-line]
 - id: doubled-points
   name: Doubled points and non-Hausdorff manifolds
-  spaces: [lines-with-origins, many-lines, half-line-countable-origins, circle-two-origins, everywhere-doubled-line, double-origin-plane, plane-two-origins, telophase,
+  spaces: [labelled-origins, labelled-limit-line,
+           lines-with-origins, many-lines, half-line-countable-origins, circle-two-origins, everywhere-doubled-line, double-origin-plane, plane-two-origins, telophase,
            modified-telophase, omega-one-plus-one-doubled-endpoint, split-ordinal-corner, doubled-sigma-corner, doubled-fortissimo, double-pointed-fortissimo,
            rigid-bridged-line, periodic-bridged-line, uncountable-sum-bridged-real-lines, dense-bridged-real-line, huge-bridged-real-lines, bridged-hawaiian-earring,
            forked-real-line, real-branching-line, cantor-germ-square]
@@ -111,7 +112,8 @@
            ultrafilter-fences, marked-cantor-sum]
 - id: compactifications
   name: Compactifications
-  spaces: [opc-rationals, opc-rationals-square, compactification-discrete-supercontinuum, rational-sequence-compactification,
+  spaces: [compact-psi-slice,
+           opc-rationals, opc-rationals-square, compactification-discrete-supercontinuum, rational-sequence-compactification,
            one-point-todorcevic-strong-s, ostaszewski-compactification, opc-sigma-product-real-lines]
 - id: compact-squares
   name: Concentric circles and the Alexandroff square
@@ -119,8 +121,12 @@
            duplicate-figure-eight-power]
 - id: fans
   name: Fans and sequential spaces
-  spaces: [alpha-matrices, k-rothberger-matrices, dyadic-trees, metric-fan, symmetric-rows, symmetric-fan, branch-pair, sequential-fan, thick-sequential-fan, opc-sequential-fan, arens-space, opc-arens-fort, franklin-compact,
-           club-fan, fan-of-distinct-stars, tail-fan, fortissimo-fence-fan, reduced-fortissimo-fence-fan]
+  spaces: [alpha-3-matrix-power, alpha-4-matrix-power,
+           alpha-matrices, k-rothberger-matrices, dyadic-trees, metric-fan, symmetric-rows, symmetric-fan, branch-pair, sequential-fan, thick-sequential-fan, opc-sequential-fan, arens-space, opc-arens-fort, franklin-compact,
+           club-fan, fan-of-distinct-stars, tail-fan, fortissimo-fence-fan, reduced-fortissimo-fence-fan,
+           power-alpha-matrices, alpha-1-5-matrix-power, alpha-2-matrix-power, paired-alpha-matrices,
+           paired-alpha-square, paired-alpha-power, matrix-axes, matrix-axes-square,
+           matrix-axes-power]
 - id: oscillating-rows
   name: Oscillating pairs of rows
   spaces: [oscillating-pairs, arens-fort-oscillating-pairs, tagged-oscillating-pairs,
@@ -139,14 +145,17 @@
            nested-angles, infinite-cage, wheel-detached-spokes, integer-broom, bernstein-connected-set]
 - id: counterexamples
   name: Other counterexamples
-  spaces: [kannan-rajagopalan-hart, kannan-labelled-line, kannan-fan, kannan-limits, kannan-branches, kannan-grid, forward-grid, hyper-kannan, few-maps-limits, homogeneous-block-tree, rational-tree, homogeneous-star-extension, paired-plane, paired-plane-tree, large-block-tree-power, large-block-tree-double-power, marked-block-tree, rigid-block-tree, fan-block-tree, branching-line, scheduled-line, incidence-chain, incidence-cycles, two-limit-sequence, twin-ultrafilter-limits, two-limit-lattice, marked-partial-cube, binary-graph-tails, converging-sequence-non-hausdorff, mysior-space, mysior-plane, solomon-scattered,
+  spaces: [countably-compact-ramsey-group, countably-compact-diagonal-group, diamond-k-rothberger-group, diamond-character-group,
+           kannan-rajagopalan-hart, kannan-labelled-line, kannan-fan, kannan-limits, kannan-branches, kannan-grid, forward-grid, hyper-kannan, few-maps-limits, homogeneous-block-tree, rational-tree, homogeneous-star-extension, paired-plane, paired-plane-tree, large-block-tree-power, large-block-tree-double-power, marked-block-tree, rigid-block-tree, fan-block-tree, branching-line, scheduled-line, incidence-chain, incidence-cycles, two-limit-sequence, twin-ultrafilter-limits, two-limit-lattice, marked-partial-cube, binary-graph-tails, converging-sequence-non-hausdorff, mysior-space, mysior-plane, solomon-scattered,
            vaughan-space, pathless-cone-vaughan, mad-psi-prod-rat, todorcevic-strong-s-space, ostaszewski-space, ostaszewski-bridges, todorcevic-corson-compact, todorcevic-tower-compactum, todorcevic-left, todorcevic-right, todorcevic-threshold, peng-wu-powers, peng-wu-times-indiscrete-reals, ellentuck-topology, gated-continuum-punctured, gao-space, mad-psi-space, psi-spaces, layer-psi, stone-cech-remainder, weak-p-point-deletion, gillman-jerison-lambda, complete-erdos-space, weak-hilbert-space, branch-vectors, erdos-space, bing-example-g, bing-example-h, michael-bing-subspace, rudin-dowker-space, kojman-shelah-dowker, rudin-dowker-sum-bing-g, carvalho-rodrigues-dowker-p-space, ccc-dowker-weak-p-space, nyikos-diamond-dowker, souslin-tree-dowker, interval-souslin-tree, souslin-parity-sum, suslin-binary-layers, good-dowker-manifold, rudin-realcompactification, fraga-rodrigues-countably-compact-group, fraga-rodrigues-wallace-semigroup,
            power-set-erdos-star, double-power-set-erdos-star, rudin-cyclic-monotonically-normal-space, tsaban-space, uniform-cone-bing-example-h, uniform-cone-large-psi, marked-word-space,
            cantor-germ-remainder, cantor-set-pairs, corkscrew-sequences, thomas-corkscrew-sequences, bardyla-osipov, separable-corkscrew-sequences, corkscrew-with-line,
            second-category-strongly-connected, almost-disjoint-sequence-limits, labelled-cylinders, prufer-irrational-spikes,
            summable-filter-tree, summable-filter-tree-times-double-arrow, countable-closure-tree, asymmetric-ordered-tree,
            product-filter-tree, almost-disjoint-filter-tree, cocountable-branch-tree, euclidean-union-small-closed-sets, rational-sequence-bridges,
-           sigma-product-levels, scale-with-escape-point, cofinite-rows-omega-one, luzin-midpoint-section]
+           sigma-product-levels, scale-with-escape-point, cofinite-rows-omega-one, luzin-midpoint-section,
+           circle-matrix-groups, circle-matrix-extensions, leading-index-groups,
+           ramsey-boolean-group, sparse-tower-boolean-group]
 - id: franklin-rajagopalan
   name: Franklin–Rajagopalan spaces
   spaces: [franklin-rajagopalan-space, compact-franklin-rajagopalan, franklin-rajagopalan-point, franklin-rajagopalan-initial,
@@ -192,7 +201,8 @@
            measure-fedorchuk-zd-prod, ivanov-conn-square, ivanov-zd-square]
 - id: domains-and-non-hausdorff
   name: Domains, Scott topologies, and non-Hausdorff $T_0$ spaces
-  spaces: [three-colour-graph, stationary-limits, evaluation-levels, evaluation-power, evaluation-glue, hofmann-lawson-space, johnstone-dcpo,
+  spaces: [labelled-closed-sets, countable-power-polar-gap-one, countable-power-polar-gap-two,
+           three-colour-graph, stationary-limits, evaluation-levels, evaluation-power, evaluation-glue, hofmann-lawson-space, johnstone-dcpo,
            chen-dcpo, diagonal-sequence-line-times-chen, gap-grid, gap-grid-times-l1, nat-top-scott, omega-one-succ-scott,
            finite-support-scott, support-scott, sierpinski-levels, power-nat-scott, sierpinski-continuum-power, real-scott, unit-interval-scott, two-chains-top-scott, two-chain-scott-circles, descending-circles, point-star-real-projective-plane, five-sheet-presentation, star-five-sheet-presentation, cocountable-copies-five-sheet-presentation, projective-plane-star-plus-figure-eight, cocountable-copies-circle, cocountable-copies-real-projective-plane,
            two-omega-one-top-scott, omega-one-top-noetherian, nat-upper-alexandrov, binary-prefix, ultrafilter-faces, nat-upper-closed-extension,
@@ -201,7 +211,12 @@
            khalimsky-sequence-interval, rationals-sierpinski-wedge, real-line-sierpinski-wedge, sierpinski-circle, mixed-ray, cantor-two-origins,
            ordered-cantor-pairs, ordered-cantor-cube-pairs, cantor-pair-layer,
            circle-doubled-sequence, open-extension-cofinite-naturals, cofinite-point-open-extension-cofinite-naturals, pseudocircle-cofinite-extension, pseudocircle-finite-upper, cofinite-suspension, double-cofinite-suspension, cofinite-signs, cofinite-earring, cofinite-nat-chain, cofinite-real-chain,
-           cofinite-with-discrete-tail]
+           cofinite-with-discrete-tail,
+           closed-alpha-matrices, focal-psi-spaces, polar-gap-spaces,
+           noetherian-paired-labels, noetherian-paired-labels-square,
+           noetherian-paired-labels-power, ordinal-grid, ordinal-labelled-rows, ordinal-pair,
+           ordinal-pair-tree-endpoints, polar-gap-one-square, polar-gap-two-square,
+           three-ideal-points]
 - id: polish-and-rigid
   name: Polish, infinite-dimensional, and rigid spaces
   spaces: [pol-compactum, rsw-space, van-mill-remainder, compact-cubes, disjoint-cubes, hilbert-cube-with-tail,
@@ -229,7 +244,7 @@
            scott-arens-bernstein-space, irregular-lattice-bernstein-space,
            tychonoff-corkscrew-bernstein-space, deleted-corkscrew-bernstein-space,
            bernstein-niemytzki-corkscrew, deleted-bernstein-niemytzki-corkscrew,
-           collapsed-bernstein-set, hewitt-bernstein-tpd, hewitt-condensed-bernstein-cone,
+           collapsed-bernstein-set, lindelof-bernstein, hewitt-bernstein-tpd, hewitt-condensed-bernstein-cone,
            hewitt-condensed-bernstein-niemytzki, hewitt-condensed-comb,
            hewitt-condensed-long-plank, hewitt-condensed-rudin-arc, hewitt-star-doubled-circle,
            hewitt-star-indiscrete-loop, hewitt-star-indiscrete-tail, hewitt-telophase,

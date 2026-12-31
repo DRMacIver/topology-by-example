@@ -1,5 +1,5 @@
 ---
-name: 'Countable compact subsets and the $k$-Menger game under collectionwise Hausdorffness'
+name: 'From $\alpha_4$ to $\alpha_1$ by the $k$-Menger game in collectionwise Hausdorff $T_2$ spaces with countable compact subsets'
 kind: implication
 hypotheses: [alpha-4, collectionwise-hausdorff, t2, strategically-k-menger, compact-sets-countable]
 conclusion: alpha-1
@@ -18,9 +18,9 @@ then [$\alpha_4$](../properties/alpha-4.md) implies
 
 ## Proof
 
-Fix $x$ and a sequence of countably infinite sets converging to $x$.
+Let $S_n$ be countably infinite sets converging to $x$.
 By [absorption in the game](alpha-4-strategic-k-menger-absorption.md)
-some $V$ contains $x$ and all but finitely many terms of each row,
+some $V$ contains $x$ and all but finitely many points of each $S_n$,
 and every open cover of $X$ has a finite subfamily covering $V$.
 
 Every closed discrete subset $D$ of $\overline V$ is closed and
@@ -40,8 +40,9 @@ hence [Menger](strategically-menger-implies-menger.md) and therefore
 $\overline V$ is therefore [compact](lindelof-countably-compact-implies-compact.md).
 
 Now $\overline V$ is countable and Hausdorff, hence has $G_\delta$
-points and is [first countable](pointwise-countable-type-gdelta-points-first-countable.md).
+points and is [first
+countable](pointwise-countable-type-gdelta-points-first-countable.md).
 Apply [$\alpha_1$ there](first-countable-implies-alpha-1.md) to the
-intersections of the original rows with $\overline V$. The resulting
-set still contains all but finitely many points of each original row.
+sets $S_n\cap\overline V$. The resulting set still contains all but finitely
+many points of each $S_n$.
 $\blacksquare$

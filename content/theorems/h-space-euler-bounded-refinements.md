@@ -7,13 +7,14 @@ lean: TopologyByExample.CWComplexes.hSpace_euler_of_supports
 ---
 ## Statement
 
-Let $X$ be a [path connected](../properties/path-connected.md),
+Suppose $X$ is a [path connected](../properties/path-connected.md),
 [semilocally contractible](../properties/semilocally-contractible.md)
-[H-space](../properties/h-space.md). Suppose that for any finite
-family of singular simplices of the same dimension, each open
-neighbourhood assignment on $X$ admits a finite open refinement
-covering their images, with multiplicity bounded by a constant
-independent of the simplices and the assignment.
+[H-space](../properties/h-space.md). Suppose there is a positive integer
+$b$ with the following property. For each finite family of singular
+simplices of the same dimension and each choice of open neighbourhoods
+$W_x$ of the points $x\in X$, there are finitely many open sets covering
+the images of the simplices, each contained in some $W_x$, with no point
+of $X$ in more than $b$ of them.
 
 If $X$ is not [rationally acyclic](../properties/rationally-acyclic.md),
 its [Euler characteristic vanishes](../properties/euler-characteristic-zero.md).

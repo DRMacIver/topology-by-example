@@ -42,7 +42,7 @@ gives $\alpha_1$ in $O$.
 sets with $O$. This gives a weak base since $O$ is open and the
 original sets at each of its points eventually lie in $O$.
 Thus the Kolmogorov quotient of $O$ is
-[weakly first countable](weak-base-finite-quotient.md). It identifies
+[weakly first countable](weak-first-countable-finite-quotient.md). It identifies
 with the open subspace of $Q$ corresponding to $O$ and inherits
 the bound on simultaneous limits. Hence the
 [weak base theorem](weakly-first-countable-unique-sequential-limits-implies-alpha-1.md)

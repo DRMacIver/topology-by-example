@@ -1,5 +1,5 @@
 ---
-name: 'Paths as tests for pointwise convergence'
+name: 'A path in the target makes $\alpha_4$ give $\alpha_2$ in pointwise function spaces'
 kind: general
 concerns:
   properties: [t1, totally-path-disconnected, alpha-4, alpha-2, pseudometrizable]

@@ -1,5 +1,5 @@
 ---
-name: 'Involutions in uniquely homogeneous groups with continuous inversion'
+name: 'Homeomorphisms of uniquely homogeneous groups with continuous inversion are involutions'
 kind: general
 concerns:
   properties: [uniquely-homogeneous, torsion-homeomorphism-group]

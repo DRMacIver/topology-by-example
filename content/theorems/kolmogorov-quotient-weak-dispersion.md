@@ -27,7 +27,7 @@ a connected set. Thus the fibres are countable. Also $Q$ is
 [$T_1$](kolmogorov-quotient-r0.md).
 
 *Finite dimension.* The quotient [remains finite-dimensional](kolmogorov-quotient-finite-dimensional.md).
-It therefore has a [finite bound on simultaneous limits](finite-dimension-simultaneous-limits.md),
+It therefore has a [finite bound on simultaneous limits](t-half-dimension-limits.md),
 which gives [countable $cs^*$-character](weak-quotient-bounded-limits.md).
 
 *Coherence.* The quotient retains [coherence](kolmogorov-quotient-coherent.md)

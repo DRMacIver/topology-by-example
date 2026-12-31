@@ -1,5 +1,5 @@
 ---
-name: 'Pseudonormality and the W-game for T₁⁄₂ spaces'
+name: 'Countably paracompact collectionwise Hausdorff W-spaces that are T₁⁄₂ spaces are pseudonormal'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, countably-paracompact, t-half]
 conclusion: pseudonormal

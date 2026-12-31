@@ -1,5 +1,5 @@
 ---
-name: 'Counting distinguishable points in first-countable R₀ Lindelöf Σ-spaces'
+name: 'First-countable R₀ Lindelöf Σ-spaces have at most continuum many classes of indistinguishable points'
 kind: general
 concerns:
   properties: [lindelof-sigma, first-countable, r0, cardinality-at-most-c]

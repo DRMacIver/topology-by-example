@@ -40,6 +40,7 @@ abbrev Point := {u : ∀ b, Side P b // OnAxis P u}
 /-- The all-zero vector. -/
 def root : Point P := ⟨fun _ ↦ origin, fun _ _ h ↦ (h rfl).elim⟩
 
+/-- The all-zero vector is a point of the space. -/
 instance : Nonempty (Point P) := ⟨root P⟩
 
 /-- Insert a matrix cell on a given axis. -/
@@ -97,6 +98,7 @@ theorem exists_cell {x : Point P} (h : x ≠ root P) : ∃ b, x.val b ≠ origin
   by_contra! hn
   exact h (Subtype.ext (funext hn))
 
+/-- Countably many countable axes cover the space. -/
 instance : Countable (Point P) := by
   let f (a : ℕ × D) := axis P a.1 a.2
   rw [← countable_univ_iff]

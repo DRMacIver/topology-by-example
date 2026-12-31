@@ -18,7 +18,8 @@ Every [strongly KC](../properties/strongly-kc.md)
 
 ## Proof
 
-Since $\aleph_1\le\mathfrak t$, we have
+The [tower number](../axioms/tower-number-aleph-one.md) $\mathfrak t$
+is at least $\aleph_1$, so
 $\mathfrak c<2^{\aleph_1}\le2^{\mathfrak t}$.
 Every compact subspace inherits the strongly KC property, so it is
 [sequentially compact](strongly-kc-power-gap-selection.md)

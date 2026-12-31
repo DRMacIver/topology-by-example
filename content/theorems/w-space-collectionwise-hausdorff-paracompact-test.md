@@ -1,5 +1,5 @@
 ---
-name: 'Paracompactness from countable covers by closures and the W-game'
+name: 'Almost Lindelöf collectionwise Hausdorff W-spaces with closed specialisations are paracompact'
 kind: general
 concerns:
   properties: [w-space, collectionwise-hausdorff, almost-lindelof, has-closed-point, paracompact]

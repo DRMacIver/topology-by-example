@@ -1,18 +1,18 @@
 ---
-name: 'Fréchet–Urysohn selection in locally compact hereditarily paracompact well-filtered $R_0$ spaces'
+name: 'Locally compact, well-filtered, hereditarily paracompact $R_0$ spaces are Fréchet–Urysohn'
 kind: implication
-hypotheses: [locally-compact, well-filtered, r0, hereditarily-paracompact]
+hypotheses: [locally-compact, well-filtered, hereditarily-paracompact, r0]
 conclusion: frechet-urysohn
 status: lean
 lean: TopologyByExample.Alpha.CapturesLimits.selection_paracompact
 lean_proof: >-
-  (@TopologyByExample.Alpha.CapturesLimits.selection_paracompact X t h1 h2 h4 (.inl h3)).2
+  (@TopologyByExample.Alpha.CapturesLimits.selection_paracompact X t h1 h2 h3 (.inl h4)).2
 ---
 ## Statement
 
 Every [locally compact](../properties/locally-compact.md)
-[hereditarily paracompact](../properties/hereditarily-paracompact.md)
 [well-filtered](../properties/well-filtered.md)
+[hereditarily paracompact](../properties/hereditarily-paracompact.md)
 [$R_0$](../properties/r0.md) space is
 [Fréchet–Urysohn](../properties/frechet-urysohn.md).
 

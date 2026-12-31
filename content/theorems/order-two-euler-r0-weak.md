@@ -1,5 +1,5 @@
 ---
-name: Commutativity at Euler characteristic zero in R₀ spaces of dimension at most one under simply connected neighbourhoods
+name: Abelian fundamental groups at Euler characteristic zero in R₀ spaces of dimension at most one under simply connected neighbourhoods
 kind: implication
 hypotheses: [dim-at-most-one, weakly-locally-simply-connected, r0, path-connected, aspherical, euler-characteristic-zero, finitely-generated-fundamental-group]
 conclusion: abelian-fundamental-group

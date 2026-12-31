@@ -23,9 +23,10 @@ then its [Euler characteristic vanishes](../properties/euler-characteristic-zero
 
 ## Proof
 
-Each orbit is an [antichain in the specialisation order](t0-torsion-finitely-many-orbits-implies-d-space.md).
-A strict descent visits each orbit at most once, so from any point
-we can descend to a closed point.
+Every point $x$ has a
+[minimal specialisation](torsion-finite-orbits-minimal-specialisation.md)
+$y\in\overline{\{x\}}$, one for which all points of $\overline{\{y\}}$
+are indistinguishable from $y$. Since $X$ is $T_0$, the point $y$ is closed.
 
 A closed singleton is countable. Hence it can be separated
 by disjoint open neighbourhoods from a closed discrete set missing it.

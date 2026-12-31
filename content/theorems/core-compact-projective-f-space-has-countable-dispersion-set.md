@@ -1,5 +1,5 @@
 ---
-name: 'Separation in projectively Rothberger F-spaces under a countable dispersion set in core-compact pseudonormal spaces'
+name: 'Collectionwise Hausdorffness of core-compact pseudonormal projectively Rothberger F-spaces with a countable dispersion set'
 kind: implication
 hypotheses: [pseudonormal, has-countable-dispersion-set, f-space, projectively-rothberger, core-compact]
 conclusion: collectionwise-hausdorff
@@ -21,7 +21,8 @@ then $X$ is [collectionwise Hausdorff](../properties/collectionwise-hausdorff.md
 ## Proof
 
 At most one point in each indistinguishability class lies outside
-the dispersion set. Two such points would form a connected pair.
+the dispersion set, since two such points would form a connected pair.
+Hence each class is countable.
 Thus the [Kolmogorov quotient is pseudonormal](kolmogorov-quotient-pseudonormal.md).
 It is $T_0$ and [core-compact](kolmogorov-quotient-core-compact.md).
 It inherits the [F-space property](kolmogorov-quotient-f-space.md)

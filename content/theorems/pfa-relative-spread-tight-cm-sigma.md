@@ -1,5 +1,5 @@
 ---
-name: 'From σ-relative compactness to σ-compactness in finite dimension under PFA (countable tightness and countable metacompactness)'
+name: 'Under $\mathsf{PFA}$ and $\mathfrak c=\aleph_2$, σ-relatively compact finite-dimensional $k$-Menger countably metacompact spaces of countable tightness are σ-compact'
 kind: implication
 hypotheses: [finite-dimensional, countable-tightness, countably-metacompact, k-menger, sigma-relatively-compact]
 conclusion: sigma-compact

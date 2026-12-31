@@ -36,8 +36,8 @@ closed under these choices and late enough to contain $(D_n)$.
 Each real at this stage occurred earlier.
 
 Let $d$ be the next Laver real. We prove that this very $d$ gives
-the conclusion. We use the [Laver property of the tail](schreier-laver-model.md)
-over $M[d]$.
+the conclusion. We use [localization](laver-localization.md) over $M[d]$ for
+functions in the final model.
 
 ### Finite lists at each node
 
@@ -54,8 +54,8 @@ $r\le k$ for which every subset of $\{0,\ldots,r-1\}$ has code
 at most $k$. Code the restriction of $x$ to that initial segment,
 using $0$ if there is no such $r$. Each fixed precision becomes
 available at every sufficiently large bound. Apply this with
-$k=d(n)$. The Laver property of the tail places the codes on lists
-$L_n$ in $M[d]$ of size at most $n+1$. Discard entries above $d(n)$.
+$k=d(n)$. Localization places the codes on lists $L_n$ in $M[d]$ of size at
+most $w(n)$, for some function $w$ in $M$. Discard entries above $d(n)$.
 
 Read names for these lists on a Laver tree over $M$. Above a node
 $t$ of length $n$ extending the stem, the immediate successor

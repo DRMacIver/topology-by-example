@@ -28,7 +28,8 @@ we have $w(K)\le\mathfrak c$.
 The [subgroup character bound](group-character-from-subgroup.md)
 gives $\chi(G)\le w(K)$, and
 [weak Lindelöfness](group-weakly-lindelof-subspace-weight.md)
-gives $w(G)\le\chi(G)$. Thus $G$ has weight at most the continuum,
+gives $w(G)\le\chi(G)$, where weight and character are taken to be
+at least $\aleph_0$. Thus $G$ has weight at most the continuum,
 so the [group separability theorem](pointwise-countable-type-weakly-lindelof-group-separable.md)
 applies.
 $\blacksquare$

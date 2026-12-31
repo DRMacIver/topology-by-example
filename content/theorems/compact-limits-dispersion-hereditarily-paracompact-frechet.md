@@ -1,18 +1,18 @@
 ---
-name: 'Fréchet selection in locally compact hereditarily paracompact well-filtered spaces with a countable dispersion set'
+name: 'Locally compact, well-filtered, hereditarily paracompact spaces with a countable dispersion set are Fréchet–Urysohn'
 kind: implication
-hypotheses: [locally-compact, well-filtered, has-countable-dispersion-set, hereditarily-paracompact]
+hypotheses: [locally-compact, well-filtered, hereditarily-paracompact, has-countable-dispersion-set]
 conclusion: frechet-urysohn
 status: lean
 lean: TopologyByExample.Alpha.CapturesLimits.selection_paracompact
 lean_proof: >-
-  (@TopologyByExample.Alpha.CapturesLimits.selection_paracompact X t h1 h2 h4 (.inr (.inr (.inr h3)))).2
+  (@TopologyByExample.Alpha.CapturesLimits.selection_paracompact X t h1 h2 h3 (.inr (.inr (.inr h4)))).2
 ---
 ## Statement
 
 Every [locally compact](../properties/locally-compact.md)
-[hereditarily paracompact](../properties/hereditarily-paracompact.md)
 [well-filtered](../properties/well-filtered.md)
+[hereditarily paracompact](../properties/hereditarily-paracompact.md)
 space with a [countable dispersion set](../properties/has-countable-dispersion-set.md)
 is [Fréchet–Urysohn](../properties/frechet-urysohn.md).
 

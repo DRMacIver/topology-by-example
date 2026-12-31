@@ -1,12 +1,12 @@
 ---
 name: 'Sequential compactness in $\omega$-bounded $R_1$ spaces with $G_\delta$ closed sets'
 kind: implication
-hypotheses: [omega-bounded, gdelta-space, r1]
+hypotheses: [r1, gdelta-space, omega-bounded]
 conclusion: sequentially-compact
 status: lean
 lean: TopologyByExample.Alpha.omega_closed
 lean_proof: >-
-  (@TopologyByExample.Alpha.omega_closed X t h3 h2 h1).2.1
+  (@TopologyByExample.Alpha.omega_closed X t h1 h2 h3).2.1
 ---
 ## Statement
 

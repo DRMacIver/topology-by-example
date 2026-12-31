@@ -1,5 +1,5 @@
 ---
-name: Four $\alpha$-properties on dense subsets
+name: 'Dense subspaces and the label space share four $\alpha$-properties'
 order: 3
 when: [t1-labels, isolated]
 status: lean

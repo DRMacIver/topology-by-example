@@ -10,14 +10,14 @@ lean: TopologyByExample.PointwiseFunctionSpace.ramsey_of_tests
 ## Statement
 
 Let $Z$ have a compatible pseudometric. Let $a,b\in Y$ with $b$
-outside some neighbourhood of $a$. Suppose the
-[two-value tests](pointwise-alpha-tests.md) are available. For any
-continuous maps $F,G:X\to Z^k$, with $k$ finite, and any $r>0$,
-there is a continuous $p:X\to Y$ taking value $a$ where
-$d(F(x),G(x))\le r$ and value $b$ where $d(F(x),G(x))\ge 2r$.
-Use the maximum pseudometric on $Z^k$.
-
-If $C_p(X,Y)$ has [$\alpha_4$](../properties/alpha-4.md), then
+outside some neighbourhood of $a$. Give each finite power $Z^k$ the
+maximum pseudometric $d$. Suppose that for all continuous maps
+$F,G:X\to Z^k$, with $k$ finite, and all $r>0$ there is a continuous
+$p:X\to Y$ taking value $a$ where $d(F(x),G(x))\le r$ and value $b$
+where $d(F(x),G(x))\ge 2r$. These are the
+[two-value tests](pointwise-alpha-tests.md).
+If the [pointwise function space](../operators/pointwise-function-space.md)
+$C_p(X,Y)$ has [$\alpha_4$](../properties/alpha-4.md), then
 $C_p(X,Z)$ has the [Ramsey property](bisequential-ramsey.md).
 
 ## Proof

@@ -18,8 +18,7 @@ of $\mathcal A$ and a finite set $E\subseteq K$ such that every mask
 vanishing on $P\cup E$ vanishes on $T$.
 
 If $\mathcal A$ satisfies the row condition, every set it controls
-leaves all but finitely many rows available. In particular such a set
-misses infinitely many units in each of those rows.
+leaves all but finitely many rows available.
 
 ## Proof
 
@@ -31,5 +30,7 @@ Take witnesses $c$ for arbitrarily large such $j$. Replace $c$ by
 $c-d$ when $c(x)=1$. This kills $x$ and preserves the test at the unit.
 
 Finite induction gives the same conclusion for $P\cup E$. The masks
-there work for $T$ by control. Each detected unit lies outside $T$.
-$\blacksquare$
+there work for $T$ by control. $\blacksquare$
+
+In particular $T$ misses infinitely many units in each available row,
+since each unit detected by a mask vanishing on $T$ lies outside $T$.

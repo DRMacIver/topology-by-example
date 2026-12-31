@@ -1,5 +1,5 @@
 ---
-name: 'Separation in projectively Rothberger F-spaces under a countable homeomorphism group in weakly locally compact pseudonormal spaces'
+name: 'Collectionwise Hausdorffness of weakly locally compact pseudonormal projectively Rothberger F-spaces with a countable homeomorphism group'
 kind: implication
 hypotheses: [pseudonormal, countable-homeomorphism-group, f-space, projectively-rothberger, weakly-locally-compact]
 conclusion: collectionwise-hausdorff

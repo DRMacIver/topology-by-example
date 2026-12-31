@@ -1,5 +1,5 @@
 ---
-name: Bounded multiplicity on compact images with compact point closures
+name: 'Compact point closures bound the multiplicity of open refinements over compact images'
 kind: general
 concerns: {properties: [finite-dimensional, meta-lindelof, second-countable, compact]}
 status: lean

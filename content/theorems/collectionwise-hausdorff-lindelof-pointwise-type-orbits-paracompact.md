@@ -1,5 +1,5 @@
 ---
-name: 'Paracompactness from pointwise countable type and finite orbit height'
+name: 'Paracompactness of Lindelöf collectionwise Hausdorff $T_0$ spaces of pointwise countable type with a torsion homeomorphism group and finitely many orbits'
 kind: implication
 hypotheses: [collectionwise-hausdorff, lindelof, t0, torsion-homeomorphism-group, finitely-many-orbits, pointwise-countable-type]
 conclusion: paracompact

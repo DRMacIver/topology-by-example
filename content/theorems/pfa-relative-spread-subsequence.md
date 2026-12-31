@@ -106,6 +106,9 @@ the condition away from some neighbourhood of $x_n$ and repeat.
 The union of the filters $\mathcal G$ is proper and converges to
 each $x_n$. Their point closures are pairwise disjoint, since two
 intersecting minimal point closures coincide, whereas each $x_n$ has
-a neighbourhood missing all later terms. This contradicts the
-[finite bound for disjoint point closures at limits](finite-dimensional-compact-filter-limits.md).
+a neighbourhood missing all later terms. Let $\dim X\le d$. The complements
+of the unions of all but one of the first $d+2$ closures cover $X$. An
+open shrinking that still covers $X$ has the $i$th closure in its $i$th
+member, so all its members belong to the limit filter and have a common
+point. This contradicts the dimension bound.
 $\blacksquare$

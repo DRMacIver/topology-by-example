@@ -1,5 +1,5 @@
 ---
-name: 'Separation with open components under the absence of nontrivial convergent sequences in weakly locally compact pseudonormal spaces'
+name: 'Collectionwise Hausdorffness of weakly locally compact pseudonormal strongly zero-dimensional spaces with open components and no nontrivial convergent sequence'
 kind: implication
 hypotheses: [pseudonormal, ~has-nontrivial-convergent-sequence, strongly-zero-dimensional, open-components, weakly-locally-compact]
 conclusion: collectionwise-hausdorff
@@ -21,7 +21,7 @@ then $X$ is [collectionwise Hausdorff](../properties/collectionwise-hausdorff.md
 
 ## Proof
 
-An infinite class of indistinguishable points would contain an
+Each class of indistinguishable points is finite, since an infinite one would contain an
 injective sequence converging to each point of the class.
 Thus the [Kolmogorov quotient is pseudonormal](kolmogorov-quotient-pseudonormal.md).
 It is $T_0$ and [weakly locally compact](kolmogorov-quotient-weakly-locally-compact.md).

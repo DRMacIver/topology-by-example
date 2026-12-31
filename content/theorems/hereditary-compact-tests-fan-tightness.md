@@ -1,5 +1,5 @@
 ---
-name: Compact coherence from hereditary paracompactness and fan tightness
+name: 'Compact coherence of hereditarily paracompact pseudoradial spaces with countable fan tightness'
 kind: implication
 hypotheses: [hereditarily-paracompact, pseudoradial, countable-fan-tightness]
 conclusion: k1-space

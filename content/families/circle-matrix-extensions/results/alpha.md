@@ -1,5 +1,5 @@
 ---
-name: Sequence amalgamation in the extension
+name: 'The extension and the input share all five $\alpha$ properties'
 order: 2
 status: lean
 lean: TopologyByExample.Alpha.Torus.Branch.alpha

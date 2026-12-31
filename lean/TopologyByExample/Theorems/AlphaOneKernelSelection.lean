@@ -58,6 +58,16 @@ theorem strict_of_traces [CountablyTightSpace (OnePoint X)]
   exact hv.toHasBasis.tendsto_right_iff.mpr fun n _ ↦
     (eventually_ge_atTop n).mono fun i hi ↦ hv.antitone hi (ha i)
 
+/-- Countable bases on countable traces at infinity preserve the α-properties
+and, under countable tightness, allow diagonal selection of single points. -/
+theorem of_traces
+    (h : ∀ S : Set (OnePoint X), S.Countable → (𝓝[S] ∞).IsCountablyGenerated) :
+    (∀ k : Kind, Space k X → Space k (OnePoint X)) ∧
+    (CountablyTightSpace (OnePoint X) → ∀ A : ℕ → Set (OnePoint X),
+      (∀ n, ∞ ∈ closure (A n)) →
+        ∃ a : ℕ → OnePoint X, (∀ n, a n ∈ A n) ∧ Tendsto a atTop (𝓝 ∞)) :=
+  ⟨fun _ ha ↦ alpha_of_traces h ha, fun _ A hx ↦ strict_of_traces h A hx⟩
+
 variable [CollectionwiseHausdorffSpace X] [WeaklyLocallyCompactSpace X]
 
 /-- Preserve each of the five α-properties. -/

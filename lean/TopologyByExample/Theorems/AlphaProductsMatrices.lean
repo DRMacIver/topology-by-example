@@ -38,8 +38,11 @@ variable (p : Pair) (i : Bool)
 /-- One side of a pair of incompatible matrix tests. -/
 def Side (_p : Pair) (_i : Bool) := D
 
+/-- The matrix topology given by the tests on this side. -/
 instance : TopologicalSpace (Side p i) := grid (p.tests i)
+/-- Each side has countably many cells. -/
 instance : Countable (Side p i) := inferInstanceAs (Countable D)
+/-- The corner belongs to each side. -/
 instance : Nonempty (Side p i) := ⟨(0, 0)⟩
 
 /-- Singletons can be removed from any open set. -/

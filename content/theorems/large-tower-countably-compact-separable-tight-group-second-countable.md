@@ -1,5 +1,5 @@
 ---
-name: 'Separable countably compact groups of countable tightness when $\mathfrak t>\aleph_1$'
+name: 'Separable countably compact groups of countable tightness are second countable when $\mathfrak t>\aleph_1$'
 kind: implication
 hypotheses: [admits-topological-group-structure, countably-compact, countable-tightness, separable]
 conclusion: second-countable

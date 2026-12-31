@@ -1,5 +1,5 @@
 ---
-name: 'Countable compact subsets in weakly first countable $k$-Menger spaces'
+name: 'Countability of weakly first countable $k$-Menger spaces with countable compact subsets'
 kind: implication
 hypotheses: [weakly-first-countable, k-menger, compact-sets-countable]
 conclusion: countable

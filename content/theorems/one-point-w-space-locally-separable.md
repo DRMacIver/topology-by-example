@@ -1,5 +1,5 @@
 ---
-name: 'Local separability and the W-game at infinity'
+name: 'Locally separable spaces whose one-point compactification is a W-space are strongly paracompact'
 kind: transfer
 operator: one-point-compactification
 clauses:

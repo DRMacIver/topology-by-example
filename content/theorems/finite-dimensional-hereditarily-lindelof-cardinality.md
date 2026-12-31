@@ -1,5 +1,5 @@
 ---
-name: A cardinal bound for finite-dimensional hereditarily Lindelöf spaces
+name: 'Finite-dimensional hereditarily Lindelöf $T_1$ spaces have cardinality at most $\mathfrak c$'
 kind: implication
 hypotheses: [t1, finite-dimensional, hereditarily-lindelof]
 conclusion: cardinality-at-most-c

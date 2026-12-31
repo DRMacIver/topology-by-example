@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.AlphaTwoTorusExamples
+public import TopologyByExample.Spaces.AlphaTwoTorusLarge
+public import TopologyByExample.Spaces.AlphaTwoTorusCompact
 public import TopologyByExample.Spaces.AlphaTwoGroup
 public import TopologyByExample.Spaces.AlphaTwoSparseGroup
 
@@ -58,6 +60,18 @@ theorem three_gap (h : pseudoIntersectionNumber = 𝔠) :
     (RamseyGroup.embedding h) (RamseyGroup.ramsey h)
   exact ⟨b, fun hb ↦ RamseyGroup.not_alpha_two h ((space_iff e).mpr hb),
     e.symm.injective.countable⟩
+
+/-- The extension of the sparse tower input has the same α₂ gap. -/
+theorem two_gap_extension (h : pseudoIntersectionNumber = boundingNumber) :
+    ∃ b : Base, b.Two ∧ Countable b.group ∧ Space .two b.Carrier ∧ ¬Space .half b.Carrier :=
+  let ⟨b, hb, hc⟩ := two_gap h
+  ⟨b, hb, hc, b.alpha_two hb, b.not_half hb⟩
+
+/-- The extension of the triangular selection input has α₃ but not α₂. -/
+theorem three_gap_extension (h : pseudoIntersectionNumber = 𝔠) :
+    ∃ b : Base, b.Three ∧ Countable b.group ∧ Space .three b.Carrier ∧ ¬Space .two b.Carrier :=
+  let ⟨b, hb, hc⟩ := three_gap h
+  ⟨b, hb, hc, b.alpha_three, b.not_two hb⟩
 
 /-- The two chosen inputs use the same axiom, although the α₂ gap only needs 𝔭 = 𝔟. -/
 theorem both (h : pseudoIntersectionNumber = 𝔠) :

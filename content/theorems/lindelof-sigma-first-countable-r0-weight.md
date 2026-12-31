@@ -1,5 +1,5 @@
 ---
-name: 'Weight of first-countable R₀ Lindelöf Σ-spaces'
+name: 'First-countable R₀ Lindelöf Σ-spaces have weight at most the continuum'
 kind: implication
 hypotheses: [first-countable, r0, lindelof-sigma]
 conclusion: weight-at-most-c

@@ -11,7 +11,8 @@ lean_proof: "(@TopologyByExample.AlphaSpread.bounded_selection X t h1 h2 a1 h3).
 ## Statement
 
 Assume [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md).
-Every [hereditarily collectionwise normal](../properties/hereditarily-collectionwise-normal.md)
+Every [hereditarily collectionwise
+normal](../properties/hereditarily-collectionwise-normal.md)
 [$\omega$-bounded](../properties/omega-bounded.md)
 [$R_1$](../properties/r1.md) space of
 [countable tightness](../properties/countable-tightness.md) is
@@ -21,6 +22,6 @@ Every [hereditarily collectionwise normal](../properties/hereditarily-collection
 
 Every closed separable subspace is compact and first countable by the
 [proof for $\alpha_1$](ma-aleph-one-collectionwise-omega-bounded-alpha-1.md).
-At countable tightness this gives
+Given countable tightness, this yields
 [strict Fréchet selection](alpha-countable-closure-selection.md).
 $\blacksquare$

@@ -1,5 +1,5 @@
 ---
-name: 'Testing closed sets with countably compact neighbourhood closures'
+name: 'Closed sets are $G_\delta$ under countable fan tightness, a σ-locally finite network and countably compact neighbourhood closures'
 kind: general
 concerns:
   properties: [sigma-locally-finite-network, locally-relatively-compact, countably-compact, countable-fan-tightness, gdelta-space]

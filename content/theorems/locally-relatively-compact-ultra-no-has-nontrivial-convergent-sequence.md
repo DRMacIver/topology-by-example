@@ -21,7 +21,7 @@ then $X$ is [ultraparacompact](../properties/ultraparacompact.md).
 
 ## Proof
 
-An infinite class of indistinguishable points would contain an
+Each class of indistinguishable points is finite, since an infinite one would contain an
 injective sequence converging to each point of the class.
 Thus the [Kolmogorov quotient is pseudonormal](kolmogorov-quotient-pseudonormal.md).
 It is $T_0$ and [locally relatively compact](kolmogorov-quotient-locally-relatively-compact.md).

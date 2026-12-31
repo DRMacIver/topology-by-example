@@ -1,5 +1,5 @@
 ---
-name: 'Countable extent on weakly σ-discrete spaces when $\mathfrak b>\aleph_1$'
+name: 'Countability of weakly first countable weakly σ-discrete $T_1$ spaces of countable extent when $\mathfrak b>\aleph_1$'
 kind: implication
 hypotheses: [weakly-first-countable, t1, weakly-sigma-discrete, countable-extent]
 conclusion: countable

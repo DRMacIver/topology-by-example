@@ -1,5 +1,5 @@
 ---
-name: 'Compact neighbourhood closures from weak local compactness and the W-game'
+name: 'Weakly locally compact collectionwise Hausdorff W-spaces with closed specialisations are locally relatively compact'
 kind: general
 concerns:
   properties: [w-space, weakly-locally-compact, collectionwise-hausdorff, has-closed-point, locally-relatively-compact]

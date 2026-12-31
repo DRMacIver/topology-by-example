@@ -1,5 +1,5 @@
 ---
-name: 'Compact coherence of countable powers of locally compact spaces'
+name: 'Countable powers of locally compact spaces are $k_1$-spaces'
 kind: transfer
 operator: countable-power
 clauses:

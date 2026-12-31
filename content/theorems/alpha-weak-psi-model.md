@@ -1,5 +1,5 @@
 ---
-name: 'Realising all five local $\alpha$-properties on one compact weakly first countable space'
+name: 'The five local $\alpha$-properties at a point are realised by a Ψ-space with two additional points'
 kind: general
 concerns:
   properties: [alpha-1, alpha-1-5, alpha-2, alpha-3, alpha-4, weakly-first-countable, has-focal-point, compact, countable]

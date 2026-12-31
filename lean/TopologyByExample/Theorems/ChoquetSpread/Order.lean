@@ -44,8 +44,10 @@ namespace Cond
 
 variable {P : Plan O}
 
+/-- The condition with no labels. -/
 instance : Nonempty (Cond P) := ⟨⟨∅, fun _ ↦ [], by simp⟩⟩
 
+/-- Conditions are ordered by adding labels and continuing plays. -/
 instance : Preorder (Cond P) where
   le p q := p.s ⊆ q.s ∧ ∀ i ∈ p.s, p.l i <+: q.l i
   le_refl _ := ⟨Finset.Subset.refl _, fun _ _ ↦ List.prefix_rfl⟩

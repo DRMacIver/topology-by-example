@@ -1,5 +1,5 @@
 ---
-name: 'Countable spread and countable extent in the W-game at infinity'
+name: 'The Lindelöf property from countable spread or extent when the one-point compactification is a W-space'
 kind: transfer
 operator: one-point-compactification
 clauses:

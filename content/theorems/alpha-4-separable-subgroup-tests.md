@@ -1,5 +1,5 @@
 ---
-name: 'Compact sets testing convergence on closed separable subgroups'
+name: '$\alpha_4$ groups with compact convergence tests on closed separable subgroups have $\alpha_1$'
 kind: general
 concerns:
   properties: [admits-topological-group-structure, t2, separable, compact, alpha-4, alpha-1]

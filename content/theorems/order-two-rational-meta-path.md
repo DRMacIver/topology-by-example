@@ -1,5 +1,5 @@
 ---
-name: Rational acyclicity and first homology in countably metacompact meta-Lindelöf spaces of dimension at most one under local path connectedness
+name: Rationally acyclic, locally path connected, semilocally simply connected countably metacompact meta-Lindelöf spaces of dimension at most one have trivial first homology
 kind: implication
 hypotheses: [dim-at-most-one, locally-path-connected, semilocally-simply-connected, countably-metacompact, meta-lindelof, rationally-acyclic]
 conclusion: trivial-first-homology
@@ -19,7 +19,10 @@ then it has [trivial first homology](../properties/trivial-first-homology.md).
 
 ## Proof
 
-Point closures are countably compact by countable metacompactness.
+Point closures are countably compact. Indeed, add $X\setminus\overline{\{x\}}$
+to a countable cover of $\overline{\{x\}}$ by open sets of $X$ and take a
+point-finite open refinement. The members meeting the closure all contain
+$x$, so there are finitely many of them.
 Every closed countably compact subset inherits meta-Lindelöfness
 and is [compact](countably-compact-meta-lindelof-implies-compact.md).
 In particular the point closures are compact.

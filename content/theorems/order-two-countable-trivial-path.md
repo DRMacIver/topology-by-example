@@ -1,5 +1,5 @@
 ---
-name: Vanishing first homology and finite fundamental groups in dimension at most one under local path connectedness and semilocal simple connectivity
+name: 'Finite fundamental groups from vanishing first homology in dimension at most one under local path connectedness and semilocal simple connectivity'
 kind: implication
 hypotheses: [dim-at-most-one, countably-paracompact, meta-lindelof, locally-path-connected, semilocally-simply-connected, trivial-first-homology]
 conclusion: finite-fundamental-group

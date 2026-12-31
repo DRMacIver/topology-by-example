@@ -1,5 +1,5 @@
 ---
-name: 'The $k$-Menger game with $G_\delta$ points in paracompact $k_1$-Hausdorff spaces'
+name: 'From $\alpha_4$ to $\alpha_1$ by the $k$-Menger game in paracompact $k_1$-Hausdorff spaces with $G_\delta$ points'
 kind: implication
 hypotheses: [alpha-4, paracompact, k1-hausdorff, strategically-k-menger, gdelta-points]
 conclusion: alpha-1

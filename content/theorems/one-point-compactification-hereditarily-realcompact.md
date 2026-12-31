@@ -1,5 +1,5 @@
 ---
-name: 'Hereditary realcompactness and one-point compactification'
+name: 'The one-point compactification of a weakly locally compact hereditarily realcompact space is hereditarily realcompact'
 kind: transfer
 operator: one-point-compactification
 clauses:

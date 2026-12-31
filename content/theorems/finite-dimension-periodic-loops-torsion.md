@@ -1,5 +1,5 @@
 ---
-name: Local path connectivity and torsion in finite-dimensional spaces with periodic homeomorphisms and finitely many orbits
+name: Torsion-free fundamental groups from local path connectivity in finite-dimensional spaces with periodic homeomorphisms and finitely many orbits
 kind: implication
 hypotheses: [semilocally-simply-connected, torsion-homeomorphism-group, finitely-many-orbits, locally-path-connected, finite-dimensional, aspherical, meta-lindelof]
 conclusion: torsion-free-fundamental-group

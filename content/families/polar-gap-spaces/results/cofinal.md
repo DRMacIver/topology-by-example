@@ -1,7 +1,8 @@
 ---
-name: A gap with both sides cofinal in the opposite polars
+name: 'Under CH some gap has both sides cofinal in the opposite polars'
 order: 3
 status: lean
+axioms: [ch]
 lean: TopologyByExample.Alpha.PolarGap.Recursion.exists_cofinal
 ---
 ## Statement

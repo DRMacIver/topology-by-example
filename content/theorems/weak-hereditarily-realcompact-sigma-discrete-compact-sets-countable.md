@@ -1,5 +1,5 @@
 ---
-name: 'Compact sets in weakly first countable hereditarily realcompact σ-discrete spaces'
+name: 'Countable compact subsets in weakly first countable hereditarily realcompact σ-discrete spaces'
 kind: implication
 hypotheses: [weakly-first-countable, hereditarily-realcompact, sigma-discrete]
 conclusion: compact-sets-countable

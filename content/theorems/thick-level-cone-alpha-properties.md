@@ -27,10 +27,13 @@ lean_proof: >-
 ---
 ## Statement
 
-For $k=1,2,3,4$, the [thick level cone](../operators/thick-level-cone.md)
-over $X$ has $\alpha_k$ if and only if $X$ does. It has
+Each of [$\alpha_1$](../properties/alpha-1.md),
+[$\alpha_2$](../properties/alpha-2.md), [$\alpha_3$](../properties/alpha-3.md)
+and [$\alpha_4$](../properties/alpha-4.md)
+holds in the [thick level cone](../operators/thick-level-cone.md)
+over $X$ if and only if it holds in $X$. The cone has
 [$\alpha_{1.5}$](../properties/alpha-1-5.md) if and only if $X$
-has [$\alpha_1$](../properties/alpha-1.md).
+has $\alpha_1$.
 
 ## Proof
 

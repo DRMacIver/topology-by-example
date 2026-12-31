@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Alpha.NoethTower.Point
-  module: TopologyByExample.Spaces.AlphaProductsNoethTowerBlocks
+  module: TopologyByExample.Spaces.AlphaProductsNoethTowerProfile
 references:
   - {source: van-douwen-1993-anti-hausdorff, locator: 'Lemmas 7.2–7.5, pp. 153–155', note: 'The countable labelling of the family.'}
 forms:

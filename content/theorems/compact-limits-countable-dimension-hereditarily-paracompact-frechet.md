@@ -1,18 +1,18 @@
 ---
-name: 'Fréchet selection in locally compact hereditarily paracompact well-filtered countable-dimensional spaces'
+name: 'Locally compact, well-filtered, hereditarily paracompact countable-dimensional spaces are Fréchet–Urysohn'
 kind: implication
-hypotheses: [locally-compact, well-filtered, countable-dimensional, hereditarily-paracompact]
+hypotheses: [locally-compact, well-filtered, hereditarily-paracompact, countable-dimensional]
 conclusion: frechet-urysohn
 status: lean
 lean: TopologyByExample.Alpha.CapturesLimits.selection_paracompact
 lean_proof: >-
-  (@TopologyByExample.Alpha.CapturesLimits.selection_paracompact X t h1 h2 h4 (.inr (.inr (.inl h3)))).2
+  (@TopologyByExample.Alpha.CapturesLimits.selection_paracompact X t h1 h2 h3 (.inr (.inr (.inl h4)))).2
 ---
 ## Statement
 
 Every [locally compact](../properties/locally-compact.md)
-[hereditarily paracompact](../properties/hereditarily-paracompact.md)
 [well-filtered](../properties/well-filtered.md)
+[hereditarily paracompact](../properties/hereditarily-paracompact.md)
 [countable-dimensional](../properties/countable-dimensional.md)
 space is [Fréchet–Urysohn](../properties/frechet-urysohn.md).
 

@@ -1,5 +1,5 @@
 ---
-name: The KC condition on the one-point Lindelöf extension of a metrizable space
+name: The one-point Lindelöf extension of a metrizable space is KC exactly when compact subsets of the space are countable
 kind: transfer
 operator: one-point-lindelof-extension
 clauses:

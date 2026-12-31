@@ -1,5 +1,5 @@
 ---
-name: 'Countable fibres and a bound on simultaneous limits'
+name: 'Countable $cs^*$-character of countable-to-one quotients with boundedly many simultaneous limits'
 kind: general
 concerns:
   properties: [weakly-first-countable, t1, finite-dimensional, unique-sequential-limits]

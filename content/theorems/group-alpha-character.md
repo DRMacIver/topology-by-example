@@ -1,5 +1,5 @@
 ---
-name: 'The character threshold for the five $\alpha$-properties of groups of pointwise countable type'
+name: 'A group of pointwise countable type has each $\alpha$-property exactly when its character is below $\mathfrak b$'
 kind: general
 concerns:
   properties: [pointwise-countable-type, admits-topological-group-structure, alpha-1, alpha-1-5, alpha-2, alpha-3, alpha-4]

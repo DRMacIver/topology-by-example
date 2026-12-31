@@ -1,5 +1,5 @@
 ---
-name: Fan tightness and a countable dispersion set under hereditary paracompactness
+name: 'Pseudoradial hereditarily paracompact spaces with countable fan tightness and a countable dispersion set are sequential'
 kind: implication
 hypotheses: [pseudoradial, hereditarily-paracompact, has-countable-dispersion-set, countable-fan-tightness]
 conclusion: sequential

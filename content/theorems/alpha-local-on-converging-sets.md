@@ -8,7 +8,11 @@ lean: TopologyByExample.Alpha.of_embedding_at
 ---
 ## Statement
 
-Fix $k\in\{1,1.5,2,3,4\}$. Let $(S_n)_n$ be a sequence of
+Let $\alpha_k$ be one of the properties [$\alpha_1$](../properties/alpha-1.md),
+[$\alpha_{1.5}$](../properties/alpha-1-5.md),
+[$\alpha_2$](../properties/alpha-2.md), [$\alpha_3$](../properties/alpha-3.md)
+and [$\alpha_4$](../properties/alpha-4.md).
+Let $(S_n)_n$ be a sequence of
 countably infinite subsets of $X$ converging to $x$, pairwise disjoint
 if $k=1.5$. Suppose a subspace $Y$ with $\alpha_k$ contains $x$ and
 all but finitely many points of each $S_n$. Then there is a countably

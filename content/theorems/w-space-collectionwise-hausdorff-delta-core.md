@@ -1,5 +1,5 @@
 ---
-name: 'Core-compactness and the W-game for countably metacompact T₀ Δ-spaces'
+name: 'Core-compact collectionwise Hausdorff W-spaces that are countably metacompact T₀ Δ-spaces are locally relatively compact'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, core-compact, t0, countably-metacompact, delta-set-space]
 conclusion: locally-relatively-compact

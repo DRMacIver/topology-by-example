@@ -21,7 +21,7 @@ then $X$ has
 
 Each compact subspace is Hausdorff, so it is regular and locally
 compact. It inherits countable tightness, giving
-[countable strong fan tightness](regular-countably-compact-countable-tightness-strong-fan.md)
+[countable strong fan tightness](countably-compact-regular-tight-imply-strong-fan.md)
 and in particular countable fan tightness. The latter gives
 [simultaneous compact witnesses](pointwise-countable-type-compact-witnesses.md).
 Thus the [compact witness test](compact-witnesses-fan-tightness.md)

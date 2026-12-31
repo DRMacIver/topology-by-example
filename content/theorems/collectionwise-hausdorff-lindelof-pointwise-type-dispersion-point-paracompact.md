@@ -1,5 +1,5 @@
 ---
-name: 'Paracompactness from pointwise countable type and a dispersion point'
+name: 'Collectionwise Hausdorff Lindelöf T₀ spaces of pointwise countable type with a dispersion point are paracompact'
 kind: implication
 hypotheses: [t0, has-dispersion-point, collectionwise-hausdorff, lindelof, pointwise-countable-type]
 conclusion: paracompact

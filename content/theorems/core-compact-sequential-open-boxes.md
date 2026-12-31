@@ -17,7 +17,7 @@ for each $i$, then $A$ meets $\prod_i U_i$.
 
 ## Proof
 
-Take open neighbourhoods $V_i$ of $x_i$ with $V_i\ll U_i$.
+Take open neighbourhoods $V_i$ of $x_i$ with [$V_i\ll U_i$](../glossary/way-below-relation.md).
 Exhaust the coordinates by increasing finite sets $F_n$ and choose
 $a_n\in A$ with $a_n(i)\in V_i$ for all $i\in F_n$.
 

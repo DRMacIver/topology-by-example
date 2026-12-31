@@ -12,7 +12,9 @@ Let $\mathcal A$ be an almost disjoint family of infinite subsets of
 $\mathbb N$. A set in the [one-point compactification](../operators/one-point-compactification.md)
 of the [Ψ-space](../families/psi-spaces/index.md) of $\mathcal A$ converges
 to $\infty$ if and only if its natural-number part meets each $a\in\mathcal A$
-in a finite set. Here finite sets are allowed.
+in a finite set. Here a set converges to a point if every
+neighbourhood of the point contains all but finitely many of its members,
+so finite sets are allowed.
 
 ## Proof
 

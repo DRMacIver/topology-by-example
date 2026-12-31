@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.AlphaProductsNoethTowerBlocks
+public import TopologyByExample.Spaces.AlphaProductsNoethTowerAlpha
+public import TopologyByExample.Spaces.AlphaProductsNoethTowerTests
 public import TopologyByExample.Theorems.NetworkValues
 
 /-!

@@ -30,8 +30,9 @@ $K$ suffices. Otherwise $S\setminus K$ is still infinite and converges
 to $x$, so $x\in\overline{S\setminus K}$. A witness from $\mathcal L$
 lies inside $U$ and meets $S\setminus K$ infinitely often.
 
-Thus $C$ has countable $cs^*$-character. Since $\alpha_4$ passes to
-subspaces, the [countable character argument](alpha-4-countable-cs-star-no-separation.md)
+Thus each point of $C$ has a countable family of sets witnessing
+convergence to it. Since $\alpha_4$ passes to subspaces, the
+[selection theorem for such families](alpha-4-countable-cs-star-no-separation.md)
 gives $\alpha_1$ on $C$. Take for $C$ the union of the given rows
 and their common limit to obtain $\alpha_1$ on $X$.
 

@@ -1,5 +1,5 @@
 ---
-name: Vanishing Euler characteristic and finite generation of fundamental groups in dimension at most one under semilocal contractibility
+name: 'Finite generation of fundamental groups from vanishing Euler characteristic in dimension at most one under semilocal contractibility'
 kind: implication
 hypotheses: [dim-at-most-one, countably-paracompact, meta-lindelof, semilocally-contractible, euler-characteristic-zero]
 conclusion: finitely-generated-fundamental-group

@@ -1,5 +1,5 @@
 ---
-name: 'Separation in projectively Rothberger F-spaces under an abelian homeomorphism group in core-compact pseudonormal spaces'
+name: 'Collectionwise Hausdorffness of core-compact pseudonormal projectively Rothberger F-spaces with an abelian homeomorphism group'
 kind: implication
 hypotheses: [pseudonormal, abelian-homeomorphism-group, f-space, projectively-rothberger, core-compact]
 conclusion: collectionwise-hausdorff

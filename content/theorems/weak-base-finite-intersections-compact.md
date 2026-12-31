@@ -1,5 +1,5 @@
 ---
-name: 'Detecting finiteness with weak bases'
+name: 'Finiteness of subsets of relatively compact sets from finite traces on weak basic sets'
 kind: general
 concerns:
   properties: [weakly-first-countable]

@@ -1,5 +1,5 @@
 ---
-name: 'Counting the finite Cantor–Bendixson layers without uncountable $Q$-sets'
+name: 'Without uncountable $Q$-sets, separable completely normal sequential spaces of finite Cantor–Bendixson rank are countable'
 kind: implication
 hypotheses: [completely-normal, sequential, finite-cantor-bendixson-rank, separable]
 conclusion: countable

@@ -1,5 +1,5 @@
 ---
-name: 'From core-compactness to compact neighbourhoods in finite dimension under PFA (countable tightness and countable metacompactness)'
+name: 'Under $\mathsf{PFA}$ and $\mathfrak c=\aleph_2$, core-compact finite-dimensional $k$-Menger countably metacompact spaces of countable tightness are weakly locally compact'
 kind: implication
 hypotheses: [finite-dimensional, countable-tightness, countably-metacompact, k-menger, core-compact]
 conclusion: weakly-locally-compact

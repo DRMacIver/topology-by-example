@@ -1,5 +1,5 @@
 ---
-name: 'Clopen supersets from the W-game at infinity'
+name: 'Clopen Lindelöf hulls in spaces whose one-point compactification is a W-space'
 kind: general
 concerns:
   properties: [locally-relatively-compact, locally-separable, w-space, lindelof]

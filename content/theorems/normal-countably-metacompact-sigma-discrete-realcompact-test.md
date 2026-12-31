@@ -21,10 +21,11 @@ Then $X$ is [realcompact](../properties/realcompact.md).
 By the [ultrafilter criterion](real-ultrafilter-criterion.md)
 for [completely regular](normal-r0-implies-completely-regular.md)
 $T_1$ spaces, take an ultrafilter $p$ along which every continuous
-real function has a finite limit. As in the first paragraph of
-[the normal $\Delta$-space argument](normal-delta-set-space-countable-ultrafilter-cover.md),
-normality gives an ultrafilter $q$ containing each closed set whose
-every open neighbourhood belongs to $p$.
+real function has a finite limit. Consider the closed sets all of whose
+open neighbourhoods belong to $p$. If finitely many of them had empty
+intersection, normality would give them open neighbourhoods with empty
+intersection, which is impossible for members of $p$. Hence some
+ultrafilter $q$ contains all these closed sets.
 
 This includes all closed members of $p$. Hence each continuous real
 function has the same limit along $q$ as along $p$, by considering

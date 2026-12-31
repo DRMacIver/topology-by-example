@@ -18,8 +18,10 @@ subset is [compact](../properties/compact.md), then $X$ is
 
 ## Proof
 
-Countable paracompactness gives countable metacompactness, so
-[singleton closures are countably compact](t0-meta-lindelof-countably-metacompact-nonempty-implies-has-closed-point.md)
+Every open set meeting $\overline{\{x\}}$ contains $x$. Countable
+paracompactness gives a point-finite open refinement of any countable
+open cover, and only the finitely many members containing $x$ meet
+$\overline{\{x\}}$. Thus singleton closures are countably compact
 and hence compact. Each contains a minimal nonempty closed subset
 by compactness and Zorn's lemma. This is a singleton by $T_0$.
 

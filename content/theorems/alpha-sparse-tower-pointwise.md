@@ -9,12 +9,17 @@ lean: TopologyByExample.Alpha.SparseScale.pointwise
 ---
 ## Statement
 
-Assume $\mathfrak p=\mathfrak b$. There is a γ-subspace $B$ of
-[Cantor space](../spaces/cantor-set/index.md) such that
+Assume that the
+[pseudo-intersection number](../axioms/pseudo-intersection-number-continuum.md)
+$\mathfrak p$ equals the
+[bounding number](../axioms/bounding-number-aleph-one.md) $\mathfrak b$.
+There is a subspace $B$ of
+[Cantor space](../spaces/cantor-set/index.md) which is a
+[γ-set](../properties/gamma-space.md) and such that
 [$C_p(B,\mathbb R)$](../operators/pointwise-function-space.md) is
-strictly Fréchet–Urysohn and [Ramsey](bisequential-ramsey.md), but
-fails [$\alpha_{1.5}$](../properties/alpha-1-5.md). In particular it
-has [$\alpha_2$](strictly-frechet-urysohn-implies-alpha-2.md).
+[strictly Fréchet–Urysohn](../properties/strictly-frechet-urysohn.md) and
+[Ramsey](bisequential-ramsey.md), but
+fails [$\alpha_{1.5}$](../properties/alpha-1-5.md).
 
 ## Proof
 
@@ -39,3 +44,6 @@ For each missed interval, the first member $m$ of $x$ above $a_i$
 is at least $a_{i+1}$. Infinitely many distinct members of $A$ thus
 take values at least one at $x$, contradicting convergence.
 $\blacksquare$
+
+By strict Fréchet selection the space has
+[$\alpha_2$](strictly-frechet-urysohn-implies-alpha-2.md).

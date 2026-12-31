@@ -20,4 +20,4 @@ and [torsion](../properties/torsion-homeomorphism-group.md) with
 
 The orbits are disjoint nonempty open sets. The countable chain
 condition makes their number at most countable.
-Apply the [criterion using returns to a local π-base](baire-periodic-countable-separable.md).
+Apply the [criterion using returns to a local π-base](baire-periodic-countable-separable.md). $\blacksquare$

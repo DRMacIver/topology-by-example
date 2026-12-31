@@ -1,5 +1,5 @@
 ---
-name: Compactness from local separation by Gδ sets
+name: 'Compactness of countably compact sets separated by $G_\delta$ sets'
 kind: general
 concerns: {properties: [compact, countably-compact, gdelta-points]}
 status: lean

@@ -1,5 +1,5 @@
 ---
-name: Vanishing first homology and finite fundamental groups in dimension at most one under simply connected neighbourhoods
+name: 'Finite fundamental groups from vanishing first homology in dimension at most one under simply connected neighbourhoods'
 kind: implication
 hypotheses: [dim-at-most-one, countably-paracompact, meta-lindelof, weakly-locally-simply-connected, trivial-first-homology]
 conclusion: finite-fundamental-group

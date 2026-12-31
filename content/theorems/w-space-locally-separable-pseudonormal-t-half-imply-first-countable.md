@@ -1,5 +1,5 @@
 ---
-name: 'Locally separable pseudonormal W-spaces with open or closed singletons'
+name: 'Locally separable pseudonormal $T_{1/2}$ W-spaces are first countable'
 kind: implication
 hypotheses: [w-space, locally-separable, pseudonormal, t-half]
 conclusion: first-countable

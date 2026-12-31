@@ -1,5 +1,5 @@
 ---
-name: 'Compact Hausdorff tests, coherence and well-filteredness over locally relatively compact spaces'
+name: '$k_2$-Hausdorffness, coherence and well-filteredness at infinity over locally relatively compact spaces'
 kind: transfer
 operator: one-point-compactification
 clauses:

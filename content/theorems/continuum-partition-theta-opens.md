@@ -1,5 +1,5 @@
 ---
-name: Counting sets with internal closed neighbourhoods
+name: 'At most $\mathfrak c$ $\theta$-open sets in spaces of countable spread under a partition principle'
 kind: general
 concerns: {properties: [countable-spread, t2, regular, countable-dimensional]}
 status: lean
@@ -8,6 +8,7 @@ references:
 - source: dow-juhasz-2025
   locator: 'Propositions 2.3 and 2.4, Theorem 2.5'
   note: 'Strong right separation and the cardinality and weight bounds.'
+axioms: [continuum-partition]
 ---
 ## Statement
 
@@ -27,7 +28,7 @@ An uncountable set of colour zero would give an uncountable discrete
 subspace, as the $V_i$ would isolate its points.
 
 In the other case take the cofinal set $S$ supplied by the principle.
-Apply the [covering lemma for countable spread](r1-countable-spread-implies-density-at-most-c.md)
+Apply the [covering lemma for countable spread](continuum-partition-regular-opens.md)
 to $\{x_i:i\in S\}$ with the neighbourhoods $V_i$. There is a countable
 $A\subseteq S$ such that
 $$

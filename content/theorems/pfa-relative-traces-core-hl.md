@@ -18,7 +18,7 @@ Assume the [Proper Forcing Axiom](../axioms/pfa.md). Every
 
 ## Proof
 
-For any point $x$ take an open neighbourhood $U\ll X$. Every open
-cover of $X$ has a finite subfamily covering $U$, so $U$ lies in a
+By core-compactness any point $x$ has an open neighbourhood $U$ such that
+every open cover of $X$ has a finite subfamily covering $U$. Thus $U$ lies in a
 [compact set](pfa-relative-traces-bounds.md). This set is a compact
 neighbourhood of $x$. $\blacksquare$

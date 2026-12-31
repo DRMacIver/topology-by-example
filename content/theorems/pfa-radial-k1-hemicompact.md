@@ -20,8 +20,9 @@ Every [compactly coherent](../properties/k1-space.md)
 ## Proof
 
 The space admits [eventual finite selections](pfa-radial-eventual-selections.md)
-for $k$-covers. By compact coherence the sets meeting every compact
-set finitely are [locally finite](compact-finite-p-ideal-dichotomy.md)
+for $k$-covers. By compact coherence the sets meeting every compact set finitely are
+locally finite, by the first step of the
+[relative compactness argument](compact-finite-p-ideal-dichotomy.md),
 and form a [$P$-ideal](eventual-compact-p-ideal.md).
 In particular, given a sequence of infinite such sets, one such set
 meets each of them infinitely often. Thus the space is

@@ -1,5 +1,5 @@
 ---
-name: 'From $\alpha_4$ to $\alpha_1$ on discrete layers without uncountable $Q$-sets'
+name: 'From $\alpha_4$ to $\alpha_1$ on weakly first countable completely normal σ-discrete spaces when every $Q$-set is countable'
 kind: implication
 hypotheses: [weakly-first-countable, completely-normal, sigma-discrete, alpha-4]
 conclusion: alpha-1

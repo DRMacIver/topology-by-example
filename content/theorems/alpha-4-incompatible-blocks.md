@@ -39,9 +39,6 @@ following properties.
    * For each $a$, $(y_{\langle a,t\rangle})_i\in P_a$ for all
      sufficiently large $t$.
 
-The sets $P_a$ are used to build a
-[matrix with incompatible diagonals](alpha-4-incompatible-strong-fan.md).
-
 ## Proof
 
 On candidate indices $(n,m)$ choose an ultrafilter containing all
@@ -97,3 +94,6 @@ eventually contributes to $G_j$ since $l_j\to\infty$, giving the
 second alternative of condition 2. All the eventual requirements
 at the old coordinates still hold, as do all the singleton requests.
 $\blacksquare$
+
+The sets $P_a$ are used to build a
+[matrix with incompatible diagonals](alpha-4-incompatible-strong-fan.md).

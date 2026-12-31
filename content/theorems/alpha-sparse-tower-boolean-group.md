@@ -8,7 +8,10 @@ lean: TopologyByExample.Alpha.SparseScale.boolean_group
 ---
 ## Statement
 
-Assume $\mathfrak p=\mathfrak b$. There is a
+Assume that the
+[pseudo-intersection number](../axioms/pseudo-intersection-number-continuum.md)
+$\mathfrak p$ equals the
+[bounding number](../axioms/bounding-number-aleph-one.md) $\mathfrak b$. There is a
 [$\gamma$-set](../properties/gamma-space.md) $B$ in
 [Cantor space](../spaces/cantor-set/index.md) with the following
 properties. Identifying subsets of $\mathbb N$ with their characteristic

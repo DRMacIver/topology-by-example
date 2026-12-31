@@ -1,5 +1,5 @@
 ---
-name: 'The fourth $\alpha$-property forces compact neighbourhoods under pointwise countable type'
+name: '$R_1$ or KC spaces of pointwise countable type are weakly locally compact if their one-point compactification is Fréchet–Urysohn with $\alpha_4$'
 kind: transfer
 operator: one-point-compactification
 clauses:

@@ -4,11 +4,14 @@ kind: general
 concerns:
   properties: [alpha-1-5, alpha-2, countable, admits-topological-group-structure, connected, pseudocompact]
 status: lean
-lean: TopologyByExample.Alpha.Torus.two_gap
+lean: TopologyByExample.Alpha.Torus.two_gap_extension
 ---
 ## Statement
 
-Assume $\mathfrak p=\mathfrak b$. The
+Assume that the
+[pseudo-intersection number](../axioms/pseudo-intersection-number-continuum.md)
+$\mathfrak p$ equals the
+[bounding number](../axioms/bounding-number-aleph-one.md) $\mathfrak b$. The
 [circle matrix family](../families/circle-matrix-groups/index.md)
 admits a countably infinite input group $G$ with
 [$\alpha_2$](../properties/alpha-2.md) and without

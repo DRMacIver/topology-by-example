@@ -1,7 +1,7 @@
 ---
 name: Finite-dimensional pseudoradial $R_0$ spaces exclude $\beta\mathbb N$
 kind: implication
-hypotheses: [pseudoradial, finite-dimensional, r0]
+hypotheses: [pseudoradial, r0, finite-dimensional]
 conclusion: ~contains-beta-nat
 status: lean
 lean: TopologyByExample.RadialMore.Pseudo.no_beta_of_finiteDimensional

@@ -59,7 +59,8 @@ repetitions, and write $S_n=B\cap\bigcap_{i\le n}A_i$.
   $p\in\overline{S_n}$. Choose finite $D_n\subseteq S_n$ with
   $p\in\overline{\bigcup_n D_n}$. If each compact set missed some
   $S_n$, then $\bigcup_n D_n$ would meet each compact set finitely
-  and hence be [locally finite](compact-finite-p-ideal-dichotomy.md).
+  and hence be locally finite, by the first step of the
+  [relative compactness argument](compact-finite-p-ideal-dichotomy.md) in $k_1$-spaces.
   But any finite subset of $B$ can be avoided by a neighbourhood
   of $p$. Thus a compact set meets every $S_n$, hence every sample.
 * **Open sets.** Choose a closed point $y_n$ in

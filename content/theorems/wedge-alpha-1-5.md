@@ -1,5 +1,5 @@
 ---
-name: 'The $\alpha_{1.5}$ property of closed-point wedges'
+name: 'A closed-point wedge has $\alpha_{1.5}$ exactly when both summands do'
 kind: transfer
 operator: wedge
 clauses:

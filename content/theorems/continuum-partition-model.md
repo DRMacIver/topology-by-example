@@ -10,17 +10,18 @@ references:
 ---
 ## Statement
 
+An uncountable regular cardinal $\kappa$ is **weakly compact** if it is a
+strong limit and every colouring of the increasing triples from $\kappa$ in
+fewer than $\kappa$ colours is constant on the increasing triples from some
+cofinal subset of $\kappa$.
+
 If there is a countable transitive model of ZFC with a weakly compact
 cardinal, there is a countable transitive model of ZFC satisfying the
 [partition principle at the continuum](../axioms/continuum-partition.md).
 
 ## Proof
 
-Work in the given model and let $\kappa$ be weakly compact. We use its
-regularity, the strong limit property and the following partition
-property. Every colouring of increasing triples from $\kappa$ in fewer
-than $\kappa$ colours is constant on the increasing triples from some
-cofinal subset. We shall arrange for $\kappa$ itself to witness the
+Work in the given model and let $\kappa$ be weakly compact. We shall arrange for $\kappa$ itself to witness the
 principle in the extension.
 
 ### The forcing and countable covering

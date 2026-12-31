@@ -15,9 +15,6 @@ countable set $D$ such that whenever $x\in K$ specialises to a
 different point $y$, at least one of $x,y$ belongs to $D$.
 Then $\overline K$ is compact.
 
-This applies in particular if $K$ is countable or the space has a
-[countable dispersion set](../properties/has-countable-dispersion-set.md).
-
 ## Proof
 
 Distinct closed points have disjoint open neighbourhoods. Hence each
@@ -35,7 +32,9 @@ many members covering $K$ and one for each remaining closed point.
 These countably many sets cover $\overline K$, since they cover the
 closed specialisation of each of its points. The
 [countable compactness of $\overline K$](collectionwise-hausdorff-countably-compact-closures.md)
-now gives a finite subcover.
+now gives a finite subcover. $\blacksquare$
 
-If $K$ is countable, take $D=K$. A countable dispersion set works
-because a point and its specialisation form a connected pair. $\blacksquare$
+If $K$ is countable, the theorem applies with $D=K$. It also applies to
+every compact $K$ when the space has a
+[countable dispersion set](../properties/has-countable-dispersion-set.md)
+$D$, because a point and its specialisation form a connected pair.

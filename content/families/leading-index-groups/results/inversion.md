@@ -1,5 +1,5 @@
 ---
-name: Discontinuity of inversion
+name: 'Inversion is discontinuous when no point is isolated'
 order: 7
 status: lean
 lean: TopologyByExample.Alpha.Leading.discontinuous_neg

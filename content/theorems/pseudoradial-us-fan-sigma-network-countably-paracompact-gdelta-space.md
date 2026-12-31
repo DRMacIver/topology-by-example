@@ -1,5 +1,5 @@
 ---
-name: 'The $G_\delta$ property for countably paracompact pseudoradial spaces with unique limits'
+name: 'The $G_\delta$ property for countably paracompact pseudoradial spaces with unique sequential limits, countable fan tightness and a σ-locally finite network'
 kind: implication
 hypotheses: [pseudoradial, unique-sequential-limits, countable-fan-tightness, countably-paracompact, sigma-locally-finite-network]
 conclusion: gdelta-space

@@ -11,8 +11,8 @@ lean: TopologyByExample.Alpha.NormalLimits.selection
 Let $X$ be [locally compact](../properties/locally-compact.md),
 [completely normal](../properties/completely-normal.md) and
 [hereditarily paracompact](../properties/hereditarily-paracompact.md).
-If the generic points of each singleton closure form a relative
-$G_\delta$, then $X$ has [$\alpha_1$](../properties/alpha-1.md) and
+If the generic points of each singleton closure, that is, the points with
+the same closure as the singleton, form a relative $G_\delta$, then $X$ has [$\alpha_1$](../properties/alpha-1.md) and
 is [strictly Fréchet–Urysohn](../properties/strictly-frechet-urysohn.md).
 
 ## Proof

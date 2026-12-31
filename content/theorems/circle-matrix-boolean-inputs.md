@@ -1,5 +1,5 @@
 ---
-name: Using binary function groups in the circle matrix construction
+name: 'Boolean groups with the Ramsey property are input groups for the circle matrix construction'
 kind: general
 concerns:
   properties: [admits-topological-group-structure, alpha-3]

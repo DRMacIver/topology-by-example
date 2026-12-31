@@ -13,7 +13,8 @@ references:
 ---
 ## Statement
 
-Assume the [selection principle for finite intersections](../axioms/laver-intersections.md).
+Assume the
+[selection principles for finite intersections and Schreier sets](../axioms/laver-intersections.md).
 Every [Hurewicz](../properties/hurewicz.md)
 [ω-Lindelöf](../properties/omega-lindelof.md) space is
 [Hurewicz in all finite powers](../properties/omega-hurewicz.md).

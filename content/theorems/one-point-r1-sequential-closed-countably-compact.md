@@ -1,5 +1,5 @@
 ---
-name: 'Closed countably compact subsets of an $R_1$ space with sequential one-point compactification'
+name: 'Closed countably compact subsets of an $R_1$ space with sequential one-point compactification are compact'
 kind: general
 concerns:
   properties: [r1, sequential, countably-compact, compact]
@@ -25,9 +25,8 @@ and sequentiality passes to closed subspaces. Hence $F$ is
 If $F$ were noncompact it would fail to be closed in $X^*$.
 Sequentiality gives a sequence in $F$ tending to a point outside
 $F$. This point must be $\infty$. Take a subsequence converging
-also to some point of $F$. Its range together with this limit is
-compact in $X$ and has
-[compact closure](one-point-alpha-4-pointwise-countable-type-local.md)
-by the $R_1$ property. The complement of this closure is a
+also to some point of $F$. Its range together with this limit is compact in $X$. By the $R_1$
+property, every point of the closure is indistinguishable from a point of the set,
+so this closure is compact as well. The complement of this closure is a
 neighbourhood of $\infty$ missing the entire subsequence, a
 contradiction. $\blacksquare$

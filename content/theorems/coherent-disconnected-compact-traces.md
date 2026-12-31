@@ -1,5 +1,5 @@
 ---
-name: Compact subsets of totally disconnected subspaces of coherent $k_2$-spaces
+name: 'Closed unions with compact subsets of totally disconnected subspaces in coherent $k_2$-spaces'
 kind: general
 concerns:
   properties: [coherent, k2-space, totally-disconnected, compact]

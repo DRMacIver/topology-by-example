@@ -1,5 +1,5 @@
 ---
-name: 'Countable $cs^*$-character and $\alpha_4$ without separation axioms'
+name: 'First and weak first countability from $\alpha_4$ and countable $cs^*$-character without separation axioms'
 kind: general
 concerns:
   properties: [alpha-4, alpha-1, sequential, weakly-first-countable, frechet-urysohn, first-countable]

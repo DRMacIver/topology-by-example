@@ -1,5 +1,5 @@
 ---
-name: 'Closed compact neighbourhoods from countable metacompactness and countable dispersion'
+name: 'Closed compact neighbourhoods in countably metacompact collectionwise Hausdorff $T_0$ spaces with a countable dispersion set'
 kind: implication
 hypotheses: [collectionwise-hausdorff, t0, has-countable-dispersion-set, countably-metacompact, weakly-locally-compact]
 conclusion: locally-relatively-compact

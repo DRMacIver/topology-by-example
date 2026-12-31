@@ -1,5 +1,5 @@
 ---
-name: 'A $G_\delta$ diagonal from countable paracompactness in one factor'
+name: 'A $G_\delta$ diagonal from countable paracompactness, countable fan tightness and a σ-locally finite network'
 kind: general
 concerns:
   properties: [countably-paracompact, countable-fan-tightness, sigma-locally-finite-network, gdelta-diagonal]

@@ -1,5 +1,5 @@
 ---
-name: 'Compact coherence of a product with a core-compact factor'
+name: 'The product of a core-compact $k_1$-space and a $k_2$-space is a $k_1$-space'
 kind: transfer
 operator: product
 clauses:

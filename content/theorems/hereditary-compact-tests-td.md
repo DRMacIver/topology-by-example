@@ -1,5 +1,5 @@
 ---
-name: Sequentiality under hereditary paracompactness for well-filtered $T_D$-spaces
+name: 'Sequentiality of hereditarily paracompact compactly generated well-filtered $T_D$ spaces'
 kind: implication
 hypotheses: [hereditarily-paracompact, k2-space, well-filtered, t-d]
 conclusion: sequential

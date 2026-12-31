@@ -1,5 +1,5 @@
 ---
-name: 'Closed compact neighbourhoods from finite orbit height and countable compacta'
+name: 'Closed compact neighbourhoods in collectionwise Hausdorff $T_0$ spaces with countable compact subsets, a torsion homeomorphism group and finitely many orbits'
 kind: implication
 hypotheses: [collectionwise-hausdorff, weakly-locally-compact, compact-sets-countable, t0, torsion-homeomorphism-group, finitely-many-orbits]
 conclusion: locally-relatively-compact

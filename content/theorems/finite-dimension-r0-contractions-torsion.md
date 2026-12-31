@@ -1,5 +1,5 @@
 ---
-name: Semilocal contractions and torsion in finite-dimensional R₀ spaces
+name: Torsion-free fundamental groups from semilocal contractions in finite-dimensional R₀ spaces
 kind: implication
 hypotheses: [semilocally-contractible, r0, finite-dimensional, aspherical, meta-lindelof]
 conclusion: torsion-free-fundamental-group
@@ -14,8 +14,7 @@ lean_proof: >-
 
 Let $X$ be [finite-dimensional](../properties/finite-dimensional.md),
 [aspherical](../properties/aspherical.md) and
-[meta-Lindelöf](../properties/meta-lindelof.md). Suppose $X$ has
-the [$R_0$ axiom](../properties/r0.md).
+[meta-Lindelöf](../properties/meta-lindelof.md). Suppose $X$ is [$R_0$](../properties/r0.md).
 If $X$ is [semilocally contractible](../properties/semilocally-contractible.md),
 then it has [torsion-free fundamental groups](../properties/torsion-free-fundamental-group.md).
 

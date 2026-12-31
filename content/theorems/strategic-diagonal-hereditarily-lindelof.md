@@ -1,5 +1,5 @@
 ---
-name: Hereditary Lindelöfness from a Menger strategy and a $G_\delta$-diagonal
+name: 'Strategically Menger spaces with a $G_\delta$-diagonal are hereditarily Lindelöf'
 kind: implication
 hypotheses: [strategically-menger, gdelta-diagonal]
 conclusion: hereditarily-lindelof

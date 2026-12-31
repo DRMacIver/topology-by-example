@@ -33,8 +33,8 @@ gives finite sets $T_n\subseteq S_n$ with
 $p\in\overline D$ for $D=\bigcup_n T_n$. Each compact set meets
 $D$ in only finitely many points.
 
-Such sets are locally finite both in
-[$k_1$-spaces](compact-finite-p-ideal-dichotomy.md) and in
+Such sets are locally finite in $k_1$-spaces, by the first step of the
+[relative compactness argument](compact-finite-p-ideal-dichotomy.md), and in
 [countably tight pseudoradial spaces](compact-finite-tight-pseudoradial.md),
 and [countable tightness follows from the fan condition](countable-fan-tightness-implies-countable-tightness.md).
 Take an open neighbourhood of $p$ meeting $D$ in a finite set.

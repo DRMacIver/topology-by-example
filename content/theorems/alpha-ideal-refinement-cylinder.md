@@ -18,6 +18,12 @@ is finite.
 
 For $k=1,1.5,2,3,4$, if $Z_{\mathcal J}$ has $\alpha_k$, then so
 does $X$.
+The properties in question are
+[$\alpha_1$](../properties/alpha-1.md),
+[$\alpha_{1.5}$](../properties/alpha-1-5.md),
+[$\alpha_2$](../properties/alpha-2.md),
+[$\alpha_3$](../properties/alpha-3.md)
+and [$\alpha_4$](../properties/alpha-4.md).
 
 ## Proof
 

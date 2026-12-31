@@ -1,5 +1,5 @@
 ---
-name: 'Open orbits and $G_\delta$ points in finite dimension'
+name: 'Finite-dimensional hereditarily Lindelöf $T_1$ spaces with open orbits have $G_\delta$ points'
 kind: implication
 hypotheses: [finite-dimensional, t1, hereditarily-lindelof, open-orbits]
 conclusion: gdelta-points

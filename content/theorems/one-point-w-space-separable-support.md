@@ -1,5 +1,5 @@
 ---
-name: 'Selection at infinity over Lindelöf closures in a W-space'
+name: 'Fréchet–Urysohn one-point compactifications of W-spaces in which countable sets have Lindelöf closure'
 kind: general
 concerns:
   properties: [w-space, collectionwise-hausdorff, has-closed-point, lindelof, countable-tightness, frechet-urysohn]

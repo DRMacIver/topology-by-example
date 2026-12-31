@@ -31,8 +31,8 @@ have compact closure. In the countably paracompact case such
 closures are [countably compact](countably-paracompact-compact-closure-countably-compact.md),
 so the hypothesis applies. A normal $R_0$ space is
 [completely regular](normal-r0-implies-completely-regular.md)
-and hence $R_1$, so compact closures follow by the
-[$R_1$ argument](one-point-alpha-4-pointwise-countable-type-local.md).
+and hence $R_1$. Each point in the closure of a compact set is then
+indistinguishable from a point of the set, so the closure is compact.
 
 Now each point lies in a compact set with a countable outer base.
 Apply the [compact neighbourhood test](one-point-alpha-4-compact-neighbourhood-test.md)

@@ -1,5 +1,5 @@
 ---
-name: Commutativity at Euler characteristic zero in van Douwen D-spaces of dimension at most one under local path connectedness
+name: Abelian fundamental groups at Euler characteristic zero in van Douwen D-spaces of dimension at most one under local path connectedness
 kind: implication
 hypotheses: [dim-at-most-one, locally-path-connected, semilocally-simply-connected, van-douwen-d-space, path-connected, aspherical, euler-characteristic-zero, finitely-generated-fundamental-group]
 conclusion: abelian-fundamental-group

@@ -113,4 +113,11 @@ theorem one_pi_iff : Space .one (∀ i, Y i) ↔
   ⟨fun h ↦ ⟨of_pi h, small_of_four_pi (three_four (two_three (one_two h)))⟩,
     fun h ↦ one_pi_of_small h.2 h.1⟩
 
+/-- The exact criterion for α₁, together with the necessity of its size bound for α₄. -/
+theorem one_pi_bounds :
+    (Space .one (∀ i, Y i) ↔
+      (∀ i, Space .one (Y i)) ∧ #{i : I | NontrivialTopology (Y i)} < boundingNumber) ∧
+    (Space .four (∀ i, Y i) → #{i : I | NontrivialTopology (Y i)} < boundingNumber) :=
+  ⟨one_pi_iff, small_of_four_pi⟩
+
 end TopologyByExample.Alpha

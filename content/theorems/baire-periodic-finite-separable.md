@@ -19,4 +19,4 @@ and [torsion](../properties/torsion-homeomorphism-group.md) with
 ## Proof
 
 Finitely many orbits are in particular countably many.
-Apply the [criterion using returns to a local π-base](baire-periodic-countable-separable.md).
+Apply the [criterion using returns to a local π-base](baire-periodic-countable-separable.md). $\blacksquare$

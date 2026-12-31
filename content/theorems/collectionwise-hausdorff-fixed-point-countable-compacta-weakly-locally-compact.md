@@ -1,5 +1,5 @@
 ---
-name: 'Closed compact neighbourhoods from the fixed-point property and countable compacta'
+name: 'Closed compact neighbourhoods in collectionwise Hausdorff spaces with the fixed-point property and countable compact subsets'
 kind: implication
 hypotheses: [collectionwise-hausdorff, weakly-locally-compact, compact-sets-countable, fixed-point-property]
 conclusion: locally-relatively-compact

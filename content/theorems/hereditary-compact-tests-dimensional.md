@@ -1,5 +1,5 @@
 ---
-name: Sequentiality under hereditary paracompactness in countable dimension
+name: 'Sequentiality of hereditarily paracompact compactly generated spaces of countable dimension'
 kind: implication
 hypotheses: [hereditarily-paracompact, k2-space, countable-dimensional]
 conclusion: sequential

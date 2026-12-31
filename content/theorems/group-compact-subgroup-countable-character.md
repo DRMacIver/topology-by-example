@@ -1,5 +1,5 @@
 ---
-name: 'Compact subgroups of countable outer character'
+name: 'Groups of pointwise countable type have compact subgroups of countable outer character'
 kind: general
 concerns:
   properties: [pointwise-countable-type, admits-topological-group-structure, compact]

@@ -1,5 +1,5 @@
 ---
-name: Countable metacompactness and point closures in hereditarily separable spaces under PFA
+name: Under PFA, hereditarily separable finite-dimensional spaces are countably metacompact exactly when point closures are countably compact
 kind: general
 concerns:
   properties: [hereditarily-separable, finite-dimensional, countably-metacompact, countably-compact]
@@ -44,10 +44,11 @@ closures. Then $\overline{\{y_n\}}$ misses $G_n$ and $G_m$ by openness.
 These point closures are therefore disjoint and locally finite, since
 $G_k$ misses every closure from step $k$ onwards.
 
-The unions by colour are disjoint closed sets. Give them
-[open expansions with empty common intersection](finite-dimensional-compact-filter-limits.md)
-by shrinking the finite cover whose members each omit all but one of
-the closed sets. But if $V$ is the open expansion for a colour and
+The unions by colour are $d+2$ disjoint closed sets. The complements of
+the unions of all but one of them cover $X$. By the dimension bound this
+cover has an open shrinking that still covers $X$ and has empty common
+intersection. Its members contain the respective closed sets, so they are
+open expansions of them. But if $V$ is the open expansion for a colour and
 $A$ a test, then $V\cap\overline A\subseteq\overline{V\cap A}$
 contains $y_n$ for arbitrarily large $n$. This contradicts the
 intersection property.

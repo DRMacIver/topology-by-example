@@ -1,5 +1,5 @@
 ---
-name: 'Pseudonormality from closed specialisations and the W-game'
+name: 'Countably paracompact collectionwise Hausdorff W-spaces with closed specialisations are pseudonormal'
 kind: general
 concerns:
   properties: [w-space, countably-paracompact, collectionwise-hausdorff, has-closed-point, pseudonormal]

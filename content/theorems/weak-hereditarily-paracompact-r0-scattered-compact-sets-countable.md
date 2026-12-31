@@ -1,5 +1,5 @@
 ---
-name: 'Compact sets in weakly first countable hereditarily paracompact $R_0$ scattered spaces'
+name: 'Countable compact subsets in weakly first countable hereditarily paracompact $R_0$ scattered spaces'
 kind: implication
 hypotheses: [weakly-first-countable, hereditarily-paracompact, r0, scattered]
 conclusion: compact-sets-countable

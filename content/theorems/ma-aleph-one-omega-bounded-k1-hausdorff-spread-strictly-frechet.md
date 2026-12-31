@@ -20,7 +20,9 @@ is [strictly Fréchet–Urysohn](../properties/strictly-frechet-urysohn.md).
 ## Proof
 
 Each compact subspace is Hausdorff and of countable spread, hence
-[first countable](ma-aleph-one-r1-countable-spread-weakly-locally-compact-hereditarily-lindelof.md).
-At countable tightness the
-[selection theorem for $\omega$-bounded spaces](alpha-omega-bounded-compact-selection.md)
+[first
+countable](ma-aleph-one-r1-countable-spread-weakly-locally-compact-hereditarily-lindelof.md).
+Given countable tightness, the
+[selection theorem for $\omega$-bounded
+spaces](alpha-omega-bounded-compact-selection.md)
 gives strict Fréchet selection. $\blacksquare$

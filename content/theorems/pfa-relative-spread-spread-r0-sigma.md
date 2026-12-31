@@ -1,5 +1,5 @@
 ---
-name: 'From σ-relative compactness to σ-compactness in finite dimension under PFA (countable spread and $R_0$)'
+name: 'Under $\mathsf{PFA}$, σ-relatively compact finite-dimensional $k$-Menger $R_0$ spaces of countable spread are σ-compact'
 kind: implication
 hypotheses: [finite-dimensional, countable-spread, r0, k-menger, sigma-relatively-compact]
 conclusion: sigma-compact

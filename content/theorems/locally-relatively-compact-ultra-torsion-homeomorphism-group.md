@@ -21,7 +21,7 @@ then $X$ is [ultraparacompact](../properties/ultraparacompact.md).
 
 ## Proof
 
-An infinite class of indistinguishable points would admit a shift
+Each class of indistinguishable points is finite, since an infinite one would admit a shift
 of a copy of the integers, giving a homeomorphism of infinite order.
 Thus the [Kolmogorov quotient is pseudonormal](kolmogorov-quotient-pseudonormal.md).
 It is $T_0$ and [locally relatively compact](kolmogorov-quotient-locally-relatively-compact.md).

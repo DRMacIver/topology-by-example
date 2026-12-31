@@ -1,5 +1,5 @@
 ---
-name: 'Maximal families of closed sets and countable open covers'
+name: 'Replacing an ultrafilter that meets all countable open covers by one determined on closed sets'
 kind: general
 concerns:
   properties: [countably-paracompact]

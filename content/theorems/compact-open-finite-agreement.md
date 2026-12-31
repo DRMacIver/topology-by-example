@@ -1,10 +1,10 @@
 ---
-name: 'Agreement on compact sets for maps to a finite discrete space'
+name: 'Agreement on compact sets gives a clopen neighbourhood base for maps to a finite discrete space'
 kind: general
 concerns:
   properties: [finite, discrete, zero-dimensional]
 status: lean
-lean: TopologyByExample.Alpha.CompactDual.zero
+lean: TopologyByExample.Alpha.CompactDual.agreement_base
 ---
 ## Statement
 

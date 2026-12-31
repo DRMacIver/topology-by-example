@@ -1,5 +1,5 @@
 ---
-name: The two ideals of converging sets
+name: 'The two ideals are polars of each other'
 order: 1
 status: lean
 lean: TopologyByExample.Alpha.PolarGap.dual_orth

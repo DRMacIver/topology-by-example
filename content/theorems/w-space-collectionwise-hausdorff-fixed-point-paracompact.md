@@ -1,5 +1,5 @@
 ---
-name: 'Paracompactness and the W-game for spaces with the fixed-point property'
+name: 'Almost Lindelöf collectionwise Hausdorff W-spaces with the fixed-point property are paracompact'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, almost-lindelof, fixed-point-property]
 conclusion: paracompact

@@ -21,7 +21,7 @@ The space is [Hausdorff](countable-closed-pseudocharacter-implies-t2.md).
 Given $x\in\overline A$, take decreasing open neighbourhoods $V_n$
 of $x$ whose closures intersect in $\{x\}$, using successive finite
 intersections. Each $A\cap V_n$ still has $x$ in its closure. Apply
-the [finite selection argument](sequential-fan-selection.md).
+the [finite selection argument](sequential-fan-selection.md). $\blacksquare$
 
 In particular $X$ has [$\alpha_4$](frechet-urysohn-countable-fan-tightness-implies-alpha-4.md)
-and hence is [strongly Fréchet–Urysohn](frechet-urysohn-alpha-4-implies-strongly-frechet-urysohn.md). $\blacksquare$
+and hence is [strongly Fréchet–Urysohn](frechet-urysohn-alpha-4-implies-strongly-frechet-urysohn.md).

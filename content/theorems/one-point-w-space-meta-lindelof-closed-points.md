@@ -1,5 +1,5 @@
 ---
-name: 'Fréchet selection over meta-Lindelöf collectionwise Hausdorff W-spaces'
+name: 'Fréchet–Urysohn one-point compactifications of meta-Lindelöf collectionwise Hausdorff W-spaces'
 kind: transfer
 operator: one-point-compactification
 clauses:

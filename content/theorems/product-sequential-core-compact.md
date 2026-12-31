@@ -22,7 +22,7 @@ Let $X$ be the core-compact factor and $Y$ the other.
 Take a sequentially closed $A\subseteq X\times Y$ and $(x,y)\notin A$.
 For $z\in Y$ the set $U_z=\{w:(w,z)\notin A\}$ is open in $X$,
 as its complement is sequentially closed. Choose an open
-neighbourhood $V$ of $x$ with $V\ll U_y$. We claim that
+neighbourhood $V$ of $x$ with [$V\ll U_y$](../glossary/way-below-relation.md). We claim that
 $B=\{z:V\ll U_z\}$ is open.
 
 Suppose $z_n\notin B$ and $z_n\to z\in B$. By

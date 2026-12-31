@@ -18,7 +18,7 @@ No [dyadic](../properties/dyadic.md) space satisfying
 The [weight criterion](dyadic-alpha-weight-criterion.md) gives
 weight below $\mathfrak b\le\mathfrak c$ by the
 [bounds for $\mathfrak b$](bounding-number-bounds.md).
-Restricting a base to any subspace preserves this upper bound.
-But even the remainder $\beta\mathbb N\setminus\mathbb N$
-[has weight at least $\mathfrak c$](power-copy-beta-nat.md).
-$\blacksquare$
+A compact Hausdorff space of weight less than $\mathfrak c$ embeds in
+$[0,1]^I$ for some infinite set $I$ with $|I|<\mathfrak c$. This power
+[contains no copy of $\beta\mathbb N$](power-copy-beta-nat.md), so
+neither does the original space. $\blacksquare$

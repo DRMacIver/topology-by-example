@@ -1,5 +1,5 @@
 ---
-name: 'Ultrafilter covers on countably paracompact $\sigma$-discrete spaces'
+name: 'Countable open covers missing a nonconvergent ultrafilter on countably paracompact $\sigma$-discrete spaces'
 kind: general
 concerns:
   properties: [countably-paracompact, sigma-discrete, below-measurable, t1]

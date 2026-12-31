@@ -1,5 +1,5 @@
 ---
-name: 'Pseudonormality and the W-game for submetacompact T₀ spaces'
+name: 'Countably paracompact collectionwise Hausdorff W-spaces that are submetacompact T₀ spaces are pseudonormal'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, countably-paracompact, t0, submetacompact]
 conclusion: pseudonormal

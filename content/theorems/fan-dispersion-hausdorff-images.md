@@ -27,8 +27,10 @@ subset $C$ is closed if $C\setminus\{y\}$ is totally disconnected for
 some $y\in C$. Let $g:K\to X$ be continuous with $K$ compact Hausdorff.
 If $g(t)\notin C$, take a closed neighbourhood $N$ of $t$ with
 $y\notin g[N]$. The intersection $C\cap g[N]$ is compact by coherence
-and totally disconnected. Its inverse image under $g$ is closed by
-the [compact test argument for totally disconnected subsets](coherent-disconnected-compact-traces.md).
+and totally disconnected. Its inverse image under $g$ is closed. For a compact totally
+disconnected set $A$ in a coherent $T_1$ space, this is shown in the proof that
+[$A\cup L$ is closed in the compactly generated case](coherent-disconnected-compact-traces.md),
+with $Y=A$ and $L=\varnothing$, before compact generation is used.
 Thus $t$ misses the closure of $g^{-1}[C]$. In the compactly generated
 case this proves the claim. In the pseudoradial case, testing on a
 convergent sequence together with its limit shows that $C$ is

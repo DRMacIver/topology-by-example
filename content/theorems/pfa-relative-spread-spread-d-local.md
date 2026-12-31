@@ -1,5 +1,5 @@
 ---
-name: 'From core-compactness to compact neighbourhoods in finite dimension under PFA (countable spread and the D-space property)'
+name: 'Under $\mathsf{PFA}$, core-compact finite-dimensional $k$-Menger D-spaces of countable spread are weakly locally compact'
 kind: implication
 hypotheses: [finite-dimensional, countable-spread, van-douwen-d-space, k-menger, core-compact]
 conclusion: weakly-locally-compact

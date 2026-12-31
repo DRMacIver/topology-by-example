@@ -1,5 +1,5 @@
 ---
-name: 'Weight in countable dimension under a partition principle'
+name: 'Weight of countable-dimensional hereditarily Lindelöf spaces under a partition principle'
 kind: implication
 hypotheses: [hereditarily-lindelof, countable-dimensional]
 conclusion: weight-at-most-c

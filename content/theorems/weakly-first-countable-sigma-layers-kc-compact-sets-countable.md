@@ -1,5 +1,5 @@
 ---
-name: 'Compact subsets of weakly σ-discrete KC-spaces with weak first countability'
+name: 'Countable compact subsets in weakly first countable weakly σ-discrete KC-spaces'
 kind: implication
 hypotheses: [weakly-first-countable, weakly-sigma-discrete, kc-space]
 conclusion: compact-sets-countable

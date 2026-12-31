@@ -1,5 +1,5 @@
 ---
-name: "Points in locally Hausdorff almost hereditarily Lindelöf spaces"
+name: 'Locally Hausdorff almost hereditarily Lindelöf spaces have $G_\delta$ points'
 kind: implication
 hypotheses: [almost-hereditarily-lindelof, locally-hausdorff]
 conclusion: gdelta-points

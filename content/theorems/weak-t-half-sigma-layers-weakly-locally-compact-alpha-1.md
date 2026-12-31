@@ -1,5 +1,5 @@
 ---
-name: '$\alpha_1$ from $\alpha_4$ and compact neighbourhoods'
+name: '$\alpha_1$ from $\alpha_4$ in weakly locally compact, weakly first countable, weakly σ-discrete $T_{1/2}$ spaces'
 kind: implication
 hypotheses: [weakly-first-countable, weakly-sigma-discrete, weakly-locally-compact, t-half, alpha-4]
 conclusion: alpha-1

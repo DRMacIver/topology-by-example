@@ -1,5 +1,5 @@
 ---
-name: Countable metacompactness in finite dimension with a σ-locally finite network
+name: Finite-dimensional spaces with a σ-locally finite network are countably metacompact exactly when point closures are compact
 kind: general
 concerns:
   properties: [finite-dimensional, sigma-locally-finite-network, countably-metacompact, compact]

@@ -1,5 +1,5 @@
 ---
-name: 'Sequentiality at infinity and locally relatively compact spaces'
+name: 'Compactness, Fréchet selection and fan tightness for locally relatively compact spaces with sequential one-point compactification'
 kind: transfer
 operator: one-point-compactification
 clauses:

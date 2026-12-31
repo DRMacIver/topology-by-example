@@ -1,5 +1,5 @@
 ---
-name: 'Compact sets in weakly first countable completely normal $R_0$ scattered spaces'
+name: 'Countable compact subsets in weakly first countable completely normal $R_0$ scattered spaces'
 kind: implication
 hypotheses: [weakly-first-countable, scattered, r0, completely-normal]
 conclusion: compact-sets-countable

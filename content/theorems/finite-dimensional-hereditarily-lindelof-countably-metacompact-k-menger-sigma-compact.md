@@ -1,5 +1,5 @@
 ---
-name: σ-compactness from countable metacompactness and compact sets of limits
+name: 'σ-compactness of finite-dimensional hereditarily Lindelöf countably metacompact $k$-Menger spaces that are σ-relatively compact'
 kind: implication
 hypotheses: [finite-dimensional, hereditarily-lindelof, sigma-relatively-compact, countably-metacompact, k-menger]
 conclusion: sigma-compact

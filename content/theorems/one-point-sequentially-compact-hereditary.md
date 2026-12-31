@@ -1,5 +1,5 @@
 ---
-name: 'Hereditary covering, separation and realcompactness conditions at infinity'
+name: 'Sequential compactness at infinity from hereditary paracompactness, monotone normality and related conditions'
 kind: transfer
 operator: one-point-compactification
 clauses:

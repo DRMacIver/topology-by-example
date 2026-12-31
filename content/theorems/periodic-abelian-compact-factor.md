@@ -24,7 +24,9 @@ all dense.
 Define $p(x)(g)=f(gx)$ and let $K=p[X]$. The map $p$ is continuous
 and its identity coordinate is $f$, so $K$ is connected and contains
 at least two points. It is a completely regular Lindelöf pseudocompact
-space, hence [compact by the argument for orbits and cozero sets](abelian-periodic-cozero-orbits.md).
+space. Hence it is [paracompact](regular-lindelof-implies-paracompact.md),
+therefore [metacompact](paracompact-implies-metacompact.md), and so
+[compact](completely-regular-pseudocompact-metacompact-implies-compact.md).
 
 For $h\in G$ the coordinate permutation
 $(h\cdot z)(g)=z(gh)$ takes $p(x)$ to $p(hx)$. This gives the

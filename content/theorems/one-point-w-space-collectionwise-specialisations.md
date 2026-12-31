@@ -1,5 +1,5 @@
 ---
-name: 'Point specialisations and selection at infinity in collectionwise Hausdorff W-spaces'
+name: 'Local relative compactness of collectionwise Hausdorff W-spaces from selection at infinity and point specialisations'
 kind: transfer
 operator: one-point-compactification
 clauses:

@@ -1,5 +1,5 @@
 ---
-name: Finitely many sequences suffice when all discrete subspaces are finite
+name: 'Finitely many sequences reach the closure of a countable set when discrete subspaces are finite and the countable power has $\alpha_4$'
 kind: general
 concerns:
   properties: [alpha-4, no-infinite-discrete-subspace, frechet-urysohn]

@@ -1,5 +1,5 @@
 ---
-name: 'Three transfers to the one-point compactification from compact closures'
+name: '$k_2$-Hausdorffness, coherence and well-filteredness at infinity when compact sets have compact closure'
 kind: general
 concerns:
   properties: [compact, k2-hausdorff, coherent, well-filtered]

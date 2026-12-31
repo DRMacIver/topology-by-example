@@ -1,5 +1,5 @@
 ---
-name: 'Powers with incompatible diagonals have no dense $k_1$-subspace'
+name: 'Powers of leading-index groups over incompatible diagonals have no dense $k_1$-subspace'
 kind: general
 concerns:
   properties: [countable, t1, k1-space, k2-space, sequential]

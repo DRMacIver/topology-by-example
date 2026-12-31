@@ -1,5 +1,5 @@
 ---
-name: 'Countable networks on neighbourhoods of a locally compact locally Hausdorff space'
+name: 'Local second countability in locally compact locally Hausdorff spaces locally having a countable network'
 kind: implication
 hypotheses: [locally-countable-network, locally-compact, locally-hausdorff]
 conclusion: locally-second-countable

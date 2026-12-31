@@ -1,5 +1,5 @@
 ---
-name: '$\alpha_1$ from $\alpha_4$ and relatively compact pieces'
+name: '$\alpha_1$ from $\alpha_4$ in σ-relatively compact, weakly first countable, weakly σ-discrete $T_{1/2}$ spaces'
 kind: implication
 hypotheses: [weakly-first-countable, weakly-sigma-discrete, sigma-relatively-compact, t-half, alpha-4]
 conclusion: alpha-1

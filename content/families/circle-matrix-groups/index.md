@@ -8,7 +8,7 @@ conditions:
 lean:
   binders: '(b : TopologyByExample.Alpha.Torus.Base)'
   space: b.Carrier
-  module: TopologyByExample.Spaces.AlphaTwoTorusExamples
+  module: TopologyByExample.Spaces.AlphaTwoTorusGaps
 forms:
   subject: a connected pseudocompact group from a circle matrix
 ---

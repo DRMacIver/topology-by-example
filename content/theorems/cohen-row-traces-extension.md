@@ -10,8 +10,8 @@ references:
 ---
 ## Statement
 
-Let $M$ be a countable transitive model of ZFC and the generalised
-continuum hypothesis. Put $\kappa=\omega_2^M$. If $G$ is generic over
+Let $M$ be a countable transitive model of ZFC and the
+[generalised continuum hypothesis](../axioms/gch.md). Put $\kappa=\omega_2^M$. If $G$ is generic over
 $M$ for the forcing adding $\kappa$ Cohen reals, then $M[G]$ satisfies
 the [Cohen trace hypothesis](../axioms/cohen-row-traces.md).
 

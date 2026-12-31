@@ -48,5 +48,5 @@ A compact subset inherits the $\Delta$ property by restricting open
 expansions of decreasing families. It is totally countably compact and
 therefore [sequentially compact](delta-set-space-totally-countably-compact-imply-sequentially-compact.md).
 By the [sequential compactness test](one-point-alpha-sequential-compact-test.md)
-each row converging to $\infty$ meets every compact subset of $X$
-finitely. Apply the [compact-finiteness test](one-point-alpha-compact-finite-test.md). $\blacksquare$
+each countably infinite set converging to $\infty$ meets every compact
+subset of $X$ finitely. Apply the [compact-finiteness test](one-point-alpha-compact-finite-test.md). $\blacksquare$

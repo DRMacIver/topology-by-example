@@ -1,5 +1,5 @@
 ---
-name: 'The $k$-Menger game in hereditarily Lindelöf paracompact $k_1$-Hausdorff spaces'
+name: 'From $\alpha_4$ to $\alpha_1$ by the $k$-Menger game in hereditarily Lindelöf paracompact $k_1$-Hausdorff spaces'
 kind: implication
 hypotheses: [alpha-4, paracompact, k1-hausdorff, strategically-k-menger, hereditarily-lindelof]
 conclusion: alpha-1

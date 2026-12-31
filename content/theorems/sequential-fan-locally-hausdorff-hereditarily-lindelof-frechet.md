@@ -23,5 +23,5 @@ inherits hereditary Lindelöfness and countable fan tightness.
 It is sequential since a sequentially open subset of an open
 subspace is sequentially open in the whole space. Apply the
 [$R_1$ case](sequential-fan-r1-hereditarily-lindelof-frechet.md)
-there. For $x\in\overline A$, intersecting $A$ with the chart at
+there. For $x\in\overline A$, intersecting $A$ with the chosen neighbourhood of
 $x$ retains $x$ in its relative closure, giving the desired sequence. $\blacksquare$

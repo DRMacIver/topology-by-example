@@ -16,6 +16,9 @@ is [paracompact](../properties/paracompact.md).
 
 ## Proof
 
-In a D-space every point
-[specialises to a closed point](paracompact-collectionwise-hausdorff-van-douwen-d-space-implies-normal.md).
-Apply the [paracompactness criterion](collectionwise-hausdorff-lindelof-pointwise-type-paracompact.md). $\blacksquare$
+In a D-space every nonempty closed set [contains a closed
+point](d-space-closed-subset-point.md). Applied to $\overline{\{x\}}$, this
+shows that every point $x$ specialises to a closed point.
+Apply the [paracompactness
+criterion](collectionwise-hausdorff-lindelof-pointwise-type-paracompact.md).
+$\blacksquare$

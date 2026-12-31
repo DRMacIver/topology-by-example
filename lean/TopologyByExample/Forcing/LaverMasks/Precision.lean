@@ -33,6 +33,7 @@ open LaverBlocks AgreementSlalom Hechler
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {G : Set ZFSet.{u}}
   {C Z w S s A f : ZFSet.{u}}
 
+/-- Every edge of the Laver tree T above its stem satisfies P. -/
 private def SatisfiesEdges (M : Set ZFSet.{u}) [TransitiveModel M]
     (P : ZFSet.{u} → ZFSet.{u} → Prop) (T : ZFSet.{u}) : Prop :=
   ∃ u ∈ T, ((laverPoset M).Le T (laverPoset M).one ∧ IsLaverStem T u) ∧

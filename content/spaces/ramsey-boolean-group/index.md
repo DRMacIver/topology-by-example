@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Alpha.RamseyGroup.Carrier required_pos_pseudo_2d_intersection_2d_number_2d_continuum
-  module: TopologyByExample.Spaces.AlphaTwoGroup
+  module: TopologyByExample.Spaces.AlphaTwoKExamples
 forms:
   subject: the countable Fréchet Boolean group with the Ramsey property
 ---

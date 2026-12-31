@@ -1,5 +1,5 @@
 ---
-name: Finitely generated fundamental groups with partial lifts are free
+name: 'Finitely generated fundamental groups with partial lifts through a free group are free'
 kind: general
 concerns:
   properties: [finitely-generated-fundamental-group, torsion-free-fundamental-group]

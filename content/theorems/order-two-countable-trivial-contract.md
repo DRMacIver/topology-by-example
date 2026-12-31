@@ -1,5 +1,5 @@
 ---
-name: Vanishing first homology and finite fundamental groups in dimension at most one under semilocal contractibility
+name: 'Finite fundamental groups from vanishing first homology in dimension at most one under semilocal contractibility'
 kind: implication
 hypotheses: [dim-at-most-one, countably-paracompact, meta-lindelof, semilocally-contractible, trivial-first-homology]
 conclusion: finite-fundamental-group

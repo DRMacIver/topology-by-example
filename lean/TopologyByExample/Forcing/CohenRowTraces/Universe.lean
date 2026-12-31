@@ -32,13 +32,17 @@ open TransitiveModel
 
 open CohenSymmetry SetTheory.CohenRowTraces Set
 
+/-- The indices below ω₂ and their von Neumann codes. -/
 private abbrev idx := UniverseCode.ord aleph2In_univ.{0}
 
+/-- The coding of the rows by members of ω₂. -/
 private def e : Coding Index (aleph2In (univ : Set ZFSet.{0})) :=
   ⟨idx.enc, idx.inj, idx.mem, fun _ hx ↦ (idx.mem_iff _).mp hx⟩
 
+/-- The coding of the natural numbers by members of ω. -/
 private abbrev nat := UniverseCode.nat
 
+/-- The family of sets of natural numbers coded by the members of L. -/
 private def read (L : ZFSet.{0}) : Set (Set ℕ) :=
   nat.preim '' (L : Set ZFSet.{0})
 

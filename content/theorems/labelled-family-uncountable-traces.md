@@ -11,7 +11,7 @@ lean: TopologyByExample.Alpha.Slice.uncountable_trace
 Fix the [labelled maximal almost disjoint family](countable-slicing-of-mad-family.md)
 $\mathcal M$. If $T\subseteq\mathbb N$ meets infinitely many members of
 $\mathcal M$ in infinite sets, then for each label $m$ it meets
-**uncountably** many members of label $m$ in infinite sets.
+uncountably many members of label $m$ in infinite sets.
 
 ## Proof
 

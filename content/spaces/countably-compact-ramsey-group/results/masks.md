@@ -20,8 +20,7 @@ there is a finite union $H$ of members of $\mathcal A$ and a finite
 $E\subseteq K$ such that every mask vanishing on $H\cup E$ vanishes
 on $T$.
 
-Every set controlled by a good family is free. In particular it
-misses an entire row $R_i$.
+Every set controlled by a good family is free.
 
 ## Proof
 
@@ -36,8 +35,11 @@ $x$.
 
 In the definition of control, $H$ is free by goodness and $H\cup E$
 is now free by induction. Its witnessing masks vanish on $T$, so
-$T$ is free. Every row indexed by the witnessing $R$ misses $T$,
-since $\lambda_t(e_t)=1$. $\blacksquare$
+$T$ is free. $\blacksquare$
+
+In particular a set $T$ controlled by a good family misses an entire
+row. Every row indexed by the witnessing $R$ works, since $\lambda_t$
+vanishes on $T$ and $\lambda_t(e_t)=1$.
 
 Finite unions of controlled sets are controlled by taking unions of
 their witnesses. The family of all rows is good, since for any

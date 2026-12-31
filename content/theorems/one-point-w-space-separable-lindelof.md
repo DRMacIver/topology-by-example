@@ -1,5 +1,5 @@
 ---
-name: 'Countable sets and the W-game at infinity'
+name: 'Countable sets have Lindelöf closure when the one-point compactification is a W-space'
 kind: general
 concerns:
   properties: [locally-relatively-compact, w-space, countable, lindelof]

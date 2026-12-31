@@ -20,7 +20,7 @@ $L(X)$ is not [compactly coherent](../properties/k1-space.md).
 
 ## Proof
 
-Each neighbourhood of the new point meets $X$, so $X$ is not closed in
+As $X$ is uncountable, each neighbourhood of the new point meets it. So $X$ is not closed in
 $L(X)$. Yet for every compact $K$ in the extension,
 [$K\cap X$ is compact in $X$](one-point-lindelof-extension-compact-trace.md).
 It is therefore closed in the [KC extension](one-point-lindelof-extension-kc.md)

@@ -9,8 +9,10 @@ lean: TopologyByExample.SequentialNetwork.refinement
 ## Statement
 
 Let $X$ have a [countable network](../properties/countable-network.md).
-There is a countable family refining all complements of
-[sequentially closed](../properties/sequential.md) sets pointwise.
+There is a countable family $\mathcal B$ of subsets of $X$ such that
+whenever $F\subseteq X$ is
+[sequentially closed](../properties/sequential.md) and $x\notin F$, some
+$B\in\mathcal B$ satisfies $x\in B\subseteq X\setminus F$.
 
 ## Proof
 

@@ -1,5 +1,5 @@
 ---
-name: Compact tests from periodic homeomorphisms and fan tightness in finite dimension
+name: 'Pseudoradial hereditarily Lindelöf finite-dimensional spaces with countable fan tightness, periodic homeomorphisms and finitely many orbits are $k_1$-spaces'
 kind: implication
 hypotheses: [pseudoradial, hereditarily-lindelof, finite-dimensional, finitely-many-orbits, torsion-homeomorphism-group, countable-fan-tightness]
 conclusion: k1-space

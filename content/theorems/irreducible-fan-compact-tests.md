@@ -1,5 +1,5 @@
 ---
-name: Compact tests from closed irreducible subspaces
+name: 'Pseudoradial hereditarily Lindelöf spaces with countable fan tightness and compact closed irreducible subspaces are $k_1$-spaces'
 kind: general
 concerns: {properties: [pseudoradial, hereditarily-lindelof, countable-fan-tightness, compact, k1-space]}
 status: lean
@@ -10,7 +10,7 @@ lean: TopologyByExample.FanTightness.compact_test
 Let $X$ be [pseudoradial](../properties/pseudoradial.md) and
 [hereditarily Lindelöf](../properties/hereditarily-lindelof.md) with
 [countable fan tightness](../properties/countable-fan-tightness.md).
-If every closed irreducible subspace of $X$ is
+If every closed [irreducible](../glossary/irreducible-closed-set.md) subspace of $X$ is
 [compact](../properties/compact.md), then $X$ is a
 [$k_1$-space](../properties/k1-space.md).
 

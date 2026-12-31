@@ -32,8 +32,10 @@ all spaces with the following properties.
 
 *From the indicated class to all spaces.* Suppose the implication fails
 on some space, hence on a [countable space](alpha-countable-frechet-test.md)
-$X$. Choose a point $x$ witnessing failure of the conclusion and an
-infinite $A\in\mathcal I_x$ from the witnessing inputs. The
+$X$. Choose a point $x$ witnessing failure of the conclusion.
+Write $\mathcal I_x$ for the family of sets, finite ones included, that
+have only finitely many points outside each neighbourhood of $x$, and
+let $A\in\mathcal I_x$ be one of the witnessing inputs, which is infinite. The
 [family of lines $Y_x$](alpha-lines-with-origins.md) retains the
 premise because the premise allows overlapping inputs. A selection
 on sets of origins would still give one in $X$, including for

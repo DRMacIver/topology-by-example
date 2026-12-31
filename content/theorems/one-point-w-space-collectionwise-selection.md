@@ -1,5 +1,5 @@
 ---
-name: 'Selection at infinity over W-spaces with closed specialisations'
+name: 'Local relative compactness of W-spaces with closed specialisations from $\alpha_4$ at infinity'
 kind: general
 concerns:
   properties: [w-space, collectionwise-hausdorff, has-closed-point, sequential, alpha-4, locally-relatively-compact]

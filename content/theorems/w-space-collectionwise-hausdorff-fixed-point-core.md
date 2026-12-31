@@ -1,5 +1,5 @@
 ---
-name: 'Core-compactness and the W-game for spaces with the fixed-point property'
+name: 'Core-compact collectionwise Hausdorff W-spaces with the fixed-point property are locally relatively compact'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, core-compact, fixed-point-property]
 conclusion: locally-relatively-compact

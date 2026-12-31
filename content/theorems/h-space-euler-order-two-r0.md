@@ -19,10 +19,11 @@ then its [Euler characteristic vanishes](../properties/euler-characteristic-zero
 
 ## Proof
 
-Under symmetric specialisation the
-[order-two refinement argument](order-two-partial-lifts-r0.md)
-gives a finite open refinement of any neighbourhood assignment
-over each compact set, with multiplicity at most two.
+In an $R_0$ space of dimension at most one, every open neighbourhood
+assignment has a finite open refinement over each compact set with
+multiplicity at most two. This is the first part of the proof of the
+[theorem on partial lifts](order-two-partial-lifts-r0.md), which does
+not use the hypothesis on paths.
 
 The union of the images of finitely many singular simplices is compact.
 Apply the [criterion for H-spaces](h-space-euler-bounded-refinements.md)

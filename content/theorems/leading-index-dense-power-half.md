@@ -1,5 +1,5 @@
 ---
-name: 'The disjoint-row test on dense subspaces of powers of leading-index groups'
+name: 'Dense subspaces of countable powers of leading-index groups have $\alpha_{1.5}$ exactly when the label power has $\alpha_1$'
 kind: general
 concerns:
   properties: [countable, t1, almost-discrete, alpha-1, alpha-1-5]

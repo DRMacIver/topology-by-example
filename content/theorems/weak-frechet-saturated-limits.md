@@ -8,12 +8,16 @@ lean: TopologyByExample.WeakLimits.IsolatesLimits.first
 ---
 ## Statement
 
-Suppose that for every infinite $S$ converging to $x$ and disjoint
-from the saturation of $\{x\}$ one can choose an infinite $T\subseteq S$
-and a neighbourhood of $x$ in which $x$ is the only limit of any
-infinite subset of $T$. Then a
-[weakly first countable](../properties/weakly-first-countable.md)
-[Fréchet–Urysohn](../properties/frechet-urysohn.md) space is
+Write $\uparrow\{x\}$ for the intersection of all open sets containing
+$x$. Say $S\to x$ if every neighbourhood of $x$ contains all but finitely
+many points of $S$.
+
+Let $X$ be [weakly first countable](../properties/weakly-first-countable.md)
+and [Fréchet–Urysohn](../properties/frechet-urysohn.md). Suppose that
+whenever $S\to x$ with $S$ infinite and $S\cap{\uparrow\{x\}}=\varnothing$,
+there are an infinite $T\subseteq S$ and an open neighbourhood $U$ of $x$
+such that the only point in $U$ to which any infinite subset of $T$
+converges is $x$. Then $X$ is
 [first countable](../properties/first-countable.md).
 
 ## Proof

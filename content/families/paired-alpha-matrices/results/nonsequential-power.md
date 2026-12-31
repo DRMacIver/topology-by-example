@@ -1,5 +1,5 @@
 ---
-name: The countable power fails sequentiality
+name: 'The countable power is not sequential'
 order: 4
 status: lean
 lean: TopologyByExample.Alpha.Crossed.not_sequential_joined_power

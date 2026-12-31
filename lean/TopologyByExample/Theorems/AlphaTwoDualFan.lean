@@ -60,18 +60,34 @@ theorem agree_open (f : C(X, Y)) {K : Set X} (hk : IsCompact K) :
   exact isOpen_iInter_of_finite fun b ↦ ContinuousMap.isOpen_setOfPred_mapsTo
     (hk.inter_right (isClosed_singleton.preimage f.continuous)) (isOpen_discrete _)
 
-theorem zero : ZeroDimensionalSpace C(X, Y) := by
-  refine zeroDimensionalSpace_iff_isTopologicalBasis_isClopen.mpr
-    (isTopologicalBasis_of_isOpen_of_nhds (fun _ h ↦ h.2) fun f U hf hu ↦ ?_)
-  obtain ⟨K,hk,h⟩ := agree_basis (hu.mem_nhds hf)
+/-- Agreement with a given map on a compact set is a clopen condition. -/
+theorem agree_clopen (f : C(X, Y)) {K : Set X} (hk : IsCompact K) :
+    IsClopen {g : C(X, Y) | EqOn g f K} := by
   have he : {g : C(X, Y) | EqOn g f K} =
       ⋂ x ∈ K, {g : C(X, Y) | g x = f x} := by
     ext g
     exact ⟨fun hg ↦ mem_iInter₂.mpr fun _ hx ↦ hg hx,fun hg _ hx ↦ mem_iInter₂.mp hg _ hx⟩
-  refine ⟨_,⟨?_,agree_open f hk⟩,fun _ _ ↦ rfl,fun g hg ↦ h g hg⟩
+  refine ⟨?_,agree_open f hk⟩
   rw [he]
   exact isClosed_iInter fun x ↦ isClosed_iInter fun _ ↦
     isClosed_eq (continuous_eval_const x) continuous_const
+
+theorem zero : ZeroDimensionalSpace C(X, Y) := by
+  refine zeroDimensionalSpace_iff_isTopologicalBasis_isClopen.mpr
+    (isTopologicalBasis_of_isOpen_of_nhds (fun _ h ↦ h.2) fun f U hf hu ↦ ?_)
+  obtain ⟨K,hk,h⟩ := agree_basis (hu.mem_nhds hf)
+  exact ⟨_,agree_clopen f hk,fun _ _ ↦ rfl,fun g hg ↦ h g hg⟩
+
+/-- The space of maps is zero-dimensional, and at each map the sets of
+agreement on compact sets form a clopen neighbourhood base. -/
+theorem agreement_base : ZeroDimensionalSpace C(X, Y) ∧ ∀ f : C(X, Y),
+    (∀ K : Set X, IsCompact K → IsClopen {g : C(X, Y) | EqOn g f K}) ∧
+      (𝓝 f).HasBasis (fun K : Set X ↦ IsCompact K) fun K ↦ {g : C(X, Y) | EqOn g f K} := by
+  refine ⟨zero,fun f ↦ ⟨fun _ hk ↦ agree_clopen f hk,hasBasis_iff.mpr fun U ↦ ⟨fun h ↦ ?_,?_⟩⟩⟩
+  · obtain ⟨K,hk,hs⟩ := agree_basis h
+    exact ⟨K,hk,fun g hg ↦ hs g hg⟩
+  · rintro ⟨K,hk,hs⟩
+    exact mem_of_superset ((agree_open f hk).mem_nhds fun _ _ ↦ rfl) hs
 
 /-- Every compact-open space of maps from a k-Rothberger space to a
 finite discrete space has countable strong fan tightness. -/

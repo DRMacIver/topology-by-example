@@ -1,5 +1,5 @@
 ---
-name: 'Countably metacompact T₀ W-spaces and selection at infinity'
+name: 'Local relative compactness of countably metacompact T₀ W-spaces from selection at infinity'
 kind: transfer
 operator: one-point-compactification
 clauses:

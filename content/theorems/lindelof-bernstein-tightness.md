@@ -1,5 +1,5 @@
 ---
-name: Countable tightness without compact coherence in a pseudoradial KC space
+name: The one-point Lindelöf extension of a Bernstein set is a countably tight pseudoradial KC space that is not compactly coherent
 kind: general
 concerns:
   spaces: [lindelof-bernstein]

@@ -1,5 +1,5 @@
 ---
-name: 'Countably many compact sets testing convergence in an $\alpha_4$ group'
+name: '$\alpha_4$ groups with countably many compact sets testing convergence have $\alpha_1$'
 kind: general
 concerns:
   properties: [admits-topological-group-structure, t2, compact, alpha-4, alpha-1]

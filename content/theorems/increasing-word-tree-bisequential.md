@@ -10,8 +10,7 @@ lean: TopologyByExample.Alpha.Tree.bisequential
 ## Statement
 
 The [tree of increasing words](../spaces/increasing-word-tree/index.md)
-is [bisequential](bisequential-frechet-urysohn.md). In particular it
-has the [Ramsey property](bisequential-ramsey.md).
+is [bisequential](bisequential-frechet-urysohn.md).
 
 ## Proof
 
@@ -38,3 +37,5 @@ has a larger entry, so it cannot be an initial segment of $y$.
 The range therefore meets each branch finitely and
 [converges to the root](../spaces/increasing-word-tree/results/convergence.md),
 a contradiction. $\blacksquare$
+
+In particular the tree has the [Ramsey property](bisequential-ramsey.md).

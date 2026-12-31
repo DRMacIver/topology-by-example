@@ -1,5 +1,5 @@
 ---
-name: 'Size of $G_\delta$ Lindelöf Σ-spaces with countably many homeomorphisms'
+name: '$G_\delta$ Lindelöf Σ-spaces with countably many homeomorphisms have size at most the continuum'
 kind: implication
 hypotheses: [gdelta-space, countable-homeomorphism-group, lindelof-sigma]
 conclusion: cardinality-at-most-c

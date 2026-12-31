@@ -1,5 +1,5 @@
 ---
-name: 'Closed compact neighbourhoods from the fixed-point property and countable dispersion'
+name: 'Closed compact neighbourhoods in collectionwise Hausdorff spaces with the fixed-point property and a countable dispersion set'
 kind: implication
 hypotheses: [collectionwise-hausdorff, has-countable-dispersion-set, weakly-locally-compact, fixed-point-property]
 conclusion: locally-relatively-compact

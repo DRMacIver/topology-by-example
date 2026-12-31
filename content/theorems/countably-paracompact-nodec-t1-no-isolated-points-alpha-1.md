@@ -1,5 +1,5 @@
 ---
-name: 'The first α-property in crowded countably paracompact nodec spaces'
+name: 'Countably paracompact nodec $T_1$ spaces without isolated points have $\alpha_1$'
 kind: implication
 hypotheses: [t1, countably-paracompact, nodec, ~has-isolated-point]
 conclusion: alpha-1

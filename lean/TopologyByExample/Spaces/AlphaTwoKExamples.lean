@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.AlphaTwoKCantor
 public import TopologyByExample.Theorems.AlphaTwoKProduct
-public import TopologyByExample.Spaces.AlphaTwoTower
+public import TopologyByExample.Spaces.AlphaTwoTowerRamsey
 public import TopologyByExample.Spaces.AlphaTwoGroup
 
 /-!

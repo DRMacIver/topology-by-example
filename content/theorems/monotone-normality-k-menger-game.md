@@ -1,5 +1,5 @@
 ---
-name: 'The $k$-Menger game via a monotonically normal image'
+name: 'From $\alpha_4$ to $\alpha_1$ by the $k$-Menger game and a monotonically normal image'
 kind: general
 concerns:
   properties: [monotonically-normal, alpha-4, strategically-k-menger, alpha-1]

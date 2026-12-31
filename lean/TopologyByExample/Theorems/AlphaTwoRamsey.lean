@@ -50,6 +50,7 @@ namespace PointwiseFunctionSpace
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 variable {Z : Type*} [PseudoMetricSpace Z]
 
+/-- The filter on pairs of indices whose first index tends to infinity. -/
 private def tailFilter : Filter (ℕ × ℕ) := comap Prod.fst atTop
 
 /-- A sequence of triangles, parametrized by the earlier index and

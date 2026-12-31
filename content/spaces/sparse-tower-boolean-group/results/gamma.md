@@ -1,5 +1,5 @@
 ---
-name: The γ property in the ordinary topology
+name: The γ property of the sparse tower in Cantor space
 order: 1
 status: lean
 lean: TopologyByExample.Alpha.TowerGroup.gamma

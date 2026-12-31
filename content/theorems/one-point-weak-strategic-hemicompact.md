@@ -1,5 +1,5 @@
 ---
-name: 'Hemicompactness from a strategic $k$-Menger space and a weak base at infinity'
+name: 'Hemicompactness from a $k$-Menger strategy, compact saturations and a weak base at infinity'
 kind: transfer
 operator: one-point-compactification
 clauses:

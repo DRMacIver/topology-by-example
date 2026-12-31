@@ -1,5 +1,5 @@
 ---
-name: 'Locally separable collectionwise Hausdorff W-spaces with open or closed singletons'
+name: 'Locally separable collectionwise Hausdorff $T_{1/2}$ W-spaces are first countable'
 kind: implication
 hypotheses: [w-space, locally-separable, collectionwise-hausdorff, t-half]
 conclusion: first-countable

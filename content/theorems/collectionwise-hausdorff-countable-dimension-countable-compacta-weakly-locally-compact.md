@@ -1,5 +1,5 @@
 ---
-name: 'Closed compact neighbourhoods from countable dimension and countable compacta'
+name: 'Closed compact neighbourhoods in countably metacompact collectionwise Hausdorff $T_0$ spaces of countable dimension with countable compact subsets'
 kind: implication
 hypotheses: [collectionwise-hausdorff, weakly-locally-compact, compact-sets-countable, t0, countably-metacompact, countable-dimensional]
 conclusion: locally-relatively-compact

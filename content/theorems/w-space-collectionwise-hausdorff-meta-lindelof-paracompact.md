@@ -1,5 +1,5 @@
 ---
-name: 'Paracompactness and the W-game for countably metacompact meta-Lindelöf T₀ spaces'
+name: 'Almost Lindelöf collectionwise Hausdorff W-spaces that are countably metacompact meta-Lindelöf T₀ spaces are paracompact'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, almost-lindelof, t0, countably-metacompact, meta-lindelof]
 conclusion: paracompact

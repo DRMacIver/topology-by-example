@@ -1,7 +1,7 @@
 ---
-name: 'Coincidence sets in finite-dimensional pseudoradial spaces under PFA'
+name: 'Under $\mathsf{PFA}$ and $\mathfrak c=\aleph_2$, countably tight finite-dimensional pseudoradial spaces with unique sequential limits are $k_2$-Hausdorff'
 kind: implication
-hypotheses: [pseudoradial, unique-sequential-limits, countable-tightness, finite-dimensional]
+hypotheses: [countable-tightness, unique-sequential-limits, pseudoradial, finite-dimensional]
 conclusion: k2-hausdorff
 axioms: [pfa, continuum-aleph-two]
 status: lean

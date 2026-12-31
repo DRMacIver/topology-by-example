@@ -1,5 +1,5 @@
 ---
-name: 'Sequentiality on closed separable subspaces'
+name: 'Countably tight spaces with sequential closed separable subspaces are sequential'
 kind: general
 concerns:
   properties: [sequential, countable-tightness, separable]

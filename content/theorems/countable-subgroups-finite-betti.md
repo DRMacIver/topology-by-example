@@ -1,5 +1,5 @@
 ---
-name: Finite first Betti number and free countable subgroups
+name: Finite generation of fundamental groups from a finite first Betti number and free countable subgroups
 kind: general
 concerns:
   properties: [finitely-generated-fundamental-group, euler-characteristic-zero]

@@ -1,5 +1,5 @@
 ---
-name: The gap persists in all nonempty countable powers
+name: 'Strict Fréchet selection without $\alpha_{1.5}$ in all nonempty countable powers'
 order: 3
 status: lean
 lean: TopologyByExample.Alpha.TowerGroup.countable_power

@@ -6,7 +6,9 @@ lean: TopologyByExample.Alpha.TowerGroup.dense
 ---
 ## Statement
 
-For any $B\subseteq 2^{\mathbb N}$ the group $H(B)$ is dense in
+For any $B\subseteq 2^{\mathbb N}$ let $H(B)$ be the group of restrictions
+to $B$ of functions $2^{\mathbb N}\to\mathbb Z/2\mathbb Z$ depending on
+finitely many coordinates. Then $H(B)$ is dense in the product
 $(\mathbb Z/2\mathbb Z)^B$.
 
 ## Proof

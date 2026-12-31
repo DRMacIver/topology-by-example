@@ -1,5 +1,5 @@
 ---
-name: 'Fan tightness on dense subspaces of countable powers of leading-index groups'
+name: 'Dense subspaces of countable powers of leading-index groups have the fan tightness of the full power'
 kind: general
 concerns:
   properties: [countable, t1, countable-fan-tightness, countable-strong-fan-tightness]
@@ -26,9 +26,12 @@ is discrete, so its countable powers are
 [even the strong form](first-countable-implies-countable-strong-fan-tightness.md).
 
 Let $x\in\overline{A_n}$ in $G^I$ for all $n$, and fix $a\in D$.
-Write $m_i(z)$ for the [marked label](leading-index-power-coordinates.md)
-of $z_i$ relative to $x_i$, and $m'_i(y)$ for the mark of $y_i$
-relative to $a_i$. Choose increasing finite sets $L_n$ covering $I$.
+The *mark* of a point $t$ of $G$ relative to a point $c$ is $r$ if $t=c$,
+the label of the step from $c$ to $t$ if $t$ is above $c$, and $e(0)$
+otherwise. The marks near $r$
+[determine the neighbourhoods of $c$](leading-index-power-coordinates.md).
+Write $m_i(z)$ for the mark of $z_i$ relative to $x_i$, and $m'_i(y)$
+for the mark of $y_i$ relative to $a_i$. Choose increasing finite sets $L_n$ covering $I$.
 Let $B_n$ consist of the points $y\in D\setminus\{a\}$ for which
 some $z\in A_n$ satisfies
 $$

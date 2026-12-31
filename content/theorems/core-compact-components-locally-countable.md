@@ -1,5 +1,5 @@
 ---
-name: 'Separation with open components under local countability in core-compact pseudonormal spaces'
+name: 'Collectionwise Hausdorffness of core-compact pseudonormal strongly zero-dimensional spaces with open components and local countability'
 kind: implication
 hypotheses: [pseudonormal, locally-countable, strongly-zero-dimensional, open-components, core-compact]
 conclusion: collectionwise-hausdorff

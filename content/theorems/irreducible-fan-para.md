@@ -1,5 +1,5 @@
 ---
-name: Compact tests from countable paracompactness and fan tightness
+name: 'Pseudoradial hereditarily Lindelöf countably paracompact spaces with countable fan tightness are $k_1$-spaces'
 kind: implication
 hypotheses: [pseudoradial, hereditarily-lindelof, countably-paracompact, countable-fan-tightness]
 conclusion: k1-space

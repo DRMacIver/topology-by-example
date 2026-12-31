@@ -1,5 +1,5 @@
 ---
-name: Rational acyclicity and first homology in van Douwen D-spaces of dimension at most one under local path connectedness
+name: Rationally acyclic, locally path connected, semilocally simply connected van Douwen D-spaces of dimension at most one have trivial first homology
 kind: implication
 hypotheses: [dim-at-most-one, locally-path-connected, semilocally-simply-connected, van-douwen-d-space, rationally-acyclic]
 conclusion: trivial-first-homology

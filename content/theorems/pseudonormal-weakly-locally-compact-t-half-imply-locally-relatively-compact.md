@@ -1,5 +1,5 @@
 ---
-name: 'Closed compact neighbourhoods in pseudonormal $T_{1/2}$ spaces'
+name: 'Pseudonormal weakly locally compact $T_{1/2}$ spaces are locally relatively compact'
 kind: implication
 hypotheses: [pseudonormal, weakly-locally-compact, t-half]
 conclusion: locally-relatively-compact

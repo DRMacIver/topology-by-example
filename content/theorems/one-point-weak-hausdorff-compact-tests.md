@@ -1,5 +1,5 @@
 ---
-name: 'Compact Hausdorff tests and weak Hausdorffness at infinity'
+name: 'The one-point compactification of a weak Hausdorff space is $k_2$-Hausdorff'
 kind: transfer
 operator: one-point-compactification
 clauses:

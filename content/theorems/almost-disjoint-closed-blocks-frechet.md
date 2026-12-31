@@ -1,15 +1,17 @@
 ---
-name: 'A Fréchet criterion for almost disjoint closed blocks'
+name: 'A Fréchet–Urysohn criterion for almost disjoint closed blocks'
 kind: general
 concerns:
-  properties: [frechet-urysohn, t1, noetherian]
+  properties: [frechet-urysohn, t1]
 status: lean
 lean: TopologyByExample.ClosedBlocks.Presentation.frechet_iff
 ---
 ## Statement
 
-Suppose $X$ is [$T_1$](../properties/t1.md) with a closed subbasis
-$(B_i)_{i\in I}$ whose distinct blocks have finite intersections.
+Let $X$ be a [$T_1$](../properties/t1.md) space and $(B_i)_{i\in I}$ a
+family of subsets of $X$, called *blocks*, whose complements form a
+subbase for the topology. Suppose $B_i\cap B_j$ is finite whenever
+$i\ne j$.
 Suppose there is a point $o$ lying on no infinite block.
 Then $X$ is [Fréchet–Urysohn](../properties/frechet-urysohn.md)
 if and only if it satisfies the following condition.
@@ -19,11 +21,13 @@ if and only if it satisfies the following condition.
 
 ## Proof
 
-A set converges to $x$ exactly when it meets every block missing $x$
-in a finite set. Indeed every neighbourhood of $x$ contains the
-complement of a finite union of these blocks.
+Say that a set converges to $x$ if every neighbourhood of $x$ contains
+all but finitely many of its points. This holds exactly when the set
+meets every block missing $x$ in a finite set. Indeed the complement of
+such a block is a neighbourhood of $x$, and every neighbourhood of $x$
+contains the complement of a finite union of these blocks.
 
-Suppose first that $X$ is Fréchet, and let $A$ meet infinitely many
+Suppose first that $X$ is Fréchet–Urysohn, and let $A$ meet infinitely many
 blocks in infinite sets. Every neighbourhood of $o$ meets
 $A\setminus\{o\}$. Given finitely many blocks to avoid, choose a
 different block meeting $A$ infinitely and delete its finite

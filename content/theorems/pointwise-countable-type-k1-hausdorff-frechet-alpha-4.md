@@ -1,5 +1,5 @@
 ---
-name: 'The compact test for $\alpha_4$ in $k_1$-Hausdorff Fréchet–Urysohn spaces'
+name: '$k_1$-Hausdorff Fréchet–Urysohn spaces of pointwise countable type have $\alpha_4$'
 kind: implication
 hypotheses: [k1-hausdorff, frechet-urysohn, pointwise-countable-type]
 conclusion: alpha-4

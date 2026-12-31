@@ -1,5 +1,5 @@
 ---
-name: 'Separation in projectively Rothberger F-spaces under an abelian homeomorphism group in weakly locally compact pseudonormal spaces'
+name: 'Collectionwise Hausdorffness of weakly locally compact pseudonormal projectively Rothberger F-spaces with an abelian homeomorphism group'
 kind: implication
 hypotheses: [pseudonormal, abelian-homeomorphism-group, f-space, projectively-rothberger, weakly-locally-compact]
 conclusion: collectionwise-hausdorff

@@ -1,5 +1,5 @@
 ---
-name: 'Fréchet–Urysohn selection at infinity from a complete uniformity'
+name: 'The one-point compactification of a Dieudonné complete Fréchet–Urysohn space is Fréchet–Urysohn'
 kind: transfer
 operator: one-point-compactification
 clauses:

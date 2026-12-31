@@ -14,8 +14,7 @@ Every [weakly first countable](../properties/weakly-first-countable.md)
 [well-filtered](../properties/well-filtered.md)
 [coherent](../properties/coherent.md)
 [$T_{1/2}$](../properties/t-half.md)
-[Fréchet–Urysohn](../properties/frechet-urysohn.md) space has
-[first countability](../properties/first-countable.md).
+[Fréchet–Urysohn](../properties/frechet-urysohn.md) space is [first countable](../properties/first-countable.md).
 
 ## Proof
 

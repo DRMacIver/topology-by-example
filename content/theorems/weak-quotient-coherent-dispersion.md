@@ -20,7 +20,7 @@ $E$. Then $Y$ has
 
 For a decreasing weak base $B_n(p)$ on $X$ put $D_n(p)=q[B_n(p)]$.
 A set $W\subseteq Y$ is open exactly when each $p$ over $W$ has
-some $D_n(p)\subseteq W$. At $y\in Y$ use **all** $D_n(p)$ with
+some $D_n(p)\subseteq W$. At $y\in Y$ use all $D_n(p)$ with
 $q(p)\in E\cup\{y\}$. This family is countable by the fibre hypothesis.
 
 Let $U$ be an open neighbourhood of $y$ and $S$ an infinite set converging

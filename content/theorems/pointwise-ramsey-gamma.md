@@ -1,5 +1,5 @@
 ---
-name: Ramsey selection on a γ-domain
+name: 'The Ramsey property of pointwise function spaces on domains satisfying $S_1(\Omega,\Gamma)$'
 kind: general
 concerns:
   properties: [gamma-space, pseudometrizable, strictly-frechet-urysohn, alpha-4]
@@ -11,6 +11,7 @@ lean: TopologyByExample.PointwiseFunctionSpace.ramsey_of_gamma
 
 If $X$ satisfies [$S_1(\Omega,\Gamma)$](gamma-cover-diagonal-selection.md)
 and $Y$ is [pseudometrizable](../properties/pseudometrizable.md), then
+the [pointwise function space](../operators/pointwise-function-space.md)
 $C_p(X,Y)$ has the [Ramsey property](bisequential-ramsey.md).
 
 ## Proof

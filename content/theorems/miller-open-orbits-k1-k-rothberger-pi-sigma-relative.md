@@ -24,6 +24,7 @@ By the [open set lemma](eventual-compact-selection-open-region.md),
 the orbit of each $x$ contains a nonempty open set $V$ covered by a
 finite part of every open cover of the space. A homeomorphism taking
 a point of $V$ to $x$ carries $V$ to a neighbourhood of $x$ with
-the same property. The space is [Lindelöf](miller-k1-k-rothberger-pi-compact-neighbourhood.md)
-by the finite union argument, so countably many such neighbourhoods
-suffice. $\blacksquare$
+the same property. The space is [$k$-Menger](k-rothberger-implies-k-menger.md), hence
+[$k$-Lindelöf](k-menger-implies-k-lindelof.md) and
+[Lindelöf](k-lindelof-implies-lindelof.md), so countably many such
+neighbourhoods suffice. $\blacksquare$

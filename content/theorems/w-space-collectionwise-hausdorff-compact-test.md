@@ -1,5 +1,5 @@
 ---
-name: 'Compactness from finite covers by closures and the W-game'
+name: 'Quasi-H-closed collectionwise Hausdorff W-spaces with closed specialisations are compact'
 kind: general
 concerns:
   properties: [w-space, collectionwise-hausdorff, quasi-h-closed, has-closed-point, compact]
@@ -8,11 +8,11 @@ lean: TopologyByExample.WSpace.compact_of_quasi
 ---
 ## Statement
 
-Suppose a [quasi-H-closed](../properties/quasi-h-closed.md)
+Let $X$ be a [quasi-H-closed](../properties/quasi-h-closed.md)
 [collectionwise Hausdorff](../properties/collectionwise-hausdorff.md)
-[$W$-space](../properties/w-space.md) has a
-[closed specialisation](../properties/has-closed-point.md)
-of each point. Then it is [compact](../properties/compact.md).
+[$W$-space](../properties/w-space.md). If every point specialises to a
+[closed point](../properties/has-closed-point.md), then $X$ is
+[compact](../properties/compact.md).
 
 ## Proof
 

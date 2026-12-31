@@ -1,5 +1,5 @@
 ---
-name: Simultaneous approximation in the countable power
+name: 'The countable power is Fréchet–Urysohn'
 order: 2
 status: lean
 lean: TopologyByExample.Alpha.PowerMatrices.frechet_power

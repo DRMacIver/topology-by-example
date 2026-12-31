@@ -1,5 +1,5 @@
 ---
-name: The paired cells give a sequentially closed set that is not closed
+name: 'The square is not sequential'
 order: 3
 status: lean
 lean: TopologyByExample.Alpha.Crossed.not_sequential_joined_square

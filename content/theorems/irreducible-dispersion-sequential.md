@@ -1,5 +1,5 @@
 ---
-name: Fan tightness and a countable dispersion set under hereditary Lindelöfness
+name: 'Pseudoradial hereditarily Lindelöf spaces with countable fan tightness and a countable dispersion set are sequential'
 kind: implication
 hypotheses: [pseudoradial, hereditarily-lindelof, has-countable-dispersion-set, countable-fan-tightness]
 conclusion: sequential

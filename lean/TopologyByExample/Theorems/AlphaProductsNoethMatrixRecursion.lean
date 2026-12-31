@@ -45,11 +45,16 @@ structure Data where
   plan : Plan
   /-- The closed sets prescribed by the construction. -/
   test : Stage → Set D
+  /-- Each test meets each row in a finite set. -/
   rows : ∀ j n, (row n ∩ test j).Finite
+  /-- Distinct tests have finite intersection. -/
   ad : ∀ i j, i ≠ j → (test i ∩ test j).Finite
+  /-- Sets admissible at some point belong to the ideal. -/
   bound : ∀ x S, Passes test x S → plan.small S
+  /-- Eligible admissible inputs have an admissible amalgamation. -/
   yes : ∀ x s, Eligible plan.yes s → (∀ n, Passes test x (s n)) →
     ∃ A ⊆ ⋃ n, s n, A.Infinite ∧ Passes test x A ∧ Captures s A plan.yes
+  /-- A set with infinitely many infinite traces has an infinite subset with finite traces. -/
   escape : ∀ S, Many test S → ∃ W, Free test S W
 
 variable (p : Plan) (hp : Suitable p)

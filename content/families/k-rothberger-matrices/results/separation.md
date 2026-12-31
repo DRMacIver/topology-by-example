@@ -1,5 +1,5 @@
 ---
-name: The two amalgamation properties
+name: 'The fan satisfies $P$ and fails $Q$'
 status: lean
 lean: TopologyByExample.Alpha.Rothberger.Construction.separates
 order: 4

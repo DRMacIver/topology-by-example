@@ -12,19 +12,12 @@ Let $X$ be [locally compact](../properties/locally-compact.md)
 and [well-filtered](../properties/well-filtered.md). Assume that
 
 * the generic points in each singleton closure form a relative $G_\delta$,
-* the set $L$ of limits of each ultrafilter $p$ has finitely many
+* the set of limits of each ultrafilter has finitely many
   irreducible components.
 
-For every $x\in L$ there are decreasing compact sets $K_n\in p$
-such that for each neighbourhood $W$ of $x$ some $K_n\cap L$ is
-contained in $W$.
-
-The second hypothesis holds in every
-[hereditarily paracompact](../properties/hereditarily-paracompact.md)
-space. The [limit set is Noetherian](hereditarily-paracompact-pairwise-nonseparation.md),
-so it is a finite union of irreducible closed sets by descending induction.
-Each irreducible component is contained in one of these sets and hence
-equals it by maximality.
+Let $p$ be an ultrafilter with set of limits $L$. For every $x\in L$
+there are decreasing compact sets $K_n\in p$ such that for each
+neighbourhood $W$ of $x$ some $K_n\cap L$ is contained in $W$.
 
 ## Proof
 
@@ -47,3 +40,10 @@ point of $C$. Consequently
 $$\bigcap_n K_n\subseteq W\cup(X\setminus L).$$
 Well-filteredness puts some $K_n$ inside that open set. Thus
 $K_n\cap L\subseteq W$ as required. $\blacksquare$
+
+The second hypothesis holds in every
+[hereditarily paracompact](../properties/hereditarily-paracompact.md)
+space. The [limit set is Noetherian](hereditarily-paracompact-pairwise-nonseparation.md),
+so it is a finite union of irreducible closed sets by descending induction.
+Each irreducible component is contained in one of these sets and hence
+equals it by maximality.

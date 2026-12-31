@@ -1,5 +1,5 @@
 ---
-name: Countable deletions from a sequentially closed set
+name: 'Deleting countably many points from a sequentially closed set in a pseudoradial space keeps its other closure points'
 kind: general
 concerns: {properties: [pseudoradial, sequential]}
 status: lean
@@ -7,7 +7,7 @@ lean: TopologyByExample.FanTightness.mem_closure_sdiff_countable
 ---
 ## Statement
 
-Let $A$ be sequentially closed in a
+Let $A$ be [sequentially closed](../properties/sequential.md) in a
 [pseudoradial](../properties/pseudoradial.md) space.
 For every countable set $E$,
 $$

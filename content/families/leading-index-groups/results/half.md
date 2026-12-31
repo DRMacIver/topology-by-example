@@ -1,5 +1,5 @@
 ---
-name: The disjoint-row property on dense subsets
+name: 'Dense subspaces have $\alpha_{1.5}$ exactly when the label space has $\alpha_1$'
 order: 4
 when: [t1-labels, isolated]
 status: lean

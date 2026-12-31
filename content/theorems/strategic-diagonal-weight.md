@@ -1,5 +1,5 @@
 ---
-name: Weight of a strategically Menger space with a $G_\delta$-diagonal
+name: 'Strategically Menger spaces with a $G_\delta$-diagonal have weight at most $\mathfrak c$'
 kind: implication
 hypotheses: [strategically-menger, gdelta-diagonal]
 conclusion: weight-at-most-c

@@ -1,5 +1,5 @@
 ---
-name: 'A countable compactness test for weak bases and $\alpha_4$'
+name: '$\alpha_1$ and first countability from weak bases, $\alpha_4$ and small countably compact sets'
 kind: general
 concerns:
   properties: [weakly-first-countable, countably-paracompact, alpha-4, countably-compact, countable, alpha-1, frechet-urysohn, first-countable]

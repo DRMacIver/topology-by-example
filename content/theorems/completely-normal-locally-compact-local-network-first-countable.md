@@ -1,5 +1,5 @@
 ---
-name: 'Local countable networks in completely normal locally compact spaces'
+name: 'Completely normal locally compact spaces with local countable networks are first countable'
 kind: implication
 hypotheses: [completely-normal, locally-compact, locally-countable-network]
 conclusion: first-countable

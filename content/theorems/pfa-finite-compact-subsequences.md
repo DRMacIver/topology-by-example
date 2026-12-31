@@ -26,8 +26,9 @@ uses only these conditions, compactness of the domain, continuity of
 the map and countable tightness of the target. It yields a proper
 filter converging to a sequence of distinct points of $X$.
 
-If $\dim X\le d$, choose $d+2$ of these limits. Their singletons are
-pairwise disjoint closed sets. They admit open neighbourhoods with
-[empty common intersection](finite-dimensional-compact-filter-limits.md).
-But all these neighbourhoods belong to the filter, a contradiction.
+If $\dim X\le d$, choose $d+2$ of these limits. For each of them take the
+complement of the set of the other $d+1$. These open sets cover $X$, and
+the dimension bound gives an open shrinking that still covers $X$ and has
+empty common intersection. Its members are neighbourhoods of the
+respective limits, so all of them belong to the filter, a contradiction.
 $\blacksquare$

@@ -1,5 +1,5 @@
 ---
-name: 'Closed compact neighbourhoods from finite orbit height and countable dispersion'
+name: 'Closed compact neighbourhoods in collectionwise Hausdorff $T_0$ spaces with a countable dispersion set, a torsion homeomorphism group and finitely many orbits'
 kind: implication
 hypotheses: [collectionwise-hausdorff, has-countable-dispersion-set, weakly-locally-compact, t0, torsion-homeomorphism-group, finitely-many-orbits]
 conclusion: locally-relatively-compact

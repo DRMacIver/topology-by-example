@@ -1,5 +1,5 @@
 ---
-name: 'Counting neighbourhoods on specialization chains'
+name: 'Countably many neighbourhoods suffice on specialization chains of completely normal spaces'
 kind: general
 concerns:
   properties: [completely-normal, countable-tightness, t-d, countable-dimensional, has-countable-dispersion-set]
@@ -9,17 +9,13 @@ lean: TopologyByExample.Alpha.NormalLimits.chain_basis
 ## Statement
 
 Suppose $X$ is [completely normal](../properties/completely-normal.md).
-For each $x$, suppose that inside $\overline{\{x\}}$ the set of points
-topologically indistinguishable from $x$ is a relative $G_\delta$.
+Call a point of $\overline{\{x\}}$ *generic* there if it is topologically
+indistinguishable from $x$, that is, if its closure is $\overline{\{x\}}$.
+For each $x$, suppose that the generic points of $\overline{\{x\}}$ form
+a relative $G_\delta$.
 Then for each $x$ there are open neighbourhoods $V_n$ of $x$ such
 that every neighbourhood of $x$ in $\overline{\{x\}}$ contains
 some $V_n\cap\overline{\{x\}}$.
-
-The relative $G_\delta$ hypothesis holds under any one of
-[countable tightness](../properties/countable-tightness.md),
-[$T_D$](../properties/t-d.md),
-[countable dimension](../properties/countable-dimensional.md) or
-[the existence of a countable dispersion set](../properties/has-countable-dispersion-set.md).
 
 ## Proof
 
@@ -35,9 +31,20 @@ Otherwise choose open $V_n$ through $x$ whose intersection misses $A$.
 For any open $U$ containing $x$, take $y\in U\cap A$ and $n$ with
 $y\notin V_n$. Every point of $V_n$ below $x$ must be above $y$,
 by comparability. Thus $V_n\cap\overline{\{x\}}\subseteq U$.
+$\blacksquare$
 
-*When the hypothesis holds.* Under countable tightness, in the second
-case take countable $B\subseteq A$ with $x\in\overline B$. For each
+## When the hypothesis holds
+
+The relative $G_\delta$ hypothesis holds in a completely normal space
+under any one of
+[countable tightness](../properties/countable-tightness.md),
+[$T_D$](../properties/t-d.md),
+[countable dimension](../properties/countable-dimensional.md) or
+[the existence of a countable dispersion set](../properties/has-countable-dispersion-set.md).
+
+Suppose first that $X$ has countable tightness, and let $A$ be as in
+the proof. If $x\notin\overline A$, the generic points are exactly the
+points of $\overline{\{x\}}\setminus\overline A$. Otherwise take countable $B\subseteq A$ with $x\in\overline B$. For each
 $b\in B$ take $V_b=X\setminus\overline{\{b\}}$. Given $y\in A$,
 some neighbourhood of $x$ misses $y$ and meets $B$ at a point $b$.
 Then $y\le b$, so $y\notin V_b$.
@@ -45,4 +52,3 @@ Then $y\le b$, so $y\notin V_b$.
 Under $T_D$ the singleton is relatively open in its closure.
 For the remaining two assumptions use the
 [countable layer argument](generic-points-countable-layers.md).
-$\blacksquare$

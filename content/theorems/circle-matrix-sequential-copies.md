@@ -28,5 +28,8 @@ to the constant sequence $w-w'$ gives $w=w'$. Thus $C_w$ is precisely
 a fibre of the second projection, whose target is Hausdorff.
 
 If a sequence from $C_{w_n}$ converges to a point of $C_w$, the
-second components of $r(w_n-w)$ tend to zero. The same test gives
-$w_n=w$ eventually, proving sequential openness. $\blacksquare$
+second components of $r(w_n-w)$ tend to zero. The same test gives $w_n=w$ eventually, proving sequential openness.
+$\blacksquare$
+
+The copies $C_w$ are thus the nonempty fibres of the second projection,
+and they are closed in $E(S)$.

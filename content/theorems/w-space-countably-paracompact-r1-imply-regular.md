@@ -1,5 +1,5 @@
 ---
-name: 'Countably paracompact preregular W-spaces are regular'
+name: 'Countably paracompact $R_1$ W-spaces are regular'
 kind: implication
 hypotheses: [w-space, countably-paracompact, r1]
 conclusion: regular

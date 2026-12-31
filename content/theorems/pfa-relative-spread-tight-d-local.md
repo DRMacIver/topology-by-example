@@ -1,5 +1,5 @@
 ---
-name: 'From core-compactness to compact neighbourhoods in finite dimension under PFA (countable tightness and the D-space property)'
+name: 'Under $\mathsf{PFA}$ and $\mathfrak c=\aleph_2$, core-compact finite-dimensional $k$-Menger D-spaces of countable tightness are weakly locally compact'
 kind: implication
 hypotheses: [finite-dimensional, countable-tightness, van-douwen-d-space, k-menger, core-compact]
 conclusion: weakly-locally-compact

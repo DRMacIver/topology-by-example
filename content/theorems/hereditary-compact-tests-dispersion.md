@@ -1,5 +1,5 @@
 ---
-name: Sequentiality under hereditary paracompactness with a countable dispersion set
+name: 'Sequentiality of hereditarily paracompact compactly generated spaces with a countable dispersion set'
 kind: implication
 hypotheses: [hereditarily-paracompact, k2-space, has-countable-dispersion-set]
 conclusion: sequential

@@ -1,5 +1,5 @@
 ---
-name: 'Completely normal $\sigma$-discrete $T_1$ spaces with compact coherence are sequential'
+name: 'Completely normal $\sigma$-discrete $T_1$ $k_1$-spaces of countable tightness are sequential'
 kind: implication
 hypotheses: [completely-normal, t1, sigma-discrete, countable-tightness, k1-space]
 conclusion: sequential

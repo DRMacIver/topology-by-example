@@ -16,7 +16,7 @@ conditions:
 lean:
   binders: '(X : Type u) [TopologicalSpace X] (r : X) (e : ℕ ≃ {x : X // x ≠ r})'
   space: TopologyByExample.Alpha.Leading.Group e
-  module: TopologyByExample.Spaces.AlphaTwoLeading
+  module: TopologyByExample.Theorems.AlphaProductsLeadingResult
 forms:
   subject: a leading-index paratopological group
 ---

@@ -1,5 +1,5 @@
 ---
-name: 'Sequential closure in nodec spaces satisfying $R_0$ or $T_D$'
+name: 'Sequential closure is idempotent in nodec spaces satisfying $R_0$ or $T_D$'
 kind: general
 concerns:
   properties: [nodec, r0, t-d, sequential, frechet-urysohn]

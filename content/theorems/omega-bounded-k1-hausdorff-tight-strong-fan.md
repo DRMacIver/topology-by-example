@@ -20,6 +20,6 @@ Every [$\omega$-bounded](../properties/omega-bounded.md)
 There are [simultaneous compact witnesses](omega-bounded-compact-witnesses.md)
 for countably many closures. Each compact subspace is Hausdorff,
 hence regular, and inherits countable tightness. It therefore has
-[countable strong fan tightness](regular-countably-compact-countable-tightness-strong-fan.md).
+[countable strong fan tightness](countably-compact-regular-tight-imply-strong-fan.md).
 Apply the [compact witness test](compact-witnesses-fan-tightness.md).
 $\blacksquare$

@@ -12,8 +12,6 @@ lean: TopologyByExample.Alpha.Crossed.Labels.realize
 One can choose the [matrix with incompatible diagonals](../families/paired-alpha-matrices/index.md)
 so that both its square and its countable power have
 [countable strong fan tightness](../properties/countable-strong-fan-tightness.md).
-Both powers [fail sequentiality and $\alpha_4$](alpha-4-square-failure.md)
-although the matrix is countable, Fréchet–Urysohn and has $\alpha_4$.
 
 ## Proof
 
@@ -43,3 +41,6 @@ Its [countable power has countable strong fan tightness](countable-power-strong-
 The matrix power embeds coordinatewise in this power, and the square
 embeds in the matrix power by repeating the second coordinate.
 Now use [heredity](fan-tightness-hereditary.md). $\blacksquare$
+
+Both powers [fail sequentiality and $\alpha_4$](alpha-4-square-failure.md)
+although the matrix is countable, Fréchet–Urysohn and has $\alpha_4$.

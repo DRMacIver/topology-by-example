@@ -29,6 +29,7 @@ namespace TopologyByExample.FanTightness
 
 variable {X : Type*} [TopologicalSpace X]
 
+/-- The intersection of the members of the first `n + 1` layers containing `x`. -/
 private def cells (B : ℕ → Set (Set X)) (n : ℕ) (x : X) : Set X :=
   ⋂₀ {U ∈ ⋃ i ≤ n, B i | x ∈ U}
 

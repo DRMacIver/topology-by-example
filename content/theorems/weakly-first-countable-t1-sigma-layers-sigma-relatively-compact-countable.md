@@ -1,5 +1,5 @@
 ---
-name: 'Relatively compact pieces in weakly σ-discrete spaces with weak first countability'
+name: 'Countability of weakly first countable weakly σ-discrete σ-relatively compact $T_1$ spaces'
 kind: implication
 hypotheses: [weakly-first-countable, t1, weakly-sigma-discrete, sigma-relatively-compact]
 conclusion: countable

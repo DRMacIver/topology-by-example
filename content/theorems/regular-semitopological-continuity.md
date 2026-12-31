@@ -9,7 +9,8 @@ lean: TopologyByExample.SeparateContinuity.isTopologicalGroup_of_deltaNonmeager
 ## Statement
 
 Suppose $G$ is a group with a [regular](../properties/regular.md)
-topology and separately continuous multiplication. Assume both
+topology and separately continuous multiplication, that is, $G$ is a
+regular *semitopological group*. Assume both
 conditions below.
 
 * For every assignment of neighbourhoods $P(x)$ of $x$, the relation

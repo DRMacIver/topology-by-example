@@ -1,5 +1,5 @@
 ---
-name: 'Clopen tests on strongly zero-dimensional domains'
+name: '$\alpha_4$ for one target gives $\alpha_2$ for all pseudometrizable targets on strongly zero-dimensional domains'
 kind: general
 concerns:
   properties: [strongly-zero-dimensional, t1, nondegenerate, alpha-4, alpha-2, pseudometrizable]

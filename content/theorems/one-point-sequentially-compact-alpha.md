@@ -1,5 +1,5 @@
 ---
-name: 'The five $\alpha$-properties at infinity over a sequentially compact space'
+name: 'The five $\alpha$-properties pass to the one-point compactification of a sequentially compact space under $R_1$ or unique sequential limits'
 kind: transfer
 operator: one-point-compactification
 clauses:

@@ -1,5 +1,5 @@
 ---
-name: 'Two families of tests for incompatible $\alpha_4$ selections'
+name: 'Two families of tests for incompatible $\alpha_4$ selections when $\mathfrak b=\mathfrak c$'
 kind: general
 concerns:
   properties: [alpha-4, sequential]
@@ -9,8 +9,7 @@ lean: TopologyByExample.Alpha.Crossed.exists_pair
 ---
 ## Statement
 
-Assume the [bounding number](../axioms/bounding-number-aleph-one.md)
-$\mathfrak b$ equals the continuum $\mathfrak c$. There are two
+Assume the [bounding number](bounding-dominating-splitting-numbers.md) $\mathfrak b$ equals the continuum $\mathfrak c$. There are two
 families $\mathcal J_0,\mathcal J_1$ of subsets of
 $D=\mathbb N\times\mathbb N$ with the following properties. Call $A$
 *admissible on side $i$* if it meets every member of $\mathcal J_i$

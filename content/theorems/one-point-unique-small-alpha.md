@@ -48,5 +48,5 @@ Each compact subset of $X$ still has cardinality less than the continuum
 and is therefore
 [sequentially compact](compact-cardinality-less-than-c-implies-sequentially-compact.md).
 By the [sequential compactness test](one-point-alpha-sequential-compact-test.md)
-each row converging to $\infty$ meets every compact subset of $X$
-finitely. Apply the [compact-finiteness test](one-point-alpha-compact-finite-test.md). $\blacksquare$
+each countably infinite set converging to $\infty$ meets every compact
+subset of $X$ finitely. Apply the [compact-finiteness test](one-point-alpha-compact-finite-test.md). $\blacksquare$

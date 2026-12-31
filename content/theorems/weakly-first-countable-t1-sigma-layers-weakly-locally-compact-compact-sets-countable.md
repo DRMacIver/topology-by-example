@@ -1,5 +1,5 @@
 ---
-name: 'Counting compact sets with compact neighbourhoods and weak first countability'
+name: 'Countable compact subsets in weakly first countable weakly σ-discrete weakly locally compact $T_1$ spaces'
 kind: implication
 hypotheses: [weakly-first-countable, weakly-sigma-discrete, t1, weakly-locally-compact]
 conclusion: compact-sets-countable

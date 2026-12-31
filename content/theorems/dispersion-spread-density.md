@@ -1,5 +1,5 @@
 ---
-name: Density of spaces of countable spread with a countable dispersion set
+name: Spaces of countable spread with a countable dispersion set have density at most the continuum
 kind: implication
 hypotheses: [countable-spread, has-countable-dispersion-set]
 conclusion: density-at-most-c

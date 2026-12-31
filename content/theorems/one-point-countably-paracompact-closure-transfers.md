@@ -1,5 +1,5 @@
 ---
-name: 'Compact closures and three transfers at infinity over a countably paracompact space'
+name: '$k_2$-Hausdorffness, coherence and well-filteredness at infinity over countably paracompact spaces'
 kind: transfer
 operator: one-point-compactification
 clauses:

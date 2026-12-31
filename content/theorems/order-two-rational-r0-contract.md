@@ -1,5 +1,5 @@
 ---
-name: Rational acyclicity and first homology in R₀ spaces of dimension at most one under semilocal contractibility
+name: Rationally acyclic, semilocally contractible R₀ spaces of dimension at most one have trivial first homology
 kind: implication
 hypotheses: [dim-at-most-one, semilocally-contractible, r0, rationally-acyclic]
 conclusion: trivial-first-homology

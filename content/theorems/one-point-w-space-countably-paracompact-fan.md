@@ -1,5 +1,5 @@
 ---
-name: 'Countably paracompact W-spaces and fan tightness at infinity'
+name: 'Local relative compactness of countably paracompact W-spaces from fan tightness at infinity'
 kind: transfer
 operator: one-point-compactification
 clauses:

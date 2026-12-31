@@ -34,6 +34,7 @@ structure Input where
   a : Matrix
   /-- The set copied at each translate. -/
   S : Set K
+  /-- The set contains zero, so the rows belong to the extension. -/
   zero : 0 ∈ S
 
 /-- The union of the translated copies of the specified subset. -/
@@ -45,7 +46,9 @@ structure Base where
   a : Matrix
   /-- The initial subgroup in the first component. -/
   group : AddSubgroup K
+  /-- The initial subgroup is infinite. -/
   infinite : Infinite group
+  /-- The initial subgroup has the Ramsey property. -/
   ramsey : Ramsey group
 
 namespace Base
@@ -67,12 +70,15 @@ def Two := Space .two b.group ∧ ¬Space .half b.group
 /-- The original copy lies over zero. -/
 theorem embedding : IsClosedEmbedding (b.a.copy b.group 0) := b.a.closed_copy _ _
 
+/-- The extension contains the infinite input group. -/
 instance : Infinite b.Carrier := by
   have := b.infinite
   exact Infinite.of_injective _ b.embedding.injective
 
+/-- The rows are dense and connected in the extension. -/
 instance : ConnectedSpace b.Carrier := b.a.connected_extension _ ⟨0, b.group.zero_mem⟩
 
+/-- The extension is a full subset of the product. -/
 instance : PseudocompactSpace b.Carrier :=
   (b.a.full_extension _ ⟨0, b.group.zero_mem⟩).pseudocompact
 

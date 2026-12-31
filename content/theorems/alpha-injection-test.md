@@ -22,21 +22,21 @@ agree at $x$ and $y$.
 
 ## Proof
 
-Given countably infinite rows at $y$, map them forward, use the
+Given countably infinite sets converging to $y$, map them forward, use the
 corresponding condition at $x$ and take the inverse image of the
 answer. Injectivity preserves disjointness, sizes and all the required
 intersections and differences.
 
-Conversely, for rows $S_n$ at $x$ put $R=(\bigcup_n S_n)\setminus j(Y)$.
+Conversely, for countably infinite sets $S_n$ converging to $x$ put
+$R=(\bigcup_n S_n)\setminus j(Y)$.
 The set $R$ converges to $x$ since its inverse image is empty. If only
-finitely many rows have infinite inverse image, take their union together
-with $R$. This converges and contains all but finitely many points of
-each row.
+finitely many $S_n$ have infinite inverse image, take their union together
+with $R$. This converges and contains all but finitely many points of each $S_n$.
 
 Otherwise enumerate the indices with infinite inverse image without
 repetition. Apply the condition at $y$ to those inverse images, which
-are pairwise disjoint when the original rows are. Send the resulting
+are pairwise disjoint when the $S_n$ are. Send the resulting
 set forward and adjoin $R$. Its inverse image is exactly the set chosen
-at $y$, so it converges to $x$. On the enumerated rows the desired
-property follows by injectivity and the inclusion of $R$. All remaining
-rows are almost contained in $R$. $\blacksquare$
+at $y$, so it converges to $x$. For the enumerated indices the desired
+property follows by injectivity and the inclusion of $R$. Each remaining $S_n$
+has all but finitely many points in $R$. $\blacksquare$

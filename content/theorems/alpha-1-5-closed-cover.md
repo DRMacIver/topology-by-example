@@ -1,5 +1,5 @@
 ---
-name: 'Closed unions for $\alpha_{1.5}$'
+name: 'A union of two closed subspaces with $\alpha_{1.5}$ has $\alpha_{1.5}$'
 kind: general
 concerns:
   properties: [alpha-1-5]

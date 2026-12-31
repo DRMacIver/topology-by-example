@@ -1,5 +1,5 @@
 ---
-name: 'Cluster points of a neighbourhood filter in a countably paracompact space'
+name: 'The cluster points of a neighbourhood filter in a countably paracompact space form a countably compact set'
 kind: general
 concerns:
   properties: [countably-paracompact, countably-compact]

@@ -1,5 +1,5 @@
 ---
-name: 'Open covers outside ultrafilters on countably paracompact nodec spaces'
+name: 'Countable open covers missing a nonconvergent ultrafilter on countably paracompact nodec spaces'
 kind: general
 concerns:
   properties: [countably-paracompact, nodec, below-measurable, t1]

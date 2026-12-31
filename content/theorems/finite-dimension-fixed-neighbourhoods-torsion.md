@@ -1,5 +1,5 @@
 ---
-name: Simply connected neighbourhoods and torsion in finite-dimensional spaces with the fixed point property
+name: Torsion-free fundamental groups from simply connected neighbourhoods in finite-dimensional spaces with the fixed point property
 kind: implication
 hypotheses: [weakly-locally-simply-connected, fixed-point-property, finite-dimensional, aspherical, meta-lindelof]
 conclusion: torsion-free-fundamental-group

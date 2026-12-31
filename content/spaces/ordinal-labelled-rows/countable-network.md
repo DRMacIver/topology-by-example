@@ -9,7 +9,7 @@ at $p=(\delta,u)$, all but finitely many nodes of $F$ map under $j$
 into each neighbourhood of $u$, by
 [convergence in the auxiliary coordinates](noetherian.md).
 Thus $j[F]\cup\{u\}$ is compact in $K$. Its trace on $j[D]$ is
-exactly $j[F]$, since $F$ includes any node coloured $u$.
+exactly $j[F]$, since $F$ includes any node $x$ with $j(x)=u$.
 This proves closedness of the preimages of the blocks, and the
 singleton tests are immediate.
 

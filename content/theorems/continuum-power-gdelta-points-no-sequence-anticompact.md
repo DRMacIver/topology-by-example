@@ -18,7 +18,8 @@ is [anticompact](../properties/anticompact.md).
 
 ## Proof
 
-Since $\aleph_1\le\mathfrak t$, we have
+The [tower number](../axioms/tower-number-aleph-one.md) $\mathfrak t$
+is at least $\aleph_1$, so
 $\mathfrak c<2^{\aleph_1}\le2^{\mathfrak t}$.
 Each compact subset inherits $G_\delta$ points and hence has
 [size at most the continuum](compact-gdelta-points-implies-cardinality-at-most-c.md).

@@ -11,18 +11,13 @@ lean: TopologyByExample.Alpha.ramsey_of_ultrafilters
 Suppose that whenever an ultrafilter $\mathcal U$ containing a
 countable set converges to $x$, there are decreasing sets
 $B_n\in\mathcal U$ such that each neighbourhood of $x$ contains
-some $B_n$. In particular this holds in a
-[bisequential space](bisequential-frechet-urysohn.md), where the
-condition applies to every convergent ultrafilter.
+some $B_n$.
 
 Then the space has the **Ramsey property**. Given $s_{ij}\to y_i$
 as $j\to\infty$ for each $i$ and $y_i\to x$, there is an infinite
 $M\subseteq\mathbb N$ such that for each neighbourhood $V$ of $x$
 there exists $k$ with $s_{ij}\in V$ whenever $i,j\in M$ and
 $k<i<j$.
-
-This [implies $\alpha_3$](ramsey-implies-alpha-3.md), also obtainable
-by a [direct argument](alpha-3-countable-ultrafilter-test.md).
 
 ## Proof
 
@@ -46,3 +41,10 @@ tail to make the choice.
 
 Set $M=\{i_n:n\in\mathbb N\}$. If $V$ contains $B_n$, then
 $s_{i_a i_b}\in B_a\subseteq V$ for $n\le a<b$. $\blacksquare$
+
+The hypothesis holds in every
+[bisequential space](bisequential-frechet-urysohn.md), where the
+condition applies to every convergent ultrafilter.
+The Ramsey property [implies $\alpha_3$](ramsey-implies-alpha-3.md),
+which also follows from the hypothesis by a
+[direct argument](alpha-3-countable-ultrafilter-test.md).

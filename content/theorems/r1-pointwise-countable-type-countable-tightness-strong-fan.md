@@ -1,16 +1,16 @@
 ---
-name: 'Strong fan tightness in preregular spaces of pointwise countable type'
+name: 'Countably tight $R_1$ spaces of pointwise countable type have countable strong fan tightness'
 kind: implication
-hypotheses: [r1, pointwise-countable-type, countable-tightness]
+hypotheses: [countable-tightness, r1, pointwise-countable-type]
 conclusion: countable-strong-fan-tightness
 status: lean
 lean: TopologyByExample.Alpha.CompactProducts.fan_type
 ---
 ## Statement
 
-Every [$R_1$](../properties/r1.md) space of
-[pointwise countable type](../properties/pointwise-countable-type.md)
-and [countable tightness](../properties/countable-tightness.md) has
+Every [countably tight](../properties/countable-tightness.md)
+[$R_1$](../properties/r1.md) space of
+[pointwise countable type](../properties/pointwise-countable-type.md) has
 [countable strong fan tightness](../properties/countable-strong-fan-tightness.md).
 
 ## Proof

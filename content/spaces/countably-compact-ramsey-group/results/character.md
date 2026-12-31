@@ -26,7 +26,8 @@ this mask from $d_n$ to form $d_{n+1}$. Otherwise keep $d_n$.
 Mark $v_n$. Each step marks a new point and permanently fixes its
 value at one.
 
-Take the pointwise limit of $d_n$ along the fixed free ultrafilter.
+Take the pointwise limit of $d_n$ along a free
+[ultrafilter](../../../glossary/filter-and-ultrafilter.md) on $\mathbb N$.
 Each value is the unique one taken on a set of indices belonging to
 the ultrafilter. Intersecting three such sets shows that the result
 $d$ is additive. On each $H_n$ it agrees with $d_n$, since later

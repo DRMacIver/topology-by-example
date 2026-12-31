@@ -1,5 +1,5 @@
 ---
-name: 'The $\alpha_4$ property for strongly zero-dimensional domains'
+name: '$\alpha_4$ implies $\alpha_2$ in pointwise function spaces on strongly zero-dimensional domains'
 kind: transfer
 operator: pointwise-function-space
 clauses:

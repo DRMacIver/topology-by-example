@@ -1,5 +1,5 @@
 ---
-name: 'Counting a closed set one derivative at a time'
+name: 'Countable traces of a closed set with countably many nonisolated points'
 kind: general
 concerns:
   properties: [weakly-first-countable, t1, countable]

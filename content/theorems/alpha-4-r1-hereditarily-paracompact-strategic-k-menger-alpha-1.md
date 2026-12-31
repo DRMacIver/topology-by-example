@@ -1,5 +1,5 @@
 ---
-name: 'The $k$-Menger game and $\alpha_1$ in hereditarily paracompact $R_1$ spaces'
+name: 'From $\alpha_4$ to $\alpha_1$ by the $k$-Menger game in hereditarily paracompact $R_1$ spaces'
 kind: implication
 hypotheses: [r1, hereditarily-paracompact, alpha-4, strategically-k-menger]
 conclusion: alpha-1

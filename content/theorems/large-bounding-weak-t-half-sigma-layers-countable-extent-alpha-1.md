@@ -1,5 +1,5 @@
 ---
-name: '$\alpha_1$ from $\alpha_4$ and countable extent when $\mathfrak b>\aleph_1$'
+name: '$\alpha_1$ from $\alpha_4$ in weakly first countable, weakly σ-discrete $T_{1/2}$ spaces of countable extent when $\mathfrak b>\aleph_1$'
 kind: implication
 hypotheses: [weakly-first-countable, weakly-sigma-discrete, countable-extent, t-half, alpha-4]
 conclusion: alpha-1

@@ -1,5 +1,5 @@
 ---
-name: 'Compact neighbourhood closures in pseudonormal core-compact spaces from finite orbit height'
+name: 'Compact neighbourhood closures in pseudonormal core-compact spaces with a torsion homeomorphism group and finitely many orbits'
 kind: implication
 hypotheses: [pseudonormal, core-compact, torsion-homeomorphism-group, finitely-many-orbits]
 conclusion: locally-relatively-compact

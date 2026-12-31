@@ -1,5 +1,5 @@
 ---
-name: 'Convergence of the cluster points of a neighbourhood filter'
+name: 'The cluster points of the neighbourhood filter at $x$ converge to $x$ in countably paracompact nodec spaces'
 kind: general
 concerns:
   properties: [nodec, countably-paracompact]

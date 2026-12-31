@@ -1,5 +1,5 @@
 ---
-name: 'Paracompactness from pointwise countable type and countable metacompactness'
+name: 'Paracompactness of Lindelöf countably metacompact collectionwise Hausdorff $T_0$ spaces of pointwise countable type'
 kind: implication
 hypotheses: [collectionwise-hausdorff, lindelof, t0, countably-metacompact, pointwise-countable-type]
 conclusion: paracompact
@@ -16,9 +16,13 @@ is [paracompact](../properties/paracompact.md).
 
 ## Proof
 
-In a countably metacompact space
-[each singleton closure is countably compact](t0-meta-lindelof-countably-metacompact-nonempty-implies-has-closed-point.md).
-Here it is also Lindelöf, hence compact. A minimal nonempty closed
+Each singleton closure $C=\overline{\{x\}}$ is countably compact. Indeed,
+add $X\setminus C$ to a countable cover of $C$ by open subsets of $X$ and
+take a point-finite open refinement. Its members meeting $C$ all contain
+$x$, so there are only finitely many of them. As a closed subspace $C$
+is also Lindelöf, hence compact. A minimal nonempty closed
 subset exists by compactness and Zorn's lemma and is a singleton
 by $T_0$. Thus every point specialises to a closed point, as required
-by the [paracompactness criterion](collectionwise-hausdorff-lindelof-pointwise-type-paracompact.md). $\blacksquare$
+by the [paracompactness
+criterion](collectionwise-hausdorff-lindelof-pointwise-type-paracompact.md).
+$\blacksquare$

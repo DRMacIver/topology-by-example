@@ -1,5 +1,5 @@
 ---
-name: Local path connectivity and torsion in finite-dimensional van Douwen D-spaces
+name: Torsion-free fundamental groups from local path connectivity in finite-dimensional van Douwen D-spaces
 kind: implication
 hypotheses: [semilocally-simply-connected, van-douwen-d-space, locally-path-connected, finite-dimensional, aspherical, meta-lindelof]
 conclusion: torsion-free-fundamental-group

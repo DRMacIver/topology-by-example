@@ -37,6 +37,7 @@ def Point (_m : Data) := D
 
 variable (m : Data)
 
+/-- The corner topology determined by the tests. -/
 instance : TopologicalSpace (Point m) := grid m.tests
 instance : Countable (Point m) := inferInstanceAs (Countable D)
 instance : Nonempty (Point m) := ⟨(0, 0)⟩

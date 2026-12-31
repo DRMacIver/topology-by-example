@@ -1,5 +1,5 @@
 ---
-name: 'First countability from fan tightness and a winning Rothberger strategy'
+name: 'First countability from countable fan tightness in strategically Rothberger, weakly first countable, weakly σ-discrete $T_{1/2}$ spaces'
 kind: implication
 hypotheses: [weakly-first-countable, weakly-sigma-discrete, countable-fan-tightness, t-half, strategically-rothberger]
 conclusion: first-countable

@@ -1,5 +1,5 @@
 ---
-name: 'Paracompactness and the W-game for D-spaces in the sense of van Douwen'
+name: 'Almost Lindelöf collectionwise Hausdorff W-spaces that are D-spaces in the sense of van Douwen are paracompact'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, almost-lindelof, van-douwen-d-space]
 conclusion: paracompact

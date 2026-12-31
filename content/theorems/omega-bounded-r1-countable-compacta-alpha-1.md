@@ -1,12 +1,12 @@
 ---
 name: '$\alpha_1$ in $\omega$-bounded $R_1$ spaces with only countable compact sets'
 kind: implication
-hypotheses: [omega-bounded, compact-sets-countable, r1]
+hypotheses: [r1, omega-bounded, compact-sets-countable]
 conclusion: alpha-1
 status: lean
 lean: TopologyByExample.Alpha.omega_countable
 lean_proof: >-
-  (@TopologyByExample.Alpha.omega_countable X t (.inl h3) h1 h2).1
+  (@TopologyByExample.Alpha.omega_countable X t (.inl h1) h2 h3).1
 ---
 ## Statement
 

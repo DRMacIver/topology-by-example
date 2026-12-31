@@ -6331,9 +6331,16 @@ one, `Theorems/SequentialOrderTwo` obtains partial lifts of the fundamental
 groups from compact point closures and the local path condition. The
 parameter spaces of the finite relations are compact and sequential.
 
-`Theorems/AlphaWeakClosure*` tests weak bases on the limits of a countable set. It uses hereditary paracompactness, hereditary collectionwise normality, and the codes of limits in completely normal spaces to recover α₁ or strict Fréchet selection.
+`Theorems/AlphaWeakClosure*` tests weak bases on the limits of a countable
+set. It uses hereditary paracompactness, hereditary collectionwise normality,
+and the codes of limits in completely normal spaces to recover α₁ or strict
+Fréchet selection.
 
-`Theorems/UnderSet*` adjoins one point below a prescribed subset. `Theorems/AlphaUnderPsi*` and `Spaces/RootedPsi` represent all five local α-properties by a separable compact coherent weakly first countable Fréchet space with a focal point. The tree and the labelled family give the two lower gaps in ZFC and the matrices give the upper gaps under CH.
+`Theorems/UnderSet*` adjoins one point below a prescribed subset.
+`Theorems/AlphaUnderPsi*` and `Spaces/RootedPsi` represent all five local
+α-properties by a separable compact coherent weakly first countable Fréchet
+space with a focal point. The tree and the labelled family give the two lower
+gaps in ZFC and the matrices give the upper gaps under CH.
 
 The `Theorems/AlphaCondensation*` modules count compact sets using
 weak bases and condensation points. They also show that scattered
@@ -7158,3 +7165,33 @@ sequences in its complement and study self-maps of connected spaces.
     countable dense homogeneity.
 - `Theorems/SymmetricSquareFixedPoints` gives a ten-point T₀ space with the fixed point
   property whose symmetric square has a fixed-point-free self-map.
+- `Theorems/LindelofCompactTrace` and `LindelofRadial` treat compact sets, the KC property,
+  `k`-networks and pseudoradiality in one-point Lindelöf extensions. `LindelofBernstein`
+  applies them to a Bernstein set.
+- `Theorems/LocalLoopsDimension` derives local simple connectivity and Hausdorff
+  neighbourhoods from factorisations of maps of the square through spaces without circles.
+- `Theorems/CountableSubgroupLifts`, `CountableSubgroupReflection` and
+  `CountableSubgroupHomology` study fundamental groups through their countable subgroups.
+- `Theorems/BairePeriodicReturns` proves separability for commuting periodic
+  homeomorphisms with countably many orbits.
+- `Theorems/PfaMinimalTransversals`, `PfaFilterLimits`, `PfaCoherentDispersion` and
+  `PfaSequenceBounds` apply the forcing conditions of `PfaPseudoradial` to sequences and
+  simultaneous limits. The `Theorems/OrdinalCopies` directory selects ω₁-sequences in
+  compact domains to prove sequentiality and closedness of coincidence sets.
+- `Theorems/PseudoradialFiniteDimension` and `PseudoradialCharts` prove sequential
+  compactness of countably compact sets and compact images in pseudoradial spaces.
+- `Theorems/SpreadClosures` proves almost hereditary Lindelöfness from countable spread
+  under PFA. `SpreadIntersections` and `SpreadDispersion` bound the density of spaces of
+  countable spread. The `Theorems/RelativeSpread` directory finds compact bounds for
+  relatively compact sets in finite-dimensional `k`-Menger spaces.
+- `Theorems/HurewiczRegion` and `HurewiczSpread` find compact neighbourhoods in Hurewicz
+  spaces of the second category.
+- `Theorems/SchreierPytkeev` and `LaverIntersections/Rothberger` apply the selection
+  principles for Schreier sets to the Pytkeev and Hurewicz properties.
+- The `Theorems/SeparableTests` directory and `Theorems/FiniteDimensionNetworkCriterion`
+  characterise countable metacompactness in finite dimension by point closures.
+  `Theorems/FiniteDimensionalFilterLimits` shows that sets of filter limits are compact.
+- `Theorems/FiniteFibreWeakBases` passes weak bases to finite-to-one quotients.
+  `Theorems/StrongLocalProducts` restricts the factors of strongly locally homogeneous
+  products, and `Theorems/NormalPseudocompactCovers` proves collectionwise normality of
+  normal pseudocompact spaces.

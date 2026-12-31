@@ -1,5 +1,5 @@
 ---
-name: 'Countable powers with $\alpha_{1.5}$'
+name: 'A countable power has $\alpha_{1.5}$ exactly when its base has $\alpha_1$'
 kind: transfer
 operator: countable-power
 clauses:

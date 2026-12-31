@@ -1,5 +1,5 @@
 ---
-name: 'Involutions on sequential spaces with open orbits'
+name: 'Homeomorphisms of sequential Čech-complete or countably compact Baire spaces with open orbits are involutions when they commute'
 kind: general
 concerns:
   properties: [open-orbits, abelian-homeomorphism-group, countably-compact, baire, t2, sequential, cech-complete, torsion-homeomorphism-group]

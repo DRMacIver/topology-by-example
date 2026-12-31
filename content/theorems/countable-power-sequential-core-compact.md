@@ -20,7 +20,7 @@ The [countable power](../operators/countable-power.md) of a
 We prove this for a countable product of possibly different spaces
 with these properties. Take a sequentially closed subset $A$ and
 $x\in\overline A$. In each factor choose an open neighbourhood
-$V_i$ of $x_i$ with $V_i\ll X_i$.
+$V_i$ of $x_i$ with [$V_i\ll X_i$](../glossary/way-below-relation.md).
 
 Fix a finite set $J$ of coordinates and write $p_J$ for projection.
 Let $C$ consist of all $z$ in the $J$-subproduct such that for every

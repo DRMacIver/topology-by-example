@@ -14,6 +14,12 @@ with [$T_1$](../properties/t1.md) label space $X$ and root $r$.
 For any countable $I$, any dense $D\subseteq G^I$ and
 $k\in\{1,1.5,2,3,4\}$, the subspace $D$ has $\alpha_k$ if and
 only if $G^I$ has $\alpha_k$.
+The properties in question are
+[$\alpha_1$](../properties/alpha-1.md),
+[$\alpha_{1.5}$](../properties/alpha-1-5.md),
+[$\alpha_2$](../properties/alpha-2.md),
+[$\alpha_3$](../properties/alpha-3.md)
+and [$\alpha_4$](../properties/alpha-4.md).
 
 ## Proof
 

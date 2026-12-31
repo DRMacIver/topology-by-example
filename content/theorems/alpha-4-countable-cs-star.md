@@ -1,5 +1,5 @@
 ---
-name: 'Countable $cs^*$-character and $\alpha_4$'
+name: 'Spaces with $\alpha_4$ and countable $cs^*$-character have $\alpha_1$'
 kind: general
 concerns:
   properties: [alpha-4, alpha-1, sequential, weakly-first-countable, frechet-urysohn, first-countable, t1]

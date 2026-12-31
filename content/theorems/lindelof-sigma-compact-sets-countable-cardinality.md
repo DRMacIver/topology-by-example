@@ -1,5 +1,5 @@
 ---
-name: 'Size of Lindelöf Σ-spaces with countable compact subsets'
+name: 'Lindelöf Σ-spaces with countable compact subsets have size at most the continuum'
 kind: implication
 hypotheses: [lindelof-sigma, compact-sets-countable]
 conclusion: cardinality-at-most-c

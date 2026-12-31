@@ -1,5 +1,5 @@
 ---
-name: 'The double-power-continuum single-point blow-up and $\alpha_{1.5}$'
+name: 'The double-power-continuum single-point blow-up has $\alpha_{1.5}$ exactly when the space does'
 kind: transfer
 operator: single-point-super-blowup
 rule: iff-all

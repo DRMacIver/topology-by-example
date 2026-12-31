@@ -18,5 +18,7 @@ is [sequentially compact](../properties/sequentially-compact.md).
 
 ## Proof
 
-We have $|X|\le\mathfrak c<2^{\aleph_1}\le 2^{\mathfrak t}$.
+We have $|X|\le\mathfrak c<2^{\aleph_1}\le 2^{\mathfrak t}$,
+where $\mathfrak t$ is the
+[tower number](../axioms/tower-number-aleph-one.md).
 Apply the [cardinal criterion for total countable compactness](total-compact-carrier-criterion.md). $\blacksquare$

@@ -46,7 +46,8 @@ For radiality and the two fan properties, only $\infty$ needs checking.
 The [complete uniformity argument](one-point-dieudonne-complete-frechet.md)
 gives an ordinary sequence converging to $\infty$ from any set having
 it in its closure. This proves radiality there. For a sequence of
-such sets take one converging row from each, then use the
-[$\alpha_4$ diagonal](alpha-4-subsequence-diagonal.md) on infinitely
-many rows. Choosing arbitrary points from the remaining sets gives
+such sets take one converging sequence from each, then use the
+[$\alpha_4$ diagonal](alpha-4-subsequence-diagonal.md) to select terms from
+infinitely many of these sequences. Choosing arbitrary points from the
+remaining sets gives
 the required selection for either fan property. $\blacksquare$

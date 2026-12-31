@@ -1,5 +1,5 @@
 ---
-name: 'Open orbits and $G_\delta$ points under PFA'
+name: 'Under PFA finite-dimensional $T_1$ spaces of countable spread with open orbits have $G_\delta$ points'
 kind: implication
 hypotheses: [finite-dimensional, t1, countable-spread, open-orbits]
 conclusion: gdelta-points

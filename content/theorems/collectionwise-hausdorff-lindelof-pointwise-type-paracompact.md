@@ -1,5 +1,5 @@
 ---
-name: 'Paracompactness via compact sets of countable character and closed specialisations'
+name: 'Paracompactness of Lindelöf collectionwise Hausdorff spaces of pointwise countable type via closed specialisations'
 kind: general
 concerns:
   properties: [collectionwise-hausdorff, lindelof, pointwise-countable-type, has-closed-point, paracompact]

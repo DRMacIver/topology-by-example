@@ -31,7 +31,7 @@ Use the [filter criterion](countable-tightness-cluster-product-test.md).
 Let $x$ belong to an open subset $U$ of $X$.
 
 In the core-compact case choose a neighbourhood $V$ of $x$ with
-$V\ll U$ and set $V_n=V$. A proper [filter](../glossary/filter-and-ultrafilter.md) containing $V$ refines
+[$V\ll U$](../glossary/way-below-relation.md) and set $V_n=V$. A proper [filter](../glossary/filter-and-ultrafilter.md) containing $V$ refines
 to an ultrafilter, which [has a limit in $U$](way-below-open-ultrafilter.md).
 That limit is a cluster point of the original filter.
 

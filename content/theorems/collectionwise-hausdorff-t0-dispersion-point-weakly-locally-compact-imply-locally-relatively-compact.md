@@ -1,5 +1,5 @@
 ---
-name: 'Closed compact neighbourhoods from collectionwise Hausdorffness and a dispersion point'
+name: 'Closed compact neighbourhoods in collectionwise Hausdorff $T_0$ spaces with a dispersion point'
 kind: implication
 hypotheses: [collectionwise-hausdorff, t0, has-dispersion-point, weakly-locally-compact]
 conclusion: locally-relatively-compact

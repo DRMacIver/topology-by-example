@@ -1,5 +1,5 @@
 ---
-name: Compact irreducible closures in finite dimension
+name: 'Irreducible sets have compact closure in finite-dimensional spaces with compact point closures'
 kind: general
 concerns: {properties: [compact, finite-dimensional]}
 status: lean
@@ -9,7 +9,7 @@ lean: TopologyByExample.FanTightness.compact_irreducible
 
 Let $X$ be [finite-dimensional](../properties/finite-dimensional.md)
 with [compact](../properties/compact.md) point closures.
-Then every irreducible subset of $X$ has compact closure.
+Then every [irreducible](../glossary/irreducible-closed-set.md) subset of $X$ has compact closure.
 
 ## Proof
 

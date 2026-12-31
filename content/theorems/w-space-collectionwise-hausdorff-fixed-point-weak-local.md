@@ -1,5 +1,5 @@
 ---
-name: 'Weak local compactness and the W-game for spaces with the fixed-point property'
+name: 'Weakly locally compact collectionwise Hausdorff W-spaces with the fixed-point property are locally relatively compact'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, weakly-locally-compact, fixed-point-property]
 conclusion: locally-relatively-compact

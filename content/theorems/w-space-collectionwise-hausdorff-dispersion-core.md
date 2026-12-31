@@ -1,5 +1,5 @@
 ---
-name: 'Core-compactness and the W-game for countably metacompact T₀ spaces with a countable dispersion set'
+name: 'Core-compact collectionwise Hausdorff W-spaces that are countably metacompact T₀ spaces with a countable dispersion set are locally relatively compact'
 kind: implication
 hypotheses: [w-space, collectionwise-hausdorff, core-compact, t0, countably-metacompact, has-countable-dispersion-set]
 conclusion: locally-relatively-compact

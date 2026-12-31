@@ -22,5 +22,6 @@ Fix $x\in X$. Take [closed neighbourhoods with countable intersection](hereditar
 $V_n$ at $x$. Every point that cannot be separated from $x$ by
 disjoint neighbourhoods belongs to every $V_n$. Thus the
 [weak base criterion](weak-base-countable-cluster-points.md)
-gives countable $cs^*$-character at each point. This
+gives each point a countable family of sets witnessing convergence to
+it. This
 [upgrades $\alpha_4$ to $\alpha_1$](alpha-4-countable-cs-star-no-separation.md). $\blacksquare$

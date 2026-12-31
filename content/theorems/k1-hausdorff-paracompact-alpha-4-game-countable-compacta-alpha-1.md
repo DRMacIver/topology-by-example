@@ -1,5 +1,5 @@
 ---
-name: 'Countable compact subsets and the $k$-Menger game in paracompact $k_1$-Hausdorff spaces'
+name: 'From $\alpha_4$ to $\alpha_1$ by the $k$-Menger game in paracompact $k_1$-Hausdorff spaces with countable compact subsets'
 kind: implication
 hypotheses: [alpha-4, paracompact, k1-hausdorff, strategically-k-menger, compact-sets-countable]
 conclusion: alpha-1

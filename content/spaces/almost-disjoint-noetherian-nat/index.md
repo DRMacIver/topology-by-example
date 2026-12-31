@@ -26,4 +26,5 @@ complements of the singletons form a countable family of dense open sets
 with empty intersection. Hence the space is [not Baire](baire.md).
 
 The space is [not first countable](first-countable.md). It satisfies
-[$\alpha_3$](alpha-3.md) but [fails $\alpha_1$](alpha-1.md).
+[$\alpha_3$](alpha-3.md) but [fails $\alpha_2$](alpha-2.md), and
+in particular [fails $\alpha_1$](alpha-1.md).

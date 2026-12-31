@@ -1,5 +1,5 @@
 ---
-name: Almost disjoint closed blocks for matrix spaces
+name: 'Suitable closed blocks exist when $\mathfrak p=\mathfrak c$'
 order: 1
 status: lean
 axioms: [pseudo-intersection-number-continuum]

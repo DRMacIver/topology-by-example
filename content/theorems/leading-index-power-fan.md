@@ -1,5 +1,5 @@
 ---
-name: 'Fan tightness of powers of leading-index groups'
+name: 'Powers of leading-index groups have the fan tightness of the label powers'
 kind: general
 concerns:
   properties: [countable, t1, almost-discrete, countable-fan-tightness, countable-strong-fan-tightness]

@@ -30,8 +30,9 @@ To see that $K_i$ is Fréchet–Urysohn, take $T\subseteq\mathbb N$
 which no finite subfamily of $\mathcal A_i$ covers up to finitely
 many points. If some member of the opposite family meets $T$ infinitely,
 that intersection meets each member of $\mathcal A_i$ finitely.
-Otherwise $T$ has finite support because the opposite family includes
-a whole label class. Remove the finitely many members of $\mathcal A_i$
+Otherwise $T$ has finite support, meaning that it meets only finitely
+many members of the whole family infinitely, because the opposite
+family includes a whole label class. Remove the finitely many members of $\mathcal A_i$
 in its support. The remainder is infinite and again meets every member
 of $\mathcal A_i$ finitely. This proves the [Fréchet criterion](compact-psi-frechet-test.md).
 

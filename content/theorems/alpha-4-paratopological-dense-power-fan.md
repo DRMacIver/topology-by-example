@@ -9,16 +9,19 @@ lean: TopologyByExample.Alpha.Crossed.Labels.group_fan_choice
 ---
 ## Statement
 
-The [countable regular Fréchet paratopological group](alpha-4-paratopological-dense-power-failure.md)
-$G$ with [$\alpha_4$](../properties/alpha-4.md) and without
-[$\alpha_3$](../properties/alpha-3.md) can be chosen so that
-**every countable power**, including the square, has
-[countable strong fan tightness](../properties/countable-strong-fan-tightness.md).
+There is a
+[matrix space with incompatible diagonals](../families/paired-alpha-matrices/index.md)
+$X$ for which the [leading-index group](../families/leading-index-groups/index.md)
+$G$ labelled by $X$, with the corner of $X$ as root, has the following
+properties.
 
-For countable $I$ with at least two elements, every dense subspace
-of $G^I$ then has countable strong fan tightness but fails
-[$k_1$](../properties/k1-space.md),
-[sequentiality](../properties/sequential.md) and $\alpha_4$.
+* Every countable power of $G$, including the square, has
+  [countable strong fan tightness](../properties/countable-strong-fan-tightness.md).
+* For countable $I$ with at least two elements, every dense subspace
+  of $G^I$ has countable strong fan tightness but fails
+  [$k_1$](../properties/k1-space.md),
+  [sequentiality](../properties/sequential.md) and
+  [$\alpha_4$](../properties/alpha-4.md).
 
 ## Proof
 
@@ -29,7 +32,7 @@ injection of $I$ into $\mathbb N$ and fixing all other coordinates
 at the corner. The property is [hereditary](fan-tightness-hereditary.md),
 so $X^I$ has it.
 
-Now use $X$ as the label space of the leading-index group $G$.
+Now let $G$ be the leading-index group labelled by $X$.
 The [power equivalence](leading-index-power-fan.md) gives countable
 strong fan tightness of $G^I$, and heredity gives it on every dense
 subspace. As soon as there are at least two coordinates, the
@@ -38,3 +41,7 @@ rules out both [$\alpha_4$ and sequentiality](alpha-4-paratopological-dense-powe
 on every dense subspace. It also
 [rules out the $k_1$ property](leading-index-dense-power-not-k.md).
 $\blacksquare$
+
+The group $G$ is one of the
+[countable regular Fréchet–Urysohn paratopological groups](alpha-4-paratopological-dense-power-failure.md)
+with $\alpha_4$ and without [$\alpha_3$](../properties/alpha-3.md).

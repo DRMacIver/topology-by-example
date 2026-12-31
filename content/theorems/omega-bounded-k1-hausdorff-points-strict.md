@@ -1,12 +1,12 @@
 ---
 name: 'Strict Fréchet selection in $\omega$-bounded $k_1$-Hausdorff spaces with $G_\delta$ points and countable tightness'
 kind: implication
-hypotheses: [omega-bounded, gdelta-points, k1-hausdorff, countable-tightness]
+hypotheses: [k1-hausdorff, omega-bounded, gdelta-points, countable-tightness]
 conclusion: strictly-frechet-urysohn
 status: lean
 lean: TopologyByExample.Alpha.omega_points
 lean_proof: >-
-  (@TopologyByExample.Alpha.omega_points X t h3 h1 h2).2.2 h4
+  (@TopologyByExample.Alpha.omega_points X t h1 h2 h3).2.2 h4
 ---
 ## Statement
 

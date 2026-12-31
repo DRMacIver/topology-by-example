@@ -1,5 +1,5 @@
 ---
-name: 'Strong star-Lindelöfness from countable extent and finite orbit height'
+name: 'Strong star-Lindelöfness of $T_0$ spaces of countable extent under a torsion homeomorphism group with finitely many orbits'
 kind: implication
 hypotheses: [torsion-homeomorphism-group, finitely-many-orbits, t0, countable-extent]
 conclusion: strongly-star-lindelof

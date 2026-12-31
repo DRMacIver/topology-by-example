@@ -1,5 +1,5 @@
 ---
-name: 'A disjoint refinement after adding a point below the nonisolated points'
+name: 'Adding a point below the nonisolated points gives an ultraparacompact space'
 kind: general
 concerns:
   properties: [ultraparacompact]

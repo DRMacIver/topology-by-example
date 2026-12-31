@@ -1,5 +1,5 @@
 ---
-name: 'Compact neighbourhood closures in core-compact sequential collectionwise Hausdorff spaces from finite orbit height'
+name: 'Compact neighbourhood closures in core-compact sequential collectionwise Hausdorff $T_0$ spaces with a torsion homeomorphism group and finitely many orbits'
 kind: implication
 hypotheses: [sequential, collectionwise-hausdorff, t0, torsion-homeomorphism-group, finitely-many-orbits, core-compact]
 conclusion: locally-relatively-compact

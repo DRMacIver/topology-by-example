@@ -9,7 +9,11 @@ references:
 ---
 ## Statement
 
-Assume $\mathfrak p=\mathfrak b$ and let $(x_\alpha)_{\alpha<\mathfrak b}$
+Assume that the
+[pseudo-intersection number](../axioms/pseudo-intersection-number-continuum.md)
+$\mathfrak p$ equals the
+[bounding number](../axioms/bounding-number-aleph-one.md) $\mathfrak b$.
+Let $(x_\alpha)_{\alpha<\mathfrak b}$
 be a [sparse tower](alpha-unbounded-sparse-tower.md).
 Identify subsets of $\mathbb N$ with points of
 [Cantor space](../spaces/cantor-set/index.md).

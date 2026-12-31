@@ -16,8 +16,7 @@ some $U_n(x_n)$ has a cluster point in $X$.
 
 Then for every assignment $P$ of a neighbourhood $P(x)$ to each
 $x\in X$ there is a nonempty open $W$ such that
-$\{(a,b):b\in P(a)\}$ is dense in $W\times W$ after restriction
-to that square.
+$\{(a,b)\in W\times W:b\in P(a)\}$ is dense in $W\times W$.
 
 ## Proof
 

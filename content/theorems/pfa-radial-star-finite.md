@@ -21,9 +21,9 @@ Every [countably paracompact](../properties/countably-paracompact.md)
 
 The space is [pseudoradial](radial-implies-pseudoradial.md)
 and admits [eventual finite selections](pfa-radial-eventual-selections.md)
-for $k$-covers. These selections supply the only use of the winning
-strategy in the [star-finite refinement argument](strategic-k-menger-countably-paracompact-pseudoradial-star-finite.md).
-Indeed, the initial cover reduces to a countable one by
+for $k$-covers. The [star-finite refinement argument](strategic-k-menger-countably-paracompact-pseudoradial-star-finite.md)
+uses a winning strategy only to pass to a countable subcover and to choose
+a diagonal. Here the initial cover reduces to a countable one by
 [$k$-Lindelöfness](k-menger-implies-k-lindelof.md) and hence
 [Lindelöfness](k-lindelof-implies-lindelof.md). The eventual selections
 then give the diagonal along which the closed sets eventually miss

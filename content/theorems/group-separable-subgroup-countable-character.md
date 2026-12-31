@@ -1,5 +1,5 @@
 ---
-name: 'Separability from a subgroup of countable outer character'
+name: 'Weakly Lindelöf groups with a separable subgroup of countable outer character are separable'
 kind: general
 concerns:
   properties: [weakly-lindelof, admits-topological-group-structure, separable]

@@ -1,5 +1,5 @@
 ---
-name: 'A countable cover missing a nonconvergent ultrafilter'
+name: 'Countable open covers missing a nonconvergent ultrafilter on countably paracompact submetacompact spaces'
 kind: general
 concerns:
   properties: [countably-paracompact, submetacompact, t1, below-measurable]

@@ -217,6 +217,17 @@ four profiles with Borel's conjecture and an uncountable $Q$-set.
 cardinal invariants with 𝔠 = ℵ₂ < 2^ℵ₁. `Iteration/Continuum` proves 𝔠 ≤ ℵ₂ using only CH.
 Over GCH, `Iteration/PowerBounds` proves 2^ℵ₁ ≤ ℵ₂.
 
+## The partition principle at the continuum
+
+`ContinuumPartition` forces over a model with a weakly compact cardinal κ by the pseudo-product of κ
+Cohen orders. A condition has countable domain, and an extension changes only finitely many old
+coordinates. `WeakCompact` states weak compactness by the partition property for triples. `Proper`
+proves that the order is proper and `ChainCondition` that it has the κ-chain condition. `Uniform`,
+`Rows` and `Density` thin a matrix of conditions, and `Partition` obtains the two alternatives in the
+extension, where κ is the continuum. `Consistent` defines `ConsistentRelativeToWeaklyCompact` and gives
+the certificate. `FromSupercompact` proves that supercompact cardinals are weakly compact, and
+`Axioms/Independence/ContinuumPartition` restates the certificate relative to a supercompact cardinal.
+
 ## Miller and Laver forcing
 
 ### Preservation theorems for countable support iterations
@@ -310,6 +321,22 @@ calculation of the bounding number in the same extension.
 `OpenProblems/Resolved/AlphaImplicationsLaver` combines these results
 with the CH counterexample for the two universal implications.
 
+### Finite blocks and finite intersections in the Laver model
+
+`LaverBlocks/` treats tests consisting of members of the Schreier family.
+`Ranks` and `Read` label the nodes of a Laver tree by blocks, and
+`Preserved` shows that families closed under admissible unions keep meeting
+all tests through the iteration. `Roots`, `Capture`, `Prune` and `Windows`
+show that a small family traps all sufficiently rapid selections. `Model`
+has all three principles in one extension, and `Axioms/Independence/SchreierPrinciples` gives the certificate.
+
+`LaverMasks/` proves selection for finite intersections. `Limits` and
+`Tables` attach finitely many limits to each node, `Common` finds a common
+integer and `Model` combines this with reflection and localization.
+`Axioms/Independence/LaverIntersections` certifies its conjunction with the
+principles for the Schreier family. The applications to covering properties
+are in `Theorems/LaverIntersections` and `Theorems/SchreierPytkeev`.
+
 ## Cohen reals
 
 ### Symmetries of names
@@ -337,6 +364,15 @@ applies the principle to first countable regular spaces, and
 `Theorems.PropertyDCohenMooreCases` compares the two models for
 σ-discrete collectionwise Hausdorff Moore spaces. The negative side
 of TBE-OP-3672 is in `OpenProblems.Resolved.PropertyDCohenSolution`.
+
+### Countable traces
+
+`CohenRowTraces/Model` finds, for every sequence of ω₂ subsets of ω in the
+extension adding ℵ₂ Cohen reals, countably many supersets of cofinally many
+terms which detect simultaneous tests. `Countable` bounds the number of
+traces and `Meeting` finds one term meeting every test.
+`Axioms/Independence/CohenRowTraces` certifies the conjunction with 𝔠 = ℵ₂ and
+cov(ℳ) > ℵ₁. The applications are in `Theorems/CohenRowTraces`.
 
 ### Escape from partial rules
 

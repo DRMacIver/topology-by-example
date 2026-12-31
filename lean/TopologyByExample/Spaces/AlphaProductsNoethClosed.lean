@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.LabelledClosedSets
+public import TopologyByExample.Spaces.LabelledClosedSelection
 
 /-!
 # Hyperconnectedness of the labelled closed-set example

@@ -9,7 +9,8 @@ lean: TopologyByExample.Alpha.base_of_closed_members
 ## Statement
 
 Let $x$ belong to a [compact](../properties/compact.md) subset $K$ of
-$X$ with a countable outer base, as in
+$X$ with a countable outer base, meaning countably many open neighbourhoods of
+$K$ such that each open neighbourhood of $K$ contains one of them. Such a $K$ exists for every $x$ in a space of
 [pointwise countable type](../properties/pointwise-countable-type.md).
 Suppose an [ultrafilter](../glossary/filter-and-ultrafilter.md) $p$
 converging to $x$ contains countably many closed sets whose intersection

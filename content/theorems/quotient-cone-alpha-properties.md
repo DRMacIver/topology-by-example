@@ -18,6 +18,12 @@ For $k=1,2,3,4$, $C$ has $\alpha_k$ if and only if $X$ is
 [countably compact](../properties/countably-compact.md) and has
 $\alpha_k$. For $\alpha_{1.5}$ on $C$ the corresponding condition
 on $X$ is countable compactness together with $\alpha_1$.
+The properties in question are
+[$\alpha_1$](../properties/alpha-1.md),
+[$\alpha_{1.5}$](../properties/alpha-1-5.md),
+[$\alpha_2$](../properties/alpha-2.md),
+[$\alpha_3$](../properties/alpha-3.md)
+and [$\alpha_4$](../properties/alpha-4.md).
 
 ## Proof
 

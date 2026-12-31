@@ -1,5 +1,5 @@
 ---
-name: 'Separation with open components under local countability in weakly locally compact pseudonormal spaces'
+name: 'Collectionwise Hausdorffness of weakly locally compact pseudonormal strongly zero-dimensional spaces with open components and local countability'
 kind: implication
 hypotheses: [pseudonormal, locally-countable, strongly-zero-dimensional, open-components, weakly-locally-compact]
 conclusion: collectionwise-hausdorff

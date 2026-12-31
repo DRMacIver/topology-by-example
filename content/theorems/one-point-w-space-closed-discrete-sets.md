@@ -1,5 +1,5 @@
 ---
-name: 'Fréchet selection at infinity over collectionwise Hausdorff W-spaces with discrete kernels or refinements'
+name: 'Fréchet–Urysohn one-point compactifications of collectionwise Hausdorff W-spaces that are D-spaces or submetacompact'
 kind: transfer
 operator: one-point-compactification
 clauses:

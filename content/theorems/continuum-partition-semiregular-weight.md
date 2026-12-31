@@ -1,5 +1,5 @@
 ---
-name: 'Weight of semiregular spaces of countable spread'
+name: 'Weight of semiregular spaces of countable spread under a partition principle'
 kind: implication
 hypotheses: [semiregular, countable-spread]
 conclusion: weight-at-most-c

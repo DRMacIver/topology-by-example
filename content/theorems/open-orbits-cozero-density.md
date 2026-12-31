@@ -1,5 +1,5 @@
 ---
-name: Testing density with cozero sets in spaces with open orbits
+name: 'A cozero set meeting every nonempty cozero set is dense in a pseudocompact Lindelöf space with open orbits'
 kind: general
 concerns: {properties: [open-orbits, pseudocompact, lindelof, cozero-complemented]}
 status: lean

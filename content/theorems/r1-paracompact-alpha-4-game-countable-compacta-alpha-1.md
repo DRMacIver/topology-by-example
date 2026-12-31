@@ -1,5 +1,5 @@
 ---
-name: 'Countable compact subsets and the $k$-Menger game in paracompact $R_1$ spaces'
+name: 'From $\alpha_4$ to $\alpha_1$ by the $k$-Menger game in paracompact $R_1$ spaces with countable compact subsets'
 kind: implication
 hypotheses: [alpha-4, paracompact, r1, strategically-k-menger, compact-sets-countable]
 conclusion: alpha-1

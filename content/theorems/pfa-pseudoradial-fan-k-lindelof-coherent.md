@@ -1,5 +1,5 @@
 ---
-name: Compact coherence of pseudoradial k-Lindelöf spaces with countable fan tightness
+name: 'Compact coherence of pseudoradial $k$-Lindelöf spaces with countable fan tightness under PFA'
 kind: implication
 hypotheses: [pseudoradial, k-lindelof, countable-fan-tightness]
 conclusion: k1-space

@@ -1,5 +1,5 @@
 ---
-name: 'The $\alpha_4$ property for metrizable targets containing a path'
+name: '$\alpha_4$ implies $\alpha_2$ in pointwise function spaces whose metrizable target contains a path'
 kind: transfer
 operator: pointwise-function-space
 clauses:

@@ -13,9 +13,9 @@ Suppose every [compact](../properties/compact.md) subset of $X$ has
 compact closure. If the [one-point compactification](../operators/one-point-compactification.md)
 $X^*$ has [countable fan tightness](../properties/countable-fan-tightness.md),
 then every compact subset of $X$ with a countable outer base has a
-compact neighbourhood. In particular, [pointwise countable type](../properties/pointwise-countable-type.md)
-then gives [weak local compactness](../properties/weakly-locally-compact.md)
-of $X$.
+compact neighbourhood. Here a countable outer base of $K$ is a sequence
+of open sets containing $K$ such that each open set containing $K$
+contains one of them.
 
 ## Proof
 
@@ -31,3 +31,7 @@ hence contains every $F_n$ for $n\ge m$. Only finitely many points
 remain. By hypothesis the closure in $X$ of this compact set is
 compact. Its complement in $X^*$ is a neighbourhood of $\infty$
 missing every $F_n$, a contradiction. $\blacksquare$
+
+In particular, if $X$ is also of
+[pointwise countable type](../properties/pointwise-countable-type.md)
+then it is [weakly locally compact](../properties/weakly-locally-compact.md).

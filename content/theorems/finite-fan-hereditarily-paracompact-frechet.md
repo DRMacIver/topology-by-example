@@ -1,5 +1,5 @@
 ---
-name: Fréchet convergence in finite-dimensional hereditarily paracompact spaces
+name: 'Finite-dimensional pseudoradial hereditarily paracompact $R_0$ spaces with countable fan tightness are Fréchet–Urysohn'
 kind: implication
 hypotheses: [finite-dimensional, r0, pseudoradial, hereditarily-paracompact, countable-fan-tightness]
 conclusion: frechet-urysohn
@@ -23,7 +23,8 @@ $S\subseteq A$ with $x\in\overline S$.
 The closure $\overline S$ is separable and hereditarily paracompact,
 hence [hereditarily Lindelöf](separable-hereditarily-paracompact-implies-hereditarily-lindelof.md).
 
-Apply the [ultrafilter argument](finite-fan-hereditarily-lindelof-frechet.md)
-to $S$ in place of $A$. It requires the Lindelöf property only for
-the complement of the ultrafilter limits in $\overline S$.
-Thus a sequence in $S$ converges to $x$. $\blacksquare$
+It inherits finite dimension and pseudoradiality as a closed subspace,
+and it inherits the $R_0$ property and countable fan tightness. Hence
+$\overline S$ is
+[Fréchet–Urysohn](finite-fan-hereditarily-lindelof-frechet.md),
+so a sequence in $S$ converges to $x$. $\blacksquare$

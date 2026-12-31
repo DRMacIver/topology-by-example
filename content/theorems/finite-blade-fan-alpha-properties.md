@@ -11,8 +11,13 @@ lean: TopologyByExample.Alpha.Refinement.cantor_blades_iff
 
 For $k=1,2,3,4$, the [finite blade fan](../operators/finite-blade-fan.md)
 over $X$ has $\alpha_k$ if and only if $X$ does. It has
-[$\alpha_{1.5}$](../properties/alpha-1-5.md) if and only if $X$ has
-[$\alpha_1$](../properties/alpha-1.md).
+$\alpha_{1.5}$ if and only if $X$ has $\alpha_1$.
+The properties in question are
+[$\alpha_1$](../properties/alpha-1.md),
+[$\alpha_{1.5}$](../properties/alpha-1-5.md),
+[$\alpha_2$](../properties/alpha-2.md),
+[$\alpha_3$](../properties/alpha-3.md)
+and [$\alpha_4$](../properties/alpha-4.md).
 
 ## Proof
 

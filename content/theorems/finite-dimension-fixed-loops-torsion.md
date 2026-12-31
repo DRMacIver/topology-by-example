@@ -1,5 +1,5 @@
 ---
-name: Local path connectivity and torsion in finite-dimensional spaces with the fixed point property
+name: Torsion-free fundamental groups from local path connectivity in finite-dimensional spaces with the fixed point property
 kind: implication
 hypotheses: [semilocally-simply-connected, fixed-point-property, locally-path-connected, finite-dimensional, aspherical, meta-lindelof]
 conclusion: torsion-free-fundamental-group

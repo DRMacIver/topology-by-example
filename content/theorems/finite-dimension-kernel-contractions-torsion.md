@@ -1,5 +1,5 @@
 ---
-name: Semilocal contractions and torsion in finite-dimensional van Douwen D-spaces
+name: Torsion-free fundamental groups from semilocal contractions in finite-dimensional van Douwen D-spaces
 kind: implication
 hypotheses: [semilocally-contractible, van-douwen-d-space, finite-dimensional, aspherical, meta-lindelof]
 conclusion: torsion-free-fundamental-group

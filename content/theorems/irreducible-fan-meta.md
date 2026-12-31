@@ -1,5 +1,5 @@
 ---
-name: Compact tests from countable metacompactness and fan tightness in finite dimension
+name: 'Pseudoradial hereditarily Lindelöf finite-dimensional countably metacompact spaces with countable fan tightness are $k_1$-spaces'
 kind: implication
 hypotheses: [pseudoradial, hereditarily-lindelof, finite-dimensional, countably-metacompact, countable-fan-tightness]
 conclusion: k1-space
