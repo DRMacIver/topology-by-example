@@ -1,0 +1,444 @@
+\def\notetitle{Isometries of compact Wasserstein spaces}
+\def\shorttitle{Transport at exponent one}
+\def\subject{Recognizing the base and testing the action on two-point probabilities}
+\input{form.tex}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\av}{\mathbb E}
+\newcommand{\bfact}[1]{\textbf{\color{pool}#1}}
+\newcommand{\captionnote}[1]{{\small\color{mute}#1\par}}
+\newcommand{\fig}[1]{\par\begin{center}\includegraphics[width=.985\linewidth]{wat-#1.pdf}\end{center}}
+\pdfbookmark[0]{Isometries of compact Wasserstein spaces}{intro}
+{\fontsize{25}{28}\selectfont\bfseries Isometries of Wasserstein spaces}\par
+{\large\color{pool}Compact bases and cost equal to distance}\par
+\vspace{5pt}
+Put a probability measure on a compact metric space $X$. The least mean distance needed to move it to another probability is their first Wasserstein distance, $W_1$. Call the resulting metric space $\Pp(X)$. Can we recover $X$ from the distances in $\Pp(X)$? Can we recognize each individual probability?
+
+\itemhead{Proposed classification.} Let $X,Y$ be nonempty compact metric spaces. If $F:\Pp(X)\to\Pp(Y)$ is a surjective isometry, then $X$ and $Y$ are isometric. More precisely,
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item unless the bases are closed intervals of the same positive length, $F$ is the pushforward by a unique base isometry,
+\item on such intervals, there is also the possibility of composing a pushforward with the flip below.
+\end{itemize}
+
+\fig{flip}
+\captionnote{On the unit interval, complete a distribution graph by its vertical segments and reflect it in the descending diagonal. The shaded region under the graph goes to the shaded region under the other graph. This exchanges $\delta_s$ and $(1-s)\delta_0+s\delta_1$.}
+
+\itemhead{Why the exception works.} The area between two distribution graphs is the transport distance. Indeed every coupling must pay for the excess across each cut, and matching increasing quantiles attains these bounds simultaneously. Reflection preserves this area. The convention here combines the flip and reflection of \paper{2002.00859v1}{Gehér, Titkos and Virosztek}. Their Theorem 2.5 gives all four possibilities on the interval.
+
+\vfill
+\captionnote{This is an informal proof for scrutiny. Sections 1--9 address recognition of point masses. Sections 10--13 address all isometries that fix them. Section 14 gives the context and the status of the argument.}
+
+\linespread{1.21}\selectfont
+\setlength{\abovedisplayskip}{8pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 1pt minus 2pt}
+\newsect{1}{Independent transport}
+
+All measures are Borel probabilities. Write $W=W_1$. A coupling of $\mu,\nu$ is a probability on the product with those marginals. Write
+\[
+ P_\mu(z)=\int d(x,z)\,\dd\mu(x),\qquad
+ \cost(\mu,\nu)=\iint d(x,y)\,\dd\mu(x)\,\dd\nu(y).
+\]
+Thus $P_\mu(z)=W(\mu,\delta_z)$, and $\cost$ is the cost of drawing independently. It bounds $W$ from above.
+
+\itemhead{Equality test.} If the independent coupling is optimal, then
+\[
+ d(x,a)-d(x,b)=d(x',a)-d(x',b)
+ \quad\begin{array}{l}
+ (x,x'\in\supp\mu,\\ a,b\in\supp\nu).
+ \end{array}                                                     \tag{1}
+\]
+Indeed a strict inequality, after interchanging entries if necessary, would make it cheaper to exchange destinations for two pairs of points. That improvement persists on small product neighbourhoods. Use positive equal parcels of the product coupling there, cross-matching their marginals. Conversely (1) writes the cost on the product of the supports as a sum of a function of each variable, so all couplings cost the same.
+
+\itemhead{Intervals.} In any metric space let
+\[
+                  I(a,b)=\{z:d(a,z)+d(z,b)=d(a,b)\}.
+\]
+We write $I_X$ or $I_Y$ to specify the space. Integrating the triangle inequality gives
+\[
+                  I(\delta_a,\delta_b)=\Pp(I(a,b)).
+\]
+More generally, if $\nu$ lies between $\mu$ and $\rho$, glue optimal couplings through $\nu$. Almost surely each intermediate point is between its two ends, and the induced end coupling is optimal.
+
+\itemhead{Compactness conventions.} We use the standard facts that probabilities on a compact metric space form a compact space in $W$, which metrizes weak convergence, and that optimal couplings exist and glue along a common marginal. Continuous nonnegative slack with integral zero vanishes on the whole support. A projected compact support equals the support of the marginal. These observations let us use the preceding statements pointwise on supports.
+
+
+\newsect{2}{Where point masses go}
+
+Fix $F$ as in the proposed classification and write
+\[
+                 G=F^{-1},\qquad f(x)=F\delta_x,\qquad h(y)=G\delta_y .
+\]
+Call $x\in X$ \emph{good} if $f(x)$ is a point mass, and similarly for $y\in Y$ using $h$. Identify the two closed sets of good points by the isometry $F$ induces between them and call both $A$. We have $F\delta_a=G\delta_a=\delta_a$ in this notation. We shall show
+\[
+                        f(x),h(y)\in\Pp(A).                         \tag{2}
+\]
+In particular $A$ is nonempty. Distances between laws on $A$ are the same in either ambient space.
+
+\fig{kernel}
+\captionnote{The interval flip as a two-step experiment with kernels $f,h$. Each endpoint returns to itself. Thus $K(0.35)=0.65\delta_0+0.35\delta_1$ even though $GF$ is the identity.}
+
+\itemhead{The return law.} Put $K(x)=\int h(y)\,\dd f(x)(y)$, using the ordinary mixture of probabilities. This is continuous in $x$ by testing against continuous functions. For every $z\in X$,
+\[
+ \begin{aligned}
+  P_{K(x)}(z)&=\int W(h(y),\delta_z)\,\dd f(x)(y)\\
+             &=\cost(f(x),f(z))\ge W(f(x),f(z))=d(x,z).
+ \end{aligned}
+\]
+There is equality for good $z$. Thus each expected test distance never decreases under iteration, and those to good points stay fixed.
+
+Start at any $x$ and iterate $K$, taking mixtures at each step. For a subsequential limit $\lambda$ of the successive laws, every continuous increment $P_{K(\cdot)}(z)-d(\cdot,z)$ has integral zero by monotone convergence of the bounded expected distances. Hence at every $w\in\supp\lambda$ put $z=w$. We get $\cost(f(w),f(w))=0$, making $w$ good. This proves $\lambda\in\Pp(A)$ and in particular $A\ne\varnothing$.
+
+
+\newsect{3}{Why every image lives on the good set}
+
+Let $U\subset Y$ be the closure of the union of the supports of all $f(x)$, and let $V\subset X$ be the analogous closed set for $h$. We show that points of $V$ cannot change their distance differences to $A$ at either step of the return experiment.
+
+\itemhead{A sandwich.} For $\mu\in\Pp(A)$ and $y\in Y$,
+\[
+     P_{F\mu}(y)=W(h(y),\mu)\le\cost(h(y),\mu)=P_\mu(y).
+\]
+The last equality tests $h(y)$ at good points. Integrate the outer expressions against $f(x)$. On the right we obtain $P_\mu(x)$ by testing $f(x)$ on the good set. On the left,
+\[
+ \int P_{F\mu}(y)\,\dd f(x)(y)
+      =\cost(f(x),F\mu)\ge W(f(x),F\mu)=P_\mu(x).
+\]
+Thus the sandwich is tight at every point of every $\supp f(x)$, hence throughout $U$ by continuity.
+
+\itemhead{The information preserved.} For $y\in U$, transport from $h(y)$ to every probability on $A$ is optimal under independence. Test against the equal mixture on $a,b\in A$ in (1). The difference is constant, and its mean is known. For every $w\in\supp h(y)$,
+\[
+                  d(w,a)-d(w,b)=d(y,a)-d(y,b).
+\]
+The reverse statement holds for $w\in V$ and every $y\in\supp f(w)$.
+
+Return now to the experiment starting from any $w\in V$. The intermediate laws are carried by $U$, the successive return laws by $V$, and all these laws are carried by the closed sets with the original differences to every pair in $A$. This property passes to limits. By Section 2 a return limit is supported on $A$. Two different points in $A$ cannot have the same differences, as one sees by using the pair itself.
+
+Thus the limit is $\delta_a$ for a single good point $a$. Expected distance to $a$ stayed fixed, so $d(w,a)=0$. This proves $V=A$, and symmetry gives $U=A$. We have proved (2).
+
+
+\newsect{4}{A relation on the good points}
+
+Write $a\sim_F b$ if, for every $\lambda\in\Pp(A)$, the function
+\[
+                      d(\cdot,a)-d(\cdot,b)
+\]
+is constant on $\supp F\lambda$. This is an equivalence relation, by addition of differences. The constant is the mean difference under $\lambda$, by the good point tests. If $a,b$ occur together in some $\supp f(x)$, then $a\sim_F b$, by equality in the independent cost estimate of Section 3 and (1). Define $\sim_G$ analogously.
+
+Fix $a\sim_F b$ distinct, rescaling both metrics to give $d(a,b)=1$. Put
+\[
+ p(w)=\tfrac12(1+d(w,a)-d(w,b)),\qquad m_t=(1-t)\delta_a+t\delta_b.
+\]
+Then $p$ is 1-Lipschitz into $[0,1]$ and equals $d(\cdot,a)$ on $I(a,b)$. Every $F\lambda$ as above lives at a single level of $p$.
+
+\itemhead{Suppose there is a good interior point.} Let $c\in I_A(a,b)$ with $p(c)=s\in(0,1)$. Put $m=m_s$ and $n=(\delta_a+\delta_c)/2$. We have
+\[
+     d(w,a)=s,\quad d(w,c)=2s(1-s) \qquad(w\in\supp Gm).          \tag{3}
+\]
+Indeed take $\lambda$ charging exactly $a,b,c$. Independent transport between $m$ and $F\lambda$ is optimal since $p$ is constant on $\supp F\lambda$. This cost equals $\cost(Gm,\lambda)$ by the good tests. Thus (1) gives constant differences to the three points on $\supp Gm$. The sum of distances to $a,b$ is one there. The means give (3).
+
+\itemhead{A second profile.} If $z\in\supp Fn$ and $v\in I_A(a,c)$, then
+\[
+                            d(z,v)=s/2.                            \tag{4}
+\]
+Indeed $F((\delta_a+\delta_v)/2)$ lives on $I(a,v)$ at level $p(v)/2$. Its distance to $Fn$ is $(s-p(v))/2$ by matching the common atom and testing $p$. Since $Fn$ lives at level $s/2$, every move in an optimal coupling has exactly that length. Hence $z$ lies within $(s-p(v))/2$ of a point at distance $p(v)/2$ from $v$. This bounds $d(z,v)$ by $s/2$, and its mean over $Fn$ is $s/2$.
+
+
+\newsect{5}{Two costs that must disagree}
+
+Continue with the supposed good point $c$. Set
+\[
+       \nu=(Gm+\delta_c)/2,\qquad \eta=F\nu,\qquad k=m_{1/2}.
+\]
+The law $\nu$ is on $I(a,b)$ at level $s$, so $W(\nu,k)=1/2$. Since $\nu$ lies between $Gm$ and $\delta_c$, its image lies between $m$ and $\delta_c$. By gluing, $\eta$ is carried by $I(a,c)\cup I(c,b)\subset I(a,b)$. Thus
+\[
+    \tfrac12=W(\eta,Fk)\le\int W(h(y),k)\,\dd\eta(y)\le\tfrac12 .
+\]
+The first estimate uses the independent coupling to $Fk$. For the last, $h(y)$ lives on $I_A(a,b)$ and the independent cost to $k$ is $1/2$. Equality and (1) imply that $h(y)$ lives at a single level for each $y\in\supp\eta$.
+
+For all such $y$ and every $z\in\supp Fn$, we now have
+\[
+                 d(y,z)=\tfrac12\big(d(y,a)+d(y,c)\big).            \tag{5}
+\]
+If $y\in I(c,b)$, the path through $c$ attains the level bound $p(y)-s/2$, by (4). If $y\in I(a,c)$, then $h(y)$ lives on $I_A(a,c)$ at one level, so $W(h(y),n)=s/2$. By (4) and the good tests,
+\[
+     d(y,z)= W(h(y),h(z))\le\int d(v,z)\,\dd h(y)(v)=s/2.
+\]
+The mean over $z$ is $W(h(y),n)$, giving equality.
+
+By (5) every coupling from $\eta$ to $Fn$ costs $\cost(\eta,n)=\cost(\nu,n)$. But under $\nu$ the two halves have distinct distance differences to $a,c$, namely $s-2s(1-s)$ and $s$, by (3). Thus $W(\nu,n)<\cost(\nu,n)$ by (1), a contradiction. We have proved $I_A(a,b)=\{a,b\}$.
+
+\fig{cost}
+\captionnote{The strict saving in the last step when $s=1/2$. The first half is $Gm$, whose distances to both targets are then $1/2$.}
+
+
+\newsect{6}{An interval with the flip}
+
+For $a\sim_F b$ as above, $Fm_t$ is on $I(a,b)$ at level $t$. So is $Gm_t$, by the argument for (3) with just $a,b$ as tests and $m_t$ in place of $m$. Every point in the first support is sent by $h$ to a law on $I_A(a,b)=\{a,b\}$ with mean level $t$, hence to $m_t$. Similarly for $f$ on the second support. Injectivity gives
+\[
+                   Gm_t=\delta_{x_t},\qquad Fm_t=\delta_{y_t}.
+\]
+In fact each interval has exactly one point at each level, by the same argument. As $f(x_t)=h(y_t)=m_t$, the pair occurs together on both sides. Thus $\sim_F$ and $\sim_G$ agree. Write $\sim$ for this relation.
+
+\itemhead{Quantiles away from the interval.} Put
+\[
+                 e(w)=\tfrac12\big(d(w,a)+d(w,b)-1\big).
+\]
+Thus distances to the endpoints are $e+p,e+1-p$. Let $Q_\nu$ be the increasing quantile function of $p$ under any law $\nu$. Sending the largest fraction $t$ of the levels to $b$, splitting ties, gives the saving
+\[
+ \begin{aligned}
+ D_t(\nu)&=\cost(\nu,m_t)-W(\nu,m_t)\\
+         &=2\left(\int_{1-t}^1 Q_\nu(v)\,\dd v-t\int p\,\dd\nu\right).
+ \end{aligned}
+\]
+Indeed assigning a unit of mass to $b$ instead of $a$ saves $2p-1$.
+
+Let $\eta=F\nu$. The means of $e,p$ agree for $\nu,\eta$. Since $Fm_t$ is a point mass, $W(\nu,m_t)=\int W(h(y),m_t)\,\dd\eta(y)$. The endpoint tests give the same identity for independent costs. Thus
+\[
+    D_t(\nu)=\int D_t(h(y))\,\dd\eta(y),\qquad
+    D_t(\eta)=\int D_t(f(x))\,\dd\nu(x).                           \tag{6}
+\]
+If $\nu$ is at one level, so is each $h(y)$ for $y\in\supp\eta$, using $t=1/2$ and (1). The second identity determines $Q_\eta$ almost everywhere as the $\nu$-average of $Q_{f(x)}$, since their integrals over all terminal intervals agree. We use this for finite mixtures and when the levels of $f(x)$ are constant.
+
+
+\newsect{7}{The good set has only two levels}
+
+We claim
+\[
+                              p(A)=\{0,1\}.                       \tag{7}
+\]
+We have already excluded good points strictly between $a,b$. To deal with those off the interval, suppose $c\in A$ and $p(c)=s\in(0,1)$. Mix it with the point $x_s$ at the same level, putting
+\[
+                 \nu=(1-u)\delta_{x_s}+u\delta_c,\qquad 0<u<1.
+\]
+By the quantile average of Section 6, $\eta=F\nu$ lives at two levels. The quantiles being averaged are the step function for $m_s$ and the constant $s$. Thus we obtain
+\[
+ \begin{array}{c|cc}
+       \text{level}&us & 1-u+us\\ \hline
+       \text{mass}&1-s & s .
+ \end{array}
+\]
+For each $y\in\supp\eta$, $h(y)$ lives on good points at level $p(y)$, by (6) and the endpoint means.
+
+\itemhead{Control of height.} The law $\eta$ lies between $m_s$ and $\delta_c$. Consequently it is carried by $I(a,c)\cup I(c,b)$, and $h(y)$ is carried by the good part of the same union. Throughout this union $e\le e(c)$. For instance on $I(a,c)$ add $d(a,w)=d(a,c)-d(w,c)$ and $d(b,w)\le d(b,c)+d(w,c)$.
+
+The mean of $e$ under $\eta$ is $u e(c)$. Each $h(y)$ has mean height $e(y)$. Therefore we can choose a good point $c_u$ on the lower level with
+\[
+                 p(c_u)=us,\qquad e(c_u)\le u e(c)/(1-s).
+\]
+Repeat the experiment with $c_u$ as the good point and mixing parameter $1/2$. This time take any resulting good point on the upper level. Its height is at most $e(c_u)$, and its level is $(1+us)/2$. As $u\downarrow0$, compactness gives a good limit of height zero and level $1/2$. This contradicts Section 5 and proves (7).
+
+One more consequence of (6) will be useful. A law supported on levels zero and one with mass $t$ at level one maps to a law concentrated at level $t$. Indeed the level law of $f(x)$ at an extreme level must be constant by its mean. The averaged quantile is therefore constant $t$. Equivalently, use the second identity in (6) at $1/2$ and then the mean level.
+
+
+\newsect{8}{Each point has at most one partner}
+
+Any equivalence class for $\sim$ has at most two points. Indeed suppose $c$ were a third member of the class of $a,b$. By (7) it has level zero or one. If zero, $d(c,b)=d(c,a)+1$ puts $a$ strictly between $c,b$. If one, $b$ lies strictly between $a,c$. Either contradicts Section 5 for another related pair. Each $f(x)$ and each $h(y)$ is supported on a single class, by Section 4 and symmetry.
+
+\itemhead{Distances between levels.} Put $A_i=A\cap\{p=i\}$. Call $u\in A_0$ and $v\in A_1$ a match if $u\sim v$. Each match has length one. Indeed put $M=d(u,v)$ and consider the unnormalized level function
+\[
+                    w\longmapsto\tfrac12\big(M+d(w,u)-d(w,v)\big).
+\]
+By (7) applied to $u,v$, it takes only the values $0,M$ on $A$. Its values at $a,b$ respectively are
+\[
+ \frac{M-1+d(a,u)-d(b,v)}2,\qquad
+ \frac{M+1+d(a,u)-d(b,v)}2 .
+\]
+They differ by one, giving $M=1$ and $d(a,u)=d(b,v)$.
+
+\itemhead{From halfway back to zero.} For $y$ in the compact level $S=\{p=1/2\}\subset Y$, the mean of $p$ under $h(y)$ is $1/2$. Thus
+\[
+           h(y)=(\delta_u+\delta_v)/2\quad\text{for a match }u,v.
+\]
+Define $q(y)=u$. This map is injective because $u$ determines $v$ and $h$ is injective. It is continuous since $\delta_{q(y)}=2(1-p)h(y)$ as measures. It has a continuous inverse on its image.
+
+If $p(z)=0$ and $d(z,y)=1/2$, then $z=q(y)$. Indeed $h(z)$ lives on $A_0$, at transport distance $1/2$ from $h(y)$. The half sent to $v$ travels at least one by the level bound, so the half sent to $u$ stays put. In particular $u\in\supp h(z)$. This forces $h(z)$ to live on the class of $u$ at level zero, making it $\delta_u$. Thus $z=u$ as claimed.
+
+
+\newsect{9}{The two diagonals}
+
+Suppose there is a second match $c\in A_0,d\in A_1$. Compare three laws
+\[
+ \mu_0=\tfrac12(\delta_a+\delta_c),\quad
+ \alpha=\tfrac12(\delta_a+\delta_d),\quad
+ \beta=\tfrac12(\delta_c+\delta_b).
+\]
+The two diagonal laws $\alpha,\beta$ are distinct. Both have distance $1/2$ from $\mu_0$ by moving just one atom and testing $p$.
+
+\fig{rect}
+\captionnote{The two matches form the vertical sides. The coloured atoms show the diagonal law after moving one of the two lower atoms.}
+
+Now $F\mu_0$ lives at level zero. Both $F\alpha$ and $F\beta$ live at level $1/2$, by Section 7. In an optimal coupling of either one to $F\mu_0$, every move on the support has length $1/2$, by the level bound. Section 8 therefore forces
+\[
+                      q_*F\alpha=F\mu_0=q_*F\beta.
+\]
+This contradicts injectivity of $q$ and $F$. Hence $a,b$ form the only match. In particular $S$ has only one point.
+
+For arbitrary $u\in A_0,v\in A_1$, the image of $(\delta_u+\delta_v)/2$ lives on $S$. By injectivity $u=a,v=b$. Thus $A=\{a,b\}$. The embeddings $f,h$ of the bases into $\Pp(A)$ already take every value $m_t$ on the respective intervals. Both bases are those intervals.
+
+\itemhead{Reduction to fixed point masses.} If there is a nonsingleton class, compose $F$ with the flip on $Y$ to send all point masses bijectively to point masses. Otherwise $f,h$ already take only point mass values. In either case the induced bijection of the bases preserves distances. Compose with the pushforward of its inverse. It remains to prove that a surjective isometry $T$ of $\Pp(X)$ fixing every point mass is the identity.
+
+
+\newsect{10}{Small moves and large moves}
+
+Fix $T$ as above. Testing at point masses gives $P_{T\mu}=P_\mu$. We will use changes in this identity along short segments of probabilities. Take distinct $u,v\in X$, normalizing $d(u,v)=1$, and put $J=I(u,v)$. For $z\in J$ and $0<t<1$ put
+\[
+                     \sigma_z=T\big((1-t)\delta_z+t\delta_v\big).
+\]
+It is carried by $I(z,v)\subset J$ and the mean distance moved from $z$ is $t d(z,v)$. We claim the contribution of arbitrarily short moves is small even on the scale of $t$. Write
+\[
+                  S_r(z)=\int_{d(z,w)\le r}d(z,w)\,\dd\sigma_z(w).
+\]
+Then
+\[
+                      S_r(u)=o(t)\quad (r,t\to0\ \text{jointly}).   \tag{8}
+\]
+
+\itemhead{Comparison at nearby starts.} Couple $\sigma_u,\sigma_z$ optimally, calling the paired points $w,w'$. The mean distances to both $z$ and $v$ decrease by exactly the full cost $(1-t)d(u,z)$, by testing the original laws. Thus each decrease equals the individual move length on the support. Using the distances to $v$ along the two intervals gives
+\[
+       d(u,z)+d(z,w')-d(u,w)=d(w,w')=d(z,w)-d(z,w').
+\]
+Since $d(z,w)\le d(u,z)+d(u,w)$ we have $d(z,w')\le d(u,w)$. In expectation, $d(u,w)-d(z,w')$ equals $t-t d(z,v)=t d(u,z)$. Whenever the larger length is at most $r$, so is the smaller. Hence
+\[
+                              S_r(z)\ge S_r(u)-t d(u,z).             \tag{9}
+\]
+
+\itemhead{Why iterate?} If the claimed estimate failed, these short moves would carry an appreciable fraction of the mean distance at every nearby start. Removing all longer moves leaves a process with very small variance but a positive outward drift when tested at nearby points. Iteration would force its position away from every point of a finite net.
+
+
+\newsect{11}{Outward drift against a finite net}
+
+Suppose $S_r(u)\ge\theta t$ along a sequence with $r,t\to0$, for a fixed $0<\theta\le1$. In $\sigma_z$ replace every outcome farther than $r$ from $z$ by $z$. The resulting law $\pi_z$ has expected motion at most $t$ and mean squared motion at most $rt$. For each $q\in J$,
+\[
+\begin{aligned}
+ P_{\pi_z}(q)
+  &\ge (1-t)d(z,q)+t d(v,q)-t d(z,v)+S_r(z)\\
+  &\ge (1-2t)d(z,q)+S_r(z).
+\end{aligned}                                                     \tag{10}
+\]
+The first line subtracts the whole cost of the suppressed moves from the known potential. The second uses the triangle inequality.
+
+\itemhead{Following the means.} Fix a finite $\theta^2/100$-net $N$ in $J$ containing $u$. Start at $z_0=u$, with targets $b_0(q)=d(u,q)$ for $q\in N$. At each step update them by the expected increments,
+\[
+               b_{i+1}(q)=b_i(q)+P_{\pi_{z_i}}(q)-d(z_i,q).
+\]
+Choose $z_{i+1}$ in the support of $\pi_{z_i}$ making the sum of squared deviations of $d(z_{i+1},q)$ from $b_{i+1}(q)$ no greater than its expectation. Indeed subtracting the target from the next test gives the old error plus an increment of mean zero. For each $q$ the increment has variance at most $rt$, since the squared change of distance to $q$ is at most the squared motion. The expected sum of squares therefore exceeds the old sum by at most $|N|rt$.
+
+Up to step $n=\lfloor\theta/(4t)\rfloor$, all errors are at most $\sqrt{n|N|rt}=o(1)$. Thus $d(z_i,u)\le it+o(1)<\theta/2$ by the test at $u$. By (9), $S_r(z_i)\ge\theta t/2$. Now (10) yields, uniformly,
+\[
+             b_{i+1}(q)\ge(1-2t)b_i(q)+t\big(\theta/2-o(1)\big).
+\]
+Summing the geometric progression, the lower limit of every final target is at least
+\[
+                  \frac{\theta}{4}(1-e^{-\theta/2})>\theta^2/100.
+\]
+Some $q\in N$ lies within $\theta^2/100$ of $z_n$, a contradiction. This proves (8).
+
+
+\newsect{11b}{A bound from one maximization}
+
+Here is an alternative to iterating. It gives a uniform bound for all $0<t<1$. Fix a finite $\delta$-net $N\subset J$ with $m$ points. For $\lambda>0$ let
+\[
+ H(z)=-\frac1\lambda\log\sum_{q\in N} e^{-\lambda d(z,q)},\qquad
+ L=\delta+\frac{\log m}{\lambda}.
+\]
+This smooth function of the list of distances lies between $-(\log m)/\lambda$ and $\delta$. Choose $z\in J$ maximizing $H(z)-d(z,u)/2$. Comparing with $u$ gives $d(z,u)\le2L$.
+
+Use weights $\alpha_q$ proportional to $e^{-\lambda d(z,q)}$ and summing to one. By concavity of the logarithm,
+\[
+        \sum_q\alpha_q d(z,q)=H(z)+
+        \frac1\lambda\sum_q\alpha_q\log(1/\alpha_q)\le L.
+\]
+For $w\in J$ set $\Delta_q=d(w,q)-d(z,q)$. In the formula for $H$ interpolate linearly between the two lists of distances. The first derivative at zero is $\sum_q\alpha_q\Delta_q$. The second derivative throughout is $-\lambda$ times the variance of the increments under the corresponding weights. Each increment is bounded by $d(z,w)$ in magnitude. Thus by Taylor's formula and maximality,
+\[
+ \sum_q\alpha_q\Delta_q-\tfrac12\lambda d(z,w)^2
+          \le H(w)-H(z)\le\tfrac12 d(z,w).
+\]
+
+Average for $w$ drawn from $\pi_z$. By (10) the mean of the weighted increment is at least $S_r(z)-2tL$. The expected motion is $S_r(z)$ and its second moment is at most $rt$. This gives
+\[
+ S_r(z)-2tL-\lambda rt/2\le S_r(z)/2,\qquad
+             S_r(u)/t\le 6L+\lambda r,
+\]
+using (9) at the last step. Taking $\lambda=1/\sqrt r$ gives
+\[
+ \sup_{0<t<1} S_r(u)/t\le 6\delta+(6\log m+1)\sqrt r.
+\]
+Let $r$ decrease to zero at fixed net, then let $\delta$ decrease to zero.
+
+
+\newsect{12}{Moving a little mass towards a point}
+
+Let $\eta=T\mu$ and $v\in\supp\eta$. Take any other $u$ and retain the unit scale and notation of Section 10. We claim
+\[
+                        W(\eta,\sigma_u)=P_\eta(u)-t+o(t).          \tag{11}
+\]
+Testing at $u$ gives the lower bound. Fix $r,\eps>0$. The targets $w$ in $\sigma_u$ with $d(u,w)>r$ have mass at most $t/r$. For small enough $t$ we can supply them all from $\eta$ in $B(v,\eps)$, using a scaled restriction. Since $w\in I(u,v)$, each such pair satisfies
+\[
+                        d(y,w)\le d(y,u)-d(u,w)+2\eps.
+\]
+Couple the rest arbitrarily, replacing the error $2\eps$ by $2d(u,w)$. The total excess over the lower bound is at most
+\[
+                            2\eps t/r+2S_r(u).
+\]
+Divide by $t$ and take the upper limit as $t\downarrow0$. Then let $\eps\downarrow0$ at fixed $r$, and finally $r\downarrow0$. The joint estimate (8) proves (11).
+
+By isometry (11) holds with $\mu$ and $(1-t)\delta_u+t\delta_v$ on the left. The saving per unit mass diverted from $u$ to $v$ is at most the maximum of $d(x,u)-d(x,v)$ on $\supp\mu$. This maximum must be one. Restoring scale,
+\[
+       \text{some }x\in\supp\mu\text{ satisfies }d(x,u)=d(x,v)+d(v,u).
+\]
+
+\itemhead{Two-point laws.} Take $\mu$ on $a,b$ a unit apart. Its image lives on $I(a,b)$. For any $v,w\in\supp\eta$ with $v\ne w$, use $u=w$ above. Either $x=a$ or $x=b$, so $d(w,v)=|d(a,w)-d(a,v)|$. The coordinate $z=d(a,w)$ is isometric on this support. For $s=d(a,v)$, the potential at $v$ under $\eta$ thus averages $|s-z|$. Under $\mu$ it averages
+\[
+                               (1-z)s+z(1-s)
+\]
+against the same coordinate law by equality of means. For $0<s<1$ this is strictly larger at every interior $z$, a set of positive probability. Thus only endpoints occur. The mean fixes the weights, giving $T\mu=\mu$.
+
+
+\newsect{13}{Distance differences and interpolation}
+
+We have shown that $T$ fixes every law on at most two points. The last step works without any assumption on the geometry of $X$.
+
+\itemhead{Reading distributions.} For any $a,b\in X$, the distances of $\mu$ to $(1-s)\delta_a+s\delta_b$ for $0\le s\le1$ determine the distribution under $\mu$ of
+\[
+                                D(x)=d(x,a)-d(x,b).
+\]
+Indeed subtract the distance from $P_\mu(a)$ to obtain the maximal saving by diverting a fraction $s$ of the mass to $b$. This is the integral of the increasing quantile of $D$ on $[1-s,1]$. Thus we know the quantile almost everywhere. The laws $\mu$ and $\eta=T\mu$ have identical difference distributions.
+
+\itemhead{Finite interpolation.} For a finite set $B\subset X$, the matrix
+\[
+                         \big(\exp(itd(u,v))\big)_{u,v\in B}
+\]
+is invertible for some real $t$. Its determinant is entire and tends to one along the positive imaginary axis, hence cannot vanish on the whole real axis. Linear combinations of its columns thus interpolate arbitrary values on $B$. The functions
+\[
+                         \left|\sum_{b\in B} c_b\exp(itd(x,b))\right|^2
+\]
+have the same integrals under $\mu,\eta$, since each term of the expanded square uses just one distance difference.
+
+Suppose $\mu$ is supported on a finite set $A$. If $w\in\supp\eta\setminus A$, take $B=A\cup\{w\}$ and interpolate the value one at $w$ and zero on $A$. The squared modulus has positive integral under $\eta$ by continuity and zero integral under $\mu$, impossible. Now interpolate on $A$ to recover each individual mass. Thus $T$ fixes every finitely supported probability. These are dense by approximation on finite nets, so $T$ is the identity.
+
+Together with Section 9 this proves the proposed classification. A pushforward determines its base map by its action on point masses. In the interval case the flip interchanges an interior point mass with a genuine two-point law, distinguishing the two kinds of isometries. \hfill$\square$
+
+
+\linespread{1.12}\selectfont
+\newsect{14}{Context and provenance}
+
+\itemhead{Starting question.} For a compact geodesic space with at least two points and no cut points, does every surjective isometry of its first Wasserstein space send point masses to point masses? The argument here gives an affirmative answer since a nondegenerate interval has cut points. Neither geodesicity nor a dimension bound is needed in the classification.
+
+\itemhead{Related work.} The following are points of comparison with papers consulted in preparing the note. Links go to the corresponding preprints.
+
+\begin{itemize}
+\setlength\itemsep{3pt}
+\item \paper{2002.00859v1}{Gehér, Titkos and Virosztek, arXiv:2002.00859}, Definition 2.2 and Theorem 2.5, describe the interval isometries. We orient the flip to keep the endpoints fixed.
+\item \paper{2611.19372v1}{Balogh, Ströher, Titkos and Virosztek, arXiv:2611.19372}, Theorems 1.1 and 1.2, establish generic results for compact spaces with fixed exponent $p\ge1$.
+\item \paper{2612.35447v1}{Lenze, arXiv:2612.35447}, Theorem A, treats preservation of point masses for geodesic Polish spaces and $1<p<\infty$.
+\item \paper{2612.25660v1}{Alattar, Che and Lenze, arXiv:2612.25660}, Theorem 1.1, gives a two-point reduction for geodesic Polish spaces at $1<p<\infty$, excluding a Euclidean factor for $p=2$.
+\item The preprint \paper{2502.09364}{arXiv:2502.09364} was withdrawn over a substantial error in Theorem 1.1. Its claimed examples should be treated with care.
+\end{itemize}
+
+\itemhead{How the argument developed.} An initial approach introduced the iterated probability kernels. A second explored opposite geodesic directions. The independent cost argument then confined all images to good points. A direct comparison of two costs replaced an earlier doubling argument. A separate review found an equivalence relation that simplifies the last crossing, and a small-step compactness argument that suggested Sections 10--11. Another review yielded the single maximization in Section 11b.
+
+The companion notes retain these attempts and alternative proofs. The argument needs mathematical scrutiny throughout. No assertion of priority or formal verification is intended.
+
+\disclosure
+\end{document}

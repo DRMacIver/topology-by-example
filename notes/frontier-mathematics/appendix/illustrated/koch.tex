@@ -1,0 +1,654 @@
+\def\notetitle{Arithmetic and the shadow of a Koch arc}
+\def\shorttitle{Projections of measures}
+\def\subject{A proposed threshold in terms of the irrationality exponent of a projection}
+\input{form.tex}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\En}{\mathcal E}
+\newcommand{\HH}{\operatorname H}
+\newcommand{\HHc}[2]{\HH(#1\mid #2)}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\os}{\mathcal S}
+\newcommand{\ml}{\mathcal M}
+\newcommand{\vm}[1]{\lVert#1\rVert}
+\newcommand{\half}{\tfrac12}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\twostars}{\rho_{\!*}}
+\newcommand{\row}{\varpi}
+\newcommand{\nsec}[2]{\newpage\sect{#1}{#2}}
+\pdfbookmark[0]{Arithmetic and the shadow of a Koch arc}{title}
+{\fontsize{23}{26}\selectfont\bfseries Arithmetic and the shadow of a Koch arc}\par
+{\large\color{pool}A proposed threshold for absolute continuity}\par
+\vspace{6pt}
+Start with the directed unit segment in the complex plane. Replace it by the four edges of length $1/3$ with consecutive directions $0,\pi/3,-\pi/3,0$, then iterate this rule in the coordinates of each segment. Choose a random point by taking independent uniform children. Write it as $x+y\omega$ where $\omega=\exp(i\pi/3)$.
+
+For an irrational slope parameter $t$, write $\nu_t$ for the law of $x+ty$. Let $\mu(t)$ be the supremum of the real $\rho$ such that $|t-p/q|<q^{-\rho}$ for infinitely many rational approximations with $q>0$.
+
+\itemhead{Proposed theorem.} There is a constant
+\[
+ 25.0997799349<\twostars<25.0997799350
+\]
+with the following two properties.
+\begin{itemize}
+\item If $\mu(t)<\twostars$, the projection $\nu_t$ has an $L^2$ density.
+\item For each $\rho\in[\twostars,\infty]$ there are continuum many irrationals $t$ of exponent $\rho$ with $\nu_t$ singular.
+\end{itemize}
+In particular this would give a positive answer for every badly approximable $t$, where some $b>0$ gives $|t-p/q|\ge b/q^2$ for all $p,q$. The second assertion concerns the existence of exceptional slopes at each indicated exponent. It leaves the behaviour of other slopes there undecided.
+
+\itemhead{Status.} This is an informal argument for mathematical review. It grew out of a search for challenging topology questions. The entropy argument for absolute continuity is the main point requiring scrutiny. The singular examples have an independent proof. No assertion of novelty is intended.
+
+\vspace{9pt}
+\includegraphics[width=\textwidth]{fourways.pdf}
+
+\nsec{1}{What determines the threshold?}
+The same number $c$ plays two roles. It is the largest modulus of a certain Fourier coefficient, after an average over the six orientations, and the worst possible contraction from an isolated nonzero digit in a long balanced ternary expansion. We will obtain $\twostars=c^{-2}$.
+
+\itemhead{Why gaps matter.} If a slope is built using isolated digits at positions growing like $\rho^j$, one can find of order $\rho^m$ frequencies with Fourier amplitudes of order $c^m$. Most pairs have approximately uncorrelated exponentials. This makes it possible to distinguish the measure from Lebesgue measure when $\rho c^2\ge1$. At equality one inserts a polynomial factor in the spacing.
+
+In the other direction we want to sum squared Fourier coefficients. A bound exponential in the \emph{length} of a ternary expansion, with arbitrarily small exponent, is available from an inverse theorem for convolutions. But there might be only a few nonzero digits. Our saving beyond this bound is exponential in their \emph{number}. We must close this gap in the estimates.
+
+Two mechanisms enter. For a word with many short gaps, combine independent copies with randomly shifted positions to make a denser word. Decoding the individual copies requires very little information about which digit came from which copy. When many gaps grow unboundedly long, a different argument shows that the entropy cost per escaping gap is at most $\log r$, for $r>\mu(t)$. Each such gap can be charged almost $-2\log c$ in the squared Fourier estimate. The balance is precisely at $r=c^{-2}$.
+
+\itemhead{How to read the note.} Sections 2--5 describe the matrices, the constant and the singular examples. Sections 6--13 build the estimates in terms of length. Sections 14--24 give the entropy comparison and conclude the absolute continuity argument. Sections 25--26 locate the constant numerically by a finite calculation.
+
+We use natural logarithms for entropy and costs. The norm of a matrix is the largest absolute row sum. Vector sizes in digit estimates use the maximum norm. Constants in estimates are uniform in the word length and, where relevant, in translations of the strip.
+
+\nsec{2}{Six possible orientations}
+
+For a real covector $z=(a,b)$ in the basis $1,\omega$, write $z_j=z(\omega^j)$, the cyclic list $a,b,b-a,-a,-b,a-b$. Use $\ee(x)=\exp(2\pi i x)$. The four translations before division by three are $0,1,1+\omega,2$. Thus the transition matrix including their phases is
+\[
+ \begin{aligned}
+   4M(z)_{j,j}&=1+\ee(2z_j),\\
+   4M(z)_{j,j+1}&=\ee(z_j),\qquad
+   4M(z)_{j,j-1}=\ee(z_j+z_{j+1}),
+ \end{aligned}
+\]
+all other entries zero, with indices modulo six. Write
+\[
+ P=M(0),\quad \row=(1,\ldots,1)/6,\quad U=\ind\row .
+\]
+Here $\ind$ is the column of ones. Entrywise $|M|\le P$, and $P^j\to U$ exponentially since $P^3$ is positive and $P$ is doubly stochastic.
+
+The products and their limiting transforms are
+\[
+ B_j(z)=M(z/3)\cdots M(z/3^j),\qquad
+ f(z)=\lim_{j\to\infty} B_j(z)\ind.
+\]
+The six entries give the transforms of the arc in each initial orientation. In particular $\widehat\nu_t(\xi)=f_0(\xi,t\xi)$. Bounded support gives a uniform Lipschitz bound for $f$.
+
+\itemhead{Half-integer phases.} For $v\in\Z^2$ let $G(v)$ be the diagonal sign matrix starting with entry one, with successive ratios $(-1)^{v_j}$. The ratios are consistent around the cycle. Directly from the entries, using $v_{j-1}=v_j-v_{j+1}$, we have
+\[
+ M(z+v/2)=G(v)^{-1}M(z)G(v).
+\]
+Also $G(v+w)=G(v)G(w)$ and $G(3v)=G(v)$. Put
+\[
+ R_j(v)=\row G(v) B_j(v/2),\qquad T(v)=\row G(v) f(v/2).
+\]
+Then $T(3v)=T(v)$ and $R_j(v+3^j w)=R_j(v)G(w)$.
+
+\nsec{3}{A maximum on the integer lattice}
+
+Define
+\[
+ c_j=\max_{v\in\Z^2\setminus3\Z^2}\vm{R_j(v)}_1,\quad
+ c=\lim_j c_j,\qquad \twostars=c^{-2}.
+\]
+Each maximum reduces to finitely many classes modulo $3^j$ and the sequence is decreasing in the weak sense. Direct enumeration gives $c_1=1/2$. Indeed the row $\row G(v)M(v/6)$ has the absolute entries of $\row M(-v/3)$. The eight nonzero residues modulo three give either $2,1,1,2,1,1$ up to permutation or six twos, all divided by 24.
+
+Whenever $|v|\le C3^{j-g}$, $0\le g\le j$, there is a uniform estimate
+\[
+ R_j(v)=T(v)\row+O_C(\theta^g),\qquad 0<\theta<1.
+\]
+Replace the last $\lfloor g/2\rfloor$ factors by $P$, at cost $O_C(3^{-g/2})$ by telescoping. Use exponential convergence to $U$ and the same tail estimate on applying the product to $\ind$.
+
+Some $|T(v)|$ is positive. Otherwise, by $T(3v)=T(v)$, every nonconstant Fourier coefficient $T(2w)=\row f(w)$ of the orientation average on the coordinate two-torus vanishes. It would be Haar measure by trigonometric approximation. Its support has zero area, by covering with $6\cdot4^j$ sets of diameter $O(3^{-j})$. Thus $c>0$.
+
+\itemhead{Attainment.} Use balanced ternary digits in $\{-1,0,1\}^2$. By finite branching there is a consistent choice, from the units upwards, with every prefix row norm at least $c$ and first digit nonzero. Take limits of maximizing words and use the sign rule and contraction.
+
+At a nonzero digit in slot $i$, some coordinate of $v/3^i$ has distance at least $1/6$ from the integers. Hence some row of $M(v/(2\cdot3^i))$ has absolute sum at most $(1+\cos(\pi/6))/2$. With three preceding factors this contracts the matrix norm uniformly, by $P^3>0$. Infinitely many such digits would give infinitely many disjoint contractions. Thus the branch is eventually zero, giving an ordinary integer vector $u$ with $|T(u)|=c$.
+
+\nsec{3a}{Why two hexagons give the same value}
+
+The finite calculation in Sections 25--26 leaves twelve candidates for $c$ after factors of three have been removed. Their equality has a geometric explanation. Let $Z$ be the random point on the Koch arc and $I$ an independent uniform residue modulo six. Write $\eta$ for the law of $\omega^I(Z-\omega)/2$. Since $\sum_{j<i}\omega^j=\omega(1-\omega^i)$ for $i=0,\ldots,5$, the signs in Section 2 give
+\[
+                 T(a,b)=(-1)^b\widehat\eta(a,b).
+\]
+Hence $T$ is real by the half-turn, and its modulus is constant under the rotation $(a,b)\mapsto(b,b-a)$.
+
+\includegraphics[width=\textwidth]{dualhex.pdf}
+
+Put $h=(1+\omega)/3$ and define
+\[
+        H_0(z)=h\bar z,\qquad H_1(z)=h+\bar h\bar z .
+\]
+Their four compositions $H_iH_j$ are the Koch similarities, using $h^2=\omega/3$ and $|h|^2=1/3$. The equal-weight stationary measure for the two contractions is therefore the law of $Z$ by uniqueness for the four. For $L=2-\omega$ direct substitution gives
+\[
+ L(H_j(z)-\omega)/2=-\omega+\bar\omega^{\,j}\overline{(z-\omega)/2}.
+\]
+Modulo the lattice $\Z+\omega\Z$, multiplication by $L$ thus sends $\eta$ to its complex reflection. The translation after rotation is a lattice point, and $I-j$ is uniform given $j$. Taking Fourier coefficients gives
+\[
+             \widehat\eta(2a-b,a+b)=\widehat\eta(a,a-b).
+\]
+At $(a,b)=(1,0)$ the two marked values agree. Thus every survivor attains $c$, including $(1,0)$ and $(0,1)$.
+
+\nsec{4}{Slopes with long gaps}
+
+For $A,B\in\Z^2$ and $|A|\le C3^{d-g}$, $0\le g\le d$, the sign rule gives
+\[
+\begin{aligned}
+ T(A+3^dB)&=R_d(A)G(B)f\big((B+3^{-d}A)/2\big)\\
+          &=T(A)T(B)+O_C(\theta^g).
+\end{aligned}
+\]
+The second line uses Section 3 and the Lipschitz bound. Also $f_0(3^d A/2)=T(A)+O(\theta^d)$, by the initial product $G(A)^{-1}P^dG(A)$.
+
+For $|A|\le1$ the first error is at most $17(3/4)^{\lfloor d/2\rfloor}$. Indeed $\vm{P^h-U}\le5(3/4)^h$ by the circulant eigenvalues $1,3/4,1/4,0,1/4,3/4$. The mask is $5\pi$-Lipschitz by its three entries. For $h=\lfloor d/2\rfloor$, replacing the last $h$ factors and estimating the tail in Section 3 each cost at most $4\cdot3^{h-d}$ by geometric summation. Dropping $3^{-d}A$ costs at most $4\cdot3^{-d}$ more.
+
+For $\twostars\le\rho<\infty$, choose arbitrary bits $\epsilon_i$ and put
+\[
+ d_0=0,\quad d_i=\lceil(i+1)^{12}\rho^i\rceil+\epsilon_i\quad(i\ge1),
+ \qquad t=\sum_{i\ge1}3^{-d_i}.
+\]
+For $\rho=\infty$ replace $(i+1)^{12}\rho^i$ by $(i+1)^{i+12}$. In both cases $d_{i+1}\ge4d_i$, $d_i-d_{i-1}\ge100i$ and $d_{i+1}/d_i\to\rho$. The expansions are distinct and nonperiodic.
+
+Truncations have reduced denominators $q_j=3^{d_j}$ and errors between $1/q_{j+1}$ and $2/q_{j+1}$. Thus $\mu(t)\ge\rho$. For finite $\rho$, take the first $j$ with $q<q_{j+1}/(4q_j)$. Unless $p/q$ is this truncation, rational separation gives error at least $1/(q q_j)-2/q_{j+1}\ge 1/(2q q_j)$. Minimality gives $q_j\le(4q)^{4/3}$ for large $q$. The truncation itself has $q\ge q_j$ and error at least $q_j^{-d_{j+1}/d_j}$. These bounds exclude each exponent greater than $\rho$ eventually.
+
+Take $v=(1,0), u=(0,1)$ and $\alpha=1/2$. Put $W_0=v$ and $W_j=3^{d_j-d_{j-1}}W_{j-1}+u$. By $c>0.19$ and the gap bound,
+\[
+ \sum_{j\ge1}\frac{|T(W_j)-T(u)T(W_{j-1})|}{c^j}
+ \le17\sum_{j\ge1}\big(6(3/4)^{50}\big)^j<c/2.
+\]
+Dividing the recurrence by $T(u)^j$ gives $|T(W_j)|\ge c^{j+1}/2$. Here $W_j$ is $3^{d_j}$ times the vector formed by 1 and the $j$th truncation. This is what links the arithmetic of $t$ to the Fourier estimate.
+
+\nsec{5}{Separating the two measures}
+
+For large $m$ take the integers $I_m$ between $d_m+m^2$ and $d_{m+1}-m^2$ inclusive. Their number $N_m$ satisfies
+\[
+ N_m c^{2m}\gtrsim (m+1)^{12}
+\]
+even at the endpoint. Set
+\[
+ Z_m(x)=\frac1{N_m}\sum_{\ell\in I_m}\ee(\alpha3^\ell x).
+\]
+For each $\ell$ the underlying planar frequency is within $O(3^{-m^2})$ of $3^{\ell-d_m}W_m/2$. Hence $\E_{\nu_t}Z_m=T(W_m)+O(\theta^{m^2})$.
+
+Exclude the $O(N_m m^4)$ pairs $\ell,k$ for which
+\[
+ |(\ell-d_i)-(k-d_j)|\le20m^2
+ \qquad\text{for some }0\le i,j\le m .
+\]
+For any remaining pair, the doubled difference frequency is within $O(3^{-m^2})$ of two signed copies of the integer groups above. Take $b$ largest with $d_b\le4m^2$. In each copy group indices $0,\ldots,b$ into one vector $\pm W_b$ at exponent $\ell-d_b$ or $k-d_b$. Later indices give single vectors $\pm u$ at their own exponents.
+
+The exponent intervals of the groups have lengths at most $4m^2$ and are separated by at least $m^2$, by the growth of $d_i$ within copies and the exclusion between copies. Starting at the lowest exponent, at least $m^2$, use the $f_0$ estimate and split off each group by Section 4. A group of span $l$ has size at most $C3^l$, so all errors are uniform. Conjugating negative groups gives
+\[
+ \E_{\nu_t}\ee\big(\alpha(3^\ell-3^k)x\big)
+ =|T(W_b)T(u)^{m-b}|^2+O(m\theta^{m^2})
+ =|T(W_m)|^2+O(m\theta^{m^2}).
+\]
+It follows that $\E_{\nu_t}|Z_m-T(W_m)|^2\lesssim m^4/N_m+m\theta^{m^2}$. On every bounded interval $\int|Z_m|^2\,dx\lesssim 1/N_m$ by integrating the off-diagonal terms. Dividing both bounds by $|T(W_m)|^2$ gives summable sequences. Thus $Z_m/T(W_m)$ tends to one almost surely for $\nu_t$ and to zero Lebesgue almost everywhere. This proves singularity.
+
+\nsec{6}{The positive weight}
+
+For the remainder of the proof fix
+\[
+ \mu(t)<r<\twostars,\qquad r>2,\qquad
+       |t-p/q|\ge b q^{-r}\quad(q>0)
+\]
+for some $b>0$. Take $\log r<\lambda<-2\log c$. Write $\ell(a,b')=b'-ta$.
+
+Fix a large block length $L$ and a small $\epsilon>0$, in that order. We specify their requirements as we go. Set $b_0=3^L$, $Q=P^L$, and
+\[
+ \begin{aligned}
+ A(z)&=M(3^{L-1}z)\cdots M(z),\\
+ F(z)_{ij}&=|A(z)_{ij}|^2/Q_{ij},\qquad
+ D(z)=(1-\epsilon)F(z)+\epsilon Q .
+ \end{aligned}
+\]
+Every entry of $Q$ is positive, and $\epsilon Q\le D\le Q$ entrywise since $|A|\le Q$. We have $D(0)=Q$. The sign rule gives periodicity of $F,D$ modulo half-integer vectors. Entries of $D$ have Lipschitz logarithms.
+
+\itemhead{Words and slots.} A word $w$ has $n$ digits $w_i\in\{-1,0,1\}^2$ in decreasing order of significance. Its value is $V(w)=\sum_{i=1}^n3^{n-i}w_i$. A nonzero digit is an \emph{event}. Write $m(w)$ for the number of events. Balanced ternary gives uniqueness at fixed length.
+
+For matrix products we use the opposite order, placing the units in slot one. For each alignment of blocks of $L$ consecutive slots, take just the complete blocks in slots $1,\ldots,n$. In order of increasing slots let $j$ run over their last slots. For any real vector $V$ put
+\[
+ J_n(V)=\frac1L\sum_{\text{alignments}}
+      -\log\left(\row\prod_j D(V/(2\cdot3^j))\ind\right).
+\]
+There are $L$ alignments, corresponding to all residues for $j$. An empty product costs zero. Write $J(w)=J_n(V(w))$. Costs are nonnegative. Retaining all alignments will let us use the same estimates regardless of where an event occurs.
+
+\nsec{7}{Two different savings}
+
+Let $V$ be the vector obtained by rounding $2(\xi,t\xi)$ to nearest integers, with balanced word $w$ of any sufficient length. For some $\delta_0>0$,
+\[
+ |\widehat\nu_t(\xi)|^2\le C\exp(-J(w)-\delta_0 m(w)).\tag{1}
+\]
+Indeed, for one alignment the entries $A_{ij}/Q_{ij}$ are characteristic functions conditional on the endpoint orientations. Jensen's inequality over the sequence of endpoints bounds the squared transform by $6\row\prod F\ind$ with the exact frequency arguments. Initial and terminal incomplete blocks use $|M|\le P$, any initial distribution being bounded by $6\row$.
+
+At an event in slot $i$ some coordinate of $2(\xi,t\xi)/3^i$ has distance at least $1/6$ from the integers, since lower digits plus rounding error cost at most $1/6$. The uniform contraction in Section 3, followed by sufficiently many further factors, gives $|A|\le \eta_0 Q$ entrywise for some $\eta_0<1$ when the event is away from both ends of the block. Here the following factors have absolute product bounded by a power of $P$ close to $U$.
+
+Thus $F\le(1-c_0)D$ in such a block for some $c_0>0$, and $F\le D$ always. A fixed positive fraction of events are interior on average over alignments, apart from $O(L)$ boundary slots. There are at most $L$ events per block. Average the log bounds. Rounding in the positive products changes logs by $O(1)$ since $\sum_j3^{-j}<\infty$. This proves (1).
+
+\itemhead{Long gaps.} Let $g_L(w)$ count events followed in reading order by at least $L$ zeros before the next event. Then
+\[
+                 J(w)\ge\lambda g_L(w)-C .\tag{2}
+\]
+For such an event let $v$ be the integer formed by this and higher slots, the event at units. The preceding $H$ factors in product order, then $J_0$ starting at the event, give
+\[
+        G(v)^{-1}P^H G(v)B_{J_0}(v/2)+O(3^{H-L}).
+\]
+This follows from the sign rule and the total influence of lower digits. The norm is at most $c_{J_0}+o(1)$ as $H$ and then $L-H$ grow.
+
+\nsec{8}{Adding words}
+
+To finish (2), take $J_0$ so that $-2\log c_{J_0}>\lambda$. Choose $H$ large, allow enough following factors for the entrywise comparison with $Q$, and take $L$ much larger than these fixed margins. Each eligible block then contributes a cost at least $-\log((c_{J_0}+o(1))^2+\epsilon)$. Counted events are in separate blocks and have adequate margins for a proportion arbitrarily close to one of the alignments, up to bounded end losses. This gives (2) for large $L$ and small $\epsilon$.
+
+\itemhead{Cuts.} We also have
+\[
+ J(w)\le C m(w),\qquad |J(uv)-J(u)-J(v)|\le C.\tag{3}
+\]
+Digits higher than a block have no effect by periodicity. A digit $h$ slots below a block has log influence $O_L(3^{-h})$, with constants allowed to depend on $\epsilon$. Comparison with zeros gives the first bound. At a cut remove a crossing block, restart the row at $\row$ and discard lower influences across the cut. The total cost is bounded. Each block costs at most $-\log\epsilon$ and a normalized row after one step has entries bounded below by a fixed positive number. Thus the restart changes the remaining scalar by bounded factors. Average over alignments.
+
+\itemhead{Superposition.} Given $\tau_0>0$ there are $K,C_{\tau_0}$ such that for words of the same length,
+\[
+ J_n\Big(\sum_a V(w^a)\Big)
+ \le\sum_a J(w^a)+\tau_0\sum_a m(w^a)+C_{\tau_0}N_K,\tag{4}
+\]
+where $N_K$ counts pairs of events from different words at positions at distance at most $K$, including coincidences.
+
+To see this allow arbitrary integer digit sums. Truncate the lower influences at distance $R$ below each block. The total log error is at most $C3^{-R}\sum_i|w_i|$. With these truncated matrices each cost term is $-\log(pD\ind)$ where $p$ is the normalized incoming row. Replace $p$ by the row started at $\row$ just $R$ blocks earlier, or at the beginning if closer.
+
+\nsec{9}{From products to probabilities}
+
+The row error in this replacement is $O(\theta^R)$ for some $\theta<1$. Compare two rows without normalizing along the way. Each outgoing coordinate ratio is an average of the incoming ratios with weights proportional to the second row times a column of $D$. These weights dominate a fixed positive multiple of the normalized second row. Thus the range of the ratios contracts geometrically. After one step ratios from initially normalized rows are bounded above and away from zero, giving the assertion after normalization.
+
+Since $pQ\ind=1$, the error in the cost is bounded by $C\theta^R\vm{D-Q}$. The sum of these norms is $O(\sum|w_i|)$ by summable influences. Thus the cost is approximated to within any small multiple of $\sum |w_i|$ by a sum of bounded terms of fixed range that vanish on a zero neighbourhood. A local term is additive across words unless its neighbourhood sees events of at least two words. The discrepancy is bounded by a constant times the number of cross-word pairs there. Each pair occurs boundedly often. This proves (4) without needing to handle carries.
+
+\itemhead{The length estimate.} For every fixed $B$ we claim, uniformly in $x$,
+\[
+ \sum_{\substack{V\in\Z^2,\ |V|\le(n+1)^2 3^n\\|\ell(V)-x|\le B(n+1)^2}}
+                \exp(-J_n(V))\le \exp(o(n)).\tag{5}
+\]
+The polynomial enlargement is convenient when adding words.
+
+Take a stationary Markov chain on orientations with transition $Q$. Independently omit each block with probability $\epsilon$. The endpoints and omission marks form the environment. Given them, take independent uniform words conditional on the endpoints in each retained block, and zero translation in an omitted block. The endpoint orientations are retained even at omissions.
+
+Let $\sigma_w$ be the projected law of the resulting sum for an environment $w$ of $a$ blocks, each block translation followed by scaling subsequent terms by $b_0^{-1}$. The expected squared modulus of the planar transform before projection is exactly $\row\prod D\ind$. For $s$ consecutive pieces of the environment their joint law is bounded by $6^{s-1}$ times the product of marginal laws, from the shared endpoint states.
+
+\nsec{10}{Two scales of energy}
+
+Write $\En_h(\sigma)=\sum_{j\in\Z}\sigma([jh,(j+1)h))^2$. Translation of the grid, bounded factors in $h$, or replacing this by the probability that two independent samples are within $h$ changes bounds by constant factors, by Cauchy--Schwarz. Set
+\[
+             A_a=\E\En_{b_0^{-a}}(\sigma_w).
+\]
+All laws have uniformly bounded support. Conditionally on the environment, the law for two successive pieces of lengths $a,b'$ is the convolution of the first law with the second dilated by $b_0^{-a}$. Consequently $A_{a+b'}\le C A_a A_{b'}$. Indeed split the first law into cells of size $b_0^{-a}$. Their sums with the tail have bounded overlap. A probability mixture of translates of the tail has energy at most a constant times that of the tail by convexity. Use the joint-law bound to average. Subadditivity therefore gives
+\[
+             A_a=b_0^{-da+o(a)},\qquad 0\le d\le1.
+\]
+We will show $d=1$.
+
+\itemhead{Finer separation.} Fix an integer $k\ge r$. For some $\gamma>0$,
+\[
+             \E\En_{b_0^{-ka}}(\sigma_w)\lesssim b_0^{-(1+\gamma)a}.\tag{6}
+\]
+Starts of the level segments in any one orientation are distinct before projection. In the complex plane the triangle with vertices $0,1,(1+\omega)/3$ contains its four image triangles, with horizontal ranges $[0,1/3],[1/3,1/2],[1/2,2/3],[2/3,1]$. Inspection of vertices gives only the consecutive shared endpoints as intersections. Induct and omit the final right endpoint. With omissions fix any admissible word per omitted block and subtract its translation contribution, which is common to all choices.
+
+After scaling by $b_0^a$, starts are integer pairs of size $O(b_0^a)$. Thus the unscaled projected separation is $\gtrsim b_0^{-ra}$. Each retained block has at least $K_0=\min_{ij}4^LQ_{ij}>b_0$ choices for large $L$. For small $\epsilon$ take $\epsilon+(1-\epsilon)/K_0<b_0^{-1-\gamma}$. Averaging the inverse number of choices proves (6).
+
+\nsec{11}{The convolution step}
+
+Suppose $d<1$. Fix a small $\eta>0$. For any probability $\xi$ on a fixed bounded interval with $\En_{b_0^{-a}}(\xi)\le b_0^{-\eta a}$, we claim uniformly
+\[
+     \E_w\En_{b_0^{-a}}(\sigma_w*\xi)\lesssim b_0^{-(d+c_1)a}\tag{7}
+\]
+for some $c_1>0$. We use the following input.
+
+\itemhead{Discrete inverse theorem.} Take $q=2$ in \paper{1609.07802v3}{Shmerkin, Theorem 2.1, p.~20}. For small $\delta>0$ and any $D_0$ there are $D\ge D_0$ and $\alpha>0$ with the following property for large multiples $m$ of $D$. For probabilities $\sigma,\xi'$ on the $2^{-m}$ grid in $[0,1)$, suppose their discrete norms satisfy
+\[
+               \vm{\sigma*\xi'}_2\ge2^{-\alpha m}\vm{\sigma}_2.
+\]
+There are subsets $E,F$ of the respective supports with
+\[
+       \vm{\sigma|_E}_2\ge2^{-\delta m}\vm{\sigma}_2,
+                   \qquad \xi'(F)\ge2^{-\delta m},
+\]
+the masses on $E$ comparable within a factor two. After separate translations modulo one, the sets have uniform dyadic branching numbers $R_s,S_s$ respectively from depths $sD$ to $(s+1)D$. Each occupied parent has exactly this many occupied children. At every step either $S_s=1$ or $R_s\ge2^{(1-\delta)D}$. The theorem uses circular convolution. The displayed real-line hypothesis implies the circular one by positivity.
+
+\itemhead{Application.} Normalize the supports into $[0,1)$ by affine changes using a common dilation. Discretize $\sigma_w,\xi$ at $m$ bits, with $m$ the largest multiple of $D$ at most $a\log_2 b_0$. This costs bounded factors depending on $D$, since rounding before convolution moves the sum by at most two cells. If the hypothesis fails we gain exponentially after averaging. Otherwise $\vm{\xi'}_2^2\le2^{-\eta m/2}$ for large $m$, so $|F|\ge2^{(\eta/2-2\delta)m}$. Taking $\delta$ sufficiently small, at least a fraction $\eta/4$ of steps satisfy $R_s\ge2^{(1-\delta)D}$. Call these steps saturated.
+
+\nsec{12}{Following a branching pattern}
+
+Split $w$ into pieces $w_s$ at block indices $\lfloor sD/\log_2 b_0\rfloor$, of lengths $a_s$. Ignore any terminal remainder. We have
+\[
+ \frac{\sigma(E)^2}{|E|}
+ \le\prod_{0\le s<m/D}
+     \min\big(1/R_s,C\En_{b_0^{-a_s}}(\sigma_{w_s})\big).\tag{8}
+\]
+Indeed generate the independent translations in order. The partial sum is within $C'2^{-sD}$ of every possible final rounded point, giving boundedly many possible dyadic parents near it in the translated grid. At the next step it must hit $O(R_s)$ intervals of length $O(2^{-(s+1)D})$. Wrapping at the seam only changes the constants. In the coordinates of the next piece these intervals have length $O(b_0^{-a_s})$, since each rounding of a block index costs at most $b_0$ in units of scale. Cauchy--Schwarz bounds the probability by $\min(1,C\sqrt{R_s\En_{b_0^{-a_s}}(\sigma_{w_s})})$. Multiply, square and divide by $|E|=\prod R_s$. The constants are independent of $D$.
+
+The mass and uniformity conclusions give $\vm{\sigma}_2^2\le2^{2\delta m+2}\sigma(E)^2/|E|$. In (8) use the first bound on saturated steps and the second on the others. Sum over at most $2^{m/D}$ possible sets of saturated steps. This works even for a tree selected after observing the environment. The joint-law bound costs at most $6^{m/D}$ and the average factors apart from constants are bounded by
+\[
+ 2^{-(1-\delta)D}\ \text{on saturated steps},\qquad
+ 2^{-(d-o_D(1))D}\ \text{elsewhere}.
+\]
+Taking $\delta$ small compared with $\eta(1-d)$ and $D_0$ large gives a strict exponential improvement on $2^{-dm}$. Since discrete convolution by a probability cannot increase the discrete norm, this proves (7).
+
+Now split a length $ka$ environment after $a$ blocks. In each prefix cell of size $b_0^{-a}$ with positive mass $p_i$ let $\xi_i$ be the normalized law rescaled to $[0,1)$. The energy at scale $b_0^{-ka}$ is at most
+\[
+     C\sum_i p_i^2\En_{b_0^{-(k-1)a}}(\xi_i*\sigma_{\rm tail}).
+\]
+
+\nsec{13}{From length to the number of events}
+
+Use (7) with $\eta=\gamma/(2(k-1))$, reducing $\gamma$ if necessary. Cells where its hypothesis fails have expected sum of $p_i^2$ at most $C b_0^{-(1+\gamma/2)a}$ by (6). For them use the trivial tail energy bound and for the others use (7). The joint-law bound gives
+\[
+ A_{ka}\lesssim b_0^{-(1+\gamma/2)a}A_{(k-1)a}
+                  + A_a b_0^{-(d+c_1)(k-1)a}.
+\]
+Both terms contradict $A_{ka}=b_0^{-dka+o(a)}$ when $d<1$. Hence $d=1$.
+
+\itemhead{Deducing (5).} Bound the geometric mean over alignments by the arithmetic mean. For each alignment of $a$ complete blocks the expected squared modulus in Section 9 uses frequency $V/(2\cdot3^h)$ where $0\le h<L$ is the number of initial discarded slots. On a line $(u,tu+y)$, its integral over $|u|\le T$ is at most
+\[
+              C T\,\E\En_{1/T}(\sigma_w).
+\]
+Majorize the interval by a Gaussian at scale $T$, expand the square and integrate before taking absolute values. The modulation by $y$ drops out and summing the Gaussian in projected differences over grid cells gives the estimate. For $T$ a polynomial factor larger than $b_0^a$, the bound is $\exp(o(n))$ by $d=1$ and refinement of the grid. Integrate over the polynomial-width transverse range. Passing to lattice sums costs a constant by the uniform relative log Lipschitz estimate used in (1), on fixed-radius balls. This proves (5).
+
+\itemhead{The stronger objective.} Fix $B$ large enough to include the rounding strip and satisfy $B/3+(1+|t|)/3\le B$. Consider words of fixed length $n$, with exactly $m$ events, satisfying
+\[
+                    |\ell(V(w))-x|\le B.\tag{9}
+\]
+We seek a sum of $\exp(-J(w))$ at most $\exp(o(m))$ uniformly in $n,x$. For a random word $W$ in this ensemble it suffices to show
+\[
+               \HH(W)-\E J(W)\le o(m),
+\]
+since the left side equals the log sum for weights proportional to $\exp(-J(w))$. Here $\HH$ denotes discrete entropy.
+
+\nsec{14}{Predicting event positions}
+
+Any prefix of a word in (9) lies in a strip of the same width with a suitable common centre, by dividing out the power of three of the remaining digits. This uses the choice of $B$. The same holds for any segment after its start, length and preceding digits are fixed.
+
+\itemhead{A bound on common zeros.} Suppose two words first differ at position $i$, and after the first $d$ positions starting at $i$ agree for $g$ positions. Then
+\[
+                       g\le(r-1)d+C_0.\tag{10}
+\]
+Indeed the prefix difference through $i+d-1$ is a nonzero integer pair of size at most $3^d$. On that pair the absolute value of $\ell$ is at least $\min(1,b)3^{-(r-1)d}$. But the remaining digits and strip width bound the same quantity by $(2B+1+|t|)3^{-g}$.
+
+Let the event positions be $i_1,\ldots,i_m$ in reading order, $i_0=0$, and $g_h=i_h-i_{h-1}$. Given all events through $h-1$, let $D_h^*$ be the latest feasible position for the next event among the given finite set of words. Put
+\[
+                s_h=\min\{g_h,1+D_h^*-i_h\}.
+\]
+A side bit and $s_h$ tell the decoder where the event occurred. The decoder knows the finite set of candidates.
+
+A candidate realizing the latest position is zero from $i_h$ through $i_h+s_h-2$ when $s_h\ge2$. Compare our word with that candidate. The offsets $y=i_j-i_h$ of successive events starting at zero grow subject to
+\[
+                 y_{\rm next}\le r y+C_2
+           \quad\text{if }r y+C_2\le s_h-2,\tag{11}
+\]
+where the assertion includes existence of the next event. Indeed if it were absent up to that bound, (10) applied with $d=y+1$ would be violated for large enough fixed $C_2$. All constants hereafter can depend on $r$.
+
+The advantage of $s_h$ over the actual gap is that a large $s_h$ requires a long sequence of later events, even when the gap itself is arbitrarily large.
+
+\vspace{9pt}
+\includegraphics[width=\textwidth]{deadlines.pdf}
+
+\nsec{15}{The total cost of long surprises}
+
+For $T\ge10r$ and $R$ sufficiently large compared with $C_2$ we claim
+\[
+ \sum_h\log^+\frac{s_h}{TR}
+ \le \sum_j\min\{g_j/R,\log(r+C_2/R)\}+O_r(m/T).\tag{12}
+\]
+For each $h$ integrate $dy/y$ from $R$ to $s_h/T$ if the interval has positive length. Charge each piece to the gap between successive event offsets enclosing $y$. Such gaps exist by (11).
+
+Each charge to a gap $g_j$ is bounded by $g_j/R$ and by $\log(r+C_2/R)$, by (11), also if that gap begins at an offset below $R$. If several starts charge the same gap, take the latest first. For a contributing start $h$ let $u$ be its distance to the left end of the charged gap. Then
+\[
+             u<s_h/T,\quad s_h\ge TR,\quad
+             g_j\le(r-1)u+C_2.
+\]
+An earlier contributing start has distance at least $u+g_h\ge u+s_h$ to that left end. Its charge is thus $O_r(1/T)$ and further distances grow at least geometrically by factor $T$. This proves (12).
+
+In particular at fixed length there are at most $C^m$ words satisfying (9) with $m$ events. Send each of the eight possible digits, a side bit and a self-delimiting integer code for $s_h$ of length $O(1+\log s_h)$, then use (12) with fixed $T,R$.
+
+\itemhead{A limiting form.} Consider distributions on such words with $m\to\infty$. Pass to a subsequence on which the expected empirical laws of cyclic strings of the gaps converge weakly, looking from a uniformly random event. Use the compact alphabet $\{1,2,\ldots\}\cup\{\infty\}$ with its one-point compactification topology. The limiting two-sided process is stationary. Let $p$ be the probability of an infinite gap. Then
+\[
+ \lim_{A\to\infty}\limsup\frac1m\E\sum_h(\log s_h-A)_+
+                      \le p\log r.\tag{13}
+\]
+In (12) the capped summands are continuous on this alphabet. Take the ensemble limit, then $R\to\infty$, then $T\to\infty$. Cyclic wraparound affects only boundedly many positions in any fixed window.
+
+\nsec{16}{When the gaps stay tight}
+
+Suppose first that $p=0$. In particular $\log s_h$ has vanishing empirical tail cost in (13). We prove
+\[
+                 \HH(W)\le\E J(W)+o(m).\tag{14}
+\]
+We cut by distance from the right end. This lets us shift a prefix by a large amount without multiplying its strip width.
+
+Pad on the left with zeros to length $N$ a power of two between $n$ and $2n$. This changes $J$ by $O(1)$ by (3) and affects just the first gap for tightness. Use the padded ensemble for $D_h^*,s_h$.
+
+For dyadic $d=1,2,4,\ldots,N/2$ take independent uniform integers $D_d\in[d,2d)$ and put $D_N=N$, independently of the word. Partition the word into the final slot and the intervals
+\[
+ I_d=(N-D_{2d},N-D_d],\qquad
+ E_d=(N-D_{2d},N-d]\supset I_d .
+\]
+We call $E_d$ the envelope. With $D_{2d}$ already fixed we can randomize the right cut $D_d$ independently of the envelope. Each position belongs to boundedly many envelopes, since its distance to the end lies between $d$ and $4d$ there.
+
+\itemhead{Counting active envelopes.} Call an envelope active if it contains an event. The expected number of active envelopes is $o(m)$. In fact for fixed $K$ the number of occupied dyadic bins $[d,2d)$ in distance to the end is
+\[
+           O\left(1+\log(Km)+\#\{h:g_h>K\}\right).
+\]
+Above $Km$, take occupied bins of alternating parity of the dyadic exponent separately. Events selected in successive bins in either list differ in position by more than $Km$. There must be a gap exceeding $K$ between them, and the successive choices use distinct such gaps. Each occupied bin meets boundedly many envelopes. Pass to the limit and then take $K\to\infty$ using $p=0$.
+
+By (3), combining consecutive empty intervals before cutting, the sum of the expected interval costs differs from $\E J(W)$ by $o(m)$, including the bounded error for the last slot.
+
+\vspace{9pt}
+\includegraphics[width=\textwidth]{envelopes.pdf}
+
+\nsec{17}{Charging the activity flags}
+
+Use the entropy chain rule in reading order for each choice of cuts. Given the word up through the left endpoint, first signal whether the envelope is active. This flag can involve positions beyond the right cut. For the next interval we condition just on the preceding letters and cuts, discarding the flag. This gives an upper bound by summing the conditional flag entropy and the conditional interval entropy given the flag.
+
+Even with extremely many empty bins, the total conditional entropy of these flags is $o(m)$. Indeed, if events remain, let $h$ be the next event index and use the deadline $D_h^*$ computed from the history through the last event. Give every integer $i$ from $i_{h-1}+1$ through $D_h^*$ mass
+\[
+            c_0\,\min(i-i_{h-1},1+D_h^*-i)^{-2}
+\]
+with $c_0>0$ small enough that the total is at most $1/2$. As predicted probability of activity use the sum of these masses in the envelope. Predict zero if no event remains. Conditional entropy is at most the expected negative log of the predicted probability of the actual outcome.
+
+On activity we pay $O(1)+2\log s_h$ since the next event lies in the envelope. Only $o(m)$ flags are active in expectation and each event is charged boundedly often. Truncation using (13) with $p=0$ gives a total of $o(m)$.
+
+On inactivity the cost is at most twice the predicted probability. For each fixed last-event history, the predicted probabilities along the word sum to a bounded number by bounded multiplicity of the envelopes. The number of such histories tested is at most one plus the number of times a new event has appeared between successive left cuts. There is at most one cut per dyadic bin and each changed history needs an occupied bin within boundedly many bins of the cut. Thus the expected total is again $o(m)$.
+
+\itemhead{What remains.} On inactivity the interval is determined. For the active case fix the left endpoint, the preceding word and the active flag. With this conditioning let $M_0\ge1$ be the expected number of events in $E_d$. The right cut $D_d$ is still uniform and independent. The relevant word is the part in $I_d$, padded on the left to length $l=3d$. Denote it by $Y$.
+
+\nsec{18}{Superposing shifted prefixes}
+
+For each right cut the integer vector $V(Y)$ lies in a strip of width parameter $B$, with centre determined by the conditioning and that cut. The padding changes cost by $O(1)$. Fix a small $\eta>0$.
+
+If $M_0\ge\eta d/2$, simply use the entropy inequality
+\[
+ \HH(Z)\le\E J_l(Z)+\log\sum_{z\ \text{possible}}\exp(-J_l(z))
+\]
+on $Z=V(Y)$ at each cut. It follows by comparison with probabilities proportional to the indicated weights. The last term is $o(d)$ uniformly by (5).
+
+Otherwise take $k=\lfloor\eta d/M_0\rfloor\ge2$ independent copies of this entire conditional experiment, with separate cutoffs. Form the integer pair
+\[
+                      S=\sum_{a=1}^k V(Y^a).
+\]
+Given the cutoffs $\mathbf D=(D_d^a)_a$ the centre of its strip is known and the width parameter at most $kB$. The size is at most $k3^l$. Thus (5) and the chain rule give
+\[
+ k\HHc{Y}{D_d}\le\E J_l(S)+o(d)
+                         +\HHc{(Y^a)_a}{S,\mathbf D}.\tag{15}
+\]
+All little-oh estimates from (5) are uniform in the conditioning.
+
+For each position a single source has probability at most $M_0/d$ of placing an event there. Indeed a fixed event in the envelope shifts uniformly over $d$ positions and may be truncated. Thus the expected number of close cross-source pairs in (4) is $O_K(kM_0\eta)$. Applying (4),
+\[
+          \E J_l(S)\le k\E J(Y)+(\tau_0+C_{\tau_0}'\eta)kM_0 .
+\]
+
+We bound the remaining conditional entropy by a decoder given the sum and the cutoffs. First send the positions with at least two events and the lists of their digit values in increasing source order, without source indices. This costs $O(d\eta^2\log(1/\eta))$ in expected entropy. Indeed the count $X$ at one slot has $\E X(X-1)\le\eta^2$. This bounds the collision probability and the expected number of entries on collisions. The lists use bounded cost per entry.
+
+\vspace{9pt}
+\includegraphics[width=\textwidth]{shifts.pdf}
+
+\nsec{19}{Finding the source of a digit}
+
+Subtract the contributions of the collision lists from $S$. Balanced ternary uniqueness gives all remaining occupied positions and digit values. Read the lists from the top and assign the individual digits to their sources in succession.
+
+At each slot the decoder knows each source history so far, including the fixed prefix outside the envelope. Compute its previous position and the deadline $D_h^*$ in the original full ensemble. Translate both to the shifted coordinates, using initial position zero before translation if needed. Ignore sources outside their interval or with no remaining possible event. For an eligible source rank the current position by its distance from the previous event or by one plus its distance to the deadline, whichever is smaller, using only positions between the two.
+
+Order the sources by increasing score, breaking ties deterministically, and send the true rank. In a collision process the list in the prescribed order without reusing a source. The true score is $s_h$.
+
+\itemhead{Why the ranks are cheap.} Conditional on the true source's word and cutoff, the expected number of rivals of score at most $s_h$ is bounded by $C\eta(s_h+1)$. In another source list every prediction encountered along its sampled history in the envelope, including the initial prediction and the one after its last event there if applicable. This list of previous positions and deadlines, before translation, is independent of its cutoff and has expected size $O(M_0+1)$. All entries are shifted uniformly over $d$ positions. A rival must have some entry within $s_h+1$ of the slot. Sum over sources. This bound uses the unconditional expected code cost, so needs no independence after conditioning on the sum to be decoded.
+
+For $0<\zeta<1/2$ use rank probabilities $1-\zeta$ at 1 and $\zeta/(j(j-1))$ at $j\ge2$. The expected log cost conditional on the true source is at most
+\[
+ 2\zeta+C(1+\log(1/\zeta))\log\big(1+C\eta(s_h+1)\big).\tag{16}
+\]
+Use Jensen on the log rank and $\ind_{\{j\ge2\}}\le\log j/\log2$. The sequential cross-entropy inequality applies since the probabilities on available ranks sum to at most one. This completes the decoder.
+
+\nsec{20}{Passing to a maximal excess}
+
+Divide (15) by $k$. Since $kM_0\ge\eta d/2$, the collision cost per copy is $O(\eta\log(1/\eta)M_0)$. In both cases of Section 18 the length-estimate error per copy is at most $o_{d\to\infty}(1)M_0/\eta$.
+
+Now average over the prefixes, flags and cuts, and sum over $d$. The total weighted $M_0$ is $O(m)$ by bounded multiplicity. A fixed finite range of $d$ contributes only $O(1)$. The bounded padding errors per active envelope sum to $o(m)$.
+
+The expectations in (16) per copy are bounded, after this averaging, by a sum over the original events with bounded multiplicity. By (13) with $p=0$ the limiting upper average of $\log(1+C\eta(s_h+1))$ tends to zero as $\eta\downarrow0$, by first truncating $\log s_h$. Choose $\tau_0,\zeta$ small and then take $\eta$ sufficiently small. The final slot contributes bounded entropy. Together with the flag estimate this proves (14).
+
+\itemhead{Allowing gaps to escape.} Define
+\[
+ \beta=\limsup_{m\to\infty}
+       \sup_{n,x,W}\frac{\HH(W)-\E J(W)}{m}
+\]
+where $W$ ranges over distributions with (9) and exactly $m$ events. This is finite by (12), nonnegativity of the cost and its linear upper bound. Suppose $\beta>0$ and take a sequence tending to this limiting upper value. Pass to a stationary gap limit as in Section 15. By (14) we must have $p>0$.
+
+The aim is to cut the word by event count, with blocks of $M$ events. Many blocks become predictable from the preceding history because their events precede very long gaps. We can still charge them the cost in (2). For other blocks, the definition of $\beta$ already bounds the excess once the number of slots is given. We must control the extra expense of giving that length.
+
+Two facts matter. A predictable block pays no length expense at all. On the others, at most one selected event per block needs the large position cost measured by (13).
+
+\nsec{21}{Recoverable clusters}
+
+Fix a positive integer $K$. Call the next event recoverable when, starting at that event, there is a cluster of consecutive events of span at most $K$, followed immediately by at least
+\[
+              \lceil 10(r+1)^2(K+C_0+5)\rceil
+\]
+zero slots. Span means the distance between the first and last positions.
+
+Given the preceding history and the assertion of recoverability, the next position and digit are unique. If two candidates differ there, compare from the earlier position or their common position with different digits. The later one must start by offset $r(K+1)+C_0$ from the first difference. Otherwise the zeros after the earlier cluster violate (10). Both cluster ends are now within $(r+1)(K+1)+C_0+1$ slots of the first difference. The remaining common zeros again contradict (10).
+
+Break into blocks of $M$ events starting after the preceding block's last event and ending with their own last event. Allow a final incomplete block. By the entropy chain rule condition each block on the history before it. Use one flag to specify whether all its events are recoverable. A recovered block is determined by this flag and the history, by successive uniqueness. Flags cost at most $(m/M+1)\log2$.
+
+\itemhead{Giving the length of another block.} Fix a gap threshold $T_0$. First give the number $a$ of gaps in the block exceeding $T_0$, including the gap to its first event. This costs at most $\log(M+1)$. Among feasible continuations with this count and the given flag and history choose a deterministic reference with the longest block length.
+
+Either the block agrees with that reference or give the index $h$ of the first differing event within the block, with $O(\log(M+1))$ cost. Earlier events are then known. Give the actual position of that event by the side bit and $s_h$, using the full ensemble deadline. For fixed $\kappa>0$ its cost is bounded by
+\[
+                C_\kappa+(1+\kappa)\log s_h
+\]
+by the probability code proportional to $s^{-1-\kappa}$ for integers $s\ge1$. It remains to give the number of slots from that position through the last event.
+
+\nsec{22}{The cost of a variable length}
+
+The remaining length is bounded by
+\[
+                     C(M+1)(T_0+C)r^{2a}.\tag{17}
+\]
+Compare from the first differing slot, at or before the specified event, up to the actual block end. The reference lasts at least that long. Track the union of the event positions of both blocks starting there. A jump to the next position is at most $(r-1)$ times the distance already covered plus a constant by (10), since the intervening digits are equal zeros.
+
+There are at most $2M$ jumps, and at most $2a$ above $T_0$. Each large jump ends a gap at least as large in one of the two blocks. The ordinary jumps add at most $2MT_0$ in all. Each exceptional jump at most multiplies the accumulated distance by $r$ and adds a constant. This gives (17), also if the first differing events occupy the same position with different values.
+
+Giving the remaining length costs at most the logarithm of (17) plus a constant. Thus for each block that is not recovered, apart from $O_\kappa(\log(M+1)+\log(T_0+C))$, the length expense is at most
+\[
+                     2a\log r+(1+\kappa)\log s_h.\tag{18}
+\]
+The last term uses at most one selected event per block.
+
+Once the length and preceding history are given, the block itself lies in a strip as in (9) with known centre. Its conditional entropy minus expected block cost is therefore at most $(\beta+o_M(1))M$ for each complete block, as an upper bound by the definition of limsup. This holds after conditioning on the length code as well, since the bound is uniform in the distribution on that strip. The final incomplete block can use the same length code and then entropy at most $O(M)$ by Section 15. Any trailing slots are known zeros.
+
+Replacing total cost by block costs loses $O(m/M+1)$ by (3). Thus only recovered blocks, the length expenses and the limiting comparisons remain.
+
+\nsec{23}{The balance at an infinite gap}
+
+Let $E_\infty$ be the event under the stationary gap limit that some gap is infinite. On it, almost surely there are infinitely many infinite gaps in the forward direction. The event of a last such gap anywhere has probability zero by shift invariance, considering its possible integer locations.
+
+Thus any fixed finite window of events on $E_\infty$ becomes entirely recoverable as $K\to\infty$. Each event can use the cluster ending just before the next infinite gap, of finite span. For fixed $K$ the tests are finite cylinder tests in the compactified gap alphabet, apart from negligible endpoints.
+
+To avoid dependence on the phase of the block partition, test all events within $M$ indices of a typical event. Success guarantees recovery of its block. For fixed $M,T_0$, taking the ensemble limit and then $K\to\infty$, the upper expected number per event of gaps above $T_0$ in blocks not recovered is at most $\Pp(g_0>T_0,E_\infty^c)$. This tends to zero as $T_0\to\infty$.
+
+Likewise the lower expected number per event of gaps above $L$ in recovered blocks is at least $p$. By (2) these blocks contribute a negative term of magnitude at least $\lambda p$ to the normalized excess, up to $O(1/M)$ at block boundaries. The gap assigned to an event is from its predecessor, so losing one gap per block suffices.
+
+For each $A>0$, the selected $\log s_h$ in (18) have expected sum divided by $m$ at most
+\[
+                 A/M+\frac1m\E\sum_h(\log s_h-A)_++o(1).
+\]
+Since $\beta>0$ we may bound the fraction of unrecovered blocks by one in their $\beta$ term. Take the ensemble limit, then $K\to\infty$, then $M\to\infty$ with $A,T_0$ fixed, and finally $A,T_0\to\infty$. Using (13) gives
+\[
+                     \beta\le\beta-\lambda p+(1+\kappa)p\log r.
+\]
+This contradicts $\lambda>\log r$ for small enough $\kappa$, since $p>0$. We conclude $\beta\le0$, proving the stronger objective of Section 13.
+
+\nsec{24}{Summing the transform}
+
+We have proved that for each $m$, uniformly in length $n$ and strip centre $x$,
+\[
+    \sum_{\substack{w:\ m(w)=m,\ |w|=n\\|\ell(V(w))-x|\le B}}
+                       \exp(-J(w))\le\exp(o(m))
+\]
+as an upper bound as $m\to\infty$. It matters that all words in this sum have the same length.
+
+Return to the rounded integer vector $V$ of $2(\xi,t\xi)$. It satisfies $|\ell(V)|\le(1+|t|)/2$. Use its shortest balanced expansion, unless $V=0$. Comparing with the zero word in (10), the distance from the first event to the next, then to each subsequent one, grows by at most a factor $r$ plus an additive constant at each step. The same applies to the distance to the end after the last event. Indeed the digits between successive events agree with zero, so (10) bounds the length of each such run by $r-1$ times the length already read plus $C_0$.
+
+It follows that $n\le C r^m$. Pad \emph{all} words with $m$ events to the same length $\lceil C r^m\rceil$ by leading zeros. They remain distinct, the strip is unchanged, and the cost changes by at most a constant by (3). This avoids paying for the number of possible original lengths.
+
+Each rounded vector accounts for a set of frequencies of length at most $1/2$, by its first coordinate, and the zero vector accounts for bounded frequencies. Applying (1) gives
+\[
+  \int_{\R}|\widehat\nu_t(\xi)|^2\,d\xi
+       \le C+C\sum_{m\ge1}\exp(-\delta_0 m+o(m))<\infty.
+\]
+By Plancherel and uniqueness of transforms, $\nu_t$ has an $L^2$ density.
+
+This argument permits very slow Fourier decay on some sparse sequences. It needs a bound on the total contribution of such sequences, which is precisely why the event count enters.
+
+\nsec{25}{A finite numerical check}
+
+The formula $\twostars=c^{-2}$ together with Sections 2--3 and $c_1=1/2$ already gives $\twostars\ge4$ without computation. Here we give details for the narrower enclosure in the statement. The accompanying script \textsf{checks/242-replay.py} uses standard Python with integers and exact fractions.
+
+Start with $\row$. Append balanced digits $\delta\in\{-1,0,1\}^2$ from the units upwards, excluding a zero first digit. If $w=v+3^j\delta$, the recurrence is
+\[
+             R_{j+1}(w)=R_j(v)G(\delta)M(w/(2\cdot3^{j+1})).
+\]
+Prune at row norm below $0.19$, since descendant norms cannot increase. The calculation finds eight prefixes at the first level and twelve each at levels two through ten. The final twelve are the positives and negatives of
+\[
+            (1,0),\ (0,1),\ (1,1),\ (1,-1),\ (1,2),\ (2,1).
+\]
+For each let $z=R_{10}(v)$ and $a=z\ind$. We check $|a|<0.21$ and $\vm{z-a\row}_1<0.025$.
+
+A zero continuation to any $k\ge10$ gives $\vm{R_k(v)-a\row}_1<0.026$ by comparison with powers of $P$. Indeed for $|v|\le2$,
+\[
+     \sum_{i>j}\vm{M(v/(2\cdot3^i))-P}
+                         \le 4\pi\,3^{-j}<13\cdot3^{-j}.
+\]
+If the next digit $\delta$ is nonzero, apply the row recurrence and $\vm{\row G(\delta) M(\delta/6)}_1\le1/2$. The new norm is at most $0.21/2+0.026+0.001<0.19$, using the same phase bound for the perturbation by $v$.
+
+So only the twelve infinite zero continuations can attain the maximum once any exceeds $0.19$. For each, the calculation through depth 44 with the same tail bound gives
+\[
+             0.19960207102452< |T(v)| <0.19960207102453.
+\]
+This yields the stated enclosure. Section 3a explains why the twelve moduli are identical.
+
+\nsec{26}{Numerical errors and dependencies}
+
+The replay stores quantities in units of $1/B$ with $B=10^{36}$. Alternating series for the two arctangents in the Machin identity
+\[
+          \pi=16\arctan(1/5)-4\arctan(1/239)
+\]
+verify the stated floor of $B\pi$. Reduce a phase to a signed angle of absolute value at most $\pi$, then floor in these units, for error at most $2/B$ including the error in $\pi$.
+
+The degree 112 Taylor polynomial for the imaginary exponential has error below $4^{113}/113!<1/B$ by the integral remainder on the real axis. In the nested evaluation each step introduces error at most $2/B$, propagated with total coefficient at most $\exp(4)<55$. Thus the phase error is below $120/B$.
+
+Each row step incurs error below $200/B$ in row norm from the coefficients and rounding six entries, in addition to propagation by a matrix of norm at most $1+120/B$. Initial rounding costs under $6/B$. Up to 44 steps total error is below $10^{-29}$. Each integer square root for a modulus loses less than $1/B$. The extra multipliers for the deviation tests are explicit in the code. All comparisons allow at least $10^{-21}$ error, in addition to the tail estimate.
+
+\itemhead{External input.} The discrete inverse theorem used in Section 11 is due to Pablo Shmerkin, \emph{On Furstenberg's intersection conjecture, self-similar measures, and the $L^q$ norms of convolutions}, \paper{1609.07802v3}{arXiv:1609.07802v3}, Theorem 2.1 and the remarks on pp.~20--21. No projection theorem with an exceptional set is used.
+
+\itemhead{Development.} The companion notes retain the original question, the slow-decay construction, the convolution-power estimate and the proposed argument for badly approximable slopes. The last of those supplied the shifted superpositions and the entropy argument for long gaps. The optimal isolated-digit cost, the singular examples and the general exponent formulation are further steps. All remain subject to mathematical review.
+\disclosure
+\end{document}

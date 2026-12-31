@@ -4496,6 +4496,7 @@ public import TopologyByExample.Spaces.SigmaCantorTrace
 public import TopologyByExample.Spaces.SigmaCantorTrace.Basic
 public import TopologyByExample.Spaces.SingleInfinity
 public import TopologyByExample.Spaces.SingularTorontoNeighbourhoods
+public import TopologyByExample.Spaces.SingularTorontoProfile
 public import TopologyByExample.Spaces.SmallDenseCubeValues
 public import TopologyByExample.Spaces.SorgenfreyCountableType
 public import TopologyByExample.Spaces.SplitArensFort
@@ -4693,6 +4694,7 @@ public import TopologyByExample.Theorems.RaySpaceTopology
 public import TopologyByExample.Theorems.RelativeSpecialization
 public import TopologyByExample.Theorems.SmallPathThreshold
 public import TopologyByExample.Theorems.SymmetricSquareCircle
+public import TopologyByExample.Theorems.SymmetricSquareFixedPoints
 public import TopologyByExample.Theorems.ThinSets.Normality
 public import TopologyByExample.Theorems.TorontoCompactImages
 public import TopologyByExample.Theorems.TorontoHomotopyConsequences
@@ -5674,6 +5676,7 @@ public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.ForkTips
 public import TopologyByExample.Spaces.ForkTools
 public import TopologyByExample.Spaces.ForkedRealLine
+public import TopologyByExample.Spaces.ForkedRealLineSheets
 public import TopologyByExample.Spaces.FortBeta
 public import TopologyByExample.Spaces.FortPlank
 public import TopologyByExample.Spaces.FortissimoGraph
@@ -7705,6 +7708,7 @@ public import TopologyByExample.Spaces.TwoLimitLattice
 public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.TychonoffCorkscrewBernsteinSpace
+public import TopologyByExample.Spaces.TychonoffCubeOmegaOneProfile
 public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.UltraCopies
 public import TopologyByExample.Spaces.UltraLine
@@ -10327,9 +10331,15 @@ public import TopologyByExample.Spaces.CodedPoints
 public import TopologyByExample.Operators.MaximalIdealProfiles
 public import TopologyByExample.Operators.MaximalIdealRefinement
 public import TopologyByExample.Operators.WidelyConnectedRefinements
+public import TopologyByExample.Spaces.BridgedRealLines
 public import TopologyByExample.Spaces.BucketHandleRefinements
 public import TopologyByExample.Spaces.BucketHandleTower
 public import TopologyByExample.Spaces.CantorTreeRefinement
+public import TopologyByExample.Spaces.FrontierSpaces
+public import TopologyByExample.Spaces.FrontierSpaces2
+public import TopologyByExample.Spaces.FrontierSpaces3
+public import TopologyByExample.Spaces.FrontierSpaces4
+public import TopologyByExample.Spaces.FrontierSpaces5
 public import TopologyByExample.Spaces.LayeredPairSpaces
 public import TopologyByExample.Theorems.BoundedFunctionRFactorizable
 public import TopologyByExample.Theorems.BoundedLocalization.CoherentPermutations
@@ -10514,6 +10524,16 @@ public import TopologyByExample.Theorems.FixedPointPlaneSeparation
 public import TopologyByExample.Theorems.FixedPointProducts
 public import TopologyByExample.Theorems.FreeGroupCountableCompactness
 public import TopologyByExample.Theorems.FreeOrBounded.Separable
+public import TopologyByExample.Theorems.FrontierTheorems1
+public import TopologyByExample.Theorems.FrontierTheorems2
+public import TopologyByExample.Theorems.FrontierTheorems3
+public import TopologyByExample.Theorems.FrontierTheorems4
+public import TopologyByExample.Theorems.FrontierTheorems5
+public import TopologyByExample.Theorems.FrontierTheorems6
+public import TopologyByExample.Theorems.FrontierTheorems7
+public import TopologyByExample.Theorems.FrontierTheorems8
+public import TopologyByExample.Theorems.FrontierTheorems9
+public import TopologyByExample.Theorems.FrontierTheorems10
 public import TopologyByExample.Theorems.LineCircleSubgroups
 public import TopologyByExample.Theorems.RaikovCompleteAbelian
 public import TopologyByExample.Theorems.StoneCechDimension

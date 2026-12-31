@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SingularToronto.Space
-  module: TopologyByExample.Spaces.LeafBundle008
+  module: TopologyByExample.Spaces.SingularTorontoProfile
 forms:
   subject: the topology of small complements on $\aleph_\omega$
 ---

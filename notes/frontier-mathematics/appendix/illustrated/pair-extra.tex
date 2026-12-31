@@ -1,0 +1,68 @@
+\newsect{12}{Counting unordered letters}
+A different argument removes the two isolated points of Section 7 whenever either system is expansive. We give the counting lemma first. Losing the order at every position separately still allows a sharp estimate.
+
+Let $A,B$ be finite sets of words of the same length over a finite alphabet. Choose one word from each list. At each position record the unordered pair of letters. With $s=\frac12\log_2 3$, the number of records is at least
+\[
+                        (|A|\,|B|)^s.
+\]
+This bound is attained by taking both lists to be the full binary cube. It is enough to prove the binary case, since one may encode the letters by binary words of equal length. The original record determines the new one.
+
+\itemhead{Splitting the lists}
+Use induction on length, starting with the empty word and ignoring empty lists. Let $p,q$ be the proportions starting with one, with $q\le p$. Split on the first bit in each list. For two zeros and two ones use the inductive lower bound. For a mixed pair use just the larger of the two bounds. The three kinds of records are disjoint, so we need
+\[
+              ((1-p)(1-q))^s+(p(1-q))^s+(pq)^s\ge1.
+\]
+For fixed $p$ the expression is concave in $q$, so test $0$ and $p$. The first works since $s<1$. For the second, use symmetry to take $p\le1/2$, and put $z=(p/(1-p))^s$, $r=1/s=\log_3 4$. We need
+\[
+ f(z)=\ln(1+z+z^2)-\frac2r\ln(1+z^r)\ge0,\qquad 0\le z\le1.
+\]
+Both endpoint values vanish. Inside the interval the derivative has the sign of $1+2z-(2+z)z^{r-1}$, or equally of
+\[
+                    g(z)=\ln\frac{1+2z}{2+z}-(r-1)\ln z.
+\]
+Now $z g'(z)=3z/((1+2z)(2+z))-(r-1)$ increases strictly from a negative number to a positive one, since $1<r<4/3$. Thus $g$ falls from positive infinity to a negative minimum and then rises to $g(1)=0$. So $f$ rises and falls, as required.
+
+\newsect{13}{Reading one coordinate at a time}
+Suppose $X,Y$ are Cantor systems and one is expansive. This means there is a fixed $\delta>0$ such that some simultaneous iterate of any two different points puts them at distance at least $\delta$. In Section 7 we may now start with \emph{any} nonsingleton forward class whose closure has arbitrarily small iterates.
+
+Indeed, suppose the diagonals do not correspond. The finite case is impossible by Section 3. By Section 8 one factor of the image rectangle of the infinite class closure is a singleton. The other factor is itself an infinite class closure with arbitrarily small iterates, so the argument can be repeated. We get
+\[
+                F_i[K_i,K_i]=[\{a_i\},K_{i+1}],
+\]
+where $F_i$ alternates between the conjugacy and its inverse, and we may begin on the expansive side $X$.
+
+Take a finite clopen partition $\mathcal P$ of $X$ of mesh below $\delta$. Full $\mathcal P$-names determine points. Choose a finite clopen partition $\mathcal Q$ on $Y$ so the unordered $\mathcal P$-letters of $H^{-1}[u,v]$ are determined by the two $\mathcal Q$-letters of $u,v$. This follows by uniform continuity. Conversely, the unordered $\mathcal Q$-letters of $H[x,y]$ are determined by the $\mathcal P$-names of $x,y$ on some fixed window $[-r,r]$, since the full name map is a topological embedding.
+
+Write $N_{\mathcal P}(K,I)$ for the number of $\mathcal P$-names on a finite interval $I$ realized by $K$. For even $i$, the first output entry $a_i$ in the displayed identity is fixed. Thus the $\mathcal Q$-names of $K_{i+1}$ on $I$ determine all the unordered $\mathcal P$-letters on $I$ arising from $K_i$. Use Section 12, with $\gamma=\log_2 3$. Then do the same for the inverse step.
+\[
+ \begin{aligned}
+ N_{\mathcal Q}(K_{i+1},I)&\ge N_{\mathcal P}(K_i,I)^\gamma,\\
+ N_{\mathcal P}(K_{i+2},I+[-r,r])&\ge N_{\mathcal Q}(K_{i+1},I)^\gamma .
+ \end{aligned}
+\]
+Pick $I$ distinguishing two points of $K_0$. After $m$ double steps the base-two logarithm of the count is at least $\gamma^{2m}$ and at most $(|I|+2mr)\log_2|\mathcal P|$, a contradiction.
+
+\newsect{14}{When most phases are singletons}
+Finally suppose $\pi:X\to G$ is a factor onto a minimal compact abelian group rotation with \emph{some} singleton fibre. Then the answer is positive without the difference restriction of Section 6. Indeed there is a dense $G_\delta$ of singleton fibres, since phases with fibre diameter less than $\epsilon$ form an open set containing a dense orbit.
+
+The image of $P(\pi)H^{-1}\Delta Y$ is a minimal set under simultaneous translations. It consists of all translates of one pair $[p,q]$ in $G$. With $D$ its stabilizer, we have a factor $\rho:Y\to G/D$ defined by
+\[
+              \rho(y)=t+D\quad\Longleftrightarrow\quad
+              P(\pi)H^{-1}\Delta y=[p+t,q+t].
+\]
+For some $t$, both $p+t$ and $q+t$ have singleton fibres by Baire category. Thus $\rho$ too has a singleton fibre.
+
+For either extension, two unordered pairs can be brought arbitrarily close by the same iterate precisely when their projected pairs coincide. Necessity follows by an invariant metric on the base. For sufficiency, choose a translation moving both phases to singleton phases, again by Baire category. Approximate the translation by powers and use compactness. This also works for individual points.
+
+Hence $P(\rho)H\Delta x$ depends only on $t=\pi(x)$, and the resulting continuous map of $G$ is injective by the converse implication. By equivariance it has the form $t\mapsto[t+a+D,t+b+D]$. Thus $D$ is trivial. Assume the diagonals miss one another. Then $a\ne b$ and $p\ne q$ since neither minimal pair can have entries brought arbitrarily close.
+
+Write $K_t,L_t$ for the respective fibres and $E,F$ for the phases with nonsingleton fibres. The same proximity test gives
+\[
+ H[K_t,K_t]=[L_{t+a},L_{t+b}],\quad
+ H^{-1}[L_t,L_t]=[K_{t+p},K_{t+q}].
+\]
+Sections 1--3 and 7--8 apply to these classes. Matching is exact by projected pairs, and each fibre has arbitrarily small iterates. Thus at most one factor on either right side is nonsingleton. This gives disjoint unions
+\[
+ E=(F-a)\sqcup(F-b),\qquad F=(E-p)\sqcup(E-q).
+\]
+So $E+c$ and $E+d$ are disjoint subsets of $E$ for $c=-p-a$, $d=-p-b$. But $E+c+d$ lies in both. Thus $E=F=\varnothing$ and both systems are conjugate to the same rotation.

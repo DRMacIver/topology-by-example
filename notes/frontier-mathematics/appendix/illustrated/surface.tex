@@ -1,0 +1,482 @@
+\def\notetitle{Preserving area at linear cost}
+\def\shorttitle{Marked hyperbolic surfaces}
+\def\subject{A proposed construction using two pants decompositions, with a constant for each closed genus}
+\def\notedate{31 December 2026}
+\input{form.tex}
+\newcommand{\fig}[1]{\par\begin{center}\includegraphics[width=.99\linewidth]{sfc-#1.pdf}\end{center}}
+\newcommand{\aside}[1]{{\small\color{mute}#1\par}}
+\newcommand{\arsh}{\operatorname{arsinh}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ax}{\operatorname{axis}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\flo}[1]{\left\lfloor #1\right\rfloor}
+\pdfbookmark[0]{Preserving area at linear cost}{intro}
+{\fontsize{25}{28}\selectfont\bfseries Preserving area at linear cost}\par
+\itemhead{Proposed statement}
+Let $X,Y$ be closed connected orientable hyperbolic surfaces of genus $g$. Every $L$-bi-Lipschitz homeomorphism $f:X\to Y$ is isotopic to an area-preserving $C_g L$-bi-Lipschitz homeomorphism.
+
+Here both Lipschitz constants are bounded by $L\ge1$, distances are intrinsic and the metrics have curvature $-1$. Area preservation is required on every Borel set. The original question was for genus two. The argument below proposes the same conclusion in each fixed genus.
+
+\fig{front}
+
+\aside{Different short curves on the two surfaces can cross in the given marking. At a crossing the same square will be part of a green cylinder in one geometry and a copper cylinder in the other.}
+
+The point of making two geometric models at once is to prescribe an area on each square before doing either of the large twists. The twists themselves can have very high cost. The estimate that matters is for the single change of coordinates between the two twisted models.
+
+\itemhead{Reading guide}
+Sections 1--7 extract numerical bounds on the twists from $f$. Sections 8--12 construct a common area. Sections 13--17 make the comparison and put back the correct twists. Sections 18--20 treat curves shared by the two systems.
+
+\aside{This is a synthesis of informal arguments, including independent checks of the genus-two construction. All parts, particularly their combination and the extension in genus, are for mathematical review.}
+
+\newsect{1}{The two systems}
+Orient $Y$ to make $f$ orientation preserving. Use $f$ to identify markings, including orientations on individual labelled curves and the two sides of each curve. Choose Bers pants decompositions $P$ in $X$ and $Q$ in $Y$. Their cuffs have lengths at most $B=B_g$ in their respective metrics. Realize both systems geodesically on both surfaces.
+
+Set aside the common cuffs. Every remaining cuff crosses one of the other system, by maximality. For these cuffs put
+\[
+\begin{array}{c|cc}
+ &X&Y\\\hline
+P_i&a_i&V_i\\
+Q_j&W_j&b_j
+\end{array}
+\qquad
+ n_{ij}=i(P_i,Q_j),\qquad h(c)=1+\max(0,\log(1/c)).
+\]
+The entries are geodesic lengths. Write $h_i=h(a_i)$ and $k_j=h(b_j)$. All implicit constants depend only on the genus and choices made in terms of it. In particular $V_i\le La_i$ and $W_j\le Lb_j$ by shortest representatives.
+
+\itemhead{Area coordinates}
+For a cuff of length $c$ take signed normal distance $r$ and longitudinal coordinate $p$ of period one. With $v=c\sinh r$ the metric and area are
+\[
+ x_c(v)^2\,dp^2+x_c(v)^{-2}\,dv^2,\qquad
+ |dp\,dv|,\qquad x_c(v)=\sqrt{c^2+v^2}.
+\]
+For each bounded system in its own surface the collar lemma gives disjoint collars of half-width
+\[
+ w(c)=\arsh(1/\sinh(c/2))-\eta_0\asymp h(c)
+\]
+for sufficiently small fixed $\eta_0>0$. In particular $c\cosh w(c)\asymp 1$ and $w(c)$ is bounded below by a positive constant. A fixed small area per side thus cuts off a collar even as $c$ tends to zero.
+
+We use a lift $F$ of $f$ to the hyperbolic plane. It is $L$-bi-Lipschitz by lifting lengths and extends to a boundary homeomorphism intertwining the deck actions, by the boundary extension theorem for quasi-isometries. Let $A,D$ be crossing lifts of $P_i,Q_j$ on the first surface. Use primes for the corresponding axes on the second surface. They cross by the order of their ideal ends.
+
+\newsect{2}{How many turns?}
+For an axis $A$ use $p_A$ for longitudinal projection in turns, so
+\[
+                  |dp_A(z)|=\frac1{a_i\cosh d(z,A)} .
+\]
+It extends continuously to the boundary away from the ends. For $A$ vertical we can take $a_i p_A(z)=\log |z|$. Write $m(A,D)$ for the coordinate of the crossing, and $g(A,D)$ for the absolute difference between the projections of the two ideal ends of $D$. The crossing is at the midpoint of these projections. Indeed for ends $-p,q$ the height of the crossing is $\sqrt{pq}$.
+
+\fig{axis}
+
+The disjoint lifts of the $Q$-system crossing $A$ occur in the same order on both sides in projection coordinates. Bracket each between two consecutive translates of a reference lift by the deck translation along $A$. Both endpoint coordinates differ by at most one from those of the same translate. Hence all gaps for this $A$ differ by at most two. The same bracketing translates work in the target, so for one constant $c_A$,
+\[
+                 |m(A',D')-m(A,D)-c_A|\le1.                 \tag{1}
+\]
+Take the difference for the reference crossing. Use $c_{D'}$ analogously for the reverse comparison $m(D,A)-m(D',A')$. Transport choices by deck transformations. A change of representative by the stabilizer adds the same integer to the two coordinates.
+
+Let $K_i$ be the maximum gap $g(A,D)$ for the indicated $i$ over all crossings and let $M_j$ be the maximum $g(D',A')$ for the indicated $j$. There are finitely many orbits. Replace each maximum below a large fixed $N_0$ by zero. We choose $N_0$ after fixing the constants in the geometric bounds.
+
+\newsect{3}{The cost of a crossing}
+A simple crossing geodesic spends length $\gtrsim h_i+a_i g(A,D)$ in the collar of $A$. In physical longitudinal distance $u$ the metric is $dr^2+\cosh^2r\,du^2$. Along a unit geodesic crossing $A$ the conserved quantity $\cosh^2r\,\dot u$ has magnitude at most one, hence $|\dot r|\ge\tanh |r|$. Each tail of the projection has length bounded by
+\[
+ \int_{w(a_i)}^\infty \frac{dr}{\cosh^2 r\,\tanh r}
+              =-\log\tanh w(a_i)\lesssim 1.
+\]
+Use both the projection bound and the lower bound $2w(a_i)$ inside. The crossing segments are disjoint per period, so by Section 2
+\[
+ \sum_i n_{ij}(h_i+a_iK_i)\lesssim W_j,\qquad
+ \sum_j n_{ij}(k_j+b_jM_j)\lesssim V_i.                       \tag{2}
+\]
+In particular $W_j,V_i\gtrsim1$.
+
+\itemhead{A bounded slab}
+Call the perpendicular $U_r=\{p_A=r\}$ middle for $D$ if $r$ is between the two projected ideal ends of $D$ with margin at least one turn on each side. For $z$ anywhere on $A$ or on such a $U_r$,
+\[
+                         |p_D(z)-m(D,A)|\le C_0.              \tag{3}
+\]
+Indeed put the crossing at $\sqrt{-1}$ with $A$ vertical. After reflection if needed the ends of $D$ are $-e^{-u},e^u$, with $2u=a_i g(A,D)$. Physical projection to $D$ relative to the crossing is, up to sign,
+\[
+                  \log\left|\frac{z+e^{-u}}{e^u-z}\right|+u.
+\]
+At the ends $\pm e^v$ of a middle line, $-u+a_i\le v\le u-a_i$. Thus the magnitude is $O(u+h_i)$, using $1-e^{-a_i}\gtrsim a_i$. At the ends of $A$ it is $u$. On a geodesic projection stays between the endpoint projections. Divide by $W_j\gtrsim h_i+u$ from the crossing estimate to prove (3).
+
+The reverse statement bounds $p_{A'}$ on $D'$ and on middle perpendiculars to $D'$. Each such perpendicular crosses $A'$ and separates the two outer half-planes $p_{A'}-m(A',D')>C_0$ and $p_{A'}-m(A',D')<-C_0$.
+
+\newsect{4}{Two radii for the same exchange}
+The bounds in (2) would charge turns at their cost on the core circle. We need room to spread the twists. We claim there are simultaneous choices
+\[
+ 0\le R_i\le h_i/4,\quad 0\le S_j\le k_j/4,\qquad
+ d_i=a_i\cosh R_i,\quad e_j=b_j\cosh S_j
+\]
+such that, writing
+\[
+ \B_i=\sum_j n_{ij}(k_j+M_j e_j),\quad
+ \D_j=\sum_i n_{ij}(h_i+K_i d_i),
+\]
+we have
+\[
+ (a_i^{-1}+K_i/(1+R_i))\,\B_i\lesssim L,\qquad
+ (b_j^{-1}+M_j/(1+S_j))\,\D_j\lesssim L .                    \tag{4}
+\]
+Larger $R_i$ helps the first inequality and hurts the second. The map $F$ itself tells us what to use.
+
+For $K_i>0$ choose a sign $\epsilon_A$ so that, at the point $A(0)$ with $p_A=0$,
+\[
+ E_A(z)=\epsilon_A(p_{A'}(Fz)-p_A(z)-c_A)
+ \quad\text{satisfies}\quad E_A(A(0))\le0 .
+\]
+Choose the signs equivariantly. Put
+\[
+ \Delta_i=\inf\{d(z,A): A\text{ over }P_i,\ E_A(z)\ge K_i/16\},
+ \qquad R_i=\min(h_i/4,\Delta_i).
+\]
+When $K_i=0$ put $R_i=0$. Make the reverse choices $E_{D'},S_j$ using $F^{-1}$, interchanging $A,D'$ and $A',D$.
+
+\itemhead{A consequence}
+For $M_j>0$ use the interval of middle coordinates
+\[
+ I=\{t:-\epsilon_{D'}(t-m(D',A'))\in [M_j/8,M_j/4]\}.
+\]
+Suppose $z$ satisfies (3) and $p_{D'}(Fz)\in I$. Then (1) in reverse gives $E_{D'}(Fz)\ge M_j/8-C_0-1>M_j/16$, with $N_0$ large. Hence
+\[
+                     y_{D'}(Fz):=b_j\cosh d(Fz,D')\ge e_j.   \tag{5}
+\]
+This works even for $S_j=0$. It will make a long path cost enough despite possible shortcuts close to other axes.
+
+\newsect{5}{Charging a path only once}
+Fix $A',j$. For any point $\zeta$ the disjoint $D'$ over $Q_j$ crossing $A'$ have
+\[
+            \sum_{D':\, y_{D'}(\zeta)\ge e_j}
+                    \frac1{y_{D'}(\zeta)}\lesssim \frac1{e_j}. \tag{6}
+\]
+Indeed these lines are ordered along $A'$ and bound nested half-planes towards one end. Split according to containment of $\zeta$. In each chain, read outwards from $\zeta$, the distances increase by at least $2w(b_j)$, by the disjoint collars. Each dyadic band of $b_j\cosh d$ has bounded radial thickness. Sum a geometric series.
+
+\fig{chains}
+
+Suppose a rectifiable path in the source stays in the slab (3) for every lift in a chosen finite subcollection, with $M_j>0$. Suppose its image $\gamma$ goes between the two outer half-planes of Section 3 for each of these lifts. It must take every $p_{D'}$ value in the corresponding interval $I$. Restrict the values to $I$ by truncation at its endpoints. The variation of this function on $\gamma$ is at least $M_j/8$. Its derivative in arclength has magnitude at most
+\[
+              {\bf1}_{p_{D'}\in I}/y_{D'}
+\]
+almost everywhere. Sum the variations using (5) and (6). If there are $m$ chosen lifts, we have proved
+\[
+                      m M_j e_j\lesssim \length(\gamma).       \tag{7}
+\]
+
+Apply this to $F(A([0,\ell]))$ for an integer $\ell$ tending to infinity. Its $p_{A'}$ endpoint increment is $\ell$. After trimming $C_0+1$ at each end, the projected interval contains at least $n_{ij}(\ell-2C_0-3)$ centres $m(A',D')$, by periodicity. Condition (3) holds on $A$. Since this path has length at most $L\ell a_i$, we get $n_{ij}M_j e_j\lesssim La_i$. By (2) and the bounded number of cuffs, $\B_i\lesssim La_i$.
+
+\newsect{6}{A nearby point with large displacement}
+We need $\Delta_i\lesssim h_i$ when $K_i>0$. Choose a crossing realizing $K_i$. Let $J$ be the side of $A$ containing the ideal end $\xi_0$ of $D$ with
+$\epsilon_A(m(A,D)-p_A(\xi_0))=K_i/2$. For every ideal point $\xi$ on that side,
+\[
+             E_A(\xi)= K_i/2+O(1).                             \tag{8}
+\]
+Indeed (1) and the reverse slab bound on $D'$ give this at $\xi_0$. On that side the ideal map in projection coordinates is increasing and commutes with unit translation. Its displacement oscillates by at most one.
+
+Choose another boundary line $E$ of the adjacent lifted $P$-pant on side $J$, joined to $A$ by a seam with foot in $0\le p_A<1$, translating as necessary. Write $e$ for its cuff length and $c$ for the third length. With $T$ a primitive deck translation along $E$, both $T^{\pm1}A$ lie on side $J$. They bound the same lifted pant, even if $E$ covers the same cuff as $A$. The right-angled hexagon formula gives
+\[
+ \cosh d(A,E)=
+ \frac{\cosh(c/2)+\cosh(a_i/2)\cosh(e/2)}
+      {\sinh(a_i/2)\sinh(e/2)}\asymp\frac1{a_i e}.
+\]
+Thus $d(A,E)=w(a_i)+w(e)+O(1)$.
+
+Go from $A(0)$ to the seam, along it to the edge of the $E$-collar, once around there, then back along the translated path to $T^{\pm1}A(0)$. The period costs $e\cosh w(e)\lesssim1$. The total distance is at most $2w(a_i)+O(1)$. Projection to $A$ is constant on the outgoing seam. Its speed is bounded on the period and on the bounded return segment up to the translated $A$-collar, at distance at least $w(a_i)-O(1)$ from $A$ by the triangle inequality. At depth $v$ in that collar the distance is at least $w(a_i)+v$, so the speed is $O(e^{-v})$. The final bounded segment again costs $O(1)$ in projection.
+
+Thus $|p_A(T^{\pm1}A(0))|\lesssim1$. The same holds for both ideal ends of either translated line. The interval between its ends on side $J$ projects to length at most one, since otherwise a unit translate would have alternating endpoints, forcing two lifts of the same cuff to cross.
+
+\newsect{7}{Choosing all the radii independently}
+Normalize the target half-plane so that
+\[
+                 \log|\zeta|=V_i\epsilon_A(p_{A'}(\zeta)-c_A).
+\]
+Write $G=FTF^{-1}$, a target deck transformation, and $w_0=F(A(0))$. We have $|w_0|\le1$. By (8) and Section 6 all ends of $G^{\pm1}A'$ have modulus at least $\exp(V_i(K_i/2-C))$. This applies to $G(0)$, $\alpha=G^{-1}(0)$ and $\beta=G^{-1}(\infty)$, all finite and nonzero. As $V_i\gtrsim1$, increase $N_0$ so the bound is at least two. The Möbius formula gives
+\[
+             |G(w_0)|=|G(0)|\frac{|1-w_0/\alpha|}{|1-w_0/\beta|}
+                       \ge |G(0)|/3 .
+\]
+Consequently $E_A(TA(0))\ge K_i/2-O(1)\ge K_i/16$. This proves $\Delta_i\lesssim h_i$, hence $\Delta_i\lesssim R_i$, including at zero.
+
+\itemhead{A short test path}
+For any $z$ with $E_A(z)\ge K_i/16$, put $r=p_A(z)$. Go from $A(\flo{r})$ along $A$ to $A(r)$ and then normally to $z$. In the image use the signed offset $\epsilon_A(p_{A'}-r-c_A)$. It starts at most one by equivariance and ends at least $K_i/16$. Thus the path crosses $[K_i/64,K_i/32]$ and costs $\gtrsim K_i V_i$ in length. For each $j$ with $M_j>0$ trim this interval by $C_0+1$ at both ends. There remain $\gtrsim K_i n_{ij}$ crossing centres. For each, (1) gives
+\[
+                     |r-m(A,D)|\le K_i/32+1.
+\]
+Hence the perpendicular is middle, since $g(A,D)\ge K_i-2$. Condition (3) holds along both parts. By (7) the image length is also $\gtrsim K_i n_{ij}M_j e_j$ for each such $j$. Using (2) yields
+\[
+               K_i\B_i\lesssim L(a_i+d(z,A)).
+\]
+Take the infimum and use $a_i\le B$. Together with $\B_i\lesssim La_i$ this proves (4) on one side. Reversing the surfaces proves the other side for exactly the same radii.
+
+\newsect{8}{One surface made of squares}
+Cut along all common cuffs. In any component with remaining internal cuffs, each pair of pants of either system has an internal side. In a $P$-pant the $Q$-arcs are essential by absence of geodesic bigons, with no closed components by maximality. Every internal side is hit.
+
+Cutting along the arcs gives disks and one annulus about each untouched cuff. Indeed a first connector leaves an annulus and a first return leaves two annuli, each with an intact cuff. In an annulus a later arc from the other boundary back to itself cuts off a disk, a spanning arc opens the annulus to a disk, and an arc based entirely at the intact cuff would be boundary parallel. Cap the untouched cuffs, marking the added points.
+
+\fig{tile}
+
+Take a square $[-1,1]^2$ for each crossing. Coordinates $s,t$ are transverse to $P_i,Q_j$ respectively, with signs according to their chosen normals. Glue the $s$-ends in pairs along the $Q$-arcs, matching $t$, and glue the $t$-ends along the $P$-arcs, matching $s$. Direction of travel may vary from square to square. This is the dual cell structure. Each complementary face gives a vertex, marked in the annular case. Indeed one can thicken the crossing graph by disks and strips, then cap its boundary walks. This also treats repeated visits to the same vertex.
+
+The squares around $P_i$ give a row cylinder with core $s=0$. Those around $Q_j$ give a column cylinder with core $t=0$. Each description covers the surface up to its glued end graph. Components without internal cuffs are ordinary pairs of pants, handled separately.
+
+\newsect{9}{Which subdivisions matter?}
+In a $P$-pant with $r$ common boundaries the capped pant retracts by the half-cylinders to its glued row-end graph, with one edge per $Q$-arc. The graph is connected and has Euler characteristic $r-1$. A vertex of degree $v$ has $2v$ square corners. Unmarked vertices have degree at least two by absence of bigons. Hence
+\[
+             \sum_{\rm unmarked}(v-2)+\sum_{\rm marked}v=2.
+\]
+Suppress only unmarked vertices of degree two. Each joins successive intervals along the same two banks of a strip. There are at most two retained vertices and three whole edges. A marked vertex, even one of degree two, must be kept. It has two or four square corners. Use the identical count at column ends. These reductions apply to the geometric comparisons separately. The joint complex may be arbitrarily large.
+
+\fig{graphs}
+
+\itemhead{Keeping the marking}
+First isotope $f$ to take $P$ to its geodesic system. Boundary equivariance identifies the lifted crossing graphs with cyclic orders, orientations and sides. In particular the disjoint lifts crossing one axis have their order determined by their endpoints. Extend over the thickened graphs by cyclic order and over disk complements by filling representative lifts and translating.
+
+Each annulus before capping lifts to a strip, distinguished by its stabilizer and its side of the common axis. Keep the isotoped map on the cuff itself. In period-one strip coordinates the boundary lifts are increasing and commute with unit translation. Linear interpolation extends equivariantly. Use the isotoped map on components without a graph. The resulting map has the same deck equivariance, hence is homotopic by geodesic interpolation and isotopic by the surface isotopy theorem. Thus on reopening the marked points and inserting common cylinders we have one surface with identifications $g_X,g_Y$ realizing the labelled systems and $[g_Yg_X^{-1}]=[f]$.
+
+\newsect{10}{Prescribing the cost of a square}
+For each crossing square $e$ of type $(i,j)$ seek a smooth positive density $\rho_e(s,t)$. The row and column marginals are
+\[
+ m_i(s)=\sum_{e\text{ in }i}\int_{-1}^1 \rho_e(s,t)\,dt,\quad
+ l_j(t)=\sum_{e\text{ in }j}\int_{-1}^1 \rho_e(s,t)\,ds.
+\]
+We want both comparable to one. A lower bound for the density in the middle must allow for both twists.
+
+Put $x=x_{a_i}(s)$, $y=x_{b_j}(t)$. Start $A_i(s)$ at $1/x$, smoothly interpolated to one in a fixed outer band. Add
+\[
+                 \frac{K_i}{1+R_i}\chi_i(s),\qquad
+                   r_i=\min(1/4,d_i),
+\]
+where $\chi_i$ is one on $|s|\le r_i/2$, vanishes for $|s|\ge r_i$, lies in $[0,1]$ and has derivative $O(1/r_i)$. Define $B_j(t)$ similarly from $b_j,M_j,S_j,e_j$. Then
+\[
+ \begin{split}
+ A_i&\gtrsim1/x,\qquad
+ \sup A_i\lesssim1/a_i+K_i/(1+R_i),\\
+ \int_{-1}^1 A_i&\lesssim h_i+K_i d_i,\qquad
+ |A_i'|\lesssim(\sup A_i)/x .
+ \end{split}
+\]
+Indeed $x\lesssim r_i$ on the cutoff transition, including when capped, since $a_i\le B$. By (4) and its reverse,
+\[
+ (\sup A_i)\sum_j n_{ij}\int B_j\lesssim L,\qquad
+ (\sup B_j)\sum_i n_{ij}\int A_i\lesssim L.                    \tag{9}
+\]
+In particular $\sup A_i,\sup B_j\lesssim L$ since every row and column has a crossing.
+
+Start the density in each square at $\eta A_i(s)B_j(t)/L$ with one small fixed $\eta>0$. By (9) its contribution to each complete marginal is at most $C\eta$. It matches across gluings since each profile is constant one near either end. We now add mass to ensure exact areas and well controlled boundaries.
+
+\newsect{11}{Whole edges and whole pairs of pants}
+Use nonnegative smooth bumps $v_+,v_-$ near the two ends of $[-1,1]$, equal to one on smaller end bands, with disjoint supports. Let $v_0$ vanish near both ends and make $v_0+v_++v_-$ bounded below by a positive constant. Include the following products with coefficient $\eta$.
+
+\fig{bumps}
+
+Give one square per nonempty type $(i,j)$ the term $v_0(s)v_0(t)$. For each whole edge of a row-end graph choose one constituent arc. On both matched ends give it $v_\pm(s)v_0(t)$ with the appropriate signs. Do the same at column ends with $s,t$ interchanged. Give every marked corner the product of its two end bumps.
+
+The additions match at identified ends. There are boundedly many by Section 9. Every side of a row is incident to a whole edge and every row has a body bump. Thus each row marginal is bounded below, and likewise each column marginal. The mass so far in any one pant is $O(\eta)$.
+
+\itemhead{Exact areas in any fixed genus}
+In a component with $p$ pants of each system, use both geodesic systems on $X$. For pants $U,V$ of the two systems the matrix
+\[
+                  W_{UV}=\frac{\area_X(U^\circ\cap V^\circ)}{2\pi}
+\]
+is doubly stochastic by Gauss--Bonnet. The positive entries are precisely the pairs having an available square quadrant, since every complementary face has a corner. Each positive entry belongs to a supported permutation. Indeed delete its row and column. Any $k$ surviving rows send strictly less than one unit to the deleted column, so have at least $k$ surviving neighbours. Apply Hall's theorem.
+
+Average one such permutation matrix per positive entry, obtaining $W^*$ with the same support and all positive entries at least $1/p^2$. Choose $\eta$ small enough that the initial mass per pair is below $\pi/p^2$. Fill each supported pair to $2\pi W^*_{UV}$ with a fixed smooth unit-integral bump scaled by the missing mass, supported strictly inside one quadrant. Every pant of either system now has area $2\pi$.
+
+\newsect{12}{Reading off two metrics}
+All additions have bounded coefficients and derivatives. The resulting square densities satisfy
+\[
+ \begin{gathered}
+ m_i,l_j\asymp1,\qquad \eta A_iB_j/L\le\rho_e\lesssim L,\\
+ \sum_{e\text{ in }i}\int |\partial_s\rho_e|\,dt\lesssim1/x,\qquad
+ \sum_{e\text{ in }j}\int |\partial_t\rho_e|\,ds\lesssim1/y .   \tag{10}
+ \end{gathered}
+\]
+These follow from (9), the derivative bounds and the finite additions. On fixed $s$-end bands every density is independent of $s$ for all $t$ and the analogous assertion holds near $t$-ends.
+
+Set
+\[
+ S(s)=\int_0^s m_i(v)\,dv,\qquad T(t)=\int_0^t l_j(v)\,dv .
+\]
+Starting at a fixed edge and integrating around a row in its oriented direction, use the period-one angle $\theta$ with element $\rho_e|dt|/m_i$. Define $u$ along columns by $\rho_e|ds|/l_j$. Then
+\[
+ |d\theta\,dS|=|du\,dT|=\rho_e|ds\,dt|.
+\]
+In each square
+\[
+ |\theta_t|=\rho_e/m_i,\quad |u_s|=\rho_e/l_j,\qquad
+ |\theta_s|\lesssim1/x,\quad |u_t|\lesssim1/y .
+\]
+For example the derivative of the integral round the row up to the current point involves the derivatives of all preceding squares and of the normalizing marginal. Both are controlled by (10). On the end bands the corresponding same-variable derivatives $\theta_s,u_t$ vanish.
+
+Use two models on the same topological surface, with length metrics given on the respective cylinders by
+\[
+ \begin{array}{ll}
+ X_0:& x_{a_i}(S)^2d\theta^2+x_{a_i}(S)^{-2}dS^2,\\[2pt]
+ Y_0:& x_{b_j}(T)^2du^2+x_{b_j}(T)^{-2}dT^2.
+ \end{array}                                                  \tag{11}
+\]
+Use the intrinsic gluings at their end graphs. Both have the very same area. Also $x_{a_i}(S)\asymp x$ and $x_{b_j}(T)\asymp y$, by (10).
+
+\newsect{13}{The compact part of each model}
+Near each marked vertex the corner densities equal $\eta(1+1/L)$ on fixed small boxes. Remove equal small corner squares at that vertex with total area $\delta$, for one sufficiently small fixed $\delta>0$. Their sides are bounded above and below since there are two or four corners per vertex. Make these cuts in the joint complex. This gives each pant with $r$ common sides area $2\pi-r\delta$. In the hyperbolic surfaces remove the corresponding common open collars $|c\sinh r'|<\delta$ with $r'$ normal distance. The areas match.
+
+Identify each central band $|S|\le\delta_0$ with its actual collar in $X$ by $S=a_i\sinh r'$ and an angular rotation, the same on both sides. Choose $\delta_0>0$ fixed, small compared with every half-row and half-column height, and small enough for the collars as in Section 1. This identification is isometric. The remaining truncated pants have the same areas in model and surface.
+
+\itemhead{Uniform geometry}
+On the remainder of a half-row of sign $\sigma\in\{-1,1\}$ put
+\[
+ w=m_i(\sigma),\quad H=|S(\sigma)|,\qquad
+ \xi=w\theta\bmod w,\qquad \nu=(H-\sigma S)/w .
+\]
+This is a flat comparison cylinder of circumference $w$ and height $(H-\delta_0)/w$, both comparable to one. It has the exact area and uniformly comparable metric. At $\nu=0$ corresponding intervals have the same length element $\rho_e(\sigma,t)|dt|$. Thus their gluing is an isometry. It concatenates over each entire edge of Section 9, in the required order on its two banks. The whole edge has length at least $\eta\int v_0$ by the paired bump and at most a circumference, regardless of subdivisions.
+
+Only the whole edges matter. At a marked corner the removed little box is a flat rectangle in these coordinates, with side lengths the box side and that side times the corner density. Choose $\delta$ so small that whole edges retain positive lower bounds. All heights, widths and surviving edge lengths now range in fixed compact intervals of positive numbers. Use exactly the same procedure for the column model in $Y$.
+
+\newsect{14}{An area comparison on a compact family}
+The flat model parts have bounded combinatorics with the spacings in Section 13. At an interior or boundary vertex smooth a sector of angle $\alpha$ by
+\[
+        (r,\phi)\longmapsto
+           \left(\sqrt{\alpha/\beta}\,r,(\beta/\alpha)\phi\right),
+ \qquad \beta=2\pi\ \text{or}\ \pi
+\]
+respectively. This preserves area and has bounded distortion since the angles lie in a finite set. The sectors have fixed positive room by the edge bounds.
+
+To see compactness, take a sequence with fixed reduced combinatorics and convergent dimensions. Map the limit cylinders to nearby ones by product maps. Match interval lengths by integrating one plus a small multiple of a smooth interior bump per interval, using the same bump on both banks with possible reversal. Match vertical dimensions similarly at the notch depths and total heights. Distinct notch depths have fixed separation since they depend only on the number of corners and the common box density. Thus the maps are translations near corresponding endpoints and isometries near sector tips. The area forms converge smoothly in these charts. Angular origins are parameters modulo one.
+
+The hyperbolic truncated pants also range over a compact smooth family. This is the usual compactness for bounded pants with cusps truncated by fixed small horocycles. In the hexagon formula of Section 6 subtract from each seam the two radii $\arsh(c/a)$ for its incident lengths $a$ and chosen area cutoffs $c$. Remaining lengths extend to zero cuff lengths with positive limits for small cutoffs. Each truncated half-end has length $\sqrt{a^2+c^2}/2$ and curvature $c/\sqrt{a^2+c^2}$, giving the horocycle limits.
+
+Take smooth identifications of corresponding pants, respecting the prescribed angular rotations on the central collar boundaries. Apply the relative Moser argument fixing every boundary. Uniformity follows by extending a limit identification to nearby charts, adjusting the smoothly varying boundary parametrizations in product bands. For a primitive of the difference of area forms, integrate first in the normal direction in boundary strips and cut off. Split the interior remainder into functions of integral zero on coordinate rectangles, transferring integrals with fixed overlap bumps along a spanning tree. Integrate in successive coordinates there. This gives a primitive zero at the boundary with uniform first derivative bounds. Interpolating positive area forms gives uniformly controlled flows and inverses.
+
+\newsect{15}{The markings left to correct}
+We now have uniform area-preserving bi-Lipschitz comparisons $h_X,h_Y$ from the models to the actual parts off the common collars. Graph-free pants use the same compact comparison directly. For topological statements extend across the common cylinders in any compatible way. Then $g_Xh_X^{-1}$ respects the labelled and sided $P$-system. By the classification of pants with freely moving boundary points it is a multitwist up to isotopy. Similarly $g_Yh_Y^{-1}$ is a multitwist about $Q$. The side labels exclude exchanging the two copies of a loop cuff.
+
+\itemhead{A bounded gap before twisting}
+Follow a column core $t=0$ through the row model into $X$. In each row crossing the angle lift stays inside one period by the fixed choice of starting edge. The core misses the removed corners. Between consecutive central collars the two end pieces have bounded length by Section 12, since $|s|\gtrsim\delta_0$ there. Thus their images have bounded length too.
+
+In the plane take a crossed $P$-axis $A$ and on one side the next axis $E$. No recrossing is possible since a lift of $h_Xg_X^{-1}$ transports the original crossing pattern and preserves the system of $P$-axes. The ideal endpoint of the periodic lifted curve is beyond $E$. Up to exit from the $A$-collar the change of $p_A$ is at most one by the angle bound and the isometry there. On the bounded intervening piece projection speed is at most $1/\delta_0$. At entry to the $E$-collar compare with a point on $E$ by going normally inward. At depth $v$ distance from $A$ is at least $\arsh(\delta_0/a_i)+v$, so the projection speed is $O(e^{-v}/\delta_0)$. Finally the interval beyond $E$ projects to length at most one by the translate argument of Section 6. Apply this on both sides. Thus the ideal gap before twisting is bounded.
+
+\itemhead{Reading the integer}
+Normalize a lift of a multitwist to fix the exterior of the twist bands on one adjacent lifted pant. On the other adjacent exterior it is the $q$-th deck translation along $A$, with $q$ the signed exponent there. Both exteriors have ideal points off the ends of $A$, for example ends of other boundary lines approached along equidistant curves. On each ideal interval displacement oscillates by at most one. The signed gap thus changes by $q+O(1)$ independently of the other twists. Since each cuff crosses another and prescribed gaps are at most $K_i+N_0$ or $M_j+N_0$, the required exponents satisfy
+\[
+                    |q_i|\lesssim 1+K_i,\qquad |q'_j|\lesssim1+M_j .
+\]
+
+\newsect{16}{Two shears on the same squares}
+Insert the required integer twists on the models. In a row add $p_i(s)$ to the angle, starting with zero and ending at $q_i$. For $K_i>0$ prescribe
+\[
+          p_i'(s)=q_i\,\frac{\chi_i(s)/x_{a_i}(s)}
+                        {\int_{-1}^1\chi_i(v)/x_{a_i}(v)\,dv}.
+\]
+The denominator is comparable to $1+R_i$. Indeed for a fixed $\tau>0$ with $\tau d_i\le r_i$ the bounds are
+\[
+       2\arsh(\tau\cosh R_i/2)\quad\text{and}\quad
+       2\arsh(\cosh R_i),
+\]
+by the cutoff in Section 10. Such a $\tau$ exists since $a_i\cosh(h_i/4)$ is bounded. In particular even $R_i=0$ leaves a band of width comparable to $a_i$. For $K_i=0$ use a fixed smooth profile with bounded derivative supported in the middle, multiplied by $q_i$. Use the corresponding construction on columns, with angle increment $p_j^*(t)$.
+
+\fig{shear}
+
+The shears are the identity modulo one near the glued graphs and preserve each cylinder area. Write
+\[
+                      \Theta=\theta+p_i(s),\qquad U=u+p_j^*(t).
+\]
+Pulling back the two metrics by their own shears replaces $\theta,u$ by $\Theta,U$ in (11). By Sections 10, 12 and 15,
+\[
+             |\Theta_s|\lesssim A_i/x,\quad |U_t|\lesssim B_j/y,\quad
+             |\Theta_t|=\rho_e/m_i,\quad |U_s|=\rho_e/l_j .    \tag{12}
+\]
+If the two twist maps are $\tau_P,\tau_Q$, use comparisons $H_X=h_X\tau_P$ and $H_Y=h_Y\tau_Q$. Their remaining differences from $g_X,g_Y$ are twists about common curves only.
+
+\newsect{17}{The linear estimate}
+Use the identity of the joint surface to send the sheared row metric to the sheared column metric. On the physical surfaces this gives $H_YH_X^{-1}$. It preserves area. To bound its norm, in one square start with a vector of row norm one. Use (10)--(12) to write
+\[
+ \begin{aligned}
+ |d\Theta|&\lesssim 1/x,\qquad |ds|=|dS|/m_i\lesssim x,\\
+ |dt|&=|d\Theta-\Theta_s ds|/|\Theta_t|
+                  \lesssim \frac{1+x^2|\Theta_s|}{x\rho_e},\\
+ |dT|&=l_j|dt|,\qquad
+ |dU|\le |U_s|\,|ds|+|U_t|\,|dt| .
+ \end{aligned}
+\]
+Hence the column norm is bounded by a constant times
+\[
+ \begin{aligned}
+ xy\rho_e+\frac{(1+x^2|\Theta_s|)(1+y^2|U_t|)}{xy\rho_e}
+ &\lesssim xy\rho_e+\frac{A_iB_j}{\rho_e}\\
+ &\lesssim L .
+ \end{aligned}
+\]
+Indeed $xA_i,yB_j\gtrsim1$. The first term uses the upper bound on $\rho_e$ and the second uses the initial positive density in Section 10. Both metrics have area $\rho_e|ds\,dt|$, so the absolute determinant is one. The inverse has the same norm.
+
+The piecewise estimates pass to the intrinsic length metrics. For instance, use paths made from finitely many segments in the smooth pieces, approximating paths along glued edges from either side. The finite sector charts allow the same approximation at vertices. There is no factor counting the number of squares visited.
+
+The comparisons of Section 14 cost bounded factors in both directions. At the common boundary cuts the actual boundary maps are uniformly bi-Lipschitz for arclength. On the corner boxes the shears vanish modulo one, $\theta_s=u_t=0$, and the density, marginals and metric factors all have fixed positive upper and lower bounds. Graph-free pants use the compact comparison. Thus we can proceed to the common collars with controlled boundary data.
+
+\newsect{18}{Extending a rough circle map}
+Use common collar coordinates $(x,s)$ of Section 1 with $|s|\le\delta$. On either outer band $\delta/2\le |s|\le\delta$ both metrics are uniformly comparable with the flat metric. We need a uniform area-preserving extension of an increasing bi-Lipschitz boundary map to the identity at the opposite edge of a flat cylinder of height $H=\delta/2$.
+
+Choose a lift $p$ of the boundary map with $|p(x)-x|\le2$. For a smooth even probability density $d\mu$ supported at $N\le|t|\le2N$, with $2/N<H/6$, put in mixed variables
+\[
+          X=\int p(x+tY)\,d\mu(t),\qquad
+          y=\int p(x+tY)t^{-1}\,d\mu(t).
+\]
+Evenness gives $y(x,0)=0$. Also $X(x,0)=p(x)$, and the two triangular maps from $(x,Y)$ to $(X,Y)$ and $(x,y)$ descend to the cylinder. They have the same Jacobian $X_x=y_Y$, bounded above and away from zero almost everywhere by the boundary bounds. The other derivatives are bounded. Monotonicity with these bounds gives uniform inverse bounds. Thus the change from $(x,y)$ to $(X,Y)$ preserves area by change of variables.
+
+\fig{boundary}
+
+The graph $y(x,H/3)$ lies within $2/N$ of height $H/3$. The change just described takes the region below this graph to the straight band below $Y=H/3$. At $Y=H/3$ the graph and angular map are uniformly smooth by convolution of the bounded displacement with fixed smooth kernels. Above the graph normalize the remaining vertical coordinate to $[0,1]$. Interpolate the angular lifts linearly to the identity and the target height linearly to $H$. This has uniform smooth bounds and a positive Jacobian bounded below. The remaining areas agree. Use the area correction of Section 14 fixing both boundaries. Reflect both coordinates of height when treating the other end.
+
+\newsect{19}{The twist seen from the whole cylinder}
+Use the identity in area coordinates across $|s|\le\delta/2$ for now. For a common cuff of lengths $a,b$, both $a/b,b/a\le L$ by shortest lengths. Thus this middle map and its inverse cost at most $L$. We have an area-preserving $O(L)$-bi-Lipschitz map $f_0$ differing from $f$ only by common twists. Indeed changing extensions across the annuli with fixed boundary values changes only those exponents.
+
+For any $D$-bi-Lipschitz marking respecting this cuff, lift to the complete cyclic covers. Write $x,u$ for compatible period-one longitudinal coordinates and $r,v$ for normal distances with signs. Put
+\[
+                 w=a\cosh r,\quad z=b\cosh v,\qquad
+                  M=\max(a,b),\quad m=\min(a,b).
+\]
+On the two ideal intervals the map has increasing lifts $U_\pm(x)=\lim_{r\to\pm\infty}u(x,r)$ commuting with unit translation. Define
+\[
+                  T=\int_0^1 (U_+(x)-U_-(x))\,dx .
+\]
+The same integer shift at both ends has no effect. Compatible lifts of homotopic maps stay a bounded distance apart, so $T$ is determined by the marking. Inversion negates $T$ up to at most two since each boundary displacement oscillates by at most one.
+
+Assume $b\ge a$. On $|r|\le R$ we have $|u_r|\le D/b$. Also $z|u_r|\le D\sqrt J$ almost everywhere for the area Jacobian $J$, since the ratio of singular values is at most $D^2$. Write $dA=w\,dx\,dr$, integrating $x$ over one period. By Cauchy--Schwarz,
+\[
+ \begin{aligned}
+ \int_{|r|>R}|u_r|\,dx\,dr
+ &\le D\left(\int J z^{-2}\,dA\right)^{1/2}
+        \left(\int_{|r|>R}w^{-2}\,dA\right)^{1/2}\\
+ &\le D\sqrt{(\pi/b)\,4e^{-R}/a}.
+ \end{aligned}
+\]
+The first integral on the right uses the entire target cylinder by the area formula. Integrate on almost every normal line and pass to the ideal limits. With $R=\log(b/a)$ this gives in either direction
+\[
+                  |T|\lesssim D(1+\log(M/m))/M+1 .
+\]
+
+\newsect{20}{Restoring the last integers}
+The twist about the chosen common cuff needed after $f_0$ has signed exponent $n$ satisfying
+\[
+                    |T(f)-T(f_0)-n|\le 2.
+\]
+In fact represent the difference by disjoint twists on the target. The normalized lift in Section 15 acts on one ideal interval by displacement within one of zero, and on the other by displacement within one of $n$. Evaluate at the two boundary maps for $f_0$. Thus
+\[
+                       |n|\lesssim L(1+\log(M/m))/M,
+\]
+absorbing a constant since $M\le B$.
+
+In the middle band replace the identity by $(x,s)\mapsto(x+q(s),s)$ with $q(-\delta/2)=0$ and
+\[
+ q'(s)=\frac{n}{I x_a(s)x_b(s)},\qquad
+ I=\int_{-\delta/2}^{\delta/2}\frac{ds}{x_a(s)x_b(s)}
+       \gtrsim\frac{1+\log(M/m)}{M}.
+\]
+Indeed integrate up to $\lambda M$ for a fixed $0<\lambda\le1$ with $\lambda B\le\delta/2$, obtaining a lower bound comparable to $\arsh(\lambda M/m)/M$. The shift ends at the integer $n$. The orthonormal matrix has diagonal entries $x_b/x_a$, $x_a/x_b$ and off-diagonal entry $n/I$. Its determinant is one and both norms are $O(L)$.
+
+Do this independently at all common cuffs. The pieces agree on their boundaries and give the required isotopy class, including when every cuff was common. Their length estimates give the global bounds in the intrinsic metrics. Boundaries have zero area and the piecewise area equalities give preservation on all Borel sets.
+
+\itemhead{Provenance}
+The first attempt supplied the complete-cylinder estimate. The third proposed the simultaneous construction. Separate readers checked the twists, rectangles and markings. The argument by translating around a neighbouring boundary, the count of whole edges and the use of Hall's theorem come from these checks. The underlying notes retain a second proof of (4) using the area formula on the plane. No claim about literature status is intended.
+
+\disclosure
+\end{document}
