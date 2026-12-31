@@ -37,7 +37,7 @@ open RamseyGroup (D F Pos reserve reserve_large)
 
 namespace System
 
-variable (s : System)
+variable {r : Plan} (s : System r)
 
 theorem group : AdmitsTopologicalGroupStructure s.G :=
   PolishSpaces.admitsTopologicalGroupStructure_of_addGroup
@@ -120,11 +120,13 @@ theorem spike_tends (i : ℕ) : Tendsto (s.spike i) atTop (𝓝 0) := by
   have hn := (s.accepted α).respects (row i) (.inr (.inr (.inl (mem_range_self i))))
   exact hn.tendsto ht (Eventually.of_forall fun j ↦ mem_range_self j)
 
+variable (s : System reservePlan)
+
 /-- No null sequence meets all the basis rows. -/
 theorem misses {v : ℕ → s.G} (hv : Tendsto v atTop (𝓝 0)) :
     ∃ n, Disjoint (range v) (range (s.spike n)) := by
   obtain ⟨α, hc⟩ := s.control (fun j ↦ (v j).property) (tendsto_subtype_rng.mp hv)
-  obtain ⟨n, hn⟩ := ((s.accepted α).good.controlled hc).misses_row
+  obtain ⟨n, hn⟩ := (Good.controlled (s.accepted α).good hc).misses_row
   refine ⟨n, disjoint_left.mpr ?_⟩
   rintro _ ⟨j, rfl⟩ ⟨k, hk⟩
   exact disjoint_left.mp hn (mem_range_self j) ⟨k, congrArg (fun p : s.G ↦ p.val.1) hk⟩

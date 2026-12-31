@@ -13,7 +13,7 @@ public import TopologyByExample.Spaces.AlphaTwoCompactCharacter
 
 Include, among the sets on which the new character must keep taking nonzero
 values, the unit vectors annihilated by any given finite list of predecessors.
-Each such set meets every row, so it is uncontrolled.
+Each such set contains a tail of every row, so it is uncontrolled.
 
 This file was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
@@ -41,19 +41,31 @@ private def candidates (T : Finset (Iio α)) : Set K :=
 
 variable {A : Set (Set K)}
 
-private theorem uncontrolled (hg : Good A) (hc : ∀ i n, Null (c i) (row n))
+/-- A controlled set omits arbitrarily late units of at least one row. -/
+def Omits (A : Set (Set K)) : Prop :=
+  ∀ P, Controlled A P → ∃ n, ∀ m : ℕ, ∃ j ≥ m, unit (n, j) ∉ P
+
+theorem Good.omits (h : Good A) : Omits A := by
+  intro P hp
+  obtain ⟨n, hn⟩ := (h.controlled hp).misses_row
+  exact ⟨n, fun m ↦ ⟨m, le_rfl, fun he ↦ disjoint_left.mp hn he (mem_range_self m)⟩⟩
+
+private theorem uncontrolled (hg : Omits A) (hc : ∀ i n, Null (c i) (row n))
     (T : Finset (Iio α)) : ¬Controlled A (candidates c T) := by
   intro h
-  obtain ⟨n, hn⟩ := (hg.controlled h).misses_row
+  obtain ⟨n, hn⟩ := hg _ h
   have hi : Injective (fun j : ℕ ↦ (n, j)) := fun _ _ h ↦ (Prod.mk.inj h).2
   have hv (i : Iio α) : ∀ᶠ j in cofinite, c i (unit (n, j)) = 0 := by
     have ht := (hc i n).tendsto (null_units.comp hi.tendsto_cofinite)
       (Eventually.of_forall fun j ↦ mem_range_self j)
     exact ht (show {(0 : F)} ∈ 𝓝 (0 : F) from by rw [nhds_discrete]; exact mem_pure.mpr rfl)
-  obtain ⟨j, hj⟩ := ((eventually_all_finset T).mpr fun i _ ↦ hv i).exists
-  exact disjoint_left.mp hn ⟨(n, j), rfl, hj⟩ (mem_range_self j)
+  have hu := (eventually_all_finset T).mpr fun i _ ↦ hv i
+  rw [Nat.cofinite_eq_atTop] at hu
+  obtain ⟨m, hm⟩ := eventually_atTop.mp hu
+  obtain ⟨j, hj, he⟩ := hn m
+  exact he ⟨(n, j), rfl, hm j hj⟩
 
-theorem choose_fresh (ha : A.Countable) (hg : Good A) (had : Admissible A)
+theorem choose_fresh (ha : A.Countable) (hg : Omits A) (had : Admissible A)
     (hc : ∀ i n, Null (c i) (row n)) (W : Set K) :
     ∃ d : Char, (∀ P ∈ A, Null d P) ∧ (Controlled A W ∨ ¬Null d W) ∧ Fresh c d := by
   classical

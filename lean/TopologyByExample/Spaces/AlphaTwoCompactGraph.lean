@@ -36,7 +36,7 @@ theorem continuous_proj (α : OmegaOne) : Continuous (proj α) :=
 
 namespace System
 
-variable (s : System)
+variable {r : Plan} (s : System r)
 
 /-- The character at each stage. -/
 def χ : Family := fun α ↦ (s.q α).char

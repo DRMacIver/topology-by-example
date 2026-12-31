@@ -67,15 +67,30 @@ private theorem choose_triangle (ha : A.Countable) (hr : range row ⊆ A) (hg : 
   · rwa [insert_eq_of_mem (hr (mem_range_self 0))]
   rwa [insert_eq_of_mem (hr (mem_range_self 0))]
 
-private theorem choose_capture (ha : A.Countable) (hg : Good A) (had : Admissible A) :
-    ∃ P, Good (insert P A) ∧ Admissible (insert P A) ∧ Capture c a P := by
+/-- The invariant on finite unions and any extra selection requirement. -/
+structure Plan where
+  /-- The property required of each finite union of selected sets. -/
+  test : Set K → Prop
+  /-- Additional conditions on the selection at the current ordinal. -/
+  extra : ∀ {α : OmegaOne}, Set (Set K) → (Iio α → Char) → Matrix → Set K → Prop
+
+/-- Every finite subfamily passes the test. -/
+def Plan.fits (r : Plan) (A : Set (Set K)) : Prop := ∀ H ⊆ A, H.Finite → r.test (⋃₀ H)
+
+/-- The reserve plan for the group failing α₂. -/
+def reservePlan : Plan := ⟨Free, Triangle⟩
+
+theorem choose_capture (r : Plan) (had : Admissible A)
+    (fuse : ∀ {v : ℕ → K}, Tendsto v atTop (𝓝 0) →
+      ∃ f : ℕ → ℕ, StrictMono f ∧ r.fits (insert (range (v ∘ f)) A)) :
+    ∃ P, r.fits (insert P A) ∧ Admissible (insert P A) ∧ Capture c a P := by
   have : Countable (Iio α) := (OmegaOne.countable_Iio α).to_subtype
   obtain ⟨p, _, hp⟩ := isCompact_univ.isCountablyCompact.seq_clusterPt
     (fun n ↦ view c (a (0, n))) (Eventually.of_forall fun _ ↦ mem_univ _)
   obtain ⟨t, ht, hp⟩ := hp.tendsto_subseq
   let v := fun j ↦ (a (0, t j)).1 - p.1
   have hv : Tendsto v atTop (𝓝 0) := by simpa [v, view] using hp.fst_nhds.sub_const p.1
-  obtain ⟨f, hf, hgood⟩ := fuse_sequence ha hg hv
+  obtain ⟨f, hf, hgood⟩ := fuse hv
   refine ⟨_, hgood, ?_, t ∘ f, p, ht.comp hf, hp.comp hf.tendsto_atTop, rfl⟩
   rintro P (rfl | hm) d hd
   · exact null_range ((hd.tendsto' 0 0 (map_zero _)).comp (hv.comp hf.tendsto_atTop))
@@ -85,7 +100,7 @@ private theorem choose_capture (ha : A.Countable) (hg : Good A) (had : Admissibl
 structure Node where
   /-- A new character. -/
   char : Char
-  /-- The selected triangle in the first factor. -/
+  /-- The prescription containing the selected triangle in the first factor. -/
   tri : Set K
   /-- The selected sequence of differences in the first factor. -/
   seq : Set K
@@ -94,21 +109,35 @@ structure Node where
 def after (A : Set (Set K)) (n : Node) : Set (Set K) := insert n.seq (insert n.tri A)
 
 /-- Requirements on the output, given the earlier decisions. -/
-structure Accepted (A : Set (Set K)) (c : Iio α → Char) (a : Matrix) (n : Node) : Prop where
-  good : Good (after A n)
+structure Accepted (r : Plan) (A : Set (Set K)) (c : Iio α → Char) (a : Matrix)
+    (n : Node) : Prop where
+  good : r.fits (after A n)
   admissible : Admissible (after A n)
   respects : ∀ P ∈ after A n, Null n.char P
   detect : Controlled (after A n) (target a) ∨ ¬ Null n.char (target a)
   fresh : Fresh c n.char
-  triangle : Triangle A c a n.tri
+  triangle : ∃ P ⊆ n.tri, Triangle A c a P
+  extra : r.extra A c a n.tri
   capture : Capture c a n.seq
+
+/-- The initial rows pass the test and each stage can be carried out. -/
+structure Runnable (r : Plan) : Prop where
+  rows : r.fits (range row)
+  choose : ∀ {α : OmegaOne} (c : Iio α → Char) (a : Matrix) {A : Set (Set K)},
+    A.Countable → range row ⊆ A → r.fits A → Admissible A →
+      (∀ i n, Null (c i) (row n)) → ∃ n, Accepted r A c a n
 
 theorem choose_node (ha : A.Countable) (hr : range row ⊆ A) (hg : Good A) (had : Admissible A)
     (hc : ∀ i n, Null (c i) (row n)) :
-    ∃ n, Accepted A c a n := by
+    ∃ n, Accepted reservePlan A c a n := by
   obtain ⟨Q, hg', hd', ht⟩ := choose_triangle c a ha hr hg had
-  obtain ⟨P, hg'', hd'', hs⟩ := choose_capture c a (ha.insert _) hg' hd'
-  obtain ⟨d, hd, hn, hf⟩ := choose_fresh c ((ha.insert _).insert _) hg'' hd'' hc (target a)
-  exact ⟨⟨d, Q, P⟩, hg'', hd'', hd, hn, hf, ht, hs⟩
+  obtain ⟨P, hg'', hd'', hs⟩ := choose_capture c a reservePlan hd'
+    (fun hv ↦ fuse_sequence (ha.insert _) hg' hv)
+  obtain ⟨d, hd, hn, hf⟩ := choose_fresh c ((ha.insert _).insert _)
+    (Good.omits hg'') hd'' hc (target a)
+  exact ⟨⟨d, Q, P⟩, hg'', hd'', hd, hn, hf, ⟨Q, Subset.rfl, ht⟩, ht, hs⟩
+
+theorem reserve_runs : Runnable reservePlan :=
+  ⟨good_rows, fun c a ↦ choose_node c a⟩
 
 end TopologyByExample.Alpha.CompactRamsey

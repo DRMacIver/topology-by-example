@@ -62,12 +62,15 @@ private theorem earlier_set (q : OmegaOne → Node) {P : Set K}
   obtain ⟨i, hi⟩ := mem_iUnion.mp (hp.resolve_left hn)
   exact ⟨i, hi.elim (fun h ↦ .inr (.inl h)) (fun h ↦ .inl h)⟩
 
-private theorem limit_good (q : OmegaOne → Node) (hg : ∀ β < α, Good (through q β)) :
-    Good (beforeAt q α) := by
+variable {r : Plan}
+
+private theorem limit_good (hr : Runnable r) (q : OmegaOne → Node)
+    (hg : ∀ β < α, r.fits (through q β)) :
+    r.fits (beforeAt q α) := by
   classical
   intro H hh hf
   by_cases h : H ⊆ range row
-  · exact good_rows H h hf
+  · exact hr.rows H h hf
   let T := H \ range row
   have : Fintype T := (show T.Finite from hf.sdiff).fintype
   obtain ⟨P, hp, hn⟩ := not_subset.mp h
@@ -88,50 +91,54 @@ private theorem limit_admissible (q : OmegaOne → Node)
   obtain ⟨i, hi⟩ := earlier_set q hp h
   exact hg _ i.property P hi
 
-private theorem advance (a : Matrix) (s : Iio α → Node) :
-    ∃ n, Good (past s) → Admissible (past s) →
+private theorem advance (hr : Runnable r) (a : Matrix) (s : Iio α → Node) :
+    ∃ n, r.fits (past s) → Admissible (past s) →
       (∀ i m, Null (s i).char (row m)) →
-      Accepted (past s) (fun i ↦ (s i).char) a n := by
-  by_cases h : Good (past s) ∧ Admissible (past s) ∧ ∀ i m, Null (s i).char (row m)
-  · obtain ⟨n, hn⟩ := choose_node (fun i ↦ (s i).char) a (past_countable s)
+      Accepted r (past s) (fun i ↦ (s i).char) a n := by
+  by_cases h : r.fits (past s) ∧ Admissible (past s) ∧ ∀ i m, Null (s i).char (row m)
+  · obtain ⟨n, hn⟩ := hr.choose (fun i ↦ (s i).char) a (past_countable s)
       subset_union_left h.1 h.2.1 h.2.2
     exact ⟨n, fun _ _ _ ↦ hn⟩
   exact ⟨⟨0, ∅, ∅⟩, fun hg ha hc ↦ (h ⟨hg, ha, hc⟩).elim⟩
 
-private def build (b : OmegaOne → Matrix) : OmegaOne → Node :=
-  wellFounded_lt.fix fun α rec ↦ (advance (b α) fun i : Iio α ↦ rec i.val i.property).choose
+private def build (hr : Runnable r) (b : OmegaOne → Matrix) : OmegaOne → Node :=
+  wellFounded_lt.fix fun α rec ↦ (advance hr (b α) fun i : Iio α ↦ rec i.val i.property).choose
 
-private theorem valid (b : OmegaOne → Matrix) (α : OmegaOne) :
-    Accepted (beforeAt (build b) α) (fun i : Iio α ↦ (build b i.val).char) (b α) (build b α) := by
+private theorem valid (hr : Runnable r) (b : OmegaOne → Matrix) (α : OmegaOne) :
+    Accepted r (beforeAt (build hr b) α) (fun i : Iio α ↦ (build hr b i.val).char)
+      (b α) (build hr b α) := by
   induction α using (wellFounded_lt (α := OmegaOne)).induction with
   | h α ih =>
-    have hg := limit_good (α := α) (build b) (fun β h ↦ (ih β h).good)
-    have ha := limit_admissible (α := α) (build b) (fun β h ↦ (ih β h).admissible)
-    let s := fun i : Iio α ↦ build b i.val
-    have he : build b α = (advance (b α) s).choose := by
+    have hg := limit_good (α := α) hr (build hr b) (fun β h ↦ (ih β h).good)
+    have ha := limit_admissible (α := α) (build hr b) (fun β h ↦ (ih β h).admissible)
+    let s := fun i : Iio α ↦ build hr b i.val
+    have he : build hr b α = (advance hr (b α) s).choose := by
       rw [build, WellFounded.fix_eq]
       rfl
     rw [he]
-    exact (advance (b α) s).choose_spec hg ha fun i m ↦
+    exact (advance hr (b α) s).choose_spec hg ha fun i m ↦
       (ih _ i.property).respects (row m) (.inr (.inr (.inl (mem_range_self m))))
 
 /-- A completed run through the book of matrices. -/
-structure System where
+structure System (r : Plan) where
   /-- The schedule. -/
   b : OmegaOne → Matrix
   /-- The decisions. -/
   q : OmegaOne → Node
   book : Book b
-  accepted : ∀ α, Accepted (beforeAt q α) (fun i : Iio α ↦ (q i.val).char) (b α) (q α)
+  accepted : ∀ α, Accepted r (beforeAt q α) (fun i : Iio α ↦ (q i.val).char) (b α) (q α)
 
 open Cardinal
 
-theorem exists_system (hCH : (𝔠 : Cardinal.{0}) = ℵ₁) : Nonempty System :=
+theorem exists_run (hr : Runnable r) (hCH : (𝔠 : Cardinal.{0}) = ℵ₁) : Nonempty (System r) :=
   let b := (book hCH).choose
-  ⟨⟨b, build b, (book hCH).choose_spec, valid b⟩⟩
+  ⟨⟨b, build hr b, (book hCH).choose_spec, valid hr b⟩⟩
+
+theorem exists_system (hCH : (𝔠 : Cardinal.{0}) = ℵ₁) : Nonempty (System reservePlan) :=
+  exists_run reserve_runs hCH
 
 /-- The construction under CH. -/
-def system (hCH : (𝔠 : Cardinal.{0}) = ℵ₁) : System :=
+def system (hCH : (𝔠 : Cardinal.{0}) = ℵ₁) : System reservePlan :=
   Classical.choice (exists_system hCH)
 
 end TopologyByExample.Alpha.CompactRamsey

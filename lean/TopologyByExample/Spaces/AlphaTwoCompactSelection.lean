@@ -34,7 +34,7 @@ theorem Controlled.mono {A B : Set (Set K)} {T : Set K} (h : Controlled A T) (hs
 
 namespace System
 
-variable (s : System)
+variable {r : Plan} (s : System r)
 
 /-- Every sequence has a convergent subsequence. -/
 theorem seq_compact : SeqCompactSpace s.G := by
@@ -75,17 +75,18 @@ private theorem triangle_aux {a : Matrix} (ha : ∀ i, a i ∈ s.G)
   have hc (i) : Controlled (beforeAt s.q α) (range fun j ↦ (s.b α (i, j)).1) := by
     simp_rw [he.first]
     exact (hb i).mono (earlier s.q (hα (β i) (mem_range_self i)))
-  obtain ⟨M, hi, hu, hm⟩ := (s.accepted α).triangle hv hc
+  obtain ⟨P, hp, ht⟩ := (s.accepted α).triangle
+  obtain ⟨M, hi, hu, hm⟩ := ht hv hc
   have hv' : Tendsto (proj α ∘ a) (corners M) (𝓝 0) := by
     exact hu.congr fun i ↦ he.visible i
   simp_rw [he.first] at hm
   refine ⟨M, hi, ?_⟩
   rw [← s.lift_zero α]
   refine s.lift_tendsto he.exact_graph hv' (P := (s.q α).tri) (.inr (.inl rfl)) ?_
-  rw [← hm]
-  have hp : pairs M ∈ corners M := mem_inf_of_right (mem_principal_self _)
-  filter_upwards [hp] with i hi
-  exact ⟨i, hi, (sub_zero _).symm⟩
+  rw [← hm] at hp
+  have hmem : pairs M ∈ corners M := mem_inf_of_right (mem_principal_self _)
+  filter_upwards [hmem] with i hi
+  exact hp ⟨i, hi, (sub_zero _).symm⟩
 
 /-- A triangle of a row-null array converges cofinitely on the selected pairs. -/
 theorem triangle {x : D → s.G} (h : ∀ i, Tendsto (fun j ↦ x (i, j)) atTop (𝓝 0)) :

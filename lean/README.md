@@ -5468,6 +5468,12 @@ Hausdorff sequential space. `Theorems/AlphaCrossedFan` uses this to
 prove countable strong fan tightness of the square and countable
 power in ZFC.
 
+The common graph construction in `Spaces/AlphaTwoCompact*` has a
+second plan in `Spaces/AlphaTwoAdjacent*`. It gives a separable
+sequentially compact Fréchet Boolean group under CH with α₂ but
+without α₁.₅, by selecting columns while retaining witnesses against
+almost containment of infinitely many rows.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

@@ -29,7 +29,7 @@ open RamseyGroup (D F Pos reserve reserve_large)
 
 namespace System
 
-variable (s : System)
+variable {r : Plan} (s : System r)
 
 /-- Every element has order dividing two. -/
 theorem boolean (p : s.G) : p + p = 0 := by

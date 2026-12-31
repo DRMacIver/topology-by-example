@@ -28,7 +28,7 @@ open RamseyGroup (D F Pos reserve reserve_large)
 
 namespace System
 
-variable (s : System)
+variable {r : Plan} (s : System r)
 
 /-- A finite cylinder in the two factors can be met on the graph of a vector
 with finite support. -/
