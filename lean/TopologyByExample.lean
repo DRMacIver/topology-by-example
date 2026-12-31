@@ -7320,6 +7320,11 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.AlphaOneCoverComplete
+public import TopologyByExample.Theorems.AlphaOneCoverNodecReal
+public import TopologyByExample.Theorems.AlphaOneCoverNodecSequence
+public import TopologyByExample.Theorems.AlphaOneCoverNodecType
+public import TopologyByExample.Theorems.AlphaOneCoverSequential
 public import TopologyByExample.Spaces.AlphaTwoSparseGroup
 public import TopologyByExample.Theorems.AlphaTypeOneDelta
 public import TopologyByExample.Theorems.AlphaTypeOneMeta

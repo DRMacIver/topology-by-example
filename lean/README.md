@@ -5325,6 +5325,11 @@ tests from α₄ in pointwise countable type.
 but fail α₁.₅. `Theorems/AlphaTwoRamseyTargets` compares Ramsey selection and
 α₄ across pointwise function spaces.
 
+The `Theorems/AlphaOneCover` modules extend the one-point compactification
+criteria to radiality, tightness and countable covers. They also give
+Fréchet selection in sequential nodec spaces under R₀ or T_D and sequentiality
+in nodec k₁-spaces under R₁ or k₁-Hausdorffness.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
