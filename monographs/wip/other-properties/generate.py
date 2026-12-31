@@ -90,6 +90,8 @@ OP_DISPLAY = {
     "private-extension": r"P",
     "cofinite-layer": r"L",
     "kolmogorov-quotient": r"\mathrm{KQ}",
+    "half-interval-extension": r"(-)\cup(0,1]",
+    "sierpinski-join": r"\triangleleft",
 }
 
 AXIOM_SHORT = {
@@ -201,6 +203,10 @@ def format_recipe_tex(rec: str, space_names: dict[str, str]) -> str:
         return f"({rendered[0]} $\\times$ {rendered[1]})"
     if op == "wedge":
         return f"({rendered[0]} $\\vee$ {rendered[1]})"
+    if op == "sierpinski-join":
+        return f"({rendered[0]} $\\triangleleft$ {rendered[1]})"
+    if op == "half-interval-extension":
+        return f"({rendered[0]} $\\cup\\,(0, 1]$)"
     if op == "countable-power":
         return f"({rendered[0]})$^{{\\omega}}$"
     op_sym = OP_DISPLAY.get(op, tex_escape(op))
@@ -358,6 +364,8 @@ def generate_operator_table(c, m) -> str:
         "open-extension": "Open extension $X^{\\triangledown}$; always compact and sequentially compact",
         "closed-extension": "Closed extension $X^+$; always separable; preserves and reflects the other 7 new properties",
         "countable-power": "Countable Cartesian power $X^{\\omega}$; destroys $\\mathrm{WLC}$ on non-compact factors",
+        "half-interval-extension": "Half-interval extension $X \\cup (0,1]$; adds a dense open $(0,1]$ ray making the space separable and locally (path-)connected",
+        "sierpinski-join": "Sierpi\\'nski join $X \\triangleleft Y$; joins closed $X$ and open $Y$, mixing compact/covering properties of $X$ with local/density properties of $Y$",
     }
     lines = [
         "% Auto-generated operator usage table",

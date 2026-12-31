@@ -1,0 +1,22 @@
+---
+name: Sierpiński join
+arity: 2
+lean: "TopologyByExample.SierpinskiJoin {arg1} {arg2}"
+notation: '{arg1} \triangleleft {arg2}'
+phrase: "the Sierpiński join of {arg1} and {arg2}"
+---
+## Definition
+
+The **Sierpiński join** $X \triangleleft Y$ of spaces $X$ and $Y$ is their disjoint union $X \sqcup Y$ equipped with the topology in which a set $W$ is open if and only if $W \cap X$ is open in $X$, $W \cap Y$ is open in $Y$, and whenever $W$ meets $X$ it contains all of $Y$.
+
+The summand $Y$ sits inside $X \triangleleft Y$ as an open subspace, dense when $Y$ is nonempty, and $X$ sits inside $X \triangleleft Y$ as the complementary closed subspace. Every point of $Y$ specialises to every point of $X$, while no point of $X$ specialises to any point of $Y$. Replacing the open point of the Sierpiński space by $Y$ and the closed point by $X$ yields $X \triangleleft Y$. When $X$ is a singleton, $X \triangleleft Y$ is the [open extension](open-extension.md) of $Y$; when $Y$ is a singleton, $X \triangleleft Y$ is the [closed extension](closed-extension.md) of $X$.
+
+## Notes
+
+Unconditionally, $X \triangleleft Y$ is [$T_0$](../theorems/sierpinski-join-t0.md), [first countable](../theorems/sierpinski-join-first-countable.md), [second countable](../theorems/sierpinski-join-second-countable.md), [Alexandrov](../theorems/sierpinski-join-alexandrov.md), [hereditarily connected](../theorems/sierpinski-join-hereditarily-connected.md), [finite](../theorems/sierpinski-join-finite.md) or [countable](../theorems/sierpinski-join-countable.md) if and only if both $X$ and $Y$ are. If $X$ is empty, $X \triangleleft Y$ is homeomorphic to $Y$; if $Y$ is empty, it is homeomorphic to $X$.
+
+When $X$ is nonempty, $X \triangleleft Y$ inherits [compactness](../theorems/sierpinski-join-compact.md), the [Lindelöf property](../theorems/sierpinski-join-lindelof.md), [$\sigma$-compactness](../theorems/sierpinski-join-sigma-compact.md), [countable compactness](../theorems/sierpinski-join-countably-compact.md), [sequential compactness](../theorems/sierpinski-join-sequentially-compact.md), [weak local compactness](../theorems/sierpinski-join-weakly-locally-compact.md), [limit point compactness](../theorems/sierpinski-join-limit-point-compact.md) and [ultraconnectedness](../theorems/sierpinski-join-ultraconnected.md) from $X$, and all of these pass from $X \triangleleft Y$ to $X$. When $Y$ is nonempty, $X \triangleleft Y$ inherits [local connectedness](../theorems/sierpinski-join-locally-connected.md), [local path connectedness](../theorems/sierpinski-join-locally-path-connected.md), [separability](../theorems/sierpinski-join-separable.md), [hyperconnectedness](../theorems/sierpinski-join-hyperconnected.md) and the [Baire property](../theorems/sierpinski-join-baire.md) from $Y$, and all of these pass from $X \triangleleft Y$ to $Y$.
+
+When both $X$ and $Y$ are nonempty, $X \triangleleft Y$ is [path connected](../theorems/sierpinski-join-connected.md) and [strongly connected](../theorems/sierpinski-join-connected.md), fails [$R_0$](../theorems/sierpinski-join-not-r0.md) (and therefore fails $T_1$, $T_2$, Urysohn, regularity, complete regularity, perfect normality, metrizability and total disconnectedness), and fails [zero-dimensionality](../theorems/sierpinski-join-not-zero-dimensional.md). It is [normal](../theorems/sierpinski-join-normal.md) exactly when $X$ is ultraconnected, and [completely normal](../theorems/sierpinski-join-completely-normal.md) exactly when $X$ is hereditarily connected and $Y$ is completely normal. For covering and local compactness properties requiring $Y$ to be covered neatly near $X$, $X \triangleleft Y$ is [paracompact](../theorems/sierpinski-join-paracompact.md) or [locally relatively compact](../theorems/sierpinski-join-locally-relatively-compact.md) exactly when $X$ is compact, and [countably paracompact](../theorems/sierpinski-join-countably-paracompact.md) exactly when $X$ is countably compact.
+
+On homeomorphism groups of $X \triangleleft Y$, every group property reflects along the canonical embeddings of $\operatorname{Homeo}(X)$ and $\operatorname{Homeo}(Y)$ into $\operatorname{Homeo}(X \triangleleft Y)$. Whenever at least one of $X$ and $Y$ is $R_0$, every autohomeomorphism of $X \triangleleft Y$ preserves $X$ and $Y$ setwise, splitting $\operatorname{Homeo}(X \triangleleft Y) \cong \operatorname{Homeo}(X) \times \operatorname{Homeo}(Y)$ as topological groups under the compact-open topology.

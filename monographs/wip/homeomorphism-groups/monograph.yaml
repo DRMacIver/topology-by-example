@@ -21,10 +21,11 @@ summary: >-
   connected compact-open group theorems, Ford's strong local homogeneity
   theorem, the separable T1 CDH-torsion discreteness theorem, strong 2-homogeneity of connected compact metrizable CDH spaces,
   orbit and stabiliser bounds, clopen localisation, and subsingleton collapses---restrict all T0 spaces from
-  8,388,608 truth assignments to 2,944 candidate profiles, while 2,104 verified ZFC
+  8,388,608 truth assignments to 2,954 candidate profiles, while 2,107 verified ZFC
   witnesses spanning finite posets, right-order topologies, the finite-history ray, cofinite and
   cocountable spaces, manifolds, solenoids, zero-dimensional metric spaces, van Mill’s Boolean group,
   rigid dendrite sums, metric bouquets, a Bernstein subgroup of the plane, an additive Jones graph,
-  the Cantor cube, a split Cantor power and products of incomparable Bernstein groups realise
-  every study property both positively and negatively and leave 840 unresolved candidates. Each entails at least one of 74
+  the Cantor cube, a split Cantor power, products of incomparable Bernstein groups, α-topology
+  nowhere-dense deletions, uniform-height cones, and Sierpiński joins realise
+  every study property both positively and negatively and leave 847 unresolved candidates. Each entails at least one of 76
   inclusion-minimal existence questions. All 34 rigid profiles are realised.

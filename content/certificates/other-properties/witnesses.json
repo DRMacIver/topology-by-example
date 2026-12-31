@@ -16296,6 +16296,130 @@
     {
       "pattern": "11111111111111111111111111",
       "recipe": "one-point-space"
+    },
+    {
+      "pattern": "11000000011110001010000111",
+      "recipe": "half-interval-extension(long-ray)"
+    },
+    {
+      "pattern": "11000000011110001010000110",
+      "recipe": "half-interval-extension(vaughan-chain)"
+    },
+    {
+      "pattern": "10000011011100000011001001",
+      "recipe": "sierpinski-join(right-order-reals, network-comb)"
+    },
+    {
+      "pattern": "10000011011100000010000111",
+      "recipe": "sierpinski-join(left-ray-omega-one, network-comb)"
+    },
+    {
+      "pattern": "10000011011000000010000111",
+      "recipe": "sierpinski-join(left-ray-omega-one, arens-fort-space)"
+    },
+    {
+      "pattern": "10000011011100001011001001",
+      "recipe": "sierpinski-join(right-order-reals, omega-one-tail-bernstein)"
+    },
+    {
+      "pattern": "10000011011110000010000111",
+      "recipe": "sierpinski-join(left-ray-omega-one, countable-bouquet-of-circles)"
+    },
+    {
+      "pattern": "11000000000110001010000111",
+      "recipe": "sum(half-interval-extension(long-ray), circle)"
+    },
+    {
+      "pattern": "11000000000110001010000110",
+      "recipe": "sum(half-interval-extension(vaughan-chain), circle)"
+    },
+    {
+      "pattern": "11000000000100001010000111",
+      "recipe": "sum(half-interval-extension(long-ray), cofinite-naturals)"
+    },
+    {
+      "pattern": "11000000010100001010000111",
+      "recipe": "wedge(half-interval-extension(long-ray), cofinite-naturals)"
+    },
+    {
+      "pattern": "11000000010000001010000111",
+      "recipe": "wedge(half-interval-extension(long-ray), modified-telophase)"
+    },
+    {
+      "pattern": "11000000000100001010000110",
+      "recipe": "sum(half-interval-extension(vaughan-chain), cofinite-naturals)"
+    },
+    {
+      "pattern": "11000000011000001010000111",
+      "recipe": "wedge(half-interval-extension(long-ray), closed-infinite-broom)"
+    },
+    {
+      "pattern": "11000000010100001010000110",
+      "recipe": "wedge(half-interval-extension(vaughan-chain), cofinite-naturals)"
+    },
+    {
+      "pattern": "11000000011100001010000111",
+      "recipe": "wedge(half-interval-extension(long-ray), uniform-cone(cofinite-naturals))"
+    },
+    {
+      "pattern": "11000000011100001010000110",
+      "recipe": "wedge(half-interval-extension(vaughan-chain), uniform-cone(cofinite-naturals))"
+    },
+    {
+      "pattern": "10000010010000001010000001",
+      "recipe": "wedge(integer-broom, pinched-cylinder-initial-tower)"
+    },
+    {
+      "pattern": "00001110010000001010000001",
+      "recipe": "indiscrete-double(pinched-cylinder-initial-tower)"
+    },
+    {
+      "pattern": "00001110010000000010000001",
+      "recipe": "indiscrete-double(wedge(chain-gated-beta-fan, rudin-manifold))"
+    },
+    {
+      "pattern": "00001110010100000010000001",
+      "recipe": "indiscrete-double(wedge(chain-gated-continuum, rudin-manifold))"
+    },
+    {
+      "pattern": "00000011011100000011001001",
+      "recipe": "indiscrete-double(sierpinski-join(right-order-reals, network-comb))"
+    },
+    {
+      "pattern": "00001110011110000010000001",
+      "recipe": "indiscrete-double(wedge(continuum-circle-cylinder, rudin-manifold))"
+    },
+    {
+      "pattern": "00000011011100000010000111",
+      "recipe": "indiscrete-double(sierpinski-join(left-ray-omega-one, network-comb))"
+    },
+    {
+      "pattern": "00000010010000001010000001",
+      "recipe": "indiscrete-double(wedge(integer-broom, pinched-cylinder-initial-tower))"
+    },
+    {
+      "pattern": "00000011011000000010000111",
+      "recipe": "indiscrete-double(sierpinski-join(left-ray-omega-one, arens-fort-space))"
+    },
+    {
+      "pattern": "00000011011100001011001001",
+      "recipe": "indiscrete-double(sierpinski-join(right-order-reals, omega-one-tail-bernstein))"
+    },
+    {
+      "pattern": "00001110010100001010000001",
+      "recipe": "indiscrete-double(wedge(punctured-pathless-circle-limit-power, rudin-manifold))"
+    },
+    {
+      "pattern": "00000011011110000010000111",
+      "recipe": "indiscrete-double(sierpinski-join(left-ray-omega-one, countable-bouquet-of-circles))"
+    },
+    {
+      "pattern": "00001110011110001010000001",
+      "recipe": "indiscrete-double(wedge(rudin-manifold, product(closed-half-plane, helly-space)))"
+    },
+    {
+      "pattern": "00001110011100000010000001",
+      "recipe": "indiscrete-double(wedge(wedge(uniform-cone(gated-continuum), real-line), rudin-manifold))"
     }
   ]
 }
