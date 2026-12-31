@@ -5352,6 +5352,11 @@ the original space is a KC $k_1$-space.
 convergence to ordinary sequences in hereditarily paracompact pseudoradial spaces
 of countable tightness under $R_1$ or local Hausdorffness.
 
+`Theorems/AlphaProductsCompact*` gives the strong Fréchet conclusion in countable
+products of Fréchet $\alpha_3$ factors under compactness assumptions. The same
+modules give tests for sequentiality, countable tightness and compact generation
+of products and powers.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
