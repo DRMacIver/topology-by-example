@@ -258,6 +258,33 @@ an open cover by bounded initial segments relative to it with no finite
 subcover, answering TBE-OP-10456. Neither witness is counted as a complete
 ambient assignment.
 
+## Compact bounds under PFA
+
+In a radial $\alpha_4$ space the countable subspaces are strongly
+Fréchet–Urysohn. In a $k$-Menger space under PFA, apply this to a
+countable set approaching a compact set. If no neighbourhood cuts
+out a compactly bounded part of the countable set, the compact trace
+theorem supplies decreasing subsets approaching a common point of the
+compact set but eventually avoiding each compact set. A convergent
+diagonal contradicts this. The ultrafilter test for compact bounds
+gives a single compact enlargement that works for every countable
+set. Every countable intersection of open supersets of this enlargement
+is a neighbourhood of the original compact set. Thus a sequence of
+$k$-covers has a common open $k$-cover refinement. In particular we
+can make single selections.
+
+For a relatively compact sequence in finite dimension with compact point
+closures, consider the limits of its image along each ultrafilter on the
+indices. Each set of limits is nonempty and compact. Keep a minimal
+closed set meeting all these sets for extensions of a countably generated
+free filter. Under PFA, countable spread or countable tightness with
+$\mathfrak c=\aleph_2$ allows successive refinements to force a
+subsequence to converge in a Lindelöf space. The obstruction to
+continuing the refinements indefinitely is the finite bound on the
+number of limits with disjoint point closures. Together with the
+compact trace theorem this gives compact bounds for relatively compact
+sets in the corresponding $k$-Menger spaces.
+
 ## Counting complete assignments
 
 The catalogue snapshot of the all-properties scope records
@@ -293,6 +320,7 @@ principles and their checked model.
 | `600dc512f0` | 231,763,325,496,521,006 | 111,258,706,412,517,836 | 32.4349% |
 | `dced858201` | 230,013,407,596,028,302 | 113,008,624,313,010,540 | 32.9450% |
 | `900313ba11` | 228,004,664,249,617,766 | 115,017,367,659,421,076 | 33.5306% |
+| `cfda5899e4` | 225,694,076,528,719,132 | 117,327,955,380,319,710 | 34.2042% |
 
 For each revision, run the current [counting program](count.py) with
 the repository root of that revision as the working directory. Keep
