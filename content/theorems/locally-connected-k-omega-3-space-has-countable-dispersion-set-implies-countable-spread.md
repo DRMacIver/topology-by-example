@@ -3,8 +3,8 @@ name: 'Locally connected $k_{\omega,3}$-spaces with a countable dispersion set h
 kind: implication
 hypotheses:
   - locally-connected
-  - k-omega-3-space
   - has-countable-dispersion-set
+  - k-omega-3-space
 conclusion: countable-spread
 status: lean
 lean: TopologyByExample.countableSpread_of_locallyConnected_kOmega3_countableDispersionSet

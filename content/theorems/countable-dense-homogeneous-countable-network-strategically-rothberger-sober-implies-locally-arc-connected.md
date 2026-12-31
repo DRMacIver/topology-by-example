@@ -4,12 +4,12 @@ kind: implication
 hypotheses:
   - countable-dense-homogeneous
   - countable-network
-  - strategically-rothberger
   - sober
+  - strategically-rothberger
 conclusion: locally-arc-connected
 status: lean
 lean: TopologyByExample.locallyArcConnected_of_cdh_countableNetwork_strategicallyRothberger_sober
-lean_proof: "@TopologyByExample.locallyArcConnected_of_cdh_countableNetwork_strategicallyRothberger_sober _ _ inferInstance inferInstance inferInstance h3"
+lean_proof: "@TopologyByExample.locallyArcConnected_of_cdh_countableNetwork_strategicallyRothberger_sober _ _ inferInstance inferInstance inferInstance h4"
 ---
 ## Statement
 

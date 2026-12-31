@@ -3,9 +3,9 @@ name: Contractible ω-bounded locally compact locally metrizable spaces are comp
 kind: implication
 hypotheses:
   - contractible
-  - omega-bounded
   - locally-compact
   - locally-metrizable
+  - omega-bounded
 conclusion: compact
 status: lean
 lean: TopologyByExample.compact_of_contractible_omegaBounded_locallyCompact_locallyMetrizable

@@ -3,9 +3,9 @@ name: Well-based countably compact T₁ topological groups have cardinality at m
 kind: implication
 hypotheses:
   - admits-topological-group-structure
-  - well-based
-  - countably-compact
   - t1
+  - countably-compact
+  - well-based
 conclusion: cardinality-at-most-c
 status: lean
 lean: TopologyByExample.cardinal_le_continuum_of_wellBased_countablyCompact_t1_topGroup

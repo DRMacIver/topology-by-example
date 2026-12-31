@@ -3,9 +3,9 @@ name: Connected strongly 2-homogeneous CW-complexes with countable π-character 
 kind: implication
 hypotheses:
   - connected
-  - strongly-2-homogeneous
-  - cw-complex
   - countable-pi-character
+  - cw-complex
+  - strongly-2-homogeneous
 conclusion: topological-manifold-with-boundary
 status: lean
 lean: TopologyByExample.manifold_of_connected_stronglyTwoHomogeneous_cw_countablePiCharacter

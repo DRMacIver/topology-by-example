@@ -3,8 +3,8 @@ name: 'Normal spaces that are locally an $n$-dimensional Euclidean half-space wi
 kind: implication
 hypotheses:
   - normal
-  - locally-n-euclidean-half-space
   - countable-homeomorphism-group
+  - locally-n-euclidean-half-space
 conclusion: discrete
 status: lean
 lean: TopologyByExample.discrete_of_normal_locallyNEuclideanHalfSpace_countableHomeoGroup
@@ -24,10 +24,10 @@ Let $X$ be such a space, and let $n \in \mathbb{N}$ be the common dimension of i
 Choose a half-space chart $e_0$ around $x_0$ mapping an open neighbourhood of $x_0$ homeomorphically onto an open subset of $\mathbb{R}^k \times [0, \infty)$. Choose $r_0>0$ so that the relative ball about $e_0(x_0)$ of radius $r_0$ lies in the chart image. Raising the last coordinate by $r_0/2$ gives an interior point $q_0$ with strictly positive last coordinate. Restricting to a smaller open ball in the $\ell_\infty$-norm about $q_0$ inside both the chart image and the positive half-space and rescaling yields an open subset $U \subseteq X$ and a homeomorphism $e : B(0, 1) \to U$ from the open unit ball in $\mathbb{R}^{k+1}$ (with the $\ell_\infty$-norm) onto $U$.
 
 For each $s \in \mathbb{R}$, set
-$$v(s) = \frac{1}{8} + \frac{1}{16}\cdot\frac{s}{1 + |s|} \in \left(0, \frac{1}{4}\right],$$
-and let $a(s) = (v(s), \dots, v(s)) \in \mathbb{R}^{k+1}$, so $\|a(s)\| \le \frac{1}{4}$. Define $\psi_s : \mathbb{R}^{k+1} \to \mathbb{R}^{k+1}$ by
+$$c(s) = \frac{1}{8} + \frac{1}{16}\cdot\frac{s}{1 + |s|} \in \left(0, \frac{1}{4}\right],$$
+and let $a(s) = (c(s), \dots, c(s)) \in \mathbb{R}^{k+1}$, so $\|a(s)\| \le \frac{1}{4}$. Define $\psi_s : \mathbb{R}^{k+1} \to \mathbb{R}^{k+1}$ by
 $$\psi_s(v) = v + \max\!\left(0, 1 - 2\|v\|\right) a(s).$$
-Since $\|a(s)\| \le \frac{1}{4}$, the map $v \mapsto w - \max(0, 1 - 2\|v\|) a(s)$ is a $\frac{1}{2}$-contraction for every $w \in \mathbb{R}^{k+1}$, so by the Banach fixed-point theorem $\psi_s$ is a bijection of $\mathbb{R}^{k+1}$ satisfying $\psi_s(0) = a(s)$ and $\psi_s(v) = v$ whenever $\|v\| \ge \frac{1}{2}$. Clearly $\psi_s$ is continuous, and if $\psi_s(v_1) = w_1$ and $\psi_s(v_2) = w_2$, then because $v \mapsto \max(0, 1 - 2\|v\|)$ is $2$-Lipschitz and $\|a(s)\| \le \frac{1}{4}$ we have
+Since $\|a(s)\| \le \frac{1}{4}$, the map $v \mapsto w - \max(0, 1 - 2\|v\|) a(s)$ is a $\frac{1}{2}$-contraction for every $w \in \mathbb{R}^{k+1}$, so by the Banach fixed-point theorem $\psi_s$ is a bijection of $\mathbb{R}^{k+1}$ satisfying $\psi_s(0) = a(s)$ and $\psi_s(v) = v$ whenever $\|v\| \ge \frac{1}{2}$. The map $\psi_s$ is continuous. If $\psi_s(v_1) = w_1$ and $\psi_s(v_2) = w_2$, then because $v \mapsto \max(0, 1 - 2\|v\|)$ is $2$-Lipschitz and $\|a(s)\| \le \frac{1}{4}$ we have
 $$\|v_1 - v_2\| \le \|w_1 - w_2\| + 2\|a(s)\|\,\|v_1 - v_2\| \le \|w_1 - w_2\| + \tfrac{1}{2}\|v_1 - v_2\|,$$
 so $\|v_1 - v_2\| \le 2\|w_1 - w_2\|$; hence $\psi_s^{-1}$ is $2$-Lipschitz and $\psi_s$ is a homeomorphism of $\mathbb{R}^{k+1}$. Moreover, $\psi_s$ maps $B(0, 1)$ onto itself: if $\|v\| < \frac{1}{2}$ then $\|\psi_s(v)\| \le \|v\| + \|a(s)\| < \frac{3}{4} < 1$, while $\psi_s(v) = v$ for all $\|v\| \ge \frac{1}{2}$.
 

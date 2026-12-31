@@ -4,8 +4,8 @@ kind: implication
 hypotheses:
   - compact-open-basis
   - locally-metrizable
-  - weakly-locally-contractible
   - homeomorphism-fixed-point-property
+  - weakly-locally-contractible
 conclusion: contractible
 status: lean
 lean: TopologyByExample.contractible_of_prespectral_locallyMetrizable_wlc_hfpp

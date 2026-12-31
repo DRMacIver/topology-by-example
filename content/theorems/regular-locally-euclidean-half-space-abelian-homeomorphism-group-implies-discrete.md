@@ -3,8 +3,8 @@ name: Regular spaces that are locally a Euclidean half-space with an abelian hom
 kind: implication
 hypotheses:
   - regular
-  - locally-euclidean-half-space
   - abelian-homeomorphism-group
+  - locally-euclidean-half-space
 conclusion: discrete
 status: lean
 lean: TopologyByExample.discrete_of_regular_locallyEuclideanHalfSpace_abelianHomeoGroup
