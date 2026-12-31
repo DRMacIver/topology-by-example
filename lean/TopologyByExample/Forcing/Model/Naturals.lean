@@ -17,6 +17,8 @@ is bounded in it.
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
+The facts about the binary alphabet were collected by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -141,5 +143,9 @@ theorem mem_zfNat_two_iff {b : ZFSet.{u}} : b ∈ zfNat.{u} 2 ↔ b = ∅ ∨ b 
   change b ∈ insert (zfNat.{u} 1) (insert (∅ : ZFSet.{u}) ∅) ↔ _
   simp only [ZFSet.mem_insert_iff, ZFSet.notMem_empty, or_false]
   exact or_comm
+
+/-- The two elements of the binary alphabet. -/
+theorem zero_mem_two : (∅ : ZFSet.{u}) ∈ zfNat.{u} 2 :=
+  mem_zfNat_two_iff.mpr (.inl rfl)
 
 end TopologyByExample.Forcing

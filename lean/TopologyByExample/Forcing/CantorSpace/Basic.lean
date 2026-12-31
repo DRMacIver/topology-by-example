@@ -127,10 +127,6 @@ theorem zfNat_subset_of_le {a b : ℕ} (h : a ≤ b) : zfNat.{u} a ⊆ zfNat.{u}
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega a) hx)
   exact zfNat_mem_iff.mpr (Nat.lt_of_lt_of_le (zfNat_mem_iff.mp hx) h)
 
-/-- `∅ ∈ zfNat 2`. -/
-theorem zero_mem_two : (∅ : ZFSet.{u}) ∈ zfNat.{u} 2 :=
-  (zfNat_mem_iff (m := 0) (n := 2)).mpr (by omega)
-
 /-- Every `b ∈ zfNat 2` is either `∅` or `zfNat 1`. -/
 theorem eq_zero_or_one_of_mem_two {b : ZFSet.{u}} (hb : b ∈ zfNat.{u} 2) :
     b = ∅ ∨ b = zfNat.{u} 1 := by

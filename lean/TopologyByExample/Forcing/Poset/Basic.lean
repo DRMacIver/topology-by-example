@@ -49,6 +49,11 @@ structure ForcingPoset (M : Set ZFSet.{u}) [TransitiveModel M] : Type (u + 1) wh
   /-- `one` is above every condition in `P`. -/
   le_one : ∀ p ∈ P, ZFSet.pair p one ∈ le
 
+/-- Density on a specified set with a specified order relation. This form also
+applies to the traces of a poset and a dense set in a smaller model. -/
+def IsDenseRel (P le D : ZFSet.{u}) : Prop :=
+  ∀ p ∈ P, ∃ q ∈ D, ZFSet.pair q p ∈ le
+
 namespace ForcingPoset
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] (poset : ForcingPoset M)

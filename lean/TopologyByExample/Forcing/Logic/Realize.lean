@@ -17,6 +17,8 @@ variables and is compatible with renaming. In a transitive class bounded quantif
 elements of the bound.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+The four-parameter assignment was collected here by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -44,6 +46,17 @@ theorem envCons_comp_liftMap (x : ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) (f : ℕ �
     envCons x ρ ∘ liftMap f = envCons x (ρ ∘ f) := by
   funext n
   cases n <;> rfl
+
+/-- Assign four parameters to variables, repeating the last one at all higher indices. -/
+def env4 (a b c d : ZFSet.{u}) : ℕ → ZFSet.{u} :=
+  envCons a (envCons b (envCons c fun _ ↦ d))
+
+theorem env4_mem {V : Set ZFSet.{u}} {a b c d : ZFSet.{u}}
+    (ha : a ∈ V) (hb : b ∈ V) (hc : c ∈ V) (hd : d ∈ V) : ∀ i, env4 a b c d i ∈ V
+  | 0 => ha
+  | 1 => hb
+  | 2 => hc
+  | _ + 3 => hd
 
 /-- Convert a list of sets into a total assignment, padding unused indices with `∅`. -/
 def envOfList (l : List ZFSet.{u}) : ℕ → ZFSet.{u} :=
