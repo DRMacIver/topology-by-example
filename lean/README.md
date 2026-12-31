@@ -5428,6 +5428,11 @@ In `Theorems/LocalCompactWeight`, the ccc weight bound for compact
 Hausdorff spaces omitting βℕ extends to preregular spaces with compact
 neighbourhoods by passing to the Hausdorff quotient and compactifying.
 
+The `Theorems/AlphaOneKernel*` tests use the Lindelöf property of
+separable closed subsets of collectionwise Hausdorff D-spaces. This
+gives countable neighbourhood bases on countable traces at infinity
+and transfers for all five α-properties.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
