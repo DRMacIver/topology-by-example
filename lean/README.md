@@ -5320,6 +5320,11 @@ selection, sequentiality and the α hierarchy. They include all five α transfer
 for locally relatively compact meta-Lindelöf spaces and compact neighbourhood
 tests from α₄ in pointwise countable type.
 
+`Spaces/AlphaTwoSparseGroup` builds a countable precompact Boolean group under
+𝔭 = 𝔟 whose nonempty countable powers are strictly Fréchet–Urysohn and Ramsey
+but fail α₁.₅. `Theorems/AlphaTwoRamseyTargets` compares Ramsey selection and
+α₄ across pointwise function spaces.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
