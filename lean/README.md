@@ -5417,6 +5417,13 @@ first countability of the one-point compactification. Applications
 include σ-relative compactness, hemicompactness and countable stars
 of open covers.
 
+New applications of the group and fan-tightness criteria appear in
+`Theorems/ChoquetGroupType` and `Theorems/SequentialFanNetwork`.
+Lindelöf strongly Choquet groups have countable type. In a sequential
+space with countable fan tightness a σ-locally finite network and
+meta-Lindelöfness suffice for the Fréchet property under preregularity
+or local Hausdorffness.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
