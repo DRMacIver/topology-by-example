@@ -5576,6 +5576,10 @@ survives adjoining an almost disjoint family. `Spaces/ThreeIdealPoints`
 uses this to separate countable fan tightness from its strong form in
 a compact weak Hausdorff space with α₄ and without α₃.
 
+The closed matrix tests in `Spaces/AlphaProductsNoethMatrixSpace`
+realise, under 𝔱 = 𝔠, the two upper gaps even in countable Noetherian
+hyperconnected Fréchet–Urysohn T₁ spaces.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
