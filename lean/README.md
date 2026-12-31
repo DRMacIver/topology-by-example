@@ -5493,6 +5493,9 @@ points from closed sets and shrink neighbourhoods. They treat countably
 paracompact $R_1$ spaces, compact closures in collectionwise Hausdorff
 spaces, and selection and extension tests at the point at infinity.
 
+`Theorems/AlphaTwoRadialGroup` uses two countable neighbourhood tests to prove
+that every radial topological group is Fréchet–Urysohn or a P-space.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

@@ -7320,6 +7320,7 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.AlphaTwoRadialGroup
 public import TopologyByExample.Theorems.AlphaCwhTypeCounts
 public import TopologyByExample.Theorems.AlphaCwhTypeFan
 public import TopologyByExample.Theorems.AlphaCwhTypeHalf
