@@ -86,6 +86,16 @@ theorem meagre : IsMeagre (univ : Set (Space Y)) := by
   obtain ⟨m, hm, hx⟩ := mem_iUnion₂.mp h
   exact hm.not_ge (hn hx)
 
+/-- The enlargement contains the original space as a closed subspace,
+has the same size and keeps both separation properties. It is meagre
+and satisfies the countable chain condition. -/
+theorem spec [CountableSetsClosed Y] :
+    IsClosedEmbedding (base (Y := Y)) ∧ #(Space Y) = #Y ∧ UltranormalSpace (Space Y) ∧
+      CountableSetsClosed (Space Y) ∧ IsMeagre (univ : Set (Space Y)) ∧
+      ∀ S : Set (Set (Space Y)), (∀ U ∈ S, IsOpen U ∧ U.Nonempty) →
+        S.PairwiseDisjoint id → S.Countable :=
+  ⟨closed_embedding, cardinality, ultranormal, countable_closed, meagre, ccc⟩
+
 /-- Every uncountable ultranormal space with countable sets closed
 embeds as a closed subspace of a meagre ccc space of its own size
 with both separation properties preserved. -/

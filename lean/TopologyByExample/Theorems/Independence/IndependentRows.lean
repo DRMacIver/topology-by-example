@@ -38,7 +38,9 @@ abbrev Row (Y : Type) := Y × Finset Y × Finset (Finset Y) × Finset ℕ
 /-- The underlying set, before choosing any clopen separators. -/
 def Space (Y : Type) := Y ⊕ Row Y
 
+/-- An ordered pair of subsets of the enlarged carrier. -/
 abbrev Pair (Y : Type) := Set (Space Y) × Set (Space Y)
+/-- A column belongs to a pair of sets or to a natural number. -/
 abbrev Column (Y : Type) := Pair Y ⊕ ℕ
 
 variable {Y : Type}
@@ -73,6 +75,7 @@ def code : Pair Y ↪ Set Y := by
   exact ((Cardinal.le_def _ _).mp he).some
 
 open scoped Classical in
+/-- The trace on a finite set of the code of a pair. -/
 def cut (s : Finset Y) (i : Pair Y) := s.filter (· ∈ code i)
 
 open scoped Classical in

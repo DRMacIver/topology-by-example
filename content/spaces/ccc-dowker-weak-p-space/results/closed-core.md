@@ -1,5 +1,5 @@
 ---
-name: A closed copy of the Carvalho–Rodrigues space
+name: The Carvalho–Rodrigues space is a closed subspace
 status: lean
 lean: TopologyByExample.Independence.CccDowker.closed_core
 order: 1

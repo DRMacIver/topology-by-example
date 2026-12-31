@@ -6685,6 +6685,13 @@ sequences in its complement and study self-maps of connected spaces.
   discontinuity of inversion in the compact-open topology, and `CantorPrefix`,
   `DelayPrefix`, `TaggedCompression` and `TaggedInversion` apply it to that space.
   `Spaces/TaggedFurther` records the values for the punctured tagged Corson space.
+- `Theorems/Independence/Envelope*` embeds an uncountable ultranormal space with countable
+  sets closed as a closed subspace of a meagre ccc space of the same size with the same
+  two properties. `IndependentRows` supplies the independent labels, `EnvelopeColumns`
+  and `EnvelopeTopology` select a maximal family of clopen sets, and `EnvelopeSize` and
+  `EnvelopeTags` compute the density and refute extremal disconnectedness.
+  `Spaces/CccDowker` and `Spaces/CccDowkerValues` apply this to the Carvalho–Rodrigues
+  Dowker P-space.
 - `Theorems/Independence/CompactCube` extends maps from compact subspaces of Tychonoff
   spaces and characterises nonscattered Čech-complete spaces by a compact subset of
   countable outer character mapping onto the Hilbert cube.

@@ -1,5 +1,5 @@
 ---
-name: Disjoint open sets whose closures contain the original space
+name: The ultranormal ccc enlargement is not extremally disconnected
 kind: general
 concerns: {properties: [extremally-disconnected, ultranormal, countable-chain-condition]}
 status: lean

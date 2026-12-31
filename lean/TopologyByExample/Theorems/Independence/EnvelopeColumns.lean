@@ -45,6 +45,7 @@ def neg : Column Y → Set (Space Y)
 
 variable [TopologicalSpace Y]
 
+/-- The two prescribed sides are disjoint with closed traces on the original space. -/
 def Valid (i : Column Y) : Prop :=
   Disjoint (pos i) (neg i) ∧ IsClosed (base ⁻¹' pos i) ∧ IsClosed (base ⁻¹' neg i)
 
@@ -91,12 +92,15 @@ theorem neg_subset {i : Column Y} (h : Valid i) : neg i ⊆ (side i)ᶜ := by
   · exact disjoint_left.mp h.1 hm hy
   exact hm.1 hy
 
+/-- The points on the same sides as `x` in finitely many columns. -/
 def cell (x : Space Y) (t : Finset (Column Y)) : Set (Space Y) :=
   {z | ∀ i ∈ t, z ∈ side i ↔ x ∈ side i}
 
 /-- Every occupied cell contains a finite pattern off a small set. -/
 structure Good (F : Set (Column Y)) : Prop where
+  /-- Every column in the family is admissible. -/
   valid : ∀ i ∈ F, Valid i
+  /-- Each cell contains the rows with some finite pattern, up to a small set. -/
   pattern : ∀ (x : Space Y) (t : Finset (Column Y)), (t : Set (Column Y)) ⊆ F →
     ∃ (s : Finset (Column Y)) (p : Column Y → Bool) (H : Set (Row Y)),
       (s : Set (Column Y)) ⊆ F ∧ Few H ∧

@@ -4628,6 +4628,13 @@ public import TopologyByExample.Theorems.Independence.Copies
 public import TopologyByExample.Theorems.Independence.DelayPrefix
 public import TopologyByExample.Theorems.Independence.Deletion
 public import TopologyByExample.Theorems.Independence.DiscreteTrace
+public import TopologyByExample.Theorems.Independence.EnvelopeCategory
+public import TopologyByExample.Theorems.Independence.EnvelopeChainCondition
+public import TopologyByExample.Theorems.Independence.EnvelopeColumns
+public import TopologyByExample.Theorems.Independence.EnvelopeSeparation
+public import TopologyByExample.Theorems.Independence.EnvelopeSize
+public import TopologyByExample.Theorems.Independence.EnvelopeTags
+public import TopologyByExample.Theorems.Independence.EnvelopeTopology
 public import TopologyByExample.Theorems.Independence.EscapingTags
 public import TopologyByExample.Theorems.Independence.FreeSequence
 public import TopologyByExample.Theorems.Independence.FreeSets
@@ -4636,6 +4643,7 @@ public import TopologyByExample.Theorems.Independence.GroupPoints
 public import TopologyByExample.Theorems.Independence.GroupUnit
 public import TopologyByExample.Theorems.Independence.Hull
 public import TopologyByExample.Theorems.Independence.Images
+public import TopologyByExample.Theorems.Independence.IndependentRows
 public import TopologyByExample.Theorems.Independence.InseparableSequence
 public import TopologyByExample.Theorems.Independence.InversionTest
 public import TopologyByExample.Theorems.Independence.Levels

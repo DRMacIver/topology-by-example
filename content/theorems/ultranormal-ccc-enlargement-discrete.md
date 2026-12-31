@@ -1,5 +1,5 @@
 ---
-name: Closed discrete sets in every open subset of the enlargement
+name: Every nonempty open subset of the ultranormal ccc enlargement contains large closed discrete sets
 kind: general
 concerns: {properties: [countable-extent, locally-lindelof, countable-chain-condition]}
 status: lean

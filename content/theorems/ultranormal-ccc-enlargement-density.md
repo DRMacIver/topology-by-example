@@ -1,5 +1,5 @@
 ---
-name: Density of the ultranormal ccc enlargement
+name: The density of the ultranormal ccc enlargement equals its cardinality
 kind: general
 concerns: {properties: [density-at-most-c, countable-chain-condition, countable-sets-closed]}
 status: lean

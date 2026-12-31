@@ -31,6 +31,7 @@ namespace CccEnvelope
 
 variable {Y : Type} [TopologicalSpace Y] [UltranormalSpace Y] [Uncountable Y]
 
+/-- The points whose first numerical tag is `n`. -/
 def firstTag (n : ℕ) : Set (Space Y) :=
   tag n ∩ ⋂ k ∈ Finset.range n, (tag k)ᶜ
 
