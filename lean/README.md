@@ -5290,6 +5290,11 @@ iterated limits while preventing α₂. The two problem files `RamseyBoolean` an
 `RamseyBooleanIdeal` also give the consistency statements for TBE-OP-3291 and
 the counterexample direction of TBE-OP-3294.
 
+The `Theorems/AlphaProducts` modules treat products, wedges and powers. In
+particular, α₁.₅ of the countable power is equivalent to α₁ of the space.
+The matrix constructions in `AlphaProductsLabels` and `AlphaProductsStrongPower`
+separate preservation of Fréchet–Urysohn, α₄ and strong fan tightness in powers.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

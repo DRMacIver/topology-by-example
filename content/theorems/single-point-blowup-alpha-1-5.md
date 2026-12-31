@@ -1,0 +1,23 @@
+---
+name: 'The single-point blow-up and $\alpha_{1.5}$'
+kind: transfer
+operator: single-point-blowup
+rule: iff-all
+property: alpha-1-5
+status: lean
+lean: TopologyByExample.Alpha.half_singlePoint_iff
+---
+## Statement
+
+The [single-point blow-up](../operators/single-point-blowup.md)
+of $X$ has [$\alpha_{1.5}$](../properties/alpha-1-5.md) if and only
+if $X$ does.
+
+## Proof
+
+The original space embeds by the inclusion, so
+[heredity](alpha-properties-hereditary.md) gives one direction.
+For the converse, the construction adds one copy over just
+one point when $X$ is nonempty, and leaves the empty space
+unchanged. Apply the [theorem on adjoining indiscrete copies](alpha-1-5-finite-copies.md).
+$\blacksquare$

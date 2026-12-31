@@ -7320,6 +7320,16 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.AlphaProductsApex
+public import TopologyByExample.Theorems.AlphaProductsBaire
+public import TopologyByExample.Theorems.AlphaProductsBlades
+public import TopologyByExample.Theorems.AlphaProductsCollapse
+public import TopologyByExample.Theorems.AlphaProductsCopies
+public import TopologyByExample.Theorems.AlphaProductsFrechet
+public import TopologyByExample.Theorems.AlphaProductsInterval
+public import TopologyByExample.Theorems.AlphaProductsLabels
+public import TopologyByExample.Theorems.AlphaProductsTestSpace
+public import TopologyByExample.Theorems.AlphaProductsStrongPower
 public import TopologyByExample.Spaces.AlphaTwoGroup
 public import TopologyByExample.Spaces.AlphaTwoLeadingHalf
 public import TopologyByExample.Spaces.AlphaTwoLeadingSlice
