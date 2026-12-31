@@ -90,7 +90,7 @@ theorem finiteMatchIn_extension (M : CTM.{u}) {κ : ZFSet.{u}} (hκ : κ ∈ M.c
         (up (trans ho (zfNat_mem_omega 1)))))
   refine ⟨_, sep_mem_of_definable hd (up hαM), fun ξ hξ ↦ ?_⟩
   obtain ⟨r, hr, k, hk, v, hv, ⟨a, haP, haH, hra⟩, hm⟩ :=
-    meets_of_cofinal hG (decides_def M P hαM hV hH hj (trans hαM hξ)) fun p hp ↦
+    hG.meets_of_refinements (decides_def M P hαM hV hH hj (trans hαM hξ)) fun p hp ↦
       exists_decides M hκ hG hμM hαμ hji hjγ hb hhit hFi hRS hξ hp
   have hdk := ZFSet.pair_mem_prod.mpr ⟨hξ, hk⟩
   have hcode := (hFi _ _ hdk hv).mp ((hhit _ (ZFSet.pair_mem_prod.mpr ⟨hdk, hv⟩)).mpr

@@ -98,7 +98,7 @@ theorem earlier_empty (hm : Merging D.T) (N : Model V θ K) (hp : S.Prepared K)
   obtain ⟨hs, hs'⟩ := ZFSet.mem_sep.mp (D.change_level hm (S.node hα) hw (ho.isTransitive _ ha))
   obtain ⟨d, hdt, hdd, hds⟩ := TreePoset.exists_restrict D.souslin hs (ZFSet.mem_inter.mp hu).2
     (by rw [hs']; exact ho.isTransitive _ hu)
-  have hbd := TreePoset.subset_of_dom (TreePoset.tree_isFunction D.souslin hs)
+  have hbd := subset_of_dom_subset (TreePoset.tree_isFunction D.souslin hs)
     (prefix_sub _ _) hds (by
       rw [(ZFSet.mem_sep.mp (S.node hα)).2, hdd]
       exact fun _ h ↦ ZFSet.mem_union.mpr (.inl h))

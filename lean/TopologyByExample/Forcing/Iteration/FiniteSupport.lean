@@ -13,6 +13,7 @@ public import TopologyByExample.Forcing.Iteration.FiniteSupport.Generic
 public import TopologyByExample.Forcing.MartinAxiom.Statement
 public import TopologyByExample.Forcing.Model.ChoiceRecursion
 public import TopologyByExample.Forcing.Preservation.NiceNames
+import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Iteration.FiniteSupport.Bookkeeping
 import TopologyByExample.Forcing.Iteration.Listing
 
@@ -35,6 +36,8 @@ nothing.
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
+The general lemmas from `FSRandom` were consolidated by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -121,6 +124,13 @@ theorem hasInjectionIn_fsDomain_aleph1 {α : ZFSet.{u}} (hα : α ∈ aleph2In M
   hasInjectionIn_finPartialFunsIn (TransitiveModel.trans aleph2In_mem hα) aleph1In_mem aleph1In_mem
     isCardinalIn_aleph1In omega_subset_aleph1In
     (hasInjectionIn_of_mem_cardSuccIn aleph1In_mem hα) (hasInjectionIn_refl aleph1In_mem)
+
+/-- Under CH there are at most `ℵ₁` countable sets of conditions at any stage below `ω₂`. -/
+theorem hasInjectionIn_cntSubsets_fsDomain_aleph1 (hCH : CHIn M) {α : ZFSet.{u}}
+    (hα2 : α ∈ aleph2In M) :
+    HasInjectionIn M (cntSubsetsIn M (fsDomain M α)) (aleph1In M) :=
+  size_countable_subsets 0 hCH (fsDomain_mem (TransitiveModel.trans aleph2In_mem hα2))
+    (hasInjectionIn_fsDomain_aleph1 hα2)
 
 /-- If there are at most `ℵ₂` functions from `ω₁` to `ω₂`, then a set of size at most `ℵ₂` has at
 most `ℵ₂` countable subsets. -/
@@ -209,6 +219,11 @@ def FSStageGood (M : Set ZFSet.{u}) [TransitiveModel M] (α leα F : ZFSet.{u}) 
 `ω₁`. -/
 def fsFrame (M : Set ZFSet.{u}) [TransitiveModel M] : FSFrame M :=
   .cccPreorders aleph2In_mem isOrdinal_aleph2In
+
+/-- The domain of the iteration is a definable term in the stage index. -/
+theorem defTerm_fsDomain {α : (ℕ → ZFSet.{u}) → ZFSet.{u}} (hα : DefTerm M α) :
+    DefTerm M fun ρ ↦ fsDomain M (α ρ) :=
+  (fsFrame M).defTerm_conds hα
 
 /-- Raw `PureDelta0` form of `FSNameMem` using `dom` membership for `Pα = { p ∈ P₂ | dom p ⊆ α }`:
 env `0=α, 1=leα, 2=F, 3=p, 4=ξ, 5=η, 6=P₂`. -/
@@ -540,6 +555,16 @@ theorem fsIter_le_iff_of_mem {book α β p q : ZFSet.{u}}
     (hβSubα : β ⊆ α) (hp : p ∈ fsDomain M β) (hq : q ∈ fsDomain M β) :
     ZFSet.pair p q ∈ fsIterLe M book α ↔ ZFSet.pair p q ∈ fsIterLe M book β :=
   (fsFrame M).iter_le_iff_of_mem hα hβ hβSubα hp hq
+
+/-- Restricting the final order to functions with domain in `β` gives the order at `β`. -/
+theorem mem_fsIterLe_iff_aleph2 {book β p q : ZFSet.{u}}
+    (hβSub : β ⊆ aleph2In M) (hβM : β ∈ M)
+    (hpβ : p ∈ fsDomain M β) (hqβ : q ∈ fsDomain M β) :
+    ZFSet.pair p q ∈ fsIterLe M book β ↔ ZFSet.pair p q ∈ fsIterLe M book (aleph2In M) := by
+  rw [mem_fsIterLe_iff hβSub hβM, mem_fsIterLe_iff (fun _ h => h) aleph2In_mem]
+  have hp2 := fsDomain_mono hβM aleph2In_mem hβSub hpβ
+  have hq2 := fsDomain_mono hβM aleph2In_mem hβSub hqβ
+  simp only [hpβ, hqβ, hp2, hq2, true_and]
 
 /-- Amalgamation / complete-embedding lemma: if `p ∈ P_α`, `q ∈ P_β` (`β ⊆ α`), and
 `q ≤_β restrict p β`, then `r := q ∪ (p \ restrict p β) ∈ P_α` satisfies `restrict r β = q`,

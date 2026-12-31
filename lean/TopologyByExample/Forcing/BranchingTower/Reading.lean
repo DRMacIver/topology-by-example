@@ -365,7 +365,7 @@ theorem exists_readings (h : Data V θ N B A e Y E p t l D) (hEV : E ∈ V)
       have hdef {k} (hk : k ∈ ZFSet.omega.{u}) (hkF : k ∉ F) (hf : ¬Free e r₁ k) :
           ¬Free e r₂ k := by
         rcases not_free.mp hf with hh | hh
-        · exact not_free.mpr (.inl ((hhas k hk _ empty_mem_zfNat_two).mpr ⟨hh, hkF⟩))
+        · exact not_free.mpr (.inl ((hhas k hk _ zero_mem_two).mpr ⟨hh, hkF⟩))
         · exact not_free.mpr (.inr ((hhas k hk _ zfNat_one_mem_two).mpr ⟨hh, hkF⟩))
       refine ⟨r₂, hr₂N, hr₂, fun _ h ↦ hrp (hr₂r h), hr₂F, fun s hs hsr hsF v' hv' hvs ↦ ?_,
         fun _ ↦ ?_, fun k hkB hkr hkp ↦ ?_⟩
@@ -395,7 +395,7 @@ theorem exists_readings (h : Data V θ N B A e Y E p t l D) (hEV : E ∈ V)
             hf b hb ((hhas _ hkω b hb).mp hh).1
           obtain ⟨h₁, h₀⟩ := hr₁t k hkB hk₁ (hr₀f _ hkω hkF hkf)
           exact ⟨fun h ↦ (hhas _ hkω _ zfNat_one_mem_two).mpr ⟨h₁ h, hkF⟩,
-            fun h ↦ (hhas _ hkω _ empty_mem_zfNat_two).mpr ⟨h₀ h, hkF⟩⟩
+            fun h ↦ (hhas _ hkω _ zero_mem_two).mpr ⟨h₀ h, hkF⟩⟩
         · obtain ⟨h₁, h₀⟩ := hrt k hkB hkf hkp
           exact ⟨fun h ↦ (h₁ h).mono hr₂r, fun h ↦ (h₀ h).mono hr₂r⟩
   obtain ⟨r, hrN, hr, hrp, hrF, hrH, hrl, hrt⟩ := key K (fun _ h ↦ h) hK

@@ -81,8 +81,8 @@ theorem nonemptyRows_pairRows : NonemptyRows (pairRows p) := by
   refine ⟨fun z hz ↦ ?_, fun m hm ↦ ?_⟩
   · obtain ⟨m, hm, i, hi, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hm, hi⟩
-  · obtain ⟨i, hi, h⟩ := hp.exists_code hm empty_mem_zfNat_two
-    exact ⟨i, hi, pair_mem_pairSep.mpr ⟨hm, hi, _, empty_mem_zfNat_two, h⟩⟩
+  · obtain ⟨i, hi, h⟩ := hp.exists_code hm zero_mem_two
+    exact ⟨i, hi, pair_mem_pairSep.mpr ⟨hm, hi, _, zero_mem_two, h⟩⟩
 
 end Coding
 

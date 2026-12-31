@@ -13,23 +13,11 @@ public import TopologyByExample.Forcing.Mathias.Slalom
 public import TopologyByExample.Forcing.Model.Elements
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Order.Interval.Set.Infinite
-import TopologyByExample.Forcing.HigherSouslin.Cardinals
-import TopologyByExample.Forcing.HigherSouslin.Chains
-import TopologyByExample.Forcing.HigherSouslin.Distributive
-import TopologyByExample.Forcing.HigherSouslin.GenericTree
-import TopologyByExample.Forcing.HigherSouslin.LowerBounds
-import TopologyByExample.Forcing.HigherSouslin.Model
-import TopologyByExample.Forcing.HigherSouslin.Poset
-import TopologyByExample.Forcing.HigherSouslin.PosetSize
-import TopologyByExample.Forcing.HigherSouslin.Sealing
-import TopologyByExample.Forcing.HigherSouslin.Sentence
-import TopologyByExample.Forcing.HigherSouslin.Sequences
-import TopologyByExample.Forcing.HigherSouslin.SmallForcing
-import TopologyByExample.Forcing.HigherSouslin.Souslin
 import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.SouslinFree.Countable.Family
 import TopologyByExample.Forcing.SouslinFree.Countable.Preserved
+import TopologyByExample.Forcing.Sequence.Append
 
 /-!
 # Mathias forcing keeps towers
@@ -102,7 +90,7 @@ private theorem definable_into_successor (hτ : τ ∈ N) (hB : B ∈ N) (ht : t
   exact (definable_subst (g := fun ρ ↦ snoc t (ρ 0))
     (((PureDelta0.isSnoc 0 2 1).toDefinablePred.spec ht).of_iff fun _ _ ↦ by
       simp only [envCons_zero, envCons_succ])
-    (fun _ h ↦ extBin_mem ht (h 0)) h1).of_iff fun _ _ ↦ Iff.rfl
+    (fun _ h ↦ snoc_mem_of_mem ht (h 0)) h1).of_iff fun _ _ ↦ Iff.rfl
 
 /-- Below each condition with stem `t` and infinite part in `X`, arbitrarily large numbers outside
 `x` are put into the set named by `τ`. -/

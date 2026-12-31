@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Extend
+public import TopologyByExample.Forcing.Cardinals.Dominating
 import Mathlib.Order.Interval.Finset.Nat
 
 /-!

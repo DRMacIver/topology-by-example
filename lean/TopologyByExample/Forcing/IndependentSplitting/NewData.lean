@@ -110,10 +110,10 @@ theorem exists_club_iff (hd : IsBlocks N d) : ∃ C ∈ N, IsClubIn N C ∧
     (∀ γ ∈ aleph1In N, ∀ n ∈ (insert ZFSet.omega ZFSet.omega : ZFSet.{u}),
       ZFSet.pair (ZFSet.pair γ n) ξ ∈ d → γ ∈ β) ∧
     ∀ n ∈ (insert ZFSet.omega ZFSet.omega : ZFSet.{u}), ∀ η ∈ aleph1In N,
-      ZFSet.pair (ZFSet.pair ξ n) η ∈ d → η ∈ β) (by tvdef) fun ξ hξ ↦ by
+      ZFSet.pair (ZFSet.pair ξ n) η ∈ d → η ∈ β) (by zfdef) fun ξ hξ ↦ by
     have hξN := trans hO hξ
     obtain ⟨α, hα, h1⟩ := Forcing.exists_countable_bound hw1 hcnt
-      (R := fun n η ↦ ZFSet.pair (ZFSet.pair ξ n) η ∈ d) (by tvdef)
+      (R := fun n η ↦ ZFSet.pair (ZFSet.pair ξ n) η ∈ d) (by zfdef)
       fun n hn ↦ ⟨_, hd.place_mem hξ hn, (hd.pair_iff hξ hn).mpr rfl⟩
     have h2 : ∀ n ∈ (insert ZFSet.omega ZFSet.omega : ZFSet.{u}), place d ξ n ∈ α :=
       fun n hn ↦ by
@@ -222,7 +222,7 @@ theorem IsGenExt.cohen_new (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
   obtain ⟨Y, hY, hT⟩ := hX.exists_table hS
   have hYN := hX.subset_model hY
   obtain ⟨C, hC, hCc, hCm⟩ := hd.exists_club
-  obtain ⟨r, hr, hs4⟩ := hX.exists_root hH (Φ := fun p γ ↦ ZFSet.pair p γ ∈ Y) (by tvdef) hS hSs
+  obtain ⟨r, hr, hs4⟩ := hX.exists_root hH (Φ := fun p γ ↦ ZFSet.pair p γ ∈ Y) (by zfdef) hS hSs
     fun γ hγ ↦ (hT.mem_iff γ (h1 ▸ hSs.1 hγ)).mp hγ
   have hrP := hX.subset r hr
   have hconeN : cone (cohen N) (cohenLe N) r ∈ N := (hX.below hr).P_mem
@@ -233,8 +233,8 @@ theorem IsGenExt.cohen_new (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
       (∀ η ∈ γ, ZFSet.pair p η ∉ cohenSupp N r) ∧ ∀ η ∈ γ, ∀ n ∈ ZFSet.omega.{u},
         ZFSet.pair (ZFSet.pair γ η) n ∈ e → ∀ ξ ∈ aleph1In N, ZFSet.pair (ZFSet.pair γ n) ξ ∈ d →
           ∀ i ∈ two, ZFSet.pair ξ i ∈ p → η ∈ F)
-    (sep_mem_of_definable (by tvdef) (inter_mem (sep_mem_of_definable (by tvdef) hO) hC))
-    (by tvdef) fun γ hγ ↦ by
+    (sep_mem_of_definable (by zfdef) (inter_mem (sep_mem_of_definable (by zfdef) hO) hC))
+    (by zfdef) fun γ hγ ↦ by
       obtain ⟨hγ1, p, hp, h2, h3⟩ := ZFSet.mem_sep.mp (ZFSet.mem_inter.mp
         (ZFSet.mem_sep.mp hγ).1).1
       have hpP := (ZFSet.mem_sep.mp hp).1
@@ -258,7 +258,7 @@ theorem IsGenExt.cohen_new (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
         (∀ m ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair δ β) m ∈ e → m ∉ n) → η ∈ F ∨
           ∀ ξ ∈ aleph1In N, ZFSet.pair (ZFSet.pair δ n) ξ ∈ d →
             (δ ∈ s ∧ ZFSet.pair ξ ∅ ∈ q) ∨ (δ ∉ s ∧ ZFSet.pair ξ {∅} ∈ q))
-      (by tvdef) hr (fun β hβ q hq hqr ↦ ?_) fun β hβ q hq hΦ ↦ ?_)⟩
+      (by zfdef) hr (fun β hβ q hq hqr ↦ ?_) fun β hβ q hq hΦ ↦ ?_)⟩
   · have hrq := (pair_mem_cohenLe.mp hqr).2.2
     obtain ⟨α, hα, hαb⟩ :=
       exists_aleph1In_above_finite ((finite_dom_cohen hq).insert β) fun x hx ↦ by

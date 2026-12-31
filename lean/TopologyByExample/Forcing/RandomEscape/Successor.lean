@@ -1,11 +1,12 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
 public import TopologyByExample.Forcing.RandomEscape.SuccessorCovers
+import TopologyByExample.Forcing.FSRandom.StageEvaluation
 
 /-!
 # Carrying a condition through one random stage
@@ -19,6 +20,8 @@ that persists under strengthening and decreasing the answer.
 
 This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model) working under the
 direction of David R. MacIver.
+The common tree measure was applied by Codex (OpenAI's AI model) under the direction of
+Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -39,15 +42,15 @@ def Hits (M : Set ZFSet.{u}) [TransitiveModel M] (le α U : ZFSet.{u})
       ∃ q ∈ fsDomain M α, ZFSet.pair q p ∈ le ∧ ZFSet.pair q r ∈ le ∧ C m k q
 
 private def covered (s e G S : ZFSet.{u}) : ZFSet.{u} :=
-  fsRndCylTree s ∩ ZFSet.sep (fun t ↦ ∃ ξ ∈ S, t ∈ fsRndEffTree e G ξ) rndBinSeqs
+  rndPrefixTree s ∩ ZFSet.sep (fun t ↦ ∃ ξ ∈ S, t ∈ fsRndEffTree e G ξ) rndBinSeqs
 
 private theorem overlap {M : Set ZFSet.{u}} {s e G ξ S : ZFSet.{u}} {n : ℕ}
     (hs : s ∈ rndLevel (zfNat n)) (hf : IsFiniteIn M S)
-    (hp : (3 / 4 : ℝ) * (1 / (2 : ℝ) ^ n) ≤ fsRndMeas (covered s e G {ξ}))
-    (hS : (3 / 4 : ℝ) * (1 / (2 : ℝ) ^ n) ≤ fsRndMeas (covered s e G S)) :
-    ∃ η ∈ S, 0 < fsRndMeas (fsRndEffTree e G ξ ∩ fsRndEffTree e G η) := by
-  have hpos : 0 < fsRndMeas (covered s e G {ξ} ∩ covered s e G S) := by
-    have hge := fsRndMeas_inter_cyl_ge (A := covered s e G {ξ}) (B := covered s e G S) hs
+    (hp : (3 / 4 : ℝ) * (1 / (2 : ℝ) ^ n) ≤ rndMeas (covered s e G {ξ}))
+    (hS : (3 / 4 : ℝ) * (1 / (2 : ℝ) ^ n) ≤ rndMeas (covered s e G S)) :
+    ∃ η ∈ S, 0 < rndMeas (fsRndEffTree e G ξ ∩ fsRndEffTree e G η) := by
+  have hpos : 0 < rndMeas (covered s e G {ξ} ∩ covered s e G S) := by
+    have hge := rndMeas_inter_cyl_ge (A := covered s e G {ξ}) (B := covered s e G S) hs
       (fun _ ht ↦ (ZFSet.mem_inter.mp ht).1) (fun _ ht ↦ (ZFSet.mem_inter.mp ht).1)
     have hhalf : (0 : ℝ) < (1 / 2 : ℝ) * (1 / (2 : ℝ) ^ n) := by positivity
     linarith
@@ -69,11 +72,11 @@ private theorem overlap {M : Set ZFSet.{u}} {s e G ξ S : ZFSet.{u}} {n : ℕ}
     have hca : code a = ζ := apply_eq_of_mem (isFunction_of_isFunc hg.1.1) hjζ
     exact ZFSet.mem_inter.mpr ⟨hp', ZFSet.mem_sep.mpr
       ⟨htb, a, Finset.mem_univ _, hca.symm ▸ hζt⟩⟩
-  obtain ⟨i, _, hi⟩ := exists_pos_fsRndMeas_of_biUnion (Finset.univ : Finset (Fin d))
+  obtain ⟨i, _, hi⟩ := exists_pos_rndMeas_of_biUnion (Finset.univ : Finset (Fin d))
     (fun i ↦ fsRndEffTree e G (code i))
     (fun i _ ↦ (fsRndEffTree_isPrunedTree e G (code i)).1)
     (fsRndEffTree e G ξ) (fsRndEffTree_isPrunedTree e G ξ).1
-    (lt_of_lt_of_le hpos (fsRndMeas_mono hsub))
+    (lt_of_lt_of_le hpos (rndMeas_mono hsub))
   exact ⟨_, hc i, hi⟩
 
 private theorem common_label (M : CTM.{u}) {book β e ξ η : ZFSet.{u}}
@@ -85,7 +88,7 @@ private theorem common_label (M : CTM.{u}) {book β e ξ η : ZFSet.{u}}
     {K : Set ZFSet.{u}}
     (hK : IsGeneric (fsIterPoset M.carrier book hb hbf β (ZFSet.mem_insert_of_mem _ hβ)) K)
     (hpos : let P := fsIterPoset M.carrier book hb hbf β (ZFSet.mem_insert_of_mem _ hβ)
-      0 < fsRndMeas (fsRndEffTree e (genericSet P K) ξ ∩ fsRndEffTree e (genericSet P K) η)) :
+      0 < rndMeas (fsRndEffTree e (genericSet P K) ξ ∩ fsRndEffTree e (genericSet P K) η)) :
     ∃ ζ ∈ aleph1In M.carrier, ∃ v ∈ K,
       FSNameMem (fsDomain M.carrier β) (fsIterLe M.carrier book β) (apply book β) v ζ ξ ∧
       FSNameMem (fsDomain M.carrier β) (fsIterLe M.carrier book β) (apply book β) v ζ η := by
@@ -100,17 +103,11 @@ private theorem common_label (M : CTM.{u}) {book β e ξ η : ZFSet.{u}}
   have htη := fsRndEffTree_mem_ext hN hβM hstage.2.2.1 hη hG
   let T := fsRndEffTree e G ξ ∩ fsRndEffTree e G η
   have ht : rndIsTree T :=
-    ⟨fun _ h ↦ (fsRndEffTree_isPrunedTree _ _ _).1.1 (ZFSet.mem_inter.mp h).1,
-      fun t h d hd hsub ↦ ZFSet.mem_inter.mpr
-        ⟨(fsRndEffTree_isPrunedTree _ _ _).1.2 t (ZFSet.mem_inter.mp h).1 d hd hsub,
-         (fsRndEffTree_isPrunedTree _ _ _).1.2 t (ZFSet.mem_inter.mp h).2 d hd hsub⟩⟩
+    rndIsTree_inter (fsRndEffTree_isPrunedTree _ _ _).1 (fsRndEffTree_isPrunedTree _ _ _).1
   have hm : rndPrune T ∈ N := rndPrune_mem (inter_mem htξ htη)
-  have hμ : 0 < rndMeas T := (fsRndMeas_eq_rndMeas T) ▸ hpos
-  have hp : 0 < fsRndMeas (rndPrune T) := by
-    rw [fsRndMeas_eq_rndMeas, rndMeas_rndPrune ht]
-    exact hμ
+  have hp : 0 < rndMeas (rndPrune T) := (rndMeas_rndPrune ht).symm ▸ hpos
   obtain ⟨ζ, hζ, hz⟩ := (fsRandomStageWith_eval_spec M hb hbf hβ he hstage K hK).2
-    (rndPrune T) hm (rndPrune_isPrunedTree_of_pos ht hμ) hp
+    (rndPrune T) hm (rndPrune_isPrunedTree_of_pos ht hpos) hp
   have hsub : fsRndEffTree e G ζ ⊆ T := by
     change fsRndEffTree e (genericSet P K) ζ ⊆ T
     rw [hz]
@@ -170,12 +167,12 @@ theorem hits_succ (M : CTM.{u}) {book eBook β U : ZFSet.{u}}
   have ht := (fsRndEffTree_isPrunedTree (apply eBook β) (genericSet P K) ξp).1
   have hpos := fsRndEffTree_posMeas (apply eBook β) (genericSet P K) ξp
   obtain ⟨n, s, hs, hd⟩ :=
-    fsRnd_exists_dense_cyl ht hpos (θ := 3 / 4) (by norm_num) (by norm_num)
+    rnd_exists_dense_cyl ht hpos (θ := 3 / 4) (by norm_num) (by norm_num)
   have hSp : ({ξp} : ZFSet) ∈ M.carrier := singleton_mem (trans aleph1In_mem hξp)
   have hSpSub : ({ξp} : ZFSet) ⊆ aleph1In M.carrier :=
     fun _ h ↦ (ZFSet.mem_singleton.mp h) ▸ hξp
   have heq : covered s (apply eBook β) (genericSet P K) {ξp} =
-      fsRndEffTree (apply eBook β) (genericSet P K) ξp ∩ fsRndCylTree s := by
+      fsRndEffTree (apply eBook β) (genericSet P K) ξp ∩ rndPrefixTree s := by
     ext t
     simp only [covered, ZFSet.mem_inter, ZFSet.mem_sep, ZFSet.mem_singleton]
     exact ⟨fun ⟨h₁, _, _, rfl, h₂⟩ ↦ ⟨h₂, h₁⟩, fun ⟨h₂, h₁⟩ ↦ ⟨h₁, ht.1 h₂, ξp, rfl, h₂⟩⟩

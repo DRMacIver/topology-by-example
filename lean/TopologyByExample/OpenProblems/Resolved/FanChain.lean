@@ -149,17 +149,6 @@ theorem flip_one (a : ZFSet.{u}) : flip (ZFSet.pair a (zfNat 1)) = ZFSet.pair a 
   rintro ⟨b, hb⟩
   exact zfNat_one_ne (ZFSet.pair_inj.mp hb).2
 
-theorem mem_two {b : ZFSet.{u}} (hb : b ∈ zfNat.{u} 2) : b = ∅ ∨ b = zfNat 1 := by
-  rcases ZFSet.mem_insert_iff.mp hb with rfl | hb
-  · exact .inr rfl
-  · rcases ZFSet.mem_insert_iff.mp hb with rfl | hb
-    · exact .inl rfl
-    · exact (ZFSet.notMem_empty _ hb).elim
-
-theorem zero_mem_two : (∅ : ZFSet.{u}) ∈ zfNat.{u} 2 := zfNat_mem_iff.mpr (by omega : 0 < 2)
-
-theorem one_mem_two : zfNat.{u} 1 ∈ zfNat.{u} 2 := zfNat_mem_iff.mpr (by omega)
-
 theorem bitOn_pair {S a b b' : ZFSet.{u}} (hb' : b' ∈ zfNat.{u} 2)
     (h : BitOn S (ZFSet.pair a b)) : BitOn S (ZFSet.pair a b') := by
   obtain ⟨ξ, hξ, m, hm, c, _, he⟩ := h
@@ -172,19 +161,21 @@ theorem offBits (lam S : ZFSet.{u}) : Bits (OffBit lam S) flip where
   closed z hz := by
     obtain ⟨hz, ho⟩ := hz
     obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp hz
-    rcases mem_two hb with rfl | rfl
+    rcases mem_zfNat_two_iff.mp hb with rfl | rfl
     · rw [flip_zero]
-      exact ⟨ZFSet.pair_mem_prod.mpr ⟨ha, one_mem_two⟩, fun h ↦ ho (bitOn_pair zero_mem_two h)⟩
+      exact ⟨ZFSet.pair_mem_prod.mpr ⟨ha, zfNat_one_mem_two⟩,
+        fun h ↦ ho (bitOn_pair zero_mem_two h)⟩
     · rw [flip_one]
-      exact ⟨ZFSet.pair_mem_prod.mpr ⟨ha, zero_mem_two⟩, fun h ↦ ho (bitOn_pair one_mem_two h)⟩
+      exact ⟨ZFSet.pair_mem_prod.mpr ⟨ha, zero_mem_two⟩,
+        fun h ↦ ho (bitOn_pair zfNat_one_mem_two h)⟩
   invol z hz := by
     obtain ⟨a, _, b, hb, rfl⟩ := ZFSet.mem_prod.mp hz.1
-    rcases mem_two hb with rfl | rfl
+    rcases mem_zfNat_two_iff.mp hb with rfl | rfl
     · rw [flip_zero, flip_one]
     · rw [flip_one, flip_zero]
   ne z hz he := by
     obtain ⟨a, _, b, hb, rfl⟩ := ZFSet.mem_prod.mp hz.1
-    rcases mem_two hb with rfl | rfl
+    rcases mem_zfNat_two_iff.mp hb with rfl | rfl
     · rw [flip_zero] at he
       exact zfNat_one_ne (ZFSet.pair_inj.mp he).2
     · rw [flip_one] at he
@@ -232,7 +223,8 @@ theorem exists_condition {S : ZFSet.{u}} {T : Finset ZFSet.{u}} (hT : Cond (OffB
     have h₂ := (hs _).mp hc
     have hb' := (ZFSet.pair_mem_prod.mp (hT.1 _ h₁).1).2
     have hc' := (ZFSet.pair_mem_prod.mp (hT.1 _ h₂).1).2
-    rcases mem_two hb' with rfl | rfl <;> rcases mem_two hc' with rfl | rfl
+    rcases mem_zfNat_two_iff.mp hb' with rfl | rfl <;>
+      rcases mem_zfNat_two_iff.mp hc' with rfl | rfl
     · rfl
     · exact (hT.2 _ h₁ (by rwa [flip_zero])).elim
     · exact (hT.2 _ h₁ (by rwa [flip_one])).elim
@@ -248,7 +240,7 @@ theorem exists_finset {S t : ZFSet.{u}} (ht : t ∈ (cohenPoset M lam hl).P) (ho
   have h₁ := (hs _).mpr hz
   have h₂ := (hs _).mpr hz'
   obtain ⟨a, _, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hsub h₁)
-  rcases mem_two hb with rfl | rfl
+  rcases mem_zfNat_two_iff.mp hb with rfl | rfl
   · rw [flip_zero] at h₂
     exact zfNat_one_ne (hf.2 _ _ _ h₂ h₁)
   · rw [flip_one] at h₂

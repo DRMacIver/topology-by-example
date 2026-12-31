@@ -83,14 +83,14 @@ theorem Uses.ccc {Q : ForcingPoset N} (h : Uses N (aleph1In N) Q.P Q.le S)
 /-- A first-order test, so that the iterand can be chosen inside the ground model. -/
 theorem exists_formula : ∃ Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop, PureFormula Φ ∧
     ∀ (N : Set ZFSet.{u}) [TransitiveModel N] (R S W c : ZFSet.{u}),
-      Φ N (Avoid.env R S W (ZFSet.pair Hechler.FS c)) ↔ Uses N c W R S := by
+      Φ N (env4 R S W (ZFSet.pair natSeqs c)) ↔ Uses N c W R S := by
   obtain ⟨Ψ, hp, he⟩ := Hechler.exists_property.{u}
   have ha := Tall.accept_formula.{u}.reindex (fun | 1 => 3 | _ => 0)
   have hf := PureFormula.bex_pair 3 ((ha.and (pureDelta0_pad 2 0 3 4).toPureFormula).or
     (ha.not.and (hp.reindex (fun | 0 => 2 | 1 => 4 | _ => 1))))
   refine ⟨_, hf, fun N _ R S W c ↦ ?_⟩
-  have key : envCons c (envCons Hechler.FS (Avoid.env R S W (ZFSet.pair Hechler.FS c))) ∘
-      (fun | 0 => 2 | 1 => 4 | _ => 1 : ℕ → ℕ) = FSBook.env R W Hechler.FS := by
+  have key : envCons c (envCons natSeqs (env4 R S W (ZFSet.pair natSeqs c))) ∘
+      (fun | 0 => 2 | 1 => 4 | _ => 1 : ℕ → ℕ) = FSBook.env R W natSeqs := by
     funext i
     match i with
     | 0 => rfl
@@ -98,7 +98,7 @@ theorem exists_formula : ∃ Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop
     | _ + 2 => rfl
   constructor
   · rintro ⟨a, b, hab, h⟩
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (show ZFSet.pair Hechler.FS c = ZFSet.pair a b from hab)
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (show ZFSet.pair natSeqs c = ZFSet.pair a b from hab)
     rw [key, he] at h
     exact h
   · intro h

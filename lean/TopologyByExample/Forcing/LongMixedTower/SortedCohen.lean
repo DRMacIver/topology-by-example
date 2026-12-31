@@ -82,7 +82,7 @@ theorem exists_wide_code (S : Setup M) :
   obtain ⟨r, hr, hm⟩ := exists_retraction hW hO
   let c := ZFSet.pairSep (fun ξ p ↦ ∃ i ∈ aleph1In M.carrier,
     ZFSet.pair ξ i ∈ r ∧ ZFSet.pair i p ∈ S.c) (aleph2In M.carrier) (cohen M.carrier)
-  have hc : c ∈ M.carrier := pairSep_mem (by have := S.code.mem; tvdef) hW hP
+  have hc : c ∈ M.carrier := pairSep_mem (by have := S.code.mem; zfdef) hW hP
   have h {ξ p : ZFSet.{u}} (hξ : ξ ∈ aleph2In M.carrier) (hp : p ∈ cohen M.carrier) :
       ZFSet.pair ξ p ∈ c ↔ ZFSet.pair (ret (aleph1In M.carrier) ξ) p ∈ S.c :=
     pair_mem_pairSep.trans ⟨fun ⟨_, _, i, hi, h, h'⟩ ↦ (hm _ hξ _ hi).mp h ▸ h',

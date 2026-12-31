@@ -250,7 +250,7 @@ private theorem exists_contains
     split
     · exact apply_mem_codomain hsf (zfNat_mem_iff.mpr ‹_›)
     · split
-      exacts [zfNat_one_mem_two, empty_mem_zfNat_two]
+      exacts [zfNat_one_mem_two, zero_mem_two]
   have ht {c : ℕ} {b} : ZFSet.pair (zfNat c) b ∈ t ↔ c < L ∧ b = v c := by
     constructor
     · intro h

@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -13,6 +13,7 @@ import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.MixedIteration.Posets
 import TopologyByExample.Forcing.OstaszewskiModels.SouslinOrder
 import TopologyByExample.Forcing.OstaszewskiPreservation.Escape
+import TopologyByExample.Forcing.Poset.Inclusion
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import TopologyByExample.Forcing.SouslinFree.Catch
 
@@ -37,6 +38,8 @@ filter in a model in which the tree is a Souslin tree.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The use of the shared poset constructor was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -73,24 +76,11 @@ private theorem empty_mem_conds : ∅ ∈ conds N S :=
     fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
 
 /-- The poset of finite antichains. -/
-private noncomputable def antichainPoset (hS : S ∈ N) : ForcingPoset N where
-  P := conds N S
-  le := ZFSet.pairSep (fun a b ↦ b ⊆ a) (conds N S) (conds N S)
-  one := ∅
-  P_mem := conds_mem hS
-  le_mem := pairSep_mem (by unfold Definable2; zfdef) (conds_mem hS) (conds_mem hS)
-  one_mem := empty_mem N
-  one_mem_P := empty_mem_conds
-  le_subset := Filling.pairSep_subset
-  le_refl _ h := pair_mem_pairSep.mpr ⟨h, h, fun _ h ↦ h⟩
-  le_trans _ _ _ h h' := by
-    obtain ⟨h₁, -, h₂⟩ := pair_mem_pairSep.mp h
-    obtain ⟨-, h₃, h₄⟩ := pair_mem_pairSep.mp h'
-    exact pair_mem_pairSep.mpr ⟨h₁, h₃, h₄.trans h₂⟩
-  le_one _ h := pair_mem_pairSep.mpr ⟨h, empty_mem_conds, ZFSet.empty_subset _⟩
+private noncomputable def antichainPoset (hS : S ∈ N) : ForcingPoset N :=
+  .ofExtension (conds_mem hS) empty_mem_conds
 
 private theorem le_iff (hS : S ∈ N) {a b : ZFSet.{u}} : (antichainPoset hS).Le a b ↔
-    a ∈ conds N S ∧ b ∈ conds N S ∧ b ⊆ a := pair_mem_pairSep
+    a ∈ conds N S ∧ b ∈ conds N S ∧ b ⊆ a := ForcingPoset.ofExtension_le
 
 /-- Two conditions without related elements are compatible. -/
 private theorem compat (hS : S ∈ N) {a b : ZFSet.{u}} (ha : a ∈ conds N S) (hb : b ∈ conds N S)

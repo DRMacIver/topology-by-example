@@ -55,7 +55,7 @@ the left, and on both sides if `both` holds. -/
 theorem HasPresentations.step (h : B.HasPresentations A)
     (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good β)
     (hk : ForcingModel (B.poset (B.index_lt hβ)) θ K) (hkc : IsCountableIn M.carrier K)
-    (hfs : FS.{u} ∈ K) (htk : B.reading A β ∈ K)
+    (hfs : natSeqs.{u} ∈ K) (htk : B.reading A β ∈ K)
     (hg : IsGeneric (B.poset (B.index_lt hβ)) G) (hh : IsGeneric (B.poset (B.index_lt hβ)) H)
     (hm : ∀ p ∈ K, p ∈ G → p ∈ H) (hi : i ∈ aleph1In M.carrier) (both : Prop)
     (hs : both → ∃ s, HasStem (M.extend _ hg).carrier (val G (B.reading A β)) i s ∧

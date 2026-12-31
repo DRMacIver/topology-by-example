@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -9,7 +9,6 @@ public import Mathlib.Order.Lattice.Nat
 public import TopologyByExample.Forcing.Cardinals.CountableCovers
 public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
-public import TopologyByExample.Forcing.FSRandom.TreeSpec
 public import TopologyByExample.Forcing.FilterMiller.Calculus
 import TopologyByExample.Forcing.Iteration.FiniteSupport
 
@@ -18,11 +17,13 @@ import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 Tools for proofs inside a transitive model: a union of countably many countable sets given by a
 definable relation is countable in the model, so an uncountable set of the model divided by a
-definable relation into pieces numbered by the natural numbers has an uncountable piece. The
-tactic `tvdef` derives definability when sets of the model and natural numbers occur together.
+definable relation into pieces numbered by the natural numbers has an uncountable piece. The rules
+below extend `zfdef` to formulas mixing sets of the model with natural numbers.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The mixed rules for `zfdef` were integrated by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public section
@@ -81,74 +82,42 @@ theorem term_sInf {V : (ℕ → ZFSet.{u}) → ℕ → Prop}
 
 end Definability
 
-/-- Derive definability over a transitive model from the shape of a formula in which sets and
-natural numbers occur. The optional list gives definability results for its relations. -/
-syntax "tvdef" ("[" term,* "]")? : tactic
+/-! ### Coded variables for `zfdef`
 
-open Lean in
+Under a binder the parameters of a supplied lemma may have shifted. For coded terms we
+use the arithmetic and finite-set rules from the calculus for filter Miller forcing.
+The set operations, connectives and ordinary quantifiers use the base tactic.
+-/
+
 macro_rules
-| `(tactic| tvdef) => `(tactic| tvdef [])
-| `(tactic| tvdef [$hs,*]) => do
-  let ts := hs.getElems
-  let alts ← ts.mapM fun h ↦ `(tactic| first
-    | shifted $h
-    | with_reducible apply Definable1.app $h
-    | with_reducible apply Definable2.app $h
-    | with_reducible apply Definable3.app $h
-    | with_reducible apply $h)
-  let user ← alts.foldrM (init := ← `(tactic| fail)) fun a b ↦
-    `(tactic| first | ($a:tactic) | ($b:tactic))
-  `(tactic| (
-    try unfold Definable1
-    try unfold Definable2
-    try unfold Definable3
-    repeat' ((try beta_reduce); first
-      | with_reducible exact DefTerm.var _
-      | with_reducible exact DefTerm.const (by assumption)
-      | with_reducible exact DefTerm.const TransitiveModel.omega_mem
-      | with_reducible exact DefTerm.const aleph1In_mem
-      | with_reducible exact DefTerm.const (ForcingPoset.P_mem _)
-      | with_reducible exact Term.ofDef (.var _)
-      | with_reducible exact FilterMiller.Term.const _
-      | with_reducible exact DefinablePred.prop' _
-      | ($user:tactic)
-      | with_reducible refine DefTerm.pair ?_ ?_
-      | with_reducible refine DefTerm.insert ?_ ?_
-      | with_reducible refine DefTerm.union ?_ ?_
-      | with_reducible exact Definable1.app definable1_isCountableIn (by tvdef)
-      | with_reducible refine FilterMiller.Term.succ ?_
-      | with_reducible refine FilterMiller.Term.add ?_ ?_
-      | with_reducible refine FilterMiller.Term.mul ?_ ?_
-      | with_reducible refine FilterMiller.Term.natPair ?_ ?_
-      | with_reducible refine FilterMiller.Term.finInsert ?_ ?_
-      | with_reducible refine FilterMiller.Term.code ?_
-      | with_reducible refine FilterMiller.Term.fs ?_
-      | with_reducible refine FilterMiller.Term.ofDef ?_
-      | with_reducible refine DefinablePred.mem' ?_ ?_
-      | with_reducible refine DefinablePred.eq' ?_ ?_
-      | with_reducible refine DefinablePred.subset' ?_ ?_
-      | with_reducible refine FilterMiller.Term.finMem ?_ ?_
-      | with_reducible refine FilterMiller.Term.lt ?_ ?_
-      | with_reducible refine FilterMiller.Term.le ?_ ?_
-      | with_reducible refine FilterMiller.Term.eq ?_ ?_
-      | with_reducible refine DefinablePred.not ?_
-      | with_reducible refine DefinablePred.and ?_ ?_
-      | with_reducible refine DefinablePred.or ?_ ?_
-      | with_reducible refine DefinablePred.iff ?_ ?_
-      | with_reducible refine DefinablePred.ex' ?_
-      | with_reducible refine DefinablePred.all' ?_
-      | with_reducible refine DefinablePred.bex' ?_ ?_
-      | with_reducible refine DefinablePred.ball' ?_ ?_
-      | with_reducible refine ex_coded ?_
-      | with_reducible refine all_coded ?_
-      | with_reducible refine DefinablePred.imp ?_ ?_)))
+| `(tactic| zfdef_hint $h) => `(tactic| first | shifted $h | with_reducible apply $h)
+| `(tactic| zfdef_const) => `(tactic| with_reducible first
+    | exact DefTerm.const aleph1In_mem
+    | exact DefTerm.const (ForcingPoset.P_mem _)
+    | exact FilterMiller.Term.ofDef (.var _)
+    | exact FilterMiller.Term.const _
+    | refine Definable1.app definable1_isCountableIn ?_
+    | refine FilterMiller.Term.succ ?_
+    | refine FilterMiller.Term.add ?_ ?_
+    | refine FilterMiller.Term.mul ?_ ?_
+    | refine FilterMiller.Term.natPair ?_ ?_
+    | refine FilterMiller.Term.finInsert ?_ ?_
+    | refine FilterMiller.Term.code ?_
+    | refine FilterMiller.Term.fs ?_
+    | refine FilterMiller.Term.ofDef ?_
+    | refine FilterMiller.Term.finMem ?_ ?_
+    | refine FilterMiller.Term.lt ?_ ?_
+    | refine FilterMiller.Term.le ?_ ?_
+    | refine FilterMiller.Term.eq ?_ ?_
+    | refine ex_coded ?_
+    | refine all_coded ?_)
 
 /-! ### Countable unions and pigeonhole -/
 
 /-- A definable part of a set of the model belongs to the model. -/
 theorem sep_mem₂ {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 M R) {E x : ZFSet.{u}}
     (hE : E ∈ M) (hx : x ∈ M) : ZFSet.sep (R x) E ∈ M :=
-  sep_mem_of_definable (P := R x) (by tvdef [hR]) hE
+  sep_mem_of_definable (P := R x) (by zfdef [hR]) hE
 
 /-- An uncountable set divided into pieces numbered by the natural numbers has an uncountable
 piece. -/
@@ -160,7 +129,7 @@ theorem exists_uncountable_piece {E : ZFSet.{u}} (hE : E ∈ M) (hEu : ¬ IsCoun
   have hm (n : ℕ) : ZFSet.sep (fun x ↦ Q x n) E ∈ M :=
     sep_mem_of_definable (P := fun x ↦ Q x n) (mixed hQ (.var 0) (.const n)) hE
   refine hEu (isCountableIn_of_cover (R := fun n x ↦ Q x (de ℕ n)) omega_mem hE
-    isCountableIn_omega (by tvdef [hQ]) (fun n _ ↦ hno (de ℕ n) (hm _)) fun x hx ↦ ?_)
+    isCountableIn_omega (by zfdef [hQ]) (fun n _ ↦ hno (de ℕ n) (hm _)) fun x hx ↦ ?_)
   obtain ⟨n, hn⟩ := h x hx
   exact ⟨en n, en_mem_omega n, by simpa using hn⟩
 
@@ -170,12 +139,8 @@ theorem infinite_of_uncountable {A : ZFSet.{u}} (hA : A ∈ M) (h : ¬ IsCountab
 
 /-- A finite set of members of a set of the model is a finite set of the model. -/
 theorem exists_finite_mem {A : ZFSet.{u}} (hA : A ∈ M) (S : Finset ZFSet.{u})
-    (hS : ∀ x ∈ S, x ∈ A) : ∃ F ∈ finSubsetsIn M A, ∀ x, x ∈ F ↔ x ∈ S := by
-  refine ⟨ZFSet.sep (· ∈ S) A, finset_image_mem_finSubsetsIn hA S id hS fun z ↦ ?_, fun x ↦ ?_⟩
-  · rw [ZFSet.mem_sep]
-    exact ⟨fun h ↦ ⟨z, h.2, rfl⟩, fun ⟨_, h, he⟩ ↦ he ▸ ⟨hS _ h, h⟩⟩
-  · rw [ZFSet.mem_sep]
-    exact ⟨fun h ↦ h.2, fun h ↦ ⟨hS x h, h⟩⟩
+    (hS : ∀ x ∈ S, x ∈ A) : ∃ F ∈ finSubsetsIn M A, ∀ x, x ∈ F ↔ x ∈ S :=
+  exists_mem_finSubsetsIn hA S.finite_toSet hS
 
 /-- An uncountable set of the model has two different members. -/
 theorem exists_ne_of_uncountable {A : ZFSet.{u}} (hA : A ∈ M) (h : ¬ IsCountableIn M A) :
@@ -189,10 +154,10 @@ theorem exists_countable_infinite {A : ZFSet.{u}} (hA : A ∈ M) (h : ¬ IsCount
   obtain ⟨f, hf, hff, hi⟩ := hasInjectionIn_aleph1_of_not_isCountableIn hA h
   have hfn := isFunction_of_isFunc hff
   have hA₀ : ZFSet.sep (fun x ↦ ∃ n ∈ (ZFSet.omega : ZFSet.{u}), ZFSet.pair n x ∈ f) A ∈ M :=
-    sep_mem_of_definable (by tvdef) hA
+    sep_mem_of_definable (by zfdef) hA
   refine ⟨_, hA₀, ZFSet.sep_subset, ?_, ?_⟩
   · exact isCountableIn_of_injective (R := fun n x ↦ ZFSet.pair n x ∈ f) hA₀ omega_mem
-      isCountableIn_omega (by tvdef) (fun x hx ↦ (ZFSet.mem_sep.mp hx).2)
+      isCountableIn_omega (by zfdef) (fun x hx ↦ (ZFSet.mem_sep.mp hx).2)
       fun n _ x _ y _ h1 h2 ↦ hfn.2 n x y h1 h2
   · have hn (n : ℕ) : zfNat.{u} n ∈ aleph1In M := omega_subset_aleph1In (zfNat_mem_omega n)
     have hp (n : ℕ) := pair_apply_mem hfn ((dom_eq_of_isFunc hff).symm ▸ hn n)

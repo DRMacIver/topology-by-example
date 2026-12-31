@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -23,6 +23,8 @@ Martin's axiom at `ℵ₁` if each name for a poset is used at arbitrarily late 
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
+The density conclusion for the canonical stage filter was moved here by Codex
+(OpenAI's AI model) working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -131,5 +133,32 @@ theorem fsIter_satisfies_MA_aleph1 (M : CTM.{u})
       (ZFSet.mem_insert _ _)) hG).carrier :=
   FSFrame.cccPreorders_martinAxiomAleph1In hBookM aleph2In_mem isOrdinal_aleph2In hBookFunc
     long_fsFrame hBookHit hG
+
+/-- Exact density-meeting lemma for the canonical stage-`α` filter
+`H := { ξ ∈ ω₁^M | ∃ p ∈ genericSet P₂ G, (α, ξ) ∈ p }`. -/
+theorem fsIter_stage_H_meets_dense (M : CTM.{u}) {book α : ZFSet.{u}}
+    (hBookM : book ∈ M.carrier)
+    (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
+    (hα2 : α ∈ aleph2In M.carrier)
+    (hGood : FSStageGood M.carrier α (fsIterLe M.carrier book α) (apply book α))
+    {G : Set ZFSet.{u}}
+    (hG : IsGeneric (fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier)
+      (ZFSet.mem_insert _ _)) G) :
+    let hω2Ins : aleph2In M.carrier ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
+      ZFSet.mem_insert _ _
+    let P₂ := fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier) hω2Ins
+    let hαIns : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
+      ZFSet.mem_insert_of_mem _ hα2
+    let Pα := fsIterPoset M.carrier book hBookM hBookFunc α hαIns
+    let Gα : Set ZFSet.{u} := { p | p ∈ G ∧ p ∈ fsDomain M.carrier α }
+    let Rα := fsEvalRel M.carrier (apply book α) (genericSet Pα Gα)
+    let H := ZFSet.sep (fun ξ => ∃ p ∈ genericSet P₂ G, ZFSet.pair α ξ ∈ p) (aleph1In M.carrier)
+    ∀ D ∈ (M.extend Pα (fsIter_generic_restrict hBookM hBookFunc hω2Ins hαIns
+        (fun _ hγ => isOrdinal_aleph2In.isTransitive _ hα2 hγ) hG)).carrier,
+      (∀ ξ ∈ aleph1In M.carrier, ∃ η ∈ D, η ∈ aleph1In M.carrier ∧ ZFSet.pair η ξ ∈ Rα) →
+      ∃ ξ ∈ H, ξ ∈ D := by
+  intro hω2Ins _ _ _ _ _ _
+  exact ((fsFrame M.carrier).stage_filter (hb := hBookM) (hbf := hBookFunc) hα2 hω2Ins hα2 hGood hG
+    _).2.2.2.2.2
 
 end TopologyByExample.Forcing

@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.Combinatorics.Club
 public import TopologyByExample.Forcing.Combinatorics.InfiniteSets
 public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.PPoint.Basic
-import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Definability.Choice
 
 /-!
 # A P-point from an almost-decreasing deciding chain

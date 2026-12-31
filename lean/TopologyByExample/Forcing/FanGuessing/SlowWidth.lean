@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.Forcing.FanGuessing.Internal
 public import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.CreatureQSet.Primitive

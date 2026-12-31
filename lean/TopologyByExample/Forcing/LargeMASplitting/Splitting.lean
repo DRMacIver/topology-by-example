@@ -14,7 +14,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 
 We say that `𝔰 ≤ ℵ₂` if there is a splitting family of size at most `ℵ₂`
 (`SplittingNumberLeAleph2In`). Consider the finite-support iteration of length `ℵ_{ω+1}` of
-`TopologyByExample.Forcing.Examples.LargeMAModel`, which adds Cohen reals at certain stages. If an
+`Forcing.MartinAxiom.LargeContinuum`, which adds Cohen reals at certain stages. If an
 infinite set `x` of the extension is not split by the real added at `ξ`, some condition forces that
 a tail of `x` avoids that real or its complement (`exists_good`). By `narrow` this happens for at
 most `ℵ₁` stages `ξ` for each tail, hence for at most `ℵ₁` stages altogether (`smallIn_tails`).

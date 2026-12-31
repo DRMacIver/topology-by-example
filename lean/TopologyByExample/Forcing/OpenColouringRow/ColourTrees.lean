@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.OpenColouringRow.ColourPair
 public import TopologyByExample.Forcing.ProperForcingAxiom.Statement
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.Cardinals.Finite
+import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
 import TopologyByExample.Forcing.OpenColouringRow.SquareChains
 import TopologyByExample.Forcing.PartitionForcing.Definability
 

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Computability.Primrec.Basic
+public import TopologyByExample.Forcing.Model.ChoiceRecursion
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.Model.Naturals

@@ -26,7 +26,7 @@ finite observation certifying a value. A further club ensures all entries
 used below α have their graph codes below α. Intersect the two clubs
 with the specified stationary set and any test club.
 
-The Lean proof uses `meets_of_cofinal` to reduce density to conditions
+The Lean proof uses `IsGeneric.meets_of_refinements` to reduce density to conditions
 in the generic filter. The existing conditional result is in
 `Spaces/PoolExample`. The new application is in `Spaces/PoolRothberger`.
 See [the proof map](../../../lean/TopologyByExample/Forcing/MODELS.md#escape-from-partial-rules)

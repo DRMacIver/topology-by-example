@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.RandomTreeIteration.Copy
-import TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.Iteration.CaptureFamilies
 import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.RandomTreeIteration.Runs
@@ -47,7 +47,7 @@ theorem levels_mem {J : ZFSet.{u}} (hJ : J ∈ N) : levels J ∈ N := by
 
 /-- No narrow set of the model contains `E`. -/
 @[expose] def Rich (N : Set ZFSet.{u}) (L : ZFSet.{u}) (E : ZFSet.{u} → Prop) : Prop :=
-  ∀ Y ∈ N, IsNarrow ZFSet.omega FS L Y → ∃ k ∈ ZFSet.omega.{u}, k ∉ Y ∧ E k
+  ∀ Y ∈ N, IsNarrow ZFSet.omega natSeqs L Y → ∃ k ∈ ZFSet.omega.{u}, k ∉ Y ∧ E k
 
 omit [TransitiveModel N] in
 private theorem Rich.mono {E E' : ZFSet.{u} → Prop} (h : Rich N L E)
@@ -73,8 +73,8 @@ private theorem NLe.step {k : ZFSet.{u}} (hk : k ∉ Y) : NLe ZFSet.omega (snoc 
 omit [TransitiveModel N] in
 /-- A sequence has extensions of any length. -/
 private theorem exists_longer (h : Rich N L fun _ ↦ True) (hY : Y ∈ N)
-    (hY' : IsNarrow ZFSet.omega FS L Y) (hs : s ∈ FS.{u}) (m : ℕ) :
-    ∃ t ∈ FS.{u}, NLe ZFSet.omega t Y s Y ∧ zfNat.{u} m ⊆ dom t := by
+    (hY' : IsNarrow ZFSet.omega natSeqs L Y) (hs : s ∈ natSeqs.{u}) (m : ℕ) :
+    ∃ t ∈ natSeqs.{u}, NLe ZFSet.omega t Y s Y ∧ zfNat.{u} m ⊆ dom t := by
   induction m with
   | zero => exact ⟨s, hs, .refl, fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
   | succ m ih =>
@@ -94,9 +94,10 @@ private theorem exists_longer (h : Rich N L fun _ ↦ True) (hY : Y ∈ N)
 omit [TransitiveModel N] in
 /-- A sequence has extensions with prescribed membership of the terms in `E`. -/
 private theorem exists_extension {E r : ZFSet.{u}} (hE : Rich N L (· ∈ E))
-    (hE' : Rich N L (· ∉ E)) (hY : Y ∈ N) (hY' : IsNarrow ZFSet.omega FS L Y) (hs : s ∈ FS.{u})
+    (hE' : Rich N L (· ∉ E)) (hY : Y ∈ N)
+      (hY' : IsNarrow ZFSet.omega natSeqs L Y) (hs : s ∈ natSeqs.{u})
     (hr : r ∈ rndBinSeqs.{u}) (hsr : IsPar E s r) (ht : t ∈ rndBinSeqs.{u}) (hrt : r ⊆ t) :
-    ∃ s' ∈ FS.{u}, IsPar E s' t ∧ NLe ZFSet.omega s' Y s Y := by
+    ∃ s' ∈ natSeqs.{u}, IsPar E s' t ∧ NLe ZFSet.omega s' Y s Y := by
   have hrF := rndBinSeqs_subset_finSeqs hr
   induction rndBinSeqs_subset_finSeqs ht using finSeqs_induction with
   | h0 => exact ⟨s, hs, (ZFSet.eq_empty _).mpr (fun z hz ↦ ZFSet.notMem_empty z (hrt hz)) ▸ hsr,
@@ -115,32 +116,34 @@ private theorem exists_extension {E r : ZFSet.{u}} (hE : Rich N L (· ∈ E))
 
 /-- The sequences of the conditions in a generic filter. -/
 structure IsStems (N : Set ZFSet.{u}) (L S : ZFSet.{u}) : Prop where
-  sub : S ⊆ FS.{u}
+  sub : S ⊆ natSeqs.{u}
   directed : ∀ s ∈ S, ∀ t ∈ S, ∃ r ∈ S, s ⊆ r ∧ t ⊆ r
-  meets : ∀ D ∈ N, (∀ s ∈ FS.{u}, ∀ Y ∈ N, IsNarrow ZFSet.omega FS L Y → ∃ t ∈ D, t ∈ FS.{u} ∧
+  meets : ∀ D ∈ N, (∀ s ∈ natSeqs.{u}, ∀ Y ∈ N, IsNarrow ZFSet.omega natSeqs L Y →
+      ∃ t ∈ D, t ∈ natSeqs.{u} ∧
     NLe ZFSet.omega t Y s Y) → ∃ s ∈ S, s ∈ D
-  bound : ∀ Y ∈ N, IsNarrow ZFSet.omega FS L Y → ∃ r ∈ S, ∀ s ∈ S, ∀ j ∈ Y, ∀ i ∈ ZFSet.omega.{u},
+  bound : ∀ Y ∈ N, IsNarrow ZFSet.omega natSeqs L Y →
+    ∃ r ∈ S, ∀ s ∈ S, ∀ j ∈ Y, ∀ i ∈ ZFSet.omega.{u},
     ZFSet.pair i j ∈ s → ZFSet.pair i j ∈ r
 
-theorem exists_stems {R O e H : ZFSet.{u}} (h : IsCopy N ZFSet.omega FS L R O e)
+theorem exists_stems {R O e H : ZFSet.{u}} (h : IsCopy N ZFSet.omega natSeqs L R O e)
     (hL : L ∈ N) (hO : O ∈ N) (he : e ∈ N) {K : Set ZFSet.{u}} [TransitiveModel K] (hNK : N ⊆ K)
     (hH : H ∈ K) (hHO : H ⊆ O)
     (hdir : ∀ ξ ∈ H, ∀ η ∈ H, ∃ ζ ∈ H, ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R)
     (hgen : ∀ D ∈ N, (∀ ξ ∈ O, ∃ η ∈ D, η ∈ O ∧ ZFSet.pair η ξ ∈ R) → ∃ ξ ∈ H, ξ ∈ D) :
     ∃ S ∈ K, IsStems N L S := by
-  have hFS : FS.{u} ∈ N := FS_mem
+  have hFS : natSeqs.{u} ∈ N := natSeqs_mem
   have hW : ZFSet.omega.{u} ∈ N := omega_mem
-  let F := ZFSet.sep (fun Y ↦ IsNarrow ZFSet.omega FS L Y) (powersetIn N ZFSet.omega)
+  let F := ZFSet.sep (fun Y ↦ IsNarrow ZFSet.omega natSeqs L Y) (powersetIn N ZFSet.omega)
   have hFM : F ∈ N := by
     refine sep_mem' (powersetIn_mem hW) ?_
     unfold IsNarrow
     zfdef
-  have hF {Y : ZFSet.{u}} : Y ∈ F ↔ Y ∈ N ∧ IsNarrow ZFSet.omega FS L Y :=
+  have hF {Y : ZFSet.{u}} : Y ∈ F ↔ Y ∈ N ∧ IsNarrow ZFSet.omega natSeqs L Y :=
     ZFSet.mem_sep.trans ⟨fun h ↦ ⟨((mem_powersetIn hW).mp h.1).1, h.2⟩, fun h ↦
       ⟨(mem_powersetIn hW).mpr ⟨h.1, h.2.1⟩, h.2⟩⟩
   have hFK := hNK hFM
   have heK := hNK he
-  let S := ZFSet.sep (fun s ↦ ∃ ξ ∈ H, ∃ Y ∈ F, ZFSet.pair ξ (ZFSet.pair s Y) ∈ e) FS
+  let S := ZFSet.sep (fun s ↦ ∃ ξ ∈ H, ∃ Y ∈ F, ZFSet.pair ξ (ZFSet.pair s Y) ∈ e) natSeqs
   have hS : S ∈ K := sep_mem' (hNK hFS) (by zfdef)
   refine ⟨S, hS, ZFSet.sep_subset, fun s hs t ht ↦ ?_, fun D hD hd ↦ ?_, fun Y hY hY' ↦ ?_⟩
   · obtain ⟨hsF, ξ, hξ, Y, hY, hξs⟩ := ZFSet.mem_sep.mp hs
@@ -151,7 +154,7 @@ theorem exists_stems {R O e H : ZFSet.{u}} (h : IsCopy N ZFSet.omega FS L R O e)
     exact ⟨r, ZFSet.mem_sep.mpr ⟨hr, ζ, hζ, X, hF.mpr ⟨hX, hX'⟩, hζr⟩,
       ((h.le_iff ζ (hHO hζ) ξ (hHO hξ) r hr s hsF X hX Y hY.1 hX' hY.2 hζr hξs).mp h1).1,
       ((h.le_iff ζ (hHO hζ) η (hHO hη) r hr t htF X hX Z hZ.1 hX' hZ.2 hζr hηt).mp h2).1⟩
-  · let D' := ZFSet.sep (fun ξ ↦ ∃ s ∈ FS.{u}, ∃ Y ∈ F,
+  · let D' := ZFSet.sep (fun ξ ↦ ∃ s ∈ natSeqs.{u}, ∃ Y ∈ F,
       ZFSet.pair ξ (ZFSet.pair s Y) ∈ e ∧ s ∈ D) O
     have hD' : D' ∈ N := sep_mem' hO (by zfdef)
     obtain ⟨ξ, hξ, hξD⟩ := hgen D' hD' fun ξ hξ ↦ by
@@ -162,7 +165,8 @@ theorem exists_stems {R O e H : ZFSet.{u}} (h : IsCopy N ZFSet.omega FS L R O e)
         (h.le_iff η hη ξ hξ t ht s hs Y hY Y hY hY' hY' hηt hξs).mpr hts⟩
     obtain ⟨-, s, hs, Y, hY, hξs, hsD⟩ := ZFSet.mem_sep.mp hξD
     exact ⟨s, ZFSet.mem_sep.mpr ⟨hs, ξ, hξ, Y, hY, hξs⟩, hsD⟩
-  · let D' := ZFSet.sep (fun ξ ↦ ∃ s ∈ FS.{u}, ∃ Z ∈ F, ZFSet.pair ξ (ZFSet.pair s Z) ∈ e ∧ Y ⊆ Z) O
+  · let D' := ZFSet.sep (fun ξ ↦ ∃ s ∈ natSeqs.{u}, ∃ Z ∈ F,
+      ZFSet.pair ξ (ZFSet.pair s Z) ∈ e ∧ Y ⊆ Z) O
     have hD' : D' ∈ N := sep_mem' hO (by zfdef)
     obtain ⟨ξ, hξ, hξD⟩ := hgen D' hD' fun ξ hξ ↦ by
       obtain ⟨s, hs, Z, hZ, hZ', hξs⟩ := h.total ξ hξ
@@ -192,7 +196,7 @@ private theorem IsStems.isFunc {S : ZFSet.{u}} (h : IsStems N L S) (hT : Rich N 
     obtain ⟨i, hi, k, hk, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hz)
     exact ZFSet.pair_mem_prod.mpr ⟨isOrdinal_omega.isTransitive _ hn hi, hk⟩
   · have hnN : n ∈ N := TransitiveModel.trans omega_mem hn
-    have hD : ZFSet.sep (fun s ↦ n ∈ dom s) FS ∈ N := sep_mem' FS_mem (by zfdef)
+    have hD : ZFSet.sep (fun s ↦ n ∈ dom s) natSeqs ∈ N := sep_mem' natSeqs_mem (by zfdef)
     obtain ⟨s, hs, hsD⟩ := h.meets _ hD fun s hs Y hY hY' ↦ by
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hn
       obtain ⟨t, ht, hle, hm⟩ := exists_longer hT hY hY' hs (m + 1)
@@ -231,7 +235,7 @@ private theorem rich_extensions (hs : s ∈ rndBinSeqs.{u}) : Rich N (levels J) 
 
 /-- The codes of the initial segments of a real form a narrow set. -/
 private theorem isNarrow_segments {x : ZFSet.{u}} (hx : ZFSet.IsFunc ZFSet.omega (zfNat 2) x) :
-    IsNarrow ZFSet.omega FS (levels J)
+    IsNarrow ZFSet.omega natSeqs (levels J)
       (ZFSet.sep (fun i ↦ ∃ t ∈ rndBinSeqs.{u}, ZFSet.pair t i ∈ J ∧ t ⊆ x) ZFSet.omega) := by
   have hsub := ZFSet.sep_subset (x := ZFSet.omega.{u})
     (p := fun i ↦ ∃ t ∈ rndBinSeqs.{u}, ZFSet.pair t i ∈ J ∧ t ⊆ x)
@@ -282,8 +286,8 @@ theorem IsStems.exists_trees {S : ZFSet.{u}} (hJN : J ∈ N) (h : IsStems N (lev
     have hkN : k ∈ N := TransitiveModel.trans omega_mem hk
     have hsN : s ∈ N := TransitiveModel.trans hBN hs
     let D := ZFSet.sep (fun r ↦ ∃ i ∈ ZFSet.omega.{u}, k ⊆ i ∧ ∃ t ∈ rndBinSeqs.{u},
-      ∃ c ∈ ZFSet.omega.{u}, ZFSet.pair i c ∈ r ∧ ZFSet.pair t c ∈ J ∧ s ⊆ t) FS
-    have hD : D ∈ N := sep_mem' FS_mem (by zfdef)
+      ∃ c ∈ ZFSet.omega.{u}, ZFSet.pair i c ∈ r ∧ ZFSet.pair t c ∈ J ∧ s ⊆ t) natSeqs
+    have hD : D ∈ N := sep_mem' natSeqs_mem (by zfdef)
     have hrich := rich_extensions (N := N) hJ hs
     obtain ⟨r, hr, hrD⟩ := h.meets D hD fun r hr Y hY hY' ↦ by
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hk
@@ -325,7 +329,7 @@ theorem exists_digit (hJN : J ∈ N) : ∃ E ∈ N, Rich N (levels J) (· ∈ E)
     ZFSet.omega
   refine ⟨E, sep_mem' omega_mem (by zfdef), ?_, ?_⟩
   · refine (rich_extensions hJ (snoc_mem_rndBinSeqs empty_mem_rndBinSeqs
-      empty_mem_zfNat_two)).mono fun k hk ⟨t, ht, hst, htk⟩ ↦ ?_
+      zero_mem_two)).mono fun k hk ⟨t, ht, hst, htk⟩ ↦ ?_
     exact ZFSet.mem_sep.mpr ⟨hk, t, ht, htk, hst (hd ∅)⟩
   · refine (rich_extensions hJ (snoc_mem_rndBinSeqs empty_mem_rndBinSeqs
       zfNat_one_mem_two)).mono fun k hk ⟨t, ht, hst, htk⟩ hkE ↦ ?_
@@ -381,7 +385,7 @@ that finitely many conditions of one colour have a common lower bound. -/
 theorem good_of_isCopy (hL : L ∈ M.carrier) {β : ZFSet.{u}}
     (hβ : β ∈ aleph2In M.carrier)
     (h : ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K, ∃ e ∈ (M.extend _ hK).carrier,
-      IsCopy (M.extend _ hK).carrier ZFSet.omega FS L (B.rel hβ K) (aleph1In M.carrier) e) :
+      IsCopy (M.extend _ hK).carrier ZFSet.omega natSeqs L (B.rel hβ K) (aleph1In M.carrier) e) :
     B.Good β ∧ ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
       ∃ c ∈ (M.extend _ hK).carrier,
         Clustered (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hβ K) c ∧
@@ -411,7 +415,7 @@ theorem not_meagreUniformity_and_not_meagreCovering (hJM : J ∈ M.carrier)
     (hJ : IsInjection rndBinSeqs ZFSet.omega J) (hL : levels J ∈ M.carrier)
     (hlate : ∀ γ ∈ aleph2In M.carrier, ∃ β, ∃ hβ : β ∈ aleph2In M.carrier, γ ∈ β ∧
       ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K, ∃ e ∈ (M.extend _ hK).carrier,
-        IsCopy (M.extend _ hK).carrier ZFSet.omega FS (levels J) (B.rel hβ K)
+        IsCopy (M.extend _ hK).carrier ZFSet.omega natSeqs (levels J) (B.rel hβ K)
           (aleph1In M.carrier) e)
     {G : Set ZFSet.{u}} (hG : IsGeneric (B.poset B.index_top) G) :
     ¬ MeagreUniformityEqAleph1In (M.extend _ hG).carrier ∧

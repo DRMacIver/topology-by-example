@@ -252,6 +252,7 @@ theorem familyPoset_le {c d : ZFSet.{u}} : (familyPoset M).Le c d ↔
 
 /-- A decreasing sequence of families has a lower bound, its union. -/
 theorem familyPoset_countablyClosed : IsCountablyClosedIn M (familyPoset M) := by
+  rw [isCountablyClosedIn_iff_funsIn]
   intro f hf hdesc
   obtain ⟨hfM, hff⟩ := (mem_funsIn omega_mem familiesIn_mem).mp hf
   have hF := isFunction_of_isFunc hff

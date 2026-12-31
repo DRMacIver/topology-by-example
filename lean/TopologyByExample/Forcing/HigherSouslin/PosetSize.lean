@@ -92,16 +92,16 @@ lemma exists_step_ext {M : Set ZFSet.{u}} [TransitiveModel M]
     exact mem_zfSucc_self _
   have htM : t ∈ M := hCond.2.1
   have hBinM : binSeqsLtIn M κp ∈ M := binSeqsLtIn_mem hκpM
-  let Top0 := ZFSet.sep (fun v => ∃ u ∈ t, dom u = α ∧ v = extBin u ∅) (binSeqsLtIn M κp)
-  let Top1 := ZFSet.sep (fun v => ∃ u ∈ t, dom u = α ∧ v = extBin u {∅}) (binSeqsLtIn M κp)
+  let Top0 := ZFSet.sep (fun v => ∃ u ∈ t, dom u = α ∧ v = snoc u ∅) (binSeqsLtIn M κp)
+  let Top1 := ZFSet.sep (fun v => ∃ u ∈ t, dom u = α ∧ v = snoc u {∅}) (binSeqsLtIn M κp)
   have hTop0M : Top0 ∈ M := by
-    have hD : Definable1 M (fun v => ∃ u ∈ t, dom u = α ∧ v = extBin u ∅) :=
+    have hD : Definable1 M (fun v => ∃ u ∈ t, dom u = α ∧ v = snoc u ∅) :=
       (Delta0Pred.bex_const hT htM ((((Delta0Pred.isDom hT hNe 1 0).spec hαM).reindex
           (fun | 0 => 0 | n => n)).and (delta0Pred_isExtBin_const h0M 0 1))).toDefinable.of_iff
         fun _ _ => by simp only [Function.comp_apply, envCons_zero, envCons_succ, eq_comm]
     exact TransitiveModel.sep_mem_of_definable hD hBinM
   have hTop1M : Top1 ∈ M := by
-    have hD : Definable1 M (fun v => ∃ u ∈ t, dom u = α ∧ v = extBin u {∅}) :=
+    have hD : Definable1 M (fun v => ∃ u ∈ t, dom u = α ∧ v = snoc u {∅}) :=
       (Delta0Pred.bex_const hT htM ((((Delta0Pred.isDom hT hNe 1 0).spec hαM).reindex
           (fun | 0 => 0 | n => n)).and (delta0Pred_isExtBin_const h1M 0 1))).toDefinable.of_iff
         fun _ _ => by simp only [Function.comp_apply, envCons_zero, envCons_succ, eq_comm]
@@ -109,16 +109,16 @@ lemma exists_step_ext {M : Set ZFSet.{u}} [TransitiveModel M]
   let t' := t ∪ (Top0 ∪ Top1)
   have ht'M : t' ∈ M := TransitiveModel.union_mem htM (TransitiveModel.union_mem hTop0M hTop1M)
   have hExtBinMem : ∀ u ∈ t, dom u = α → ∀ b ∈ zfNat.{u} 2,
-      extBin u b ∈ binSeqsLtIn M κp ∧ ZFSet.IsFunc (zfSucc α) (zfNat.{u} 2) (extBin u b) := by
+      snoc u b ∈ binSeqsLtIn M κp ∧ ZFSet.IsFunc (zfSucc α) (zfNat.{u} 2) (snoc u b) := by
     intro u hut hdom b hb
     obtain ⟨huM, β, _, huFunc⟩ := (mem_binSeqsLtIn hκpM hκpCard.1).mp (hCond.2.2.1 hut)
     have hβα : β = α := (dom_eq_of_isFunc huFunc).symm.trans hdom
     rw [hβα] at huFunc
-    have hExtF := isFunc_extBin huFunc hb
+    have hExtF := isFunc_snoc huFunc hb
     exact ⟨(mem_binSeqsLtIn hκpM hκpCard.1).mpr
-      ⟨extBin_mem huM (hT h2M hb), zfSucc α, hSuccα, hExtF⟩, hExtF⟩
+      ⟨snoc_mem_of_mem huM (hT h2M hb), zfSucc α, hSuccα, hExtF⟩, hExtF⟩
   have hTopInj : ∀ {Top b : ZFSet.{u}}, Top ∈ M → b ∈ zfNat.{u} 2 →
-      (∀ v, v ∈ Top ↔ v ∈ binSeqsLtIn M κp ∧ ∃ u ∈ t, dom u = α ∧ v = extBin u b) →
+      (∀ v, v ∈ Top ↔ v ∈ binSeqsLtIn M κp ∧ ∃ u ∈ t, dom u = α ∧ v = snoc u b) →
       HasInjectionIn M Top κ := by
     intro Top b hTopM _ hTopSpec
     let g := ZFSet.sep (fun z => ∃ v ∈ Top, ∃ u ∈ t, z = ZFSet.pair v u ∧ u = restrict v α)
@@ -138,9 +138,9 @@ lemma exists_step_ext {M : Set ZFSet.{u}} [TransitiveModel M]
       · obtain ⟨_, u, hut, hdom, rfl⟩ := (hTopSpec v).mp hv
         obtain ⟨_, β, _, huFunc⟩ := (mem_binSeqsLtIn hκpM hκpCard.1).mp (hCond.2.2.1 hut)
         rw [(dom_eq_of_isFunc huFunc).symm.trans hdom] at huFunc
-        have hres : restrict (extBin u b) α = u := restrict_extBin_self huFunc
+        have hres : restrict (snoc u b) α = u := restrict_snoc_of_isFunc huFunc
         refine ⟨u, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hv, hut⟩,
-          extBin u b, hv, u, hut, rfl, hres.symm⟩, fun u' hu' => ?_⟩
+          snoc u b, hv, u, hut, rfl, hres.symm⟩, fun u' hu' => ?_⟩
         obtain ⟨_, _, _, _, _, hp', hr'⟩ := ZFSet.mem_sep.mp hu'
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp'
         exact hr'.trans hres
@@ -154,7 +154,7 @@ lemma exists_step_ext {M : Set ZFSet.{u}} [TransitiveModel M]
         obtain ⟨_, β₂, _, hf₂⟩ := (mem_binSeqsLtIn hκpM hκpCard.1).mp (hCond.2.2.1 hu₂t)
         rw [(dom_eq_of_isFunc hf₁).symm.trans hd₁] at hf₁
         rw [(dom_eq_of_isFunc hf₂).symm.trans hd₂] at hf₂
-        rw [← restrict_extBin_self hf₁, ← hr1, hr2, restrict_extBin_self hf₂]
+        rw [← restrict_snoc_of_isFunc hf₁, ← hr1, hr2, restrict_snoc_of_isFunc hf₂]
     exact hasInjectionIn_trans hTopM htM hκM ⟨g, hgM, hgInj⟩ hCond.2.2.2.2.1
   have ht'Inj : HasInjectionIn M t' κ :=
     hasInjectionIn_union_of_card hκM hκCard hWκ htM (TransitiveModel.union_mem hTop0M hTop1M)
@@ -180,16 +180,16 @@ lemma exists_step_ext {M : Set ZFSet.{u}} [TransitiveModel M]
           rw [dom_eq_of_isFunc (hExtBinMem u hut hdu {∅} h12).2]
     · rcases ZFSet.mem_union.mp hv with hvt | htop
       · exact ZFSet.mem_union.mpr (Or.inl (hCond.2.2.2.2.2.2.1 v hvt β hβ))
-      · have hCase : ∀ {b : ZFSet.{u}}, b ∈ zfNat.{u} 2 → ∀ u ∈ t, dom u = α → v = extBin u b →
+      · have hCase : ∀ {b : ZFSet.{u}}, b ∈ zfNat.{u} 2 → ∀ u ∈ t, dom u = α → v = snoc u b →
             restrict v β ∈ t' := by
           intro b hb u hut hdu hveq
           subst hveq
           obtain ⟨_, βu, _, huFunc⟩ := (mem_binSeqsLtIn hκpM hκpCard.1).mp (hCond.2.2.1 hut)
           rw [(dom_eq_of_isFunc huFunc).symm.trans hdu] at huFunc
-          rw [dom_extBin huFunc hb] at hβ
+          rw [dom_snoc_of_isFunc huFunc hb] at hβ
           rcases mem_zfSucc.mp hβ with rfl | hβα
-          · rw [restrict_extBin_self huFunc]; exact ZFSet.mem_union.mpr (Or.inl hut)
-          · rw [restrict_extBin_of_mem hαOrd huFunc hβα]
+          · rw [restrict_snoc_of_isFunc huFunc]; exact ZFSet.mem_union.mpr (Or.inl hut)
+          · rw [restrict_snoc_of_mem hαOrd huFunc hβα]
             exact ZFSet.mem_union.mpr (Or.inl
               (hCond.2.2.2.2.2.2.1 u hut β (dom_eq_of_isFunc huFunc ▸ hβα)))
         rcases ZFSet.mem_union.mp htop with h0 | h1
@@ -214,15 +214,15 @@ lemma exists_step_ext {M : Set ZFSet.{u}} [TransitiveModel M]
           exact (ZFSet.mem_irrefl _ hdom).elim
     · rcases ZFSet.mem_union.mp hv with hvt | htop
       · obtain ⟨w, hwt, hdw, hvw⟩ := hCond.2.2.2.2.2.2.2.2.1 v hvt
-        refine ⟨extBin w ∅, ZFSet.mem_union.mpr (Or.inr (ZFSet.mem_union.mpr (Or.inl
+        refine ⟨snoc w ∅, ZFSet.mem_union.mpr (Or.inr (ZFSet.mem_union.mpr (Or.inl
           (ZFSet.mem_sep.mpr ⟨(hExtBinMem w hwt hdw ∅ h02).1, w, hwt, hdw, rfl⟩)))),
           dom_eq_of_isFunc (hExtBinMem w hwt hdw ∅ h02).2,
-          fun z hz => subset_extBin w ∅ (hvw hz)⟩
+          fun z hz => subset_snoc w ∅ (hvw hz)⟩
       · rcases ZFSet.mem_union.mp htop with h0 | h1
         · obtain ⟨_, u, hut, hdu, rfl⟩ := ZFSet.mem_sep.mp h0
-          exact ⟨extBin u ∅, hv, dom_eq_of_isFunc (hExtBinMem u hut hdu ∅ h02).2, fun _ h => h⟩
+          exact ⟨snoc u ∅, hv, dom_eq_of_isFunc (hExtBinMem u hut hdu ∅ h02).2, fun _ h => h⟩
         · obtain ⟨_, u, hut, hdu, rfl⟩ := ZFSet.mem_sep.mp h1
-          exact ⟨extBin u {∅}, hv, dom_eq_of_isFunc (hExtBinMem u hut hdu {∅} h12).2, fun _ h => h⟩
+          exact ⟨snoc u {∅}, hv, dom_eq_of_isFunc (hExtBinMem u hut hdu {∅} h12).2, fun _ h => h⟩
     · have hγα : γ ⊆ α := by
         intro β hβγ
         have hβSucc : β ∈ zfSucc α := hγSub hβγ

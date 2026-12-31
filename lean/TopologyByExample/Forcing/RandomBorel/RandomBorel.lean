@@ -52,7 +52,7 @@ private theorem exists_index (hee : ee ∈ M.carrier) {e : ZFSet.{u}}
   obtain ⟨F, hF, hFf, hFR⟩ := Singular.select_rel omega_mem hW
     (R := fun i ζ ↦ ∀ y ∈ M.carrier, ZFSet.pair i y ∈ e → Old ee (aleph1In M.carrier) y →
       ∃ l : ℕ, coin (apply ee ζ) l = y)
-    (by tvdef [definable_old hee, defTerm_coin, DefTerm.apply]) fun i hi ↦ by
+    (by zfdef [definable_old hee, defTerm_coin, DefTerm.apply]) fun i hi ↦ by
       obtain ⟨y, hy, hyu⟩ := hef.2 i hi
       by_cases h : Old ee (aleph1In M.carrier) y
       · obtain ⟨ζ, hζ, h⟩ := h
@@ -91,12 +91,12 @@ private theorem defTerm_guess {P E e : ZFSet.{u}} (hP : P ∈ M.carrier) (hE : E
     (he : e ∈ M.carrier) : DefTerm M.carrier (fun ρ ↦ guess M P E e (de ℕ (ρ 0))) := by
   have h0 : (∅ : ZFSet.{u}) ∈ M.carrier := empty_mem _
   have hm (n : ℕ) : guess M P E e n ∈ M.carrier := pairSep_mem
-    (by tvdef [definable2_within, definable_entry, DefTerm.en]) hP omega_mem
+    (by zfdef [definable2_within, definable_entry, DefTerm.en]) hP omega_mem
   refine ⟨fun ρ _ ↦ hm _, ?_⟩
   have h : DefinablePred M.carrier (fun ρ ↦ ∀ z ∈ M.carrier, z ∈ ρ 0 ↔ ∃ p ∈ P, ∃ j : ℕ,
       z = ZFSet.pair p (en j) ∧ Within M.carrier e p ∧
         ZFSet.pair p (entry ∅ (de ℕ (ρ 1)) j) ∈ E) := by
-    tvdef [definable2_within, definable_entry, DefTerm.en]
+    zfdef [definable2_within, definable_entry, DefTerm.en]
   have hz (n : ℕ) (z : ZFSet.{u}) : z ∈ guess M P E e n ↔ ∃ p ∈ P, ∃ j : ℕ,
       z = ZFSet.pair p (en j) ∧ Within M.carrier e p ∧ ZFSet.pair p (entry ∅ n j) ∈ E := by
     rw [guess, ZFSet.mem_pairSep]
@@ -271,7 +271,7 @@ theorem borelIn_randomPoset (hP : HitAvoidanceIn M.carrier)
   have hea {ξ : ZFSet.{u}} (hξ : ξ ∈ W) : apply e ξ ∈ X := apply_mem_codomain hei.1 hξ
   have heN : e ∈ N := he
   let Y := ZFSet.pairSep (fun ξ y ↦ y ∈ apply e ξ) W (ZFSet.prod ZFSet.omega ZFSet.omega)
-  have hY : Y ∈ N := pairSep_mem (by tvdef [DefTerm.apply]) hWN (prod_mem omega_mem omega_mem)
+  have hY : Y ∈ N := pairSep_mem (by zfdef [DefTerm.apply]) hWN (prod_mem omega_mem omega_mem)
   have hval {x : ZFSet.{u}} (hx : x ∈ X) (n : ℕ) : apply x (zfNat n) = zfNat (val x n) :=
     apply_eq_val (hXf hx) n
   obtain ⟨F, hF, h⟩ := exists_sparse hP hb hG hY (fun ξ ↦ val (apply e ξ)) (fun ξ hξ k j ↦ by

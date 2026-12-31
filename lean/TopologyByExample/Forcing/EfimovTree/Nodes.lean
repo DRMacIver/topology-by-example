@@ -87,7 +87,7 @@ theorem definable_data (hN : M.carrier ⊆ N) (hg : g ∈ N) (hd : d ∈ N) (hc 
   have h8 := empty_mem N
   unfold DataAt IndependentSplitting.IsLevel BitAt
   generalize aleph1In M.carrier = O, aleph2In M.carrier = A, cohen M.carrier = Q at *
-  tvdef [h1, h6]
+  zfdef [h1, h6]
 
 end Definable
 
@@ -148,7 +148,7 @@ theorem exists_split [Book.Ccc B] {H : Set ZFSet.{u}} (hd : IsBlocks M.carrier d
     refine sep_mem_of_definable ?_ (insert_mem (hN (trans aleph1In_mem hb))
       (hN (trans aleph1In_mem hb)))
     unfold IndependentSplitting.IsLevel
-    tvdef [hL₁, hL₂, hlim]
+    zfdef [hL₁, hL₂, hlim]
   have hlev {c' : ZFSet.{u}} (hc' : c' ∈ aleph1In M.carrier) : ∃ a, (a ∈ ρ ∨ a = ρ) ∧
       IndependentSplitting.IsLevel M (gs (G := G) ht) a (s ∩ c') (∅ ∩ c') := by
     obtain ⟨a, -, ha, h⟩ := exists_isLevel hG hi hlim (inter_sub hsO) (h0O c')
@@ -245,14 +245,14 @@ theorem definable_along (hN : M.carrier ⊆ N) (h1 : aleph1In N = aleph1In M.car
   have hS : Definable3 N (fun s r C ↦ IsSides (aleph1In N) I s r C) := by
     unfold IsSides LevelAt Sep Tr
     generalize aleph1In N = O at *
-    tvdef
+    zfdef
   refine ⟨fun s C ↦ ∃ r ∈ powersetIn N (ZFSet.prod (aleph1In N) ZFSet.omega),
     (∀ b ∈ aleph1In N, ∀ n ∈ ZFSet.omega.{u}, ∃ t ∈ powersetIn N (aleph1In N),
       (∀ z ∈ aleph1In N, z ∈ t ↔ z ∈ s ∧ z ∈ b) ∧ (ZFSet.pair b n ∈ r ↔ DataAt M d c g t ∅ b n)) ∧
         IsSides (aleph1In N) I s r C, ?_, fun s hs C ↦ ?_⟩
   · generalize powersetIn N (ZFSet.prod (aleph1In N) ZFSet.omega) = P',
       powersetIn N (aleph1In N) = P, aleph1In N = O at *
-    tvdef [hdata, hS]
+    zfdef [hdata, hS]
   · obtain ⟨hsN, hsO⟩ := (mem_powersetIn hO).mp hs
     have key {b t : ZFSet.{u}} (ht : t ∈ powersetIn N (aleph1In N))
         (h : ∀ z ∈ aleph1In N, z ∈ t ↔ z ∈ s ∧ z ∈ b) : t = s ∩ b := by
@@ -291,7 +291,7 @@ theorem realTriples_mem (hN : M.carrier ⊆ N) (hg : g ∈ N) (hd : d ∈ N) (hc
   have hP := powersetIn_mem hO
   refine sep_mem_of_definable ?_ (prod_mem hO (prod_mem hP hw))
   generalize powersetIn N (aleph1In N) = P, aleph1In N = O at *
-  tvdef [hdata]
+  zfdef [hdata]
 
 theorem sideTriples_mem (hN : M.carrier ⊆ N) (h1 : aleph1In N = aleph1In M.carrier) (hIN : I ∈ N)
     (hg : g ∈ N) (hd : d ∈ N) (hc : c ∈ N) : sideTriples M N I d c g ∈ N := by
@@ -308,7 +308,7 @@ theorem sideTriples_mem (hN : M.carrier ⊆ N) (h1 : aleph1In N = aleph1In M.car
         ∃ C ∈ powersetIn N (ZFSet.prod (aleph1In N) (aleph1In N)), Φ s C ∧ ZFSet.pair b e ∈ C) := by
     generalize powersetIn N (ZFSet.prod (aleph1In N) (aleph1In N)) = P',
       powersetIn N (aleph1In N) = P, aleph1In N = O at *
-    tvdef [hΦ]
+    zfdef [hΦ]
   refine hdef.of_iff fun ρ _ ↦ exists_congr fun b ↦ and_congr_right fun _ ↦ exists_congr fun s ↦
     and_congr_right fun hs ↦ exists_congr fun e ↦ and_congr_right fun _ ↦ and_congr_right fun _ ↦
       exists_congr fun C ↦ and_congr_right fun _ ↦ and_congr_left fun _ ↦ hΦm s hs C

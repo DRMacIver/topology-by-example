@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Cardinals.CountableFunctions
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Extension.Decisions
 public import TopologyByExample.Forcing.IndependentSplitting.Covering
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import TopologyByExample.Forcing.SouslinExtension.Basic
@@ -107,7 +108,7 @@ theorem of_isGeneric {M : CTM.{u}} {Q : ForcingPoset M.carrier} (hG : IsGeneric 
   upward _ hp _ hq h := hG.upward hp hq h
   directed _ hp _ hq := hG.directed hp hq
   meets D hD h := by
-    obtain ⟨p, hp, hpD, -⟩ := hG.meets_definable_denseBelow hG.one_mem (Q := (· ∈ D)) (by tvdef)
+    obtain ⟨p, hp, hpD, -⟩ := hG.meets_definable_denseBelow hG.one_mem (Q := (· ∈ D)) (by zfdef)
       fun q hq _ ↦ let ⟨r, hr, hrP, hrq⟩ := h q hq; ⟨r, hrP, hrq, hr⟩
     exact ⟨p, hp, hpD⟩
   table C hC := by
@@ -130,12 +131,12 @@ theorem exists_table_of_injection (hX : IsGenExt N N' P R H) {I C : ZFSet.{u}} (
   have hbF := isFunction_of_isFunc hbf
   have hbm {i ξ : ZFSet.{u}} (h : ZFSet.pair i ξ ∈ b) := ZFSet.pair_mem_prod.mp (hbf.1 h)
   obtain ⟨Z, hZ, hT⟩ := hX.exists_table (C := ZFSet.sep (fun ξ ↦ ∃ i ∈ I, i ∈ C ∧
-    ZFSet.pair i ξ ∈ b) (aleph1In N)) (sep_mem_of_definable (by tvdef) (hN hO))
+    ZFSet.pair i ξ ∈ b) (aleph1In N)) (sep_mem_of_definable (by zfdef) (hN hO))
   have hm {q i : ZFSet.{u}} : ZFSet.pair q i ∈ ZFSet.pairSep (fun q i ↦ ∃ ξ ∈ aleph1In N,
       ZFSet.pair i ξ ∈ b ∧ ZFSet.pair q ξ ∈ Z) P I ↔ q ∈ P ∧ i ∈ I ∧ ∃ ξ ∈ aleph1In N,
         ZFSet.pair i ξ ∈ b ∧ ZFSet.pair q ξ ∈ Z := pair_mem_pairSep
   refine ⟨_, pairSep_mem (P := fun q i ↦ ∃ ξ ∈ aleph1In N, ZFSet.pair i ξ ∈ b ∧
-    ZFSet.pair q ξ ∈ Z) (by tvdef) hP hI, fun p hp q hq i h1 h2 ↦ ?_, fun i hi ↦ ?_⟩
+    ZFSet.pair q ξ ∈ Z) (by zfdef) hP hI, fun p hp q hq i h1 h2 ↦ ?_, fun i hi ↦ ?_⟩
   · obtain ⟨-, hi, ξ, hξ, h3, h4⟩ := hm.mp h2
     exact hm.mpr ⟨hq, hi, ξ, hξ, h3, hT.mono p hp q hq ξ h1 h4⟩
   · obtain ⟨ξ, hξ, -⟩ := hbf.2 i hi
@@ -163,7 +164,7 @@ theorem meets_below (hX : IsGenExt N N' P R H) {Φ : ZFSet.{u} → Prop} (hΦ : 
   have hpN := trans hP hpP
   obtain ⟨q, hq, hqD⟩ := hX.meets (ZFSet.sep (fun q ↦ (ZFSet.pair q p ∈ R ∧ Φ q) ∨
     ∀ r ∈ P, ZFSet.pair r q ∈ R → ZFSet.pair r p ∉ R) P)
-    (sep_mem_of_definable (by tvdef [hΦ]) hP) fun q hq ↦ by
+    (sep_mem_of_definable (by zfdef [hΦ]) hP) fun q hq ↦ by
       by_cases h : ∃ r ∈ P, ZFSet.pair r q ∈ R ∧ ZFSet.pair r p ∈ R
       · obtain ⟨r, hr, h1, h2⟩ := h
         obtain ⟨s, hs, h3, h4⟩ := hd r hr h2
@@ -191,7 +192,7 @@ theorem exists_avoiding
   have hP := hX.P_mem
   have hR := hX.R_mem
   obtain ⟨p, hp, hd⟩ := hX.meets_dense (Φ := fun p ↦ Φ p ∨ ∀ q ∈ P, ZFSet.pair q p ∈ R → ¬ Φ q)
-    (by tvdef [hΦ]) fun p hp ↦ by
+    (by zfdef [hΦ]) fun p hp ↦ by
       by_cases hd : ∃ q ∈ P, ZFSet.pair q p ∈ R ∧ Φ q
       · obtain ⟨q, hq, hqp, hqΦ⟩ := hd
         exact ⟨q, hq, hqp, .inl hqΦ⟩
@@ -209,7 +210,7 @@ theorem works_of_dense (hX : IsGenExt N N' P R H) (hi : IsIndexing (aleph1In N) 
   rw [works_iff (hX.aleph1_eq ▸ hi), hX.aleph1_eq]
   intro β hβ
   have hβN := trans aleph1In_mem hβ
-  obtain ⟨r, hr, -, h1⟩ := hX.meets_below (Φ := fun r ↦ Φ r β) (by tvdef [hΦ]) hp (hd β hβ)
+  obtain ⟨r, hr, -, h1⟩ := hX.meets_below (Φ := fun r ↦ Φ r β) (by zfdef [hΦ]) hp (hd β hβ)
   obtain ⟨T, h2, h3⟩ := hH β hβ r hr h1
   exact ⟨T, fin_up hX.subset_model aleph1In_mem h2, h3⟩
 
@@ -227,12 +228,12 @@ def DecidesBelow (P R Y p γ : ZFSet.{u}) : Prop :=
 
 theorem definable_puts (hP : P ∈ N) (hR : R ∈ N) (hY : Y ∈ N) : Definable2 N (Puts P R Y) := by
   unfold Puts
-  tvdef
+  zfdef
 
 theorem definable_decidesBelow (hP : P ∈ N) (hR : R ∈ N) (hY : Y ∈ N) :
     Definable2 N (DecidesBelow P R Y) := by
   unfold DecidesBelow Puts
-  tvdef
+  zfdef
 
 namespace IsGenExt
 
@@ -240,7 +241,7 @@ variable {I p η γ : ZFSet.{u}}
 
 theorem mem_of_puts (hX : IsGenExt N N' P R H) (hY : Y ∈ N) (hT : IsTable P R H I x Y)
     (hη : η ∈ I) (hηN : η ∈ N) (hp : p ∈ H) (h : Puts P R Y p η) : η ∈ x := by
-  obtain ⟨q, hq, -, h1⟩ := hX.meets_below (Φ := fun q ↦ ZFSet.pair q η ∈ Y) (by tvdef) hp h
+  obtain ⟨q, hq, -, h1⟩ := hX.meets_below (Φ := fun q ↦ ZFSet.pair q η ∈ Y) (by zfdef) hp h
   exact (hT.mem_iff η hη).mpr ⟨q, hq, h1⟩
 
 theorem puts_iff (hX : IsGenExt N N' P R H) (hY : Y ∈ N) (hT : IsTable P R H I x Y)
@@ -263,7 +264,7 @@ theorem exists_decidesBelow (hX : IsGenExt N N' P R H) (hY : Y ∈ N) (hT : IsTa
   have hset := definable_decidesBelow hP hR hY
   obtain ⟨p, hp, h | h | h⟩ := hX.meets_dense (Φ := fun p ↦ DecidesBelow P R Y p γ ∨
     (∃ η ∈ γ, η ∈ w ∧ ∀ q ∈ P, ZFSet.pair q p ∈ R → ZFSet.pair q η ∉ Y) ∨
-      ∃ η ∈ γ, η ∉ w ∧ ZFSet.pair p η ∈ Y) (by tvdef [hput, hset]) fun p hp ↦ by
+      ∃ η ∈ γ, η ∉ w ∧ ZFSet.pair p η ∈ Y) (by zfdef [hput, hset]) fun p hp ↦ by
     by_cases h1 : ∃ q ∈ P, ZFSet.pair q p ∈ R ∧ ∃ η ∈ γ, η ∉ w ∧ ZFSet.pair q η ∈ Y
     · obtain ⟨q, hq, hqp, h⟩ := h1
       exact ⟨q, hq, hqp, .inr (.inr h)⟩
@@ -301,7 +302,7 @@ theorem mem_of_linked (hX : IsGenExt N N' P R H) (hY : Y ∈ N)
   have hput := definable_puts hP hR hY
   have hset := definable_decidesBelow hP hR hY
   suffices hxe : x = ZFSet.sep (fun η ↦ ∃ p ∈ Z, Puts P R Y p η) (aleph1In N) from
-    hxe ▸ sep_mem_of_definable (by tvdef [hput]) hO
+    hxe ▸ sep_mem_of_definable (by zfdef [hput]) hO
   ext η
   constructor
   · intro hη
@@ -335,7 +336,7 @@ theorem mem_of_centred (hX : IsGenExt N N' P R H) {c : ZFSet.{u}} (hc : c ∈ N)
   have hwN := omega_mem (M := N')
   obtain ⟨n, hn, hs⟩ := (isStationaryIn_aleph1 (M := N')).press_countable aleph1In_mem hwN
     isCountableIn_omega (R := fun n γ ↦ ∃ p ∈ G, ZFSet.pair n p ∈ c ∧ DecidesBelow P R Y p γ)
-    (by tvdef [hset]) fun γ h1 ↦ by
+    (by zfdef [hset]) fun γ h1 ↦ by
       rw [hX.aleph1_eq] at h1
       obtain ⟨w, hw, hwx⟩ := hγ γ h1
       obtain ⟨p, hp, hs⟩ := hX.exists_decidesBelow hY hT
@@ -344,7 +345,7 @@ theorem mem_of_centred (hX : IsGenExt N N' P R H) {c : ZFSet.{u}} (hc : c ∈ N)
       exact ⟨n, hn, p, (hGm p).mpr hp, h2, hs⟩
   have hnN := trans (omega_mem (M := N)) hn
   refine hX.mem_of_linked hY hT hx (Z := ZFSet.sep (fun p ↦ ZFSet.pair n p ∈ c) P)
-    (sep_mem_of_definable (by tvdef) hP) ZFSet.sep_subset (fun p hp q hq ↦ ?_) fun η hη ↦ ?_
+    (sep_mem_of_definable (by zfdef) hP) ZFSet.sep_subset (fun p hp q hq ↦ ?_) fun η hη ↦ ?_
   · obtain ⟨h1, h2⟩ := ZFSet.mem_sep.mp hp
     obtain ⟨h3, h4⟩ := ZFSet.mem_sep.mp hq
     exact hcc n hn p h1 q h3 h2 h4
@@ -380,11 +381,6 @@ structure Spread (N : Set ZFSet.{u}) [TransitiveModel N] (P σ T f : ZFSet.{u}) 
   above : ∀ γ ∈ T, ∀ η ∈ γ, ZFSet.pair (apply f γ) η ∉ σ
   below : ∀ γ ∈ T, ∀ δ ∈ T, γ ∈ δ → ∀ η, ZFSet.pair (apply f γ) η ∈ σ → η ∈ δ
 
-/-- A finite set of countable ordinals is bounded. -/
-theorem exists_finite_bound {s : Set ZFSet.{u}} (hs : s.Finite) (h : ∀ x ∈ s, x ∈ aleph1In N) :
-    ∃ α ∈ aleph1In N, ∀ x ∈ s, x ∈ α :=
-  exists_aleph1In_above_finite hs h
-
 namespace HasSupports
 
 variable {T f : ZFSet.{u}}
@@ -403,13 +399,13 @@ theorem exists_spread (hs : HasSupports N P R σ) (hP : P ∈ N)
   have hO := aleph1In_mem (M := N)
   have hσ := hs.mem
   let S := ZFSet.sep (fun γ ↦ ∃ p ∈ P, Φ p γ ∧ ∀ η ∈ γ, ZFSet.pair p η ∉ σ) (aleph1In N)
-  have hSM : S ∈ N := sep_mem_of_definable (by tvdef [hΦ]) hO
+  have hSM : S ∈ N := sep_mem_of_definable (by zfdef [hΦ]) hO
   obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable (M := N) (I := S) (B := P)
-    (P := fun γ p ↦ Φ p γ ∧ ∀ η ∈ γ, ZFSet.pair p η ∉ σ) hSM hP (by tvdef [hΦ])
+    (P := fun γ p ↦ Φ p γ ∧ ∀ η ∈ γ, ZFSet.pair p η ∉ σ) hSM hP (by zfdef [hΦ])
     fun γ hγ ↦ (ZFSet.mem_sep.mp hγ).2
   have hgF := isFunction_of_isFunc hgf
   obtain ⟨C, hC, hCc, hCm⟩ := exists_club_closed (M := N) (R := fun γ β ↦ ∀ p ∈ P,
-    ZFSet.pair γ p ∈ g → ∀ η ∈ aleph1In N, ZFSet.pair p η ∈ σ → η ∈ β) (by tvdef)
+    ZFSet.pair γ p ∈ g → ∀ η ∈ aleph1In N, ZFSet.pair p η ∈ σ → η ∈ β) (by zfdef)
     fun γ hγ ↦ by
       by_cases h : γ ∈ S
       · obtain ⟨α, hα, hb⟩ := hs.exists_bound (apply_mem_codomain hgf h)
@@ -487,7 +483,7 @@ theorem exists_late (hs : HasSupports N P R σ) (hX : IsGenExt N N' P R H)
   have hfN := hf.fun_mem
   have hηN := trans aleph1In_mem hη
   obtain ⟨q, hq, γ, hγ, hηγ, p, hp, h1, h2⟩ := hX.meets_dense (Φ := fun q ↦ ∃ γ ∈ T, η ∈ γ ∧
-    ∃ p ∈ P, ZFSet.pair γ p ∈ f ∧ ZFSet.pair q p ∈ R) (by tvdef) fun q hq ↦ by
+    ∃ p ∈ P, ZFSet.pair γ p ∈ f ∧ ZFSet.pair q p ∈ R) (by zfdef) fun q hq ↦ by
       obtain ⟨α, hα, hb⟩ := hs.exists_bound hq
       obtain ⟨β, hβ, hβb⟩ := exists_aleph1In_above_finite ((Set.finite_singleton α).insert η)
         fun x hx ↦ by rcases hx with rfl | rfl <;> assumption
@@ -520,7 +516,7 @@ theorem mem_of_supports (hX : IsGenExt N N' P R H) (hs : HasSupports N P R σ) (
   have hTN := hf.mem
   have hfN := hf.fun_mem
   refine hX.mem_of_linked hY hT hx (Z := ZFSet.sep (fun p ↦ ∃ γ ∈ T, ZFSet.pair γ p ∈ f) P)
-    (sep_mem_of_definable (by tvdef) hP) ZFSet.sep_subset (fun p hp q hq ↦ ?_) fun η hη ↦ ?_
+    (sep_mem_of_definable (by zfdef) hP) ZFSet.sep_subset (fun p hp q hq ↦ ?_) fun η hη ↦ ?_
   · obtain ⟨-, γ, hγ, h1⟩ := ZFSet.mem_sep.mp hp
     obtain ⟨-, δ, hδ, h2⟩ := ZFSet.mem_sep.mp hq
     rw [(hf.pair_iff γ hγ p).mp h1, (hf.pair_iff δ hδ q).mp h2]
@@ -541,13 +537,13 @@ theorem exists_works_of_supports (hX : IsGenExt N N' P R H) (hs : HasSupports N 
   have hFin := finSubsetsIn_mem hO
   have hP := hX.P_mem
   have hR := hX.R_mem
-  obtain ⟨T, f, hf, hd⟩ := hs.exists_spread (Φ := fun p γ ↦ ZFSet.pair p γ ∈ Y) hP (by tvdef) hS
+  obtain ⟨T, f, hf, hd⟩ := hs.exists_spread (Φ := fun p γ ↦ ZFSet.pair p γ ∈ Y) hP (by zfdef) hS
   obtain ⟨F, hF, hw⟩ := hc.exists_tail hi he hh hf.mem hf.stat
   have hFN := mem_of_mem_finSubsetsIn hO hF
   have hcv := definable_covIn he hh
   obtain ⟨p, hp⟩ := hX.nonempty
   refine ⟨F, hF, hX.works_of_dense hi (Φ := fun q β ↦ ∃ A ∈ finSubsetsIn N (aleph1In N),
-    (∀ γ ∈ A, ZFSet.pair q γ ∈ Y) ∧ CovIn N (aleph1In N) e h F A β) (by tvdef [hcv]) hp
+    (∀ γ ∈ A, ZFSet.pair q γ ∈ Y) ∧ CovIn N (aleph1In N) e h F A β) (by zfdef [hcv]) hp
     (fun β hβ q hq _ ↦ ?_) fun β hβ r hr ⟨A, hA, h1, h2⟩ ↦ ⟨A, hA, fun γ hγ ↦
       (hT.mem_iff γ (subset_of_mem_finSubsetsIn hO hA hγ)).mpr ⟨r, hr, h1 γ hγ⟩,
       (covIn_iff hi hO (subset_of_mem_finSubsetsIn hO hA) hβ).mp h2⟩⟩

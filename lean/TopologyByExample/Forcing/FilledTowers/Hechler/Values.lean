@@ -45,35 +45,35 @@ def nameAt (A β i : ZFSet.{u}) := pairSnd (apply (apply A β) i)
 
 /-- The relation a countable name gives in a filter. -/
 def graph (g ν : ZFSet.{u}) := ZFSet.sep (fun x ↦ ∃ p ∈ g, ZFSet.pair p x ∈ ν)
-  (ZFSet.prod FS ZFSet.omega)
+  (ZFSet.prod natSeqs ZFSet.omega)
 
 open Classical in
 /-- The bound named by `ν`, with the zero function as a default. -/
 def readBound (g ν : ZFSet.{u}) :=
-  if ZFSet.IsFunc FS ZFSet.omega (graph g ν) then graph g ν else ZFSet.prod FS {∅}
+  if ZFSet.IsFunc natSeqs ZFSet.omega (graph g ν) then graph g ν else ZFSet.prod natSeqs {∅}
 
 /-- The order on indices induced by their evaluations. -/
 def OrderAt (A β g i j : ZFSet.{u}) : Prop :=
   HLe (headAt A β i) (readBound g (nameAt A β i)) (headAt A β j) (readBound g (nameAt A β j))
 
 private theorem graph_mem (hg : g ∈ V) (hn : ν ∈ V) : graph g ν ∈ V :=
-  sep_mem_of_definable (by zfdef) (prod_mem FS_mem omega_mem)
+  sep_mem_of_definable (by zfdef) (prod_mem natSeqs_mem omega_mem)
 
-private theorem zero_mem : ZFSet.prod FS {∅} ∈ funsIn V FS.{u} ZFSet.omega.{u} := by
-  refine (mem_funsIn FS_mem omega_mem).mpr
-    ⟨prod_mem FS_mem (singleton_mem (empty_mem V)), fun x hx ↦ ?_, fun s hs ↦ ⟨∅,
+private theorem zero_mem : ZFSet.prod natSeqs {∅} ∈ funsIn V natSeqs.{u} ZFSet.omega.{u} := by
+  refine (mem_funsIn natSeqs_mem omega_mem).mpr
+    ⟨prod_mem natSeqs_mem (singleton_mem (empty_mem V)), fun x hx ↦ ?_, fun s hs ↦ ⟨∅,
       ZFSet.pair_mem_prod.mpr ⟨hs, ZFSet.mem_singleton.mpr rfl⟩, fun _ h ↦
         ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp h).2⟩⟩
   obtain ⟨s, hs, v, hv, rfl⟩ := ZFSet.mem_prod.mp hx
   exact ZFSet.pair_mem_prod.mpr ⟨hs, ZFSet.mem_singleton.mp hv ▸ ZFSet.omega_zero⟩
 
-theorem readBound_mem (hg : g ∈ V) (hν : ν ∈ V) : readBound g ν ∈ funsIn V FS ZFSet.omega := by
+theorem readBound_mem (hg : g ∈ V) (hν : ν ∈ V) : readBound g ν ∈ funsIn V natSeqs ZFSet.omega := by
   unfold readBound
   split
-  · exact (mem_funsIn FS_mem omega_mem).mpr ⟨graph_mem hg hν, by assumption⟩
+  · exact (mem_funsIn natSeqs_mem omega_mem).mpr ⟨graph_mem hg hν, by assumption⟩
   exact zero_mem
 
-theorem readBound_empty (g : ZFSet.{u}) : readBound g ∅ = ZFSet.prod FS {∅} := by
+theorem readBound_empty (g : ZFSet.{u}) : readBound g ∅ = ZFSet.prod natSeqs {∅} := by
   refine ite_eq_right fun hf ↦ ?_
   obtain ⟨v, hv, -⟩ := hf.2 _ empty_mem_finSeqs_omega
   obtain ⟨p, -, hp⟩ := (ZFSet.mem_sep.mp hv).2
@@ -89,21 +89,21 @@ theorem term_nameAt : Term.{u} fun _ _ ρ ↦ nameAt (ρ 0) (ρ 1) (ρ 2) := by
 
 private theorem term_graph : Term.{u} fun _ _ ρ ↦ graph (ρ 0) (ρ 1) := by
   refine Term.of_mem (fun _ _ _ h ↦ graph_mem (h 0) (h 1)) ?_
-  simp only [graph, ZFSet.mem_sep, FS]
+  simp only [graph, ZFSet.mem_sep, natSeqs]
   uform_auto [CaptureIteration.words_term]
 
 theorem term_readBound : Term.{u} fun _ _ ρ ↦ readBound (ρ 0) (ρ 1) := by
-  refine ⟨fun V _ _ h ↦ trans (funsIn_mem FS_mem omega_mem) (readBound_mem (h 0) (h 1)), ?_⟩
+  refine ⟨fun V _ _ h ↦ trans (funsIn_mem natSeqs_mem omega_mem) (readBound_mem (h 0) (h 1)), ?_⟩
   refine Uniform.of_iff (P := fun _ _ ρ ↦
-    (ZFSet.IsFunc FS ZFSet.omega (graph (ρ 1) (ρ 2)) ∧ ρ 0 = graph (ρ 1) (ρ 2)) ∨
-    (¬ ZFSet.IsFunc FS ZFSet.omega (graph (ρ 1) (ρ 2)) ∧ ρ 0 = ZFSet.prod FS {∅}))
-    (by unfold FS; uform_auto [CaptureIteration.words_term, term_graph]) fun V _ ρ _ ↦ ?_
+    (ZFSet.IsFunc natSeqs ZFSet.omega (graph (ρ 1) (ρ 2)) ∧ ρ 0 = graph (ρ 1) (ρ 2)) ∨
+    (¬ ZFSet.IsFunc natSeqs ZFSet.omega (graph (ρ 1) (ρ 2)) ∧ ρ 0 = ZFSet.prod natSeqs {∅}))
+    (by unfold natSeqs; uform_auto [CaptureIteration.words_term, term_graph]) fun V _ ρ _ ↦ ?_
   unfold readBound
   split <;> simp_all
 
 theorem uniform_orderAt : Uniform.{u} fun _ _ ρ ↦
     OrderAt (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) := by
-  unfold OrderAt HLe FS snoc
+  unfold OrderAt HLe natSeqs snoc
   uform_auto [term_headAt, term_readBound, term_nameAt, CaptureIteration.words_term]
 
 variable (h : Listing M.carrier A) (hβ : β ∈ aleph2In M.carrier)
@@ -111,32 +111,33 @@ variable (h : Listing M.carrier A) (hβ : β ∈ aleph2In M.carrier)
 
 include h hβ in
 theorem Listing.at_index (hi : i ∈ aleph1In M.carrier) :
-    headAt A β i ∈ FS ∧ nameAt A β i ∈ bounds M.carrier β := by
+    headAt A β i ∈ natSeqs ∧ nameAt A β i ∈ bounds M.carrier β := by
   obtain ⟨s, hs, ν, hn, he⟩ := h.total β hβ i hi
   rw [headAt, nameAt, he, pairFst_pair, pairSnd_pair]
   exact ⟨hs, hn⟩
 
 include h hg in
 theorem Listing.bound_mem (hi : i ∈ aleph1In M.carrier) :
-    readBound (B.gset β G) (nameAt A β i) ∈ funsIn (M.extend _ hg).carrier FS ZFSet.omega := by
+    readBound (B.gset β G) (nameAt A β i) ∈ funsIn (M.extend _ hg).carrier natSeqs ZFSet.omega := by
   have := Book.ext_model (B.index_lt hβ) hg
   exact readBound_mem (Book.gset_mem_ext (B.index_lt hβ) hg)
     (Book.subset_ext (B.index_lt hβ) hg
       (trans (bounds_mem (trans aleph2In_mem hβ)) (h.at_index hβ hi).2))
 
 include h hg in
-theorem Listing.realize {s : ZFSet.{u}} (hs : s ∈ FS)
-    (hf : φ ∈ funsIn (M.extend _ hg).carrier FS ZFSet.omega) :
+theorem Listing.realize {s : ZFSet.{u}} (hs : s ∈ natSeqs)
+    (hf : φ ∈ funsIn (M.extend _ hg).carrier natSeqs ZFSet.omega) :
     ∃ i ∈ aleph1In M.carrier, headAt A β i = s ∧ readBound (B.gset β G) (nameAt A β i) = φ := by
   have hi := B.index_lt hβ
   have := Book.ext_model hi hg
-  obtain ⟨hφ, hff⟩ := (mem_funsIn FS_mem omega_mem).mp hf
-  have hC := isCountableIn_of_subset hφ (prod_mem FS_mem omega_mem) hff.1
-    (isCountableIn_prod FS_mem omega_mem isCountableIn_finSeqs_omega isCountableIn_omega)
+  obtain ⟨hφ, hff⟩ := (mem_funsIn natSeqs_mem omega_mem).mp hf
+  have hC := isCountableIn_of_subset hφ (prod_mem natSeqs_mem omega_mem) hff.1
+    (isCountableIn_prod natSeqs_mem omega_mem isCountableIn_finSeqs_omega isCountableIn_omega)
   obtain ⟨ν, hν, hu, hc, he⟩ := KeptPair.exists_countable_name
-    (fsIter_hasCCC M B.mem B.func β hi) hg (prod_mem FS_mem omega_mem) hφ hff.1 hC
+    (fsIter_hasCCC M B.mem B.func β hi) hg (prod_mem natSeqs_mem omega_mem) hφ hff.1 hC
   have hn : ν ∈ bounds M.carrier β :=
-    (mem_cntSubsetsIn (prod_mem (fsDomain_mem (B.index_mem hi)) (prod_mem FS_mem omega_mem))).mpr
+    (mem_cntSubsetsIn (prod_mem (fsDomain_mem (B.index_mem hi))
+      (prod_mem natSeqs_mem omega_mem))).mpr
       ⟨hν, hu, hc⟩
   obtain ⟨i, hv, ha⟩ := h.surj β hβ s hs ν hn
   have heq : graph (B.gset β G) ν = φ := by

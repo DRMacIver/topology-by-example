@@ -64,7 +64,7 @@ private theorem sequence (hc : IsCountablyClosedIn M.carrier P)
       obtain ⟨q, hq, hqp, hqf⟩ : ∃ q ∈ P.P, P.Le q p ∧ ∀ β ∈ α, P.Le q (apply f β) := by
         rcases ZFSet.eq_empty_or_nonempty α with h | ⟨β, hb⟩
         · exact ⟨p, hp, .refl hp, fun i hi ↦ (ZFSet.notMem_empty i (h ▸ hi)).elim⟩
-        obtain ⟨q, hq, hqf⟩ := ((isCountablyClosedIn_iff_isSigmaClosed _).mp hc).closedBelow
+        obtain ⟨q, hq, hqf⟩ := hc.closedBelow
           _ ha _ hm hf (desc (ho.mem ha) hf hs)
         exact ⟨q, hq, (hqf _ hb).trans (hs _ hb).1, hqf⟩
       obtain ⟨r, hr, hrq, he⟩ := hu q hq hqp α ha

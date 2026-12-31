@@ -75,13 +75,13 @@ theorem exists_isOrderTable {Le Su Lb Co : ZFSet.{u} → ZFSet.{u} → Prop} (hP
     ⟨fun h ↦ ⟨_, hsm hξ, hsp hξ, h⟩, fun ⟨p, _, h1, h2⟩ ↦ hse h1 ▸ h2⟩
   obtain ⟨j, hj, hji⟩ := hCc
   obtain ⟨c, hc, hcf, hcs⟩ := exists_selector_of_definable (M := V) hO hw (P := fun ξ n ↦
-    ∃ p ∈ P, ZFSet.pair ξ p ∈ s ∧ ∃ k ∈ C, ZFSet.pair k n ∈ j ∧ Co p k) (by tvdef [hCo])
+    ∃ p ∈ P, ZFSet.pair ξ p ∈ s ∧ ∃ k ∈ C, ZFSet.pair k n ∈ j ∧ Co p k) (by zfdef [hCo])
       fun ξ hξ ↦ by
         obtain ⟨k, hk, h1⟩ := hcol _ (hsm hξ)
         exact ⟨_, apply_mem_codomain hji.1 hk, _, hsm hξ, hsp hξ, k, hk,
           pair_apply_mem_of_isFunc hji.1 hk, h1⟩
   obtain ⟨z, hz', hzf, hzs⟩ := exists_selector_of_definable (M := V) hO hPw (P := fun ξ v ↦
-    ∃ p ∈ P, ZFSet.pair ξ p ∈ s ∧ ∀ m ∈ ZFSet.omega.{u}, m ∈ v ↔ Lb p m) (by tvdef [hLb])
+    ∃ p ∈ P, ZFSet.pair ξ p ∈ s ∧ ∀ m ∈ ZFSet.omega.{u}, m ∈ v ↔ Lb p m) (by zfdef [hLb])
       fun ξ hξ ↦ by
         have hpN := trans hP (hsm hξ)
         have hsp' := hsp hξ
@@ -89,7 +89,7 @@ theorem exists_isOrderTable {Le Su Lb Co : ZFSet.{u} → ZFSet.{u} → Prop} (hP
           ⟨sep_mem_of_definable ?_ hw, ZFSet.sep_subset⟩, _, hsm hξ, hsp', fun m hm ↦
             ZFSet.mem_sep.trans (and_iff_right hm)⟩
         generalize apply s ξ = p at *
-        tvdef [hLb]
+        zfdef [hLb]
   have hcF := isFunction_of_isFunc hcf
   have hzF := isFunction_of_isFunc hzf
   have hcm {ξ n : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) (h : ZFSet.pair ξ n ∈ c) :
@@ -130,7 +130,7 @@ theorem exists_isOrderTable {Le Su Lb Co : ZFSet.{u} → ZFSet.{u} → Prop} (hP
       exact ⟨fun h ↦ ⟨_, hsm hξ, hsp hξ, _, hsm hη, hsp hη, h⟩, fun ⟨p, _, h1, q, _, h2, h3⟩ ↦
         hse h1 ▸ hse h2 ▸ h3⟩
     rw [this]
-    exact pairSep_mem (by tvdef [hLe]) hO hO
+    exact pairSep_mem (by zfdef [hLe]) hO hO
   · have : codeSupp (aleph1In V) s Su = ZFSet.pairSep (fun ξ β ↦ ∃ p ∈ P, ZFSet.pair ξ p ∈ s ∧
         Su p β) (aleph1In V) (aleph1In V) := by
       ext y
@@ -138,7 +138,7 @@ theorem exists_isOrderTable {Le Su Lb Co : ZFSet.{u} → ZFSet.{u} → Prop} (hP
       exact exists_congr fun ξ ↦ and_congr_right fun hξ ↦ exists_congr fun β ↦ and_congr_right
         fun _ ↦ and_congr_right fun _ ↦ hdef ξ hξ β
     rw [this]
-    exact pairSep_mem (by tvdef [hSu]) hO hO
+    exact pairSep_mem (by zfdef [hSu]) hO hO
   · obtain ⟨k, hk, hkn, hck⟩ := hcm hη hn
     obtain ⟨Q, hQ, h1, h2⟩ := hjoint _ (hsm hζ) _ (hsm hη) ((hL hζ hη).mp hle) k hk hck
     have hQw {m : ZFSet.{u}} (hm : m ∈ Q) : m ∈ ZFSet.omega.{u} :=
@@ -176,7 +176,7 @@ theorem exists_new_number (h : Avoid.Codes V x i B) (hξ : ξ ∈ aleph1In V) {Z
   suffices ∀ Z : Set ZFSet.{u}, Z.Finite → (∀ η ∈ Z, η ∈ aleph1In V ∧ η ≠ ξ) →
       ¬ Hechler.Often fun k ↦ ZFSet.pair ξ k ∈ B ∧ ∃ η ∈ Z, ZFSet.pair η k ∈ B by
     refine this _ hZ hZO fun l hl ↦ ?_
-    obtain ⟨k, hk, hlk, h1⟩ := h.often hξ _ (Hechler.omega_union hm hl)
+    obtain ⟨k, hk, hlk, h1⟩ := h.often hξ _ (union_mem_omega hm hl)
     have hmk := Hechler.mem_of_subset_of_mem hm hk (fun _ h ↦ ZFSet.mem_union.mpr (.inl h)) hlk
     exact ⟨k, hk, Hechler.mem_of_subset_of_mem hl hk (fun _ h ↦ ZFSet.mem_union.mpr (.inr h)) hlk,
       h1, hno k hk hmk h1⟩
@@ -238,15 +238,15 @@ theorem exists_cohenTable (h : Avoid.Codes V x i B) (hs : s ∈ V)
   have hS : Definable2 V (fun p A ↦ Sep V B A p) := by
     unfold Sep
     generalize aleph1In V = O, ({∅} : ZFSet.{u}) = o at *
-    tvdef
+    zfdef
   have hLb : Definable2 V (CohenLabel V B) := by
     unfold CohenLabel
     generalize aleph1In V = O, ({∅} : ZFSet.{u}) = o at *
-    tvdef
+    zfdef
   obtain ⟨c, z, h1, -⟩ := exists_isOrderTable (V := V) (P := cohen V) (o := ∅)
     (Le := fun p q ↦ q ⊆ p) (Su := fun _ _ ↦ False) (Lb := CohenLabel V B)
     (Co := fun p A ↦ Sep V B A p) (C := finSubsetsIn V ZFSet.omega) cohen_mem hs hsf hss h0
-    (by tvdef) (((PureDelta0.mem 0 0).toDefinable2 (M := V) [] (by simp)).of_iff fun _ _ ↦
+    (by zfdef) (((PureDelta0.mem 0 0).toDefinable2 (M := V) [] (by simp)).of_iff fun _ _ ↦
       iff_of_false (ZFSet.mem_irrefl _) id) hLb hS (fun _ _ _ h ↦ h)
     (fun _ _ ↦ ZFSet.empty_subset _) (fun _ _ _ _ _ _ h1 h2 _ h ↦ h1 (h2 h)) (fun _ h ↦ h)
     (finSubsetsIn_mem hw) (hasInjectionIn_finSubsetsIn hw hw (isCardinalIn_alephNatIn 0)
@@ -372,21 +372,21 @@ theorem definable_codingLe (hB : B ∈ V) : Definable2 V (CodingLe V B) := by
   have h2 := finSubsetsIn_mem (aleph1In_mem (M := V))
   unfold CodingLe
   generalize finSubsetsIn V ZFSet.omega = P, finSubsetsIn V (aleph1In V) = Q at *
-  tvdef
+  zfdef
 
 theorem definable_codingSupp : Definable2 V (CodingSupp V) := by
   have h1 := finSubsetsIn_mem (omega_mem (M := V))
   have h2 := finSubsetsIn_mem (aleph1In_mem (M := V))
   unfold CodingSupp
   generalize finSubsetsIn V ZFSet.omega = P, finSubsetsIn V (aleph1In V) = Q at *
-  tvdef
+  zfdef
 
 theorem definable_codingLabel (hB : B ∈ V) : Definable2 V (CodingLabel V B) := by
   have h1 := finSubsetsIn_mem (omega_mem (M := V))
   have h2 := finSubsetsIn_mem (aleph1In_mem (M := V))
   unfold CodingLabel
   generalize finSubsetsIn V ZFSet.omega = P, finSubsetsIn V (aleph1In V) = Q at *
-  tvdef
+  zfdef
 
 /-- Finitely many finite sets of countable ordinals have a finite union. -/
 private theorem exists_union {A : Set ZFSet.{u}} (hA : A.Finite) {D : ZFSet.{u}}
@@ -420,7 +420,7 @@ theorem exists_codingTable (hB : B ∈ V) (hs : s ∈ V)
   have he {A : ZFSet.{u}} (hA : A ∈ V) : ∅ ∈ finSubsetsIn V A := empty_mem_finSubsetsIn hA
   have hCo : Definable2 V (fun p a ↦ ∃ E ∈ finSubsetsIn V (aleph1In V), p = ZFSet.pair a E) := by
     generalize finSubsetsIn V (aleph1In V) = Q at *
-    tvdef
+    zfdef
   obtain ⟨c, z, h1, j, hj, h2⟩ := exists_isOrderTable (V := V) (P := coding V)
     (o := ZFSet.pair ∅ ∅) (Le := CodingLe V B) (Su := CodingSupp V) (Lb := CodingLabel V B)
     (Co := fun p a ↦ ∃ E ∈ finSubsetsIn V (aleph1In V), p = ZFSet.pair a E)

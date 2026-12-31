@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Dominating
 public import TopologyByExample.Forcing.PartitionForcing.Different.Bounding
 public import TopologyByExample.Forcing.PartitionForcing.SouslinLimit
 import TopologyByExample.Forcing.ProperPreservation.Covering.Iterate

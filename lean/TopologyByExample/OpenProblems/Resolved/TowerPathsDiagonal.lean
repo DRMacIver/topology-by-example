@@ -37,15 +37,15 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {P : ForcingPoset N} {G : Set Z
   {O B e D : ZFSet.{u}}
 
 private theorem forbid (hD : D ∈ N)
-    (hf : ∀ t ∈ FS.{u}, ¬ Often fun j ↦ ZFSet.pair t j ∈ D) :
-    ∃ φ ∈ blocks N O B, ∀ t ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u},
+    (hf : ∀ t ∈ natSeqs.{u}, ¬ Often fun j ↦ ZFSet.pair t j ∈ D) :
+    ∃ φ ∈ blocks N O B, ∀ t ∈ natSeqs.{u}, ∀ k ∈ ZFSet.omega.{u},
       ∀ j ∈ ZFSet.omega.{u}, j ∉ k → ZFSet.pair t j ∈ D → ZFSet.pair t k ∈ φ := by
   let φ := ZFSet.pairSep (fun t k ↦ ∃ j ∈ ZFSet.omega, j ∉ k ∧ ZFSet.pair t j ∈ D)
-    FS ZFSet.omega
+    natSeqs ZFSet.omega
   have hφ : φ ∈ N := pairSep_mem (((PureDelta0.bex 2
     ((PureDelta0.mem 0 2).not.and (PureDelta0.pair_mem 1 0 4))).toDefinable2
       (M := N) [ZFSet.omega, D] (by simp [omega_mem, hD])).of_iff fun _ _ ↦ Iff.rfl)
-        FS_mem omega_mem
+        natSeqs_mem omega_mem
   refine ⟨φ, mem_blocks.mpr ⟨hφ, Filling.pairSep_subset, ?_⟩, fun t ht k hk j hj hjk h ↦
     pair_mem_pairSep.mpr ⟨ht, hk, j, hj, hjk, h⟩⟩
   intro t ht i _ ho
@@ -57,11 +57,11 @@ private theorem forbid (hD : D ∈ N)
 private theorem meet (hG : IsGeneric P G)
     (hc : IsCopy (blocks N O B) P.le P.P e) (he : e ∈ N) (hO : O ∈ N) (hB : B ∈ N)
     {φ : ZFSet.{u}} (hφ : φ ∈ blocks N O B) :
-    ∃ p ∈ G, ∃ t ∈ FS.{u}, ∃ ψ ∈ blocks N O B, ZFSet.pair p (ZFSet.pair t ψ) ∈ e ∧ φ ⊆ ψ := by
-  let D := ZFSet.sep (fun p ↦ ∃ t ∈ FS.{u}, ∃ ψ ∈ blocks N O B,
+    ∃ p ∈ G, ∃ t ∈ natSeqs.{u}, ∃ ψ ∈ blocks N O B, ZFSet.pair p (ZFSet.pair t ψ) ∈ e ∧ φ ⊆ ψ := by
+  let D := ZFSet.sep (fun p ↦ ∃ t ∈ natSeqs.{u}, ∃ ψ ∈ blocks N O B,
     ZFSet.pair p (ZFSet.pair t ψ) ∈ e ∧ φ ⊆ ψ) P.P
   have hm : D ∈ N := by
-    have hF := FS_mem (N := N)
+    have hF := natSeqs_mem (V := N)
     have hb := blocks_mem hO hB
     have hφN := (mem_blocks.mp hφ).1
     refine CanjarIteration.sep_mem' P.P_mem ?_
@@ -78,10 +78,10 @@ private theorem meet (hG : IsGeneric P G)
 /-- Some generic condition avoids all later errors and extends a prescribed condition. -/
 theorem avoid (hG : IsGeneric P G) (hc : IsCopy (blocks N O B) P.le P.P e)
     (he : e ∈ N) (hO : O ∈ N) (hB : B ∈ N) (hD : D ∈ N)
-    (hf : ∀ t ∈ FS.{u}, ¬ Often fun j ↦ ZFSet.pair t j ∈ D)
+    (hf : ∀ t ∈ natSeqs.{u}, ¬ Often fun j ↦ ZFSet.pair t j ∈ D)
     {p : ZFSet.{u}} (hp : p ∈ G) :
-    ∃ q ∈ G, P.Le q p ∧ ∃ s ∈ FS.{u}, ∃ ψ ∈ blocks N O B,
-      ZFSet.pair q (ZFSet.pair s ψ) ∈ e ∧ ∀ t ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u},
+    ∃ q ∈ G, P.Le q p ∧ ∃ s ∈ natSeqs.{u}, ∃ ψ ∈ blocks N O B,
+      ZFSet.pair q (ZFSet.pair s ψ) ∈ e ∧ ∀ t ∈ natSeqs.{u}, ∀ k ∈ ZFSet.omega.{u},
         ∀ j ∈ ZFSet.omega.{u}, j ∉ k → ZFSet.pair t j ∈ D → ZFSet.pair t k ∈ ψ := by
   obtain ⟨φ, hφ, ha⟩ := forbid (O := O) (B := B) hD hf
   obtain ⟨r, hr, t, ht, χ, hχ, her, hsub⟩ := meet hG hc he hO hB hφ
@@ -95,11 +95,11 @@ theorem avoid (hG : IsGeneric P G) (hc : IsCopy (blocks N O B) P.le P.P e)
 @[expose] def At (u j t : ZFSet.{u}) : Prop :=
   ∃ k ∈ ZFSet.omega.{u}, ∃ l ∈ ZFSet.omega.{u}, j ∉ k ∧ j ∈ l ∧ snoc (snoc t k) l ⊆ u
 
-private theorem cross {u j : ZFSet.{u}} (hu : u ∈ FS.{u})
+private theorem cross {u j : ZFSet.{u}} (hu : u ∈ natSeqs.{u})
     (hh : ∃ l ∈ ran u, j ∈ l) :
-    (∃ t ∈ FS.{u}, At u j t) ∨ ∃ l ∈ ZFSet.omega.{u}, j ∈ l ∧ snoc ∅ l ⊆ u := by
-  suffices ∀ u ∈ FS.{u}, (∃ l ∈ ran u, j ∈ l) →
-      (∃ t ∈ FS.{u}, At u j t) ∨ ∃ l ∈ ZFSet.omega.{u}, j ∈ l ∧ snoc ∅ l ⊆ u from
+    (∃ t ∈ natSeqs.{u}, At u j t) ∨ ∃ l ∈ ZFSet.omega.{u}, j ∈ l ∧ snoc ∅ l ⊆ u := by
+  suffices ∀ u ∈ natSeqs.{u}, (∃ l ∈ ran u, j ∈ l) →
+      (∃ t ∈ natSeqs.{u}, At u j t) ∨ ∃ l ∈ ZFSet.omega.{u}, j ∈ l ∧ snoc ∅ l ⊆ u from
     this u hu hh
   intro v hv
   induction hv using finSeqs_induction with
@@ -126,20 +126,20 @@ private theorem cross {u j : ZFSet.{u}} (hu : u ∈ FS.{u})
 
 /-- A prefix chosen from a generic stem. -/
 @[expose] def Along (F e : ZFSet.{u}) (G : Set ZFSet.{u}) (j t : ZFSet.{u}) : Prop :=
-  ∃ p ∈ G, ∃ u ∈ FS.{u}, ∃ ψ ∈ F, ZFSet.pair p (ZFSet.pair u ψ) ∈ e ∧ At u j t
+  ∃ p ∈ G, ∃ u ∈ natSeqs.{u}, ∃ ψ ∈ F, ZFSet.pair p (ZFSet.pair u ψ) ∈ e ∧ At u j t
 
 /-- The generic branch takes arbitrarily large values. -/
 @[expose] def Wide (F e : ZFSet.{u}) (G : Set ZFSet.{u}) : Prop :=
-  ∀ j ∈ ZFSet.omega.{u}, ∃ p ∈ G, ∃ u ∈ FS.{u}, ∃ ψ ∈ F,
+  ∀ j ∈ ZFSet.omega.{u}, ∃ p ∈ G, ∃ u ∈ natSeqs.{u}, ∃ ψ ∈ F,
     ZFSet.pair p (ZFSet.pair u ψ) ∈ e ∧ ∃ l ∈ ran u, j ∈ l
 
 variable {F : ZFSet.{u}}
 
 private theorem common (hG : IsGeneric P G) (hc : IsCopy F P.le P.P e)
-    {p q s t φ ψ : ZFSet.{u}} (hp : p ∈ G) (hs : s ∈ FS.{u}) (hφ : φ ∈ F)
-    (he : ZFSet.pair p (ZFSet.pair s φ) ∈ e) (hq : q ∈ G) (ht : t ∈ FS.{u}) (hψ : ψ ∈ F)
+    {p q s t φ ψ : ZFSet.{u}} (hp : p ∈ G) (hs : s ∈ natSeqs.{u}) (hφ : φ ∈ F)
+    (he : ZFSet.pair p (ZFSet.pair s φ) ∈ e) (hq : q ∈ G) (ht : t ∈ natSeqs.{u}) (hψ : ψ ∈ F)
     (he' : ZFSet.pair q (ZFSet.pair t ψ) ∈ e) :
-    ∃ u ∈ FS.{u}, ∃ χ ∈ F, ALe u χ s φ ∧ ALe u χ t ψ := by
+    ∃ u ∈ natSeqs.{u}, ∃ χ ∈ F, ALe u χ s φ ∧ ALe u χ t ψ := by
   obtain ⟨r, hr, hrp, hrq⟩ := hG.directed hp hq
   obtain ⟨u, hu, χ, hχ, ha⟩ := hc.total r (hG.subset hr)
   exact ⟨u, hu, χ, hχ,
@@ -153,7 +153,7 @@ private theorem inside {v t l j b : ZFSet.{u}} (hb : b ∈ ZFSet.omega.{u}) (hj 
 
 /-- Every sufficiently large label is crossed along the branch. -/
 theorem eventual (hG : IsGeneric P G) (hc : IsCopy F P.le P.P e) (hw : Wide F e G) :
-    ∃ b ∈ ZFSet.omega.{u}, ∀ j ∈ ZFSet.omega.{u}, b ∈ j → ∃ t ∈ FS.{u}, Along F e G j t := by
+    ∃ b ∈ ZFSet.omega.{u}, ∀ j ∈ ZFSet.omega.{u}, b ∈ j → ∃ t ∈ natSeqs.{u}, Along F e G j t := by
   obtain ⟨p, hp, v, hv, φ, hφ, he, k, hk, -⟩ := hw _ ZFSet.omega_zero
   obtain ⟨b, hb, hh⟩ := exists_bound_ran hv
   refine ⟨b, hb, fun j hj hbj ↦ ?_⟩
@@ -178,10 +178,10 @@ theorem eventual (hG : IsGeneric P G) (hc : IsCopy F P.le P.P e) (hw : Wide F e 
 of the filter, and the chosen label avoids a prescribed row-finite set. -/
 theorem late (hG : IsGeneric P G) (hc : IsCopy (blocks N O B) P.le P.P e)
     (he : e ∈ N) (hO : O ∈ N) (hB : B ∈ N) (hD : D ∈ N)
-    (hf : ∀ t ∈ FS.{u}, ¬ Often fun j ↦ ZFSet.pair t j ∈ D)
+    (hf : ∀ t ∈ natSeqs.{u}, ¬ Often fun j ↦ ZFSet.pair t j ∈ D)
     (hw : Wide (blocks N O B) e G) {p : ZFSet.{u}} (hp : p ∈ G) :
     ∃ b ∈ ZFSet.omega.{u}, ∀ j ∈ ZFSet.omega.{u}, b ∈ j →
-      ∀ t ∈ FS.{u}, Along (blocks N O B) e G j t →
+      ∀ t ∈ natSeqs.{u}, Along (blocks N O B) e G j t →
       ZFSet.pair t j ∉ D ∧ ∃ r ∈ P.P, P.Le r p ∧
         ∃ φ ∈ blocks N O B, ZFSet.pair r (ZFSet.pair t φ) ∈ e := by
   obtain ⟨q, hq, hqp, s, hs, ψ, hψ, heq, hbad⟩ := avoid hG hc he hO hB hD hf hp

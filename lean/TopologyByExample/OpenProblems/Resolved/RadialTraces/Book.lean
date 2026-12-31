@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Iteration
 public import TopologyByExample.OpenProblems.Resolved.RadialTraces.Property
+import TopologyByExample.Forcing.Iteration.FiniteSupport.SouslinTree
 
 /-!
 # Bookkeeping for growth families
@@ -45,8 +46,8 @@ theorem schedule (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
   obtain ⟨θ, hθ⟩ := FSBook.exists_formula_pair hΘ
   have hri := isFunction_of_isFunc hrf
   have hNM : fsNicePreorders M.carrier ∈ M.carrier := fsNicePreorders_mem
-  have hcM : FS.{u} ∈ M.carrier := FS_mem
-  let L (α l F₀ F : ZFSet.{u}) := FSBook.Loc M.carrier θ (ZFSet.pair F₀ FS) α l ∅ F
+  have hcM : natSeqs.{u} ∈ M.carrier := natSeqs_mem
+  let L (α l F₀ F : ZFSet.{u}) := FSBook.Loc M.carrier θ (ZFSet.pair F₀ natSeqs) α l ∅ F
   let P (α l F : ZFSet.{u}) := ∃ F₀ ∈ fsNicePreorders M.carrier,
     ZFSet.pair α F₀ ∈ raw ∧ L α l F₀ F
   have hP : Definable3 M.carrier P :=
@@ -57,12 +58,12 @@ theorem schedule (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
   obtain ⟨book, hb, hbf, hbC⟩ := exists_dynamic_fsBook hC hu
   let b : Book M := ⟨book, hb, hbf⟩
   have hpM {F₀ : ZFSet.{u}} (hF₀ : F₀ ∈ fsNicePreorders M.carrier) :
-      ZFSet.pair F₀ FS ∈ M.carrier := pair_mem (trans hNM hF₀) hcM
+      ZFSet.pair F₀ natSeqs ∈ M.carrier := pair_mem (trans hNM hF₀) hcM
   have hreal {F₀ F α : ZFSet.{u}} (hF₀ : F₀ ∈ fsNicePreorders M.carrier)
       (hF : F ∈ fsNicePreorders M.carrier) (hα : α ∈ aleph2In M.carrier) (K : Set ZFSet.{u})
       (hK : IsGeneric (FSBook.before M hb hbf hα) K) : Realize (M.extend _ hK).carrier θ
-        (FSBook.env' F (genericSet (FSBook.before M hb hbf hα) K) (aleph1In M.carrier)
-          (ZFSet.pair F₀ FS)) ↔ Uses (M.extend _ hK).carrier
+        (env4 F (genericSet (FSBook.before M hb hbf hα) K) (aleph1In M.carrier)
+          (ZFSet.pair F₀ natSeqs)) ↔ Uses (M.extend _ hK).carrier
             (fsEvalRel M.carrier F (genericSet (FSBook.before M hb hbf hα) K))
             (aleph1In M.carrier)
             (fsEvalRel M.carrier F₀ (genericSet (FSBook.before M hb hbf hα) K)) := by
@@ -72,7 +73,7 @@ theorem schedule (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
     have hE {F : ZFSet.{u}} (hF : F ∈ fsNicePreorders M.carrier) :=
       fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hs hF hG
     rw [hθ _ (trans (M := (M.extend _ hK).carrier)) F (hs (trans hNM hF)) F₀
-      (hs (trans hNM hF₀)) _ hG _ (hs aleph1In_mem) FS (hs hcM)
+      (hs (trans hNM hF₀)) _ hG _ (hs aleph1In_mem) natSeqs (hs hcM)
       (hs (hpM hF₀)) _ (hE hF) _ (hE hF₀)
       (FSBook.mem_evalRel_iff hF) (FSBook.mem_evalRel_iff hF₀)]
     exact hspec _ _ _ _ (hE hF₀) (hs aleph1In_mem)

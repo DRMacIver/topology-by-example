@@ -50,7 +50,7 @@ theorem test_d0_combo :
         IsInjection (ρ 0) (ρ 1) (ρ 2)) := by
   pure_delta0
 
-/-- Bounded quantifier over ordered pairs using `d0_ball_pair`. -/
+/-- Bounded quantifier over ordered pairs using `PureDelta0.ball_pair_mem`. -/
 theorem test_d0_pair_quant :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
       ∀ x y, ZFSet.pair x y ∈ ρ 0 → x ∈ ρ 1 ∧ y ∈ ρ 2) := by

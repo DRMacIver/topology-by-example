@@ -9,6 +9,8 @@ public import TopologyByExample.Forcing.Constructible.DiamondStat.Model
 public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.OCAZFC.Reflect
 public import TopologyByExample.Forcing.OpenColouring.NoTower
+import TopologyByExample.Forcing.Constructible.Consequences
+import TopologyByExample.Forcing.Iteration.FiniteSupport.FinalModel
 import TopologyByExample.Forcing.OpenColouring.Covers
 
 /-!

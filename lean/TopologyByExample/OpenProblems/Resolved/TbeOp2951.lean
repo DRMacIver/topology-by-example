@@ -881,7 +881,7 @@ private theorem syntax_principle : TreePoset.Uniform fun V _ _ ↦ Principle V :
     PureFormula.all (tail_formula.toPureFormula.imp (PureFormula.ex
       ((PureFormula.hasInjectionIn 0 4).and (PureFormula.all h.toPureFormula))))
   exact CaptureFormula.app₃ (R := fun V _ ↦ FormulaBody V)
-    (FormulaMeta.pureFormula_toUniform hu) (FormulaMeta.term_prod .aleph1 .omega) .omega .aleph1
+    (TreePoset.Uniform.of_pure hu) (FormulaMeta.term_prod .aleph1 .omega) .omega .aleph1
 
 /-- A covering principle for relations coding refinement of neighborhoods along ω₁. -/
 public def Hypothesis : Prop := Principle Set.univ

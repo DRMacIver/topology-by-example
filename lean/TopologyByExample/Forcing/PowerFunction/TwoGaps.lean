@@ -20,6 +20,7 @@ import TopologyByExample.Forcing.MartinAxiom.Sentences
 The statements `𝔠 = ℵ₇` and `ℵ_ω ≤ 2^𝔠` are consistent together.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+Codex updated the sentence reference under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -62,7 +63,7 @@ theorem ccc_preserves_powerContinuumGeAlephOmega (M : CTM.{u})
 /-- Both statements hold in a single countable transitive model. -/
 theorem exists_ctm_two_gaps :
     ∃ N : CTM.{u}, Satisfies N.carrier (continuumAtSentence 7) ∧
-      Satisfies N.carrier powerContinuumGeAlephOmegaSentence := by
+      Satisfies N.carrier PowerContinuumGeAlephOmegaIn.exists_sentence.{u}.choose := by
   obtain ⟨M, hCH, _, hp, _⟩ := exists_ctm_ch_large_powerContinuum.{u}
   let P := cohenPoset M.carrier (alephNatIn M.carrier 7) (alephNatIn_mem 7)
   have hc : HasCCC M.carrier P := cohenPoset_hasCCC (M := M.carrier) (alephNatIn_mem 7)
@@ -77,7 +78,7 @@ def twoGapsConsistentWithZFC :
     ConsistentWithZFC ((𝔠 : Cardinal.{0}) = Cardinal.aleph 7 ∧
       Cardinal.aleph.{0} ω ≤ 2 ^ (𝔠 : Cardinal.{0})) where
   sentence := (continuumAtSentence 7).and powerContinuumGeAlephOmegaSentence
-  isSentence := rfl
+  isSentence := .and rfl isSentence_powerContinuumGeAlephOmegaSentence
   faithful := and_congr (satisfies_continuumAtSentence_univ_iff 7)
     satisfies_powerContinuumGeAlephOmegaSentence_univ_iff
   model := exists_ctm_two_gaps.{0}

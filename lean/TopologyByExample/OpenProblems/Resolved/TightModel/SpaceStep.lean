@@ -48,7 +48,7 @@ structure Valid : Prop where
   /-- The coherent tree permits prefix replacement. -/
   merging : Merging E.T
   /-- Countable ordinal indices for the points. -/
-  small : Small M.carrier E.X
+  small : SmallIn M.carrier E.X
   /-- The open labels are countable ordinals. -/
   indices : E.I ⊆ aleph1In M.carrier
   /-- The basis on every branch gives a regular space. -/

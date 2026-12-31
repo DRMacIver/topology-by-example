@@ -90,9 +90,9 @@ an earlier model when $B$ has
 ground size at most $\aleph_1$, $F$ has final size at most $\aleph_1$ and
 the requisite cardinals are preserved.
 
-* [Finite-support random forcing](../../../lean/TopologyByExample/Forcing/FSRandom/Cichon.lean)
-  supplies preservation by ccc. The existing `fsIter_aleph1_subset_stage`
-  follows by transitivity from `finiteSupport_family`.
+* In [finite support](../../../lean/TopologyByExample/Forcing/Iteration/CaptureFamilies.lean),
+  ccc gives preservation. The random iteration uses `fsIter_aleph1_subset_stage`,
+  which follows by transitivity from `finiteSupport_family`.
 * [Mathias forcing](../../../lean/TopologyByExample/Forcing/Mathias/Catch.lean)
   supplies preservation from its iteration hypotheses.
   `countableSupport_family` itself only needs preservation of $\omega_1$

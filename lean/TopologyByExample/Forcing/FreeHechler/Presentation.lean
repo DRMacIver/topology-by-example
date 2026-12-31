@@ -32,23 +32,23 @@ open TransitiveModel TreePoset CaptureFormula
 namespace Hechler
 
 private theorem uniform_le : Uniform.{u} fun _ _ ρ ↦ HLe (ρ 0) (ρ 1) (ρ 2) (ρ 3) := by
-  unfold HLe FS snoc
+  unfold HLe natSeqs snoc
   uform_auto [CaptureIteration.words_term]
 
 /-- The property of a specified enumeration being a copy of Hechler forcing. -/
 theorem uniform_isCopy : Uniform.{u} fun V _ ρ ↦ IsCopy V (ρ 0) (ρ 1) (ρ 2) := by
   have h : Uniform.{u} fun V _ ρ ↦
-      (∀ i ∈ ρ 1, ∃ s ∈ FS, ∃ f ∈ funsIn V FS ZFSet.omega,
+      (∀ i ∈ ρ 1, ∃ s ∈ natSeqs, ∃ f ∈ funsIn V natSeqs ZFSet.omega,
         ZFSet.pair i (ZFSet.pair s f) ∈ ρ 2) ∧
-      (∀ s ∈ FS, ∀ f ∈ funsIn V FS ZFSet.omega, ∃ i ∈ ρ 1,
+      (∀ s ∈ natSeqs, ∀ f ∈ funsIn V natSeqs ZFSet.omega, ∃ i ∈ ρ 1,
         ZFSet.pair i (ZFSet.pair s f) ∈ ρ 2) ∧
-      (∃ f ∈ funsIn V FS ZFSet.omega, (∀ s ∈ FS, apply f s = ∅) ∧
+      (∃ f ∈ funsIn V natSeqs ZFSet.omega, (∀ s ∈ natSeqs, apply f s = ∅) ∧
         ZFSet.pair ∅ (ZFSet.pair ∅ f) ∈ ρ 2) ∧
-      ∀ i ∈ ρ 1, ∀ j ∈ ρ 1, ∀ s ∈ FS, ∀ t ∈ FS,
-        ∀ f ∈ funsIn V FS ZFSet.omega, ∀ g ∈ funsIn V FS ZFSet.omega,
+      ∀ i ∈ ρ 1, ∀ j ∈ ρ 1, ∀ s ∈ natSeqs, ∀ t ∈ natSeqs,
+        ∀ f ∈ funsIn V natSeqs ZFSet.omega, ∀ g ∈ funsIn V natSeqs ZFSet.omega,
         ZFSet.pair i (ZFSet.pair s f) ∈ ρ 2 → ZFSet.pair j (ZFSet.pair t g) ∈ ρ 2 →
           (ZFSet.pair i j ∈ ρ 0 ↔ HLe s f t g) := by
-    unfold FS
+    unfold natSeqs
     uform_auto [uniform_le, CaptureIteration.words_term]
   exact h.of_iff fun _ _ _ _ ↦
     ⟨fun ⟨a, b, c, d⟩ ↦ ⟨a, b, c, d⟩, fun ⟨a, b, c, d⟩ ↦ ⟨a, b, c, d⟩⟩
@@ -103,14 +103,14 @@ namespace Book
 @[expose] def Presentation (V : Set ZFSet.{u}) [TransitiveModel V] (R z : ZFSet.{u}) : Prop :=
   ∃ S ∈ V, ∃ e ∈ V, ∃ A ∈ V, ∃ P ∈ V,
     z = ZFSet.pair (ZFSet.pair S e) (ZFSet.pair A P) ∧
-    ((S = ∅ ∧ A = Hechler.FS ∧ P = funsIn V Hechler.FS ZFSet.omega ∧
+    ((S = ∅ ∧ A = natSeqs ∧ P = funsIn V natSeqs ZFSet.omega ∧
       Hechler.IsCopy V R (aleph1In V) e) ∨
     (S ≠ ∅ ∧ FreePoset.Thin V S ∧ A = FreePoset.freeParts V S ∧ P = FreePoset.promises V S ∧
       FreePoset.IsCopy A P R (aleph1In V) e))
 
 /-- The presentation relation is uniformly first-order definable. -/
 theorem uniform_presentation : Uniform.{u} fun V _ ρ ↦ Presentation V (ρ 1) (ρ 0) := by
-  unfold Presentation Hechler.FS FreePoset.promises
+  unfold Presentation natSeqs FreePoset.promises
   uform_auto [Hechler.uniform_isCopy, FreePoset.uniform_isCopy, FreePoset.uniform_thin,
     FreePoset.term_free, FreePoset.term_bounded, CaptureIteration.words_term]
 

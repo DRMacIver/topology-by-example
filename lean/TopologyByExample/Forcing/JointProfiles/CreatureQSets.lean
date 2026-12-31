@@ -15,7 +15,7 @@ import TopologyByExample.Forcing.CreatureModel.Model
 import TopologyByExample.Forcing.CreatureTower.Covering
 import TopologyByExample.Forcing.CreatureTower.Facts
 import TopologyByExample.Forcing.CreatureTower.Model
-import TopologyByExample.Forcing.FSRandom.Bounding
+import TopologyByExample.Forcing.Combinatorics.TowerOfCH
 import TopologyByExample.Forcing.FiniteNorm.Instance
 import TopologyByExample.Forcing.MeasuredModel.Final
 import TopologyByExample.Forcing.ProperModels.TreeReals

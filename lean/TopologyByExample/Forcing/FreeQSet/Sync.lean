@@ -79,7 +79,7 @@ theorem Sync.split (ha : Sync M e δ ξ m c p) (h : CohenCopy M R e)
     (isFiniteIn_union (dom_mem hi) (dom_mem hj) hdi hdj) row row
   let x := ZFSet.pair row (zfNat n)
   have hx : x ∈ ZFSet.prod (zeroRows M) ZFSet.omega := ZFSet.pair_mem_prod.mpr
-    ⟨ZFSet.pair_mem_prod.mpr ⟨zfNat_zero_mem_two, hη⟩, zfNat_mem_omega n⟩
+    ⟨ZFSet.pair_mem_prod.mpr ⟨zero_mem_two, hη⟩, zfNat_mem_omega n⟩
   let Q (k : ι) := if k = i then insert (ZFSet.pair x ∅) (apply e (p k))
     else if k = j then insert (ZFSet.pair x (zfNat 1)) (apply e (p k)) else apply e (p k)
   have hQ (k) : Q k ∈ (zeroPoset M).P := by
@@ -87,7 +87,7 @@ theorem Sync.split (ha : Sync M e δ ξ m c p) (h : CohenCopy M R e)
     split_ifs with he he
     · subst k
       exact insert_mem_cohenPoset hw (hP i) hx
-        (fun h ↦ hn (ZFSet.mem_union.mpr (.inl h))) zfNat_zero_mem_two
+        (fun h ↦ hn (ZFSet.mem_union.mpr (.inl h))) zero_mem_two
     · subst k
       exact insert_mem_cohenPoset hw (hP j) hx
         (fun h ↦ hn (ZFSet.mem_union.mpr (.inr h))) zfNat_one_mem_two

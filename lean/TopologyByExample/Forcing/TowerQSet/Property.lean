@@ -86,30 +86,30 @@ private theorem pureFormula_raw : PureFormula Raw.{u} := by
   exact PureFormula.bex_pair 2 (PureFormula.ex ((PureDelta0.isOmega 0).toPureFormula.and
     (PureFormula.ex (h1.and (h2.and (PureFormula.ex (h3.and h4)))))))
 
-private theorem raw_iff : Raw N (FSBook.env R O (ZFSet.pair FS A)) ↔ Prikry N A R O := by
+private theorem raw_iff : Raw N (FSBook.env R O (ZFSet.pair natSeqs A)) ↔ Prikry N A R O := by
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   have hF {U φ : ZFSet.{u}} (hφ : φ ∈ N) : φ ∈ dual N U ↔
-      (∀ z ∈ φ, ∃ u ∈ FS.{u}, ∃ k ∈ ZFSet.omega.{u}, z = ZFSet.pair u k) ∧
-      ∀ u ∈ FS.{u}, ∃ D ∈ U, ∀ k ∈ D, ZFSet.pair u k ∉ φ := by
+      (∀ z ∈ φ, ∃ u ∈ natSeqs.{u}, ∃ k ∈ ZFSet.omega.{u}, z = ZFSet.pair u k) ∧
+      ∀ u ∈ natSeqs.{u}, ∃ D ∈ U, ∀ k ∈ D, ZFSet.pair u k ∉ φ := by
     rw [mem_dual, and_iff_right hφ]
     exact and_congr_left fun _ ↦ forall₂_congr fun z _ ↦ ZFSet.mem_prod
   constructor
   · rintro ⟨p, A', he, _, -, rfl, U, hU, ⟨⟨D, hD, _⟩, h1⟩, h2, F, hFN, hFF, e, heN, hc⟩
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (show ZFSet.pair FS A = ZFSet.pair p A' from he)
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (show ZFSet.pair natSeqs A = ZFSet.pair p A' from he)
     obtain rfl : F = dual N U := ZFSet.ext fun x ↦
       ⟨fun hx ↦ (hF (trans hFN hx)).mpr ((hFF x (trans hFN hx)).mp hx),
         fun hx ↦ (hFF x (trans (dual_mem hU) hx)).mpr ((hF (trans (dual_mem hU) hx)).mp hx)⟩
     exact ⟨U, hU, ⟨D, hD⟩, h1, fun ⟨U', hU', h⟩ ↦ goodRaw_iff.mp (h2 ⟨U', hU',
       goodRaw_iff.mpr h⟩), e, heN, copyRaw_iff.mp hc⟩
   · rintro ⟨U, hU, ⟨D, hD⟩, h1, h2, e, he, hc⟩
-    exact ⟨FS, A, rfl, _, hw, rfl, U, hU, ⟨⟨D, hD, rfl⟩, h1⟩, fun ⟨U', hU', h⟩ ↦
+    exact ⟨natSeqs, A, rfl, _, hw, rfl, U, hU, ⟨⟨D, hD, rfl⟩, h1⟩, fun ⟨U', hU', h⟩ ↦
       goodRaw_iff.mpr (h2 ⟨U', hU', goodRaw_iff.mp h⟩), _, dual_mem hU, fun φ hφ ↦ hF hφ, e, he,
         copyRaw_iff.mpr hc⟩
 
 /-- The property is first-order. -/
 theorem exists_property : ∃ Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop, PureFormula Φ ∧
     ∀ (N : Set ZFSet.{u}) [TransitiveModel N] (A R O : ZFSet.{u}),
-      Φ N (FSBook.env R O (ZFSet.pair FS A)) ↔ Prikry N A R O :=
+      Φ N (FSBook.env R O (ZFSet.pair natSeqs A)) ↔ Prikry N A R O :=
   ⟨Raw, pureFormula_raw, fun _ _ _ _ _ ↦ raw_iff⟩
 
 /-- Under the continuum hypothesis there is a relation with the property. -/

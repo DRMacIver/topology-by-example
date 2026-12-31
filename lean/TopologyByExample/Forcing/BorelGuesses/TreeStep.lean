@@ -5,12 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Ambient.Tree
 public import TopologyByExample.Forcing.BorelGuesses.Model
 public import TopologyByExample.Forcing.Model.FunctionValues
+public import TopologyByExample.Forcing.Souslin.Poset
 import TopologyByExample.Forcing.CoherentNormality.Reading
 import TopologyByExample.Forcing.CoherentNormality.SeparationModel
 import TopologyByExample.Forcing.CoherentTree.Truth
-import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Names.Pools
 import TopologyByExample.Forcing.TreePoset.Nodes
 

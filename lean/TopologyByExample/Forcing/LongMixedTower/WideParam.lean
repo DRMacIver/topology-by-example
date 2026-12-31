@@ -40,7 +40,7 @@ theorem exists_param_book {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} 
     (hccc : ∀ (book : ZFSet.{u}) (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book)
       (α : ZFSet.{u}) (hα : α ∈ I.L), HasCCC M.carrier (I.before hb hbf hα) →
       (∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hα) K),
-        Φ (M.extend _ hK).carrier (Avoid.env
+        Φ (M.extend _ hK).carrier (env4
           (I.eval (apply book α) (genericSet (I.before hb hbf hα) K))
           (I.eval (apply raw α) (genericSet (I.before hb hbf hα) K)) I.W c)) →
       I.StageCCC hb hbf (pointPoset M.carrier) hα)
@@ -48,16 +48,16 @@ theorem exists_param_book {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} 
       (α : ZFSet.{u}) (hα : α ∈ I.L), HasCCC M.carrier (I.before hb hbf hα) →
       ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hα) K),
         ∃ R ∈ (M.extend _ hK).carrier, R ⊆ ZFSet.prod I.W I.W ∧
-          Φ (M.extend _ hK).carrier (Avoid.env R
+          Φ (M.extend _ hK).carrier (env4 R
             (I.eval (apply raw α) (genericSet (I.before hb hbf hα) K)) I.W c)) :
     ∃ (book : ZFSet.{u}) (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book),
       ∀ (α : ZFSet.{u}) (hα : α ∈ I.L), HasCCC M.carrier (I.before hb hbf hα) ∧
         ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hα) K),
-          Φ (M.extend _ hK).carrier (Avoid.env
+          Φ (M.extend _ hK).carrier (env4
             (I.eval (apply book α) (genericSet (I.before hb hbf hα) K))
             (I.eval (apply raw α) (genericSet (I.before hb hbf hα) K)) I.W c) := by
   have he (R S α : ZFSet.{u}) : (envCons R (envCons S (envCons α (envCons I.W fun _ ↦ c)))) ∘
-      (fun | 0 => 0 | 1 => 1 | i + 2 => i + 3 : ℕ → ℕ) = Avoid.env R S I.W c := by
+      (fun | 0 => 0 | 1 => 1 | i + 2 => i + 3 : ℕ → ℕ) = env4 R S I.W c := by
     funext i
     match i with
     | 0 => rfl

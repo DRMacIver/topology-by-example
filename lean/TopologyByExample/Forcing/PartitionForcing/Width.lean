@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Data.Set.Card
+public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.Sequence.Finite
 import Mathlib.Tactic.NormNum

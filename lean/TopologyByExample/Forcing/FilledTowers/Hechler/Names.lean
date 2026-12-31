@@ -34,27 +34,27 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {β A : ZFSet.{u}}
 
 /-- The possible countable names for graphs of bounds. -/
 def bounds (V : Set ZFSet.{u}) [TransitiveModel V] (β : ZFSet.{u}) : ZFSet.{u} :=
-  cntSubsetsIn V (ZFSet.prod (fsDomain V β) (ZFSet.prod FS ZFSet.omega))
+  cntSubsetsIn V (ZFSet.prod (fsDomain V β) (ZFSet.prod natSeqs ZFSet.omega))
 
 theorem bounds_mem (hβ : β ∈ V) : bounds V β ∈ V :=
-  cntSubsetsIn_mem (prod_mem (fsDomain_mem hβ) (prod_mem FS_mem omega_mem))
+  cntSubsetsIn_mem (prod_mem (fsDomain_mem hβ) (prod_mem natSeqs_mem omega_mem))
 
 /-- A fixed enumeration of pairs of stems and names for bounds at each stage. -/
 structure Listing (V : Set ZFSet.{u}) [TransitiveModel V] (A : ZFSet.{u}) : Prop where
   mem : A ∈ V
   zero : ∀ β ∈ aleph2In V, apply (apply A β) ∅ = ZFSet.pair ∅ ∅
-  total : ∀ β ∈ aleph2In V, ∀ i ∈ aleph1In V, ∃ s ∈ FS, ∃ ν ∈ bounds V β,
+  total : ∀ β ∈ aleph2In V, ∀ i ∈ aleph1In V, ∃ s ∈ natSeqs, ∃ ν ∈ bounds V β,
     apply (apply A β) i = ZFSet.pair s ν
-  surj : ∀ β ∈ aleph2In V, ∀ s ∈ FS, ∀ ν ∈ bounds V β, ∃ i ∈ aleph1In V,
+  surj : ∀ β ∈ aleph2In V, ∀ s ∈ natSeqs, ∀ ν ∈ bounds V β, ∃ i ∈ aleph1In V,
     apply (apply A β) i = ZFSet.pair s ν
 
 private theorem bounds_inj (hc : CHIn V) (hβ : β ∈ aleph2In V) :
-    HasInjectionIn V (ZFSet.prod FS (bounds V β)) (aleph1In V) := by
+    HasInjectionIn V (ZFSet.prod natSeqs (bounds V β)) (aleph1In V) := by
   have hβV := trans aleph2In_mem hβ
   have h₁ := aleph1In_mem (M := V)
   have hC := isCardinalIn_aleph1In (M := V)
   have hω : ZFSet.omega.{u} ⊆ aleph1In V := omega_subset_aleph1In
-  have hS : FS.{u} ∈ V := FS_mem
+  have hS : natSeqs.{u} ∈ V := natSeqs_mem
   have hωV := omega_mem (M := V)
   have hW := hasInjectionIn_of_subset hωV hω
   have hF := hasInjectionIn_trans hS hωV h₁ isCountableIn_finSeqs_omega hW
@@ -66,11 +66,11 @@ private theorem bounds_inj (hc : CHIn V) (hβ : β ∈ aleph2In V) :
         hS hωV hF hW)))
 
 private def Fits (V : Set ZFSet.{u}) [TransitiveModel V] (β y : ZFSet.{u}) : Prop :=
-  ∃ s ∈ FS, ∃ ν ∈ bounds V (aleph2In V), y = ZFSet.pair s ν ∧ ∀ p ∈ dom ν, dom p ⊆ β
+  ∃ s ∈ natSeqs, ∃ ν ∈ bounds V (aleph2In V), y = ZFSet.pair s ν ∧ ∀ p ∈ dom ν, dom p ⊆ β
 
 private theorem fits_iff (hβ : β ∈ aleph2In V) (y : ZFSet.{u}) :
-    Fits V β y ↔ y ∈ ZFSet.prod FS (bounds V β) := by
-  have hS : ZFSet.prod FS ZFSet.omega.{u} ∈ V := prod_mem FS_mem omega_mem
+    Fits V β y ↔ y ∈ ZFSet.prod natSeqs (bounds V β) := by
+  have hS : ZFSet.prod natSeqs ZFSet.omega.{u} ∈ V := prod_mem natSeqs_mem omega_mem
   have h₂ := aleph2In_mem (M := V)
   have hB {A} := mem_cntSubsetsIn (A := A) (prod_mem (fsDomain_mem (trans h₂ hβ)) hS)
   have hT {A} := mem_cntSubsetsIn (A := A) (prod_mem (fsDomain_mem h₂) hS)
@@ -93,11 +93,11 @@ private theorem fits_iff (hβ : β ∈ aleph2In V) (y : ZFSet.{u}) :
 
 /-- CH suffices to list all potential Hechler conditions at all stages. -/
 theorem exists_listing (hc : CHIn V) : ∃ A, Listing V A := by
-  have hS : FS.{u} ∈ V := FS_mem
+  have hS : natSeqs.{u} ∈ V := natSeqs_mem
   have h₁ := aleph1In_mem (M := V)
   have h₂ := aleph2In_mem (M := V)
   have hT := bounds_mem h₂
-  let Y := ZFSet.prod FS (bounds V (aleph2In V))
+  let Y := ZFSet.prod natSeqs (bounds V (aleph2In V))
   have hY : Y ∈ V := prod_mem hS hT
   have hFt : Definable2 V (Fits V) := by unfold Fits; zfdef
   let P (β e : ZFSet.{u}) := ZFSet.pair ∅ (ZFSet.pair ∅ ∅) ∈ e ∧
@@ -108,7 +108,7 @@ theorem exists_listing (hc : CHIn V) : ∃ A, Listing V A := by
       have he : (∅ : ZFSet.{u}) ∈ bounds V β :=
         (mem_cntSubsetsIn (prod_mem (fsDomain_mem (trans h₂ hβ)) (prod_mem hS omega_mem))).mpr
           ⟨empty_mem _, ZFSet.empty_subset _, isCountableIn_empty⟩
-      have hsub : ZFSet.prod FS (bounds V β) ⊆ Y := by
+      have hsub : ZFSet.prod natSeqs (bounds V β) ⊆ Y := by
         intro y hy
         obtain ⟨s, hs, ν, hν, rfl, -⟩ := (fits_iff hβ y).mpr hy
         exact ZFSet.pair_mem_prod.mpr ⟨hs, hν⟩

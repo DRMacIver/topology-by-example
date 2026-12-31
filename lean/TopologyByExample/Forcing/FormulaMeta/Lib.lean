@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.PureNotions
 public import TopologyByExample.Forcing.FormulaMeta.Attr
 public import TopologyByExample.Forcing.FormulaMeta.Combinators
 public meta import TopologyByExample.Forcing.FormulaMeta.Attr
@@ -20,6 +21,8 @@ extensions persist across modules.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
+The use of the shared definability lemmas was added by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -32,23 +35,7 @@ open TransitiveModel TreePoset CaptureFormula
 
 /-! ### Additional `PureDelta0` / `PureFormula` standard predicates -/
 
-/-- `IsInjection (ρ a) (ρ b) (ρ f)` is `PureDelta0`. -/
-@[zf_formula]
-theorem d0_isInjection (a b f : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ IsInjection (ρ a) (ρ b) (ρ f)) := by
-  refine ((PureDelta0.isFunc a b f).and
-    (PureDelta0.ball a (PureDelta0.ball (a + 1) (PureDelta0.ball (b + 2)
-      ((PureDelta0.pair_mem 2 0 (f + 3)).imp
-        ((PureDelta0.pair_mem 1 0 (f + 3)).imp (PureDelta0.eq 2 1))))))).of_iff fun ρ ↦ ?_
-  simp only [envCons_zero, envCons_succ, IsInjection]
-
-/-- `HasInjectionIn T (ρ a) (ρ b)` is `PureFormula`. -/
-@[zf_formula]
-theorem pf_hasInjectionIn (a b : ℕ) :
-    PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ HasInjectionIn T (ρ a) (ρ b)) := by
-  refine (PureFormula.ex (d0_isInjection (a + 1) (b + 1) 0).toPureFormula).of_iff
-    fun _ _ _ _ ↦ ?_
-  simp only [envCons_zero, envCons_succ, HasInjectionIn]
+attribute [zf_formula] PureDelta0.isInjection PureFormula.hasInjectionIn
 
 /-- `ρ a` is transitive (`∀ x ∈ ρ a, ∀ y ∈ x, y ∈ ρ a`) is `PureDelta0`. -/
 @[zf_formula]
@@ -110,14 +97,15 @@ theorem pf_isCardSucc (a b : ℕ) :
       ZFSet.IsOrdinal (ρ b) ∧ ¬ HasInjectionIn T (ρ b) (ρ a) ∧
       ∀ x ∈ ρ b, HasInjectionIn T x (ρ a)) := by
   refine ((PureDelta0.isOrdinal b).toPureFormula.and
-    ((pf_hasInjectionIn b a).not.and (PureFormula.ball b (pf_hasInjectionIn 0 (a + 1))))).of_iff
+    ((PureFormula.hasInjectionIn b a).not.and
+      (PureFormula.ball b (PureFormula.hasInjectionIn 0 (a + 1))))).of_iff
     fun _ _ _ _ ↦ ?_
   simp only [envCons_zero, envCons_succ]
 
 /-! ### Tagging core `Uniform` predicates and `Term` constructors -/
 
 attribute [zf_formula]
-  u_isOrdinal u_isLimitOrdinal u_isFunction u_isCountableIn u_isFiniteIn
+  u_isOrdinal u_isLimitOrdinal u_isFunction
   u_isCardinalIn u_isClubIn u_isStationaryIn u_chIn u_gchIn u_diamondIn
   u_existsBinarySouslinTreeIn CaptureFormula.injection CaptureFormula.has_injection
   TreePoset.uniform_tree TreePoset.uniform_aleph1 TreePoset.uniform_countable

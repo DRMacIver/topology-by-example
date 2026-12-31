@@ -89,7 +89,7 @@ omit h in
 theorem last_mono (hr : r ∈ D.T) (hst : t ⊆ r) (hx : Last C t s) (hy : Last C r b) :
     s ⊆ b := by
   have hsr : s ⊆ r := fun _ h ↦ hst (hx.1 h)
-  exact TreePoset.subset_of_dom (TreePoset.tree_isFunction D.souslin hr)
+  exact subset_of_dom_subset (TreePoset.tree_isFunction D.souslin hr)
     hsr hy.1 (hy.2.2 _ hx.2.1 (BranchLadder.dom_sub hsr))
 
 /-- The choices on club levels grow modulo finite sets. -/

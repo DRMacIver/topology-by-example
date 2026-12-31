@@ -229,7 +229,7 @@ theorem Row.good {D x : ZFSet.{u}} (hd : Row T W i D)
   obtain ⟨b, hb, hu⟩ := hd.low h hi hx hix
   obtain ⟨c, hc, hv⟩ := hd.low h hi (isLimitOrdinal_aleph1In.2.2 x hx)
     (ZFSet.mem_insert_of_mem _ hix)
-  refine ⟨_, omega_union hb hc, fun k hk hl ↦ .inr ⟨hu k hk ?_, hv k hk ?_⟩⟩
+  refine ⟨_, union_mem_omega hb hc, fun k hk hl ↦ .inr ⟨hu k hk ?_, hv k hk ?_⟩⟩
   · exact mem_of_subset_of_mem hb (hs hk) (fun _ h ↦ ZFSet.mem_union.mpr (.inl h)) hl
   · exact mem_of_subset_of_mem hc (hs hk) (fun _ h ↦ ZFSet.mem_union.mpr (.inr h)) hl
 

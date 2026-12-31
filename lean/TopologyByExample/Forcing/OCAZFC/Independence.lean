@@ -8,6 +8,10 @@ module
 public import TopologyByExample.Forcing.NSVTower.Model
 public import TopologyByExample.Forcing.OCAZFC.Model
 public import TopologyByExample.Forcing.Preservation.CCCClubs
+import TopologyByExample.Forcing.Cardinals.Continuum
+import TopologyByExample.Forcing.Cardinals.TowerLength
+import TopologyByExample.Forcing.Combinatorics.DiamondCH
+import TopologyByExample.Forcing.MartinAxiom.ClubGuessing
 
 /-!
 # Independence of the Open Colouring Axiom and of the existence of NSV towers

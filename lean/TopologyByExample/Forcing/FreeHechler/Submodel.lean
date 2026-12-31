@@ -34,7 +34,7 @@ variable {M : CTM.{u}} {B : Book M} {A K θ α β : ZFSet.{u}} {G H : Set ZFSet.
 structure Submodel (B : Book M) (A θ K : ZFSet.{u}) : Prop
     extends CountableElemModel M.carrier θ K where
   /-- The set of finite words belongs to the submodel. -/
-  words : Hechler.FS.{u} ∈ K
+  words : natSeqs.{u} ∈ K
   /-- All presentation names at stages in the submodel belong to it. -/
   names : ∀ β ∈ K, β ∈ aleph2In M.carrier → B.reading A β ∈ K
   /-- The forcing at each such stage supports the elementary lifting theorem. -/
@@ -51,9 +51,9 @@ theorem submodel_parameter (B : Book M) (ha : A ∈ M.carrier) (l : List ZFSet.{
   let L := wfRecGraph (fsIterStep M.carrier B.f) (insert (aleph2In M.carrier) (aleph2In M.carrier))
   have hL : L ∈ M.carrier := fsIterLe_graph_mem B.mem B.func
   obtain ⟨z, hz, hz'⟩ := PPointLimit.exists_parameter (V := M.carrier)
-    (xs := A :: Hechler.FS :: B.f :: L :: P.P :: powersetIn M.carrier P.P ::
+    (xs := A :: natSeqs :: B.f :: L :: P.P :: powersetIn M.carrier P.P ::
       aleph2In M.carrier :: l) (by
-        simpa [ha, Hechler.FS_mem, B.mem, hL, P.P_mem, powersetIn_mem P.P_mem,
+        simpa [ha, natSeqs_mem, B.mem, hL, P.P_mem, powersetIn_mem P.P_mem,
           aleph2In_mem] using hl)
   refine ⟨z, hz, fun θ K hm hzK ↦ ?_⟩
   have he := CountableElemModel.ofIsCountableElemSubmodel

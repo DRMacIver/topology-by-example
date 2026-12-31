@@ -362,10 +362,10 @@ private theorem dualRaw_def (F w U K : ℕ) : PureFormula (fun (T : Set ZFSet.{u
         |>.all
 
 private theorem dualRaw_iff {K : ZFSet.{u}} (hK : K ∈ N) (hU : U ∈ N) :
-    DualRaw N FS ZFSet.omega U K ↔ K = Tower.dual N U := by
+    DualRaw N natSeqs ZFSet.omega U K ↔ K = Tower.dual N U := by
   have hF {φ : ZFSet.{u}} (hφ : φ ∈ N) : φ ∈ Tower.dual N U ↔
-      (∀ z ∈ φ, ∃ u ∈ FS.{u}, ∃ k ∈ ZFSet.omega.{u}, z = ZFSet.pair u k) ∧
-      ∀ u ∈ FS.{u}, ∃ D ∈ U, ∀ k ∈ D, ¬ ZFSet.pair u k ∈ φ := by
+      (∀ z ∈ φ, ∃ u ∈ natSeqs.{u}, ∃ k ∈ ZFSet.omega.{u}, z = ZFSet.pair u k) ∧
+      ∀ u ∈ natSeqs.{u}, ∃ D ∈ U, ∀ k ∈ D, ¬ ZFSet.pair u k ∈ φ := by
     rw [Tower.mem_dual, and_iff_right hφ]
     exact and_congr_left fun _ ↦ forall₂_congr fun z _ ↦ ZFSet.mem_prod
   constructor
@@ -396,7 +396,7 @@ private theorem limitRaw_def (P O A Q o d c w e F g a R : ℕ) :
 private theorem limitRaw_iff (hO : aleph1In N = aleph1In M.carrier)
     (hi : IsIndexing (aleph1In M.carrier) e) :
     LimitRaw N (nameSets M) (aleph1In M.carrier) (aleph2In M.carrier) (cohen M.carrier) {∅} d c
-      ZFSet.omega e FS g a R ↔ IsLimitCopy M N e d c g a R := by
+      ZFSet.omega e natSeqs g a R ↔ IsLimitCopy M N e d c g a R := by
   refine exists_congr fun U ↦ and_congr_right fun hU ↦ and_congr
     ⟨fun ⟨D, _, h⟩ ↦ ⟨D, h⟩, fun ⟨D, h⟩ ↦ ⟨D, trans hU h, h⟩⟩
     (and_congr_right fun _ ↦ and_congr_right fun _ ↦ and_congr (imp_congr (exists_congr fun U' ↦
@@ -423,14 +423,14 @@ theorem insert_def (x y z : ℕ) : PureFormula (fun (_ : Set ZFSet.{u}) ρ ↦
 
 /-- The parameters of the iteration as a list. -/
 noncomputable def Setup.params (S : Setup M) : List ZFSet.{u} :=
-  [ZFSet.omega, FS, S.e, S.d, S.c, nameSets M, cohen M.carrier, aleph2In M.carrier, S.raw,
-    ZFSet.pair FS S.fam, {∅}]
+  [ZFSet.omega, natSeqs, S.e, S.d, S.c, nameSets M, cohen M.carrier, aleph2In M.carrier, S.raw,
+    ZFSet.pair natSeqs S.fam, {∅}]
 
 /-- The iterands are described by a first-order formula. -/
 theorem exists_stage_formula (M : CTM.{u}) : ∃ Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop,
     PureFormula Φ ∧ ∀ (S : Setup M) (N : Set ZFSet.{u}) [TransitiveModel N], M.carrier ⊆ N →
       aleph1In N = aleph1In M.carrier → ∀ R, ∀ g ∈ N, ∀ α,
-        (Φ N (stageEnv R g (aleph1In M.carrier) (ZFSet.pair α (tuple S.params))) ↔
+        (Φ N (env4 R g (aleph1In M.carrier) (ZFSet.pair α (tuple S.params))) ↔
           IsStage S N g α R) := by
   obtain ⟨Θ, hΘ, hspec⟩ := Avoid.exists_property.{u}
   have h1 := (limRaw_def.{u} 11).and (cohenRaw_def 14 4 6 12)
@@ -442,9 +442,9 @@ theorem exists_stage_formula (M : CTM.{u}) : ∃ Φ : Set ZFSet.{u} → (ℕ →
         (fun | 0 => 16 | 1 => 0 | 2 => 18 | _ => 5)))))))))
   obtain ⟨Ψ, hΨ, h⟩ := exists_tuple_formula (h1.or (h2.or h3)) 12
   refine ⟨_, hΨ.reindex (fun | 0 => 3 | n + 1 => n), fun S N _ hs hO R g hg α ↦ ?_⟩
-  have he : (stageEnv R g (aleph1In M.carrier) (ZFSet.pair α (tuple S.params))) ∘
+  have he : (env4 R g (aleph1In M.carrier) (ZFSet.pair α (tuple S.params))) ∘
       (fun | 0 => 3 | n + 1 => n : ℕ → ℕ) = envCons (tuple (α :: S.params))
-        (stageEnv R g (aleph1In M.carrier) (ZFSet.pair α (tuple S.params))) := by
+        (env4 R g (aleph1In M.carrier) (ZFSet.pair α (tuple S.params))) := by
     funext i
     match i with
     | 0 => rfl
@@ -459,10 +459,10 @@ theorem exists_stage_formula (M : CTM.{u}) : ∃ Φ : Set ZFSet.{u} → (ℕ →
     have hF₀ : F₀ ∈ fsNicePreorders M.carrier := (ZFSet.pair_mem_prod.mp (S.raw_func.1 hF)).2
     have hS := fsEvalRel_mem_ext (N := N) hs hF₀ hg
     have he (V : ZFSet.{u}) : (envCons V (envCons F₀ (envCons a (envCons b
-        (tupleEnv (α :: S.params) (stageEnv R g (aleph1In M.carrier)
+        (tupleEnv (α :: S.params) (env4 R g (aleph1In M.carrier)
           (ZFSet.pair α (tuple S.params)))))))) ∘
             (fun | 0 => 16 | 1 => 0 | 2 => 18 | _ => 5 : ℕ → ℕ) =
-        Avoid.env R V (aleph1In M.carrier) (ZFSet.pair FS S.fam) := by
+        env4 R V (aleph1In M.carrier) (ZFSet.pair natSeqs S.fam) := by
       funext i
       match i with
       | 0 => rfl

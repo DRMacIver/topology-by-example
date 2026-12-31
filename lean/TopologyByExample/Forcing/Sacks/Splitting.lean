@@ -66,7 +66,7 @@ theorem IsSacksMinSplit.comparable {T t u v : ZFSet.{u}} (hT : IsSacksTree M T) 
   have hwF := rndBinSeqs_subset_finSeqs hwB
   have hwT : w ∈ T := hT.prefix_mem hu.1 hwF hwu
   have hSplitW : SacksSplit T w := by
-    have h0F := rndBinSeqs_subset_finSeqs (snoc_mem_rndBinSeqs hwB empty_mem_zfNat_two)
+    have h0F := rndBinSeqs_subset_finSeqs (snoc_mem_rndBinSeqs hwB zero_mem_two)
     have h1F := rndBinSeqs_subset_finSeqs (snoc_mem_rndBinSeqs hwB zfNat_one_mem_two)
     rcases hBr with ⟨h0u, h1v⟩ | ⟨h1u, h0v⟩
     · exact ⟨hT.prefix_mem hu.1 h0F h0u, hT.prefix_mem hv h1F h1v⟩
@@ -168,7 +168,7 @@ theorem SacksSplit.subtree_extends {T t v : ZFSet.{u}} (hT : IsSacksTree M T) (h
       rcases mem_zfNat_two_iff.mp hb2 with h0 | h1
       · exact hContra (zfNat 1) zfNat_one_mem_two
           (fun hEq => empty_ne_zfNat_one (h0.symm.trans hEq.symm)) hsp.2
-      · exact hContra ∅ empty_mem_zfNat_two
+      · exact hContra ∅ zero_mem_two
           (fun hEq => empty_ne_zfNat_one (hEq.trans h1)) hsp.1
   · exact htv
 

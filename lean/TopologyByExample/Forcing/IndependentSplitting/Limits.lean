@@ -94,7 +94,7 @@ private theorem definable_reaches (hA : A ∈ N) (hc : c ∈ N) (he : e ∈ N) (
   have hw1 : insert ZFSet.omega ZFSet.omega ∈ N := insert_mem hw hw
   have hP := powersetIn_mem (aleph1In_mem (M := N))
   unfold Reaches
-  tvdef
+  zfdef
 
 /-- At a place where the guess is correct, the relation says that the trace hits `δ`. -/
 private theorem reaches_iff (hi : IsIndexing (aleph1In N) e) (hs : s ∈ N) (hr : r ∈ N)
@@ -161,7 +161,7 @@ theorem exists_hasAlternatives (hCH : CHIn N) (hi : IsIndexing (aleph1In N) e) (
   have hsl := slots_mem N
   have hR := definable_reaches hA hc he hg
   let E := ZFSet.pairSep (fun δ j ↦ ¬ Reaches N A c e g δ j) (aleph1In N) ZFSet.omega
-  have hE : E ∈ N := pairSep_mem (by tvdef [hR]) hO hw
+  have hE : E ∈ N := pairSep_mem (by zfdef [hR]) hO hw
   have hEm {δ j : ZFSet.{u}} (hδ : δ ∈ aleph1In N) (hj : j ∈ ZFSet.omega.{u}) :
       ZFSet.pair δ j ∈ E ↔ ¬ Reaches N A c e g δ j :=
     pair_mem_pairSep.trans (by simp [hδ, hj])
@@ -172,7 +172,7 @@ theorem exists_hasAlternatives (hCH : CHIn N) (hi : IsIndexing (aleph1In N) e) (
   -- the sequence of traces together with the branch
   let V := ZFSet.pairSep (fun i η ↦ (i ∈ ZFSet.omega ∧ ZFSet.pair i η ∈ W) ∨
     (i = ZFSet.omega ∧ η ∈ s) ∨ (i = insert ZFSet.omega ZFSet.omega ∧ η ∈ r)) slots (aleph1In N)
-  have hV : V ∈ N := pairSep_mem (by tvdef) hsl hO
+  have hV : V ∈ N := pairSep_mem (by zfdef) hsl hO
   have hw0 : ZFSet.omega.{u} ∉ ZFSet.omega.{u} := ZFSet.mem_irrefl _
   have hw2 : insert ZFSet.omega ZFSet.omega ∉ ZFSet.omega.{u} := fun h ↦
     ZFSet.mem_asymm h (ZFSet.mem_insert _ _)
@@ -201,14 +201,14 @@ theorem exists_hasAlternatives (hCH : CHIn N) (hi : IsIndexing (aleph1In N) e) (
   push Not at hno
   -- the places where the guess is correct
   let S := ZFSet.sep (fun δ ↦ Guesses A V δ ∧ (δ ∈ c ↔ δ ∉ s)) (aleph1In N)
-  have hS : S ∈ N := sep_mem_of_definable (by unfold Guesses; tvdef) hO
+  have hS : S ∈ N := sep_mem_of_definable (by unfold Guesses; zfdef) hO
   have hSs : IsStationaryIn N S := ⟨ZFSet.sep_subset, fun C hC hCc ↦ by
     obtain ⟨δ, hδ, h⟩ := hG V hV s hsK C hC hCc
     exact ⟨δ, ZFSet.mem_sep.mpr ⟨hCc.1 hδ, h⟩, hδ⟩⟩
   have hTN {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In N) := hTm ξ hξ
   obtain ⟨L, hL, hsL⟩ := hSs.press_finite hS (R := fun L δ ↦ ∃ m ∈ ZFSet.omega.{u},
     ∀ j ∈ ZFSet.omega.{u}, m ∈ j → (∀ ξ ∈ L, ∃ B ∈ powersetIn N ZFSet.omega.{u},
-      ZFSet.pair ξ B ∈ T ∧ j ∈ B) → ZFSet.pair δ j ∈ E) (by tvdef) fun δ hδ ↦ by
+      ZFSet.pair ξ B ∈ T ∧ j ∈ B) → ZFSet.pair δ j ∈ E) (by zfdef) fun δ hδ ↦ by
     obtain ⟨hδ1, hδG, hδc⟩ := ZFSet.mem_sep.mp hδ
     rcases hTE δ hδ1 with ⟨L, hL, hLδ, m, hm, h1⟩ | h1
     · exact ⟨L, hL, hLδ, m, hm, fun j hj hmj h2 ↦ h1 j hj hmj fun ξ hξ ↦
@@ -218,14 +218,14 @@ theorem exists_hasAlternatives (hCH : CHIn N) (hi : IsIndexing (aleph1In N) e) (
       exact (hjW ((ht.trace j hjw).mem_of_hits δ hδ1
         (not_not.mp (mt (hstr hδ1 hjw hδG hδc).mpr (h1 j hj))))).elim
   have hLN := mem_of_mem_finSubsetsIn hO hL
-  obtain ⟨m, hm, hsm⟩ := hsL.press_countable (sep_mem_of_definable (by tvdef) hS) hw
+  obtain ⟨m, hm, hsm⟩ := hsL.press_countable (sep_mem_of_definable (by zfdef) hS) hw
     isCountableIn_omega (R := fun m δ ↦ ∀ j ∈ ZFSet.omega.{u}, m ∈ j →
       (∀ ξ ∈ L, ∃ B ∈ powersetIn N ZFSet.omega.{u}, ZFSet.pair ξ B ∈ T ∧ j ∈ B) →
-        ZFSet.pair δ j ∈ E) (by tvdef) fun δ hδ ↦ (ZFSet.mem_sep.mp hδ).2
+        ZFSet.pair δ j ∈ E) (by zfdef) fun δ hδ ↦ (ZFSet.mem_sep.mp hδ).2
   have hmN := trans hw hm
   obtain ⟨D, hD, h2⟩ := hUb.exists_finite (finite_of_mem_finSubsetsIn hO hL)
     fun ξ hξ ↦ hTU ξ (subset_of_mem_finSubsetsIn hO hL hξ)
-  refine ⟨_, sep_mem_of_definable (by tvdef) (sep_mem_of_definable (by tvdef) hS), hsm,
+  refine ⟨_, sep_mem_of_definable (by zfdef) (sep_mem_of_definable (by zfdef) hS), hsm,
     D, hD, m, hm, fun j hjw hj hmj δ hδ ↦ ?_⟩
   obtain ⟨hδ, h5⟩ := ZFSet.mem_sep.mp hδ
   obtain ⟨hδ1, hδG, hδc⟩ := ZFSet.mem_sep.mp (ZFSet.mem_sep.mp hδ).1
@@ -249,7 +249,7 @@ theorem HasAlternatives.exists_limit (ha : HasAlternatives N e h U) (hUb : IsUlt
   have hbad (β : ZFSet.{u}) (hβ : β ∈ aleph1In N) : ∃ D ∈ U, ∀ j ∈ D, ZFSet.pair j β ∉ W := by
     have hβN := trans hO hβ
     obtain ⟨D, hD, h1⟩ := hUb.decides (ZFSet.sep (fun j ↦ ZFSet.pair j β ∈ W) ZFSet.omega)
-      (sep_mem_of_definable (by tvdef) hw)
+      (sep_mem_of_definable (by zfdef) hw)
     rcases h1 with h1 | h1
     · obtain ⟨j, hj, h2⟩ := hno β hβ D hD
       exact (h2 (ZFSet.mem_sep.mp (h1 j hj)).2).elim

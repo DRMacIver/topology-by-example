@@ -88,7 +88,7 @@ theorem exists_isNumbering {N : Set ZFSet.{u}} [TransitiveModel N] {O e : ZFSet.
       ⟨hb, ZFSet.pair_mem_prod.mpr ⟨ht b hb c hc, hn⟩, c, ht b hb c hc, n, hn, rfl, h⟩⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
     exact h'
-  refine ⟨_, pairSep_mem (P := R) (by unfold R; tvdef) hO (prod_mem hO hω),
+  refine ⟨_, pairSep_mem (P := R) (by unfold R; zfdef) hO (prod_mem hO hω),
     ⟨fun b hb c hc ↦ ?_, fun b hb c hc c' hc' n hn h h' ↦ hi.injective b hb c hc c' hc' n hn
       ((hm hb hc hn).mp h) ((hm hb hc' hn).mp h')⟩, fun b hb c hc n hn ↦ hm hb hc hn⟩
   obtain ⟨n, hn, h, h'⟩ := hi.exists_unique b hb c hc

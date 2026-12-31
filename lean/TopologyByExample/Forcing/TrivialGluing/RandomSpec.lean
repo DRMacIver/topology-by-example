@@ -7,7 +7,7 @@ module
 
 import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
-import TopologyByExample.Forcing.FSRandom.TreeSpec
+import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 import TopologyByExample.Forcing.RandomExtension.PartitionReading
 import TopologyByExample.Forcing.Sequence.Nodes
 public import TopologyByExample.Forcing.TrivialGluing.RandomTrees

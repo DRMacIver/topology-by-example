@@ -51,6 +51,7 @@ theorem exists_isFunc_of_mem_rndBinSeqs (hs : s ∈ rndBinSeqs.{u}) :
 
 /-- An initial segment of a finite binary sequence is a finite binary sequence. -/
 theorem restrict_mem_rndBinSeqs (hs : s ∈ rndBinSeqs.{u}) (hm : m ∈ ZFSet.omega)
-    (h : m ⊆ dom s) : restrict s m ∈ rndBinSeqs := rndBinSeqs_isPrunedTree.1.2 s hs m hm h
+    (h : m ⊆ dom s) : restrict s m ∈ rndBinSeqs :=
+  restrict_mem_finSeqs hs h hm
 
 end TopologyByExample.Forcing

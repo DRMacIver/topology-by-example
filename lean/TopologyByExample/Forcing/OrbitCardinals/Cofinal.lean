@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OrbitCardinals.Reals
-import TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.Iteration.CaptureFamilies
 import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.QSetIteration.Hit
 

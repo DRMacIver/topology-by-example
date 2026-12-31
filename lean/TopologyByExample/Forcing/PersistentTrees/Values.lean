@@ -63,7 +63,7 @@ theorem canjar_choice (hA : A ∈ M.carrier)
 theorem dominating_choice : CentredChoice M (Dominating M) := by
   constructor
   · obtain ⟨Φ, hΦ, he⟩ := Hechler.exists_property.{u}
-    exact ⟨_, Hechler.FS_mem, Φ, hΦ, fun V _ _ R ↦
+    exact ⟨_, natSeqs_mem, Φ, hΦ, fun V _ _ R ↦
       (he V R _).trans ⟨fun h _ ↦ h, fun h ↦ h⟩⟩
   intro V _ _ he hCH
   obtain ⟨R, hr, hs, e, hm, hc⟩ := Hechler.exists_isCopy hCH

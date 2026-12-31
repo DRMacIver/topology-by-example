@@ -41,22 +41,22 @@ private theorem often_values (h : IsCopy (blocks N O B) R O e) (hB : B ∈ N)
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   have hF := blocks_mem hO hB
   intro m hm
-  let D := ZFSet.sep (fun ζ ↦ ∃ s ∈ FS.{u}, ∃ φ ∈ blocks N O B,
+  let D := ZFSet.sep (fun ζ ↦ ∃ s ∈ natSeqs.{u}, ∃ φ ∈ blocks N O B,
     ZFSet.pair ζ (ZFSet.pair s φ) ∈ e ∧ ∃ k ∈ ZFSet.omega.{u}, m ∈ k ∧ k ∈ ran s ∧
       ZFSet.pair ξ k ∈ B) O
   have hD : D ∈ N := by
     refine sep_mem_of_definable (((PureDelta0.bex.{u} 1 (PureDelta0.bex 3
       ((pair_pair_mem 2 1 0 5).and (PureDelta0.bex 6 ((PureDelta0.mem 8 0).and
         ((PureDelta0.mem_ran 0 2).and (PureDelta0.pair_mem 9 0 10))))))).toDefinable1 (M := N)
-        [FS, blocks N O B, e, ZFSet.omega, m, ξ, B] fun z hz ↦ ?_).of_iff fun _ _ ↦ Iff.rfl) hO
+        [natSeqs, blocks N O B, e, ZFSet.omega, m, ξ, B] fun z hz ↦ ?_).of_iff fun _ _ ↦ Iff.rfl) hO
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
     rcases hz with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    exacts [FS_mem, hF, he, hw, trans hw hm, hξN, hB]
+    exacts [natSeqs_mem, hF, he, hw, trans hw hm, hξN, hB]
   obtain ⟨ζ, hζ, hζD⟩ := hgen D hD fun η hη ↦ by
     obtain ⟨s, hs, φ, hφ, hc⟩ := h.total η hη
     have hno := (mem_blocks.mp hφ).2.2 s hs ξ hi
     obtain ⟨c, hcw, hb⟩ := not_often hno
-    obtain ⟨k, hk, hck, hkB⟩ := hξ _ (omega_union hm hcw)
+    obtain ⟨k, hk, hck, hkB⟩ := hξ _ (union_mem_omega hm hcw)
     have hmk := mem_of_subset_of_mem hm hk (fun _ h ↦ ZFSet.mem_union.mpr (.inl h)) hck
     have hck := mem_of_subset_of_mem hcw hk (fun _ h ↦ ZFSet.mem_union.mpr (.inr h)) hck
     have hsk := snoc_mem_finSeqs hs hk
@@ -139,8 +139,9 @@ theorem successor (hβ : β ∈ aleph2In M.carrier) (hg : b.Good β)
   let Γ := ZFSet.pairSep (fun j q ↦ ZFSet.pair q j ∈ Y ∧ Occurs F e q j) ZFSet.omega O
   have hm : Γ ∈ N := pairSep_mem ((((PureDelta0.pair_mem 1 0 2).and (PureDelta0.bex 3
     (PureDelta0.bex 5 ((pair_pair_mem 3 1 0 7).and (PureDelta0.mem_ran 2 1))))).toDefinable2
-      (M := N) [Y, FS, F, e] (by
-        simp [show Y ∈ N from hY, FS_mem, hF, show e ∈ N from he])).of_iff fun _ _ ↦ Iff.rfl) hw hO
+      (M := N) [Y, natSeqs, F, e] (by
+        simp [show Y ∈ N from hY, natSeqs_mem, hF, show e ∈ N from he])).of_iff
+          fun _ _ ↦ Iff.rfl) hw hO
   refine hit x Γ ho hm Filling.pairSep_subset ?_
     (.inr ⟨ha, fun _ _ h ↦ (pair_mem_pairSep.mp h).2.2.2⟩)
   intro j hj

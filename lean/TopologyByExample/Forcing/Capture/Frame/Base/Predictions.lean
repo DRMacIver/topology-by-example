@@ -221,7 +221,7 @@ theorem common_request {A : Set ZFSet.{u}} (hA : A.Finite)
     Hechler.Often fun l ↦ ∀ x ∈ A, l ∈ request e f x k := by
   intro m hm
   obtain ⟨r, hr, hbound⟩ := bound_lengths hinj (ZFSet.omega_succ hm) id
-  obtain ⟨s, hs, hsr, hhit⟩ := exists_block hA ha hf (Hechler.omega_union hk hr)
+  obtain ⟨s, hs, hsr, hhit⟩ := exists_block hA ha hf (union_mem_omega hk hr)
   have hl := apply_mem_codomain hinj.1 hs
   have hp := pair_apply_mem (isFunction_of_isFunc hinj.1) ((dom_eq_of_isFunc hinj.1).symm ▸ hs)
   refine ⟨_, hl, ?_, fun x hx ↦ mem_request.mpr ⟨hl, s, hs, hp, fun i hi ↦

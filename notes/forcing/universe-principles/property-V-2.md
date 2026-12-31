@@ -17,7 +17,7 @@ In the Q rows (and the plain rows) 2^aleph1 = c: for Q rows because a Q-set of s
 
 ### 1.2 V => t = aleph1
 V implies 2^t = c (Lean `two_pow_towerNumber`). Thus V together with t > aleph1 needs 2^aleph2 = c and c >= aleph3. Of the three rows with t > aleph1, only the row of MA(aleph1) (Co) has a candidate model: model 10
-(`exists_ctm_ma_aleph1_large_continuum`, `Forcing/Examples/LargeMAModel.lean`, read): a finite-support iteration of length lambda = aleph_{omega+1} over L of ccc posets of size aleph1, with MA(aleph1), c = lambda, and s = aleph2 (`exists_ctm_martin_splitting_profile`). There t = s = aleph2, and
+(`exists_ctm_ma_aleph1_large_continuum`, `Forcing/MartinAxiom/LargeContinuum.lean`, read): a finite-support iteration of length lambda = aleph_{omega+1} over L of ccc posets of size aleph1, with MA(aleph1), c = lambda, and s = aleph2 (`exists_ctm_martin_splitting_profile`). There t = s = aleph2, and
 2^aleph2 = lambda^aleph2 = lambda = c (GCH in L, lambda regular and greater than aleph2). So neither V nor not V follows from the known rules there.
 **Literature.** Corral, Dow and Szeptycki (arXiv 2507.14973; read: introduction and section 5) state that Martin's axiom gives a large separable sequentially compact space (via 2^p > c; with full MA, p = c), and ask (Question 4) whether MA or PFA implies that all powers of separable sequentially compact spaces are countably compact. They do not discuss MA(aleph1) with p < c. So for the model-10 row I know of no published answer, from a short search only.
 

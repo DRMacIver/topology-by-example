@@ -81,10 +81,8 @@ theorem addOmega1Poset_aleph2_cc_of_ch (hCH : CHIn M) {κ : ZFSet.{u}} (hκM : �
 /-- `Add(ω₁, κ)` is countably closed inside `M`. -/
 theorem addOmega1Poset_isCountablyClosed {κ : ZFSet.{u}} (hκM : κ ∈ M) :
     IsCountablyClosedIn M (addOmega1Poset M κ hκM) :=
-  (isCountablyClosedIn_iff_isSigmaClosed _).mpr ((ClosedBelow.of_partial_functions
-    TransitiveModel.omega_mem
-    isCardinalIn_omega subset_rfl (mem_addOmega1Poset_P hκM) (addOmega1Poset_le_iff hκM)).sigma
-      omega_mem_aleph1In)
+  (ClosedBelow.of_partial_functions TransitiveModel.omega_mem isCardinalIn_omega subset_rfl
+    (mem_addOmega1Poset_P hκM) (addOmega1Poset_le_iff hκM)).sigma omega_mem_aleph1In
 
 /-- Forcing over `M : CTM` with `Add(ω₁, κ)` produces an injection `κ ↪ 𝒫^{M[G]}(ω₁^{M[G]})` in
 `M[G]`. -/

@@ -48,7 +48,7 @@ theorem exists_decide (hX : IsGenExt N N' (cohen N) (cohenLe N) H) {A : Set ZFSe
     have hξN := trans aleph1In_mem hξ
     have h2N := two_mem N
     obtain ⟨r, hr, i, hi, h₂⟩ := hX.meets_dense (Φ := fun r ↦ ∃ i ∈ two, ZFSet.pair ξ i ∈ r)
-      (by tvdef) fun r hr ↦ by
+      (by zfdef) fun r hr ↦ by
         by_cases h : ∃ i, ZFSet.pair ξ i ∈ r
         · obtain ⟨i, h⟩ := h
           exact ⟨r, hr, hX.le_refl r hr, i, (ZFSet.pair_mem_prod.mp ((mem_cohen.mp hr).2.1 h)).2, h⟩
@@ -84,15 +84,15 @@ private theorem definable_forces {A A' O : ZFSet.{u}} (hA : A ∈ N) (hA' : A' �
   have hw := omega_mem (M := N)
   have hF : Definable2 N (Fits O d W r₀ b) := by
     unfold Fits
-    tvdef
+    zfdef
   have hS : Definable2 N (IsSides O I s) := by
     unfold IsSides LevelAt Sep Tr
-    tvdef
+    zfdef
   have hL : Definable3 N (fun C e n ↦ LevelAt I C s b e n) := by
     unfold LevelAt Sep Tr
-    tvdef
+    zfdef
   unfold Forces
-  tvdef [hF, hS, hL]
+  zfdef [hF, hS, hL]
 
 /-- The reals which the condition `q` describes, with the value `0` where it is not defined. -/
 private theorem exists_fits (hd : IsBlocks N d) (hr₀ : r₀ ∈ N) (hW : W ∈ N) (hb : b ∈ aleph1In N)
@@ -112,7 +112,7 @@ private theorem exists_fits (hd : IsBlocks N d) (hr₀ : r₀ ∈ N) (hW : W ∈
   let r' := ZFSet.pairSep (fun c m ↦ c ∈ b ∧ ((c ∉ W ∧ ZFSet.pair c m ∈ r₀) ∨ (c ∈ W ∧
     ∃ ξ ∈ aleph1In N, ZFSet.pair (ZFSet.pair c m) ξ ∈ d ∧ ZFSet.pair ξ {∅} ∈ q)))
       (aleph1In N) ZFSet.omega
-  have hr' : r' ∈ N := pairSep_mem (by tvdef) hO hw
+  have hr' : r' ∈ N := pairSep_mem (by zfdef) hO hw
   have hrm (c : ZFSet.{u}) (hc : c ∈ b) (m : ZFSet.{u}) (hm : m ∈ ZFSet.omega.{u}) :
       ZFSet.pair c m ∈ r' ↔
         (c ∉ W ∧ ZFSet.pair c m ∈ r₀) ∨ (c ∈ W ∧ ZFSet.pair (place d c m) {∅} ∈ q) := by
@@ -293,7 +293,7 @@ theorem exists_level_bits (hX : IsGenExt N N' (cohen N) (cohenLe N) H) (hd : IsB
     unfold Φ
     generalize Forces (powersetIn N (ZFSet.prod (aleph1In N) ZFSet.omega))
       (powersetIn N (ZFSet.prod (aleph1In N) (aleph1In N))) (aleph1In N) I d W r₀ s b = Ψ at *
-    tvdef [hfor]
+    zfdef [hfor]
   by_cases h : ∃ p ∈ H, Φ p
   · obtain ⟨t, ht, p, hp, L, hL, hpL, hpt, hall⟩ := h
     refine ⟨L, p, hX.upward t ht p hp (pair_mem_cohenLe.mpr ⟨hX.subset _ ht, hp, hpt⟩), hpL,

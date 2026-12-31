@@ -106,7 +106,7 @@ theorem exists_cohenOver {c : ZFSet.{u}} (hc : c ∈ cantorRealsIn N')
         Term.fst (.ofDef (.var 1))
       have ha2 : FilterMiller.Term N (fun ρ : ℕ → ZFSet.{u} ↦ (de (ℕ × Finset ℕ) (ρ 1)).2) :=
         Term.snd (.ofDef (.var 1))
-      tvdef [ha1, ha2]
+      zfdef [ha1, ha2]
     have hT := sep_mem_of_definable hdef hB
     have hTm {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs.{u}) (hsT : s ∉ ZFSet.sep (fun s ↦ ∀ a ∈ st D,
         ∃ x ∈ (ZFSet.omega : ZFSet.{u}), de ℕ x < (de (ℕ × Finset ℕ) a).1 ∧
@@ -155,7 +155,7 @@ theorem exists_cohenOver {c : ZFSet.{u}} (hc : c ∈ cantorRealsIn N')
   · have h1N := h1 N'
     have hdef : DefinablePred N' (fun ρ ↦ ∃ y ∈ (ZFSet.omega : ZFSet.{u}),
         de ℕ y = de ℕ (ρ 0) ∧ ZFSet.pair y (zfNat 1) ∈ c) := by
-      tvdef
+      zfdef
     refine STerm.real (.setOf (hdef.of_iff fun ρ _ ↦ ⟨?_, fun h ↦ ?_⟩))
     · rintro ⟨y, hy, he, h⟩
       obtain ⟨i, rfl⟩ := mem_omega_iff.mp hy

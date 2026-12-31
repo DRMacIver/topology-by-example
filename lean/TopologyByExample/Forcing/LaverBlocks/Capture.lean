@@ -65,7 +65,7 @@ theorem covers_late (h : Blocks D) (hS : IsLaverTree M S) (hw : w ∈ omegaFunsI
   obtain ⟨q, hq⟩ := mem_omega_iff.mp (apply_mem_codomain hwf (ZFSet.omega_succ hn))
   let b := zfNat.{u} (p + (q + q))
   have hb : b ∈ ZFSet.omega := zfNat_mem_omega _
-  have hc := omega_union (omega_union hm hl) hb
+  have hc := union_mem_omega (union_mem_omega hm hl) hb
   obtain ⟨k, hk, hck, a, ha, hla, -, he⟩ := hr _ ht hst _ hc
   have hlk := mem_of_subset_of_mem hl hk (c := (m ∪ l) ∪ b)
     (fun _ h ↦ ZFSet.mem_union.mpr (.inl (ZFSet.mem_union.mpr (.inr h)))) hck

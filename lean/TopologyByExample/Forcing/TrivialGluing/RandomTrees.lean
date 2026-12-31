@@ -1,10 +1,11 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
+public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.TrivialGluing.Embedding
 public import TopologyByExample.Forcing.TrivialGluing.Linked
 import TopologyByExample.Forcing.ProperIteration.Iterands
@@ -23,6 +24,8 @@ which a condition is a tree together with an enumeration of indices. Hence it is
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The use of the shared poset constructor was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -82,36 +85,13 @@ variable (N)
 
 /-- **Random forcing for one real**: the pruned binary trees of positive measure, ordered by
 inclusion. -/
-@[expose] noncomputable def randomTrees : ForcingPoset N where
-  P := randomTreesP N
-  le := ZFSet.pairSep (fun S T ↦ S ⊆ T) (randomTreesP N) (randomTreesP N)
-  one := rndBinSeqs
-  P_mem := randomTreesP_mem N
-  le_mem := pairSep_mem (by zfdef) (randomTreesP_mem N) (randomTreesP_mem N)
-  one_mem := rndBinSeqs_mem
-  one_mem_P := rndBinSeqs_mem_randomTreesP
-  le_subset := fun z hz ↦ by
-    obtain ⟨S, hS, T, hT, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hS, hT⟩
-  le_refl := fun T hT ↦ ZFSet.mem_pairSep.mpr ⟨T, hT, T, hT, rfl, fun _ h ↦ h⟩
-  le_trans := fun _ _ _ h h' ↦ by
-    obtain ⟨S, hS, T, -, he, h1⟩ := ZFSet.mem_pairSep.mp h
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    obtain ⟨T', -, R, hR, he, h2⟩ := ZFSet.mem_pairSep.mp h'
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ZFSet.mem_pairSep.mpr ⟨_, hS, _, hR, rfl, fun _ h ↦ h2 (h1 h)⟩
-  le_one := fun T hT ↦
-    ZFSet.mem_pairSep.mpr ⟨T, hT, _, rndBinSeqs_mem_randomTreesP, rfl, randomTreesP_subset hT⟩
+@[expose] noncomputable def randomTrees : ForcingPoset N :=
+  .ofInclusion (randomTreesP_mem N) rndBinSeqs_mem_randomTreesP fun _ h ↦ randomTreesP_subset h
 
 /-- The order is inclusion. -/
 theorem randomTrees_le {S T : ZFSet.{u}} :
-    (randomTrees N).Le S T ↔ S ∈ randomTreesP N ∧ T ∈ randomTreesP N ∧ S ⊆ T := by
-  constructor
-  · intro h
-    obtain ⟨S', hS, T', hT, he, h⟩ := ZFSet.mem_pairSep.mp h
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ⟨hS, hT, h⟩
-  · exact fun ⟨hS, hT, h⟩ ↦ ZFSet.mem_pairSep.mpr ⟨S, hS, T, hT, rfl, h⟩
+    (randomTrees N).Le S T ↔ S ∈ randomTreesP N ∧ T ∈ randomTreesP N ∧ S ⊆ T :=
+  ForcingPoset.ofInclusion_le
 
 end Poset
 

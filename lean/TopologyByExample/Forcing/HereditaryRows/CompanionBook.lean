@@ -47,22 +47,22 @@ bounded, and it settles all relations with values in `I`. -/
   (IsSettlingOrder N (aleph1In N) I S ∧ R = S) ∨
   ((S ≠ ∅ ∧ Thin N S) ∧ ∃ e ∈ N, IsCopy (freeParts N S) (promises N S) R (aleph1In N) e) ∨
   ((¬IsSettlingOrder N (aleph1In N) I S ∧ ¬(S ≠ ∅ ∧ Thin N S)) ∧
-    ∃ e ∈ N, Narrow.IsCopy N ZFSet.omega FS L R (aleph1In N) e)
+    ∃ e ∈ N, Narrow.IsCopy N ZFSet.omega natSeqs L R (aleph1In N) e)
 
 /-- A narrow order is the companion of the empty relation for any question set. -/
 theorem Narrow.companion {N : Set ZFSet.{u}} [TransitiveModel N] {L R I : ZFSet.{u}}
-    (h : ∃ e ∈ N, Narrow.IsCopy N ZFSet.omega FS L R (aleph1In N) e) : Companion N I L R ∅ :=
+    (h : ∃ e ∈ N, Narrow.IsCopy N ZFSet.omega natSeqs L R (aleph1In N) e) : Companion N I L R ∅ :=
   .inr (.inr ⟨⟨fun hs ↦ ZFSet.notMem_empty _
     (hs.1.refl ∅ (omega_subset_aleph1In ZFSet.omega_zero)), fun h ↦ h.1 rfl⟩, h⟩)
 
 /-- The parameter of the rule. -/
 private noncomputable def param (W I L : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.pair (ZFSet.pair ZFSet.omega (ZFSet.pair FS L))
+  ZFSet.pair (ZFSet.pair ZFSet.omega (ZFSet.pair natSeqs L))
     (ZFSet.pair I (ZFSet.pair (ZFSet.prod W I) ZFSet.omega))
 
 private theorem param_mem {N : Set ZFSet.{u}} [TransitiveModel N] {W I L : ZFSet.{u}} (hW : W ∈ N)
     (hI : I ∈ N) (hL : L ∈ N) : param W I L ∈ N :=
-  pair_mem (pair_mem omega_mem (pair_mem FS_mem hL)) (pair_mem hI
+  pair_mem (pair_mem omega_mem (pair_mem natSeqs_mem hL)) (pair_mem hI
     (pair_mem (prod_mem hW hI) omega_mem))
 
 /-- The first case of the rule with its parameters written out. -/
@@ -83,7 +83,7 @@ private theorem orderRaw_iff {N : Set ZFSet.{u}} {S W I : ZFSet.{u}} :
 /-- The rule is given by a formula. -/
 private theorem exists_rule : ∃ Θ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop, PureFormula Θ ∧
     ∀ (N : Set ZFSet.{u}) [TransitiveModel N] (I L R S : ZFSet.{u}), I ∈ N → L ∈ N → S ∈ N →
-      (Θ N (Avoid.env R S (aleph1In N) (param (aleph1In N) I L)) ↔ Companion N I L R S) := by
+      (Θ N (env4 R S (aleph1In N) (param (aleph1In N) I L)) ↔ Companion N I L R S) := by
   obtain ⟨Φ, Ψ, hΦ, hΨ, hF⟩ := FreePoset.exists_property.{u}
   obtain ⟨Χ, hΧ, hN⟩ := Narrow.exists_property.{u}
   -- the variables are `z, w, WI, I, p, q₂, q₁, R, S, O, c`
@@ -100,18 +100,18 @@ private theorem exists_rule : ∃ Θ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) →
   refine ⟨_, (h5.and ((h1.and (PureDelta0.eq 7 8).toPureFormula).or ((h2.and h3).or
     ((h1.not.and h2.not).and h4)))).ex.ex.ex.ex.ex.ex.ex, fun N _ I L R S hI hL hS ↦ ?_⟩
   have hWI := prod_mem (aleph1In_mem (M := N)) hI
-  have hp : ZFSet.pair ZFSet.omega (ZFSet.pair FS L) ∈ N :=
-    pair_mem omega_mem (pair_mem FS_mem hL)
+  have hp : ZFSet.pair ZFSet.omega (ZFSet.pair natSeqs L) ∈ N :=
+    pair_mem omega_mem (pair_mem natSeqs_mem hL)
   -- the formula for the right values of the variables
   let v : ℕ → ZFSet.{u} := envCons ∅ (envCons ZFSet.omega (envCons (ZFSet.prod (aleph1In N) I)
-    (envCons I (envCons (ZFSet.pair ZFSet.omega (ZFSet.pair FS L))
+    (envCons I (envCons (ZFSet.pair ZFSet.omega (ZFSet.pair natSeqs L))
       (envCons (ZFSet.pair (ZFSet.prod (aleph1In N) I) ZFSet.omega)
         (envCons (ZFSet.pair I (ZFSet.pair (ZFSet.prod (aleph1In N) I) ZFSet.omega))
-          (Avoid.env R S (aleph1In N) (param (aleph1In N) I L))))))))
+          (env4 R S (aleph1In N) (param (aleph1In N) I L))))))))
   obtain ⟨hT, hC⟩ := hF N (v ∘ fun | 0 => 7 | 1 => 8 | 2 => 9 | _ => 1) hS rfl rfl
   have hX := hN N L R (aleph1In N) hL
   have hv : (v ∘ fun | 0 => 7 | 1 => 9 | _ => 4 : ℕ → ZFSet.{u}) =
-      FSBook.env R (aleph1In N) (ZFSet.pair ZFSet.omega (ZFSet.pair FS L)) := by
+      FSBook.env R (aleph1In N) (ZFSet.pair ZFSet.omega (ZFSet.pair natSeqs L)) := by
     funext i
     match i with
     | 0 => rfl
@@ -172,7 +172,7 @@ theorem exists_isCopy (h : Companion N I L R S) (h0 : S ≠ ∅) (hS : Thin N S)
 /-- The companion of the empty relation is a copy of the poset of sequences which avoid narrow
 sets. -/
 theorem exists_narrow (h : Companion N I L R ∅) :
-    ∃ e ∈ N, Narrow.IsCopy N ZFSet.omega FS L R (aleph1In N) e := by
+    ∃ e ∈ N, Narrow.IsCopy N ZFSet.omega natSeqs L R (aleph1In N) e := by
   rcases h with ⟨h, -⟩ | ⟨h, -⟩ | ⟨-, h⟩
   · exact (ZFSet.notMem_empty _ (h.1.refl ∅ (omega_subset_aleph1In ZFSet.omega_zero))).elim
   · exact (h.1 rfl).elim
@@ -256,7 +256,7 @@ theorem exists_companion_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) {I L : ZFSe
   have hsp (B : Book M) {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
       (hK : IsGeneric (B.poset (B.index_lt hα)) K) (R : ZFSet.{u}) {S : ZFSet.{u}}
       (hS : S ∈ (M.extend _ hK).carrier) : Θ (M.extend _ hK).carrier
-        (Avoid.env R S (aleph1In M.carrier) (param (aleph1In M.carrier) I L)) ↔
+        (env4 R S (aleph1In M.carrier) (param (aleph1In M.carrier) I L)) ↔
           Companion (M.extend _ hK).carrier I L R S := by
     have hs : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     rw [← B.aleph1_stage (B.index_lt hα) hK]

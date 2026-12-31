@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 public import TopologyByExample.Forcing.ProperModels.LimitStages
+import TopologyByExample.Forcing.CantorSpace.Luzin
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.LargePower.Ground
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate

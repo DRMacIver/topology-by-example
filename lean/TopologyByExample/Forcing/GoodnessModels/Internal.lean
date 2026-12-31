@@ -144,7 +144,7 @@ theorem combines_labels {M : Set ZFSet.{u}} [TransitiveModel M] :
     have hω : ZFSet.omega.{u} ∈ M := omega_mem
     let z' := ZFSet.sep (fun x ↦ ∃ i m : ℕ, de ℕ x = Nat.pair i m ∧
       ((i = n ∧ ∃ y ∈ a, de ℕ y = m) ∨ (i ≠ n ∧ x ∈ z))) ZFSet.omega
-    have hz' : z' ∈ M := sep_mem_of_definable (by tvdef) hω
+    have hz' : z' ∈ M := sep_mem_of_definable (by zfdef) hω
     have hi (i m : ℕ) : labelOf z' (Nat.pair i m) = true ↔
         (i = n ∧ zfNat m ∈ a) ∨ (i ≠ n ∧ zfNat (Nat.pair i m) ∈ z) := by
       have h1 (k : ℕ) : de ℕ (zfNat.{u} k) = k := de_en k

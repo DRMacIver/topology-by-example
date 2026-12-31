@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.OstaszewskiPreservation.FiniteSets
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.MixedIteration.Posets
+import TopologyByExample.Forcing.Poset.Inclusion
 import TopologyByExample.Forcing.SouslinFree.Catch
 
 /-!
@@ -22,6 +23,8 @@ sets and compact sets, and a sufficiently generic filter gives an uncountable di
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The use of the shared poset constructor was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -63,24 +66,11 @@ private theorem empty_mem_discs : ∅ ∈ discs N T :=
     fun _ _ _ _ _ _ _ _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
 
 /-- The poset of finite discrete sets. -/
-private noncomputable def discPoset (hT : T ∈ N) : ForcingPoset N where
-  P := discs N T
-  le := ZFSet.pairSep (fun a b ↦ b ⊆ a) (discs N T) (discs N T)
-  one := ∅
-  P_mem := discs_mem hT
-  le_mem := pairSep_mem (by unfold Definable2; zfdef) (discs_mem hT) (discs_mem hT)
-  one_mem := empty_mem N
-  one_mem_P := empty_mem_discs
-  le_subset := Filling.pairSep_subset
-  le_refl _ h := pair_mem_pairSep.mpr ⟨h, h, fun _ h ↦ h⟩
-  le_trans _ _ _ h h' := by
-    obtain ⟨h₁, -, h₂⟩ := pair_mem_pairSep.mp h
-    obtain ⟨-, h₃, h₄⟩ := pair_mem_pairSep.mp h'
-    exact pair_mem_pairSep.mpr ⟨h₁, h₃, h₄.trans h₂⟩
-  le_one _ h := pair_mem_pairSep.mpr ⟨h, empty_mem_discs, ZFSet.empty_subset _⟩
+private noncomputable def discPoset (hT : T ∈ N) : ForcingPoset N :=
+  .ofExtension (discs_mem hT) empty_mem_discs
 
 private theorem le_iff (hT : T ∈ N) {a b : ZFSet.{u}} : (discPoset hT).Le a b ↔
-    a ∈ discs N T ∧ b ∈ discs N T ∧ b ⊆ a := pair_mem_pairSep
+    a ∈ discs N T ∧ b ∈ discs N T ∧ b ⊆ a := ForcingPoset.ofExtension_le
 
 private theorem compat (hT : T ∈ N) {F F' : ZFSet.{u}} (hF : F ∈ discs N T) (hF' : F' ∈ discs N T)
     (h : ∀ x ∈ aleph1In N, ∀ n ∈ ZFSet.omega.{u}, ∀ y ∈ aleph1In N, ∀ m ∈ ZFSet.omega.{u},

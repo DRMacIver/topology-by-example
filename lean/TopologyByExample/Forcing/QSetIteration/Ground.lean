@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.Cardinals.Finite
+import TopologyByExample.Forcing.Cohen.Reals
 import TopologyByExample.Forcing.QSetIteration.Truth
 
 /-!

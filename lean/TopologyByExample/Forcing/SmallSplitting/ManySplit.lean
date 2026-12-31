@@ -62,7 +62,7 @@ theorem ManySplitIn.splittingNumberLeAleph2In {N : Set ZFSet.{u}} [TransitiveMod
       obtain ⟨j, hj, hmj⟩ := hxi.2 m hm
       exact ⟨j, hxi.1 hj, hmj, hj⟩
     have hm {j : ZFSet.{u}} (hj : j ∈ ZFSet.omega.{u}) :
-        j ∈ Hechler.sec A ZFSet.omega ξ ↔ ZFSet.pair ξ j ∈ A :=
+        j ∈ sectionIn A ZFSet.omega ξ ↔ ZFSet.pair ξ j ∈ A :=
       ZFSet.mem_sep.trans (and_iff_right hj)
     refine ⟨_, ZFSet.mem_sep.mpr ⟨hEs ξ hξ, fun m hm' ↦ ?_⟩, ⟨fun j hj ↦ hxi.1
       (ZFSet.mem_inter.mp hj).1, fun m hm' ↦ ?_⟩, fun j hj ↦ hxi.1 (ZFSet.mem_sdiff.mp hj).1,

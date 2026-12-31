@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.QSetIteration.Stage
 public import TopologyByExample.Forcing.SouslinFree.Catch
+import TopologyByExample.Forcing.CantorSpace.Luzin
 import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Definability.Choice
 

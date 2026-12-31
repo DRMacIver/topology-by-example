@@ -49,7 +49,7 @@ continuum hypothesis. -/
 theorem followable_alwaysPrikry (hCH : CHIn M.carrier) {A : ZFSet.{u}} (hA : A ∈ M.carrier) :
     Book.Rule.Followable (M := M) fun B _ F _ hα ↦ AlwaysPrikry M B.mem B.func A F hα := by
   obtain ⟨Λ, hΛ, hspec⟩ := Tower.exists_property.{u}
-  refine (Book.followable_has hΛ (pair_mem Hechler.FS_mem hA) fun B α hα K hK ↦ ?_).congr
+  refine (Book.followable_has hΛ (pair_mem natSeqs_mem hA) fun B α hα K hK ↦ ?_).congr
     fun B _ _ F _ α hα ↦ forall₂_congr fun K hK ↦ hspec _ _ _ _
   obtain ⟨R, hR, hRs, h⟩ := exists_prikry_stage M B.mem B.func hCH A hα hK
   exact ⟨R, hR, hRs, (hspec _ _ _ _).mpr h⟩

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HereditaryRows.Colouring
 public import TopologyByExample.Forcing.HereditaryRows.Principle
+public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
 public import TopologyByExample.Forcing.Preservation.Chains
 import TopologyByExample.Forcing.Boolean.Minimality
 import TopologyByExample.Forcing.Cardinals.Finite

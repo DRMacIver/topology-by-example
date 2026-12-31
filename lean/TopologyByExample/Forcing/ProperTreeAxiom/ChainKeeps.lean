@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Proper.AlephOne
 public import TopologyByExample.Forcing.ProperTreeAxiom.ChainLemma
 import TopologyByExample.Forcing.SouslinExtension.Basic
 import TopologyByExample.Forcing.TreePoset.Promise

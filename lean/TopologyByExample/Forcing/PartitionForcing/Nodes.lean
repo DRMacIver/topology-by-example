@@ -127,7 +127,7 @@ theorem split_of_incomparable (hT : ∀ v ∈ T, ∀ w ∈ rndBinSeqs.{u}, w ⊆
     (htv : t ⊆ v) (htw : t ⊆ w) (h₁ : ¬v ⊆ w) (h₂ : ¬w ⊆ v) :
     ∃ u ∈ T, t ⊆ u ∧ SacksSplit T u := by
   obtain ⟨u, hu, huv, huw, h⟩ := exists_branch_of_incomparable (hs hv) (hs hw) h₁ h₂
-  have hu0 := snoc_mem_rndBinSeqs hu empty_mem_zfNat_two
+  have hu0 := snoc_mem_rndBinSeqs hu zero_mem_two
   have hu1 := snoc_mem_rndBinSeqs hu zfNat_one_mem_two
   have hsplit : SacksSplit T u := by
     rcases h with ⟨h, h'⟩ | ⟨h, h'⟩

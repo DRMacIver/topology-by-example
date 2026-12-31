@@ -186,11 +186,11 @@ private theorem loc_truth (B : Book M) (hα : α ∈ aleph2In M.carrier)
           ∃ A ∈ ran F, ZFSet.pair z A ∈ F ∧ ∃ t ∈ A, t ∈ G) →
         (∀ z, z ∈ S ↔ (∃ a ∈ O, ∃ b ∈ O, z = ZFSet.pair a b) ∧
           ∃ A ∈ ran F₀, ZFSet.pair z A ∈ F₀ ∧ ∃ t ∈ A, t ∈ G) →
-        (Realize T θ (FSBook.env' F G O (ZFSet.pair F₀ c)) ↔ Θ T (Avoid.env R S O c)))
+        (Realize T θ (env4 F G O (ZFSet.pair F₀ c)) ↔ Θ T (env4 R S O c)))
     {c F₀ F : ZFSet.{u}} (hc : c ∈ M.carrier) (hF₀ : F₀ ∈ fsNicePreorders M.carrier)
     (hF : F ∈ fsNicePreorders M.carrier) (K : Set ZFSet.{u})
     (hK : IsGeneric (B.poset (B.index_lt hα)) K) :
-    Θ (M.extend _ hK).carrier (Avoid.env (B.listed (B.index_lt hα) F K)
+    Θ (M.extend _ hK).carrier (env4 (B.listed (B.index_lt hα) F K)
       (B.listed (B.index_lt hα) F₀ K) (aleph1In M.carrier) c) ↔
         ∃ q ∈ K, FSBook.Loc M.carrier θ (ZFSet.pair F₀ c) α (fsIterLe M.carrier B.f α) q F := by
   let P := B.poset (B.index_lt hα)
@@ -219,11 +219,11 @@ theorem exists_next_of_dense {Ch : ZFSet.{u} → ZFSet.{u} → Prop} (hCh : Defi
     (h : ∀ p ∈ (B.poset (B.index_lt hα)).P, ∃ p', (B.poset (B.index_lt hα)).Le p' p ∧
       ∃ B' : Book M, (∀ β ∈ α, apply B'.f β = apply B.f β) ∧ B'.Good α ∧
         (∀ K, ∀ hK : IsGeneric (B'.poset (B'.index_lt hα)) K, p' ∈ K → Θ (M.extend _ hK).carrier
-          (Avoid.env (B'.rel hα K) (B'.listed (B'.index_lt hα) F₀ K) (aleph1In M.carrier) c)) ∧
+          (env4 (B'.rel hα K) (B'.listed (B'.index_lt hα) F₀ K) (aleph1In M.carrier) c)) ∧
         HasCentred M Nice (B'.poset (B'.index_succ hα))) :
     ∃ B' : Book M, (∀ β ∈ α, apply B'.f β = apply B.f β) ∧ B'.Good α ∧
       (∀ K, ∀ hK : IsGeneric (B'.poset (B'.index_lt hα)) K, Θ (M.extend _ hK).carrier
-        (Avoid.env (B'.rel hα K) (B'.listed (B'.index_lt hα) F₀ K) (aleph1In M.carrier) c)) ∧
+        (env4 (B'.rel hα K) (B'.listed (B'.index_lt hα) F₀ K) (aleph1In M.carrier) c)) ∧
       HasCentred M Nice (B'.poset (B'.index_succ hα)) := by
   classical
   obtain ⟨θ, hθ⟩ := FSBook.exists_formula_pair hΘ
@@ -257,7 +257,7 @@ theorem exists_next_of_dense {Ch : ZFSet.{u} → ZFSet.{u} → Prop} (hCh : Defi
     have hle := Book.fsIterLe_congr (B.index_lt hα) hB
     have hPe : B'.poset (B'.index_lt hα) = P := Book.poset_congr (B.index_lt hα) hB
     obtain ⟨K, hK, hpK⟩ := exists_generic M P hp'.mem_left
-    have h1 : Θ (M.extend _ hK).carrier (Avoid.env (B.listed (B.index_lt hα) (apply B'.f α) K)
+    have h1 : Θ (M.extend _ hK).carrier (env4 (B.listed (B.index_lt hα) (apply B'.f α) K)
         (B.listed (B.index_lt hα) F₀ K) (aleph1In M.carrier) c) := by
       have h1 := h1 K (hPe.symm ▸ hK) hpK
       unfold Book.rel Book.listed at h1

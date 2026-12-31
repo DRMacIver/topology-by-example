@@ -59,15 +59,15 @@ private def Steep (A U V t ξ : ZFSet.{u}) : Prop :=
   ∃ D ∈ U, ∀ k ∈ D, ∃ j ∈ ZFSet.omega.{u}, Least V t k j ∧ ZFSet.pair ξ j ∈ A
 
 private theorem exists_flat_or_steep (hU : Good N A O U) (hV : V ∈ N)
-    (ht : t ∈ FS.{u}) (hsmall : ∀ j ∈ ZFSet.omega.{u}, ∃ D ∈ U, ∀ k ∈ D, ¬ Gap V t k j) :
+    (ht : t ∈ natSeqs.{u}) (hsmall : ∀ j ∈ ZFSet.omega.{u}, ∃ D ∈ U, ∀ k ∈ D, ¬ Gap V t k j) :
     Flat U V t ∨ ∃ ξ ∈ O, Steep A U V t ξ := by
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   have hsub {D k : ZFSet.{u}} (hD : D ∈ U) (hk : k ∈ D) := (hU.infinite D hD).1 hk
-  let X := ZFSet.sep (fun k ↦ ∃ j ∈ ZFSet.omega.{u}, ∃ s ∈ FS.{u}, s = snoc t k ∧
+  let X := ZFSet.sep (fun k ↦ ∃ j ∈ ZFSet.omega.{u}, ∃ s ∈ natSeqs.{u}, s = snoc t k ∧
     ZFSet.pair s j ∈ V ∧ ZFSet.pair t j ∉ V) ZFSet.omega
   have hX : X ∈ N := sep_mem_of_definable (((PureDelta0.bex 1
-    (delta0_gap 3 5 4 1 0)).toDefinable1 (M := N) [ZFSet.omega, FS, t, V]
-      (by simp [hw, FS_mem, TransitiveModel.trans FS_mem ht, hV])).of_iff
+    (delta0_gap 3 5 4 1 0)).toDefinable1 (M := N) [ZFSet.omega, natSeqs, t, V]
+      (by simp [hw, natSeqs_mem, TransitiveModel.trans natSeqs_mem ht, hV])).of_iff
         fun _ _ ↦ Iff.rfl) hw
   have hXm {k : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) :
       k ∈ X ↔ ∃ j ∈ ZFSet.omega.{u}, Gap V t k j :=
@@ -76,13 +76,13 @@ private theorem exists_flat_or_steep (hU : Good N A O U) (hV : V ∈ N)
   obtain ⟨D, hD, h | h⟩ := hU.decides X hX
   swap
   · exact .inl ⟨D, hD, fun k hk hg ↦ h k hk ((hXm (hsub hD hk)).mpr hg)⟩
-  let g := ZFSet.pairSep (fun k j ↦ (∃ s ∈ FS.{u}, s = snoc t k ∧ ZFSet.pair s j ∈ V ∧
-      ZFSet.pair t j ∉ V) ∧ (∀ i ∈ j, ¬ ∃ s ∈ FS.{u}, s = snoc t k ∧ ZFSet.pair s i ∈ V ∧
+  let g := ZFSet.pairSep (fun k j ↦ (∃ s ∈ natSeqs.{u}, s = snoc t k ∧ ZFSet.pair s j ∈ V ∧
+      ZFSet.pair t j ∉ V) ∧ (∀ i ∈ j, ¬ ∃ s ∈ natSeqs.{u}, s = snoc t k ∧ ZFSet.pair s i ∈ V ∧
         ZFSet.pair t i ∉ V) ∨ k ∉ X ∧ j = ∅) ZFSet.omega ZFSet.omega
   have hg : g ∈ N := pairSep_mem ((((delta0_gap 2 4 3 0 1).and (PureDelta0.ball 1
     (delta0_gap 3 5 4 1 0).not)).or ((PureDelta0.mem 0 5).not.and
-      (PureDelta0.isEmpty 1))).toDefinable2 (M := N) [FS, t, V, X] (by
-        simp [FS_mem, TransitiveModel.trans FS_mem ht, hV, hX]) |>.of_iff
+      (PureDelta0.isEmpty 1))).toDefinable2 (M := N) [natSeqs, t, V, X] (by
+        simp [natSeqs_mem, TransitiveModel.trans natSeqs_mem ht, hV, hX]) |>.of_iff
           fun _ _ ↦ Iff.rfl) hw hw
   have hgm {k j : ZFSet.{u}} : ZFSet.pair k j ∈ g ↔ k ∈ ZFSet.omega ∧ j ∈ ZFSet.omega ∧
       (Least V t k j ∨ k ∉ X ∧ j = ∅) := by
@@ -120,14 +120,15 @@ private theorem exists_flat_or_steep (hU : Good N A O U) (hV : V ∈ N)
 
 private theorem definable_flat (hU : U ∈ N) (hUs : ∀ D ∈ U, D ⊆ ZFSet.omega.{u})
     (hV : V ∈ N) (hA : A ∈ N) :
-    Definable2 N (fun t ξ ↦ t ∈ FS.{u} → (Flat U V t ∨ Steep A U V t ξ)) := by
+    Definable2 N (fun t ξ ↦ t ∈ natSeqs.{u} → (Flat U V t ∨ Steep A U V t ξ)) := by
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   have hraw := ((PureDelta0.bex.{u} 3 (PureDelta0.ball 0 (PureDelta0.bex 4
     (delta0_gap 7 9 3 1 0)).not)).or (PureDelta0.bex 3 (PureDelta0.ball 0 (PureDelta0.bex 4
       (((delta0_gap 7 9 3 1 0).and (PureDelta0.ball 0 (delta0_gap 8 10 4 2 0).not)).and
         (PureDelta0.pair_mem 4 0 8))))))
-  refine (((PureDelta0.mem 0 4).imp hraw).toDefinable2 (M := N) [ZFSet.omega, U, FS, A, V]
-    (by simp [hw, hU, FS_mem, hA, hV])).of_iff fun ρ _ ↦ imp_congr_right fun ht ↦ or_congr ?_ ?_
+  refine (((PureDelta0.mem 0 4).imp hraw).toDefinable2 (M := N) [ZFSet.omega, U, natSeqs, A, V]
+    (by simp [hw, hU, natSeqs_mem, hA, hV])).of_iff fun ρ _ ↦
+      imp_congr_right fun ht ↦ or_congr ?_ ?_
   · exact exists_congr fun D ↦ and_congr_right fun hD ↦ forall₂_congr fun k hk ↦ not_congr
       (exists_congr fun j ↦ and_congr_right fun _ ↦
         gap_iff (V := V) (t := ρ 0) (j := j) ht (hUs D hD hk))
@@ -165,13 +166,13 @@ theorem robust_dual (h : IsCopy (dual N U) R (aleph1In N) e) (hUN : U ∈ N)
   have hO := aleph1In_mem (M := N)
   have ho := isOrdinal_aleph1In (M := N)
   obtain ⟨V, hV, hVs, hVo⟩ := exists_open_set (N := N) (dual_mem hUN) hO he hn
-  have hsn {t k : ZFSet.{u}} (ht : t ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u}) :=
+  have hsn {t k : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) (hk : k ∈ ZFSet.omega.{u}) :=
     snoc_mem_finSeqs ht hk
   have hVw {t j : ZFSet.{u}} (h : ZFSet.pair t j ∈ V) : j ∈ ZFSet.omega.{u} :=
     (ZFSet.pair_mem_prod.mp (hVs h)).2
   have hsub {D k : ZFSet.{u}} (hD : D ∈ U) (hk : k ∈ D) := (hU.infinite D hD).1 hk
   -- each number is new at a null set of immediate successors
-  have hsmall {t : ZFSet.{u}} (ht : t ∈ FS.{u}) : ∀ j ∈ ZFSet.omega.{u}, ∃ D ∈ U, ∀ k ∈ D,
+  have hsmall {t : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) : ∀ j ∈ ZFSet.omega.{u}, ∃ D ∈ U, ∀ k ∈ D,
       ¬ Gap V t k j := fun j hj ↦ by
     by_cases ho : ZFSet.pair t j ∈ V
     · obtain ⟨D, hD⟩ := hU.nonempty
@@ -186,12 +187,12 @@ theorem robust_dual (h : IsCopy (dual N U) R (aleph1In N) e) (hUN : U ∈ N)
     exact ((hVo _ (hsn ht hkw) j).mp hg.1).2 η hη ψ hψ hc' (hnm _ _ _ hjξ
       ((h.le_iff η hη ξ hξ _ (hsn ht hkw) t ht ψ hψ ψ hψ hc' hc).mpr
         (.step ht hkw (hDψ k hk))))
-  obtain ⟨ξ₁, hξ₁, hs₁⟩ := exists_countable_bound FS_mem isCountableIn_finSeqs_omega
+  obtain ⟨ξ₁, hξ₁, hs₁⟩ := exists_countable_bound natSeqs_mem isCountableIn_finSeqs_omega
     (definable_flat hUN (fun D hD ↦ (hU.infinite D hD).1) hV hA) fun t ht ↦ by
       rcases exists_flat_or_steep hU hV ht (hsmall ht) with h | ⟨ξ, hξ, h⟩
       · exact ⟨∅, omega_subset_aleph1In ZFSet.omega_zero, fun _ ↦ .inl h⟩
       · exact ⟨ξ, hξ, fun _ ↦ .inr h⟩
-  obtain ⟨ξ₂, hξ₂, hs₂⟩ := hN.sections hA FS_mem isCountableIn_finSeqs_omega hV
+  obtain ⟨ξ₂, hξ₂, hs₂⟩ := hN.sections hA natSeqs_mem isCountableIn_finSeqs_omega hV
   refine ⟨ξ₁ ∪ ξ₂, union_mem_of_isOrdinal ho hξ₁ hξ₂, fun η₀ hη₀ hlt ξ₃ hξ₃ m hm ↦ ?_⟩
   have hlt' {ξ' : ZFSet.{u}} (hξ' : ξ' ∈ aleph1In N) (hs : ξ' ⊆ ξ₁ ∪ ξ₂) : ξ' ∈ η₀ := by
     rcases (ho.mem hξ').mem_trichotomous (ho.mem hη₀) with h | h | h
@@ -203,19 +204,19 @@ theorem robust_dual (h : IsCopy (dual N U) R (aleph1In N) e) (hUN : U ∈ N)
   have hle {ξ η : ZFSet.{u}} (h : ZFSet.pair ξ η ∈ R) := ZFSet.pair_mem_prod.mp (hRO h)
   obtain ⟨s, hs, φ, hφ, hc₁⟩ := h.total ξ₃ (hle hξ₃).1
   -- numbers open at a sequence allowed by `φ` avoid the section from `m` on
-  have hAv {t j : ZFSet.{u}} (ht : t ∈ FS.{u}) (hal : ALe t φ s φ)
+  have hAv {t j : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) (hal : ALe t φ s φ)
       (hj : ZFSet.pair t j ∈ V) (hja : ZFSet.pair η₀ j ∈ A) (hmj : m ∈ j) : False := by
     obtain ⟨η, hη, hc⟩ := h.surj t ht φ hφ
     have hηξ := (h.le_iff η hη ξ₃ (hle hξ₃).1 t ht s hs φ hφ φ hφ hc hc₁).mpr hal
     exact ((hVo t ht j).mp hj).2 η hη φ hφ hc (hnm _ _ _ (hcon j (hVw hj) hmj hja) hηξ)
   -- at sequences allowed by `φ` the set of values with new open numbers is null
-  have hG {t : ZFSet.{u}} (ht : t ∈ FS.{u}) (hal : ALe t φ s φ) : Flat U V t := by
+  have hG {t : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) (hal : ALe t φ s φ) : Flat U V t := by
     obtain ⟨ξ, hξ, hfs⟩ := hs₁ t ht
     refine (hfs ht).resolve_right fun ⟨D, hD, hDs⟩ ↦ ?_
     have hξη : ξ ∈ η₀ := (ho.mem hη₀).isTransitive _ (hlt' hξ₁ fun _ h ↦
       ZFSet.mem_union.mpr (.inl h)) hξ
     obtain ⟨n, hn, hinc⟩ := hAi ξ (ho.isTransitive _ hξ₁ hξ) η₀ hη₀ hξη
-    have hb := ZFSet.omega_succ (omega_union hm hn)
+    have hb := ZFSet.omega_succ (union_mem_omega hm hn)
     obtain ⟨D', hD', h'⟩ := exists_no_gap hU (hsmall ht) hb
     obtain ⟨D₁, hD₁, h₁⟩ := (mem_dual.mp hφ).2.2 t ht
     obtain ⟨E, hE, hE1, hE2⟩ := hU.directed D hD D' hD'
@@ -224,7 +225,7 @@ theorem robust_dual (h : IsCopy (dual N U) R (aleph1In N) e) (hUN : U ∈ N)
     obtain ⟨j, hj, hl, hjA⟩ := hDs k (hE1 (hE1' hk))
     have hbj : m ∪ n ∈ j := by
       rcases (isOrdinal_omega.mem hj).mem_trichotomous
-        (isOrdinal_omega.mem (omega_union hm hn)) with h | h | h
+        (isOrdinal_omega.mem (union_mem_omega hm hn)) with h | h | h
       · exact (h' j (ZFSet.mem_insert_of_mem _ h) k (hE2 (hE1' hk)) hl.1).elim
       · exact (h' j (h ▸ ZFSet.mem_insert _ _) k (hE2 (hE1' hk)) hl.1).elim
       · exact h
@@ -232,11 +233,11 @@ theorem robust_dual (h : IsCopy (dual N U) R (aleph1In N) e) (hUN : U ∈ N)
       hl.1.1 (hinc j hj ?_ hjA) ?_
     · exact mem_of_subset_of_mem hn hj (fun _ h ↦ ZFSet.mem_union.mpr (.inr h)) hbj
     · exact mem_of_subset_of_mem hm hj (fun _ h ↦ ZFSet.mem_union.mpr (.inl h)) hbj
-  let K₀ := ZFSet.pairSep (fun t k ↦ (∃ j ∈ ZFSet.omega.{u}, ∃ s ∈ FS.{u}, s = snoc t k ∧
+  let K₀ := ZFSet.pairSep (fun t k ↦ (∃ j ∈ ZFSet.omega.{u}, ∃ s ∈ natSeqs.{u}, s = snoc t k ∧
     ZFSet.pair s j ∈ V ∧ ZFSet.pair t j ∉ V) ∧ ∃ D ∈ U, k ∉ D ∧ ∀ i ∈ D,
-      ¬ ∃ j ∈ ZFSet.omega.{u}, ∃ s ∈ FS.{u}, s = snoc t i ∧
-        ZFSet.pair s j ∈ V ∧ ZFSet.pair t j ∉ V) FS ZFSet.omega
-  have hK₀m {t k : ZFSet.{u}} (ht : t ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u})
+      ¬ ∃ j ∈ ZFSet.omega.{u}, ∃ s ∈ natSeqs.{u}, s = snoc t i ∧
+        ZFSet.pair s j ∈ V ∧ ZFSet.pair t j ∉ V) natSeqs ZFSet.omega
+  have hK₀m {t k : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) (hk : k ∈ ZFSet.omega.{u})
       (hg : ∃ j ∈ ZFSet.omega.{u}, Gap V t k j) (hf : Flat U V t) : ZFSet.pair t k ∈ K₀ := by
     obtain ⟨D, hD, hDf⟩ := hf
     refine pair_mem_pairSep.mpr ⟨ht, hk, hg.imp fun j h ↦ ⟨h.1, (gap_iff ht hk).mpr h.2⟩, D, hD,
@@ -245,8 +246,8 @@ theorem robust_dual (h : IsCopy (dual N U) R (aleph1In N) e) (hUN : U ∈ N)
   have hK₀ : K₀ ∈ dual N U := by
     refine mem_dual.mpr ⟨pairSep_mem (((PureDelta0.bex 2 (delta0_gap 4 5 1 2 0)).and
       (PureDelta0.bex 5 ((PureDelta0.mem 2 0).not.and (PureDelta0.ball 0 (PureDelta0.bex 4
-        (delta0_gap 6 7 3 1 0)).not)))).toDefinable2 (M := N) [ZFSet.omega, FS, V, U]
-          (by simp [hw, FS_mem, hV, hUN]) |>.of_iff fun _ _ ↦ Iff.rfl) FS_mem hw,
+        (delta0_gap 6 7 3 1 0)).not)))).toDefinable2 (M := N) [ZFSet.omega, natSeqs, V, U]
+          (by simp [hw, natSeqs_mem, hV, hUN]) |>.of_iff fun _ _ ↦ Iff.rfl) natSeqs_mem hw,
       pairSep_subset, fun t ht ↦ ?_⟩
     by_cases hf : Flat U V t
     · obtain ⟨D, hD, hDf⟩ := hf
@@ -262,7 +263,7 @@ theorem robust_dual (h : IsCopy (dual N U) R (aleph1In N) e) (hUN : U ∈ N)
   have hal' {t : ZFSet.{u}} (hal : ALe t (φ ∪ K₀) s (φ ∪ K₀)) : ALe t φ s φ :=
     ⟨hal.1, fun _ h ↦ h, fun u hu k hk h1 h2 h3 ↦
       hal.2.2 u hu k hk h1 h2 (ZFSet.mem_union.mpr (.inl h3))⟩
-  have hD {t : ZFSet.{u}} (ht : t ∈ FS.{u}) :
+  have hD {t : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) :
       ALe t (φ ∪ K₀) s (φ ∪ K₀) → ∀ j, ZFSet.pair t j ∈ V → ZFSet.pair s j ∈ V := by
     generalize hd : dom t = d
     induction d using ZFSet.inductionOn generalizing t with

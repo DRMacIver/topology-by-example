@@ -33,11 +33,11 @@ variable {L W : ZFSet.{u}}
 
 theorem Splitting.diagonals (h : Splitting V I (aleph1In V) L)
     (hi : I ∈ V) (hl : L ∈ V) (hw : W ∈ V) :
-    ∃ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V, ξ ∈ η → ∀ s ∈ FS, Positive I (Diag W s) →
+    ∃ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V, ξ ∈ η → ∀ s ∈ natSeqs, Positive I (Diag W s) →
       Positive I fun k ↦ Diag W s k ∧ ZFSet.pair η k ∈ L := by
   refine uniform_stems (by unfold Positive Diag snoc; zfdef) fun s hs ↦ ?_
   by_cases hp : Positive I (Diag W s)
-  · have hsV := trans (FS_mem (N := V)) hs
+  · have hsV := trans (natSeqs_mem (V := V)) hs
     have hm : ZFSet.sep (Diag W s) ZFSet.omega ∈ V :=
       sep_mem_of_definable (by unfold Diag snoc; zfdef) omega_mem
     obtain ⟨ξ, hξ, hh⟩ := h _ hm
@@ -50,12 +50,12 @@ theorem Splitting.diagonals (h : Splitting V I (aleph1In V) L)
 def Sprout (W s a b : ZFSet.{u}) : Prop := ZFSet.pair (snoc s a) b ∈ W
 
 theorem Covering.sprouts (h : Covering V I (aleph1In V) L f)
-    (hi : I ∈ V) (hl : L ∈ V) (hw : W ∈ V) (hW : ∀ s ∈ FS, Large f (Sprout W s)) :
-    ∃ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V, ξ ∈ η → ∀ s ∈ FS, ∀ m ∈ ZFSet.omega,
+    (hi : I ∈ V) (hl : L ∈ V) (hw : W ∈ V) (hW : ∀ s ∈ natSeqs, Large f (Sprout W s)) :
+    ∃ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V, ξ ∈ η → ∀ s ∈ natSeqs, ∀ m ∈ ZFSet.omega,
       Positive I fun a ↦ ∃ b ∈ ZFSet.omega, m ∈ b ∧ ZFSet.pair η b ∈ L ∧
         Sprout W s a b := by
   refine uniform_stems (by unfold Positive Sprout snoc; zfdef) fun s hs ↦ ?_
-  have hsV := trans (FS_mem (N := V)) hs
+  have hsV := trans (natSeqs_mem (V := V)) hs
   have hm : ZFSet.pairSep (Sprout W s) ZFSet.omega ZFSet.omega ∈ V :=
     pairSep_mem (by unfold Sprout snoc; zfdef) omega_mem omega_mem
   obtain ⟨ξ, hξ, hh⟩ := h _ hm fun a ha b hb z hz he ↦ (hW s hs a ha b hb z hz he).imp

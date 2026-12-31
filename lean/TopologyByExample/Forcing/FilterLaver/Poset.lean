@@ -52,19 +52,19 @@ namespace FilterLaver
 /-- The assignments of sets which are not positive. -/
 @[expose] noncomputable def null (N : Set ZFSet.{u}) [TransitiveModel N] (o v : ZFSet.{u}) :
     ZFSet.{u} :=
-  ZFSet.sep (fun φ ↦ ∀ u ∈ FS.{u}, ¬ PositiveOn o v fun k ↦ ZFSet.pair u k ∈ φ)
-    (powersetIn N (ZFSet.prod FS ZFSet.omega))
+  ZFSet.sep (fun φ ↦ ∀ u ∈ natSeqs.{u}, ¬ PositiveOn o v fun k ↦ ZFSet.pair u k ∈ φ)
+    (powersetIn N (ZFSet.prod natSeqs ZFSet.omega))
 
 /-- Membership in the set of assignments. -/
-theorem mem_null : φ ∈ null N o v ↔ φ ∈ N ∧ φ ⊆ ZFSet.prod FS ZFSet.omega ∧
-    ∀ u ∈ FS.{u}, ¬ PositiveOn o v fun k ↦ ZFSet.pair u k ∈ φ :=
-  ZFSet.mem_sep.trans (by rw [mem_powersetIn (prod_mem FS_mem omega_mem), and_assoc])
+theorem mem_null : φ ∈ null N o v ↔ φ ∈ N ∧ φ ⊆ ZFSet.prod natSeqs ZFSet.omega ∧
+    ∀ u ∈ natSeqs.{u}, ¬ PositiveOn o v fun k ↦ ZFSet.pair u k ∈ φ :=
+  ZFSet.mem_sep.trans (by rw [mem_powersetIn (prod_mem natSeqs_mem omega_mem), and_assoc])
 
 /-- The set of assignments belongs to the model. -/
 theorem null_mem (ho : o ∈ N) (hv : v ∈ N) : null N o v ∈ N := by
-  have hF : FS.{u} ∈ N := FS_mem
+  have hF : natSeqs.{u} ∈ N := natSeqs_mem
   exact sep_mem_of_definable (by unfold PositiveOn; zfdef)
-    (powersetIn_mem (prod_mem FS_mem omega_mem))
+    (powersetIn_mem (prod_mem natSeqs_mem omega_mem))
 
 /-- The empty assignment is allowed. -/
 theorem empty_null (ho : ∃ a, a ∈ o) : ∅ ∈ null N o v :=
@@ -83,7 +83,7 @@ theorem union_null (h : IsSequentialIn N o v) (hφ : φ ∈ null N o v) (hψ : �
   obtain ⟨h1', h2', h3'⟩ := mem_null.mp hψ
   refine mem_null.mpr ⟨union_mem h1 h1', fun z hz ↦ (ZFSet.mem_union.mp hz).elim (h2 ·) (h2' ·),
     fun u hu hp ↦ ?_⟩
-  have huN : u ∈ N := TransitiveModel.trans FS_mem hu
+  have huN : u ∈ N := TransitiveModel.trans natSeqs_mem hu
   rcases h.or (section_mem huN h1) (section_mem huN h1') (hp.mono fun k hk h ↦
     (ZFSet.mem_union.mp h).imp (ZFSet.mem_sep.mpr ⟨hk, ·⟩) (ZFSet.mem_sep.mpr ⟨hk, ·⟩)) with h | h
   · exact h3 u hu (h.mono fun _ _ h ↦ (ZFSet.mem_sep.mp h).2)

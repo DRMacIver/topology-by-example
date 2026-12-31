@@ -36,11 +36,11 @@ variable {L Y Z : ZFSet.{u}}
 
 /-- The set `Y` has at most `k` elements in each of the levels given by `L`. -/
 @[expose] def Thin (L k Y : ZFSet.{u}) : Prop :=
-  ∀ n ∈ ZFSet.omega.{u}, ∃ g ∈ FS.{u}, ∀ i ∈ Y, ZFSet.pair i n ∈ L → ∃ j ∈ k, ZFSet.pair j i ∈ g
+  ∀ n ∈ ZFSet.omega.{u}, ∃ g ∈ natSeqs, ∀ i ∈ Y, ZFSet.pair i n ∈ L → ∃ j ∈ k, ZFSet.pair j i ∈ g
 
 /-- A finite set of numbers is enumerated by a finite sequence. -/
 private theorem exists_enum (k : ℕ) : ∀ A : Set ZFSet.{u}, (∀ a ∈ A, a ∈ ZFSet.omega.{u}) →
-    A.encard ≤ k → ∃ g ∈ FS.{u}, dom g ⊆ zfNat.{u} k ∧ ∀ a ∈ A, ∃ j, ZFSet.pair j a ∈ g := by
+    A.encard ≤ k → ∃ g ∈ natSeqs.{u}, dom g ⊆ zfNat.{u} k ∧ ∀ a ∈ A, ∃ j, ZFSet.pair j a ∈ g := by
   induction k with
   | zero =>
     intro A _ hA
@@ -193,7 +193,7 @@ private theorem exists_many {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs.{u}) (k : ℕ
         exact ⟨snoc_mem_rndBinSeqs h2 zfNat_one_mem_two, fun _ h ↦ subset_snoc _ _ (h3 h),
           by rw [dom_snoc (hF ht₀) h1, h4]⟩
       · obtain ⟨h2, h3, h4⟩ := hA t ht
-        exact ⟨snoc_mem_rndBinSeqs h2 empty_mem_zfNat_two, fun _ h ↦ subset_snoc _ _ (h3 h),
+        exact ⟨snoc_mem_rndBinSeqs h2 zero_mem_two, fun _ h ↦ subset_snoc _ _ (h3 h),
           by simp only [dom_snoc (hF ht) h0, h4]⟩
     · rw [Set.encard_insert_of_notMem, Set.InjOn.encard_image, hc]
       · push_cast

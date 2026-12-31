@@ -72,7 +72,7 @@ theorem exists_pseudointersection (hα : α ∈ aleph1In N) (hT : T ∈ N) (hK :
   have hcF := isFunction_of_isFunc hcf
   obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (M := N) (I := ZFSet.omega)
     (B := ZFSet.omega) (P := fun n j ↦ n ∈ j ∧ j ∈ K ∧ ∀ ξ ∈ α, ∀ m ∈ n, ZFSet.pair ξ m ∈ c →
-      ∀ B ∈ powersetIn N ZFSet.omega.{u}, ZFSet.pair ξ B ∈ T → j ∈ B) hw hw (by tvdef)
+      ∀ B ∈ powersetIn N ZFSet.omega.{u}, ZFSet.pair ξ B ∈ T → j ∈ B) hw hw (by zfdef)
     fun n hn ↦ by
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       have hfin : {ξ | ∃ m ∈ zfNat n, ZFSet.pair ξ m ∈ c}.Finite := by
@@ -102,7 +102,7 @@ theorem exists_pseudointersection (hα : α ∈ aleph1In N) (hT : T ∈ N) (hK :
     refine ZFSet.mem_sep.trans ⟨fun ⟨_, n, hn, h⟩ ↦ ⟨n, hn, (apply_eq_of_mem hfF h).symm⟩, ?_⟩
     rintro ⟨n, hn, rfl⟩
     exact ⟨apply_mem_codomain hff hn, n, hn, hfp hn⟩
-  refine ⟨_, sep_mem_of_definable (by tvdef) hw, ⟨ZFSet.sep_subset, fun n hn ↦
+  refine ⟨_, sep_mem_of_definable (by zfdef) hw, ⟨ZFSet.sep_subset, fun n hn ↦
     ⟨_, hS.mpr ⟨n, hn, rfl⟩, (hfs n hn).1⟩⟩, fun j hj ↦ ?_, fun ξ hξ B hB hp ↦ ?_⟩
   · obtain ⟨n, hn, rfl⟩ := hS.mp hj
     exact (hfs n hn).2.1
@@ -142,7 +142,7 @@ private theorem next_def (he : e ∈ N) (hE : E ∈ N) : Definable3 N (Next N e 
   have hP := powersetIn_mem hw
   have hF := finSubsetsIn_mem hO
   unfold Next IsInfiniteSubOmega AlmostSubset
-  tvdef
+  zfdef
 
 private theorem next_exists (hE : E ∈ N)
     (hf : ZFSet.IsFunc (aleph1In N) (powersetIn N ZFSet.omega) e) (hα : α ∈ aleph1In N)
@@ -201,7 +201,7 @@ private theorem next_exists (hE : E ∈ N)
     · push Not at h
       obtain ⟨S, h1, h2, h3, h4⟩ := exists_pseudointersection hα hT
         (K := ZFSet.sep (fun j ↦ ZFSet.pair α j ∉ E) ZFSet.omega)
-        (sep_mem_of_definable (by tvdef) hw) fun L hL hLα m hm' ↦ by
+        (sep_mem_of_definable (by zfdef) hw) fun L hL hLα m hm' ↦ by
           obtain ⟨j, hj, h1, h2, h3⟩ := h L hL hLα m hm'
           exact ⟨j, hj, h1, ZFSet.mem_sep.mpr ⟨hj, h3⟩, h2⟩
       exact ⟨S, h1, h2, h4, .inr fun j hj ↦ (ZFSet.mem_sep.mp (h3 hj)).2⟩

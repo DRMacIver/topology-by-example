@@ -56,10 +56,10 @@ theorem hit (ho : O = aleph1In V) (hl : L ∈ V) (hs : Splitting V I O L)
   refine ⟨ξ, hξ, fun η hη hlt m hmw ↦ ?_⟩
   have hηV := trans g.omem hη
   have hmV := trans (omega_mem (M := V)) hmw
-  have hF : FS.{u} ∈ V := FS_mem
+  have hF : natSeqs.{u} ∈ V := natSeqs_mem
   have hf := assignments_mem g.imem
   have he := g.emem
-  let U := ZFSet.sep (fun p ↦ ∃ s ∈ FS, ∃ φ ∈ assignments V I,
+  let U := ZFSet.sep (fun p ↦ ∃ s ∈ natSeqs, ∃ φ ∈ assignments V I,
     ZFSet.pair p (ZFSet.pair s φ) ∈ e ∧ ∃ j ∈ ZFSet.omega, j ∈ ran s ∧ m ∈ j ∧
       ZFSet.pair η j ∈ L ∧ ZFSet.pair p j ∈ Y) (aleph1In V)
   have hu : U ∈ V := sep_mem_of_definable (by zfdef) g.omem

@@ -28,7 +28,8 @@ shows that every model in which Martin's axiom at `ℵ₁` fails satisfies the s
 (`satisfies_not_smallPrecaliberSentence_iff`, `consistentAndExistsCccComplex`).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+David R. MacIver. Codex (OpenAI's AI model) updated the sentence references under the
+direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public section
@@ -153,20 +154,22 @@ theorem martinsAxiomKappa_aleph_one_iff_precaliber_small :
 same transitive models. -/
 theorem satisfies_martinAxiomAleph1Sentence_iff_smallPrecaliber {M : Set ZFSet.{u}}
     [TransitiveModel M] :
-    Satisfies M martinAxiomAleph1Sentence ↔ Satisfies M smallPrecaliberSentence := by
+    Satisfies M martinAxiomAleph1Sentence ↔
+      Satisfies M SmallPrecaliberIn.exists_sentence.{u}.choose := by
   rw [satisfies_martinAxiomAleph1Sentence_iff, satisfies_smallPrecaliberSentence_iff,
     martinAxiomAleph1In_iff_smallPrecaliberIn]
 
 /-- A transitive model satisfies the sentence saying that there is a ccc complex if and only if
 Martin's axiom at `ℵ₁` fails in it. -/
 theorem satisfies_not_smallPrecaliberSentence_iff {M : Set ZFSet.{u}} [TransitiveModel M] :
-    Satisfies M (.not smallPrecaliberSentence) ↔ ¬ MartinAxiomAleph1In M := by
+    Satisfies M (.not SmallPrecaliberIn.exists_sentence.{u}.choose) ↔
+      ¬ MartinAxiomAleph1In M := by
   rw [martinAxiomAleph1In_iff_smallPrecaliberIn, ← satisfies_smallPrecaliberSentence_iff]
   exact Iff.rfl
 
 /-- If a countable transitive model of a certified hypothesis `H` refutes Martin's axiom at `ℵ₁`,
 then `H` is consistent together with a ccc complex. -/
-def consistentAndExistsCccComplex {H : Prop} (h : ConsistentWithZFC H)
+noncomputable def consistentAndExistsCccComplex {H : Prop} (h : ConsistentWithZFC H)
     (hM : ∃ M : CTM.{0}, Satisfies M.carrier h.sentence ∧ ¬ MartinAxiomAleph1In M.carrier) :
     ConsistentWithZFC (H ∧ ExistsCccComplex) :=
   h.and existsCccComplexIndependentOfZFC.toConsistentWithZFC

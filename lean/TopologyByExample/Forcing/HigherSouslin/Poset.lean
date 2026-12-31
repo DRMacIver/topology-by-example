@@ -53,15 +53,15 @@ def IsHigherSouslinCond (M : Set ZFSet.{u}) [TransitiveModel M]
   HasInjectionIn M t κ ∧
   ∅ ∈ t ∧
   (∀ u ∈ t, ∀ β ∈ dom u, restrict u β ∈ t) ∧
-  (∀ u ∈ t, dom u ∈ α → extBin u ∅ ∈ t ∧ extBin u {∅} ∈ t) ∧
+  (∀ u ∈ t, dom u ∈ α → snoc u ∅ ∈ t ∧ snoc u {∅} ∈ t) ∧
   (∀ u ∈ t, ∃ v ∈ t, dom v = α ∧ u ⊆ v) ∧
   (∀ γ ∈ cardSuccIn M κ, γ ⊆ α → IsLimitOrd γ → HasSmallCofinalityIn M κ γ →
     ∀ b ∈ binSeqsLtIn M (cardSuccIn M κ), dom b = γ → (∀ β ∈ γ, restrict b β ∈ t) → b ∈ t)
 
-/-- `ρ g = extBin (ρ u) c` is `Δ₀` for a constant `c ∈ M`. -/
+/-- `ρ g = snoc (ρ u) c` is `Δ₀` for a constant `c ∈ M`. -/
 lemma delta0Pred_isExtBin_const {M : Set ZFSet.{u}} [TransitiveModel M]
     {c : ZFSet.{u}} (hcM : c ∈ M) (u g : ℕ) :
-    Delta0Pred M (fun ρ => ρ g = extBin (ρ u) c) := by
+    Delta0Pred M (fun ρ => ρ g = snoc (ρ u) c) := by
   have hT := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
   have hSub : Delta0Pred M (fun ρ => ∀ z ∈ ρ u, z ∈ ρ g) :=
@@ -83,7 +83,7 @@ lemma delta0Pred_isExtBin_const {M : Set ZFSet.{u}} [TransitiveModel M]
   constructor
   · rintro ⟨hsu, ⟨p, hpg, _, _, d, _, rfl, rfl⟩, hev⟩
     ext z
-    rw [extBin, ZFSet.mem_insert_iff]
+    rw [snoc, ZFSet.mem_insert_iff]
     constructor
     · intro hzg
       rcases hev z hzg with hzu | ⟨_, _, d', _, rfl, hd'⟩
@@ -103,10 +103,10 @@ lemma delta0Pred_isExtBin_const {M : Set ZFSet.{u}} [TransitiveModel M]
           dom (ρ u), ZFSet.mem_singleton.mpr rfl, rfl, rfl⟩
       · exact Or.inl hpu
 
-/-- `extBin (ρ u) c ∈ ρ t` is `Δ₀` for a constant `c ∈ M`. -/
-lemma delta0Pred_extBin_mem_const {M : Set ZFSet.{u}} [TransitiveModel M]
+/-- `snoc (ρ u) c ∈ ρ t` is `Δ₀` for a constant `c ∈ M`. -/
+lemma delta0Pred_snoc_mem_of_mem_const {M : Set ZFSet.{u}} [TransitiveModel M]
     {c : ZFSet.{u}} (hcM : c ∈ M) (u t : ℕ) :
-    Delta0Pred M (fun ρ => extBin (ρ u) c ∈ ρ t) :=
+    Delta0Pred M (fun ρ => snoc (ρ u) c ∈ ρ t) :=
   (Delta0Pred.bex (TransitiveModel.trans (M := M)) t
     (delta0Pred_isExtBin_const hcM (u + 1) 0)).of_iff fun ρ _ => by
     simp only [envCons_zero, envCons_succ]
@@ -207,11 +207,11 @@ lemma definable2_isHigherSouslinCond {M : Set ZFSet.{u}} [TransitiveModel M]
       · intro h _ _ _ _ β _ hβ
         exact ⟨restrict u β, h β hβ, rfl⟩
   have hC8 : Delta0Pred M (fun ρ =>
-      ∀ u ∈ ρ 1, dom u ∈ ρ 0 → extBin u ∅ ∈ ρ 1 ∧ extBin u {∅} ∈ ρ 1) :=
+      ∀ u ∈ ρ 1, dom u ∈ ρ 0 → snoc u ∅ ∈ ρ 1 ∧ snoc u {∅} ∈ ρ 1) :=
     (Delta0Pred.ball hT 1
       ((Delta0Pred.bex hT 1 (Delta0Pred.isDom hT hNe 1 0)).imp
-        ((delta0Pred_extBin_mem_const h0M 0 2).and
-          (delta0Pred_extBin_mem_const h1M 0 2)))).of_iff fun ρ _ => by
+        ((delta0Pred_snoc_mem_of_mem_const h0M 0 2).and
+          (delta0Pred_snoc_mem_of_mem_const h1M 0 2)))).of_iff fun ρ _ => by
       simp only [envCons_zero, envCons_succ]
       refine forall_congr' fun u => imp_congr_right fun _ => imp_congr_left ?_
       exact ⟨fun ⟨d, hd, hdeq⟩ => hdeq ▸ hd, fun h => ⟨dom u, h, rfl⟩⟩

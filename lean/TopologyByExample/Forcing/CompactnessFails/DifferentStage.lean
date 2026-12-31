@@ -154,7 +154,7 @@ private theorem pure_property : PureFormula (Property.{u}) := by
 
 private theorem property_iff {T : Set ZFSet.{u}} [TransitiveModel T] {R O Q B : ZFSet.{u}}
     {a : ZFSet.{u}} (hQ : Q ∈ T) (hB : B ∈ T) :
-    Property T (FSFrame.env R O (ZFSet.pair ZFSet.omega (ZFSet.pair Q B)) a) ↔
+    Property T (env4 R O (ZFSet.pair ZFSet.omega (ZFSet.pair Q B)) a) ↔
       (Unbounded T O B ∧ DifferentStage T O ZFSet.omega Q B R) ∨
       (¬ Unbounded T O B ∧ ∀ ξ ∈ O, ∀ η ∈ O, ZFSet.pair ξ η ∈ R) := by
   constructor
@@ -481,7 +481,7 @@ theorem DifferentStage.exists_cohen (h : DifferentStage N O ZFSet.omega rndBinSe
         zfdef
       obtain ⟨s, hs, hsT⟩ := hmeets T hT ⟨ZFSet.sep_subset, fun r hr ↦ by
         obtain ⟨m, rfl⟩ := mem_omega_iff.mp hn
-        obtain ⟨t, ht, hrt, hm, -⟩ := extend_const_mem_rndBinSeqs hr empty_mem_zfNat_two (m + 1)
+        obtain ⟨t, ht, hrt, hm, -⟩ := extend_const_mem_rndBinSeqs hr zero_mem_two (m + 1)
         exact ⟨t, ht, hrt, fun h ↦ (ZFSet.mem_sep.mp h).2 (hm (ZFSet.mem_insert _ _))⟩⟩
       have hns : n ∈ dom s := by
         by_contra hns

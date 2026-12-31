@@ -77,7 +77,7 @@ private theorem closed_bound (hc : IsCountablyClosedIn V Q) {U : ZFSet.{u}}
     (hU : U ∈ V) (hn : IsCountableIn V U) (hs : U ⊆ Q.P ∩ K)
     (ht : ∀ x ∈ U, ∀ y ∈ U, Q.Le x y ∨ Q.Le y x) :
     ∃ q ∈ Q.P, ∀ x ∈ U, Q.Le q x := by
-  obtain ⟨q, hq, -, hl⟩ := ((isCountablyClosedIn_iff_isSigmaClosed _).mp hc).chain_bound
+  obtain ⟨q, hq, -, hl⟩ := hc.chain_bound
     Q.one_mem_P hU hn (fun _ hx ↦ Q.le_one _ (ZFSet.mem_inter.mp (hs hx)).1) ht
   exact ⟨q, hq, hl⟩
 

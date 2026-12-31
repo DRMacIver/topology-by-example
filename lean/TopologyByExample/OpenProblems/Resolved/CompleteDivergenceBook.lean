@@ -9,6 +9,7 @@ public import TopologyByExample.OpenProblems.Resolved.CompleteDivergenceNames
 public import TopologyByExample.Forcing.Iteration.Iterand.Names
 public import TopologyByExample.Forcing.Iteration.UniformForces
 public import TopologyByExample.Forcing.PPoint.Basic
+import TopologyByExample.Forcing.Iteration.FiniteSupport.SouslinTree
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

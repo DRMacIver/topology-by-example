@@ -93,14 +93,14 @@ theorem twist_mem (hO : O ∈ N) (hL : L ∈ N) (hD : D ∈ N) (hv : v ∈ N) : 
   have h0 := empty_mem N
   refine pairSep_mem ?_ hO hO
   unfold Ok
-  tvdef
+  zfdef
 
 theorem pull_mem (hO : O ∈ N) (hD : D ∈ N) (hv : v ∈ N) (ht : t ∈ N) (hY : Y ∈ N) :
     pull O D v t Y ∈ N := by
   have h0 := empty_mem N
   refine pairSep_mem ?_ hO hY
   unfold Ok
-  tvdef
+  zfdef
 
 theorem twist_congr {v' : ZFSet.{u}} (h : ∀ β ∈ O, ZFSet.pair ∅ β ∈ v ↔ ZFSet.pair ∅ β ∈ v') :
     twist O L D v = twist O L D v' := by
@@ -278,9 +278,9 @@ theorem isCentring (hdir : IsDirectedTable V L D c) (hN : V ⊆ N) (hv : v ∈ N
   have hsub : ZFSet.sep (fun n ↦ ∃ ξ ∈ aleph1In V, ZFSet.pair ξ n ∈ c') ZFSet.omega ⊆
       ZFSet.omega := ZFSet.sep_subset
   have hI : ZFSet.sep (fun n ↦ ∃ ξ ∈ aleph1In V, ZFSet.pair ξ n ∈ c') ZFSet.omega ∈ N :=
-    sep_mem_of_definable (by tvdef) hw
+    sep_mem_of_definable (by zfdef) hw
   refine ⟨_, ZFSet.pairSep (fun n ξ ↦ ZFSet.pair ξ n ∈ c') ZFSet.omega (aleph1In V), hI,
-    pairSep_mem (by tvdef) hw hO, hasInjectionIn_of_subset hI hsub, fun ξ hξ ↦ ?_, fun n hn ↦ ?_,
+    pairSep_mem (by zfdef) hw hO, hasInjectionIn_of_subset hI hsub, fun ξ hξ ↦ ?_, fun n hn ↦ ?_,
       fun n _ ξ hξ η hη h1 h2 ↦ ?_⟩
   · obtain ⟨n, hn, -⟩ := hf.2 ξ hξ
     have hnw := (ZFSet.pair_mem_prod.mp (hf.1 hn)).2

@@ -1,29 +1,27 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Data.Finset.Max
-public import TopologyByExample.Forcing.Cardinals.Dominating
-public import TopologyByExample.Forcing.Cardinals.DominatingSentence
-public import TopologyByExample.Forcing.Cohen.Dominating
-public import TopologyByExample.Forcing.Sequence.BinaryAll
+public import TopologyByExample.Forcing.Sequence.Levels
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.TypeStar
 
 /-!
-# Levels of the binary tree
+# Sizes of tree levels
 
-The set of binary sequences of length `n` in a model, with codes for functions from a finite set to
-the truth values. Comparisons of finite cardinalities hold in the model if and only if they hold
-outside.
+The finite set of binary vectors on a level of a tree gives an external count.
+Comparing these counts agrees with the injection test in the model.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
+The sequence lemmas were moved to `Sequence.Levels` by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -35,174 +33,6 @@ namespace TopologyByExample.Forcing
 section RandomForcingTrees
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
-
-/-- Level `n` of the binary tree: `{ s ∈ 2^{<ω} | dom s = n }`. -/
-def rndLevel (n : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun s => dom s = n) rndBinSeqs.{u}
-
-theorem mem_rndLevel {n s : ZFSet.{u}} (hn : n ∈ ZFSet.omega.{u}) :
-    s ∈ rndLevel n ↔ ZFSet.IsFunc n (zfNat.{u} 2) s := by
-  unfold rndLevel rndBinSeqs
-  rw [ZFSet.mem_sep, mem_finSeqs]
-  constructor
-  · rintro ⟨⟨m, _, hsF⟩, hdom⟩
-    rw [dom_eq_of_isFunc hsF] at hdom
-    exact hdom ▸ hsF
-  · intro hsF
-    exact ⟨⟨n, hn, hsF⟩, dom_eq_of_isFunc hsF⟩
-
-theorem rndLevel_mem {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega.{u}) : rndLevel n ∈ M := by
-  have hnM := TransitiveModel.trans (M := M) (TransitiveModel.omega_mem (M := M)) hn
-  have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      (∀ i ∈ ρ 1, i ∈ dom (ρ 0)) ∧ ∀ i ∈ dom (ρ 0), i ∈ ρ 1) :=
-    (PureDelta0.ball 1 (PureDelta0.mem_dom 0 1)).and (PureDelta0.ball_dom 0 (PureDelta0.mem 0 2))
-  have hD1 := hRaw.toDefinable1 (M := M) [n] (by simp [hnM])
-  refine TransitiveModel.sep_mem_of_definable (hD1.of_iff fun ρ _ => ?_) rndBinSeqs_mem
-  simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero]
-  exact ⟨fun ⟨h1, h2⟩ => ZFSet.ext fun i => ⟨h2 i, h1 i⟩,
-    fun hEq => hEq ▸ ⟨fun _ h => h, fun _ h => h⟩⟩
-
-/-- Canonical `ZFSet` encoding of a finite binary vector `v : Fin n → Bool` as a function
-`zfNat n → zfNat 2`. -/
-def rndOfFinBool : {n : ℕ} → (Fin n → Bool) → ZFSet.{u}
-  | 0, _ => ∅
-  | n + 1, v =>
-    insert (ZFSet.pair (zfNat.{u} n) (if v ⟨n, Nat.lt_succ_self n⟩ then zfNat.{u} 1 else ∅))
-      (rndOfFinBool (fun i : Fin n => v ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩))
-
-theorem rndOfFinBool_mem_M : ∀ {n : ℕ} (v : Fin n → Bool), rndOfFinBool.{u} v ∈ M
-  | 0, _ => TransitiveModel.empty_mem M
-  | n + 1, v => by
-    have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-    have hbM : (if v ⟨n, Nat.lt_succ_self n⟩ then zfNat.{u} 1 else ∅) ∈ M := by
-      split_ifs
-      · exact TransitiveModel.trans hW (zfNat_mem_omega 1)
-      · exact TransitiveModel.empty_mem M
-    exact TransitiveModel.insert_mem
-      (TransitiveModel.pair_mem (TransitiveModel.trans hW (zfNat_mem_omega n)) hbM)
-      (rndOfFinBool_mem_M _)
-
-theorem pair_mem_rndOfFinBool_iff :
-    ∀ {n : ℕ} (v : Fin n → Bool) (x b : ZFSet.{u}),
-      ZFSet.pair x b ∈ rndOfFinBool.{u} v ↔
-        ∃ i : Fin n, x = zfNat.{u} i.val ∧ b = if v i then zfNat.{u} 1 else ∅
-  | 0, _, x, b => by
-    simp only [rndOfFinBool, ZFSet.notMem_empty, false_iff, not_exists]
-    intro i; exact Fin.elim0 i
-  | n + 1, v, x, b => by
-    simp only [rndOfFinBool, ZFSet.mem_insert_iff, ZFSet.pair_inj]
-    rw [pair_mem_rndOfFinBool_iff]
-    constructor
-    · rintro (⟨rfl, rfl⟩ | ⟨i, rfl, rfl⟩)
-      · exact ⟨⟨n, Nat.lt_succ_self n⟩, rfl, rfl⟩
-      · exact ⟨⟨i.val, Nat.lt_succ_of_lt i.isLt⟩, rfl, rfl⟩
-    · rintro ⟨i, rfl, rfl⟩
-      rcases Nat.lt_succ_iff_lt_or_eq.mp i.isLt with hlt | heq
-      · exact Or.inr ⟨⟨i.val, hlt⟩, rfl, rfl⟩
-      · left
-        have hiEq : (⟨n, Nat.lt_succ_self n⟩ : Fin (n + 1)) = i := Fin.ext heq.symm
-        exact ⟨by rw [heq], by rw [hiEq]⟩
-
-theorem rndOfFinBool_isFunc :
-    ∀ {n : ℕ} (v : Fin n → Bool), ZFSet.IsFunc (zfNat.{u} n) (zfNat.{u} 2) (rndOfFinBool.{u} v)
-  | 0, _ => ⟨fun _ h => (ZFSet.notMem_empty _ h).elim, fun _ h => (ZFSet.notMem_empty _ h).elim⟩
-  | n + 1, v => by
-    have ih := rndOfFinBool_isFunc (fun i : Fin n => v ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩)
-    refine ⟨fun pr hpr => ?_, fun x hx => ?_⟩
-    · rcases ZFSet.mem_insert_iff.mp hpr with rfl | h
-      · refine ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_insert _ _, ?_⟩
-        split_ifs
-        · exact zfNat_mem_iff.mpr (by omega)
-        · change zfNat.{u} 0 ∈ zfNat.{u} 2; exact zfNat_mem_iff.mpr (by omega)
-      · obtain ⟨x, hx, b, hb, rfl⟩ := ZFSet.mem_prod.mp (ih.1 h)
-        exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_insert_of_mem _ hx, hb⟩
-    · obtain ⟨i, rfl⟩ := mem_omega_iff.mp
-        (isOrdinal_omega.isTransitive _ (zfNat_mem_omega (n + 1)) hx)
-      have hi : i < n + 1 := zfNat_mem_iff.mp hx
-      let fi : Fin (n + 1) := ⟨i, hi⟩
-      refine ⟨if v fi then zfNat.{u} 1 else ∅,
-        (pair_mem_rndOfFinBool_iff v _ _).mpr ⟨fi, rfl, rfl⟩, fun b hb => ?_⟩
-      obtain ⟨fj, hjeq, rfl⟩ := (pair_mem_rndOfFinBool_iff v _ _).mp hb
-      have hfi : fi = fj := Fin.ext (zfNat_injective hjeq)
-      rw [hfi]
-
-theorem rndOfFinBool_mem_rndLevel {n : ℕ} (v : Fin n → Bool) :
-    rndOfFinBool.{u} v ∈ rndLevel (zfNat.{u} n) :=
-  (mem_rndLevel (zfNat_mem_omega n)).mpr (rndOfFinBool_isFunc v)
-
-theorem rndOfFinBool_injective {n : ℕ} :
-    Function.Injective (rndOfFinBool.{u} (n := n)) := by
-  intro v₁ v₂ hEq
-  funext i
-  have h1 : ZFSet.pair (zfNat.{u} i.val) (if v₁ i then zfNat.{u} 1 else ∅) ∈
-      rndOfFinBool.{u} v₂ :=
-    hEq ▸ (pair_mem_rndOfFinBool_iff v₁ _ _).mpr ⟨i, rfl, rfl⟩
-  obtain ⟨j, hj, hb⟩ := (pair_mem_rndOfFinBool_iff v₂ _ _).mp h1
-  have hij : i = j := Fin.ext (zfNat_injective hj)
-  subst hij
-  cases h₁ : v₁ i <;> cases h₂ : v₂ i
-  · rfl
-  · simp only [h₁, h₂, Bool.false_eq_true, ↓reduceIte] at hb
-    exact (ZFSet.notMem_empty (zfNat.{u} 0)
-      (hb ▸ zfNat_mem_iff.mpr (by omega : 0 < 1))).elim
-  · simp only [h₁, h₂, Bool.false_eq_true, ↓reduceIte] at hb
-    exact (ZFSet.notMem_empty (zfNat.{u} 0)
-      (hb.symm ▸ zfNat_mem_iff.mpr (by omega : 0 < 1))).elim
-  · rfl
-
-theorem exists_rndOfFinBool {n : ℕ} {s : ZFSet.{u}}
-    (hs : ZFSet.IsFunc (zfNat.{u} n) (zfNat.{u} 2) s) :
-    ∃ v : Fin n → Bool, s = rndOfFinBool.{u} v := by
-  let v : Fin n → Bool := fun i =>
-    open Classical in
-    if ZFSet.pair (zfNat.{u} i.val) (zfNat.{u} 1) ∈ s then true else false
-  refine ⟨v, ZFSet.ext fun pr => ?_⟩
-  constructor
-  · intro hpr
-    obtain ⟨x, hx, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hs.1 hpr)
-    obtain ⟨i, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) hx)
-    have hi : i < n := zfNat_mem_iff.mp hx
-    obtain ⟨bv, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2) hb)
-    have hbv : bv < 2 := zfNat_mem_iff.mp hb
-    refine (pair_mem_rndOfFinBool_iff v _ _).mpr ⟨⟨i, hi⟩, rfl, ?_⟩
-    dsimp only [v]
-    rcases (by omega : bv = 0 ∨ bv = 1) with rfl | rfl
-    · have hNot1 : ZFSet.pair (zfNat.{u} i) (zfNat.{u} 1) ∉ s := fun h1 => by
-        have := zfNat_injective ((isFunction_of_isFunc hs).2 _ _ _ hpr h1); omega
-      simp only [hNot1, ↓reduceIte, Bool.false_eq_true]; rfl
-    · simp only [hpr, ↓reduceIte]
-  · intro hpr
-    obtain ⟨x, _, b, _, rfl⟩ := ZFSet.mem_prod.mp ((rndOfFinBool_isFunc v).1 hpr)
-    obtain ⟨i, rfl, rfl⟩ := (pair_mem_rndOfFinBool_iff v _ _).mp hpr
-    dsimp only [v]
-    by_cases h1 : ZFSet.pair (zfNat.{u} i.val) (zfNat.{u} 1) ∈ s
-    · simp only [h1, ↓reduceIte]
-    · simp only [h1, ↓reduceIte, Bool.false_eq_true]
-      obtain ⟨b, hib, _⟩ := hs.2 (zfNat i.val) (zfNat_mem_iff.mpr i.isLt)
-      obtain ⟨bv, rfl⟩ := mem_omega_iff.mp
-        (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2) (ZFSet.pair_mem_prod.mp (hs.1 hib)).2)
-      have hbv : bv < 2 := zfNat_mem_iff.mp (ZFSet.pair_mem_prod.mp (hs.1 hib)).2
-      rcases (by omega : bv = 0 ∨ bv = 1) with rfl | rfl
-      · exact hib
-      · exact (h1 hib).elim
-
-theorem rndOfFinBool_restrict {m n : ℕ} (hmn : m ≤ n) (v : Fin n → Bool) :
-    restrict (rndOfFinBool.{u} v) (zfNat.{u} m) =
-      rndOfFinBool.{u} (fun i : Fin m => v ⟨i.val, lt_of_lt_of_le i.isLt hmn⟩) := by
-  ext pr
-  constructor
-  · intro hpr
-    obtain ⟨hprV, x, hx, b, rfl⟩ := mem_restrict.mp hpr
-    obtain ⟨j, hxj, rfl⟩ := (pair_mem_rndOfFinBool_iff v _ _).mp hprV
-    subst hxj
-    have hjm : j.val < m := zfNat_mem_iff.mp hx
-    exact (pair_mem_rndOfFinBool_iff _ _ _).mpr ⟨⟨j.val, hjm⟩, rfl, rfl⟩
-  · intro hpr
-    obtain ⟨x, _, b, _, rfl⟩ := ZFSet.mem_prod.mp ((rndOfFinBool_isFunc _).1 hpr)
-    obtain ⟨i, rfl, rfl⟩ := (pair_mem_rndOfFinBool_iff _ _ _).mp hpr
-    exact mem_restrict.mpr
-      ⟨(pair_mem_rndOfFinBool_iff v _ _).mpr ⟨⟨i.val, lt_of_lt_of_le i.isLt hmn⟩, rfl, rfl⟩,
-       zfNat i.val, zfNat_mem_iff.mpr i.isLt, _, rfl⟩
 
 /-- The finite set of binary vectors of length `n` belonging to `T`. -/
 def rndLevelSet (T : ZFSet.{u}) (n : ℕ) : Finset (Fin n → Bool) :=

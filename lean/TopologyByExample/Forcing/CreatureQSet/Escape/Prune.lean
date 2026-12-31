@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CreatureQSet.Escape.Signs
 public import TopologyByExample.Forcing.CreatureQSet.Step
 public import TopologyByExample.Forcing.PartitionTight.Closure
+import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.Cardinals.FiniteSequences
 import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
 

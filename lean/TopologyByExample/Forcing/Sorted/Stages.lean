@@ -36,12 +36,12 @@ theorem exists_isSorted_of_linked (hc : c ∈ N)
   have hw := omega_mem (M := N)
   obtain ⟨hC, hCc⟩ := isClubIn_above (M := N) omega_mem_aleph1In
   refine ⟨_, fun _ p n ↦ n ∈ ZFSet.omega ∧ ZFSet.pair n p ∈ c, fun _ _ ↦ True,
-    hC, hCc, by tvdef, by tvdef, fun u hu p hp ↦ ?_, fun _ _ ↦ ⟨_, zero_mem_aleph1, trivial⟩,
+    hC, hCc, by zfdef, by zfdef, fun u hu p hp ↦ ?_, fun _ _ ↦ ⟨_, zero_mem_aleph1, trivial⟩,
     fun A hA hAP hanti ↦ ?_, fun ξ _ ↦ ⟨1, fun v p u q hchain h _ hq hξ ↦ ?_⟩⟩
   · obtain ⟨n, hn, h⟩ := hcP p hp
     exact ⟨n, mem_aleph1In_trans (hCc.1 hu) hn (ZFSet.mem_sep.mp hu).2, hn, h⟩
   · refine SouslinPair.countable_of_relation hA hw isCountableIn_omega
-      (R := fun p n ↦ ZFSet.pair n p ∈ c) (by tvdef) (fun p hp ↦ hcP p (hAP hp))
+      (R := fun p n ↦ ZFSet.pair n p ∈ c) (by zfdef) (fun p hp ↦ hcP p (hAP hp))
       fun p hp q hq n hn h₁ h₂ ↦ ?_
     exact Classical.byContradiction fun h ↦
       hanti p hp q hq h (hcc n hn p (hAP hp) q (hAP hq) h₁ h₂)
@@ -97,7 +97,7 @@ theorem late_follows [Book.Ccc B] (hα : α ∈ aleph2In M.carrier) (hl : IsLim 
   have hYT := ground_subset hG B.index_top hY
   obtain ⟨ξ, hξ, hζξ, σ, hs, hA'⟩ := exists_late_quot hG hα hl hζ hA hAs
     (Φ := fun p u ↦ (∃ t ∈ aleph1In M.carrier, ZFSet.pair u t ∈ f ∧
-      ZFSet.pair p (ZFSet.pair u t) ∈ Y) ∧ Φ p u) (by tvdef [hΦ]) fun u hu ↦ by
+      ZFSet.pair p (ZFSet.pair u t) ∈ Y) ∧ Φ p u) (by zfdef [hΦ]) fun u hu ↦ by
       obtain ⟨t, ht, htf⟩ := hFA u hu
       obtain ⟨p, hp, hpY⟩ := ((hT ∅).mem_iff _ (hFs ht)).mp ht
       obtain ⟨q, hq, hqΦ⟩ := hex u hu

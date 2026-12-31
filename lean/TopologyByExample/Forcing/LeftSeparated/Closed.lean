@@ -527,6 +527,7 @@ private lemma leftSep_union {E Dseq Bseq : ZFSet.{u}} (hDM : Dseq ∈ M) (hBM : 
 
 /-- The poset `leftSepBasePoset M` is countably closed. -/
 theorem leftSepBasePoset_countablyClosed : IsCountablyClosedIn M (leftSepBasePoset M) := by
+  rw [isCountablyClosedIn_iff_funsIn]
   have hT := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem

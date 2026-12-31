@@ -157,7 +157,6 @@ theorem poset_congr (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) (hY' : Y' ∈ 
     (h : D.conds V T Y' = D.conds V T Y) : D.poset hMV hT hY' = D.poset hMV hT hY := by
   unfold Params.poset
   congr 1
-  rw [h]
 
 section Settings
 

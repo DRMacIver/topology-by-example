@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.TowerAutomorphisms.Normal
 import TopologyByExample.Forcing.Cardinals.CountablePowers
-import TopologyByExample.Forcing.FSRandom.Spec
 import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.OpenColouring.Statement
 import TopologyByExample.Forcing.Precaliber.Toolkit

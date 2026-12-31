@@ -60,13 +60,13 @@ theorem Mixes.hechler {M : CTM.{u}} (h : Mixes M) :
       ∀ G, ∀ hG : IsGeneric (B.poset B.index_top) G, FreeOrBoundedIn (M.extend _ hG).carrier := by
   have create {V : Set ZFSet.{u}} [TransitiveModel V] (_ : M.carrier ⊆ V) (hc : CHIn V) :
       ∃ R ∈ V, R ⊆ ZFSet.prod (aleph1In V) (aleph1In V) ∧
-        Hechler.Raw V (FSBook.env R (aleph1In V) Hechler.FS) := by
+        Hechler.Raw V (FSBook.env R (aleph1In V) natSeqs) := by
     obtain ⟨R, hR, hs, he⟩ := Hechler.exists_isCopy hc
     exact ⟨R, hR, hs, Hechler.raw_iff.mpr he⟩
-  obtain ⟨B, A, ha, hg, -, late, hf⟩ := h freeHechler Hechler.FS_mem
+  obtain ⟨B, A, ha, hg, -, late, hf⟩ := h freeHechler natSeqs_mem
     Hechler.pureFormula_raw create (fun {V _ _} _ h ↦ by
       obtain ⟨e, he, hc⟩ := Hechler.raw_iff.mp h
-      have hA := Hechler.FS_mem (N := V)
+      have hA := natSeqs_mem (V := V)
       have hp := funsIn_mem hA omega_mem
       exact ⟨hc.isCountablePreorder he, _, pair_mem (pair_mem (empty_mem _) he) (pair_mem hA hp),
         _, empty_mem _, _, he, _, hA, _, hp, rfl, .inl ⟨rfl, rfl, rfl, hc⟩⟩) FreeStage.present

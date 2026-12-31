@@ -124,8 +124,7 @@ theorem assignments_eq {hD : D ∈ M.carrier} (hG : IsGeneric (prep hD wide) G) 
     cases wide with
     | false => rfl
     | true =>
-      exact sigmaClosed_aleph1In_eq M _ ((isCountablyClosedIn_iff_isSigmaClosed _).mp
-        (prep_closed hD true)) hG
+      exact countablyClosed_aleph1In_eq M _ (prep_closed hD true) hG
   rw [mem_assignments (hsub hD), mem_assignments hD, he]
   constructor
   · rintro ⟨hm, hp, hf, hc⟩

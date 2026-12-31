@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.CountablePowers
-public import TopologyByExample.Forcing.Examples.LargeMAModel
+public import TopologyByExample.Forcing.MartinAxiom.LargeContinuum
 public import TopologyByExample.Forcing.SmallSplitting.CohenReal
 import TopologyByExample.Forcing.SplittingCompacta.LargeCohen
 

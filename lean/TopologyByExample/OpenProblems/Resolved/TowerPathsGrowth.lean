@@ -47,12 +47,12 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {B F A e : ZFSet.{u}}
   {P : ForcingPoset N} {H : Set ZFSet.{u}}
 
 private theorem copy_two (hCH : ContinuumEqAleph2In N) (hFM : F ∈ N)
-    (hFs : F ⊆ powersetIn N (ZFSet.prod FS ZFSet.omega)) (hz : ∅ ∈ F) :
+    (hFs : F ⊆ powersetIn N (ZFSet.prod natSeqs ZFSet.omega)) (hz : ∅ ∈ F) :
     ∃ R ∈ N, R ⊆ ZFSet.prod (aleph2In N) (aleph2In N) ∧
     ∃ e ∈ N, IsCopy F R (aleph2In N) e := by
   have hW : ZFSet.omega.{u} ∈ N := omega_mem
   have h1 : aleph2In N ∈ N := aleph2In_mem
-  have hFS : FS.{u} ∈ N := FS_mem
+  have hFS : natSeqs.{u} ∈ N := natSeqs_mem
   have hFi : HasInjectionIn N F (aleph2In N) := by
     have hp := prod_mem hFS hW
     refine hasInjectionIn_trans hFM (powersetIn_mem hp) h1 (hasInjectionIn_of_subset hFM
@@ -62,7 +62,7 @@ private theorem copy_two (hCH : ContinuumEqAleph2In N) (hFM : F ∈ N)
     exact hasInjectionIn_trans hp (prod_mem hW hW) hW
       (hasInjectionIn_prod_map hFS hW hW hW isCountableIn_finSeqs_omega (hasInjectionIn_refl hW))
       (hasInjectionIn_card_prod_self hW (isCardinalIn_alephNatIn 0) fun _ h ↦ h)
-  let C := ZFSet.prod FS.{u} F
+  let C := ZFSet.prod natSeqs.{u} F
   have hC : C ∈ N := prod_mem hFS hFM
   have hz0 : ZFSet.pair ∅ ∅ ∈ C := ZFSet.pair_mem_prod.mpr ⟨empty_mem_finSeqs_omega, hz⟩
   have hCi : HasInjectionIn N C (aleph2In N) :=
@@ -73,7 +73,7 @@ private theorem copy_two (hCH : ContinuumEqAleph2In N) (hFM : F ∈ N)
   obtain ⟨e, he, hef, hes, he0⟩ := exists_pointed_surjection h1 hC
     (omega_subset_aleph2In ZFSet.omega_zero) hz0 (hasSurjectionIn_of_hasInjectionIn hC h1 hz0 hCi)
   let R := ZFSet.sep (fun p ↦ ∃ ξ ∈ aleph2In N, ∃ η ∈ aleph2In N, p = ZFSet.pair ξ η ∧
-    ∃ s ∈ FS.{u}, ∃ t ∈ FS.{u}, ∃ φ ∈ F, ∃ ψ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e ∧
+    ∃ s ∈ natSeqs.{u}, ∃ t ∈ natSeqs.{u}, ∃ φ ∈ F, ∃ ψ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e ∧
       ZFSet.pair η (ZFSet.pair t ψ) ∈ e ∧ ALe s φ t ψ) (ZFSet.prod (aleph2In N) (aleph2In N))
   have hR : R ∈ N := by
     refine CanjarIteration.sep_mem' (prod_mem h1 h1) ?_

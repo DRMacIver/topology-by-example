@@ -79,7 +79,7 @@ private theorem next_exists (h : Puncture K B s) (he : Lists B e)
   by_cases ht : ∃ D ∈ L, ∃ b ∈ B, ∃ i ∈ ZFSet.omega, Request B s g n D b i
   · obtain ⟨D, hD, b, hb, i, hi, hq⟩ := ht
     obtain ⟨c, hc, hsc, hc'⟩ := h.near he
-      (Hechler.omega_union (ZFSet.omega_succ hlω) (ZFSet.omega_succ hi))
+      (union_mem_omega (ZFSet.omega_succ hlω) (ZFSet.omega_succ hi))
     obtain ⟨d, hd, hsd, hs⟩ := h.refine b hb c hc s hq.2.2 hsc
     obtain ⟨x, hx, hxd⟩ := hq.2.1 d hd hsd
     obtain ⟨hxb, hxc⟩ := ZFSet.mem_inter.mp (hs hxd)

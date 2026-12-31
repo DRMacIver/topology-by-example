@@ -44,12 +44,12 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {R O o v e : ZFSet.{u}}
 
 /-- A positive set of values with new open numbers has suitable infinite subsets. -/
 private theorem exists_selects (hs : IsSequentialIn N o v) {K V t : ZFSet.{u}} (hK : K ∈ N)
-    (hV : V ∈ N) (ht : t ∈ FS.{u})
+    (hV : V ∈ N) (ht : t ∈ natSeqs.{u})
     (hgap : ∀ j ∈ ZFSet.omega.{u}, ¬ PositiveOn o v fun k ↦ Gap V t k j)
     (hp : PositiveOn o v fun k ↦ ZFSet.pair t k ∈ K) :
     ∃ E ∈ powersetIn N (ZFSet.prod ZFSet.omega ZFSet.omega), Selects (null N o v) K V t E := by
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
-  have htN : t ∈ N := TransitiveModel.trans FS_mem ht
+  have htN : t ∈ N := TransitiveModel.trans natSeqs_mem ht
   -- the values in `K(t)` at which no number below `n` is new
   let A := ZFSet.pairSep (fun n k ↦ ZFSet.pair t k ∈ K ∧ ∀ j ∈ n, ¬ Gap V t k j)
     ZFSet.omega ZFSet.omega
@@ -98,7 +98,7 @@ private theorem exists_selects (hs : IsSequentialIn N o v) {K V t : ZFSet.{u}} (
     ⟨pairSep_mem (by zfdef) hw hw, pairSep_subset⟩, fun i hi m hm ↦ ?_,
       fun i hi k hk h ↦ ((hE'm hi hk).mp h).2, fun i hi j hj ho ↦ ?_, fun φ hφ ↦ ?_⟩
   · obtain ⟨b, hb, h⟩ := hBA ∅ ZFSet.omega_zero
-    obtain ⟨k, hk, hmk, hkE⟩ := (hEB i hi).2 _ (omega_union hm hb)
+    obtain ⟨k, hk, hmk, hkE⟩ := (hEB i hi).2 _ (union_mem_omega hm hb)
     refine ⟨k, hk, mem_of_subset_of_mem hm hk (fun _ h ↦ ZFSet.mem_union.mpr (.inl h)) hmk,
       (hE'm hi hk).mpr ⟨hkE, ((hAm ZFSet.omega_zero hk).mp (h k hk ?_
         ((hEB i hi).1 k hk hkE))).1⟩⟩
@@ -126,13 +126,13 @@ theorem exists_test_sets (h : IsCopy (null N o v) R O e) (hs : IsSequentialIn N 
     (hnp : ∀ j ξ, ZFSet.pair j ξ ∈ Neg → ZFSet.pair j ξ ∉ Pos) (hRO : R ⊆ ZFSet.prod O O)
     {ξ₀ : ZFSet.{u}} (hex : ∀ ξ, ZFSet.pair ξ ξ₀ ∈ R → ∀ m ∈ ZFSet.omega.{u},
       ∃ η, ZFSet.pair η ξ ∈ R ∧ ∃ j ∈ ZFSet.omega.{u}, m ∈ j ∧ ZFSet.pair j η ∈ Pos) :
-    ∃ V ∈ N, ∃ W ∈ N, ∀ a : ZFSet.{u}, Hechler.Meets V FS a → Hechler.Meets W FS a →
+    ∃ V ∈ N, ∃ W ∈ N, ∀ a : ZFSet.{u}, Hechler.Meets V natSeqs a → Hechler.Meets W natSeqs a →
       ∀ ξ, ZFSet.pair ξ ξ₀ ∈ R → ∀ m ∈ ZFSet.omega.{u},
         ∃ j ∈ a, m ∈ j ∧ ZFSet.pair j ξ ∉ Neg := by
-  have hsel (V K : ZFSet.{u}) (hV : V ∈ N) (hK : K ∈ N) (hKs : K ⊆ ZFSet.prod FS ZFSet.omega)
-      (hgap : ∀ t ∈ FS.{u}, ∀ j ∈ ZFSet.omega.{u}, ∃ ψ ∈ null N o v, ∀ k ∈ ZFSet.omega.{u},
+  have hsel (V K : ZFSet.{u}) (hV : V ∈ N) (hK : K ∈ N) (hKs : K ⊆ ZFSet.prod natSeqs ZFSet.omega)
+      (hgap : ∀ t ∈ natSeqs.{u}, ∀ j ∈ ZFSet.omega.{u}, ∃ ψ ∈ null N o v, ∀ k ∈ ZFSet.omega.{u},
         Gap V t k j → ZFSet.pair t k ∈ ψ)
-      (hno : ∀ t ∈ FS.{u}, ∀ E ∈ powersetIn N (ZFSet.prod ZFSet.omega ZFSet.omega), True →
+      (hno : ∀ t ∈ natSeqs.{u}, ∀ E ∈ powersetIn N (ZFSet.prod ZFSet.omega ZFSet.omega), True →
         ¬ Selects (null N o v) K V t E) : K ∈ null N o v := by
     refine mem_null.mpr ⟨hK, hKs, fun t ht hp ↦ ?_⟩
     obtain ⟨E, hE, h⟩ := exists_selects hs hK hV ht (fun j hj hp ↦ by

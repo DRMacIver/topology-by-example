@@ -140,7 +140,7 @@ theorem Blocks.root (h : Blocks D) {P : ZFSet.{u} → ZFSet.{u} → Prop}
     exact ⟨c, hc, fun _ ↦ h'⟩
   obtain ⟨c, hc, h'⟩ := uniform (P := L)
     (fun _ _ _ hsub hL hi k hk hx ↦ hsub (hL hi k hk hx)) (ZFSet.omega_succ hm) bound
-  obtain ⟨k, hk, hl, b, hb, hp, hab⟩ := ha _ (omega_union hm hc)
+  obtain ⟨k, hk, hl, b, hb, hp, hab⟩ := ha _ (union_mem_omega hm hc)
   have hmk := mem_of_subset_of_mem hm hk (fun _ hx ↦ ZFSet.mem_union.mpr (.inl hx)) hl
   have hck := mem_of_subset_of_mem hc hk (fun _ hx ↦ ZFSet.mem_union.mpr (.inr hx)) hl
   refine ⟨k, hk, hmk, b, hb, hp, hab, fun i hib hia ↦ ?_⟩

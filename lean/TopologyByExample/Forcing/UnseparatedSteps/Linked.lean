@@ -81,7 +81,7 @@ theorem HasLinkedColouring.rowPreservingFor (h : HasLinkedColouring V Q) {p : ZF
         exact ⟨a, ha, haz, h⟩⟩⟩
   obtain ⟨i, hi, hiH⟩ := hit n hnω ⟨ZFSet.sep_subset, fun m hm ↦ by
     -- conditions of one colour do not exclude both codes
-    obtain ⟨i₀, hi₀, hm₀⟩ := hp.exists_code hm empty_mem_zfNat_two
+    obtain ⟨i₀, hi₀, hm₀⟩ := hp.exists_code hm zero_mem_two
     obtain ⟨i₁, hi₁, hm₁⟩ := hp.exists_code hm zfNat_one_mem_two
     by_contra! hno
     have hex {i d : ZFSet.{u}} (hi : i ∈ ZFSet.omega) (hd : d ∈ zfNat.{u} 2)
@@ -89,7 +89,7 @@ theorem HasLinkedColouring.rowPreservingFor (h : HasLinkedColouring V Q) {p : ZF
           ∀ a ∈ Q.P, Q.Le a z → ZFSet.pair a i ∉ D := by
       by_contra! h'
       exact hno i (hUi.mpr ⟨hi, h'⟩) (pair_mem_pairSep.mpr ⟨hm, hi, d, hd, h⟩)
-    obtain ⟨z₀, hz₀, hc₀, h₀⟩ := hex hi₀ empty_mem_zfNat_two hm₀
+    obtain ⟨z₀, hz₀, hc₀, h₀⟩ := hex hi₀ zero_mem_two hm₀
     obtain ⟨z₁, hz₁, hc₁, h₁⟩ := hex hi₁ zfNat_one_mem_two hm₁
     obtain ⟨r, hr, hr₀, hr₁⟩ := hlink z₀ hz₀ z₁ hz₁ n hc₀ hc₁
     obtain ⟨i, hi, hmi, a, ha, har, haD⟩ := hDt r hr m hm

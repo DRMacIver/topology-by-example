@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.DiagonalCoin.Point
 public import TopologyByExample.Forcing.HechlerSplitting.Shift
-import TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.Iteration.CaptureFamilies
 import TopologyByExample.Forcing.QSetIteration.Hit
 
 /-!

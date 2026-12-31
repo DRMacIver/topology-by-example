@@ -140,7 +140,7 @@ theorem mem_sacksLe {S T : ZFSet.{u}} :
 theorem rndBinSeqs_isSacksTree : IsSacksTree M rndBinSeqs.{u} :=
   ⟨rndBinSeqs_mem, fun _ h => h, empty_mem_rndBinSeqs,
    fun _ ht _ hu hut => prefix_mem_rndBinSeqs ht hu hut,
-   fun t ht => ⟨t, ht, fun _ h => h, snoc_mem_rndBinSeqs ht empty_mem_zfNat_two,
+   fun t ht => ⟨t, ht, fun _ h => h, snoc_mem_rndBinSeqs ht zero_mem_two,
      snoc_mem_rndBinSeqs ht zfNat_one_mem_two⟩⟩
 
 /-- Sacks forcing as a `ForcingPoset M`, with top element `rndBinSeqs`. -/

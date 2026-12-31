@@ -5,11 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.Dominating
-public import TopologyByExample.Forcing.Cardinals.DominatingSentence
-public import TopologyByExample.Forcing.Cohen.Dominating
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.CohenReals
-public import TopologyByExample.Forcing.Sequence.BinaryAll
 import TopologyByExample.Forcing.Iteration.FiniteSupport.Bookkeeping
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
@@ -30,6 +26,8 @@ arbitrarily late stages. Then the final model satisfies Martin's axiom at `â„µâ‚
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
+The module was moved to `MartinAxiom` by Codex (OpenAI's AI model) under the direction of
+Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section

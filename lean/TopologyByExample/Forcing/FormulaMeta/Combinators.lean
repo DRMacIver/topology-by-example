@@ -30,6 +30,8 @@ Provides the lightweight core library for `FormulaMeta`:
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
+The use of the shared definability lemmas was added by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -41,12 +43,6 @@ namespace TopologyByExample.Forcing.FormulaMeta
 open TransitiveModel TreePoset CaptureFormula
 
 /-! ### Bridges between definability layers -/
-
-/-- Lift a `PureFormula` predicate to `TreePoset.Uniform`. -/
-theorem pureFormula_toUniform {P : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
-    (h : PureFormula P) : Uniform fun V _ ρ ↦ P V ρ := by
-  obtain ⟨φ, hφ⟩ := h
-  exact ⟨φ, fun V _ ρ hρ ↦ hφ V trans ρ hρ⟩
 
 /-- Specialize a `TreePoset.Uniform` predicate to `DefinablePred V`. -/
 theorem uniform_toDefinablePred
@@ -245,12 +241,6 @@ private theorem pair_mem_witness {p x y : ZFSet.{u}} (he : p = ZFSet.pair x y) :
   exact ⟨{x}, ZFSet.mem_insert _ _, ZFSet.mem_singleton.mpr rfl,
     {x, y}, ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl),
     ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl)⟩
-
-/-- Bounded universal quantifier over ordered pairs `ZFSet.pair x y ∈ ρ r`. -/
-theorem d0_ball_pair (r : ℕ) {P : (ℕ → ZFSet.{u}) → Prop} (hP : PureDelta0 P) :
-    PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-      ∀ x y, ZFSet.pair x y ∈ ρ r → P (envCons y (envCons x ρ)) :=
-  (PureDelta0.bex_pair_mem r hP.not).not.of_iff fun _ ↦ by push Not; rfl
 
 /-- Bounded existential quantifier over ordered pairs in a `Term` for `Uniform`. -/
 theorem u_bex_pair {t : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
@@ -552,14 +542,6 @@ end TermLib
 /-- `ZFSet.IsOrdinal` is `Uniform`. -/
 theorem u_isOrdinal : Uniform.{u} fun _ _ ρ ↦ ZFSet.IsOrdinal (ρ 0) :=
   .bounded (PureDelta0.isOrdinal 0)
-
-/-- `IsCountableIn` is `Uniform`. -/
-theorem u_isCountableIn : Uniform.{u} fun V _ ρ ↦ IsCountableIn V (ρ 0) :=
-  uniform_countable
-
-/-- `IsFiniteIn` is `Uniform`. -/
-theorem u_isFiniteIn : Uniform.{u} fun V _ ρ ↦ IsFiniteIn V (ρ 0) :=
-  uniform_finite
 
 /-- `ExistsBinarySouslinTreeIn` is `Uniform` (parameter-free). -/
 theorem u_existsBinarySouslinTreeIn :

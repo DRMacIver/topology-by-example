@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.SilverModelBit
+import TopologyByExample.Forcing.Ambient.Tree
 
 /-!
 # Finite decisions in a Silver product

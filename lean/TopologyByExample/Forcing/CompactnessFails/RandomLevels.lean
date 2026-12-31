@@ -51,7 +51,7 @@ private theorem exists_value {S : Set ZFSet.{u}} [TransitiveModel S] {κ : ZFSet
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp (ZFSet.pair_mem_prod.mp (hei.1.1 hi)).1
   obtain ⟨t, ht, hdt, hf⟩ := hg.2 _ hp e T rfl _ (zfNat_mem_omega (m + 1))
   obtain ⟨c, hc⟩ := mem_dom.mp (hdt ▸ zfNat_mem_iff.mpr m.lt_succ_self : zfNat m ∈ dom t)
-  obtain ⟨n, -, hf'⟩ := exists_dom (hT.1.1 ht)
+  obtain ⟨n, -, hf'⟩ := exists_isFunc_of_mem_rndBinSeqs (hT.1.1 ht)
   exact ⟨c, (ZFSet.pair_mem_prod.mp (hf'.1 hc)).2, hf.apply hi hc, t, ht, hc⟩
 
 /-- The real read by `H` from `y` belongs to each model containing `H` and `y`. -/

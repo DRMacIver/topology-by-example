@@ -71,13 +71,14 @@ theorem TaskBook.isTempered {P : Set ZFSet.{u} → ZFSet.{u} → Prop} (h : Task
 /-- At a free stage add a sequence avoiding the ground narrow sets. -/
 @[expose] def addsNarrow (M : CTM.{u}) (L : ZFSet.{u}) (N : Set ZFSet.{u}) (R : ZFSet.{u}) :
     Prop :=
-  ∃ e ∈ N, Narrow.IsCopy N ZFSet.omega FS L R (aleph1In M.carrier) e
+  ∃ e ∈ N, Narrow.IsCopy N ZFSet.omega natSeqs L R (aleph1In M.carrier) e
 
 /-- The narrow-set order is a definable centred choice. -/
 theorem centredChoice_narrow (hL : L ∈ M.carrier) : CentredChoice M (addsNarrow M L) := by
   constructor
   · obtain ⟨Φ, hΦ, he⟩ := Narrow.exists_property.{u}
-    exact ⟨_, pair_mem omega_mem (pair_mem FS_mem hL), Φ, hΦ, fun T _ hs R ↦ he T _ R _ (hs hL)⟩
+    exact ⟨_, pair_mem omega_mem (pair_mem natSeqs_mem hL), Φ, hΦ,
+      fun T _ hs R ↦ he T _ R _ (hs hL)⟩
   intro N _ hMN h1 hch
   obtain ⟨R, hR, hRs, e, he, hk⟩ := Narrow.exists_isCopy hch (hMN hL)
   have hO := aleph1In_mem (M := N)

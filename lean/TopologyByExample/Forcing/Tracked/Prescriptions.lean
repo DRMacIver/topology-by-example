@@ -134,7 +134,7 @@ theorem exists_extension (hK : K ∈ V) (h : Puncture K B s) (he : e ∈ V) (he'
     obtain ⟨m, hm, ha⟩ := he'.exists_annulus ho
     obtain ⟨n, hn, hn', hp⟩ := hf' x hx m hm ha
     obtain ⟨b, hb, hxb, ha'⟩ := h.agree he' hx
-      (Hechler.omega_union (ZFSet.omega_succ hm) (ZFSet.omega_succ hn))
+      (union_mem_omega (ZFSet.omega_succ hm) (ZFSet.omega_succ hn))
     refine ⟨b, hb, hxb, fun y hy ↦ ?_⟩
     have hm' := ha.transfer (y := y) fun k hk ↦ ha' y hy k (ZFSet.mem_union.mpr (.inl hk))
     obtain ⟨l, hl, hl', hp'⟩ := hf' y (h.sub b hb hy) m hm hm'

@@ -45,14 +45,14 @@ private theorem formula {P : Property.{u}} (hu : Uniform fun V _ ρ ↦
     P V (ρ 0) (ρ 1) (ρ 2) (ρ 3)) :
     ∃ Φ, PureFormula.{u} Φ ∧ ∀ (V : Set ZFSet.{u}) [TransitiveModel V] (R G α A : ZFSet.{u}),
       R ∈ V → G ∈ V → α ∈ V → A ∈ V →
-      (Φ V (stageEnv R G (aleph1In V) (ZFSet.pair α A)) ↔ P V R G α A) := by
+      (Φ V (env4 R G (aleph1In V) (ZFSet.pair α A)) ↔ P V R G α A) := by
   have h : Uniform.{u} fun V _ ρ ↦
       ∃ α ∈ V, ∃ A ∈ V, ρ 3 = ZFSet.pair α A ∧ P V (ρ 0) (ρ 1) α A := by
     uform_auto [hu]
   obtain ⟨φ, hφ⟩ := h
   refine ⟨fun V ρ ↦ Realize V φ ρ, ⟨φ, fun _ _ _ _ ↦ Iff.rfl⟩, ?_⟩
   intro V _ R G α A hr hg ha hm
-  have hρ : ∀ i, stageEnv R G (aleph1In V) (ZFSet.pair α A) i ∈ V
+  have hρ : ∀ i, env4 R G (aleph1In V) (ZFSet.pair α A) i ∈ V
     | 0 => hr
     | 1 => hg
     | 2 => aleph1In_mem

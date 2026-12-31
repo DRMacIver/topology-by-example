@@ -83,7 +83,7 @@ theorem exists_definable_avoids (hN : M.carrier ⊆ N) (h1 : aleph1In N = aleph1
       ¬(ZFSet.pair a q ∈ C ↔ ∅ ∈ i), ?_, fun s hs a ha q hq ↦ ?_⟩
   · unfold LevelAt Sep Tr
     generalize powersetIn N (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)) = P at *
-    tvdef [hΨ]
+    zfdef [hΨ]
   · constructor
     · rintro ⟨C, -, hC, h⟩
       exact (avoids_iff hI ((hΨm s hs C).mp hC) ha hq).mpr h
@@ -120,7 +120,7 @@ theorem IsCoding.rows {Z : Set ZFSet.{u}} (he : IsCoding N e Z) (h1 : aleph1In N
     pairSep_mem ?_ hO hO, fun {s a t} ht hc z hz ↦ ?_⟩
   · unfold CodeOf
     generalize powersetIn N (aleph1In N) = P, aleph1In N = O at *
-    tvdef
+    zfdef
   · obtain ⟨hs, hsub, ha⟩ := he.range hc
     exact pair_mem_pairSep.trans ⟨fun ⟨_, _, _, _, _, _, h, h'⟩ ↦ (he.inj hc h).1 ▸ h',
       fun h ↦ ⟨ht, hz, s, (mem_powersetIn hO).mpr ⟨hs, hsub⟩, a, ha, hc, h⟩⟩
@@ -140,7 +140,7 @@ theorem IsCoding.allowed {T Z : Set ZFSet.{u}} [TransitiveModel T] (he : IsCodin
     pairSep_mem ?_ hO hO, fun {s a t} ht h q hq ↦ ?_⟩
   · unfold CodeOf
     generalize powersetIn N (aleph1In M.carrier) = P, aleph1In M.carrier = O at *
-    tvdef [hΦ]
+    zfdef [hΦ]
   · obtain ⟨hs, hsub, ha⟩ := he.range h
     rw [h1T] at hsub ha
     have hp := (mem_powersetIn hO).mpr ⟨hT hs, hsub⟩
@@ -162,7 +162,7 @@ theorem IsFamily.graph (hφ : IsFamily N δ γ φ) (h1 : aleph1In N = O) (hA : A
     pairSep_mem ?_ hO hO, Filling.pairSep_subset, fun {x t} ↦ ?_⟩
   · unfold CodeOf Member
     generalize powersetIn N (aleph1In N) = P, aleph1In N = O at *
-    tvdef
+    zfdef
   · refine pair_mem_pairSep.trans ⟨fun ⟨_, ht, hx, s, _, a, _, h⟩ ↦ ⟨hx, ht, s, a, h⟩, ?_⟩
     rintro ⟨hx, ht, s, a, hm, hc⟩
     obtain ⟨hxO, hs, ha, hsa, -⟩ := hφ.member hm
@@ -259,7 +259,7 @@ theorem exists_reduct [Book.Ccc B]
   -- Thinness and closure under earlier codes put all short prefixes below their index.
   obtain ⟨T, hT', hTA, hTs, hp⟩ := hbad.prefixes A hA hAs hAst
   obtain ⟨C, hC, hCc, hCm⟩ := exists_club_select hA (R := fun x t ↦ ZFSet.pair x t ∈ f)
-    (by tvdef) fun x hx ↦ by
+    (by zfdef) fun x hx ↦ by
       obtain ⟨t, h⟩ := htot x hx
       exact ⟨t, hT ▸ (hfm.mp h).2.1, h⟩
   have hloc (x) (hx : x ∈ T ∩ C) (t) (ht : ZFSet.pair x t ∈ f) : Sorted.Local S τ x t := by

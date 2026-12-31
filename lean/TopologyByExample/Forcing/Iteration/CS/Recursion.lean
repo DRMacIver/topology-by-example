@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.CountablePowers
-public import TopologyByExample.Forcing.Definability.PureToDefinable
 public import TopologyByExample.Forcing.Definability.Restrict
 public import TopologyByExample.Forcing.Iteration.TwoStep.Poset
+public import TopologyByExample.Forcing.Iteration.UniformForces
 public import TopologyByExample.Forcing.Poset.CompleteEmbedding
 public import TopologyByExample.Forcing.Proper.AlephOne
 public import TopologyByExample.Forcing.Proper.AtomicFormulas

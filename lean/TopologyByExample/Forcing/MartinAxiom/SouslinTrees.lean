@@ -89,7 +89,7 @@ theorem souslinTree_no_cofinal_branch {B : ZFSet.{u}} (hTM : T ∈ M)
         by_cases h : zfNat.{u} 0 = apply B α
         · exact ⟨_, zfNat_one_mem_two, fun h' ↦
             absurd (zfNat_injective (h.trans h'.symm)) zero_ne_one⟩
-        · exact ⟨_, zfNat_zero_mem_two, h⟩
+        · exact ⟨_, zero_mem_two, h⟩
       have h := hT.2.2.2.1 _ (hRestrT α hα) b hb
       rw [hdom hα] at h
       exact ⟨_, h, b, hb, hne, rfl⟩

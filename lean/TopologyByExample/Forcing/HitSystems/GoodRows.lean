@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.FiniteNorm.Iterand
 public import TopologyByExample.Forcing.HitSystems.Steps
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.CreatureTower.Facts
-import TopologyByExample.Forcing.FSRandom.Bounding
+import TopologyByExample.Forcing.Combinatorics.TowerOfCH
 import TopologyByExample.Forcing.FiniteNorm.AlternateModel
 import TopologyByExample.Forcing.FiniteNorm.Schedule
 import TopologyByExample.Forcing.HitSystems.CreatureRows

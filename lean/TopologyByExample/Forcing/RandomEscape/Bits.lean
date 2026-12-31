@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FSRandom.BitNames
 public import TopologyByExample.Forcing.RandomEscape.Fixed
 
 /-!
@@ -16,6 +17,8 @@ away from the changed coordinate and exchanged at that coordinate.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
+The common tree measure was applied by Codex (OpenAI's AI model) under the direction of
+Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -31,7 +34,7 @@ def BitSpec {M : CTM.{u}} (b : Book M) (I : ZFSet.{u}) : Prop :=
   ∀ i ∈ aleph2In M.carrier, ∀ n ∈ ZFSet.omega, ∀ v ∈ zfNat 2,
     let ξ := apply I (ZFSet.pair i (ZFSet.pair n v))
     ξ ∈ aleph1In M.carrier ∧ ξ ≠ ∅ ∧
-      ZFSet.pair ξ (fsRndConstName (fsRndBitTree n v)) ∈ apply b.e i
+      ZFSet.pair ξ (fsRndConstName (rndBitTree n v)) ∈ apply b.e i
 
 /-- The singleton condition prescribing value `v` for the first bit at stage `i`. -/
 def tag (I i v : ZFSet.{u}) : ZFSet.{u} :=
@@ -74,8 +77,8 @@ namespace Change
 
 private theorem tag_moves (c : Change M) (h : BitSpec c.toBook I)
     (hi : i ∈ aleph2In M.carrier) (hv : v ∈ zfNat 2) (hw : w ∈ zfNat 2)
-    (ht : ∀ s ∈ rndBinSeqs, s ∈ fsRndBitTree (zfNat 0) v →
-      twist c.atStage i s ∈ fsRndBitTree (zfNat 0) w) :
+    (ht : ∀ s ∈ rndBinSeqs, s ∈ rndBitTree (zfNat 0) v →
+      twist c.atStage i s ∈ rndBitTree (zfNat 0) w) :
     Moves c.e c.atStage flipGraph c.rel (tag I i v) (tag I i w) := by
   intro j x hx
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (ZFSet.mem_singleton.mp hx)
@@ -96,8 +99,8 @@ private theorem tag_moves (c : Change M) (h : BitSpec c.toBook I)
 
 private theorem tag_links (c : Change M) (h : BitSpec c.toBook I)
     (hi : i ∈ aleph2In M.carrier) (hv : v ∈ zfNat 2) (hw : w ∈ zfNat 2)
-    (ht : ∀ s ∈ rndBinSeqs, s ∈ fsRndBitTree (zfNat 0) v ↔
-      twist c.atStage i s ∈ fsRndBitTree (zfNat 0) w) :
+    (ht : ∀ s ∈ rndBinSeqs, s ∈ rndBitTree (zfNat 0) v ↔
+      twist c.atStage i s ∈ rndBitTree (zfNat 0) w) :
     c.Links (tag I i v) (tag I i w) := by
   have ha : Stage M (aleph2In M.carrier) := ZFSet.mem_insert _ _
   refine of_moves (tag_mem h ha hi hv) (tag_mem h ha hi hw)

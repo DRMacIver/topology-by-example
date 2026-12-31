@@ -18,6 +18,8 @@ change preserves both pruning and measure.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
+The common tree measure was applied by Codex (OpenAI's AI model) under the direction of
+Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -77,7 +79,7 @@ private theorem eval_map (h : c.Twin i x y) (hi : i ∈ aleph2In M.carrier)
 
 private theorem invariants {T U : ZFSet.{u}} (ht : T ⊆ rndBinSeqs) (hu : U ⊆ rndBinSeqs)
     (h : ∀ s ∈ rndBinSeqs, s ∈ T ↔ twist c.atStage i s ∈ U) :
-    (rndIsPrunedTree T ↔ rndIsPrunedTree U) ∧ fsRndMeas T = fsRndMeas U := by
+    (rndIsPrunedTree T ↔ rndIsPrunedTree U) ∧ rndMeas T = rndMeas U := by
   by_cases he : i = c.atStage
   · simp only [twist, he, ↓reduceIte] at h
     exact ⟨flip_pruned_iff ht hu h, flip_meas h⟩
@@ -105,8 +107,8 @@ theorem Twin.eff (h : c.Twin i x y) (hi : i ∈ aleph2In M.carrier)
     simpa only [twist_twist ht] using eval_map h.symm hi hy hx hy0 hh hg hc.symm hu
   obtain ⟨hpr, hm⟩ := invariants (fsRndEvalTree_subset _ _) (fsRndEvalTree_subset _ _) he
   unfold fsRndEffTree
-  have hgood : (x ≠ ∅ ∧ rndIsPrunedTree T ∧ 0 < fsRndMeas T) ↔
-      (y ≠ ∅ ∧ rndIsPrunedTree U ∧ 0 < fsRndMeas U) := by
+  have hgood : (x ≠ ∅ ∧ rndIsPrunedTree T ∧ 0 < rndMeas T) ↔
+      (y ≠ ∅ ∧ rndIsPrunedTree U ∧ 0 < rndMeas U) := by
     rw [hm, hpr]
     exact and_congr (not_congr h.1.1) Iff.rfl
   split

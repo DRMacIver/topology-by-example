@@ -56,14 +56,14 @@ theorem diamondIn_up (hN : N ⊆ N') (h1 : aleph1In N' = aleph1In N) (hP : P ∈
   -- the guess at `δ`
   let Q (δ η : ZFSet.{u}) := ∃ p ∈ g, ∃ ξ ∈ δ, ZFSet.pair (ZFSet.pair p η) ξ ∈ b ∧
     ∃ B ∈ powersetIn N (aleph1In N), ZFSet.pair δ B ∈ D ∧ ξ ∈ B
-  have hQ : Definable2 N' Q := by tvdef
+  have hQ : Definable2 N' Q := by zfdef
   have hQw := powersetIn_mem hO'
   obtain ⟨E, hE, hEf, hEs⟩ := exists_selector_of_definable (M := N') (I := aleph1In N)
     (B := powersetIn N' (aleph1In N)) (P := fun δ X ↦ X ⊆ δ ∧ ∀ η ∈ δ, η ∈ X ↔ Q δ η) hO' hQw
-      (by tvdef [hQ]) fun δ hδ ↦ by
+      (by zfdef [hQ]) fun δ hδ ↦ by
         have hδ' := trans hO' hδ
         refine ⟨ZFSet.sep (Q δ) δ, (mem_powersetIn hO').mpr
-          ⟨sep_mem_of_definable (by tvdef [hQ]) hδ', fun x hx ↦
+          ⟨sep_mem_of_definable (by zfdef [hQ]) hδ', fun x hx ↦
             mem_aleph1_trans (ZFSet.mem_sep.mp hx).1 hδ⟩, ZFSet.sep_subset, fun η hη ↦
               ZFSet.mem_sep.trans (and_iff_right hη)⟩
   refine ⟨E, hE, h1.symm ▸ hEf, fun δ hδ ↦ (hEs δ (h1 ▸ hδ)).1, fun X hX ↦ ⟨ZFSet.sep_subset,
@@ -74,9 +74,9 @@ theorem diamondIn_up (hN : N ⊆ N') (h1 : aleph1In N' = aleph1In N) (hP : P ∈
   have hY' := hN hY
   let Z := ZFSet.sep (fun ξ ↦ ∃ z ∈ ZFSet.prod P (aleph1In N), ZFSet.pair z ξ ∈ b ∧ z ∈ Y)
     (aleph1In N)
-  have hZ : Z ∈ N := sep_mem_of_definable (by tvdef) hO
+  have hZ : Z ∈ N := sep_mem_of_definable (by zfdef) hO
   obtain ⟨E', hE', hEc, hEm⟩ := exists_club_closed (M := N') (R := fun η β ↦ η ∈ X →
-    ∃ p ∈ g, ZFSet.pair p η ∈ Y ∧ ZFSet.pair (ZFSet.pair p η) β ∈ b) (by tvdef) fun η hη ↦ by
+    ∃ p ∈ g, ZFSet.pair p η ∈ Y ∧ ZFSet.pair (ZFSet.pair p η) β ∈ b) (by zfdef) fun η hη ↦ by
       rw [h1] at hη ⊢
       by_cases h : η ∈ X
       · obtain ⟨p, hp, h2⟩ := (hYm η hη).mp h

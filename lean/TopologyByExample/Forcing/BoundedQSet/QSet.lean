@@ -78,7 +78,7 @@ theorem exists_row_point {i : ZFSet.{u}} (hA : A ∈ V) (hiV : i ∈ V) :
   · by_cases h : ZFSet.pair i k ∈ A
     · exact ⟨_, hP.mpr ⟨hk, zfNat_one_mem_two, .inl ⟨h, rfl⟩⟩, fun b hb ↦
         ((hP.mp hb).2.2.resolve_right fun h' ↦ h'.1 h).2⟩
-    · exact ⟨_, hP.mpr ⟨hk, empty_mem_zfNat_two, .inr ⟨h, rfl⟩⟩, fun b hb ↦
+    · exact ⟨_, hP.mpr ⟨hk, zero_mem_two, .inr ⟨h, rfl⟩⟩, fun b hb ↦
         ((hP.mp hb).2.2.resolve_left fun h' ↦ h h'.1).2⟩
   · refine ⟨fun h ↦ ?_, fun h ↦ hP.mpr ⟨hk, zfNat_one_mem_two, .inl ⟨h, rfl⟩⟩⟩
     rcases (hP.mp h).2.2 with h | h

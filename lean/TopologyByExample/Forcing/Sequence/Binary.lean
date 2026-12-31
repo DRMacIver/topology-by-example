@@ -1,25 +1,11 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
-public import TopologyByExample.Forcing.Random.Bounding
-public import TopologyByExample.Forcing.Random.BoundingTree
-public import TopologyByExample.Forcing.Random.ChainCondition
-public import TopologyByExample.Forcing.Random.Counting
-public import TopologyByExample.Forcing.Random.Definable
-public import TopologyByExample.Forcing.Random.Exhaustion
-public import TopologyByExample.Forcing.Random.Levels
-public import TopologyByExample.Forcing.Random.Merge
-public import TopologyByExample.Forcing.Random.Model
-public import TopologyByExample.Forcing.Random.Poset
-public import TopologyByExample.Forcing.Random.Pullback
-public import TopologyByExample.Forcing.Random.Reals
-public import TopologyByExample.Forcing.Random.Supports
-public import TopologyByExample.Forcing.Random.TreeMeasure
-public import TopologyByExample.Forcing.Sequence.Finite
+public import TopologyByExample.Forcing.Sequence.Levels
 import Mathlib.Data.Set.Finite.Powerset
 import Mathlib.Data.Set.Finite.Range
 
@@ -32,6 +18,8 @@ segments of functions with values in `2`. There are finitely many sequences of b
 
 This file was written by Claude (Anthropic's AI model) and Gemini (Google's AI model) working under
 the direction of David R. MacIver.
+The finite-tuple encoding was shared with `Sequence.Levels` by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -49,9 +37,6 @@ theorem empty_ne_zfNat_one : (∅ : ZFSet.{u}) ≠ zfNat.{u} 1 := fun h => by
   rw [← h] at hmem
   exact ZFSet.notMem_empty _ hmem
 
-theorem empty_mem_zfNat_two : (∅ : ZFSet.{u}) ∈ zfNat.{u} 2 :=
-  mem_zfNat_two_iff.mpr (Or.inl rfl)
-
 /-- Every finite binary sequence is a finite sequence of natural numbers. -/
 theorem rndBinSeqs_subset_finSeqs : rndBinSeqs.{u} ⊆ finSeqs ZFSet.omega.{u} := by
   intro s hs
@@ -62,25 +47,8 @@ theorem rndBinSeqs_subset_finSeqs : rndBinSeqs.{u} ⊆ finSeqs ZFSet.omega.{u} :
 
 /-- Appending a bit `b ∈ 2` to a finite binary sequence stays in `rndBinSeqs`. -/
 theorem snoc_mem_rndBinSeqs {t b : ZFSet.{u}} (ht : t ∈ rndBinSeqs.{u}) (hb : b ∈ zfNat.{u} 2) :
-    snoc t b ∈ rndBinSeqs.{u} := by
-  obtain ⟨n, hnW, htF⟩ := mem_finSeqs.mp ht
-  have hdom : dom t = n := dom_eq_of_isFunc htF
-  refine mem_finSeqs.mpr ⟨insert n n, ZFSet.omega_succ hnW, fun pr hpr => ?_, fun x hx => ?_⟩
-  · rcases mem_snoc.mp hpr with rfl | hprt
-    · exact ZFSet.pair_mem_prod.mpr ⟨hdom ▸ ZFSet.mem_insert _ _, hb⟩
-    · obtain ⟨i, hi, v, hv, rfl⟩ := ZFSet.mem_prod.mp (htF.1 hprt)
-      exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_insert_of_mem _ hi, hv⟩
-  · rcases ZFSet.mem_insert_iff.mp hx with rfl | hxn
-    · refine ⟨b, mem_snoc.mpr (Or.inl (by rw [hdom])), fun y hy => ?_⟩
-      rcases mem_snoc.mp hy with hp | hyt
-      · exact (ZFSet.pair_inj.mp hp).2
-      · exact (ZFSet.mem_irrefl x (ZFSet.pair_mem_prod.mp (htF.1 hyt)).1).elim
-    · obtain ⟨y, hxy, hu⟩ := htF.2 x hxn
-      refine ⟨y, mem_snoc.mpr (Or.inr hxy), fun y' hy' => ?_⟩
-      rcases mem_snoc.mp hy' with hp | hyt
-      · have hxd : x = n := (ZFSet.pair_inj.mp hp).1.trans hdom
-        exact (ZFSet.mem_irrefl n (hxd ▸ hxn)).elim
-      · exact hu y' hyt
+    snoc t b ∈ rndBinSeqs.{u} :=
+  snoc_mem_finSeqs ht hb
 
 /-- The empty sequence belongs to `rndBinSeqs`. -/
 theorem empty_mem_rndBinSeqs : (∅ : ZFSet.{u}) ∈ rndBinSeqs.{u} :=
@@ -189,7 +157,7 @@ def bitToZF : Bool → ZFSet.{u}
 
 theorem bitToZF_mem (b : Bool) : bitToZF.{u} b ∈ zfNat.{u} 2 := by
   cases b
-  · exact empty_mem_zfNat_two
+  · exact zero_mem_two
   · exact zfNat_one_mem_two
 
 theorem bitToZF_injective : Function.Injective (bitToZF.{u}) := by
@@ -208,76 +176,31 @@ theorem exists_bitToZF_of_mem {b : ZFSet.{u}} (hb : b ∈ zfNat.{u} 2) :
 
 /-- Encode a finite binary function `f : Fin n → Bool` as an element of `rndLevel (zfNat n)`. -/
 def binSeqOfFin (n : ℕ) (f : Fin n → Bool) : ZFSet.{u} :=
-  ZFSet.sep (fun pr => ∃ i : Fin n,
-    pr = ZFSet.pair (zfNat.{u} i.val) (if f i then zfNat.{u} 1 else ∅))
-    (ZFSet.prod (zfNat.{u} n) (zfNat.{u} 2))
+  rndOfFinBool f
 
 theorem binSeqOfFin_mem_rndLevel (n : ℕ) (f : Fin n → Bool) :
-    binSeqOfFin.{u} n f ∈ rndLevel (zfNat.{u} n) := by
-  rw [mem_rndLevel (zfNat_mem_omega n)]
-  refine ⟨ZFSet.sep_subset, fun x hx => ?_⟩
-  obtain ⟨k, hk, rfl⟩ := mem_zfNat_nat_iff.mp hx
-  let b : ZFSet.{u} := if f ⟨k, hk⟩ then zfNat.{u} 1 else ∅
-  have hb : b ∈ zfNat.{u} 2 := by
-    dsimp only [b]; split
-    · exact zfNat_one_mem_two
-    · exact empty_mem_zfNat_two
-  refine ⟨b, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hx, hb⟩, ⟨k, hk⟩, rfl⟩, fun y hy => ?_⟩
-  obtain ⟨_, i, hEq⟩ := ZFSet.mem_sep.mp hy
-  obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp hEq
-  have hi : i = ⟨k, hk⟩ := Fin.ext (zfNat_injective h1).symm
-  subst hi; exact h2
+    binSeqOfFin.{u} n f ∈ rndLevel (zfNat.{u} n) :=
+  rndOfFinBool_mem_rndLevel f
 
 theorem binSeqOfFin_mem_rndBinSeqs (n : ℕ) (f : Fin n → Bool) :
     binSeqOfFin.{u} n f ∈ rndBinSeqs.{u} :=
-  ZFSet.sep_subset (binSeqOfFin_mem_rndLevel n f)
+  rndOfFinBool_mem_binSeqs f
 
 theorem dom_binSeqOfFin (n : ℕ) (f : Fin n → Bool) :
     dom (binSeqOfFin.{u} n f) = zfNat.{u} n :=
-  dom_eq_of_isFunc ((mem_rndLevel (zfNat_mem_omega n)).mp (binSeqOfFin_mem_rndLevel n f))
+  mem_rndLevel_dom (rndOfFinBool_mem_rndLevel f)
 
 theorem pair_mem_binSeqOfFin_iff (n : ℕ) (f : Fin n → Bool) (i : Fin n) (c : ZFSet.{u}) :
     ZFSet.pair (zfNat.{u} i.val) c ∈ binSeqOfFin.{u} n f ↔
       c = (if f i then zfNat.{u} 1 else ∅) := by
-  constructor
-  · intro h
-    obtain ⟨_, j, hEq⟩ := ZFSet.mem_sep.mp h
-    obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp hEq
-    have hj : j = i := Fin.ext (zfNat_injective h1).symm
-    subst hj; exact h2
-  · rintro rfl
-    refine ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_iff.mpr i.isLt, ?_⟩, i, rfl⟩
-    split
-    · exact zfNat_one_mem_two
-    · exact empty_mem_zfNat_two
+  rw [binSeqOfFin, pair_mem_rndOfFinBool_iff]
+  refine ⟨?_, fun he ↦ ⟨i, rfl, he⟩⟩
+  rintro ⟨j, hij, he⟩
+  exact (show j = i from Fin.ext (zfNat_injective hij).symm) ▸ he
 
 theorem exists_binSeqOfFin_of_mem_rndLevel {n : ℕ} {s : ZFSet.{u}}
-    (hs : s ∈ rndLevel (zfNat.{u} n)) : ∃ f : Fin n → Bool, s = binSeqOfFin.{u} n f := by
-  classical
-  have hsF := (mem_rndLevel (zfNat_mem_omega n)).mp hs
-  let f : Fin n → Bool := fun i => decide (ZFSet.pair (zfNat.{u} i.val) (zfNat.{u} 1) ∈ s)
-  refine ⟨f, ZFSet.ext fun pr => ?_⟩
-  constructor
-  · intro hpr
-    obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hsF.1 hpr)
-    obtain ⟨k, hk, rfl⟩ := mem_zfNat_nat_iff.mp ha
-    rw [pair_mem_binSeqOfFin_iff n f ⟨k, hk⟩ b]
-    dsimp only [f]
-    rcases mem_zfNat_two_iff.mp hb with rfl | rfl
-    · have hNot : ZFSet.pair (zfNat.{u} k) (zfNat.{u} 1) ∉ s := fun h1 =>
-        empty_ne_zfNat_one ((isFunction_of_isFunc hsF).2 _ _ _ hpr h1)
-      simp [hNot]
-    · simp [hpr]
-  · intro hpr
-    obtain ⟨_, i, rfl⟩ := ZFSet.mem_sep.mp hpr
-    obtain ⟨b, hbi, _⟩ := hsF.2 (zfNat.{u} i.val) (zfNat_mem_iff.mpr i.isLt)
-    have hb2 := (ZFSet.pair_mem_prod.mp (hsF.1 hbi)).2
-    dsimp only [f]
-    rcases mem_zfNat_two_iff.mp hb2 with rfl | rfl
-    · have hNot : ZFSet.pair (zfNat.{u} i.val) (zfNat.{u} 1) ∉ s := fun h1 =>
-        empty_ne_zfNat_one ((isFunction_of_isFunc hsF).2 _ _ _ hbi h1)
-      simpa [hNot] using hbi
-    · simp [hbi]
+    (hs : s ∈ rndLevel (zfNat.{u} n)) : ∃ f : Fin n → Bool, s = binSeqOfFin.{u} n f :=
+  exists_rndOfFinBool ((mem_rndLevel (zfNat_mem_omega n)).mp hs)
 
 theorem binSeqOfFin_subset_iff {m n : ℕ} (hmn : m ≤ n) (g : Fin m → Bool) (f : Fin n → Bool) :
     binSeqOfFin.{u} m g ⊆ binSeqOfFin.{u} n f ↔
@@ -286,12 +209,9 @@ theorem binSeqOfFin_subset_iff {m n : ℕ} (hmn : m ≤ n) (g : Fin m → Bool) 
   · intro hsub i
     have h := (pair_mem_binSeqOfFin_iff n f ⟨i.val, Nat.lt_of_lt_of_le i.isLt hmn⟩ _).mp
       (hsub ((pair_mem_binSeqOfFin_iff m g i _).mpr rfl))
-    cases hg : g i <;> cases hf : f ⟨i.val, Nat.lt_of_lt_of_le i.isLt hmn⟩ <;>
-      simp only [hg, hf, Bool.false_eq_true, ↓reduceIte] at h ⊢
-    · exact (empty_ne_zfNat_one h).elim
-    · exact (empty_ne_zfNat_one h.symm).elim
+    exact rnd_bool_eq_of_zf h
   · intro h pr hpr
-    obtain ⟨_, i, rfl⟩ := ZFSet.mem_sep.mp hpr
+    obtain ⟨i, rfl⟩ := mem_zfFinSeq_iff.mp hpr
     rw [h i]
     exact (pair_mem_binSeqOfFin_iff n f ⟨i.val, Nat.lt_of_lt_of_le i.isLt hmn⟩ _).mpr rfl
 
@@ -335,12 +255,6 @@ theorem finite_subsets {a : ZFSet.{u}} (h : {x | x ∈ a}.Finite) : {x | x ⊆ a
     (fun x hx y hy ↦ hx hy) (fun x _ y _ he ↦ ?_) h.powerset
   exact ZFSet.ext fun z ↦ Set.ext_iff.mp he z
 
-/-- A natural number has finitely many members. -/
-theorem finite_nat (n : ℕ) : {x | x ∈ zfNat.{u} n}.Finite := by
-  refine (Set.finite_range fun i : Fin n ↦ zfNat.{u} i.val).subset fun x hx ↦ ?_
-  obtain ⟨i, hi, rfl⟩ := mem_zfNat_nat_iff.mp hx
-  exact ⟨⟨i, hi⟩, rfl⟩
-
 /-- The product of two finite sets is finite. -/
 theorem finite_prod {a b : ZFSet.{u}} (ha : {x | x ∈ a}.Finite)
     (hb : {x | x ∈ b}.Finite) : {x | x ∈ ZFSet.prod a b}.Finite := by
@@ -351,7 +265,7 @@ theorem finite_prod {a b : ZFSet.{u}} (ha : {x | x ∈ a}.Finite)
 /-- There are finitely many binary sequences of bounded length. -/
 theorem finite_level (n : ℕ) :
     {s | s ∈ rndBinSeqs.{u} ∧ dom s ⊆ zfNat n}.Finite :=
-  (finite_subsets (finite_prod (finite_nat n) (finite_nat 2))).subset fun s hs p hp ↦ by
+  (finite_subsets (finite_prod (finite_zfNat n) (finite_zfNat 2))).subset fun s hs p hp ↦ by
     obtain ⟨k, hk, v, hv, rfl⟩ := seq_pair hs.1 hp
     exact ZFSet.pair_mem_prod.mpr ⟨hs.2 hk, hv⟩
 

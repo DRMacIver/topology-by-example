@@ -65,6 +65,7 @@ structure Preparation {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset 
 
 theorem closed_of_copy {π : ZFSet.{u}} (c : IsCopy Q P π) (h : IsCountablyClosedIn V P) :
     IsCountablyClosedIn V Q := by
+  rw [isCountablyClosedIn_iff_funsIn] at h ⊢
   intro f hf hd
   obtain ⟨hfv, hff⟩ := (mem_funsIn omega_mem Q.P_mem).mp hf
   let g := compFunc ZFSet.omega Q.P P.P f π

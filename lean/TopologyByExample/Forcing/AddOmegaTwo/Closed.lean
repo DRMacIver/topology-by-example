@@ -39,8 +39,7 @@ theorem addOmega2Poset_closedBelow {κ : ZFSet.{u}} (hκM : κ ∈ M) :
 /-- In particular this forcing is countably closed. -/
 theorem addOmega2Poset_countablyClosed {κ : ZFSet.{u}} (hκM : κ ∈ M) :
     IsCountablyClosedIn M (addOmega2Poset M κ hκM) :=
-  (isCountablyClosedIn_iff_isSigmaClosed _).mpr
-    ((addOmega2Poset_closedBelow hκM).sigma (isOrdinal_aleph2In.isTransitive _
-      aleph1In_mem_aleph2In omega_mem_aleph1In))
+  (addOmega2Poset_closedBelow hκM).sigma
+    (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In omega_mem_aleph1In)
 
 end TopologyByExample.Forcing

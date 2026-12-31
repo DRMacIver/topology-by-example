@@ -14,6 +14,7 @@ public import TopologyByExample.Forcing.Proper.Closed
 public import TopologyByExample.Forcing.Proper.Decisions
 public import TopologyByExample.Forcing.Proper.Definition
 import TopologyByExample.Forcing.FilterMiller.Param
+import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
@@ -72,7 +73,7 @@ theorem symm : Copy Q' Q (invFunc Q.P Q'.P e) := by
 
 /-- A condition is related to its image. -/
 theorem pair_apply (hx : x ∈ Q.P) : ZFSet.pair x (apply e x) ∈ e :=
-  pair_apply_mem (isFunction_of_isFunc h.func) ((dom_eq_of_isFunc h.func).symm ▸ hx)
+  pair_apply_mem_of_isFunc h.func hx
 
 /-- The isomorphism is a complete embedding. -/
 def embedding : CompleteEmbedding Q Q' where

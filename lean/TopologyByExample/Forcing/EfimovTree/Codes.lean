@@ -220,7 +220,7 @@ theorem definable_hasLevel : Definable2 (St hG B.index_top) (HasLevel hG) := by
   have h₃ := empty_mem (St hG B.index_top)
   unfold HasLevel IndependentSplitting.IsLevel
   generalize gs (G := G) B.index_top = g at *
-  tvdef [h₁, h₂]
+  zfdef [h₁, h₂]
 
 theorem early_mem (hφ : φ ∈ St hG B.index_top) (hβ : β ∈ St hG B.index_top) :
     early hG φ β ∈ St hG B.index_top := by
@@ -230,7 +230,7 @@ theorem early_mem (hφ : φ ∈ St hG B.index_top) (hβ : β ∈ St hG B.index_t
   refine sep_mem_of_definable ?_ (dom_mem hφ)
   unfold Member
   generalize powersetIn (St hG B.index_top) (aleph1In M.carrier) = P, aleph1In M.carrier = O at *
-  tvdef [h₁]
+  zfdef [h₁]
 
 theorem mem_early [Book.Ccc B] (hφ : IsFamily (St hG B.index_top) δ γ φ) (hm : Member φ x s a) :
     x ∈ early hG φ β ↔ ∃ ρ ∈ β, HasLevel hG ρ s := by
@@ -283,14 +283,14 @@ theorem exists_threshold [Book.Ccc B] (hφ : IsFamily (St hG B.index_top) δ γ 
       refine sep_mem_of_definable ?_ hP
       unfold Member
       generalize aleph1In M.carrier = O, dom φ = E at *
-      tvdef
+      zfdef
     have hXi : HasInjectionIn (St hG B.index_top) X (aleph1In (St hG B.index_top)) := by
       obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (M := St hG B.index_top) (I := X)
         (B := aleph1In M.carrier) (P := fun s x ↦ ∃ a ∈ aleph1In M.carrier,
           Member φ x s a) hX hON (by
             unfold Member
             generalize aleph1In M.carrier = O at *
-            tvdef) fun s hs' ↦ by
+            zfdef) fun s hs' ↦ by
           obtain ⟨-, x, hx, h⟩ := ZFSet.mem_sep.mp hs'
           exact ⟨x, hO ▸ hs.1 hx, h⟩
       refine ⟨f, hf, hO.symm ▸ hff, fun s hs' s' hs'' x _ h h' ↦ ?_⟩
@@ -346,7 +346,7 @@ theorem exists_threshold [Book.Ccc B] (hφ : IsFamily (St hG B.index_top) δ γ 
       · exact h
       · exact (hx' ((mem_early hG hφ hm).mpr ⟨ρ, hρ, h⟩)).elim
     have hκe := hmem hκN
-    refine ⟨_, sep_mem_of_definable (by tvdef) (hmem hlamN), fun x hx ↦
+    refine ⟨_, sep_mem_of_definable (by zfdef) (hmem hlamN), fun x hx ↦
       hsub (ZFSet.mem_sep.mp hx).1, h₁, κ, hκ2, ?_, .inl h₂⟩
     obtain ⟨x, hx, -⟩ := h₁.2 _ (isClubIn_above zero_mem_aleph1).1 (isClubIn_above
       zero_mem_aleph1).2

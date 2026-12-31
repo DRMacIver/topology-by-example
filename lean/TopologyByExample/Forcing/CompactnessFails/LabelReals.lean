@@ -43,7 +43,7 @@ include h hdW
 theorem exists_isCopy {β : ZFSet.{u}} (hβ : β ∈ (wide M.carrier).L)
     (h0 : apply raw β = ZFSet.prod (ZFSet.prod (wide M.carrier).W (wide M.carrier).W) {∅})
     (K : Set ZFSet.{u}) (hK : IsGeneric ((wide M.carrier).before hb hbf hβ) K) :
-    ∃ e ∈ (M.extend _ hK).carrier, IsCopy (M.extend _ hK).carrier ZFSet.omega Hechler.FS L
+    ∃ e ∈ (M.extend _ hK).carrier, IsCopy (M.extend _ hK).carrier ZFSet.omega natSeqs L
       ((wide M.carrier).eval (apply book β) (genericSet ((wide M.carrier).before hb hbf hβ) K))
       (wide M.carrier).W e := by
   have hS : (wide M.carrier).eval (apply raw β)

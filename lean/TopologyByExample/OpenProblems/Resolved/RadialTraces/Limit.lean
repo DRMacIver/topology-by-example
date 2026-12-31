@@ -64,7 +64,7 @@ private theorem projected_real (hα : b.Index α)
   have hβM := hs (b.index_mem hi)
   obtain ⟨W, hW, hw⟩ := projected_mem (hs (b.poset hα).P_mem) (hs hF)
     (genericSet_mem_genericExtension _ hK.toIsFilter) (singleton_mem hβM)
-  refine ⟨_, sec_mem hW omega_mem hβM, fun j hj ↦ ZFSet.mem_sep.trans
+  refine ⟨_, sectionIn_mem hW omega_mem hβM, fun j hj ↦ ZFSet.mem_sep.trans
     ((and_iff_right hj).trans ((hw β (ZFSet.mem_singleton.mpr rfl) j hj).trans ?_))⟩
   refine exists_congr fun q ↦ and_congr_right fun hq ↦ and_congr_right fun _ ↦ ?_
   exact (mem_genericSet hK.subset).trans
@@ -162,7 +162,7 @@ theorem narrow_limit (hα : b.Index α) (hG : IsGeneric (b.poset hα) G)
   refine ⟨ξ, hξ, fun η hη hξη ↦ ?_⟩
   have hηM := trans (M := M.carrier) aleph1In_mem hη
   have hηD := subset_genericExtension _ hD.one_mem hηM
-  have hh := projection_hit hα hG hδ hD (sec_mem hA omega_mem hηD) hF fun p hp ↦ by
+  have hh := projection_hit hα hG hδ hD (sectionIn_mem hA omega_mem hηD) hF fun p hp ↦ by
     obtain ⟨-, hps, -, hpf⟩ := (mem_fsDomain (b.index_mem hα)).mp (hG.subset hp)
     obtain ⟨γ, hγ, hpγ⟩ := exists_bound_finite_subset_limit o h0 hlim (fun x hx ↦ by
       obtain ⟨y, hy⟩ := mem_dom.mp hx

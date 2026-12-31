@@ -141,16 +141,16 @@ theorem exists_trace (hi : IsIndexing (aleph1In M) e) (he : e ∈ M) (hh : h ∈
       (∀ y ∈ K, y ∈ α → (y ∈ A ↔ ZFSet.pair y o ∈ t)) ∧ (α ∈ K → α ∈ A)
   have hC : Definable2 M C := by
     unfold C Good HitsAt
-    tvdef
+    zfdef
   obtain ⟨T, hT, hTf, hTs⟩ := exists_recursion_of_definable (M := M) (A := aleph1In M)
     (B := {∅, o}) (b := ∅) (R := fun α t y ↦ (y = o ∧ C α t) ∨ (y = ∅ ∧ ¬ C α t)) hO
     isOrdinal_aleph1In (insert_mem h0M (singleton_mem hoM)) (ZFSet.mem_pair.mpr (.inl rfl))
-    (by tvdef [hC])
+    (by zfdef [hC])
   have hTi {x : ZFSet.{u}} (hx : x ∈ aleph1In M) : ZFSet.pair x o ∈ T ↔ apply T x = o :=
     ⟨apply_eq_of_mem (isFunction_of_isFunc hTf), fun h ↦ h ▸
       pair_apply_mem (isFunction_of_isFunc hTf) ((dom_eq_of_isFunc hTf).symm ▸ hx)⟩
   let W := ZFSet.sep (fun x ↦ ZFSet.pair x o ∈ T) (aleph1In M)
-  have hWM : W ∈ M := sep_mem_of_definable (by tvdef) hO
+  have hWM : W ∈ M := sep_mem_of_definable (by zfdef) hO
   have hWm {x : ZFSet.{u}} (hx : x ∈ aleph1In M) : x ∈ W ↔ ZFSet.pair x o ∈ T :=
     ZFSet.mem_sep.trans (and_iff_right hx)
   have hW (x : ZFSet.{u}) (hx : x ∈ aleph1In M) :

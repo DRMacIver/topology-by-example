@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.TrivialGluing.RandomSpec
 import Mathlib.Algebra.Order.Ring.Star
 import TopologyByExample.Forcing.OstaszewskiFull.Linked
+import TopologyByExample.Forcing.Random.TreeEstimates
 
 /-!
 # The random real, bounding and Souslin trees
@@ -27,6 +28,8 @@ equivalent poset `randomPoset` with the index set `ω`, and it preserves Souslin
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The common tree measure was applied by Codex (OpenAI's AI model) under the direction of
+Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -45,57 +48,39 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
 /-- A tree in the model of positive measure contains a condition. -/
 private theorem exists_condition {T : ZFSet.{u}} (hT : T ∈ N) (h : rndIsTree T)
-    (hp : 0 < fsRndMeas T) : ∃ S ∈ randomTreesP N, S ⊆ T := by
-  rw [fsRndMeas_eq_rndMeas] at hp
+    (hp : 0 < rndMeas T) : ∃ S ∈ randomTreesP N, S ⊆ T := by
   exact ⟨rndPrune T, mem_randomTreesP.mpr ⟨rndPrune_mem hT, rndPrune_isPrunedTree_of_pos h hp,
     (rndMeas_rndPrune h).symm ▸ hp⟩, ZFSet.sep_subset⟩
 
 /-- A condition decides each digit after an extension. -/
 private theorem exists_digit {T : ZFSet.{u}} (hT : T ∈ randomTreesP N) (n : ℕ) :
-    ∃ S ∈ randomTreesP N, S ⊆ T ∧ ∃ b ∈ zfNat.{u} 2, S ⊆ fsRndBitTree (zfNat n) b := by
+    ∃ S ∈ randomTreesP N, S ⊆ T ∧ ∃ b ∈ zfNat.{u} 2, S ⊆ rndBitTree (zfNat n) b := by
   obtain ⟨hTN, hTp, hTm⟩ := mem_randomTreesP.mp hT
   have h0 : (∅ : ZFSet.{u}) ∈ zfNat.{u} 2 := zero_mem_two
   have h1 : zfNat.{u} 1 ∈ zfNat.{u} 2 := zfNat_mem_iff.mpr (by omega)
   have key {b : ZFSet.{u}} (hb : b ∈ zfNat.{u} 2)
-      (hp : 0 < fsRndMeas (T ∩ fsRndBitTree (zfNat n) b)) :
-      ∃ S ∈ randomTreesP N, S ⊆ T ∧ ∃ b ∈ zfNat.{u} 2, S ⊆ fsRndBitTree (zfNat n) b := by
+      (hp : 0 < rndMeas (T ∩ rndBitTree (zfNat n) b)) :
+      ∃ S ∈ randomTreesP N, S ⊆ T ∧ ∃ b ∈ zfNat.{u} 2, S ⊆ rndBitTree (zfNat n) b := by
     have hbN : b ∈ N := trans (trans omega_mem (zfNat_mem_omega 2)) hb
     obtain ⟨S, hS, h⟩ := exists_condition (inter_mem hTN
-      (fsRndBitTree_mem (trans omega_mem (zfNat_mem_omega n)) hbN))
-      (rndIsTree_inter hTp.1 (fsRndBitTree_isPrunedTree n hb).1) hp
+      (rndBitTree_mem (trans omega_mem (zfNat_mem_omega n)) hbN))
+      (rndIsTree_inter hTp.1 (rndBitTree_isPrunedTree n hb).1) hp
     exact ⟨S, hS, fun s hs ↦ (ZFSet.mem_inter.mp (h hs)).1, b, hb,
       fun s hs ↦ (ZFSet.mem_inter.mp (h hs)).2⟩
   by_contra hno
   have h2 := not_lt.mp fun h ↦ hno (key h0 h)
   have h3 := not_lt.mp fun h ↦ hno (key h1 h)
-  have h4 := fsRndMeas_le_add_bitTree hTp.1 n
-  rw [← fsRndMeas_eq_rndMeas] at hTm
+  have h4 := rndMeas_le_add_bitTree hTp.1 n
   linarith
 
 /-- A condition is contained after an extension in a tree of a null code. -/
 private theorem exists_avoids {T c : ZFSet.{u}} (hT : T ∈ randomTreesP N) (hc : IsNullCodeIn N c) :
     ∃ S ∈ randomTreesP N, S ⊆ T ∧ ∃ k : ℕ, S ⊆ apply c (zfNat k) := by
   obtain ⟨hTN, hTp, hTm⟩ := mem_randomTreesP.mp hT
-  rw [← fsRndMeas_eq_rndMeas] at hTm
-  obtain ⟨k, hk⟩ := exists_nat_one_div_lt hTm
+  obtain ⟨k, hp⟩ := hc.exists_pos_inter hTm
   have hcf := ((mem_funsIn omega_mem (powersetIn_mem rndBinSeqs_mem)).mp hc.1).2
   have hU : apply c (zfNat k) ∈ N := ((mem_powersetIn rndBinSeqs_mem).mp
     (apply_mem_codomain hcf (zfNat_mem_omega k))).1
-  have hm : (k : ℝ) / ((k : ℝ) + 1) ≤ fsRndMeas (apply c (zfNat k)) := by
-    unfold fsRndMeas
-    refine le_ciInf fun n ↦ ?_
-    have h1 := (hc.2 k).2 n
-    rw [div_le_div_iff₀ (by positivity) (by positivity)]
-    have h2 : ((k * 2 ^ n : ℕ) : ℝ) ≤
-        (((k + 1) * (cantorLevelSet (apply c (zfNat k)) n).card : ℕ) : ℝ) := by exact_mod_cast h1
-    push_cast at h2
-    linarith
-  have hp : 0 < fsRndMeas (T ∩ apply c (zfNat k)) := by
-    have h1 := fsRndMeas_inter_ge_sub T (apply c (zfNat k))
-    have h2 : (1 : ℝ) - (k : ℝ) / ((k : ℝ) + 1) = 1 / ((k : ℝ) + 1) := by
-      field_simp
-      ring
-    linarith
   obtain ⟨S, hS, h⟩ := exists_condition (inter_mem hTN hU)
     (rndIsTree_inter hTp.1 (hc.2 k).1.1) hp
   exact ⟨S, hS, fun s hs ↦ (ZFSet.mem_inter.mp (h hs)).1, k,
@@ -103,13 +88,12 @@ private theorem exists_avoids {T c : ZFSet.{u}} (hT : T ∈ randomTreesP N) (hc 
 
 /-- No condition decides a digit in two ways. -/
 private theorem digit_unique {T b b' : ZFSet.{u}} (hT : T ∈ randomTreesP N) {n : ℕ}
-    (hb : b ∈ zfNat.{u} 2) (hb' : b' ∈ zfNat.{u} 2) (h : T ⊆ fsRndBitTree (zfNat n) b)
-    (h' : T ⊆ fsRndBitTree (zfNat n) b') : b = b' := by
+    (hb : b ∈ zfNat.{u} 2) (hb' : b' ∈ zfNat.{u} 2) (h : T ⊆ rndBitTree (zfNat n) b)
+    (h' : T ⊆ rndBitTree (zfNat n) b') : b = b' := by
   obtain ⟨-, -, hTm⟩ := mem_randomTreesP.mp hT
-  have key (h0 : T ⊆ fsRndBitTree (zfNat n) ∅) (h1 : T ⊆ fsRndBitTree (zfNat n) (zfNat 1)) :
+  have key (h0 : T ⊆ rndBitTree (zfNat n) ∅) (h1 : T ⊆ rndBitTree (zfNat n) (zfNat 1)) :
       False := by
-    have h2 := fsRndMeas_fsRndBitTree_disjoint.{u} n
-    rw [fsRndMeas_eq_rndMeas] at h2
+    have h2 := rndMeas_rndBitTree_disjoint.{u} n
     have h3 : rndMeas T ≤ 0 := h2 ▸ rndMeas_mono fun s hs ↦ ZFSet.mem_inter.mpr ⟨h0 hs, h1 hs⟩
     linarith
   rcases eq_zero_or_one_of_mem_two hb with rfl | rfl <;>
@@ -131,7 +115,7 @@ include hH
 
 private theorem mem_realOf {n : ℕ} {b : ZFSet.{u}} :
     ZFSet.pair (zfNat n) b ∈ realOf (genericSet (randomTrees N.carrier) H) ↔
-      b ∈ zfNat.{u} 2 ∧ ∃ T ∈ H, T ⊆ fsRndBitTree (zfNat n) b := by
+      b ∈ zfNat.{u} 2 ∧ ∃ T ∈ H, T ⊆ rndBitTree (zfNat n) b := by
   have hB {T : ZFSet.{u}} (hT : T ∈ H) : T ⊆ rndBinSeqs := randomTreesP_subset (hH.subset hT)
   constructor
   · intro h
