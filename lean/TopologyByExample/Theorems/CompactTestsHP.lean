@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CompactTestDispersion
+public import TopologyByExample.Theorems.HereditaryCompactTests
 public import TopologyByExample.Theorems.CompactSequenceTests
 public import TopologyByExample.Theorems.CompactTestSpecialisations
 public import TopologyByExample.Theorems.ClosedRetracts
@@ -17,10 +18,8 @@ import all TopologyByExample.Theorems.CompactTestDispersion
 /-!
 # Compact generation and hereditary paracompactness
 
-A closed separable subspace is hereditarily Lindelöf. Thus a sequence
-has a subsequence converging to every one of its cluster points. In
-addition, sequential compactness agrees with compactness for all subsets.
-Together the two conditions let us use the minimal closed set tests.
+Under hereditary paracompactness, sequentially closed sets satisfy the
+compact and cluster tests. This lets us use the minimal closed set tests.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -34,35 +33,7 @@ namespace TopologyByExample.CompactRadialLayers
 
 open CompactSequenceTests
 
-variable {X : Type*} [TopologicalSpace X] {A : Set X}
-  [HereditarilyParacompactSpace X]
-
-/-- A sequentially closed set satisfies the compact and cluster tests
-in every hereditarily paracompact space. -/
-theorem stable_hp (ha : IsSeqClosed A) : Stable A := by
-  refine ⟨ha, ?_, fun u hu ↦ ?_⟩
-  · intro C hc
-    rw [seq_iff_hp] at hc ⊢
-    intro u hu
-    obtain ⟨x, hx, φ, hφ, ht⟩ := hc (x := u) fun n ↦ (hu n).2
-    exact ⟨x, ⟨ha (fun n ↦ (hu (φ n)).1) ht, hx⟩, φ, hφ, ht⟩
-  let K := closure (range u)
-  have hk : IsClosed K := isClosed_closure
-  have : Countable (range u) := countable_coe_iff.mpr (countable_range u)
-  have : SeparableSpace K :=
-    SeparableSpace.of_denseRange (inclusion (subset_closure : range u ⊆ K))
-      ((denseRange_inclusion_iff _).mpr Subset.rfl)
-  have := hp_subtype K
-  have := hereditarilyLindelofSpace_of_separable_of_hereditarilyParacompact (X := K)
-  let v : ℕ → K := fun n ↦ ⟨u n, subset_closure (mem_range_self n)⟩
-  obtain ⟨φ, hφ, hlim⟩ := SequenceLimits.converges_at_clusters v
-  refine ⟨φ, hφ, fun x hx ↦ ?_⟩
-  have hxk := hk.mem_of_mapClusterPt hx (Eventually.of_forall fun n ↦ (v (φ n)).property)
-  have hz : MapClusterPt (⟨x, hxk⟩ : K) atTop (v ∘ φ) := by
-    refine IsInducing.subtypeVal.mapClusterPt_iff.mp ?_
-    rw [MapClusterPt, map_map]
-    exact hx
-  exact ha (fun i ↦ hu (φ i)) (continuous_subtypeVal.continuousAt.tendsto.comp (hlim _ hz))
+variable {X : Type*} [TopologicalSpace X] [HereditarilyParacompactSpace X]
 
 /-- Countably compact subspaces are compact here. -/
 theorem stronglyKC_hp [KCSpace X] : StronglyKCSpace X := by
