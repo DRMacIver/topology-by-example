@@ -18,9 +18,9 @@ has the [Ramsey property](bisequential-ramsey.md).
 Let an ultrafilter $\mathcal U$ converge to $r$. If $\{r\}\in\mathcal U$,
 use this singleton at every step. Otherwise $r$ must be the empty word.
 The ultrafilter decides each coordinate, giving
-\[
+$$
  x=\{j:\{d:j\in d\}\in\mathcal U\}.
-\]
+$$
 Let $B_n$ consist of the words $d$ which agree with $x$ below $n$,
 contain some $k\ge n$ and do not lie on the branch $B_x$ of initial
 segments of $x$. These sets decrease. Each belongs to $\mathcal U$.

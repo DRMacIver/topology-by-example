@@ -23,10 +23,10 @@ Let $x$ belong to the closure of each $A_n\subseteq X$.
 Choose countable $B_n\subseteq A_n$ with $x\in\overline{B_n}$
 and put $S=\{x\}\cup\bigcup_n B_n$. Choose the injection $f:S\to Y$
 for $x$. For every $B\subseteq S$ we have
-\[
+$$
  x\in\overline B \quad\Longleftrightarrow\quad
  f(x)\in\overline{f[B]},
-\]
+$$
 since neighbourhoods at $x$ in $S$ are induced by $f$.
 Make the required finite selections from $f[B_n]$, taking one point
 per row in the strong case. The union has $f(x)$ in its closure, so

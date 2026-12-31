@@ -31,10 +31,10 @@ of $z_i$ relative to $x_i$, and $m'_i(y)$ for the mark of $y_i$
 relative to $a_i$. Choose increasing finite sets $L_n$ covering $I$.
 Let $B_n$ consist of the points $y\in D\setminus\{a\}$ for which
 some $z\in A_n$ satisfies
-\[
+$$
  i\in L_n,\quad m_i(z)\ne r
  \quad\Longrightarrow\quad m'_i(y)=m_i(z).
-\]
+$$
 
 We claim that $a\in\overline{B_n}$. A basic test at $a$ requires
 $m'_i(y)\in U_i$ for $i$ in a finite set $F$, with each $U_i$ a

@@ -27,10 +27,10 @@ by a [direct argument](alpha-3-countable-ultrafilter-test.md).
 ## Proof
 
 Fix a free ultrafilter $\mathcal F$ on $\mathbb N$. Put
-\[
+$$
  A\in\mathcal U \quad\Longleftrightarrow\quad
  \{i:\{j:s_{ij}\in A\}\in\mathcal F\}\in\mathcal F.
-\]
+$$
 The ultrafilter laws follow by applying the laws for $\mathcal F$
 twice. The countable range of the array belongs to $\mathcal U$.
 An open neighbourhood of $x$ contains $y_i$ for all large $i$,

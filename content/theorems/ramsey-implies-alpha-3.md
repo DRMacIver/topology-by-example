@@ -16,9 +16,9 @@ has [$\alpha_3$](../properties/alpha-3.md).
 Enumerate each countably infinite set $S_i$ converging to $x$ without
 repetition as $(s_{ij})_j$. The row limits are all $x$. Take an
 infinite set $M$ of indices from the Ramsey property. Put
-\[
+$$
  A=\{s_{ij}:i,j\in M,\ i<j\}.
-\]
+$$
 For every $i\in M$, infinitely many $j\in M$ exceed $i$, so $A$
 meets $S_i$ in an infinite set. For each neighbourhood of $x$, only
 finitely many rows of this triangle can have points outside it, and

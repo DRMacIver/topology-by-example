@@ -45,9 +45,9 @@ strictly increasing.
 For each $k<m$, at most one $b$ has $y_r(k,b)\ne o$ eventually.
 Indeed, $y_r(k)$ has at most one nonzero coordinate. Choose $a$
 at least as large as every such $b$ for $k<m$. The selection gives
-\[
+$$
  y_{\langle a,t\rangle}(k,b)\longrightarrow x(k,b)
-\]
+$$
 for all $k<m$ and all $b$ as $t\to\infty$. This is convergence
 in $X^m$. The original row indices tend to infinity along this
 block. Choose a subsequence whose $n$th row index is at least

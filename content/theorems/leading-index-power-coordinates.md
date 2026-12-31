@@ -25,10 +25,10 @@ downward step the fixed label $e(0)\ne r$.
 This map is locally constant off $b$ by the
 [finite prefix argument](../families/leading-index-groups/values/zero-dimensional.md).
 For each neighbourhood $U$ of $r$ we have
-\[
+$$
  f_b^{-1}(U\setminus\{e(0)\})\subseteq N(b,U)
  \subseteq f_b^{-1}(U).
-\]
+$$
 The second inclusion gives continuity at $b$. The first gives the
 required neighbourhood refinement since $U\setminus\{e(0)\}$ is
 still a neighbourhood of $r$.

@@ -27,10 +27,10 @@ $n,m\in\mathbb N$, in $D^{\mathbb N\times\mathbb N}$. Call $b$ the
 *side* of coordinate $(k,b)$. A request there specifies a singleton
 or a support of height less than $b$. A tuple $y$ meets the request
 for $C$ at $(k,b)$ if
-\[
+$$
  y(k,b)=x(k,b) \qquad\text{or}\qquad
  x(k,b)=o\ \text{ and }\ y(k,b)\notin C.
-\]
+$$
 Suppose that for each $n$ every finite list of requests is met by
 some $s_{nm}$.
 
@@ -97,9 +97,9 @@ each such coordinate eventually avoids $o$. Thin so the $n_r$
 increase strictly and the $G_r$ are disjoint, which is possible
 since the union of finitely many earlier $G_r$ lies in finitely
 many rows. With the new indexing set
-\[
+$$
  P_{aj}=\bigcup_t G_{\langle a,t\rangle}.
-\]
+$$
 These supports are disjoint, row-finite and meet each earlier support
 finitely. Every coordinate eventually lies within the cutoff.
 The selected candidates therefore satisfy one of the alternatives

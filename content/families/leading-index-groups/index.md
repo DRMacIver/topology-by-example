@@ -28,9 +28,9 @@ Say that $b$ is *above* $a$ when $a_{n(a,b)}<b_{n(a,b)}$. In this
 case the label of the step from $a$ to $b$ is $e(n(a,b))$.
 
 For each neighbourhood $U$ of the root $r$ in $X$, put
-\[
+$$
  N(a,U)=\{a\}\cup\{b:b\text{ is above }a,\ e(n(a,b))\in U\}.
-\]
+$$
 Use these sets as a neighbourhood base at $a$. Intersecting two of
 them amounts to intersecting the permitted label sets. Also,
 $b\in N(a,U)$ implies $N(b,U)\subseteq N(a,U)$. Indeed, in two

@@ -31,10 +31,10 @@ each coordinate $(k,b)$ one of the following holds.
 
 1. $y_r(k,b)\to x(k,b)$.
 2. $y_r(k,b)\ne o$ for all sufficiently large $r$, and for each $a\ge b$
-   \[
+   $$
     y_{\langle a,t\rangle}(k,b)\longrightarrow x(k,b)
     \qquad (t\to\infty).
-   \]
+   $$
 
 ## Proof
 

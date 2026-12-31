@@ -20,6 +20,11 @@ Each row belongs to $\mathcal I$. Every sequence eligible for $P$
 admits a $P$-amalgamation in $\mathcal I$, while the rows admit no
 $Q$-amalgamation there. These conditions ignore convergence.
 
+In the named cases the tests specify both the ideal and the pair
+$(P,Q)$. Using the ultrafilter for both tests goes with
+$(\alpha_{1.5},\alpha_1)$. Using it only within rows goes with
+$(\alpha_2,\alpha_{1.5})$.
+
 Choose a family $(B_\xi)_{\xi<\mathfrak c}$ of subsets of $D$, allowing
 empty blocks. Call a set *admissible at* $x$ if it meets each block
 missing $x$ in a finite set. Require the following conditions.

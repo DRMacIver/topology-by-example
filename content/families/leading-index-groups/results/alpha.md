@@ -17,9 +17,9 @@ $X$ does.
 For each $a\in G$ use the continuous map $f_a:G\to X$ that reads the
 label of steps above $a$ and gives $r$ elsewhere, as in the
 [embedding proof](embedding.md). Then
-\[
+$$
  N(a,U)=N(a,X)\cap f_a^{-1}(U)
-\]
+$$
 for each neighbourhood $U$ of $r$. The
 [local coordinate theorem](../../../theorems/alpha-local-coordinate.md)
 with the constant sequence $N(a,X)$ gives the implication from $X$

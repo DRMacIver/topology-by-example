@@ -70,10 +70,10 @@ finite feasibility hypothesis for the final supports. At their stage
 the hypothesis held, so we selected $y_j=s_{n_j m_j}$ with $n_j$
 strictly increasing. We claim that every product neighbourhood of
 $x$ contains
-\[
+$$
  y_{\langle a,t\rangle}\quad\text{for all but finitely many }a
  \text{ and, for each such }a,\text{ all but finitely many }t.
-\]
+$$
 
 It suffices to verify this for one coordinate, since the conclusion
 survives finite intersections. If $x_i\ne o$ the singleton requests

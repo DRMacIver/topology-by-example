@@ -22,6 +22,13 @@ Thus each row belongs to $\mathcal I$, every sequence eligible for $P$
 has a $P$-amalgamation in $\mathcal I$, and the rows have no
 $Q$-amalgamation there. These conditions ignore convergence.
 
+In the named cases the tests specify both the ideal and the pair
+$(P,Q)$. Using the ultrafilter for both tests goes with
+$(\alpha_{1.5},\alpha_1)$. Using it only within rows goes with
+$(\alpha_2,\alpha_{1.5})$. Using it only on the row indices goes
+with $(\alpha_3,\alpha_2)$. Two finiteness tests go with
+$(\alpha_4,\alpha_3)$.
+
 Choose a family $\mathcal J$ of subsets of $D$. Call a set *admissible*
 if it meets each member of $\mathcal J$ in only finitely many points.
 Require all of the following.

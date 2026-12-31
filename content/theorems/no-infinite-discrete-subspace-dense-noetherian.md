@@ -11,9 +11,9 @@ lean: TopologyByExample.Alpha.Joint.noetherian_part
 Suppose $X$ has [no infinite discrete subspace](../properties/no-infinite-discrete-subspace.md).
 Every $S\subseteq X$ has a [Noetherian](../properties/noetherian.md)
 subspace $D\subseteq S$ such that
-\[
+$$
   S\subseteq\bigcup_{y\in D}\overline{\{y\}}.
-\]
+$$
 In particular $D$ is dense in $S$.
 
 ## Proof

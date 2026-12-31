@@ -20,9 +20,9 @@ $i=(k,b)$ on side $b$. Fix a target tuple $x$ and candidates $s_{nm}$,
 $n,m\in\mathbb N$. A request at $i$ specifies a singleton in $D$ or
 a support on the opposite side. A tuple $y$ meets the request for $C$
 at $i$ if
-\[
+$$
  y_i=x_i \qquad\text{or}\qquad x_i=o\ \text{ and }\ y_i\notin C.
-\]
+$$
 Assume that for every $n$ and every finite list of requests some
 $s_{nm}$ meets them all.
 

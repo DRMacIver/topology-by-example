@@ -36,9 +36,9 @@ Let $M$ be maximal, and choose a witnessing set $T$. Thin $T$ as
 above. The resulting set $V$ still converges to all points of $M$,
 so $M\subseteq S\cap\overline V$. But $V$ also converges to every
 point of $\overline V$, hence
-\[
+$$
  S\cap\overline V=M.
-\]
+$$
 In particular, $M$ is closed in $S$, and *every* witnessing set
 has an infinite subset contained in $M$.
 
