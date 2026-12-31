@@ -3453,8 +3453,17 @@ pseudocompactness coordinate in the [wings construction](wings32.json).
 The overlap counts distinct projections of the fine outputs onto the
 coarse coordinates. In the [101-coordinate calculation](covers/orbit101.json),
 the split by the H-space property gives 300 neutral and 588 changed
-terms from 1,178 inputs. Run
-`uv run pytest -n 0 tests/test_full_cubes.py -k 'doubled_star or marked_euler_count'`
+terms from 1,178 inputs.
+
+On the [37-coordinate projection](covers/window37.json) the 770,654,208
+sets of changes give **3,082,616,832** outputs. On the
+[38-coordinate projection](covers/tight38.json) there are **4,482,859,008**,
+and on the [40-coordinate projection](covers/twin40.json) there are
+**7,210,762,240**. The 136 maximal sets of 30 coordinates are still
+certified, 68 of them containing countable tightness.
+
+Run
+`uv run pytest -n 0 tests/test_full_cubes.py -k 'doubled_star or marked_euler_count or window_exchanges'`
 to replay these calculations.
 
 This note was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under

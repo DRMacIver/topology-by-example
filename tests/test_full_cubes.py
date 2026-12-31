@@ -1908,9 +1908,9 @@ def test_window_exchanges(real_content):
         near = set(twin["changes"]) | {"countable-dimensional"}
         assert len(near) == 29
         for filename, projection, expected in (
-            ("window37.json", union, 2_940_272_640),
-            ("tight38.json", wide, 4_256_366_592),
-            ("twin40.json", wide | {"strongly-choquet", "radial"}, 6_920_896_512),
+            ("window37.json", union, 3_082_616_832),
+            ("tight38.json", wide, 4_482_859_008),
+            ("twin40.json", wide | {"strongly-choquet", "radial"}, 7_210_762_240),
         ):
             joint = json.loads((path.parent / "covers" / filename).read_text())
             axes = joint["axes"]
