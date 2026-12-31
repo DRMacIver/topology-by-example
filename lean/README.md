@@ -5532,6 +5532,12 @@ among countable Noetherian spaces. The paired labels give a Fréchet–Urysohn
 fail α₄. The convergence test and the criterion for closed blocks are in
 `Theorems/AlphaProductsNoethTransfer` and `Theorems/AlphaProductsNoethCriterion`.
 
+In `Theorems/FanTightGraphs`, pseudoradiality, unique sequential limits and
+countable fan tightness close graphs of continuous maps from first countable
+spaces. `FanTightCurves` and `CurveQuotientTests` apply this to curves in
+dimension at most one. Another test uses Gδ points in the Kolmogorov
+quotient. Both give restrictions on homotopy and integral homology.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

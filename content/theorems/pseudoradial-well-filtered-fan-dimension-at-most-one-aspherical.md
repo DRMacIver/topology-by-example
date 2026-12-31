@@ -1,0 +1,22 @@
+---
+name: 'Asphericity for coherent well-filtered $R_0$ spaces with pseudoradiality and fan tightness of dimension at most one'
+kind: implication
+hypotheses: [dim-at-most-one, r0, well-filtered, coherent, pseudoradial, countable-fan-tightness]
+conclusion: aspherical
+status: lean
+lean: TopologyByExample.CurveQuotientTests.filtered
+lean_proof: >-
+  (@TopologyByExample.CurveQuotientTests.filtered X t h1 h2 h3 h4 h5 h6).1
+---
+## Statement
+
+Let $X$ be [coherent](../properties/coherent.md),
+[well-filtered](../properties/well-filtered.md),
+[$R_0$](../properties/r0.md) and [pseudoradial](../properties/pseudoradial.md)
+with [countable fan tightness](../properties/countable-fan-tightness.md).
+Suppose $X$ has [dimension at most one](../properties/dim-at-most-one.md).
+Then $X$ is [aspherical](../properties/aspherical.md).
+
+## Proof
+
+Apply the [fan tightness test on the quotient](well-filtered-fan-tightness-curve-test.md). $\blacksquare$
