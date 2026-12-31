@@ -29,8 +29,8 @@ open scoped unitInterval
 variable {X Y : Type*} [TopologicalSpace X] [MetricSpace Y]
   {u : X → Y} {y : Y}
 
-/-- Off one exceptional fibre a continuous map out of ω₁ eventually factors
-through a single metrizable fibre. -/
+/-- If all fibres of `u` over points other than `y` are metrizable, a continuous map out
+of ω₁ is eventually constant or eventually lies in the fibre over `y`. -/
 theorem dichotomy (hu : Continuous u)
     (hm : ∀ z ≠ y, MetrizableSpace {p | u p = z}) (f : OmegaOne → X) (hf : Continuous f) :
     ∃ a, ∀ b ≥ a, f b = f a ∨ (u (f b) = y ∧ u (f a) = y) := by

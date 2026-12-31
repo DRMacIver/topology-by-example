@@ -6694,6 +6694,13 @@ sequences in its complement and study self-maps of connected spaces.
   into a Σ-product. `GroupPoints`, `GroupOrbits` and `GroupUnit` in the same directory
   use it to get points of countable character, first countability and H-space structures
   in subspaces of W-groups.
+- `Theorems/OrdinalHomotopies` shows that a homotopy of an injection of ω₁ is constant in
+  time on a tail when maps from ω₁ are eventually constant or eventually lie in a closed
+  totally disconnected set. `Theorems/OrdinalFibres` deduces that such injections are not
+  null-homotopic when a map to a metric space has one totally disconnected fibre and
+  metrizable fibres otherwise.
+- `Theorems/DispersionLevels` finds a countable dispersion set from a continuous real
+  function with a dense set of countable levels.
 - `Theorems/LongRayProjection` shows that projection off a long ray factor is bijective on
   integral and rational homology but has no homotopy left inverse.
   `Spaces/LongRaySphere` gives half-space charts on the product of the three-sphere

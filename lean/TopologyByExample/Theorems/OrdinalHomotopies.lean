@@ -37,8 +37,8 @@ private theorem equalizer {f g : P → X} (hf : Continuous f) (hg : Continuous g
 
 variable [LocallyConnectedSpace P] [PreconnectedSpace P]
 
-/-- Two paths that only differ inside a totally disconnected set must be
-constant if they differ at a single point. -/
+/-- Two maps from a connected, locally connected space that only
+differ inside a totally disconnected set must be constant if they differ at a single point. -/
 theorem fixed_pair {F : Set X} (hF : IsTotallyDisconnected F)
     {f g : P → X} (hf : Continuous f) (hg : Continuous g)
     (hp : ∀ t, f t = g t ∨ (f t ∈ F ∧ g t ∈ F))

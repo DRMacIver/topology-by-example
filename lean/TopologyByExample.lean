@@ -6500,6 +6500,7 @@ public import TopologyByExample.Theorems.StabilizerTransfers
 public import TopologyByExample.Theorems.AlphaSelection
 public import TopologyByExample.Theorems.FilteredCompactSequences
 public import TopologyByExample.Theorems.CompactDispersionPieces
+public import TopologyByExample.Theorems.DispersionLevels
 public import TopologyByExample.Theorems.DispersionLightDimension
 public import TopologyByExample.Theorems.DispersionLightFactor
 public import TopologyByExample.Theorems.DispersionLightHomology
@@ -9342,9 +9343,11 @@ public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.OrdinalClosure
 public import TopologyByExample.Theorems.OrdinalCovering
 public import TopologyByExample.Theorems.OrdinalExamples
+public import TopologyByExample.Theorems.OrdinalFibres
 public import TopologyByExample.Theorems.OrdinalFirstCountable
 public import TopologyByExample.Theorems.OrdinalGap
 public import TopologyByExample.Theorems.OrdinalHomeomorphismGroup
+public import TopologyByExample.Theorems.OrdinalHomotopies
 public import TopologyByExample.Theorems.OrdinalLadderDiscrete
 public import TopologyByExample.Theorems.OrdinalProfiles
 public import TopologyByExample.Theorems.OrdinalRank

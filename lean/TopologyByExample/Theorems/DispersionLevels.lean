@@ -26,8 +26,9 @@ noncomputable section
 
 variable {X : Type*} [TopologicalSpace X] {h : X → ℝ}
 
-/-- Countably many exceptional levels may themselves need countable
-dispersion sets. Only a dense set of levels must be countable. -/
+/-- A space has a countable dispersion set if a continuous real function on it has a dense
+set of countable levels, and all but countably many levels are totally disconnected while
+the others have countable dispersion sets. -/
 theorem from_levels (hh : Continuous h) (hc : Dense {r | {x | h x = r}.Countable})
     {E : Set ℝ} (he : E.Countable)
     (ht : ∀ r ∉ E, IsTotallyDisconnected {x | h x = r})
