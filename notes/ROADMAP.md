@@ -36,7 +36,7 @@ The first two items below are proved. The third is open.
 3. **Searching for forcing models.** The [constructor search](forcing/boolean/search.md) records ground
    hypotheses, witnesses, preservation, limit arguments and available density and symmetry results.
    [Coverage](../lean/TopologyByExample/Forcing/UniverseSpectrum/Search/Coverage.lean) proves that the search
-   finds every matching profile among the 101. With the usual Cohen constructor hidden, Lean checks a
+   from GCH and a binary Souslin tree finds every matching profile among the 101. With the usual Cohen constructor hidden, Lean checks a
    [four-step reconstruction](../lean/TopologyByExample/Forcing/UniverseSpectrum/Search/Random.lean).
    The [test for names](../lean/TopologyByExample/Forcing/UniverseSpectrum/Search/Named.lean) uses dense
    homogeneity to restrict the profiles and a joint Boolean meet to keep the requests on one run.

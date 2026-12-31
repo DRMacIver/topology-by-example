@@ -34,7 +34,8 @@ inductive Stage where
   | initial
   /-- CH, diamond and `2^ℵ₁ > ℵ₂`. -/
   | power
-  /-- An extension by Cohen reals retaining the old labels and a tree. -/
+  /-- GCH and a tree, with the data of a Cohen preparation: a smaller model of CH, its reals
+  as labels and `ℵ₁` reals escaping its codes. The generic filter is not retained. -/
   | prepared
   /-- A profile without uncountable Q-sets and with `𝔠 = ℵ₂ < 2^ℵ₁`. -/
   | raised (cell : Pattern) (sh : Bool)
@@ -93,7 +94,8 @@ structure Entry where
   limits : String
   /-- Dense sets or bounds on the presentation. -/
   density : List Lean.Name := []
-  /-- Symmetry results for the indicated order. -/
+  /-- Symmetry results for an order used in this step. For a composite step they do not concern
+  the whole order. -/
   symmetry : List Lean.Name := []
   /-- Checked Lean declaration names alongside the brief descriptions. -/
   references : References

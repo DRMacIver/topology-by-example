@@ -3,7 +3,9 @@
 The [thirteen-property classification](../universe-combinations.md) specifies which profiles occur.
 For a construction from a given ground, the next question is which forcing to use and what must
 survive until the next step. The [constructor index](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Search/Constructors.lean)
-keeps the intermediate hypotheses. A path through it comes with a proof of `CTM.Builds`.
+keeps the intermediate hypotheses. A path through it comes with a proof of `CTM.Builds`: over every
+countable transitive model of ZFC which satisfies the hypotheses of the ground, there is a recipe of
+successive strict forcing extensions, of a fixed finite length, which works for every choice of generics.
 
 ## A reconstruction
 
@@ -44,11 +46,13 @@ Use the codes in [universe-properties.yaml](../universe-properties.yaml), puttin
 negative sign. Each printed row gives the entire exact profile followed by a path. Multiple
 paths can give the same row.
 
+Every ground is a countable transitive model of ZFC with the following further hypotheses.
+
 | Ground | What is available before the first step |
 | --- | --- |
 | `common` | GCH and a binary Souslin tree |
 | `power` | CH, diamond and $2^{\aleph_1}>\aleph_2$ |
-| `prepared` | A Cohen preparation, retaining the old ground and labels with GCH and a tree |
+| `prepared` | GCH and a binary Souslin tree, with a smaller transitive model of CH having the same $\aleph_1$, its reals as labels and $\aleph_1$ reals escaping its codes, as after a Cohen preparation |
 | `diamond` | GCH and diamond, hence also the common ground hypothesis |
 
 ```sh
@@ -73,7 +77,8 @@ consume its old labels. After a step raising the continuum, the collapse needs b
 profile and the extra cardinal equality retained at that vertex.
 
 The command returns status 0 for a match, 1 for an empty search and 2 for an invalid
-query. Each JSON line contains a profile, the additional signs, and the complete sequence
+query. Lean itself also returns 1 if it cannot load the modules, for example before the build above.
+In that case there is an error message. Each JSON line contains a profile, the additional signs, and the complete sequence
 of constructor records with their Lean declaration names.
 
 [Coverage](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Search/Coverage.lean)
