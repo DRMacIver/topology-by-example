@@ -27,7 +27,8 @@ construction.
   equivalence changes presentations, and a larger ground can even have other regular opens (`Boolean/ChangeGround`).
   A bound in the ground and an existential bound in the prefix extension give a
   [two-step bound in the ground](../../../lean/TopologyByExample/Forcing/Boolean/Total/Enumeration.lean),
-  `twoStep_dense_bound_of_size`. It hides the work on definability, validity of names and choice in the ground.
+  `twoStep_dense_bound_of_size`. The [finite-support induction](rodrigues.md#how-large-a-dense-presentation-is-needed)
+  transfers this bound to the original successor orders and chooses one family of dense sets in the ground at limits.
 * **Named objects.** `Boolean/Marked` adds finitely many named objects, and maps which keep their forced identity. A
   name can persist while a statement about it changes (`Marked/Example`). `Boolean/Joint` decides signed assertions
   together at their intended vertices. Their meet must be nonzero for one witness, and the top element if it is to
@@ -104,7 +105,7 @@ return from a universe without CH has to leave the ccc posets.
 
 ## What the models use
 
-The library falls into three parts. Directories are relative to `Forcing/Boolean`.
+The following list groups the modules by their use. Directories are relative to `Forcing/Boolean`.
 
 * **Used by the models of the universe properties:** the basic files on names, evaluation, truth values, recipes,
   measure and extensions at the top level; `Elementary` (elementary submodels and generics over them); `Reading`
@@ -117,20 +118,22 @@ The library falls into three parts. Directories are relative to `Forcing/Boolean
   `Factorization/{Coordinate, Join, Reading, Refinement, Second, Split}`,
   `Joint/{Canonical, Recipe, Semantics, Strict}`, `Quotient/{CCC, Density, Extension, Generic, Separated, Witness}`,
   and the files at the top level on ideals, matrices, projections, retractions, subalgebras and Tukey maps.
+* **Used in the finite-support density bound:** `Label/Density` and the size bounds `Total/{Density, Enumeration}`.
 * **General theory without a client:** `Marked`; the rest of `ChangeGround`, `Factorization`, `Quotient`, `Algebra`
-  and `Joint`; `Embedding/{Coproduct, Factor, Product}`; `Label/{Composition, Density}`; the presentations and size
-  bounds in `Total`; `Choice`, `DenseUnion`, `FilterLimits`, `IndexedEval` and `Maximum` at the top level; and two parts
+  and `Joint`; `Embedding/{Coproduct, Factor, Product}`; `Label/Composition`; the
+  presentations in `Total`; `Choice`, `DenseUnion`, `FilterLimits`, `IndexedEval` and `Maximum` at the top level; and two parts
   of `Reading`, on codes of Borel sets with their Boolean operations and names (`BorelCode`, `BorelOps`, `BorelNames`)
   and on direct limits of coherent systems of posets of length $\omega_2$ (`DirectSystem`, `DirectLimit`). Its main
   statements are that every complete embedding of ground posets is a two-step iteration
-  (`Factorization.Factor.factorization`), associativity of quotients, `Total.Presentation.booleanPresentation`, the
-  dense bound for two-step iterations, `Embedding.Product.prod_hom_ext`, and the comparison of truth values between
-  grounds.
+  (`Factorization.Factor.factorization`), associativity of quotients, `Total.Presentation.booleanPresentation`,
+  `Embedding.Product.prod_hom_ext`, and the comparison of truth values between grounds.
 
 The capture argument for iterations is outside this directory, in
 [Iteration/Capture](../../../lean/TopologyByExample/Forcing/Iteration/Capture.lean) and
 [Iteration/CaptureFamilies](../../../lean/TopologyByExample/Forcing/Iteration/CaptureFamilies.lean), and serves the
-random and Mathias iterations. What could be done next is in the [roadmap](../../ROADMAP.md#boolean-completions).
+random and Mathias iterations. See also [how to pass a family to a later step](rodrigues.md#passing-a-family-to-a-later-step)
+and the [roadmap](../../ROADMAP.md#boolean-completions).
 
 This note was written by Codex (OpenAI’s AI model) and Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+David R. MacIver. The density and bookkeeping updates were written by Codex (OpenAI's AI model) working under the direction of
+Vinicius de Oliveira Rodrigues.
