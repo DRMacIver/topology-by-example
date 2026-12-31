@@ -16,6 +16,8 @@ so its side conditions can be closed under Boolean ultralimits. The size of
 each tag space absorbs even families of size up to the row height.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+The exact choice of family was added by Codex (OpenAI's AI model) working under the direction of
+Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -68,14 +70,22 @@ theorem small_family (B : Type u) [CompleteBooleanAlgebra B] (i : Fin 4) (k : Ta
   rw [family, ite_eq_right hi]
   exact (enumerator (Tag h) (emptyFamily h B i) k).property
 
-theorem family_covers (hB : #(RealName B) ≤ #(Tag h)) (i : Fin 4)
-    (s : Set (RealName B)) (hs : #s < h.hi i) : ∃ k, s ⊆ family h B i k := by
+/-- The first three tasks take exactly the requested family, the last takes all names. -/
+theorem family_choice (hB : #(RealName B) ≤ #(Tag h)) (i : Fin 4)
+    (s : Set (RealName B)) (hs : #s < h.hi i) :
+    ∃ k, family h B i k = if i = 3 then Set.univ else s := by
   have hsize : #{s : Set (RealName B) // #s < h.hi i} ≤ #(Tag h) := by
     rw [mk_tag h] at hB ⊢
     exact mk_families_le (uncountable_top h).le hB (h.below i).le
   obtain ⟨k, hk⟩ := enumerator_surjective (emptyFamily h B i) hsize ⟨s, hs⟩
   refine ⟨k, ?_⟩
   rw [family, hk]
+
+theorem family_covers (hB : #(RealName B) ≤ #(Tag h)) (i : Fin 4)
+    (s : Set (RealName B)) (hs : #s < h.hi i) : ∃ k, s ⊆ family h B i k := by
+  obtain ⟨k, hk⟩ := family_choice h hB i s hs
+  refine ⟨k, ?_⟩
+  rw [hk]
   split
   · exact Set.subset_univ _
   · exact Set.Subset.rfl

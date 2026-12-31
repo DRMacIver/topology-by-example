@@ -24,6 +24,11 @@ measured trees and finitely decisive orders, and the checks for model data.
   condition. `Narrow` (towers and splitting families) and `Unbounded` (unbounded families of functions) are cases of it.
   **To preserve another family with a finite support iteration**, describe it by `EventuallyHits` and prove `HitsBelow` for
   the iterands. `CountableTraces` has a class of orders to which this applies.
+  [Density](Iteration/FiniteSupport/Density.lean) gives Rodrigues's Theorem 16.4.12.
+  If an infinite ground cardinal $\kappa$ bounds the density of each iterand in every evaluation,
+  `FSFrame.dense_bound_of_size` bounds the density at $\gamma$ by $\max(\kappa,|\gamma|)$ in the ground.
+  [The proof](../../../notes/forcing/boolean/rodrigues.md#how-large-a-dense-presentation-is-needed)
+  works on the actual finite functions, with no bound on the size of the set of labels.
 - `TwoStep/`: the iteration of two posets, with names for the second.
 - `CS/`: iterations with countable support. `Recursion`, `Poset` and `Restrict` define them and compare the stages;
   `Proper` has the theorem that an iteration of proper posets is proper, whose limit step is in `LimitStep`; `KappaCC` and
@@ -34,9 +39,16 @@ measured trees and finitely decisive orders, and the checks for model data.
   properties which the poset has in all extensions. `Described` is the case to start from, see below.
 - `Support`, `Splice`: bounds on supports, and replacement of an initial part of a condition.
 - `LabelledFusion/`: limits of fusion sequences in which finitely many labels are treated at each step.
-- `Capture`, `CaptureFamilies`: small subsets, and small families of subsets, of a ground set are read in an earlier
-  extension. The size of the ground set does not matter. The argument is Theorem 16.4.10 of Vinicius de Oliveira
-  Rodrigues, *Teoria dos Conjuntos*: bound one function in the last extension.
+- `Capture` reads a small subset of an arbitrary ground set in an earlier extension by bounding one function
+  in the last extension (Theorem 16.4.10 of Vinicius de Oliveira Rodrigues, *Teoria dos Conjuntos*).
+  At length $\omega_2$, `CaptureFamilies` reads a whole family of subsets. It assumes the ground set has size
+  at most $\aleph_1$ in the ground, the family has size at most $\aleph_1$ in the extension and the first two
+  uncountable cardinals are preserved.
+  [FiniteSupport/Families](Iteration/FiniteSupport/Families.lean) and
+  [ProperIteration/Families](ProperIteration/Families.lean) pass a captured family to a later step.
+  [BoundedFamilies](Iteration/BoundedFamilies.lean) works at any cofinality given a bound on the supports.
+  For a family of names see [FamilyMemory](Cichon/Windows/FamilyMemory.lean) and
+  [FamilySlot](Cichon/Preparation/FamilySlot.lean).
 - `Maximum`: the maximum principle for properties given by a formula. If every generic extension through a condition has
   a witness, one name supplies all of them.
 - `CH`, `CHIso`, `CHRows`, `Continuum`, `PowerBounds`, `SmallFamilies`, `ValuationGraph`: the continuum hypothesis at
