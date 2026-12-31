@@ -275,6 +275,12 @@ proves its independence with a model of CH for the negative side. The topologica
 implications from these hypotheses. Four pairs of such implications are in
 `OpenProblems/Resolved/MillerSolutionsSplit`.
 
+`ReapingDichotomy` starts from a supercompact cardinal and obtains reaping and grouping together with the
+P-ideal dichotomy on every set. `Axiom` gives the forcing axiom for proper posets preserving one P-point and
+`Ground` a model of it in which the P-point has a base of size ℵ₁. `Grouping` applies the axiom to Miller forcing,
+and `Dichotomy` applies it to the totally proper order of `Order`. The certificate is in
+`Axioms/Independence/ReapingGroupingDichotomy`.
+
 ### Laver forcing
 
 `Laver/Trees` defines Laver trees and `Iteration` the countable support iteration of length ω₂.

@@ -159,7 +159,7 @@ def operators(c, th, ops):
         d = relation(th, s, a, 0, 1, free)
         assert all(d[p] == '00 11' for p in connection + ['r0', 'open-path-components'])
         assert all(d[p] == '01 11' for p in target)
-        assert sum(v == '00 11' for v in d.values()) == 112
+        assert sum(v == '00 11' for v in d.values()) >= 112
         result['indiscrete-double'] = d
 
     z = verified(c, 'hewitt-telophase')

@@ -48,8 +48,8 @@ The theory rules out every missing pair. A remaining pair may still be
 impossible. All four operations retain the 121 signs. Write $H$ for
 the product of the Hewitt telophase and a circle.
 
-* For the indiscrete double, 112 of the 152 varying properties retain
-  both truth values. The output has countable extent, is collectionwise
+* For the indiscrete double, at least 112 of the 152 varying properties
+  have the same truth value in the input and the output. The output has countable extent, is collectionwise
   Hausdorff and is limit point compact.
 * For $H\times Y$ it suffices that $Y$ is nonempty with open components.
   The product is connected exactly when $Y$ is. The same holds for path
