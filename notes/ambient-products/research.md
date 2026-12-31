@@ -105,7 +105,10 @@ checks the sentence as well as the model. The
 lets the award checker use the result. Its
 [applications](../../lean/TopologyByExample/OpenProblems/Resolved/SmallBases.lean)
 give the negative direction for TBE-OP-2547, 8057, 8164, 9001, 9485,
-9492, 11332 and 11358. All except 9485 already had the positive direction.
+9492, 11332 and 11358. All eight now have the positive direction as well.
+For [9485](../../data/open-problems/solutions/TBE-OP-9485.yaml),
+Deklan Webster's construction in the FinalRows model supplies the
+positive direction. It reached the main branch during this calculation.
 
 For 11332, the bound on regular open sets combines with a
 [short closed cover argument](../../content/theorems/continuum-partition-theta-opens.md)
@@ -285,6 +288,26 @@ number of limits with disjoint point closures. Together with the
 compact trace theorem this gives compact bounds for relatively compact
 sets in the corresponding $k$-Menger spaces.
 
+For a hereditarily separable finite-dimensional space, PFA gives a
+[criterion for countable metacompactness](../../content/theorems/pfa-separable-tests-criterion.md).
+It suffices, and is necessary, that each singleton have countably compact
+closure. Given an increasing open cover, call a set bounded if some
+member contains it. If countably many bounded closed sets do not cover
+the space, the intersection theorem gives countably many tests with
+unbounded closures. Repeatedly choosing point closures that escape
+the cover and avoid the earlier choices produces $d+2$ disjoint closed
+sets in dimension at most $d$. Their open expansions must have a common
+point by the tests, contradicting the dimension bound.
+
+Two further arguments use Hausdorff neighbourhoods. Almost hereditary
+Lindelöfness gives [a countable intersection isolating each point](../../content/theorems/locally-hausdorff-almost-hereditarily-lindelof-imply-gdelta-points.md)
+within such a neighbourhood. Pseudoradiality gives
+[sequential compactness of compact Hausdorff images](../../content/theorems/locally-hausdorff-pseudoradial-images.md)
+in a locally Hausdorff space. This rules out a copy of $\beta\mathbb N$.
+For pseudoradial spaces the same exclusion follows from either
+[uniqueness of sequential limits](../../content/theorems/pseudoradial-us-no-beta-nat.md)
+or [finite dimension and $R_0$](../../content/theorems/pseudoradial-finite-dimensional-r0-no-beta-nat.md).
+
 ## Counting complete assignments
 
 The catalogue snapshot of the all-properties scope records
@@ -294,7 +317,9 @@ tests. Of these, the 121 signs select 343,022,031,909,038,842, about
 fixed. The comparison runs omit the continuum partition and reaping
 grouping principles to measure their contribution to the reduction.
 From the Laver calculation onwards both runs retain the Schreier
-principles and their checked model.
+principles and their checked model. The series ends at `85cb79f555`,
+before integrating changes from the main branch, so that unrelated
+changes to the catalogue do not enter the comparison.
 
 | Revision and scope | Surviving candidates | Cumulative exclusions | Fraction excluded |
 | --- | ---: | ---: | ---: |
@@ -321,6 +346,8 @@ principles and their checked model.
 | `dced858201` | 230,013,407,596,028,302 | 113,008,624,313,010,540 | 32.9450% |
 | `900313ba11` | 228,004,664,249,617,766 | 115,017,367,659,421,076 | 33.5306% |
 | `cfda5899e4` | 225,694,076,528,719,132 | 117,327,955,380,319,710 | 34.2042% |
+| `ad63afabbe` | 223,728,282,307,503,864 | 119,293,749,601,534,978 | 34.7773% |
+| `85cb79f555` | 222,434,428,778,977,144 | 120,587,603,130,061,698 | 35.1545% |
 
 For each revision, run the current [counting program](count.py) with
 the repository root of that revision as the working directory. Keep
@@ -353,15 +380,14 @@ it splits the result into disjoint cases, counts each projected formula
 and adds the counts. Sampling helps choose the next proof to attempt.
 It plays no part in this total.
 
-The starting snapshot credits 804,750,946,729 complete profiles to the
-conditional lower bound across all properties. The precise number of
-these in the ambient region is unnecessary for a conservative comparison.
-If $N$ is the initial count, $E$ the exclusions and $L$ that global
-credit, at worst every one of the $L$ profiles occurs in the excluded
-part. The proportion removed from the gap after accounting for that
-credit is at least $(E-L)/(N-L)$. The total credit is under 0.00024%
-of the original region. This calculation uses the recorded lower bound
-and makes no assumption about the number of undiscovered witnesses.
+The starting snapshot records a conditional lower bound of
+804,750,946,729 profiles globally. This is a separate statistic.
+A profile witnessed in one model can fail the test in another, and the
+lower bound does not identify every witnessed profile in the region.
+Following the [counting conventions](../model-counting.md), the table
+reports the change in the number of candidates surviving all tests.
+It does not measure the fraction of genuinely unwitnessed profiles
+resolved. No partial witness contributes to the exclusions.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
