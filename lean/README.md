@@ -5628,6 +5628,12 @@ weak bases and condensation points. They also show that scattered
 symmetrizable spaces are σ-closed-discrete and give first countability
 tests for weak bases in the presence of fan tightness or α₄.
 
+The modules `Theorems/ClosedPointSequentialCore` and
+`Theorems/ClosedPointFocalCovers` use the closed-point retraction.
+Sequentiality can turn core compactness into compact neighbourhood
+closures. Strong zero-dimensionality with open components gives
+a disjoint refinement by the fibres.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

@@ -7320,6 +7320,8 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.ClosedPointSequentialCore
+public import TopologyByExample.Theorems.ClosedPointFocalCovers
 public import TopologyByExample.Theorems.AlphaCondensationHalf
 public import TopologyByExample.Theorems.AlphaCondensationNormal
 public import TopologyByExample.Theorems.AlphaCondensationScattered
