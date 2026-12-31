@@ -1,0 +1,146 @@
+\chapter{Interlude III: Colour Graphs, Finite Rows, Boolean \texorpdfstring{$\gamma$}{gamma}-Spaces, and Toronto}
+\label{ch:interlude-graphs}
+
+Three shorter bodies of theory and one sharp $T_0/T_1$ classification round
+out our tour. Each solves a deceptively elementary structural question and
+produces a signature $T_0$ or Hausdorff space with arresting behaviour.
+(Sections~\ref{sec:colour-graphs} and~\ref{sec:finite-rows} summarise staged
+parallel constructions at survey level, while Sections~\ref{sec:boolean-gamma}
+and~\ref{sec:toronto} present settled classifications~\cite{tkachuk-2011-cp-theory-vol1}.)
+
+\section{Dense Colour Graphs Over Baire \texorpdfstring{$P$}{P}-Spaces}
+\label{sec:colour-graphs}
+
+Can a completely normal Hausdorff space have \emph{all countable subsets
+closed} (so no nonempty compact set has countable character) while possessing
+two disjoint zero sets that cannot be separated by any clopen set---all in
+$\ZFC$?
+
+Construct a transfinite refinement of a Baire $P$-space equipped with clopen
+cuts preserving dense ``interval colours'', and take the resulting \emph{dense
+colour graph} in $\ZFC$:
+\begin{itemize}
+  \item Every countable subset is closed (hence nonempty compact sets lack
+    countable outer neighbourhood character and no singleton is $G_\delta$), yet
+    the graph is completely normal Hausdorff ($T_5$), \emph{completely Baire}
+    (every closed subspace is Baire), strongly Choquet, totally separated, and
+    \emph{$\omega$-resolvable} (partitionable into $\omega$ pairwise disjoint
+    dense subsets) of size $\cont$.
+  \item It is hereditarily paracompact and hereditarily a \emph{$D$-space}
+    in the sense of van Douwen (every neighbourhood assignment $x \mapsto U_x$
+    admits a closed discrete subset $D$ with $\bigcup_{d \in D} U_d = X$), with
+    covering dimension exactly~$1$ (its preimages over the rational and
+    irrational colour fibres are both ultraparacompact, trapping $\dim \le 1$,
+    while endpoint fibres prevent $\dim = 0$ and give two disjoint
+    \emph{zero sets} $f^{-1}(0), g^{-1}(0)$ of continuous real functions with
+    no clopen separator!). Yet it fails strong paracompactness and fails
+    monotone normality.
+  \item \textbf{Topological factor recovery:} Local factorisation through the
+    colour space and clopen-set tests recover both underlying factors from the
+    graph topology alone; for the interval-coloured graph, continuous open
+    maps detect the union of the endpoint fibres intrinsically as a nowhere-dense
+    invariant set, showing that the graph fails to have open homeomorphism
+    orbits.
+\end{itemize}
+
+\section{Finite-Row Complements}
+\label{sec:finite-rows}
+
+Partition a set $X$ into rows $(R_i)_{i \in I}$ and declare a nonempty subset
+to be open precisely when it contains all but finitely many entire rows
+$R_i$. This brutally simple $T_1$ topology supports an exact, complete
+classification of covering, network, and homotopy-retract invariants solely in
+terms of row cardinalities:
+\begin{enumerate}
+  \item Every compact subset of $X$ meets each row finitely. Consequently,
+    $X$ is $k$-Lindel{\"o}f iff every row is countable and at most countably
+    many rows are infinite; $X$ is $k$-Menger (and then hemicompact) iff only
+    finitely many rows are infinite; and $X$ has a countable network iff every
+    row is countable and at most $\cont$ rows are occupied.
+  \item Whenever infinitely many rows are occupied, a subset $A \subseteq X$
+    with $|A| \ge 2$ is a retract of $X$ iff $A$ meets as many rows as $X$.
+    When at least $\cont$ rows are occupied, every continuous self-map fixing
+    $A$ pointwise is homotopic to the identity relative to $A$, so every
+    retract is a \emph{strong deformation retract}!
+  \item \textbf{Headline instance:} Choosing countably infinite rows indexed
+    by $\R$ gives a $\sigma$-compact, $T_1$, strategically Rothberger,
+    strongly Choquet $W$-space with a countable network that nonetheless fails
+    $k$-Lindel{\"o}fness, has pointed contractions at every point, admits a
+    compact dense strong deformation retract, and joins any two distinct
+    points by an injective path while containing no embedded arcs!
+\end{enumerate}
+
+\section{Boolean Function Spaces and Algebraic \texorpdfstring{$\gamma$}{gamma}-Permanence}
+\label{sec:boolean-gamma}
+
+In $C_p$-theory~\cite{tkachuk-2011-cp-theory-vol1}, one equips the set
+$C_p(X, Y)$ of continuous maps $X \to Y$ with the \emph{topology of pointwise
+convergence} (the subspace topology inherited from $Y^X$). The classical
+Gerlits--Nagy and Pytkeev theorems identify sequentiality, the
+Fr{\'e}chet--Urysohn property, the \emph{strict Fr{\'e}chet--Urysohn}
+property (whenever $f \in \bigcap_{n \in \N} \cl{A_n}$, some selection
+$f_n \in A_n$ converges to $f$), and the \emph{$\gamma$-property} of $X$
+(every $\omega$-cover admits a countable subcover $(U_n)$ such that every point
+of $X$ lies in all but finitely many $U_n$) for the real-valued function
+space $C_p(X, \R)$ on Tychonoff $X$. When $\R$ is replaced by the discrete
+two-point space $\mathbf{2} = \{0, 1\}$, convex combinations vanish, prompting
+Tkachuk and Gabriyelyan--Osipov to ask whether sequentiality (or the $k$-space
+property) of $C_p(X, \mathbf{2})$ still forces Fr{\'e}chet--Urysohn or
+sequentiality of $C_p(X, \mathbf{2})^{\N}$.
+
+\begin{theorem}[Boolean sequential collapse and algebraic $\gamma$-permanence]
+\begin{enumerate}
+  \item For \emph{any} topological space $X$ (no separation assumptions), if
+    $C_p(X, Y)$ is sequential for even a single nontrivial $T_1$ space $Y$,
+    then the clopen reflection $X_c$ (whose topology is generated by clopen
+    subsets of $X$) has the Gerlits--Nagy $\gamma$-property. Consequently,
+    $C_p(X, \mathbf{2})$, every countable power $C_p(X, \mathbf{2})^{\N}$, and
+    $\prod_{i \in I} C_p(X, Z_i)$ for any countable family of developable
+    spaces $Z_i$ are \emph{strictly Fr{\'e}chet--Urysohn} whenever $X$ or
+    every $Z_i$ is zero-dimensional. (No uncountable power is countably tight,
+    and on an uncountable discrete space $D$, $C_p(D, \mathbf{2}) = \mathbf{2}^D$
+    is compact Hausdorff without countable tightness, refuting the $k$-space
+    analogue.)
+  \item \textbf{Permanence under algebraic generation:} Without any separation
+    axioms, if $X$ has the $\gamma$-property, $f \colon X \to W$ is
+    continuous, and $(b_i)_{i \in \N}$ is a countable family of continuous
+    binary operations generating $W$ from $f(X)$, then $W$ also has the
+    $\gamma$-property. In particular, every subgroup $H$ of a topological
+    group generated by a $\gamma$-subspace inherits the $\gamma$-property.
+\end{enumerate}
+\end{theorem}
+
+\section{\texorpdfstring{$T_0$ and $T_1$}{T0 and T1} Toronto Spaces and Weak Quasi-Minimality}
+\label{sec:toronto}
+
+An infinite space $X$ is a \emph{Toronto space} (strongly quasi-minimal) if
+every full-sized subspace $A \subseteq X$ ($|A| = |X|$) is homeomorphic to $X$,
+and \emph{weakly quasi-minimal} if every full-sized subspace merely contains an
+embedded copy of $X$. While Stepr\=ans's problem for uncountable Hausdorff
+Toronto spaces~\cite{van-mill-reed-1990-open-problems} remains famously delicate,
+the $T_0 \setminus T_1$ classification is completely rigid, and singular
+cardinals separate weak quasi-minimality from Toronto cleanly inside $T_1$:
+
+\begin{theorem}[Strictly $T_0$ classification and singular-cardinal separation]
+\begin{enumerate}
+  \item Among countably infinite $T_0$ spaces, weak quasi-minimality coincides
+    with the Toronto property and realises exactly four homeomorphism types:
+    the discrete, cofinite, upper-ray, and lower-ray topologies on $\omega$
+    (plus the simultaneous selection property that any sequence of topologies
+    on an infinite set shares a tail-Toronto sequence).
+  \item At every infinite cardinal $\kappa$, there are \emph{exactly two}
+    $T_0$, non-$T_1$ Toronto spaces of size $\kappa$: the upper topology and
+    the lower topology on the initial ordinal $\kappa$. (An embedding-invariant
+    graph lemma on comparability/incomparability linearises the specialisation
+    order, and passing to successor ordinals settles the upper topology at
+    limit ordinals.)
+  \item For every singular cardinal $\kappa$, there exists a weakly
+    quasi-minimal $T_1$ space of cardinality $\kappa$ that is not Toronto:
+    partition $\kappa$ into $\cf(\kappa) < \kappa$ infinite blocks and give
+    each block the cofinite topology as a topological sum! Any full-sized
+    subspace $A$ hits $\cf(\kappa)$ blocks in arbitrarily large sizes below
+    $\kappa$, allowing a block-by-block transfinite embedding; yet deleting all
+    but one point of a single block leaves a space of cardinality $\kappa$
+    with an isolated point.
+\end{enumerate}
+\end{theorem}

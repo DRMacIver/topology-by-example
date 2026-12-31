@@ -1,0 +1,96 @@
+\documentclass[10pt,oneside,openany]{memoir}
+
+\input{generated/meta}
+\input{../../preamble}
+
+\newcommand{\Homeo}{\operatorname{Homeo}}
+\newcommand{\LCmap}{\operatorname{LC}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Core}{\operatorname{Core}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Sierp}{\mathbb{S}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\down}{\mathord{\downarrow}}
+\newcommand{\llopen}{\ll}
+\newcommand{\Mobione}{\mathrm{MOBI}_1}
+\newcommand{\Mobitwo}{\mathrm{MOBI}_2}
+\newcommand{\Ffin}{\mathcal{F}_-}
+
+\begin{document}
+
+% ============================================================================
+% FRONT MATTER
+% ============================================================================
+\frontmatter
+
+\begin{titlingpage}
+\thispagestyle{empty}
+\vspace*{2.2cm}
+\begin{center}
+  {\sffamily\large\color{amber} \MonographSeriesHeader}\\[0.6cm]
+  {\Huge\bfseries \MonographTitle}\\[0.35cm]
+  {\sffamily\small\color{linknavy} (Experimental Working Title)}\\[0.7cm]
+  {\Large\itshape \MonographSubtitle}\\[2.0cm]
+  \rule{0.45\textwidth}{0.6pt}\\[1.0cm]
+  {\large An AI-Generated Work-in-Progress Mathematical Monograph\\
+   Produced under the Direction and Planning of David R.\ MacIver}\\[0.5cm]
+  {\normalsize Drawing on Formalisations and Research in \emph{Topology by Example}}\\[3.0cm]
+  {\small\sffamily Version \MonographVersion\ \textbullet\ \MonographDate}
+\end{center}
+\vfill
+\end{titlingpage}
+
+% Colophon, WIP Notice, Versioning & AI Authorship Disclosure
+\clearpage
+\thispagestyle{empty}
+\vspace*{\fill}
+\noindent\textbf{Colophon, Work-in-Progress Status, Copyright, and Authorship Disclosure}\\[0.6em]
+\noindent\textbf{Work-in-Progress Status.} \emph{\MonographFullTitle}, Version~\MonographVersion\ (\MonographDate), is an \emph{unnumbered experimental work-in-progress monograph}. Unlike numbered volumes in the \emph{Topology by Example} series, a WIP monograph carries no stability promise: its working title, selection of topics, chapter boundaries, and level of detail are intended to evolve as an experimental synthesis of emergent $\Tzero$ theories and constructions across the repository.\\[0.8em]
+\noindent\textbf{Scope Conventions.} Two deliberate exclusions shape this first draft: every featured construction and example satisfies at least the Kolmogorov separation axiom ($\Tzero$), ruling out trivial indiscrete degeneracies and non-$\Tzero$ partition tricks; and comparative independence across forcing universes is omitted, as that material belongs to \emph{Set-Theoretic Universes for Topology}. Chapters~10 and~11 in Part~IV additionally survey theorem-and-example families from recent and staged parallel developments, marked honestly at survey depth where full proof arguments await later integration.\\[0.8em]
+\noindent\textbf{Versioning.} Versions follow Semantic Versioning (\texttt{MAJOR.MINOR.PATCH}), with \texttt{0.x.y} designating early drafts under active revision. Suggested citation: \emph{\MonographFullTitle}, Version~\MonographVersion, \MonographDate.\\[0.8em]
+\noindent\textbf{Copyright and Licence.} Copyright \copyright\ \MonographYear\ David R.\ MacIver. The text of this monograph is released under the Creative Commons Attribution 4.0 International Licence (CC~BY~4.0). Accompanying scripts and data in the \emph{Topology by Example} repository are released under the Apache~2.0 licence (with third-party sources attributed as documented in the repository).\\[0.8em]
+\noindent\textbf{AI Authorship.} This monograph has no human author. Its first-draft prose, organisation, and selection were written by Antigravity (Google's AI model) working under the direction and planning of David R.\ MacIver, synthesising results produced by AI systems (Claude, Codex, and Gemini/Antigravity) under his direction.\\[0.8em]
+\noindent\textbf{Repository.} Source files, formalisations, and the interactive web companion live at \url{https://github.com/DRMacIver/topology-by-example}.
+\clearpage
+
+\input{chapters/00_preface}
+
+\tableofcontents*
+
+% ============================================================================
+% MAIN MATTER
+% ============================================================================
+\mainmatter
+
+\input{chapters/01_overview}
+
+\part{One-Dimensionality, Coarsenings, and Universal Cubes}
+\label{part:one-dim-coarsenings}
+\input{chapters/02_one_dim_nonhausdorff}
+\input{chapters/03_coarsenings_and_graphs}
+\input{chapters/04_interlude_babel}
+
+\part{Core-Compactness, Sobriety, Covering Games, and Factorization}
+\label{part:completeness-games}
+\input{chapters/05_core_compact_sobriety}
+\input{chapters/06_covering_games}
+\input{chapters/07_interlude_mobi}
+
+\part{Symmetries, Rigid Continua, and Finite Homotopy Skeletons}
+\label{part:rigidity-models}
+\input{chapters/08_homeo_rigidity}
+\input{chapters/09_artinian_finite_models}
+
+\part{Ultrafilter Refinements, Colour Graphs, and Function Spaces}
+\label{part:refinements-interludes}
+\input{chapters/10_ultrafilters_and_refinements}
+\input{chapters/11_interlude_graphs_and_rows}
+
+% ============================================================================
+% BACK MATTER
+% ============================================================================
+\backmatter
+\bibliographystyle{plain}
+\bibliography{generated/references,extra_refs}
+
+\end{document}

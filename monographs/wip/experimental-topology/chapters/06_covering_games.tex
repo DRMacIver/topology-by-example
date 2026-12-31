@@ -1,0 +1,189 @@
+\chapter{Upper-Vietoris Point Games and Observation-Rule Algebra}
+\label{ch:covering-games}
+
+Topological covering games---Menger, Rothberger, and their $\omega$-cover and
+$k$-cover variants~\cite{tsaban-2011-selection-survey,tsaban-2017-selection}---measure
+how tightly open covers can be shrunk over $\omega$ rounds. Think of the
+contrast between a \emph{selection principle} and a \emph{game} like this: in
+the \emph{Menger property} (resp.\ \emph{Rothberger property}), an entire
+infinite sequence of open covers $\mathcal{U}_0, \mathcal{U}_1, \dots$ is
+laid face-up on the table in advance, and you must pick a finite subfamily
+(resp.\ a single open set) from each $\mathcal{U}_n$ so that the chosen sets
+cover $X$. In the corresponding \emph{game}, an adversary (Player~I) reveals
+only one open cover $\mathcal{U}_n$ at each round~$n$, watching your earlier
+choices before deciding what cover to offer next!
+
+Usually, covering games are analysed family by family, with separate proofs
+for points, finite targets, and compact targets, and with little systematic
+machinery for what happens when Player~II can remember only a sparse subset
+of past turns. A surprisingly simple functor---translating a target collection
+$\mathcal{T}(X)$ into a topological space under the upper Vietoris
+topology---reduces target-cover games to ordinary point games and exposes a
+clean algebra across disjoint sums, Cartesian products, and observation
+schedules.
+
+\section{The Upper-Vietoris Reduction and Sum--Product Equivalence}
+
+Fix a topological space $X$ and a target family $\mathcal{T}(X) \subseteq
+\pow{X}$, namely one of:
+\begin{itemize}
+  \item singletons (ordinary open covers),
+  \item finite subsets ($\omega$-covers: proper open sets, every finite subset
+    of $X$ lies in one member), or
+  \item compact subsets ($k$-covers: proper open sets, every compact subset of
+    $X$ lies in one member).
+\end{itemize}
+Equip $\mathcal{T}(X)$ with the \emph{upper Vietoris topology}, whose basic
+open sets are $\Box U = \{K \in \mathcal{T}(X) : K \subseteq U\}$ for open
+$U \subseteq X$. A $\mathcal{T}$-cover of $X$ is literally an open cover of
+the space $\mathcal{T}(X)$ by basic boxes $\Box U$, and for finite or compact
+targets, splitting targets across disjoint summands yields an exact
+homeomorphism
+\[
+  \mathcal{T}(X \sqcup Y) \cong \mathcal{T}(X) \times \mathcal{T}(Y),
+\]
+while the continuous rectangle map $(K, L) \mapsto K \times L$ (by the
+generalised tube lemma) and coordinate projections pass between
+$\mathcal{T}(X) \times \mathcal{T}(Y)$ and $\mathcal{T}(X \times Y)$.
+
+An \emph{observation rule} is a map $H \colon \N \to \pow{\N}$ with
+$n \in H(n)$ specifying which earlier innings' covers Player~II may consult at
+turn~$n$ ($H(n) = \{0,\dots,n\}$ is full history; $H(n) = \{n\}$ is a
+\emph{Markov} strategy; $H(n) = \{n-1, n\}$ is \emph{$2$-Markov}). Let
+$r \in \{1, \mathrm{fin}, \mathrm{ct}\}$ specify single, finite, or countable
+selections per inning, writing $G_r^H(\mathcal{A})$ for the corresponding
+game and $S_1(\mathcal{A})$ for the non-interactive single-selection principle.
+
+\begin{theorem}[Single-choice equivalence and sum--product symmetry]
+\label{thm:upper-vietoris-games}
+\begin{enumerate}
+  \item \textbf{Single-choice collapse:} For any space $X$ and any target
+    family $\mathcal{T}(X)$ (or intersection-closed family of filters), Player~II
+    has a full-history winning strategy in $G_1(\mathcal{A})$ if and only if
+    $S_1(\mathcal{A})$ holds and Player~II has a full-history winning strategy
+    in $G_{\mathrm{fin}}(\mathcal{A})$. In particular, a space is
+    strategically Rothberger iff it is Rothberger and strategically Menger
+    (and likewise for $\omega$- and $k$-covers).
+  \item \textbf{Sum--product equivalence:} For finite or compact targets, any
+    observation rule $H$, and any response size $r \in \{1, \mathrm{fin},
+    \mathrm{ct}\}$, when $X$ and $Y$ are nonempty, Player~II has a winning
+    $H$-strategy on $X \sqcup Y$ if and only if she has one on $X \times Y$.
+  \item \textbf{Markov and full-history factors:} If Player~II has a Markov
+    winning strategy of size $r \in \{1, \mathrm{fin}\}$ on $Y$ for finite or
+    compact targets (for example $Y = [0,1]$ in $\omega$-games or hemicompact
+    $Y$ in $k$-games), then $X \sqcup Y$ has the exact same winning rules of
+    size $r$ as $X$ alone, and every winning rule on $X$ transfers to
+    $X \times Y$. If Player~II has a full-history winning strategy of size
+    $r \in \{1, \mathrm{fin}\}$ on $X$, multiplying or summing with $Y$
+    preserves every winning observation rule of $Y$.
+\end{enumerate}
+\end{theorem}
+
+To prove~(1) without losing track of multi-member finite plans, Player~II
+stops trying to collect the planned finite response $H(C)$ of a single fixed
+offer $C$; instead, across finitely many single-choice innings she accumulates
+enough choices to cover $H(C)$ for \emph{some} legal offer $C$ (which need
+never be offered). If she could not force that in finitely many steps, the
+positions failing completion would define an adaptive strategy for Player~I,
+against which $S_1(\mathcal{A})$ produces a single-choice run whose range
+yields a legal offer $C$ already swallowed by an initial finite segment.
+Warning: part~(1) can fail when both strategies are constrained to be Markov,
+as already witnessed on the uncountable Fort space!
+
+\section{Memory Schedules on the Fortissimo Space and Cylinder}
+
+Let $L = \omega_1 \cup \{\infty\}$ be the Fortissimo space (countable ordinals
+isolated, neighbourhoods of $\infty$ cocountable). Asking whether every
+winning Menger strategy can be compressed to $2$-Markov memory~\cite{pearl-2007-open-problems-ii}
+receives a dramatic negative answer on $L^2$---accompanied by an equally
+dramatic reversal when the two visible covers are allowed to be nonconsecutive.
+
+\begin{theorem}[Consecutive vs.\ nonconsecutive two-cover memory]
+\label{thm:fortissimo-memory}
+\begin{enumerate}
+  \item On $L$, Player~II has a $2$-Markov winning strategy in the Menger game,
+    yet any finite-choice win under an eventually forgetting schedule must
+    select unboundedly many sets (on any $T_1$ space, bounded response sizes
+    under an eventually forgetting rule force countability).
+  \item On $L^d$ ($d \ge 2$), Player~II has \emph{no} winning Menger strategy
+    under any schedule that eventually forgets each cover (a finite-block
+    regrouping lemma reduces any eventually forgetting schedule to $2$-Markov,
+    which is defeated by alternating partitions at thresholds
+    $i < \alpha_k < j < \beta_k$).
+  \item \textbf{Nonconsecutive pairing reverses the answer:} Let
+    $\langle \cdot, \cdot \rangle \colon \N \times \N \to \N$ be a bijection
+    with $\langle i, j \rangle \ge i$, and let $S(\langle i, j \rangle) =
+    \{i, \langle i, j \rangle\}$. Allowing Player~II to inspect only the
+    current cover and the scheduled past cover $i$, she wins the single-choice
+    Rothberger, $\omega$-Rothberger, and $k$-Rothberger games on every finite
+    power $L^d$!
+  \item \textbf{Three regimes on one cylinder:} On $L \times [0,1]$, point
+    targets succeed with $2$-Markov Menger (no Markov win; no Rothberger
+    win), finite targets succeed with pairing-$S$ Menger (no eventually
+    forgetting Menger; no $\omega$-Rothberger), and compact targets succeed
+    with pairing-$S$ $k$-Rothberger (while every winning finite-choice schedule
+    must consult some fixed cover infinitely often).
+\end{enumerate}
+\end{theorem}
+
+The key behind the pairing win on $L^d$ is that every legal cover
+$\mathcal{U}$ admits a single countable ordinal threshold $a(\mathcal{U}) <
+\omega_1$ so that every target's $\infty$-replacements above $a(\mathcal{U})$
+lie inside one cover member; at appointment $\langle i, j \rangle$, Player~II
+looks back at $a(\mathcal{U}_i)$ to enumerate the $j$-th truncated finite
+target below $a(\mathcal{U}_i)$ and captures it at the current threshold.
+
+\section{Completeness Collapse and Separation-Free Countability}
+
+What forces interactive game wins automatically from mere selection
+principles? Two distinct mechanisms collapse the hierarchy cleanly:
+\begin{enumerate}
+  \item \textbf{Strong Choquet completeness:} Playing the strong Choquet game
+    with marks confined to an arbitrary subset $A \subseteq X$ against an
+    adaptive covering state machine forces a nonempty relatively open piece of
+    $A$ to fall inside the closure of a finite (or single) selection. Recall
+    that a space is \emph{scattered} (resp.\ \emph{$C$-scattered}) if every
+    nonempty closed subset has a relatively open singleton---an isolated point
+    inside that closed subset---(resp.\ a nonempty relatively open subset
+    whose closure is compact). Thus in any regular space, strongly Choquet +
+    Menger is equivalent to Lindel{\"o}f + $C$-scattered, and to strategically
+    Menger + strongly Choquet; in any countably metacompact $R_1$ space,
+    strongly Choquet + Rothberger is equivalent to Lindel{\"o}f + scattered
+    Kolmogorov quotient, and to strategically Rothberger + strongly Choquet.
+    ($T_1$ cannot replace $R_1$: an uncountable cofinite space is compact,
+    $T_1$, strongly Choquet, and strategically Rothberger without a scattered
+    quotient.)
+  \item \textbf{Local filter games for $k$-covers:} Playing the local
+    neighbourhood-filter game at $x$ against a fixed compact target $K$ collapses
+    $k$-Menger spaces to locally compact hemicompact spaces (where countably
+    many compact sets swallow all compact subsets)! Whenever every point wins
+    this local game---including every $W$-space and every space of
+    \emph{pointwise countable type} (each point lies in a compact set admitting
+    a countable outer neighbourhood base, covering every first-countable or
+    {\v{C}}ech-complete space)---the properties $k$-Menger, hemicompactness,
+    and a Markov winning strategy in the $k$-Rothberger game are all
+    equivalent. By contrast, a $T_1$ Fr{\'e}chet--Urysohn \emph{cross fan} on
+    $\N \times \R$ with two limit points achieves full-history $k$-Rothberger
+    without Markov $k$-Rothberger.
+\end{enumerate}
+
+Even with \emph{zero} separation axioms, two remarkable thresholds govern
+compact sets and strategic upgrades in Rothberger and $k$-Menger spaces:
+\begin{itemize}
+  \item In any Rothberger space where every singleton is a $G_\delta$ set (no
+    $T_2$ or regularity required), \emph{every compact subset is countable}, so
+    the space is totally path disconnected, and countable if $\sigma$-compact!
+  \item In any space with no separation axioms, every compact subset of
+    cardinality strictly below $\cont$ can be covered by a single-choice
+    sequence of open sets; hence every $k$-Rothberger space of size $< \cont$
+    is Rothberger and $\omega$-Rothberger, and below $\cont$ any strategically
+    Menger space that is countably paracompact or a collectionwise Hausdorff
+    $D$-space is strategically Rothberger.
+  \item Yet non-regularity separates $k$-Menger from $k$-Rothberger in size
+    $\cont$: equipping $[0,1]$ with the cocountable refinement $\tau_{\mathrm{cc}}$
+    (open sets $U \setminus C$, $U$ Euclidean open, $C$ countable) produces a
+    functionally Hausdorff ($T_{2.5}$), anti-compact space where Player~II
+    wins the $k$-Menger game (even though $[0,1]$ has uncountable size and
+    shrinking Euclidean covers of Lebesgue measure $< 2^{-(n+2)}$ defeat
+    $k$-Rothberger!).
+\end{itemize}
