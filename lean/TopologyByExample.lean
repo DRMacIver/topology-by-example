@@ -6481,6 +6481,9 @@ public import TopologyByExample.Theorems.CompactOpenTraces
 public import TopologyByExample.Theorems.CompactPiRegions
 public import TopologyByExample.Theorems.CompactRadialOrbits
 public import TopologyByExample.Theorems.CompactTestConstraints
+public import TopologyByExample.Theorems.CompactTestsHP
+public import TopologyByExample.Theorems.CompactTestObstruction
+public import TopologyByExample.Theorems.StronglyKCTests
 public import TopologyByExample.Theorems.CompactTestDispersion
 public import TopologyByExample.Theorems.CompactTestLayers
 public import TopologyByExample.Theorems.CompactTestSpecialisations

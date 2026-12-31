@@ -5278,6 +5278,12 @@ TBE-OP-4190. The examples labelled by increasing words and by the
 zero-labelled family give Fréchet–Urysohn groups in the last two
 gaps. The former is bisequential and answers TBE-OP-1996 in ZFC.
 
+The `Theorems/CompactTestObstruction` argument uses images of compact
+cluster sets to prove sequentiality for compactly generated Δ-spaces
+and σ-discrete spaces. `Theorems/CompactTestsHP` gives tests under
+hereditary paracompactness. `Theorems/StronglyKCTests` treats strongly KC
+$k_1$-spaces, including the pseudoradial and scattered cases.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

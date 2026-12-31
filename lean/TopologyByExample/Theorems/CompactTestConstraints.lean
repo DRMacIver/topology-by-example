@@ -31,7 +31,9 @@ open Set Topology TopologicalSpace
 
 namespace TopologyByExample.CompactRadialLayers
 
-variable {X : Type*} [TopologicalSpace X] {A : Set X}
+universe u
+
+variable {X : Type u} [TopologicalSpace X] {A : Set X}
 
 private theorem stable_countable (hcpt : CompactSetsCountable X) (ha : IsSeqClosed A) :
     StableOnCompact A := by
@@ -45,9 +47,15 @@ private theorem stable_gdelta [GDeltaSpace X] (ha : IsSeqClosed A) : StableOnCom
   have : GDeltaSpace C := GDeltaSpace.of_isInducing IsInducing.subtypeVal
   exact GDeltaSpace.hereditarilyLindelof
 
-private theorem constraints [CompactlyGeneratedSpace X] (ha : StableOnCompact A)
+/-- If closedness fails although all compact traces are compact and compact
+tests have countably compact preimages, then every countable family of opens
+meeting a certain closed set has a common point in one fixed compact trace. -/
+theorem constraints_of_compact_tests [CompactlyGeneratedSpace X]
+    (hcomp : ∀ {C : Set X}, IsCompact C → IsCompact (A ∩ C))
+    (hcc : ∀ {K : Type u} [TopologicalSpace K] [CompactSpace K] [T2Space K]
+      {f : K → X}, Continuous f → IsCountablyCompact (f ⁻¹' A))
     (hn : ¬ IsClosed A) :
-    ∃ (C D : Set X) (p : X), IsCompact C ∧ p ∈ D ∧ p ∉ A ∧
+    ∃ (C D : Set X) (p : X), IsCompact C ∧ IsClosed D ∧ p ∈ C ∧ p ∈ D ∧ p ∉ A ∧
       ∀ U : ℕ → Set X, (∀ n, IsOpen (U n)) → (∀ n, (D ∩ U n).Nonempty) →
         ∃ x ∈ A ∩ C ∩ D, ∀ n, x ∈ U n := by
   by_contra h
@@ -55,11 +63,12 @@ private theorem constraints [CompactlyGeneratedSpace X] (ha : StableOnCompact A)
   refine CompactlyGeneratedSpace.isClosed' fun K _ _ _ f hf ↦
     isClosed_of_closure_subset fun t ht ↦ ?_
   by_contra hp
-  obtain ⟨D, hd, hm, hmin⟩ := minimal_closed hf ha ht
-  refine h ⟨range f, D, f t, isCompact_range hf, mem_of_meets hf hd hm, hp, ?_⟩
+  obtain ⟨D, hd, hm, hmin⟩ := minimal_closed_of_compact_inter hf hcomp ht
+  refine h ⟨range f, D, f t, isCompact_range hf, hd, mem_range_self t,
+    mem_of_meets hf hd hm, hp, ?_⟩
   intro U ho he
   choose N hnt hnc hsub using fun n ↦ hmin (U n) (ho n) (he n)
-  obtain ⟨x, hx, hn⟩ := countable_constraints hf ha hd hm N hnt hnc
+  obtain ⟨x, hx, hn⟩ := countable_constraints_of_preimage hf (hcc hf) hd hm N hnt hnc
   exact ⟨x, ⟨⟨hx.1, image_subset_range _ _ (hn 0)⟩, hx.2⟩,
     fun n ↦ hsub n ⟨⟨hx.1, hn n⟩, hx.2⟩⟩
 
@@ -69,7 +78,9 @@ theorem sequential_of_compactCountable [CompactlyGeneratedSpace X] (hcpt : Compa
   constructor
   intro A ha
   by_contra hn
-  obtain ⟨C, D, p, hc, hp, hp', h⟩ := constraints (stable_countable hcpt ha) hn
+  have hs := stable_countable hcpt ha
+  obtain ⟨C, D, p, hc, -, -, hp, hp', h⟩ := constraints_of_compact_tests hs.compact
+    (fun hf ↦ hs.preimage_countablyCompact hf) hn
   obtain ⟨x, hx, -⟩ := h (fun _ ↦ univ) (fun _ ↦ isOpen_univ)
     (fun _ ↦ ⟨p, hp, mem_univ p⟩)
   have hct : (A ∩ C).Countable := (hcpt C hc).mono inter_subset_right
@@ -91,7 +102,9 @@ theorem sequential_of_gdelta [CompactlyGeneratedSpace X] [GDeltaSpace X] :
   constructor
   intro A ha
   by_contra hn
-  obtain ⟨C, D, p, -, hp, hp', h⟩ := constraints (stable_gdelta ha) hn
+  have hs := stable_gdelta ha
+  obtain ⟨C, D, p, -, -, -, hp, hp', h⟩ := constraints_of_compact_tests hs.compact
+    (fun hf ↦ hs.preimage_countablyCompact hf) hn
   obtain ⟨x, hx, -⟩ := h (fun _ ↦ univ) (fun _ ↦ isOpen_univ)
     (fun _ ↦ ⟨p, hp, mem_univ p⟩)
   obtain ⟨V, hv, hpv, hxv⟩ := open_omitting ha hp' hx.1.1
