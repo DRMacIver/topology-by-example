@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CantorSpace.Basic
 public import TopologyByExample.Forcing.CantorSpace.Category
 public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 public import TopologyByExample.Forcing.ProperIteration.Alternate
+import TopologyByExample.Forcing.ProperIteration.Families
 
 /-!
 # Reals added late in an iteration
@@ -23,7 +24,8 @@ give `𝔡 > ℵ₁` and unsplit reals give `𝔰 > ℵ₁`. If the old reals be
 `non(ℳ) > ℵ₁`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+David R. MacIver. The family capture proof was revised by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public section
@@ -110,52 +112,14 @@ theorem CHStages.exists_catch (hΦ : Cofinally spec Φ) {a 𝒜 : ZFSet.{u}} (ha
     (hi : HasInjectionIn (M.extend _ hG).carrier 𝒜 (aleph1In (M.extend _ hG).carrier)) :
     ∃ (N : CTM.{u}) (Q : ForcingPoset N.carrier), Φ N Q ∧ (∀ X ∈ 𝒜, X ∈ N.carrier) ∧
       ∃ H, ∃ hH : IsGeneric Q H, (N.extend Q hH).carrier ⊆ (M.extend _ hG).carrier := by
-  let N := (M.extend _ hG).carrier
-  obtain ⟨e, he, hei⟩ := hi
-  replace he : e ∈ N := he
-  replace h𝒜 : 𝒜 ∈ N := h𝒜
-  have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
-  have hsub : M.carrier ⊆ N := subset_genericExtension _ hG.one_mem
-  have e1 : aleph1In N = aleph1In M.carrier := hAll.alephNatIn_eq hG 1
-  have hp := prod_mem h1 ha
-  let X := ZFSet.sep (fun z ↦ ∃ ξ ∈ aleph1In M.carrier, ∃ n ∈ a, z = ZFSet.pair ξ n ∧
-    ∃ x ∈ 𝒜, ZFSet.pair x ξ ∈ e ∧ n ∈ x) (ZFSet.prod (aleph1In M.carrier) a)
-  have hX : X ∈ N := by
-    have hR : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ ξ ∈ ρ 1, ∃ n ∈ ρ 2,
-        ρ 0 = ZFSet.pair ξ n ∧ ∃ x ∈ ρ 3, ZFSet.pair x ξ ∈ ρ 4 ∧ n ∈ x) :=
-      .bex 1 (.bex 3 ((PureDelta0.isPair 1 0 2).and
-        (.bex 5 ((PureDelta0.pair_mem 0 2 7).and (PureDelta0.mem 1 0)))))
-    exact sep_mem_of_definable ((hR.toDefinable1 (M := N) [aleph1In M.carrier, a, 𝒜, e]
-      (by simp [hsub h1, hsub ha, h𝒜, he])).of_iff fun _ _ ↦ Iff.rfl) (hsub hp)
-  obtain ⟨α, hα, hαX⟩ := exists_stage_of_subset hAll.aleph2CC hG hp
-    (hasInjectionIn_trans hp (prod_mem h1 h1) h1
-      (hasInjectionIn_prod_map h1 ha h1 h1 (hasInjectionIn_refl h1) ha1)
-      (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In (omega_subset_alephNatIn 1)))
-    hX ZFSet.sep_subset
-  obtain ⟨β, hβ, hαβ, h⟩ := hΦ α hα
-  obtain ⟨H, hH, hle⟩ := exists_step hG hβ
-  refine ⟨_, _, h hβ _ (generic_upTo hG hβ), fun x hx ↦ ?_, H, hH, hle⟩
-  have : TransitiveModel (M.extend _ (generic_upTo hG hβ)).carrier :=
-    (M.extend _ (generic_upTo hG hβ)).model
-  have hMK : M.carrier ⊆ (M.extend _ (generic_upTo hG hβ)).carrier :=
-    subset_genericExtension _ (generic_upTo hG hβ).one_mem
-  obtain ⟨ξ, hξ, -⟩ := hei.1.2 x hx
-  have hξ1 : ξ ∈ aleph1In M.carrier := e1 ▸ (ZFSet.pair_mem_prod.mp (hei.1.1 hξ)).2
-  have hxe : x = ZFSet.sep (fun n ↦ ZFSet.pair ξ n ∈ X) a := by
-    ext n
-    rw [ZFSet.mem_sep]
-    constructor
-    · intro hn
-      have hna := hs x hx hn
-      exact ⟨hna, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ1, hna⟩, ξ, hξ1, n, hna, rfl, x, hx,
-        hξ, hn⟩⟩
-    · rintro ⟨-, h⟩
-      obtain ⟨-, _, -, _, -, h, y, hy, hyξ, hny⟩ := ZFSet.mem_sep.mp h
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
-      exact hei.2 x hx y hy ξ (ZFSet.pair_mem_prod.mp (hei.1.1 hξ)).2 hξ hyξ ▸ hny
-  rw [hxe]
-  exact sep_mem_of_definable (((PureDelta0.pair_mem 1 0 2).toDefinable1 [ξ, X]
-    (by simp [hMK (trans h1 hξ1), hαX β hβ hαβ])).of_iff fun _ _ ↦ Iff.rfl) (hMK ha)
+  obtain ⟨β, hβ, hF, hstep, H, hH, he⟩ := hAll.exists_family_step hG (Φ := Φ)
+    (fun α hα ↦ by
+      obtain ⟨β, hβ, hαβ, h⟩ := hΦ α hα
+      exact ⟨β, hβ, hαβ, h hβ _ (generic_upTo hG hβ)⟩)
+    ha ha1 h𝒜 hs hi
+  refine ⟨_, _, hstep, fun _ hx ↦ trans hF hx, H, hH, ?_⟩
+  rw [← he]
+  exact upTo_subset hG (isLimitOrdinal_aleph2In.2.2 _ hβ)
 
 omit hAll in
 private theorem small_of_countable {a : ZFSet.{u}} (ha : a ∈ M.carrier)

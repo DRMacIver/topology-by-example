@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Cichon.Preparation.Matrix
 public import TopologyByExample.Forcing.Cichon.Preparation.Roots
 public import TopologyByExample.Forcing.Cichon.Preparation.Long
+import TopologyByExample.Forcing.Cichon.Preparation.FamilySlot
 
 /-!
 # Locating witnesses in the preparatory matrix
@@ -18,6 +19,8 @@ escape witnesses we have Cohen coordinates in every row and round and
 arbitrarily many distinct ones in the first round, up to the tag bound.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+The use of a uniform family slot was added by Codex (OpenAI's AI model) working under
+the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -84,17 +87,11 @@ theorem escape_rows (i : Fin 4) :
 theorem bounds (i : Fin 4) :
     Bounds (bound i) (h.hi i) (Set.univ : Set (RealName (Algebra h))) Set.univ := by
   intro s _ hs
-  obtain ⟨a, r, t, ht, hsub⟩ := (matrix h).bound_support (ccc h ⊤) (h.hi_regular 3)
-    (uncountable h 3) h.top_regular (h.below 3).le s (hs.trans_le
-      (hi_mono h (show i ≤ 3 by omega)))
-  let v := (schedule h).box a r
-  let e := (matrix h).emb (show v ≤ ⊤ from le_top)
-  obtain ⟨k, hk⟩ := instruction_bounds h (names_fit h v) e i t (ht.trans_lt hs)
+  obtain ⟨a, r, slots⟩ := family_slots h i s hs
+  obtain ⟨_, k, -, hk⟩ := slots a le_rfl r le_rfl
   let q : Index h := ⟨a, r, some i, k⟩
   have hgen := (matrix h).cell_generic (show q ∈ (⊤ : Window (schedule h).layout) from trivial)
   obtain ⟨y, hy⟩ := hk ((matrix h).cell ⊤ q) hgen
-  refine ⟨y, trivial, fun x hx => ?_⟩
-  obtain ⟨z, hz, rfl⟩ := hsub hx
-  exact hy z hz
+  exact ⟨y, trivial, hy⟩
 
 end TopologyByExample.Forcing.Preparation.Construction

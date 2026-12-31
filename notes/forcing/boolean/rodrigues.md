@@ -107,6 +107,40 @@ For a stage or window chosen once for a name, keep the [uniform dependency
 proofs](../../../lean/TopologyByExample/Forcing/Cichon/Windows/Generation.lean)
 used in Cichoń bookkeeping.
 
+## Passing a family to a later step
+
+In the [Solovay–Tennenbaum iteration](../../../lean/TopologyByExample/Forcing/Iteration/FiniteSupport/Families.lean),
+let the book list every nice preorder name cofinally often. Fix a final
+generic, a preorder on the ground $\omega_1$ with top $\varnothing$ and
+bounded antichains, and at most $\aleph_1$ dense sets in the final model.
+Beyond the capture stage for this family and the stage at which a name for
+the preorder becomes admissible, take any occurrence of that name.
+`StageCapture.finiteSupport_dense_family` gives the coordinate filter in
+the immediate successor. It is generic over the prefix, so it meets
+every set in the family. Such stages occur arbitrarily late.
+
+For [countable support](../../../lean/TopologyByExample/Forcing/ProperIteration/Families.lean),
+`CHStages.exists_family_step` restricts the same generic first to a suitable
+successor and then to its predecessor. The family belongs to the prefix,
+and the actual successor is obtained by forcing over this prefix with the
+chosen iterand. The [sparse agreement argument](../../../lean/TopologyByExample/Forcing/ProperPreservation/SparseAgreement.lean)
+uses the family as a parameter at this step.
+
+At countable cofinality a countable support can be unbounded. For either
+support convention, if all conditions used by a ground relation already
+have domain in a fixed prefix, its [family of sections](../../../lean/TopologyByExample/Forcing/Iteration/BoundedFamilies.lean)
+is unchanged by restriction to this prefix, for every generic.
+
+For Cichoń's maximum we can choose a slot **before** the generic assignment.
+The [join of the memories](../../../lean/TopologyByExample/Forcing/Cichon/Windows/FamilyMemory.lean)
+of a family of names is the least window from which the family descends.
+The embeddings are injective, so the descent is unique and keeps the
+cardinality. For a family below the corresponding target,
+[`Construction.family_slots`](../../../lean/TopologyByExample/Forcing/Cichon/Preparation/FamilySlot.lean)
+chooses a tag in every sufficiently late rectangle. The first three
+tasks take exactly this descent and the fourth takes all available names.
+For each such tag the bound holds under every generic assignment there.
+
 ## How large a dense presentation is needed?
 
 The input to [Lemma 16.3.7, pp. 460–461](https://vo-rodrigues.github.io/settheory/settheory.pdf#page=470)
@@ -187,5 +221,5 @@ The criterion alone cannot identify the profile. When a question mentions
 a named witness, prove invariance before applying it.
 
 This note was written by Codex (OpenAI’s AI model) working under the direction of David R. MacIver.
-The finite-support density proof was added by Codex (OpenAI's AI model) working under the direction
+The family and density arguments were added by Codex (OpenAI's AI model) working under the direction
 of Vinicius de Oliveira Rodrigues.

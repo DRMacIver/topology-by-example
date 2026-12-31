@@ -42,6 +42,11 @@ measured trees and finitely decisive orders, and the checks for model data.
 - `Capture`, `CaptureFamilies`: small subsets, and small families of subsets, of a ground set are read in an earlier
   extension. The size of the ground set does not matter. The argument is Theorem 16.4.10 of Vinicius de Oliveira
   Rodrigues, *Teoria dos Conjuntos*: bound one function in the last extension.
+  [FiniteSupport/Families](Iteration/FiniteSupport/Families.lean) and
+  [ProperIteration/Families](ProperIteration/Families.lean) pass a captured family to a later step.
+  [BoundedFamilies](Iteration/BoundedFamilies.lean) works at any cofinality given a bound on the supports.
+  For a family of names see [FamilyMemory](Cichon/Windows/FamilyMemory.lean) and
+  [FamilySlot](Cichon/Preparation/FamilySlot.lean).
 - `Maximum`: the maximum principle for properties given by a formula. If every generic extension through a condition has
   a witness, one name supplies all of them.
 - `CH`, `CHIso`, `CHRows`, `Continuum`, `PowerBounds`, `SmallFamilies`, `ValuationGraph`: the continuum hypothesis at
