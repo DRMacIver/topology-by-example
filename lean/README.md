@@ -5446,6 +5446,12 @@ Other cases use sequential continuity of division, uniform control
 of functions on pseudocompact products, or regularity and countable
 pracompactness.
 
+The `Theorems/AlphaTwoLarge*` argument uses projections of dyadic
+compactifications. If the tower number exceeds ℵ₁, every separable
+subspace of a countably compact group of countable tightness lies
+in a compact second-countable subgroup. Hence the group is ω-bounded,
+strictly Fréchet–Urysohn and α₁.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
