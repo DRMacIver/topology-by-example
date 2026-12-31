@@ -7320,6 +7320,7 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Spaces.OrdinalGridNetwork
 public import TopologyByExample.Theorems.PiCategory
 public import TopologyByExample.Theorems.AlphaProductsApex
 public import TopologyByExample.Theorems.AlphaProductsBaire
