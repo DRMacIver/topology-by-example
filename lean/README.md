@@ -5265,6 +5265,12 @@ uses diamond and the other three use CH. The construction preserves
 single choices from compact covers while building a family of generators
 for the convergent sets.
 
+`Theorems/AlphaPsiTest` reduces each implication to one-point
+compactifications of Ψ-spaces on a countable ground set.
+`Theorems/AlphaPsiFrechet` tests the Fréchet–Urysohn property there.
+`Spaces/CompactPsiSliceFacts` gives a separable compact Hausdorff
+Fréchet–Urysohn example of rank at most three satisfying α₄ but failing α₃.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

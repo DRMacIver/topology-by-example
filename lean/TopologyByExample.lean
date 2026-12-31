@@ -7316,6 +7316,7 @@ public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
+public import TopologyByExample.Spaces.CompactPsiSliceFacts
 public import TopologyByExample.Theorems.HittingPrinciples
 public import TopologyByExample.Theorems.AlphaHitting
 public import TopologyByExample.Theorems.PairAlphaCopies
