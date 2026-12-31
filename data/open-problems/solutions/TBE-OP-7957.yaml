@@ -1,0 +1,15 @@
+problem_id: TBE-OP-7957
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp7957.proved7957
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Under CH a free group action on an almost disjoint family gives a hereditarily separable
+  countable dense homogeneous space. Two compact sets have an infinite discrete intersection
+  witnessing failure of coherence. Only positive consistency is established.

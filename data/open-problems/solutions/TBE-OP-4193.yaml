@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4193
+resolution: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2004.proved4193
+points: 60
+notes: >-
+  The center of a countably compact totally minimal group is compact. The lifting theorem for
+  compact kernels from TBE-OP-3972 therefore lifts suitable sets from the quotient by the
+  center.

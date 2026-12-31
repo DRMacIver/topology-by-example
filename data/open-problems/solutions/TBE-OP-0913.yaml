@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0913
+resolution: literature_resolution
+side: disproved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0913.disproved
+points: 180
+notes: >-
+  Following M. Sobolewski, Chainable continua and homeomorphisms of the plane onto itself
+  (1984), encode binary sequences by the heights of paired oscillating graphs approaching a
+  common segment. For sufficiently close plane homeomorphisms, a crossing argument and the
+  absence of triods force any two sequences carried into the same chainable continuum to
+  coincide. Second countability rules out a universal continuum.

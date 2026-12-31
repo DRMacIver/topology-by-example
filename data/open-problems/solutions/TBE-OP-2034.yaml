@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2034
+resolution: consistent
+side: consistent
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2034.proved
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2034.hypothesisConsistent
+points: 30
+notes: >-
+  Under Martin's axiom at ℵ₁, every homeomorphism of a uniquely δ-connected metric continuum has
+  a fixed point. For a fixed-point-free homeomorphism the intersections of a hereditarily
+  decomposable subcontinuum meeting its image with its forward iterates give a cover by ℵ₁
+  analytic sets disjoint from all sufficiently late translates. These sets are meagre on any
+  minimal subsystem, contradicting Martin's axiom. The ZFC question remains open here.

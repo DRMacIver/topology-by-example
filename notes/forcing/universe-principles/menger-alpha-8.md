@@ -155,7 +155,7 @@ Consequences.
 - **Attempt 1: Blass-Shelah models with arbitrary regular u < d.** Mp fails there: add = u < d (arXiv 1903.03170, Theorem 2.16, Lemma 2.17 and Remark 2.18, reread). As recorded in menger-alpha-3.md 3.3 (3), some b(U) < d there, so NCF fails too (not reproved).
 - **Attempt 2: any model whose reals are an increasing union of length u of models with unbounded reals over each.** Excluded by menger-alpha-2.md, Lemma B [2R]. It covers finite supports, matrix iterations, and short iterations over Cohen reals.
 - **Attempt 3: countable supports.** At most c = aleph2, so excluded.
-- **Attempt 4: literature for u < g, FD or NCF with c >= aleph3**. I found no model. Moore's survey lists the u < g question as open, and our catalogue records 1665 and 0575 as open. A page of our own site turned up for TBE-OP-0942; its award is for the consistency under CH only and gives nothing here.
+- **Attempt 4: literature for u < g, FD or NCF with c >= aleph3**. I found no model. Moore's survey lists the u < g question as open, and our catalogue records 1665 and 0575 as open. A page of our own site turned up for TBE-OP-0942; its awards cover the consistency under CH and a model of NCF in which the implication fails.
 - *Stops at:* by Theorem R any success answers 1665 or 0575.
 - MR + MG + MB for c = aleph3: MR and MG would be read as u < g, and MB as a statement about u functions. I have not checked that the proof of `menger_product_of_miller` goes through with u in place of aleph1.
 

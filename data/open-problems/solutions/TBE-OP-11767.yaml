@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11767
+resolution: disproved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp11767.disproved
+points: 180
+notes: >-
+  A homogeneous metric continuum with a totally disconnected compact fibre has two intersecting
+  filament subcontinua whose union is not filament. It also has two points that lie in no
+  connected finite union of filament subcontinua, refuting both alternatives in the stated
+  dichotomy.
