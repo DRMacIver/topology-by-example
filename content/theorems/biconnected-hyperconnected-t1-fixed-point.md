@@ -1,5 +1,5 @@
 ---
-name: 'Fixed points in hyperconnected biconnected T₁ spaces'
+name: 'Nonempty hyperconnected biconnected T₁ spaces have the fixed-point property'
 kind: implication
 hypotheses: [hyperconnected, biconnected, t1]
 conditions: [nonempty]

@@ -1,5 +1,5 @@
 ---
-name: 'Testing $G_\delta$ sets along countably many closed maps'
+name: 'A set is $G_\delta$ if its inverse images under countably many closed maps covering the space are'
 kind: general
 concerns:
   properties: [gdelta-space]

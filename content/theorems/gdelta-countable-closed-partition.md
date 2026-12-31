@@ -1,5 +1,5 @@
 ---
-name: 'Two $G_\delta$ properties on a countable closed partition'
+name: 'A countable closed partition detects $G_\delta$ spaces and $G_\delta$-diagonals'
 kind: general
 concerns:
   properties: [gdelta-space, gdelta-diagonal]

@@ -1,5 +1,5 @@
 ---
-name: 'Connected subsets with interior in hyperconnected biconnected spaces'
+name: 'Nondegenerate connected subsets of hyperconnected biconnected T₁ spaces have nonempty interior'
 kind: general
 concerns:
   properties: [hyperconnected, biconnected, t1]

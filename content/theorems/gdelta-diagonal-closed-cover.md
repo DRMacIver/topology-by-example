@@ -1,5 +1,5 @@
 ---
-name: 'A diagonal test on closed $G_\delta$ pieces'
+name: 'A countable union of closed $G_\delta$ sets with $G_\delta$-diagonals has a $G_\delta$-diagonal'
 kind: general
 concerns:
   properties: [gdelta-diagonal]

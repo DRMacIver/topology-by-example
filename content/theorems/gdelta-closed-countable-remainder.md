@@ -1,5 +1,5 @@
 ---
-name: 'Two $G_\delta$ properties across a countable remainder'
+name: 'Adding countably many points outside a closed subspace of a T₁ space preserves $G_\delta$ spaces and $G_\delta$-diagonals'
 kind: general
 concerns:
   properties: [gdelta-space, gdelta-diagonal, t1]

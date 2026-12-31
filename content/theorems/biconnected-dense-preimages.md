@@ -1,5 +1,5 @@
 ---
-name: 'Inverse images of dense sets under nonconstant maps'
+name: 'Nonconstant continuous self-maps of hyperconnected biconnected T₁ spaces pull dense sets back to dense sets'
 kind: general
 concerns:
   properties: [hyperconnected, biconnected, t1]

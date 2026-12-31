@@ -1,5 +1,5 @@
 ---
-name: 'A common open dense set of fixed points'
+name: 'Finitely many nonconstant continuous self-maps of a hyperconnected biconnected T₁ space fix a common dense open set pointwise'
 kind: general
 concerns:
   properties: [hyperconnected, biconnected, t1, fixed-point-property]
@@ -8,9 +8,9 @@ lean: TopologyByExample.CantorUltrafilter.common_fixed
 ---
 ## Statement
 
-Let $X$ be a nondegenerate [T₁](../properties/t1.md)
+Let $X$ be a [T₁](../properties/t1.md)
 [hyperconnected](../properties/hyperconnected.md)
-[biconnected](../properties/biconnected.md) space.
+[biconnected](../properties/biconnected.md) space with at least two points.
 For any finite family of nonconstant continuous self-maps of $X$,
 their common fixed points contain a dense open set.
 The maps need not commute.

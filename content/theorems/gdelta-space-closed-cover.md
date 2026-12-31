@@ -1,5 +1,5 @@
 ---
-name: 'A countable closed cover by $G_\delta$ spaces'
+name: 'A countable union of closed $G_\delta$ spaces is a $G_\delta$ space'
 kind: general
 concerns:
   properties: [gdelta-space]
@@ -8,9 +8,9 @@ lean: TopologyByExample.CantorUltrafilter.gdelta_space
 ---
 ## Statement
 
-A space covered by countably many closed
-[$G_\delta$ subspaces](../properties/gdelta-space.md)
-is a $G_\delta$ space.
+If a space is covered by countably many closed subspaces, each of
+which is a [$G_\delta$ space](../properties/gdelta-space.md) in its
+subspace topology, then it is itself a $G_\delta$ space.
 
 ## Proof
 

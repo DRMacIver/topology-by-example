@@ -1,5 +1,5 @@
 ---
-name: 'The ultrafilter of dense sets in a biconnected space'
+name: 'The dense sets of a nondegenerate hyperconnected biconnected T₁ space form an ultrafilter'
 kind: general
 concerns:
   properties: [hyperconnected, biconnected, t1]
