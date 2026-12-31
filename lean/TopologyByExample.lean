@@ -7359,6 +7359,7 @@ public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeLarge
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Spaces.UltrafilterCubeExtension
 public import TopologyByExample.Spaces.UltrafilterDiscreteExtension
+public import TopologyByExample.Spaces.CantorUltrafilter
 public import TopologyByExample.Spaces.UltrafilterFaces
 public import TopologyByExample.Spaces.UltrafilterGraph
 public import TopologyByExample.Spaces.StarUltrafilters.Example
