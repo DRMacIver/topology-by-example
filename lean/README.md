@@ -5368,6 +5368,12 @@ kind therefore have finite sets of simultaneous limits.
 `Theorems/ParacompactWeakLimits` applies this to weak bases and their
 quotients, including the case of countable fibres.
 
+In `Theorems/ParacompactCapture`, isolate one irreducible component of
+the set of ultrafilter limits. Finite decomposition takes the place of
+coherence in the proof of α₃ and Fréchet selection, giving both under
+hereditary paracompactness, local compactness, well-filteredness and
+any of R₀, T_D, countable dimension or a countable dispersion set.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

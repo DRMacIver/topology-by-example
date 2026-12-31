@@ -1,18 +1,17 @@
 ---
-name: '$\alpha_3$ in locally compact hereditarily paracompact well-filtered coherent countable-dimensional spaces'
+name: '$\alpha_3$ in locally compact hereditarily paracompact well-filtered countable-dimensional spaces'
 kind: implication
-hypotheses: [locally-compact, coherent, well-filtered, countable-dimensional, hereditarily-paracompact]
+hypotheses: [locally-compact, well-filtered, countable-dimensional, hereditarily-paracompact]
 conclusion: alpha-3
 status: lean
-lean: TopologyByExample.Alpha.selection_of_coherent
+lean: TopologyByExample.Alpha.CapturesLimits.selection_paracompact
 lean_proof: >-
-  (@TopologyByExample.Alpha.selection_of_coherent X t h1 h2 h3 (.inr (.inl h4)) (.inr (.inl h5))).1
+  (@TopologyByExample.Alpha.CapturesLimits.selection_paracompact X t h1 h2 h4 (.inr (.inr (.inl h3)))).1
 ---
 ## Statement
 
 Every [locally compact](../properties/locally-compact.md)
 [hereditarily paracompact](../properties/hereditarily-paracompact.md)
-[coherent](../properties/coherent.md)
 [well-filtered](../properties/well-filtered.md)
 [countable-dimensional](../properties/countable-dimensional.md)
 space has [$\alpha_3$](../properties/alpha-3.md).
@@ -21,7 +20,7 @@ space has [$\alpha_3$](../properties/alpha-3.md).
 
 The [zero-dimensional layers](generic-points-countable-layers.md) make
 the generic points a relative $G_\delta$ in every singleton closure. The
-[coherent limit argument](compact-ultrafilter-limits-coherent.md)
+[component argument](compact-ultrafilter-limits-components.md)
 therefore supplies decreasing compact members of each converging
 ultrafilter controlling its limits.
 

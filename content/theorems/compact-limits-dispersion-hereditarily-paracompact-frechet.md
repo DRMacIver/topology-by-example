@@ -1,18 +1,17 @@
 ---
-name: 'Fréchet selection in locally compact hereditarily paracompact well-filtered coherent spaces with a countable dispersion set'
+name: 'Fréchet selection in locally compact hereditarily paracompact well-filtered spaces with a countable dispersion set'
 kind: implication
-hypotheses: [locally-compact, coherent, well-filtered, has-countable-dispersion-set, hereditarily-paracompact]
+hypotheses: [locally-compact, well-filtered, has-countable-dispersion-set, hereditarily-paracompact]
 conclusion: frechet-urysohn
 status: lean
-lean: TopologyByExample.Alpha.selection_of_coherent
+lean: TopologyByExample.Alpha.CapturesLimits.selection_paracompact
 lean_proof: >-
-  (@TopologyByExample.Alpha.selection_of_coherent X t h1 h2 h3 (.inr (.inr h4)) (.inr (.inl h5))).2
+  (@TopologyByExample.Alpha.CapturesLimits.selection_paracompact X t h1 h2 h4 (.inr (.inr (.inr h3)))).2
 ---
 ## Statement
 
 Every [locally compact](../properties/locally-compact.md)
 [hereditarily paracompact](../properties/hereditarily-paracompact.md)
-[coherent](../properties/coherent.md)
 [well-filtered](../properties/well-filtered.md)
 space with a [countable dispersion set](../properties/has-countable-dispersion-set.md)
 is [Fréchet–Urysohn](../properties/frechet-urysohn.md).
@@ -21,7 +20,7 @@ is [Fréchet–Urysohn](../properties/frechet-urysohn.md).
 
 The [dispersion set and its complement](generic-points-countable-layers.md)
 make the generic points a relative $G_\delta$ in every singleton closure. The
-[coherent limit argument](compact-ultrafilter-limits-coherent.md)
+[component argument](compact-ultrafilter-limits-components.md)
 therefore supplies decreasing compact members of each converging
 ultrafilter controlling its limits.
 

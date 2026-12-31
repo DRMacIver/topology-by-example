@@ -7320,6 +7320,7 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.ParacompactCapture
 public import TopologyByExample.Theorems.ParacompactWeakLimits
 public import TopologyByExample.Theorems.AlphaCompactNetworkGame
 public import TopologyByExample.Theorems.AlphaCompactNetworkLocal
