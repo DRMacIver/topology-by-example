@@ -7320,6 +7320,7 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.SequentialTraces
 public import TopologyByExample.Theorems.AlphaOneExactNetworks
 public import TopologyByExample.Theorems.AlphaOneExactSmall
 public import TopologyByExample.Theorems.AlphaOneExactStrong

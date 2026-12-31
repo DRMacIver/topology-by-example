@@ -5348,6 +5348,10 @@ without injective convergent sequences.
 at infinity. In particular the one-point compactification is KC exactly when
 the original space is a KC $k_1$-space.
 
+`Theorems/SequentialTraces` uses closed separable subspaces to reduce transfinite
+convergence to ordinary sequences in hereditarily paracompact pseudoradial spaces
+of countable tightness under $R_1$ or local Hausdorffness.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
