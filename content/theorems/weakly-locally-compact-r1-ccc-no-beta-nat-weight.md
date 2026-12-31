@@ -10,7 +10,11 @@ lean_proof: >-
 ---
 ## Statement
 
-A [preregular](../properties/r1.md) space with [compact neighbourhoods](../properties/weakly-locally-compact.md) satisfying the [countable chain condition](../properties/countable-chain-condition.md) and containing [no copy of $\beta\mathbb N$](../properties/contains-beta-nat.md) has [weight at most the continuum](../properties/weight-at-most-c.md).
+Suppose the [preregular](../properties/r1.md) space $X$ has a
+[compact neighbourhood at each point](../properties/weakly-locally-compact.md),
+satisfies the [countable chain condition](../properties/countable-chain-condition.md)
+and contains [no copy of $\beta\mathbb N$](../properties/contains-beta-nat.md).
+Then $X$ has [weight at most the continuum](../properties/weight-at-most-c.md).
 
 ## Proof
 

@@ -37,6 +37,7 @@ $x$ in their closure. For each of them fix a witnessing choice $a$
 and list the resulting choices without repetitions. For $b_n$ take
 $a_n$ from the first listed choice with $n\in I_a$, or any point
 of $B_n$ if there is none. For each listed choice, earlier choices
-use only finitely many of its codes. Hence $(b_n)$ includes a tail of
-each witnessing sequence, so its range has $x$ in its closure.
+use only finitely many of its codes. Hence the range of $(b_n)$
+contains all sufficiently late terms of each witnessing sequence.
+Its closure therefore contains the chosen cluster points and hence $x$.
 $\blacksquare$

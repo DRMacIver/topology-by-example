@@ -8,7 +8,7 @@ lean: TopologyByExample.CompactRadialLayers.sequential_hp_of_dispersion
 ---
 ## Statement
 
-A [hereditarily paracompact](../properties/hereditarily-paracompact.md),
+A [hereditarily paracompact](../properties/hereditarily-paracompact.md)
 [$k_2$-space](../properties/k2-space.md) with
 [a countable dispersion set](../properties/has-countable-dispersion-set.md)
 is [sequential](../properties/sequential.md).

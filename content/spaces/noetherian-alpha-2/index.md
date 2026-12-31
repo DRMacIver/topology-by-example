@@ -29,7 +29,8 @@ using [$\mathfrak p=\mathfrak c$](../../theorems/tower-number-continuum-implies-
 
 ## Description
 
-This countable $T_1$ space is
+This [countable](../../families/closed-alpha-matrices/values/countable.md)
+[$T_1$](../../families/closed-alpha-matrices/values/t1.md) space is
 [hyperconnected](../../families/closed-alpha-matrices/values/hyperconnected.md)
 and [Fréchet–Urysohn](../../families/closed-alpha-matrices/values/frechet-urysohn.md).
 It [has $\alpha_{2}$](../../families/closed-alpha-matrices/values/two-alpha-2.md)

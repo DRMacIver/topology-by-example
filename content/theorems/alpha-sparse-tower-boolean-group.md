@@ -8,22 +8,30 @@ lean: TopologyByExample.Alpha.SparseScale.boolean_group
 ---
 ## Statement
 
-Assume $\mathfrak p=\mathfrak b$. There is a countably infinite dense
-subgroup $H$ of a power of the two-element discrete group such that
-$H$ and all its nonempty countable powers are
+Assume $\mathfrak p=\mathfrak b$. There is a
+[$\gamma$-set](../properties/gamma-space.md) $B$ in
+[Cantor space](../spaces/cantor-set/index.md) with the following
+properties. Identifying subsets of $\mathbb N$ with their characteristic
+functions, $B$ contains all finite sets. For every strictly increasing
+sequence $(m_i)$ of natural numbers some infinite $b\in B$ misses
+infinitely many intervals $(m_i,m_{i+1})$.
+
+Let $H$ consist of the restrictions to $B$ of functions
+$2^{\mathbb N}\to\mathbb Z/2\mathbb Z$ depending on finitely many bits.
+Then $H$ is a countably infinite dense subgroup of the product
+$(\mathbb Z/2\mathbb Z)^B$ of discrete groups.
+For every nonempty countable index set $I$, both $H$ and $H^I$ are
 [strictly Fréchet–Urysohn](../properties/strictly-frechet-urysohn.md)
 and [Ramsey](bisequential-ramsey.md), but fail
 [$\alpha_{1.5}$](../properties/alpha-1-5.md).
-In particular they have [$\alpha_2$](strictly-frechet-urysohn-implies-alpha-2.md).
 
 ## Proof
 
 Take the [sparse tower](alpha-unbounded-sparse-tower.md) together with
-all finite supports, a [γ-set](alpha-sparse-tower-gamma.md) $B$ in
-Cantor space. Let $H$ consist of restrictions to $B$ of binary functions
-depending on finitely many bits. This is the construction of the
-[sparse tower Boolean group](../spaces/sparse-tower-boolean-group/index.md).
-There are only finitely many choices at each fixed initial length.
+all finite supports. This [γ-set](alpha-sparse-tower-gamma.md) $B$ has
+the required gaps by the choice of tower. There are only finitely many
+functions at each fixed initial length, and the coordinate projections
+on $B$ are distinct since $B$ contains every singleton.
 Any prescribed values at finitely many distinct supports can be
 interpolated once their initial segments are distinct, giving density.
 
@@ -43,4 +51,10 @@ infinitely many rows in a convergent set contradicts the skipped
 intervals of the tower. The argument only needs the finite supports
 and the skipped intervals. Thus $H$ fails $\alpha_{1.5}$. Constant
 tuples embed $H$ in every nonempty power and $\alpha_{1.5}$ is
-hereditary, giving the same failure in each such power. $\blacksquare$
+[hereditary](alpha-properties-hereditary.md), giving the same failure
+in each such power. $\blacksquare$
+
+Strict Fréchet–Urysohn selection gives
+[$\alpha_2$](strictly-frechet-urysohn-implies-alpha-2.md).
+Under the continuum hypothesis this yields the
+[sparse tower Boolean group](../spaces/sparse-tower-boolean-group/index.md).

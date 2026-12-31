@@ -21,5 +21,7 @@ with the product topology.
 The power is [Fréchet–Urysohn](frechet-urysohn.md).
 The power [has $\alpha_2$](../../theorems/countable-power-alpha-2.md),
 so it is [strictly Fréchet–Urysohn](../../theorems/frechet-urysohn-alpha-2-implies-strictly-frechet-urysohn.md).
-It fails $\alpha_{1.5}$, since the base embeds as the constant sequences
-and [fails this property](../power-matrix-alpha-2/index.md).
+It fails $\alpha_{1.5}$, since this property is
+[hereditary](../../theorems/alpha-properties-hereditary.md)
+and the base, which embeds as the constant sequences,
+[fails it](../power-matrix-alpha-2/index.md).

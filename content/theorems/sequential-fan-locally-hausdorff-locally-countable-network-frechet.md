@@ -20,7 +20,7 @@ Then $X$ is [Fréchet–Urysohn](../properties/frechet-urysohn.md).
 
 Around each point take an open neighbourhood with a countable
 network. It is [hereditarily Lindelöf](countable-network-implies-hereditarily-lindelof.md)
-and inherits both locally Hausdorff and countable fan tightness.
+and inherits both local Hausdorffness and countable fan tightness.
 It is sequential since a sequentially open subset of an open
 subspace is sequentially open in the whole space. Apply the
 [hereditarily Lindelöf locally Hausdorff case](sequential-fan-locally-hausdorff-hereditarily-lindelof-frechet.md) there.

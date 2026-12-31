@@ -11,9 +11,9 @@ lean_proof: >-
 ## Statement
 
 Every [$\omega$-bounded](../properties/omega-bounded.md)
-[$R_1$](../properties/r1.md) space
+[$R_1$](../properties/r1.md) space of
+[countable tightness](../properties/countable-tightness.md)
 in which [closed sets are $G_\delta$](../properties/gdelta-space.md)
-and [countable tightness](../properties/countable-tightness.md)
 is [strictly Fréchet–Urysohn](../properties/strictly-frechet-urysohn.md).
 
 ## Proof

@@ -41,6 +41,6 @@ This [countable](countable.md) [compact](compact.md)
 [weak Hausdorff](weak-hausdorff.md) space has
 [$\alpha_4$](alpha-4.md) and [fails $\alpha_3$](alpha-3.md).
 The two points $p_i$ give this gap. The third point $y$
-has no nontrivial converging sequence, yet separates
+has [no nontrivial convergent sequence](alpha-4.md), yet separates
 [countable fan tightness](countable-fan-tightness.md) from
 [its strong form](countable-strong-fan-tightness.md).

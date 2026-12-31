@@ -29,8 +29,8 @@ endpoint added.
 
 ## Description
 
-Deklan Webster's construction for TBE-OP-11279 uses only $f_\infty$
-and labels in the real line. Allowing every endpoint image here
+Deklan Webster's construction uses only $f_\infty$ and labels in
+the real line. Allowing every endpoint image here
 makes the space [hyperconnected](hyperconnected.md) and
 [Baire](baire.md). Both versions with these Cantor labels satisfy
 [$\alpha_1$](alpha-1.md).
@@ -41,4 +41,4 @@ This is a [compactly generated](k2-space.md) space with a
 [at most two limits](results/two-limits.md). Some sequence has
 [exactly two limits](unique-sequential-limits.md).
 Compare the [Noetherian grid](../ordinal-grid/index.md), which
-already fails $\alpha_4$.
+[fails $\alpha_4$](../ordinal-grid/alpha-4.md).

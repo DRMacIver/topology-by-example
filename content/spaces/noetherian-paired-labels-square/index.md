@@ -16,10 +16,14 @@ Take $X\times X$ with the [product topology](../../operators/product.md).
 
 ## Description
 
-This countable space is
+The space $X$ is [Fréchet–Urysohn](../noetherian-paired-labels/frechet-urysohn.md),
+hence [sequential](../../theorems/frechet-urysohn-implies-sequential.md),
+and [core-compact](../noetherian-paired-labels/alpha-4.md).
+Its square is therefore
 [sequential](../../theorems/product-sequential-core-compact.md)
-because $X$ is Fréchet–Urysohn and core-compact. The square
-[fails $\alpha_4$](alpha-4.md). It is also core-compact and countably
+and [core-compact](../../theorems/product-core-compact.md), yet
+[fails $\alpha_4$](alpha-4.md). The square is
+[countable](../../theorems/product-countable.md), hence countably
 tight, so it
 [has countable strong fan tightness](../../theorems/core-compact-countable-tightness-strong-fan.md).
 Consequently it cannot be Fréchet–Urysohn, since that would

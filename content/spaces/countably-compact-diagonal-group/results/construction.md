@@ -15,9 +15,10 @@ countable, satisfy the [row condition](masks.md) and consist of
 sets tending cofinitely to zero. Let $\mathcal A^+$ include the
 two new prescriptions.
 
-Schedule every array $(x_{ij},u_{ij})$ in $K\times Y$ with each
-$u_{ij}$ countably supported cofinally often, at stages above all
-these supports. At its stage the visible array is
+Assign an array $(x_{ij},u_{ij})$ in $K\times Y$ to each stage.
+Every array with all $u_{ij}$ countably supported must occur
+cofinally often at stages above all these supports. At stage $\alpha$
+the visible array is
 $$
  z_{ij}=(x_{ij},(\chi_\beta(x_{ij})+u_{ij}(\beta))_{\beta<\alpha})
          \in K\times F^\alpha .
@@ -26,7 +27,8 @@ $$
 1. When every visible row tends to zero, choose $b$ strictly
    increasing so that $z_{ij}$ tends cofinitely to zero on the
    [selected pairs $S_b$](columns.md). Prescribe
-   $\{x_{ij}:(i,j)\in S_b\}$. Otherwise repeat $R_0$.
+   $\{x_{ij}:(i,j)\in S_b\}$. Otherwise any prescription preserving
+   the family requirements will do, for example $R_0$.
 2. Choose a strictly increasing $f$ with $z_{0,f(n)}\to p$ and
    prescribe $\{x_{0,f(n)}-p_K:n\in\mathbb N\}$, where $p_K$ is
    the first coordinate. Both prescriptions must preserve the
@@ -35,7 +37,7 @@ $$
    $\mathcal A^+$. If $\{x_{0,j}:j\in\mathbb N\}$ is
    [uncontrolled](masks.md) by $\mathcal A^+$, require $\chi_\alpha$
    to be nonzero on infinitely many points of this set.
-4. Given finite $T\subseteq\alpha$ and $E\subseteq D$, there must
+4. Given finite $T\subseteq\alpha$ and finite $E\subseteq D$, there must
    be $t\in D\setminus E$ with $\chi_\alpha(e_t)=1$ and
    $\chi_\beta(e_t)=0$ for $\beta\in T$.
 
@@ -53,7 +55,8 @@ covered at an earlier stage, and the whole family remains countable.
 
 The visible product is compact metrizable. Use
 [column selection](columns.md) for step 1 with $g$ the first
-projection. For step 2 take a visibly convergent subsequence of
+projection when the rows tend to zero. Otherwise repeat $R_0$.
+For step 2 take a visibly convergent subsequence of
 the first row. Its first-coordinate differences form a null
 sequence $v_j$. Apply column selection to the array repeating
 $v_j$ in each row, with $g$ the identity. Its selected values are

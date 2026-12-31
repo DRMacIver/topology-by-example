@@ -21,7 +21,9 @@ and identify the two corners.
 
 ## Description
 
-This countable Fréchet–Urysohn space has just one nonisolated point
+This [countable](../../families/paired-alpha-matrices/values/countable.md)
+[Fréchet–Urysohn](../../families/paired-alpha-matrices/values/frechet-urysohn.md)
+space has [just one nonisolated point](../../families/paired-alpha-matrices/values/almost-discrete.md)
 and has [$\alpha_4$](../../families/paired-alpha-matrices/values/alpha-4.md).
 Both its [square](../paired-alpha-square/index.md) and its
 [countable power](../paired-alpha-power/index.md) fail $\alpha_4$.

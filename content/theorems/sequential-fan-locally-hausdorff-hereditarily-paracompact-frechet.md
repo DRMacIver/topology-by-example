@@ -20,7 +20,7 @@ Then $X$ is [Fréchet–Urysohn](../properties/frechet-urysohn.md).
 
 Work on a [closed separable subspace](sequential-fan-separable.md) $C$.
 It inherits [sequentiality](closed-subspace-sequential.md),
-locally Hausdorff and countable fan tightness.
+local Hausdorffness and countable fan tightness.
 Hereditary paracompactness makes $C$
 [hereditarily Lindelöf](separable-hereditarily-paracompact-implies-hereditarily-lindelof.md).
 Apply the [hereditarily Lindelöf locally Hausdorff case](sequential-fan-locally-hausdorff-hereditarily-lindelof-frechet.md). $\blacksquare$

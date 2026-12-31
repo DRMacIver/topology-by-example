@@ -38,7 +38,7 @@ Take $Y=E(S)$ using [paired rows](circle-matrix-connected-rows.md).
 It is Tychonoff as a subspace of a product of circles. The
 [connectedness argument](circle-matrix-connected-extension.md)
 also gives fullness and hence
-[pseudocompactness](circle-matrix-pseudocompact.md). Each
+[pseudocompactness](circle-matrix-pseudocompact.md). Each nonempty
 [fibre of the second projection](circle-matrix-sequential-copies.md)
 is a closed, sequentially open copy of $X$. Thus $X$ embeds as a
 closed subspace, and the cover by these copies transfers both

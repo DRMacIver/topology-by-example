@@ -40,8 +40,9 @@ singleton by $T_0$. Replacing a point by this closed specialisation
 keeps it outside every open set that omitted it.
 
 For $\eta<\xi$, some $K(t)$ with entries from $\{x_\eta\}$
-contains $x_\eta$. Its open enlargement misses $x_\xi$ and its
-open complement contains $x_\xi$. Thus the points are distinct
+contains $x_\eta$. The open set $U(t)$ contains $x_\eta$ and
+misses $x_\xi$, while the open set $X\setminus K(t)$ contains
+$x_\xi$ and misses $x_\eta$. Thus the points are distinct
 and neither specialises to the other.
 
 Every compact set meets $D=\{x_\xi:\xi<\omega_1\}$ only finitely.

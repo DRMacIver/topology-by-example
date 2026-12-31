@@ -10,14 +10,23 @@ lean: TopologyByExample.Alpha.LargeTower.dense_result
 
 Suppose the
 [pseudo-intersection number](../axioms/pseudo-intersection-number-continuum.md)
-$\mathfrak p$ exceeds $\aleph_1$. Let $X$ be a dense subspace of a
-[dyadic compactum](../properties/dyadic.md) $K$. If $X$ is
+$\mathfrak p$ exceeds $\aleph_1$. Let $e:X\to K$ have dense image
+in a [dyadic compactum](../properties/dyadic.md) $K$ and induce
+the topology of $X$. If $X$ is
 [separable](../properties/separable.md),
 [countably compact](../properties/countably-compact.md) and of
 [countable tightness](../properties/countable-tightness.md), then
-$K$ is [metrizable](../properties/metrizable.md) and $X=K$.
+$K$ is [metrizable](../properties/metrizable.md) and $e$ is surjective.
 
 ## Proof
+
+The map onto $e[X]$ is continuous and open, since every open set
+in $X$ is the inverse image of an open set in $K$. Thus $e[X]$
+is separable and countably compact. It also has countable tightness.
+If $e(x)\in\overline A$ for $A\subseteq e[X]$, openness gives
+$x\in\overline{e^{-1}(A)}$. The image of a countable set witnessing
+this closure witnesses $e(x)\in\overline A$. We may therefore assume
+that $X$ is a dense subspace of $K$ and $e$ is the inclusion.
 
 If $K$ is nonmetrizable, choose a
 [continuous projection](first-uncountable-dyadic-projection.md)

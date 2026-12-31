@@ -33,10 +33,16 @@ and [fails $\alpha_2$](../increasing-word-tree/alpha-2.md).
 
 ## Description
 
-These are countable regular Fréchet–Urysohn paratopological groups.
+These [countable](../../families/leading-index-groups/values/countable.md)
+[homogeneous](../../families/leading-index-groups/values/homogeneous.md)
+paratopological groups are [regular](../../families/leading-index-groups/index.md)
+and [Fréchet–Urysohn](../../families/leading-index-groups/values/frechet-urysohn.md).
 They [inherit bisequentiality](../../families/leading-index-groups/results/bisequential.md)
 and hence have the [Ramsey property](../../theorems/bisequential-ramsey.md).
-Every dense subset has
-[$\alpha_3$](../../families/leading-index-groups/values/alpha-3.md)
-and [fails $\alpha_2$](../../families/leading-index-groups/results/alpha.md).
-In particular these groups cannot be first countable.
+Thus they have [$\alpha_3$](../../families/leading-index-groups/values/alpha-3.md).
+Every [dense subspace](../../families/leading-index-groups/results/alpha.md)
+also has $\alpha_3$ and fails $\alpha_2$. In particular these groups
+cannot be first countable, since first countability gives
+[$\alpha_1$](../../theorems/first-countable-implies-alpha-1.md),
+hence [$\alpha_{1.5}$](../../theorems/alpha-1-implies-alpha-1-5.md)
+and [$\alpha_2$](../../theorems/alpha-1-5-implies-alpha-2.md).

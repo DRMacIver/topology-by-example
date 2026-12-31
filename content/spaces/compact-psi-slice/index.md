@@ -21,8 +21,18 @@ families of labels $0,1$ in the same labelling.
 
 ## Description
 
-This compact Hausdorff space is [Fréchet–Urysohn](frechet-urysohn.md)
+The Ψ-space is [Hausdorff](../../families/psi-spaces/values/t2.md)
+with a [base of compact open sets](../../families/psi-spaces/values/compact-open-basis.md).
+Its [compactification](../../theorems/one-point-compactification-compact.md)
+is therefore [Hausdorff](../../theorems/one-point-compactification-t2.md).
+It is [Fréchet–Urysohn](frechet-urysohn.md)
 and has [$\alpha_4$](alpha-4.md), but [fails $\alpha_3$](alpha-3.md).
-The two selection properties differ only at $\infty$. The natural
-numbers are dense, and at most the tips and $\infty$ remain after
-removing isolated points. In that subspace each tip is isolated.
+The two selection properties differ
+[only at $\infty$](../../theorems/compact-psi-alpha-correspondence.md).
+
+The natural numbers are dense. Each
+[basic neighbourhood of a tip](../../families/psi-spaces/index.md)
+contains infinitely many natural numbers, and the members of
+$\mathcal B$ [converge to $\infty$](alpha-3.md). Removing the
+isolated natural numbers leaves the tips and $\infty$. In that
+subspace each tip is isolated by its basic neighbourhoods.

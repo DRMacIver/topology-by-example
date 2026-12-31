@@ -33,8 +33,10 @@ cover $\overline V$, so $D$ is finite.
 Thus $\overline V$ is countably compact. Otherwise a countable open
 cover without a finite subcover would give an infinite closed discrete
 set by choosing points outside successive finite initial unions.
-The space is [Menger](strategically-k-menger-implies-strategically-menger.md),
-hence [Lindelöf](menger-implies-lindelof.md). Its closed subspace
+The space is
+[strategically Menger](strategically-k-menger-implies-strategically-menger.md),
+hence [Menger](strategically-menger-implies-menger.md) and therefore
+[Lindelöf](menger-implies-lindelof.md). Its closed subspace
 $\overline V$ is therefore [compact](lindelof-countably-compact-implies-compact.md).
 
 Now $\overline V$ is countable and Hausdorff, hence has $G_\delta$

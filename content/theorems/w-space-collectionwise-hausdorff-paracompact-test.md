@@ -16,7 +16,8 @@ then $X$ is [paracompact](../properties/paracompact.md).
 
 ## Proof
 
-Given an open cover, choose for each $x$ a closed specialisation $p$
+If $X$ is empty, the empty refinement suffices. Otherwise fix an open
+cover. Choose for each $x$ a closed specialisation $p$
 and a member $U_x$ containing $p$. By [separating $p$ from the
 complement of $U_x$](w-space-collectionwise-hausdorff-separation.md)
 there is an open neighbourhood $V_x$ of $p$, hence of $x$, whose
@@ -24,7 +25,8 @@ closure lies in $U_x$.
 
 Take countably many $V_x$ whose closures cover $X$. The corresponding
 $U_x$ cover $X$, proving the Lindelöf property. Thus we can choose
-countably many $V_{x_n}$ themselves covering $X$. The open sets
+countably many $V_{x_n}$ themselves covering $X$, repeating members
+if necessary. The open sets
 $$
 U_{x_n}\setminus\bigcup_{i<n}\overline{V_{x_i}}
 $$

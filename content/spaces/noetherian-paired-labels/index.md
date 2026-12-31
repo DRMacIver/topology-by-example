@@ -15,14 +15,15 @@ forms:
 ## Definition
 
 Choose an infinite maximal almost-disjoint family $\mathcal M$ of
-infinite subsets of $\mathbb N$. Distinct members meet in finite sets,
-and every infinite subset of $\mathbb N$ meets some member in an infinite
-set. A set is *positive* if it meets infinitely many members of
-$\mathcal M$ in infinite sets.
+infinite subsets of $\mathbb N$ together with a
+[labelling by natural numbers](../../theorems/countable-slicing-of-mad-family.md)
+as follows. Distinct members meet in finite sets, and every infinite
+subset of $\mathbb N$ meets some member in an infinite set.
+A set is *positive* if it meets infinitely many members of $\mathcal M$
+in infinite sets. Require every positive set to meet infinitely many
+members of each label in infinite sets.
 
-Use a [labelling](../../theorems/countable-slicing-of-mad-family.md)
-of $\mathcal M$ by natural numbers such that every positive set
-meets infinitely many members of each label in infinite sets.
+In particular $\mathbb N$ is positive.
 Reserve distinct members $B_n$ of label $2$, one for each $n\in\mathbb N$.
 Let $\mathcal A_0$ consist of all members of label $0$ and let
 $\mathcal A_1$ consist of the other unreserved members.

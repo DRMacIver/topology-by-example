@@ -10,9 +10,10 @@ lean: TopologyByExample.Alpha.CapturesLimits.isolate
 
 Let $X$ be a [locally compact](../properties/locally-compact.md)
 [finite-dimensional](../properties/finite-dimensional.md)
-[$R_0$](../properties/r0.md) space. If an ultrafilter $p$ converges
-to $x$, it contains a compact neighbourhood of $x$ in which every
-limit of $p$ is topologically indistinguishable from $x$.
+[$R_0$](../properties/r0.md) space.
+For every [proper filter](../glossary/filter-and-ultrafilter.md) $p$ on $X$
+and every $x\in X$ there is a compact neighbourhood of $x$ in which
+every limit of $p$ is topologically indistinguishable from $x$.
 
 ## Proof
 

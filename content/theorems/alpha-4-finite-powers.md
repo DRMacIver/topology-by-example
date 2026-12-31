@@ -89,7 +89,8 @@ and [$\alpha_3$ implies $\alpha_4$](alpha-3-implies-alpha-4.md).
 
 *Failure of sequentiality.* By countable strong fan tightness choose
 one cell of each $R_{n+1}$ so that for the set $E$ of chosen cells
-we have $d(o)\in\overline{d[E]}$. Clearly $d(o)\notin d[E]$.
+we have $d(o)\in\overline{d[E]}$. Every chosen row misses $o$,
+so $d(o)\notin d[E]$.
 Consider a convergent sequence in $d[E]$. If some coordinate
 $(b,b)$ of its limit differs from $o$, the corresponding cells
 are eventually constant since this coordinate is isolated. Otherwise

@@ -28,7 +28,7 @@ of which there are [uncountably many](../../theorems/labelled-family-uncountable
 ## Description
 
 Neither [pseudonormality](pseudonormal.md) nor
-[pseudocompactness](pseudocompact.md) holds here. The other label
-gives a family of sequences escaping every compact set. No infinite
-subfamily can have infinite intersections with a single set that
-also escapes every compact set.
+[pseudocompactness](pseudocompact.md) holds here. Each member of
+$\mathcal B$ [meets every compact set in a finite set](../../theorems/compact-psi-convergence.md).
+Yet [no set with this property](../compact-psi-slice/alpha-3.md)
+can meet infinitely many members of $\mathcal B$ in infinite sets.

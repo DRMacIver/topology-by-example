@@ -41,8 +41,9 @@ of $K\times K$, where each $w$ has finite support.
 ## Description
 
 The [fibre over zero](results/closed.md) is a closed copy of $X$.
-All other fibres are translates of this one, and every convergent
-sequence eventually stays in the fibre of its limit. Consequently
+The other [nonempty fibres](../../theorems/circle-matrix-sequential-copies.md)
+are translates of this one, and every convergent sequence eventually
+stays in the fibre of its limit. Consequently
 the [five $\alpha$ properties](results/alpha.md) and
 [Ramsey selection](results/ramsey.md) agree on $X$ and $Y$.
 A [related construction](../circle-matrix-groups/index.md) uses

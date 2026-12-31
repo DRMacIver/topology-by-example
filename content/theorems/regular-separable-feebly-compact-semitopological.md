@@ -36,11 +36,10 @@ The $V_n$ are decreasing open neighbourhoods of $1$ and $E_n$ is open
 by separate continuity. Every nonempty open $W\subseteq C$ meets
 $E_n$ since $V_nW$ is not contained in $A$.
 
-Regular feebly compact spaces are Baire. Indeed, given dense open
-sets, successively shrink a nonempty open set so the closure at each
-step lies inside the previous set and the next dense open set.
-A point of accumulation of the resulting sequence of open sets lies
-in the required intersection. Thus some $b\in C$ lies in all $E_n$.
+Regular feebly compact spaces are
+[Baire](feebly-compact-quasi-regular-implies-baire.md). The open sets
+$E_n\cup(G\setminus\overline C)$ are dense in the group $G$, so
+their intersection meets $C$. Thus some $b\in C$ lies in all $E_n$.
 
 The open sets $\{g\in V_n:gb\notin\overline B\}$ are nonempty,
 so they accumulate at some $x$. Then $xb\notin B$ by continuity.

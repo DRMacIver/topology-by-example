@@ -28,7 +28,8 @@ $\alpha_4$, the wedge has $\alpha_4$.
 
 ## Proof
 
-For the property in question, both $X\times L$ and $X\times L_0$
+If $L$ is empty, so is the wedge and the assertions hold vacuously.
+Suppose $L$ is nonempty. For the property in question, both $X\times L$ and $X\times L_0$
 have that property, where $L_0$ is the underlying set of $L$ with
 the indiscrete topology. Indeed, $L_0$ is first countable. Apply the
 product theorems for [$\alpha_1$](product-alpha-1.md),

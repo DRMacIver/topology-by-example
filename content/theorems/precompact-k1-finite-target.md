@@ -8,10 +8,9 @@ lean: TopologyByExample.Alpha.CompactDual.anti
 ---
 ## Statement
 
-Let $G$ be a [topological group](../glossary/topological-group.md)
-which is a [$k_1$-space](../properties/k1-space.md).
-Assume $G$ is *precompact*, meaning that finitely many right
-translates of each identity neighbourhood cover $G$.
+Let $G$ be a group with a topology making it a
+[$k_1$-space](../properties/k1-space.md). Suppose finitely many
+right translates of each identity neighbourhood cover $G$.
 For every finite discrete group $F$, the space of continuous
 homomorphisms $G\to F$ with the
 [compact-open topology](../glossary/compact-open-topology.md)

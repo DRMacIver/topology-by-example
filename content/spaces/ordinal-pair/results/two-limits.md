@@ -5,8 +5,7 @@ lean: TopologyByExample.OrdinalPair.at_most_two
 ---
 ## Statement
 
-No infinite set converges to three distinct points. In particular
-a sequence has at most two limits.
+No infinite set converges to three distinct points.
 
 ## Proof
 
@@ -17,8 +16,8 @@ pairwise disjoint Cantor neighbourhoods $V_i$ of their labels.
 An ordinal can lie in at most one $U_i$ and at most one
 $j^{-1}[V_i]$. But an infinite set converging to all three points
 would be [almost contained](patches.md) in each of the three
-unions $U_i\cup j^{-1}[V_i]$. This is impossible.
+unions $U_i\cup j^{-1}[V_i]$. This is impossible. $\blacksquare$
 
-The range of a converging sequence converges as a set. For a finite
-range the sequence must be eventually constant by [$T_1$](../t1.md).
-$\blacksquare$
+In particular a sequence has at most two limits. Its range converges
+as a set to every limit of the sequence. If the range is finite,
+the sequence must eventually equal each limit by [$T_1$](../t1.md).

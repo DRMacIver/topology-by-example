@@ -38,4 +38,7 @@ or [the nodec condition](nodec-countably-compact-imply-sequentially-compact.md).
 In the hereditarily realcompact case the compact subspace is
 [Fréchet–Urysohn](hereditarily-realcompact-pointwise-countable-type-frechet.md),
 since the entire subspace witnesses pointwise countable type.
-A compact Fréchet–Urysohn space is sequentially compact. $\blacksquare$
+It is therefore [sequential](frechet-urysohn-implies-sequential.md)
+and, by compactness,
+[sequentially compact](sequential-countably-compact-implies-sequentially-compact.md).
+$\blacksquare$

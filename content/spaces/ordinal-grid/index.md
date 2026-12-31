@@ -27,7 +27,10 @@ with maximality understood within the respective classes below.
 Both choices exist by Zorn's lemma, since the union of a chain of
 such families is again almost disjoint. Each family has cardinality
 at most $\mathfrak c$, since each ground set has size at most
-$\mathfrak c$ and $\mathfrak c^{\aleph_0}=\mathfrak c$.
+$\mathfrak c$ and $\mathfrak c^{\aleph_0}=\mathfrak c$. We may
+also include any collection of finite subsets of the respective
+ground set in either family. These meet every set in finitely many
+points and leave the cardinal bound unchanged.
 
 Attach each member of the two families to a different column.
 Also attach each singleton ordinal to a fresh column, and attach
@@ -41,8 +44,8 @@ The countable ordinals in their usual order topology and their
 labelling by a subspace of Cantor space play separate roles. The
 former give a [compact Hausdorff test](k2-space.md) at $\infty$.
 The latter give a [countable network](countable-network.md).
-This use of two topologies also occurs in Deklan Webster's solution
-of TBE-OP-11279.
+This use of two topologies also occurs in Deklan Webster's
+[construction on the countable ordinals](../ordinal-pair/index.md).
 
 Each nonempty open set contains all but countably many ordinals,
 so the space is both [Baire](baire.md) and

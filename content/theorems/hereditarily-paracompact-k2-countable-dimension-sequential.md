@@ -8,7 +8,7 @@ lean: TopologyByExample.CompactRadialLayers.sequential_hp_of_countableDimensiona
 ---
 ## Statement
 
-A [hereditarily paracompact](../properties/hereditarily-paracompact.md),
+A [hereditarily paracompact](../properties/hereditarily-paracompact.md)
 [$k_2$-space](../properties/k2-space.md) with
 [countable dimension](../properties/countable-dimensional.md)
 is [sequential](../properties/sequential.md).

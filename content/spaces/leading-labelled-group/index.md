@@ -35,7 +35,9 @@ with $r=0$ and $e(n)=n+1$. This space has
 
 ## Description
 
-These groups are countable, regular, homogeneous and
+These groups are [countable](../../families/leading-index-groups/values/countable.md),
+[regular](../../families/leading-index-groups/index.md),
+[homogeneous](../../families/leading-index-groups/values/homogeneous.md) and
 [Fréchet–Urysohn](../../families/leading-index-groups/values/frechet-urysohn.md).
 They and all their dense subspaces
 [have $\alpha_4$ and fail $\alpha_3$](../../families/leading-index-groups/results/alpha.md).

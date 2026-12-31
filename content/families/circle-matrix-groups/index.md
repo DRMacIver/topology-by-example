@@ -34,8 +34,8 @@ of $K\times K$ with the subspace topology. Here $w$ has finite support.
 
 ## Description
 
-The rows form a dense connected subspace. Each fibre
-of the second projection is a
+The rows form a [dense connected subspace](values/connected.md).
+Each nonempty fibre of the second projection is a
 [closed, sequentially open copy](../../theorems/circle-matrix-sequential-copies.md)
 of $G$. In particular, any sequence converging in $H$ has a tail
 in the fibre of its limit. This transfers

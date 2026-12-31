@@ -7,8 +7,8 @@ lean: TopologyByExample.Alpha.PolarGap.one_of_small
 lean_proof: TopologyByExample.Alpha.PolarGap.one_of_small G h_cofinal_if_small
 ---
 If $\mathfrak t>\aleph_1$ the [general result](../results/large.md)
-applies. Otherwise [the tower number equals $\aleph_1$](../../../theorems/tower-number-uncountable.md),
-so the two sides satisfy the cofinality condition.
+applies. Otherwise the [lower bound $\mathfrak t\ge\aleph_1$](../../../theorems/tower-number-uncountable.md)
+gives $\mathfrak t=\aleph_1$, so the two sides satisfy the cofinality condition.
 
 Let $S_n$ be countably infinite sets converging to the same point.
 The limit is $p$ or $q$. We may remove $p,q$ from each $S_n$ since

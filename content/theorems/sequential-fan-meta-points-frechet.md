@@ -19,9 +19,9 @@ Then $X$ is [Fréchet–Urysohn](../properties/frechet-urysohn.md).
 ## Proof
 
 It suffices to consider a [closed separable subspace](sequential-fan-separable.md)
-$C$. A point-countable open refinement on $C$ is obtained by
-extending the given cover by the exterior, refining on $X$ and
-restricting to $C$. Thus $C$ is
+$C$. Given an open cover of $C$, lift its members to open sets
+in $X$ and add $X\setminus C$. Restrict a point-countable open
+refinement to $C$ to see that $C$ is meta-Lindelöf. Thus $C$ is
 [Lindelöf](meta-lindelof-separable-implies-lindelof.md). It inherits
 Hausdorffness and $G_\delta$ points, so has
 [countable closed pseudocharacter](lindelof-t2-gdelta-points-imply-countable-closed-pseudocharacter.md).

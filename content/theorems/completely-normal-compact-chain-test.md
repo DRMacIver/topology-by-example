@@ -11,17 +11,20 @@ lean: TopologyByExample.Alpha.NormalLimits.capture
 Let $X$ be [locally compact](../properties/locally-compact.md) and
 [completely normal](../properties/completely-normal.md), and suppose
 the generic points in each singleton closure form a relative $G_\delta$.
-For each $x$ and each neighbourhood $D$ of $x$ there exist decreasing
-compact neighbourhoods $K_n\subseteq D$ of $x$ such that, whenever an
-ultrafilter converges to $x$, its other limits in $K_n$ eventually
-all lie in any given neighbourhood of $x$.
+For each $x$ and each [ultrafilter](../glossary/filter-and-ultrafilter.md) $p$
+converging to $x$ there are decreasing compact sets $K_n\in p$ such
+that for every open neighbourhood $U$ of $x$, some $K_n$ contains
+no limit of $p$ outside $U$.
 
 ## Proof
 
+In fact, given any neighbourhood $D$ of $x$, we can choose the
+$K_n$ to be neighbourhoods of $x$ inside $D$, independently of $p$.
 Write $y\le z$ if $y\in\overline{\{z\}}$. Choose the
 [neighbourhoods $V_n$ on the chain below $x$](completely-normal-specialization-chains.md).
 By local compactness take a compact neighbourhood $K_0$ in $D$,
-then $K_{n+1}$ in $K_n\cap V_n$.
+then $K_{n+1}$ in $K_n\cap V_n$. Every ultrafilter converging
+to $x$ contains each $K_n$.
 
 Given an open neighbourhood $U$ of $x$, take $n$ with
 $V_n\cap\overline{\{x\}}\subseteq U$. If an ultrafilter converges

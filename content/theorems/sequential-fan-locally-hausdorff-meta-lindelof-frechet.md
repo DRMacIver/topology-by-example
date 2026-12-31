@@ -20,10 +20,10 @@ Then $X$ is [Fréchet–Urysohn](../properties/frechet-urysohn.md).
 
 Work on a [closed separable subspace](sequential-fan-separable.md) $C$.
 It inherits [sequentiality](closed-subspace-sequential.md),
-locally Hausdorff and countable fan tightness.
-It also inherits the $G_\delta$ property and is meta-Lindelöf
-by extending open covers by the exterior and restricting their
-refinements. Thus $C$ is
+local Hausdorffness, countable fan tightness and the $G_\delta$ property.
+Given an open cover of $C$, lift its members to open sets in $X$ and
+add $X\setminus C$. Restrict a point-countable open refinement to $C$
+to see that $C$ is meta-Lindelöf. Thus $C$ is
 [Lindelöf](meta-lindelof-separable-implies-lindelof.md) and hence
 [hereditarily Lindelöf](gdelta-space-lindelof-implies-hereditarily-lindelof.md).
 Apply the [hereditarily Lindelöf locally Hausdorff case](sequential-fan-locally-hausdorff-hereditarily-lindelof-frechet.md). $\blacksquare$

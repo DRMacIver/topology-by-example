@@ -37,8 +37,15 @@ in $A$ converges to $x\in X\setminus A$. It eventually misses every
 finite subset of $A$ because $X^*$ is [$T_1$](unique-sequential-limits-implies-t1.md).
 Thus it also converges to $\infty$, a contradiction.
 
-Since $A$ is countable, any well-ordered net of distinct points in $A$
-has a countable cofinal sequence, possibly constant at a last term.
-Pseudoradiality therefore gives closedness of $A$ in $X$. This makes
+If $A$ were not closed in $X$, pseudoradiality would give a
+well-ordered net in $A$ converging to some $x\in X\setminus A$.
+By $T_1$ the net eventually avoids each point of $A$. The countably
+many cutoffs have no common upper bound, since a term at such a bound
+would miss all of $A$. Their successive finite maxima therefore give
+a [cofinal sequence](pseudoradial-countable-implies-sequential.md)
+of indices, yielding an ordinary sequence in $A$ converging to $x$.
+This contradicts sequential closedness.
+
+Thus every such $A$ is closed in $X$. This makes
 $S\cap X$ closed discrete, so it meets compact sets finitely. Apply
 the [compact-finiteness test](one-point-alpha-compact-finite-test.md). $\blacksquare$

@@ -16,7 +16,8 @@ then $X$ is [paracompact](../properties/paracompact.md).
 
 ## Proof
 
-Fix an open cover. For each point take a compact set $K$ of countable
+If $X$ is empty, the empty refinement suffices. Otherwise fix an open
+cover. For each point take a compact set $K$ of countable
 character containing it. The closure $\overline K$ is
 [countably compact](collectionwise-hausdorff-countably-compact-closures.md)
 and Lindelöf, hence compact. Choose a finite subfamily covering
@@ -24,8 +25,9 @@ $\overline K$. By [separating $K$ from the complement of its union](collectionwi
 we obtain an open neighbourhood of $K$ whose closure is covered by
 this finite subfamily.
 
-Choose countably many such neighbourhoods $W_n$ covering $X$, with
-finite subfamilies $\mathcal F_n$ covering their closures. At stage $n$
+Take a countable subcover and list its members as $W_n$, repeating
+members if necessary. Let $\mathcal F_n$ be the finite subfamily
+covering $\overline{W_n}$. At stage $n$
 use the open sets
 $$
 U\setminus\bigcup_{i<n}\overline{W_i},\qquad U\in\mathcal F_n.

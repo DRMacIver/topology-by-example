@@ -21,7 +21,7 @@ $\alpha_1\Rightarrow\alpha_{1.5}\Rightarrow\alpha_2\Rightarrow
 
 ## Proof
 
-By [the equality of the pseudo-intersection and tower numbers](tower-number-continuum-implies-p-eq-c.md),
+By [the equality of the pseudo-intersection and tower numbers](pseudo-intersection-number-eq-tower-number.md),
 $\mathfrak p=\mathfrak c$. Choose
 [tests for the matrix and its power](../families/power-alpha-matrices/results/tests.md).
 Take the [corner topology](../families/power-alpha-matrices/index.md)

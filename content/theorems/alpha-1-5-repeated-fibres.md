@@ -26,9 +26,11 @@ and let $T_n$ be the union of the first $n+1$ resulting sets.
 Choose one representative in $H$ of each value in each $T_n$,
 using distinct points for all the choices. There are countably many
 requests, and at each step infinitely many points in the relevant fibre.
-The representative sets $R_n$ are pairwise disjoint. They converge
-to $x$ because $T_n$ converges to $f(x)$ and the restriction of $f$
-to each $R_n$ is injective.
+The representative sets $R_n$ are pairwise disjoint. Given a
+neighbourhood $V$ of $x$, take $U$ with $H\cap f^{-1}(U)\subseteq V$
+as in the hypothesis. Each $T_n$ has only finitely many values outside
+$U$, each with just one representative in $R_n$. Thus $R_n$ converges
+to $x$.
 
 By $\alpha_{1.5}$ some set $A\subseteq\bigcup_n R_n$ converges to
 $x$ and contains almost all of $R_n$ for infinitely many $n$.

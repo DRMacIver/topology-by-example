@@ -15,10 +15,12 @@ is [paracompact](../properties/paracompact.md).
 
 ## Proof
 
-Given an open cover, the [closed class argument](pseudonormal-small-closed-classes-compact-closures.md)
+If the space is empty, the empty refinement suffices. Otherwise fix
+an open cover. The [closed class argument](pseudonormal-small-closed-classes-compact-closures.md)
 gives each point an open neighbourhood whose closure lies in a member
-of the cover. Choose countably many such neighbourhoods $W_n$ covering
-the space, and cover members $U_n$ with $\overline{W_n}\subseteq U_n$.
+of the cover. Take a countable subcover of these neighbourhoods and
+list them as $W_n$, repeating members if necessary. Choose members
+$U_n$ of the original cover with $\overline{W_n}\subseteq U_n$.
 The sets $U_n\setminus\bigcup_{i<n}\overline{W_i}$ form a locally
 finite open refinement. Each point is covered at the first index
 whose closed neighbourhood $\overline{W_n}$ contains it, and $W_n$

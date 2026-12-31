@@ -25,6 +25,6 @@ converge to $o$, the set of indices used passes the tests on both
 sides. Being row-finite, it is finite by the third condition.
 Again the limit must lie in $A$ since finite sets are closed.
 
-Thus $A$ is sequentially closed but not closed. Since closed
-subspaces of sequential spaces are sequential, the square cannot
-be sequential. $\blacksquare$
+Thus $A$ is sequentially closed but not closed. Since
+[closed subspaces of sequential spaces are sequential](../../../theorems/closed-subspace-sequential.md),
+the square cannot be sequential. $\blacksquare$
