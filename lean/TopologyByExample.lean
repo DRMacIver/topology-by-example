@@ -7320,6 +7320,10 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.DispersionLindelof
+public import TopologyByExample.Theorems.LocalCompactDispersion
+public import TopologyByExample.Theorems.OpenComponentBase
+public import TopologyByExample.Theorems.DispersionPartitionDimension
 public import TopologyByExample.Theorems.AlphaWRegularFanTests
 public import TopologyByExample.Theorems.AlphaWRegularFour
 public import TopologyByExample.Theorems.AlphaWRegularGame

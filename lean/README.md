@@ -5511,6 +5511,12 @@ finite histories in the W-game to test separation and compact neighbourhoods.
 This also gives criteria for Fréchet selection at infinity in one-point
 compactifications.
 
+The modules `LocalCompactDispersion`, `OpenComponentBase`,
+`DispersionOrbitCover` and `DispersionLindelof` give base and covering
+bounds for components under countable dispersion. `NormalSmallDispersion`
+and `DispersionPartitionDimension` obtain covering dimension at most one
+by separating two closed pairs, then gluing shrinkings on clopen pieces.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
