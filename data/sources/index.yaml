@@ -4534,3 +4534,11 @@
   edition: arXiv version 1507.06362v3
   year: 2015
   url: https://arxiv.org/abs/1507.06362v3
+
+- id: repovs-zdomskyy-productively-hurewicz
+  kind: reference
+  authors: [Dušan D. Repovš, Lyubomyr Zdomskyy]
+  title: 'On the interplay between productively Menger and productively Hurewicz spaces in models of $\mathfrak b=\mathfrak d$'
+  edition: arXiv version 2503.17969v1
+  year: 2025
+  url: https://arxiv.org/abs/2503.17969v1
