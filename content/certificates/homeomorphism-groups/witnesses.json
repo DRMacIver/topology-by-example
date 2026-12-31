@@ -8416,6 +8416,18 @@
     {
       "recipe": "bernstein-product-full",
       "pattern": "00000111001100111101000"
+    },
+    {
+      "pattern": "00000011101100101101000",
+      "recipe": "nd-full-plane"
+    },
+    {
+      "pattern": "00000100000010001111000",
+      "recipe": "uniform-cone(stone-cech-naturals)"
+    },
+    {
+      "pattern": "00001100001010100001000",
+      "recipe": "sierpinski-join(van-mill-boolean-group, open-extension-paired-leaf-order)"
     }
   ]
 }

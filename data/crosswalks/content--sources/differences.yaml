@@ -2376,15 +2376,20 @@
   - '00001111000110011011011111'
   - '00001111100110011011011111'
   - '00001111100100001111011111'
+  - '00000010010100001111011111'
+  - '10000010010100001111011111'
+  - '00000011010100001111011111'
+  - '10000011010100001111011111'
   - '00001111110100001111011111'
   - '00001111111100001111011111'
   - '00001111100100011111011111'
   - '11111111100100001111111111'
   - '11111111111100001111111111'
   note: Our Lean-verified implication theory rules out every combination excluded
-    by the pinned π-Base projection and 693 additional combinations. Four of these
+    by the pinned π-Base projection and 697 additional combinations. Four of these
     violate second countability of locally connected zero-dimensional Lindelöf
-    spaces. Other obstructions carry theorems on Hausdorff or metrizable spaces to
+    spaces, and four more ask for a compact normal
+    connected locally connected second-countable space that is not path connected. Other obstructions carry theorems on Hausdorff or metrizable spaces to
     spaces without T0 through the Kolmogorov quotient, such as countable compactness
     of normal pseudocompact R0 spaces and local path connectedness of locally
     compact, locally connected pseudometrizable spaces.

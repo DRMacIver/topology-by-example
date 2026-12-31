@@ -1,6 +1,7 @@
 """Unit and integration tests for the Topology by Example journal."""
 from __future__ import annotations
 
+import re
 import subprocess
 from pathlib import Path
 
@@ -250,6 +251,65 @@ def test_site_builds_journal_pages_and_archives_old_pdfs(tmp_path: Path):
     assert "Version 1.1.0" in bib_text
     old_bib_text = (out / "journal" / "00001" / "TBE-J-00001-v1.0.0.bib").read_text(encoding="utf-8")
     assert "Version 1.0.0" in old_bib_text
+
+
+def test_journal_site_typesets_tex_in_titles_nav_and_search(tmp_path: Path):
+    cdir = tmp_path / "content"
+    for sub in ("properties", "spaces", "theorems", "operators", "axioms", "slices", "problems", "families"):
+        (cdir / sub).mkdir(parents=True)
+    (cdir / "properties" / "p.md").write_text(
+        "---\nname: P\nlean: P X\nforms:\n  predicate: is P\n  negation: is not P\n"
+        "  plural: are P\n  plural_negation: are not P\n  adjective: P\n---\nProperty P.\n",
+        encoding="utf-8",
+    )
+    (cdir / "spaces" / "s").mkdir(parents=True)
+    (cdir / "spaces" / "s" / "index.md").write_text(
+        "---\nname: S\nconstruction: base\nlean:\n  type: S\n---\nSpace S.\n",
+        encoding="utf-8",
+    )
+
+    jdir = tmp_path / "journal"
+    pdir = _make_paper(
+        jdir,
+        paper_id="TBE-J-00001",
+        slug="sample",
+        version="1.0.0",
+        date="2026-12-18",
+    )
+    manifest = (pdir / "paper.yaml").read_text(encoding="utf-8")
+    manifest = manifest.replace(
+        'title: "A Sample Journal Theorem"', 'title: "Metacompactness of $C_p(\\\\omega_1 + 1)$"'
+    ).replace(
+        'short_title: "Sample theorem"', 'short_title: "Metacompactness of $C_p(\\\\omega_1 + 1)$"'
+    )
+    (pdir / "paper.yaml").write_text(manifest, encoding="utf-8")
+
+    out = tmp_path / "_site"
+    build_site(
+        out,
+        cdir,
+        SiteConfig(
+            lean_dir=None,
+            monographs_source_dir=None,
+            open_problems_catalogue=None,
+            open_problems_solutions=None,
+            journal_dir=jdir,
+        ),
+        with_sources=False,
+    )
+
+    math_span = '<span class="math">\\(C_p(\\omega_1 + 1)\\)</span>'
+    idx = (out / "journal" / "index.html").read_text(encoding="utf-8")
+    assert f'<a href="../journal/00001/index.html">Metacompactness of {math_span}</a>' in idx
+
+    page = (out / "journal" / "00001" / "index.html").read_text(encoding="utf-8")
+    assert "<title>TBE-J-00001: Metacompactness of Cₚ(ω₁ + 1) · " in page
+    nav = re.search(r'<nav id="site-nav".*?</nav>', page, re.S).group(0)
+    assert f'TBE-J-00001: Metacompactness of {math_span}' in nav
+    assert "$" not in nav
+
+    search_js = (out / "static" / "search-index.js").read_text(encoding="utf-8")
+    assert '"n": "Metacompactness of Cₚ(ω₁ + 1)"' in search_js
 
 
 def test_repo_journal_manifests_and_pdfs_valid():

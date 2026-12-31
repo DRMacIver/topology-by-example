@@ -58,4 +58,19 @@ theorem submaximal_iff : SubmaximalSpace (FiniteLeafExtension X) ↔ DiscreteTop
 theorem tHalf_iff : THalfSpace (FiniteLeafExtension X) ↔ T1Space X :=
   THalfSpace.iff_of_isClosedEmbedding embedding dense_leaves open_off_base
 
+/-- A private sequence extension is separable precisely when the original space is countable. -/
+theorem separable_iff :
+    TopologicalSpace.SeparableSpace (FiniteLeafExtension X) ↔ Countable X := by
+  constructor
+  · intro ⟨D, hDc, hDd⟩
+    have hmem : ∀ x : X, leaf (x, 0) ∈ D := fun x ↦ by
+      obtain ⟨z, hz, hzD⟩ := hDd.inter_open_nonempty {leaf (x, 0)} (clopen_leaf (x, 0)).isOpen
+        ⟨leaf (x, 0), rfl⟩
+      exact (mem_singleton_iff.mp hz) ▸ hzD
+    have : Countable D := hDc.to_subtype
+    exact Function.Injective.countable (f := fun x : X ↦ (⟨leaf (x, 0), hmem x⟩ : D))
+      fun x y h ↦ (Prod.mk.inj (FiniteLeafExtension.leaf.inj (congrArg Subtype.val h))).1
+  · intro _
+    infer_instance
+
 end TopologyByExample.FiniteLeafExtension

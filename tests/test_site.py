@@ -1647,6 +1647,91 @@ def test_tex_in_names_is_typeset_everywhere(tmp_path):
         assert bad is None, (f, bad.group(0))
 
 
+def test_tex_in_references_and_bibliography_is_typeset(tmp_path):
+    """Inline TeX in bibliography titles and reference locators is typeset inside citation links,
+    bibliography entries, and backlink locators (both native and Jinja), and loads MathJax even
+    when references are the page's only mathematics."""
+    from topology_by_example.content_references import ReferenceContext
+    from topology_by_example.site.build import SiteConfig, Sources
+    from topology_by_example.site import views
+
+    content = _copy_lean_fixture(tmp_path)
+    ax_dir = content / "axioms"
+    ax_dir.mkdir(exist_ok=True)
+    (ax_dir / "partition.md").write_text(
+        "---\n"
+        "name: Closed partition axiom\n"
+        "consistency: Holds relative to ZFC.\n"
+        "lean: Toy.partition\n"
+        "references:\n"
+        "  - {source: miller-1980, locator: 'Definition of $D(\\kappa)$, Theorem 3', note: 'consistency on $\\aleph_1$'}\n"
+        "---\n"
+        "## Statement\n\n"
+        "Every interval splits cleanly.\n",
+        encoding="utf-8",
+    )
+    bib = [{
+        "id": "miller-1980",
+        "kind": "reference",
+        "authors": ["Arnold W. Miller"],
+        "title": r"Covering $2^\omega$ with $\omega_1$ disjoint closed sets",
+        "year": 1980,
+    }]
+    src = Sources(bibliography=bib, ref_ctx=ReferenceContext(bibliography={e["id"]: e for e in bib}))
+    res = build_site(
+        tmp_path / "site",
+        content,
+        config=SiteConfig(
+            lean_dir=None,
+            strict=False,
+            monographs_source_dir=None,
+            open_problems_catalogue=None,
+            open_problems_solutions=None,
+            journal_dir=None,
+        ),
+        sources=src,
+    )
+    out = res.out
+    expected_title = (
+        '<cite>Covering <span class="math">\\(2^\\omega\\)</span> with '
+        '<span class="math">\\(\\omega_1\\)</span> disjoint closed sets</cite>'
+    )
+    expected_loc = 'Definition of <span class="math">\\(D(\\kappa)\\)</span>, Theorem 3'
+
+    ax_html = (out / "axioms" / "partition.html").read_text(encoding="utf-8")
+    assert f'<a href="../bibliography.html#bib-miller-1980">{expected_title}</a>' in ax_html
+    assert expected_loc in ax_html
+    assert "tex-chtml.js" in ax_html
+    ax_jinja = res.site.render_html_jinja(
+        "axioms/partition.html", "axiom.html", view=views.axiom_view(res.site, "partition", "../")
+    )
+    assert ax_html == ax_jinja
+
+    bib_html = (out / "bibliography.html").read_text(encoding="utf-8")
+    assert expected_title in bib_html
+    assert f'<span class="bib-loc">({expected_loc})</span>' in bib_html
+    assert "tex-chtml.js" in bib_html
+    bib_jinja = res.site.render_html_jinja(
+        "bibliography.html", "bibliography.html", view=views.bibliography_view(res.site, "")
+    )
+    assert bib_html == bib_jinja
+
+    for f in out.rglob("*.html"):
+        html = f.read_text(encoding="utf-8")
+        for m in re.finditer(r"<title>(.*?)</title>|\btitle=\"([^\"]*)\"", html):
+            v = m.group(1) or m.group(2)
+            assert "$" not in v and "\\" not in v, (f, v)
+        text = re.sub(
+            r"<head>.*?</head>|<script.*?</script>|<span class=\"math[^\"]*\">.*?</span>|<code>.*?</code>",
+            "",
+            html,
+            flags=re.S,
+        )
+        text = re.sub(r"<[^>]+>", " ", text)
+        bad = re.search(r".{0,40}(?:\$|\\[A-Za-z(]).{0,40}", text)
+        assert bad is None, (f, bad.group(0))
+
+
 # ----- navigation, the front page and leading on
 
 

@@ -89,6 +89,8 @@ OP_DISPLAY = {
     "double-cofinite-point": r"\mathrm{Cof}_2",
     "open-extension": r"\mathrm{Ext}_{\mathrm{op}}",
     "one-point-compactification": r"\alpha",
+    "uniform-cone": r"\mathrm{Cone}",
+    "sierpinski-join": r"\triangleleft",
 }
 
 
@@ -259,6 +261,9 @@ def format_expr_tex(expr, space_names: dict[str, str], top: bool = True) -> str:
         return inner if top else "(" + inner + ")"
     if op == "wedge":
         inner = format_expr_tex(args[0], space_names, False) + r" $\vee$ " + format_expr_tex(args[1], space_names, False)
+        return inner if top else "(" + inner + ")"
+    if op == "sierpinski-join":
+        inner = format_expr_tex(args[0], space_names, False) + r" $\triangleleft$ " + format_expr_tex(args[1], space_names, False)
         return inner if top else "(" + inner + ")"
     sym = OP_DISPLAY.get(op, rf"\text{{{tex_escape(op)}}}")
     inner = ", ".join(format_expr_tex(a, space_names, True) for a in args)

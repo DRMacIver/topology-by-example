@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m with context %}
-{% block title %}{{ paper.id }}: {{ paper.short_title }}{% endblock %}
+{% block title %}{{ paper.id }}: {{ site.journal_plain(paper.short_title, paper.id) }}{% endblock %}
 {% block main %}
 {{ m.crumb("journal/index.html", "Journal") }}
 <h1>{{ site.journal_inline(paper.title, paper.id) }}</h1>

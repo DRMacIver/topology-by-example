@@ -18,6 +18,7 @@ public import TopologyByExample.Spaces.ThinDeletionRothberger
 public import TopologyByExample.Spaces.ThinDeletionSquares
 public import TopologyByExample.Spaces.ThinDeletionStrongZero
 public import TopologyByExample.Spaces.ThinDeletionZeroPieces
+public import TopologyByExample.Theorems.ThinDeletionCompactOpen
 
 /-!
 # Bounded nowhere dense deletions

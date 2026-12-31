@@ -5,7 +5,7 @@ A central lesson of Volume~1 is that a small toolkit of topological operators---
 
 When we merged the six smaller collections into the 26-property framework, the baseline witness search using only previously formalised transfer theorems produced $1{,}312$ $\ZFC$ profiles. The primary bottleneck was that Volume~1's flagship operators for separation and connectedness (\texttt{wedge}, \texttt{indiscrete-tail-blowup}, \texttt{indiscrete-loop-blowup}, and \texttt{uniform-cone}) had no transfer theorems for the eight countability and compactness properties outside Volume~1, and \texttt{product} lacked continuous-projection reflection for countable compactness.
 
-Closing those $34$ operator transfers in Lean~4 immediately lifted $\ZFC$ coverage from $1{,}312$ to $3{,}073$ profiles ($+1{,}761$ profiles) without constructing any new base spaces. \Cref{tab:wip-operators} counts the uses of each operator in the current collection of $4{,}049$ witnesses.
+Closing those $34$ operator transfers in Lean~4 immediately lifted $\ZFC$ coverage from $1{,}312$ to $3{,}073$ profiles ($+1{,}761$ profiles) without constructing any new base spaces. \Cref{tab:wip-operators} counts the uses of each operator in the current collection of $4{,}105$ witnesses.
 
 \input{generated/operator_table}
 
@@ -88,3 +88,11 @@ Conversely:
 \end{proof}
 
 Finally, for finite Cartesian products $X \times Y$ with nonempty factors, the continuous surjective projections $\pi_1 : X \times Y \to X$ and $\pi_2 : X \times Y \to Y$ reflect countable compactness ($\mathrm{CC}(X \times Y) \Rightarrow \mathrm{CC}(X) \land \mathrm{CC}(Y)$), complementing the previously formalised compact-factor preservation theorem ($\mathrm{CC}(X) \land \mathrm{Cmp}(Y) \Rightarrow \mathrm{CC}(X \times Y)$).
+
+\section{Half-Interval Extensions and Sierpi\'nski Joins}
+
+Two further constructions expand coverage across non-Hausdorff $T_1$ spaces and non-$R_0$ spaces.
+
+For a space $X$, the \emph{half-interval extension} $X \cup (0,1]$ adjoins a dense open copy of $(0,1]$ on $X \sqcup (0,1]$ such that every neighbourhood of each $x \in X$ contains an initial segment $(0,\varepsilon)$ for some $\varepsilon > 0$. This leaves $X$ embedded as a closed subspace and makes $X \cup (0,1]$ unconditionally separable, infinite, uncountable, locally connected, locally path-connected, and (when $X \neq \emptyset$) path-connected and non-totally-disconnected, while failing $T_2$ whenever $|X| \ge 2$. At the same time it preserves and reflects $T_0$, $T_1$, $\mathrm{C}_1$, $\mathrm{C}_2$, $\mathrm{Lin}$, $\sigma\text{-}\mathrm{Cmp}$, and $\mathrm{WLC}$, as well as $\mathrm{Cmp}$, $\mathrm{CC}$, and $\mathrm{SeqC}$ when $X \neq \emptyset$.
+
+Given spaces $X$ and $Y$, the \emph{Sierpi\'nski join} $X \triangleleft Y$ places $Y$ as an open subspace and $X$ as its closed complement on $X \sqcup Y$, requiring every open set meeting $X$ to contain all of $Y$. Unconditionally, $X \triangleleft Y$ satisfies $T_0$, $\mathrm{C}_1$, or $\mathrm{C}_2$ if and only if both $X$ and $Y$ do. Whenever both factors are nonempty, $X \triangleleft Y$ is path-connected and strongly connected, fails $R_0$ (and hence all separation axioms from $T_1$ upward and zero-dimensionality), satisfies $\mathrm{Cmp}$, $\mathrm{Lin}$, $\sigma\text{-}\mathrm{Cmp}$, $\mathrm{CC}$, $\mathrm{SeqC}$, and $\mathrm{WLC}$ if and only if the closed factor $X$ does, and satisfies $\mathrm{Sep}$, $\mathrm{LC}$, and $\mathrm{LP}$ if and only if the open factor $Y$ does. In this way $X \triangleleft Y$ decouples compact covering invariants from local connectedness and separability while preserving $T_0$.
