@@ -1,0 +1,15 @@
+problem_id: TBE-OP-9485
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-31"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallBases.group
+forcing_declaration: TopologyByExample.Forcing.continuumPartitionConsistentOfSupercompact
+points: 5
+notes: >-
+  A topological group is regular, so the bound of Dow and Juhász rules
+  out the example under the partition principle at the continuum. The
+  existence direction remains open.

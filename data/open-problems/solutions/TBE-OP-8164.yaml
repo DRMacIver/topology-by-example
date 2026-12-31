@@ -1,14 +1,29 @@
 problem_id: TBE-OP-8164
-resolution: consistent
-side: consistent
-date: "2026-12-19"
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Resolved.wideFullyT4
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 5
-notes: >-
-  Under CH the row space of a Cantor cube has weight greater than the
-  continuum. It is fully T₄, T₁ and hereditarily Lindelöf.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-19"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.wideFullyT4
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 5
+    notes: >-
+      Under CH the row space of a Cantor cube has weight greater than the
+      continuum. It is fully T₄, T₁ and hereditarily Lindelöf.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-31"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallBases.fullyNormal
+    forcing_declaration: TopologyByExample.Forcing.continuumPartitionConsistentOfSupercompact
+    points: 5
+    notes: >-
+      Full normality and T₁ give regularity, so the bound of Dow and Juhász
+      applies to the hereditarily Lindelöf space. This supplies the other
+      consistency direction relative to a supercompact cardinal.

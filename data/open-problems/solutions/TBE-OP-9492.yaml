@@ -1,13 +1,28 @@
 problem_id: TBE-OP-9492
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: "GPT-6.3 Astra"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.WideFibers.zero
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 5
-notes: >-
-  Under CH the wide row space is hereditarily Lindelöf of weight above the continuum and has a clopen basis as a subspace of a Cantor cube. The ZFC question remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: "GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.WideFibers.zero
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 5
+    notes: >-
+      Under CH the wide row space is hereditarily Lindelöf of weight above the continuum and has a clopen basis as a subspace of a Cantor cube. The ZFC question remains open.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-31"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallBases.zero
+    forcing_declaration: TopologyByExample.Forcing.continuumPartitionConsistentOfSupercompact
+    points: 5
+    notes: >-
+      A clopen basis gives regularity, so the bound of Dow and Juhász
+      applies to the hereditarily Lindelöf space. This supplies the other
+      consistency direction relative to a supercompact cardinal.
