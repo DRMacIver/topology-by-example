@@ -2017,12 +2017,14 @@ public import TopologyByExample.Forcing.Iteration.Continuum
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Amalgamation
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Bookkeeping
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.BooleanStage
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.BoundedCCC
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.BoundedPreorder
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.CentredStages
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.ChainCondition
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.CohenReals
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.CountableTraces
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.Density
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.FinalModel
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.ForcingAxiom
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.FormulaBook
@@ -2031,6 +2033,7 @@ public import TopologyByExample.Forcing.Iteration.FiniteSupport.Generic
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.GroundBounds
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Kept
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.LateNames
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.LimitDensity
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.NamedOrder
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Narrow
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Order
@@ -2039,6 +2042,7 @@ public import TopologyByExample.Forcing.Iteration.FiniteSupport.Recursion
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SouslinTree
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Stage
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.SuccessorDensity
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.TraceTables
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Transfer
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Unbounded
@@ -2833,6 +2837,7 @@ public import TopologyByExample.Forcing.PointKept.Widths
 public import TopologyByExample.Forcing.Poset.Automorphism
 public import TopologyByExample.Forcing.Poset.Basic
 public import TopologyByExample.Forcing.Poset.CompleteEmbedding
+public import TopologyByExample.Forcing.Poset.Density
 public import TopologyByExample.Forcing.Poset.Generic
 public import TopologyByExample.Forcing.Poset.Meets
 public import TopologyByExample.Forcing.Poset.OnePoint

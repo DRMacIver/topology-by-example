@@ -4232,6 +4232,8 @@ satisfies S₁(Ω, 𝒪_{ω-gp}) but not S₁(Ω, Ω) (`OpenProblems/Resolved/We
 
 The [guide to the forcing library](TopologyByExample/Forcing/README.md) describes its general theory: posets and their
 extensions, iterations, Boolean completions, definability, the properties of a universe and Cichoń's maximum.
+For the [density of finite-support iterations](TopologyByExample/Forcing/Iteration/FiniteSupport/Density.lean)
+see the [successor and limit arguments](../notes/forcing/boolean/rodrigues.md#how-large-a-dense-presentation-is-needed).
 [Another page](TopologyByExample/Forcing/MODELS.md) lists the models which are built with it, among them the Miller,
 Laver, Cohen and random extensions, and the theorems of `Forcing/Universe` on the values of topological properties.
 

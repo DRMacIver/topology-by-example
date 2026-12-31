@@ -17,16 +17,13 @@ the current gaps and the commands for checking the model claims.
 ### Boolean completions
 
 The [guide](forcing/boolean/README.md) describes the Boolean completions of the library, and
-[another note](forcing/boolean/rodrigues.md) the arguments adapted from Vinicius de Oliveira Rodrigues. Three
-things are open.
+[another note](forcing/boolean/rodrigues.md) the arguments adapted from Vinicius de Oliveira Rodrigues.
 
-1. **The density of a finite-support iteration.** The successor estimate in Rodrigues's Lemma 16.3.7 is proved
-   (`twoStep_dense_bound_of_size`), but [Theorem 16.4.12](forcing/boolean/rodrigues.md#how-large-a-dense-presentation-is-needed)
-   is not. If the infinite cardinal $\kappa$ bounds the density of each iterand, the aim is
-   $\max(\kappa,|\gamma|)$ at stage $\gamma$. Relate the actual successor orders to `twoStepPoset`. At a limit,
-   assemble one ground family of dense sets from the earlier stages, prove that the union of their images is dense, and
-   bound it in the ground. An external choice of one set for each stage does not suffice, since the family has to be
-   coded in the ground. Start with the finite-support order of the library.
+1. **The density of a finite-support iteration.** [Theorem 16.4.12](forcing/boolean/rodrigues.md#how-large-a-dense-presentation-is-needed)
+   is proved in [`FSFrame.dense_bound_of_size`](../lean/TopologyByExample/Forcing/Iteration/FiniteSupport/Density.lean).
+   If the infinite ground cardinal $\kappa$ bounds the density of each iterand in every evaluation,
+   the ground has a dense set of size at most $\max(\kappa,|\gamma|)$ at stage $\gamma$.
+   The proof transfers check pairs back to finite functions and selects the earlier dense sets in the ground.
 2. **Capturing families in the bookkeeping.** The random and Mathias iterations use `StageCapture`. An iteration whose
    bookkeeping needs a whole family can pass the family returned by `finiteSupport_family` or
    `countableSupport_family` to the next step. State whether the stage is chosen after the generic is known: the
@@ -359,3 +356,5 @@ The Homeomorphism Groups v0.23.0 update was written by Codex (OpenAI’s AI mode
 The updates on compact tests, marked spaces, composition laws and Scott sobriety were written by Codex (OpenAI's AI model) under the direction of David R. MacIver.
 
 The algebraic topology update was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+
+The forcing update was written by Codex (OpenAI's AI model) working under the direction of Vinicius de Oliveira Rodrigues.

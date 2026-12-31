@@ -24,6 +24,11 @@ measured trees and finitely decisive orders, and the checks for model data.
   condition. `Narrow` (towers and splitting families) and `Unbounded` (unbounded families of functions) are cases of it.
   **To preserve another family with a finite support iteration**, describe it by `EventuallyHits` and prove `HitsBelow` for
   the iterands. `CountableTraces` has a class of orders to which this applies.
+  [Density](Iteration/FiniteSupport/Density.lean) gives Rodrigues's Theorem 16.4.12.
+  If an infinite ground cardinal $\kappa$ bounds the density of each iterand in every evaluation,
+  `FSFrame.dense_bound_of_size` bounds the density at $\gamma$ by $\max(\kappa,|\gamma|)$ in the ground.
+  [The proof](../../../notes/forcing/boolean/rodrigues.md#how-large-a-dense-presentation-is-needed)
+  works on the actual finite functions, with no bound on the size of the set of labels.
 - `TwoStep/`: the iteration of two posets, with names for the second.
 - `CS/`: iterations with countable support. `Recursion`, `Poset` and `Restrict` define them and compare the stages;
   `Proper` has the theorem that an iteration of proper posets is proper, whose limit step is in `LimitStep`; `KappaCC` and

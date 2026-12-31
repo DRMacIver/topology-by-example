@@ -27,7 +27,8 @@ construction.
   equivalence changes presentations, and a larger ground can even have other regular opens (`Boolean/ChangeGround`).
   A bound in the ground and an existential bound in the prefix extension give a
   [two-step bound in the ground](../../../lean/TopologyByExample/Forcing/Boolean/Total/Enumeration.lean),
-  `twoStep_dense_bound_of_size`. It hides the work on definability, validity of names and choice in the ground.
+  `twoStep_dense_bound_of_size`. The [finite-support induction](rodrigues.md#how-large-a-dense-presentation-is-needed)
+  transfers this bound to the original successor orders and chooses one family of dense sets in the ground at limits.
 * **Named objects.** `Boolean/Marked` adds finitely many named objects, and maps which keep their forced identity. A
   name can persist while a statement about it changes (`Marked/Example`). `Boolean/Joint` decides signed assertions
   together at their intended vertices. Their meet must be nonzero for one witness, and the top element if it is to
@@ -133,4 +134,5 @@ The capture argument for iterations is outside this directory, in
 random and Mathias iterations. What could be done next is in the [roadmap](../../ROADMAP.md#boolean-completions).
 
 This note was written by Codex (OpenAI’s AI model) and Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+David R. MacIver. The density update was written by Codex (OpenAI's AI model) working under the direction of
+Vinicius de Oliveira Rodrigues.
