@@ -107,7 +107,7 @@ theorem IsGenExt.exists_cohenReal (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
         have := trans (omega_mem (M := N)) (zfNat_mem_omega.{u} 2)
         have := trans (omega_mem (M := N)) hn
         generalize zfNat.{u} 2 = t at *
-        tvdef) fun q hq ↦ by
+        zfdef) fun q hq ↦ by
         by_cases h : ∃ i ∈ zfNat.{u} 2, ZFSet.pair n i ∈ q
         · exact ⟨q, hq, hX.le_refl q hq, h⟩
         push Not at h
@@ -133,9 +133,9 @@ theorem IsGenExt.exists_cohenReal (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
     exacts [rfl, (hrc h2 h1).elim, (hrc h1 h2).elim, rfl]
   refine ⟨y, mem_cantorRealsIn.mpr ⟨sep_mem_of_definable ?_ (prod_mem hw h2), hy⟩,
     fun T hT hTn hb ↦ ?_⟩
-  · tvdef
+  · zfdef
   obtain ⟨p, hp, t, ht, htp, htT⟩ := hX.meets_dense (Φ := fun p ↦ ∃ t ∈ rndBinSeqs.{u}, t ⊆ p ∧
-    t ∉ T) (by tvdef) fun q hq ↦
+    t ∉ T) (by zfdef) fun q hq ↦
       let ⟨p, hp, h1, h2⟩ := exists_seq hTn hq
       ⟨p, hp, pair_mem_cohenLe.mpr ⟨hp, hq, h1⟩, h2⟩
   exact htT (hb t ht fun z hz ↦ ZFSet.mem_sep.mpr ⟨(seq_mem_cohen (N := N) ht).2.2 hz, p,

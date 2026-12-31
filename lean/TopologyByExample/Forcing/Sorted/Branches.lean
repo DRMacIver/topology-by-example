@@ -50,7 +50,7 @@ theorem IsSorted.mem_of_initial (h : IsSorted N P R C Cl Bd)
   have hs := definable_decidesBelow (hN hP) hR' (hN hY)
   obtain ⟨ξ, hξ, A, -, -, hAC, hAs, hsort⟩ := h.press hX Set.Subset.rfl hX.aleph1_eq hH
     aleph1In_mem isStationaryIn_aleph1
-    (Φ := fun p u ↦ ZFSet.pair p p₀ ∈ R ∧ DecidesBelow P R Y p u) (by tvdef [hs]) fun u hu ↦ by
+    (Φ := fun p u ↦ ZFSet.pair p p₀ ∈ R ∧ DecidesBelow P R Y p u) (by zfdef [hs]) fun u hu ↦ by
       rw [hX.aleph1_eq] at hu
       obtain ⟨w, hw, hwx⟩ := hγ u hu
       obtain ⟨q, hq, hqD⟩ := hX.exists_decidesBelow hY hT (fun _ hη ↦ mem_aleph1_trans hη hu)
@@ -70,10 +70,10 @@ theorem IsSorted.mem_of_initial (h : IsSorted N P R C Cl Bd)
     have hput := definable_puts hP hR hY
     have hGd := hL.definable
     unfold Ψ
-    tvdef [hGd, hput]
+    zfdef [hGd, hput]
   suffices he : x = ZFSet.sep (fun η ↦ ∀ β ∈ aleph1In N,
       ∃ v ∈ aleph1In N, β ∈ v ∧ ∃ p ∈ P, Ψ v p η) (aleph1In N) from
-    he ▸ sep_mem_of_definable (by tvdef [hΨ]) hO
+    he ▸ sep_mem_of_definable (by zfdef [hΨ]) hO
   ext η
   refine ⟨fun hη ↦ ZFSet.mem_sep.mpr ⟨hx hη, fun β hβ ↦ ?_⟩, fun hη ↦ ?_⟩
   · obtain ⟨γ, hγ, hηγ, hβγ⟩ := exists_mem_aleph1In_above (hx hη) hβ
@@ -86,9 +86,9 @@ theorem IsSorted.mem_of_initial (h : IsSorted N P R C Cl Bd)
   · obtain ⟨hη, hu⟩ := ZFSet.mem_sep.mp hη
     have hηN := trans hO hη
     let I := ZFSet.sep (fun v ↦ ∃ p ∈ P, Ψ v p η) (aleph1In N)
-    have hI : I ∈ N := sep_mem_of_definable (by tvdef [hΨ]) hO
+    have hI : I ∈ N := sep_mem_of_definable (by zfdef [hΨ]) hO
     obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable hI hP
-      (P := fun v p ↦ Ψ v p η) (by tvdef [hΨ]) fun v hv ↦ (ZFSet.mem_sep.mp hv).2
+      (P := fun v p ↦ Ψ v p η) (by zfdef [hΨ]) fun v hv ↦ (ZFSet.mem_sep.mp hv).2
     obtain ⟨m, v, γ, hγ, hηγ, hvI, hlink⟩ := hL.link I hI ZFSet.sep_subset (fun β hβ ↦
       let ⟨v, hv, hβv, h⟩ := hu β hβ
       ⟨v, ZFSet.mem_sep.mpr ⟨hv, h⟩, hβv⟩) g hg hgf (fun v hv ↦ (hgs v hv).1) η hη

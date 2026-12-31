@@ -102,7 +102,7 @@ theorem exists_eventual_bound (hb : ¬ BoundingNumberEqAleph1In N)
   have hW : aleph1In N ∈ N := aleph1In_mem
   let F := ZFSet.sep (fun f ↦ ∃ a ∈ aleph1In N, ∃ ξ ∈ aleph1In N, ∀ l : ℕ, val f l = t a ξ l)
     (omegaFunsIn N)
-  have hF : F ∈ N := sep_mem_of_definable (by tvdef [term_val, ht]) omegaFunsIn_mem
+  have hF : F ∈ N := sep_mem_of_definable (by zfdef [term_val, ht]) omegaFunsIn_mem
   have hWW : ZFSet.prod (aleph1In N) (aleph1In N) ∈ N := prod_mem hW hW
   have hinj : HasInjectionIn N F (aleph1In N) := by
     refine hasInjectionIn_trans hF hWW hW ?_ (hasInjectionIn_prod_of_bounds hW
@@ -110,7 +110,7 @@ theorem exists_eventual_bound (hb : ¬ BoundingNumberEqAleph1In N)
       (hasInjectionIn_refl hW))
     obtain ⟨s, hs, hsf, hsR⟩ := Singular.select_rel hF hWW
       (R := fun f z ↦ ∃ a ∈ N, ∃ ξ ∈ N, z = ZFSet.pair a ξ ∧ ∀ l : ℕ, val f l = t a ξ l)
-      (by tvdef [term_val, ht]) fun f hf ↦ by
+      (by zfdef [term_val, ht]) fun f hf ↦ by
         obtain ⟨-, a, ha, ξ, hξ, h⟩ := ZFSet.mem_sep.mp hf
         exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨ha, hξ⟩, a, trans hW ha, ξ, trans hW hξ, rfl, h⟩
     refine ⟨s, hs, hsf, fun f hf g hg z _ hfz hgz ↦ ?_⟩
@@ -206,14 +206,14 @@ theorem exists_unlikely (H : Names hκ hω E p₀ ee (aleph1In M.carrier))
   have hσ {b c : (ℕ → ZFSet.{u}) → ℕ} (hb : FilterMiller.Term M.carrier b)
       (hc : FilterMiller.Term M.carrier c) :
       FilterMiller.Term M.carrier (fun ρ ↦ σ (b ρ) (c ρ)) :=
-    term_sInf (V := fun ρ i ↦ c ρ < β (b ρ) (i + 1) ∨ c ρ ≤ i) (by tvdef [hb, hc, hβ])
+    term_sInf (V := fun ρ i ↦ c ρ < β (b ρ) (i + 1) ∨ c ρ ≤ i) (by zfdef [hb, hc, hβ])
   -- the family of hit relations
   let FF := ZFSet.sep (fun z ↦ ∃ a ∈ M.carrier, ∃ ξ ∈ M.carrier, ∃ n k i : ℕ,
     z = ZFSet.pair a (ZFSet.pair (en n) (ZFSet.pair ξ (ZFSet.pair (en k) (en i)))) ∧
       Hit hκ hω ev E p₀ ee W a n ξ (σ n k) i)
     (ZFSet.prod W (ZFSet.prod ZFSet.omega (ZFSet.prod W (ZFSet.prod ZFSet.omega ZFSet.omega))))
   have hFF : FF ∈ M.carrier := sep_mem_of_definable
-    (by tvdef [hσ, definable_hit hE hp hee hW hev, DefTerm.en])
+    (by zfdef [hσ, definable_hit hE hp hee hW hev, DefTerm.en])
     (prod_mem hW (prod_mem omega_mem (prod_mem hW (prod_mem omega_mem omega_mem))))
   have hmem {a ξ : ZFSet.{u}} (ha : a ∈ W) (hξ : ξ ∈ W) (n k i : ℕ) :
       Hits (member W FF a) (zfNat n) ξ (zfNat k) (zfNat i) ↔
@@ -270,7 +270,7 @@ theorem exists_unlikely (H : Names hκ hω E p₀ ee (aleph1In M.carrier))
   obtain ⟨i, hi, hiv⟩ := exists_val_eq (N := M.carrier) (h := fun n ↦ code (S n)) (by
     refine .code (.finset ?_)
     simp only [hS]
-    tvdef [hT, hg', term_val, definable_likely hE hp])
+    zfdef [hT, hg', term_val, definable_likely hE hp])
   obtain ⟨C, hC, hCW, hCc, hCr⟩ := hrC a ha i hi
   refine ⟨C, hC, hCW, hCc, fun ξ hξ hξC ↦ ?_⟩
   obtain ⟨m₁, hm₁, h₁⟩ := hCr ξ hξ hξC

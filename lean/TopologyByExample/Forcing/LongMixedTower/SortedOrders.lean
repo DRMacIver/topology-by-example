@@ -58,7 +58,7 @@ theorem exists_retraction (hW : W ∈ N) (hO : O ∈ N) :
     ∃ c ∈ N, ∀ ξ ∈ W, ∀ i ∈ O, ZFSet.pair ξ i ∈ c ↔ i = ret O ξ := by
   have h0 := empty_mem N
   refine ⟨ZFSet.pairSep (fun ξ i ↦ i = ξ ∨ (ξ ∉ O ∧ i = ∅)) W O,
-    pairSep_mem (by tvdef) hW hO, fun ξ hξ i hi ↦ pair_mem_pairSep.trans ?_⟩
+    pairSep_mem (by zfdef) hW hO, fun ξ hξ i hi ↦ pair_mem_pairSep.trans ?_⟩
   by_cases h : ξ ∈ O
   · simp [hξ, hi, h, ret_of_mem h]
   · simp only [hξ, hi, true_and, h, not_false_eq_true, ret, ite_eq_right]
@@ -78,7 +78,7 @@ theorem unpad (hO : O ∈ N) (h0 : ∅ ∈ O) (hOW : O ⊆ W) (hR : R ∈ N)
   · obtain ⟨X, hX', hXm⟩ := hH
     have hc' := hX.subset_model hc
     exact ⟨ZFSet.sep (fun q ↦ ∃ ξ ∈ X, ZFSet.pair ξ q ∈ c) O,
-      sep_mem_of_definable (by tvdef) (hX.subset_model hO), fun p ↦ ZFSet.mem_sep.trans
+      sep_mem_of_definable (by zfdef) (hX.subset_model hO), fun p ↦ ZFSet.mem_sep.trans
         (and_congr_right fun _ ↦ exists_congr fun ξ ↦ and_congr_left fun _ ↦ hXm ξ)⟩
 
 /-- A countably traced preorder on the countable ordinals preserves column covers. -/

@@ -58,7 +58,7 @@ theorem exists_value (hT : T ∈ N) (hTs : IsStationaryIn N T) (hB : B ∈ N) (h
     exact ⟨γ, ZFSet.mem_sep.mpr ⟨h2, h3⟩, h1⟩
   obtain ⟨k, hk, hs⟩ := hTs.press_countable hT hK hKc (R := fun k γ ↦ (∃ ρ ∈ B,
     ZFSet.pair k ρ ∈ U ∧ ZFSet.pair γ ρ ∈ r) ∧ ∃ C ∈ powersetIn N (aleph1In N), IsClubIn N C ∧
-      ∀ γ ∈ C, γ ∈ T → ∀ ρ ∈ B, ZFSet.pair k ρ ∈ U → ZFSet.pair γ ρ ∉ r) (by tvdef [hcl])
+      ∀ γ ∈ C, γ ∈ T → ∀ ρ ∈ B, ZFSet.pair k ρ ∈ U → ZFSet.pair γ ρ ∉ r) (by zfdef [hcl])
     fun γ hγ ↦ by
       obtain ⟨-, ρ, hρ, h1⟩ := mem_supp.mp (hTr hγ)
       obtain ⟨k, hk, h2, h3⟩ := hno γ hγ ρ hρ h1
@@ -80,7 +80,7 @@ theorem definable_sparse (he : e ∈ N) (hd : d ∈ N) :
   have h2 := two_mem N
   have hw := omega_mem (M := N)
   unfold Sparse
-  tvdef
+  zfdef
 
 theorem exists_sparse (hi : IsIndexing (aleph1In N) e) (hd : IsBlocks N d) {p γ : ZFSet.{u}}
     (hp : p ∈ cohen N) (hγ1 : γ ∈ aleph1In N) :
@@ -135,7 +135,7 @@ theorem IsGenExt.cohen_works (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
         (∀ m ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair δ β) m ∈ e → m ∉ n) → η ∈ F ∨
           ∀ ξ ∈ aleph1In N, ZFSet.pair (ZFSet.pair δ n) ξ ∈ d →
             (δ ∈ s ∧ ZFSet.pair ξ ∅ ∈ q) ∨ (δ ∉ s ∧ ZFSet.pair ξ {∅} ∈ q))
-      (by tvdef) hr (fun β hβ q hq hqr ↦ ?_) fun β hβ q hq hΦ ↦ ?_
+      (by zfdef) hr (fun β hβ q hq hqr ↦ ?_) fun β hβ q hq hΦ ↦ ?_
   · have hrq := (pair_mem_cohenLe.mp hqr).2.2
     obtain ⟨α, hα, hαb⟩ :=
       exists_aleph1In_above_finite ((finite_dom_cohen hq).insert β) fun x hx ↦ by
@@ -233,7 +233,7 @@ theorem IsGenExt.cohen_strongIn_new (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
   rw [← h1] at hSm
   have hΨ : Definable2 N' (fun F γ ↦ ∃ p ∈ G, (∃ ρ ∈ B, ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y) ∧
       Sparse N e d F p γ) := by
-    tvdef [hsd]
+    zfdef [hsd]
   obtain ⟨F, hF, hsF⟩ := hst.press_finite hSm hΨ fun γ hγ ↦ by
       obtain ⟨h2, ρ, hρ, h3⟩ := mem_supp.mp hγ
       rw [h1] at h2
@@ -243,7 +243,7 @@ theorem IsGenExt.cohen_strongIn_new (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
   have hFN' := mem_of_mem_finSubsetsIn aleph1In_mem hF
   have hT' : ZFSet.sep (fun γ ↦ ∃ p ∈ G, (∃ ρ ∈ B, ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y) ∧
       Sparse N e d F p γ) (supp (aleph1In N') B r) ∈ N' :=
-    sep_mem_of_definable (by tvdef [hΨ]) hSm
+    sep_mem_of_definable (by zfdef [hΨ]) hSm
   obtain ⟨δ, hδ, ρ, hρ, hδr, hcell⟩ := exists_value hT' hsF hBN' (hN' (hN hK))
     (let ⟨f, hf, hf'⟩ := hKc; ⟨f, hN' (hN hf), hf'⟩) hUN' hr ZFSet.sep_subset
   refine ⟨δ, hsF.1 hδ, ρ, hρ, hδr, F, hF, fun k hk hkρ α hα ↦ ?_⟩
@@ -260,13 +260,13 @@ theorem IsGenExt.cohen_strongIn_new (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
           ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y := pair_mem_pairSep
   have hYk : ZFSet.pairSep (fun p γ ↦ α ∈ γ ∧ ∃ ρ ∈ B, ZFSet.pair k ρ ∈ U ∧
       ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y) (cohen N) (aleph1In N) ∈ N :=
-    pairSep_mem (by tvdef) cohen_mem hO
+    pairSep_mem (by zfdef) cohen_mem hO
   have hYkN := hN' hYk
   obtain ⟨r₀, hr₀, hs4⟩ := hX.exists_root ⟨G, hG, hGm⟩ (Φ := fun p γ ↦
     ZFSet.pair p γ ∈ ZFSet.pairSep (fun p γ ↦ α ∈ γ ∧ ∃ ρ ∈ B, ZFSet.pair k ρ ∈ U ∧
       ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y) (cohen N) (aleph1In N) ∧ Sparse N e d F p γ)
-    (by generalize ZFSet.pairSep _ _ _ = E at *; tvdef [hsd])
-    (sep_mem_of_definable (by tvdef) (sep_mem_of_definable (by tvdef) hT')) hstk fun γ hγ ↦ by
+    (by generalize ZFSet.pairSep _ _ _ = E at *; zfdef [hsd])
+    (sep_mem_of_definable (by zfdef) (sep_mem_of_definable (by zfdef) hT')) hstk fun γ hγ ↦ by
       obtain ⟨h2, h3⟩ := ZFSet.mem_sep.mp hγ
       obtain ⟨h2, ρ', hρ', h4, h5⟩ := ZFSet.mem_sep.mp h2
       obtain ⟨h2, p, hp, ⟨ρ₁, hρ₁, h6⟩, h7⟩ := ZFSet.mem_sep.mp h2
@@ -293,7 +293,7 @@ theorem IsGenExt.cohen_strongIn (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
   have hBN' := hN' (hN hB)
   have hYN := hN' hY
   obtain ⟨r₀, hr₀, hs⟩ := hX.exists_root hH (Φ := fun p γ ↦ ∃ ρ ∈ B,
-    ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y) (by tvdef) (supp_mem aleph1In_mem hBN' hr) hst fun γ hγ ↦ by
+    ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y) (by zfdef) (supp_mem aleph1In_mem hBN' hr) hst fun γ hγ ↦ by
       obtain ⟨h2, ρ, hρ, h3⟩ := mem_supp.mp hγ
       obtain ⟨p, hp, h4⟩ := (hT.mem_iff _ (ZFSet.pair_mem_prod.mpr ⟨h1 ▸ h2, hρ⟩)).mp h3
       exact ⟨p, hp, ρ, hρ, h4⟩

@@ -61,7 +61,7 @@ theorem dataGraph_mem (hN : M.carrier ⊆ N) (hg : g ∈ N) (hd : d ∈ N) (hc :
   unfold DataAt IsLevel BitAt
   generalize powersetIn N (aleph1In M.carrier) = P at *
   generalize aleph1In M.carrier = O, aleph2In M.carrier = A, cohen M.carrier = Q at *
-  tvdef [h1, h6]
+  zfdef [h1, h6]
 
 /-- The branch sets of this function are the data sets. -/
 theorem isBranchSet_dataGraph (hN : M.carrier ⊆ N) (hs : s ∈ N) (hr : r ∈ N)

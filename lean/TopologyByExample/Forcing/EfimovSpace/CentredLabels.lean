@@ -45,7 +45,7 @@ theorem IndependentSplitting.centredAt_of_sigmaCentred
   have hW : W ∈ N := ground_subset hG _ aleph1In_mem
   obtain ⟨c, hcm, hcf, hl⟩ := isSigmaCentredIn_iff_exists_colouring.mp hc
   refine ⟨ZFSet.pairSep (fun k p ↦ ZFSet.pair p k ∈ c) ZFSet.omega W,
-    pairSep_mem (by tvdef) omega_mem hW, fun p hp ↦ ?_, fun k hk p hp q hq hpk hqk ↦ ?_⟩
+    pairSep_mem (by zfdef) omega_mem hW, fun p hp ↦ ?_, fun k hk p hp q hq hpk hqk ↦ ?_⟩
   · obtain ⟨k, h, -⟩ := hcf.2 p hp
     have hk := (ZFSet.pair_mem_prod.mp (hcf.1 h)).2
     exact ⟨k, hk, pair_mem_pairSep.mpr ⟨hk, hp, h⟩⟩

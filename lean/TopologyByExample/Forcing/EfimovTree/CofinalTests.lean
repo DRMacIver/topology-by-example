@@ -35,7 +35,7 @@ theorem Sorted.IsUnbounded.exists_index (h : Sorted.IsUnbounded N 𝒦)
     ∃ u ∈ A, ∀ J : Set ZFSet.{u}, J.Finite → (∀ q ∈ J, q ∈ u) →
       ∃ L ∈ 𝒦, L ⊆ u ∧ ∀ q ∈ L, ∀ x ∈ J, q ∉ insert x x := by
   obtain ⟨C, hC, hCc, hCm⟩ := exists_club_closed (M := T)
-    (R := fun γ β ↦ ∃ L ∈ 𝒦, (∀ q ∈ L, q ∈ β) ∧ ∀ q ∈ L, q ∉ γ) (by tvdef) fun γ hγ ↦ by
+    (R := fun γ β ↦ ∃ L ∈ 𝒦, (∀ q ∈ L, q ∈ β) ∧ ∀ q ∈ L, q ∉ γ) (by zfdef) fun γ hγ ↦ by
       obtain ⟨L, hL, hLγ⟩ := h.exists_above γ (h1 ▸ hγ)
       have hf := h.subset hL
       obtain ⟨β, hβ, hb⟩ := exists_aleph1In_above_finite (M := N)

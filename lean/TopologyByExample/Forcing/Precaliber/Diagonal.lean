@@ -66,10 +66,10 @@ theorem exists_coordinates : ∃ (ev : ZFSet.{u} → ZFSet.{u} → ℕ) (r : ZFS
     ∃ z ∈ (ZFSet.omega : ZFSet.{u}), de ℕ z = n ∧ z ∈ a}
   have hP' := powersetIn_mem (M := M) (omega_mem (M := M))
   refine ⟨fun x y ↦ sInf {n | V x y n}, r, ?_, ?_, ?_, ?_⟩
-  · have h : FilterMiller.Term M (fun ρ ↦ sInf {n | V (ρ 0) (ρ 1) n}) := term_sInf (by tvdef)
+  · have h : FilterMiller.Term M (fun ρ ↦ sInf {n | V (ρ 0) (ρ 1) n}) := term_sInf (by zfdef)
     exact h
   · have h : DefinablePred M (fun ρ ↦ ∃ a ∈ powersetIn M ZFSet.omega, ZFSet.pair (ρ 0) a ∈ g ∧
-        ∃ z ∈ (ZFSet.omega : ZFSet.{u}), de ℕ z = de ℕ (ρ 1) ∧ z ∈ a) := by tvdef
+        ∃ z ∈ (ZFSet.omega : ZFSet.{u}), de ℕ z = de ℕ (ρ 1) ∧ z ∈ a) := by zfdef
     exact h
   · intro β hβ α hα α' hα' h
     have hfi := hei β hβ
@@ -121,7 +121,7 @@ theorem exists_diagonal (hM : ¬ ExistsCccComplexIn M) {Ξ : ZFSet.{u}} (hΞ : �
   have hR : Definable2 M (fun x n ↦ de ℕ n ∈ R x) := by
     have h : DefinablePred M (fun ρ ↦ ∀ ξ ∈ Ξ, ∀ ζ ∈ ρ 0, ZFSet.pair ξ ζ ∈ h → ∀ i v,
         de ℕ (ρ 1) = Nat.pair i v → ev (ρ 0) ζ ≤ i → de ℕ (ρ 1) ∈ A ξ) := by
-      tvdef [mixed (Q := fun x n ↦ n ∈ A x) hA, natFun₂ hev]
+      zfdef [mixed (Q := fun x n ↦ n ∈ A x) hA, natFun₂ hev]
     exact h
   obtain ⟨X, hX, hX₁, hXu, hXR⟩ := exists_uniform hM h1 not_isCountableIn_aleph1In hR (by
       intro F hF i
@@ -149,7 +149,7 @@ theorem exists_diagonal (hM : ¬ ExistsCccComplexIn M) {Ξ : ZFSet.{u}} (hΞ : �
     Nat.sInf_mem (s := {v | ∀ β ∈ X, Nat.pair i v ∈ R β}) (hXR i)
   refine ⟨φ, ?_, fun ξ hξ ↦ ?_⟩
   · have h : FilterMiller.Term M (fun ρ ↦ sInf {v | ∀ β ∈ X, Nat.pair (de ℕ (ρ 0)) v ∈ R β}) :=
-      term_sInf (by tvdef [mixed (Q := fun x n ↦ n ∈ R x) hR])
+      term_sInf (by zfdef [mixed (Q := fun x n ↦ n ∈ R x) hR])
     exact h
   · have hζ := apply_mem_codomain hhf hξ
     have hp := pair_apply_mem hhfn ((dom_eq_of_isFunc hhf).symm ▸ hξ)

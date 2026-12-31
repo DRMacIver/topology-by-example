@@ -149,7 +149,7 @@ theorem exists_separating (h : Avoid.Codes V x i B) (hN : V ⊆ N) (hv : v ∈ N
     exact (hs.le_iff ha hE hb hD h3 h4).mpr (h2 a ha E hE h4)
   have hOk : Definable1 N (Ok (aleph1In V) (codingSup V s) v) := by
     unfold Ok
-    tvdef
+    zfdef
   refine ⟨numbers V s v X, ?_, fun ξ hξ ↦ ⟨fun hξv ho ↦ ?_, fun hno ↦ ?_⟩⟩
   · have hOk : Definable1 N' (Ok (aleph1In V) (codingSup V s) v) := by
       have := hNN h0
@@ -157,20 +157,20 @@ theorem exists_separating (h : Avoid.Codes V x i B) (hN : V ⊆ N) (hv : v ∈ N
       have := hNN hv
       have := hNN hO
       unfold Ok
-      tvdef
+      zfdef
     have := hNN hF1
     have := hNN hF2
     have := hNN hsN
     unfold numbers
     refine sep_mem_of_definable ?_ omega_mem
     generalize finSubsetsIn V ZFSet.omega = P, finSubsetsIn V (aleph1In V) = Q at *
-    tvdef [hOk]
+    zfdef [hOk]
   · obtain ⟨σ, hσ, hσo, a, ha, E, hE, h1, hξE⟩ := hX.meets_dense (Φ := fun σ ↦
       Ok (aleph1In V) (codingSup V s) v σ ∧ ∃ a ∈ finSubsetsIn V ZFSet.omega,
         ∃ E ∈ finSubsetsIn V (aleph1In V), ZFSet.pair σ (ZFSet.pair a E) ∈ s ∧ ξ ∈ E) (by
           have := trans hO hξ
           generalize finSubsetsIn V ZFSet.omega = P, finSubsetsIn V (aleph1In V) = Q at *
-          tvdef [hOk]) fun η hη ↦ by
+          zfdef [hOk]) fun η hη ↦ by
         obtain ⟨a, ha, E, hE, h1, h2⟩ := hs.exists_base (v := v) hη
         have hfin : (insert ξ {y | y ∈ E}).Finite := (finite_of_mem_finSubsetsIn hOV hE).insert ξ
         obtain ⟨D, hD, hDm⟩ := exists_mem_finSubsetsIn (M := V) hOV hfin (by
@@ -206,7 +206,7 @@ theorem exists_separating (h : Avoid.Codes V x i B) (hN : V ⊆ N) (hv : v ∈ N
           have := trans hO hξ
           have := trans (omega_mem (M := N)) hm
           generalize finSubsetsIn V ZFSet.omega = P, finSubsetsIn V (aleph1In V) = Q at *
-          tvdef [hOk]) fun η hη ↦ by
+          zfdef [hOk]) fun η hη ↦ by
         obtain ⟨a, ha, E, hE, h1, h2⟩ := hs.exists_base (v := v) hη
         obtain ⟨k, hk, hmk, hkB, hkE⟩ := exists_new_number h hξ (Z := {y | y ∈ E})
           (finite_of_mem_finSubsetsIn hOV hE) (fun β hβ ↦ ⟨subset_of_mem_finSubsetsIn hOV hE hβ, by

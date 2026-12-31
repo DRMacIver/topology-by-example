@@ -34,7 +34,7 @@ open TransitiveModel
 theorem CountableFiltration.constant {N : Set ZFSet.{u}} [TransitiveModel N]
     {X : ZFSet.{u}} (hX : X ∈ N) (hc : IsCountableIn N X) :
     CountableFiltration N (fun _ ↦ X) :=
-  ⟨hX, fun _ _ ↦ ⟨hX, hc, fun _ h ↦ h⟩, ⟨fun _ p ↦ p = p, fun _ _ ↦ by tvdef,
+  ⟨hX, fun _ _ ↦ ⟨hX, hc, fun _ h ↦ h⟩, ⟨fun _ p ↦ p = p, fun _ _ ↦ by zfdef,
     fun _ _ _ hp ↦ iff_of_true rfl hp⟩, fun _ _ h0 _ _ hp ↦ ⟨_, h0, hp⟩⟩
 
 namespace EfimovTree
@@ -102,7 +102,7 @@ theorem splitsEventually_cofinal (hM : IsNodeModel hG I d c)
   refine splits_of_definable hG hM (B.index_subset hi hρ) hb zfInter_subset_right hρb ?_
     fun L hL ↦ fin_mono hθ hb ((isOrdinal_aleph1In.mem hb).isTransitive _ hδb hθδ) hL.1
   generalize finSubsetsIn M.carrier θ = T at *
-  tvdef
+  zfdef
 
 /-- At a constant level, read a countable family off a bounded part of the Cohen
 generic. Every sufficiently late block is disjoint from this part. -/
@@ -129,7 +129,7 @@ theorem splitsEventually_constant (hM : IsNodeModel hG I d c)
     cohen_eq (M := M) h1 ▸ hX.subset p ((hHm p).mp hp)
   obtain ⟨D, -, hD, hd⟩ := exists_club_cohen (M := M) hN' h1'
     (CountableFiltration.constant hX0 hXc)
-    hHs hH hJ (R := fun p L ↦ ZFSet.pair p L ∈ Z) (by tvdef) fun L hL ↦ by
+    hHs hH hJ (R := fun p L ↦ ZFSet.pair p L ∈ Z) (by zfdef) fun L hL ↦ by
       obtain ⟨p, hp, h⟩ := (hZt.mem_iff L (hJX hL)).mp hL
       exact ⟨p, (hHm p).mpr hp, h⟩
   have hD := (isClubIn_congr h1').mp hD
@@ -153,7 +153,7 @@ theorem splitsEventually_constant (hM : IsNodeModel hG I d c)
       ZFSet.pair p z ∈ Z ∧ ZFSet.pair z L ∈ r) ?_
     (fun L hL ↦ fin_mono hθ hb (hb' _ hxb hθx) hL.1) (fun L hL ↦ ?_) ?hpos
   · generalize finSubsetsIn M.carrier θ = T at *
-    tvdef
+    zfdef
   case hpos =>
     rintro L _ p hp ⟨hL, z, hz, h, hr⟩
     exact ⟨hL, z, (hZt.mem_iff z hz).mpr ⟨p, hp, h⟩, hr⟩

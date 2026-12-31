@@ -59,10 +59,10 @@ theorem countableTraces_cohen {R : ZFSet.{u}} (h : IsCohenOrder M S.c R) :
     (R := fun κ γ ↦ ∀ p ∈ cohen M.carrier, ZFSet.pair κ p ∈ S.c → ∀ ξ ∈ aleph1In M.carrier,
       ∀ i ∈ two, ZFSet.pair ξ i ∈ p → ξ ∈ γ) (by
         generalize cohen M.carrier = Q, aleph1In M.carrier = O, S.c = c, two = t at *
-        tvdef) fun κ hκ ↦ by
+        zfdef) fun κ hκ ↦ by
     obtain ⟨p, hp, h1⟩ := S.code.total κ (hOo.isTransitive _ hδ hκ)
-    obtain ⟨γ, hγ, h3⟩ := exists_finite_bound (N := M.carrier)
-      (s := {ξ | ξ ∈ aleph1In M.carrier ∧ ∃ i ∈ two, ZFSet.pair ξ i ∈ p}) (by
+    obtain ⟨γ, hγ, h3⟩ := exists_aleph1In_above_finite (M := M.carrier)
+      (S := {ξ | ξ ∈ aleph1In M.carrier ∧ ∃ i ∈ two, ZFSet.pair ξ i ∈ p}) (by
         refine ((mem_cohen.mp hp).1.biUnion fun z _ ↦ (Set.Subsingleton.finite
           (s := {ξ | ∃ i, z = ZFSet.pair ξ i}) fun ξ ⟨i, h⟩ η ⟨j, h'⟩ ↦
             (ZFSet.pair_inj.mp (h.symm.trans h')).1)).subset ?_
@@ -85,7 +85,7 @@ theorem countableTraces_cohen {R : ZFSet.{u}} (h : IsCohenOrder M S.c R) :
   obtain ⟨δ', hδ', hb₁⟩ := exists_countable_bound (finSubsetsIn_mem hαt) hct
     (R := fun q γ ↦ q ∈ cohen M.carrier → ZFSet.pair γ q ∈ S.c) (by
       generalize cohen M.carrier = Q, S.c = c at *
-      tvdef) fun q _ ↦ by
+      zfdef) fun q _ ↦ by
     by_cases hq : q ∈ cohen M.carrier
     · obtain ⟨γ, hγ, h1⟩ := S.code.surj q hq
       exact ⟨γ, hγ, fun _ ↦ h1⟩

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Ambient.Tree
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.SmallSplitting.TreeAntichain
 public import TopologyByExample.Forcing.SouslinPair.Coherent
@@ -55,7 +56,7 @@ theorem exists_coherent (M : Set ZFSet.{u}) [TransitiveModel M] :
   let E := ZFSet.sep (fun z ↦ ∃ x ∈ aleph1In M, ∃ y ∈ aleph1In M, ∃ n ∈ (ZFSet.omega : ZFSet.{u}),
     z = ZFSet.pair (ZFSet.pair x y) n ∧ de ℕ n = e x y)
       (ZFSet.prod (ZFSet.prod (aleph1In M) (aleph1In M)) ZFSet.omega)
-  have hE : E ∈ M := sep_mem_of_definable (by tvdef [natFun₂ he])
+  have hE : E ∈ M := sep_mem_of_definable (by zfdef [natFun₂ he])
     (prod_mem (prod_mem hO hO) omega_mem)
   let e' (x y : ZFSet.{u}) : ℕ := sInf {n | ZFSet.pair (ZFSet.pair x y) (en n) ∈ E}
   have hee {x y : ZFSet.{u}} (hx : x ∈ aleph1In M) (hy : y ∈ x) : e' x y = e x y := by
@@ -75,7 +76,7 @@ theorem exists_coherent (M : Set ZFSet.{u}) [TransitiveModel M] :
   refine ⟨e', fun N _ hMN ↦ ?_, fun α hα β hβ γ hγ h ↦ ?_, fun α hα γ hγ ↦ ?_⟩
   · have hEN := hMN hE
     have h : FilterMiller.Term N (fun ρ ↦ e' (ρ 0) (ρ 1)) :=
-      term_sInf (V := fun ρ n ↦ ZFSet.pair (ZFSet.pair (ρ 0) (ρ 1)) (en n) ∈ E) (by tvdef [hen])
+      term_sInf (V := fun ρ n ↦ ZFSet.pair (ZFSet.pair (ρ 0) (ρ 1)) (en n) ∈ E) (by zfdef [hen])
     exact h
   · rw [hee hα hβ, hee hα hγ] at h
     exact hinj α hα β hβ γ hγ h
@@ -107,14 +108,14 @@ private theorem definable_fits (he : Definable3 N (fun n x y ↦ de ℕ n = e x 
   have hm {a : (ℕ → ZFSet.{u}) → ℕ} (ha : FilterMiller.Term N a) :
       DefinablePred N (fun ρ ↦ a ρ ∈ C) := Term.mem ha hCt
   unfold Fits Val
-  tvdef [pred_dec, natFun₂ he, hm]
+  zfdef [pred_dec, natFun₂ he, hm]
 
 theorem tree_mem (he : Definable3 N (fun n x y ↦ de ℕ n = e x y)) (hC : Real N C) :
     tree N C e i ∈ N := by
   have hO := aleph1In_mem (M := N)
   have hF := fin_mem (M := N)
   have hp := pairs_mem (M := N)
-  exact sep_mem_of_definable (by tvdef [definable_fits he hC]) binSeqsIn_mem
+  exact sep_mem_of_definable (by zfdef [definable_fits he hC]) binSeqsIn_mem
 
 private theorem bin_fits (ht : Bin α t)
     (h : ∀ β ∈ α, ZFSet.pair β (zfNat 1) ∈ t ↔ Val C e α σ β i) : Fits N C e i t α σ := by
@@ -244,7 +245,7 @@ theorem normalTree_tree (hi : i < 2) (he : Definable3 N (fun n x y ↦ de ℕ n 
     let s := ZFSet.sep Q (ZFSet.prod β (zfNat 2))
     have hsN : s ∈ N := sep_mem_of_definable (by
       unfold Q
-      tvdef [natFun₂ he, hm]) (prod_mem hβN (trans omega_mem (zfNat_mem_omega 2)))
+      zfdef [natFun₂ he, hm]) (prod_mem hβN (trans omega_mem (zfNat_mem_omega 2)))
     have hsm (z : ZFSet.{u}) : z ∈ s ↔ Q z := by
       refine ZFSet.mem_sep.trans ⟨fun h ↦ h.2, fun h ↦ ⟨?_, h⟩⟩
       rcases h with h | ⟨γ, hγ, -, ⟨-, rfl⟩ | ⟨-, rfl⟩⟩
@@ -339,7 +340,7 @@ theorem exists_agree (M : CTM.{u}) {G : Set ZFSet.{u}}
       x ∈ pairs M.carrier ∧ E x n := by
     refine ⟨ZFSet.sep (fun z ↦ ∃ x ∈ pairs M.carrier, ∃ n ∈ (ZFSet.omega : ZFSet.{u}),
       z = ZFSet.pair x n ∧ E x (de ℕ n)) (ZFSet.prod (pairs M.carrier) ZFSet.omega),
-      sep_mem_of_definable (by tvdef [hEd]) (prod_mem hZ omega_mem), fun x n ↦ ⟨fun h ↦ ?_,
+      sep_mem_of_definable (by zfdef [hEd]) (prod_mem hZ omega_mem), fun x n ↦ ⟨fun h ↦ ?_,
         fun ⟨h1, h2⟩ ↦ ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨h1, en_mem_omega n⟩, x, h1, _,
           en_mem_omega n, rfl, by rwa [de_en]⟩⟩⟩
     obtain ⟨-, x', hx', m, -, h2, h3⟩ := ZFSet.mem_sep.mp h
@@ -350,7 +351,7 @@ theorem exists_agree (M : CTM.{u}) {G : Set ZFSet.{u}}
   have hgm {a : (ℕ → ZFSet.{u}) → ℕ} (ha : FilterMiller.Term (M.extend _ hG).carrier a) :
       DefinablePred (M.extend _ hG).carrier (fun ρ ↦ a ρ ∈ nums G) := Term.mem ha hg
   obtain ⟨p, hXN, hXu⟩ := exists_uncountable_piece (Q := fun x p ↦ p ∈ nums G ∧
-    ZFSet.pair x (en p) ∈ W) hY hYu (by tvdef [hgm, hen]) fun x hx ↦ by
+    ZFSet.pair x (en p) ∈ W) hY hYu (by zfdef [hgm, hen]) fun x hx ↦ by
       have hxZ := hYp hx
       obtain ⟨p, hp, h⟩ := (hE x hxZ).mp hx
       exact ⟨p, hp, (hWm x p).mpr ⟨hxZ, h⟩⟩
@@ -376,7 +377,7 @@ theorem exists_agree (M : CTM.{u}) {G : Set ZFSet.{u}}
       ZFSet.pair α σ ∈ X ∧ ZFSet.pair η τ ∈ X ∧ α ∈ η ∧
       (∀ β ∈ α, Same q e α σ η τ β 0) ∧ ∀ β ∈ α, Same q e α σ η τ β 1) (by
         unfold Same Known Val
-        tvdef [pred_dec, natFun₂ heM, term_len, hbits]) hp fun q _ ↦ by
+        zfdef [pred_dec, natFun₂ heM, term_len, hbits]) hp fun q _ ↦ by
           obtain ⟨r, hr, α, σ, η, τ, h2, h3, h4, h5⟩ := exists_same heM hinj hcoh hX
             ZFSet.sep_subset hXc q
           obtain ⟨hα, hσ, -⟩ := mem_pairs.mp (ZFSet.mem_sep.mp h2).1
@@ -431,9 +432,9 @@ theorem isBinarySouslinTreeIn_tree (M : CTM.{u}) {G : Set ZFSet.{u}}
       x = ZFSet.pair α σ ∧ Fits (M.extend _ hG).carrier (real G) e i t α σ
   have hR : Definable2 (M.extend _ hG).carrier R := by
     unfold R
-    tvdef [hfit]
+    zfdef [hfit]
   let Y := ZFSet.sep (fun x ↦ ∃ t ∈ A, R x t) (pairs M.carrier)
-  have hY : Y ∈ (M.extend _ hG).carrier := sep_mem_of_definable (by tvdef [hR]) (hsub hZ)
+  have hY : Y ∈ (M.extend _ hG).carrier := sep_mem_of_definable (by zfdef [hR]) (hsub hZ)
   have hYu : ¬ IsCountableIn (M.extend _ hG).carrier Y := fun hc ↦ by
     refine hAu (isCountableIn_of_injective hA hY hc hR (fun t ht ↦ ?_)
       fun x _ t ht s hs ⟨α, hα, σ, _, hx, h⟩ ⟨α', _, σ', _, hx', h'⟩ ↦ ?_)

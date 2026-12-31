@@ -52,14 +52,14 @@ theorem below (hX : IsGenExt N N' P R H) (hr : r ∈ H) :
   have hrP := hX.subset r hr
   have hrN := trans hP hrP
   have hc {p : ZFSet.{u}} : p ∈ cone P R r ↔ p ∈ P ∧ ZFSet.pair p r ∈ R := ZFSet.mem_sep
-  refine ⟨hX.subset_model, hX.aleph1_eq, sep_mem_of_definable (by tvdef) hP, hR,
+  refine ⟨hX.subset_model, hX.aleph1_eq, sep_mem_of_definable (by zfdef) hP, hR,
     fun p hp ↦ hX.le_refl p (hc.mp hp).1, fun p hp q hq s hs ↦ hX.le_trans p (hc.mp hp).1 q
       (hc.mp hq).1 s (hc.mp hs).1, fun p hp ↦ hc.mpr ⟨hX.subset p hp.1, hp.2⟩,
     ⟨r, hr, hX.le_refl r hrP⟩, fun p hp q hq h ↦ ⟨hX.upward p hp.1 q (hc.mp hq).1 h,
       (hc.mp hq).2⟩, fun p hp q hq ↦ ?_, fun D hD hd ↦ ?_, fun C hC ↦ ?_⟩
   · obtain ⟨s, hs, h1, h2⟩ := hX.directed p hp.1 q hq.1
     exact ⟨s, ⟨hs, hX.le_trans s (hX.subset s hs) p (hX.subset p hp.1) r hrP h1 hp.2⟩, h1, h2⟩
-  · obtain ⟨q, hq, h1, h2⟩ := hX.meets_below (Φ := fun q ↦ q ∈ D) (by tvdef) hr fun q hq h ↦ by
+  · obtain ⟨q, hq, h1, h2⟩ := hX.meets_below (Φ := fun q ↦ q ∈ D) (by zfdef) hr fun q hq h ↦ by
       obtain ⟨s, h1, h2, h3⟩ := hd q (hc.mpr ⟨hq, h⟩)
       exact ⟨s, (hc.mp h2).1, h3, h1⟩
     exact ⟨q, ⟨hq, h1⟩, h2⟩
@@ -110,7 +110,7 @@ theorem of_copy (hX : IsGenExt N N' P R H) {Q L c : ZFSet.{u}} (hQ : Q ∈ N) (h
     exact ⟨r, ⟨hr, ζ, hζ, h6⟩, (hle ζ (h5 ζ hζ) ξ (h5 ξ hξ) r hr p hp h6 h1).mp h3,
       (hle ζ (h5 ζ hζ) η (h5 η hη) r hr q hq h6 h2).mp h4⟩
   · obtain ⟨ξ, hξ, q, hqD, hq, h⟩ := hX.meets_dense
-      (Φ := fun ξ ↦ ∃ q ∈ D, q ∈ Q ∧ ZFSet.pair ξ q ∈ c) (by tvdef) fun ξ hξ ↦ by
+      (Φ := fun ξ ↦ ∃ q ∈ D, q ∈ Q ∧ ZFSet.pair ξ q ∈ c) (by zfdef) fun ξ hξ ↦ by
         obtain ⟨p, hp, h1⟩ := ht ξ hξ
         obtain ⟨q, hqD, hq, h2⟩ := hd p hp
         obtain ⟨η, hη, h3⟩ := hs q hq
@@ -121,7 +121,7 @@ theorem of_copy (hX : IsGenExt N N' P R H) {Q L c : ZFSet.{u}} (hQ : Q ∈ N) (h
         ZFSet.pair ξ q ∈ c ∧ ZFSet.pair ξ i ∈ Y) Q (aleph1In N) ↔ q ∈ Q ∧ i ∈ aleph1In N ∧ ∃ ξ ∈ P,
           ZFSet.pair ξ q ∈ c ∧ ZFSet.pair ξ i ∈ Y := pair_mem_pairSep
     refine ⟨_, pairSep_mem (P := fun q i ↦ ∃ ξ ∈ P, ZFSet.pair ξ q ∈ c ∧ ZFSet.pair ξ i ∈ Y)
-      (by tvdef) hQ aleph1In_mem, fun p hp q hq i h1 h2 ↦ ?_, fun i hi ↦ (hT.mem_iff i hi).trans
+      (by zfdef) hQ aleph1In_mem, fun p hp q hq i h1 h2 ↦ ?_, fun i hi ↦ (hT.mem_iff i hi).trans
         ⟨fun ⟨ξ, hξ, h⟩ ↦ ?_, fun ⟨q, ⟨hq, ξ, hξ, h1⟩, h2⟩ ↦ ?_⟩⟩
     · obtain ⟨-, hi, ξ, hξ, h3, h4⟩ := hm.mp h2
       obtain ⟨η, hη, h5⟩ := hs q hq
@@ -169,7 +169,7 @@ theorem cohen_mem : cohen N ∈ N := by
   have hO := aleph1In_mem (M := N)
   have h0 := empty_mem N
   have h1 := one_mem N
-  exact sep_mem_of_definable (by tvdef) (finSubsetsIn_mem prod_two_mem)
+  exact sep_mem_of_definable (by zfdef) (finSubsetsIn_mem prod_two_mem)
 
 theorem cohenLe_mem : cohenLe N ∈ N :=
   pairSep_mem (((PureDelta0.subset.{u} 1 0).toDefinable2 (M := N) [] (by simp)).of_iff
@@ -249,7 +249,7 @@ theorem hasSupports_cohen (hr : r ∈ cohen N) :
   have hrN := trans cohen_mem hr
   have hO := aleph1In_mem (M := N)
   have h2 := two_mem N
-  refine ⟨pairSep_mem (by tvdef) cohen_mem hO, fun p hp ↦ ?_,
+  refine ⟨pairSep_mem (by zfdef) cohen_mem hO, fun p hp ↦ ?_,
     fun p _ η h ↦ (mem_cohenSupp.mp h).2.1,
     fun p hp q hq hd ↦ ?_⟩
   · obtain ⟨hp, -⟩ := (mem_cone_cohen hr).mp hp
@@ -310,7 +310,7 @@ theorem exists_root (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
   let Ψ (K L γ : ZFSet.{u}) := ∃ p ∈ G, Φ p γ ∧ (∀ η ∈ γ, ZFSet.pair η ∅ ∈ p ↔ η ∈ K) ∧
     ∀ η ∈ γ, ZFSet.pair η {∅} ∈ p ↔ η ∈ L
   obtain ⟨K, hK, hsK⟩ := hSs.press_finite hS (R := fun K γ ↦
-    ∃ L ∈ finSubsetsIn N' (aleph1In N'), L ⊆ γ ∧ Ψ K L γ) (by unfold Ψ; tvdef [hΦ])
+    ∃ L ∈ finSubsetsIn N' (aleph1In N'), L ⊆ γ ∧ Ψ K L γ) (by unfold Ψ; zfdef [hΦ])
     fun γ hγ ↦ by
       obtain ⟨p, hp, hpγ⟩ := h γ hγ
       have hγ1 := hSs.1 hγ
@@ -318,7 +318,7 @@ theorem exists_root (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
         ZFSet.sep_subset, p, (hGm p).mpr hp, hpγ, fun η hη ↦ hsep hη, fun η hη ↦ hsep hη⟩
   have hKN := trans hFin hK
   obtain ⟨L, hL, hs⟩ := hsK.press_finite (R := fun L γ ↦ Ψ K L γ)
-    (sep_mem_of_definable (by unfold Ψ; tvdef [hΦ]) hS) (by unfold Ψ; tvdef [hΦ])
+    (sep_mem_of_definable (by unfold Ψ; zfdef [hΦ]) hS) (by unfold Ψ; zfdef [hΦ])
     fun γ hγ ↦ (ZFSet.mem_sep.mp hγ).2
   obtain ⟨α, hα, hb⟩ := exists_aleph1In_above_finite ((finite_of_mem_finSubsetsIn hO hK).union
     (finite_of_mem_finSubsetsIn hO hL)) fun x hx ↦
@@ -365,7 +365,7 @@ theorem cohen_stationaryCoveringIn (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
   obtain ⟨Y, hY, hT⟩ := hX.exists_table hS
   have hYN := hX.subset_model hY
   have h1 := hX.aleph1_eq
-  obtain ⟨r, hr, hs⟩ := hX.exists_root hH (Φ := fun p γ ↦ ZFSet.pair p γ ∈ Y) (by tvdef) hS hSs
+  obtain ⟨r, hr, hs⟩ := hX.exists_root hH (Φ := fun p γ ↦ ZFSet.pair p γ ∈ Y) (by zfdef) hS hSs
     fun γ hγ ↦ (hT.mem_iff γ (h1 ▸ hSs.1 hγ)).mp hγ
   have hrP := hX.subset r hr
   have hXr := hX.below hr

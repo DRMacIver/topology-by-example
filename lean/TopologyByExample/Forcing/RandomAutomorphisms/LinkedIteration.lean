@@ -66,12 +66,12 @@ private theorem exists_names (B : Book M) {Φ : Set ZFSet.{u} → (ℕ → ZFSet
     (hex : ∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier) (K : Set ZFSet.{u})
       (hK : IsGeneric (B.poset (B.index_lt hα)) K), ∃ R ∈ (M.extend _ hK).carrier,
         R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) ∧
-        Φ (M.extend _ hK).carrier (stageEnv R (genericSet (B.poset (B.index_lt hα)) K)
+        Φ (M.extend _ hK).carrier (env4 R (genericSet (B.poset (B.index_lt hα)) K)
           (aleph1In M.carrier) (ZFSet.pair α c))) :
     ∃ C ∈ M.carrier, ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) C ∧
       ∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier) (K : Set ZFSet.{u})
         (hK : IsGeneric (B.poset (B.index_lt hα)) K), Φ (M.extend _ hK).carrier
-          (stageEnv (fsEvalRel M.carrier (apply C α) (genericSet (B.poset (B.index_lt hα)) K))
+          (env4 (fsEvalRel M.carrier (apply C α) (genericSet (B.poset (B.index_lt hα)) K))
             (genericSet (B.poset (B.index_lt hα)) K) (aleph1In M.carrier) (ZFSet.pair α c)) := by
   obtain ⟨φ, hφ⟩ := exists_formula_filter hΦ
   have hNM : fsNicePreorders M.carrier ∈ M.carrier := fsNicePreorders_mem
@@ -91,8 +91,8 @@ private theorem exists_names (B : Book M) {Φ : Set ZFSet.{u} → (ℕ → ZFSet
   have hreal {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) (K : Set ZFSet.{u})
       (hK : IsGeneric (B.poset (B.index_lt hα)) K) (F : ZFSet.{u})
       (hF : F ∈ fsNicePreorders M.carrier) : Realize (M.extend _ hK).carrier φ
-        (FSBook.env' F (genericSet (B.poset (B.index_lt hα)) K) (aleph1In M.carrier)
-          (ZFSet.pair α c)) ↔ Φ (M.extend _ hK).carrier (stageEnv (fsEvalRel M.carrier F
+        (env4 F (genericSet (B.poset (B.index_lt hα)) K) (aleph1In M.carrier)
+          (ZFSet.pair α c)) ↔ Φ (M.extend _ hK).carrier (env4 (fsEvalRel M.carrier F
             (genericSet (B.poset (B.index_lt hα)) K)) (genericSet (B.poset (B.index_lt hα)) K)
               (aleph1In M.carrier) (ZFSet.pair α c)) := by
     have hs : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
@@ -103,9 +103,9 @@ private theorem exists_names (B : Book M) {Φ : Set ZFSet.{u} → (ℕ → ZFSet
         (fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hs hF hG)
   obtain ⟨C, hC, hCf, hCs⟩ := exists_selector_of_definable h2 hNM
     (P := fun α F ↦ ∃ l ∈ M.carrier, ZFSet.pair α l ∈ g ∧
-      FSBook.Loc M.carrier φ (ZFSet.pair α c) α l ∅ F) (by tvdef [hloc]) fun α hα ↦ by
+      FSBook.Loc M.carrier φ (ZFSet.pair α c) α l ∅ F) (by zfdef [hloc]) fun α hα ↦ by
         obtain ⟨F, hF, h⟩ := FSBook.exists_loc_of_realize M φ (pair_mem (trans h2 hα) hc) B.mem
-          B.func hα (Q := fun K hK R ↦ Φ (M.extend _ hK).carrier (stageEnv R
+          B.func hα (Q := fun K hK R ↦ Φ (M.extend _ hK).carrier (env4 R
             (genericSet (B.poset (B.index_lt hα)) K) (aleph1In M.carrier) (ZFSet.pair α c)))
               (hreal hα) (hex α hα)
         exact ⟨F, hF, _, fsIterLe_mem B.mem B.func (B.index_lt hα), (hgm hα).mpr rfl, h⟩
@@ -480,7 +480,7 @@ private theorem definable_coded {i A : ZFSet.{u}} (hC : C ∈ M.carrier)
               ZFSet.pair (ZFSet.pair n ξ) a ∈ F ∧ t ∈ a) ∧
             (∀ γ ∈ α, ∀ θ ∈ aleph1In M.carrier, ZFSet.pair γ θ ∈ t → γ ∈ β) ∧
               ZFSet.pair p t ∈ fsIterLe M.carrier B.f (aleph2In M.carrier) := by
-    tvdef
+    zfdef
   refine DefinablePred.of_iff h fun ρ _ ↦ forall₂_congr fun β hβ ↦ forall_congr' fun _ ↦
     forall₂_congr fun ξ hξ ↦ forall_congr' fun _ ↦ exists_congr fun η ↦ and_congr_right fun _ ↦
       and_congr_right fun _ ↦ exists_congr fun n ↦ and_congr_right fun hn ↦
@@ -589,7 +589,7 @@ private theorem exists_codeSet (hB : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In
   refine ⟨ZFSet.pairSep (fun n p ↦
     ∃ T ∈ finSubsetsIn M.carrier (ZFSet.prod ZFSet.omega ZFSet.omega),
       ZFSet.pair T n ∈ e ∧ Coded B C ζ α i A T p) ZFSet.omega (fsDomain M.carrier α),
-    pairSep_mem (by tvdef [hcd]) hw hdom, fun p hp ↦ ?_, fun n hn p hp q hq h1 h2 s hsd h3 h4 ↦ ?_⟩
+    pairSep_mem (by zfdef [hcd]) hw hdom, fun p hp ↦ ?_, fun n hn p hp q hq h1 h2 s hsd h3 h4 ↦ ?_⟩
   · obtain ⟨q, hq, hqp, hd⟩ := hN.exists_determined hζ hα' hs hp
     obtain ⟨T, hT, h⟩ := exists_coded hA hα' hif hii hq hd
     exact ⟨q, hq, (lt_iff hα' hq hp).mp hqp, _, apply_mem_codomain hef.1 hT,
@@ -620,7 +620,7 @@ private theorem exists_mem_quot (hG : IsGeneric (B.poset B.index_top) G) (hζ : 
   have hζM := B.index_mem hζ
   obtain ⟨t, htG, ⟨r, hr, hQr, h1, h2⟩, -⟩ := (res_gen hG hζ).meets_definable_denseBelow hsG
     (Q := fun t ↦ ∃ r ∈ fsDomain M.carrier α, Q r ∧ t ⊆ r ∧ ∀ β ∈ ζ, ∀ ξ ∈ aleph1In M.carrier,
-      ZFSet.pair β ξ ∈ r → ZFSet.pair β ξ ∈ t) (by tvdef [hQ]) fun t ht hts ↦ by
+      ZFSet.pair β ξ ∈ r → ZFSet.pair β ξ ∈ t) (by zfdef [hQ]) fun t ht hts ↦ by
         obtain ⟨r, hr, hQr, hrt⟩ := h t ht hts
         exact ⟨restrict r ζ, restrict_mem_domain hα hζ hs hr, hrt, r, hr, hQr,
           fun z hz ↦ (mem_restrict.mp hz).1, fun β hβ ξ _ h ↦ mem_restrict.mpr ⟨h, β, hβ, ξ, rfl⟩⟩
@@ -647,12 +647,12 @@ theorem exists_isLinked_quot (hB : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M
     ⟨(hm.mp hp).2, restrict_mem_domain hα' hζ hs (hm.mp hp).1⟩
   refine ⟨ZFSet.pairSep (fun n p ↦ ∃ q ∈ quot G hζ α,
     ZFSet.pair q p ∈ fsIterLe M.carrier B.f α ∧ ZFSet.pair n q ∈ D) ZFSet.omega (quot G hζ α),
-    pairSep_mem (by tvdef) omega_mem hq, fun p hp ↦ ?_, fun n hn p hp q hq' h3 h4 ↦ ?_⟩
+    pairSep_mem (by zfdef) omega_mem hq, fun p hp ↦ ?_, fun n hn p hp q hq' h3 h4 ↦ ?_⟩
   · have hpd := (hm.mp hp).1
     have hpM := trans (fsDomain_mem (B.index_mem hα')) hpd
     obtain ⟨q, hqQ, hqp, n, hn, h⟩ := exists_mem_quot hG hζ hα' hs
       (Q := fun q ↦ ZFSet.pair q p ∈ fsIterLe M.carrier B.f α ∧
-        ∃ n ∈ ZFSet.omega.{u}, ZFSet.pair n q ∈ D) (by tvdef) (hr hp) fun t ht htp ↦ by
+        ∃ n ∈ ZFSet.omega.{u}, ZFSet.pair n q ∈ D) (by zfdef) (hr hp) fun t ht htp ↦ by
         have hts := restrict_self hζ ht
         obtain ⟨w, hw, hwp, -, hwt, -⟩ := IndependentSplitting.exists_amalgam hα' hζ hs hpd
           (domain_mono hα' hζ hs ht) (fun β _ h ↦ dom_subset hζ ht h) ht htp
@@ -670,7 +670,7 @@ theorem exists_isLinked_quot (hB : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In M
     obtain ⟨s, hsG, hsp, hsq⟩ := (res_gen hG hζ).directed (hr hp') (hr hq'')
     obtain ⟨r, hrQ, h7, h8⟩ := exists_mem_quot hG hζ hα' hs
       (Q := fun r ↦ ZFSet.pair r p' ∈ fsIterLe M.carrier B.f α ∧
-        ZFSet.pair r q' ∈ fsIterLe M.carrier B.f α) (by tvdef) hsG fun t ht hts ↦ by
+        ZFSet.pair r q' ∈ fsIterLe M.carrier B.f α) (by zfdef) hsG fun t ht hts ↦ by
         obtain ⟨r, hr, h7, h8, h9⟩ := h2 n hn p' hpd q' hqd h6 h6' t ht
           ((B.poset hζ).le_trans hts hsp) ((B.poset hζ).le_trans hts hsq)
         exact ⟨r, hr, ⟨h7, h8⟩, h9⟩
@@ -696,7 +696,7 @@ theorem exists_isLinked_stage (hB : ∀ (β : ZFSet.{u}) (hβ : β ∈ aleph2In 
   have hee := (B.poset h0).le_refl _ he
   refine ⟨ZFSet.pairSep (fun n p ↦ ∃ q ∈ fsDomain M.carrier α,
     ZFSet.pair q p ∈ fsIterLe M.carrier B.f α ∧ ZFSet.pair n q ∈ D) ZFSet.omega
-      (fsDomain M.carrier α), pairSep_mem (by tvdef) omega_mem hd, fun p hp ↦ ?_,
+      (fsDomain M.carrier α), pairSep_mem (by zfdef) omega_mem hd, fun p hp ↦ ?_,
         fun n hn p hp q hq h3 h4 ↦ ?_⟩
   · obtain ⟨q, hq, hqp, n, hn, h⟩ := h1 p hp
     exact ⟨n, hn, pair_mem_pairSep.mpr ⟨hn, hp, q, hq, hqp, h⟩⟩
@@ -716,14 +716,14 @@ theorem exists_isLinked_iff {N : Set ZFSet.{u}} [TransitiveModel N] {P R : ZFSet
   constructor
   · rintro ⟨c, hc, h1, h2⟩
     refine ⟨ZFSet.pairSep (fun p n ↦ ZFSet.pair n p ∈ c) P ZFSet.omega,
-      pairSep_mem (by tvdef) hP hw, fun p hp ↦ ?_, fun n hn p hp q hq h h' ↦ ?_⟩
+      pairSep_mem (by zfdef) hP hw, fun p hp ↦ ?_, fun n hn p hp q hq h h' ↦ ?_⟩
     · obtain ⟨n, hn, h⟩ := h1 p hp
       exact ⟨n, hn, pair_mem_pairSep.mpr ⟨hp, hn, h⟩⟩
     · exact h2 n hn p hp q hq (pair_mem_pairSep.mp h).2.2
         (pair_mem_pairSep.mp h').2.2
   · rintro ⟨c, hc, h1, h2⟩
     refine ⟨ZFSet.pairSep (fun n p ↦ ZFSet.pair p n ∈ c) ZFSet.omega P,
-      pairSep_mem (by tvdef) hw hP, fun p hp ↦ ?_, fun n hn p hp q hq h h' ↦ ?_⟩
+      pairSep_mem (by zfdef) hw hP, fun p hp ↦ ?_, fun n hn p hp q hq h h' ↦ ?_⟩
     · obtain ⟨n, hn, h⟩ := h1 p hp
       exact ⟨n, hn, pair_mem_pairSep.mpr ⟨hn, hp, h⟩⟩
     · exact h2 n hn p hp q hq (pair_mem_pairSep.mp h).2.2

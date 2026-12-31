@@ -49,7 +49,7 @@ theorem exists_isIndexing {N : Set ZFSet.{u}} [TransitiveModel N] :
   obtain ⟨F, hF, hFf, h⟩ := exists_selector_of_definable (M := N) hO hP (P := fun γ f ↦
     (∀ η ∈ γ, ∃ n ∈ ZFSet.omega.{u}, ZFSet.pair η n ∈ f ∧ ∀ m ∈ ZFSet.omega.{u},
       ZFSet.pair η m ∈ f → m = n) ∧ ∀ η ∈ γ, ∀ ζ ∈ γ, ∀ n ∈ ZFSet.omega.{u},
-        ZFSet.pair η n ∈ f → ZFSet.pair ζ n ∈ f → η = ζ) (by tvdef) fun γ hγ ↦ by
+        ZFSet.pair η n ∈ f → ZFSet.pair ζ n ∈ f → η = ζ) (by zfdef) fun γ hγ ↦ by
       obtain ⟨f, hf, hff, hfi⟩ := isCountableIn_of_mem_aleph1In hγ
       have hsub := hOo.isTransitive _ hγ
       refine ⟨f, (mem_powersetIn (prod_mem hO hw)).mpr ⟨hf, fun z hz ↦ ?_⟩, fun η hη ↦ ?_,
@@ -66,7 +66,7 @@ theorem exists_isIndexing {N : Set ZFSet.{u}} [TransitiveModel N] :
   have he : e ∈ N := by
     refine sep_mem_of_definable ?_ (prod_mem (prod_mem hO hO) hw)
     generalize powersetIn N (ZFSet.prod (aleph1In N) ZFSet.omega) = P at *
-    tvdef
+    zfdef
   have hm {γ η n : ZFSet.{u}} (hγ : γ ∈ aleph1In N) (hη : η ∈ γ) (hn : n ∈ ZFSet.omega.{u}) :
       ZFSet.pair (ZFSet.pair γ η) n ∈ e ↔ ZFSet.pair η n ∈ apply F γ := by
     have hηO := hOo.isTransitive _ hγ hη

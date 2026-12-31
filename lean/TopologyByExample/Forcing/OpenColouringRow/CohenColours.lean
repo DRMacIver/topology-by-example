@@ -62,7 +62,7 @@ private theorem exists_fit (hinj : ∀ α ∈ aleph1In M, ∀ β ∈ α, ∀ γ 
   have hUc : IsCountableIn M (ZFSet.sUnion Z) := isCountableIn_sUnion_of_isCountableIn hZ hZc
     fun k hk ↦ isCountableIn_of_isFiniteIn (trans hZ hk) (hm (hBX (hZB hk))).2.2
   obtain ⟨β, hβ, hβU⟩ := exists_countable_bound hU hUc
-    (R := fun z γ ↦ ∃ n ∈ (ZFSet.omega : ZFSet.{u}), z = ZFSet.pair γ n) (by tvdef) fun z hz ↦ by
+    (R := fun z γ ↦ ∃ n ∈ (ZFSet.omega : ZFSet.{u}), z = ZFSet.pair γ n) (by zfdef) fun z hz ↦ by
       obtain ⟨x, hx, hz⟩ := ZFSet.mem_sUnion.mp hz
       obtain ⟨γ, hγ, n, hn, rfl⟩ := ZFSet.mem_prod.mp ((hm (hBX (hZB hx))).2.1 hz)
       exact ⟨γ, hγ, n, hn, rfl⟩
@@ -73,7 +73,7 @@ private theorem exists_fit (hinj : ∀ α ∈ aleph1In M, ∀ β ∈ α, ∀ γ 
     by_contra! hno
     refine hBu (isCountableIn_of_injective (R := fun z y ↦ z ∈ y ∧ z ∉ r) hB
       (prod_mem hβM omega_mem) (isCountableIn_prod hβM omega_mem (isCountableIn_of_mem_aleph1In hβ)
-        isCountableIn_omega) (by tvdef) (fun y hy ↦ ?_) fun z _ y hy y' hy' h h' ↦ ?_)
+        isCountableIn_omega) (by zfdef) (fun y hy ↦ ?_) fun z _ y hy y' hy' h h' ↦ ?_)
     · obtain ⟨w, hw, n, hn, h⟩ := hno y hy
       exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hw, hn⟩, h⟩
     · by_contra hne
@@ -138,7 +138,7 @@ theorem exists_ground_subset (M : CTM.{u}) {G : Set ZFSet.{u}}
   obtain ⟨W, hW, hWm⟩ : ∃ W ∈ M.carrier, ∀ x n, ZFSet.pair x (en n) ∈ W ↔ x ∈ Z ∧ E x n := by
     refine ⟨ZFSet.sep (fun z ↦ ∃ x ∈ Z, ∃ n ∈ (ZFSet.omega : ZFSet.{u}),
       z = ZFSet.pair x n ∧ E x (de ℕ n)) (ZFSet.prod Z ZFSet.omega),
-      sep_mem_of_definable (by tvdef [hEd]) (prod_mem hZ omega_mem), fun x n ↦ ⟨fun h ↦ ?_,
+      sep_mem_of_definable (by zfdef [hEd]) (prod_mem hZ omega_mem), fun x n ↦ ⟨fun h ↦ ?_,
         fun ⟨h1, h2⟩ ↦ ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨h1, en_mem_omega n⟩, x, h1, _,
           en_mem_omega n, rfl, by rwa [de_en]⟩⟩⟩
     obtain ⟨-, x', hx', m, -, h2, h3⟩ := ZFSet.mem_sep.mp h
@@ -149,7 +149,7 @@ theorem exists_ground_subset (M : CTM.{u}) {G : Set ZFSet.{u}}
   have hgm {a : (ℕ → ZFSet.{u}) → ℕ} (ha : FilterMiller.Term (M.extend _ hG).carrier a) :
       DefinablePred (M.extend _ hG).carrier (fun ρ ↦ a ρ ∈ nums G) := Term.mem ha hg
   obtain ⟨p, hXN, hXu⟩ := exists_uncountable_piece (Q := fun x p ↦ p ∈ nums G ∧
-    ZFSet.pair x (en p) ∈ W) hY hYu (by tvdef [hgm, hen]) fun x hx ↦ by
+    ZFSet.pair x (en p) ∈ W) hY hYu (by zfdef [hgm, hen]) fun x hx ↦ by
       have hxZ := hYZ hx
       obtain ⟨p, hp, h⟩ := (hE x hxZ).mp hx
       exact ⟨p, hp, (hWm x p).mpr ⟨hxZ, h⟩⟩
@@ -216,10 +216,10 @@ private theorem countableRows_colRel (he : Definable3 M (fun n x y ↦ de ℕ n 
   have hR : Definable2 M R := by
     unfold R Joined
     generalize colRel M e C i = D at *
-    tvdef
+    zfdef
   let 𝓕 := ZFSet.sep (fun F ↦ ∃ x ∈ aleph1In M, R F x) (finSubsetsIn M δ)
   have hfin : finSubsetsIn M δ ∈ M := finSubsetsIn_mem hδM
-  have h𝓕 : 𝓕 ∈ M := sep_mem_of_definable (by tvdef [hR]) hfin
+  have h𝓕 : 𝓕 ∈ M := sep_mem_of_definable (by zfdef [hR]) hfin
   have h𝓕c : IsCountableIn M 𝓕 := isCountableIn_of_subset h𝓕 hfin ZFSet.sep_subset
     (hasInjectionIn_finSubsetsIn hδM omega_mem (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
       (isCountableIn_of_mem_aleph1In hδ))
@@ -288,7 +288,7 @@ private theorem hasCCC_colRel (M : CTM.{u}) {G : Set ZFSet.{u}}
       (ZFSet.pair v n ∈ x ∧ ZFSet.pair w n ∈ y) ∨ (ZFSet.pair v n ∈ y ∧ ZFSet.pair w n ∈ x) →
         (ZFSet.pair v n ∈ x ∧ ZFSet.pair w n ∈ x) ∨ (ZFSet.pair v n ∈ y ∧ ZFSet.pair w n ∈ y) ∨
           (e v w < len q ∧ (e v w ∈ (↑(bits q) : Set ℕ) ↔ ¬ i = true)))
-      (by tvdef [natFun₂ heM, term_len, hbits]) (zero_mem_nums hG) fun q _ ↦ by
+      (by zfdef [natFun₂ heM, term_len, hbits]) (zero_mem_nums hG) fun q _ ↦ by
         obtain ⟨x, hx, y, hy, hxy, h⟩ := exists_fit hinj hX hXs hXu (len q)
         have hxf := finite_of_mem_finSubsetsIn hP (hXs hx)
         have hyf := finite_of_mem_finSubsetsIn hP (hXs hy)

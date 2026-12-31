@@ -172,7 +172,7 @@ theorem sepMatrix_mem (h1 : aleph1In N = O) (hI : IsNumbering O I)
   subst O
   have hO := aleph1In_mem (M := N)
   let r' := ZFSet.pairSep (fun b n ↦ ¬ (ZFSet.pair b n ∈ h ↔ b ∈ s)) (aleph1In N) ZFSet.omega
-  have hr' : r' ∈ N := pairSep_mem (by tvdef) hO omega_mem
+  have hr' : r' ∈ N := pairSep_mem (by zfdef) hO omega_mem
   have hr (b) (hb : b ∈ aleph1In N) (n) (hn : n ∈ ZFSet.omega.{u}) :
       ZFSet.pair b n ∈ r' ↔ ZFSet.pair b n ∈ r := by
     unfold r'
@@ -181,7 +181,7 @@ theorem sepMatrix_mem (h1 : aleph1In N = O) (hI : IsNumbering O I)
   obtain ⟨C', hC'N, -, hC'⟩ := exists_isSides hIN hs hr'
   suffices sepMatrix (aleph1In N) C s = sepMatrix (aleph1In N) C' s by
     rw [this]
-    exact pairSep_mem (by unfold EfimovTree.Sep; tvdef) hO hO
+    exact pairSep_mem (by unfold EfimovTree.Sep; zfdef) hO hO
   ext z
   refine ZFSet.mem_pairSep.trans (Iff.trans ?_ ZFSet.mem_pairSep.symm)
   refine exists_congr fun d ↦ and_congr_right fun _ ↦ exists_congr fun b ↦
@@ -225,7 +225,7 @@ theorem separates_of_columnCover [Book.Ccc B] (hG : IsGeneric (B.poset B.index_t
   have hω := omega_mem (M := St hG B.index_top)
   let R (n b : ZFSet.{u}) : Prop := ∃ d ∈ aleph1In M.carrier, ZFSet.pair n d ∈ D ∧ Sep C s d b
   have hV : ZFSet.pairSep R ZFSet.omega (aleph1In M.carrier) ∈ St hG B.index_top :=
-    pairSep_mem (by unfold R EfimovTree.Sep; tvdef) hω hO
+    pairSep_mem (by unfold R EfimovTree.Sep; zfdef) hω hO
   obtain ⟨b, hb, h⟩ := (hc s hs hsO C hCN hC).exists_often hω (fun _ h ↦ h)
     (Set.infinite_of_injective_forall_mem zfNat_injective zfNat_mem_omega) hV fun n hn ↦ by
       obtain ⟨d, hd, h₁, -⟩ := hD₁ n hn

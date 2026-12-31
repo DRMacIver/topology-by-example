@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.SmallSplitting.Diagonal
@@ -57,7 +58,7 @@ theorem DiagonalIn.not_towerNumberEqAleph1In (h : DiagonalIn M) : ¬ TowerNumber
     have h : DefinablePred M (fun ρ ↦ ∃ i v, de ℕ (ρ 1) = Nat.pair i v ∧ i < v ∧
         ∃ b ∈ powersetIn M ZFSet.omega, ZFSet.pair (ρ 0) b ∈ T ∧ en v ∈ b) := by
       have h1 : DefTerm M (fun ρ ↦ en (de ℕ (ρ 1))) := .en (.ofDef (.var 1))
-      tvdef [h1]
+      zfdef [h1]
     exact h) fun F hF i ↦ by
       have hFf := finite_of_mem_finSubsetsIn hO hF
       have hFs := ((mem_finSubsetsIn hO).mp hF).2.1
@@ -79,7 +80,7 @@ theorem DiagonalIn.not_towerNumberEqAleph1In (h : DiagonalIn M) : ¬ TowerNumber
     have hφt {a : (ℕ → ZFSet.{u}) → ℕ} (ha : FilterMiller.Term M a) :
         FilterMiller.Term M (fun ρ ↦ φ (a ρ)) :=
       Term.app1 (F := φ) ((hφ.reindex (fun | 0 => 0 | _ => 1)).of_iff fun _ _ ↦ Iff.rfl) ha
-    have h' : DefinablePred M (fun ρ ↦ ∃ i, i < φ i ∧ de ℕ (ρ 0) = φ i) := by tvdef [hφt]
+    have h' : DefinablePred M (fun ρ ↦ ∃ i, i < φ i ∧ de ℕ (ρ 0) = φ i) := by zfdef [hφt]
     exact STerm.real h'
   obtain ⟨ξ, hξ, hn⟩ := hTn (st S) ((mem_powersetIn omega_mem).mpr ⟨hS, st_subset S⟩)
     ⟨st_subset S, fun N hN ↦ by
@@ -124,7 +125,7 @@ theorem DiagonalIn.exists_filter (h : DiagonalIn M) (P : ForcingPoset M)
       DefinablePred M (fun ρ ↦ L (a ρ) (b ρ)) := by
     refine rel2 (R := L) ?_ ha hb
     unfold L
-    tvdef [hen]
+    zfdef [hen]
   -- the values below a condition which belong to the lower set of a dense set
   let A (ξ : ZFSet.{u}) : Set ℕ := {n | ∀ k a v, n = Nat.pair (Nat.pair k a) v → ∀ p ∈ P.P,
     ZFSet.pair p (en a) ∈ j → ∃ q ∈ P.P, ZFSet.pair q (en v) ∈ j ∧ ZFSet.pair q p ∈ P.le ∧
@@ -133,7 +134,7 @@ theorem DiagonalIn.exists_filter (h : DiagonalIn M) (P : ForcingPoset M)
     have h : DefinablePred M (fun ρ ↦ ∀ k a v, de ℕ (ρ 1) = Nat.pair (Nat.pair k a) v → ∀ p ∈ P.P,
         ZFSet.pair p (en a) ∈ j → ∃ q ∈ P.P, ZFSet.pair q (en v) ∈ j ∧ ZFSet.pair q p ∈ P.le ∧
           ∀ d ∈ D, ZFSet.pair d (ρ 0) ∈ e → ∃ r ∈ P.P, r ∈ d ∧ ZFSet.pair q r ∈ P.le) := by
-      tvdef [hen]
+      zfdef [hen]
     exact h) fun F hF n ↦ by
       by_cases hn : ∃ p, ZFSet.pair p (en (Nat.unpair n).2) ∈ j
       swap
@@ -211,7 +212,7 @@ theorem DiagonalIn.exists_filter (h : DiagonalIn M) (P : ForcingPoset M)
     | base => exact P.le_refl _ (hpP m)
     | succ n _ ih => exact (hpn n).trans ih
   have hH : ZFSet.sep (fun q ↦ ∃ n, ∃ x ∈ P.P, ZFSet.pair x (en (s n)) ∈ j ∧
-      ZFSet.pair x q ∈ P.le) P.P ∈ M := sep_mem_of_definable (by tvdef [hen, hs]) hPM
+      ZFSet.pair x q ∈ P.le) P.P ∈ M := sep_mem_of_definable (by zfdef [hen, hs]) hPM
   have hHm {q : ZFSet.{u}} : q ∈ ZFSet.sep (fun q ↦ ∃ n, ∃ x ∈ P.P, ZFSet.pair x (en (s n)) ∈ j ∧
       ZFSet.pair x q ∈ P.le) P.P ↔ ∃ n, P.Le (p n) q := by
     refine ZFSet.mem_sep.trans ⟨fun ⟨_, n, x, _, h1, h2⟩ ↦ ⟨n, hju (hpj n) h1 ▸ h2⟩,

@@ -80,7 +80,7 @@ structure IsSorted (N : Set ZFSet.{u}) [TransitiveModel N] (P R C : ZFSet.{u})
 
 theorem definable_meet (hP : P ∈ N) (hR : R ∈ N) : Definable2 N (Meet P R) := by
   unfold Meet
-  tvdef
+  zfdef
 
 /-- An unbounded family of conditions has a member which is compatible with unboundedly many. -/
 private theorem IsSorted.exists_member (h : IsSorted N P R C Cl Bd) (hP : P ∈ N) (hR : R ∈ N)
@@ -100,21 +100,21 @@ private theorem IsSorted.exists_member (h : IsSorted N P R C Cl Bd) (hP : P ∈ 
     Meet P R p q
   have hS : Definable2 N S := by
     unfold S
-    tvdef [hM]
+    zfdef [hM]
   have hSm {v u : ZFSet.{u}} (hv : v ∈ I) (hu : u ∈ I) :
       S v u ↔ Meet P R (apply g v) (apply g u) := by
     refine ⟨fun ⟨p, _, q, _, h₁, h₂, h₃⟩ ↦ ?_, fun h ↦
       ⟨_, hgP hv, _, hgP hu, hga hv, hga hu, h⟩⟩
     rwa [apply_eq_of_mem hgF h₁, apply_eq_of_mem hgF h₂]
   obtain ⟨D, hD, hDc, hDm⟩ := exists_club_closed (M := N) (R := fun v α ↦
-    v ∈ I → β ∈ v → ∀ u ∈ I, α ∈ u → ¬ S v u) (by tvdef [hS]) fun v _ ↦ by
+    v ∈ I → β ∈ v → ∀ u ∈ I, α ∈ u → ¬ S v u) (by zfdef [hS]) fun v _ ↦ by
       by_cases hv : v ∈ I ∧ β ∈ v
       · obtain ⟨α, hα, h⟩ := hno v hv.1 hv.2
         exact ⟨α, hα, fun _ _ u hu hαu hS' ↦ h u hu hαu ((hSm hv.1 hu).mp hS')⟩
       · exact ⟨∅, zero_mem_aleph1, fun h h' ↦ (hv ⟨h, h'⟩).elim⟩
   -- the least members of the family above the members of the club
   let A := ZFSet.sep (fun u ↦ β ∈ u ∧ ∃ δ ∈ D, (δ = u ∨ δ ∈ u) ∧ ∀ v ∈ I, v ∈ u → v ∈ δ) I
-  have hA : A ∈ N := sep_mem_of_definable (by tvdef) hI
+  have hA : A ∈ N := sep_mem_of_definable (by zfdef) hI
   have hAI {u : ZFSet.{u}} (hu : u ∈ A) : u ∈ I := (ZFSet.mem_sep.mp hu).1
   have key {v u : ZFSet.{u}} (hv : v ∈ A) (hu : u ∈ A) (hvu : v ∈ u) :
       ¬ Meet P R (apply g v) (apply g u) := by
@@ -135,7 +135,7 @@ private theorem IsSorted.exists_member (h : IsSorted N P R C Cl Bd) (hP : P ∈ 
     by_contra hvu
     exact hne hv hu hvu ⟨_, hgP (hAI hv), hrefl _ (hgP (hAI hv)), he ▸ hrefl _ (hgP (hAI hv))⟩
   let B := ZFSet.sep (fun p ↦ ∃ v ∈ A, ZFSet.pair v p ∈ g) P
-  have hB : B ∈ N := sep_mem_of_definable (by tvdef) hP
+  have hB : B ∈ N := sep_mem_of_definable (by zfdef) hP
   have hBm {p : ZFSet.{u}} (hp : p ∈ B) : ∃ v ∈ A, apply g v = p :=
     let ⟨_, v, hv, h⟩ := ZFSet.mem_sep.mp hp
     ⟨v, hv, apply_eq_of_mem hgF h⟩
@@ -144,7 +144,7 @@ private theorem IsSorted.exists_member (h : IsSorted N P R C Cl Bd) (hP : P ∈ 
     obtain ⟨u, hu, rfl⟩ := hBm hq
     exact hne hv hu fun h ↦ hpq (h ▸ rfl)
   obtain ⟨α, hα, hαb⟩ := Forcing.exists_countable_bound hB hBc
-    (R := fun p v ↦ v ∈ A ∧ ZFSet.pair v p ∈ g) (by tvdef) fun p hp ↦ by
+    (R := fun p v ↦ v ∈ A ∧ ZFSet.pair v p ∈ g) (by zfdef) fun p hp ↦ by
       obtain ⟨-, v, hv, h⟩ := ZFSet.mem_sep.mp hp
       exact ⟨v, hIs (hAI hv), hv, h⟩
   obtain ⟨α', hα', hαα', hβα'⟩ := exists_mem_aleph1In_above hα hβ
@@ -188,7 +188,7 @@ theorem IsSorted.exists_chain (h : IsSorted N P R C Cl Bd) (hP : P ∈ N) (hR : 
     have hM := definable_meet hP hR
     -- the restriction of the function
     have hg' : ZFSet.sep (fun z ↦ ∃ v ∈ I, ∃ p ∈ P, z = ZFSet.pair v p) g ∈ N :=
-      sep_mem_of_definable (by tvdef) hg
+      sep_mem_of_definable (by zfdef) hg
     have hgm {v p : ZFSet.{u}} : ZFSet.pair v p ∈ ZFSet.sep (fun z ↦ ∃ v ∈ I, ∃ p ∈ P,
         z = ZFSet.pair v p) g ↔ v ∈ I ∧ ZFSet.pair v p ∈ g := by
       refine ZFSet.mem_sep.trans ⟨fun ⟨h₁, _, h₂, _, _, h₃⟩ ↦ ⟨(ZFSet.pair_inj.mp h₃).1 ▸ h₂, h₁⟩,
@@ -209,7 +209,7 @@ theorem IsSorted.exists_chain (h : IsSorted N P R C Cl Bd) (hP : P ∈ N) (hR : 
     let I' := ZFSet.sep (fun u ↦ ∃ q ∈ P, ZFSet.pair u q ∈ g ∧ Meet P R (apply g v₀) q) I
     have hI' : I' ∈ N := sep_mem_of_definable (by
       generalize apply g v₀ = p₀ at *
-      tvdef [hM]) hI
+      zfdef [hM]) hI
     obtain ⟨v, hv, hvI⟩ := ih (I := I') (β := γ) hI' (fun z hz ↦ hIs (ZFSet.mem_sep.mp hz).1)
       (fun α hα ↦ by
         obtain ⟨u, huI, hαu, hm⟩ := hu α hα

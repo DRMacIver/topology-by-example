@@ -152,7 +152,7 @@ theorem exists_cohenOrder {c : ZFSet.{u}} (hc : c ∈ M.carrier) :
   have hQ := cohen_mem (N := M.carrier)
   refine ⟨ZFSet.pairSep (fun ξ η ↦ ∃ p ∈ cohen M.carrier, ∃ q ∈ cohen M.carrier,
     ZFSet.pair ξ p ∈ c ∧ ZFSet.pair η q ∈ c ∧ q ⊆ p) (aleph1In M.carrier) (aleph1In M.carrier),
-    pairSep_mem (by tvdef) hO hO, Filling.pairSep_subset, fun ξ hξ η hη ↦
+    pairSep_mem (by zfdef) hO hO, Filling.pairSep_subset, fun ξ hξ η hη ↦
       pair_mem_pairSep.trans (by simp only [hξ, hη, true_and])⟩
 
 variable (hCH : CHIn M.carrier)

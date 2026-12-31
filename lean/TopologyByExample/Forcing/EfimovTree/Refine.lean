@@ -82,7 +82,7 @@ theorem Reduct.exists_isRefinement [Book.Ccc B] {hlam : lam ∈ aleph2In M.carri
         unfold Member Reads
         generalize powersetIn (St hG B.index_top) (aleph1In M.carrier) = P, aleph1In M.carrier = O
           at *
-        tvdef) fun x hx ↦ by
+        zfdef) fun x hx ↦ by
       obtain ⟨s, a, hm⟩ := hφ.exists_member (hR.index_subset (hAA hx))
       obtain ⟨-, ha, -, hs, -⟩ := hφ.at_top hG hm
       obtain ⟨t, hr, ht⟩ := hfol x hx s a hm
@@ -94,7 +94,7 @@ theorem Reduct.exists_isRefinement [Book.Ccc B] {hlam : lam ∈ aleph2In M.carri
     refine pairSep_mem ?_ hO hd
     unfold R Member Test Diverges
     generalize powersetIn (St hG B.index_top) (aleph1In M.carrier) = P, aleph1In M.carrier = O at *
-    tvdef [DefTerm.singleton]
+    zfdef [DefTerm.singleton]
   have hiff {x s a L} (hm : Member φ x s a) :
       ZFSet.pair x L ∈ H ↔ Test S F' τ 𝒦 x s L := by
     obtain ⟨hx, ha, -, hs, -⟩ := hφ.at_top hG hm

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Combinatorics.DeltaSystem
 public import TopologyByExample.Forcing.SmallSplitting.TreeDense
 import TopologyByExample.Forcing.FiniteNorm.Decide
 import TopologyByExample.Forcing.IndependentSplitting.Covering
@@ -56,7 +57,7 @@ theorem fin_mem : finSubsetsIn M (ZFSet.prod (aleph1In M) ZFSet.omega) ∈ M :=
 theorem definable_isPart : Definable2 M IsPart := by
   have h0 := empty_mem M
   unfold IsPart
-  tvdef [hen]
+  zfdef [hen]
 
 theorem pairs_mem : pairs M ∈ M := pairSep_mem definable_isPart aleph1In_mem fin_mem
 
@@ -123,7 +124,7 @@ theorem definable_isData (he : Definable3 M (fun n x y ↦ de ℕ n = e x y)) (n
     Definable3 M (IsData M e n) := by
   have h0 := empty_mem M
   unfold IsData IsDat
-  tvdef [hen, pred_dec, natFun₂ he]
+  zfdef [hen, pred_dec, natFun₂ he]
 
 theorem exists_isData
     (hinj : ∀ α ∈ aleph1In M, ∀ β ∈ α, ∀ γ ∈ α, e α β = e α γ → β = γ) (n : ℕ)
@@ -216,7 +217,7 @@ theorem exists_same (he : Definable3 M (fun n x y ↦ de ℕ n = e x y))
     (ZFSet.prod (aleph1In M) ZFSet.omega), x = ZFSet.pair α σ ∧ IsData M e (len p) α σ w
   have hR : Definable2 M R := by
     unfold R
-    tvdef [hD]
+    zfdef [hD]
   have hRm {α σ w : ZFSet.{u}} (h : ZFSet.pair α σ ∈ X) :
       R w (ZFSet.pair α σ) ↔ IsData M e (len p) α σ w := by
     refine ⟨fun ⟨α', _, σ', _, he, h⟩ ↦ ?_, fun h' ↦ ?_⟩
@@ -229,7 +230,7 @@ theorem exists_same (he : Definable3 M (fun n x y ↦ de ℕ n = e x y))
     exact ⟨α, σ, rfl⟩
   let W := ZFSet.sep (fun w ↦ ∃ x ∈ X, R w x) (finSubsetsIn M
     (ZFSet.prod (aleph1In M) ZFSet.omega))
-  have hW : W ∈ M := sep_mem_of_definable (by tvdef [hR]) hFin
+  have hW : W ∈ M := sep_mem_of_definable (by zfdef [hR]) hFin
   have hWu : ¬ IsCountableIn M W := fun hc ↦ by
     refine hXu (isCountableIn_of_injective hX hW hc hR (fun x hx ↦ ?_) fun w _ x hx y hy h h' ↦ ?_)
     · obtain ⟨α, σ, rfl⟩ := hpair hx
@@ -255,12 +256,12 @@ theorem exists_same (he : Definable3 M (fun n x y ↦ de ℕ n = e x y))
   have hZ := prod_mem hsM (omega_mem (M := M))
   -- all but countably many members have no element up to `α` outside the root
   have hB₀ : ZFSet.sep (fun y ↦ ∃ z ∈ ZFSet.prod (insert α α) ZFSet.omega, z ∈ y ∧ z ∉ r) B ∈ M :=
-    sep_mem_of_definable (by tvdef) hB
+    sep_mem_of_definable (by zfdef) hB
   have hB₀c : IsCountableIn M
       (ZFSet.sep (fun y ↦ ∃ z ∈ ZFSet.prod (insert α α) ZFSet.omega, z ∈ y ∧ z ∉ r) B) := by
     refine isCountableIn_of_injective (R := fun z y ↦ z ∈ y ∧ z ∉ r) hB₀ hZ
       (isCountableIn_prod hsM omega_mem (isCountableIn_of_mem_aleph1In hs) isCountableIn_omega)
-      (by tvdef) (fun y hy ↦ (ZFSet.mem_sep.mp hy).2) fun z _ y hy y' hy' h h' ↦ ?_
+      (by zfdef) (fun y hy ↦ (ZFSet.mem_sep.mp hy).2) fun z _ y hy y' hy' h h' ↦ ?_
     by_contra hne
     refine h.2 (hBr y (ZFSet.mem_sep.mp hy).1 y' (ZFSet.mem_sep.mp hy').1 hne ▸ ?_)
     exact ZFSet.mem_inter.mpr ⟨h.1, h'.1⟩

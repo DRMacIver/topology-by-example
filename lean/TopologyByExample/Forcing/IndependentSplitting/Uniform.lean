@@ -62,7 +62,7 @@ theorem exists_isUltrafilterIn : ∃ U, IsUltrafilterIn N U := by
   have hrow {n : ZFSet.{u}} (hn : n ∈ N) : row n ∈ N := by
     refine sep_mem_of_definable ?_ hO
     generalize powersetIn N ZFSet.omega = P at *
-    tvdef
+    zfdef
   -- the limit of the listed sets
   let a : ZFSet.{u} := ZFSet.sep (fun n ↦ ∃ A ∈ V, ∀ ξ ∈ aleph1In N, ξ ∈ A ↔
     ∃ y ∈ powersetIn N ZFSet.omega, ZFSet.pair ξ y ∈ f ∧ n ∈ y) ZFSet.omega
@@ -75,14 +75,14 @@ theorem exists_isUltrafilterIn : ∃ U, IsUltrafilterIn N U := by
   have ha : a ∈ N := by
     refine sep_mem_of_definable ?_ hw
     generalize powersetIn N ZFSet.omega = P, aleph1In N = O at *
-    tvdef
+    zfdef
   have haw : a ⊆ ZFSet.omega := ZFSet.sep_subset
   -- the number of an index
   obtain ⟨t, ht, htf, htp⟩ := exists_selector_of_definable (M := N) hO hw
     (P := fun ξ n ↦ ∃ y ∈ powersetIn N ZFSet.omega, ZFSet.pair ξ y ∈ f ∧
       (¬(n ∈ y ↔ n ∈ a) ∨ y = a)) (by
         generalize powersetIn N ZFSet.omega = P, a = a at *
-        tvdef) fun ξ hξ ↦ by
+        zfdef) fun ξ hξ ↦ by
       by_cases h : apply f ξ = a
       · exact ⟨∅, ZFSet.omega_zero, _, apply_mem_codomain hff hξ, hfp hξ, .inr h⟩
       · obtain ⟨n, hn⟩ : ∃ n, ¬(n ∈ apply f ξ ↔ n ∈ a) := by
@@ -105,7 +105,7 @@ theorem exists_isUltrafilterIn : ∃ U, IsUltrafilterIn N U := by
     rwa [apply_eq_of_mem htn h]
   have hpre {A : ZFSet.{u}} (hA : A ∈ N) : pre A ∈ N := by
     refine sep_mem_of_definable ?_ hO
-    tvdef
+    zfdef
   have hpres {A : ZFSet.{u}} : pre A ⊆ aleph1In N := ZFSet.sep_subset
   have hcompl {A : ZFSet.{u}} (hA : A ∈ V) (h : aleph1In N \ A ∈ V) : False := by
     obtain ⟨ξ, hξ, -⟩ := hV.unbounded _ (hV.inter _ hA _ h) ∅ h0
@@ -176,7 +176,7 @@ theorem exists_isUltrafilterIn : ∃ U, IsUltrafilterIn N U := by
       (and_congr_right fun ⟨hA, _⟩ ↦ ⟨fun ⟨X, hX, h⟩ ↦ hV.upward X hX _ (hpre hA) hpres
         fun ξ hξ ↦ ZFSet.mem_sep.mpr ⟨hV.subset X hX hξ, h ξ hξ⟩, fun h ↦ ⟨_, h, fun ξ hξ ↦
           (ZFSet.mem_sep.mp hξ).2⟩⟩))
-  refine ⟨U, sep_mem_of_definable (by tvdef) hP, fun A hA m hm ↦ ?_, fun A hA B hB ↦ ?_,
+  refine ⟨U, sep_mem_of_definable (by zfdef) hP, fun A hA m hm ↦ ?_, fun A hA B hB ↦ ?_,
     fun A hA B hB hBw hAB ↦ ?_, fun A hA hAw ↦ ?_⟩
   · obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
     obtain ⟨⟨hAN, hAw⟩, h⟩ := hU.mp hA

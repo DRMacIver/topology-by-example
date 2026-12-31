@@ -92,7 +92,7 @@ theorem exists_filtration (hX : X ∈ V) (hXc : IsCountableIn V X) :
   have hsk := definable2_skolemHull hH hR
   have hdef : Definable2 V fun ξ y ↦ y = hull ξ := by
     have h1 : Definable2 V fun ξ y ↦ ∃ U ∈ V, U = X ∪ ξ ∧ y = skolemHull H R U := by
-      tvdef [hsk]
+      zfdef [hsk]
     refine h1.of_iff fun ρ hρ ↦ ⟨?_, fun h ↦ ⟨_, union_mem hX (hρ _), rfl, h⟩⟩
     rintro ⟨_, -, rfl, h⟩
     exact h
@@ -126,10 +126,10 @@ theorem exists_filtration (hX : X ∈ V) (hXc : IsCountableIn V X) :
   have hdef' : Definable2 V fun ξ β ↦ ∃ h ∈ V, h = hull ξ ∧ (∀ x ∈ h, ∃ η ∈ β, ZFSet.pair x η ∈ i) ∧
       (∀ x ∈ h, x ∈ aleph1In V → x ∈ β) ∧ ∃ h' ∈ V, h' = hull β ∧
         ∀ x ∈ ZFSet.sUnion F, ZFSet.pair x ξ ∈ i → x ∈ h' := by
-    tvdef [hdef]
+    zfdef [hdef]
   obtain ⟨C, hC, hCc, hCs⟩ := exists_club_closed hdef' fun ξ hξ ↦ by
     obtain ⟨β₁, hβ₁, h1⟩ := SplittingCompacta.exists_bound (V := V)
-      (R := fun x η ↦ ZFSet.pair x η ∈ i) (by tvdef) (hhV hξ) (hhc hξ) fun x hx ↦ by
+      (R := fun x η ↦ ZFSet.pair x η ∈ i) (by zfdef) (hhV hξ) (hhc hξ) fun x hx ↦ by
         obtain ⟨η, hη, -⟩ := hij.1.2 x (hF1.mpr ⟨ξ, hξ, hx⟩)
         exact ⟨η, (hpair hη).2, hη⟩
     have hs : hull ξ ∩ aleph1In V ∈ V := inter_mem (hhV hξ) hO

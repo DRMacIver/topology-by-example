@@ -212,7 +212,7 @@ theorem quot_mem (hζ : B.Index ζ) (hα : B.Index α) : quot G hζ α ∈ St hG
   have h2 := hN (B.index_mem hζ)
   have h3 := hN U.frame.W_mem
   have h4 := gs_mem hG hζ
-  exact sep_mem_of_definable (by tvdef) h1
+  exact sep_mem_of_definable (by zfdef) h1
 
 /-- A later stage is a generic extension of an earlier one. -/
 theorem isGenExt_quot [Book.Ccc B] (hζ : B.Index ζ) (hα : B.Index α) (hs : ζ ⊆ α) :
@@ -235,12 +235,12 @@ theorem isGenExt_quot [Book.Ccc B] (hζ : B.Index ζ) (hα : B.Index α) (hs : �
     have hDα := U.frame.conds_mem (B.index_mem hα)
     have hDζ := U.frame.conds_mem (B.index_mem hζ)
     have hle : U.frame.le B.f α ∈ M.carrier := (B.poset hα).le_mem
-    have hD₀ : D₀ ∈ M.carrier := sep_mem_of_definable (by tvdef) hDα
+    have hD₀ : D₀ ∈ M.carrier := sep_mem_of_definable (by zfdef) hDα
     by_contra! hno
     obtain ⟨p, hp, h2⟩ : ∃ p ∈ B.res G α, ∀ q ∈ D₀, ¬ (B.poset hα).Le q p := by
       obtain ⟨p, hp, h | h, -⟩ := hg.meets_definable_denseBelow hg.one_mem
         (Q := fun p ↦ p ∈ D₀ ∨ ∀ q ∈ D₀, ZFSet.pair q p ∉ U.frame.le B.f α)
-        (by tvdef) fun q hq _ ↦ by
+        (by zfdef) fun q hq _ ↦ by
           by_cases h : ∃ q' ∈ D₀, ZFSet.pair q' q ∈ U.frame.le B.f α
           · obtain ⟨q', hq', h⟩ := h
             exact ⟨q', (ZFSet.mem_sep.mp hq').1, h, .inl hq'⟩
@@ -343,7 +343,7 @@ theorem exists_filter_step (hβ : β ∈ aleph2In M.carrier) : ∃ X ∈ St hG (
   have hR : R ∈ St hG hi := st_mono hG hi hil hs (rel_mem hG hβ)
   refine ⟨ZFSet.sep (fun ξ ↦ ∃ q ∈ gs (G := G) hi, ∃ η ∈ U.frame.W,
     ZFSet.pair β η ∈ q ∧ ZFSet.pair η ξ ∈ R) (U.frame.W),
-      sep_mem_of_definable (by tvdef) hO, fun ξ ↦ ZFSet.mem_sep.trans (and_congr_right fun _ ↦ ?_)⟩
+      sep_mem_of_definable (by zfdef) hO, fun ξ ↦ ZFSet.mem_sep.trans (and_congr_right fun _ ↦ ?_)⟩
   constructor
   · rintro ⟨q, hq, η, -, h, h'⟩
     obtain ⟨hq, hq'⟩ := (mem_gs hG hi).mp hq
@@ -406,7 +406,7 @@ theorem hasSupports_quot [Book.Ccc B] (hζ : B.Index ζ) (hα : B.Index α) (hs 
           fun ⟨β, _, h1, h2, ξ, _, h3⟩ ↦ ⟨β, h1, h2, mem_dom.mpr ⟨ξ, h3⟩⟩⟩
       have hpd := (hm.mp hp).1
       exact ⟨β, dom_subset hα hpd h3, h1, h2, _, dom_apply_label hα hpd h3⟩
-    exact he ▸ pairSep_mem (by tvdef) hQ hO
+    exact he ▸ pairSep_mem (by zfdef) hQ hO
   · refine ((dom_finite hα (hm.mp hp).1).image (apply i)).subset fun η hη ↦ ?_
     obtain ⟨-, -, β, -, h2, h3⟩ := hsupp.mp hη
     exact ⟨β, h3, apply_eq_of_mem (isFunction_of_isFunc hif) h2⟩

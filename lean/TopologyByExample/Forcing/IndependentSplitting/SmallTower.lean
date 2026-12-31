@@ -58,7 +58,7 @@ private theorem definable_side {Y : ZFSet.{u}} (hY : Y ∈ N) (he : e ∈ N) (hg
   have hw := omega_mem (M := N)
   have h0 := empty_mem N
   unfold Side In
-  tvdef
+  zfdef
 
 private theorem definable_step {O P W Y : ZFSet.{u}} (hO : O ∈ N) (hP : P ∈ N) (hW : W ∈ N)
     (hY : Y ∈ N) (hU : U ∈ N) (he : e ∈ N) (hg : g ∈ N) :
@@ -66,7 +66,7 @@ private theorem definable_step {O P W Y : ZFSet.{u}} (hO : O ∈ N) (hP : P ∈ 
   have hw := omega_mem (M := N)
   have h0 := empty_mem N
   unfold Step Side In
-  tvdef
+  zfdef
 
 private theorem exists_step (hU : IsUltrafilterIn N U) (he : e ∈ N) (hg : g ∈ N)
     (hα : α ∈ aleph1In N) (hr : r ∈ N) :
@@ -84,7 +84,7 @@ private theorem exists_step (hU : IsUltrafilterIn N U) (he : e ∈ N) (hg : g �
   unfold Step
   generalize powersetIn N (insert ZFSet.omega ZFSet.omega) = Y at *
   let s : ZFSet.{u} := ZFSet.sep (fun β ↦ β ∈ α ∧ In Y r β ZFSet.omega) (aleph1In N)
-  have hs : s ∈ N := sep_mem_of_definable (by unfold In; tvdef) hO
+  have hs : s ∈ N := sep_mem_of_definable (by unfold In; zfdef) hO
   let E : ZFSet.{u} := ZFSet.sep (Side Y e g α r s) ZFSet.omega
   have hE : E ∈ N := sep_mem_of_definable (definable_side hY he hg hαN hr hs) hw
   let y : ZFSet.{u} := ZFSet.sep (fun j ↦ (j = ZFSet.omega ∧ E ∈ U) ∨ (j ≠ ZFSet.omega ∧
@@ -93,7 +93,7 @@ private theorem exists_step (hU : IsUltrafilterIn N U) (he : e ∈ N) (hg : g �
     refine sep_mem_of_definable ?_ hw1
     unfold In
     generalize E = E at *
-    tvdef
+    zfdef
   have hne {j : ZFSet.{u}} (hj : j ∈ ZFSet.omega.{u}) : j ≠ ZFSet.omega := fun h ↦
     ZFSet.mem_irrefl _ (h ▸ hj)
   refine ⟨y, ?_, s, (mem_powersetIn hO).mpr ⟨hs, ZFSet.sep_subset⟩, fun β hβ ↦
@@ -143,11 +143,11 @@ private theorem exists_limiting (hU : IsUltrafilterIn N U) (hi : IsIndexing (ale
     exists_congr fun y ↦ and_congr_right fun _ ↦ and_congr_left fun _ ↦
       pair_mem_restrict.trans (and_iff_left hγ)
   let s : ZFSet.{u} := ZFSet.sep (fun β ↦ In Y T β ZFSet.omega) (aleph1In N)
-  have hs : s ∈ N := sep_mem_of_definable (by unfold In; tvdef) hO
+  have hs : s ∈ N := sep_mem_of_definable (by unfold In; zfdef) hO
   have hsm {γ : ZFSet.{u}} (hγ : γ ∈ aleph1In N) : γ ∈ s ↔ ZFSet.omega ∈ apply T γ :=
     ZFSet.mem_sep.trans ((and_iff_right hγ).trans (hIn hγ))
   let V : ZFSet.{u} := ZFSet.pairSep (fun j γ ↦ In Y T γ j) ZFSet.omega (aleph1In N)
-  have hV : V ∈ N := pairSep_mem (by unfold In; tvdef) hw hO
+  have hV : V ∈ N := pairSep_mem (by unfold In; zfdef) hw hO
   have hVm {j γ : ZFSet.{u}} (hj : j ∈ ZFSet.omega.{u}) (hγ : γ ∈ aleph1In N) :
       ZFSet.pair j γ ∈ V ↔ j ∈ apply T γ :=
     pair_mem_pairSep.trans ⟨fun h ↦ (hIn hγ).mp h.2.2, fun h ↦ ⟨hj, hγ, (hIn hγ).mpr h⟩⟩
@@ -158,7 +158,7 @@ private theorem exists_limiting (hU : IsUltrafilterIn N U) (hi : IsIndexing (ale
     refine pairSep_mem ?_ hO hw
     generalize powersetIn N (aleph1In N) = P at *
     generalize aleph1In N = O at *
-    tvdef
+    zfdef
   have hσ {σ γ : ZFSet.{u}} (h1 : σ ⊆ aleph1In N) (h2 : ∀ β ∈ aleph1In N, β ∈ σ ↔ β ∈ s ∧ β ∈ γ) :
       σ = s ∩ γ := ZFSet.ext fun β ↦ ⟨fun h ↦ ZFSet.mem_inter.mpr ((h2 β (h1 h)).mp h), fun h ↦
         (h2 β (ZFSet.sep_subset (ZFSet.mem_inter.mp h).1)).mpr (ZFSet.mem_inter.mp h)⟩
@@ -231,7 +231,7 @@ private theorem exists_limiting (hU : IsUltrafilterIn N U) (hi : IsIndexing (ale
       have h5 := trans hY h4
       refine sep_mem_of_definable ?_ hw
       generalize apply T γ = t at *
-      tvdef
+      zfdef
     refine ⟨_, (hU.ultra _ hAN ZFSet.sep_subset).resolve_right fun hA ↦ ?_, fun j hj ↦
       ⟨(ZFSet.mem_sep.mp hj).1, fun h ↦ (ZFSet.mem_sep.mp hj).2
         ((hVm (ZFSet.mem_sep.mp hj).1 hγ).mp h)⟩⟩
@@ -278,7 +278,7 @@ theorem towerNumberEqAleph1In_of_generated (hi : IsIndexing (aleph1In N) e) (he 
   have hI := finSubsetsIn_mem hO
   let Z : ZFSet.{u} := ZFSet.pairSep (fun F j ↦ ∀ γ ∈ F, ZFSet.pair j γ ∉ V)
     (finSubsetsIn N (aleph1In N)) ZFSet.omega
-  have hZ : Z ∈ N := pairSep_mem (by tvdef) hI hw
+  have hZ : Z ∈ N := pairSep_mem (by zfdef) hI hw
   have hZm {F j : ZFSet.{u}} (hF : F ∈ finSubsetsIn N (aleph1In N))
       (hj : j ∈ ZFSet.omega.{u}) : ZFSet.pair F j ∈ Z ↔ ∀ γ ∈ F, ZFSet.pair j γ ∉ V :=
     pair_mem_pairSep.trans ((and_iff_right hF).trans (and_iff_right hj))

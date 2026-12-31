@@ -3870,7 +3870,6 @@ private theorem real_can {P D : ZFSet.{u}} (hp : P ∈ N) (hd : D ∈ N) : Real 
   unfold STerm Can
   simp only [mem_ofPred_eq]
   zfdef [h₁,h₂,definable_fst]
-  all_goals first | exact h₁.shift | exact h₂.shift
 
 private def predict (H : ZFSet.{u}) (C : Set (Finset ℕ × ℕ)) :=
   {t : Finset ℕ × ℕ | st {a | (t.1 ∪ a,t.2) ∈ C} ∈ H}

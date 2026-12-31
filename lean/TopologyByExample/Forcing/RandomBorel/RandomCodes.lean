@@ -66,14 +66,14 @@ variable {t s r : (ℕ → ZFSet.{u}) → ZFSet.{u}} {b c : (ℕ → ZFSet.{u}) 
 theorem definable_old (hee : ee ∈ M.carrier) (ht : DefTerm M.carrier t)
     (hs : DefTerm M.carrier s) : DefinablePred M.carrier (fun ρ ↦ Old ee (t ρ) (s ρ)) := by
   unfold Old
-  tvdef [ht, hs, defTerm_coin, DefTerm.apply]
+  zfdef [ht, hs, defTerm_coin, DefTerm.apply]
 
 private theorem term_mark (hee : ee ∈ M.carrier)
     (hev : Definable3 M.carrier (fun n x y ↦ de ℕ n = ev x y)) (ht : DefTerm M.carrier t)
     (hs : DefTerm M.carrier s) : FilterMiller.Term M.carrier (fun ρ ↦ mark ev ee (t ρ) (s ρ)) := by
   unfold mark
   exact term_sInf (V := fun ρ c ↦ ∃ ζ ∈ t ρ, ∃ l : ℕ, c = Nat.pair (ev (t ρ) ζ) l + 1 ∧
-    coin (apply ee ζ) l = s ρ) (by tvdef [ht, hs, natFun₂ hev, defTerm_coin, DefTerm.apply])
+    coin (apply ee ζ) l = s ρ) (by zfdef [ht, hs, natFun₂ hev, defTerm_coin, DefTerm.apply])
 
 private theorem term_tableCode (hE : E ∈ M.carrier) (hp : p₀ ∈ M.carrier) (hee : ee ∈ M.carrier)
     (ht : DefTerm M.carrier t) (hb : FilterMiller.Term M.carrier b)
@@ -82,7 +82,7 @@ private theorem term_tableCode (hE : E ∈ M.carrier) (hp : p₀ ∈ M.carrier) 
   unfold tableCode
   exact term_sInf (V := fun ρ v ↦ ∃ m d, v = Nat.pair m d ∧
     IsApprox hκ hω E p₀ (t ρ) (apply ee (t ρ)) (b ρ) (c ρ) m d)
-    (by tvdef [ht, hb, hc, definable_isApprox hE hp, DefTerm.apply])
+    (by zfdef [ht, hb, hc, definable_isApprox hE hp, DefTerm.apply])
 
 private theorem term_marks (hee : ee ∈ M.carrier)
     (hev : Definable3 M.carrier (fun n x y ↦ de ℕ n = ev x y)) (ht : DefTerm M.carrier t)
@@ -92,7 +92,7 @@ private theorem term_marks (hee : ee ∈ M.carrier)
   have h : DefinablePred M.carrier (fun ρ ↦ ∃ i : ℕ, i < b (fun n ↦ ρ (n + 1)) ∧
       de ℕ (ρ 0) = Nat.pair i (mark ev ee (t fun n ↦ ρ (n + 1))
         (coin (apply ee (s fun n ↦ ρ (n + 1))) i))) := by
-    tvdef [ht, hs, hb, term_mark hee hev, defTerm_coin, DefTerm.apply]
+    zfdef [ht, hs, hb, term_mark hee hev, defTerm_coin, DefTerm.apply]
   exact h.of_iff fun ρ _ ↦ by simp [marks, eq_comm]
 
 theorem term_typeCode (hE : E ∈ M.carrier) (hp : p₀ ∈ M.carrier) (hee : ee ∈ M.carrier)

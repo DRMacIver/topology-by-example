@@ -56,21 +56,21 @@ private theorem exists_next {ev : ZFSet.{u} → ZFSet.{u} → ℕ}
   have hen : DefTerm M (fun ρ ↦ en (de ℕ (ρ 0))) := .en (.ofDef (.var 0))
   have hg : Definable3 M (fun n x y ↦ de ℕ n = g x y) := by
     have h : FilterMiller.Term M (fun ρ ↦ sInf {n | ZFSet.pair (ρ 1) (en n) ∈ ρ 0}) :=
-      term_sInf (by tvdef [hen])
+      term_sInf (by zfdef [hen])
     exact h
   let W (α r ξ : ZFSet.{u}) (v : ℕ) : Prop := ∃ β ∈ α, ξ ∈ β ∧
     (∀ β' ∈ α, ξ ∈ β' → ev α β ≤ ev α β') ∧ ∃ b ∈ powersetIn M
       (ZFSet.prod (aleph1In M) ZFSet.omega), ZFSet.pair β b ∈ r ∧ ev α β ≤ v ∧ g b ξ ≤ v ∧
         (v = ev α β ∨ v = g b ξ)
   have hW : FilterMiller.Term M (fun ρ ↦ sInf {v | W (ρ 0) (ρ 1) (ρ 2) v}) :=
-    term_sInf (by unfold W; tvdef [natFun₂ hev, natFun₂ hg])
+    term_sInf (by unfold W; zfdef [natFun₂ hev, natFun₂ hg])
   let Step (α r y : ZFSet.{u}) : Prop := ∀ ξ ∈ α, ∀ n ∈ (ZFSet.omega : ZFSet.{u}),
     ZFSet.pair ξ n ∈ y ↔ de ℕ n = sInf {v | W α r ξ v}
   have hStep : Definable3 M Step := by
     have h : DefinablePred M (fun ρ ↦ de ℕ (ρ 0) = sInf {v | W (ρ 2) (ρ 3) (ρ 1) v}) :=
       (hW.reindex (fun | 0 => 0 | 1 => 2 | 2 => 3 | _ => 1)).of_iff fun _ _ ↦ Iff.rfl
     unfold Step
-    tvdef [h]
+    zfdef [h]
   obtain ⟨F, hF, hFs⟩ := exists_ord_seq_of_step h1 hO hA
     ((mem_powersetIn hPM).mpr ⟨empty_mem M, ZFSet.empty_subset _⟩) hStep fun α hα r hr _ _ ↦ by
       have hαM := trans h1 hα
@@ -100,7 +100,7 @@ private theorem exists_next {ev : ZFSet.{u} → ZFSet.{u} → ℕ}
         (ZFSet.prod (aleph1In M) ZFSet.omega), ZFSet.pair (ρ 0) b ∈ F ∧
           ZFSet.pair (ρ 1) (en n) ∈ b}) := term_sInf (by
       have hen : DefTerm M (fun ρ ↦ en (de ℕ (ρ 1))) := .en (.ofDef (.var 1))
-      tvdef [hen])
+      zfdef [hen])
     exact h
   · have hv : f α ξ = sInf {v | W α (restrict F α) ξ v} := by
       have h := fun n : ℕ ↦ hFs α hα ξ hξ (en n) (en_mem_omega n)
@@ -244,10 +244,10 @@ theorem exists_coherent_injections (M : Set ZFSet.{u}) [TransitiveModel M] :
   · have h1 : FilterMiller.Term M (fun ρ ↦ cut f r (ρ 0) (ρ 1)) := by
       refine term_sInf (V := fun ρ m ↦ ∀ ξ ∈ ρ 1, f (ρ 0) ξ = f (ρ 0) (ρ 1) →
         ¬ ∀ i, i < m → (i ∈ r ξ ↔ i ∈ r (ρ 1))) ?_
-      tvdef [mixed (Q := fun x n ↦ n ∈ r x) hr, natFun₂ hfd]
+      zfdef [mixed (Q := fun x n ↦ n ∈ r x) hr, natFun₂ hfd]
     have h2 : FilterMiller.Term M (fun ρ ↦ part r (cut f r (ρ 0) (ρ 1)) (ρ 1)) := by
       refine term_sInf (V := fun ρ c ↦ ∀ i, i < cut f r (ρ 0) (ρ 1) → (i ∈ fs c ↔ i ∈ r (ρ 1))) ?_
-      tvdef [mixed (Q := fun x n ↦ n ∈ r x) hr, h1]
+      zfdef [mixed (Q := fun x n ↦ n ∈ r x) hr, h1]
     exact Term.natPair (natFun₂ hfd (.var 0) (.var 1)) (.natPair h1 h2)
   · have key {β γ : ZFSet.{u}} (hγ : γ ∈ α) (h : β ∈ γ) (he : f α β = f α γ)
         (hc : cut f r α β = cut f r α γ)

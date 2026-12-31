@@ -47,10 +47,10 @@ private theorem exists_bound {φ : ZFSet.{u}} (hφ : φ ∈ Avoid.small N B ∅)
   obtain ⟨hφN, -, h⟩ := Avoid.mem_small.mp hφ
   have hw := omega_mem (M := N)
   obtain ⟨f, hf, hff, h1⟩ := exists_selector_of_definable (M := N) (I := FS) FS_mem hw
-    (P := fun v m ↦ ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair v k ∈ φ → k ∈ m) (by tvdef) fun v hv ↦ by
+    (P := fun v m ↦ ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair v k ∈ φ → k ∈ m) (by zfdef) fun v hv ↦ by
       let D := ZFSet.sep (fun k ↦ ZFSet.pair v k ∈ φ) ZFSet.omega
       have hvN := trans (FS_mem (N := N)) hv
-      have hD : D ∈ N := sep_mem_of_definable (by tvdef) hw
+      have hD : D ∈ N := sep_mem_of_definable (by zfdef) hw
       have hn : ¬ Often (· ∈ D) := fun ho ↦ not_caught (h v hv D hD ZFSet.sep_subset ho fun k hk ↦
         (ZFSet.mem_sep.mp hk).2)
       unfold Often at hn
@@ -83,7 +83,7 @@ private theorem exists_forbidden {f : ZFSet.{u}} (hf : f ∈ funsIn N FS.{u} ZFS
     rwa [apply_eq_of_mem (isFunction_of_isFunc hff) h]
   refine ⟨_, Avoid.mem_small.mpr ⟨pairSep_mem ?_ hF hw, Filling.pairSep_subset,
     fun u hu D _ _ ho h ↦ ?_⟩, fun v hv k hk ↦ hm hv hk⟩
-  · tvdef
+  · zfdef
   · obtain ⟨j, hj, hj1, hj2⟩ := ho _ (apply_mem_codomain hff hu)
     exact (ZFSet.mem_asymm hj1 ((hm hu hj).mp (h j hj2))).elim
 
@@ -103,7 +103,7 @@ theorem exists_stems_copy (h : Avoid.IsCopy (Avoid.small N B ∅) R O e) (hB : B
     have h2 := hNK he
     refine sep_mem_of_definable ?_ (hNK hFS)
     generalize Avoid.small N B ∅ = F at *
-    tvdef
+    zfdef
   refine ⟨S, hS, ZFSet.sep_subset, fun s hs t ht ↦ ?_, fun D hD hd ↦ ?_, fun f hf ↦ ?_⟩
   · obtain ⟨hsF, ξ, hξ, φ, hφ, hξs⟩ := ZFSet.mem_sep.mp hs
     obtain ⟨htF, η, hη, ψ, hψ, hηt⟩ := ZFSet.mem_sep.mp ht
@@ -118,7 +118,7 @@ theorem exists_stems_copy (h : Avoid.IsCopy (Avoid.small N B ∅) R O e) (hB : B
       refine sep_mem_of_definable ?_ hO
       generalize Avoid.small N B ∅ = F at *
       generalize FS = Q at *
-      tvdef
+      zfdef
     obtain ⟨ξ, hξ, hξD⟩ := hgen D' hD' fun ξ hξ ↦ by
       obtain ⟨s, hs, φ, hφ, hξs⟩ := h.total ξ hξ
       obtain ⟨f, hf, hfb⟩ := exists_bound hφ
@@ -137,7 +137,7 @@ theorem exists_stems_copy (h : Avoid.IsCopy (Avoid.small N B ∅) R O e) (hB : B
     have hD' : D' ∈ N := by
       refine sep_mem_of_definable ?_ hO
       generalize FS = Q at *
-      tvdef
+      zfdef
     obtain ⟨ξ, hξ, hξD⟩ := hgen D' hD' fun ξ hξ ↦ by
       obtain ⟨s, hs, ψ, hψ, hξs⟩ := h.total ξ hξ
       have hχ := Avoid.union_small hφ hψ

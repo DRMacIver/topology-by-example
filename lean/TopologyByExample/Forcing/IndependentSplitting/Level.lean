@@ -88,10 +88,10 @@ theorem definable_isLim : Definable1 N IsLim := by
   have h0 := empty_mem N
   have h1 : Definable2 N (fun β γ : ZFSet.{u} ↦ β ∈ γ ∧ (∀ δ ∈ β, δ ∈ γ) ∧
       ∀ δ ∈ γ, δ = β ∨ δ ∈ β) := by
-    tvdef
+    zfdef
   have h2 : Definable1 N (fun α : ZFSet.{u} ↦ ∀ β ∈ α, ∃ γ ∈ α, β ∈ γ ∧ (∀ δ ∈ β, δ ∈ γ) ∧
       ∀ δ ∈ γ, δ = β ∨ δ ∈ β) := by
-    tvdef [h1]
+    zfdef [h1]
   refine h2.of_iff fun ρ _ ↦ forall₂_congr fun β _ ↦ ⟨fun ⟨γ, h1, h2, h3, h4⟩ ↦ ?_,
     fun h ↦ ⟨_, h, ZFSet.mem_insert _ _, fun _ h ↦ ZFSet.mem_insert_of_mem _ h,
       fun _ h ↦ ZFSet.mem_insert_iff.mp h⟩⟩
@@ -105,7 +105,7 @@ theorem definable_lives (hN : M.carrier ⊆ N) (hg : g ∈ N) : Definable2 N (Li
   have h3 := hN (aleph2In_mem (M := M.carrier))
   unfold Lives
   generalize nameSets M = P, aleph1In M.carrier = O, aleph2In M.carrier = A at *
-  tvdef
+  zfdef
 
 theorem definable_lives_inter (hN : M.carrier ⊆ N) (hg : g ∈ N) (hx : x ∈ N) :
     Definable2 N (fun a δ ↦ Lives M g a (x ∩ δ)) := by
@@ -115,7 +115,7 @@ theorem definable_lives_inter (hN : M.carrier ⊆ N) (hg : g ∈ N) (hx : x ∈ 
   unfold Lives
   simp only [ZFSet.mem_inter]
   generalize nameSets M = P, aleph1In M.carrier = O, aleph2In M.carrier = A at *
-  tvdef
+  zfdef
 
 end Definable
 
@@ -163,7 +163,7 @@ theorem lives_iff (hα : B.Index α) (ha : B.Index a) (hs : a ⊆ α) (hx : x �
         obtain ⟨h4, h6⟩ := hm.mpr h4
         exact (h η hη).mpr ⟨p, h4, h6, h5⟩
     rw [he]
-    exact sep_mem_of_definable (by tvdef) h2
+    exact sep_mem_of_definable (by zfdef) h2
   · intro hxa
     obtain ⟨E, hE, hT⟩ := exists_ground_table hG ha hxa
     have hD := prod_mem ambient_mem hO

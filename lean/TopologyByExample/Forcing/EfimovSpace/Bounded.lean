@@ -79,7 +79,7 @@ theorem boundedMisses_sepMatrix (hM : IsNodeModel hG I d c) (hs : s ∈ St hG B.
   let 𝒦 := ZFSet.sep (fun L ↦ ∃ q ∈ O, L = {q} ∧ ¬ MeetsColumn W q S) (finSubsetsIn M.carrier O)
   have hK : 𝒦 ∈ St hG B.index_top := by
     unfold 𝒦 O W MeetsColumn
-    exact sep_mem_of_definable (by tvdef [DefTerm.singleton]) hF
+    exact sep_mem_of_definable (by zfdef [DefTerm.singleton]) hF
   have hu : Sorted.IsUnbounded M.carrier 𝒦 := by
     refine ⟨ZFSet.sep_subset, fun β hβ ↦ ?_⟩
     obtain ⟨q, hq, h, hqβ⟩ := hmiss β hβ

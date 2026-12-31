@@ -36,10 +36,10 @@ private theorem small_values {T : Set ZFSet.{u}} [TransitiveModel T] {D O g : ZF
     ∃ X ∈ T, SmallIn T X ∧ (∀ s ∈ X, s ⊆ O) ∧ ∀ τ ∈ D, ∀ s, s ⊆ O →
       (∀ η ∈ O, η ∈ s ↔ ∃ p ∈ g, ZFSet.pair p η ∈ τ) → s ∈ X := by
   obtain ⟨f, hf, hf', he⟩ := exists_selector_of_definable hD (powersetIn_mem hO)
-    (P := fun τ s ↦ ∀ η ∈ O, η ∈ s ↔ ∃ p ∈ g, ZFSet.pair p η ∈ τ) (by tvdef) fun τ hτ ↦ by
+    (P := fun τ s ↦ ∀ η ∈ O, η ∈ s ↔ ∃ p ∈ g, ZFSet.pair p η ∈ τ) (by zfdef) fun τ hτ ↦ by
       have hτ := trans hD hτ
       exact ⟨ZFSet.sep (fun η ↦ ∃ p ∈ g, ZFSet.pair p η ∈ τ) O,
-        (mem_powersetIn hO).mpr ⟨sep_mem_of_definable (by tvdef) hO, ZFSet.sep_subset⟩,
+        (mem_powersetIn hO).mpr ⟨sep_mem_of_definable (by zfdef) hO, ZFSet.sep_subset⟩,
         fun η hη ↦ ZFSet.mem_sep.trans (and_iff_right hη)⟩
   have hs : ∀ s ∈ ran f, s ⊆ O :=
     fun _ h ↦ ((mem_powersetIn hO).mp (ran_subset_of_isFunc hf' h)).2
@@ -73,7 +73,7 @@ theorem exists_code_at (hG : IsGeneric (B.poset B.index_top) G)
     unfold P Member
     generalize powersetIn (St hG ht) (aleph1In M.carrier) = W, aleph1In M.carrier = O,
       gs (G := G) hκ = g at *
-    tvdef
+    zfdef
   obtain ⟨f, hf, hf', he⟩ := exists_selector_of_definable hA (hN (nameSets_mem (M := M))) hdef
     fun x hx ↦ by
       obtain ⟨s, a, hm⟩ := hφ.exists_member (hAs hx)

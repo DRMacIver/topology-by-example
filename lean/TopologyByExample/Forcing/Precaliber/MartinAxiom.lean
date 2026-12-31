@@ -53,13 +53,13 @@ theorem definable2_denseAt (poset : ForcingPoset M) {𝒟 : ZFSet.{u}} (h𝒟 : 
   have hleM := poset.le_mem
   have hc : Definable2 M poset.Compat := by
     have h : DefinablePred M (fun ρ ↦ ∃ r ∈ poset.P, ZFSet.pair r (ρ 0) ∈ poset.le ∧
-        ZFSet.pair r (ρ 1) ∈ poset.le) := by tvdef
+        ZFSet.pair r (ρ 1) ∈ poset.le) := by zfdef
     exact h
   have h : DefinablePred M (fun ρ ↦ ρ 1 ∈ poset.P ∧
       (ρ 0 ∈ 𝒟 → ∃ d ∈ ρ 0, ZFSet.pair (ρ 1) d ∈ poset.le) ∧
       ∀ p ∈ poset.P, ∀ q ∈ poset.P, ρ 0 = ZFSet.pair p q →
         (ZFSet.pair (ρ 1) p ∈ poset.le ∧ ZFSet.pair (ρ 1) q ∈ poset.le) ∨
-          ¬ poset.Compat (ρ 1) p ∨ ¬ poset.Compat (ρ 1) q) := by tvdef [hc]
+          ¬ poset.Compat (ρ 1) p ∨ ¬ poset.Compat (ρ 1) q) := by zfdef [hc]
   exact h
 
 /-- The sets `DenseAt` are dense. -/
@@ -144,7 +144,7 @@ theorem martinAxiomAleph1In_of_not_existsCccComplexIn (hM : ¬ ExistsCccComplexI
   have hD := definable2_denseAt poset h𝒟
   have hw : Definable2 M (wlt M h) := by
     have h : DefinablePred M (fun ρ ↦ ∃ η ∈ aleph1In M, ∃ ζ ∈ η, ZFSet.pair (ρ 0) ζ ∈ h ∧
-        ZFSet.pair (ρ 1) η ∈ h) := by tvdef
+        ZFSet.pair (ρ 1) η ∈ h) := by zfdef
     exact h
   -- the good successors, with all quantifiers restricted to the poset
   let Kept (i m : ℕ) (s : Finset ℕ) (p : ZFSet.{u}) : Prop :=
@@ -176,7 +176,7 @@ theorem martinAxiomAleph1In_of_not_existsCccComplexIn (hM : ¬ ExistsCccComplexI
   have hA : Definable2 M (fun x n ↦ de ℕ n ∈ A x) := by
     have h : DefinablePred M (fun ρ ↦ ∃ m, ∃ s : Finset ℕ, ∃ k,
         de ℕ (ρ 1) = Nat.pair (Nat.pair m (code s)) k ∧ Nx (ρ 0) m s k) := by
-      tvdef [mixed (Q := C) hC, hD, hw]
+      zfdef [mixed (Q := C) hC, hD, hw]
     exact h
   have hKc : ∀ k, ∀ T : Finset ZFSet.{u}, (T : Set ZFSet.{u}) ⊆ K k →
       ∃ v ∈ {p | p ∈ poset.P}, ∀ p ∈ T, poset.Le v p := fun k T hT ↦ hCc k T fun p hp ↦ hT hp
@@ -222,7 +222,7 @@ theorem martinAxiomAleph1In_of_not_existsCccComplexIn (hM : ¬ ExistsCccComplexI
       FilterMiller.Term M (fun ρ ↦ κ (a ρ)) := Term.app1 hκ ha
   let H := ZFSet.sep (fun p ↦ ∃ m₀, ∀ m, m₀ ≤ m → C p (κ m)) poset.P
   have hH : H ∈ M := sep_mem_of_definable (by
-    tvdef [mixed (Q := C) hC, hκt]) hPM
+    zfdef [mixed (Q := C) hC, hκt]) hPM
   have mH {p : ZFSet.{u}} : p ∈ H ↔ p ∈ poset.P ∧ ∃ m₀, ∀ m, m₀ ≤ m → C p (κ m) := ZFSet.mem_sep
   have hmeet : ∀ ξ ∈ 𝒟 ∪ ZFSet.prod poset.P poset.P, ∃ p ∈ H, DenseAt poset 𝒟 ξ p := by
     intro ξ hξ

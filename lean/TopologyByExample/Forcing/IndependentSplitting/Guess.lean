@@ -112,7 +112,7 @@ theorem IsGenExt.exists_coinGuess (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
     refine ZFSet.mem_sep.trans ⟨fun ⟨_, p, hp, ξ, _, h, h2⟩ ↦ ?_, fun ⟨p, hp, h⟩ ↦
       ⟨hδ, p, (hGm p).mpr hp, _, hd.place_mem hδ hwm, (hd.pair_iff hδ hwm).mpr rfl, h⟩⟩
     exact ⟨p, (hGm p).mp hp, (hd.pair_iff hδ hwm).mp h ▸ h2⟩
-  refine ⟨A, pairSep_mem (by tvdef) hO' (prod_mem hsl' hO'), c, sep_mem_of_definable (by tvdef) hO',
+  refine ⟨A, pairSep_mem (by zfdef) hO' (prod_mem hsl' hO'), c, sep_mem_of_definable (by zfdef) hO',
     fun V hV s hs C hC hCc ↦ ?_⟩
   obtain ⟨Y, hY, hT⟩ := hX.exists_table_of_injection (prod_mem hsl hO)
     (hasInjectionIn_prod_of_bounds hO isCardinalIn_aleph1In omega_subset_aleph1In hsl hO
@@ -122,7 +122,7 @@ theorem IsGenExt.exists_coinGuess (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
     ZFSet.pair z ξ ∈ b ∧ z ∈ Y) (aleph1In N)
   have hZ : Z ∈ N := by
     have := prod_mem hP (prod_mem hsl hO)
-    exact sep_mem_of_definable (by tvdef) hO
+    exact sep_mem_of_definable (by zfdef) hO
   have hbp {p z : ZFSet.{u}} (hp : p ∈ cohen N) (hz : z ∈ ZFSet.prod slots (aleph1In N)) :
       ∃ ξ ∈ aleph1In N, ZFSet.pair (ZFSet.pair p z) ξ ∈ b := by
     obtain ⟨ξ, h, -⟩ := hbf.2 _ (ZFSet.pair_mem_prod.mpr ⟨hp, hz⟩)
@@ -132,12 +132,12 @@ theorem IsGenExt.exists_coinGuess (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
   -- almost all places are closed under numbers of conditions for elements of `V`
   obtain ⟨E, hE, hEc, hEm⟩ := exists_club_closed (M := N') (R := fun η β ↦ ∀ i ∈ slots,
     ZFSet.pair i η ∈ V → ∃ p ∈ G, ZFSet.pair p (ZFSet.pair i η) ∈ Y ∧ ∃ ξ ∈ β,
-      ZFSet.pair (ZFSet.pair p (ZFSet.pair i η)) ξ ∈ b) (by tvdef) fun η hη ↦ by
+      ZFSet.pair (ZFSet.pair p (ZFSet.pair i η)) ξ ∈ b) (by zfdef) fun η hη ↦ by
     have hη' := trans aleph1In_mem hη
     obtain ⟨α, hα, h2⟩ := Forcing.exists_countable_bound hsl'
       (isCountableIn_of_mem_aleph1In (slots_mem_aleph1 N')) (R := fun i ξ ↦
         ZFSet.pair i η ∈ V → ∃ p ∈ G, ZFSet.pair p (ZFSet.pair i η) ∈ Y ∧
-          ZFSet.pair (ZFSet.pair p (ZFSet.pair i η)) ξ ∈ b) (by tvdef) fun i hi ↦ by
+          ZFSet.pair (ZFSet.pair p (ZFSet.pair i η)) ξ ∈ b) (by zfdef) fun i hi ↦ by
         by_cases h : ZFSet.pair i η ∈ V
         · have hz := ZFSet.pair_mem_prod.mpr ⟨hi, h1 ▸ hη⟩
           obtain ⟨p, hp, hpY⟩ := (hT.mem_iff _ hz).mp h
@@ -187,11 +187,11 @@ theorem IsGenExt.exists_coinGuess (hX : IsGenExt N N' (cohen N) (cohenLe N) H)
       ext x
       exact ⟨fun hx ↦ ZFSet.mem_inter.mpr ⟨(h4 x (h3 hx)).mp hx, h3 hx⟩, fun hx ↦
         (h4 x (ZFSet.mem_inter.mp hx).2).mpr (ZFSet.mem_inter.mp hx).1⟩
-    exact he ▸ sep_mem_of_definable (by tvdef) hO
+    exact he ▸ sep_mem_of_definable (by zfdef) hO
   -- the bit is generic
   obtain ⟨q, hq, δ, hδ, ξ, -, hξ, h2⟩ := hX.meets_dense (Φ := fun q ↦ ∃ δ ∈ S, ∃ ξ ∈ aleph1In N,
     ZFSet.pair (ZFSet.pair δ ZFSet.omega) ξ ∈ d ∧
-      ((δ ∈ s ∧ ZFSet.pair ξ ∅ ∈ q) ∨ (δ ∉ s ∧ ZFSet.pair ξ {∅} ∈ q))) (by tvdef) fun q hq ↦ by
+      ((δ ∈ s ∧ ZFSet.pair ξ ∅ ∈ q) ∨ (δ ∉ s ∧ ZFSet.pair ξ {∅} ∈ q))) (by zfdef) fun q hq ↦ by
     have hfin : {δ | δ ∈ aleph1In N ∧ ∃ i, ZFSet.pair (place d δ ZFSet.omega) i ∈ q}.Finite := by
       refine Set.Finite.of_finite_image (f := fun δ ↦ place d δ ZFSet.omega)
         ((finite_dom_cohen hq).subset ?_) fun a ha b hb hab ↦

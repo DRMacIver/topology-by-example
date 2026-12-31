@@ -80,7 +80,7 @@ theorem IsSorted.isLinked (h : IsSorted N P R C Cl Bd) (hP : P ∈ N) (hR : R �
   have hCl := h.definable_sort
   have hp₀N := trans hP hp₀
   have hξN := trans aleph1In_mem hξ
-  refine ⟨h.club_mem, h.club, by tvdef [hCl], fun I hI hIs hIu g hg hgf hgs β hβ ↦ ?_⟩
+  refine ⟨h.club_mem, h.club, by zfdef [hCl], fun I hI hIs hIu g hg hgf hgs β hβ ↦ ?_⟩
   obtain ⟨m, hlink⟩ := h.link ξ hξ
   obtain ⟨v, hv, hvI⟩ := h.exists_chain hP hR hrefl hg m hI hIs hIu hgf (fun _ h ↦ h) hβ
   obtain ⟨γ, hγ, hβγ, hb⟩ := exists_chain_bound h (fun i hi ↦ hIs (hvI i hi).1) hv.mem hβ
@@ -99,7 +99,7 @@ theorem isLinked_of_hasSupports (hs : HasSupports N P R σ) (htrans : ∀ p ∈ 
     ∃ C, IsLinked N P R C p₀ (fun u p ↦ ∀ η ∈ u, ZFSet.pair p η ∉ σ) := by
   have hσ := hs.mem
   obtain ⟨h₁, h₂⟩ := isClubIn_above (M := N) zero_mem_aleph1
-  refine ⟨_, h₁, h₂, by tvdef, fun I _ hIs hIu g _ hgf hgs β hβ ↦ ?_⟩
+  refine ⟨_, h₁, h₂, by zfdef, fun I _ hIs hIu g _ hgf hgs β hβ ↦ ?_⟩
   obtain ⟨δ₀, hδ₀, hb₀⟩ := hs.exists_bound hp₀
   obtain ⟨β', hβ', hββ', hδβ'⟩ := exists_mem_aleph1In_above hβ hδ₀
   obtain ⟨v, hv, hβv⟩ := hIu β' hβ'
@@ -135,7 +135,7 @@ theorem IsSorted.press (h : IsSorted N P R C Cl Bd) (hX : IsGenExt N N' P R H) (
   let W := ZFSet.sep (fun z ↦ ∃ u ∈ aleph1In N, ∃ p ∈ P, ∃ ξ ∈ aleph1In N,
     z = ZFSet.pair (ZFSet.pair u p) ξ ∧ Cl u p ξ)
       (ZFSet.prod (ZFSet.prod (aleph1In N) P) (aleph1In N))
-  have hW : W ∈ N := sep_mem_of_definable (by tvdef [hsort]) (prod_mem (prod_mem hO hP) hO)
+  have hW : W ∈ N := sep_mem_of_definable (by zfdef [hsort]) (prod_mem (prod_mem hO hP) hO)
   have hWT := hN hW
   have hWm {u p ξ : ZFSet.{u}} : ZFSet.pair (ZFSet.pair u p) ξ ∈ W ↔
       u ∈ aleph1In N ∧ p ∈ P ∧ ξ ∈ aleph1In N ∧ Cl u p ξ := by
@@ -149,7 +149,7 @@ theorem IsSorted.press (h : IsSorted N P R C Cl Bd) (hX : IsGenExt N N' P R H) (
   have hAC := hAs.inter_club hCT ((isClubIn_congr h1T).mpr h.club)
   obtain ⟨ξ, hξ, hs⟩ := hAC.press (inter_mem hA hCT)
     (R := fun ξ u ↦ ∃ p ∈ G, ZFSet.pair (ZFSet.pair u p) ξ ∈ W ∧ Φ p u)
-      (by tvdef [hΦ]) fun u hu ↦ by
+      (by zfdef [hΦ]) fun u hu ↦ by
       obtain ⟨huA, huC⟩ := ZFSet.mem_inter.mp hu
       obtain ⟨p, hp, h'⟩ := hex u huA
       obtain ⟨ξ, hξ, hc⟩ := h.exists_sort u huC p (hX.subset p hp)
@@ -158,7 +158,7 @@ theorem IsSorted.press (h : IsSorted N P R C Cl Bd) (hX : IsGenExt N N' P R H) (
         h'⟩
   have hξT := trans (aleph1In_mem (M := T)) hξ
   refine ⟨ξ, h1T ▸ hξ, _, sep_mem_of_definable (P := fun u ↦ ∃ p ∈ G,
-    ZFSet.pair (ZFSet.pair u p) ξ ∈ W ∧ Φ p u) (by tvdef [hΦ]) (inter_mem hA hCT),
+    ZFSet.pair (ZFSet.pair u p) ξ ∈ W ∧ Φ p u) (by zfdef [hΦ]) (inter_mem hA hCT),
       fun u hu ↦ (ZFSet.mem_inter.mp (ZFSet.mem_sep.mp hu).1).1,
         fun u hu ↦ (ZFSet.mem_inter.mp (ZFSet.mem_sep.mp hu).1).2, hs, fun u hu ↦ ?_⟩
   obtain ⟨-, p, hp, h₁, h₂⟩ := ZFSet.mem_sep.mp hu

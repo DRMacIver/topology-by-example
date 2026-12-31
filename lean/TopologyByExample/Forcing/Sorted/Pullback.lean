@@ -44,7 +44,7 @@ theorem IsSorted.pullback (h : IsSorted N P R C Cl Bd) (hπ : π ∈ N)
     · rintro ⟨p, hp, hpx, hpy⟩
       obtain ⟨z, hz, rfl⟩ := hs p hp
       exact ⟨_, hz, (hl _ hz _ hx).mpr hpx, (hl _ hz _ hy).mpr hpy⟩
-  refine ⟨h.club_mem, h.club, by tvdef [hCl, DefTerm.apply], by tvdef [hBd, DefTerm.apply],
+  refine ⟨h.club_mem, h.club, by zfdef [hCl, DefTerm.apply], by zfdef [hBd, DefTerm.apply],
     fun u hu x hx ↦ h.exists_sort u hu _ (apply_mem_codomain hf hx),
     fun x hx ↦ h.exists_bound _ (apply_mem_codomain hf hx), hcc, fun ξ hξ ↦ ?_⟩
   obtain ⟨m, hm'⟩ := h.link ξ hξ

@@ -61,7 +61,7 @@ theorem centredAt (hL : L ∈ M.carrier) (hG : IsGeneric (B.poset B.index_top) G
   obtain ⟨e, he, h⟩ := h _ (res_gen hG hi)
   obtain ⟨c, hc, hcl, hp, -⟩ := h.exists_clustered (hN hL) hO he
   refine ⟨ZFSet.pairSep (fun n p ↦ ZFSet.pair p n ∈ c) ZFSet.omega (aleph1In M.carrier),
-    pairSep_mem (by tvdef) omega_mem hO, fun p h ↦ ?_, fun n _ p h q h' hp' hq' ↦
+    pairSep_mem (by zfdef) omega_mem hO, fun p h ↦ ?_, fun n _ p h q h' hp' hq' ↦
       hp p h q h' n (pair_mem_pairSep.mp hp').2.2 (pair_mem_pairSep.mp hq').2.2⟩
   obtain ⟨n, hn, -⟩ := hcl.func.2 p h
   have hn' := (ZFSet.pair_mem_prod.mp (hcl.func.1 hn)).2

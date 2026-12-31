@@ -69,10 +69,10 @@ theorem ColumnCover.positive_dual_of (hc : ColumnCover N W) (hW : W ∈ N)
   have h0 := empty_mem N
   let Y := ZFSet.pairSep (fun j γ ↦ (j ∈ X ∧ ZFSet.pair j γ ∈ V) ∨
     (j ∉ X ∧ ZFSet.pair ∅ γ ∈ W)) ZFSet.omega (aleph1In N)
-  have hY : Y ∈ N := pairSep_mem (by tvdef) hw hO
+  have hY : Y ∈ N := pairSep_mem (by zfdef) hw hO
   obtain ⟨ξ, hξ, hξb⟩ := exists_countable_bound hw isCountableIn_omega
     (R := fun j d ↦ ∀ γ ∈ aleph1In N, ZFSet.pair j γ ∈ Y ↔ ZFSet.pair d γ ∈ W)
-    (by tvdef) fun j hj ↦ by
+    (by zfdef) fun j hj ↦ by
       by_cases hjX : j ∈ X
       · obtain ⟨d, hd, h⟩ := hm j hjX
         exact ⟨d, hd, fun γ hγ ↦ pair_mem_pairSep.trans (by simp [hj, hγ, hjX, h γ hγ])⟩
@@ -101,7 +101,7 @@ theorem ColumnCover.positive_dual_of (hc : ColumnCover N W) (hW : W ∈ N)
     have hS := hsub hS
     -- Trim the stationary set above the seeds, so every intersection is a strike.
     have hξN := trans hO hξ
-    obtain ⟨K, hK, hk⟩ := hc _ (sep_mem_of_definable (by tvdef) hS) (hSs.above hξ)
+    obtain ⟨K, hK, hk⟩ := hc _ (sep_mem_of_definable (by zfdef) hS) (hSs.above hξ)
     have heq : finSubsetsIn N (aleph1In N) = finSubsetsIn N' (aleph1In N') := by
       rw [← h1, finSubsetsIn_eq_of_subset hsub aleph1In_mem]
     refine ⟨K, heq ▸ hK, fun j hj ↦ ?_⟩
@@ -136,7 +136,7 @@ private theorem PositiveColumns.exists_limit (hc : PositiveColumns N W J) (hW : 
   have hO := aleph1In_mem (M := N)
   let V := ZFSet.pairSep (fun j γ ↦ ∃ d ∈ aleph1In N, ZFSet.pair j d ∈ g ∧
     ZFSet.pair d γ ∈ W) X (aleph1In N)
-  have hV : V ∈ N := pairSep_mem (by tvdef) hX hO
+  have hV : V ∈ N := pairSep_mem (by zfdef) hX hO
   have hm {j γ : ZFSet.{u}} (hj : j ∈ X) (hγ : γ ∈ aleph1In N) :
       ZFSet.pair j γ ∈ V ↔ ZFSet.pair (apply g j) γ ∈ W :=
     pair_mem_pairSep.trans ⟨fun ⟨_, _, _, _, h, h'⟩ ↦
@@ -147,7 +147,7 @@ private theorem PositiveColumns.exists_limit (hc : PositiveColumns N W J) (hW : 
     {δ | δ ∈ aleph1In N ∧ ZFSet.sep (fun j ↦ ZFSet.pair j δ ∈ V) X ∉ J}
     (hc X hX hXω hXJ V hV fun j hj ↦ ⟨_, apply_mem_codomain hgf hj, fun _ hγ ↦ hm hj hγ⟩)
   have hδN := trans hO hδ
-  obtain ⟨𝒰, hu, hneg⟩ := hF.exists_ultrafilter (sep_mem_of_definable (by tvdef) hX) hpos
+  obtain ⟨𝒰, hu, hneg⟩ := hF.exists_ultrafilter (sep_mem_of_definable (by zfdef) hX) hpos
   refine ⟨δ, hδ, fun γ hγ hp Z hZ ↦ ?_⟩
   obtain ⟨L, hL, hLδ, h⟩ := hl δ hδ γ hγ hp
   have havoid := hL.eventually_all.mpr fun x hx ↦
@@ -172,7 +172,7 @@ private theorem PositiveColumns.keepsStemCover (hc : PositiveColumns N W J) (hW 
   obtain ⟨g, hg, hgf, hbad⟩ := exists_selector_of_definable (M := N) (I := X) (B := aleph1In N)
     (P := fun k d ↦ ¬ MeetsColumn W d K ∧ ∀ v ∈ FS.{u}, ZFSet.pair k v ∈ f →
       ∀ γ ∈ aleph1In N, ∀ φ ∈ F, ZFSet.pair (ZFSet.pair v φ) γ ∈ Y → ZFSet.pair d γ ∉ W)
-    hX hO (by unfold MeetsColumn; tvdef) fun k hk ↦ by
+    hX hO (by unfold MeetsColumn; zfdef) fun k hk ↦ by
       have hno := ((hXm k).mp hk).2
       unfold StemCover at hno
       push Not at hno
@@ -208,7 +208,7 @@ theorem ColumnCover.laver_of_positive {H : Set ZFSet.{u}} (hc : ColumnCover N W)
   have hO := aleph1In_mem (M := N)
   intro A hA hs
   obtain ⟨K, hK, hw⟩ := hX.laver_cover hH hF (C := fun K T d ↦
-    MeetsColumn W d K ∨ MeetsColumn W d T) (by unfold MeetsColumn; tvdef)
+    MeetsColumn W d K ∨ MeetsColumn W d T) (by unfold MeetsColumn; zfdef)
     (hp.keepsStemCover hW hl hF) (fun hA hs ↦
       let ⟨K, hK, hw⟩ := hc _ hA hs
       ⟨K, hK, fun d hd ↦ (meetsColumn_finite hO hs.1).mp (hw d hd)⟩) A hA hs

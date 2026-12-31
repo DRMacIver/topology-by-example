@@ -50,7 +50,7 @@ private theorem definable_below (he : Definable3 N (fun n x y ↦ de ℕ n = e x
   have hm {a : (ℕ → ZFSet.{u}) → ℕ} (ha : FilterMiller.Term N a) :
       DefinablePred N (fun ρ ↦ a ρ ∈ C) := Term.mem ha hCt
   unfold Below Val
-  tvdef [pred_dec, natFun₂ he, hm]
+  zfdef [pred_dec, natFun₂ he, hm]
 
 /-- Two initial segments of functions which agree are comparable. -/
 private theorem Below.comparable (hα : α ∈ aleph1In N) (hη : η ∈ aleph1In N) (ht : Bin α t)
@@ -182,7 +182,7 @@ theorem souslinPairIn_extend (M : CTM.{u}) {G : Set ZFSet.{u}}
             Below (M.extend _ hG).carrier (real G) e 1 s α σ
   have hR : Definable2 (M.extend _ hG).carrier R := by
     unfold R
-    tvdef [hb0, hb1]
+    zfdef [hb0, hb1]
   obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable hA (hsub hZ) hR fun a ha ↦ by
     obtain ⟨t, ht, s, hs, rfl⟩ := ZFSet.mem_prod.mp (hanti.1 ha)
     obtain ⟨α, σ, hp, h, h'⟩ := exists_code heN hC hcohN ht hs
@@ -216,11 +216,11 @@ theorem souslinPairIn_extend (M : CTM.{u}) {G : Set ZFSet.{u}}
     · exact prodPoset_le_iff_mem.mpr ⟨hr, hr', ht', hs', (souslinTreePoset_le_iff _ _).mpr
         ⟨hr, ht', h2⟩, (souslinTreePoset_le_iff _ _).mpr ⟨hr', hs', h4⟩⟩
   let Y := ZFSet.sep (fun x ↦ ∃ a ∈ A, ZFSet.pair a x ∈ F) (pairs M.carrier)
-  have hY : Y ∈ (M.extend _ hG).carrier := sep_mem_of_definable (by tvdef) (hsub hZ)
+  have hY : Y ∈ (M.extend _ hG).carrier := sep_mem_of_definable (by zfdef) (hsub hZ)
   have hFR {a x : ZFSet.{u}} (ha : a ∈ A) (h : ZFSet.pair a x ∈ F) : R a x :=
     apply_eq_of_mem (isFunction_of_isFunc hFf) h ▸ hFs a ha
   have hYu : ¬ IsCountableIn (M.extend _ hG).carrier Y := fun hc ↦ by
-    refine hAu (isCountableIn_of_injective (R := fun x a ↦ ZFSet.pair a x ∈ F) hA hY hc (by tvdef)
+    refine hAu (isCountableIn_of_injective (R := fun x a ↦ ZFSet.pair a x ∈ F) hA hY hc (by zfdef)
       (fun a ha ↦ ?_) fun x hx a ha a' ha' h h' ↦ ?_)
     · obtain ⟨x, hx, -⟩ := hFf.2 a ha
       exact ⟨x, ZFSet.mem_sep.mpr ⟨(ZFSet.pair_mem_prod.mp (hFf.1 hx)).2, a, ha, hx⟩, hx⟩
