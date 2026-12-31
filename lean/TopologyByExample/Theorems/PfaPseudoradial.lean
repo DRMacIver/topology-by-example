@@ -276,16 +276,20 @@ private instance : Nonempty OrdinalCombinatorics.OmegaOne := by
   rw [← mk_ne_zero_iff]
   simpa using (aleph0_pos.trans aleph0_lt_aleph_one).ne'
 
-/-- An `ω₁`-sequence in a compact space has a point in the closure of all its tails. -/
-private theorem exists_mem_closure_tails [CompactSpace K]
+/-- An `ω₁`-sequence in a Lindelöf space has a point in the closure of all its tails. -/
+private theorem exists_mem_closure_tails [LindelofSpace K]
     (z : OrdinalCombinatorics.OmegaOne → K) : ∃ v, ∀ α, v ∈ closure (z '' Ici α) := by
-  obtain ⟨v, hv⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
-    (fun α : OrdinalCombinatorics.OmegaOne ↦ closure (z '' Ici α))
-    (fun α β ↦ ⟨max α β, closure_mono (image_mono (Ici_subset_Ici.2 (le_max_left _ _))),
-      closure_mono (image_mono (Ici_subset_Ici.2 (le_max_right _ _)))⟩)
-    (fun α ↦ ⟨z α, subset_closure ⟨α, self_mem_Ici, rfl⟩⟩)
-    (fun _ ↦ isClosed_closure.isCompact) fun _ ↦ isClosed_closure
-  exact ⟨v, mem_iInter.1 hv⟩
+  by_contra! hn
+  let U (α : OrdinalCombinatorics.OmegaOne) := (closure (z '' Ici α))ᶜ
+  have hcov : Set.univ ⊆ ⋃ α, U α := by
+    intro v _
+    obtain ⟨α, hα⟩ := hn v
+    exact mem_iUnion.mpr ⟨α, hα⟩
+  obtain ⟨D, hc, hs⟩ := isLindelof_univ.elim_countable_subcover U
+    (fun _ ↦ isClosed_closure.isOpen_compl) hcov
+  obtain ⟨β, hb⟩ := OrdinalCombinatorics.exists_bound_of_countable hc
+  obtain ⟨α, ha, he⟩ := mem_iUnion₂.mp (hs (mem_univ (z β)))
+  exact he (subset_closure ⟨β, (show α < β from hb ha).le, rfl⟩)
 
 /-- By countable tightness, the image of a point in the closure of an `ω₁`-sequence is in the
 closure of the image of an initial segment. -/
@@ -302,9 +306,9 @@ private theorem exists_initial [CountablyTightSpace X] (hg : Continuous g)
     ⟨i s, hδ (mem_image_of_mem i hs), hi s hs⟩
   exact ⟨δ, closure_mono hSδ hvS⟩
 
-/-- Under PFA and `𝔠 = ℵ₂`, compactness and countable tightness rule out separation
+/-- Under PFA and `𝔠 = ℵ₂`, Lindelöfness and countable tightness rule out separation
 relative to a fixed subspace below any condition. -/
-theorem Conditions.false_of_separated [CompactSpace K] [CountablyTightSpace X] (hPFA : PFA)
+theorem Conditions.false_of_separated [LindelofSpace K] [CountablyTightSpace X] (hPFA : PFA)
     (hc : (𝔠 : Cardinal.{0}) = ℵ_ 2) (hg : Continuous g) (C : Conditions.{u, v} g) {A : Set X}
     {p₀ : C.P} (hp₀ : C.Separated A p₀) : False := by
   classical
