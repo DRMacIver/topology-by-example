@@ -7320,6 +7320,11 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.AlphaWRegularFanTests
+public import TopologyByExample.Theorems.AlphaWRegularFour
+public import TopologyByExample.Theorems.AlphaWRegularGame
+public import TopologyByExample.Theorems.AlphaWRegularParacompact
+public import TopologyByExample.Theorems.AlphaWRegularSupport
 public import TopologyByExample.Theorems.SubmaximalWeak
 public import TopologyByExample.Theorems.WeakHalfFiltered
 public import TopologyByExample.Theorems.AlphaProductsLeadingFan

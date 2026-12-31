@@ -5506,6 +5506,11 @@ a weak base. `WeakHalfLimits` and `WeakHalfFiltered` cover finite dimension
 and two well-filtered classes under $T_{1/2}$. `SubmaximalWeak` gives the
 ordinary base and transfinite sequence tests in submaximal spaces.
 
+The `Theorems/AlphaWRegular*` modules use countable sets obtained from
+finite histories in the W-game to test separation and compact neighbourhoods.
+This also gives criteria for Fréchet selection at infinity in one-point
+compactifications.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
