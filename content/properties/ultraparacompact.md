@@ -14,7 +14,7 @@ forms:
 ---
 ## Definition
 
-Every open cover of $X$ has a pairwise disjoint open refinement.
+Every open cover of $X$ is refined by a pairwise disjoint open cover of $X$.
 
 ## Motivation
 

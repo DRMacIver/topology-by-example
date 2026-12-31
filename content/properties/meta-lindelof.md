@@ -14,7 +14,8 @@ forms:
 ---
 ## Definition
 
-Every open cover of $X$ has a point-countable open refinement, meaning that each point belongs to at most countably many members of the refinement.
+Every open cover of $X$ is refined by a point-countable open cover of $X$,
+one in which each point belongs to at most countably many members.
 
 ## Motivation
 

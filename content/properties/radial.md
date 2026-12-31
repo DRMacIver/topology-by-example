@@ -24,14 +24,19 @@ forms:
 
 A space $X$ is **radial** if for every subset $A \subseteq X$ and every point
 $x \in \overline{A}$, there is a well-ordered transfinite sequence
-$(x_\alpha)_{\alpha < \kappa}$ of points of $A$ converging to $x$ (meaning that
-every neighbourhood of $x$ contains a tail $\{x_\alpha : \beta \le \alpha < \kappa\}$).
+$(x_\alpha)_{\alpha < \kappa}$ of points of $A$ converging to $x$. This means
+that for every neighbourhood $U$ of $x$ there is a $\beta < \kappa$ such
+that $x_\alpha \in U$ whenever $\beta \le \alpha < \kappa$.
 
-Equivalently, every such closure point is the limit of a well-ordered subset of
-$A$: if a single point appears cofinally often in a converging transfinite
-sequence then the one-point sequence consisting of that point converges to $x$,
-and otherwise ordering the occurring values by their strict upper bounds yields
-an injective cofinal subsequence.
+Equivalently, each such $x$ is the limit of a nonempty well-ordered subset of
+$A$. If a value occurs cofinally often, it belongs to every neighbourhood of
+$x$, so its singleton suffices. Otherwise, for each value $a$ in the sequence,
+let $u(a)$ be the least index $\beta$ such that $x_\alpha \ne a$ for all
+$\alpha \ge \beta$. Choose one value for each distinct bound and order the
+chosen values by increasing bound. If a neighbourhood contains the original
+tail from $\gamma$ onwards, it contains every chosen $a$ with $u(a) > \gamma$,
+since each such $a$ occurs in that tail. These values form a nonempty tail
+of the new order because $u(x_\gamma) > \gamma$.
 
 ## Motivation
 

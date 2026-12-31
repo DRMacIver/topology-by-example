@@ -1,0 +1,239 @@
+\def\notetitle{How long can two trees look alike?}
+\def\shorttitle{Independent samples on a tree}
+\def\subject{Separate laws of the cost of connecting uniform samples, and two obstructions to reconstructing the tree}
+\input{form.tex}
+\newcommand{\fig}[1]{\par\begin{center}\includegraphics[width=.99\linewidth]{tr-#1.pdf}\end{center}}
+\newcommand{\captionnote}[1]{{\small\color{mute}#1\par}}
+\newcommand{\dd}{\,d}
+\newcommand{\pA}{\mathcal A}
+\newcommand{\pB}{\mathcal B}
+\newcommand{\MM}{\mathcal M}
+\pdfbookmark[0]{How long can two trees look alike?}{intro}
+{\fontsize{24}{28}\selectfont\bfseries How long can two trees look alike?}\par
+
+Choose $n$ points independently from normalized length on a finite metric tree. Tell me just the minimum total cost $M_n$ of connecting the points, paying the tree distance for each link. I can link any two sample points. I cannot introduce extra junctions.
+
+If I know the distribution of $M_n$ for every $n$, can I recover the original tree up to isometry? The observations at different sizes are separate. I have no way to tell which sample of six extends which sample of five.
+
+\fig{first}
+\captionnote{Two trees with 47 unit edges. The hollow point is a leaf used to build the tree. The distance matrix laws agree for up to three samples. Even with a million points the two expected costs are equal.}
+
+\itemhead{Proposed lower bound}
+For every power of two $m\ge1$ there are two nonisometric trees, each with $12m^2-1$ unit edges, having both of the following properties.
+
+\begin{itemize}
+\item For $n<2m$ the full labelled matrices of intersample distances have identical laws.
+\item For every $n$ the moments $\mathbb E M_n^j$ agree for $0\le j<m$.
+\end{itemize}
+Every vertex has degree one or three. With more edges one can match a weighted count of all connected subtrees too. Whether all cost laws taken together suffice remains unresolved here.
+
+\newsect{1}{Grouping the branches}
+
+A rooted branch includes its incoming edge. The near endpoint, a leaf, serves as root. To form $S(A,B)$, identify the roots of $A,B$ and add an incoming edge of length one. Write $I$ for a single unit edge. Use the operation
+\[
+ (A,B)\ \longmapsto\
+ \big(S(S(A,A),S(B,B)),\ S(S(A,B),S(A,B))\big).
+\]
+\fig{grouping}
+\captionnote{Each box includes the incoming edge of the indicated branch. All four boxes sit at the same depth on each side.}
+
+Apply it once to $(I,S(I,I))$, giving $A_1,B_1$ below. Each has eleven edges, with $1,2,4,4$ vertices at distances $1,2,3,4$ from its root. In one tree the two vertices at depth three with descendants have the same parent. In the other they have different parents.
+\fig{small}
+
+Iterate on $A_m,B_m$ to give $A_{2m},B_{2m}$. The edge count goes from $N$ to $4N+3$, giving $12m^2-1$. Rooted nonisomorphism persists, as one sees from the unordered child types.
+
+Even without roots the first two trees differ by their counts of pairs of leaves with a common neighbour. At each later step the vertex just below the root is the unique vertex whose deletion leaves every component with strictly fewer than half the vertices. The three sizes are $1,2N+1,2N+1$. A step away leaves a component with more than half. The root is its only leaf neighbour. These tests are intrinsic to the metric since there are no vertices of degree two.
+
+\newsect{2}{Squaring a difference}
+
+Suppose we assign data to a rooted branch in the form of a power series. Suppose the rule computing the data of $S(A,B)$ is a symmetric bilinear operation $S$ over the ring of power series. In other words, it is linear in each of the two inputs separately and it respects scalar multiplication by series.
+
+Write $a,b$ for the two input series and abbreviate
+\[
+       D=a-b,\qquad U=S(a,a),\quad V=S(b,b),\quad W=S(a,b).
+\]
+The difference after the operation on the preceding page is
+\[
+       S(U,V)-S(W,W)
+       = S(U-W,V-W)+S(W,S(D,D)).
+\]
+Indeed $U+V-2W=S(D,D)$. Also $U-W=S(a,D)$ and $V-W=-S(b,D)$. Thus any monomial dividing $D$ has its \emph{square} dividing the new difference. Associativity plays no role.
+
+\itemhead{First use}
+Take as coefficient of $q^n$ the finite measure on distance matrices of $n$ labelled sample points together with the root, obtained from $n$ copies of length measure divided by $n!$. Include the single root at order zero.
+
+Join the two branches. The rooted matrices supply every distance across the branches by adding distances to the shared vertex. Integrate any additional points along the new unit edge. Their distances to the earlier points, and all distances to the new root, are determined as well.
+
+More precisely, for $j,k,l$ points assigned respectively to the two children and the new edge, take the product of the two coefficient measures and $l$ copies of unit length divided by $l!$. Average over interleavings of the three lists and sum over $j+k+l=n$. There are $n!/(j!k!l!)$ interleavings, giving precisely the normalization required. Here a coefficient is a measure on the disjoint union of all matrix sizes. The interleaving rule uses the actual matrix sizes, even if scalar multiplication shifts the powers of $q$. Thus this gives symmetric bilinear composition.
+
+For $A_1,B_1$ the measures agree at degrees zero and one. Indeed on each interval $(i-1,i)$, radial length has density equal to the number of vertices at distance $i$. Thus the initial difference has a factor $q^2$, which becomes $q^{2m}$ for $A_m,B_m$. Normalizing by the common total length and dropping the root proves the assertion about intersample distances.
+
+\newsect{3}{The cost of a sample}
+
+There is a convenient formula for the minimum spanning tree cost. Given at least one sample point, let $r_v$ denote the distance from a vertex to the nearest sample. In a tree of length $L$ with vertex degrees $d_v$,
+\begin{equation}
+               M_n=L+\sum_v(d_v-2)r_v.                 \tag{1}
+\end{equation}
+Vertices of degree two can be inserted anywhere.
+
+\fig{cost}
+\captionnote{The sample consists of the three leaves. The ambient tree costs 12. Connecting the samples directly costs $7+8=15$. The difference is the correction at $O$, whose nearest sample is three units away.}
+
+Subdivide at the samples, almost surely distinct. Give each vertex the label of its nearest sample, breaking ties by index. Each class is connected, since the path from a vertex to its chosen sample retains that choice. Contract the classes. For each edge $uv$ joining distinct classes, connect their samples at cost
+\[
+                       r_u+\ell_{uv}+r_v .
+\]
+This is a shortest link across the cut obtained by deleting $uv$. It connects the two nearest representatives on the respective sides. These cuts on sample labels are precisely the fundamental cuts of the resulting spanning tree. It is therefore minimum. Indeed we can add each of its missing links to any minimum tree and delete a link crossing the corresponding cut on the cycle created, losing none of the links already present.
+
+Sum the displayed costs over \emph{all} edges and remove the contributions internal to the classes. Each such edge contributes twice the nearest distance at the vertex farther from its sample. Each nonsample vertex is charged once this way. This proves (1).
+
+We may also use (1) on any subtree containing the samples, with degrees taken there. In particular the tree may end exactly at the outermost samples.
+
+\newsect{4}{A candidate outside the tree}
+
+To compare moments at \emph{every} sample size, remember how another branch might alter the nearest distances. For a tree $A$ rooted at $o$ write $x$ for the distance to its nearest sample and $H$ for the hull of $o$ and the samples, the smallest subtree containing them. For $0\le t\le\infty$ define
+\[
+ \begin{split}
+ D_A(t)={}&\ell(H)+\deg_H(o)\min(x,t)\\
+           &+\sum_{w\ne o}(\deg_H(w)-2)
+                              \min\{r_w,t+d(o,w)\}.
+ \end{split}
+\]
+The sum uses the vertices of $H$, including its leaves. For the empty sample put $x=\infty$ and $D_A(t)=0$.
+
+\fig{ghost}
+\captionnote{The orange point competes for nearest distances through the root. The edge to it does not enter the length of the hull.}
+
+The extra two units of coefficient at the root will make addition convenient. For nonempty samples (1) gives
+\[
+                   M_n=D_A(\infty)-2x .
+\]
+Also $D_A(t)=D_A(\infty)$ once $t\ge x$, since the nearest sample to $o$ does at least as well as the outside candidate at every vertex.
+
+At each $t$ take as data a measure on the $x$ coordinate with two formal variables $q,s$,
+\[
+ \MM_A(t,dx)=
+    \sum_{n\ge0}\frac{q^n}{n!}
+       \int_{A^n} \exp(s D_A(t))\,\delta_x(dx)\dd\ell^n .
+\]
+Here $\delta_x$ is the unit mass at the measured distance. We work coefficient by coefficient. At each order all original integrands are bounded on the given finite tree. The next two operations describe how to compute these data for $S(A,B)$.
+
+\newsect{5}{The rule for joining two branches}
+
+First join the roots. If $x,y$ are the respective nearest distances, the new distance is $\min(x,y)$ and the new cost is
+\[
+              D_A(\min(t,y))+D_B(\min(t,x)).
+\]
+Indeed the root degrees add. At every other vertex the competing branch supplies a candidate through the root.
+
+On $x\le y$ the first summand equals $D_A(t)$. Integrate first against $\MM_A(t,dx)$, using as inner integral the measure $\MM_B(\min(t,x),dy)$ restricted to $y\ge x$. On $y<x$ reverse the order. This gives bilinearity, with the empty pair counted once and no issue of multiplying densities on an exceptional set.
+
+\itemhead{Now add the edge}
+Call the joined tree $J$ with root $v$. Write $x$ for the nearest distance at $v$. The new root is $o$.
+\fig{stem}
+\captionnote{Above, the new edge receives no samples. Below, its extreme samples are at distances $y$ from $o$ and $z$ from $v$.}
+
+If the edge has no samples and $J$ is occupied, the distance becomes $1+x$ and the cost is
+\[
+                 1+D_J(t+1)-\min(x,t+1)+\min(1+x,t).
+\]
+The old root gains one incident edge and loses its special role. Thus its coefficient decreases by one. The new root has one edge. When both parts are empty use the empty rule.
+
+If the edge is occupied, the distance becomes $y$ and the cost is
+\[
+                1+D_J(z)-\min(x,z)+\min(y,t).
+\]
+A sample on the edge screens $J$ from the outside candidate. Even for $J$ empty we get the required $1-z+\min(y,t)$. Integration over the new edge is linear on the data of $J$, with only nonnegative powers of the two variables. This proves symmetric bilinearity for the whole step.
+
+\newsect{6}{Equal moments for every sample size}
+
+Look at the first pair $A_1,B_1$. At $s=0$ their data agree for every sample size. The nearest distance is the minimum of independent observations from the same radial distribution.
+
+For a single sample at radius $x$, the hull is an interval and
+\[
+                       D_A(t)=x+\min(x,t).
+\]
+So both the constant and linear terms in $q$ agree, even with $s$ variable. The difference of the two series of measures is divisible by $q^2s$.
+
+The identity on page 3 now gives
+\[
+           \MM_{A_m}-\MM_{B_m}\quad
+                         \text{divisible by}\quad q^{2m}s^m .
+\]
+Take $t=\infty$, discard the empty atom, multiply by $e^{-2sx}$ and integrate over finite $x$. The result is the difference of the two series
+\[
+            \sum_{n\ge1}\frac{q^n L^n}{n!}
+                   \sum_{j\ge0}\frac{s^j}{j!}\,\mathbb E M_n^j .
+\]
+The divisibility persists. As $L$ is the same for both trees, all moments below order $m$ agree, however large $n$ is. This proves the lower bound.
+
+\itemhead{A further obstruction}
+One might try recovering a tree by recording the lengths of its connected subtrees formed by whole edges. Even if we keep track of how these subtrees meet the ambient tree at each vertex, certain weighted counts can agree.
+
+In detail, assign a weight to each pair $(d,k)$ where $d$ is the degree in the ambient tree and $k$ the degree inside a selected connected subtree. Give the subtree the product of these weights over its vertices, multiplied by $e^{p\ell}$ for its length $\ell$. Sum over the connected subtrees with at least one edge. The weights and $p$ can all be varied.
+
+The next construction gives equal sums for \emph{every} choice of weights, together with the two agreements already obtained. It arose from a calculation with a particular set of rational weights in the companion notes on the distribution of $M_n$.
+
+\newsect{7}{Two orders with the same sum}
+
+Take branches $P,Q$ with incoming edges, and let $T=S(P,Q)$. Form a path with five successive attachment sites one unit apart and at each end attach $T$. Use the following two orders at the sites, reading across.
+\fig{words}
+\captionnote{Each letter in a coloured disk stands for an entire branch including the indicated incoming edge. The same fork appears at both ends and at the site marked $T$.}
+
+For a selected subtree, let $u,v,w$ be the weights for using one, two or three edges at an ambient trivalent vertex. Put $X=e^p$. At a branch record its total weight conditional on using its incoming edge, including that edge but omitting the weight at the near endpoint. Reuse the branch letter for this quantity.
+
+If the two children have values $A,B$, the new value and the contribution using at least one child but no incoming edge are respectively
+\[
+ \sigma(A,B)=X(u+v(A+B)+wAB),\qquad
+ C(A,B)=u(A+B)+vAB.
+\]
+These formulas just enumerate subsets of children.
+
+For the moment replace all three copies of $T$ by a branch of formal value $t$. Start $h=t$. At each of the five letters $r$, add $C(h,r)$ to a running total and then set $h=\sigma(h,r)$. Finally add $th/X$.
+
+This gives the required sum up to contributions internal to the attached branches, common to the two trees. Each step counts subtrees ending at that site. In the last term we divide by $X$ because the final path edge occurs in both factors.
+
+\newsect{8}{The identity and the substitution}
+
+For an explicit check of the two sums, write
+\[
+           a_r=X(u+vr),\qquad b_r=X(v+wr).
+\]
+The recurrence for $h$ is affine, $h\mapsto a_r+b_rh$, and the addition to the total is $ur+a_rh/X$. For a word $r_1,\ldots,r_5$ put $a_i=a_{r_i}$, $b_i=b_{r_i}$ and $a_0=a_6=t$. Apart from the common term $u\sum r_i$, multiplying the total by $X$ gives
+\[
+                 \sum_{0\le i<j\le6} a_i a_j
+                                    \prod_{i<k<j} b_k .
+\]
+Substitute $(P,t,Q,P,Q)$ and subtract the expression with $P,Q$ exchanged. Expanding, and dividing back by $X$, gives the difference
+\[
+          X(P-Q)(tw+v)\big(X(uw-v^2)+v\big)
+                    \big(t-\sigma(P,Q)\big).
+\]
+But $t=\sigma(P,Q)$ is exactly the value of $T$. Thus the sums agree.
+
+\itemhead{Combining the constructions}
+Use $P=A_m$ and $Q=B_m$. There are ten copies altogether, and seven other edges. The total is $120m^2-3$. Replacing a copy by the other type changes either of the two series by a multiple of its former divisor, by linearity in that input. One can root at a fixed leaf in the unchanged fork at the left. Thus all the earlier agreements persist.
+
+\fig{extract}
+The copies can be recognized without labels. Their incoming edges each cut off $12m^2-1$ vertices on the smaller side. Every cut farther inside a copy leaves a smaller part, and a cut on any of the seven remaining edges has at least two copies on each side. Recover the rooted types and remove the copies. The remaining tree has one trivalent centre with arms of one, two and four edges. The branch at the interior vertex of the two-edge arm was $P$ in the first tree and $Q$ in the second. This rules out an isometry.
+
+\newsect{9}{A pair the mean can separate}
+
+Take $P,Q$ to be single edges of lengths one and two. The two trees on page 8 now have total length $22$. Their weighted sums agree, with each length-two edge contributing $e^{2p}$. They even have the same two-point law.
+
+Indeed set $w=0$ and the intermediate vertex weight to one to count paths by length and endpoint degrees. The resulting data determine the signed counts with weight $(d_i-2)(d_j-2)$ at each vertex distance $d(i,j)$, $i\ne j$. These determine the distance law. For a smooth test function supported inside $(0,\infty)$,
+\[
+ L^2\mathbb E\phi''(M_2)
+     =\sum_{i\ne j}(d_i-2)(d_j-2)\phi(d(i,j)).
+\]
+Integrate once on edges directed away from the first sample and again away from each resulting vertex. Each integration gives endpoint coefficient $2-d_i$. Terms at zero vanish. A compactly supported difference of laws on $[0,\infty)$ with second derivative zero on $(0,\infty)$ and no atom at zero is zero.
+
+\fig{jumps}
+
+Subdivide into units. On the $j$th unit of radius, a ball centred at vertex $i$ grows at rate $b_{ij}$, the number of vertices at distance $j$. Take the reciprocal rate as a step function of the \emph{length} $x$ in the ball. Sum these functions with coefficients $d_i-2$ to get $f$. The picture shows $f_{\rm I}-f_{\rm II}$. By (1) and the probability that a ball contains no sample,
+\[
+   \mathbb E M_n-22=\int_0^{22}(1-x/22)^n f(x)\dd x .
+\]
+At $n=3$ the difference of the two means is $-25/10648$.
+\disclosure
+\end{document}

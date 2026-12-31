@@ -1,0 +1,159 @@
+\def\notetitle{Large oscillations at zero entropy}
+\def\shorttitle{Dynamics on the sphere}
+\def\subject{Counting disjoint subarcs of a fixed minimum diameter}
+\input{form.tex}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\pdfbookmark[0]{Large oscillations at zero entropy}{title}
+{\fontsize{24}{27}\selectfont\bfseries Large oscillations at zero entropy\par}
+{\large\color{pool}A counterexample for a proposed estimate on arcs\par}
+\vspace{5pt}
+How many disjoint pieces of an arc can a map stretch to a visible size in $n$ steps? Fix a metric on the sphere. Write $V_\eps(\alpha)$ for the maximum number of pairwise disjoint closed parameter intervals whose images under the arc $\alpha$ have diameter at least $\eps$.
+
+In \paper{2609.17879v1}{\emph{Entropy and Translation Length in the Ray Graph}}, Bavard, Calegari and Walker ask on p.~2 whether the upper exponential growth rate of $V_\eps(f^n\alpha)$ is bounded by the topological entropy of a surface homeomorphism $f$. The proposed inequality fails even when the starting arc is smooth.
+
+\itemhead{Claim.} For every positive integer $r$ and every $\lambda>1$ there is an orientation-preserving $C^r$ diffeomorphism $f$ of the round sphere with topological entropy zero and a smooth embedded arc $\alpha$ satisfying
+\[
+   \lim_{n\to\infty}\frac1n\log V_\eps(f^n\alpha)
+                  =\frac{\log\lambda}{r}
+\]
+for every sufficiently small fixed $\eps>0$. This is the largest possible rate for this map on $C^r$ arcs. For homeomorphisms we can prescribe an arbitrary lower bound sequence for these counts.
+
+\vspace{4pt}
+\includegraphics[width=\textwidth]{stretch.pdf}
+
+{\small\color{mute}In suitable coordinates the map multiplies heights by $\lambda$. The tiny excursions on the left reach a common visible height together. The initial arc is straightened by a fixed change of coordinates.\par}
+\vfill
+{\small\color{mute}\textbf{Scope.} Informal argument for review. The examples have zero ray graph translation length. They leave the proposed bound on translation length for homeomorphisms undecided.}
+
+\newsect{1}{A map of the sphere}
+
+For $\lambda>1$, take $M=\operatorname{diag}(1,1,\lambda)$ and
+\[
+                  F(v)=\frac{Mv}{\norm{Mv}},\qquad v\in S^2.
+\]
+Away from the poles use longitude $\theta$ and the coordinate
+\[
+                  u=\frac{z}{\sqrt{x^2+y^2}} .
+\]
+Then $F(\theta,u)=(\theta,\lambda u)$. This is a smooth diffeomorphism of the sphere. The absolute value of the ordinary height $z$ increases strictly outside the equator and the two poles. Integrating its change against any invariant probability shows that the probability is supported on those fixed points. Thus $F$ has zero topological entropy by the variational principle.
+
+\itemhead{Straightening the arc.} Let $\alpha$ be a short equatorial arc with longitudes $[0,a]$. Choose a small continuous function $\psi$ supported there and put
+\[
+ H(\theta,u)=(\theta,u+\psi(\theta)\chi(u)),\qquad f=H^{-1}FH,
+\]
+using a smooth bump $\chi$ equal to one near zero and zero for $|u|\ge1$. Take $\norm{\psi}_\infty\norm{\chi'}_\infty<1/2$. Each fibre map is increasing with derivative in $u$ bounded below. Thus $H$ is a homeomorphism equal to the identity near the poles, and is a $C^r$ diffeomorphism for $C^r$ data. The conjugate $f$ has zero entropy. Now
+\[
+               H f^n(\alpha(\theta))=(\theta,\lambda^n\psi(\theta)).
+\]
+
+\itemhead{Arbitrary growth for homeomorphisms.} Take any sequence of positive integers $b_n$. On disjoint longitude intervals approaching zero from above, draw the graph of $\psi$ with $b_n$ triangular excursions of height $\lambda^{-n}$ on the $n$-th interval, with disjoint closed bases. Set $\psi=0$ elsewhere. Begin at large $n$ so the smallness requirement holds. This gives a continuous function.
+
+At time $n$ each of those rising segments has endpoints on the preimages under $H$ of the latitudes $u=0,1$. Those two disjoint compact sets have positive distance. At that fixed scale, $V_\eps(f^n\alpha)\ge b_n$ for every sufficiently large $n$.
+
+
+\newsect{2}{Any finite order of differentiability}
+
+For the exact growth rate in the claim, put
+\[
+       \psi(\theta)
+         =\delta\,\theta^{2r+1}\exp(-r/\theta)\sin\big(\exp(1/\theta)\big)
+\]
+for $0<\theta\ll1$. Cut off smoothly before $a$ and extend by zero for $\theta\le0$. Take $\delta>0$ sufficiently small.
+
+\itemhead{Regularity.} At order $0\le j\le r$ the derivatives for $\theta>0$ are bounded near zero by
+\[
+          C_j \theta^{2r+1-2j}\exp\big(-(r-j)/\theta\big).
+\]
+Indeed in a term of the differentiated expression one more differentiation loses at most two powers of $\theta$ and one exponential factor $\exp(1/\theta)$. These bounds tend to zero. Successive applications of the mean value theorem identify the derivatives of the extension at zero. Thus $H$ and $f$ are $C^r$ diffeomorphisms.
+
+\itemhead{The count.} Consider the points with
+\[
+                 s=\exp(1/\theta)=\pi/2+j\pi
+\]
+for positive integers $j$ above a fixed threshold. The values of $\psi$ alternate in sign, with absolute values
+\[
+                     \delta(\log s)^{-2r-1}s^{-r}.
+\]
+Fix $0<b<(\log\lambda)/r$. For all these points with $s\le e^{bn}$ we have
+\[
+     \lambda^n|\psi(\theta)|\ \ge\
+            \frac{\delta\,e^{n(\log\lambda-rb)}}{(bn)^{2r+1}}
+                  \longrightarrow\infty .
+\]
+
+Pair consecutive points in disjoint pairs. We get at least a constant times $e^{bn}$ disjoint intervals whose two endpoints, under $Hf^n\alpha$, are in the opposite closed caps $u\ge1$ and $u\le-1$, including the poles. The distance between the preimages of these caps under $H$ supplies a positive fixed scale independent of $b$. Letting $b$ increase to $(\log\lambda)/r$ gives the claimed lower bound for the limit inferior.
+
+\newsect{3}{Bounding every arc for this map}
+
+The upper estimate is a one-variable polynomial approximation. Let $\beta:[0,1]\to S^2$ be any $C^r$ arc, and put $\gamma=H\beta$ with values in $\R^3$. Fix $\eps>0$. By uniform continuity of $H^{-1}$, diameter at least $\eps$ for $f^n\beta$ requires diameter at least $\eta$ for $F^n\gamma$ in Euclidean chord distance, with $0<\eta\le1$ independent of $n$.
+
+Divide $[0,1]$ into $O(\lambda^{n/r})$ intervals of lengths at most $c\lambda^{-n/r}$, for $c>0$ small. On each interval let $P$ be the degree at most $r-1$ Taylor polynomial of $\gamma$ at the left endpoint. Taylor's theorem gives
+\[
+                  \norm{M^n(P-\gamma)}\le C_\gamma c^r.
+\]
+Since $\norm{M^n\gamma}\ge1$, taking $c$ small ensures that $Q=M^nP$ never vanishes and
+\[
+           \norm{\frac{Q}{\norm{Q}}-F^n\gamma}<\eta/4 .
+\]
+Here we used $F^n(v)=M^n v/\norm{M^n v}$.
+
+\itemhead{Variation on one interval.} Each coordinate of $Q/\norm{Q}$ has derivative
+\[
+       \frac{Q'_i\norm{Q}^2-Q_i\langle Q,Q'\rangle}{\norm{Q}^3}.
+\]
+Its numerator is a polynomial of degree bounded in terms of $r$. Either the coordinate is constant, or it has a bounded number of monotone pieces, each with range in $[-1,1]$. Thus the sum of the three variations, which bounds the variation of the vector, is uniformly bounded on the interval.
+
+Each disjoint subinterval in this piece with image diameter at least $\eta$ for $F^n\gamma$ consumes at least $\eta/2$ of that variation. Among all the remaining disjoint intervals at most one can straddle each partition point. This proves
+\[
+                V_\eps(f^n\beta)=O_{\beta,\eps}(\lambda^{n/r}).
+\]
+Together with Section 2 it gives the ordinary limit in the claim.
+
+The derivative of $f^n$ itself grows at exponential rate $\log\lambda$. The formula for $F^n$ gives the upper bound, since the derivatives of the fixed coordinate changes are bounded. At an equatorial point away from the support of $H$ the normal derivative is $\lambda^n$.
+
+\newsect{4}{A smooth ray in a marked sphere}
+
+Mark the south pole as $\infty$. Take $a$ small and fix a Cantor set $B$ of longitudes in $[2a,3a]$. Write $\theta_*=\min B$. Use the marked set
+\[
+ K=\big(B\times(\{0\}\cup\{\lambda^j:j\in\Z\})\big)
+                    \cup\{\text{north pole}\}.
+\]
+This is compact, perfect and totally disconnected. Indeed away from the north pole we have product neighbourhoods clopen in $K$. At the pole use latitude gaps to cut off arbitrarily small caps. Thus $K$ is a Cantor set. It is preserved by $F$, and $H$ is supported away from $K$ and $\infty$.
+
+Extend the smooth arc along the equator to $(\theta_*,0)$. At the other end prepend a smooth approach from the south pole, joining the equator just before $\theta=0$. Round the corner of a meridian and an equatorial segment in the southern closed hemisphere, away from the original arc. The new arc meets the marked set only at the endpoints. Thus we can take the starting arc to be a smooth embedded ray.
+
+The lower bounds still hold since none of the counted intervals changed. In the $C^r$ case Section 3 supplies the corresponding upper bound.
+
+\itemhead{The mapping class.} Multiplying $\psi$ by an isotopy parameter shows that $F$ and $f$ represent the same class for these markings. Here the maps throughout the isotopy need only preserve the set $K$ and fix $\infty$.
+
+For this class the infimal entropy, even over smooth representatives, is zero by the map $F$. The ray graph translation length is also zero. In fact the meridian in the closed southern hemisphere from $\infty$ to $(\theta_*,0)$ is invariant as a set under $F$, giving a fixed vertex in the ray graph.
+
+Consequently the examples are consistent with the bound in Theorem A of the preprint and with its proposed extension to homeomorphisms. The large counts concern actual iterated arcs. Nothing here forces a large count for every member of an isotopy class of arcs.
+
+\newsect{5}{If all topological rays are allowed}
+
+There is a further point about the order of the quantifiers in \S6.1 of the preprint. Items (3) and (4) take the supremum over arcs or rays \emph{inside} the infimum over representatives. For arbitrary topological rays even this infimum is infinite in the example of Section 4.
+
+Take \emph{any} homeomorphism $g$ representing this mapping class. Then $g|_K=F|_K$, since an isotopy through maps preserving $K$ cannot move a point along a nonconstant path in $K$. Write
+\[
+          p=(\theta_*,0),\quad q_n=(\theta_*,\lambda^{-n}),\quad
+                 D=d(p,q_0)>0.
+\]
+We have $g^n(p)=p$ and $g^n(q_n)=q_0$.
+
+Choose disjoint longitude intervals approaching $\theta_*$ from below in increasing order. By continuity, the $n$-th interval can be chosen so near $\theta_*$ that for \emph{all} $\theta$ in it
+\[
+   g^n(\theta,0)\in B(p,D/4),\qquad
+   g^n(\theta,\lambda^{-n})\in B(q_0,D/4).
+\]
+Each choice only uses one fixed iterate. Draw a single continuous graph there, at $u=0$ outside the intervals and with at least $\lceil\exp(n^2)\rceil$ separate triangular excursions up to $u=\lambda^{-n}$ on the $n$-th interval. The graph ends at $p$, is embedded by strict ordering of the longitudes and avoids $K$ until the endpoint. Extend it backwards to $\infty$ in the southern hemisphere. This gives a topological ray $R$ with
+\[
+                   V_{D/2}(g^n R)\ge\exp(n^2).
+\]
+This one ray works for all sufficiently large $n$. It may depend on $g$.
+
+In particular an estimate for smooth arcs under a smooth map cannot justify taking a supremum over all topological arcs. A restriction to smooth starting arcs avoids this point for the smooth representative. Sections 1--3 already use smooth arcs to treat the single-arc conjecture for homeomorphisms.
+
+{\small\color{mute}\textbf{Reference.} Juliette Bavard, Danny Calegari and Alden Walker, \emph{Entropy and Translation Length in the Ray Graph}, \paper{2609.17879v1}{arXiv:2609.17879v1}, pp.~2, 8 and 11--12.\par}
+\disclosure
+\end{document}
