@@ -5374,6 +5374,12 @@ coherence in the proof of α₃ and Fréchet selection, giving both under
 hereditary paracompactness, local compactness, well-filteredness and
 any of R₀, T_D, countable dimension or a countable dispersion set.
 
+The `Theorems/AlphaTwoUpgrade*` series proves the Ivanovskiĭ–Kuz'minov
+theorem using open projections and continuous selections. In topological
+groups of pointwise countable type all five α-properties are equivalent
+to character below the bounding number. For ω-bounded groups, compact
+subgroups containing separable subspaces suffice to pass from α₄ to α₁.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
