@@ -9,18 +9,17 @@ references:
 ---
 ## Statement
 
-There is a well-ordered set $I$ of cardinality $\mathfrak c$ such that
-each proper initial segment has at most $\mathfrak c$ subsets, and the
-following holds for every colouring of the pairs from $I$ in two colours.
+The **partition principle at the continuum** says that there is a
+well-ordered set $I$ of cardinality $\mathfrak c$ such that each proper
+initial segment has at most $\mathfrak c$ subsets, and every colouring
+of the pairs from $I$ in two colours has one of the following properties.
 
-* Either there is an uncountable subset of $I$ all of whose pairs have
-  colour zero,
-* or there is a set $S\subseteq I$ with a member strictly above each
-  element of $I$, such that every countable $A\subseteq S$ has a strict
-  upper bound $j\in I$ for which every pair $\{i,j\}$ with $i\in A$ has
-  colour one.
+* There is an uncountable subset of $I$ all of whose pairs have colour zero.
+* There is a set $S\subseteq I$ with a member strictly above each element
+  of $I$, such that every countable $A\subseteq S$ has a strict upper bound
+  $j\in I$ for which every pair $\{i,j\}$ with $i\in A$ has colour one.
 
-The property $(*)$ of Dow and Juhász on the initial ordinal of
-$\mathfrak c$ gives these alternatives with both large sets of size
-$\mathfrak c$. The arithmetic $2^{<\mathfrak c}=\mathfrak c$ in the same
-model gives the bound on the number of subsets of each initial segment.
+In the [model obtained from a weakly compact cardinal](../theorems/continuum-partition-model.md),
+the ground-model ordinal of that cardinal serves as $I$. The principle
+gives a [bound on the number of regular open sets](../theorems/continuum-partition-regular-opens.md)
+in spaces of countable spread.
