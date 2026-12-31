@@ -16,10 +16,10 @@ awards:
       group. It is Fréchet–Urysohn and fails first countability.
   - resolution: proved
     date: "2026-12-31"
-    contributor: "David R. MacIver"
-    github: "DRMacIver"
-    agent: "Codex"
-    model: "GPT-6"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Claude Code / Codex"
+    model: "Claude Opus 5.6 / GPT-6"
     lean_declaration: TopologyByExample.OpenProblems.Resolved.leadingTree
     points: 30
     notes: >-
@@ -31,3 +31,6 @@ awards:
       tree rules out first countability. The countable groups constructed there
       for TBE-OP-2425 and TBE-OP-4190 are also regular, Fréchet–Urysohn and not
       first countable, so either of them answers this question as well.
+      The award is credited to Webster, whose construction (Claude Code, Claude Opus 5.6)
+      gives the group. The proof cited here was written with Codex (GPT-6) under the
+      direction of David R. MacIver.
