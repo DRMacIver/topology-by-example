@@ -72,11 +72,16 @@ Each has a strict recipe of positive length over any ground which satisfies GCH 
 extension with a listed profile, and each listed profile occurs. The truth values of the profiles are nonzero, pairwise
 disjoint and have least upper bound one. `spectrum_of_recipes` does the same for any nonempty finite selection. This
 packages witnesses which are already constructed. It does not find new profiles.
-[Packed](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Packed.lean) adds outcomes for nineteen joint
+[Packed](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Packed.lean) adds outcomes for twenty joint
 requirements with further properties, over a ground with GCH and diamond. `UniverseProfile.le_value_iff` connects the
 meet of the thirteen signed tests to the forcing relation for one closed sentence.
 [Homogeneity](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Spectrum/Homogeneity.lean) proves that dense
 homogeneity allows at most one profile over a fixed ground, so the lottery does not have this symmetry.
+
+**Finding a construction.** The [search guide](search.md) gives queries for a profile, including partial
+assignments and signed requests for additional properties. It also shows how to reconstruct a profile with one
+constructor hidden. Over a fixed ground, dense homogeneity singles out the only possible profile once we know
+one outcome. Questions about named objects still have to be checked together.
 
 **Cichoń's diagram.** [Nine](../../../lean/TopologyByExample/Forcing/Cichon/Ambient/Nine.lean) is the place to start.
 `Reflection.maximum_nine` gives a ccc poset over the ambient universe which forces the given initial ordinals to be
@@ -111,7 +116,7 @@ The following list groups the modules by their use. Directories are relative to 
   measure and extensions at the top level; `Elementary` (elementary submodels and generics over them); `Reading`
   (catalogues and tables of names); `Product`; `Quotient/{ChainRule, Evaluation, Poset, Reduction}`;
   `ChangeGround/{GroundPoint, Truth, Values}`; `Factorization/Relation`;
-  `Joint/{Cone, ConeExtension, ConeGeneric, Meet, Names, Request}`; `Lottery/{Selection, Sentence}`; and
+  `Below/{Basic, Extension, Generic}`, `Joint/{Meet, Names, Request}`; `Lottery/{Selection, Sentence}`; and
   `GuidedIter/{GoodHeights, GoodModels, GoodParameters, MasterMarked, ThreadGeneric}`.
 * **Used only for Cichoń's maximum and for the packed spectrum:** `Tower`, the rest of `Lottery`, most of `Label` and
   `Total`, `Algebra/{Basic, Correct, Pullback, Subobjects}`, about half of `Embedding`,
@@ -136,5 +141,5 @@ random and Mathias iterations. See also [how to pass a family to a later step](r
 and the [roadmap](../../ROADMAP.md#boolean-completions).
 
 This note was written by Codex (OpenAI’s AI model) and Claude (Anthropic's AI model) working under the direction of
-David R. MacIver. The density and bookkeeping updates were written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver. The density, bookkeeping and search updates were written by Codex (OpenAI's AI model) working under the direction of
 Vinicius de Oliveira Rodrigues.
