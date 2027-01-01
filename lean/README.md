@@ -1699,6 +1699,13 @@ to the Suslin double arrow for TBE-OP-8609.
   countably many choices of successors. `Theorems.ScottDenseLower` gives
   a refinement lemma for lower sets and a compact selection lemma for
   subsets covering a principal ideal by upper cones.
+* `Theorems.FirstCountableScottSobriety` proves the Baire property and
+  sobriety for first-countable locally compact Scott dcpos. The supporting
+  modules `FirstCountableScottPieces`, `FirstCountableScottWindows` and
+  `FirstCountableScottAnchors` give the compact selection argument, and
+  `FirstCountableScottTrees` makes compatible choices in successive dense
+  open sets. `OpenProblems.Resolved.FirstCountableScottProfiles` rules out
+  TBE-OP-6120, 6121, 6126 and 6127.
 
 ### Finite approximation in Scott spaces
 

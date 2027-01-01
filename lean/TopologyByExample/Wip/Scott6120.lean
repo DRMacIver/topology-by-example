@@ -8,13 +8,14 @@ module
 public import TopologyByExample.Wip.ScottUniversalSequence
 public import TopologyByExample.OpenProblems.DomainProfiles
 import TopologyByExample.OpenProblems.Resolved.FirstScottEquivalence
+import TopologyByExample.Theorems.FirstCountableScottSobriety
 
 /-!
 # A restricted counterexample problem equivalent to TBE-OP-6120
 
-The existence question remains open. A witness may be sought among spaces
-with an antichain converging to every point, where every finite subset has
-a decreasing sequence of upper bounds of the kind specified below.
+The reduction to a sequence is recorded here together with the
+consequence of first-countable Scott sobriety that the sequence is
+impossible.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -75,5 +76,13 @@ theorem op6120_iff :
   obtain ⟨z, hz⟩ := QuasiSober.sober hi isClosed_univ
   exact infinite_univ ((hfin z).subset fun i _ ↦
     specLE_iff_specializes.mpr (hz.specializes (mem_univ (p i))))
+
+/-- In fact universal convergence already supplies an upper bound for
+every term, contradicting the finiteness condition in the configuration. -/
+theorem not_configuration {X : Type} [TopologicalSpace X] [DSpace X] [ScottTopologySpace X]
+    [FirstCountableTopology X] [LocallyCompactSpace X] : ¬ Configuration X := by
+  rintro ⟨_, p, _, _, hlim, hfin, _⟩
+  obtain ⟨z, hz⟩ := FirstCountableScott.greatest_of_universal hlim
+  exact infinite_univ ((hfin z).subset fun i _ ↦ hz (p i))
 
 end TopologyByExample.OpenProblems.Scott6120
