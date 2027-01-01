@@ -27,7 +27,7 @@ on both summands. For any desired profile, keep only spaces with all
 the required positive properties. Their sets of known failures must
 cover the required negative properties. The resulting finite covering
 problem gives short constructions. Each of the 1,969 selected
-[ZFC witnesses](../../content/certificates/non-hausdorff-domain-theory/witnesses.json)
+[ZFC witnesses](../../content/certificates/non-hausdorff-domain-theory/witnesses-27.json)
 is checked against its full signed profile.
 
 ## Sixteen implications determine the extensions
