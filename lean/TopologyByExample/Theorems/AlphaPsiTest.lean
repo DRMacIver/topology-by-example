@@ -26,7 +26,7 @@ open Set Filter Topology Function
 
 namespace TopologyByExample.Alpha.Psi
 
-variable {X : Type} [TopologicalSpace X] {k l : Kind}
+variable {X : Type*} [TopologicalSpace X] {k l : Kind}
 
 open Orthogonal
 

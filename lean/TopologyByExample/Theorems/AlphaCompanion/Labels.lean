@@ -31,7 +31,7 @@ namespace TopologyByExample.Alpha.Companion
 
 open Psi Orthogonal PsiSpace
 
-variable {X : Type} [TopologicalSpace X] {A : Set (Set ℕ)} {x : X}
+variable {X : Type*} [TopologicalSpace X] {A : Set (Set ℕ)} {x : X}
 
 /-- The almost disjoint presentation of convergence at one point. -/
 structure Code (x : X) (A : Set (Set ℕ)) where
