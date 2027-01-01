@@ -70,6 +70,20 @@ Rows: 11 power S and plain S need A-G, J: about 7750 lines. 11P, the same two, a
 All six: about 10650. "Plain S" costs nothing extra: `exists_withoutTree_of_power` and part C.
 **Order:** A, C, D, E1, E2 are done, and E3 except tightness. Next the rest of E3, E4, then F, J with B; then H, I.
 
+The [measure-or-avoidance dichotomy](../../../lean/TopologyByExample/Theorems/CompactLSpaces/FiniteWeights.lean)
+formalises the alternatives used in part 12, 1.2. The
+[topological steps](../../../lean/TopologyByExample/Theorems/CompactLSpaces/TopologicalSteps.lean)
+give a non-Lindelöf colour class from a separating colouring and identify the closure of a
+family of points with the union of its initial closures under the countable bound hypothesis.
+The forcing steps for both alternatives and the iteration assembling a model of `L` remain open.
+For the chained-level construction of part 26, the
+[scale bound](../../../lean/TopologyByExample/Forcing/CompactLSpaces/ScaleEscape.lean) isolates
+the countability argument of 1.5. The ground construction and the finite-norm preservation
+argument are still needed.
+The [collapse theorem](../../../lean/TopologyByExample/Forcing/CompactLSpaces/Collapse.lean)
+transfers a compact L-space from a power row with continuum `ℵ₂` to its companion row.
+It uses the original nodes and produces the changed profile and the compact L-space in one extension.
+
 ## 4. Points to settle before the parts are given out
 1. *The poset of the library which destroys Souslin trees cannot be used*: it is totally proper of the kind of 8, 3.3, which
    destroys this space. The iterations with a generic branch for each tree (`BoundedQSet/NoSouslin`) fail for S=T: a branch

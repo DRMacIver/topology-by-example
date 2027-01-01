@@ -1214,6 +1214,7 @@ public import TopologyByExample.Forcing.CompactLSpaces.ApproximationLimit
 public import TopologyByExample.Forcing.CompactLSpaces.ApproximationMeets
 public import TopologyByExample.Forcing.CompactLSpaces.ApproximationSteps
 public import TopologyByExample.Forcing.CompactLSpaces.ApproximationWide
+public import TopologyByExample.Forcing.CompactLSpaces.Collapse
 public import TopologyByExample.Forcing.CompactLSpaces.Boxes
 public import TopologyByExample.Forcing.CompactLSpaces.CommonPoints
 public import TopologyByExample.Forcing.CompactLSpaces.Copies
@@ -4881,6 +4882,7 @@ public import TopologyByExample.Theorems.CompactCharacterSigmaBases
 public import TopologyByExample.Theorems.CompactClopenBases
 public import TopologyByExample.Theorems.CompactInteriorSeparation
 public import TopologyByExample.Theorems.CompactLSpaces.ClosedMass
+public import TopologyByExample.Theorems.CompactLSpaces.FiniteWeights
 public import TopologyByExample.Theorems.CompactLSpaces.Principle
 public import TopologyByExample.Theorems.CompactLSpaces.TopologicalSteps
 public import TopologyByExample.Theorems.CompactLayers
