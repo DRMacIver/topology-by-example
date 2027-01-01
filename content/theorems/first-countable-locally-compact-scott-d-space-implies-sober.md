@@ -49,6 +49,10 @@ $X$ has a greatest point. Any two nonempty open sets contain a common
 tail, so $X$ itself is irreducible. Its generic point lies above every
 point of $X$. $\blacksquare$
 
+For this last conclusion it even suffices to assume that
+[every increasing sequence has an upper bound](scott-increasing-universal-sequence.md)
+in place of directed completeness.
+
 The terms can still be pairwise incomparable. In the
 [Scott powerset of the naturals](../spaces/power-nat-scott/results/compact-antichains.md)
 there is a compact Cantor antichain below each term, with every

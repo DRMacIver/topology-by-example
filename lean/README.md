@@ -1706,6 +1706,10 @@ to the Suslin double arrow for TBE-OP-8609.
   `FirstCountableScottTrees` makes compatible choices in successive dense
   open sets. `OpenProblems.Resolved.FirstCountableScottProfiles` rules out
   TBE-OP-6120, 6121, 6126 and 6127.
+  `Theorems.FirstCountableScottOrder` restates sobriety using Mathlib's
+  Scott topology on a partial order. For a sequence converging to every
+  point, upper bounds of increasing sequences suffice to give a greatest
+  point.
 * `Theorems.FirstCountableScottSplitting` finds two separated successors
   in the same construction when every nonempty open set contains two
   disjoint nonempty open sets. `FirstCountableScottCantor` uses branch

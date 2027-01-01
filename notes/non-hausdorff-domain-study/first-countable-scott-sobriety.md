@@ -18,6 +18,15 @@ This is [`greatest_of_universal`](../../lean/TopologyByExample/Theorems/FirstCou
 In particular it contradicts condition 3 below, as checked in
 [`not_configuration`](../../lean/TopologyByExample/Theorems/ScottUniversalSequence.lean).
 
+There is also a [direct argument](../../content/theorems/scott-increasing-universal-sequence.md)
+using only upper bounds of increasing sequences. List the members
+of the countable local bases at the sequence terms. They are dense
+open sets, and each nonempty open set contains a member of the list.
+An increasing sequence visiting the list therefore converges to
+every point. Any upper bound is greatest. The [order formulation](../../lean/TopologyByExample/Theorems/FirstCountableScottOrder.lean)
+uses Mathlib's Scott topology on a partial order and also proves that
+in a dcpo every irreducible closed set is a unique principal ideal.
+
 There is no contradiction from the size of the compact antichains
 alone. The [powerset example](#the-size-condition-can-hold-even-with-a-countable-base)
 has all those antichains and a greatest point. A
@@ -829,12 +838,14 @@ lake build --wfail TopologyByExample.OpenProblems.Resolved.FirstCountableScottPr
   TopologyByExample.Spaces.ScottLayerCantor \
   TopologyByExample.Theorems.ScottUniformAntichains \
   TopologyByExample.Theorems.ScottLocalAntichains \
+  TopologyByExample.Theorems.FirstCountableScottOrder \
   TopologyByExample.Wip.Scott6120 TopologyByExample.Wip.ScottManyLimits \
   TopologyByExample.Wip.ScottRankCuts
 for module in Theorems.ScottBranching Theorems.ScottDenseLower \
   Theorems.FirstCountableScottPieces Theorems.FirstCountableScottWindows \
   Theorems.FirstCountableScottAnchors Theorems.FirstCountableScottTrees \
   Theorems.FirstCountableScottSobriety OpenProblems.Resolved.FirstCountableScottProfiles \
+  Theorems.FirstCountableScottOrder \
   Theorems.FirstCountableScottSplitting Theorems.FirstCountableScottCantor \
   Theorems.CompactAntichainSize Theorems.ScottCantorAntichains Theorems.ScottLocalAntichains \
   Theorems.DisjointCantorCopies Theorems.ScottUniformAntichains \
