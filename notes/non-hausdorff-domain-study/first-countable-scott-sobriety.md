@@ -475,6 +475,134 @@ The resulting finite set again survives at the chosen rank. The
 union meets every requirement, and compactness of $P$ gives a
 point in all the closed sets $\downarrow p_i$ for the retained indices.
 
+## Which sets can be countable intersections of opens?
+
+There are two further restrictions on compact antichains in the
+unbounded case.
+
+1. For every nonempty open $V$, [all sufficiently late terms](../../lean/TopologyByExample/Wip/ScottAntichainSelections.lean)
+   bound a compact antichain in $V$ containing a countable subset
+   that is not a relative $G_\delta$. Each singleton is a relative
+   $G_\delta$ by first countability and the $T_1$ property of an
+   antichain.
+2. Consider any ordinal rank $r$ nonincreasing up the order, such
+   that for each $x$ some nonempty open $U$ satisfies
+   $r(y)<r(x)$ whenever $y\in U$ and $x\le y$.
+   [Such ranks exist](../../lean/TopologyByExample/Wip/ScottRankCuts.lean).
+   For **every** such rank and every nonempty open $V$ there is a
+   bounded compact antichain $K\subseteq V$ and a nonempty countable
+   $S\subseteq K$ on which the ranks have no largest value, such that
+   for $\lambda=\sup_{s\in S}r(s)$,
+
+   $$
+   \{x\in K:r(x)\ge\lambda\}
+   $$
+
+   **is not a countable union of relatively closed sets**. In
+   particular, an example built with ordinal ranks cannot make
+   every such set a countable union of closed sets. This statement
+   concerns a limit of a countable sequence of ranks. The limit
+   ordinal itself need not be countable.
+
+### Selecting points inside compact sets
+
+Both proofs use a family $(D_i)_{i\in X}$ of lower sets for which
+every countable intersection is dense. The
+[antichain selection theorem](../../lean/TopologyByExample/Wip/ScottAntichainSelections.lean)
+gives a bounded compact antichain $K$ in any prescribed nonempty open,
+and a countable nonempty $S\subseteq K$ such that
+
+$$
+S\subseteq G,\quad G\text{ a relative }G_\delta\text{ in }K
+\quad\Longrightarrow\quad G\cap\bigcap_{s\in S}D_s\ne\varnothing .
+$$
+
+Also $S\cap D_s\ne\varnothing$ for each $s\in S$. The upper bound
+can itself be required to belong to any prescribed countable
+intersection of the $D_i$.
+
+Start with a compact neighbourhood $L$ inside the given open set.
+Inside its interior choose nonempty compact sets $L_n$ with
+$L_n\subseteq\operatorname{int}L_{n+1}$. Let $W$ be their union,
+which is open. Call $y\in W$ good if $W\cap\downarrow y$ meets
+every countable intersection of the $D_i$. The
+[refinement lemma](../../lean/TopologyByExample/Wip/ScottDenseLower.lean)
+shows that the good points form a nonempty set $Y$, and that the
+predecessor of a good point witnessing any countable list can itself
+be chosen good. Indeed, the bad points in $L_n$ admit finitely many
+representatives among them for sharing lower bounds in $W$. Combine
+the countable lists missed by these representatives, over all $n$.
+Every point of $W$ satisfying the combined list is good, since the
+requirements pass to lower bounds. Add this list to the one to be met.
+
+Take $y\in Y$. The minimal points of $L$ below $y$ form a compact
+antichain $K$ covering $Y\cap\downarrow y$ by upper cones. Work
+with relatively closed pieces $P$ of $K$ covering
+$Y\cap\downarrow z$ for some $z\in Y$. Each such $P$ contains a
+point $a$ for which every open neighbourhood contains a further
+piece. Otherwise take a finite cover by neighbourhoods which contain
+no further piece and delete them in order. If the first loss of
+coverage occurs at $w\in Y\cap\downarrow z$, the surviving piece
+just before deletion, intersected with $\downarrow w$, lies in the
+neighbourhood being deleted and covers $Y\cap\downarrow w$.
+This contradicts the choice of neighbourhood. Any further piece
+can also be restricted inside a specified $D_i$ by refining its
+witness in $Y$.
+
+Choose one such $a$ per piece and a decreasing open local base there.
+[Starting with $K$](../../lean/TopologyByExample/Wip/ScottDenseSelection.lean),
+close under one choice of subpiece for each basic neighbourhood and
+each requirement indexed by the chosen point of another piece already
+present. This gives countably many pieces, with chosen points $S$.
+Given $G$ as above, successively restrict the pieces inside the opens
+defining $G$ and inside the sets $D_s$ for $s\in S$. Compactness
+gives a common point.
+
+The theorem `select_dense` also allows an arbitrary labelling of $S$
+in a compact subset of an open set. The branching lemma gives a
+nonempty $S'\subseteq S$ whose labels share a lower bound in the
+open set. The displayed implication still holds with $S'$ on the
+left and the **original** list of requirements on the right.
+Indeed at each piece use as successors the subpieces inside the
+current basic neighbourhood satisfying an initial segment of that list.
+
+### Applying the selection
+
+For the first restriction suppose the points $B$ that fail to bound
+the required antichain in $V$ are dense. This set is lower. Find an
+open $O$ as in `avoid_cones` for $B$. Put $D_i=B\setminus\uparrow i$
+for $i\in O$ and $D_i=B$ otherwise. Use the selection theorem inside
+$V\cap O$, asking also that the bound belong to $B$. If $S$ were
+a relative $G_\delta$, using $G=S$ would produce a member of $S$
+outside its own upper cone. Thus the supposed failure is impossible
+on a dense set, giving the tail assertion.
+
+For existence of a rank take decreasing nonempty opens $U_n$ with
+empty intersection. Order points by moving from $x$ to an extension
+$y$ lying in some $U_n$ missed by $x$. An infinite sequence of
+such moves would eventually enter each $U_n$ and its directed
+supremum would lie in all of them. The well-founded rank for these
+moves has the required properties.
+
+For any rank as in the second restriction, some nonempty open
+$O\subseteq V$ consists of $x$ for which $\{y:r(y)>r(x)\}$ is
+dense. Otherwise take the least rank $\alpha$ of an exception and a
+nonempty open set on which all ranks are at most $\alpha$. Inside
+its intersection with $V$, choose exceptions in compact layers
+eventually contained in each nonempty open set. All the chosen
+points have rank $\alpha$. The Scott lower bound of infinitely
+many of them in the rank-bounded open set must have strictly
+larger rank, a contradiction.
+
+Use $D_i=\{y:r(y)>r(i)\}$ for $i\in O$ and $D_i=X$ otherwise.
+For a finite intersection only the largest required rank matters.
+For a countable intersection use the Scott lower bound of infinitely
+many witnesses for finite prefixes inside a compact neighbourhood.
+The selection theorem in $O$ now applies. Each rank on $S$ is
+exceeded by another rank on $S$. Hence $S$ lies in the strict
+sublevel set at $\lambda$, while $\bigcap_{s\in S}D_s$ misses that
+sublevel set. It cannot be a relative $G_\delta$.
+
 ## Remaining gap
 
 Each term of a column for $F$ dominates the entire finite family.
@@ -505,11 +633,12 @@ The proofs are in `Wip`. To check them from `lean/`, run
 ```sh
 lake build --wfail TopologyByExample.Wip.ScottTailModel \
   TopologyByExample.Wip.ScottPowerAntichains TopologyByExample.Wip.ScottManyLimits \
-  TopologyByExample.Wip.ScottBranching
+  TopologyByExample.Wip.ScottRankCuts
 for module in ScottLowerBounds ScottPrincipalIdeals ScottUniversalSequence \
   Scott6120 ScottTailModel ScottCompactAntichains ScottPowerAntichains \
   ScottAntichainTests ScottAntichainLayers ScottAntichainObstruction ScottBranching \
-  ScottAvoidCones ScottLimitColumns ScottManyLimits
+  ScottAvoidCones ScottLimitColumns ScottManyLimits ScottDenseLower \
+  ScottDenseSelection ScottAntichainSelections ScottRankCuts
 do
   lake lint -- --no-build "TopologyByExample.Wip.$module" || exit 1
 done
