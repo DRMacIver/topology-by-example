@@ -1946,8 +1946,10 @@ to condensations in the sense of continuous bijections.
   **filtered** colimit precisely for quasiseparated targets.
   `Examples/DoubledPoint` gives an ordinary colimit where the two covering
   charts have no common qcqs upper bound. Doubling a point of a compact
-  Hausdorff space always gives a quasicompact object. By `DoubledPoint`,
-  categorical compactness holds exactly at isolated points.
+  Hausdorff space always gives a quasicompact object. By `DoubledPoint`, that
+  object is categorically compact exactly when the point is isolated.
+* That every qcqs condensed set comes from a compact Hausdorff space is not proved
+  here in general. `Interval/Stages` proves it for subobjects of the interval sheaves.
 
 #### Compactologies and opens
 
@@ -1957,6 +1959,11 @@ to condensations in the sense of continuous bijections.
   dense and full families all realise the usual interval. Only the full
   family comes from a space. `LightMorphisms` shows that restriction to
   light tests preserves and reflects all maps between these sheaves.
+  `Morphisms` describes those maps as the functions preserving admissible probes,
+  and `Light` gives the small model of the restriction. `Interval/Compactness`
+  and `Cofinality` show that quasicompactness and a countable cofinal family of
+  stages each single out the full family. `Interval/Tests` characterises the
+  other two families as the largest without Cantor injections or nonconstant paths.
 * `PointSubobjects` takes all sections landing in a given subset of the
   points. `OpenSubobjects` and `OpenJoins` identify the probe-open subsets
   with opens of the realisation and prove that their subobjects preserve
@@ -1968,14 +1975,22 @@ to condensations in the sense of continuous bijections.
 
 * In `Theorems/CompactTests/`, the `ProbeWeight` modules cover products,
   compactifications, quotients and the possible least weights of probes
-  with infinite image. `DiagonalWeight` instead tests for a nonclosed
-  coincidence set. `DiagonalOrdinal` realises every infinite regular
-  cardinal as this second minimum while the first stays countable.
-* `Theorems/Condensed/LightMinimum` identifies the least weight of an infinite
+  with infinite image (`ProbeWeightMaps`, `ProbeWeightProducts`,
+  `ProbeWeightExtensions`, `ProbeWeightQuotients`, `ProbeWeightSpectrum`).
+  `ProbeWeightSplitting` bounds every uncountable minimum below by the
+  splitting number. `DiagonalWeight` instead tests for a nonclosed
+  coincidence set, which exists exactly when the space is not k₂-Hausdorff
+  (`DiagonalProducts`). `DiagonalDoubled` computes this test at a doubled
+  point and `DiagonalExamples` compares the two minima. `DiagonalOrdinal`
+  realises every infinite regular cardinal as this second minimum on a
+  compact T₁ space while the first stays countable.
+* `Theorems/Condensed/LightDiscrete` shows that the light condensed set of a
+  space is discrete exactly when the space is T₁ without injective convergent
+  sequences. `LightMinimum` identifies the least weight of an infinite
   compact Hausdorff space with discrete light image with the least
   uncountable first minimum attained on a Hausdorff target.
-  `OpenProblems/LightWeights` relates this to the catalogue's convergence
-  number and compares it with the splitting and Grothendieck numbers.
+  In the base universe `OpenProblems/LightWeights` proves that this is the
+  catalogue's `ncs` and that it lies between the splitting number and `gr`.
 
 ### Compact tests and homeomorphism actions
 

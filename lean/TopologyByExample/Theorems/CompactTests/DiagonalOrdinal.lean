@@ -12,7 +12,8 @@ import Mathlib.Topology.Order.SuccPred
 /-!
 # Diagonal probes at doubled ordinal endpoints
 
-The least diagonal probe weight at a doubled limit ordinal is its cofinality.
+Adjoin a top point to a well-order without a last point and double it. The least
+diagonal probe weight of the result is the cofinality of the well-order.
 Indeed a point of the top fibre of the projected probe is approached by a small
 set outside the fibre, so the image of that set is cofinal. Conversely, closing
 a cofinal set does not increase its infinite cardinality in a well-order and

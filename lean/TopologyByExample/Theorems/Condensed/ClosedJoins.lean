@@ -13,7 +13,7 @@ import Mathlib.Analysis.SpecificLimits.Basic
 /-!
 # Intrinsic and ambient joins of closed subobjects
 
-Closed subsets on the realisation give an order embedding into all condensed
+Closed subsets of the realisation give an order embedding into all condensed
 subobjects. In the unit interval the closed join of the reciprocal integers
 contains zero, whereas even the subobject of their set-theoretic union omits
 zero. The closed join therefore differs from the ambient join. Meeting with

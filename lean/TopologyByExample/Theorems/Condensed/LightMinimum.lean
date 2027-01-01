@@ -12,9 +12,9 @@ public import TopologyByExample.Theorems.CompactTests.ProbeWeightExamples
 # Weights of compacta with discrete light condensation
 
 The compactum βℕ supplies a witness. The minimum over all such infinite
-compacta also bounds the least weight of a probe with infinite image in any
-Hausdorff space with discrete light condensation. At a minimising compactum
-the two weights agree.
+compacta is also a lower bound for the least weight of a probe with infinite
+image in any Hausdorff space with discrete light condensation. At a minimising
+compactum the two weights agree.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 Deklan Webster.
