@@ -30,6 +30,40 @@ problem gives short constructions. Each of the 1,969 selected
 [ZFC witnesses](../../content/certificates/non-hausdorff-domain-theory/witnesses.json)
 is checked against its full signed profile.
 
+## Sixteen implications determine the extensions
+
+There is a short way to check the upper bound starting from the old
+classification. Pair each of the 1,494 old profiles with each of the
+five possibilities above. Of these 7,470 combinations, exactly 1,973
+satisfy the following implications. Write $Q$ for quasi-metrizability,
+$M$ for complete quasi-metrizability, $G$ for convergent strong Choquet
+play and $P$ for quasi-Polishness. The ambient hypothesis is $T_0$.
+
+| Hypotheses | Conclusion and proof | Extra profiles if omitted |
+| --- | --- | ---: |
+| Alexandrov | [$Q$](../../content/theorems/alexandrov-t0-implies-quasi-metrizable.md) | 25 |
+| Second countable | [$Q$](../../content/theorems/second-countable-t0-implies-quasi-metrizable.md) | 510 |
+| C-space, $d$-space | [$G$](../../content/theorems/c-space-d-space-implies-convergently-strongly-choquet.md) | 13 |
+| First countable, compact-open basis, Scott, $d$-space | [$G$](../../content/theorems/first-countable-compact-open-basis-scott-d-space-implies-convergently-strongly-choquet.md) | 4 |
+| $Q$ | [First countable](../../content/theorems/quasi-metrizable-implies-first-countable.md) | 548 |
+| Compact, $T_1$, $Q$ | By [$\sigma$-compactness](../../content/theorems/compact-implies-sigma-compact.md), [second countable](../../content/theorems/sigma-compact-t1-quasi-metrizable-implies-second-countable.md) | 13 |
+| Locally compact, well-filtered, $Q$ | [$G$](../../content/theorems/locally-compact-well-filtered-quasi-metrizable-implies-convergently-strongly-choquet.md) | 65 |
+| $G$ | [Completely Baire](../../content/theorems/convergently-strongly-choquet-implies-completely-baire.md), hence [Baire](../../content/theorems/completely-baire-implies-baire.md) | 154 |
+| $G$, $T_D$ | [First countable](../../content/theorems/convergently-strongly-choquet-t-d-implies-first-countable.md) and [completely Baire](../../content/theorems/convergently-strongly-choquet-implies-completely-baire.md), hence [sober](../../content/theorems/first-countable-t-d-completely-baire-implies-sober.md) | 47 |
+| $d$-space, $G$ | [Sober](../../content/theorems/d-space-convergently-strongly-choquet-implies-sober.md) | 43 |
+| Core-compact, $G$ | [Locally compact](../../content/theorems/core-compact-convergently-strongly-choquet-implies-locally-compact.md) | 16 |
+| Countable, $G$ | [First countable](../../content/theorems/countable-convergently-strongly-choquet-implies-first-countable.md) | 25 |
+| Compact, $T_1$, $G$ | [Second countable](../../content/theorems/compact-t1-convergently-strongly-choquet-implies-second-countable.md) | 5 |
+| $M$ | [Sober](../../content/theorems/completely-quasi-metrizable-implies-sober.md) | 124 |
+| Second countable, $G$ | [$P$](../../content/theorems/second-countable-t0-convergently-strongly-choquet-implies-quasi-polish.md) | 98 |
+| $P$ | [Second countable](../../content/theorems/quasi-polish-implies-second-countable.md) | 56 |
+
+The last column counts combinations that fail just that line. Thus no
+line can be dropped from this list. The
+[projection test](../../tests/test_sparse_study_data.py) applies the
+linked theorems in each line from left to right and compares the surviving
+profiles with the full catalogue projection.
+
 ## The independence argument
 
 The [sobriety theorem](first-countable-scott-sobriety.md) applies to every
