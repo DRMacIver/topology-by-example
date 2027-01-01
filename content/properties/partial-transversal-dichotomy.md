@@ -43,3 +43,10 @@ The dichotomy in turn [upgrades $\alpha_4$ to $\alpha_3$](../theorems/alpha-4-pa
 The [tagged level compactum](../spaces/tagged-level-compactum/index.md)
 has [$\alpha_3$](../spaces/tagged-level-compactum/alpha-3.md) and
 [fails the full dichotomy](../spaces/tagged-level-compactum/full-transversal-dichotomy.md).
+
+The property can survive taking a square and
+[fail on the cube](../theorems/transversal-cutoff-cube.md).
+In fact any integer $k\ge 2$ can be the
+[first power where it fails](../theorems/transversal-cutoff-powers.md),
+even for a countably infinite Hausdorff Fréchet–Urysohn space with
+one nonisolated point.

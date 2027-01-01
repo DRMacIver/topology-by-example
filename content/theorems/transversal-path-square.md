@@ -43,3 +43,10 @@ two points. The product criteria for
 and for the [full dichotomy](transversal-all-rows-full-product.md)
 give the other assertions since the unrestricted full dichotomy
 lies between them. $\blacksquare$
+
+## Higher finite powers
+
+For each integer $k\ge 2$, a
+[grid with $k$ tags](transversal-cutoff-powers.md) gives first
+failure of the partial dichotomy at exponent $k$, keeping the
+three full thresholds at $\mathfrak b$.

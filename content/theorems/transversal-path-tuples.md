@@ -123,3 +123,10 @@ The early index result supplies an extension from the second list,
 preserving both assertions. Each extension leaves one fewer free
 coordinate. After $|J|$ extensions membership in $K_a$ contradicts
 the need for a free coordinate. $\blacksquare$
+
+## Tuples with coloured paths
+
+In the [construction for higher finite powers](transversal-cutoff-centres.md)
+a colouring supplies a countable set of possible coordinate values
+covering the centres. This lets the argument work with additional
+tests for individual coordinates.
