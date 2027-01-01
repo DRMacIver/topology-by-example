@@ -1695,6 +1695,10 @@ to the Suslin double arrow for TBE-OP-8609.
   that closed subspaces inherit the Scott topology of a dcpo.
   `OpenProblems.Resolved.FirstScottEquivalence` uses both results to show
   that TBE-OP-6121 and TBE-OP-6120 are equivalent.
+* `Theorems.ScottBranching` selects a common lower bound while preserving
+  countably many choices of successors. `Theorems.ScottDenseLower` gives
+  a refinement lemma for lower sets and a compact selection lemma for
+  subsets covering a principal ideal by upper cones.
 
 ### Finite approximation in Scott spaces
 

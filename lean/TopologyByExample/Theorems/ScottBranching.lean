@@ -236,7 +236,8 @@ theorem select (hK : IsCompact K) (hp : ∀ i, p i ∈ K)
   obtain ⟨α, hα⟩ := uniform_rank R p L
   obtain ⟨j, hj, z, hz, hr⟩ := ranks R p hK hp α isOpen_interior hKL i n
   have h (β) : ∃ x ∈ L, j ∈ survives R p x β := by
-    obtain ⟨x, hx, hx'⟩ := hα {j} ⟨z, interior_subset hz, by simpa using hr⟩ β
+    obtain ⟨x, hx, hx'⟩ := hα {j} ⟨z, interior_subset hz, fun i hi ↦
+      (Finset.mem_singleton.mp hi).symm ▸ hr⟩ β
     exact ⟨x, hx, hx' j (Finset.mem_singleton_self j)⟩
   obtain ⟨A, hA, he, x, hx, hxl⟩ := realise R p hL h
   refine ⟨x, hLU hx, A ∩ R.next i n, ⟨j, hA, hj⟩, inter_subset_right,

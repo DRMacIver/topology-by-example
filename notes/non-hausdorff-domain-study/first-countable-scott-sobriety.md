@@ -412,7 +412,7 @@ contradiction in four steps.
 
 ## Keeping a family with no isolated points
 
-The [branching lemma](../../lean/TopologyByExample/Wip/ScottBranching.lean)
+The [branching lemma](../../lean/TopologyByExample/Theorems/ScottBranching.lean)
 strengthens the common lower bound argument. Let $K$ be compact inside
 an open $U$ in a locally compact Scott space. If $D$ is a nonempty
 subspace without isolated points of a first-countable $T_1$ space,
@@ -526,7 +526,7 @@ Inside its interior choose nonempty compact sets $L_n$ with
 $L_n\subseteq\operatorname{int}L_{n+1}$. Let $W$ be their union,
 which is open. Call $y\in W$ good if $W\cap\downarrow y$ meets
 every countable intersection of the $D_i$. The
-[refinement lemma](../../lean/TopologyByExample/Wip/ScottDenseLower.lean)
+[refinement lemma](../../lean/TopologyByExample/Theorems/ScottDenseLower.lean)
 shows that the good points form a nonempty set $Y$, and that the
 predecessor of a good point witnessing any countable list can itself
 be chosen good. Indeed, the bad points in $L_n$ admit finitely many
@@ -628,16 +628,18 @@ absence of isolated points. A second application to the retained family
 does not guarantee a lower bound above the first one. This is the same
 compatibility issue as for the decreasing columns.
 
-The proofs are in `Wip`. To check them from `lean/`, run
+To check the proofs from `lean/`, run
 
 ```sh
 lake build --wfail TopologyByExample.Wip.ScottTailModel \
   TopologyByExample.Wip.ScottPowerAntichains TopologyByExample.Wip.ScottManyLimits \
   TopologyByExample.Wip.ScottRankCuts
+lake lint -- --no-build TopologyByExample.Theorems.ScottBranching \
+  TopologyByExample.Theorems.ScottDenseLower
 for module in ScottLowerBounds ScottPrincipalIdeals ScottUniversalSequence \
   Scott6120 ScottTailModel ScottCompactAntichains ScottPowerAntichains \
-  ScottAntichainTests ScottAntichainLayers ScottAntichainObstruction ScottBranching \
-  ScottAvoidCones ScottLimitColumns ScottManyLimits ScottDenseLower \
+  ScottAntichainTests ScottAntichainLayers ScottAntichainObstruction \
+  ScottAvoidCones ScottLimitColumns ScottManyLimits \
   ScottDenseSelection ScottAntichainSelections ScottRankCuts
 do
   lake lint -- --no-build "TopologyByExample.Wip.$module" || exit 1

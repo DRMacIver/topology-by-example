@@ -40,7 +40,8 @@ structure Refines (D : ι → Set X) (Y : Set X) : Prop where
   nonempty : Y.Nonempty
   step : ∀ y ∈ Y, ∀ T : Set ι, T.Countable → ∃ z ∈ Y, SpecLE z y ∧ ∀ i ∈ T, z ∈ D i
 
-private theorem compact_wayBelow {L : Set X} (hk : IsCompact K) (hs : K ⊆ L) :
+/-- A compact subset is way below its ambient set in the open cover sense. -/
+theorem compact_wayBelow {L : Set X} (hk : IsCompact K) (hs : K ⊆ L) :
     WayBelowOpen K L := by
   refine ⟨hs, fun B ho hcov ↦ ?_⟩
   rw [sUnion_eq_biUnion] at hcov
@@ -147,7 +148,7 @@ theorem compact_choice {y : X} (hy : y ∈ Y) (hk : IsCompact K) (hc : Covers Y 
   obtain ⟨F, hf⟩ := hk.elim_finite_subcover U hu (fun x h ↦ mem_iUnion.mpr ⟨⟨x, h⟩, hx _⟩)
   have del (s : Finset K) : Covers Y y (K \ ⋃ a ∈ s, U a) := by
     induction s using Finset.induction_on with
-    | empty => simpa using hc
+    | empty => simpa only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, sdiff_empty] using hc
     | @insert a s _ ih =>
       rw [Finset.set_biUnion_insert, union_comm, ← sdiff_sdiff]
       rcases cut ih (U a) with hd | ⟨z, hz, hzy, hcover, hs⟩

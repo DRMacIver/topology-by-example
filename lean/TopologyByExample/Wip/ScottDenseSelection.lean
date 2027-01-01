@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ScottDenseLower
-public import TopologyByExample.Wip.ScottBranching
+public import TopologyByExample.Theorems.ScottDenseLower
+public import TopologyByExample.Theorems.ScottBranching
 public import Mathlib.Topology.GDelta.Basic
 import TopologyByExample.Theorems.SparseTwin051
 
