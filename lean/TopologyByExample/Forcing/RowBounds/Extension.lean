@@ -29,9 +29,11 @@ open TransitiveModel
 
 variable {κ e p x y r w : ZFSet.{u}}
 
-private theorem fresh (h : Body κ e p) (hm : cell x y r w ∈ entries κ)
+/-- Adjoin a value which meets all comparisons in the table. -/
+theorem Body.adjoin (h : Body κ e p) (hm : cell x y r w ∈ entries κ)
     (hn : ∀ a, cell x y r a ∉ p)
-    (h0 : r = zfNat 0 → w = ∅)
+    (h0 : r = zfNat 0 → ∀ ⦃s k c⦄, k ∈ ZFSet.omega → cell s k (zfNat 1) c ∈ p → c ∈ w →
+      Outside e x s → Excused e p x y s k)
     (h1 : r = zfNat 1 → ∀ ⦃i n a⦄, cell i n (zfNat 0) a ∈ p → a ∈ w)
     (h2 : r = zfNat 2 → Late e x y w) : Body κ e (insert (cell x y r w) p) := by
   have hsub : p ⊆ insert (cell x y r w) p :=
@@ -57,8 +59,11 @@ private theorem fresh (h : Body κ e p) (hm : cell x y r w ∈ entries κ)
     exact h.delayed i hi s hs a ha he
   intro i hi n hn s hs k hk a ha c hc ht' hg' hlt hout
   rcases ZFSet.mem_insert_iff.mp ht' with ht | ht
-  · have hz := (cell_inj.mp ht).2.2.2.trans (h0 (cell_inj.mp ht).2.2.1.symm)
-    exact (ZFSet.notMem_empty c (hz ▸ hlt)).elim
+  · obtain ⟨rfl, rfl, rfl, rfl⟩ := cell_inj.mp ht
+    rcases ZFSet.mem_insert_iff.mp hg' with hg | hg
+    · have := zfNat_injective (cell_inj.mp hg).2.2.1
+      omega
+    exact (h0 rfl hk hg hlt hout).mono hsub
   rcases ZFSet.mem_insert_iff.mp hg' with hg | hg
   · obtain ⟨rfl, rfl, rfl, rfl⟩ := cell_inj.mp hg
     exact (ZFSet.mem_asymm hlt (h1 rfl ht)).elim
@@ -93,7 +98,8 @@ theorem Body.extend (h : Body κ e p) (hx : x ∈ κ) (hy : y ∈ κ)
         fun _ _ _ _ ha ↦ (hw' ha).2 (h.data ha).2.2.2, fun hr ↦ (h2 hr).elim⟩
     exact ⟨_, ZFSet.omega_zero, fun _ ↦ rfl, fun hr ↦ (h1 hr).elim, fun hr ↦ (h2 hr).elim⟩
   obtain ⟨w, hw, h0, h1, h2⟩ := hval
-  exact ⟨_, fresh h (cell_mem.mpr ⟨hx, hy, hr, hw⟩) hn h0 h1 h2,
+  exact ⟨_, h.adjoin (cell_mem.mpr ⟨hx, hy, hr, hw⟩) hn
+    (fun he _ _ c _ _ hc ↦ (ZFSet.notMem_empty c (h0 he ▸ hc)).elim) h1 h2,
     fun _ hz ↦ ZFSet.mem_insert_iff.mpr (.inr hz), w, hw, ZFSet.mem_insert _ _⟩
 
 end TopologyByExample.Forcing.RowBounds
