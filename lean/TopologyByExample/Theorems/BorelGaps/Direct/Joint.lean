@@ -25,21 +25,25 @@ open Set Filter Topology
 
 namespace TopologyByExample.Alpha.Transversal.Separation.Direct
 
-private abbrev Code := ℕ → ℕ
+/-- A parameter in Baire space. -/
+public abbrev Code := ℕ → ℕ
 
 variable {X : Type*} {f g : Code → Set X} {P : Set Code → Set X → Prop}
 
-private def Covers (f g : Code → Set X) (K : Set X) (W : Set Code) (L : Set X) : Prop :=
-  ∀ B ∈ orth (range f), B ⊆ K → ∃ b ∈ W, L ⊆ g b ∧ B ⊆ g b
+/-- Restricted codes cover every member of the family on a given
+piece, including the specified finite demands at the same time. -/
+@[expose] public def Covers (J : Set (Set X)) (g : Code → Set X)
+    (K : Set X) (W : Set Code) (L : Set X) : Prop :=
+  ∀ B ∈ J, B ⊆ K → ∃ b ∈ W, L ⊆ g b ∧ B ⊆ g b
 
 /-- The counterexamples for all possible next digits would combine to
 defeat local cofinality on the original ground set. -/
-private theorem Covers.refine {K : Set X} {W : Set Code} {L : Set X}
-    (h : Covers f g K W L) {d : X} (hd : d ∈ K)
+public theorem Covers.refine {J : Set (Set X)} {K : Set X} {W : Set Code} {L : Set X}
+    (h : Covers J g K W L) {d : X} (hd : d ∈ K)
     {D : ℕ → Set X} (hs : ∀ m, D m ⊆ K)
-    (hu : ∀ B : ℕ → Set X, (∀ m, B m ∈ orth (range f)) → (∀ m, B m ⊆ D m) →
-      insert d (⋃ m, B m) ∈ orth (range f)) (n : ℕ) :
-    ∃ m, Covers f g (D m) {b ∈ W | b n = m} (insert d L) := by
+    (hu : ∀ B : ℕ → Set X, (∀ m, B m ∈ J) → (∀ m, B m ⊆ D m) →
+      insert d (⋃ m, B m) ∈ J) (n : ℕ) :
+    ∃ m, Covers J g (D m) {b ∈ W | b n = m} (insert d L) := by
   by_contra! hbad
   unfold Covers at hbad
   push Not at hbad
@@ -58,7 +62,7 @@ private structure Position (f g : Code → Set X) (P : Set Code → Set X → Pr
   finite : L.Finite
   large : P U K
   forced : ∀ a ∈ U, L ⊆ f a
-  covers : Covers f g K W L
+  covers : Covers (orth (range f)) g K W L
 
 private structure Step (n : ℕ) (s t : Position f g P) : Prop where
   left : t.U ⊆ s.U
@@ -70,7 +74,7 @@ private structure Step (n : ℕ) (s t : Position f g P) : Prop where
 
 /-- When the allowed codes decrease and the first digits stabilise,
 one limit code witnesses all the labels. -/
-private theorem limit_code (hf : ∀ x, IsClosed {a | x ∈ f a})
+public theorem limit_code (hf : ∀ x, IsClosed {a | x ∈ f a})
     {L : ℕ → Set X} (hl : Monotone L) (U : ℕ → Set Code)
     (hu : Antitone U) (hc : ∀ n, ∀ a ∈ U (n + 1), ∀ b ∈ U (n + 1), a n = b n)
     (he : ∀ n, ∃ a ∈ U n, L n ⊆ f a) :
@@ -131,7 +135,7 @@ public theorem no_refinement {X : Type*} {f g : (ℕ → ℕ) → Set X}
         ∀ B : ℕ → Set X, (∀ m, B m ∈ orth (range f)) → (∀ m, B m ⊆ D m) →
           insert d (⋃ m, B m) ∈ orth (range f)) : False := by
   obtain ⟨U, K, h⟩ := h₀
-  have hc : Covers f g K univ ∅ := by
+  have hc : Covers (orth (range f)) g K univ ∅ := by
     intro B hb _
     rw [← ho] at hb
     obtain ⟨b, rfl⟩ := hb
