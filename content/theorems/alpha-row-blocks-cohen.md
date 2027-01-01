@@ -31,3 +31,5 @@ such set belongs to $\mathrm{ED}_{\mathrm{fin}}$ with bound one,
 a contradiction. $\blacksquare$
 
 This obstruction also [limits the size of cofinite scales](alpha-interval-cohen-scale.md).
+
+The same ideal can [always occupy both later positions](alpha-row-positions.md).

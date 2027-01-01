@@ -86,3 +86,6 @@ For $K(L)$ the full dichotomy would give
 contrary to the failure of $\alpha_{1.5}$ on $K(L)$. For $K(Y)$ the
 [array of finite words](alpha-interval-rows.md) [witnesses failure](alpha-interval-full.md)
 of the full dichotomy directly. $\blacksquare$
+
+One can also use [the same array of finite words](alpha-interval-intermediate.md)
+at both ends and at every intermediate stage of the deletion.

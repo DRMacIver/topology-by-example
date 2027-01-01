@@ -37,3 +37,6 @@ $\blacksquare$
 Here every label has infinite support. For the effect on the
 $\alpha$-properties of adjoining all finite supports, see the
 [comparison of the two compactifications](alpha-branch-tower-transition.md).
+
+In fact [the very same array](alpha-interval-intermediate.md)
+works after adjoining any family of finite supports.

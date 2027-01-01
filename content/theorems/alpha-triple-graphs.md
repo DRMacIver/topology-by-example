@@ -95,3 +95,6 @@ where this selection hypothesis suffices. $\blacksquare$
 
 For $\mathfrak b=\mathfrak d$ this works for the
 [hull of any family of size at most $\mathfrak b$](alpha-hitting-display-hull.md).
+
+For an example separating the first two positions, see the
+[bounded block ideal](alpha-row-positions.md).
