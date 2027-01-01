@@ -56,20 +56,6 @@ theorem exists_pair (h : boundingNumber = dominatingNumber) :
   rw [image_id]
   exact converges_iff
 
-/-- Any power with at least two factors contains the square. -/
-theorem failure_power {X I : Type} [TopologicalSpace X] [Nontrivial I]
-    (h : ¬PartialTransversalDichotomy (X × X)) : ¬PartialTransversalDichotomy (I → X) := by
-  classical
-  obtain ⟨a, b, hab⟩ := exists_pair_ne I
-  let e (z : X × X) (i : I) := if i = a then z.1 else z.2
-  have he : Continuous e := continuous_pi fun i ↦ by
-    by_cases h : i = a
-    · simpa only [e, ite_eq_left h] using (continuous_fst : Continuous (Prod.fst : X × X → X))
-    simpa only [e, ite_eq_right h] using (continuous_snd : Continuous (Prod.snd : X × X → X))
-  have hl : LeftInverse (fun t : I → X ↦ (t a, t b)) e := fun z ↦ by simp [e, hab.symm]
-  exact fun ht ↦ h (ht.of_embedding
-    (hl.isEmbedding ((continuous_apply a).prodMk (continuous_apply b)) he))
-
 /-- One witness loses the partial dichotomy on all its nontrivial
 powers while retaining full selection with overlaps on the countable power. -/
 theorem exists_square (h : boundingNumber = dominatingNumber) :
@@ -85,6 +71,6 @@ theorem exists_square (h : boundingNumber = dominatingNumber) :
   exact ⟨Z, w, hc, ht, hf, ha, fun hs ↦ he (hb.prod_of_three (three_of_four_partial hs hb)),
     hu, hb, hu.prod hu, he, unrestrictedFull_pi_of_small (Y := fun _ : ℕ ↦ Z)
       (Cardinal.mk_nat.trans_lt aleph0_lt_distributivityNumber) fun _ ↦ hu,
-    fun I _ ↦ failure_power he⟩
+    fun I _ ↦ not_partial_power_of_not_square he⟩
 
 end TopologyByExample.Alpha.Transversal.Band

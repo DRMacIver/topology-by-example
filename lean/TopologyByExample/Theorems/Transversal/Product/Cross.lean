@@ -132,4 +132,18 @@ theorem exists_square_of_failure [Countable X] [Countable Y] [T2Space X] [T2Spac
   exact ⟨W, _, inferInstance, inferInstance, hf, ha,
     (hx.prod hy).of_inducing IsEmbedding.subtypeVal.isInducing, hb, he⟩
 
+/-- Any power with at least two factors contains the square. -/
+theorem not_partial_power_of_not_square {X I : Type} [TopologicalSpace X] [Nontrivial I]
+    (h : ¬PartialTransversalDichotomy (X × X)) : ¬PartialTransversalDichotomy (I → X) := by
+  classical
+  obtain ⟨a, b, hab⟩ := exists_pair_ne I
+  let e (z : X × X) (i : I) := if i = a then z.1 else z.2
+  have he : Continuous e := continuous_pi fun i ↦ by
+    by_cases h : i = a
+    · simpa only [e, ite_eq_left h] using (continuous_fst : Continuous (Prod.fst : X × X → X))
+    simpa only [e, ite_eq_right h] using (continuous_snd : Continuous (Prod.snd : X × X → X))
+  have hl : LeftInverse (fun t : I → X ↦ (t a, t b)) e := fun z ↦ by simp [e, hab.symm]
+  exact fun ht ↦ h (ht.of_embedding
+    (hl.isEmbedding ((continuous_apply a).prodMk (continuous_apply b)) he))
+
 end TopologyByExample.Alpha
