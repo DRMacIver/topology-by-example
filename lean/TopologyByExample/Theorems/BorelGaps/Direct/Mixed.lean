@@ -93,17 +93,18 @@ private theorem refine_trace [Countable X] {V : Set Cube} {U : Set Code}
 
 /-- Sets in the orthogonal supported in shrinking neighbourhoods of a point
 outside the first colour can be united, with one extra label. -/
-private theorem insert_union_mem {q : Cube} (hq : ∀ a, ¬ Acc p (f a) q)
-    {V : ℕ → Set Cube} (hv : (𝓝 q).HasAntitoneBasis V) {B : ℕ → Set X}
-    (hb : ∀ m, B m ∈ orth (range f)) (hs : ∀ m, B m ⊆ p ⁻¹' V m) (d : X) :
-    insert d (⋃ m, B m) ∈ orth (range f) := by
-  rintro _ ⟨a, rfl⟩
-  have ha := hq a
+public theorem insert_union_mem {p : X → ℕ → Bool} {J : Set (Set X)}
+    {q : ℕ → Bool} (hq : ∀ A ∈ J, ¬ Acc p A q)
+    {V : ℕ → Set (ℕ → Bool)} (hv : (𝓝 q).HasAntitoneBasis V) {B : ℕ → Set X}
+    (hb : ∀ m, B m ∈ orth J) (hs : ∀ m, B m ⊆ p ⁻¹' V m) (d : X) :
+    insert d (⋃ m, B m) ∈ orth J := by
+  intro A hA
+  have ha := hq A hA
   simp only [Acc, Set.Infinite, not_forall, not_not] at ha
   obtain ⟨U, hu, hf⟩ := ha
   obtain ⟨n, hn⟩ := hv.mem_iff.mp hu
-  have he : (⋃ m ∈ Iio n, B m ∩ f a).Finite :=
-    (finite_Iio n).biUnion fun m _ ↦ hb m (f a) (mem_range_self a)
+  have he : (⋃ m ∈ Iio n, B m ∩ A).Finite :=
+    (finite_Iio n).biUnion fun m _ ↦ hb m A hA
   refine ((he.union hf).insert d).subset ?_
   rintro x ⟨hx, hxa⟩
   rcases hx with rfl | hx
@@ -114,18 +115,22 @@ private theorem insert_union_mem {q : Cube} (hq : ∀ a, ¬ Acc p (f a) q)
   · exact Or.inl (mem_biUnion h ⟨hm, hxa⟩)
   exact Or.inr ⟨hxa, hn (hv.antitone h (hs m hm))⟩
 
-/-- In any subspace where points avoiding all accumulations of the
-first family are dense, its accumulation points form a meagre set.
-Only closed membership tests are needed on the two parametrisations. -/
-public theorem isMeagre_acc_of_dense_compl {X : Type*} [Countable X]
-    {p : X → ℕ → Bool} {F : Set (ℕ → Bool)} {f g : (ℕ → ℕ) → Set X}
-    (hf : ∀ x, IsClosed {a | x ∈ f a}) (hg : ∀ x, IsClosed {b | x ∈ g b})
-    (ho : range g = orth (range f)) (hd : Dense {z : F | ∀ a, ¬ Acc p (f a) z.val}) :
-    IsMeagre {z : F | ∃ a, Acc p (f a) z.val} := by
-  by_contra h
+/-- A nonmeagre trace with dense complement gives all the refinements
+of the diagonal argument without any parametrisation of the orthogonal. -/
+public theorem refinement_of_nonmeagre {X : Type*} [Countable X]
+    {p : X → ℕ → Bool} {F : Set (ℕ → Bool)} {f : (ℕ → ℕ) → Set X}
+    (hd : Dense {z : F | ∀ a, ¬ Acc p (f a) z.val})
+    (h : ¬ IsMeagre {z : F | ∃ a, Acc p (f a) z.val}) :
+    ∃ P : Set (ℕ → ℕ) → Set X → Prop,
+      (∃ U K, P U K) ∧ (∀ U K, P U K → U.Nonempty) ∧
+      ∀ U K, P U K → ∀ L : Set X, L.Finite → ∀ n : ℕ,
+        ∃ d ∈ K, d ∉ L ∧ ∃ (k : ℕ) (D : ℕ → Set X),
+          (∀ m, D m ⊆ K ∧ P {a ∈ U | a n = k ∧ d ∈ f a} (D m)) ∧
+          ∀ B : ℕ → Set X, (∀ m, B m ∈ orth (range f)) → (∀ m, B m ⊆ D m) →
+            insert d (⋃ m, B m) ∈ orth (range f) := by
   let P (U : Set Code) (K : Set X) :=
     ∃ V, IsOpen V ∧ K = p ⁻¹' V ∧ ¬ IsMeagre (trace p F f V U)
-  apply Direct.no_refinement hf hg ho P
+  refine ⟨P, ?_, ?_, ?_⟩
   · refine ⟨univ, p ⁻¹' univ, univ, isOpen_univ, rfl, fun hm ↦ h ?_⟩
     apply hm.mono
     rintro z ⟨a, ha⟩
@@ -147,7 +152,22 @@ public theorem isMeagre_acc_of_dense_compl {X : Type*} [Countable X]
       ((hr m).2.preimage continuous_subtypeVal |>.mem_nhds (hr m).1)
     apply hm.mono
     exact fun _ h ↦ ⟨⟨h.1.1, h.2⟩, h.1.2⟩
-  exact fun B hB hsub ↦ insert_union_mem hz hb hB (fun m _ h ↦ (hsub m h).2) d
+  intro B hB hsub
+  refine insert_union_mem (q := z.val) (p := p) ?_ hb hB (fun m _ h ↦ (hsub m h).2) d
+  rintro _ ⟨a, rfl⟩
+  exact hz a
+
+/-- In any subspace where points avoiding all accumulations of the
+first family are dense, its accumulation points form a meagre set.
+Only closed membership tests are needed on the two parametrisations. -/
+public theorem isMeagre_acc_of_dense_compl {X : Type*} [Countable X]
+    {p : X → ℕ → Bool} {F : Set (ℕ → Bool)} {f g : (ℕ → ℕ) → Set X}
+    (hf : ∀ x, IsClosed {a | x ∈ f a}) (hg : ∀ x, IsClosed {b | x ∈ g b})
+    (ho : range g = orth (range f)) (hd : Dense {z : F | ∀ a, ¬ Acc p (f a) z.val}) :
+    IsMeagre {z : F | ∃ a, Acc p (f a) z.val} := by
+  by_contra h
+  obtain ⟨P, h₀, hn, hs⟩ := refinement_of_nonmeagre hd h
+  exact Direct.no_refinement hf hg ho P h₀ hn hs
 
 end Mixed
 
