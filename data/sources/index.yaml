@@ -4860,3 +4860,36 @@
   notes: >-
     Lemma 3.8 was checked directly. It credits McCoy and Ntantu, Topological Properties of
     Spaces of Continuous Functions (1988), which was not read.
+
+- id: guzman-hrusak-rodrigues-todorcevic-tomita-2022-mad-hyperspaces
+  kind: reference
+  authors: [Osvaldo Guzmán, Michael Hrušák, Vinicius de Oliveira Rodrigues, Stevo Todorčević, Artur Hideyuki Tomita]
+  title: Maximal almost disjoint families and pseudocompactness of hyperspaces
+  year: 2022
+  journal: Topology and its Applications
+  volume: 305
+  pages: "107872"
+  doi: 10.1016/j.topol.2021.107872
+  url: https://arxiv.org/abs/2004.08760v1
+  notes: Theorem 2.4 was checked in the arXiv version; it concerns all MAD families.
+
+- id: corral-rodrigues-2024-mad-hyperspaces
+  kind: reference
+  authors: [Cesar Corral, Vinicius de Oliveira Rodrigues]
+  title: New examples of MAD families with pseudocompact hyperspaces
+  year: 2024
+  journal: Topology and its Applications
+  volume: 342
+  pages: "108773"
+  doi: 10.1016/j.topol.2023.108773
+  url: https://arxiv.org/abs/2309.03405v2
+  notes: Theorems 5 and 6 of the arXiv version were checked directly.
+
+- id: rodrigues-ynone-2026-pseudocompact-mad
+  kind: reference
+  authors: [Vinicius de Oliveira Rodrigues, Fabrício Yohei Ynone]
+  title: Pseudocompact MAD families under 𝔟 = 𝔠
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2611.23850v1
+  notes: Preprint dated 18 November 2026; Theorem 1.4 was checked directly.
