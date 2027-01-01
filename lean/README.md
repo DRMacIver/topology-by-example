@@ -6378,6 +6378,31 @@ one, `Theorems/SequentialOrderTwo` obtains partial lifts of the fundamental
 groups from compact point closures and the local path condition. The
 parameter spaces of the finite relations are compact and sequential.
 
+Theorem modules `CompactPointClosures`, `LocalParallelPaths` and
+`PartialLiftInvariance` record the three properties and their invariance.
+`CompactPointConsequences` applies compact point closures to closed
+specialisations, covering properties and countable compactness.
+`CountableClosedPointSeparation` separates a closed point of the
+Kolmogorov quotient from a countable closed discrete set.
+`CompactPointTests`, `ClosedPointSeparationConsequences` and
+`ClosedPointSeparationRetraction` use this to control compact images,
+connectedness and compact neighbourhoods.
+
+`PartialLiftEuler` treats abelian fundamental groups with partial lifts.
+`CompactPointSupports` supplies multiplicity-two covers of finite families
+of simplices. `HSpaceOneDegree`, `HSpaceOneIntegral` and
+`CompactPointHomology` use them to bound the homology of H-spaces, first
+over fields and then over the integers. `HSpacePathRefinement`,
+`CyclicCoverHomology` and `HSpaceAsphericalLifts` pass to a locally path
+connected refinement and its universal cover to deduce asphericity.
+
+`CurveCircleTransversal` finds two disjoint finite sets each meeting
+every embedded circle. `CurveRankReduction` and `CurveRankConsequences`
+transfer the resulting criteria for local homotopy of paths, finite
+generation and partial lifts along a sequential equivalence followed by
+a homotopy equivalence. `ClosedPointRank` constructs the comparison using
+the graph of closed specialisation in the Kolmogorov quotient.
+
 `Theorems/AlphaWeakClosure*` tests weak bases on the limits of a countable
 set. It uses hereditary paracompactness, hereditary collectionwise normality,
 and the codes of limits in completely normal spaces to recover α₁ or strict
