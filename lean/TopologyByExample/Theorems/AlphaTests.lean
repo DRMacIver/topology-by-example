@@ -41,10 +41,12 @@ namespace Tests
 def testFamily (x : X) (D : Set X) : Set (Set X) :=
   {E | ∀ A ⊆ D, Converges x A → (A ∩ E).Finite}
 
-omit [TopologicalSpace P] [SecondCountableTopology P] in
-private theorem enumerate
-    (h : Small ((fun E ↦ {p | D ∩ B p ⊆ E}) '' testFamily x D) univ) :
-    ∃ E : ℕ → Set X, (∀ n, E n ∈ testFamily x D) ∧ ∀ p, ∃ n, D ∩ B p ⊆ E n := by
+omit [TopologicalSpace X] [TopologicalSpace P] [SecondCountableTopology P] in
+/-- Enumerate the witnesses to a countable cover, allowing an empty family
+of parameters. -/
+theorem enumerate {J : Set (Set X)} (h₀ : ∅ ∈ J)
+    (h : Small ((fun E ↦ {p | D ∩ B p ⊆ E}) '' J) univ) :
+    ∃ E : ℕ → Set X, (∀ n, E n ∈ J) ∧ ∀ p, ∃ n, D ∩ B p ⊆ E n := by
   obtain ⟨G, hg, hc, hcov⟩ := h
   choose! A ha he using fun U hu ↦ hg (show U ∈ G from hu)
   obtain ⟨E, hE⟩ := ((hc.image A).insert ∅).exists_eq_range (insert_nonempty _ _)
@@ -52,7 +54,7 @@ private theorem enumerate
   · have hm : E n ∈ insert ∅ (A '' G) := hE.symm ▸ mem_range_self n
     rcases mem_insert_iff.mp hm with hn | ⟨U, hu, hn⟩
     · rw [hn]
-      exact fun _ _ _ ↦ finite_empty.subset inter_subset_right
+      exact h₀
     rw [← hn]
     exact ha U hu
   obtain ⟨U, hu, hp⟩ := hcov (mem_univ p)
@@ -70,7 +72,7 @@ theorem SelectsOn.cover_tests (h : SelectsOn .two x D)
     (ho : ∀ z ∈ D, IsOpen {p | z ∈ B p}) (hf : ∀ p, B p ∈ Tests.testFamily x D) :
     ∃ E : ℕ → Set X, (∀ n, E n ∈ Tests.testFamily x D) ∧
       ∀ p, ∃ n, D ∩ B p ⊆ E n := by
-  apply Tests.enumerate
+  apply Tests.enumerate (fun _ _ _ ↦ finite_empty.subset inter_subset_right)
   by_contra hn
   obtain ⟨K, hk, hne, hu⟩ := Tests.remainder hn
   have : Nonempty K := hne.to_subtype
