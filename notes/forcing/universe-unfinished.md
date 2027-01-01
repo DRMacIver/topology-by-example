@@ -22,6 +22,9 @@ $Q$-set, and "plain" that neither holds.
 
 The [random real construction](topological-models/research.md#random-reals-and-free-sets)
 now gives L in cell 6, plain S and power S.
+The [forest iteration](universe-principles/l-fails-lean-plan.md#8-the-forest-iteration)
+now gives $¬L$ and $¬Hp$ together in the plain S and power S rows of cells 11 and 11P.
+The Q S variants still need a preservation argument for the coding stages.
 
 ## Constructions begun in Lean
 
@@ -201,3 +204,5 @@ profiles require separate arguments.
 
 This file was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model)
 working under the direction of David R. MacIver.
+The forest update was written by Codex (OpenAI's AI model) under the direction of
+Vinicius de Oliveira Rodrigues.

@@ -2,7 +2,11 @@
 
 Mathematics: `perfect-normality-9.md` ("9, x.y") and `-12.md` ("12, x.y") with the repairs of
 `-check-12.md` and `-check-13.md`. DONE = compiled. CLAIM = my argument, no second reader, not in Lean.
-Line numbers for work not done are estimates from the size of the comparable file named with them.
+Line numbers for open parts are estimates based on the comparable files.
+
+Lean now gives compact L-spaces with ladder uniformisation in the power S and plain S
+profiles of cells 11 and 11P. The partition of Cantor space into $\aleph_1$ nonempty
+closed sets holds in 11P and fails in 11. See [section 8](#8-the-forest-iteration).
 
 ## 1. The principle   (in Lean, `lean/TopologyByExample/Forcing/CompactLSpaces/`)
 **Form.** Not (O^m) itself, but what the last model has to satisfy. One object: nodes `t d n x` (d,x<w1, n<w, values
@@ -60,29 +64,28 @@ the compact L-space principle holds in the extension if the ground model has nod
 posets in [SigmaBounded](../../../lean/TopologyByExample/Forcing/GenericLSpace/SigmaBounded.lean) and
 [Random](../../../lean/TopologyByExample/Forcing/GenericLSpace/Random.lean), and a ground model with
 such nodes is in [GroundModel](../../../lean/TopologyByExample/Forcing/GenericLSpace/GroundModel.lean).
-For the countable support iterations of this plan, a proper iterand which eliminates Souslin trees
-and preserves tightness is not yet in Lean.
+Section 8 gives the preservation argument for the forest iterand that
+eliminates Souslin trees.
 
 ## 3. Parts and lines
 | part | content | comparable | lines |
 |---|---|---|---|
 | A | DONE: `Tuples` (261), `Transfer` (220), `Iteration` (94): sequences of nodes as an approximation system, `linked`, `reading` in bounding extensions | | 575 |
-| B | ground: 9, 3.1 from diamond. Target for this plan: `CompactLSpaces.IsGroundNodes M S` (`Transfer.lean`): `nodes`, `twin`, `tight` for all b | `OstaszewskiFull/{Ground,Row,Split}` 816 | 1300 |
+| B | DONE: `exists_powerBase_groundNodes` supplies ground nodes that split and are tight at every base | `GenericLSpace.exists_ground`, `PowerGround` | |
 | C | DONE: `Approximation` (189), `ApproximationLimit` (209), `ApproximationSteps` (128): criterion, limits, iteration, last step | | 526 |
 | D | DONE: `ApproximationMeets` (135), `ApproximationWide` (208): `Meeting`, finitely decisive, promises, Miller, wide trees. No random forcing | | 343 |
 | E1 | 9, section 4: copies (4.3), by the proof of section 6 below. DONE | `IsCopyData.exists_copies` | 2149 |
-| E2 | norms, filling, fusion for the simpler poset of section 7: DONE | `Wip/CompactLSpaces/{Systems,...,Fusion}` | - |
-| E3 | proper and bounding: DONE (`Reflecting.lean`); keeps the system of S tight: OPEN | `exists_master`, `IsCopyData.exists_copies`, `isTight_extend` | 250 |
-| E4 | OPEN: generic uncountable antichain in T, iterand, iteration theorem for one fixed system, no Souslin tree at the end | `BoundedQSet/{Tree,NoSouslin}`, `ApproximationSteps` | 700 |
-| F | 12, 2.1-2.6: the poset 𝔸, pic, all trees of the model at once (power S) | `SouslinFree` | 900 |
+| E2 | DONE: norms, filling and fusion for the system forcing of section 7 | `ForestSystems/{Systems,...,Fusion}` | |
+| E3 | DONE: properness, bounding and preservation of tightness | `Reflecting`, `SystemTightness`, `ForestTightness` | |
+| E4 | DONE: the generic antichain, the iterand and the iteration preserving tightness and eliminating Souslin trees | `ForestGeneric`, `ForestIterand`, `ForestMix` | |
+| F | DONE: one forest forcing destroys all Souslin trees of the model and has PIC | `Forest`, `ForestPic` | |
 | G | cell 11: the poset with promises: `supplies_promise_keepsTight` DONE (in C); replaces 12, 3.1-3.3 | | 0 |
-| H | cell 11P: 12, 4.1-4.3, partition kept, limits included | `RandomExtension/Partition*`, `PartitionForcing/Slalom*` | 1600 |
+| H | DONE for 11P power S and plain S by preserving lines | `PartitionFusing`, `PartitionRows` | |
 | I | Q S: coding posets keep (O^m) and the partition: 12, 5.1-5.3, with repairs | `BoundedQSet/{Fusion,Souslin,Step}` | 1300 |
-| J | the six rows | `OstaszewskiFull/WideRows`, `JointProfiles` | 450 |
+| J | DONE for 11 and 11P power S and plain S | `NoPartition`, `PartitionRows` | |
 
-Rows: 11 power S and plain S need A-G, J: about 7750 lines. 11P, the same two, add H: 1600 (and do not need G). Both Q S rows add I (and H for 11P).
-All six: about 10650. "Plain S" costs nothing extra: `exists_withoutTree_of_power` and part C.
-**Order:** A, C, D, E1, E2 are done, and E3 except tightness. Next the rest of E3, E4, then F, J with B; then H, I.
+Cell 11P power S and plain S use the same construction with H in place of G. The Q S
+profiles also need I.
 
 The [measure-or-avoidance dichotomy](../../../lean/TopologyByExample/Theorems/CompactLSpaces/FiniteWeights.lean)
 formalises the alternatives used in part 12, 1.2. The
@@ -138,7 +141,7 @@ Otherwise R∈D. So S can be reduced to D at a finite level (`exists_reduced`), 
 
 ## 6. E1: the copies without forcing
 My own proof, no second reader on paper; the Lean proof is complete. It replaces 9, 4.1-4.3 (no posets of boxes, no ultrafilters, (T7) not used).
-Files in `Wip/CompactLSpaces`: `Incomparable`, `Families`, `Splitting`, `Boxes`, `Copies`, `CommonPoints`.
+Files in `Forcing/CompactLSpaces`: `Incomparable`, `Families`, `Splitting`, `Boxes`, `Copies`, `CommonPoints`.
 **Hypotheses** (`IsCopyData V S T R`). *Nodes* (`IsSplittingNodes`): `coherent`; `extend`: each node at e has an extension at each larger d < w1; `split`: for each e there is
 e' > e such that for d > e', a node n at d and a finite a there is a node at d which agrees with n up to e and on a, but not up to e'. *Tight* for all b.
 *Tree* (`IsThinTree`): any set with a reflexive tree order, countable sets of predecessors, no uncountable chain. The former field `bar` is gone: it was false for
@@ -160,7 +163,7 @@ This file was written by Claude (Anthropic's AI model) working under the directi
 The last paragraph of section 2 and those at the end of section 3 were added by Codex (OpenAI's AI model) working under the direction of
 Vinicius de Oliveira Rodrigues.
 
-## 7. E2-E4: a simpler poset (files in `lean/TopologyByExample/Wip/CompactLSpaces/`)
+## 7. E2-E4: forcing with finite levels of nodes
 
 Only "no Souslin trees at the end" is needed, so the poset adds an uncountable antichain to a tree (T,R)
 instead of specialising it. T is a thin tree with *room*: for finite F and countable Q some x in T\Q is
@@ -194,3 +197,65 @@ rho_k into the root sets E of the r_j; so the roots are incompatible. Join.
 Fusion as in 5.5: p_{i+1} uses p* at the good nodes of level i+1. Finally omit from q all w on a level > i+1 with
 Good_i(p,w) which are above a node s of level i+1 with not Good_i(p,s). A node has fewer than M_i "steps" of
 this kind by (a), so the norm left is at least M_j - (M_0+...+M_{j-1}). No closure ranks are needed.
+
+## 8. The forest iteration
+
+The forest consists of pairs $(T,x)$, where $T$ is a binary Souslin tree of the current model
+and $x$ is one of its side nodes. Comparability stays within each component, so the forest is
+thin. For each component $T$ and each countable ground set $Q$, it is dense to put some
+$(T,x)$ with $x\notin Q$ into the root antichain. There is room in that component to choose
+$x$ outside the countable domain of the condition and incomparable with its finite root
+antichain. The union of the generic root antichains restricts to an antichain of unbounded
+heights in each $T$. It remains uncountable in every further extension with the same $\omega_1$.
+This gives one iterand for all ground-model Souslin trees, as required in F.
+[`Forest.lean`](../../../lean/TopologyByExample/Forcing/ForestSystems/Forest.lean),
+[`ForestGeneric.lean`](../../../lean/TopologyByExample/Forcing/ForestSystems/ForestGeneric.lean)
+
+For the proper isomorphism condition (PIC), start with a master condition whose domain is the
+forest inside the first countable submodel. Double its finite levels by taking their unions
+with the images under the model isomorphism. A node can be comparable across the two copies
+only when the node being mapped is fixed. Each forbidden point costs at most one extra
+forbidden point on the original level, so the doubled norms still tend to infinity. The
+doubled master synchronises membership in the generic filter for each submodel condition and
+its image. This supplies PIC even when the forest has more than $\aleph_1$ nodes.
+[`ForestPic.lean`](../../../lean/TopologyByExample/Forcing/ForestSystems/ForestPic.lean),
+[`DoubleNorm.lean`](../../../lean/TopologyByExample/Forcing/ForestSystems/DoubleNorm.lean)
+
+The starting model comes from the existing construction of splitting and tight nodes.
+Countably closed forcing raises $2^{\aleph_1}$ while preserving those nodes and their
+tightness. The countable-support iteration of length $\omega_2$ uses the forest, ladder
+uniformisation, wide trees and the promise forcing. The copy argument preserves tightness
+at forest stages, and the approximation-system limit theorem preserves it at limits.
+PIC gives CH at intermediate stages and the $\aleph_2$-chain condition at the end. Every
+potential final Souslin tree then appears at an intermediate stage and is destroyed at a
+later forest stage. Bounding preserves the reading condition of the compact L-space.
+[`PowerGround.lean`](../../../lean/TopologyByExample/Forcing/ForestSystems/PowerGround.lean),
+[`ForestMix.lean`](../../../lean/TopologyByExample/Forcing/ForestSystems/ForestMix.lean)
+
+`realised_noPartition_uniformity_noTree_compactLSpace` proves the power S and plain S
+profiles of cell 11 with $\mathfrak c=\aleph_2$ and a compact L-space in each model.
+The promise stages rule out the closed partition. For plain S, the final collapse gives
+$2^{\aleph_1}=\mathfrak c$ without adding $\omega_1$-sequences, so the compact L-space
+principle survives the collapse. In each profile the compact L-space refutes L.
+[`NoPartition.lean`](../../../lean/TopologyByExample/Forcing/ForestSystems/NoPartition.lean),
+[`FinalModel.lean`](../../../lean/TopologyByExample/Forcing/ForestSystems/FinalModel.lean)
+
+For 11P we use wide trees at the limit stages and preserve the family of lines
+witnessing a closed partition. To fuse the forest conditions, strengthen the order
+at step $n$ by requiring agreement through some level $k\ge n+1$ and norms at least
+$n$ thereafter. Also require each point common to a level to stay common to that
+level. Without the last clause a point could be postponed at every step and lost
+in the limit. After finding a finite predense family, pass to a cofinal subsequence
+of levels to achieve this extra clause. The order can be recovered in a submodel
+from the poset. Finiteness lets us reflect a whole predense family into the
+submodel, so the forest step preserves lines.
+[`Acceleration.lean`](../../../lean/TopologyByExample/Forcing/ForestSystems/Acceleration.lean),
+[`PartitionFusing.lean`](../../../lean/TopologyByExample/Forcing/ForestSystems/PartitionFusing.lean),
+[`PartitionRows.lean`](../../../lean/TopologyByExample/Forcing/ForestSystems/PartitionRows.lean)
+
+In all four profiles, the compact L-space and ladder uniformisation together refute
+$Hp$. The [other sign](../topological-models/handoff.md#compact-l-spaces-with-ladder-uniformisation)
+is already known. The positive sign of $L$ is still missing.
+
+The forest construction updates to this note were written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.

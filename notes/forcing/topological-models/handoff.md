@@ -15,16 +15,16 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 407 | Two models of the same exact profile with opposite signs |
+| Independent | 411 | Two models of the same exact profile with opposite signs |
 | One sign known | 259 | A model for just one sign |
-| Neither sign known | 149 | No witness recorded for either sign |
+| Neither sign known | 145 | No witness recorded for either sign |
 
-Of the **1,006 of 1,414** questions settled here, 1,005 have answers without a
+Of the **1,010 of 1,414** questions settled here, 1,009 have answers without a
 large cardinal assumption. With a Souslin tree and large tower number, the
 positive witnesses to A and B use a supercompact cardinal. There is an
 [unconditional negative witness to A](#keeping-a-tower-and-changing-the-tree).
 The [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 408 gaps are. A fresh model in a column with one sign known
+show where the 404 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 225 prime implicates on the
@@ -107,7 +107,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 106 interpretation claims, 344 signed
-rules and 1,104 joint model claims. Each record must use the same existential
+rules and 1,108 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -144,6 +144,24 @@ completion of a partial record gives no new witness.
   arguments. Check the actual declarations before following older plans.
 
 ## Constructions
+
+### Compact L-spaces with ladder uniformisation
+
+In 11 and 11P, take the plain S and power S profiles. In all four, the
+[random models](../../../lean/TopologyByExample/Forcing/OmegaOneRandom/Separation.lean)
+and their [successor versions](../../../lean/TopologyByExample/Forcing/SuccessorRandom/Rows.lean)
+give the separation principle, hence $F$ and $Hp$. For the other sign, the
+[forest construction](../universe-principles/l-fails-lean-plan.md#8-the-forest-iteration)
+gives $CL$ and $UL$ in the same model. A compact L-space gives Lindelöf cones
+($LC$), and $UL$ together with $LC$ refutes $Hp$. Thus the assertion that every
+completely normal Corson compactum is hereditarily paracompact is independent
+in each of these profiles.
+
+The two Lean theorems use a Boolean argument for the power gap.
+[Promises](../../../lean/TopologyByExample/Forcing/ForestSystems/NoPartition.lean)
+give 11. [Wide trees](../../../lean/TopologyByExample/Forcing/ForestSystems/PartitionRows.lean)
+preserve a closed partition for 11P. The same models also refute $L$.
+Its positive sign remains open in these four profiles.
 
 ### Four principles in one iteration
 
