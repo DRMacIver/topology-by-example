@@ -1924,6 +1924,74 @@ to condensations in the sense of continuous bijections.
   distinguishes three compact families on the interval up to isomorphism
   by their admissible Cantor injections and paths.
 
+#### Compactness and subobjects
+
+* In `Theorems/Condensed/`, `Quasicompact` uses finite subcovers of jointly
+  epimorphic families indexed in the universe of sections. `FiniteCovers`
+  reduces this to a single epimorphism from a compact Hausdorff object.
+  Categorical compactness means finite presentability for filtered diagrams
+  in that same universe. `CompactRepresentables` proves it for compact
+  Hausdorff spaces. `Separation` characterises quasiseparatedness of the
+  ordinary condensed set by k₂-Hausdorffness.
+* `Compactness` shows that on k₂-Hausdorff inputs either compactness test
+  amounts to the Kelleyfication being compact Hausdorff. `Examples/Compactness`
+  compares Cantor space, a one-mark coarsening, the one-point compactification
+  of the rationals and Fortissimo. `Examples/Cofinite` rules out even
+  quasicompactness for the cofinite naturals. The obstruction in
+  `Theorems/CompactTests/CofiniteObstruction` builds a test from a sequence
+  of disjoint relabellings of any proposed universal probe.
+* `SubobjectColimit` characterises the ordinary colimit of the canonical
+  diagram of quasicompact quasiseparated (qcqs) subobjects by the existence
+  of a jointly epimorphic family of such pieces. The diagram exhibits a
+  **filtered** colimit precisely for quasiseparated targets.
+  `Examples/DoubledPoint` gives an ordinary colimit where the two covering
+  charts have no common qcqs upper bound. Doubling a point of a compact
+  Hausdorff space always gives a quasicompact object. By `DoubledPoint`, that
+  object is categorically compact exactly when the point is isolated.
+* That every qcqs condensed set comes from a compact Hausdorff space is not proved
+  here in general. `Interval/Stages` proves it for subobjects of the interval sheaves.
+
+#### Compactologies and opens
+
+* In `Theorems/Condensed/Interval/`, `Sheaf` constructs the sheaf of admissible
+  probes. `Stages` identifies its qcqs subobjects with the admissible compact
+  sets. `Realisation` and `LightRealisation` show that the countable, nowhere
+  dense and full families all realise the usual interval. Only the full
+  family comes from a space. `LightMorphisms` shows that restriction to
+  light tests preserves and reflects all maps between these sheaves.
+  `Morphisms` describes those maps as the functions preserving admissible probes,
+  and `Light` gives the small model of the restriction. `Interval/Compactness`
+  and `Cofinality` show that quasicompactness and a countable cofinal family of
+  stages each single out the full family. `Interval/Tests` characterises the
+  other two families as the largest without Cantor injections or nonconstant paths.
+* `PointSubobjects` takes all sections landing in a given subset of the
+  points. `OpenSubobjects` and `OpenJoins` identify the probe-open subsets
+  with opens of the realisation and prove that their subobjects preserve
+  arbitrary joins and finite meets. `ClosedJoins` and `ReciprocalJoin` compare
+  the join of the singletons at the positive reciprocals in the closed sets
+  and in all subobjects. Only the former contains zero.
+
+#### Probe weights
+
+* In `Theorems/CompactTests/`, the `ProbeWeight` modules cover products,
+  compactifications, quotients and the possible least weights of probes
+  with infinite image (`ProbeWeightMaps`, `ProbeWeightProducts`,
+  `ProbeWeightExtensions`, `ProbeWeightQuotients`, `ProbeWeightSpectrum`).
+  `ProbeWeightSplitting` bounds every uncountable minimum below by the
+  splitting number. `DiagonalWeight` instead tests for a nonclosed
+  coincidence set, which exists exactly when the space is not k₂-Hausdorff
+  (`DiagonalProducts`). `DiagonalDoubled` computes this test at a doubled
+  point and `DiagonalExamples` compares the two minima. `DiagonalOrdinal`
+  realises every infinite regular cardinal as this second minimum on a
+  compact T₁ space while the first stays countable.
+* `Theorems/Condensed/LightDiscrete` shows that the light condensed set of a
+  space is discrete exactly when the space is T₁ without injective convergent
+  sequences. `LightMinimum` identifies the least weight of an infinite
+  compact Hausdorff space with discrete light image with the least
+  uncountable first minimum attained on a Hausdorff target.
+  In the base universe `OpenProblems/LightWeights` proves that this is the
+  catalogue's `ncs` and that it lies between the splitting number and `gr`.
+
 ### Compact tests and homeomorphism actions
 
 * `Spaces.OmegaOneEventualSuccessors` defines the topology on ω₁ whose
