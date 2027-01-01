@@ -319,6 +319,71 @@ Consequently some nonempty open subset of $V$ consists entirely of
 upper bounds of the required antichains. Universal convergence puts a
 tail of the sequence in that subset.
 
+## Keeping a family with no isolated points
+
+The [branching lemma](../../lean/TopologyByExample/Wip/ScottBranching.lean)
+strengthens the common lower bound argument. Let $K$ be compact inside
+an open $U$ in a locally compact Scott space. If $D$ is a nonempty
+subspace without isolated points of a first-countable $T_1$ space,
+then **every** function $f:D\to K$ admits a nonempty countable
+$A\subseteq D$ without isolated points such that $f(A)$ has a common
+lower bound in $U$. No continuity of $f$ is needed. In particular one
+can use the inclusion of a crowded subspace of a first-countable
+antichain in $K$.
+
+Here is the more general argument behind `select_countable`. At each
+index $i$ take decreasing nonempty sets $R_n(i)$ of possible successors.
+Require that if $j\in R_n(i)$ then some $R_m(j)$ is contained in
+$R_n(i)$. We seek a nonempty countable set $A$ that meets every
+$R_n(i)$ for $i\in A$ and whose labels $p_i\in K$ share a lower bound
+in $U$. One can first restrict to countably many indices by closing
+a starting index under one choice per requirement. For the application
+to $D$, take a decreasing open local base at each point and remove
+the point from each member. These punctured neighbourhoods are open
+in $D$, giving the refinement property.
+
+For a fixed $x$, call $i$ a survivor at rank $\alpha$ if $x\le p_i$
+and for every $\beta<\alpha$ and every $n$ some $j\in R_n(i)$
+survives at $\beta$ for the same $x$. By induction, for every countable
+$\alpha$ and every $R_n(i)$, there is a survivor in $R_n(i)$ for
+some $x\in U$. The case $\alpha=0$ is immediate. Otherwise choose
+compact $T,L$ with
+
+$$
+K\subseteq\operatorname{int}T,\qquad
+T\subseteq\operatorname{int}L,\qquad L\subseteq U.
+$$
+
+1. Suppose an index $a$ admits the following choices at every
+   $\beta<\alpha$ and $m$. Some $b\in R_m(a)$ survives at $\beta$
+   for $z\in T$, and $p_a,z$ share a lower bound $w\in L$.
+   Take these choices along increasing $m$ and nondecreasing ranks
+   cofinal below $\alpha$. The Scott lower bound lemma gives
+   $x\in U$ below infinitely many of the $w$. Survival passes to
+   lower bounds and to smaller ranks, so $a$ survives at $\alpha$
+   for $x$.
+2. If every $a\in R_n(i)$ failed this condition, record a failed
+   rank and requirement for each. Choose successively indices $a_k$
+   in $R_n(i)$ and witnesses $z_k\in T$ for ranks at least all the
+   previously recorded ranks. This is possible by induction applied
+   to $\operatorname{int}T$. At each step refine the current set of
+   choices inside the failed requirement. If $k<l$ and $z_k,z_l$
+   shared a lower bound in $L$, this would meet the requirement
+   recorded at $a_k$, since $z_k\le p_{a_k}$. The Scott lower bound
+   lemma gives just such a pair.
+
+Finally choose a compact neighbourhood $P$ of $K$ inside $U$.
+There are countably many finite sets of indices. Taking a countable
+ordinal above one failed rank for each set that ever fails, we get a
+single rank at which every finite set surviving together for some
+$x\in P$ can survive together at all countable ranks, with $x$ allowed
+to vary. Start with a singleton at this rank, using the induction
+inside $\operatorname{int}P$. At step $n$, use the next higher rank to
+adjoin one successor in $R_n(i)$ for every index retained so far.
+The resulting finite set again survives at the chosen rank. The
+union meets every requirement, and compactness of $P$ gives a
+point in all the closed sets $\downarrow p_i$ for the retained indices.
+
 ## Remaining gap
 
 Each term of a column for $F$ dominates the entire finite family.
@@ -339,14 +404,20 @@ open whether the large compact antichains without countable tests required
 by an unbounded sequence can occur throughout a first-countable locally
 compact Scott dcpo with such a sequence.
 
+The branching lemma lets one thin an antichain while preserving the
+absence of isolated points. A second application to the retained family
+does not guarantee a lower bound above the first one. This is the same
+compatibility issue as for the decreasing columns.
+
 The proofs are in `Wip`. To check them from `lean/`, run
 
 ```sh
 lake build --wfail TopologyByExample.Wip.ScottTailModel \
-  TopologyByExample.Wip.ScottPowerAntichains TopologyByExample.Wip.ScottAntichainObstruction
+  TopologyByExample.Wip.ScottPowerAntichains TopologyByExample.Wip.ScottAntichainObstruction \
+  TopologyByExample.Wip.ScottBranching
 for module in ScottLowerBounds ScottPrincipalIdeals ScottUniversalSequence \
   Scott6120 ScottTailModel ScottCompactAntichains ScottPowerAntichains \
-  ScottAntichainTests ScottAntichainLayers ScottAntichainObstruction
+  ScottAntichainTests ScottAntichainLayers ScottAntichainObstruction ScottBranching
 do
   lake lint -- --no-build "TopologyByExample.Wip.$module" || exit 1
 done
