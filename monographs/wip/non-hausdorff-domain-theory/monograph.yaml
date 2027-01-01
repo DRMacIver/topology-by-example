@@ -3,8 +3,8 @@ series: Topology by Example
 status: wip
 title: Non-Hausdorff Topology and Domain Theory
 subtitle: A Work-in-Progress Classification of Twenty-Three Properties of T0 Spaces
-version: "0.11.2"
-date: "2026-12-31"
+version: "0.12.0"
+date: "2027-01-01"
 slice: non-hausdorff-domain-theory
 summary: >-
   An unnumbered work-in-progress monograph classifying twenty-three separation,
@@ -17,4 +17,6 @@ summary: >-
   exponentiability, non-Hausdorff Baire category, Nachbin--Hochster patch
   duality, and Kleene's fixed-point theorem on d-spaces). A chapter on
   decreasing sequences proves local compactness and sobriety for coherent
-  core-compact Scott dcpos.
+  core-compact Scott dcpos. The final chapter proves sobriety for
+  first-countable locally compact Scott dcpos, completing the classification.
+  Exactly 1,494 profiles occur, each realised in ZFC.

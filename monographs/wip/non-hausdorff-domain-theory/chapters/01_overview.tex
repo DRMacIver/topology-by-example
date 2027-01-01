@@ -130,20 +130,16 @@ $\Scott$, $\Bsp$, $\Csp$, $\Core$, $\COB$, $\Coh$, and $\Noeth$ ($12 + 11 =
 \label{sec:dashboard}
 
 \Cref{tab:dt-status,tab:dt-headline-layers,tab:dt-properties} record the
-machine-generated counts extracted directly from the Lean-verified certificate
-manifest for Version~\MonographVersion.
+counts obtained by applying the verified implications and replaying
+the constructions for Version~\MonographVersion.
 
 \input{generated/summary_tables}
 
-Two structural features stand out immediately from the dashboard. First,
-out of $2^{23} = 8{,}388{,}608$ formal boolean assignments, our
-$\DTNumExclusions$ Lean-verified $\ZFC$ implication theorems eliminate more
-than $99.97\%$ of the search space, leaving just \DTNumCandidates{} candidate
-profiles. Second, every classical subclass of central interest in computer
-science and logic---finite spaces, Hausdorff spaces, Alexandrov/Kripke spaces,
-algebraic domains, continuous domains, spectral spaces, and stably compact
-spaces---is already $100\%$ classified in $\ZFC$, and all $1{,}012$ pairwise
-property combinations are completely resolved.
+The implication theorems exclude all but \DTNumCandidates{} of the
+$2^{23}=8{,}388{,}608$ assignments. Each surviving assignment is
+realised in $\ZFC$. To decide a question specifying only some of the
+properties, one can therefore look for a matching profile among the
+\DTNumWitnessed{} examples.
 
 \begin{remark}[Splitting Volume~1's indistinguishable spaces]
 \label{rem:vol1-splitting}

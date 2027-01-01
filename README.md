@@ -125,8 +125,12 @@ deployment to the site (`monographs/README.md`):
   `Forcing/Certificates/Basic.lean` for the exact scope of the Lean 4 certificates).
 - **Work-in-progress monographs (`monographs/wip/`):**
   - ***[Non-Hausdorff Topology and Domain Theory](monographs/wip/non-hausdorff-domain-theory/)***:
-    23 properties of $T_0$ spaces, formalising Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's
-    ABC, Day–Kelly exponentiability, Nachbin–Hochster patch duality, and Kleene's fixed-point theorem.
+    [All 1,494 possible profiles](content/slices/non-hausdorff-domain-theory.md) of 23 properties
+    of $T_0$ spaces are realised in ZFC. The proof that [first-countable locally compact Scott
+    dcpos are sober](content/theorems/first-countable-locally-compact-scott-d-space-implies-sober.md)
+    completes the classification. The monograph also covers Hofmann–Mislove, Hofmann–Lawson,
+    Xi–Lawson, Erné's ABC, Day–Kelly exponentiability, Nachbin–Hochster patch duality and
+    Kleene's fixed-point theorem.
   - ***[Polish Spaces](monographs/wip/polish-spaces/)***: 31 properties under the ambient Polish
     hypothesis, formalising Herrlich's orderability, Brouwer & Alexandroff–Urysohn characterisations,
     Hurewicz–Tumarkin, Whyburn, Ungar/Effros, Milnor's hairy ball, Keller's homogeneity of the

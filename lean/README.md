@@ -1695,6 +1695,72 @@ to the Suslin double arrow for TBE-OP-8609.
   that closed subspaces inherit the Scott topology of a dcpo.
   `OpenProblems.Resolved.FirstScottEquivalence` uses both results to show
   that TBE-OP-6121 and TBE-OP-6120 are equivalent.
+* `Theorems.ScottBranching` selects a common lower bound while preserving
+  countably many choices of successors. `Theorems.ScottDenseLower` gives
+  a refinement lemma for lower sets and a compact selection lemma for
+  subsets covering a principal ideal by upper cones.
+* `Theorems.FirstCountableScottSobriety` proves the Baire property and
+  sobriety for first-countable locally compact Scott dcpos. The supporting
+  modules `FirstCountableScottPieces`, `FirstCountableScottWindows` and
+  `FirstCountableScottAnchors` give the compact selection argument, and
+  `FirstCountableScottTrees` makes compatible choices in successive dense
+  open sets. `OpenProblems.Resolved.FirstCountableScottProfiles` rules out
+  TBE-OP-6120, 6121, 6126 and 6127.
+  `Theorems.FirstCountableScottOrder` restates sobriety using Mathlib's
+  Scott topology on a partial order. For a sequence converging to every
+  point, upper bounds of increasing sequences suffice to give a greatest
+  point.
+* `Theorems.FirstCountableScottSplitting` finds two separated successors
+  in the same construction when every nonempty open set contains two
+  disjoint nonempty open sets. `FirstCountableScottCantor` uses branch
+  suprema to embed Cantor space inside a countable intersection of dense
+  open sets.
+* `Theorems.CompactAntichainSize` shows that an uncountable compact
+  antichain in a first-countable space has size continuum and a relatively
+  closed subset mapping onto Cantor space. Under the additional hypotheses
+  of local compactness and the Scott topology of a dcpo,
+  `ScottCantorAntichains` finds a Cantor copy in its closure and
+  `ScottLocalAntichains` characterises the locally closed sets containing
+  such antichains. `DisjointCantorCopies` and `ScottUniformAntichains`
+  give a single sequence of disjoint Cantor antichains below the terms
+  of a sequence whenever suitable antichains exist eventually in each
+  nonempty open set.
+* `Spaces.PowerNatScottAntichains` exhibits a bounded sequence converging
+  to every point in the Scott powerset of the naturals. Each term dominates
+  a compact Cantor antichain. Every nonempty open set eventually contains
+  the entire antichain.
+* `Spaces.HeHeight` proves that in He's locally compact Scott dcpo,
+  the upper height rays give a countable π-base. A sequence converges to
+  every point exactly when its heights tend to infinity. One can take
+  pairwise incomparable maximal points.
+* `Theorems.ScottSequenceConditions` describes the conditions on a sequence
+  used in the [reduction of the sobriety problem](../notes/non-hausdorff-domain-study/first-countable-scott-sobriety.md).
+  `Theorems.ScottUniversalSequence` constructs such a sequence in an
+  irreducible locally compact Scott dcpo with a countable π-base and no
+  greatest point. It uses the decreasing sequences of upper bounds in
+  `ScottLowerBounds` and the countable tests in `ScottPrincipalIdeals`.
+  `Theorems.ScottCompactAntichains` gives large compact antichains below
+  all sufficiently late terms and proves sobriety when every bounded
+  compact antichain has size strictly less than the continuum.
+* `Spaces.ScottHeSequence` realises all the conditions in He's example.
+  `Spaces.ScottTailModel` realises them in a first-countable locally
+  compact $d$-space whose topology is strictly coarser than Scott.
+  `Spaces.ScottBoundedSequence` combines `ScottPrefixMarkers` and
+  `ScottSplitChains` to give a first-countable compact locally compact
+  Scott dcpo satisfying the conditions when the greatest point alone
+  may dominate infinitely many terms. The compact antichains in this
+  example have size continuum and admit no countable order tests. Each
+  contains a countable subset that fails to be a relative $G_\delta$ and
+  a sequence converging to every point of the antichain.
+  `Spaces.ScottLayerCantor` uses `Spaces.DoubleArrowCantor` to show that
+  each antichain has no uncountable second-countable subspace.
+* `Theorems.ScottSequenceProducts` transports these antichains along
+  unbounded sequences with a common predecessor and upper bounds for
+  finite subsets. `Spaces.SupportScottSequence` finds such a sequence
+  in the second-countable Scott space of trees with nested supports.
+  `Spaces.ScottSequenceExamples` proves sharpness for the full sequence
+  conditions on dropping first countability, local compactness, the
+  Scott topology or directed completeness individually.
 
 ### Finite approximation in Scott spaces
 

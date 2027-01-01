@@ -109,7 +109,7 @@ uv run python -m topology_by_example.rows pockets compact-hausdorff --show-alias
 uv run python -m topology_by_example.rows check compact-hausdorff "completely-normal & ~hereditarily-paracompact"
 uv run python -m topology_by_example.rows check --all "completely-normal & ~hereditarily-paracompact"
 uv run python -m topology_by_example.rows axioms compact-hausdorff
-uv run python -m topology_by_example.rows neighbors non-hausdorff-domain-theory --max-dist 1
+uv run python -m topology_by_example.rows neighbors polish-spaces --max-dist 1
 uv run python -m topology_by_example.rows witness-targets other-properties --diff --top 10
 uv run python -m topology_by_example.rows generators weak-separation --status cond_witness_only --diff
 

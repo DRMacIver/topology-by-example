@@ -8,7 +8,7 @@ featured:
     blurb: Twenty-eight cardinal, convergence, hereditary, Banach-space, and Stone-duality properties of compacta; 438 of 598 candidate combinations are realised and 154 of the remaining 160 are conditionally ruled out.
   - link: slices/non-hausdorff-domain-theory.md
     title: Non-Hausdorff topology and domain theory
-    blurb: Twenty-three sobriety, order, compactness, and duality properties of $T_0$ spaces, with 1,117 realised combinations and six complete structural layers.
+    blurb: Exactly 1,494 combinations of twenty-three sobriety, order, compactness and duality properties of $T_0$ spaces occur, all realised in ZFC.
   - link: slices/polish-spaces.md
     title: Polish spaces
     blurb: Thirty-one connectedness, homogeneity, orderability, and dimension properties of separable completely metrizable spaces, spanning finite-dimensional manifolds to strongly infinite-dimensional compacta.
