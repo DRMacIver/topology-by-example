@@ -70,11 +70,7 @@ theorem fanMarkov_iff :
 theorem FanMarkov.history (h : FanMarkov r x) : FanHistory r x := by
   obtain ⟨σ, hs, hw⟩ := h
   refine ⟨fun l ↦ σ l.length, fun _ ↦ hs _, fun a ↦ ?_⟩
-  have he (n) : (past a n).length = n := by
-    induction n with
-    | zero => rfl
-    | succ n ih => simp only [past, List.length_cons, ih]
-  simpa only [he] using hw a
+  simpa only [past_length] using hw a
 
 /-- Countability of the point set makes history unnecessary for either
 size rule. -/

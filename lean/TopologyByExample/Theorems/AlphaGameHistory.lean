@@ -33,6 +33,12 @@ def past (a : ℕ → M) : ℕ → List M
   | 0 => []
   | n + 1 => a n :: past a n
 
+/-- The length of the history determines the next inning. -/
+theorem past_length (a : ℕ → M) (n : ℕ) : (past a n).length = n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [past, List.length_cons, ih]
+
 /-- If every play has a reply satisfying P, some position in a fixed
 countable tree forces P on the next move. The input set can be arbitrary. -/
 theorem countable_histories [Countable N] [Nonempty M] (σ : List M → M → N) :

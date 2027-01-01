@@ -44,24 +44,32 @@ def testFamily (x : X) (D : Set X) : Set (Set X) :=
 omit [TopologicalSpace X] [TopologicalSpace P] [SecondCountableTopology P] in
 /-- Enumerate the witnesses to a countable cover, allowing an empty family
 of parameters. -/
-theorem enumerate {J : Set (Set X)} (h₀ : ∅ ∈ J)
-    (h : Small ((fun E ↦ {p | D ∩ B p ⊆ E}) '' J) univ) :
-    ∃ E : ℕ → Set X, (∀ n, E n ∈ J) ∧ ∀ p, ∃ n, D ∩ B p ⊆ E n := by
+theorem enumerate_on {J : Set (Set X)} {V : Set P} (h₀ : ∅ ∈ J)
+    (h : Small ((fun E ↦ {p | D ∩ B p ⊆ E}) '' J) V) :
+    ∃ E : ℕ → Set X, (∀ n, E n ∈ J) ∧ ∀ p ∈ V, ∃ n, D ∩ B p ⊆ E n := by
   obtain ⟨G, hg, hc, hcov⟩ := h
   choose! A ha he using fun U hu ↦ hg (show U ∈ G from hu)
   obtain ⟨E, hE⟩ := ((hc.image A).insert ∅).exists_eq_range (insert_nonempty _ _)
-  refine ⟨E, fun n ↦ ?_, fun p ↦ ?_⟩
+  refine ⟨E, fun n ↦ ?_, fun p hv ↦ ?_⟩
   · have hm : E n ∈ insert ∅ (A '' G) := hE.symm ▸ mem_range_self n
     rcases mem_insert_iff.mp hm with hn | ⟨U, hu, hn⟩
     · rw [hn]
       exact h₀
     rw [← hn]
     exact ha U hu
-  obtain ⟨U, hu, hp⟩ := hcov (mem_univ p)
+  obtain ⟨U, hu, hp⟩ := hcov hv
   have hm : A U ∈ range E := hE ▸ mem_insert_of_mem _ (mem_image_of_mem _ hu)
   obtain ⟨n, hn⟩ := hm
   rw [← he U hu] at hp
   exact ⟨n, hn.symm ▸ hp⟩
+
+omit [TopologicalSpace X] [TopologicalSpace P] [SecondCountableTopology P] in
+/-- The cover of the full parameter space. -/
+theorem enumerate {J : Set (Set X)} (h₀ : ∅ ∈ J)
+    (h : Small ((fun E ↦ {p | D ∩ B p ⊆ E}) '' J) univ) :
+    ∃ E : ℕ → Set X, (∀ n, E n ∈ J) ∧ ∀ p, ∃ n, D ∩ B p ⊆ E n := by
+  obtain ⟨E, he, hc⟩ := enumerate_on h₀ h
+  exact ⟨E, he, fun p ↦ hc p (mem_univ _)⟩
 
 end Tests
 
