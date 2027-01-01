@@ -53,3 +53,9 @@ The terms can still be pairwise incomparable. In the
 [Scott powerset of the naturals](../spaces/power-nat-scott/results/compact-antichains.md)
 there is even a compact copy of Cantor space below each term, with every
 nonempty open set eventually containing these copies in full.
+
+First countability cannot be weakened to
+[countable $\pi$-weight](../properties/countable-pi-weight.md).
+[He's locally compact Scott dcpo](../spaces/he-dcpo/index.md)
+has a [countable $\pi$-base](../spaces/he-dcpo/countable-pi-weight.md)
+and an [unbounded sequence converging to every point](../spaces/he-dcpo/results/universal-sequence.md).

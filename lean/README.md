@@ -1710,6 +1710,10 @@ to the Suslin double arrow for TBE-OP-8609.
   to every point in the Scott powerset of the naturals. Each term dominates
   a compact Cantor antichain. Every nonempty open set eventually contains
   the entire antichain.
+* `Spaces.HeHeight` proves that in He's locally compact Scott dcpo,
+  the upper height rays give a countable π-base. A sequence converges to
+  every point exactly when its heights tend to infinity. One can take
+  pairwise incomparable maximal points.
 
 ### Finite approximation in Scott spaces
 
