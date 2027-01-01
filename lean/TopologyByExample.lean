@@ -6826,6 +6826,7 @@ public import TopologyByExample.Theorems.ClosedPointSeparationRetraction
 public import TopologyByExample.Theorems.CompactPointGeneration
 public import TopologyByExample.Theorems.CurveRankConsequences
 public import TopologyByExample.Theorems.CyclicCoverHomology
+public import TopologyByExample.Theorems.FocalComponentCovers
 public import TopologyByExample.Theorems.HSpaceAsphericalLifts
 public import TopologyByExample.Theorems.HSpacePathRefinement
 public import TopologyByExample.Theorems.PartialLiftEuler

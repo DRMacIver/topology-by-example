@@ -6392,6 +6392,9 @@ this quotient to obtain compact point closures in arbitrary dimension.
 `CompactPointTests`, `ClosedPointSeparationConsequences` and
 `ClosedPointSeparationRetraction` use this to control compact images,
 connectedness and compact neighbourhoods.
+`ClosedPointPathComponents` uses the absence of Cantor copies to give a
+common specialisation in each path component. `FocalComponentCovers`
+uses open components to obtain disjoint refinements and homotopy units.
 
 `PartialLiftEuler` treats abelian fundamental groups with partial lifts.
 `CompactPointSupports` supplies multiplicity-two covers of finite families
