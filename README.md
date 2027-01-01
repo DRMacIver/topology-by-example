@@ -119,7 +119,7 @@ deployment to the site (`monographs/README.md`):
   (scores 1 and 10 at $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$ without large cardinals), develops
   forcing, proper iterations, and Cichoń's maximum with its 512-model cube, realises all 101
   profiles as the exact spectrum of a single Boolean forcing, settles 1,006 of 1,414 profile–law
-  cells with 23 complete 27-law models, and synthesises forcing-driven resolutions across
+  cells with 24 complete 27-law models, and synthesises forcing-driven resolutions across
   compact Hausdorff spaces, topological groups, Moore spaces and Dowker filters, selection
   principles and $C_p(X)$, and $\beta\mathbb{N}\setminus\mathbb{N}$ (see
   `Forcing/Certificates/Basic.lean` for the exact scope of the Lean 4 certificates).
