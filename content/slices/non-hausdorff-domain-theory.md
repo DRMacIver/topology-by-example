@@ -29,11 +29,10 @@ properties:
 order: 11
 sparse:
   witnesses: certificates/non-hausdorff-domain-theory/witnesses.json
-  allow_unresolved: true
 ---
-This work-in-progress collection investigates twenty-three properties of
-[$T_0$](../properties/t0.md) topological spaces central to non-Hausdorff topology, domain theory,
-semantics of computation and spectral duality, organised into four groups:
+Exactly 1,494 combinations of the following twenty-three properties of
+[$T_0$](../properties/t0.md) spaces occur. All are realised in ZFC.
+The properties fall into four groups.
 
 - seven separation and sobriety properties: [$T_D$](../properties/t-d.md),
   [$T_1$](../properties/t1.md), [KC-space](../properties/kc-space.md),
@@ -51,25 +50,22 @@ semantics of computation and spectral duality, organised into four groups:
   [countable](../properties/countable.md), [first countable](../properties/first-countable.md),
   [second countable](../properties/second-countable.md) and [Baire](../properties/baire.md).
 
-Under the ambient $T_0$ axiom, the specialisation preorder $x \le_\tau y \iff x \in \overline{\{y\}}$
-is a partial order, and every property in this study is a pure topological invariant. Implications
-among these twenty-three properties restrict every $T_0$ space to a cover of 1,498 candidate
-combinations.
+In a $T_0$ space the [specialisation preorder](../glossary/specialisation-preorder.md)
+$x\le y\iff x\in\overline{\{y\}}$ is a partial order. This gives a
+topological meaning to the order-theoretic properties in the list.
 
 ## Examples in ZFC
 
-In ZFC, 1,494 of the 1,498 candidate combinations are realised by the examples listed below,
-including individual $T_0$ spaces and constructions using [disjoint sums](../operators/sum.md),
+The examples include individual $T_0$ spaces and constructions using
+[disjoint sums](../operators/sum.md),
 [open extensions](../operators/open-extension.md),
 [closed extensions](../operators/closed-extension.md), [products](../operators/product.md),
 [Alexandroff duplicates](../operators/alexandroff-duplicate.md),
 [cofinite-point extensions](../operators/cofinite-point.md),
 [cofinite layers](../operators/cofinite-layer.md) and
-[one-point compactifications](../operators/one-point-compactification.md). Every pairwise
-combination of properties is settled, and the finite, Hausdorff, Alexandrov, algebraic domain,
-continuous domain, spectral, stably compact and Noetherian classes are completely classified.
+[one-point compactifications](../operators/one-point-compactification.md).
 
-## Status of the classification
+## Compactness and the Baire property
 
 In the [finite lower Vietoris space of the query cylinder](../spaces/finite-lower-query-cylinder/index.md),
 union witnesses coherence. The space is countable, second countable and
@@ -107,30 +103,41 @@ To obtain the Baire property, adjoin an isolated greatest point by the
 [closed extension](../operators/closed-extension.md). To obtain compactness,
 adjoin a least point by the [open extension](../operators/open-extension.md).
 
-## One question for four combinations
+## First countability and Scott sobriety
 
-Consider a [directed-complete partial order](../glossary/dcpo.md) whose
-[Scott topology](../glossary/scott-topology.md) is first countable and locally
-compact. Must it be sober? The four
-remaining combinations all ask for a counterexample. They differ only
-in compactness and the Baire property. Any counterexample must fail
-[well-filteredness](../theorems/well-filtered-locally-compact-t0-implies-sober.md)
-and have a [decreasing sequence bounded below but lacking an infimum](../theorems/descending-infima-scott-sober.md).
-It must also have [at least $\mathfrak{c}$ points](../theorems/small-locally-compact-scott-d-space-implies-sober.md).
+Every [directed-complete partial order](../glossary/dcpo.md) whose
+[Scott topology](../glossary/scott-topology.md) is first countable and
+locally compact is
+[sober](../theorems/first-countable-locally-compact-scott-d-space-implies-sober.md).
+The key step is to find an
+[increasing sequence through any sequence of dense open sets](../theorems/first-countable-locally-compact-scott-chains.md),
+starting in any prescribed nonempty open set. Its supremum belongs
+to all those opens. This proves the Baire property, also in every
+[closed subspace](../theorems/closed-subspace-scott-d-space.md), which
+[gives sobriety](../theorems/first-countable-d-space-sobriety-baire.md).
 
-One counterexample would give all four combinations. By the
-[Baire criterion for sobriety](../theorems/first-countable-d-space-sobriety-baire.md),
-it has an irreducible closed subspace that fails the Baire property.
-This subspace is still a [Scott dcpo](../theorems/closed-subspace-scott-d-space.md),
-locally compact and first countable. It cannot be
-[well-filtered](../theorems/locally-compact-well-filtered-implies-baire.md).
-Taking the [sum](../operators/sum.md) with the discrete naturals makes
-the space noncompact and [keeps it non-Baire](../theorems/sum-baire.md).
+Without first countability there are exactly four combinations for
+locally compact Scott dcpos that fail sobriety. They differ in
+compactness and the Baire property. [He's dcpo](../spaces/he-dcpo/index.md)
+is [locally compact](../spaces/he-dcpo/locally-compact.md),
+[not first countable](../spaces/he-dcpo/first-countable.md) and
+[not sober](../spaces/he-dcpo/sober.md). It is
+[noncompact](../spaces/he-dcpo/compact.md) and
+[fails the Baire property](../spaces/he-dcpo/baire.md).
 
-To obtain a [Baire space](../theorems/closed-extension-baire.md),
-adjoin an isolated greatest point. This preserves the
-[Scott topology](../theorems/closed-extension-scott.md) of a dcpo and
-reflects [well-filteredness](../theorems/closed-extension-well-filtered.md).
-In either case adjoining a least point gives a
+Adjoining an isolated greatest point gives a
+[Baire](../theorems/closed-extension-baire.md)
+[noncompact](../theorems/closed-extension-compact.md) space. This
+[closed extension](../operators/closed-extension.md) preserves
+[local compactness](../theorems/closed-extension-locally-compact.md),
+the [Scott topology](../theorems/closed-extension-scott.md) of a
+[$d$-space](../theorems/closed-extension-d-space.md) and
+[failure of sobriety](../theorems/closed-extension-sober.md).
+To either space adjoin a least point by the
+[open extension](../operators/open-extension.md). This gives a
 [compact space](../theorems/open-extension-compact.md) with the
-[same answer to the Baire question](../theorems/open-extension-baire.md).
+[same answer to the Baire question](../theorems/open-extension-baire.md),
+again preserving [local compactness](../theorems/open-extension-locally-compact.md),
+the [Scott topology](../theorems/open-extension-scott.md) of a
+[$d$-space](../theorems/open-extension-d-space.md) and
+[failure of sobriety](../theorems/open-extension-sober.md).

@@ -1,0 +1,29 @@
+problem_id: TBE-OP-6120
+resolution: disproved
+date: "2027-01-01"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FirstCountableScottProfiles.not_6120
+points: 120
+notes: >-
+  Every first-countable locally compact Scott dcpo is sober. This answers
+  Zhengmao He's Problem 4.6 (arXiv:2612.04077) affirmatively and excludes
+  the proposed counterexample, regardless of compactness or the Baire property.
+
+  Given a sequence of dense open sets, construct an increasing sequence
+  visiting them in order. At each stage refine a compact set by relatively
+  closed subsets. Keep finitely many choices in the next dense open set,
+  together with an upper bound for the current compact set lying below all
+  the chosen points. Each refinement keeps the old choices and adds a
+  refinement of each. The key selection lemma uses countable ranks and
+  the Scott lower bound lemma to preserve a common predecessor through
+  these finitely many refinements.
+
+  Compactness gives a point below all the choices made for the next
+  open set. First countability lets us meet every basic neighbourhood
+  of this point in the next sequence of refinements. The resulting
+  increasing sequence has a supremum in all the dense open sets. This
+  proves the Baire property, also in every closed subspace. Hence every
+  irreducible closed set is directed and has a generic point.

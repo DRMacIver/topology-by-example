@@ -1,7 +1,13 @@
-\documentclass[10pt,oneside,openany]{memoir}
+\documentclass[10pt,a4paper,oneside,openany]{memoir}
 
 \input{generated/meta}
 \input{../../preamble}
+
+% Keep even two-digit chapter numbers inside the text block.
+% Only the decorative rule in memoir's veelo style extends into the margin.
+\renewcommand*{\printchapternum}{%
+  \hspace{.8em}\resizebox{!}{\beforechapskip}{\chapnumfont\thechapter}%
+  \makebox[0pt][l]{\hspace{.8em}\rule{\midchapskip}{\beforechapskip}}}
 
 % Domain-theory and non-Hausdorff shorthand macros
 \newcommand{\TD}{T_D}
@@ -58,7 +64,7 @@
 \thispagestyle{empty}
 \vspace*{\fill}
 \noindent\textbf{Colophon, Work-in-Progress Status, Copyright, and Authorship Disclosure}\\[0.6em]
-\noindent\textbf{Work-in-Progress Status.} \emph{\MonographFullTitle}, Version~\MonographVersion\ (\MonographDate), is an \emph{unnumbered work-in-progress monograph}. Unlike numbered volumes in the \emph{Topology by Example} series (such as Volume~1, \emph{Separation, Connectedness, and Covering}), a WIP monograph carries no stability promise: its property menu, theorems, and organisation are expected to evolve as further examples and refutations are formalised and before any stabilised volume enters the numbered series. Its classification is explicitly incomplete: unresolved candidates record only the absence of a formalised example or refutation here, not open problems in the literature.\\[0.8em]
+\noindent\textbf{Work-in-Progress Status.} \emph{\MonographFullTitle}, Version~\MonographVersion\ (\MonographDate), is an \emph{unnumbered work-in-progress monograph}. The classification is complete for the present twenty-three properties. The choice of properties and the organisation of the monograph may change in future versions.\\[0.8em]
 \noindent\textbf{Ambient Hypothesis.} Every classification bound, exclusion theorem, and witness construction in this monograph operates under the ambient Kolmogorov separation hypothesis ($\Tzero$), ensuring that the specialisation preorder $x \le_\tau y \iff x \in \cl{\{y\}}$ is a partial order and that every property in the study is a pure topological invariant.\\[0.8em]
 \noindent\textbf{Versioning.} Versions follow Semantic Versioning (\texttt{MAJOR.MINOR.PATCH}), with \texttt{0.x.y} designating pre-1.0 drafts under active development. Suggested citation: \emph{\MonographFullTitle}, Version~\MonographVersion, \MonographDate.\\[0.8em]
 \noindent\textbf{Copyright and Licence.} Copyright \copyright\ \MonographYear\ David R.\ MacIver. The text of this monograph is released under the Creative Commons Attribution 4.0 International Licence (CC~BY~4.0). All accompanying Lean~4 formalisations and data generators in the \emph{Topology by Example} repository are released under the Apache~2.0 licence (with material derived from $\pi$-Base attributed under CC~BY~4.0).\\[0.8em]
@@ -92,7 +98,7 @@
 \input{chapters/02a_coherent_scott}
 \input{chapters/03_operator_calculus}
 
-\part{Landmark Spaces and the Classification Frontier}
+\part{Landmark Spaces and the Classification}
 \label{part:atlas-frontier}
 \input{chapters/04_landmark_spaces}
 \input{chapters/05_frontier}

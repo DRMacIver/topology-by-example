@@ -1,43 +1,41 @@
-\chapter{The Classification Frontier and Open Directions}
+\chapter{Completing the Classification}
 \label{ch:frontier}
 
-This final chapter takes stock of what Version~\MonographVersion\ has
-completely settled and maps the mathematical structure of the remaining
-\DTNumUnresolved{} unresolved candidates in our \DTNumCandidates{}-profile
-cover.
+The classification of the twenty-three properties comes down in the
+end to a question about Scott dcpos. First we review some of the
+constructions and restrictions that lead to this question. We then
+prove that first countability together with local compactness forces
+sobriety.
 
-\section{What Is Already Complete}
+\section{Counting the profiles}
 
-Before examining the unresolved frontier, it is worth emphasising how much of
-the non-Hausdorff landscape is already settled in $\ZFC$ by the
-verified constructions and implications:
+The verified implications leave \DTNumCandidates{} possible profiles,
+and the examples realise \DTNumWitnessed{} in $\ZFC$. Consider the
+following five requirements on a $\Tzero$ space.
+\[
+  \mathrm{C}_1,\qquad \LCmp,\qquad \Scott,\qquad \Dsp,\qquad \neg\Sob .
+\]
+Any four can hold together. The one-point space satisfies the first
+four. To keep failure of sobriety we have four different examples.
 \begin{itemize}
-  \item \textbf{Zero unresolved pairs:} Every one of the $1{,}012$ signed
-    pairs across the twenty-three properties is either excluded by a
-    Lean-verified theorem or realised by a Lean-verified $\Tzero$ space
-    (\DTNumUnresolvedPairs{} unresolved pairs).
-  \item \textbf{Eight headline layers at $100\%$:}
-    \begin{enumerate}
-      \item Finite $\Tzero$ spaces: $2/2$;
-      \item Hausdorff spaces: $\DTNumTtwoWit/\DTNumTtwoTot$;
-      \item Alexandrov / Kripke spaces: $\DTNumAlexWit/\DTNumAlexTot$;
-      \item Algebraic domains ($\Bsp \land \Sob$): $\DTNumAlgWit/\DTNumAlgTot$;
-      \item Continuous domains ($\Csp \land \Sob$): $\DTNumContWit/\DTNumContTot$;
-      \item Spectral spaces ($\Sob \land \Cmp \land \COB \land \Coh$):
-        $\DTNumSpecWit/\DTNumSpecTot$;
-      \item Stably compact spaces ($\Sob \land \Cmp \land \LCmp \land \Coh$):
-        $\DTNumStabCmpWit/\DTNumStabCmpTot$.
-      \item Noetherian spaces ($\Noeth$) have
-        $\DTNumNoethWit/\DTNumNoethTot$ profiles realised.
-    \end{enumerate}
+  \item Omit first countability. A variant of Zhengmao He's locally
+    compact dcpo works, as discussed in \cref{sec:one-scott-question}.
+  \item Omit local compactness. The Scott space of trees with nested
+    supports in \cref{sec:scott-supports} is second countable and
+    fails well-filteredness, hence fails sobriety.
+  \item Omit the Scott topology. The cofinite topology on $\N$ is
+    second countable and every subset is compact. Its order is equality,
+    so each directed set is a singleton. The whole space is irreducible
+    while all singletons are closed.
+  \item Omit the $d$-space condition. The Scott opens of $\N$ in its
+    usual order are all upper sets, since every directed set with a
+    supremum contains it. Each point has a least open neighbourhood,
+    which is compact. The whole space is irreducible and has no greatest
+    point.
 \end{itemize}
+Only when we impose all five requirements does a contradiction arise.
 
-\section{Stratification of the Unresolved Frontier}
-
-\Cref{tab:frontier-strata} partitions the \DTNumUnresolved{} remaining
-unresolved candidates into disjoint mathematical regimes.
-
-\input{generated/frontier_table}
+\section{Separation, order and compactness}
 
 \subsection{Why the Noetherian classification closes}
 
@@ -108,7 +106,7 @@ proposed compact neighbourhood of the empty word determines a closed set
 on which heights in the neighbourhood cannot attain a maximum. Thus
 even a countable base does not suffice for local compactness here.
 
-\section{Further Directions}
+\section{Combining the examples}
 
 The disjoint sum construction combines examples particularly well in
 this study. Each of the twenty-three properties holds for a sum of two
@@ -228,11 +226,11 @@ but fails well-filteredness must therefore have a decreasing sequence
 with lower bounds and no greatest lower bound.
 
 Cardinality gives another restriction. A locally compact dcpo with fewer
-than $2^{\aleph_0}$ points is sober in its Scott topology. Thus a
-counterexample to any of the four remaining profiles has at least
-$2^{\aleph_0}$ points.
+than $2^{\aleph_0}$ points is sober in its Scott topology. This bound
+applies without any countability hypothesis on neighbourhood bases.
 
 \subsection{A coherent Scott dcpo with a countable base}
+\label{sec:scott-supports}
 
 The failure of core compactness allows a different construction.
 In the Scott space of trees with nested supports a sequence of distinct
@@ -277,22 +275,39 @@ Adjoining an isolated greatest point gives the Baire property when
 desired. Finally, adjoining a least point gives compactness when desired.
 This realises all eight combinations.
 
-\section{A single question for the remaining cases}
+\section{First countability and Scott sobriety}
 \label{sec:one-scott-question}
 
-All \DTNumUnresolved{} remaining combinations ask for a first-countable
-locally compact Scott dcpo that fails well-filteredness. The two
-remaining choices are compactness and the Baire property. There is
-one existence question behind all four.
+Zhengmao He constructed a locally compact non-sober Scott dcpo and asked whether
+first countability guarantees sobriety~\cite[Problem~4.6]{he-2026-locally-compact-dcpo}.
+He and Zhang proved the result with a countable base for the whole
+space~\cite[Theorem~4.13]{he-zhang-2026-scott}. We will use only
+countable local bases.
 
-\begin{openproblem}[He, Problem~4.6 in \cite{he-2026-locally-compact-dcpo}]
-Must a dcpo with a first-countable locally compact Scott topology
-be sober?
-\end{openproblem}
+\begin{theorem}\label{thm:first-scott}
+Every dcpo whose Scott topology is first countable and locally compact
+is sober. Every closed subspace is Baire.
+\end{theorem}
 
-For locally compact $\Tzero$ spaces, sobriety and well-filteredness
-are equivalent. Each of the four combinations would therefore give
-a negative answer. We show how to go the other way.
+\input{generated/frontier_table}
+
+The row of zeros in \cref{tab:scott-profiles} is precisely the
+sobriety assertion of \cref{thm:first-scott}. To obtain the examples
+in the first row, take the variant of He's construction with rational
+heights and finite alphabets. It is locally compact, non-sober and
+noncompact. Each strict lower cutoff on height defines a dense open
+set of points above that height. Taking all natural numbers as cutoffs
+gives empty intersection, so the space fails the Baire property.
+
+Adjoin an isolated greatest point to get a Baire example. The old
+space is closed in this extension, so noncompactness and failure of
+sobriety persist. Adjoining a least point to either example gives
+compactness without changing the Baire property or sobriety, by the
+open extension laws of \cref{ch:operators}. These extensions preserve
+local compactness and the Scott topology of a dcpo. This accounts for
+all four entries of the first row.
+
+\subsection{Reduction to a sequence of choices}
 
 \begin{proposition}\label{prop:baire-test}
 A first-countable $d$-space is sober if and only if every irreducible
@@ -313,18 +328,24 @@ Hence $A$ is directed. Its supremum belongs to $A$ by the $d$-space
 property and is its generic point.
 \end{proof}
 
-\begin{proposition}
-A negative answer to He's question gives examples for all four
-combinations.
-\end{proposition}
+Here is the selection result we need. Directed completeness will
+enter only when we take the supremum of the sequence.
 
-\begin{proof}
-Take a counterexample $X$. By \cref{prop:baire-test} it has an
-irreducible closed subspace $A$ which fails the Baire property.
+\begin{theorem}\label{thm:first-scott-choice}
+Let $X$ be first countable and locally compact with the Scott topology
+of its specialisation order. For a nonempty open $O$ and any sequence
+of dense open sets $G_i$, there are points
+\[
+   x_0\le x_1\le\cdots,\qquad x_0\in O,\qquad x_i\in G_i.
+\]
+\end{theorem}
 
-The subspace is first countable and locally compact. Indeed, intersect
-a compact neighbourhood in $X$ with $A$ to get a compact neighbourhood
-in $A$. Moreover $A$ is a dcpo with its Scott topology. Every
+\begin{proof}[Proof of \cref{thm:first-scott} assuming \cref{thm:first-scott-choice}]
+In a dcpo the supremum of the sequence lies in $O$ and in all the
+$G_i$ by upperness. As $O$ was arbitrary, this proves the Baire property.
+
+Let $A$ be closed. It inherits first countability and local compactness,
+the latter by intersecting compact neighbourhoods with $A$. Every
 nonempty directed subset of $A$ has its supremum in $A$ by Scott
 closedness. Thus relatively open sets are Scott-open in $A$.
 Conversely, if $U$ is Scott-open in $A$, then
@@ -333,26 +354,10 @@ set whose supremum is in this union either meets $X\setminus A$
 or lies wholly in $A$ and meets $U$. Thus the union is Scott-open
 in $X$ and $U$ is relatively open.
 
-Take the disjoint sum of $A$ and a countably infinite discrete space.
-The sum is noncompact. The Scott topology is unchanged on each
-summand since every directed set lies in one summand. The sum is
-locally compact and first countable, and it fails the Baire property
-because its open subspace $A$ does. Hence it cannot be well-filtered,
-by the locally compact Baire theorem of \cref{sec:thm-baire}.
-
-For a Baire example adjoin an isolated greatest point, using the
-closed extension. The new point belongs to every nonempty open set.
-The old space is closed, so the extension is still noncompact.
-The extension preserves first countability, local compactness and
-the Scott topology of a dcpo, and reflects well-filteredness.
-Finally, in either case use the open extension to adjoin a least point
-whose only neighbourhood is the whole space. This gives compactness
-while leaving the other required properties unchanged.
-
-All four spaces fail coherence by \cref{thm:coherent-scott}. They
-cannot be second countable by the sobriety theorem of He and
-Zhang~\cite{he-zhang-2026-scott}, hence cannot be countable since
-they are first countable. Nor can any be $\TD$, since a $\TD$ Scott
-space is Alexandrov and an Alexandrov dcpo with its Scott topology
-is sober. These restrictions give precisely the remaining cases.
+We can therefore apply the same argument to $A$, proving it Baire.
+Now \cref{prop:baire-test} gives sobriety.
 \end{proof}
+
+\input{chapters/05a_scott_choices}
+\input{chapters/05b_scott_sequences}
+\input{chapters/05c_scott_cantor}

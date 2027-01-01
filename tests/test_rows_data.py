@@ -80,6 +80,21 @@ def test_compact_hausdorff_independence_populated(engine):
     assert ch["unresolved"] <= 30
 
 
+def test_first_countable_locally_compact_scott_dcpos_are_sober(engine):
+    """The classification is complete and each hypothesis of the sobriety theorem is necessary."""
+    study = engine.study("non-hausdorff-domain-theory")
+    counts = study.counts()
+    assert counts["total"] == counts["zfc_witness"] == 1494
+    assert not study.unresolved()
+    nonsober = study.where("d-space & scott & locally-compact & ~sober")
+    assert len(nonsober) == 4
+    assert not nonsober.where("first-countable")
+    hypotheses = ("d-space", "scott", "locally-compact", "first-countable")
+    for omitted in hypotheses:
+        others = " & ".join(prop for prop in hypotheses if prop != omitted)
+        assert study.where(f"~sober & {others}"), omitted
+
+
 def test_adhoc_rust_projection_matches_dense_slice(engine):
     """Rust SAT projection over s1's 6 properties matches the canonical s1 slice exactly."""
     s1 = engine.study("s1")
@@ -138,10 +153,10 @@ def test_real_data_ergonomic_queries(engine):
     dedup_gaps = ps_u.minimal_gaps(max_size=3, dedup=True)
     assert 0 < len(dedup_gaps) <= len(raw_gaps)
 
-    # 4. Non-Hausdorff domain theory unresolved rows have distance-1 neighbors to ZFC witnesses.
-    nh_nb = engine.study("non-hausdorff-domain-theory").unresolved().neighbors()
-    assert nh_nb["total_target"] > 0
-    assert nh_nb["within_max_dist"] > 0
+    # 4. Some unresolved Polish profiles have distance-1 neighbors among the ZFC witnesses.
+    ps_nb = ps_u.neighbors()
+    assert ps_nb["total_target"] == len(ps_u) > 0
+    assert ps_nb["within_max_dist"] > 0
 
     # 5. Weak separation conditional-only rows decompose into a tiny set of AND-irreducible seeds.
     ws_gen = engine.study("weak-separation").rows("cond_witness_only").generators()
@@ -149,9 +164,10 @@ def test_real_data_ergonomic_queries(engine):
     assert ws_gen["irreducible_count"] <= ws_gen["total_target"]
     assert ws_gen["rows"][-1]["cumulative_unlock"] == ws_gen["total_target"]
 
-    # 6. The Scott dcpos still in question vary independently in compactness and
+    # 6. The nonsober locally compact Scott dcpos vary independently in compactness and
     #    category. Removing any one sign forces just its opposite on the remainder.
-    nh_pks = engine.study("non-hausdorff-domain-theory").unresolved().pockets(max_size=1, max_rows=10, sort="forced")
+    nonsober = engine.study("non-hausdorff-domain-theory").where("d-space & scott & locally-compact & ~sober")
+    nh_pks = nonsober.pockets(max_size=1, max_rows=10, sort="forced")
     assert {tuple(p["literals"]) for p in nh_pks} == {
         ((prop, sign),) for prop in ("compact", "baire") for sign in (False, True)
     }
