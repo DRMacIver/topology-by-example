@@ -113,6 +113,39 @@ def test_selected_witnesses_match_exact_candidate_projection(sparse_content, rea
     assert spec["properties"] == list(sparse_content.slices[STUDY].properties)
 
 
+def test_domain_quasi_polish_extension(sparse_content):
+    """Every old profile extends in ZFC. Each exception has both conditional proofs."""
+    from collections import Counter
+
+    from topology_by_example.sparse_studies import conditional_refutations, conditional_witnesses
+
+    study = sparse_content.slices["non-hausdorff-domain-theory"]
+    spec = yaml.safe_load((ROOT / "notes/non-hausdorff-domain-study/study.yaml").read_text())
+    assert spec["properties"] == list(study.properties)
+    assert list(study.properties[23:]) == [
+        "quasi-metrizable", "completely-quasi-metrizable",
+        "convergently-strongly-choquet", "quasi-polish",
+    ]
+    assert all(not sparse_content.properties[p].counted for p in study.properties[23:])
+    zfc = study.sparse.witnesses.keys()
+    original = (1 << 23) - 1
+    assert len({r & original for r in zfc}) == 1494
+    assert {r & original for r in study.sparse.candidates} == {r & original for r in zfc}
+    assert Counter(r >> 23 for r in zfc) == {
+        word("0000"): 885, word("1000"): 756, word("0010"): 174,
+        word("1110"): 56, word("1111"): 98,
+    }
+
+    exceptions = set(study.sparse.candidates) - zfc
+    realised = conditional_witnesses(sparse_content, study)
+    excluded = conditional_refutations(sparse_content, study)
+    assert len(exceptions) == 4
+    assert exceptions == realised.keys() == excluded.keys()
+    for row in exceptions:
+        assert any(w.requires == ("exists-luzin-set",) for w in realised[row])
+        assert any(r.axioms == ("martins-axiom-aleph-one",) for r in excluded[row])
+
+
 def test_compact_construction_premises(sparse_content):
     """Check the hypotheses of the four hand-written compact Hausdorff arguments."""
     from topology_by_example.compact_profiles import construction_words

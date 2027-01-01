@@ -26,29 +26,51 @@ properties:
 - first-countable
 - second-countable
 - baire
+- quasi-metrizable
+- completely-quasi-metrizable
+- convergently-strongly-choquet
+- quasi-polish
 order: 11
 sparse:
   witnesses: certificates/non-hausdorff-domain-theory/witnesses.json
+  conditional_recipes:
+  - recipe: luzin-tagged-products
+    axioms: [exists-luzin-set]
+  - recipe: open-extension(luzin-tagged-products)
+    axioms: [exists-luzin-set]
+  - recipe: sum(luzin-tagged-products, rooted-fork)
+    axioms: [exists-luzin-set]
+  - recipe: open-extension(sum(luzin-tagged-products, rooted-fork))
+    axioms: [exists-luzin-set]
 ---
-Exactly 1,494 combinations of the following twenty-three properties of
-[$T_0$](../properties/t0.md) spaces occur. All are realised in ZFC.
-The properties fall into four groups.
+There are 1,969 combinations of the following twenty-seven properties
+of [$T_0$](../properties/t0.md) spaces with examples in ZFC. For each
+of four further combinations, the existence of an example is independent
+of ZFC, assuming its consistency. All four occur if
+[a Luzin set exists](../axioms/exists-luzin-set.md). None occurs under
+[Martin’s axiom at $\aleph_1$](../axioms/martins-axiom-aleph-one.md).
+No other combinations are possible.
 
-- seven separation and sobriety properties: [$T_D$](../properties/t-d.md),
+- The seven separation and sobriety properties are [$T_D$](../properties/t-d.md),
   [$T_1$](../properties/t1.md), [KC-space](../properties/kc-space.md),
   [Hausdorff](../properties/t2.md), [d-space](../properties/d-space.md),
-  [well-filtered](../properties/well-filtered.md) and [sober](../properties/sober.md);
-- five order and domain-theoretic properties: [Alexandrov](../properties/alexandrov.md),
+  [well-filtered](../properties/well-filtered.md) and [sober](../properties/sober.md).
+- The five order and domain-theoretic properties are [Alexandrov](../properties/alexandrov.md),
   [Scott topology](../properties/scott.md), [B-space](../properties/b-space.md),
-  [C-space](../properties/c-space.md) and [core-compact](../properties/core-compact.md);
-- six non-Hausdorff compactness and duality properties: [compact](../properties/compact.md),
+  [C-space](../properties/c-space.md) and [core-compact](../properties/core-compact.md).
+- The six compactness and duality properties are [compact](../properties/compact.md),
   [locally compact](../properties/locally-compact.md),
   [compact-open basis](../properties/compact-open-basis.md),
   [coherent](../properties/coherent.md), [Noetherian](../properties/noetherian.md) and
-  [zero-dimensional](../properties/zero-dimensional.md);
-- five size, countability and completeness properties: [finite](../properties/finite.md),
+  [zero-dimensional](../properties/zero-dimensional.md).
+- The five size, countability and completeness properties are [finite](../properties/finite.md),
   [countable](../properties/countable.md), [first countable](../properties/first-countable.md),
   [second countable](../properties/second-countable.md) and [Baire](../properties/baire.md).
+- The four properties concerning quasi-metrics and games are
+  [quasi-metrizable](../properties/quasi-metrizable.md),
+  [completely quasi-metrizable](../properties/completely-quasi-metrizable.md),
+  [convergently strongly Choquet](../properties/convergently-strongly-choquet.md)
+  and [quasi-Polish](../properties/quasi-polish.md).
 
 In a $T_0$ space the [specialisation preorder](../glossary/specialisation-preorder.md)
 $x\le y\iff x\in\overline{\{y\}}$ is a partial order. This gives a
@@ -59,11 +81,42 @@ topological meaning to the order-theoretic properties in the list.
 The examples include individual $T_0$ spaces and constructions using
 [disjoint sums](../operators/sum.md),
 [open extensions](../operators/open-extension.md),
-[closed extensions](../operators/closed-extension.md), [products](../operators/product.md),
+[closed extensions](../operators/closed-extension.md),
 [Alexandroff duplicates](../operators/alexandroff-duplicate.md),
-[cofinite-point extensions](../operators/cofinite-point.md),
-[cofinite layers](../operators/cofinite-layer.md) and
-[one-point compactifications](../operators/one-point-compactification.md).
+[cofinite-point extensions](../operators/cofinite-point.md) and
+[cofinite layers](../operators/cofinite-layer.md).
+
+## Quasi-metrics and convergent play
+
+In the strong Choquet game, a convergent strategy for the second player
+forces the nested open sets to form a neighbourhood base at some point.
+A compatible Smyth-complete quasi-metric
+[gives a convergent strategy](../theorems/completely-quasi-metrizable-implies-convergently-strongly-choquet.md).
+Conversely, on a quasi-metrizable space a convergent strategy
+[gives a compatible Smyth-complete quasi-metric](../theorems/quasi-metrizable-convergently-strongly-choquet-implies-completely-quasi-metrizable.md).
+Adding second countability gives precisely the quasi-Polish spaces.
+In fact, on a [second countable $T_0$ space](../theorems/second-countable-t0-convergently-strongly-choquet-implies-quasi-polish.md),
+a convergent strategy alone suffices.
+
+Thus the last four properties admit just five combinations. The counts
+include all choices of the first twenty-three properties.
+
+| Quasi-metrizable | Completely quasi-metrizable | Convergent strategy | Quasi-Polish | Realised in ZFC | Independent |
+| --- | --- | --- | --- | ---: | ---: |
+| No | No | No | No | 885 | 4 |
+| Yes | No | No | No | 756 | 0 |
+| No | No | Yes | No | 174 | 0 |
+| Yes | Yes | Yes | No | 56 | 0 |
+| Yes | Yes | Yes | Yes | 98 | 0 |
+
+For example, the [subsets of the real line ordered by end extension](../spaces/real-end-extension/index.md)
+form a first-countable Scott dcpo with a compact open basis. This gives
+a [convergent strategy](../theorems/first-countable-compact-open-basis-scott-d-space-implies-convergently-strongly-choquet.md),
+although the space is [not quasi-metrizable](../spaces/real-end-extension/quasi-metrizable.md).
+The [two ordinal chains with linked neighbourhoods](../spaces/two-ordinal-chains/index.md)
+are first countable, Noetherian and Baire, yet have neither property.
+At the other extreme, the [Smyth powerdomain of Baire space](../spaces/smyth-powerdomain-baire-space/index.md)
+is a quasi-Polish coherent Scott dcpo that fails local compactness.
 
 ## Compactness and the Baire property
 
@@ -95,7 +148,7 @@ It cannot be core-compact. Every coherent core-compact Scott dcpo is
 and [sober](../theorems/coherent-core-compact-scott-d-space-implies-sober.md),
 and even its [closed subspaces are Baire](../theorems/coherent-scott-closed-baire.md).
 
-This gives eight combinations. Take the [sum](../operators/sum.md) with
+This example gives eight combinations. Take the [sum](../operators/sum.md) with
 a [countably infinite discrete space](../spaces/discrete-naturals/index.md)
 or an [uncountable discrete space](../spaces/discrete-reals/index.md).
 Both sums are noncompact, and only the first has a countable base.
@@ -141,3 +194,40 @@ again preserving [local compactness](../theorems/open-extension-locally-compact.
 the [Scott topology](../theorems/open-extension-scott.md) of a
 [$d$-space](../theorems/open-extension-d-space.md) and
 [failure of sobriety](../theorems/open-extension-sober.md).
+
+## Four independent combinations
+
+The four independent combinations are exactly those of first-countable,
+locally compact Scott dcpos without a convergent strong Choquet strategy.
+All are sober, well-filtered, core-compact and Baire. They differ only
+in compactness and coherence.
+
+Under [Martin’s axiom at $\aleph_1$](../axioms/martins-axiom-aleph-one.md),
+every first-countable locally compact Scott dcpo
+[admits a convergent strategy](../theorems/ma-aleph-one-first-countable-locally-compact-scott-d-space-implies-convergently-strongly-choquet.md).
+The key [covering property](../theorems/ma-aleph-one-scott-countable-predecessors.md)
+concerns a compact set $K$ in an open set $U$. Any $\aleph_1$ points of
+$K$ lie in the union of countably many principal upper sets generated
+by points of $U$. Using first countability and sobriety, the second player
+can then choose a [countable family of neighbourhoods](../theorems/convergent-choquet-predecessor-covers.md)
+for each marked neighbourhood and refine the play accordingly.
+
+Conversely, suppose [a Luzin set exists](../axioms/exists-luzin-set.md),
+as it [does under the continuum hypothesis](../theorems/ch-implies-exists-luzin-set.md).
+The [space of tagged products](../spaces/luzin-tagged-products/index.md)
+is a coherent, noncompact example. Its level at parameter zero is a
+compact $G_\delta$ subspace with a pair of closed points for each of
+uncountably many labels. Each open set separates at most countably
+many of these pairs. A convergent
+strategy would give a single countable family of open sets separating
+all the pairs, a [contradiction](../spaces/luzin-tagged-products/convergently-strongly-choquet.md).
+
+Taking the [disjoint sum](../operators/sum.md) with the
+[rooted fork](../spaces/rooted-fork/index.md) makes the space
+[incoherent](../theorems/sum-coherent.md). Adjoining a least point to
+either example by the [open extension](../operators/open-extension.md)
+makes it [compact](../theorems/open-extension-compact.md) and
+[preserves and reflects coherence](../theorems/open-extension-coherent.md).
+Neither the [sum](../theorems/sum-convergently-strongly-choquet.md) nor the
+[extension](../theorems/open-extension-convergently-strongly-choquet.md)
+can introduce a convergent strategy.

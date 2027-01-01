@@ -6,8 +6,9 @@ This answers Zhengmao He's [Problem 4.6](https://arxiv.org/abs/2612.04077v1)
 affirmatively. The [four equivalent existence questions](../../lean/TopologyByExample/OpenProblems/Resolved/FirstScottEquivalence.lean)
 TBE-OP-6120, 6121, 6126 and 6127 all have
 [negative answers](../../lean/TopologyByExample/OpenProblems/Resolved/FirstCountableScottProfiles.lean).
-The [study](../../content/slices/non-hausdorff-domain-theory.md) now has
-1,494 possible profiles and a ZFC witness for each.
+The original 23 properties give 1,494 profiles, each with a ZFC witness.
+The [quasi-Polish extension](quasi-polish.md) asks whether these same
+hypotheses also give a convergent strong Choquet strategy.
 
 ## Why the sequence is impossible
 
