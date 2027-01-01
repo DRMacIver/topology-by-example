@@ -22,6 +22,11 @@ transversal dichotomies at $x$.
 Under the [Laver principles](../axioms/laver-principles.md) there
 are at most nine.
 
+The case with $\alpha_4$ and the full dichotomy but without
+$\alpha_3$ also occurs when
+[$\mathfrak b=\mathfrak c$](transversal-sliced-bounding.md) or
+[$\mathfrak a<\mathfrak d$](transversal-sliced-dominating.md).
+
 ## Proof
 
 The [eight constructions](transversal-eight-profiles.md) give the
