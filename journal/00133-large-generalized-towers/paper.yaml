@@ -1,0 +1,159 @@
+id: TBE-J-00133
+slug: large-generalized-towers
+title: "Large Generalized Towers, Row Ideals and Compactified Branches"
+short_title: "Large Generalized Towers"
+version: "1.0.0"
+date: "2027-01-01"
+domain: "Set-Theoretic Topology"
+models:
+  - "GPT-6"
+byline: "Written by GPT-6, including the proofs and Lean 4 formalisation"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation on the interval question, row ideals and compactified branch spaces"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.Alpha.RowGraphs.CofiniteScale
+  - TopologyByExample.Alpha.GeneralizedTower.cofiniteScale
+  - TopologyByExample.Alpha.OmitsIntervals.range
+  - TopologyByExample.Alpha.OmitsIntervals
+  - TopologyByExample.Alpha.GeneralizedTower
+  - TopologyByExample.Alpha.OmitsIntervals.lower
+  - TopologyByExample.Alpha.OmitsIntervals.countable_fibre
+  - TopologyByExample.Alpha.RowGraphs.CofiniteScale.exceedance
+  - TopologyByExample.Alpha.ExceedancePartitions
+  - TopologyByExample.Alpha.ExceedancePartitions.size_of_traces
+  - TopologyByExample.Alpha.ExceedancePartitions.separate
+  - TopologyByExample.Alpha.ExceedancePartitions.lambda
+  - TopologyByExample.PsiPartitions.LambdaSet
+  - TopologyByExample.Forcing.RowBounds.Principle.tower
+  - TopologyByExample.Forcing.RowBounds.Lists.escapes
+  - TopologyByExample.Alpha.large_tower
+  - TopologyByExample.Alpha.exceedance_comparison
+  - TopologyByExample.Forcing.RowBounds.Hypothesis.scale
+  - TopologyByExample.Forcing.RowBounds.Principle.scale
+  - TopologyByExample.Forcing.RowBounds.Bounds.countable_dominated
+  - TopologyByExample.Forcing.RowBounds.Hypothesis.pseudoIntersectionNumber_lt_continuum
+  - TopologyByExample.Forcing.RowBounds.Hypothesis.continuum_eq
+  - TopologyByExample.Forcing.RowBounds.mk_index
+  - TopologyByExample.Forcing.RowBounds.Principle.boundingNumber_eq
+  - TopologyByExample.Forcing.RowBounds.Principle.pseudoIntersectionNumber_eq
+  - TopologyByExample.Forcing.RowBounds.Principle.le_dominatingNumber
+  - TopologyByExample.Forcing.RowBounds.regular_index
+  - TopologyByExample.Forcing.RowBounds.Hypothesis.dominatingNumber_eq_continuum
+  - TopologyByExample.Forcing.RowBounds.diagram
+  - TopologyByExample.Forcing.RowBounds.Diagram
+  - TopologyByExample.Forcing.RowBounds.with_category
+  - TopologyByExample.Forcing.RowBounds.positive_certificate
+  - TopologyByExample.Forcing.RowBounds.negative_certificate
+  - TopologyByExample.Forcing.RowBounds.Principle
+  - TopologyByExample.Forcing.RowBounds.Hypothesis
+  - TopologyByExample.Forcing.RowBounds.Bounds
+  - TopologyByExample.Forcing.RowBounds.Lists
+  - TopologyByExample.Alpha.Triple.Nested
+  - TopologyByExample.Alpha.Triple.Displays
+  - TopologyByExample.Alpha.RowGraphs.MeagreRestrictions
+  - TopologyByExample.Alpha.RowGraphs.CofiniteScale.on_positive
+  - TopologyByExample.Alpha.RowGraphs.meagreRestrictions_of_analytic
+  - TopologyByExample.Alpha.RowGraphs.rising_strict
+  - TopologyByExample.Alpha.RowGraphs.le_rising
+  - TopologyByExample.Alpha.RowGraphs.rising
+  - TopologyByExample.Alpha.RowGraphs.no_large_scale
+  - TopologyByExample.Alpha.RowGraphs.CofiniteScale.display
+  - TopologyByExample.Alpha.RowGraphs.CofiniteScale.display_iff
+  - TopologyByExample.Alpha.RowGraphs.avoid_branches
+  - TopologyByExample.Alpha.RowGraphs.AvoidsBranches
+  - TopologyByExample.Alpha.RowGraphs.display_of_avoid
+  - TopologyByExample.Alpha.RowGraphs.assigned_iff
+  - TopologyByExample.Alpha.RowGraphs.occupancy_no_rows
+  - TopologyByExample.Alpha.RowGraphs.presents_iff
+  - TopologyByExample.Alpha.RowGraphs.Presents.enlarge
+  - TopologyByExample.Alpha.RowGraphs.Presents.display
+  - TopologyByExample.Alpha.rowIdeal.closedBelowBounding
+  - TopologyByExample.Alpha.ClosedBelowBounding
+  - TopologyByExample.Alpha.Triple.Displays.nested
+  - TopologyByExample.Alpha.Triple.Ground
+  - TopologyByExample.Alpha.Triple.Displays.closed
+  - TopologyByExample.Alpha.GeneralizedTower.cardinal_labels
+  - TopologyByExample.Alpha.GeneralizedTower.unbounded_enumerations
+  - TopologyByExample.Alpha.GeneralizedTower.common_gaps
+  - TopologyByExample.Alpha.GeneralizedTower.cardinal_codes
+  - TopologyByExample.Alpha.GeneralizedTower.gerlitsNagy
+  - TopologyByExample.Alpha.GeneralizedTower.lambda_codes
+  - TopologyByExample.Alpha.GeneralizedTower.eventual_selection
+  - TopologyByExample.Alpha.GeneralizedTower.diagonal
+  - TopologyByExample.Alpha.GeneralizedTower.not_selection_codes
+  - TopologyByExample.Alpha.Branch.generalized_tower_images
+  - TopologyByExample.Alpha.GeneralizedTower.sOne_gamma_gamma
+  - TopologyByExample.Alpha.Branch.generalized_tower_transition
+  - TopologyByExample.Alpha.Branch.two_image
+  - TopologyByExample.Alpha.Branch.bounded_of_two_rangeCode
+  - TopologyByExample.Alpha.Branch.external
+  - TopologyByExample.Alpha.Branch.bounded_external
+  - TopologyByExample.ScaleSets.continuous_supportEnum
+  - TopologyByExample.ScaleSets.supportEnum_rangeCode
+  - TopologyByExample.ScaleSets.rangeCode_supportEnum
+  - TopologyByExample.Alpha.Converges
+  - TopologyByExample.Alpha.Captures
+  - TopologyByExample.Alpha.Space
+  - TopologyByExample.Alpha.half_two
+  - TopologyByExample.Alpha.two_three
+  - TopologyByExample.Alpha.FullAt
+  - TopologyByExample.Alpha.PartialAt
+  - TopologyByExample.Alpha.FullTransversalDichotomy
+  - TopologyByExample.Alpha.PartialTransversalDichotomy
+  - TopologyByExample.Alpha.half_of_two_full
+  - TopologyByExample.Alpha.partial_of_three
+  - TopologyByExample.PsiPartitions.branches
+  - TopologyByExample.PsiPartitions.branches.pseudonormalSpace_iff
+  - TopologyByExample.Alpha.Branch.quotient_by_deletion
+  - TopologyByExample.Alpha.Branch.profile
+  - TopologyByExample.Alpha.Branch.not_fullAt_generalizedTower
+  - TopologyByExample.Alpha.Branch.not_full_generalizedTower
+  - TopologyByExample.Alpha.Branch.not_fullAt_rangeCode
+  - TopologyByExample.Alpha.Branch.generalized_tower_quotient
+  - TopologyByExample.Alpha.Branch.generalized_tower_size
+  - TopologyByExample.Alpha.OmitsIntervals.differentSelections
+  - TopologyByExample.Alpha.OmitsIntervals.unbounded
+  - TopologyByExample.Alpha.Branch.Switches
+  - TopologyByExample.Alpha.Branch.switches
+  - TopologyByExample.Alpha.Branch.endWords
+  - TopologyByExample.Alpha.Branch.avoids_finite_labels
+  - TopologyByExample.Alpha.Branch.common_array
+  - TopologyByExample.Alpha.Branch.not_fullAt_between
+  - TopologyByExample.Alpha.selects_iff_disjoint
+  - TopologyByExample.Alpha.Branch.small_of_two
+  - TopologyByExample.Alpha.Branch.small_of_pseudonormal
+  - TopologyByExample.Alpha.Branch.sparse_hull
+  - TopologyByExample.SetTheory.CohenRowTraces.Traces.obstruction
+  - TopologyByExample.SetTheory.CohenRowTraces.Traces.weak_lambda
+  - TopologyByExample.Alpha.Branch.tower_comparison
+  - TopologyByExample.SetTheory.CohenRowTraces.Traces
+  - TopologyByExample.SetTheory.CohenRowTraces.Hypothesis
+  - TopologyByExample.SetTheory.CohenRowTraces.Traces.closedCovers
+  - TopologyByExample.SetTheory.CohenRowTraces.ClosedCovers
+summary: >-
+  An interval construction answers a question on large $K$-Lusin sets and supplies a compact quotient changing one adjacent $\alpha$-gap to the next. A cofinite scale also gives a realisation criterion when each of the first two row ideals is analytic or coanalytic.
+abstract: >-
+  We give an affirmative consistency answer to a question of
+  Haberl, Szewczak and Zdomskyy about common interval partitions for
+  a $K$-Lusin family of size greater than $\aleph_1$. Our witness is
+  an $\aleph_1$-generalized tower of size $\aleph_2$ with
+  $\mathfrak b=\aleph_1$. We use cofinite scales to obtain a criterion
+  for the realisation of three ideals of sets of rows of a converging
+  array. From any such tower we construct a closed map of compact
+  Hausdorff spaces that destroys $\alpha_2$ while preserving the truth
+  values of both transversal dichotomies. The only nonsingleton fibre is
+  a convergent sequence with its limit. Two forcible hypotheses give the same values
+  throughout Cichoń's diagram. Under one we obtain the tower above.
+  Under the other every family satisfying the two interval requirements
+  has size at most $\aleph_1$.
+novelty_note: >-
+  Haberl, Szewczak and Zdomskyy asked Problem 4.1 in their paper on the Miller model. We use the cofinite scales of Szewczak and Tsaban and the generalised towers of Szewczak and Włudecka. Searches on these objects, concentrated sets, meagre unboundedness, λ-sets and branch spaces located the results on covering properties and pseudonormality cited in the paper. We found no earlier affirmative consistency answer to Problem 4.1 or comparison of the two families of compactifications at these fixed cardinal values.
+versions:
+  - version: "1.0.0"
+    date: "2027-01-01"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00133-v1.0.0.pdf"
