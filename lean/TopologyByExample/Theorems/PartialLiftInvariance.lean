@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.OrderTwoLifts
+public import Mathlib.Topology.Inseparable
 import TopologyByExample.Theorems.CWCompact1D
+import TopologyByExample.Theorems.HomologyPairs
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -62,5 +64,18 @@ theorem CWComplexes.SemilocallySimple.congr (e : X ≃ₜ Y) :
     CWComplexes.SemilocallySimple X ↔ CWComplexes.SemilocallySimple Y :=
   ⟨CWComplexes.SemilocallySimple.of_equiv e.toHomotopyEquiv.symm,
     CWComplexes.SemilocallySimple.of_equiv e.toHomotopyEquiv⟩
+
+/-- A space and its Kolmogorov quotient have isomorphic fundamental groups
+at corresponding basepoints. -/
+theorem LiftedGroups.quotient_iff : LiftedGroups (SeparationQuotient X) ↔ LiftedGroups X := by
+  obtain ⟨e⟩ := LocalHomotopy.separationEquiv X
+  exact ⟨LiftedGroups.of_equiv e, LiftedGroups.of_equiv e.symm⟩
+
+/-- The homotopy equivalence with the Kolmogorov quotient preserves
+local homotopy of parallel paths in both directions. -/
+theorem CWComplexes.SemilocallySimple.quotient_iff :
+    CWComplexes.SemilocallySimple (SeparationQuotient X) ↔ CWComplexes.SemilocallySimple X := by
+  obtain ⟨e⟩ := LocalHomotopy.separationEquiv X
+  exact ⟨CWComplexes.SemilocallySimple.of_equiv e, CWComplexes.SemilocallySimple.of_equiv e.symm⟩
 
 end TopologyByExample

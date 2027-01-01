@@ -6379,7 +6379,8 @@ groups from compact point closures and the local path condition. The
 parameter spaces of the finite relations are compact and sequential.
 
 Theorem modules `CompactPointClosures`, `LocalParallelPaths` and
-`PartialLiftInvariance` record the three properties and their invariance.
+`PartialLiftInvariance` record the three properties and show that they
+pass both ways along the Kolmogorov quotient.
 `CompactPointConsequences` applies compact point closures to closed
 specialisations, covering properties and countable compactness.
 `CountableClosedPointSeparation` separates a closed point of the
