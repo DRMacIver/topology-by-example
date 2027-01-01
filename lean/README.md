@@ -7250,9 +7250,11 @@ sequences in its complement and study self-maps of connected spaces.
   test sets. `LindelofSeparatedTails`, `LindelofChartStages` and
   `LindelofChartLimit` allow fresh charts over a closed Lindelöf subset.
   `CountableChartSupports` applies this to a countable family of maps.
-  `CompactPointSubgroups` and `CompactPointGeneration` obtain freeness of
-  countable subgroups and criteria for finite generation under compactness
-  of point closures and meta-Lindelöfness.
+  `LocalCompactCharts` gives open refinements over Lindelöf subsets using
+  closed compact neighbourhoods. `CompactPointSubgroups` and
+  `CompactPointGeneration` obtain freeness of countable subgroups and criteria
+  for finite generation under either local relative compactness or compact
+  point closures and meta-Lindelöfness.
 - `Theorems/BairePeriodicReturns` proves separability for commuting periodic
   homeomorphisms with countably many orbits.
 - `Theorems/PfaMinimalTransversals`, `PfaFilterLimits`, `PfaCoherentDispersion` and

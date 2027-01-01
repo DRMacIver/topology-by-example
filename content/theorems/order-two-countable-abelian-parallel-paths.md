@@ -5,6 +5,8 @@ hypotheses: [local-path-homotopy, dim-at-most-one, compact-point-closures, meta-
 conclusion: finitely-generated-fundamental-group
 status: lean
 lean: TopologyByExample.CWComplexes.SemilocallySimple.fg_of_compactPoints_abelian
+lean_proof: >-
+  TopologyByExample.CWComplexes.SemilocallySimple.fg_of_compactPoints_abelian h1 (.inl ⟨inferInstance, h3⟩)
 ---
 ## Statement
 

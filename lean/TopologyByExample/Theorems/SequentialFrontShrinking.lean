@@ -118,6 +118,30 @@ private theorem shrink_front {Y : Set X} (hY : IsClosed Y) (ho : ∀ i, IsOpen (
     rw [ncard_insert_of_notMem (by simp [h₁, h₂]), ncard_pair h₃] at h
     omega
 
+/-- On a closed compact set one can shrink a countable family to multiplicity
+at most two, retaining only finitely many members. -/
+theorem shrink_closed_compact (hK : IsClosed K) (hk : IsCompact K)
+    (ho : ∀ i, IsOpen (W i)) (hc : ∀ x ∈ K, ∃ i, x ∈ W i) :
+    ∃ V : ℕ → Set X, (∀ i, IsOpen (V i)) ∧ (∀ i, V i ⊆ W i) ∧
+      (∀ x ∈ K, ∃ i, x ∈ V i) ∧ ∀ x i j l, x ∈ V i → x ∈ V j → x ∈ V l →
+        i = j ∨ i = l ∨ j = l := by
+  obtain ⟨a, ha⟩ := hk.elim_finite_subcover W ho fun x hx ↦ mem_iUnion.mpr (hc x hx)
+  let k := a.sup id + 1
+  let U (i : ℕ) := if i < k then W i else ∅
+  have hu (i) : IsOpen (U i) := by unfold U; split <;> simp [ho]
+  have hsub (i) : U i ⊆ W i := by unfold U; split <;> simp
+  have hcov (x) (hx : x ∈ K) : ∃ i, x ∈ U i := by
+    obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp (ha hx)
+    have hi' : i < k := Nat.lt_succ_of_le (Finset.le_sup (f := id) hi)
+    exact ⟨i, by simpa only [U, ite_eq_left hi'] using hxi⟩
+  obtain ⟨V, hv, hs, he, hm, -⟩ := shrink_front hK hu hcov isOpen_empty
+    (k := k) (fun _ h ↦ h.elim)
+  refine ⟨V, hv, fun i ↦ (hs i).trans (hsub i), he, fun x ↦ order_two_of_sorted ?_⟩
+  intro i j l hi hj hl hij hjl
+  by_cases hjk : j < k
+  · exact hm x i j l hij hjl hjk hi hj hl
+  simpa only [U, ite_eq_right hjk, notMem_empty] using hs j hj
+
 /-- Pass to a longer finite segment and prepare a separated tail for the
 next compact image. Membership in the enlarged segment over the previous
 image is unchanged, even for indices just entering that segment. -/

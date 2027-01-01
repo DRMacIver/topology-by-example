@@ -25,7 +25,8 @@ public section
 namespace TopologyByExample.CWComplexes.SemilocallySimple
 
 variable {X : Type*} [TopologicalSpace X] [DimAtMostOneSpace X]
-  [MetaLindelofSpace X] (h : SemilocallySimple X) (hc : CompactPointClosures X)
+  (h : SemilocallySimple X)
+  (hc : (MetaLindelofSpace X ∧ CompactPointClosures X) ∨ LocallyRelativelyCompactSpace X)
 
 include h hc
 
