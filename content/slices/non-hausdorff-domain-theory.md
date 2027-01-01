@@ -32,7 +32,7 @@ properties:
 - quasi-polish
 order: 11
 sparse:
-  witnesses: certificates/non-hausdorff-domain-theory/witnesses.json
+  witnesses: certificates/non-hausdorff-domain-theory/witnesses-27.json
   conditional_recipes:
   - recipe: luzin-tagged-products
     axioms: [exists-luzin-set]

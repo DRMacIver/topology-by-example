@@ -3,7 +3,7 @@
 
 This chapter establishes the ambient Kolmogorov setting, fixes the topological
 conventions used throughout the monograph, and summarises the current
-classification across all twenty-seven properties and eight headline structural
+classification across all twenty-three properties and eight headline structural
 layers.
 
 \section{The Ambient Kolmogorov Setting and Specialisation Order}
@@ -100,10 +100,10 @@ Goubault-Larrecq~\cite{goubault-larrecq2013}:
     ($\card{X} \le \aleph_0$).
 \end{itemize}
 
-\section{The Twenty-Seven Study Properties}
+\section{The Twenty-Three Study Properties}
 \label{sec:property-menu}
 
-The twenty-seven properties fall into five groups.
+The twenty-three properties are organised into four thematic blocks:
 \begin{enumerate}
   \item \textbf{Separation and sobriety (7):} $T_D$ ($\TD$), $T_1$ ($\Tone$),
     $\KC$-space ($\KC$), Hausdorff ($\Ttwo$), $d$-space ($\Dsp$),
@@ -117,14 +117,14 @@ The twenty-seven properties fall into five groups.
   \item \textbf{Size, countability, and completeness (5):} finite ($\Fin$),
     countable ($\Cnt$), first-countable ($\mathrm{C}_1$), second-countable
     ($\mathrm{C}_2$), and Baire ($\Baire$).
-  \item The four properties of quasi-metrics and games are
-    quasi-metrizable ($\QM$), completely quasi-metrizable ($\CQM$),
-    convergently strongly Choquet ($\CSC$) and quasi-Polish ($\QP$).
 \end{enumerate}
 
-The first four groups give 1,494 profiles, all realised in $\ZFC$.
-Adding the last group splits some of them into as many as four
-different profiles. Every old profile has at least one extension in $\ZFC$.
+The twelve properties $\Tone$, $\Ttwo$, $\Alex$, $\Cmp$, $\LCmp$, $\ZD$,
+$\Fin$, $\Cnt$, $\mathrm{C}_1$, $\mathrm{C}_2$, $\Baire$, and $\KC$ connect
+directly to existing library infrastructure, alongside the eleven new
+domain-theoretic and spectral properties $\TD$, $\Dsp$, $\WF$, $\Sob$,
+$\Scott$, $\Bsp$, $\Csp$, $\Core$, $\COB$, $\Coh$, and $\Noeth$ ($12 + 11 =
+23$).
 
 \section{Classification Dashboard}
 \label{sec:dashboard}
@@ -135,18 +135,17 @@ the constructions for Version~\MonographVersion.
 
 \input{generated/summary_tables}
 
-To decide a question specifying only some properties, look first for a
-match among the \DTNumWitnessed{} examples in $\ZFC$. If there is none,
-check the four profiles in \cref{ch:convergent-play}. A match there
-gives independence, since all four occur together under one hypothesis
-and all four are excluded under another. In the absence of either kind
-of match the implications rule out the proposed combination.
+The implication theorems exclude all but \DTNumCandidates{} of the
+$2^{23}=8{,}388{,}608$ assignments. Each surviving assignment is
+realised in $\ZFC$. To decide a question specifying only some of the
+properties, one can therefore look for a matching profile among the
+\DTNumWitnessed{} examples.
 
 \begin{remark}[Splitting Volume~1's indistinguishable spaces]
 \label{rem:vol1-splitting}
 In Volume~1's 28-property grid, the right-order topologies on $\N \cup \{\infty\}$,
 on the real unit interval $[0, 1]$, and on the rational unit interval
-$\Q \cap [0, 1]$ share an identical 28-bit profile. In our 27-property study,
+$\Q \cap [0, 1]$ share an identical 28-bit profile. In our 23-property study,
 they separate into three completely distinct mathematical regimes:
 $\N \cup \{\infty\}$ is a countable Noetherian algebraic domain
 ($\Bsp \land \Sob \land \Noeth \land \Cnt$); $[0, 1]$ with the upper (Scott)

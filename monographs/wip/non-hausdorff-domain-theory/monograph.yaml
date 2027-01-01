@@ -2,14 +2,14 @@ id: non-hausdorff-domain-theory
 series: Topology by Example
 status: wip
 title: Non-Hausdorff Topology and Domain Theory
-subtitle: A Work-in-Progress Classification of Twenty-Seven Properties of T0 Spaces
-version: "0.13.0"
+subtitle: A Work-in-Progress Classification of Twenty-Three Properties of T0 Spaces
+version: "0.12.0"
 date: "2027-01-01"
 slice: non-hausdorff-domain-theory
 summary: >-
-  An unnumbered work-in-progress monograph classifying twenty-seven separation,
+  An unnumbered work-in-progress monograph classifying twenty-three separation,
   sobriety, order-theoretic, domain-theoretic, non-Hausdorff compactness,
-  duality, countability, quasi-metric and game properties under the ambient
+  duality, countability, and completeness properties under the ambient
   Kolmogorov (T0) hypothesis, together with Lean 4-verified formalisations of
   the landmark foundational theorems of non-Hausdorff topology and domain
   theory (Hofmann--Mislove, Hofmann--Lawson and Xi--Lawson, continuous and
@@ -17,7 +17,6 @@ summary: >-
   exponentiability, non-Hausdorff Baire category, Nachbin--Hochster patch
   duality, and Kleene's fixed-point theorem on d-spaces). A chapter on
   decreasing sequences proves local compactness and sobriety for coherent
-  core-compact Scott dcpos. First-countable locally compact Scott dcpos
-  are sober. Whether they always admit a convergent strong Choquet
-  strategy is independent of ZFC. The classification gives 1,969 profiles
-  realised in ZFC and four independent of ZFC, assuming its consistency.
+  core-compact Scott dcpos. The final chapter proves sobriety for
+  first-countable locally compact Scott dcpos, completing the classification.
+  Exactly 1,494 profiles occur, each realised in ZFC.

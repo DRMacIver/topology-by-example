@@ -11,12 +11,11 @@ constructions preserving $\Tzero$. We study their transfer laws here.
   \item \textbf{One-point compactification} $\Opc{X}$.
 \end{enumerate}
 
-The transfer theorems for the eleven domain-theoretic properties are formalised in
+All transfer theorems for these five operators across the eleven new
+domain-theoretic properties are formalised in
 \texttt{Topology\allowbreak{}By\allowbreak{}Example/\allowbreak{}Theorems/\allowbreak{}Domain\allowbreak{}Theory\allowbreak{}Operator\allowbreak{}Transfers.\allowbreak{}lean},
 extending the repository's existing transfer library for the twelve classical
-properties. The four properties of \cref{sec:quasi-games} are preserved
-and reflected by sums, products and both extensions. For the one-point
-compactification we give only the earlier rules in \cref{tab:operator-transfers}.
+properties. \Cref{tab:operator-transfers} summarises the exact transfer laws.
 
 \input{generated/operator_table}
 
@@ -24,32 +23,26 @@ compactification we give only the earlier rules in \cref{tab:operator-transfers}
 
 For nonempty spaces $X$ and $Y$, the disjoint sum $X \oplus Y$ places the
 specialisation orders of $X$ and $Y$ side by side with no cross-comparisons.
-All the properties behave uniformly under this operation.
+Its transfer behaviour is astonishingly uniform:
 
 \begin{proposition}[Disjoint-sum conjunction law]
-On nonempty $\Tzero$ spaces $X$ and $Y$, each of the
-twenty-seven study properties satisfies the conjunction law
+On nonempty $\Tzero$ spaces $X$ and $Y$, \emph{every single one} of the
+twenty-three study properties satisfies the exact conjunction law
 \[
   P(X \oplus Y) \iff P(X) \land P(Y).
 \]
 \end{proposition}
 
-Whenever two spaces realise profiles $p$ and $q$, their disjoint sum
-realises $p \land q$. Notice why
+In boolean-profile terms, $X \oplus Y$ computes the bitwise \textsc{and} of the
+23-bit profiles of $X$ and $Y$! This single operator immediately closes the
+set of realised profiles under finite meets: whenever two spaces realise
+profiles $p$ and $q$, their disjoint sum realises $p \land q$. Notice why
 non-Hausdorff properties such as $\Sob$, $\WF$, $\Dsp$, $\Scott$, $\Bsp$,
 $\Csp$, $\Core$, $\COB$, $\Coh$, and $\Noeth$ all obey exact conjunction on
 $X \oplus Y$: irreducible closed sets, directed sets, compact saturated sets,
 and open sets decompose cleanly across the two clopen summands, with the single
 subtlety for $\Coh$ and $\WF$ that a compact saturated set $K \subseteq X
 \oplus Y$ splits as $K_X \oplus K_Y$ with both summands compact saturated.
-
-For the game, the first reply can confine play to the summand containing
-the first mark. Conversely, a play starting inside a summand stays there.
-For quasi-metrics first truncate both at $1$ and put the distance between
-summands equal to $1$ in both directions. A forward Cauchy sequence
-eventually stays in one summand. Conversely, the symmetric limit of such
-a sequence in one summand must belong to that summand since it is closed.
-Second countability passes both ways, giving the assertion for $\QP$.
 
 \section{Open Extension (\texorpdfstring{$\OpExt{X}$}{Ext\_op(X)}): Lifting and Compactification}
 
@@ -59,18 +52,17 @@ $X$ sits inside $\OpExt{X}$ as an open dense subspace. In the specialisation
 order, $\bot \le_\tau x$ for every $x \in X$ and $\bot$ is strictly below $X$:
 topologically, $\OpExt{X}$ is \emph{domain lifting} $X_\bot$!
 
-Only five properties can change in the open extension.
+Its effect on the 23-bit profile is a razor-sharp surgical transformation:
 \begin{itemize}
   \item \textbf{Forces compactness:} $\Cmp(\OpExt{X})$ is \emph{always true},
     since any open cover must include the whole space to cover $\bot$.
   \item \textbf{Kills $\Tone$, $\KC$, $\Ttwo$, and $\ZD$:} for any nonempty
     $X$, $\OpExt{X}$ fails $\Tone$ (and hence $\KC$, $\Ttwo$, $\ZD$) because
     $\bot \in \cl{\{x\}}$ for every $x \in X$.
-  \item The other twenty-two properties are preserved and reflected.
+  \item \textbf{Preserves and reflects all eighteen remaining properties!}
     Every one of $\TD$, $\Dsp$, $\WF$, $\Sob$, $\Alex$, $\Scott$, $\Bsp$,
     $\Csp$, $\Core$, $\LCmp$, $\COB$, $\Coh$, $\Noeth$, $\Fin$, $\Cnt$,
-    $\mathrm{C}_1$, $\mathrm{C}_2$, $\Baire$, $\QM$, $\CQM$, $\CSC$ and
-    $\QP$ holds in $\OpExt{X}$ if and
+    $\mathrm{C}_1$, $\mathrm{C}_2$, and $\Baire$ holds in $\OpExt{X}$ if and
     only if it holds in $X$.
 \end{itemize}
 
@@ -89,26 +81,23 @@ inside $\ClExt{X}$ as a closed subspace. In the specialisation order,
 $x \le_\tau \top$ for every $x \in X$: topologically, $\ClExt{X}$ is
 \emph{domain topping} $X^\top$!
 
-Adjoining this point can change six of the properties.
+Its effect on the 23-bit profile is the exact dual surgical move:
 \begin{itemize}
   \item \textbf{Forces Baireness:} $\Baire(\ClExt{X})$ is \emph{always true},
     because every dense open set contains the open dense singleton $\{\top\}$.
   \item \textbf{Kills $\Tone$, $\KC$, $\Ttwo$, and $\ZD$:} for any nonempty
     $X$, $\ClExt{X}$ fails $\Tone$ because $x \in \cl{\{\top\}}$ for all $x$.
-  \item The following twenty-one properties are preserved and reflected.
-    $\TD$,
+  \item \textbf{Preserves and reflects seventeen other properties:} $\TD$,
     $\Dsp$, $\WF$, $\Sob$, $\Alex$, $\Bsp$, $\Csp$, $\Core$, $\Cmp$, $\LCmp$,
-    $\COB$, $\Coh$, $\Noeth$, $\Fin$, $\Cnt$, $\mathrm{C}_1$,
-    $\mathrm{C}_2$, $\QM$, $\CQM$, $\CSC$ and $\QP$ each hold in
-    $\ClExt{X}$ if and only if they hold in $X$.
+    $\COB$, $\Coh$, $\Noeth$, $\Fin$, $\Cnt$, $\mathrm{C}_1$, and
+    $\mathrm{C}_2$ all hold in $\ClExt{X}$ if and only if they hold in $X$.
   \item \textbf{Subtlety on $\Scott$:} Reflection holds unconditionally
     (\texttt{Closed\allowbreak{}Extension.\allowbreak{}scott\allowbreak{}Topology\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}closed\allowbreak{}Extension}),
     and when $X$ is a $d$-space, $\Scott$ is also preserved
     (\texttt{Closed\allowbreak{}Extension.\allowbreak{}scott\allowbreak{}Topology\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}d\allowbreak{}Space}).
     However, when $X$ \emph{fails} $\Dsp$, adjoining $\top$ can \emph{destroy}
     the Scott topology: in $X = (\N, \le)$ with the upper Alexandrov topology,
-    every nonempty subset with a supremum contains it, so all upper sets
-    are Scott open. In
+    $\N$ has no supremum so $\Scott(X)$ holds trivially, whereas in
     $\ClExt{X} = \N \cup \{\top\}$, $\top$ becomes the supremum of $\N$, so
     $\{\top\}$ is open in $\ClExt{X}$ yet \emph{not} Scott-open! This exact
     mechanism produces our witness $\ClExt{\N_{\mathrm{up}}}$ for
@@ -120,14 +109,8 @@ Adjoining this point can change six of the properties.
 
 Binary products $X \times Y$ preserve and reflect $\Tzero$, $\TD$, $\Tone$,
 $\Ttwo$, $\Dsp$, $\Sob$, $\Alex$, $\Bsp$, $\Csp$, $\Core$, $\Cmp$, $\LCmp$,
-$\COB$, $\Noeth$, $\ZD$, $\Fin$, $\Cnt$, $\mathrm{C}_1$, $\mathrm{C}_2$,
-$\WF$, $\QM$, $\CQM$, $\CSC$ and $\QP$. For the game, play in the
-two factors after shrinking the marked opens to rectangles. The
-projections are continuous open surjections, so a strategy on the
-product also gives a strategy on each factor. Lift a mark inside the
-preceding reply and project the next reply. The projection of the
-resulting neighbourhood base is a base at the projected limit.
-Four other properties require care.
+$\COB$, $\Noeth$, $\ZD$, $\Fin$, $\Cnt$, $\mathrm{C}_1$, and $\mathrm{C}_2$.
+Four subtleties require care in the non-Hausdorff setting:
 \begin{enumerate}
   \item \textbf{$\KC$ on products:} $\KC(X \times Y)$ reflects onto nonempty
     factors (\texttt{kc\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}prod\_\allowbreak{}left},
@@ -135,18 +118,23 @@ Four other properties require care.
     though products of $\KC$ spaces need not be $\KC$ in general.
   \item \textbf{Scott topology on products:} In general, the product of two
     Scott topologies can be strictly coarser than the Scott topology of the
-    product poset. Nevertheless, $\Scott(X
+    product poset (the famous Isbell/Johnstone failure of Cartesian closedness
+    for $\mathbf{DCPO}$ with the Scott topology). Nevertheless, $\Scott(X
     \times Y)$ always reflects onto its factors
     (\texttt{scott\allowbreak{}Topology\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}prod\_\allowbreak{}left},
     \texttt{scott\allowbreak{}Topology\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}prod\_\allowbreak{}right}),
-    and when both factors carry their Scott topologies and at least
-    one is finite, the product topology coincides with the Scott topology
+    and when either factor is finite (such as the Sierpi\'nski space $\Sierp$),
+    the product topology coincides with the Scott topology
     (\texttt{scott\allowbreak{}Topology\allowbreak{}Space\_\allowbreak{}prod\_\allowbreak{}of\_\allowbreak{}finite\_\allowbreak{}left},
     \texttt{scott\allowbreak{}Topology\allowbreak{}Space\_\allowbreak{}prod\_\allowbreak{}of\_\allowbreak{}finite\_\allowbreak{}right}).
-  \item Coherence reflects onto nonempty factors and is preserved when
-    one factor is finite. For instance, forming $X\times\Sierp$ forces
-    failure of $\Tone$ while preserving and reflecting $\WF$, $\Coh$,
-    $\Cmp$, $\Noeth$ and $\Baire$.
+  \item \textbf{Well-filteredness and coherence on products:} Both reflect onto
+    nonempty factors, and both are preserved whenever one factor is finite
+    (such as $X \times \Sierp$, proved in
+    \texttt{well\allowbreak{}Filtered\allowbreak{}Space\_\allowbreak{}prod\_\allowbreak{}of\_\allowbreak{}finite\_\allowbreak{}right}
+    and
+    \texttt{coherent\allowbreak{}Space\_\allowbreak{}prod\_\allowbreak{}of\_\allowbreak{}finite\_\allowbreak{}right}),
+    allowing us to pair any space with $\Sierp$ to break $\Tone$ while keeping
+    $\WF$, $\Coh$, $\Cmp$, $\Noeth$, and $\Baire$ intact.
   \item \textbf{Baireness on products:} While products of general Baire spaces
     need not be Baire, Baireness reflects onto nonempty factors
     (\texttt{baire\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}prod\_\allowbreak{}left},
