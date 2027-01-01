@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.RowBounds.CCC
-public import TopologyByExample.Forcing.RowBounds.Closure
+public import TopologyByExample.Forcing.RowBounds.Robust
 public import TopologyByExample.Forcing.Preservation.NiceNames
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
@@ -106,10 +106,10 @@ structure ClosedRow (S : System V) (F i M : ZFSet.{u}) : Prop where
   closed : ∀ n ∈ ZFSet.omega, ∀ A ∈ finSubsetsIn V M,
     ∀ s ∈ aleph2In V, uses F (ZFSet.pair n A) s → s ∈ M
 
-theorem Codes.exists_closed (h : S.Codes F) (hex : ExactIn V (aleph2In V) S.e) :
+theorem Codes.exists_closed (h : S.Codes F) (hex : Robust V S.e) :
     ∃ i M, S.ClosedRow F i M := by
   have hF := h.mem
-  obtain ⟨i, hi, M, hm, hsub, hb, hf, hl, hc⟩ := closed_index hex (uses F)
+  obtain ⟨i, hi, M, hm, hsub, hb, hf, hl, hc⟩ := hex (uses F)
     (by unfold uses supp; zfdef) (fun _ ht ↦ h.countable ht)
   exact ⟨i, M, hi, hm, hsub, hb, hf, hl, hc⟩
 

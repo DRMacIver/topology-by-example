@@ -78,7 +78,7 @@ theorem ClosedRow.succeeds (h : S.ClosedRow F i M) (hG : IsGeneric S.poset G)
 
 /-- The generic upper bounds work against all functions in the extension. -/
 theorem bounds (N : CTM.{u}) (S : System N.carrier)
-    (hex : ExactIn N.carrier (aleph2In N.carrier) S.e)
+    (hex : Robust N.carrier S.e)
     (hb : ∀ j ∈ ZFSet.omega, apply b j = j) (hG : IsGeneric S.poset G) :
     let W := (N.extend S.poset hG).carrier
     let κ := aleph2In N.carrier
