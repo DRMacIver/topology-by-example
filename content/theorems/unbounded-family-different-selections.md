@@ -9,8 +9,8 @@ lean: TopologyByExample.Alpha.TransversalScale.exists_small_family
 There is an [unbounded](bounding-dominating-splitting-numbers.md) family
 $S\subseteq\mathbb N^{\mathbb N}$ of strictly increasing functions with
 $|S|\le\mathfrak b$ such that, for every sequence of infinite sets
-$M_n\subseteq\mathbb N$, one can choose $m(n)\in M_n$ with
-$m(n)\ne f(n)$ for all sufficiently large $n$ for each $f\in S$.
+$M_n\subseteq\mathbb N$, one can choose $m(n)\in M_n$ so that for each
+$f\in S$ the set $\{n\mid m(n)=f(n)\}$ is finite.
 
 ## Proof
 
