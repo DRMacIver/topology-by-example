@@ -275,4 +275,14 @@ def OptimalRowIdealsBelowContinuum : Prop :=
       ∃ (X : Type) (_ : TopologicalSpace X) (x : X),
         Alpha.Triple.Ground x ∧ Alpha.Triple.Optimal x B H T
 
+/-- TBE-J-00132. Can one consistently have universal optimal realisation
+with 𝔭 < 𝔠 and require a strongly Fréchet–Urysohn countable power
+whenever the hit ideal is tall? -/
+def OptimalRowPowersBelowContinuum : Prop :=
+  CardinalCharacteristics.pseudoIntersectionNumber < 𝔠 ∧
+    ∀ B H T : Set (Set ℕ), Alpha.Triple.Nested B H T →
+      ∃ (X : Type) (_ : TopologicalSpace X) (x : X),
+        Alpha.Triple.Ground x ∧ Alpha.Triple.Optimal x B H T ∧
+          (TallIdeal.Tall T → StronglyFrechetUrysohn (ℕ → X))
+
 end TopologyByExample.OpenProblems.JournalFollowUps

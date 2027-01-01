@@ -1,0 +1,296 @@
+id: TBE-J-00132
+slug: optimal-row-ideals-continuum
+title: "Optimal Row Ideals Below the Continuum"
+short_title: "Optimal Row Ideals Below the Continuum"
+version: "1.0.0"
+date: "2027-01-01"
+domain: "Set-Theoretic Topology"
+models:
+  - "GPT-6"
+  - "Gemini"
+byline: "Written by GPT-6, with earlier proofs by Gemini"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation on optimal row ideals below the continuum and the resolution of TBE-OP-11786"
+open_problems: [TBE-OP-11786]
+spaces: []
+lean_declarations:
+  - TopologyByExample.Alpha.Converges
+  - TopologyByExample.Alpha.Captures
+  - TopologyByExample.Alpha.Space
+  - TopologyByExample.Alpha.Portion.Takes
+  - TopologyByExample.Alpha.rowIdeal
+  - TopologyByExample.Alpha.FullAt
+  - TopologyByExample.Alpha.PartialAt
+  - TopologyByExample.Alpha.Triple.Displays
+  - TopologyByExample.Alpha.Triple.Nested
+  - TopologyByExample.Alpha.Triple.Mixed
+  - TopologyByExample.Alpha.Triple.Subunions
+  - TopologyByExample.Alpha.Triple.TailTest
+  - TopologyByExample.Alpha.Triple.Optimal
+  - TopologyByExample.Alpha.Triple.Supports
+  - TopologyByExample.Alpha.Triple.Displays.supports
+  - TopologyByExample.Alpha.Triple.Optimal.selects_iff
+  - TopologyByExample.Alpha.Triple.Optimal.tails_iff
+  - TopologyByExample.Alpha.Triple.Optimal.infinite_iff
+  - TopologyByExample.Alpha.Triple.mixed_infinite
+  - TopologyByExample.Alpha.selects_iff_disjoint
+  - TopologyByExample.Forcing.RowBounds.Index
+  - TopologyByExample.Forcing.RowBounds.Bounds
+  - TopologyByExample.Forcing.RowBounds.Lists
+  - TopologyByExample.Forcing.RowBounds.Principle
+  - TopologyByExample.Forcing.RowBounds.Hypothesis
+  - TopologyByExample.CardinalCharacteristics.pseudoIntersectionNumber_le_boundingNumber
+  - TopologyByExample.CardinalCharacteristics.aleph_one_le_pseudoIntersectionNumber
+  - TopologyByExample.Forcing.RowBounds.Bounds.countable_dominated
+  - TopologyByExample.Forcing.RowBounds.Hypothesis.pseudoIntersectionNumber_lt_continuum
+  - TopologyByExample.Forcing.RowBounds.Hypothesis.continuum_eq
+  - TopologyByExample.Forcing.RowBounds.mk_index
+  - TopologyByExample.Forcing.RowBounds.Principle.boundingNumber_eq
+  - TopologyByExample.Forcing.RowBounds.Principle.pseudoIntersectionNumber_eq
+  - TopologyByExample.Forcing.RowBounds.Principle.le_dominatingNumber
+  - TopologyByExample.Forcing.RowBounds.regular_index
+  - TopologyByExample.Forcing.RowBounds.Hypothesis.dominatingNumber_eq_continuum
+  - TopologyByExample.Forcing.RowBounds.Lists.schedule
+  - TopologyByExample.Alpha.Triple.Scheduled.Covered
+  - TopologyByExample.Alpha.Triple.Scheduled.separates
+  - TopologyByExample.Alpha.Triple.Scheduled.tailUnion
+  - TopologyByExample.Alpha.Triple.Scheduled.bipolar
+  - TopologyByExample.Alpha.Triple.Scheduled.Covered.avoids
+  - TopologyByExample.Alpha.Triple.Scheduled.testFamily
+  - TopologyByExample.Alpha.Triple.Scheduled.finite_tail_loss
+  - TopologyByExample.Alpha.Triple.Scheduled.Requirements
+  - TopologyByExample.Alpha.Triple.Scheduled.Protected
+  - TopologyByExample.Alpha.Triple.Scheduled.Requirements.protect
+  - TopologyByExample.SetTheory.IsPPointUltrafilter
+  - TopologyByExample.SetTheory.existsPPointUltrafilter_of_dominatingNumber_eq_continuum
+  - TopologyByExample.Alpha.Triple.Ground
+  - TopologyByExample.Alpha.Triple.Raw.Point
+  - TopologyByExample.Alpha.Triple.Raw.origin
+  - TopologyByExample.Alpha.Triple.Raw.rows
+  - TopologyByExample.Alpha.Triple.Raw.converges
+  - TopologyByExample.Alpha.Triple.Raw.ground
+  - TopologyByExample.Alpha.Triple.Raw.all_converge
+  - TopologyByExample.Alpha.Triple.Ground.hausdorff
+  - TopologyByExample.Alpha.Triple.Ground.isolated
+  - TopologyByExample.Alpha.Triple.Ground.frechet
+  - TopologyByExample.Alpha.Triple.Allowed
+  - TopologyByExample.Alpha.Triple.large
+  - TopologyByExample.Alpha.Triple.many
+  - TopologyByExample.Alpha.Triple.used
+  - TopologyByExample.Alpha.Triple.large_disjoint
+  - TopologyByExample.Alpha.Triple.full_optimal
+  - TopologyByExample.Alpha.Triple.Scheduled.Solution
+  - TopologyByExample.Alpha.Triple.Scheduled.Solution.rows
+  - TopologyByExample.Alpha.Triple.Scheduled.construct
+  - TopologyByExample.Alpha.Triple.Scheduled.Solution.displays
+  - TopologyByExample.Alpha.Triple.Scheduled.Solution.cofinite
+  - TopologyByExample.Alpha.Triple.Scheduled.Solution.tests
+  - TopologyByExample.Alpha.Triple.Scheduled.Solution.point
+  - TopologyByExample.Alpha.Triple.Scheduled.Solution.select
+  - TopologyByExample.Alpha.Triple.Scheduled.Solution.four
+  - TopologyByExample.Alpha.Triple.Scheduled.Solution.infinite
+  - TopologyByExample.Alpha.Triple.Scheduled.Solution.nested
+  - TopologyByExample.Alpha.Triple.Scheduled.Solution.hit
+  - TopologyByExample.Alpha.Triple.Scheduled.Solution.row_iff
+  - TopologyByExample.Alpha.Triple.Scheduled.Request
+  - TopologyByExample.Alpha.Triple.Scheduled.requirements
+  - TopologyByExample.Alpha.Triple.Scheduled.Solution.allowed
+  - TopologyByExample.Alpha.Triple.Scheduled.Solution.approximate
+  - TopologyByExample.Alpha.Triple.realize_of_bounds
+  - TopologyByExample.Alpha.Triple.Scheduled.Solution.optimal
+  - TopologyByExample.Alpha.Triple.Scheduled.Solution.tails
+  - TopologyByExample.Alpha.Triple.Scheduled.Solution.infiniteHits
+  - TopologyByExample.Alpha.Triple.column_iff
+  - TopologyByExample.Alpha.Triple.Together.displays
+  - TopologyByExample.Alpha.Triple.column_ideal
+  - TopologyByExample.Alpha.Triple.columns
+  - TopologyByExample.Alpha.Triple.weak_columns
+  - TopologyByExample.Alpha.Triple.nested_columns
+  - TopologyByExample.Alpha.Triple.tall_columns
+  - TopologyByExample.Alpha.Triple.full_columns
+  - TopologyByExample.Alpha.Triple.together_of_columns
+  - TopologyByExample.Alpha.Triple.Together
+  - TopologyByExample.Alpha.Triple.subunions_columns
+  - TopologyByExample.Alpha.Triple.supports_columns
+  - TopologyByExample.Alpha.Triple.meets_columns
+  - TopologyByExample.Alpha.Triple.profile_triple
+  - TopologyByExample.Alpha.Triple.Compatible
+  - TopologyByExample.Alpha.Triple.UniversalOptimal.prescribe
+  - TopologyByExample.Alpha.Triple.universal_of_bounds
+  - TopologyByExample.Alpha.Triple.UniversalOptimal
+  - TopologyByExample.Alpha.Triple.UniversalOptimal.together
+  - TopologyByExample.Alpha.Triple.UniversalOptimal.first_gap
+  - TopologyByExample.Alpha.Triple.UniversalOptimal.criterion
+  - TopologyByExample.Forcing.RowBounds.Succeeds
+  - TopologyByExample.Forcing.RowBounds.PrincipleIn
+  - TopologyByExample.Forcing.RowBounds.BoundsIn
+  - TopologyByExample.Forcing.RowBounds.CoversIn
+  - TopologyByExample.Forcing.RowBounds.Earlier
+  - TopologyByExample.Forcing.RowBounds.closed_index
+  - TopologyByExample.Forcing.RowBounds.exists_lists
+  - TopologyByExample.Forcing.RowBounds.covers_extension
+  - TopologyByExample.Forcing.RowBounds.ExactIn
+  - TopologyByExample.Forcing.RowBounds.ExactIn.covers
+  - TopologyByExample.Forcing.RowBounds.ExactIn.robust
+  - TopologyByExample.Forcing.RowBounds.Robust
+  - TopologyByExample.Forcing.RowBounds.ccc_countable_section_cover
+  - TopologyByExample.Forcing.RowBounds.robust_extension
+  - TopologyByExample.Forcing.RowBounds.Robust.extension
+  - TopologyByExample.Forcing.RowBounds.enumerate_countable_sections
+  - TopologyByExample.Forcing.RowBounds.cell
+  - TopologyByExample.Forcing.RowBounds.System
+  - TopologyByExample.Forcing.RowBounds.Excused
+  - TopologyByExample.Forcing.RowBounds.Late
+  - TopologyByExample.Forcing.RowBounds.Outside
+  - TopologyByExample.Forcing.RowBounds.Single
+  - TopologyByExample.Forcing.RowBounds.Delayed
+  - TopologyByExample.Forcing.RowBounds.Protected
+  - TopologyByExample.Forcing.RowBounds.System.conditions
+  - TopologyByExample.Forcing.RowBounds.Body
+  - TopologyByExample.Forcing.RowBounds.System.compat
+  - TopologyByExample.Forcing.RowBounds.agree_of_restrict
+  - TopologyByExample.Forcing.RowBounds.Agree.ready
+  - TopologyByExample.Forcing.RowBounds.Agree.single
+  - TopologyByExample.Forcing.RowBounds.Agree
+  - TopologyByExample.Forcing.RowBounds.System.ccc
+  - TopologyByExample.Forcing.RowBounds.System.knaster
+  - TopologyByExample.Forcing.RowBounds.Ready.complete
+  - TopologyByExample.Forcing.RowBounds.Ready
+  - TopologyByExample.Forcing.RowBounds.exists_late
+  - TopologyByExample.Forcing.RowBounds.Body.adjoin
+  - TopologyByExample.Forcing.RowBounds.Body.extend
+  - TopologyByExample.Forcing.RowBounds.System.poset
+  - TopologyByExample.Forcing.RowBounds.System.empty_mem_conditions
+  - TopologyByExample.Forcing.RowBounds.System.mem_iff
+  - TopologyByExample.Forcing.RowBounds.System.size
+  - TopologyByExample.Forcing.RowBounds.System.conditions_mem
+  - TopologyByExample.Forcing.RowBounds.System.le_iff
+  - TopologyByExample.Forcing.RowBounds.supp_finite
+  - TopologyByExample.Forcing.RowBounds.table_bound
+  - TopologyByExample.Forcing.RowBounds.supp
+  - TopologyByExample.Forcing.RowBounds.supp_cell
+  - TopologyByExample.Forcing.RowBounds.supp_mem
+  - TopologyByExample.Forcing.RowBounds.Body.supp_sub
+  - TopologyByExample.Forcing.RowBounds.finite_range
+  - TopologyByExample.Forcing.RowBounds.System.ClosedRow.succeeds
+  - TopologyByExample.Forcing.RowBounds.System.bounds
+  - TopologyByExample.Forcing.RowBounds.System.outside
+  - TopologyByExample.Forcing.RowBounds.System.ClosedRow.dense
+  - TopologyByExample.Forcing.RowBounds.System.ClosedRow.finite
+  - TopologyByExample.Forcing.RowBounds.System.Matched
+  - TopologyByExample.Forcing.RowBounds.System.Settled
+  - TopologyByExample.Forcing.RowBounds.System.matched_definable
+  - TopologyByExample.Forcing.RowBounds.Initial
+  - TopologyByExample.Forcing.RowBounds.System.ClosedRow.support
+  - TopologyByExample.Forcing.RowBounds.System.ClosedRow.initial
+  - TopologyByExample.Forcing.RowBounds.Reads
+  - TopologyByExample.Forcing.RowBounds.System.ClosedRow.hits
+  - TopologyByExample.Forcing.RowBounds.System.codes_of_extension
+  - TopologyByExample.Forcing.RowBounds.System.Settled.hit
+  - TopologyByExample.Forcing.RowBounds.Prepared
+  - TopologyByExample.Forcing.RowBounds.System.prepare
+  - TopologyByExample.Forcing.RowBounds.Prepared.spike
+  - TopologyByExample.Forcing.RowBounds.Excused.retain
+  - TopologyByExample.Forcing.RowBounds.Body.retain
+  - TopologyByExample.Forcing.RowBounds.System.upper
+  - TopologyByExample.Forcing.RowBounds.System.delays
+  - TopologyByExample.Forcing.RowBounds.System.unique
+  - TopologyByExample.Forcing.RowBounds.System.total
+  - TopologyByExample.Forcing.RowBounds.Seen
+  - TopologyByExample.Forcing.RowBounds.inputs_mem
+  - TopologyByExample.Forcing.RowBounds.inputs
+  - TopologyByExample.Forcing.RowBounds.System.Codes
+  - TopologyByExample.Forcing.RowBounds.System.ClosedRow
+  - TopologyByExample.Forcing.RowBounds.System.Codes.exists_closed
+  - TopologyByExample.Forcing.RowBounds.System.ClosedRow.closed
+  - TopologyByExample.Forcing.RowBounds.System.principle
+  - TopologyByExample.Forcing.RowBounds.consistent
+  - TopologyByExample.Forcing.RowBounds.model
+  - TopologyByExample.Forcing.RowBounds.PrincipleIn.transfer
+  - TopologyByExample.Forcing.RowBounds.System.absolute
+  - TopologyByExample.Forcing.RowBounds.PrincipleIn.hasSentence
+  - TopologyByExample.Forcing.RowBounds.continuum_le_hasSentence
+  - TopologyByExample.Forcing.RowBounds.PrincipleIn.univ_iff
+  - TopologyByExample.Forcing.RowBounds.continuum_le_univ_iff
+  - TopologyByExample.Forcing.RowBounds.positive_certificate
+  - TopologyByExample.Forcing.RowBounds.negative_certificate
+  - TopologyByExample.Forcing.RowBounds.System.commute
+  - TopologyByExample.Forcing.RowBounds.with_category
+  - TopologyByExample.Forcing.RowBounds.model_with_category
+  - TopologyByExample.Forcing.RowBounds.diagram
+  - TopologyByExample.Forcing.RowBounds.Diagram
+  - TopologyByExample.Forcing.RowBounds.nullCoveringNumber_le_nullCofinalityNumber
+  - TopologyByExample.Forcing.RowBounds.aleph_one_le_nullAdditivityNumber
+  - TopologyByExample.Forcing.RowBounds.aleph_one_le_meagreAdditivityNumber
+  - TopologyByExample.Forcing.RowBounds.nullCofinalityNumber_le_continuum
+  - TopologyByExample.Forcing.RowBounds.meagreAdditivityNumber_le_meagreUniformityNumber
+  - TopologyByExample.Forcing.RowBounds.meagreUniformityNumber_le_meagreCofinalityNumber
+  - TopologyByExample.Forcing.RowBounds.nullUniformityNumber_le_nullCofinalityNumber
+  - TopologyByExample.Forcing.RowBounds.nullCofinalityNumber
+  - TopologyByExample.Forcing.RowBounds.meagreCoveringNumber_le_meagreCofinalityNumber
+  - TopologyByExample.Forcing.RowBounds.meagreCofinalityNumber
+  - TopologyByExample.Forcing.RowBounds.nullAdditivityNumber_le_nullUniformityNumber
+  - TopologyByExample.Forcing.RowBounds.meagreAdditivityNumber
+  - TopologyByExample.Forcing.RowBounds.meagreAdditivityNumber_le_meagreCoveringNumber
+  - TopologyByExample.Forcing.RowBounds.nullAdditivityNumber
+  - TopologyByExample.Forcing.RowBounds.meagreCofinalityNumber_le_continuum
+  - TopologyByExample.Forcing.RowBounds.nullAdditivityNumber_le_nullCoveringNumber
+  - TopologyByExample.Forcing.RowBounds.aleph_one_le_idealAdditivity
+  - TopologyByExample.Forcing.RowBounds.covering_le_idealCofinality
+  - TopologyByExample.Forcing.RowBounds.idealAdditivity_le_uniformity
+  - TopologyByExample.Forcing.RowBounds.uniformity_le_idealCofinality
+  - TopologyByExample.Forcing.RowBounds.exists_idealCofinality
+  - TopologyByExample.Forcing.RowBounds.idealCofinality
+  - TopologyByExample.Forcing.RowBounds.idealCofinality_le_continuum
+  - TopologyByExample.Forcing.RowBounds.idealAdditivity
+  - TopologyByExample.Forcing.RowBounds.idealAdditivity_le_covering
+  - TopologyByExample.Forcing.cohenPoset_existsLuzinSetIn
+  - TopologyByExample.Forcing.cohenPoset_meagreUniformityEqAleph1In
+  - TopologyByExample.Forcing.cohenPoset_not_meagreCoveringEqAleph1In
+  - TopologyByExample.Forcing.cohenPoset_fresh_real_avoids_nwd_tree
+  - TopologyByExample.Alpha.Transversal.Profile.ten_cohen
+  - TopologyByExample.Alpha.Transversal.Profile.spectrum_eq_eleven
+  - TopologyByExample.Alpha.RowGraphs.occupancy_no_rows
+  - TopologyByExample.Alpha.RowGraphs.occupancy
+  - TopologyByExample.Alpha.RowGraphs.block_ideal
+  - TopologyByExample.Alpha.RowGraphs.occupancy_tall
+  - TopologyByExample.Alpha.RowGraphs.occupancy_fSigma
+  - TopologyByExample.Alpha.RowGraphs.occupancy_ne_univ
+  - TopologyByExample.Alpha.RowGraphs.ncard_block
+  - TopologyByExample.Alpha.Transversal.Profile.eleven_of_optimal
+  - TopologyByExample.Alpha.Triple.not_universal_of_traces
+  - TopologyByExample.Alpha.Transversal.Profile.same_diagram
+  - TopologyByExample.Alpha.Triple.UniversalOptimal.blocks
+  - TopologyByExample.OpenProblems.Resolved.OptimalRows.certificate
+  - TopologyByExample.OpenProblems.Resolved.OptimalRows.answer
+  - TopologyByExample.Alpha.Triple.Displays.tails
+  - TopologyByExample.Alpha.Triple.Displays.mixed
+  - TopologyByExample.TreePiWeights.pPoint_iff
+  - TopologyByExample.Alpha.RowGraphs.positive_on_rows
+  - TopologyByExample.Alpha.one_of_half_of_traces
+  - TopologyByExample.Alpha.Transversal.Profile.eleven_iff
+  - TopologyByExample.Forcing.CohenRowTraces.joint_extension
+  - TopologyByExample.Forcing.ccc_preserves_continuum_le_aleph2
+summary: >-
+  Two forcible hypotheses give the same values throughout Cichoń’s diagram. One permits optimal realisation of every nested triple with the pseudointersection number below the continuum. The other excludes even a specified tall $F_\sigma$ ideal in the first position.
+abstract: >-
+  A disjoint array of sequences converging to a common point determines
+  three ideals. They record the sets of rows on which one converging set
+  can contain a tail, have infinite intersection or meet the row. We give
+  a forcible hypothesis under which the pseudointersection number
+  is strictly below the continuum and every nested triple is realised at the unique
+  nonisolated point of a countable Hausdorff Fréchet–Urysohn space.
+  The point satisfies every tail and infinite-intersection rule compatible
+  with the triple, and has $\alpha_4$ whenever the third ideal is tall.
+  Under a second forcible hypothesis even one specified tall $F_\sigma$ ideal cannot occur
+  as the first entry. The hypotheses give identical values throughout
+  Cichoń's diagram, but opposite answers to whether every $\alpha_{1.5}$ space is $\alpha_1$.
+novelty_note: >-
+  The question is TBE-OP-11786, posed in TBE-J-00122. The construction uses Ketonen’s P-point theorem, finite forcing conditions and the description of convergence by double orthogonals. Brendle, Farkas and Verner study the finite block ideal used for comparison. Searches on Fréchet–Urysohn spaces, ultrafilters and ideal representations found no previous resolution below the continuum or comparison of the two spectra with the whole diagram fixed.
+versions:
+  - version: "1.0.0"
+    date: "2027-01-01"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00132-v1.0.0.pdf"

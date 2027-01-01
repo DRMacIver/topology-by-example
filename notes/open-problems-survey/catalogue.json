@@ -3,18 +3,18 @@
   "generated": "2027-01-01",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11736,
+  "total_problems": 11737,
   "total_modules": 87,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 973,
-      "B": 5593,
+      "B": 5594,
       "C": 5074
     },
     "by_logical_type": {
-      "Type C (Consistency)": 899,
+      "Type C (Consistency)": 900,
       "Type A (ZFC)": 10717,
       "Type B (Conditional)": 120
     },
@@ -22,10 +22,10 @@
       "literature": 4894,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
-      "classification": 472
+      "classification": 473
     },
     "by_wave": {
-      "Core": 7481,
+      "Core": 7482,
       "Wave 4 (Recent Progress/EGT/HSTT)": 638,
       "Wave 1 (OPIT I & II)": 1186,
       "Wave 3 (Monographs)": 1031,
@@ -34,7 +34,7 @@
     "by_domain": {
       "set-theoretic-topology": {
         "label": "Set-Theoretic Topology",
-        "count": 1144
+        "count": 1145
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
@@ -382,7 +382,7 @@
       "JournalFollowUps": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
-        "count": 21
+        "count": 22
       },
       "RankedTriples01": {
         "wave": "Core",
@@ -337129,12 +337129,46 @@
       "locator": "TBE-J-00122, Open Question 8.1",
       "follow_up_to": "TBE-OP-11573",
       "axioms_or_forcing_note": "The question concerns a model with 𝔭 < 𝔠. Under 𝔭 = 𝔠 the realisation theorem holds.",
-      "status_notes": "An optimal realisation with B = Fin and both intersection ideals full gives an α₂ space without α₁. The Laver principles rule this out.",
+      "status_notes": "Answered affirmatively in TBE-J-00132. Finite forcing conditions give simultaneous row bounds with 𝔭 = 𝔟 = ℵ₁ and 𝔡 = 𝔠 = ℵ₂. TBE-OP-11787 asks for the extra conclusion on countable powers.",
       "difficulty": "D4",
       "difficulty_reason": "The matrix construction simultaneously solves all earlier orthogonality requirements at each of continuum many stages. Below the continuum the pseudointersection argument can fail before the recursion ends.",
       "literature_search": "A search of work on sequence amalgamation, selection principles and ideals, including Nyikos, Dow, Clontz and Tsaban–Zdomskyy, found no decision of universal optimal realisation with 𝔭 < 𝔠.",
       "bounty": 120,
       "id": "TBE-OP-11786"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.JournalFollowUps.OptimalRowPowersBelowContinuum",
+      "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
+      "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
+      "lean_line": 281,
+      "wave": "Core",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "classification",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 78,
+      "tier": "B",
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "model_question": "consistent",
+      "rank": 11740,
+      "title": "Optimal row ideals with a strongly Fréchet–Urysohn countable power",
+      "statement_prose": "Is it consistent that 𝔭 < 𝔠 and every nested triple (B, H, T) of row ideals has an optimal realisation at the unique nonisolated point of a countable Hausdorff Fréchet–Urysohn space X, with the countable power of X strongly Fréchet–Urysohn whenever T is tall? Here optimality asks for all the tail and infinite-intersection rules allowed by the triple and for α₄ when T is tall.",
+      "standing_assumptions": [
+        "ZFC",
+        "Ideals on ℕ contain the finite sets, and full ideals are allowed."
+      ],
+      "locator": "TBE-J-00132, Open Question 7.1",
+      "follow_up_to": "TBE-OP-11786",
+      "axioms_or_forcing_note": "Under 𝔭 = 𝔠 the countable-power conclusion is part of TBE-J-00122. The question requires 𝔭 < 𝔠.",
+      "status_notes": "TBE-J-00132 constructs a model giving optimality for all nested triples with 𝔭 = 𝔟 = ℵ₁ and 𝔡 = 𝔠 = ℵ₂. Its construction does not establish the extra countable-power conclusion.",
+      "difficulty": "D4",
+      "difficulty_reason": "The list bounds preserve pointwise selection and exclude excessive convergence. A power requires simultaneous approximation from a family of tuples. The original pseudointersection step uses 𝔭 = 𝔠.",
+      "literature_search": "A search on powers of Fréchet–Urysohn spaces, row ideals, products of convergent sequences and related work of Nogura and Nyikos found no resolution with 𝔭 < 𝔠.",
+      "bounty": 120,
+      "id": "TBE-OP-11787"
     }
   ],
   "legacy_points": {

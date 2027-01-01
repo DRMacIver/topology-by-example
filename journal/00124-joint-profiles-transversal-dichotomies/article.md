@@ -40,7 +40,7 @@ of the approximate answers.
 
 ### What can vary in ZFC
 
-The [two transversal dichotomies](/journal/00123/) ask when making
+The [two transversal dichotomies](https://topologybyexample.com/journal/00123/) ask when making
 a converging choice after every thinning of the rows guarantees a
 stronger conclusion on the original rows. One requires a choice on
 every row, the other on an infinite set of rows which may vary with
@@ -59,7 +59,7 @@ set so that no finite union of members meets them all. A coding
 argument reduces the number of tests in each of countably many
 groups of rows to less than the dominating number.
 
-The [row ideal realisation theorem](/journal/00122/) supplies the
+The [row ideal realisation theorem](https://topologybyexample.com/journal/00122/) supplies the
 largest spectrum when the pseudointersection number equals the
 continuum. In every case, every profile which occurs at all occurs
 in a countable Hausdorff Fréchet–Urysohn space with exactly one

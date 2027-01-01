@@ -43,3 +43,8 @@ the corresponding implication for abstract ideals supplies a
 topological counterexample under the same cardinal hypothesis.
 The method also works for rules specifying arbitrary families
 of acceptable sets of row numbers.
+
+[Optimal Row Ideals Below the Continuum](https://topologybyexample.com/journal/00132/) answers
+the question raised here as TBE-OP-11786. The conclusion at the
+point can consistently hold even when the pseudointersection number
+is strictly smaller than the continuum.
