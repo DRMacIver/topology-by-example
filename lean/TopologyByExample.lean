@@ -1214,8 +1214,8 @@ public import TopologyByExample.Forcing.CompactLSpaces.ApproximationLimit
 public import TopologyByExample.Forcing.CompactLSpaces.ApproximationMeets
 public import TopologyByExample.Forcing.CompactLSpaces.ApproximationSteps
 public import TopologyByExample.Forcing.CompactLSpaces.ApproximationWide
-public import TopologyByExample.Forcing.CompactLSpaces.Collapse
 public import TopologyByExample.Forcing.CompactLSpaces.Boxes
+public import TopologyByExample.Forcing.CompactLSpaces.Collapse
 public import TopologyByExample.Forcing.CompactLSpaces.CommonPoints
 public import TopologyByExample.Forcing.CompactLSpaces.Copies
 public import TopologyByExample.Forcing.CompactLSpaces.Families
