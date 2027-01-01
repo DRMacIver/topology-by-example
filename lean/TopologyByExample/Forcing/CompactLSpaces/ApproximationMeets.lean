@@ -54,7 +54,8 @@ theorem IsApprox.exists_decides (h : IsApprox V J O C L R) (hf : IsTight V J O L
   · exact ⟨r, hr, .refl hrP, .inr fun s hs o ho hoR hso ↦ hp ⟨o,
       ZFSet.mem_sep.mpr ⟨ho, s, hs.mem_left, hs, hso⟩, hoR⟩⟩
 
-/-- Posets which meet dense sets at suitable submodels keep systems tight. -/
+/-- If each finite list of sets of the model belongs to a countable elementary submodel at which
+the poset meets countably many dense sets, then the poset keeps systems tight. -/
 theorem isTight_of_meeting {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
     (hP : ∀ xs : List ZFSet.{u}, (∀ x ∈ xs, x ∈ M.carrier) →
       ∃ θ K, Model M.carrier θ K ∧ (∀ x ∈ xs, x ∈ K) ∧
@@ -118,7 +119,7 @@ theorem isTight_of_meeting {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set Z
   obtain ⟨a, ha, s, -, hsr, hsa⟩ := hB n r hr
   exact ⟨s, hsr, ((hmE.mp ha).2.2.2 t ht hn).mono hD hsa⟩
 
-/-- Posets which meet dense sets keep systems tight. -/
+/-- **Posets which meet dense sets keep systems tight.** -/
 theorem isTight_of_meetsDense {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
     (hP : Meeting M.carrier P) (h : IsApprox M.carrier J O C L R)
     (hf : IsTight M.carrier J O L R) (hG : IsGeneric P G)

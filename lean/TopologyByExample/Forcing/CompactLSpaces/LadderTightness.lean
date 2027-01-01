@@ -31,8 +31,8 @@ open TransitiveModel ProperIteration PPointLimit Approximation
 
 variable {M : CTM.{u}} {E L T κ : ZFSet.{u}}
 
-/-- The ladder forcing preserves tight approximation systems when the index set has a
-stationary complement. -/
+/-- The ladder forcing preserves tight approximation systems when the index set is disjoint
+from a stationary set. -/
 theorem System.keepsTight (S : System M.carrier E L) (hT : IsStationaryIn M.carrier T)
     (hTE : ∀ δ ∈ T, δ ∉ E) :
     KeepsTight M (ladderPoset M.carrier (param (aleph1In M.carrier) E L)) := by
@@ -46,8 +46,8 @@ theorem System.keepsTight (S : System M.carrier E L) (hT : IsStationaryIn M.carr
     (heredCardLtIn_isTransitive hθ hr.1 _ hH) (isCountableIn_of_isFiniteIn ha hf) hT
   exact ⟨θ, K, hK, fun x hx ↦ haK ((he x).mpr hx), S.meetingAt hK (hTE _ hKT)⟩
 
-/-- The ladder iterand preserves tight systems whenever the stationary set disjoint
-from the ladder indices remains stationary. -/
+/-- The ladder iterand preserves tight systems as long as the first uncountable ordinal is
+unchanged and a fixed set disjoint from the ladder indices is stationary. -/
 theorem System.supplies_keepsTight (S : System M.carrier E L)
     (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ) (hTE : ∀ δ ∈ T, δ ∉ E) :
     Supplies (S.spec hκ ho) fun N Q ↦ aleph1In N.carrier = aleph1In M.carrier →

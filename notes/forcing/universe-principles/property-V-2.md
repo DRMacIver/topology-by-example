@@ -180,8 +180,8 @@ Next: restrict to names whose trace is a complete suborder, for instance by clos
 ### 1.13 The Mathias model: the tree of Mathias reals (side "s > aleph1 refutes V", -)
 The [Lean criterion for a tower family](../../../lean/TopologyByExample/Forcing/ConvergenceModels/TowerFamily.lean)
 allows countably many cofinal lower bounds for each decreasing countable chain. A separate
-construction is needed to supply enough
-pairwise separated chains in the Mathias model.
+construction would be needed to supply more than c pairwise separated chains in the Mathias model.
+None is known here, and the partial answer below suggests that T itself does not have them.
 
 In the Mathias model let r_b (b < omega2) be the Mathias reals. For a < b, r_b is not split by r_a, so r_b is almost contained in r_a or almost disjoint from it. So T = {r_b} is a tree under reverse almost inclusion, and its nodes at the same level are almost disjoint. PROVED HERE.
 r_b lies below exactly the r_a in the generic ultrafilter U_b over V[G_b]. U_b is generic for P(omega)/fin, so it contains a decreasing omega1-chain of T only if the chain has a pseudointersection in V[G_b]. Otherwise, by genericity, U_b contains the complement of some member of the chain. PROVED HERE.
@@ -194,3 +194,5 @@ So U_delta does not contain C, and r_delta does not continue the branch. Later s
 If that holds, every branch of T stops at its first limit of cofinality omega1. Then T has at most aleph2^aleph1 = aleph2 = c maximal branches, and its Stone space gives no counterexample. That is consistent with V in the Mathias model, but does not prove it.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+The first paragraph of 1.13 was added by Codex (OpenAI's AI model) working under the direction of
+Vinicius de Oliveira Rodrigues.

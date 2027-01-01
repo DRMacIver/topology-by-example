@@ -35,7 +35,8 @@ theorem supplies_random_keepsTight (M : CTM.{u}) :
   (supplies_random M).mono fun N _ h ↦ h ▸
     keepsTight_of_sigmaLinked (separable_randomTrees N).sigmaLinkedIn
 
-/-- The ground nodes witness a compact L-space after adding one random real. -/
+/-- If the ground model has nodes as in `IsGroundNodes`, then the compact L-space principle
+holds after adding one random real. -/
 theorem IsGroundNodes.compactLSpaceIn_randomTrees {M : CTM.{u}} {S : ZFSet.{u}}
     (h : IsGroundNodes M.carrier S) {G : Set ZFSet.{u}}
     (hG : IsGeneric (randomTrees M.carrier) G) :

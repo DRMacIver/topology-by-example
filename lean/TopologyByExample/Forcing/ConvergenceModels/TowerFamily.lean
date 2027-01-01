@@ -57,7 +57,7 @@ variable {𝒜 : Set (Set ℕ)} {ℬ : Set (Set (Set ℕ))}
 
 /-- Every decreasing sequence in the family has a countable collection of lower bounds that
 covers all its lower bounds for almost inclusion. The collection can be empty. -/
-def HasCountablyCofinalLowerBounds (𝒜 : Set (Set ℕ)) : Prop :=
+@[expose] def HasCountablyCofinalLowerBounds (𝒜 : Set (Set ℕ)) : Prop :=
   ∀ t : ℕ → 𝒜, (∀ ⦃m n⦄, m < n → (t n).val ⊆* (t m).val) →
     ∃ B : Set 𝒜, B.Countable ∧
       (∀ s ∈ B, ∀ n, s.val ⊆* (t n).val) ∧
@@ -80,8 +80,9 @@ theorem IsTowerFamily.hasCountablyCofinalLowerBounds (h : IsTowerFamily 𝒜 ℬ
       exact ⟨⟨u, hu⟩, mem_singleton _, hmax _ s.property (forall_mem_range.mpr hs)⟩
   · exact ⟨∅, countable_empty, by simp, fun r hrt ↦ (hr ⟨r, hrt⟩).elim⟩
 
-/-- If sets `E A` indexed by a tower family respect almost inclusion and almost disjointness then
-some infinite set is not divided by any of them. -/
+/-- Let the members of `𝒜` be almost nested or almost disjoint, with countably many cofinal lower
+bounds for each decreasing sequence. If sets `E A` indexed by `𝒜` respect almost inclusion and
+almost disjointness then some infinite set is not divided by any of them. -/
 private theorem exists_undivided
     (hnested : ∀ A ∈ 𝒜, ∀ B ∈ 𝒜, A ⊆* B ∨ B ⊆* A ∨ (A ∩ B).Finite)
     (hbound : HasCountablyCofinalLowerBounds 𝒜) {E : 𝒜 → Set ℕ}

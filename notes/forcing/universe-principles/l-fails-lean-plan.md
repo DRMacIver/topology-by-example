@@ -55,9 +55,13 @@ the height of the elementary submodel in that stationary set. The
 [σ-linked preservation theorem](../../../lean/TopologyByExample/Forcing/CompactLSpaces/LinkedTightness.lean)
 takes a countable ordinal good for the possible objects in each linked piece.
 For [one random real](../../../lean/TopologyByExample/Forcing/CompactLSpaces/RandomTightness.lean)
-this also preserves the compact L-space principle witnessed by the ground nodes, since the
-extension is bounding. These preservation steps require suitable ground systems and a separate
-argument for the iterand eliminating Souslin trees.
+the compact L-space principle holds in the extension if the ground model has nodes as in
+`IsGroundNodes`, since the extension is bounding. Both are also cases of the theorems for σ-bounded
+posets in [SigmaBounded](../../../lean/TopologyByExample/Forcing/GenericLSpace/SigmaBounded.lean) and
+[Random](../../../lean/TopologyByExample/Forcing/GenericLSpace/Random.lean), and a ground model with
+such nodes is in [GroundModel](../../../lean/TopologyByExample/Forcing/GenericLSpace/GroundModel.lean).
+For the countable support iterations of this plan, a proper iterand which eliminates Souslin trees
+and preserves tightness is not yet in Lean.
 
 ## 3. Parts and lines
 | part | content | comparable | lines |
@@ -153,7 +157,7 @@ k members (o_j,rho_j) of F in K, all o_j approximate (d,t), the rho_j pairwise i
 A Souslin tree with inclusion satisfies `IsThinTree`: done, `isThinTree_of_souslin` in `Forcing/CompactLSpaces/SouslinThin.lean`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
-The paragraphs at the end of section 3 were added by Codex (OpenAI's AI model) working under the direction of
+The last paragraph of section 2 and those at the end of section 3 were added by Codex (OpenAI's AI model) working under the direction of
 Vinicius de Oliveira Rodrigues.
 
 ## 7. E2-E4: a simpler poset (files in `lean/TopologyByExample/Wip/CompactLSpaces/`)
