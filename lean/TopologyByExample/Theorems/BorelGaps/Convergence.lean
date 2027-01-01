@@ -88,4 +88,43 @@ theorem convergence_dichotomy (hf : Surjective f) (ho : AnalyticSet (openCodes f
   · exact .inl ⟨hg, hg.positive f, hg.negative f, hg.sequences f⟩
   exact .inr ((complete_convergence_iff hf (analytic_avoidingFamily_of_openCodes (hf x) ho)).mpr hg)
 
+/-- In Fréchet–Urysohn spaces, membership in the full orthogonal
+of convergence means finite intersection with a neighbourhood. -/
+theorem mem_orth_limitIdeal_iff {A : Set X} :
+    A ∈ orth (limitIdeal x) ↔ ∃ V ∈ 𝓝 x, (A ∩ V).Finite := by
+  constructor
+  · intro h
+    obtain ⟨H, hh⟩ := test_iff_finite_deletion.mp h
+    exact ⟨_, mem_avoidance.mp hh, H.finite_toSet.subset fun _ hz ↦
+      by_contra fun hn ↦ hz.2 ⟨hz.1, hn⟩⟩
+  rintro ⟨V, hv, hf⟩ B hb
+  refine (hf.union (hb V hv)).subset ?_
+  rintro y ⟨hy, hz⟩
+  exact or_iff_not_imp_left.mpr fun h ↦ ⟨hz, fun hm ↦ h ⟨hy, hm⟩⟩
+
+open Direct.Hard in
+/-- The difficult case is visible inside the space, on an injectively
+labelled tree. Each branch misses a neighbourhood up to finitely many
+points. On subtrees, convergence detects well-foundedness exactly. -/
+theorem convergence_tree_iff (hf : Surjective f)
+    (ha : AnalyticSet (codes (avoidingFamily x f))) :
+    CompleteCoanalytic (convergentSequences x f) ↔
+      ∃ d : List ℕ → X, Injective d ∧
+        (∀ p : ℕ → ℕ, ∃ V ∈ 𝓝 x, (range (d ∘ node p) ∩ V).Finite) ∧
+        ∀ T : Set (List ℕ), (∀ s m, m :: s ∈ T → s ∈ T) →
+          (Converges x (d '' T) ↔ ¬ ∃ p, ∀ n, node p n ∈ T) := by
+  have := hf.countable
+  have he := (bipolar_orth (limitIdeal x)).tree_iff
+    (analytic_orth_limitIdeal (analytic_avoidance hf ha))
+  have hb : orth (orth (limitIdeal x)) = limitIdeal x := bipolar_limitIdeal _
+  have he' : Generated (orth (limitIdeal x)) ↔ Generated (limitIdeal x) :=
+    ⟨fun h ↦ hb ▸ h.dual, fun h ↦ h.dual⟩
+  rw [he'] at he
+  unfold TreeWitness at he
+  simp only [hb, mem_orth_limitIdeal_iff] at he
+  rw [show (¬ Generated (limitIdeal x)) ↔ CompleteCoanalytic (convergentSequences x f) from
+    ⟨fun hn ↦ ((complete_convergence_iff hf ha).mpr hn).2,
+      fun h hg ↦ h.not_analytic (hg.sequences f).analytic⟩] at he
+  exact he.symm
+
 end TopologyByExample.Alpha.Transversal.Separation

@@ -114,14 +114,12 @@ private theorem diagonal (hf : ∀ x, IsClopen {a | x ∈ f a}) (hi : Bipolar (r
     (fun x ↦ small_of_finite _ _ ((finite_singleton x).inter_of_right _))).mpr hn
   exact h (small_of_cover he hc)
 
-/-- Without countable separation every coanalytic set on Baire space
-reduces continuously to the orthogonal, using only a parametrisation
-of the original bipolar family. -/
-public theorem hard_of_not_separated (hf : ∀ x, IsClopen {a | x ∈ f a})
+/-- Failure of countable separation supplies a tree witness using
+only a parametrisation of the original bipolar family. -/
+public theorem tree_of_not_separated (hf : ∀ x, IsClopen {a | x ∈ f a})
     (hi : Bipolar (range f)) (hn : ¬ CountablySeparated (range f) (orth (range f))) :
-    ∀ A : Set (ℕ → ℕ), MeasureTheory.AnalyticSet Aᶜ →
-      Control.Reduces A (incidence (orth (range f))) := by
-  apply hard_of_refinement (fun x ↦ (hf x).isClosed) (fun U K ↦ ¬ SmallOn f U K)
+    TreeWitness (range f) := by
+  apply tree_of_refinement (fun x ↦ (hf x).isClosed) hi (fun U K ↦ ¬ SmallOn f U K)
   · refine ⟨univ, univ, ?_⟩
     rintro ⟨L, hl, hs⟩
     apply hn

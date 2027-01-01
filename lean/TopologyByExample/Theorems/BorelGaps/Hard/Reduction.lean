@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.BorelGaps.Complexity
-public import TopologyByExample.Theorems.BorelGaps.Hard.Labels
+public import TopologyByExample.Theorems.BorelGaps.Hard.Witness
 public import TopologyByExample.Theorems.BorelGaps.Hard.Trace
 
 /-!
@@ -23,9 +23,9 @@ of David R. MacIver.
 
 open Set MeasureTheory
 
-namespace TopologyByExample.Alpha.Transversal.Separation.Direct
+namespace TopologyByExample.Alpha.Transversal.Separation
 
-open Hard
+open Direct.Hard
 
 private abbrev Code := ℕ → ℕ
 
@@ -58,27 +58,18 @@ private theorem continuous_labels {X : Type} {d : List ℕ → X}
   rw [he]
   exact (hd x).isClopen_biUnion fun s _ ↦ ht s
 
-/-- If admissible pairs can always be refined by fixing a fresh label
-and the next digit, with diagonal unions on the resulting sequence of
-ground sets, every coanalytic set on Baire space continuously reduces
-to the orthogonal of the presented family. -/
-public theorem hard_of_refinement {X : Type} [Countable X] {f : (ℕ → ℕ) → Set X}
-    (hf : ∀ x, IsClosed {a | x ∈ f a}) (P : Set (ℕ → ℕ) → Set X → Prop)
-    (h₀ : ∃ U K, P U K) (hn : ∀ U K, P U K → U.Nonempty)
-    (hs : ∀ U K, P U K → ∀ L : Set X, L.Finite → ∀ n : ℕ,
-      ∃ d ∈ K, d ∉ L ∧ ∃ (k : ℕ) (D : ℕ → Set X),
-        (∀ m, D m ⊆ K ∧ P {a ∈ U | a n = k ∧ d ∈ f a} (D m)) ∧
-        ∀ B : ℕ → Set X, (∀ m, B m ∈ orth (range f)) → (∀ m, B m ⊆ D m) →
-          insert d (⋃ m, B m) ∈ orth (range f)) :
-    ∀ A : Set (ℕ → ℕ), MeasureTheory.AnalyticSet Aᶜ →
-      Control.Reduces A (incidence (orth (range f))) := by
-  obtain ⟨d, hd, hl⟩ := exists_labels hf P h₀ hn hs
+/-- A tree witness makes the orthogonal coanalytic-hard. This direction
+uses no definability hypothesis on either family. -/
+public theorem TreeWitness.hard {X : Type} {I : Set (Set X)} (h : TreeWitness I) :
+    ∀ A : Set (ℕ → ℕ), AnalyticSet Aᶜ → Control.Reduces A (incidence (orth I)) := by
+  obtain ⟨d, hi, -, hl⟩ := h
+  have hd (x) : (d ⁻¹' {x}).Finite := (finite_singleton x).preimage hi.injOn
   intro A ha
   obtain ⟨T, ht, hp, hb⟩ := trees_of_analytic ha
   obtain ⟨v, hv, he⟩ := continuous_labels hd ht
   refine ⟨v, hv, ?_⟩
   ext u
-  change u ∈ A ↔ {x | v u x = true} ∈ orth (range f)
+  change u ∈ A ↔ {x | v u x = true} ∈ orth I
   rw [he, hl _ (hp u), ← hb u, mem_compl_iff, not_not]
 
-end TopologyByExample.Alpha.Transversal.Separation.Direct
+end TopologyByExample.Alpha.Transversal.Separation

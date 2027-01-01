@@ -9,8 +9,8 @@ public import TopologyByExample.Theorems.BorelGaps.Hard.Paths
 public import Mathlib.Topology.Constructions
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Logic.Equiv.List
-
 import Mathlib.Order.Interval.Finset.Nat
+
 /-!
 # A finite-to-one labelling from a refinement
 
@@ -77,7 +77,8 @@ public theorem exists_labels [Countable X] {f : (ℕ → ℕ) → Set X}
         (∀ m, D m ⊆ K ∧ P {a ∈ U | a n = k ∧ d ∈ f a} (D m)) ∧
         ∀ B : ℕ → Set X, (∀ m, B m ∈ orth (range f)) → (∀ m, B m ⊆ D m) →
           insert d (⋃ m, B m) ∈ orth (range f)) :
-    ∃ d : List ℕ → X, (∀ x, (d ⁻¹' {x}).Finite) ∧ ∀ T : Set (List ℕ),
+    ∃ d : List ℕ → X, (∀ x, (d ⁻¹' {x}).Finite) ∧
+      (∀ p : ℕ → ℕ, ∃ a, ∀ n, d (node p n) ∈ f a) ∧ ∀ T : Set (List ℕ),
       (∀ s m, m :: s ∈ T → s ∈ T) →
       (d '' T ∈ orth (range f) ↔ ¬ ∃ p, ∀ n, node p n ∈ T) := by
   obtain ⟨e, he⟩ := Countable.exists_injective_nat (List ℕ)
@@ -96,7 +97,7 @@ public theorem exists_labels [Countable X] {f : (ℕ → ℕ) → Set X}
     exact Nat.le_of_not_gt (fun h ↦ high s (S s) h)
   have hc := branch_code hf l (fun s ↦ (S s).U) (fun s ↦ k s (S s))
     (fun s ↦ hn _ _ (S s).large) (fun _ _ ↦ Subset.rfl)
-  refine ⟨l, hl, fun T ht ↦ ⟨no_branch hl hc, fun hnb ↦ ?_⟩⟩
+  refine ⟨l, hl, hc, fun T ht ↦ ⟨no_branch hl hc, fun hnb ↦ ?_⟩⟩
   by_contra hb
   exact hnb (branch_of_bad ht l (fun s ↦ (S s).K) (fun s ↦ hd s (S s))
     (fun s m ↦ (hp s (S s) m).1) (fun s ↦ hu s (S s)) hb)
