@@ -26,6 +26,15 @@ model of CH, and follows from $\mathrm{MA}_{\aleph_1}$. Equality
 $\operatorname{cov}(\mathcal M)=\aleph_1$ is a necessary condition here.
 Sufficiency is a separate question.
 
+The [moving separator theorem](moving-separators.md) drops the fixed
+countable set of marks. The eligible points of each pair of anchors
+may form an arbitrary analytic set with finitely many points in each
+quasicomponent of the remaining region. Under $\aleph_1<\mathfrak p$,
+any candidate must have a countably infinite closed separator containing
+no cut from any proposed list of fewer than $\mathfrak p$ such regions.
+The version requiring a countable stock to supply a monochromatic cut
+for every colouring is also relatively independent.
+
 **The argument leaves the unrestricted question open.** Its extra
 hypothesis controls where the two sides of a cut are allowed to vary.
 The known countable dispersion theorem alone supplies no such control.
@@ -339,7 +348,7 @@ by clopen sets in a noncompact space.
 
 Thus a route to full independence would be to show that the existence
 of any candidate entails the existence of one with localized cuts,
-possibly after changing the space. A more modest target is a splitting
+possibly after changing the space. Another route is a splitting
 theorem for the countable separators without such a localization.
 A proof would have to use some additional topology of the separators.
 Simply counting codes gives $\aleph_1$ analytic families whose

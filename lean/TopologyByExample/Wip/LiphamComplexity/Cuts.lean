@@ -95,7 +95,9 @@ def Allows (a : Anchors d) (b : Bool) (c : Colouring) (U V : Set X) : Prop :=
   a.left ⊆ U ∧ a.right ⊆ V ∧ Disjoint U V ∧
     ∀ x ∉ U ∪ V, ∃ i, x = d i ∧ c i = b
 
-private theorem paste_open {A B : Set X} (hA : IsOpen A)
+/-- A relatively open decision made on the remaining region is open after adjoining
+its fixed side, provided each individual decision misses the opposite anchor. -/
+theorem paste_open {A B : Set X} (hA : IsOpen A)
     {U : Set (Z × X)} (hu : IsOpen U) (hb : ∀ z : Z, ∀ x ∈ B, (z, x) ∉ U)
     (f : ↥(A ∪ B)ᶜ → Z) (hf : Continuous f) :
     IsOpen (A ∪ {x | ∃ hx : x ∈ (A ∪ B)ᶜ, (f ⟨x, hx⟩, x) ∈ U}) := by

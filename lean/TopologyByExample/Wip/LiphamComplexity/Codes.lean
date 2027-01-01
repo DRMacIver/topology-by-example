@@ -117,7 +117,8 @@ theorem coanalytic_allows [T2Space X] [PolishSpace Z] (a : Anchors d) (b : Bool)
 def colours (a : Anchors d) (b : Bool) : Set Colouring :=
   {c | ∃ U V, IsOpen U ∧ IsOpen V ∧ a.Allows b c U V}
 
-private theorem opens_code [SecondCountableTopology X] (x : X) :
+/-- A universal jointly open membership test for the opens of a nonempty space. -/
+theorem opens_code [SecondCountableTopology X] (x : X) :
     ∃ E : Set (Colouring × X), IsOpen E ∧
       ∀ U : Set X, IsOpen U → ∃ c : Colouring, {x | (c, x) ∈ E} = U := by
   classical
