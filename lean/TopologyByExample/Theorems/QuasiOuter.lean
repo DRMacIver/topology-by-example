@@ -75,6 +75,56 @@ private def region : (n : ℕ) → History X n → Set X
   | 0, _ => univ
   | n + 1, t => interior (V n (cut (Nat.le_succ n) t) (t (Fin.last n)))
 
+/-- A finite tree level covering `K n` allows one to cover the smaller
+target `K (n + 1)` by finitely many replies. -/
+private theorem levelsBetween (hv : ∀ n t p, p.2 ∈ 𝓝 p.1 → V n t p ∈ 𝓝 p.1 ∧ V n t p ⊆ p.2)
+    (K : ℕ → Set X)
+    (shrink : ∀ n (G : K n → Set X), (∀ i, IsOpen (G i)) → K n ⊆ ⋃ i, G i →
+      ∃ s : Finset (K n), K (n + 1) ⊆ ⋃ i ∈ s, G i) :
+    ∃ F : (n : ℕ) → Set (History X n), (∀ n, (F n).Finite) ∧
+      (∀ n, K n ⊆ ⋃ t ∈ F n, region V n t) ∧
+      (∀ n t, t ∈ F (n + 1) →
+        cut (Nat.le_succ n) t ∈ F n ∧
+        (t (Fin.last n)).2 ∈ 𝓝 (t (Fin.last n)).1 ∧
+        (t (Fin.last n)).2 = region V n (cut (Nat.le_succ n) t)) ∧
+      ∀ n t, t ∈ F (n + 1) → (t (Fin.last n)).1 ∈ K n := by
+  classical
+  let Level (n : ℕ) := {F : Set (History X n) // F.Finite ∧ K n ⊆ ⋃ t ∈ F, region V n t}
+  let start : Level 0 := ⟨{Fin.elim0}, finite_singleton _, by simp [region]⟩
+  have step (n : ℕ) (F : Level n) : ∃ G : Level (n + 1), ∀ t ∈ G.val,
+      cut (Nat.le_succ n) t ∈ F.val ∧
+      (t (Fin.last n)).2 ∈ 𝓝 (t (Fin.last n)).1 ∧
+      (t (Fin.last n)).2 = region V n (cut (Nat.le_succ n) t) ∧
+      (t (Fin.last n)).1 ∈ K n := by
+    choose t ht hx using fun x : K n ↦ mem_iUnion₂.mp (F.property.2 x.property)
+    let p (x : K n) := (x.val, region V n (t x))
+    let b (x : K n) := Fin.snoc (α := fun _ ↦ X × Set X) (t x) (p x)
+    have hc (x) : cut (Nat.le_succ n) (b x) = t x := by
+      funext i
+      exact Fin.snoc_castSucc (α := fun _ ↦ X × Set X) _ _ _
+    have hl (x) : b x (Fin.last n) = p x := Fin.snoc_last _ _
+    have hp (x) : (p x).2 ∈ 𝓝 (p x).1 := by
+      have ho : IsOpen (region V n (t x)) := by cases n <;> simp [region]
+      exact ho.mem_nhds (hx x)
+    have hcov : K n ⊆ ⋃ x : K n, region V (n + 1) (b x) := by
+      intro y hy
+      let x : K n := ⟨y, hy⟩
+      refine mem_iUnion.mpr ⟨x, ?_⟩
+      rw [region, hc, hl]
+      exact mem_interior_iff_mem_nhds.mpr (hv n _ _ (hp x)).1
+    obtain ⟨s, hs⟩ := shrink n _ (fun _ ↦ isOpen_interior) hcov
+    refine ⟨⟨b '' (s : Set (K n)), s.finite_toSet.image b, ?_⟩, ?_⟩
+    · simpa only [biUnion_image, Finset.mem_coe, region] using hs
+    · rintro _ ⟨x, _, rfl⟩
+      rw [hc, hl]
+      exact ⟨ht x, hp x, rfl, x.property⟩
+  choose nextLevel hn using step
+  let L : (n : ℕ) → Level n := Nat.rec start nextLevel
+  refine ⟨fun n ↦ (L n).val, fun n ↦ (L n).property.1, fun n ↦ (L n).property.2,
+    fun n t ht ↦ ?_, fun n t ht ↦ (hn n (L n) t ht).2.2.2⟩
+  obtain ⟨ht', hm, he, -⟩ := hn n (L n) t ht
+  exact ⟨ht', hm, he⟩
+
 private theorem levels (hv : ∀ n t p, p.2 ∈ 𝓝 p.1 → V n t p ∈ 𝓝 p.1 ∧ V n t p ⊆ p.2)
     {K : Set X} (hk : IsCompact K) :
     ∃ F : (n : ℕ) → Set (History X n), (∀ n, (F n).Finite) ∧
@@ -83,39 +133,9 @@ private theorem levels (hv : ∀ n t p, p.2 ∈ 𝓝 p.1 → V n t p ∈ 𝓝 p.
         cut (Nat.le_succ n) t ∈ F n ∧
         (t (Fin.last n)).2 ∈ 𝓝 (t (Fin.last n)).1 ∧
         (t (Fin.last n)).2 = region V n (cut (Nat.le_succ n) t) := by
-  classical
-  let Level (n : ℕ) := {F : Set (History X n) // F.Finite ∧ K ⊆ ⋃ t ∈ F, region V n t}
-  let start : Level 0 := ⟨{Fin.elim0}, finite_singleton _, by simp [region]⟩
-  have step (n : ℕ) (F : Level n) : ∃ G : Level (n + 1), ∀ t ∈ G.val,
-      cut (Nat.le_succ n) t ∈ F.val ∧
-      (t (Fin.last n)).2 ∈ 𝓝 (t (Fin.last n)).1 ∧
-      (t (Fin.last n)).2 = region V n (cut (Nat.le_succ n) t) := by
-    choose t ht hx using fun x : K ↦ mem_iUnion₂.mp (F.property.2 x.property)
-    let p (x : K) := (x.val, region V n (t x))
-    let b (x : K) := Fin.snoc (α := fun _ ↦ X × Set X) (t x) (p x)
-    have hc (x) : cut (Nat.le_succ n) (b x) = t x := by
-      funext i
-      exact Fin.snoc_castSucc (α := fun _ ↦ X × Set X) _ _ _
-    have hl (x) : b x (Fin.last n) = p x := Fin.snoc_last _ _
-    have hp (x) : (p x).2 ∈ 𝓝 (p x).1 := by
-      have ho : IsOpen (region V n (t x)) := by cases n <;> simp [region]
-      exact ho.mem_nhds (hx x)
-    have hcov : K ⊆ ⋃ x : K, region V (n + 1) (b x) := by
-      intro y hy
-      let x : K := ⟨y, hy⟩
-      refine mem_iUnion.mpr ⟨x, ?_⟩
-      rw [region, hc, hl]
-      exact mem_interior_iff_mem_nhds.mpr (hv n _ _ (hp x)).1
-    obtain ⟨s, hs⟩ := hk.elim_finite_subcover _ (fun _ ↦ isOpen_interior) hcov
-    refine ⟨⟨b '' (s : Set K), s.finite_toSet.image b, ?_⟩, ?_⟩
-    · simpa only [biUnion_image, Finset.mem_coe, region] using hs
-    · rintro _ ⟨x, _, rfl⟩
-      rw [hc, hl]
-      exact ⟨ht x, hp x, rfl⟩
-  choose nextLevel hn using step
-  let L : (n : ℕ) → Level n := Nat.rec start nextLevel
-  exact ⟨fun n ↦ (L n).val, fun n ↦ (L n).property.1, fun n ↦ (L n).property.2,
-    fun n ↦ hn n (L n)⟩
+  obtain ⟨F, hf, hc, hp, -⟩ := levelsBetween V hv (fun _ ↦ K)
+    (fun _ G ho hcov ↦ hk.elim_finite_subcover G ho hcov)
+  exact ⟨F, hf, hc, hp⟩
 
 omit [TopologicalSpace X] in
 private theorem branch (A : (n : ℕ) → Set (History X n)) (hf : ∀ n, (A n).Finite)
@@ -138,13 +158,21 @@ private theorem branch (A : (n : ℕ) → Set (History X n)) (hf : ∀ n, (A n).
   funext i
   exact congrArg (fun t ↦ t.val (Fin.last i.val)) (h i.isLt).symm
 
-/-- A convergent winning strategy yields compact enlargements with countable
-outer bases, without any separation hypothesis. -/
-theorem countableType (h : ConvergentlyStronglyChoquetSpace X) : CountableTypeSpace X := by
+/-- The intersection of the unions of the levels of a finitely branching
+tree of plays is compact and has countable outer character. -/
+private theorem compactTree
+    (hv : ∀ n t p, p.2 ∈ 𝓝 p.1 → V n t p ∈ 𝓝 p.1 ∧ V n t p ⊆ p.2)
+    (hw : ∀ p : ℕ → X × Set X, (∀ n, (p n).2 ∈ 𝓝 (p n).1) →
+      (∀ n, (p (n + 1)).2 ⊆ V n (fun i ↦ p i) (p n)) →
+      ∃ x, (∀ n, x ∈ (p n).2) ∧ ∀ U ∈ 𝓝 x, ∃ n, (p n).2 ⊆ U)
+    (F : (n : ℕ) → Set (History X n)) (hf : ∀ n, (F n).Finite)
+    (hp : ∀ n t, t ∈ F (n + 1) →
+      cut (Nat.le_succ n) t ∈ F n ∧
+      (t (Fin.last n)).2 ∈ 𝓝 (t (Fin.last n)).1 ∧
+      (t (Fin.last n)).2 = region V n (cut (Nat.le_succ n) t)) :
+    IsCompact (⋂ n, ⋃ t ∈ F n, region V n t) ∧
+      (𝓝ˢ (⋂ n, ⋃ t ∈ F n, region V n t)).IsCountablyGenerated := by
   classical
-  intro K hk
-  obtain ⟨V, hv, hw⟩ := h
-  obtain ⟨F, hf, hc, hp⟩ := levels V hv hk
   let W (n) := ⋃ t ∈ F n, region V n t
   let L := ⋂ n, W n
   have compactCover {ι : Type u} (U : ι → Set X) (ho : ∀ i, IsOpen (U i))
@@ -181,7 +209,7 @@ theorem countableType (h : ConvergentlyStronglyChoquetSpace X) : CountableTypeSp
     obtain ⟨n, hsub⟩ := hbase _ ((ho i).mem_nhds hi)
     rw [he] at hsub
     exact (hb n).2 {i} (hsub.trans (subset_biUnion_of_mem (Finset.mem_singleton_self i)))
-  refine ⟨L, subset_iInter hc, isCompact_iff_finite_subcover.mpr ?_, ?_⟩
+  refine ⟨isCompact_iff_finite_subcover.mpr ?_, ?_⟩
   · intro ι U ho hu
     obtain ⟨n, s, hs⟩ := compactCover U ho hu
     exact ⟨s, (iInter_subset W n).trans hs⟩
@@ -194,6 +222,15 @@ theorem countableType (h : ConvergentlyStronglyChoquetSpace X) : CountableTypeSp
     · rintro ⟨n, -, hs⟩
       have ho : IsOpen (W n) := isOpen_biUnion fun t _ ↦ by cases n <;> simp [region]
       exact mem_of_superset (ho.mem_nhdsSet.mpr (iInter_subset W n)) hs
+
+/-- A convergent winning strategy yields compact enlargements with countable
+outer bases, without any separation hypothesis. -/
+theorem countableType (h : ConvergentlyStronglyChoquetSpace X) : CountableTypeSpace X := by
+  intro K hk
+  obtain ⟨V, hv, hw⟩ := h
+  obtain ⟨F, hf, hc, hp⟩ := levels V hv hk
+  obtain ⟨hl, hb⟩ := compactTree V hv hw F hf hp
+  exact ⟨_, subset_iInter hc, hl, hb⟩
 
 end ConvergentlyStronglyChoquetSpace
 

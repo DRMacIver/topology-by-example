@@ -1,0 +1,165 @@
+\section{Quasi-metrics and convergent play}
+\label{sec:quasi-games}
+
+The equality $d(x,y)=0$ for an ordinary metric forces $x=y$.
+For a compatible quasi-metric it expresses $x\le_\tau y$. This allows the
+specialisation order to enter a completeness condition.
+
+\begin{definition}
+A \emph{quasi-metric} on $X$ is a function
+$d\colon X\times X\to[0,\infty)$ satisfying the triangle inequality,
+$d(x,x)=0$, and
+\[
+  d(x,y)=d(y,x)=0\quad\Longrightarrow\quad x=y.
+\]
+It is compatible if the forward balls $B_d(x,r)=\{y:d(x,y)<r\}$,
+$r>0$, form a neighbourhood base at $x$. A sequence $(x_i)$ is
+\emph{forward Cauchy} if for each $\varepsilon>0$ there is $N$ with
+$d(x_i,x_j)<\varepsilon$ whenever $N\le i\le j$. A quasi-metric is
+\emph{Smyth complete} if every such sequence converges for the metric
+$d^s(x,y)=\max\{d(x,y),d(y,x)\}$.
+\end{definition}
+
+Existence of a compatible quasi-metric is $\QM$. It gives first
+countability via the balls of radii $1/(n+1)$. Requiring a
+Smyth-complete one gives $\CQM$. Adding second countability to $\CQM$
+gives the quasi-Polish spaces, denoted by $\QP$.
+Every increasing sequence in the specialisation order is forward
+Cauchy, since each later term lies in every forward ball at an earlier
+term. For a Smyth-complete quasi-metric its symmetric limit is the
+supremum. Indeed, if $x_i\to x$ symmetrically, taking limits in
+$d(x_i,x_j)=0$ for $j\ge i$ gives $x_i\le_\tau x$.
+For an upper bound $y$ we likewise obtain $d(x,y)=0$.
+
+In the \emph{strong Choquet game} the first player marks a point
+$x_n$ in an open set $U_n$. The second player replies with an open
+$V_n$ such that $x_n\in V_n\subseteq U_n$. At the next turn
+$U_{n+1}\subseteq V_n$. A strategy for the second player is
+\emph{convergent} if in every play following it the $U_n$ form a
+neighbourhood base at some point in their intersection. The existence
+of such a strategy is $\CSC$.
+
+\begin{theorem}\label{thm:quasi-game}
+A space is completely quasi-metrizable if and only if it is
+quasi-metrizable and admits a convergent strategy.
+\end{theorem}
+
+\begin{proof}
+Suppose $d$ is compatible and Smyth complete. Reply with $B_d(x_n,r_n)$
+where $0<r_n\le 1/(n+1)$ and $B_d(x_n,2r_n)\subseteq U_n$.
+The marks are forward Cauchy. For their symmetric limit $z$, taking
+limits over $j>n$ in $d(x_n,x_j)<r_n$ gives $d(x_n,z)\le r_n$, so
+$z\in U_n$. For $y\in U_{n+1}$ we have $d(z,y)<d(z,x_n)+r_n$.
+This tends to zero uniformly in $y$, giving the required base.
+
+Conversely, let $d$ be any compatible quasi-metric and fix a convergent
+strategy. We build a tree of plays and then modify $d$ to make forward
+Cauchy sequences follow branches of this tree.
+Choose a sequence $(r_n)$ taking each value $1/(k+1)$ infinitely often.
+The root carries $X$. At a node of depth $n$ carrying the open set $W$,
+put
+\[
+   D=\{x\in W:\text{some }y\in W\text{ satisfies }d(x,y)>r_n\}.
+\]
+This set is open. Given such $x,y$, every $x'\in W$ sufficiently
+close to $x$ in the forward direction satisfies
+$d(x',y)\ge d(x,y)-d(x,x')>r_n$.
+First list the moves $(x,D)$ for $x\in D$, then the moves $(x,W)$
+for $x\in W$, well-ordering each group. Each move gives a child
+carrying the strategy's reply after the preceding history. The
+children cover $W$ and those in the first group cover $D$.
+
+For $x\in X$, follow the first child containing $x$ at each step.
+Write $s_n(x)$ for the node at depth $n$ so obtained. This is the first
+node containing $x$ in the lexicographic well-order of its level.
+On the open set carried by that node we therefore have
+$s_n(y)\le s_n(x)$. Put
+\[
+ p_n(x,y)=
+ \begin{cases}
+   1/(n+1)&\text{if }s_n(x)<s_n(y),\\
+   0&\text{otherwise},
+ \end{cases}
+ \qquad d'(x,y)=\max\{d(x,y),\sup_n p_n(x,y)\}.
+\]
+Transitivity gives the triangle inequality for each $p_n$, hence for
+$d'$. For any fixed positive radius only finitely many $p_n$ can reach
+that radius, and each vanishes for all $y$ in a neighbourhood of $x$.
+Together with $d'\ge d$ this proves compatibility.
+
+For a forward Cauchy sequence $(x_i)$ in $d'$, the nodes $s_n(x_i)$
+are eventually nonincreasing for each fixed $n$, hence eventually
+constant. These eventual values form a branch. Its open sets $W_n$
+form a neighbourhood base at a point $z$ by convergence of the strategy.
+Since $x_i$ is eventually in each $W_n$, we have $d'(z,x_i)\to0$.
+Also $s_n(z)\le s_n(x_i)$ eventually for each $n$, so
+$\sup_n p_n(x_i,z)\to0$ by the same finite bound.
+
+To control $d(x_i,z)$, fix $r=1/(k+1)$ and choose $n$ with $r_n=r$
+and $W_n\subseteq B_d(z,r)$. Thus $z\notin D$ at this node. The next
+child contains $z$ and so belongs to the second group. Eventually
+$x_i$ selects that child, which means $x_i\notin D$ because the first
+group covers $D$. In particular $d(x_i,z)\le r$. Letting $r$ tend
+to zero proves $d'(x_i,z)\to0$ and finishes the proof.
+\end{proof}
+
+On a second-countable $\Tzero$ space with a countable base $(B_n)$,
+the supremum of the functions taking value $1/(n+1)$ on
+$B_n\times(X\setminus B_n)$ and zero elsewhere is a compatible
+quasi-metric. Each function satisfies the triangle inequality. Balls
+impose finitely many membership conditions and refine every basic
+neighbourhood. The separation condition follows from $\Tzero$.
+Thus on these spaces $\CSC$ is equivalent to $\QP$.
+
+\input{generated/quasi_table}
+
+\subsection{Separating the five possibilities}
+
+For any locally closed point $x$, a convergent strategy gives a
+countable neighbourhood base at $x$. Write $\{x\}=U\cap F$ with $U$
+open and $F$ closed. Keep marking $x$, first in $U$ and then in the
+preceding reply. A point $y$ at which the moves form a base lies in
+$U$ and in $\cl{\{x\}}\subseteq F$, so $y=x$. In particular a
+$\Tone$ space with $\CSC$ is first countable.
+
+The uncountable Cantor cube $2^{\omega_1}$ fails first countability,
+since countably many basic neighbourhoods mention only countably many
+coordinates. It has none of the four properties. The rationals with
+their usual metric have only $\QM$. A convergent strategy would give
+the Baire property, by making successive moves inside prescribed dense
+open sets. The rationals are a countable union of nowhere dense singletons.
+An uncountable discrete space has $\CQM$ without $\QP$. The one-point
+space has all four properties.
+
+For the remaining possibility take all subsets of $\R$ ordered by end
+extension. Write $A\preceq B$ if $A\subseteq B$ and every new member
+of $B$ is strictly above every member of $A$. A directed family has
+its union as supremum. The empty set and the sets with a greatest
+element are compact elements. Indeed, when the greatest element belongs
+to a directed union which end extends the set, a member containing that
+element already end extends the set. Every set is the directed union
+of its initial segments of these forms. In the Scott topology the
+second player can therefore reply with the principal upper set of a
+compact element. The chosen elements form an increasing sequence,
+and their upper sets form a base at the supremum by Scott openness.
+
+Suppose there were a compatible quasi-metric $d$. Choose $(r_n)$ taking
+each value $1/(k+1)$ infinitely often. Start with $A_0=\varnothing$,
+$l_0=0$ and $h_0=1$. At step $n$ choose an end extension $A_{n+1}$
+of $A_n$ and numbers
+\[
+   l_n<l_{n+1}<h_{n+1}<h_n,\qquad
+   A_{n+1}\subseteq(-\infty,l_{n+1}).
+\]
+Require $d(A_{n+1},A_n)\ge r_n$ whenever possible. Otherwise one may
+keep $A_n$. Let $A=\bigcup_n A_n$, $a=\sup_n l_n$ and
+$B=A\cup\{a\}$. Every member of $A$ is below $a$, and $a<h_n$ for
+every $n$. Hence $B$ was available as an extension at every step.
+
+Choose $r=1/(k+1)<d(B,A)$, possible since $B\not\preceq A$.
+Scott openness gives some $A_N\in B_d(A,r)$. Take $n\ge N$ with
+$r_n=r$. Since $A_n\preceq A$ we have $d(B,A_n)\ge d(B,A)>r$.
+Our rule therefore required $d(A_{n+1},A_n)\ge r$. But
+$A_{n+1}\preceq A$ and $A_N\preceq A_n$ give
+$d(A_{n+1},A_n)\le d(A,A_N)<r$. This contradiction proves failure
+of $\QM$.

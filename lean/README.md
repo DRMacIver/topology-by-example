@@ -103,6 +103,22 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   powers of Sierpiński space and compact Hausdorff probes. `QuasiLong`
   and `QuasiMoore` give obstructions to quasi-metrizability, and
   `QuasiMeasurable` treats the measurable cardinal bound.
+* `Theorems/DomainQuasiMetricGame` builds a Smyth-complete quasi-metric
+  from convergent play and a compatible quasi-metric. `DomainQuasiMetric`,
+  `DomainQuasiLocal`, `DomainQuasiOrder`, `DomainQuasiScattered` and
+  `DomainQuasiCount` treat compactness, order and countability.
+  `DomainQuasiSober`, `DomainQuasiCountSober` and `DomainQuasiCountCore`
+  relate convergent strategies to sobriety and core-compactness.
+  `DomainQuasiCompactOpen` treats countable tests on compact neighbourhoods.
+  `DomainQuasiExtension`, `DomainQuasiSmyth` and `DomainQuasiSmythMetric`
+  give transfer theorems. `DomainQuasiCountOmega`, `DomainQuasiChains`,
+  `DomainQuasiNoeth` and `DomainQuasiTree` give ordinal and tree examples.
+* `Theorems/DomainQuasiMAOrder`, `DomainQuasiMAPredecessors` and
+  `DomainQuasiMartin` prove the result for first-countable locally compact
+  Scott dcpos under Martin’s axiom at ℵ₁. `DomainQuasiTwins`,
+  `DomainQuasiTwinsOrder`, `DomainQuasiTwinsCompact`, `DomainQuasiTwinsScott`
+  and `DomainQuasiTwinsGame` develop the tagged product construction.
+  `DomainQuasiLuzin` supplies the counterexample from a Luzin set.
 * `Theorems/CompletelyBaireCriteria` treats closed subspaces using
   well-filteredness and the nodec property. `Spaces/RealDirectSumVolterra`
   separates two dense Gδ sets by the sign of the last nonzero coordinate.

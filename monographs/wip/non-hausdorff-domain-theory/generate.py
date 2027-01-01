@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from topology_by_example.content import load_content, parse_expr
 from topology_by_example.monograph_bib import BibliographyError, cited_entries
+from topology_by_example.slices import status_rollup
 from topology_by_example.yaml_load import safe_load_yaml
 
 STUDY_ID = "non-hausdorff-domain-theory"
@@ -49,6 +50,10 @@ PROP_SHORT = {
     "first-countable": r"$\mathrm{C}_1$",
     "second-countable": r"$\mathrm{C}_2$",
     "baire": r"$\mathrm{Baire}$",
+    "quasi-metrizable": r"$\mathrm{QM}$",
+    "completely-quasi-metrizable": r"$\mathrm{CQM}$",
+    "convergently-strongly-choquet": r"$\mathrm{CSC}$",
+    "quasi-polish": r"$\mathrm{QP}$",
     # Ambient / auxiliary
     "t0": r"$T_0$",
     "discrete": r"$\mathrm{Disc}$",
@@ -76,6 +81,10 @@ PROP_GROUPS = [
     ]),
     ("Block 4: Size, countability, and completeness", [
         "finite", "countable", "first-countable", "second-countable", "baire",
+    ]),
+    ("Block 5: Quasi-metrics and convergent play", [
+        "quasi-metrizable", "completely-quasi-metrizable",
+        "convergently-strongly-choquet", "quasi-polish",
     ]),
 ]
 
@@ -127,7 +136,7 @@ _TEX_UNICODE_MAP = {
         "\u00b3": r"$^3$", "\u27e8": r"$\langle$", "\u27e9": r"$\rangle$",
         "\U0001d520": r"$\mathfrak{c}$", "\u22a4": r"$\top$", "\u22a5": r"$\bot$",
         "\u2191": r"$\uparrow$", "\u2193": r"$\downarrow$", "\u226a": r"$\ll$",
-        "\u25bd": r"$^\triangledown$",
+        "\u25bd": r"$^\triangledown$", "\u21a5": r"$\mathord{\uparrow}$",
     }
 _TEX_TEXT_TRANS = str.maketrans({
     "\\": r"\textbackslash\{\}",
@@ -155,6 +164,7 @@ def tex_escape(text: str) -> str:
 def lean_code_tex(text: str) -> str:
     s = tex_escape(text)
     s = s.replace(".", r".\allowbreak{}")
+    s = s.replace("-", r"-\allowbreak{}")
     s = s.replace(r"\_", r"\_\allowbreak{}")
     s = re.sub(r"([a-z])([A-Z])", r"\1\\allowbreak{}\2", s)
     return r"\texttt{" + s + "}"
@@ -214,7 +224,7 @@ def direct_exclusions(c, m) -> list:
     return direct
 
 
-def generate_meta(c, m: dict) -> str:
+def generate_meta(c, m: dict, n_independent: int) -> str:
     meta = safe_load_yaml((MONOGRAPH_DIR / "monograph.yaml").read_text(encoding="utf-8"))
     date_obj = dt.date.fromisoformat(str(meta["date"]))
     date_fmt = date_obj.strftime("%d %B %Y").lstrip("0")
@@ -228,8 +238,6 @@ def generate_meta(c, m: dict) -> str:
     zfc_set = {w["pattern"] for w in m["witnesses"]}
     n_cands = len(cands)
     n_zfc = len(zfc_set)
-    n_unres = n_cands - n_zfc
-    pct = f"{100.0 * n_zfc / n_cands:.1f}"
     # Count size-2 unresolved pairs
     c_bools = [decode_pat(x) for x in cands]
     w_bools = [decode_pat(x) for x in zfc_set]
@@ -266,8 +274,7 @@ def generate_meta(c, m: dict) -> str:
         f"\\newcommand{{\\MonographYear}}{{{date_obj.year}}}",
         f"\\newcommand{{\\DTNumCandidates}}{{{n_cands:,}}}",
         f"\\newcommand{{\\DTNumWitnessed}}{{{n_zfc:,}}}",
-        f"\\newcommand{{\\DTNumUnresolved}}{{{n_unres:,}}}",
-        f"\\newcommand{{\\DTShareResolved}}{{{pct}\\%}}",
+        f"\\newcommand{{\\DTNumIndependent}}{{{n_independent:,}}}",
         f"\\newcommand{{\\DTNumUnresolvedPairs}}{{{u2}}}",
         f"\\newcommand{{\\DTNumExclusions}}{{{n_excls}}}",
         f"\\newcommand{{\\DTNumTtwoTot}}{{{n_t2_tot}}}",
@@ -289,14 +296,13 @@ def generate_meta(c, m: dict) -> str:
     ])
 
 
-def generate_summary_tables(c, m) -> str:
+def generate_summary_tables(c, m, n_independent: int) -> str:
     props = m["properties"]
     p2i = {p: i for i, p in enumerate(props)}
     cands = m["candidate_patterns"]
     zfc_set = {w["pattern"] for w in m["witnesses"]}
     n_cands = len(cands)
     n_zfc = len(zfc_set)
-    n_unres = n_cands - n_zfc
     c_bools = [decode_pat(x) for x in cands]
     w_bools = [decode_pat(x) for x in zfc_set]
 
@@ -304,7 +310,7 @@ def generate_summary_tables(c, m) -> str:
         "% Auto-generated summary, headline-layer, and per-property tables",
         r"\begin{table}[htbp]",
         r"\centering",
-        r"\caption{Summary of the 23-property Non-Hausdorff and Domain Theory classification under the ambient Kolmogorov hypothesis ($T_0$).}",
+        r"\caption{Classification of the 27 properties under the Kolmogorov hypothesis ($T_0$).}",
         r"\label{tab:dt-status}",
         r"\begin{tabular}{@{}lrr@{}}",
         r"\toprule",
@@ -312,25 +318,24 @@ def generate_summary_tables(c, m) -> str:
         r"\midrule",
         f"Allowed by the verified $\\ZFC$ implications & {n_cands:,} & 100.0\\% \\\\",
         f"Realised by verified $\\ZFC$ constructions & {n_zfc:,} & {100.0 * n_zfc / n_cands:.1f}\\% \\\\",
-        f"Remaining unresolved candidates & {n_unres:,} & {100.0 * n_unres / n_cands:.1f}\\% \\\\",
+        f"Independent of $\\ZFC$ & {n_independent:,} & {100.0 * n_independent / n_cands:.1f}\\% \\\\",
         r"\bottomrule",
         r"\end{tabular}",
         r"\end{table}",
         "",
         r"\begin{table}[htbp]",
         r"\centering",
-        r"\caption{Coverage of the eight headline structural layers in the 23-property study.}",
+        r"\caption{Eight classes of spaces. Each candidate has a $\ZFC$ example or is independent of $\ZFC$.}",
         r"\label{tab:dt-headline-layers}",
         r"\begin{tabular}{@{}llrrr@{}}",
         r"\toprule",
-        r"Headline layer & Exact conjunction & Candidates & Verified & Coverage \\",
+        r"Class & Defining condition & Candidates & $\ZFC$ & Independent \\",
         r"\midrule",
     ]
     for label, formula, fn in HEADLINE_LAYERS:
         tot = sum(1 for r in c_bools if fn(r, p2i))
         wit = sum(1 for r in w_bools if fn(r, p2i))
-        pct = 100.0 * wit / tot if tot else 100.0
-        lines.append(f"{label} & {formula} & {tot:,} & {wit:,} & {pct:.1f}\\% \\\\")
+        lines.append(f"{label} & {formula} & {tot:,} & {wit:,} & {tot - wit:,} \\\\")
     lines += [
         r"\bottomrule",
         r"\end{tabular}",
@@ -338,12 +343,12 @@ def generate_summary_tables(c, m) -> str:
         "",
         r"\begin{table}[htbp]",
         r"\centering",
-        r"\caption{The 23 study properties grouped by theme, with positive candidate and Lean-verified witness counts.}",
+        r"\caption{The 27 properties grouped by theme. The last two columns count profiles realised in $\ZFC$ with and without the given property.}",
         r"\label{tab:dt-properties}",
         r"\small",
         r"\begin{tabular}{@{}lllrrr@{}}",
         r"\toprule",
-        r"Property & Symbol & Group & Cand.\ ($+$) & Verif.\ ($+$) & Verif.\ ($-$) \\",
+        r"Property & Symbol & Group & Cand.\ ($+$) & $\ZFC$ ($+$) & $\ZFC$ ($-$) \\",
         r"\midrule",
     ]
     for gname, plist in PROP_GROUPS:
@@ -362,6 +367,31 @@ def generate_summary_tables(c, m) -> str:
         r"\end{table}",
         "",
     ]
+    return "\n".join(lines)
+
+
+def generate_quasi_table(m) -> str:
+    """Count extensions by the five possible combinations of the last block."""
+    def grouped(patterns):
+        return Counter(p[-4:] for p in patterns)
+
+    total = grouped(m["candidate_patterns"])
+    zfc = grouped(w["pattern"] for w in m["witnesses"])
+    lines = [
+        "% Auto-generated quasi-metric profiles",
+        r"\begin{table}[htbp]",
+        r"\centering",
+        r"\caption{The five possibilities for quasi-metrics and play. Counts distinguish all choices of the other properties.}",
+        r"\label{tab:quasi-profiles}",
+        r"\begin{tabular}{@{}llllrr@{}}",
+        r"\toprule",
+        " & ".join(PROP_SHORT[p] for p in PROP_GROUPS[-1][1]) + r" & $\ZFC$ & Independent \\",
+        r"\midrule",
+    ]
+    for pattern, n in sorted(total.items(), key=lambda item: item[0][::-1]):
+        flags = ["Yes" if bit == "1" else "No" for bit in pattern]
+        lines.append(" & ".join(flags + [str(zfc[pattern]), str(n - zfc[pattern])]) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
     return "\n".join(lines)
 
 
@@ -437,7 +467,7 @@ def generate_operator_table() -> str:
         (r"$\mathrm{KC}$", r"$\leftrightarrow$", r"False", r"False", r"$\Rightarrow$ factors", r"$T_2 \land \mathrm{C}_1 \Rightarrow \mathrm{KC}$"),
         (r"$T_2$", r"$\leftrightarrow$", r"False", r"False", r"$\leftrightarrow$", r"$T_2 \land \mathrm{LCmp} \leftrightarrow T_2$"),
         (r"$d$-sp", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$T_1 \Rightarrow d$-sp"),
-        (r"$\mathrm{WF}$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"fin.\ fac.\ / ref.", r"$T_2 \Rightarrow \mathrm{WF}$"),
+        (r"$\mathrm{WF}$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$T_2 \Rightarrow \mathrm{WF}$"),
         (r"$\mathrm{Sob}$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$T_2 \Rightarrow \mathrm{Sob}$"),
         (r"$\mathrm{Alex}$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"fin.\ $\Rightarrow$ Alex"),
         (r"$\mathrm{Scott}$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$d$-sp $\Rightarrow$ pres.\ / ref.", r"fin.\ fac.\ / ref.", r"fin.\ $\Rightarrow$ Scott"),
@@ -456,11 +486,13 @@ def generate_operator_table() -> str:
         (r"$\mathrm{C}_2$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$T_2 \land \mathrm{LCmp} \land \mathrm{C}_2$"),
         (r"$\mathrm{Baire}$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"True", r"LCmp$\land$WF / ref.", r"$\Rightarrow$ base"),
     ]
+    for p in PROP_GROUPS[-1][1]:
+        rows.append((PROP_SHORT[p], *(r"$\leftrightarrow$",) * 4, "---"))
     lines = [
         "% Auto-generated operator transfer table",
         r"\begin{table}[htbp]",
         r"\centering",
-        r"\caption{Lean-verified transfer laws for the five domain-theory operators on nonempty $T_0$ inputs. Here $\leftrightarrow$ means exact preservation and reflection (conjunction for binary operators).}",
+        r"\caption{Transfer laws on nonempty $T_0$ inputs. The symbol $\leftrightarrow$ means preservation and reflection (conjunction for binary operators). A dash indicates that no rule is given here.}",
         r"\label{tab:operator-transfers}",
         r"\small",
         r"\begin{tabular}{@{}llllll@{}}",
@@ -493,7 +525,7 @@ def generate_scott_table(m) -> str:
         "% Auto-generated classification of locally compact Scott dcpos",
         r"\begin{table}[htbp]",
         r"\centering",
-        r"\caption{Numbers of profiles of locally compact Scott dcpos. The four numerical columns distinguish compactness and the Baire property.}",
+        r"\caption{Candidate profiles of locally compact Scott dcpos. The last row includes two independent profiles in each nonzero entry.}",
         r"\label{tab:scott-profiles}",
         r"\begin{tabular}{@{}llrrrr@{}}",
         r"\toprule",
@@ -523,10 +555,9 @@ def generate_zfc_appendix(c, m, space_names: dict[str, str]) -> str:
     wit_by_pat = {w["pattern"]: w for w in m["witnesses"]}
     cands = m["candidate_patterns"]
 
-    # Show complete witness tables for the 7 fully-closed headline layers (compact and readable!)
     lines = [
         "% Auto-generated headline-layer witness tables",
-        r"The constructions realise \DTNumWitnessed{} distinct profiles across the 23 properties. We print below the complete profile-by-profile witness tables for three representative $100\%$-classified landmark classes: algebraic domains (\DTNumAlgWit{} profiles), spectral spaces (\DTNumSpecWit{} profiles), and Alexandrov / Kripke $T_0$ spaces (\DTNumAlexWit{} profiles). The catalogue of all \DTNumWitnessed{} verified recipes is stored in \path{content/certificates/non-hausdorff-domain-theory/witnesses.json}.",
+        r"The constructions realise \DTNumWitnessed{} distinct profiles across the 27 properties in $\ZFC$. The tables give all profiles of algebraic domains (\DTNumAlgWit{} profiles), spectral spaces (\DTNumSpecWit{} profiles), and Alexandrov $\Tzero$ spaces (\DTNumAlexWit{} profiles). The catalogue of all \DTNumWitnessed{} verified recipes is stored in \path{content/certificates/non-hausdorff-domain-theory/witnesses.json}.",
         "",
     ]
 
@@ -543,7 +574,10 @@ def generate_zfc_appendix(c, m, space_names: dict[str, str]) -> str:
     ]
 
     for title, fn, show_props in showcase:
-        matching = [pat for pat in cands if fn(decode_pat(pat)) and pat in wit_by_pat]
+        matching = [pat for pat in cands if fn(decode_pat(pat))]
+        show_props = show_props + PROP_GROUPS[-1][1]
+        if len({tuple(pat[p2i[p]] for p in show_props) for pat in matching}) != len(matching):
+            raise ValueError(f"Displayed properties do not distinguish all profiles in {title}")
         lines += [
             f"\\section{{{title} ({len(matching)} profiles)}}",
             "",
@@ -579,12 +613,12 @@ def generate_spaces_appendix(c, m, space_names: dict[str, str]) -> str:
 
     lines = [
         "% Auto-generated base-space inventory",
-        f"The \\DTNumWitnessed{{}} Lean-verified witness recipes in the certificate are built from {len(used)} distinct base spaces in \\texttt{{content/spaces/}}.",
+        f"The \\DTNumWitnessed{{}} witness recipes in the certificate use {len(used)} distinct named spaces from \\texttt{{content/spaces/}} and examples from solutions of open problems. The table counts the recipes using each named space.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{6.6cm}r@{}}",
         r"\toprule",
-        r"\# & Space & Lean type / module & Uses \\",
+        r"\# & Space & Lean type and module or space id & Uses \\",
         r"\midrule",
         r"\endhead",
         r"\bottomrule",
@@ -629,7 +663,7 @@ def generate_theorems_appendix(c, m) -> str:
 
     lines = [
         "% Auto-generated exclusion theorem table",
-        f"Under the ambient Kolmogorov hypothesis ($T_0$), the canonical Lean~4 implication library restricts all $T_0$ spaces to \\DTNumCandidates{{}} candidate combinations after projection to the study properties. The table below lists all {len(direct)} unconditional Lean-verified $\\ZFC$ implication theorems stated directly within the 23 study properties and ambient $T_0$ (additional multi-step exclusions pass through auxiliary library properties).",
+        f"Under the ambient Kolmogorov hypothesis ($T_0$), the implications leave \\DTNumCandidates{{}} candidates. The table lists all {len(direct)} unconditional Lean-verified $\\ZFC$ implications stated directly within the 27 study properties and ambient $T_0$. Further exclusions use auxiliary properties.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.2cm}@{}}",
@@ -697,12 +731,20 @@ def generate_bib(bib_entries: list[dict]) -> str:
 
 def build_all() -> dict[str, str]:
     c = load_content()
-    m = c.slices[STUDY_ID].sparse.manifest
+    study = c.slices[STUDY_ID]
+    m = study.sparse.manifest
+    if list(study.properties) != [p for _, props in PROP_GROUPS for p in props]:
+        raise ValueError("Monograph property groups differ from the domain theory study")
+    counts = status_rollup(c, study)["rows"]
+    # The tables split each group into ZFC witnesses and independent profiles.
+    if counts["candidates"] != counts["witness"] + counts["independent"]:
+        raise ValueError("Domain theory has candidates outside the two classified cases")
     space_names = {sid: sp.name for sid, sp in c.spaces.items()}
 
     outputs = {
-        "meta.tex": generate_meta(c, m),
-        "summary_tables.tex": generate_summary_tables(c, m),
+        "meta.tex": generate_meta(c, m, counts["independent"]),
+        "summary_tables.tex": generate_summary_tables(c, m, counts["independent"]),
+        "quasi_table.tex": generate_quasi_table(m),
         "implication_diagram.tex": generate_implication_diagram(),
         "operator_table.tex": generate_operator_table(),
         "frontier_table.tex": generate_scott_table(m),

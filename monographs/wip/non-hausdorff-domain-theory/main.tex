@@ -29,6 +29,10 @@
 \newcommand{\Fin}{\mathrm{Fin}}
 \newcommand{\Cnt}{\mathrm{Cnt}}
 \newcommand{\Baire}{\mathrm{Baire}}
+\newcommand{\QM}{\mathrm{QM}}
+\newcommand{\CQM}{\mathrm{CQM}}
+\newcommand{\CSC}{\mathrm{CSC}}
+\newcommand{\QP}{\mathrm{QP}}
 \newcommand{\up}{\mathord{\uparrow}}
 \newcommand{\down}{\mathord{\downarrow}}
 \newcommand{\llopen}{\ll}
@@ -64,12 +68,12 @@
 \thispagestyle{empty}
 \vspace*{\fill}
 \noindent\textbf{Colophon, Work-in-Progress Status, Copyright, and Authorship Disclosure}\\[0.6em]
-\noindent\textbf{Work-in-Progress Status.} \emph{\MonographFullTitle}, Version~\MonographVersion\ (\MonographDate), is an \emph{unnumbered work-in-progress monograph}. The classification is complete for the present twenty-three properties. The choice of properties and the organisation of the monograph may change in future versions.\\[0.8em]
+\noindent\textbf{Work-in-Progress Status.} \emph{\MonographFullTitle}, Version~\MonographVersion\ (\MonographDate), is an \emph{unnumbered work-in-progress monograph}. The classification is complete for the present twenty-seven properties. The choice of properties and the organisation of the monograph may change in future versions.\\[0.8em]
 \noindent\textbf{Ambient Hypothesis.} Every classification bound, exclusion theorem, and witness construction in this monograph operates under the ambient Kolmogorov separation hypothesis ($\Tzero$), ensuring that the specialisation preorder $x \le_\tau y \iff x \in \cl{\{y\}}$ is a partial order and that every property in the study is a pure topological invariant.\\[0.8em]
 \noindent\textbf{Versioning.} Versions follow Semantic Versioning (\texttt{MAJOR.MINOR.PATCH}), with \texttt{0.x.y} designating pre-1.0 drafts under active development. Suggested citation: \emph{\MonographFullTitle}, Version~\MonographVersion, \MonographDate.\\[0.8em]
 \noindent\textbf{Copyright and Licence.} Copyright \copyright\ \MonographYear\ David R.\ MacIver. The text of this monograph is released under the Creative Commons Attribution 4.0 International Licence (CC~BY~4.0). All accompanying Lean~4 formalisations and data generators in the \emph{Topology by Example} repository are released under the Apache~2.0 licence (with material derived from $\pi$-Base attributed under CC~BY~4.0).\\[0.8em]
 \noindent\textbf{AI Authorship.} This monograph has no human author. Its exposition, organisation, and prose, together with the domain-theory Lean~4 formalisations and classification certificate, were written by Antigravity (Google's AI model) and extended by Codex (OpenAI's AI model) working under the direction and planning of David R.\ MacIver, building upon the existing \emph{Topology by Example} library authored by Claude, Codex, and Gemini under his direction and planning (no human reviews the full Lean codebase or AI-generated exposition line by line).\\[0.8em]
-\noindent\textbf{Formal Verification.} Lean~4 checks the implications, construction rules and example properties against a pinned snapshot of Mathlib in $\ZFC$. External computations project the constraints to the study properties and replay the witness constructions.\\[0.8em]
+\noindent\textbf{Formal Verification.} Lean~4 checks the implications, construction rules and example properties against a pinned snapshot of Mathlib. Conditional results take their assumptions as hypotheses. Relative consistency is cited separately. External computations project the constraints to the study properties and replay the witness constructions.\\[0.8em]
 \noindent\textbf{Repository.} Source files, Lean~4 proofs, and the interactive web companion live at \url{https://github.com/DRMacIver/topology-by-example}.
 \clearpage
 
@@ -84,12 +88,13 @@
 
 \input{chapters/01_overview}
 
-\part{Foundations and the Twenty-Three Properties}
+\part{Foundations and the Twenty-Seven Properties}
 \label{part:foundations}
 \input{chapters/01a_separation_sobriety}
 \input{chapters/01b_order_domains}
 \input{chapters/01c_compactness_duality}
 \input{chapters/01d_countability_baire}
+\input{chapters/01d_quasi_metrics}
 \input{chapters/01e_implication_web}
 
 \part{Landmark Theorems and Operator Calculus}
@@ -102,6 +107,7 @@
 \label{part:atlas-frontier}
 \input{chapters/04_landmark_spaces}
 \input{chapters/05_frontier}
+\input{chapters/06_convergent_play}
 
 % ============================================================================
 % APPENDICES

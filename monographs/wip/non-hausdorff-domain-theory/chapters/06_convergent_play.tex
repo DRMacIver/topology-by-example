@@ -1,0 +1,379 @@
+\chapter{Convergent Play on Scott Spaces}
+\label{ch:convergent-play}
+
+Given a sequence of dense open sets, \cref{thm:first-scott-choice}
+constructs a sequence of points meeting them in turn. In the strong
+Choquet game the open sets are supplied one at a time. The second
+player must make each reply without knowing the later sets, and a
+convergent strategy must also produce a neighbourhood base.
+
+\begin{theorem}\label{thm:domain-game}
+Assume Martin's axiom at $\aleph_1$. Then every first-countable
+locally compact Scott dcpo admits a convergent strong Choquet strategy.
+If a Luzin set exists, there are first-countable locally compact Scott
+dcpos without a convergent strategy for each of the four combinations
+of compactness and coherence.
+\end{theorem}
+
+Both hypotheses are consistent relative to $\ZFC$. For Martin's
+axiom see \cite[Chapter~VIII, \S6]{kunen-1980-independence-proofs}.
+A Luzin set exists under the continuum hypothesis
+\cite[Chapter~5, \S2]{handbook-set-theoretic-topology}.
+The two assertions of \cref{thm:domain-game} are proved below with
+their respective hypotheses. These relative consistency results
+are the set-theoretic input to the independence conclusion.
+
+\section{Countable covers by upper sets}
+
+For a compact subset $K$ of a space $X$ and an open set $U$ containing
+$K$, consider the following requirement. For each family
+$(x_\alpha)_{\alpha<\omega_1}$ in $K$ there is a countable $C\subseteq U$
+with
+\begin{equation}\label{eq:predecessors}
+  \{x_\alpha:\alpha<\omega_1\}\subseteq
+       \bigcup_{c\in C}\up c.
+\end{equation}
+The family may have repetitions. We derive this requirement from a
+covering principle for preorders.
+
+Order a preorder $P$ so that a larger condition is stronger. Two
+conditions are \emph{compatible} if they have a common upper bound.
+A set is \emph{centred} if each finite subset has an upper bound.
+We use $\mathsf{MA}(\aleph_1)$ in the following form. In any nonempty
+preorder with no uncountable pairwise incompatible set, a family of at
+most $\aleph_1$ dense upward closed sets is met by a directed set.
+
+\begin{lemma}\label{lem:centred}
+Assume $\mathsf{MA}(\aleph_1)$. Suppose $P$ is nonempty and
+$P=\bigcup_k C_k$ where $k$ ranges over $\N$ and every pairwise
+incompatible subset of each $C_k$ is finite. Every family
+$(p_\alpha)_{\alpha<\omega_1}$ in $P$ is covered by countably many
+centred sets.
+\end{lemma}
+
+\begin{proof}
+Use auxiliary conditions $s$ assigning finitely many indices $\alpha$
+to natural numbers so that at each occupied number $n$ the assigned
+$p_\alpha$ have a common upper bound $u_n(s)$. Order the conditions
+by extension of their graphs, allowing an index to be assigned to
+more than one number. Equivalently, use finite subsets of
+$\N\times\omega_1$ satisfying the bound requirement.
+
+Choose the bounds and group the conditions by the finite set of occupied
+numbers and, for each such $n$, an index $k_n$ with $u_n(s)\in C_{k_n}$.
+In any infinite subfamily within one group, colour pairs by compatibility
+of their bounds at the first occupied number. Infinite Ramsey gives an infinite subfamily
+whose bounds are pairwise compatible, since pairwise incompatibility
+would contradict the property of $C_{k_n}$. Repeat this for the remaining
+occupied numbers. The union of any two remaining conditions is a
+condition. Thus a pairwise incompatible family meets each of countably
+many groups in only finitely many conditions.
+
+The requirement to assign $\alpha$ somewhere is dense, by use of a
+fresh number. Apply Martin's axiom to these requirements and take
+the union of the resulting directed family. Each number gives a
+centred set because any finitely many assignments occur together in
+one condition. All indices are covered.
+\end{proof}
+
+\begin{proposition}\label{prop:upper-sets}
+Under $\mathsf{MA}(\aleph_1)$, \eqref{eq:predecessors} holds for all
+compact $K\subseteq U$ with $U$ open in a locally compact Scott space.
+\end{proposition}
+
+\begin{proof}
+Given the family of points in $K$, choose a compact set $L\subseteq U$
+with $K\subseteq\Int L$. Put $K_0=K$ and successively take compact
+$K_{n+1}\subseteq\Int L$ with $K_n\subseteq\Int K_{n+1}$. At each
+step finitely many compact neighbourhoods suffice. Then
+$W=\bigcup_n K_n$ is open.
+
+Give $W$ the reverse specialisation order, so compatibility means
+having a common predecessor in $W$. An infinite subset of $K_n$ gives
+a sequence of distinct points. By \cref{lem:scott-sequence}, applied
+to $K_n\llopen W$, a subsequence has a common predecessor in $W$.
+In particular the subset cannot be pairwise incompatible.
+Apply \cref{lem:centred} to the given family. For each centred part
+$D$, the sets $L\cap\cl{\{p\}}$ for $p\in D$ are relatively closed
+in $L$ and have the finite intersection property, witnessed in $W$.
+Compactness gives a common predecessor in $L$. Choose one per part.
+\end{proof}
+
+\section{Turning the covers into a strategy}
+
+We need one countable family of open sets supplying neighbourhood
+bases at many points simultaneously. The following observation explains
+why covering $\aleph_1$ points at a time suffices.
+
+\begin{lemma}\label{lem:common-bases}
+Let $X$ be first countable and $S\subseteq X$. Suppose each subset
+of $S$ of size at most $\aleph_1$ admits a countable family of open
+sets supplying neighbourhood bases in $X$ at all its points.
+Then $S$ admits such a family.
+\end{lemma}
+
+\begin{proof}
+Fix countable open bases $\mathcal B_x$ at individual points.
+Suppose no countable family works on all of $S$.
+Recursively choose $x_\alpha\in S$ and open $U_\alpha$
+containing it, for $\alpha<\omega_1$, so that no member of an earlier
+$\mathcal B_{x_\beta}$ contains $x_\alpha$ and lies in $U_\alpha$.
+Only countably many sets have been used at each stage.
+By hypothesis there is a common countable family $\mathcal T$ for
+the chosen points. Find $V_\alpha,W_\alpha\in\mathcal T$ and
+$B_\alpha\in\mathcal B_{x_\alpha}$ with
+\[
+ x_\alpha\in V_\alpha\subseteq B_\alpha\subseteq W_\alpha
+       \subseteq U_\alpha .
+\]
+Choose from right to left. Some pair $(V_\alpha,W_\alpha)$ repeats,
+and the earlier $B_\alpha$ contradicts the requirement at the later stage.
+\end{proof}
+
+\begin{proposition}\label{prop:strategy-from-covers}
+Suppose $X$ is first countable, locally compact and sober, and
+\eqref{eq:predecessors} holds whenever $K\subseteq U$ with $K$
+compact and $U$ open. Then $X$ admits a convergent strategy.
+\end{proposition}
+
+\begin{proof}
+Fix a mark $x\in U$ and a compact neighbourhood $P$ of $x$ in $U$.
+Starting with $V_0=U$, choose compact saturated $L_n$ so that
+\[
+  P\subseteq V_{n+1}=\Int L_n\subseteq L_n\subseteq V_n.
+\]
+Take finitely many compact neighbourhoods covering $P$ by their
+interiors and saturate their union. Write $K=\bigcap_n L_n$.
+Sobriety gives well-filteredness, so every open set containing $K$
+contains some $L_n$, hence some $V_{n+1}$. Applied to the union of
+an open cover of $K$ this also proves that $K$ is compact.
+
+Consider at most $\aleph_1$ minimal points of $K$. Choose countably
+many points in each $V_n$ whose upper sets cover the chosen points.
+Combine countable open local bases at all the covering points.
+For a chosen minimal point $a$ and an open neighbourhood $G$ of $a$,
+minimality gives
+\[
+    K\subseteq G\cup (X\setminus\cl{\{a\}}).
+\]
+Some $V_n$ lies in this union. A covering point in $V_n$ below $a$
+must belong to $G$, and all its neighbourhoods contain $a$.
+Thus the combined family supplies bases at the chosen points.
+By \cref{lem:common-bases} one countable family works for all minimal
+points of $K$. Every $y\in K$ lies above such a point. Indeed, the
+closures of singletons from any chain of predecessors in $K$ have
+the finite intersection property in $K$, so Zorn's lemma applies.
+
+At move $x_i\in U_i$ choose $K_i$ as above and enumerate the family
+of open sets as $(T_{ij})_j$. At turn $n$ reply with
+$U_n\cap\Int K_n$ intersected with all $T_{ij}$ for which $i,j<n$
+and $x_n\in T_{ij}$. This is a finite intersection of neighbourhoods.
+For fixed $i$, the later marks have a cluster point $y_i\in K_i$ by
+compactness. Take a minimal point $a_i\in K_i$ below $y_i$. Each
+neighbourhood of $a_i$ contains some $T_{ij}$ containing $a_i$,
+hence containing $y_i$. Some mark $x_n$ with $n>\max\{i,j\}$ lies
+there. The reply forces $U_{n+1}\subseteq T_{ij}$.
+
+Any two open sets meeting $\{a_i:i\in\N\}$ therefore contain a common
+move $U_m$, hence also $a_m$. The set is irreducible. By sobriety
+its closure equals $\cl{\{z\}}$ for some $z$. Every $U_i$ contains
+$a_i$ and therefore $z$. Every neighbourhood of $z$ meets the set of
+$a_i$ and thus contains a move. This is convergence.
+\end{proof}
+
+The first assertion of \cref{thm:domain-game} follows from
+\cref{thm:first-scott,prop:upper-sets,prop:strategy-from-covers}.
+
+\section{A space of tagged products}
+\label{sec:tagged-products}
+
+A \emph{Luzin set} in Baire space $\N^{\N}$ is an uncountable set
+meeting every meagre set in a countable set. Suppose such a set exists.
+For each $i\in\N$ take a finite discrete alphabet $E_i$ of cardinality
+$(i+2)^{i+1}+1$. There is an uncountable $A\subseteq\prod_i E_i$ such that
+\begin{equation}\label{eq:thin-labels}
+   A\cap\prod_i T_i\text{ is countable whenever }T_i\subsetneq E_i
+   \text{ for every }i .
+\end{equation}
+Indeed, the product has a dense copy of Baire space. Distinguish one
+letter at each coordinate and use sequences departing from these
+letters infinitely often. At each step choose the next departure
+position together with its new letter. There are countably infinitely
+many choices, each described by a finite word, and this coding is a
+homeomorphism. Each product of proper subsets is closed with empty
+interior. Its intersection with the dense copy is nowhere dense there,
+so the image $A$ of a Luzin set has the desired property.
+
+\subsection{Points and neighbourhoods}
+
+For $0\le t<1$ put $c_i(t)=(i+2)^{\lfloor(i+1)t\rfloor}$.
+A point $x$ has a parameter $t_x\in[0,1)$ and nonempty letter sets
+$T_i(x)\subseteq E_i$ with $|T_i(x)|\le c_i(t_x)$. It also has a
+set of tags $R(x)\subseteq A\times\{0,1\}$. Each tag $(a,b)$ requires
+$a_i\in T_i(x)$ for every $i$. All tags at a point must have the
+same colour $b$. The empty set of tags is permitted.
+
+Use basic neighbourhoods of $x$ consisting of all $y$ satisfying
+\[
+ t_y<r,\qquad T_i(y)\subseteq T_i(x)\ (i<n),\qquad
+ R(y)\cap F=\varnothing ,
+\]
+where $r>t_x$, $n\in\N$ and $F$ is a finite set of tags disjoint from
+$R(x)$. At any point of such a neighbourhood, the tests with the same
+$r,n,F$ give a smaller neighbourhood. Finite intersections at $x$
+amount to decreasing $r$, increasing $n$ and taking unions of exclusions.
+The specialisation order is
+\[
+ x\le y\quad\Longleftrightarrow\quad
+ t_y\le t_x,\quad T_i(y)\subseteq T_i(x)\ \text{for all }i,\quad
+ R(y)\subseteq R(x).
+\]
+The tests give each of these comparisons separately, and the comparisons
+put $y$ in every neighbourhood of $x$. In particular the space is $\Tzero$.
+
+At $x$ only countably many labels fit all $T_i(x)$, by
+\eqref{eq:thin-labels}. To exclude a tag on any other label, increase
+$n$ to test a coordinate where the label fails. Thus a countable
+family of finite tag exclusions suffices. Together with the initial
+letter tests and a sequence of bounds decreasing to $t_x$, this gives
+first countability. The space is noncompact since the open sets
+$t_y<r$ for $r<1$ cover it without a finite subcover.
+
+\subsection{Compactness and directed completeness}
+
+Every ultrafilter containing $\{x:t_x\le s\}$ for some $s<1$ has
+a greatest limit. Take the ordinary limit $t$ of the parameters in
+$[0,s]$. At each coordinate choose the unique letter set $T_i$
+occurring on a member of the ultrafilter. This is possible by finiteness.
+It satisfies the bound at $t$, since near $t$ the value of
+$\lfloor(i+1)u\rfloor$ cannot exceed $\lfloor(i+1)t\rfloor$.
+Keep a tag precisely when the points carrying it form a member of the
+ultrafilter. Finite intersections show that every retained tag fits
+each letter set and that the colours agree. The resulting point $z$
+is a limit, since each basic neighbourhood imposes only finitely many
+tests. At any other limit the parameter must be at least $t$, the
+letter sets must contain the $T_i$, and no retained tag can be absent.
+Thus $z$ is greatest.
+
+In a basic neighbourhood of $x$ replace $t_y<r$ by $t_y\le s$ for
+$t_x<s<\min\{1,r\}$. The greatest limit of any ultrafilter containing
+the smaller set satisfies all its tests, so this is a compact
+neighbourhood. The same argument makes each level $t_y\le s$ compact.
+For coherence, an ultrafilter containing the intersection of two
+compact saturated sets has a limit in each. Either limit gives a bound
+$t_y\le s$ on a member of the ultrafilter. The greatest limit then
+belongs to both sets by saturation.
+
+For a nonempty directed set $D$, extend the filter of its tails to
+an ultrafilter. It converges to every member of $D$ because opens are
+upper. Its greatest limit therefore exists, is an upper bound of $D$
+and belongs to $\cl D$. For any upper bound $u$, the closed set
+$\cl{\{u\}}$ contains $D$, hence contains this limit. It follows that
+the limit is the supremum. Thus we have a $d$-space.
+
+\subsection{Recovering the Scott topology}
+
+Every open set is now Scott open. Suppose a Scott open $U$ fails to be
+open at $x\in U$. Take a sequence outside $U$ converging to $x$.
+The purpose of the positive parameters is to allow unions of tails of
+a suitable subsequence.
+
+Choose $r_n$ strictly decreasing to $t_x$, with $t_x<r_n<1$. For
+each $n$ take $m_n$ large enough that
+\[
+  (i+2)c_i(r_{n+1})\le c_i(r_n)\qquad(i\ge m_n).
+\]
+This follows once $(i+1)(r_n-r_{n+1})>1$. Pass to a subsequence of
+one colour, assigning an arbitrary colour to points without tags.
+Thin it further to $(u_j)$ so that $t_{u_j}<r_{j+1}$ and
+\[
+  T_i(u_j)\subseteq T_i(x)
+  \quad\text{if }i<j\text{ or }i<m_n\text{ for some }n\le j .
+\]
+These are finitely many tests at each step. Form $w_n$ of parameter
+$r_n$ with
+\[
+  T_i(w_n)=T_i(x)\cup\bigcup_{j\ge n} T_i(u_j),
+  \qquad R(w_n)=\bigcup_{j\ge n} R(u_j).
+\]
+All tags fit and have one colour. For $i<m_n$ there are no new letters.
+For $i\ge m_n$ only the terms $n\le j\le i$ can add letters. Counting
+$T_i(x)$, at most $i+2$ sets of size at most $c_i(r_{n+1})$ suffice.
+This proves the bound at $r_n$.
+
+The $w_n$ increase and $w_n\le u_n$, so they lie outside $U$.
+Their supremum has parameter at most $t_x$ and letter sets contained
+in the $T_i(x)$, since each coordinate union eventually equals $T_i(x)$.
+Each tag absent at $x$ is eventually absent from the $u_j$ by
+convergence, hence absent at the supremum. The supremum thus lies
+above $x$, contradicting Scott openness of $U$.
+
+\subsection{Why a convergent strategy is impossible}
+
+The compact level $H$ at parameter zero is the intersection of the
+open sets $t_x<1/(n+1)$. A convergent strategy would restrict to $H$.
+Indeed, lift each move in $H$ to an ambient open set, intersect it
+with the previous reply and the $n$th defining open, and return the
+new reply restricted to $H$. The point of convergence of the simulated
+play belongs to every defining open. The resulting relative moves form
+a base at that point.
+
+In a compact space a convergent strategy gives a single countable
+family supplying bases at all closed points. Start with the whole
+space. At a finite level of replies covering the space, mark each
+point in one covering reply, with that reply as the next move.
+Keep a finite subcover of the new replies with their histories.
+At a fixed closed point $x$, the replies containing $x$ form a
+finitely branching tree meeting every level. An infinite branch gives
+a base at a point $y$, and every neighbourhood of $y$ contains $x$.
+Closedness forces $y=x$. Thus the replies at all levels give the
+required countable family.
+
+At level zero every letter set is a singleton. For each $a\in A$
+there are two points $a^0,a^1$ with these letters and just the tag
+$(a,0)$ or $(a,1)$ respectively. They are closed in $H$, since any
+predecessor there must keep the letters and tag and cannot add a tag
+of the opposite colour. For an open $V$ of $H$ let
+\[
+  S_V=\{a\in A:a^1\in V,\ a^0\notin V\}.
+\]
+At $a^1$ for $a\in S_V$, take a basic neighbourhood inside $V$.
+It specifies an initial word and excludes finitely many tags. For
+each $b\in S_V$ with this initial word it must exclude $(b,0)$.
+Hence each $a\in S_V$ has an initial word shared by only finitely
+many members of $S_V$. There are countably many initial words, so
+$S_V$ is countable. But each $a^1$ has a neighbourhood missing $a^0$.
+The countable family of bases would therefore cover $A$ by countably
+many countable $S_V$, which is impossible.
+
+\section{The four profiles}
+
+Write $X$ for the space just constructed. Let $F$ be the rooted
+fork, an Alexandrov space with a least point, two incomparable
+points above it and countably infinitely many maximal points above
+both. Each of the two incomparable points also has a private maximal
+successor. Every directed set has a greatest member, so $F$ is a
+Scott dcpo. Least open neighbourhoods give first countability and
+local compactness. The principal upper sets of the two incomparable
+points are compact and saturated, but their intersection is infinite
+discrete. Thus $F$ fails coherence.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Coherent & Incoherent \\
+\midrule
+Noncompact & $X$ & $X\oplus F$ \\
+Compact & $\OpExt{X}$ & $\OpExt{X\oplus F}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+By \cref{ch:operators} each entry is a first-countable locally compact
+Scott dcpo without a convergent strategy. This proves the second
+assertion of \cref{thm:domain-game}. In the projection of the verified
+implications, the only positive properties common to these four
+profiles are $\Dsp$, $\WF$, $\Sob$, $\Scott$, $\Core$, $\LCmp$,
+$\mathrm{C}_1$ and $\Baire$. Apart from $\Cmp$ and $\Coh$ all other
+properties fail throughout. These are exactly the four candidates
+without a $\ZFC$ witness, completing the classification.

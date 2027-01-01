@@ -113,6 +113,86 @@ def test_selected_witnesses_match_exact_candidate_projection(sparse_content, rea
     assert spec["properties"] == list(sparse_content.slices[STUDY].properties)
 
 
+def test_domain_quasi_polish_extension(sparse_content):
+    """Every old profile extends in ZFC. Each exception has both conditional proofs."""
+    from collections import Counter
+
+    from topology_by_example.sparse_studies import conditional_refutations, conditional_witnesses
+
+    study = sparse_content.slices["non-hausdorff-domain-theory"]
+    spec = yaml.safe_load((ROOT / "notes/non-hausdorff-domain-study/study.yaml").read_text())
+    assert spec["properties"] == list(study.properties)
+    assert list(study.properties[23:]) == [
+        "quasi-metrizable", "completely-quasi-metrizable",
+        "convergently-strongly-choquet", "quasi-polish",
+    ]
+    assert all(not sparse_content.properties[p].counted for p in study.properties[23:])
+    zfc = study.sparse.witnesses.keys()
+    original = (1 << 23) - 1
+    extensions = Counter(r & original for r in study.sparse.candidates)
+    assert len(extensions) == 1494
+    assert extensions.keys() == {r & original for r in zfc}
+    assert Counter(extensions.values()) == {1: 1113, 2: 298, 3: 68, 4: 15}
+    assert Counter(r >> 23 for r in zfc) == {
+        word("0000"): 885, word("1000"): 756, word("0010"): 174,
+        word("1110"): 56, word("1111"): 98,
+    }
+
+    exceptions = set(study.sparse.candidates) - zfc
+    realised = conditional_witnesses(sparse_content, study)
+    excluded = conditional_refutations(sparse_content, study)
+    assert len(exceptions) == 4
+    assert exceptions == realised.keys() == excluded.keys()
+    for row in exceptions:
+        assert any(w.requires == ("exists-luzin-set",) for w in realised[row])
+        assert any(r.axioms == ("martins-axiom-aleph-one",) for r in excluded[row])
+
+
+def test_domain_extension_implications(sparse_content):
+    """The guide's sixteen implications suffice, and omitting any line changes the answer."""
+    study = sparse_content.slices["non-hausdorff-domain-theory"]
+    guide = (ROOT / "notes/non-hausdorff-domain-study/quasi-polish.md").read_text()
+    table = guide.split("Extra profiles if omitted |", 1)[1].split("\n\n", 1)[0]
+    proofs, extra = [], []
+    for line in table.splitlines():
+        links = re.findall(r"\(\.\./\.\./content/theorems/([a-z0-9-]+)\.md\)", line)
+        if not links:
+            continue
+        proof = [sparse_content.theorems[k] for k in links]
+        for th in proof:
+            assert th.kind == "implication" and th.status == "lean" and th.conclusion
+            assert not th.axioms and not th.conditions
+        proofs.append(proof)
+        extra.append(int(line.split("|")[-2]))
+    assert len(proofs) == 16 and min(extra) > 0
+
+    def excludes(proof, given, forbidden):
+        # Each line may use auxiliary properties, independently of the other lines.
+        known = given.copy()
+        for th in proof:
+            if known.issuperset(th.hypotheses):
+                if th.conclusion in forbidden:
+                    return True
+                known.add(th.conclusion)
+        return False
+
+    old = {r & ((1 << 23) - 1) for r in study.sparse.witnesses}
+    tails = [word(s) << 23 for s in ("0000", "1000", "0010", "1110", "1111")]
+    assert len(old) * len(tails) == 7470
+    survivors, sole_failures = set(), [0] * len(proofs)
+    for row in (prefix | tail for prefix in old for tail in tails):
+        given = {(p, bool(row >> i & 1)) for i, p in enumerate(study.properties)}
+        given.update((p, True) for p in study.ambient)
+        forbidden = {(p, not v) for p, v in given}
+        failures = [i for i, proof in enumerate(proofs) if excludes(proof, given, forbidden)]
+        if not failures:
+            survivors.add(row)
+        elif len(failures) == 1:
+            sole_failures[failures[0]] += 1
+    assert survivors == set(study.sparse.candidates)
+    assert sole_failures == extra
+
+
 def test_compact_construction_premises(sparse_content):
     """Check the hypotheses of the four hand-written compact Hausdorff arguments."""
     from topology_by_example.compact_profiles import construction_words
