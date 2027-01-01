@@ -12,7 +12,7 @@ import pytest
 from topology_by_example.content import expand_rule, load_content
 from topology_by_example.pair_coverage import (
     Answer, Theory, _ConditionalProfiles, _consistency, _extra_facts, _measurable_examples,
-    _separable_dowker, _signed_solutions, assignments, canonical_rules, constructions,
+    _quasi_polish_products, _separable_dowker, _signed_solutions, assignments, canonical_rules, constructions,
     link_open_questions, named_profiles, recipes, record, write_csv,
 )
 
@@ -299,6 +299,36 @@ def test_separable_dowker_needs_the_unconditional_solution():
     proof.lean_declaration = 'DifferentTheorem'
     assert not _separable_dowker({key: entry})
     assert not _separable_dowker({})
+
+
+def test_productive_quasi_polish_needs_the_unrestricted_product_model():
+    key = 'TBE-OP-0006'
+    prefix = 'TopologyByExample.OpenProblems.Resolved.TbeOp0006.'
+    proof = SimpleNamespace(side='consistent_not', lean_declaration=prefix + 'disproved',
+                            forcing_declaration=prefix + 'consistent')
+    entry = SimpleNamespace(
+        lean_name='TopologyByExample.OpenProblems.SetTheoreticFlagship.MichaelLindelofProductProblem',
+        awards=[proof])
+    theorem = SimpleNamespace(status='lean', axioms=(),
+                              lean='TopologyByExample.QuasiPolishSpace.all_productivelyLindelof_iff_products')
+    content = SimpleNamespace(theorems={'quasi-polish-productively-lindelof': theorem})
+    variables = {'quasi-polish': 1, 'productively-lindelof': 2}
+    exclusions = _quasi_polish_products(content, variables, {key: entry})
+    assert exclusions == {key: [-1, 2]}
+    q = (('quasi-polish', True), ('productively-lindelof', False))
+    answers = {q: Answer()}
+    with closing(Theory(variables, [])) as theory:
+        _consistency(answers, theory, {}, {}, exclusions)
+        assert answers[q].status == 'conditional exclusion'
+        assert not list(theory.refutations([q]))
+    proof.forcing_declaration = 'AnotherModel'
+    assert not _quasi_polish_products(content, variables, {key: entry})
+    proof.forcing_declaration = prefix + 'consistent'
+    proof.lean_declaration = 'AnotherSolution'
+    assert not _quasi_polish_products(content, variables, {key: entry})
+    proof.lean_declaration = prefix + 'disproved'
+    theorem.status = 'draft'
+    assert not _quasi_polish_products(content, variables, {key: entry})
 
 
 def test_measurable_examples_require_the_verified_declaration():

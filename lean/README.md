@@ -96,6 +96,13 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   constructions by games. `QuasiNeighbourhoods` localises the quotient
   argument. `QuasiDoubleOrigin` and `QuasiSorgenfrey` give examples
   separating the properties.
+  `QuasiAnalytic` and `QuasiProductive` relate quasi-Polish spaces to Baire
+  space. `QuasiOuter` and `QuasiGenerated` give countable type and compact
+  coherence. `QuasiScott` treats convergent strategies on C-spaces, with
+  `QuasiScottExamples`, `QuasiScottSupports` and `QuasiScottTests` covering
+  powers of Sierpiński space and compact Hausdorff probes. `QuasiLong`
+  and `QuasiMoore` give obstructions to quasi-metrizability, and
+  `QuasiMeasurable` treats the measurable cardinal bound.
 * `Theorems/CompletelyBaireCriteria` treats closed subspaces using
   well-filteredness and the nodec property. `Spaces/RealDirectSumVolterra`
   separates two dense Gδ sets by the sign of the last nonzero coordinate.
