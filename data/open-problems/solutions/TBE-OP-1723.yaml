@@ -16,3 +16,13 @@ notes: >-
   points of the Ψ-space then has a limit along the P-point. For a sequence of nonempty
   closed sets of isolated points take the closure of the limits of their selections. This
   gives a Vietoris limit, hence pseudocompactness by density. Existence in ZFC remains open.
+
+  Literature context added after this award (not part of the formalisation): Guzmán, Hrušák,
+  Rodrigues, Todorčević and Tomita (2022, Theorem 2.4, arXiv:2004.08760) identify the
+  universal statement for every infinite MAD family with the Novák number of ω* being
+  greater than 𝔠. Separately, Corral and Rodrigues (2024, Theorems 5 and 6,
+  arXiv:2309.03405v2) establish existence under 𝔞𝔭 = 𝔠 or ◇(𝔟), respectively; the latter gives a family of size
+  ℵ₁. Rodrigues and Ynone (preprint arXiv:2611.23850v1, Theorem 1.4, 18 November 2026) prove that under
+  𝔟 = 𝔠 any infinite AD family of cardinality less than 𝔠 has an extension to a MAD family
+  with pseudocompact Vietoris hyperspace. These are literature results, not additional Lean
+  certificates or awards; the existence question in ZFC is still open.
