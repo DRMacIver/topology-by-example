@@ -81,7 +81,7 @@ def test_compact_hausdorff_independence_populated(engine):
 
 
 def test_first_countable_locally_compact_scott_dcpos_are_sober(engine):
-    """Every remaining domain profile has a witness, including the four variants of He's example."""
+    """The classification is complete and each hypothesis of the sobriety theorem is necessary."""
     study = engine.study("non-hausdorff-domain-theory")
     counts = study.counts()
     assert counts["total"] == counts["zfc_witness"] == 1494
@@ -89,6 +89,10 @@ def test_first_countable_locally_compact_scott_dcpos_are_sober(engine):
     nonsober = study.where("d-space & scott & locally-compact & ~sober")
     assert len(nonsober) == 4
     assert not nonsober.where("first-countable")
+    hypotheses = ("d-space", "scott", "locally-compact", "first-countable")
+    for omitted in hypotheses:
+        others = " & ".join(prop for prop in hypotheses if prop != omitted)
+        assert study.where(f"~sober & {others}"), omitted
 
 
 def test_adhoc_rust_projection_matches_dense_slice(engine):
