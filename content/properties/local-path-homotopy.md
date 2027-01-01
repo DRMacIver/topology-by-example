@@ -27,3 +27,13 @@ space one can [reduce the comparison to loops based at $x$](../theorems/locally-
 The condition also follows from [a contraction of a neighbourhood in the ambient space](../theorems/semilocally-contractible-local-path-homotopy.md).
 It lets one [assign group elements to small path segments](../theorems/order-two-partial-lifts.md)
 using just their endpoints within a given neighbourhood.
+
+The [antipodal sequence space with a cocountable point](../spaces/antipodal-sequences-with-cocountable-point/index.md)
+is [semilocally simply connected](../spaces/antipodal-sequences-with-cocountable-point/semilocally-simply-connected.md)
+but fails local homotopy of parallel paths. Its
+[point closures are singletons](../spaces/antipodal-sequences-with-cocountable-point/t1.md)
+and its [dimension is at most one](../spaces/antipodal-sequences-with-cocountable-point/dim-at-most-one.md).
+Local homotopy of parallel paths would therefore give
+[partial lifts](../theorems/order-two-partial-lifts-compact-point-closures.md)
+and hence [torsion-free fundamental groups](../theorems/partial-lifts-torsion-free-fundamental-group.md),
+contradicting the [element of order two](../spaces/antipodal-sequences-with-cocountable-point/torsion-free-fundamental-group.md).
