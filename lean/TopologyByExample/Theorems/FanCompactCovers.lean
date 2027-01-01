@@ -120,6 +120,31 @@ private theorem escapes_history (F : (ℕ → Set (Set X)) → ℕ → Set (Set 
   rw [← hstep, ← hF U _ n (fun i hi ↦ (hplay _ _ (Nat.lt_succ_of_le hi)).symm)]
   exact hkw.trans (subset_sUnion_of_mem hn)
 
+-- Points covered by the finite response no matter which legal move comes next.
+private def compulsory (F : (ℕ → Set (Set X)) → ℕ → Set (Set X)) (s : History X) : Set X :=
+  {y | ∀ U, Legal .compact U → y ∈ ⋃₀ F (extend s.val.1 s.val.2 U) s.val.2}
+
+private theorem compulsory_relative (F : (ℕ → Set (Set X)) → ℕ → Set (Set X))
+    (hw : ∀ U, (∀ n, Legal .compact (U n)) →
+      ∀ n, F U n ⊆ U n ∧ (F U n).Finite) (s : History X) :
+    WayBelowOpen (compulsory F s) univ := by
+  apply wayBelowOpen_univ_of_relative
+  intro U hu
+  by_cases he : univ ∈ unions U
+  · obtain ⟨V, hv, hf, hV⟩ := he
+    exact ⟨V, hv, hf, hV.symm ▸ subset_univ _⟩
+  have hl := unions_legal (k := .compact) (fun _ hs ↦ hs) hu he
+  have hlegal (i) : Legal .compact (extend s.val.1 s.val.2 (unions U) i) := by
+    rcases lt_or_ge i s.val.2 with hi | hi
+    · rw [extend_of_lt hi]
+      exact s.property i hi
+    rw [extend_of_le hi]
+    exact hl
+  obtain ⟨hs, hf⟩ := hw _ hlegal s.val.2
+  rw [extend_of_le le_rfl] at hs
+  obtain ⟨V, hv, hfin, hsub⟩ := flatten_finite hs hf
+  exact ⟨V, hv, hfin, fun _ hx ↦ hsub (hx _ hl)⟩
+
 -- The game only needs a class of countable tests admitting compact diagonals.
 private theorem relative_meets_tests (h : Wins .compact .fin .history X) (x : X)
     (P : Set X → Prop)
@@ -131,25 +156,8 @@ private theorem relative_meets_tests (h : Wins .compact .fin .history X) (x : X)
   classical
   by_contra hn
   obtain ⟨F, hF, hw⟩ := h.out
-  let B (s : History X) := {y | ∀ U, Legal .compact U →
-    y ∈ ⋃₀ F (extend s.val.1 s.val.2 U) s.val.2}
-  have hb (s : History X) : WayBelowOpen (B s) univ := by
-    apply wayBelowOpen_univ_of_relative
-    intro U hu
-    by_cases he : univ ∈ unions U
-    · obtain ⟨V, hv, hf, hV⟩ := he
-      exact ⟨V, hv, hf, hV.symm ▸ subset_univ _⟩
-    have hl := unions_legal (k := .compact) (fun _ hs ↦ hs) hu he
-    have hlegal (i) : Legal .compact (extend s.val.1 s.val.2 (unions U) i) := by
-      rcases lt_or_ge i s.val.2 with hi | hi
-      · rw [extend_of_lt hi]
-        exact s.property i hi
-      rw [extend_of_le hi]
-      exact hl
-    obtain ⟨hs, hf⟩ := (hw _ hlegal).1 s.val.2
-    rw [extend_of_le le_rfl] at hs
-    obtain ⟨V, hv, hfin, hsub⟩ := flatten_finite hs hf
-    exact ⟨V, hv, hfin, fun _ hx ↦ hsub (hx _ hl)⟩
+  let B := compulsory F
+  have hb := compulsory_relative F fun U hU ↦ (hw U hU).1
   let A (I : Finset (History X)) :=
     saturation ({x} : Set X) ∪ ⋃ s ∈ (I : Set (History X)), B s
   have ha (I) : WayBelowOpen (A I) univ := by
