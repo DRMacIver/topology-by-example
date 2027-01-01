@@ -31,6 +31,29 @@ open Games
 
 variable {X : Type*} [TopologicalSpace X] {x : X} {D : Set X}
 
+/-- If each respecting play converges, one of the allowed sets
+refines any given neighbourhood on D, with history drawn from D. -/
+theorem refines_support {V : List X → Set X}
+    (hw : ∀ u : ℕ → X, (∀ n, u n ∈ V (past u n)) → Tendsto u atTop (𝓝 x))
+    (D : Set X) {U : Set X} (hu : U ∈ 𝓝 x) :
+    ∃ l : List D, D ∩ V (l.map Subtype.val) ⊆ U := by
+  by_contra! hn
+  have hex (l : List D) : ∃ y : D, y.val ∈ V (l.map Subtype.val) ∧ y.val ∉ U := by
+    obtain ⟨z, ⟨hz, hm⟩, he⟩ := not_subset.mp (hn l)
+    exact ⟨⟨z, hz⟩, hm, he⟩
+  choose d hm hd using hex
+  obtain ⟨a, ha⟩ := follow d
+  let u := Subtype.val ∘ a
+  have hp (i) : past u i = (past a i).map Subtype.val := by
+    induction i with
+    | zero => rfl
+    | succ i ih => rw [past, past, List.map_cons, ih]; rfl
+  have hw' (i) : u i ∈ V (past u i) := by
+    rw [hp, show u i = (d (past a i)).val from congr_arg Subtype.val (ha i)]
+    exact hm _
+  obtain ⟨i, hi⟩ := ((hw u hw').eventually hu).exists
+  exact hd (past a i) (ha i ▸ (show (a i).val ∈ U from hi))
+
 /-- Restrict the response histories to points of D. -/
 theorem History.refines (h : History x) (hd : D.Countable) :
     ∃ V : ℕ → Set X, (∀ n, Meets x (V n)) ∧
@@ -40,23 +63,9 @@ theorem History.refines (h : History x) (hd : D.Countable) :
   obtain ⟨e, hs⟩ := exists_surjective_nat (List D)
   let V (l : List D) := W (l.map Subtype.val)
   refine ⟨V ∘ e, fun _ ↦ hw _, fun U hu ↦ ?_⟩
-  by_contra! hn
-  have hex (l : List D) : ∃ y : D, y.val ∈ V l ∧ y.val ∉ U := by
-    obtain ⟨i, rfl⟩ := hs l
-    obtain ⟨z, ⟨hz, hm⟩, he⟩ := not_subset.mp (hn i)
-    exact ⟨⟨z, hz⟩, hm, he⟩
-  choose d hm hd using hex
-  obtain ⟨a, ha⟩ := follow d
-  let u := Subtype.val ∘ a
-  have hp (i) : past u i = (past a i).map Subtype.val := by
-    induction i with
-    | zero => rfl
-    | succ i ih => rw [past, past, List.map_cons, ih]; rfl
-  have hw' (i) : u i ∈ W (past u i) := by
-    rw [hp, show u i = (d (past a i)).val from congr_arg Subtype.val (ha i)]
-    exact hm _
-  obtain ⟨i, hi⟩ := ((he u hw').eventually hu).exists
-  exact hd (past a i) (ha i ▸ (show (a i).val ∈ U from hi))
+  obtain ⟨l, hl⟩ := refines_support he D hu
+  obtain ⟨n, rfl⟩ := hs l
+  exact ⟨n, hl⟩
 
 /-- A winning strategy implies countable control on every countable
 support, even if the point lies outside it. -/
