@@ -21,3 +21,6 @@ Use the [formula](transversal-spectrum.md) $9+e_1+e_2$ with
 $e_1\le e_2$. It equals ten precisely when $e_1=0$ and $e_2=1$.
 These are the assertions in order. In particular the criterion
 does not by itself show the consistency of the two assertions together. $\blacksquare$
+
+The [Cohen trace hypothesis gives both assertions](transversal-ten-profiles.md).
+It is one of [three hypotheses realising the three counts](transversal-spectrum-models.md).

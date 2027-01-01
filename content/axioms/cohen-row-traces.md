@@ -29,3 +29,14 @@ All three hold in the [Cohen extension](../theorems/cohen-row-traces-extension.m
 The second fails under [CH](ch.md). The hypothesis yields
 [ω-Rothberger selection](../theorems/cohen-groupable-omega-rothberger.md)
 for Rothberger ω-Menger spaces with groupable ω-subcovers.
+
+The first clause has a [closed cover formulation](../theorems/cohen-closed-covers.md)
+for sequences in second countable spaces. It suffices to
+[test it on Cantor space](../theorems/cohen-traces-cantor.md).
+It gives an [upper bound on second countable weak $\lambda$-spaces](../theorems/cohen-weak-lambda.md)
+and [forces $\mathfrak b=\aleph_1$](../theorems/cohen-traces-bounding.md).
+
+Together with the clauses on the [continuum](../theorems/cohen-row-traces-implies-continuum-aleph-two.md)
+and the [covering number](../theorems/cohen-row-traces-implies-not-meagre-covering-aleph-one.md),
+it gives [exactly ten joint profiles](../theorems/transversal-ten-profiles.md)
+of the five $\alpha$-properties and the two transversal dichotomies.

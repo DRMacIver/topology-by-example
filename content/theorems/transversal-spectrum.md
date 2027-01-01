@@ -58,3 +58,6 @@ account for all but rows 2 and 3 of that table.
 These add two distinct profiles when available. Since $\alpha_{1.5}$
 implies $\alpha_2$, we have $e_1\le e_2$. This determines
 [exactly when the count is ten](transversal-spectrum-ten.md). $\blacksquare$
+
+The [three sets of profiles](transversal-profile-cases.md) are
+each realised under a [consistent hypothesis](transversal-spectrum-models.md).

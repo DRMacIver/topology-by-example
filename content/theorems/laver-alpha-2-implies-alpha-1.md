@@ -73,3 +73,10 @@ Under [CH](../axioms/ch.md), the
 [first matrix example](../spaces/matrix-alpha-1-5/index.md) has
 [$\alpha_{1.5}$](../properties/alpha-1-5.md), hence
 [$\alpha_2$](alpha-1-5-implies-alpha-2.md), and fails $\alpha_1$.
+
+The [Cohen trace hypothesis](../axioms/cohen-row-traces.md) separates
+the two universal implications. It gives
+[$\alpha_{1.5}\Rightarrow\alpha_1$](cohen-alpha-1-5-implies-alpha-1.md)
+together with [a countable counterexample](cohen-alpha-2-without-1-5.md)
+to $\alpha_2\Rightarrow\alpha_1$, since
+[$\alpha_1$ implies $\alpha_{1.5}$](alpha-1-implies-alpha-1-5.md).
