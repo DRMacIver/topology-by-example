@@ -95,8 +95,8 @@ theorem point_model_of_failure (hk : ¬ Selects k x) :
   exact hiff.trans ⟨fun g ↦ (hd D Subset.rfl m).mp (g.on_subset hf he hr),
     fun g ↦ g.of_embedding hf he⟩
 
-/-- A countably infinite, Hausdorff, almost discrete Fréchet–Urysohn
-model of all five local properties at an arbitrary point. -/
+/-- A countably infinite Hausdorff Fréchet–Urysohn model with at most one
+nonisolated point for all five local properties at an arbitrary point. -/
 theorem point_model (x : X) :
     ∃ (u : TopologicalSpace ℕ) (a : ℕ), @T2Space ℕ u ∧ @FrechetUrysohnSpace ℕ u ∧
       (∀ b ≠ a, @IsOpen ℕ u {b}) ∧ ∀ k, @Space k ℕ u ↔ Selects k x := by
