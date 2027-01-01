@@ -12,8 +12,10 @@ lean_proof: '⟨fun h k ↦ TopologyByExample.QuasiPolishSpace.quotient_iff.mpr 
 ---
 ## Statement
 
-The Kolmogorov quotient of $X$ is quasi-Polish if and only if $X$ is
-second countable and convergently strongly Choquet.
+The [Kolmogorov quotient](../operators/kolmogorov-quotient.md) of $X$ is
+[quasi-Polish](../properties/quasi-polish.md) if and only if $X$ is
+[second countable](../properties/second-countable.md) and
+[convergently strongly Choquet](../properties/convergently-strongly-choquet.md).
 
 ## Proof
 

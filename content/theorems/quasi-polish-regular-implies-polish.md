@@ -5,10 +5,12 @@ hypotheses: [quasi-polish, regular]
 conclusion: polish
 status: lean
 lean: TopologyByExample.QuasiPolishSpace.polish
+references:
+  - {source: de-brecht-quasi-polish, locator: "Corollary 42", note: "for metrizable spaces"}
 ---
 ## Statement
 
-Every regular quasi-Polish space is Polish.
+Every [regular](../properties/regular.md) [quasi-Polish](../properties/quasi-polish.md) space is [Polish](../properties/polish.md).
 
 ## Proof
 

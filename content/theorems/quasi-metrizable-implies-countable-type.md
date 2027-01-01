@@ -8,7 +8,7 @@ lean: TopologyByExample.QuasiMetrizableSpace.countableType
 ---
 ## Statement
 
-Every quasi-metrizable space is of countable type.
+Every [quasi-metrizable](../properties/quasi-metrizable.md) space is [of countable type](../properties/countable-type.md).
 
 ## Proof
 

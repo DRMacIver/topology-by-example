@@ -8,7 +8,7 @@ lean: TopologyByExample.ConvergentlyStronglyChoquetSpace.quasiSober
 ---
 ## Statement
 
-Every locally second countable convergently strongly Choquet space is quasi-sober.
+Every [locally second countable](../properties/locally-second-countable.md) [convergently strongly Choquet](../properties/convergently-strongly-choquet.md) space is [quasi-sober](../properties/quasi-sober.md).
 
 ## Proof
 

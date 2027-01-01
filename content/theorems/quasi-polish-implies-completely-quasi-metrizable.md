@@ -8,7 +8,7 @@ lean: TopologyByExample.QuasiPolishSpace.complete
 ---
 ## Statement
 
-Every quasi-Polish space is completely quasi-metrizable.
+Every [quasi-Polish](../properties/quasi-polish.md) space is [completely quasi-metrizable](../properties/completely-quasi-metrizable.md).
 
 ## Proof
 

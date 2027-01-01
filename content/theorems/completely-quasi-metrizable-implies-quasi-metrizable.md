@@ -8,7 +8,7 @@ lean: TopologyByExample.CompletelyQuasiMetrizableSpace.quasiMetrizable
 ---
 ## Statement
 
-Every completely quasi-metrizable space is quasi-metrizable.
+Every [completely quasi-metrizable](../properties/completely-quasi-metrizable.md) space is [quasi-metrizable](../properties/quasi-metrizable.md).
 
 ## Proof
 

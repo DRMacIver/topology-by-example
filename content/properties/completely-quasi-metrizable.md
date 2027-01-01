@@ -11,6 +11,8 @@ forms:
   negation: is not completely quasi-metrizable
   plural: are completely quasi-metrizable
   plural_negation: are not completely quasi-metrizable
+references:
+  - {source: de-brecht-quasi-polish, locator: "Definition 15", note: "definition of a complete quasi-metric, following M. Smyth"}
 ---
 ## Definition
 

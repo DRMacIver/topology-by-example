@@ -8,7 +8,7 @@ lean: TopologyByExample.ConvergentlyStronglyChoquetSpace.completelyBaire
 ---
 ## Statement
 
-Every convergently strongly Choquet space is completely Baire.
+Every [convergently strongly Choquet](../properties/convergently-strongly-choquet.md) space is [completely Baire](../properties/completely-baire.md).
 
 ## Proof
 

@@ -8,7 +8,7 @@ lean: TopologyByExample.ConvergentlyStronglyChoquetSpace.countableType
 ---
 ## Statement
 
-Every convergently strongly Choquet space is of countable type.
+Every [convergently strongly Choquet](../properties/convergently-strongly-choquet.md) space is [of countable type](../properties/countable-type.md).
 
 ## Proof
 

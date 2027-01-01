@@ -8,7 +8,7 @@ lean: TopologyByExample.quasiMetrizable_of_secondCountable
 ---
 ## Statement
 
-Every second countable T₀ space is quasi-metrizable.
+Every [second countable](../properties/second-countable.md) [T₀](../properties/t0.md) space is [quasi-metrizable](../properties/quasi-metrizable.md).
 
 ## Proof
 

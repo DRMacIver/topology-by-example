@@ -11,6 +11,8 @@ forms:
   negation: is not quasi-metrizable
   plural: are quasi-metrizable
   plural_negation: are not quasi-metrizable
+references:
+  - {source: de-brecht-quasi-polish, locator: "Definition 11", note: "definition of a quasi-metric"}
 ---
 ## Definition
 
@@ -29,3 +31,11 @@ contains $y$. Allowing this equality in one direction accommodates
 the [specialisation preorder](../glossary/specialisation-preorder.md).
 Every [second countable $T_0$ space](../theorems/second-countable-t0-implies-quasi-metrizable.md)
 admits such a distance.
+
+## Conventions
+
+Some authors reserve the name quasi-metric for distances with the stronger
+condition that $d(x,y)=0$ alone implies $x=y$. Since $d(x,y)=0$ means that every
+neighbourhood of $x$ contains $y$, a compatible quasi-metric has this property
+exactly when the space is [T₁](t1.md). The spaces quasi-metrizable in that
+sense are therefore the quasi-metrizable T₁ spaces.

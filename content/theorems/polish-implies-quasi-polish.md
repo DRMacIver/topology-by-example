@@ -8,7 +8,7 @@ lean: TopologyByExample.QuasiPolishSpace.of_polish
 ---
 ## Statement
 
-Every Polish space is quasi-Polish.
+Every [Polish](../properties/polish.md) space is [quasi-Polish](../properties/quasi-polish.md).
 
 ## Proof
 

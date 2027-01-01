@@ -8,7 +8,7 @@ concerns:
 ---
 ## Statement
 
-A convergent strong Choquet strategy passes to $F\cap\bigcap_n O_n$ with $F$ closed and each $O_n$ open. More generally the same holds on a space carrying the topology induced by a map onto this intersection.
+If $X$ is [convergently strongly Choquet](../properties/convergently-strongly-choquet.md), then so is each subspace $F\cap\bigcap_n O_n$ with $F$ closed and each $O_n$ open. More generally the same holds for every space carrying the topology induced by a map onto this intersection.
 
 ## Proof
 

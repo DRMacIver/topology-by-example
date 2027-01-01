@@ -8,7 +8,7 @@ lean: TopologyByExample.ConvergentlyStronglyChoquetSpace.compactlyCoherent
 ---
 ## Statement
 
-Every convergently strongly Choquet space is compactly coherent.
+Every [convergently strongly Choquet](../properties/convergently-strongly-choquet.md) space is [compactly coherent](../properties/k1-space.md).
 
 ## Proof
 

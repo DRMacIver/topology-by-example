@@ -5,10 +5,12 @@ hypotheses: [second-countable, locally-compact, sober]
 conclusion: quasi-polish
 status: lean
 lean: TopologyByExample.QuasiPolishSpace.of_locallyCompact
+references:
+  - {source: de-brecht-quasi-polish, locator: "Theorem 44", note: "the theorem"}
 ---
 ## Statement
 
-Every second countable locally compact sober space is quasi-Polish.
+Every [second countable](../properties/second-countable.md) [locally compact](../properties/locally-compact.md) [sober](../properties/sober.md) space is [quasi-Polish](../properties/quasi-polish.md).
 
 ## Proof
 

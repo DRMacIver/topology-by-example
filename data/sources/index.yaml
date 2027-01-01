@@ -4885,6 +4885,17 @@
   url: https://arxiv.org/abs/2309.03405v2
   notes: Theorems 5 and 6 of the arXiv version were checked directly.
 
+- id: de-brecht-quasi-polish
+  kind: reference
+  authors: [Matthew de Brecht]
+  title: Quasi-Polish Spaces
+  year: 2012
+  publisher: arXiv
+  url: https://arxiv.org/abs/1108.1445v2
+  notes: >-
+    Locators refer to version 2, dated 6 November 2012. Definitions 11, 15, 16 and 50, Theorems 22, 40, 41, 44
+    and 51, and Corollaries 39, 42 and 43 were checked directly.
+
 - id: rodrigues-ynone-2026-pseudocompact-mad
   kind: reference
   authors: [Vinicius de Oliveira Rodrigues, Fabrício Yohei Ynone]

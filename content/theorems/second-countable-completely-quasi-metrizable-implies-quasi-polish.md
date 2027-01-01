@@ -8,7 +8,7 @@ lean: TopologyByExample.QuasiPolishSpace.intro
 ---
 ## Statement
 
-Every second countable completely quasi-metrizable space is quasi-Polish.
+Every [second countable](../properties/second-countable.md) [completely quasi-metrizable](../properties/completely-quasi-metrizable.md) space is [quasi-Polish](../properties/quasi-polish.md).
 
 ## Proof
 

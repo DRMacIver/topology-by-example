@@ -6,6 +6,8 @@ concerns:
   spaces: [baire-space]
 status: lean
 lean: TopologyByExample.QuasiPolishSpace.openQuotient_iff
+references:
+  - {source: de-brecht-quasi-polish, locator: "Theorem 41", note: "the theorem"}
 ---
 ## Statement
 

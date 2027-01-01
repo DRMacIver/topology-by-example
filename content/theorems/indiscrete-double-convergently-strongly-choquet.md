@@ -9,7 +9,7 @@ lean: TopologyByExample.ConvergentlyStronglyChoquetSpace.indiscreteDouble_iff
 ---
 ## Statement
 
-The [indiscrete double](../operators/indiscrete-double.md) of $X$ is convergently strongly Choquet if and only if $X$ is.
+The [indiscrete double](../operators/indiscrete-double.md) of $X$ is [convergently strongly Choquet](../properties/convergently-strongly-choquet.md) if and only if $X$ is.
 
 ## Proof
 

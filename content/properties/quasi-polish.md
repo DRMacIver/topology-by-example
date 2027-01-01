@@ -11,6 +11,8 @@ forms:
   negation: is not quasi-Polish
   plural: are quasi-Polish
   plural_negation: are not quasi-Polish
+references:
+  - {source: de-brecht-quasi-polish, locator: "Definition 16", note: "definition"}
 ---
 ## Definition
 

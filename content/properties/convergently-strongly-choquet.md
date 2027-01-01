@@ -11,6 +11,8 @@ forms:
   negation: is not convergently strongly Choquet
   plural: are convergently strongly Choquet
   plural_negation: are not convergently strongly Choquet
+references:
+  - {source: de-brecht-quasi-polish, locator: "Definition 50", note: "the game, for nonempty spaces"}
 ---
 ## Definition
 

@@ -9,7 +9,7 @@ lean: TopologyByExample.ConvergentlyStronglyChoquetSpace.singlePointBlowUp_iff
 ---
 ## Statement
 
-The [single-point indiscrete blow-up](../operators/single-point-blowup.md) of $X$ is convergently strongly Choquet if and only if $X$ is.
+The [single-point indiscrete blow-up](../operators/single-point-blowup.md) of $X$ is [convergently strongly Choquet](../properties/convergently-strongly-choquet.md) if and only if $X$ is.
 
 ## Proof
 

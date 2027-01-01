@@ -8,7 +8,7 @@ concerns:
 ---
 ## Statement
 
-A continuous open surjection preserves the property of being convergently strongly Choquet.
+A continuous open surjection preserves the property of being [convergently strongly Choquet](../properties/convergently-strongly-choquet.md).
 
 ## Proof
 

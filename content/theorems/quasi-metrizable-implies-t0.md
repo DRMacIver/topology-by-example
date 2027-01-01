@@ -8,7 +8,7 @@ lean: TopologyByExample.QuasiMetrizableSpace.t0
 ---
 ## Statement
 
-Every quasi-metrizable space is T₀.
+Every [quasi-metrizable](../properties/quasi-metrizable.md) space is [T₀](../properties/t0.md).
 
 ## Proof
 

@@ -8,7 +8,7 @@ lean: TopologyByExample.QuasiMetrizableSpace.firstCountable
 ---
 ## Statement
 
-Every quasi-metrizable space is first countable.
+Every [quasi-metrizable](../properties/quasi-metrizable.md) space is [first countable](../properties/first-countable.md).
 
 ## Proof
 

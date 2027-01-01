@@ -5,6 +5,8 @@ status: lean
 lean: TopologyByExample.QuasiPolishSpace.pi
 concerns:
   properties: [quasi-polish]
+references:
+  - {source: de-brecht-quasi-polish, locator: "Corollary 43", note: "the theorem"}
 ---
 ## Statement
 

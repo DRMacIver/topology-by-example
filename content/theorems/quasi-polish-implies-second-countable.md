@@ -8,7 +8,7 @@ lean: TopologyByExample.QuasiPolishSpace.secondCountable
 ---
 ## Statement
 
-Every quasi-Polish space is second countable.
+Every [quasi-Polish](../properties/quasi-polish.md) space is [second countable](../properties/second-countable.md).
 
 ## Proof
 

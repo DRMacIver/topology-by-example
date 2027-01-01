@@ -5,10 +5,12 @@ hypotheses: [second-countable, t0, convergently-strongly-choquet]
 conclusion: quasi-polish
 status: lean
 lean: TopologyByExample.quasiPolish_of_convergent
+references:
+  - {source: de-brecht-quasi-polish, locator: "Theorem 51", note: "for nonempty spaces"}
 ---
 ## Statement
 
-Every second countable convergently strongly Choquet T₀ space is quasi-Polish.
+Every [second countable](../properties/second-countable.md) [convergently strongly Choquet](../properties/convergently-strongly-choquet.md) [T₀](../properties/t0.md) space is [quasi-Polish](../properties/quasi-polish.md).
 
 ## Proof
 

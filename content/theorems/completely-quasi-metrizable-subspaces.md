@@ -5,10 +5,12 @@ status: lean
 lean: TopologyByExample.CompletelyQuasiMetrizableSpace.of_inter
 concerns:
   properties: [completely-quasi-metrizable]
+references:
+  - {source: de-brecht-quasi-polish, locator: "Theorem 22", note: "for all $\\Pi^0_2$ subspaces"}
 ---
 ## Statement
 
-If $X$ is completely quasi-metrizable, then so is each subspace $S=F\cap\bigcap_n V_n$ with $F$ closed and each $V_n$ open.
+If $X$ is [completely quasi-metrizable](../properties/completely-quasi-metrizable.md), then so is each subspace $S=F\cap\bigcap_n V_n$ with $F$ closed and each $V_n$ open.
 
 ## Proof
 

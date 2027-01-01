@@ -8,7 +8,7 @@ lean: TopologyByExample.ConvergentlyStronglyChoquetSpace.of_locallyCompact
 ---
 ## Statement
 
-Every locally second countable locally compact quasi-sober space is convergently strongly Choquet.
+Every [locally second countable](../properties/locally-second-countable.md) [locally compact](../properties/locally-compact.md) [quasi-sober](../properties/quasi-sober.md) space is [convergently strongly Choquet](../properties/convergently-strongly-choquet.md).
 
 ## Proof
 

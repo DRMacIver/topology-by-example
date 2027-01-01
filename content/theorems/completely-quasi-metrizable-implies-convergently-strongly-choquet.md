@@ -5,10 +5,12 @@ hypotheses: [completely-quasi-metrizable]
 conclusion: convergently-strongly-choquet
 status: lean
 lean: TopologyByExample.CompletelyQuasiMetrizableSpace.convergentlyStronglyChoquet
+references:
+  - {source: de-brecht-quasi-polish, locator: "Theorem 51", note: "first part of the proof"}
 ---
 ## Statement
 
-Every completely quasi-metrizable space is convergently strongly Choquet.
+Every [completely quasi-metrizable](../properties/completely-quasi-metrizable.md) space is [convergently strongly Choquet](../properties/convergently-strongly-choquet.md).
 
 ## Proof
 

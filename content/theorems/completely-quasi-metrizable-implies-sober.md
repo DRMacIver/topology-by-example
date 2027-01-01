@@ -5,10 +5,12 @@ hypotheses: [completely-quasi-metrizable]
 conclusion: sober
 status: lean
 lean: TopologyByExample.CompletelyQuasiMetrizableSpace.sober
+references:
+  - {source: de-brecht-quasi-polish, locator: "Corollary 39", note: "for quasi-Polish spaces"}
 ---
 ## Statement
 
-Every completely quasi-metrizable space is sober.
+Every [completely quasi-metrizable](../properties/completely-quasi-metrizable.md) space is [sober](../properties/sober.md).
 
 ## Proof
 

@@ -5,10 +5,12 @@ status: lean
 lean: TopologyByExample.QuasiPolishSpace.openImage
 concerns:
   properties: [quasi-polish, t0]
+references:
+  - {source: de-brecht-quasi-polish, locator: "Theorem 40", note: "the theorem"}
 ---
 ## Statement
 
-A continuous open surjection from a quasi-Polish space onto a $T_0$ space has quasi-Polish target.
+The image of a [quasi-Polish](../properties/quasi-polish.md) space under a continuous open surjection onto a [$T_0$](../properties/t0.md) space is quasi-Polish.
 
 ## Proof
 

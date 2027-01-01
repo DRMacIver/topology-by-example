@@ -8,7 +8,7 @@ lean: TopologyByExample.ConvergentlyStronglyChoquetSpace.stronglyChoquet
 ---
 ## Statement
 
-Every convergently strongly Choquet space is strongly Choquet.
+Every [convergently strongly Choquet](../properties/convergently-strongly-choquet.md) space is [strongly Choquet](../properties/strongly-choquet.md).
 
 ## Proof
 
