@@ -30,14 +30,16 @@ variable {X : Type} [TopologicalSpace X] {k l : Kind}
 
 open Orthogonal
 
-/-- Code the failure of convergence by an almost disjoint family of tests. -/
-theorem encode (x : X) (e : ℕ ≃ X) :
-    ∃ A : Set (Set ℕ), IsAlmostDisjointFamily A ∧
+/-- Code convergence while retaining prescribed almost disjoint tests.
+Each prescribed member must miss some neighbourhood of the limit. -/
+theorem encode_extending (x : X) (e : ℕ ≃ X) {B : Set (Set ℕ)}
+    (hb : IsAlmostDisjointFamily B) (hm : ∀ b ∈ B, ∃ U ∈ 𝓝 x, ∀ n ∈ b, e n ∉ U) :
+    ∃ A : Set (Set ℕ), B ⊆ A ∧ IsAlmostDisjointFamily A ∧
       ∀ S : Set X, Converges x S ↔ Avoids A (e ⁻¹' S) := by
   let misses (a : Set ℕ) := ∃ U ∈ 𝓝 x, ∀ n ∈ a, e n ∉ U
   let good (A : Set (Set ℕ)) := IsAlmostDisjointFamily A ∧ ∀ a ∈ A, misses a
-  obtain ⟨A, ha, hm⟩ := zorn_subset {A | good A} (by
-    intro c hc ht
+  obtain ⟨A, hba, ha, hm⟩ := zorn_subset_nonempty {A | good A} (by
+    intro c hc ht _
     have h {B} (hb : B ∈ c) : good B := hc hb
     refine ⟨⋃₀ c, ⟨⟨?_, ?_⟩, ?_⟩, fun _ hb ↦ subset_sUnion_of_mem hb⟩
     · rintro a ⟨B, hb, ha⟩
@@ -47,9 +49,9 @@ theorem encode (x : X) (e : ℕ ≃ X) :
       · exact (h hc').1.finite_inter (hbc ha) hb' hne
       exact (h hb).1.finite_inter ha (hcb hb') hne
     rintro a ⟨B, hb, ha⟩
-    exact (h hb).2 a ha)
+    exact (h hb).2 a ha) B ⟨hb, hm⟩
   have hA : good A := ha
-  refine ⟨A, hA.1, fun S ↦ ⟨?_, ?_⟩⟩
+  refine ⟨A, hba, hA.1, fun S ↦ ⟨?_, ?_⟩⟩
   · intro h a ha
     obtain ⟨U, hu, hn⟩ := hA.2 a ha
     exact ((h U hu).preimage e.injective.injOn).subset fun n h' ↦ ⟨h'.1, hn n h'.2⟩
@@ -77,6 +79,14 @@ theorem encode (x : X) (e : ℕ ≃ X) :
     exact hA.2 b hb
   have hm' : a ∈ A := hm hi (subset_insert _ _) (mem_insert _ _)
   exact hn (by simpa only [inter_self] using hf a hm')
+
+/-- Code the failure of convergence by an almost disjoint family of tests. -/
+theorem encode (x : X) (e : ℕ ≃ X) :
+    ∃ A : Set (Set ℕ), IsAlmostDisjointFamily A ∧
+      ∀ S : Set X, Converges x S ↔ Avoids A (e ⁻¹' S) := by
+  obtain ⟨A, -, h⟩ := encode_extending x e (B := ∅)
+    ⟨fun _ ↦ nofun, fun _ ↦ nofun⟩ (fun _ ↦ nofun)
+  exact ⟨A, h⟩
 
 /-- The five choices on a compactified Ψ-space agree simultaneously
 with the five local choices at a prescribed point. -/
