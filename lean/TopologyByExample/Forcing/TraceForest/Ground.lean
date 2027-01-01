@@ -1,17 +1,18 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, 2027 Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
 public import TopologyByExample.Forcing.TraceForest.Covered
 public import TopologyByExample.Forcing.FreeBook.Stages
 import TopologyByExample.Forcing.TraceForest.DomFormula
+import TopologyByExample.Forcing.FreeBranches.Diamond
 import TopologyByExample.Forcing.FreeBranches.Preparation
 import TopologyByExample.Forcing.FarRelationRows.NoTree
 import TopologyByExample.Forcing.ProperIteration.Alternate
-import TopologyByExample.Forcing.JointProfiles.GroundChoice
+public import TopologyByExample.Forcing.JointProfiles.GroundChoice
 
 /-!
 # Preparation of the common restricted forests
@@ -23,6 +24,8 @@ Countable closure and the isomorphism condition leave CH and the strict
 power gap available for the final finite support iteration.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+The extension was written by Codex (OpenAI's AI model) working under the direction of
+Vinicius de Oliveira Rodrigues.
 -/
 
 public noncomputable section
@@ -97,8 +100,11 @@ private theorem available {A B : CSIterSpec M (aleph2In M.carrier)}
       (hw.trans (iter_aleph1 ha.proper _ (generic_upTo hh hβ)).symm))
     (subset_genericExtension _ hg.one_mem hF) hf hb
 
-theorem exists_ground : ∃ N : CTM.{u}, ∃ D, Ground N D := by
-  obtain ⟨M, hM, hC⟩ := exists_isGround_choice.{u}
+/-- Prepare the common forests by countably closed forcing over a specified model. -/
+theorem exists_ground_over (M : CTM.{u}) (hM : IsGround M.carrier true)
+    (hC : HasDefinableChoice M.carrier) :
+    ∃ (Q : ForcingPoset M.carrier) (G : Set ZFSet.{u}) (hg : IsGeneric Q G),
+      IsCountablyClosedIn M.carrier Q ∧ ∃ D, Ground (M.extend _ hg) D := by
   obtain ⟨A, hA, hc, hp⟩ := FreeBranches.preparation (M := M) hC
   obtain ⟨B, hB, ht, hd⟩ := Dom.supplies (M := M) hC
   obtain ⟨G, hg, -⟩ := exists_generic M (full (alternate A B)) (full (alternate A B)).one_mem_P
@@ -106,8 +112,18 @@ theorem exists_ground : ∃ N : CTM.{u}, ∃ D, Ground N D := by
   have hcl : Supplies (alternate A B) fun N Q ↦ IsCountablyClosedIn N.carrier Q :=
     supplies_mix _ hc ht
   obtain ⟨D, hm, hl, hv⟩ := available hM.ch ha hcl hp hd hg
-  exact ⟨finalModel hg, D,
-    countablyClosed_preserves_chIn M _ (hcl.countablyClosed (ZFSet.mem_insert _ _)) hg hM.ch,
+  have hc := hcl.countablyClosed (ZFSet.mem_insert _ _)
+  exact ⟨_, G, hg, hc, D, countablyClosed_preserves_chIn M _ hc hg hM.ch,
     ha.not_powerset_aleph1_le hM.ch hg (hM.large rfl), hm, hl, hv⟩
+
+/-- The preparations of the common forests preserve diamond. -/
+theorem exists_ground_diamond : ∃ N : CTM.{u}, ∃ D, Ground N D ∧ DiamondIn N.carrier := by
+  obtain ⟨M, hM, hC⟩ := exists_isGround_choice.{u}
+  obtain ⟨_, _, hg, hc, D, hD⟩ := exists_ground_over M hM hC
+  exact ⟨_, D, hD, hc.preserves_diamond hg hM.diamond⟩
+
+theorem exists_ground : ∃ N : CTM.{u}, ∃ D, Ground N D := by
+  obtain ⟨N, D, h, -⟩ := exists_ground_diamond.{u}
+  exact ⟨N, D, h⟩
 
 end TopologyByExample.Forcing.TraceForest
