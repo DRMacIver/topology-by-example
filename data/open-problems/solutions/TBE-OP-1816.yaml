@@ -34,3 +34,7 @@ awards:
       The mathematical consequence was already proved in Boaz Tsaban,
       arXiv:2609.08039v4 (15 December 2026), Theorem 1.1 and Section 7.
       This award records the subsequent checked ranked-support example.
+      In Eisworth's printed definition (p. 130), each level is itself an open
+      cover; the Lean predicate only requires their union to cover. The regular
+      Lindelöf counterexample is paracompact, so repeating a locally finite open
+      refinement establishes the stronger printed condition too.
