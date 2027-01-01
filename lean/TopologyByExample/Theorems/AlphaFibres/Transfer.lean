@@ -84,14 +84,11 @@ theorem induced_iff (hf : Continuous f) (hc : IsClosedMap f) (hx : f x = y) (A :
   exact (h _ (ho.preimage hf) (preimage_mono (singleton_subset_iff.mpr hm))).subset
     (sdiff_subset_sdiff_right ((preimage_mono hw).trans he))
 
-/-- Expanding a single point into a fibre has no effect on the
-selection problem in the induced topology. -/
-theorem induced_selects (hf : Continuous f) (hc : IsClosedMap f) (hs : Surjective f)
-    (hi : InjOn f (f ⁻¹' {y})ᶜ) (hx : f x = y) (h : Selects k y) :
-    @Selects X (TopologicalSpace.induced f t) k x := by
-  obtain ⟨r, hr⟩ := hs.hasRightInverse
-  refine @Selects.extend X Y (TopologicalSpace.induced f t) t k x y r h hr.injective fun A ↦ ?_
-  rw [induced_iff hf hc hx]
+/-- In a collapse, convergence on any section tests approach to
+the whole fibre. -/
+theorem section_iff (hf : Continuous f) (hc : IsClosedMap f)
+    (hi : InjOn f (f ⁻¹' {y})ᶜ) {r : Y → X} (hr : RightInverse r f) (A : Set X) :
+    Approaches (f ⁻¹' {y}) A ↔ Converges y (r ⁻¹' A) := by
   constructor
   · intro ha U hu
     apply ((ha.image hf U hu).subset)
@@ -102,6 +99,15 @@ theorem induced_selects (hf : Continuous f) (hc : IsClosedMap f) (hs : Surjectiv
   have he : f p ≠ y := fun h ↦ hn (hW h)
   have hm : r (f p) = p := hi (fun e ↦ he ((hr _).symm.trans e)) he (hr _)
   exact ⟨⟨f p, show r (f p) ∈ A by rwa [hm], hm⟩, hn⟩
+
+/-- Expanding a single point into a fibre has no effect on the
+selection problem in the induced topology. -/
+theorem induced_selects (hf : Continuous f) (hc : IsClosedMap f) (hs : Surjective f)
+    (hi : InjOn f (f ⁻¹' {y})ᶜ) (hx : f x = y) (h : Selects k y) :
+    @Selects X (TopologicalSpace.induced f t) k x := by
+  obtain ⟨r, hr⟩ := hs.hasRightInverse
+  refine @Selects.extend X Y (TopologicalSpace.induced f t) t k x y r h hr.injective fun A ↦ ?_
+  rw [induced_iff hf hc hx, section_iff hf hc hi hr]
 
 /-- An arbitrary section suffices in the other direction. -/
 theorem selects_of_induced (hf : Continuous f) (hc : IsClosedMap f) (hs : Surjective f)

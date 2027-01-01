@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.AlphaFibres.All
 public import TopologyByExample.Theorems.AlphaFibres.Tips
 public import TopologyByExample.Theorems.AlphaQuotients.CountableTips
 import all TopologyByExample.Theorems.AlphaThreeCriterion
@@ -28,21 +29,6 @@ of David R. MacIver.
 public section
 
 open Set Function Topology OnePoint
-
-namespace TopologyByExample.Alpha
-
-universe u
-
-/-- Quantify over all proper surjections, dropping the first countability
-condition on the fibres in `ProperImages`. -/
-def AllProperImages (k : Kind) (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ (Y : Type u) [TopologicalSpace Y] (f : X → Y), IsProperMap f → Surjective f → Space k Y
-
-theorem AllProperImages.first {X : Type u} [TopologicalSpace X] {k : Kind}
-    (h : AllProperImages k X) : ProperImages k X :=
-  fun Y _ f hp ↦ h Y f hp.proper hp.onto
-
-end TopologyByExample.Alpha
 
 namespace TopologyByExample.PsiPartitions.Data
 
