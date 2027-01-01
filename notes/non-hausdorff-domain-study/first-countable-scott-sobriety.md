@@ -253,7 +253,7 @@ neighbourhood $O$ of $x$ with $O\ll\operatorname{int}L$.
 
 ### The size condition can hold even with a countable base
 
-In the [Scott powerset example](../../lean/TopologyByExample/Wip/ScottPowerAntichains.lean)
+In the [Scott powerset example](../../content/spaces/power-nat-scott/results/compact-antichains.md)
 take $\mathcal P(\mathbb N)$ ordered by inclusion and
 $p_n=\mathbb N\setminus\{n\}$. This is a second-countable locally compact
 Scott dcpo. The $p_n$ are incomparable and converge to every point. Indeed,
@@ -268,8 +268,11 @@ $$
 These subsets contain $F$, are pairwise incomparable and form a compact
 family of cardinality $\mathfrak c$. The map from binary sequences making
 the choices is continuous because each finite membership condition
-depends on only finitely many choices. Thus the large antichains occur
-in every nonempty open set under all sufficiently late terms.
+depends on only finitely many choices. Each bit can be read by an open
+membership test for either value. Thus we have an
+[embedding of Cantor space](../../lean/TopologyByExample/Spaces/PowerNatScottAntichains.lean)
+for each $n$, fixed independently of $V$. Every nonempty open set
+eventually contains the entire image.
 **The sequence has an upper bound**, namely $\mathbb N$.
 
 ### An unbounded sequence would require more
@@ -682,9 +685,10 @@ To check the proofs from `lean/`, run
 ```sh
 lake build --wfail TopologyByExample.OpenProblems.Resolved.FirstCountableScottProfiles \
   TopologyByExample.Wip.Scott6120 TopologyByExample.Wip.ScottTailModel \
-  TopologyByExample.Wip.ScottPowerAntichains TopologyByExample.Wip.ScottManyLimits \
+  TopologyByExample.Spaces.PowerNatScottAntichains TopologyByExample.Wip.ScottManyLimits \
   TopologyByExample.Wip.ScottRankCuts
 lake lint -- --no-build TopologyByExample.Theorems.ScottBranching \
+  TopologyByExample.Spaces.PowerNatScottAntichains \
   TopologyByExample.Theorems.ScottDenseLower \
   TopologyByExample.Theorems.FirstCountableScottPieces \
   TopologyByExample.Theorems.FirstCountableScottWindows \
@@ -693,7 +697,7 @@ lake lint -- --no-build TopologyByExample.Theorems.ScottBranching \
   TopologyByExample.Theorems.FirstCountableScottSobriety \
   TopologyByExample.OpenProblems.Resolved.FirstCountableScottProfiles
 for module in ScottLowerBounds ScottPrincipalIdeals ScottUniversalSequence \
-  Scott6120 ScottTailModel ScottCompactAntichains ScottPowerAntichains \
+  Scott6120 ScottTailModel ScottCompactAntichains \
   ScottAntichainTests ScottAntichainLayers ScottAntichainObstruction \
   ScottAvoidCones ScottLimitColumns ScottManyLimits \
   ScottDenseSelection ScottAntichainSelections ScottRankCuts

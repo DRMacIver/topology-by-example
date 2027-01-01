@@ -1706,6 +1706,10 @@ to the Suslin double arrow for TBE-OP-8609.
   `FirstCountableScottTrees` makes compatible choices in successive dense
   open sets. `OpenProblems.Resolved.FirstCountableScottProfiles` rules out
   TBE-OP-6120, 6121, 6126 and 6127.
+* `Spaces.PowerNatScottAntichains` exhibits a bounded sequence converging
+  to every point in the Scott powerset of the naturals. Each term dominates
+  a compact Cantor antichain. Every nonempty open set eventually contains
+  the entire antichain.
 
 ### Finite approximation in Scott spaces
 

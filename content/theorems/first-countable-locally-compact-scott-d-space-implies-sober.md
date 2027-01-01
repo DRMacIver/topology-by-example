@@ -48,3 +48,8 @@ In particular, if a sequence converges to every point of $X$, then
 $X$ has a greatest point. Any two nonempty open sets contain a common
 tail, so $X$ itself is irreducible. Its generic point lies above every
 point of $X$. $\blacksquare$
+
+The terms can still be pairwise incomparable. In the
+[Scott powerset of the naturals](../spaces/power-nat-scott/results/compact-antichains.md)
+there is even a compact copy of Cantor space below each term, with every
+nonempty open set eventually containing these copies in full.
