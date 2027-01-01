@@ -25,8 +25,8 @@ for rows contained in $E$.
 *From the dichotomy to the restricted test.* The multiplicity test
 holds for all rows, hence for those contained in $E$.
 
-*From the restricted test to the dichotomy.* We prove the unrestricted
-test. Let $(T_i)$ be any rows in that test. Thus each $T_i$ is
+*From the restricted test to the dichotomy.* We prove the fibre multiplicity
+test on all of $Y$. Let $(T_i)$ be any rows in that test. Thus each $T_i$ is
 countably infinite and converges to $y$, each point occurs in at most
 as many rows as its fibre has elements, and every thinning admits a
 set converging to $y$ that meets every thinned row.
@@ -58,7 +58,7 @@ each time taking the preceding $J$ as the new $I$. The union of the
 finitely many sets $A$ converges to $y$. On the final infinite set
 of indices it misses only finitely many points of each part of the
 row, hence only finitely many points of the row. This proves the
-unrestricted test. $\blacksquare$
+fibre multiplicity test on all of $Y$. $\blacksquare$
 
 ## Consequences
 
