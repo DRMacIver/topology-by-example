@@ -29,3 +29,5 @@ The [positive selector theorem](alpha-row-selectors.md) would give
 a set outside the ideal meeting each block at most once. Every
 such set belongs to $\mathrm{ED}_{\mathrm{fin}}$ with bound one,
 a contradiction. $\blacksquare$
+
+This obstruction also [limits the size of cofinite scales](alpha-interval-cohen-scale.md).

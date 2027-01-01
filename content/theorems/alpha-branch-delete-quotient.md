@@ -45,3 +45,8 @@ cofinite neighbourhoods in this fibre. $\blacksquare$
 Under $\mathfrak t=\mathfrak b$ or $\mathfrak b<\mathfrak d$,
 the [tower quotient](alpha-branch-tower.md) shows that even this
 single fibre can destroy [$\alpha_2$](../properties/alpha-2.md).
+
+For a version at the cardinality of any $\aleph_1$-generalised tower
+see the [quotient for tower labels](alpha-branch-tower-quotient.md).
+The [comparison at fixed cardinal values](alpha-branch-tower-comparison.md)
+also tracks the two transversal dichotomies.

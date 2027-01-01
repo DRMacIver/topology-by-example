@@ -60,3 +60,6 @@ with $\alpha_3$ and the unrestricted full dichotomy. In the same model
 there is a countable space whose
 [first failure of both dichotomies is at $\aleph_1$](../theorems/transversal-directed-example.md),
 strictly below the bounding number.
+
+[Compactified branches of a generalised tower](../theorems/alpha-interval-full.md)
+give another failure, witnessed by the array of finite words.

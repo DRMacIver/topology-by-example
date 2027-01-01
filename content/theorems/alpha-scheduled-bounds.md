@@ -61,3 +61,7 @@ The [countable chain condition forcing](alpha-bounds-forcing.md)
 gives [consistency of the hypothesis](alpha-bounds-consistent.md).
 It can also be combined with
 [small uniformity and large covering for category](alpha-bounds-category.md).
+
+The same hypothesis gives [a diagonal comparison](alpha-interval-columns.md)
+and [a generalised tower](alpha-interval-tower.md). See also the
+[comparison at fixed cardinal values](alpha-bounds-diagram.md).

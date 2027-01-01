@@ -61,3 +61,6 @@ This closure can be [computed in one step](alpha-hitting-hull.md).
 When $\mathfrak b=\mathfrak c$, it leads to a
 [test on one array at a time](alpha-hitting-display.md)
 for a hitting condition on nonmeagre families.
+
+For analytic or coanalytic first and second entries a sufficiently
+large [cofinite scale makes this closure condition sufficient](alpha-interval-analytic.md).

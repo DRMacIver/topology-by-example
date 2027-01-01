@@ -48,3 +48,6 @@ hence [not meagre in itself](baire-nonempty-implies-second-category.md).
 For $T=2^{\mathbb N}$ this proves that the
 [present-path test](alpha-branch-two.md) fails even though the
 missing-path test holds vacuously.
+
+The Cohen trace hypothesis gives [a cardinal bound for $\alpha_2$](alpha-interval-compact.md)
+and [another for pseudonormality of the puncture](alpha-interval-puncture.md).
