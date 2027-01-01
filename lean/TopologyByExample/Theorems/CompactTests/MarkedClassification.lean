@@ -17,8 +17,9 @@ import TopologyByExample.Theorems.PolishSpacesOperators
 # Dimensions and fixed points of marked spaces
 
 Classify all triples of covering dimension and the two fixed point properties obtained
-by marking finitely many points on two disjoint circles. On Cantor space the dimension
-is given by the number of marks, including the case of no marks.
+by marking finitely many points on two disjoint circles. On Cantor space a finite
+marking gives dimension equal to the number of marks, including zero. An infinite
+marking violates every finite dimension bound.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 Deklan Webster.

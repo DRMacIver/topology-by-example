@@ -1906,8 +1906,9 @@ an ultrafilter set of rows.
   all within the corresponding ordinary and light fibres.
 * `Monomorphisms` and `SplitCharts` exclude a common monic factor with
   Hausdorff realisation for the two charts at a nonisolated point of a
-  compactly generated space. `Theorems/CompactTests/DoubledPoint` proves
-  local lifting through a compact Hausdorff cover of the test domain.
+  compactly generated space. For a point doubled in a T₁ space,
+  `Theorems/CompactTests/DoubledPoint` proves local lifting through
+  a compact Hausdorff cover of the test domain.
 * `Theorems/CompactTests/` also contains the point-set results on discrete
   Kelleyfications, finite markings, the minimum weight of a compact Hausdorff
   probe with infinite image and the three patterns of admissible Cantor

@@ -13,9 +13,9 @@ import Mathlib.Topology.ShrinkingLemma
 # Compact Hausdorff probes of a space with two origins
 
 The sheets at a nonisolated point have no common injective factor through a Hausdorff
-space. Nevertheless, every compact Hausdorff probe lifts to the disjoint sum of the two
-sheets after precomposition with a compact Hausdorff surjection. This lifting argument
-works for any map with continuous sections on a finite open cover.
+space. When the original space is T₁, every compact Hausdorff probe lifts to the disjoint
+sum of the two sheets after precomposition with a compact Hausdorff surjection. This
+lifting argument works for any map with continuous sections on a finite open cover.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Deklan Webster.
 -/
@@ -103,8 +103,8 @@ theorem exists_lift_of_finite_sections {Y : Type v} [TopologicalSpace Y] (q : C(
 def coverMap (p : X) : C(X ⊕ X, WithOrigins X p Bool) :=
   ⟨Sum.elim (chart false) (chart true), (continuous_chart false).sumElim (continuous_chart true)⟩
 
-/-- Every compact Hausdorff probe into a space with a doubled point lifts to the two
-disjoint sheets after precomposition with a compact Hausdorff surjection. -/
+/-- After doubling a point of a T₁ space, every compact Hausdorff probe lifts to the
+two disjoint sheets after precomposition with a compact Hausdorff surjection. -/
 theorem exists_lift_coverMap [T1Space X] (f : C(S, WithOrigins X p Bool)) :
     ∃ (T : Type w) (_ : TopologicalSpace T), CompactSpace T ∧ T2Space T ∧
       ∃ (r : C(T, S)) (g : C(T, X ⊕ X)), Function.Surjective r ∧
