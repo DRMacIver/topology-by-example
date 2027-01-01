@@ -66,16 +66,16 @@ private theorem fibre {a : X} {p : Z → X} (hp : Continuous p) (ha : IsOpen ({a
     exact ⟨hu u, fun e ↦ (show u = z from e).symm ▸ hez⟩
   exact h ▸ ha.preimage hp
 
-/-- If the product fails the partial dichotomy, the two axes form
-a subspace with the partial dichotomy whose square lacks it. -/
-theorem exists_axes_of_failure [T2Space X] [T2Space Y]
-    [FrechetUrysohnSpace X] [FrechetUrysohnSpace Y] [AlmostDiscreteSpace X]
-    [AlmostDiscreteSpace Y] (hp : PartialTransversalDichotomy X)
-    (hq : PartialTransversalDichotomy Y) (hn : ¬PartialTransversalDichotomy (X × Y)) :
-    ∃ W : Set (X × Y), FrechetUrysohnSpace W ∧ AlmostDiscreteSpace W ∧
+/-- The two axes through the given pair of nonisolated points. -/
+theorem axes_of_failure [T2Space X] [T2Space Y]
+    [FrechetUrysohnSpace X] [FrechetUrysohnSpace Y]
+    {x : X} {y : Y} (hnx : ¬IsOpen ({x} : Set X)) (hox : ∀ a ≠ x, IsOpen ({a} : Set X))
+    (hoy : ∀ b ≠ y, IsOpen ({b} : Set Y))
+    (hp : PartialTransversalDichotomy X) (hq : PartialTransversalDichotomy Y)
+    (hn : ¬PartialTransversalDichotomy (X × Y)) :
+    let W := {p : X × Y | p.2 = y ∨ p.1 = x}
+    FrechetUrysohnSpace W ∧ AlmostDiscreteSpace W ∧
       PartialTransversalDichotomy W ∧ ¬PartialTransversalDichotomy (W × W) := by
-  obtain ⟨x, hnx, hox⟩ := AlmostDiscreteSpace.exists_not_isOpen_singleton (X := X)
-  obtain ⟨y, -, hoy⟩ := AlmostDiscreteSpace.exists_not_isOpen_singleton (X := Y)
   let W := {p : X × Y | p.2 = y ∨ p.1 = x}
   let w : W := ⟨(x, y), Or.inl rfl⟩
   let e (a : X) : W := ⟨(a, y), Or.inl rfl⟩
@@ -112,9 +112,21 @@ theorem exists_axes_of_failure [T2Space X] [T2Space Y]
   have h' := partialAt_iff_binary he.injective hg.injective
     (converges_image_iff he (show e x = w from rfl))
     (converges_image_iff hg (show g y = w from rfl)) hc
-  exact ⟨W, frechet_cross he hg (x := x) (y := y) rfl rfl hc ho, ⟨w, hw, ho⟩,
+  exact ⟨frechet_cross he hg (x := x) (y := y) rfl rfl hc ho, ⟨w, hw, ho⟩,
     (partial_iff_at ho).mpr (h'.mpr ⟨hp.out x, hq.out y⟩),
     fun h ↦ hn (h.of_embedding (he.prodMap hg))⟩
+
+/-- If the product fails the partial dichotomy, the two axes form
+a subspace with the partial dichotomy whose square lacks it. -/
+theorem exists_axes_of_failure [T2Space X] [T2Space Y]
+    [FrechetUrysohnSpace X] [FrechetUrysohnSpace Y] [AlmostDiscreteSpace X]
+    [AlmostDiscreteSpace Y] (hp : PartialTransversalDichotomy X)
+    (hq : PartialTransversalDichotomy Y) (hn : ¬PartialTransversalDichotomy (X × Y)) :
+    ∃ W : Set (X × Y), FrechetUrysohnSpace W ∧ AlmostDiscreteSpace W ∧
+      PartialTransversalDichotomy W ∧ ¬PartialTransversalDichotomy (W × W) := by
+  obtain ⟨x, hnx, hox⟩ := AlmostDiscreteSpace.exists_not_isOpen_singleton (X := X)
+  obtain ⟨y, -, hoy⟩ := AlmostDiscreteSpace.exists_not_isOpen_singleton (X := Y)
+  exact ⟨{p : X × Y | p.2 = y ∨ p.1 = x}, axes_of_failure hnx hox hoy hp hq hn⟩
 
 /-- A counterexample to preservation of the partial dichotomy under
 products of two countable almost discrete spaces gives one under squares.
