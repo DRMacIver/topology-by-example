@@ -53,8 +53,11 @@ The terms can still be pairwise incomparable. In the
 [Scott powerset of the naturals](../spaces/power-nat-scott/results/compact-antichains.md)
 there is a compact Cantor antichain below each term, with every
 nonempty open set eventually containing these copies in full.
+In fact every [uncountable compact antichain](compact-antichain-dichotomy.md)
+in a first-countable space has cardinality $\mathfrak c$.
 In [another first-countable example](scott-bounded-sequence-antichains.md)
-the compact antichains admit no countable family of open sets
+the chosen antichains [contain no Cantor copy](scott-antichains-without-cantor-copies.md)
+and admit no countable family of open sets
 distinguishing every ordered pair of distinct points.
 
 Replacing first countability by

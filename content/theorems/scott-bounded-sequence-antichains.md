@@ -38,6 +38,8 @@ The exception for $\top$ is necessary by
 [first-countable Scott sobriety](first-countable-locally-compact-scott-d-space-implies-sober.md).
 It can be removed on
 [dropping any one of the four hypotheses](scott-sequence-hypotheses.md).
+Each $A_i$ attains the [largest possible cardinality](compact-antichain-dichotomy.md)
+and [contains no Cantor copy](scott-antichains-without-cantor-copies.md).
 
 ## Proof
 
