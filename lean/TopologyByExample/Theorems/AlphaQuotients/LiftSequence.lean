@@ -31,13 +31,12 @@ namespace Fibres
 
 variable [T2Space X]
 
-/-- Relative neighbourhoods in a compact first-countable fibre
-control convergence of lifted sequences. -/
-theorem control (hc : IsClosedMap f) (hk : IsCompact (f ⁻¹' {y}))
+/-- A countable family of open sets together with the pullbacks
+of neighbourhoods in the image gives a base at the chosen point. -/
+theorem control_basis (hc : IsClosedMap f) (hk : IsCompact (f ⁻¹' {y}))
     (hb : FirstCountableTopology (f ⁻¹' {y})) {x : X} (hx : f x = y) :
     ∃ V : ℕ → Set X, (∀ n, IsOpen (V n)) ∧ (∀ n, x ∈ V n) ∧ Antitone V ∧
-      ∀ u : ℕ → X, Tendsto (f ∘ u) atTop (𝓝 y) → (∀ n, u n ∈ V n) →
-        Tendsto u atTop (𝓝 x) := by
+      ∀ W ∈ 𝓝 x, ∃ i U, U ∈ 𝓝 y ∧ V i ∩ f ⁻¹' U ⊆ W := by
   let F := f ⁻¹' {y}
   have : CompactSpace F := isCompact_iff_compactSpace.mp hk
   let x' : F := ⟨x, hx⟩
@@ -59,17 +58,30 @@ theorem control (hc : IsClosedMap f) (hk : IsCompact (f ⁻¹' {y}))
     fun n ↦ (finite_Iic n).isOpen_biInter (fun _ _ ↦ isOpen_interior),
     fun _ ↦ mem_iInter₂.mpr fun i _ ↦ mem_interior_iff_mem_nhds.mpr (hm i),
     fun _ _ he _ hz ↦ mem_iInter₂.mpr fun i hi ↦ mem_iInter₂.mp hz i (le_trans hi he),
-    fun u ht hu ↦ tendsto_nhds.mpr ?_⟩
-  intro W hw hxw
+    fun W' hw' ↦ ?_⟩
+  obtain ⟨W, hs, hw, hxw⟩ := mem_nhds_iff.mp hw'
   obtain ⟨i, hi⟩ := hB.mem_iff.mp ((hw.preimage continuous_subtypeVal).mem_nhds
     (show x' ∈ Subtype.val ⁻¹' W from hxw))
   have hmiss : y ∉ f '' (D i ∩ Wᶜ) := by
     rintro ⟨z, ⟨hz, hn⟩, hy⟩
     exact hn (hi (he i ⟨z, hy⟩ hz))
-  filter_upwards [ht ((hc _ ((hd i).inter hw.isClosed_compl)).isOpen_compl.mem_nhds hmiss),
-    eventually_ge_atTop i] with n hn hin
-  exact by_contra fun h' ↦ hn ⟨u n,
-    ⟨interior_subset (mem_iInter₂.mp (hu n) i hin), h'⟩, rfl⟩
+  refine ⟨i, _, (hc _ ((hd i).inter hw.isClosed_compl)).isOpen_compl.mem_nhds hmiss,
+    fun z hz ↦ hs ?_⟩
+  exact by_contra fun h' ↦ hz.2 ⟨z,
+    ⟨interior_subset (mem_iInter₂.mp hz.1 i (mem_Iic.mpr le_rfl)), h'⟩, rfl⟩
+
+/-- Relative neighbourhoods in a compact first-countable fibre
+control convergence of lifted sequences. -/
+theorem control (hc : IsClosedMap f) (hk : IsCompact (f ⁻¹' {y}))
+    (hb : FirstCountableTopology (f ⁻¹' {y})) {x : X} (hx : f x = y) :
+    ∃ V : ℕ → Set X, (∀ n, IsOpen (V n)) ∧ (∀ n, x ∈ V n) ∧ Antitone V ∧
+      ∀ u : ℕ → X, Tendsto (f ∘ u) atTop (𝓝 y) → (∀ n, u n ∈ V n) →
+        Tendsto u atTop (𝓝 x) := by
+  obtain ⟨V, hv, hm, hd, he⟩ := control_basis hc hk hb hx
+  refine ⟨V, hv, hm, hd, fun u ht hu ↦ tendsto_def.mpr fun W hw ↦ ?_⟩
+  obtain ⟨i, U, hU, hs⟩ := he W hw
+  filter_upwards [ht hU, eventually_ge_atTop i] with n hn hin
+  exact hs ⟨hd hin (hu n), hn⟩
 
 /-- A sequence converging in the image admits a subsequence
 converging in the source to some point of the indicated fibre. -/

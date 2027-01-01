@@ -44,6 +44,39 @@ private def labelled (ha : IsAlmostDisjointFamily A) : Data A where
     intro a b h
     exact ha.finite_inter a.property b.property (fun he ↦ h (Subtype.ext he))
 
+/-- For a finite or countably infinite deletion the map to the smaller
+compactification is proper and all its fibres are countable. -/
+theorem countable_deletion (ha : IsAlmostDisjointFamily A) (hs : B ⊆ A)
+    (hc : (A \ B).Countable) :
+    ∃ q : OnePoint (PsiSpace A) → OnePoint (PsiSpace B),
+      IsProperMap q ∧ Surjective q ∧ ∀ y, (q ⁻¹' {y}).Countable := by
+  have hb : IsAlmostDisjointFamily B :=
+    ⟨fun b h' ↦ ha.infinite_members b (hs h'), ha.finite_inter.mono hs⟩
+  let U := labelled ha
+  let V := labelled hb
+  have hu : range U.trace = A := Subtype.range_coe
+  have hv : range V.trace = B := Subtype.range_coe
+  have ht : range V.trace ⊆ range U.trace := hv.subset.trans (hs.trans hu.symm.subset)
+  have hcount : (U.removed V).Countable := by
+    apply (hc.preimage Subtype.val_injective).mono
+    intro a ha
+    exact ⟨a.property, fun h ↦ ha (hv.symm.subset h)⟩
+  have : T2Space U.Space := U.t2Space
+  have : T2Space V.Space := V.t2Space
+  suffices ∃ q : U.compactum → V.compactum,
+      IsProperMap q ∧ Surjective q ∧ ∀ y, (q ⁻¹' {y}).Countable by
+    unfold Data.compactum Data.Space at this
+    rw [hu, hv] at this
+    exact this
+  refine ⟨Data.removeTips ht, (Data.removeTips_continuous ht).isProperMap,
+    Data.removeTips_surjective ht, fun y ↦ ?_⟩
+  by_cases hy : y = ∞
+  · rw [hy, Data.removeTips, OpenCollapse.infty_fibre, Data.complement_inclusion]
+    exact ((hcount.image _).image _).insert _
+  obtain ⟨z, hz⟩ := Data.removeTips_singletons ht y hy
+  rw [hz]
+  exact countable_singleton z
+
 /-- The quotient map to a subfamily compactification. In case of
 a countably infinite deletion, the only nontrivial fibre is a copy
 of the ordinary convergent sequence. -/

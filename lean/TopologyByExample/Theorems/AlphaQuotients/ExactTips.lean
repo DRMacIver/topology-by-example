@@ -53,31 +53,36 @@ theorem alpha_delete_iff_of_pseudonormal (hn : PseudonormalSpace A.Space) (hc : 
   ⟨fun h ↦ A.alpha_of_small_extension (hc.le_aleph0.trans_lt aleph0_lt_boundingNumber) h,
     fun h ↦ A.alpha_of_pseudonormal hn h hc⟩
 
-/-- A first-property selection on the remaining family separates
-the deleted countably many tips from all the others. -/
-theorem partitions_of_one_delete (hc : S.Countable)
-    (h : Alpha.Space .one (OnePoint (PsiSpace (A.trace '' Sᶜ)))) :
+/-- To separate countably many selected tips, one can add auxiliary
+tests to the unselected traces as long as the selected traces pass
+them all and the resulting orthogonal topology has the first property. -/
+theorem partitions_of_one_tests (hc : S.Countable) {B : Set (Set ℕ)}
+    (hB : A.trace '' Sᶜ ⊆ B) (ht : ∀ i ∈ S, Avoids B (A.trace i))
+    (ho : @Alpha.Space .one ℕ (topology B)) :
     ∃ Z, A.Partitions S Z := by
   rcases S.eq_empty_or_nonempty with rfl | hn
   · exact ⟨∅, fun _ hi ↦ hi.elim, fun _ _ ↦ finite_empty.subset inter_subset_right⟩
   obtain ⟨d, hd⟩ := hc.exists_eq_range hn
-  let B := A.trace '' Sᶜ
-  let := topology B
   have hm (n) : d n ∈ S := hd.symm ▸ mem_range_self _
-  have ht (n) : Converges (0 : ℕ) (A.trace (d n)) := by
-    apply (converges_iff _ _).mpr
-    rintro _ ⟨j, hj, rfl⟩
-    exact A.finite (fun he ↦ hj (he ▸ hm n))
-  have ho : @Alpha.Space .one ℕ (topology B) :=
-    (Psi.space_iff (A.image_almostDisjoint _)).mp h
   obtain ⟨Z, -, -, -, hz, hs⟩ := ho.out 0 (A.trace ∘ d)
-    (fun n ↦ ⟨to_countable _, A.infinite (d n), ht n⟩) (by nofun)
+    (fun n ↦ ⟨to_countable _, A.infinite (d n),
+      (converges_iff _ _).mpr (ht _ (hm n))⟩) (by nofun)
   refine ⟨Z, ?_, fun i hi ↦ ?_⟩
   · intro i hi
     obtain ⟨n, rfl⟩ := hd.subset hi
     exact hs n
   rw [inter_comm]
-  exact (converges_iff _ _).mp hz _ (mem_image_of_mem _ hi)
+  exact (converges_iff _ _).mp hz _ (hB (mem_image_of_mem _ hi))
+
+/-- A first-property selection on the remaining family separates
+the deleted countably many tips from all the others. -/
+theorem partitions_of_one_delete (hc : S.Countable)
+    (h : Alpha.Space .one (OnePoint (PsiSpace (A.trace '' Sᶜ)))) :
+    ∃ Z, A.Partitions S Z := by
+  apply A.partitions_of_one_tests hc Subset.rfl _ ((Psi.space_iff
+    (A.image_almostDisjoint _)).mp h)
+  rintro i hi _ ⟨j, hj, rfl⟩
+  exact A.finite (fun he ↦ hj (he ▸ hi))
 
 /-- Exact test for one countable deletion, without any assumption
 on the starting family. -/
