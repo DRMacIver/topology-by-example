@@ -49,6 +49,16 @@ some o*→t into E, or below which no o of type t can be put into E, are dense i
 Miller's poset (`meetsDense_miller`) and for all finitely decisive posets (`FinitelyDecisive.meeting`), so for the
 poset with promises (`promisePoset_finitelyDecisive`), which destroys the partitions in cell 11. sigma-closed posets have it too (not in Lean).
 
+The [ladder order](../../../lean/TopologyByExample/Forcing/CompactLSpaces/LadderTightness.lean)
+preserves tightness when its index set is disjoint from a stationary set. The proof takes
+the height of the elementary submodel in that stationary set. The
+[σ-linked preservation theorem](../../../lean/TopologyByExample/Forcing/CompactLSpaces/LinkedTightness.lean)
+takes a countable ordinal good for the possible objects in each linked piece.
+For [one random real](../../../lean/TopologyByExample/Forcing/CompactLSpaces/RandomTightness.lean)
+this also preserves the compact L-space principle witnessed by the ground nodes, since the
+extension is bounding. These preservation steps require suitable ground systems and a separate
+argument for the iterand eliminating Souslin trees.
+
 ## 3. Parts and lines
 | part | content | comparable | lines |
 |---|---|---|---|
