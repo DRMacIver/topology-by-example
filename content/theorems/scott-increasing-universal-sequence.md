@@ -13,8 +13,7 @@ Let $X$ be a partially ordered set whose
 [first countable](../properties/first-countable.md) and
 [locally compact](../properties/locally-compact.md).
 Suppose some sequence in $X$ converges to every point.
-Then an increasing sequence does so too, and the following
-conditions are equivalent.
+Then the following conditions are equivalent.
 
 1. $X$ has a greatest point.
 2. Every increasing sequence in $X$ has an upper bound.
@@ -42,7 +41,9 @@ would be a nonempty Scott-open set missing $z$. The converse
 is immediate, and in a dcpo every increasing sequence has a
 supremum. $\blacksquare$
 
-The new sequence need not be a subsequence of the given one.
+The proof gives an increasing sequence converging to every point
+whether or not these conditions hold. It need not be a subsequence
+of the given one.
 For instance, in the
 [Scott powerset of the naturals](../spaces/power-nat-scott/results/compact-antichains.md)
 the original terms can be pairwise incomparable.

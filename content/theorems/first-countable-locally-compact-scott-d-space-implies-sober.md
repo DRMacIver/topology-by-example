@@ -47,7 +47,7 @@ therefore directed, and its supremum is its generic point. $\blacksquare$
 In particular, if a sequence converges to every point of $X$, then
 $X$ has a greatest point. Any two nonempty open sets contain a common
 tail, so $X$ itself is irreducible. Its generic point lies above every
-point of $X$. $\blacksquare$
+point of $X$.
 
 For this last conclusion it even suffices to assume that
 [every increasing sequence has an upper bound](scott-increasing-universal-sequence.md)

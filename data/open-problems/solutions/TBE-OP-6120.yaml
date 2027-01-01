@@ -11,6 +11,7 @@ notes: >-
   Every first-countable locally compact Scott dcpo is sober. This answers
   Zhengmao He's Problem 4.6 (arXiv:2612.04077) affirmatively and excludes
   the proposed counterexample, regardless of compactness or the Baire property.
+  The recorded equivalences carry the negative answer to TBE-OP-6121, 6126 and 6127.
 
   Given a sequence of dense open sets, construct an increasing sequence
   visiting them in order. At each stage refine a compact set by relatively
