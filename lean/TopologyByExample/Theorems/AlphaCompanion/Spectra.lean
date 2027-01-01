@@ -43,25 +43,19 @@ structure ProductFacts (I : Type) (Z : Type) [TopologicalSpace Z] : Prop where
   /-- The same holds for strong selection. -/
   strong : StronglyFrechetUrysohn Z ↔ IsEmpty I
 
-/-- Sequentiality in any product of height-three compacta. -/
-theorem HeightThree.sequential_iff (h : ∀ i, HeightThree (K i)) :
-    SequentialSpace (∀ i, K i) ↔ Countable I := by
-  have hc i := (h i).compact
-  have ht i := (h i).hausdorff
-  have hi (i) : Infinite (K i) := aleph0_le_mk_iff.mp
-    ((h i).size.symm ▸ aleph0_le_continuum)
-  have hs i := (h i).sequential
-  exact ⟨fun _ ↦ Arity.Uniform.countable_of_tight (X := K)
+/-- For nontrivial sequential compacta, sequentiality of the product
+is exactly countability of the index set. -/
+theorem sequential_iff [∀ i, CompactSpace (K i)] [∀ i, T2Space (K i)]
+    [∀ i, Nontrivial (K i)] [∀ i, SequentialSpace (K i)] :
+    SequentialSpace (∀ i, K i) ↔ Countable I :=
+  ⟨fun _ ↦ Arity.Uniform.countable_of_tight (X := K)
     CompactHausdorff.sequential_countablyTight, fun _ ↦ CompactProducts.sequential_pi⟩
 
-/-- The common answers to all four questions. -/
-theorem HeightThree.products (h : ∀ i, HeightThree (K i))
+/-- Further common properties when every factor fails Fréchet selection. -/
+theorem productFacts [∀ i, CompactSpace (K i)] [∀ i, T2Space (K i)]
+    [∀ i, Nontrivial (K i)] [∀ i, SequentialSpace (K i)]
     (hn : ∀ i, ¬FrechetUrysohnSpace (K i)) : ProductFacts I (∀ i, K i) := by
-  have hc i := (h i).compact
-  have ht i := (h i).hausdorff
-  have hi (i) : Infinite (K i) := aleph0_le_mk_iff.mp
-    ((h i).size.symm ▸ aleph0_le_continuum)
-  have he := HeightThree.sequential_iff h
+  have he := sequential_iff (K := K)
   have hf (h : FrechetUrysohnSpace (∀ i, K i)) : IsEmpty I := by
     classical
     refine ⟨fun i ↦ hn i ?_⟩
@@ -76,5 +70,25 @@ theorem HeightThree.products (h : ∀ i, HeightThree (K i))
   have := he.mpr hc
   have : CountablyTightSpace (∀ i, K i) := CompactHausdorff.sequential_countablyTight
   exact CompactProducts.strong_fan CompactProducts.clusters_regular
+
+/-- Sequentiality in any product of height-three compacta. -/
+theorem HeightThree.sequential_iff (h : ∀ i, HeightThree (K i)) :
+    SequentialSpace (∀ i, K i) ↔ Countable I := by
+  have hc i := (h i).compact
+  have ht i := (h i).hausdorff
+  have hi (i) : Infinite (K i) := aleph0_le_mk_iff.mp
+    ((h i).size.symm ▸ aleph0_le_continuum)
+  have hs i := (h i).sequential
+  exact Companion.sequential_iff
+
+/-- The common answers to all four questions. -/
+theorem HeightThree.products (h : ∀ i, HeightThree (K i))
+    (hn : ∀ i, ¬FrechetUrysohnSpace (K i)) : ProductFacts I (∀ i, K i) := by
+  have hc i := (h i).compact
+  have ht i := (h i).hausdorff
+  have hi (i) : Infinite (K i) := aleph0_le_mk_iff.mp
+    ((h i).size.symm ▸ aleph0_le_continuum)
+  have hs i := (h i).sequential
+  exact productFacts hn
 
 end TopologyByExample.Alpha.Companion

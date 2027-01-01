@@ -31,7 +31,8 @@ namespace TopologyByExample.Alpha.Replacement
 variable {I : Type} {B C : I → Type*} [∀ i, TopologicalSpace (B i)]
   [∀ i, TopologicalSpace (C i)] [∀ i, NontrivialTopology (B i)] {k : Kind}
 
-private theorem auxiliary (hx : Space k (∀ i, B i)) : Space .one (I → ℕ → Bool) := by
+/-- Any positive product has room for the auxiliary coordinates. -/
+theorem auxiliary (hx : Space k (∀ i, B i)) : Space .one (I → ℕ → Bool) := by
   have : ∀ i, Nontrivial (B i) := fun i ↦ nontrivial _
   have h₄ : Space .four (∀ i, B i) :=
     (Arity.four_or_three hx).elim (fun e ↦ e ▸ hx) three_four

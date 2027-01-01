@@ -81,10 +81,8 @@ theorem nontrivial (X : Type*) [TopologicalSpace X] [h : NontrivialTopology X] :
 variable {I : Type*} {B C : I → Type*} [∀ i, TopologicalSpace (B i)]
   [∀ i, TopologicalSpace (C i)]
 
-/-- Move all the extra coordinates to the end. -/
-theorem distribute (h : ∀ i, Replacement (B i) (C i)) :
-    Simulates (∀ i, C i) ((∀ i, B i) × (I → ℕ → Bool)) := by
-  apply (Simulates.pi fun i ↦ (h i).back).trans
+/-- Separate the two groups of coordinates. -/
+theorem unzip : Simulates (∀ i, B i × C i) ((∀ i, B i) × (∀ i, C i)) := by
   intro x D hd
   refine ⟨fun p ↦ (fun i ↦ (p i).1, fun i ↦ (p i).2), fun a _ ↦ ?_⟩
   constructor
@@ -94,6 +92,11 @@ theorem distribute (h : ∀ i, Replacement (B i) (C i)) :
   intro ht
   exact tendsto_pi_nhds.mpr fun i ↦ (tendsto_pi_nhds.mp ht.fst_nhds i).prodMk_nhds
     (tendsto_pi_nhds.mp ht.snd_nhds i)
+
+/-- Move all the extra coordinates to the end. -/
+theorem distribute (h : ∀ i, Replacement (B i) (C i)) :
+    Simulates (∀ i, C i) ((∀ i, B i) × (I → ℕ → Bool)) :=
+  (Simulates.pi fun i ↦ (h i).back).trans unzip
 
 /-- Every subproduct agrees on the existence of nontrivial sequences. -/
 theorem sequences [∀ i, NontrivialTopology (B i)] [∀ i, NontrivialTopology (C i)]

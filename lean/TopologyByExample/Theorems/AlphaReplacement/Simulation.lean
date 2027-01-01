@@ -43,6 +43,28 @@ def Simulates (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] : Prop :=
 variable {X Y Z W : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   [TopologicalSpace Z] [TopologicalSpace W] {k : Kind}
 
+/-- Combine comparisons on the two projections of a support. -/
+theorem SimulatesOn.prod {x : X × Z} {D : Set (X × Z)}
+    (h : SimulatesOn x.1 (Prod.fst '' D) Y) (h' : SimulatesOn x.2 (Prod.snd '' D) W) :
+    SimulatesOn x D (Y × W) := by
+  obtain ⟨f, hf⟩ := h
+  obtain ⟨g, hg⟩ := h'
+  refine ⟨Prod.map f g, fun a ha ↦ ?_⟩
+  have h₁ := hf (Prod.fst ∘ a) fun n ↦ mem_image_of_mem _ (ha n)
+  have h₂ := hg (Prod.snd ∘ a) fun n ↦ mem_image_of_mem _ (ha n)
+  exact ⟨fun ht ↦ (h₁.mp ht.fst_nhds).prodMk_nhds (h₂.mp ht.snd_nhds),
+    fun ht ↦ (h₁.mpr ht.fst_nhds).prodMk_nhds (h₂.mpr ht.snd_nhds)⟩
+
+/-- Read a product point by point on every projection of a support. -/
+theorem SimulatesOn.pi {I : Type*} {B C : I → Type*} [∀ i, TopologicalSpace (B i)]
+    [∀ i, TopologicalSpace (C i)] {x : ∀ i, B i} {D : Set (∀ i, B i)}
+    (h : ∀ i, SimulatesOn (x i) ((fun b ↦ b i) '' D) (C i)) :
+    SimulatesOn x D (∀ i, C i) := by
+  choose f hf using h
+  refine ⟨fun b i ↦ f i (b i), fun a ha ↦ ?_⟩
+  rw [tendsto_pi_nhds, tendsto_pi_nhds]
+  exact forall_congr' fun i ↦ hf i (fun n ↦ a n i) fun n ↦ mem_image_of_mem _ (ha n)
+
 namespace Simulates
 
 /-- The relation is reflexive. -/
@@ -58,25 +80,14 @@ theorem trans (h : Simulates X Y) (h' : Simulates Y Z) : Simulates X Z := by
     (hg (f ∘ a) fun n ↦ mem_image_of_mem f (ha n))⟩
 
 /-- Combine two comparisons. -/
-theorem prod (h : Simulates X Y) (h' : Simulates Z W) : Simulates (X × Z) (Y × W) := by
-  intro x D hd
-  obtain ⟨f, hf⟩ := h x.1 _ (hd.image Prod.fst)
-  obtain ⟨g, hg⟩ := h' x.2 _ (hd.image Prod.snd)
-  refine ⟨Prod.map f g, fun a ha ↦ ?_⟩
-  have h₁ := hf (Prod.fst ∘ a) fun n ↦ mem_image_of_mem _ (ha n)
-  have h₂ := hg (Prod.snd ∘ a) fun n ↦ mem_image_of_mem _ (ha n)
-  exact ⟨fun ht ↦ (h₁.mp ht.fst_nhds).prodMk_nhds (h₂.mp ht.snd_nhds),
-    fun ht ↦ (h₁.mpr ht.fst_nhds).prodMk_nhds (h₂.mpr ht.snd_nhds)⟩
+theorem prod (h : Simulates X Y) (h' : Simulates Z W) : Simulates (X × Z) (Y × W) :=
+  fun _ _ hd ↦ SimulatesOn.prod (h _ _ (hd.image _)) (h' _ _ (hd.image _))
 
 /-- No bound on the number of factors is needed. -/
 theorem pi {I : Type*} {B C : I → Type*} [∀ i, TopologicalSpace (B i)]
     [∀ i, TopologicalSpace (C i)] (h : ∀ i, Simulates (B i) (C i)) :
-    Simulates (∀ i, B i) (∀ i, C i) := by
-  intro x D hd
-  choose f hf using fun i ↦ h i (x i) _ (hd.image (fun b ↦ b i))
-  refine ⟨fun b i ↦ f i (b i), fun a ha ↦ ?_⟩
-  rw [tendsto_pi_nhds, tendsto_pi_nhds]
-  exact forall_congr' fun i ↦ hf i (fun n ↦ a n i) fun n ↦ mem_image_of_mem _ (ha n)
+    Simulates (∀ i, B i) (∀ i, C i) :=
+  fun _ _ hd ↦ SimulatesOn.pi fun i ↦ h i _ _ (hd.image _)
 
 /-- Add indiscrete labels so that selections pull back to the original rows. -/
 theorem selects {x : X} (h : ∀ D : Set X, D.Countable → SimulatesOn x D Y)
