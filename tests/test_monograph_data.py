@@ -84,9 +84,10 @@ def test_monograph_manifests_valid():
 @pytest.mark.integration
 def test_monograph_generated_files_up_to_date(real_content):
 
-    def shared():
+    def shared(*, study_manifests: bool = True):
         """The generators' ``load_content()``: they only read the content, so the session's
-        one load of the real content serves them all (and what they derive stays on it)."""
+        one load of the real content serves them all (and what they derive stays on it).
+        It includes the study manifests, which a generator may leave unread."""
         return real_content
 
     def _check_one(mdir: Path) -> None:

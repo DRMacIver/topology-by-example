@@ -15,3 +15,8 @@ notes: >
   co-stationarity of E to obtain uncountable levels for subspaces of size aleph_1 and partitioning
   by max into aleph_1 antichains above aleph_1), yet fails to be a D-space (using stationarity of
   E for a countable-intersection Baire argument on cofinal upward-closed sets). Not claimed as new.
+  The original question is Buzyakova (2004), Question 3.6 (as credited by Nyikos
+  in Question 1 of the author manuscript), restated in Eisworth (2007), Question 7.
+  The Lean target restricts to regular T1 spaces; Nyikos’s regular tree refutes even
+  this restricted formulation. See bibliography records buzyakova-2004-hereditary-d
+  and nyikos-2011-d-spaces-trees.

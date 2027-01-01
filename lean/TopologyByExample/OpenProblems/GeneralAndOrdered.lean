@@ -647,9 +647,9 @@ p. 130; Type A (ZFC)]. Is every screenable Tychonoff space a D-space? -/
 def EisworthScreenableTychonoffIsDSpace : Prop :=
   ∀ (X : Type) [TopologicalSpace X], T35Space X → IsScreenable X → IsDSpace X
 
-/-- Hereditary equality of Lindelöf degree and extent [pearl-2007-open-problems-ii, Ch. 13,
-Question 7, p. 130; Type A (ZFC)]. If a regular `T₁` space satisfies `L(Y) = e(Y)` for every
-subspace `Y ⊆ X`, must `X` be a D-space? -/
+/-- Buzyakova’s Question 3.6 (2004), cited by Nyikos (2011), Question 1, and restated in
+[pearl-2007-open-problems-ii, Ch. 13, Question 7, p. 130]. For a regular `T₁` space, does
+hereditary `L(Y) = e(Y)` imply the D-property? Refuted in ZFC by Nyikos (2011). -/
 def EisworthEqualLindelofExtentHereditaryIsDSpace : Prop :=
   ∀ (X : Type) [TopologicalSpace X], RegularSpace X → T1Space X →
     (∀ Y : Set X, topLindelofDegree Y = topExtent Y) → IsDSpace X

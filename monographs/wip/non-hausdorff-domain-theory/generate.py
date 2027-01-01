@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from topology_by_example.content import load_content, parse_expr
 from topology_by_example.monograph_bib import BibliographyError, cited_entries
+from topology_by_example.sparse_studies import build_manifest, load_witnesses_config
 from topology_by_example.yaml_load import safe_load_yaml
 
 STUDY_ID = "non-hausdorff-domain-theory"
@@ -696,8 +697,11 @@ def generate_bib(bib_entries: list[dict]) -> str:
 
 
 def build_all() -> dict[str, str]:
-    c = load_content()
-    m = c.slices[STUDY_ID].sparse.manifest
+    c = load_content(study_manifests=False)
+    # The book covers the original 23 properties, with their original witness recipes.
+    properties = [pid for _, group in PROP_GROUPS for pid in group]
+    config = load_witnesses_config(ROOT / "content" / "certificates" / STUDY_ID / "witnesses.json", properties)
+    m = build_manifest(c, properties, config, ambient=c.slices[STUDY_ID].ambient)
     space_names = {sid: sp.name for sid, sp in c.spaces.items()}
 
     outputs = {

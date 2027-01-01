@@ -3,10 +3,10 @@
 The [key to the properties](../universe-properties.md) gives the statements and
 the [summary by column](../universe-properties.md#the-state-of-the-calculation),
 reproduced by adding `--summary` to the command below.
-The 599 forced answers and 406 pairs of opposite witnesses settle 1,005 questions
+The 599 forced answers and 410 pairs of opposite witnesses settle 1,009 questions
 without large cardinals. Assuming a supercompact cardinal gives the remaining
 sign of A with a large tower number and a Souslin tree, bringing the total
-to 1,006. Signs in different columns can come from different extensions.
+to 1,010. Signs in different columns can come from different extensions.
 
 Run `uv run python -m topology_by_example.universes matrix` for the table below.
 Add `--csv` for the model declarations and the rules supporting each answer, or
@@ -98,13 +98,13 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_noPartition_uniformity_power` | `-++----++----` | N | N | N | Y | N | − | Y | N | N | ± | ± | N | N | ± | 12 | 0 |
 | `realised_noPartition_uniformity` | `--+----++----` | N | − | N | N | − | − | Y | + | N | ± | ± | N | N | ± | 72 | 0 |
 | `realised_qSet_noPartition_uniformity` | `--+----+-----` | N | − | N | N | − | ? | ± | ? | N | N | N | N | N | ± | 56 | 0 |
-| `realised_noPartition_uniformity_noTree_power` | `-++----++--+-` | ? | ± | N | Y | ± | ± | Y | N | N | + | ± | N | N | ± | 72 | 0 |
-| `realised_noPartition_uniformity_noTree` | `--+----++--+-` | ? | ± | N | N | ± | ± | Y | + | N | + | ± | N | N | ± | 144 | 0 |
+| `realised_noPartition_uniformity_noTree_power` | `-++----++--+-` | − | ± | N | Y | ± | ± | Y | N | N | ± | ± | N | N | ± | 72 | 0 |
+| `realised_noPartition_uniformity_noTree` | `--+----++--+-` | − | ± | N | N | ± | ± | Y | + | N | ± | ± | N | N | ± | 144 | 0 |
 | `realised_qSet_noPartition_noSouslin_uniformity` | `--+----+---+-` | ? | ± | N | N | ± | + | ± | ? | N | ? | N | N | N | ± | 224 | 0 |
 | `realised_random_power` | `-++----++---+` | N | N | N | Y | N | − | Y | N | N | ± | ± | N | N | ± | 12 | 0 |
 | `realised_random` | `--+----++---+` | N | − | N | N | − | − | Y | ± | N | ± | ± | N | N | ± | 72 | 0 |
-| `realised_partition_uniformity_noTree_power` | `-++----++--++` | ? | ± | N | Y | ± | ± | Y | N | N | + | ± | N | N | ± | 72 | 0 |
-| `realised_partition_uniformity_noTree` | `--+----++--++` | ? | ± | N | N | ± | ± | Y | + | N | + | ± | N | N | ± | 144 | 0 |
+| `realised_partition_uniformity_noTree_power` | `-++----++--++` | − | ± | N | Y | ± | ± | Y | N | N | ± | ± | N | N | ± | 72 | 0 |
+| `realised_partition_uniformity_noTree` | `--+----++--++` | − | ± | N | N | ± | ± | Y | + | N | ± | ± | N | N | ± | 144 | 0 |
 | `realised_qSet_partition_uniformity` | `--+----+----+` | N | − | N | N | − | ? | ± | ? | N | N | N | N | N | ± | 56 | 0 |
 | `realised_qSet_partition_noSouslin_uniformity` | `--+----+---++` | ? | ± | N | N | ± | + | ± | ? | N | ? | N | N | N | ± | 224 | 0 |
 | `realised_miller_noTree_power` | `-++--+--+--+-` | N | ± | N | Y | ± | ± | Y | N | N | ± | ± | ± | N | ± | 72 | 0 |

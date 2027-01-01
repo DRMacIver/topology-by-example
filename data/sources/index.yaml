@@ -4885,6 +4885,17 @@
   url: https://arxiv.org/abs/2309.03405v2
   notes: Theorems 5 and 6 of the arXiv version were checked directly.
 
+- id: de-brecht-quasi-polish
+  kind: reference
+  authors: [Matthew de Brecht]
+  title: Quasi-Polish Spaces
+  year: 2012
+  publisher: arXiv
+  url: https://arxiv.org/abs/1108.1445v2
+  notes: >-
+    Locators refer to version 2, dated 6 November 2012. Definitions 11, 15, 16 and 50, Theorems 22, 40, 41, 44
+    and 51, and Corollaries 39, 42 and 43 were checked directly.
+
 - id: rodrigues-ynone-2026-pseudocompact-mad
   kind: reference
   authors: [Vinicius de Oliveira Rodrigues, Fabrício Yohei Ynone]
@@ -4893,3 +4904,27 @@
   publisher: arXiv
   url: https://arxiv.org/abs/2611.23850v1
   notes: Preprint dated 18 November 2026; Theorem 1.4 was checked directly.
+
+- id: buzyakova-2004-hereditary-d
+  kind: reference
+  authors: [Raushan Z. Buzyakova]
+  title: Hereditary D-property of function spaces over compacta
+  year: 2004
+  journal: Proceedings of the American Mathematical Society
+  volume: 132
+  number: 11
+  pages: 3433–3439
+  doi: 10.1090/S0002-9939-04-07472-6
+  url: https://doi.org/10.1090/S0002-9939-04-07472-6
+  notes: Question 3.6 identified and restated by Nyikos (2011), Question 1; original full text not independently accessed in this audit.
+
+- id: nyikos-2011-d-spaces-trees
+  kind: reference
+  authors: [Peter J. Nyikos]
+  title: D-spaces, trees, and an answer to a problem of Buzyakova
+  year: 2011
+  journal: Topology Proceedings
+  volume: 38
+  pages: 361–373
+  url: https://people.math.sc.edu/nyikos/Dspaces.pdf
+  notes: Author manuscript, Question 1 and Section 1 (Example 1.4, Theorem 1.9, Corollary 1.12) checked directly.
