@@ -29,3 +29,8 @@ $f_{\mathcal C}(n)$, using zero when no bound exists.
 There are fewer than $\mathfrak d$ finite subfamilies. Choose $g$
 such that $g(n)>f_{\mathcal C}(n)$ infinitely often for each
 $\mathcal C$. The sets $T_n=\{u_{n,k}:k>g(n)\}$ work. $\blacksquare$
+
+The [thinning theorem with distinct splitting codes](transversal-coded-thin.md)
+uses this lemma on a different [small family of tests](transversal-coded-tests.md)
+for each group of rows. Only the proper initial segments of the
+splitting family need to have size less than $\mathfrak d$.

@@ -42,3 +42,6 @@ often. Put $W_n=\{m\in S_n:m>g(n)\}$.
 Every $W_n$ is infinite. Given $\mathcal C$, choose $n$ with
 $B_n\notin\mathcal C$ and $g(n)>f_{\mathcal C}(n)$. Then $W_n$ misses
 $\bigcup\mathcal C$ entirely, as required. $\blacksquare$
+
+The [construction by splitting codes](transversal-fourth-zfc.md)
+gives the same conclusion in ZFC.

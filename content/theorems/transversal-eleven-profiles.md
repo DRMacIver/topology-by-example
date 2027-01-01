@@ -61,3 +61,7 @@ point realising that row. The rows are distinct, giving exactly
 eleven profiles. $\blacksquare$
 
 See also the [bounds in ZFC and under the Laver principles](transversal-profile-bounds.md).
+
+In ZFC the [exact number realised](transversal-spectrum.md)
+is nine plus the number of positive answers to two existence
+questions.

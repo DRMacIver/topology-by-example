@@ -2397,6 +2397,18 @@
     Published in volume 152, pages 141–163. Page and theorem references
     follow the second version of the preprint.
 
+- id: guzman-2018-mad-families
+  kind: reference
+  authors: [Osvaldo Guzmán González]
+  title: P-points, MAD families and cardinal invariants
+  year: 2018
+  publisher: arXiv
+  url: https://arxiv.org/abs/1810.09680v1
+  notes: >-
+    In §5.2 the proof of Theorem 168 uses distinct binary sequences
+    and the two families of indices W₀ and W₁ to construct a
+    +-Ramsey maximal almost-disjoint family.
+
 - id: uzcategui-aylwin-2019-ideals
   kind: reference
   authors: [Carlos Uzcátegui Aylwin]

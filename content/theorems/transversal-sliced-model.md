@@ -60,3 +60,9 @@ and [failure of $\alpha_3$](../spaces/labelled-almost-disjoint-space/alpha-3.md)
 In particular the space is
 [strongly Fréchet–Urysohn](frechet-urysohn-alpha-4-implies-strongly-frechet-urysohn.md).
 The [partial dichotomy would give $\alpha_3$](alpha-4-partial-transversal-dichotomy-implies-alpha-3.md). $\blacksquare$
+
+The required [family exists in ZFC](transversal-escaping-mad.md).
+There are simpler constructions when
+[$\mathfrak a<\mathfrak d$](transversal-sliced-dominating.md),
+[$\mathfrak b=\mathfrak c$](transversal-sliced-bounding.md) or
+[$\mathfrak d=\mathfrak c$](transversal-sliced-continuum.md).

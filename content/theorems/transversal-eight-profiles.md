@@ -58,3 +58,6 @@ To use global examples, take
   [all four assignments](transversal-independence.md) to $F,P$ occur.
 
 This gives $1+2+1+4=8$ assignments. $\blacksquare$
+
+One more [profile is realised in ZFC](transversal-nine-profiles.md),
+by dropping the extra condition on $\alpha_4$ and the full dichotomy.

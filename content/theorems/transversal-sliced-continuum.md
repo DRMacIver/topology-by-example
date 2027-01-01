@@ -29,3 +29,6 @@ The family contains infinitely many disjoint columns. Transport it to
 $\mathbb N$ by a bijection, which preserves maximality, almost
 disjointness and the thinning property. The
 [labelling construction](transversal-sliced-model.md) gives the result. $\blacksquare$
+
+The [construction by splitting codes](transversal-fourth-zfc.md)
+gives the same conclusion in ZFC.

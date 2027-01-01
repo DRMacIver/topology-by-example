@@ -29,3 +29,6 @@ This family is infinite since it contains all the standard rows.
 A bijection of the grid with $\mathbb N$ preserves finite
 intersections, maximality and the thinning property. Apply the
 [labelling construction](transversal-sliced-model.md). $\blacksquare$
+
+The [construction by splitting codes](transversal-fourth-zfc.md)
+gives the same conclusion in ZFC.
