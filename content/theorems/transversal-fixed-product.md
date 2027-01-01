@@ -15,9 +15,6 @@ $x_i$. Then it holds at $x$ if and only if the ordinary
 [full transversal dichotomy](../properties/full-transversal-dichotomy.md)
 holds at $x$.
 
-In particular the two space properties agree on any given product
-of spaces satisfying the unrestricted form.
-
 ## Proof
 
 If infinitely many factors have at least two points, use the
@@ -31,3 +28,8 @@ Both finite sets of indices meet the bounds of the
 [unrestricted product criterion](transversal-groupwise-point.md).
 Hence the unrestricted form holds at $x$ in this case, and the
 ordinary form follows by restricting to disjoint rows. $\blacksquare$
+
+## Consequence
+
+The two space properties agree on any given product of spaces
+satisfying the unrestricted form.

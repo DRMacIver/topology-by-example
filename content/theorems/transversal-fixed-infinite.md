@@ -13,8 +13,7 @@ Suppose infinitely many $X_i$ have at least two points. At every
 point of $\prod_i X_i$ the
 [full transversal dichotomy](../properties/full-transversal-dichotomy.md)
 and the [unrestricted full dichotomy](transversal-overlap.md) are
-equivalent. Consequently the two space properties agree on this
-product.
+equivalent.
 
 ## Proof
 
@@ -28,3 +27,8 @@ tending to its coordinate by changing the prescribed tuple in a
 different chosen nonsingleton factor at each step. Each individual
 coordinate is eventually unchanged, giving convergence. Now apply
 the [criterion for a pair](transversal-fixed-pair.md). $\blacksquare$
+
+## Consequence
+
+Applying this result at every point shows that the two space
+properties agree on the product.

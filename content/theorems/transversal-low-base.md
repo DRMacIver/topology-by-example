@@ -10,7 +10,7 @@ lean: TopologyByExample.Alpha.Transversal.analytic_iff_first
 
 Let $X$ be [Fréchet–Urysohn](../properties/frechet-urysohn.md) and
 $f\colon\mathbb N\to X$ surjective. Assume that
-$\mathcal O_f=\{f^{-1}(U):U\text{ open}\}$ is $F_\sigma$ in Cantor
+$\mathcal O_f=\{f^{-1}(U):U\text{ open}\}$ is [$F_\sigma$](../glossary/g-delta-and-f-sigma-sets.md) in Cantor
 space. Fix $x\in X$.
 
 The point $x$ has a [countable neighbourhood base](../properties/first-countable.md)
@@ -20,8 +20,7 @@ $$
 $$
 is [analytic](../glossary/analytic-and-projective-sets.md).
 Here convergence of a set means that each neighbourhood misses only
-finitely many of its points. Equivalently one can ask for
-[analytic codes for sequences converging to $x$](alpha-convergence-definability.md).
+finitely many of its points.
 
 ## Proof
 
@@ -37,12 +36,13 @@ $K_n$ of such codes. Indeed require membership of one fixed index for
 $x$ in each closed piece of $\mathcal O_f$. A finite subset $F_n$
 of $S_n$ hits every neighbourhood coded in $K_n$, by compactness
 applied to the open cover testing membership of the individual points
-of $S_n$. Thus $x\in\overline{\bigcup_n F_n}$. A sequence in this
-union tending to $x$ has infinite range, since every member of a
+of $S_n$. Thus $x\in\overline{\bigcup_n F_n}$. By the Fréchet–Urysohn property a sequence in this
+union tends to $x$. It has infinite range, since every member of a
 finite range outside $L$ can be excluded by one neighbourhood.
 Its range converges and meets infinitely many rows.
 
-*Tests and bases.* By [analyticity and $\alpha_4$](alpha-four-analytic-convergence.md)
+*Analytic convergence gives a base.* Assume $\mathcal C_{x,f}$ is
+analytic. By [analyticity and $\alpha_4$](alpha-four-analytic-convergence.md)
 we now have countably many sets $E_n$ such that convergence is
 equivalent to meeting each $E_n$ finitely. Delete $L$ from each
 test, which changes it by only finitely many points, and include all
@@ -57,8 +57,13 @@ choices. This gives a converging set disjoint from $U$, a
 contradiction. The complements of finite unions of tests thus form
 a countable local base.
 
-Conversely, for each member of such a base, require all selected
+*The converse.* For each member of such a base, require all selected
 values outside it to lie in some finite list. Each fixed list gives
 a closed condition and there are only countably many lists. Taking
 the intersection over the base makes $\mathcal C_{x,f}$ an
 $F_{\sigma\delta}$ set, hence analytic. $\blacksquare$
+
+## Sequences
+
+Equivalently one can ask for
+[analytic codes for sequences converging to $x$](alpha-convergence-definability.md).

@@ -20,10 +20,11 @@ conditions holds.
 
 ## Proof
 
-An empty product space satisfies the first alternative vacuously.
-Suppose the product is nonempty and satisfies the ordinary condition.
-If the unrestricted form holds on each factor, then it holds on the
-product by the [fixed product theorem](transversal-fixed-product.md).
+If the product has no points the first alternative is vacuous.
+Suppose it has a point and satisfies the ordinary dichotomy.
+If the unrestricted form holds on each factor, the
+[fixed product theorem](transversal-fixed-product.md) upgrades
+the ordinary dichotomy on the product to its unrestricted form.
 Otherwise choose a factor $X_i$ failing it. Every section at a fixed
 complementary tuple is a copy of $X_i$, so the
 [subspace theorem](subspace-full-transversal.md) gives the ordinary
