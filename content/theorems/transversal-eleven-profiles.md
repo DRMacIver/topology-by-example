@@ -59,3 +59,5 @@ implications and both equivalences of the criterion. Under
 $\mathfrak p=\mathfrak c$ its sufficient direction supplies a
 point realising that row. The rows are distinct, giving exactly
 eleven profiles. $\blacksquare$
+
+See also the [bounds in ZFC and under the Laver principles](transversal-profile-bounds.md).
