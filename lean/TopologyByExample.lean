@@ -1221,6 +1221,9 @@ public import TopologyByExample.Forcing.CompactLSpaces.Families
 public import TopologyByExample.Forcing.CompactLSpaces.Incomparable
 public import TopologyByExample.Forcing.CompactLSpaces.Internal
 public import TopologyByExample.Forcing.CompactLSpaces.Iteration
+public import TopologyByExample.Forcing.CompactLSpaces.LadderTightness
+public import TopologyByExample.Forcing.CompactLSpaces.LinkedTightness
+public import TopologyByExample.Forcing.CompactLSpaces.RandomTightness
 public import TopologyByExample.Forcing.CompactLSpaces.SouslinThin
 public import TopologyByExample.Forcing.CompactLSpaces.Splitting
 public import TopologyByExample.Forcing.CompactLSpaces.Transfer

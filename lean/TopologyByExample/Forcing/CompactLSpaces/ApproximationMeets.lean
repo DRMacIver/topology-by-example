@@ -54,16 +54,19 @@ theorem IsApprox.exists_decides (h : IsApprox V J O C L R) (hf : IsTight V J O L
   · exact ⟨r, hr, .refl hrP, .inr fun s hs o ho hoR hso ↦ hp ⟨o,
       ZFSet.mem_sep.mpr ⟨ho, s, hs.mem_left, hs, hso⟩, hoR⟩⟩
 
-/-- **Posets which meet dense sets keep systems tight.** -/
-theorem isTight_of_meetsDense {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
-    (hP : Meeting M.carrier P) (h : IsApprox M.carrier J O C L R)
+/-- Posets which meet dense sets at suitable submodels keep systems tight. -/
+theorem isTight_of_meeting {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
+    (hP : ∀ xs : List ZFSet.{u}, (∀ x ∈ xs, x ∈ M.carrier) →
+      ∃ θ K, Model M.carrier θ K ∧ (∀ x ∈ xs, x ∈ K) ∧
+        (P.P ∈ K → P.le ∈ K → MeetingAt M.carrier P K))
+    (h : IsApprox M.carrier J O C L R)
     (hf : IsTight M.carrier J O L R) (hG : IsGeneric P G)
     (h1 : aleph1In (M.extend P hG).carrier = aleph1In M.carrier) :
     IsTight (M.extend P hG).carrier J O L R := by
   refine isTight_extend h hG h1 fun D hD p hp ↦ ?_
   have hDV := hD.mem
   have hpV := TransitiveModel.trans P.P_mem hp
-  obtain ⟨θ, K, hK, hk⟩ := exists_model_list (V := M.carrier) [P.P, P.le, D, J, O, C, L, R, p]
+  obtain ⟨θ, K, hK, hk, hm⟩ := hP [P.P, P.le, D, J, O, C, L, R, p]
     (by simp [P.P_mem, P.le_mem, hDV, h.label_mem, h.obj_mem, h.list_mem, h.left_mem, h.right_mem,
       hpV])
   have hk' : ∀ x ∈ [P.P, P.le, D, J, O, C, L, R], x ∈ K := fun x hx ↦ hk x (by
@@ -100,7 +103,7 @@ theorem isTight_of_meetsDense {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Se
     rintro ⟨-, _, hn, _, hs, he, h⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact ⟨hn, hs, h⟩
-  obtain ⟨q, hq, hB⟩ := hP θ K hK hPK (hk _ (by simp)) E hE
+  obtain ⟨q, hq, hB⟩ := hm hPK (hk _ (by simp)) E hE
     (fun n a hz ↦ ⟨(hmE.mp hz).2.2.1, (hmE.mp hz).2.1⟩) (fun n hn r hrK hr ↦ by
       by_cases ht : ∃ t ∈ J, ZFSet.pair t n ∈ i
       · obtain ⟨t, ht, htn⟩ := ht
@@ -114,6 +117,16 @@ theorem isTight_of_meetsDense {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Se
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp (ZFSet.pair_mem_prod.mp (hin.1.1 hn)).2
   obtain ⟨a, ha, s, -, hsr, hsa⟩ := hB n r hr
   exact ⟨s, hsr, ((hmE.mp ha).2.2.2 t ht hn).mono hD hsa⟩
+
+/-- Posets which meet dense sets keep systems tight. -/
+theorem isTight_of_meetsDense {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
+    (hP : Meeting M.carrier P) (h : IsApprox M.carrier J O C L R)
+    (hf : IsTight M.carrier J O L R) (hG : IsGeneric P G)
+    (h1 : aleph1In (M.extend P hG).carrier = aleph1In M.carrier) :
+    IsTight (M.extend P hG).carrier J O L R :=
+  isTight_of_meeting (fun xs hs ↦ by
+    obtain ⟨θ, K, hK, hk⟩ := exists_model_list (V := M.carrier) xs hs
+    exact ⟨θ, K, hK, hk, hP θ K hK⟩) h hf hG h1
 
 /-- The poset `Q` keeps tight approximation systems tight. -/
 @[expose] def KeepsTight (N : CTM.{u}) (Q : ForcingPoset N.carrier) : Prop :=
