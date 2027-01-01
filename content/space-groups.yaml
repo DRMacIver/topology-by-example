@@ -25,7 +25,7 @@
            baire-metric-c, finite-support-sequences, special-luzin-set, generic-luzin-set, refined-generic-luzin, paired-luzin, reciprocal-sequence-and-interval, punctured-open-interval, three-real-lines, four-real-lines, two-closed-intervals, three-closed-intervals, two-closed-rays-and-interval, two-closed-rays-and-two-intervals, two-closed-rays-interval-and-point, closure-fourteen-set-example, fourteen-set-original, fourteen-set-complement, closed-interval-two-points, duncan-space, irrational-coordinate-plane, hyperbolic-region, real-line-plus-point, real-line-times-naturals, rationals-times-discrete-reals, l1-supercontinuum]
 - id: continuum-products
   name: Infinite products and subspaces
-  spaces: [luzin-boolean-group, sigma-product-real-lines, punctured-sigma-product-real-lines, punctured-sigma-cube, sigma-lex-hilbert-cube, sigma-pseudo-arc, countable-box-product-reals, naturals-continuum-power, naturals-supercontinuum-power, continuum-cube, punctured-continuum-cube, cantor-cube-two-to-c, large-cantor-cube, tychonoff-cube-two-to-c, helly-space, omega-one-times-continuum-cube, long-ray-times-continuum-cube, countable-power-long-ray, countable-power-figure-eight, babel-cube, connected-babel-cube, babel-cube-indiscrete, connected-babel-cube-indiscrete]
+  spaces: [luzin-boolean-group, sigma-product-real-lines, punctured-sigma-product-real-lines, punctured-sigma-cube, sigma-lex-hilbert-cube, sigma-pseudo-arc, countable-box-product-reals, naturals-continuum-power, naturals-supercontinuum-power, continuum-cube, circle-times-continuum-cube, punctured-continuum-cube, cantor-cube-two-to-c, large-cantor-cube, tychonoff-cube-two-to-c, helly-space, omega-one-times-continuum-cube, long-ray-times-continuum-cube, countable-power-long-ray, countable-power-figure-eight, babel-cube, connected-babel-cube, babel-cube-indiscrete, connected-babel-cube-indiscrete]
 - id: set-topologies
   name: Discrete, indiscrete, cofinite and cocountable
   spaces: [discrete-spaces, indiscrete-spaces, finite-block-partition, isolated-plus-finite-fibers, sum-finite-stars, odd-even, deleted-integer, doubled-discrete-reals, double-pointed-reals, countable-sum-sierpinski,
@@ -230,7 +230,7 @@
 - id: scattered-and-dowker
   name: Scattered spaces, quotients, and Dowker constructions
   spaces: [balogh-dowker, split-bernstein-stack, luzin-levels, marked-balogh, interval-fan-marked-balogh,
-           marked-balogh-fan-plus-figure-eight, rigid-dowker, solomon-repeated-isolated-levels, double-solomon,
+           marked-balogh-fan-plus-figure-eight, marked-balogh-sum-plus-circle-times-cube, rigid-dowker, solomon-repeated-isolated-levels, double-solomon,
            double-solomon-repeated-isolated-levels, scattered-double-interval,
            scattered-omega-one-interval, scattered-omega-one-double-top,
            scattered-omega-one-nat-tail, scattered-plane-line-quotient,
