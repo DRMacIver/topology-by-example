@@ -75,11 +75,11 @@ formalises the alternatives used in part 12, 1.2. The
 [topological steps](../../../lean/TopologyByExample/Theorems/CompactLSpaces/TopologicalSteps.lean)
 give a non-Lindelöf colour class from a separating colouring and identify the closure of a
 family of points with the union of its initial closures under the countable bound hypothesis.
-The forcing steps for both alternatives and the iteration assembling a model of `L` remain open.
+The forcing steps for both alternatives and the iteration assembling a model of `L` are not yet in Lean.
 For the chained-level construction of part 26, the
 [scale bound](../../../lean/TopologyByExample/Forcing/CompactLSpaces/ScaleEscape.lean) isolates
 the countability argument of 1.5. The ground construction and the finite-norm preservation
-argument are still needed.
+argument are not yet in Lean.
 The [collapse theorem](../../../lean/TopologyByExample/Forcing/CompactLSpaces/Collapse.lean)
 transfers a compact L-space from a power row with continuum `ℵ₂` to its companion row.
 It uses the original nodes and produces the changed profile and the compact L-space in one extension.
@@ -143,6 +143,8 @@ k members (o_j,rho_j) of F in K, all o_j approximate (d,t), the rho_j pairwise i
 A Souslin tree with inclusion satisfies `IsThinTree`: done, `isThinTree_of_souslin` in `Forcing/CompactLSpaces/SouslinThin.lean`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+The paragraphs at the end of section 3 were added by Codex (OpenAI's AI model) working under the direction of
+Vinicius de Oliveira Rodrigues.
 
 ## 7. E2-E4: a simpler poset (files in `lean/TopologyByExample/Wip/CompactLSpaces/`)
 

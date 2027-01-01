@@ -126,7 +126,7 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - All 15 functions appear on individual spaces and family members with proof links, bounds and unknowns. The 15 December audit found 10,315 exact values. All applicable values are known for 543 entries, including every family member. The [finite classification](https://topologybyexample.com/cardinals/index.html#finite) includes values without a countable minimum for all 26 finite examples and a realisability test.
    - The [web companion](https://topologybyexample.com/cardinals/classic-six.html) and the book use the same checked list of 2,854 orders. Exactly 304 occur under GCH. We have unconditional examples for 303. The simultaneous counts of 2,822, 2,850 and 2,854 have distinct hypotheses. See [the model arguments](cardinal-functions/spectrum/) for the two relative results.
    - TBE-OP-11191 asks for the remaining unconditional construction. TBE-OP-11192 covers the formalisation of the common ground model for the 32 high-power cases. TBE-OP-11193 through TBE-OP-11199 cover specific space calculations and model questions. See [the calculations](cardinal-functions/examples/).
-5. **Volume 5 — [*Set-Theoretic Universes for Topology*](../monographs/05-set-theoretic-universes-for-topology/)** (`v1.0.7`, subsuming and replacing *Set Theory by Example*):
+5. **Volume 5 — [*Set-Theoretic Universes for Topology*](../monographs/05-set-theoretic-universes-for-topology/)** (`v1.0.8`, subsuming and replacing *Set Theory by Example*):
    - Backed by `lean/TopologyByExample/Forcing/` (over 7,100 files) and `lean/TopologyByExample/Axioms/`.
    - Leads with concrete topology and ZFC implications before developing forcing: proves exact translations for thirteen laws and reduces them to 101 admissible profiles; classifies both Pareto frontiers for sixteen laws (scores 1 and 10 at $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$ without large cardinals); develops CTM forcing, Boolean completions, finite-support and countable-support proper iterations, supercompact cardinals, and Cichoń's maximum with its 512-model cube without large cardinals; realises all 101 profiles (including the eight guided-capture models) as the spectrum of a single Boolean forcing; settles 1,006 of 1,414 profile–law cells with 24 complete 27-law models; and synthesises forcing-driven resolutions across compact Hausdorff spaces, topological groups, Moore spaces and Dowker filters, selection principles and $C_p(X)$, and $\beta\mathbb{N}\setminus\mathbb{N}$ (see `Forcing/Certificates/Basic.lean` for the exact scope of the Lean 4 certificates).
 6. **Work-in-progress monographs (`monographs/wip/`):**
@@ -210,7 +210,7 @@ gives a complete assignment with CH and no Souslin trees, including a counterexa
 [A permutation tower with Q-set coding](forcing/topological-models/handoff.md#an-automorphism-in-5q)
 gives the other sign of Tr for the Hechler profile with a Q-set and a Souslin tree.
 [Induced automorphisms in a random extension](forcing/topological-models/handoff.md#tr-without-b)
-give a complete assignment with Tr, F and ¬B.
+give complete assignments with Tr, F and ¬B for both powers of the first uncountable cardinal.
 [Labelled crossing with an NSV tower](forcing/topological-models/handoff.md#b-without-j)
 gives B with ¬J under Martin's axiom.
 A [moving list of reals](forcing/topological-models/orbit.md) gives $L$ with $¬A$ in

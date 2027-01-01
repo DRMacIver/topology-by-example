@@ -14,7 +14,8 @@ import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 
 The tests on the nodes giving a compact L-space only use relations on sets of size at most
 `ℵ₁`. These relations are unchanged by a collapse which adds no new sequences of length `ω₁`.
-This is the last step of the construction of the two Filter–Miller profiles.
+This is the intended last step towards a compact L-space in the plain Filter–Miller profile; the
+model with a large power of `ω₁` containing one is not constructed here.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 Vinicius de Oliveira Rodrigues.
@@ -119,8 +120,8 @@ theorem NoNewAleph1Sequences.compactLSpaceIn {V W : Set ZFSet.{u}} [TransitiveMo
     exact ⟨d, hd, n, hn, a, h.subset ha, d', hd', n', hn', a', h.subset ha',
       (ZFSet.mem_inter.mp h₁).1, (ZFSet.mem_inter.mp h₂).1, h₃, h₄.trans hji, h₅⟩
 
-/-- Lower the power of `ℵ₁` and retain a compact L-space in the same model witnessing the
-new profile. -/
+/-- When the continuum is `ℵ₂`, lower the power of `ℵ₁` and retain a compact L-space in the
+same model witnessing the new profile. -/
 theorem UniverseProfile.Holds.lowerPower_compactLSpace {v : UniverseProfile} {W : CTM.{u}}
     (h : v.Holds W.carrier) (hv : v.largePower = true) (hc : ContinuumEqAleph2In W.carrier)
     (hL : CompactLSpaceIn W.carrier) :
