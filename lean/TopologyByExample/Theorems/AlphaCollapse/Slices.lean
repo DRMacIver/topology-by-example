@@ -34,7 +34,7 @@ theorem slice_eq (r : Y → ℕ) (i : ℕ) :
   · intro ha
     by_cases h : project y r a = y
     · exact .inl (Subtype.ext (Prod.ext h ha))
-    refine .inr ⟨project y r a, ?_, off_edge y r h⟩
+    refine .inr ⟨project y r a, ?_, Labels.off_edge y _ h⟩
     exact coe_injective ((a.property.resolve_left h).symm.trans ha)
   rintro (rfl | ⟨a, ha, rfl⟩)
   · exact rfl
@@ -86,12 +86,6 @@ theorem blocks (h : ∀ i, Converges y (r ⁻¹' {i})) :
 /-- Points outside the exceptional fibre of the graph are isolated. -/
 theorem isolated (r : Y → ℕ) (ho : ∀ a ≠ y, IsOpen ({a} : Set Y))
     {a : Source y r} (ha : project y r a ≠ y) : IsOpen {a} := by
-  have he : project y r ⁻¹' {project y r a} = {a} := by
-    ext b
-    refine ⟨fun h ↦ injective_away y r ?_ ha h, ?_⟩
-    · exact fun e ↦ ha ((show project y r b = project y r a from h).symm.trans e)
-    exact fun h ↦ congrArg _ h
-  rw [← he]
-  exact (ho _ ha).preimage (continuous_project _ _)
+  exact Labels.isolated _ ho ha
 
 end TopologyByExample.Alpha.SequenceGraph

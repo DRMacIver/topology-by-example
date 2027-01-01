@@ -31,22 +31,29 @@ open RowSpectrum
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   {x : X} {y : Y} {k : Kind} {r : Y → X}
 
-/-- Discarding the part off the section does not change selection. -/
-theorem selectsOn_section (hi : Injective r)
-    (he : ∀ A, Converges x A ↔ Converges y (r ⁻¹' A)) (D : Set X) :
+/-- Discarding the part off the section does not change selection,
+provided the section detects convergence within the given support. -/
+theorem selectsOn_section_of_subset (hi : Injective r) (D : Set X)
+    (he : ∀ A ⊆ D, Converges x A ↔ Converges y (r ⁻¹' A)) :
     SelectsOn k x D ↔ SelectsOn k y (r ⁻¹' D) := by
   have ht : SelectsOn k x (r '' (r ⁻¹' D)) ↔ SelectsOn k y (r ⁻¹' D) := by
-    refine selectsOn_image_iff hi fun A _ ↦ ?_
-    rw [he, preimage_image_eq _ hi]
+    refine selectsOn_image_iff hi fun A ha ↦ ?_
+    rw [he _ (image_subset_iff.mpr ha), preimage_image_eq _ hi]
   refine ⟨fun h ↦ ht.mp (h.mono (image_preimage_subset _ _)), fun h ↦ ?_⟩
-  have ho : Converges x (range r)ᶜ := by
-    apply (he _).mpr
-    exact fun _ _ ↦ finite_empty.subset fun a ha ↦ (ha.1 (mem_range_self _)).elim
+  have ho : Converges x (D \ range r) := by
+    apply (he _ sdiff_subset).mpr
+    exact fun _ _ ↦ finite_empty.subset fun a ha ↦ (ha.1.2 (mem_range_self _)).elim
   apply ((ht.mpr h).union (ho.selectsOn k)).mono
   intro a ha
-  refine or_iff_not_imp_left.mpr fun hn hm ↦ ?_
+  refine or_iff_not_imp_left.mpr fun hn ↦ ⟨ha, fun hm ↦ ?_⟩
   obtain ⟨b, rfl⟩ := hm
   exact hn ⟨b, ha, rfl⟩
+
+/-- In particular, one section may work for all supports. -/
+theorem selectsOn_section (hi : Injective r)
+    (he : ∀ A, Converges x A ↔ Converges y (r ⁻¹' A)) (D : Set X) :
+    SelectsOn k x D ↔ SelectsOn k y (r ⁻¹' D) :=
+  selectsOn_section_of_subset hi D fun A _ ↦ he A
 
 /-- The corresponding transfer for the row-finite hypothesis. -/
 theorem base_section (hi : Injective r)
