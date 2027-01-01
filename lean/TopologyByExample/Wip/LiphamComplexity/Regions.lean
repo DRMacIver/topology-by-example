@@ -68,41 +68,15 @@ theorem masks_meagre (r : Region X) (b : Bool)
   by_contra hn
   obtain ⟨f, hf, B, hb, hh⟩ := Variable.continuous_choice_finite r.separate
     (fun n ↦ (continuous_inclusion r.remaining).comp (hd n)) hn
-  let W := (r.left ∪ r.right)ᶜ
-  let L := r.left ∪ {x | ∃ h : x ∈ W, (f ⟨x, h⟩, x) ∈ U}
-  let R := r.right ∪ {x | ∃ h : x ∈ W, (f ⟨x, h⟩, x) ∈ V}
-  have hl : IsOpen L := Anchors.paste_open r.left_open hu
-    (fun z _ h h' ↦ disjoint_left.mp (ha z).2.2.1 h' ((ha z).2.1 h)) f hf
-  have hr : IsOpen R := by
-    have h := Anchors.paste_open (A := r.right) (B := r.left) r.right_open hv
-      (fun z _ h h' ↦ disjoint_left.mp (ha z).2.2.1 ((ha z).1 h) h')
-    rw [union_comm r.right r.left] at h
-    exact h f hf
   let F := Subtype.val '' B
   have hs : F ⊆ r.sites := by rintro _ ⟨i, -, rfl⟩; exact i.property
-  have hc : Fᶜ ⊆ L ∪ R := by
-    intro x h
-    by_cases he : x ∈ r.left ∪ r.right
-    · exact he.imp (fun h ↦ Or.inl h) (fun h ↦ Or.inl h)
-    let y : W := ⟨x, he⟩
-    by_contra h'
-    have hm : x ∉ {x | (f y, x) ∈ U} ∪ {x | (f y, x) ∈ V} := fun h'' ↦
-      h' (h''.imp (fun u ↦ Or.inr ⟨he, u⟩) (fun v ↦ Or.inr ⟨he, v⟩))
-    obtain ⟨n, hn⟩ := (ha (f y)).2.2.2 hm
-    let i := d n (f y)
-    have hi : Set.inclusion r.remaining i = y := Subtype.ext hn
-    exact h ⟨i, hh i n (by rw [hi]), hn⟩
-  obtain ⟨l, hll⟩ := r.left_ne
-  obtain ⟨s, hss⟩ := r.right_ne
-  obtain ⟨x, -, hL, hR⟩ := hx F (hb.image _) hs L R hl hr hc
-    ⟨l, fun e ↦ r.remaining (hs e) (Or.inl hll), Or.inl hll⟩
-    ⟨s, fun e ↦ r.remaining (hs e) (Or.inr hss), Or.inl hss⟩
-  rcases hL with h | ⟨h, h'⟩ <;> rcases hR with k | ⟨k, k'⟩
-  · have H := ha (fun _ ↦ 0)
-    exact disjoint_left.mp H.2.2.1 (H.1 h) (H.2.1 k)
-  · exact k (Or.inl h)
-  · exact h (Or.inr k)
-  · exact disjoint_left.mp (ha (f ⟨x, h⟩)).2.2.1 h' k'
+  obtain ⟨y, hy, hm⟩ := Anchors.omitted r.left_open r.right_open r.left_ne r.right_ne
+    hu hv (fun z ↦ ⟨(ha z).1, (ha z).2.1, (ha z).2.2.1⟩) f hf
+    (hs.trans r.remaining) (hx F (hb.image _) hs)
+  obtain ⟨n, hn⟩ := (ha (f y)).2.2.2 hm
+  let i := d n (f y)
+  have hi : Set.inclusion r.remaining i = y := Subtype.ext hn
+  exact hy ⟨i, hh i n (by rw [hi]), hn⟩
 
 variable {Z : Type*} [TopologicalSpace Z]
 

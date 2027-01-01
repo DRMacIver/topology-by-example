@@ -26,6 +26,11 @@ model of CH, and follows from $\mathrm{MA}_{\aleph_1}$. Equality
 $\operatorname{cov}(\mathcal M)=\aleph_1$ is a necessary condition here.
 Sufficiency is a separate question.
 
+Both statements also force $\mathfrak r=\aleph_1$, where $\mathfrak r$
+is the reaping number, and the existence of a $\mathbf\Delta^1_2$
+set without the Baire property. The [stronger bounds](#two-stronger-bounds)
+concern the supply of witnesses to the cuts.
+
 The [moving separator theorem](moving-separators.md) drops the fixed
 countable set of marks. The eligible points of each pair of anchors
 may form an arbitrary analytic set with finitely many points in each
@@ -268,6 +273,101 @@ separates the marks. This proves the positive implication for the
 localized Polish question and the obstruction to any realization of
 the test-family data. See [Examples.lean][Examples].
 
+## Two stronger bounds
+
+### Refining an analytic family
+
+For one pair of anchors, map $W$ continuously by $q$ into the compact
+zero-dimensional cube $Y$ on all its clopens, recording membership.
+The fibres are the quasicomponents. In one jointly open family of
+witnesses from Step 2, with colourings $p(z)$ and fixed bit $b$, put
+$$
+T(z)=\{q(d_i):d_i\in W,\ p(z)(i)=b\},\qquad z\in\mathbb N^\mathbb N.
+$$
+There is a countable family of infinite subsets of $Y$ such that
+each $T(z)$ contains a member.
+
+Call a parameter set small if this conclusion holds on that set.
+Small sets form a $\sigma$-ideal. In a nonsmall set $P$, call $y$
+forced if the parameters in $P$ avoiding $y$ form a small set.
+Only finitely many positions are forced. Otherwise discard the
+exceptional sets for countably infinitely many such positions.
+The remaining parameters all contain this same infinite set of positions.
+
+Suppose the full parameter set is nonsmall. Each $T(z)$ is the union
+of the values at $z$ of countably many closed partial graphs, one per
+index. At stage $n$, for each $y\in Y$, refine the current nonsmall
+set $P$ to a nonsmall $Q$ within a cylinder of length $n+1$.
+Do this so that near $y$ every position forced in $Q$ was already
+forced in $P$, and the $n$th graph above $\overline Q$ takes only
+old forced values in that neighbourhood.
+
+Indeed, if $y$ is unforced, first restrict to parameters avoiding it.
+Closedness gives a neighbourhood of each such parameter whose closure,
+paired with a neighbourhood of $y$, misses the graph. Second countability
+gives a countable cover, so some choice preserves nonsmallness.
+The position $y$ is still unforced, and we may shrink its neighbourhood
+off the finitely many newly forced positions. If $y$ is forced, restrict
+to the parameters where the graph takes value $y$ if these are nonsmall.
+Single-valuedness and closedness give the graph condition. Otherwise
+discard those parameters and use the same neighbourhood argument.
+
+Take a disjoint finite clopen refinement in $Y$ at each step. Along
+each branch the nested cylinders determine a parameter $f(y)$ lying
+in the closure of every choice on the branch. The map $f$ is continuous.
+If $y\in T(f(y))$, the stage for the witnessing graph forces $y$
+at the parent, hence at the root. This leaves finitely many
+coincidences. Pasting the cuts using $f\circ q$ as in Step 1 would omit
+only finitely many marks, a contradiction.
+
+### The reaping number
+
+The least size of a family of infinite subsets of $\mathbb N$ that
+no single set splits into two infinite parts on every member is
+$\mathfrak r$. Replace each position in the preceding refinement by
+the least index of a mark there, discarding unused sets. For each
+anchor pair $a$, fix a bound $g_a(i)$ strictly above every index at
+the position of mark $i$, with arbitrary bounds outside $W$.
+By Step 2 there are at most $\aleph_1$ infinite sets $A$ of indices
+in total. Every colouring admitting a cut for $a,b$ has some such
+$A$ for which every $i\in A$ has a $j\in[i,g_a(i))$ of colour $b$.
+
+Suppose $\mathfrak r>\aleph_1$. Choose consecutive finite intervals
+partitioning $\mathbb N$, making the end of each next interval large
+enough that $[i,g_a(i))$ lies in the current and next interval for
+every $i$ in the current interval and the first $n$ anchor pairs at
+stage $n$. Each $A$ meets infinitely many intervals. Colour the
+intervals so that for each such infinite set of interval numbers and
+each bit, infinitely often a number in the set and its successor
+both get that bit. First split all the sets of even members of these
+adjacent pairs. Then for each desired bit keep the pairs whose even
+member has that bit, and split all the remaining sets of odd members.
+Both steps concern at most $\aleph_1$ infinite sets. Giving each
+mark the colour of its interval now rules out every possible $a,b$,
+a contradiction.
+
+The proofs are in [Infinite][Inf], [Diagonal][Diag], [Positions][Pos],
+[Adjacent][Adj] and [Reaping][Reap].
+
+### A failure of the Baire property
+
+Code the pair of anchors and the bit by a natural number, and encode
+it and the two open sides by one real. The relation $Q$ between a
+colouring and a valid witness is coanalytic and total. Every analytic
+subrelation has meagre projection by Step 1, separating out the countably
+many tags. A Borel rule for choosing witnesses succeeds on a coanalytic
+set. If this set were nonmeagre, it would contain a nonmeagre Borel
+subset, contradicting the projection bound on the graph over that subset.
+A rule whose individual bits have the Baire property agrees with a Borel
+rule on a comeagre set, so it too succeeds only on a meagre set.
+
+Kondo uniformization gives a total choice with coanalytic graph. For
+each output bit, the sets of inputs giving zero and one are both
+$\mathbf\Sigma^1_2$, by projection. Thus at least one
+$\mathbf\Delta^1_2$ bit lacks the Baire property. This obstruction
+concerns choosing the cuts, even when the underlying space is Polish.
+See [Uniformization][Uni] and [Witnesses][Wit].
+
 ## Making the intermediate set properly analytic
 
 The upper bound on $M_0$ in [J2] can be achieved strictly. The argument
@@ -354,6 +454,13 @@ A proof would have to use some additional topology of the separators.
 Simply counting codes gives $\aleph_1$ analytic families whose
 projections can be large unless the selection argument applies.
 
+[Inf]: ../../lean/TopologyByExample/Wip/LiphamComplexity/Infinite.lean
+[Diag]: ../../lean/TopologyByExample/Wip/LiphamComplexity/Diagonal.lean
+[Pos]: ../../lean/TopologyByExample/Wip/LiphamComplexity/Positions.lean
+[Adj]: ../../lean/TopologyByExample/Wip/LiphamComplexity/Adjacent.lean
+[Reap]: ../../lean/TopologyByExample/Wip/LiphamComplexity/Reaping.lean
+[Uni]: ../../lean/TopologyByExample/Wip/LiphamComplexity/Uniformization.lean
+[Wit]: ../../lean/TopologyByExample/Wip/LiphamComplexity/Witnesses.lean
 [J2]: https://topologybyexample.com/journal/00002/
 [J75]: https://topologybyexample.com/journal/00075/
 [Plan]: ../../lean/TopologyByExample/Spaces/CantorTreeBiconnected.lean

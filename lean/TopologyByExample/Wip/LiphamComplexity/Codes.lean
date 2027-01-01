@@ -111,8 +111,6 @@ theorem coanalytic_allows [T2Space X] [PolishSpace Z] (a : Anchors d) (b : Bool)
       fun he ↦ disjoint_left.mp h.2.2.1 he.1 he.2⟩,
       or_iff_not_imp_left.mpr fun h' ↦ h.2.2.2 (g t) h'⟩
 
-
-
 /-- The collection of colourings admitting some cut with these anchors and colour. -/
 def colours (a : Anchors d) (b : Bool) : Set Colouring :=
   {c | ∃ U V, IsOpen U ∧ IsOpen V ∧ a.Allows b c U V}
@@ -137,21 +135,31 @@ theorem opens_code [SecondCountableTopology X] (x : X) :
   obtain ⟨_, ⟨n, rfl⟩, hn, hn'⟩ := hb.exists_subset_of_mem_open hy hu
   exact ⟨n, hn', hn⟩
 
-/-- For an analytic space connected after any finite deletion of marks, all the admissible
-colourings for fixed anchors and a fixed colour are covered by ℵ₁ meagre sets. -/
-theorem cover_colours [SecondCountableTopology X] [T2Space X] (a : Anchors d) (b : Bool)
-    (hx : ∀ F : Set X, F.Finite → F ⊆ range d → IsPreconnected Fᶜ)
+/-- Break the colourings admitting a cut into ℵ₁ pieces, each coming from
+a jointly open parametrised family of cuts. -/
+theorem decompose [SecondCountableTopology X] [T2Space X] (a : Anchors d) (b : Bool)
     (ht : AnalyticSet (univ : Set X)) :
-    ∃ M : OmegaOne → Set Colouring, (∀ α, IsMeagre (M α)) ∧ ⋃ α, M α = a.colours b := by
+    ∃ M : OmegaOne → Set Colouring, (⋃ α, M α) = a.colours b ∧
+      ∀ α, M α = ∅ ∨ ∃ (p : (ℕ → ℕ) → Colouring) (U V : Set ((ℕ → ℕ) × X)),
+        M α = range p ∧ Continuous p ∧ IsOpen U ∧ IsOpen V ∧
+        ∀ z, a.Allows b (p z) {x | (z, x) ∈ U} {x | (z, x) ∈ V} := by
   obtain ⟨E, he, ha⟩ := opens_code (d 0)
   let U := (fun t : (Colouring × Colouring × Colouring) × X ↦ (t.1.2.1, t.2)) ⁻¹' E
   let V := (fun t : (Colouring × Colouring × Colouring) × X ↦ (t.1.2.2, t.2)) ⁻¹' E
   have hu : IsOpen U := he.preimage (continuous_fst.snd.fst.prodMk continuous_snd)
   have hv : IsOpen V := he.preimage (continuous_fst.snd.snd.prodMk continuous_snd)
   obtain ⟨A, hA, hA'⟩ := Rank.cover (a.coanalytic_allows b ht continuous_fst hu hv)
-  refine ⟨fun α ↦ Prod.fst '' A α, fun α ↦ a.analytic_image_meagre b hx
-    continuous_fst hu hv (hA α) (fun z hz ↦ ?_), ?_⟩
-  · exact (iUnion_subset_iff.mp hA'.subset α) hz
+  refine ⟨fun α ↦ Prod.fst '' A α, ?_, fun α ↦ ?_⟩
+  swap
+  · dsimp only
+    rcases (A α).eq_empty_or_nonempty with h | h
+    · exact .inl (by rw [h, image_empty])
+    obtain ⟨g, hg, he'⟩ := parametrise (hA α) h
+    let f := fun y : (ℕ → ℕ) × X ↦ (g y.1, y.2)
+    have hf : Continuous f := (hg.comp continuous_fst).prodMk continuous_snd
+    refine .inr ⟨Prod.fst ∘ g, f ⁻¹' U, f ⁻¹' V, by rw [← he', range_comp],
+      hg.fst, hu.preimage hf, hv.preimage hf, fun z ↦ ?_⟩
+    exact iUnion_subset_iff.mp hA'.subset α (he'.subset (mem_range_self z))
   rw [← image_iUnion, hA']
   ext c
   constructor
@@ -162,6 +170,20 @@ theorem cover_colours [SecondCountableTopology X] [T2Space X] (a : Anchors d) (b
   obtain ⟨l, rfl⟩ := ha L hl
   obtain ⟨r, rfl⟩ := ha R hr
   exact ⟨(c, l, r), h, rfl⟩
+
+/-- For an analytic space connected after any finite deletion of marks, all the admissible
+colourings for fixed anchors and a fixed colour are covered by ℵ₁ meagre sets. -/
+theorem cover_colours [SecondCountableTopology X] [T2Space X] (a : Anchors d) (b : Bool)
+    (hx : ∀ F : Set X, F.Finite → F ⊆ range d → IsPreconnected Fᶜ)
+    (ht : AnalyticSet (univ : Set X)) :
+    ∃ M : OmegaOne → Set Colouring, (∀ α, IsMeagre (M α)) ∧ ⋃ α, M α = a.colours b := by
+  obtain ⟨M, he, h⟩ := a.decompose b ht
+  refine ⟨M, fun α ↦ ?_, he⟩
+  rcases h α with h' | ⟨p, U, V, h', hp, hu, hv, ha⟩
+  · rw [h']
+    exact IsMeagre.empty
+  · rw [h']
+    exact a.range_meagre b hx hp hu hv ha
 
 end Anchors
 end TopologyByExample.LiphamComplexity

@@ -119,6 +119,44 @@ theorem paste_open {A B : Set X} (hA : IsOpen A)
   rw [hwe] at hw'
   exact hw'
 
+/-- A continuous spatial choice of anchored cuts must omit some point outside
+any prescribed set whose deletion leaves the space preconnected. -/
+theorem omitted [Nonempty Z] {A B : Set X} (ho : IsOpen A) (ho' : IsOpen B)
+    (hne : A.Nonempty) (hne' : B.Nonempty)
+    {U V : Set (Z × X)} (hu : IsOpen U) (hv : IsOpen V)
+    (ha : ∀ z, A ⊆ {x | (z, x) ∈ U} ∧ B ⊆ {x | (z, x) ∈ V} ∧
+      Disjoint {x | (z, x) ∈ U} {x | (z, x) ∈ V})
+    (f : ↥(A ∪ B)ᶜ → Z) (hf : Continuous f)
+    {F : Set X} (hm : F ⊆ (A ∪ B)ᶜ) (hx : IsPreconnected Fᶜ) :
+    ∃ y : ↥(A ∪ B)ᶜ, y.val ∉ F ∧
+      y.val ∉ {x | (f y, x) ∈ U} ∪ {x | (f y, x) ∈ V} := by
+  let W := (A ∪ B)ᶜ
+  let L := A ∪ {x | ∃ h : x ∈ W, (f ⟨x, h⟩, x) ∈ U}
+  let R := B ∪ {x | ∃ h : x ∈ W, (f ⟨x, h⟩, x) ∈ V}
+  have hl : IsOpen L := paste_open ho hu
+    (fun z _ h h' ↦ disjoint_left.mp (ha z).2.2 h' ((ha z).2.1 h)) f hf
+  have hr : IsOpen R := by
+    have h := paste_open (B := A) ho' hv
+      (fun z _ h h' ↦ disjoint_left.mp (ha z).2.2 ((ha z).1 h) h')
+    rw [union_comm B A] at h
+    exact h f hf
+  by_contra! hn
+  have hc : Fᶜ ⊆ L ∪ R := by
+    intro x h
+    by_cases e : x ∈ A ∪ B
+    · exact e.imp (fun h ↦ Or.inl h) (fun h ↦ Or.inl h)
+    exact (hn ⟨x, e⟩ h).imp (fun u ↦ Or.inr ⟨e, u⟩) (fun v ↦ Or.inr ⟨e, v⟩)
+  obtain ⟨l, hll⟩ := hne
+  obtain ⟨r, hrr⟩ := hne'
+  obtain ⟨x, -, hL, hR⟩ := hx L R hl hr hc
+    ⟨l, fun e ↦ hm e (Or.inl hll), Or.inl hll⟩ ⟨r, fun e ↦ hm e (Or.inr hrr), Or.inl hrr⟩
+  rcases hL with h | ⟨h, h'⟩ <;> rcases hR with k | ⟨k, k'⟩
+  · obtain ⟨z⟩ := ‹Nonempty Z›
+    exact disjoint_left.mp (ha z).2.2 ((ha z).1 h) ((ha z).2.1 k)
+  · exact k (Or.inl h)
+  · exact h (Or.inr k)
+  · exact disjoint_left.mp (ha (f ⟨x, h⟩)).2.2 h' k'
+
 /-- Continuously parametrised cuts with common open sides can account for only
 a meagre set of colourings. -/
 theorem range_meagre (a : Anchors d) (b : Bool)
@@ -130,38 +168,16 @@ theorem range_meagre (a : Anchors d) (b : Bool)
   by_contra hn
   obtain ⟨f, m, hf, hh⟩ := Fusion.continuous_choice a.split hp hn (!b)
   let W := (a.left ∪ a.right)ᶜ
-  let L := a.left ∪ {x | ∃ h : x ∈ W, (f ⟨x, h⟩, x) ∈ U}
-  let R := a.right ∪ {x | ∃ h : x ∈ W, (f ⟨x, h⟩, x) ∈ V}
-  have hl : IsOpen L := paste_open a.left_open hu
-    (fun z _ h h' ↦ disjoint_left.mp (ha z).2.2.1 h' ((ha z).2.1 h)) f hf
-  have hr : IsOpen R := by
-    have h := paste_open (A := a.right) (B := a.left) a.right_open hv
-      (fun z _ h h' ↦ disjoint_left.mp (ha z).2.2.1 ((ha z).1 h) h')
-    rw [union_comm a.right a.left] at h
-    exact h f hf
   let F := (d '' Iio m) ∩ W
-  have hc : Fᶜ ⊆ L ∪ R := by
-    intro x h
-    by_cases e : x ∈ a.left ∪ a.right
-    · exact e.imp (fun h ↦ Or.inl h) (fun h ↦ Or.inl h)
-    let y : W := ⟨x, e⟩
-    by_contra hh'
-    have hm : x ∉ {x | (f y, x) ∈ U} ∪ {x | (f y, x) ∈ V} := fun h' ↦
-      hh' (h'.imp (fun u ↦ Or.inr ⟨e, u⟩) (fun v ↦ Or.inr ⟨e, v⟩))
-    obtain ⟨i, hi, hi'⟩ := (ha (f y)).2.2.2 x hm
-    have hmi : m ≤ i := le_of_not_gt fun him ↦ h ⟨⟨i, him, hi.symm⟩, e⟩
-    have he := (hh i hmi y hi).symm.trans hi'
-    cases b <;> contradiction
-  obtain ⟨l, hll⟩ := a.left_ne
-  obtain ⟨r, hrr⟩ := a.right_ne
-  obtain ⟨x, -, hL, hR⟩ := hx F (((finite_Iio m).image d).inter_of_left W)
-    (fun _ e ↦ image_subset_range _ _ e.1) L R hl hr hc
-    ⟨l, fun e ↦ e.2 (Or.inl hll), Or.inl hll⟩ ⟨r, fun e ↦ e.2 (Or.inr hrr), Or.inl hrr⟩
-  rcases hL with h | ⟨h, h'⟩ <;> rcases hR with k | ⟨k, k'⟩
-  · exact disjoint_left.mp a.disjoint h k
-  · exact k (Or.inl h)
-  · exact h (Or.inr k)
-  · exact disjoint_left.mp (ha (f ⟨x, h⟩)).2.2.1 h' k'
+  obtain ⟨y, hy, hm⟩ := omitted a.left_open a.right_open a.left_ne a.right_ne
+    hu hv (fun z ↦ ⟨(ha z).1, (ha z).2.1, (ha z).2.2.1⟩) f hf
+    (show F ⊆ W from inter_subset_right)
+    (hx F (((finite_Iio m).image d).inter_of_left W)
+      (fun _ e ↦ image_subset_range _ _ e.1))
+  obtain ⟨i, hi, hi'⟩ := (ha (f y)).2.2.2 y.val hm
+  have hmi : m ≤ i := le_of_not_gt fun him ↦ hy ⟨⟨i, him, hi.symm⟩, y.property⟩
+  have he := (hh i hmi y hi).symm.trans hi'
+  cases b <;> contradiction
 
 end Anchors
 end TopologyByExample.LiphamComplexity
