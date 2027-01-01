@@ -78535,12 +78535,12 @@
         "Regular T1 space X satisfying L(Y) = e(Y) for every subspace Y of X."
       ],
       "origin_authors": [
-        "T. Eisworth"
+        "Raushan Z. Buzyakova"
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 13 (Eisworth), Question 7, p. 130",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Every hereditarily D-space satisfies L(Y) = e(Y) for all subspaces Y; this asks for the converse. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. J. Nyikos, 'D-spaces, trees, and an answer to a problem of Buzyakova', Topology Proceedings 38 (2011), 361-373; full text audited; not yet formalised here. Since formalised; see the solutions list.",
+      "axioms_or_forcing_note": "Refuted in ZFC by Nyikos (2011); formalized here.",
+      "status_notes": "Originally posed by Raushan Z. Buzyakova (2004, Question 3.6), as identified in Nyikos (2011), Question 1; restated by Todd Eisworth in Open Problems in Topology II, Question 7. The catalogue restricts the question to regular T1 spaces; Nyikos’s regular tree is a counterexample even under this restriction. Historical catalogue note: Open. Every hereditarily D-space satisfies L(Y) = e(Y) for all subspaces Y; this asks for the converse. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. J. Nyikos, 'D-spaces, trees, and an answer to a problem of Buzyakova', Topology Proceedings 38 (2011), 361-373; full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 2659,
       "id": "TBE-OP-2659"
     },
