@@ -30,17 +30,6 @@ namespace TopologyByExample.Alpha.Obstruction
 open Games
 
 variable {X P : Type*} {f : ℕ → X} {B : P → Set X}
-
-/-- Follow a rule for choosing the next move in reverse histories. -/
-theorem follow (r : List ℕ → ℕ) : ∃ a : ℕ → ℕ, ∀ i, a i = r (past a i) := by
-  let L : ℕ → List ℕ := Nat.rec [] fun _ v ↦ r v :: v
-  let a (i) := r (L i)
-  have he (i) : past a i = L i := by
-    induction i with
-    | zero => rfl
-    | succ i ih => rw [past, ih]
-  exact ⟨a, fun i ↦ congr_arg r (he i).symm⟩
-
 /-- Edges whose far end belongs to the tree H. -/
 def active (H : List ℕ → Prop) : Set Edge := {e | H (e.2 :: e.1)}
 
