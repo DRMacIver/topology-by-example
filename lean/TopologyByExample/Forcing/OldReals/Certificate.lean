@@ -40,9 +40,10 @@ theorem exists_model :
   obtain ⟨M, N, hs, hd, hl, h⟩ := extensions.{u}
   exact ⟨N, OldIn.of_extension hs (hs (powersetIn_mem omega_mem)) (hs omegaFunsIn_mem) hd hl, h⟩
 
-/-- Relative consistency in the project's countable transitive model framework. -/
-theorem consistent : Nonempty (ConsistentWithZFC Alpha.RandomPrinciples) := by
-  obtain ⟨N, ho, hc, hb, hn⟩ := exists_model.{0}
+/-- The four sentences witnessed by the same model. -/
+theorem witnesses {N : CTM.{0}} (ho : OldIn N.carrier) (hc : ContinuumEqAleph2In N.carrier)
+    (hb : ¬BoundingNumberEqAleph1In N.carrier) (hn : NullUniformityEqAleph1In N.carrier) :
+    N.Witnesses Alpha.RandomPrinciples := by
   have h₁ : N.Witnesses (∃ D, Basis D) :=
     of_sentence OldIn.hasSentence OldIn.univ_iff ho
   have h₂ : N.Witnesses ((𝔠 : Cardinal.{0}) = ℵ_ 2) :=
@@ -58,7 +59,12 @@ theorem consistent : Nonempty (ConsistentWithZFC Alpha.RandomPrinciples) := by
   have h₄ : N.Witnesses (nullUniformityNumber = ℵ₁) :=
     of_sentence (R := NullUniformityEqAleph1In) NullUniformityEqAleph1In.exists_sentence
       nullUniformityEqAleph1In_univ_iff hn
-  exact (h₁.and (h₂.and (h₃.and h₄))).consistent
+  exact h₁.and (h₂.and (h₃.and h₄))
+
+/-- Relative consistency in the project's countable transitive model framework. -/
+theorem consistent : Nonempty (ConsistentWithZFC Alpha.RandomPrinciples) := by
+  obtain ⟨N, ho, hc, hb, hn⟩ := exists_model.{0}
+  exact (witnesses ho hc hb hn).consistent
 
 assert_standard_axioms consistent
 
