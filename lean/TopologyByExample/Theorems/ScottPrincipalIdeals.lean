@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.SecondScottSobriety
+public import TopologyByExample.Theorems.ScottSequenceConditions
 import all TopologyByExample.Theorems.ScottRanks
 import Mathlib.Data.Nat.Pairing
 
@@ -30,11 +31,6 @@ open TopologyByExample.SecondScott
 namespace TopologyByExample.ScottIdeals
 
 variable {X : Type*} [TopologicalSpace X]
-
-/-- A countable list of open sets detects the order within a point closure. -/
-@[expose] def CountableTests (x : X) : Prop :=
-  ∃ b : ℕ → Set X, (∀ i, IsOpen (b i)) ∧
-    ∀ y z, SpecLE y x → SpecLE z x → (∀ i, y ∈ b i → z ∈ b i) → SpecLE y z
 
 /-- A countable base of the relative topology provides the tests. -/
 theorem countableTests_of_secondCountable (x : X)

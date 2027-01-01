@@ -27,7 +27,7 @@ public section
 open Set Filter Topology TopologicalSpace Cardinal
 open TopologyByExample.SecondScott
 
-namespace TopologyByExample.OpenProblems.Scott6120.Antichains
+namespace TopologyByExample.ScottSequences.Antichains
 
 variable {X : Type} [TopologicalSpace X]
 
@@ -280,4 +280,4 @@ theorem layer (K : ℕ → Set X) (hk : ∀ i, IsCompact (K i))
   rw [(he' hx).1.2 z hz.1 hzx]
   exact ⟨Or.inr hx, hxu⟩
 
-end TopologyByExample.OpenProblems.Scott6120.Antichains
+end TopologyByExample.ScottSequences.Antichains

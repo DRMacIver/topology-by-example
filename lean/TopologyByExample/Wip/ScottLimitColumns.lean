@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Wip.ScottAvoidCones
 public import TopologyByExample.Wip.ScottAntichainObstruction
-import all TopologyByExample.Wip.ScottLowerBounds
+import all TopologyByExample.Theorems.ScottLowerBounds
 import Mathlib.Order.Filter.Ultrafilter.Basic
 import Mathlib.Order.Filter.Finite
 
@@ -30,7 +30,7 @@ public section
 open Set Filter Topology TopologicalSpace
 open TopologyByExample.ScottLowerBounds
 
-namespace TopologyByExample.OpenProblems.Scott6120.Antichains
+namespace TopologyByExample.ScottSequences.Antichains
 
 variable {X : Type} [TopologicalSpace X] {V D K L : Set X}
 
@@ -179,4 +179,4 @@ theorem limit_columns (p : ℕ → X) (hp : ∀ x, Tendsto p atTop (𝓝 x))
     hfin j, hT j, hcov j, fun i hi ↦ hm ((le_max_left _ _).trans (le i hi)) (htt i),
     fun i hi _ hx ↦ hk' i (hanti ((le_max_right _ _).trans (le i hi)) (hs j hx).1), hu' j⟩
 
-end TopologyByExample.OpenProblems.Scott6120.Antichains
+end TopologyByExample.ScottSequences.Antichains

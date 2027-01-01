@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.Scott6120
+public import TopologyByExample.Theorems.ScottSequenceConditions
 
 /-!
 # The universal sequence with a topology coarser than Scott
@@ -25,7 +25,7 @@ David R. MacIver.
 
 open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.OpenProblems.Scott6120.TailModel
+namespace TopologyByExample.ScottSequences.TailModel
 
 /-- The leaves below the root prevent countable tests there. Above the
 root are the sequence points and one descending column per finite prefix. -/
@@ -205,7 +205,7 @@ private theorem no_tests : ¬ ScottIdeals.CountableTests root := by
 point with no countable tests and the separating columns. -/
 theorem configuration : Configuration Point := by
   refine ⟨root, term, no_tests, fun _ ↦ spec.mpr trivial, converges, ?_, ?_, ?_⟩
-  · intro z
+  · intro z _
     cases z with
     | col n _ => exact (finite_Iic n).subset fun _ h ↦ spec.mp h
     | term i => exact (finite_singleton i).subset fun _ h ↦ spec.mp h
@@ -221,11 +221,11 @@ theorem configuration : Configuration Point := by
   | term k => exact hij.ne ((show i = k from spec.mp hi).trans (show j = k from spec.mp hj).symm)
   | _ => exact spec.mp hi
 
-/-- Removing just the Scott hypothesis from the right side of
-`op6120_iff` makes the existence assertion provable. -/
+/-- The configuration can occur in a first-countable locally compact
+d-space whose topology is strictly coarser than Scott. -/
 theorem exists_non_scott :
     ∃ (X : Type) (_ : TopologicalSpace X), DSpace X ∧ ¬ ScottTopologySpace X ∧
       FirstCountableTopology X ∧ LocallyCompactSpace X ∧ Configuration X :=
   ⟨Point, inferInstance, inferInstance, not_scott, inferInstance, inferInstance, configuration⟩
 
-end TopologyByExample.OpenProblems.Scott6120.TailModel
+end TopologyByExample.ScottSequences.TailModel

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ScottPrefixMarkers
-public import TopologyByExample.Wip.ScottSplitChains
-public import TopologyByExample.Wip.ScottManyLimits
+public import TopologyByExample.Spaces.ScottPrefixMarkers
+public import TopologyByExample.Spaces.ScottSplitChains
+public import TopologyByExample.Theorems.ScottSequenceConditions
 import TopologyByExample.Spaces.PowerCardinalities
 
 /-!
@@ -32,7 +32,7 @@ David R. MacIver.
 open Set Filter Topology TopologicalSpace Cardinal
 open TopologyByExample.ScottLowerBounds
 
-namespace TopologyByExample.OpenProblems.Scott6120.Bounded
+namespace TopologyByExample.ScottSequences.Bounded
 
 open Antichains
 
@@ -168,13 +168,7 @@ conclusions about compact antichains hold for fixed sets attached to the terms. 
 theorem bounded_sequence :
     DSpace Space ∧ ScottTopologySpace Space ∧ FirstCountableTopology Space ∧
     LocallyCompactSpace Space ∧ CompactSpace Space ∧ (∀ x, SpecLE x greatest) ∧
-    ¬ ScottIdeals.CountableTests root ∧ (∀ i, SpecLE root (term i)) ∧
-    (∀ x, Tendsto term atTop (𝓝 x)) ∧
-    (∀ z ≠ greatest, {i | SpecLE (term i) z}.Finite) ∧
-    (∀ i j, i < j → ¬ SpecLE (term i) (term j) ∧ ¬ SpecLE (term j) (term i)) ∧
-    (∀ F : Set ℕ, F.Finite → ∃ a : ℕ → Space, (∀ k, SpecLE (a (k + 1)) (a k)) ∧
-      (∀ i ∈ F, term i ∈ bounds a) ∧
-      ∀ i j, i < j → ∀ z ∈ bounds a, SpecLE (term i) z → ¬ SpecLE (term j) z) ∧
+    ConfigurationAt root term {greatest} ∧
     (∀ i, IsCompact (layer i) ∧ layer i ⊆ closure {term i} ∧
       IsAntichain SpecLE (layer i) ∧ #(layer i) = continuum ∧
       ¬ Tests (layer i) ∧ InfiniteLimits (layer i)) ∧
@@ -184,17 +178,13 @@ theorem bounded_sequence :
   have := space_d
   have : CSpace Space := cSpace_prod_iff.mpr ⟨cSpace_of_bSpace, Split.cSpace⟩
   refine ⟨space_d, scottTopologySpace_of_cSpace_of_dSpace, inferInstance,
-    locallyCompactSpace_of_cSpace, inferInstance, le_greatest, no_root_tests,
+    locallyCompactSpace_of_cSpace, inferInstance, le_greatest, ⟨no_root_tests,
     fun i ↦ pair (Prefix.spec.mpr (empty_subset _)) (specLE_refl _), universal, ?_, ?_,
-    columns, fun i ↦ ⟨layer_compact i, layer_le i, layer_anti i, layer_size i,
+    columns⟩, fun i ↦ ⟨layer_compact i, layer_le i, layer_anti i, layer_size i,
       no_layer_tests i, infinite_limits i⟩, eventually_layer⟩
   · intro z hz
     have : T0Space Space := DSpace.t0
-    have hn : greatest ∈ (closure ({z} : Set Space))ᶜ :=
-      fun h ↦ hz ((le_greatest z).antisymm h)
-    obtain ⟨n, h⟩ := eventually_atTop.mp ((universal greatest).eventually
-      (isClosed_closure.isOpen_compl.mem_nhds hn))
-    exact (finite_Iio n).subset fun i hi ↦ lt_of_not_ge fun he ↦ h i he hi
+    exact finite_below universal fun h ↦ hz ((le_greatest z).antisymm (h greatest))
   · intro i j hij
     exact ⟨fun h ↦ hij.ne (Prefix.term_anti (h.map continuous_fst)),
       fun h ↦ hij.ne' (Prefix.term_anti (h.map continuous_fst))⟩
@@ -209,4 +199,4 @@ theorem eventually_all_limits {V : Set Space} (hv : IsOpen V) (hne : V.Nonempty)
     (layer_size i).ge, no_layer_tests i, a, q ∘ Fin.val, ha, hq.comp Fin.val_injective,
     hr, fun k ↦ hm k.val⟩
 
-end TopologyByExample.OpenProblems.Scott6120.Bounded
+end TopologyByExample.ScottSequences.Bounded

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ScottCompactAntichains
+public import TopologyByExample.Theorems.ScottCompactAntichains
 import Mathlib.SetTheory.Cardinal.Arithmetic
 import Mathlib.SetTheory.Ordinal.FixedPoint
 import Mathlib.Data.Nat.Pairing
@@ -28,14 +28,9 @@ public section
 open Set Filter Topology TopologicalSpace Cardinal
 open TopologyByExample.SecondScott
 
-namespace TopologyByExample.OpenProblems.Scott6120.Antichains
+namespace TopologyByExample.ScottSequences.Antichains
 
 variable {X : Type} [TopologicalSpace X]
-
-/-- Countably many opens separate all ordered pairs of distinct points. -/
-@[expose] def Tests (A : Set X) : Prop :=
-  ∃ b : ℕ → Set X, (∀ i, IsOpen (b i)) ∧
-    ∀ x ∈ A, ∀ y ∈ A, (∀ i, x ∈ b i → y ∈ b i) → x = y
 
 /-- A large compact antichain below `x` with no such family. -/
 @[expose] def Obstruction (V : Set X) (x : X) : Prop :=
@@ -192,4 +187,4 @@ theorem pair (hz : ¬ Obstruction V z)
   obtain ⟨l, hl⟩ := hh (f k) j
   exact hj' (hl ▸ hxy l (hl.symm ▸ hj))
 
-end TopologyByExample.OpenProblems.Scott6120.Antichains
+end TopologyByExample.ScottSequences.Antichains

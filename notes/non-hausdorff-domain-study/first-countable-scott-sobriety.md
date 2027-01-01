@@ -16,11 +16,16 @@ Any two nonempty opens contain a common tail. Sobriety gives a generic
 point, hence a **greatest point**, which bounds the whole sequence.
 This is [`greatest_of_universal`](../../lean/TopologyByExample/Theorems/FirstCountableScottSobriety.lean).
 In particular it contradicts condition 3 below, as checked in
-[`not_configuration`](../../lean/TopologyByExample/Wip/Scott6120.lean).
+[`not_configuration`](../../lean/TopologyByExample/Theorems/ScottUniversalSequence.lean).
 
 There is no contradiction from the size of the compact antichains
 alone. The [powerset example](#the-size-condition-can-hold-even-with-a-countable-base)
-has all those antichains and a greatest point.
+has all those antichains and a greatest point. A
+[second example](#exempting-just-the-greatest-point) realises the
+entire sequence configuration with exactly one exception. The
+greatest point is allowed to dominate infinitely many terms. On
+dropping first countability,
+[He's example](#why-first-countability-matters) needs no exceptions.
 
 The proof of sobriety proceeds by
 [choosing an increasing sequence through dense opens](../../content/theorems/first-countable-locally-compact-scott-chains.md).
@@ -70,9 +75,16 @@ properties 2 and 3 already suffice. Every two nonempty opens contain a
 common tail, so the whole space is irreducible. A generic point would
 dominate every term.
 
+In fact the quantifier over $z$ in condition 3 has a particularly
+simple meaning once we know universal convergence. If $z$ fails to be
+greatest, then $X\setminus\downarrow z$ is nonempty and open, so
+it contains a tail. Thus condition 3 is equivalent to the absence
+of a greatest point. The [common definition and proof of finiteness](../../lean/TopologyByExample/Theorems/ScottSequenceConditions.lean)
+allow a set of exceptions to condition 3, empty by default.
+
 ## How a counterexample would give the sequence
 
-[`separable_counterexample`](../../lean/TopologyByExample/Wip/ScottUniversalSequence.lean)
+[`separable_counterexample`](../../lean/TopologyByExample/Theorems/ScottUniversalSequence.lean)
 first reduces the problem to a closed, separable, irreducible subspace
 without a greatest point. Indeed, in a closed irreducible set without a
 generic point some pair has no common upper bound in the set. Otherwise
@@ -100,7 +112,7 @@ nonempty, so it contains a tail. This gives property 3.
 
 ### Countable tests on principal ideals
 
-[`ScottIdeals.soberSpace`](../../lean/TopologyByExample/Wip/ScottPrincipalIdeals.lean)
+[`ScottIdeals.soberSpace`](../../lean/TopologyByExample/Theorems/ScottPrincipalIdeals.lean)
 proves sobriety for a first-countable locally compact Scott dcpo if, in
 each closed irreducible set, points with countable tests are relatively
 dense. In particular, **second countability of each point closure suffices**.
@@ -142,7 +154,7 @@ For a decreasing sequence $a$ put $L(a)=\bigcap_k\downarrow a_k$. Call
 two members incompatible in $L(a)$ if no member of $L(a)$ dominates both.
 Suppose that for each $x$ there is a finite bound $n(x)$ on the size of
 a pairwise incompatible family in $L(a)\cap\uparrow x$, uniform over
-all decreasing $a$. The [lower-bound proof](../../lean/TopologyByExample/Wip/ScottLowerBounds.lean)
+all decreasing $a$. The [lower-bound proof](../../lean/TopologyByExample/Theorems/ScottLowerBounds.lean)
 gives the Baire property on every closed subspace of a core-compact Scott
 dcpo under this hypothesis, and sobriety with first countability. If every
 bounded decreasing sequence has an infimum, the bound $1$ works everywhere.
@@ -168,7 +180,7 @@ set and allows an auxiliary lower subset meeting all the opens.
 ## Why the Scott hypothesis matters
 
 **First countability and local compactness alone allow all four properties.**
-The [tail example](../../lean/TopologyByExample/Wip/ScottTailModel.lean)
+The [tail example](../../lean/TopologyByExample/Spaces/ScottTailModel.lean)
 is even a $d$-space. It has the following points, ordered by the indicated
 relations and their consequences.
 
@@ -217,7 +229,7 @@ Two of these have no common upper bound, so this particular sequence
 fails condition 4.
 
 There is **another sequence satisfying all four conditions**, as
-proved in [ScottHeSequence](../../lean/TopologyByExample/Wip/ScottHeSequence.lean).
+proved in [ScottHeSequence](../../lean/TopologyByExample/Spaces/ScottHeSequence.lean).
 Indeed, once we have an irreducible space without a greatest point,
 the [construction](#how-a-counterexample-would-give-the-sequence)
 uses separability and first countability only to get the countable
@@ -228,7 +240,7 @@ below gives the large compact antichains for this same sequence.
 
 ## Large compact antichains in the Scott case
 
-[`eventually_large`](../../lean/TopologyByExample/Wip/ScottCompactAntichains.lean)
+[`eventually_large`](../../lean/TopologyByExample/Theorems/ScottCompactAntichains.lean)
 gives a necessary condition that uses just local compactness and the Scott
 dcpo assumptions. Suppose $(p_i)$ converges to every point and has no
 upper bound. For every nonempty open $V$, **all sufficiently late $p_i$
@@ -236,8 +248,9 @@ dominate a compact antichain of size at least $\mathfrak c$ inside $V$**.
 The antichain may depend on $i$. In fact there is a nonempty open
 $W\subseteq V$ such that each $y\in W$ dominates such an antichain in $V$.
 
-The same proof gives a sobriety criterion
-[`soberSpace_of_small_antichains`](../../lean/TopologyByExample/Wip/ScottCompactAntichains.lean).
+The [same proof](../../content/theorems/scott-unbounded-sequence-antichains.md)
+gives a [sobriety criterion](../../content/theorems/scott-small-bounded-antichains-imply-sobriety.md)
+[`soberSpace_of_small_antichains`](../../lean/TopologyByExample/Theorems/ScottCompactAntichains.lean).
 Every locally compact Scott dcpo in which each compact antichain bounded
 above has cardinality strictly below $\mathfrak c$ is sober. There is no
 bound on the cardinality of the whole space and no first-countability
@@ -274,7 +287,7 @@ neighbourhood $O$ of $x$ with $O\ll\operatorname{int}L$.
    For the sobriety criterion take $V=D=X$ and use finite approximation
    on the whole space.
 
-## What first countability forces on the antichains
+## Compact antichains under first countability
 
 ### The size condition can hold even with a countable base
 
@@ -299,6 +312,33 @@ membership test for either value. Thus we have an
 for each $n$, fixed independently of $V$. Every nonempty open set
 eventually contains the entire image.
 **The sequence has an upper bound**, namely $\mathbb N$.
+
+### Exempting just the greatest point
+
+The [bounded example](../../content/theorems/scott-bounded-sequence-antichains.md)
+is a compact first-countable locally compact Scott dcpo in which
+conditions 1, 2 and 4 hold and every point except the greatest
+satisfies condition 3. The [formal proof](../../lean/TopologyByExample/Spaces/ScottBoundedSequence.lean)
+gives a fixed compact antichain $A_i\subseteq\downarrow p_i$ of
+cardinality $\mathfrak c$ for each $i$. Every nonempty open set
+contains all the $A_i$ from some index onwards.
+
+Two features of the example address the stronger restrictions
+considered below.
+
+* No countable family of opens can distinguish all ordered pairs
+  of different points of $A_i$. This follows by mapping the
+  [double arrow](../../content/spaces/double-arrow/index.md)
+  continuously and injectively into $A_i$.
+* One injective sequence in $A_i$ has infinitely many distinct
+  limits in $A_i$ outside its range. The threshold for containment
+  in an open set thus works simultaneously for every finite
+  number of limits.
+
+The examples separate the order condition on upper bounds from
+the topology of the antichains below the terms. The contradiction
+in the original problem comes from the impossibility of avoiding
+a greatest point.
 
 ### An unbounded sequence would require more
 
@@ -709,27 +749,24 @@ To check the proofs from `lean/`, run
 
 ```sh
 lake build --wfail TopologyByExample.OpenProblems.Resolved.FirstCountableScottProfiles \
-  TopologyByExample.Wip.Scott6120 TopologyByExample.Wip.ScottTailModel \
-  TopologyByExample.Wip.ScottHeSequence \
-  TopologyByExample.Spaces.PowerNatScottAntichains TopologyByExample.Wip.ScottManyLimits \
+  TopologyByExample.Spaces.PowerNatScottAntichains TopologyByExample.Spaces.ScottTailModel \
+  TopologyByExample.Spaces.ScottHeSequence TopologyByExample.Spaces.ScottBoundedSequence \
+  TopologyByExample.Wip.Scott6120 TopologyByExample.Wip.ScottManyLimits \
   TopologyByExample.Wip.ScottRankCuts
-lake lint -- --no-build TopologyByExample.Theorems.ScottBranching \
-  TopologyByExample.Spaces.PowerNatScottAntichains \
-  TopologyByExample.Theorems.ScottDenseLower \
-  TopologyByExample.Theorems.FirstCountableScottPieces \
-  TopologyByExample.Theorems.FirstCountableScottWindows \
-  TopologyByExample.Theorems.FirstCountableScottAnchors \
-  TopologyByExample.Theorems.FirstCountableScottTrees \
-  TopologyByExample.Theorems.FirstCountableScottSobriety \
-  TopologyByExample.OpenProblems.Resolved.FirstCountableScottProfiles
-lake lint -- --no-build TopologyByExample.Spaces.HeHeight
-for module in ScottLowerBounds ScottPrincipalIdeals ScottUniversalSequence \
-  Scott6120 ScottTailModel ScottHeSequence ScottCompactAntichains \
-  ScottAntichainTests ScottAntichainLayers ScottAntichainObstruction \
-  ScottAvoidCones ScottLimitColumns ScottManyLimits \
-  ScottDenseSelection ScottAntichainSelections ScottRankCuts
+for module in Theorems.ScottBranching Theorems.ScottDenseLower \
+  Theorems.FirstCountableScottPieces Theorems.FirstCountableScottWindows \
+  Theorems.FirstCountableScottAnchors Theorems.FirstCountableScottTrees \
+  Theorems.FirstCountableScottSobriety OpenProblems.Resolved.FirstCountableScottProfiles \
+  Theorems.ScottSequenceConditions Theorems.ScottLowerBounds \
+  Theorems.ScottPrincipalIdeals Theorems.ScottUniversalSequence \
+  Theorems.ScottCompactAntichains Spaces.PowerNatScottAntichains \
+  Spaces.HeHeight Spaces.ScottHeSequence Spaces.ScottTailModel \
+  Spaces.ScottPrefixMarkers Spaces.ScottSplitChains Spaces.ScottBoundedSequence \
+  Wip.Scott6120 Wip.ScottAntichainTests Wip.ScottAntichainLayers \
+  Wip.ScottAntichainObstruction Wip.ScottAvoidCones Wip.ScottLimitColumns \
+  Wip.ScottManyLimits Wip.ScottDenseSelection Wip.ScottAntichainSelections Wip.ScottRankCuts
 do
-  lake lint -- --no-build "TopologyByExample.Wip.$module" || exit 1
+  LEAN_NUM_THREADS=2 lake lint -- --no-build "TopologyByExample.$module" || exit 1
 done
 ```
 

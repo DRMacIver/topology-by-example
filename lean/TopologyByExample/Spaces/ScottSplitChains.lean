@@ -32,7 +32,7 @@ David R. MacIver.
 open Set Filter Topology TopologicalSpace
 open Topology.WithUpper
 
-namespace TopologyByExample.OpenProblems.Scott6120.Split
+namespace TopologyByExample.ScottSequences.Split
 
 section Upper
 
@@ -209,4 +209,4 @@ theorem no_tests (U : ℕ → Set DoubleArrow) (hu : ∀ i, IsOpen (U i))
   exact DoubleArrow.not_secondCountableTopology
     (hf.isClosedEmbedding hi).isEmbedding.secondCountableTopology
 
-end TopologyByExample.OpenProblems.Scott6120.Split
+end TopologyByExample.ScottSequences.Split

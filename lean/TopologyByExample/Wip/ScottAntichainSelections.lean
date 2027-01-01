@@ -26,7 +26,7 @@ direction of David R. MacIver.
 public section
 
 open Set Topology Filter TopologicalSpace
-open TopologyByExample.OpenProblems.Scott6120.Antichains
+open TopologyByExample.ScottSequences.Antichains
 open TopologyByExample.ScottLowerBounds
 
 namespace TopologyByExample.ScottDenseLower

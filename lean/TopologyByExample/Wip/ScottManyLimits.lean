@@ -29,15 +29,9 @@ open Set Filter Topology TopologicalSpace Cardinal
 open TopologyByExample.ScottLowerBounds
 open TopologyByExample.FirstCountableWellFilteredSober
 
-namespace TopologyByExample.OpenProblems.Scott6120.Antichains
+namespace TopologyByExample.ScottSequences.Antichains
 
 variable {X : Type} [TopologicalSpace X] {D M V A : Set X} {n : ℕ}
-
-/-- A sequence of distinct points in the set converging to at least
-`n` different points of the same set, all outside the sequence. -/
-@[expose] def ManyLimits (A : Set X) (n : ℕ) : Prop :=
-  ∃ (a : ℕ → X) (q : Fin n → X), Function.Injective a ∧ Function.Injective q ∧
-    range a ⊆ A ∧ ∀ i, q i ∈ A \ range a ∧ Tendsto a atTop (𝓝 (q i))
 
 theorem ManyLimits.mono {C : Set X} (h : ManyLimits A n) (hs : A ⊆ C) : ManyLimits C n := by
   obtain ⟨a, q, ha, hq, ht, hm⟩ := h
@@ -119,12 +113,6 @@ private theorem countable_example (p : ℕ → X) (hp : ∀ x, Tendsto p atTop (
   · have hcl : IsClosed (⋃ t ∈ T, closure {t}) := ht.isClosed_biUnion fun _ _ ↦ isClosed_closure
     exact range_subset_iff.mpr fun i ↦ hcl.mem_of_tendsto (hq i)
       (Eventually.of_forall fun k ↦ hcov (ham (mem_range_self k)))
-
-/-- A single bounded compact antichain witnessing the size, order-test
-and simultaneous-limit obstructions. -/
-@[expose] def LimitObstruction (V : Set X) (n : ℕ) (x : X) : Prop :=
-  ∃ A : Set X, IsCompact A ∧ A ⊆ V ∩ closure {x} ∧ IsAntichain SpecLE A ∧
-    continuum ≤ #A ∧ ¬ Tests A ∧ ManyLimits A n
 
 omit [FirstCountableTopology X] [DSpace X] [ScottTopologySpace X] [LocallyCompactSpace X] in
 private theorem lower_bad {x y : X} (hx : ¬ LimitObstruction V n x) (h : SpecLE y x) :
@@ -245,4 +233,4 @@ theorem soberSpace_of_hausdorff (h : ∀ A : Set X, IsCompact A → IsAntichain 
     tendsto_subtype_rng.mpr (hl j).2
   exact zero_ne_one (hq (congrArg Subtype.val (tendsto_nhds_unique (lim 0) (lim 1))))
 
-end TopologyByExample.OpenProblems.Scott6120.Antichains
+end TopologyByExample.ScottSequences.Antichains

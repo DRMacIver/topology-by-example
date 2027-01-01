@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.ScottAntichainLayers
-import all TopologyByExample.Wip.ScottPrincipalIdeals
-import all TopologyByExample.Wip.ScottUniversalSequence
+import all TopologyByExample.Theorems.ScottPrincipalIdeals
+import all TopologyByExample.Theorems.ScottUniversalSequence
 
 /-!
 # Compact antichains without countable order tests
@@ -30,7 +30,7 @@ public section
 open Set Filter Topology TopologicalSpace Cardinal
 open TopologyByExample.SecondScott
 
-namespace TopologyByExample.OpenProblems.Scott6120.Antichains
+namespace TopologyByExample.ScottSequences.Antichains
 
 variable {X : Type} [TopologicalSpace X]
 
@@ -206,4 +206,4 @@ theorem soberSpace (h : ∀ A : Set X, IsCompact A → IsAntichain SpecLE A →
   exact hn ⟨fun n ↦ Subtype.val ⁻¹' b n, fun n ↦ (ho n).preimage continuous_subtypeVal,
     fun _ ha _ hb hxy ↦ Subtype.ext (he _ (mem_image_of_mem _ ha) _ (mem_image_of_mem _ hb) hxy)⟩
 
-end TopologyByExample.OpenProblems.Scott6120.Antichains
+end TopologyByExample.ScottSequences.Antichains

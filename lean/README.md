@@ -1714,6 +1714,23 @@ to the Suslin double arrow for TBE-OP-8609.
   the upper height rays give a countable π-base. A sequence converges to
   every point exactly when its heights tend to infinity. One can take
   pairwise incomparable maximal points.
+* `Theorems.ScottSequenceConditions` describes the conditions on a sequence
+  used in the [reduction of the sobriety problem](../notes/non-hausdorff-domain-study/first-countable-scott-sobriety.md).
+  `Theorems.ScottUniversalSequence` constructs such a sequence in an
+  irreducible locally compact Scott dcpo with a countable π-base and no
+  greatest point. It uses the decreasing sequences of upper bounds in
+  `ScottLowerBounds` and the countable tests in `ScottPrincipalIdeals`.
+  `Theorems.ScottCompactAntichains` gives large compact antichains below
+  all sufficiently late terms and proves sobriety when every bounded
+  compact antichain has size strictly less than the continuum.
+* `Spaces.ScottHeSequence` realises all the conditions in He's example.
+  `Spaces.ScottTailModel` realises them in a first-countable locally
+  compact $d$-space whose topology is strictly coarser than Scott.
+  `Spaces.ScottBoundedSequence` combines `ScottPrefixMarkers` and
+  `ScottSplitChains` to give a first-countable compact locally compact
+  Scott dcpo satisfying the conditions when the greatest point alone
+  may dominate infinitely many terms. The compact antichains in this
+  example have size continuum and admit no countable order tests.
 
 ### Finite approximation in Scott spaces
 

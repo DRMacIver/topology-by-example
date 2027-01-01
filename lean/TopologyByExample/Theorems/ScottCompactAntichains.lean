@@ -7,8 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CoherentLocalScottBounds
 public import TopologyByExample.Theorems.SecondScottSobriety
-public import Mathlib.Order.Antichain
-public import Mathlib.SetTheory.Cardinal.Continuum
+public import TopologyByExample.Theorems.ScottSequenceConditions
 import TopologyByExample.Theorems.CompactBlockers
 import all TopologyByExample.Theorems.ScottRanks
 
@@ -34,14 +33,9 @@ public section
 open Set Filter Topology TopologicalSpace Cardinal
 open TopologyByExample.SecondScott
 
-namespace TopologyByExample.OpenProblems.Scott6120
+namespace TopologyByExample.ScottSequences
 
 variable {X : Type*} [TopologicalSpace X]
-
-/-- A compact antichain of size at least continuum in `V` below `x`. -/
-@[expose] def LargeBelow (V : Set X) (x : X) : Prop :=
-  ∃ M : Set X, IsCompact M ∧ M ⊆ V ∩ closure {x} ∧
-    IsAntichain SpecLE M ∧ continuum ≤ #M
 
 private theorem minima [T0Space X] {K : Set X} (hk : IsCompact K) :
     ∃ M ⊆ K, IsCompact M ∧ IsAntichain SpecLE M ∧ K ⊆ saturation M := by
@@ -196,4 +190,4 @@ theorem eventually_large (p : ℕ → X) (hp : ∀ x, Tendsto p atTop (𝓝 x))
   obtain ⟨W, -, hw, ⟨x, hx⟩, h⟩ := large_in_open htop hv hne
   exact ((hp x).eventually (hw.mem_nhds hx)).mono fun _ hi ↦ h _ hi
 
-end TopologyByExample.OpenProblems.Scott6120
+end TopologyByExample.ScottSequences

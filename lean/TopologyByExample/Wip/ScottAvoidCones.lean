@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ScottUniversalSequence
+public import TopologyByExample.Theorems.ScottUniversalSequence
 public import TopologyByExample.Theorems.CoherentLocalScottFamilies
-import all TopologyByExample.Wip.ScottLowerBounds
-import all TopologyByExample.Wip.ScottUniversalSequence
+import all TopologyByExample.Theorems.ScottLowerBounds
+import all TopologyByExample.Theorems.ScottUniversalSequence
 import TopologyByExample.Theorems.SparseTwin051
 
 /-!

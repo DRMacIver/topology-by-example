@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CoherentLocalScottBaire
 public import TopologyByExample.Theorems.IrreducibleBaire
+public import TopologyByExample.Theorems.ScottSequenceConditions
 import all TopologyByExample.Theorems.CoherentLocalScottBaire
 
 /-!
@@ -32,9 +33,6 @@ open TopologyByExample.CoherentScott
 namespace TopologyByExample.ScottLowerBounds
 
 variable {X : Type*} [TopologicalSpace X] {A : Set X}
-
-/-- The common lower bounds of the terms of a sequence. -/
-@[expose] def bounds (a : ℕ → X) : Set X := {x | ∀ k, SpecLE x (a k)}
 
 /-- In each principal upper set there is a finite bound on the size of a family
 of pairwise incompatible lower bounds of any one decreasing sequence. -/

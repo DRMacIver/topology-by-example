@@ -5,22 +5,22 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ScottLowerBounds
-public import TopologyByExample.Wip.ScottPrincipalIdeals
+public import TopologyByExample.Theorems.ScottLowerBounds
+public import TopologyByExample.Theorems.ScottPrincipalIdeals
 public import TopologyByExample.Theorems.ScottClosedSubspace
 public import TopologyByExample.Theorems.PiBases
 import TopologyByExample.Theorems.WFiltered
 import TopologyByExample.Theorems.SparseTwin051
+import TopologyByExample.Theorems.FirstCountableScottSobriety
 import Mathlib.Data.Nat.Pairing
 
 /-!
-# Reducing first-countable Scott sobriety to a single sequence
+# Sequences converging to every point in irreducible Scott dcpos
 
-A nonsober first-countable d-space contains a closed irreducible subspace
-with a sequence converging to every point and no generic point. In a
-core-compact Scott dcpo one may take the sequence to be an antichain
-above one fixed point, with every finite prefix separated by the lower
-bounds of a decreasing sequence within the subspace.
+A countable π-base in an irreducible locally compact Scott dcpo
+without a greatest point suffices to construct an antichain converging
+to every point, with every finite prefix separated by the lower
+bounds of a decreasing sequence. First countability precludes this.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -205,3 +205,30 @@ theorem universal_obstruction [LocallyCompactSpace X] [SeparableSpace X]
   universal_obstruction_of_piWeight separable_pi hbad
 
 end TopologyByExample.ScottLowerBounds
+
+namespace TopologyByExample.ScottSequences
+
+open ScottLowerBounds
+
+/-- A countable π-base suffices for the construction once the space
+is irreducible and has no greatest point. -/
+theorem configuration_of_piWeight {X : Type*} [TopologicalSpace X] [DSpace X]
+    [ScottTopologySpace X] [LocallyCompactSpace X] [IrreducibleSpace X]
+    (hpi : CountablePiWeight X) (htop : ¬ ∃ z : X, ∀ y, SpecLE y z) :
+    Configuration X := by
+  obtain ⟨x, p, hx, hp, hlim, hanti, hab⟩ := universal_obstruction_of_piWeight hpi htop
+  refine ⟨x, p, hx, hp, hlim, fun z _ ↦ finite_below hlim (fun h ↦ htop ⟨z, h⟩), hanti, ?_⟩
+  intro F hF
+  obtain ⟨n, hn⟩ := hF.bddAbove
+  obtain ⟨a, ha, hb, hsep⟩ := hab n
+  exact ⟨a, ha, fun i hi ↦ hb i (hn hi), hsep⟩
+
+/-- Universal convergence supplies an upper bound for every term,
+contradicting the finiteness condition in the configuration. -/
+theorem not_configuration {X : Type*} [TopologicalSpace X] [DSpace X] [ScottTopologySpace X]
+    [FirstCountableTopology X] [LocallyCompactSpace X] : ¬ Configuration X := by
+  rintro ⟨_, p, _, _, hlim, hfin, _⟩
+  obtain ⟨z, hz⟩ := FirstCountableScott.greatest_of_universal hlim
+  exact infinite_univ ((hfin z (notMem_empty _)).subset fun i _ ↦ hz (p i))
+
+end TopologyByExample.ScottSequences

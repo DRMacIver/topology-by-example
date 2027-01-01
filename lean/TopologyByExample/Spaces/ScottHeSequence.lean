@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.HeHeight
-public import TopologyByExample.Wip.Scott6120
-public import TopologyByExample.Wip.ScottCompactAntichains
+public import TopologyByExample.Theorems.ScottUniversalSequence
+public import TopologyByExample.Theorems.ScottCompactAntichains
 
 /-!
 # The full sequence configuration in He's locally compact Scott dcpo
@@ -25,7 +25,7 @@ public section
 
 open Set Filter
 
-namespace TopologyByExample.OpenProblems.Scott6120
+namespace TopologyByExample.ScottSequences
 
 /-- All four conditions of the reduction hold, together with the large
 compact antichains in each nonempty open set, for the same sequence. -/
@@ -41,7 +41,7 @@ theorem he_sequence :
   obtain ⟨-, -, hlim, hfin, -⟩ := h
   have hb : ¬ ∃ z, ∀ i, SpecLE (p i) z := by
     rintro ⟨z, hz⟩
-    exact infinite_univ ((hfin z).subset fun i _ ↦ hz i)
+    exact infinite_univ ((hfin z (notMem_empty _)).subset fun i _ ↦ hz i)
   exact fun _ hv hne ↦ eventually_large p hlim hb hv hne
 
-end TopologyByExample.OpenProblems.Scott6120
+end TopologyByExample.ScottSequences

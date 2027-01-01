@@ -29,7 +29,7 @@ David R. MacIver.
 
 open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.OpenProblems.Scott6120.Prefix
+namespace TopologyByExample.ScottSequences.Prefix
 
 /-- Ordinary elements and markers indexed by a row and column. -/
 abbrev Atom := ℕ ⊕ (ℕ × ℕ)
@@ -252,4 +252,4 @@ theorem column_separates {i j n : ℕ} {z : Point} (hij : i < j)
   obtain ⟨k, hk⟩ := z.row n fun l _ ↦ full l
   exact (Nat.not_succ_le_self k) (spec.mp (hz (k + 1)) hk rfl)
 
-end TopologyByExample.OpenProblems.Scott6120.Prefix
+end TopologyByExample.ScottSequences.Prefix
