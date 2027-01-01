@@ -43,6 +43,10 @@ for every colouring is also relatively independent.
 **The argument leaves the unrestricted question open.** Its extra
 hypothesis controls where the two sides of a cut are allowed to vary.
 The known countable dispersion theorem alone supplies no such control.
+There is a [ZFC counterexample to countable splitting](countable-separators.md)
+even for locally compact Polish spaces connected after every finite
+deletion. That example contains disjoint nondegenerate connected sets,
+so biconnectedness remains an important additional hypothesis.
 
 The Lean modules are in [LiphamComplexity][Lean].
 [Split.lean][Split] gives `localizedPolishSplit` and
@@ -448,9 +452,10 @@ by clopen sets in a noncompact space.
 
 Thus a route to full independence would be to show that the existence
 of any candidate entails the existence of one with localized cuts,
-possibly after changing the space. Another route is a splitting
-theorem for the countable separators without such a localization.
-A proof would have to use some additional topology of the separators.
+possibly after changing the space. Another route would be a
+splitting theorem using biconnectedness in place of localization.
+The [alternating rows example](countable-separators.md) rules out
+using just connectedness after finite deletions.
 Simply counting codes gives $\aleph_1$ analytic families whose
 projections can be large unless the selection argument applies.
 
