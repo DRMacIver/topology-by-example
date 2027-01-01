@@ -1,10 +1,43 @@
-# What a counterexample to first-countable Scott sobriety would contain
+# First countability, local compactness and Scott sobriety
 
-**TBE-OP-6120 remains open.** Zhengmao He's Problem 4.6 asks whether a
-dcpo with a first-countable, locally compact Scott topology must be sober.
-The [catalogue equivalence](../../lean/TopologyByExample/OpenProblems/Resolved/FirstScottEquivalence.lean)
-turns any counterexample into one with the particular profile asked for in
-TBE-OP-6120.
+**Every dcpo with a first-countable, locally compact Scott topology is
+[sober](../../content/theorems/first-countable-locally-compact-scott-d-space-implies-sober.md).**
+This answers Zhengmao He's [Problem 4.6](https://arxiv.org/abs/2612.04077v1)
+affirmatively. The [four equivalent existence questions](../../lean/TopologyByExample/OpenProblems/Resolved/FirstScottEquivalence.lean)
+TBE-OP-6120, 6121, 6126 and 6127 all have
+[negative answers](../../lean/TopologyByExample/OpenProblems/Resolved/FirstCountableScottProfiles.lean).
+The [study](../../content/slices/non-hausdorff-domain-theory.md) now has
+1,494 possible profiles and a ZFC witness for each.
+
+## Why the sequence is impossible
+
+A sequence converging to every point makes the space irreducible.
+Any two nonempty opens contain a common tail. Sobriety gives a generic
+point, hence a **greatest point**, which bounds the whole sequence.
+This is [`greatest_of_universal`](../../lean/TopologyByExample/Theorems/FirstCountableScottSobriety.lean).
+In particular it contradicts condition 3 below, as checked in
+[`not_configuration`](../../lean/TopologyByExample/Wip/Scott6120.lean).
+
+There is no contradiction from the size of the compact antichains
+alone. The [powerset example](#the-size-condition-can-hold-even-with-a-countable-base)
+has all those antichains and a greatest point.
+
+The proof of sobriety proceeds by
+[choosing an increasing sequence through dense opens](../../content/theorems/first-countable-locally-compact-scott-chains.md).
+Its supremum belongs to all the opens. We can require the first term
+to lie in any given nonempty open set, so the space is Baire.
+Apply the same result in every closed subspace. In an irreducible
+one, the neighbourhoods in the countable bases at two points are
+all dense. A point in their intersection bounds the pair. The closed
+set is therefore directed and has a greatest point.
+
+The [last section](#how-the-choices-fit-together) explains the step
+from lower bounds to an increasing sequence. The intervening sections
+record the earlier reductions and examples. Statements starting from a
+first-countable locally compact Scott dcpo with an unbounded universal
+sequence are conditional steps in that investigation.
+
+## An equivalent existence question
 
 Write $x\le y$ when $x\in\overline{\{y\}}$. Say the principal ideal
 $\downarrow x$ has **countable tests** if there are open sets $B_j$ of the
@@ -16,8 +49,6 @@ $$
 
 A countable base for the subspace $\downarrow x$ supplies such tests by
 lifting each basic open set to an ambient open set.
-
-## An equivalent existence question
 
 The Lean theorem [`op6120_iff`](../../lean/TopologyByExample/Wip/Scott6120.lean)
 says that the requested profile exists exactly when some first-countable
@@ -39,7 +70,7 @@ properties 2 and 3 already suffice. Every two nonempty opens contain a
 common tail, so the whole space is irreducible. A generic point would
 dominate every term.
 
-## How to obtain the sequence
+## How a counterexample would give the sequence
 
 [`separable_counterexample`](../../lean/TopologyByExample/Wip/ScottUniversalSequence.lean)
 first reduces the problem to a closed, separable, irreducible subspace
@@ -603,39 +634,64 @@ exceeded by another rank on $S$. Hence $S$ lies in the strict
 sublevel set at $\lambda$, while $\bigcap_{s\in S}D_s$ misses that
 sublevel set. It cannot be a relative $G_\delta$.
 
-## Remaining gap
+## How the choices fit together
 
-Each term of a column for $F$ dominates the entire finite family.
-Yet among the lower bounds of that column, even a single pair from $F$
-would have no common upper bound. A finite bound $n(x)$ guarantees a
-compatible pair as soon as $|F|>n(x)$. The countable tests give a
-different way to choose compatible limits. First countability supplies
-a neighbourhood base at each point separately, while the test argument
-needs a single countable list that works throughout a principal ideal.
-The antichain argument reduces the need for tests to the large compact
-antichains below individual points. The missing step is to obtain
-compatible choices in the absence of these tests, or to construct a
-Scott dcpo exhibiting all four properties above.
+Taking lower bounds independently in adjacent columns loses the
+comparison between them. A single countable list of tests would
+control all the limits in a column. First countability gives us a
+list only once we have a point. The solution is to finish choosing
+$x_i$ while keeping enough choices for the next column that **after**
+we know $x_i$ we can impose all its neighbourhood conditions.
 
-The tail example forces convergence by a choice of topology. The Scott
-powerset gives universal convergence but has a greatest point. It remains
-open whether the large compact antichains without countable tests required
-by an unbounded sequence can occur throughout a first-countable locally
-compact Scott dcpo with such a sequence.
+* We keep a [compact set with a specified bound](../../lean/TopologyByExample/Theorems/FirstCountableScottPieces.lean)
+  in $G_i$. Inside an auxiliary open set $W$, each predecessor of the
+  bound has a predecessor in the compact set. This allows us to lower
+  the bound in $W$ and restrict to a nonempty relatively closed subset.
+  A [maximal family of upper sets](../../lean/TopologyByExample/Theorems/FirstCountableScottWindows.lean)
+  lets us start the next compact set inside $G_{i+1}$ with all its points
+  sharing a lower bound in $W$ with the current bound, point by point.
+* In each compact set we mark a point around which the set can be
+  refined. We require that if a predecessor in the preceding open
+  set is specified, the refinement can preserve compatibility with
+  that predecessor even after further restrictions. The
+  [branching lemma](../../content/theorems/scott-branching-lower-bound.md)
+  supplies a common predecessor $c$ for an entire family of possible
+  marks. Taking refinements inside successive neighbourhoods of $c$
+  gives a [mark satisfying all the requirements](../../lean/TopologyByExample/Theorems/FirstCountableScottAnchors.lean).
+* [Finite trees](../../lean/TopologyByExample/Theorems/FirstCountableScottTrees.lean)
+  record the choices already made. A refinement retains every child
+  and adds a refinement of each. Process them one at a time, lowering
+  the parent's bound each time so it stays below every child's mark.
+  The parent's mark can be chosen last, since it was prepared for
+  these restrictions.
+* Take $x_i$ in the intersection of the successive root sets.
+  It lies below all the child marks. Every child is retained forever,
+  so the family of children still admits arbitrarily fine refinements.
+  At step $j$ in the next column insist that the new compact set lie
+  in the $j$th basic neighbourhood of $x_i$. This is possible at every
+  mark. The next intersection then gives $x_{i+1}\ge x_i$.
 
-The branching lemma lets one thin an antichain while preserving the
-absence of isolated points. A second application to the retained family
-does not guarantee a lower bound above the first one. This is the same
-compatibility issue as for the decreasing columns.
+The full [proof](../../content/theorems/first-countable-locally-compact-scott-chains.md)
+and its [formalisation](../../lean/TopologyByExample/Theorems/FirstCountableScottSobriety.lean)
+use directed completeness only after constructing the increasing sequence.
+
+## Verification
 
 To check the proofs from `lean/`, run
 
 ```sh
-lake build --wfail TopologyByExample.Wip.ScottTailModel \
+lake build --wfail TopologyByExample.OpenProblems.Resolved.FirstCountableScottProfiles \
+  TopologyByExample.Wip.Scott6120 TopologyByExample.Wip.ScottTailModel \
   TopologyByExample.Wip.ScottPowerAntichains TopologyByExample.Wip.ScottManyLimits \
   TopologyByExample.Wip.ScottRankCuts
 lake lint -- --no-build TopologyByExample.Theorems.ScottBranching \
-  TopologyByExample.Theorems.ScottDenseLower
+  TopologyByExample.Theorems.ScottDenseLower \
+  TopologyByExample.Theorems.FirstCountableScottPieces \
+  TopologyByExample.Theorems.FirstCountableScottWindows \
+  TopologyByExample.Theorems.FirstCountableScottAnchors \
+  TopologyByExample.Theorems.FirstCountableScottTrees \
+  TopologyByExample.Theorems.FirstCountableScottSobriety \
+  TopologyByExample.OpenProblems.Resolved.FirstCountableScottProfiles
 for module in ScottLowerBounds ScottPrincipalIdeals ScottUniversalSequence \
   Scott6120 ScottTailModel ScottCompactAntichains ScottPowerAntichains \
   ScottAntichainTests ScottAntichainLayers ScottAntichainObstruction \
