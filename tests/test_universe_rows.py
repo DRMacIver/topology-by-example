@@ -672,8 +672,19 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 400, "±†": 1, "+": 71, "+†": 1, "−": 192, "?": 150,
+        "Y": 108, "N": 491, "±": 406, "±†": 1, "+": 65, "+†": 1, "−": 192, "?": 150,
     }
+    for name, prop, negative in (
+        ("mathias_cohen_noTree_power", "B", "TraceForest.exists_large_refined"),
+        ("noSouslin_cohen_power", "B", "TraceForest.exists_cohen_refined"),
+        ("mathias_cohen_noTree_power", "L", "PnRows.exists_coveredNodes_large_power"),
+        ("bigFamilies_cohen_noTree_power", "L", "PnRows.exists_coveredNodes_canjar_power"),
+        ("hechler_noTree_power", "L", "PnRows.exists_coveredNodes_hechler_power"),
+        ("narrow_noTree_power", "L", "PnRows.exists_coveredNodes_narrow_power"),
+    ):
+        answer = matrix.profiles[f"realised_{name}"].answers[prop]
+        assert answer.symbol == "±"
+        assert negative in answer.negative.label
     qset = matrix.profiles["realised_hechler_qset_noTree"].answers["L"]
     assert qset.symbol == "±"
     assert "FreeQSet.exists_hechler_qset" in qset.positive.label

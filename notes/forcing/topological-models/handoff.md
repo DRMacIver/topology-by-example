@@ -15,16 +15,16 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 401 | Two models of the same exact profile with opposite signs |
-| One sign known | 264 | A model for just one sign |
+| Independent | 407 | Two models of the same exact profile with opposite signs |
+| One sign known | 258 | A model for just one sign |
 | Neither sign known | 150 | No witness recorded for either sign |
 
-Of the **1,000 of 1,414** questions settled here, 999 have answers without a
+Of the **1,006 of 1,414** questions settled here, 1,005 have answers without a
 large cardinal assumption. With a Souslin tree and large tower number, the
 positive witnesses to A and B use a supercompact cardinal. There is an
 [unconditional negative witness to A](#keeping-a-tower-and-changing-the-tree).
 The [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 414 gaps are. A fresh model in a column with one sign known
+show where the 408 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 225 prime implicates on the
@@ -74,6 +74,11 @@ in the profile `realised_qset_tree`, with a small nonmeagre set.
 A [forest with countable traces](#countable-traces-in-the-power-gap) gives
 $¬Tr$ with a small nonmeagre set, no Souslin trees and $\mathfrak c<2^{\aleph_1}$.
 
+The [same forest preparation](covered-forests.md) gives $¬L$ in four profiles with
+$\operatorname{cov}(\mathcal M)=\operatorname{non}(\mathcal M)=\mathfrak c$.
+Using [sorted orders](covered-forests.md#refined-splitting) gives $¬B$ in two profiles.
+In one of them the construction also gives $¬Tr$.
+
 ## Reproduce the calculation
 
 Use the pinned toolchain and cached Mathlib as in [the Lean guide](../../../docs/agents/lean.md).
@@ -102,7 +107,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 106 interpretation claims, 344 signed
-rules and 1,097 joint model claims. Each record must use the same existential
+rules and 1,103 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -1151,3 +1156,5 @@ therefore give the failure of HS. Together with $\mathfrak c=\aleph_2$
 this gives $¬Al$ in the very extension witnessing $¬B,¬J,¬F$.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+The new forest results were integrated by Codex (OpenAI's AI model) under the direction of
+Vinicius de Oliveira Rodrigues.

@@ -4,6 +4,8 @@
 #
 # Written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model)
 # working under the direction of David R. MacIver.
+# The forest witnesses were added by Codex (OpenAI's AI model) under the direction of
+# Vinicius de Oliveira Rodrigues.
 
 rules:
 - {rule: 'GCH => BN', theorem: TopologyByExample.UniverseProperty.GCH_imp_BN}
@@ -1423,3 +1425,9 @@ joint:
 - {theorem: TopologyByExample.Forcing.exists_mathias_pointFamiliesFreeIn, profiles: [realised_mathias_noTree, realised_mathias_noTree_power], args: [X], also: 'C2, PP'}
 - {theorem: TopologyByExample.Forcing.exists_mathias_cohen_pointFamiliesFreeIn, profiles: [realised_all_large_noTree, realised_mathias_cohen_noTree_power], args: [X], also: 'C2, PP'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_laver_readings, profile: realised_laver, also: '~C2, NE, NU, CR', project: readings}
+- {theorem: TopologyByExample.Forcing.TraceForest.exists_large_refined, profile: realised_mathias_cohen_noTree_power, also: 'C2, RS'}
+- {theorem: TopologyByExample.Forcing.TraceForest.exists_cohen_refined, profile: realised_noSouslin_cohen_power, also: 'C2, RS, FT'}
+- {theorem: TopologyByExample.Forcing.PnRows.exists_coveredNodes_large_power, profile: realised_mathias_cohen_noTree_power, also: 'C2, CV'}
+- {theorem: TopologyByExample.Forcing.PnRows.exists_coveredNodes_canjar_power, profile: realised_bigFamilies_cohen_noTree_power, also: 'C2, CV'}
+- {theorem: TopologyByExample.Forcing.PnRows.exists_coveredNodes_hechler_power, profile: realised_hechler_noTree_power, also: 'C2, CV'}
+- {theorem: TopologyByExample.Forcing.PnRows.exists_coveredNodes_narrow_power, profile: realised_narrow_noTree_power, also: 'C2, CV'}
