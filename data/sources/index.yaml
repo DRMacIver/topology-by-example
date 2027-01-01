@@ -2385,6 +2385,18 @@
     properties and announces Theorem 4.1 under diamond. The argument
     for the simultaneous patterns is supplied separately here.
 
+- id: guevara-uzcategui-2018-orthogonal
+  kind: reference
+  authors: [Francisco Guevara, Carlos Uzcátegui]
+  title: Fréchet Borel ideals with Borel orthogonal
+  year: 2018
+  journal: Colloquium Mathematicum
+  doi: 10.4064/cm6951-2-2017
+  url: https://arxiv.org/abs/1312.4095v2
+  notes: >-
+    Published in volume 152, pages 141–163. Page and theorem references
+    follow the second version of the preprint.
+
 - id: uzcategui-aylwin-2019-ideals
   kind: reference
   authors: [Carlos Uzcátegui Aylwin]
