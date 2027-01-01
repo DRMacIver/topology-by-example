@@ -49,3 +49,9 @@ therefore gives an [analytic family](../glossary/analytic-and-projective-sets.md
 has such an index $k$. The [criterion using one enumeration](transversal-analytic-point.md)
 applies at $x$ with the family just obtained. This gives the
 dichotomy throughout $X$. $\blacksquare$
+
+## An additional condition on convergence
+
+With $F_\sigma$ open codes on a Fréchet–Urysohn space,
+[analytic convergence at a point](transversal-low-base.md)
+characterises a countable local base there.

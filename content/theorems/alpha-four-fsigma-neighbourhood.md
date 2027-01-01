@@ -73,3 +73,9 @@ $\blacksquare$
 In a Hausdorff space under the original hypotheses, if $\mathcal C$
 is analytic then the [metric fan criterion](alpha-analytic-pointed-metric-fan.md)
 detects the complementary $F_{\sigma\delta}$-complete case.
+
+## A hypothesis on the topology
+
+When the open codes are $F_\sigma$, the
+[criterion in a Fréchet–Urysohn space](transversal-low-neighbourhood.md)
+requires no separate selection hypothesis.
