@@ -127,7 +127,7 @@
            power-alpha-matrices, alpha-1-5-matrix-power, alpha-2-matrix-power, paired-alpha-matrices,
            paired-alpha-square, paired-alpha-power, matrix-axes, matrix-axes-square,
            matrix-axes-power, star-branch-space, coarse-star-branch-space,
-           tagged-level-space, tagged-level-compactum,
+           tagged-level-space, tagged-level-compactum, next-element-graphs,
            finite-support-grid, height-bound-grid, word-grid-product,
            height-bound-grid-power, word-grid-axes, word-grid-axes-square,
            noetherian-tagged-levels, open-extension-noetherian-tagged-levels]

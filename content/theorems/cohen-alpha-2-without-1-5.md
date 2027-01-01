@@ -27,3 +27,8 @@ for the bound.
 The [graph construction](alpha-2-without-1-below-dominating.md)
 now gives a countable $\alpha_2$ space failing $\alpha_1$. Under
 the same hypothesis [$\alpha_{1.5}$ would give $\alpha_1$](cohen-alpha-1-5-implies-alpha-1.md). $\blacksquare$
+
+The [next-element graph space](../spaces/next-element-graphs/index.md)
+witnesses this gap assuming just $\mathfrak b=\aleph_1$. Its
+[disjoint rows](../spaces/next-element-graphs/alpha-1-5.md)
+rule out $\alpha_{1.5}$ directly.
