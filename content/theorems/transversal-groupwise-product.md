@@ -70,3 +70,10 @@ The product also fails the unrestricted
 dichotomy, so the [reduction to the exceptional factors](transversal-groupwise-exponent.md)
 gives a countable space with the unrestricted dichotomy whose
 power indexed by $J$ fails the full dichotomy. $\blacksquare$
+
+## Comparing the two tests on a given product
+
+The [fixed product criterion](transversal-fixed-product.md) compares
+the two full dichotomies when all factors allow overlaps. For
+arbitrary factors a [single exceptional factor](transversal-fixed-exception.md)
+accounts for every difference between the two tests.

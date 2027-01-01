@@ -59,3 +59,9 @@ A [reduction to countable spaces](transversal-groupwise-test.md)
 describes how a failure of preservation below $\mathfrak b$ would
 already appear on a power of a Hausdorff Fréchet–Urysohn space with
 one nonisolated point.
+
+## Arbitrary powers
+
+On [each power with at least two coordinates](transversal-fixed-power.md)
+the full condition itself is equivalent to its unrestricted version
+on the same power. This comparison places no bound on the exponent.

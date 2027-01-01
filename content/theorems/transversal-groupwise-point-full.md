@@ -57,3 +57,8 @@ $X_i\times\{y\}$ to obtain the full dichotomy at $x_i$. A sequence of distinct p
 to $y$ would [supply labels](transversal-product-labels.md) and
 force the unrestricted dichotomy at $x_i$. This proves the second
 alternative whenever the first fails. $\blacksquare$
+
+## Without a cardinal hypothesis
+
+There is also an [unconditional alternative](transversal-fixed-point-exception.md).
+Its first clause tests the unrestricted property at the whole tuple.
