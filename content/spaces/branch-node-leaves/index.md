@@ -28,7 +28,8 @@ has a whole tail of its leaves there, so these prescriptions give an open basis.
 
 ## Description
 
-The space is a [Moore space](moore-space.md). The next entry of a branch
+The space is a [Moore space](moore-space.md) but is
+[not quasi-metrizable](quasi-metrizable.md). The next entry of a branch
 controls which leaves occur at each of its nodes. Choosing those entries
-recursively defeats the triangle inequality for any proposed
-[compatible quasi-metric](quasi-metrizable.md).
+recursively defeats the triangle inequality for any proposed compatible
+quasi-metric.

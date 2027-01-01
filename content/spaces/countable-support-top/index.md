@@ -34,8 +34,8 @@ increasing sequences give a [convergent strong Choquet strategy](convergently-st
 Yet the countable supports form a dense proper subset closed under limits
 of transfinite sequences, so the space [fails to be pseudoradial](pseudoradial.md).
 They also have closed inverse image under every continuous map from a
-compact Hausdorff space. Thus the space is
-[compactly coherent](../../theorems/convergently-strongly-choquet-implies-k1-space.md)
-but [fails the $k_2$ test](k2-space.md).
+compact Hausdorff space, so the space is
+[not a $k_2$-space](k2-space.md). It is nevertheless a $k_1$-space, since
+[convergently strongly Choquet spaces are $k_1$-spaces](../../theorems/convergently-strongly-choquet-implies-k1-space.md).
 This [coherent](coherent.md) [$B$-space](b-space.md) is
 [neither quasi-sober](quasi-sober.md) [nor well-filtered](well-filtered.md).
