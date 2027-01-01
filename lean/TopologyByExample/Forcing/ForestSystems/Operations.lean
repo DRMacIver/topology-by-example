@@ -68,7 +68,7 @@ theorem exists_grown (hT : T ∈ V) (hR : R ∈ V) (hpV : p ∈ V) (hp : IsSys T
     (he : e₀ ∈ V) (hef : {x | x ∈ e₀}.Finite) (heX : e₀ ⊆ X) (hρV : ρ ∈ V) (hρ : ρ ⊆ e₀)
     (hρa : ∀ x ∈ ρ, ∀ y ∈ ρ, ZFSet.pair x y ∈ R → x = y)
     (hρf : ∀ x ∈ a₀, ∀ y ∈ ρ, ZFSet.pair x y ∉ R) (k : ℕ) :
-    ∃ q ∈ V, ∃ e : ℕ → ZFSet.{u}, IsGrown R p i k E₀ a₀ ρ e q ∧ Fits T R p a₀ ρ e ∧ e 0 = e₀ ∧
+    ∃ q ∈ V, ∃ e : ℕ → ZFSet.{u}, IsGrown R p i k E₀ a₀ ρ e q ∧ CanAdd T R p a₀ ρ e ∧ e 0 = e₀ ∧
       ∀ x, (∃ j, x ∈ e j) ↔ x ∈ X := by
   obtain ⟨c, hc, hcf, hci⟩ := hXc
   let e (j : ℕ) := ZFSet.sep (fun x ↦ x ∈ e₀ ∨ ∃ m < j, ZFSet.pair x (zfNat m) ∈ c) X
@@ -82,7 +82,7 @@ theorem exists_grown (hT : T ∈ V) (hR : R ∈ V) (hpV : p ∈ V) (hp : IsSys T
     obtain ⟨n, hn, -⟩ := hcf.2 x h
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp (ZFSet.pair_mem_prod.mp (hcf.1 hn)).2
     exact ⟨m + 1, hme.mpr ⟨h, .inr ⟨m, Nat.lt_succ_self m, hn⟩⟩⟩
-  have hf : Fits T R p a₀ ρ e := by
+  have hf : CanAdd T R p a₀ ρ e := by
     refine ⟨fun {i j} hij x hx ↦ ?_, fun j ↦ ?_, fun j x hx ↦ hXT (hme.mp hx).1,
       fun hx ↦ hXp _ (hme.mp hx).1, h0.symm ▸ hρ, hρa, hρf, fun hx hy hxy ↦ ?_⟩
     · obtain ⟨hx, h⟩ := hme.mp hx

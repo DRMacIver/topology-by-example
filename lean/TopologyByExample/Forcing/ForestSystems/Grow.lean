@@ -51,7 +51,7 @@ structure IsGrown (R p : ZFSet.{u}) (i k : ℕ) (E₀ a₀ ρ : ZFSet.{u}) (e : 
     Off R a E₀ {y | y ∈ ρ} ∧ E' = E ∪ e j ∧ b = a ∪ ρ
 
 /-- The sets `e j` and the antichain `ρ` can be added to the part of `p` above `(E₀, a₀)`. -/
-structure Fits (T R p a₀ ρ : ZFSet.{u}) (e : ℕ → ZFSet.{u}) : Prop where
+structure CanAdd (T R p a₀ ρ : ZFSet.{u}) (e : ℕ → ZFSet.{u}) : Prop where
   mono : ∀ {i j}, i ≤ j → e i ⊆ e j
   fin : ∀ j, {x | x ∈ e j}.Finite
   sub : ∀ j, e j ⊆ T
@@ -63,7 +63,7 @@ structure Fits (T R p a₀ ρ : ZFSet.{u}) (e : ℕ → ZFSet.{u}) : Prop where
 
 namespace IsGrown
 
-variable (hp : IsSys T R p) (h₀ : Nd p i E₀ a₀) (hf : Fits T R p a₀ ρ e)
+variable (hp : IsSys T R p) (h₀ : Nd p i E₀ a₀) (hf : CanAdd T R p a₀ ρ e)
   (hq : IsGrown R p i k E₀ a₀ ρ e q)
 
 include hq

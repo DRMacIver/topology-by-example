@@ -34,7 +34,7 @@ construction is in the library, it is linked.
 | Aim | Directory | Proved | Missing |
 |---|---|---|---|
 | L fails in cells 1 and 5, S rows | `PnAronszajn` | auxiliary results on chains | the two-step argument, that specialising a tree keeps (PN), the rows ([note](universe-principles/perfect-normality-pn-aronszajn.md)) |
-| L fails in cells 11 and 11P, S rows | `CompactLSpaces` (finished part: [`Forcing/CompactLSpaces`](../../lean/TopologyByExample/Forcing/CompactLSpaces)) | the poset of a thin tree is proper and gives bounding extensions | that the systems stay tight, a generic antichain, the iterand, the rows ([plan](universe-principles/l-fails-lean-plan.md)) |
+| L fails in cells 11 and 11P, Q S rows | `CompactLSpaces` (finished parts: [`Forcing/CompactLSpaces`](../../lean/TopologyByExample/Forcing/CompactLSpaces) and [`Forcing/ForestSystems`](../../lean/TopologyByExample/Forcing/ForestSystems)) | the plain S and power S rows | that the coding stages for a $Q$-set keep the systems tight and, in 11P, keep the partition ([plan](universe-principles/l-fails-lean-plan.md)) |
 | L fails, first in cell 7 Q S | `GenericLSpace` (finished part: [`Forcing/GenericLSpace`](../../lean/TopologyByExample/Forcing/GenericLSpace)) | the theory of catching with labels | a model which uses it |
 | N in cells 9 and 4 Q, T rows | `MergingFamilies` | the poset and its one-step mathematics | the iterand with its guesses, and the rows: steps 7 and 8 of the [plan](universe-principles/n-souslin-lean-plan.md) |
 | N in cells 8, 7 and 3 Q, S rows | `TowerCoding` | the poset for coding along the rows of a relation, and the guess | that coding keeps the guess, the iteration, the ground model, the rows ([notebook](universe-principles/notebooks/filter-laver.md)) |

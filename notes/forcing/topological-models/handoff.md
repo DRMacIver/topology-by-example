@@ -157,7 +157,7 @@ gives $CL$ and $UL$ in the same model. A compact L-space gives Lindelöf cones
 completely normal Corson compactum is hereditarily paracompact is independent
 in each of these profiles.
 
-The two Lean theorems use a Boolean argument for the power gap.
+Each of the two Lean theorems covers both the plain S and the power S profile.
 [Promises](../../../lean/TopologyByExample/Forcing/ForestSystems/NoPartition.lean)
 give 11. [Wide trees](../../../lean/TopologyByExample/Forcing/ForestSystems/PartitionRows.lean)
 preserve a closed partition for 11P. The same models also refute $L$.

@@ -253,7 +253,7 @@ theorem IsGraft.exists_partBelow (hF : Grafts T R F h C D) (hG : IsGraft F h C G
 
 /-- The part of `r` above a node, as a system, is stronger than `q`. -/
 theorem IsGrown.below_of_partBelow {e : ℕ → ZFSet.{u}} (hr : IsSys T R r) (hn : Nd r i E a)
-    (he : Fits T R r a ∅ e) (hg : IsGrown R r i k E a ∅ e p) (hb : PartBelow r i E a q) :
+    (he : CanAdd T R r a ∅ e) (hg : IsGrown R r i k E a ∅ e p) (hb : PartBelow r i E a q) :
     Below p q := by
   have hN : NormFrom T R r 0 i := fun j _ E a h ↦ hr.succ h
   have hc : {x : ZFSet.{u} | x ∈ (∅ : ZFSet.{u})}.encard ≤ (0 : ℕ) := by simp

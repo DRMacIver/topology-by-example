@@ -207,7 +207,8 @@ $(T,x)$ with $x\notin Q$ into the root antichain. There is room in that componen
 $x$ outside the countable domain of the condition and incomparable with its finite root
 antichain. The union of the generic root antichains restricts to an antichain of unbounded
 heights in each $T$. It remains uncountable in every further extension with the same $\omega_1$.
-This gives one iterand for all ground-model Souslin trees, as required in F.
+This gives one iterand for all ground-model Souslin trees, as required in F. If there are
+none, the forest is empty and the forcing has only one condition.
 [`Forest.lean`](../../../lean/TopologyByExample/Forcing/ForestSystems/Forest.lean),
 [`ForestGeneric.lean`](../../../lean/TopologyByExample/Forcing/ForestSystems/ForestGeneric.lean)
 
