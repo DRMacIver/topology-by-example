@@ -187,9 +187,9 @@ private theorem power_theta {η ξ : ZFSet.{u}} (hξ : ξ ∈ M) (h : η ∈ ξ)
       (hasInjectionIn_of_subset hη (theta_subset_below h)))
     (theta_eq (M := M) ξ ▸ hasInjectionIn_self_cardSuccIn hP)
 
-/-- There is a cardinal `κ ≥ ω₂` of cofinality `ω₁` with `κ^ω ≤ κ` and `2^ω ≤ κ`. -/
-theorem exists_strong_limit (M : Set ZFSet.{u}) [TransitiveModel M] :
-    ∃ κ ∈ M, IsCardinalIn M κ ∧ aleph2In M ⊆ κ ∧
+/-- There is a cardinal `κ > ω₂` of cofinality `ω₁` with `κ^ω ≤ κ` and `2^ω ≤ κ`. -/
+theorem exists_strong_limit_above_aleph2 (M : Set ZFSet.{u}) [TransitiveModel M] :
+    ∃ κ ∈ M, IsCardinalIn M κ ∧ aleph2In M ∈ κ ∧
       HasInjectionIn M (funsIn M ZFSet.omega κ) κ ∧
       HasInjectionIn M (powersetIn M ZFSet.omega) κ ∧
       ∃ t ∈ M, IsFunction t ∧ dom t = aleph1In M ∧
@@ -262,7 +262,10 @@ theorem exists_strong_limit (M : Set ZFSet.{u}) [TransitiveModel M] :
     refine (mem_powersetIn hθθ).mpr ⟨hfM, fun z hz ↦ ?_⟩
     obtain ⟨n, hn, a, ha, rfl⟩ := ZFSet.mem_prod.mp (hff.1 hz)
     exact ZFSet.pair_mem_prod.mpr ⟨hωθ hn, ha⟩
-  refine ⟨κ, hκ, hcard, h2, ?_, ?_, t, ht, htf, htd, fun x hx ↦ ?_, fun ξ θ h ↦ ?_⟩
+  have h2mem : aleph2In M ∈ κ := hκm.mpr
+    ⟨_, h0, mem_theta (hWM h0) aleph2In_mem isOrdinal_aleph2In
+      fun _ h ↦ ZFSet.mem_union.mpr (.inl h)⟩
+  refine ⟨κ, hκ, hcard, h2mem, ?_, ?_, t, ht, htf, htd, fun x hx ↦ ?_, fun ξ θ h ↦ ?_⟩
   · -- every function from `ω` to `κ` is bounded
     have hF := funsIn_mem omega_mem hκ
     have hr := ran_mem ht
@@ -337,5 +340,16 @@ theorem exists_strong_limit (M : Set ZFSet.{u}) [TransitiveModel M] :
   · obtain ⟨hξ, rfl⟩ := htm.mp h
     exact ⟨_, theta_mem (hWM (hsucc hξ)), isCardinalIn_theta (hWM (hsucc hξ)), hlt hξ,
       hsub (hsucc hξ)⟩
+
+/-- There is a cardinal `κ ≥ ω₂` of cofinality `ω₁` with `κ^ω ≤ κ` and `2^ω ≤ κ`. -/
+theorem exists_strong_limit (M : Set ZFSet.{u}) [TransitiveModel M] :
+    ∃ κ ∈ M, IsCardinalIn M κ ∧ aleph2In M ⊆ κ ∧
+      HasInjectionIn M (funsIn M ZFSet.omega κ) κ ∧
+      HasInjectionIn M (powersetIn M ZFSet.omega) κ ∧
+      ∃ t ∈ M, IsFunction t ∧ dom t = aleph1In M ∧
+        (∀ x ∈ κ, ∃ ξ ∈ aleph1In M, ∃ θ, ZFSet.pair ξ θ ∈ t ∧ x ∈ θ) ∧
+        ∀ ξ θ, ZFSet.pair ξ θ ∈ t → ∃ θ' ∈ M, IsCardinalIn M θ' ∧ θ ∈ θ' ∧ θ' ⊆ κ := by
+  obtain ⟨κ, hκ, hc, h2, h⟩ := exists_strong_limit_above_aleph2 M
+  exact ⟨κ, hκ, hc, hc.1.isTransitive _ h2, h⟩
 
 end TopologyByExample.Forcing

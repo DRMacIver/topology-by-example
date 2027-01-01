@@ -16,8 +16,8 @@ The unit of the first question is one exact profile and one further property.
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
 | Independent | 407 | Two models of the same exact profile with opposite signs |
-| One sign known | 258 | A model for just one sign |
-| Neither sign known | 150 | No witness recorded for either sign |
+| One sign known | 259 | A model for just one sign |
+| Neither sign known | 149 | No witness recorded for either sign |
 
 Of the **1,006 of 1,414** questions settled here, 1,005 have answers without a
 large cardinal assumption. With a Souslin tree and large tower number, the
@@ -29,7 +29,7 @@ is useful precisely when it supplies the missing sign or additional joint inform
 
 The broader [SAT calculation](basis.md) gives 225 prime implicates on the
 27 variables and a minimum equivalent set of 50 clauses. They admit 47,360
-total assignments. Twenty-three have a single simultaneous model witness so
+total assignments. Twenty-four have a single simultaneous model witness so
 far. The clause computation and projection are external to Lean. The
 Lean checks cover the original statements used as input. The
 [implication audit](../universe-implications.md) and
@@ -107,7 +107,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 106 interpretation claims, 344 signed
-rules and 1,103 joint model claims. Each record must use the same existential
+rules and 1,104 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -420,13 +420,17 @@ argument giving a completely additive lifting.
 ### Tr without B
 
 [Induced automorphisms in a random extension](../../../lean/TopologyByExample/Forcing/RandomAutomorphisms/Model.lean)
-give a complete assignment in the profile `realised_random_bounding`.
+give a complete assignment in each of `realised_random_bounding` and
+`realised_random_bounding_power`.
 Start with the finite support iteration for independent splitting, using
 empty bookkeeping. The intermediate Cohen stages and linked orders
 supply the rigidity argument for the extension by $\aleph_3$ random
 reals. The automorphisms are induced, giving Tr. In the same extension
 supported splitting gives ¬B, and F holds as well. In particular this
-one model refutes both $Tr ⇒ B$ and $F ⇒ ¬Tr$.
+one model refutes both $Tr ⇒ B$ and $F ⇒ ¬Tr$. In the power row, add
+random reals at a strong limit cardinal above $\aleph_2$ of cofinality
+$\omega_1$. The short union argument gives $2^{\aleph_1}>\mathfrak c$.
+Rigidity and supported splitting hold together in this extension too.
 
 ### A without J
 

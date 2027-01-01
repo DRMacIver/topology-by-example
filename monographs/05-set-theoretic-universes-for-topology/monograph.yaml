@@ -4,7 +4,7 @@ status: series
 volume: 5
 title: Set-Theoretic Universes for Topology
 subtitle: Topological Laws, Independence, and Forcing Models
-version: "1.0.7"
+version: "1.0.8"
 date: "2027-01-01"
 summary: >-
   Volume 5 of the Topology by Example series, treating models of set theory as
@@ -22,7 +22,7 @@ summary: >-
   large cardinals; realises all 101 exact profiles (including the eight
   guided-capture universes) as the spectrum of a single Boolean forcing,
   settles 1,006 of 1,414 profile-law questions with 407 fixed-profile
-  independences and 23 complete 27-law models; and synthesises forcing-driven
+  independences and 24 complete 27-law models; and synthesises forcing-driven
   resolutions across compact Hausdorff spaces, topological groups and
   Malykhin's problem, normality, Moore spaces and Dowker filters, selection
   principles and pointwise function spaces, and Stone-Cech remainders.

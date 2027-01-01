@@ -672,7 +672,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 406, "±†": 1, "+": 65, "+†": 1, "−": 192, "?": 150,
+        "Y": 108, "N": 491, "±": 406, "±†": 1, "+": 66, "+†": 1, "−": 192, "?": 149,
     }
     for name, prop, negative in (
         ("mathias_cohen_noTree_power", "B", "TraceForest.exists_large_refined"),
@@ -719,7 +719,11 @@ def test_matrix_proofs(tables):
     assert small.symbol == "±"
     assert "BranchingTower." in small.positive.label
     assert "DiagonalQ.exists_joint" in small.negative.label
-    assert sum(len(p.complete) for p in matrix.profiles.values()) == 23
+    random_power = matrix.profiles["realised_random_bounding_power"]
+    assert random_power.answers["Tr"].symbol == "+"
+    witness, = random_power.complete.values()
+    assert "exists_random_bounding_power_induced" in witness.label
+    assert sum(len(p.complete) for p in matrix.profiles.values()) == 24
     report = StringIO()
     matrix.write_table(report)
     page = REPO_ROOT / "notes/forcing/topological-models/matrix.md"
@@ -769,7 +773,7 @@ def test_matrix_proofs(tables):
     matrix.write_full_csv(out)
     out.seek(0)
     assignments = list(csv.DictReader(out))
-    assert len({(r["exact"], r["further"]) for r in assignments}) == len(assignments) == 23
+    assert len({(r["exact"], r["further"]) for r in assignments}) == len(assignments) == 24
     for r in assignments:
         exact = dict(u.literals(r["exact"]))
         further = dict(u.literals(r["further"]))
@@ -1406,12 +1410,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 17412, "checked": 101, "paper": 82,
-        "excluded": 3677, "undetermined": 2128,
+        "lean": 17419, "checked": 98, "paper": 82,
+        "excluded": 3677, "undetermined": 2124,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 813
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 690
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 809
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 686
     by_pattern = {tool.show(t.pattern): t for t in table}
     assert by_pattern["X, K, ~Al"].witness.level == "lean"
     for pattern in ("N, I, Hp", "A, I, Hp", "B, I, Hp"):

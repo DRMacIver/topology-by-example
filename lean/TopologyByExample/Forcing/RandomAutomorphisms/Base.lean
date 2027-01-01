@@ -56,11 +56,12 @@ theorem Prepared.rigid_aleph3 (h : Prepared B) (hG : IsGeneric (B.poset B.index_
       omega_mem_aleph1In)) _
 
 /-- A model with `𝔟 = cov(ℳ) = 𝔠 = ℵ₂`, `2^ℵ₂ = ℵ₃`, a Souslin tree and the rigidity
-property for its extension by `ℵ₃` random reals. -/
-theorem exists_prepared_base :
+property for its extensions by uncountably many random reals. -/
+theorem exists_prepared_base_for_cardinals :
     ∃ V : CTM.{u}, SuccessorBase V.carrier ∧ ExistsBinarySouslinTreeIn V.carrier ∧
       ¬ BoundingNumberEqAleph1In V.carrier ∧ ¬ MeagreCoveringEqAleph1In V.carrier ∧
-      RandomRigid (M := V) aleph3In_mem (omega_subset_alephNatIn 3) := by
+      ∀ κ (hκ : κ ∈ V.carrier), IsCardinalIn V.carrier κ → ZFSet.omega ∈ κ →
+        ∀ hω : ZFSet.omega ⊆ κ, RandomRigid (M := V) hκ hω := by
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
   have h2 := aleph2In_mem (M := M.carrier)
   obtain ⟨raw, hr, hf, hv⟩ := exists_selector_of_definable h2
@@ -74,9 +75,22 @@ theorem exists_prepared_base :
     ⟨_, succ_mem_aleph2In ha, ZFSet.mem_insert _ _, by
       rw [hS, pair_mem_iff_eq_apply hf (succ_mem_aleph2In ha), hv _ (succ_mem_aleph2In ha)]⟩) hG
   obtain ⟨T, hT, hTS⟩ := diamondIn_implies_existsBinarySouslinTreeIn hM.diamond
-  exact ⟨_, .of_ccc (hM.gch rfl) _ (B.hasCCC B.index_top) hasInjectionIn_fsDomain_aleph2 hG
+  refine ⟨_, .of_ccc (hM.gch rfl) _ (B.hasCCC B.index_top) hasInjectionIn_fsDomain_aleph2 hG
     h.continuum, ⟨T, subset_genericExtension _ hG.one_mem hT, h.trees T hT hTS⟩,
-    h.values.bounding.mp rfl, h.values.covering.mp rfl,
-    (prepared_of_isBook hB).rigid_aleph3 hG (hM.gch rfl)⟩
+    h.values.bounding.mp rfl, h.values.covering.mp rfl, ?_⟩
+  intro κ hκ hcard hw hω
+  have hκM := (isOrdinal_mem_genericExtension_iff hG hcard.1).mp hκ
+  exact ((prepared_of_isBook hB).reflectsMaps hG (hM.gch rfl) hκM hω).rigid hκ hcard hw hω
+
+/-- The prepared model and its rigidity for the extension by `ℵ₃` random reals. -/
+theorem exists_prepared_base :
+    ∃ V : CTM.{u}, SuccessorBase V.carrier ∧ ExistsBinarySouslinTreeIn V.carrier ∧
+      ¬ BoundingNumberEqAleph1In V.carrier ∧ ¬ MeagreCoveringEqAleph1In V.carrier ∧
+      RandomRigid (M := V) aleph3In_mem (omega_subset_alephNatIn 3) := by
+  obtain ⟨V, hV, hT, hb, hc, hr⟩ := exists_prepared_base_for_cardinals.{u}
+  have hw : ZFSet.omega ∈ aleph3In V.carrier :=
+    aleph2In_subset_aleph3In _ (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In
+      omega_mem_aleph1In)
+  exact ⟨V, hV, hT, hb, hc, hr _ aleph3In_mem (isCardinalIn_alephNatIn 3) hw _⟩
 
 end TopologyByExample.RandomAutomorphisms
