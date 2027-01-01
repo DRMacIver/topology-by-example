@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.Transversal.Band.Basic
-public import TopologyByExample.Theorems.AlphaProperties
-public import TopologyByExample.Theorems.FrechetSequentialSets
-public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.Transversal.Apex
 import all TopologyByExample.Theorems.AlphaProperties
 
 /-!
@@ -36,57 +34,33 @@ open Topology
 def origin : D := ((0, 0), 0)
 
 /-- Only the origin has a neighbourhood condition. -/
-@[instance_reducible] def top (f : BoundingIndex → ℕ → ℕ) : TopologicalSpace D where
-  IsOpen U := origin ∈ U → ∀ S, Good f S → (S \ U).Finite
-  isOpen_univ := fun _ S _ ↦ by rw [sdiff_univ]; exact finite_empty
-  isOpen_inter U V hu hv := by
-    intro ho S hS
-    rw [sdiff_inter]
-    exact (hu ho.1 S hS).union (hv ho.2 S hS)
-  isOpen_sUnion T ht := by
-    rintro ⟨U, hu, ho⟩ S hS
-    exact (ht U hu ho S hS).subset (sdiff_subset_sdiff_right (subset_sUnion_of_mem hu))
+@[instance_reducible] def top (f : BoundingIndex → ℕ → ℕ) : TopologicalSpace D :=
+  Apex.top origin (Good f)
 
 variable {f : BoundingIndex → ℕ → ℕ} {A : Set D}
 
 theorem isolated (f : BoundingIndex → ℕ → ℕ) (x : D) (hx : x ≠ origin) :
     @IsOpen D (top f) {x} :=
-  fun ho ↦ (hx (Eq.symm ho)).elim
+  Apex.isolated origin (Good f) x hx
 
-theorem hausdorff (f : BoundingIndex → ℕ → ℕ) : @T2Space D (top f) := by
-  let := top f
-  have hc (x : D) : IsOpen ({x}ᶜ : Set D) :=
-    fun _ _ _ ↦ (finite_singleton x).subset fun _ hy ↦ not_not.mp hy.2
-  constructor
-  intro x y h
-  by_cases hx : x = origin
-  · exact ⟨{y}ᶜ, {y}, hc y, isolated f y (fun he ↦ h (hx.trans he.symm)),
-      h, rfl, disjoint_compl_left⟩
-  exact ⟨{x}, {x}ᶜ, isolated f x hx, hc x, rfl, h.symm, disjoint_compl_right⟩
+theorem hausdorff (f : BoundingIndex → ℕ → ℕ) : @T2Space D (top f) :=
+  Apex.hausdorff origin (Good f)
 
 theorem frechet (f : BoundingIndex → ℕ → ℕ) : @FrechetUrysohnSpace D (top f) :=
-  @frechet_of_converging_sets D (top f) origin (Good f) fun _ ↦ Iff.rfl
+  Apex.frechet origin (Good f)
 
 theorem almostDiscrete (f : BoundingIndex → ℕ → ℕ) : @AlmostDiscreteSpace D (top f) := by
-  let := top f
-  refine ⟨origin, fun ho ↦ ?_, isolated f⟩
   let p (m : ℕ) : D := ((1, 0), m)
   have hg : Good f (range p) := by
     intro i
     refine (finite_singleton 1).subset ?_
     rintro n ⟨k, m, ⟨u, h⟩, -, -⟩
     exact (congrArg (fun x : D ↦ x.1.1) h).symm
-  apply infinite_range_of_injective (f := p) (fun _ _ h ↦ congrArg Prod.snd h)
-  refine (ho rfl _ hg).subset ?_
-  rintro _ ⟨m, rfl⟩
-  exact ⟨mem_range_self _, fun h ↦ Nat.one_ne_zero (congrArg (fun x : D ↦ x.1.1)
-    (show p m = origin from h))⟩
+  exact Apex.almost origin (Good f) hg
+    (infinite_range_of_injective (fun _ _ h ↦ congrArg Prod.snd h))
 
-theorem Good.converges (h : Good f A) : @Converges D (top f) origin A := by
-  let := top f
-  intro U hu
-  obtain ⟨V, hv, ho, hx⟩ := mem_nhds_iff.mp hu
-  exact (ho hx A h).subset (sdiff_subset_sdiff_right hv)
+theorem Good.converges (h : Good f A) : @Converges D (top f) origin A :=
+  Apex.converges origin (Good f) h
 
 /-- A failed test gives a convergent-set obstruction by choosing one
 exception at each of infinitely many distinct first coordinates. -/
