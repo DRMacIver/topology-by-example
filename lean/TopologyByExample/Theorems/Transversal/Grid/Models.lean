@@ -44,24 +44,38 @@ def matrix (p : R × ℕ → X) (r : ℕ ≃ R) (n : ℕ) : Set X := range fun m
 
 namespace Models
 
-theorem rows (h : Models x p E) (he : RowFinite E) (r : ℕ ≃ R) :
+theorem rows_of_test (r : ℕ ≃ R) {P : Set (R × ℕ) → Prop} (hp : Injective p)
+    (hc : ∀ A, Converges x (p '' A) ↔ P A) (hr : ∀ i, P (range (Prod.mk i))) :
     Rows x (matrix p r) := by
-  intro n
-  refine ⟨countable_range _, infinite_range_of_injective (fun _ _ e ↦
-    congrArg Prod.snd (h.injective e)), ?_⟩
-  change Converges x (range (p ∘ Prod.mk (r n)))
-  rw [range_comp, h.iff_passes]
   intro i
-  refine ((he i (r n)).image (Prod.mk (r n))).subset ?_
+  refine ⟨countable_range _, infinite_range_of_injective (fun _ _ e ↦
+    congrArg Prod.snd (hp e)), ?_⟩
+  change Converges x (range (p ∘ Prod.mk (r i)))
+  rw [range_comp, hc]
+  exact hr _
+
+private theorem pass_rows (he : RowFinite E) (j : R) :
+    Passes E (range (Prod.mk j)) := by
+  intro i
+  refine ((he i j).image (Prod.mk j)).subset ?_
   rintro _ ⟨⟨m, rfl⟩, hm⟩
   exact ⟨m, hm, rfl⟩
 
-theorem disjoint (h : Models x p E) (r : ℕ ≃ R) :
+theorem rows (h : Models x p E) (he : RowFinite E) (r : ℕ ≃ R) :
+    Rows x (matrix p r) :=
+  rows_of_test r h.injective h.iff_passes (pass_rows he)
+
+omit [TopologicalSpace X] in
+theorem disjoint_of_injective (hp : Injective p) (r : ℕ ≃ R) :
     Pairwise (Disjoint on matrix p r) := by
   intro n l hn
   apply disjoint_left.mpr
   rintro _ ⟨a, rfl⟩ ⟨b, hb⟩
-  exact hn (r.injective (congrArg Prod.fst (h.injective hb.symm)))
+  exact hn (r.injective (congrArg Prod.fst (hp hb.symm)))
+
+theorem disjoint (h : Models x p E) (r : ℕ ≃ R) :
+    Pairwise (Disjoint on matrix p r) :=
+  disjoint_of_injective h.injective r
 
 theorem preimage (h : Models x p E) {A : Set X} (ha : Converges x A) :
     Passes E (p ⁻¹' A) :=
@@ -98,11 +112,14 @@ theorem not_full (h : Models x p E) (he : RowFinite E) (r : ℕ ≃ R)
   have hin : Injective (fun m ↦ p (r n, m)) := fun _ _ e ↦ congrArg Prod.snd (h.injective e)
   exact (hfn.preimage hin.injOn).subset fun m hm ↦ ⟨mem_range_self m, hm⟩
 
-/-- An obstruction on a grid becomes a failure of the partial dichotomy.
-It suffices that every full graph have an infinite successful restriction. -/
-theorem not_partial (h : Models x p E) (he : RowFinite E) (r : ℕ ≃ R)
-    (hw : ∀ g, ∃ J, J.Infinite ∧ Passes E (graph g J))
-    (hf : ∀ A, Passes E A → {i | (sectionAt A i).Infinite}.Finite) :
+/-- The grid argument works for any prescribed test for convergence
+of sets in the image of the grid. One arbitrary choice per row must
+admit a successful infinite restriction. -/
+theorem not_partial_of_test (r : ℕ ≃ R) {P : Set (R × ℕ) → Prop} (hp : Injective p)
+    (hc : ∀ A, Converges x (p '' A) ↔ P A)
+    (hr : ∀ i, P (range (Prod.mk i)))
+    (hw : ∀ g : R → ℕ, ∃ A, P A ∧ {i | (i, g i) ∈ A}.Infinite)
+    (hf : ∀ A, P A → {i | (sectionAt A i).Infinite}.Finite) :
     ¬PartialAt x := by
   intro hh
   have hit : ∀ t : ℕ → Set X, (∀ i, t i ⊆ matrix p r i) → (∀ i, (t i).Infinite) →
@@ -115,19 +132,31 @@ theorem not_partial (h : Models x p E) (he : RowFinite E) (r : ℕ ≃ R)
       rw [← hm] at hy
       exact ⟨m, hy⟩
     choose g hg using ex
-    obtain ⟨J, hj, hp⟩ := hw g
-    refine ⟨_, (h.iff_passes _).mpr hp, (hj.image r.symm.injective.injOn).mono ?_⟩
+    obtain ⟨B, hb, hj⟩ := hw g
+    refine ⟨_, (hc _).mpr hb, (hj.image r.symm.injective.injOn).mono ?_⟩
     rintro _ ⟨i, hi', rfl⟩
-    exact ⟨_, hg i, mem_image_of_mem p (mem_image_of_mem _ hi')⟩
-  obtain ⟨A, ha, hh'⟩ := hh _ (h.rows he r) (h.disjoint r) hit
+    exact ⟨_, hg i, mem_image_of_mem p hi'⟩
+  obtain ⟨A, ha, hh'⟩ := hh _ (rows_of_test r hp hc hr) (disjoint_of_injective hp r) hit
   apply hh'
-  refine ((hf _ (h.preimage ha)).preimage r.injective.injOn).subset ?_
+  have pre : P (p ⁻¹' A) := (hc _).mp (ha.subset (image_preimage_subset _ _))
+  refine ((hf _ pre).preimage r.injective.injOn).subset ?_
   intro n hn
   change (sectionAt (p ⁻¹' A) (r n)).Infinite
   intro fin
   refine hn ((fin.image fun m ↦ p (r n, m)).subset ?_)
   rintro _ ⟨⟨m, rfl⟩, hm⟩
   exact ⟨m, hm, rfl⟩
+
+/-- An obstruction on a grid becomes a failure of the partial dichotomy.
+It suffices that every full graph have an infinite successful restriction. -/
+theorem not_partial (h : Models x p E) (he : RowFinite E) (r : ℕ ≃ R)
+    (hw : ∀ g, ∃ J, J.Infinite ∧ Passes E (graph g J))
+    (hf : ∀ A, Passes E A → {i | (sectionAt A i).Infinite}.Finite) :
+    ¬PartialAt x := by
+  apply not_partial_of_test r h.injective h.iff_passes (pass_rows he) _ hf
+  intro g
+  obtain ⟨J, hj, hg⟩ := hw g
+  exact ⟨graph g J, hg, hj.mono fun _ h ↦ mem_image_of_mem _ h⟩
 
 end Models
 
