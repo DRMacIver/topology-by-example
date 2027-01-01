@@ -106,7 +106,7 @@ theorem ChartCuts.localized [SecondCountableTopology K] {R : Set K} {f : X → K
   have hw : W.Countable := hc.image _
   let pick : Anchors d → Set X × Set X := fun a ↦ (a.left, a.right)
   have hp : Function.Injective pick := by
-    rintro ⟨l, r, _⟩ ⟨l', r', _⟩ he
+    rintro ⟨⟨l, r, _⟩, _⟩ ⟨⟨l', r', _⟩, _⟩ he
     obtain ⟨rfl, rfl⟩ := Prod.mk.inj he
     rfl
   refine ⟨pick ⁻¹' (W ×ˢ W), (hw.prod hw).preimage hp, fun c ↦ ?_⟩
@@ -128,8 +128,8 @@ theorem ChartCuts.localized [SecondCountableTopology K] {R : Set K} {f : X → K
     exact ⟨Set.inclusion hs ⁻¹' H, hH.preimage (continuous_inclusion hs),
       fun i hi x hx ↦ hl' i hi (a := Set.inclusion hs x) hx,
       fun i hi hi' x hx ↦ hr' i hi hi' (a := Set.inclusion hs x) hx⟩
-  let a : Anchors d := ⟨_, _, hlo.preimage h.continuous, hto.preimage h.continuous,
-    hln, htn, (hd.mono hlt htt).preimage f, hs'⟩
+  let a : Anchors d := ⟨⟨_, _, hlo.preimage h.continuous, hto.preimage h.continuous,
+    hln, htn, (hd.mono hlt htt).preimage f⟩, hs'⟩
   exact ⟨a, ⟨⟨L, hl, rfl⟩, ⟨T, ht, rfl⟩⟩, b, _, _, hu.preimage h.continuous,
     hv.preimage h.continuous, preimage_mono hlt, preimage_mono htt, hd.preimage f, hm⟩
 

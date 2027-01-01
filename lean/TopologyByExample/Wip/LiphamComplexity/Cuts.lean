@@ -65,7 +65,7 @@ theorem splitMarks_of_coordinate {d : ℕ → Set Y} [TotallySeparatedSpace Z]
 
 /-- The two open sides common to all cuts under consideration. The diagonal
 selection only has to be continuous on their common closed complement. -/
-structure Anchors (d : ℕ → X) where
+structure Frame (d : ℕ → X) where
   /-- Open part on the first side. -/
   left : Set X
   /-- Open part on the second side. -/
@@ -80,6 +80,10 @@ structure Anchors (d : ℕ → X) where
   right_ne : right.Nonempty
   /-- The sides are disjoint. -/
   disjoint : Disjoint left right
+
+/-- A pair of fixed open sides with only finitely many marks in each
+remaining quasicomponent. -/
+structure Anchors (d : ℕ → X) extends Frame d where
   /-- The marked points outside the two anchors can be separated in finite batches. -/
   split : SplitMarks (fun i ↦ {x : ↥(left ∪ right)ᶜ | x.val = d i})
 
@@ -88,12 +92,12 @@ variable {d : ℕ → X}
 /-- Colourings of the countable list of marks. -/
 abbrev Colouring := ℕ → Bool
 
-namespace Anchors
-
 /-- A cut with the given anchors, omitting only marked points of colour b. -/
-def Allows (a : Anchors d) (b : Bool) (c : Colouring) (U V : Set X) : Prop :=
+def Frame.Allows (a : Frame d) (b : Bool) (c : Colouring) (U V : Set X) : Prop :=
   a.left ⊆ U ∧ a.right ⊆ V ∧ Disjoint U V ∧
     ∀ x ∉ U ∪ V, ∃ i, x = d i ∧ c i = b
+
+namespace Anchors
 
 /-- A relatively open decision made on the remaining region is open after adjoining
 its fixed side, provided each individual decision misses the opposite anchor. -/

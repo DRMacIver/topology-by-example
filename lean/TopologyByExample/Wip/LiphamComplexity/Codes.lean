@@ -59,8 +59,12 @@ theorem analytic_image_meagre (a : Anchors d) (b : Bool)
   exact a.range_meagre b hx (hp.comp hg) (hu.preimage hc) (hv.preimage hc)
     fun z ↦ ha (g z) (mem_range_self z)
 
+end Anchors
+
+variable {d : ℕ → X}
+
 /-- Only a single point of the analytic space is required to witness failure of a cut. -/
-theorem coanalytic_allows [T2Space X] [PolishSpace Z] (a : Anchors d) (b : Bool)
+theorem Frame.coanalytic_allows [T2Space X] [PolishSpace Z] (a : Frame d) (b : Bool)
     (hx : AnalyticSet (univ : Set X))
     {p : Z → Colouring} (hp : Continuous p)
     {U V : Set (Z × X)} (hu : IsOpen U) (hv : IsOpen V) :
@@ -112,11 +116,11 @@ theorem coanalytic_allows [T2Space X] [PolishSpace Z] (a : Anchors d) (b : Bool)
       or_iff_not_imp_left.mpr fun h' ↦ h.2.2.2 (g t) h'⟩
 
 /-- The collection of colourings admitting some cut with these anchors and colour. -/
-def colours (a : Anchors d) (b : Bool) : Set Colouring :=
+def Frame.colours (a : Frame d) (b : Bool) : Set Colouring :=
   {c | ∃ U V, IsOpen U ∧ IsOpen V ∧ a.Allows b c U V}
 
 /-- A universal jointly open membership test for the opens of a nonempty space. -/
-theorem opens_code [SecondCountableTopology X] (x : X) :
+theorem Anchors.opens_code [SecondCountableTopology X] (x : X) :
     ∃ E : Set (Colouring × X), IsOpen E ∧
       ∀ U : Set X, IsOpen U → ∃ c : Colouring, {x | (c, x) ∈ E} = U := by
   classical
@@ -137,13 +141,13 @@ theorem opens_code [SecondCountableTopology X] (x : X) :
 
 /-- Break the colourings admitting a cut into ℵ₁ pieces, each coming from
 a jointly open parametrised family of cuts. -/
-theorem decompose [SecondCountableTopology X] [T2Space X] (a : Anchors d) (b : Bool)
+theorem Frame.decompose [SecondCountableTopology X] [T2Space X] (a : Frame d) (b : Bool)
     (ht : AnalyticSet (univ : Set X)) :
     ∃ M : OmegaOne → Set Colouring, (⋃ α, M α) = a.colours b ∧
       ∀ α, M α = ∅ ∨ ∃ (p : (ℕ → ℕ) → Colouring) (U V : Set ((ℕ → ℕ) × X)),
         M α = range p ∧ Continuous p ∧ IsOpen U ∧ IsOpen V ∧
         ∀ z, a.Allows b (p z) {x | (z, x) ∈ U} {x | (z, x) ∈ V} := by
-  obtain ⟨E, he, ha⟩ := opens_code (d 0)
+  obtain ⟨E, he, ha⟩ := Anchors.opens_code (d 0)
   let U := (fun t : (Colouring × Colouring × Colouring) × X ↦ (t.1.2.1, t.2)) ⁻¹' E
   let V := (fun t : (Colouring × Colouring × Colouring) × X ↦ (t.1.2.2, t.2)) ⁻¹' E
   have hu : IsOpen U := he.preimage (continuous_fst.snd.fst.prodMk continuous_snd)
@@ -173,7 +177,7 @@ theorem decompose [SecondCountableTopology X] [T2Space X] (a : Anchors d) (b : B
 
 /-- For an analytic space connected after any finite deletion of marks, all the admissible
 colourings for fixed anchors and a fixed colour are covered by ℵ₁ meagre sets. -/
-theorem cover_colours [SecondCountableTopology X] [T2Space X] (a : Anchors d) (b : Bool)
+theorem Anchors.cover_colours [SecondCountableTopology X] [T2Space X] (a : Anchors d) (b : Bool)
     (hx : ∀ F : Set X, F.Finite → F ⊆ range d → IsPreconnected Fᶜ)
     (ht : AnalyticSet (univ : Set X)) :
     ∃ M : OmegaOne → Set Colouring, (∀ α, IsMeagre (M α)) ∧ ⋃ α, M α = a.colours b := by
@@ -185,5 +189,4 @@ theorem cover_colours [SecondCountableTopology X] [T2Space X] (a : Anchors d) (b
   · rw [h']
     exact a.range_meagre b hx hp hu hv ha
 
-end Anchors
 end TopologyByExample.LiphamComplexity
