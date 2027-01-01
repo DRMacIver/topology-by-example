@@ -1730,7 +1730,16 @@ to the Suslin double arrow for TBE-OP-8609.
   `ScottSplitChains` to give a first-countable compact locally compact
   Scott dcpo satisfying the conditions when the greatest point alone
   may dominate infinitely many terms. The compact antichains in this
-  example have size continuum and admit no countable order tests.
+  example have size continuum and admit no countable order tests. Each
+  contains a countable subset that fails to be a relative $G_\delta$ and
+  a sequence converging to every point of the antichain.
+* `Theorems.ScottSequenceProducts` transports these antichains along
+  unbounded sequences with a common predecessor and upper bounds for
+  finite subsets. `Spaces.SupportScottSequence` finds such a sequence
+  in the second-countable Scott space of trees with nested supports.
+  `Spaces.ScottSequenceExamples` proves sharpness for the full sequence
+  conditions on dropping first countability, local compactness, the
+  Scott topology or directed completeness individually.
 
 ### Finite approximation in Scott spaces
 
