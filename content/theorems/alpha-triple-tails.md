@@ -66,3 +66,10 @@ infinite parts remain, apply the disjoint rule to them. If only
 finitely many remain, take their union. Each original row is contained
 in the union of finitely many of the parts, including finite ones,
 so loses only finitely many points. $\blacksquare$
+
+## A description by functions
+
+On a fixed array the cofinite ideal consists exactly of the sets on
+which a family of functions has a
+[common eventual upper bound](alpha-row-restrictions.md). This implies
+[closure below $\mathfrak b$](alpha-row-closure.md).

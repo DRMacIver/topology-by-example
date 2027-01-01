@@ -48,3 +48,9 @@ isolated point and more than one point. Apply the product criteria
 for [cofinite capture on every row](transversal-all-rows-product.md)
 and the [full dichotomy](transversal-all-rows-full-product.md).
 The unrestricted full dichotomy lies between the two. $\blacksquare$
+
+## The next cardinal
+
+A different grid gives
+[first failure at the first uncountable power](transversal-uncountable-powers.md)
+with the same threshold for the full dichotomy.

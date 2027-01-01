@@ -102,3 +102,10 @@ also have [strongly Fréchet–Urysohn](../properties/strongly-frechet-urysohn.m
 [countable power](../operators/countable-power.md). For proper $B$
 the matrix construction in the first case gives this directly.
 For full $B$ it follows from metrizability of the power. $\blacksquare$
+
+## Related criteria
+
+[Universal display](alpha-triple-universal.md) reduces to a question about
+the cofinite ideal alone. The requirement that a display achieve all
+the compatible selections is discussed in the
+[necessary conditions for optimal realisation](alpha-triple-obstruction.md).

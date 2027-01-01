@@ -61,3 +61,11 @@ with inverse on its image given by that projection. The unrestricted
 dichotomy [passes to this copy of $X$](transversal-overlap-inducing.md).
 The same large product obstruction gives the bound when $X$ is
 non-indiscrete. $\blacksquare$
+
+## A case below the bounding number
+
+The [construction from directed families of sets](transversal-directed-threshold.md)
+and the [model giving the required ideals](transversal-directed-family.md)
+give a [sharp example at $\aleph_1$](transversal-directed-example.md).
+The [calculation of the cardinals](transversal-directed-cardinals.md)
+places $\aleph_1$ strictly below $\mathfrak b$ in this example.

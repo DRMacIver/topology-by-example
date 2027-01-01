@@ -55,3 +55,17 @@ If every nonempty countable subspace is Fréchet–Urysohn and has analytic
 topology, then [both dichotomies hold](../theorems/transversal-analytic-frechet-subspaces.md).
 If the first alternative of the partial dichotomy fails, one can
 [witness the second by deleting finitely many points per row](../theorems/transversal-thinning-on-supports.md).
+
+## Infinite powers
+
+The first failure can occur at the
+[countable power](../theorems/transversal-path-powers.md) or at the
+[first uncountable power](../theorems/transversal-uncountable-powers.md).
+In both constructions the full dichotomy holds precisely in powers with
+fewer than $\mathfrak b$ coordinates, where $\mathfrak b$ is the
+[bounding number](../theorems/bounding-dominating-splitting-numbers.md).
+
+It is also consistent that
+[both dichotomies first fail at $\aleph_1<\mathfrak b$](../theorems/transversal-directed-example.md).
+The [model for the hypotheses](../theorems/transversal-directed-model.md)
+uses a random extension.

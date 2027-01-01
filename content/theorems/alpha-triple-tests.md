@@ -69,3 +69,10 @@ Necessity holds in every space by the table. The
 [simultaneous realisation theorem](alpha-triple-realization.md)
 provides a point satisfying every property whose test the triple
 passes. $\blacksquare$
+
+## Which triples occur?
+
+There is a [criterion in terms of partial functions](alpha-row-choices.md)
+in ZFC. It also applies to [overlapping arrays](alpha-row-overlaps.md).
+Under $\mathfrak b=\mathfrak c$ the extra requirement beyond nesting
+is [a closure condition on the first ideal](alpha-triple-bounding.md).

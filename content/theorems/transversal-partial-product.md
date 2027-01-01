@@ -56,3 +56,11 @@ convergence in the product.
 The copy $X\times\{y_0\}$ of $X$
 [inherits the partial dichotomy](subspace-partial-transversal.md).
 $\blacksquare$
+
+## A local condition for countable products
+
+For a countable product one can use
+[directed families of $\alpha_3$ subspaces](transversal-directed-cover.md)
+in the factors. Each family should have size below $\mathfrak b$ and
+contain a member covering each given countable convergent set at the
+specified point.

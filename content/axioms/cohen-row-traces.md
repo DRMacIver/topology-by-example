@@ -40,3 +40,10 @@ Together with the clauses on the [continuum](../theorems/cohen-row-traces-implie
 and the [covering number](../theorems/cohen-row-traces-implies-not-meagre-covering-aleph-one.md),
 it gives [exactly ten joint profiles](../theorems/transversal-ten-profiles.md)
 of the five $\alpha$-properties and the two transversal dichotomies.
+
+There are restrictions even on a single array. The first two clauses
+give [the bound $\operatorname{non}^*\le\aleph_1$ on positive restrictions](../theorems/alpha-row-traces.md).
+All three give [positive selectors](../theorems/alpha-row-selectors.md).
+They exclude both [maximal ideals](../theorems/alpha-triple-cohen.md)
+and [a fixed tall $F_\sigma$ ideal](../theorems/alpha-row-blocks-cohen.md)
+as cofinite row ideals.
