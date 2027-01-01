@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, 2027 Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -23,6 +23,8 @@ specialisation stages eliminate all Souslin trees. Countable traces at
 both kinds of stages give small uniformity and the filtration.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+The extension was written by Codex (OpenAI's AI model) working under the direction of
+Vinicius de Oliveira Rodrigues.
 -/
 
 public noncomputable section
@@ -34,6 +36,22 @@ namespace TopologyByExample.Forcing.TraceForest
 open TransitiveModel
 
 open UniverseProfile
+
+/-- Add the power gap, the continuum and the absence of Souslin trees to the
+values of the cardinal invariants supplied by the other stages. -/
+theorem Ground.profile {M : CTM.{u}} {A : ZFSet.{u}} {B : Book M} {G : Set ZFSet.{u}}
+    (h : Ground M A) (hs : CofinalSpecial B A)
+    (hg : IsGeneric (B.poset B.index_top) G) {s b n : Bool}
+    (hv : InvariantValues (M.extend _ hg).carrier s b true true n false false) :
+    (withoutTree true s b true true n false false).Holds (M.extend _ hg).carrier ∧
+      ContinuumEqAleph2In (M.extend _ hg).carrier := by
+  have hn := mt chIn_implies_meagreCoveringEqAleph1In (hv.covering.mp rfl)
+  have hc := fsIter_hasCCC M B.mem B.func _ B.index_top
+  have h2 := continuumEqAleph2In_of_ccc h.ch hc hasInjectionIn_fsDomain_aleph2 hg hn
+  have hp := not_powerAleph1EqContinuumIn_of_extension M _ hg
+    (ccc_alephNatIn_eq M _ hc hg) h2.2 h.large
+  exact ⟨hv.holds_withoutTree hn (iff_of_true rfl hp) (hs.noTree h.lists hg)
+    (fun hQ ↦ hp hQ.powerAleph1EqContinuumIn), h2⟩
 
 /-- All the factors of this finite support iteration have countable traces. -/
 theorem exists_iteration :
@@ -50,14 +68,8 @@ theorem exists_iteration :
   obtain ⟨G, hg, -⟩ := exists_generic M _ (B.poset B.index_top).one_mem_P
   have hc := hb.not_covering hg
   have hn := Book.meagreUniformity_of_traces h.ch (B := B) hb.traces hg
-  have h0 := mt chIn_implies_meagreCoveringEqAleph1In hc
-  have hccc := fsIter_hasCCC M B.mem B.func _ B.index_top
-  have h2 := continuumEqAleph2In_of_ccc h.ch hccc hasInjectionIn_fsDomain_aleph2 hg h0
-  have hp := not_powerAleph1EqContinuumIn_of_extension M _ hg
-    (ccc_alephNatIn_eq M _ hccc hg) h2.2 h.large
-  refine ⟨M, h.ch, B, hb.traces, G, hg, ?_, h2, hc⟩
-  exact (InvariantValues.of_small_uniformity hn hc).holds_withoutTree h0 (iff_of_true rfl hp)
-    (hb.noTree h.lists hg) fun hQ ↦ hp hQ.powerAleph1EqContinuumIn
+  obtain ⟨hp, h2⟩ := h.profile hb.cofinalSpecial hg (.of_small_uniformity hn hc)
+  exact ⟨M, h.ch, B, hb.traces, G, hg, hp, h2, hc⟩
 
 /-- A model with small uniformity, large covering, no Souslin trees, and
 a traced filtration, in which the power of ω₁ exceeds the continuum. -/

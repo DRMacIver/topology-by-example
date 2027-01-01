@@ -4240,6 +4240,11 @@ The [guide to shared proofs](../notes/forcing/library-follow-ups.md) covers the 
 the random iteration, fusion at limits and countable closure.
 The [constructor search](../notes/forcing/boolean/search.md) finds a path from specified ground hypotheses
 to an exact or partial profile. Each path comes with a proof that the constructions compose.
+In [the power gap](../notes/forcing/topological-models/covered-forests.md), the
+[common forest](TopologyByExample/Forcing/TraceForest/Nodes.lean) preserves
+[covered nodes](TopologyByExample/Forcing/ForestNodes/Successor.lean) in four iterations.
+Two further [iterations with sorting](TopologyByExample/Forcing/TraceForest/Refined.lean)
+give refined splitting without Souslin trees.
 [Another page](TopologyByExample/Forcing/MODELS.md) lists the models which are built with it, among them the Miller,
 Laver, Cohen and random extensions, and the theorems of `Forcing/Universe` on the values of topological properties.
 
