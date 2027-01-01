@@ -27,22 +27,17 @@ Noetherianity brings the core structures of domain theory, Kripke semantics,
 and spectral duality into sharp focus.
 
 \begin{summarybox}[Current Status of the Classification (Version~\MonographVersion)]
-Over the twenty-three study properties (spanning $2^{23} = 8{,}388{,}608$
-formal truth assignments), our Lean~4 implication library under the ambient
-Kolmogorov hypothesis ($\Tzero$)---comprising $\DTNumExclusions$ canonical
-$\ZFC$ exclusion theorems (\cref{app:theorems})---reduces the universe of
-possible profiles to a machine-checked cover of \textbf{\DTNumCandidates{}
-candidate combinations}. Within this cover:
+Of the $2^{23} = 8{,}388{,}608$ truth assignments to these properties,
+\textbf{exactly \DTNumCandidates{} occur} among $\Tzero$ spaces.
+The implication theorems, including the $\DTNumExclusions$ direct
+exclusions in \cref{app:theorems}, give the upper bound. The examples
+give the matching lower bound.
 \begin{itemize}
-  \item \textbf{\DTNumWitnessed{} distinct profiles (\DTShareResolved{})} are
-    realised unconditionally in $\ZFC$ by Lean-verified $\Tzero$ spaces and
-    operator constructions, leaving \textbf{\DTNumUnresolved{} unresolved
-    candidates};
-  \item across all $1{,}012$ signed pairs of properties,
-    \textbf{\DTNumUnresolvedPairs{} remain unresolved} ($100.0\%$ of all
-    size-$\le 2$ combinations are settled in $\ZFC$);
-  \item all eight headline structural layers are $100\%$ classified in
-    $\ZFC$: finite $\Tzero$ spaces ($2/2$), Hausdorff spaces
+  \item All \DTNumWitnessed{} profiles are realised in $\ZFC$ by
+    Lean-verified $\Tzero$ spaces and constructions.
+  \item The following counts give the number of realised profiles
+    over the number allowed by the implications for eight classes.
+    They cover finite $\Tzero$ spaces ($2/2$), Hausdorff spaces
     ($\DTNumTtwoWit/\DTNumTtwoTot$), Alexandrov / Kripke spaces
     ($\DTNumAlexWit/\DTNumAlexTot$), algebraic domains
     ($\DTNumAlgWit/\DTNumAlgTot$), continuous domains
@@ -50,7 +45,7 @@ candidate combinations}. Within this cover:
     ($\DTNumSpecWit/\DTNumSpecTot$), stably compact spaces
     ($\DTNumStabCmpWit/\DTNumStabCmpTot$), and Noetherian spaces
     ($\DTNumNoethWit/\DTNumNoethTot$).
-  \item all eight landmark foundational theorems of non-Hausdorff topology and
+  \item All eight landmark foundational theorems of non-Hausdorff topology and
     domain theory---Hofmann--Mislove, Hofmann--Lawson and Xi--Lawson, the
     continuous and algebraic domain characterisations, Ern\'e's ABC and
     Alexandrov--Kripke equivalences, Day--Kelly / Isbell exponentiability, the
@@ -60,14 +55,16 @@ candidate combinations}. Within this cover:
 \end{itemize}
 \end{summarybox}
 
-\section*{Work-in-Progress Status and Honest Scope}
+\section*{The role of first countability}
 
-The \DTNumUnresolved{} combinations still undecided in this classification
-all require a dcpo whose Scott topology is core-compact and fails
-well-filteredness. Four require failure of local compactness. The other
-eight require local compactness together with exactly one of coherence
-and first countability. Some of these questions may have answers in
-the literature.
+Zhengmao He constructed a dcpo with a locally compact, non-sober Scott topology
+and asked whether adding first countability forces
+sobriety~\cite[Problem~4.6]{he-2026-locally-compact-dcpo}.
+The answer is yes. In \cref{sec:one-scott-question} we construct an
+increasing sequence through any sequence of dense open sets. Its
+supremum witnesses the Baire property. Applying the same argument
+in closed subspaces gives sobriety and excludes the last four
+combinations in the classification.
 
 \section*{Pure Topological Invariance and Formal Verification}
 
@@ -81,9 +78,11 @@ For a $\Tzero$ space, $\le_\tau$ is a partial order, and every homeomorphism is
 automatically an order isomorphism.
 
 Every property definition, implication theorem, landmark foundational theorem,
-operator transfer law, base-space evaluation, and candidate cover bound marked
+operator transfer law and base-space evaluation marked
 as verified in this monograph is machine-checked in Lean~4 against a pinned
 snapshot of Mathlib, in pure $\ZFC$ with no additional set-theoretic axioms.
+Separate computations apply the implications to the twenty-three
+properties and replay each construction.
 
 \section*{How to Read This Monograph}
 
@@ -106,8 +105,8 @@ snapshot of Mathlib, in pure $\ZFC$ with no additional set-theoretic axioms.
   \item \textbf{Part~\ref{part:atlas-frontier}}
     (\cref{ch:spaces,ch:frontier}) tours the key landmark spaces of the study
     (from the Sierpi\'nski space and Scott intervals to Johnstone's non-sober
-    dcpo, the Hofmann--Lawson space, and $\Spec(\Z)$) and analyses the
-    remaining classification frontier.
+    dcpo, the Hofmann--Lawson space, and $\Spec(\Z)$) and concludes with
+    the proof of first-countable locally compact Scott sobriety.
   \item \textbf{Appendices~\ref{app:zfc}--\ref{app:theorems}} provide
     machine-generated profile tables for headline layers, the complete
     base-space inventory with Lean type cross-references, and the full catalogue
