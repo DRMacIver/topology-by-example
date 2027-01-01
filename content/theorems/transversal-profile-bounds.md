@@ -24,7 +24,9 @@ are at most nine.
 
 The case with $\alpha_4$ and the full dichotomy but without
 $\alpha_3$ also occurs when
-[$\mathfrak b=\mathfrak c$](transversal-sliced-bounding.md) or
+[$\mathfrak b=\mathfrak c$](transversal-sliced-bounding.md),
+more generally when
+[$\mathfrak d=\mathfrak c$](transversal-sliced-continuum.md), or when
 [$\mathfrak a<\mathfrak d$](transversal-sliced-dominating.md).
 
 ## Proof
