@@ -4884,3 +4884,43 @@
   notes: >-
     Lemma 3.8 was checked directly. It credits McCoy and Ntantu, Topological Properties of
     Spaces of Continuous Functions (1988), which was not read.
+
+- id: szewczak-tsaban-menger
+  kind: reference
+  authors: [Piotr Szewczak, Boaz Tsaban]
+  title: 'Products of Menger spaces: A combinatorial approach'
+  journal: Annals of Pure and Applied Logic
+  year: 2017
+  doi: 10.1016/j.apal.2016.08.002
+  url: https://arxiv.org/abs/1603.03361v3
+  notes: 'Locators refer to arXiv:1603.03361v3.'
+
+- id: szewczak-wludecka-towers
+  kind: reference
+  authors: [Piotr Szewczak, Magdalena Włudecka]
+  title: 'Unbounded towers and products'
+  journal: Annals of Pure and Applied Logic
+  year: 2021
+  doi: 10.1016/j.apal.2020.102900
+  url: https://arxiv.org/abs/1912.02528v1
+  notes: 'Locators refer to arXiv:1912.02528v1.'
+
+- id: haberl-szewczak-zdomskyy-miller
+  kind: reference
+  authors: [Valentin Haberl, Piotr Szewczak, Lyubomyr Zdomskyy]
+  title: 'Concentrated sets and γ-sets in the Miller model'
+  journal: Topology and its Applications
+  year: 2026
+  doi: 10.1016/j.topol.2025.109503
+  url: https://arxiv.org/abs/2310.03864v2
+  notes: 'Locators refer to arXiv:2310.03864v2.'
+
+- id: haberl-szewczak-zdomskyy-concentrated
+  kind: reference
+  authors: [Valentin Haberl, Piotr Szewczak, Lyubomyr Zdomskyy]
+  title: 'Concentrated sets and the Hurewicz property'
+  journal: Archive for Mathematical Logic
+  year: 2026
+  doi: 10.1007/s00153-026-01038-y
+  url: https://arxiv.org/abs/2511.09320v2
+  notes: 'Locators refer to arXiv:2511.09320v2.'
