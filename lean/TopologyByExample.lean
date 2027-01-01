@@ -1221,6 +1221,7 @@ public import TopologyByExample.Forcing.CompactLSpaces.Families
 public import TopologyByExample.Forcing.CompactLSpaces.Incomparable
 public import TopologyByExample.Forcing.CompactLSpaces.Internal
 public import TopologyByExample.Forcing.CompactLSpaces.Iteration
+public import TopologyByExample.Forcing.CompactLSpaces.ScaleEscape
 public import TopologyByExample.Forcing.CompactLSpaces.SouslinThin
 public import TopologyByExample.Forcing.CompactLSpaces.Splitting
 public import TopologyByExample.Forcing.CompactLSpaces.Transfer
@@ -4879,7 +4880,9 @@ public import TopologyByExample.Theorems.CompactCharacterRemainder
 public import TopologyByExample.Theorems.CompactCharacterSigmaBases
 public import TopologyByExample.Theorems.CompactClopenBases
 public import TopologyByExample.Theorems.CompactInteriorSeparation
+public import TopologyByExample.Theorems.CompactLSpaces.ClosedMass
 public import TopologyByExample.Theorems.CompactLSpaces.Principle
+public import TopologyByExample.Theorems.CompactLSpaces.TopologicalSteps
 public import TopologyByExample.Theorems.CompactLayers
 public import TopologyByExample.Theorems.CompactOuterCharacter
 public import TopologyByExample.Theorems.CompactRefinements
