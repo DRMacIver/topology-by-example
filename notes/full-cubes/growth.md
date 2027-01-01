@@ -3466,5 +3466,18 @@ Run
 `uv run pytest -n 0 tests/test_full_cubes.py -k 'doubled_star or marked_euler_count or window_exchanges'`
 to replay these calculations.
 
+### Replay after the convergent Choquet product theorem
+
+The [countable power](../../content/theorems/countable-power-convergently-strongly-choquet.md)
+of the [descending comb](../../content/spaces/descending-comb/index.md) is
+[strongly Choquet](../../content/theorems/convergently-strongly-choquet-implies-strongly-choquet.md).
+In the [101-coordinate calculation](covers/orbit101.json) this makes the
+strong Choquet coordinate neutral. The resulting term also covers the
+term for the power of the closed extension, which leaves semiregularity
+undetermined. The 546 inputs now give 511 terms. Splitting by the
+H-space property gives 299 neutral and 587 changed terms from 1,178
+inputs. On the neutral side the same comparison uses products with the
+marked sign triples. The command above replays both calculations.
+
 This note was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
