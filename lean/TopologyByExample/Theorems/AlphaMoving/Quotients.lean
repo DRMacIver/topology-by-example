@@ -43,6 +43,13 @@ def ProperImages (k : Kind) (X : Type u) [TopologicalSpace X] : Prop :=
 variable {X : Type u} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   [T2Space X] {f : X → Y} {x : X} {z : ℕ → X} {k : Kind}
 
+omit [TopologicalSpace X] [T2Space X] in
+/-- The exceptional fibre of a collapse. -/
+theorem collapse_fibre {K : Set X} (hx : x ∈ K) :
+    Collapse.mk K ⁻¹' {Collapse.mk K x} = K :=
+  Set.ext fun _ ↦ ⟨fun h ↦ Collapse.mem_of_mk_eq_mk_of_mem h hx,
+    fun h ↦ Collapse.mk_eq_mk_of_mem h hx⟩
+
 /-- Each sequence test uses a map of the required kind. -/
 theorem FirstFibres.collapse (hz : Tendsto z atTop (𝓝 x)) :
     FirstFibres (Collapse.mk (insert x (range z))) := by

@@ -65,10 +65,7 @@ theorem FirstFibres.one_sequence (h : FirstFibres f) (hz : Tendsto z atTop (𝓝
 theorem one_sequence_quotient (hz : Tendsto z atTop (𝓝 x)) :
     Selects .one (Collapse.mk (insert x (range z)) x) ↔
       Selects .one x ∧ (∀ i, Selects .one (z i)) ∧ Motion.Along x z := by
-  apply (FirstFibres.collapse hz).one_sequence hz
-  exact Set.ext fun _ ↦
-    ⟨fun h ↦ Collapse.mem_of_mk_eq_mk_of_mem h (mem_insert _ _),
-      fun h ↦ Collapse.mk_eq_mk_of_mem h (mem_insert _ _)⟩
+  exact (FirstFibres.collapse hz).one_sequence hz (collapse_fibre (mem_insert _ _))
 
 /-- Stability under collapsing sequences is exactly the conjunction of
 the first property and the moving tail condition. -/
