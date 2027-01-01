@@ -54,20 +54,18 @@ theorem firstCountable_of_tD [TDSpace X] (h : ConvergentlyStronglyChoquetSpace X
   subst y
   exact hb.toHasBasis.isCountablyGenerated
 
-variable [T1Space X]
-
 /-- A single countable family of ambient open sets supplies a neighbourhood
-base at each point of a compact subset. -/
-theorem basisOnCompact (h : ConvergentlyStronglyChoquetSpace X) {K : Set X}
+base at every closed point of a compact subset. -/
+theorem basisOnCompact_of_minimal (h : ConvergentlyStronglyChoquetSpace X) {K : Set X}
     (hk : IsCompact K) : ∃ B : Set (Set X), B.Countable ∧ (∀ U ∈ B, IsOpen U) ∧
-      ∀ x ∈ K, ∀ U ∈ 𝓝 x, ∃ W ∈ B, x ∈ W ∧ W ⊆ U := by
+      ∀ x ∈ K, (∀ y, x ⤳ y → y = x) → ∀ U ∈ 𝓝 x, ∃ W ∈ B, x ∈ W ∧ W ⊆ U := by
   obtain ⟨V, hv, hw⟩ := h
   obtain ⟨F, hf, hc, hp⟩ := levels V hv hk
   refine ⟨⋃ n, region V n '' F n, countable_iUnion fun n ↦ (hf n).countable.image _, ?_, ?_⟩
   · intro U hu
     obtain ⟨n, t, _, rfl⟩ := mem_iUnion.mp hu
     cases n <;> simp [region]
-  intro x hx U hu
+  intro x hx hmin U hu
   let A (n) := {t ∈ F n | x ∈ region V n t}
   have ha (n) : (A n).Nonempty := by
     obtain ⟨t, ht, ht'⟩ := mem_iUnion₂.mp (hc n hx)
@@ -88,9 +86,19 @@ theorem basisOnCompact (h : ConvergentlyStronglyChoquetSpace X) {K : Set X}
     refine specializes_iff_forall_open.mpr fun W hW hyW ↦ ?_
     obtain ⟨n, hn⟩ := hy W (hW.mem_nhds hyW)
     exact hn (hx' n)
-  obtain rfl := specializes_iff_eq.mp hxy
+  obtain rfl := (hmin y hxy).symm
   obtain ⟨n, hn⟩ := hy U hu
   exact ⟨_, mem_iUnion.mpr ⟨n, _, (hb n).1, (he n).symm⟩, hx' n, hn⟩
+
+variable [T1Space X]
+
+/-- A single countable family of ambient open sets supplies a neighbourhood
+base at each point of a compact subset. -/
+theorem basisOnCompact (h : ConvergentlyStronglyChoquetSpace X) {K : Set X}
+    (hk : IsCompact K) : ∃ B : Set (Set X), B.Countable ∧ (∀ U ∈ B, IsOpen U) ∧
+      ∀ x ∈ K, ∀ U ∈ 𝓝 x, ∃ W ∈ B, x ∈ W ∧ W ⊆ U := by
+  obtain ⟨B, hc, ho, hb⟩ := h.basisOnCompact_of_minimal hk
+  exact ⟨B, hc, ho, fun x hx ↦ hb x hx fun _ hy ↦ (specializes_iff_eq.mp hy).symm⟩
 
 /-- Countably many compact sets together supply a countable base. -/
 theorem secondCountable_of_sigmaCompact [SigmaCompactSpace X]
