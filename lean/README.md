@@ -6384,6 +6384,10 @@ Theorem modules `CompactPointClosures`, `LocalParallelPaths` and
 specialisations, covering properties and countable compactness.
 `CountableClosedPointSeparation` separates a closed point of the
 Kolmogorov quotient from a countable closed discrete set.
+`VanDouwenPointSeparation` obtains this condition on D-spaces by
+lifting closed points to their unique representatives.
+`SeparatedPointClosures` uses uniqueness of closed specialisations in
+this quotient to obtain compact point closures in arbitrary dimension.
 `CompactPointTests`, `ClosedPointSeparationConsequences` and
 `ClosedPointSeparationRetraction` use this to control compact images,
 connectedness and compact neighbourhoods.
