@@ -8,7 +8,9 @@ lean: TopologyByExample.ConvergentlyStronglyChoquetSpace.firstCountable_of_count
 ---
 ## Statement
 
-Countable convergently strongly Choquet spaces are first-countable.
+Every [countable](../properties/countable.md)
+[convergently strongly Choquet](../properties/convergently-strongly-choquet.md)
+space is [first countable](../properties/first-countable.md).
 
 ## Proof
 

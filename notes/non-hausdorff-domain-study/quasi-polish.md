@@ -105,3 +105,6 @@ uv run python -m topology_by_example.rows axioms non-hausdorff-domain-theory --s
 The projection has 1,973 candidates, 1,969 unconditional witnesses and
 four conditional witnesses. The conditional exclusions apply to exactly
 the same four profiles, leaving no unresolved cases.
+
+This note was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver.

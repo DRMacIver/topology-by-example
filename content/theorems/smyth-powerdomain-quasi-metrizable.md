@@ -20,7 +20,7 @@ $$B_r(K)=\bigcup_{x\in K}\{y:d(x,y)<r\},\qquad
 D(K,L)=\inf\{r>0:L\subseteq B_r(K)\}.$$
 The open sets $B_r(K)$ increase to $X$ since $K$ is nonempty, so
 one of them contains the compact set $L$. Thus $D$ is finite and
-nonnegative. Clearly $D(K,K)=0$. If $L\subseteq B_r(K)$ and
+nonnegative. Since $K\subseteq B_r(K)$ for every $r>0$, we have $D(K,K)=0$. If $L\subseteq B_r(K)$ and
 $M\subseteq B_s(L)$, then $M\subseteq B_{r+s}(K)$ by the triangle
 inequality for $d$. Taking infima gives the triangle inequality for $D$.
 

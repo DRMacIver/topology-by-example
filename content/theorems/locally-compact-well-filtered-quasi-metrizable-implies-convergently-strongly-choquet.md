@@ -8,7 +8,10 @@ lean: TopologyByExample.QuasiMetrizableSpace.convergentlyStronglyChoquet
 ---
 ## Statement
 
-Locally compact well-filtered quasi-metrizable spaces are convergently strongly Choquet.
+Every [locally compact](../properties/locally-compact.md)
+[well-filtered](../properties/well-filtered.md)
+[quasi-metrizable](../properties/quasi-metrizable.md) space is
+[convergently strongly Choquet](../properties/convergently-strongly-choquet.md).
 
 ## Proof
 

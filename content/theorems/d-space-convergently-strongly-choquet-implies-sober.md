@@ -8,7 +8,8 @@ lean: TopologyByExample.ConvergentlyStronglyChoquetSpace.sober
 ---
 ## Statement
 
-Convergently strongly Choquet $d$-spaces are sober.
+Every [convergently strongly Choquet](../properties/convergently-strongly-choquet.md)
+[$d$-space](../properties/d-space.md) is [sober](../properties/sober.md).
 
 ## Proof
 

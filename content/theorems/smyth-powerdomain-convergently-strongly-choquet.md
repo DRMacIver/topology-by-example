@@ -31,8 +31,8 @@ cover $K_n$. Keep finitely many extensions whose replies still cover
 $K_n$, making them level $n+1$. Reply with $\square W_{n+1}$, which
 contains $K_n$ and lies in $\square U$.
 
-Put $K=\bigcap_n W_n$. **Every open cover of $K$ has a finite
-subfamily covering some $W_n$.** Otherwise call a node bad if no
+Put $K=\bigcap_n W_n$. *Every open cover of $K$ has a finite
+subfamily covering some $W_n$.* Otherwise call a node bad if no
 finite subfamily covers its available set. Every level has a bad node
 since the level is finite. An ancestor of a bad node is bad, so
 König's lemma gives a branch of bad nodes. Its simulated play converges
