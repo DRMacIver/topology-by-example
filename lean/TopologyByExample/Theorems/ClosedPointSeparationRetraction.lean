@@ -16,6 +16,7 @@ import TopologyByExample.Theorems.QuotientCoverProperties
 import TopologyByExample.Theorems.LocalActionsLongRay
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ClosedPointCompactness
+import TopologyByExample.Theorems.ClosedPointNetwork
 import all TopologyByExample.Theorems.ClosedPointCurves
 import TopologyByExample.Theorems.QuotientImplicationsMore
 import TopologyByExample.Operators.KolmogorovQuotient
@@ -27,7 +28,8 @@ import Mathlib.Tactic.TypeStar
 Sequentiality makes the closed specialisation map continuous on the
 Kolmogorov quotient. A second argument uses closed compact neighbourhoods
 and separation of pairs of closed points. The Hausdorff retract then
-detects path connectedness and common specialisations.
+detects path connectedness and common specialisations. Normality of
+the quotient gives a retraction without any sequentiality assumption.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -161,3 +163,29 @@ theorem path [LocallyConnectedSpace X] [SigmaLocallyFiniteNetwork X]
   exact (((hy.joined (r.r x) (r.r y)).somePath.map continuous_subtypeVal).trans (H.evalAt y))
 
 end TopologyByExample.CountableClosedPointSeparation
+
+namespace TopologyByExample.CompactPointClosures
+
+open KolmogorovQuotient
+
+variable {X : Type*} [TopologicalSpace X] [NormalSpace X] (hc : CompactPointClosures X)
+include hc
+
+/-- Normality descends to the quotient, where we can shrink around closed points. -/
+theorem relative_of_normal (hl : WeaklyLocallyCompactSpace X ∨ CoreCompactSpace X) :
+    LocallyRelativelyCompactSpace X := by
+  have := KolmogorovQuotient.normalSpace_iff.mpr (inferInstance : NormalSpace X)
+  have := PseudonormalSpace.of_normal (X := SeparationQuotient X)
+  obtain ⟨r⟩ := ClosedPointRetraction.of_pseudonormal (quotient_iff.mpr hc).closed
+  apply KolmogorovQuotient.locallyRelativelyCompactSpace_iff.mp
+  exact r.relative (hl.imp weaklyLocallyCompactSpace_iff.mpr QuotientCoverTests.coreCompact_iff.mpr)
+
+/-- The quotient is a pseudonormal D-space with the same network property. -/
+theorem subparacompact_of_normal [SigmaLocallyFiniteNetwork X] : SubparacompactSpace X := by
+  have := KolmogorovQuotient.normalSpace_iff.mpr (inferInstance : NormalSpace X)
+  have := PseudonormalSpace.of_normal (X := SeparationQuotient X)
+  have := sigmaLocallyFiniteNetwork_iff.mpr (inferInstance : SigmaLocallyFiniteNetwork X)
+  exact subparacompactSpace_iff.mp (ClosedPointRetraction.subparacompact_network
+    (quotient_iff.mpr hc).vanDouwen_of_network)
+
+end TopologyByExample.CompactPointClosures
