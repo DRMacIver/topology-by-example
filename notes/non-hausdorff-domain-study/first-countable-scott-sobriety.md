@@ -218,6 +218,107 @@ neighbourhood $O$ of $x$ with $O\ll\operatorname{int}L$.
    For the sobriety criterion take $V=D=X$ and use finite approximation
    on the whole space.
 
+## What first countability forces on the antichains
+
+### The size condition can hold even with a countable base
+
+In the [Scott powerset example](../../lean/TopologyByExample/Wip/ScottPowerAntichains.lean)
+take $\mathcal P(\mathbb N)$ ordered by inclusion and
+$p_n=\mathbb N\setminus\{n\}$. This is a second-countable locally compact
+Scott dcpo. The $p_n$ are incomparable and converge to every point. Indeed,
+every nonempty open $V$ contains the upper cone of some finite $F$.
+For $n$ above all members of $F$, form subsets of $p_n$ by keeping all
+numbers below $n$ and choosing exactly one member of each pair
+
+$$
+\{n+1+2k,n+2+2k\},\qquad k\in\mathbb N.
+$$
+
+These subsets contain $F$, are pairwise incomparable and form a compact
+family of cardinality $\mathfrak c$. The map from binary sequences making
+the choices is continuous because each finite membership condition
+depends on only finitely many choices. Thus the large antichains occur
+in every nonempty open set under all sufficiently late terms.
+**The sequence has an upper bound**, namely $\mathbb N$.
+
+### An unbounded sequence would require more
+
+For an antichain $A$, a countable family of opens tests the order if
+for every **ordered** pair of distinct points $x,y\in A$ some member
+contains $x$ and misses $y$. A countable base for $A$ gives such tests.
+
+[`eventually_obstruction`](../../lean/TopologyByExample/Wip/ScottAntichainObstruction.lean)
+proves that in a first-countable locally compact Scott dcpo, if $(p_i)$
+converges to every point and has no upper bound, then for every nonempty
+open $V$ and all sufficiently late $i$ there is a compact antichain
+
+$$
+A\subseteq V\cap\downarrow p_i,\qquad |A|\ge\mathfrak c,
+$$
+
+**on which no countable family of opens tests the order**. In particular
+the same $A$ is first-countable and fails to be second-countable.
+The theorem `Antichains.soberSpace` gives the corresponding criterion.
+A first-countable locally compact Scott dcpo is sober if every bounded
+compact antichain of size at least $\mathfrak c$ admits such tests.
+
+### Proof of the stronger obstruction
+
+Assume the points $c$ for which all large compact antichains in
+$V\cap\downarrow c$ admit countable tests are dense in $V$. Use local
+bases at the $p_i$ to list countably many nonempty opens with empty
+intersection. A point in all of them would dominate every $p_i$.
+By local compactness and universal convergence we may choose compact
+sets $K_i$ with nonempty interiors inside $V$, each contained in the
+corresponding listed open, with $K_{i+1}\subseteq\operatorname{int}K_i$.
+Choose a point $c_i$ as above in each interior. Work in
+$D=\bigcup_m\downarrow c_m$.
+
+1. **Compare two layers.** Fix $i\le j$ and $m$. Let $P,Q$ be the
+   minimal points of $K_i,K_j$, respectively, restricted to
+   $\downarrow c_m$. Each is a compact antichain. If $P$ is large,
+   cut out compact pieces $C$ by deleting finite unions of its tests.
+   If $x\in P$, $y\in Q$ and $x\nleq y$, some such $C$ contains $x$
+   and misses $\downarrow y$. Indeed, finitely many tests missing $x$
+   cover $P\cap\downarrow y$. If $C$ is large, then
+   $C\cup(Q\setminus\uparrow C)$ is a large compact antichain. It is
+   compact because any open cover of it also covers $C\cup Q$. Its
+   tests distinguish $x$ from $y$. The
+   [comparison lemma](../../lean/TopologyByExample/Wip/ScottAntichainTests.lean)
+   leaves as exceptions the small pieces, or all of $P$ when $P$ is
+   small. Their union over countably many pieces, later layers and
+   bounds still has size below $\mathfrak c$ by König's theorem.
+   Complements of the principal ideals handle comparisons where only
+   the target lies below the chosen bound.
+2. **Retain finitely many exceptions.** Consider the points of
+   $K_{i+2}\cap D$ above no nonexceptional minimal point of $K_i$ in
+   $D$. The finite lower cover lemma gives finitely many representatives
+   in this set, sharing lower bounds in $\operatorname{int}K_{i+1}$.
+   Below each representative the minimal points of $K_i$ form a compact
+   set consisting entirely of exceptions. The finite transversal argument
+   above gives finitely many of them covering the required points by
+   their upper cones. **First countability** provides local bases at
+   these retained exceptions. Adding them to the list of tests detects
+   all remaining comparisons out of the
+   [selected points](../../lean/TopologyByExample/Wip/ScottAntichainLayers.lean).
+3. **Take compatible limits.** The selected points in layer $i$ cover
+   $K_{i+2}\cap D$ by upper cones. The rank induction can therefore
+   start its subsequences two layers later. In each column of the finite
+   chains, stabilise the truth value of every test together with a
+   complementary open set missed by the entry. Within the compact
+   antichain of minimal points this last condition is closed. The
+   complements can be chosen to force positive test values, retain
+   membership in $D$ and avoid each discarded piece unless the limit
+   is a retained exception. This uses the finite covers by tests from
+   step 1, or the singleton of a retained exception. Cluster points
+   then have exactly the stabilised test values. The comparison tests
+   make them directed, and their supremum lies in all the listed opens,
+   a contradiction.
+
+Consequently some nonempty open subset of $V$ consists entirely of
+upper bounds of the required antichains. Universal convergence puts a
+tail of the sequence in that subset.
+
 ## Remaining gap
 
 Each term of a column for $F$ dominates the entire finite family.
@@ -227,25 +328,28 @@ compatible pair as soon as $|F|>n(x)$. The countable tests give a
 different way to choose compatible limits. First countability supplies
 a neighbourhood base at each point separately, while the test argument
 needs a single countable list that works throughout a principal ideal.
-The missing step is to obtain compatible choices without either extra
-hypothesis, or to construct a Scott dcpo exhibiting all four properties
-above.
+The antichain argument reduces the need for tests to the large compact
+antichains below individual points. The missing step is to obtain
+compatible choices in the absence of these tests, or to construct a
+Scott dcpo exhibiting all four properties above.
 
-The example forces convergence by a choice of topology. To answer the
-Scott question negatively one would have to obtain convergence from the
-order itself, including the large compact antichains forced above. The
-argument so far gives no contradiction between these antichains and first
-countability.
+The tail example forces convergence by a choice of topology. The Scott
+powerset gives universal convergence but has a greatest point. It remains
+open whether the large compact antichains without countable tests required
+by an unbounded sequence can occur throughout a first-countable locally
+compact Scott dcpo with such a sequence.
 
-The six files are in `Wip`. To check them from `lean/`, run
+The proofs are in `Wip`. To check them from `lean/`, run
 
 ```sh
 lake build --wfail TopologyByExample.Wip.ScottTailModel \
-  TopologyByExample.Wip.ScottCompactAntichains
-lake lint -- --no-build TopologyByExample.Wip.ScottLowerBounds \
-  TopologyByExample.Wip.ScottPrincipalIdeals \
-  TopologyByExample.Wip.ScottUniversalSequence TopologyByExample.Wip.Scott6120 \
-  TopologyByExample.Wip.ScottTailModel TopologyByExample.Wip.ScottCompactAntichains
+  TopologyByExample.Wip.ScottPowerAntichains TopologyByExample.Wip.ScottAntichainObstruction
+for module in ScottLowerBounds ScottPrincipalIdeals ScottUniversalSequence \
+  Scott6120 ScottTailModel ScottCompactAntichains ScottPowerAntichains \
+  ScottAntichainTests ScottAntichainLayers ScottAntichainObstruction
+do
+  lake lint -- --no-build "TopologyByExample.Wip.$module" || exit 1
+done
 ```
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

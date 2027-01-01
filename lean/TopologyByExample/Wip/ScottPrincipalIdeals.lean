@@ -77,11 +77,12 @@ private theorem combine (c : ℕ → X) (hc : ∀ i, CountableTests (c i)) :
   have ht (j) : y ∈ U i j → z ∈ U i j := eq i j ▸ h (Nat.pairEquiv (i, j))
   exact hs i y z (by by_contra hy; exact ht 0 hy hz) hz (fun j ↦ ht (j + 1))
 
-/-- The rank induction needs only downward closure of the pool. -/
+/-- The rank induction needs only downward closure of the pool. Points
+selected in layer `i` may start covering at a fixed later layer `i + offset`. -/
 private theorem ranks [ScottTopologySpace X] (c : ℕ → X) (K M : ℕ → Set X)
     (hk : ∀ i, IsCompact (K i)) (ht : ∀ i, K (i + 1) ⊆ interior (K i))
     (hm : ∀ i, (M i).Nonempty) (hsub : ∀ i, M i ⊆ K i ∩ pool c)
-    (hmin : ∀ i, ∀ x ∈ K i ∩ pool c, ∃ y ∈ M i, SpecLE y x)
+    (offset : ℕ) (hmin : ∀ i, ∀ x ∈ K (i + offset) ∩ pool c, ∃ y ∈ M i, SpecLE y x)
     (α : OmegaOne) : ∀ i, (M i ∩ survivors M α).Nonempty := by
   have anti : Antitone K := antitone_nat_of_succ_le fun i ↦ (ht i).trans interior_subset
   induction α using WellFoundedLT.induction with
@@ -95,8 +96,9 @@ private theorem ranks [ScottTopologySpace X] (c : ℕ → X) (K M : ℕ → Set 
     let r (n : ℕ) := (Finset.Iic n).sup (OmegaOne.enumIio α)
     have hr (n : ℕ) : r n < α :=
       (Finset.sup_lt_iff (bot_lt_of_lt hne.choose_spec)).mpr fun k _ ↦ OmegaOne.enumIio_lt hne k
-    choose a ha using fun n ↦ ih (r n) (hr n) (i + 1 + n)
-    obtain ⟨d, hd, hda⟩ := SecondScott.lower_bound (hk (i + 1)) isOpen_interior (ht i) a
+    choose a ha using fun n ↦ ih (r n) (hr n) (i + offset + 1 + n)
+    obtain ⟨d, hd, hda⟩ := SecondScott.lower_bound (hk (i + offset + 1)) isOpen_interior
+      (ht (i + offset)) a
       (fun n ↦ anti (Nat.le_add_right _ _) (hsub _ (ha n).1).1)
     obtain ⟨k, -, hdk⟩ := hda 0
     obtain ⟨j, hj⟩ := (hsub _ (ha k).1).2
@@ -108,7 +110,7 @@ private theorem ranks [ScottTopologySpace X] (c : ℕ → X) (K M : ℕ → Set 
     obtain ⟨k, hk, hdk⟩ := hda (max n l)
     have hle : β ≤ r k := hl ▸ Finset.le_sup (f := OmegaOne.enumIio α)
       (Finset.mem_Iic.mpr (le_trans (le_max_right _ _) hk))
-    exact ⟨i + 1 + k, by omega, a k, ⟨(ha k).1, survivors_antitone M hle (ha k).2⟩,
+    exact ⟨i + offset + 1 + k, by omega, a k, ⟨(ha k).1, survivors_antitone M hle (ha k).2⟩,
       hxd.trans hdk⟩
 
 private theorem limit_chain (c : ℕ → X) (hc : ∀ i, CountableTests (c i))
@@ -204,7 +206,7 @@ theorem nested_intersection (ha : IsClosed A) (K : ℕ → Set X)
   have hne (i : ℕ) : (M i).Nonempty := by
     obtain ⟨y, hy, -⟩ := hm i (c i) ⟨(hc i).2, i, specLE_refl _⟩
     exact ⟨y, hy⟩
-  have h0 (α) := ranks c K M hk ht hne (fun _ _ h ↦ h.1) hm α 0
+  have h0 (α) := ranks c K M hk ht hne (fun _ _ h ↦ h.1) 0 hm α 0
   obtain ⟨z, hz, hs⟩ := limit_chain c htest K M hk (fun _ _ h ↦ h) h0
   have hle (i j : ℕ) (hij : i ≤ j) : SpecLE (z i) (z j) := by
     induction hij with
