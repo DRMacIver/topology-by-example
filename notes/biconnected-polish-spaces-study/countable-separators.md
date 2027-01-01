@@ -1,5 +1,11 @@
 # A counterexample to countable separator splitting
 
+Let $X$ be a Polish space with $X\setminus F$ connected for every finite
+$F\subseteq X$, and let $D\subseteq X$ be countable. By the *countable
+separator conjecture* we mean the statement that every such $D$ has a
+partition into two sets $A,B$ with $X\setminus A$ and $X\setminus B$ both
+connected. We first considered it under $\mathrm{MA}_{\aleph_1}$.
+
 **The countable separator conjecture is false in ZFC.** There is a
 locally compact Polish space $X$ and a countable closed discrete set
 $D\subset X$ such that
@@ -9,12 +15,12 @@ $D\subset X$ such that
 * For every partition $D=A\sqcup B$, at least one of $X\setminus A$
   and $X\setminus B$ is disconnected.
 
-In particular $\mathrm{MA}_{\aleph_1}$ cannot imply the proposed
-splitting theorem. The Lean statement is
+In particular $\mathrm{MA}_{\aleph_1}$ does not help. The Lean statement is
 `AlternatingRows.counterexample` in [Counterexample.lean][Counterexample],
 using `CanSplit` from [Reduction.lean][Reduction]. The example contains
-two disjoint nondegenerate connected sets, so the [question about
-biconnected Polish spaces](descriptive-complexity.md) remains open.
+two disjoint nondegenerate connected sets, so it does not answer the
+[question about biconnected Polish spaces](descriptive-complexity.md),
+which remains open in ZFC.
 
 **The failure occurs at Borel level two.** In every embedding into a
 compact metrizable space, the image of $X$ is $G_\delta$ by Polishness
@@ -37,6 +43,7 @@ values back and forth along that row, keeping every other row constant.
 The trick is that **only the positive even positions converge to the
 target of a row**. A single switch eventually gives the target value.
 Alternation also gives the target value at every positive even position.
+Requiring the odd positions to converge too would forbid alternation.
 We still have to ensure that a finite deletion cannot produce any
 nonconstant assignment. For this we give every pair of vertices of
 the same group infinitely many rows joining them.

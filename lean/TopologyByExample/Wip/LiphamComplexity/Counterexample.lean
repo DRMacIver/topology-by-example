@@ -132,7 +132,7 @@ theorem cut {A : Set Example} (ha : A ⊆ range mark)
     · exact hc e he
     · exact (he rfl).elim
 
-/-- No partition of the marked set works. -/
+/-- No partition of the marked set into two parts works. -/
 theorem no_split : ¬CanSplit (range mark) := by
   classical
   rintro ⟨A, B, -, h, ha, hb⟩
