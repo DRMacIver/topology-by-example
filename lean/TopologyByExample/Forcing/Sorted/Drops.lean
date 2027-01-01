@@ -77,13 +77,13 @@ def Local (S δ u t : ZFSet.{u}) : Prop :=
 theorem definable_same {M : Set ZFSet.{u}} [TransitiveModel M] (hS : S ∈ M) :
     Definable3 M (Same S) := by
   unfold Same
-  tvdef
+  zfdef
 
 theorem definable_agree {M : Set ZFSet.{u}} [TransitiveModel M] (hS : S ∈ M) :
     Definable3 M (Agree S) := by
   have h := definable_same (M := M) hS
   unfold Agree
-  tvdef [h]
+  zfdef [h]
 
 /-- The pressing-down lemma for two regressive functions. -/
 theorem press_pair {M : Set ZFSet.{u}} [TransitiveModel M] {B : ZFSet.{u}}
@@ -91,11 +91,11 @@ theorem press_pair {M : Set ZFSet.{u}} [TransitiveModel M] {B : ZFSet.{u}}
     (hΦ : Definable3 M Φ) (h : ∀ u ∈ B, ∃ q ∈ u, ∃ t ∈ u, Φ q t u) :
     ∃ q ∈ aleph1In M, ∃ t ∈ aleph1In M,
       IsStationaryIn M (ZFSet.sep (fun u ↦ q ∈ u ∧ Φ q t u) B) := by
-  obtain ⟨q, hq, hs⟩ := hB.press hBM (R := fun q u ↦ q ∈ u ∧ ∃ t ∈ u, Φ q t u) (by tvdef [hΦ])
+  obtain ⟨q, hq, hs⟩ := hB.press hBM (R := fun q u ↦ q ∈ u ∧ ∃ t ∈ u, Φ q t u) (by zfdef [hΦ])
     fun u hu ↦ let ⟨q, hq, h'⟩ := h u hu; ⟨q, hq, hq, h'⟩
   have hqM := TransitiveModel.trans (aleph1In_mem (M := M)) hq
-  obtain ⟨t, ht, hs'⟩ := hs.press (sep_mem_of_definable (by tvdef [hΦ]) hBM)
-    (R := fun t u ↦ q ∈ u ∧ Φ q t u) (by tvdef [hΦ]) fun u hu ↦ by
+  obtain ⟨t, ht, hs'⟩ := hs.press (sep_mem_of_definable (by zfdef [hΦ]) hBM)
+    (R := fun t u ↦ q ∈ u ∧ Φ q t u) (by zfdef [hΦ]) fun u hu ↦ by
       obtain ⟨-, hqu, t, ht, h'⟩ := ZFSet.mem_sep.mp hu
       exact ⟨t, ht, hqu, h'⟩
   refine ⟨q, hq, t, ht, hs'.mono (fun u hu ↦ ?_) fun u hu ↦ hB.1 (ZFSet.mem_sep.mp hu).1⟩
@@ -125,7 +125,7 @@ theorem exists_drop_base (hX : IsGenExt N N' P R H) (hS : S ∈ N) (hE : E ∈ N
   have hsa := definable_same (M := N) hS
   have hV : Definable1 N (DropViolation N S E δ Y) := by
     unfold DropViolation
-    tvdef [hag, hsa]
+    zfdef [hag, hsa]
   refine hX.exists_avoiding hV fun p hp h ↦ ?_
   obtain ⟨w, hw, s, hs, u, hu, t, ht, h₁, h₂, h₃, q, hq, h₄, h₅, h₆, h₇⟩ := h
   exact h₇ (hFE w s u t ((hT.mem_iff _ (ZFSet.pair_mem_prod.mpr ⟨hw, hs⟩)).mpr ⟨p, hp, h₁⟩)
@@ -160,7 +160,7 @@ theorem drops_of_linked (hX : IsGenExt N N' P R H) (hN : N ⊆ T) (h1T : aleph1I
   generalize A ∩ C = A' at hA's hA' hA'A hA'C
   let F₀ := ZFSet.pairSep (fun u t ↦ u ∈ C ∧ ∃ p ∈ P, Gd u p ∧
     ZFSet.pair p (ZFSet.pair u t) ∈ Y) (aleph1In N) (aleph1In N)
-  have hF₀ : F₀ ∈ N := pairSep_mem (by tvdef [hGd]) hO hO
+  have hF₀ : F₀ ∈ N := pairSep_mem (by zfdef [hGd]) hO hO
   have hFm {u t : ZFSet.{u}} := pair_mem_pairSep (a := u) (b := t) (A := aleph1In N)
     (B := aleph1In N) (R := fun u t ↦ u ∈ C ∧ ∃ p ∈ P, Gd u p ∧
       ZFSet.pair p (ZFSet.pair u t) ∈ Y)
@@ -177,10 +177,10 @@ theorem drops_of_linked (hX : IsGenExt N N' P R H) (hN : N ⊆ T) (h1T : aleph1I
   have hF₀T := hN hF₀
   have hFew : Definable2 N Few ∧ Definable2 N Few' := by
     unfold Few Few'
-    constructor <;> tvdef [hag, hsa]
+    constructor <;> zfdef [hag, hsa]
   have hFewT : Definable2 T Few ∧ Definable2 T Few' := by
     unfold Few Few'
-    constructor <;> tvdef [hagT, hsaT]
+    constructor <;> zfdef [hagT, hsaT]
   obtain ⟨hFew, hFew'⟩ := hFew
   obtain ⟨hFewT, hFewT'⟩ := hFewT
   have hcong {q t t' : ZFSet.{u}} (h₁ : Agree S q t t') (h₂ : Same S q t t') :
@@ -190,7 +190,7 @@ theorem drops_of_linked (hX : IsGenExt N N' P R H) (hN : N ⊆ T) (h1T : aleph1I
         h w hw s hs hws hq ⟨h'.1.trans h₁, fun h'' ↦ h'.2 (h''.trans h₂.symm)⟩⟩⟩
   let F' := ZFSet.pairSep (fun u t ↦ ZFSet.pair u t ∈ F₀ ∧ ∀ q ∈ u, q ∈ δ → ¬ Few q t ∧
     (ZFSet.pair q t ∉ E → Few' q t)) (aleph1In N) (aleph1In N)
-  have hF' : F' ∈ N := pairSep_mem (by tvdef [hFew, hFew']) hO hO
+  have hF' : F' ∈ N := pairSep_mem (by zfdef [hFew, hFew']) hO hO
   have hFm' {u t : ZFSet.{u}} := pair_mem_pairSep (a := u) (b := t) (A := aleph1In N)
     (B := aleph1In N) (R := fun u t ↦ ZFSet.pair u t ∈ F₀ ∧ ∀ q ∈ u, q ∈ δ → ¬ Few q t ∧
       (ZFSet.pair q t ∉ E → Few' q t))
@@ -206,12 +206,12 @@ theorem drops_of_linked (hX : IsGenExt N N' P R H) (hN : N ⊆ T) (h1T : aleph1I
   let B₂ := ZFSet.sep (fun u ↦ ∃ t ∈ aleph1In N, ZFSet.pair u t ∈ f ∧ ZFSet.pair u t ∈ F₀ ∧
     ∃ q ∈ u, ∃ t' ∈ u, q ∈ δ ∧ Agree S q t t' ∧ Same S q t t' ∧ ZFSet.pair q t ∉ E ∧
       ¬ Few' q t) A'
-  have hB₁ : B₁ ∈ T := sep_mem_of_definable (by tvdef [hFewT, hagT, hsaT]) hA'
-  have hB₂ : B₂ ∈ T := sep_mem_of_definable (by tvdef [hFewT', hagT, hsaT]) hA'
+  have hB₁ : B₁ ∈ T := sep_mem_of_definable (by zfdef [hFewT, hagT, hsaT]) hA'
+  have hB₂ : B₂ ∈ T := sep_mem_of_definable (by zfdef [hFewT', hagT, hsaT]) hA'
   have hs₁ : ¬ IsStationaryIn T B₁ := fun hs ↦ by
     obtain ⟨q, hq, t', ht', hs⟩ := press_pair hs hB₁ (Φ := fun q t' u ↦ ∃ t ∈ aleph1In N,
       ZFSet.pair u t ∈ F₀ ∧ Agree S q t t' ∧ Same S q t t' ∧ Few q t)
-        (by tvdef [hFewT, hagT, hsaT]) fun u hu ↦ by
+        (by zfdef [hFewT, hagT, hsaT]) fun u hu ↦ by
           obtain ⟨-, t, ht, -, h₁, q, hq, t', ht', h₂⟩ := ZFSet.mem_sep.mp hu
           exact ⟨q, hq, t', ht', t, ht, h₁, h₂⟩
     obtain ⟨u₀, hu₀, -⟩ := hs.2 _ (isClubIn_above zero_mem_aleph1).1
@@ -225,7 +225,7 @@ theorem drops_of_linked (hX : IsGenExt N N' P R H) (hN : N ⊆ T) (h1T : aleph1I
   have hs₂ : ¬ IsStationaryIn T B₂ := fun hs ↦ by
     obtain ⟨q, hq, t', ht', hs⟩ := press_pair hs hB₂ (Φ := fun q t' u ↦ ∃ t ∈ aleph1In N,
       ZFSet.pair u t ∈ F₀ ∧ q ∈ δ ∧ Agree S q t t' ∧ Same S q t t' ∧ ZFSet.pair q t ∉ E ∧
-        ¬ Few' q t) (by tvdef [hFewT', hagT, hsaT]) fun u hu ↦ by
+        ¬ Few' q t) (by zfdef [hFewT', hagT, hsaT]) fun u hu ↦ by
           obtain ⟨-, t, ht, -, h₁, q, hq, t', ht', h₂⟩ := ZFSet.mem_sep.mp hu
           exact ⟨q, hq, t', ht', t, ht, h₁, h₂⟩
     rw [h1T] at hq ht'
@@ -240,9 +240,9 @@ theorem drops_of_linked (hX : IsGenExt N N' P R H) (hN : N ⊆ T) (h1T : aleph1I
       ZFSet.pair p (ZFSet.pair v s) ∈ Y ∧ Agree S q s t' ∧ ¬ Same S q s t'
     have hΨ : Definable2 N Ψ := by
       unfold Ψ
-      tvdef [hGd, hag, hsa]
+      zfdef [hGd, hag, hsa]
     let I := ZFSet.sep (fun v ↦ ∃ p ∈ P, Ψ v p) (aleph1In N)
-    have hI : I ∈ N := sep_mem_of_definable (by tvdef [hΨ]) hO
+    have hI : I ∈ N := sep_mem_of_definable (by zfdef [hΨ]) hO
     obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable hI hP hΨ fun v hv ↦
       (ZFSet.mem_sep.mp hv).2
     obtain ⟨m, v, β, hβ, -, hvI, hlink⟩ := hL.link I hI ZFSet.sep_subset (fun β hβ ↦ by
@@ -308,7 +308,7 @@ theorem reflect_drops (h : IsSorted N P R C Cl Bd) (hX : IsGenExt N N' P R H) (h
   have hp₀T := hN (trans hP hp₀P)
   obtain ⟨ξ, hξ, A', hA', hA'A, -, hA's, hsort⟩ := h.press hX hNT h1T hH hA hAs
     (Φ := fun p u ↦ ZFSet.pair p p₀ ∈ R ∧ ∃ t ∈ aleph1In N, ZFSet.pair u t ∈ f ∧
-      ZFSet.pair p (ZFSet.pair u t) ∈ Y) (by tvdef) fun u huA ↦ by
+      ZFSet.pair p (ZFSet.pair u t) ∈ Y) (by zfdef) fun u huA ↦ by
       obtain ⟨t, h₁, h₂⟩ := hFA u huA
       obtain ⟨p₁, hp₁, h₃⟩ := (hT.mem_iff _ (hFs h₁)).mp h₁
       obtain ⟨p, hp, h₇, h₈⟩ := hX.directed p₁ hp₁ p₀ hp₀

@@ -4236,6 +4236,8 @@ For the [density of finite-support iterations](TopologyByExample/Forcing/Iterati
 see the [successor and limit arguments](../notes/forcing/boolean/rodrigues.md#how-large-a-dense-presentation-is-needed).
 The [bookkeeping arguments](../notes/forcing/boolean/rodrigues.md#passing-a-family-to-a-later-step)
 distinguish a stage chosen after fixing the generic from a single slot for a family of names.
+The [guide to shared proofs](../notes/forcing/library-follow-ups.md) covers the common forcing formula,
+the random iteration, fusion at limits and countable closure.
 The [constructor search](../notes/forcing/boolean/search.md) finds a path from specified ground hypotheses
 to an exact or partial profile. Each path comes with a proof that the constructions compose.
 [Another page](TopologyByExample/Forcing/MODELS.md) lists the models which are built with it, among them the Miller,

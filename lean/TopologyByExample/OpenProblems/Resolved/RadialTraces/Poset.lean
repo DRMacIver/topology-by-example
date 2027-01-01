@@ -42,18 +42,19 @@ theorem delta_sparse (p w O B φ : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u}
 
 /-- The assignments for the family coded by the sections of `B`. -/
 @[expose] noncomputable def blocks (N : Set ZFSet.{u}) [TransitiveModel N] (O B : ZFSet.{u}) :=
-  ZFSet.sep (Sparse FS ZFSet.omega O B) (powersetIn N (ZFSet.prod FS ZFSet.omega))
+  ZFSet.sep (Sparse natSeqs ZFSet.omega O B) (powersetIn N (ZFSet.prod natSeqs ZFSet.omega))
 
 /-- The assignments form a set of the model. -/
 theorem blocks_mem (hO : O ∈ N) (hB : B ∈ N) : blocks N O B ∈ N :=
   sep_mem_of_definable (((delta_sparse 1 2 3 4 0).toDefinable1 (M := N)
-    [FS, ZFSet.omega, O, B] (by simp [FS_mem, omega_mem, hO, hB])).of_iff fun _ _ ↦ Iff.rfl)
-      (powersetIn_mem (prod_mem FS_mem omega_mem))
+    [natSeqs, ZFSet.omega, O, B]
+      (by simp [natSeqs_mem, omega_mem, hO, hB])).of_iff fun _ _ ↦ Iff.rfl)
+      (powersetIn_mem (prod_mem natSeqs_mem omega_mem))
 
 /-- Membership in the set of assignments. -/
-theorem mem_blocks : φ ∈ blocks N O B ↔ φ ∈ N ∧ φ ⊆ ZFSet.prod FS ZFSet.omega ∧
-    ∀ t ∈ FS.{u}, ∀ i ∈ O, ¬ Often fun k ↦ ZFSet.pair i k ∈ B ∧ ZFSet.pair t k ∈ φ := by
-  rw [blocks, ZFSet.mem_sep, mem_powersetIn (prod_mem FS_mem omega_mem), and_assoc]
+theorem mem_blocks : φ ∈ blocks N O B ↔ φ ∈ N ∧ φ ⊆ ZFSet.prod natSeqs ZFSet.omega ∧
+    ∀ t ∈ natSeqs.{u}, ∀ i ∈ O, ¬ Often fun k ↦ ZFSet.pair i k ∈ B ∧ ZFSet.pair t k ∈ φ := by
+  rw [blocks, ZFSet.mem_sep, mem_powersetIn (prod_mem natSeqs_mem omega_mem), and_assoc]
   rfl
 
 /-- The empty assignment is allowed. -/

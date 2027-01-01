@@ -58,7 +58,7 @@ private theorem upper (K : Set ZFSet.{u}) (hk : K.Finite) :
   | @insert z K _ _ ih =>
     obtain ⟨m, hm, hh⟩ := ih
     by_cases hz : (unpack z).2 ∈ ZFSet.omega
-    · refine ⟨_, Hechler.omega_union hz hm, ?_⟩
+    · refine ⟨_, union_mem_omega hz hm, ?_⟩
       rintro _ (rfl | ha) hr _ hy
       · exact ZFSet.mem_union.mpr (.inl hy)
       · exact ZFSet.mem_union.mpr (.inr (hh _ ha hr hy))

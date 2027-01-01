@@ -81,7 +81,7 @@ theorem term_tc {t : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet
 theorem pf_isCardinalIn (a : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ IsCardinalIn T (ρ a)) := by
   refine ((PureDelta0.isOrdinal a).toPureFormula.and
-    (PureFormula.ball a (pf_hasInjectionIn (a + 1) 0).not)).of_iff fun _ _ _ _ ↦ ?_
+    (PureFormula.ball a (PureFormula.hasInjectionIn (a + 1) 0).not)).of_iff fun _ _ _ _ ↦ ?_
   simp only [envCons_zero, envCons_succ, IsCardinalIn]
 
 /-- `ZFSet.IsOrdinal (ρ a) ∧ ZFSet.omega ⊆ ρ a` is `PureDelta0`. -/
@@ -135,7 +135,7 @@ theorem pf_isRegularCardinalIn (a : ℕ) :
 @[zf_formula]
 theorem u_isRegularCardinalIn :
     Uniform.{u} fun V _ ρ ↦ IsRegularCardinalIn V (ρ 0) :=
-  (pureFormula_toUniform (pf_isRegularCardinalIn 0)).of_iff fun _ _ _ _ ↦ Iff.rfl
+  (TreePoset.Uniform.of_pure (pf_isRegularCardinalIn 0)).of_iff fun _ _ _ _ ↦ Iff.rfl
 
 /-- `ρ 0 = cardIn V (ρ 1)` is `Uniform`. -/
 @[zf_formula]
@@ -293,10 +293,6 @@ theorem term_heredCardLtIn
 
 /-! ### 4. Relational forcing predicates and `DefinablePred` wrappers -/
 
-/-- Relational form of `ForcingPoset.IsDense`: every `p ∈ P` has an extension `q ∈ D`. -/
-def IsDenseRel (P le D : ZFSet.{u}) : Prop :=
-  ∀ p ∈ P, ∃ q ∈ D, ZFSet.pair q p ∈ le
-
 /-- Relational form of `ForcingPoset.IsAntichain`: `A ⊆ P` with pairwise incompatible elements. -/
 def IsAntichainRel (P le A : ZFSet.{u}) : Prop :=
   A ⊆ P ∧ ∀ p ∈ A, ∀ q ∈ A, p ≠ q →
@@ -386,7 +382,7 @@ theorem u_hasCCCRel :
   have h : Uniform.{u} fun V _ ρ ↦
       ∀ A ∈ V, IsAntichainRel (ρ 0) (ρ 1) A → IsCountableIn V A :=
     all (imp (app₃ u_isAntichainRel (.var 1) (.var 2) (.var 0))
-      (app₁ u_isCountableIn (.var 0)))
+      (app₁ TreePoset.uniform_countable (.var 0)))
   exact h.of_iff fun _ _ _ _ ↦ Iff.rfl
 
 /-- `IsNameSet (ρ p) (ρ s)` is `PureDelta0`. -/

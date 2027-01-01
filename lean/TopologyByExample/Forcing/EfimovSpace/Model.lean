@@ -48,7 +48,7 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N]
 theorem mem_row : a ∈ row N Z x ↔ a ∈ aleph1In N ∧ ZFSet.pair x a ∈ Z := ZFSet.mem_sep
 
 theorem row_mem (hZ : Z ∈ N) (hx : x ∈ N) : row N Z x ∈ N :=
-  sep_mem_of_definable (by tvdef) aleph1In_mem
+  sep_mem_of_definable (by zfdef) aleph1In_mem
 
 theorem rowCut_iff (ha : a ∈ aleph1In N) : RowCut Z x a s ↔ s = row N Z x ∩ a := by
   constructor
@@ -151,7 +151,7 @@ private theorem exists_family (hA : A ∈ N) (hZ : Z ∈ N) (hf : f ∈ N)
     refine pairSep_mem (P := R) ?_ hA (prod_mem hP hO)
     unfold R RowCut
     generalize powersetIn N (aleph1In N) = P, aleph1In N = O at *
-    tvdef
+    zfdef
   have hm (x s a : ZFSet.{u}) : Member (ZFSet.pairSep R A B) x s a ↔ x ∈ A ∧
       a ∈ aleph1In N ∧ ZFSet.pair x a ∈ f ∧ s = row N Z x ∩ a := by
     refine pair_mem_pairSep.trans ⟨?_, ?_⟩
@@ -201,7 +201,7 @@ variable (hG : IsGeneric (B.poset B.index_top) G)
 theorem stages_mem : stages hG ∈ St hG B.index_top :=
   pairSep_mem (P := fun s ρ ↦ HasLevel hG ρ s) (by
       have h := definable_hasLevel hG
-      tvdef [h])
+      zfdef [h])
     (powersetIn_mem aleph1In_mem) (ground_subset hG B.index_top aleph2In_mem)
 
 private theorem mem_stages {s ρ : ZFSet.{u}} : ZFSet.pair s ρ ∈ stages hG ↔
@@ -334,7 +334,7 @@ theorem exists_places {N : Set ZFSet.{u}} [TransitiveModel N] {j : ZFSet.{u}} (h
   have hR : ZFSet.pairSep R ZFSet.omega (aleph1In N) ∈ N := by
     refine pairSep_mem (P := R) ?_ omega_mem aleph1In_mem
     unfold R SameAt
-    tvdef
+    zfdef
   refine ⟨_, hR, fun n hn ↦ ?_⟩
   obtain ⟨d, ⟨hd, hd'⟩, hmin⟩ := ZFSet.mem_wf.has_min {ξ | ξ ∈ aleph1In N ∧ ¬ SameAt Z Y j n ξ}
     (h n hn)

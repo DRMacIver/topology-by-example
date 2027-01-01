@@ -42,7 +42,7 @@ theorem test_def {a b c d : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ha : DefTerm V a
 theorem uniform_forced : Uniform.{u} fun V _ ρ ↦
     R.Forced V (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) (ρ 6) := by
   refine R.uniform.forced_terms (.var 0) (.var 1) (.var 2)
-    (e := fun _ _ ρ ↦ env (ρ 3) (ρ 4) (ρ 5) (ρ 6)) ?_
+    (e := fun _ _ ρ ↦ env4 (ρ 3) (ρ 4) (ρ 5) (ρ 6)) ?_
   rintro (_ | _ | _ | _)
   exacts [.var 3, .var 4, .var 5, .var 6]
 

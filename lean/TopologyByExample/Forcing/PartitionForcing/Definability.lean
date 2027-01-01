@@ -20,6 +20,8 @@ and the tactic `zfdef` uses this to derive definability from the shape of a form
 
 This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
 working under the direction of David R. MacIver.
+The extension for hints with coded arguments was added by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public section
@@ -378,6 +380,13 @@ end ZFDef
 
 end
 
+/-- Extra uses of a supplied definability lemma, extended by modules with additional kinds
+of variables. Ordinary applications to set terms are handled directly by `zfdef`. -/
+syntax (name := zfdefHint) "zfdef_hint " term : tactic
+
+macro_rules
+| `(tactic| zfdef_hint $_) => `(tactic| fail)
+
 /-- Derive definability over a transitive model from the shape of a formula. The optional list
 gives definability results for the relations occurring in it. -/
 syntax "zfdef" ("[" term,* "]")? : tactic
@@ -393,7 +402,8 @@ macro_rules
     | with_reducible apply Definable2.app $h
     | with_reducible apply Definable3.app $h
     | with_reducible apply DefTerm.app1 $h
-    | with_reducible apply DefTerm.app2 $h)
+    | with_reducible apply DefTerm.app2 $h
+    | zfdef_hint $h)
   let user ← alts.foldrM (init := ← `(tactic| fail)) fun a b ↦
     `(tactic| first | ($a:tactic) | ($b:tactic))
   let step ← `(tactic| ((try beta_reduce); first

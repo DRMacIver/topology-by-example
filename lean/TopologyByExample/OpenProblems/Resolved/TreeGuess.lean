@@ -145,8 +145,8 @@ theorem gen_guess {hκ : κ ∈ M} {h0 : ∅ ∈ κ} {G : Set ZFSet.{u}} {E d : 
       exact (apply_eq_of_mem hfn hw).symm ▸ hu
     · exact fun hu ↦ ⟨_, TransitiveModel.trans (antichainsIn_mem _) (apply_mem_codomain hff hx),
         pair_apply_mem hfn ((dom_eq_of_isFunc hff).symm ▸ hx), hu⟩
-  obtain ⟨r, hr, A, -, δ, -, s, -, rfl, hdec⟩ := CohenSymmetry.meets_of_cofinal hG
-    (Q := fun r ↦ ∃ A ∈ M, ∃ δ ∈ M, ∃ s ∈ M, r = ZFSet.pair (ZFSet.pair A δ) s ∧
+  obtain ⟨r, hr, A, -, δ, -, s, -, rfl, hdec⟩ := hG.meets_of_refinements
+    (F := fun r ↦ ∃ A ∈ M, ∃ δ ∈ M, ∃ s ∈ M, r = ZFSet.pair (ZFSet.pair A δ) s ∧
       ∀ a ∈ A, Dec (treePoset M κ hκ h0) F r a)
     (by zfdef [hD]) fun q hq ↦ by
       obtain ⟨A, δ, s, hc, hle, h⟩ := exists_closed hκ h0 hF (hG.subset hq)

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FSRandom.Coordinate
 public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.RandomEscape.Evaluation
 public import TopologyByExample.Forcing.RandomEscape.Requirements

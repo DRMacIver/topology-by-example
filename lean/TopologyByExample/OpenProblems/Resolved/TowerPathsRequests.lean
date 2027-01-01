@@ -94,7 +94,7 @@ private theorem cutoff {i : ZFSet.{u}} (h : Compatible K X Y) (hi : i ∈ X)
       obtain ⟨y, hy, k, -, rfl⟩ := ZFSet.mem_prod.mp (hs z (Set.mem_insert _ _))
       obtain ⟨b, hb, h₁⟩ := h i hi y hy
       obtain ⟨c, hc, h₂⟩ := ih fun z hz ↦ hs z (Set.mem_insert_of_mem _ hz)
-      refine ⟨_, omega_union hb hc, fun y' k' hk' j hj hj' ↦ ?_⟩
+      refine ⟨_, union_mem_omega hb hc, fun y' k' hk' j hj hj' ↦ ?_⟩
       rcases Set.mem_insert_iff.mp hk' with he | ht
       · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
         exact ZFSet.mem_union.mpr (.inl (h₁ j hj hj'))

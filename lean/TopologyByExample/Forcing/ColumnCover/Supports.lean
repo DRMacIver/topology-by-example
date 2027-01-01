@@ -76,18 +76,18 @@ theorem ReflectsColumns.of_supports (hW : W ∈ N) (hα : α ∈ aleph1In N')
   have hO := aleph1In_mem (M := N)
   let A := ZFSet.sep (fun γ ↦ ∃ p ∈ P, ZFSet.pair p γ ∈ Y ∧ ∀ η ∈ γ, ZFSet.pair p η ∉ σ)
     (aleph1In N)
-  have hA : A ∈ N := sep_mem_of_definable (by tvdef) hO
+  have hA : A ∈ N := sep_mem_of_definable (by zfdef) hO
   have hA' := hN hA
   have hW' := hN hW
   obtain ⟨ξ, hξ, hξb⟩ := exists_countable_bound (trans aleph1In_mem hα)
     (isCountableIn_of_mem_aleph1In hα) (R := fun d β ↦ MeetsColumn W d S ∨
-      ∀ γ ∈ A, β ∈ γ → ZFSet.pair d γ ∉ W) (by unfold MeetsColumn; tvdef) fun d hd ↦ by
+      ∀ γ ∈ A, β ∈ γ → ZFSet.pair d γ ∉ W) (by unfold MeetsColumn; zfdef) fun d hd ↦ by
       by_cases hh : MeetsColumn W d S
       · exact ⟨_, zero_mem_aleph1, .inl hh⟩
       have hdO : d ∈ aleph1In N := h1 ▸ mem_aleph1_trans hd hα
       have hdN := trans hO hdO
       obtain ⟨p, hp, hp₀⟩ := hX.exists_avoiding
-        (Φ := fun p ↦ ∃ γ ∈ aleph1In N, ZFSet.pair d γ ∈ W ∧ ZFSet.pair p γ ∈ Y) (by tvdef)
+        (Φ := fun p ↦ ∃ γ ∈ aleph1In N, ZFSet.pair d γ ∈ W ∧ ZFSet.pair p γ ∈ Y) (by zfdef)
         fun p hp ⟨γ, hγ, hdγ, hpγ⟩ ↦ hh ⟨γ, (hT.mem_iff γ hγ).mpr ⟨p, hp, hpγ⟩, hdγ⟩
       have hpP := hX.subset p hp
       obtain ⟨β, hβ, hpβ⟩ := hs.exists_bound hpP
@@ -98,7 +98,7 @@ theorem ReflectsColumns.of_supports (hW : W ∈ N) (hα : α ∈ aleph1In N')
       exact hp₀ r hr hrp ⟨γ, hγ, hdγ, hT.mono q hq r hr γ hrq hqγ⟩
   rw [h1] at hξ
   have hξN := trans hO hξ
-  refine ⟨_, sep_mem_of_definable (by tvdef) hA, hst.above hξ, fun d hd ⟨γ, hγ, hdγ⟩ ↦ ?_⟩
+  refine ⟨_, sep_mem_of_definable (by zfdef) hA, hst.above hξ, fun d hd ⟨γ, hγ, hdγ⟩ ↦ ?_⟩
   obtain ⟨hγ, hξγ⟩ := ZFSet.mem_sep.mp hγ
   obtain ⟨β, hβ, hh⟩ := hξb d hd
   exact hh.resolve_right fun h ↦ h γ hγ (mem_aleph1In_trans (hst.1 hγ) hβ hξγ) hdγ
@@ -110,7 +110,7 @@ theorem ColumnCover.cohen (hc : ColumnCover N W) (hW : W ∈ N) (hb : BoundedMis
   intro S hS hSs
   obtain ⟨Y, hY, hT⟩ := hX.exists_table hS
   have hYN := hX.subset_model hY
-  obtain ⟨r, hr, hs⟩ := hX.exists_root hH (Φ := fun p γ ↦ ZFSet.pair p γ ∈ Y) (by tvdef) hS hSs
+  obtain ⟨r, hr, hs⟩ := hX.exists_root hH (Φ := fun p γ ↦ ZFSet.pair p γ ∈ Y) (by zfdef) hS hSs
     fun γ hγ ↦ (hT.mem_iff γ (hX.aleph1_eq ▸ hSs.1 hγ)).mp hγ
   obtain ⟨α, hα, hm⟩ := hb S hS hSs
   exact (ReflectsColumns.of_supports hW hα (hX.below hr)
@@ -133,7 +133,7 @@ theorem ReflectsColumns.limit [Book.Ccc B] (hα : α ∈ aleph2In M.carrier)
   have hE' := ground_subset hG hα' hE
   have h1 := aleph1_st hG hα'
   obtain ⟨ξ, hξ, hζξ, hs⟩ := exists_reflect hG hα hl hζ hiM hif hii
-    (Φ := fun p γ ↦ ZFSet.pair p γ ∈ E) (by tvdef) hS hSs fun γ hγ ↦
+    (Φ := fun p γ ↦ ZFSet.pair p γ ∈ E) (by zfdef) hS hSs fun γ hγ ↦
       ((hT ∅).mem_iff γ (h1 ▸ hSs.1 hγ)).mp hγ
   have hξ' := B.index_of_mem hα' hξ
   have hsub := B.subset_of_mem hα' hξ

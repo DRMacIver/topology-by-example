@@ -87,7 +87,7 @@ private theorem descend (hα : α ∈ N ∩ aleph1In V) (ht : t ∈ T)
       (fun _ _ ↦ Iff.rfl)
     obtain ⟨a, ha, hh'⟩ := hit W hwN ZFSet.sep_subset (by
       intro m hm
-      obtain ⟨k, hk, hl, v, hv', he, c, hc, hbc, hnew, hr'⟩ := hs _ (omega_union hn hm)
+      obtain ⟨k, hk, hl, v, hv', he, c, hc, hbc, hnew, hr'⟩ := hs _ (union_mem_omega hn hm)
       refine ⟨c \ b, ZFSet.mem_sep.mpr ⟨h.subset hc (fun _ hx ↦ (ZFSet.mem_sdiff.mp hx).1),
         k, hk, mem_of_subset_of_mem hn hk (fun _ hx ↦ ZFSet.mem_union.mpr (.inl hx)) hl,
         v, hv', he, c, hc, hbc, fun _ hx ↦ (ZFSet.mem_sdiff.mp hx).1,

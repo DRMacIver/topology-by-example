@@ -36,7 +36,7 @@ private def Raw (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
 /-- The property of the stage is expressible before the iteration is built. -/
 theorem property : ∃ Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop, PureFormula Φ ∧
     ∀ (N : Set ZFSet.{u}) [TransitiveModel N] (R B O : ZFSet.{u}), B ∈ N → O ∈ N →
-      (Φ N (Avoid.env R B O FS) ↔ Uses N R O B) := by
+      (Φ N (env4 R B O natSeqs) ↔ Uses N R O B) := by
   refine ⟨Raw, ?_, ?_⟩
   · have h := ((PureDelta0.mem.{u} 0 1).iff ((PureDelta0.ball 0 (PureDelta0.bex 7
       (PureDelta0.bex 4 (PureDelta0.isPair 1 0 2)))).and
@@ -45,10 +45,10 @@ theorem property : ∃ Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop, Pure
       (PureFormula.ex (h.and (delta0_copyRaw 1 3 5 0 6 2).toPureFormula.ex)))
   intro N _ R B O hB hO
   have hF {φ : ZFSet.{u}} (hφ : φ ∈ N) : φ ∈ blocks N O B ↔
-      (∀ z ∈ φ, ∃ t ∈ FS.{u}, ∃ k ∈ ZFSet.omega.{u}, z = ZFSet.pair t k) ∧
-      Sparse FS ZFSet.omega O B φ := by
+      (∀ z ∈ φ, ∃ t ∈ natSeqs.{u}, ∃ k ∈ ZFSet.omega.{u}, z = ZFSet.pair t k) ∧
+      Sparse natSeqs ZFSet.omega O B φ := by
     refine ZFSet.mem_sep.trans (and_congr_left fun _ ↦ ?_)
-    rw [mem_powersetIn (prod_mem FS_mem omega_mem), and_iff_right hφ]
+    rw [mem_powersetIn (prod_mem natSeqs_mem omega_mem), and_iff_right hφ]
     exact forall₂_congr fun z _ ↦ ZFSet.mem_prod
   have hm := blocks_mem hO hB
   constructor

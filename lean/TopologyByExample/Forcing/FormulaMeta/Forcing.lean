@@ -65,7 +65,7 @@ theorem ForcingPoset.cone_of_bounded (P : ForcingPoset M.carrier) (l : List P.Na
     {R : (ℕ → ZFSet.{u}) → Prop} (h : PureDelta0 R) (hg : IsGeneric P G) :
     R (fun i ↦ (Name.env l i).eval hg) →
       ∃ c ∈ G, ∀ H, ∀ hh : IsGeneric P H, c ∈ H → R (fun i ↦ (Name.env l i).eval hh) :=
-  P.on_cone (Name.env l) _ (FormulaMeta.pureFormula_toUniform h.toPureFormula) hg
+  P.on_cone (Name.env l) _ (TreePoset.Uniform.of_pure h.toPureFormula) hg
 
 end TopologyByExample.Forcing
 

@@ -9,7 +9,6 @@ public import Mathlib.Algebra.Order.AbsoluteValue.Basic
 public import Mathlib.Data.Rat.Floor
 public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.Forcing.Constructible.Condensation
-public import TopologyByExample.Forcing.FSRandom.Spec
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!

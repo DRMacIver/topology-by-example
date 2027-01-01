@@ -38,11 +38,11 @@ variable {A Pos Neg : ZFSet.{u}}
 
 theorem uniform_rows (hi : I ∈ V) (hT : TestedIn V I) (hy : Y ∈ V)
     (hn : Tower.Narrow V A (aleph1In V)) (ha : A ∈ V)
-    (hg : ∀ t ∈ FS, ∀ j ∈ ZFSet.omega, ¬ Positive I fun k ↦ Avoid.Gap Y t k j) :
-    ∃ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V, ξ ∈ η → ∀ t ∈ FS,
+    (hg : ∀ t ∈ natSeqs, ∀ j ∈ ZFSet.omega, ¬ Positive I fun k ↦ Avoid.Gap Y t k j) :
+    ∃ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V, ξ ∈ η → ∀ t ∈ natSeqs,
       ((Often fun j ↦ ZFSet.pair t j ∈ Y) → Tower.Hits A η fun j ↦ ZFSet.pair t j ∈ Y) ∧
       (Positive I (Fresh Y t) → Offers I Y t A η) := by
-  have hp : ∃ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V, ξ ∈ η → ∀ t ∈ FS,
+  have hp : ∃ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V, ξ ∈ η → ∀ t ∈ natSeqs,
       Positive I (Fresh Y t) → Offers I Y t A η := by
     refine uniform_stems (by unfold Offers Positive Fresh Often Avoid.Gap snoc; zfdef)
       fun t ht ↦ ?_
@@ -51,7 +51,7 @@ theorem uniform_rows (hi : I ∈ V) (hT : TestedIn V I) (hy : Y ∈ V)
       exact ⟨ξ, hξ, fun η hη hlt _ ↦ hh η hη hlt⟩
     exact ⟨∅, omega_subset_aleph1In ZFSet.omega_zero, fun _ _ _ h' ↦ (h h').elim⟩
   obtain ⟨ξ, hξ, hh⟩ := hp
-  obtain ⟨ζ, hζ, hh'⟩ := hn.sections ha FS_mem isCountableIn_finSeqs_omega hy
+  obtain ⟨ζ, hζ, hh'⟩ := hn.sections ha natSeqs_mem isCountableIn_finSeqs_omega hy
   have ho := isOrdinal_aleph1In (M := V)
   rcases (ho.mem hξ).subset_total (ho.mem hζ) with h | h
   · exact ⟨ζ, hζ, fun η hη hlt t ht ↦ ⟨hh' η hη hlt _ ht,
@@ -60,9 +60,9 @@ theorem uniform_rows (hi : I ∈ V) (hT : TestedIn V I) (hy : Y ∈ V)
     ((ho.mem hζ).mem_of_subset_of_mem (ho.mem hη) h hlt) _ ht, hh η hη hlt _ ht⟩⟩
 
 theorem gaps_small (hid : IdealIn V I) (hc : Avoid.IsCopy (assignments V I) R O e)
-    (hy : ∀ t ∈ FS, ∀ j, ZFSet.pair t j ∈ Y ↔ Avoid.Open (assignments V I) O e Neg t j)
+    (hy : ∀ t ∈ natSeqs, ∀ j, ZFSet.pair t j ∈ Y ↔ Avoid.Open (assignments V I) O e Neg t j)
     (hm : ∀ j p q, ZFSet.pair j p ∈ Neg → ZFSet.pair q p ∈ R → ZFSet.pair j q ∈ Neg)
-    (ht : t ∈ FS) (hj : j ∈ ZFSet.omega) : ¬ Positive I fun k ↦ Avoid.Gap Y t k j := by
+    (ht : t ∈ natSeqs) (hj : j ∈ ZFSet.omega) : ¬ Positive I fun k ↦ Avoid.Gap Y t k j := by
   intro hp
   have h : ZFSet.pair t j ∉ Y := fun h ↦ hp ⟨∅, hid.2.2.1 _ ZFSet.omega_zero,
     fun _ _ hk ↦ (hk.2 h).elim⟩

@@ -93,7 +93,7 @@ theorem IsTower.extend_of_unbounded {V W : Set ZFSet.{u}} [TransitiveModel V] [T
   refine ⟨i, hi, fun m hm ↦ ?_⟩
   obtain ⟨n, hn, han, hfg⟩ : ∃ n ∈ ZFSet.omega.{u}, a ∪ m ⊆ n ∧ ¬ apply f n ⊆ apply G n := by
     by_contra! hb
-    exact hfg ⟨_, omega_union ha hm, hb⟩
+    exact hfg ⟨_, union_mem_omega ha hm, hb⟩
   have hmn : m ⊆ n := fun _ h ↦ han (ZFSet.mem_union.mpr (.inr h))
   by_cases he : ∀ y ∈ ZFSet.omega.{u}, ZFSet.pair i y ∈ B → n ∈ y → apply g n ∈ y
   · exact ⟨n, hn, hmn, fun y hy hyB hny z _ hz ↦

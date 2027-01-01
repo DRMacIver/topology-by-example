@@ -9,7 +9,7 @@ public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.CanjarQSet.Model
 import TopologyByExample.Forcing.MartinAxiom.CentredModel
-import TopologyByExample.Forcing.FSRandom.Bounding
+import TopologyByExample.Forcing.Combinatorics.TowerOfCH
 import TopologyByExample.Forcing.HechlerQSet.Model
 import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.CreatureQSets

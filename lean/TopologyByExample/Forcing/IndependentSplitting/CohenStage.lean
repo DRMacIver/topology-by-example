@@ -164,7 +164,7 @@ theorem exists_level_club [Book.Ccc B]
   have hLev : Definable2 (St hG hα') (fun a δ ↦
       IsLevel M (gs (G := G) hα') a (s ∩ δ) (r ∩ δ)) := by
     unfold IsLevel
-    tvdef [hL₁, hL₂, hlim]
+    zfdef [hL₁, hL₂, hlim]
   -- a common bound for the closure properties
   have hbdd {x E : ZFSet.{u}} (hT : IsTable ∅ (U.frame.le B.f α) (B.res G α)
       (aleph1In M.carrier) x E) {γ : ZFSet.{u}} (hγ : γ ∈ aleph1In M.carrier) :
@@ -187,7 +187,7 @@ theorem exists_level_club [Book.Ccc B]
     (γ ∈ s → ∃ q ∈ gs (G := G) hα', ZFSet.pair q γ ∈ E₁ ∧ ∀ b ∈ α, ∀ w ∈ U.frame.W,
       ZFSet.pair b w ∈ q → ∃ η ∈ β, ZFSet.pair b η ∈ i) ∧
     (γ ∈ r → ∃ q ∈ gs (G := G) hα', ZFSet.pair q γ ∈ E₂ ∧ ∀ b ∈ α, ∀ w ∈ U.frame.W,
-      ZFSet.pair b w ∈ q → ∃ η ∈ β, ZFSet.pair b η ∈ i)) (by tvdef [hLev]) fun γ hγ ↦ by
+      ZFSet.pair b w ∈ q → ∃ η ∈ β, ZFSet.pair b η ∈ i)) (by zfdef [hLev]) fun γ hγ ↦ by
     rw [h1] at hγ ⊢
     obtain ⟨β₃, hβ₃, h3⟩ := hbdd (hT₁ ∅) hγ
     obtain ⟨β₄, hβ₄, h4⟩ := hbdd (hT₂ ∅) hγ
@@ -288,7 +288,7 @@ theorem exists_level_club [Book.Ccc B]
         exact (hT.mem_iff γ (mem_aleph1_trans hγ hδ1)).mpr ⟨q, ⟨hqG, domain_mono_label hα' hμ'
           (fun _ h ↦ B.subset_of_mem hα' ha (hμs h)) hqd⟩, h5⟩
     rw [he]
-    exact sep_mem_of_definable (by tvdef) h3
+    exact sep_mem_of_definable (by zfdef) h3
   have hdown {η β β' : ZFSet.{u}} (hβ : β ∈ δ) (hβ' : β' ∈ β) (hη : η ∈ β') : η ∈ δ :=
     mem_aleph1In_trans hδ1 hη (mem_aleph1In_trans hδ1 hβ' hβ)
   refine hla'.2.2.2 μ hμ hμl ⟨hstage hE₁ hs (hT₁ ∅) fun γ hγ hγs ↦ ?_,

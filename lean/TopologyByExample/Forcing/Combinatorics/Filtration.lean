@@ -46,7 +46,7 @@ namespace CountableFiltration
 theorem pairs : CountableFiltration M (fun x ↦ ZFSet.prod x x) := by
   have h := aleph1In_mem (M := M)
   refine ⟨prod_mem h h, fun x hx ↦ ?_, ⟨fun x p ↦ ∃ w ∈ x, ∃ t ∈ x, p = ZFSet.pair w t,
-    fun _ _ ↦ by tvdef, fun _ _ _ _ ↦ ZFSet.mem_prod.symm⟩, fun x hx h0 hl p hp ↦ ?_⟩
+    fun _ _ ↦ by zfdef, fun _ _ _ _ ↦ ZFSet.mem_prod.symm⟩, fun x hx h0 hl p hp ↦ ?_⟩
   · have hm := trans h hx
     have hc := isCountableIn_of_mem_aleph1In hx
     refine ⟨prod_mem hm hm, isCountableIn_prod hm hm hc hc, fun p hp ↦ ?_⟩
@@ -66,7 +66,7 @@ theorem pairs : CountableFiltration M (fun x ↦ ZFSet.prod x x) := by
 theorem finite : CountableFiltration M (finSubsetsIn M) := by
   have h := aleph1In_mem (M := M)
   refine ⟨finSubsetsIn_mem h, fun x hx ↦ ?_, ⟨fun x p ↦ p ⊆ x,
-    fun _ _ ↦ by tvdef, fun x hx p hp ↦ ?_⟩, fun x hx h0 hl p hp ↦ ?_⟩
+    fun _ _ ↦ by zfdef, fun x hx p hp ↦ ?_⟩, fun x hx h0 hl p hp ↦ ?_⟩
   · have hm := trans h hx
     refine ⟨finSubsetsIn_mem hm, hasInjectionIn_finSubsetsIn hm omega_mem
       (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) (isCountableIn_of_mem_aleph1In hx), fun p hp ↦ ?_⟩
@@ -87,7 +87,7 @@ theorem exists_club {D : ZFSet.{u} → ZFSet.{u}} (hD : CountableFiltration M D)
   obtain ⟨C, hC, hCc, hc⟩ := exists_club_closed (M := N) (R := fun γ β ↦
     ∀ p ∈ D (aleph1In M), R γ p → ∃ v ∈ β, Q p v) (by
       generalize D (aleph1In M) = A at *
-      tvdef [hR N, hQ]) fun γ hγ ↦ by
+      zfdef [hR N, hQ]) fun γ hγ ↦ by
     have hγ' : γ ∈ aleph1In M := h1 ▸ hγ
     obtain ⟨hm, ⟨f, hf, hi⟩, hs⟩ := hD.stage γ hγ'
     obtain ⟨β, hβ, hb⟩ := Forcing.exists_countable_bound (hN hm) ⟨f, hN hf, hi⟩ hQ
@@ -114,7 +114,7 @@ theorem exists_club_select {N : Set ZFSet.{u}} [TransitiveModel N] {A : ZFSet.{u
     (h : ∀ w ∈ A, ∃ t ∈ aleph1In N, R w t) :
     ∃ C ∈ N, IsClubIn N C ∧ ∀ x ∈ C, ∀ w ∈ x, w ∈ A → ∃ t ∈ x, R w t := by
   obtain ⟨C, hC, hCc, hc⟩ := exists_club_closed (M := N) (R := fun w t ↦ w ∈ A → R w t)
-    (by tvdef [hR]) fun w _ ↦ by
+    (by zfdef [hR]) fun w _ ↦ by
       by_cases hw : w ∈ A
       · obtain ⟨t, ht, h⟩ := h w hw
         exact ⟨t, ht, fun _ ↦ h⟩

@@ -50,7 +50,7 @@ def Reads (R H X Y : ZFSet.{u}) : Prop :=
 
 /-- Conditions p with stem s and assignment φ. -/
 def Entry (F e p s φ : ZFSet.{u}) : Prop :=
-  s ∈ FS.{u} ∧ φ ∈ F ∧ ZFSet.pair p (ZFSet.pair s φ) ∈ e
+  s ∈ natSeqs.{u} ∧ φ ∈ F ∧ ZFSet.pair p (ZFSet.pair s φ) ∈ e
 
 namespace Run
 
@@ -105,11 +105,11 @@ theorem decides (hd : D ∈ V) (hmiss : ∀ q ∈ H, q ∉ D) :
 
 theorem add_assignment (hψ : ψ ∈ assignments V I) :
     ∃ p ∈ H, ∃ s φ, Entry (assignments V I) e p s φ ∧ ψ ⊆ φ := by
-  have hs : FS.{u} ∈ V := FS_mem
+  have hs : natSeqs.{u} ∈ V := natSeqs_mem
   have hf := assignments_mem g.imem
   have he := g.emem
   have hm := trans hf hψ
-  let U := ZFSet.sep (fun p ↦ ∃ s ∈ FS, ∃ φ ∈ assignments V I,
+  let U := ZFSet.sep (fun p ↦ ∃ s ∈ natSeqs, ∃ φ ∈ assignments V I,
     ZFSet.pair p (ZFSet.pair s φ) ∈ e ∧ ψ ⊆ φ) O
   obtain ⟨p, hp, hu⟩ := g.generic U (sep_mem_of_definable (by zfdef) g.omem) fun p hp ↦ by
     obtain ⟨s, φ, h⟩ := g.decode hp

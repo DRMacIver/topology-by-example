@@ -114,7 +114,7 @@ theorem DiagonalIn.extend (M : CTM.{u}) (h : DiagonalIn M.carrier) {G : Set ZFSe
       (∀ F ∈ finSubsetsIn M.carrier (aleph1In M.carrier), ∀ i, ∀ q, Ext q p → ∃ r, Ext r q ∧
         ∃ v, ∀ ξ ∈ F, E' ξ (Nat.pair i v) r) ∨
       ∃ F ∈ finSubsetsIn M.carrier (aleph1In M.carrier), ∃ i, ∀ r, Ext r p →
-        ∀ v, ¬ ∀ ξ ∈ F, E' ξ (Nat.pair i v) r) (by tvdef [pred_ext, hE'd]) (zero_mem_nums hG)
+        ∀ v, ¬ ∀ ξ ∈ F, E' ξ (Nat.pair i v) r) (by zfdef [pred_ext, hE'd]) (zero_mem_nums hG)
     fun q _ ↦ by
       by_cases h : ∀ F ∈ finSubsetsIn M.carrier (aleph1In M.carrier), ∀ i, ∀ p, Ext p q →
         ∃ r, Ext r p ∧ ∃ v, ∀ ξ ∈ F, E' ξ (Nat.pair i v) r
@@ -141,7 +141,7 @@ theorem DiagonalIn.extend (M : CTM.{u}) (h : DiagonalIn M.carrier) {G : Set ZFSe
       Ext t p₀ → Ext u t ∧ E' ξ (Nat.pair i v) u}) (by
     have h : DefinablePred M.carrier (fun ρ ↦ ∀ t i u v, de ℕ (ρ 1) = Nat.pair (Nat.pair t i)
         (Nat.pair u v) → Ext t p₀ → Ext u t ∧ E' (ρ 0) (Nat.pair i v) u) := by
-      tvdef [pred_ext, hE'd]
+      zfdef [pred_ext, hE'd]
     exact h) fun F hF n ↦ by
       by_cases ht : Ext (Nat.unpair n).1 p₀
       · obtain ⟨r, hr, v, hv⟩ := hp₀E F hF (Nat.unpair n).2 _ ht

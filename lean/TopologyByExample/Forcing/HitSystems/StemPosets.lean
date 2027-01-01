@@ -41,17 +41,17 @@ structure IsStemCopy (N : Set ZFSet.{u}) [TransitiveModel N]
     (L : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop) (F R O e : ZFSet.{u}) : Prop where
   F_mem : F ∈ N
   e_mem : e ∈ N
-  total : ∀ ξ ∈ O, ∃ s ∈ FS.{u}, ∃ φ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e
-  surj : ∀ s ∈ FS.{u}, ∀ φ ∈ F, ∃ ξ ∈ O, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e
-  le_iff : ∀ ξ ∈ O, ∀ η ∈ O, ∀ s ∈ FS.{u}, ∀ t ∈ FS.{u}, ∀ φ ∈ F, ∀ ψ ∈ F,
+  total : ∀ ξ ∈ O, ∃ s ∈ natSeqs.{u}, ∃ φ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e
+  surj : ∀ s ∈ natSeqs.{u}, ∀ φ ∈ F, ∃ ξ ∈ O, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e
+  le_iff : ∀ ξ ∈ O, ∀ η ∈ O, ∀ s ∈ natSeqs.{u}, ∀ t ∈ natSeqs.{u}, ∀ φ ∈ F, ∀ ψ ∈ F,
     ZFSet.pair ξ (ZFSet.pair s φ) ∈ e → ZFSet.pair η (ZFSet.pair t ψ) ∈ e →
       (ZFSet.pair ξ η ∈ R ↔ L s φ t ψ)
-  upper : ∀ φ ∈ F, ∀ ψ ∈ F, ∃ χ ∈ F, ∀ t ∈ FS.{u}, L t χ t φ ∧ L t χ t ψ
+  upper : ∀ φ ∈ F, ∀ ψ ∈ F, ∃ χ ∈ F, ∀ t ∈ natSeqs.{u}, L t χ t φ ∧ L t χ t ψ
   exclude : ∀ Good : ZFSet.{u} → Prop, Definable1 N Good →
-    (∀ u ∈ FS.{u}, ¬ Good u → ∀ D ∈ N, D ⊆ ZFSet.omega.{u} → Often (· ∈ D) →
+    (∀ u ∈ natSeqs.{u}, ¬ Good u → ∀ D ∈ N, D ⊆ ZFSet.omega.{u} → Often (· ∈ D) →
       (∀ k ∈ D, Good (snoc u k)) → ∃ D' ∈ N, D' ⊆ D ∧ Often (· ∈ D') ∧
         ∃ φ ∈ F, ∀ k ∈ D', ¬ L (snoc u k) φ u φ) →
-    ∀ s ∈ FS.{u}, ¬ Good s → ∃ φ ∈ F, ∀ t ∈ FS.{u}, ∀ χ ∈ F, L t χ s φ → ¬ Good t
+    ∀ s ∈ natSeqs.{u}, ¬ Good s → ∃ φ ∈ F, ∀ t ∈ natSeqs.{u}, ∀ χ ∈ F, L t χ s φ → ¬ Good t
 
 section Copies
 
@@ -60,9 +60,9 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {B S R O e : ZFSet.{u}}
 /-- If no step from a bad stem to a good stem is allowed, then all stems which are reached are
 bad. -/
 private theorem bad_of_steps {Good : ZFSet.{u} → Prop} {W : ZFSet.{u} → ZFSet.{u} → Prop}
-    {s t : ZFSet.{u}} (hs : s ∈ FS.{u}) (hno : ¬ Good s) (ht : t ∈ FS.{u})
-    (hW : ∀ u ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u}, ¬ Good u → W u k → ¬ Good (snoc u k)) :
-    s ⊆ t → (∀ u ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u}, s ⊆ u → snoc u k ⊆ t → W u k) → ¬ Good t := by
+    {s t : ZFSet.{u}} (hs : s ∈ natSeqs.{u}) (hno : ¬ Good s) (ht : t ∈ natSeqs.{u})
+    (hW : ∀ u ∈ natSeqs.{u}, ∀ k ∈ ZFSet.omega.{u}, ¬ Good u → W u k → ¬ Good (snoc u k)) :
+    s ⊆ t → (∀ u ∈ natSeqs, ∀ k ∈ ZFSet.omega.{u}, s ⊆ u → snoc u k ⊆ t → W u k) → ¬ Good t := by
   induction ht using finSeqs_induction with
   | h0 =>
     intro hst _
@@ -88,11 +88,11 @@ theorem _root_.TopologyByExample.Forcing.Avoid.IsCopy.isStemCopy (hB : B ∈ N) 
       .of_subset fun _ h ↦ ZFSet.mem_union.mpr (.inr h)⟩⟩
   exclude Good hG hex s hs hno := by
     have hw : ZFSet.omega.{u} ∈ N := omega_mem
-    have hF : FS.{u} ∈ N := FS_mem
-    let P (u k : ZFSet.{u}) : Prop := ¬ Good u ∧ ∃ v ∈ FS.{u}, v = snoc u k ∧ Good v
+    have hF : natSeqs.{u} ∈ N := natSeqs_mem
+    let P (u k : ZFSet.{u}) : Prop := ¬ Good u ∧ ∃ v ∈ natSeqs.{u}, v = snoc u k ∧ Good v
     have hP : Definable2 N P := by unfold P; zfdef [hG, definable_snoc]
-    let φ := ZFSet.pairSep P FS ZFSet.omega
-    have hm {u k : ZFSet.{u}} : ZFSet.pair u k ∈ φ ↔ u ∈ FS.{u} ∧ k ∈ ZFSet.omega.{u} ∧ P u k :=
+    let φ := ZFSet.pairSep P natSeqs ZFSet.omega
+    have hm {u k : ZFSet.{u}} : ZFSet.pair u k ∈ φ ↔ u ∈ natSeqs ∧ k ∈ ZFSet.omega.{u} ∧ P u k :=
       pair_mem_pairSep
     have hφ : φ ∈ Avoid.small N B S := by
       refine Avoid.mem_small.mpr ⟨pairSep_mem hP hF hw, fun z hz ↦ ?_,
@@ -118,8 +118,8 @@ theorem _root_.TopologyByExample.Forcing.Avoid.IsCopy.isStemCopy (hB : B ∈ N) 
 /-- Hechler forcing is of this kind. -/
 theorem _root_.TopologyByExample.Forcing.Hechler.IsCopy.isStemCopy (he : e ∈ N)
     (h : Hechler.IsCopy N R O e) :
-    IsStemCopy N HLe (funsIn N FS.{u} ZFSet.omega.{u}) R O e where
-  F_mem := funsIn_mem FS_mem omega_mem
+    IsStemCopy N HLe (funsIn N natSeqs.{u} ZFSet.omega.{u}) R O e where
+  F_mem := funsIn_mem natSeqs_mem omega_mem
   e_mem := he
   total := h.total
   surj := h.surj
@@ -130,8 +130,8 @@ theorem _root_.TopologyByExample.Forcing.Hechler.IsCopy.isStemCopy (he : e ∈ N
       (hle u hu).2⟩⟩
   exclude Good hG hex s hs hno := by
     have hw : ZFSet.omega.{u} ∈ N := omega_mem
-    have hF : FS.{u} ∈ N := FS_mem
-    let P (u m : ZFSet.{u}) : Prop := ¬ Good u → ∀ k ∈ ZFSet.omega.{u}, ∀ v ∈ FS.{u},
+    have hF : natSeqs.{u} ∈ N := natSeqs_mem
+    let P (u m : ZFSet.{u}) : Prop := ¬ Good u → ∀ k ∈ ZFSet.omega.{u}, ∀ v ∈ natSeqs.{u},
       v = snoc u k → Good v → k ∈ m
     obtain ⟨φ, hφ, hφf, hφP⟩ := exists_selector_of_definable hF hw (P := P)
       (by unfold P; zfdef [hG, definable_snoc]) fun u hu ↦ by
@@ -139,7 +139,7 @@ theorem _root_.TopologyByExample.Forcing.Hechler.IsCopy.isStemCopy (he : e ∈ N
         · exact ⟨_, ZFSet.omega_zero, fun h ↦ (h hg).elim⟩
         by_contra! hN
         have huN := trans hF hu
-        let D := ZFSet.sep (fun k ↦ ∃ v ∈ FS.{u}, v = snoc u k ∧ Good v) ZFSet.omega
+        let D := ZFSet.sep (fun k ↦ ∃ v ∈ natSeqs.{u}, v = snoc u k ∧ Good v) ZFSet.omega
         have hD : D ∈ N := sep_mem_of_definable (by zfdef [hG, definable_snoc]) hw
         obtain ⟨D', -, hD'D, hD'o, ψ, hψ, hno'⟩ := hex u hu hg D hD ZFSet.sep_subset
           (fun i hi ↦ by
@@ -189,8 +189,8 @@ private theorem exists_lim (hC : IsStemCopy V L F R O e) (hR : R ∈ V) (hO : O 
     (h : IsDenseSystemIn V T) (hcp : IsCompactIn V T) (hT : T ∈ V) (hD : Definable2 V D)
     (hdown : ∀ p ∈ O, ∀ q ∈ O, ∀ y, ZFSet.pair q p ∈ R → D p y → D q y) (hc : c ∈ codes V)
     (hl : ∀ r ∈ O, ∃ q ∈ O, ZFSet.pair q r ∈ R ∧ ∃ y ∈ aleph1In V, ¬ Cov V T c y ∧ D q y)
-    (hs : s ∈ FS.{u}) : ∃ x ∈ aleph1In V, ¬ Cov V T c x ∧ Lim V F R O e T D s x := by
-  have hF : FS.{u} ∈ V := FS_mem
+    (hs : s ∈ natSeqs.{u}) : ∃ x ∈ aleph1In V, ¬ Cov V T c x ∧ Lim V F R O e T D s x := by
+  have hF : natSeqs.{u} ∈ V := natSeqs_mem
   have hw : ZFSet.omega.{u} ∈ V := omega_mem
   have hW := aleph1In_mem (M := V)
   have hcV := trans codes_mem hc
@@ -203,7 +203,7 @@ private theorem exists_lim (hC : IsStemCopy V L F R O e) (hR : R ∈ V) (hO : O 
   obtain ⟨φ, hφ, hbad⟩ := hC.exclude Good hG (fun u hu hgu K hK hKw hKo hKg ↦ by
     have huV := trans hF hu
     obtain ⟨x, hx, hcx, hlim⟩ := h.exists_cluster hcp hT hc
-      (R := fun k x ↦ k ∈ K ∧ ∃ v ∈ FS.{u}, v = snoc u k ∧ Lim V F R O e T D v x)
+      (R := fun k x ↦ k ∈ K ∧ ∃ v ∈ natSeqs.{u}, v = snoc u k ∧ Lim V F R O e T D v x)
       (by zfdef [definable_snoc, hsl]) fun i hi ↦ by
         obtain ⟨k, hk, hik, hkK⟩ := hKo i hi
         obtain ⟨x, hx, hcx, hl⟩ := hKg k hkK
@@ -214,7 +214,7 @@ private theorem exists_lim (hC : IsStemCopy V L F R O e) (hR : R ∈ V) (hO : O 
     obtain ⟨n, hn, φ, hφ, p, hp, hpe, hnl⟩ := hnl
     have hxV := trans hW hx
     have hnV := trans hw hn
-    refine ⟨ZFSet.sep (fun k ↦ ∃ b ∈ aleph1In V, (∃ v ∈ FS.{u}, v = snoc u k ∧
+    refine ⟨ZFSet.sep (fun k ↦ ∃ b ∈ aleph1In V, (∃ v ∈ natSeqs.{u}, v = snoc u k ∧
       Lim V F R O e T D v b) ∧ ∃ m ∈ ZFSet.omega.{u}, ∀ y ∈ aleph1In V, Nb T b m y → Nb T x n y) K,
         sep_mem_of_definable (by zfdef [definable_snoc, hsl, hnb]) hK, ZFSet.sep_subset,
           fun i hi ↦ ?_,
@@ -251,7 +251,7 @@ private theorem exists_settled (hC : IsStemCopy V L F R O e) (hR : R ∈ V) (hO 
     ∃ β ∈ aleph1In V, ∀ a ∈ aleph1In V, β ∈ a → ∀ n ∈ ZFSet.omega.{u}, ∀ r ∈ O, ∃ q ∈ O,
       ZFSet.pair q r ∈ R ∧ ∃ y ∈ aleph1In V, Nb T a n y ∧ D q y := by
   have hcp := h.isCompactIn_of_hit le_rfl (isHitIn_one_iff_hitsPoints.mpr hf)
-  have hFS : FS.{u} ∈ V := FS_mem
+  have hFS : natSeqs.{u} ∈ V := natSeqs_mem
   have hw : ZFSet.omega.{u} ∈ V := omega_mem
   have hW := aleph1In_mem (M := V)
   have hsl := definable_lim hC.F_mem hR hO hC.e_mem hT hD

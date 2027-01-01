@@ -46,7 +46,7 @@ theorem spined_of_directed (hW : W ∈ N) (hr : r ∈ N) (hE : E ∈ N)
   have heN := trans hE he
   obtain ⟨σ, hσ, hσf, hσs⟩ := exists_selector_of_definable (P := fun n j ↦
     ∀ i ∈ e, apply f i ∈ n → ∀ b ∈ W, ZFSet.pair b j ∈ r → ZFSet.pair b i ∈ r)
-    omega_mem heN (by tvdef [DefTerm.apply]) fun n hn ↦ by
+    omega_mem heN (by zfdef [DefTerm.apply]) fun n hn ↦ by
       have hS : {i | i ∈ e ∧ apply f i ∈ n}.Finite :=
         Set.Finite.of_injOn (f := apply f) (fun i hi ↦ hi.2) (fun i hi j hj ↦
           IsInjection.apply_inj ⟨hff, hfi⟩ (hEI e he hi.1) (hEI e he hj.1))
@@ -98,11 +98,11 @@ theorem CoversFiniteLabelled.of_keepsSpined (h : CoversFiniteLabelled N W A Z F)
   have hO : O ∈ N := aleph1In_mem
   have hI : I ∈ N := finSubsetsIn_mem hA
   have hF := finSubsetsIn_mem hO
-  have hr : r ∈ N := pairSep_mem (by tvdef) hO hI
+  have hr : r ∈ N := pairSep_mem (by zfdef) hO hI
   have hE : E ∈ N := by
     unfold E MeetsColumn
     generalize finSubsetsIn N O = F at *
-    exact sep_mem_of_definable (by tvdef) (powersetIn_mem hI)
+    exact sep_mem_of_definable (by zfdef) (powersetIn_mem hI)
   have hEI : ∀ e ∈ E, e ⊆ I := fun _ he ↦
     ((mem_powersetIn hI).mp (ZFSet.mem_sep.mp he).1).2
   have hs : Spined N O I r E := by
@@ -124,7 +124,7 @@ theorem CoversFiniteLabelled.of_keepsSpined (h : CoversFiniteLabelled N W A Z F)
     obtain ⟨b, y, hy, K, hK, h⟩ := h Y hY hYO hYu
     have hKN := trans hF hK
     let e := ZFSet.sep (fun L ↦ ∀ d ∈ L, ¬ MeetsColumn W d K) I
-    have he : e ∈ N := sep_mem_of_definable (by unfold MeetsColumn; tvdef) hI
+    have he : e ∈ N := sep_mem_of_definable (by unfold MeetsColumn; zfdef) hI
     refine ⟨b, y, hy, e, ZFSet.mem_sep.mpr ⟨(mem_powersetIn hI).mpr
       ⟨he, ZFSet.sep_subset⟩, K, hK, fun L hL ↦ ZFSet.mem_sep.trans (and_iff_right hL)⟩,
         fun U hU ha L hL ↦ ?_⟩
@@ -146,7 +146,7 @@ theorem CoversFinite.with_empty_label (h : CoversFinite N W A) :
   intro Y hY hYp hu
   have h0 := empty_mem N
   let U := ZFSet.sep (fun b ↦ ZFSet.pair b ∅ ∈ Y) (aleph1In N)
-  have hU : U ∈ N := sep_mem_of_definable (by tvdef) aleph1In_mem
+  have hU : U ∈ N := sep_mem_of_definable (by zfdef) aleph1In_mem
   have hu' (β) (hβ : β ∈ aleph1In N) : ∃ b ∈ U, β ∈ b := by
     obtain ⟨b, y, hb, hβb⟩ := hu β hβ
     obtain ⟨hbO, hy⟩ := ZFSet.pair_mem_prod.mp (hYp hb)

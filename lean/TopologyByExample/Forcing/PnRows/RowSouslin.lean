@@ -62,7 +62,7 @@ theorem not_existsBinarySouslinTreeIn_of_destroys (B : Book M) {c : ZFSet.{u}}
     (hlate : ∀ F ∈ fsNicePreorders M.carrier, ∀ γ ∈ aleph2In M.carrier, ∃ α,
       ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧ ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K,
         IsSouslinOrder (M.extend _ hK).carrier (aleph1In M.carrier) (B.listed (B.index_lt hα) F K) →
-          Destroys (M.extend _ hK).carrier (Avoid.env (B.rel hα K)
+          Destroys (M.extend _ hK).carrier (env4 (B.rel hα K)
             (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c))
     {G : Set ZFSet.{u}} (hG : IsGeneric (B.poset B.index_top) G) :
     ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier := by
@@ -140,7 +140,7 @@ theorem exists_row_iteration {S : ZFSet.{u}} (hS : IsGroundNodes M.carrier S)
         ∀ p ∈ (B.poset (B.index_lt hα)).P, ∃ p', (B.poset (B.index_lt hα)).Le p' p ∧
           ∃ B' : Book M, (∀ β ∈ α, apply B'.f β = apply B.f β) ∧ B'.Good α ∧
             (∀ K, ∀ hK : IsGeneric (B'.poset (B'.index_lt hα)) K, p' ∈ K →
-              Destroys (M.extend _ hK).carrier (Avoid.env (B'.rel hα K)
+              Destroys (M.extend _ hK).carrier (env4 (B'.rel hα K)
                 (B'.listed (B'.index_lt hα) F₀ K) (aleph1In M.carrier) c)) ∧
             HasCentred M (NodeClass M S) (B'.poset (B'.index_succ hα))) :
     ∃ B : Book M, ∀ G, ∀ hG : IsGeneric (B.poset B.index_top) G,

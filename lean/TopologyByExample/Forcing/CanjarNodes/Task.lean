@@ -38,7 +38,7 @@ structure Task (M : CTM.{u}) (d : EscapeData.{u}) (A : Set ZFSet.{u} → ZFSet.{
   ccc : Book.IsCccOrder N (aleph1In M.carrier) R
   /-- A proposed Souslin order must be destroyed. -/
   destroy : IsSouslinOrder N (aleph1In M.carrier) S →
-    Destroys N (Avoid.env R S (aleph1In M.carrier) ∅)
+    Destroys N (env4 R S (aleph1In M.carrier) ∅)
   /-- A proposal with a linked colouring must be used. -/
   use : Nice d (finSubsetsIn M.carrier (aleph1In M.carrier)) ∅ False N S → R = S
   /-- Otherwise meet the prescribed requirement. -/
@@ -87,12 +87,12 @@ theorem exists_task_formula (hW : d.W = aleph1In M.carrier)
       ∀ R, Φ T (FSBook.env R (aleph1In M.carrier) p) ↔ A T R) :
     ∃ Ψ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop, PureFormula Ψ ∧
       ∀ (T : Set ZFSet.{u}) [TransitiveModel T], M.carrier ⊆ T → ∀ R S,
-        (Ψ T (Avoid.env R S (aleph1In M.carrier) (taskParams M d p)) ↔ Task M d A T R S) := by
+        (Ψ T (env4 R S (aleph1In M.carrier) (taskParams M d p)) ↔ Task M d A T R S) := by
   have h₁ : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦
-      Destroys T (Avoid.env (ρ 10) (ρ 11) (ρ 12) (ρ 0)) := by
+      Destroys T (env4 (ρ 10) (ρ 11) (ρ 12) (ρ 0)) := by
     have eq (ρ : ℕ → ZFSet.{u}) :
         (ρ ∘ fun | 0 => 10 | 1 => 11 | 2 => 12 | _ => 0 : ℕ → ZFSet.{u}) =
-          Avoid.env (ρ 10) (ρ 11) (ρ 12) (ρ 0) := by
+          env4 (ρ 10) (ρ 11) (ρ 12) (ρ 0) := by
       funext n
       match n with
       | 0 | 1 | 2 | _ + 3 => rfl

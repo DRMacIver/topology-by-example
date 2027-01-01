@@ -109,7 +109,7 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
 theorem definable_isSup (hα : α ∈ N) (hi : i ∈ N) : Definable2 N (IsSup α i) := by
   unfold IsSup
-  tvdef
+  zfdef
 
 theorem definable_ready (hN : M.carrier ⊆ N) (hα : α ∈ N) (hi : i ∈ N) (hE : E ∈ N) (he : e ∈ N)
     (hd : d ∈ N) (hc : c ∈ N) (hζ : ζ ∈ N) (hF : F ∈ N) :
@@ -123,7 +123,7 @@ theorem definable_ready (hN : M.carrier ⊆ N) (hα : α ∈ N) (hi : i ∈ N) (
   have h6 := definable_isLim (N := N)
   unfold Ready
   generalize aleph1In M.carrier = O, aleph2In M.carrier = A, cohen M.carrier = Q at *
-  tvdef [h1, h6]
+  zfdef [h1, h6]
 
 theorem definable_exists_ready (hN : M.carrier ⊆ N) (hα : α ∈ N) (hi : i ∈ N) (hE : E ∈ N)
     (he : e ∈ N) (hd : d ∈ N) (hc : c ∈ N) (hζ : ζ ∈ N) {g : ZFSet.{u}} (hg : g ∈ N) :
@@ -137,7 +137,7 @@ theorem definable_exists_ready (hN : M.carrier ⊆ N) (hα : α ∈ N) (hi : i �
   have h6 := definable_isLim (N := N)
   unfold Ready
   generalize aleph1In M.carrier = O, aleph2In M.carrier = A, cohen M.carrier = Q at *
-  tvdef [h1, h6]
+  zfdef [h1, h6]
 
 theorem definable_catches (hN : M.carrier ⊆ N) (hα : α ∈ N) (hi : i ∈ N) (hE : E ∈ N) (he : e ∈ N)
     (hd : d ∈ N) (hc : c ∈ N) (hF : F ∈ N) (hv : v ∈ N) :
@@ -149,7 +149,7 @@ theorem definable_catches (hN : M.carrier ⊆ N) (hα : α ∈ N) (hi : i ∈ N)
   have h4 := omega_mem (M := N)
   unfold Catches
   generalize aleph1In M.carrier = O, aleph2In M.carrier = A, cohen M.carrier = Q at *
-  tvdef [h1]
+  zfdef [h1]
 
 end Definable
 
@@ -227,7 +227,7 @@ theorem exists_stationary_side {N : Set ZFSet.{u}} [TransitiveModel N] {S : ZFSe
   have h1 := one_mem N
   have h2 := two_mem N
   have hR : Definable2 N (fun v δ : ZFSet.{u} ↦ (v = ∅ ∧ δ ∈ s) ∨ (v = {∅} ∧ δ ∉ s)) := by
-    tvdef
+    zfdef
   obtain ⟨v, hv, h⟩ := hSs.press_countable hS h2 (isCountableIn_of_mem_aleph1In (by
     rw [show two.{u} = zfNat 2 by ext; simp [two, zfNat, or_comm]]
     exact omega_subset_aleph1In (zfNat_mem_omega 2))) hR fun δ _ ↦ by
@@ -235,7 +235,7 @@ theorem exists_stationary_side {N : Set ZFSet.{u}} [TransitiveModel N] {S : ZFSe
       · exact ⟨∅, mem_two.mpr (.inl rfl), .inl ⟨rfl, h⟩⟩
       · exact ⟨{∅}, mem_two.mpr (.inr rfl), .inr ⟨rfl, h⟩⟩
   have hvN := trans h2 hv
-  refine ⟨v, hv, _, sep_mem_of_definable (by tvdef [hR]) hS, h, ZFSet.sep_subset, fun δ hδ ↦ ?_⟩
+  refine ⟨v, hv, _, sep_mem_of_definable (by zfdef [hR]) hS, h, ZFSet.sep_subset, fun δ hδ ↦ ?_⟩
   rcases (ZFSet.mem_sep.mp hδ).2 with ⟨h1, h2⟩ | ⟨h1, h2⟩
   · exact ⟨fun h' ↦ (zero_ne_one (h1.symm.trans h')).elim, fun h' ↦ (h' h2).elim⟩
   · exact ⟨fun _ ↦ h2, fun _ ↦ h1⟩
@@ -260,7 +260,7 @@ theorem IsSup.exists_bound (hα : B.Index α) (ha : IsSup α i a δ) {η₀ : ZF
 theorem sep_mem_of_definable2 {N : Set ZFSet.{u}} [TransitiveModel N]
     {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 N R) {S : ZFSet.{u}} (hx : ξ ∈ N)
     (hS : S ∈ N) : ZFSet.sep (R ξ) S ∈ N :=
-  sep_mem_of_definable (by tvdef [hR]) hS
+  sep_mem_of_definable (by zfdef [hR]) hS
 
 /-- For stationarily many `δ` there are ready conditions with one bound and one finite set. -/
 theorem exists_ready [Book.Ccc B] (hG : IsGeneric (B.poset B.index_top) G)
@@ -292,12 +292,12 @@ theorem exists_ready [Book.Ccc B] (hG : IsGeneric (B.poset B.index_top) G)
   have hi0 := pair_apply_mem hiF ((dom_eq_of_isFunc hif).symm ▸ h0)
   have hi01 := (ZFSet.pair_mem_prod.mp (hif.1 hi0)).2
   have hi01' := hN (trans aleph1In_mem hi01)
-  have hT0 : ZFSet.sep (fun δ ↦ apply i ∅ ∈ δ) T ∈ St hG hα := sep_mem_of_definable (by tvdef) hT
+  have hT0 : ZFSet.sep (fun δ ↦ apply i ∅ ∈ δ) T ∈ St hG hα := sep_mem_of_definable (by zfdef) hT
   have hR : Definable2 (St hG hα) (fun η δ ↦ ∃ ζ ∈ α, ZFSet.pair ζ η ∈ i ∧
       ∃ p ∈ gs (G := G) hα, ZFSet.pair p δ ∈ E ∧ ∃ a ∈ α, IsLim a ∧ IsSup α i a δ ∧
         (∀ b ∈ a, ∀ w ∈ aleph2In M.carrier, ZFSet.pair b w ∈ p → b ∈ ζ) ∧
           ∃ w ∈ U.frame.W, ZFSet.pair a w ∈ p) := by
-    tvdef [hsupd, hlimd]
+    zfdef [hsupd, hlimd]
   obtain ⟨η, hη, hs⟩ := (hTs.above (h1.symm ▸ hi01)).press hT0 hR fun δ hδ ↦ by
     obtain ⟨hδT, hδ0⟩ := ZFSet.mem_sep.mp hδ
     obtain ⟨p₁, hp₁, hpE⟩ := hTE δ hδT

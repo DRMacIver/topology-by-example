@@ -34,26 +34,26 @@ local notation "ω" => ZFSet.omega
 /-- The narrow sets of the model. -/
 @[expose] noncomputable def promises (V : Set ZFSet.{u}) [TransitiveModel V]
     (L : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (IsNarrow ω FS L) (powersetIn V ω)
+  ZFSet.sep (IsNarrow ω natSeqs L) (powersetIn V ω)
 
 /-- The set of promises belongs to the model. -/
 theorem promises_mem (hL : L ∈ V) : promises V L ∈ V := by
   have hω := omega_mem (M := V)
-  have hF := FS_mem (N := V)
+  have hF := natSeqs_mem (V := V)
   exact sep_mem_of_definable (by unfold IsNarrow; zfdef) (powersetIn_mem hω)
 
 /-- A promise is any narrow set in the model. -/
-theorem mem_promises : Y ∈ promises V L ↔ Y ∈ V ∧ IsNarrow ω FS L Y :=
+theorem mem_promises : Y ∈ promises V L ↔ Y ∈ V ∧ IsNarrow ω natSeqs L Y :=
   ZFSet.mem_sep.trans ⟨fun h ↦ ⟨((mem_powersetIn omega_mem).mp h.1).1, h.2⟩,
     fun h ↦ ⟨(mem_powersetIn omega_mem).mpr ⟨h.1, h.2.1⟩, h.2⟩⟩
 
 /-- The enumeration assigns stem `s` and narrow set `Y` to condition `p`. -/
 @[expose] def Code (V : Set ZFSet.{u}) [TransitiveModel V] (L e p s Y : ZFSet.{u}) : Prop :=
-  s ∈ FS ∧ Y ∈ promises V L ∧ ZFSet.pair p (ZFSet.pair s Y) ∈ e
+  s ∈ natSeqs ∧ Y ∈ promises V L ∧ ZFSet.pair p (ZFSet.pair s Y) ∈ e
 
 /-- Each condition has a code. -/
-theorem IsCopy.code (h : IsCopy V ω FS L R O e) (hp : p ∈ O) :
-    ∃ t ∈ FS, ∃ Y ∈ promises V L, ZFSet.pair p (ZFSet.pair t Y) ∈ e := by
+theorem IsCopy.code (h : IsCopy V ω natSeqs L R O e) (hp : p ∈ O) :
+    ∃ t ∈ natSeqs, ∃ Y ∈ promises V L, ZFSet.pair p (ZFSet.pair t Y) ∈ e := by
   obtain ⟨t, ht, Y, hy, hy', hc⟩ := h.total _ hp
   exact ⟨t, ht, Y, mem_promises.mpr ⟨hy, hy'⟩, hc⟩
 
@@ -63,7 +63,7 @@ theorem IsCopy.code (h : IsCopy V ω FS L R O e) (hp : p ∈ O) :
   ∃ s Y Z, Code V L e p s Y ∧ Code W L e' q s Z
 
 /-- Two copies with agreement on the labels of `K` can be extended together. -/
-theorem projects (h : IsCopy V ω FS L R O e) (h' : IsCopy W ω FS L S O e')
+theorem projects (h : IsCopy V ω natSeqs L R O e) (h' : IsCopy W ω natSeqs L S O e')
     (hL : L ∈ V) (he : e ∈ V) (hr : R ∈ V) (ho : O ∈ V) (pre : IsPre O R)
     (hk : K ⊆ O) (agree : ∀ i ∈ K, ∃ s Y, Code V L e i s Y ∧ Code W L e' i s Y) :
     Pairing.Projects V O R S K (Match V W L e e') where
@@ -72,10 +72,10 @@ theorem projects (h : IsCopy V ω FS L R O e) (h' : IsCopy W ω FS L S O e')
     obtain ⟨hy, hy'⟩ := mem_promises.mp hy
     obtain ⟨hz, hz'⟩ := mem_promises.mp hz
     let Q := ZFSet.sep (fun t ↦ ∃ r ∈ D, ZFSet.pair r p ∈ R ∧
-      ∃ A ∈ promises V L, ZFSet.pair r (ZFSet.pair t A) ∈ e) FS
+      ∃ A ∈ promises V L, ZFSet.pair r (ZFSet.pair t A) ∈ e) natSeqs
     have hpv := trans ho hp
     have hP := promises_mem hL
-    have hQ : Q ∈ V := sep_mem_of_definable (by zfdef) FS_mem
+    have hQ : Q ∈ V := sep_mem_of_definable (by zfdef) natSeqs_mem
     obtain ⟨t, ht, hle⟩ := avoid_external hL hs hQ ZFSet.sep_subset (fun X hx hx' ↦ by
       have hu := union_mem hy hx
       have hu' := hy'.union hx'

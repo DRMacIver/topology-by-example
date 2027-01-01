@@ -118,7 +118,7 @@ Applications: model 7a and `realised_largeTowerNumber_tree` (`exists_ctm_st_ma_s
 So T holds in cell 1 plain T and plain S (REALISED).
 
 ### 2.4 Model 10 (PROVED HERE, CHECKED by reader 1)
-Model 10 is a finite-support ccc iteration of length aleph_{omega+1} over L (`LargeMAModel.lean`), so c = aleph_{omega+1} = 2^aleph2. It adds aleph2 Cohen reals by an early stage.
+Model 10 is a finite-support ccc iteration of length aleph_{omega+1} over L (`MartinAxiom/LargeContinuum.lean`), so c = aleph_{omega+1} = 2^aleph2. It adds aleph2 Cohen reals by an early stage.
 For q in a poset of size aleph1 and a name for a closed nowhere dense K, the set of ground reals forced by q into K is closed nowhere dense; at limits of cofinality omega use for each
 earlier stage the set of reals which that stage forces into K. So every meagre set contains at most aleph1 of those Cohen reals and non(M) <= aleph2. MA(aleph1) gives t >= aleph2.
 So t = h = s = aleph2, 2^s = c, and T fails.

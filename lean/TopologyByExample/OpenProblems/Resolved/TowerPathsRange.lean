@@ -44,10 +44,10 @@ private theorem test (hG : IsGeneric P G) (hc : IsCopy (blocks N P.P B) P.le P.P
     (h : ∀ i ∈ P.P, ¬ Often fun k ↦ ZFSet.pair i k ∈ B ∧ ¬ Q k) :
     ∃ b ∈ ZFSet.omega.{u}, ∀ k ∈ values (blocks N P.P B) e (genericSet P G),
       b ∈ k → Q k := by
-  let φ := ZFSet.prod FS (ZFSet.sep (fun k ↦ ¬ Q k) ZFSet.omega)
+  let φ := ZFSet.prod natSeqs (ZFSet.sep (fun k ↦ ¬ Q k) ZFSet.omega)
   have hφ : φ ∈ blocks N P.P B := by
     have hdn : Definable1 N (fun k ↦ ¬ Q k) := hd.not
-    refine mem_blocks.mpr ⟨prod_mem FS_mem (sep_mem_of_definable hdn omega_mem), ?_,
+    refine mem_blocks.mpr ⟨prod_mem natSeqs_mem (sep_mem_of_definable hdn omega_mem), ?_,
       fun _ _ i hi ho ↦ h i hi (ho.mono fun k _ h ↦
         ⟨h.1, (ZFSet.mem_sep.mp (ZFSet.pair_mem_prod.mp h.2).2).2⟩)⟩
     intro z hz
@@ -111,7 +111,7 @@ theorem create_range (hG : IsGeneric P G) (hc : IsCopy (blocks N P.P B) P.le P.P
   let Γ := ZFSet.pairSep (fun j q ↦ ZFSet.pair q j ∈ Y ∧ Occurs F e q j) ZFSet.omega P.P
   have hm : Γ ∈ N := by
     have hY := hy.mem
-    have hS := FS_mem (N := N)
+    have hS := natSeqs_mem (V := N)
     exact pairSep_mem (by unfold Occurs; zfdef) omega_mem P.P_mem
   have eval (j) (hj : j ∈ ZFSet.omega.{u}) : j ∈ x ↔ ∃ q ∈ G, ZFSet.pair j q ∈ Γ := by
     constructor

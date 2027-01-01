@@ -212,7 +212,7 @@ theorem good_common {I S x y r r' E E' g : ZFSet.{u}} {k l m m' : ℕ} (hΛ : Sl
       obtain ⟨j, hj, he⟩ := Finset.mem_image.mp hz'
       have hne := (offBits κ S).ne _ (offBit_slot hΛ (hξ i hi) (hsl i hi) (hb i hi))
       have hij : i = j := by
-        rcases mem_two (hb i hi) with h0 | h0
+        rcases mem_zfNat_two_iff.mp (hb i hi) with h0 | h0
         · rw [show e i = ZFSet.pair (ZFSet.pair (ξ i) (zfNat 0)) ∅ from
             congrArg (ZFSet.pair _) h0, flip_zero] at he
           exact hinj hi hj he.symm

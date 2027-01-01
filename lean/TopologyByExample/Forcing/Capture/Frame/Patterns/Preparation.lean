@@ -168,7 +168,6 @@ theorem sUnion_prep {hD : D ∈ V} (hp : X ∈ V) (hc : IsCountableIn V X)
 
 /-- The preparation is countably closed. -/
 theorem prep_closed (hD : D ∈ V) (wide : Bool := false) : IsCountablyClosedIn V (prep hD wide) := by
-  rw [isCountablyClosedIn_iff_isSigmaClosed]
   intro f hf hfun hd
   have hr : ran f ⊆ (prep hD wide).P := by
     intro a ha

@@ -59,7 +59,7 @@ theorem Strings.exists_real (h : Strings W R π) (hπ : π ∈ V) (hW : W ∈ V)
     have ht : T ∈ V := sep_mem_of_definable (by zfdef) rndBinSeqs_mem
     obtain ⟨s, hs, hst⟩ := hit T ht ⟨ZFSet.sep_subset, fun r hr ↦ by
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hn
-      obtain ⟨t, ht, hrt, hm, -⟩ := extend_const_mem_rndBinSeqs hr empty_mem_zfNat_two (m + 1)
+      obtain ⟨t, ht, hrt, hm, -⟩ := extend_const_mem_rndBinSeqs hr zero_mem_two (m + 1)
       exact ⟨_, ht, hrt, fun he ↦ (ZFSet.mem_sep.mp he).2 (hm (ZFSet.mem_insert _ _))⟩⟩
     have hns : n ∈ dom s := by
       by_contra he

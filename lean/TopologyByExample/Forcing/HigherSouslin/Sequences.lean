@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Constructible.Consequences
 public import TopologyByExample.Forcing.Preservation.PowerSetNames
 public import TopologyByExample.Forcing.Sentences.BlocksReals
 public import TopologyByExample.Forcing.Sentences.Cardinals
+public import TopologyByExample.Forcing.Sequence.Append
 import Mathlib.Tactic.Lemma
 
 /-!
@@ -20,6 +21,8 @@ restrictions.
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
+The extension lemmas were generalised in `Sequence.Append` by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -122,89 +125,6 @@ lemma hasInjectionIn_binSeqsLtIn {M : Set ZFSet.{u}} [TransitiveModel M]
       (hasInjectionIn_funsIn_of_gch hGCH hκM hκCard hWκ hβM h2
         (hasInjectionIn_of_mem_cardSuccIn hκM hβ) (hasInjectionIn_of_subset h2 fun x hx ↦
           hWκ (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2) hx)))
-
-/-- One-step binary extension of a sequence `u : β → 2` by `b ∈ 2`: adds `(dom u, b)` to `u`. -/
-def extBin (u b : ZFSet.{u}) : ZFSet.{u} :=
-  insert (ZFSet.pair (dom u) b) u
-
-lemma extBin_mem {M : Set ZFSet.{u}} [TransitiveModel M] {u b : ZFSet.{u}}
-    (hu : u ∈ M) (hb : b ∈ M) : extBin u b ∈ M :=
-  TransitiveModel.insert_mem (TransitiveModel.pair_mem (dom_mem hu) hb) hu
-
-lemma subset_extBin (u b : ZFSet.{u}) : u ⊆ extBin u b :=
-  fun _ hz => ZFSet.mem_insert_iff.mpr (Or.inr hz)
-
-lemma isFunc_extBin {β u b : ZFSet.{u}}
-    (hu : ZFSet.IsFunc β (zfNat.{u} 2) u) (hb : b ∈ zfNat.{u} 2) :
-    ZFSet.IsFunc (zfSucc β) (zfNat.{u} 2) (extBin u b) := by
-  have hdom : dom u = β := dom_eq_of_isFunc hu
-  refine ⟨fun z hz => ?_, fun x hx => ?_⟩
-  · rcases ZFSet.mem_insert_iff.mp hz with rfl | hzu
-    · rw [hdom]
-      exact ZFSet.pair_mem_prod.mpr ⟨mem_zfSucc_self β, hb⟩
-    · obtain ⟨x, hx, c, hc, rfl⟩ := ZFSet.mem_prod.mp (hu.1 hzu)
-      exact ZFSet.pair_mem_prod.mpr ⟨mem_zfSucc.mpr (Or.inr hx), hc⟩
-  · rcases mem_zfSucc.mp hx with rfl | hxβ
-    · refine ⟨b, ZFSet.mem_insert_iff.mpr (Or.inl (by rw [hdom])), fun y hy => ?_⟩
-      rcases ZFSet.mem_insert_iff.mp hy with heq | hyu
-      · exact (ZFSet.pair_inj.mp heq).2
-      · exact (ZFSet.mem_irrefl x (ZFSet.pair_mem_prod.mp (hu.1 hyu)).1).elim
-    · obtain ⟨y, hxy, huniq⟩ := hu.2 x hxβ
-      refine ⟨y, ZFSet.mem_insert_iff.mpr (Or.inr hxy), fun y' hy' => ?_⟩
-      rcases ZFSet.mem_insert_iff.mp hy' with heq | hy'u
-      · rw [hdom] at heq
-        exact (ZFSet.mem_irrefl β ((ZFSet.pair_inj.mp heq).1 ▸ hxβ)).elim
-      · exact huniq y' hy'u
-
-lemma dom_extBin {β u b : ZFSet.{u}}
-    (hu : ZFSet.IsFunc β (zfNat.{u} 2) u) (hb : b ∈ zfNat.{u} 2) :
-    dom (extBin u b) = zfSucc β :=
-  dom_eq_of_isFunc (isFunc_extBin hu hb)
-
-lemma extBin_ne {β u : ZFSet.{u}} (hu : ZFSet.IsFunc β (zfNat.{u} 2) u) :
-    extBin u (∅ : ZFSet.{u}) ≠ extBin u ({∅} : ZFSet.{u}) := by
-  intro heq
-  have hmem : ZFSet.pair (dom u) ∅ ∈ extBin u {∅} := by
-    rw [← heq]; exact ZFSet.mem_insert_iff.mpr (Or.inl rfl)
-  rcases ZFSet.mem_insert_iff.mp hmem with hpair | hinu
-  · have h01 : (∅ : ZFSet.{u}) = {∅} := (ZFSet.pair_inj.mp hpair).2
-    have h0 : (∅ : ZFSet.{u}) ∈ ({∅} : ZFSet.{u}) := ZFSet.mem_singleton.mpr rfl
-    rw [← h01] at h0
-    exact ZFSet.notMem_empty ∅ h0
-  · have hdom := dom_eq_of_isFunc hu
-    rw [hdom] at hinu
-    exact ZFSet.mem_irrefl β (ZFSet.pair_mem_prod.mp (hu.1 hinu)).1
-
-lemma restrict_extBin_self {β u b : ZFSet.{u}}
-    (hu : ZFSet.IsFunc β (zfNat.{u} 2) u) :
-    restrict (extBin u b) β = u := by
-  have hdom : dom u = β := dom_eq_of_isFunc hu
-  ext z
-  rw [mem_restrict]
-  constructor
-  · rintro ⟨hz, x, hxβ, y, rfl⟩
-    rcases ZFSet.mem_insert_iff.mp hz with heq | hzu
-    · rw [hdom] at heq
-      exact (ZFSet.mem_irrefl β ((ZFSet.pair_inj.mp heq).1 ▸ hxβ)).elim
-    · exact hzu
-  · intro hzu
-    obtain ⟨x, hx, y, _, rfl⟩ := ZFSet.mem_prod.mp (hu.1 hzu)
-    exact ⟨ZFSet.mem_insert_iff.mpr (Or.inr hzu), x, hx, y, rfl⟩
-
-lemma restrict_extBin_of_mem {β γ u b : ZFSet.{u}} (hβOrd : ZFSet.IsOrdinal β)
-    (hu : ZFSet.IsFunc β (zfNat.{u} 2) u) (hγβ : γ ∈ β) :
-    restrict (extBin u b) γ = restrict u γ := by
-  have hdom : dom u = β := dom_eq_of_isFunc hu
-  ext z
-  rw [mem_restrict, mem_restrict]
-  constructor
-  · rintro ⟨hz, x, hxγ, y, rfl⟩
-    rcases ZFSet.mem_insert_iff.mp hz with heq | hzu
-    · rw [hdom] at heq
-      exact (ZFSet.mem_irrefl β (hβOrd.isTransitive _ hγβ ((ZFSet.pair_inj.mp heq).1 ▸ hxγ))).elim
-    · exact ⟨hzu, x, hxγ, y, rfl⟩
-  · rintro ⟨hzu, x, hxγ, y, rfl⟩
-    exact ⟨ZFSet.mem_insert_iff.mpr (Or.inr hzu), x, hxγ, y, rfl⟩
 
 lemma restrict_subset_self {f a : ZFSet.{u}} : restrict f a ⊆ f :=
   fun _ hz => (mem_restrict.mp hz).1

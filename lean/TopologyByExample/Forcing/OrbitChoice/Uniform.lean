@@ -31,15 +31,15 @@ open TransitiveModel TreePoset CaptureFormula Hechler
 private theorem uniform_avoid : Uniform.{u} fun _ _ ρ ↦
     Avoid.IsCopy (ρ 0) (ρ 1) (ρ 2) (ρ 3) := by
   have h : Uniform.{u} fun _ _ ρ ↦
-      Avoid.CopyRaw (ρ 0) (ρ 1) (ρ 2) (ρ 3) Hechler.FS ZFSet.omega := by
+      Avoid.CopyRaw (ρ 0) (ρ 1) (ρ 2) (ρ 3) natSeqs ZFSet.omega := by
     have hr := Uniform.bounded (Avoid.delta0_copyRaw.{u} 0 1 2 3 4 5)
-    unfold Hechler.FS
+    unfold natSeqs
     uform_auto [hr, CaptureIteration.words_term]
   exact h.of_iff fun _ _ _ _ ↦ Avoid.copyRaw_iff
 
 private theorem term_dual : Term.{u} fun V _ ρ ↦ Tower.dual V (ρ 0) := by
   refine Term.of_mem (fun _ _ _ h ↦ Tower.dual_mem (h 0)) ?_
-  simp only [Tower.dual, ZFSet.mem_sep, Hechler.FS]
+  simp only [Tower.dual, ZFSet.mem_sep, natSeqs]
   uform_auto [CaptureIteration.words_term]
 
 private theorem uniform_good : Uniform.{u} fun V _ ρ ↦

@@ -39,7 +39,9 @@ measured trees and finitely decisive orders, and the checks for model data.
   each extension. The iteration is `Iterand.spec`, and `Iterand.supplies_spec` says that each iterand has the
   properties which the poset has in all extensions. `Described` is the case to start from, see below.
 - `Support`, `Splice`: bounds on supports, and replacement of an initial part of a condition.
-- `LabelledFusion/`: limits of fusion sequences in which finitely many labels are treated at each step.
+- [LabelledFusion/Sequence](Iteration/LabelledFusion/Sequence.lean) constructs a sequence of master
+  conditions along cofinal stages. Use `RandomGuess.StageSequence.fusion` for a general definable step and
+  `RandomGuess.StageSequence.labelled_fusion` when the state at a successor includes a task from a list.
 - `Capture` reads a small subset of an arbitrary ground set in an earlier extension by bounding one function
   in the last extension (Theorem 16.4.10 of Vinicius de Oliveira Rodrigues, *Teoria dos Conjuntos*).
   At length $\omega_2$, `CaptureFamilies` reads a whole family of subsets. It assumes the ground set has size
@@ -65,12 +67,20 @@ condition.
 
 **For a countable support iteration of length $\omega_2$ over a model of the continuum hypothesis**, prove
 `ProperIteration.CHStages`: the iterands are proper, the iteration has the $\aleph_2$-chain condition, and the
-continuum hypothesis holds at every stage before the last. If each iterand satisfies the isomorphism condition for
-elementary submodels, `AllPic.chStages` gives this; if they satisfy it at stationarily many heights, use
-`PicAt.chStages`, and if the stages are isomorphic, `csIter_chStages`. Then the theorems in the namespace
-`CHStages` compute the last model: `alephNatIn_eq`, `continuumEqAleph2In`, `not_existsBinarySouslinTreeIn`, and
-`not_bounding`, `not_splitting` and the like for reals added cofinally often. They are in `ProperIteration/` and
-`ProperModels/Reals`.
+continuum hypothesis holds at every stage before the last. Use
+`AllPic.chStages` when each iterand satisfies the isomorphism condition for elementary submodels. For the
+condition at stationarily many heights see `PicAt.chStages` in [OffIteration](LadderRows/OffIteration.lean).
+For proper iterands with isomorphic stages see `csIter_chStages` in [CHStages](Iteration/CHStages.lean).
+
+The following results about the last model are in the namespace `ProperIteration.CHStages`.
+
+- [Iteration/Continuum](Iteration/Continuum.lean) gives `alephNatIn_eq` for the finite-index alephs.
+- If cofinally many iterands add reals, [ProperIteration/Continuum](ProperIteration/Continuum.lean)
+  gives `continuumEqAleph2In`.
+- If cofinally many iterands destroy all Souslin trees of their models,
+  [ProperIteration/Souslin](ProperIteration/Souslin.lean) gives `not_existsBinarySouslinTreeIn`.
+- For iterands adding dominating or unsplit reals cofinally often, see `not_bounding` and `not_splitting`
+  respectively in [ProperModels/Reals](ProperModels/Reals.lean).
 
 ### `Boolean/`
 
@@ -95,11 +105,14 @@ Tactics which find first-order definitions, in the namespace `TopologyByExample.
 `pure_formula`, `uform_auto` and `zf_sentence` prove that a predicate is given by a bounded formula, a formula, a
 uniform formula or a sentence. `elem_sep_mem`, `elem_witness` and `elem_unique_mem` find definable sets in elementary
 submodels. The attributes `zf_formula` and `zf_term` register lemmas for them. `zfdef` proves that a relation is
-definable in a model with parameters.
+definable in a model with parameters. For coded natural numbers, import [Precaliber/Toolkit](Precaliber/Toolkit.lean).
+The forcing predicate in [UniformForces](Iteration/UniformForces.lean) and its atomic cases
+are instances of [`ZFFormula.forcesF`](Forces/Formula.lean).
 
 `Definability/` has the notions behind these tactics. `Choice` is the usual way to obtain a function in a model: if each
 member of `A` is related to some member of `B` by a definable relation, a function in the model chooses one
-(`exists_selector_of_definable`). `ChoiceTables` and `InductiveClosure` have families of such choices and inductive
+(`exists_selector_of_definable`). The underlying `exists_definable_selector` keeps any number of free parameters.
+`ChoiceTables` and `InductiveClosure` have families of such choices and inductive
 definitions.
 
 ### `Principles/`, `Sentences/` and `Certificates/`
@@ -130,9 +143,11 @@ which expresses it, and its meaning in the universe. `Coding` and `Sentences` ha
 | a relation of the ground model which decides a set of the extension | `Extension/Decisions` |
 
 - `Logic/`, `Model/`, `Satisfaction/`: formulas and provability, transitive models of ZFC, and satisfaction inside a model.
-- `Poset/`, `Names/`, `Forces/`, `Extension/`: posets and generic filters (`Poset/Inclusion` makes a poset of any set
-  ordered by inclusion, by extension or by a definable relation, and `Poset/Product` has products), names and their
-  values, the forcing relation with the truth lemma, and the extension as a model of ZFC.
+- `Poset/`, `Names/`, `Forces/`, `Extension/` treat posets and generic filters, names and their values, the forcing
+  relation with the truth lemma, and the extension as a model of ZFC. For a ground set with a definable preorder
+  and a greatest condition, use `ForcingPoset.ofRelation` in [Poset/Inclusion](Poset/Inclusion.lean). The file
+  also treats inclusion and extension. For `ofExtension` the set must contain the empty condition. Products
+  are in `Poset/Product`.
 - `Cardinals/`, `Combinatorics/`, `Souslin/`, `Submodels/`, `Sequence/`: cardinal arithmetic, clubs and diamonds, Souslin
   trees, elementary submodels, and finite and binary sequences, all inside a model. `Ambient/` compares cardinals,
   orders, trees and posets inside a model with those of the universe.
@@ -148,6 +163,8 @@ which expresses it, and its meaning in the universe. `Coding` and `Sentences` ha
   `HighSplitting/`, `Square/`, `Sacks/`, `Miller/`, `Laver/`, `Mathias/`: the basic posets with their models.
   `Mathias/Coideal*` treats Mathias forcing with a selective coideal, and plain Mathias forcing is its case for the
   coideal of all infinite sets.
+- [Random/TreeMeasure](Random/TreeMeasure.lean) defines the measure of a tree, used for random forcing and to bound null codes.
+  For the finite-support iteration, see the [guide to FSRandom](../../../notes/forcing/library-follow-ups.md#random-forcing).
 - `CantorSpace/`: nowhere dense trees and codes of null sets inside a model, Luzin and Sierpiński sets, and the
   inequalities between the characteristics of category and measure.
 - `MartinAxiom/`: Martin's axiom inside a model. `Statement` has the axioms at $\aleph_1$ for ccc and for $\sigma$-centred
@@ -170,14 +187,16 @@ which expresses it, and its meaning in the universe. `Coding` and `Sentences` ha
 - **`Universe/`** defines a profile, that is an assignment of truth values to the thirteen exact
   [properties](../../../notes/forcing/universe-properties.md) (`UniverseProfile` and `UniverseProfile.Holds`), and proves for many
   profiles that some countable transitive model has them.
-- **`UniverseSpectrum/`** proves more. Each realised profile has a recipe which works over every ground with GCH and a
-  binary Souslin tree. `Rows/Table` has the list `profiles` of all 101 realised profiles, and the theorem
-  `UniverseProfile.realised_iff`, that a profile is realised if and only if it is in the list. `Spectrum/` states a
-  profile as one closed sentence and combines the recipes into one Boolean forcing whose possible outcomes are exactly
-  these profiles (`exists_spectrum_profiles`). `Joint/` does the same with joint requirements on further properties
-  (`packed_spectrum`). [Search/](../../../notes/forcing/boolean/search.md) composes the construction steps.
-  `Search.find_iff` proves that the default search from a common ground finds exactly the realised profiles
-  matching a query. `Search.possible_iff` tests requests about named objects against a single generic.
+- **`UniverseSpectrum/`** gives a recipe for each realised profile over every ground with GCH and a binary
+  Souslin tree. The list `profiles` in `Rows/Table` has 101 entries. By `UniverseProfile.realised_iff`, a
+  profile is realised exactly when it is on the list. Over the same ground, `UniverseProfile.exists_spectrum_profiles`
+  in `Spectrum/` gives one Boolean forcing whose possible profiles are exactly those on the list.
+  Over a ground with GCH and diamond, `Signed.packed_spectrum` in `Joint/` also supplies an outcome for each
+  of twenty joint requirements on further properties.
+- [Search/](../../../notes/forcing/boolean/search.md) composes the construction steps.
+  `UniverseProfile.Search.find_iff` proves that the default search from a common ground finds exactly the
+  realised profiles matching a query. `UniverseProfile.Search.possible_iff` tests whether one generic can
+  meet all the requests about named objects.
   `TreeSentences/` has the sentences for uncountable Q-sets and for partitions of Cantor space
   into $\aleph_1$ closed sets; the one for Borel's conjecture is in `Principles/BorelConjecture`.
 
@@ -190,8 +209,8 @@ $\aleph_1$, $\mathrm{add}(\mathcal M)$ and $\mathrm{cof}(\mathcal M)$ can take a
 | Theorem | Module | Statement |
 |---|---|---|
 | `Cichon.maximum_nine` | [`Cichon/Ambient/Nine`](Cichon/Ambient/Nine.lean) | For a weakly increasing sequence of nine uncountable cardinals, of which the first eight are regular and the last satisfies $\kappa^{\aleph_0}=\kappa$, a ccc poset forces them to be $\mathrm{add}(\mathcal N)$, $\mathrm{cov}(\mathcal N)$, $\mathfrak b$, $\mathrm{non}(\mathcal M)$, $\mathrm{cov}(\mathcal M)$, $\mathfrak d$, $\mathrm{non}(\mathcal N)$, $\mathrm{cof}(\mathcal N)$ and $\mathfrak c$. |
-| `Cichon.maximum_ambient`, `Reflection.maximum_ambient_joint` | [`Cichon/Ambient/Maximum`](Cichon/Ambient/Maximum.lean) | The same with the first eight cardinals arranged in four pairs. The second also gives the Boolean value and the sentence for the pattern of gaps. |
-| `Cichon.diagram_independent` | [`Cichon/Reflection/Sentence`](Cichon/Reflection/Sentence.lean) | For each admissible pattern of equalities and strict inequalities, the sentence which describes it is neither provable nor refutable in ZFC. |
+| `Reflection.maximum_ambient`, `Reflection.maximum_ambient_joint` | [`Cichon/Ambient/Maximum`](Cichon/Ambient/Maximum.lean) | The same with the first eight cardinals arranged in four pairs. The second also gives the Boolean value and the sentence for the pattern of gaps. |
+| `Reflection.diagram_independent` | [`Cichon/Reflection/Sentence`](Cichon/Reflection/Sentence.lean) | For each admissible pattern of equalities and strict inequalities, the sentence which describes it is neither provable nor refutable in ZFC. |
 | `Cichon.cube` | [`Cichon/Alephs/Cube`](Cichon/Alephs/Cube.lean) | One generic extension of a model of CH contains, for each of the 512 patterns of strict gaps, an intermediate model with this pattern, and the models are ordered as the patterns. |
 | `Cichon.Master.supports_iff` | [`Cichon/Alephs/Criterion`](Cichon/Alephs/Criterion.lean) | Which finite diagrams of values $\aleph_n$ occur in this way. |
 
@@ -262,4 +281,4 @@ The [matrix](../../../notes/forcing/topological-models/matrix.md) lists witnesse
   [their combinations](../../../notes/forcing/universe-combinations.md) and
   [the implications between them](../../../notes/forcing/universe-implications.md).
 - [discovery-engine.md](../../../notes/forcing/discovery-engine.md): how further combinations are searched for.
-- [library-follow-ups.md](../../../notes/forcing/library-follow-ups.md): what is left to clean up in this directory.
+- [Shared forcing arguments](../../../notes/forcing/library-follow-ups.md) lists the common definitions and their clients.

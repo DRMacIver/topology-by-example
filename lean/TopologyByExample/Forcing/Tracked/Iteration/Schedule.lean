@@ -85,9 +85,6 @@ theorem supplies : Supplies (iteration hT hb P) fun N Q ↦
   intro N Q h
   rcases h with h | h
   · exact .inr h
-  refine .inl fun f hf _ ↦ ⟨_, Q.one_mem_P, fun n hn ↦ ?_⟩
-  have ht := apply_mem_codomain ((mem_funsIn omega_mem Q.P_mem).mp hf).2 hn
-  rw [(h _ ht).trans (h _ Q.one_mem_P).symm]
-  exact .refl Q.one_mem_P
+  exact .inl (trivial_preparation h).1
 
 end TopologyByExample.Forcing.Tracked.Schedule

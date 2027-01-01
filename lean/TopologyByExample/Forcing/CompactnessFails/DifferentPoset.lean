@@ -58,9 +58,9 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {O B R e : ZFSet.{u}}
 /-- The relation `R` on `O` is a copy of the forcing, where `e` assigns conditions to the elements
 of `O`. -/
 private structure IsCopy (N : Set ZFSet.{u}) (O e R : ZFSet.{u}) : Prop where
-  total : ∀ ξ ∈ O, ∃ q ∈ rndBinSeqs.{u}, ∃ s ∈ FS.{u}, ∃ m ∈ ZFSet.omega.{u}, ∃ H ∈ N, Side m H ∧
+  total : ∀ ξ ∈ O, ∃ q ∈ rndBinSeqs.{u}, ∃ s ∈ natSeqs, ∃ m ∈ ZFSet.omega.{u}, ∃ H ∈ N, Side m H ∧
     ZFSet.pair ξ (ZFSet.pair (ZFSet.pair q (ZFSet.pair s m)) H) ∈ e
-  surj : ∀ q ∈ rndBinSeqs.{u}, ∀ s ∈ FS.{u}, ∀ m ∈ ZFSet.omega.{u}, ∀ H ∈ N, Side m H →
+  surj : ∀ q ∈ rndBinSeqs.{u}, ∀ s ∈ natSeqs.{u}, ∀ m ∈ ZFSet.omega.{u}, ∀ H ∈ N, Side m H →
     ∃ ξ ∈ O, ZFSet.pair ξ (ZFSet.pair (ZFSet.pair q (ZFSet.pair s m)) H) ∈ e
   uniq : ∀ ξ c c', ZFSet.pair ξ c ∈ e → ZFSet.pair ξ c' ∈ e → c = c'
   zero : ZFSet.pair ∅ (ZFSet.pair (ZFSet.pair ∅ (ZFSet.pair ∅ ∅)) ∅) ∈ e
@@ -77,31 +77,31 @@ private theorem exists_copy (hO : O ∈ N) (hωO : ZFSet.omega ⊆ O)
     ∃ e ∈ N, ∃ R ∈ N, R ⊆ ZFSet.prod O O ∧ IsCopy N O e R := by
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
   have hQ : rndBinSeqs.{u} ∈ N := rndBinSeqs_mem
-  have hF : FS.{u} ∈ N := FS_mem
+  have hF : natSeqs.{u} ∈ N := natSeqs_mem
   have hωω := prod_mem hω hω
   have hω3 := prod_mem hω hωω
   let S := powersetIn N (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega ZFSet.omega))
   have hS : S ∈ N := powersetIn_mem hω3
   have hY := prod_mem hQ (prod_mem hF hω)
   have hωOi : HasInjectionIn N ZFSet.omega O := hasInjectionIn_of_subset hω hωO
-  have hYi : HasInjectionIn N (ZFSet.prod rndBinSeqs (ZFSet.prod FS ZFSet.omega)) O :=
+  have hYi : HasInjectionIn N (ZFSet.prod rndBinSeqs (ZFSet.prod natSeqs ZFSet.omega)) O :=
     hasInjectionIn_trans hY hω hO (isCountableIn_prod hQ (prod_mem hF hω) isCountableIn_rndBinSeqs
       (isCountableIn_prod hF hω isCountableIn_finSeqs_omega isCountableIn_omega)) hωOi
   have hSi : HasInjectionIn N S O :=
     hasInjectionIn_trans hS (powersetIn_mem hω) hO
       (hasInjectionIn_powersetIn_of_hasInjectionIn hω3 hω (isCountableIn_prod hω hωω
         isCountableIn_omega (isCountableIn_prod hω hω isCountableIn_omega isCountableIn_omega))) hp
-  let C := ZFSet.sep (fun c ↦ ∃ q ∈ rndBinSeqs.{u}, ∃ s ∈ FS.{u}, ∃ m ∈ ZFSet.omega.{u}, ∃ H ∈ S,
+  let C := ZFSet.sep (fun c ↦ ∃ q ∈ rndBinSeqs.{u}, ∃ s ∈ natSeqs, ∃ m ∈ ZFSet.omega.{u}, ∃ H ∈ S,
     c = ZFSet.pair (ZFSet.pair q (ZFSet.pair s m)) H ∧
       (∀ i ∈ ZFSet.omega.{u}, ∀ a ∈ ZFSet.omega.{u}, ∀ k ∈ ZFSet.omega.{u},
         ZFSet.pair i (ZFSet.pair a k) ∈ H → i ∈ m) ∧
       ∀ i ∈ ZFSet.omega.{u}, ∀ a ∈ ZFSet.omega.{u}, ∀ k ∈ ZFSet.omega.{u}, ∀ l ∈ ZFSet.omega.{u},
         ZFSet.pair i (ZFSet.pair a k) ∈ H → ZFSet.pair i (ZFSet.pair a l) ∈ H → k = l)
-    (ZFSet.prod (ZFSet.prod rndBinSeqs (ZFSet.prod FS ZFSet.omega)) S)
+    (ZFSet.prod (ZFSet.prod rndBinSeqs (ZFSet.prod natSeqs ZFSet.omega)) S)
   have hC : C ∈ N := by
     refine sep_mem' (prod_mem hY hS) ?_
     zfdef
-  have hCm {q s m H : ZFSet.{u}} (hq : q ∈ rndBinSeqs.{u}) (hs : s ∈ FS.{u})
+  have hCm {q s m H : ZFSet.{u}} (hq : q ∈ rndBinSeqs.{u}) (hs : s ∈ natSeqs.{u})
       (hm : m ∈ ZFSet.omega.{u}) (hH : H ∈ N) (h : Side m H) :
       ZFSet.pair (ZFSet.pair q (ZFSet.pair s m)) H ∈ C := by
     have hHS := (mem_powersetIn hω3).mpr ⟨hH, h.1⟩
@@ -115,8 +115,8 @@ private theorem exists_copy (hO : O ∈ N) (hωO : ZFSet.omega ⊆ O)
   have h0 := hCm empty_mem_rndBinSeqs empty_mem_finSeqs_omega ZFSet.omega_zero (empty_mem N)
     (side_empty ∅)
   obtain ⟨R, hR, hRs, e, he, hef, hes, he0, hRe⟩ := exists_relation_copy
-    (L := fun c d ↦ ∃ q ∈ rndBinSeqs.{u}, ∃ s ∈ FS.{u}, ∃ m ∈ ZFSet.omega.{u}, ∃ H ∈ S,
-      ∃ q' ∈ rndBinSeqs.{u}, ∃ s' ∈ FS.{u}, ∃ m' ∈ ZFSet.omega.{u}, ∃ H' ∈ S,
+    (L := fun c d ↦ ∃ q ∈ rndBinSeqs.{u}, ∃ s ∈ natSeqs.{u}, ∃ m ∈ ZFSet.omega.{u}, ∃ H ∈ S,
+      ∃ q' ∈ rndBinSeqs.{u}, ∃ s' ∈ natSeqs.{u}, ∃ m' ∈ ZFSet.omega.{u}, ∃ H' ∈ S,
         c = ZFSet.pair (ZFSet.pair q (ZFSet.pair s m)) H ∧
         d = ZFSet.pair (ZFSet.pair q' (ZFSet.pair s' m')) H' ∧ Ext q s H q' s' H')
     hO hC hCi (hωO ZFSet.omega_zero) h0 (by unfold Ext Blocked; zfdef)
@@ -149,7 +149,7 @@ private theorem exists_copy (hO : O ∈ N) (hωO : ZFSet.omega ⊆ O)
 
 /-- Two conditions with the same sequences have a common extension with these sequences. -/
 private theorem IsCopy.exists_join (hc : IsCopy N O e R) {ξ η q s m H m' H' : ZFSet.{u}}
-    (hξ : ξ ∈ O) (hη : η ∈ O) (hq : q ∈ rndBinSeqs.{u}) (hs : s ∈ FS.{u})
+    (hξ : ξ ∈ O) (hη : η ∈ O) (hq : q ∈ rndBinSeqs.{u}) (hs : s ∈ natSeqs.{u})
     (hm : m ∈ ZFSet.omega.{u}) (hm' : m' ∈ ZFSet.omega.{u}) (hH : H ∈ N) (hH' : H' ∈ N)
     (h : Side m H) (h' : Side m' H')
     (h1 : ZFSet.pair ξ (ZFSet.pair (ZFSet.pair q (ZFSet.pair s m)) H) ∈ e)
@@ -169,21 +169,21 @@ private theorem IsCopy.hasColours (hc : IsCopy N O e R) (hO : O ∈ N) (he : e �
     HasColours N O ZFSet.omega R := by
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
   have hQ : rndBinSeqs.{u} ∈ N := rndBinSeqs_mem
-  have hF : FS.{u} ∈ N := FS_mem
+  have hF : natSeqs.{u} ∈ N := natSeqs_mem
   have hω3 := prod_mem hω (prod_mem hω hω)
   obtain ⟨j, hj, hjf, hji⟩ := isCountableIn_prod hQ hF isCountableIn_rndBinSeqs
     isCountableIn_finSeqs_omega
   let S := powersetIn N (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega ZFSet.omega))
   have hS : S ∈ N := powersetIn_mem hω3
   let c := ZFSet.sep (fun p ↦ ∃ ξ ∈ O, ∃ n ∈ ZFSet.omega.{u}, p = ZFSet.pair ξ n ∧
-    ∃ q ∈ rndBinSeqs.{u}, ∃ s ∈ FS.{u}, ∃ m ∈ ZFSet.omega.{u}, ∃ H ∈ S,
+    ∃ q ∈ rndBinSeqs.{u}, ∃ s ∈ natSeqs.{u}, ∃ m ∈ ZFSet.omega.{u}, ∃ H ∈ S,
       ZFSet.pair ξ (ZFSet.pair (ZFSet.pair q (ZFSet.pair s m)) H) ∈ e ∧
       ZFSet.pair (ZFSet.pair q s) n ∈ j) (ZFSet.prod O ZFSet.omega)
   have hcN : c ∈ N := by
     refine sep_mem' (prod_mem hO hω) ?_
     zfdef
   have hcm {ξ n q s m H : ZFSet.{u}} (hξ : ξ ∈ O) (hn : n ∈ ZFSet.omega.{u})
-      (hq : q ∈ rndBinSeqs.{u}) (hs : s ∈ FS.{u}) (hm : m ∈ ZFSet.omega.{u}) (hH : H ∈ N)
+      (hq : q ∈ rndBinSeqs.{u}) (hs : s ∈ natSeqs.{u}) (hm : m ∈ ZFSet.omega.{u}) (hH : H ∈ N)
       (hmH : Side m H) (h : ZFSet.pair ξ (ZFSet.pair (ZFSet.pair q (ZFSet.pair s m)) H) ∈ e) :
       ZFSet.pair ξ n ∈ c ↔ ZFSet.pair (ZFSet.pair q s) n ∈ j := by
     refine ZFSet.mem_sep.trans ⟨?_, fun h' ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hn⟩, ξ, hξ, n, hn, rfl,
@@ -223,13 +223,13 @@ private theorem IsCopy.exists_real (hc : IsCopy N O e R) (hO : O ∈ N) (he : e 
           ZFSet.pair ζ (ZFSet.pair a k) ∈ e → ¬ ZFSet.pair a k ∈ f := by
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
   have hQ : rndBinSeqs.{u} ∈ N := rndBinSeqs_mem
-  have hF : FS.{u} ∈ N := FS_mem
+  have hF : natSeqs.{u} ∈ N := natSeqs_mem
   have hω3 := prod_mem hω (prod_mem hω hω)
   let S := powersetIn N (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega ZFSet.omega))
   have hS : S ∈ N := powersetIn_mem hω3
   let d := ZFSet.sep (fun p ↦ ∃ ξ ∈ O, ∃ a ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u},
     p = ZFSet.pair ξ (ZFSet.pair a k) ∧
-    ∃ q ∈ rndBinSeqs.{u}, ∃ s ∈ FS.{u}, ∃ m ∈ ZFSet.omega.{u}, ∃ H ∈ S,
+    ∃ q ∈ rndBinSeqs.{u}, ∃ s ∈ natSeqs.{u}, ∃ m ∈ ZFSet.omega.{u}, ∃ H ∈ S,
       ZFSet.pair ξ (ZFSet.pair (ZFSet.pair q (ZFSet.pair s m)) H) ∈ e ∧ ZFSet.pair a k ∈ s)
     (ZFSet.prod O (ZFSet.prod ZFSet.omega ZFSet.omega))
   have hdN : d ∈ N := by
@@ -237,7 +237,7 @@ private theorem IsCopy.exists_real (hc : IsCopy N O e R) (hO : O ∈ N) (he : e 
     zfdef
   have hdm {ξ a k q s m H : ZFSet.{u}} (hξ : ξ ∈ O) (ha : a ∈ ZFSet.omega.{u})
       (hk : k ∈ ZFSet.omega.{u})
-      (hq : q ∈ rndBinSeqs.{u}) (hs : s ∈ FS.{u}) (hm : m ∈ ZFSet.omega.{u}) (hH : H ∈ N)
+      (hq : q ∈ rndBinSeqs.{u}) (hs : s ∈ natSeqs.{u}) (hm : m ∈ ZFSet.omega.{u}) (hH : H ∈ N)
       (hmH : Side m H) (h : ZFSet.pair ξ (ZFSet.pair (ZFSet.pair q (ZFSet.pair s m)) H) ∈ e) :
       ZFSet.pair ξ (ZFSet.pair a k) ∈ d ↔ ZFSet.pair a k ∈ s := by
     refine ZFSet.mem_sep.trans ⟨?_, fun h' ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, ZFSet.pair_mem_prod.mpr
@@ -317,18 +317,18 @@ private theorem IsCopy.exists_cohen (hc : IsCopy N O e R) (hO : O ∈ N) (he : e
       ZFSet.pair η ξ ∈ R ∧ ∃ t ∈ rndBinSeqs.{u}, ZFSet.pair η t ∈ c ∧ ¬ t ∈ T := by
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
   have hQ : rndBinSeqs.{u} ∈ N := rndBinSeqs_mem
-  have hF : FS.{u} ∈ N := FS_mem
+  have hF : natSeqs.{u} ∈ N := natSeqs_mem
   have hω3 := prod_mem hω (prod_mem hω hω)
   let S := powersetIn N (ZFSet.prod ZFSet.omega (ZFSet.prod ZFSet.omega ZFSet.omega))
   have hS : S ∈ N := powersetIn_mem hω3
   let c := ZFSet.sep (fun p ↦ ∃ ξ ∈ O, ∃ q ∈ rndBinSeqs.{u}, p = ZFSet.pair ξ q ∧
-    ∃ s ∈ FS.{u}, ∃ m ∈ ZFSet.omega.{u}, ∃ H ∈ S,
+    ∃ s ∈ natSeqs.{u}, ∃ m ∈ ZFSet.omega.{u}, ∃ H ∈ S,
       ZFSet.pair ξ (ZFSet.pair (ZFSet.pair q (ZFSet.pair s m)) H) ∈ e) (ZFSet.prod O rndBinSeqs)
   have hcN : c ∈ N := by
     refine sep_mem' (prod_mem hO hQ) ?_
     zfdef
   have hcm {ξ x q s m H : ZFSet.{u}} (hξ : ξ ∈ O)
-      (hq : q ∈ rndBinSeqs.{u}) (hs : s ∈ FS.{u}) (hm : m ∈ ZFSet.omega.{u}) (hH : H ∈ N)
+      (hq : q ∈ rndBinSeqs.{u}) (hs : s ∈ natSeqs.{u}) (hm : m ∈ ZFSet.omega.{u}) (hH : H ∈ N)
       (hmH : Side m H) (h : ZFSet.pair ξ (ZFSet.pair (ZFSet.pair q (ZFSet.pair s m)) H) ∈ e) :
       ZFSet.pair ξ x ∈ c ↔ x = q := by
     refine ZFSet.mem_sep.trans ⟨?_, ?_⟩
@@ -363,14 +363,14 @@ a common bound. -/
 private theorem IsCopy.exists_bounds (hc : IsCopy N O e R) (hO : O ∈ N) (he : e ∈ N) (hR : R ∈ N)
     {D : ZFSet.{u}} (hD : D ∈ N) (hDt : ∀ ξ ∈ O, ∀ n ∈ ZFSet.omega.{u}, ∃ η ∈ O,
       ZFSet.pair η ξ ∈ R ∧ ∃ v ∈ ZFSet.omega.{u}, ZFSet.pair η (ZFSet.pair n v) ∈ D)
-    {q s m n : ZFSet.{u}} (hq : q ∈ rndBinSeqs.{u}) (hs : s ∈ FS.{u}) (hm : m ∈ ZFSet.omega.{u})
+    {q s m n : ZFSet.{u}} (hq : q ∈ rndBinSeqs.{u}) (hs : s ∈ natSeqs) (hm : m ∈ ZFSet.omega.{u})
     (hn : n ∈ ZFSet.omega.{u}) : ∃ v ∈ ZFSet.omega.{u},
       Bounds N O e R D (ZFSet.pair q (ZFSet.pair s m)) n v := by
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
   have hω3 := prod_mem hω (prod_mem hω hω)
   have hnN := trans hω hn
   have hyN := pair_mem (trans (rndBinSeqs_mem (M := N)) hq)
-    (pair_mem (trans (FS_mem (N := N)) hs) (trans hω hm))
+    (pair_mem (trans (natSeqs_mem (V := N)) hs) (trans hω hm))
   set y := ZFSet.pair q (ZFSet.pair s m) with hy
   by_contra! hno
   obtain ⟨F, hF, hFf, hFs⟩ := exists_selector_of_definable (I := ZFSet.omega) (B := O)
@@ -446,8 +446,8 @@ private theorem IsCopy.keep (hc : IsCopy N O e R) (hO : O ∈ N) (he : e ∈ N) 
         ∃ ζ ∈ O, ZFSet.pair ζ η ∈ R ∧ ZFSet.pair ζ ξ ∈ R := by
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
   have hQ : rndBinSeqs.{u} ∈ N := rndBinSeqs_mem
-  have hF : FS.{u} ∈ N := FS_mem
-  let Y := ZFSet.prod rndBinSeqs.{u} (ZFSet.prod FS ZFSet.omega)
+  have hF : natSeqs.{u} ∈ N := natSeqs_mem
+  let Y := ZFSet.prod rndBinSeqs.{u} (ZFSet.prod natSeqs ZFSet.omega)
   have hY : Y ∈ N := prod_mem hQ (prod_mem hF hω)
   have hYc : IsCountableIn N Y := isCountableIn_prod hQ (prod_mem hF hω) isCountableIn_rndBinSeqs
     (isCountableIn_prod hF hω isCountableIn_finSeqs_omega isCountableIn_omega)

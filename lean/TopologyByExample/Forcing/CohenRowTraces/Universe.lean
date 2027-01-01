@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Ambient.Tree
 public import TopologyByExample.Forcing.CohenRowTraces.Statement
 public import TopologyByExample.Axioms.CohenRowTraces
 import TopologyByExample.Forcing.CohenSymmetry.Entries

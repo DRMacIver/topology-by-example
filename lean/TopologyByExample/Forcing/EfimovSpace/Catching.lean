@@ -63,7 +63,7 @@ theorem coversFinite_of_splits (hM : IsNodeModel hG I d c)
   have hWN : W ∈ N := hW
   have hON := hN hO
   have hZN := hN hZ
-  have hJ : J ∈ N := pairSep_mem (by unfold Avoids; tvdef) (hN hT) (hN hF)
+  have hJ : J ∈ N := pairSep_mem (by unfold Avoids; zfdef) (hN hT) (hN hF)
   obtain ⟨δ, hδ, hθδ, hsplit⟩ := h θ hθ X hX hc J hJ fun z hz ↦ by
     obtain ⟨L, hL, U, hU, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hL, hU⟩
@@ -71,7 +71,7 @@ theorem coversFinite_of_splits (hM : IsNodeModel hG I d c)
   obtain ⟨hbO, hy⟩ := ZFSet.pair_mem_prod.mp (hYO hb)
   have hyM := trans hZ hy
   let r := ZFSet.pairSep (fun p L ↦ ∃ U ∈ F, p = ZFSet.pair L U ∧ Avoids U y) X T
-  have hr : r ∈ M.carrier := pairSep_mem (by unfold Avoids; tvdef) hX hT
+  have hr : r ∈ M.carrier := pairSep_mem (by unfold Avoids; zfdef) hX hT
   let Q := fun L ↦ L ∈ T ∧ ∃ p ∈ J, ZFSet.pair p L ∈ r
   have hθb := (isOrdinal_aleph1In.mem hbO).isTransitive _ hδb hθδ
   have hLb {L q : ZFSet.{u}} (hL : Q L) (hq : q ∈ L) :=

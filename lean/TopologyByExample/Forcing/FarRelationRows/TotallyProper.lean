@@ -84,7 +84,7 @@ theorem totallyProper_of_isCountablyClosedIn (hQ : IsCountablyClosedIn V Q) :
     (ZFSet.mem_insert _ _) rfl _ (apply_mem_codomain hff hk) (mem_restrict.mpr
       ⟨pair_apply_mem (isFunction_of_isFunc hff) ((dom_eq_of_isFunc hff).symm ▸ hk), k,
         ZFSet.mem_insert _ _, _, rfl⟩)
-  obtain ⟨q, hq, hqf⟩ := hQ f hf fun n hn ↦ (hsucc hn).1
+  obtain ⟨q, hq, hqf⟩ := (isCountablyClosedIn_iff_funsIn Q).mp hQ f hf fun _ hn ↦ (hsucc hn).1
   refine ⟨q, (hqf _ ZFSet.omega_zero).trans (ForcingPoset.Le.trans (hst _ ZFSet.omega_zero).1 hpp),
     fun D hD hDs hDd ↦ ?_⟩
   obtain ⟨k, hk, hkD⟩ := hEs D (ZFSet.mem_sep.mpr ⟨hD, hDs, hDd⟩)

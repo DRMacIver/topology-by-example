@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Extension.Model
 public import TopologyByExample.Forcing.Iteration.UniformForces
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Preservation.NiceNames

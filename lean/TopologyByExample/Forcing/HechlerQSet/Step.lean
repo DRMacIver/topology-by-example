@@ -44,13 +44,13 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {R O B S F e : ZFSet.{u}}
 
 /-- An uncaught infinite set has finite intersection with each small set. -/
 theorem not_often_of_not_caught {D φ u : ZFSet.{u}} (hD : D ∈ N) (hDw : D ⊆ ZFSet.omega)
-    (hc : ¬ Caught B S D) (hφ : φ ∈ small N B S) (hu : u ∈ FS.{u}) :
+    (hc : ¬ Caught B S D) (hφ : φ ∈ small N B S) (hu : u ∈ natSeqs.{u}) :
     ¬ Often fun k ↦ k ∈ D ∧ ZFSet.pair u k ∈ φ := by
   intro ho
   obtain ⟨hφN, -, hφ⟩ := mem_small.mp hφ
   have hD' : ZFSet.sep (fun k ↦ ZFSet.pair u k ∈ φ) D ∈ N := sep_mem_of_definable
     (((PureDelta0.pair_mem 1 0 2).toDefinable1 (M := N) [u, φ]
-      (by simp [TransitiveModel.trans FS_mem hu, hφN])).of_iff fun _ _ ↦ Iff.rfl) hD
+      (by simp [TransitiveModel.trans natSeqs_mem hu, hφN])).of_iff fun _ _ ↦ Iff.rfl) hD
   exact hc ((hφ u hu _ hD' (fun _ h ↦ hDw (ZFSet.mem_sep.mp h).1) (fun m hm ↦
     let ⟨j, hj, hmj, h⟩ := ho m hm; ⟨j, hj, hmj, ZFSet.mem_sep.mpr h⟩)
       fun k hk ↦ (ZFSet.mem_sep.mp hk).2).mono fun k hk ↦ (ZFSet.mem_sep.mp hk).1)
@@ -69,19 +69,19 @@ theorem delta0_gap (p V t k j : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} �
   PureDelta0.bex p ((PureDelta0.isSnoc (t + 1) (k + 1) 0).and
     ((PureDelta0.pair_mem 0 (j + 1) (V + 1)).and (PureDelta0.pair_mem (t + 1) (j + 1) (V + 1)).not))
 
-theorem gap_iff {V t k j : ZFSet.{u}} (ht : t ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u}) :
-    (∃ s ∈ FS.{u}, s = snoc t k ∧ ZFSet.pair s j ∈ V ∧ ZFSet.pair t j ∉ V) ↔ Gap V t k j :=
+theorem gap_iff {V t k j : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) (hk : k ∈ ZFSet.omega.{u}) :
+    (∃ s ∈ natSeqs.{u}, s = snoc t k ∧ ZFSet.pair s j ∈ V ∧ ZFSet.pair t j ∉ V) ↔ Gap V t k j :=
   ⟨fun ⟨_, _, he, h⟩ ↦ by subst he; exact h, fun h ↦ ⟨_, snoc_mem_finSeqs ht hk, rfl, h⟩⟩
 
 theorem exists_open_set (hF : F ∈ N) (hO : O ∈ N) (he : e ∈ N) {Neg : ZFSet.{u}}
-    (hn : Neg ∈ N) : ∃ V ∈ N, V ⊆ ZFSet.prod FS ZFSet.omega ∧
-      ∀ t ∈ FS.{u}, ∀ j, ZFSet.pair t j ∈ V ↔ Open F O e Neg t j := by
+    (hn : Neg ∈ N) : ∃ V ∈ N, V ⊆ ZFSet.prod natSeqs ZFSet.omega ∧
+      ∀ t ∈ natSeqs.{u}, ∀ j, ZFSet.pair t j ∈ V ↔ Open F O e Neg t j := by
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   have h : Definable2 N (Open F O e Neg) :=
     (((PureDelta0.mem 1 2).and (PureDelta0.ball 4 (PureDelta0.ball 4
       ((pair_pair_mem 1 2 0 7).imp (PureDelta0.pair_mem 3 1 8).not)))).toDefinable2 (M := N)
         [ZFSet.omega, F, O, e, Neg] (by simp [hw, hF, hO, he, hn])).of_iff fun _ _ ↦ Iff.rfl
-  exact ⟨_, pairSep_mem h FS_mem hw, pairSep_subset, fun t ht j ↦ pair_mem_pairSep.trans
+  exact ⟨_, pairSep_mem h natSeqs_mem hw, pairSep_subset, fun t ht j ↦ pair_mem_pairSep.trans
     ⟨fun h ↦ h.2.2, fun h ↦ ⟨ht, h.1, h⟩⟩⟩
 
 /-- The selection of successors. The sections of `E` are infinite subsets of `K(t)`, for each number
@@ -120,23 +120,23 @@ with the property `C` exists. At the other sequences the section of `W` at `t �
 least new open numbers at the members of the section at `i` of a selection. -/
 private theorem exists_gap_sets (hF : F ∈ N) {C : ZFSet.{u} → Prop} (hC : Definable1 N C)
     {V : ZFSet.{u}} (hV : V ∈ N) :
-    ∃ K ∈ N, (∀ t k, ZFSet.pair t k ∈ K ↔ t ∈ FS.{u} ∧ k ∈ ZFSet.omega.{u} ∧
+    ∃ K ∈ N, (∀ t k, ZFSet.pair t k ∈ K ↔ t ∈ natSeqs.{u} ∧ k ∈ ZFSet.omega.{u} ∧
         ∃ j ∈ ZFSet.omega.{u}, Gap V t k j) ∧
-      ∃ K₀ ∈ N, K₀ ⊆ ZFSet.prod FS ZFSet.omega ∧ (∀ t k, ZFSet.pair t k ∈ K₀ ↔
+      ∃ K₀ ∈ N, K₀ ⊆ ZFSet.prod natSeqs ZFSet.omega ∧ (∀ t k, ZFSet.pair t k ∈ K₀ ↔
         ZFSet.pair t k ∈ K ∧ ¬ ∃ E ∈ powersetIn N (ZFSet.prod ZFSet.omega ZFSet.omega),
           C E ∧ Selects F K V t E) ∧
-      ∃ W ∈ N, (∀ s, (∃ j, ZFSet.pair s j ∈ W) → ∃ t ∈ FS.{u}, ∃ i ∈ ZFSet.omega.{u},
+      ∃ W ∈ N, (∀ s, (∃ j, ZFSet.pair s j ∈ W) → ∃ t ∈ natSeqs.{u}, ∃ i ∈ ZFSet.omega.{u},
           s = snoc t i ∧ ∃ E, C E ∧ ∀ j, ZFSet.pair s j ∈ W → ∃ k ∈ ZFSet.omega.{u},
             ZFSet.pair i k ∈ E ∧ Gap V t k j) ∧
-        ∀ t ∈ FS.{u}, (∃ E ∈ powersetIn N (ZFSet.prod ZFSet.omega ZFSet.omega),
+        ∀ t ∈ natSeqs.{u}, (∃ E ∈ powersetIn N (ZFSet.prod ZFSet.omega ZFSet.omega),
             C E ∧ Selects F K V t E) →
           ∃ E, Selects F K V t E ∧ ∀ i ∈ ZFSet.omega.{u}, ∀ j ∈ ZFSet.omega.{u},
             ZFSet.pair (snoc t i) j ∈ W ↔ ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair i k ∈ E ∧
               Gap V t k j ∧ ∀ l ∈ j, ¬ Gap V t k l := by
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
-  have hFS : FS.{u} ∈ N := FS_mem
+  have hFS : natSeqs.{u} ∈ N := natSeqs_mem
   have hQ := powersetIn_mem (prod_mem hw hw)
-  let K := ZFSet.pairSep (fun t k ↦ ∃ j ∈ ZFSet.omega.{u}, Gap V t k j) FS ZFSet.omega
+  let K := ZFSet.pairSep (fun t k ↦ ∃ j ∈ ZFSet.omega.{u}, Gap V t k j) natSeqs ZFSet.omega
   have hK : K ∈ N := pairSep_mem (by unfold Gap snoc; zfdef) hFS hw
   let G := fun t E ↦ C E ∧ Selects F K V t E
   have hG : Definable2 N G := by
@@ -150,13 +150,13 @@ private theorem exists_gap_sets (hF : F ∈ N) {C : ZFSet.{u} → Prop} (hC : De
       exact ⟨E, hE, fun _ ↦ h⟩
     · exact ⟨∅, (mem_powersetIn (prod_mem hw hw)).mpr ⟨empty_mem N, ZFSet.empty_subset _⟩,
         fun h' ↦ (h h').elim⟩
-  let W := ZFSet.pairSep (fun s j ↦ ∃ t ∈ FS.{u}, ∃ i ∈ ZFSet.omega.{u}, s = snoc t i ∧
+  let W := ZFSet.pairSep (fun s j ↦ ∃ t ∈ natSeqs.{u}, ∃ i ∈ ZFSet.omega.{u}, s = snoc t i ∧
     ∃ E ∈ powersetIn N (ZFSet.prod ZFSet.omega ZFSet.omega), ZFSet.pair t E ∈ f ∧ G t E ∧
       ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair i k ∈ E ∧ Gap V t k j ∧ ∀ l ∈ j, ¬ Gap V t k l)
-        FS ZFSet.omega
+        natSeqs ZFSet.omega
   have hW : W ∈ N := pairSep_mem (by unfold Gap snoc; zfdef [hG]) hFS hw
   have hfi := isFunction_of_isFunc hff
-  have key {t i j : ZFSet.{u}} (ht : t ∈ FS.{u}) (hi : i ∈ ZFSet.omega.{u})
+  have key {t i j : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) (hi : i ∈ ZFSet.omega.{u})
       (h : ZFSet.pair (snoc t i) j ∈ W) : G t (apply f t) ∧ ∃ k ∈ ZFSet.omega.{u},
         ZFSet.pair i k ∈ apply f t ∧ Gap V t k j ∧ ∀ l ∈ j, ¬ Gap V t k l := by
     obtain ⟨-, -, t', ht', i', hi', he, E, -, htE, h⟩ := pair_mem_pairSep.mp h
@@ -164,7 +164,7 @@ private theorem exists_gap_sets (hF : F ∈ N) {C : ZFSet.{u} → Prop} (hC : De
     obtain rfl := snoc_inj ht hi hi' he
     rwa [apply_eq_of_mem hfi htE]
   refine ⟨K, hK, fun _ _ ↦ pair_mem_pairSep, ZFSet.pairSep (fun t k ↦ ZFSet.pair t k ∈ K ∧
-    ¬ ∃ E ∈ powersetIn N (ZFSet.prod ZFSet.omega ZFSet.omega), G t E) FS ZFSet.omega,
+    ¬ ∃ E ∈ powersetIn N (ZFSet.prod ZFSet.omega ZFSet.omega), G t E) natSeqs ZFSet.omega,
       pairSep_mem (by zfdef [hG]) hFS hw, pairSep_subset, fun t k ↦ pair_mem_pairSep.trans
         ⟨fun h ↦ h.2.2, fun h ↦ ⟨(pair_mem_pairSep.mp h.1).1, (pair_mem_pairSep.mp h.1).2.1, h⟩⟩,
       W, hW, fun s ⟨j, hj⟩ ↦ ?_, fun t ht hex ↦ ?_⟩
@@ -186,10 +186,10 @@ consists of open numbers or of new open numbers along a selection with the prope
 theorem exists_test_sets_of_selects (h : IsCopy F R O e) (hF : F ∈ N)
     (hFu : ∀ φ ∈ F, ∀ ψ ∈ F, φ ∪ ψ ∈ F) (hO : O ∈ N) (he : e ∈ N)
     {C : ZFSet.{u} → Prop} (hC : Definable1 N C)
-    (hsel : ∀ V K, V ∈ N → K ∈ N → K ⊆ ZFSet.prod FS ZFSet.omega →
-      (∀ t ∈ FS.{u}, ∀ j ∈ ZFSet.omega.{u}, ∃ ψ ∈ F, ∀ k ∈ ZFSet.omega.{u}, Gap V t k j →
+    (hsel : ∀ V K, V ∈ N → K ∈ N → K ⊆ ZFSet.prod natSeqs ZFSet.omega →
+      (∀ t ∈ natSeqs.{u}, ∀ j ∈ ZFSet.omega.{u}, ∃ ψ ∈ F, ∀ k ∈ ZFSet.omega.{u}, Gap V t k j →
         ZFSet.pair t k ∈ ψ) →
-      (∀ t ∈ FS.{u}, ∀ E ∈ powersetIn N (ZFSet.prod ZFSet.omega ZFSet.omega), C E →
+      (∀ t ∈ natSeqs.{u}, ∀ E ∈ powersetIn N (ZFSet.prod ZFSet.omega ZFSet.omega), C E →
         ¬ Selects F K V t E) → K ∈ F)
     {Neg Pos : ZFSet.{u}} (hn : Neg ∈ N)
     (hnm : ∀ j ξ η, ZFSet.pair j ξ ∈ Neg → ZFSet.pair η ξ ∈ R → ZFSet.pair j η ∈ Neg)
@@ -197,16 +197,16 @@ theorem exists_test_sets_of_selects (h : IsCopy F R O e) (hF : F ∈ N)
     (hnp : ∀ j ξ, ZFSet.pair j ξ ∈ Neg → ZFSet.pair j ξ ∉ Pos) (hRO : R ⊆ ZFSet.prod O O)
     {ξ₀ : ZFSet.{u}} (hex : ∀ ξ, ZFSet.pair ξ ξ₀ ∈ R → ∀ m ∈ ZFSet.omega.{u},
       ∃ η, ZFSet.pair η ξ ∈ R ∧ ∃ j ∈ ZFSet.omega.{u}, m ∈ j ∧ ZFSet.pair j η ∈ Pos) :
-    ∃ V ∈ N, ∃ W ∈ N, (∀ t ∈ FS.{u}, ∀ j, ZFSet.pair t j ∈ V ↔ Open F O e Neg t j) ∧
-      (∀ s, (∃ j, ZFSet.pair s j ∈ W) → ∃ t ∈ FS.{u}, ∃ i ∈ ZFSet.omega.{u}, s = snoc t i ∧
+    ∃ V ∈ N, ∃ W ∈ N, (∀ t ∈ natSeqs.{u}, ∀ j, ZFSet.pair t j ∈ V ↔ Open F O e Neg t j) ∧
+      (∀ s, (∃ j, ZFSet.pair s j ∈ W) → ∃ t ∈ natSeqs.{u}, ∃ i ∈ ZFSet.omega.{u}, s = snoc t i ∧
         ∃ E, C E ∧ ∀ j, ZFSet.pair s j ∈ W → ∃ k ∈ ZFSet.omega.{u},
           ZFSet.pair i k ∈ E ∧ Gap V t k j) ∧
-      ∀ a : ZFSet.{u}, Meets V FS a → Meets W FS a →
+      ∀ a : ZFSet.{u}, Meets V natSeqs a → Meets W natSeqs a →
         ∀ ξ, ZFSet.pair ξ ξ₀ ∈ R → ∀ m ∈ ZFSet.omega.{u},
           ∃ j ∈ a, m ∈ j ∧ ZFSet.pair j ξ ∉ Neg := by
   obtain ⟨V, hV, hVs, hVo⟩ := exists_open_set (N := N) hF hO he hn
   obtain ⟨K, hK, hKm, K₀, hK₀N, hK₀s, hK₀m, W, hW, hWC, hWm⟩ := exists_gap_sets hF hC hV
-  have hsn {t k : ZFSet.{u}} (ht : t ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u}) :=
+  have hsn {t k : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) (hk : k ∈ ZFSet.omega.{u}) :=
     snoc_mem_finSeqs ht hk
   refine ⟨V, hV, W, hW, hVo, hWC, fun a haV haW ξ₁ hξ₁ m hm ↦ ?_⟩
   by_contra hcon
@@ -216,7 +216,7 @@ theorem exists_test_sets_of_selects (h : IsCopy F R O e) (hF : F ∈ N)
   have hVw {t j : ZFSet.{u}} (h : ZFSet.pair t j ∈ V) : j ∈ ZFSet.omega.{u} :=
     (ZFSet.pair_mem_prod.mp (hVs h)).2
   -- a number which is not open at `t` is open only at successors which some assignment excludes
-  have hgap (t : ZFSet.{u}) (ht : t ∈ FS.{u}) (j : ZFSet.{u}) (hj : j ∈ ZFSet.omega.{u}) :
+  have hgap (t : ZFSet.{u}) (ht : t ∈ natSeqs.{u}) (j : ZFSet.{u}) (hj : j ∈ ZFSet.omega.{u}) :
       ∃ ψ ∈ F, ∀ k ∈ ZFSet.omega.{u}, Gap V t k j → ZFSet.pair t k ∈ ψ := by
     by_cases ho : ZFSet.pair t j ∈ V
     · exact ⟨φ, hφ, fun k _ hg ↦ (hg.2 ho).elim⟩
@@ -234,13 +234,13 @@ theorem exists_test_sets_of_selects (h : IsCopy F R O e) (hF : F ∈ N)
       (((mem_powersetIn (prod_mem omega_mem omega_mem)).mp hE).2 hk)).2 hk)).2 ⟨E, hE, hCE, hs.1,
         fun i hi k hk h ↦ ((hK₀m t k).mp (hs.2.1 i hi k hk h)).1, hs.2.2⟩
   -- numbers open at a sequence allowed by `φ` avoid `a` from `m` on
-  have hA {t j : ZFSet.{u}} (ht : t ∈ FS.{u}) (hal : ALe t φ s φ)
+  have hA {t j : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) (hal : ALe t φ s φ)
       (hj : ZFSet.pair t j ∈ V) (hja : j ∈ a) (hmj : m ∈ j) : False := by
     obtain ⟨η, hη, hc⟩ := h.surj t ht φ hφ
     have hηξ := (h.le_iff η hη ξ₁ (hle hξ₁).1 t ht s hs φ hφ φ hφ hc hc₁).mpr hal
     exact ((hVo t ht j).mp hj).2 η hη φ hφ hc (hnm _ _ _ (hcon j hja hmj) hηξ)
   -- at sequences allowed by `φ` there is no selection
-  have hG {t : ZFSet.{u}} (ht : t ∈ FS.{u}) (hal : ALe t φ s φ) : ¬ ∃ E ∈ powersetIn N
+  have hG {t : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) (hal : ALe t φ s φ) : ¬ ∃ E ∈ powersetIn N
       (ZFSet.prod ZFSet.omega ZFSet.omega), C E ∧ Selects F K V t E := fun hex ↦ by
     obtain ⟨E, ⟨hEo, hEK, hEf, hEF⟩, hEW⟩ := hWm t ht hex
     obtain ⟨i, hi, hiφ⟩ := hEF φ hφ
@@ -268,7 +268,7 @@ theorem exists_test_sets_of_selects (h : IsCopy F R O e) (hF : F ∈ N)
       · obtain ⟨j, hj, h1, h2⟩ := hg
         exact ⟨j, hj, fun i hi h3 h4 ↦ omega_subset_of_not_mem hj hi fun h5 ↦ h4 j h5 h1⟩
       · exact ⟨∅, ZFSet.omega_zero, fun j hj h1 h2 ↦ (hg ⟨j, hj, h1, h2⟩).elim⟩
-    obtain ⟨j, hj, hmj, hja, hjW⟩ := haW _ (hsn ht hi) hWo _ (omega_union hm hd)
+    obtain ⟨j, hj, hmj, hja, hjW⟩ := haW _ (hsn ht hi) hWo _ (union_mem_omega hm hd)
     obtain ⟨k, hkw, hk, h1, h2⟩ := (hEW i hi j hj).mp hjW
     by_cases hkφ : ZFSet.pair t k ∈ φ
     · exact ZFSet.mem_irrefl _ (hdc k (hcφ k hkw ⟨hk, hkφ⟩) j hj h1 h2 |>.trans
@@ -279,7 +279,7 @@ theorem exists_test_sets_of_selects (h : IsCopy F R O e) (hF : F ∈ N)
   have hal' {t : ZFSet.{u}} (hal : ALe t (φ ∪ K₀) s (φ ∪ K₀)) : ALe t φ s φ :=
     ⟨hal.1, fun _ h ↦ h, fun u hu k hk h1 h2 h3 ↦
       hal.2.2 u hu k hk h1 h2 (ZFSet.mem_union.mpr (.inl h3))⟩
-  have hD {t : ZFSet.{u}} (ht : t ∈ FS.{u}) :
+  have hD {t : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) :
       ALe t (φ ∪ K₀) s (φ ∪ K₀) → ∀ j, ZFSet.pair t j ∈ V → ZFSet.pair s j ∈ V := by
     generalize hd : dom t = d
     induction d using ZFSet.inductionOn generalizing t with
@@ -325,13 +325,13 @@ theorem exists_test_sets (h : IsCopy (small N B S) R O e) (hB : B ∈ N) (hS : S
     (hnp : ∀ j ξ, ZFSet.pair j ξ ∈ Neg → ZFSet.pair j ξ ∉ Pos) (hRO : R ⊆ ZFSet.prod O O)
     {ξ₀ : ZFSet.{u}} (hex : ∀ ξ, ZFSet.pair ξ ξ₀ ∈ R → ∀ m ∈ ZFSet.omega.{u},
       ∃ η, ZFSet.pair η ξ ∈ R ∧ ∃ j ∈ ZFSet.omega.{u}, m ∈ j ∧ ZFSet.pair j η ∈ Pos) :
-    ∃ V ∈ N, ∃ W ∈ N, ∀ a : ZFSet.{u}, Meets V FS a → Meets W FS a →
+    ∃ V ∈ N, ∃ W ∈ N, ∀ a : ZFSet.{u}, Meets V natSeqs a → Meets W natSeqs a →
       ∀ ξ, ZFSet.pair ξ ξ₀ ∈ R → ∀ m ∈ ZFSet.omega.{u},
         ∃ j ∈ a, m ∈ j ∧ ZFSet.pair j ξ ∉ Neg := by
-  have hsel (V K : ZFSet.{u}) (_ : V ∈ N) (hK : K ∈ N) (hKs : K ⊆ ZFSet.prod FS ZFSet.omega)
-      (hgap : ∀ t ∈ FS.{u}, ∀ j ∈ ZFSet.omega.{u}, ∃ ψ ∈ small N B S, ∀ k ∈ ZFSet.omega.{u},
+  have hsel (V K : ZFSet.{u}) (_ : V ∈ N) (hK : K ∈ N) (hKs : K ⊆ ZFSet.prod natSeqs ZFSet.omega)
+      (hgap : ∀ t ∈ natSeqs.{u}, ∀ j ∈ ZFSet.omega.{u}, ∃ ψ ∈ small N B S, ∀ k ∈ ZFSet.omega.{u},
         Gap V t k j → ZFSet.pair t k ∈ ψ)
-      (hno : ∀ t ∈ FS.{u}, ∀ E ∈ powersetIn N (ZFSet.prod ZFSet.omega ZFSet.omega), True →
+      (hno : ∀ t ∈ natSeqs.{u}, ∀ E ∈ powersetIn N (ZFSet.prod ZFSet.omega ZFSet.omega), True →
         ¬ Selects (small N B S) K V t E) : K ∈ small N B S := by
     refine mem_small.mpr ⟨hK, hKs, fun t ht D hD hDw ho hDK ↦ ?_⟩
     by_contra hc

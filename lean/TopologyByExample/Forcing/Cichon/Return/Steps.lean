@@ -62,7 +62,7 @@ theorem addTree (hr : SameReals M.carrier N.carrier)
   let P := addOmega1Poset N.carrier _ ha
   refine CTM.Next.of_change N P (fun hv ↦ h hv.profile) fun _ hg ↦ ?_
   have hd := addOmega1Poset_forces_diamondIn N ha (ZFSet.mem_singleton.mpr rfl) hg
-  have hc := (isCountablyClosedIn_iff_isSigmaClosed P).mp (addOmega1Poset_isCountablyClosed ha)
+  have hc := addOmega1Poset_isCountablyClosed ha
   exact ⟨compose hr (.of_sigma_closed N hc hg), holds_continuumHypothesis
     (diamondIn_implies_chIn hd) false (iff_of_false Bool.false_ne_true
       (not_not_intro (diamondIn_implies_existsBinarySouslinTreeIn hd)))⟩

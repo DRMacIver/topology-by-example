@@ -51,12 +51,12 @@ include g
 theorem covers (hf : f ∈ V) (hy : Y ∈ V) (hr : Reads R H X Y)
     (ha : Meets (values (assignments V I) e H) f X) :
     ∃ p ∈ H, CoversBelow R O (assignments V I) e f Y p := by
-  have hF : FS.{u} ∈ V := FS_mem
+  have hF : natSeqs.{u} ∈ V := natSeqs_mem
   have hm := assignments_mem g.imem
   have he := g.emem
   have hl := g.rmem
   have ho := g.omem
-  let U := ZFSet.sep (fun q ↦ ∃ s ∈ FS, ∃ φ ∈ assignments V I,
+  let U := ZFSet.sep (fun q ↦ ∃ s ∈ natSeqs, ∃ φ ∈ assignments V I,
     ZFSet.pair q (ZFSet.pair s φ) ∈ e ∧ ∃ a ∈ ran s, ∃ b ∈ ZFSet.omega, ∃ z ∈ ZFSet.omega,
       ZFSet.pair (ZFSet.pair a b) z ∈ f ∧
         ¬ ∃ r ∈ O, ZFSet.pair r q ∈ R ∧ (ZFSet.pair r b ∈ Y ∨ ZFSet.pair r z ∈ Y)) O
@@ -81,7 +81,7 @@ theorem covers (hf : f ∈ V) (hy : Y ∈ V) (hr : Reads R H X Y)
     hz, hpair, hno⟩)
 
 theorem sprouts_large (hm : Marks R O (assignments V I) e Y p W)
-    (hc : CoversBelow R O (assignments V I) e f Y p) (hs : s ∈ FS) :
+    (hc : CoversBelow R O (assignments V I) e f Y p) (hs : s ∈ natSeqs) :
     Large f (Sprout W s) := by
   intro a ha b hb z hz hpair
   have ht := snoc_mem_finSeqs hs ha

@@ -62,7 +62,7 @@ theorem union_of_chain (hU : U ∈ V) (hc : IsCountableIn V U) (hs : U ⊆ Q.P)
 
 /-- Countable closure holds also for a presentation with redundant labels. -/
 theorem closed : IsCountablyClosedIn V Q := by
-  refine (isCountablyClosedIn_iff_isSigmaClosed Q).mpr fun f hf hff hd ↦ ?_
+  intro f hf hff hd
   have ht {m n : ℕ} (h : m ≤ n) : Q.Le (apply f (zfNat n)) (apply f (zfNat m)) := by
     induction n, h using Nat.le_induction with
     | base => exact .refl (apply_mem_codomain hff (zfNat_mem_omega _))

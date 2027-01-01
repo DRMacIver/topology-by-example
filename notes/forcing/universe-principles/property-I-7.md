@@ -137,7 +137,7 @@ At the level `paper`, I is open in 33 of the 101 rows; 9 of them have a model of
 
 Not needed for the row, which is compiled by the route of section 7. Steps 12 and 13 would need more than a weaker hypothesis: `exists_cohen` and `FSFrame.cccPreorders_exists_cohenName` take the book as an argument and give the Cohen name only behind an existential quantifier, so the name has to be defined before the book.
 
-Write W for the ground, L for lambda = `lmaLambda W`. Names marked (exists) were read; the others are to be written. Many lemmas of `LargeMAModel.lean` are private and need `import all`, as in `LargeMASplitting`.
+Write W for the ground, L for lambda = `lmaLambda W`. Names marked (exists) were read; the others are to be written. Many lemmas of `MartinAxiom/LargeContinuum.lean` are private and need `import all`, as in `LargeMASplitting`.
 
 1. **Ground.** `addOmega1Poset` with kappa = (aleph_{omega+1})^+ over `exists_ctm_constructible`: CH, Souslin tree, alephs up to aleph_omega (exists: `addOmega1Poset_isCountablyClosed`, `_aleph2_cc_of_ch`, `_adds_kappa_subsets`, `aleph2CC_and_countablyClosed_preserves_alephOmega`). New: aleph_{omega+1} and its successor are preserved, so 2^aleph1 does not inject into L.
 2. **Counting in W.** `cntSubsetsIn (fsDomain W L)` injects into L. The library has it under GCH (`lma_hasInjectionIn_cntSubsets_of_gch`); transfer it from the constructible model, since no countable sets are added.

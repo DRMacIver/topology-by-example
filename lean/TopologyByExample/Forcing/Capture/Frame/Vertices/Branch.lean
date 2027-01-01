@@ -45,7 +45,7 @@ private theorem child (h : IsSacksTree V T) {s : ZFSet.{u}} (hs : s ∈ T) :
     ∃ b ∈ zfNat.{u} 2, snoc s b ∈ T := by
   obtain ⟨u, hu, hsu, h0, -⟩ := h.exists_split hs
   by_cases he : s = u
-  · exact ⟨_, empty_mem_zfNat_two, he.symm ▸ h0⟩
+  · exact ⟨_, zero_mem_two, he.symm ▸ h0⟩
   obtain ⟨hi, hle⟩ := exists_snoc_subset_of_ssubset
     (h.subset_finSeqs hs) (h.subset_finSeqs hu) hsu he
   obtain ⟨m, -, hf⟩ := mem_finSeqs.mp (h.2.1 hu)
@@ -77,7 +77,7 @@ theorem common_branch (hf : f ∈ V) (ht : ∀ i ∈ ZFSet.omega.{u}, IsSacksTre
       exact (ht _ hi).prefix_mem hsi
         (restrict_mem_finSeqs ((ht _ hi).subset_finSeqs hsi) hl hm) ZFSet.sep_subset
     by_cases h0 : R (snoc s ∅)
-    · exact ⟨_, empty_mem_zfNat_two, (h _).mpr h0⟩
+    · exact ⟨_, zero_mem_two, (h _).mpr h0⟩
     refine ⟨_, zfNat_one_mem_two, (h _).mpr ?_⟩
     unfold R at h0
     push Not at h0

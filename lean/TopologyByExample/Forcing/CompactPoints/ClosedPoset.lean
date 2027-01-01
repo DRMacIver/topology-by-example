@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Adherence
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+public import TopologyByExample.Forcing.Preservation.Closed
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.Definability.Choice
 
@@ -146,7 +147,7 @@ theorem descend_le : (descend S hz hzu).Le d c ↔
 /-- **The poset is countably closed** if there is no free sequence. -/
 theorem descend_isCountablyClosed (hF : NoFree V R) :
     IsCountablyClosedIn V (descend S hz hzu) := by
-  refine (isCountablyClosedIn_iff_isSigmaClosed _).mpr fun s hs hsf hd ↦ ?_
+  intro s hs hsf hd
   have hm (n : ℕ) : apply s (zfNat n) ∈ closers V I R k z :=
     apply_mem_codomain hsf (zfNat_mem_omega n)
   have hle {m n : ℕ} (h : m ≤ n) :

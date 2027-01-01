@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CoherentNormality.Internal
 public import TopologyByExample.Forcing.CoherentTree.Poset
+public import TopologyByExample.Forcing.Preservation.ProductCCC
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CoherentNormality.Finite
 import TopologyByExample.Forcing.CoherentNormality.Sparse

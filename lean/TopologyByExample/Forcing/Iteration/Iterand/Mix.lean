@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.CS.Reflect
 public import TopologyByExample.Forcing.Iteration.Iterand.Basic
 public import TopologyByExample.Forcing.Model.Elements
 

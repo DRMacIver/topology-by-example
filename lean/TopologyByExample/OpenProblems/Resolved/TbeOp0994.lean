@@ -11,6 +11,9 @@ import TopologyByExample.OpenProblems.Resolved.BorelLifting
 import TopologyByExample.Forcing.Principles.Coding
 import TopologyByExample.Forcing.Principles.Sentences
 import TopologyByExample.Forcing.Ambient.Poset
+import TopologyByExample.Forcing.Ambient.Tree
+import TopologyByExample.Forcing.Model.Countable
+import TopologyByExample.Forcing.Poset.Superset
 import TopologyByExample.Cardinals.SpacesCore
 
 /-!

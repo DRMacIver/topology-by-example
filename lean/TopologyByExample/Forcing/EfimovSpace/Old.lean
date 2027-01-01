@@ -97,7 +97,7 @@ theorem IsStageBase.recover (hα : α ∈ aleph2In M.carrier) (hl : IsLim α)
     have hβ' := ground_subset hC (C.index_succ (hlift.two.symm ▸ hα))
       (TransitiveModel.trans aleph1In_mem (hlift.one.symm ▸ hβ))
     let X := ZFSet.sep (fun j ↦ ZFSet.pair j β ∈ Y) ZFSet.omega
-    have hx := small (Z := X) (sep_mem_of_definable (by tvdef) omega_mem) hw
+    have hx := small (Z := X) (sep_mem_of_definable (by zfdef) omega_mem) hw
       isCountableIn_omega ZFSet.sep_subset
     obtain ⟨D, hD, h | h⟩ := hu.ultra.decides X hx
     · exact (hn ⟨β, hβ, D, hD, fun j hj ↦ (ZFSet.mem_sep.mp (h j hj)).2⟩).elim

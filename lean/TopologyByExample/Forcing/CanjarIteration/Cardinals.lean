@@ -10,7 +10,7 @@ public import TopologyByExample.Forcing.CantorSpace.Basic
 public import TopologyByExample.Forcing.CantorSpace.Category
 public import TopologyByExample.Forcing.CantorSpace.CountableForcing
 public import TopologyByExample.Forcing.HechlerIteration.Cond
-import TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.Iteration.CaptureFamilies
 import TopologyByExample.Forcing.Sequence.Binary
 
 /-!
@@ -167,7 +167,7 @@ private theorem exists_cohen (h : Stage N O ZFSet.omega rndBinSeqs B R) (hO : O 
         zfdef
       obtain ⟨s, hs, hsT⟩ := hmeets T hT ⟨ZFSet.sep_subset, fun r hr ↦ by
         obtain ⟨m, rfl⟩ := mem_omega_iff.mp hn
-        obtain ⟨t, ht, hrt, hm, -⟩ := extend_const_mem_rndBinSeqs hr empty_mem_zfNat_two (m + 1)
+        obtain ⟨t, ht, hrt, hm, -⟩ := extend_const_mem_rndBinSeqs hr zero_mem_two (m + 1)
         exact ⟨t, ht, hrt, fun h ↦ (ZFSet.mem_sep.mp h).2 (hm (ZFSet.mem_insert _ _))⟩⟩
       have hns : n ∈ dom s := by
         by_contra hns

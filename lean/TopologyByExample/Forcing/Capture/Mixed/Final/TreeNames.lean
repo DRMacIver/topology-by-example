@@ -254,7 +254,7 @@ theorem exists_nice_name_of_small_subset (M : CTM.{u}) (P : ForcingPoset M.carri
           fun _ hw ↦ by
             obtain ⟨_, _, rfl, he⟩ := (pair_mem_pairSep.mp hw).2.2
             obtain ⟨hc, rfl⟩ := ZFSet.pair_inj.mp he
-            exact congrArg (fun a ↦ ZFSet.pair a p) (check_inj_pfa hc.symm)⟩⟩,
+            exact congrArg (fun a ↦ ZFSet.pair a p) (check_injective hc.symm)⟩⟩,
       fun _ _ _ _ _ _ h1 h2 ↦ by
         obtain ⟨_, _, rfl, rfl⟩ := (pair_mem_pairSep.mp h1).2.2
         obtain ⟨_, _, he, rfl⟩ := (pair_mem_pairSep.mp h2).2.2

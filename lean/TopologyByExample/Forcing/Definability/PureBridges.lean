@@ -16,6 +16,8 @@ some variables are replaced by elements of the model. The graph of a function de
 on `∈` with a `PureDelta0` step is an element of the model.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+The pair membership lemma was moved here by Codex (OpenAI's AI model) working under the
+direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -184,5 +186,10 @@ theorem PureDelta0.toDefinablePred {P : (ℕ → ZFSet.{u}) → Prop} (h : PureD
     funext i; exact interleave_even ρ (fun _ => ∅) i
   rw [hcomp]
   exact (hφ M TransitiveModel.trans ρ hρ).symm
+
+/-- Membership of an ordered pair in a fixed ground-model set is definable. -/
+theorem definablePred_pair_mem_const {c : ZFSet.{u}} (hc : c ∈ M) :
+    DefinablePred M (fun ρ => ZFSet.pair (ρ 0) (ρ 1) ∈ c) :=
+  (Delta0Pred.pair_mem_const TransitiveModel.trans TransitiveModel.nonempty hc 0 1).toDefinable
 
 end TopologyByExample.Forcing

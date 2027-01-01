@@ -19,7 +19,8 @@ predensity of the latter projection. Keeping all the witnesses in the
 projection allows a change of coordinates to act on it.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+David R. MacIver. The proof of definability for successor projections was simplified
+by Codex under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public section
@@ -134,12 +135,8 @@ theorem exists_succ_projection (hg : γ ∈ aleph2In M.carrier) (hU : U ∈ M.ca
           (fsIterLe M.carrier b.book (aleph2In M.carrier)) b.e γ U s m k v := by
   have hγ : γ ∈ M.carrier := trans aleph2In_mem hg
   have hle := fsIterLe_mem b.book_mem b.func (ZFSet.mem_insert _ _)
-  have he (i) (hi : i ∈ aleph2In M.carrier) : apply b.e i ∈
-      funsIn M.carrier (aleph1In M.carrier) (fsRndTreeNames M.carrier i) :=
-    (mem_funsIn aleph1In_mem (fsRndTreeNames_mem (trans aleph2In_mem hi))).mpr
-      ⟨apply_mem b.e_mem (trans aleph2In_mem hi), (b.stage i hi).2.2.1⟩
   obtain ⟨V, hV, hiff⟩ := exists_table (fsDomain_mem hγ)
-    (definable_succCovers hle b.e_mem he hg hU (trans rndBinSeqs_mem hs))
+    (definable_succCovers hle b.e_mem hg hU (trans rndBinSeqs_mem hs))
   have ha : Stage M (insert γ γ) := ZFSet.mem_insert_of_mem _ (zfSucc_mem_aleph2In hg)
   obtain ⟨W, hW, hsub, -, hWc, hWp⟩ :=
     thin_predense _ (fsIter_hasCCC M b.book_mem b.func _ ha) hU ((predense_iff b ha).mp h)

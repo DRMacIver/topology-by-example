@@ -73,7 +73,7 @@ theorem definable_large (hP : P ∈ N) (hR : R ∈ N) (hB : B ∈ N) (hY : Y ∈
     · obtain ⟨γ, h1, h2⟩ := h C ((mem_powersetIn hO).mpr ⟨hC, hCc.1⟩) hCc
       exact ⟨γ, ZFSet.mem_sep.mpr ⟨hCc.1 h1, h2⟩, h1⟩
   rw [key]
-  tvdef [hcl]
+  zfdef [hcl]
 
 theorem definable_decisive (hP : P ∈ N) (hB : B ∈ N) (hZ : Z ∈ N) (hK : K ∈ N) (hW : W ∈ N)
     (hY : Y ∈ N) (hU : U ∈ N) (hV : V ∈ N) (hc : c ∈ N) (hl : l ∈ N) (he : e ∈ N) (hh : h ∈ N) :
@@ -84,7 +84,7 @@ theorem definable_decisive (hP : P ∈ N) (hB : B ∈ N) (hZ : Z ∈ N) (hK : K 
   have hcv := definable_covIn he hh
   unfold Decisive Works linkedCell
   simp only [ZFSet.subset_def, ZFSet.mem_sep]
-  tvdef [hcv]
+  zfdef [hcv]
 
 /-- Below a large condition there is a decisive one. -/
 theorem StrongIn.exists_decisive (hN : M ⊆ N) (hs : StrongIn M N e h) (hP : P ∈ N)
@@ -102,10 +102,10 @@ theorem StrongIn.exists_decisive (hN : M ⊆ N) (hs : StrongIn M N e h) (hP : P 
   have hqN := trans hP hq
   let S := ZFSet.sep (fun γ ↦ ∃ p ∈ P, ZFSet.pair p q ∈ R ∧
     ∃ ρ ∈ B, ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y) (aleph1In N)
-  have hS : S ∈ N := sep_mem_of_definable (by tvdef) hO
+  have hS : S ∈ N := sep_mem_of_definable (by zfdef) hO
   obtain ⟨n, hn, hst⟩ := hq'.press_countable (S := S) hS hw isCountableIn_omega
     (R := fun n γ ↦ ∃ p ∈ P, ZFSet.pair p q ∈ R ∧ ZFSet.pair p n ∈ c ∧
-      ∃ ρ ∈ B, ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y) (by tvdef) fun γ hγ ↦ by
+      ∃ ρ ∈ B, ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y) (by zfdef) fun γ hγ ↦ by
     obtain ⟨-, p, hp, h2, h3⟩ := ZFSet.mem_sep.mp hγ
     obtain ⟨n, hn, h4⟩ := hL.color p hp
     exact ⟨n, hn, p, hp, h2, h4, h3⟩
@@ -115,7 +115,7 @@ theorem StrongIn.exists_decisive (hN : M ⊆ N) (hs : StrongIn M N e h) (hP : P 
       ∃ ρ ∈ B, ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y) S) (B := ZFSet.prod Z B)
     (P := fun γ v ↦ ∃ p ∈ P, ZFSet.pair p q ∈ R ∧ ZFSet.pair p n ∈ c ∧ ∃ z ∈ Z,
       ZFSet.pair p z ∈ l ∧ ∃ ρ ∈ B, v = ZFSet.pair z ρ ∧ ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y)
-    (sep_mem_of_definable (by tvdef) hS) (prod_mem hZN hBN) (by tvdef) fun γ hγ ↦ by
+    (sep_mem_of_definable (by zfdef) hS) (prod_mem hZN hBN) (by zfdef) fun γ hγ ↦ by
       obtain ⟨-, p, hp, h2, h3, ρ, hρ, h4⟩ := ZFSet.mem_sep.mp hγ
       obtain ⟨z, hz, h5⟩ := hL.label p hp
       exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hz, hρ⟩, p, hp, h2, h3, z, hz, h5, ρ, hρ, rfl, h4⟩
@@ -130,7 +130,7 @@ theorem StrongIn.exists_decisive (hN : M ⊆ N) (hs : StrongIn M N e h) (hP : P 
     exact ⟨p, hp, h4, h5, h6, h8⟩
   let U' := ZFSet.pairSep (fun x v ↦ ∃ O ∈ W, ∃ k ∈ K, ∃ z ∈ Z, ∃ ρ ∈ B, x = ZFSet.pair O k ∧
     v = ZFSet.pair z ρ ∧ ZFSet.pair O z ∈ V ∧ ZFSet.pair k ρ ∈ U) (ZFSet.prod W K) (ZFSet.prod Z B)
-  have hU' : U' ∈ M := pairSep_mem (by tvdef) (prod_mem hW hK) (prod_mem hZ hB)
+  have hU' : U' ∈ M := pairSep_mem (by zfdef) (prod_mem hW hK) (prod_mem hZ hB)
   have hUm {O k z ρ : ZFSet.{u}} : ZFSet.pair (ZFSet.pair O k) (ZFSet.pair z ρ) ∈ U' ↔
       (O ∈ W ∧ k ∈ K) ∧ (z ∈ Z ∧ ρ ∈ B) ∧ ZFSet.pair O z ∈ V ∧ ZFSet.pair k ρ ∈ U := by
     refine pair_mem_pairSep.trans ?_
@@ -178,7 +178,7 @@ theorem IsGenExt.strongIn_of_linked (hX : IsGenExt N N' P R H) (hN : M ⊆ N)
   have hd1 := definable_large hP hR hBN hY
   have hd2 := definable_decisive hP hBN (hN hZ) (hN hK) (hN hW) hY hUN (hN hV) hc hl he hh
   obtain ⟨q₀, hq₀, h2⟩ := hX.meets_dense (Φ := fun q ↦ ¬ Large N P R B Y q ∨
-    Decisive N P B Z K W Y U V c l e h q) (by tvdef [hd1, hd2]) fun q hq ↦ by
+    Decisive N P B Z K W Y U V c l e h q) (by zfdef [hd1, hd2]) fun q hq ↦ by
       by_cases h3 : Large N P R B Y q
       · obtain ⟨p, hp, h4, h5⟩ := hs.exists_decisive hN hP hR hL hc hl hZ hZi hW hWc hV hB hBi hK
           hKc hU hY hq h3
@@ -204,7 +204,7 @@ theorem IsGenExt.strongIn_of_linked (hX : IsGenExt N N' P R H) (hN : M ⊆ N)
   have hFN := mem_of_mem_finSubsetsIn hO hF
   refine hX.works_of_dense hi (Φ := fun q β ↦ ∃ A ∈ finSubsetsIn N (aleph1In N),
     (∀ γ ∈ A, α ∈ γ ∧ ∃ ρ ∈ B, ZFSet.pair k ρ ∈ U ∧ ZFSet.pair q (ZFSet.pair γ ρ) ∈ Y) ∧
-      CovIn N (aleph1In N) e h F A β) (by tvdef [hcv]) hq₀
+      CovIn N (aleph1In N) e h F A β) (by zfdef [hcv]) hq₀
     (fun β hβ q hq hqq ↦ ?_) fun β hβ q hq ⟨A, hA, h3, h4⟩ ↦ ⟨A, hA, fun γ hγ ↦ ?_,
       (covIn_iff hi hO (subset_of_mem_finSubsetsIn hO hA) hβ).mp h4⟩
   · obtain ⟨O, hO₁, hOz, hj⟩ := hL.joint q hq q₀ hq₀P hqq n hn hqn z hz hqz

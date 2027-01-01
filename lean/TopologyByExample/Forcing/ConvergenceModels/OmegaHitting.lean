@@ -66,7 +66,7 @@ theorem omegaHittingIn_iff_catchesRows :
       by_cases hc : ∃ n ∈ ZFSet.omega.{u}, ∃ m ∈ ZFSet.omega.{u},
           ZFSet.pair (ZFSet.pair n m) k ∈ p
       · obtain ⟨n, hn, m, hm, hnm⟩ := hc
-        obtain ⟨i, hi, hmi, hni⟩ := hs n hn _ (omega_union hj hm)
+        obtain ⟨i, hi, hmi, hni⟩ := hs n hn _ (union_mem_omega hj hm)
         refine ⟨i, hi, mem_tailRows.mpr ⟨hj, hi, mem_of_subset_of_mem hj hi
           (fun _ h ↦ ZFSet.mem_union.mpr (.inl h)) hmi⟩, pair_mem_pairSep.mpr
           ⟨hk, hi, fun n' hn' m' hm' h' ↦ ?_⟩⟩

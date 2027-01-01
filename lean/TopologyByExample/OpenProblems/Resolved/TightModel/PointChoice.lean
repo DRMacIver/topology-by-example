@@ -34,15 +34,15 @@ variable (D : Reading V) {M : CTM.{u}} (E : Reading M.carrier)
   {G : Set ZFSet.{u}}
 
 /-- Under CH all the point names can be coded by countable ordinals. -/
-theorem small (hch : CHIn V) (hx : Small V D.X) : Small V D.codes := by
+theorem small (hch : CHIn V) (hx : SmallIn V D.X) : SmallIn V D.codes := by
   have ht := D.tree
   have hp := D.points
   have hu := prod_mem ht hp
-  have hs : Small V (ZFSet.prod D.T D.X) := hasInjectionIn_prod_of_bounds
+  have hs : SmallIn V (ZFSet.prod D.T D.X) := hasInjectionIn_prod_of_bounds
     aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In ht hp
     (souslinTree_empty_and_inj ht D.souslin).2 hx
   apply hasInjectionIn_trans D.codes_mem (cntSubsetsIn_mem hu) aleph1In_mem _
-    (hs.countable_subsets hu hch)
+    (smallIn_countable_subsets hs hu hch)
   apply hasInjectionIn_of_subset D.codes_mem
   intro y hy
   have h := (mem_powersetIn hu).mp (ZFSet.mem_sep.mp hy).1

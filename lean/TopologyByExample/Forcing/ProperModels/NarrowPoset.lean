@@ -37,10 +37,10 @@ open TransitiveModel CanjarIteration Hechler Narrow
 
 /-- The formulas for the pairs of a finite sequence and a narrow set. -/
 def narrowBounded (M : CTM.{u}) {L : ZFSet.{u}} (hL : L ∈ M.carrier) : BoundedPoset M where
-  env := fun | 0 => ZFSet.omega | 1 => FS | _ => L
+  env := fun | 0 => ZFSet.omega | 1 => natSeqs | _ => L
   env_mem := by
     rintro (_ | _ | i)
-    exacts [omega_mem, FS_mem, hL]
+    exacts [omega_mem, natSeqs_mem, hL]
   C := fun ρ ↦ ∃ s ∈ ρ 2, (s ⊆ ρ 0 ∧ ∀ z ∈ ρ 0, z ∈ s ∨ z ∈ ρ 1) ∧ ∃ k ∈ ρ 1, ∀ n ∈ ρ 1, ∃ g ∈ ρ 2,
     ∀ i ∈ ρ 1, i ∈ ρ 0 → ZFSet.pair i n ∈ ρ 3 → ∃ j ∈ k, ZFSet.pair j i ∈ g
   C_def := .bex 2 (((PureDelta0.subset 0 1).and (.ball 1 ((PureDelta0.mem 0 1).or (.mem 0 3)))).and
@@ -63,9 +63,9 @@ variable {M : CTM.{u}} {L : ZFSet.{u}} (hL : L ∈ M.carrier) {V : Set ZFSet.{u}
   (hV : M.carrier ⊆ V)
 
 /-- The union of a sequence and a narrow set is a condition. -/
-theorem narrow_mem {s Y : ZFSet.{u}} (hs : s ∈ FS.{u}) (hY : Y ∈ V)
-    (h : IsNarrow ZFSet.omega FS L Y) : s ∪ Y ∈ ((narrowBounded M hL).poset hV).P := by
-  refine (BoundedPoset.mem_poset hV).mpr ⟨union_mem (TransitiveModel.trans FS_mem hs) hY,
+theorem narrow_mem {s Y : ZFSet.{u}} (hs : s ∈ natSeqs.{u}) (hY : Y ∈ V)
+    (h : IsNarrow ZFSet.omega natSeqs L Y) : s ∪ Y ∈ ((narrowBounded M hL).poset hV).P := by
+  refine (BoundedPoset.mem_poset hV).mpr ⟨union_mem (TransitiveModel.trans natSeqs_mem hs) hY,
     union_subset_base hs h.1, s, hs, hasStem_union h.1, ?_⟩
   obtain ⟨-, k, hk, hg⟩ := h
   refine ⟨k, hk, fun n hn ↦ ?_⟩
@@ -75,7 +75,7 @@ theorem narrow_mem {s Y : ZFSet.{u}} (hs : s ∈ FS.{u}) (hY : Y ∈ V)
 
 /-- Every condition is the union of a sequence and a narrow set. -/
 theorem exists_narrow {x : ZFSet.{u}} (hx : x ∈ ((narrowBounded M hL).poset hV).P) :
-    ∃ s ∈ FS.{u}, ∃ Y ∈ V, IsNarrow ZFSet.omega FS L Y ∧ x = s ∪ Y := by
+    ∃ s ∈ natSeqs.{u}, ∃ Y ∈ V, IsNarrow ZFSet.omega natSeqs L Y ∧ x = s ∪ Y := by
   obtain ⟨hxV, -, s, hs, hst, k, hk, hg⟩ := (BoundedPoset.mem_poset hV).mp hx
   refine ⟨s, hs, x ∩ ZFSet.omega, inter_mem hxV omega_mem,
     ⟨fun _ h ↦ (ZFSet.mem_inter.mp h).2, k, hk, fun n hn ↦ ?_⟩, ZFSet.ext fun z ↦ ?_⟩
@@ -85,8 +85,8 @@ theorem exists_narrow {x : ZFSet.{u}} (hx : x ∈ ((narrowBounded M hL).poset hV
     exact ⟨fun hz ↦ (hst.2 z hz).imp_right fun h ↦ ⟨hz, h⟩, fun h ↦ h.elim (hst.1 ·) (·.1)⟩
 
 /-- The order between unions of sequences and narrow sets. -/
-theorem narrow_le {s t Y Z : ZFSet.{u}} (hs : s ∈ FS.{u}) (ht : t ∈ FS.{u}) (hY : Y ∈ V)
-    (hZ : Z ∈ V) (hY' : IsNarrow ZFSet.omega FS L Y) (hZ' : IsNarrow ZFSet.omega FS L Z) :
+theorem narrow_le {s t Y Z : ZFSet.{u}} (hs : s ∈ natSeqs.{u}) (ht : t ∈ natSeqs.{u}) (hY : Y ∈ V)
+    (hZ : Z ∈ V) (hY' : IsNarrow ZFSet.omega natSeqs L Y) (hZ' : IsNarrow ZFSet.omega natSeqs L Z) :
     ((narrowBounded M hL).poset hV).Le (s ∪ Y) (t ∪ Z) ↔ NLe ZFSet.omega s Y t Z := by
   have h1 := hasStem_union (s := s) hY'.1
   have h2 := hasStem_union (s := t) hZ'.1
@@ -127,26 +127,26 @@ theorem isPicIn_narrow : IsPicIn V ((narrowBounded M hL).poset hV) :=
   BoundedPoset.isPicIn_poset hV (isProperIn_of_hasCCC _ (hasCCC_narrow hL hV))
 
 /-- The poset is a copy of the forcing with pairs. -/
-theorem exists_isCopy_narrow : ∃ e ∈ V, IsCopy V ZFSet.omega FS L
+theorem exists_isCopy_narrow : ∃ e ∈ V, IsCopy V ZFSet.omega natSeqs L
     ((narrowBounded M hL).poset hV).le ((narrowBounded M hL).poset hV).P e := by
   let Q := (narrowBounded M hL).poset hV
   have hP : Q.P ∈ V := Q.P_mem
-  have hF : FS.{u} ∈ V := FS_mem
+  have hF : natSeqs.{u} ∈ V := natSeqs_mem
   have hw : ZFSet.omega.{u} ∈ V := omega_mem
   have hp : powersetIn V ZFSet.omega ∈ V := powersetIn_mem hw
-  let e := ZFSet.pairSep (fun x q ↦ ∃ s ∈ FS.{u}, ∃ Y ∈ powersetIn V ZFSet.omega,
-    q = ZFSet.pair s Y ∧ x = s ∪ Y) Q.P (ZFSet.prod FS (powersetIn V ZFSet.omega))
+  let e := ZFSet.pairSep (fun x q ↦ ∃ s ∈ natSeqs.{u}, ∃ Y ∈ powersetIn V ZFSet.omega,
+    q = ZFSet.pair s Y ∧ x = s ∪ Y) Q.P (ZFSet.prod natSeqs (powersetIn V ZFSet.omega))
   have he : e ∈ V := pairSep_mem (by
     unfold Definable2
     zfdef) hP (prod_mem hF hp)
   have hm {x s Y : ZFSet.{u}} : ZFSet.pair x (ZFSet.pair s Y) ∈ e ↔
-      x ∈ Q.P ∧ s ∈ FS.{u} ∧ Y ∈ powersetIn V ZFSet.omega ∧ x = s ∪ Y := by
+      x ∈ Q.P ∧ s ∈ natSeqs.{u} ∧ Y ∈ powersetIn V ZFSet.omega ∧ x = s ∪ Y := by
     refine pair_mem_pairSep.trans (and_congr_right fun _ ↦ ⟨?_, ?_⟩)
     · rintro ⟨-, s', hs, Y', hY, h, hx⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
       exact ⟨hs, hY, hx⟩
     · exact fun ⟨hs, hY, hx⟩ ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨hs, hY⟩, s, hs, Y, hY, rfl, hx⟩
-  have hpw {Y : ZFSet.{u}} (hY : Y ∈ V) (h : IsNarrow ZFSet.omega FS L Y) :
+  have hpw {Y : ZFSet.{u}} (hY : Y ∈ V) (h : IsNarrow ZFSet.omega natSeqs L Y) :
       Y ∈ powersetIn V ZFSet.omega := (mem_powersetIn hw).mpr ⟨hY, h.1⟩
   refine ⟨e, he, fun x hx ↦ ?_, fun s hs Y hY hY' ↦ ?_, ?_, ?_⟩
   · obtain ⟨s, hs, Y, hY, hY', rfl⟩ := exists_narrow hL hV hx

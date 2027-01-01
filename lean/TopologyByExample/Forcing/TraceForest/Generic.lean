@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.TraceForest.Real
 public import TopologyByExample.Forcing.TraceForest.Schedule
-import TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.Iteration.CaptureFamilies
 import TopologyByExample.Forcing.HechlerSplitting.Matched
 import TopologyByExample.Forcing.HechlerSplitting.Shift
 import TopologyByExample.Forcing.PartitionForcing.Definability

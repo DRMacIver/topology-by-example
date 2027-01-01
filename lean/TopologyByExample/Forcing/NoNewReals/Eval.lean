@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Cardinals.Countable
 public import TopologyByExample.Forcing.Cardinals.Injection
 public import TopologyByExample.Forcing.Logic.Assignments
+public import TopologyByExample.Forcing.Proper.AtomicFormulas
 public import TopologyByExample.Forcing.TreePoset.Promise
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 

@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -18,6 +18,8 @@ this formula the canonical name of `x` has to be described by a formula as well.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The uniform forcing argument was revised by Codex (OpenAI's AI model) working under the
+direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public section
@@ -146,48 +148,8 @@ end ModelFormula
 /-- Forcing a formula is given by one formula in all models. The poset is a variable. -/
 theorem modelFormula_uniformForces (φ : ZFFormula) (P le p : ℕ) (σ : ℕ → ℕ) :
     ModelFormula fun T (ρ : ℕ → ZFSet.{u}) ↦
-      UniformForces T (ρ P) (ρ le) φ (ρ p) (ρ ∘ σ) := by
-  induction φ generalizing P le p σ with
-  | mem i j =>
-    refine ⟨_, PureFormula.reindex ⟨Classical.choose exists_formula_forcesMem_model.{u},
-      fun _ _ _ _ ↦ Iff.rfl⟩ (fun | 0 => P | 1 => le | 2 => p | 3 => σ i | _ => σ j),
-        fun T _ ρ _ ↦ Iff.of_eq (congrArg _ ?_)⟩
-    funext i
-    rcases i with _ | _ | _ | _ | _ <;> rfl
-  | eq i j =>
-    refine ⟨_, PureFormula.reindex ⟨Classical.choose exists_formula_forcesEq_model.{u},
-      fun _ _ _ _ ↦ Iff.rfl⟩ (fun | 0 => P | 1 => le | 2 => p | 3 => σ i | _ => σ j),
-        fun T _ ρ _ ↦ Iff.of_eq (congrArg _ ?_)⟩
-    funext i
-    rcases i with _ | _ | _ | _ | _ <;> rfl
-  | and φ ψ hφ hψ =>
-    obtain ⟨A, hA, hA'⟩ := hφ P le p σ
-    obtain ⟨B, hB, hB'⟩ := hψ P le p σ
-    exact ⟨_, hA.and hB, fun T hT ρ hρ ↦ and_congr (hA' T hT ρ hρ) (hB' T hT ρ hρ)⟩
-  | not φ ih =>
-    obtain ⟨A, hA, hA'⟩ := ih (P + 1) (le + 1) 0 fun i ↦ σ i + 1
-    refine ⟨_, (PureDelta0.mem p P).toPureFormula.and (((PureDelta0.pair_mem 0 (p + 1)
-      (le + 1)).toPureFormula.imp hA.not).ball P), fun T hT ρ hρ ↦ and_congr_right fun _ ↦
-        forall₂_congr fun q hq ↦ imp_congr_right fun _ ↦ not_congr (hA' T hT (envCons q ρ) ?_)⟩
-    rintro (_ | i) <;> [exact trans (hρ P) hq; exact hρ i]
-  | ex φ ih =>
-    obtain ⟨A, hA, hA'⟩ := ih (P + 3) (le + 3) 1 (fun | 0 => 0 | i + 1 => σ i + 3)
-    have hn : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ ρ 1 ∈ ρ 0 ∧ IsNameSet (ρ (P + 4)) (ρ 0) :=
-      (PureDelta0.mem 1 0).and (PureDelta0.ball 0 (PureDelta0.ball 0
-        (PureDelta0.bex 2 (PureDelta0.bex (P + 7) (PureDelta0.isPair 1 0 2)))))
-    refine ⟨_, (PureDelta0.mem p P).toPureFormula.and (((PureDelta0.pair_mem 0 (p + 1)
-      (le + 1)).toPureFormula.imp (((PureDelta0.pair_mem 0 1 (le + 2)).toPureFormula.and
-        (hn.toPureFormula.ex.and hA).ex).bex (P + 1))).ball P), fun T hT ρ hρ ↦
-          and_congr_right fun _ ↦ forall₂_congr fun q hq ↦ imp_congr_right fun _ ↦
-            exists_congr fun r ↦ and_congr_right fun hr ↦ and_congr_right fun _ ↦
-              exists_congr fun τ ↦ and_congr_right fun hτ ↦ and_congr ?_ ?_⟩
-    · exact ⟨fun ⟨_, _, hx, hs⟩ ↦ hs.isName hx, IsName.exists_nameSet_mem (hρ P) hτ⟩
-    · refine (hA' T hT (envCons τ (envCons r (envCons q ρ))) ?_).trans ?_
-      · rintro (_ | _ | _ | i) <;>
-          [exact hτ; exact trans (hρ P) hr; exact trans (hρ P) hq; exact hρ i]
-      · refine Iff.of_eq (congrArg _ ?_)
-        funext i
-        cases i <;> rfl
+      UniformForces T (ρ P) (ρ le) φ (ρ p) (ρ ∘ σ) :=
+  ModelFormula.of_pure (PureFormula.uniformForces φ P le p σ)
 
 /-! ### Statements about all generic extensions -/
 

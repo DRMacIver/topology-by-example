@@ -92,7 +92,6 @@ end Systems
 
 /-- The preparation is countably closed. -/
 theorem closed (hI : I ∈ V) : IsCountablyClosedIn V (prep hI) := by
-  rw [isCountablyClosedIn_iff_isSigmaClosed]
   intro f hf hfun hd
   have hle {i j : ℕ} (hij : i ≤ j) :
       (prep hI).Le (apply f (zfNat j)) (apply f (zfNat i)) := by

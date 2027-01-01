@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Preparation
+public import TopologyByExample.Forcing.Preservation.Aleph2CC
 import TopologyByExample.Forcing.TreePoset.Iso
 
 /-!

@@ -46,19 +46,19 @@ theorem followable_order {M : CTM.{u}} {c : ZFSet.{u}} (hc : c ∈ M.carrier)
   obtain ⟨φ, hφ⟩ := hu
   have spec (B : Book M) (β) (hβ : β ∈ aleph2In M.carrier) G
       (hg : IsGeneric (B.poset (B.index_lt hβ)) G) (S) (hs : S ∈ (M.extend _ hg).carrier) :
-      Realize (M.extend _ hg).carrier φ (stageEnv S (genericSet (B.poset (B.index_lt hβ)) G)
+      Realize (M.extend _ hg).carrier φ (env4 S (genericSet (B.poset (B.index_lt hβ)) G)
           (aleph1In M.carrier) (ZFSet.pair β c)) ↔
         ∀ i ∈ aleph1In M.carrier, ∀ j ∈ aleph1In M.carrier, ZFSet.pair i j ∈ S ↔
           R (M.extend _ hg).carrier c β (genericSet (B.poset (B.index_lt hβ)) G)
             (aleph1In M.carrier) i j := by
     have hm : M.carrier ⊆ (M.extend _ hg).carrier := subset_genericExtension _ hg.one_mem
-    have h := hφ (M.extend _ hg).carrier (stageEnv S (genericSet (B.poset (B.index_lt hβ)) G)
+    have h := hφ (M.extend _ hg).carrier (env4 S (genericSet (B.poset (B.index_lt hβ)) G)
       (aleph1In M.carrier) (ZFSet.pair β c)) fun
       | 0 => hs
       | 1 => genericSet_mem_genericExtension _ hg.toIsFilter
       | 2 => hm aleph1In_mem
       | _ + 3 => hm (pair_mem (trans aleph2In_mem hβ) hc)
-    simpa only [stageEnv, envCons_zero, envCons_succ, pairFst_pair, pairSnd_pair] using h
+    simpa only [env4, envCons_zero, envCons_succ, pairFst_pair, pairSnd_pair] using h
   refine (followable_filter (Φ := fun V ρ ↦ Realize V φ ρ)
     ⟨φ, fun _ _ _ _ ↦ Iff.rfl⟩ hc ?_).congr fun B _ _ F hF β hβ ↦ ?_
   · intro B β hβ G hg

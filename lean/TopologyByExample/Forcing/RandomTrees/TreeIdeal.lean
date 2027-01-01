@@ -38,7 +38,6 @@ universe u v
 namespace TopologyByExample.Forcing.RandomTrees
 
 open TransitiveModel FilterMiller
-open Hechler (mem_iff_apply)
 
 /-- The countable sets in `M` of which `p₀` forces that only finitely many members are related to
 any given point. -/
@@ -224,7 +223,7 @@ theorem isDirectedIdeal_treeIdeal (m : MeasureRep.{u, v} M.carrier P)
         refine ⟨apply f (zfNat n) \ e, (mem_powersetIn hW).mpr
           ⟨sdiff_mem hx (trans hF he), fun a ha ↦ hxW (ZFSet.mem_sdiff.mp ha).1⟩,
             fun x _ hnx ↦ ?_⟩
-        obtain rfl := (mem_iff_apply hff hn).mp hnx
+        obtain rfl := (pair_mem_iff_eq_apply hff hn).mp hnx
         refine ⟨fun a ha ↦ (ZFSet.mem_sdiff.mp ha).1, ⟨e, he, fun β hβ ↦ ?_⟩,
           fun k hk a _ hka ↦ ?_⟩
         · by_cases h : β ∈ e
@@ -236,10 +235,10 @@ theorem isDirectedIdeal_treeIdeal (m : MeasureRep.{u, v} M.carrier P)
     let z (n : ℕ) := apply Z (zfNat n)
     have hzm (n : ℕ) := (mem_powersetIn hW).mp (apply_mem_codomain hZf (zfNat_mem_omega n))
     have hzx (n : ℕ) := hZR _ (zfNat_mem_omega n) _ (apply_mem_codomain hff (zfNat_mem_omega n))
-      ((mem_iff_apply hff (zfNat_mem_omega n)).mpr rfl)
+      ((pair_mem_iff_eq_apply hff (zfNat_mem_omega n)).mpr rfl)
     refine ⟨ZFSet.sUnion (ran Z), mem_treeIdeal_of_small (m := m) h₀ hδ hγW hγ
       (c := fun k ↦ apply c (zfNat k)) hcs hZ (z := z) (fun n ↦ (hzm n).1)
-      (fun n w ↦ mem_iff_apply hZf (zfNat_mem_omega n)) (fun n a ha ↦ ?_)
+      (fun n w ↦ pair_mem_iff_eq_apply hZf (zfNat_mem_omega n)) (fun n a ha ↦ ?_)
       (fun n α hα ↦ ?_) (fun n k hk ↦ ?_) (sUnion_mem (ran_mem hZ)) (fun β hβ ↦ ?_),
       fun x hx ↦ ?_⟩
     · exact hb a (ZFSet.mem_sUnion.mpr
@@ -253,15 +252,15 @@ theorem isDirectedIdeal_treeIdeal (m : MeasureRep.{u, v} M.carrier P)
     · obtain ⟨w, hw, hβ⟩ := ZFSet.mem_sUnion.mp hβ
       obtain ⟨n, hn⟩ := mem_ran.mp hw
       have hnω := (ZFSet.pair_mem_prod.mp (hZf.1 hn)).1
-      obtain rfl := (mem_iff_apply hZf hnω).mp hn
+      obtain rfl := (pair_mem_iff_eq_apply hZf hnω).mp hn
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hnω
       exact ⟨n, hβ⟩
     · obtain ⟨n, hn, hnx⟩ := hfs x hx
-      obtain rfl := (mem_iff_apply hff hn).mp hnx
+      obtain rfl := (pair_mem_iff_eq_apply hff hn).mp hnx
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
       obtain ⟨-, ⟨e, he, h⟩, -⟩ := hzx n
       refine ((mem_finSubsetsIn_iff hW).mp he).2.subset fun a ha ↦ (h a ha.1).resolve_left
-        fun h ↦ ha.2 (ZFSet.mem_sUnion.mpr ⟨z n, mem_ran.mpr ⟨_, (mem_iff_apply hZf
+        fun h ↦ ha.2 (ZFSet.mem_sUnion.mpr ⟨z n, mem_ran.mpr ⟨_, (pair_mem_iff_eq_apply hZf
           (zfNat_mem_omega n)).mpr rfl⟩, h⟩)
 
 end TopologyByExample.Forcing.RandomTrees

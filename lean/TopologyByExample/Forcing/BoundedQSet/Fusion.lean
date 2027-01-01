@@ -547,7 +547,7 @@ private theorem limit_mem {j q : ZFSet.{u}} {t : ℕ → ZFSet.{u}}
     | base => exact h₀
     | succ i hni ih =>
       by_cases hki : Free e (a (i + 1)) (zfNat k)
-      · exact ⟨fun _ ↦ hki _ empty_mem_zfNat_two, fun _ ↦ hki _ zfNat_one_mem_two⟩
+      · exact ⟨fun _ ↦ hki _ zero_mem_two, fun _ ↦ hki _ zfNat_one_mem_two⟩
       by_cases hf : Free e (a i) (zfNat k)
       · obtain ⟨h₂, h₃⟩ := hfol i k hkB hki hf
         exact ⟨fun hy h ↦ S.coding.single (ha _) hkω h (h₂ ((h₁ i hni).mpr hy)),

@@ -30,7 +30,7 @@ universe u
 namespace TopologyByExample.Forcing.SmallSplitting
 
 open TransitiveModel
-open CohenSymmetry (graph compatible_union meets_of_cofinal)
+open CohenSymmetry (graph compatible_union)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
   {κ i n b m F J L D R p : ZFSet.{u}} {G : Set ZFSet.{u}}
@@ -108,7 +108,7 @@ private theorem find_coloured (hi : i ∈ κ) (hb : b ∈ zfNat 2) (hm : m ∈ Z
       ImageAt (genericSet (cohenPoset M κ hk) G) F L R n) :
     ∃ p ∈ G, Coloured ZFSet.omega m i b F J L D p := by
   have hbm := trans (trans (M := M) omega_mem (zfNat_mem_omega 2)) hb
-  refine meets_of_cofinal hG (coloured_definable (trans omega_mem hm) (trans hk hi)
+  refine hG.meets_of_refinements (coloured_definable (trans omega_mem hm) (trans hk hi)
     hbm hf hj hl hd) ?_
   intro p hp
   obtain ⟨n, hn, hmn, ⟨x, hx, hxr, A, ha, hxa, u, hu, hug⟩, hnp⟩ :=

@@ -14,7 +14,7 @@ public import TopologyByExample.Forcing.SilverModels.LimitSchedule
 public import TopologyByExample.Forcing.TrivialInPowerRows.Reflect
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.BranchingTower.Tower
-import TopologyByExample.Forcing.FSRandom.Bounding
+import TopologyByExample.Forcing.Combinatorics.TowerOfCH
 
 /-!
 # An uncountable `Q`-set over a branching tower with random and Silver reals

@@ -152,7 +152,7 @@ theorem exists_cohenOrder {c : ZFSet.{u}} (hc : c ∈ M.carrier) :
   have hQ := cohen_mem (N := M.carrier)
   refine ⟨ZFSet.pairSep (fun ξ η ↦ ∃ p ∈ cohen M.carrier, ∃ q ∈ cohen M.carrier,
     ZFSet.pair ξ p ∈ c ∧ ZFSet.pair η q ∈ c ∧ q ⊆ p) (aleph1In M.carrier) (aleph1In M.carrier),
-    pairSep_mem (by tvdef) hO hO, Filling.pairSep_subset, fun ξ hξ η hη ↦
+    pairSep_mem (by zfdef) hO hO, Filling.pairSep_subset, fun ξ hξ η hη ↦
       pair_mem_pairSep.trans (by simp only [hξ, hη, true_and])⟩
 
 variable (hCH : CHIn M.carrier)
@@ -225,8 +225,8 @@ theorem followable_stageRule (S : Setup M) : (stageRule S).Followable := by
     refine tuple_mem fun x hx ↦ ?_
     simp only [Setup.params, List.mem_cons, List.not_mem_nil, or_false] at hx
     rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    exacts [omega_mem, FS_mem, S.e_mem, S.blocks.mem, S.code.mem, nameSets_mem, cohen_mem,
-      aleph2In_mem, S.raw_mem, pair_mem FS_mem S.codes.B_mem, one_mem _]
+    exacts [omega_mem, natSeqs_mem, S.e_mem, S.blocks.mem, S.code.mem, nameSets_mem, cohen_mem,
+      aleph2In_mem, S.raw_mem, pair_mem natSeqs_mem S.codes.B_mem, one_mem _]
   refine (Book.followable_filter hΦ hp ?_).congr fun B _ _ F _ α hα ↦
     forall₂_congr fun K hK ↦ key B hα hK _
   intro B α hα K hK

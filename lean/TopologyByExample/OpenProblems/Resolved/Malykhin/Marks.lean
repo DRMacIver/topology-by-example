@@ -32,7 +32,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 /-- The marks of Y in the cone below p. -/
 def Marks (R O F e Y p W : ZFSet.{u}) : Prop :=
-  ∀ t ∈ FS.{u}, ∀ j ∈ ZFSet.omega, ZFSet.pair t j ∈ W ↔
+  ∀ t ∈ natSeqs.{u}, ∀ j ∈ ZFSet.omega, ZFSet.pair t j ∈ W ↔
     ∀ q ∈ O, ∀ φ ∈ F, ZFSet.pair q (ZFSet.pair t φ) ∈ e → ZFSet.pair q p ∈ R →
       ∃ r ∈ O, ZFSet.pair r q ∈ R ∧ ZFSet.pair r j ∈ Y
 
@@ -54,7 +54,7 @@ theorem marks (hp : p ∈ O) (hy : Y ∈ V) :
     ZFSet.pair q (ZFSet.pair s φ) ∈ e → ZFSet.pair q p ∈ R →
       ∃ r ∈ O, ZFSet.pair r q ∈ R ∧ ZFSet.pair r j ∈ Y
   have hd : Definable2 V P := by unfold P; zfdef
-  exact ⟨_, pairSep_mem hd FS_mem hw, fun s hs j hj ↦
+  exact ⟨_, pairSep_mem hd natSeqs_mem hw, fun s hs j hj ↦
     pair_mem_pairSep.trans ⟨fun h ↦ h.2.2, fun h ↦ ⟨hs, hj, h⟩⟩⟩
 
 theorem positive_marked (hm : Marks R O (assignments V I) e Y p W) (hr : Reads R H X Y)
@@ -64,7 +64,7 @@ theorem positive_marked (hm : Marks R O (assignments V I) e Y p W) (hr : Reads R
   obtain ⟨v, hv, hvq, hvr⟩ := g.common hq hro hd ⟨hd.1, hψ, he⟩
   exact ⟨v, hv, hvr, hr.1 _ _ _ hvq h⟩
 
-theorem small_gap (hm : Marks R O (assignments V I) e Y p W) (hs : s ∈ FS.{u})
+theorem small_gap (hm : Marks R O (assignments V I) e Y p W) (hs : s ∈ natSeqs.{u})
     (hj : j ∈ ZFSet.omega) : ¬ Positive I fun k ↦ Avoid.Gap W s k j := by
   intro h
   by_cases hsj : ZFSet.pair s j ∈ W

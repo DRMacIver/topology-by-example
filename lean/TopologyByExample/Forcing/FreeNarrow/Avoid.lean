@@ -35,25 +35,25 @@ local notation "ω" => ZFSet.omega
 
 /-- If members of `Q` extend `s` avoiding any narrow set in the model, they can also avoid
 any narrow set not in the model. -/
-theorem avoid_external (hL : L ∈ V) (hs : s ∈ FS.{u}) (hQ : Q ∈ V) (hsub : Q ⊆ FS.{u})
-    (hall : ∀ Z ∈ V, IsNarrow ω FS L Z → ∃ t ∈ Q, NLe ω t Z s Z)
-    (hY : IsNarrow ω FS L Y) : ∃ t ∈ Q, NLe ω t Y s Y := by
+theorem avoid_external (hL : L ∈ V) (hs : s ∈ natSeqs.{u}) (hQ : Q ∈ V) (hsub : Q ⊆ natSeqs.{u})
+    (hall : ∀ Z ∈ V, IsNarrow ω natSeqs L Z → ∃ t ∈ Q, NLe ω t Z s Z)
+    (hY : IsNarrow ω natSeqs L Y) : ∃ t ∈ Q, NLe ω t Y s Y := by
   have hω := omega_mem (M := V)
-  have hF := FS_mem (N := V)
+  have hF := natSeqs_mem (V := V)
   have hS := trans hF hs
   obtain ⟨hy, k, hk, h⟩ := hY
   choose! g hg hgy using h
   have hK := trans hω hk
   let P (B : ZFSet.{u}) := ∃ t ∈ Q, s ⊆ t ∧ ∀ i ∈ ω, ∀ j ∈ ω,
     ZFSet.pair i j ∈ t → ZFSet.pair i j ∉ s →
-    ∃ n ∈ ω, ∃ a ∈ FS.{u}, ZFSet.pair n a ∈ B ∧ ZFSet.pair j n ∈ L ∧
+    ∃ n ∈ ω, ∃ a ∈ natSeqs.{u}, ZFSet.pair n a ∈ B ∧ ZFSet.pair j n ∈ L ∧
       ¬ ∃ l ∈ k, ZFSet.pair l j ∈ a
-  have cover (f) (hf : f ∈ V) (hff : ZFSet.IsFunc ω FS f) :
+  have cover (f) (hf : f ∈ V) (hff : ZFSet.IsFunc ω natSeqs f) :
       ∃ B ∈ finSubsetsIn V f, P B := by
     let Z := ZFSet.sep (fun j ↦ ∀ n ∈ ω, ZFSet.pair j n ∈ L →
       ∃ l ∈ k, ZFSet.pair l j ∈ apply f n) ω
     have hz : Z ∈ V := sep_mem_of_definable (by zfdef) hω
-    have hn : IsNarrow ω FS L Z := ⟨ZFSet.sep_subset, k, hk, fun n hn ↦
+    have hn : IsNarrow ω natSeqs L Z := ⟨ZFSet.sep_subset, k, hk, fun n hn ↦
       ⟨_, apply_mem_codomain hff hn, fun _ hj ↦ (ZFSet.mem_sep.mp hj).2 n hn⟩⟩
     obtain ⟨t, ht, hst, -, ha⟩ := hall Z hz hn
     have hft := hsub ht

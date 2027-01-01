@@ -32,7 +32,6 @@ namespace TopologyByExample.Forcing.CohenMeets
 
 open TransitiveModel SmallSplitting
 
-open CohenSymmetry (meets_of_cofinal)
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
   {κ i m n b p D : ZFSet.{u}} {G : Set ZFSet.{u}}
@@ -92,7 +91,7 @@ private theorem colour (hi : i ∈ κ) (hb : b ∈ zfNat 2) (hm : m ∈ ZFSet.om
       ∀ F ∈ D, Hit F (genericSet (cohenPoset M κ hk) G) n) :
     ∃ p ∈ G, Painted ZFSet.omega m i b D p := by
   have hbm := trans (trans (M := M) omega_mem (zfNat_mem_omega 2)) hb
-  refine meets_of_cofinal hG (painted_definable (trans omega_mem hm) (trans hk hi) hbm hd) ?_
+  refine hG.meets_of_refinements (painted_definable (trans omega_mem hm) (trans hk hi) hbm hd) ?_
   intro p hp
   obtain ⟨n, hn, hmn, hh, hf⟩ := fresh hk (hG.subset hp) hm ht i
   obtain ⟨r, hr, hpr, hfr, hrw⟩ := add_witnesses hk hG hfin hp hf hn hh hc

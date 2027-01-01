@@ -93,7 +93,7 @@ theorem schedule {B : ZFSet.{u}} (hB : B ∈ M.carrier)
   have hWW : HasInjectionIn M.carrier (ZFSet.prod I.W I.W) I.W :=
     hasInjectionIn_card_prod_self aleph2In_mem isCardinalIn_aleph2In (omega_subset_alephNatIn 2)
   obtain ⟨Φ, hΦ, hs⟩ := exists_rows_property.{u}
-  refine (I.exists_param_book hΦ (pair_mem Hechler.FS_mem hB) hr hrf
+  refine (I.exists_param_book hΦ (pair_mem natSeqs_mem hB) hr hrf
     (fun book hb hbf α hα _ h ↦ centred hrf hB _ hα fun K hK ↦
       (hs (M.extend _ hK).carrier _ _ _ _ (subset_genericExtension _ hK.one_mem hB)
         (I.eval_apply_mem hb hbf hrf hα hK)).mp (h K hK))

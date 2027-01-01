@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -16,16 +16,18 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 # Countably closed forcing preserves the countable chain condition
 
 A ccc poset `Q` of the ground model remains ccc after forcing with a countably closed poset `P`
-(`IsSigmaClosed.lift_hasCCC`). Otherwise there are a descending sequence `p α` of `ω₁` conditions
-of `P` and different members `a α` of `Q` such that `p α` forces `a α` to belong to an antichain.
+(`IsCountablyClosedIn.lift_hasCCC`). Otherwise there are a descending sequence `p α` of length
+`ω₁` in `P` and distinct `a α` in `Q` such that `p α` forces `a α` to belong to an antichain.
 Then `a α` and `a β` are incompatible for `α < β`, because `p β` forces both of them to belong to
-the antichain; but `Q` is ccc in the ground model.
+the antichain. This contradicts the ccc of `Q` in the ground model.
 
 In particular countably closed forcing preserves Souslin trees
 (`countablyClosed_preserves_souslin_tree`).
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
 the direction of David R. MacIver.
+The consolidation of countable closure was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -38,8 +40,8 @@ open TransitiveModel
 
 /-- Countably closed forcing preserves the countable chain condition of posets of the ground
 model. -/
-theorem IsSigmaClosed.lift_hasCCC {M : CTM.{u}} {P Q : ForcingPoset M.carrier}
-    (hP : IsSigmaClosed M.carrier P) (hQ : HasCCC M.carrier Q) {G : Set ZFSet.{u}}
+theorem IsCountablyClosedIn.lift_hasCCC {M : CTM.{u}} {P Q : ForcingPoset M.carrier}
+    (hP : IsCountablyClosedIn M.carrier P) (hQ : HasCCC M.carrier Q) {G : Set ZFSet.{u}}
     (hG : IsGeneric P G) :
     HasCCC (M.extend P hG).carrier (Q.lift (subset_genericExtension _ hG.one_mem)) := by
   intro A hA ⟨hAs, hAa⟩
@@ -151,7 +153,6 @@ theorem countablyClosed_preserves_souslin_tree (M : CTM.{u}) (poset : ForcingPos
   isBinarySouslinTreeIn_of_hasCCC (N := (M.extend poset hG).carrier)
     (subset_genericExtension poset hG.one_mem)
     (countablyClosed_aleph1In_eq M poset hClosed hG) hTM hT
-    (((isCountablyClosedIn_iff_isSigmaClosed poset).mp hClosed).lift_hasCCC
-      (souslinTreePoset_hasCCC T hTM hT) hG)
+    (hClosed.lift_hasCCC (souslinTreePoset_hasCCC T hTM hT) hG)
 
 end TopologyByExample.Forcing

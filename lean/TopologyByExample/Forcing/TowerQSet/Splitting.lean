@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.HechlerQSet.Separate
 public import TopologyByExample.Forcing.TowerQSet.Book
-import TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.Iteration.CaptureFamilies
 import TopologyByExample.Forcing.MixedIteration.Basic
 
 /-!
@@ -39,16 +39,16 @@ theorem often_values (h : IsCopy (dual N U) R O e) (hUN : U ∈ N) (hU : Good N 
     Often (· ∈ values (dual N U) e H) := by
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   intro m hm
-  let D := ZFSet.sep (fun ζ ↦ ∃ s ∈ FS.{u}, ∃ φ ∈ dual N U,
+  let D := ZFSet.sep (fun ζ ↦ ∃ s ∈ natSeqs.{u}, ∃ φ ∈ dual N U,
     ZFSet.pair ζ (ZFSet.pair s φ) ∈ e ∧ ∃ k ∈ ZFSet.omega.{u}, m ∈ k ∧ k ∈ ran s) O
   have hD : D ∈ N := by
     refine sep_mem_of_definable (((PureDelta0.bex.{u} 1 (PureDelta0.bex 3
       ((pair_pair_mem 2 1 0 5).and (PureDelta0.bex 6 ((PureDelta0.mem 8 0).and
         (PureDelta0.mem_ran 0 2)))))).toDefinable1 (M := N)
-        [FS, dual N U, e, ZFSet.omega, m] fun z hz ↦ ?_).of_iff fun _ _ ↦ Iff.rfl) hO
+        [natSeqs, dual N U, e, ZFSet.omega, m] fun z hz ↦ ?_).of_iff fun _ _ ↦ Iff.rfl) hO
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
     rcases hz with rfl | rfl | rfl | rfl | rfl
-    exacts [FS_mem, dual_mem hUN, he, hw, trans hw hm]
+    exacts [natSeqs_mem, dual_mem hUN, he, hw, trans hw hm]
   obtain ⟨ζ, hζ, hζD⟩ := hgen D hD fun η hη ↦ by
     obtain ⟨s, hs, φ, hφ, hc⟩ := h.total η hη
     obtain ⟨E, hE, hEφ⟩ := (mem_dual.mp hφ).2.2 s hs
@@ -69,20 +69,20 @@ theorem values_almost_subset (h : IsCopy (dual N U) R O e) (hUN : U ∈ N)
     (hX : X ∈ U) : ∃ c ∈ ZFSet.omega.{u}, ∀ k ∈ values (dual N U) e H, k ∉ X → k ∈ c := by
   have hw : ZFSet.omega.{u} ∈ N := omega_mem
   have hF := dual_mem hUN
-  let ψ := ZFSet.pairSep (fun _ k ↦ k ∉ X) FS ZFSet.omega
+  let ψ := ZFSet.pairSep (fun _ k ↦ k ∉ X) natSeqs ZFSet.omega
   have hψN : ψ ∈ N := pairSep_mem (((PureDelta0.mem 1 2).not.toDefinable2 (M := N) [X]
-    (by simp [trans hUN hX])).of_iff fun _ _ ↦ Iff.rfl) FS_mem hw
+    (by simp [trans hUN hX])).of_iff fun _ _ ↦ Iff.rfl) natSeqs_mem hw
   have hψ : ψ ∈ dual N U := mem_dual.mpr ⟨hψN, Filling.pairSep_subset, fun u _ ↦
     ⟨X, hX, fun k hk hp ↦ (pair_mem_pairSep.mp hp).2.2 hk⟩⟩
-  let D := ZFSet.sep (fun ζ ↦ ∃ s ∈ FS.{u}, ∃ φ ∈ dual N U,
+  let D := ZFSet.sep (fun ζ ↦ ∃ s ∈ natSeqs.{u}, ∃ φ ∈ dual N U,
     ZFSet.pair ζ (ZFSet.pair s φ) ∈ e ∧ ψ ⊆ φ) O
   have hD : D ∈ N := by
     refine sep_mem_of_definable (((PureDelta0.bex.{u} 1 (PureDelta0.bex 3
       ((pair_pair_mem 2 1 0 5).and (PureDelta0.subset 6 0)))).toDefinable1 (M := N)
-        [FS, dual N U, e, ψ] fun z hz ↦ ?_).of_iff fun _ _ ↦ Iff.rfl) hO
+        [natSeqs, dual N U, e, ψ] fun z hz ↦ ?_).of_iff fun _ _ ↦ Iff.rfl) hO
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
     rcases hz with rfl | rfl | rfl | rfl
-    exacts [FS_mem, hF, he, hψN]
+    exacts [natSeqs_mem, hF, he, hψN]
   obtain ⟨ζ, hζ, hζD⟩ := hgen D hD fun η hη ↦ by
     obtain ⟨s, hs, φ, hφ, hc⟩ := h.total η hη
     have hu := union_dual hU.directed hφ hψ

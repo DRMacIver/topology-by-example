@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.FilledTowers.Orbit.Cuts
 public import TopologyByExample.Forcing.Sequence.BinaryAll
 import TopologyByExample.Forcing.Cardinals.OrdinalCollapse
-import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Model.Elements
 import TopologyByExample.Forcing.Model.PairingNaturals
 

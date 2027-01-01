@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Nodes
 public import TopologyByExample.Forcing.Sequence.Subtrees
-import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

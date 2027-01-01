@@ -1,29 +1,24 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
-public import Mathlib.Algebra.Order.Archimedean.Real.Basic
-public import Mathlib.Data.Finset.Max
-public import TopologyByExample.Forcing.Cardinals.Dominating
-public import TopologyByExample.Forcing.Cardinals.DominatingSentence
-public import TopologyByExample.Forcing.Cohen.Dominating
-public import TopologyByExample.Forcing.Random.Levels
 public import TopologyByExample.Forcing.Random.TreeMeasure
-public import TopologyByExample.Forcing.Sequence.BinaryAll
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.TypeStar
+import TopologyByExample.Forcing.Sequence.Nodes
 
 /-!
 # Trees of positive measure are definable
 
-Being a pruned tree and having positive measure are expressed by bounded formulas.
+On the binary tree the pruning test only quantifies over nodes and natural
+numbers. Positivity is witnessed by one natural number bounding the ratio
+between the full tree and the given tree at every level. The graphs of the
+level injections all belong to a single powerset in the model.
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Gemini (Google's AI model) under the direction of
+David R. MacIver. Codex (OpenAI's AI model) revised the definability arguments
+under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -36,248 +31,189 @@ section RandomForcingTrees
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-- `PureDelta0` predicate for `dom (ρ s) = ρ n`. -/
+/-- The name for domain equality in the original bounded tree tests. -/
 theorem rnd_pureDelta0_domEq (s n : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} => dom (ρ s) = ρ n) :=
-  ((PureDelta0.ball n (PureDelta0.mem_dom 0 (s + 1))).and
-    (PureDelta0.ball_dom s (PureDelta0.mem 0 (n + 1)))).of_iff fun ρ => by
-    simp only [envCons_zero, envCons_succ]
-    exact ⟨fun ⟨h1, h2⟩ => ZFSet.ext fun i => ⟨h2 i, h1 i⟩,
-      fun hEq => hEq ▸ ⟨fun _ h => h, fun _ h => h⟩⟩
+    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ dom (ρ s) = ρ n) := pureDelta0_dom_eq s n
 
-/-- `PureDelta0` characterization of `rndIsPrunedTree T` for `T ⊆ rndBinSeqs`. -/
+/-- The pruning test on a set of binary sequences, with `N` standing for `ω`. -/
+abbrev rndPrunedTest (T N : ZFSet.{u}) : Prop :=
+  ∅ ∈ T ∧
+  (∀ s ∈ T, ∀ m ∈ N, (∀ i ∈ m, i ∈ dom s) → ∃ r ∈ T, dom r = m ∧ r ⊆ s) ∧
+  (∀ s ∈ T, ∀ n ∈ N, dom s = n →
+    ∃ t ∈ T, (∀ i ∈ dom t, i ∈ n ∨ i = n) ∧ (∀ i ∈ n, i ∈ dom t) ∧ n ∈ dom t ∧ s ⊆ t)
+
+open PureDelta0 in
+/-- The pruning test has a bounded formula with parameters `T` and `ω`. -/
 theorem rnd_pureDelta0_isPrunedTree :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      ∅ ∈ ρ 0 ∧
-      (∀ s ∈ ρ 0, ∀ m ∈ ρ 1, (∀ i ∈ m, i ∈ dom s) → ∃ r ∈ ρ 0, dom r = m ∧ r ⊆ s) ∧
-      (∀ s ∈ ρ 0, ∀ n ∈ ρ 1, dom s = n →
-        ∃ t ∈ ρ 0, (∀ i ∈ dom t, i ∈ n ∨ i = n) ∧ (∀ i ∈ n, i ∈ dom t) ∧
-          n ∈ dom t ∧ s ⊆ t)) := by
-  have h1 : PureDelta0 (fun ρ : ℕ → ZFSet.{u} => ∅ ∈ ρ 0) :=
-    PureDelta0.bex 0 (PureDelta0.isEmpty 0) |>.of_iff fun ρ =>
-      ⟨fun ⟨e, he0, heE⟩ => heE ▸ he0, fun h => ⟨∅, h, rfl⟩⟩
-  have h2 : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      ∀ s ∈ ρ 0, ∀ m ∈ ρ 1, (∀ i ∈ m, i ∈ dom s) → ∃ r ∈ ρ 0, dom r = m ∧ r ⊆ s) :=
-    PureDelta0.ball 0 (PureDelta0.ball 2
-      ((PureDelta0.ball 0 (PureDelta0.mem_dom 0 2)).imp
-        (PureDelta0.bex 2 ((pureDelta0_dom_eq 0 1).and (PureDelta0.subset 0 2)))))
-  have h3 : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      ∀ s ∈ ρ 0, ∀ n ∈ ρ 1, dom s = n →
-        ∃ t ∈ ρ 0, (∀ i ∈ dom t, i ∈ n ∨ i = n) ∧ (∀ i ∈ n, i ∈ dom t) ∧
-          n ∈ dom t ∧ s ⊆ t) :=
-    PureDelta0.ball 0 (PureDelta0.ball 2
-      ((pureDelta0_dom_eq 1 0).imp
-        (PureDelta0.bex 2
-          ((PureDelta0.ball_dom 0 ((PureDelta0.mem 0 2).or (PureDelta0.eq 0 2))).and
-            ((PureDelta0.ball 1 (PureDelta0.mem_dom 0 1)).and
-              ((PureDelta0.mem_dom 1 0).and (PureDelta0.subset 2 0)))))))
-  exact h1.and (h2.and h3)
+    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ rndPrunedTest (ρ 0) (ρ 1)) := by
+  have root : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∅ ∈ ρ 0) :=
+    (bex 0 (isEmpty 0)).of_iff fun _ ↦
+      ⟨fun ⟨_, h, e⟩ ↦ e ▸ h, fun h ↦ ⟨∅, h, rfl⟩⟩
+  exact root.and ((ball 0 (ball 2 ((ball 0 (PureDelta0.mem_dom 0 2)).imp
+    (bex 2 ((pureDelta0_dom_eq 0 1).and (subset 0 2)))))).and
+    (ball 0 (ball 2 ((pureDelta0_dom_eq 1 0).imp (bex 2
+      ((ball_dom 0 ((mem 0 2).or (eq 0 2))).and
+        ((ball 1 (PureDelta0.mem_dom 0 1)).and
+          ((PureDelta0.mem_dom 1 0).and (subset 2 0)))))))))
 
-/-- Equivalence between `rndIsPrunedTree T` (for `T ⊆ rndBinSeqs`) and the `PureDelta0` version. -/
+/-- A prefix is determined by its domain and a child by its final bit. -/
 theorem rnd_isPrunedTree_iff_delta0 {T : ZFSet.{u}} (hTSub : T ⊆ rndBinSeqs) :
-    rndIsPrunedTree T ↔
-      (∅ ∈ T ∧
-      (∀ s ∈ T, ∀ m ∈ ZFSet.omega.{u}, (∀ i ∈ m, i ∈ dom s) → ∃ r ∈ T, dom r = m ∧ r ⊆ s) ∧
-      (∀ s ∈ T, ∀ n ∈ ZFSet.omega.{u}, dom s = n →
-        ∃ t ∈ T, (∀ i ∈ dom t, i ∈ n ∨ i = n) ∧ (∀ i ∈ n, i ∈ dom t) ∧
-          n ∈ dom t ∧ s ⊆ t)) := by
+    rndIsPrunedTree T ↔ rndPrunedTest T ZFSet.omega := by
+  have seq {s} (hs : s ∈ T) := rndBinSeqs_subset_finSeqs (hTSub hs)
   constructor
-  · rintro ⟨⟨_, hPref⟩, hEmpty, hExt⟩
-    refine ⟨hEmpty, fun s hs m hm hSub => ⟨restrict s m, hPref s hs m hm hSub, ?_, ?_⟩,
-      fun s hs n hn hDom => ?_⟩
-    · ext x; simp only [mem_dom, mem_restrict]; constructor
-      · rintro ⟨y, _, x', hx', _, hp⟩; exact (ZFSet.pair_inj.mp hp).1 ▸ hx'
-      · intro hx
-        obtain ⟨y, hxy⟩ := mem_dom.mp (hSub x hx)
-        exact ⟨y, hxy, x, hx, y, rfl⟩
-    · intro pr hpr; exact (mem_restrict.mp hpr).1
-    · obtain ⟨b, hb2, hInsT⟩ := hExt s hs
-      rw [hDom] at hInsT
-      refine ⟨insert (ZFSet.pair n b) s, hInsT, ?_, ?_, ?_,
-        fun x hx => ZFSet.mem_insert_of_mem _ hx⟩
-      · intro i hi
-        obtain ⟨y, hiy⟩ := mem_dom.mp hi
-        rcases ZFSet.mem_insert_iff.mp hiy with hp | hOld
-        · exact Or.inr (ZFSet.pair_inj.mp hp).1
-        · exact Or.inl (hDom ▸ mem_dom.mpr ⟨y, hOld⟩)
-      · intro i hi
-        obtain ⟨y, hiy⟩ := mem_dom.mp (hDom.symm ▸ hi)
-        exact mem_dom.mpr ⟨y, ZFSet.mem_insert_of_mem _ hiy⟩
-      · exact mem_dom.mpr ⟨b, ZFSet.mem_insert _ _⟩
-  · rintro ⟨hEmpty, hPref, hExt⟩
-    refine ⟨⟨hTSub, fun s hs m hm hSub => ?_⟩, hEmpty, fun s hs => ?_⟩
-    · obtain ⟨r, hrT, hDomR, hrSub⟩ := hPref s hs m hm hSub
-      obtain ⟨_, _, hsF⟩ := mem_finSeqs.mp (hTSub hs)
-      obtain ⟨_, _, hrF⟩ := mem_finSeqs.mp (hTSub hrT)
-      have hEq : restrict s m = r := by
-        ext pr; simp only [mem_restrict]; constructor
-        · rintro ⟨hprS, x, hx, y, rfl⟩
-          obtain ⟨y', hxy'⟩ := mem_dom.mp (hDomR.symm ▸ hx)
-          have hxy'S := hrSub hxy'
-          have hyEq : y = y' := by
-            obtain ⟨z, _, hzu⟩ := hsF.2 x (dom_eq_of_isFunc hsF ▸ mem_dom.mpr ⟨y, hprS⟩)
-            exact (hzu y hprS).trans (hzu y' hxy'S).symm
-          exact hyEq ▸ hxy'
-        · intro hprR
-          obtain ⟨x, hx, y, _, rfl⟩ := ZFSet.mem_prod.mp (hrF.1 hprR)
-          exact ⟨hrSub hprR, x, hDomR ▸ dom_eq_of_isFunc hrF ▸ hx, y, rfl⟩
-      exact hEq ▸ hrT
-    · obtain ⟨n, hn, hsF⟩ := mem_finSeqs.mp (hTSub hs)
-      have hDom : dom s = n := dom_eq_of_isFunc hsF
-      obtain ⟨t, htT, hDomSub, hSubDom, hnDom, hsSub⟩ := hExt s hs n hn hDom
-      obtain ⟨_, _, htF⟩ := mem_finSeqs.mp (hTSub htT)
-      obtain ⟨b, hnb⟩ := mem_dom.mp hnDom
-      have hb2 : b ∈ zfNat.{u} 2 := (ZFSet.pair_mem_prod.mp (htF.1 hnb)).2
-      have hEq : insert (ZFSet.pair n b) s = t := by
-        ext pr; rw [ZFSet.mem_insert_iff]; constructor
-        · rintro (rfl | hprS)
-          · exact hnb
-          · exact hsSub hprS
-        · intro hprT
-          obtain ⟨x, hx, y, _, rfl⟩ := ZFSet.mem_prod.mp (htF.1 hprT)
-          have hxDom : x ∈ dom t := dom_eq_of_isFunc htF ▸ hx
-          rcases hDomSub x hxDom with hxn | rfl
-          · right
-            obtain ⟨y', hxy'⟩ := mem_dom.mp (hDom.symm ▸ hxn)
-            have hxy'T := hsSub hxy'
-            have hyEq : y = y' := by
-              obtain ⟨z, _, hzu⟩ := htF.2 x hx
-              exact (hzu y hprT).trans (hzu y' hxy'T).symm
-            exact hyEq ▸ hxy'
-          · left
-            have hyEq : y = b := by
-              obtain ⟨z, _, hzu⟩ := htF.2 x hx
-              exact (hzu y hprT).trans (hzu b hnb).symm
-            rw [hyEq]
-      exact ⟨b, hb2, hDom.symm ▸ hEq ▸ htT⟩
+  · rintro ⟨⟨-, hp⟩, h0, he⟩
+    refine ⟨h0, fun s hs m hm h ↦ ⟨_, hp s hs m hm h, dom_restrict_of_subset h,
+      fun _ hx ↦ (mem_restrict.mp hx).1⟩, fun s hs _ _ hd ↦ ?_⟩
+    obtain ⟨b, hb, ht⟩ := he s hs
+    refine ⟨snoc s b, ht, ?_⟩
+    rw [dom_snoc_of_isFunc (BinarySequence.seq_isFunc (hTSub hs)) hb, ← hd]
+    exact ⟨fun _ h ↦ (mem_zfSucc.mp h).symm, fun _ h ↦ mem_zfSucc.mpr (.inr h),
+      mem_zfSucc_self _, subset_snoc _ _⟩
+  · rintro ⟨h0, hp, he⟩
+    refine ⟨⟨hTSub, fun s hs m hm h ↦ ?_⟩, h0, fun s hs ↦ ?_⟩
+    · obtain ⟨r, hr, hd, hsub⟩ := hp s hs m hm h
+      rwa [← hd, finSeqs_restrict_subset (seq hr) (seq hs) hsub]
+    obtain ⟨t, ht, hd, -, hn, hst⟩ := he s hs (dom s) (finSeqs_dom_mem_omega (seq hs)) rfl
+    obtain ⟨b, hb⟩ := mem_dom.mp hn
+    have hb2 := (ZFSet.pair_mem_prod.mp ((BinarySequence.seq_isFunc (hTSub ht)).1 hb)).2
+    have hsub : snoc s b ⊆ t :=
+      fun _ h ↦ (mem_snoc.mp h).elim (fun e ↦ e.symm ▸ hb) (hst ·)
+    have heq : snoc s b = t := finSeqs_eq_of_subset_dom
+      (rndBinSeqs_subset_finSeqs (snoc_mem_rndBinSeqs (hTSub hs) hb2)) (seq ht) hsub (by
+        rw [dom_snoc_of_isFunc (BinarySequence.seq_isFunc (hTSub hs)) hb2]
+        exact fun i hi ↦ mem_zfSucc.mpr (hd i hi).symm)
+    exact ⟨b, hb2, show snoc s b ∈ T from heq.symm ▸ ht⟩
 
-/-- `PureDelta0` predicate for the level-`k` lower-measure bound on a tree `ρ 1` (`k` at `ρ 0`,
-`T` at `ρ 1`, `ω` at `ρ 2`, `rndBinSeqs` at `ρ 3`, `W` at `ρ 4`, `FSet` at `ρ 5`). -/
+/-- Being a pruned tree is definable over the model. -/
+theorem definable_rndIsPrunedTree : Definable1 M rndIsPrunedTree := by
+  have hd := ((PureDelta0.subset 0 2).and rnd_pureDelta0_isPrunedTree).toDefinable1
+    (M := M) [ZFSet.omega, rndBinSeqs] (by
+      simp only [List.mem_cons, List.not_mem_nil, or_false]
+      rintro _ (rfl | rfl)
+      exacts [TransitiveModel.omega_mem, rndBinSeqs_mem])
+  exact hd.of_iff fun _ _ ↦ ⟨fun h ↦ (rnd_isPrunedTree_iff_delta0 h.1).mpr h.2,
+    fun h ↦ ⟨h.1.1, (rnd_isPrunedTree_iff_delta0 h.1.1).mp h⟩⟩
+
+/-- A positive measure is witnessed by one ratio bound at every level. -/
+theorem rndMeas_pos_iff_hasInjectionIn {T : ZFSet.{u}} (hT : T ∈ M) :
+    0 < rndMeas T ↔ ∃ k ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega,
+      HasInjectionIn M (rndLevel n) (ZFSet.prod (insert k k) (T ∩ rndLevel n)) := by
+  constructor
+  · intro h
+    obtain ⟨k, hk⟩ := exists_nat_one_div_lt h
+    exact ⟨zfNat k, zfNat_mem_omega k, (le_rndMeas_iff_hasInjectionIn hT k).mp hk.le⟩
+  · rintro ⟨k, hk, h⟩
+    obtain ⟨i, rfl⟩ := mem_omega_iff.mp hk
+    exact lt_of_lt_of_le (by positivity) ((le_rndMeas_iff_hasInjectionIn hT i).mpr h)
+
+/-- The four bounded clauses saying that `f` embeds level `n` in `k + 1` copies
+of level `n` of `T`. The bounds `N`, `B` and `W` stand for the natural numbers,
+the binary sequences and their product, respectively. -/
+abbrev rndLevelInjectionTest (T N B W k n f : ZFSet.{u}) : Prop :=
+  (∀ pr ∈ f, ∃ s ∈ B, ∃ y ∈ W, pr = ZFSet.pair s y ∧ dom s = n ∧
+    ∃ a ∈ N, ∃ t ∈ T, y = ZFSet.pair a t ∧ (a ∈ k ∨ a = k) ∧ dom t = n) ∧
+  (∀ s ∈ B, dom s = n → ∃ y ∈ W, ZFSet.pair s y ∈ f) ∧
+  (∀ s ∈ B, ∀ y₁ ∈ W, ∀ y₂ ∈ W,
+    ZFSet.pair s y₁ ∈ f → ZFSet.pair s y₂ ∈ f → y₁ = y₂) ∧
+  (∀ s₁ ∈ B, ∀ s₂ ∈ B, ∀ y ∈ W,
+    ZFSet.pair s₁ y ∈ f → ZFSet.pair s₂ y ∈ f → s₁ = s₂)
+
+open PureDelta0 in
+/-- With the ratio parameter `k` in slot zero, the test on every level is bounded. -/
 theorem rnd_pureDelta0_hasK :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      ∀ n ∈ ρ 2, ∃ f ∈ ρ 5,
-        (∀ pr ∈ f, ∃ s ∈ ρ 3, ∃ y ∈ ρ 4, pr = ZFSet.pair s y ∧ dom s = n ∧
-          ∃ a ∈ ρ 2, ∃ t ∈ ρ 1, y = ZFSet.pair a t ∧ (a ∈ ρ 0 ∨ a = ρ 0) ∧ dom t = n) ∧
-        (∀ s ∈ ρ 3, dom s = n → ∃ y ∈ ρ 4, ZFSet.pair s y ∈ f) ∧
-        (∀ s ∈ ρ 3, ∀ y₁ ∈ ρ 4, ∀ y₂ ∈ ρ 4,
-          ZFSet.pair s y₁ ∈ f → ZFSet.pair s y₂ ∈ f → y₁ = y₂) ∧
-        (∀ s₁ ∈ ρ 3, ∀ s₂ ∈ ρ 3, ∀ y ∈ ρ 4,
-          ZFSet.pair s₁ y ∈ f → ZFSet.pair s₂ y ∈ f → s₁ = s₂)) := by
-  -- Inside `∀ n ∈ ρ 2, ∃ f ∈ ρ 5`:
-  -- indices: 0 = f, 1 = n, 2 = k, 3 = T, 4 = ω, 5 = rndBinSeqs, 6 = W, 7 = FSet
-  have hC1 : PureDelta0 (fun σ : ℕ → ZFSet.{u} =>
-      ∀ pr ∈ σ 0, ∃ s ∈ σ 5, ∃ y ∈ σ 6, pr = ZFSet.pair s y ∧ dom s = σ 1 ∧
-        ∃ a ∈ σ 4, ∃ t ∈ σ 3, y = ZFSet.pair a t ∧ (a ∈ σ 2 ∨ a = σ 2) ∧ dom t = σ 1) :=
-    PureDelta0.ball 0 (PureDelta0.bex 6 (PureDelta0.bex 8
-      ((PureDelta0.isPair 1 0 2).and ((pureDelta0_dom_eq 1 4).and
-        (PureDelta0.bex 7 (PureDelta0.bex 7
-          ((PureDelta0.isPair 1 0 2).and
-            (((PureDelta0.mem 1 7).or (PureDelta0.eq 1 7)).and (pureDelta0_dom_eq 0 6)))))))))
-  have hC2 : PureDelta0 (fun σ : ℕ → ZFSet.{u} =>
-      ∀ s ∈ σ 5, dom s = σ 1 → ∃ y ∈ σ 6, ZFSet.pair s y ∈ σ 0) :=
-    PureDelta0.ball 5 ((pureDelta0_dom_eq 0 2).imp
-      (PureDelta0.bex 7 (PureDelta0.pair_mem 1 0 2)))
-  have hC3 : PureDelta0 (fun σ : ℕ → ZFSet.{u} =>
-      ∀ s ∈ σ 5, ∀ y₁ ∈ σ 6, ∀ y₂ ∈ σ 6,
-        ZFSet.pair s y₁ ∈ σ 0 → ZFSet.pair s y₂ ∈ σ 0 → y₁ = y₂) :=
-    PureDelta0.ball 5 (PureDelta0.ball 7 (PureDelta0.ball 8
-      ((PureDelta0.pair_mem 2 1 3).imp ((PureDelta0.pair_mem 2 0 3).imp (PureDelta0.eq 1 0)))))
-  have hC4 : PureDelta0 (fun σ : ℕ → ZFSet.{u} =>
-      ∀ s₁ ∈ σ 5, ∀ s₂ ∈ σ 5, ∀ y ∈ σ 6,
-        ZFSet.pair s₁ y ∈ σ 0 → ZFSet.pair s₂ y ∈ σ 0 → s₁ = s₂) :=
-    PureDelta0.ball 5 (PureDelta0.ball 6 (PureDelta0.ball 8
-      ((PureDelta0.pair_mem 2 0 3).imp ((PureDelta0.pair_mem 1 0 3).imp (PureDelta0.eq 2 1)))))
-  exact PureDelta0.ball 2 (PureDelta0.bex 6 (hC1.and (hC2.and (hC3.and hC4))))
+    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∀ n ∈ ρ 2, ∃ f ∈ ρ 5,
+      rndLevelInjectionTest (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 0) n f) := by
+  -- Inside the level and graph quantifiers the variables are f, n, k, T, N, B, W.
+  have pairs := ball 0 (bex 6 (bex 8 ((isPair 1 0 2).and ((pureDelta0_dom_eq 1 4).and
+    (bex 7 (bex 7 ((isPair 1 0 2).and
+      (((mem 1 7).or (eq 1 7)).and (pureDelta0_dom_eq 0 6)))))))))
+  have total := ball 5 ((pureDelta0_dom_eq 0 2).imp (bex 7 (pair_mem 1 0 2)))
+  have unique := ball 5 (ball 7 (ball 8
+    ((pair_mem 2 1 3).imp ((pair_mem 2 0 3).imp (eq 1 0)))))
+  have inj := ball 5 (ball 6 (ball 8
+    ((pair_mem 2 0 3).imp ((pair_mem 1 0 3).imp (eq 2 1)))))
+  exact ball 2 (bex 6 (pairs.and (total.and (unique.and inj))))
 
-/-- `PureDelta0` characterization of positive tree measure (`0 < rndMeas T`) via finite-level
-injections bounded inside `FSet = 𝒫^M(rndBinSeqs × (ω × rndBinSeqs))`. -/
+/-- Quantify over a single ratio parameter for all the levels of the tree. -/
 theorem rnd_pureDelta0_posMeas :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      ∃ k ∈ ρ 1, ∀ n ∈ ρ 1, ∃ f ∈ ρ 4,
-        (∀ pr ∈ f, ∃ s ∈ ρ 2, ∃ y ∈ ρ 3, pr = ZFSet.pair s y ∧ dom s = n ∧
-          ∃ a ∈ ρ 1, ∃ t ∈ ρ 0, y = ZFSet.pair a t ∧ (a ∈ k ∨ a = k) ∧ dom t = n) ∧
-        (∀ s ∈ ρ 2, dom s = n → ∃ y ∈ ρ 3, ZFSet.pair s y ∈ f) ∧
-        (∀ s ∈ ρ 2, ∀ y₁ ∈ ρ 3, ∀ y₂ ∈ ρ 3,
-          ZFSet.pair s y₁ ∈ f → ZFSet.pair s y₂ ∈ f → y₁ = y₂) ∧
-        (∀ s₁ ∈ ρ 2, ∀ s₂ ∈ ρ 2, ∀ y ∈ ρ 3,
-          ZFSet.pair s₁ y ∈ f → ZFSet.pair s₂ y ∈ f → s₁ = s₂)) :=
+    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ∃ k ∈ ρ 1, ∀ n ∈ ρ 1, ∃ f ∈ ρ 4,
+      rndLevelInjectionTest (ρ 0) (ρ 1) (ρ 2) (ρ 3) k n f) :=
   PureDelta0.bex 1 rnd_pureDelta0_hasK
 
-/-- Equivalence between `0 < rndMeas T` and the bounded `PureDelta0` positive-measure predicate. -/
-theorem rnd_posMeas_iff_delta0 {T : ZFSet.{u}} (hTM : T ∈ M) (hTSub : T ⊆ rndBinSeqs) :
-    0 < rndMeas T ↔
-      ∃ k ∈ ZFSet.omega.{u}, ∀ n ∈ ZFSet.omega.{u},
-        ∃ f ∈ TransitiveModel.powersetIn M
-          (ZFSet.prod rndBinSeqs (ZFSet.prod ZFSet.omega.{u} rndBinSeqs)),
-        (∀ pr ∈ f, ∃ s ∈ rndBinSeqs, ∃ y ∈ ZFSet.prod ZFSet.omega.{u} rndBinSeqs,
-          pr = ZFSet.pair s y ∧ dom s = n ∧
-          ∃ a ∈ ZFSet.omega.{u}, ∃ t ∈ T, y = ZFSet.pair a t ∧ (a ∈ k ∨ a = k) ∧ dom t = n) ∧
-        (∀ s ∈ rndBinSeqs, dom s = n →
-          ∃ y ∈ ZFSet.prod ZFSet.omega.{u} rndBinSeqs, ZFSet.pair s y ∈ f) ∧
-        (∀ s ∈ rndBinSeqs, ∀ y₁ ∈ ZFSet.prod ZFSet.omega.{u} rndBinSeqs,
-          ∀ y₂ ∈ ZFSet.prod ZFSet.omega.{u} rndBinSeqs,
-          ZFSet.pair s y₁ ∈ f → ZFSet.pair s y₂ ∈ f → y₁ = y₂) ∧
-        (∀ s₁ ∈ rndBinSeqs, ∀ s₂ ∈ rndBinSeqs,
-          ∀ y ∈ ZFSet.prod ZFSet.omega.{u} rndBinSeqs,
-          ZFSet.pair s₁ y ∈ f → ZFSet.pair s₂ y ∈ f → s₁ = s₂) := by
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have hB : rndBinSeqs.{u} ∈ M := rndBinSeqs_mem
-  have hProdM : ZFSet.prod rndBinSeqs (ZFSet.prod ZFSet.omega.{u} rndBinSeqs) ∈ M :=
-    TransitiveModel.prod_mem hB (TransitiveModel.prod_mem hW hB)
-  rw [rndMeas_pos_iff]
+open TransitiveModel
+
+private theorem level_test_iff (T n : ZFSet.{u}) {k : ZFSet.{u}} (hk : k ∈ ZFSet.omega) :
+    HasInjectionIn M (rndLevel n) (ZFSet.prod (insert k k) (T ∩ rndLevel n)) ↔
+      ∃ f ∈ powersetIn M (ZFSet.prod rndBinSeqs (ZFSet.prod ZFSet.omega rndBinSeqs)),
+        rndLevelInjectionTest T ZFSet.omega rndBinSeqs
+          (ZFSet.prod ZFSet.omega rndBinSeqs) k n f := by
+  have hB := rndBinSeqs_mem (M := M)
+  have hP := prod_mem hB (prod_mem omega_mem hB)
   constructor
-  · rintro ⟨k, hk⟩
-    refine ⟨zfNat k, zfNat_mem_omega k, fun nW hnW => ?_⟩
-    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hnW
-    obtain ⟨f, hfM, hfInj⟩ := (rnd_level_inj_iff (M := M) hTM k n).mpr (hk n)
-    have hfSub : f ⊆ ZFSet.prod rndBinSeqs (ZFSet.prod ZFSet.omega.{u} rndBinSeqs) := by
-      intro pr hpr
-      obtain ⟨s, hs, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hfInj.1.1 hpr)
+  · rintro ⟨f, hf, hi⟩
+    have pairs : ∀ z ∈ f, ∃ s ∈ rndBinSeqs, ∃ y ∈ ZFSet.prod ZFSet.omega rndBinSeqs,
+        z = ZFSet.pair s y ∧ dom s = n ∧
+        ∃ a ∈ ZFSet.omega, ∃ t ∈ T, y = ZFSet.pair a t ∧ (a ∈ k ∨ a = k) ∧ dom t = n := by
+      intro z hz
+      obtain ⟨s, hs, _, hy, rfl⟩ := ZFSet.mem_prod.mp (hi.1.1 hz)
       obtain ⟨a, ha, t, ht, rfl⟩ := ZFSet.mem_prod.mp hy
-      exact ZFSet.pair_mem_prod.mpr ⟨(ZFSet.mem_sep.mp hs).1,
-        ZFSet.pair_mem_prod.mpr ⟨isOrdinal_omega.isTransitive _ (zfNat_mem_omega (k + 1)) ha,
-          (ZFSet.mem_sep.mp (ZFSet.mem_inter.mp ht).2).1⟩⟩
-    refine ⟨f, (TransitiveModel.mem_powersetIn hProdM).mpr ⟨hfM, hfSub⟩, ?_, ?_, ?_, ?_⟩
-    · intro pr hpr
-      obtain ⟨s, hs, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hfInj.1.1 hpr)
-      obtain ⟨a, ha, t, ht, rfl⟩ := ZFSet.mem_prod.mp hy
-      have haW := isOrdinal_omega.isTransitive _ (zfNat_mem_omega (k + 1)) ha
-      refine ⟨s, (ZFSet.mem_sep.mp hs).1, ZFSet.pair a t,
-        ZFSet.pair_mem_prod.mpr ⟨haW, hTSub (ZFSet.mem_inter.mp ht).1⟩, rfl,
-        (ZFSet.mem_sep.mp hs).2, a, haW, t, (ZFSet.mem_inter.mp ht).1, rfl,
-        (ZFSet.mem_insert_iff.mp ha).symm, (ZFSet.mem_sep.mp (ZFSet.mem_inter.mp ht).2).2⟩
-    · intro s hs hDom
-      obtain ⟨y, hsy, _⟩ := hfInj.1.2 s (ZFSet.mem_sep.mpr ⟨hs, hDom⟩)
-      exact ⟨y, (ZFSet.pair_mem_prod.mp (hfSub hsy)).2, hsy⟩
-    · intro s _ y₁ _ y₂ _ h1 h2
-      have hsL := (ZFSet.pair_mem_prod.mp (hfInj.1.1 h1)).1
-      obtain ⟨y, _, hyu⟩ := hfInj.1.2 s hsL
-      exact (hyu y₁ h1).trans (hyu y₂ h2).symm
-    · intro s₁ _ s₂ _ y _ h1 h2
-      have h1P := ZFSet.pair_mem_prod.mp (hfInj.1.1 h1)
-      have h2P := ZFSet.pair_mem_prod.mp (hfInj.1.1 h2)
-      exact hfInj.2 s₁ h1P.1 s₂ h2P.1 y h1P.2 h1 h2
-  · rintro ⟨kW, hkW, hAll⟩
-    obtain ⟨k, rfl⟩ := mem_omega_iff.mp hkW
-    refine ⟨k, fun n => (rnd_level_inj_iff (M := M) hTM k n).mp ?_⟩
-    obtain ⟨f, hfPow, hC1, hC2, hC3, hC4⟩ := hAll (zfNat n) (zfNat_mem_omega n)
-    obtain ⟨hfM, _⟩ := (TransitiveModel.mem_powersetIn hProdM).mp hfPow
-    refine ⟨f, hfM, ⟨fun pr hpr => ?_, fun s hs => ?_⟩, fun s₁ _ s₂ _ y _ h1 h2 => ?_⟩
-    · obtain ⟨s, hsB, y, _, rfl, hDomS, a, _, t, htT, rfl, hak, hDomT⟩ := hC1 pr hpr
-      exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_sep.mpr ⟨hsB, hDomS⟩,
-        ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_insert_iff.mpr hak.symm,
-          ZFSet.mem_inter.mpr ⟨htT, ZFSet.mem_sep.mpr ⟨hTSub htT, hDomT⟩⟩⟩⟩
-    · obtain ⟨hsB, hDomS⟩ := ZFSet.mem_sep.mp hs
-      obtain ⟨y, hyW, hsy⟩ := hC2 s hsB hDomS
-      refine ⟨y, hsy, fun y' hy' => ?_⟩
-      obtain ⟨_, _, y'', hy''W, hp, _⟩ := hC1 _ hy'
-      obtain ⟨_, rfl⟩ := ZFSet.pair_inj.mp hp
-      exact hC3 s hsB y' hy''W y hyW hy' hsy
-    · obtain ⟨s₁', hs₁'B, y', hy'W, hp1, _⟩ := hC1 _ h1
-      obtain ⟨s₂', hs₂'B, _, _, hp2, _⟩ := hC1 _ h2
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp1
-      obtain ⟨rfl, _⟩ := ZFSet.pair_inj.mp hp2
-      exact hC4 s₁ hs₁'B s₂ hs₂'B y hy'W h1 h2
+      have haw := isOrdinal_omega.isTransitive _ (ZFSet.omega_succ hk) ha
+      obtain ⟨ht, ht'⟩ := ZFSet.mem_inter.mp ht
+      obtain ⟨htB, hd⟩ := ZFSet.mem_sep.mp ht'
+      exact ⟨s, ZFSet.sep_subset hs, _, ZFSet.pair_mem_prod.mpr ⟨haw, htB⟩, rfl,
+        (ZFSet.mem_sep.mp hs).2, a, haw, t, ht, rfl, (ZFSet.mem_insert_iff.mp ha).symm, hd⟩
+    have hsub : f ⊆ ZFSet.prod rndBinSeqs (ZFSet.prod ZFSet.omega rndBinSeqs) := by
+      intro z hz
+      obtain ⟨_, hs, _, hy, rfl, -⟩ := pairs z hz
+      exact ZFSet.pair_mem_prod.mpr ⟨hs, hy⟩
+    refine ⟨f, (mem_powersetIn hP).mpr ⟨hf, hsub⟩, pairs, ?_,
+      fun _ _ _ _ _ _ ↦ (isFunction_of_isFunc hi.1).2 _ _ _,
+      fun _ _ _ _ _ _ ↦ hi.eq_of_pair_mem⟩
+    intro s hs hd
+    obtain ⟨y, hy, -⟩ := hi.1.2 s (ZFSet.mem_sep.mpr ⟨hs, hd⟩)
+    exact ⟨y, (ZFSet.pair_mem_prod.mp (hsub hy)).2, hy⟩
+  · rintro ⟨f, hf, pairs, total, unique, inj⟩
+    obtain ⟨hf, hsub⟩ := (mem_powersetIn hP).mp hf
+    have val {s y} (h : ZFSet.pair s y ∈ f) := (ZFSet.pair_mem_prod.mp (hsub h)).2
+    refine ⟨f, hf, ⟨fun z hz ↦ ?_, fun s hs ↦ ?_⟩, fun s hs t ht y _ h ↦
+      inj s (ZFSet.sep_subset hs) t (ZFSet.sep_subset ht) y (val h) h⟩
+    · obtain ⟨_, hs, _, hy, rfl, hd, _, -, _, ht, rfl, ha, he⟩ := pairs z hz
+      exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_sep.mpr ⟨hs, hd⟩,
+        ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_insert_iff.mpr ha.symm, ZFSet.mem_inter.mpr
+          ⟨ht, ZFSet.mem_sep.mpr ⟨(ZFSet.pair_mem_prod.mp hy).2, he⟩⟩⟩⟩
+    · obtain ⟨hs, hd⟩ := ZFSet.mem_sep.mp hs
+      obtain ⟨y, hy, h⟩ := total s hs hd
+      exact ⟨y, h, fun y' h' ↦ unique s hs y' (val h') y hy h' h⟩
+
+/-- The bounded formula tests positivity for any set in the model. The output
+bound on the graph already restricts each node to a binary sequence. -/
+theorem rnd_posMeas_iff_bounded {T : ZFSet.{u}} (hTM : T ∈ M) :
+    0 < rndMeas T ↔ ∃ k ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega,
+      ∃ f ∈ powersetIn M (ZFSet.prod rndBinSeqs (ZFSet.prod ZFSet.omega rndBinSeqs)),
+        rndLevelInjectionTest T ZFSet.omega rndBinSeqs (ZFSet.prod ZFSet.omega rndBinSeqs) k n f :=
+  (rndMeas_pos_iff_hasInjectionIn hTM).trans (exists_congr fun _ ↦ and_congr_right fun hk ↦
+    forall_congr' fun n ↦ imp_congr_right fun _ ↦ level_test_iff T n hk)
+
+/-- The bounded positive-measure criterion for a set of binary sequences. -/
+theorem rnd_posMeas_iff_delta0 {T : ZFSet.{u}} (hTM : T ∈ M) (hTSub : T ⊆ rndBinSeqs) :
+    0 < rndMeas T ↔ ∃ k ∈ ZFSet.omega, ∀ n ∈ ZFSet.omega,
+      ∃ f ∈ powersetIn M (ZFSet.prod rndBinSeqs (ZFSet.prod ZFSet.omega rndBinSeqs)),
+        rndLevelInjectionTest T ZFSet.omega rndBinSeqs (ZFSet.prod ZFSet.omega rndBinSeqs) k n f :=
+  -- Keep the named subset argument for callers of the original criterion.
+  let _ := hTSub
+  rnd_posMeas_iff_bounded hTM
+
+/-- Positivity is definable by comparing the levels to those of the full tree. -/
+theorem definable_pos_rndMeas : Definable1 M (fun T ↦ 0 < rndMeas T) := by
+  have hB := rndBinSeqs_mem (M := M)
+  have hW := prod_mem omega_mem hB
+  have hd := rnd_pureDelta0_posMeas.toDefinable1 (M := M)
+    [ZFSet.omega, rndBinSeqs, ZFSet.prod ZFSet.omega rndBinSeqs,
+      powersetIn M (ZFSet.prod rndBinSeqs (ZFSet.prod ZFSet.omega rndBinSeqs))] (by
+        simp only [List.mem_cons, List.not_mem_nil, or_false]
+        rintro _ (rfl | rfl | rfl | rfl)
+        exacts [omega_mem, hB, hW, powersetIn_mem (prod_mem hB hW)])
+  exact hd.of_iff fun _ hρ ↦ (rnd_posMeas_iff_bounded (hρ 0)).symm
 
 end RandomForcingTrees
 

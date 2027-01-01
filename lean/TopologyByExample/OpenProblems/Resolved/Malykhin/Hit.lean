@@ -56,7 +56,7 @@ theorem aligned (hq : q ∈ H) (hr : Reads R H X Y) (hj : j ∈ X)
 theorem diagonal (hm : Marks R O (assignments V I) e Y ∅ W)
     (hr : Reads R H X Y) (hq : q ∈ H) (hd : Entry (assignments V I) e q s φ)
     (hb : block I W ⊆ φ) (ho : Often fun j ↦ j ∈ X ∧ j ∈ values (assignments V I) e H) :
-    ∃ u ∈ FS, ALe u φ s φ ∧ Positive I (Diag W u) := by
+    ∃ u ∈ natSeqs, ALe u φ s φ ∧ Positive I (Diag W u) := by
   obtain ⟨m, hmw, hbound⟩ := exists_bound_ran hd.1
   obtain ⟨j, hj, hmj, hx, ha⟩ := ho m hmw
   obtain ⟨r, h, t, ψ, ht, hrq, hjt, hy⟩ := g.aligned hq hr hx ha
@@ -69,7 +69,7 @@ theorem diagonal (hm : Marks R O (assignments V I) e Y ∅ W)
     hl.2.2 v hv k hk hsv (hvu.trans hut)⟩, hp⟩
 
 theorem realize (hm : Marks R O (assignments V I) e Y ∅ W) (hq : q ∈ O)
-    (hd : Entry (assignments V I) e q s φ) (hu : u ∈ FS) (hl : ALe u φ s φ)
+    (hd : Entry (assignments V I) e q s φ) (hu : u ∈ natSeqs) (hl : ALe u φ s φ)
     (hp : Positive I fun k ↦ Diag W u k ∧ ZFSet.pair η k ∈ L) (hn : m ∈ ZFSet.omega) :
     ∃ r ∈ O, ZFSet.pair r q ∈ R ∧ ∃ t ψ, Entry (assignments V I) e r t ψ ∧
       ∃ k ∈ ZFSet.omega, k ∈ ran t ∧ m ∈ k ∧ ZFSet.pair η k ∈ L ∧ ZFSet.pair r k ∈ Y := by

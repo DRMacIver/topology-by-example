@@ -85,7 +85,7 @@ theorem Weak.avoid [Finite ι] [Nonempty ι] (hw : Weak B e T A K ξ m hα)
         (hbit zfNat_one_mem_two h₁ hl hyl hr) hv)
     refine ⟨none, rfl, fun L H hl hh hyl hyh _ hr ↦ ?_⟩
     exact hz ((he H hh (hh.upward hyh hbj.mem_right hbj)).mp
-      (hbit zfNat_zero_mem_two h₀ hl hyl hr))
+      (hbit zero_mem_two h₀ hl hyl hr))
   obtain ⟨k, hk, hav⟩ := hcopy
   let σ : ι → Option ι := Function.update some i k
   have heq : ρ ∘ σ = id := by

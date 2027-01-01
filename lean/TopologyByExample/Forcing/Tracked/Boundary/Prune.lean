@@ -45,17 +45,17 @@ variable (hC : IsStemCopy V L F Q.le Q.P e) (hT : A.T.Internal V)
 
 include hC hT hcl hD hq ho hU hj
 
-private theorem children {K : ZFSet.{u}} (ht : t ∈ FS.{u}) (hK : K ∈ V)
+private theorem children {K : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) (hK : K ∈ V)
     (hk : Often (· ∈ K)) (hg : ∀ k ∈ K, A.GoodStem Q F e D q U J (snoc t k)) :
     ∃ b ∈ A.T.B, Outside b U J ∧ ∀ i ∈ ZFSet.omega, ∃ k ∈ ZFSet.omega,
       i ∈ k ∧ k ∈ K ∧ Possible Q F e D q (snoc t k) b := by
   have hB := hT.b_mem
   have hw := omega_mem (M := V)
-  have hFS : FS.{u} ∈ V := FS_mem
+  have hFS : natSeqs.{u} ∈ V := natSeqs_mem
   have htV := trans hFS ht
   have hqV := trans Q.P_mem hq
   obtain ⟨f, hf, hff, hr⟩ := exists_selector_of_definable hw (powersetIn_mem hB)
-    (P := fun i E ↦ ∃ k ∈ K, i ∈ k ∧ k ∈ ZFSet.omega ∧ ∃ v ∈ FS.{u}, v = snoc t k ∧
+    (P := fun i E ↦ ∃ k ∈ K, i ∈ k ∧ k ∈ ZFSet.omega ∧ ∃ v ∈ natSeqs.{u}, v = snoc t k ∧
       ∀ b ∈ A.T.B, b ∈ E ↔ Possible Q F e D q v b)
     (by zfdef [definable_snoc, def_possible hC hD.mem hqV]) fun i hi ↦ by
       obtain ⟨k, hkw, hik, hkK⟩ := hk i hi
@@ -79,11 +79,11 @@ private theorem children {K : ZFSet.{u}} (ht : t ∈ FS.{u}) (hK : K ∈ V)
   exact ⟨k, hkw, (isOrdinal_omega.mem hkw).isTransitive.mem_trans him hmk, hkK,
     (he b hb).mp hbm⟩
 
-private theorem excludes (ht : t ∈ FS.{u}) (hn : ¬ A.GoodStem Q F e D q U J t)
+private theorem excludes (ht : t ∈ natSeqs.{u}) (hn : ¬ A.GoodStem Q F e D q U J t)
     (K : ZFSet.{u}) (hK : K ∈ V) (_hs : K ⊆ ZFSet.omega) (hk : Often (· ∈ K))
     (hg : ∀ k ∈ K, A.GoodStem Q F e D q U J (snoc t k)) :
     ∃ K' ∈ V, K' ⊆ K ∧ Often (· ∈ K') ∧ ∃ φ ∈ F, ∀ k ∈ K', ¬ L (snoc t k) φ t φ := by
-  have hFS : FS.{u} ∈ V := FS_mem
+  have hFS : natSeqs.{u} ∈ V := natSeqs_mem
   have htV := trans hFS ht
   have hqV := trans Q.P_mem hq
   obtain ⟨b, hb, hb', h⟩ := children hC hT hcl hD hq ho hU hj ht hK hk hg
@@ -92,7 +92,7 @@ private theorem excludes (ht : t ∈ FS.{u}) (hn : ¬ A.GoodStem Q F e D q U J t
   push Not at hn
   obtain ⟨φ, hφ, r, hr, htr, hr'⟩ := hn
   have hbV := trans hT.b_mem hb
-  refine ⟨ZFSet.sep (fun k ↦ ∃ v ∈ FS.{u}, v = snoc t k ∧ Possible Q F e D q v b) K,
+  refine ⟨ZFSet.sep (fun k ↦ ∃ v ∈ natSeqs.{u}, v = snoc t k ∧ Possible Q F e D q v b) K,
     sep_mem_of_definable (by zfdef [definable_snoc, def_possible hC hD.mem hqV]) hK,
     ZFSet.sep_subset, fun i hi ↦ ?_, φ, hφ, fun k hk hle ↦ ?_⟩
   · obtain ⟨k, hkw, hik, hkK, h⟩ := h i hi
@@ -107,7 +107,7 @@ omit hU hj in
 include hJ in
 /-- A stem occurring below the condition already has accessible hits outside
 all exceptions in every neighbourhood of the point. -/
-theorem reaches_kernel {r ψ : ZFSet.{u}} (ht : t ∈ FS.{u})
+theorem reaches_kernel {r ψ : ZFSet.{u}} (ht : t ∈ natSeqs.{u})
     (hψ : ψ ∈ F) (hr : r ∈ Q.P) (hrq : Q.Le r q) (htr : ZFSet.pair r (ZFSet.pair t ψ) ∈ e) :
     A.Reaches p (A.kernel Q F e D q t) := by
   intro U hU hpU J hj

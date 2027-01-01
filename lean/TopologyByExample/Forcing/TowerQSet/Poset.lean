@@ -34,20 +34,20 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {U F R O e φ ψ : ZFSet.{u}}
 /-- The assignments whose values are disjoint from members of `U`. -/
 @[expose] noncomputable def dual (N : Set ZFSet.{u}) [TransitiveModel N] (U : ZFSet.{u}) :
     ZFSet.{u} :=
-  ZFSet.sep (fun φ ↦ ∀ u ∈ FS.{u}, ∃ D ∈ U, ∀ k ∈ D, ZFSet.pair u k ∉ φ)
-    (powersetIn N (ZFSet.prod FS ZFSet.omega))
+  ZFSet.sep (fun φ ↦ ∀ u ∈ natSeqs.{u}, ∃ D ∈ U, ∀ k ∈ D, ZFSet.pair u k ∉ φ)
+    (powersetIn N (ZFSet.prod natSeqs ZFSet.omega))
 
 /-- Membership in the set of assignments. -/
-theorem mem_dual : φ ∈ dual N U ↔ φ ∈ N ∧ φ ⊆ ZFSet.prod FS ZFSet.omega ∧
-    ∀ u ∈ FS.{u}, ∃ D ∈ U, ∀ k ∈ D, ZFSet.pair u k ∉ φ :=
-  ZFSet.mem_sep.trans (by rw [mem_powersetIn (prod_mem FS_mem omega_mem), and_assoc])
+theorem mem_dual : φ ∈ dual N U ↔ φ ∈ N ∧ φ ⊆ ZFSet.prod natSeqs ZFSet.omega ∧
+    ∀ u ∈ natSeqs.{u}, ∃ D ∈ U, ∀ k ∈ D, ZFSet.pair u k ∉ φ :=
+  ZFSet.mem_sep.trans (by rw [mem_powersetIn (prod_mem natSeqs_mem omega_mem), and_assoc])
 
 /-- The set of assignments belongs to the model. -/
 theorem dual_mem (hU : U ∈ N) : dual N U ∈ N :=
   sep_mem_of_definable (((PureDelta0.ball 1 (PureDelta0.bex 3 (PureDelta0.ball 0
-    (PureDelta0.pair_mem 2 0 3).not))).toDefinable1 (M := N) [FS, U]
-      (by simp [FS_mem, hU])).of_iff fun _ _ ↦ Iff.rfl)
-        (powersetIn_mem (prod_mem FS_mem omega_mem))
+    (PureDelta0.pair_mem 2 0 3).not))).toDefinable1 (M := N) [natSeqs, U]
+      (by simp [natSeqs_mem, hU])).of_iff fun _ _ ↦ Iff.rfl)
+        (powersetIn_mem (prod_mem natSeqs_mem omega_mem))
 
 /-- The empty assignment is allowed. -/
 theorem empty_dual (h : ∃ D, D ∈ U) : ∅ ∈ dual N U :=
@@ -69,7 +69,7 @@ theorem union_dual (h : ∀ D ∈ U, ∀ D' ∈ U, ∃ E ∈ U, E ⊆ D ∧ E �
 
 /-- Under the continuum hypothesis each such poset has a copy on `ω₁`. -/
 theorem exists_isCopy (hCH : CHIn N) (hFM : F ∈ N)
-    (hFs : F ⊆ powersetIn N (ZFSet.prod FS ZFSet.omega)) (hz : ∅ ∈ F) :
+    (hFs : F ⊆ powersetIn N (ZFSet.prod natSeqs ZFSet.omega)) (hz : ∅ ∈ F) :
     ∃ R ∈ N, R ⊆ ZFSet.prod (aleph1In N) (aleph1In N) ∧
     ∃ e ∈ N, IsCopy F R (aleph1In N) e :=
   exists_isCopy_of_subset aleph1In_mem omega_subset_aleph1In

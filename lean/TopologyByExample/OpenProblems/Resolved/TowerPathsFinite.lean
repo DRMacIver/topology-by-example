@@ -143,7 +143,7 @@ theorem bound {S : Set ZFSet.{u}} (hs : S.Finite) (hw : ∀ n ∈ S, n ∈ ZFSet
   | empty => exact ⟨_, ZFSet.omega_zero, fun _ h ↦ h.elim⟩
   | @insert a S _ _ ih =>
     obtain ⟨b, hb, hh⟩ := ih fun n hn ↦ hw n (Set.mem_insert_of_mem _ hn)
-    refine ⟨_, omega_union (ZFSet.omega_succ (hw a (Set.mem_insert _ _))) hb, ?_⟩
+    refine ⟨_, union_mem_omega (ZFSet.omega_succ (hw a (Set.mem_insert _ _))) hb, ?_⟩
     intro n hn
     rcases Set.mem_insert_iff.mp hn with rfl | hn
     exacts [ZFSet.mem_union.mpr (.inl (ZFSet.mem_insert _ _)), ZFSet.mem_union.mpr (.inr (hh _ hn))]

@@ -54,13 +54,13 @@ private def Below (i p β : ZFSet.{u}) : Prop := ∀ a ∈ p, ∃ ξ ∈ β, ZFS
 
 private theorem definable_below (hi : i ∈ N) : Definable2 N (Below i) := by
   unfold Below
-  tvdef
+  zfdef
 
 private theorem definable_sort (hP : P ∈ N) (hi : i ∈ N) (he : e ∈ N) :
     Definable3 N (SortOf N P i e) := by
   have hb : Definable3 N IsBijection := (Delta0Pred.isBijection trans nonempty 0 1 2).toDefinable
   unfold SortOf Part
-  tvdef [hb]
+  zfdef [hb]
 
 /-- **The poset of finite colourings of a thin tree order is sorted.** -/
 theorem exists_isSorted_colourPoset (hX : X ∈ N) (hD : D ∈ N) (T : ThinOrder N X D)
@@ -101,19 +101,19 @@ theorem exists_isSorted_colourPoset (hX : X ∈ N) (hD : D ∈ N) (T : ThinOrder
         IsCountableIn N (ZFSet.sep (fun a ↦ ∃ ξ ∈ η, ZFSet.pair a ξ ∈ i) Y) := by
     have hηN := trans hO1 hη
     have h : ZFSet.sep (fun a ↦ ∃ ξ ∈ η, ZFSet.pair a ξ ∈ i) Y ∈ N :=
-      sep_mem_of_definable (by tvdef) hY
+      sep_mem_of_definable (by zfdef) hY
     refine ⟨h, SouslinPair.countable_of_relation h hηN (isCountableIn_of_mem_aleph1In hη)
-      (R := fun a ξ ↦ ZFSet.pair a ξ ∈ i) (by tvdef) (fun a ha ↦ (ZFSet.mem_sep.mp ha).2)
+      (R := fun a ξ ↦ ZFSet.pair a ξ ∈ i) (by zfdef) (fun a ha ↦ (ZFSet.mem_sep.mp ha).2)
         fun a ha b hb ξ hξ h₁ h₂ ↦ hii a (ZFSet.mem_sep.mp ha).1 b (ZFSet.mem_sep.mp hb).1 ξ
           (mem_aleph1_trans hξ hη) h₁ h₂⟩
   obtain ⟨C₁, hC₁, hCc₁, hCm₁⟩ := exists_club_closed (M := N) (R := fun η β ↦
     ∀ z ∈ ZFSet.prod P ZFSet.omega, (∃ r ∈ P, ∃ k ∈ (ZFSet.omega : ZFSet.{u}),
       z = ZFSet.pair r k ∧ Below i r η) → ∃ ξ ∈ β, ZFSet.pair z ξ ∈ e) (by
         have hPw := prod_mem hP hw
-        tvdef [hBd]) fun η hη ↦ by
+        zfdef [hBd]) fun η hη ↦ by
       have hηN := trans hO1 hη
       obtain ⟨hs, hsc⟩ := hsmall hη
-      have hPη : ZFSet.sep (fun r ↦ Below i r η) P ∈ N := sep_mem_of_definable (by tvdef [hBd]) hP
+      have hPη : ZFSet.sep (fun r ↦ Below i r η) P ∈ N := sep_mem_of_definable (by zfdef [hBd]) hP
       have hPc : IsCountableIn N (ZFSet.sep (fun r ↦ Below i r η) P) :=
         isCountableIn_of_subset hPη (finSubsetsIn_mem hs) (fun r hr ↦ by
           obtain ⟨hr, hb⟩ := ZFSet.mem_sep.mp hr
@@ -122,7 +122,7 @@ theorem exists_isSorted_colourPoset (hX : X ∈ N) (hD : D ∈ N) (T : ThinOrder
             (isCountableIn_finSubsetsIn hs hsc)
       obtain ⟨β, hβ, h⟩ := Forcing.exists_countable_bound (M := N) (prod_mem hPη hw)
         (isCountableIn_prod hPη hw hPc isCountableIn_omega)
-          (R := fun z ξ ↦ ZFSet.pair z ξ ∈ e) (by tvdef) fun z hz ↦ by
+          (R := fun z ξ ↦ ZFSet.pair z ξ ∈ e) (by zfdef) fun z hz ↦ by
             obtain ⟨r, hr, k, hk, rfl⟩ := ZFSet.mem_prod.mp hz
             have hz := ZFSet.pair_mem_prod.mpr ⟨(ZFSet.mem_sep.mp hr).1, hk⟩
             exact ⟨_, apply_mem_codomain hef hz, hea hz⟩
@@ -131,13 +131,13 @@ theorem exists_isSorted_colourPoset (hX : X ∈ N) (hD : D ∈ N) (T : ThinOrder
       exact h _ (ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_sep.mpr ⟨hr, hb⟩, hk⟩)
   obtain ⟨C₂, hC₂, hCc₂, hCm₂⟩ := exists_club_closed (M := N) (R := fun η β ↦
     ∀ a ∈ Y, ZFSet.pair a η ∈ i → ∀ b ∈ Y, ZFSet.pair b a ∈ O → ∃ ξ ∈ β, ZFSet.pair b ξ ∈ i)
-      (by tvdef) fun η hη ↦ by
+      (by zfdef) fun η hη ↦ by
     by_cases h : ∃ a ∈ Y, ZFSet.pair a η ∈ i
     · obtain ⟨a, ha, haη⟩ := h
       have haN := trans hY ha
       obtain ⟨β, hβ, h⟩ := Forcing.exists_countable_bound (M := N)
-        (sep_mem_of_definable (P := fun b ↦ ZFSet.pair b a ∈ O) (by tvdef) hY) (T'.preds a ha)
-          (R := fun b ξ ↦ ZFSet.pair b ξ ∈ i) (by tvdef) fun b hb ↦
+        (sep_mem_of_definable (P := fun b ↦ ZFSet.pair b a ∈ O) (by zfdef) hY) (T'.preds a ha)
+          (R := fun b ξ ↦ ZFSet.pair b ξ ∈ i) (by zfdef) fun b hb ↦
             ⟨_, hi1 (ZFSet.mem_sep.mp hb).1, hia (ZFSet.mem_sep.mp hb).1⟩
       refine ⟨β, hβ, fun a' ha' h' b hb hba ↦ ?_⟩
       obtain rfl := hii a' ha' a ha η hη h' haη
@@ -147,7 +147,7 @@ theorem exists_isSorted_colourPoset (hX : X ∈ N) (hD : D ∈ N) (T : ThinOrder
     isClubIn_inter hC₁ hC₂ hCc₁ hCc₂, definable_sort hP hi he, hBd, fun u hu p hp ↦ ?_,
       fun p hp ↦ exists_countable_bound (M := N) (hm hp).1
         (isCountableIn_of_isFiniteIn (hm hp).1 (hm hp).2.2.1)
-        (R := fun a ξ ↦ ZFSet.pair a ξ ∈ i) (by tvdef) (fun a ha ↦
+        (R := fun a ξ ↦ ZFSet.pair a ξ ∈ i) (by zfdef) (fun a ha ↦
           ⟨_, hi1 ((hm hp).2.1 ha), hia ((hm hp).2.1 ha)⟩), fun A hA hAP h ↦ ?_, fun ξ hξ ↦ ?_⟩
   -- each colouring has a sort
   · have hu₁ := (ZFSet.mem_inter.mp hu).1
@@ -156,7 +156,7 @@ theorem exists_isSorted_colourPoset (hX : X ∈ N) (hD : D ∈ N) (T : ThinOrder
     obtain ⟨h0, hcl⟩ := hCm₁ u hu₁
     obtain ⟨hpN, hpY, ⟨n, f, hf, hfb⟩, hpD⟩ := hm hp
     have hrN : ZFSet.sep (fun a ↦ ∃ ξ ∈ u, ZFSet.pair a ξ ∈ i) p ∈ N :=
-      sep_mem_of_definable (by tvdef) hpN
+      sep_mem_of_definable (by zfdef) hpN
     have hrf : IsFiniteIn N (ZFSet.sep (fun a ↦ ∃ ξ ∈ u, ZFSet.pair a ξ ∈ i) p) :=
       isFiniteIn_of_finite hrN ((IsFiniteIn.finite (M := N) ⟨n, f, hf, hfb⟩).subset
         fun a ha ↦ (ZFSet.mem_sep.mp ha).1)

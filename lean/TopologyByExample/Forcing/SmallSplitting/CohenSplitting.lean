@@ -56,7 +56,7 @@ theorem ManySplitIn.extend (M : CTM.{u}) (h : ManySplitIn M.carrier) {G : Set ZF
   -- the numbers forced into the set by extensions of a condition
   let B (p : ℕ) (j : ZFSet.{u}) : Prop := ∃ q, Ext q p ∧ E j q
   have hB (p : ℕ) : ZFSet.sep (B p) ZFSet.omega ∈ M.carrier :=
-    sep_mem_of_definable (by tvdef [pred_ext, hEd']) omega_mem
+    sep_mem_of_definable (by zfdef [pred_ext, hEd']) omega_mem
   have hBm {p : ℕ} {j : ZFSet.{u}} (hj : j ∈ ZFSet.omega) :
       j ∈ ZFSet.sep (B p) ZFSet.omega ↔ B p j := ZFSet.mem_sep.trans (and_iff_right hj)
   let I (p : ℕ) : Prop := ∀ m ∈ (ZFSet.omega : ZFSet.{u}), ∃ j ∈ (ZFSet.omega : ZFSet.{u}),
@@ -68,12 +68,12 @@ theorem ManySplitIn.extend (M : CTM.{u}) (h : ManySplitIn M.carrier) {G : Set ZF
   let T := ZFSet.sep (fun ξ ↦ ∃ p, I p ∧ ¬ C p ξ) S
   have hT : T ∈ M.carrier := sep_mem_of_definable (by
     unfold I C B
-    tvdef [pred_ext, hEd']) hS
+    zfdef [pred_ext, hEd']) hS
   have hTs : SmallIn M.carrier T := by
     refine smallIn_of_cover (I := ZFSet.omega) (R := fun p ξ ↦ I (de ℕ p) ∧ ¬ C (de ℕ p) ξ) hT
       omega_mem (smallIn_of_isCountableIn omega_mem isCountableIn_omega) (by
         unfold I C B
-        tvdef [pred_ext, hEd']) (fun ξ hξ ↦ ?_) fun p _ U hU hUT hUp ↦ ?_
+        zfdef [pred_ext, hEd']) (fun ξ hξ ↦ ?_) fun p _ U hU hUT hUp ↦ ?_
     · obtain ⟨-, p, hp⟩ := ZFSet.mem_sep.mp hξ
       exact ⟨en p, en_mem_omega p, by simpa using hp⟩
     · by_cases hI : I (de ℕ p)
@@ -98,7 +98,7 @@ theorem ManySplitIn.extend (M : CTM.{u}) (h : ManySplitIn M.carrier) {G : Set ZF
   -- some condition below which all these sets are infinite
   obtain ⟨p₀, hp₀, -, hp₀I⟩ := meets_nat hG (Φ := fun p ↦ (∀ q, Ext q p → I q) ∨ ¬ I p) (by
     unfold I B
-    tvdef [pred_ext, hEd']) (zero_mem_nums hG) fun q _ ↦ by
+    zfdef [pred_ext, hEd']) (zero_mem_nums hG) fun q _ ↦ by
       by_cases h : ∀ p, Ext p q → I p
       · exact ⟨q, .refl q, .inl h⟩
       · push Not at h
@@ -111,13 +111,13 @@ theorem ManySplitIn.extend (M : CTM.{u}) (h : ManySplitIn M.carrier) {G : Set ZF
     exact ⟨j, hj, hmj, r, h3, hEm _ _ _ h4 h⟩
   refine ⟨fun m hm ↦ ?_, fun m hm ↦ ?_⟩ <;> have hmM := trans (M := M.carrier) omega_mem hm
   · obtain ⟨q, hq, -, j, hj, hmj, h3, h4⟩ := meets_nat hG (Φ := fun q ↦
-      ∃ j ∈ (ZFSet.omega : ZFSet.{u}), m ∈ j ∧ ZFSet.pair ξ j ∈ A ∧ E j q) (by tvdef [hEd'])
+      ∃ j ∈ (ZFSet.omega : ZFSet.{u}), m ∈ j ∧ ZFSet.pair ξ j ∈ A ∧ E j q) (by zfdef [hEd'])
         hp₀ fun q hq ↦ by
           obtain ⟨j, hj, hmj, h3, r, hr, h4⟩ := (hCξ q (hp₀I q hq)).1 m hm
           exact ⟨r, hr, j, hj, hmj, h3, h4⟩
     exact ⟨j, hj, hmj, h3, (hE j hj).mpr ⟨q, hq, h4⟩⟩
   · obtain ⟨q, hq, -, j, hj, hmj, h3, h4⟩ := meets_nat hG (Φ := fun q ↦
-      ∃ j ∈ (ZFSet.omega : ZFSet.{u}), m ∈ j ∧ ZFSet.pair ξ j ∉ A ∧ E j q) (by tvdef [hEd'])
+      ∃ j ∈ (ZFSet.omega : ZFSet.{u}), m ∈ j ∧ ZFSet.pair ξ j ∉ A ∧ E j q) (by zfdef [hEd'])
         hp₀ fun q hq ↦ by
           obtain ⟨j, hj, hmj, h3, r, hr, h4⟩ := (hCξ q (hp₀I q hq)).2 m hm
           exact ⟨r, hr, j, hj, hmj, h3, h4⟩

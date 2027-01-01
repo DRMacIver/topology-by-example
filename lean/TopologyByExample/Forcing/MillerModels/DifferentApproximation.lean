@@ -10,8 +10,8 @@ public import TopologyByExample.Forcing.MillerModels.EventuallyDifferent
 public import TopologyByExample.Forcing.Principles.Miller
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
+import TopologyByExample.Forcing.Cardinals.Powerset
 import TopologyByExample.Forcing.Definability.Choice
-import TopologyByExample.Forcing.FSRandom.Real
 import TopologyByExample.Forcing.MeasuredQSet.Arith
 import TopologyByExample.Forcing.MeasuredQSet.Codes
 import TopologyByExample.Forcing.StringMeasure.Weight
@@ -24,7 +24,8 @@ below a fixed function, then Miller approximation fails in the model. This is th
 `SelectionPrinciples.not_millerApproximation_of_eventuallyDifferent`, with the same proof.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+David R. MacIver. Codex (OpenAI's AI model) applied the general powerset coding theorem
+under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -132,7 +133,7 @@ theorem EventuallyDifferentIn.not_millerApproximationIn (h : EventuallyDifferent
   have hAM : A ∈ M := funsIn_mem hω hPω
   obtain ⟨e, he, hei⟩ : HasInjectionIn M A (aleph2In M) :=
     hasInjectionIn_trans hAM (powersetIn_mem (prod_mem hω hω)) h2M
-      hasInjectionIn_funsIn_omega_powerset_omega
+      (hasInjectionIn_funsIn_powersetIn hω hω)
       (hasInjectionIn_trans (powersetIn_mem (prod_mem hω hω)) hPω h2M
         (hasInjectionIn_powersetIn_of_hasInjectionIn (prod_mem hω hω) hω
           hasInjectionIn_omega_prod_omega) hc.2)

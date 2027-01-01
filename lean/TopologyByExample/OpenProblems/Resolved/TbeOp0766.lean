@@ -511,7 +511,7 @@ private theorem rows_formula : TreePoset.Uniform fun V _ _ ↦ Internal V := by
       ((mem 1 0).toPureFormula.imp (PureFormula.ex hr)))
   exact CaptureFormula.app₁ (R := fun V _ w ↦
     ∀ K ∈ V, IsCardinalIn V K → w ∈ K → ∃ L ∈ V, Rows V K L w)
-    (FormulaMeta.pureFormula_toUniform hu) .omega
+    (TreePoset.Uniform.of_pure hu) .omega
 
 open CohenSymmetry
 

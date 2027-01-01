@@ -72,7 +72,7 @@ theorem exists_club_initial [Book.Ccc B] (hφ : IsFamily (St hG B.index_top) δ 
       unfold Member
       generalize powersetIn (St hG B.index_top) (aleph1In M.carrier) = P, aleph1In M.carrier = O,
         gs (G := G) hκi = g, U.frame.W = W at *
-      tvdef [hlev]) fun p hp ↦ by
+      zfdef [hlev]) fun p hp ↦ by
     by_cases hpX : p ∈ X
     · obtain ⟨q, hq, hqY⟩ := (hYm _ hp).mp hpX
       have hqd := hq.2
@@ -107,7 +107,7 @@ theorem exists_club_initial [Book.Ccc B] (hφ : IsFamily (St hG B.index_top) δ 
       exact (hYm _ ((hD.stage x hxO).2.2 hp)).mpr
         ⟨q, ⟨hqG, domain_mono_label hκi hρ hρκ hqd⟩, hqY⟩
   rw [he]
-  exact sep_mem_of_definable (by tvdef) (hNρ (hD.stage x hxO).1)
+  exact sep_mem_of_definable (by zfdef) (hNρ (hD.stage x hxO).1)
 
 /-- A family defined before the next Cohen real automatically splits there. -/
 theorem splits_of_definable [Book.Ccc B] (hM : IsNodeModel hG I d c) (hρ : ρ ∈ aleph2In M.carrier)
@@ -128,7 +128,7 @@ theorem splits_of_definable [Book.Ccc B] (hM : IsNodeModel hG I d c) (hρ : ρ �
     exact hX.upward p hp ∅ h0 (pair_mem_pairSep.mpr ⟨hX.subset p hp, h0, ZFSet.empty_subset _⟩)
   refine splits_of_table hG hM hρ hX hbit hb hs hl
     (K := ZFSet.pairSep (fun _ L ↦ Q L) {∅} (finSubsetsIn M.carrier b))
-    (pairSep_mem (by tvdef [hQ]) (singleton_mem (empty_mem _)) hF) (fun p L h ↦ ?_) fun L ↦ ?_
+    (pairSep_mem (by zfdef [hQ]) (singleton_mem (empty_mem _)) hF) (fun p L h ↦ ?_) fun L ↦ ?_
   · obtain ⟨hp, hL, -⟩ := pair_mem_pairSep.mp h
     obtain rfl := ZFSet.mem_singleton.mp hp
     exact ⟨cohen_eq (M := M) (aleph1_st hG hi) ▸ h0, hL, fun _ _ _ ↦ ZFSet.notMem_empty _⟩
@@ -207,7 +207,7 @@ theorem Reduct.exists_isRefinement_limit [Book.Ccc B] (hM : IsNodeModel hG I d c
     unfold Test Diverges
     generalize ZFSet.prod x x ∩ S = S₀, ZFSet.prod x x ∩ F = F₀,
       finSubsetsIn M.carrier x ∩ 𝒦 = K₀, s ∩ b = s₀ at *
-    tvdef [DefTerm.singleton]
+    zfdef [DefTerm.singleton]
   exact ⟨A₁, H, fun x hx ↦ (hmem (hA₁ hx)).1, h⟩
 
 end TopologyByExample.Forcing.EfimovTree

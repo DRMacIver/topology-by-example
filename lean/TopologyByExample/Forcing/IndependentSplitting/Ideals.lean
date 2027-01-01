@@ -61,11 +61,11 @@ theorem isAssignments_dual (hU : U ∈ N) (hne : ∃ D, D ∈ U) (hω : ∀ D �
   mem := Tower.dual_mem hU
   ideal_mem := by
     have := powersetIn_mem (omega_mem (M := N))
-    exact sep_mem_of_definable (by tvdef) this
+    exact sep_mem_of_definable (by zfdef) this
   mem_iff φ := by
     refine Tower.mem_dual.trans (and_congr_right fun hφ ↦ and_congr_right fun _ ↦
       forall₂_congr fun w hw ↦ ?_)
-    rw [mem_dualIdeal, and_iff_right ⟨natSection_mem hφ (trans FS_mem hw), ZFSet.sep_subset⟩]
+    rw [mem_dualIdeal, and_iff_right ⟨natSection_mem hφ (trans natSeqs_mem hw), ZFSet.sep_subset⟩]
     exact exists_congr fun D ↦ and_congr_right fun hD ↦ forall₂_congr fun k hk ↦
       not_congr (mem_natSection.trans (and_iff_right (hω D hD hk))).symm
   down X hX Z hZ h := by
@@ -108,7 +108,7 @@ theorem HasLimits.hasPositiveLimits (hl : HasLimits N e h U) (hU : IsUltraBase N
         exact ⟨β, hm.mpr ⟨hj, (ht.trace j hjX).subset hβ, fun _ ↦ hβ⟩⟩
       · exact ⟨∅, hm.mpr ⟨hj, zero_mem_aleph1, fun h ↦ (hjX h).elim⟩⟩
   obtain ⟨β, hβ, D, hD, h1⟩ := hl _ (pairSep_mem (P := fun j η ↦ j ∈ X → ZFSet.pair j η ∈ V)
-    (by tvdef) hω hO) hseq
+    (by zfdef) hω hO) hseq
   have hβN := trans hO hβ
   refine ⟨β, hβ, fun h2 ↦ ?_⟩
   obtain ⟨-, D', hD', h3⟩ := mem_dualIdeal.mp h2
@@ -129,12 +129,12 @@ theorem isAssignments_small (hB : B ∈ N) (hS : S ∈ N) :
     have hw := omega_mem (M := N)
     have h0 := empty_mem N
     have hR := ran_mem hS
-    exact sep_mem_of_definable (by unfold Caught Often; tvdef) hP
+    exact sep_mem_of_definable (by unfold Caught Often; zfdef) hP
   mem_iff φ := by
     refine ZFSet.mem_sep.trans ?_
-    rw [mem_powersetIn (prod_mem FS_mem omega_mem), and_assoc]
+    rw [mem_powersetIn (prod_mem natSeqs_mem omega_mem), and_assoc]
     refine and_congr_right fun hφ ↦ and_congr_right fun _ ↦ forall₂_congr fun w hw ↦ ?_
-    rw [mem_smallIdeal, and_iff_right ⟨natSection_mem hφ (trans FS_mem hw), ZFSet.sep_subset⟩]
+    rw [mem_smallIdeal, and_iff_right ⟨natSection_mem hφ (trans natSeqs_mem hw), ZFSet.sep_subset⟩]
     refine forall₂_congr fun D hD ↦ imp_congr_right fun _ ↦ imp_congr_left ?_
     exact forall₂_congr fun k hk ↦ (mem_natSection.trans (and_iff_right
       (((mem_powersetIn omega_mem).mp hD).2 hk))).symm
@@ -159,7 +159,7 @@ theorem isAssignments_small (hB : B ∈ N) (hS : S ∈ N) :
     · exact key h4 h6 h8
     obtain ⟨m, hm, h9⟩ := not_often h7
     obtain ⟨n, hn, h10⟩ := not_often h8
-    obtain ⟨j, hj, hmj, hjD⟩ := ho (m ∪ n) (omega_union hm hn)
+    obtain ⟨j, hj, hmj, hjD⟩ := ho (m ∪ n) (union_mem_omega hm hn)
     refine (ZFSet.mem_asymm hmj (ZFSet.mem_union.mpr ?_)).elim
     exact (ZFSet.mem_union.mp (hDX hjD)).imp (fun h ↦ h9 j hj (ZFSet.mem_inter.mpr ⟨hjD, h⟩))
       fun h ↦ h10 j hj (ZFSet.mem_inter.mpr ⟨hjD, h⟩)
@@ -173,7 +173,7 @@ private theorem exists_nat_bound {s : Set ZFSet.{u}} (hs : s.Finite) :
   | @insert a s _ _ ih =>
     obtain ⟨m, hm, h1⟩ := ih
     by_cases ha : a ∈ ZFSet.omega.{u}
-    · refine ⟨_, omega_union hm (ZFSet.omega_succ ha), fun j hj hjω ↦ ZFSet.mem_union.mpr ?_⟩
+    · refine ⟨_, union_mem_omega hm (ZFSet.omega_succ ha), fun j hj hjω ↦ ZFSet.mem_union.mpr ?_⟩
       rcases hj with rfl | hj
       exacts [.inr (ZFSet.mem_insert _ _), .inl (h1 j hj hjω)]
     · refine ⟨m, hm, fun j hj hjω ↦ ?_⟩
@@ -214,7 +214,7 @@ theorem exists_positive_small {X V : ZFSet.{u}} (hX : X ∈ N) (hXω : X ⊆ ZFS
   refine ⟨β, hβ, fun h3 ↦ hn ?_⟩
   have hβN := trans aleph1In_mem hβ
   obtain ⟨ξ, hξ, h4, h5⟩ := (mem_smallIdeal.mp h3).2 (ZFSet.sep (fun j ↦ ZFSet.pair j β ∈ V) D)
-    ((mem_powersetIn hω).mpr ⟨sep_mem_of_definable (by tvdef) hDN, fun x hx ↦
+    ((mem_powersetIn hω).mpr ⟨sep_mem_of_definable (by zfdef) hDN, fun x hx ↦
       hDω (ZFSet.mem_sep.mp hx).1⟩) ((often_of_infinite (fun j hj ↦ hDω hj.1) h2).mono
         fun j _ hj ↦ ZFSet.mem_sep.mpr hj) fun x hx ↦
           ZFSet.mem_sep.mpr ⟨hDX (ZFSet.mem_sep.mp hx).1, (ZFSet.mem_sep.mp hx).2⟩
@@ -232,10 +232,10 @@ theorem hasPositiveLimits_small (hc : StationaryCoveringIn N e h)
 theorem IsGenExt.laver_copy {J F : ZFSet.{u}}
     (hX : IsGenExt N N' O R H) (hH : ∃ G ∈ N', ∀ p, p ∈ G ↔ p ∈ H)
     (hF : IsAssignments N J F) (hcp : IsCopy F R O c) (hc : c ∈ N) :
-    ∃ H', IsGenExt N N' (ZFSet.prod FS F) (laverLe F) H' ∧ ∃ G ∈ N', ∀ p, p ∈ G ↔ p ∈ H' := by
-  have hQ := prod_mem (FS_mem (N := N)) hF.mem
-  have hX' : IsGenExt N N' (ZFSet.prod FS F) (laverLe F)
-      {q | q ∈ ZFSet.prod FS F ∧ ∃ ξ ∈ H, ZFSet.pair ξ q ∈ c} := by
+    ∃ H', IsGenExt N N' (ZFSet.prod natSeqs F) (laverLe F) H' ∧ ∃ G ∈ N', ∀ p, p ∈ G ↔ p ∈ H' := by
+  have hQ := prod_mem (natSeqs_mem (V := N)) hF.mem
+  have hX' : IsGenExt N N' (ZFSet.prod natSeqs F) (laverLe F)
+      {q | q ∈ ZFSet.prod natSeqs F ∧ ∃ ξ ∈ H, ZFSet.pair ξ q ∈ c} := by
     refine hX.of_copy hQ (laverLe_mem hF.mem) hc (fun ξ hξ ↦ ?_) (fun q hq ↦ ?_)
       fun ξ hξ η hη p hp q hq h1 h2 ↦ ?_
     · obtain ⟨s, hs, φ, hφ, h1⟩ := hcp.total ξ hξ
@@ -249,8 +249,8 @@ theorem IsGenExt.laver_copy {J F : ZFSet.{u}}
   obtain ⟨G, hG, hGm⟩ := hH
   have hN := hX.subset_model
   have hc' := hN hc
-  exact ⟨ZFSet.sep (fun q ↦ ∃ ξ ∈ G, ZFSet.pair ξ q ∈ c) (ZFSet.prod FS F),
-    sep_mem_of_definable (by tvdef) (hN hQ), fun p ↦ ZFSet.mem_sep.trans
+  exact ⟨ZFSet.sep (fun q ↦ ∃ ξ ∈ G, ZFSet.pair ξ q ∈ c) (ZFSet.prod natSeqs F),
+    sep_mem_of_definable (by zfdef) (hN hQ), fun p ↦ ZFSet.mem_sep.trans
       (and_congr_right fun _ ↦ exists_congr fun ξ ↦ and_congr_left fun _ ↦ hGm ξ)⟩
 
 /-- A step of an iteration with a copy of a Laver-Prikry poset keeps the covering property. -/

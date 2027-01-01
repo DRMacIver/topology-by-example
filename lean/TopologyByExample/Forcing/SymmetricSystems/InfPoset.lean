@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -25,6 +25,8 @@ a lower bound of each of its countable subsets in the extension.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The use of the shared countable closure results was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public section
@@ -180,7 +182,7 @@ theorem exists_lower_chain (hα : α ∈ aleph1In V) (hf : f ∈ V)
 
 /-- **The poset of infinite sets modulo finite sets is countably closed.** -/
 theorem infPoset_isCountablyClosed : IsCountablyClosedIn V (infPoset V) := by
-  refine (isCountablyClosedIn_iff_isSigmaClosed _).mpr fun s hs hsf hd ↦ ?_
+  intro s hs hsf hd
   have hm (n : ℕ) : apply s (zfNat n) ∈ infs V := apply_mem_codomain hsf (zfNat_mem_omega n)
   have hle {m n : ℕ} (h : m ≤ n) : (infPoset V).Le (apply s (zfNat n)) (apply s (zfNat m)) := by
     induction n, h using Nat.le_induction with
@@ -249,9 +251,7 @@ theorem closed_func_mem {P : ForcingPoset M.carrier} (hP : IsCountablyClosedIn M
     {G : Set ZFSet.{u}} (hG : IsGeneric P G) (hα : α ∈ aleph1In M.carrier) {A : ZFSet.{u}}
     (hA : A ∈ M.carrier) (hf : f ∈ (M.extend _ hG).carrier) (hff : ZFSet.IsFunc α A f) :
     f ∈ M.carrier :=
-  have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  func_mem_of_sequences hsub hA (fun g hg hgf ↦ countablyClosed_no_new_funs_omega M P hP hG hA g
-    ((mem_funsIn omega_mem (hsub hA)).mpr ⟨hg, hgf⟩)) hα hf hff
+  (hP.sequences hG).mem hα hA hf hff
 
 variable {U : Set ZFSet.{u}} (hU : IsGeneric (infPoset M.carrier) U)
 
@@ -261,47 +261,9 @@ include hU
 theorem exists_lower_generic (hα : α ∈ aleph1In M.carrier) (hf : f ∈ (M.extend _ hU).carrier)
     (hff : ZFSet.IsFunc α (infs M.carrier) f) (hfU : ∀ ξ ∈ α, apply f ξ ∈ U) :
     ∃ q ∈ U, ∀ ξ ∈ α, AlmostSubset q (apply f ξ) := by
-  have hω := omega_mem (M := M.carrier)
-  have hi := infs_mem (V := M.carrier)
-  have h1 := aleph1In_mem (M := M.carrier)
-  have hαM := trans h1 hα
-  replace hf := closed_func_mem M infPoset_isCountablyClosed hU hα hi hf hff
-  have hfin := finSubsetsIn_mem h1
-  have halm := definable2_almostSubset (M := M.carrier)
-  let D := ZFSet.sep (fun q ↦ (∀ ξ ∈ α, ∀ B ∈ infs M.carrier, ZFSet.pair ξ B ∈ f →
-      AlmostSubset q B) ∨ ∃ L ∈ finSubsetsIn M.carrier (aleph1In M.carrier), L ⊆ α ∧
-      ∃ m ∈ ZFSet.omega, ∀ j ∈ q, m ∈ j → ∃ ξ ∈ L, ∃ B ∈ infs M.carrier,
-        ZFSet.pair ξ B ∈ f ∧ j ∉ B) (infs M.carrier)
-  have hD : D ∈ M.carrier := sep_mem_of_definable (by zfdef [halm]) hi
-  obtain ⟨q, hq, hqD⟩ := hU.meets_dense D hD fun b hb ↦ by
-    replace hb : b ∈ infs M.carrier := hb
-    by_cases h : ∃ L ∈ finSubsetsIn M.carrier (aleph1In M.carrier), L ⊆ α ∧
-      ∃ m ∈ ZFSet.omega, ∀ j ∈ b, m ∈ j → ∃ ξ ∈ L, ∃ B ∈ infs M.carrier,
-        ZFSet.pair ξ B ∈ f ∧ j ∉ B
-    · exact ⟨b, ZFSet.mem_sep.mpr ⟨hb, .inr h⟩, (infPoset _).le_refl _ hb⟩
-    push Not at h
-    obtain ⟨S, hS, hSi, hSb, hSf⟩ := IndependentSplitting.exists_pseudointersection hα hf
-      (mem_infs.mp hb).1 fun L hL hLα m hm ↦ by
-        obtain ⟨j, hj, hmj, h⟩ := h L hL hLα m hm
-        refine ⟨j, infs_omega hb hj, hmj, hj, fun ξ hξ B _ hB ↦ h ξ hξ B ?_ hB⟩
-        exact (ZFSet.pair_mem_prod.mp (hff.1 hB)).2
-    have hS' : S ∈ infs M.carrier := mem_infs.mpr ⟨hS, hSi⟩
-    exact ⟨S, ZFSet.mem_sep.mpr ⟨hS', .inl fun ξ hξ B hB h ↦ hSf ξ hξ B (infs_sub hB) h⟩,
-      infPoset_le.mpr ⟨hS', hb, .of_subset hSb⟩⟩
-  refine ⟨q, hq, fun ξ hξ ↦ ?_⟩
-  obtain ⟨hqi, h | ⟨L, hL, hLα, m, hm, h⟩⟩ := ZFSet.mem_sep.mp hqD
-  · exact h ξ hξ _ (apply_mem_codomain hff hξ) ((pair_mem_iff_eq_apply hff hξ).mpr rfl)
-  have hLf := finite_of_mem_finSubsetsIn h1 hL
-  obtain ⟨r', hr', hrL⟩ := exists_lower_finite (V := M.carrier) ⟨q, hq⟩
-    (fun p hp q hq ↦ hU.directed hp hq) hLf fun ξ hξ ↦ hfU ξ (hLα hξ)
-  obtain ⟨r, -, hrr, hrq⟩ := hU.directed hr' hq
-  obtain ⟨hr, -, N, hN, hNq⟩ := infPoset_le.mp hrq
-  obtain ⟨c, hc, hd⟩ := omega_max hm hN
-  obtain ⟨j, hj, hcj, hjL⟩ := often_inter hr hLf
-    (fun ξ hξ ↦ (infPoset_le.mp ((infPoset _).le_trans hrr (hrL ξ hξ))).2.2) hc
-  obtain ⟨hmj, hNj⟩ := hd _ (infs_omega hr hj) hcj
-  obtain ⟨ζ, hζ, B, -, hB, hjB⟩ := h j (hNq j hj hNj) hmj
-  exact (hjB ((pair_mem_iff_eq_apply hff (hLα hζ)).mp hB ▸ hjL ζ hζ)).elim
+  obtain ⟨q, hq, hl⟩ :=
+    infPoset_isCountablyClosed.exists_lower_generic hU hα hf hff hfU
+  exact ⟨q, hq, fun ξ hξ ↦ (infPoset_le.mp (hl ξ hξ)).2.2⟩
 
 end Generic
 

@@ -180,8 +180,8 @@ theorem Side.exists_free (h : Side m H) (hm : m ∈ ZFSet.omega.{u}) (ha : a ∈
   exact lt_irrefl b (hb i (zfNat_mem_iff.mp him) b hiH)
 
 /-- A finite sequence can be extended to any length by pairs which are not blocked. -/
-theorem Side.exists_extension (h : Side m H) (hm : m ∈ ZFSet.omega.{u}) (hs : s ∈ FS.{u}) {d : ℕ}
-    (hd : dom s = zfNat d) (n : ℕ) : ∃ t ∈ FS.{u}, s ⊆ t ∧ dom t = zfNat (d + n) ∧
+theorem Side.exists_extension (h : Side m H) (hm : m ∈ ZFSet.omega.{u}) (hs : s ∈ natSeqs) {d : ℕ}
+    (hd : dom s = zfNat d) (n : ℕ) : ∃ t ∈ natSeqs.{u}, s ⊆ t ∧ dom t = zfNat (d + n) ∧
       ∀ a ∈ ZFSet.omega.{u}, ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair a k ∈ t →
         ZFSet.pair a k ∉ s → ¬ Blocked H a k := by
   induction n with
@@ -222,7 +222,7 @@ theorem exists_limit_side {S : ZFSet.{u}} (hS : S ∈ N) (hm : m ∈ ZFSet.omega
     {Hs : ℕ → ZFSet.{u}} (hH : ∀ v, Side m (Hs v))
     (hSH : ∀ v : ℕ, ∀ z ∈ ZFSet.prod ZFSet.omega.{u} (ZFSet.prod ZFSet.omega ZFSet.omega),
       ZFSet.pair (zfNat v) z ∈ S ↔ z ∈ Hs v) :
-    ∃ J ∈ N, Side m J ∧ ∀ t ∈ FS.{u}, ∀ w : ℕ, ∃ v ≥ w, ∀ a ∈ ZFSet.omega.{u},
+    ∃ J ∈ N, Side m J ∧ ∀ t ∈ natSeqs.{u}, ∀ w : ℕ, ∃ v ≥ w, ∀ a ∈ ZFSet.omega.{u},
       ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair a k ∈ t → ¬ Blocked J a k → ¬ Blocked (Hs v) a k := by
   obtain ⟨U, hU⟩ := exists_isUltrafilterIn (N := N)
   have hω : ZFSet.omega.{u} ∈ N := omega_mem

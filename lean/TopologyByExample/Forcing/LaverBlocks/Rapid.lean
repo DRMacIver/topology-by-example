@@ -62,7 +62,7 @@ private theorem trapped (hd : ZFSet.IsFunc ZFSet.omega ZFSet.omega d)
       have hmi : i ∈ zfNat (m + 1) := hj.symm ▸ zfNat_mem_iff.mpr (Nat.lt_succ_of_le hm)
       exact hnot (ht _ (zfNat_mem_omega m) hn _ (ha _ hw i
         (ZFSet.mem_insert_of_mem _ hmi) (ZFSet.mem_insert_iff.mpr hx)) ih)
-  obtain ⟨n, hn, hs, hl⟩ := hu _ (omega_union hi hgi)
+  obtain ⟨n, hn, hs, hl⟩ := hu _ (union_mem_omega hi hgi)
   obtain ⟨m, hm⟩ := mem_omega_iff.mp hn
   subst n
   have him : i ⊆ zfNat m := fun _ hx ↦ hs (ZFSet.mem_union.mpr (.inl hx))
@@ -85,9 +85,9 @@ theorem trap_after_step (M : CTM.{u}) (hLM : L ⊆ M.carrier)
     obtain ⟨N, hN, ht⟩ := laverReal_dominates_ground M hG (f := γ)
       (mem_omegaFunsIn.mpr ⟨hγ.mem, hγ.func⟩)
     have hi' : i ⊆ i ∪ N := fun _ hx ↦ ZFSet.mem_union.mpr (.inl hx)
-    have he := ht _ (omega_union hi hN) (fun _ hx ↦ ZFSet.mem_union.mpr (.inr hx))
-    refine ⟨_, omega_union hi hN, hi', fun x hx ↦ he ?_⟩
-    obtain ⟨n, hn⟩ := mem_omega_iff.mp (omega_union hi hN)
+    have he := ht _ (union_mem_omega hi hN) (fun _ hx ↦ ZFSet.mem_union.mpr (.inr hx))
+    refine ⟨_, union_mem_omega hi hN, hi', fun x hx ↦ he ?_⟩
+    obtain ⟨n, hn⟩ := mem_omega_iff.mp (union_mem_omega hi hN)
     rw [hn, apply_eq_of_mem (isFunction_of_isFunc hγ.func) (hγ.val n)]
     exact ZFSet.mem_insert_of_mem _ (hn ▸ hi' hx)
   refine ⟨d, mem_omegaFunsIn.mpr ⟨hle (mem_omegaFunsIn.mp hd').1, hdf⟩, fun g hg he ↦ ?_⟩

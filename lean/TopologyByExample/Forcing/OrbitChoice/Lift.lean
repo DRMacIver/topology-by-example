@@ -69,7 +69,7 @@ theorem hechler (x : ZFSet.{u}) :
   obtain ⟨R, hr, hs, e, he, hc⟩ := Hechler.exists_isCopy h.ch
   refine ⟨R, hr, hs, h.sub hr, h.one.symm ▸ hs, .inl ⟨rfl, e, h.sub he, ?_⟩⟩
   rw [h.one]
-  have hf := h.funs FS_mem omega_mem isCountableIn_finSeqs_omega isCountableIn_omega
+  have hf := h.funs natSeqs_mem omega_mem isCountableIn_finSeqs_omega isCountableIn_omega
   constructor <;> rw [hf]
   exacts [hc.total, hc.surj, hc.zero, hc.le_iff]
 
@@ -100,8 +100,8 @@ theorem prikry (x : ZFSet.{u}) :
   · rw [h.one]
     exact h.good hg
   unfold Tower.dual
-  rw [h.one, h.powerset (prod_mem FS_mem omega_mem)
-    (isCountableIn_prod FS_mem omega_mem isCountableIn_finSeqs_omega isCountableIn_omega)]
+  rw [h.one, h.powerset (prod_mem natSeqs_mem omega_mem)
+    (isCountableIn_prod natSeqs_mem omega_mem isCountableIn_finSeqs_omega isCountableIn_omega)]
   exact hc
 
 theorem separation (hy : Y ∈ V) (hs : Y ⊆ cantorRealsIn V') :

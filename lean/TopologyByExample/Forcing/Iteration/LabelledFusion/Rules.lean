@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.LabelledFusion.Sequence
 public import TopologyByExample.Forcing.PPoint.LimitGeneric
-public import TopologyByExample.Forcing.PPoint.LimitSetup
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -36,59 +36,6 @@ open TransitiveModel PPointLimit PPointLimit.Setup
 variable {M : CTM.{u}} {κ β k l p q q' q₀ r s t v a x x' x₀ x₁ y y₀ w A F F' H H' L g n θ N :
   ZFSet.{u}} {S : CSIterSpec M κ} {hβ : β ∈ insert κ κ} {hk : k ∈ insert κ κ}
   {hl : l ∈ insert κ κ}
-
-/-- The sequence `w` in the model gives an increasing sequence of stages below `β` which belong to
-the countable elementary submodel `N` and are cofinal in `N ∩ β`. -/
-structure StageSequence (S : CSIterSpec M κ) {β : ZFSet.{u}} (hβ : β ∈ insert κ κ)
-    (θ N w : ZFSet.{u}) : Prop where
-  model : Model M.carrier θ N
-  mem : w ∈ M.carrier
-  func : ZFSet.IsFunc ZFSet.omega (N ∩ β) w
-  inc : ∀ i : ℕ, stage w i ∈ stage w (i + 1)
-  cof : ∀ γ ∈ N, γ ∈ β → ∃ i : ℕ, γ ∈ stage w i
-
-namespace StageSequence
-
-/-- For each stage in the submodel below a limit ordinal there is a sequence which starts with this
-stage. -/
-theorem exists_start (S : CSIterSpec M κ) (hβ : β ∈ insert κ κ) (hm : Model M.carrier θ N)
-    (hlim : ∀ γ ∈ β, insert γ γ ∈ β) (hkβ : k ∈ β) (hkN : k ∈ N) :
-    ∃ w, StageSequence S hβ θ N w ∧ stage w 0 = k := by
-  obtain ⟨w, hw, hwf, h0, hi, hc⟩ := csIter_limit_cofinal_seq hm.mem hm.regular hm.omega hm.elem
-    (csIter_mem_M S hβ) (csIter_isOrdinal S hβ) hlim hkβ hkN
-  exact ⟨w, ⟨hm, hw, hwf, hi, hc⟩, h0⟩
-
-variable (W : StageSequence S hβ θ N w)
-
-include W
-
-/-- The stages belong to the submodel and lie below `β`. -/
-theorem info (i : ℕ) : stage w i ∈ N ∧ stage w i ∈ β :=
-  ZFSet.mem_inter.mp (apply_mem_codomain W.func (zfNat_mem_omega i))
-
-/-- The stages are stages of the iteration. -/
-theorem index (i : ℕ) : stage w i ∈ insert κ κ :=
-  ZFSet.mem_insert_of_mem κ (csIter_subset_kappa S hβ (W.info i).2)
-
-/-- The stages are contained in `β`. -/
-theorem sub (i : ℕ) : stage w i ⊆ β :=
-  (csIter_isOrdinal S hβ).isTransitive _ (W.info i).2
-
-/-- The stages increase. -/
-theorem grow (i : ℕ) : stage w i ⊆ stage w (i + 1) :=
-  ((csIter_isOrdinal S hβ).mem (W.info (i + 1)).2).isTransitive _ (W.inc i)
-
-/-- The first stage is contained in all of them. -/
-theorem first_subset (i : ℕ) : stage w 0 ⊆ stage w i := by
-  induction i with
-  | zero => exact fun _ h ↦ h
-  | succ i ih => exact ih.trans (W.grow i)
-
-/-- The sequence contains the pairs of numbers and stages. -/
-theorem entry (i : ℕ) : ZFSet.pair (zfNat i) (stage w i) ∈ w :=
-  pair_apply_mem (isFunction_of_isFunc W.func) ((dom_eq_of_isFunc W.func).symm ▸ zfNat_mem_omega i)
-
-end StageSequence
 
 /-- Dense extensions suffice for the usual preservation properties. -/
 def DenseMix (S : CSIterSpec M κ) (w : ZFSet.{u})

@@ -43,7 +43,7 @@ def Survives (V : Set ZFSet.{u}) (B L o T : ZFSet.{u}) :=
 theorem uniform_survives : Uniform.{u} fun V _ ρ ↦ Survives V (ρ 0) (ρ 1) (ρ 2) (ρ 3) := by
   have ht : Term.{u} fun _ _ ρ ↦ check (ρ 2) (ρ 3) := .checkName (.var 2) (.var 3)
   refine souslinTest.uniform.forced_terms (.var 0) (.var 1) (.var 2)
-    (e := fun _ _ ρ ↦ let x := check (ρ 2) (ρ 3); Requirement.env x x x x) ?_
+    (e := fun _ _ ρ ↦ let x := check (ρ 2) (ρ 3); env4 x x x x) ?_
   rintro (_ | _ | _ | _) <;> exact ht
 
 end TopologyByExample.Forcing.CaptureMarks

@@ -79,8 +79,8 @@ theorem coding : RowCoding V B A e 𝒞 fun i T ↦
   · refine ⟨zfNat 1, zfNat_one_mem_two, fun p q hp h ↦ ev_iff.mpr ?_⟩
     filter_upwards [ev_iff.mp hp, h] with k h₁ h₂ hkA
     refine ⟨fun _ hh ↦ ?_, fun h ↦ (h hl).elim⟩
-    exact (h₂ hkA _ empty_mem_zfNat_two hh).elim ((h₁ hkA).1 hl) fun h ↦ zfNat_one_ne_empty h.symm
-  · refine ⟨∅, empty_mem_zfNat_two, fun p q hp h ↦ ev_iff.mpr ?_⟩
+    exact (h₂ hkA _ zero_mem_two hh).elim ((h₁ hkA).1 hl) fun h ↦ zfNat_one_ne_empty h.symm
+  · refine ⟨∅, zero_mem_two, fun p q hp h ↦ ev_iff.mpr ?_⟩
     filter_upwards [ev_iff.mp hp, h] with k h₁ h₂ hkA
     refine ⟨fun h ↦ (hl h).elim, fun _ hh ↦ ?_⟩
     exact (h₂ hkA _ zfNat_one_mem_two hh).elim ((h₁ hkA).2 hl) zfNat_one_ne_empty

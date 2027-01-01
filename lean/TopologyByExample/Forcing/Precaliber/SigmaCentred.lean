@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.Precaliber.Diagonal
+import TopologyByExample.Forcing.Combinatorics.DeltaSystem
 
 /-!
 # Small ccc posets are `σ`-centred in models without ccc complexes
@@ -56,7 +57,7 @@ theorem exists_thin (hM : ¬ ExistsCccComplexIn M) (poset : ForcingPoset M) (hcc
     obtain ⟨ℬ, hℬ, hℬ𝒜, hℬu, h⟩ := ih fun t ht ↦ hb t (Finset.mem_insert_of_mem ht)
     let B (F u : ZFSet.{u}) : Prop := ∀ p ∈ poset.P, V t F p → ZFSet.pair u p ∈ poset.le
     obtain ⟨𝒞, h𝒞, h𝒞ℬ, h𝒞u, h'⟩ := exists_centred hM poset hccc hℬ hℬu
-      (B := B) (by tvdef [hV t]) fun F hF ↦ hb t (Finset.mem_insert_self t L) F (hℬ𝒜 hF)
+      (B := B) (by zfdef [hV t]) fun F hF ↦ hb t (Finset.mem_insert_self t L) F (hℬ𝒜 hF)
     refine ⟨𝒞, h𝒞, fun F hF ↦ hℬ𝒜 (h𝒞ℬ hF), h𝒞u, fun s hs F hF G hG ↦ ?_⟩
     rcases Finset.mem_insert.mp hs with rfl | hs
     · obtain ⟨T, hT, hTm⟩ := exists_finite_mem hℬ {F, G} fun x hx ↦ by
@@ -96,7 +97,7 @@ private theorem exists_good_union (hM : ¬ ExistsCccComplexIn M) (poset : Forcin
   let Bd (F : ZFSet.{u}) (N : ℕ) : Prop := (∀ β ∈ F, ∀ α ∈ F, α ∈ β → ev β α ≤ N) ∧
     ∀ β ∈ F, ∀ γ ∈ F, (∀ m, m < N → (m ∈ r β ↔ m ∈ r γ)) → β = γ
   have hBd : Definable2 M (fun F N ↦ Bd F (de ℕ N)) := by
-    tvdef [mixed (Q := fun x n ↦ n ∈ r x) hr, natFun₂ hev]
+    zfdef [mixed (Q := fun x n ↦ n ∈ r x) hr, natFun₂ hev]
   obtain ⟨N, h𝒜₁, h𝒜₁u⟩ := exists_uncountable_piece h𝒜 h𝒜u hBd (by
     intro F hF
     have hFf := finite_of_mem_finSubsetsIn h1 (h𝒜E hF)
@@ -137,10 +138,10 @@ private theorem exists_good_union (hM : ¬ ExistsCccComplexIn M) (poset : Forcin
   obtain ⟨G, hG, hG₀, hGδ⟩ : ∃ G ∈ 𝒟, G ∉ 𝒟₀ ∧ ∀ β ∈ G, β ∈ δ → β ∈ ρ := by
     by_contra! hno
     let W := ZFSet.sep (fun G ↦ ∃ β ∈ δ, β ∈ G ∧ β ∉ ρ) 𝒟
-    have hW : W ∈ M := sep_mem_of_definable (by tvdef) h𝒟
+    have hW : W ∈ M := sep_mem_of_definable (by zfdef) h𝒟
     have hWc : IsCountableIn M W := by
       refine isCountableIn_of_injective (R := fun β G ↦ β ∈ G ∧ β ∉ ρ) hW hδM
-        (isCountableIn_of_mem_aleph1In hδ) (by tvdef)
+        (isCountableIn_of_mem_aleph1In hδ) (by zfdef)
         (fun G hG ↦ (ZFSet.mem_sep.mp hG).2) fun β _ F hF G hG h2 h3 ↦ ?_
       by_contra hne
       refine h2.2 ?_
@@ -233,9 +234,9 @@ theorem exists_centred_cover (hM : ¬ ExistsCccComplexIn M) (poset : ForcingPose
   let g' (β : ZFSet.{u}) (j : ℕ) (p : ZFSet.{u}) : Prop := β ∈ aleph1In M ∧ g β j p
   let Q : Set ZFSet.{u} := {p | p ∈ poset.P}
   have hLab (t : ℕ × Finset ℕ × ℕ) : Definable2 M (fun F p ↦ Lab F t.1 t.2.1 t.2.2 p) := by
-    tvdef [mixed (Q := fun x n ↦ n ∈ r x) hr, natFun₂ hev]
+    zfdef [mixed (Q := fun x n ↦ n ∈ r x) hr, natFun₂ hev]
   have hGood : Definable1 M Good := by
-    tvdef [mixed (Q := fun x n ↦ n ∈ r x) hr, natFun₂ hev]
+    zfdef [mixed (Q := fun x n ↦ n ∈ r x) hr, natFun₂ hev]
   have lab_iff {F p : ZFSet.{u}} {n j : ℕ} {s : Finset ℕ} :
       Lab F n s j p ↔ p ∈ labelled (· ∈ ·) ev r g' {x | x ∈ F} n s j := by
     constructor
@@ -273,10 +274,10 @@ theorem exists_centred_cover (hM : ¬ ExistsCccComplexIn M) (poset : ForcingPose
   let C₀ (p : ZFSet.{u}) (k : ℕ) : Prop := ∃ n, ∃ s : Finset ℕ, ∃ j,
     k = Nat.pair n (Nat.pair (code s) j) ∧ j ≤ n ∧ Lab X n s j p
   have hC₀ : Definable2 M (fun p k ↦ C₀ p (de ℕ k)) := by
-    tvdef [mixed (Q := fun x n ↦ n ∈ r x) hr, natFun₂ hev]
+    zfdef [mixed (Q := fun x n ↦ n ∈ r x) hr, natFun₂ hev]
   refine ⟨fun p k ↦ p ∈ poset.P ∧ ∃ q ∈ poset.P, C₀ q k ∧ ZFSet.pair q p ∈ poset.le, ?_,
     fun p k h ↦ h.1, fun p hp ↦ ?_, ?_, ?_⟩
-  · tvdef [mixed (Q := C₀) hC₀]
+  · zfdef [mixed (Q := C₀) hC₀]
   · obtain ⟨X₀, hX₀, hX₀X, hX₀c, hX₀i⟩ := exists_countable_infinite hX hXu
     have hξ := apply_mem_codomain hhf hp
     have hpξ := pair_apply_mem hhfn ((dom_eq_of_isFunc hhf).symm ▸ hp)

@@ -227,7 +227,7 @@ theorem isProperIn_of_isCountablyClosed (poset : ForcingPoset M)
       apply_eq_of_mem (isFunction_of_isFunc hsFunc)
         (mem_wfRecGraph.mpr ⟨zfNat m, zfNat_mem_omega m, rfl⟩)
     obtain ⟨q, hqP, hqLe⟩ :=
-      (isCountablyClosedIn_iff_isSigmaClosed poset).mp hClosed s hsM hsFunc fun m => by
+      hClosed s hsM hsFunc fun m => by
         rw [hsApp (m + 1), hsApp m]; exact ((hStage (m + 1)).2.2.2 m rfl).2
     refine ⟨q, hqP, ?_, hqP, fun D hDN hDSub hDense r hrq => ?_⟩
     · have h0 := hqLe 0; rw [hsApp 0, (hStage 0).2.2.1 rfl] at h0; exact h0
@@ -241,9 +241,7 @@ theorem isProperIn_of_isCountablyClosed (poset : ForcingPoset M)
         ZFSet.mem_inter.mpr ⟨hDeq ▸ ((hStage (m + 1)).2.2.2 m rfl).1, (hStage (m + 1)).2.1⟩,
         r, hrq.mem_left, poset.le_refl r hrq.mem_left, hrq.trans hm1⟩
 
-theorem isProperIn_of_isSigmaClosed (poset : ForcingPoset M) (hClosed : IsSigmaClosed M poset) :
-    IsProperIn M poset :=
-  isProperIn_of_isCountablyClosed poset ((isCountablyClosedIn_iff_isSigmaClosed poset).mpr hClosed)
+alias isProperIn_of_isSigmaClosed := isProperIn_of_isCountablyClosed
 
 end
 

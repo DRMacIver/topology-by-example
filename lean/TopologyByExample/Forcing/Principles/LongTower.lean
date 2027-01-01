@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Certificates.Sentence
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Theorems.UniverseProperties.TowerlessCompactum
 import TopologyByExample.Axioms.Independence.CardinalCharacteristics
+import TopologyByExample.Forcing.Ambient.Cardinals
 import TopologyByExample.Forcing.Principles.Sentences
 
 /-!

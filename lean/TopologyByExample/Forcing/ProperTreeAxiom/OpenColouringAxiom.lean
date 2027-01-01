@@ -40,7 +40,7 @@ theorem ProperTreeAxiomIn.ocaIn {N : CTM.{u}} {W : ZFSet.{u}}
   · exact Or.inr hσ
   obtain ⟨hW, hT, hF⟩ := h
   let P := collapsePoset N.carrier
-  have hc : IsSigmaClosed N.carrier P := collapsePoset_isSigmaClosed
+  have hc : IsCountablyClosedIn N.carrier P := collapsePoset_isSigmaClosed
   have hs {G} (hG : IsGeneric P G) : N.carrier ⊆ (N.extend P hG).carrier :=
     subset_genericExtension P hG.one_mem
   obtain ⟨Q, E, hE, hEn, hQ⟩ := collapsePoset_exists_pointPoset (φ := souslinF) hX hXs hB hBs hσ hW
@@ -48,7 +48,7 @@ theorem ProperTreeAxiomIn.ocaIn {N : CTM.{u}} {W : ZFSet.{u}}
       have hT' : IsBinarySouslinTreeIn (N.extend P hG).carrier W :=
         (holds_souslinF_iff (N := (N.extend P hG).carrier) (hs hG hW)).mp
           (keeps_souslinF_of_isCountablyClosedIn N P W hW ((holds_souslinF_iff hW).mpr hT)
-            ((isCountablyClosedIn_iff_isSigmaClosed _).mpr hc) G hG)
+            hc G hG)
       exact (holds_souslinF_iff (N := ((N.extend P hG).extend Q hH).carrier)
         (subset_genericExtension Q hH.one_mem (hs hG hW))).mpr
           (hQ.isBinarySouslinTreeIn (hs hG hX) (hs hG hW) hT' hH)

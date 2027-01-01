@@ -53,7 +53,7 @@ private theorem read_bound (ha : Listing M.carrier A) (hβ : β ∈ aleph2In M.c
     (hi : i ∈ aleph1In M.carrier) (hr : ∀ p ∈ fsDomain M.carrier β, p ∈ g ↔ p ∈ G) :
     readBound g (nameAt A β i) = readBound (B.gset β (B.res G β)) (nameAt A β i) := by
   have hu := ((mem_cntSubsetsIn (prod_mem (fsDomain_mem (trans aleph2In_mem hβ))
-    (prod_mem FS_mem omega_mem))).mp (ha.at_index hβ hi).2).2.1
+    (prod_mem natSeqs_mem omega_mem))).mp (ha.at_index hβ hi).2).2.1
   have he : graph g (nameAt A β i) = graph (B.gset β (B.res G β)) (nameAt A β i) := by
     refine ZFSet.ext fun x ↦ ZFSet.mem_sep.trans (Iff.trans (and_congr_right fun _ ↦ ?_)
       ZFSet.mem_sep.symm)

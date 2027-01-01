@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Combinatorics.Club
 public import TopologyByExample.Forcing.RandomGuess.PureArith
 import TopologyByExample.Forcing.Iteration.FiniteSupport.Generic
 

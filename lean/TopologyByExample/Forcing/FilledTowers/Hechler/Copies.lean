@@ -59,7 +59,7 @@ theorem Listed.copy :
     unfold E Definable2
     zfparams [hA, ht, hG] using [term_headAt, term_readBound, term_nameAt]
   refine ⟨_, pairSep_mem hd (hm aleph1In_mem)
-    (prod_mem FS_mem (funsIn_mem FS_mem omega_mem)), fun i hi ↦ ?_,
+    (prod_mem natSeqs_mem (funsIn_mem natSeqs_mem omega_mem)), fun i hi ↦ ?_,
     fun s hs φ hφ ↦ ?_, ?_, fun i hi j hj s _ t _ φ _ ψ _ h h' ↦ ?_⟩
   · have hs := (ha.at_index hβ hi).1
     have hf := ha.bound_mem hβ hg hi
@@ -70,7 +70,8 @@ theorem Listed.copy :
   · have hi : (∅ : ZFSet.{u}) ∈ aleph1In M.carrier := omega_subset_aleph1In ZFSet.omega_zero
     have hf := ha.bound_mem hβ hg hi
     rw [nameAt, ha.zero β hβ, pairSnd_pair, readBound_empty] at hf
-    refine ⟨_, hf, fun s hs ↦ ((mem_iff_apply ((mem_funsIn FS_mem omega_mem).mp hf).2 hs).mp
+    refine ⟨_, hf, fun s hs ↦
+      ((pair_mem_iff_eq_apply ((mem_funsIn natSeqs_mem omega_mem).mp hf).2 hs).mp
       (ZFSet.pair_mem_prod.mpr ⟨hs, ZFSet.mem_singleton.mpr rfl⟩)).symm, pair_mem_pairSep.mpr
       ⟨hi, ZFSet.pair_mem_prod.mpr ⟨empty_mem_finSeqs_omega, hf⟩, ?_⟩⟩
     unfold E headAt nameAt
@@ -80,8 +81,8 @@ theorem Listed.copy :
     exact hl G hg i hi j hj
 
 private theorem move_bound {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-    {f : ZFSet.{u}} (h : V = W) (hf : f ∈ funsIn V FS ZFSet.omega) :
-    f ∈ funsIn W FS ZFSet.omega := by
+    {f : ZFSet.{u}} (h : V = W) (hf : f ∈ funsIn V natSeqs ZFSet.omega) :
+    f ∈ funsIn W natSeqs ZFSet.omega := by
   subst W
   exact hf
 

@@ -33,7 +33,7 @@ theorem exists_isSorted_of_countable {N : Set ZFSet.{u}} [TransitiveModel N]
     ∃ C Cl Bd, IsSorted N Q.P Q.le C Cl Bd := by
   obtain ⟨e, he, hi⟩ := hc
   let c := ZFSet.pairSep (fun n p ↦ ZFSet.pair p n ∈ e) ZFSet.omega Q.P
-  have h : c ∈ N := pairSep_mem (by tvdef) omega_mem Q.P_mem
+  have h : c ∈ N := pairSep_mem (by zfdef) omega_mem Q.P_mem
   refine exists_isSorted_of_linked h (fun p hp ↦ ?_) ?_
   · have hn := apply_mem_codomain hi.1 hp
     exact ⟨_, hn, pair_mem_pairSep.mpr ⟨hn, hp, pair_apply_mem_of_isFunc hi.1 hp⟩⟩

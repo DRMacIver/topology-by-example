@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Deklan Webster. All rights reserved.
+Copyright (c) 2026 Deklan Webster, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Deklan Webster
+Authors: Deklan Webster, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -12,12 +12,12 @@ public import TopologyByExample.OpenProblems.Resolved.TightModel.PicSyntax
 /-!
 # Forcing with a variable order in a uniform specification
 
-The atomic formulas already have uniform definitions. Close them
-under forcing of negation, conjunction and existential formulas,
-including the test for a name.
+Use the common formula for the forcing relation with a variable order.
+The other two rules test a name and build the check name of a parameter.
 
 This file was written by GPT-6.3 Astra (OpenAI's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. The uniform forcing proof was shortened by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -64,43 +64,7 @@ theorem checked (ht : Term t) : Term fun V _ ρ ↦ check ∅ (t V ρ) := by
 
 /-- A uniform weak forcing test, with an arbitrary list of input variables. -/
 theorem forcing (φ : ZFFormula) (i j k : ℕ) (σ : ℕ → ℕ) :
-    Uniform.{u} fun V _ ρ ↦ UniformForces V (ρ i) (ρ j) φ (ρ k) (ρ ∘ σ) := by
-  induction φ generalizing i j k σ with
-  | mem a b =>
-    let e := fun | 0 => i | 1 => j | 2 => k | 3 => σ a | _ => σ b
-    refine ⟨exists_formula_forcesMem_model.choose.reindex e, fun V _ ρ _ ↦ ?_⟩
-    rw [realize_reindex]
-    apply Iff.of_eq
-    change Realize _ _ _ = Realize _ _ _
-    apply congrArg
-    funext n
-    rcases n with _ | _ | _ | _ | _ <;> rfl
-  | eq a b =>
-    let e := fun | 0 => i | 1 => j | 2 => k | 3 => σ a | _ => σ b
-    refine ⟨exists_formula_forcesEq_model.choose.reindex e, fun V _ ρ _ ↦ ?_⟩
-    rw [realize_reindex]
-    apply Iff.of_eq
-    change Realize _ _ _ = Realize _ _ _
-    apply congrArg
-    funext n
-    rcases n with _ | _ | _ | _ | _ <;> rfl
-  | and _ _ hl hr => exact (hl i j k σ).and (hr i j k σ)
-  | not φ ih =>
-    have h := ih (i + 1) (j + 1) 0 (fun n ↦ σ n + 1)
-    simp only [UniformForces]
-    udef
-    exact h
-  | ex φ ih =>
-    have h : Uniform.{u} fun V _ ρ ↦ UniformForces V (ρ (i + 3)) (ρ (j + 3)) φ (ρ 1)
-        (envCons (ρ 0) (fun n ↦ ρ (σ n + 3))) := by
-      refine (ih (i + 3) (j + 3) 1 (fun | 0 => 0 | n + 1 => σ n + 3)).of_iff
-        fun _ _ _ _ ↦ ?_
-      apply Iff.of_eq
-      apply congrArg
-      funext n
-      cases n <;> rfl
-    simp only [UniformForces]
-    udef [names]
-    exact h
+    Uniform.{u} fun V _ ρ ↦ UniformForces V (ρ i) (ρ j) φ (ρ k) (ρ ∘ σ) :=
+  Uniform.of_pure (PureFormula.uniformForces φ i j k σ)
 
 end TopologyByExample.Forcing.TightIteration

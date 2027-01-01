@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Sequence.BinaryAll
-import TopologyByExample.Forcing.Constructible.DefinablePowersetDefinable
+public import TopologyByExample.Forcing.Constructible.DefinablePowersetDefinable
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

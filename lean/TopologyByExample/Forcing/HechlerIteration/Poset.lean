@@ -1,13 +1,15 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
 public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.HechlerIteration.Centring
+public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.Sequence.Finite
+public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.Combinatorics.RelationCopies
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
@@ -25,6 +27,8 @@ of this order is first-order.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The use of the shared forcing lemmas was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -39,16 +43,13 @@ namespace Hechler
 
 variable {s t r v φ ψ χ : ZFSet.{u}}
 
-/-- The finite sequences of natural numbers. -/
-noncomputable abbrev FS : ZFSet.{u} := finSeqs ZFSet.omega.{u}
-
 /-- The condition `(s, φ)` is stronger than `(t, ψ)`. -/
 @[expose] def HLe (s φ t ψ : ZFSet.{u}) : Prop :=
-  t ⊆ s ∧ (∀ u ∈ FS.{u}, apply ψ u ⊆ apply φ u) ∧
-    ∀ u ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u}, t ⊆ u → snoc u k ⊆ s → apply ψ u ⊆ k
+  t ⊆ s ∧ (∀ u ∈ natSeqs.{u}, apply ψ u ⊆ apply φ u) ∧
+    ∀ u ∈ natSeqs.{u}, ∀ k ∈ ZFSet.omega.{u}, t ⊆ u → snoc u k ⊆ s → apply ψ u ⊆ k
 
 /-- The order is transitive. -/
-theorem HLe.trans (h : HLe s φ t ψ) (h' : HLe t ψ r χ) (hs : s ∈ FS.{u}) (ht : t ∈ FS.{u}) :
+theorem HLe.trans (h : HLe s φ t ψ) (h' : HLe t ψ r χ) (hs : s ∈ natSeqs) (ht : t ∈ natSeqs) :
     HLe s φ r χ := by
   refine ⟨h'.1.trans h.1, fun u hu ↦ (h'.2.1 u hu).trans (h.2.1 u hu), fun u hu k hk hru hus ↦ ?_⟩
   have hsn := snoc_mem_finSeqs hu hk
@@ -59,7 +60,7 @@ theorem HLe.trans (h : HLe s φ t ψ) (h' : HLe t ψ r χ) (hs : s ∈ FS.{u}) (
     · exact (h'.2.1 u hu).trans (h.2.2 u hu k hk h2 hus)
 
 /-- Larger values give a stronger condition with the same stem. -/
-theorem HLe.of_values (h : ∀ u ∈ FS.{u}, apply ψ u ⊆ apply φ u) :
+theorem HLe.of_values (h : ∀ u ∈ natSeqs.{u}, apply ψ u ⊆ apply φ u) :
     HLe s φ s ψ := by
   refine ⟨fun _ h ↦ h, h, fun u hu k hk h1 h2 ↦ ?_⟩
   have : ZFSet.pair (dom u) k ∈ u := h1 (h2 (mem_snoc.mpr (Or.inl rfl)))
@@ -69,7 +70,7 @@ theorem HLe.of_values (h : ∀ u ∈ FS.{u}, apply ψ u ⊆ apply φ u) :
 theorem HLe.refl : HLe s φ s φ := .of_values fun _ _ _ h ↦ h
 
 /-- A sequence is determined by any extension of it by one value. -/
-theorem snoc_left_inj {k j : ZFSet.{u}} (hs : s ∈ FS.{u}) (ht : t ∈ FS.{u})
+theorem snoc_left_inj {k j : ZFSet.{u}} (hs : s ∈ natSeqs.{u}) (ht : t ∈ natSeqs.{u})
     (hk : k ∈ ZFSet.omega.{u}) (hj : j ∈ ZFSet.omega.{u}) (h : snoc s k = snoc t j) : s = t := by
   have hd : insert (dom s) (dom s) = insert (dom t) (dom t) := by
     rw [← dom_snoc hs hk, h, dom_snoc ht hj]
@@ -84,7 +85,7 @@ theorem snoc_left_inj {k j : ZFSet.{u}} (hs : s ∈ FS.{u}) (ht : t ∈ FS.{u})
   rw [← restrict_snoc_dom hs hk, ← restrict_snoc_dom ht hj, h, hd]
 
 /-- One more value may be added when it is large enough. -/
-theorem HLe.step (ht : t ∈ FS.{u}) {k : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u})
+theorem HLe.step (ht : t ∈ natSeqs.{u}) {k : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u})
     (h : apply φ t ⊆ k) : HLe (snoc t k) φ t φ := by
   refine ⟨subset_snoc _ _, fun _ _ _ h ↦ h, fun u hu j hj h1 h2 ↦ ?_⟩
   rcases (subset_snoc_iff (snoc_mem_finSeqs hu hj) ht hk).mp h2 with h3 | h3
@@ -95,14 +96,14 @@ theorem HLe.step (ht : t ∈ FS.{u}) {k : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}
 /-- The relation `R` on `O` is a copy of the forcing in the model `N`. The set `e` pairs each
 element of `O` with a condition. -/
 structure IsCopy (N : Set ZFSet.{u}) [TransitiveModel N] (R O e : ZFSet.{u}) : Prop where
-  total : ∀ ξ ∈ O, ∃ s ∈ FS.{u}, ∃ φ ∈ funsIn N FS.{u} ZFSet.omega.{u},
+  total : ∀ ξ ∈ O, ∃ s ∈ natSeqs.{u}, ∃ φ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u},
     ZFSet.pair ξ (ZFSet.pair s φ) ∈ e
-  surj : ∀ s ∈ FS.{u}, ∀ φ ∈ funsIn N FS.{u} ZFSet.omega.{u}, ∃ ξ ∈ O,
+  surj : ∀ s ∈ natSeqs.{u}, ∀ φ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u}, ∃ ξ ∈ O,
     ZFSet.pair ξ (ZFSet.pair s φ) ∈ e
-  zero : ∃ φ ∈ funsIn N FS.{u} ZFSet.omega.{u}, (∀ u ∈ FS.{u}, apply φ u = ∅) ∧
+  zero : ∃ φ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u}, (∀ u ∈ natSeqs.{u}, apply φ u = ∅) ∧
     ZFSet.pair ∅ (ZFSet.pair ∅ φ) ∈ e
-  le_iff : ∀ ξ ∈ O, ∀ η ∈ O, ∀ s ∈ FS.{u}, ∀ t ∈ FS.{u}, ∀ φ ∈ funsIn N FS.{u} ZFSet.omega.{u},
-    ∀ ψ ∈ funsIn N FS.{u} ZFSet.omega.{u}, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e →
+  le_iff : ∀ ξ ∈ O, ∀ η ∈ O, ∀ s ∈ natSeqs, ∀ t ∈ natSeqs, ∀ φ ∈ funsIn N natSeqs ZFSet.omega.{u},
+    ∀ ψ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u}, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e →
     ZFSet.pair η (ZFSet.pair t ψ) ∈ e → (ZFSet.pair ξ η ∈ R ↔ HLe s φ t ψ)
 
 /-- The relation `ρ 0` on `ρ 1` is a copy of Hechler forcing with sequences in `ρ 2`, written with
@@ -150,46 +151,38 @@ theorem pureFormula_raw : PureFormula Raw.{u} := by
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
-/-- The set of finite sequences belongs to every transitive model. -/
-theorem FS_mem : FS.{u} ∈ N := finSeqs_mem_of_mem omega_mem
-
-theorem mem_iff_apply {A B f x y : ZFSet.{u}} (hf : ZFSet.IsFunc A B f) (hx : x ∈ A) :
-    ZFSet.pair x y ∈ f ↔ y = apply f x :=
-  ⟨fun h ↦ (apply_eq_of_mem (isFunction_of_isFunc hf) h).symm, fun h ↦ h ▸
-    pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hx)⟩
-
-theorem raw_le_iff (hφ : ZFSet.IsFunc FS ZFSet.omega φ)
-    (hψ : ZFSet.IsFunc FS ZFSet.omega ψ) : (t ⊆ s ∧
-      (∀ u ∈ FS.{u}, ∀ a ∈ ZFSet.omega.{u}, ZFSet.pair u a ∈ ψ → ∀ b ∈ ZFSet.omega.{u},
+theorem raw_le_iff (hφ : ZFSet.IsFunc natSeqs ZFSet.omega φ)
+    (hψ : ZFSet.IsFunc natSeqs ZFSet.omega ψ) : (t ⊆ s ∧
+      (∀ u ∈ natSeqs.{u}, ∀ a ∈ ZFSet.omega.{u}, ZFSet.pair u a ∈ ψ → ∀ b ∈ ZFSet.omega.{u},
         ZFSet.pair u b ∈ φ → a ⊆ b) ∧
-      ∀ u ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u}, t ⊆ u → (∃ v ∈ FS.{u}, v = snoc u k ∧ v ⊆ s) →
+      ∀ u ∈ natSeqs.{u}, ∀ k ∈ ZFSet.omega.{u}, t ⊆ u → (∃ v ∈ natSeqs.{u}, v = snoc u k ∧ v ⊆ s) →
         ∀ a ∈ ZFSet.omega.{u}, ZFSet.pair u a ∈ ψ → a ⊆ k) ↔ HLe s φ t ψ := by
   refine and_congr_right fun _ ↦ and_congr (forall₂_congr fun u hu ↦ ?_)
     (forall₂_congr fun u hu ↦ forall₂_congr fun k hk ↦ imp_congr_right fun _ ↦ ?_)
   · constructor
-    · exact fun h ↦ h _ (apply_mem_codomain hψ hu) ((mem_iff_apply hψ hu).mpr rfl) _
-        (apply_mem_codomain hφ hu) ((mem_iff_apply hφ hu).mpr rfl)
+    · exact fun h ↦ h _ (apply_mem_codomain hψ hu) ((pair_mem_iff_eq_apply hψ hu).mpr rfl) _
+        (apply_mem_codomain hφ hu) ((pair_mem_iff_eq_apply hφ hu).mpr rfl)
     · intro h a _ ha b _ hb
-      rwa [(mem_iff_apply hψ hu).mp ha, (mem_iff_apply hφ hu).mp hb]
+      rwa [(pair_mem_iff_eq_apply hψ hu).mp ha, (pair_mem_iff_eq_apply hφ hu).mp hb]
   · constructor
     · exact fun h h1 ↦ h ⟨_, snoc_mem_finSeqs hu hk, rfl, h1⟩ _ (apply_mem_codomain hψ hu)
-        ((mem_iff_apply hψ hu).mpr rfl)
+        ((pair_mem_iff_eq_apply hψ hu).mpr rfl)
     · rintro h ⟨_, _, rfl, h1⟩ a _ ha
-      rw [(mem_iff_apply hψ hu).mp ha]
+      rw [(pair_mem_iff_eq_apply hψ hu).mp ha]
       exact h h1
 
-theorem raw_iff {R O : ZFSet.{u}} : Raw N (FSBook.env R O FS.{u}) ↔
+theorem raw_iff {R O : ZFSet.{u}} : Raw N (FSBook.env R O natSeqs.{u}) ↔
     ∃ e ∈ N, IsCopy N R O e := by
-  have hF {φ : ZFSet.{u}} := mem_funsIn (M := N) (f := φ) FS_mem omega_mem
-  have h1 : FSBook.env R O FS.{u} 1 = O := rfl
-  have h2 : FSBook.env R O FS.{u} 2 = FS := rfl
-  have h0 : FSBook.env R O FS.{u} 0 = R := rfl
+  have hF {φ : ZFSet.{u}} := mem_funsIn (M := N) (f := φ) natSeqs_mem omega_mem
+  have h1 : FSBook.env R O natSeqs.{u} 1 = O := rfl
+  have h2 : FSBook.env R O natSeqs.{u} 2 = natSeqs := rfl
+  have h0 : FSBook.env R O natSeqs.{u} 0 = R := rfl
   unfold Raw
   rw [h0, h1, h2]
   constructor
   · rintro ⟨_, -, rfl, e, he, ha, hb, ⟨_, hz, φ, hφ, rfl, hφf, hφz, hφe⟩, hd⟩
     refine ⟨e, he, fun ξ hξ ↦ ?_, fun s hs φ hφ ↦ hb s hs φ (hF.mp hφ).1 (hF.mp hφ).2,
-      ⟨φ, hF.mpr ⟨hφ, hφf⟩, fun u hu ↦ ((mem_iff_apply hφf hu).mp (hφz u hu)).symm, hφe⟩,
+      ⟨φ, hF.mpr ⟨hφ, hφf⟩, fun u hu ↦ ((pair_mem_iff_eq_apply hφf hu).mp (hφz u hu)).symm, hφe⟩,
       fun ξ hξ η hη s hs t ht φ hφ ψ hψ h h' ↦ ?_⟩
     · obtain ⟨s, hs, φ, hφ, hf, h⟩ := ha ξ hξ
       exact ⟨s, hs, φ, hF.mpr ⟨hφ, hf⟩, h⟩
@@ -198,7 +191,7 @@ theorem raw_iff {R O : ZFSet.{u}} : Raw N (FSBook.env R O FS.{u}) ↔
   · rintro ⟨e, he, ha, hb, ⟨φ, hφ, hz, hφe⟩, hd⟩
     refine ⟨_, omega_mem, rfl, e, he, fun ξ hξ ↦ ?_, fun s hs φ h h' ↦ hb s hs φ (hF.mpr ⟨h, h'⟩),
       ⟨∅, ZFSet.omega_zero, φ, (hF.mp hφ).1, rfl, (hF.mp hφ).2, fun u hu ↦
-        (mem_iff_apply (hF.mp hφ).2 hu).mpr (hz u hu).symm, hφe⟩,
+        (pair_mem_iff_eq_apply (hF.mp hφ).2 hu).mpr (hz u hu).symm, hφe⟩,
       fun ξ hξ η hη s hs t ht φ hφ ψ hψ hφf hψf h h' ↦ ?_⟩
     · obtain ⟨s, hs, φ, hφ, h⟩ := ha ξ hξ
       exact ⟨s, hs, φ, (hF.mp hφ).1, (hF.mp hφ).2, h⟩
@@ -208,10 +201,10 @@ theorem raw_iff {R O : ZFSet.{u}} : Raw N (FSBook.env R O FS.{u}) ↔
 /-- A set of size at least the continuum has at least as many elements as there are finite
 sequences, and as there are relations between finite sequences and numbers. -/
 theorem hasInjectionIn_finSeqs_and_powersetIn {O : ZFSet.{u}} (hO : O ∈ N) (hωO : ZFSet.omega ⊆ O)
-    (hp : HasInjectionIn N (powersetIn N ZFSet.omega) O) : HasInjectionIn N FS O ∧
-      HasInjectionIn N (powersetIn N (ZFSet.prod FS ZFSet.omega)) O := by
+    (hp : HasInjectionIn N (powersetIn N ZFSet.omega) O) : HasInjectionIn N natSeqs O ∧
+      HasInjectionIn N (powersetIn N (ZFSet.prod natSeqs ZFSet.omega)) O := by
   have hW : ZFSet.omega.{u} ∈ N := omega_mem
-  have hFS : FS.{u} ∈ N := FS_mem
+  have hFS : natSeqs.{u} ∈ N := natSeqs_mem
   have hC := prod_mem hFS hW
   exact ⟨hasInjectionIn_trans hFS hW hO isCountableIn_finSeqs_omega
     (hasInjectionIn_of_subset hW hωO), hasInjectionIn_trans (powersetIn_mem hC) (powersetIn_mem hW)
@@ -225,25 +218,25 @@ theorem exists_isCopy_of_power {O : ZFSet.{u}} (hO : O ∈ N) (hωO : ZFSet.omeg
     (hp : HasInjectionIn N (powersetIn N ZFSet.omega) O) : ∃ R ∈ N, R ⊆ ZFSet.prod O O ∧
     ∃ e ∈ N, IsCopy N R O e := by
   have hW : ZFSet.omega.{u} ∈ N := omega_mem
-  have hFS : FS.{u} ∈ N := FS_mem
-  have hFM : funsIn N FS.{u} ZFSet.omega.{u} ∈ N := funsIn_mem hFS hW
+  have hFS : natSeqs.{u} ∈ N := natSeqs_mem
+  have hFM : funsIn N natSeqs.{u} ZFSet.omega.{u} ∈ N := funsIn_mem hFS hW
   have hF {φ : ZFSet.{u}} := mem_funsIn (M := N) (f := φ) hFS hW
   have hC := prod_mem hFS hW
   obtain ⟨hFi, hPi⟩ := hasInjectionIn_finSeqs_and_powersetIn hO hωO hp
-  let z : ZFSet.{u} := ZFSet.prod FS {∅}
-  have hzf : ZFSet.IsFunc FS.{u} ZFSet.omega.{u} z := by
+  let z : ZFSet.{u} := ZFSet.prod natSeqs {∅}
+  have hzf : ZFSet.IsFunc natSeqs.{u} ZFSet.omega.{u} z := by
     refine ⟨fun x hx ↦ ?_, fun x hx ↦ ⟨∅, ZFSet.pair_mem_prod.mpr
       ⟨hx, ZFSet.mem_singleton.mpr rfl⟩, fun y hy ↦
         ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hy).2⟩⟩
     obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp hx
     exact ZFSet.pair_mem_prod.mpr ⟨ha, ZFSet.mem_singleton.mp hb ▸ ZFSet.omega_zero⟩
-  have hz : z ∈ funsIn N FS.{u} ZFSet.omega.{u} :=
+  have hz : z ∈ funsIn N natSeqs.{u} ZFSet.omega.{u} :=
     hF.mpr ⟨prod_mem hFS (singleton_mem (empty_mem N)), hzf⟩
   obtain ⟨R, hR, hRO, e, he, -, h1, h2, h3, h4⟩ := exists_relation_copy_prod hO hFS hFM hOO hFi
     (hasInjectionIn_trans hFM (powersetIn_mem hC) hO (hasInjectionIn_of_subset hFM fun f hf ↦
       (mem_powersetIn hC).mpr ⟨(hF.mp hf).1, (hF.mp hf).2.1⟩) hPi) (hωO ZFSet.omega_zero)
     empty_mem_finSeqs_omega hz (L := HLe) (by unfold HLe snoc; zfdef)
-  refine ⟨R, hR, hRO, e, he, h1, h2, ⟨z, hz, fun u hu ↦ ((mem_iff_apply hzf hu).mp
+  refine ⟨R, hR, hRO, e, he, h1, h2, ⟨z, hz, fun u hu ↦ ((pair_mem_iff_eq_apply hzf hu).mp
     (ZFSet.pair_mem_prod.mpr ⟨hu, ZFSet.mem_singleton.mpr rfl⟩)).symm, h3⟩,
     fun _ _ _ _ _ _ _ _ _ _ _ _ h h' ↦ h4 _ _ _ _ _ _ h h'⟩
 
@@ -256,20 +249,20 @@ theorem exists_isCopy (hCH : CHIn N) : ∃ R ∈ N, R ⊆ ZFSet.prod (aleph1In N
 /-- The first-order property that defines the iterands. -/
 theorem exists_property : ∃ Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop, PureFormula Φ ∧
     ∀ (N : Set ZFSet.{u}) [TransitiveModel N] (R O : ZFSet.{u}),
-      Φ N (FSBook.env R O FS) ↔ ∃ e ∈ N, IsCopy N R O e :=
+      Φ N (FSBook.env R O natSeqs) ↔ ∃ e ∈ N, IsCopy N R O e :=
   ⟨Raw, pureFormula_raw, fun _ _ _ _ ↦ raw_iff⟩
 
 /-- Two functions have a common upper bound. -/
-theorem exists_upper (hφ : φ ∈ funsIn N FS.{u} ZFSet.omega.{u})
-    (hψ : ψ ∈ funsIn N FS.{u} ZFSet.omega.{u}) : ∃ χ ∈ funsIn N FS.{u} ZFSet.omega.{u},
-      ∀ u ∈ FS.{u}, apply φ u ⊆ apply χ u ∧ apply ψ u ⊆ apply χ u := by
-  have hF {φ : ZFSet.{u}} := mem_funsIn (M := N) (f := φ) FS_mem omega_mem
+theorem exists_upper (hφ : φ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u})
+    (hψ : ψ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u}) : ∃ χ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u},
+      ∀ u ∈ natSeqs.{u}, apply φ u ⊆ apply χ u ∧ apply ψ u ⊆ apply χ u := by
+  have hF {φ : ZFSet.{u}} := mem_funsIn (M := N) (f := φ) natSeqs_mem omega_mem
   have hW : ZFSet.omega.{u} ∈ N := omega_mem
   rw [hF] at hφ hψ
   let P (u c : ZFSet.{u}) := (c = apply φ u ∨ c = apply ψ u) ∧ apply φ u ⊆ c ∧ apply ψ u ⊆ c
-  let χ := ZFSet.sep (fun p ↦ ∃ u ∈ FS.{u}, ∃ c ∈ ZFSet.omega.{u}, p = ZFSet.pair u c ∧ P u c)
-    (ZFSet.prod FS ZFSet.omega)
-  have hm (u c : ZFSet.{u}) : ZFSet.pair u c ∈ χ ↔ u ∈ FS.{u} ∧ c ∈ ZFSet.omega.{u} ∧ P u c := by
+  let χ := ZFSet.sep (fun p ↦ ∃ u ∈ natSeqs.{u}, ∃ c ∈ ZFSet.omega.{u}, p = ZFSet.pair u c ∧ P u c)
+    (ZFSet.prod natSeqs ZFSet.omega)
+  have hm (u c : ZFSet.{u}) : ZFSet.pair u c ∈ χ ↔ u ∈ natSeqs ∧ c ∈ ZFSet.omega.{u} ∧ P u c := by
     refine ZFSet.mem_sep.trans ⟨?_, fun ⟨h1, h2, h3⟩ ↦
       ⟨ZFSet.pair_mem_prod.mpr ⟨h1, h2⟩, u, h1, c, h2, rfl, h3⟩⟩
     rintro ⟨-, x', h1, y', h2, h, h3⟩
@@ -280,21 +273,21 @@ theorem exists_upper (hφ : φ ∈ funsIn N FS.{u} ZFSet.omega.{u})
       (PureDelta0.bex 4 (PureDelta0.bex 5 ((PureDelta0.pair_mem 3 1 7).and
         ((PureDelta0.pair_mem 3 0 8).and (((PureDelta0.eq 2 1).or (PureDelta0.eq 2 0)).and
           ((PureDelta0.subset 1 2).and (PureDelta0.subset 0 2)))))))))
-    refine sep_mem_of_definable ((hraw.toDefinable1 (M := N) [FS, ZFSet.omega, φ, ψ]
-      fun z hz ↦ ?_).of_iff fun p hp ↦ ?_) (prod_mem FS_mem omega_mem)
+    refine sep_mem_of_definable ((hraw.toDefinable1 (M := N) [natSeqs, ZFSet.omega, φ, ψ]
+      fun z hz ↦ ?_).of_iff fun p hp ↦ ?_) (prod_mem natSeqs_mem omega_mem)
     · simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
       rcases hz with rfl | rfl | rfl | rfl
-      exacts [FS_mem, omega_mem, hφ.1, hψ.1]
+      exacts [natSeqs_mem, omega_mem, hφ.1, hψ.1]
     · simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero, List.getD_cons_succ]
       refine exists_congr fun u ↦ and_congr_right fun hu ↦ exists_congr fun c ↦
         and_congr_right fun _ ↦ and_congr_right fun _ ↦ ⟨?_, fun h ↦ ⟨_,
           apply_mem_codomain hφ.2 hu, _, apply_mem_codomain hψ.2 hu,
-          (mem_iff_apply hφ.2 hu).mpr rfl, (mem_iff_apply hψ.2 hu).mpr rfl, h⟩⟩
+          (pair_mem_iff_eq_apply hφ.2 hu).mpr rfl, (pair_mem_iff_eq_apply hψ.2 hu).mpr rfl, h⟩⟩
       rintro ⟨a, -, b, -, ha, hb, h⟩
-      rw [mem_iff_apply hφ.2 hu] at ha
-      rw [mem_iff_apply hψ.2 hu] at hb
+      rw [pair_mem_iff_eq_apply hφ.2 hu] at ha
+      rw [pair_mem_iff_eq_apply hψ.2 hu] at hb
       rwa [ha, hb] at h
-  have hf : ZFSet.IsFunc FS ZFSet.omega χ := by
+  have hf : ZFSet.IsFunc natSeqs ZFSet.omega χ := by
     refine ⟨ZFSet.sep_subset, fun u hu ↦ ?_⟩
     have h1 := apply_mem_codomain hφ.2 hu
     have h2 := apply_mem_codomain hψ.2 hu
@@ -312,7 +305,7 @@ theorem exists_upper (hφ : φ ∈ funsIn N FS.{u} ZFSet.omega.{u})
       exacts [h1, h2]
     exact (this hd1 hc2 hc3).antisymm (this hc1 hd2 hd3)
   refine ⟨χ, hF.mpr ⟨hχ, hf⟩, fun u hu ↦ ?_⟩
-  exact ((hm _ _).mp ((mem_iff_apply hf hu).mpr rfl)).2.2.2
+  exact ((hm _ _).mp ((pair_mem_iff_eq_apply hf hu).mpr rfl)).2.2.2
 
 namespace IsCopy
 
@@ -344,12 +337,12 @@ theorem trans {ξ η ζ : ZFSet.{u}} (hξ : ξ ∈ O) (hη : η ∈ O) (hζ : ζ
 
 /-- Conditions with the same finite sequence form directed sets, and there are countably many
 finite sequences. -/
-theorem isCentring (hO : O ∈ N) (he : e ∈ N) : IsCentring N O R FS (ZFSet.pairSep (fun s ξ ↦
-    ∃ φ ∈ funsIn N FS.{u} ZFSet.omega.{u}, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) FS O) where
-  index_mem := FS_mem
+theorem isCentring (hO : O ∈ N) (he : e ∈ N) : IsCentring N O R natSeqs (ZFSet.pairSep (fun s ξ ↦
+    ∃ φ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u}, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) natSeqs O) where
+  index_mem := natSeqs_mem
   mem := by
-    have hF := funsIn_mem (M := N) FS_mem omega_mem
-    exact pairSep_mem (by zfdef) FS_mem hO
+    have hF := funsIn_mem (M := N) natSeqs_mem omega_mem
+    exact pairSep_mem (by zfdef) natSeqs_mem hO
   countable := isCountableIn_finSeqs_omega
   total ξ hξ := by
     obtain ⟨s, hs, φ, hφ, h1⟩ := h.total ξ hξ
@@ -388,7 +381,7 @@ theorem exists_book (M : CTM.{u}) (hCH : CHIn M.carrier) :
               (fsEvalRel M.carrier (apply book α) (genericSet (FSBook.before M hb hbf hα) K))
               (aleph1In M.carrier) e := by
   obtain ⟨Φ, hΦ, hspec⟩ := exists_property.{u}
-  obtain ⟨book, hb, hbf, h⟩ := FSBook.exists_book M hΦ (p := FS) FS_mem
+  obtain ⟨book, hb, hbf, h⟩ := FSBook.exists_book M hΦ (p := natSeqs) natSeqs_mem
       fun book hb hbf α hα K hK ↦ by
     have hccc := fsIter_hasCCC M hb hbf α (ZFSet.mem_insert_of_mem _ hα)
     have h1 : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=

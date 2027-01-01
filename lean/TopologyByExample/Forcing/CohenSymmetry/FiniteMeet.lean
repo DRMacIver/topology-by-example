@@ -77,13 +77,6 @@ theorem common_extension {s : Set ZFSet.{u}} (hs : s.Finite)
     obtain ⟨q, hq, hq'⟩ := hrz z h
     exact ⟨q, ht hq, hq'⟩
 
-/-- A definable set meeting every cone based in the generic filter must
-meet the filter. This only requires density along the filter. -/
-theorem meets_of_cofinal {P : ForcingPoset M} {G : Set ZFSet.{u}}
-    (hG : IsGeneric P G) {Q : ZFSet.{u} → Prop} (hd : Definable1 M Q)
-    (h : ∀ p ∈ G, ∃ r ∈ P.P, P.Le r p ∧ Q r) : ∃ r ∈ G, Q r :=
-  hG.meets_of_refinements hd h
-
 /-- A nonempty directed family of nonempty subsets of ω. -/
 def Proper (L : ZFSet.{u}) : Prop :=
   (∃ x, x ∈ L) ∧ (∀ x ∈ L, ∃ n ∈ ZFSet.omega, n ∈ x) ∧

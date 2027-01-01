@@ -84,7 +84,7 @@ theorem exists_avoiding (hG : IsGeneric P G) {Q : ZFSet.{u} → Prop} (hQ : Defi
     (h : ∀ q ∈ G, ¬Q q) : ∃ p ∈ G, ∀ q ∈ P.P, P.Le q p → ¬Q q := by
   by_contra hc
   push Not at hc
-  obtain ⟨r, hr, hq⟩ := meets_of_cofinal hG hQ hc
+  obtain ⟨r, hr, hq⟩ := hG.meets_of_refinements hQ hc
   exact h r hr hq
 
 /-- Finitely many elements of the filter have a common extension in the filter. -/

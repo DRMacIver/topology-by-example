@@ -135,7 +135,7 @@ theorem Branchless.bounded_of_finite (hb : Branchless W T) (hw : V ⊆ W)
     obtain ⟨γ, hγ, hβγ, hδγ⟩ := exists_aleph1In_upper hβ hδ
     obtain ⟨z, hz, hxz, hγz⟩ := hx _ hγ
     obtain ⟨y, hy, hyd, hyz⟩ := hc _ hz β hβ hαβ fun _ h ↦ hγz (hβγ h)
-    have hyc : y ∈ C := ⟨hy, hyd, subset_of_dom (tree_isFunction hs (hht hz))
+    have hyc : y ∈ C := ⟨hy, hyd, subset_of_dom_subset (tree_isFunction hs (hht hz))
       hxz hyz (hyd.symm ▸ hxβ)⟩
     have hi := (isOrdinal_aleph1In.mem hδ).isTransitive _ (hδ' _ ⟨y, hyc, rfl⟩)
     exact hstop y hyc _ hz hyz fun _ h ↦ hγz (hδγ (hi h))

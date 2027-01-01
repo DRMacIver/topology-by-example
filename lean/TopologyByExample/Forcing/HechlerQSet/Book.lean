@@ -60,7 +60,7 @@ theorem followable_alwaysCopy (hCH : CHIn M.carrier) {B : ZFSet.{u}} (hB : B ∈
   obtain ⟨Θ, hΘ, hspec⟩ := exists_property.{u}
   have hs {P : ForcingPoset M.carrier} {K : Set ZFSet.{u}} (hK : IsGeneric P K) :
       B ∈ (M.extend P hK).carrier := subset_genericExtension _ hK.one_mem hB
-  refine (Book.followable_companion hΘ (pair_mem Hechler.FS_mem hB) fun B' α hα K hK S hS _ ↦
+  refine (Book.followable_companion hΘ (pair_mem natSeqs_mem hB) fun B' α hα K hK S hS _ ↦
     ?_).congr fun B' F₀ hF₀ F _ α hα ↦ forall₂_congr fun K hK ↦
       hspec _ _ _ _ _ (hs hK) (B'.listed_mem _ hF₀ hK)
   obtain ⟨R, hR, hRs, h⟩ := exists_copy M B'.mem B'.func hCH hα hK (hs hK) hS

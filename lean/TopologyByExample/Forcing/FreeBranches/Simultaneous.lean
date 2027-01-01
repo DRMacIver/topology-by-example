@@ -65,7 +65,7 @@ theorem simultaneous (he : P.P = W) (ho : P.one = ∅) (hp : HasCCC M.carrier P)
   let N := M.extend P hk.of_lift
   let V := ((M.extend _ hg).extend _ hk).carrier
   have hq := closed (family_mem (V := M.carrier))
-  have hc := ((isCountablyClosedIn_iff_isSigmaClosed Q).mp hq).lift_hasCCC hp hg
+  have hc := hq.lift_hasCCC hp hg
   have hw := (ccc_aleph1In_eq _ _ hc hk).trans (countablyClosed_aleph1In_eq M _ hq hg)
   have hn := ccc_aleph1In_eq _ _ hp hk.of_lift
   have sub : (M.extend _ hg).carrier ⊆ V := subset_genericExtension _ hk.one_mem

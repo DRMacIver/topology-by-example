@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.FanGuessing.Internal
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.ProperPreservation.Localize

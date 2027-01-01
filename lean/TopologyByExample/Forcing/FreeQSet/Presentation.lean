@@ -100,7 +100,7 @@ theorem cases : d.H ∨ d.F ∨ d.Q := by
   · exact (em (d.S = ∅)).imp (And.intro hn) (fun hs ↦ .inl ⟨hn, hs⟩)
   exact .inr (.inr hn)
 
-theorem hechler (h : d.H) : d.A = Hechler.FS ∧ d.P = funsIn V Hechler.FS ZFSet.omega ∧
+theorem hechler (h : d.H) : d.A = natSeqs ∧ d.P = funsIn V natSeqs ZFSet.omega ∧
     Hechler.IsCopy V R O d.e := by
   obtain ⟨-, -, ha, hp, h⟩ := d.format.resolve_right
     (fun e ↦ e.elim (fun a ↦ a.2.1 h.2) (fun a ↦ a.1 h.1))

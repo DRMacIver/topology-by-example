@@ -132,8 +132,8 @@ theorem gen_cover (hG : IsGeneric (treePoset M κ hκ h0) G) {p : ZFSet.{u}} (hp
     ∃ A δ s, tr A δ s ∈ G ∧ (treePoset M κ hκ h0).Le (tr A δ s) p ∧ b ∈ A ∧ η ∈ δ := by
   have hbM := TransitiveModel.trans hκ hb
   have hηM := TransitiveModel.trans aleph1In_mem hη
-  obtain ⟨r, hr, A, -, δ, -, s, -, rfl, hbA, hηδ⟩ := CohenSymmetry.meets_of_cofinal hG
-    (Q := fun r ↦ ∃ A ∈ M, ∃ δ ∈ M, ∃ s ∈ M, r = tr A δ s ∧ b ∈ A ∧ η ∈ δ)
+  obtain ⟨r, hr, A, -, δ, -, s, -, rfl, hbA, hηδ⟩ := hG.meets_of_refinements
+    (F := fun r ↦ ∃ A ∈ M, ∃ δ ∈ M, ∃ s ∈ M, r = tr A δ s ∧ b ∈ A ∧ η ∈ δ)
     (by unfold tr; zfdef) fun q hq ↦ by
       obtain ⟨A, δ, s, rfl, h⟩ := exists_of_mem_P hκ h0 (hG.subset hq)
       obtain ⟨A', s', h1, h2, h3⟩ := exists_index hκ h hb
@@ -163,7 +163,7 @@ theorem gen_rep (hG : IsGeneric (treePoset M κ hκ h0) G) (hE : ∀ z, z ∈ E 
   have hηM := TransitiveModel.trans aleph1In_mem hη
   have hω : aleph1In M ∈ M := aleph1In_mem
   obtain ⟨r, hr, A, -, δ, -, s, -, rfl, hbA, hηδ, a, ha, haA, hab⟩ :=
-    CohenSymmetry.meets_of_cofinal hG (Q := fun r ↦ ∃ A ∈ M, ∃ δ ∈ M, ∃ s ∈ M, r = tr A δ s ∧
+    hG.meets_of_refinements (F := fun r ↦ ∃ A ∈ M, ∃ δ ∈ M, ∃ s ∈ M, r = tr A δ s ∧
       b ∈ A ∧ η ∈ δ ∧ ∃ a ∈ aleph1In M, a ∈ A ∧ Agr s δ a b)
     (by unfold tr Agr; zfdef) fun q hq ↦ by
       obtain ⟨A, δ, s, rfl, h⟩ := exists_of_mem_P hκ h0 (hG.subset hq)
@@ -189,7 +189,7 @@ theorem gen_split (hG : IsGeneric (treePoset M κ hκ h0) G) (hE : ∀ z, z ∈ 
   have haM := TransitiveModel.trans hκ ha
   have hbM := TransitiveModel.trans hκ hb
   obtain ⟨r, hr, A, -, δ, -, s, -, rfl, haA, hbA, ξ, hξ, hne⟩ :=
-    CohenSymmetry.meets_of_cofinal hG (Q := fun r ↦ ∃ A ∈ M, ∃ δ ∈ M, ∃ s ∈ M, r = tr A δ s ∧
+    hG.meets_of_refinements (F := fun r ↦ ∃ A ∈ M, ∃ δ ∈ M, ∃ s ∈ M, r = tr A δ s ∧
       a ∈ A ∧ b ∈ A ∧ ∃ ξ ∈ δ, ¬ (ZFSet.pair a ξ ∈ s ↔ ZFSet.pair b ξ ∈ s))
     (by unfold tr; zfdef) fun q hq ↦ by
       obtain ⟨A, δ, s, rfl, h⟩ := exists_of_mem_P hκ h0 (hG.subset hq)

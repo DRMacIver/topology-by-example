@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.Universe.Properties
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Order.Filter.Finite
 import Mathlib.Order.Interval.Finset.Nat
-import TopologyByExample.Forcing.FSRandom.Bounding
+import TopologyByExample.Forcing.Combinatorics.TowerOfCH
 import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.PowerCollapse.Sequences
 import TopologyByExample.Forcing.Laver.Decision

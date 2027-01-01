@@ -1,13 +1,14 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Antichains
 public import TopologyByExample.Forcing.CoherentTree.Branches
 public import TopologyByExample.Forcing.CoherentTree.Thin
+public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.Poset.Product
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CoherentTree.Specialise
@@ -29,6 +30,8 @@ Souslin tree in the extension by `S`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The use of the shared poset constructor was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public noncomputable section
@@ -169,30 +172,15 @@ theorem empty_mem_colourConditions (hX : X ∈ K) :
 
 /-- **The specialising poset** of an order `D` on `X`. -/
 @[expose] def colourPoset (K : Set ZFSet.{u}) [TransitiveModel K] (X D : ZFSet.{u}) (hX : X ∈ K)
-    (hD : D ∈ K) : ForcingPoset K where
-  P := colourConditions K X D
-  le := ZFSet.pairSep (fun p q ↦ q ⊆ p) (colourConditions K X D) (colourConditions K X D)
-  one := ∅
-  P_mem := colourConditions_mem hX hD
-  le_mem := pairSep_mem ((PureDelta0.subset 1 0).toDefinablePred.of_iff fun _ _ ↦ Iff.rfl)
-    (colourConditions_mem hX hD) (colourConditions_mem hX hD)
-  one_mem := empty_mem K
-  one_mem_P := empty_mem_colourConditions hX
-  le_subset z hz := by
-    obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  le_refl p hp := pair_mem_pairSep.mpr ⟨hp, hp, fun _ h ↦ h⟩
-  le_trans p q r h h' := by
-    obtain ⟨hp, -, h⟩ := pair_mem_pairSep.mp h
-    obtain ⟨-, hr, h'⟩ := pair_mem_pairSep.mp h'
-    exact pair_mem_pairSep.mpr ⟨hp, hr, fun _ hx ↦ h (h' hx)⟩
-  le_one p hp := pair_mem_pairSep.mpr ⟨hp, empty_mem_colourConditions hX, ZFSet.empty_subset _⟩
+    (hD : D ∈ K) : ForcingPoset K :=
+  .ofExtension (colourConditions_mem hX hD) (empty_mem_colourConditions hX)
 
 variable {hX : X ∈ K} {hD : D ∈ K}
 
 /-- The order of the specialising poset is reverse inclusion. -/
 theorem colourPoset_le_iff : (colourPoset K X D hX hD).Le p q ↔
-    p ∈ colourConditions K X D ∧ q ∈ colourConditions K X D ∧ q ⊆ p := pair_mem_pairSep
+    p ∈ colourConditions K X D ∧ q ∈ colourConditions K X D ∧ q ⊆ p :=
+  ForcingPoset.ofExtension_le
 
 /-- The specialising poset of a set of size ℵ₁ has size ℵ₁. -/
 theorem hasInjectionIn_colourPoset (h : HasInjectionIn K X (aleph1In K)) :

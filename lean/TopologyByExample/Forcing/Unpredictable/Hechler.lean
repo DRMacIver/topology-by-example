@@ -33,20 +33,20 @@ open TransitiveModel ProperIteration CoherentNormality UniverseProfile DiamondMo
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {J a b c d l s u v x y : ZFSet.{u}}
 
 /-- The set of the pairs which are coded. -/
-noncomputable abbrev seqPairs : ZFSet.{u} := ZFSet.prod FS ZFSet.omega
+noncomputable abbrev seqPairs : ZFSet.{u} := ZFSet.prod natSeqs ZFSet.omega
 
 /-- The exchange of the first values in the arguments of the function. -/
 noncomputable def turnedPairs : ZFSet.{u} :=
-  ZFSet.pairSep (fun a b ↦ ∃ u ∈ FS, ∃ v ∈ FS, ∃ l ∈ ZFSet.omega, a = ZFSet.pair u l ∧
+  ZFSet.pairSep (fun a b ↦ ∃ u ∈ natSeqs, ∃ v ∈ natSeqs, ∃ l ∈ ZFSet.omega, a = ZFSet.pair u l ∧
     b = ZFSet.pair v l ∧ ZFSet.pair u v ∈ exchanges) seqPairs seqPairs
 
 private theorem args_mem : turnedPairs.{u} ∈ V := by
   have hw : ZFSet.omega.{u} ∈ V := omega_mem
-  have hF : FS.{u} ∈ V := finSeqs_mem_of_mem hw
+  have hF : natSeqs.{u} ∈ V := finSeqs_mem_of_mem hw
   have hE : exchanges.{u} ∈ V := exchanges_mem
   exact pairSep_mem (by zfdef) (prod_mem hF hw) (prod_mem hF hw)
 
-private theorem pair_mem_args (hu : u ∈ FS) (hl : l ∈ ZFSet.omega) :
+private theorem pair_mem_args (hu : u ∈ natSeqs) (hl : l ∈ ZFSet.omega) :
     ZFSet.pair (ZFSet.pair u l) b ∈ turnedPairs ↔
       b = ZFSet.pair (turn ZFSet.omega exchange u) l := by
   have h := exchange_isLevelwise.{u}
@@ -86,7 +86,7 @@ private theorem hinv : IsInvolution ZFSet.omega (onCodes seqPairs J turnedPairs)
   onCodes_isInvolution hJ args_isInvolution
 
 /-- The codes in the image of a condition. -/
-private theorem exists_code_img (hu : u ∈ FS) (hl : l ∈ ZFSet.omega) (hc : Codes J u l c) :
+private theorem exists_code_img (hu : u ∈ natSeqs) (hl : l ∈ ZFSet.omega) (hc : Codes J u l c) :
     ∃ d ∈ ZFSet.omega, Codes J (turn ZFSet.omega exchange u) l d ∧
       ∀ x, c ∈ img base (onBase (onCodes seqPairs J turnedPairs)) x ↔ d ∈ x := by
   have h1 := turn_mem exchange_isLevelwise hu
@@ -94,8 +94,8 @@ private theorem exists_code_img (hu : u ∈ FS) (hl : l ∈ ZFSet.omega) (hc : C
   exact ⟨d, hd, hdJ, fun x ↦ code_mem_img hJ args_isInvolution
     ((pair_mem_args h1 hl).mpr (by rw [turn_turn exchange_isLevelwise hu])) hdJ hc⟩
 
-private theorem hechlerCond_img (h : HechlerCond x ZFSet.omega FS J) :
-    HechlerCond (img base (onBase (onCodes seqPairs J turnedPairs)) x) ZFSet.omega FS J := by
+private theorem hechlerCond_img (h : HechlerCond x ZFSet.omega natSeqs J) :
+    HechlerCond (img base (onBase (onCodes seqPairs J turnedPairs)) x) ZFSet.omega natSeqs J := by
   obtain ⟨s, hs, hst, hc, hm⟩ := h
   have hl := exchange_isLevelwise.{u}
   refine ⟨_, turn_mem hl hs, hasStem_img (hinv hJ) hs hst, fun c hcω hcx ↦ ?_, fun u hu ↦ ?_⟩
@@ -111,10 +111,10 @@ private theorem hechlerCond_img (h : HechlerCond x ZFSet.omega FS J) :
     obtain ⟨d, hd, hdj, hdx⟩ := exists_code_img hJ hu hlω hj
     exact (hdx x).trans (h l hlω d hd hdj)
 
-private theorem hechlerOrder_img (hyb : y ⊆ base) (h : HechlerOrder x y ZFSet.omega FS J)
+private theorem hechlerOrder_img (hyb : y ⊆ base) (h : HechlerOrder x y ZFSet.omega natSeqs J)
     (hy : ∃ z ∈ y, z ∈ firsts) :
     HechlerOrder (img base (onBase (onCodes seqPairs J turnedPairs)) x)
-      (img base (onBase (onCodes seqPairs J turnedPairs)) y) ZFSet.omega FS J := by
+      (img base (onBase (onCodes seqPairs J turnedPairs)) y) ZFSet.omega natSeqs J := by
   have hl := exchange_isLevelwise.{u}
   refine ⟨(onBase_isInvolution (hinv hJ)).img_mono h.1, ?_⟩
   rintro u hu hyu k hk ⟨_, -, rfl, hvx⟩ l hlω c hc hj hcy
@@ -163,7 +163,7 @@ private theorem exists_first (hV : M.carrier ⊆ V) (hxV : x ∈ V)
   · obtain rfl : s = ∅ := (ZFSet.eq_empty _).mpr fun z hz ↦ by
       obtain ⟨i, hi, -⟩ := ZFSet.mem_prod.mp (hf.1 hz)
       exact ZFSet.notMem_empty _ hi
-    have hk := apply_mem_codomain ((mem_funsIn FS_mem omega_mem).mp hφ).2 hs
+    have hk := apply_mem_codomain ((mem_funsIn natSeqs_mem omega_mem).mp hφ).2 hs
     obtain ⟨y, hy, h'⟩ := exists_hechler hJM hJ hV (snoc_mem_finSeqs hs hk) hφ
     have h1 := (BoundedPoset.poset_le hV).mp ((hechler_le hJM hJ hV hy hxP h' h hs hφ hφ).mpr
       (HLe.step hs hk fun _ h ↦ h))

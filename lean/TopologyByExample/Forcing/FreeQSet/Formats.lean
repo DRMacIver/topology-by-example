@@ -36,7 +36,7 @@ open TransitiveModel TreePoset CaptureFormula Book
 /-- The three possible meanings of a code at a stage after the initial Cohen forcing. -/
 @[expose] def Format (V : Set ZFSet.{u}) [TransitiveModel V]
     (T g R n S e A P : ZFSet.{u}) : Prop :=
-  (n = ∅ ∧ S = ∅ ∧ A = Hechler.FS ∧ P = funsIn V Hechler.FS ZFSet.omega ∧
+  (n = ∅ ∧ S = ∅ ∧ A = natSeqs ∧ P = funsIn V natSeqs ZFSet.omega ∧
     Hechler.IsCopy V R (aleph1In V) e) ∨
   (n = ∅ ∧ S ≠ ∅ ∧ FreePoset.Thin V S ∧ A = FreePoset.freeParts V S ∧
     P = FreePoset.promises V S ∧ FreePoset.IsCopy A P R (aleph1In V) e) ∨
@@ -49,7 +49,7 @@ open TransitiveModel TreePoset CaptureFormula Book
 
 theorem uniform_describes : Uniform.{u} fun V _ ρ ↦
     Describes V (ρ 0) (ρ 1) (ρ 2) (ρ 3) := by
-  unfold Describes encode Format Hechler.FS FreePoset.promises sepA sepB rndBinSeqs
+  unfold Describes encode Format natSeqs FreePoset.promises sepA sepB rndBinSeqs
   uform_auto [Hechler.uniform_isCopy, FreePoset.uniform_isCopy, FreePoset.uniform_thin,
     FreePoset.term_free, FreePoset.term_bounded, CaptureIteration.words_term,
     uniform_copy, uniform_allowed]
@@ -79,7 +79,7 @@ theorem Stages.describes {M : CTM.{u}} {B : Book M} {β : ZFSet.{u}}
     have hp := FreePoset.promises_mem hS.mem
     exact ⟨_, encode_mem h0 hS.mem he ha hp, _, h0, _, hS.mem, _, he, _, ha, _, hp, rfl,
       .inr (.inl ⟨rfl, hne, hS, rfl, rfl, hc⟩)⟩
-  · have ha := Hechler.FS_mem (N := N)
+  · have ha := natSeqs_mem (V := N)
     have hp := funsIn_mem ha omega_mem
     rw [← B.aleph1_stage _ hg] at hc
     exact ⟨_, encode_mem h0 h0 he ha hp, _, h0, _, h0, _, he, _, ha, _, hp, rfl,

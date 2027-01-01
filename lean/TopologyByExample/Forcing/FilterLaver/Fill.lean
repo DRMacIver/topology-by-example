@@ -40,7 +40,7 @@ private theorem often_not (hs : IsSequentialIn N o v) {P : ZFSet.{u} → Prop}
   by_contra hno
   obtain ⟨c, hc, h⟩ := not_often hno
   refine hP fun a ha m hm ↦ ?_
-  obtain ⟨n, hn, hmn, -, hv⟩ := hs.univ a ha _ (omega_union hm hc)
+  obtain ⟨n, hn, hmn, -, hv⟩ := hs.univ a ha _ (union_mem_omega hm hc)
   refine ⟨n, hn, mem_of_subset_of_mem hm hn (fun _ h ↦ ZFSet.mem_union.mpr (.inl h)) hmn, ?_, hv⟩
   by_contra hPn
   exact ZFSet.mem_asymm (h n hn hPn)
@@ -51,10 +51,10 @@ private theorem often_values (h : IsCopy (null N o v) R O e) (hs : IsSequentialI
     (hgen : ∀ D ∈ N, (∀ ξ ∈ O, ∃ η ∈ D, η ∈ O ∧ ZFSet.pair η ξ ∈ R) → ∃ ξ ∈ H, ξ ∈ D) :
     Often (· ∈ values (null N o v) e H) := by
   have hF := null_mem (N := N) hoN hv
-  have hFS : FS.{u} ∈ N := FS_mem
+  have hFS : natSeqs.{u} ∈ N := natSeqs_mem
   intro m hm
   have hmN : m ∈ N := trans omega_mem hm
-  let D := ZFSet.sep (fun ζ ↦ ∃ s ∈ FS.{u}, ∃ φ ∈ null N o v,
+  let D := ZFSet.sep (fun ζ ↦ ∃ s ∈ natSeqs.{u}, ∃ φ ∈ null N o v,
     ZFSet.pair ζ (ZFSet.pair s φ) ∈ e ∧ ∃ k ∈ ZFSet.omega.{u}, m ∈ k ∧
       ∃ i ∈ ZFSet.omega.{u}, ZFSet.pair i k ∈ s) O
   have hD : D ∈ N := sep_mem_of_definable (by zfdef) hO
@@ -77,13 +77,13 @@ private theorem values_almost (h : IsCopy (null N o v) R O e) (hs : IsSequential
     (ha : a ∈ o) : ∃ c ∈ ZFSet.omega.{u}, ∀ k ∈ ZFSet.omega.{u}, c ∈ k →
       k ∈ values (null N o v) e H → ZFSet.pair a k ∈ v := by
   have hF := null_mem (N := N) hoN hv
-  have hFS : FS.{u} ∈ N := FS_mem
+  have hFS : natSeqs.{u} ∈ N := natSeqs_mem
   have haN : a ∈ N := trans hoN ha
-  let ψ := ZFSet.pairSep (fun _ k ↦ ZFSet.pair a k ∉ v) FS.{u} ZFSet.omega
+  let ψ := ZFSet.pairSep (fun _ k ↦ ZFSet.pair a k ∉ v) natSeqs.{u} ZFSet.omega
   have hψN : ψ ∈ N := pairSep_mem (by zfdef) hFS omega_mem
   have hψ : ψ ∈ null N o v := mem_null.mpr ⟨hψN, pairSep_subset, fun u _ hp ↦
     let ⟨_, _, _, hk, hkv⟩ := hp a ha ∅ ZFSet.omega_zero; (pair_mem_pairSep.mp hk).2.2 hkv⟩
-  let D := ZFSet.sep (fun ζ ↦ ∃ s ∈ FS.{u}, ∃ φ ∈ null N o v,
+  let D := ZFSet.sep (fun ζ ↦ ∃ s ∈ natSeqs.{u}, ∃ φ ∈ null N o v,
     ZFSet.pair ζ (ZFSet.pair s φ) ∈ e ∧ ψ ⊆ φ) O
   have hD : D ∈ N := sep_mem_of_definable (by zfdef) hO
   obtain ⟨ζ, hζ, hζD⟩ := hgen D hD fun η hη ↦ by

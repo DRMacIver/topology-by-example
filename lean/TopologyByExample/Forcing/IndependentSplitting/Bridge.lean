@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.Club
+public import TopologyByExample.Forcing.Ambient.Order
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Theorems.IndependentSplitting.Branches
 public import TopologyByExample.Forcing.IndependentSplitting.Internal

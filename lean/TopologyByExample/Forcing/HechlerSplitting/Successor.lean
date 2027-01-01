@@ -47,7 +47,7 @@ private def Comp (B : Book M) (E β : ZFSet.{u}) (K : Set ZFSet.{u}) (j ξ : ZFS
 
 /-- The element `ξ` codes a condition with the first coordinate `t`. -/
 private def StemAt (B : Book M) (C β : ZFSet.{u}) (K : Set ZFSet.{u}) (ξ t : ZFSet.{u}) : Prop :=
-  ∀ v ∈ FS.{u}, ∀ n ∈ aleph1In M.carrier,
+  ∀ v ∈ natSeqs.{u}, ∀ n ∈ aleph1In M.carrier,
     ZFSet.pair (ZFSet.pair (ZFSet.pair v ∅) ∅) n ∈ C → (ZFSet.pair ξ n ∈ B.relAt β K ↔ v ⊆ t)
 
 /-- No condition with the first coordinate `t` excludes `j`. -/
@@ -56,11 +56,11 @@ private def OpenAt (B : Book M) (C E β : ZFSet.{u}) (K : Set ZFSet.{u}) (t j : 
 
 private theorem stemAt_iff {N : Set ZFSet.{u}} [TransitiveModel N] {e φ : ZFSet.{u}}
     (he : IsCodedCopy N (aleph1In M.carrier) C (B.relAt β K) e) (hξ : ξ ∈ aleph1In M.carrier)
-    (hs : s ∈ FS.{u}) (ht : t ∈ FS.{u}) (hφ : φ ∈ funsIn N FS.{u} ZFSet.omega.{u})
+    (hs : s ∈ natSeqs.{u}) (ht : t ∈ natSeqs.{u}) (hφ : φ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u})
     (hc : ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) : B.StemAt C β K ξ t ↔ s = t := by
   constructor
   · intro h
-    have key (v : ZFSet.{u}) (hv : v ∈ FS.{u}) : v ⊆ s ↔ v ⊆ t := by
+    have key (v : ZFSet.{u}) (hv : v ∈ natSeqs.{u}) : v ⊆ s ↔ v ⊆ t := by
       obtain ⟨n, hn, hnC⟩ := he.total_code _ (ZFSet.pair_mem_prod.mpr
         ⟨ZFSet.pair_mem_prod.mpr ⟨hv, empty_mem_finSeqs_omega⟩, ZFSet.omega_zero⟩)
       exact (he.stem hξ hs hφ hc hv hn hnC).symm.trans (h v hv n hn hnC)
@@ -197,13 +197,13 @@ private theorem exists_openAt_name (h : B.IsCoded C) (hβ : β ∈ aleph2In M.ca
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       exact hz
     · exact fun hz ↦ ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hr, hζ⟩, r, hr, ζ, hζ, rfl, hz⟩
-  let V₁ := ZFSet.sep (fun z ↦ ∃ v ∈ FS.{u}, ∃ n ∈ aleph1In M.carrier, z = ZFSet.pair v n ∧
-    ZFSet.pair (ZFSet.pair (ZFSet.pair v ∅) ∅) n ∈ C) (ZFSet.prod FS (aleph1In M.carrier))
-  have hFS : FS.{u} ∈ M.carrier := FS_mem
+  let V₁ := ZFSet.sep (fun z ↦ ∃ v ∈ natSeqs.{u}, ∃ n ∈ aleph1In M.carrier, z = ZFSet.pair v n ∧
+    ZFSet.pair (ZFSet.pair (ZFSet.pair v ∅) ∅) n ∈ C) (ZFSet.prod natSeqs (aleph1In M.carrier))
+  have hFS : natSeqs.{u} ∈ M.carrier := natSeqs_mem
   have hV₁ : V₁ ∈ M.carrier := by
     have h0 := empty_mem M.carrier
     exact sep_mem_of_definable (by zfdef) (prod_mem hFS hO)
-  have hV₁m {v n : ZFSet.{u}} (hv : v ∈ FS.{u}) (hn : n ∈ aleph1In M.carrier) :
+  have hV₁m {v n : ZFSet.{u}} (hv : v ∈ natSeqs.{u}) (hn : n ∈ aleph1In M.carrier) :
       ZFSet.pair v n ∈ V₁ ↔ ZFSet.pair (ZFSet.pair (ZFSet.pair v ∅) ∅) n ∈ C := by
     constructor
     · intro hz
@@ -228,7 +228,7 @@ private theorem exists_openAt_name (h : B.IsCoded C) (hβ : β ∈ aleph2In M.ca
               ∃ t ∈ ρ 1, ZFSet.pair η (ZFSet.pair ζ t) ∈ ρ 6) := by
     open CanjarIteration in pure_terms
   obtain ⟨E', hE', -, hEt⟩ := exists_forcing_relation M (B.poset hil) (names := [])
-    (consts := [aleph1In M.carrier, P, E₁, T₁, F₁, FS, V₁, N₁, N₂]) hT omega_mem (by simp) (by
+    (consts := [aleph1In M.carrier, P, E₁, T₁, F₁, natSeqs, V₁, N₁, N₂]) hT omega_mem (by simp) (by
       simp only [List.mem_cons, List.not_mem_nil, or_false]
       rintro x (rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl) <;> assumption)
   refine ⟨E', hE', fun K hK j hj ↦ (hEt K hK j hj).symm.trans ?_⟩
@@ -242,7 +242,7 @@ private theorem exists_openAt_name (h : B.IsCoded C) (hβ : β ∈ aleph2In M.ca
     · rintro ⟨-, -, t, ht, htK⟩
       exact ⟨t, htK, (hF₁m hξ hn).mpr ⟨hK.subset ((mem_gset hil hK).mp htK), ht⟩⟩
   have hopen (s : ZFSet.{u}) : (∀ ξ ∈ aleph1In M.carrier,
-      (∀ v ∈ FS.{u}, ∀ n ∈ aleph1In M.carrier, ZFSet.pair v n ∈ V₁ →
+      (∀ v ∈ natSeqs.{u}, ∀ n ∈ aleph1In M.carrier, ZFSet.pair v n ∈ V₁ →
           ((∃ t ∈ B.gset β K, ZFSet.pair ξ (ZFSet.pair n t) ∈ F₁) → v ⊆ s) ∧
           (v ⊆ s → ∃ t ∈ B.gset β K, ZFSet.pair ξ (ZFSet.pair n t) ∈ F₁)) →
         ∃ r ∈ P, (∃ u ∈ B.gset β K, ZFSet.pair j (ZFSet.pair r u) ∈ E₁) ∧
@@ -336,7 +336,7 @@ theorem Coloured.succ (h : B.IsCoded C) (hn : IsFirst M C n) (hb : b ∈ M.carri
       ∀ j, ZFSet.pair j β ∈ b → m ∉ j := by
     by_cases hj : ∃ j, ZFSet.pair j β ∈ b
     · obtain ⟨j, hj⟩ := hj
-      refine ⟨m₀ ∪ j, omega_union hm₀ (hbd _ _ hj), fun _ h ↦ ZFSet.mem_union.mpr (.inl h),
+      refine ⟨m₀ ∪ j, union_mem_omega hm₀ (hbd _ _ hj), fun _ h ↦ ZFSet.mem_union.mpr (.inl h),
         fun j' hj' hmem ↦ ?_⟩
       obtain rfl := hbi _ _ _ hj hj'
       exact ZFSet.mem_irrefl _ (ZFSet.mem_union.mpr (.inr hmem))
@@ -372,7 +372,7 @@ theorem Coloured.succ (h : B.IsCoded C) (hn : IsFirst M C n) (hb : b ∈ M.carri
       exact ⟨hj', hξ', hz⟩
     · exact fun ⟨hj, hξ, hz⟩ ↦
         ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hj, hξ⟩, j, hj, ξ, hξ, rfl, hz⟩
-  have hopen {t j : ZFSet.{u}} (ht : t ∈ FS.{u}) : Open (B.ext β K) O e Neg t j ↔
+  have hopen {t j : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) : Open (B.ext β K) O e Neg t j ↔
       j ∈ ZFSet.omega.{u} ∧ B.OpenAt C E β K t j := by
     have he' : IsCodedCopy (B.ext β K) (aleph1In M.carrier) C (B.relAt β K) e := by
       rwa [hRa, ← hO]
@@ -408,18 +408,19 @@ theorem Coloured.succ (h : B.IsCoded C) (hn : IsFirst M C n) (hb : b ∈ M.carri
       obtain ⟨j, hj, hmj, h3⟩ := ho m hm
       exact ⟨j, hj, hmj, (hEm K hK j hj).mpr ((hQ j hj).mp h3)⟩) m hm
     exact ⟨j, hj, hmj, ham.mpr ⟨hj, h4⟩, (hQ j hj).mpr ((hEm K hK j hj).mp h3)⟩
-  have hFSM : FS.{u} ∈ M.carrier := FS_mem
-  have haV : ∀ t ∈ FS.{u}, Often (Open (B.ext β K) O e Neg t) →
+  have hFSM : natSeqs.{u} ∈ M.carrier := natSeqs_mem
+  have haV : ∀ t ∈ natSeqs.{u}, Often (Open (B.ext β K) O e Neg t) →
       Often fun j ↦ j ∈ a ∧ Open (B.ext β K) O e Neg t j := fun t ht ↦
     key (N₁ := {t}) (N₂ := ∅) (singleton_mem (trans hFSM ht)) (empty_mem _) fun j hj ↦ by
       rw [hopen ht]
       exact ⟨fun h ↦ ⟨t, ZFSet.mem_singleton.mpr rfl, h.2, fun _ h ↦
         (ZFSet.notMem_empty _ h).elim⟩, fun ⟨s, hs, h, _⟩ ↦ ⟨hj, ZFSet.mem_singleton.mp hs ▸ h⟩⟩
-  have haW : ∀ t ∈ FS.{u}, ∀ m ∈ ZFSet.omega.{u}, Often (GapFrom (B.ext β K) O e Neg t m) →
+  have haW : ∀ t ∈ natSeqs.{u}, ∀ m ∈ ZFSet.omega.{u}, Often (GapFrom (B.ext β K) O e Neg t m) →
       Often fun j ↦ j ∈ a ∧ GapFrom (B.ext β K) O e Neg t m j := fun t ht m hm ↦ by
     have htM := trans hFSM ht
     have hmM := trans (omega_mem (M := M.carrier)) hm
-    have hN₁ : ZFSet.sep (fun s ↦ ∃ k ∈ ZFSet.omega.{u}, m ⊆ k ∧ s = snoc t k) FS ∈ M.carrier := by
+    have hN₁ :
+        ZFSet.sep (fun s ↦ ∃ k ∈ ZFSet.omega.{u}, m ⊆ k ∧ s = snoc t k) natSeqs ∈ M.carrier := by
       have h1 : DefTerm M.carrier (fun ρ ↦ snoc t (ρ 0)) := .snoc (.const htM) (.var 0)
       exact sep_mem_of_definable (by zfdef [h1]) hFSM
     refine key hN₁ (N₂ := {t}) (singleton_mem htM) fun j hj ↦ ?_

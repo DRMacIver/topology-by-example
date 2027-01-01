@@ -176,19 +176,19 @@ section Codes
 
 variable [TransitiveModel N] {C e e' s t φ ψ : ZFSet.{u}}
 
-private theorem apply_mem' (hφ : φ ∈ funsIn N FS.{u} ZFSet.omega.{u}) {v : ZFSet.{u}}
-    (hv : v ∈ FS.{u}) : apply φ v ∈ ZFSet.omega.{u} :=
-  apply_mem_codomain ((mem_funsIn FS_mem omega_mem).mp hφ).2 hv
+private theorem apply_mem' (hφ : φ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u}) {v : ZFSet.{u}}
+    (hv : v ∈ natSeqs.{u}) : apply φ v ∈ ZFSet.omega.{u} :=
+  apply_mem_codomain ((mem_funsIn natSeqs_mem omega_mem).mp hφ).2 hv
 
 /-- The codes with the zero function determine the finite sequence. -/
-theorem IsCodedCopy.stem (h : IsCodedCopy N O C R e) (hξ : ξ ∈ O) (hs : s ∈ FS.{u})
-    (hφ : φ ∈ funsIn N FS.{u} ZFSet.omega.{u}) (hc : ZFSet.pair ξ (ZFSet.pair s φ) ∈ e)
-    (ht : t ∈ FS.{u}) {n : ZFSet.{u}} (hn : n ∈ O)
+theorem IsCodedCopy.stem (h : IsCodedCopy N O C R e) (hξ : ξ ∈ O) (hs : s ∈ natSeqs.{u})
+    (hφ : φ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u}) (hc : ZFSet.pair ξ (ZFSet.pair s φ) ∈ e)
+    (ht : t ∈ natSeqs.{u}) {n : ZFSet.{u}} (hn : n ∈ O)
     (hnC : ZFSet.pair (ZFSet.pair (ZFSet.pair t ∅) ∅) n ∈ C) : ZFSet.pair ξ n ∈ R ↔ t ⊆ s := by
-  have h0 : (∅ : ZFSet.{u}) ∈ FS.{u} := empty_mem_finSeqs_omega
+  have h0 : (∅ : ZFSet.{u}) ∈ natSeqs.{u} := empty_mem_finSeqs_omega
   obtain ⟨z, hz, hd⟩ := exists_isDelta (N := N) h0 ZFSet.omega_zero
-  have hz0 {u : ZFSet.{u}} (hu : u ∈ FS.{u}) : apply z u = ∅ := by
-    have := hd.apply ZFSet.omega_zero ((mem_funsIn FS_mem omega_mem).mp hz).2 hu
+  have hz0 {u : ZFSet.{u}} (hu : u ∈ natSeqs.{u}) : apply z u = ∅ := by
+    have := hd.apply ZFSet.omega_zero ((mem_funsIn natSeqs_mem omega_mem).mp hz).2 hu
     by_cases h : u = ∅
     exacts [this.1 h, this.2 h]
   rw [h.le_iff ξ hξ n hn s hs t ht φ hφ z hz hc (h.coded t ht ∅ h0 ∅ ZFSet.omega_zero n hn hnC z
@@ -197,14 +197,14 @@ theorem IsCodedCopy.stem (h : IsCodedCopy N O C R e) (hξ : ξ ∈ O) (hs : s �
     fun u hu k _ _ _ ↦ hz0 hu ▸ ZFSet.empty_subset _⟩⟩
 
 /-- The codes with the same finite sequence determine the function. -/
-theorem IsCodedCopy.value (h : IsCodedCopy N O C R e) (hξ : ξ ∈ O) (hs : s ∈ FS.{u})
-    (hφ : φ ∈ funsIn N FS.{u} ZFSet.omega.{u}) (hc : ZFSet.pair ξ (ZFSet.pair s φ) ∈ e)
-    {v k n : ZFSet.{u}} (hv : v ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u}) (hn : n ∈ O)
+theorem IsCodedCopy.value (h : IsCodedCopy N O C R e) (hξ : ξ ∈ O) (hs : s ∈ natSeqs.{u})
+    (hφ : φ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u}) (hc : ZFSet.pair ξ (ZFSet.pair s φ) ∈ e)
+    {v k n : ZFSet.{u}} (hv : v ∈ natSeqs.{u}) (hk : k ∈ ZFSet.omega.{u}) (hn : n ∈ O)
     (hnC : ZFSet.pair (ZFSet.pair (ZFSet.pair s v) k) n ∈ C) :
     ZFSet.pair ξ n ∈ R ↔ k ⊆ apply φ v := by
   obtain ⟨z, hz, hd⟩ := exists_isDelta (N := N) hv hk
-  have hz0 {u : ZFSet.{u}} (hu : u ∈ FS.{u}) := hd.apply hk
-    ((mem_funsIn FS_mem omega_mem).mp hz).2 hu
+  have hz0 {u : ZFSet.{u}} (hu : u ∈ natSeqs.{u}) := hd.apply hk
+    ((mem_funsIn natSeqs_mem omega_mem).mp hz).2 hu
   rw [h.le_iff ξ hξ n hn s hs s hs φ hφ z hz hc (h.coded s hs v hv k hk n hn hnC z hz hd)]
   constructor
   · intro hle
@@ -219,38 +219,38 @@ theorem IsCodedCopy.value (h : IsCodedCopy N O C R e) (hξ : ξ ∈ O) (hs : s �
 
 /-- Elements in two copies have the same position exactly when they code the same condition. -/
 theorem sameCode_iff (h : IsCodedCopy N O C R e) (h' : IsCodedCopy N O C R' e') (hξ : ξ ∈ O)
-    (hξ' : ξ' ∈ O) (hs : s ∈ FS.{u}) (ht : t ∈ FS.{u})
-    (hφ : φ ∈ funsIn N FS.{u} ZFSet.omega.{u}) (hψ : ψ ∈ funsIn N FS.{u} ZFSet.omega.{u})
+    (hξ' : ξ' ∈ O) (hs : s ∈ natSeqs.{u}) (ht : t ∈ natSeqs.{u})
+    (hφ : φ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u}) (hψ : ψ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u})
     (hc : ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) (hc' : ZFSet.pair ξ' (ZFSet.pair t ψ) ∈ e') :
     SameCode (ran C) R R' ξ ξ' ↔ s = t ∧ φ = ψ := by
-  have h0 : (∅ : ZFSet.{u}) ∈ FS.{u} := empty_mem_finSeqs_omega
-  have htri {t u k : ZFSet.{u}} (ht : t ∈ FS.{u}) (hu : u ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u}) :=
+  have h0 : (∅ : ZFSet.{u}) ∈ natSeqs.{u} := empty_mem_finSeqs_omega
+  have htri {t u k : ZFSet.{u}} (ht : t ∈ natSeqs) (hu : u ∈ natSeqs) (hk : k ∈ ZFSet.omega.{u}) :=
     ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨ht, hu⟩, hk⟩
-  have hF {φ : ZFSet.{u}} := mem_funsIn (M := N) (f := φ) FS_mem omega_mem
+  have hF {φ : ZFSet.{u}} := mem_funsIn (M := N) (f := φ) natSeqs_mem omega_mem
   constructor
   · intro hsame
-    have hst (r : ZFSet.{u}) (hr : r ∈ FS.{u}) : r ⊆ s ↔ r ⊆ t := by
+    have hst (r : ZFSet.{u}) (hr : r ∈ natSeqs.{u}) : r ⊆ s ↔ r ⊆ t := by
       obtain ⟨n, hn, hnC⟩ := h.total_code _ (htri hr h0 ZFSet.omega_zero)
       rw [← h.stem hξ hs hφ hc hr hn hnC, ← h'.stem hξ' ht hψ hc' hr hn hnC]
       exact hsame n (mem_ran.mpr ⟨_, hnC⟩)
     have hs' : s = t := ((hst s hs).mp fun _ h ↦ h).antisymm ((hst t ht).mpr fun _ h ↦ h)
     subst hs'
     refine ⟨rfl, ?_⟩
-    have hv (v : ZFSet.{u}) (hv : v ∈ FS.{u}) (k : ZFSet.{u}) (hk : k ∈ ZFSet.omega.{u}) :
+    have hv (v : ZFSet.{u}) (hv : v ∈ natSeqs.{u}) (k : ZFSet.{u}) (hk : k ∈ ZFSet.omega.{u}) :
         k ⊆ apply φ v ↔ k ⊆ apply ψ v := by
       obtain ⟨n, hn, hnC⟩ := h.total_code _ (htri hs hv hk)
       rw [← h.value hξ hs hφ hc hv hk hn hnC, ← h'.value hξ' hs hψ hc' hv hk hn hnC]
       exact hsame n (mem_ran.mpr ⟨_, hnC⟩)
-    have he (v : ZFSet.{u}) (hv' : v ∈ FS.{u}) : apply φ v = apply ψ v :=
+    have he (v : ZFSet.{u}) (hv' : v ∈ natSeqs.{u}) : apply φ v = apply ψ v :=
       ((hv v hv' _ (apply_mem' hφ hv')).mp fun _ h ↦ h).antisymm
         ((hv v hv' _ (apply_mem' hψ hv')).mpr fun _ h ↦ h)
     refine ZFSet.ext fun p ↦ ⟨fun hp ↦ ?_, fun hp ↦ ?_⟩
     · obtain ⟨v, hv, a, -, rfl⟩ := ZFSet.mem_prod.mp ((hF.mp hφ).2.1 hp)
-      rw [mem_iff_apply (hF.mp hψ).2 hv, ← he v hv]
-      exact (mem_iff_apply (hF.mp hφ).2 hv).mp hp
+      rw [pair_mem_iff_eq_apply (hF.mp hψ).2 hv, ← he v hv]
+      exact (pair_mem_iff_eq_apply (hF.mp hφ).2 hv).mp hp
     · obtain ⟨v, hv, a, -, rfl⟩ := ZFSet.mem_prod.mp ((hF.mp hψ).2.1 hp)
-      rw [mem_iff_apply (hF.mp hφ).2 hv, he v hv]
-      exact (mem_iff_apply (hF.mp hψ).2 hv).mp hp
+      rw [pair_mem_iff_eq_apply (hF.mp hφ).2 hv, he v hv]
+      exact (pair_mem_iff_eq_apply (hF.mp hψ).2 hv).mp hp
   · rintro ⟨rfl, rfl⟩ n hn
     obtain ⟨x, hx⟩ := mem_ran.mp hn
     obtain ⟨hxT, hnO⟩ := ZFSet.pair_mem_prod.mp (h.code_sub hx)
@@ -361,15 +361,15 @@ private theorem exch_ext {a b : ZFSet.{u}} (ha : a ⊆ ZFSet.prod ZFSet.omega ZF
   · obtain ⟨n, -, x, -, rfl⟩ := ZFSet.mem_prod.mp (hb hp)
     exact (h n x).mpr hp
 
-private theorem fs_sub {s : ZFSet.{u}} (hs : s ∈ FS.{u}) :
+private theorem fs_sub {s : ZFSet.{u}} (hs : s ∈ natSeqs.{u}) :
     s ⊆ ZFSet.prod ZFSet.omega ZFSet.omega := by
   intro p hp
   obtain ⟨n, hn, x, hx, rfl⟩ := ZFSet.mem_prod.mp ((finSeqs_isFunc_dom hs).1 hp)
   exact ZFSet.pair_mem_prod.mpr
     ⟨isOrdinal_omega.isTransitive _ (finSeqs_dom_mem_omega hs) hn, hx⟩
 
-private theorem exch_mem {k s : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) (hs : s ∈ FS.{u}) :
-    exch k s ∈ FS.{u} := by
+private theorem exch_mem {k s : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) (hs : s ∈ natSeqs.{u}) :
+    exch k s ∈ natSeqs.{u} := by
   obtain ⟨n, hn, hf⟩ := mem_finSeqs.mp hs
   have hfn := (isFunction_of_isFunc hf).2
   refine mem_finSeqs.mpr ⟨n, hn, fun p hp ↦ ?_, fun m hm ↦ ?_⟩
@@ -392,7 +392,7 @@ private theorem exch_mem {k s : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) (hs : s 
       rcases (mem_exch.mp hz).2.2 with ⟨-, h⟩ | ⟨h, -⟩
       exacts [hfn _ _ _ h hy, (h0 h).elim]
 
-private theorem exch_exch {k s : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) (hs : s ∈ FS.{u}) :
+private theorem exch_exch {k s : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) (hs : s ∈ natSeqs.{u}) :
     exch k (exch k s) = s := by
   refine exch_ext ZFSet.sep_subset (fs_sub hs) fun n x ↦ ?_
   constructor
@@ -422,18 +422,18 @@ private theorem exch_empty (k : ZFSet.{u}) : exch k ∅ = ∅ := by
   obtain ⟨n, -, x, -, rfl⟩ := ZFSet.mem_prod.mp (ZFSet.sep_subset hp)
   rcases (mem_exch.mp hp).2.2 with ⟨-, h⟩ | ⟨-, y, -, -, h⟩ <;> exact ZFSet.notMem_empty _ h
 
-private theorem exch_ne {k s : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) (hs : s ∈ FS.{u})
+private theorem exch_ne {k s : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) (hs : s ∈ natSeqs.{u})
     (h : s ≠ ∅) : exch k s ≠ ∅ :=
   fun h' ↦ h (by rw [← exch_exch hk hs, h', exch_empty])
 
-private theorem dom_ne {s : ZFSet.{u}} (hs : s ∈ FS.{u}) (h : s ≠ ∅) : dom s ≠ ∅ := fun h' ↦
+private theorem dom_ne {s : ZFSet.{u}} (hs : s ∈ natSeqs.{u}) (h : s ≠ ∅) : dom s ≠ ∅ := fun h' ↦
   h ((ZFSet.eq_empty _).mpr fun p hp ↦ by
     obtain ⟨n, hn, x, -, rfl⟩ := ZFSet.mem_prod.mp ((finSeqs_isFunc_dom hs).1 hp)
     exact ZFSet.notMem_empty n (h' ▸ hn))
 
-private theorem dom_exch {k s : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) (hs : s ∈ FS.{u}) :
+private theorem dom_exch {k s : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) (hs : s ∈ natSeqs.{u}) :
     dom (exch k s) = dom s := by
-  have aux {s : ZFSet.{u}} (hs : s ∈ FS.{u}) : dom (exch k s) ⊆ dom s := fun n hn ↦ by
+  have aux {s : ZFSet.{u}} (hs : s ∈ natSeqs.{u}) : dom (exch k s) ⊆ dom s := fun n hn ↦ by
     obtain ⟨x, hx⟩ := mem_dom.mp hn
     rcases (mem_exch.mp hx).2.2 with ⟨-, h⟩ | ⟨rfl, y, -, -, h⟩
     exacts [mem_dom.mpr ⟨_, h⟩, mem_dom.mpr ⟨_, h⟩]
@@ -441,7 +441,7 @@ private theorem dom_exch {k s : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) (hs : s 
   have := aux (exch_mem hk hs)
   rwa [exch_exch hk hs] at this
 
-private theorem exch_snoc {k s j : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) (hs : s ∈ FS.{u})
+private theorem exch_snoc {k s j : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) (hs : s ∈ natSeqs.{u})
     (h : s ≠ ∅) (hj : j ∈ ZFSet.omega.{u}) : exch k (snoc s j) = snoc (exch k s) j := by
   have hd := dom_ne hs h
   refine exch_ext ZFSet.sep_subset (fs_sub (snoc_mem_finSeqs (exch_mem hk hs) hj)) fun n x ↦ ?_
@@ -458,10 +458,10 @@ private theorem exch_snoc {k s j : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) (hs :
     · exact ⟨h1, h2, .inl ⟨h3, .inr h4⟩⟩
     · exact ⟨h1, h2, .inr ⟨h3, y, hy, he, .inr h4⟩⟩
 
-private theorem exch_le {k s t φ ψ φ' ψ' : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) (hs : s ∈ FS.{u})
-    (ht : t ∈ FS.{u}) (ht0 : t ≠ ∅)
-    (hφ : ∀ v ∈ FS.{u}, apply φ' v = apply φ (exch k v))
-    (hψ : ∀ v ∈ FS.{u}, apply ψ' v = apply ψ (exch k v)) (h : HLe s φ t ψ) :
+private theorem exch_le {k s t φ ψ φ' ψ' : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) (hs : s ∈ natSeqs)
+    (ht : t ∈ natSeqs.{u}) (ht0 : t ≠ ∅)
+    (hφ : ∀ v ∈ natSeqs.{u}, apply φ' v = apply φ (exch k v))
+    (hψ : ∀ v ∈ natSeqs.{u}, apply ψ' v = apply ψ (exch k v)) (h : HLe s φ t ψ) :
     HLe (exch k s) φ' (exch k t) ψ' := by
   refine ⟨exch_mono h.1, fun v hv ↦ ?_, fun v hv j hj h1 h2 ↦ ?_⟩
   · rw [hφ v hv, hψ v hv]
@@ -482,13 +482,14 @@ variable [TransitiveModel N] {C e : ZFSet.{u}}
 
 /-- The graph of the exchange. -/
 private theorem exists_graph {k : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) : ∃ S ∈ N, ∀ s t,
-    ZFSet.pair s t ∈ S ↔ s ∈ FS.{u} ∧ t = Hechler.exch k s := by
-  have hFS := FS_mem (N := N)
+    ZFSet.pair s t ∈ S ↔ s ∈ natSeqs.{u} ∧ t = Hechler.exch k s := by
+  have hFS := natSeqs_mem (V := N)
   have hkN := TransitiveModel.trans (omega_mem (M := N)) hk
-  refine ⟨ZFSet.sep (fun z ↦ ∃ s ∈ FS.{u}, ∃ t ∈ FS.{u}, z = ZFSet.pair s t ∧
+  refine ⟨ZFSet.sep (fun z ↦ ∃ s ∈ natSeqs.{u}, ∃ t ∈ natSeqs.{u}, z = ZFSet.pair s t ∧
     ∀ n ∈ ZFSet.omega.{u}, ∀ x ∈ ZFSet.omega.{u}, ZFSet.pair n x ∈ t ↔
       ((n ≠ ∅ ∧ ZFSet.pair n x ∈ s) ∨ (n = ∅ ∧ ∃ y ∈ ZFSet.omega.{u}, Exch k x y ∧
-        ZFSet.pair ∅ y ∈ s))) (ZFSet.prod FS FS), ?_, fun s t ↦ ZFSet.mem_sep.trans ⟨?_, ?_⟩⟩
+        ZFSet.pair ∅ y ∈ s))) (ZFSet.prod natSeqs natSeqs), ?_,
+          fun s t ↦ ZFSet.mem_sep.trans ⟨?_, ?_⟩⟩
   · unfold Exch
     exact sep_mem_of_definable (by zfdef) (prod_mem hFS hFS)
   · rintro ⟨-, s', hs, t', ht, h, h'⟩
@@ -506,74 +507,75 @@ private theorem exists_graph {k : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) : ∃ 
 /-- Exchange of first values links the forcing with itself. -/
 private theorem exists_exchange (h : IsCodedCopy N O C R e) (hO : O ∈ N) (he : e ∈ N)
     {k : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) : ∃ L ∈ N, IsLink O R R L ∧
-      (∀ ξ ξ', ZFSet.pair ξ ξ' ∈ L → ∃ s ∈ FS.{u}, s ≠ ∅ ∧ ∃ φ ∈ funsIn N FS.{u} ZFSet.omega.{u},
-        ∃ φ' ∈ funsIn N FS.{u} ZFSet.omega.{u}, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e ∧
+      (∀ ξ ξ', ZFSet.pair ξ ξ' ∈ L → ∃ s ∈ natSeqs, s ≠ ∅ ∧ ∃ φ ∈ funsIn N natSeqs ZFSet.omega.{u},
+        ∃ φ' ∈ funsIn N natSeqs.{u} ZFSet.omega.{u}, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e ∧
           ZFSet.pair ξ' (ZFSet.pair (Hechler.exch k s) φ') ∈ e) ∧
-      ∀ ξ ∈ O, ∀ s ∈ FS.{u}, s ≠ ∅ → ∀ φ ∈ funsIn N FS.{u} ZFSet.omega.{u},
+      ∀ ξ ∈ O, ∀ s ∈ natSeqs.{u}, s ≠ ∅ → ∀ φ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u},
         ZFSet.pair ξ (ZFSet.pair s φ) ∈ e → ∃ ξ', ZFSet.pair ξ ξ' ∈ L := by
   obtain ⟨S, hS, hSm⟩ := exists_graph (N := N) hk
-  have hFS := FS_mem (N := N)
+  have hFS := natSeqs_mem (V := N)
   have hW := omega_mem (M := N)
-  obtain ⟨F, hFd⟩ : ∃ F, F = funsIn N FS.{u} ZFSet.omega.{u} := ⟨_, rfl⟩
+  obtain ⟨F, hFd⟩ : ∃ F, F = funsIn N natSeqs.{u} ZFSet.omega.{u} := ⟨_, rfl⟩
   have hFM : F ∈ N := hFd ▸ funsIn_mem hFS hW
-  have hF {φ : ZFSet.{u}} : φ ∈ F ↔ φ ∈ N ∧ ZFSet.IsFunc FS ZFSet.omega φ :=
+  have hF {φ : ZFSet.{u}} : φ ∈ F ↔ φ ∈ N ∧ ZFSet.IsFunc natSeqs ZFSet.omega φ :=
     hFd ▸ mem_funsIn (M := N) (f := φ) hFS hW
-  let T (s t φ φ' : ZFSet.{u}) := s ≠ ∅ ∧ ZFSet.pair s t ∈ S ∧ ∀ u ∈ FS.{u}, ∀ v ∈ FS.{u},
+  let T (s t φ φ' : ZFSet.{u}) := s ≠ ∅ ∧ ZFSet.pair s t ∈ S ∧ ∀ u ∈ natSeqs.{u}, ∀ v ∈ natSeqs.{u},
     ZFSet.pair u v ∈ S → ∀ a ∈ ZFSet.omega.{u}, ZFSet.pair u a ∈ φ' ↔ ZFSet.pair v a ∈ φ
-  let L := ZFSet.sep (fun z ↦ ∃ ξ ∈ O, ∃ ξ' ∈ O, z = ZFSet.pair ξ ξ' ∧ ∃ s ∈ FS.{u},
-    ∃ t ∈ FS.{u}, ∃ φ ∈ F, ∃ φ' ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e ∧
+  let L := ZFSet.sep (fun z ↦ ∃ ξ ∈ O, ∃ ξ' ∈ O, z = ZFSet.pair ξ ξ' ∧ ∃ s ∈ natSeqs.{u},
+    ∃ t ∈ natSeqs.{u}, ∃ φ ∈ F, ∃ φ' ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e ∧
       ZFSet.pair ξ' (ZFSet.pair t φ') ∈ e ∧ T s t φ φ') (ZFSet.prod O O)
   have hL : L ∈ N := sep_mem_of_definable (by zfdef) (prod_mem hO hO)
-  have hLm {ξ ξ' : ZFSet.{u}} : ZFSet.pair ξ ξ' ∈ L ↔ ξ ∈ O ∧ ξ' ∈ O ∧ ∃ s ∈ FS.{u},
+  have hLm {ξ ξ' : ZFSet.{u}} : ZFSet.pair ξ ξ' ∈ L ↔ ξ ∈ O ∧ ξ' ∈ O ∧ ∃ s ∈ natSeqs.{u},
       s ≠ ∅ ∧ ∃ φ ∈ F, ∃ φ' ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e ∧
         ZFSet.pair ξ' (ZFSet.pair (Hechler.exch k s) φ') ∈ e ∧
-          ∀ v ∈ FS.{u}, apply φ' v = apply φ (Hechler.exch k v) := by
+          ∀ v ∈ natSeqs.{u}, apply φ' v = apply φ (Hechler.exch k v) := by
     refine ZFSet.mem_sep.trans ⟨?_, ?_⟩
     · rintro ⟨-, _, h1, _, h2, hp, s, hs, t, ht, φ, hφ, φ', hφ', hc, hc', hs0, hst, hT⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
       obtain rfl := ((hSm _ _).mp hst).2
       refine ⟨h1, h2, s, hs, hs0, φ, hφ, φ', hφ', hc, hc', fun v hv ↦ ?_⟩
       have hv' := exch_mem hk hv
-      exact ((mem_iff_apply (hF.mp hφ').2 hv).mp ((hT v hv _ hv' ((hSm _ _).mpr ⟨hv, rfl⟩) _
-        (apply_mem_codomain (hF.mp hφ).2 hv')).mpr ((mem_iff_apply (hF.mp hφ).2 hv').mpr
+      exact ((pair_mem_iff_eq_apply (hF.mp hφ').2 hv).mp ((hT v hv _ hv' ((hSm _ _).mpr ⟨hv, rfl⟩) _
+        (apply_mem_codomain (hF.mp hφ).2 hv')).mpr ((pair_mem_iff_eq_apply (hF.mp hφ).2 hv').mpr
           rfl))).symm
     · rintro ⟨h1, h2, s, hs, hs0, φ, hφ, φ', hφ', hc, hc', hT⟩
       refine ⟨ZFSet.pair_mem_prod.mpr ⟨h1, h2⟩, ξ, h1, ξ', h2, rfl, s, hs, _, exch_mem hk hs, φ,
         hφ, φ', hφ', hc, hc', hs0, (hSm _ _).mpr ⟨hs, rfl⟩, fun v hv w hw hvw a ha ↦ ?_⟩
       obtain rfl := ((hSm _ _).mp hvw).2
-      rw [mem_iff_apply (hF.mp hφ').2 hv, mem_iff_apply (hF.mp hφ).2 hw, hT v hv]
+      rw [pair_mem_iff_eq_apply (hF.mp hφ').2 hv, pair_mem_iff_eq_apply (hF.mp hφ).2 hw, hT v hv]
   have hsymm {ξ ξ' : ZFSet.{u}} (hl : ZFSet.pair ξ ξ' ∈ L) : ZFSet.pair ξ' ξ ∈ L := by
     obtain ⟨h1, h2, s, hs, hs0, φ, hφ, φ', hφ', hc, hc', hT⟩ := hLm.mp hl
     refine hLm.mpr ⟨h2, h1, _, exch_mem hk hs, exch_ne hk hs hs0, φ', hφ', φ, hφ, hc', ?_,
       fun v hv ↦ ?_⟩
     · rwa [exch_exch hk hs]
     · rw [hT _ (exch_mem hk hv), exch_exch hk hv]
-  have hpart {ξ s φ : ZFSet.{u}} (hξ : ξ ∈ O) (hs : s ∈ FS.{u}) (hs0 : s ≠ ∅) (hφ : φ ∈ F)
+  have hpart {ξ s φ : ZFSet.{u}} (hξ : ξ ∈ O) (hs : s ∈ natSeqs.{u}) (hs0 : s ≠ ∅) (hφ : φ ∈ F)
       (hc : ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) : ∃ ξ', ZFSet.pair ξ ξ' ∈ L := by
     have hφN := (hF.mp hφ).1
-    have hφ' : ZFSet.sep (fun z ↦ ∃ u ∈ FS.{u}, ∃ a ∈ ZFSet.omega.{u}, z = ZFSet.pair u a ∧
-        ∃ v ∈ FS.{u}, ZFSet.pair u v ∈ S ∧ ZFSet.pair v a ∈ φ) (ZFSet.prod FS ZFSet.omega) ∈ N :=
+    have hφ' : ZFSet.sep (fun z ↦ ∃ u ∈ natSeqs.{u}, ∃ a ∈ ZFSet.omega.{u}, z = ZFSet.pair u a ∧
+        ∃ v ∈ natSeqs.{u}, ZFSet.pair u v ∈ S ∧ ZFSet.pair v a ∈ φ)
+          (ZFSet.prod natSeqs ZFSet.omega) ∈ N :=
       sep_mem_of_definable (by zfdef) (prod_mem hFS hW)
     revert hφ'
     generalize hφd : ZFSet.sep _ _ = φ'
     intro hφ'
-    have hm {u a : ZFSet.{u}} : ZFSet.pair u a ∈ φ' ↔ u ∈ FS.{u} ∧ a = apply φ (exch k u) := by
+    have hm {u a : ZFSet.{u}} : ZFSet.pair u a ∈ φ' ↔ u ∈ natSeqs.{u} ∧ a = apply φ (exch k u) := by
       rw [← hφd]
       refine ZFSet.mem_sep.trans ⟨?_, ?_⟩
       · rintro ⟨-, _, hu, _, ha, hp, v, hv, huv, hva⟩
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
         obtain rfl := ((hSm _ _).mp huv).2
-        exact ⟨hu, (mem_iff_apply (hF.mp hφ).2 hv).mp hva⟩
+        exact ⟨hu, (pair_mem_iff_eq_apply (hF.mp hφ).2 hv).mp hva⟩
       · rintro ⟨hu, rfl⟩
         have hv := exch_mem hk hu
         have ha := apply_mem_codomain (hF.mp hφ).2 hv
         exact ⟨ZFSet.pair_mem_prod.mpr ⟨hu, ha⟩, u, hu, _, ha, rfl, _, hv,
-          (hSm _ _).mpr ⟨hu, rfl⟩, (mem_iff_apply (hF.mp hφ).2 hv).mpr rfl⟩
+          (hSm _ _).mpr ⟨hu, rfl⟩, (pair_mem_iff_eq_apply (hF.mp hφ).2 hv).mpr rfl⟩
     have hφF : φ' ∈ F := hF.mpr ⟨hφ', hφd ▸ ZFSet.sep_subset, fun u hu ↦
       ⟨_, hm.mpr ⟨hu, rfl⟩, fun y hy ↦ (hm.mp hy).2⟩⟩
     obtain ⟨ξ', hξ', hc'⟩ := h.surj _ (exch_mem hk hs) φ' (hFd ▸ hφF)
     exact ⟨ξ', hLm.mpr ⟨hξ, hξ', s, hs, hs0, φ, hφ, φ', hφF, hc, hc', fun v hv ↦
-      ((mem_iff_apply (hF.mp hφF).2 hv).mp (hm.mpr ⟨hv, rfl⟩)).symm⟩⟩
+      ((pair_mem_iff_eq_apply (hF.mp hφF).2 hv).mp (hm.mpr ⟨hv, rfl⟩)).symm⟩⟩
   have hdense (ξ : ZFSet.{u}) (hξ : ξ ∈ O) :
       ∃ η η', ZFSet.pair η ξ ∈ R ∧ ZFSet.pair η η' ∈ L := by
     obtain ⟨s, hs, φ, hφ, hc⟩ := h.total ξ hξ
@@ -617,7 +619,7 @@ private theorem exists_exchange (h : IsCodedCopy N O C R e) (hO : O ∈ N) (he :
 /-- The finite sequence with the only value `∅`. -/
 noncomputable abbrev zeroSeq : ZFSet.{u} := snoc ∅ ∅
 
-private theorem zeroSeq_sub {s k : ZFSet.{u}} (hs : s ∈ FS.{u}) (hk : ZFSet.pair ∅ k ∈ s) :
+private theorem zeroSeq_sub {s k : ZFSet.{u}} (hs : s ∈ natSeqs.{u}) (hk : ZFSet.pair ∅ k ∈ s) :
     zeroSeq ⊆ s ↔ k = ∅ := by
   have hd : dom (∅ : ZFSet.{u}) = ∅ := (ZFSet.eq_empty _).mpr fun x hx ↦ by
     obtain ⟨y, hy⟩ := mem_dom.mp hx
@@ -640,8 +642,8 @@ theorem exists_exchanged (h : IsCodedCopy N O C R e) (hO : O ∈ N) (hR : R ∈ 
       ∀ V : Set ZFSet.{u}, TransitiveModel V → N ⊆ V → (g ∈ V ↔ g' ∈ V) := by
   by_cases hb : n ∈ g ↔ b
   · exact ⟨g, hg, hb, fun _ _ _ ↦ Iff.rfl⟩
-  have hz : zeroSeq.{u} ∈ FS.{u} := snoc_mem_finSeqs empty_mem_finSeqs_omega ZFSet.omega_zero
-  have hval {s : ZFSet.{u}} (hs : s ∈ FS.{u}) (hs0 : s ≠ ∅) :
+  have hz : zeroSeq.{u} ∈ natSeqs.{u} := snoc_mem_finSeqs empty_mem_finSeqs_omega ZFSet.omega_zero
+  have hval {s : ZFSet.{u}} (hs : s ∈ natSeqs.{u}) (hs0 : s ≠ ∅) :
       ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair ∅ k ∈ s := by
     have hd : (∅ : ZFSet.{u}) ∈ dom s := by
       rcases (isOrdinal_omega.mem ZFSet.omega_zero).mem_trichotomous
@@ -649,13 +651,13 @@ theorem exists_exchanged (h : IsCodedCopy N O C R e) (hO : O ∈ N) (hR : R ∈ 
       exacts [h, (dom_ne hs hs0 h.symm).elim, (ZFSet.notMem_empty _ h).elim]
     obtain ⟨k, hk, -⟩ := (finSeqs_isFunc_dom hs).2 _ hd
     exact ⟨k, (ZFSet.pair_mem_prod.mp ((finSeqs_isFunc_dom hs).1 hk)).2, hk⟩
-  have hpos {ξ s φ k : ZFSet.{u}} (hξ : ξ ∈ O) (hs : s ∈ FS.{u})
-      (hφ : φ ∈ funsIn N FS.{u} ZFSet.omega.{u}) (hc : ZFSet.pair ξ (ZFSet.pair s φ) ∈ e)
+  have hpos {ξ s φ k : ZFSet.{u}} (hξ : ξ ∈ O) (hs : s ∈ natSeqs.{u})
+      (hφ : φ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u}) (hc : ZFSet.pair ξ (ZFSet.pair s φ) ∈ e)
       (hk : ZFSet.pair ∅ k ∈ s) : ZFSet.pair ξ n ∈ R ↔ k = ∅ :=
     (h.stem hξ hs hφ hc hz hn hnC).trans (zeroSeq_sub hs hk)
   -- membership of `n` is decided by any element with a nonempty first coordinate
   have hdec {g : ZFSet.{u}} (hg : IsGenericSet N O R g) {ξ s φ k : ZFSet.{u}} (hξg : ξ ∈ g)
-      (hs : s ∈ FS.{u}) (hφ : φ ∈ funsIn N FS.{u} ZFSet.omega.{u})
+      (hs : s ∈ natSeqs.{u}) (hφ : φ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u})
       (hc : ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) (hk : ZFSet.pair ∅ k ∈ s) : n ∈ g ↔ k = ∅ := by
     have hξ := hg.sub hξg
     refine ⟨fun hng ↦ ?_, fun hk0 ↦ hg.up ξ hξg n ((hpos hξ hs hφ hc hk).mpr hk0)⟩
@@ -664,8 +666,8 @@ theorem exists_exchanged (h : IsCodedCopy N O C R e) (hO : O ∈ N) (hR : R ∈ 
     obtain ⟨t, ht, ψ, hψ, hd⟩ := h.total ζ hζ'
     have hst := ((h.le_iff ζ hζ' ξ hξ t ht s hs ψ hψ φ hφ hd hc).mp h1).1
     exact (hpos hζ' ht hψ hd (hst hk)).mp h2
-  obtain ⟨ξ, hξ, s, hs, hs0, φ, hφ, hc⟩ : ∃ ξ ∈ g, ∃ s ∈ FS.{u}, s ≠ ∅ ∧
-      ∃ φ ∈ funsIn N FS.{u} ZFSet.omega.{u}, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e := by
+  obtain ⟨ξ, hξ, s, hs, hs0, φ, hφ, hc⟩ : ∃ ξ ∈ g, ∃ s ∈ natSeqs.{u}, s ≠ ∅ ∧
+      ∃ φ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u}, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e := by
     obtain ⟨L, hL, hl, hls, -⟩ := exists_exchange h hO he ZFSet.omega_zero
     have hD : ZFSet.sep (fun ξ ↦ ∃ ξ' ∈ O, ZFSet.pair ξ ξ' ∈ L) O ∈ N :=
       sep_mem_of_definable (by zfdef) hO

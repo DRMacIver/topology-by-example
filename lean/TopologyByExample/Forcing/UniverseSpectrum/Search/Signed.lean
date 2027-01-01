@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.UniverseSpectrum.Search.Additional
 public import TopologyByExample.Forcing.Cohen.Homogeneity
 import TopologyByExample.Forcing.CanjarNodes.Tree
 import TopologyByExample.Forcing.Cohen.Power
-import TopologyByExample.Forcing.Examples.LargeMAModel
+import TopologyByExample.Forcing.MartinAxiom.LargeContinuum
 import TopologyByExample.Forcing.Iteration.FiniteSupport
 import TopologyByExample.Forcing.PaddedMartin.Book
 import TopologyByExample.Forcing.PaddedMartin.Power

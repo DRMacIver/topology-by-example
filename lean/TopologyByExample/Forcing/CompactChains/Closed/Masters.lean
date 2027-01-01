@@ -111,7 +111,7 @@ theorem exists_total (hc : IsCountablyClosedIn V Q) (hT : IsChain V θ T)
   obtain ⟨W, hW, hw, -, -, hl, ht, hh⟩ := run hA hpA (sUnion_mem hTV) (union_countable hT)
     (ZFSet.mem_sUnion.mpr ⟨J, hJ, hpT J hJ⟩) (definable_le Q) hd
     (fun _ h ↦ .refl (ZFSet.sep_subset h)) (fun h h' ↦ h.trans h') hs
-  obtain ⟨q, hq, hqp, hqw⟩ := ((isCountablyClosedIn_iff_isSigmaClosed _).mp hc).chain_bound
+  obtain ⟨q, hq, hqp, hqw⟩ := hc.chain_bound
     hp hW hw hl ht
   refine ⟨q, ZFSet.mem_sep.mpr ⟨hq, fun K hK D hD hs hd ↦ ?_⟩, hqp⟩
   obtain ⟨r, hr, hm⟩ := hh D (ZFSet.mem_sUnion.mpr ⟨K, hK, hD⟩)

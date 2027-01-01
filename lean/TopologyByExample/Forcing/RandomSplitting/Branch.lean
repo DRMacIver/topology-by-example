@@ -165,7 +165,7 @@ theorem newBranch_strongIn (hG : IsGeneric (B.poset B.index_top) G)
   have hf'm {δ ρ : ZFSet.{u}} : ZFSet.pair δ ρ ∈ ZFSet.pairSep (fun δ ρ ↦ ZFSet.pair δ ρ ∈ f) T D ↔
       δ ∈ T ∧ ρ ∈ D ∧ ZFSet.pair δ ρ ∈ f := pair_mem_pairSep
   obtain ⟨Y, hY, hTY⟩ := exists_ground_table_prod hG hα' hD
-    (pairSep_mem (P := fun δ ρ ↦ ZFSet.pair δ ρ ∈ f) (by tvdef) hT hDN)
+    (pairSep_mem (P := fun δ ρ ↦ ZFSet.pair δ ρ ∈ f) (by zfdef) hT hDN)
   have hYm := (hTY (fsDomain M.carrier α)).mono
   have hYi {δ ρ : ZFSet.{u}} (hδ : δ ∈ aleph1In M.carrier) (hρ : ρ ∈ D) :
       (δ ∈ T ∧ ZFSet.pair δ ρ ∈ f) ↔ ∃ q ∈ B.res G α, ZFSet.pair q (ZFSet.pair δ ρ) ∈ Y := by
@@ -178,7 +178,7 @@ theorem newBranch_strongIn (hG : IsGeneric (B.poset B.index_top) G)
         p ∈ fsDomain M.carrier α ∧ δ ∈ aleph1In M.carrier ∧ ∃ ρ ∈ D,
           ZFSet.pair p (ZFSet.pair δ ρ) ∈ Y := pair_mem_pairSep
   obtain ⟨ζ, hζ, F, hF, T', hT', hT'T, hT's, hT'r⟩ := exists_ready hG hi he hd hc hα' hiM hif h0 hii
-    hT hTs (pairSep_mem (P := fun p δ ↦ ∃ ρ ∈ D, ZFSet.pair p (ZFSet.pair δ ρ) ∈ Y) (by tvdef) hDm
+    hT hTs (pairSep_mem (P := fun p δ ↦ ∃ ρ ∈ D, ZFSet.pair p (ZFSet.pair δ ρ) ∈ Y) (by zfdef) hDm
       hO) (fun δ hδ ↦ by
         obtain ⟨h2, ρ, hρ, h3⟩ := mem_supp.mp (hT₀S (ZFSet.mem_inter.mp hδ).1)
         obtain ⟨p, hp, h4⟩ := (hYi (h1 ▸ h2) hρ).mp ⟨hδ, h3⟩
@@ -201,9 +201,9 @@ theorem newBranch_strongIn (hG : IsGeneric (B.poset B.index_top) G)
           ZFSet.pair k ρ ∈ U ∧ ZFSet.pair p (ZFSet.pair δ ρ) ∈ Y := pair_mem_pairSep
   refine works_of_ready hG hi he hd hc hα hl hC hdata hiM hif hii hv
     (pairSep_mem (P := fun p δ ↦ β ∈ δ ∧ ∃ ρ ∈ D, ZFSet.pair k ρ ∈ U ∧
-      ZFSet.pair p (ZFSet.pair δ ρ) ∈ Y) (by tvdef) hDm hO) (fun p hp q hq δ hqp h2 ↦ ?_)
-    (fun δ hδ q hq h2 ↦ ?_) hζ hF (sep_mem_of_definable (P := fun δ ↦ β ∈ δ) (by tvdef)
-      (sep_mem_of_definable (by tvdef) hT')) ((hcell k hk hkρ).above hβ) fun δ hδ ↦ ?_
+      ZFSet.pair p (ZFSet.pair δ ρ) ∈ Y) (by zfdef) hDm hO) (fun p hp q hq δ hqp h2 ↦ ?_)
+    (fun δ hδ q hq h2 ↦ ?_) hζ hF (sep_mem_of_definable (P := fun δ ↦ β ∈ δ) (by zfdef)
+      (sep_mem_of_definable (by zfdef) hT')) ((hcell k hk hkρ).above hβ) fun δ hδ ↦ ?_
   · obtain ⟨-, h3, h4, ρ, hρ, h5, h6⟩ := hEk.mp h2
     exact hEk.mpr ⟨hq, h3, h4, ρ, hρ, h5, hYm p hp q hq _ hqp h6⟩
   · obtain ⟨-, -, h4, ρ, hρ, h5, h6⟩ := hEk.mp h2
@@ -233,7 +233,7 @@ theorem limit_strongIn (hG : IsGeneric (B.poset B.index_top) G) (hα : α ∈ al
   have hDN := hN hD
   have h1 := aleph1_st hG hα'
   obtain ⟨ξ, hξ, hζξ, hs⟩ := exists_reflect hG hα hl hζ hiM hif hii
-    (Φ := fun p γ ↦ ∃ ρ ∈ D, ZFSet.pair p (ZFSet.pair γ ρ) ∈ E) (by tvdef)
+    (Φ := fun p γ ↦ ∃ ρ ∈ D, ZFSet.pair p (ZFSet.pair γ ρ) ∈ E) (by zfdef)
     (supp_mem aleph1In_mem hDN hf) hst fun γ hγ ↦ by
       obtain ⟨h2, ρ, hρ, h3⟩ := mem_supp.mp hγ
       obtain ⟨p, hp, h4⟩ := ((hT ∅).mem_iff _ (ZFSet.pair_mem_prod.mpr ⟨h1 ▸ h2, hρ⟩)).mp h3

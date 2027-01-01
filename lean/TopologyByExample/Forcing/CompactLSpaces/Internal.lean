@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
 public import TopologyByExample.Forcing.SplittingCompacta.Bridge
 public import TopologyByExample.Theorems.CompactLSpaces.Principle
+import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.Principles.Sentences
 

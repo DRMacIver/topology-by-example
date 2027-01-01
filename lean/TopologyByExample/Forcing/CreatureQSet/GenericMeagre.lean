@@ -120,7 +120,7 @@ theorem exists_contains (hJ : IsInjection (ZFSet.prod ZFSet.omega ZFSet.omega) Z
     split
     · exact apply_mem_codomain hsf (zfNat_mem_iff.mpr ‹_›)
     · split
-      exacts [zfNat_one_mem_two, empty_mem_zfNat_two]
+      exacts [zfNat_one_mem_two, zero_mem_two]
   have ht {c : ℕ} {a} : ZFSet.pair (zfNat c) a ∈ t ↔ c < L ∧ a = v c := by
     constructor
     · intro h

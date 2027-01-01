@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -9,7 +9,7 @@ public import TopologyByExample.Forcing.FilledTowers.Orbit.Codes
 public import TopologyByExample.Forcing.HechlerQSet.Separate
 import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 import TopologyByExample.Forcing.Definability.Choice
-import TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Countably many colours for the factors
@@ -20,6 +20,8 @@ other labels in the list. This number can be used as a tag in a finite
 colour.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+The use of the shared forcing lemmas was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -45,7 +47,7 @@ theorem avoid_finite {α : Type*} {f : ZFSet.{u} → Prop} (hf : Often f)
   | @insert a Z ha hf' ih =>
     obtain ⟨n, hn, hb⟩ := not_often (hr a (.inl rfl))
     intro m hm
-    obtain ⟨k, hk, hmk, hfk, h⟩ := ih (fun a h ↦ hr a (.inr h)) _ (omega_union hm hn)
+    obtain ⟨k, hk, hmk, hfk, h⟩ := ih (fun a h ↦ hr a (.inr h)) _ (union_mem_omega hm hn)
     refine ⟨k, hk, mem_of_subset_of_mem hm hk (fun _ h ↦ ZFSet.mem_union.mpr (.inl h)) hmk,
       hfk, fun b hb' e ↦ ?_⟩
     rcases hb' with rfl | h'
@@ -75,7 +77,7 @@ theorem exists_labels (ho : O ∈ V) (hc : C ∈ V) (hr : R ∈ V) (hi : HasInje
         fun _ h ↦ by rw [ZFSet.mem_sep, and_iff_right h]⟩
   obtain ⟨e, he', hif, hii⟩ := hasInjectionIn_trans (ran_mem hY) hc ho
     (hasInjectionIn_ran_of_func hc hY hy) hi
-  have hm {g} (hg : g ∈ C) : apply Y g ∈ ran Y := mem_ran.mpr ⟨_, pair_apply hy hg⟩
+  have hm {g} (hg : g ∈ C) : apply Y g ∈ ran Y := apply_mem_ran_of_isFunc hy hg
   obtain ⟨L, hL, _, hl⟩ := exists_selector_of_definable hc ho
     (P := fun g n ↦ n = apply e (apply Y g)) (by zfdef)
     fun _ hg ↦ ⟨_, apply_mem_codomain hif (hm hg), rfl⟩
@@ -85,7 +87,8 @@ theorem exists_labels (ho : O ∈ V) (hc : C ∈ V) (hr : R ∈ V) (hi : HasInje
   constructor
   · intro h'
     have heq : apply Y g = apply Y h := hii _ (hm hg) _ (hm hh) _
-      (apply_mem_codomain hif (hm hg)) (pair_apply hif (hm hg)) (h'.symm ▸ pair_apply hif (hm hh))
+      (apply_mem_codomain hif (hm hg)) (pair_apply_mem_of_isFunc hif (hm hg))
+      (h'.symm ▸ pair_apply_mem_of_isFunc hif (hm hh))
     exact (he g hg h hh).mp (heq.symm ▸ (he h hh h hh).mpr (hb.together _ _))
   intro h'
   have dir {a b} (ha : a ∈ C) (hb' : b ∈ C) (h : Together O C R a b) :

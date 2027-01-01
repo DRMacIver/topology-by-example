@@ -6,6 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Resolved.TightModel.HereditarySyntax
+public import TopologyByExample.Forcing.Proper.Definition
+public import TopologyByExample.Forcing.Proper.GenericSubmodelIso
 
 /-!
 # Master conditions in a uniform specification

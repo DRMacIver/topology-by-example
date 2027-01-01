@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
 module
+public import TopologyByExample.Forcing.Combinatorics.InfiniteSets
 public import TopologyByExample.Forcing.SouslinFree.Countable.PairRows
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
 import TopologyByExample.Forcing.ProperPreservation.Decided
@@ -207,7 +208,7 @@ theorem not_separatesSteps {o S T F W : ZFSet.{u}} (hpN : p ∈ N) (hp : IsCodin
     · rintro ⟨hm, ⟨rfl, h⟩ | ⟨rfl, h⟩⟩
       · exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hm, zfNat_one_mem_two⟩, m, hm,
           .inl ⟨rfl, h⟩⟩
-      · exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hm, empty_mem_zfNat_two⟩, m, hm,
+      · exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hm, zero_mem_two⟩, m, hm,
           .inr ⟨rfl, h⟩⟩
   have hxf : ZFSet.IsFunc ZFSet.omega (zfNat.{u} 2) x := by
     refine ⟨ZFSet.sep_subset, fun m hm ↦ ?_⟩
@@ -254,9 +255,9 @@ theorem not_separatesSteps {o S T F W : ZFSet.{u}} (hpN : p ∈ N) (hp : IsCodin
     · obtain ⟨i, hi, hmi⟩ := hp.exists_code hm zfNat_one_mem_two
       exact ⟨i, ZFSet.mem_sep.mpr ⟨hi, m, hm, .inr ⟨hmi, h⟩⟩,
         pair_mem_pairSep.mpr ⟨hm, hi, _, zfNat_one_mem_two, hmi⟩⟩
-    · obtain ⟨i, hi, hmi⟩ := hp.exists_code hm empty_mem_zfNat_two
+    · obtain ⟨i, hi, hmi⟩ := hp.exists_code hm zero_mem_two
       exact ⟨i, ZFSet.mem_sep.mpr ⟨hi, m, hm, .inl ⟨hmi, h⟩⟩,
-        pair_mem_pairSep.mpr ⟨hm, hi, _, empty_mem_zfNat_two, hmi⟩⟩⟩
+        pair_mem_pairSep.mpr ⟨hm, hi, _, zero_mem_two, hmi⟩⟩⟩
   obtain ⟨hi, m, hm, hmi⟩ := ZFSet.mem_sep.mp hiD
   obtain ⟨m', -, hmi'⟩ := (hBi i hi).mp hiB
   rcases hmi with ⟨hmi, h⟩ | ⟨hmi, h⟩ <;> rcases hmi' with ⟨hmi', h'⟩ | ⟨hmi', h'⟩ <;>

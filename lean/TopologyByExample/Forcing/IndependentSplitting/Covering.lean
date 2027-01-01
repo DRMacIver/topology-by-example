@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Combinatorics.Club
 public import TopologyByExample.Forcing.IndependentSplitting.Internal
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 
@@ -78,13 +79,13 @@ theorem definable_covIn (he : e ∈ M) (hh : h ∈ M) :
     Definable3 M (fun F T β ↦ CovIn M (aleph1In M) e h F T β) := by
   have hF := finSubsetsIn_mem (aleph1In_mem (M := M))
   unfold CovIn Certifies HitsAt
-  tvdef
+  zfdef
 
 theorem definable_works (he : e ∈ M) (hh : h ∈ M) : Definable2 M (Works M e h) := by
   have hF := finSubsetsIn_mem (aleph1In_mem (M := M))
   have hc := definable_covIn he hh
   unfold Works
-  tvdef [hc]
+  zfdef [hc]
 
 variable {O F T β : ZFSet.{u}}
 
@@ -151,12 +152,12 @@ theorem StationaryCoveringIn.exists_tail (hc : StationaryCoveringIn M e h)
   have hcv := definable_covIn he hh
   have hSα {α : ZFSet.{u}} (hα : α ∈ aleph1In M) : ZFSet.sep (fun δ ↦ α ∈ δ) S ∈ M := by
     have := trans hO hα
-    exact sep_mem_of_definable (by tvdef) hSM
+    exact sep_mem_of_definable (by zfdef) hSM
   obtain ⟨G, hG, hs⟩ := hS.press_finite hSM (R := fun K γ ↦
     ∃ F ∈ finSubsetsIn M (aleph1In M), (∀ β ∈ aleph1In M, ∃ T ∈ finSubsetsIn M (aleph1In M),
       (∀ x ∈ T, x ∈ S ∧ γ ∈ x) ∧ CovIn M (aleph1In M) e h F T β) ∧
       ∃ G ∈ finSubsetsIn M (aleph1In M), (∀ x ∈ G, x ∈ S ∧ (x ∈ γ → x ∈ K)) ∧
-        ∀ η ∈ F, CovIn M (aleph1In M) e h F₀ G η) (by tvdef [hcv]) fun γ hγ ↦ by
+        ∀ η ∈ F, CovIn M (aleph1In M) e h F₀ G η) (by zfdef [hcv]) fun γ hγ ↦ by
       have hγ1 := hS.1 hγ
       obtain ⟨F, hF, hw⟩ := hc.exists_works hi (hSα hγ1) (hS.above hγ1)
       obtain ⟨G, hG, hGS, hGc⟩ := hw₀.exists_finite hi hF
@@ -218,11 +219,11 @@ theorem exists_often_of_cover {D V : ZFSet.{u}} (hD : D ∈ M) (hDω : D ⊆ ZFS
   obtain ⟨E, hE, hs⟩ := (isStationaryIn_aleph1 (M := M)).press_countable hO
     (I := finSubsetsIn M ZFSet.omega) (R := fun E β ↦ ∀ j ∈ D, ZFSet.pair j β ∈ V → j ∈ E) hFω
     (hasInjectionIn_finSubsetsIn hw hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
-      isCountableIn_omega) (by tvdef) fun β hβ ↦ by
+      isCountableIn_omega) (by zfdef) fun β hβ ↦ by
         obtain ⟨E, h1, h2⟩ := exists_mem_finSubsetsIn hw (hfin hβ) fun j hj ↦ hDω hj.1
         exact ⟨E, h1, fun j hj hp ↦ (h2 j).mpr ⟨hj, hp⟩⟩
   have hEM := trans hFω hE
-  obtain ⟨F, hF, hFw⟩ := hc _ (sep_mem_of_definable (by tvdef) hO) hs
+  obtain ⟨F, hF, hFw⟩ := hc _ (sep_mem_of_definable (by zfdef) hO) hs
   obtain ⟨j, hj, hjn⟩ := (hDi.sdiff (((finite_of_mem_finSubsetsIn hO hF).biUnion fun η hη ↦
     hfin (subset_of_mem_finSubsetsIn hO hF hη)).union (finite_of_mem_finSubsetsIn hw hE))).nonempty
   rcases hFw j hj with ⟨η, hη, hηW⟩ | ⟨γ, hγ, hh⟩

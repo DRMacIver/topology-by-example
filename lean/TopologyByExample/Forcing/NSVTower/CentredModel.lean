@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -24,6 +24,7 @@ import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 import TopologyByExample.Forcing.MartinAxiom.Hechler
 import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
 import TopologyByExample.Forcing.Preservation.PowerBounds
+import TopologyByExample.Forcing.Preservation.SmallPower
 
 /-!
 # A model with a Souslin tree and an NSV tower
@@ -35,6 +36,8 @@ and `2^ℵ₁` are `ℵ₂`. So ZFC does not refute the existence of such a towe
 
 This file was written by Gemini (Google's AI model), Codex (OpenAI's AI model) and Claude
 (Anthropic's AI model) working under the direction of David R. MacIver.
+The shared arguments for models with towers were written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -108,9 +111,10 @@ end
 
 section
 
-/-- There is a countable transitive model of `2^ℵ₁ = ℵ₂` with a binary Souslin tree and an
-increasing `ω₁`-tower whose posets `P(A, C)` for the clubs `C` are all `σ`-centred. -/
-theorem exists_ctm_sigmaCentredNSVTower : ∃ M : CTM.{u},
+/-- The two ccc forcings producing the tower have size at most `ℵ₂`, so we can retain the
+ground-model bound `2^ℵ₂ ≤ ℵ₃` as well as `2^ℵ₁ ≤ ℵ₂`. -/
+theorem exists_ctm_sigmaCentredNSVTower_with_power_bound : ∃ M : CTM.{u},
+    HasInjectionIn M.carrier (powersetIn M.carrier (aleph2In M.carrier)) (aleph3In M.carrier) ∧
     HasInjectionIn M.carrier (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier) ∧
       ExistsSigmaCentredNSVTowerIn M.carrier ∧ ExistsBinarySouslinTreeIn M.carrier := by
   obtain ⟨M₀, -, hGCH, hd⟩ := exists_ctm_constructible.{u}
@@ -128,6 +132,8 @@ theorem exists_ctm_sigmaCentredNSVTower : ∃ M : CTM.{u},
   have hs : M₀.carrier ⊆ M₁.carrier := subset_genericExtension P hG.one_mem
   have h1 : aleph1In M₁.carrier = aleph1In M₀.carrier := ccc_aleph1In_eq M₀ P hP hG
   have hp := (ccc_aleph2_poset_cardinal_bounds M₀ P hP hPi hGCH hG).2.1
+  have hp₂ := ccc_small_preserves_power_le_alephNat M₀ P hP hG (i := 2) (j := 3) hPi
+    (hGCH _ aleph2In_mem isCardinalIn_aleph2In (omega_subset_alephNatIn 2))
   obtain ⟨A, hA, hAt, hAe⟩ := exists_cohen_intersected_tower M₀ hB hBt hG
   have hc : cohenReal1 M₀ hG ∈ M₁.carrier := cohenReal1_mem M₀ hG
   -- the product of the posets for all clubs
@@ -137,8 +143,9 @@ theorem exists_ctm_sigmaCentredNSVTower : ∃ M : CTM.{u},
   let M₂ := M₁.extend Q hH
   have hs' : M₁.carrier ⊆ M₂.carrier := subset_genericExtension Q hH.one_mem
   have h1' : aleph1In M₂.carrier = aleph1In M₁.carrier := ccc_aleph1In_eq M₁ Q hQ hH
-  refine ⟨M₂, (ccc_aleph2_poset_pow1To2_of_pow1To2 M₁ Q hQ
-    (hasInjectionIn_nsvProdPoset_aleph2 hs hGCH (ccc_aleph2In_eq M₀ P hP hG) hB hc) hp hH).2,
+  have hQi := hasInjectionIn_nsvProdPoset_aleph2 hs hGCH (ccc_aleph2In_eq M₀ P hP hG) hB hc
+  refine ⟨M₂, ccc_small_preserves_power_le_alephNat M₁ Q hQ hH (i := 2) (j := 3) hQi hp₂,
+    (ccc_aleph2_poset_pow1To2_of_pow1To2 M₁ Q hQ hQi hp hH).2,
     ⟨A, hs' hA, hAt.mono hs' h1', fun C hC hCc ↦ ?_⟩, T, hs' (hs hT),
       nsvProdPoset_preserves_binarySouslinTree M₀ hB hBt hT hST hG hH⟩
   obtain ⟨C₁, hC₁, hC₁c, hC₁C⟩ := ccc_club_contains_ground_club M₁ Q hQ hH hC hCc
@@ -149,6 +156,14 @@ theorem exists_ctm_sigmaCentredNSVTower : ∃ M : CTM.{u},
     hXs F₀ F₁ ?_
   rw [← nsvPosetP_eq_of_aleph1_eq hs' h1' (hs hC₀)]
   exact nsvPosetP_anti hC (hs' (hs hC₀)) (fun _ h ↦ hC₁C (hC₀C h)) hF
+
+/-- There is a countable transitive model of `2^ℵ₁ = ℵ₂` with a binary Souslin tree and an
+increasing `ω₁`-tower whose posets `P(A, C)` for the clubs `C` are all `σ`-centred. -/
+theorem exists_ctm_sigmaCentredNSVTower : ∃ M : CTM.{u},
+    HasInjectionIn M.carrier (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier) ∧
+      ExistsSigmaCentredNSVTowerIn M.carrier ∧ ExistsBinarySouslinTreeIn M.carrier := by
+  obtain ⟨M, -, h⟩ := exists_ctm_sigmaCentredNSVTower_with_power_bound.{u}
+  exact ⟨M, h⟩
 
 /-- There is a countable transitive model of ZFC and `MA(σ-centred)` in which `2^ℵ₁ = 𝔠 = ℵ₂`, there
 is a binary Souslin tree, and there is an increasing `ω₁`-tower whose posets `P(A, C)` for the clubs

@@ -39,10 +39,6 @@ structure NoNewAleph1Sequences (M N : Set ZFSet.{u}) [TransitiveModel M] : Prop 
   subset : M ⊆ N
   mem : ∀ Z ∈ M, ∀ f ∈ N, ZFSet.IsFunc (aleph1In M) Z f → f ∈ M
 
-theorem pair_apply {a b f x : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hx : x ∈ a) :
-    ZFSet.pair x (apply f x) ∈ f :=
-  pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hx)
-
 /-- The graph of a function has at most as many elements as its domain. -/
 theorem graph_le {N : Set ZFSet.{u}} [TransitiveModel N] {a b f : ZFSet.{u}} (ha : a ∈ N)
     (hf : f ∈ N) (hfb : ZFSet.IsFunc a b f) : HasInjectionIn N f a := by

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Certificates.Sentence
 public import TopologyByExample.Forcing.NSVTower.Sentence
 public import TopologyByExample.Theorems.UniverseProperties.MartinTower
+import TopologyByExample.Forcing.Ambient.Ordinals
 import all TopologyByExample.Axioms.Independence.SigmaCentred
 import TopologyByExample.Forcing.Principles.Sentences
 
