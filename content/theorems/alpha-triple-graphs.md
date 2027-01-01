@@ -92,3 +92,6 @@ sequence of infinite members of $B^\perp$ there is a member of
 $B^\perp$ meeting infinitely many terms. Indeed, set $\mathcal G_f=B$.
 The size bound was used only for avoidance of initial segments,
 where this selection hypothesis suffices. $\blacksquare$
+
+For $\mathfrak b=\mathfrak d$ this works for the
+[hull of any family of size at most $\mathfrak b$](alpha-hitting-display-hull.md).

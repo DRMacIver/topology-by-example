@@ -80,3 +80,6 @@ the two universal implications. It gives
 together with [a countable counterexample](cohen-alpha-2-without-1-5.md)
 to $\alpha_2\Rightarrow\alpha_1$, since
 [$\alpha_1$ implies $\alpha_{1.5}$](alpha-1-implies-alpha-1-5.md).
+
+When $\mathfrak b=\mathfrak c$ there is an
+[exact hitting criterion](alpha-hitting-two.md) for this implication.

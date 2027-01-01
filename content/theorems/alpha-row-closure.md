@@ -56,3 +56,8 @@ suffices](alpha-triple-bounding.md) to prescribe the cofinite
 ideal with any two larger ideals in nested order.
 Under the [Cohen trace hypothesis](../axioms/cohen-row-traces.md)
 the same condition [fails to suffice even for a fixed $F_\sigma$ ideal](alpha-row-blocks-cohen.md).
+
+This closure can be [computed in one step](alpha-hitting-hull.md).
+When $\mathfrak b=\mathfrak c$, it leads to a
+[test on one array at a time](alpha-hitting-display.md)
+for a hitting condition on nonmeagre families.

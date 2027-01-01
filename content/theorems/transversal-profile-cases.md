@@ -23,3 +23,7 @@ The only rows absent from the first list are rows 2 and 3.
 shows that row 2 forces row 3. Indeed, the countable power of any
 space witnessing row 2 witnesses row 3. Thus row 3 alone or both
 may be added to the nine, giving the other two lists. $\blacksquare$
+
+The [same seven cardinal values](transversal-reading-matched.md)
+are compatible with each of the three counts. Even the case of
+ten profiles can occur at [two different values of the bounding number](alpha-hitting-models.md).

@@ -34,3 +34,6 @@ Thus $\aleph_1\le\mathfrak p$. Together with
 [$\mathfrak p\le\mathfrak b$](pseudo-intersection-number-le-bounding-number.md)
 and [$\mathfrak b\le\mathfrak c$](bounding-number-bounds.md) this gives
 the last hypothesis under [CH](../axioms/ch.md). $\blacksquare$
+
+One can [keep seven cardinal values fixed](transversal-reading-matched.md)
+while realising all three alternatives in different models.

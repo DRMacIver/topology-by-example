@@ -61,3 +61,6 @@ implies $\alpha_2$, we have $e_1\le e_2$. This determines
 
 The [three sets of profiles](transversal-profile-cases.md) are
 each realised under a [consistent hypothesis](transversal-spectrum-models.md).
+
+When $\mathfrak b=\mathfrak c$, having just nine profiles is
+[equivalent to a small hitting subfamily condition](alpha-hitting-nine.md).

@@ -37,3 +37,8 @@ For regular $\mathfrak c$ the second bound becomes
 $\mathfrak c\le\mathfrak d$, and
 [$\mathfrak d\le\mathfrak c$](bounding-dominating-splitting-numbers.md)
 always holds. $\blacksquare$
+
+The [bounds on earlier labels](alpha-scheduled-bounds.md)
+give these [cardinal equalities](alpha-scheduled-cardinals.md)
+and [universal optimal realisation](alpha-scheduled-realization.md)
+with $\mathfrak p<\mathfrak c$.

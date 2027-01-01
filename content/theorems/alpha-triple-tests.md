@@ -76,3 +76,8 @@ There is a [criterion in terms of partial functions](alpha-row-choices.md)
 in ZFC. It also applies to [overlapping arrays](alpha-row-overlaps.md).
 Under $\mathfrak b=\mathfrak c$ the extra requirement beyond nesting
 is [a closure condition on the first ideal](alpha-triple-bounding.md).
+
+For a [sufficient condition at the first gap](alpha-hitting-half.md)
+one need only consider nonmeagre families. In the other direction,
+[optimal realisation gives an example](alpha-scheduled-first-gap.md)
+of $\alpha_{1.5}$ without $\alpha_1$.

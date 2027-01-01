@@ -109,3 +109,7 @@ For full $B$ it follows from metrizability of the power. $\blacksquare$
 the cofinite ideal alone. The requirement that a display achieve all
 the compatible selections is discussed in the
 [necessary conditions for optimal realisation](alpha-triple-obstruction.md).
+
+For optimality at the given point alone,
+[another construction](alpha-scheduled-realization.md) works with
+$\mathfrak p<\mathfrak c$.

@@ -76,3 +76,6 @@ holding at the point, by the [five tests](alpha-triple-tests.md).
 This also gives the exact criterion for prescribing one triple
 and the profile together, since we may repeat the triple throughout
 the sequence. $\blacksquare$
+
+[The same local criterion](alpha-scheduled-criterion.md) follows
+from universal optimal realisation alone.

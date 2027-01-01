@@ -32,3 +32,6 @@ The [next-element graph space](../spaces/next-element-graphs/index.md)
 witnesses this gap assuming just $\mathfrak b=\aleph_1$. Its
 [disjoint rows](../spaces/next-element-graphs/alpha-1-5.md)
 rule out $\alpha_{1.5}$ directly.
+
+The same separation has a [countable example](alpha-hitting-example.md)
+with $\mathfrak b=\mathfrak c=\aleph_2$.

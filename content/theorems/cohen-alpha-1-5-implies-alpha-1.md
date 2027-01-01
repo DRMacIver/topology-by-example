@@ -29,3 +29,7 @@ set almost containing all rows. Intersect it with the union of the
 rows. The intersection still converges and is infinite because it
 almost contains the first row. This proves $\alpha_1$ at the point
 and hence the global implication. $\blacksquare$
+
+A [small hitting subfamily condition](alpha-hitting-half.md)
+gives the same pointwise implication. That condition
+[fails under the present hypotheses](alpha-hitting-pseudo-intersection.md).
