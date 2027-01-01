@@ -1,15 +1,15 @@
 ---
-name: 'Free countable subgroups from point-finite refinements'
+name: 'Free countable subgroups from compact point closures and meta-Lindelöfness'
 kind: general
 concerns:
-  properties: [local-path-homotopy, dim-at-most-one, countably-metacompact, meta-lindelof]
+  properties: [local-path-homotopy, dim-at-most-one, compact-point-closures, meta-lindelof]
 status: lean
-lean: TopologyByExample.isFreeGroup_countable_subgroup_of_countablyMetacompact
+lean: TopologyByExample.isFreeGroup_countable_subgroup_of_compactPoints
 ---
 ## Statement
 
-Suppose $X$ is [countably metacompact](../properties/countably-metacompact.md)
-and [meta-Lindelöf](../properties/meta-lindelof.md), with
+Suppose $X$ is [meta-Lindelöf](../properties/meta-lindelof.md), with
+[compact point closures](../properties/compact-point-closures.md),
 [dimension at most one](../properties/dim-at-most-one.md) and
 [local homotopy of parallel paths](../properties/local-path-homotopy.md).
 Every countable subgroup of every fundamental group of $X$ is free.

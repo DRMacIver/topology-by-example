@@ -90,13 +90,7 @@ private theorem order_limit (s : ∀ n, Stage (K n))
       (hc : x ∈ ⋂ n, (s n).W c) (hab : a < b) (hbc : b < c) : False :=
     (s c).front x a b c hab hbc (hbc.trans_le (hn.id_le c))
       (mem_iInter.mp ha c) (mem_iInter.mp hb c) (mem_iInter.mp hc c)
-  have hijl : ¬(i < j ∧ j < l) := fun h ↦ ord hi hj hl h.1 h.2
-  have hilj : ¬(i < l ∧ l < j) := fun h ↦ ord hi hl hj h.1 h.2
-  have hjil : ¬(j < i ∧ i < l) := fun h ↦ ord hj hi hl h.1 h.2
-  have hjli : ¬(j < l ∧ l < i) := fun h ↦ ord hj hl hi h.1 h.2
-  have hlij : ¬(l < i ∧ i < j) := fun h ↦ ord hl hi hj h.1 h.2
-  have hlji : ¬(l < j ∧ j < i) := fun h ↦ ord hl hj hi h.1 h.2
-  omega
+  exact order_two_of_sorted (W := fun i ↦ ⋂ n, (s n).W i) ord i j l hi hj hl
 
 /-- A countable point-finite open cover has an order-two shrinking relatively
 open on each set of an increasing sequence of compact sets with bounded cores.

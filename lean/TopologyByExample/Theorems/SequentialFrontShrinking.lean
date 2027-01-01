@@ -33,6 +33,19 @@ The middle index of a forbidden triple is strictly less than k. -/
 @[expose] def Front (W : ℕ → Set X) (k : ℕ) (x : X) : Prop :=
   ∀ i j l : ℕ, i < j → j < l → j < k → x ∈ W i → x ∈ W j → x ∉ W l
 
+/-- For a countable family it suffices to rule out triples in increasing order. -/
+theorem order_two_of_sorted {x : X}
+    (ord : ∀ {a b c : ℕ}, x ∈ W a → x ∈ W b → x ∈ W c → a < b → b < c → False)
+    (i j l : ℕ) (hi : x ∈ W i) (hj : x ∈ W j) (hl : x ∈ W l) :
+    i = j ∨ i = l ∨ j = l := by
+  have hijl : ¬(i < j ∧ j < l) := fun h ↦ ord hi hj hl h.1 h.2
+  have hilj : ¬(i < l ∧ l < j) := fun h ↦ ord hi hl hj h.1 h.2
+  have hjil : ¬(j < i ∧ i < l) := fun h ↦ ord hj hi hl h.1 h.2
+  have hjli : ¬(j < l ∧ l < i) := fun h ↦ ord hj hl hi h.1 h.2
+  have hlij : ¬(l < i ∧ i < j) := fun h ↦ ord hl hi hj h.1 h.2
+  have hlji : ¬(l < j ∧ j < i) := fun h ↦ ord hl hj hi h.1 h.2
+  omega
+
 private def slot (k i : ℕ) : Fin (k + 1) := ⟨min i k, by omega⟩
 
 private theorem slots {i j l k : ℕ} (hij : i < j) (hjl : j < l) (hjk : j < k) :
@@ -70,23 +83,27 @@ private theorem longer_front {k : ℕ} (hf : ∀ x, Front W k x) (ht : Separated
 
 variable [DimAtMostOneSpace X]
 
-private theorem shrink_front (ho : ∀ i, IsOpen (W i)) (hc : ∀ x, ∃ i, x ∈ W i)
+private theorem shrink_front {Y : Set X} (hY : IsClosed Y) (ho : ∀ i, IsOpen (W i))
+    (hc : ∀ x ∈ Y, ∃ i, x ∈ W i)
     {O : Set X} (hO : IsOpen O) {k : ℕ} (hf : ∀ x ∈ O, Front W k x) :
-    ∃ V : ℕ → Set X, (∀ i, IsOpen (V i)) ∧ (∀ i, V i ⊆ W i) ∧ (∀ x, ∃ i, x ∈ V i) ∧
+    ∃ V : ℕ → Set X, (∀ i, IsOpen (V i)) ∧ (∀ i, V i ⊆ W i) ∧ (∀ x ∈ Y, ∃ i, x ∈ V i) ∧
       (∀ x, Front V k x) ∧ ∀ i, O ∩ W i ⊆ V i := by
-  let A (a : Fin (k + 1)) := ⋃ i, ⋃ _ : slot k i = a, W i
-  have ha (a) : IsOpen (A a) := isOpen_iUnion fun i ↦ isOpen_iUnion fun _ ↦ ho i
+  let A (a : Fin (k + 1)) := (⋃ i, ⋃ _ : slot k i = a, W i) ∪ Yᶜ
+  have ha (a) : IsOpen (A a) :=
+    (isOpen_iUnion fun i ↦ isOpen_iUnion fun _ ↦ ho i).union hY.isOpen_compl
   have hcov : (⋃ a, A a) = univ := by
     refine iUnion_eq_univ_iff.mpr fun x ↦ ?_
-    obtain ⟨i, hi⟩ := hc x
-    exact ⟨slot k i, mem_iUnion₂.mpr ⟨i, rfl, hi⟩⟩
+    by_cases hx : x ∈ Y
+    · obtain ⟨i, hi⟩ := hc x hx
+      exact ⟨slot k i, Or.inl (mem_iUnion₂.mpr ⟨i, rfl, hi⟩)⟩
+    exact ⟨0, Or.inr hx⟩
   obtain ⟨B, hb, hs, he, hm⟩ := DimAtMostOneSpace.out _ A ha hcov
   let V (i : ℕ) := W i ∩ (B (slot k i) ∪ O)
   refine ⟨V, fun i ↦ (ho i).inter ((hb _).union hO), fun _ ↦ inter_subset_left, ?_, ?_,
     fun _ _ hx ↦ ⟨hx.2, Or.inr hx.1⟩⟩
-  · intro x
+  · intro x hx
     obtain ⟨a, hxa⟩ := iUnion_eq_univ_iff.mp he x
-    obtain ⟨i, rfl, hi⟩ := mem_iUnion₂.mp (hs a hxa)
+    obtain ⟨i, rfl, hi⟩ := mem_iUnion₂.mp ((hs a hxa).resolve_right (fun h ↦ h hx))
     exact ⟨i, hi, Or.inl hxa⟩
   · intro x i j l hij hjl hjk hi hj hl
     by_cases hx : x ∈ O
@@ -133,8 +150,10 @@ theorem extend_front (ho : ∀ i, IsOpen (W i)) (hc : ∀ x, ∃ i, x ∈ W i)
   have huord (x : X) (hx : x ∈ O) : Front U n x :=
     fun i j l hij hjl hjn hi hj hL ↦
       hfront x hx i j l hij hjl hjn (hsub i hi) (hsub j hj) (hsub l hL)
-  obtain ⟨V, hv, hs, he, hm, hrest⟩ := shrink_front hu hcov hO huord
-  refine ⟨n, V, hn, hv, fun i ↦ (hs i).trans (hsub i), he, hm, hpSep.mono ?_, ?_⟩
+  obtain ⟨V, hv, hs, he, hm, hrest⟩ :=
+    shrink_front isClosed_univ hu (fun x _ ↦ hcov x) hO huord
+  refine ⟨n, V, hn, hv, fun i ↦ (hs i).trans (hsub i), fun x ↦ he x (mem_univ _),
+    hm, hpSep.mono ?_, ?_⟩
   · intro i hi
     simpa only [U, ite_eq_right hi.not_gt] using hs i
   intro i hi x hx

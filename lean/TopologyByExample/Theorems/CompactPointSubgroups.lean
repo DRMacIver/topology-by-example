@@ -10,7 +10,7 @@ public import TopologyByExample.Theorems.CountableChartSupports
 import Mathlib.Topology.WithTopology
 
 /-!
-# Free countable subgroups under countable metacompactness
+# Free countable subgroups under compactness of point closures
 
 Use the final topology of the chosen multiplication homotopies. The
 shrunk sets are open in this topology, and the identity map back to the
@@ -90,10 +90,10 @@ private theorem free_from_tested_charts (x : X) (H : Subgroup (FundamentalGroup 
   · exact fun i {_ _} r h ↦ hv i (r.map c.continuous) h
 
 /-- With local homotopy of parallel paths and dimension at most one,
-countable metacompactness and meta-Lindelöfness suffice for every
+compact point closures and meta-Lindelöfness suffice for every
 countable subgroup of every fundamental group to be free. -/
-theorem isFreeGroup_countable_subgroup_of_countablyMetacompact
-    [CountablyMetacompactSpace X] [MetaLindelofSpace X] [DimAtMostOneSpace X]
+theorem isFreeGroup_countable_subgroup_of_compactPoints
+    [MetaLindelofSpace X] [DimAtMostOneSpace X] (hcl : CompactPointClosures X)
     (hs : CWComplexes.SemilocallySimple X) (x : X)
     (H : Subgroup (FundamentalGroup X x)) [Countable H] : IsFreeGroup H := by
   classical
@@ -109,7 +109,7 @@ theorem isFreeGroup_countable_subgroup_of_countablyMetacompact
   have hf : Continuous f :=
     continuous_prod_of_discrete_left.mpr fun z ↦ (F z.1 z.2).continuous
   obtain ⟨W, g, v, ho, hw, hg, ht, hl, -, hh⟩ := FreeCharts.routes x hs
-  obtain ⟨U, r, hu, hr, hc, hord⟩ := TailDimension.family_cover hf W ho hw
+  obtain ⟨U, r, hu, hr, hc, hord⟩ := TailDimension.family_cover hcl hf W ho hw
   exact free_from_tested_charts x H p hp F v ht hl hh U (g ∘ r)
     (fun i a b ↦ hu i (a, b)) (fun i {_ _} q h ↦ hg _ q fun s ↦ hr i (h s))
     (fun a b z ↦ hc ((a, b), z)) hord

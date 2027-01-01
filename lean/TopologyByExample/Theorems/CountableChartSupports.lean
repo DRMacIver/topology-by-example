@@ -5,16 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SequentialOrderTwoCover
+public import TopologyByExample.Theorems.LindelofChartLimit
 public import TopologyByExample.Theorems.EscapeCover
+public import TopologyByExample.Theorems.CompactPointClosures
 import all TopologyByExample.Theorems.EscapeCover
 
 /-!
 # Covers tested on a countable family of compact parameter spaces
 
 A point-countable refinement gives countably many neighbourhoods covering
-the closure of the images. Countable metacompactness supplies a point-finite
-refinement. After shrinking we only need openness on each parameter space.
+the closure of the images. Compact point closures allow fresh charts on
+the part missed by each finite stage. We only need openness on each
+parameter space.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -26,40 +28,42 @@ open Set TopologicalSpace
 
 namespace TopologyByExample.TailDimension
 
-variable {X : Type*} [TopologicalSpace X] [CountablyMetacompactSpace X]
+variable {X : Type*} [TopologicalSpace X]
+  {A M : Type*} [TopologicalSpace A] [DiscreteTopology A] [Countable A] [Nonempty A]
+  [TopologicalSpace M] [CompactSpace M] [SecondCountableTopology M] [Nonempty M]
 
-private theorem point_finite (W : ℕ → Set X) (ho : ∀ i, IsOpen (W i))
-    (hc : (⋃ i, W i) = univ) :
-    ∃ B : ℕ → Set X, (∀ i, IsOpen (B i)) ∧ (∀ i, B i ⊆ W i) ∧ (∀ x, ∃ i, x ∈ B i) ∧
-      ∀ x, ∃ i, x ∉ tail B i := by
-  obtain ⟨V, hv, hc', hf, hs⟩ := CountablyMetacompactSpace.pointFinite_refinement (range W)
-    (countable_range W) (forall_mem_range.mpr ho) (by rw [sUnion_range, hc])
-  have sub (v : V) : ∃ i, v.val ⊆ W i := by
-    obtain ⟨_, ⟨i, rfl⟩, h⟩ := hs v v.property
-    exact ⟨i, h⟩
-  choose r hr using sub
-  let B (i : ℕ) := ⋃ v : V, ⋃ _ : r v = i, v.val
-  refine ⟨B, fun _ ↦ isOpen_iUnion fun v ↦ isOpen_iUnion fun _ ↦ hv v v.property,
-    fun _ ↦ iUnion₂_subset fun v he ↦ he ▸ hr v, ?_, ?_⟩
-  · intro x
-    obtain ⟨v, h, hx⟩ := mem_sUnion.mp (hc'.symm ▸ mem_univ x : x ∈ ⋃₀ V)
-    exact ⟨r ⟨v, h⟩, mem_iUnion₂.mpr ⟨⟨v, h⟩, rfl, hx⟩⟩
-  intro x
-  obtain ⟨m, hm⟩ := ((hf x).image r).bddAbove
-  refine ⟨m + 1, ?_⟩
-  rintro ⟨i, hi, hxi⟩
-  obtain ⟨v, rfl, hv'⟩ := mem_iUnion₂.mp hxi
-  exact Nat.not_lt_of_ge (hm ⟨v, hv', rfl⟩) hi
+private theorem lindelof_image [MetaLindelofSpace X]
+    {N : Type*} [TopologicalSpace N] [SecondCountableTopology N] {f : N → X}
+    (hf : Continuous f) : IsLindelof (closure (range f)) := by
+  apply isLindelof_iff_countable_subcover.mpr
+  intro ι U ho hcov
+  rcases (closure (range f)).eq_empty_or_nonempty with h | ⟨z, hz⟩
+  · exact ⟨∅, countable_empty, h ▸ empty_subset _⟩
+  obtain ⟨a, -⟩ := mem_iUnion.mp (hcov hz)
+  have pick (x : X) : ∃ i, x ∈ closure (range f) → x ∈ U i := by
+    by_cases hx : x ∈ closure (range f)
+    · obtain ⟨i, hi⟩ := mem_iUnion.mp (hcov hx)
+      exact ⟨i, fun _ ↦ hi⟩
+    exact ⟨a, fun h ↦ (hx h).elim⟩
+  choose r hr using pick
+  let W (x : X) := U (r x) ∪ (closure (range f))ᶜ
+  have hw (x) : x ∈ W x := or_iff_not_imp_right.mpr fun h ↦ hr x (notMem_compl_iff.mp h)
+  obtain ⟨S, hS, hs⟩ := Escape.cover_indices hf W
+    (fun _ ↦ (ho _).union isClosed_closure.isOpen_compl) hw
+  refine ⟨r '' S, hS.image r, ?_⟩
+  intro x hx
+  obtain ⟨y, hy, hxy⟩ := hs x hx
+  exact mem_iUnion₂.mpr ⟨r y, mem_image_of_mem r hy, hxy.resolve_right fun h ↦ h hx⟩
 
-variable [MetaLindelofSpace X] [DimAtMostOneSpace X]
-  {A M : Type*} [TopologicalSpace A] [Countable A] [Nonempty A]
-  [TopologicalSpace M] [CompactSpace M] [SecondCountableTopology M]
-
-private theorem family_shrinking {W : ℕ → Set X} (ho : ∀ i, IsOpen (W i))
-    (hc : (⋃ i, W i) = univ) {f : A × M → X} (hf : Continuous f) :
-    ∃ V : ℕ → Set X, (∀ i, V i ⊆ W i) ∧ (∀ x, ∃ i, x ∈ V i) ∧
-      (∀ x i j l, x ∈ V i → x ∈ V j → x ∈ V l → i = j ∨ i = l ∨ j = l) ∧
-      ∀ i a, IsOpen ((fun t ↦ f (a, t)) ⁻¹' V i) := by
+/-- Refine a neighbourhood assignment with multiplicity at most two on
+a countable family of compact second countable images, using sets whose
+inverse images on every member are open. -/
+theorem family_cover [MetaLindelofSpace X] [DimAtMostOneSpace X] (hp : CompactPointClosures X)
+    {f : A × M → X} (hf : Continuous f)
+    (W : X → Set X) (ho : ∀ x, IsOpen (W x)) (hw : ∀ x, x ∈ W x) :
+    ∃ (U : ℕ → Set X) (r : ℕ → X), (∀ i a, IsOpen ((fun t ↦ f (a, t)) ⁻¹' U i)) ∧
+      (∀ i, U i ⊆ W (r i)) ∧ (∀ z, ∃ i, f z ∈ U i) ∧
+      ∀ x i j l, x ∈ U i → x ∈ U j → x ∈ U l → i = j ∨ i = l ∨ j = l := by
   obtain ⟨e, he⟩ := exists_surjective_nat A
   let g (n : ℕ) (z : Fin n × M) := f (e z.1.val, z.2)
   have hg (n : ℕ) : Continuous (g n) :=
@@ -72,52 +76,30 @@ private theorem family_shrinking {W : ℕ → Set X} (ho : ∀ i, IsOpen (W i))
     rintro m n h _ ⟨⟨i, x⟩, rfl⟩
     exact ⟨(i.castLE h, x), rfl⟩
   have hb (n : ℕ) : BoundedCore (K n) :=
-    fun _ hd hc he ↦ bounded_core_of_sequential_image
-      isCompact_closure_singleton_of_meta_countablyMetacompact hd hc he (hg n)
-  obtain ⟨B, hb', hs, hc', hf'⟩ := point_finite W ho hc
-  obtain ⟨V, hv, hcov, hord, hr⟩ := sequential_shrinking hb' hc' hf' h0 hm
-    (fun n ↦ isCompact_range (hg n)) hb
-  refine ⟨V, fun i ↦ (hv i).trans (hs i), hcov, hord, ?_⟩
-  intro i a
-  obtain ⟨m, rfl⟩ := he a
-  obtain ⟨O, hO, h⟩ := hr (m + 1) i
-  have heq : (fun t ↦ f (e m, t)) ⁻¹' V i = (fun t ↦ f (e m, t)) ⁻¹' O :=
-    Set.ext fun t ↦ h _ ⟨(⟨m, Nat.lt_succ_self _⟩, t), rfl⟩
-  rw [heq]
-  exact hO.preimage (hf.comp (continuous_const.prodMk continuous_id))
-
-/-- Refine a neighbourhood assignment with multiplicity at most two on
-a countable family of compact second countable images, using sets whose
-inverse images on every member are open. -/
-theorem family_cover [DiscreteTopology A] [Nonempty M] {f : A × M → X} (hf : Continuous f)
-    (W : X → Set X) (ho : ∀ x, IsOpen (W x)) (hw : ∀ x, x ∈ W x) :
-    ∃ (U : ℕ → Set X) (r : ℕ → X), (∀ i a, IsOpen ((fun t ↦ f (a, t)) ⁻¹' U i)) ∧
-      (∀ i, U i ⊆ W (r i)) ∧ (∀ z, ∃ i, f z ∈ U i) ∧
-      ∀ x i j l, x ∈ U i → x ∈ U j → x ∈ U l → i = j ∨ i = l ∨ j = l := by
-  obtain ⟨S, hs, hc⟩ := Escape.cover_indices hf W ho hw
+    fun _ hd hc he ↦ bounded_core_of_sequential_image hp hd hc he (hg n)
+  have hsub (n) : K n ⊆ closure (range f) :=
+    range_subset_iff.mpr fun z ↦ subset_closure (mem_range_self (e z.1.val, z.2))
+  have hL := lindelof_image hf
+  obtain ⟨S, hs, hc⟩ := hL.elim_countable_subcover W ho fun x _ ↦ mem_iUnion.mpr ⟨x, hw x⟩
   obtain ⟨z⟩ := (inferInstance : Nonempty (A × M))
-  obtain ⟨a, ha, -⟩ := hc _ (subset_closure (mem_range_self z))
+  obtain ⟨a, ha, -⟩ := mem_iUnion₂.mp (hc (subset_closure (mem_range_self z)))
   obtain ⟨r, rfl⟩ := hs.exists_eq_range ⟨a, ha⟩
-  let B : ℕ → Set X
-    | 0 => (closure (range f))ᶜ
-    | n + 1 => W (r n)
-  have hbo : ∀ n, IsOpen (B n)
-    | 0 => isClosed_closure.isOpen_compl
-    | n + 1 => ho (r n)
-  have hbc : (⋃ n, B n) = univ := by
-    refine iUnion_eq_univ_iff.mpr fun x ↦ ?_
-    by_cases hx : x ∈ closure (range f)
-    · obtain ⟨_, ⟨n, rfl⟩, h⟩ := hc x hx
-      exact ⟨n + 1, h⟩
-    exact ⟨0, hx⟩
-  obtain ⟨V, hv, hcov, hord, htest⟩ := family_shrinking hbo hbc hf
-  refine ⟨fun i ↦ V (i + 1), r, fun i ↦ htest _, fun _ ↦ hv _, ?_, ?_⟩
-  · intro y
-    obtain ⟨i, hi⟩ := hcov (f y)
-    cases i with
-    | zero => exact (hv 0 hi (subset_closure (mem_range_self y))).elim
-    | succ i => exact ⟨i, hi⟩
-  intro x i j l hi hj hl
-  simpa only [Nat.succ.injEq] using hord x (i + 1) (j + 1) (l + 1) hi hj hl
+  have hw' (x) (hx : x ∈ closure (range f)) : ∃ i, x ∈ W (r i) := by
+    obtain ⟨_, ⟨i, rfl⟩, hi⟩ := mem_iUnion₂.mp (hc hx)
+    exact ⟨i, hi⟩
+  obtain ⟨V, u, hv, hcov, hord, hr⟩ :=
+    lindelof_refinement hp isClosed_closure hL (fun i ↦ ho (r i)) hw' h0 hm hsub
+      (fun n ↦ isCompact_range (hg n)) hb
+  refine ⟨V, r ∘ u, ?_, hv, ?_, hord⟩
+  · intro i a
+    obtain ⟨m, rfl⟩ := he a
+    obtain ⟨O, hO, h⟩ := hr (m + 1) i
+    have heq : (fun t ↦ f (e m, t)) ⁻¹' V i = (fun t ↦ f (e m, t)) ⁻¹' O :=
+      Set.ext fun t ↦ h _ ⟨(⟨m, Nat.lt_succ_self _⟩, t), rfl⟩
+    rw [heq]
+    exact hO.preimage (hf.comp (continuous_const.prodMk continuous_id))
+  rintro ⟨a, t⟩
+  obtain ⟨m, rfl⟩ := he a
+  exact hcov (m + 1) _ ⟨(⟨m, Nat.lt_succ_self _⟩, t), rfl⟩
 
 end TopologyByExample.TailDimension
