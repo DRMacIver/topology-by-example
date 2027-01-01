@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.OldReals.Lift
 public import TopologyByExample.Forcing.OldReals.ReadCode
 public import TopologyByExample.Forcing.OldReals.ReadInterleave
 public import TopologyByExample.Forcing.OldReals.ReadWeight
+import TopologyByExample.Forcing.RandomExtension.Splitting
 
 /-!
 # A random extension with spare digits for every reading
@@ -60,7 +61,8 @@ theorem extensions_read :
         HasInjectionIn N.carrier A (aleph1In N.carrier) →
         ∃ T ∈ M.carrier, LocalizesIn N.carrier A T) ∧
       ContinuumEqAleph2In N.carrier ∧ ¬BoundingNumberEqAleph1In N.carrier ∧
-        NullUniformityEqAleph1In N.carrier ∧ Reads (reals M.carrier) (reals N.carrier) := by
+        NullUniformityEqAleph1In N.carrier ∧ SplittingNumberEqAleph1In N.carrier ∧
+        Reads (reals M.carrier) (reals N.carrier) := by
   obtain ⟨M, -, hc, -, -, -, -, -, -, -, -, -, -, hm⟩ := exists_ctm_ma_aleph1_profile.{0}
   have hk := aleph1In_mem (M := M.carrier)
   have hω := omega_subset_aleph1In (M := M.carrier)
@@ -70,12 +72,13 @@ theorem extensions_read :
   have hd := hasInjectionIn_infinite_ord_prod_omega hk isOrdinal_aleph1In hω
   have hi : HasInjectionIn M.carrier (aleph1In M.carrier) (aleph2In M.carrier) :=
     hasInjectionIn_of_subset hk (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In)
+  have hS := randomPoset_existsSierpinskiSetIn M hk hω (fun _ h ↦ h) hd hG
   refine ⟨M, M.extend P hG, hs, ⟨?_, randomPoset_omega_omega_bounding M hk hω hG⟩,
     localizes_of_ccc M hm P (randomPoset_hasCCC hk hω) hG,
     randomPoset_continuum_of_le_aleph2 M hc hi hG,
     mt (randomPoset_boundingNumberEqAleph1In_iff M hk hω hG).mp
       (martinAxiomAleph1In_implies_not_boundingNumberEqAleph1In hm),
-    (randomPoset_existsSierpinskiSetIn M hk hω (fun _ h ↦ h) hd hG).nullUniformityEqAleph1In, hr⟩
+    hS.nullUniformityEqAleph1In, existsSierpinskiSetIn_implies_splittingNumberEqAleph1In hS, hr⟩
   intro f hf
   obtain ⟨h, he⟩ := mem_omegaFunsIn.mp hf
   exact mem_omegaFunsIn.mpr ⟨hs h, he⟩
