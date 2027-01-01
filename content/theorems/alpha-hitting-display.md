@@ -46,3 +46,6 @@ that assertion proves fullness. $\blacksquare$
 
 The same small hitting hypothesis also gives a
 [pointwise implication between $\alpha$-properties](alpha-hitting-half.md).
+
+The [Cohen model](alpha-row-cohen-display.md) separates the second
+condition from the implication on all spaces.

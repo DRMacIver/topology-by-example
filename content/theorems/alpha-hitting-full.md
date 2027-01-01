@@ -30,3 +30,7 @@ is full. $\blacksquare$
 
 This gives a [test for the nonmeagre case](alpha-hitting-closed.md)
 using just the families closed below $\mathfrak b$.
+
+For a family of size at most $\mathfrak b$ this determines whether
+[the entire array can be amalgamated](alpha-row-forces-all.md)
+from the given successful domains alone.

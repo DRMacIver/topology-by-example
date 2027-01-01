@@ -54,3 +54,6 @@ sets, so these belong to every hull.
 It is [full exactly when $\mathcal I$ has a small hitting subfamily](alpha-hitting-full.md).
 When $\mathfrak b=\mathfrak d$ and $|\mathcal I|\le\mathfrak b$ it
 [occurs as a cofinite row ideal](alpha-hitting-display-hull.md).
+
+A [list of simultaneous requirements](alpha-row-prescribe.md)
+gives another interpretation of the hull.

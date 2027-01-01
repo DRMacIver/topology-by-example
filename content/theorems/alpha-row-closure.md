@@ -64,3 +64,7 @@ for a hitting condition on nonmeagre families.
 
 For analytic or coanalytic first and second entries a sufficiently
 large [cofinite scale makes this closure condition sufficient](alpha-interval-analytic.md).
+
+For a list of at most $\mathfrak b$ successful domains this closure
+[determines the exact consequences](alpha-row-prescribe.md) for up to
+$\mathfrak b$ further domains, even in ZFC.
