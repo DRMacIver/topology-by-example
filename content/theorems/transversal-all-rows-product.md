@@ -44,3 +44,9 @@ For a [binary product](transversal-all-rows-binary.md) the bound
 is automatic. When every factor has cofinite capture on every row,
 the same bound
 [characterises the full transversal dichotomy in the product](transversal-all-rows-full-product.md).
+
+## Omitting factors
+
+In the product test for the two full dichotomies one can
+[set aside these factors](transversal-groupwise-omit.md)
+under the stated size and sequence conditions.

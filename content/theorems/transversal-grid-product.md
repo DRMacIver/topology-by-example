@@ -40,3 +40,9 @@ subset of the choices meeting every test finitely. Thus every
 thinning admits a convergent infinite partial transversal. Every
 set meeting the tests finitely, however, has infinite intersection
 with only finitely many rows. $\blacksquare$
+
+## The local obstruction
+
+For the full dichotomy there is also a
+[version at a specified product point](transversal-groupwise-obstruction.md).
+It counts coordinates where the point has a proper neighbourhood.

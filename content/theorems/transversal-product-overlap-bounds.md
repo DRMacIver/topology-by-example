@@ -46,3 +46,9 @@ on $X$ by taking disjoint rows. With at least $\mathfrak b$
 non-indiscrete factors this would
 [fail by the grid construction](transversal-grid-product.md).
 $\blacksquare$
+
+## A further product criterion
+
+The [groupwise density argument](transversal-groupwise-overlap.md)
+gives a version using $\mathfrak g$ and counting failures of
+cofinite capture on every row.

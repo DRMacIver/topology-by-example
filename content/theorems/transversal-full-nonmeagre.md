@@ -44,3 +44,10 @@ $$
 $$
 belongs to $B(S)$ and contains each of those blocks $F_n$.
 The finite block criterion gives nonmeagreness. $\blacksquare$
+
+## Groupwise density
+
+The same argument gives
+[groupwise density of the infinite members of the row ideal](transversal-groupwise-ideals.md).
+This form is useful for finding sets of indices that work for
+several coordinate topologies at once.

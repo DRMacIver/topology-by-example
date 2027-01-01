@@ -50,3 +50,12 @@ If $X$ has [$\alpha_2$](../properties/alpha-2.md), these conditions
 are also equivalent to [$\alpha_1$](../properties/alpha-1.md) on
 $X$. Indeed, [$\alpha_1$ is equivalent to $\alpha_2$ together with the unrestricted full dichotomy](transversal-overlap.md).
 $\blacksquare$
+
+## Larger powers
+
+The [criterion using groupwise density](transversal-groupwise-powers.md)
+treats powers below both $\mathfrak b$ and $\mathfrak g$.
+A [reduction to countable spaces](transversal-groupwise-test.md)
+describes how a failure of preservation below $\mathfrak b$ would
+already appear on a power of a Hausdorff Fréchet–Urysohn space with
+one nonisolated point.

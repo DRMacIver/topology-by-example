@@ -60,3 +60,10 @@ the full transversal dichotomy for every nonempty product. Indeed,
 $K\subseteq J$ since in an indiscrete space the union of the rows
 itself witnesses $\alpha_1$. Thus $|J|<\mathfrak b$ implies
 $|K|<\mathfrak h$. $\blacksquare$
+
+## Counting fewer exceptional factors
+
+There is also a [criterion using the groupwise density number](transversal-groupwise-product.md).
+When there are fewer than $\mathfrak b$ non-indiscrete factors,
+its additional bound counts only factors failing
+[cofinite capture on every row](transversal-all-rows.md).
