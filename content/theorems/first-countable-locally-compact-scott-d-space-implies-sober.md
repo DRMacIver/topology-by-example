@@ -1,0 +1,50 @@
+---
+name: First-countable locally compact dcpos in the Scott topology are sober
+kind: implication
+hypotheses: [first-countable, locally-compact, scott, d-space]
+conclusion: sober
+status: lean
+lean: TopologyByExample.FirstCountableScott.soberSpace
+references:
+  - {source: he-2026-locally-compact-dcpo, locator: "Problem 4.6", note: "The question answered here."}
+  - {source: he-zhang-2026-scott, locator: "Lemma 4.1 and Theorem 4.13", note: "The subsequence lower bound and the second-countable case."}
+---
+## Statement
+
+Every [first-countable](../properties/first-countable.md)
+[locally compact](../properties/locally-compact.md)
+[$d$-space](../properties/d-space.md) with the
+[Scott topology](../properties/scott.md) is [sober](../properties/sober.md).
+
+## Proof
+
+*The Baire property.* Let $G_0,G_1,\ldots$ be dense open sets in
+$X$ and let $O$ be any nonempty open set. By the
+[increasing sequence theorem](first-countable-locally-compact-scott-chains.md)
+there are points
+$$
+x_0\le x_1\le\cdots,\qquad x_0\in O,\qquad x_i\in G_i
+$$
+in the [specialisation order](../glossary/specialisation-preorder.md).
+The sequence has a supremum $p$ since $X$ is a $d$-space.
+Open sets are upper sets, so $p$ belongs to $O$ and to every $G_i$.
+Thus $X$ is [Baire](../properties/baire.md).
+
+*Closed subspaces.* Every closed subspace is again a
+[$d$-space with the Scott topology](closed-subspace-scott-d-space.md).
+It inherits first countability. It also inherits local compactness,
+since intersecting a compact neighbourhood with the closed subspace
+gives a compact neighbourhood there. The argument just given
+therefore applies to every closed subspace.
+
+By the [Baire criterion for sobriety](first-countable-d-space-sobriety-baire.md),
+this proves sobriety. Indeed, in an irreducible closed subspace every
+nonempty relatively open set is dense. Given two points there, all
+the members of their two countable neighbourhood bases have a common
+point. Such a point is an upper bound of the pair. The subspace is
+therefore directed, and its supremum is its generic point. $\blacksquare$
+
+In particular, if a sequence converges to every point of $X$, then
+$X$ has a greatest point. Any two nonempty open sets contain a common
+tail, so $X$ itself is irreducible. Its generic point lies above every
+point of $X$. $\blacksquare$
