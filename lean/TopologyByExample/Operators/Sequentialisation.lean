@@ -35,6 +35,7 @@ def equiv (X : Type*) : Sequentialisation X ≃ X := Equiv.refl X
 
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
+/-- The open sets are the sequentially open sets of the original space. -/
 instance : TopologicalSpace (Sequentialisation X) where
   IsOpen U := ∀ ⦃u : ℕ → X⦄ ⦃x : X⦄, Tendsto u atTop (𝓝 x) →
     (equiv X).symm x ∈ U → ∀ᶠ n in atTop, (equiv X).symm (u n) ∈ U
@@ -77,6 +78,7 @@ theorem t1Space_iff : T1Space (Sequentialisation X) ↔ T1Space X := by
     t1Space_of_injective_of_continuous (equiv X).injective continuous_equiv⟩
   exact (equiv X).symm.injective (specializes_iff.mpr h).eq
 
+/-- Every sequentialisation is a sequential space. -/
 instance : SequentialSpace (Sequentialisation X) where
   isClosed_of_seq U hU := by
     apply isOpen_compl_iff.mp

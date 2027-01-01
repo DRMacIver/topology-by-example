@@ -1892,6 +1892,10 @@ an ultrafilter set of rows.
 
 ### Ordinary and light condensation
 
+Here condensation sends a space to its condensed set, in Mathlib's sense: the sheaf of continuous
+maps from compact Hausdorff spaces (ordinary) or light profinite spaces (light). It is unrelated
+to condensations in the sense of continuous bijections.
+
 * `Operators/Kelleyfication` and `Operators/Sequentialisation` describe the
   topology detected by compact Hausdorff spaces and by convergent sequences,
   respectively. `SequentialisationKelleyfication` identifies both mixed
@@ -1905,8 +1909,8 @@ an ultrafilter set of rows.
 * `FinerHausdorff` and `Marked` apply the comparison to changes of topology.
   `Examples/Fortissimo` compares Fortissimo with its discrete copy.
   `Examples/Markings` gives the dimension and fixed point possibilities for
-  finite markings of two circles and the dimension range on Cantor space,
-  all within the corresponding ordinary and light fibres.
+  finite markings of two circles and the dimension range on Cantor space.
+  Within each family all the marked spaces have isomorphic ordinary and light condensed sets.
 * `Monomorphisms` and `SplitCharts` exclude a common monic factor with
   Hausdorff realisation for the two charts at a nonisolated point of a
   compactly generated space. For a point doubled in a T₁ space,

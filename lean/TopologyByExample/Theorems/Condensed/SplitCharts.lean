@@ -15,6 +15,9 @@ The two sheets of a space with a doubled point give monomorphisms of condensed s
 If the original space is compactly generated and the point is nonisolated, then no
 monomorphism with Hausdorff realization of its source admits both factorizations.
 
+Quasicompact quasiseparated sources are not treated separately. Applying the theorem to one
+uses the fact, not formalised here, that it is the condensed set of a compact Hausdorff space.
+
 This file was written by Codex (OpenAI's AI model) working under the direction of Deklan Webster.
 -/
 

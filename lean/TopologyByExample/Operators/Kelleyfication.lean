@@ -40,6 +40,8 @@ def equiv (X : Type u) : Kelleyfication X ≃ X := Equiv.refl X
 
 variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] [TopologicalSpace S]
 
+/-- The final topology for all continuous maps from compact Hausdorff spaces in the universe
+of `X`. -/
 instance : TopologicalSpace (Kelleyfication X) :=
   TopologicalSpace.compactlyGenerated.{u} X
 
