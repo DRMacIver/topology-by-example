@@ -72,7 +72,7 @@
            altered-long-ray, long-circle, three-sphere-times-long-ray, large-discrete-lex-long-line]
 - id: doubled-points
   name: Doubled points and non-Hausdorff manifolds
-  spaces: [labelled-origins, labelled-limit-line,
+  spaces: [labelled-origins, labelled-limit-line, lines-of-common-limits,
            lines-with-origins, many-lines, half-line-countable-origins, circle-two-origins, everywhere-doubled-line, double-origin-plane, plane-two-origins, telophase,
            modified-telophase, omega-one-plus-one-doubled-endpoint, split-ordinal-corner, doubled-sigma-corner, doubled-fortissimo, double-pointed-fortissimo,
            rigid-bridged-line, periodic-bridged-line, uncountable-sum-bridged-real-lines, dense-bridged-real-line, huge-bridged-real-lines, bridged-hawaiian-earring,
