@@ -16,7 +16,7 @@ goubault-larrecq2013}.
 
 This document is Version~\MonographVersion\ of an unnumbered
 \emph{work-in-progress monograph} in the \emph{Topology by Example} series
-devoted to a systematic, Lean-verified study of twenty-three topological
+devoted to a systematic, Lean-verified study of twenty-seven topological
 properties across the non-Hausdorff and domain-theoretic landscape. Whereas
 Volume~1 (\emph{Separation, Connectedness, and Covering}) studies twenty-eight
 general properties across all topological spaces, restricting attention to
@@ -27,15 +27,15 @@ Noetherianity brings the core structures of domain theory, Kripke semantics,
 and spectral duality into sharp focus.
 
 \begin{summarybox}[Current Status of the Classification (Version~\MonographVersion)]
-Of the $2^{23} = 8{,}388{,}608$ truth assignments to these properties,
-\textbf{exactly \DTNumCandidates{} occur} among $\Tzero$ spaces.
-The implication theorems, including the $\DTNumExclusions$ direct
-exclusions in \cref{app:theorems}, give the upper bound. The examples
-give the matching lower bound.
+The implication theorems, including the \DTNumExclusions{} direct
+implications in \cref{app:theorems}, leave \DTNumCandidates{} candidates
+among $\Tzero$ spaces.
 \begin{itemize}
-  \item All \DTNumWitnessed{} profiles are realised in $\ZFC$ by
-    Lean-verified $\Tzero$ spaces and constructions.
-  \item The following counts give the number of realised profiles
+  \item \DTNumWitnessed{} profiles are realised in $\ZFC$.
+    For each of the other \DTNumIndependent{} profiles, existence is
+    independent of $\ZFC$ assuming its consistency. A Luzin set gives
+    all four examples. Martin's axiom at $\aleph_1$ excludes all four.
+  \item The following counts give the number of profiles realised in $\ZFC$
     over the number allowed by the implications for eight classes.
     They cover finite $\Tzero$ spaces ($2/2$), Hausdorff spaces
     ($\DTNumTtwoWit/\DTNumTtwoTot$), Alexandrov / Kripke spaces
@@ -63,15 +63,19 @@ sobriety~\cite[Problem~4.6]{he-2026-locally-compact-dcpo}.
 The answer is yes. In \cref{sec:one-scott-question} we construct an
 increasing sequence through any sequence of dense open sets. Its
 supremum witnesses the Baire property. Applying the same argument
-in closed subspaces gives sobriety and excludes the last four
-combinations in the classification. In \cref{sec:scott-sequences}
+in closed subspaces gives sobriety. In \cref{sec:scott-sequences}
 we show why large compact antichains are compatible with the
 result, and give examples testing each of its hypotheses.
+
+There is a stronger conclusion one might hope for. Can the second
+player in the strong Choquet game force the moves to form a neighbourhood
+base at a point? For first-countable locally compact Scott dcpos this
+is exactly where the four independent profiles occur.
 
 \section*{Pure Topological Invariance and Formal Verification}
 
 A deliberate design principle of this study is that every one of the
-twenty-three properties is a \emph{pure topological invariant}, defined without
+twenty-seven properties is a \emph{pure topological invariant}, defined without
 reference to an externally supplied order. Whenever an order-theoretic concept
 appears---directed completeness ($\Dsp$), the Scott topology ($\Scott$), the
 way-below relation ($\Csp$), or compact elements ($\Bsp$)---it is defined
@@ -82,36 +86,37 @@ automatically an order isomorphism.
 Every property definition, implication theorem, landmark foundational theorem,
 operator transfer law and base-space evaluation marked
 as verified in this monograph is machine-checked in Lean~4 against a pinned
-snapshot of Mathlib, in pure $\ZFC$ with no additional set-theoretic axioms.
-Separate computations apply the implications to the twenty-three
-properties and replay each construction.
+snapshot of Mathlib. The results under Martin's axiom and the existence
+of a Luzin set are proved with the respective hypothesis explicit.
+For relative consistency we rely on the references in \cref{ch:convergent-play}.
+Separate computations apply the implications to the twenty-seven
+properties and replay the constructions.
 
 \section*{How to Read This Monograph}
 
 \begin{itemize}
   \item \textbf{\Cref{ch:overview}} introduces the ambient $\Tzero$ setting,
-    the specialisation order, the twenty-three properties, and the
+    the specialisation order, the twenty-seven properties, and the
     Version~\MonographVersion\ classification dashboard
     (\cref{tab:dt-status,tab:dt-headline-layers,tab:dt-properties}).
   \item \textbf{Part~\ref{part:foundations}} (\crefrange{ch:separation}{ch:implications})
-    develops the four thematic blocks of properties---separation and sobriety,
-    order and domain structure, non-Hausdorff compactness and duality, and
-    countability and Baireness---and maps the implication web connecting them.
+    develops the five groups of properties, from separation and sobriety
+    through quasi-metrics and convergent play, and relates them by implications.
   \item \textbf{Part~\ref{part:theorems-operators}}
     (\cref{ch:landmarks,ch:coherent-scott,ch:operators}) presents complete
     statements and proof ideas for all eight Lean-verified landmark theorems of
     domain theory, proves that coherent core-compact Scott dcpos are locally
     compact and sober, and then develops the five-operator calculus ($X \oplus Y$, $\OpExt{X}$,
-    $\ClExt{X}$, $X \times Y$, and $\Opc{X}$) that generates the verified
-    witness atlas.
+    $\ClExt{X}$, $X \times Y$, and $\Opc{X}$) used to construct examples.
   \item \textbf{Part~\ref{part:atlas-frontier}}
-    (\cref{ch:spaces,ch:frontier}) tours the key landmark spaces of the study
+    (\cref{ch:spaces,ch:frontier,ch:convergent-play}) tours the key landmark spaces of the study
     (from the Sierpi\'nski space and Scott intervals to Johnstone's non-sober
     dcpo, the Hofmann--Lawson space, and $\Spec(\Z)$). It proves sobriety
     for first-countable locally compact Scott dcpos and illustrates the
     role of each hypothesis using sequences that converge to every point.
+    The final chapter gives the two sides of the independence argument.
   \item \textbf{Appendices~\ref{app:zfc}--\ref{app:theorems}} provide
     machine-generated profile tables for headline layers, the complete
-    base-space inventory with Lean type cross-references, and the full catalogue
-    of exclusion theorems enforced in the Lean~4 certificate.
+    inventory of named spaces used in the $\ZFC$ constructions, and the
+    direct $\ZFC$ implications among the study properties.
 \end{itemize}

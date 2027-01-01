@@ -1,71 +1,75 @@
 % Auto-generated summary, headline-layer, and per-property tables
 \begin{table}[htbp]
 \centering
-\caption{Summary of the 23-property Non-Hausdorff and Domain Theory classification under the ambient Kolmogorov hypothesis ($T_0$).}
+\caption{Classification of the 27 properties under the Kolmogorov hypothesis ($T_0$).}
 \label{tab:dt-status}
 \begin{tabular}{@{}lrr@{}}
 \toprule
 Category & Profiles & Share of candidates \\
 \midrule
-Allowed by the verified $\ZFC$ implications & 1,494 & 100.0\% \\
-Realised by verified $\ZFC$ constructions & 1,494 & 100.0\% \\
-Remaining unresolved candidates & 0 & 0.0\% \\
+Allowed by the verified $\ZFC$ implications & 1,973 & 100.0\% \\
+Realised by verified $\ZFC$ constructions & 1,969 & 99.8\% \\
+Independent of $\ZFC$ & 4 & 0.2\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{Coverage of the eight headline structural layers in the 23-property study.}
+\caption{Eight classes of spaces. Each candidate has a $\ZFC$ example or is independent of $\ZFC$.}
 \label{tab:dt-headline-layers}
 \begin{tabular}{@{}llrrr@{}}
 \toprule
-Headline layer & Exact conjunction & Candidates & Verified & Coverage \\
+Class & Defining condition & Candidates & $\ZFC$ & Independent \\
 \midrule
-Finite $T_0$ spaces & $\mathrm{Fin}$ & 2 & 2 & 100.0\% \\
-Hausdorff spaces & $T_2$ & 37 & 37 & 100.0\% \\
-Alexandrov / Kripke spaces & $\mathrm{Alex}$ & 52 & 52 & 100.0\% \\
-Algebraic domains & $B\text{-sp} \land \mathrm{Sob}$ & 30 & 30 & 100.0\% \\
-Continuous domains & $C\text{-sp} \land \mathrm{Sob}$ & 42 & 42 & 100.0\% \\
-Spectral spaces & $\mathrm{Sob} \land \mathrm{Cmp} \land \mathrm{COB} \land \mathrm{Coh}$ & 30 & 30 & 100.0\% \\
-Stably compact spaces & $\mathrm{Sob} \land \mathrm{Cmp} \land \mathrm{LCmp} \land \mathrm{Coh}$ & 45 & 45 & 100.0\% \\
-Noetherian spaces & $\mathrm{Noeth}$ & 66 & 66 & 100.0\% \\
+Finite $T_0$ spaces & $\mathrm{Fin}$ & 2 & 2 & 0 \\
+Hausdorff spaces & $T_2$ & 53 & 53 & 0 \\
+Alexandrov / Kripke spaces & $\mathrm{Alex}$ & 52 & 52 & 0 \\
+Algebraic domains & $B\text{-sp} \land \mathrm{Sob}$ & 34 & 34 & 0 \\
+Continuous domains & $C\text{-sp} \land \mathrm{Sob}$ & 50 & 50 & 0 \\
+Spectral spaces & $\mathrm{Sob} \land \mathrm{Cmp} \land \mathrm{COB} \land \mathrm{Coh}$ & 40 & 40 & 0 \\
+Stably compact spaces & $\mathrm{Sob} \land \mathrm{Cmp} \land \mathrm{LCmp} \land \mathrm{Coh}$ & 64 & 63 & 1 \\
+Noetherian spaces & $\mathrm{Noeth}$ & 86 & 86 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{The 23 study properties grouped by theme, with positive candidate and Lean-verified witness counts.}
+\caption{The 27 properties grouped by theme. The last two columns count profiles realised in $\ZFC$ with and without the given property.}
 \label{tab:dt-properties}
 \small
 \begin{tabular}{@{}lllrrr@{}}
 \toprule
-Property & Symbol & Group & Cand.\ ($+$) & Verif.\ ($+$) & Verif.\ ($-$) \\
+Property & Symbol & Group & Cand.\ ($+$) & $\ZFC$ ($+$) & $\ZFC$ ($-$) \\
 \midrule
-$T_D$ & $T_D$ & Block 1 & 676 & 676 & 818 \\
-T$_1$ & $T_1$ & Block 1 & 233 & 233 & 1,261 \\
-KC & $\mathrm{KC}$ & Block 1 & 53 & 53 & 1,441 \\
-Hausdorff & $T_2$ & Block 1 & 37 & 37 & 1,457 \\
-$d$-space & $d$-sp & Block 1 & 852 & 852 & 642 \\
-Well-filtered & $\mathrm{WF}$ & Block 1 & 398 & 398 & 1,096 \\
-Sober & $\mathrm{Sob}$ & Block 1 & 326 & 326 & 1,168 \\
-Alexandrov & $\mathrm{Alex}$ & Block 2 & 52 & 52 & 1,442 \\
-Scott topology & $\mathrm{Scott}$ & Block 2 & 384 & 384 & 1,110 \\
-$B$-space & $B$-sp & Block 2 & 146 & 146 & 1,348 \\
-$C$-space & $C$-sp & Block 2 & 222 & 222 & 1,272 \\
-Core-compact & $\mathrm{Core}$ & Block 2 & 996 & 996 & 498 \\
-Compact & $\mathrm{Cmp}$ & Block 3 & 769 & 769 & 725 \\
-Locally compact & $\mathrm{LCmp}$ & Block 3 & 808 & 808 & 686 \\
-Has a basis of compact open sets & $\mathrm{COB}$ & Block 3 & 476 & 476 & 1,018 \\
-Coherent & $\mathrm{Coh}$ & Block 3 & 740 & 740 & 754 \\
-Noetherian & $\mathrm{Noeth}$ & Block 3 & 66 & 66 & 1,428 \\
-Zero-dimensional & $\mathrm{ZD}$ & Block 3 & 21 & 21 & 1,473 \\
-Finite & $\mathrm{Fin}$ & Block 4 & 2 & 2 & 1,492 \\
-Countable & $\mathrm{Cnt}$ & Block 4 & 504 & 504 & 990 \\
-First countable & $\mathrm{C}_1$ & Block 4 & 884 & 884 & 610 \\
-Second countable & $\mathrm{C}_2$ & Block 4 & 559 & 559 & 935 \\
-Baire & $\mathrm{Baire}$ & Block 4 & 816 & 816 & 678 \\
+$T_D$ & $T_D$ & Block 1 & 817 & 817 & 1,152 \\
+T$_1$ & $T_1$ & Block 1 & 272 & 272 & 1,697 \\
+KC & $\mathrm{KC}$ & Block 1 & 69 & 69 & 1,900 \\
+Hausdorff & $T_2$ & Block 1 & 53 & 53 & 1,916 \\
+$d$-space & $d$-sp & Block 1 & 1,105 & 1,101 & 868 \\
+Well-filtered & $\mathrm{WF}$ & Block 1 & 572 & 568 & 1,401 \\
+Sober & $\mathrm{Sob}$ & Block 1 & 500 & 496 & 1,473 \\
+Alexandrov & $\mathrm{Alex}$ & Block 2 & 52 & 52 & 1,917 \\
+Scott topology & $\mathrm{Scott}$ & Block 2 & 545 & 541 & 1,428 \\
+$B$-space & $B$-sp & Block 2 & 190 & 190 & 1,779 \\
+$C$-space & $C$-sp & Block 2 & 302 & 302 & 1,667 \\
+Core-compact & $\mathrm{Core}$ & Block 2 & 1,312 & 1,308 & 661 \\
+Compact & $\mathrm{Cmp}$ & Block 3 & 1,001 & 999 & 970 \\
+Locally compact & $\mathrm{LCmp}$ & Block 3 & 1,086 & 1,082 & 887 \\
+Has a basis of compact open sets & $\mathrm{COB}$ & Block 3 & 623 & 623 & 1,346 \\
+Coherent & $\mathrm{Coh}$ & Block 3 & 983 & 981 & 988 \\
+Noetherian & $\mathrm{Noeth}$ & Block 3 & 86 & 86 & 1,883 \\
+Zero-dimensional & $\mathrm{ZD}$ & Block 3 & 29 & 29 & 1,940 \\
+Finite & $\mathrm{Fin}$ & Block 4 & 2 & 2 & 1,967 \\
+Countable & $\mathrm{Cnt}$ & Block 4 & 516 & 516 & 1,453 \\
+First countable & $\mathrm{C}_1$ & Block 4 & 1,293 & 1,289 & 680 \\
+Second countable & $\mathrm{C}_2$ & Block 4 & 587 & 587 & 1,382 \\
+Baire & $\mathrm{Baire}$ & Block 4 & 1,170 & 1,166 & 803 \\
+Quasi-metrizable & $\mathrm{QM}$ & Block 5 & 910 & 910 & 1,059 \\
+Completely quasi-metrizable & $\mathrm{CQM}$ & Block 5 & 154 & 154 & 1,815 \\
+Convergently strongly Choquet & $\mathrm{CSC}$ & Block 5 & 328 & 328 & 1,641 \\
+Quasi-Polish & $\mathrm{QP}$ & Block 5 & 98 & 98 & 1,871 \\
 \bottomrule
 \end{tabular}
 \end{table}

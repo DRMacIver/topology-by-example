@@ -183,8 +183,8 @@ domain theory by constructing a countable dcpo $\mathbb{J} = \N \times (\N \cup
 well-filtered): the partial order sets $(m, n) \le (m', n')$ if either
 $m = m'$ and $n \le n'$, or $n' = \infty$ and $n \le m'$.
 
-In Lean~4 (\texttt{Johnstone\allowbreak{}Dcpo\allowbreak{}Space}), we formalised the complete 23-property
-profile of $\mathbb{J}$:
+The properties of $\mathbb{J}$ are formalised in Lean~4
+(\texttt{Johnstone\allowbreak{}Dcpo\allowbreak{}Space}).
 \begin{itemize}
   \item $\mathbb{J}$ is countable ($\Cnt$), a $d$-space ($\Dsp$), and has the
     Scott topology ($\Scott$).
@@ -193,7 +193,9 @@ profile of $\mathbb{J}$:
     appropriate sense on the top line and finite levels.
   \item $\mathbb{J}$ is \emph{not} sober, \emph{not} well-filtered, \emph{not}
     locally compact, \emph{not} core-compact, \emph{not} compact, \emph{not}
-    first-countable, and \emph{not} Baire (\texttt{johnstone\allowbreak{}Dcpo\_\allowbreak{}not\_\allowbreak{}baire\allowbreak{}Space})!
+    first-countable, and \emph{not} Baire (\texttt{johnstone\allowbreak{}Dcpo\_\allowbreak{}not\_\allowbreak{}baire\allowbreak{}Space}).
+  \item Failure of first countability excludes $\QM$. Failure of the
+    Baire property excludes $\CSC$. In particular $\CQM$ and $\QP$ fail.
 \end{itemize}
 In particular, $\mathbb{J}$ simultaneously witnesses $\Dsp \land \Scott \land
 \Coh \land \neg\WF$, $\Scott \land \neg\Baire$, and $\Dsp \land \Scott \land

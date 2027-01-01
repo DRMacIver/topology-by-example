@@ -1,12 +1,10 @@
 \chapter{The Implication Web}
 \label{ch:implications}
 
-The twenty-three properties of our study do not vary independently: under the
-ambient $\Tzero$ hypothesis, $\DTNumExclusions$ canonical $\ZFC$ exclusion
-theorems (\cref{app:theorems}) cut the $2^{23} = 8{,}388{,}608$ formal boolean
-assignments down to \DTNumCandidates{} candidate profiles. This chapter surveys
-both the unary implication backbone and the multi-premise collapse theorems
-that lock the four blocks together.
+Under the ambient $\Tzero$ hypothesis the verified $\ZFC$ implications
+leave \DTNumCandidates{} candidate profiles. Of the implications used,
+\DTNumExclusions{} involve only the study properties and $\Tzero$
+(\cref{app:theorems}). Further deductions pass through auxiliary properties.
 
 \section{The Unary Backbone}
 
@@ -29,12 +27,17 @@ ambient $\Tzero$ organise the properties into four vertical columns:
 \end{enumerate}
 Countability adds the simple vertical chains $\Fin \implies \Cnt$ and
 $\Fin \implies \mathrm{C}_2 \implies \mathrm{C}_1$.
+Quasi-metrics link these chains to the game in \cref{sec:quasi-games}.
+In particular $\QP$ implies both $\mathrm{C}_2$ and $\CQM$, and
+$\CQM$ implies both $\QM$ and $\CSC$. The first of the latter two
+properties gives first countability and the second gives Baireness.
 
 \section{Multi-Premise Collapse Theorems}
 
-The unary chains alone leave tens of thousands of candidate profiles. What
-compresses the space to \DTNumCandidates{} candidates is a web of sharp
-multi-premise $\ZFC$ theorems connecting all four blocks. Every theorem below
+Multi-premise $\ZFC$ theorems connect the five groups. For instance,
+a $d$-space with a convergent strategy is sober, and a core-compact
+space with such a strategy is locally compact. The following results
+concern the first four groups. Each
 is formalised in \texttt{Domain\allowbreak{}Theory\allowbreak{}Core.\allowbreak{}lean},
 \texttt{Domain\allowbreak{}Theory\allowbreak{}Landmarks.\allowbreak{}lean}, or
 \texttt{Domain\allowbreak{}Theory\allowbreak{}Frontier\allowbreak{}Theorems.\allowbreak{}lean}:
@@ -95,13 +98,12 @@ A natural measure of how tightly a classification constrains a set of
 properties is the pairwise (size-$\le 2$) frontier: for every unordered pair of
 distinct properties $\{P, Q\}$ and every choice of signs $(\pm P, \pm Q)$, is
 that combination either excluded by our Lean-verified theorems or realised by a
-Lean-verified $\Tzero$ space? Across the $\binom{23}{2} \times 4 = 1{,}012$
+Lean-verified $\Tzero$ space? Across the $\binom{27}{2} \times 4 = 1{,}404$
 signed pairs, Version~\MonographVersion\ leaves
 \textbf{\DTNumUnresolvedPairs{} unresolved pairs}: every single non-excluded
 pair of properties is witnessed in $\ZFC$.
 
-The final pairs settled during the construction of this study were subtle and
-informative:
+Some examples illustrate the distinction between the properties.
 \begin{itemize}
   \item $\Core \land \neg\LCmp$ (and $\Core \land \neg\Baire$): witnessed by
     the Hofmann--Lawson space (\cref{sec:sp-hofmann-lawson}), proving that
