@@ -49,6 +49,20 @@ some o*→t into E, or below which no o of type t can be put into E, are dense i
 Miller's poset (`meetsDense_miller`) and for all finitely decisive posets (`FinitelyDecisive.meeting`), so for the
 poset with promises (`promisePoset_finitelyDecisive`), which destroys the partitions in cell 11. sigma-closed posets have it too (not in Lean).
 
+The [ladder order](../../../lean/TopologyByExample/Forcing/CompactLSpaces/LadderTightness.lean)
+preserves tightness when its index set is disjoint from a stationary set. The proof takes
+the height of the elementary submodel in that stationary set. The
+[σ-linked preservation theorem](../../../lean/TopologyByExample/Forcing/CompactLSpaces/LinkedTightness.lean)
+takes a countable ordinal good for the possible objects in each linked piece.
+For [one random real](../../../lean/TopologyByExample/Forcing/CompactLSpaces/RandomTightness.lean)
+the compact L-space principle holds in the extension if the ground model has nodes as in
+`IsGroundNodes`, since the extension is bounding. Both are also cases of the theorems for σ-bounded
+posets in [SigmaBounded](../../../lean/TopologyByExample/Forcing/GenericLSpace/SigmaBounded.lean) and
+[Random](../../../lean/TopologyByExample/Forcing/GenericLSpace/Random.lean), and a ground model with
+such nodes is in [GroundModel](../../../lean/TopologyByExample/Forcing/GenericLSpace/GroundModel.lean).
+For the countable support iterations of this plan, a proper iterand which eliminates Souslin trees
+and preserves tightness is not yet in Lean.
+
 ## 3. Parts and lines
 | part | content | comparable | lines |
 |---|---|---|---|
@@ -69,6 +83,20 @@ poset with promises (`promisePoset_finitelyDecisive`), which destroys the partit
 Rows: 11 power S and plain S need A-G, J: about 7750 lines. 11P, the same two, add H: 1600 (and do not need G). Both Q S rows add I (and H for 11P).
 All six: about 10650. "Plain S" costs nothing extra: `exists_withoutTree_of_power` and part C.
 **Order:** A, C, D, E1, E2 are done, and E3 except tightness. Next the rest of E3, E4, then F, J with B; then H, I.
+
+The [measure-or-avoidance dichotomy](../../../lean/TopologyByExample/Theorems/CompactLSpaces/FiniteWeights.lean)
+formalises the alternatives used in part 12, 1.2. The
+[topological steps](../../../lean/TopologyByExample/Theorems/CompactLSpaces/TopologicalSteps.lean)
+give a non-Lindelöf colour class from a separating colouring and identify the closure of a
+family of points with the union of its initial closures under the countable bound hypothesis.
+The forcing steps for both alternatives and the iteration assembling a model of `L` are not yet in Lean.
+For the chained-level construction of part 26, the
+[scale bound](../../../lean/TopologyByExample/Forcing/CompactLSpaces/ScaleEscape.lean) isolates
+the countability argument of 1.5. The ground construction and the finite-norm preservation
+argument are not yet in Lean.
+The [collapse theorem](../../../lean/TopologyByExample/Forcing/CompactLSpaces/Collapse.lean)
+transfers a compact L-space from a power row with continuum `ℵ₂` to its companion row.
+It uses the original nodes and produces the changed profile and the compact L-space in one extension.
 
 ## 4. Points to settle before the parts are given out
 1. *The poset of the library which destroys Souslin trees cannot be used*: it is totally proper of the kind of 8, 3.3, which
@@ -129,6 +157,8 @@ k members (o_j,rho_j) of F in K, all o_j approximate (d,t), the rho_j pairwise i
 A Souslin tree with inclusion satisfies `IsThinTree`: done, `isThinTree_of_souslin` in `Forcing/CompactLSpaces/SouslinThin.lean`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+The last paragraph of section 2 and those at the end of section 3 were added by Codex (OpenAI's AI model) working under the direction of
+Vinicius de Oliveira Rodrigues.
 
 ## 7. E2-E4: a simpler poset (files in `lean/TopologyByExample/Wip/CompactLSpaces/`)
 
