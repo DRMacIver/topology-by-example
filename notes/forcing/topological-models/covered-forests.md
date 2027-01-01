@@ -15,6 +15,19 @@ and the two with small bounding number in [Small](../../../lean/TopologyByExampl
 | `realised_hechler_noTree_power` | Hechler | `exists_coveredNodes_hechler_power` |
 | `realised_narrow_noTree_power` | Avoiding narrow sets | `exists_coveredNodes_narrow_power` |
 
+These constructions and the two below start from a countable transitive model of
+$\mathrm{ZFC}+V=L$, which the library [constructs](../../../lean/TopologyByExample/Forcing/Constructible/Consequences.lean)
+without further hypotheses. No large cardinal is used, so by the usual reflection argument
+each of these combinations is consistent if ZFC is.
+
+All six cells already had informal arguments checked by a second reader. They are in
+[part 25](../universe-principles/perfect-normality-25.md) (with the repair of its
+[check](../universe-principles/perfect-normality-check-33.md)) for the two rows with large bounding number,
+[part 18](../universe-principles/perfect-normality-18.md) and its
+[check](../universe-principles/perfect-normality-check-24.md) for the two with small bounding number, and
+[section 2.5 on property B](../universe-principles/property-B-10.md) (with its
+[check](../universe-principles/property-B-check-19.md)) for $\neg B$.
+
 ## The common forest
 
 Use [the joint preparation](../../../lean/TopologyByExample/Forcing/TraceForest/Nodes.lean).
