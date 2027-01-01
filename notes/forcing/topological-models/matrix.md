@@ -3,10 +3,10 @@
 The [key to the properties](../universe-properties.md) gives the statements and
 the [summary by column](../universe-properties.md#the-state-of-the-calculation),
 reproduced by adding `--summary` to the command below.
-The 599 forced answers and 400 pairs of opposite witnesses settle 999 questions
+The 599 forced answers and 406 pairs of opposite witnesses settle 1,005 questions
 without large cardinals. Assuming a supercompact cardinal gives the remaining
 sign of A with a large tower number and a Souslin tree, bringing the total
-to 1,000. Signs in different columns can come from different extensions.
+to 1,006. Signs in different columns can come from different extensions.
 
 Run `uv run python -m topology_by_example.universes matrix` for the table below.
 Add `--csv` for the model declarations and the rules supporting each answer, or
@@ -32,7 +32,7 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_all_large_noTree` | `----+++++--+-` | ± | ± | ± | ± | ± | ± | Y | ± | − | + | ± | − | − | ± | 2880 | 0 |
 | `realised_tower_qset_tree` | `----++++-----` | N | ± | N | − | − | − | ± | ? | − | N | N | − | − | ± | 560 | 0 |
 | `realised_tower_qset_noTree` | `----++++---+-` | ± | ± | ± | − | ± | ± | ± | ? | ? | − | N | − | − | ± | 4480 | 0 |
-| `realised_mathias_cohen_noTree_power` | `-+--+++++--+-` | + | ± | ± | Y | ± | + | Y | N | ? | + | ± | − | − | ± | 792 | 0 |
+| `realised_mathias_cohen_noTree_power` | `-+--+++++--+-` | ± | ± | ± | Y | ± | ± | Y | N | ? | + | ± | − | − | ± | 792 | 0 |
 | `realised_capture_power` | `-+--++-++----` | N | N | N | Y | N | ? | Y | N | ? | + | + | − | − | − | 72 | 0 |
 | `realised_capture_power_noTree` | `-+--++-++--+-` | ? | ? | ? | Y | ? | ? | Y | N | ? | ? | ? | − | − | − | 792 | 0 |
 | `realised_capture_plain` | `----++-++----` | N | N | N | ? | N | ? | Y | ? | ? | + | + | − | − | − | 240 | 0 |
@@ -49,7 +49,7 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_canjar` | `-----++++----` | N | − | N | N | − | ? | Y | ? | ? | ± | ± | − | N | ± | 288 | 0 |
 | `realised_qset_largeSplitting_tree` | `-----+++-----` | N | ± | N | N | − | ? | ± | ? | ? | N | N | − | N | ± | 224 | 0 |
 | `realised_qset_largeSplitting_noTree` | `-----+++---+-` | ± | ± | N | N | ± | + | ± | ? | ? | ? | N | − | N | ± | 896 | 0 |
-| `realised_bigFamilies_cohen_noTree_power` | `-+---++++--+-` | + | ± | N | Y | ± | + | Y | N | ? | + | ± | − | N | ± | 288 | 0 |
+| `realised_bigFamilies_cohen_noTree_power` | `-+---++++--+-` | ± | ± | N | Y | ± | + | Y | N | ? | + | ± | − | N | ± | 288 | 0 |
 | `realised_bigFamilies_cohen_noTree` | `-----++++--+-` | ± | ± | N | N | ± | + | Y | ? | ? | + | ± | − | N | ± | 576 | 0 |
 | `realised_filterMiller_power` | `-+---+-++----` | N | N | N | Y | N | ? | Y | N | ? | ± | ± | ± | N | ± | 48 | 0 |
 | `realised_filterMiller` | `-----+-++----` | N | − | N | N | − | ? | Y | ? | ? | ± | ± | ± | N | ± | 288 | 0 |
@@ -62,7 +62,7 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_hechler_noTree` | `--+-+++++--+-` | ± | ± | ± | N | ± | ± | Y | − | N | + | ± | − | ± | ± | 864 | 0 |
 | `realised_hechler_qset_tree` | `--+-++++-----` | N | ± | N | N | − | − | ± | − | N | N | N | − | ± | ± | 168 | 0 |
 | `realised_hechler_qset_noTree` | `--+-++++---+-` | ± | ± | ± | N | ± | ± | ± | − | N | − | N | − | ± | ± | 1344 | 0 |
-| `realised_hechler_noTree_power` | `-++-+++++--+-` | + | ± | ± | Y | ± | ± | Y | N | N | + | ± | − | ± | ± | 396 | 0 |
+| `realised_hechler_noTree_power` | `-++-+++++--+-` | ± | ± | ± | Y | ± | ± | Y | N | N | + | ± | − | ± | ± | 396 | 0 |
 | `realised_random_bounding_power` | `-++-++-++----` | N | N | N | Y | N | − | Y | N | N | + | + | − | − | ? | 36 | 0 |
 | `realised_random_bounding` | `--+-++-++----` | N | N | N | N | N | − | Y | ± | N | + | + | − | − | + | 72 | 1 |
 | `realised_random_martin_power` | `-++-++-++--+-` | + | − | − | Y | − | − | Y | N | N | + | + | − | − | ? | 396 | 0 |
@@ -80,8 +80,8 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_noSouslin_narrow` | `--+--++++--+-` | ± | ± | N | N | ± | ± | Y | − | N | + | ± | − | N | ± | 288 | 0 |
 | `realised_qset_narrow_tree` | `--+--+++-----` | N | ± | N | N | − | − | ± | − | N | N | N | − | N | ± | 112 | 0 |
 | `realised_qset_narrow_noTree` | `--+--+++---+-` | ± | ± | N | N | ± | ± | ± | − | N | ? | N | − | N | ± | 448 | 0 |
-| `realised_narrow_noTree_power` | `-++--++++--+-` | + | ± | N | Y | ± | ± | Y | N | N | + | ± | − | N | ± | 144 | 0 |
-| `realised_noSouslin_cohen_power` | `-++--++-+--+-` | N | ± | N | Y | ± | + | Y | N | N | ± | ± | − | N | ± | 72 | 0 |
+| `realised_narrow_noTree_power` | `-++--++++--+-` | ± | ± | N | Y | ± | ± | Y | N | N | + | ± | − | N | ± | 144 | 0 |
+| `realised_noSouslin_cohen_power` | `-++--++-+--+-` | N | ± | N | Y | ± | ± | Y | N | N | ± | ± | − | N | ± | 72 | 0 |
 | `realised_cohen_power` | `-++--++-+----` | N | N | N | Y | N | − | Y | N | N | ± | ± | − | N | ± | 24 | 1 |
 | `realised_cohen` | `--+--++-+----` | N | − | N | N | − | − | Y | ± | N | ± | ± | − | N | ± | 144 | 1 |
 | `realised_qset_tree` | `--+--++------` | N | ± | N | N | − | − | ± | ± | N | N | N | − | N | ± | 112 | 0 |
@@ -157,3 +157,5 @@ The exact signs are in the order BN, X, D, C, Hu, Me, R, M, E, Z, Co, O, Pa.
 | `realised_sacks_noTree` | `--+-----+--++` | − | + | − | − | + | + | + | + | − | − | − | − | − | − | `TopologyByExample.Forcing.CompactPoints.exists_sacks_ladder_points (realised_sacks_noTree)` |
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+The new forest results were integrated by Codex (OpenAI's AI model) under the direction of
+Vinicius de Oliveira Rodrigues.

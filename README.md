@@ -118,7 +118,7 @@ deployment to the site (`monographs/README.md`):
   reduces them to 101 admissible profiles, classifies both Pareto frontiers for sixteen laws
   (scores 1 and 10 at $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$ without large cardinals), develops
   forcing, proper iterations, and Cichoń's maximum with its 512-model cube, realises all 101
-  profiles as the exact spectrum of a single Boolean forcing, settles 1,000 of 1,414 profile–law
+  profiles as the exact spectrum of a single Boolean forcing, settles 1,006 of 1,414 profile–law
   cells with 23 complete 27-law models, and synthesises forcing-driven resolutions across
   compact Hausdorff spaces, topological groups, Moore spaces and Dowker filters, selection
   principles and $C_p(X)$, and $\beta\mathbb{N}\setminus\mathbb{N}$ (see
