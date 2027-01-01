@@ -9,6 +9,7 @@ public import TopologyByExample.OpenProblems.DefinitionsExt
 public import TopologyByExample.OpenProblems.Opit2Ch38To55
 public import TopologyByExample.OpenProblems.QagtPartQ3
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
+public import TopologyByExample.Theorems.AlphaTriple.Realization
 
 /-!
 # Follow-up Open Problems from the *Topology by Example* Journal
@@ -22,7 +23,8 @@ Every open problem is stated purely definitionally as a Lean 4 `Prop` with expli
 assumptions, no unfinished proofs, and no custom axioms.
 
 This file was written by Gemini 4 Neon (Google's AI model) working under the direction of
-David R. MacIver.
+David R. MacIver. The questions on row ideals and transversals were added by Codex
+(OpenAI's AI model) under the same direction.
 -/
 
 @[expose] public section
@@ -261,5 +263,16 @@ def TwoNonIsomorphicIdempotentHomogeneousFreeFilters : Prop :=
         ∃ e : ℕ ≃ {n : ℕ // n ∉ A}, ∀ S : Set ℕ,
           S ∈ ℱ₂ ↔ (((Subtype.val : {n : ℕ // n ∉ A} → ℕ) '' (e '' S)) ∪ A) ∈ ℱ₂) ∧
     ¬ ∃ σ : ℕ ≃ ℕ, ∀ S : Set ℕ, S ∈ ℱ₁ ↔ σ '' S ∈ ℱ₂
+
+open scoped Cardinal
+
+/-- TBE-J-00122. Is it consistent that 𝔭 < 𝔠 and every nested triple of
+row ideals admits an optimal realisation at the unique nonisolated point
+of a countable Hausdorff Fréchet–Urysohn space? -/
+def OptimalRowIdealsBelowContinuum : Prop :=
+  CardinalCharacteristics.pseudoIntersectionNumber < 𝔠 ∧
+    ∀ B H T : Set (Set ℕ), Alpha.Triple.Nested B H T →
+      ∃ (X : Type) (_ : TopologicalSpace X) (x : X),
+        Alpha.Triple.Ground x ∧ Alpha.Triple.Optimal x B H T
 
 end TopologyByExample.OpenProblems.JournalFollowUps
