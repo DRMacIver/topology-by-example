@@ -18,7 +18,7 @@ This module formalizes 74 flagship open problems in set-theoretic topology drawn
 The problems are organized into seven thematic sections:
 1. Hrušák and Moore's *Twenty Problems in Set-Theoretic Topology* and close companions (excluding
    the solved Malykhin Problem 9 and Nyikos Problem 16, which lives in `FrontierMined.lean`, and
-   honestly noting Boaz Tsaban's September 2026 preprint on the Lindelöf D-space problem).
+   retaining van Douwen's D-space statement, refuted by Tsaban's December 2026 preprint).
 2. Mary Ellen Rudin's surviving conjectures (Morita's conjectures, `σ`-disjoint bases,
    para-Lindelöf spaces, shrinking, and box products `□(ω+1)^ω` and `□(ω+1)^{ω₁}`; excluding the
    solved L-space conjecture and Balogh's size-`𝔠` Dowker half).
@@ -164,14 +164,14 @@ def ScarboroughStoneProblem : Prop :=
 
 /-- van Douwen's Lindelöf D-space problem [pearl-2007-open-problems-ii, Ch. 10, Problem 14,
 p. 112; Ch. 13, Question 1, p. 130]: is every regular `T₁` Lindelöf space a D-space? (Note:
-Boaz Tsaban released a September 2026 preprint claiming a resolution of the Lindelöf D-space
-problem; community verification is ongoing and stronger D-space variants remain active.) -/
+Tsaban, arXiv:2609.08039v4 (15 December 2026), Theorem 1.1 and Section 3, proves a ZFC
+counterexample; the subsequent ranked-support construction is checked in Lean.) -/
 def VanDouwenLindelofDSpace : Prop :=
   ∀ (X : Type) [TopologicalSpace X], RegularSpace X → T1Space X → LindelofSpace X → IsDSpace X
 
 /-- Paracompact D-space problem [pearl-2007-open-problems-ii, Ch. 13, Question 2, p. 130]: is
-every paracompact Hausdorff space a D-space? (See note on Tsaban's September 2026 preprint for
-the Lindelöf case.) -/
+every paracompact Hausdorff space a D-space? (Refuted in ZFC by Tsaban, arXiv:2609.08039v4,
+Theorem 1.1 and Section 7; a regular Lindelöf space is paracompact.) -/
 def GruenhageParacompactDSpace : Prop :=
   ∀ (X : Type) [TopologicalSpace X], T2Space X → ParacompactSpace X → IsDSpace X
 

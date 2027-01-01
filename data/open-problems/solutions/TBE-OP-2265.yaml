@@ -21,3 +21,9 @@ notes: >-
   later rows require infinitely many simultaneous matches. This gives the
   negative consistency half of the Lean statement. It leaves open the
   consistency of the universal assertion, which is what the source asks.
+  For the CH version announced in v3, see the separate Lean theorem
+  TopologyByExample.OpenProblems.Resolved.DelayedRows.counterexample
+  (Resolved/DelayedRowsSolution.lean). This proves the same negative side
+  from CH, not the stronger ZFC assertion; the original diamond award stands.
+  Announcement 6.2 in v4 asserts Lindelöfness of the countable power, not
+  hereditary Lindelöfness, and does not settle the present ZFC statement.
