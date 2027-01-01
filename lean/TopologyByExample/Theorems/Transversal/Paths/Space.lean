@@ -118,4 +118,10 @@ theorem first_both :
   have h : CountableCsStar D := CountableKNetwork.csStar
   exact ⟨Slice.unrestricted_of_csStar h, (CountableCsStar.transversal h).2⟩
 
+/-- Both prescriptions give the exact convergence relations. -/
+theorem tests_iff (f : BoundingIndex → ℕ → ℕ) (A : Set D) :
+    (@Converges D first origin A ↔ Confined A) ∧
+    (@Converges D (second f) origin A ↔ Bounded f A) :=
+  ⟨first_iff, second_iff⟩
+
 end TopologyByExample.Alpha.Transversal.Paths

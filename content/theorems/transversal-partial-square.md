@@ -49,3 +49,7 @@ so the map is continuous. Projection to $a,b$ gives a continuous
 left inverse. Hence it embeds the square. The partial dichotomy is
 [hereditary](subspace-partial-transversal.md), so it fails on $Z^I$.
 $\blacksquare$
+
+A [construction from two grids of binary words](transversal-path-square.md)
+gives the same separation in ZFC. It also gives the exact threshold
+$\mathfrak b$ for the full dichotomy on powers.

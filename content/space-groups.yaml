@@ -128,6 +128,8 @@
            paired-alpha-square, paired-alpha-power, matrix-axes, matrix-axes-square,
            matrix-axes-power, star-branch-space, coarse-star-branch-space,
            tagged-level-space, tagged-level-compactum,
+           finite-support-grid, height-bound-grid, word-grid-product,
+           height-bound-grid-power, word-grid-axes, word-grid-axes-square,
            noetherian-tagged-levels, open-extension-noetherian-tagged-levels]
 - id: oscillating-rows
   name: Oscillating pairs of rows

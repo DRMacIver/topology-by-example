@@ -57,3 +57,7 @@ factors satisfy it and are nonempty. $\blacksquare$
 The [union of the two axes](transversal-square-axes.md) through
 $(x,y)$ gives a single space exhibiting the
 [same failure on its square](transversal-partial-square.md).
+
+A [different pair of factors](transversal-path-pair.md) gives this
+conclusion in ZFC, with the partial dichotomy holding in all finite
+powers of each factor.
