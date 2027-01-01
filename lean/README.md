@@ -1890,6 +1890,40 @@ an ultrafilter set of rows.
   without fixed points moves off itself. `Theorems.UltrafilterStationary`
   deduces that a map preserving an ultrafilter is the identity on a member.
 
+### Ordinary and light condensation
+
+Here condensation sends a space to its condensed set, in Mathlib's sense: the sheaf of continuous
+maps from compact Hausdorff spaces (ordinary) or light profinite spaces (light). It is unrelated
+to condensations in the sense of continuous bijections.
+
+* `Operators/Kelleyfication` and `Operators/Sequentialisation` describe the
+  topology detected by compact Hausdorff spaces and by convergent sequences,
+  respectively. `SequentialisationKelleyfication` identifies both mixed
+  composites with the sequentialisation.
+* In `Theorems/Condensed/`, `Comparison` and `LightComparison` test
+  isomorphisms induced by continuous maps. `LightSequence` gives the
+  equivalent compact metrizable test. `Recovery` and `LightRecovery`
+  identify the realisations and characterise isomorphism of the objects
+  associated to two spaces. `TwoComparisons` deduces that isomorphic ordinary
+  images of spaces have isomorphic light images.
+* `FinerHausdorff` and `Marked` apply the comparison to changes of topology.
+  `Examples/Fortissimo` compares Fortissimo with its discrete copy.
+  `Examples/Markings` gives the dimension and fixed point possibilities for
+  finite markings of two circles and the dimension range on Cantor space.
+  Within each family all the marked spaces have isomorphic ordinary and light condensed sets.
+* `Monomorphisms` and `SplitCharts` exclude a common monic factor with
+  Hausdorff realisation for the two charts at a nonisolated point of a
+  compactly generated space. For a point doubled in a T₁ space,
+  `Theorems/CompactTests/DoubledPoint` proves local lifting through
+  a compact Hausdorff cover of the test domain. `DoubledPointExamples`
+  compares equalizers at a doubled sequence limit and a doubled ultrafilter.
+* In `Theorems/CompactTests/`, `DiscreteKelleyfication` tests discreteness
+  and `MarkedClassification` proves the dimension and fixed point formulas.
+  `ProbeWeight` and `ProbeWeightExamples` study the minimum weight of a
+  compact Hausdorff probe with infinite image. `IntervalCompactologies`
+  distinguishes three compact families on the interval up to isomorphism
+  by their admissible Cantor injections and paths.
+
 ### Compact tests and homeomorphism actions
 
 * `Spaces.OmegaOneEventualSuccessors` defines the topology on ω₁ whose
