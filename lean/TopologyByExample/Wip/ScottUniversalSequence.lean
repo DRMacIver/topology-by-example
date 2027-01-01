@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Wip.ScottLowerBounds
 public import TopologyByExample.Wip.ScottPrincipalIdeals
 public import TopologyByExample.Theorems.ScottClosedSubspace
+public import TopologyByExample.Theorems.PiBases
 import TopologyByExample.Theorems.WFiltered
 import TopologyByExample.Theorems.SparseTwin051
 import Mathlib.Data.Nat.Pairing
@@ -121,12 +122,25 @@ private theorem tests (c : ℕ → X) :
   rw [Function.comp_apply, Equiv.symm_apply_apply]
   exact hk
 
-/-- In the separable irreducible case without a greatest element, the
-incompatible bounds can be chosen to converge to every point. Under local
-compactness the common lower bound can itself be chosen to have no countable
-family of open sets detecting the order on its principal ideal. -/
-theorem universal_obstruction [LocallyCompactSpace X] [SeparableSpace X]
-    [IrreducibleSpace X] (hbad : ¬ ∃ z : X, ∀ y, SpecLE y z) :
+omit [DSpace X] [ScottTopologySpace X] in
+/-- Local bases at the points of a countable dense set suffice. -/
+theorem separable_pi [SeparableSpace X] [Nonempty X] : CountablePiWeight X := by
+  obtain ⟨c, hc⟩ := exists_dense_seq X
+  obtain ⟨U, hu, hn, hf⟩ := tests c
+  rw [hc.closure_range] at hn hf
+  refine ⟨range U, ⟨?_, ?_⟩, countable_range U⟩
+  · rintro _ ⟨i, rfl⟩
+    exact ⟨hu i, (hn i).right⟩
+  · intro V hv hv'
+    obtain ⟨i, hi⟩ := hf V hv (by rwa [univ_inter])
+    exact ⟨U i, mem_range_self _, hi⟩
+
+omit [FirstCountableTopology X] in
+/-- In an irreducible locally compact Scott dcpo without a greatest
+element, a countable π-base suffices to obtain the sequence and a
+common lower bound with no countable tests on its principal ideal. -/
+theorem universal_obstruction_of_piWeight [LocallyCompactSpace X] [IrreducibleSpace X]
+    (hpi : CountablePiWeight X) (hbad : ¬ ∃ z : X, ∀ y, SpecLE y z) :
     ∃ (x : X) (p : ℕ → X), ¬ ScottIdeals.CountableTests x ∧
       (∀ i, SpecLE x (p i)) ∧ (∀ y, Tendsto p atTop (𝓝 y)) ∧
       (∀ i j, i < j → ¬ SpecLE (p i) (p j) ∧ ¬ SpecLE (p j) (p i)) ∧
@@ -135,15 +149,22 @@ theorem universal_obstruction [LocallyCompactSpace X] [SeparableSpace X]
         ∀ i j, i < j → ∀ z ∈ bounds a, SpecLE (p i) z → ¬ SpecLE (p j) z := by
   have : CoreCompactSpace X := coreCompactSpace_of_locallyCompactSpace
   have hi := IrreducibleSpace.isIrreducible_univ X
-  obtain ⟨c, hc⟩ := exists_dense_seq X
-  obtain ⟨U, hu, hn, hf⟩ := tests c
-  rw [hc.closure_range] at hn hf
+  obtain ⟨B, ⟨ho, hr⟩, hc⟩ := hpi.out
+  obtain ⟨b, hb, -⟩ := hr univ isOpen_univ hi.nonempty
+  obtain ⟨U, rfl⟩ := hc.exists_eq_range ⟨b, hb⟩
+  have hu (i) : IsOpen (U i) := (ho _ (mem_range_self i)).1
+  have hn (i) : (univ ∩ U i).Nonempty := by
+    rw [univ_inter]
+    exact (ho _ (mem_range_self i)).2
+  have hf (V : Set X) (hv : IsOpen V) (hne : V.Nonempty) : ∃ i, U i ⊆ V := by
+    obtain ⟨_, ⟨i, rfl⟩, hs⟩ := hr V hv hne
+    exact ⟨i, hs⟩
   have miss : ¬ ∃ z, ∀ i, z ∈ U i := by
     rintro ⟨z, hz⟩
     apply hbad
     refine ⟨z, fun y ↦ specLE_iff_forall_isOpen.mpr ?_⟩
     intro V hv hyv
-    obtain ⟨i, hi⟩ := hf V hv ⟨y, mem_univ _, hyv⟩
+    obtain ⟨i, hi⟩ := hf V hv ⟨y, hyv⟩
     exact hi (hz i)
   have avoid : ∃ V : Set X, IsOpen V ∧ (univ ∩ V).Nonempty ∧
       ∀ x ∈ univ ∩ V, ¬ ScottIdeals.CountableTests x := by
@@ -162,7 +183,7 @@ theorem universal_obstruction [LocallyCompactSpace X] [SeparableSpace X]
   refine ⟨x, p, hW x (hs₀ ▸ hx), fun i ↦ (hp i).2, ?_, ?_, ?_⟩
   · intro y
     refine tendsto_nhds.mpr fun V hv hyv ↦ ?_
-    obtain ⟨i, hi⟩ := hf V hv ⟨y, mem_univ _, hyv⟩
+    obtain ⟨i, hi⟩ := hf V hv ⟨y, hyv⟩
     exact eventually_atTop.mpr ⟨i + 1, fun j hj ↦ hi (hs i (hm hj (hp j).1.2))⟩
   · intro i j hij
     obtain ⟨a, -, -, hl, hb⟩ := hd j
@@ -171,5 +192,16 @@ theorem universal_obstruction [LocallyCompactSpace X] [SeparableSpace X]
   intro n
   obtain ⟨a, -, hdec, hl, hb⟩ := hd n
   exact ⟨a, hdec, hl, hb⟩
+
+/-- The form used after passing to a separable closed subspace. -/
+theorem universal_obstruction [LocallyCompactSpace X] [SeparableSpace X]
+    [IrreducibleSpace X] (hbad : ¬ ∃ z : X, ∀ y, SpecLE y z) :
+    ∃ (x : X) (p : ℕ → X), ¬ ScottIdeals.CountableTests x ∧
+      (∀ i, SpecLE x (p i)) ∧ (∀ y, Tendsto p atTop (𝓝 y)) ∧
+      (∀ i j, i < j → ¬ SpecLE (p i) (p j) ∧ ¬ SpecLE (p j) (p i)) ∧
+      ∀ n, ∃ a : ℕ → X, (∀ k, SpecLE (a (k + 1)) (a k)) ∧
+        (∀ i ≤ n, p i ∈ bounds a) ∧
+        ∀ i j, i < j → ∀ z ∈ bounds a, SpecLE (p i) z → ¬ SpecLE (p j) z :=
+  universal_obstruction_of_piWeight separable_pi hbad
 
 end TopologyByExample.ScottLowerBounds

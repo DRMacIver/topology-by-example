@@ -201,6 +201,31 @@ every upper set is Scott open, including the singleton $\{a_{0,0}\}$,
 which misses every term. This is exactly where the example fails the
 original hypotheses.
 
+## Why first countability matters
+
+[He's locally compact Scott dcpo](../../content/spaces/he-dcpo/index.md)
+has a [countable $\pi$-base](../../content/spaces/he-dcpo/countable-pi-weight.md).
+Indeed every nonempty open contains a basic open set with a lower
+height threshold and finitely many excluded principal ideals. Taking
+the height larger than the threshold and the heights of all excluded
+generators avoids every exclusion. Thus the open rays of natural height
+suffice.
+
+One [unbounded sequence](../../content/spaces/he-dcpo/results/universal-sequence.md)
+converging to every point consists of maximal points of height $n$.
+Two of these have no common upper bound, so this particular sequence
+fails condition 4.
+
+There is **another sequence satisfying all four conditions**, as
+proved in [ScottHeSequence](../../lean/TopologyByExample/Wip/ScottHeSequence.lean).
+Indeed, once we have an irreducible space without a greatest point,
+the [construction](#how-a-counterexample-would-give-the-sequence)
+uses separability and first countability only to get the countable
+list of nonempty opens. A countable $\pi$-base supplies exactly that
+list. The maximal points of arbitrarily large height exclude a greatest
+point. Hence the construction applies to this space. The argument
+below gives the large compact antichains for this same sequence.
+
 ## Large compact antichains in the Scott case
 
 [`eventually_large`](../../lean/TopologyByExample/Wip/ScottCompactAntichains.lean)
@@ -685,6 +710,7 @@ To check the proofs from `lean/`, run
 ```sh
 lake build --wfail TopologyByExample.OpenProblems.Resolved.FirstCountableScottProfiles \
   TopologyByExample.Wip.Scott6120 TopologyByExample.Wip.ScottTailModel \
+  TopologyByExample.Wip.ScottHeSequence \
   TopologyByExample.Spaces.PowerNatScottAntichains TopologyByExample.Wip.ScottManyLimits \
   TopologyByExample.Wip.ScottRankCuts
 lake lint -- --no-build TopologyByExample.Theorems.ScottBranching \
@@ -696,8 +722,9 @@ lake lint -- --no-build TopologyByExample.Theorems.ScottBranching \
   TopologyByExample.Theorems.FirstCountableScottTrees \
   TopologyByExample.Theorems.FirstCountableScottSobriety \
   TopologyByExample.OpenProblems.Resolved.FirstCountableScottProfiles
+lake lint -- --no-build TopologyByExample.Spaces.HeHeight
 for module in ScottLowerBounds ScottPrincipalIdeals ScottUniversalSequence \
-  Scott6120 ScottTailModel ScottCompactAntichains \
+  Scott6120 ScottTailModel ScottHeSequence ScottCompactAntichains \
   ScottAntichainTests ScottAntichainLayers ScottAntichainObstruction \
   ScottAvoidCones ScottLimitColumns ScottManyLimits \
   ScottDenseSelection ScottAntichainSelections ScottRankCuts
