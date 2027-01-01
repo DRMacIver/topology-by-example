@@ -37,24 +37,33 @@ open Set Filter Topology TopologicalSpace TopologyByExample.CoherentScott
 namespace TopologyByExample.FirstCountableScott
 
 variable {X : Type*} [TopologicalSpace X] {I : Set (Set X)} {G : ℕ → Set X}
-  {i : ℕ} {B : Bases X} {S : Set (Tree X)}
+  {i : ℕ} {B : Bases X} {S : Set (Tree X)} {R : X → X → Prop}
 
 /-- Every member admits arbitrarily fine refinements within the family. -/
-private structure Serial (I : Set (Set X)) (G : ℕ → Set X) (B : Bases X)
+private structure Serial (I : Set (Set X)) (G : ℕ → Set X) (B : Bases X) (R : X → X → Prop)
     (i : ℕ) (S : Set (Tree X)) : Prop where
   nonempty : S.Nonempty
   valid : ∀ t ∈ S, ∃ V, Tree.Valid I G i V t
-  step : ∀ t ∈ S, ∀ k : ℕ, ∃ n ≥ k, ∃ s ∈ S, Tree.Next B n t s
+  step : ∀ t ∈ S, ∀ k : ℕ, ∃ n ≥ k, ∃ s ∈ S, Tree.Next R B n t s
+
+/-- Restricting to trees with root piece inside a fixed piece
+preserves the ability to refine. -/
+private theorem Serial.restrict (h : Serial I G B R i S) (t : Tree X) (ht : t ∈ S) :
+    Serial I G B R i {s ∈ S | s.carrier ⊆ t.carrier} := by
+  refine ⟨⟨t, ht, Subset.rfl⟩, fun _ hs ↦ h.valid _ hs.1, ?_⟩
+  intro s hs k
+  obtain ⟨n, hn, u, hu, hsu⟩ := h.step s hs.1 k
+  exact ⟨n, hn, u, ⟨hu, hsu.restriction.1.subset.trans hs.2⟩, hsu⟩
 
 /-- A sequence of refinements can meet any countable collection of opens
 containing the marked points. The children at all the stages together
 form a family to which this argument can be applied again. -/
-private theorem Serial.advance (h : Serial I G B i S) (U : ℕ → Set X)
+private theorem Serial.advance (h : Serial I G B R i S) (U : ℕ → Set X)
     (hu : ∀ j, IsOpen (U j)) (hs : ∀ t ∈ S, ∀ j, t.point ∈ U j) :
-    ∃ y ∈ G i, (∀ j, y ∈ U j) ∧
-      ∃ T, Serial I G B (i + 1) T ∧ ∀ f ∈ T, SpecLE y f.point := by
+    ∃ y ∈ G i, (∀ j, y ∈ U j) ∧ (∃ t ∈ S, y ∈ t.carrier) ∧
+      ∃ T, Serial I G B R (i + 1) T ∧ Tree.PairIn R T ∧ ∀ f ∈ T, SpecLE y f.point := by
   have step (j : ℕ) (t : S) : ∃ n ≥ j, ∃ s : S,
-      Tree.Next B n t.val s.val ∧ s.val.carrier ⊆ U j := by
+      Tree.Next R B n t.val s.val ∧ s.val.carrier ⊆ U j := by
     obtain ⟨m, hm⟩ := B.small _ _ (hu j) (hs _ t.property j)
     obtain ⟨n, hn, s, hs', hn'⟩ := h.step _ t.property (max j m)
     exact ⟨n, (le_max_left _ _).trans hn, ⟨s, hs'⟩, hn',
@@ -71,10 +80,11 @@ private theorem Serial.advance (h : Serial I G B i S) (U : ℕ → Set X)
   let F (j : ℕ) := {f | f ∈ (t j).val.children}
   have hm : Monotone F := monotone_nat_of_le_succ fun j _ hf ↦ (hg j (t j)).keep _ hf
   let T := ⋃ j, F j
-  refine ⟨y, (root 0).2.2.1 (hy 0), fun j ↦ hsub j (t j) (hy (j + 1)), T,
-    ⟨?_, ?_, ?_⟩, ?_⟩
-  · obtain ⟨f, hf⟩ := (hg 0 (t 0)).inhabited
-    exact ⟨f, mem_iUnion.mpr ⟨1, hf⟩⟩
+  have hp : Tree.PairIn R T := (hg 0 (t 0)).pair.mono (subset_iUnion F 1)
+  refine ⟨y, (root 0).2.2.1 (hy 0), fun j ↦ hsub j (t j) (hy (j + 1)),
+    ⟨_, (t 0).property, hy 0⟩, T, ⟨?_, ?_, ?_⟩, hp, ?_⟩
+  · obtain ⟨f, hf, -⟩ := hp
+    exact ⟨f false, hf false⟩
   · intro f hf
     obtain ⟨j, hj⟩ := mem_iUnion.mp hf
     obtain ⟨_, hv⟩ := h.valid _ (t j).property
@@ -91,23 +101,46 @@ private theorem Serial.advance (h : Serial I G B i S) (U : ℕ → Set X)
 
 variable [LocallyCompactSpace X] [ScottTopologySpace X]
 
-private theorem start (hi : Maximal (Avoidable univ) I)
+private theorem start (hi : Avoidable univ I) (seed : Tree.Seeds I G R)
     (ho : ∀ i, IsOpen (G i)) (hd : ∀ i, Dense (G i)) (B : Bases X)
     {O : Set X} (hO : IsOpen O) (hne : O.Nonempty) :
-    ∃ S, Serial I G B 0 S ∧ ∀ t ∈ S, t.point ∈ O := by
+    ∃ S, Serial I G B R 0 S ∧ ∀ t ∈ S, t.point ∈ O := by
   let S := {t : Tree X | (∃ V, Tree.Valid I G 0 V t) ∧ t.carrier ⊆ O}
   refine ⟨S, ⟨?_, fun _ ht ↦ ht.1, ?_⟩, ?_⟩
-  · obtain ⟨W, p, hp, hs⟩ := exists_viable hi.prop (hO.inter (ho 0))
-      (dense_iff_inter_open.mp (hd 0) O hO hne) hi.prop.empty_mem
+  · obtain ⟨W, p, hp, hs⟩ := exists_viable hi (hO.inter (ho 0))
+      (dense_iff_inter_open.mp (hd 0) O hO hne) hi.empty_mem
     obtain ⟨a, ha⟩ := p.exists_strong B W
     exact ⟨Tree.node p a [], ⟨W, .mk hp (fun _ hx ↦ (hs hx).1.2) ha
       (fun _ h ↦ (List.not_mem_nil h).elim) (fun _ h ↦ (List.not_mem_nil h).elim)⟩,
       fun _ hx ↦ (hs hx).1.1⟩
   · rintro t ⟨⟨V, ht⟩, hs⟩ k
-    obtain ⟨s, hv, hnext, _⟩ := ht.refine hi ho hd B k univ (Or.inl rfl)
+    obtain ⟨s, hv, hnext, _⟩ := ht.refine seed B k univ (Or.inl rfl)
     exact ⟨k, le_rfl, s, ⟨⟨V, hv⟩, hnext.restriction.1.subset.trans hs⟩, hnext⟩
   · rintro t ⟨⟨_, hv⟩, hs⟩
     exact hs hv.root.2.1
+
+/-- If a pair of fresh children can always be chosen with relation R
+on their root pieces, each chosen point can have two successors related
+by R. This allows both a single chain and a branching construction. -/
+theorem exists_successors (hi : Avoidable univ I) (seed : Tree.Seeds I G R)
+    (ho : ∀ i, IsOpen (G i)) (hd : ∀ i, Dense (G i)) (B : Bases X)
+    {O : Set X} (hO : IsOpen O) (hne : O.Nonempty) :
+    ∃ P : ℕ → Set X, (P 0 ∩ O).Nonempty ∧ (∀ i, P i ⊆ G i) ∧
+      ∀ i, ∀ x ∈ P i, ∃ f : Bool → X,
+        (∀ b, f b ∈ P (i + 1) ∧ SpecLE x (f b)) ∧ R (f false) (f true) := by
+  obtain ⟨S, hs, hsub⟩ := start hi seed ho hd B hO hne
+  obtain ⟨a, ha, haO, -, h⟩ := hs.advance (fun _ ↦ O) (fun _ ↦ hO) (fun t ht _ ↦ hsub t ht)
+  let P (i : ℕ) := {x ∈ G i | ∃ T, Serial I G B R (i + 1) T ∧
+    Tree.PairIn R T ∧ ∀ f ∈ T, SpecLE x f.point}
+  refine ⟨P, ⟨a, ⟨ha, h⟩, haO 0⟩, fun _ _ hx ↦ hx.1, ?_⟩
+  rintro i x ⟨-, T, ht, ⟨f, hf, hr⟩, hl⟩
+  have step (b : Bool) : ∃ y ∈ P (i + 1), SpecLE x y ∧ y ∈ (f b).carrier := by
+    obtain ⟨y, hy, hle, ⟨t, hmem, hyt⟩, ht'⟩ :=
+      (ht.restrict _ (hf b)).advance (B.nbhd x) (B.isOpen _) fun t h j ↦
+        specLE_iff_forall_isOpen.mp (hl t h.1) _ (B.isOpen _ _) (B.mem _ j)
+    exact ⟨y, ⟨hy, ht'⟩, B.spec hle, hmem.2 hyt⟩
+  choose g hg hle hm using step
+  exact ⟨g, fun b ↦ ⟨hg b, hle b⟩, hr _ (hm false) _ (hm true)⟩
 
 variable [FirstCountableTopology X]
 
@@ -119,18 +152,14 @@ theorem exists_chain (G : ℕ → Set X) (ho : ∀ i, IsOpen (G i)) (hd : ∀ i,
     ∃ x : ℕ → X, x 0 ∈ O ∧ (∀ i, x i ∈ G i) ∧ ∀ i, SpecLE (x i) (x (i + 1)) := by
   obtain ⟨B⟩ := Bases.exists_bases (X := X)
   obtain ⟨I, hi⟩ := exists_maximal_avoidable (univ : Set X)
-  obtain ⟨S, hs, hsub⟩ := start hi ho hd B hO hne
-  obtain ⟨a, ha, haO, h⟩ := hs.advance (fun _ ↦ O) (fun _ ↦ hO) (fun t ht _ ↦ hsub t ht)
-  let P (i : ℕ) := {x : X // x ∈ G i ∧
-    ∃ T, Serial I G B (i + 1) T ∧ ∀ f ∈ T, SpecLE x f.point}
+  obtain ⟨P, ⟨a, ha, haO⟩, hG, next⟩ :=
+    exists_successors hi.prop (Tree.seeds_of_dense hi ho hd B) ho hd B hO hne
   have step (i : ℕ) (x : P i) : ∃ y : P (i + 1), SpecLE x.val y.val := by
-    obtain ⟨T, ht, hl⟩ := x.property.2
-    obtain ⟨y, hy, hle, ht'⟩ := ht.advance (B.nbhd x.val) (B.isOpen _) fun t ht j ↦
-      specLE_iff_forall_isOpen.mp (hl t ht) _ (B.isOpen _ _) (B.mem _ j)
-    exact ⟨⟨y, hy, ht'⟩, B.spec hle⟩
+    obtain ⟨f, hf, -⟩ := next i _ x.property
+    exact ⟨⟨f false, (hf false).1⟩, (hf false).2⟩
   choose f hf using step
-  let x : ∀ i, P i := Nat.rec (motive := P) ⟨a, ha, h⟩ f
-  exact ⟨fun i ↦ (x i).val, haO 0, fun i ↦ (x i).property.1, fun i ↦ hf i (x i)⟩
+  let x : ∀ i, P i := Nat.rec (motive := fun i ↦ P i) ⟨a, ha⟩ f
+  exact ⟨fun i ↦ (x i).val, haO, fun i ↦ hG i (x i).property, fun i ↦ hf i (x i)⟩
 
 variable [DSpace X]
 
