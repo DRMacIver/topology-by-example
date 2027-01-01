@@ -12,7 +12,7 @@ import all TopologyByExample.Theorems.AlphaMoving.Approach
 # Comparing selection at two collapsed sets
 
 Enlarging a compact set by isolated points has no effect on which
-sets approach it. Removing countably many points from it imposes at
+sets approach it. Removing a σ-compact subset from it imposes at
 most countably many extra finite-intersection tests. Consequently
 selection for the first collapse implies it for the second.
 
@@ -31,25 +31,23 @@ open Motion
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
   [T2Space X] {F K : Set X} {f : X → Y} {g : X → Z} {y : Y} {z : Z} {k : Kind}
 
-private theorem closed_tests (hK : IsCompact K) (hs : (F \ K).Countable) :
+private theorem closed_tests (hK : IsCompact K) (hs : IsSigmaCompact (F \ K)) :
     ∃ D : ℕ → Set X, (∀ n, IsClosed (D n) ∧ Disjoint K (D n)) ∧
       F \ K ⊆ ⋃ n, interior (D n) := by
-  rcases (F \ K).eq_empty_or_nonempty with he | hn
-  · exact ⟨fun _ ↦ ∅, fun _ ↦ ⟨isClosed_empty, disjoint_empty _⟩,
-      he.subset.trans (empty_subset _)⟩
-  obtain ⟨a, ha⟩ := hs.exists_eq_range hn
-  have ht (n) : a n ∉ K := (show a n ∈ F \ K from ha ▸ mem_range_self _).2
-  choose U V hu hv hku hav hd using fun n ↦ hK.separation_of_notMem (ht n)
+  obtain ⟨A, ha, he⟩ := hs
+  have hd (n) : Disjoint K (A n) := disjoint_left.mpr fun _ hk hn ↦
+    (he.subset (mem_iUnion.mpr ⟨n, hn⟩)).2 hk
+  choose U V hu hv hku hav hd using fun n ↦
+    SeparatedNhds.of_isCompact_isCompact hK (ha n) (hd n)
   refine ⟨fun n ↦ (U n)ᶜ, fun n ↦ ⟨(hu n).isClosed_compl,
-    (disjoint_compl_right.mono_left (hku n))⟩, ?_⟩
-  rw [ha]
-  rintro _ ⟨n, rfl⟩
-  exact mem_iUnion.mpr ⟨n, mem_interior_iff_mem_nhds.mpr
-    (Filter.mem_of_superset ((hv n).mem_nhds (hav n)) (hd n).symm.subset_compl_right)⟩
+    disjoint_compl_right.mono_left (hku n)⟩, ?_⟩
+  rw [← he]
+  exact iUnion_mono fun n ↦ (hav n).trans
+    (interior_maximal (hd n).symm.subset_compl_right (hv n))
 
 /-- The only new tests required are local to the points removed. -/
 theorem approaches_iff (hF : IsCompact F) (hK : IsCompact K)
-    (ho : ∀ x ∈ K \ F, IsOpen ({x} : Set X)) (hs : (F \ K).Countable) :
+    (ho : ∀ x ∈ K \ F, IsOpen ({x} : Set X)) (hs : IsSigmaCompact (F \ K)) :
     ∃ D : ℕ → Set X, ∀ A, Approaches K A ↔ Approaches F A ∧ ∀ n, (A ∩ D n).Finite := by
   obtain ⟨D, hd, hc⟩ := closed_tests hK hs
   refine ⟨D, fun A ↦ ⟨fun ha ↦ ⟨?_, fun n ↦ ?_⟩, ?_⟩⟩
@@ -78,11 +76,11 @@ theorem approaches_iff (hF : IsCompact F) (hK : IsCompact K)
 
 /-- Selection passes between two quotient points. Only the first
 map needs to be injective away from the specified fibre. -/
-theorem compare (hf : Continuous f) (hc : IsClosedMap f) (hs : Surjective f)
+theorem compare_sigma (hf : Continuous f) (hc : IsClosedMap f) (hs : Surjective f)
     (hi : InjOn f (f ⁻¹' {y})ᶜ) (hF : IsCompact (f ⁻¹' {y}))
     (hg : Continuous g) (hd : IsClosedMap g) (ht : Surjective g)
     (hK : IsCompact (g ⁻¹' {z})) (ho : ∀ x ∈ (g ⁻¹' {z}) \ f ⁻¹' {y}, IsOpen ({x} : Set X))
-    (hn : ((f ⁻¹' {y}) \ g ⁻¹' {z}).Countable) (h : Selects k y) : Selects k z := by
+    (hn : IsSigmaCompact ((f ⁻¹' {y}) \ g ⁻¹' {z})) (h : Selects k y) : Selects k z := by
   obtain ⟨a, ha⟩ := hs y
   obtain ⟨b, hb⟩ := ht z
   obtain ⟨D, he⟩ := approaches_iff hF hK ho hn
@@ -90,5 +88,15 @@ theorem compare (hf : Continuous f) (hc : IsClosedMap f) (hs : Surjective f)
     (Selects.add_countable (D := D) (induced_selects hf hc hs hi ha h) ?_)
   intro A
   rw [induced_iff hg hd hb, induced_iff hf hc ha, he]
+
+/-- In particular one can remove countably many points. -/
+theorem compare (hf : Continuous f) (hc : IsClosedMap f) (hs : Surjective f)
+    (hi : InjOn f (f ⁻¹' {y})ᶜ) (hF : IsCompact (f ⁻¹' {y}))
+    (hg : Continuous g) (hd : IsClosedMap g) (ht : Surjective g)
+    (hK : IsCompact (g ⁻¹' {z})) (ho : ∀ x ∈ (g ⁻¹' {z}) \ f ⁻¹' {y}, IsOpen ({x} : Set X))
+    (hn : ((f ⁻¹' {y}) \ g ⁻¹' {z}).Countable) (h : Selects k y) : Selects k z := by
+  apply compare_sigma hf hc hs hi hF hg hd ht hK ho _ h
+  simpa only [biUnion_of_singleton] using
+    isSigmaCompact_biUnion hn (fun x _ ↦ (isCompact_singleton (x := x)).isSigmaCompact)
 
 end TopologyByExample.Alpha.Fibres
