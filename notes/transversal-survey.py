@@ -281,6 +281,8 @@ def verify_pairs(rows, target, additional):
     named = {sid: values for sid, guards, values in rows if not guards}
     left = "tagged-level-space" if full else "star-branch-space"
     line = "tagged-level-line" if full else "star-branch-line"
+    if named[left].get("hereditarily-realcompact") is not True:
+        raise ValueError(f"Missing hereditary realcompactness of {left}")
     expected = set()
     for xs, ys in table:
         for x in xs:
@@ -295,9 +297,10 @@ def verify_pairs(rows, target, additional):
     if additional != expected:
         raise ValueError(f"The extra pairs have changed: {additional ^ expected}")
     for pair in expected:
-        if not any(named[s].get("alpha-4") is False and named[s].get(target) is True
-                   and all(named[s].get(x) is True for x in pair)
-                   for s in ["countable-star", "symmetric-fan", "sequential-fan"]):
+        sid = "sequential-fan" if pair.intersection(games) else "symmetric-fan"
+        facts = named[sid]
+        if (facts.get("alpha-4") is not False or facts.get(target) is not True
+                or any(facts.get(x) is not True for x in pair)):
             raise ValueError(f"Missing witness against alpha-4 for {pair}")
     print(f"Verified {len(expected)} extra pairs, both deletions and failure of alpha-4")
 

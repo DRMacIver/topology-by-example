@@ -131,12 +131,17 @@ In $K$ the games use $k$-covers. The network in the second row has
 no compact-set requirement.
 
 Every combination in this table holds on a ZFC example failing
-**even $\alpha_4$**. Three examples suffice between them, the
-[countable star](../content/spaces/countable-star/index.md),
-the [symmetric fan](../content/spaces/symmetric-fan/index.md)
-and the [sequential fan](../content/spaces/sequential-fan/index.md).
-Thus in each case there is a genuine use for the dichotomy where
-the corresponding $\alpha$-property fails. Both hypotheses are essential.
+**even $\alpha_4$**. Exactly two spaces are needed.
+The [sequential fan](../content/spaces/sequential-fan/index.md)
+covers the first two rows and the
+[symmetric fan](../content/spaces/symmetric-fan/index.md) the last
+two. A single example covering all four would be
+[Hausdorff](../content/theorems/k-omega-3-space-implies-t2.md)
+by the second row and weakly first countable by the third. It would
+therefore have [$\alpha_1$](../content/theorems/weakly-first-countable-locally-hausdorff-implies-alpha-1.md)
+and hence $\alpha_4$.
+
+Each hypothesis in every pair is essential.
 The spaces below witness this simultaneously for the whole table.
 
 ### How the common criteria work
@@ -284,7 +289,7 @@ operation.
 
 ### Removing one of the two hypotheses
 
-For every retained hypothesis in a pair, the following table supplies
+For each retained hypothesis in the four-row table we have
 a ZFC counterexample to the corresponding singleton implication.
 This includes every pair in the four-row table. Take the first row
 below when retaining the left-hand hypothesis of any pair. When

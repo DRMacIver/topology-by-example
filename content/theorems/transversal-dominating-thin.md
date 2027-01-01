@@ -8,8 +8,9 @@ lean: TopologyByExample.Alpha.Transversal.DominatingMad.thin
 ---
 ## Statement
 
-Let $\mathcal F$ be a family of subsets of $X$ of size below the
-[dominating number](bounding-dominating-splitting-numbers.md) $\mathfrak d$.
+Let $\mathcal F$ be a family of subsets of $X$ with
+$|\mathcal F|<\mathfrak d$, where $\mathfrak d$ is the
+[dominating number](bounding-dominating-splitting-numbers.md).
 Suppose $S_n\subseteq X$ are infinite and each $B\in\mathcal F$
 meets $S_n$ in a finite set for all but finitely many $n$.
 

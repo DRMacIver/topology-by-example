@@ -13,7 +13,7 @@ $\mathfrak d$ equals the continuum $\mathfrak c$.
 
 There is a [maximal almost disjoint family](../glossary/almost-disjoint-family-and-tower.md)
 $\mathcal F$ of infinite subsets of $\mathbb N^2$, containing every
-vertical column, with the following property. Given distinct
+column $\{i\}\times\mathbb N$, with the following property. Given distinct
 $B_n\in\mathcal F$ and infinite $S_n\subseteq B_n$, there are
 infinite $T_n\subseteq S_n$ such that every finite union of members
 of $\mathcal F$ misses some $T_n$.
