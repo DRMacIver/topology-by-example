@@ -147,7 +147,7 @@ def fingerprint(content):
                                            'spaces', 'conditions', 'families')}).encode())
     digest.update(_CONDITION_TRANSFERS_BYTES)
     digest.update(_pkg_py_digest())
-    for name in ('lean-toolchain', 'lake-manifest.json'):
+    for name in ('lean-toolchain', 'lake-manifest.json', 'vendor/mathlib/snapshot.json'):
         path = content.root.parent / 'lean' / name
         if path.exists():
             digest.update(_cached_read_bytes(path))

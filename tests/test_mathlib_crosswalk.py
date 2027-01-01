@@ -38,6 +38,18 @@ def problems(world):
     return validate_mathlib_crosswalk(load_mathlib_crosswalk(cw), [load_source(toy)], lean_dir=lean)
 
 
+def test_local_mathlib_requires_a_matching_snapshot(world):
+    lean = world[2]
+    (lean / "lakefile.toml").write_text('[[require]]\nname = "mathlib"\npath = "vendor/mathlib"\n')
+    stamp = lean / "vendor/mathlib/snapshot.json"
+    assert any("cannot read the Mathlib pin" in p for p in problems(world))
+    stamp.parent.mkdir(parents=True)
+    stamp.write_text('{"commit":"wrong"}')
+    assert any("vendor/mathlib/snapshot.json pins wrong" in p for p in problems(world))
+    stamp.write_text('{"commit":"' + "0" * 40 + '"}')
+    assert problems(world) == []
+
+
 def test_fixture_valid(world):
     assert problems(world) == []
     cw = load_mathlib_crosswalk(world[1])

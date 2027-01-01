@@ -85,8 +85,8 @@ jobs:
 
       # Includes canonical content/prose/grid/studies, witness replay and SAT enumeration,
       # query engine tests, and strict published site build, all serially.
-      # Do not repeat those same checks as standalone CLI commands. Tests requiring Mathlib
-      # or compiled modules run in the Lean job.
+      # Do not repeat those same checks as standalone CLI commands. Tests requiring
+      # compiled modules run in the Lean job.
       - name: Tests (serial)
         run: uv run pytest -n 0 --durations=30 --ignore=tests/test_site_data.py
 
@@ -176,7 +176,7 @@ jobs:
           fi
           git fetch --no-tags --depth=1 origin "$base"
           changed=$(git diff --no-renames --name-only "$base" HEAD)
-          build_paths='^(lean/|tests/test_compiled_claims\.py$|content/|data/(open-problems|crosswalks|cardinal)|notes/(open-problems-survey/catalogue\.json|forcing/universe-(combinations|principles|properties|theorems)\.yaml)$|src/topology_by_example/[^/]+\.py$|tools/((prune_lean_cache|lean_solution_lint|lean_lint_guard|lean_ci_shards|check_awards)\.py|(check_awards|check_catalogue|lint_modules|study_inputs|RankExport)\.lean)$|\.github/workflows/checks\.yml$|\.github/actions/restore-lean-deps/)'
+          build_paths='^(lean/|tests/test_compiled_claims\.py$|content/|data/(open-problems|crosswalks|cardinal)|notes/(open-problems-survey/catalogue\.json|forcing/universe-(combinations|principles|properties|theorems)\.yaml)$|src/topology_by_example/[^/]+\.py$|tools/((prune_lean_cache|lean_solution_lint|lean_lint_guard|lean_ci_shards|vendor_mathlib|check_awards)\.py|(check_awards|check_catalogue|lint_modules|study_inputs|RankExport)\.lean)$|\.github/workflows/checks\.yml$|\.github/actions/restore-lean-deps/)'
           not_build='^(lean/(Textbooks/|.*\.md$)|src/topology_by_example/(journal|monograph_bib|field_guides|textbook_import|export)\.py$)'
           library_paths='^(rust/(tbe-query-core/|Cargo\.)|content/|data/|notes/open-problems-survey/|src/topology_by_example/|tools/lean_env_export\.lean$|tests/test_mathlib_crosswalk_data\.py$|pyproject\.toml$|uv\.lock$)'
           not_library='^src/topology_by_example/(site/|(journal|monograph_bib|field_guides|textbook_import|export)\.py$)'
@@ -184,11 +184,11 @@ jobs:
           # main's library, and a change to the library or the catalogue checks them after its build.
           proofs=false
           if grep -Eq '^rust/(tbe-query-core/|Cargo\.)' <<< "$changed"; then proofs=true; fi
-          if grep -Ev "$not_build" <<< "$changed" | grep -Eq "$build_paths"; then
+          if grep -Ev "$not_build" <<< "$changed" | grep -E "$build_paths" >/dev/null; then
             proofs=true
             echo "build=true" >> "$GITHUB_OUTPUT"
             echo "library=true" >> "$GITHUB_OUTPUT"
-          elif grep -Ev "$not_library" <<< "$changed" | grep -Eq "$library_paths"; then
+          elif grep -Ev "$not_library" <<< "$changed" | grep -E "$library_paths" >/dev/null; then
             echo "build=false" >> "$GITHUB_OUTPUT"
             echo "library=true" >> "$GITHUB_OUTPUT"
             echo "No Lean inputs changed; running only the Counterexamples test and any emitted proofs, without building or linting."
@@ -205,7 +205,7 @@ jobs:
         env:
           BASE: ${{ steps.scope.outputs.base }}
         run: |
-          prefix='lean-build-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/lakefile.toml') }}-'
+          prefix='lean-build-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/lakefile.toml', 'lean/vendor/mathlib/snapshot.json') }}-'
           suffix=; if [ "$CLEAN" = true ]; then suffix=-clean; fi
           echo "prefix=$prefix" >> "$GITHUB_OUTPUT"
           echo "key=$prefix$GITHUB_SHA-$GITHUB_RUN_ATTEMPT$suffix" >> "$GITHUB_OUTPUT"
@@ -301,7 +301,7 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ]; then
             workers=19
           elif [ "${{ github.event_name }}" = "pull_request" ] && [ -n "$BASE" ]; then
-            if ! git diff --no-renames --name-only "$BASE" HEAD | grep -Eq '^(monographs/|content/|data/sources/|src/topology_by_example/|\.github/workflows/checks\.yml$)'; then
+            if ! git diff --no-renames --name-only "$BASE" HEAD | grep -E '^(monographs/|content/|data/sources/|src/topology_by_example/|\.github/workflows/checks\.yml$)' >/dev/null; then
               workers=18
             fi
           fi
@@ -313,7 +313,7 @@ jobs:
       - name: Upload shard plan & worker source bundle
         if: steps.mode.outputs.cold == 'true'
         run: |
-          tar --exclude='lean/.lake' --exclude='lean/Textbooks' \
+          tar --exclude='lean/.lake' --exclude='lean/vendor/mathlib/.lake' --exclude='lean/Textbooks' \
             --exclude='lean/TopologyByExample/Wip' --exclude='tools/__pycache__' \
             -cf - lean tools .github/actions \
             | zstd -1 -T0 -q -o /tmp/lean-src.tar.zst
@@ -1029,6 +1029,11 @@ jobs:
         if: env.LIBRARY == 'true'
         uses: ./.github/actions/restore-lean-deps
 
+      # Only the full checkout has textbook imports, tool sources and crosswalk entries.
+      - name: Verify vendored Mathlib selection and pins
+        if: env.LIBRARY == 'true'
+        run: python3 tools/vendor_mathlib.py check
+
       # Confirm every Mathlib dependency is prebuilt before our build starts (never build Mathlib
       # from source). Skipped on a SquashFS cache hit because the immutable image was verified
       # with `lake build --no-build Mathlib` before packing.
@@ -1097,6 +1102,8 @@ jobs:
           for f in files:
               if not (f.startswith("lean/") and f.endswith(".lean") and os.path.exists(f)):
                   continue
+              if f.startswith("lean/vendor/"):
+                  continue
               text = open(f, encoding="utf-8").read()
               if f.startswith(("lean/Textbooks/", "lean/Vaught/", "lean/HilbertSmith/", "lean/ComplexDynamics/",
                                "lean/Moise/")) or "linter.style.longLine false" in text:
@@ -1109,7 +1116,7 @@ jobs:
           sys.exit(1 if bad else 0)
           PY
 
-      # Counterexamples/ declarations only inspect Mathlib sources from SquashFS, so on cold runs
+      # Counterexamples/ declarations only inspect vendored sources, so on cold runs
       # this runs during Wave 0 (0s critical-path cost) and also covers library-only PRs.
       - name: Check Counterexamples declarations
         if: env.LIBRARY == 'true'
@@ -1850,7 +1857,7 @@ jobs:
             exit 0
           fi
           git fetch --no-tags --depth=1 origin "$BASE_SHA"
-          if git diff --name-only "$BASE_SHA" HEAD | grep -Eq '^(monographs/|content/|data/sources/|src/topology_by_example/|\.github/workflows/checks\.yml$)'; then
+          if git diff --name-only "$BASE_SHA" HEAD | grep -E '^(monographs/|content/|data/sources/|src/topology_by_example/|\.github/workflows/checks\.yml$)' >/dev/null; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"

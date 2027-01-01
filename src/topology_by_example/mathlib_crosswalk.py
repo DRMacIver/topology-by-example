@@ -21,7 +21,9 @@ by :func:`check_counterexamples_source` instead.
 from __future__ import annotations
 
 import functools
+import json
 import re
+import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
@@ -482,12 +484,20 @@ def _check_decl(d: Decl, where: str, problems: list[str], seen: dict[str, tuple[
         )
 
 
-def _lean_lakefile_rev(lean_dir: Path) -> str | None:
+def _mathlib_pin(lean_dir: Path) -> tuple[str, str] | None:
+    """Locate the revision for either a local snapshot or an explicit Git requirement."""
     lf = lean_dir / "lakefile.toml"
     if not lf.is_file():
         return None
-    m = re.search(r'^rev\s*=\s*"([^"]+)"', lf.read_text(encoding="utf-8"), re.M)
-    return m.group(1) if m else None
+    for package in tomllib.loads(lf.read_text(encoding="utf-8")).get("require", []):
+        if package["name"] != "mathlib":
+            continue
+        if package.get("path") == "vendor/mathlib":
+            stamp = "vendor/mathlib/snapshot.json"
+            return f"lean/{stamp}", json.loads((lean_dir / stamp).read_bytes())["commit"]
+        if "rev" in package:
+            return "lean/lakefile.toml", package["rev"]
+    return None
 
 
 def validate_mathlib_crosswalk(
@@ -503,7 +513,7 @@ def validate_mathlib_crosswalk(
     covered. If ``pibase_crosswalk`` (a :class:`topology_by_example.crosswalk.Crosswalk`)
     is given, every ``pibase_lean`` pointer must name a pi-Base property of the
     pi-Base crosswalk's formula for the same book property. If ``lean_dir`` is
-    given, ``snapshot.yaml`` must agree with its ``lakefile.toml`` and
+    given, ``snapshot.yaml`` must agree with its Mathlib pin and
     ``lean-toolchain``.
     """
     books = list(books)
@@ -518,9 +528,13 @@ def validate_mathlib_crosswalk(
 
     # --- snapshot ---
     if lean_dir is not None and cw.snapshot:
-        rev = _lean_lakefile_rev(lean_dir)
-        if rev is not None and rev != cw.snapshot.get("commit"):
-            problems.append(f"snapshot.yaml: commit {cw.snapshot.get('commit')} but lean/lakefile.toml pins {rev}")
+        try:
+            pin = _mathlib_pin(lean_dir)
+        except (KeyError, OSError, ValueError) as exc:
+            problems.append(f"cannot read the Mathlib pin: {exc}")
+        else:
+            if pin and pin[1] != cw.snapshot.get("commit"):
+                problems.append(f"snapshot.yaml: commit {cw.snapshot.get('commit')} but {pin[0]} pins {pin[1]}")
         tc = lean_dir / "lean-toolchain"
         if tc.is_file() and tc.read_text(encoding="utf-8").strip() != cw.snapshot.get("toolchain"):
             problems.append(

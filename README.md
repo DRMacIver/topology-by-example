@@ -329,11 +329,12 @@ The published site at [topologybyexample.com][site] is generated from `content/`
 
 The Python tooling and site need [uv](https://docs.astral.sh/uv/) (which installs the Python
 version in `.python-version`). The Lean project needs [elan](https://github.com/leanprover/elan);
-`lean/lean-toolchain` selects the toolchain, and Mathlib comes from its prebuilt cache (about
-7.5 GB under `lean/.lake/`; never build Mathlib from source; see [`lean/README.md`](lean/README.md)).
+`lean/lean-toolchain` selects the toolchain. Both Lake projects use the same
+[local Mathlib subset](lean/vendor/README.md). Fetch its precompiled artifacts
+with `lake exe cache get` in `lean/` before building. See [the Lean guide](lean/README.md).
 Building monograph PDFs locally requires TeX Live (see [`monographs/README.md`](monographs/README.md)).
 A few tests skip unless [Node.js](https://nodejs.org) is installed, a π-Base clone is at
-`work/pi-base/data`, or Mathlib has been fetched into `lean/.lake/`.
+`work/pi-base/data`, or the Lean library has been built.
 
 The essentials, as continuous integration runs them (`.github/workflows/`):
 

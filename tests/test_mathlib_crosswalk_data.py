@@ -28,10 +28,8 @@ def test_mathlib_crosswalk_valid():
 
 
 def test_counterexamples_declarations():
-    """Counterexamples/ has no prebuilt cache, so its declarations are checked against the
-    Mathlib sources that `lake` fetched into lean/.lake (skipped when absent)."""
-    mathlib = LEAN_DIR / ".lake" / "packages" / "mathlib"
-    if not (mathlib / "Counterexamples").is_dir():
-        pytest.skip("no Mathlib checkout in lean/.lake (run `lake exe cache get` in lean/)")
+    """The Counterexamples sources ship with the project, even without a Lean installation."""
+    mathlib = LEAN_DIR / "vendor" / "mathlib"
+    assert (mathlib / "Counterexamples").is_dir()
     problems = check_counterexamples_source(load_mathlib_crosswalk(), mathlib)
     assert problems == [], "\n".join(problems)

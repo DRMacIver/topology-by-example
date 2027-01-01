@@ -31,8 +31,9 @@ a textbook chapter-by-chapter) whose output will be imported here, follow these 
 the import takes minutes instead of days:
 
 1. **Match the pinned toolchain & Mathlib revision when feasible.**
-   Check `lean/lean-toolchain` and `lean/lake-manifest.json` in this repo before starting
-   a new book. Matching them means `lake build <Book>` works on day one with zero API
+   Check `lean/lean-toolchain` and `lean/vendor/mathlib/snapshot.json` in this repo before starting
+   a new book. Use specific Mathlib imports covered by the [vendor guide](../lean/vendor/README.md).
+   Matching them means `lake build <Book>` works on day one with zero API
    drift. If the book was built on an older toolchain (like Engelking on `v4.36.0`),
    record `source_toolchain` and `source_mathlib` in `manifest.yaml` and isolate any
    compatibility tweaks inside Tier 2.
@@ -213,18 +214,15 @@ Lean job's dependency cache and never builds Mathlib. Locally:
 (cd lean/Textbooks && lake build Engelking.Bridge --wfail)   # bridge files are not imported by the roots
 ```
 
-Its `lakefile.toml` sets `packagesDir = "../.lake/packages"`, so it uses the main
-library's checkouts and builds of Mathlib and the other pinned dependencies, with no
-second copy, and `TopologyByExample` (required by path) is built into `lean/.lake/build`,
-shared with the main build. Its `lake-manifest.json` is written by hand, because
-`lake update` must never be run: it holds every entry of `lean/lake-manifest.json` with
-`"inherited": true`, plus a `path` entry for `TopologyByExample` with `"dir": ".."`. When
-the main pin is bumped, copy the updated entries (`rev`, `inputRev`, and any added or removed
-package) and the top-level `version` from `lean/lake-manifest.json` into it, keeping the path
-entry, `"packagesDir": "../.lake/packages"` and the package `name`, then rebuild every
-library with `--wfail` and repair what the new Mathlib breaks. The textbooks workflow fails if the two
-manifests disagree on any package's `name`, `rev` or `inputRev`. The package has no lint driver
-of its own: `lake lint` applies to the main library only.
+The textbook package uses `../vendor/mathlib` and shares the other package
+checkouts through `packagesDir = "../.lake/packages"`. It also uses the main
+`TopologyByExample` build at `lean/.lake/build`. The hand-written manifest inherits
+each main dependency, including the relative path to the local Mathlib package.
+The parent package has its own `path` entry at `..`. Keep the manifests in step
+without running `lake update`. Check both from the repository root with
+`uv run python tools/vendor_mathlib.py check`. The textbook workflow runs this
+check, verifies that Mathlib is prebuilt, and builds the default textbook targets.
+The main package's lint driver only covers the main library.
 
 ### Step 5 — Index, search, harvest, and mine
 

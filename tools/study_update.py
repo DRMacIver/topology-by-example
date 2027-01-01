@@ -153,7 +153,8 @@ def _inputs(paths, content_dir, content, lean_dir, *, solutions=(), catalogue=No
     result = {"files": external, "content_root": str(content_dir), "content_files": canonical,
               "source_files": sources}
     result["pin"] = {name: _sha(lean_dir / name) for name in
-                     ("lean-toolchain", "lake-manifest.json", "lakefile.toml") if (lean_dir/name).is_file()}
+                     ("lean-toolchain", "lake-manifest.json", "lakefile.toml", "vendor/mathlib/snapshot.json")
+                     if (lean_dir/name).is_file()}
     if content is not None:
         # Tests/clients may provide an already loaded and modified content object.
         result["provided_content_sha256"] = input_digest(content)

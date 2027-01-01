@@ -177,7 +177,7 @@ def _discover_modules(lean_dir: Path) -> tuple[dict[str, Path], set[str]]:
         if not sd.is_dir():
             continue
         # Walk with os.scandir in sorted name order without entering hidden top-level
-        # directories (the build directory) or ``Wip``.
+        # directories, separate Lake packages, or ``Wip``.
         top = os.fspath(sd)
 
         def _walk_lean(dirpath: str, parts: tuple[str, ...]) -> None:
@@ -187,7 +187,9 @@ def _discover_modules(lean_dir: Path) -> tuple[dict[str, Path], set[str]]:
             for entry in entries:
                 ename = entry.name
                 if entry.is_dir(follow_symlinks=False):
-                    if ename == "Wip" or (not parts and ename.startswith(".")):
+                    if ename == "Wip" or ename.startswith("."):
+                        continue
+                    if not parts and sd == lean_dir.resolve() and ename in {"vendor", "Textbooks"}:
                         continue
                     subdirs.append((entry.path, (*parts, ename)))
                 elif ename.endswith(".lean"):
@@ -848,7 +850,7 @@ def estimate_warm_rebuild(
         status, rel_path = parts[0].strip(), parts[1].strip()
         if not rel_path.endswith(".lean"):
             continue
-        if rel_path.startswith("lean/Textbooks/") or "/Wip/" in rel_path:
+        if rel_path.startswith(("lean/Textbooks/", "lean/vendor/")) or "/Wip/" in rel_path:
             continue
         changed_entries.append((status, rel_path))
 

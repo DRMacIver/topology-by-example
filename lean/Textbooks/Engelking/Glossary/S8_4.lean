@@ -1,6 +1,5 @@
 module
 
-public import Mathlib
 public import Engelking.Glossary.S8_3
 public import Engelking.Glossary.S3_5
 
