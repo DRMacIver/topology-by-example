@@ -316,6 +316,40 @@ for each $n$, fixed independently of $V$. Every nonempty open set
 eventually contains the entire image.
 **The sequence has an upper bound**, namely $\mathbb N$.
 
+### What first countability does imply
+
+In any first-countable space a compact antichain is $T_1$. It is
+[countable or has size exactly $\mathfrak c$](../../content/theorems/compact-antichain-dichotomy.md).
+In the uncountable case a relatively closed subset maps onto
+Cantor space. The lower bound comes from the same ranks as in the
+finite transversal argument. Each ranked closed set is countable
+because a finite set of points is a $G_\delta$. An unranked set
+splits in two, and iteration gives the surjection.
+
+In a first-countable locally compact Scott dcpo we can say more
+about the location of these antichains.
+
+* An uncountable compact antichain $K\subseteq V$ for $V$ open
+  gives a [Cantor copy in $V\cap\overline K$](../../content/theorems/scott-cantor-antichain-closure.md).
+  This keeps any upper bound. Restrict the surjection to a minimal
+  closed domain, then take its closure in the dcpo. Every nonempty
+  open set in that closure contains two disjoint nonempty opens.
+  The [binary version of the increasing sequence argument](../../content/theorems/first-countable-locally-compact-scott-cantor.md)
+  produces the embedding and a common predecessor in $V$.
+* The [criterion below a point](../../content/theorems/scott-local-compact-antichains.md)
+  is exact. There is such an antichain in $V\cap\downarrow p$
+  if and only if some closed subset of $\downarrow p$ meets $V$
+  and has no nonempty relatively open subset with a greatest point.
+* Suppose every nonempty open $V$ contains an uncountable compact
+  antichain below each sufficiently late $p_i$. Then $(p_i)$
+  converges to every point and the space has a greatest point.
+  A decreasing neighbourhood base there gives
+  [one choice for all open sets](../../content/theorems/scott-uniform-cantor-antichains.md).
+  We can choose pairwise disjoint Cantor antichains $C_i$ avoiding
+  all the $p_j$ and points $a_i$ converging to every point with
+  $a_i\le c\le p_i$ for every $c\in C_i$ on a tail. Thus even the
+  common predecessors eventually belong to $V$.
+
 ### Exempting just the greatest point
 
 The [bounded example](../../content/theorems/scott-bounded-sequence-antichains.md)
@@ -326,7 +360,7 @@ gives a fixed compact antichain $A_i\subseteq\downarrow p_i$ of
 cardinality $\mathfrak c$ for each $i$. Every nonempty open set
 contains all the $A_i$ from some index onwards.
 
-Three features of the example address the stronger restrictions
+Four features of the example address the stronger restrictions
 considered below.
 
 * No countable family of opens can distinguish all ordered pairs
@@ -340,6 +374,10 @@ considered below.
   $A_i$, giving $\mathfrak c$ distinct limits outside its range.
   The threshold for containment in an open set therefore works
   simultaneously for every finite number of limits.
+* Each $A_i$ [contains no Cantor copy](../../content/theorems/scott-antichains-without-cantor-copies.md).
+  Every continuous map from a second-countable space into $A_i$
+  has countable image. Thus passage to the closure above can be
+  necessary.
 
 The examples separate the order condition on upper bounds from
 the topology of the antichains below the terms. The contradiction
@@ -788,12 +826,19 @@ To check the proofs from `lean/`, run
 lake build --wfail TopologyByExample.OpenProblems.Resolved.FirstCountableScottProfiles \
   TopologyByExample.Spaces.PowerNatScottAntichains TopologyByExample.Spaces.ScottTailModel \
   TopologyByExample.Spaces.ScottSequenceExamples \
+  TopologyByExample.Spaces.ScottLayerCantor \
+  TopologyByExample.Theorems.ScottUniformAntichains \
+  TopologyByExample.Theorems.ScottLocalAntichains \
   TopologyByExample.Wip.Scott6120 TopologyByExample.Wip.ScottManyLimits \
   TopologyByExample.Wip.ScottRankCuts
 for module in Theorems.ScottBranching Theorems.ScottDenseLower \
   Theorems.FirstCountableScottPieces Theorems.FirstCountableScottWindows \
   Theorems.FirstCountableScottAnchors Theorems.FirstCountableScottTrees \
   Theorems.FirstCountableScottSobriety OpenProblems.Resolved.FirstCountableScottProfiles \
+  Theorems.FirstCountableScottSplitting Theorems.FirstCountableScottCantor \
+  Theorems.CompactAntichainSize Theorems.ScottCantorAntichains Theorems.ScottLocalAntichains \
+  Theorems.DisjointCantorCopies Theorems.ScottUniformAntichains \
+  Spaces.DoubleArrowCantor Spaces.ScottLayerCantor \
   Theorems.ScottSequenceConditions Theorems.ScottSequenceProducts Theorems.ScottLowerBounds \
   Theorems.ScottPrincipalIdeals Theorems.ScottUniversalSequence \
   Theorems.ScottCompactAntichains Spaces.PowerNatScottAntichains \

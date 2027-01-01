@@ -60,6 +60,11 @@ the chosen antichains [contain no Cantor copy](scott-antichains-without-cantor-c
 and admit no countable family of open sets
 distinguishing every ordered pair of distinct points.
 
+Nevertheless, whenever every nonempty open set contains an
+uncountable compact antichain below each sufficiently late term,
+one can [choose pairwise disjoint Cantor antichains](scott-uniform-cantor-antichains.md)
+below the same terms, independently of the open set.
+
 Replacing first countability by
 [countable $\pi$-weight](../properties/countable-pi-weight.md)
 gives a false statement.

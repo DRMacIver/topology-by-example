@@ -263,3 +263,8 @@ $x_0$ and a family at index one. Having obtained $x_i$, use
 $D_j=U_j(x_i)$ in the next family. These opens contain all its
 root anchors, so we obtain $x_{i+1}\in G_{i+1}$ above $x_i$ and
 a family for the next step. $\blacksquare$
+
+If every nonempty open set contains two disjoint nonempty opens,
+the construction [allows two separated successors](first-countable-locally-compact-scott-cantor.md)
+at each step. In a dcpo the suprema of the branches then give
+a Cantor copy.

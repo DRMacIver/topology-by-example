@@ -37,3 +37,8 @@ $f(k)=b$ amounts to requiring $n+1+2k+b\in B_n(f)$, an open condition.
 Hence the map is a homeomorphism onto its image, which is compact.
 For $V$ and $F$ as above, once every member of $F$ is below $n$,
 the entire antichain lies in $\uparrow F\subseteq V$. $\blacksquare$
+
+Such a [choice independent of the open set](../../../theorems/scott-uniform-cantor-antichains.md)
+is possible in every first-countable locally compact Scott dcpo
+where each nonempty open set contains an uncountable compact
+antichain below each sufficiently late term.

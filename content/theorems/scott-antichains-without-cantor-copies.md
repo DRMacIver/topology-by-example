@@ -41,3 +41,7 @@ For any value $t=g(z)$, choose a basic neighbourhood of $z$ mapped
 inside that ray. Then $t$ is the least or the greatest value of $g$
 on this basic neighbourhood. There are only countably many such values.
 The remaining values of $f$ also form a countable set. $\blacksquare$
+
+For every open $O$ containing $A_i$, the set $O\cap\overline{A_i}$
+[does contain a Cantor copy](scott-cantor-antichain-closure.md),
+still below $p_i$.

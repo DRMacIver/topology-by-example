@@ -34,3 +34,6 @@ The upper bound occurs even for
 [compact antichains below the terms of a single sequence](../spaces/power-nat-scott/results/compact-antichains.md)
 in a second-countable Scott space. Other such antichains
 [contain no Cantor copy](scott-antichains-without-cantor-copies.md).
+In a first-countable locally compact Scott dcpo the
+[closure always contains one](scott-cantor-antichain-closure.md)
+when the compact antichain is uncountable.

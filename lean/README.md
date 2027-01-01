@@ -1706,6 +1706,21 @@ to the Suslin double arrow for TBE-OP-8609.
   `FirstCountableScottTrees` makes compatible choices in successive dense
   open sets. `OpenProblems.Resolved.FirstCountableScottProfiles` rules out
   TBE-OP-6120, 6121, 6126 and 6127.
+* `Theorems.FirstCountableScottSplitting` finds two separated successors
+  in the same construction when every nonempty open set contains two
+  disjoint nonempty open sets. `FirstCountableScottCantor` uses branch
+  suprema to embed Cantor space inside a countable intersection of dense
+  open sets.
+* `Theorems.CompactAntichainSize` shows that an uncountable compact
+  antichain in a first-countable space has size continuum and a relatively
+  closed subset mapping onto Cantor space. Under the additional hypotheses
+  of local compactness and the Scott topology of a dcpo,
+  `ScottCantorAntichains` finds a Cantor copy in its closure and
+  `ScottLocalAntichains` characterises the locally closed sets containing
+  such antichains. `DisjointCantorCopies` and `ScottUniformAntichains`
+  give a single sequence of disjoint Cantor antichains below the terms
+  of a sequence whenever suitable antichains exist eventually in each
+  nonempty open set.
 * `Spaces.PowerNatScottAntichains` exhibits a bounded sequence converging
   to every point in the Scott powerset of the naturals. Each term dominates
   a compact Cantor antichain. Every nonempty open set eventually contains
@@ -1733,6 +1748,8 @@ to the Suslin double arrow for TBE-OP-8609.
   example have size continuum and admit no countable order tests. Each
   contains a countable subset that fails to be a relative $G_\delta$ and
   a sequence converging to every point of the antichain.
+  `Spaces.ScottLayerCantor` uses `Spaces.DoubleArrowCantor` to show that
+  each antichain has no uncountable second-countable subspace.
 * `Theorems.ScottSequenceProducts` transports these antichains along
   unbounded sequences with a common predecessor and upper bounds for
   finite subsets. `Spaces.SupportScottSequence` finds such a sequence
