@@ -15,8 +15,10 @@ import TopologyByExample.OpenProblems.Resolved.UltrafilterOperators
 
 The catalogue invariant uses raw basis size. Every qualifying compactum
 has uncountable weight, so the infinite floor in the probe invariant does
-not affect the witness class. Comparing witnesses bounds the light minimum
-between the splitting number and the Grothendieck minimum.
+not affect the witness class. The identification is in the base universe,
+where the catalogue states its invariants. Comparing witnesses places the
+light minimum between the splitting number and the Grothendieck minimum.
+No catalogue problem is settled here.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 Deklan Webster.
