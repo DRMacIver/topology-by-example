@@ -85,6 +85,17 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `DeltaSetPaths` bound the size of compact subspaces and path images.
   `WeaklySigmaDiscreteKernels` constructs closed discrete kernels.
   `Spaces/PsiDiscreteCovers` includes local countability criteria.
+* `Theorems/QuasiDefs` defines quasi-metrizability, Smyth completeness,
+  convergent strong Choquet play and quasi-Polishness. `QuasiBase`,
+  `QuasiGame` and `QuasiForward` prove the game characterisation in
+  `QuasiPolish`. `QuasiLocal` covers locally compact sober spaces and
+  `QuasiClassical` identifies regular quasi-Polish spaces with Polish spaces.
+  `QuasiTransfers`, `QuasiGDelta`, `QuasiPi` and `QuasiExtensions`
+  treat constructions by distances. `QuasiStrategy`, `QuasiStrategyPi`,
+  `QuasiStrategyExtensions`, `QuasiImages` and `QuasiQuotients` treat
+  constructions by games. `QuasiNeighbourhoods` localises the quotient
+  argument. `QuasiDoubleOrigin` and `QuasiSorgenfrey` give examples
+  separating the properties.
 * `Theorems/CompletelyBaireCriteria` treats closed subspaces using
   well-filteredness and the nodec property. `Spaces/RealDirectSumVolterra`
   separates two dense Gδ sets by the sign of the last nonzero coordinate.
