@@ -63,3 +63,5 @@ gives a false statement.
 [He's locally compact Scott dcpo](../spaces/he-dcpo/index.md)
 has a [countable $\pi$-base](../spaces/he-dcpo/countable-pi-weight.md)
 and an [unbounded sequence converging to every point](../spaces/he-dcpo/results/universal-sequence.md).
+In fact [each of the four hypotheses is necessary](scott-sequence-hypotheses.md)
+even to ensure that such a sequence is bounded.

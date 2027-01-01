@@ -26,6 +26,9 @@ entire sequence configuration with exactly one exception. The
 greatest point is allowed to dominate infinitely many terms. On
 dropping first countability,
 [He's example](#why-first-countability-matters) needs no exceptions.
+In fact [all four hypotheses are necessary](#dropping-one-hypothesis)
+even if the same compact antichains have to satisfy the stronger
+conditions on order tests, countable subsets and simultaneous limits.
 
 The proof of sobriety proceeds by
 [choosing an increasing sequence through dense opens](../../content/theorems/first-countable-locally-compact-scott-chains.md).
@@ -323,24 +326,58 @@ gives a fixed compact antichain $A_i\subseteq\downarrow p_i$ of
 cardinality $\mathfrak c$ for each $i$. Every nonempty open set
 contains all the $A_i$ from some index onwards.
 
-Two features of the example address the stronger restrictions
+Three features of the example address the stronger restrictions
 considered below.
 
 * No countable family of opens can distinguish all ordered pairs
   of different points of $A_i$. This follows by mapping the
   [double arrow](../../content/spaces/double-arrow/index.md)
   continuously and injectively into $A_i$.
-* One injective sequence in $A_i$ has infinitely many distinct
-  limits in $A_i$ outside its range. The threshold for containment
-  in an open set thus works simultaneously for every finite
-  number of limits.
+* There is a countable subset which is not a relative $G_\delta$.
+  Take in the double arrow the full preimage of a countable dense
+  subset of the unit interval, then use the same injection.
+* One injective sequence in $A_i$ converges to **every point** of
+  $A_i$, giving $\mathfrak c$ distinct limits outside its range.
+  The threshold for containment in an open set therefore works
+  simultaneously for every finite number of limits.
 
 The examples separate the order condition on upper bounds from
 the topology of the antichains below the terms. The contradiction
 in the original problem comes from the impossibility of avoiding
 a greatest point.
 
-### An unbounded sequence would require more
+### Dropping one hypothesis
+
+The [four examples](../../content/theorems/scott-sequence-hypotheses.md)
+in [`ScottSequenceExamples`](../../lean/TopologyByExample/Spaces/ScottSequenceExamples.lean)
+each satisfy conditions 1–4 with no exceptions, with the same three
+features of their compact antichains. The [product argument](../../lean/TopologyByExample/Theorems/ScottSequenceProducts.lean)
+pairs the bounded example with a second factor supplying a sequence
+$(q_i)$ converging to every point with a common lower bound, upper
+bounds for all finite sets of terms, and no upper bound for the whole
+sequence. The new antichains are $A_i\times\{q_i\}$.
+
+| Hypothesis omitted | Second factor |
+| --- | --- |
+| First countability | [He's dcpo](../../content/spaces/he-dcpo/index.md), retaining a countable $\pi$-base |
+| Local compactness | [Trees with nested supports](../../content/spaces/support-scott/results/unbounded-sequence.md) |
+| The Scott topology | [The tail example](#why-the-scott-hypothesis-matters) |
+| Directed completeness | [The natural numbers with the upper-set topology](../../content/spaces/nat-upper-alexandrov/index.md) |
+
+In the [support trees](../../lean/TopologyByExample/Spaces/SupportScottSequence.lean)
+the usual sequence of maximal points would fail the finite upper
+bound requirement. Choose trees approximating those points whose
+supports contain tails of the sequence. Now any finite family of
+trees has a common upper bound in the intersection of these tails.
+
+### Earlier conditional obstructions
+
+The following arguments preceded the sobriety proof. They start
+with a hypothetical unbounded universal sequence under all four
+hypotheses. The bounded example above realises the conclusions
+about countable order tests, simultaneous limits and countable
+subsets. The later argument about ranks also requires a rank
+function, which cannot exist in the presence of a greatest point.
 
 For an antichain $A$, a countable family of opens tests the order if
 for every **ordered** pair of distinct points $x,y\in A$ some member
@@ -750,18 +787,19 @@ To check the proofs from `lean/`, run
 ```sh
 lake build --wfail TopologyByExample.OpenProblems.Resolved.FirstCountableScottProfiles \
   TopologyByExample.Spaces.PowerNatScottAntichains TopologyByExample.Spaces.ScottTailModel \
-  TopologyByExample.Spaces.ScottHeSequence TopologyByExample.Spaces.ScottBoundedSequence \
+  TopologyByExample.Spaces.ScottSequenceExamples \
   TopologyByExample.Wip.Scott6120 TopologyByExample.Wip.ScottManyLimits \
   TopologyByExample.Wip.ScottRankCuts
 for module in Theorems.ScottBranching Theorems.ScottDenseLower \
   Theorems.FirstCountableScottPieces Theorems.FirstCountableScottWindows \
   Theorems.FirstCountableScottAnchors Theorems.FirstCountableScottTrees \
   Theorems.FirstCountableScottSobriety OpenProblems.Resolved.FirstCountableScottProfiles \
-  Theorems.ScottSequenceConditions Theorems.ScottLowerBounds \
+  Theorems.ScottSequenceConditions Theorems.ScottSequenceProducts Theorems.ScottLowerBounds \
   Theorems.ScottPrincipalIdeals Theorems.ScottUniversalSequence \
   Theorems.ScottCompactAntichains Spaces.PowerNatScottAntichains \
   Spaces.HeHeight Spaces.ScottHeSequence Spaces.ScottTailModel \
   Spaces.ScottPrefixMarkers Spaces.ScottSplitChains Spaces.ScottBoundedSequence \
+  Spaces.SupportScottSequence Spaces.ScottSequenceExamples \
   Wip.Scott6120 Wip.ScottAntichainTests Wip.ScottAntichainLayers \
   Wip.ScottAntichainObstruction Wip.ScottAvoidCones Wip.ScottLimitColumns \
   Wip.ScottManyLimits Wip.ScottDenseSelection Wip.ScottAntichainSelections Wip.ScottRankCuts

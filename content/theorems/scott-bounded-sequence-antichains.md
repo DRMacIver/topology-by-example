@@ -28,12 +28,16 @@ following properties.
   distinct terms of $(p_i)$.
 * There are compact antichains $A_i\subseteq\downarrow p_i$ of
   cardinality $\mathfrak c$, each without countable order tests.
-  Each $A_i$ contains an injective sequence with infinitely many
-  limits in $A_i$ outside its range. Every nonempty open set
-  contains **all of $A_i$** for every sufficiently large $i$.
+  Each $A_i$ has a countable subset that is not a relative $G_\delta$.
+  It contains an injective sequence converging to **every**
+  point of $A_i$, with $\mathfrak c$ limits outside its range.
+  Every nonempty open set contains **all of $A_i$** for every
+  sufficiently large $i$.
 
 The exception for $\top$ is necessary by
 [first-countable Scott sobriety](first-countable-locally-compact-scott-d-space-implies-sober.md).
+It can be removed on
+[dropping any one of the four hypotheses](scott-sequence-hypotheses.md).
 
 ## Proof
 
@@ -82,10 +86,7 @@ about lower bounds.
 For fixed $i$, the $r_{i,k}$ form an antichain below $r_i$.
 As $k$ tends to infinity they converge to $r_i$, since the second
 omission eventually avoids each finite set of requirements.
-They therefore converge to each $r_{i,l}$ as well. Their range is
-compact, since an open set containing its first point covers a tail.
-The subsequence with even indices has every odd-indexed point as a
-limit outside its range.
+They therefore converge to each $r_{i,l}$ as well.
 
 *The double arrow.* Let $D$ be the
 [double arrow space](../spaces/double-arrow/index.md).
@@ -134,19 +135,43 @@ greatest point of $P$ elsewhere. The map $d_i:D\to Y$ is continuous
 and its image is an antichain, since comparing two images compares
 the parameters in both orders. Now take
 $$
-x=(\bot_R,\top_Y),\qquad p_i=(r_i,\top_Y),\qquad
-A_i=\{r_{i,k}:k\in\mathbb N\}\times d_i(D).
+x=(\bot_R,\top_Y),\qquad p_i=(r_i,\top_Y).
 $$
 The decreasing bounds above work with second coordinate $\top_Y$.
-Each $A_i$ is a compact antichain below $p_i$ of
-[cardinality $\mathfrak c$](../spaces/double-arrow/cardinality-c.md).
-Fixing $t$ and using the even values of $k$ gives the sequence
-with infinitely many limits.
-Fixing $k$ gives a continuous injection from $D$ into $A_i$.
-Likewise $t\mapsto(\bot_R,d_0(t))$ maps $D$ continuously and
-injectively onto an antichain in $\downarrow x$. In either case
-countable order tests would pull back to a countable family
+
+*The antichains.* Place a copy of $D$ above $r_{i,0}$ and a single
+point above each $r_{i,k+1}$. Put
+$$
+A_i =
+  \{(r_{i,0},d_i(t)):t\in D\}
+  \ \cup\ \{(r_{i,k+1},\top_Y):k\in\mathbb N\}.
+$$
+This is an antichain below $p_i$. Different indices are incomparable
+in the first coordinate and distinct points at index zero are
+incomparable in the second. The sequence in the second set converges
+to every point of $A_i$. Indeed, its first coordinate converges to
+every $r_{i,l}$ and its second is always greatest.
+Its range is compact, since an open set containing its first point
+covers a tail. The first set is a continuous image of $D$, hence
+also compact. It lies outside the range of the sequence and has
+[cardinality $\mathfrak c$](../spaces/double-arrow/cardinality-c.md),
+so $|A_i|=\mathfrak c$ as well.
+
+The continuous injection $t\mapsto(r_{i,0},d_i(t))$ takes $D$ into
+$A_i$. Likewise $t\mapsto(\bot_R,d_0(t))$ maps $D$ continuously
+and injectively onto an antichain in $\downarrow x$. In either
+case countable order tests would pull back to a countable family
 separating the points of $D$.
+
+Let $S$ be the preimage of a countable dense set $Q$ under the
+[projection](../spaces/double-arrow/results/projection.md)
+$D\to[0,1]$. Its fibres are finite, so $S$ is countable. If $S$
+were a $G_\delta$ in $D$, its complement would be a countable
+union of compact sets. Their images would be closed sets missing
+$Q$, hence nowhere dense, covering $[0,1]\setminus Q$. As $Q$ is
+itself meagre, this contradicts the Baire theorem. The image of
+$S$ in $A_i$ under the injection above therefore cannot be a
+relative $G_\delta$, since its preimage would be a $G_\delta$ in $D$.
 
 Finally $A_i$ has a common lower bound whose first coordinate is
 $(I_i,I_i\times\mathbb N)$ and whose second coordinate equals
