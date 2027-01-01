@@ -66,18 +66,14 @@ private theorem fibre {a : X} {p : Z → X} (hp : Continuous p) (ha : IsOpen ({a
     exact ⟨hu u, fun e ↦ (show u = z from e).symm ▸ hez⟩
   exact h ▸ ha.preimage hp
 
-/-- A counterexample to preservation of the partial dichotomy under
-products of two countable almost discrete spaces gives one under squares.
-The unrestricted full dichotomy can be retained throughout. -/
-theorem exists_square_of_failure [Countable X] [Countable Y] [T2Space X] [T2Space Y]
+/-- If the product fails the partial dichotomy, the two axes form
+a subspace with the partial dichotomy whose square lacks it. -/
+theorem exists_axes_of_failure [T2Space X] [T2Space Y]
     [FrechetUrysohnSpace X] [FrechetUrysohnSpace Y] [AlmostDiscreteSpace X]
-    [AlmostDiscreteSpace Y] (hx : UnrestrictedFullTransversalDichotomy X)
-    (hy : UnrestrictedFullTransversalDichotomy Y) (hp : PartialTransversalDichotomy X)
+    [AlmostDiscreteSpace Y] (hp : PartialTransversalDichotomy X)
     (hq : PartialTransversalDichotomy Y) (hn : ¬PartialTransversalDichotomy (X × Y)) :
-    ∃ (Z : Type) (_ : TopologicalSpace Z), Countable Z ∧ T2Space Z ∧
-      FrechetUrysohnSpace Z ∧ AlmostDiscreteSpace Z ∧
-      UnrestrictedFullTransversalDichotomy Z ∧ PartialTransversalDichotomy Z ∧
-      ¬PartialTransversalDichotomy (Z × Z) := by
+    ∃ W : Set (X × Y), FrechetUrysohnSpace W ∧ AlmostDiscreteSpace W ∧
+      PartialTransversalDichotomy W ∧ ¬PartialTransversalDichotomy (W × W) := by
   obtain ⟨x, hnx, hox⟩ := AlmostDiscreteSpace.exists_not_isOpen_singleton (X := X)
   obtain ⟨y, -, hoy⟩ := AlmostDiscreteSpace.exists_not_isOpen_singleton (X := Y)
   let W := {p : X × Y | p.2 = y ∨ p.1 = x}
@@ -116,9 +112,24 @@ theorem exists_square_of_failure [Countable X] [Countable Y] [T2Space X] [T2Spac
   have h' := partialAt_iff_binary he.injective hg.injective
     (converges_image_iff he (show e x = w from rfl))
     (converges_image_iff hg (show g y = w from rfl)) hc
-  exact ⟨W, _, inferInstance, inferInstance, frechet_cross he hg (x := x) (y := y) rfl rfl hc ho,
-    ⟨w, hw, ho⟩, (hx.prod hy).of_inducing IsEmbedding.subtypeVal.isInducing,
+  exact ⟨W, frechet_cross he hg (x := x) (y := y) rfl rfl hc ho, ⟨w, hw, ho⟩,
     (partial_iff_at ho).mpr (h'.mpr ⟨hp.out x, hq.out y⟩),
     fun h ↦ hn (h.of_embedding (he.prodMap hg))⟩
+
+/-- A counterexample to preservation of the partial dichotomy under
+products of two countable almost discrete spaces gives one under squares.
+The unrestricted full dichotomy can be retained throughout. -/
+theorem exists_square_of_failure [Countable X] [Countable Y] [T2Space X] [T2Space Y]
+    [FrechetUrysohnSpace X] [FrechetUrysohnSpace Y] [AlmostDiscreteSpace X]
+    [AlmostDiscreteSpace Y] (hx : UnrestrictedFullTransversalDichotomy X)
+    (hy : UnrestrictedFullTransversalDichotomy Y) (hp : PartialTransversalDichotomy X)
+    (hq : PartialTransversalDichotomy Y) (hn : ¬PartialTransversalDichotomy (X × Y)) :
+    ∃ (Z : Type) (_ : TopologicalSpace Z), Countable Z ∧ T2Space Z ∧
+      FrechetUrysohnSpace Z ∧ AlmostDiscreteSpace Z ∧
+      UnrestrictedFullTransversalDichotomy Z ∧ PartialTransversalDichotomy Z ∧
+      ¬PartialTransversalDichotomy (Z × Z) := by
+  obtain ⟨W, hf, ha, hb, he⟩ := exists_axes_of_failure hp hq hn
+  exact ⟨W, _, inferInstance, inferInstance, hf, ha,
+    (hx.prod hy).of_inducing IsEmbedding.subtypeVal.isInducing, hb, he⟩
 
 end TopologyByExample.Alpha

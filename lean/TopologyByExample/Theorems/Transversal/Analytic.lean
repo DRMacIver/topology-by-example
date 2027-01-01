@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.Transversal.Positive
+public import TopologyByExample.Theorems.Transversal.Product.AllRows
 public import TopologyByExample.Theorems.Transversal.Negative
 public import TopologyByExample.Theorems.AlphaControl.Descriptive
 public import TopologyByExample.Theorems.AlphaOpenCodes
@@ -53,18 +54,25 @@ theorem Transversal.HasFull.of_analytic (h : HasFull x s) (hs : Rows x s)
       infer_instance) (fun z _ ↦ ho z) hb
 
 /-- A single enumeration of the space suffices, with repetitions allowed. -/
-theorem fullAt_of_analytic (hf : Surjective f)
+theorem allRowsAt_of_analytic (hf : Surjective f)
     (ha : AnalyticSet (codes (convergingFamily x f)) ∨ AnalyticSet (codes (avoidingFamily x f))) :
-    FullAt x := by
+    AllRowsAt x := by
+  apply allRowsAt_iff_disjoint.mpr
   intro s hs hd ht
   obtain ⟨A, hl, hc⟩ := HasFull.of_analytic ht hs hd (fun _ _ _ ↦ hf _) ha
-  exact ⟨A, hl, all_infinite hc⟩
+  exact ⟨A, hl, hc⟩
+
+theorem fullAt_of_analytic (hf : Surjective f)
+    (ha : AnalyticSet (codes (convergingFamily x f)) ∨ AnalyticSet (codes (avoidingFamily x f))) :
+    FullAt x :=
+  (allRowsAt_of_analytic hf ha).unrestricted.fullAt
 
 /-- The choice of code may be made on each countable support separately. -/
-theorem fullAt_of_analytic_supports
+theorem allRowsAt_of_analytic_supports
     (ha : ∀ f : ℕ → X, Injective f → x ∈ range f →
       AnalyticSet (codes (convergingFamily x f)) ∨ AnalyticSet (codes (avoidingFamily x f))) :
-    FullAt x := by
+    AllRowsAt x := by
+  apply allRowsAt_iff_disjoint.mpr
   intro s hs hd ht
   let D := insert x (⋃ i, s i)
   have : Countable D := ((countable_iUnion fun i ↦ (hs i).1).insert x).to_subtype
@@ -78,7 +86,13 @@ theorem fullAt_of_analytic_supports
   obtain ⟨A, hl, hc⟩ := HasFull.of_analytic ht hs hd
     (fun i ↦ (subset_iUnion s i).trans ((subset_insert _ _).trans sub))
     (ha g hin (sub (mem_insert _ _)))
-  exact ⟨A, hl, all_infinite hc⟩
+  exact ⟨A, hl, hc⟩
+
+theorem fullAt_of_analytic_supports
+    (ha : ∀ f : ℕ → X, Injective f → x ∈ range f →
+      AnalyticSet (codes (convergingFamily x f)) ∨ AnalyticSet (codes (avoidingFamily x f))) :
+    FullAt x :=
+  (allRowsAt_of_analytic_supports ha).unrestricted.fullAt
 
 /-- Analyticity of sequence convergence on every countable support suffices. -/
 theorem fullAt_of_analytic_sequences
