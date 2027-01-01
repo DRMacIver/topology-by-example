@@ -44,6 +44,20 @@ private theorem no_hit {I : Type} [Finite I] {f : BoundingIndex → ℕ → ℕ}
   obtain ⟨n, hn, hm⟩ := (he.and ((hr'.comp hφ.tendsto_atTop).eventually hc)).exists
   exact (hp (φ n)).1.2.not_ge (hm _ ⟨(hp (φ n)).1.1, hn⟩)
 
+/-- In the absence of a capture, removing finitely many points per row
+eliminates every partial hit. This includes families with finite rows. -/
+theorem thin_tuples {I : Type} [Finite I] {f : BoundingIndex → ℕ → ℕ} (hf : Scale f)
+    {s : ℕ → Set (I → D)} (hg : ∀ r, BoundedTuples f (s r))
+    (hn : ¬∃ A, BoundedTuples f A ∧ {r | (s r ∩ A).Infinite}.Infinite) :
+    ∃ t : ℕ → Set (I → D), (∀ r, t r ⊆ s r ∧ (s r \ t r).Finite) ∧
+      ∀ A, BoundedTuples f A → {r | (t r ∩ A).Nonempty}.Finite := by
+  obtain ⟨u, hu⟩ := Countable.exists_injective_nat (I → D)
+  obtain ⟨g, h⟩ := exclude_all hf hg hn u
+  refine ⟨fun r ↦ {x ∈ s r | g r < u x}, fun r ↦ ⟨fun _ hx ↦ hx.1, ?_⟩,
+    fun _ ha ↦ not_infinite.mp (no_hit hf h ha)⟩
+  exact ((finite_Iic (g r)).preimage hu.injOn).subset fun x hx ↦
+    le_of_not_gt fun he ↦ hx.2 ⟨hx.1, he⟩
+
 /-- For finite tuples, infinite partial hits on every thinning give one
 bounded set of tuples meeting infinitely many rows infinitely. The rows
 may overlap. All projections have finite fibres on each row and on
@@ -55,13 +69,11 @@ theorem partial_tuples {I : Type} [Finite I] {f : BoundingIndex → ℕ → ℕ}
       ∃ A, BoundedTuples f A ∧ {r | (t r ∩ A).Nonempty}.Infinite) :
     ∃ A, BoundedTuples f A ∧ {r | (s r ∩ A).Infinite}.Infinite := by
   by_contra hn
-  obtain ⟨u, hu⟩ := Countable.exists_injective_nat (I → D)
-  obtain ⟨g, h⟩ := exclude_all hf hg hn u
-  let t (r : ℕ) := {x ∈ s r | g r < u x}
-  have ht (r) : t r ⊆ s r ∧ (t r).Infinite := by
-    refine ⟨fun _ hx ↦ hx.1, ((hi r).sdiff ((finite_Iic (g r)).preimage hu.injOn)).mono ?_⟩
-    exact fun _ hx ↦ ⟨hx.1, lt_of_not_ge hx.2⟩
-  obtain ⟨A, ha, he⟩ := hh t ht
-  exact no_hit hf h ha he
+  obtain ⟨t, ht, he⟩ := thin_tuples (s := s) hf hg hn
+  have hi' (r) : (t r).Infinite :=
+    ((hi r).sdiff (ht r).2).mono fun x (hx : x ∈ s r \ (s r \ t r)) ↦
+      not_not.mp fun h ↦ hx.2 ⟨hx.1, h⟩
+  obtain ⟨A, ha, he'⟩ := hh t fun r ↦ ⟨(ht r).1, hi' r⟩
+  exact he' (he A ha)
 
 end TopologyByExample.Alpha.Transversal.Paths
