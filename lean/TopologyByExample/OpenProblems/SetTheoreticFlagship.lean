@@ -164,7 +164,7 @@ def ScarboroughStoneProblem : Prop :=
 
 /-- van Douwen's Lindelöf D-space problem [pearl-2007-open-problems-ii, Ch. 10, Problem 14,
 p. 112; Ch. 13, Question 1, p. 130]: is every regular `T₁` Lindelöf space a D-space? (Note:
-Tsaban, arXiv:2609.08039v4 (15 December 2026), Theorem 1.1 and Section 3, proves a ZFC
+Tsaban, arXiv:2609.08039v4 (15 December 2026), Theorem 1.1 and Section 3, gives a ZFC
 counterexample; the subsequent ranked-support construction is checked in Lean.) -/
 def VanDouwenLindelofDSpace : Prop :=
   ∀ (X : Type) [TopologicalSpace X], RegularSpace X → T1Space X → LindelofSpace X → IsDSpace X
