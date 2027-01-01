@@ -47,3 +47,6 @@ All three give [positive selectors](../theorems/alpha-row-selectors.md).
 They exclude both [maximal ideals](../theorems/alpha-triple-cohen.md)
 and [a fixed tall $F_\sigma$ ideal](../theorems/alpha-row-blocks-cohen.md)
 as cofinite row ideals.
+
+The [same construction](../theorems/alpha-bounds-negative.md)
+also gives $\operatorname{non}(\mathcal M)=\aleph_1$.

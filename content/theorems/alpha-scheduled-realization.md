@@ -55,3 +55,6 @@ Universal optimal realisation suffices to
 [display a sequence of triples on mutually disjoint rows](alpha-scheduled-together.md),
 to [prescribe the exact compatible $\alpha$-properties](alpha-scheduled-criterion.md)
 and to [separate $\alpha_{1.5}$ from $\alpha_1$](alpha-scheduled-first-gap.md).
+
+The [consistency of the row bounds hypothesis](alpha-bounds-consistent.md)
+therefore answers TBE-OP-11786 affirmatively.

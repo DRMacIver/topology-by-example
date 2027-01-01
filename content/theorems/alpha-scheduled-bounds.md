@@ -56,3 +56,8 @@ $\blacksquare$
 This clause gives [bounds on three cardinal characteristics](alpha-scheduled-cardinals.md).
 The clause involving $d(e_s(k))$ gives
 [finite coverage in a family of sets on the grid](alpha-scheduled-bipolar.md).
+
+The [countable chain condition forcing](alpha-bounds-forcing.md)
+gives [consistency of the hypothesis](alpha-bounds-consistent.md).
+It can also be combined with
+[small uniformity and large covering for category](alpha-bounds-category.md).
