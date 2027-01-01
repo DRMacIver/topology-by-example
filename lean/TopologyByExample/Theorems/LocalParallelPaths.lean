@@ -45,19 +45,14 @@ theorem semiSimple (h : SemilocallySimple X) : LocalHomotopy.SemiSimple X := by
   exact ⟨U, ho.mem_nhds hx, fun p hU ↦ hp p (Path.refl x) hU fun _ ↦ hx⟩
 
 /-- Contract the loop formed by following one path and returning along the other. -/
-theorem of_loops (h : ∀ x : X, ∃ U ∈ 𝓝 x, ∀ {a : X} (p : Path a a),
-    (∀ t, p t ∈ U) → p.Homotopic (Path.refl a)) : SemilocallySimple X := by
-  intro x
-  obtain ⟨U, hu, hU⟩ := h x
-  obtain ⟨V, hv, ho, hx⟩ := mem_nhds_iff.mp hu
-  refine ⟨V, ho, hx, ?_⟩
-  intro a b p q hp hq
+theorem homotopic_of_loops {U : Set X} (hU : ∀ {a : X} (p : Path a a),
+    (∀ t, p t ∈ U) → p.Homotopic (Path.refl a)) {a b : X} (p q : Path a b)
+    (hp : ∀ t, p t ∈ U) (hq : ∀ t, q t ∈ U) : p.Homotopic q := by
   have he : (mk p).trans (mk q).symm = .refl a := by
     rw [← mk_symm, ← mk_trans, ← mk_refl]
     apply Path.Homotopic.Quotient.eq.mpr
     apply hU
     intro t
-    apply hv
     rw [Path.trans_apply]
     split
     · exact hp _
@@ -65,6 +60,15 @@ theorem of_loops (h : ∀ x : X, ∃ U ∈ 𝓝 x, ∀ {a : X} (p : Path a a),
   have he' := congrArg (fun u ↦ u.trans (mk q)) he
   rw [trans_assoc, symm_trans, trans_refl, refl_trans] at he'
   exact Path.Homotopic.Quotient.eq.mp he'
+
+/-- Neighbourhoods on which all loops contract in the ambient space suffice. -/
+theorem of_loops (h : ∀ x : X, ∃ U ∈ 𝓝 x, ∀ {a : X} (p : Path a a),
+    (∀ t, p t ∈ U) → p.Homotopic (Path.refl a)) : SemilocallySimple X := by
+  intro x
+  obtain ⟨U, hu, hU⟩ := h x
+  obtain ⟨V, hv, ho, hx⟩ := mem_nhds_iff.mp hu
+  exact ⟨V, ho, hx, fun p q hp hq ↦ homotopic_of_loops hU p q
+    (fun t ↦ hv (hp t)) (fun t ↦ hv (hq t))⟩
 
 /-- Finite torsion-free fundamental groups make all parallel paths homotopic. -/
 theorem of_finite_torsionFree [FiniteFundamentalGroupSpace X]
