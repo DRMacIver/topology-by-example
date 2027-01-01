@@ -3945,6 +3945,7 @@ public import TopologyByExample.Operators.IndiscreteBlowUps
 public import TopologyByExample.Operators.InducedBaire
 public import TopologyByExample.Operators.IsolatedLeafDensity
 public import TopologyByExample.Operators.JonesChain
+public import TopologyByExample.Operators.Kelleyfication
 public import TopologyByExample.Operators.KolmogorovQuotient
 public import TopologyByExample.Operators.LeafBundle001
 public import TopologyByExample.Operators.LindelofExtension
@@ -4009,6 +4010,8 @@ public import TopologyByExample.Operators.RuledFunctions
 public import TopologyByExample.Operators.RuledViews
 public import TopologyByExample.Operators.SelectionReflection
 public import TopologyByExample.Operators.SeparableProduct
+public import TopologyByExample.Operators.Sequentialisation
+public import TopologyByExample.Operators.SequentialisationKelleyfication
 public import TopologyByExample.Operators.SmythPowerdomain
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SparseTwin001
@@ -8232,6 +8235,13 @@ public import TopologyByExample.Theorems.CompactSequentiality
 public import TopologyByExample.Theorems.CompactSplitting
 public import TopologyByExample.Theorems.CompactTestRetraction
 public import TopologyByExample.Theorems.CompactTests
+public import TopologyByExample.Theorems.CompactTests.DiscreteKelleyfication
+public import TopologyByExample.Theorems.CompactTests.DoubledPoint
+public import TopologyByExample.Theorems.CompactTests.DoubledPointExamples
+public import TopologyByExample.Theorems.CompactTests.IntervalCompactologies
+public import TopologyByExample.Theorems.CompactTests.MarkedClassification
+public import TopologyByExample.Theorems.CompactTests.ProbeWeight
+public import TopologyByExample.Theorems.CompactTests.ProbeWeightExamples
 public import TopologyByExample.Theorems.CompactUltrafilterNotSober
 public import TopologyByExample.Theorems.CompactUltrafilterSelection
 public import TopologyByExample.Theorems.Compactness
@@ -8252,6 +8262,15 @@ public import TopologyByExample.Theorems.ComponentCozero
 public import TopologyByExample.Theorems.ComponentHomology
 public import TopologyByExample.Theorems.ConnectedCoreCompact
 public import TopologyByExample.Theorems.CondensationLaws
+public import TopologyByExample.Theorems.Condensed.Comparison
+public import TopologyByExample.Theorems.Condensed.FinerHausdorff
+public import TopologyByExample.Theorems.Condensed.LightComparison
+public import TopologyByExample.Theorems.Condensed.LightRecovery
+public import TopologyByExample.Theorems.Condensed.LightSequence
+public import TopologyByExample.Theorems.Condensed.Marked
+public import TopologyByExample.Theorems.Condensed.Monomorphisms
+public import TopologyByExample.Theorems.Condensed.Recovery
+public import TopologyByExample.Theorems.Condensed.SplitCharts
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.Consolidated.AffineRotations
