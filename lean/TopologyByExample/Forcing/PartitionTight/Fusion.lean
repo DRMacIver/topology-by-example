@@ -13,6 +13,7 @@ import Mathlib.Order.Interval.Finset.Nat
 import TopologyByExample.Forcing.PPoint.LimitPairs
 import TopologyByExample.Forcing.PartitionTight.TotallyProper
 import TopologyByExample.Forcing.ProperModels.TraceReflect
+import TopologyByExample.Forcing.TreePoset.Params
 
 /-!
 # Forcings with fusion preserve that positive trees meet a line
@@ -23,7 +24,8 @@ We show that the forcing has the one-step preservation property for lines. The f
 all dense sets and all tables in a countable submodel, one at each step.
 
 This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
-working under the direction of David R. MacIver.
+working under the direction of David R. MacIver. The finite trace argument was added by
+Codex under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -370,15 +372,60 @@ theorem exists_meets {T : Set Node} {s : Node}
 
 variable {M : CTM.{u}} {B X : ZFSet.{u}}
 
-/-- **Forcings with fusion** and finitely many pieces have the one-step preservation property for
-lines. -/
-theorem preservesLines_of_fusing {Q : ForcingPoset M.carrier} (h : Fusing M.carrier Q L K I)
+/-- The submodel only needs the fusion orders. For a dense set in the submodel,
+reflect the existence of a finite predense family, then use finiteness to bring
+every member of the family into the submodel. -/
+private theorem exists_trace_task (h : Fusing V Q L K I) (hm : Model V θ N)
+    (hP : Q.P ∈ N) (hl : Q.le ∈ N) (hD : D ∈ N) (hden : Q.IsDense D) :
+    ∃ U ∈ N, (∀ m : ℕ, ∀ r ∈ Q.P, ∃ d ∈ U, ZFSet.pair (zfNat m) (ZFSet.pair d r) ∈ L) ∧
+      ∀ c ∈ N, c ∈ U → IsPredenseBelow Q (D ∩ N) c := by
+  have hne : ∃ x, x ∈ N := ⟨_, hP⟩
+  have hf := TreePoset.model_finSubsets_mem hm hP
+  let R (c F : ZFSet.{u}) := (∀ a ∈ F, ∃ d ∈ D, ZFSet.pair a d ∈ Q.le) ∧
+    ∀ v ∈ Q.P, ZFSet.pair v c ∈ Q.le → ∃ a ∈ F, ∃ w ∈ Q.P,
+      ZFSet.pair w v ∈ Q.le ∧ ZFSet.pair w a ∈ Q.le
+  refine ⟨ZFSet.sep (fun c ↦ ∃ F ∈ finSubsetsIn V Q.P, R c F) Q.P,
+    sep_mem_model hm hP (by unfold R; bdef hne), ?_, ?_⟩
+  · intro m r hr
+    have hPV := Q.P_mem
+    have hlV := Q.le_mem
+    have hDV := hm.trans hD
+    have hD' : ZFSet.sep (fun a ↦ ∃ d ∈ D, ZFSet.pair a d ∈ Q.le) Q.P ∈ V :=
+      sep_mem_of_definable (by zfdef) hPV
+    obtain ⟨q, hq, E, he, hE, hpre⟩ := h.fin _ hD' ZFSet.sep_subset (fun a ha b hb ↦ by
+      obtain ⟨-, d, hd, had⟩ := ZFSet.mem_sep.mp ha
+      exact ZFSet.mem_sep.mpr ⟨hb.mem_left, d, hd, hb.trans had⟩) r hr (fun a ha ↦ by
+        obtain ⟨d, hd, hda⟩ := hden a ha.mem_left
+        exact ⟨d, ZFSet.mem_sep.mpr ⟨hda.mem_left, d, hd, Q.le_refl d hda.mem_left⟩, hda⟩) m
+    obtain ⟨F, hF, hFE⟩ := exists_mem_finSubsetsIn hPV he fun _ ha ↦
+      (ZFSet.mem_sep.mp (hE _ ha).1).1
+    refine ⟨q, ZFSet.mem_sep.mpr ⟨(h.le m _ _ hq).mem_left, F, hF,
+      fun a ha ↦ (ZFSet.mem_sep.mp (hE a ((hFE a).mp ha)).1).2, ?_⟩, hq⟩
+    intro v _ hv
+    obtain ⟨a, ha, w, hw, hwa⟩ := hpre v hv
+    exact ⟨a, (hFE a).mpr ha, w, hw.mem_left, hw, hwa⟩
+  · intro c hc h v hv
+    obtain ⟨F, hFN, hFR⟩ := hm.pick (sep_mem_model hm hf (R := R c) (by unfold R; bdef hne))
+      (by obtain ⟨F, hF, h⟩ := (ZFSet.mem_sep.mp h).2; exact ⟨F, ZFSet.mem_sep.mpr ⟨hF, h⟩⟩)
+    obtain ⟨hF, h1, h2⟩ := ZFSet.mem_sep.mp hFR
+    obtain ⟨a, ha, w, hw, hwv, hwa⟩ := h2 v hv.mem_left hv
+    have haN := hm.countable_subset hFN (isCountableIn_of_finite (hm.trans hFN)
+      (finite_of_mem_finSubsetsIn Q.P_mem hF)) ha
+    obtain ⟨d, hdN, hd⟩ := hm.pick (sep_mem_model hm hD (R := fun d ↦ ZFSet.pair a d ∈ Q.le)
+      (by bdef hne)) (by
+        obtain ⟨d, hd, had⟩ := h1 a ha
+        exact ⟨d, ZFSet.mem_sep.mpr ⟨hd, had⟩⟩)
+    obtain ⟨hd, had⟩ := ZFSet.mem_sep.mp hd
+    exact ⟨d, ZFSet.mem_inter.mpr ⟨hd, hdN⟩, w, hw, hwv, (show Q.Le w a from hwa).trans had⟩
+
+/-- Finite predense families and fusion suffice for preservation of lines. Only the
+fusion orders have to be recoverable in the submodel. -/
+theorem preservesLines_of_fusing_orders {Q : ForcingPoset M.carrier} (h : Fusing M.carrier Q L K I)
     (hN : ∀ θ N, ArithModel M.carrier θ N → Q.P ∈ N → Q.le ∈ N → X ∈ N →
-      L ∈ N ∧ K ∈ N ∧ I ∈ N ∧ ∀ t ∈ I, t ∈ N) : PreservesLines M.carrier Q C Ω B X := by
+      L ∈ N) : PreservesLines M.carrier Q C Ω B X := by
   intro θ N ℓ A hpow hP hl hC hΩ hB hX hℓ hF p hpN hp T hT w₀ hpos hmeet
   have hm := A.model
-  have hne := A.nonempty
-  obtain ⟨hL, hK, hI, hIN⟩ := hN θ N A hP hl hX
+  have hL := hN θ N A hP hl hX
   have hst := hm.trans (A.stepSet_mem hC hΩ)
   have hO : lineRel C ℓ ∈ M.carrier := lineRel_mem hℓ.arith
   -- The first state is given by the forced table of `T`.
@@ -397,10 +444,9 @@ theorem preservesLines_of_fusing {Q : ForcingPoset M.carrier} (h : Fusing M.carr
   refine ⟨q, (hqp 0).trans (hp0 ▸ hp₀p), ⟨hq, fun D hD hs hden v hv ↦ ?_⟩, fun G hG hqG ↦
     ⟨fast_of_fullTables A hpow hP hl hC hΩ hG fun U hU hfull ↦ ?_, fun l ↦ ?_⟩⟩
   · -- Generic over the submodel.
-    have hE : pieceSet Q K I D ∈ N := sep_mem_model hm hP (by bdef hne)
-    obtain ⟨i, ⟨c, hcN, hcD, hc⟩, -⟩ := R.task _ _ (full_mem_fusionTasks A h hP hE
-      fun m r hr ↦ exists_pieceSet h (hm.trans hD) hden m hr)
-    exact h.predense_trace hm hP hl hK hIN hD hcN hcD v (hv.trans ((hqp _).trans hc))
+    obtain ⟨U, hU, hfull, htrace⟩ := exists_trace_task h hm hP hl hD hden
+    obtain ⟨_, ⟨c, hcN, hcD, hc⟩, -⟩ := R.task _ _ (full_mem_fusionTasks A h hP hU hfull)
+    exact htrace c hcN hcD v (hv.trans ((hqp _).trans hc))
   · -- The tables in the submodel.
     have hUV := hm.trans hU
     have hUs := strong_forced h hst hUV hfull.table
@@ -425,5 +471,12 @@ theorem preservesLines_of_fusing {Q : ForcingPoset M.carrier} (h : Fusing M.carr
     rw [hw0] at h2 h3
     obtain ⟨t, ht, h5, h6⟩ := exists_mem_genTree hG (hm.trans hT) hqG h1
     exact ⟨t, ht, h5, h6.1 ▸ h4, (hon.glue h3 h2 (.refl _ v)).under h6 le_rfl⟩
+
+/-- **Forcings with fusion** and finitely many pieces have the one-step preservation property for
+lines. -/
+theorem preservesLines_of_fusing {Q : ForcingPoset M.carrier} (h : Fusing M.carrier Q L K I)
+    (hN : ∀ θ N, ArithModel M.carrier θ N → Q.P ∈ N → Q.le ∈ N → X ∈ N →
+      L ∈ N ∧ K ∈ N ∧ I ∈ N ∧ ∀ t ∈ I, t ∈ N) : PreservesLines M.carrier Q C Ω B X :=
+  preservesLines_of_fusing_orders h fun θ N A hP hl hX ↦ (hN θ N A hP hl hX).1
 
 end TopologyByExample.Forcing.PartitionTight

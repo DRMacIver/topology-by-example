@@ -4431,6 +4431,15 @@ In [the power gap](../notes/forcing/topological-models/covered-forests.md), the
 [covered nodes](TopologyByExample/Forcing/ForestNodes/Successor.lean) in four iterations.
 Two further [iterations with sorting](TopologyByExample/Forcing/TraceForest/Refined.lean)
 give refined splitting without Souslin trees.
+
+The [forest of Souslin trees](TopologyByExample/Forcing/ForestSystems/Forest.lean) uses
+finite levels of antichains to destroy every ground-model Souslin tree while keeping the
+nodes of a compact L-space tight. The [iteration](TopologyByExample/Forcing/ForestSystems/ForestMix.lean)
+adds ladder uniformisation. It gives [models without a closed partition](TopologyByExample/Forcing/ForestSystems/NoPartition.lean)
+and [models with one](TopologyByExample/Forcing/ForestSystems/PartitionRows.lean).
+The [proof outline](../notes/forcing/universe-principles/l-fails-lean-plan.md#8-the-forest-iteration)
+explains the proper isomorphism condition and the fusion argument.
+
 [Another page](TopologyByExample/Forcing/MODELS.md) lists the models which are built with it, among them the Miller,
 Laver, Cohen and random extensions, and the theorems of `Forcing/Universe` on the values of topological properties.
 
