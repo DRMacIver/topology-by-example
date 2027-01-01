@@ -34,8 +34,8 @@ variable (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y]
 /-- The continuous identity from the sequentialisation induces a light condensed isomorphism. -/
 noncomputable def sequentialIso :
     (TopCat.of (Sequentialisation X)).toLightCondSet ≅ (TopCat.of X).toLightCondSet :=
-  isoOfLift (Sequential.equiv X) Sequential.continuous_equiv
-    fun _ f ↦ Sequential.continuous_iff.mpr f.continuous
+  isoOfLift (Sequentialisation.equiv X) Sequentialisation.continuous_equiv
+    fun _ f ↦ Sequentialisation.continuous_iff.mpr f.continuous
 
 /-- The inverse of the light adjunction counit preserves convergence to every specified limit. -/
 theorem seqContinuous_counit_symm :
@@ -48,13 +48,14 @@ theorem seqContinuous_counit_symm :
 /-- Realization of the light condensed set of a space recovers its sequentialisation. -/
 noncomputable def recovery :
     (TopCat.of X).toLightCondSet.toTopCat ≃ₜ Sequentialisation X :=
-  Sequential.homeoOfLifts (LightCondSet.topCatAdjunctionCounitEquiv (TopCat.of X))
+  Sequentialisation.homeoOfLifts (LightCondSet.topCatAdjunctionCounitEquiv (TopCat.of X))
     (LightCondSet.topCatAdjunctionCounit (TopCat.of X)).hom.continuous
     (seqContinuous_counit_symm X)
 
 /-- The canonical identification of points is evaluation on the one-point space. -/
 theorem recovery_apply (x : (TopCat.of X).toLightCondSet.toTopCat) :
-    Sequential.equiv X (recovery X x) = LightCondSet.topCatAdjunctionCounit (TopCat.of X) x :=
+    Sequentialisation.equiv X (recovery X x) =
+      LightCondSet.topCatAdjunctionCounit (TopCat.of X) x :=
   rfl
 
 /-- Two spaces give isomorphic light condensed sets exactly when their sequentialisations

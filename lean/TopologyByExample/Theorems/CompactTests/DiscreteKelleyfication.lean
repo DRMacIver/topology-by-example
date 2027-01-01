@@ -24,7 +24,7 @@ public section
 
 open Set
 
-namespace TopologyByExample.CondensedTopology.Kelley
+namespace TopologyByExample.CondensedTopology.Kelleyfication
 
 universe u
 
@@ -68,4 +68,4 @@ theorem discrete_iff_anticompact [T2Space X] :
   rw [← Subtype.range_coe (s := A)]
   exact discrete_iff_finite_range.mp h A Subtype.val continuous_subtypeVal
 
-end TopologyByExample.CondensedTopology.Kelley
+end TopologyByExample.CondensedTopology.Kelleyfication

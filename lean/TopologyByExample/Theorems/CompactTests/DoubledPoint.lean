@@ -8,6 +8,7 @@ module
 public import Mathlib.Topology.ContinuousMap.Basic
 public import TopologyByExample.Theorems.LinesWithOrigins
 import Mathlib.Topology.ShrinkingLemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Compact Hausdorff probes of a space with two origins
@@ -75,29 +76,31 @@ variable {S : Type w} [TopologicalSpace S] [CompactSpace S] [T2Space S]
 /-- Continuous sections on a finite open cover suffice to lift every compact Hausdorff
 probe after pulling it back along a compact Hausdorff surjection of the same universe. -/
 theorem exists_lift_of_finite_sections {Y : Type v} [TopologicalSpace Y] (q : C(X, Y))
-    {ι : Type} [Finite ι] (U : ι → Set Y) (ho : ∀ i, IsOpen (U i))
+    {ι : Type*} [Finite ι] (U : ι → Set Y) (ho : ∀ i, IsOpen (U i))
     (hc : ⋃ i, U i = univ) (s : ∀ i, C(U i, X)) (hs : ∀ i (y : U i), q (s i y) = y)
     (f : C(S, Y)) :
     ∃ (T : Type w) (_ : TopologicalSpace T), CompactSpace T ∧ T2Space T ∧
       ∃ (r : C(T, S)) (g : C(T, X)), Function.Surjective r ∧ q.comp g = f.comp r := by
-  have hcov : ⋃ i, f ⁻¹' U i = univ := by rw [← preimage_iUnion, hc, preimage_univ]
+  obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin ι
+  have hcov : ⋃ i, f ⁻¹' U (e.symm i) = univ := by
+    rw [← preimage_iUnion, e.symm.surjective.iUnion_comp U, hc, preimage_univ]
   obtain ⟨V, hV, hclosed, hsub⟩ := exists_iUnion_eq_closed_subset
-    (fun i ↦ (ho i).preimage f.continuous) (fun _ ↦ toFinite _) hcov
+    (fun i ↦ (ho (e.symm i)).preimage f.continuous) (fun _ ↦ toFinite _) hcov
   have : ∀ i, CompactSpace (V i) :=
     fun i ↦ isCompact_iff_compactSpace.mp (hclosed i).isCompact
   let r : C((Σ i, V i), S) :=
     ⟨fun t ↦ t.2.val, continuous_sigma fun _ ↦ continuous_subtypeVal⟩
-  let piece (i : ι) : C(V i, U i) :=
+  let piece (i : Fin n) : C(V i, U (e.symm i)) :=
     ⟨fun x ↦ ⟨f x.val, hsub i x.property⟩,
       (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let g : C((Σ i, V i), X) :=
-    ⟨fun t ↦ s t.1 (piece t.1 t.2), continuous_sigma fun i ↦
-      (s i).continuous.comp (piece i).continuous⟩
+    ⟨fun t ↦ s (e.symm t.1) (piece t.1 t.2), continuous_sigma fun i ↦
+      (s (e.symm i)).continuous.comp (piece i).continuous⟩
   refine ⟨Σ i, V i, inferInstance, inferInstance, inferInstance, r, g, ?_, ?_⟩
   · intro x
     obtain ⟨i, hi⟩ := mem_iUnion.mp (hV.symm ▸ mem_univ x : x ∈ ⋃ i, V i)
     exact ⟨⟨i, x, hi⟩, rfl⟩
-  · exact ContinuousMap.ext fun t ↦ hs t.1 (piece t.1 t.2)
+  · exact ContinuousMap.ext fun t ↦ hs (e.symm t.1) (piece t.1 t.2)
 
 /-- The map from the two disjoint copies of the original space to the doubled space. -/
 def coverMap (p : X) : C(X ⊕ X, WithOrigins X p Bool) :=

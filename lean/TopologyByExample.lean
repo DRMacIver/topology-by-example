@@ -8263,6 +8263,8 @@ public import TopologyByExample.Theorems.ComponentHomology
 public import TopologyByExample.Theorems.ConnectedCoreCompact
 public import TopologyByExample.Theorems.CondensationLaws
 public import TopologyByExample.Theorems.Condensed.Comparison
+public import TopologyByExample.Theorems.Condensed.Examples.Fortissimo
+public import TopologyByExample.Theorems.Condensed.Examples.Markings
 public import TopologyByExample.Theorems.Condensed.FinerHausdorff
 public import TopologyByExample.Theorems.Condensed.LightComparison
 public import TopologyByExample.Theorems.Condensed.LightRecovery
@@ -8271,6 +8273,7 @@ public import TopologyByExample.Theorems.Condensed.Marked
 public import TopologyByExample.Theorems.Condensed.Monomorphisms
 public import TopologyByExample.Theorems.Condensed.Recovery
 public import TopologyByExample.Theorems.Condensed.SplitCharts
+public import TopologyByExample.Theorems.Condensed.TwoComparisons
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.Consolidated.AffineRotations

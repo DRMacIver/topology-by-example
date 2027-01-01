@@ -8,22 +8,21 @@ module
 public import TopologyByExample.Theorems.Condensed.Comparison
 public import TopologyByExample.Theorems.Condensed.LightComparison
 public import TopologyByExample.Theorems.FinerHausdorffTopology
-public import TopologyByExample.Theorems.SparseTwin046
+public import TopologyByExample.Theorems.SmallClasses
 
 /-!
 # Condensation of spaces with a finer Hausdorff topology
 
 Suppose a continuous bijection from a Hausdorff space to a T₁ space has compact preimages
 of compact subsets. Compact Hausdorff probes lift along its inverse, so the map induces
-isomorphisms on both sites. In particular the discrete copy of a Fortissimo space has
-the same ordinary and light condensed sets as the original space.
+isomorphisms on both sites. This applies to the discrete copy of any anticompact T₁ space.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Deklan Webster.
 -/
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open CategoryTheory
 
 namespace TopologyByExample.CondensedTopology
 
@@ -63,28 +62,5 @@ def Light.isoOfAnticompact :
     (TopCat.of (WithDiscreteTopology X)).toLightCondSet ≅ (TopCat.of X).toLightCondSet :=
   Light.isoOfFinerHausdorff (WithTopology.equiv X ⊥) continuous_of_discreteTopology
     (isCompact_discrete_preimage X)
-
-/-- Ordinary condensation of the Fortissimo space on the reals, compared with its discrete copy. -/
-def Ordinary.fortissimoIso :
-    Ordinary.obj (WithDiscreteTopology (Fortissimo ℝ)) ≅ Ordinary.obj (Fortissimo ℝ) :=
-  Ordinary.isoOfAnticompact _
-
-/-- Light condensation of the Fortissimo space on the reals, compared with its discrete copy. -/
-def Light.fortissimoIso :
-    (TopCat.of (WithDiscreteTopology (Fortissimo ℝ))).toLightCondSet ≅
-      (TopCat.of (Fortissimo ℝ)).toLightCondSet :=
-  Light.isoOfAnticompact _
-
-/-- The ordinary comparison leaves the points of Fortissimo unchanged. -/
-theorem Ordinary.fortissimoIso_hom_point (x : WithDiscreteTopology (Fortissimo ℝ)) :
-    Ordinary.fortissimoIso.hom.hom.app _ (Ordinary.point x) =
-      Ordinary.point (WithTopology.equiv (Fortissimo ℝ) ⊥ x) :=
-  rfl
-
-/-- The light comparison leaves the points of Fortissimo unchanged. -/
-theorem Light.fortissimoIso_hom_point (x : WithDiscreteTopology (Fortissimo ℝ)) :
-    Light.fortissimoIso.hom.hom.app (op (LightProfinite.of PUnit.{1}))
-      (ContinuousMap.const _ x) = ContinuousMap.const _ (WithTopology.equiv (Fortissimo ℝ) ⊥ x) :=
-  rfl
 
 end TopologyByExample.CondensedTopology

@@ -29,19 +29,19 @@ variable (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- The canonical map out of the Kelleyfication induces an ordinary condensed isomorphism. -/
 def kelleyIso : obj (Kelleyfication X) ≅ obj X :=
-  isoOfLift (Kelley.equiv X) Kelley.continuous_equiv fun _ _ _ _ f ↦
-    Kelley.continuous_iff.mpr f.continuous
+  isoOfLift (Kelleyfication.equiv X) Kelleyfication.continuous_equiv fun _ _ _ _ f ↦
+    Kelleyfication.continuous_iff.mpr f.continuous
 
 /-- Evaluation at the one point gives a homeomorphism onto the Kelleyfication. -/
 def recovery : condensedSetToTopCat.obj (obj X) ≃ₜ Kelleyfication X where
-  toEquiv := (pointEquiv X).symm.trans (Kelley.equiv X).symm
+  toEquiv := (pointEquiv X).symm.trans (Kelleyfication.equiv X).symm
   continuous_toFun := by
     let f : condensedSetToTopCat.obj (obj X) ⟶ TopCat.of (ULift.{u + 1} X) :=
       CondensedSet.topCatAdjunctionCounit _
-    exact (Kelley.continuous_iff (X := X) (f := ULift.down ∘ f)).mpr
+    exact (Kelleyfication.continuous_iff (X := X) (f := ULift.down ∘ f)).mpr
       (continuous_uliftDown.comp f.hom.continuous)
   continuous_invFun := by
-    apply Kelley.continuous_from_iff.mpr
+    apply Kelleyfication.continuous_from_iff.mpr
     intro K _ _ _ f hf
     let g : C(K, condensedSetToTopCat.obj (obj X)) :=
       (CondensedSet.topCatAdjunctionUnit (obj X)).hom.app (op (CompHaus.of K))
@@ -49,7 +49,7 @@ def recovery : condensedSetToTopCat.obj (obj X) ≃ₜ Kelleyfication X where
     exact g.continuous
 
 /-- Recovery respects the original labelling of the points. -/
-theorem recovery_point (x : X) : recovery X (point x) = (Kelley.equiv X).symm x := rfl
+theorem recovery_point (x : X) : recovery X (point x) = (Kelleyfication.equiv X).symm x := rfl
 
 /-- Two spaces have isomorphic ordinary condensed sets exactly when their Kelleyfications
 are homeomorphic. -/

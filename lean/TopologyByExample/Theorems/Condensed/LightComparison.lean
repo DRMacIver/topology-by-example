@@ -26,7 +26,20 @@ namespace TopologyByExample.CondensedTopology.Light
 
 universe u
 
+/-- Identify a point with its constant section over the one-point light profinite space. -/
+noncomputable def pointEquiv (X : Type u) [TopologicalSpace X] :
+    X ≃ (TopCat.of X).toLightCondSet.obj.obj (op (LightProfinite.of PUnit.{u + 1})) where
+  toFun x := ContinuousMap.const _ x
+  invFun f := f.toFun PUnit.unit
+  left_inv _ := rfl
+  right_inv _ := rfl
+
 variable {Y X : Type u} [TopologicalSpace Y] [TopologicalSpace X]
+
+/-- The section over the one-point light profinite space with value `x`. -/
+noncomputable abbrev point (x : X) :
+    (TopCat.of X).toLightCondSet.obj.obj (op (LightProfinite.of PUnit.{u + 1})) :=
+  pointEquiv X x
 
 /-- A map induces a light condensed isomorphism exactly when postcomposition is bijective
 on continuous maps out of each light profinite space. -/

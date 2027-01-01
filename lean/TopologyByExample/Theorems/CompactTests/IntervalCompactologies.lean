@@ -16,8 +16,8 @@ public import Mathlib.Topology.UnitInterval
 
 The countable compact sets, the nowhere dense compact sets and all compact sets each
 generate the usual topology on the interval. Admissible Cantor injections and nonconstant
-paths distinguish these three families. Every compactology on the interval with the subspace
-topologies exhibits one of these three patterns.
+paths distinguish these three families up to probe-preserving isomorphism. Every compactology
+on the interval with the subspace topologies exhibits one of these three patterns.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 Deklan Webster.
@@ -52,7 +52,8 @@ theorem biUnion_mem {ι : Type*} {s : Finset ι} {A : ι → Set I}
   classical
   induction s using Finset.induction_on with
   | empty =>
-    simpa using F.subset (F.singleton 0) (empty_subset _) isCompact_empty
+    simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty]
+    exact F.subset (F.singleton 0) (empty_subset _) isCompact_empty
   | insert i s hi ih =>
     simp only [Finset.mem_insert, forall_eq_or_imp] at h
     rw [Finset.set_biUnion_insert]
@@ -93,6 +94,54 @@ def HasCantor : Prop :=
 def HasPath : Prop :=
   ∃ f : I → I, F.Admissible f ∧ (range f).Nontrivial
 
+/-- An equivalence of points transporting admissible compact Hausdorff probes both ways. -/
+structure Iso (G : Compactology) where
+  /-- The underlying bijection. -/
+  toEquiv : I ≃ I
+  /-- Transport probes forward. -/
+  map : ∀ {K : Type} [TopologicalSpace K] [CompactSpace K] [T2Space K]
+    {f : K → I}, F.Admissible f → G.Admissible (toEquiv ∘ f)
+  /-- Transport probes backward. -/
+  inv : ∀ {K : Type} [TopologicalSpace K] [CompactSpace K] [T2Space K]
+    {f : K → I}, G.Admissible f → F.Admissible (toEquiv.symm ∘ f)
+
+namespace Iso
+
+variable {F G : Compactology} (e : F.Iso G)
+
+/-- Invert a probe-preserving equivalence. -/
+def symm : G.Iso F := ⟨e.toEquiv.symm, e.inv, e.map⟩
+
+/-- When the stages generate the given topology, the equivalence is a homeomorphism. -/
+def homeomorph (hF : IsCoherentWith F.stages) (hG : IsCoherentWith G.stages) : I ≃ₜ I where
+  toEquiv := e.toEquiv
+  continuous_toFun := continuous_def.mpr fun _ hU ↦
+    (F.isOpen_iff_of_isCoherentWith hF _).mpr fun _ _ _ _ _ hf ↦
+      hU.preimage (e.map hf).1
+  continuous_invFun := continuous_def.mpr fun _ hU ↦
+    (G.isOpen_iff_of_isCoherentWith hG _).mpr fun _ _ _ _ _ hf ↦
+      hU.preimage (e.inv hf).1
+
+include e
+
+/-- An admissible Cantor injection survives every isomorphism. -/
+theorem hasCantor_iff : F.HasCantor ↔ G.HasCantor := by
+  constructor
+  · rintro ⟨f, hf, hi⟩
+    exact ⟨_, e.map hf, e.toEquiv.injective.comp hi⟩
+  · rintro ⟨f, hf, hi⟩
+    exact ⟨_, e.inv hf, e.toEquiv.symm.injective.comp hi⟩
+
+private theorem map_hasPath (h : F.HasPath) : G.HasPath := by
+  obtain ⟨f, hf, _, ⟨x, rfl⟩, _, ⟨y, rfl⟩, hxy⟩ := h
+  exact ⟨_, e.map hf, _, ⟨x, rfl⟩, _, ⟨y, rfl⟩, e.toEquiv.injective.ne hxy⟩
+
+/-- An admissible nonconstant path survives every isomorphism. -/
+theorem hasPath_iff : F.HasPath ↔ G.HasPath :=
+  ⟨e.map_hasPath, e.symm.map_hasPath⟩
+
+end Iso
+
 end Compactology
 
 /-- The ordinary middle-thirds embedding of Cantor space into the interval. -/
@@ -121,7 +170,7 @@ theorem cantor_injection_into_Icc {a b : I} (hab : a < b) :
     change (a : ℝ) < b at hab
     change (x : ℝ) < y at hxy
     rw [← Subtype.coe_lt_coe, Icc.coe_convexComb, Icc.coe_convexComb]
-    nlinarith [mul_pos (sub_pos.mpr hab) (sub_pos.mpr hxy)]
+    linarith only [mul_pos (sub_pos.mpr hab) (sub_pos.mpr hxy)]
   refine ⟨Icc.convexComb a b ∘ cantor,
     (Icc.continuous_convexComb a b).comp isEmbedding_cantor.continuous,
     hmono.injective.comp isEmbedding_cantor.injective, ?_⟩
@@ -255,6 +304,19 @@ theorem hasPath_allCompacts : allCompacts.HasPath := by
 /-- The full family admits a Cantor injection. -/
 theorem hasCantor_allCompacts : allCompacts.HasCantor :=
   Compactology.hasCantor_of_hasPath hasPath_allCompacts
+
+/-- The countable and nowhere dense families are distinguished by Cantor injections. -/
+theorem countable_not_iso_nowhereDense :
+    ¬Nonempty (countableCompacts.Iso nowhereDenseCompacts) :=
+  fun ⟨e⟩ ↦ not_hasCantor_countableCompacts (e.hasCantor_iff.mpr hasCantor_nowhereDenseCompacts)
+
+/-- The countable and full families are distinguished by Cantor injections. -/
+theorem countable_not_iso_all : ¬Nonempty (countableCompacts.Iso allCompacts) :=
+  fun ⟨e⟩ ↦ not_hasCantor_countableCompacts (e.hasCantor_iff.mpr hasCantor_allCompacts)
+
+/-- The nowhere dense and full families are distinguished by nonconstant paths. -/
+theorem nowhereDense_not_iso_all : ¬Nonempty (nowhereDenseCompacts.Iso allCompacts) :=
+  fun ⟨e⟩ ↦ not_hasPath_nowhereDenseCompacts (e.hasPath_iff.mpr hasPath_allCompacts)
 
 /-- Exactly three patterns occur for a compactology generating the usual interval topology.
 The only restriction is that admitting a nonconstant path implies admitting a Cantor injection. -/

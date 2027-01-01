@@ -39,7 +39,7 @@ theorem unmarked_iff {X : Type*} [TopologicalSpace X] (n : ℕ) :
   let e : X ≃ₜ MarkedCoarsening (∅ : Set X) :=
     { toEquiv := of ∅
       continuous_toFun := continuous_of
-      continuous_invFun := continuous_def.mpr fun _ ho ↦ ⟨ho, by simp⟩ }
+      continuous_invFun := continuous_def.mpr fun _ ho ↦ ⟨ho, fun _ ha ↦ ha.elim⟩ }
   exact ⟨Homeomorph.coveringDimLe_of_homeomorph e.symm,
     Homeomorph.coveringDimLe_of_homeomorph e⟩
 
@@ -47,8 +47,11 @@ theorem unmarked_iff {X : Type*} [TopologicalSpace X] (n : ℕ) :
 theorem encard_marks (A : Bool → Set Circle) :
     (marks A).encard = (A false).encard + (A true).encard := by
   have h : marks A = Prod.mk false '' A false ∪ Prod.mk true '' A true := by
-    ext ⟨i, z⟩
-    cases i <;> simp [marks]
+    apply Subset.antisymm
+    · rintro ⟨(_ | _), z⟩ hz
+      · exact Or.inl ⟨z, hz, rfl⟩
+      · exact Or.inr ⟨z, hz, rfl⟩
+    · rintro _ (⟨_, hz, rfl⟩ | ⟨_, hz, rfl⟩) <;> exact hz
   have hdis : Disjoint (Prod.mk false '' A false) (Prod.mk true '' A true) := by
     rw [Set.disjoint_left]
     rintro _ ⟨_, _, rfl⟩ ⟨_, _, h⟩
@@ -94,10 +97,11 @@ theorem fixed_iff {A : Bool → Set Circle} (ha : ∀ i, (A i).Finite) :
       ((A true).ncard = 1 ∧ (A false).ncard ≠ 1)) := by
   rw [(circles_fixed_iff ha).1, (circles_fixed_iff ha).2]
   constructor
-  · simp [Bool.exists_bool, Bool.forall_bool, -ncard_eq_one, -ncard_eq_zero_iff,
-      ← ncard_eq_zero (ha false), ← ncard_eq_zero (ha true)]
-    omega
-  · simp [ExistsUnique, Bool.exists_bool, Bool.forall_bool]
+  · simp only [Bool.exists_bool, Bool.forall_bool, ← ncard_eq_zero (ha false),
+      ← ncard_eq_zero (ha true)]
+    grind only
+  · simp only [ExistsUnique, Bool.exists_bool, Bool.forall_bool]
+    grind only
 
 private theorem exists_marks (n : ℕ) : ∃ S : Set Circle, S.Finite ∧ S.ncard = n := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -150,12 +154,13 @@ theorem classification (d : ℕ) (P H : Prop) :
     omega
   · rintro (⟨rfl, he⟩ | ⟨rfl, hp, hh⟩ | ⟨hd, hp⟩)
     · by_cases hp : P
-      · exact ⟨1, 0, by simp [hp, he.mp hp]⟩
-      · exact ⟨0, 0, by simp [hp, mt he.mpr hp]⟩
-    · exact ⟨2, 0, by simp [hp, hh]⟩
+      · exact ⟨1, 0, by simp only [hp, he.mp hp]; decide⟩
+      · exact ⟨0, 0, by simp only [hp, mt he.mpr hp]; decide⟩
+    · exact ⟨2, 0, by simp only [hp, hh]; decide⟩
     · by_cases hh : H
-      · exact ⟨d - 1, 1, by simp [hp, hh]; omega⟩
-      · exact ⟨d, 0, by simp [hp, hh]; omega⟩
+      · exact ⟨d - 1, 1, by omega, iff_of_false hp (by omega),
+          iff_of_true hh (Or.inr ⟨rfl, by omega⟩)⟩
+      · exact ⟨d, 0, by omega, iff_of_false hp (by omega), iff_of_false hh (by omega)⟩
 
 /-- The finite covering dimension bounds on marked Cantor space hold precisely
 when the number of marks does not exceed the bound. -/

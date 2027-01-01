@@ -18,7 +18,7 @@ monomorphism with Hausdorff realization of its source admits both factorizations
 This file was written by Codex (OpenAI's AI model) working under the direction of Deklan Webster.
 -/
 
-@[expose] public section
+public section
 
 open CategoryTheory Opposite
 open scoped Topology
@@ -45,14 +45,19 @@ theorem continuous_point [CompactlyGeneratedSpace X] :
   exact e.symm.continuous.comp
     continuous_uliftUp
 
-/-- The realization of the ordinary condensed set of a Hausdorff space is Hausdorff. -/
-theorem t2Space_toTopCat (H : Type u) [TopologicalSpace H] [T2Space H] :
-    T2Space (condensedSetToTopCat.obj (obj H)) := by
-  let Y := TopCat.of (ULift.{u + 1} H)
-  let f : condensedSetToTopCat.obj (obj H) ⟶ Y := CondensedSet.topCatAdjunctionCounit Y
+/-- At the native size of the ordinary functor, the counit separates points
+of the realization whenever the original space is Hausdorff. -/
+theorem t2Space_realization (Y : TopCat.{u + 1}) [T2Space Y] :
+    T2Space (condensedSetToTopCat.obj Y.toCondensedSet) := by
+  let f : condensedSetToTopCat.obj Y.toCondensedSet ⟶ Y := CondensedSet.topCatAdjunctionCounit Y
   exact T2Space.of_injective_continuous
     (CondensedSet.topCatAdjunctionCounit_bijective Y).injective
     f.hom.continuous
+
+/-- The realization of the ordinary condensed set of a small Hausdorff space is Hausdorff. -/
+theorem t2Space_toTopCat (H : Type u) [TopologicalSpace H] [T2Space H] :
+    T2Space (condensedSetToTopCat.obj (obj H)) :=
+  t2Space_realization (TopCat.of (ULift.{u + 1} H))
 
 variable [CompactlyGeneratedSpace X] (p : X) [(𝓝[≠] p).NeBot]
 

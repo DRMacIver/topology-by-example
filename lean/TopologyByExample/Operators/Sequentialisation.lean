@@ -28,7 +28,7 @@ namespace TopologyByExample.CondensedTopology
 /-- The points of a space equipped with the topology of sequentially open sets. -/
 def Sequentialisation (X : Type*) := X
 
-namespace Sequential
+namespace Sequentialisation
 
 /-- The canonical identification of the points with the original set. -/
 def equiv (X : Type*) : Sequentialisation X ≃ X := Equiv.refl X
@@ -194,6 +194,6 @@ theorem equiv_homeoOfLifts (e : Y ≃ X) [SequentialSpace Y] (he : Continuous e)
     (hl : SeqContinuous e.symm) (y : Y) :
     equiv X (homeoOfLifts e he hl y) = e y := rfl
 
-end Sequential
+end Sequentialisation
 
 end TopologyByExample.CondensedTopology

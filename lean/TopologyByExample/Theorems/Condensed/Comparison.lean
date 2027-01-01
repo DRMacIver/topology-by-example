@@ -74,6 +74,15 @@ noncomputable def map (e : C(Y, X)) : obj Y ⟶ obj X :=
   topCatToCondensedSet.map (TopCat.ofHom
     (Homeomorph.ulift.symm.toContinuousMap.comp (e.comp Homeomorph.ulift.toContinuousMap)))
 
+/-- Ordinary condensation preserves identity maps. -/
+theorem map_id (X : Type u) [TopologicalSpace X] : map (ContinuousMap.id X) = 𝟙 (obj X) :=
+  rfl
+
+/-- Ordinary condensation preserves composition. -/
+theorem map_comp {Z : Type u} [TopologicalSpace Z] (f : C(Z, Y)) (g : C(Y, X)) :
+    map (g.comp f) = map f ≫ map g :=
+  rfl
+
 /-- Under the section identifications, the map acts by postcomposition. -/
 theorem map_sectionEquiv (e : C(Y, X)) (K : CompHaus.{u}) (f : C(K, Y)) :
     (map e).hom.app (op K) (sectionEquiv Y K f) = sectionEquiv X K (e.comp f) :=
@@ -98,20 +107,27 @@ theorem isIso_map_iff (e : C(Y, X)) :
   exact ⟨fun h K _ _ _ ↦ (aux (CompHaus.of K)).mp (h (CompHaus.of K)),
     fun h K ↦ (aux K).mpr (h K)⟩
 
+/-- The isomorphism furnished by bijectivity on compact Hausdorff tests. -/
+noncomputable def iso (e : C(Y, X))
+    (h : ∀ (K : Type u) [TopologicalSpace K] [CompactSpace K] [T2Space K],
+      Function.Bijective (fun f : C(K, Y) ↦ e.comp f)) : obj Y ≅ obj X :=
+  @asIso _ _ _ _ (map e) ((isIso_map_iff e).mpr h)
+
+/-- Evaluating an induced isomorphism on the one-point test recovers a bijection. -/
+theorem bijective_of_isIso (e : C(Y, X)) (h : IsIso (map e)) : Function.Bijective e := by
+  let i := ((sheafToPresheaf _ _).mapIso (asIso (map e))).app (op (CompHaus.of PUnit.{u + 1}))
+  exact ((pointEquiv Y).trans (i.toEquiv.trans (pointEquiv X).symm)).bijective
+
 variable (e : Y ≃ X) (he : Continuous e)
   (hlift : ∀ (K : Type u) [TopologicalSpace K] [CompactSpace K] [T2Space K]
     (f : C(K, X)), Continuous (e.symm ∘ f))
 
 /-- The isomorphism from a continuous bijection whose inverse lifts compact Hausdorff probes. -/
-noncomputable def isoOfLift : obj Y ≅ obj X := by
-  let m : C(Y, X) := ⟨e, he⟩
-  have : IsIso (map m) := by
-    apply (isIso_map_iff m).mpr
-    intro K _ _ _
+noncomputable def isoOfLift : obj Y ≅ obj X :=
+  iso ⟨e, he⟩ fun K _ _ _ ↦ by
     refine ⟨fun f g h ↦ ContinuousMap.ext fun k ↦ e.injective ?_, fun f ↦ ?_⟩
     · exact DFunLike.congr_fun h k
     · exact ⟨⟨e.symm ∘ f, hlift K f⟩, ContinuousMap.ext fun k ↦ e.apply_symm_apply (f k)⟩
-  exact asIso (map m)
 
 /-- The forward map of the comparison isomorphism induces the specified bijection on points. -/
 theorem isoOfLift_hom_point (y : Y) :
@@ -123,14 +139,20 @@ theorem isoOfLift_hom :
     (isoOfLift e he hlift).hom = map ⟨e, he⟩ :=
   rfl
 
+/-- The inverse component on each test sends a section to its continuous lift. -/
+theorem isoOfLift_inv_sectionEquiv (K : CompHaus.{u}) (f : C(K, X)) :
+    (isoOfLift e he hlift).inv.hom.app (op K) (sectionEquiv X K f) =
+      sectionEquiv Y K ⟨e.symm ∘ f, hlift K f⟩ := by
+  let i := ((sheafToPresheaf _ _).mapIso (isoOfLift e he hlift)).app (op K)
+  apply i.toEquiv.injective
+  refine (i.inv_hom_id_apply (sectionEquiv X K f)).trans ?_
+  apply (sectionEquiv X K).symm.injective
+  exact ContinuousMap.ext fun k ↦ (e.apply_symm_apply (f k)).symm
+
 /-- On points the inverse is the inverse of the original bijection, even if that inverse is
 discontinuous. -/
 theorem isoOfLift_inv_point (x : X) :
-    (isoOfLift e he hlift).inv.hom.app _ (point x) = point (e.symm x) := by
-  have h := isoOfLift_hom_point e he hlift (e.symm x)
-  rw [e.apply_symm_apply] at h
-  rw [← h]
-  exact congrArg (fun f : obj Y ⟶ obj Y ↦ f.hom.app _ (point (e.symm x)))
-    (isoOfLift e he hlift).hom_inv_id
+    (isoOfLift e he hlift).inv.hom.app _ (point x) = point (e.symm x) :=
+  isoOfLift_inv_sectionEquiv e he hlift (CompHaus.of PUnit.{u + 1}) (ContinuousMap.const _ x)
 
 end TopologyByExample.CondensedTopology.Ordinary
