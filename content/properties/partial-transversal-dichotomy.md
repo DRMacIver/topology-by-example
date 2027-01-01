@@ -1,0 +1,45 @@
+---
+name: Partial transversal dichotomy
+role: secondary
+counted: false
+lean: TopologyByExample.Alpha.PartialTransversalDichotomy X
+lean_invariant: TopologyByExample.Alpha.partialTransversalDichotomy_iff
+definition_note:
+  note: >-
+    The hitting formulation gives a literal transversal by choosing one point
+    from each required row. The chosen set still converges.
+  lean: [TopologyByExample.Alpha.partialAt_iff]
+forms:
+  noun: partial transversal dichotomy
+  predicate: satisfies the partial transversal dichotomy
+  negation: fails the partial transversal dichotomy
+  plural: satisfy the partial transversal dichotomy
+  plural_negation: fail the partial transversal dichotomy
+---
+## Definition
+
+A set *converges* to $x$ if every neighbourhood of $x$ contains
+all but finitely many of its points.
+
+Let $(S_n)_{n\in\mathbb N}$ be pairwise disjoint countably infinite
+sets converging to $x$. Call the $S_n$ the *rows*. A *thinning*
+chooses an infinite $T_n\subseteq S_n$ for every $n$. An *infinite partial transversal*
+chooses one point from each $T_n$ for $n$ in some infinite
+$I\subseteq\mathbb N$.
+
+A space satisfies the **partial transversal dichotomy** if for each
+point $x$ and each such family of rows at least one of the following
+holds.
+
+* Some set converging to $x$ meets $S_n$ in an infinite set for infinitely many $n$.
+* Some thinning has no infinite partial transversal converging to $x$.
+
+## Motivation
+
+The first alternative is the conclusion of
+[$\alpha_3$](alpha-3.md) for disjoint rows. Thus $\alpha_3$
+[implies the dichotomy](../theorems/alpha-3-implies-partial-transversal-dichotomy.md).
+The dichotomy in turn [upgrades $\alpha_4$ to $\alpha_3$](../theorems/alpha-4-partial-transversal-dichotomy-implies-alpha-3.md).
+The [tagged level compactum](../spaces/tagged-level-compactum/index.md)
+has [$\alpha_3$](../spaces/tagged-level-compactum/alpha-3.md) and
+[fails the full dichotomy](../spaces/tagged-level-compactum/full-transversal-dichotomy.md).
