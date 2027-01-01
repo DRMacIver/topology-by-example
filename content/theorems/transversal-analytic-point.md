@@ -43,3 +43,9 @@ Indeed the levels with the first tag
 [witness failure of the full dichotomy at $0$](../spaces/tagged-level-space/full-transversal-dichotomy.md).
 Analyticity of either family for even one such $f$ would give the
 dichotomy there. $\blacksquare$
+
+## The partial dichotomy
+
+For a Fréchet–Urysohn space, analyticity of the family of sets of indices
+whose images miss a neighbourhood of the point also gives a
+[finite deletion theorem](transversal-frechet-thinning.md).

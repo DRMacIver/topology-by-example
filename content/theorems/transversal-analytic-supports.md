@@ -44,3 +44,7 @@ $f$ into $X$. By hypothesis one of the two families for this $f$
 is analytic. The [analytic criterion for these rows](transversal-analytic-rows.md)
 gives a set converging to $x$ that contains all but finitely many
 points of each row, proving the first alternative. $\blacksquare$
+
+On a countable Fréchet–Urysohn space, analyticity of both families
+for a surjective enumeration gives a
+[countable $cs^*$-network at the point](transversal-generated-convergence.md).

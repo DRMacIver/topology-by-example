@@ -40,3 +40,7 @@ unions with repetitions if necessary. Apply the
 $B=X\setminus U$ we have $B\subseteq X\setminus V$ for one such $V$,
 and $B$ meets each $S_i$ finitely by convergence. The set supplied by
 that lemma therefore misses $U$ in only finitely many points. $\blacksquare$
+
+For countable $D$, existence of a countable network as above is
+equivalent to [countably separating the converging sets from the
+sets missing a neighbourhood](transversal-separated-pair.md).

@@ -43,3 +43,10 @@ The dichotomy in turn [upgrades $\alpha_2$ to $\alpha_{1.5}$](../theorems/alpha-
 The [space of stars and branches](../spaces/star-branch-space/index.md)
 satisfies the full dichotomy and fails the
 [partial dichotomy](../spaces/star-branch-space/partial-transversal-dichotomy.md).
+
+When the topology on each nonempty countable subspace is analytic, the
+conclusion about cofinitely many points can be strengthened to
+[cofinite capture on every row](../theorems/transversal-analytic-subspaces-all-rows.md).
+Indeed, if every thinning admits a converging set meeting every
+thinned row, one converging set contains all but finitely many
+points of each original row, even for overlapping rows.

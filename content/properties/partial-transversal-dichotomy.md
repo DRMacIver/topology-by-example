@@ -50,3 +50,8 @@ In fact any integer $k\ge 2$ can be the
 [first power where it fails](../theorems/transversal-cutoff-powers.md),
 even for a countably infinite Hausdorff Fréchet–Urysohn space with
 one nonisolated point.
+
+If every nonempty countable subspace is Fréchet–Urysohn and has analytic
+topology, then [both dichotomies hold](../theorems/transversal-analytic-frechet-subspaces.md).
+If the first alternative of the partial dichotomy fails, one can
+[witness the second by deleting finitely many points per row](../theorems/transversal-thinning-on-supports.md).

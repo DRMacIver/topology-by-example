@@ -50,7 +50,13 @@ has such an index $k$. The [criterion using one enumeration](transversal-analyti
 applies at $x$ with the family just obtained. This gives the
 dichotomy throughout $X$. $\blacksquare$
 
-## An additional condition on convergence
+## Fréchet–Urysohn spaces
+
+If the space is also [Fréchet–Urysohn](../properties/frechet-urysohn.md),
+analyticity of the open codes gives
+[both dichotomies](transversal-analytic-frechet.md). At each point,
+convergence of sequences is then
+[either $F_{\sigma\delta}$ or complete coanalytic](transversal-convergence-dichotomy.md).
 
 With $F_\sigma$ open codes on a Fréchet–Urysohn space,
 [analytic convergence at a point](transversal-low-base.md)

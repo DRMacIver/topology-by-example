@@ -28,3 +28,12 @@ can come only from a row with $i<j$ or with $S_i\cap E_j$ infinite.
 There are finitely many such rows, each meeting $B$ in a finite
 set. The points outside $E_j$ belong to the finite set
 $B\setminus E_j$. $\blacksquare$
+
+For an application let $\mathcal I$ be an
+[analytic Fréchet ideal](transversal-orthogonal-dichotomy.md)
+on a countable set. Suppose $S_i\in\mathcal I^\perp$ for every
+$i$, and every member of $\mathcal I^\perp$ meets $S_i$ infinitely
+for only finitely many $i$. A [countable cover](transversal-row-cover.md)
+provides the tests $E_j$. The same deletion rule gives
+[cofinite thinnings](transversal-cofinite-thinning.md) such that
+each member of $\mathcal I^\perp$ meets only finitely many thinned rows.

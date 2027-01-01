@@ -19,3 +19,5 @@ In any open cover the member covering $x$ leaves only finitely many
 points uncovered. Finitely many members of the $k$-network contained
 in $U$ cover $K$. Since $S\cap U$ is infinite, at least one of them
 meets $S$ infinitely. Thus the same network works at every point. $\blacksquare$
+
+The [converse holds for countable spaces](transversal-countable-networks.md).

@@ -34,3 +34,6 @@ partial transversal converging to $x$. Apply this to the
 The union of its rows over the domain of that transversal converges
 to $x$. It meets each original row indexed by the domain in an
 infinite set. $\blacksquare$
+
+A sufficient condition uses
+[ideals generated from finite sets on each countable subspace](transversal-generated-dichotomies.md).

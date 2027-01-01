@@ -58,3 +58,13 @@ hence [analytic](../glossary/analytic-and-projective-sets.md).
 This gives the full dichotomy. The family of all stars
 [witnesses failure of the partial transversal dichotomy](../spaces/coarse-star-branch-space/partial-transversal-dichotomy.md).
 $\blacksquare$
+
+## Stronger conclusions
+
+The analytic hypothesis above already gives
+[cofinite capture on every row](transversal-analytic-subspaces-all-rows.md).
+If each countable subspace is also
+[Fréchet–Urysohn](../properties/frechet-urysohn.md), then
+[the partial dichotomy follows as well](transversal-analytic-frechet-subspaces.md).
+If its first alternative fails,
+[finite deletions suffice to witness the second](transversal-thinning-on-supports.md).

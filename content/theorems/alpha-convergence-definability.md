@@ -83,3 +83,11 @@ Indeed [analytic convergence of sets gives countable tests](alpha-four-analytic-
 These give the upper bounds for
 [sets](alpha-positive-code-trichotomy.md) and
 [sequences](alpha-sequence-code-classification.md). $\blacksquare$
+
+## Under the Fréchet–Urysohn property
+
+If $f$ maps onto a [Fréchet–Urysohn space](../properties/frechet-urysohn.md)
+with analytic topology, the two families at $x$ share a
+[dichotomy between $F_{\sigma\delta}$ and complete coanalytic](transversal-convergence-dichotomy.md).
+The second case is detected by
+[a tree of distinct points](transversal-convergence-tree.md).

@@ -67,3 +67,8 @@ $F_{\sigma\delta}$ set, hence analytic. $\blacksquare$
 
 Equivalently one can ask for
 [analytic codes for sequences converging to $x$](alpha-convergence-definability.md).
+
+In a countable Fréchet–Urysohn space, analyticity
+of the topology and of sequence convergence at every point gives
+[joint $F_{\sigma\delta}$ bounds](transversal-analytic-convergence-bounds.md)
+and a [countable $k$-network](transversal-analytic-convergence-network.md).
