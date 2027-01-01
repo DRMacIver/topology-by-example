@@ -51,11 +51,15 @@ point of $X$. $\blacksquare$
 
 The terms can still be pairwise incomparable. In the
 [Scott powerset of the naturals](../spaces/power-nat-scott/results/compact-antichains.md)
-there is even a compact copy of Cantor space below each term, with every
+there is a compact Cantor antichain below each term, with every
 nonempty open set eventually containing these copies in full.
+In [another first-countable example](scott-bounded-sequence-antichains.md)
+the compact antichains admit no countable family of open sets
+distinguishing every ordered pair of distinct points.
 
-First countability cannot be weakened to
-[countable $\pi$-weight](../properties/countable-pi-weight.md).
+Replacing first countability by
+[countable $\pi$-weight](../properties/countable-pi-weight.md)
+gives a false statement.
 [He's locally compact Scott dcpo](../spaces/he-dcpo/index.md)
 has a [countable $\pi$-base](../spaces/he-dcpo/countable-pi-weight.md)
 and an [unbounded sequence converging to every point](../spaces/he-dcpo/results/universal-sequence.md).
