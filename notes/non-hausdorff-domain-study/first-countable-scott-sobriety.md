@@ -319,6 +319,97 @@ Consequently some nonempty open subset of $V$ consists entirely of
 upper bounds of the required antichains. Universal convergence puts a
 tail of the sequence in that subset.
 
+## Several limits on the same antichain
+
+Fix a positive integer $N$. The theorem
+[`eventually_many_limits`](../../lean/TopologyByExample/Wip/ScottManyLimits.lean)
+gives the following further restriction. In any nonempty open $V$,
+each sufficiently late $p_i$ dominates a compact antichain $A\subseteq V$
+with **all three** properties.
+
+* $|A|\ge\mathfrak c$.
+* No countable family of opens tests the order on $A$.
+* There is an injective sequence in $A$ converging to $N$ distinct
+  members of $A$ outside its range.
+
+The threshold for $i$ may depend on both $N$ and $V$. In particular,
+for $N=2$ the antichain cannot be Hausdorff. By
+`soberSpace_of_bounded_limits`, a uniform finite bound on the number of
+such limits on the large bounded compact antichains without tests
+suffices for sobriety. The case of Hausdorff antichains is
+`soberSpace_of_hausdorff`.
+
+### Proof
+
+Let $B$ consist of the points that do not dominate any such antichain
+in $V$. This is a lower set. If every nonempty open subset of $V$ meets
+$B$, irreducibility makes $B$ dense in the whole space. We derive a
+contradiction in four steps.
+
+1. **Avoid countable families of upper cones.** Use
+   [`exists_pool`](../../lean/TopologyByExample/Wip/ScottAvoidCones.lean)
+   to obtain a dense lower set $D$ such that each finite subset of $D$
+   has an upper bound in $B$. Indeed, take the union of the increasing
+   lower-bound sets of the grid constructed in $B$, using the countable
+   list of nonempty opens cofinal in all nonempty opens.
+
+   Choose a maximal family $I$ of upper sets closed under finite unions
+   for which $D\setminus H$ is dense for every $H\in I$. Let
+   $G=\{x\in D:\uparrow x\notin I\}$. If $G\setminus H$ were dense
+   for each $H\in I$, then $G$ would be directed. Indeed, each
+   $x\in G$ has its upper cone covering $D$ on a nonempty open set
+   except for one member of $I$, by maximality. Intersect two such
+   opens and choose a point of $G$ avoiding both exceptions. The
+   supremum of the dense directed set $G$ would be greatest.
+
+   Thus there are $H\in I$ and a nonempty open $O\subseteq V$
+   with $G\cap O\subseteq H$. For any finite $F\subseteq O$,
+   $D\setminus\uparrow F$ is dense. Points in $F\cap G$ have their
+   upper cones in $H$, those in $F\cap(D\setminus G)$ have upper
+   cones belonging to $I$, and those outside $D$ have upper cones
+   disjoint from $D$. For countable $F$ avoid successive finite
+   prefixes inside a smaller open set way below the target open.
+   A Scott lower bound of infinitely many of the chosen points
+   avoids the entire family. This proves `avoid_cones`.
+2. **Make the sets of limits increase.** Choose compact layers $K_i$
+   in $O$ with nonempty interiors, $K_{i+1}\subseteq\operatorname{int}K_i$,
+   eventually inside each nonempty open. By finite lower covers there
+   is a finite $T_i\subseteq K_{i+1}\cap D$ such that every point of
+   $K_{i+1}\cap D$ shares a lower bound in $\operatorname{int}K_i$
+   with some member of $T_i$. The minimal points of $K_i$ lying
+   below some member of $T_i$ form a compact antichain $M_i\subseteq D$.
+   Every point of $K_{i+1}\cap D$ dominates some member of $M_i$.
+
+   Index finite rows by a natural number $m$ and a finite set $F$
+   of points, ordered by increasing $m$ and inclusion of $F$. Choose
+   a point in $K_{m+1}\cap D$ avoiding $\uparrow(F\cap O)$ and work
+   backwards below it to fill an increasing row with entries in
+   $M_0,\ldots,M_m$. Take one ultrafilter containing all tails of
+   this index set. The sets $L_i$ of all limits of the columns along
+   this ultrafilter increase, since every open set is upper. Compactness
+   gives $L_i\cap M_i\ne\varnothing$. Each column avoids the upper
+   cone of each fixed point of $O$ on a member of the ultrafilter.
+3. **Select a sequence.** In $\bigcup_i L_i$ choose incomparable points
+   $q_j$ in progressively deeper layers by the same argument as for
+   incompatible lower bounds. A sufficiently late column has the
+   first $N$ of them as limits, and its antichain $M_i$ misses their
+   principal ideals. This is
+   [`limit_columns`](../../lean/TopologyByExample/Wip/ScottLimitColumns.lean).
+   At each step choose a point of $M_i$ in the current basic neighbourhood
+   of each limit, avoiding the upper cones of those limits and all
+   earlier choices. First countability gives simultaneous convergence.
+   Together with the $N$ limits this gives a countable compact antichain
+   $C\subseteq O$ contained in $\bigcup_{t\in T_i}\downarrow t$,
+   since the latter set is closed.
+4. **Combine the two antichains.** Choose $b\in B$ bounding $T_i$.
+   The open set $V\setminus\downarrow b$ is nonempty. By the earlier
+   obstruction theorem some nonempty open subset consists of bounds
+   of large compact antichains without tests in this open set. Choose
+   $z\in D$ there avoiding $\uparrow C$ by step 1, and take such an
+   antichain below $z$. Its points are incomparable with every member
+   of $C$ in both directions. The union is compact and has all three
+   properties. But $T_i\cup\{z\}$ has a bound in $B$, a contradiction.
+
 ## Keeping a family with no isolated points
 
 The [branching lemma](../../lean/TopologyByExample/Wip/ScottBranching.lean)
@@ -413,11 +504,12 @@ The proofs are in `Wip`. To check them from `lean/`, run
 
 ```sh
 lake build --wfail TopologyByExample.Wip.ScottTailModel \
-  TopologyByExample.Wip.ScottPowerAntichains TopologyByExample.Wip.ScottAntichainObstruction \
+  TopologyByExample.Wip.ScottPowerAntichains TopologyByExample.Wip.ScottManyLimits \
   TopologyByExample.Wip.ScottBranching
 for module in ScottLowerBounds ScottPrincipalIdeals ScottUniversalSequence \
   Scott6120 ScottTailModel ScottCompactAntichains ScottPowerAntichains \
-  ScottAntichainTests ScottAntichainLayers ScottAntichainObstruction ScottBranching
+  ScottAntichainTests ScottAntichainLayers ScottAntichainObstruction ScottBranching \
+  ScottAvoidCones ScottLimitColumns ScottManyLimits
 do
   lake lint -- --no-build "TopologyByExample.Wip.$module" || exit 1
 done

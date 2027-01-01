@@ -117,20 +117,15 @@ theorem nested {V : Set X} (K : ℕ → Set X) (hk : ∀ i, IsCompact (K i))
 
 variable [LocallyCompactSpace X]
 
-/-- Every nonempty open set contains a nonempty open set of upper
-bounds of large compact antichains lacking countable tests. -/
-theorem open_obstruction (p : ℕ → X) (hp : ∀ x, Tendsto p atTop (𝓝 x))
-    (hb : ¬ ∃ z, ∀ i, SpecLE (p i) z) {V : Set X} (hv : IsOpen V) (hne : V.Nonempty) :
-    ∃ W ⊆ V, IsOpen W ∧ W.Nonempty ∧ ∀ x ∈ W, Obstruction V x := by
+omit [DSpace X] [ScottTopologySpace X] in
+/-- Compact sets with nonempty interiors, nested inside the given open
+set and eventually inside each nonempty open set. -/
+theorem compact_layers (p : ℕ → X) (hp : ∀ x, Tendsto p atTop (𝓝 x))
+    {V : Set X} (hv : IsOpen V) (hne : V.Nonempty) :
+    ∃ K : ℕ → Set X, (∀ i, IsCompact (K i)) ∧ (∀ i, K (i+1) ⊆ interior (K i)) ∧
+      (∀ i, K i ⊆ V) ∧ (∀ i, (interior (K i)).Nonempty) ∧
+      ∀ W : Set X, IsOpen W → W.Nonempty → ∃ i, K i ⊆ W := by
   obtain ⟨U, hu, hn, hf⟩ := ScottLowerBounds.tests p
-  have miss : ¬ ∃ z, ∀ i, z ∈ U i := by
-    rintro ⟨z, hz⟩
-    apply hb
-    refine ⟨z, fun i ↦ specLE_iff_forall_isOpen.mpr ?_⟩
-    intro W hw hx
-    obtain ⟨j, hj⟩ := hf W hw ⟨_, subset_closure (mem_range_self i), hx⟩
-    exact hj (hz j)
-  by_contra! h
   let C := {K : Set X // IsCompact K ∧ K ⊆ V ∧ (interior K).Nonempty}
   have shrink (W : Set X) (hw : IsOpen W) (hs : W ⊆ V) (hne : W.Nonempty) (i : ℕ) :
       ∃ K : C, K.val ⊆ W ∩ U i := by
@@ -146,16 +141,32 @@ theorem open_obstruction (p : ℕ → X) (hp : ∀ x, Tendsto p atTop (𝓝 x))
   choose step hstep using fun (i : ℕ) (K : C) ↦
     shrink _ isOpen_interior (interior_subset.trans K.property.2.1) K.property.2.2 (i + 1)
   let K : ℕ → C := Nat.rec k step
-  have good (i) : ∃ c ∈ (K i).val, ¬ Obstruction V c := by
-    obtain ⟨c, hc, hgood⟩ := h _ (interior_subset.trans (K i).property.2.1)
-      isOpen_interior (K i).property.2.2
-    exact ⟨c, interior_subset hc, hgood⟩
-  obtain ⟨z, hz⟩ := nested (fun i ↦ (K i).val) (fun i ↦ (K i).property.1)
-    (fun i _ hx ↦ (hstep i (K i) hx).1) (fun i ↦ (K i).property.2.1) good
-  refine miss ⟨z, fun i ↦ hz i _ ⟨hu i, ?_⟩⟩
+  refine ⟨fun i ↦ (K i).val, fun i ↦ (K i).property.1,
+    fun i _ hx ↦ (hstep i (K i) hx).1, fun i ↦ (K i).property.2.1,
+    fun i ↦ (K i).property.2.2, ?_⟩
+  rintro W hw ⟨x, hx⟩
+  obtain ⟨j, hj⟩ := ((hp x).eventually (hw.mem_nhds hx)).exists
+  obtain ⟨i, hi⟩ := hf W hw ⟨_, subset_closure (mem_range_self j), hj⟩
+  refine ⟨i, Subset.trans ?_ hi⟩
   cases i with
   | zero => exact fun _ hx ↦ (hk hx).2
   | succ i => exact fun _ hx ↦ (hstep i (K i) hx).2
+
+/-- Every nonempty open set contains a nonempty open set of upper
+bounds of large compact antichains lacking countable tests. -/
+theorem open_obstruction (p : ℕ → X) (hp : ∀ x, Tendsto p atTop (𝓝 x))
+    (hb : ¬ ∃ z, ∀ i, SpecLE (p i) z) {V : Set X} (hv : IsOpen V) (hne : V.Nonempty) :
+    ∃ W ⊆ V, IsOpen W ∧ W.Nonempty ∧ ∀ x ∈ W, Obstruction V x := by
+  obtain ⟨K, hk, ht, hV, hn, hf⟩ := compact_layers p hp hv hne
+  by_contra! h
+  have good (i) : ∃ c ∈ K i, ¬ Obstruction V c := by
+    obtain ⟨c, hc, hgood⟩ := h _ (interior_subset.trans (hV i)) isOpen_interior (hn i)
+    exact ⟨c, interior_subset hc, hgood⟩
+  obtain ⟨z, hz⟩ := nested K hk ht hV good
+  refine hb ⟨z, fun i ↦ specLE_iff_forall_isOpen.mpr ?_⟩
+  intro W hw hx
+  obtain ⟨j, hj⟩ := hf W hw ⟨_, hx⟩
+  exact hz j W ⟨hw, hj⟩
 
 /-- The same compact antichain witnesses both the cardinality lower bound
 and failure of countable tests. In particular it is not second-countable. -/
