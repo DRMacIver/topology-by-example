@@ -1,17 +1,17 @@
 ---
 name: 'Compact point closures in finite dimension with a countable dispersion set'
-kind: general
-concerns:
-  properties: [finite-dimensional, countably-metacompact, has-countable-dispersion-set, compact]
+kind: implication
+hypotheses: [finite-dimensional, countably-metacompact, has-countable-dispersion-set]
+conclusion: compact-point-closures
 status: lean
-lean: TopologyByExample.TailDimension.compact_singleton_dispersion
+lean: TopologyByExample.CompactPointClosures.of_dispersion
 ---
 ## Statement
 
 Let $X$ be [countably metacompact](../properties/countably-metacompact.md)
 and [finite-dimensional](../properties/finite-dimensional.md).
 If $X$ has [a countable dispersion set](../properties/has-countable-dispersion-set.md),
-then every singleton has compact closure.
+then $X$ has [compact point closures](../properties/compact-point-closures.md).
 
 ## Proof
 

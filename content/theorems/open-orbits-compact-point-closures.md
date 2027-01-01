@@ -1,14 +1,15 @@
 ---
 name: Open homeomorphism orbits and compact point closures
-kind: general
-concerns: {properties: [open-orbits, compact, r0]}
+kind: implication
+hypotheses: [compact-point-closures, open-orbits]
+conclusion: r0
 status: lean
 lean: TopologyByExample.StrongLocalCones.r0_of_compact_closures
 ---
 ## Statement
 
 Suppose $X$ has [open homeomorphism orbits](../properties/open-orbits.md)
-and every singleton has [compact](../properties/compact.md) closure.
+and [compact point closures](../properties/compact-point-closures.md).
 Then $X$ satisfies [$R_0$](../properties/r0.md).
 
 ## Proof
