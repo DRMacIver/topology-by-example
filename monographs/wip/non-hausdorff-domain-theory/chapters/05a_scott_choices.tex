@@ -428,30 +428,3 @@ These opens contain every root mark, so the next point $x_{i+1}$
 belongs to $G_{i+1}$ and lies above $x_i$. This gives the required
 increasing sequence.
 \end{proof}
-
-\subsection{A sequence converging to every point}
-
-In a first-countable locally compact Scott dcpo, a sequence converging
-to every point forces the existence of a greatest point. Indeed, any
-two nonempty open sets contain a common tail. The whole space is
-irreducible, so by \cref{thm:first-scott} it is the closure of a point.
-That point lies above every term.
-
-The sequence can still be an antichain, with large compact antichains
-below its terms. Take $\mathcal P(\N)$ ordered by inclusion with its
-Scott topology, and put $p_n=\N\setminus\{n\}$. The $p_n$ are pairwise
-incomparable. Every nonempty open set contains $\up F$ for some finite
-subset $F$ of $\N$, where $\up F$ here means all supersets of $F$.
-For $n$ larger than every member of $F$, it contains $p_n$ and every
-set of the form
-\[
- B_n(f)=\{j:j<n\}\cup
-        \{n+1+2k+f(k):k\in\N\},\qquad f\in\{0,1\}^{\N}.
-\]
-For fixed $n$ these sets omit $n$ and contain exactly one member of
-each pair $\{n+1+2k,n+2+2k\}$. Inclusion forces all the choices to
-agree. Each finite membership condition depends on only finitely
-many bits, and each bit value is detected by an open membership
-condition. Thus $B_n$ embeds Cantor space as a compact antichain of
-size $2^{\aleph_0}$ below $p_n$. The greatest point $\N$ bounds the
-entire sequence.

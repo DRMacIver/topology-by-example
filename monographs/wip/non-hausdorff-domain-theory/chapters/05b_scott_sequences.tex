@@ -1,0 +1,420 @@
+\section{Sequences converging to every point}
+\label{sec:scott-sequences}
+
+Suppose a sequence $(p_i)$ converges to every point of $X$.
+Any two nonempty open sets contain a common tail, so $X$ is
+irreducible. If $X$ is a first-countable locally compact Scott dcpo,
+\cref{thm:first-scott} gives a generic point. This is a
+\emph{greatest point} of the specialisation order.
+
+In any space, a point $z$ that is not greatest dominates only
+finitely many $p_i$. Indeed, the complement of $\down z$ is
+nonempty and open, so it contains a tail. Thus any upper bound
+of even an infinite subsequence must be greatest.
+
+The sequence can still be an antichain, with large compact antichains
+below its terms. Take $\mathcal P(\N)$ ordered by inclusion with its
+Scott topology, and put $p_n=\N\setminus\{n\}$. The $p_n$ are pairwise
+incomparable. The sets $\up F$ of all supersets of finite $F\subseteq\N$
+form a countable base of compact opens. Indeed, every set is the
+directed union of its finite subsets, and $\up F$ has a least point.
+Given a nonempty open set, choose such a basic open inside it.
+For $n$ larger than every member of $F$, this basic open contains
+$p_n$ and every set of the form
+\[
+ B_n(f)=\{j:j<n\}\cup
+        \{n+1+2k+f(k):k\in\N\},\qquad f\in\{0,1\}^{\N}.
+\]
+For fixed $n$ these sets omit $n$ and contain exactly one member of
+each pair $\{n+1+2k,n+2+2k\}$. Inclusion forces all the choices to
+agree. Each finite membership condition depends on only finitely
+many bits, and each bit value is detected by an open membership
+condition. Thus $B_n$ embeds Cantor space as a compact antichain of
+size $2^{\aleph_0}$ below $p_n$. The greatest point $\N$ bounds the
+entire sequence.
+
+\subsection{When large antichains are forced}
+
+Suppose a sequence converges to every point of a locally compact
+Scott dcpo and has \emph{no upper bound}. We can then deduce the
+existence of large compact antichains without any countability
+condition on the space. Write $\cont=2^{\aleph_0}$.
+
+\begin{lemma}\label{lem:scott-transversal}
+Let $M$ be compact with $|M|<\cont$. Suppose that in every sequence
+of members of a family of closed subsets of $M$, some point lies in
+infinitely many terms. Then some finite subset of $M$ meets every
+member of the family.
+\end{lemma}
+
+\begin{proof}
+At ordinal stage $\alpha$, give a previously unranked closed set
+$H\subseteq M$ rank $\alpha$ if some finite $B_H\subseteq H$
+has the following property. Every nonempty closed subset of $H$
+missing $B_H$ has already received a rank. Retain one such $B_H$.
+
+Call a closed set unranked if it never receives a rank. If $H$ is
+unranked then, for each finite $B\subseteq M$, some unranked closed
+subset of $H$ misses $B$. Otherwise, at a stage above the ranks of
+all the nonempty closed subsets of $H$ missing $B$, the set $B\cap H$
+would suffice to rank $H$.
+
+The unranked subsets of such an $H$ therefore have empty intersection.
+Finitely many suffice by compactness. Taking their successive
+intersections up to the first one with a rank gives two unranked
+subsets $A,C$ with ranked intersection. Among all such pairs in $H$,
+minimise the rank of $A\cap C$. If the intersection is nonempty,
+take an unranked closed subset $A'$ of $A$ missing $B_{A\cap C}$.
+Then $A'\cap C$ must be empty, since otherwise it has smaller rank.
+
+Thus every unranked set contains two disjoint unranked sets.
+Splitting recursively gives a binary tree of nonempty closed sets.
+Compactness supplies a point along each infinite branch and distinct
+branches give different points. This contradicts $|M|<\cont$.
+Hence every closed set receives a rank.
+
+If the conclusion fails, successively choose members of the family
+avoiding $B_H$ for every intersection $H$ of a subfamily of the
+earlier choices, including $M$ for the empty subfamily. This excludes
+only finitely many points at a time. Pass to a subsequence with a
+common point. Its successive intersections are nonempty with strictly
+decreasing ranks, an impossibility.
+\end{proof}
+
+\begin{proposition}\label{prop:scott-large-antichains}
+Let $X$ be a locally compact Scott dcpo.
+\begin{enumerate}
+  \item If $(p_i)$ converges to every point and has no upper bound,
+    then for each nonempty open $V$, all sufficiently late terms
+    $p_i$ dominate a compact antichain of size at least $\cont$
+    in $V$.
+  \item If every compact antichain with an upper bound has size
+    less than $\cont$, then $X$ is sober.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+First assume $X$ is irreducible. For a nonempty open $V$ put
+\[
+ D=\{s\in V:\text{every compact antichain in }V\cap\down s
+                    \text{ has size less than }\cont\}.
+\]
+We claim that if $D$ is dense in $V$, then $X$ has a greatest point.
+
+\emph{Finite approximation.}
+For $x\in D$ and an open $U$ with $x\in U\subseteq V$ choose
+compact neighbourhoods $J,L,K$ of $x$ with
+\[
+   J\subseteq\Int L,\qquad L\subseteq\Int K,\qquad K\subseteq U.
+\]
+Choose finitely many $s\in J\cap D$ so that each $y\in J\cap D$
+has a common predecessor in $\Int L$ with one chosen $s$.
+Otherwise one could choose an infinite sequence in $J$ no two
+of whose terms have such a predecessor, against
+\cref{lem:scott-sequence}.
+
+For a chosen $s$, let $M_s$ be the set of minimal points of
+$K\cap\down s$. The latter is compact since $\down s$ is closed.
+Every point of $K\cap\down s$ lies above a minimal one. Indeed,
+a chain of predecessors has a lower bound in the set
+by compactness applied to the nested point closures. Now use Zorn's
+lemma. It follows that $M_s$ is compact, since an open cover of
+$M_s$ covers the whole set. It is an antichain of size less than
+$\cont$.
+
+Given a sequence in $L\cap\down s$, \cref{lem:scott-sequence} gives
+a lower bound of a subsequence in $\Int K$. This bound lies below
+$s$, hence above a member of $M_s$. Apply \cref{lem:scott-transversal}
+to the closed sets $M_s\cap\down z$ for $z\in L\cap\down s$. We
+obtain a finite $F_s\subseteq M_s$ with $L\cap\down s\subseteq\up F_s$.
+The union $F$ of the finitely many $F_s$ is contained in $U\cap D$,
+since $D$ is lower within $V$. We have $J\cap D\subseteq\up F$ by
+applying this cover to the common predecessors.
+
+\emph{A dense directed set.}
+If $D$ is dense in $V$, it is dense in $X$ and irreducible. Every
+nonempty relatively open set in $D$ contains a finite set whose
+upper closure in $D$ has nonempty interior, by the approximation
+just proved. Thus a chain of upper sets in $D$ with dense complements
+has union with dense complement. Otherwise the union contains such a
+finite set, so a single member contains its entire upper closure.
+
+Take a maximal such upper set by Zorn's lemma, with dense complement
+$E$. For $a\in E$, adjoining the upper cone of $a$ destroys density
+of the complement. Thus some nonempty relatively open $O_a$ in $D$
+has $O_a\cap E$ entirely above $a$. Given $a,b\in E$, irreducibility
+and density give a point of $O_a\cap O_b\cap E$. This makes $E$
+directed. Its supremum in $X$ lies above the dense subset $E$, so
+its point closure is all of $X$. This proves the claim.
+
+For the first assertion, $X$ is irreducible and has no greatest
+point. Some nonempty open subset of $V$ therefore misses $D$,
+and a tail of $(p_i)$ lies in that subset. For the second assertion,
+apply the claim in any irreducible closed subspace $A$ with $V=D=A$.
+Compactness of an antichain and the existence of an upper bound in
+$A$ imply the corresponding facts in $X$. The greatest point of
+$A$ supplied by the claim is generic for $A$.
+\end{proof}
+
+\subsection{Only the greatest point is exceptional}
+
+How much can we demand of the antichains in the bounded case?
+A countable family of opens \emph{tests the order} on $M$ if
+whenever $a,b\in M$ and $a\not\le b$, one of the opens contains
+$a$ and misses $b$. On an antichain this asks for both directions
+of separation for every pair of distinct points.
+
+\begin{example}\label{ex:scott-bounded-sequence}
+There is a compact first-countable locally compact Scott dcpo $X$
+with a greatest point and a sequence $(p_i)$ converging to every
+point with the following properties.
+\begin{enumerate}
+  \item The $p_i$ are pairwise incomparable. They lie above a point
+    $b$ such that $\down b$ has no countable order tests.
+  \item Every finite set of terms has a decreasing sequence of upper
+    bounds. No lower bound of that decreasing sequence dominates two
+    distinct terms of $(p_i)$.
+  \item There are fixed compact antichains $A_i\subseteq\down p_i$
+    of size $\cont$. Each has no countable order tests and contains
+    a countable subset that is not a relative $G_\delta$. One injective
+    sequence in $A_i$ converges to every point of $A_i$.
+  \item For every nonempty open $V$, eventually $A_i\subseteq V$.
+\end{enumerate}
+\end{example}
+
+\begin{proof}
+\emph{The first factor.}
+Write $I_i=\{j\in\N:j<i\}$. Let $R$ consist of pairs
+$S\subseteq\N$, $T\subseteq\N\times\N$ satisfying
+\[
+ I_{n+1}\subseteq S \quad\Longrightarrow\quad
+ \text{there is a }k\text{ with }(n,k)\in T.
+\]
+Call $(n,k)$ a marker in row $n$. Order the pairs by inclusion in
+each coordinate. Basic open sets require finitely many members of
+$S$ and finitely many markers. This gives a countable base and the
+stated specialisation order. Directed unions satisfy the condition
+because each $I_{n+1}$ is finite, and every basic neighbourhood of
+the union meets the directed set. Thus $R$ is a $d$-space.
+
+Each basic neighbourhood of a point contains a finite pair below the
+point. Take the required entries, then supply one marker from the
+point for each row required by the resulting finite first coordinate.
+The upper cone of this finite pair is open and contains the point.
+In particular $R$ is a $C$-space.
+
+Put
+\[
+ r_i=(\N\setminus\{i\},I_i\times\N),\qquad
+ r_{i,k}=(\N\setminus\{i,i+1+k\},I_i\times\N).
+\]
+The $r_i$ are incomparable. For a finite set of indices choose $n$
+at least as large as every index in the set. Decreasing upper bounds
+of the corresponding $r_i$ are given by
+\[
+ a_j=\bigl(\N,(\N\times\N)\setminus(\{n\}\times I_j)\bigr).
+\]
+Any point dominating two distinct $r_i$ has first coordinate $\N$,
+hence a marker in row $n$. No such marker survives in every $a_j$.
+For fixed $i$ the $r_{i,k}$ form an antichain below $r_i$. As $k$
+increases they converge to $r_i$, since the extra omission eventually
+avoids every finite set. Hence they converge to each $r_{i,l}$ as well.
+
+\emph{The second factor.}
+Let $D$ be the double arrow, the lexicographically ordered set
+$((0,1]\times\{0\})\cup([0,1)\times\{1\})$ with its order topology.
+This is a compact first-countable space of size $\cont$. Indeed the
+order is complete with endpoints, and on each side of any point one
+can approach it using rational first coordinates or use the immediate
+neighbour when there is one.
+
+No countable family of opens separates its points. Each open set
+is a union of its maximal convex intervals. These are open and there
+are only countably many, since each contains a point with rational
+first coordinate. If the set separates the two copies of a number
+in $(0,1)$, one copy is an endpoint of one of these intervals. Thus
+a single open set separates only countably many such pairs.
+
+There is also a countable subset of $D$ which fails to be a $G_\delta$.
+Take the full inverse image of a countable dense set $Q\subseteq[0,1]$
+under the projection onto the first coordinate. The projection is
+continuous with finite fibres. If this inverse image were a $G_\delta$,
+its complement would be a countable union of compact sets. Their
+images would be closed sets missing $Q$, hence nowhere dense, and
+would cover $[0,1]\setminus Q$. This contradicts the Baire theorem.
+
+Write $D_+$ and $D_-$ for $D$ with the topologies generated by
+open upper and lower rays respectively. Both are $d$-spaces by
+order completeness and the supremum property of the rays, reversing
+the order for $D_-$. Both are $C$-spaces. For $D_+$, if an open
+neighbourhood of $x$ contains a $y<x$, the cone $\up y$ is a
+neighbourhood of $x$ inside it. Otherwise it equals $\up x$.
+Upward closures of an order-topological local base at $x$ form a
+local base for $D_+$, giving first countability. Reverse the order
+for $D_-$.
+
+Set $P=D_+\times D_-$ and $Y=P^{\N}$. These are first-countable
+$C$-spaces and $d$-spaces. For the $C$-space assertion in the power,
+use the least point of $P$ in unrestricted coordinates. The same
+properties hold for $X=R\times Y$, which is therefore a locally
+compact Scott dcpo. The least point makes it compact.
+
+\emph{The antichains.}
+Let $d_i(t)\in Y$ have value $(t,t)$ at $i$ and the greatest point
+of $P$ elsewhere. The map $d_i$ from $D$ is continuous and injective,
+with antichain image, since comparability requires both orders on $D$.
+Put
+\[
+\begin{gathered}
+ b=(\bot_R,\top_Y),\qquad p_i=(r_i,\top_Y),\\
+ A_i=\{(r_{i,0},d_i(t)):t\in D\}
+      \cup\{(r_{i,k+1},\top_Y):k\in\N\}.
+\end{gathered}
+\]
+The decreasing upper bounds in $R$ work with second coordinate
+$\top_Y$. Each $A_i$ is an antichain below $p_i$. The second set in
+its definition is the range of an injective sequence converging to
+every point of $A_i$. Its first coordinate converges to every
+$r_{i,l}$ and its second is always greatest. Its range is compact
+because an open neighbourhood of its first term covers a tail.
+
+The first set is a continuous injective image of $D$, so is compact
+of size $\cont$. This gives $\cont$ limits outside the range.
+Countable order tests or a relative $G_\delta$ representation of
+the image of the countable set above would pull back to $D$.
+The map $t\mapsto(\bot_R,d_0(t))$ gives the same obstruction to
+countable tests in $\down b$.
+
+Finally, $A_i$ has a common predecessor whose first coordinate is
+$(I_i,I_i\times\N)$ and whose second coordinate is $\bot_P$ at $i$
+and $\top_P$ elsewhere. These predecessors converge to $\top_X$.
+Every finite requirement in $R$ eventually holds, and each coordinate
+in $Y$ is eventually greatest. Each nonempty open set contains
+$\top_X$ and is upper, so it eventually contains all of $A_i$ and
+also $p_i$.
+\end{proof}
+
+\subsection{Removing one hypothesis at a time}
+
+\begin{theorem}\label{thm:scott-sequence-examples}
+Omit any one of first countability, local compactness, the Scott
+topology and the $d$-space property. There is a $\Tzero$ space
+satisfying the remaining three in which a sequence converges to every
+point, satisfies all four conditions of \cref{ex:scott-bounded-sequence}
+and has \emph{no} upper bound.
+\end{theorem}
+
+\begin{proof}
+Keep $X$ from \cref{ex:scott-bounded-sequence} as a first factor.
+In a second factor $Z$, choose a sequence $(q_i)$ converging to
+every point, with a common predecessor $c$ and upper bounds for
+all finite sets of terms, but no upper bound for the whole sequence.
+
+In $X\times Z$ take the terms $(p_i,q_i)$, the predecessor $(b,c)$
+and the antichains $A_i\times\{q_i\}$. The second coordinate rules
+out an upper bound. Each antichain is homeomorphic and order-isomorphic
+to $A_i$. Every nonempty open rectangle eventually contains these
+antichains in full. Tests on the principal ideal of $(b,c)$ would
+pull back along $x\mapsto(x,c)$ to tests on $\down b$. For a finite
+set of indices pair the decreasing bounds in $X$ with a fixed upper
+bound in $Z$ for those indices. Any common lower bound dominating
+two terms would project to such a lower bound in $X$.
+
+First countability, local compactness, $\Tzero$ and the $d$-space
+property are all preserved by products of two spaces. Here so is
+the Scott topology. Indeed, if $Z$ has its Scott topology then the
+sections of a Scott-open subset $W$ of the product order are open,
+since fixing a coordinate preserves directed suprema. For
+$(x,z)\in W$, take a principal upper neighbourhood $\up a$ of
+$x$ inside the section at $z$, using the $C$-space property of $X$.
+Then $(\Int(\up a))\times\{w:(a,w)\in W\}$ is an open rectangle in
+$W$ containing $(x,z)$. Conversely the projections preserve directed
+suprema, so open rectangles are Scott-open.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Omitted hypothesis & Second factor $Z$\\
+\midrule
+First countability & He's locally compact Scott dcpo\\
+Local compactness & Trees with nested supports\\
+Scott topology & Upper sets containing a tail\\
+Directed completeness & $\N$ with the upper-set topology\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{First countability.}
+In the rational-height variant of He's example, each nonempty
+open set contains a basic open given by a strict lower bound on
+height and finitely many excluded principal ideals. Hence it
+contains all points above some natural height, by increasing
+the bound beyond the heights of the excluded generators. There
+are maximal points of every rational height. Choose one of each
+natural height to obtain a sequence converging to every point.
+
+Pass successively to infinite subsequences. At step $i$ choose a
+compact neighbourhood inside the open set of points of height
+greater than $i$. A tail of the current subsequence is in this
+neighbourhood. By \cref{lem:scott-sequence} a further subsequence
+has a common predecessor $y_i$ of height greater than $i$. Every
+finite set of these $y_i$ has an upper bound, since any term of
+the last corresponding subsequence will do. Their heights tend to
+infinity, so the sequence converges to every point and has no upper
+bound. Applying \cref{lem:scott-sequence} to a tail in a compact
+neighbourhood gives a subsequence $(q_i)$ with a common predecessor.
+
+This product even has a countable $\pi$-base, a family of nonempty
+opens refining every nonempty open set from within. Pair a countable
+open local base at the greatest point of $X$ with the open height
+rays just described.
+
+\emph{Local compactness.}
+Use the second-countable Scott dcpo of \cref{sec:scott-supports}.
+Let $z_j$ be the sequence of maximal points. For each $i$ the
+construction there gives an increasing chain $(g^i_k)_k$ converging
+to $z_i$, with $g^i_k\le z_k$. Choose $q_i=g^i_k$ sufficiently far
+along that chain to satisfy
+\[
+  \{c_i(t):t\in S(q_i)\}\subseteq\{c_i(t):t\in S(z_i)\}.
+\]
+The same inclusion holds at every depth $m\le i$ since $c_i$
+refines $c_m$. Thus at any fixed depth, eventually $q_i$ belongs
+to every basic neighbourhood of that depth containing $z_i$.
+It follows that $(q_i)$ still converges to every point.
+Each $q_i$ lies below all sufficiently late $z_j$, giving finite
+upper bounds. Applying the same chain construction to $(q_i)$
+converging to $q_0$ gives a first element below all terms.
+An upper bound would be greatest, impossible since the $z_j$ are
+distinct maximal points.
+
+\emph{The Scott topology.}
+Take a point $c$ below incomparable $q_i$ and a decreasing column
+$a_{n,0}>a_{n,1}>\cdots$ above precisely the terms $q_i$ with
+$i\le n$, for each $n$. Different columns are incomparable.
+Put incomparable points below $c$, one for each subset of
+$\pow{\N}$. Already $\down c$ has no countable order tests, since
+the membership patterns in countably many opens number at most
+$\cont$. Declare the opens to be the empty set and
+the upper sets containing a tail of $(q_i)$. Each point dominates
+only finitely many terms, so complements of principal ideals are
+open. This gives exactly the indicated specialisation order.
+
+At $z$ a countable base consists of the upper closures of
+$\{z\}\cup\{q_i:i\ge n\}$, which are compact since the sequence
+converges to $z$. Every nonempty subset has a maximal point,
+taking the highest occupied position of any occupied column if
+possible. Hence a nonempty directed subset has a greatest point.
+This gives a $d$-space, and the columns supply the finite bounds.
+
+\emph{Directed completeness.}
+In $\N$ with the upper-set topology, each point has a least
+neighbourhood, a compact upper cone. Every nonempty set with a
+supremum has a maximum, so the topology is Scott. Take $q_i=i$.
+\end{proof}
+
+The examples distinguish the two questions. Large compact
+antichains below the terms are possible even with a countable base.
+First countability in a locally compact Scott dcpo forces a greatest
+point as soon as there is a sequence converging to every point.
