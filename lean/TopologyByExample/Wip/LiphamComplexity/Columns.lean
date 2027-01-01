@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.LiphamComplexity.Reduction
+public import TopologyByExample.Wip.LiphamComplexity.Rows
 
 /-!
 # A limit of the compact path test
@@ -59,89 +59,12 @@ theorem avoids : (fun _ ↦ false) ∉ runs := by
   obtain ⟨n, -, hn⟩ := mem_iUnion₂.mp (mem_iInter.mp h 0)
   exact Bool.false_ne_true (mem_iInter₂.mp hn 0 (Nat.zero_le n))
 
-variable {Z : Type*} (p : Z → Colouring)
-
-private def seen (m n : ℕ) := p ⁻¹' (⋃ k ∈ Ico m n, hit k)
-
-private def slot (m n : ℕ) : Record Z :=
-  let C := {z | p z (Nat.pair m n) ≠ true}
-  ⟨C ∩ (seen p m n)ᶜ, C ∩ seen p m n⟩
-
-private def v (i : ℕ) := slot p i.unpair.1 i.unpair.2
-
-private theorem read (m n : ℕ) : v p (Nat.pair m n) = slot p m n := by
-  simp [v]
-
-private theorem scan (m n : ℕ) (h : m ≤ n) (K : Set Z) :
-    Agree K (slot p m n) (slot p m (n + 1)) := by
-  intro z _
-  constructor
-  · rintro ⟨hn, h'⟩ ⟨-, he⟩
-    obtain ⟨k, hk, hk'⟩ := mem_iUnion₂.mp he
-    rcases (Nat.le_of_lt_succ hk.2).eq_or_lt with hkn | hkn
-    · subst k
-      exact hn (mem_iInter₂.mp hk' m h)
-    · exact h' (mem_iUnion₂.mpr ⟨k, ⟨hk.1, hkn⟩, hk'⟩)
-  · rintro ⟨-, he⟩ ⟨-, h'⟩
-    obtain ⟨k, hk, hk'⟩ := mem_iUnion₂.mp he
-    exact h' (mem_iUnion₂.mpr ⟨k, ⟨hk.1, hk.2.trans (Nat.lt_succ_self _)⟩, hk'⟩)
-
-private theorem walk (m : ℕ) (K : Set Z) (F : Set ℕ) (hf : ∀ n, Nat.pair m n ∉ F)
-    (n : ℕ) (hn : m ≤ n) : Walk (v p) Fᶜ K ⟨univ, ∅⟩ (slot p m n) := by
-  induction n, hn using Nat.le_induction with
-  | base =>
-    apply Walk.edge
-    intro z _
-    refine ⟨fun _ h ↦ ?_, fun h ↦ h.elim⟩
-    obtain ⟨k, hk, -⟩ := mem_iUnion₂.mp h.2
-    exact hk.2.not_ge hk.1
-  | succ n h ih =>
-    refine Walk.step (Nat.pair m n) (hf n) ?_ ?_
-    · rwa [read]
-    · rw [read]
-      exact scan p m n h K
-
-variable [TopologicalSpace Z]
-
-private theorem uniform (hp : Continuous p) (hs : range p ⊆ runs)
-    {K : Set Z} (hk : IsCompact K) (m : ℕ) : ∃ n ≥ m, K ⊆ seen p m n := by
-  have ho (n : ℕ) : IsOpen (seen p m n) := IsOpen.preimage hp
-    (isOpen_iUnion fun k ↦ isOpen_iUnion fun _ ↦ (clopen_hit k).isOpen)
-  have he : K ⊆ ⋃ n, seen p m n := by
-    intro z _
-    obtain ⟨k, h, h'⟩ := mem_iUnion₂.mp (mem_iInter.mp (hs (mem_range_self z)) m)
-    exact mem_iUnion.mpr ⟨k + 1, mem_iUnion₂.mpr ⟨k, ⟨h, Nat.lt_succ_self _⟩, h'⟩⟩
-  obtain ⟨s, h⟩ := hk.elim_finite_subcover _ ho he
-  refine ⟨max m (s.sup id), le_max_left _ _, fun z hz ↦ ?_⟩
-  obtain ⟨n, hn, hw⟩ := mem_iUnion₂.mp (h hz)
-  obtain ⟨k, hk', hk''⟩ := mem_iUnion₂.mp hw
-  have hn' : n ≤ s.sup id := Finset.le_sup (f := id) hn
-  exact mem_iUnion₂.mpr ⟨k, ⟨hk'.1, hk'.2.trans_le (hn'.trans (le_max_right _ _))⟩, hk''⟩
+variable {Z : Type*} [TopologicalSpace Z] (p : Z → Colouring)
 
 theorem diagram (hp : Continuous p) (hs : range p ⊆ runs) : Nonempty (Diagram p true) := by
-  have hc (m n) : IsClopen (seen p m n) :=
-    ((finite_Ico m n).isClopen_biUnion fun k _ ↦ clopen_hit k).preimage hp
-  have ho (i) : IsOpen {z | p z i ≠ true} :=
-    isOpen_ne_fun ((continuous_apply i).comp hp) continuous_const
-  refine ⟨⟨v p, ?_, ?_, ?_, ?_, fun K hk F hf ↦ ?_⟩⟩
-  · intro i
-    exact (ho _).inter (hc _ _).compl.isOpen
-  · intro i
-    exact (ho _).inter (hc _ _).isOpen
-  · exact fun _ ↦ disjoint_left.mpr fun _ h h' ↦ h.2 h'.2
-  · intro i
-    simp only [v, slot, Nat.pair_unpair, ← inter_union_distrib_left, compl_union_self,
-      inter_univ]
-  · obtain ⟨k, hk'⟩ := hf.bddAbove
-    let m := k + 1
-    have hf' (n) : Nat.pair m n ∉ F := fun h ↦
-      Nat.not_succ_le_self k ((Nat.left_le_pair m n).trans (hk' h))
-    obtain ⟨n, hn, hn'⟩ := uniform p hp hs hk m
-    refine Walk.step (Nat.pair m n) (hf' n) ?_ ?_
-    · rw [read]
-      exact walk p m K F hf' n hn
-    · rw [read]
-      exact fun _ hz ↦ ⟨fun h ↦ (h.2 (hn' hz)).elim, fun _ h ↦ h.elim⟩
+  refine Rows.diagram true p hp fun c hc m ↦ ?_
+  obtain ⟨k, h, h'⟩ := mem_iUnion₂.mp (mem_iInter.mp (hs hc) m)
+  exact ⟨k, mem_iInter₂.mp h' m h⟩
 
 /-- The nonmeagre diagram condition alone cannot yield a contradiction. -/
 theorem large : LargeDiagram := by

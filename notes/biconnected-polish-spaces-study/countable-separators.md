@@ -11,8 +11,8 @@ spaces in the question the countable deletions are dense. The
 [localized argument](descriptive-complexity.md) controls cuts with
 extra restrictions on their geometry. Here we give a necessary
 condition for a counterexample that uses only the countability of $D$
-and the hypotheses on $X$. We also show why extracting a single
-nonmeagre family from this condition loses information.
+and the hypotheses on $X$. We show that even two families suffice to meet this condition in ZFC.
+A separate obstruction rules out realizing the specified answers as cuts.
 
 ## A compact family gives finite paths
 
@@ -72,33 +72,64 @@ many such ranges, allowing either bit. When
 $\operatorname{cov}(\mathcal M)>\aleph_1$, at least one range is
 nonmeagre.
 
-## Why a single nonmeagre range is insufficient
+## Two families already cover all colourings
 
-Index the bits by pairs $(m,n)$ of natural numbers. Call column $n$
-successful if all bits at $(i,n)$ for $i\le n$ are true. Colourings
-with arbitrarily late successful columns form a comeagre set, since
-one can arrange a fresh successful column after any finite prescription.
-Take a continuous parametrisation of a dense $G_\delta$ subset of this
-set by Baire space.
+Index the bits by pairs $(m,n)$ of natural numbers. Use two families.
 
-Take $b$ true. The record at $(m,n)$ is defined when that bit is false.
-Give the right answer if some column in $[m,n)$ was successful and
-the left answer otherwise. These tests are clopen. Along row $m$,
-starting at $n=m$, any consecutive records agree where both are defined.
-Indeed, a change would mean that column $n$ was successful, so the
-earlier record was undefined.
+* For $b$ true, require a true entry in every row.
+* For $b$ false, require a false entry in every column.
 
-On a compact set of parameters, some finite interval $[m,N)$ contains
-a successful column for every parameter, by a finite subcover. Thus the
-row from $(m,m)$ to $(m,N)$ supplies the desired path. A whole row
-can be chosen to avoid any finite forbidden set. This gives a diagram
-with nonmeagre range in ZFC, proved in [Columns.lean][Columns].
-The constant false colouring lies outside this range.
+Both are nonempty $G_\delta$ sets and can therefore be continuously
+parametrised by Baire space. They cover all colourings. Indeed, a row
+with no true entry supplies a false entry in every column.
 
-The diagram is an example of binary records. Its existence leaves
-open both the simultaneous covering problem and the realization of
-such a cover by cuts of a single Polish space.
+In the first family give each false entry the left answer if it
+precedes the first true entry of its row, and the right answer if it
+follows it. The test is clopen. Consecutive answers agree wherever both
+are defined. On a compact set of parameters the first true entry in a
+given row has bounded position, by a finite subcover. Scan that row
+from position zero to just beyond the bound to get a path. A whole row
+can be chosen to avoid any prescribed finite set of forbidden entries.
+Transposing and interchanging the bits gives the other diagram.
 
+Thus `DiagramCover` holds in ZFC by [Rows.lean][Rows]. One can even
+restrict the first family to a comeagre set with a synchronised
+success condition. Require arbitrarily late columns $n$ with every
+entry $(m,n)$ for $m\le n$ true. This follows on a dense $G_\delta$
+since a fresh column can be filled after any finite prescription.
+[Columns.lean][Columns] gives the resulting `LargeDiagram` directly.
+
+## Four searches obstruct realization
+
+There is a further condition on cuts of **one space**. Choose one side
+$U_i$ of each of finitely many cuts and denote the other side by $V_i$.
+Suppose the intersection $P=\bigcap_i U_i$ and the union $N=\bigcup_i V_i$
+are both nonempty. Then infinitely many marks must lie outside $N$.
+Indeed $P,N$ are disjoint open sets covering all unmarked points. If
+$D\setminus N$ is finite, deleting it leaves a separation. Both open
+sets survive since cofinite subsets are dense in a nontrivial connected
+$T_1$ space.
+
+Consider just four colourings in the first family, each with a single
+true entry per row. The column of the true entry in row zero is
+$a\in\{0,2\}$. In every other row the column is $b\in\{0,1\}$.
+Take all four pairs $(a,b)$. Choose the right side when $a=0$ and
+the left side when $a=2$. The mark at $(0,1)$ belongs to all four
+chosen sides, and the mark at $(0,3)$ belongs to an opposite side.
+
+In every row $m>0$, position zero has the left answer for $b=1$,
+so lies on an opposite side for $(a,b)=(0,1)$. Every positive
+position has the right answer for $b=0$, so lies on an opposite side
+for $(a,b)=(2,0)$. In row zero every position above two has the right
+answer for $a=2$. This leaves at most three marks outside $N$,
+a contradiction. See [Profiles.lean][Profiles].
+
+This rules out the prescribed answers even without joint continuity
+in the parameter. Other assignments of sides remain possible in
+principle. Whether the countable separator conjecture holds remains open.
+
+[Rows]: ../../lean/TopologyByExample/Wip/LiphamComplexity/Rows.lean
+[Profiles]: ../../lean/TopologyByExample/Wip/LiphamComplexity/Profiles.lean
 [Paths]: ../../lean/TopologyByExample/Wip/LiphamComplexity/Paths.lean
 [Records]: ../../lean/TopologyByExample/Wip/LiphamComplexity/Records.lean
 [Reduction]: ../../lean/TopologyByExample/Wip/LiphamComplexity/Reduction.lean
