@@ -41,14 +41,18 @@ structure MembershipModel.SameChoice (N : MembershipModel.{u + 1})
   unions : N.Holds countableUnions ↔ CountableUnionsIn M
   reals : N.Holds countableRealChoice ↔ RealChoiceIn M
 
-theorem TransitiveZF.with_regularity (M : Set ZFSet.{u}) [TransitiveZF M] (b : Bool) :
-    ∃ N : MembershipModel.{u + 1}, N.Models (AxiomSystem.regularity b).theory ∧ N.SameChoice M := by
-  obtain ⟨N, hn, h⟩ := (TransitiveZF.models M).regularity b
-  exact ⟨N, hn, h.choice.trans ((ChoiceFunctionsIn.statement.holds_ofClass M).trans
+theorem MembershipModel.Agrees.sameChoice {N : MembershipModel.{u + 1}}
+    (h : N.Agrees (MembershipModel.ofClass M TransitiveZF.nonempty)) : N.SameChoice M :=
+  ⟨h.choice.trans ((ChoiceFunctionsIn.statement.holds_ofClass M).trans
     choiceFunctions_iff_choice), h.dc.trans (DependentChoiceIn.statement.holds_ofClass M),
     h.cc.trans (CountableChoiceIn.statement.holds_ofClass M),
     h.unions.trans (CountableUnionsIn.statement.holds_ofClass M),
     h.reals.trans (RealChoiceIn.statement.holds_ofClass M)⟩
+
+theorem TransitiveZF.with_regularity (M : Set ZFSet.{u}) [TransitiveZF M] (b : Bool) :
+    ∃ N : MembershipModel.{u + 1}, N.Models (AxiomSystem.regularity b).theory ∧ N.SameChoice M := by
+  obtain ⟨N, hn, h⟩ := (TransitiveZF.models M).regularity b
+  exact ⟨N, hn, h.sameChoice⟩
 
 /-- This theory leaves Foundation open, fixes DC, and either asserts
 choice functions or rules them out. -/

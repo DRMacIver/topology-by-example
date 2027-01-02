@@ -77,15 +77,30 @@ theorem Naturals.single_not_mem [M.Has .pairing] [M.Has .separation] [M.Has .ext
   · obtain rfl := (mem_single a e).mp r
     exact he b h
 
-/-- The operation needs only the Zermelo axioms with inductive Infinity,
-without Foundation or Choice. It preserves Replacement and Collection
-when either holds. -/
-theorem exists_self_singleton (M : MembershipModel.{u}) [M.Has .extensionality]
-    [M.Has .pairing] [M.Has .union] [M.Has .powerset] [M.Has .infinity] [M.Has .separation] :
-    ∃ N : MembershipModel.{u}, N.Agrees M ∧ ¬ N.Holds zfcFoundation ∧
-      ∃ x, ∀ y, N.mem y x ↔ y = x := by
-  obtain ⟨w, hw⟩ := exists_naturals (M := M)
-  obtain ⟨e, _, he⟩ := hw.zero
+/-- Switching two non-ordinals can make a set its own singleton.
+The gap witnesses failure of transitivity of the first container,
+and persists when that container is moved. -/
+structure Switch.Nonregular (s : Switch M) (w : M.Domain) : Prop where
+  /-- The chosen copy of the natural numbers. -/
+  natural : M.Naturals w
+  /-- Each number keeps its members. -/
+  numbers : s.FixedOn w
+  /-- Every set of numbers keeps its members. -/
+  reals : ∀ r, M.Real w r → s.turn r = r
+  /-- The second container holds exactly the first. -/
+  singleton : ∀ x, M.mem x s.right ↔ x = s.left
+  /-- A failure of transitivity witnessed by a fixed intermediate object. -/
+  gap : ∃ a b, M.mem a s.left ∧ M.mem b a ∧ ¬ M.mem b s.left ∧ s.turn a = a
+
+theorem Switch.Nonregular.self {s : Switch M} {w : M.Domain} (h : s.Nonregular w) (y) :
+    s.model.mem y s.left ↔ y = s.left := by
+  rw [s.mem, s.turn_left, h.singleton]
+
+/-- Pairing and Separation already suffice to construct the switch
+once the least inductive set exists. -/
+theorem Naturals.nonregular [M.Has .extensionality] [M.Has .pairing] [M.Has .separation]
+    {w : M.Domain} (hw : M.Naturals w) : ∃ s : Switch M, s.Nonregular w := by
+  obtain ⟨e, hew, he⟩ := hw.zero
   let a := M.single (M.single e)
   let b := M.single a
   let c := M.single b
@@ -103,12 +118,28 @@ theorem exists_self_singleton (M : MembershipModel.{u}) [M.Has .extensionality]
       exact ha (h _ ((mem_single _ _).mpr rfl))
     · rintro rfl
       exact hb (h _ ((mem_single _ _).mpr rfl))
-  have hs : ∀ y, s.model.mem y b ↔ y = b := by
-    intro y
-    change M.mem y (s.turn s.left) ↔ _
-    rw [s.turn_left]
-    exact mem_single b y
-  exact ⟨s.model, s.agrees hw hn hr, (self_singleton hs).1, b, hs⟩
+  have hone : M.mem (M.single e) w := by
+    apply hw.toInductive.mem_next hew
+    intro z
+    exact (mem_single e z).trans ⟨Or.inl, fun h => h.elim id (fun hz => (he z hz).elim)⟩
+  have har : M.Real w a := by
+    intro z hz
+    rw [(mem_single _ _).mp hz]
+    exact hone
+  refine ⟨s, hw, hn, hr, mem_single b, a, M.single e, (mem_single _ _).mpr rfl,
+    (mem_single _ _).mpr rfl, ?_, hr a har⟩
+  exact fun h => ha ((mem_single _ _).mp h ▸ hone)
+
+/-- The operation needs only the Zermelo axioms with inductive Infinity,
+without Foundation or Choice. It preserves Replacement and Collection
+when either holds. -/
+theorem exists_self_singleton (M : MembershipModel.{u}) [M.Has .extensionality]
+    [M.Has .pairing] [M.Has .union] [M.Has .powerset] [M.Has .infinity] [M.Has .separation] :
+    ∃ N : MembershipModel.{u}, N.Agrees M ∧ ¬ N.Holds zfcFoundation ∧
+      ∃ x, ∀ y, N.mem y x ↔ y = x := by
+  obtain ⟨w, hw⟩ := exists_naturals (M := M)
+  obtain ⟨s, h⟩ := hw.nonregular
+  exact ⟨s.model, s.agrees hw h.numbers h.reals, (self_singleton h.self).1, _, h.self⟩
 
 theorem Agrees.models {N : MembershipModel.{u}} (h : N.Agrees M)
     {S : AxiomSystem} (hm : M.Models S.theory)

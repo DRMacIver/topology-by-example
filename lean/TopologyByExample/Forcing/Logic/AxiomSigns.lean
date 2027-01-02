@@ -87,7 +87,8 @@ theorem Agrees.refl (M : MembershipModel.{u}) : M.Agrees M :=
   fun _ _ _ _ => Iff.rfl
 
 theorem Agrees.choice (h : N.Agrees M) : N.Holds choiceFunctions ↔ M.Holds choiceFunctions :=
-  N.profile_choice.symm.trans ((h .choice (by decide) (by decide) (by decide)).trans M.profile_choice)
+  N.profile_choice.symm.trans
+    ((h .choice (by decide) (by decide) (by decide)).trans M.profile_choice)
 
 theorem Agrees.dc (h : N.Agrees M) : N.Holds dependentChoice ↔ M.Holds dependentChoice :=
   N.profile_dependentChoice.symm.trans
@@ -105,18 +106,40 @@ theorem Agrees.reals (h : N.Agrees M) : N.Holds countableRealChoice ↔ M.Holds 
   N.profile_realChoice.symm.trans
     ((h .realChoice (by decide) (by decide) (by decide)).trans M.profile_realChoice)
 
+/-- Change Foundation while transporting any additional assertion which
+survives one nonregular switch. The assertion can refer to M as well. -/
+theorem Models.regularity_preserving (h : M.Models AxiomSystem.zf.theory) (b : Bool)
+    {P : MembershipModel.{u} → Prop} (hp : P M)
+    (keep : ∀ [M.Has .extensionality] [M.Has .pairing] [M.Has .union] [M.Has .powerset]
+      [M.Has .separation] [M.Has .infinity] {s : Switch M} {w : M.Domain},
+      s.Nonregular w → P s.model) :
+    ∃ N : MembershipModel.{u}, N.Models (AxiomSystem.regularity b).theory ∧ N.Agrees M ∧ P N := by
+  cases b
+  · obtain ⟨hm, hc⟩ := (M.models_add _ _).mp h.reduct
+    have := hm.has .extensionality trivial
+    have := hm.has .pairing trivial
+    have := hm.has .union trivial
+    have := hm.has .powerset trivial
+    have := hm.has .infinity trivial
+    have := hm.has .separation trivial
+    obtain ⟨w, hw⟩ := exists_naturals (M := M)
+    obtain ⟨s, hs⟩ := hw.nonregular
+    have he := s.agrees hw hs.numbers hs.reals
+    have hf := (self_singleton hs.self).1
+    refine ⟨s.model, (s.model.models_regularity false).mpr
+      ⟨(s.model.models_add _ _).mpr ⟨he.withoutFoundation hm, ?_⟩,
+        ⟨fun t => (hf t).elim, fun e => Bool.noConfusion e⟩⟩, he, keep hs⟩
+    exact (he .collection (by decide) (by decide) (by decide)).mpr hc
+  · have hf : M.Holds zfcFoundation := h _ (.inl ⟨.foundation, trivial, rfl⟩)
+    exact ⟨M, (M.models_regularity true).mpr ⟨h.reduct, iff_of_true hf rfl⟩, .refl M, hp⟩
+
 /-- Choose the state of Foundation while keeping the choice profile
 of a given ZF model. No transitivity hypothesis is needed. -/
 theorem Models.regularity (h : M.Models AxiomSystem.zf.theory) (b : Bool) :
     ∃ N : MembershipModel.{u}, N.Models (AxiomSystem.regularity b).theory ∧ N.Agrees M := by
-  cases b
-  · obtain ⟨hm, hc⟩ := (M.models_add _ _).mp h.reduct
-    obtain ⟨N, hn, he, hf⟩ := hm.withoutFoundation
-    refine ⟨N, (N.models_regularity false).mpr ⟨(N.models_add _ _).mpr ⟨hn, ?_⟩,
-      ⟨fun t => (hf t).elim, fun e => Bool.noConfusion e⟩⟩, he⟩
-    exact (he .collection (by decide) (by decide) (by decide)).mpr hc
-  · have hf : M.Holds zfcFoundation := h _ (.inl ⟨.foundation, trivial, rfl⟩)
-    exact ⟨M, (M.models_regularity true).mpr ⟨h.reduct, iff_of_true hf rfl⟩, .refl M⟩
+  obtain ⟨N, hn, he, _⟩ := h.regularity_preserving b (P := fun _ => True) trivial
+    (by intros; exact trivial)
+  exact ⟨N, hn, he⟩
 
 end MembershipModel
 
