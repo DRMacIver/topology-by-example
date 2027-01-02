@@ -658,11 +658,14 @@ def unpack_part_files(part_paths: Sequence[Path], dest_dir: Path) -> None:
     name = part_paths[0].name
     base_name = re.sub(r"\.part-\d+$", "", name)
 
+    # A file, not a pipe: on a full disk tar prints a line per member, which would fill an unread pipe.
+    tar_log = tempfile.TemporaryFile()
     tar_proc = subprocess.Popen(
         ["tar", "--no-same-owner", "-C", str(dest_dir), "-xf", "-"],
         stdin=subprocess.PIPE,
-        stderr=subprocess.PIPE,
+        stderr=tar_log,
     )
+    tar_proc.log = tar_log  # type: ignore[attr-defined]
 
     if base_name.endswith(".tar.xz"):
         if shutil.which("xz"):
@@ -748,8 +751,9 @@ def _stream_files_to_proc(
             pass
     d_err = decomp.stderr.read() if decomp.stderr else b""
     d_rc = decomp.wait()
-    t_err = tar_proc.stderr.read() if tar_proc.stderr else b""
     t_rc = tar_proc.wait()
+    tar_proc.log.seek(0)  # type: ignore[attr-defined]
+    t_err = tar_proc.log.read(4000)  # type: ignore[attr-defined]
     if d_rc != 0 or t_rc != 0:
         raise RuntimeError(
             f"Unpack failed (decomp={d_rc}: {d_err.decode('utf-8', 'replace')}, "
@@ -781,8 +785,9 @@ def _stream_decompressor_to_tar(
             tar_proc.stdin.close()
         except BrokenPipeError:
             pass
-    t_err = tar_proc.stderr.read() if tar_proc.stderr else b""
     t_rc = tar_proc.wait()
+    tar_proc.log.seek(0)  # type: ignore[attr-defined]
+    t_err = tar_proc.log.read(4000)  # type: ignore[attr-defined]
     if t_rc != 0:
         raise RuntimeError(f"tar extract failed ({t_rc}): {t_err.decode('utf-8', 'replace')}")
 
@@ -995,6 +1000,24 @@ def _ensure_clean_elan_settings(elan_home: Path) -> None:
         settings.write_text('version = "12"\n', encoding="utf-8")
 
 
+def _require_space(dest: Path, metas: Sequence[dict]) -> None:
+    """Stop before downloading when the unpacked files and one archive at a time cannot fit."""
+    if not metas:
+        return
+    need = sum(int(m["uncompressed_bytes"]) for m in metas) + max(int(m["compressed_bytes"]) for m in metas)
+    free = shutil.disk_usage(dest).free
+    if need > free:
+        raise RuntimeError(f"not enough disk space at {dest}: need {_format_mib(need)}, free {_format_mib(free)}")
+
+
+def _move_missing(source: Path, target: Path) -> None:
+    """Rename each entry of `source` that `target` lacks into `target`, `build` last."""
+    target.mkdir(parents=True, exist_ok=True)
+    for entry in sorted(source.iterdir(), key=lambda p: (p.name == "build", p.name)):
+        if not os.path.lexists(target / entry.name):
+            entry.rename(target / entry.name)
+
+
 def _install_deps_from_release(
     repo: str,
     deps_tag: str,
@@ -1014,12 +1037,14 @@ def _install_deps_from_release(
             f"Dependency release {deps_tag} hash mismatch: {manifest.get('deps_hash')} != {deps_hash}"
         )
     components = manifest.get("components", {})
+    wanted = {"elan": need_elan, "packages": need_packages, "mathlib": need_mathlib}
+    _require_space(lean_dir / ".lake", [components[c] for c, need in wanted.items() if need and c in components])
 
     def _fetch_and_extract(comp_name: str, dest: Path) -> None:
         comp = components.get(comp_name)
         if not comp:
             return
-        with tempfile.TemporaryDirectory(prefix=f"tbe-{comp_name}-") as tmp:
+        with tempfile.TemporaryDirectory(prefix=f"tbe-{comp_name}-", dir=lean_dir / ".lake") as tmp:
             part_paths: list[Path] = []
             for pinfo in comp["parts"]:
                 part_paths.append(
@@ -1034,6 +1059,12 @@ def _install_deps_from_release(
                 )
             unpack_part_files(part_paths, dest)
 
+    def _stage_and_install(comp_name: str, rel: str) -> None:
+        """A partial extraction must never look like complete packages or a complete Mathlib."""
+        with tempfile.TemporaryDirectory(prefix="deps.seed-", dir=lean_dir / ".lake") as stage:
+            _fetch_and_extract(comp_name, Path(stage))
+            _move_missing(Path(stage) / rel, lean_dir / rel)
+
     if need_elan and "elan" in components:
         warn(f"installing toolchain into {elan_home} from {deps_tag}")
         tmp_elan = elan_home.with_name(f"{elan_home.name}.seed-{os.getpid()}")
@@ -1043,8 +1074,9 @@ def _install_deps_from_release(
             if not elan_home.exists():
                 tmp_elan.rename(elan_home)
             else:
-                shutil.copytree(tmp_elan, elan_home, symlinks=True, dirs_exist_ok=True)
-                _ensure_clean_elan_settings(elan_home)
+                # Keep the user's settings, overrides, other toolchains and running binaries.
+                _move_missing(tmp_elan / "bin", elan_home / "bin")
+                _move_missing(tmp_elan / "toolchains", elan_home / "toolchains")
                 shutil.rmtree(tmp_elan, ignore_errors=True)
         except BaseException:
             shutil.rmtree(tmp_elan, ignore_errors=True)
@@ -1052,11 +1084,11 @@ def _install_deps_from_release(
 
     if need_packages and "packages" in components:
         warn(f"restoring Lake packages into {lean_dir / '.lake/packages'} from {deps_tag}")
-        _fetch_and_extract("packages", lean_dir)
+        _stage_and_install("packages", ".lake")
 
     if need_mathlib and "mathlib" in components and (lean_dir / "vendor/mathlib").is_dir():
         warn(f"restoring vendored Mathlib artifacts from {deps_tag}")
-        _fetch_and_extract("mathlib", lean_dir)
+        _stage_and_install("mathlib", "vendor/mathlib/.lake")
 
 
 def _prune_deleted_modules(lean_dir: Path) -> None:
@@ -1089,7 +1121,7 @@ def seed_from_release(
         )
         return 1
 
-    resolved_repo = repo or infer_repo(lean_dir.parent)
+    resolved_repo = repo or DEFAULT_REPO
     deps_hash, build_prefix = compute_hashes(lean_dir)
     toolchain_text = (lean_dir / "lean-toolchain").read_text(encoding="utf-8").strip()
     tc_dir = toolchain_dir_name(toolchain_text)
@@ -1115,7 +1147,7 @@ def seed_from_release(
     existing_lake = lake_dir.exists() or lake_dir.is_symlink()
 
     already_seeded: set[str] = set()
-    if existing_lake and receipt_path.is_file() and not force:
+    if build_dir.is_dir() and receipt_path.is_file() and not force:
         try:
             prev = json.loads(receipt_path.read_text(encoding="utf-8"))
             already_seeded = set(prev.get("subsystems", []))
@@ -1129,6 +1161,12 @@ def seed_from_release(
 
     if existing_lake and not force:
         to_fetch = [s for s in to_fetch if s not in already_seeded]
+
+    if to_fetch and build_dir.is_dir() and not receipt_path.is_file() and not force:
+        raise RuntimeError(
+            f"{build_dir} was not seeded from a release; unpacking over it would replace your own "
+            "build products (pass --force to do that)"
+        )
 
     elan_home = _elan_home()
     need_elan = not (elan_home / "toolchains" / tc_dir).is_dir()
@@ -1169,6 +1207,7 @@ def seed_from_release(
     )
 
     if to_fetch:
+        _require_space(lake_dir, [available[s] for s in to_fetch])
         target_build = build_dir
         staged_build: Path | None = None
         if not build_dir.exists():
@@ -1182,7 +1221,7 @@ def seed_from_release(
                     f"{_format_mib(smeta['compressed_bytes'])})...",
                     flush=True,
                 )
-                with tempfile.TemporaryDirectory(prefix=f"tbe-{subsys}-") as tmp:
+                with tempfile.TemporaryDirectory(prefix=f"tbe-{subsys}-", dir=lake_dir) as tmp:
                     part_paths: list[Path] = []
                     for pinfo in smeta["parts"]:
                         part_paths.append(
@@ -1262,7 +1301,7 @@ def verify_sha_green(repo: str, sha: str, *, workflow_name: str = "Checks") -> t
 
 def latest_green_checks_sha(repo: str, *, workflow_name: str = "Checks") -> tuple[str | None, int | None]:
     """Return `(head_sha, run_id)` for the newest completed green `Checks` run on `main`."""
-    data = _api_get_json(repo, "actions/runs?branch=main&status=completed&per_page=30")
+    data = _api_get_json(repo, "actions/workflows/checks.yml/runs?branch=main&status=completed&per_page=30")
     assert isinstance(data, dict)
     for run in data.get("workflow_runs", []):
         if run.get("name") != workflow_name:
@@ -1293,8 +1332,10 @@ def _cleanup_failed_release(repo: str, tag: str) -> bool:
     """Return True if `tag` is already published; otherwise clean up any leftover draft/tag."""
     try:
         releases = _list_all_releases(repo)
-    except Exception:
-        releases = []
+    except Exception as err:
+        # The tag may belong to a release that was in fact published: delete nothing.
+        warn(f"could not list releases ({err}); leaving {tag} alone")
+        return False
     for rel in releases:
         if str(rel.get("tag_name", "")) != tag:
             continue
@@ -1455,9 +1496,18 @@ def prune_old_releases(
         reverse=True,
     )
 
+    # A kept build is useless without its dependencies, however old their release is. An unreadable
+    # manifest stops the pruning here, before anything is deleted.
+    needed = {
+        str(fetch_manifest(repo, str(rel["tag_name"]), "manifest.json")["deps_tag"])
+        for rel in builds[:keep_builds]
+    }
+
     for group, keep in ((builds, keep_builds), (deps, keep_deps)):
         for rel in group[keep:]:
             tag = str(rel["tag_name"])
+            if tag in needed:
+                continue
             if not dry_run:
                 subprocess.run(
                     ["gh", "release", "delete", tag, "--repo", repo, "--yes", "--cleanup-tag"],

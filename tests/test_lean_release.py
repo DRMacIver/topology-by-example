@@ -7,8 +7,10 @@ from datetime import datetime, timedelta, timezone
 import importlib.util
 import json
 from pathlib import Path
+import re
 import shutil
 import sys
+from types import SimpleNamespace
 
 import pytest
 
@@ -255,6 +257,44 @@ def test_pack_chunked_and_seed_from_release_end_to_end(tmp_path: Path, monkeypat
     assert marker.read_bytes() == b"local-modified"
     assert not (dst_lean / ".lake/build/lib/lean/TopologyByExample/OpenProblems/Q1.olean").exists()
 
+    # A build that no release produced is the user's own: refuse to unpack over it.
+    (dst_lean / ".lake" / lean_release.SEED_RECEIPT_NAME).unlink()
+    with pytest.raises(RuntimeError, match="not seeded from a release"):
+        lean_release.seed_from_release(dst_lean, repo="o/r", subsystems=["core"])
+    assert marker.read_bytes() == b"local-modified"
+
+    # An existing elan keeps its settings and toolchains and gains only the missing one. Packages
+    # cut short by a failed extraction are never left behind looking complete.
+    shutil.rmtree(elan_dst / "toolchains" / tc)
+    (elan_dst / "toolchains/other").mkdir()
+    settings = 'default_toolchain = "other"\n[overrides]\n"/home/me/x" = "other"\n'
+    (elan_dst / "settings.toml").write_text(settings, encoding="utf-8")
+    shutil.rmtree(dst_lean / ".lake")
+    shutil.rmtree(dst_lean / "vendor/mathlib/.lake")
+    unpack = lean_release.unpack_part_files
+
+    def interrupted(parts, dest):
+        unpack(parts, dest)
+        if "mathlib" in parts[0].name:
+            raise RuntimeError("interrupted")
+
+    monkeypatch.setattr(lean_release, "unpack_part_files", interrupted)
+    with pytest.raises(RuntimeError, match="interrupted"):
+        lean_release.seed_from_release(dst_lean, repo="o/r", subsystems=["core"])
+    assert (elan_dst / "settings.toml").read_text(encoding="utf-8") == settings
+    assert (elan_dst / "toolchains/other").is_dir()
+    assert (elan_dst / "toolchains" / tc / "bin/lean").is_file()
+    assert not (dst_lean / "vendor/mathlib/.lake/build").exists()
+    monkeypatch.setattr(lean_release, "unpack_part_files", unpack)
+    assert lean_release.seed_from_release(dst_lean, repo="o/r", subsystems=["core"]) == 0
+    assert (dst_lean / "vendor/mathlib/.lake/build/Mathlib.olean").is_file()
+
+    # Too little space stops the seed before it downloads anything.
+    shutil.rmtree(dst_lean / ".lake")
+    monkeypatch.setattr(lean_release.shutil, "disk_usage", lambda path: SimpleNamespace(free=10))
+    with pytest.raises(RuntimeError, match="not enough disk space"):
+        lean_release.seed_from_release(dst_lean, repo="o/r", subsystems=["core"])
+
 
 def test_seed_from_release_rejects_non_linux_x64(tmp_path: Path, monkeypatch):
     lean = _make_lean_project(tmp_path / "proj", with_mathlib=False)
@@ -375,6 +415,8 @@ def test_prune_old_releases_keeps_newest_n(monkeypatch):
         for i in range(1, 5)
     ]
     monkeypatch.setattr(lean_release, "list_releases", lambda repo: releases)
+    deps_tag = f"{lean_release.DEPS_TAG_PREFIX}04"
+    monkeypatch.setattr(lean_release, "fetch_manifest", lambda *args: {"deps_tag": deps_tag})
     deleted = lean_release.prune_old_releases("o/r", keep_builds=3, keep_deps=2, dry_run=True)
     assert deleted == [
         f"{lean_release.BUILD_TAG_PREFIX}02",
@@ -382,6 +424,19 @@ def test_prune_old_releases_keeps_newest_n(monkeypatch):
         f"{lean_release.DEPS_TAG_PREFIX}02",
         f"{lean_release.DEPS_TAG_PREFIX}01",
     ]
+
+    # A kept build may need the oldest dependencies, as after a toolchain is reverted.
+    deps_tag = f"{lean_release.DEPS_TAG_PREFIX}01"
+    assert deps_tag not in lean_release.prune_old_releases("o/r", dry_run=True)
+
+
+def test_failed_release_cleanup_deletes_nothing_when_listing_fails(monkeypatch):
+    def offline(*args, **kwargs):
+        raise OSError("offline")
+
+    monkeypatch.setattr(lean_release, "_list_all_releases", offline)
+    monkeypatch.setattr(lean_release.subprocess, "run", lambda *a, **k: pytest.fail("deleted something"))
+    assert not lean_release._cleanup_failed_release("o/r", "tag")
 
 
 def test_latest_green_checks_sha_skips_pr_and_non_green_runs(monkeypatch):
@@ -488,6 +543,9 @@ def test_lean_release_workflow_invariants():
     assert "head_repository.full_name == github.repository" in cond
 
     run_blob = "\n".join(step.get("run", "") for step in pub["steps"])
+    checks_text = (REPO_ROOT / ".github/workflows/checks.yml").read_text(encoding="utf-8")
+    prefix = re.search(r"lean-build-v1-.*?hashFiles\(.*?\) \}\}-", checks_text)
+    assert prefix and prefix[0] in run_blob
     assert "prune_lean_cache.py" in run_blob
     assert "lean_release.py latest-green-sha" in run_blob
     assert "lean_release.py decide-publish" in run_blob

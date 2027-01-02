@@ -260,12 +260,13 @@ def seed(args: argparse.Namespace) -> int:
                 dry_run=dry_run,
                 force=force,
             )
-        except (RuntimeError, FileNotFoundError, ValueError) as error:
+        except (RuntimeError, OSError, ValueError) as error:
             warn(str(error))
             return 1
 
     if exists:
-        warn(f"{target} already exists; seed only fills a worktree without one")
+        warn(f"{target} already exists; seed only fills a worktree without one "
+             "(to finish an interrupted download, pass --from-release)")
         return 1
     if source:
         source_path = Path(source).expanduser().resolve()
@@ -297,7 +298,7 @@ def seed(args: argparse.Namespace) -> int:
                     dry_run=dry_run,
                     force=force,
                 )
-            except (RuntimeError, FileNotFoundError, ValueError) as error:
+            except (RuntimeError, OSError, ValueError) as error:
                 warn(str(error))
                 return 1
         count, path = ranked[0]

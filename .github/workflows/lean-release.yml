@@ -11,6 +11,7 @@ on:
   workflow_run:
     workflows: ["Checks"]
     types: [completed]
+    branches: [main]
   schedule:
     # Nightly safety net at 05:37 UTC (after nightly bounds-snapshot and Monday cold Checks).
     - cron: "37 5 * * *"
@@ -29,13 +30,13 @@ permissions:
   contents: read
   actions: read
 
-concurrency:
-  group: lean-release
-  cancel-in-progress: false
-
 jobs:
   publish:
     name: Publish Lean release archives
+    # On the job, so that a skipped run cannot displace a waiting one.
+    concurrency:
+      group: lean-release
+      cancel-in-progress: false
     if: >-
       github.event_name == 'schedule' ||
       github.event_name == 'workflow_dispatch' ||
@@ -73,6 +74,7 @@ jobs:
             run_id="$RUN_ID"
           elif [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$INPUT_COMMIT" ]; then
             target_sha="$INPUT_COMMIT"
+            python3 tools/lean_release.py verify-sha-green --repo "${{ github.repository }}" --sha "$target_sha"
           else
             resolved=$(python3 tools/lean_release.py latest-green-sha --repo "${{ github.repository }}")
             found=$(python3 -c 'import json, sys; print("true" if json.loads(sys.argv[1])["found"] else "false")' "$resolved")
@@ -190,6 +192,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$MATCHED_SHA" != "$TARGET_SHA" ]; then
+            git fetch --no-tags --depth=1 origin "$MATCHED_SHA"
             if [ "$FORCE" != "true" ]; then
               recheck=$(python3 tools/lean_release.py decide-publish \
                 --repo "${{ github.repository }}" \
@@ -201,13 +204,9 @@ jobs:
                 exit 0
               fi
             fi
-            rm -rf /tmp/restored-build
-            mv lean/.lake/build /tmp/restored-build
-            git fetch --no-tags --depth=1 origin "$MATCHED_SHA"
-            rm -rf lean
+            # Only tracked files: the restored build and any mounted dependencies stay in place.
+            git ls-files -z -- lean | xargs -0 rm -f --
             git checkout "$MATCHED_SHA" -- lean
-            mkdir -p lean/.lake
-            mv /tmp/restored-build lean/.lake/build
             deps_hash=$(python3 tools/lean_release.py hashes --lean-dir lean | python3 -c 'import json, sys; print(json.load(sys.stdin)["deps_hash"][:16])')
             DEPS_TAG="lean-deps-linux-x64-${deps_hash}"
           fi
