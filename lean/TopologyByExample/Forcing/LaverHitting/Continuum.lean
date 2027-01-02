@@ -48,7 +48,7 @@ theorem consistent_laver_continuum : Nonempty (ConsistentWithZFC
     ((laverPrinciplesSentence_iff _).symm.trans laverPrinciplesSentence_univ_iff)
     (laverPrinciplesIn_laver M hCH hG)
   have h₂ : N.Witnesses ((𝔠 : Cardinal.{0}) = ℵ_ 2) :=
-    of_sentence (R := ContinuumEqAleph2In)
+    of_sentence (R := fun K _ ↦ ContinuumEqAleph2In K)
       ⟨_, isSentence_continuumEqAleph2Sentence, fun _ _ ↦ satisfies_continuumEqAleph2Sentence_iff⟩
       continuumEqAleph2In_univ_iff (allPic_laver.continuumEqAleph2In hCH hG
         (supplies_laver.mono fun N _ h ↦ h ▸ addsReal_laver N).cofinally)

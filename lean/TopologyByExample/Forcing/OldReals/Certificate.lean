@@ -47,7 +47,7 @@ theorem witnesses {N : CTM.{0}} (ho : OldIn N.carrier) (hc : ContinuumEqAleph2In
   have h₁ : N.Witnesses (∃ D, Basis D) :=
     of_sentence OldIn.hasSentence OldIn.univ_iff ho
   have h₂ : N.Witnesses ((𝔠 : Cardinal.{0}) = ℵ_ 2) :=
-    of_sentence (R := ContinuumEqAleph2In)
+    of_sentence (R := fun K _ ↦ ContinuumEqAleph2In K)
       ⟨_, isSentence_continuumEqAleph2Sentence, fun _ _ ↦ satisfies_continuumEqAleph2Sentence_iff⟩
       continuumEqAleph2In_univ_iff hc
   have h₃ : N.Witnesses (ℵ₁ < boundingNumber) := by
