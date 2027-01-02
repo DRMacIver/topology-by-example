@@ -46,7 +46,7 @@ $B^{n+2}$, since this can be applied to each coordinate. Choose $a_0,\dots,a_n$
 one after another. If the map is injective with values in a finite set $B'$ before $a_i$ is chosen, it
 remains injective with $a_ib_i$ added unless
 $a_i(b_i-b_i')=b''-b'$ for some $b_i\ne b_i'$ in $B$ and $b',b''\in B'$. This
-excludes finitely many values of $a_i$, and $K$ is infinite.
+excludes finitely many values of $a_i$. Since $K$ is infinite, a nonzero value remains.
 
 *Step 2: encodings.* Choose finite sets
 $\{0\}\subseteq B_0\subseteq B_1\subseteq\cdots$ with union $K$, and for each odd
@@ -161,7 +161,7 @@ height. By induction on the height we may assume that $T(x)=x$. Then
 $c_1(\sigma_{au}x)=b_1(\sigma_{au}x)$. The point $0$ is fixed in the affine case, so let $x=\langle y\rangle$ with $y\ne 0$. If
 $y_{(0,a)}=0$, then $\sigma_{au}$ fixes $y$ for all but finitely many $u$. Suppose that
 $y_{(0,a)}\ne 0$. We show that $b(\sigma_{au}x)=(0,0)$ for all but finitely many $u$.
-Otherwise $\sigma_{au}y$ is, up to a scalar factor in the projective case, of the form $z+e_{(n,v)}$ with $n\ge 1$ and
+If $u$ is an exception, then $\sigma_{au}y$ is, up to a scalar factor in the projective case, of the form $z+e_{(n,v)}$ with $n\ge 1$ and
 $\delta_v(z)\ne(0,0)$. The index $(n,v)$ has level at least $1$, so $y_{(n,v)}\ne 0$.
 This leaves finitely many $v$ and hence finitely many $z$. On the other hand
 $\sigma_{au}y$ has a nonzero coordinate at $(0,u)$, so $z_{(0,u)}\ne 0$. This leaves
@@ -170,7 +170,7 @@ finitely many $u$.
 *Shears.* For $u\ne 0$ let $h_u(x)=x+x_{(0,0)}e_{(0,u)}$. This is the shear of $\mu_0$ and
 $e_{(0,u)}$, which is a [motion](double-transitivity.md) in both cases, and different $u$ give different
 motions. We show that for each $x\in X$ the colour $c_1(h_ux)$ is the same for all
-but finitely many $u$. This is clear for $x=0$ in the affine case. Let
+but finitely many $u$. If $x=0$ in the affine case, then $h_ux=0$ for all $u$. Let
 $x=\langle y\rangle$ with $y\ne 0$, and choose $a\ne 0$ with $y_{(0,a)}=0$. If $u$ is such that
 $y_{(0,u)}=0$, then $h_uy=\sigma_{au}h_ay$. So the assertion follows from the
 last claim for the point $h_ax$.

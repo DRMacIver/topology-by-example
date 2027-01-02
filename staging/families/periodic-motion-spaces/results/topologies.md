@@ -78,8 +78,9 @@ contradicts the refinement theorem.
 *If $S'=\varnothing$, then $\tau$-compact sets are finite.* Let $C$ be $\tau$-compact. Each point
 $x$ has $V$ and $W$ as above, and $C\cap V\subseteq C\setminus W$, which is $\sigma$-compact and hence
 finite. So every point has a $\sigma$-open neighbourhood with only finitely many points of $C$. It follows
-that $C$ is $\sigma$-closed. Since nonempty $\sigma$-open sets are infinite, its complement is $\sigma$-dense.
-So $X\setminus C$ is a $\sigma$-open member of $\mathcal D$, and
+that $C$ is $\sigma$-closed. A nonempty $\sigma$-open subset of $C$ would meet such a neighbourhood of one of its
+points in a finite nonempty $\sigma$-open set, which is impossible. So the complement of $C$ is $\sigma$-dense.
+Hence $X\setminus C$ is a $\sigma$-open member of $\mathcal D$, and
 $C=C\setminus(X\setminus C)$ is $\sigma$-compact. Hence $C$ is finite.
 
 *Property 5, in both cases.* Let $g\ne 1$ and $Y=\{x:gx\ne x\}$. By the refinement theorem $Y$ is not

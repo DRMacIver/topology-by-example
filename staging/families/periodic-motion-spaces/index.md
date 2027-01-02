@@ -72,7 +72,9 @@ $LMe_i-e_i=L(Me_i-e_i)+(Le_i-e_i)$ and
 $L^{-1}e_i-e_i=-L^{-1}(Le_i-e_i)$, and both conditions pass to products and
 inverses. If $I=\mathbb N$, put $G=\widehat G$. If $I=\mathbb N\times\mathbb R$,
 let $G$ be the subgroup of those $g\in\widehat G$ whose linear part fixes every
-vector in the common kernel of some finite set of observations.
+vector in the common kernel of some finite set of observations. It is a subgroup, since
+a product fixes the common kernel of the union of two such finite sets, and an inverse fixes the
+same vectors as the map itself.
 
 In the *affine* case let $X=V$ and $\Gamma=G$. In the *projective* case let $X$
 be the set of lines through $0$ in $V$, and let $\Gamma$ be the group of linear
@@ -109,7 +111,7 @@ Every one of these spaces has an [uncountable](values/not-countable-homeomorphis
 homeomorphism group in which [every element has finite order](values/torsion-homeomorphism-group.md).
 Nevertheless any ordered pair of distinct points can be carried to any other, so the spaces are
 [strongly 2-homogeneous](values/strongly-2-homogeneous.md). They are infinite
-connected spaces, and they are
+[connected](results/topologies.md) spaces, and they are
 [not strongly locally homogeneous](values/not-strongly-locally-homogeneous.md).
 The closures of two nonempty open sets [always meet](results/topologies.md), and hence the spaces are
 [not Urysohn](../../theorems/anti-urysohn-urysohn-imply-subsingleton.md).

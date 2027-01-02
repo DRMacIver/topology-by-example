@@ -15,8 +15,8 @@ and $gy=v$.
 
 1. For each $x\in V$ and all sufficiently large $n$ we have $\mu_{2n}(x)=0$, since $\mu_{2n}(x)$
    is a coordinate of $x$ at level $2n$.
-2. If $x\ne 0$, then $\mu_m(x)\ne 0$ for some $m$. This is clear if
-   $I=\mathbb N$. Let $I=\mathbb N\times\mathbb R$. If $x$ has a nonzero
+2. If $x\ne 0$, then $\mu_m(x)\ne 0$ for some $m$. If $I=\mathbb N$, this
+   holds since the numbers $\mu_m(x)$ are the coordinates of $x$. Let $I=\mathbb N\times\mathbb R$. If $x$ has a nonzero
    coordinate at some $(l,a)$ with $a\ne 0$, take a member $W$ of the base that
    contains $(l,a)$ and no other index of a nonzero coordinate of $x$. There are
    infinitely many $k$ with $l_k=l$ and $W_k=W$. For one such $k$ the vector $x$

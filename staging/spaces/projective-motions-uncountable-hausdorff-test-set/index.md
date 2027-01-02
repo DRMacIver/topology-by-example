@@ -25,7 +25,7 @@ In the [family of spaces of periodic motions](../../families/periodic-motion-spa
 the set of lines through $0$ in the vector space $V$ over the algebraic closure of the field with three elements
 with basis indexed by $\mathbb N\times\mathbb R$. The motions are the
 linear motions, acting on lines. Take the Hausdorff topology that keeps
-the set $\{p\}\cup S$ compact.
+the set $\{p\}\cup S$ compact, where $p$ and $S$ are the point and the test set fixed there.
 
 ## Description
 

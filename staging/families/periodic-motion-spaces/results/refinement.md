@@ -52,8 +52,8 @@ Hausdorff. Motions are continuous in it, and every member of $\mathcal F$
 still converges to its coarse limit.
 
 *Closures.* If $W$ is coarsely open and $L$ is large, then
-$\overline{W\cap L}=\operatorname{cl}_0W$. The inclusion from left to right is
-clear. Let $x\in\operatorname{cl}_0W$, and let $W'\cap L'$ be a neighbourhood of
+$\overline{W\cap L}=\operatorname{cl}_0W$. The inclusion from left to right
+holds since the new topology is finer than or equal to the coarse one. Let $x\in\operatorname{cl}_0W$, and let $W'\cap L'$ be a neighbourhood of
 $x$ with $W'$ coarsely open and $L'$ large. The set $W\cap W'$ is coarsely open and not empty.
 It contains a point $gp$, since motions act transitively, so it belongs to
 $gu$. Then $W\cap W'\cap L\cap L'$ also belongs to $gu$ and is not empty.
