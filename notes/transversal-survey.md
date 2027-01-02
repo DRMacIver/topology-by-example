@@ -325,7 +325,7 @@ uv run --no-sync python notes/transversal-survey.py --verify --compare --signed 
 ~~~
 
 The first run uses 37,128 unordered positive pairs. Here are the
-counts with 273 counted properties, 40,367 ZFC clauses and 4,616
+counts with 273 counted properties, 40,367 ZFC clauses and 4,617
 named space records. Each column partitions the pairs.
 
 | Outcome for a positive pair | Full | Partial |
@@ -355,10 +355,11 @@ The singletons and the eligible pairs always have separate counts.
 For context-specific results use, for example,
 
 ~~~sh
+uv run --no-sync python notes/transversal-survey.py --assume cohen-row-traces --verify
 uv run --no-sync python notes/transversal-survey.py --assume laver-principles --verify
 ~~~
 
-The command takes the closure of the assumption and uses only named
+Each command takes the closure of the assumption and uses only named
 examples for which all the requirements are covered in that context.
 The comparison table concerns the ZFC calculation.
 
