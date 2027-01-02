@@ -48,23 +48,10 @@ theorem ex_subsets {P : Obj M → Prop} {Q : ZFSet.{u} → Prop}
   ex_in (funsIn_mem X.property (power Y).property) (fun _ ↦ subsets.trans fun_iff)
     fun f hf ↦ h f (subsets.mp hf)
 
-abbrev value (hf : (view M).Maps X Y f) (hn : n ∈ X) : Obj M :=
-  ⟨apply f.val n.val, trans Y.property (apply_mem_codomain (maps.mp hf) hn)⟩
-
-theorem value_mem (hf : (view M).Maps X Y f) (hn : n ∈ X) :
-    value hf hn ∈ Y := apply_mem_codomain (maps.mp hf) hn
-
-theorem at_iff (hf : (view M).Maps X Y f) (hn : n ∈ X) {P : Obj M → Prop} :
-    At (view M) f n P ↔ P (value hf hn) := by
-  constructor
-  · rintro ⟨y, hy, hp⟩
-    have e : value hf hn = y := Subtype.ext
-      (apply_eq_of_mem (isFunction_of_isFunc (maps.mp hf)) (edge_iff.mp hy))
-    exact e.symm ▸ hp
-  exact fun h ↦ ⟨value hf hn, edge_iff.mpr (pair_apply_mem_of_isFunc (maps.mp hf) hn), h⟩
-
+/-- Relative complement computed in the model. -/
 abbrev difference (X Y : Obj M) : Obj M := ⟨X.val \ Y.val, sdiff_mem X.property Y.property⟩
 
+/-- Intersection computed in the model. -/
 abbrev intersection (X Y : Obj M) : Obj M := ⟨X.val ∩ Y.val, inter_mem X.property Y.property⟩
 
 theorem ext (h : ∀ x : Obj M, x ∈ A ↔ x ∈ B) : A = B := by
@@ -93,22 +80,5 @@ theorem finiteIntersection :
   unfold FiniteIntersection
   simp only [intersection_iff, exists_eq_left]
   exact finite
-
-theorem finitePart : FinitePart (view M) (omega M) X D ↔ D.val ∈ finSubsetsIn M X.val :=
-  (and_congr included finite).trans ((mem_finSubsetsIn X.property).trans
-    (and_iff_right D.property)).symm
-
-theorem ex_finite {P : Obj M → Prop} {Q : ZFSet.{u} → Prop}
-    (h : ∀ D, FinitePart (view M) (omega M) X D → (P D ↔ Q D.val)) :
-    (∃ D, FinitePart (view M) (omega M) X D ∧ P D) ↔ ∃ D ∈ finSubsetsIn M X.val, Q D :=
-  ex_in (finSubsetsIn_mem X.property) (fun _ ↦ finitePart) h
-
-theorem nonempty : (∃ x, x ∈ X) ↔ X.val ≠ ∅ := by
-  constructor
-  · rintro ⟨x, hx⟩ he
-    exact ZFSet.notMem_empty _ (he ▸ mem.mp hx)
-  intro h
-  obtain ⟨x, hx⟩ := (ZFSet.eq_empty_or_nonempty _).resolve_left h
-  exact ⟨⟨_, trans X.property hx⟩, hx⟩
 
 end TopologyByExample.Forcing.Language

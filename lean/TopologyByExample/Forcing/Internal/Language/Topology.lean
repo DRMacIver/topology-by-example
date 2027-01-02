@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Internal.Basic
-public import TopologyByExample.Forcing.Logic.Quantifiers
+public import TopologyByExample.Forcing.Logic.FiniteLanguage
 public import TopologyByExample.Forcing.Logic.Sequences
 
 /-!
@@ -31,6 +31,7 @@ open MembershipModel.Topology
 
 variable {w x y n X Y A B τ U V g f D : Obj M}
 
+/-- The internal powerset as an object of the model. -/
 abbrev power (X : Obj M) : Obj M := ⟨powersetIn M X.val, powersetIn_mem X.property⟩
 
 theorem power_iff : Power (view M) X D ↔ D = power X := by
@@ -79,10 +80,6 @@ theorem spaces {P : Obj M → Obj M → Prop} {Q : ZFSet.{u} → ZFSet.{u} → P
   refine all fun X ↦ all fun τ ↦ ?_
   exact ⟨fun hp ht ↦ (h _ _ (topology.mpr ht)).mp (hp (topology.mpr ht)),
     fun hp ht ↦ (h _ _ ht).mpr (hp (topology.mp ht))⟩
-
-theorem finite : Finite (view M) (omega M) X ↔ IsFiniteIn M X.val := by
-  rw [isFiniteIn_iff_exists_hasInjectionIn_omega X.property]
-  exact ex_mem (a := omega M) fun _ _ ↦ bounded
 
 theorem small : Small (view M) (omega M) X ↔ Internal.Small M X.val := by
   unfold MembershipModel.Topology.Small
