@@ -275,16 +275,16 @@ function of `N` exceeds `1 / 2`. Given `x` in an open set `U`, take a continuous
 `φ x = 1` and `φ = 0` off `U`; a member `N` of `𝒩` with `φ ∈ N` inside the open set of functions
 exceeding `1 / 2` at `x` gives `x ∈ P(N) ⊆ U`. So the sets `P(N)` form a countable network of `X`.
 
-Source of the question: O. Okunev, `LΣ(κ)`-spaces, in Open Problems in Topology II (E. Pearl,
-ed.), Elsevier 2007, Chapter 6, Problem 5, p. 48. The positive answer is given by Corollary 7 of
-O. Okunev and A. Hernández Rendón, On `LΣ(n)`-spaces: `G_δ`-points and tightness, Topology Appl.
-157 (2010) 1491–1494, which is stated for topological groups; the paper notes that it answers
-both Problems 4 and 5. The passage from `C_p(X)` to `X`, not written out in the paper, is the
-standard one given above. Their proof of the group case finds a `G_δ` point through a decomposition
-of an `LΣ(≤ n)`-space into `n` pieces of countable pseudocharacter (their Theorem 3, by induction on
-`n` using the intersections of pairs of values). A topological group with a `G_δ` point is
-submetrizable; being Lindelöf, it then admits a continuous bijection onto a second-countable space,
-and a theorem of Arhangel'skii on Lindelöf `Σ`-spaces gives the countable network.
+Source: O. Okunev, `LΣ(κ)`-spaces, Open Problems in Topology II (2007), Ch. 6, Problem 5, p. 48.
+Okunev and Hernández Rendón, On `LΣ(n)`-spaces: `G_δ`-points and tightness, Topology Appl.
+157 (2010), Corollary 7 (p. 1493), answer Problems 4 and 5 via the group case. The passage from
+`C_p(X)` to `X` is the standard one above. Their Theorem 3 uses induction on the fibre size
+and intersections of pairs of values to obtain `n` pieces of countable pseudocharacter.
+A group with a `G_δ` point is submetrizable; Lindelöfness gives a continuous bijection onto a
+second-countable space, and Arhangel'skii's theorem for Lindelöf `Σ`-spaces gives the network.
+Tkachuk, Rocky Mountain J. Math. 43 (2013), Theorem 2.2 (p. 377), proves the conclusion for
+`C_p(X)` in `LΣ(< ω)` without a uniform bound on the finite fibres; the Lean statement
+here retains the uniform bound.
 
 The proof of the group case used here is different: the `G_δ` point comes from an induction on
 the sizes of the traces of the values on closed `G_δ` sets, using countably many separating

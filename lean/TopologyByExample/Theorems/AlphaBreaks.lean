@@ -31,14 +31,11 @@ variable {X : Type*} [TopologicalSpace X] {x : X} {s : ℕ → Set X}
 def Rows (x : X) (s : ℕ → Set X) : Prop :=
   ∀ n, (s n).Countable ∧ (s n).Infinite ∧ Converges x (s n)
 
-private theorem failure {k : Kind} (hn : ¬Space k X) :
-    ∃ (x : X) (s : ℕ → Set X), Rows x s ∧ (k = .half → Pairwise (Disjoint on s)) ∧
-      ∀ A, Converges x A → ¬Captures s A k := by
-  by_contra! h
-  apply hn
-  constructor
-  intro x s hs hd
-  obtain ⟨A, ha, hc⟩ := h x s hs hd
+/-- One may use an arbitrary converging set as a witness. Restrict to
+the support and include the first row to ensure an infinite answer. -/
+theorem Rows.solution {k : Kind} (hs : Rows x s) {A : Set X}
+    (ha : Converges x A) (hc : Captures s A k) :
+    ∃ B ⊆ ⋃ n, s n, B.Countable ∧ B.Infinite ∧ Converges x B ∧ Captures s B k := by
   let B := (⋃ n, s n) ∩ (A ∪ s 0)
   refine ⟨B, inter_subset_left, (countable_iUnion fun i ↦ (hs i).1).mono inter_subset_left,
     (hs 0).2.1.mono (fun _ hy ↦ ⟨mem_iUnion.mpr ⟨0, hy⟩, .inr hy⟩), ?_, ?_⟩
@@ -55,6 +52,16 @@ private theorem failure {k : Kind} (hn : ¬Space k X) :
   · exact fun i ↦ (hc i).mono (sub i)
   · exact hc.mono fun i hi ↦ Set.Infinite.mono (sub i) hi
   · exact hc.mono fun i hi ↦ Set.Nonempty.mono (sub i) hi
+
+private theorem failure {k : Kind} (hn : ¬Space k X) :
+    ∃ (x : X) (s : ℕ → Set X), Rows x s ∧ (k = .half → Pairwise (Disjoint on s)) ∧
+      ∀ A, Converges x A → ¬Captures s A k := by
+  by_contra! h
+  apply hn
+  constructor
+  intro x s hs hd
+  obtain ⟨A, ha, hc⟩ := h x s hs hd
+  exact Rows.solution hs ha hc
 
 private theorem splitRows (hs : Rows x s) :
     ∃ t, Rows x t ∧ Pairwise (Disjoint on t) ∧ ∀ i, t i ⊆ s i := by

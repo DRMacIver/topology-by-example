@@ -1,0 +1,69 @@
+pattern	status	Lean_rule	recipe	old_word	exclusion
+000000001000000000000001	ZFC	noncore	sum(sum(sum(omega-one-two-copies-alexandrov, smyth-powerdomain-rationals), poset-two-zeros), plain)	000000001000000000001001	-
+000000001000000000000011	ZFC	noncore	sum(sum(sum(sum(discrete-reals, two-chains-top-scott), sum(nat-two-tops-alexandrov, product(poset-two-zeros, unit-interval-scott))), closed-extension(smyth-powerdomain-rationals)), plain)	000000001000000000001011	-
+000000001000000100000001	ZFC	noncore	sum(sum(omega-one-two-copies-alexandrov, smyth-powerdomain-rationals), plain)	000000001000000100001001	-
+000000001000000100000011	ZFC	noncore	sum(sum(sum(sum(discrete-reals, unit-interval-scott), sum(two-chains-top-scott, nat-two-tops-alexandrov)), closed-extension(smyth-powerdomain-rationals)), plain)	000000001000000100001011	-
+000000001000100000000001	ZFC	noncore	sum(open-extension(sum(sum(omega-one-two-copies-alexandrov, smyth-powerdomain-rationals), poset-two-zeros)), plain)	000000001000100000001001	-
+000000001000100000000011	ZFC	noncore	sum(sum(sum(two-chains-top-scott, sum(omega-one-two-copies-alexandrov, product(poset-two-zeros, unit-interval-scott))), closed-extension(open-extension(smyth-powerdomain-rationals))), plain)	000000001000100000001011	-
+000000001000100100000001	ZFC	noncore	sum(open-extension(sum(omega-one-two-copies-alexandrov, smyth-powerdomain-rationals)), plain)	000000001000100100001001	-
+000000001000100100000011	ZFC	noncore	sum(sum(sum(unit-interval-scott, sum(two-chains-top-scott, omega-one-two-copies-alexandrov)), closed-extension(open-extension(smyth-powerdomain-rationals))), plain)	000000001000100100001011	-
+000000001001000000000001	independent	core	sum(sum(sum(chen-dcpo, discrete-reals), real-scott), masked)	000000001001000000001001	ma_exclusion
+000000001001000000000011	independent	core	sum(sum(sum(closed-extension(chen-dcpo), discrete-reals), nat-two-tops-alexandrov), masked)	000000001001000000001011	ma_exclusion
+000000001001000100000001	independent	core	sum(solution(tbe-op-6096), masked)	000000001001000100001001	ma_exclusion
+000000001001000100000011	independent	core	sum(solution(tbe-op-6097), masked)	000000001001000100001011	ma_exclusion
+000000001001010000000001	independent	core	sum(sum(real-scott, sum(two-chains-top-scott, product(poset-two-zeros, discrete-reals))), masked)	000000001001010000001001	ma_exclusion
+000000001001010000000011	independent	core	sum(sum(sum(discrete-reals, two-chains-top-scott), sum(nat-two-tops-alexandrov, product(poset-two-zeros, unit-interval-scott))), masked)	000000001001010000001011	ma_exclusion
+000000001001010100000001	independent	core	sum(sum(either-or, sum(real-scott, two-chains-top-scott)), masked)	000000001001010100001001	ma_exclusion
+000000001001010100000011	independent	core	sum(sum(sum(discrete-reals, unit-interval-scott), sum(two-chains-top-scott, nat-two-tops-alexandrov)), masked)	000000001001010100001011	ma_exclusion
+000000001001011000000001	impossible				compact_open_exclusion
+000000001001011000000011	impossible				compact_open_exclusion
+000000001001011100000001	impossible				compact_open_exclusion
+000000001001011100000011	impossible				compact_open_exclusion
+000000001001100000000001	independent	core	sum(open-extension(sum(sum(chen-dcpo, discrete-reals), real-scott)), masked)	000000001001100000001001	ma_exclusion
+000000001001100000000011	independent	core	sum(open-extension(sum(sum(closed-extension(chen-dcpo), discrete-reals), nat-two-tops-alexandrov)), masked)	000000001001100000001011	ma_exclusion
+000000001001100100000001	independent	core	sum(solution(tbe-op-6102), masked)	000000001001100100001001	ma_exclusion
+000000001001100100000011	independent	core	sum(solution(tbe-op-6103), masked)	000000001001100100001011	ma_exclusion
+000000001001110000000001	independent	core	sum(open-extension(sum(real-scott, sum(two-chains-top-scott, product(poset-two-zeros, discrete-reals)))), masked)	000000001001110000001001	ma_exclusion
+000000001001110000000011	independent	core	sum(sum(two-chains-top-scott, sum(omega-one-two-copies-alexandrov, product(poset-two-zeros, unit-interval-scott))), masked)	000000001001110000001011	ma_exclusion
+000000001001110100000001	independent	core	sum(open-extension(sum(either-or, sum(real-scott, two-chains-top-scott))), masked)	000000001001110100001001	ma_exclusion
+000000001001110100000011	independent	core	sum(sum(unit-interval-scott, sum(two-chains-top-scott, omega-one-two-copies-alexandrov)), masked)	000000001001110100001011	ma_exclusion
+000000001001111000000001	impossible				compact_open_exclusion
+000000001001111000000011	impossible				compact_open_exclusion
+000000001001111100000001	impossible				compact_open_exclusion
+000000001001111100000011	impossible				compact_open_exclusion
+000000001001111110000001	impossible				compact_open_exclusion
+000000001001111110000011	impossible				compact_open_exclusion
+000010001000000000000001	ZFC	noncore	sum(sum(scale-dcpo, discrete-reals), plain)	000010001000000000001001	-
+000010001000000000000011	ZFC	noncore	sum(closed-extension(sum(scale-dcpo, discrete-reals)), plain)	000010001000000000001011	-
+000010001000000100000001	ZFC	noncore	sum(sum(support-scott, discrete-reals), plain)	000010001000000100001001	-
+000010001000000100000011	ZFC	noncore	sum(closed-extension(sum(support-scott, discrete-reals)), plain)	000010001000000100001011	-
+000010001000100000000001	ZFC	noncore	sum(open-extension(sum(scale-dcpo, discrete-reals)), plain)	000010001000100000001001	-
+000010001000100000000011	ZFC	noncore	sum(closed-extension(open-extension(sum(scale-dcpo, discrete-reals))), plain)	000010001000100000001011	-
+000010001000100100000001	ZFC	noncore	sum(open-extension(sum(support-scott, discrete-reals)), plain)	000010001000100100001001	-
+000010001000100100000011	ZFC	noncore	sum(closed-extension(open-extension(sum(support-scott, discrete-reals))), plain)	000010001000100100001011	-
+000010001001000000000001	independent	core	sum(sum(chen-dcpo, discrete-reals), masked)	000010001001000000001001	ma_exclusion
+000010001001000000000011	independent	core	sum(closed-extension(sum(chen-dcpo, discrete-reals)), masked)	000010001001000000001011	ma_exclusion
+000010001001010000000001	independent	nonsober	nonsober(0,0)		ma_exclusion
+000010001001010000000011	independent	nonsober	nonsober(0,1)		ma_exclusion
+000010001001100000000001	independent	core	sum(sum(either-or, chen-dcpo), masked)	000010001001100000001001	ma_exclusion
+000010001001100000000011	independent	core	sum(closed-extension(open-extension(sum(chen-dcpo, discrete-reals))), masked)	000010001001100000001011	ma_exclusion
+000010001001110000000001	independent	nonsober	nonsober(1,0)		ma_exclusion
+000010001001110000000011	independent	nonsober	nonsober(1,1)		ma_exclusion
+000011101000000000000001	ZFC	noncore	sum(sum(sum(non-coherent-alexandrov, smyth-powerdomain-rationals), either-or), plain)	000011101000000000001001	-
+000011101000000000000011	ZFC	noncore	sum(countable-power(product(left-ray-omega-one, poset-two-zeros)), plain)	000011101000000000001011	-
+000011101000000100000001	ZFC	noncore	sum(sum(discrete-ordinal-limit-successors, smyth-powerdomain-rationals), plain)	000011101000000100001001	-
+000011101000000100000011	ZFC	noncore	sum(sum(closed-extension(smyth-powerdomain-rationals), either-or), plain)	000011101000000100001011	-
+000011101000100000000001	ZFC	noncore	sum(open-extension(sum(sum(non-coherent-alexandrov, smyth-powerdomain-rationals), either-or)), plain)	000011101000100000001001	-
+000011101000100000000011	ZFC	noncore	sum(open-extension(closed-extension(sum(sum(non-coherent-alexandrov, smyth-powerdomain-rationals), either-or))), plain)	000011101000100000001011	-
+000011101000100100000001	ZFC	noncore	sum(sum(open-extension(smyth-powerdomain-rationals), either-or), plain)	000011101000100100001001	-
+000011101000100100000011	ZFC	noncore	sum(closed-extension(sum(open-extension(smyth-powerdomain-rationals), either-or)), plain)	000011101000100100001011	-
+000011101001010000000011	independent	core	sum(sum(discrete-reals, sum(two-chains-top-scott, product(poset-two-zeros, unit-interval-scott))), masked)	000011101001010000001011	ma_exclusion
+000011101001010100000011	independent	core	sum(sum(discrete-reals, sum(unit-interval-scott, two-chains-top-scott)), masked)	000011101001010100001011	ma_exclusion
+000011101001011000000011	impossible				compact_open_exclusion
+000011101001011100000011	impossible				compact_open_exclusion
+000011101001110000000011	independent	core	sum(sum(either-or, sum(two-chains-top-scott, product(poset-two-zeros, unit-interval-scott))), masked)	000011101001110000001011	ma_exclusion
+000011101001110100000011	independent	core	sum(sum(either-or, sum(unit-interval-scott, two-chains-top-scott)), masked)	000011101001110100001011	ma_exclusion
+000011101001111000000011	impossible				compact_open_exclusion
+000011101001111100000011	impossible				compact_open_exclusion
+000011101001111110000011	impossible				compact_open_exclusion
+110010000000100100000011	ZFC	rows_t1	rows-t1		-

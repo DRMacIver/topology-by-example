@@ -1,8 +1,8 @@
 ---
 name: Simple connectivity of rationally acyclic spaces with partial lifts and finite generation
-kind: general
-concerns:
-  properties: [rationally-acyclic, finitely-generated-fundamental-group, simply-connected]
+kind: implication
+hypotheses: [partial-lifts, rationally-acyclic, finitely-generated-fundamental-group]
+conclusion: simply-connected
 status: lean
 lean: TopologyByExample.LiftedGroups.simplyConnected_of_rationallyAcyclic
 ---
@@ -10,7 +10,7 @@ lean: TopologyByExample.LiftedGroups.simplyConnected_of_rationallyAcyclic
 
 Suppose $X$ is [rationally acyclic](../properties/rationally-acyclic.md)
 and has [finitely generated fundamental groups](../properties/finitely-generated-fundamental-group.md)
-admitting [partial lifts through free groups](order-two-partial-lifts.md).
+admitting [partial lifts through free groups](../properties/partial-lifts.md).
 Then $X$ is [simply connected](../properties/simply-connected.md).
 
 ## Proof

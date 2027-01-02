@@ -3277,7 +3277,7 @@ section _Consolidated_022
 Hrušák and Zamora Avilés asked whether there is a subset `X` of the Cantor cube `2^ℕ` which is not
 Polish (equivalently, not a `G_δ`) but whose countable power `X^ℕ` is countable dense homogeneous.
 A. Medini, *Countable dense homogeneity in powers of zero-dimensional definable spaces*, Canad.
-Math. Bull. (2016), arXiv:1408.2137, Theorem 8.4, gives a ZFC answer: the complement of a
+Math. Bull. 58 (2015), 334–349, Theorem 8.4 (p. 345), gives a ZFC answer: the complement of a
 `λ′`-set of size `ω₁` which is h-homogeneously embedded in `2^ℕ`.
 
 We prove `proved` along the lines of Medini's argument, with these changes.

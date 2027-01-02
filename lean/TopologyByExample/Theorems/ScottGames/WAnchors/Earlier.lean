@@ -1,0 +1,202 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Theorems.ScottGames.WAnchors.Cap
+
+/-!
+# Two incomparable predecessors and a greatest point
+
+Give every old point a common minimal predecessor u. The special
+point d is left incomparable with u. Then an earlier window made
+of their upper sets has only two types of requirements. Add an
+isolated greatest point to supply children.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver.
+-/
+
+@[expose] public noncomputable section
+
+open Set Filter Topology
+open Cardinal hiding univ
+
+namespace TopologyByExample.WAnchors
+
+open FirstCountableScott CoherentScott
+
+variable {X : Type} [TopologicalSpace X]
+
+open ScottGame
+
+theorem Cap.win (h : WSpace X) : WSpace (Cap X) := by
+  apply wSpace_iff.mpr
+  rintro (x | _)
+  · let r (z : Cap X) := match z with
+      | old y => y
+      | peak => x
+    apply (wSpace_iff.mp h x).transfer r (fun U ↦ insert peak (old '' U))
+    · intro U ho hs
+      refine ⟨open_old ho, singleton_subset_iff.mpr
+        (mem_insert_of_mem _ (mem_image_of_mem _ (singleton_subset_iff.mp hs))), ?_⟩
+      rintro _ (rfl | ⟨y, hy, rfl⟩)
+      · exact (show x ∈ U from singleton_subset_iff.mp hs)
+      exact hy
+    intro V hv hs
+    have hm := singleton_subset_iff.mp hs
+    refine ⟨_, hv.1, singleton_subset_iff.mpr hm, fun _ ↦ ?_⟩
+    rintro _ ⟨(rfl | ⟨y, _, rfl⟩), hy⟩
+    · exact hv.2 _ hm
+    exact hy
+  exact WinsAround.of_open open_peak
+
+namespace Add
+
+variable {I : Type} {Q : I → Set X}
+
+/-- A new point together with the old points used to adjoin it. -/
+def sector (Q : I → Set X) (i : I) : Set (Add Q) := insert (atom i) (old '' Q i)
+
+theorem sector_nhds (ho : ∀ i, IsOpen (Q i)) (i : I) :
+    𝓝 (atom (Q := Q) i) = 𝓟 (sector Q i) := by
+  refine le_antisymm (le_principal_iff.mpr
+    ((open_one (ho i) Subset.rfl).mem_nhds (mem_insert _ _))) ?_
+  intro U hu
+  obtain ⟨V, hv, hV, hi⟩ := mem_nhds_iff.mp hu
+  exact (insert_subset hi (image_subset_iff.mpr (hV.2 _ hi))).trans hv
+
+theorem lc_open [LocallyCompactSpace X] (ho : ∀ i, IsOpen (Q i)) :
+    LocallyCompactSpace (Add Q) where
+  local_compact_nhds x V hv := by
+    cases x with
+    | atom i =>
+      rw [sector_nhds ho] at hv
+      refine ⟨sector Q i, by rw [sector_nhds ho]; exact mem_principal_self _, hv, ?_⟩
+      apply isCompact_iff_ultrafilter_le_nhds'.mpr
+      intro f hf
+      exact ⟨atom i, mem_insert _ _, by rw [sector_nhds ho]; exact le_principal_iff.mpr hf⟩
+    | old x =>
+      obtain ⟨U, hu, hU, hx⟩ := mem_nhds_iff.mp hv
+      obtain ⟨K, hK, hi, hs⟩ := exists_compact_between (isCompact_singleton (x := x))
+        hU.1 (singleton_subset_iff.mpr hx)
+      exact ⟨old '' K, mem_of_superset
+        ((open_old isOpen_interior).mem_nhds (mem_image_of_mem _ (hi (mem_singleton _))))
+        (image_mono interior_subset), (image_subset_iff.mpr hs).trans hu, hK.image continuous_old⟩
+
+theorem win_open (h : WSpace X) (ho : ∀ i, IsOpen (Q i)) : WSpace (Add Q) :=
+  win h fun i ↦ WinsAround.of_open (ho i)
+
+end Add
+
+namespace Passage
+
+-- This class expresses a set-theoretic hypothesis. The positive
+-- theorem under MA(ℵ₁) precludes an unconditional instance.
+set_option linter.concreteInstances false
+
+variable [Resources]
+
+/-- Adjoin a point below the open set of old packet points. -/
+abbrev Mid := Add (fun _ : Unit ↦ up '' univ)
+/-- Add an isolated greatest point to the preceding extension. -/
+abbrev Space := Cap Mid
+/-- The embedding of the space with the tail tests. -/
+abbrev j : Y → Space := Cap.old ∘ Add.old
+/-- An extra point below the old open part. -/
+abbrev u : Space := Cap.old (Add.atom ())
+/-- The parent point testing eventual absence. -/
+abbrev d : Space := j (point none)
+/-- The isolated greatest point. -/
+abbrev top : Space := Cap.peak
+
+instance : Nonempty Mid := ⟨Add.atom ()⟩
+
+theorem lc : LocallyCompactSpace Space := by
+  have : LocallyCompactSpace Y := local_Y
+  have : LocallyCompactSpace Mid := Add.lc_open fun _ ↦ Add.open_old isOpen_univ
+  infer_instance
+
+theorem win : WSpace Space :=
+  Cap.win (Add.win_open win_Y fun _ ↦ Add.open_old isOpen_univ)
+
+theorem jc : Continuous j := Cap.continuous_old.comp Add.continuous_old
+
+theorem jj {x y : Y} : SpecLE (j x) (j y) ↔ SpecLE x y :=
+  Cap.old_old.trans Add.old_old
+
+theorem ji : Function.Injective j := fun _ _ h ↦ Add.old.inj (Cap.old.inj h)
+
+theorem ju (x : WAnchors.Space) : SpecLE u (j (up x)) :=
+  Cap.old_old.mpr (Add.atom_old.mpr ⟨_, mem_image_of_mem _ (mem_univ _), specLE_refl _⟩)
+
+theorem d_min {z : Space} (h : SpecLE z d) : z = d := by
+  cases z with
+  | peak => cases Cap.maximal h
+  | old z =>
+    cases z with
+    | old y => exact congrArg j (Add.minimal (jj.mp h))
+    | atom i =>
+      obtain ⟨_, ⟨x, _, rfl⟩, he⟩ := Add.atom_old.mp (Cap.old_old.mp h)
+      exact (Add.old_atom _ _ he).elim
+
+/-- The upper set generated by the two distinguished points. -/
+def region : Set Space := saturation {d, u}
+
+theorem region_iff (x : Space) : x ∈ region ↔ SpecLE d x ∨ SpecLE u x := by
+  rw [region, mem_saturation_iff]
+  simp
+
+theorem region_open : IsOpen region := by
+  let B := insert (point none) (up '' univ)
+  have hb : IsOpen B := Add.open_one isOpen_univ (subset_univ _)
+  have hb' : IsOpen (insert (Add.atom ()) ((Add.old : Y → Mid) '' B)) :=
+    Add.open_one hb (subset_insert _ _)
+  convert Cap.open_old hb' using 1
+  ext x
+  rw [region_iff]
+  constructor
+  · rintro (h | h)
+    · cases x with
+      | peak => exact mem_insert _ _
+      | old y =>
+        cases y with
+        | atom i => exact (Add.old_atom _ _ (Cap.old_old.mp h)).elim
+        | old z =>
+          exact Or.inr (mem_image_of_mem _ (Or.inr (mem_image_of_mem _
+            (specLE_iff_forall_isOpen.mp (jj.mp h) _ hb (mem_insert _ _)))))
+    cases x with
+    | peak => exact mem_insert _ _
+    | old y =>
+      exact Or.inr (mem_image_of_mem _ (specLE_iff_forall_isOpen.mp (Cap.old_old.mp h)
+        _ hb' (mem_insert _ _)))
+  rintro (rfl | ⟨_, rfl | ⟨_, rfl | ⟨x, _, rfl⟩, rfl⟩, rfl⟩)
+  · exact Or.inl (Cap.greatest _)
+  · exact Or.inr (specLE_refl _)
+  · exact Or.inl (specLE_refl _)
+  exact Or.inr (ju x)
+
+/-- The earlier window for the comparison with the parent. -/
+def V₀ : Window Space where
+  region := region
+  isOpen := region_open
+  level _ := region
+  compact _ := IsCompact.saturation (isCompact_singleton.insert _)
+  inside _ := region_open.interior_eq.symm.subset
+  sub _ := Subset.rfl
+  exhausts _ h := ⟨0, h⟩
+
+/-- In a space with an isolated greatest point every piece is viable. -/
+theorem viable {J : Set (Set Space)} (hj : Avoidable univ J)
+    {T : Window Space} (p : Piece T) : p.Viable J := by
+  intro x hx _ h
+  apply hj.avoid h _ Cap.open_peak (by rw [univ_inter]; exact singleton_nonempty _)
+  rintro _ ⟨_, he⟩
+  obtain rfl := mem_singleton_iff.mp he
+  exact mem_saturation_iff.mpr ⟨x, ⟨hx, specLE_refl _⟩, Cap.greatest _⟩
+
+end Passage
+
+end TopologyByExample.WAnchors

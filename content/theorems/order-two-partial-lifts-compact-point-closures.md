@@ -1,28 +1,21 @@
 ---
 name: 'Partial lifts from compact point closures in dimension at most one'
-kind: general
-concerns:
-  properties: [dim-at-most-one, compact, sequential, semilocally-simply-connected, torsion-free-fundamental-group]
+kind: implication
+hypotheses: [compact-point-closures, local-path-homotopy, dim-at-most-one]
+conclusion: partial-lifts
 status: lean
 lean: TopologyByExample.LiftedGroups.of_point_closures
 ---
 ## Statement
 
-Let $X$ have [dimension at most one](../properties/dim-at-most-one.md)
-and suppose the closure of every singleton is compact.
-Assume each point has an open neighbourhood in which any two paths
-with common endpoints are homotopic relative to their endpoints in $X$.
-
-Let $G=\pi_1(X,x)$, and let $q:F(G)\to G$ take the free generator
-$[a]$ to $a$. For every finite $S\subseteq G$ there is a function
-$\ell:G\to F(G)$ with
-$$
-q(\ell(a))=a\quad(a\in S),\qquad
-\ell(ab)=\ell(a)\ell(b)\quad(a,b,ab\in S).
-$$
+If $X$ has [dimension at most one](../properties/dim-at-most-one.md),
+[compact point closures](../properties/compact-point-closures.md) and
+[local homotopy of parallel paths](../properties/local-path-homotopy.md),
+then $X$ admits [partial lifts of its fundamental groups](../properties/partial-lifts.md).
 
 ## Proof
 
+Fix a basepoint $x$ and a finite subset $S$ of $\pi_1(X,x)$.
 Choose representatives of the elements of $S$ and based homotopies
 witnessing their products in $S$. The union $K$ of the images is
 a continuous image of a finite disjoint union of intervals and

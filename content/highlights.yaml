@@ -242,7 +242,7 @@ monograph_highlights:
       blurb: Classifies both Pareto frontiers (seven maximal and two minimal universes), achieving scores of 10/16 and 1/16 at identical cardinal arithmetic $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$ with no large cardinals.
       lean_role: forcing
     - title: Cichoń’s maximum and its 512-model cube
-      blurb: Separates all entries of Cichoń’s diagram simultaneously without large cardinals, builds all 512 intermediate models of the strict-gap cube, and settles 1,006 of 1,414 cells of the 101×14 profile–law matrix with 23 complete 27-law models.
+      blurb: Separates all entries of Cichoń’s diagram simultaneously without large cardinals, builds all 512 intermediate models of the strict-gap cube, and settles 1,010 of 1,414 cells of the 101×14 profile–law matrix with 24 complete 27-law models.
       lean_role: forcing
     - title: Forcing across general topology
       blurb: Synthesises resolutions across compact Hausdorff spaces, Malykhin’s problem and topological groups, the Normal Moore Space Conjecture and Dowker filters, selection principles and $C_p(X)$, and Stone–Čech remainders.

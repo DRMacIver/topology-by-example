@@ -1,7 +1,8 @@
 ---
 name: 'Torsion-free fundamental groups from local path homotopies and compact point closures'
-kind: general
-concerns: {properties: [finite-dimensional, meta-lindelof, aspherical, compact, torsion-free-fundamental-group]}
+kind: implication
+hypotheses: [compact-point-closures, finite-dimensional, aspherical, meta-lindelof, local-path-homotopy]
+conclusion: torsion-free-fundamental-group
 status: lean
 lean: TopologyByExample.Escape.of_compact_points
 ---
@@ -9,10 +10,10 @@ lean: TopologyByExample.Escape.of_compact_points
 
 Suppose $X$ is [finite-dimensional](../properties/finite-dimensional.md),
 [aspherical](../properties/aspherical.md) and
-[meta-Lindelöf](../properties/meta-lindelof.md), and each point has
-compact closure. If every point has an open neighbourhood in which
-any two paths with the same endpoints are homotopic in $X$ relative
-to those endpoints, then $X$ has
+[meta-Lindelöf](../properties/meta-lindelof.md), with
+[compact point closures](../properties/compact-point-closures.md).
+If $X$ has [local homotopy of parallel paths](../properties/local-path-homotopy.md),
+then $X$ has
 [torsion-free fundamental groups](../properties/torsion-free-fundamental-group.md).
 
 ## Proof

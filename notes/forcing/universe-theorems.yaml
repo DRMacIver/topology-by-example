@@ -1130,6 +1130,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_hechler_not_hitting, profile: realised_hechler, also: 'C2, ~HS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_hechler_power_not_hitting, profile: realised_hechler_power, also: 'C2, ~HS'}
 - {theorem: TopologyByExample.Forcing.realised_noPartition_uniformity_tree_compactDenseSystem, profiles: [realised_noPartition_uniformity, realised_noPartition_uniformity_power], args: [X], also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_noPartition_uniformity_noTree_compactLSpace, profiles: [realised_noPartition_uniformity_noTree, realised_noPartition_uniformity_noTree_power], args: [X], also: 'C2, UL, CL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_partition_uniformity_noTree_compactLSpace, profiles: [realised_partition_uniformity_noTree, realised_partition_uniformity_noTree_power], args: [X], also: 'C2, UL, CL'}
 - {theorem: TopologyByExample.Forcing.realised_noPartition_uniformity_noTree_compactDenseSystem, profiles: [realised_noPartition_uniformity_noTree, realised_noPartition_uniformity_noTree_power], args: [X], also: 'C2, CD'}
 - {theorem: TopologyByExample.Forcing.realised_partition_uniformity_noTree_compactDenseSystem, profiles: [realised_partition_uniformity_noTree, realised_partition_uniformity_noTree_power], args: [X], also: 'C2, CD'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_splitting_tree_power_localization, profiles: [realised_random_cohen, realised_random_cohen_power], args: [X], also: 'C2, LB'}

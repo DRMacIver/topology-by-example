@@ -1,0 +1,710 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\input{preamble.tex}
+
+\newcommand{\Fd}{\mathsf F}
+\newcommand{\Pd}{\mathsf P}
+\newcommand{\Ud}{\mathsf U}
+\newcommand{\Cd}{\mathsf C}
+\newcommand{\suba}{\subseteq^*}
+\newcommand{\ah}{\alpha_{1.5}}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\gd}{\mathfrak g}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Inf}{[\N]^\omega}
+\newcommand{\Fin}{\mathrm{Fin}}
+\newcommand{\non}{\operatorname{non}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\MM}{\mathsf{MA}}
+\newcommand{\RP}{\mathsf{R}}
+\newcommand{\FF}{\mathcal F}
+
+\title[Full Transversal Dichotomy in Small Powers]{Failure of Full Transversal Dichotomy Below the Bounding Number}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with earlier proofs by Claude Opus 5.6 and Gemini}}
+\date{2 January 2027}
+
+\begin{document}
+\begin{abstract}
+In an extension adding $\aleph_1$ random reals over a model of
+Martin's axiom at $\aleph_1$ with continuum $\aleph_2$, we obtain a
+countable Hausdorff Fréchet--Urysohn space with one nonisolated
+point whose powers satisfy full transversal dichotomy exactly for
+countable exponents. The same holds for partial transversal dichotomy,
+and both fail at one constant tuple in every uncountable power.
+The bounding number is $\aleph_2$. We also obtain simultaneous failure
+in a product of $\aleph_1$ countable strongly Fréchet--Urysohn
+$\alpha_3$-spaces, each satisfying even the unrestricted full
+dichotomy. The construction realises groupwise dense ideals as two
+of the row ideals of a common array. A local covering criterion
+ensures the partial dichotomy in countable products.
+\end{abstract}
+\JournalMasthead{TBE-J-00130}{1.0.0}{2027-01-02}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI), using earlier proofs of
+forcing results by Claude Opus 5.6 and Gemini (AI).
+The accompanying formalisation is in Lean~4.
+David R.\ MacIver directed the research and had no involvement
+in authoring this paper. See \url{https://topologybyexample.com/journal/00130/}.
+CC BY 4.0.}
+
+\section{How early can a power fail?}
+
+At a point $x$ an \emph{array} consists of countably infinite sets
+$R_n$ converging to $x$, indexed by $\N=\{0,1,\ldots\}$. Here
+$A\to x$ means that $A\suba V$ for every neighbourhood $V$ of $x$,
+where $\suba$ is inclusion modulo a finite set. A thinning replaces
+each row $R_n$ by an infinite subset. We say that a set hits a row
+if it meets it, and captures it if it almost contains it.
+
+The following two implications on disjoint arrays define
+\emph{full} and \emph{partial transversal dichotomy}
+\cite{Dichotomies}.
+\begin{description}
+\item[$\Fd$.] If every thinning admits a set converging to $x$
+hitting every thinned row, some set converging to $x$ captures
+infinitely many original rows.
+\item[$\Pd$.] If every thinning admits a set converging to $x$
+hitting infinitely many thinned rows, some set converging to $x$
+meets infinitely many original rows in infinite sets.
+\end{description}
+The set of successful indices in the partial hypothesis may
+depend on the thinning. On disjoint rows, hits may be reduced to a
+transversal by choosing one point from each successful intersection.
+We also use $\Ud$, the \emph{unrestricted full dichotomy}, which
+asks for the implication defining $\Fd$ even on overlapping arrays.
+The properties are required at every point of the space.
+
+For comparison, $\alpha_3$ asks on any array for a set converging
+to $x$ with infinite intersections on infinitely many rows. In
+$\alpha_4$ it suffices to hit infinitely many rows. One takes a
+countably infinite subset of the union, and for these two properties
+testing on disjoint arrays suffices \cite{Rows}. A space is
+\emph{strongly Fréchet--Urysohn} if for decreasing $A_n$ with
+$x\in\bigcap_n\cl{A_n}$ there are $a_n\in A_n$ tending to $x$.
+
+An infinite power with $\Fd$ forces $\Ud$ on the base. Conversely
+$\Ud$ suffices for $\Fd$ in every power of exponent less than
+$\min\{\mathfrak g,\mathfrak b\}$, and $\mathfrak b$ non-indiscrete
+factors suffice for failure in any nonempty product
+\cite{Products}. Here $\bb$ is the least size of an unbounded
+family in $\N^\N$ under eventual domination. We define $\gd$ below.
+If $\bb\le\gd$, the two bounds coincide. Our concern is what
+happens when $\gd<\bb$. We write $\mathfrak p,\mathfrak t,\mathfrak h$
+for the pseudointersection, tower and distributivity numbers.
+
+\begin{theorem}\label{main}
+Over a countable transitive model of $\ZFC+\MM_{\aleph_1}$ with
+$\cont=2^{\aleph_0}=\aleph_2$, add $\aleph_1$ random reals. In the
+extension
+\[
+ \mathfrak p=\mathfrak t=\mathfrak h=\gd=\aleph_1
+   <\bb=\cont=\aleph_2 .
+\]
+Both of the following conclusions hold.
+\begin{enumerate}
+\item A product of $\aleph_1$ countable Hausdorff strongly
+Fréchet--Urysohn $\alpha_3$-spaces with $\Ud$, each with just
+one nonisolated point, fails both $\Fd$ and $\Pd$ at the tuple
+of these points.
+\item There is a countably infinite Hausdorff Fréchet--Urysohn
+space $X$ with one nonisolated point $o$, failing $\alpha_4$,
+such that for every cardinal $\kappa$
+\[
+ \Fd(X^\kappa)\ \Longleftrightarrow\
+ \Ud(X^\kappa)\ \Longleftrightarrow\
+ \Pd(X^\kappa)\ \Longleftrightarrow\ \kappa<\aleph_1 .
+\]
+When $\kappa\ge\aleph_1$, both failures occur at the constant
+tuple with value $o$.
+\end{enumerate}
+\end{theorem}
+
+In \cite{Partial}, the first failure of $\Pd$ at $\aleph_1$
+is achieved in $\ZFC$, with $\Fd$ persisting up to the general
+bound $\bb$. Here we force the two failures to coincide strictly
+below that bound. The obstacle is that a set capturing many rows in
+one coordinate need have no useful intersections with the rows
+captured in another. On the other hand, we need enough agreement
+between the coordinates that every thinning still admits a
+converging choice. We arrange both effects on the same countable
+grid. First we explain what combinatorics the grid needs, then
+how to obtain it from the random reals.
+
+\section{Prescribing the row ideals}
+
+Ideals on $\N$ contain the finite sets, denoted $\Fin$, and may
+contain $\N$. A family in $\Inf$ is \emph{groupwise dense} if it
+is closed under infinite almost subsets and for every partition
+of a final segment of $\N$ into successive finite intervals
+contains the union of infinitely many of them. The least number
+of such families with empty intersection is $\gd$ \cite{Blass}.
+Shelah \cite[Definition~2.3]{Shelah} studies the variant obtained
+by requiring that each family become an ideal upon adding $\Fin$.
+
+There is a reason for this restriction here. Given an array,
+the sets of indices on which some converging set captures every
+row form its \emph{cofinite row ideal}. Under $\Ud$ and the full
+hypothesis, the infinite members of this ideal are groupwise
+dense \cite[Lemma~5.2]{Products}. The analogous ideal for
+infinite intersections is its \emph{infinite row ideal}.
+We want to make these two ideals equal, while keeping enough
+common transversals across many different spaces.
+
+We use ideals $J$ with two properties.
+\begin{enumerate}
+\item[(G)] The family $J\cap\Inf$ is groupwise dense.
+\item[(D)] Every subfamily of $J$ of size less than $\bb$ has an
+upper bound in $J$ under $\suba$.
+\end{enumerate}
+
+\begin{theorem}\label{grid}
+Assume $\bb=\cont$. Let $D=\N\times\N$, $a=(0,0)$ and
+$C_n=\{n\}\times\N$. To each $J$ satisfying (G) and (D) we can
+assign a Hausdorff strongly Fréchet--Urysohn topology $\tau_J$
+on $D$ with $a$ the only nonisolated point. It has $\Ud$ and
+$\alpha_3$. The $C_n$ converge to $a$ and both their cofinite
+and infinite row ideals are $J$. Furthermore, every thinning
+of $(C_n)$ admits a set hitting all its rows and converging to
+$a$ in \emph{all} these topologies at once.
+\end{theorem}
+
+\subsection{Strips on the grid}
+For $A\subseteq D$ write
+$H(A)=\{n:|C_n\cap A|=\aleph_0\}$. We call the $C_n$ columns
+to distinguish them from the rows of a general array on $D$.
+Fix a primitive recursive pairing bijection $\langle\ ,\ \rangle:\N^2\to\N$
+with primitive recursive inverses.
+Take a family $(d_\xi)_{\xi<\bb}$ in $\N^\N$ such that each
+function is eventually dominated by every sufficiently late
+$d_\xi$. Indeed, list all functions and take an eventual upper
+bound at each stage for the initial segment through that stage.
+
+Recursively choose $l_\xi\ge d_\xi$ such that for each
+$\eta<\xi$ eventually $l_\xi(n)>u_\eta(n)$. Put
+\[
+ u_\xi(n)=\max\{l_\xi(n),d_\xi(\langle n,l_\xi(n)\rangle)\},
+ \qquad
+ S_\xi=\{(n,m):l_\xi(n)\le m\le u_\xi(n)\}.
+\]
+There are fewer than $\bb$ earlier functions. Each strip meets
+each column finitely, and two different strips intersect in a
+finite set. For fixed $A$ and all sufficiently late $\xi$, the
+following hold apart from finitely many $n$.
+\begin{enumerate}
+\item If $n\in H(A)$, then $S_\xi$ meets $A$ in column $n$.
+\item If $n\notin H(A)$, then $S_\xi$ misses $A$ in column $n$.
+\end{enumerate}
+For the first assertion send $\langle n,k\rangle$ to the first
+height at least $k$ in that section, or zero if none. A late
+$d_\xi$ dominates this function on all but finitely many inputs.
+Use $k=l_\xi(n)$. For the second assertion let $l_\xi$ dominate
+strictly the last heights in finite sections, using zero for
+empty or infinite sections.
+
+\subsection{The tests}
+Partition $\bb$ into two cofinal sets $T$ and $T'$. For the
+given $J$ choose $L_\xi\in J$ so that every $E\in J$ satisfies
+$E\suba L_\xi$ for all sufficiently late $\xi$. This uses (D)
+on the initial segments of an enumeration of $J$ of length
+$\cont=\bb$, with repetitions allowed. Put
+\[
+ Q_\xi=S_\xi\setminus\bigcup_{n\in L_\xi}C_n\qquad(\xi\in T).
+\]
+Call $A$ good if it meets each $Q_\xi$ finitely. Isolate all
+points other than $a$ and make a set containing $a$ open exactly
+when it almost contains every good set. This defines a topology
+since finite intersections and arbitrary unions of open sets are
+open. It is Hausdorff since a point different from $a$ can be
+excluded from a neighbourhood of $a$. The converging sets at $a$
+are exactly the good sets, as the complement of each $Q_\xi$
+with $a$ restored is a neighbourhood. Each column is good, so
+$a$ is nonisolated. If $a$ is in the closure of a set omitting
+it, the set meets some good set infinitely, or its complement
+would be open. Enumerating this intersection proves the
+Fréchet--Urysohn property.
+
+\begin{lemma}\label{merge}
+If $A$ is good, then $H(A)\in J$. Given good sets $A_r$ for
+$r\in\N$ such that $H(\bigcup_r A_r)\in J$, a single good set
+captures all the $A_r$.
+\end{lemma}
+
+\begin{proof}
+Take one sufficiently late $\xi\in T$ for $A$. The first strip
+property and finiteness of $A\cap Q_\xi$ give $H(A)\suba L_\xi$.
+
+For the second assertion put $B=\bigcup_r A_r$. On all sufficiently
+late tests, $H(B)\suba L_\xi$ and the second strip property applies.
+Thus $B\cap Q_\xi$ is contained in the sections of $S_\xi$ in
+finitely many columns and is finite. For each earlier test and
+each $r$ choose a cutoff in a fixed numbering of $D$ beyond all
+members of $A_r\cap Q_\xi$. The resulting functions of $r$ are
+fewer than $\bb$ in number. Cut each $A_r$ at the corresponding
+value of a common eventual upper bound. On any earlier test the
+union of the remainders has exceptions from only finitely many
+rows, each contributing finitely many. It is good as required.
+\end{proof}
+
+The first part places the infinite row ideal of the columns
+inside $J$. The second applied to the columns indexed by $E\in J$
+(with other rows empty) puts $E$ in the cofinite row ideal. This
+proves equality of both ideals with $J$.
+
+Given a thinning of the columns, take a sufficiently late
+$\xi\in T'$ for the union of the thinned sets. Then $S_\xi$
+meets all but finitely many of the thinned sets and meets each
+test finitely, whatever $J$ is used. Add the finitely many
+missing columns. This proves the simultaneous assertion.
+
+\section{Control of arbitrary arrays}
+
+Fix $J$ and the topology just constructed. Let $(R_r)$ be any
+array at $a$, allowing overlaps. A column is \emph{recurring}
+if it meets infinitely many $R_r$ in infinite sets. Write $W$
+for the set of indices of recurring columns.
+
+\begin{lemma}\label{rec}
+If $W\in J$, a single good set captures infinitely many $R_r$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{merge} each $H(R_r)$ is in $J$. Take a common
+upper bound $L$ modulo finite by (D). The finite sets
+\[
+ F_r=H(R_r)\setminus(L\cup W)
+\]
+are point-finite since every index outside $W$ occurs only finitely
+often. There is $E\in J$ containing infinitely many $F_r$. Indeed,
+starting at zero choose successive nonempty finite intervals with
+one fresh $F_r$ inside each. At each stage only finitely many
+$F_r$ meet the integers below the next starting point. This works
+also for empty $F_r$. Now apply (G).
+
+Put $K=L\cup W\cup E$. Retain the rows with $H(R_r)\subseteq K$.
+In each retained row $r$, discard its points in columns $n<r$
+outside $K$. This costs only finitely many points. Each column
+$n$ outside $K$ now meets just the rows with $r\le n$, if any,
+and meets each of them finitely. The union therefore has its
+infinite sections inside $K$, so Lemma~\ref{merge} finishes the
+proof.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{grid}]
+For $\alpha_3$, if there is a recurring column, that column already
+works, upon intersecting with the union of the rows. Otherwise
+apply Lemma~\ref{rec}. For $\Ud$, assume the full hypothesis.
+If $W$ is nonempty, list the recurring columns with infinite
+repetition. Assign to each occurrence a fresh row having infinite
+intersection with the column. Thin that row to the intersection.
+We can make these chosen parts pairwise disjoint by enumerating
+the requests for a first, second, and further point in each, taking
+a fresh point at each step. Leave other rows intact. The resulting
+convergent hit meets each recurring column infinitely, so
+$W\in J$ by Lemma~\ref{merge}. For $W$ empty this is automatic.
+Lemma~\ref{rec} gives $\Ud$. At isolated points there are no
+arrays. Finally, in this Hausdorff space the Fréchet--Urysohn
+property and $\alpha_4$ give strong Fréchet--Urysohn selection.
+If the common closure point of decreasing sets belongs to each
+set, choose it throughout. Otherwise a tail omits it. In each set
+of the tail take a sequence converging to the point. Its range
+is infinite since finite sets are closed. Thin these ranges to
+be pairwise disjoint as above. Apply $\alpha_4$.
+Choose one point from each successful intersection in increasing
+order of row index. The points are distinct and converge, and
+the $n$th comes from a row of index at least $n$.
+\end{proof}
+
+\section{One space with two simultaneous failures}
+
+\begin{proposition}\label{mixed}
+Let $\bb=\cont$ and let $(J_i)_{i\in I}$ be ideals satisfying
+(G) and (D), with $\bigcap_{i\in I} J_i=\Fin$. The spaces of
+Theorem~\ref{grid} for the $J_i$ have a product failing both
+$\Fd$ and $\Pd$ at the constant tuple $a$.
+\end{proposition}
+
+\begin{proof}
+Use the diagonal image of the columns in $\prod_i(D,\tau_{J_i})$.
+For any subset of $D$ convergence of its image to the constant
+tuple is equivalent to convergence to $a$ in every coordinate.
+Indeed each coordinate is injective on that image, and basic
+neighbourhoods involve only finitely many coordinates. Thus all
+thinnings have converging full hits. If a converging set had
+infinite intersection with infinitely many diagonal columns,
+restrict it to the diagonal and pull back to $A\subseteq D$.
+We would have $H(A)\in J_i$ for every $i$, which is impossible.
+\end{proof}
+
+We will use a local criterion to keep the partial dichotomy in
+smaller powers. Countable products of $\alpha_3$-spaces have
+$\alpha_3$ \cite{Nogura,Products}. The criterion allows a
+different small family of $\alpha_3$ subspaces at each point.
+
+\begin{theorem}\label{boxes}
+Let $x\in\prod_{i\in L}X_i$ with $L$ countable. Suppose for each
+$i$ there is a family $\FF_i$ of fewer than $\bb$ many
+$\alpha_3$ subspaces of $X_i$, each containing $x_i$, directed
+upwards by inclusion. Suppose every countable set converging
+to $x_i$ is contained in a member of $\FF_i$. Then $\Pd$
+holds at $x$.
+\end{theorem}
+
+\begin{proof}
+Let $(R_r)$ be a disjoint array satisfying the partial hypothesis.
+Form boxes by restricting finitely many coordinates $i$ to members
+of $\FF_i$. There are fewer than $\bb$ boxes by regularity of
+$\bb$ \cite{Blass}. For each box $V$ and each $r$, when
+$R_r\cap V$ is finite take a cutoff beyond it in an enumeration
+of $R_r$, using zero otherwise. As in Lemma~\ref{merge}, thin
+all rows by a common eventual upper bound on the resulting functions.
+For each box, apart from finitely many indices, a hit on a
+remaining row inside that box now implies infinite intersection
+of the original row with the box.
+
+Obtain a countable set $A\to x$ hitting infinitely many thinned
+rows, restricting to their union. For each $i$ take $K_i\in\FF_i$
+containing the projection of $A$, which converges to $x_i$ by
+continuity. Exhaust $L$ by increasing finite sets $L_m$. For
+each $m$ take a fresh row meeting the box specified by the $K_i$
+for $i\in L_m$ in an infinite set $S_m$. This is possible by the
+choice of the thinning since $A$ is inside every such box.
+
+For each $i$ the projections of the $S_m$ lie in $K_i$ apart
+from finitely many exceptional rows. The exceptional projections
+are countable sets converging to $x_i$. Enlarge $K_i$ within
+$\FF_i$ to include them by directedness. Thus all $S_m$ lie in
+a product of $\alpha_3$-spaces containing $x$. They converge there
+in the subspace topology. Apply $\alpha_3$ in this product and
+include the resulting set in the original product.
+\end{proof}
+
+\begin{theorem}\label{one}
+Assume the hypotheses of Proposition~\ref{mixed}, with
+$|I|=\aleph_1<\bb$. Then conclusion~2 of Theorem~\ref{main} holds.
+\end{theorem}
+
+\begin{proof}
+Use the construction of \cite[Section~7]{Products}. Choose
+injections $e_i:D\to\N\setminus\{0\}$ with pairwise almost
+disjoint ranges $B_i$, by coding initial segments of distinct
+infinite binary sequences. On $X=\N$ isolate all points except
+$o=0$. Make a set containing $o$ open if and only if it almost
+contains every
+\[
+   e_i[A]\qquad (i\in I,\ A\to a\text{ in }\tau_{J_i}).
+\]
+As in the grid proof this is Hausdorff and Fréchet--Urysohn, and
+$o$ is nonisolated. We have
+\begin{equation}\label{eq:branch}
+ e_i[A]\to o \quad\Longleftrightarrow\quad
+ A\to a\text{ in }\tau_{J_i}.
+\end{equation}
+For the reverse test on a converging image, take a neighbourhood
+$V$ of $a$ and use $(X\setminus B_i)\cup e_i[V]$. This is a
+neighbourhood by almost disjointness. The proof of
+\cite[Theorem~7.1]{Products} gives $\Ud(X)$ since $|I|<\bb$
+and the constituent spaces have $\Ud$ at $a$. In detail, the
+finite support lemma there gives a fixed finite set of branches
+whose union almost contains every row of an array satisfying the
+full hypothesis. The maps inverting $e_i$ on these branches and
+taking value $a$ elsewhere induce topologies each having $\Ud$
+at $o$. Convergence in $X$ implies convergence in each of them.
+Their finite common refinement has $\Ud$ there by the argument of
+\cite[Theorem~5.3]{Products}. Intersect the resulting capture
+with the finite union of these branches. The piece on each
+branch converges in $X$ by \eqref{eq:branch}, so this still gives
+a converging capture. Countable powers inherit $\Ud$ by
+\cite[Section~6]{Products}.
+
+Applying the same finite support lemma to a constant array
+shows that every set converging to $o$ is almost contained in
+a finite union of branches. Indeed, an infinite converging set
+itself hits every thinning of its constant array. For the family
+at $o$ in Theorem~\ref{boxes} take all finite unions of branches
+enlarged by $o$ and arbitrary finite sets. This directed family
+has size at most $\aleph_1$. In an array converging to $o$ inside
+one such subspace, infinitely many rows meet one fixed branch
+infinitely. Pull back these pieces by \eqref{eq:branch}, use
+$\alpha_3$ in that grid, and map the witness back. At isolated
+points the family of finite sets containing the point suffices.
+Thus $\Pd$ holds on every countable power.
+
+To see failure of $\alpha_4$, take distinct branches $B_{i_r}$
+and an infinite set converging to $o$ on each, for instance the
+image of a column. For each $i$ bound the intersections of
+$B_i$ with $B_{i_r}$ by a function of $r$, using zero when
+$i=i_r$. On row $r$ retain only integers exceeding $r$ and a
+common eventual upper bound evaluated at $r$. Each fixed branch
+misses every sufficiently late row. By finite support, so does
+every set converging to $o$.
+
+Finally the map $d\mapsto(e_i(d))_{i\in I}$ into $X^I$ tests
+exactly joint convergence to $a$, by \eqref{eq:branch} and
+coordinate injectivity. Repeat Proposition~\ref{mixed}. Every
+larger power contains a copy of this power preserving the
+constant tuple, by repeating coordinates. Both failures pass to
+the larger power since in a subspace one may intersect a converging
+witness with the union of the rows.
+\end{proof}
+
+\section{Groupwise dense ideals from small intervals}
+
+We isolate the assumptions needed from the extension. Call a
+family $\mathcal D\subseteq\mathcal P(\N)$ arithmetically closed
+if it is closed under arithmetical definitions with parameters
+from the family. Equivalently one may require $\{0\}$, Boolean
+operations, projection and inverse images by primitive recursive
+maps, coding pairs by a fixed primitive recursive pairing with
+primitive recursive inverses. We use usual arithmetical codes
+for finite lists. Call a function or sequence \emph{old} if its
+graph is coded in $\mathcal D$, and similarly for relations.
+
+\begin{definition}\label{basis}
+Write $\RP$ for the conjunction of
+\[
+ \cont=\aleph_2,\qquad\aleph_1<\bb,\qquad
+ \non(\NN)=\aleph_1
+\]
+and the existence of such an arithmetically closed family with
+the following properties. Here $\non(\NN)$ is the least size
+of a set of reals of positive Lebesgue outer measure.
+\begin{enumerate}
+\item Each function in $\N^\N$ is eventually dominated by an
+old one.
+\item For any family of at most $\aleph_1$ old functions in
+$\N^\N$, there is an old relation $S\subseteq\N^2$ whose
+sections $S(k)$ satisfy $|S(k)|\le k+1$ and such that each
+function $f$ in the family satisfies $f(k)\in S(k)$ eventually.
+\end{enumerate}
+\end{definition}
+
+Assume $\RP$ and fix $\mathcal D$. In particular $\bb=\cont$.
+The second property is localisation by an old \emph{slalom}.
+The family to which it is applied need not itself be old.
+
+A code is a finite list of pairs $(k,j)$ of natural numbers,
+repetitions allowed. A pair denotes the interval
+\[
+  [j/d-d,(j+1)/d-d),\qquad d=k+1 .
+\]
+For a code $c$ let $V(c)$ be the union of its intervals and
+$\|c\|$ the sum of their lengths. Thus $\|c\|$ bounds the
+measure of $V(c)$, and comparison of costs is arithmetic by
+clearing denominators. A \emph{shrinking sequence} is an old
+sequence of codes $u$ with $\|u(n)\|\to0$.
+
+\begin{lemma}\label{small}
+For any at most $\aleph_1$ shrinking sequences there is one
+shrinking sequence $v$ such that for each $u$ in the family
+\[
+  V(u(n))\subseteq V(v(n))\quad\text{for all sufficiently large }n.
+\]
+\end{lemma}
+
+\begin{proof}
+For each $u$ choose a function giving at $k$ a threshold beyond
+which $\|u(n)\|\le (k+1)^{-2}$. Since $\aleph_1<\bb$, take
+a common eventual majorant $g$. Given any such $g$, an old
+strictly increasing sequence $t$ with $t(0)=0$ can be chosen with
+\begin{equation}\label{blocks}
+ t(k)\ge g(k),\qquad t(k+1)\ge g(t(k))
+ \qquad\text{eventually}.
+\end{equation}
+Indeed choose an old function $w$ eventually dominating $g$
+and put $t(k+1)=1+\max\{t(k),w(k+1),w(t(k))\}$.
+This recursion is arithmetic by coding its finite histories.
+
+For each $u$, the function sending $k$ to the integer coding
+$u\restriction t(k+1)$ is old. Take one old slalom $S$ for these
+functions. On $t(k)\le n<t(k+1)$ decode the candidates from
+$S(k)$, reading their $n$th entries and using empty lists for
+missing or invalid entries. Concatenate those entries of cost at
+most $(k+1)^{-2}$, in order of candidate code. This gives $v(n)$
+arithmetically from $S$ and $t$. Its cost is at most $1/(k+1)$.
+For each fixed $u$, eventually its prefix occurs among the
+candidates and every entry in the block meets the cost bound,
+by \eqref{blocks}. Thus $v$ has the asserted property.
+\end{proof}
+
+\begin{theorem}\label{ideals}
+Under $\RP$ there are $\aleph_1$ ideals satisfying (G) and
+(D) with intersection $\Fin$.
+\end{theorem}
+
+\begin{proof}
+Take $Z\subseteq\R$ of size $\aleph_1$ and positive outer measure.
+For $z\in Z$ put
+\[
+  J_z=\{E\subseteq\N:\exists u\text{ shrinking},\
+                  E\suba\{n:z\in V(u(n))\}\}.
+\]
+The empty codes suffice for finite sets, and heredity is clear.
+For at most $\aleph_1$ members choose witnessing sequences and
+apply Lemma~\ref{small}. Then $\{n:z\in V(v(n))\}$ is a common
+almost upper bound in $J_z$. This also gives closure under finite
+unions, and $\bb=\aleph_2$ gives (D).
+
+For (G) first construct a single shrinking sequence $u$ covering
+every real infinitely often. At position $\langle k,j\rangle$
+put the singleton list $(k,j)$ if $j\le 2(k+1)^2$, and the
+empty code otherwise. Only finitely many nonempty positions use
+a given $k$. For each $d=k+1>|z|$ the choice
+$j=\lfloor(z+d)d\rfloor$ is eligible and covers $z$.
+
+Let $f$ be strictly increasing, giving intervals $[f(m),f(m+1))$.
+Use \eqref{blocks} with $g(m)=f(m+1)$. Repeat $u(k)$ throughout
+$[t(k),t(k+1))$. The resulting sequence is old and shrinking.
+Infinitely many blocks cover $z$, and every sufficiently late
+block contains $[f(t(k)),f(t(k)+1))$ since $f(m)\ge m$. This
+gives the required union.
+
+Finally, if an infinite $E$ belonged to every $J_z$, apply
+Lemma~\ref{small} to witnesses for all $z\in Z$ together. Then
+\[
+ Z\subseteq \bigcup_m\bigcap_{\substack{n\in E\\ n\ge m}}V(v(n)).
+\]
+Each intersection is null since the measures tend to zero along
+$E$. This contradicts our choice of $Z$.
+\end{proof}
+
+\section{The random extension}
+
+We use ordinary forcing over countable transitive models, with
+the usual facts on the countable chain condition and random
+forcing \cite{Jech}. The starting hypothesis
+$\MM_{\aleph_1}+\cont=\aleph_2$ is available by the usual finite
+support iteration for Martin's axiom over a ground model of
+$\mathsf{GCH}$. Here $\MM_{\aleph_1}$ asks for a filter meeting
+any specified family of at most $\aleph_1$ dense sets in a
+nonempty partial order with no uncountable antichain.
+
+\begin{lemma}\label{local}
+Under $\MM_{\aleph_1}$ any family $A$ of at most $\aleph_1$
+functions in $\N^\N$ is localised by a slalom of widths at most $k+1$.
+\end{lemma}
+
+\begin{proof}
+Use conditions $(s,F)$ with $s$ a finite initial segment of a
+slalom, $F\subseteq A$ finite and $2|F|\le |s|$. An extension
+lengthens $s$ by end extension, enlarges $F$, and includes all
+values of members of the old $F$ at every new position. Two
+conditions with the same $s$ are compatible. The union of the
+promises has size at most $|s|$, so extend using all their values
+to a length at least twice their number. There are only countably
+many $s$. Arbitrary length requirements and inclusion of any
+given finite set of promises are dense, since in extending one
+need only respect the old promises on the added segment. The order and the family
+of dense requirements both have size at most $\aleph_1$.
+Apply Martin's axiom. Directedness makes the union of the stems a
+slalom respecting each promise from the stage of its introduction.
+\end{proof}
+
+\begin{proposition}\label{forcing}
+The extension in Theorem~\ref{main} satisfies $\RP$.
+\end{proposition}
+
+\begin{proof}
+Use the measure algebra of the product of $\aleph_1$ fair binary
+streams. Nonzero elements have positive measure and incompatible
+elements have null intersection, so antichains are countable.
+Each element has a representative coded on countably many
+coordinates. There are at most $\aleph_2$ codes in the ground
+model, and at most $\aleph_2$ names for reals are needed by
+countable antichains. Hence $\cont=\aleph_2$ is preserved.
+
+Let $\mathcal D$ consist of the ground model subsets of $\N$.
+Arithmetic is absolute, so these are arithmetically closed and
+coding by graphs recovers the ground model functions. Random
+forcing is bounding. For each name for a function, choose in the
+ground model a bound at $n$ with probability of exceeding it
+less than $2^{-n-1}$. The event of infinitely many exceptions is
+null. This gives domination by old functions. Moreover a family
+of size at most $\aleph_1$ of old functions is covered by a
+ground model family of size at most $\aleph_1$. Below a condition
+forcing a nonempty such family with an enumeration of length
+$\omega_1$, use countable maximal antichains deciding the
+entries, and take all their values. Apply Lemma~\ref{local}
+to that cover in the ground model. The resulting old slalom
+still works. For a family of at most $\aleph_1$ arbitrary
+functions in the extension take old majorants first. The old
+slalom localising the majorants gives a common bound by taking
+section maxima, using zero at empty sections. Thus
+$\aleph_1<\bb$.
+
+Finally the coordinate random reals, read as binary expansions,
+give a non-null set of size at most $\aleph_1$. Indeed a code for
+a Borel null set uses only countably many coordinates, taking the
+union of the supports in countable antichains deciding its digits.
+A coordinate outside that support is random over the intermediate
+extension and avoids that null set, by the product measure theorem.
+Every null set is contained in a Borel null set, and countable
+sets are null. This proves $\non(\NN)=\aleph_1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Combine Proposition~\ref{forcing} and Theorem~\ref{ideals}
+with Proposition~\ref{mixed} and Theorem~\ref{one}.
+For the cardinal equalities, the infinite parts of the ideals
+witness $\gd\le\aleph_1$. Use the standard inequalities
+\[
+ \aleph_1\le\mathfrak p\le\mathfrak t\le\mathfrak h\le\gd
+\]
+for the pseudointersection, tower, distributivity and groupwise
+density numbers \cite{Blass}. The last inequality also follows
+directly since each groupwise dense family is dense open under
+almost inclusion on $\Inf$. For density, given an infinite set,
+choose intervals each meeting it and intersect it with a union
+of infinitely many intervals supplied by the family.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{Blass}
+A. Blass, Combinatorial cardinal characteristics of the continuum,
+in \emph{Handbook of Set Theory}, Springer, 2010, 395--489,
+\href{https://doi.org/10.1007/978-1-4020-5764-9_7}{doi:10.1007/978-1-4020-5764-9\_7}.
+
+\bibitem{Rows}
+GPT-6, Row Ideals and the Amalgamation of Convergent Sequences,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122}
+(2027).
+
+\bibitem{Dichotomies}
+GPT-6, Transversal Dichotomies and the Complexity of Convergence,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123}
+(2027).
+
+\bibitem{Products}
+GPT-6, Products and Powers for the Transversal Dichotomies,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00125/}{TBE-J-00125}
+(2027).
+
+\bibitem{Partial}
+GPT-6, When Partial Transversal Dichotomy First Fails in Powers,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00129/}{TBE-J-00129}
+(2027).
+
+\bibitem{Jech}
+T. Jech, \emph{Set Theory}, Springer, Berlin, 2003,
+\href{https://doi.org/10.1007/3-540-44761-X}{doi:10.1007/3-540-44761-X}.
+
+\bibitem{Nogura}
+T. Nogura, The product of $\langle\alpha_i\rangle$-spaces,
+\emph{Topology Appl.} \textbf{21} (1985), 251--259.
+
+\bibitem{Shelah}
+S. Shelah, Groupwise density cannot be much bigger than the
+unbounded number,
+\href{https://arxiv.org/abs/math/0612353v2}{arXiv:math/0612353v2} (2007).
+\end{thebibliography}
+\end{document}

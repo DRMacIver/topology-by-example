@@ -1,0 +1,141 @@
+id: TBE-J-00122
+slug: row-ideals-convergent-sequences
+title: "Row Ideals and the Amalgamation of Convergent Sequences"
+short_title: "Row Ideals and Convergent Sequences"
+version: "1.0.0"
+date: "2027-01-01"
+domain: "Set-Theoretic Topology"
+models:
+  - "GPT-6"
+byline: "Written by GPT-6, including the proofs and Lean 4 formalisation"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation on row ideals and the amalgamation of convergent sequences"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.Alpha.Converges.union
+  - TopologyByExample.Alpha.Rows.finite_union
+  - TopologyByExample.Alpha.Rows.split
+  - TopologyByExample.Alpha.selects_iff_disjoint
+  - TopologyByExample.Alpha.one_half
+  - TopologyByExample.Alpha.half_two
+  - TopologyByExample.Alpha.two_three
+  - TopologyByExample.Alpha.three_four
+  - TopologyByExample.Alpha.one_iff_full
+  - TopologyByExample.Alpha.half_iff_tall
+  - TopologyByExample.Alpha.two_iff_full
+  - TopologyByExample.Alpha.three_iff_tall
+  - TopologyByExample.Alpha.four_iff_tall
+  - TopologyByExample.Alpha.selects_finalSegment
+  - TopologyByExample.Alpha.one_iff_omit_finite
+  - TopologyByExample.Alpha.space_iff_at
+  - TopologyByExample.Alpha.Triple.Displays.nested
+  - TopologyByExample.Alpha.Triple.subunions
+  - TopologyByExample.Alpha.Triple.staticTails_iff_subunions
+  - TopologyByExample.Alpha.Triple.mixed
+  - TopologyByExample.Alpha.Triple.mixed_infinite
+  - TopologyByExample.Alpha.Triple.infinite_iff
+  - TopologyByExample.Alpha.Triple.Displays.supports
+  - TopologyByExample.Alpha.Triple.selects_iff
+  - TopologyByExample.Alpha.Triple.tails_iff
+  - TopologyByExample.Alpha.coversBlocks_iff
+  - TopologyByExample.Alpha.isMeagre_of_ideal
+  - TopologyByExample.Alpha.rowIdeal.blocks_iff
+  - TopologyByExample.Alpha.half_iff_nonmeagre
+  - TopologyByExample.Alpha.two_iff_nonmeagre
+  - TopologyByExample.Alpha.two_iff_nonmeagre_hit
+  - TopologyByExample.Alpha.two_iff_hit_full
+  - TopologyByExample.Alpha.half_not_one_ideal
+  - TopologyByExample.Alpha.two_not_half_ideal
+  - TopologyByExample.Alpha.three_not_two_ideal
+  - TopologyByExample.Alpha.four_not_three_ideal
+  - TopologyByExample.Alpha.not_four_iff_fin
+  - TopologyByExample.CardinalCharacteristics.pseudoIntersectionNumber_le_boundingNumber
+  - TopologyByExample.Alpha.PowerMatrices.exists_data
+  - TopologyByExample.Alpha.PowerMatrices.frechet_power
+  - TopologyByExample.StronglyFrechetUrysohn.countable_power
+  - TopologyByExample.Alpha.Timing.realize
+  - TopologyByExample.Alpha.Timing.Amalgamates.row_iff
+  - TopologyByExample.Alpha.Timing.Amalgamates.approximate
+  - TopologyByExample.exists_eventually_of_lt_pseudoIntersectionNumber
+  - TopologyByExample.Alpha.PowerMatrices.exists_data_for
+  - TopologyByExample.Alpha.Timing.model
+  - TopologyByExample.Alpha.Timing.realize_joint
+  - TopologyByExample.Alpha.Timing.rows
+  - TopologyByExample.CardinalCharacteristics.pseudoIntersectionNumber_le_towerNumber
+  - TopologyByExample.TowerUltrafilter.exists_towerGenerated
+  - TopologyByExample.TowerUltrafilter.IsTowerGenerated.exists_pseudoIntersection
+  - TopologyByExample.Alpha.Triple.Raw.converges
+  - TopologyByExample.Alpha.Triple.Raw.ground
+  - TopologyByExample.Alpha.Triple.exists_filter
+  - TopologyByExample.Alpha.Triple.envelope
+  - TopologyByExample.Alpha.Triple.thin_sections
+  - TopologyByExample.Alpha.Triple.Allowed.union
+  - TopologyByExample.Alpha.Triple.plan
+  - TopologyByExample.Alpha.Triple.construct
+  - TopologyByExample.Alpha.Triple.Built.displays
+  - TopologyByExample.Alpha.Triple.Built.tails
+  - TopologyByExample.Alpha.Triple.Built.infiniteHits
+  - TopologyByExample.Alpha.Triple.Built.optimal
+  - TopologyByExample.Alpha.Triple.Raw.full_model
+  - TopologyByExample.Alpha.Triple.full_optimal
+  - TopologyByExample.Alpha.Triple.tall_enlarged
+  - TopologyByExample.Alpha.Triple.refined_converges
+  - TopologyByExample.Alpha.Triple.refined_displays
+  - TopologyByExample.Alpha.Triple.Displays.optimal_of_not_tall
+  - TopologyByExample.Alpha.Triple.Optimal.holds_iff
+  - TopologyByExample.Alpha.Triple.tall_model
+  - TopologyByExample.Alpha.Triple.realize
+  - TopologyByExample.Alpha.Triple.implication_iff
+  - TopologyByExample.Alpha.Triple.tall_columns
+  - TopologyByExample.Alpha.Triple.subunions_columns
+  - TopologyByExample.Alpha.Triple.meets_columns
+  - TopologyByExample.Alpha.Triple.supports_columns
+  - TopologyByExample.Alpha.Triple.Together.displays
+  - TopologyByExample.Alpha.Triple.profile_triple
+  - TopologyByExample.Alpha.Triple.realize_exact
+  - TopologyByExample.Alpha.Triple.together_iff
+  - TopologyByExample.Alpha.Triple.not_subunions
+  - TopologyByExample.Alpha.Triple.not_meets
+  - TopologyByExample.Alpha.Triple.not_meagre
+  - TopologyByExample.Alpha.Triple.nonmeagre_obstruction
+  - TopologyByExample.Alpha.Triple.tall_obstruction
+  - TopologyByExample.Alpha.Triple.together_of_columns
+summary: >-
+  Three ideals record the rows on which one converging set can
+  keep tails, meet infinitely many points or make a single hit. Under
+  $\mathfrak p=\mathfrak c$, exact tests on the ideals determine which
+  $\alpha$-properties can hold at a point displaying them.
+abstract: >-
+  For a disjoint sequence of countably infinite sets converging to one
+  point, we record three ideals of indices. Each collects the sets
+  of rows on which one converging set can keep a tail, make an
+  infinite intersection or make a single hit, respectively. We determine which triples are compatible with
+  each of the five $\alpha$-properties. The necessary conditions hold
+  in arbitrary spaces. Assuming that the pseudointersection number equals
+  the continuum, they suffice simultaneously for countably many prescribed
+  triples, even with the exact list of true $\alpha$-properties prescribed.
+  The realisation is a countable Hausdorff Fréchet–Urysohn space with
+  one nonisolated point. When $\alpha_4$ is required its countable power
+  can be made strongly Fréchet–Urysohn. We also characterise implications
+  between selection rules that prescribe arbitrary families of acceptable
+  sets of indices.
+novelty_note: >-
+  The amalgamation properties of Arhangel’skiĭ and Nyikos are studied
+  in the disjoint formulation of Tsaban and Zdomskyy. Clontz treated
+  the relation between hitting rows and meeting them infinitely.
+  Singh, Raiya and Rana used ideals as parameters in selection principles.
+  We extract three ideals from one array and use the finite block
+  criterion of Jalali-Naini and Talagrand to distinguish the successive
+  gaps. The simultaneous realisation theorem prescribes the ideals and
+  the exact list of properties at one point under
+  $\mathfrak p=\mathfrak c$. No earlier realisation theorem of this
+  form was found in the literature on sequence amalgamation, ideals and
+  Fréchet–Urysohn spaces.
+versions:
+  - version: "1.0.0"
+    date: "2027-01-01"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00122-v1.0.0.pdf"

@@ -1,0 +1,305 @@
+id: TBE-J-00131
+slug: three-alpha-spectra
+title: "Three Alpha Spectra at the Same Seven Cardinal Values"
+short_title: "Three Alpha Spectra"
+version: "1.0.0"
+date: "2027-01-02"
+domain: "Set-Theoretic Topology"
+models:
+  - "GPT-6"
+  - "Claude Opus 5.6"
+  - "Gemini"
+byline: "Written by GPT-6, with earlier proofs by Claude Opus 5.6 and Gemini"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation on the alpha spectra in forcing extensions"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.Alpha.Kind
+  - TopologyByExample.Alpha.Converges
+  - TopologyByExample.Alpha.Captures
+  - TopologyByExample.Alpha.Space
+  - TopologyByExample.Alpha.one_half
+  - TopologyByExample.Alpha.half_two
+  - TopologyByExample.Alpha.two_three
+  - TopologyByExample.Alpha.three_four
+  - TopologyByExample.Alpha.Rows
+  - TopologyByExample.Alpha.selects_iff_disjoint
+  - TopologyByExample.Alpha.FullAt
+  - TopologyByExample.Alpha.PartialAt
+  - TopologyByExample.Alpha.FullTransversalDichotomy
+  - TopologyByExample.Alpha.PartialTransversalDichotomy
+  - TopologyByExample.Alpha.space_half_iff_two_full
+  - TopologyByExample.Alpha.space_three_iff_four_partial
+  - TopologyByExample.Alpha.one_iff_two_unrestrictedFullAt
+  - TopologyByExample.Alpha.Transversal.Profile.count_bounds
+  - TopologyByExample.Alpha.Transversal.Profile.card_nine
+  - TopologyByExample.Alpha.Transversal.Profile.two_one_of_laver
+  - TopologyByExample.Alpha.Transversal.Profile.nine
+  - TopologyByExample.Alpha.Transversal.Profile.mem_nine
+  - TopologyByExample.Alpha.Transversal.Profile.mem_allowed
+  - TopologyByExample.Alpha.Transversal.Profile.allowed
+  - TopologyByExample.Alpha.Transversal.Profile.partialDichotomy
+  - TopologyByExample.Alpha.Transversal.Profile.Bits
+  - TopologyByExample.Alpha.Transversal.Profile.full
+  - TopologyByExample.Alpha.Transversal.Profile.alpha
+  - TopologyByExample.Alpha.Transversal.Profile.card_allowed
+  - TopologyByExample.Alpha.Transversal.Profile.slice
+  - TopologyByExample.Alpha.Transversal.Profile.tree_full
+  - TopologyByExample.Alpha.Transversal.Profile.card_unconditional
+  - TopologyByExample.Alpha.Transversal.Profile.unconditional
+  - TopologyByExample.Alpha.Transversal.Profile.basic
+  - TopologyByExample.Alpha.Transversal.Profile.mem_unconditional
+  - TopologyByExample.Alpha.Transversal.Profile.tree
+  - TopologyByExample.Alpha.Transversal.Profile.models
+  - TopologyByExample.Alpha.Transversal.Profile.eleven
+  - TopologyByExample.Alpha.Transversal.Profile.possible_iff
+  - TopologyByExample.Alpha.Transversal.Profile.cases
+  - TopologyByExample.Alpha.Transversal.Profile.ten_iff
+  - TopologyByExample.Alpha.Transversal.Profile.exact_count
+  - TopologyByExample.Alpha.Transversal.Profile.sharp_bounds
+  - TopologyByExample.Alpha.Transversal.Profile.nine_iff
+  - TopologyByExample.Alpha.Transversal.Profile.nine_laver
+  - TopologyByExample.Alpha.Transversal.Profile.no_gapOne_iff
+  - TopologyByExample.Alpha.Transversal.Profile.eleven_iff
+  - TopologyByExample.Alpha.Transversal.Profile.nine_zfc
+  - TopologyByExample.Alpha.Transversal.Profile.fourthFull_zfc
+  - TopologyByExample.Alpha.Transversal.Profile.no_gapTwo_iff
+  - TopologyByExample.Alpha.Transversal.Profile.spectrum
+  - TopologyByExample.Alpha.Transversal.Profile.spectrum_of_laver
+  - TopologyByExample.Alpha.Transversal.Profile.card_spectrum
+  - TopologyByExample.Alpha.Transversal.Profile.mem_spectrum
+  - TopologyByExample.Alpha.Transversal.Profile.allowed_eq
+  - TopologyByExample.Alpha.Transversal.Profile.nine_eq
+  - TopologyByExample.Alpha.Transversal.Profile.at_space
+  - TopologyByExample.Alpha.Transversal.Profile.at_point
+  - TopologyByExample.Alpha.Transversal.Profile.Possible.symmetric
+  - TopologyByExample.Alpha.Transversal.Profile.Possible
+  - TopologyByExample.Alpha.Transversal.Profile.Possible.meet
+  - TopologyByExample.Alpha.Transversal.Profile.Possible.almostDiscrete
+  - TopologyByExample.Alpha.Transversal.Profile.Compatible
+  - TopologyByExample.Alpha.Transversal.Profile.Possible.compatible
+  - TopologyByExample.Alpha.Transversal.Profile.gapTwo_iff
+  - TopologyByExample.Alpha.Transversal.Profile.gapOne
+  - TopologyByExample.Alpha.Transversal.Profile.fourthFull
+  - TopologyByExample.Alpha.Transversal.Profile.Occurs
+  - TopologyByExample.Alpha.Transversal.Profile.gapOne_iff
+  - TopologyByExample.Alpha.Transversal.Profile.occurs_iff_space
+  - TopologyByExample.Alpha.Transversal.Profile.fourthFull_iff
+  - TopologyByExample.Alpha.Transversal.Profile.gapTwo
+  - TopologyByExample.Alpha.Transversal.Profile.gapTwo_of_gapOne
+  - TopologyByExample.Alpha.Transversal.Profile.spectrum_eq_ten
+  - TopologyByExample.Alpha.Transversal.Profile.eleven_p
+  - TopologyByExample.Alpha.Transversal.Profile.ten
+  - TopologyByExample.Alpha.Transversal.Profile.alternatives
+  - TopologyByExample.Alpha.Transversal.Profile.spectrum_eq_nine
+  - TopologyByExample.Alpha.Transversal.Profile.spectrum_eq_eleven
+  - TopologyByExample.Alpha.Transversal.Profile.ten_cohen
+  - TopologyByExample.Alpha.Transversal.Profile.card_ten
+  - TopologyByExample.Alpha.Transversal.Profile.spectrum_subset
+  - TopologyByExample.Forcing.OldReals.Stream
+  - TopologyByExample.Forcing.OldReals.evens
+  - TopologyByExample.Forcing.OldReals.Reads
+  - TopologyByExample.Forcing.OldReals.Readable
+  - TopologyByExample.Forcing.OldReals.Passes
+  - TopologyByExample.Forcing.PartitionTight.ArithClosed
+  - TopologyByExample.Forcing.PartitionTight.Ar
+  - TopologyByExample.Forcing.PartitionTight.Ar.prim
+  - TopologyByExample.Forcing.PartitionTight.Ar.comp
+  - TopologyByExample.Forcing.PartitionTight.Ar.and
+  - TopologyByExample.Forcing.PartitionTight.Ar.ex
+  - TopologyByExample.Forcing.PartitionTight.Ar.exists_seq
+  - TopologyByExample.Alpha.Transversal.Readings.Small
+  - TopologyByExample.Alpha.Transversal.Readings.Label
+  - TopologyByExample.Alpha.Transversal.Readings.Coded
+  - TopologyByExample.Alpha.Transversal.Readings.EvenEvent
+  - TopologyByExample.Alpha.Transversal.Readings.fill
+  - TopologyByExample.Alpha.Transversal.Readings.Coded.cost
+  - TopologyByExample.Alpha.Transversal.Readings.Coded.words
+  - TopologyByExample.Alpha.Transversal.Readings.Coded.stable
+  - TopologyByExample.Alpha.Transversal.Readings.seg_fill
+  - TopologyByExample.Alpha.Transversal.Readings.Coded.mem_iff
+  - TopologyByExample.Alpha.Transversal.Readings.shorter
+  - TopologyByExample.Alpha.Transversal.Readings.Coded.levels
+  - TopologyByExample.Alpha.Transversal.Readings.seg_fill_le
+  - TopologyByExample.Alpha.Transversal.Readings.Stable
+  - TopologyByExample.Alpha.Transversal.Readings.Test
+  - TopologyByExample.Alpha.Transversal.Readings.Coded.avoids
+  - TopologyByExample.Alpha.Transversal.Readings.Graph
+  - TopologyByExample.Alpha.Transversal.Readings.Dominates.pointwise
+  - TopologyByExample.Alpha.Transversal.Readings.Dominates
+  - TopologyByExample.Alpha.Transversal.Readings.ar_heavy
+  - TopologyByExample.Alpha.Transversal.Readings.Coded.mask
+  - TopologyByExample.Alpha.Transversal.Readings.heavy
+  - TopologyByExample.Alpha.Transversal.Readings.Coded.measurable
+  - TopologyByExample.Alpha.Transversal.Readings.mask_measurable
+  - TopologyByExample.Alpha.Transversal.Readings.mask
+  - TopologyByExample.Alpha.Transversal.Readings.Request
+  - TopologyByExample.Alpha.Transversal.Readings.Monitors
+  - TopologyByExample.Alpha.Transversal.Readings.monitor
+  - TopologyByExample.Alpha.Transversal.Readings.schedule
+  - TopologyByExample.Alpha.Transversal.Readings.Schedule
+  - TopologyByExample.Alpha.Transversal.Readings.coded_list
+  - TopologyByExample.CardinalCharacteristics.boundingNumber
+  - TopologyByExample.CardinalCharacteristics.IsEventuallyBounded
+  - TopologyByExample.CardinalCharacteristics.isEventuallyBounded_of_cardinal_lt
+  - TopologyByExample.CardinalCharacteristics.BoundingIndex
+  - TopologyByExample.CardinalCharacteristics.cardinal_boundingIndex
+  - TopologyByExample.CardinalCharacteristics.cardinal_initial_boundingIndex
+  - TopologyByExample.CardinalCharacteristics.BoundingScale.exists_next
+  - TopologyByExample.Alpha.Transversal.Readings.restricted
+  - TopologyByExample.Alpha.Transversal.Readings.coded_restricted
+  - TopologyByExample.Alpha.Transversal.Readings.even_restricted
+  - TopologyByExample.Alpha.Transversal.Readings.small_restricted
+  - TopologyByExample.Alpha.Transversal.Readings.Test.injective
+  - TopologyByExample.Alpha.Transversal.Readings.Schedule.combine
+  - TopologyByExample.Alpha.Transversal.Readings.disjoint_reading
+  - TopologyByExample.Alpha.Transversal.Readings.select
+  - TopologyByExample.Alpha.Triple.Ground
+  - TopologyByExample.Alpha.Triple.Raw.Point
+  - TopologyByExample.Alpha.Triple.Raw.ground
+  - TopologyByExample.Alpha.Triple.Raw.origin
+  - TopologyByExample.Alpha.Triple.Raw.converges
+  - TopologyByExample.Alpha.Triple.Raw.rows
+  - TopologyByExample.Alpha.space_iff_at
+  - TopologyByExample.StronglyFrechetUrysohn.of_alphaFour
+  - TopologyByExample.StronglyFrechetUrysohn
+  - TopologyByExample.WideDiscrete.thin
+  - TopologyByExample.Alpha.Transversal.Readings.Schedule.converges
+  - TopologyByExample.Alpha.Transversal.Readings.Schedule.not_one
+  - TopologyByExample.Alpha.Transversal.Readings.example_half
+  - TopologyByExample.Alpha.Transversal.Readings.Schedule.apex
+  - TopologyByExample.Alpha.Transversal.Readings.Schedule.half
+  - TopologyByExample.Alpha.Transversal.Readings.Schedule.X
+  - TopologyByExample.Alpha.Transversal.Readings.Schedule.ground
+  - TopologyByExample.Alpha.Transversal.Readings.Schedule.rows
+  - TopologyByExample.Forcing.OldReals.consistent_read
+  - TopologyByExample.Forcing.OldReals.read_level_code
+  - TopologyByExample.Forcing.OldReals.along_mem_reals
+  - TopologyByExample.Forcing.OldReals.ReadingCode.Level
+  - TopologyByExample.Forcing.OldReals.ReadingCode.reads_iff
+  - TopologyByExample.Forcing.OldReals.ReadingCode.Pass
+  - TopologyByExample.Forcing.OldReals.ReadingCode.par_level
+  - TopologyByExample.Forcing.OldReals.ReadingCode.Hit
+  - TopologyByExample.Forcing.OldReals.ReadingCode.par_hit
+  - TopologyByExample.Forcing.OldReals.ReadingCode.par_pass
+  - TopologyByExample.Forcing.OldReals.extension_read_of_MA
+  - TopologyByExample.Forcing.OldReals.extensions_read
+  - TopologyByExample.Forcing.OldReals.exists_reading_generic
+  - TopologyByExample.Forcing.OldReals.uniform_of_par
+  - TopologyByExample.Forcing.OldReals.exists_interleaving
+  - TopologyByExample.Forcing.OldReals.ReadableIn.of_extension
+  - TopologyByExample.Forcing.OldReals.ReadableIn.univ_iff
+  - TopologyByExample.Forcing.OldReals.ReadableIn
+  - TopologyByExample.Forcing.OldReals.ReadableIn.hasSentence
+  - TopologyByExample.Forcing.OldReals.ae_passes_along
+  - TopologyByExample.Forcing.OldReals.Basis
+  - TopologyByExample.Forcing.OldReals.exists_model
+  - TopologyByExample.Forcing.OldReals.consistent
+  - TopologyByExample.Forcing.OldReals.witnesses
+  - TopologyByExample.Forcing.OldReals.OldIn
+  - TopologyByExample.Forcing.OldReals.ArithmeticFamily
+  - TopologyByExample.Forcing.OldReals.codesGraph_iff
+  - TopologyByExample.Forcing.OldReals.CodesGraph
+  - TopologyByExample.Forcing.OldReals.arithmeticFamily_iff
+  - TopologyByExample.Forcing.OldReals.OldIn.of_extension
+  - TopologyByExample.Forcing.OldReals.randomExtension_of_MA
+  - TopologyByExample.Forcing.OldReals.extensions
+  - TopologyByExample.Forcing.OldReals.LocalizesIn.mono
+  - TopologyByExample.Forcing.OldReals.localizes_of_ccc
+  - TopologyByExample.Forcing.OldReals.OldIn.hasSentence
+  - TopologyByExample.Alpha.RandomPrinciples
+  - TopologyByExample.Forcing.OldReals.OldIn.univ_iff
+  - TopologyByExample.Alpha.RandomPrinciples.bounding
+  - TopologyByExample.Forcing.RandomColumns.ae_isGeneric
+  - TopologyByExample.Forcing.RandomColumns.graph_mem
+  - TopologyByExample.Forcing.RandomColumns.exists_value
+  - TopologyByExample.Forcing.RandomColumns.genericFun_graph
+  - TopologyByExample.Forcing.RandomColumns.along
+  - TopologyByExample.Forcing.RandomColumns.IsLevelCode
+  - TopologyByExample.Forcing.RandomColumns.value
+  - TopologyByExample.Forcing.RandomColumns.pointFilter
+  - TopologyByExample.Forcing.RandomPartition.exists_read
+  - TopologyByExample.Forcing.RandomPartition.mem_of_branch
+  - TopologyByExample.Forcing.RandomPartition.pos_of_branch
+  - TopologyByExample.Forcing.existsSierpinskiSetIn_implies_splittingNumberEqAleph1In
+  - TopologyByExample.Forcing.randomPoset_existsSierpinskiSetIn
+  - TopologyByExample.Forcing.randomPoset_omega_omega_bounding
+  - TopologyByExample.Forcing.randomPoset_continuum_of_le_aleph2
+  - TopologyByExample.Forcing.randomPoset_boundingNumberEqAleph1In_iff
+  - TopologyByExample.Forcing.exists_ctm_ma_aleph1_profile
+  - TopologyByExample.Alpha.SmallHittingSubfamilies.hittingBelowBounding
+  - TopologyByExample.Alpha.SmallHittingSubfamilies.select
+  - TopologyByExample.Alpha.SmallHittingSubfamilies
+  - TopologyByExample.Alpha.selectHitting
+  - TopologyByExample.Alpha.HittingBelowBounding
+  - TopologyByExample.Alpha.LaverPrinciples
+  - TopologyByExample.Alpha.SmallHittingSubfamilies.le_of_omegaHitting
+  - TopologyByExample.Alpha.LaverPrinciples.not_boundingNumber_eq_aleph_one
+  - TopologyByExample.Alpha.Hitting
+  - TopologyByExample.Alpha.OmegaHitting
+  - TopologyByExample.Alpha.OmegaHitting.hitting
+  - TopologyByExample.Alpha.SmallHitting.smallHittingSubfamilies
+  - TopologyByExample.Alpha.SmallHitting
+  - TopologyByExample.Forcing.laver_splittingNumberEqAleph1In
+  - TopologyByExample.Forcing.SmallHittingIn.splittingNumberEqAleph1In
+  - TopologyByExample.Forcing.smallHittingIn_laver
+  - TopologyByExample.Forcing.not_boundingNumberEqAleph1In_laver
+  - TopologyByExample.Forcing.exists_ctm_laverPrinciples
+  - TopologyByExample.Forcing.laverPrinciplesIn_laver
+  - TopologyByExample.Forcing.splitting_of_small_hitting
+  - TopologyByExample.Forcing.consistent_laver_continuum
+  - TopologyByExample.Forcing.ProperIteration.AllPic.continuumEqAleph2In
+  - TopologyByExample.Forcing.Nonmeagre.consistent
+  - TopologyByExample.Alpha.StringPrinciples
+  - TopologyByExample.Alpha.OmegaSplitting
+  - TopologyByExample.Forcing.Nonmeagre.SplitIn
+  - TopologyByExample.Alpha.SmallNonmeagreSplitting
+  - TopologyByExample.Alpha.hittingBelowBounding_iff
+  - TopologyByExample.Alpha.exists_two_not_one_of_not_hittingBelowBounding
+  - TopologyByExample.Alpha.omegaSplitting_of_nonmeagre
+  - TopologyByExample.Alpha.HittingBelowBounding.nonmeagre
+  - TopologyByExample.Alpha.Transversal.Profile.ten_both
+  - TopologyByExample.Alpha.Transversal.Profile.ten_strings
+  - TopologyByExample.Alpha.Transversal.Profile.nine_iff_hitting
+  - TopologyByExample.Alpha.StringPrinciples.separation
+  - TopologyByExample.Alpha.StringPrinciples.consistent
+  - TopologyByExample.Alpha.StringPrinciples.example_two
+  - TopologyByExample.Alpha.StringPrinciples.bounding
+  - TopologyByExample.Alpha.StringPrinciples.implications
+  - TopologyByExample.CardinalCharacteristics.aleph_one_le_boundingNumber
+  - TopologyByExample.CardinalCharacteristics.boundingNumber_le_dominatingNumber
+  - TopologyByExample.CardinalCharacteristics.dominatingNumber_le_continuum
+  - TopologyByExample.CardinalCharacteristics.aleph_one_le_pseudoIntersectionNumber
+  - TopologyByExample.CardinalCharacteristics.pseudoIntersectionNumber_le_towerNumber
+  - TopologyByExample.CardinalCharacteristics.towerNumber_le_distributivityNumber
+  - TopologyByExample.CardinalCharacteristics.distributivityNumber_le_splittingNumber
+  - TopologyByExample.Alpha.Transversal.Profile.eleven_random
+  - TopologyByExample.Alpha.SmallNonmeagreSplitting.splitting
+  - TopologyByExample.Alpha.Transversal.Profile.CommonValues
+  - TopologyByExample.Alpha.Transversal.Profile.common_values
+  - TopologyByExample.Alpha.Transversal.Profile.matched
+summary: >-
+  Three models agree on the pseudointersection, tower, distributivity, splitting, bounding and dominating numbers and on the continuum. The five alpha properties and the two transversal dichotomies have nine, ten and eleven possible profiles respectively. A random extension supplies a countable example of $\alpha_{1.5}$ without $\alpha_1$ in the third model.
+abstract: >-
+  The five $\alpha$-properties of sequence amalgamation together
+  with the full and partial transversal dichotomies admit nine,
+  ten or eleven joint truth assignments. We obtain all three
+  spectra in models with the same values
+  $\mathfrak p=\mathfrak t=\mathfrak h=\mathfrak s=\aleph_1$
+  and $\mathfrak b=\mathfrak d=\mathfrak c=\aleph_2$.
+  For the largest spectrum we construct a countable Hausdorff
+  strongly Fréchet–Urysohn $\alpha_{1.5}$ space which fails
+  $\alpha_1$ in a random extension. In the construction, the even
+  digits of a random real describe a given array of disjoint
+  rows, and the odd digits select infinitely many rows to be
+  amalgamated.
+novelty_note: >-
+  Nyikos's intermediate property and the hitting arguments in the work of Miller and Tsaban motivate this comparison. We combine the Laver model and a finite support iteration with a construction using independent digits for reading and selecting rows. We found no earlier comparison of the three spectra at these seven matching cardinal values.
+versions:
+  - version: "1.0.0"
+    date: "2027-01-02"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00131-v1.0.0.pdf"

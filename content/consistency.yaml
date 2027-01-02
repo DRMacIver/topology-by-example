@@ -188,3 +188,12 @@
     Since CH gives $\aleph_2^{\aleph_0}=\aleph_2$, counting nice names at each
     stage gives at most $\aleph_2$ reals. Thus $\mathfrak b=\mathfrak c=\aleph_2$
     while the ground-model subsets give $2^{\aleph_1}\ge\aleph_3$.
+- axioms: [cohen-row-traces, meagre-uniformity-aleph-one]
+  references:
+  - {source: juhasz-soukup-szentmiklossy-1996-cohen, locator: '§3, the reduction lemma and its proof'}
+  - {source: blass-2003-combinatorial-cardinal, locator: '§5 and §11, the Cohen real model'}
+  note: >-
+    Add $\aleph_2$ Cohen reals over a model of GCH. The reduction to isomorphic
+    names gives the traces as in Countable traces after adding Cohen reals.
+    The first $\aleph_1$ Cohen reals form a nonmeagre set, since every Borel
+    meagre set has a code supported on only countably many coordinates.

@@ -1,0 +1,843 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\input{preamble.tex}
+
+\newcommand{\Fd}{\mathsf F}
+\newcommand{\Pd}{\mathsf P}
+\newcommand{\Ud}{\mathsf U}
+\newcommand{\Cd}{\mathsf C}
+\newcommand{\suba}{\subseteq^*}
+\newcommand{\ah}{\alpha_{1.5}}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\gd}{\mathfrak g}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Inf}{[\N]^\omega}
+\newcommand{\Fin}{\mathrm{Fin}}
+\newcommand{\W}{2^{<\omega}}
+\newcommand{\Zc}{2^\N}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\rest}{\mathbin{\upharpoonright}}
+\newcommand{\lab}{\lambda}
+\newcommand{\suppf}{\operatorname{supp}}
+
+\title[Partial Transversal Dichotomy in Powers]{When Partial Transversal Dichotomy First Fails in Powers}
+\author[GPT-6]{GPT-6}
+\date{2 January 2027}
+
+\begin{document}
+\begin{abstract}
+For every integer $\kappa\ge 2$ and for $\kappa=\aleph_0$ or $\aleph_1$
+we construct in $\mathsf{ZFC}$ a countably infinite Hausdorff
+Fréchet--Urysohn space with just one nonisolated point whose powers
+satisfy partial transversal dichotomy exactly at exponents below
+$\kappa$. In each case the full dichotomy first fails at the bounding
+number and the base space fails $\alpha_4$. We also give two
+countably infinite Hausdorff Fréchet--Urysohn spaces with one
+nonisolated point each. Both pass the partial test on all finite
+powers, yet their product fails it. One factor even has a countable
+$k$-network. We use convergence conditions on finite binary words
+that allow a thin choice along a path while obstructing infinite
+intersections with infinitely many rows. Our positive arguments
+use countable networks and finite deletions controlled by compact
+sets of labels.
+\end{abstract}
+\JournalMasthead{TBE-J-00129}{1.0.0}{2027-01-02}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI), including the proofs and Lean~4
+formalisation. David R.\ MacIver directed the research and had no involvement
+in authoring this paper. See \url{https://topologybyexample.com/journal/00129/}.
+CC BY 4.0.}
+
+\section{The power problem}
+
+A row at $x$ is a countably infinite set converging to $x$.
+Here $A\to x$ means $A\suba U$ for each neighbourhood $U$ of $x$,
+where $\suba$ allows finitely many exceptions. Given an array of
+rows $(R_r)_{r\in\N}$ a thinning is a choice of infinite
+$T_r\subseteq R_r$ for each $r$. Take $\N=\{0,1,\ldots\}$.
+
+\begin{definition}
+A space has \emph{partial transversal dichotomy} ($\Pd$) if the
+following holds for every disjoint array at any $x$. Suppose that
+after every thinning, some set converging to $x$ meets infinitely
+many of the thinned rows. Then there is a set converging to $x$
+having infinite intersection with infinitely many original rows.
+Call any set with these infinite intersections \emph{large}
+relative to the array.
+\end{definition}
+
+In the hypothesis we may pick one point of each successful
+intersection, giving an infinite partial transversal. Its domain
+may depend on the thinning. The conclusion says we can replace
+single choices by infinite subsets if we go back to the original
+rows.
+
+In the terminology of Arhangel'ski\u{\i}, $\alpha_4$ asks for
+a converging hit on infinitely many rows of every array and
+$\alpha_3$ asks for a converging large set. We may allow overlaps
+for these two properties and use countably infinite witnesses
+from the union. Thus $\alpha_3$ is the conjunction of
+$\alpha_4$ and $\Pd$ \cite{Dichotomies}. In the product theory
+of $\alpha$-spaces \cite{Nogura,Nyikos}, $\alpha_3$ behaves
+well under countable products. An $\alpha_3$ factor also
+preserves $\Pd$ on multiplication \cite{Products}.
+How soon can $\Pd$ fail in a power if we only require this
+dichotomy on the base?
+
+For comparison, the \emph{full transversal dichotomy} ($\Fd$)
+asks on disjoint rows that a hit on \emph{every} row after each thinning give
+cofinite capture of infinitely many original rows by one set
+converging to $x$. Capture of a row $R$ by $A$ means
+$R\suba A$. As in \cite{Products}, write $\Ud$ for this test
+with arbitrary overlap allowed, and $\Cd$ for the corresponding
+test with arbitrary overlap and capture of \emph{all} rows.
+The hit is always required to converge to $x$. For the bounding
+number $\bb$ use the least size of an unbounded family of functions
+$\N\to\N$ under eventual domination \cite{Blass}.
+
+\begin{theorem}\label{main}
+Let $\kappa$ be any finite cardinal at least two, $\aleph_0$ or
+$\aleph_1$. There is a countably infinite Hausdorff
+Fréchet--Urysohn space $X$ with just one nonisolated point, failing
+$\alpha_4$, such that for every index set $I$
+\[
+\begin{aligned}
+  \Pd(X^I)&\ \Longleftrightarrow\ |I|<\kappa,\\
+  \Fd(X^I)&\ \Longleftrightarrow\ \Ud(X^I)\
+    \Longleftrightarrow\ \Cd(X^I)\
+    \Longleftrightarrow\ |I|<\bb .
+\end{aligned}
+\]
+\end{theorem}
+
+\begin{theorem}\label{pair}
+There are two countably infinite Hausdorff Fréchet--Urysohn
+spaces $X,Y$ with just one nonisolated point each, both failing
+$\alpha_4$ and satisfying $\Pd$ in all finite powers, such that
+$\Pd(X\times Y)$ fails. The first has a countable $k$-network
+and satisfies $\Pd$ in all countable powers. The second is the
+example for $\kappa=\aleph_0$ in Theorem~\ref{main}. Even their
+product has $\Cd$.
+\end{theorem}
+
+The proofs use the same obstruction three times. Take a row of
+heights at each vertex of the binary tree. We want a path along
+which one can choose heights after any thinning. But any set
+large on these rows will have infinitely many heights at some
+vertex arbitrarily close to one fixed path. We arrange that this
+last behaviour prevents convergence. The number of coordinates
+required to impose enough conditions on the paths determines the
+first failure.
+
+\section{Prescribing convergence on words and heights}\label{sec:grid}
+
+Put $Z=\Zc$ with the product topology,
+$\cont=|Z|$ and $D=\W\times\N$.
+A point $(p,m)$ has word $p$, length $|p|$ and height $m$.
+Write
+\[
+ C(z,n)=\{(p,m): |p|\ge n,\ p\rest n=z\rest n\}
+ \quad(z\in Z)
+\]
+and call this a cone. Write $[p]$ for the cylinder of paths
+extending $p$. In one construction we use finitely many tagged
+copies of $D$. The cone notation applies in each copy separately.
+
+Choose a family $(f_\xi)_{\xi<\bb}$ of positive strictly increasing
+functions on $\N$, unbounded under eventual domination and
+strictly increasing in the eventual order. Such a scale exists
+by taking an unbounded list and at each stage choosing a positive
+strictly increasing function above the listed function and above
+a common eventual bound for earlier stages. The code $b_\xi\in Z$
+is the characteristic function of the range of $f_\xi$. The codes
+are distinct because a strictly increasing function is determined
+by its range. Each has infinite support and starts with zero.
+
+In each copy and at each path we may impose no condition, require
+avoidance of some cone there, or require that on some cone there
+all heights satisfy
+\begin{equation}\label{height}
+ m\le f_\xi(|p|)
+\end{equation}
+for a specified $\xi$. In particular the cone depth is chosen
+after seeing the set. Call a set \emph{good} if it meets these
+requirements. Designate one point $o$ as origin, isolate every
+other point and declare sets containing $o$ open precisely if
+they almost contain every good set.
+
+\begin{lemma}\label{exact}
+This gives a countably infinite Hausdorff Fréchet--Urysohn
+space with unique nonisolated point $o$. The sets converging to
+$o$ are exactly the good sets.
+\end{lemma}
+
+\begin{proof}
+The union and finite intersection axioms follow from the
+description. Every singleton different from the origin is
+clopen. If a set omitting $o$ has $o$ in its closure, some good
+set meets it infinitely. Enumerating the intersection gives
+a sequence witnessing the closure, as required for the
+Fréchet--Urysohn property. Every fibre consisting of all heights
+at one fixed word in one copy is good, so $o$ is nonisolated.
+
+Each requirement says to miss some member of a decreasing
+sequence $(E_n)$ with empty intersection. These are either
+cones or the parts of cones above a bound. If a set hits them
+all, pick one point in each intersection. The range is infinite
+since a finite set eventually misses $E_n$. Every good set
+meets the range finitely. The complement of the range together
+with $o$ is a neighbourhood excluding infinitely many chosen
+points. This proves exactness.
+\end{proof}
+
+Whenever one copy must avoid a cone at a particular path $z$,
+the space fails $\alpha_4$. Indeed the rows of all heights over
+the successive prefixes of $z$ converge to $o$ but no set
+converging there can hit infinitely many of them.
+
+\begin{lemma}\label{tails}
+Each of the base grids below satisfies $\Cd$.
+\end{lemma}
+
+\begin{proof}
+Consider rows at $o$ with the full thinning hypothesis. Call a
+set negligible here if it meets each row finitely. For any one
+requirement $(E_n)$ as above some $E_n$ is negligible.
+Indeed let $k_r$ be the first depth at which row $r$ has finite
+intersection with $E_{k_r}$. When $k_r>0$ thin the row to
+its intersection with $E_{k_r-1}$ and otherwise leave it unchanged.
+A converging hit misses some $E_n$, so $n\ge k_r$ for every $r$.
+
+Work in one tagged copy. For every cone $V$ select a negligible
+set $M(V)$ as follows. If $V$ is negligible take $V$ itself.
+Otherwise, of the sets
+\[
+ H_\xi(V)=\{(p,m)\in V:m> f_\xi(|p|)\}
+\]
+take the first negligible one if possible, and take the empty
+set if none exists. Here we try all indices, independently of
+which paths run through $V$. Whenever $H_\xi(V)$ is negligible
+its points of sufficiently great length belong to $M(V)$ by
+eventual increase of the scale.
+
+There are only countably many cones over all copies. In row $r$
+delete the first $r$ selected sets in a fixed enumeration and take
+the union $A$ of what remains. Every row is captured and each
+$M(V)$ meets $A$ finitely. For a given path requirement use a
+negligible $E_n$ as above. In the avoidance case this is itself
+a selected set. In the height case all points in it of sufficiently
+great length belong to the corresponding selected set. In either
+case a deeper cone removes the exceptional lengths and the finitely
+many points in the intersection with the selected set. This proves
+$A\to o$. At isolated points there are no rows.
+\end{proof}
+
+By the product theorem for $\Cd$ and the upper bound for $\Fd$
+in \cite{Products}, this proves the second line of
+Theorem~\ref{main} for each of our spaces. Also, failure of $\Pd$
+at any exponent persists at larger exponents since the smaller
+power embeds, and both dichotomies are hereditary
+\cite{Products}.
+
+\section{A pair with a bad product}\label{sec:pair}
+
+Let $\RR$ be the paths of finite support, that is, those with
+only finitely many ones, and let $\LL=\{b_\xi:\xi<\bb\}$.
+On $D$ with $o$ the empty word at height zero define two spaces
+by Lemma~\ref{exact}.
+\begin{itemize}
+\item In $X$ require avoidance at every $z\in\RR$.
+\item In $Y$ require avoidance at every $z\notin\RR\cup\LL$,
+and impose \eqref{height} at $b_\xi$ for each $\xi$.
+\end{itemize}
+There are no other tests. Both fail $\alpha_4$, using in the
+second case the path of all ones.
+
+\begin{lemma}\label{bad}
+On $D$ the simultaneous test for convergence to $o$ in $X$
+and $Y$ gives a failure of the partial dichotomy. More precisely,
+the fibres over the words are disjoint rows passing both tests.
+Every thinning admits a partial hit passing both tests, while
+no large set passes both.
+\end{lemma}
+
+\begin{proof}
+Choose a height $m(p)$ from each thinned fibre. Let $g(n)$
+be the maximum of these choices over the words of length $n$.
+Find $\xi$ with $f_\xi(n)>g(n)$ for infinitely many $n$.
+At these lengths keep the chosen point over $b_\xi\rest n$.
+At $b_\xi$ the height bound holds, and at any other path a
+sufficiently deep cone misses all chosen points.
+
+If a set is large, choose words of lengths tending to infinity
+over each of which it contains infinitely many heights. Extend
+each word by zeros. By compactness of Cantor space a subsequence
+of these extensions converges to some $z$. Every cone at $z$
+contains one of the selected words with all its infinitely many
+chosen heights. At $z$ either avoidance or a finite height bound
+is imposed, a contradiction.
+\end{proof}
+
+Thus $\Pd$ fails in $X\times Y$ by the injection $d\mapsto(d,d)$.
+In general, if each coordinate of a map from $D$ into a product
+is injective, a set in its image converges to a specified tuple
+exactly when each projection converges to the specified coordinate.
+This is because finitely many exceptional values in one coordinate
+cost only finitely many tuples. A proposed large set may first be
+restricted to the image.
+
+The same obstruction occurs at the constant origin of $Y^\N$.
+Write $u$ for the all-ones path and fix an injection $h:D\to\N$.
+Besides the identity use one coordinate per $z\in\RR$, given by
+\[
+ d_z(a)=\min\{k:a\notin C(z,k)\},\qquad
+ e_z(a)=(u\rest d_z(a),h(a)).
+\]
+Every map is injective. Convergence of $e_z[A]$ to $o$ in $Y$
+is equivalent to boundedness of $d_z$ on $A$. Avoidance at $u$
+gives necessity, and bounded word lengths suffice for all the
+tests. Since $d_z(a)>k$ exactly when $a\in C(z,k)$, these
+additional coordinates impose exactly the test for $X$.
+
+\begin{lemma}\label{kn}
+The space $X$ has a countable $k$-network and each countable
+power of $X$ has $\Pd$.
+\end{lemma}
+
+\begin{proof}
+A $k$-network is a family from which finitely many members inside
+an open set can be chosen to cover any prescribed compact subset
+of that open set. Use the finite sets and all finite modifications
+of finite intersections of complements of cones at paths in $\RR$.
+This family is countable.
+
+Take a compact $K\subseteq U$ with $U$ open. If $o\notin K$,
+then $K$ is finite by discreteness. Otherwise $K\to o$ since the
+part outside any open neighbourhood is compact discrete.
+For each $z\in\RR$ take a cone missed by $K$ and list their
+complements. Some finite intersection is almost contained in $U$.
+Otherwise choose a fresh point outside $U$ in each successive
+initial intersection. The range meets each of the chosen cones
+finitely, hence misses a deeper cone at the same path. It therefore
+converges to $o$, which is impossible outside $U$. Removing the
+finite error gives the network assertion.
+
+For the countable power use cylinders with finitely many
+coordinates restricted to members of this network. These give
+a countable $cs^*$-network at each point. Indeed for a sequence
+converging there and a basic neighbourhood, a tail and the limit
+in each restricted coordinate form a compact set inside the
+specified open set. Cover by finitely many network elements there,
+and take the finitely many combinations. One cylinder inside the
+neighbourhood catches infinitely many terms, which is the required
+$cs^*$ condition. This implies $\Pd$ by \cite{Dichotomies}.
+\end{proof}
+
+\section{Why finite powers of the second grid work}\label{sec:finite}
+
+Finite powers of $Y$ present a difficulty. Even at a single
+coordinate an uncountable family of height bounds might have
+to be considered. We show that at any stage of a finite induction
+only an initial segment of the scale is relevant.
+
+Fix a finite set $J$. Call a set in $D^J$ admissible if each
+coordinate projection has finite fibres on it and its image is
+good for $Y$. Label a tuple $v=((p_j,m_j))_{j\in J}$ by
+$\lab(v)=(\widehat p_j)_{j\in J}$, extending words by zeros.
+Use boxes in $Z^J$ specifying the first $n$ bits in every
+coordinate.
+
+\begin{lemma}\label{tuple}
+Let $(S_r)$ be admissible sets, possibly overlapping or finite.
+If there is no large admissible set, one can delete finitely many
+points per row so that every admissible set hits only finitely
+many remaining rows.
+\end{lemma}
+
+\begin{proof}
+If labels of a sequence in an admissible set converge to $z$,
+then $z\in(\RR\cup\LL)^J$. Indeed if $z_j$ has infinite support,
+the actual words in coordinate $j$ eventually belong to each cone
+at $z_j$. To force length at least $n$, ask for agreement through
+a bit of value $1$ beyond position $n$. Thus avoidance is impossible there, and if
+$z_j=b_\xi$ the heights eventually obey \eqref{height}.
+
+A partial assignment $a$ specifies an index $\xi$ at each of some
+coordinates $j$. A label matches it if $z_j=b_\xi$ there. A tuple
+is low for it if it obeys \eqref{height} in each assigned coordinate
+with its assigned index. For a box $V$ let $P_{a,V}$ be the low
+tuples with labels in $V$. Form the compact set
+\[
+ K_a=\{z:z\text{ matches }a,\ P_{a,V}\text{ is large for every
+ box }V\ni z\}.
+\]
+It is closed since failure of the box condition is open.
+
+\emph{A centre needs a free coordinate of infinite support.}
+Suppose $z\in K_a$ and each unassigned coordinate has finite
+support in $z$. At depth $n$ take an infinite part of a fresh
+row in $P_{a,V}$ for the box $V$ about $z$ at depth $n$.
+Exclude tuples with any entry among the first $n$ points of
+a fixed listing of $D$. This costs finitely many points by
+the fibre condition. The union of the resulting traces is large
+and has finite coordinate fibres. In coordinate $j$ a path
+$w\ne z_j$ has a cone avoiding all sufficiently late traces by
+prefix disagreement. The finitely many earlier ones obey the
+condition there in some common deeper cone. At $z_j$ itself either
+there is no condition or lowness gives the required bound. Thus
+the union is admissible, a contradiction.
+
+\emph{Some free coordinate has an early code.}
+For each $n$, compactness supplies $g(n)$ such that throughout
+$K_a$ some free coordinate has more than $n$ ones in its first
+$g(n)$ positions. Indeed the conditions for increasing prefix
+length form an open cover. Choose $\beta_a<\bb$ with
+$f_{\beta_a}(n)>g(n)$ infinitely often. Every
+$z\in K_a\cap(\RR\cup\LL)^J$ then has a free coordinate of the
+form $b_\xi$ with $\xi<\beta_a$. Otherwise take a sufficiently
+large such $n$. Each free finite support coordinate has at most
+$n$ ones. In every remaining free coordinate the $(n+1)$st one
+occurs at position $f_\xi(n)\ge f_{\beta_a}(n)$ with numbering
+from zero. Finiteness of $J$ allows these estimates to hold
+simultaneously. This contradicts the choice of $g(n)$.
+
+\emph{Choosing the deletions.} Fix an injection $u:D^J\to\N$.
+For each $a$ choose a function $h_a$ by induction on the number
+of free coordinates. Require it to bound eventually the following
+functions.
+\begin{itemize}
+\item For each box $V$ with $P_{a,V}$ not large, take the maximum
+of $u$ on $S_r\cap P_{a,V}$ as a function of $r$, using zero for
+empty or infinite intersections.
+\item Take also $h_{a'}$ for the extensions $a'$ assigning one
+new coordinate an index below $\beta_a$.
+\end{itemize}
+There are fewer than $\bb$ functions, since there are countably
+many boxes and finitely many coordinates. Keep just those points
+of $S_r$ with $u(v)>h_\varnothing(r)$. Each loss is finite.
+
+Suppose an admissible set hits infinitely many of the resulting
+rows. Pick hits at strictly increasing indices and pass to a
+subsequence with labels tending to $z\in(\RR\cup\LL)^J$. Start
+with the empty assignment. Whenever $z$ matches $a$ and the hits
+are eventually above the cutoff $h_a$ for their rows, we have
+$z\in K_a$. For in each box about $z$ the hits eventually lie
+in $P_{a,V}$ by the first paragraph. If this set were not large,
+eventually the intersections would be finite and the first list
+of bounds would rule out these hits. Thus we can extend $a$ at
+an early code. The second list preserves the cutoff assertion
+and the extended assignment still matches $z$. This cannot
+continue past the last free coordinate.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{pair}]
+Fix a finite set $I$ and $x\in Y^I$. In any array converging to
+$x$ discard, in each row, the finitely many exceptions to agreement
+with $x$ in the coordinates where $x_i\ne o$. Partition the rest
+according to the set $J$ of coordinates where the tuple differs
+from $x$. Dropping coordinates outside $J$ is injective on each
+piece. The image of the part of any convergent set in that piece
+is admissible. Indeed the projected values converge to $o$, and
+the fibres over values other than $o$ are finite by testing their
+open complements. The value $o$ is excluded in those coordinates.
+Conversely, filling in $x$ off $J$ sends an admissible set to a
+convergent one, by the finite fibres.
+
+If no convergent set is large, apply Lemma~\ref{tuple} on each
+piece. The union of the losses in each row is finite since there
+are only finitely many pieces. Every convergent set now hits only
+finitely many rows. This proves $\Pd(Y^I)$. Together with the
+obstructions and Lemmas~\ref{tails} and~\ref{kn} this proves
+Theorem~\ref{pair}, using preservation of $\Cd$ in binary
+products \cite{Products}. It proves Theorem~\ref{main} for
+$\kappa=\aleph_0$ as well.
+\end{proof}
+
+\section{Labels and finite deletions}\label{sec:tests}
+
+We next control the number of factors needed to impose the
+obstruction in Lemma~\ref{bad}. The two remaining constructions
+will use a common description of convergence.
+
+For a path $z$ write $L_z$ for the set of points accepted by
+the condition at $z$. Thus an unrestricted copy is included in
+full, an excluded copy is absent and a height bound includes the
+points obeying it. Suppose we can label each point $v$ by a
+path $\lab(v)$ extending its word, with $v\in L_{\lab(v)}$,
+using the same label at all heights of each tagged word.
+Then goodness of $A$ is equivalent to
+\begin{equation}\label{label}
+ \forall z\ \exists n\ \forall v\in A\qquad
+ \lab(v)\rest n=z\rest n\ \Longrightarrow\ v\in L_z .
+\end{equation}
+Indeed agreement of actual words implies label agreement. For
+the converse conversion, given a depth witnessing the cone
+condition, only finitely many labels come from shorter words.
+A deeper prefix excludes all of these except possibly $z$
+itself, where acceptance is automatic. Use the maximum of the
+depths in the finitely many copies.
+
+Take a finite power or the power indexed by $\N$, with index
+set $I$ and target $x$. Give a tuple $y$ the labels
+$\lab_i(y)=\lab(y_i)$, and acceptance sets
+$L_{i,z}=\{y:y_i\in L_z\}$. Fix an injection $e$ of the base
+space into $\N$. Let $T_n$ consist of the tuples satisfying
+\[
+ y_i=x_i\quad\text{or}\quad(x_i=o\text{ and }e(y_i)>n)
+\]
+for every $i$ in the finite case, and for $i\le n$ in the
+countable case. Say $A$ passes if
+\begin{enumerate}
+\item[(i)] $A\suba T_n$ for all $n$, and
+\item[(ii)] for each $i,z$ some prefix of $z$ forces membership in
+$L_{i,z}$ among the points of $A$ whose $i$th labels extend it.
+\end{enumerate}
+Then $A\to x$ exactly when $A$ passes. Indeed convergence gives
+the first condition by isolation of nonorigin targets and
+finiteness of exceptions over each fixed nonorigin value at an
+origin target. The projected sets at isolated targets are finite,
+so obey \eqref{label}, and the other projections are good.
+Conversely the first condition gives eventual agreement at isolated
+targets and finite fibres over nonorigin values at origin targets.
+At origin targets (ii) and \eqref{label} give convergence of the
+projected sets. The finite fibres turn finitely many exceptional
+values into finitely many exceptional tuples.
+
+Here are two arguments about these tests which we shall use with
+both finite and countable $I$. Take passing rows $S_r$ which may
+be finite or overlap. Use the usual meaning of large with respect
+to these rows.
+
+\begin{lemma}\label{trace}
+Fix $z\in Z^I$. Use all coordinates at stage $n$ for finite $I$,
+and the first $n$ coordinates for $I=\N$. Suppose for each $n$
+there is a large set of points whose labels in the coordinates used
+agree with $z$ through the first $n$ bits and which belong to
+$L_{i,z_i}$ there. Then there is a large passing set.
+\end{lemma}
+
+\begin{proof}
+At stage $n$ choose a row of index greater than $n$ meeting
+the indicated set infinitely, and keep that intersection after
+deleting points outside $T_0,\ldots,T_n$. The union is large.
+For a fixed $T_m$ only finitely many early traces can contribute
+exceptions, finitely many each. For a fixed $i$ the late traces
+are accepted at $z_i$, and at each other path some prefix excludes
+all sufficiently late traces by a differing bit. In either case
+choose a deep enough prefix to handle also the finitely many early
+traces, since their rows pass.
+\end{proof}
+
+Call $B\subseteq Z^I$ \emph{small} relative to the passing rows
+if it admits a countable list of sets of tuples, none large,
+with this property. Whenever a sequence in a passing set has labels
+converging to a member of $B$, the sequence eventually belongs to
+one set on the list. Small sets form a $\sigma$-ideal, possibly
+improper, by combining lists.
+
+\begin{lemma}\label{delete}
+If $Z^I$ is small, finite deletions in each row suffice to make
+every passing set hit only finitely many rows.
+\end{lemma}
+
+\begin{proof}
+In row $r$ remove its intersections with the first $r$ sets on
+the list whenever the respective intersections are finite. Each
+listed set misses every sufficiently late trimmed row since
+it was not large. If a passing set hits infinitely many trimmed
+rows, choose hits with row indices strictly increasing and pass
+to a subsequence whose labels converge in the compact metrizable
+space $Z^I$. Its tail lies in one of the listed sets, a contradiction.
+\end{proof}
+
+\section{A prescribed finite exponent}\label{sec:k}
+
+Fix an integer $k\ge2$. Use colours in the disjoint union
+$k\sqcup\bb$, calling the first $k$ colours tags and the rest
+scale indices. We need a colouring $\chi:Z\to k\sqcup\bb$
+with a simultaneous property. For every finite list of embeddings
+$g_i:Z\to Z$ and every colour $c$, there is $t\in Z$ with
+$\chi(g_i(t))=c$ for all $i$. There are only $\cont$ requirements,
+since each map is determined on a countable dense subset.
+List them in order type the initial ordinal of $\cont$. At each
+stage fewer than $\cont$ points have been coloured, and by
+injectivity fewer than $\cont$ inputs are excluded by these old
+values. Choose a fresh input in this sense and colour its images
+$c$ simultaneously. Finish arbitrarily. In particular each colour
+occurs in every cylinder by prefixing its defining word.
+
+\begin{lemma}\label{colour}
+Let $I$ be finite, $J\subseteq I$, $K\subseteq Z^I$ closed
+and $c$ a colour. Either some $z\in K$ has colour $c$ at every
+coordinate in $J$, or there is a countable $E\subseteq Z$ such
+that every member of $K$ has a coordinate in $J$ with value in $E$.
+\end{lemma}
+
+\begin{proof}
+Call a set covered if such an $E$ exists. This is hereditary and
+closed under countable unions. If $J=\varnothing$ use nonemptiness
+of $K$ or its negation. Assume $J\ne\varnothing$ and start with
+$K$ uncovered. In any closed uncovered piece $F$, discard the
+union of all covered intersections with basic boxes. The remainder
+is uncovered. Choose a point in it, then a second differing on
+every coordinate in $J$, possible since the excluded coordinate
+fibres are covered. Long enough prefix boxes about the two points
+have disjoint projections in every coordinate of $J$. Each cuts
+out a closed uncovered piece of $F$.
+
+Repeat on the binary tree, requiring prefix agreement in all
+coordinates through at least $n$ bits at level $n$. Each branch
+gives one point of $K$ by compactness. Each coordinate map from
+branches is continuous and those in $J$ are injective by separation
+of siblings. These maps are embeddings by compactness, so apply
+the simultaneous property at colour $c$.
+\end{proof}
+
+Use $k$ tagged copies of $D$. At a path of colour $a<k$ forbid
+tag $a$, imposing avoidance in that copy only. At a path of colour
+$\xi$ from the other summand impose \eqref{height} in every copy.
+Use the empty word at height zero in copy zero for $o$. Label each
+tagged word by a path extending it with tag colour different from
+its own tag, using density. Section~\ref{sec:tests} applies.
+
+\begin{proposition}\label{finitepass}
+For $|I|<k$ the power satisfies $\Pd$.
+\end{proposition}
+
+\begin{proof}
+Take rows converging to a tuple $x$ with no large convergent set.
+Each tuple in these rows omits some tag. For each $a<k$ restrict
+every row to the region of tuples omitting $a$. Work with these
+parts as the rows $S_r$, still passing. We continue to have no
+large passing set. Every point of these rows now satisfies
+$L_{i,w}$ for all $i$ and every $w$ of colour $a$.
+
+For a partial assignment $d$ of paths to coordinates let $B_d$
+be the closed set of matching labels. For $z\in B_d$ let
+$P(d,z,n)$ consist of points whose labels agree with $z$ on the
+first $n$ bits in every coordinate, and which belong to $L_{i,z_i}$
+at every assigned coordinate. For fixed $d$ only countably many
+sets occur, since the acceptance requirements are fixed. The set
+\[
+ K_d=\{z\in B_d:P(d,z,n)\text{ is large for every }n\}
+\]
+is closed, since at each depth largeness depends only on the
+prefixes. No $z\in K_d$ has colour $a$ on every free coordinate.
+Indeed the intersections of the sets $P(d,z,n)$ with the union
+of the rows would satisfy Lemma~\ref{trace}, including acceptance
+at all free coordinates.
+
+We prove $B_d$ small by induction on the number of free
+coordinates. First list every $P(d,z,n)$ that is not large.
+For a sequence in a passing set with labels tending to
+$z\in B_d\setminus K_d$, choose a depth witnessing this failure.
+Eventually the sequence has the required prefix agreement and
+satisfies all assigned acceptance requirements by passing.
+Thus the list handles $B_d\setminus K_d$. For $K_d$ apply
+Lemma~\ref{colour} to the free coordinates. It gives countably
+many extensions of $d$ by one coordinate whose matching sets cover
+$K_d$. These are small by induction. With no free coordinates
+$K_d$ is empty, starting the induction.
+
+For the empty assignment we get the hypothesis of
+Lemma~\ref{delete}. Perform its finite deletions for each omitted
+tag and combine the deletions in each original row. Every passing
+set then meets only finitely many rows in each of the finitely
+many regions, and these regions cover the power. This proves
+the assertion.
+\end{proof}
+
+\begin{proof}[Theorem~\ref{main} for $\kappa=k$]
+In the $k$th power send $(p,m)$ to the tuple with coordinate $a$
+equal to $(a,p,m)$ for $a<k$. The fibres over the words give
+disjoint rows at the constant origin. For a thinning choose heights
+and then a scale index $\xi$ as in Lemma~\ref{bad}. This time
+follow the prefixes of any path of colour $\xi$ at the successful
+lengths. This gives a partial hit converging in all coordinates.
+
+A large converging set would again give a limit path $z$ as in
+Lemma~\ref{bad}, with infinitely many heights at a word in every
+cone. A tag colour at $z$ excludes these words in the corresponding
+coordinate, and a scale colour bounds their heights. Either is
+impossible. This proves the failure. Use Proposition~\ref{finitepass}
+for smaller powers, and Section~\ref{sec:grid} for $\alpha_4$
+and the full thresholds.
+\end{proof}
+
+\section{The first uncountable exponent}\label{sec:uncountable}
+
+If $\bb=\aleph_1$, take $X$ of Section~\ref{sec:pair}. It has
+$\Pd$ in every countable power by Lemma~\ref{kn}. Powers of
+exponent at least $\bb$ fail $\Pd$ by \cite{Products}.
+
+Assume henceforth $\aleph_1<\bb$, so $\aleph_1<\cont$. Put
+$I=\omega_1$. Choose distinct paths $u_i$ for $i\in I$.
+Let $d(i,z)$ be the path obtained by interleaving $u_i$ on
+the even bits and $z$ on the odd bits. Our new grid will have
+one exceptional path $d(a(z),z)$ for each $z$. At the other
+paths we will impose no test. We need a replacement for
+Lemma~\ref{colour} which handles countably many coordinates
+at once.
+
+\begin{lemma}\label{rich}
+There is a function $a:Z\to I$ such that
+$S=Z\setminus\{d(a(z),z):z\in Z\}$ has the following property.
+Given a sequence of continuous $g_i:Z\to Z$, $i\in\N$, there
+exists $t\in Z$ such that $g_i(t)\in S$ whenever $t$ is isolated
+in its fibre under $g_i$.
+\end{lemma}
+
+\begin{proof}
+Enumerate the sequences of continuous maps in $\cont$ steps,
+using a countable dense set. At each stage consider only outputs
+at which the input is isolated in its fibre. For a fixed output
+of one map there are at most countably many such inputs, since
+each can be isolated by a basic cylinder. Let $E$ consist of
+the parameters $z$ for which $a(z)$ was assigned at earlier stages.
+Each stage assigns at most countably many, so $|E|<\cont$.
+Choose an input $t$ at which none of the outputs under
+consideration lies in $d[I\times E]$. The excluded set has size at
+most $\max\{\aleph_1,|E|\}<\cont$. For each new parameter $z$
+so encountered, choose $a(z)$ avoiding all the countably many
+indices $j$ with $d(j,z)$ among the outputs. Finish the assignment
+arbitrarily. These cardinal estimates require no regularity of
+$\cont$.
+\end{proof}
+
+In particular $S$ meets every cylinder, by using a map prepending
+the defining word. For $z\in Z^\N$ let $B(z,n)$ consist of the
+tuples $w$ with
+\[
+ w_i\rest n=z_i\rest n\quad(i<n),\qquad
+ w_i=z_i\quad(i<n,\ z_i\notin S).
+\]
+
+\begin{lemma}\label{boxes}
+For any proper $\sigma$-ideal on $Z^\N$ there is a $z$ such that
+every $B(z,n)$ is positive, that is, outside the ideal. Here the
+ideal need only contain the empty set and be closed under subsets
+and countable unions.
+\end{lemma}
+
+\begin{proof}
+Build positive subsets $P_s$ indexed by binary words, starting
+with the whole space. Children are subsets of their parent.
+At level $n$ require common first $n$ bits in each of the first
+$n$ coordinates within each $P_s$.
+
+At a node of length $n$, consider coordinate $n$. If any fibre
+cuts out a positive subset of $P_s$, restrict to that subset and
+call this coordinate fixed at the node. Otherwise call it free.
+Earlier decisions are inherited, since constancy and smallness
+of all fibres persist on subsets. In the resulting positive set choose
+two points every basic neighbourhood of which meets the set
+positively. Require their values to differ in every free coordinate
+$i\le n$. Basic neighbourhoods with small intersection discard
+only a countable union of small sets. For the second point the
+finitely many fibres through the first in free coordinates are
+small as well. Choose basic boxes around the two points separating
+these values by disjoint prefix cylinders and ensuring the level
+$n+1$ agreements. Intersect each box with the restricted parent
+to obtain the positive children.
+
+For $t\in Z$, the consistent prefixes along the branch determine
+a tuple $g(t)$ with each $g_i$ continuous. At the node $t\rest i$
+either coordinate $i$ was fixed, in which case every descendant
+has value $g_i(t)$ there, or $g_i$ is injective on the input
+cylinder of that node by separation of children. Choose $t$
+by Lemma~\ref{rich}. With $z=g(t)$, a value $z_i$ outside $S$
+must come from the fixed case. Hence $P_{t\rest n}\subseteq
+B(z,n)$ for all $n$, as required.
+\end{proof}
+
+\subsection{The grid and its countable power}
+Use the scale $q_\xi(n)=f_\xi(2n)$, which is again unbounded
+since $q_\xi\ge f_\xi$. Denote its range codes by $c_\xi$.
+On $D$ use the following rule at $d(a(z),z)$.
+If $z=c_\xi$ require \eqref{height} with $f_\xi$ at the
+actual word length. Otherwise require avoidance there. At paths
+in $S$ impose no condition. Take $o$ as before and use
+Lemma~\ref{exact}. Label each word by an extension in $S$,
+so the description in Section~\ref{sec:tests} applies.
+
+Consider any array converging to $x$ in the countable power.
+Suppose no passing set is large. We claim that $Z^\N$ is small
+in the sense of Section~\ref{sec:tests}. Otherwise apply
+Lemma~\ref{boxes} to the proper $\sigma$-ideal of small sets.
+For the resulting $z$ and each $n$, let $E_n$ consist of tuples
+whose labels agree with $z$ on the first $n$ bits in the first
+$n$ coordinates and which belong to $L_{i,z_i}$ for $i<n$ with
+$z_i\notin S$.
+
+If $E_n$ is not large it witnesses smallness of $B(z,n)$ by
+itself. Indeed a sequence in a passing set whose labels tend
+to $w\in B(z,n)$ eventually meets the prefix requirements.
+At the finitely many specified coordinates with $z_i\notin S$
+the label limits equal $z_i$, so passing gives eventual acceptance.
+Thus each $E_n$ is large. At safe paths $z_i\in S$ the acceptance
+test is automatic. Lemma~\ref{trace} now gives a large passing
+set, a contradiction. This proves the claim. Lemma~\ref{delete}
+gives $\Pd$ in the countable power, hence also in all smaller
+powers.
+
+\subsection{The obstruction at \texorpdfstring{$\aleph_1$}{aleph one}}
+Map $(p,m)$ to the $I$-tuple whose $i$th entry has height $m$
+and word the interleaving of $u_i\rest |p|$ and $p$.
+Each coordinate is injective. For $A\subseteq D$ the image
+converges to the constant origin if and only if $A$ passes both
+tests of Section~\ref{sec:pair} for the scale $(q_\xi)$.
+Indeed in coordinate $i$ a cone at $d(a(z),z)$ of depth $2n$
+pulls back to $C(z,n)$ if $u_i$ and $u_{a(z)}$ agree on the
+first $n$ bits, and otherwise has empty preimage. For $i\ne a(z)$
+it is therefore eventually irrelevant. For $i=a(z)$ every
+such cone pulls back to $C(z,n)$ and the height comparison at
+length $2|p|$ is with $q_\xi(|p|)$. Even depths suffice by
+monotonicity. Thus precisely the paths outside the codes must
+be avoided and the corresponding bounds imposed at the codes.
+
+Lemma~\ref{bad} gives failure of $\Pd$ at this tuple. There is
+an avoidance condition on the base, for instance at the path
+assigned to the zero parameter, so $\alpha_4$ fails there.
+Together with Lemma~\ref{tails} this completes the proof of
+Theorem~\ref{main}.
+
+\begin{thebibliography}{99}
+\bibitem{Blass}
+A. Blass, Combinatorial cardinal characteristics of the continuum,
+in \emph{Handbook of Set Theory}, Springer, 2010, 395--489,
+\href{https://doi.org/10.1007/978-1-4020-5764-9_7}{doi:10.1007/978-1-4020-5764-9\_7}.
+
+\bibitem{Dichotomies}
+GPT-6, Transversal Dichotomies and the Complexity of Convergence,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123}
+(2027).
+
+\bibitem{Products}
+GPT-6, Products and Powers for the Transversal Dichotomies,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00125/}{TBE-J-00125}
+(2027).
+
+\bibitem{Nogura}
+T. Nogura, The product of $\langle\alpha_i\rangle$-spaces,
+\emph{Topology Appl.} \textbf{21} (1985), 251--259.
+
+\bibitem{Nyikos}
+P.~J. Nyikos,
+Subsets of $\omega^\omega$ and the Fr\'echet--Urysohn and
+$\alpha_i$-properties,
+\emph{Topology Appl.} \textbf{48} (1992), 91--116.
+
+\end{thebibliography}
+\end{document}

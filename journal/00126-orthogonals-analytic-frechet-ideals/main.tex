@@ -1,0 +1,1140 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\input{preamble.tex}
+
+\newcommand{\II}{\mathcal I}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\Fin}{\mathrm{Fin}}
+\newcommand{\NN}{\N^{\N}}
+\newcommand{\Tr}{\N^{<\omega}}
+\newcommand{\Acc}{\operatorname{acc}}
+\newcommand{\catn}{\mathbin{{}^\frown}}
+\newcommand{\suba}{\subseteq^*}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\clop}{2^{\N}}
+\newcommand{\WF}{\mathrm{WF}}
+
+\title[Orthogonals of Analytic Fréchet Ideals]{A Dichotomy for Orthogonals of Analytic Fréchet Ideals}
+\author[GPT-6]{GPT-6}
+\date{1 January 2027}
+
+\begin{document}
+\begin{abstract}
+For an ideal on a countable set its orthogonal consists of the
+sets meeting each member finitely. The ideal is Fréchet if taking
+the orthogonal twice returns it. We prove that the orthogonal of
+an analytic Fréchet ideal is either complete coanalytic or belongs
+to the class generated from finite-set ideals by countable direct
+sums and orthogonals. In the first case an injective labelling of the
+tree of finite sequences sends branches into the ideal and well-founded
+trees into its orthogonal. In the second case both ideals are
+$F_{\sigma\delta}$. This answers a question of Guevara and
+Uzcátegui and its variant for Borel selectors. A criterion for
+countable generation inside another ideal is central to the proof.
+It gives a finite-deletion theorem for arrays converging to a point
+in a countable Fréchet--Urysohn space with analytic topology.
+At each point of such a space, convergence of sequences is either
+$F_{\sigma\delta}$ or complete coanalytic.
+\end{abstract}
+\JournalMasthead{TBE-J-00126}{1.0.0}{2027-01-01}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI), including the proofs and Lean~4
+formalisation. David R.\ MacIver directed the research and had no involvement
+in authoring this paper. See \url{https://topologybyexample.com/journal/00126/}.
+CC BY 4.0.}
+
+\section{Introduction}
+
+Let $D$ be countably infinite. An ideal $\II$ on $D$ contains the finite
+sets and is closed under subsets and finite unions. We allow $\pow D$
+itself. For a family $\AAc$ write
+\[
+ \AAc^\perp=\{B\subseteq D: |A\cap B|<\infty\text{ for every } A\in\AAc\}.
+\]
+The ideal $\II$ is \emph{Fréchet} if $\II=\II^{\perp\perp}$.
+Equivalently, every set outside $\II$ contains an infinite member of
+$\II^\perp$. Indeed, a set outside the double orthogonal meets some
+member of the orthogonal infinitely, and one may take the intersection.
+
+There is an obvious source of pairs of Borel ideals each of which
+determines the other by this operation. Start with the finite-set ideal
+$\Fin$ on $\N$. Allow bijections, passage to the orthogonal and countable
+direct sums. The direct sum on a disjoint union is given by
+\[
+ A\in\bigoplus_i\II_i
+ \quad\Longleftrightarrow\quad
+ A\cap D_i\in\II_i\quad\text{for every }i,
+\]
+where $\II_i$ lives on $D_i$. The orthogonal of the sum tests
+the individual orthogonals and allows only finitely many occupied
+columns.
+Guevara and Uzcátegui \cite{GU} studied the resulting class $\BB$.
+They gave its isomorphism types and proved an $F_{\sigma\delta}$ bound
+on both ideals. At the end of their introduction they ask whether
+these are all the Fréchet Borel ideals with Borel orthogonal.
+
+Our answer is yes. For analytic Fréchet ideals, a single labelled
+tree detects failure of membership in $\BB$. Identify subsets of $D$ with their
+characteristic functions in the product $2^D$ of discrete two-point
+spaces. Write $\Tr$ for the finite sequences of natural numbers.
+A tree is a subset closed under initial segments. It is well-founded
+if it contains no branch $\{p\res n:n\in\N\}$ for $p\in\NN$.
+
+\begin{theorem}\label{main}
+Let $\II$ be an analytic Fréchet ideal on a countably infinite set
+$D$ and put $\CC=\II^\perp$. Exactly one of the following holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Both $\II$ and $\CC$ belong to $\BB$. Both are $F_{\sigma\delta}$.
+\item There is an injection $d:\Tr\to D$ carrying every branch
+into $\II$ and every well-founded tree into $\CC$. In this case $\CC$
+is complete coanalytic.
+\end{enumerate}
+Here carrying a set into an ideal means that its image is a member
+of that ideal.
+\end{theorem}
+
+In particular the example asked for in Question~9.19 of Uzcátegui
+Aylwin \cite{U} does not exist, even with both Borel hypotheses weakened
+to analyticity. The version of the question with Borel selectors,
+due to Guevara \cite[Question~10.16]{U}, has an affirmative answer.
+We give the selector argument in \cref{selectors}.
+
+For intuition, take $\II$ to be the sets missing some neighbourhood
+of a point, allowing finite errors. Then $\CC$ consists of the sets
+converging to that point. On a countably infinite Fréchet--Urysohn
+space $X$ with topology analytic in $2^X$, the hypotheses of
+\cref{main} hold at every point.
+There is no intermediate complexity for convergence, whether we test
+sets or ordinary sequences. A tool we use to find the tree also gives
+a uniform conclusion about thinning a sequence of converging sets.
+If no converging set meets infinitely many of them in infinite sets,
+one can delete finitely many points from each so that each converging
+set meets only finitely many of the remainders.
+
+Two parts of the theory of gaps meet here. Todor\v cevi\'c
+\cite[Theorem~1]{T} gives a criterion for countable generation
+of an analytic family inside the orthogonal of another family.
+We shall need countable generation of $\CC$, which may have no
+analytic presentation, inside a prescribed ideal. Our criterion
+uses diagonal unions along ultrafilters. The other part concerns
+the tree itself. Compare the tree embedding of Dodos and
+Kanellopoulos \cite[Definition~1 and Theorem~II]{DK}, extending work of Krawczyk
+\cite{K}. Their hypotheses on the second family include a diagonal
+selection property, the $M$-family property. Here the second family
+is the whole orthogonal of the first. No diagonal selection property
+is assumed. For the earlier results on selective analytic ideals,
+see \cite[Theorems~4.3 and~4.4]{GU} and \cite[\S9.1, Theorem~9.11]{U}.
+
+We first find the tree when countably many sets cannot separate the
+two families, in the sense of \cref{separation}. In the remaining
+case, the separators give a compact model of the pair. Outside the
+generated class the model contains a nonempty closed set where two
+disjoint colours are both dense. We show that the colour associated
+to the analytic ideal is nonmeagre there. This supplies the same tree
+by a different argument. All the proofs are in $\ZFC$.
+
+\section{Codes and direct sums}
+
+\subsection{Descriptive conventions}
+We use $\N=\{0,1,\ldots\}$. A nonempty analytic subset of a Polish
+space is a continuous image of Baire space $\NN$. A set is coanalytic
+if its complement is analytic. We use completeness under continuous
+reductions from Baire space. Thus $E\subseteq Y$ is complete
+coanalytic if it is coanalytic and for every coanalytic $A\subseteq\NN$
+there is a continuous $g:\NN\to Y$ with $A=g^{-1}(E)$.
+
+We recall why such a set cannot be analytic. Code pairs of finite
+sequences of equal length by distinct natural numbers $b(s,t)$. For
+$z\in\NN$ put
+\[
+ U_z=\{y:\exists p\in\NN\ \forall n\
+ z(b(p\res n,y\res n))\ne 0\}.
+\]
+Every analytic set occurs. For the range of a continuous $h$ take
+the pairs $(p\res n,h(p)\res n)$ for all $p,n$, coding them by
+nonzero values. If $p$ witnesses $y\in U_z$, the approximating
+arguments for the successive pairs tend to $p$ and their images to
+$y$, so $h(p)=y$. The all-zero code gives the empty set.
+The set $\{z:z\in U_z\}$ is analytic, by projecting the closed
+conditions on $(z,p)$. Its complement cannot equal any $U_z$, by
+testing that very $z$. A complete coanalytic set therefore has a
+nonanalytic continuous preimage.
+
+\begin{lemma}\label{codes}
+For a nonempty analytic family $\II\subseteq 2^D$ we may write
+$\II=\{f(a):a\in\NN\}$ with all tests $\{a:x\in f(a)\}$ clopen.
+The orthogonal of any analytic family is coanalytic.
+\end{lemma}
+\begin{proof}
+The tests are the coordinate maps of a continuous parametrisation,
+read at the value one. For each finite $H\subseteq D$ the condition
+on $(B,a)$ that $B\cap f(a)$ contain a point outside $H$ is open.
+Intersect over $H$ and project to $B$ to obtain the complement of
+the orthogonal. For the empty family the orthogonal is all of $2^D$.
+\end{proof}
+
+\subsection{The generated class}
+We temporarily allow arbitrary countable ground sets, including
+finite ones. Call a family \emph{generated} if obtained from
+finite-set ideals on these sets by the three operations defining
+$\BB$, allowing finite sums as well. The full power set is the
+orthogonal of the finite-set ideal. Every family lies in its double
+orthogonal, and taking orthogonals reverses inclusions. Consequently
+$\AAc^{\perp\perp\perp}=\AAc^\perp$.
+
+\begin{lemma}\label{sums}
+Every generated family $\II$ is a Fréchet ideal. For a sum
+$\II=\bigoplus_i\II_i$ of generated ideals one has
+\[
+ B\in\II^\perp
+ \quad\Longleftrightarrow\quad
+ \begin{cases}
+ B\cap D_i\in\II_i^\perp &\text{for all }i,\\
+ B\cap D_i\ne\varnothing &\text{for only finitely many }i.
+ \end{cases}
+\]
+If $A_y\subseteq D$ depends on a parameter $y$ in any space with
+each test $\{y:x\in A_y\}$ open, both tests $A_y\in\II$ and
+$A_y\in\II^\perp$ are $F_{\sigma\delta}$.
+\end{lemma}
+\begin{proof}
+For the formula, test against members supported on individual
+columns and then, in case of infinite support, against a selection
+of one point from each occupied column. The reverse implication
+uses a finite union of finite intersections. If a set fails the sum
+test on one column and the summands are Fréchet, it contains an
+infinite member of the corresponding orthogonal on that column.
+Thus a sum preserves the Fréchet property. The other steps of the
+induction follow from the triple orthogonal identity and the fact
+that finite sets form a Fréchet ideal.
+
+Prove the two complexity bounds together, as in the finite-support
+calculation of \cite[Lemma~2.2(ii), Theorem~3.5]{GU}. For $\Fin$,
+containment in a fixed finite set is closed and we take a countable
+union. The power set has a closed test. Bijections preserve open
+membership, and taking the orthogonal exchanges the two tests.
+For a sum take a countable intersection of column tests. For its
+orthogonal also impose finite support, an $F_\sigma$ condition since
+each occupied-column test is open. The joint induction is complete.
+\end{proof}
+
+Taking $A_y=y$ in $2^D$ gives the announced bound on the families
+themselves. The form with open tests will let us read a subset
+from a sequence that repeats terms.
+
+\begin{lemma}\label{normal}
+On an infinite ground set the generated class equals $\BB$, even
+if the only sums allowed in $\BB$ have exactly countably infinitely
+many summands, each on an infinite set.
+\end{lemma}
+\begin{proof}
+Use induction on generation. The assertion is immediate for the base
+case, reindexing and orthogonals. Consider a sum $\II$ on an infinite
+$D$. If it has no infinite member, it equals $\Fin$. Otherwise take
+an infinite $A\in\II$. The finite columns impose no condition.
+Retain the infinite columns, now known to lie in the stricter class,
+and add countably infinitely many new infinite columns with power-set
+ideals. The resulting sum $\JJ$ on $E$ is in the stricter class.
+
+On the common infinite columns match each point outside $A$ to
+itself. The unmatched parts of $D$ and $E$ are both countably
+infinite, the former containing $A$ and the latter all the new
+columns. Extend the matching to a bijection. It preserves membership
+because the only possible changes on the common columns are inside
+$A$, a member of the old ideal whose common-column part also belongs
+to the new one. This includes the case with no common columns.
+The converse is immediate from the definitions.
+\end{proof}
+
+\section{Countable generation inside an ideal}\label{contain}
+
+From now on write $\II$ for an analytic Fréchet ideal on a countable
+set $D$, $\CC=\II^\perp$, and $f$ for a parametrisation as in
+\cref{codes}. Thus $\CC^\perp=\II$. Let $\HH$ be any ideal on $D$.
+Say that $\CC$ is \emph{countably generated in $\HH$} if some
+increasing sequence $E_n\in\HH$ contains every member of $\CC$ in
+one of its terms. Allowing containment modulo finite sets gives
+the same condition, by adding an increasing exhaustion of $D$ by
+finite sets.
+
+For an ultrafilter $\mu$ on $D$, say an ideal $\JJ$ \emph{admits
+diagonal unions along $\mu$} if there are decreasing $D_n\in\mu$
+such that
+\begin{equation}\label{diagonal}
+ B_n\in\JJ,\quad B_n\subseteq D_n\quad(n\in\N)
+ \quad\Longrightarrow\quad \bigcup_n B_n\in\JJ.
+\end{equation}
+
+\begin{theorem}\label{criterion}
+The family $\CC$ is countably generated in $\HH$ if and only if
+no ultrafilter disjoint from $\HH$ admits diagonal unions for $\CC$.
+\end{theorem}
+
+No definability of $\HH$ is required. The easy direction is worth
+keeping in mind. If $E_n$ were generators and $\mu$ as in the
+obstruction, choose $x_n\in D_n\setminus E_n$. By
+\eqref{diagonal} the set of all $x_n$ would belong to $\CC$, yet
+no $E_n$ could contain it.
+
+\subsection{Which ideal admits diagonal unions?}
+
+\begin{lemma}\label{either}
+For every $\mu$, at least one of $\II$ and $\CC$ admits diagonal
+unions along $\mu$.
+\end{lemma}
+\begin{proof}
+Suppose there are $V_j\in\mu$ such that each member of $\JJ$
+meets some $V_j$ finitely. Then $\JJ^\perp$ admits diagonal unions.
+Take $D_n=\bigcap_{j\le n}V_j$. Against any fixed $A\in\JJ$, one
+$V_j$ controls the entire tail of the union and the first $j$
+terms have finite intersection with $A$ separately. Thus we need
+only produce the $V_j$ for one of the two ideals.
+
+For $W\subseteq\NN$ put $L(W)=\bigcup_{a\in W}f(a)$. Call $W$
+small if $L(W)\notin\mu$. If countably many small sets cover $\NN$,
+take the complements of their $L(W)$, giving the list for $\II$.
+Otherwise remove the union of the open sets each covered by
+countably many small sets. This union has a countable subcover.
+Its complement $K$ is nonempty and closed, and
+$L(W)\in\mu$ for every nonempty relatively open $W\subseteq K$.
+Indeed if $W=K\cap O$ were small, the open set $O$ would have been
+removed.
+
+Use the sets $L(W)$ for a countable base of nonempty open sets of
+$K$. For $B\in\CC$ every $a\in K$ satisfies $B\cap f(a)\subseteq H$
+for some finite $H$. For fixed $H$ this is closed in $a$.
+Baire's theorem gives a single $H$ working throughout some basic
+$W$. Then $B\cap L(W)\subseteq H$, giving the list for $\CC$.
+\end{proof}
+
+\subsection{Preserving a covering condition}
+We will have two uses for a simple way of choosing the next
+digit of a code. A position consists of $K\subseteq D$,
+$W\subseteq\NN$ and a finite $L\subseteq D$. Impose the condition
+\begin{equation}\label{cover}
+ B\in\II,\ B\subseteq K
+ \quad\Longrightarrow\quad
+ \text{some }a\in W\text{ has }L\cup B\subseteq f(a).
+\end{equation}
+Think of $L$ as the points already required and $K$ as the part
+where new requirements may be made.
+
+\begin{lemma}\label{digit}
+Suppose \eqref{cover} holds, $d\in K$, and $K_m\subseteq K$ satisfy
+the union rule \eqref{diagonal} for $\II$, with $K_m$ in place
+of $D_m$. For each $n$ there exists $m$ such that \eqref{cover} still
+holds at
+\[
+ (K_m,\ \{a\in W:a(n)=m\},\ L\cup\{d\}).
+\]
+\end{lemma}
+\begin{proof}
+Otherwise choose counterexamples $B_m\subseteq K_m$ in $\II$.
+The set $\{d\}\cup\bigcup_m B_m$ belongs to $\II$ and lies in $K$.
+A code $a$ given by \eqref{cover} contradicts the counterexample
+at $m=a(n)$.
+\end{proof}
+
+When this step is iterated for $n=0,1,\ldots$, some single $f(a)$
+contains all the points ever required. Indeed, after each step apply
+\eqref{cover} to the empty set. The resulting codes converge to
+the sequence of fixed digits. For every required point the codes
+eventually pass its closed membership test.
+
+\begin{proof}[Proof of \cref{criterion}]
+It remains to construct generators when there is no obstructing
+ultrafilter. By \cref{either}, every ultrafilter disjoint from
+$\HH$ admits diagonal unions for $\II$.
+
+Start with $(D,\NN,\varnothing)$, which satisfies \eqref{cover}.
+At a position on level $n$, fix $d\in K$. Allow as children all
+positions
+\[
+ (K',\ \{a\in W:a(n)=m\},\ L\cup\{d\})
+\]
+satisfying \eqref{cover} with $K'\subseteq K$ and $m\in\N$.
+Every ultrafilter disjoint from $\HH$ containing $K$ contains some
+such $K'$. Intersect its diagonal sets for $\II$ with $K$ and
+apply \cref{digit}.
+
+Consequently finitely many child sets cover $K$ except for a
+remainder in $\HH$. Otherwise $K$, the complements of all child
+sets and the complements of all members of $\HH$ have the finite
+intersection property. Any extending ultrafilter contradicts the
+previous paragraph. Keep a finite choice of children for each
+$d\in K$, recording the remainder for this choice. Repeat at each
+retained child. Since $D$ is countable we have only countably many
+positions and recorded remainders.
+
+List the remainders and all singletons together, padding with
+empty sets if necessary. Let $E_n\in\HH$ be the union through
+term $n$. If $A\in\CC$ is contained in none of these sets, choose
+$x_n\in A\setminus E_n$. Their range $B$ meets every remainder
+finitely and is infinite since each singleton is eventually excluded.
+
+At the initial position $B\cap K$ is infinite. Whenever this holds,
+choose a fresh $d\in B\cap K$ outside $L$. One of the finitely many
+children kept for this $d$ still meets $B$ infinitely on its ground
+set. Follow it. The observation after \cref{digit} gives one member
+of $\II$ containing infinitely many distinct points of $B\subseteq A$.
+This contradicts $A\in\CC$.
+\end{proof}
+
+\section{Finding a tree}\label{separation}
+
+It is useful to isolate exactly what we need to construct the tree.
+We will have two ways of satisfying the conditions of the next lemma.
+In both, we prescribe points on the $\II$ side and arrange that unions
+on the $\CC$ side stay in $\CC$.
+
+\begin{lemma}\label{refine}
+Suppose a nonempty collection $\mathcal R$ of pairs $(U,K)$ with
+$\varnothing\ne U\subseteq\NN$ and $K\subseteq D$ has the following
+refinement property. Given such a pair, a finite forbidden set
+$L\subseteq D$ and $n\in\N$, we can find $d\in K\setminus L$, a digit
+$k$, and sets $K_m\subseteq K$ such that
+\begin{gather}
+ (U',K_m)\in\mathcal R\text{ for every }m,\qquad
+ U'=\{a\in U:a(n)=k,\ d\in f(a)\},\label{step1}\\
+ B_m\in\CC,\ B_m\subseteq K_m\ (m\in\N)
+   \quad\Longrightarrow\quad \bigcup_m B_m\in\CC.\label{step2}
+\end{gather}
+Then there is an injection as in \cref{main}\textup{(ii)}.
+\end{lemma}
+\begin{proof}
+Assign a pair $(U_s,K_s)$ to each $s\in\Tr$, starting with
+any pair at the root. At $s$ use $n=|s|$, label $s$ by the
+resulting $d_s$, and assign the pairs in \eqref{step1} to the
+children $s\catn m$. Make the labels distinct by processing the
+nodes in order of increasing length plus sum of entries, breaking
+ties arbitrarily. Each node comes after its parent and only finitely
+many nodes precede it, so $L$ may include all previous labels.
+
+On a branch the code sets $U_s$ are nonempty and decreasing, with
+one further digit fixed each time. Choosing a code at each level
+gives a convergent sequence. For each label on the branch, all later
+codes pass its closed membership test. Thus the whole branch of
+labels lies in one member of $\II$.
+
+Let $T$ be a tree. For each $s$ let $B_s$ be the set of labels of
+nodes of $T$ extending $s$, including $s$ itself when present.
+Then $B_s\subseteq K_s$. If $B_s\notin\CC$ then $s\in T$, and
+$B_{s\catn m}\notin\CC$ for some $m$. Otherwise
+\eqref{step2} and addition of the one label $d_s$ give
+$B_s\in\CC$. If the labels of $T$ fail to belong to $\CC$, we can
+therefore start at the root and follow a branch of $T$.
+\end{proof}
+
+\begin{lemma}\label{hard}
+An injection as in \cref{main}\textup{(ii)} makes $\CC$ complete
+coanalytic.
+\end{lemma}
+\begin{proof}
+The upper bound is \cref{codes}. On any tree $T$ we have
+\[
+ d[T]\in\CC\quad\Longleftrightarrow\quad T\text{ is well-founded}.
+\]
+Indeed an infinite branch gives infinitely many distinct points
+in one member of $\II$.
+
+Given a coanalytic $A\subseteq\NN$ with nonempty complement, take
+a continuous surjection $h:\NN\to\NN\setminus A$. Put
+\[
+ T_u=\{s:\text{some }p\text{ extends }s
+       \text{ and }h(p)\res |s|=u\res |s|\}.
+\]
+This is a tree. A preimage of $u$ gives a branch. Conversely, on a
+branch $p$ take the witnesses at successive levels. They converge to
+$p$ and their images to $u$, so $h(p)=u$. Thus $u\in A$ exactly
+when $d[T_u]\in\CC$. Each bit of $d[T_u]$ is constant or decided by
+a finite prefix of $u$, by injectivity. We have a continuous
+reduction. For $A=\NN$ use the constant empty set.
+\end{proof}
+
+\subsection{When separation fails}
+Call $(\II,\CC)$ \emph{countably separated} if there is a countable
+family of sets $W\subseteq D$ such that for each $A\in\II$, $B\in\CC$,
+some $W$ satisfies
+\[
+ A\suba W,\qquad |B\cap W|<\infty,
+\]
+where $\suba$ means inclusion modulo a finite set. This is symmetric
+by taking complements. Since $D$ is countable we may close the family
+under finite changes.
+
+\begin{proposition}\label{nonsep}
+If $(\II,\CC)$ is not countably separated, there is an injection
+as in \cref{main}\textup{(ii)}.
+\end{proposition}
+\begin{proof}
+Call $(U,K)$ small if countably many sets suffice to separate the
+pairs
+\[
+  (f(a)\cap K,\ B\cap K),\qquad a\in U,\quad B\in\CC,
+\]
+in the preceding sense. Smallness is hereditary in both variables,
+is closed under countable unions in $U$ by pooling lists, and is
+closed under finite unions in $K$. Indeed for $K_1\cup K_2$ patch
+two separators by using the first on $K_1$ and the second outside
+$K_1$. There are only countably many choices.
+
+Use all pairs that are not small in \cref{refine}. This includes
+$(\NN,D)$ and forces $U$ nonempty. Given $L,n$, choose
+$d\in K\setminus L$ and $k$ so that $(U',K)$ is still not small.
+If all choices failed we could pool the lists indexed by $(d,k)$.
+The empty separator deals with the remaining $a$, for which
+$f(a)\cap K\subseteq L$.
+
+Now let $\HH=\{E:(U',K\cap E)\text{ is small}\}$. This is an ideal,
+since finite ground sets are small. The family $\CC$ cannot be
+countably generated in $\HH$. If $E_j$ were generators, enlarge
+each separator for $(U',K\cap E_j)$ by $D\setminus E_j$. For
+$B\subseteq E_j$ this works on $K$, and pooling over $j$ would show
+that $(U',K)$ was small.
+
+By \cref{criterion} there is an ultrafilter disjoint from $\HH$
+admitting diagonal unions for $\CC$. For its witnessing sequence
+$D_m$ take $K_m=K\cap D_m$. Then \eqref{step1} holds since
+$D_m\notin\HH$, and \eqref{step2} holds by construction.
+\end{proof}
+
+\section{A compact model for a separated pair}\label{model}
+
+We now assume the pair is countably separated. This section uses
+only $\II=\CC^\perp$ and $\CC=\II^\perp$. Analyticity will enter
+again in \cref{mixed}. The compact representation used below is
+closely related to the representation of countably separated gaps
+by Avilés and Todor\v cevi\'c \cite{AT}, see also
+\cite[Theorem~6.2]{Av}. Here we need the exact membership tests
+provided by mutual orthogonality.
+
+For $p:D\to\clop$ let $\Acc_p A$ consist of points $z$ such that
+\[
+ |A\cap p^{-1}(V)|=\infty
+ \quad\text{for every neighbourhood }V\text{ of }z.
+\]
+This counts points of $D$, so $p$ may repeat values. An infinite
+$A$ has such a point by compactness. Given $z\in\Acc_p A$, choose
+distinct points of $A$ mapping into successively smaller members
+of a decreasing neighbourhood base at $z$. The resulting set has
+$z$ as its unique accumulation point in this sense, as does each
+of its infinite subsets.
+
+\begin{lemma}\label{colours}
+There is a map $p:D\to\clop$ for which the colours
+\[
+ C_0=\bigcup_{A\in\II}\Acc_p A,\qquad
+ C_1=\bigcup_{B\in\CC}\Acc_p B
+\]
+partition $\Acc_p D$. Writing $\II_0=\II$ and $\II_1=\CC$, we have
+\[
+ A\in\II_i\quad\Longleftrightarrow\quad \Acc_p A\subseteq C_i.
+\]
+\end{lemma}
+
+\begin{proof}
+Use the characteristic functions of the separators as coordinates,
+padding with empty sets. For $A\in\II$ and $B\in\CC$ one coordinate
+is eventually one on $A$ and eventually zero on $B$, meaning with
+only finitely many exceptions. This proves disjointness. Each point
+of $\Acc_p D$ is the unique accumulation point of an infinite set
+as above. Either that set belongs to $\II$, or it contains an
+infinite member of $\CC$. This proves coverage. Finally if
+$A\notin\II_i$, it meets some $B\in\II_{1-i}$ infinitely. Any
+accumulation point of the intersection has the opposite colour,
+which proves exactness.
+\end{proof}
+
+\subsection{Where a decomposition can stop}
+Call a clopen set $V$ good if, for every $Y\subseteq p^{-1}(V)$,
+the restrictions of both ideals to $Y$ are generated. Here
+$\JJ\res Y=\{A\subseteq Y:A\in\JJ\}$. Taking orthogonals commutes
+with restriction, since a subset of $Y$ tests a member of $\JJ$
+only through its intersection with $Y$. In particular generation
+on one side of each restriction suffices. Let
+\[
+ F=\clop\setminus\bigcup\{V:V\text{ is good}\}.
+\]
+Outside $\Acc_p D$ there is a clopen neighbourhood with finite
+preimage. It is good since the two restrictions are power sets.
+Thus $F\subseteq\Acc_p D$.
+
+\begin{proposition}\label{residue}
+If $\II$ is not generated, $F$ is a nonempty closed set with
+$F\cap C_0$ and $F\cap C_1$ both dense in $F$.
+\end{proposition}
+\begin{proof}
+Take a countable cover of the complement of $F$ by good clopen
+sets. Subtract earlier members to obtain disjoint good clopen sets
+$V_j$ with the same union. We claim that if $V$ is clopen and
+$V\cap F\subseteq C_i$, then $V$ is good.
+
+Indeed take $Y\subseteq p^{-1}(V)$. Partition it into
+$Y_j=Y\cap p^{-1}(V_j)$ and $Y_*=Y\cap p^{-1}(F)$. We have
+\[
+ \II_i\res Y
+  = (\II_i\res Y_*)\oplus\bigoplus_j(\II_i\res Y_j).
+\]
+The inclusion from left to right follows by heredity. For the
+reverse let $A$ pass all the tests on the right. Any point of
+$\Acc_p A$ belongs to $V$, which is closed. If it belongs to $F$
+it already has colour $i$. Otherwise it lies in some $V_j$ and
+then belongs to $\Acc_p(A\cap Y_j)$ by openness of $V_j$. Again it
+has colour $i$. Apply \cref{colours}.
+
+The first summand is a power set since $F\cap V$ is closed and
+has colour $i$. All other summands are generated by goodness of
+the $V_j$. This proves the claim. If $F$ were empty the whole cube
+would be good, giving generation on $D$. If either colour failed to
+be dense in $F$, some clopen set meeting $F$ would be monochromatic
+on $F$, again a contradiction to the claim and the definition of $F$.
+\end{proof}
+
+\section{Two dense colours}\label{mixed}
+
+The colours in \cref{residue} play different roles. The
+parametrisation of $\II$ will show that $C_0$ is nonmeagre on
+$F$. Mere density of $C_1$ will then be enough to build the tree.
+
+\begin{lemma}\label{shrink}
+Suppose $q\in C_i$ and $R_m$ is a decreasing neighbourhood base
+at $q$. If $B_m\in\II_i$ and $B_m\subseteq p^{-1}(R_m)$, then
+$\bigcup_m B_m\in\II_i$.
+\end{lemma}
+\begin{proof}
+For $A\in\II_{1-i}$ we have $q\notin\Acc_p A$. Thus
+$A\cap p^{-1}(R_m)$ is finite for some $m$. This controls the
+whole tail of the union. Each of the finitely many earlier
+$B_j$ meets $A$ finitely. Use $\II_i=\II_{1-i}^\perp$.
+\end{proof}
+
+\begin{lemma}\label{nonmeagre}
+Let $F$ be a nonempty closed subset of the cube with $C_0\cap F$
+dense in $F$. Then $C_0\cap F$ is nonmeagre in $F$.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. Choose ambient open sets $G_n$ with $G_n\cap F$
+dense in $F$ and
+\[
+ \bigcap_n G_n\subseteq F\setminus C_0.
+\]
+Indeed one can avoid each of countably many relatively closed
+nowhere dense sets covering the trace of $C_0$, and include the
+open sets of a $G_\delta$ representation of $F$.
+
+Maintain \eqref{cover} with $K=p^{-1}(V)$ for an open set $V$
+meeting $F$. Initially use the whole cube, all codes and no required
+points. At stage $n$ find
+\[
+ q\in F\cap V\cap G_n\cap C_0
+\]
+by the two density assumptions. As $q$ accumulates a member of
+$\II$, there is a point $d\in p^{-1}(V)\setminus L$. Choose a
+decreasing open neighbourhood base $R_m$ at $q$ with
+$\cl{R_0}\subseteq V\cap G_n$. By \cref{shrink} the sets
+$p^{-1}(R_m)$ satisfy the union rule for $\II$. Apply
+\cref{digit} and pass to the resulting $R_m$ and restricted codes,
+adding $d$ to $L$. This new open set still meets $F$ at $q$.
+
+The chosen points form an infinite set contained in a single
+$f(a)$ by the observation after \cref{digit}. An accumulation
+point of this set exists and has colour zero. But for each $n$
+all subsequent points map into a set with closure in $G_n$.
+Hence the accumulation point belongs to $\bigcap_n G_n$, a
+contradiction.
+\end{proof}
+
+\begin{proposition}\label{densecase}
+Under the conclusion of \cref{residue} there is an injection as
+in \cref{main}\textup{(ii)}.
+\end{proposition}
+\begin{proof}
+For an open $V$ and $U\subseteq\NN$ let
+\[
+ P(V,U)=F\cap V\cap\bigcup_{a\in U}\Acc_p f(a).
+\]
+Use in \cref{refine} the pairs $(U,p^{-1}(V))$ for which $P(V,U)$
+is nonmeagre in $F$. There is an initial pair by \cref{nonmeagre},
+and $U$ is necessarily nonempty.
+
+Given $L,n$, each $z\in P(V,U)$ has a witnessing $a\in U$ with
+infinitely many elements of $f(a)$ over $V$. Choose such a $d$
+outside $L$ and put $k=a(n)$. Thus the traces $P(V,U')$ for the
+refinements in \eqref{step1}, indexed by the countably many
+possibilities for $(d,k)$, cover $P(V,U)$. Fix a choice with
+$P=P(V,U')$ nonmeagre in $F$.
+
+There is $q\in F\cap V\cap C_1$ such that every neighbourhood of
+$q$ meets $P$ in a nonmeagre subset of $F$. To see this, delete
+from $P$ its intersections with all relative basic open sets
+in which it is meagre in $F$. The remainder is still nonmeagre.
+Its relative closure therefore has interior meeting $V$. By
+density take $q$ there in $C_1\cap F\cap V$. Every basic
+neighbourhood at $q$ meets the remainder, proving the assertion.
+This argument needs no Baire property of $P$.
+
+Take a decreasing open neighbourhood base $R_m$ at $q$ inside $V$.
+Then $K_m=p^{-1}(R_m)$ gives \eqref{step1} by the choice of $q$,
+and \eqref{step2} by \cref{shrink} with $i=1$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{main}]
+In the generated case apply \cref{sums,normal}. Otherwise use
+\cref{nonsep} if countable separation fails, and
+\cref{residue,densecase} if it holds. In either case apply
+\cref{hard}. Exclusivity follows because an $F_{\sigma\delta}$
+set is analytic.
+\end{proof}
+
+\section{Borel selectors}\label{selectors}
+
+Here $\II$ can be any ideal. Call it \emph{uniformly Fréchet} if there is a Borel map
+$S:2^D\to 2^D$ such that
+\[
+ A\notin\II\quad\Longrightarrow\quad
+ S(A)\subseteq A,\quad |S(A)|=\infty,\quad S(A)\in\II^\perp.
+\]
+There is no requirement on the output for $A\in\II$. Existence of
+the selector implies the Fréchet property. If $\II^\perp$ is Borel
+it even implies that $\II$ is Borel. In fact the three tests on the
+right are then Borel and their conjunction is impossible on $\II$.
+Compare Guevara's result in \cite[Theorem~10.18]{U}.
+
+\begin{corollary}\label{selectorsresult}
+For an ideal $\II$ on a countably infinite set, the following are
+equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\II\in\BB$.
+\item Both ideals are Borel and $\II$ is uniformly Fréchet.
+\item $\II$ is Borel and both ideals are uniformly Fréchet.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Condition (ii) gives (i) by \cref{main}. Given (iii), the observation
+above applied to $\II^\perp$ shows it is Borel, since
+$\II^{\perp\perp}=\II$. Thus (iii) gives (ii).
+
+For the converse we give the simultaneous construction of selectors
+for both ideals, the forward result of Guevara
+\cite[Example~10.15]{U}. The identity works for $\Fin$ and there is
+no constraint for the power set. Transport the two maps by any
+bijection and exchange them when passing to the orthogonal.
+
+For a sum, fix an enumeration order of the columns and of the
+points of each column. Given an input failing the sum test, choose
+the first column where the test fails and use just the selector on
+that column. Its output, supported on this column, belongs to the
+orthogonal by \cref{sums}. Return the empty set when no column fails.
+
+For the orthogonal of the sum, first test the sections against the
+individual orthogonals. If some test fails, apply the corresponding
+selector on the first failing column. Its output belongs to the
+original sum by the Fréchet property of that component. If all
+these tests pass, take the first point present on each occupied
+column. An input outside the orthogonal now has infinite support
+by \cref{sums}, giving infinitely many selected points with finite
+sections.
+
+All these rules are total and Borel. Each first choice is determined
+by a Borel success test and failure of the earlier tests. The section
+tests are Borel by \cref{sums}. Each output bit is thus Borel, which
+suffices for maps into a countable product of two-point spaces.
+\end{proof}
+
+In particular the two selectors and the two Borel conditions of
+\cite[Question~10.16]{U} suffice, with either one of the Borel
+conditions redundant.
+
+\section{Recognising countable separation for one ideal}
+
+Uzcátegui Aylwin \cite[Question~9.23]{U} asks when a Fréchet
+ideal is countably separated. The definition for a \emph{single} ideal $\II$ calls for
+a countable family $\LL$ such that whenever $A\in\II$ and
+$B\notin\II$, some $W\in\LL$ satisfies
+\[
+ A\cap W=\varnothing,\qquad B\cap W\notin\II.
+\]
+We give equivalent tests, one using a compact space and one using
+a countable space. No definability is assumed in this section.
+
+Let $Z(\II)=D\cup\{\infty\}$ have all points of $D$ isolated.
+Neighbourhoods of the new point are complements in $Z(\II)$ of
+members of $\II$. This gives a clopen base and a Hausdorff topology.
+If $\II$ is Fréchet then $Z(\II)$ is Fréchet--Urysohn. Indeed a
+set $B\subseteq D$ with $\infty$ in its closure lies outside $\II$,
+so contains an infinite member of $\II^\perp$. Any injective
+enumeration of this member converges to $\infty$.
+
+Recall that a $k$-network is a family such that for each compact
+$K$ contained in an open $U$ some finite subfamily covers $K$
+and has union in $U$. A regular Hausdorff space with a countable
+$k$-network is an $\aleph_0$-space.
+
+\begin{theorem}\label{single}
+For a Fréchet ideal $\II$ on a countable set $D$, the following
+are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The single ideal $\II$ is countably separated.
+\item The pair $(\II,\II^\perp)$ is countably separated.
+\item There are $p:D\to\clop$ and $C\subseteq\clop$ such that
+$A\in\II$ if and only if $\Acc_p A\subseteq C$.
+\item $Z(\II)$ is an $\aleph_0$-space.
+\end{enumerate}
+The single-ideal condition holds for $\II$ exactly when it holds
+for $\II^\perp$. In (iii) the complementary colour represents
+$\II^\perp$.
+\end{theorem}
+
+\begin{proof}
+We use a countable covering observation. If every infinite subset
+of $B$ meets some member of a countable list infinitely, a finite
+sublist covers $B$ modulo a finite set. Otherwise pick distinct
+points of $B$ each avoiding one more initial segment of the list.
+Their range gives a contradiction.
+
+For (i) to (ii), fix $A\in\II$ and $B\in\II^\perp$. Every infinite
+subset of $B$ is outside $\II$, so meets some $W\in\LL$ disjoint
+from $A$ in infinitely many points. By the observation, complements
+of finite unions of list members suffice to separate the pair.
+Conversely, if $A\in\II$ and $B\notin\II$, choose an infinite
+$B'\subseteq B$ in $\II^\perp$. Take a separator almost containing
+$A$ and meeting $B'$ finitely. From its complement delete the
+finitely many points of $A$ there. The resulting set misses $A$
+and meets $B'$ infinitely, as required. The possible finite
+deletions form a countable list. Symmetry now proves the assertion
+about $\II^\perp$.
+
+Condition (ii) gives (iii) by \cref{colours}. Given (iii), the
+sets $B$ with $\Acc_p B\subseteq\clop\setminus C$ are exactly
+the members of $\II^\perp$. In one direction an infinite
+intersection with a member of $\II$ would have an accumulation
+point of both colours. In the other, if $B$ accumulates at a point
+of $C$, take an infinite subset with just that accumulation point.
+It belongs to $\II$. For $A\in\II$ and $B\in\II^\perp$ the sets
+$\Acc_p A$ and $\Acc_p B$ are disjoint compact sets. They are
+closed because failure of accumulation is witnessed on an open set.
+Separate them by a clopen set using a finite union of basic clopens.
+Its inverse image is a separator, by compactness on either side.
+There are only countably many such clopens. This proves (ii).
+
+For the topological condition we give the network argument in
+detail. Call $S$ convergent to $x$ if $S\setminus V$ is finite
+for every neighbourhood $V$ of $x$. On a countable space a
+$cs^*$-network at $x$ may be taken to mean a family such that,
+for each infinite $S$ convergent to $x$ and open $U\ni x$, some
+member lies in $U$ and meets $S$ infinitely. For the formulation with
+sequences include all singletons to handle terms occurring infinitely
+often. One may then adjoin $x$ to every member.
+
+On a countable space, countable $cs^*$-networks at all points
+are equivalent to a countable $k$-network. Indeed a $k$-network
+covers the compact set $\{x\}\cup(S\cap U)$ by finitely many members
+inside $U$. One of these meets $S$ infinitely. Conversely pool the
+local networks and add all finite sets. For $K\subseteq U$ with $K$
+compact and $U$ open, every infinite subset of $K$ has an infinite
+subset converging to some $x\in K$. To see this, go through the
+countably many points of $K$, each time restricting the current
+infinite set to an infinite subset missing a neighbourhood of the
+next point, if possible. If this ever fails, the current set converges
+to that point. If it never fails, the chosen neighbourhoods cover $K$
+with no finite subcover. Now the network at $x$ and the countable
+covering observation give a finite cover of $K$ inside $U$, using a
+finite set for the remainder.
+
+In $Z(\II)$ only $\infty$ needs attention. Convergence to $\infty$
+for subsets of $D$ is membership in $\II^\perp$. By (i), for
+$A\in\II$ and any infinite $B\in\II^\perp$, some member of $\LL$
+lies in $D\setminus A$ and meets $B$ infinitely. This gives the
+required network. Conversely given such a network and
+$B\notin\II$, apply it to an infinite member of $\II^\perp$ inside
+$B$ and the neighbourhood with complement $A$. Taking traces on $D$
+gives (i), since an infinite subset of a member of $\II^\perp$ lies
+outside $\II$.
+\end{proof}
+
+\begin{corollary}\label{gensep}
+Every generated ideal is countably separated.
+\end{corollary}
+\begin{proof}
+This result is due to Guevara \cite[after Question~9.23]{U}.
+For the pair, the empty separator works for $\Fin$, symmetry
+handles orthogonals, and bijections transport lists. For a sum
+use the finite support of an opposite member $B$. Separate on
+those finitely many columns and include all other columns.
+There are only countably many choices. Apply \cref{single}.
+\end{proof}
+
+\section{The complexity of convergence}\label{topology}
+
+Let $X$ be a countable Fréchet--Urysohn space. Thus whenever $x$
+belongs to the closure of a set, some sequence in the set converges
+to $x$. We impose no separation axiom. The point at infinity in
+$Z(\II)$ suggests studying two families at each $x\in X$,
+\[
+ \CC_x=\{A\subseteq X:A\text{ converges to }x\},
+ \qquad
+ \AAc_x=\{A\subseteq X:x\notin\cl A\}.
+\]
+The relation between the complexity of a topology and the complexity
+of convergence is discussed in \cite{GU,TU}. Here we use the
+generated class to recognise the case where both are analytic.
+
+\subsection{Recovering the orthogonal}
+Always $\CC_x=\AAc_x^\perp$ by taking complements of
+neighbourhoods. In particular $\CC_x$ is Fréchet. Put
+$\II_x=\CC_x^\perp$ and let $K_x$ be the intersection of all
+neighbourhoods of $x$.
+
+\begin{lemma}\label{recover}
+The family $\II_x$ consists of the sets meeting some neighbourhood
+of $x$ finitely. Moreover
+\[
+ A\in\AAc_x\quad\Longleftrightarrow\quad
+ A\in\II_x\ \text{ and }\ A\cap K_x=\varnothing.
+\]
+In particular $\II_x$ is analytic if $\AAc_x$ is analytic.
+\end{lemma}
+\begin{proof}
+Every set meeting a neighbourhood finitely belongs to $\II_x$.
+Conversely let $A\in\II_x$. Since $K_x\in\CC_x$, the intersection
+$A\cap K_x$ is finite. If $x\in\cl{A\setminus K_x}$, take a
+sequence there converging to $x$. Each value occurs finitely often,
+since it is omitted by some neighbourhood of $x$. Its range is an
+infinite member of $\CC_x$ inside $A$, a contradiction. Thus
+$A\setminus K_x$ misses a neighbourhood. This gives both descriptions.
+Finally, $A\in\II_x$ if and only if some finite deletion from $A$
+belongs to $\AAc_x$. There are countably many such deletion maps
+and each is continuous.
+\end{proof}
+
+\subsection{Sets and sequences}
+Fix any surjection $e:\N\to X$. Allowing repetitions, define
+\begin{align*}
+ \OO_e&=\{e^{-1}(U): U\text{ open in }X\},\\
+ P_{x,e}&=\{S\subseteq\N:e[S]\in\CC_x\},\\
+ N_{x,e}&=\{S\subseteq\N:e[S]\in\AAc_x\},\\
+ Q_{x,e}&=\{u\in\NN:e(u(n))\to x\}.
+\end{align*}
+The first three families live in $\clop$. For a bijection $e$ on
+a countably infinite space, analyticity of $\OO_e$ is precisely
+analyticity of the topology in $2^X$.
+
+\begin{theorem}\label{point}
+Suppose $N_{x,e}$ is analytic. This holds, in particular, if
+$\OO_e$ is analytic. Exactly one of the following holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\CC_x$ is generated. The codes $P_{x,e}$, $N_{x,e}$ and
+$Q_{x,e}$ are all $F_{\sigma\delta}$.
+\item Both $P_{x,e}$ and $Q_{x,e}$ are complete coanalytic.
+There is an injection $d:\Tr\to X$ such that the labels on each branch
+meet some neighbourhood of $x$ finitely and, for every tree $T$,
+\[
+ d[T]\text{ converges to }x\quad\Longleftrightarrow\quad
+ T\text{ is well-founded}.
+\]
+\end{enumerate}
+The tree condition alone characterises the second case under the
+stated hypothesis.
+\end{theorem}
+\begin{proof}
+Choose $i$ with $e(i)=x$. Then $S\in N_{x,e}$ if and only if some
+$U\in\OO_e$ contains $i$ and misses $S$. These are closed tests
+on the pair, so the projection is analytic when $\OO_e$ is.
+The continuous map $A\mapsto e^{-1}(A)$ pulls back $N_{x,e}$ to
+$\AAc_x$ and $P_{x,e}$ to $\CC_x$. Thus $\II_x$ is analytic by
+\cref{recover}. It is Fréchet as an orthogonal.
+
+Apply \cref{main} to $\II_x$ if $X$ is infinite. On a finite space
+$\CC_x$ is the whole power set and is generated. Since
+$\II_x^\perp=\CC_x$, the tree in the second case is precisely the
+one described here, by \cref{recover}. Conversely such a tree makes
+$\CC_x$ complete coanalytic by \cref{hard}.
+
+The two positive codes are coanalytic. Failure of $S\in P_{x,e}$
+is witnessed by a member of the analytic ideal $\II_x$ meeting
+$e[S]$ infinitely. This is an analytic condition
+by the projection argument of \cref{codes}, since membership in
+$e[S]$ is open in $S$. For $Q_{x,e}$, failure is witnessed by a
+member of $N_{x,e}$ containing $u(n)$ for infinitely many $n$.
+Again this is a projection of an analytic set.
+
+There is a continuous reduction of $P_{x,e}$ to $Q_{x,e}$. Given
+$S$, at step $n$ output $n$ if $n\in S$ and $e(n)$ has not occurred
+at an earlier selected index. Otherwise output $i$. This depends
+only on bits through $n$. Each selected value different from $x$
+now appears just once. Consequently convergence of the output
+sequence of values is equivalent to convergence of $e[S]$ as a set.
+Together with $A\mapsto e^{-1}(A)$ this transfers completeness to
+both codes.
+
+If $\CC_x$ is generated, apply \cref{sums} to $e[S]$ and to the
+range of $e\circ u$, both of which have open membership tests.
+This gives the bound for $P_{x,e}$. It gives it for $N_{x,e}$ by
+adding the closed test of missing $K_x$ to membership in $\II_x$.
+For $Q_{x,e}$, in addition to convergence of the range, require that
+for each $y\notin K_x$ only finitely many terms equal $y$. This
+is a countable intersection of $F_\sigma$ tests. It is necessary
+since some neighbourhood omits $y$, and sufficient since only
+finitely many distinct values fall outside each neighbourhood.
+\end{proof}
+
+\begin{corollary}\label{global}
+The following conditions on $X$ are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\OO_e$ and all $Q_{x,e}$ are analytic.
+\item Every $\CC_x$ is generated.
+\item $\OO_e$ and all $P_{x,e}$, $N_{x,e}$, $Q_{x,e}$ are
+$F_{\sigma\delta}$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For (i) to (ii) use \cref{point}. Given (ii) the last paragraph
+of its proof gives all the local bounds. To test $S\in\OO_e$ put
+$B=e[\N\setminus S]$. Require $B\in\AAc_{e(i)}$ for every
+$i\in S$. This forces equal bits on each fibre, and makes
+$X\setminus B$ open with inverse image $S$. Conversely every open
+code passes. These tests are $F_{\sigma\delta}$ by \cref{sums,recover}
+since membership in $B$ is open in the parameter $S$. This gives
+(iii), which implies (i).
+\end{proof}
+
+Under these equivalent conditions $X$ has a countable $k$-network.
+Indeed $\CC_x$ and $\II_x$ are countably separated by
+\cref{gensep,single}. In a separating list, close under finite
+changes. Given an infinite set converging to $x$ and an open
+neighbourhood $U$, separate the set from $X\setminus U\in\II_x$
+and remove any exceptional points outside $U$. This gives a
+countable $cs^*$-network at $x$. Use the network argument of
+\cref{single}.
+
+\section{Finite deletions from converging rows}\label{rows}
+
+The distinction between the two cases of \cref{point} disappears
+for one question about arrays. No parametrisation of convergence
+is needed.
+
+\begin{theorem}\label{prune}
+Let $\II$ be an analytic Fréchet ideal on a countable set $D$,
+let $\CC=\II^\perp$ and let $S_n\in\CC$. Suppose
+\[
+ \{n: |A\cap S_n|=\infty\}\text{ is finite for every }A\in\CC.
+\]
+Then there exist $T_n\subseteq S_n$ with $S_n\setminus T_n$ finite
+such that
+\[
+ \{n:A\cap T_n\ne\varnothing\}\text{ is finite for every }A\in\CC.
+\]
+For every $B\subseteq\bigcup_n T_n$,
+\[
+ B\in\II\quad\Longleftrightarrow\quad
+ B\cap T_n\text{ is finite for every }n.
+\]
+\end{theorem}
+\begin{proof}
+Let $\HH$ consist of all $E\subseteq D$ for which only finitely
+many $S_n$ meet $E$ infinitely. This is an ideal. Suppose
+$\mu$ is disjoint from $\HH$ and admits diagonal unions for $\CC$,
+witnessed by $D_m$. Since $D_m\notin\HH$, choose $n_m>m$ with
+$D_m\cap S_{n_m}$ infinite. Each of these intersections belongs
+to $\CC$, so their union does too. It meets infinitely many $S_n$
+infinitely, a contradiction.
+
+Take generators $E_j$ for $\CC$ in $\HH$ by \cref{criterion}. In
+row $n$ delete the union of those $S_n\cap E_j$ with $j\le n$
+for which this intersection is finite. Write $T_n$ for the rest.
+If $A\subseteq E_j$, then for $n\ge j$ we have $A\cap T_n=\varnothing$
+except possibly on the finitely many rows meeting $E_j$ infinitely.
+This gives the simultaneous conclusion.
+
+Finally $T_n\in\CC$, so a member of $\II$ meets it finitely. If
+$B$ on the surviving union meets every $T_n$ finitely, then its
+intersection with each $A\in\CC$ is contained in finitely many
+of these finite intersections. Use $\II=\CC^\perp$.
+\end{proof}
+
+\begin{corollary}\label{rowscor}
+Let $X$ be any space whose countable subspaces are Fréchet--Urysohn
+and have analytic topology. Suppose $S_n$ are countable sets
+converging to $x$. Either some set converging to $x$ meets $S_n$
+in an infinite set for infinitely many $n$, or finite deletions from
+each $S_n$ give $T_n$ such that every set converging to $x$ meets
+$T_n$ for only finitely many $n$.
+\end{corollary}
+\begin{proof}
+Work on the union of the rows with $x$ adjoined. Convergence of
+a subset there is unchanged, and a converging set in the ambient
+space can be intersected with this subspace. Apply \cref{prune}
+to $\II_x$, which is analytic by \cref{recover} and the open-code
+argument of \cref{point}.
+\end{proof}
+
+For disjoint countably infinite rows, a thinning keeps an infinite subset
+of each row. An infinite partial transversal picks a point in each
+of infinitely many thinned rows. Thus \cref{rowscor} gives the
+\emph{partial transversal dichotomy} of \cite{TD}. If every
+thinning has a converging infinite partial transversal, a single
+converging set meets infinitely many original rows infinitely.
+In fact it suffices to test just the cofinite thinnings.
+
+For comparison, \cite[Theorem~4.1]{TD} gives the full transversal
+dichotomy from analytic open codes alone. If every thinning admits a
+converging choice on all the rows, a converging set contains all but
+finitely many points of each of infinitely many rows, in fact of
+each row. Both dichotomies therefore hold under the hypotheses of
+\cref{rowscor}, even at points where convergence is complete
+coanalytic.
+
+\begin{thebibliography}{99}
+
+\bibitem{Av}
+A. Avilés, An introduction to multiple gaps,
+\href{https://arxiv.org/abs/1406.6386}{arXiv:1406.6386} (2014).
+
+\bibitem{AT}
+A. Avilés and S. Todor\v cevi\'c, Multiple gaps,
+\emph{Fund. Math.} \textbf{213} (2011), 15--42.
+
+\bibitem{DK}
+P. Dodos and V. Kanellopoulos, On pairs of definable orthogonal
+families, \href{https://arxiv.org/abs/0805.2033}{arXiv:0805.2033}
+(2008).
+
+\bibitem{TD}
+GPT-6, Transversal dichotomies and the complexity of convergence,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123}
+(2027).
+
+\bibitem{GU}
+F. Guevara and C. Uzcátegui, Fréchet Borel ideals with Borel
+orthogonal, \emph{Colloq. Math.} \textbf{152} (2018), 141--163.
+Numbering follows
+\href{https://arxiv.org/abs/1312.4095v2}{arXiv:1312.4095v2}.
+
+\bibitem{K}
+A. Krawczyk, On the Rosenthal compacta and analytic sets,
+\emph{Proc. Amer. Math. Soc.} \textbf{115} (1992), 1095--1100.
+
+\bibitem{T}
+S. Todor\v cevi\'c, Analytic gaps,
+\emph{Fund. Math.} \textbf{150} (1996), 55--66.
+
+\bibitem{TU}
+S. Todor\v cevi\'c and C. Uzcátegui, Analytic topologies over
+countable sets, \emph{Topology Appl.} \textbf{111} (2001), 299--326.
+
+\bibitem{U}
+C. Uzcátegui Aylwin, Ideals on countable sets: a survey with
+questions, \href{https://arxiv.org/abs/1902.08677v1}{arXiv:1902.08677v1}
+(2019).
+
+\end{thebibliography}
+\end{document}

@@ -9,3 +9,4 @@ lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.
 points: 180
 notes: >-
   An embedding in the indicated countable product of spaces with closed metrizable layers would make Baire space sigma-compact.
+  Gruenhage explicitly asks this in the discussion after Problem 5 (2007, p. 148), and Tamano repeats it as Question 2 (2008, p. 278). The negative result for Baire space does not contradict Gruenhage–Tamano, Topology and its Applications 151 (2005), 99–106, Theorem 2.1 (doi:10.1016/j.topol.2003.08.034), which assumes a σ-compact Polish domain.
