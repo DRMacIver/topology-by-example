@@ -157,6 +157,10 @@ theorem not_t2Space : ¬T2Space (PuncturedDenseOpen F) :=
   have := punctured_nonempty (F := F)
   DenseOpen.not_t2Space punctured_crowded
 
+instance separableSpace : SeparableSpace (PuncturedDenseOpen F) :=
+  have := punctured_separable (F := F)
+  DenseOpen.separableSpace
+
 instance preirreducibleSpace : PreirreducibleSpace (PuncturedDenseOpen F) := by
   refine ⟨fun U V hU hV ⟨x, _, hx⟩ ⟨y, _, hy⟩ ↦ ?_⟩
   rw [univ_inter]
@@ -181,6 +185,10 @@ theorem finite_displacements (hF : F.Nonempty) (e : punctured F ≃ₜ punctured
     (range fun y ↦ (e y).val - y.val).Finite :=
   (profile_punctured hF).disp e
 
+theorem finite_of_isCompact (K : Set (PuncturedDenseOpen F)) (hK : IsCompact K) : K.Finite :=
+  DenseOpen.finite_of_isCompact punctured_crowded ((mk_subtype_le _).trans card_group)
+    punctured_sequences K hK
+
 /-- Compact sets have nowhere dense closure in the subspace topology. -/
 theorem compact_nowhereDense (K : Set (PuncturedDenseOpen F)) (hK : IsCompact K) :
     interior (closure (toDop ⁻¹' K)) = ∅ :=
@@ -203,6 +211,9 @@ theorem torsionHomeomorphismGroup (hF : F.Nonempty) :
   have := (profile_punctured hF).periodic
   have := punctured_zeroDimensional (F := F)
   DenseOpen.torsion punctured_generated
+
+theorem not_countable (hF : F.Nonempty) : ¬Countable (PuncturedDenseOpen F) :=
+  not_countable_iff.2 (profile_punctured hF).large
 
 theorem not_countableHomeomorphismGroup (hF : F.Nonempty) :
     ¬CountableHomeomorphismGroup (PuncturedDenseOpen F) :=

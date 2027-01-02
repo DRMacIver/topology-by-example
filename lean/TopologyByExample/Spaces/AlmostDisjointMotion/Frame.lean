@@ -7,11 +7,17 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Basic.Countable.Defs
+public import Mathlib.Data.Finite.Perm
+public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
+public import Mathlib.Basic.Finite.Prod
+public import Mathlib.Basic.Finite.Sum
+public import Mathlib.Algebra.Group.Action.Basic
+public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
+public import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Algebra.Group.PUnit
 import Mathlib.Order.Filter.Finite
 import Mathlib.Tactic
 
@@ -35,11 +41,13 @@ Deklan Webster.
 open Set Filter Function
 open scoped Pointwise
 
+@[expose] public section
+
 namespace TopologyByExample.AlmostDisjointMotion
 
 /-- An increasing sequence of finite subgroups with retractions and with many stabilisers and
 motions. -/
-public structure Frame (G X : Type) [Group G] [MulAction G X] where
+structure Frame (G X : Type) [Group G] [MulAction G X] where
   /-- The finite subgroups. -/
   lev : ℕ → Subgroup G
   /-- The retractions onto the finite subgroups. -/
@@ -56,11 +64,15 @@ public structure Frame (G X : Type) [Group G] [MulAction G X] where
 
 /-- An action of a finite group on a finite set. -/
 structure Stage where
+  /-- The group. -/
   G : Type
+  /-- The set. -/
   X : Type
+  /-- The group structure. -/
   group : Group G
   finG : Finite G
   finX : Finite X
+  /-- The action. -/
   act : G →* Equiv.Perm X
 
 attribute [instance] Stage.group Stage.finG Stage.finX
@@ -416,19 +428,26 @@ theorem exists_swap (E : Set Points) (hE : E.Finite) (a : Points) (ha : a ∉ E)
   · rwa [(mk_eq_iff hx hz).2 h.symm]
   · rwa [(mk_eq_iff hy hz).2 h.symm]
 
+/-- The finite subgroups, retractions, stabilisers and motions of the limit group. -/
+def frame : Frame Lim Points where
+  lev := lev
+  ret := ret
+  mono := lev_mono
+  fin := lev_finite
+  exh := fun g ↦ g.property.2
+  ret_mem := fun n g ↦ follows_cut n g
+  ret_eq := fun n g hg ↦ eq_of_lev (follows_cut n g) hg (cut_eq g.property.1 le_rfl)
+  ret_ret := fun _ _ h g ↦ Subtype.ext (funext (cut_cut h g))
+  rich := exists_stabilizer
+  swap := exists_swap
+
+/-- The first finite group is trivial. -/
+theorem frame_ret_zero (g : Lim) : frame.ret 0 g = 1 :=
+  eq_of_lev (follows_cut 0 _) (one_mem (lev 0)) (show (_ : Unit) = _ from rfl)
+
 /-- There is an action of this kind on a countable set. -/
-public theorem exists_frame : ∃ (G X : Type) (_ : Group G) (_ : MulAction G X),
+theorem exists_frame : ∃ (G X : Type) (_ : Group G) (_ : MulAction G X),
     Countable X ∧ Nonempty (Frame G X) :=
-  ⟨Lim, Points, inferInstance, inferInstance, inferInstance,
-    ⟨{lev := lev
-      ret := ret
-      mono := lev_mono
-      fin := lev_finite
-      exh := fun g ↦ g.property.2
-      ret_mem := fun n g ↦ follows_cut n g
-      ret_eq := fun n g hg ↦ eq_of_lev (follows_cut n g) hg (cut_eq g.property.1 le_rfl)
-      ret_ret := fun _ _ h g ↦ Subtype.ext (funext (cut_cut h g))
-      rich := exists_stabilizer
-      swap := exists_swap}⟩⟩
+  ⟨Lim, Points, inferInstance, inferInstance, inferInstance, ⟨frame⟩⟩
 
 end TopologyByExample.AlmostDisjointMotion

@@ -163,29 +163,13 @@ theorem Patterns.generated [Nontrivial F] [Uncountable J] (h : Patterns φ) : Ge
 
 /-- If each infinite set contains a sequence whose subsets are separated by continuous functions
 and the space has at most continuum many points, then the compact sets of the topology of dense
-open sets are nowhere dense. -/
-theorem compact_nowhereDense [T2Space Y] (hc : Crowded Y) (hcard : #Y ≤ 𝔠)
+open sets are finite. -/
+theorem finite_of_isCompact [T2Space Y] (hc : Crowded Y) (hcard : #Y ≤ 𝔠)
     (hi : ∀ A : Set Y, A.Infinite → ∃ x : ℕ → Y, (∀ n, x n ∈ A) ∧
       ∀ b : ℕ → Prop, ∃ C : Set Y, IsClopen C ∧ ∀ n, x n ∈ C ↔ b n)
-    (K : Set (Dop Y)) (hK : IsCompact K) : interior (closure (toDop ⁻¹' K)) = ∅ := by
+    (K : Set (Dop Y)) (hK : IsCompact K) : (toDop ⁻¹' K).Finite := by
   classical
-  have hfin {A : Set Y} (hA : A.Finite) : interior A = ∅ := by
-    by_contra! hne
-    obtain ⟨y, hy⟩ := hne
-    have h1 : IsOpen (interior A \ (A \ {y})) := isOpen_interior.sdiff hA.sdiff.isClosed
-    refine hc y ?_
-    convert h1 using 1
-    ext u
-    constructor
-    · rintro rfl
-      exact ⟨hy, fun h ↦ h.2 rfl⟩
-    · rintro ⟨h2, h3⟩
-      by_contra h4
-      exact h3 ⟨interior_subset h2, h4⟩
-  by_cases hKf : (toDop ⁻¹' K).Finite
-  · rw [hKf.isClosed.closure_eq]
-    exact hfin hKf
-  exfalso
+  by_contra hKf
   obtain ⟨x, hxK, hx⟩ := hi _ hKf
   let N : Set Y := closure (range x)
   have hN : interior N = ∅ := by
@@ -234,5 +218,29 @@ theorem compact_nowhereDense [T2Space Y] (hc : Crowded Y) (hcard : #Y ≤ 𝔠)
   have h1 := (mk_le_of_injective hinj).trans hcard
   rw [mk_ultrafilter_of_infinite, mk_nat, two_power_aleph0] at h1
   exact (cantor _).not_ge h1
+
+/-- Under the same conditions the compact sets of the topology of dense open sets are nowhere
+dense. -/
+theorem compact_nowhereDense [T2Space Y] (hc : Crowded Y) (hcard : #Y ≤ 𝔠)
+    (hi : ∀ A : Set Y, A.Infinite → ∃ x : ℕ → Y, (∀ n, x n ∈ A) ∧
+      ∀ b : ℕ → Prop, ∃ C : Set Y, IsClopen C ∧ ∀ n, x n ∈ C ↔ b n)
+    (K : Set (Dop Y)) (hK : IsCompact K) : interior (closure (toDop ⁻¹' K)) = ∅ := by
+  classical
+  have hfin {A : Set Y} (hA : A.Finite) : interior A = ∅ := by
+    by_contra! hne
+    obtain ⟨y, hy⟩ := hne
+    have h1 : IsOpen (interior A \ (A \ {y})) := isOpen_interior.sdiff hA.sdiff.isClosed
+    refine hc y ?_
+    convert h1 using 1
+    ext u
+    constructor
+    · rintro rfl
+      exact ⟨hy, fun h ↦ h.2 rfl⟩
+    · rintro ⟨h2, h3⟩
+      by_contra h4
+      exact h3 ⟨interior_subset h2, h4⟩
+  have hKf := finite_of_isCompact hc hcard hi K hK
+  rw [hKf.isClosed.closure_eq]
+  exact hfin hKf
 
 end TopologyByExample.DenseOpen
