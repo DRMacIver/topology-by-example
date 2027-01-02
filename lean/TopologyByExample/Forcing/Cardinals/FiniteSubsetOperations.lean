@@ -140,6 +140,35 @@ theorem isFiniteIn_zfNat (k : ℕ) :
   ⟨k, idFunc (zfNat k), idFunc_mem (trans omega_mem (zfNat_mem_omega k)),
     isBijection_idFunc (zfNat k)⟩
 
+/-- If `F ∈ M` injects into a natural number in `M`, then `F` is finite in `M`. -/
+theorem isFiniteIn_of_hasInjectionIn_zfNat {F : ZFSet.{u}} {k : ℕ} (hFM : F ∈ M)
+    (hInj : HasInjectionIn M F (zfNat.{u} k)) : IsFiniteIn M F := by
+  obtain ⟨e, -, he⟩ := hInj
+  have hp {x : ZFSet.{u}} (hx : x ∈ F) : ZFSet.pair x (apply e x) ∈ e :=
+    pair_apply_mem (isFunction_of_isFunc he.1) (dom_eq_of_isFunc he.1 ▸ hx)
+  have hk {x : ZFSet.{u}} (hx : x ∈ F) := (ZFSet.pair_mem_prod.mp (he.1.1 (hp hx))).2
+  exact isFiniteIn_of_finite hFM (Set.Finite.of_injOn (f := apply e) (fun x hx ↦ hk hx)
+    (fun x hx y hy h ↦ he.2 x hx y hy _ (hk hx) (hp hx) (h ▸ hp hy))
+      (isFiniteIn_zfNat (M := M) k).finite)
+
+/-- The range of a finite sequence in `M` is finite in `M`. -/
+theorem isFiniteIn_ran_of_finSeq {A s : ZFSet.{u}} {k : ℕ} (hs : s ∈ M)
+    (hsF : ZFSet.IsFunc (zfNat.{u} k) A s) : IsFiniteIn M (ran s) :=
+  isFiniteIn_of_finite (ran_mem hs) (((isFiniteIn_zfNat (M := M) k).finite.image (apply s)).subset
+    fun y hy ↦ by
+      obtain ⟨i, hi, rfl⟩ := (mem_ran_iff (isFunction_of_isFunc hsF)).mp hy
+      rw [dom_eq_of_isFunc hsF] at hi
+      exact ⟨i, hi, rfl⟩)
+
+/-- A set `F` is finite in `M` if and only if it injects into some natural number in `M`. -/
+theorem isFiniteIn_iff_exists_hasInjectionIn_omega {F : ZFSet.{u}} (hFM : F ∈ M) :
+    IsFiniteIn M F ↔ ∃ n ∈ ZFSet.omega.{u}, HasInjectionIn M F n := by
+  refine ⟨fun ⟨k, h⟩ ↦ ?_, fun ⟨n, hn, h⟩ ↦ ?_⟩
+  · obtain ⟨f, hf, hfi, -⟩ := hasBijectionIn_symm (trans omega_mem (zfNat_mem_omega k)) hFM h
+    exact ⟨zfNat k, zfNat_mem_omega k, f, hf, hfi⟩
+  · obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
+    exact isFiniteIn_of_hasInjectionIn_zfNat hFM h
+
 /-- Every finite set of natural numbers is bounded. -/
 theorem finSubset_omega_bounded {N : Set ZFSet.{u}} [TransitiveZF N]
     {s : ZFSet.{u}} (hs : s ∈ finSubsetsIn N ZFSet.omega) :

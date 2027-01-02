@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.Reals.CylinderBasis
+public import TopologyByExample.Forcing.Internal.Language.Menger
 
 /-!
 # Menger productivity for the ordinary open-cover property
@@ -32,7 +32,16 @@ def Mp (M : Set ZFSet.{u}) [TransitiveZF M] : Prop :=
     MengerOpen M X (cantorOpens M X) → MengerOpen M Y (cantorOpens M Y) →
     MengerOpen M (ZFSet.prod X Y) (productOpens M X (cantorOpens M X) Y (cantorOpens M Y))
 
-derive_zf Mp unfolding cantorRealsIn
+open Language in
+theorem Mp.language {M : Set ZFSet.{u}} [TransitiveZF M] :
+    MembershipModel.Topology.Mp (view M) ↔ Mp M := by
+  refine exists_naturals.trans ?_
+  simp only [two, functionSpace, exists_eq_left]
+  refine all_sub fun X _ ↦ all_sub fun Y _ ↦ ?_
+  simp only [cantorOpens_iff, exists_eq_left]
+  exact imp_congr mengerOpen (imp_congr mengerOpen mengerProduct)
+
+interpret_membership Mp from MembershipModel.Topology.Mp using Mp.language
 
 variable {M : Set ZFSet.{u}} [TransitiveZF M] {X Y : ZFSet.{u}}
 

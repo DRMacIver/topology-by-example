@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Internal.Alpha
 public import TopologyByExample.Forcing.Internal.BasicFormula
+public import TopologyByExample.Forcing.Internal.Language.Alpha
 
 /-!
 # Uniformity of the α-properties
@@ -23,6 +24,6 @@ derive_zf ConvergingSet
 derive_zf AlphaOne unfolding Amalgamates
 derive_zf AlphaTwo unfolding Amalgamates
 
-derive_zf Al unfolding ForSpaces
+interpret_membership Al from MembershipModel.Topology.Al using Language.al_iff
 
 end TopologyByExample.Forcing.Internal

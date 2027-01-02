@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Internal.Basic
+public import TopologyByExample.Forcing.Internal.Language.Sequences
 public import TopologyByExample.Forcing.FormulaMeta.Derive
 
 /-!
@@ -36,8 +36,8 @@ derive_zf SeqCompact
 derive_zf Sequential
 derive_zf Small
 
-derive_zf T unfolding ForSpaces
-derive_zf A unfolding ForSpaces
-derive_zf V unfolding ForSpaces
+interpret_membership T from MembershipModel.Topology.T using Language.t_iff
+interpret_membership A from MembershipModel.Topology.A using Language.a_iff
+interpret_membership V from MembershipModel.Topology.V using Language.v_iff
 
 end TopologyByExample.Forcing.Internal

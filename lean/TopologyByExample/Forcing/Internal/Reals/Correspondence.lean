@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.TowerAutomorphisms.Principle
 public import TopologyByExample.Forcing.Definability.CountableChoice
 public import TopologyByExample.Forcing.FormulaMeta.Derive
+public import TopologyByExample.Forcing.Internal.Language.ModFinite
 import TopologyByExample.Forcing.Combinatorics.InfiniteSets
 
 /-!
@@ -120,7 +121,15 @@ def Tr (M : Set ZFSet.{u}) [TransitiveZF M] : Prop :=
       ∃ g ∈ M, ZFSet.IsFunc ZFSet.omega ZFSet.omega g ∧
         GivenByMap ZFSet.omega (powersetIn M ZFSet.omega) F g
 
-derive_zf Tr unfolding ModFinite.Total LiftsOrderAut GivenByMap
+open Language in
+theorem Tr.language {M : Set ZFSet.{u}} [TransitiveZF M] :
+    MembershipModel.Topology.Tr (view M) ↔ Tr M := by
+  refine exists_naturals.trans ?_
+  simp only [power_iff, exists_eq_left]
+  exact all fun _ ↦ imp_congr total (imp_congr liftsOrderAut
+    (ex fun _ ↦ and_congr maps givenByMap))
+
+interpret_membership Tr from MembershipModel.Topology.Tr using Tr.language
 
 namespace Tr
 

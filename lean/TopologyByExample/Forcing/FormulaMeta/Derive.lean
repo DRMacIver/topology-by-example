@@ -112,4 +112,35 @@ elab_rules : command
         unfold $ds:ident*
         uform_auto))
 
+/-- Use the explicit sentence of a predicate of arbitrary membership structures.
+The bridge relates its reading on transitive classes to the internal API. -/
+syntax "interpret_membership " ident " from " ident " using " ident : command
+
+elab_rules : command
+| `(command| interpret_membership $id:ident from $src:ident using $bridge:ident) => do
+  let decl ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo src
+  let φ := mkIdent (decl ++ `formula)
+  let closed := mkIdent (decl ++ `closed)
+  let holds := mkIdent (decl ++ `holds)
+  let code := mkIdentFrom id (id.getId ++ `statement)
+  let meaning := mkIdentFrom id (id.getId ++ `meaning)
+  let weak := mkIdentFrom id (id.getId ++ `exists_sentence_zf)
+  let strong := mkIdentFrom id (id.getId ++ `exists_sentence)
+  elabCommand (← `(command|
+    /-- The same first-order sentence in arbitrary structures and in forcing. -/
+    def $code : Statement (fun M _ ↦ $id M) :=
+      ⟨$φ, $closed, fun M _ ↦
+        (MembershipModel.holds_ofClass TransitiveZF.nonempty $closed).symm.trans
+          (($holds _).trans $bridge)⟩))
+  elabCommand (← `(command|
+    /-- This interpretation needs no structural hypothesis on V. -/
+    theorem $meaning (V : MembershipModel) : V.Holds (Statement.sentence $code) ↔ $src V :=
+      $holds V))
+  elabCommand (← `(command|
+    /-- Uniform over transitive models of ZF. -/
+    theorem $weak : HasSentenceZF (fun M _ ↦ $id M) := Statement.hasSentence $code))
+  elabCommand (← `(command|
+    /-- The same statement on restricting to models of ZFC. -/
+    theorem $strong : HasSentence (fun M _ ↦ $id M) := HasSentenceZF.zfc $weak))
+
 end TopologyByExample.Forcing.FormulaMeta

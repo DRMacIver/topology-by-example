@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Internal.Paracompact
 public import TopologyByExample.Forcing.Internal.SeparationFormula
+public import TopologyByExample.Forcing.Internal.Language.Paracompact
 
 /-!
 # Uniformity of the Corson compactum assertion
@@ -28,6 +29,6 @@ derive_zf HereditarilyParacompact
 derive_zf CorsonFamily
 derive_zf HasCorsonFamily
 
-derive_zf Hp unfolding ForSpaces
+interpret_membership Hp from MembershipModel.Topology.Hp using Language.hp_iff
 
 end TopologyByExample.Forcing.Internal

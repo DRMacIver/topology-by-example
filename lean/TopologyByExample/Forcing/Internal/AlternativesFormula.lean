@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Internal.Alternatives
 public import TopologyByExample.Forcing.Internal.BasicFormula
+public import TopologyByExample.Forcing.Internal.Language.Alternatives
 
 /-!
 # Uniformity of the three alternatives
@@ -27,6 +28,6 @@ derive_zf BetaSequence
 derive_zf CountablePiCharacter
 derive_zf NontrivialSequence
 
-derive_zf I unfolding ForSpaces
+interpret_membership I from MembershipModel.Topology.I using Language.i_iff
 
 end TopologyByExample.Forcing.Internal

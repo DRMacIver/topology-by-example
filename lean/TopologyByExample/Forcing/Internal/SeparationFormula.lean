@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Internal.Separation
 public import TopologyByExample.Forcing.Internal.BasicFormula
+public import TopologyByExample.Forcing.Internal.Language.Expansions
 
 /-!
 # Uniformity of separation properties
@@ -32,11 +33,11 @@ derive_zf FirstCountable
 derive_zf DiscreteIn
 derive_zf DisjointExpansion
 
-derive_zf L unfolding ForSpaces
-derive_zf N unfolding ForSpaces
-derive_zf K unfolding ForSpaces
-derive_zf B unfolding ForSpaces
-derive_zf J unfolding ForSpaces
-derive_zf F unfolding ForSpaces
+interpret_membership L from MembershipModel.Topology.L using Language.l_iff
+interpret_membership N from MembershipModel.Topology.N using Language.n_iff
+interpret_membership K from MembershipModel.Topology.K using Language.k_iff
+interpret_membership B from MembershipModel.Topology.B using Language.b_iff
+interpret_membership J from MembershipModel.Topology.J using Language.j_iff
+interpret_membership F from MembershipModel.Topology.F using Language.f_iff
 
 end TopologyByExample.Forcing.Internal

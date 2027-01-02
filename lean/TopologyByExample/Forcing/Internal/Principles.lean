@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.Internal.SeparationFormula
 public import TopologyByExample.Forcing.Internal.Reals.Mp
 public import TopologyByExample.Forcing.Internal.Reals.Correspondence
 public import TopologyByExample.Forcing.Logic.ConnectStatements
+public import TopologyByExample.Forcing.Logic.Principles
 
 /-!
 # Signed statements of the fourteen topological principles
@@ -29,11 +30,6 @@ David R. MacIver.
 universe u
 
 namespace TopologyByExample.Forcing.Internal
-
-/-- The names from the universe table. -/
-inductive Principle where
-  | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr
-  deriving DecidableEq, Repr
 
 namespace Principle
 
@@ -55,56 +51,63 @@ def holds : Principle → ZFProperty.{u}
   | .Al => Internal.Al
   | .Tr => Internal.Tr
 
+theorem language (c : Principle) (M : Set ZFSet.{u}) [TransitiveZF M] :
+    c.read (Language.view M) ↔ c.holds M := by
+  cases c with
+  | L => exact Language.l_iff
+  | N => exact Language.n_iff
+  | K => exact Language.k_iff
+  | T => exact Language.t_iff
+  | A => exact Language.a_iff
+  | B => exact Language.b_iff
+  | J => exact Language.j_iff
+  | V => exact Language.v_iff
+  | I => exact Language.i_iff
+  | Hp => exact Language.hp_iff
+  | F => exact Language.f_iff
+  | Mp => exact Internal.Mp.language
+  | Al => exact Language.al_iff
+  | Tr => exact Internal.Tr.language
+
 /-- The same sentence used by the individual property. -/
-def statement : (c : Principle) → Statement.{u} c.holds
-  | .L => Internal.L.statement
-  | .N => Internal.N.statement
-  | .K => Internal.K.statement
-  | .T => Internal.T.statement
-  | .A => Internal.A.statement
-  | .B => Internal.B.statement
-  | .J => Internal.J.statement
-  | .V => Internal.V.statement
-  | .I => Internal.I.statement
-  | .Hp => Internal.Hp.statement
-  | .F => Internal.F.statement
-  | .Mp => Internal.Mp.statement
-  | .Al => Internal.Al.statement
-  | .Tr => Internal.Tr.statement
+def statement (c : Principle) : Statement.{u} c.holds :=
+  ⟨c.formula, c.closed, fun M _ ↦
+    (MembershipModel.holds_ofClass TransitiveZF.nonempty c.closed).symm.trans
+    ((c.meaning _).trans (c.language M))⟩
 
 end Principle
 
-/-- A requirement that a specified assertion hold or fail. -/
-inductive Test where
-  | yes (c : Principle)
-  | no (c : Principle)
-  deriving DecidableEq, Repr
-
 namespace Test
-
-/-- Require one value of a truth assignment. -/
-def matchesAt (v : Principle → Prop) : Test → Prop
-  | .yes c => v c
-  | .no c => ¬ v c
 
 def holds (t : Test) : ZFProperty.{u} := fun M _ ↦ t.matchesAt fun c ↦ c.holds M
 
+theorem language (t : Test) (M : Set ZFSet.{u}) [TransitiveZF M] :
+    t.read (Language.view M) ↔ t.holds M := by
+  cases t with
+  | yes c => exact c.language M
+  | no c => exact not_congr (c.language M)
+
 /-- A negative entry negates the positive entry's actual sentence. -/
-def statement : (t : Test) → Statement.{u} t.holds
-  | .yes c => c.statement
-  | .no c => c.statement.not
+def statement (t : Test) : Statement.{u} t.holds :=
+  ⟨t.formula, t.closed, fun M _ ↦
+    (MembershipModel.holds_ofClass TransitiveZF.nonempty t.closed).symm.trans
+      ((t.meaning _).trans (t.language M))⟩
 
 end Test
-
-/-- A finite list of requirements imposed simultaneously. -/
-abbrev Row := List Test
 
 namespace Row
 
 def holds (r : Row) : ZFProperty.{u} := fun M _ ↦ ∀ t ∈ r, t.holds M
 
+theorem language (r : Row) (M : Set ZFSet.{u}) [TransitiveZF M] :
+    read r (Language.view M) ↔ holds r M :=
+  forall_congr' fun t ↦ forall_congr' fun _ ↦ t.language M
+
 /-- A single first-order conjunction, including the empty conjunction. -/
-def statement (r : Row) : Statement.{u} (holds r) := Statement.all Test.statement r
+def statement (r : Row) : Statement.{u} (holds r) :=
+  ⟨formula r, closed r, fun M _ ↦
+    (MembershipModel.holds_ofClass TransitiveZF.nonempty (closed r)).symm.trans
+      ((meaning r _).trans (language r M))⟩
 
 theorem holds_nil (M : Set ZFSet.{u}) [TransitiveZF M] : holds [] M := by simp [holds]
 
