@@ -11,9 +11,9 @@ public import TopologyByExample.Forcing.Logic.ChoicePresentations
 /-!
 # From the first-order axioms back to the transitive-model interface
 
-Each closure field is recovered from the corresponding sentence.
-The two schemas are instantiated at the free-variable bound of the
-formula, so this works for arbitrary assignments with parameters.
+Collection follows from functional Replacement in ZF. We instantiate
+Separation and the derived Collection at the free-variable bound of
+the formula, so this works for arbitrary assignments with parameters.
 Transitivity is an external hypothesis. The construction does not
 assert that an arbitrary membership structure is well-founded.
 
@@ -126,8 +126,11 @@ theorem TransitiveZF.of_satisfies (ht : IsTransitiveClass M)
     intro φ ρ hρ a ha hex
     let n := φ.freeBound
     have hb : φ.freeBound ≤ n + 2 := Nat.le_add_right _ _
-    have he := h (zfcCollection φ n) (.inl ⟨.collection, trivial, φ, n, hb, rfl⟩)
-    have hs := satisfies_allN_apply hρ (isSentence_zfcCollection hb) he
+    have d := AxiomSystem.zf_equivalence.2 (zfcCollection φ n)
+      (.inl ⟨.collection, trivial, φ, n, hb, rfl⟩)
+    have hs := realize_allN_apply (n := n) hρ <|
+      d.sound (fun ψ hψ σ _ ↦ (realize_of_isSentence (isSentence_zfTheory ψ hψ) σ).mpr (h ψ hψ))
+        (fun i ↦ ρ (i + n)) (fun _ ↦ hρ _)
     rw [realize_all] at hs
     have h' := hs a ha
     rw [realize_imp, realize_ball_of_transitive ht ha, realize_ex] at h'

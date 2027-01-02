@@ -10,8 +10,8 @@ public import TopologyByExample.Forcing.Logic.LegacyCountermodel
 /-!
 # How changing the choice sentence changes proof dependencies
 
-Under the original ZFC presentation the two named assumptions
-Foundation and ordinal Choice are each indispensable for a proof
+When ZF is extended by the original ordinal-surjection Choice sentence,
+Foundation and that sentence are each indispensable for a proof
 of sequentiality of Cantor space. The same property follows with
 neither assumption when choice functions are included directly.
 
@@ -60,7 +60,7 @@ theorem zfc_drop_implies_choice :
   apply implies_of_models
   intro M hm
   refine (M.models_add _ _).mpr ⟨?_, M.profile_choice.mpr (hm.sound zfc_drop_choice)⟩
-  apply withCollection_implies_zermelo.models
+  apply zermelo_fragment.extends_system.implies.models
   apply models_drop_foundation.mp
   apply hm.restrict
   rintro φ (⟨a, ⟨hf, ha⟩, e⟩ | e)

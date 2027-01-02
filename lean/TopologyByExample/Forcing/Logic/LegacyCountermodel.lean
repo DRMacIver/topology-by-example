@@ -13,7 +13,7 @@ public import TopologyByExample.Forcing.Logic.CohenRow
 # A countermodel to the old ordinal test for Choice
 
 Every ZF counterexample to a switch-invariant sentence gives one for
-the original ZFC presentation with Foundation removed. This applies
+ZF with Foundation removed and the original Choice sentence added. This applies
 simultaneously to all fourteen topology questions and five choice
 questions. It also applies to sequentiality in Cantor space.
 
@@ -32,17 +32,18 @@ open ZFFormula
 
 open MembershipModel MembershipModel.Topology AxiomSystem Internal
 
-/-- A concrete example using the symmetric Cohen model. It satisfies
-the remaining ZFC sentences and even the surjection axiom, while ordinary
-choice functions, J and Hp all fail. -/
-theorem legacy_countermodel :
-    ∃ N : MembershipModel.{0}, N.Enumerated ∧ N.Models (legacyZFC.drop .foundation).theory ∧
+/-- The symmetric Cohen example retains Collection as well as Replacement
+after the change of membership. -/
+theorem legacy_countermodel_withCollection :
+    ∃ N : MembershipModel.{0}, N.Enumerated ∧
+      N.Models ((legacyZFC.drop .foundation).add .collection).theory ∧
       ¬ N.Holds zfcFoundation ∧ N.AtomSurjections ∧ N.Holds zfcChoice ∧
       ¬ N.Holds choiceFunctions ∧ ¬ N.OrdinalChoice ∧ CantorProfile N false ∧
       ¬ J N ∧ ¬ Hp N := by
   obtain ⟨M, he, hm, h⟩ := CantorProfile.zf_model false
   obtain ⟨N, hn, hf, ha, hs, count, keep⟩ := hm.atomCopy
-  have hz := withCollection_implies_zermelo.models (models_legacyZFC_drop_foundation.mp hn).1
+  have hw := hs.axioms.withCollection hm.reduct
+  have hz := withCollection_implies_zermelo.models hw
   have ac : ¬ N.Holds choiceFunctions :=
     fun e => Bool.noConfusion (h.choice.mp (hs.axioms.choice.mp e))
   have hc : CantorProfile N false := CantorProfile.of_signs hz
@@ -52,14 +53,25 @@ theorem legacy_countermodel :
     intro k
     exact ac ((N.holds_imp _ _).mp (hz.sound (OrdinalChoice.choice.proof.over _))
       ((OrdinalChoice.holds N).mpr k))
-  exact ⟨N, count he, hn, hf, ha, ha.legacy, ac, strict, hc, hc.not_j hz, hc.no_hp hz⟩
+  exact ⟨N, count he, (N.models_add _ _).mpr ⟨hn, ((N.models_add _ _).mp hw).2⟩,
+    hf, ha, ha.legacy, ac, strict, hc, hc.not_j hz, hc.no_hp hz⟩
+
+/-- The original surjection axiom holds, while ordinary choice functions,
+J and Hp all fail. -/
+theorem legacy_countermodel :
+    ∃ N : MembershipModel.{0}, N.Enumerated ∧ N.Models (legacyZFC.drop .foundation).theory ∧
+      ¬ N.Holds zfcFoundation ∧ N.AtomSurjections ∧ N.Holds zfcChoice ∧
+      ¬ N.Holds choiceFunctions ∧ ¬ N.OrdinalChoice ∧ CantorProfile N false ∧
+      ¬ J N ∧ ¬ Hp N := by
+  obtain ⟨N, he, hn, rest⟩ := legacy_countermodel_withCollection
+  exact ⟨N, he, ((N.models_add _ _).mp hn).1, rest⟩
 
 namespace SwitchInvariant
 
 variable {p : ZFFormula}
 
-/-- A first-order proof for an invariant sentence after dropping
-Foundation in the old ZFC presentation can be replayed in ZF. -/
+/-- A proof of an invariant sentence using the original Choice sentence
+with Foundation omitted can be replayed in ZF. -/
 theorem recoverLegacy (h : SwitchInvariant.{0} p)
     (hp : Provable (legacyZFC.drop .foundation).theory p) : Provable zf.theory p := by
   apply AxiomSystem.prove
