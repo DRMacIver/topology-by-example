@@ -6,62 +6,51 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import TopologyByExample.Spaces.ContactRigid.Groups.FusedWords
-import TopologyByExample.Spaces.ContactRigid.Fused
+import TopologyByExample.Spaces.ContactRigid.FusedSpace
+import TopologyByExample.Spaces.ContactRigid.Groups.LineActions
+import TopologyByExample.Spaces.ContactRigid.Consequences
+import TopologyByExample.Theorems.HomeomorphismGroupCore
 
 /-!
 # Homogeneity without interchange on non-Hausdorff T₁ spaces
 
-As in the Hausdorff examples, use the independent actions on words and the
-projective line. This time, keep points sharing their projective coordinate
-and their word with two letters identified from having disjoint neighbourhoods.
+Use the fused contact topologies on words times a projective line.
 
 This file was written by Codex (OpenAI's GPT-6 model) working under the direction
 of Evgenii Pavlov.
+
+Reorganised as a library module by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
 -/
 
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
 
 namespace TopologyByExample.OpenProblems.Resolved.FinitaryWords
 
-open TopologyByExample.FinitaryWords
-
-open ProjectiveAction ProjectiveMixed
-attribute [local instance] coord
-
-private theorem realise (K : Type) [Field K] [IsAlgClosed K] [NeZero (2 : K)] [Countable K] :
-    ∃ (_ : TopologicalSpace (Word × Option K)), T1Space (Word × Option K) ∧
-      ¬ T2Space (Word × Option K) ∧ ¬ CompactSpace (Word × Option K) ∧
-      ¬ StronglyLocallyHomogeneousSpace (Word × Option K) ∧
-      PreconnectedSpace (Word × Option K) ∧
-      (∀ g : G × projective K, Continuous (fun x : Word × Option K ↦ g • x)) ∧
-      (∀ e : (Word × Option K) ≃ₜ (Word × Option K), ∃ g : G × projective K,
-        ∀ x, e x = g • x) ∧ ¬ CompactOpenHomeoGroup (Word × Option K) := by
-  obtain ⟨D, hd, hs, hf⟩ := linked_graph (K := K)
-  have : Infinite (Word × Option K) := hd.to_type
-  obtain ⟨w, _, _, _⟩ := paired_ne
-  exact ContactRigid.fused_on hd (transitive trans) link_equivalence invariant linked hs hf
-    (linked_escape w)
+open TopologyByExample.ContactRigid
 
 /-- TBE-OP-6377. The group contains a translation of infinite order. -/
 public theorem op6377 : HomeomorphismProfile00100010001110001001000 := by
-  let K := AlgebraicClosure ℚ
-  have : Countable K := countable_field
-  have : Nonempty Word := ⟨paired_ne.choose⟩
-  obtain ⟨t, h1, h2, hn, hs, hp, hc, he, ho⟩ := realise K
-  obtain ⟨hcnt, hfo, hna, hfpp, hh⟩ := basic hc he trans fixed
-  exact ⟨Word × Option K, t, hcnt, hfo, hna, nontorsion hc, ho, hfpp, h2,
-    hp, h1, hn, hh, nonbi he unswappable, hs⟩
+  let X := FusedContact (AlgebraicClosure ℚ)
+  have : Infinite X := FusedContact.infinite
+  have : HomogeneousSpace X := FusedContact.homogeneous
+  have : HomeomorphismFixedPointProperty X := FusedContact.fixed_point
+  exact ⟨X, inferInstance, FusedContact.countable_homeo,
+    HomeoGroups.homogeneous_finitelyManyOrbits, not_abelian_of_fixed_point X,
+    FusedContact.not_torsion, FusedContact.not_compactOpen,
+    inferInstance, FusedContact.not_t2, inferInstance, inferInstance, FusedContact.not_compact,
+    inferInstance, FusedContact.not_bihomogeneous, FusedContact.not_slh⟩
 
 /-- TBE-OP-6413. All homeomorphisms have finite order. -/
 public theorem op6413 : HomeomorphismProfile00101010001110001001000 := by
-  let K := TorsionAction.F
-  have : Countable K := TorsionAction.countable_field
-  have : NeZero (2 : K) := TorsionAction.two_ne
-  have : Nonempty Word := ⟨paired_ne.choose⟩
-  obtain ⟨t, h1, h2, hn, hs, hp, hc, he, ho⟩ := realise K
-  obtain ⟨hcnt, hfo, hna, hfpp, hh⟩ := basic hc he trans fixed
-  exact ⟨Word × Option K, t, hcnt, hfo, hna, torsion he periodic TorsionAction.projective_period,
-    ho, hfpp, h2, hp, h1, hn, hh, nonbi he unswappable, hs⟩
+  let X := FusedContact TorsionAction.F
+  have : Infinite X := FusedContact.infinite
+  have : HomogeneousSpace X := FusedContact.homogeneous
+  have : HomeomorphismFixedPointProperty X := FusedContact.fixed_point
+  exact ⟨X, inferInstance, FusedContact.countable_homeo,
+    HomeoGroups.homogeneous_finitelyManyOrbits, not_abelian_of_fixed_point X,
+    FusedContact.torsion TorsionAction.projective_period, FusedContact.not_compactOpen,
+    inferInstance, FusedContact.not_t2, inferInstance, inferInstance, FusedContact.not_compact,
+    inferInstance, FusedContact.not_bihomogeneous, FusedContact.not_slh⟩
 
 end TopologyByExample.OpenProblems.Resolved.FinitaryWords

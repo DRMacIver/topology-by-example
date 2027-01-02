@@ -154,7 +154,8 @@ public theorem escape_from_sequence [Countable G] [Countable X] [Infinite X]
   rw [bad]
   simp
 
-/-- Use an escaping inverse test to realise the action with discontinuous inversion. -/
+/-- Use an escaping inverse test to realise the action with finite compact sets and discontinuous
+inversion. -/
 public theorem escape_on [Countable G] [Countable X] [Infinite X] {D : Set X} (hd : D.Infinite)
     (trans : ∀ x y : X, ∃ g : G, g • x = y)
     (fin : ∀ g : G, g ≠ 1 → {x ∈ D | g • x = x}.Finite)
@@ -162,14 +163,14 @@ public theorem escape_on [Countable G] [Countable X] [Infinite X] {D : Set X} (h
     ∃ (_ : TopologicalSpace X), T2Space X ∧ PreconnectedSpace X ∧
       (∀ g : G, Continuous (fun x : X ↦ g • x)) ∧
       (∀ e : X ≃ₜ X, ∃ g : G, ∀ x, e x = g • x) ∧
-      ¬ CompactOpenHomeoGroup X := by
+      (∀ K : Set X, IsCompact K → K.Finite) ∧ ¬ CompactOpenHomeoGroup X := by
   obtain ⟨c, u, r, sep, hz, bad, inj, conv, marks⟩ := escape_sequence hd trans fin esc
   let := coarse G c
   have : T2Space X := coarse_t2 sep
-  obtain ⟨t, ht, hp, hc, he, _, hn⟩ := escape_from_sequence (R := Eq) trans
+  obtain ⟨t, ht, hp, hc, he, hk, hn⟩ := escape_from_sequence (R := Eq) trans
     ⟨fun _ ↦ rfl, Eq.symm, Eq.trans⟩ (fun g _ _ h ↦ congrArg (fun x ↦ g • x) h)
     fin u r separation_eq (show (c z).2 = 0 by rw [hz]) bad inj conv marks
     (fun t ↦ @T2Space X t) (fun F _ ↦ ThinTopology.t2 F)
-  exact ⟨t, ht, hp, hc, he, hn⟩
+  exact ⟨t, ht, hp, hc, he, hk, hn⟩
 
 end TopologyByExample.ContactRigid

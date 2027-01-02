@@ -6,94 +6,64 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-public import TopologyByExample.OpenProblems.Resolved.ProjectiveMixed
-import TopologyByExample.Spaces.ContactRigid.Groups.ProjectiveProductEscape
-import TopologyByExample.Spaces.ContactRigid.EscapeRigid
+import TopologyByExample.Spaces.ContactRigid.EscapingSpace
+import TopologyByExample.Spaces.ContactRigid.Groups.ProductActions
+import TopologyByExample.Spaces.ContactRigid.Consequences
+import TopologyByExample.Theorems.HomeomorphismGroupCore
 
 /-!
-# Projective products with discontinuous inversion
+# The escaping contact topology of a projective square
 
-Escape in the projective coordinate lets us prescribe how translates of
-finitely many points behave while keeping a given inverse image outside
-an open neighbourhood. This gives discontinuity of inversion.
+Any two points can be interchanged, but agreement of first coordinates is an invariant of an
+ordered pair.
 
 This file was written by Codex (OpenAI's GPT-6 model) working under the direction
 of Evgenii Pavlov.
+
+Reorganised as a library module by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
 -/
 
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
-open Set
 
 namespace TopologyByExample.OpenProblems.Resolved.ProjectiveMixed
 
-open TopologyByExample.ProjectiveMixed
-
-open ProjectiveAction
-attribute [local instance] coord
-
-variable {G X : Type} [Group G] [Countable G] [Countable X] [MulAction G X] {D : Set X}
-
-private theorem escaped {K : Type} [Field K] [Countable K] [IsAlgClosed K] [NeZero (2 : K)]
-    (hd : D.Infinite) (trans : ∀ x y : X, ∃ g : G, g • x = y)
-    (fin : ∀ g : G, g ≠ 1 → {x ∈ D | g • x = x}.Finite) :
-    ∃ (_ : TopologicalSpace (X × Option K)), T2Space (X × Option K) ∧
-      PreconnectedSpace (X × Option K) ∧
-      (∀ g : G × projective K, Continuous (fun x : X × Option K ↦ g • x)) ∧
-      (∀ e : (X × Option K) ≃ₜ (X × Option K), ∃ g : G × projective K, ∀ x, e x = g • x) ∧
-      ¬ CompactOpenHomeoGroup (X × Option K) := by
-  have : Infinite X := hd.to_type
-  obtain ⟨E, he, hg⟩ := graph_set (K := K) hd fin
-  obtain ⟨x, _⟩ := hd.nonempty
-  exact ContactRigid.escape_on he (transitive trans) hg (escape x)
-
-/-- A first factor with an unswappable pair, using characteristic zero for the second. -/
-public theorem mixedQneg (hd : D.Infinite) (trans : ∀ x y : X, ∃ g : G, g • x = y)
-    (fin : ∀ g : G, g ≠ 1 → {x ∈ D | g • x = x}.Finite)
-    (fix : ∀ g : G, ∃ x : X, g • x = x)
-    (no : ∃ x y : X, ∀ g : G, g • x = y → g • y ≠ x) :
-    HomeomorphismProfile00100010001110001101000 := by
-  have : Countable (AlgebraicClosure ℚ) := countable_field
-  have : Infinite X := hd.to_type
-  obtain ⟨t, ht, hp, hc, he, hco⟩ := escaped (K := AlgebraicClosure ℚ) hd trans fin
-  obtain ⟨hcnt, hfo, hna, hfpp, hhom⟩ := basic hc he trans fix
-  exact ⟨X × Option (AlgebraicClosure ℚ), t, hcnt, hfo, hna, nontorsion hc, hco,
-    hfpp, ht, hp, hhom, nonbi he no⟩
-
-/-- A periodic first factor with an unswappable pair, using characteristic three. -/
-public theorem mixedFneg (hd : D.Infinite) (trans : ∀ x y : X, ∃ g : G, g • x = y)
-    (fin : ∀ g : G, g ≠ 1 → {x ∈ D | g • x = x}.Finite)
-    (fix : ∀ g : G, ∃ x : X, g • x = x)
-    (no : ∃ x y : X, ∀ g : G, g • x = y → g • y ≠ x)
-    (per : ∀ g : G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) :
-    HomeomorphismProfile00101010001110001101000 := by
-  let K := TorsionAction.F
-  have : Countable K := TorsionAction.countable_field
-  have : NeZero (2 : K) := TorsionAction.two_ne
-  have : Infinite X := hd.to_type
-  obtain ⟨t, ht, hp, hc, he, hco⟩ := escaped (K := K) hd trans fin
-  obtain ⟨hcnt, hfo, hna, hfpp, hhom⟩ := basic hc he trans fix
-  exact ⟨X × Option K, t, hcnt, hfo, hna, torsion he per TorsionAction.projective_period, hco,
-    hfpp, ht, hp, hhom, nonbi he no⟩
+open TopologyByExample.ContactRigid
+open ProjectiveAction (projective)
 
 /-- TBE-OP-6382. The projective square in characteristic zero. -/
 public theorem op6382 : HomeomorphismProfile00100011001110001101000 := by
-  let K := AlgebraicClosure ℚ
-  have : Countable K := countable_field
-  obtain ⟨t, ht, hp, hc, he, hco⟩ := escaped (K := K) (X := Option K) infinite_univ
-    line_trans fun g hg ↦ (finite_fixed g hg).subset fun _ hx ↦ hx.2
-  obtain ⟨hcnt, hfo, hna, hfpp, _⟩ := basic hc he line_trans fixed
-  exact ⟨Option K × Option K, t, hcnt, hfo, hna, nontorsion hc, hco, hfpp, ht, hp, bi hc he swap⟩
+  let X := EscapingContact
+    (projective (AlgebraicClosure ℚ) × projective (AlgebraicClosure ℚ))
+    (ProjectiveProduct (Option (AlgebraicClosure ℚ)) (AlgebraicClosure ℚ))
+  have : Infinite X := EscapingContact.infinite
+  have : HomogeneousSpace X := EscapingContact.homogeneous
+  have : CountableHomeomorphismGroup X := EscapingContact.countable_homeo
+  have : HomeomorphismFixedPointProperty X :=
+    EscapingContact.fixed_point (ProjectiveProduct.fixed ProjectiveAction.fixed)
+  exact ⟨X, inferInstance, inferInstance, HomeoGroups.homogeneous_finitelyManyOrbits,
+    not_abelian_of_fixed_point X,
+    EscapingContact.not_torsion (ProjectiveProduct.infinite_order _ _),
+    EscapingContact.not_compactOpen, inferInstance, inferInstance, inferInstance,
+    EscapingContact.bihomogeneous (ProjectiveProduct.swap ProjectiveProduct.line_swap),
+    EscapingContact.not_strongly_two ProjectiveProduct.not_two⟩
 
 /-- TBE-OP-6418. The projective square in characteristic three. -/
 public theorem op6418 : HomeomorphismProfile00101011001110001101000 := by
-  let K := TorsionAction.F
-  have : Countable K := TorsionAction.countable_field
-  have : NeZero (2 : K) := TorsionAction.two_ne
-  obtain ⟨t, ht, hp, hc, he, hco⟩ := escaped (K := K) (X := Option K) infinite_univ
-    line_trans fun g hg ↦ (finite_fixed g hg).subset fun _ hx ↦ hx.2
-  obtain ⟨hcnt, hfo, hna, hfpp, _⟩ := basic hc he line_trans fixed
-  exact ⟨Option K × Option K, t, hcnt, hfo, hna,
-    torsion he TorsionAction.projective_period TorsionAction.projective_period, hco,
-    hfpp, ht, hp, bi hc he swap⟩
+  let X := EscapingContact
+    (projective TorsionAction.F × projective TorsionAction.F)
+    (ProjectiveProduct (Option TorsionAction.F) TorsionAction.F)
+  have : Infinite X := EscapingContact.infinite
+  have : HomogeneousSpace X := EscapingContact.homogeneous
+  have : CountableHomeomorphismGroup X := EscapingContact.countable_homeo
+  have : HomeomorphismFixedPointProperty X :=
+    EscapingContact.fixed_point (ProjectiveProduct.fixed ProjectiveAction.fixed)
+  exact ⟨X, inferInstance, inferInstance, HomeoGroups.homogeneous_finitelyManyOrbits,
+    not_abelian_of_fixed_point X,
+    EscapingContact.torsion
+      (ProjectiveProduct.periodic TorsionAction.projective_period TorsionAction.projective_period),
+    EscapingContact.not_compactOpen, inferInstance, inferInstance, inferInstance,
+    EscapingContact.bihomogeneous (ProjectiveProduct.swap ProjectiveProduct.line_swap),
+    EscapingContact.not_strongly_two ProjectiveProduct.not_two⟩
 
 end TopologyByExample.OpenProblems.Resolved.ProjectiveMixed

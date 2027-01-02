@@ -6,46 +6,55 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import TopologyByExample.Spaces.ContactRigid.Groups.TorsionProfile
-import TopologyByExample.Spaces.ContactRigid.Groups.ProjectiveProfile
-import TopologyByExample.Spaces.ContactRigid.Marked
+import TopologyByExample.Spaces.ContactRigid.MarkedSpace
+import TopologyByExample.Spaces.ContactRigid.Groups.LineActions
+import TopologyByExample.Spaces.ContactRigid.Consequences
 
 /-!
-# Torsion examples with continuous composition
+# Torsion homeomorphism groups with continuous operations
 
-Use the affine and projective actions over the algebraic closure of the
-field with three elements. Only the projective example has the homeomorphism
+Use the marked contact topologies of the affine and projective groups over the algebraic
+closure of the field with three elements. Only the projective example has the homeomorphism
 fixed point property.
 
 This file was written by Codex (OpenAI's GPT-6 model) working under the direction
 of Evgenii Pavlov.
+
+Reorganised as a library module by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
 -/
 
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
 
 namespace TopologyByExample.OpenProblems.Resolved.TorsionAction
 
-open TopologyByExample.TorsionAction
+open TopologyByExample.ContactRigid
+open ProjectiveAction (projective)
 
-/-- TBE-OP-6362. The affine example on a countable field of positive characteristic. -/
+/-- TBE-OP-6362. The affine line over a countable field of positive characteristic. -/
 public theorem op6362 : HomeomorphismProfile00101111101100001101000 := by
-  have : Countable F := countable_field
-  obtain ⟨t, ht, hp, hc, he, hco⟩ := ContactRigid.marked_action
-    (AffineProfile.affine F) F AffineProfile.two AffineProfile.finite_fixed
-  obtain ⟨htwo, htor, hnc, hnm, hcnt, hslh, hcdh, hgrp⟩ :=
-    properties AffineProfile.two AffineProfile.finite_fixed affine_period hc he
-  exact ⟨F, t, htwo, htor, hnc, ht, hp, hnm, hcnt,
-    hco, affine_free hc, hslh, hcdh, hgrp⟩
+  let X := MarkedContact (AffineProfile.affine TorsionAction.F) TorsionAction.F
+  have : Infinite X := MarkedContact.infinite
+  have : HomogeneousSpace X := MarkedContact.homogeneous
+  have : CountableHomeomorphismGroup X := MarkedContact.countable_homeo
+  have two : StronglyTwoHomogeneousSpace X := MarkedContact.strongly_two AffineProfile.two
+  obtain ⟨hcpt, hmet, hslh, hcdh, hgrp⟩ := excluded X
+  exact ⟨X, inferInstance, two, MarkedContact.torsion TorsionAction.affine_period, hcpt,
+    inferInstance, inferInstance, hmet,
+    inferInstance, MarkedContact.compactOpen,
+    MarkedContact.not_fixed_point AffineProfile.free_element, hslh, hcdh, hgrp⟩
 
-/-- TBE-OP-6365. The projective example with the fixed point property for homeomorphisms. -/
+/-- TBE-OP-6365. The projective line, where every homeomorphism fixes a point. -/
 public theorem op6365 : HomeomorphismProfile00101111101110001101000 := by
-  have : Countable F := countable_field
-  have : NeZero (2 : F) := two_ne
-  obtain ⟨t, ht, hp, hc, he, hco⟩ := ContactRigid.marked_action
-    (ProjectiveAction.projective F) (Option F) ProjectiveAction.two ProjectiveAction.finite_fixed
-  obtain ⟨htwo, htor, hnc, hnm, hcnt, hslh, hcdh, _⟩ :=
-    properties ProjectiveAction.two ProjectiveAction.finite_fixed projective_period hc he
-  exact ⟨Option F, t, htwo, htor, hnc, ht, hp, hnm, hcnt,
-    hco, projective_fixed he, hslh, hcdh⟩
+  let X := MarkedContact (projective TorsionAction.F) (Option TorsionAction.F)
+  have : Infinite X := MarkedContact.infinite
+  have : HomogeneousSpace X := MarkedContact.homogeneous
+  have : CountableHomeomorphismGroup X := MarkedContact.countable_homeo
+  have two : StronglyTwoHomogeneousSpace X := MarkedContact.strongly_two ProjectiveAction.two
+  obtain ⟨hcpt, hmet, hslh, hcdh, _⟩ := excluded X
+  exact ⟨X, inferInstance, two, MarkedContact.torsion TorsionAction.projective_period, hcpt,
+    inferInstance, inferInstance, hmet,
+    inferInstance, MarkedContact.compactOpen, MarkedContact.fixed_point ProjectiveAction.fixed,
+    hslh, hcdh⟩
 
 end TopologyByExample.OpenProblems.Resolved.TorsionAction

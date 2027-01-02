@@ -7,18 +7,23 @@ module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 public import TopologyByExample.OpenProblems.FrontierMined.MonographQuestions
-import TopologyByExample.Spaces.ContactRigid.Groups.AffineProfile
-import TopologyByExample.Spaces.ContactRigid.Action
+import TopologyByExample.Spaces.ContactRigid.EscapingSpace
+import TopologyByExample.Spaces.ContactRigid.Groups.LineActions
+import TopologyByExample.Spaces.ContactRigid.Consequences
+import TopologyByExample.Theorems.HomeomorphismGroupCore
 
 /-!
-# The rational affine group acting on a countable connected Hausdorff space
+# The escaping contact topology of the rational affine group
 
-Use the action of the affine permutations of ℚ with the contact topology.
-Translations witness failure of the homeomorphism fixed point property, and
-the finiteness of compact subsets obstructs continuity of composition.
+The homeomorphism group is doubly transitive. All compact sets are finite, so continuous
+composition for the compact-open topology would make addition continuous on the affine line. This
+contradicts connectedness.
 
 This file was written by Codex (OpenAI's GPT-6 model) working under the direction
 of Evgenii Pavlov.
+
+Reorganised as a library module by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
 -/
 
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
@@ -26,29 +31,28 @@ open TopologyByExample.OpenProblems.FrontierMined
 
 namespace TopologyByExample.OpenProblems.Resolved.AffineProfile
 
-open TopologyByExample.AffineProfile
-
-private theorem witness :
-    ∃ (X : Type) (_ : TopologicalSpace X),
-      CountableHomeomorphismGroup X ∧ FinitelyManyOrbitsSpace X ∧
-      ¬ AbelianHomeomorphismGroup X ∧ ¬ TorsionHomeomorphismGroup X ∧
-      ¬ CompactOpenHomeoGroup X ∧ ¬ HomeomorphismFixedPointProperty X ∧
-      T2Space X ∧ PreconnectedSpace X ∧ StronglyTwoHomogeneousSpace X ∧
-      ¬ FiniteHomeomorphismGroup X := by
-  obtain ⟨t, ht, hp, hc, he, hf⟩ := ContactRigid.thin_action
-    (affine ℚ) ℚ two finite_fixed
-  obtain ⟨hcnt, hfo, hna, hnt, hnf, htwo, hinf⟩ := properties hc he
-  exact ⟨ℚ, t, hcnt, hfo, hna, hnt, negative hc hf, hnf, ht, hp, htwo, hinf⟩
+open TopologyByExample.ContactRigid
 
 /-- TBE-OP-6383. Connected and doubly transitive with discontinuous composition. -/
 public theorem op6383 : HomeomorphismProfile00100011101100001101000 := by
-  obtain ⟨X, t, hcnt, hfo, hna, hnt, hnc, hnf, ht, hp, htwo, _⟩ := witness
-  exact ⟨X, t, hcnt, hfo, hna, hnt, hnc, hnf, ht, hp, htwo⟩
+  let X := EscapingContact (AffineProfile.affine ℚ) ℚ
+  have : Infinite X := EscapingContact.infinite
+  have : HomogeneousSpace X := EscapingContact.homogeneous
+  have : CountableHomeomorphismGroup X := EscapingContact.countable_homeo
+  have two : StronglyTwoHomogeneousSpace X := EscapingContact.strongly_two AffineProfile.two
+  exact ⟨X, inferInstance, inferInstance, HomeoGroups.homogeneous_finitelyManyOrbits,
+    not_abelian_of_two X, EscapingContact.not_torsion AffineProfile.infinite_order,
+    AffineProfile.escaping_not_compactOpen,
+    EscapingContact.not_fixed_point AffineProfile.free_element, inferInstance, inferInstance, two⟩
 
 /-- TBE-OP-11653. A countably infinite homeomorphism group can be doubly transitive
 on a Hausdorff space. -/
 public theorem op11653 : HomeomorphismObstructionRowMUA11653 := by
-  obtain ⟨X, t, hcnt, _, _, _, _, _, ht, _, htwo, hinf⟩ := witness
-  exact ⟨X, t, inferInstance, hinf, hcnt, htwo, ht⟩
+  let X := EscapingContact (AffineProfile.affine ℚ) ℚ
+  have : Infinite X := EscapingContact.infinite
+  have : HomogeneousSpace X := EscapingContact.homogeneous
+  have : CountableHomeomorphismGroup X := EscapingContact.countable_homeo
+  exact ⟨X, inferInstance, inferInstance, not_finite_homeo X, inferInstance,
+    EscapingContact.strongly_two AffineProfile.two, inferInstance⟩
 
 end TopologyByExample.OpenProblems.Resolved.AffineProfile

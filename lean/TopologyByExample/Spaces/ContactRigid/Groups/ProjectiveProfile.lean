@@ -52,50 +52,6 @@ private def act (g : projective K) : Option K ≃ₜ Option K where
   continuous_toFun := hc g
   continuous_invFun := hc _
 
-include hc in
-/-- A countable projective action with no extra homeomorphisms. -/
-theorem properties [Countable K] [CharZero K] [IsAlgClosed K]
-    (all : ∀ e : Option K ≃ₜ Option K, ∃ g : projective K, ∀ x, e x = g • x) :
-    CountableHomeomorphismGroup (Option K) ∧ FinitelyManyOrbitsSpace (Option K) ∧
-    ¬ AbelianHomeomorphismGroup (Option K) ∧ ¬ TorsionHomeomorphismGroup (Option K) ∧
-    HomeomorphismFixedPointProperty (Option K) ∧ StronglyTwoHomogeneousSpace (Option K) := by
-  have hsurj : Function.Surjective (act hc) := by
-    intro e
-    obtain ⟨g, hg⟩ := all e
-    exact ⟨g, Homeomorph.ext fun x ↦ (hg x).symm⟩
-  let tr := act hc (lin 1 1 one_ne_zero)
-  have ht (x : K) : tr (some x) = some (x + 1) := by
-    change some (1 * x + 1) = _
-    rw [one_mul]
-  refine ⟨⟨hsurj.countable⟩, ?_, ?_, ?_, ⟨?_⟩, ⟨?_⟩⟩
-  · refine finitelyManyOrbitsSpace_iff_exists_finite_set.mpr
-      ⟨{none, some 0}, (finite_singleton _).insert _, ?_⟩
-    rintro (_ | x)
-    · exact ⟨none, mem_insert _ _, Homeomorph.refl _, rfl⟩
-    · exact ⟨some 0, by simp, act hc (lin 1 x one_ne_zero), by
-        change some (1 * 0 + x) = some x
-        simp⟩
-  · intro h
-    have he := DFunLike.congr_fun (h.out tr (act hc (lin 2 0 two_ne_zero))) (some 0)
-    change some (2 * (1 * 0 + 1) + 0) = some (1 * (2 * 0 + 0) + (1 : K)) at he
-    norm_num at he
-  · intro h
-    obtain ⟨n, hn, he⟩ := h.out tr
-    have hi (m : ℕ) : ((tr : Option K → Option K)^[m]) (some 0) = some (m : K) := by
-      induction m with
-      | zero => simp
-      | succ m ih => rw [Function.iterate_succ_apply', ih, ht, Nat.cast_succ]
-    have hz := hi n
-    rw [he, id_eq] at hz
-    exact (Nat.ne_of_gt hn) (Nat.cast_eq_zero.mp (Option.some.inj hz.symm))
-  · intro e
-    obtain ⟨g, hg⟩ := all e
-    obtain ⟨x, hx⟩ := fixed g
-    exact ⟨x, (hg x).trans hx⟩
-  · intro x y u v hxy huv
-    obtain ⟨g, hx, hy⟩ := two x y u v hxy huv
-    exact ⟨act hc g, hx, hy⟩
-
 private theorem no_clopen_chart [T2Space (Option K)] [PreconnectedSpace (Option K)]
     (e : Option K ≃ₜ Option K) (he : e none = some 0) (hz : e (some 0) = none)
     (ho : e (some 1) = some 1)
@@ -135,9 +91,10 @@ private theorem no_clopen_chart [T2Space (Option K)] [PreconnectedSpace (Option 
 
 include hc in
 /-- Compact-open composition fails when compact sets are finite. -/
-theorem negative [Countable K] [T2Space (Option K)] [PreconnectedSpace (Option K)]
+theorem not_continuous_comp [Countable K] [T2Space (Option K)] [PreconnectedSpace (Option K)]
     (hfin : ∀ S : Set (Option K), IsCompact S → S.Finite) :
-    ¬ CompactOpenHomeoGroup (Option K) := by
+    ¬ (let : TopologicalSpace (Option K ≃ₜ Option K) := compactOpenHomeoTopology (Option K)
+      Continuous (fun p : (Option K ≃ₜ Option K) × (Option K ≃ₜ Option K) ↦ p.1.trans p.2)) := by
   intro h
   let : TopologicalSpace K := TopologicalSpace.induced some inferInstance
   have hs : Topology.IsEmbedding (some : K → Option K) :=
@@ -173,7 +130,7 @@ theorem negative [Countable K] [T2Space (Option K)] [PreconnectedSpace (Option K
   have ev : Continuous (fun f : Option K ≃ₜ Option K ↦ f (some 0)) :=
     eval.comp (show Continuous (fun f : Option K ≃ₜ Option K ↦ f.toContinuousMap)
       from continuous_induced_dom)
-  have comp := ev.comp (h.continuous_comp.comp
+  have comp := ev.comp (h.comp
     ((htr.comp continuous_fst).prodMk (htr.comp continuous_snd)))
   have add : Continuous (fun p : K × K ↦ p.1 + p.2) := by
     apply hs.continuous_iff.mpr
@@ -195,5 +152,12 @@ theorem negative [Countable K] [T2Space (Option K)] [PreconnectedSpace (Option K
     (show (1 : K) ∈ ({0}ᶜ : Set K) from one_ne_zero) isOpen_compl_singleton
   exact no_clopen_chart (act hc (invLine K)) flip_inf flip_zero flip_one S hS h1
     (fun h ↦ h0 h rfl)
+
+include hc in
+/-- If compact sets are finite then the homeomorphisms do not form a topological group. -/
+theorem negative [Countable K] [T2Space (Option K)] [PreconnectedSpace (Option K)]
+    (hfin : ∀ S : Set (Option K), IsCompact S → S.Finite) :
+    ¬ CompactOpenHomeoGroup (Option K) :=
+  fun h ↦ not_continuous_comp hc hfin h.continuous_comp
 
 end TopologyByExample.ProjectiveAction

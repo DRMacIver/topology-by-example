@@ -6,33 +6,63 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import TopologyByExample.Spaces.ContactRigid.Groups.FinitaryWords
-import TopologyByExample.OpenProblems.Resolved.ProjectiveMixed
+import TopologyByExample.Spaces.ContactRigid.MarkedSpace
+import TopologyByExample.Spaces.ContactRigid.Groups.ProductActions
+import TopologyByExample.Spaces.ContactRigid.Consequences
+import TopologyByExample.Theorems.HomeomorphismGroupCore
 
 /-!
-# Homogeneous spaces with a discrete homeomorphism group and an unswappable pair
+# The marked contact topology on words times a projective line
 
-A word coordinate prevents interchange, while a projective coordinate controls
-periodicity. Every element of either permutation group fixes some point.
+The word coordinate prevents interchange of some pair, while the projective coordinate controls
+periodicity. Every homeomorphism fixes some point.
 
 This file was written by Codex (OpenAI's GPT-6 model) working under the direction
 of Evgenii Pavlov.
+
+Reorganised as a library module by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
 -/
 
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
 
 namespace TopologyByExample.OpenProblems.Resolved.FinitaryWords
 
-open TopologyByExample.FinitaryWords
+open TopologyByExample.ContactRigid
+open ProjectiveAction (projective)
 
-/-- TBE-OP-6396. A projective translation has infinite order. -/
+/-- TBE-OP-6396. Some homeomorphism has infinite order. -/
 public theorem op6396 : HomeomorphismProfile00100110001110001101000 := by
-  obtain ⟨D, hd, hf⟩ := sparse_fixed
-  exact ProjectiveMixed.mixedQ hd trans hf fixed unswappable
+  let X := MarkedContact
+    (FinitaryWords.G × projective (AlgebraicClosure ℚ))
+    (ProjectiveProduct FinitaryWords.Word (AlgebraicClosure ℚ))
+  have : Infinite X := MarkedContact.infinite
+  have : HomogeneousSpace X := MarkedContact.homogeneous
+  have : CountableHomeomorphismGroup X := MarkedContact.countable_homeo
+  have : HomeomorphismFixedPointProperty X :=
+    MarkedContact.fixed_point (ProjectiveProduct.fixed FinitaryWords.fixed)
+  exact ⟨X, inferInstance, inferInstance, HomeoGroups.homogeneous_finitelyManyOrbits,
+    not_abelian_of_fixed_point X, MarkedContact.not_torsion (ProjectiveProduct.infinite_order _ _),
+    MarkedContact.compactOpen, inferInstance, inferInstance, inferInstance,
+    inferInstance,
+    MarkedContact.not_bihomogeneous (ProjectiveProduct.no_swap FinitaryWords.unswappable)⟩
 
-/-- TBE-OP-6430. Both factors are periodic. -/
+/-- TBE-OP-6430. Every homeomorphism has finite order. -/
 public theorem op6430 : HomeomorphismProfile00101110001110001101000 := by
-  obtain ⟨D, hd, hf⟩ := sparse_fixed
-  exact ProjectiveMixed.mixedF hd trans hf fixed unswappable periodic
+  let X := MarkedContact
+    (FinitaryWords.G × projective TorsionAction.F)
+    (ProjectiveProduct FinitaryWords.Word TorsionAction.F)
+  have : Infinite X := MarkedContact.infinite
+  have : HomogeneousSpace X := MarkedContact.homogeneous
+  have : CountableHomeomorphismGroup X := MarkedContact.countable_homeo
+  have : HomeomorphismFixedPointProperty X :=
+    MarkedContact.fixed_point (ProjectiveProduct.fixed FinitaryWords.fixed)
+  exact ⟨X, inferInstance, inferInstance, HomeoGroups.homogeneous_finitelyManyOrbits,
+    not_abelian_of_fixed_point X,
+    MarkedContact.torsion
+      (ProjectiveProduct.periodic FinitaryWords.periodic TorsionAction.projective_period),
+    MarkedContact.compactOpen, inferInstance, inferInstance, inferInstance,
+    inferInstance,
+    MarkedContact.not_bihomogeneous (ProjectiveProduct.no_swap FinitaryWords.unswappable)⟩
 
 end TopologyByExample.OpenProblems.Resolved.FinitaryWords

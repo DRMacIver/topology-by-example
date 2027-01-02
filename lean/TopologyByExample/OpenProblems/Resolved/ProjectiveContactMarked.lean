@@ -6,33 +6,42 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import TopologyByExample.Spaces.ContactRigid.Groups.ProjectiveProfile
-import TopologyByExample.Spaces.ContactRigid.Marked
+import TopologyByExample.Spaces.ContactRigid.MarkedSpace
+import TopologyByExample.Spaces.ContactRigid.Groups.LineActions
+import TopologyByExample.Spaces.ContactRigid.Consequences
+import TopologyByExample.Theorems.HomeomorphismGroupCore
 
 /-!
-# The projective action with continuous group operations
+# The marked contact topology of a projective line
 
-The projective line over the algebraic closure of the rationals has a
-topology for which the full homeomorphism group is doubly transitive
-while each homeomorphism has a fixed point.
+Over the algebraic closure of the rationals every homeomorphism has a fixed point, while the
+homeomorphism group is doubly transitive. Its operations are continuous for the compact-open
+topology.
 
 This file was written by Codex (OpenAI's GPT-6 model) working under the direction
 of Evgenii Pavlov.
+
+Reorganised as a library module by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
 -/
 
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
+open TopologyByExample.ProjectiveAction (projective)
 
 namespace TopologyByExample.OpenProblems.Resolved.ProjectiveAction
 
-open TopologyByExample.ProjectiveAction
+open TopologyByExample.ContactRigid
 
-/-- TBE-OP-6402. Doubly transitive with fixed points and continuous composition. -/
+/-- TBE-OP-6402. Doubly transitive with fixed points and continuous group operations. -/
 public theorem op6402 : HomeomorphismProfile00100111101110001101000 := by
-  let K := AlgebraicClosure ℚ
-  have : Countable K := countable_field
-  obtain ⟨t, ht, hp, hc, he, hco⟩ := ContactRigid.marked_action
-    (projective K) (Option K) two finite_fixed
-  obtain ⟨hcnt, hfo, hna, hnt, hfpp, htwo⟩ := properties hc he
-  exact ⟨Option K, t, hcnt, hfo, hna, hnt, hco, hfpp, ht, hp, htwo⟩
+  let X := MarkedContact (projective (AlgebraicClosure ℚ)) (Option (AlgebraicClosure ℚ))
+  have : Infinite X := MarkedContact.infinite
+  have : HomogeneousSpace X := MarkedContact.homogeneous
+  have : CountableHomeomorphismGroup X := MarkedContact.countable_homeo
+  have two : StronglyTwoHomogeneousSpace X := MarkedContact.strongly_two ProjectiveAction.two
+  exact ⟨X, inferInstance, inferInstance, HomeoGroups.homogeneous_finitelyManyOrbits,
+    not_abelian_of_two X, MarkedContact.not_torsion ProjectiveAction.infinite_order,
+    MarkedContact.compactOpen,
+    MarkedContact.fixed_point ProjectiveAction.fixed, inferInstance, inferInstance, two⟩
 
 end TopologyByExample.OpenProblems.Resolved.ProjectiveAction

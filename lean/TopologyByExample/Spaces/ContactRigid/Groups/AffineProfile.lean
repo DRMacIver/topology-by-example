@@ -58,7 +58,8 @@ def affine (K : Type) [Field K] : Subgroup (Equiv.Perm K) where
     rw [show g (g⁻¹ x) = x from g.apply_symm_apply x, hg]
     simp [mul_add, ha]
 
-private def motion (a b : K) (ha : a ≠ 0) : affine K :=
+/-- The affine permutation with given coefficients. -/
+def motion (a b : K) (ha : a ≠ 0) : affine K :=
   ⟨{ toFun := fun x ↦ a * x + b
      invFun := fun y ↦ (y - b) / a
      left_inv := fun x ↦ by simp [ha]
@@ -109,14 +110,6 @@ section
 variable [TopologicalSpace K]
 variable (hc : ∀ g : affine K, Continuous (fun x : K ↦ g • x))
 
-private def act (g : affine K) : K ≃ₜ K where
-  toFun := fun x ↦ g • x
-  invFun := fun y ↦ g⁻¹ • y
-  left_inv := inv_smul_smul g
-  right_inv := smul_inv_smul g
-  continuous_toFun := hc g
-  continuous_invFun := hc _
-
 private def shift (t : K) : K ≃ₜ K where
   toFun x := x + t
   invFun x := x + -t
@@ -130,54 +123,11 @@ private def shift (t : K) : K ≃ₜ K where
     simpa using h
 
 include hc in
-/-- The homeomorphism properties that follow from the affine action. -/
-theorem properties [Countable K] [CharZero K]
-    (all : ∀ e : K ≃ₜ K, ∃ g : affine K, ∀ x, e x = g • x) :
-    CountableHomeomorphismGroup K ∧ FinitelyManyOrbitsSpace K ∧
-    ¬ AbelianHomeomorphismGroup K ∧ ¬ TorsionHomeomorphismGroup K ∧
-    ¬ HomeomorphismFixedPointProperty K ∧ StronglyTwoHomogeneousSpace K ∧
-    ¬ FiniteHomeomorphismGroup K := by
-  have hsurj : Function.Surjective (act hc) := by
-    intro e
-    obtain ⟨g, hg⟩ := all e
-    exact ⟨g, Homeomorph.ext fun x ↦ (hg x).symm⟩
-  refine ⟨⟨hsurj.countable⟩, ?_, ?_, ?_, ?_, ⟨?_⟩, ?_⟩
-  · refine finitelyManyOrbitsSpace_iff_exists_finite_set.mpr
-      ⟨{0}, finite_singleton _, fun x ↦ ⟨0, rfl, shift hc x, ?_⟩⟩
-    exact zero_add _
-  · intro h
-    have he := DFunLike.congr_fun (h.out (shift hc 1) (act hc (motion 2 0 two_ne_zero))) 0
-    change 2 * (0 + 1) + 0 = 2 * 0 + 0 + (1 : K) at he
-    norm_num at he
-  · intro h
-    obtain ⟨n, hn, he⟩ := h.out (shift hc 1)
-    have hi (m : ℕ) : ((shift hc (1 : K)) : K → K)^[m] 0 = m := by
-      induction m with
-      | zero => simp
-      | succ m ih =>
-        rw [Function.iterate_succ_apply', ih]
-        exact (Nat.cast_succ m).symm
-    have hz := hi n
-    rw [he, id_eq] at hz
-    exact (Nat.ne_of_gt hn) (Nat.cast_eq_zero.mp hz.symm)
-  · intro h
-    obtain ⟨x, hx⟩ := h.out (shift hc 1)
-    have hi : (1 : K) = 0 :=
-      add_left_cancel (show x + 1 = x + 0 from hx.trans (add_zero x).symm)
-    exact one_ne_zero hi
-  · intro x y u v hxy huv
-    obtain ⟨g, hx, hy⟩ := two x y u v hxy huv
-    exact ⟨act hc g, hx, hy⟩
-  · intro h
-    have := h.out
-    have : Finite K := Finite.of_surjective (fun f : K ≃ₜ K ↦ f 0)
-      (fun x ↦ ⟨shift hc x, zero_add x⟩)
-    exact Infinite.not_finite this
-
-include hc in
 /-- If compact sets are finite then continuity of composition is impossible. -/
-theorem negative [Countable K] [T2Space K] [PreconnectedSpace K]
-    (hfin : ∀ S : Set K, IsCompact S → S.Finite) : ¬ CompactOpenHomeoGroup K := by
+theorem not_continuous_comp [Countable K] [T2Space K] [PreconnectedSpace K]
+    (hfin : ∀ S : Set K, IsCompact S → S.Finite) :
+    ¬ (let : TopologicalSpace (K ≃ₜ K) := compactOpenHomeoTopology (K)
+      Continuous (fun p : (K ≃ₜ K) × (K ≃ₜ K) ↦ p.1.trans p.2)) := by
   intro h
   let : TopologicalSpace (K ≃ₜ K) := compactOpenHomeoTopology K
   have hs : Continuous (shift hc) := by
@@ -198,7 +148,7 @@ theorem negative [Countable K] [T2Space K] [PreconnectedSpace K]
   have ev : Continuous (fun f : K ≃ₜ K ↦ f 0) :=
     eval.comp
       (show Continuous (fun f : K ≃ₜ K ↦ f.toContinuousMap) from continuous_induced_dom)
-  have comp := ev.comp (h.continuous_comp.comp
+  have comp := ev.comp (h.comp
     ((hs.comp continuous_fst).prodMk (hs.comp continuous_snd)))
   have add : Continuous (fun p : K × K ↦ p.1 + p.2) := by
     change Continuous (fun p : K × K ↦ 0 + p.1 + p.2) at comp
@@ -213,6 +163,12 @@ theorem negative [Countable K] [T2Space K] [PreconnectedSpace K]
   have hn : (Set.univ : Set K).Subsingleton :=
     countable_univ.isTotallyDisconnected _ Subset.rfl isPreconnected_univ
   exact zero_ne_one (hn (mem_univ 0) (mem_univ 1))
+
+include hc in
+/-- If compact sets are finite then the homeomorphisms do not form a topological group. -/
+theorem negative [Countable K] [T2Space K] [PreconnectedSpace K]
+    (hfin : ∀ S : Set K, IsCompact S → S.Finite) : ¬ CompactOpenHomeoGroup K :=
+  fun h ↦ not_continuous_comp hc hfin h.continuous_comp
 
 end
 end TopologyByExample.AffineProfile
