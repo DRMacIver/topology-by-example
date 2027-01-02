@@ -46,11 +46,13 @@ theorem Overlap.symm {a b : M.Domain} (h : Overlap M a b) : Overlap M b a := by
 derive_law Overlap.symm
 derive_forcing_law Overlap.symm as Overlap.forcing.symm
 
-/-- Reflexive equalities may simplify to truth. -/
-theorem reflexive (M : MembershipModel.{u}) : ∀ x : M.Domain, x = x := fun _ => rfl
+/-- Test simplification of a reflexive equality under an existential binder. -/
+theorem hasPoint (M : MembershipModel.{u}) : ∃ x : M.Domain, x = x := by
+  obtain ⟨x⟩ := M.nonempty
+  exact ⟨x, rfl⟩
 
-derive_law reflexive
-derive_forcing_law reflexive as forced_reflexive
+derive_law hasPoint
+derive_forcing_law hasPoint as forced_hasPoint
 
 theorem bound {q0 y0 : M.Domain} (h0 : q0 ⊆ y0) :
     ∀ z ∈ q0, ∃ a ∈ y0, a = z := fun z hz => ⟨z, h0 z hz, rfl⟩
@@ -97,6 +99,9 @@ universe v
 
 variable {P : ForcingOrder.{u}} {S : NameModel.{u,v} P} {p : P.Condition}
   {a b f x y z : S.Name}
+
+example : P.DenseBelow p (fun q => ∃ x, S.eq q x x) :=
+  forced_hasPoint (S := S) (p := p)
 
 example (h : Overlap.forcing S p a b) : Overlap.forcing S p b a := h.symm
 
