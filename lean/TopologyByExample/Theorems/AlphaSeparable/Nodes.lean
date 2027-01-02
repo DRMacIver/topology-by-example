@@ -48,8 +48,10 @@ def trace (c : T → ℕ → ℕ) : T ⊕ ℕ × T → Set ℕ
 /-- The labels of points and tips. -/
 abbrev Parameter := OnePoint ℕ × Bits
 
+/-- The label of a node, given by its row and its finite word. -/
 noncomputable def mark (i : ℕ) : Parameter := (↑i.unpair.1, (FullTree.repr i.unpair.2).1)
 
+/-- The limit label of each trace. -/
 def limit : T ⊕ ℕ × T → Parameter
   | .inl x => (∞, x.val)
   | .inr (n, x) => (↑n, x.val)

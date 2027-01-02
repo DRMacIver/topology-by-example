@@ -26,6 +26,7 @@ namespace TopologyByExample.Alpha.Transversal.Profile
 transversal dichotomies. -/
 abbrev Bits := Bool × Bool × Bool × Bool × Bool × Bool × Bool
 
+/-- The bit recording each α property. -/
 def alpha (s : Bits) : Kind → Prop
   | .one => s.1
   | .half => s.2.1
@@ -33,7 +34,10 @@ def alpha (s : Bits) : Kind → Prop
   | .three => s.2.2.2.1
   | .four => s.2.2.2.2.1
 
+/-- The bit recording the full dichotomy. -/
 def full (s : Bits) : Prop := s.2.2.2.2.2.1
+
+/-- The bit recording the partial dichotomy. -/
 def partialDichotomy (s : Bits) : Prop := s.2.2.2.2.2.2
 
 /-- Check all assignments using only adjacent implications and the

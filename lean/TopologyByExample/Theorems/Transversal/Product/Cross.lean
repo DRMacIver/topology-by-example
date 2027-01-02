@@ -67,8 +67,7 @@ private theorem fibre {a : X} {p : Z → X} (hp : Continuous p) (ha : IsOpen ({a
   exact h ▸ ha.preimage hp
 
 /-- The two axes through the given pair of nonisolated points. -/
-theorem axes_of_failure [T2Space X] [T2Space Y]
-    [FrechetUrysohnSpace X] [FrechetUrysohnSpace Y]
+theorem axes_of_failure [FrechetUrysohnSpace X] [FrechetUrysohnSpace Y]
     {x : X} {y : Y} (hnx : ¬IsOpen ({x} : Set X)) (hox : ∀ a ≠ x, IsOpen ({a} : Set X))
     (hoy : ∀ b ≠ y, IsOpen ({b} : Set Y))
     (hp : PartialTransversalDichotomy X) (hq : PartialTransversalDichotomy Y)
@@ -118,9 +117,8 @@ theorem axes_of_failure [T2Space X] [T2Space Y]
 
 /-- If the product fails the partial dichotomy, the two axes form
 a subspace with the partial dichotomy whose square lacks it. -/
-theorem exists_axes_of_failure [T2Space X] [T2Space Y]
-    [FrechetUrysohnSpace X] [FrechetUrysohnSpace Y] [AlmostDiscreteSpace X]
-    [AlmostDiscreteSpace Y] (hp : PartialTransversalDichotomy X)
+theorem exists_axes_of_failure [FrechetUrysohnSpace X] [FrechetUrysohnSpace Y]
+    [AlmostDiscreteSpace X] [AlmostDiscreteSpace Y] (hp : PartialTransversalDichotomy X)
     (hq : PartialTransversalDichotomy Y) (hn : ¬PartialTransversalDichotomy (X × Y)) :
     ∃ W : Set (X × Y), FrechetUrysohnSpace W ∧ AlmostDiscreteSpace W ∧
       PartialTransversalDichotomy W ∧ ¬PartialTransversalDichotomy (W × W) := by

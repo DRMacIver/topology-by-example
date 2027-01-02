@@ -113,6 +113,7 @@ theorem Body.agree {κ e p x y r a b : ZFSet.{u}} (h : Body κ e p)
 
 /-- Fixed ground-model data for the forcing. -/
 structure System (V : Set ZFSet.{u}) [TransitiveModel V] where
+  /-- The fixed function from `ω₂ × ω` to `ω₂`. -/
   e : ZFSet.{u}
   indexed : e ∈ funsIn V (ZFSet.prod (aleph2In V) ZFSet.omega) (aleph2In V)
 

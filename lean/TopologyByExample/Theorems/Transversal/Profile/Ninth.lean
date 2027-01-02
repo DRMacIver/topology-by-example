@@ -28,6 +28,7 @@ theorem fourthFull_zfc : Occurs fourthFull := by
   obtain ⟨t, -, -, -, -, h₄, hn, -, -, hf, -⟩ := Coded.exists_space
   exact fourthFull_iff.mpr ⟨ℕ, t, h₄, hf, hn⟩
 
+/-- Equality of assignments is decidable, found in steps to keep the search short. -/
 local instance : DecidableEq Bits := by
   letI : DecidableEq (Bool × Bool × Bool) := inferInstance
   letI : DecidableEq (Bool × Bool × Bool × Bool × Bool) := inferInstance

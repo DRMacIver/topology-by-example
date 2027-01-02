@@ -31,6 +31,7 @@ variable {Y K B : Type*} (r : Y → B) (q : K → B)
 /-- Keep all labels mapping to the prescribed one. -/
 def graph : Set (OnePoint Y × K) := Prod.map id q ⁻¹' Resolution.graph r
 
+/-- The pulled-back graph as a space. -/
 abbrev Source := ↥(graph r q)
 
 /-- Map to the desired image. -/
@@ -39,6 +40,7 @@ def project (a : Source r q) : OnePoint Y := a.val.1
 /-- Map to the parameter space. -/
 def label (a : Source r q) : K := a.val.2
 
+/-- The point over infinity with the given label. -/
 def edge (t : K) : Source r q := ⟨(∞, t), fun _ h ↦ (coe_ne_infty _ h.symm).elim⟩
 
 theorem fibre : project r q ⁻¹' {∞} = range (edge r q) :=

@@ -22,6 +22,7 @@ public section
 
 namespace TopologyByExample.Alpha.Transversal.Profile
 
+/-- Equality of assignments is decidable, found in steps to keep the search short. -/
 local instance : DecidableEq Bits := by
   letI : DecidableEq (Bool × Bool × Bool) := inferInstance
   letI : DecidableEq (Bool × Bool × Bool × Bool × Bool) := inferInstance
