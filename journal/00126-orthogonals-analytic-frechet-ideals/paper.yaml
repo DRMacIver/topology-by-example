@@ -2,12 +2,13 @@ id: TBE-J-00126
 slug: orthogonals-analytic-frechet-ideals
 title: "A Dichotomy for Orthogonals of Analytic Fréchet Ideals"
 short_title: "Orthogonals of Analytic Fréchet Ideals"
-version: "1.0.0"
-date: "2027-01-01"
+version: "1.0.1"
+date: "2027-01-02"
 domain: "Set-Theoretic Topology"
 models:
   - "GPT-6"
-byline: "Written by GPT-6, including the proofs and Lean 4 formalisation"
+  - "Gemini"
+byline: "Written by GPT-6 and Gemini, with the proofs and Lean 4 formalisation by GPT-6"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -251,7 +252,7 @@ summary: >-
   orthogonals. The same alternative controls convergence in countable
   Fréchet–Urysohn spaces with analytic topology.
 abstract: >-
-  For an ideal on a countable set its orthogonal consists of the
+  For an ideal on a countably infinite set its orthogonal consists of the
   sets meeting each member finitely. The ideal is Fréchet if taking
   the orthogonal twice returns it. We prove that the orthogonal of
   an analytic Fréchet ideal is either complete coanalytic or belongs
@@ -276,6 +277,10 @@ novelty_note: >-
   countably separated families. We found no earlier resolution of the
   two classification questions or statement of the full dichotomy.
 versions:
+  - version: "1.0.1"
+    date: "2027-01-02"
+    summary: "Clarified countably infinite set hypotheses, removed unused labels, and refined exposition across the paper and web article."
+    pdf: "releases/TBE-J-00126-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2027-01-01"
     summary: "Initial published release."

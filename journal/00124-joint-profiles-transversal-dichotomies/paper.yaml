@@ -2,14 +2,14 @@ id: TBE-J-00124
 slug: joint-profiles-transversal-dichotomies
 title: "The Joint Spectrum of the Alpha Properties and the Transversal Dichotomies"
 short_title: "The Joint Spectrum of Seven Selection Properties"
-version: "1.0.0"
-date: "2027-01-01"
+version: "1.0.1"
+date: "2027-01-02"
 domain: "Set-Theoretic Topology"
 models:
   - "GPT-6"
   - "Claude Opus 5.6"
   - "Gemini"
-byline: "Written by GPT-6, with earlier proofs by Claude Opus 5.6 and Gemini"
+byline: "Written by GPT-6 and Gemini, with earlier proofs by Claude Opus 5.6 and Gemini"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -220,10 +220,10 @@ abstract: >-
 novelty_note: >-
   The classification combines the row ideal realisation and the transversal
   dichotomies with the hitting argument of Dow and Miller–Tsaban. The
-  construction for $\alpha_4$ without $\alpha_3$ uses splitting codes as in Guzmán González’s
+  construction for $\alpha_4$ without $\alpha_3$ uses splitting codes as in Guzmán González's
   work on maximal almost disjoint families, followed by a restriction
   argument of van Douwen. Tsaban and Zdomskyy prove $\alpha_{1.5}\Rightarrow\alpha_1$ for groups and report
-  Shakhmatov’s Cohen example separating $\alpha_2$ from $\alpha_{1.5}$.
+  Shakhmatov's Cohen example separating $\alpha_2$ from $\alpha_{1.5}$.
   Our Cohen argument uses the reduction of
   Juhász–Soukup–Szentmiklóssy to isomorphic names. It also gives a proof
   of the weak $\lambda$-set bound of Corral Rojas, Rodrigues and Ronchim
@@ -231,6 +231,10 @@ novelty_note: >-
   separation of the two universal implications by countable traces or
   of this joint classification.
 versions:
+  - version: "1.0.1"
+    date: "2027-01-02"
+    summary: "Aligned AI authorship attribution between metadata and TeX, clarified Nyikos alpha properties and quantifier order in the web article, and smoothed exposition."
+    pdf: "releases/TBE-J-00124-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2027-01-01"
     summary: "Initial published release."

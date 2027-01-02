@@ -2,12 +2,13 @@ id: TBE-J-00122
 slug: row-ideals-convergent-sequences
 title: "Row Ideals and the Amalgamation of Convergent Sequences"
 short_title: "Row Ideals and Convergent Sequences"
-version: "1.0.0"
-date: "2027-01-01"
+version: "1.0.1"
+date: "2027-01-02"
 domain: "Set-Theoretic Topology"
 models:
   - "GPT-6"
-byline: "Written by GPT-6, including the proofs and Lean 4 formalisation"
+  - "Gemini"
+byline: "Written by GPT-6 and Gemini, with the proofs and Lean 4 formalisation by GPT-6"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -123,18 +124,23 @@ abstract: >-
   between selection rules that prescribe arbitrary families of acceptable
   sets of indices.
 novelty_note: >-
-  The amalgamation properties of Arhangel’skiĭ and Nyikos are studied
+  The amalgamation properties of Arhangel'skiĭ and Nyikos are studied
   in the disjoint formulation of Tsaban and Zdomskyy. Clontz treated
-  the relation between hitting rows and meeting them infinitely.
-  Singh, Raiya and Rana used ideals as parameters in selection principles.
+  the relation between hitting rows and meeting them infinitely, and
+  Singh, Raiya, and Rana used ideals as parameters in selection principles.
   We extract three ideals from one array and use the finite block
   criterion of Jalali-Naini and Talagrand to distinguish the successive
   gaps. The simultaneous realisation theorem prescribes the ideals and
   the exact list of properties at one point under
-  $\mathfrak p=\mathfrak c$. No earlier realisation theorem of this
-  form was found in the literature on sequence amalgamation, ideals and
-  Fréchet–Urysohn spaces.
+  $\mathfrak p=\mathfrak c$, leaving Open Question 8.1 (TBE-OP-11786) on
+  its consistency with $\mathfrak p<\mathfrak c$, subsequently answered affirmatively
+  in TBE-J-00132. No earlier realisation theorem of this form was found in
+  the literature on sequence amalgamation, ideals, and Fréchet–Urysohn spaces.
 versions:
+  - version: "1.0.1"
+    date: "2027-01-02"
+    summary: "Clarified exposition and index notation, restored complete model and APAL citations, linked Open Question 8.1 consistently, and cleaned up TeX formatting."
+    pdf: "releases/TBE-J-00122-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2027-01-01"
     summary: "Initial published release."

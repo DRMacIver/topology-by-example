@@ -2,7 +2,7 @@ id: TBE-J-00068
 slug: coherent-core-compact-spaces-open-frontier
 title: "Coherent Core-Compact Spaces Without Local Compactness: Positive Theorems and the Open Frontier"
 short_title: "Coherent core-compact spaces without local compactness"
-version: "1.1.0"
+version: "1.2.0"
 date: "2027-01-02"
 domain: "Non-Hausdorff Topology & Domain Theory"
 models:
@@ -18,7 +18,7 @@ contributors:
     bib_role: "director"
   - name: "Deklan Webster"
     github: "deklanw"
-    role: "Contributed the spaces that settled TBE-OP-6110 through TBE-OP-6113, with their Lean 4 formalisations"
+    role: "Contributed the spaces that settled TBE-OP-6110 through TBE-OP-6113, with their Lean 4 formalizations"
 open_problems: []
 spaces: []
 lean_declarations:
@@ -72,16 +72,16 @@ abstract: >-
   core-compact, and the converse holds for sober spaces (Hofmann and Lawson,
   1978) and more generally for well-filtered spaces (Lawson, Wu, and Xi, 2020;
   Shen, Xi, Xu, and Zhao, 2020). Between core-compactness and well-filteredness
-  lies the combination of coherence with the $d$-space (monotone convergence)
-  axiom. We present complete, self-contained $\mathsf{ZFC}$ proofs of two
+  sits the combination of coherence with the $d$-space (monotone convergence)
+  axiom. We give complete, self-contained $\mathsf{ZFC}$ proofs of two
   positive local-compactness theorems and a sharp non-coherent counterexample,
   and describe the frontier these results left and how it was settled. First, every countable, coherent,
   core-compact $d$-space is locally compact and in fact admits a basis of
-  compact open sets; the proof thins sequences in a countable space so that
+  compact open sets; the proof thins sequences so that
   every cluster point is a limit and uses coherence to direct the cluster set.
   Second, every first-countable, coherent, core-compact $d$-space is locally
-  compact; here first countability produces a diagonal sequence converging to
-  two ultrafilter limits without clustering at its own terms, so coherence
+  compact; here first countability builds a diagonal sequence converging to
+  two ultrafilter limits while avoiding an open neighbourhood of each of its own terms, so coherence
   directs the limit set of any ultrafilter missing its limit set. Third, to
   show that coherence cannot be omitted even for countable, second-countable
   $T_1$ spaces, we construct a coded cylinder space on finite binary words
@@ -93,7 +93,7 @@ abstract: >-
   to uncountable spaces without first countability, and left twenty-one problems
   in non-Hausdorff domain theory, eleven of them about coherent core-compact
   spaces that are not locally compact. All twenty-one have since been settled. In particular, there is a
-  coherent core-compact $T_1$ space that is not locally compact (TBE-OP-6162),
+  coherent core-compact $T_1$ space that is not locally compact,
   whereas every coherent core-compact Scott space of a directed complete partial
   order is locally compact and sober.
 novelty_note: >-
@@ -112,6 +112,10 @@ novelty_note: >-
   (arXiv:2612.04077v1) affirmatively. As always, no priority claim is made beyond
   the checked references.
 versions:
+  - version: "1.2.0"
+    date: "2027-01-02"
+    summary: "Added self-contained transfer proofs for Y* and A(Y) in Section 5.4, synced abstract and Lean metadata, and refined prose and bibliography formatting."
+    pdf: "releases/TBE-J-00068-v1.2.0.pdf"
   - version: "1.1.0"
     date: "2027-01-02"
     summary: "Updated the status of the frontier problems, all twenty-one of which are now settled, including TBE-OP-6120 through TBE-OP-6123. Added the theorems that every coherent, core-compact Scott dcpo is locally compact and sober and that every first-countable, locally compact Scott dcpo is sober."

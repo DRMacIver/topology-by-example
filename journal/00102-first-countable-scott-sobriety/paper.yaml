@@ -2,7 +2,7 @@ id: TBE-J-00102
 slug: first-countable-scott-sobriety
 title: "Nested Compact Sets and Sobriety of First-Countable Coherent Scott Spaces"
 short_title: "Nested compact sets and Scott sobriety"
-version: "2.1.0"
+version: "2.1.1"
 date: "2027-01-02"
 domain: "Non-Hausdorff Topology & Domain Theory"
 models:
@@ -13,7 +13,7 @@ byline: "Written by Gemini 4 Neon and Claude, based on original proofs by GPT-6 
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
-    role: "Directed the research and formalisation"
+    role: "Directed the research and formalization"
     bib_role: "director"
 open_problems:
   - TBE-OP-6122
@@ -54,6 +54,7 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Resolved.FirstCountableScottProfiles.not_6121
   - TopologyByExample.OpenProblems.Resolved.FirstCountableScottProfiles.not_6126
   - TopologyByExample.OpenProblems.Resolved.FirstCountableScottProfiles.not_6127
+  - TopologyByExample.OpenProblems.Resolved.ScottLayerProfiles.secondCountable
 summary: >-
   Proves in $\mathsf{ZFC}$ that every first-countable, coherent, locally
   compact (or core-compact) Scott space of a directed complete partial order is
@@ -96,6 +97,10 @@ novelty_note: >-
   case was located; as always, no priority claim is made beyond the checked
   references.
 versions:
+  - version: "2.1.1"
+    date: "2027-01-02"
+    summary: "Added ScottLayerProfiles.secondCountable to lean_declarations, fixed spelling and citation links, and refined prose and TeX formatting."
+    pdf: "releases/TBE-J-00102-v2.1.1.pdf"
   - version: "2.1.0"
     date: "2027-01-02"
     summary: "Corrected the statement that He's Problem 4.6 is open: every first-countable, locally compact Scott dcpo is sober. Added the theorem that every coherent, core-compact Scott dcpo is locally compact and sober, and the status of TBE-OP-6120, TBE-OP-6121, TBE-OP-6126, and TBE-OP-6127."

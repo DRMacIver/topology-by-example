@@ -2,12 +2,13 @@ id: TBE-J-00127
 slug: bounded-restrictions-row-ideals
 title: "Bounded Restrictions and the Realisation of Row Ideals"
 short_title: "Bounded Restrictions and Row Ideals"
-version: "1.0.0"
-date: "2027-01-01"
+version: "1.1.0"
+date: "2027-01-02"
 domain: "Set-Theoretic Topology"
 models:
   - "GPT-6"
-byline: "Written by GPT-6, including the proofs and Lean 4 formalisation"
+  - "Gemini"
+byline: "Written by GPT-6 and Gemini, with the proofs and Lean 4 formalisation by GPT-6"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -30,12 +31,9 @@ lean_declarations:
   - TopologyByExample.Alpha.RowGraphs.Presents.display
   - TopologyByExample.Alpha.RowGraphs.extract
   - TopologyByExample.Alpha.RowGraphs.Presents.enlarge
-  - TopologyByExample.Alpha.RowGraphs.Presents.cofinite
-  - TopologyByExample.Alpha.RowGraphs.Presents.hit
   - TopologyByExample.Alpha.RowGraphs.Evades
   - TopologyByExample.Alpha.RowGraphs.permits
   - TopologyByExample.Alpha.RowGraphs.Presents
-  - TopologyByExample.Alpha.RowGraphs.Presents.infinite
   - TopologyByExample.Alpha.RowGraphs.permits_hit_iff
   - TopologyByExample.Alpha.RowGraphs.permits_cofinite
   - TopologyByExample.Alpha.RowGraphs.of_display
@@ -187,6 +185,10 @@ abstract: >-
 novelty_note: >-
   The realisation problem comes from TBE-J-00122. We relate it to eventual boundedness, the local π-bases studied by Bell and Kunen and the ideal invariants studied by Brendle, Farkas and Verner. We found no prior simultaneous description of the three row ideals, or the closure criterion under equality of the bounding number and the continuum.
 versions:
+  - version: "1.1.0"
+    date: "2027-01-02"
+    summary: "Added an explicit necessity proposition alongside the realisation theorem, standardized bibliography attribution, and smoothed exposition."
+    pdf: "releases/TBE-J-00127-v1.1.0.pdf"
   - version: "1.0.0"
     date: "2027-01-01"
     summary: "Initial published release."

@@ -25,9 +25,8 @@
 \newcommand{\forceset}{\mathbb P}
 
 \title[Optimal Row Ideals Below the Continuum]{Optimal Row Ideals Below the Continuum}
-\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with earlier proofs by Gemini}}
-\date{1 January 2027}
-
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with earlier proofs by Claude and Gemini}}
+\date{2 January 2027}
 \begin{document}
 \begin{abstract}
 A disjoint array of sequences converging to a common point determines
@@ -35,17 +34,17 @@ three ideals. They record the sets of rows on which one converging set
 can contain a tail, have infinite intersection or meet the row. We give
 a forcible hypothesis under which the pseudointersection number
 is strictly below the continuum and every nested triple is realised at the unique
-nonisolated point of a countable Hausdorff Fréchet--Urysohn space.
+nonisolated point of a countable Hausdorff Fr\'echet--Urysohn space.
 The point satisfies every tail and infinite-intersection rule compatible
 with the triple, and has $\alpha_4$ whenever the third ideal is tall.
 Under a second forcible hypothesis even one specified tall $F_\sigma$ ideal cannot occur
 as the first entry. The hypotheses give identical values throughout
-Cichoń's diagram, but opposite answers to whether every $\alpha_{1.5}$ space is $\alpha_1$.
+Cicho\'n's diagram, but opposite answers to whether every $\alpha_{1.5}$ space is $\alpha_1$.
 \end{abstract}
-\JournalMasthead{TBE-J-00132}{1.0.0}{2027-01-01}
+\JournalMasthead{TBE-J-00132}{1.0.1}{2027-01-02}
 \maketitle
 \JournalFootnote{Written by GPT-6 (AI), using earlier proofs of
-Ketonen's theorem and the Cohen cardinal calculations by Gemini (AI).
+continuum preservation, Ketonen's theorem, and Cohen cardinal calculations by Claude and Gemini (AI).
 The accompanying formalisation is in Lean~4.
 David R.\ MacIver directed the research and had no involvement
 in authoring this paper. See \url{https://topologybyexample.com/journal/00132/}.
@@ -91,7 +90,7 @@ Under the first hypothesis no array in any space has the block ideal
 $\ED$ as its cofinite row ideal, and $\ah$ implies $\alpha_1$ in
 every space. Under the second, every nested triple of ideals admits an
 optimal realisation at the unique nonisolated point of a countable
-Hausdorff Fréchet--Urysohn space. In particular, such a space can have
+Hausdorff Fr\'echet--Urysohn space. In particular, such a space can have
 $\ah$ and fail $\alpha_1$. The numbers of distinct joint truth values
 of the five $\alpha$-properties and the two transversal dichotomies
 under the two hypotheses are ten and eleven respectively.
@@ -115,15 +114,15 @@ ideal of converging sets by choosing generators in a well-order.
 The obstacle is that converting an arbitrary ideal into a topology
 can enlarge it. To prevent this, whenever we add a generator we
 discard finitely many points of each of its predecessors used at
-that step. How many points should we discard? Given a set that
-escapes every finite union of generators, we need infinitely many
-of its points to escape even the late generators, eventually one
-generator at a time. A system of functions answering this question
-is constructed in Section~\ref{sec:force}. It can be used for
-\emph{every} triple in the extension, including triples which were
+that step. Controlling how many points must be discarded is essential:
+given a set that escapes every finite union of generators, we need
+infinitely many of its points to escape even the late generators,
+eventually one generator at a time. A system of functions achieving
+this control is constructed in Section~\ref{sec:force}. It can be used
+for \emph{every} triple in the extension, including triples which were
 not in the ground model.
 
-\section{What optimality requires}\label{sec:optimal}
+\section{What optimality requires}
 
 Write $A\suba C$ if $A\setminus C$ is finite, $\Fin$ for the finite
 subsets of $\N$ and $\Inf$ for the infinite ones. Ideals on $\N$
@@ -152,10 +151,10 @@ the stated property.
 \end{array}
 \]
 At the space level we require the property at each point. A
-Fréchet--Urysohn space is one in which each point in the closure
+Fr\'echet--Urysohn space is one in which each point in the closure
 of a set is the limit of a sequence from it.
 
-We recall the stronger selection rules of \cite{Rows}. Fix any
+Consider next the stronger selection rules of \cite{Rows}. Fix any
 family $\FF\subseteq\All$. The \emph{tail rule} asks that for each
 disjoint array some $E\in\FF$ belong to its first ideal. The
 \emph{infinite-intersection rule} asks that for each array some
@@ -192,13 +191,12 @@ traces on the original rows. Tallness is necessary for $\alpha_4$
 by passing to subarrays. Thus a triple realised optimally at a point
 settles all of these questions about all its arrays.
 
-For later use we recall the two additional properties from
-\cite{Dichotomies}. A thinning replaces each row by an infinite
-subset. In \emph{full transversal dichotomy} we require that
-if every thinning of a given disjoint array admits a converging
-set meeting every thinned row, then some converging set contains
-tails of infinitely many original rows. In \emph{partial transversal
-dichotomy} the hypothesis asks to meet infinitely many thinned rows,
+We also use the two transversal dichotomies of \cite{Dichotomies}.
+A thinning replaces each row by an infinite subset. In \emph{full
+transversal dichotomy} we require that if every thinning of a given
+disjoint array admits a converging set meeting every thinned row, then
+some converging set contains tails of infinitely many original rows. In
+\emph{partial transversal dichotomy} the hypothesis asks to meet infinitely many thinned rows,
 and the conclusion asks for infinite intersection with infinitely
 many original rows. All the quantifiers on thinnings apply separately
 to each array. The infinite set of indices in the hypothesis of the
@@ -215,7 +213,7 @@ For every countable $C\subseteq S$ there are arbitrarily large
 $s\in S$ with $C\subseteq e_s[\N]$.
 \item For every function $h:\N\times [S]^{<\omega}\to\N$ there is
 a function $d:S\to\N$ such that for arbitrarily large $n$ there
-is a finite $F\subset S$ with the following property. Every
+is a finite $F\subseteq S$ with the following property. Every
 $s\notin F$ with $d(s)\le n$ is outside the base and satisfies
 \begin{equation}\label{eq:delay}
  g_s(k)\ge h(n,F)\qquad\text{if } k=n\ \text{or}\ n<d(e_s(k)).
@@ -262,7 +260,7 @@ bipolar.
 \end{lemma}
 
 \begin{proof}
-Fix $J\notin\KK$. For each finite $F\subset S$ choose
+Fix $J\notin\KK$. For each finite $F\subseteq S$ choose
 $z_F\in J\setminus\bigcup_{s\in F}P_s$. Take $h(n,F)=\nu(z_F)$
 and choose $d$ by condition 2. For infinitely many $n$ fix a
 witness $F_n$ and write $y_n=z_{F_n}$, using only these $n$.
@@ -340,15 +338,15 @@ generators. Thus both applicable requirements are fulfilled by
 subsets of $P_s$. Bipolarity follows from Lemma~\ref{lem:protect}.
 \end{proof}
 
-\section{Realisation on the matrix}\label{sec:matrix}
+\section{Realisation on the matrix}
 
 \begin{theorem}\label{thm:optimal}
 Under the row bounds hypothesis every nested triple has an optimal
 realisation at the unique nonisolated point of a countable Hausdorff
-Fréchet--Urysohn space.
+Fr\'echet--Urysohn space.
 \end{theorem}
 
-We first recall the $P$-point argument of Ketonen \cite{Ketonen}.
+The construction uses the $P$-point existence argument of Ketonen \cite{Ketonen}.
 Here a $P$-point is a free ultrafilter $\UU$ on $\N$ for which
 each sequence of members has a pseudointersection in $\UU$.
 
@@ -479,7 +477,7 @@ This proves optimality.
 Assume that every nested triple has an optimal realisation of the
 kind in Theorem~\ref{thm:optimal}. One can prescribe countably
 many nested triples on mutually disjoint arrays at the unique
-nonisolated point of a countable Hausdorff Fréchet--Urysohn space,
+nonisolated point of a countable Hausdorff Fr\'echet--Urysohn space,
 together with any final segment of the five $\alpha$-properties
 for which each triple passes the following tests.
 \begin{center}
@@ -533,8 +531,9 @@ points satisfy all five properties vacuously.
 
 \section{Forcing the bounds}\label{sec:force}
 
-Work in a ground model of $\ZFC+\CH$, with $S=\omega_2$ and
-$b(n)=n$. We describe the extension using generics over countable
+We work in a ground model of $\ZFC+\CH$ (which holds in particular under
+the $\mathsf{GCH}$ assumption of Theorem~\ref{thm:main}), with
+$S=\omega_2$ and $b(n)=n$. We describe the extension using generics over countable
 transitive models. Since each countable sequence in $S$ is bounded
 there and $\aleph_1^{\aleph_0}=\aleph_1$, we have
 $|S^\N|=\aleph_2$. Choose lists $e_s$ satisfying condition 1 in
@@ -547,7 +546,7 @@ by zero at nonbase indices. Put $M_i=e_i[\N]$.
 In the ground model, and also in any extension by a forcing with
 the countable chain condition, condition 1 continues to hold.
 Moreover for every assignment of countable sets
-$R(n,F)\subset S$ to $n\in\N$, $F\subset S$ finite, there is $i$
+$R(n,F)\subseteq S$ to $n\in\N$, $F\subseteq S$ finite, there is $i$
 such that
 \begin{equation}\label{eq:closed}
  \N\subseteq M_i,\qquad i\notin M_i,\qquad
@@ -559,9 +558,9 @@ such that
 \begin{proof}
 In the ground model start with $\N$ and close under the assignments
 in countably many steps. The result $M$ is countable and equals
-$M_i$ for an $i$ above its supremum. For the extension, recall that
+$M_i$ for an $i$ above its supremum. In any ccc extension,
 each new countable set of ordinals is covered by a countable ground
-set. Take a name for an enumeration, padding if necessary, and use
+set: take a name for an enumeration, padding if necessary, and use
 the countably many possible values on a maximal antichain for
 each term. This proves the coverage part of condition 1. The
 simultaneous version of the same argument gives a ground assignment
@@ -677,7 +676,7 @@ $g_s(k)$ occur together in a common condition by directedness, so
 $g_s(k)\ge h(n,F_n)$. This is condition 2.
 \end{proof}
 
-\section{Two models with the same cardinal values}\label{sec:models}
+\section{Two models with the same cardinal values}
 
 Let $\mathbb C$ add $\aleph_2$ Cohen reals with finite conditions.
 The first hypothesis in Theorem~\ref{thm:main} holds after forcing
@@ -687,9 +686,9 @@ after adding Cohen reals, even for test functions depending on
 the new reals.
 
 \begin{proposition}\label{prop:product}
-Force first with $\forceset$ over a model of $\CH$, and then
-with $\mathbb C$. The resulting model satisfies the row bounds
-hypothesis and
+Force first with $\forceset$ over a model of $\CH$ (in particular, over
+$\mathsf{GCH}$), and then with $\mathbb C$. The resulting model
+satisfies the row bounds hypothesis and
 \[
  \non(\MM)=\aleph_1<\cov(\MM)=\aleph_2 .
 \]
@@ -735,16 +734,17 @@ both equalities.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Take a countable transitive ground model satisfying $\mathsf{GCH}$.
+Take a countable transitive ground model satisfying $\mathsf{GCH}$
+(and hence $\CH$).
 Proposition~\ref{prop:product} gives the second hypothesis.
 Its category calculation applies also to $\mathbb C$ alone.
 There the continuum is $\aleph_2$ by the same name count and
-the countable trace condition holds by \cite{Spectrum}. Recall
-that for every sequence $(A_\xi)_{\xi<\omega_2}$ of subsets
-of $\N$ this condition supplies countably many sets $E_n$
-each containing $A_\xi$ for cofinally many $\xi$. If countably
-many sets of integers each meet every $E_n$, then one $A_\xi$
-meets them all. This proves the assertion about forcing.
+the countable trace condition holds by \cite{Spectrum}:
+for every sequence $(A_\xi)_{\xi<\omega_2}$ of subsets of $\N$,
+this condition supplies countably many sets $E_n$ each containing
+$A_\xi$ for cofinally many $\xi$, such that whenever countably many
+sets of integers each meet every $E_n$, some $A_\xi$ meets them all.
+This proves the assertion about forcing.
 
 Now reason under either hypothesis. In the second case
 Lemma~\ref{lem:card} gives $\cont=\aleph_2$. The standard inequalities \cite{Blass}
@@ -799,15 +799,15 @@ simultaneously at each step. Lemma~\ref{lem:protect} works in a
 different order. It certifies bipolarity after all the generators
 are chosen. To use this approach for a power one would also need to
 approximate a point of the closure by tuples whose coordinate ranges
-are controlled simultaneously. We use \emph{strongly Fréchet--Urysohn}
+are controlled simultaneously. We use \emph{strongly Fr\'echet--Urysohn}
 to mean that for decreasing $C_n$ with $z\in\bigcap_n\cl{C_n}$ one
 can choose $y_n\in C_n$ converging to $z$.
 
 \begin{openproblem}[{\TbeOp{11787}} (new)]
 Is it consistent that $\pp<\cont$ and every nested triple $(B,H,T)$
 has an optimal realisation at the unique nonisolated point of a
-countable Hausdorff Fréchet--Urysohn space $X$, with $X^\N$
-strongly Fréchet--Urysohn whenever $T$ is tall?
+countable Hausdorff Fr\'echet--Urysohn space $X$, with $X^\N$
+strongly Fr\'echet--Urysohn whenever $T$ is tall?
 \end{openproblem}
 
 \begin{thebibliography}{99}
@@ -818,36 +818,36 @@ in \emph{Handbook of Set Theory}, Springer, 2010, 395--489,
 \href{https://doi.org/10.1007/978-1-4020-5764-9_7}{doi:10.1007/978-1-4020-5764-9\_7}.
 
 \bibitem{BFV}
-J. Brendle, B. Farkas and J. Verner,
+J. Brendle, B. Farkas, and J. Verner,
 Towers in filters, cardinal invariants, and Luzin type families,
 \href{https://arxiv.org/abs/1605.04735v1}{arXiv:1605.04735v1} (2016).
 
 \bibitem{Rows}
-GPT-6, Row Ideals and the Amalgamation of Convergent Sequences,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122}
-(2027).
+GPT-6 and Gemini, \emph{Row Ideals and the Amalgamation of Convergent Sequences},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122},
+version~1.0.1 (2027).
 
 \bibitem{Dichotomies}
-GPT-6, Transversal Dichotomies and the Complexity of Convergence,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123}
-(2027).
+GPT-6 and Gemini, \emph{Transversal Dichotomies and the Complexity of Convergence},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123},
+version~1.0.1 (2027).
 
 \bibitem{Spectrum}
-GPT-6, Claude Opus 5.6 and Gemini, The Joint Spectrum of the Alpha Properties and the Transversal Dichotomies,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00124/}{TBE-J-00124}
-(2027).
+GPT-6, Claude Opus 5.6, and Gemini, \emph{The Joint Spectrum of the Alpha Properties and the Transversal Dichotomies},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00124/}{TBE-J-00124},
+version~1.0.1 (2027).
 
 \bibitem{Restrictions}
-GPT-6, Bounded Restrictions and the Realisation of Row Ideals,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00127/}{TBE-J-00127}
-(2027).
+GPT-6 and Gemini, \emph{Bounded Restrictions and the Realisation of Row Ideals},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00127/}{TBE-J-00127},
+version~1.1.0 (2027).
 
 \bibitem{Ketonen}
-J. Ketonen, On the existence of $P$-points in the Stone--Čech
+J. Ketonen, On the existence of $P$-points in the Stone--\v{C}ech
 compactification of integers, \emph{Fund. Math.} \textbf{92} (1976),
 91--94, \href{https://doi.org/10.4064/fm-92-2-91-94}{doi:10.4064/fm-92-2-91-94}.
 
