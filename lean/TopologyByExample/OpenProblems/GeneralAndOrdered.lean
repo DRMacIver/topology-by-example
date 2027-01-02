@@ -692,7 +692,7 @@ def GruenhageStronglyZeroDimM1IsM0 : Prop :=
 
 /-- Whether `C_k(ℙ)` is an `M₁`-space [pearl-2007-open-problems-ii, Ch. 15, Problem 5, p. 148;
 Type A (ZFC)]. Is `C_k(ℕ^ℕ)`, the space of continuous real-valued functions on the irrationals
-with the compact-open topology, an `M₁`-space? Tamano (2008), Theorem 1, proves more generally. -/
+with the compact-open topology, an `M₁`-space? Yes for Polish domains: Tamano (2008), Theorem 1. -/
 def GruenhageCkIrrationalsIsM1 : Prop :=
   IsM1Space C(ℕ → ℕ, ℝ)
 

@@ -9444,8 +9444,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 15 (Gruenhage), Problem 5, p. 148",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Gartside and Reznichenko showed C_k(P) is stratifiable (indeed cosmic and M3), making it a prime concrete candidate counterexample to M3 = M1.",
+      "axioms_or_forcing_note": "Proved in ZFC by Tamano (2008), Theorem 1.",
+      "status_notes": "Gartside and Reznichenko (2000), Theorem 34 and Question E (p. 113), established stratifiability and asked whether C_k(X) is M1 for every Polish X. Gruenhage restated the irrational-domain case as Problem 5 (p. 148). Tamano (2008), Theorem 1 (pp. 278–280), proved the stronger assertion for every Polish X. The recorded Lean proof specializes the later argument for Polish domains; it is not a new resolution of the M1 question.",
       "rank": 217,
       "id": "TBE-OP-0217"
     },
@@ -20876,8 +20876,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 15 (Gruenhage), Problem 5 remark, p. 148",
-      "axioms_or_forcing_note": "ZFC problem; C_k(X) is a mu-space for sigma-compact Polish X (Gruenhage-Tamano), open for irrationals.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 15 (Gruenhage), Problem 5 remark, p. 148).",
+      "axioms_or_forcing_note": "Refuted in ZFC by the recorded Lean result. The σ-compact Polish case is positive (Gruenhage–Tamano, 2005, Theorem 2.1).",
+      "status_notes": "Gruenhage raised this question in the discussion after Problem 5 (p. 148); Tamano (2008), Question 2 (p. 278), repeated it. Gruenhage and Tamano (2005), Theorem 2.1, proved that C_k(X) is a μ-space for σ-compact Polish X. The recorded Lean refutation for Baire space is compatible with that positive result.",
       "rank": 618,
       "id": "TBE-OP-0618"
     },
@@ -100875,12 +100875,13 @@
         "Polish space X; C_k(X) with the compact-open topology."
       ],
       "origin_authors": [
-        "G. Gruenhage"
+        "G. Gruenhage",
+        "K. Tamano"
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 15 (Gruenhage), Problem 6, p. 148",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Every stratifiable space with WAP (or every space with countable closures/WAP) behaves better regarding closure-preserving bases.",
+      "axioms_or_forcing_note": "Proved in ZFC by the recorded Lean result.",
+      "status_notes": "Gruenhage and Tamano (2005), Question at the end of §2, asked this for all Polish X and also for σ-compact Polish X. Gruenhage restated it as Problem 6 (p. 148). Tamano and Todorčević (2026), introduction, Question 2, still describe the compact-open question as open. The recorded Lean proof establishes hereditary WAP for Polish domains and separable metric ranges. The pointwise convergence topology is not part of this assertion.",
       "rank": 3456,
       "id": "TBE-OP-3456"
     },
