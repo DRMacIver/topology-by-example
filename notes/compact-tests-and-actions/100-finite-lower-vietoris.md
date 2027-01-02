@@ -68,6 +68,16 @@ checked solutions to the three named questions are corollaries.
   The three exact problem statements are proved by
   OpenProblems.Solutions.QueryProfiles.op6138, op6134 and op6088 in
   OpenProblems.Resolved.QueryCylinder, along with the nine consequences.
+- The closing remark (version 2.1.0). Version 2.0.0 called TBE-OP-6162 to
+  6165 open. They are settled by OpenProblems.Solutions.LiftHulls.op6162,
+  op6163, op6164 and op6165, and the space with no compact neighbourhoods is
+  the one in LiftHull.no_compact_neighbourhood. The countable and
+  first-countable exclusions are the two locallyCompactSpace_of_dSpace
+  theorems named in the first item. The Scott case is
+  CoherentScott.locallyCompactSpace. Version 2.0.0 also said that the paper
+  settles all second-countable non-d-spaces. It treats only those without the
+  Scott topology. TBE-OP-6098, 6099, 6104 and 6105 concern the others. The
+  rest of the mathematical text is unchanged.
 
 ## Sources and production
 
@@ -90,3 +100,4 @@ without box warnings or undefined references. Independent reading and
 release are owned by the coordinating session.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+The entry on version 2.1.0 was written by Claude (Anthropic's AI model) working under his direction.
