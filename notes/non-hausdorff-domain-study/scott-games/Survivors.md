@@ -32,8 +32,6 @@ closed subsets have ranked nonempty intersection, shrink one inside itself to an
 avoiding the finite set for the intersection. This decreases the rank of the intersection unless it
 is now empty. Continuing, we obtain disjoint sets in finitely many steps.
 
-## 2. A single reply or all comparison points
-
 If splitting were impossible, all unranked closed subsets of the given set would therefore be closed
 under finite intersections. By compactness they would have a common point, contradicting finite
 avoidance. Repeated splitting gives a binary tree of closed sets. On the closed intersection of its
@@ -49,6 +47,8 @@ lexicographically. Then $A\cap F(S(A))\ne\varnothing$, since otherwise $A$ itsel
 Choose $r(A)$ by a fixed choice function on this finite intersection. As $A$ decreases, eligible
 supersets only increase, so the chosen pair eventually stabilizes. Once $S$ is fixed the finite
 intersections stabilize too. This proves 2.
+
+## 2. A single reply or all comparison points
 
 **Application.** In an ambient space one can even forget the starting compact set. Well-order all
 eligible compact carriers $Y$. Given $A$, use the first one in which $A$ is relatively closed. The

@@ -41,7 +41,7 @@ def rule(p, prior, signed):
     assert p[-1] == "1"
     if first:
         assert w == scott_row(1, 1, 1, 1, k, 1, c, 1, 1) and v == "0000"
-        return "independent", "PR3112", twins(k, c), "", "MA_predecessors"
+        return "independent", "PR3112", twins(k, c), "", "countable_predecessors"
     if v[2] == "1":
         assert v == "0010"
         return "impossible", "", "", "", "game_exclusion"

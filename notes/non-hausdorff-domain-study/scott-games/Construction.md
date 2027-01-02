@@ -262,7 +262,8 @@ lies below $b$, yet is outside $\uparrow x$ by rank. With empty strict part one 
 of the whole space has a $G_\delta$ upper cone.
 
 The single-token version is checked in
-[LuzinExample](../../../lean/TopologyByExample/Theorems/ScottGames/ScottGame/LuzinExample.lean), and
+[LuzinExample](../../../lean/TopologyByExample/Theorems/ScottGames/ScottGame/LuzinExample.lean),
+apart from the cardinality $\mathfrak c$, which is argued only in §4, and
 [Board](../../../lean/TopologyByExample/Theorems/ScottGames/WAnchors/Board.lean) checks the packet
 variant with the more general [ordinal support condition](Equivalence.md). The common arguments
 about masks and games are in

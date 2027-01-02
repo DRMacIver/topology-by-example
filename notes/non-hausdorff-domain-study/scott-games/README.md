@@ -6,7 +6,9 @@ sober. How much can we weaken it?
 * **Sequentiality does not suffice in ZFC.** There is a [bisequential example](SeqPacket/Proof.md)
   of cardinality $\mathfrak c$. One sequence converges to every point, yet no directed set meets
   all the dense height opens. The whole space is irreducible and has no generic point.
-* **The W-space assertion is independent relative to ZFC.** Under $\mathrm{MA}(\aleph_1)$ a
+* **The W-space assertion is independent relative to ZFC.** This is the statement that every
+  locally compact Scott dcpo which is a [W-space](../../../content/properties/w-space.md) is
+  sober. Under $\mathrm{MA}(\aleph_1)$ a
   winning point in any core-compact Scott space has countable character. This recovers the
   [whole first-countable argument](Proof.md). A [Luzin set](Construction.md), in particular
   under CH, gives a locally compact Scott W dcpo that is neither sober nor Baire.

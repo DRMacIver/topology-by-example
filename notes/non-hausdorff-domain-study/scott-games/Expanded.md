@@ -69,8 +69,6 @@ play that point in that region, take the strategy response and intersect with $U
 regions still cover $K$. Keep a finite subcover with parent information and continue. Let $L$ be the
 intersection of the level unions. Then $K\subseteq L\subseteq A$.
 
-## 3. Compact subspaces characterize convergent play
-
 If no level union is covered by finitely many members of a given open cover of $L$, the finitely
 branching tree has an infinite branch of regions without such a finite subcover. Convergence gives a
 point in $L$ at which the branch is a base. A single member of the cover contains a whole region on
@@ -78,6 +76,8 @@ this branch, a contradiction. Thus $L$ is compact and the level unions give an o
 $z\in L$ lies along some branch, again by finite branching. Its limit $y\in L$ satisfies $y\le z$.
 All such limits form a set $Y$ with bases from the countable tree. Since $L$ is saturated,
 $L=\uparrow Y$. An open cover of $Y$ covers $L$, so $Y$ is compact.
+
+## 3. Compact subspaces characterize convergent play
 
 **Criterion.** For a locally compact sober space, the following are equivalent.
 
@@ -97,8 +97,6 @@ $P$ of $x$ inside $\operatorname{int}K$. Each $z\in P$ lies above a minimal $f\i
 and Zorn's lemma. For every neighbourhood $V$ of $f$ some relative test $B$ contains $f$ and lies in
 $V$. By upperness in $K$, $z\in B$, so $B$ is an ambient neighbourhood of $z$.
 
-## 4. From the local tests to the converse example
-
 This is the hypothesis of the
 [countable tests lemma of PR 3112](https://github.com/DRMacIver/topology-by-example/blob/bd2ce8130f18ea0ff8af0a6f4d8cdb017fbd27bd/lean/TopologyByExample/Theorems/DomainQuasiCompactOpen.lean#L37).
 At each turn take a response inside the new compact neighbourhood $P$ and the first finitely many
@@ -113,6 +111,8 @@ The compact predecessor criterion with ambient bases from section 2 is likewise 
 locally compact quasi-sober spaces, even testing just open $A$. For a core-compact $d$-space, $G$ is
 equivalent to sobriety together with condition 3, using PR 3112 for $G\Rightarrow$ sobriety and the
 Hofmann–Mislove theorem for local compactness.
+
+## 4. The converse example
 
 **Construction for the converse to section 1.** Assume $\neg\mathsf S$. Take the closed families
 $\mathcal H_t$ of the [failed-cover construction](Equivalence.md). We use its wide row test at each
@@ -161,8 +161,6 @@ from $E$. Take an ultrafilter containing the inclusion tails. The membership lim
 in $E$. Before choosing a sequence, restrict to a large set on which the finitely many digits due at
 $s$ agree across all supports. Empty rows allow either bit.
 
-## 6. A countable base cannot separate all pairs
-
 Select a sequence converging in membership to $E'$ by listing its tokens and those seen in previous
 supports and imposing longer finite initial tests at each step. Thin from $t$ to $s$. The tail
 unions $D_n$ are legal at height $s$, including the dependencies and agreements. Each $(s,D_n)$ is
@@ -176,6 +174,8 @@ $\rho(a)<b$. These are countably many. For any other entry at a node, its presen
 at a particular child, by the enumeration of $\rho(a)+1$. That child omission is available and
 suffices. The argument applies at every depth. At the bottom the only neighbourhood is the whole
 space.
+
+## 6. A countable base cannot separate all pairs
 
 **Failure of $G$.** The level $L$ at height one is a compact $G_\delta$. Every row has at most one
 entry, by agreement. For each $\alpha$ take the two full trees rooted at $\lambda(\alpha,0)$ and

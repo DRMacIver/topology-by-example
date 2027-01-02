@@ -103,20 +103,20 @@ pattern	status	Lean_rule	recipe	source	exclusion
 0000111010001001000000100101	impossible				game_exclusion
 0000111010010100000000100001	independent	extended_core_iff	sum(sum(paired-leaf-order, sum(unit-interval-scott, two-chains-top-scott)), masked)	0000111010010100000010111101	ma_exclusion
 0000111010010100000000100101	impossible				game_exclusion
-0000111010010100000010100001	independent	PR3112	sum(luzin-tagged-products, rooted-fork)		MA_predecessors
+0000111010010100000010100001	independent	PR3112	sum(luzin-tagged-products, rooted-fork)		countable_predecessors
 0000111010010101000000100001	independent	extended_core_iff	sum(sum(coded-fences, sum(unit-interval-scott, two-chains-top-scott)), masked)	0000111010010101000010111101	ma_exclusion
 0000111010010101000000100101	impossible				game_exclusion
-0000111010010101000010100001	independent	PR3112	luzin-tagged-products		MA_predecessors
+0000111010010101000010100001	independent	PR3112	luzin-tagged-products		countable_predecessors
 0000111010010110000000100001	impossible				compact_exclusion
 0000111010010110000000100101	impossible				game_exclusion
 0000111010010111000000100001	impossible				compact_exclusion
 0000111010010111000000100101	impossible				game_exclusion
 0000111010011100000000100001	independent	extended_core_iff	sum(sum(open-extension-paired-leaf-order, sum(unit-interval-scott, two-chains-top-scott)), masked)	0000111010011100000010111101	ma_exclusion
 0000111010011100000000100101	impossible				game_exclusion
-0000111010011100000010100001	independent	PR3112	open-extension(sum(luzin-tagged-products, rooted-fork))		MA_predecessors
+0000111010011100000010100001	independent	PR3112	open-extension(sum(luzin-tagged-products, rooted-fork))		countable_predecessors
 0000111010011101000000100001	independent	extended_core_iff	sum(sum(either-or, sum(unit-interval-scott, two-chains-top-scott)), masked)	0000111010011101000010111101	ma_exclusion
 0000111010011101000000100101	impossible				game_exclusion
-0000111010011101000010100001	independent	PR3112	open-extension(luzin-tagged-products)		MA_predecessors
+0000111010011101000010100001	independent	PR3112	open-extension(luzin-tagged-products)		countable_predecessors
 0000111010011110000000100001	impossible				compact_exclusion
 0000111010011110000000100101	impossible				game_exclusion
 0000111010011111000000100001	impossible				compact_exclusion
