@@ -33,7 +33,7 @@ variable {M : Set ZFSet.{u}} [TransitiveZF M] {N : MembershipModel.{u + 1}}
 namespace Internal.Answers
 
 /-- Read the choice and countability hypotheses directly. -/
-def choiceIn (M : Set ZFSet.{u}) [TransitiveZF M] : ChoiceQuestion → Prop
+def choiceIn (M : Set ZFSet.{u}) : ChoiceQuestion → Prop
   | .choice => ChoiceIn M
   | .countable => CountableChoiceIn M
   | .dependent => DependentChoiceIn M
