@@ -78562,13 +78562,12 @@
         "Hausdorff topological group G."
       ],
       "origin_authors": [
-        "W. Kubis",
-        "O. Okunev, and P. J. Szeptycki"
+        "Oleg Okunev"
       ],
       "source_id": "pearl-2007-open-problems-ii",
-      "locator": "Ch. 6 (Kubis-Okunev-Szeptycki), Problem 4, p. 48",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. In contrast, the free topological group of any LSigma(n)-space (n >= 2) belongs to LSigma(< omega) without having a countable network. Answered positively by Okunev and Hernandez Rendon (2010), Corollary 7; see the solution record.",
+      "locator": "Ch. 6 (Okunev), Problem 4, p. 48 (problem 135)",
+      "axioms_or_forcing_note": "Proved in ZFC by Okunev and Hernández Rendón (2010), Corollary 7; formalized here.",
+      "status_notes": "Problem 4 appears in Okunev’s sole-authored chapter; Kubiś, Okunev and Szeptycki introduced the classes in their 2006 paper. Okunev and Hernández Rendón, Topology Appl. 157 (2010), Corollary 7 (p. 1493), answer Problems 4 and 5 affirmatively; the solution record formalizes the group case. Example 8 shows that a free topological group may belong to LSigma(< omega) without a countable network, so the uniform finite bound matters.",
       "rank": 2660,
       "id": "TBE-OP-2660"
     },
@@ -100903,13 +100902,12 @@
         "Tychonoff space X; C_p(X) with the topology of pointwise convergence."
       ],
       "origin_authors": [
-        "W. Kubis",
-        "O. Okunev, and P. J. Szeptycki"
+        "Oleg Okunev"
       ],
       "source_id": "pearl-2007-open-problems-ii",
-      "locator": "Ch. 6 (Kubis-Okunev-Szeptycki), Problem 5, p. 48",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Since C_p(X) is a topological group, a positive answer to Problem 4 would yield a positive answer here. Literature check 2026-12-09: reported resolved (yes, in ZFC) by V. V. Tkachuk, Some criteria for C_p(X) to be an LΣ(≤ω)-space, Rocky Mountain J. Math. 43 (2013), no. 1, 373–384, DOI 10.1216/RMJ-2013-43-1-373, Zbl 1273.54023 (main result: C_p(X) ∈ LΣ(<ω) implies X cosmic; theorem number not seen); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "locator": "Ch. 6 (Okunev), Problem 5, p. 48 (problem 136)",
+      "axioms_or_forcing_note": "Proved in ZFC by Okunev and Hernández Rendón (2010), Corollary 7; Tkachuk (2013), Theorem 2.2, proves a stronger result.",
+      "status_notes": "Problem 5 appears in Okunev’s sole-authored chapter; Kubiś, Okunev and Szeptycki introduced the classes in their 2006 paper. The group theorem of Okunev and Hernández Rendón (2010), Corollary 7 (p. 1493), answers both Problems 4 and 5, using the countable-network transfer from C_p(X) to X; this is formalized in the solution record. Tkachuk, Some criteria for C_p(X) to be an LΣ(≤ω)-space, Rocky Mountain J. Math. 43 (2013), Theorem 2.2 (p. 377), establishes the stronger result for LSigma(< omega), without a uniform bound on the finite fibres. The published text has now been checked directly; this stronger hypothesis range is not claimed in the existing Lean award.",
       "rank": 3457,
       "id": "TBE-OP-3457"
     },
@@ -133377,13 +133375,14 @@
         "Tychonoff LSigma(<= n)-space for some finite n."
       ],
       "origin_authors": [
-        "W. Kubis",
-        "O. Okunev, and P. J. Szeptycki"
+        "Wiesław Kubiś",
+        "Oleg Okunev",
+        "Paul J. Szeptycki"
       ],
       "source_id": "pearl-2007-open-problems-ii",
-      "locator": "Ch. 6 (Kubis-Okunev-Szeptycki), Problem 11, p. 49",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Every compact LSigma(<= omega)-space has countable tightness, whereas sigma-compact LSigma(< omega)-spaces can have arbitrarily large tightness. Answered negatively by Okunev and Hernandez Rendon (2010), Theorem 9; see the solution record.",
+      "locator": "Ch. 6 (Okunev), Problem 11, p. 49 (problem 142); Kubiś–Okunev–Szeptycki (2006), Question 7.3",
+      "axioms_or_forcing_note": "Refuted in ZFC by Okunev and Hernández Rendón (2010), Theorem 9; formalized here.",
+      "status_notes": "Kubiś, Okunev and Szeptycki (2006), Question 7.3, asked this (including the σ-compact option); Okunev repeated the general question as Problem 11 in his sole-authored chapter (2007). Every compact LSigma(<= omega)-space has countable tightness, whereas sigma-compact LSigma(< omega)-spaces can have arbitrarily large tightness. Okunev and Hernández Rendón (2010), Theorem 9 (pp. 1493–1494), answer Question 7.3 and Problem 11 negatively; the existing solution formalizes the uniform finite-fibre case. The bound n is existential, so exact finite degree versus at-most-n makes no difference to the question.",
       "rank": 4612,
       "id": "TBE-OP-4637"
     },
