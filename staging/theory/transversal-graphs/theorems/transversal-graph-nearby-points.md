@@ -9,7 +9,11 @@ concerns:
 ## Statement
 
 Let $B_k\subseteq V$ and $\lambda\colon V\to U$ be subspaces and a linear map as in the
-[construction of transversal graphs](transversal-graph-construction.md) for a function $Q\colon M\to U$. Let $R\subseteq K$ and let $X\subseteq E$ be the
+[construction of transversal graphs](transversal-graph-construction.md) for a function $Q\colon M\to U$. Suppose that
+$$
+Q(a+c)=Q(a)+Q(c)+\beta(a,c),\qquad Q(ta)=t^2Q(a)\qquad(a,c\in M,\ t\in F)
+$$
+for a function $\beta\colon M\times M\to U$ that is continuous in the second variable. Let $R\subseteq K$ and let $X\subseteq E$ be the
 set of all $e$ with $\upsilon(e)=Q(m(e))+\lambda(\pi_*(e))$ such that
 $$
 \pi_k(e)\in B_k\ \text{ for } k\in K\setminus R,\qquad \pi_k(e)\in B_k\cup(B_k+\theta)\ \text{ for } k\in R .

@@ -82,6 +82,8 @@ $$
 (0,c)\in B_k,\quad\lambda(0,c)=-Q(c)\qquad\text{for }c\in\big\{(0,e_p\chi_1,0),\ (0,0,e_p\chi_1),\ (0,e_p\chi_{1/2},e_p\chi_{1/2})\big\}
 $$
 and all $p$ and $k$. This choice is [possible](results/construction.md).
+We fix subspaces $B_k$ and a map $\lambda$ with these properties. The proofs use only the properties named here.
+
 The space $X$ consists of all $e\in E$ such that
 $$
 \upsilon(e)=Q(m(e))+\lambda(\pi_*(e)),\qquad \pi_*(e)\in B_*,\qquad \pi_j(e)\in B_j\cup(B_j+\theta)\ \text{ for }j\in J .
@@ -90,14 +92,15 @@ It has the subspace topology of $E$. The coordinates with index in $J$ are calle
 
 ## Description
 
-The space is the graph of a discontinuous function. A point is determined by its coordinates $\pi_k$, and the function $e\mapsto Q(m(e))+\lambda(\pi_*(e))$ gives the last
-coordinate. The graph is so thick that every homeomorphism acts by $\pm1$ and a translation in each coordinate $\pi_k$. Hence $X$ is
+A point of $X$ is determined by its coordinates $\pi_k$, and $Q(m(e))+\lambda(\pi_*(e))$ gives the last coordinate. So $X$ is the graph of a function of the
+coordinates $\pi_k$. This function is discontinuous, since $X$ has [points](../../theorems/transversal-graph-nearby-points.md) with any prescribed last coordinate $u\ne0$ in $U$ whose
+coordinates $\pi_k$ are arbitrarily close to $0$. The graph is so thick that every homeomorphism acts by $\pm1$ and a translation in each coordinate $\pi_k$. Hence $X$ is
 [uniquely homogeneous](values/uniquely-homogeneous.md), and for $x\in X$ the only homeomorphism that maps $0$
 to $x$ can be written down.
 
-The parameters control the homeomorphism group. Its exponent comes from the characteristic of $F$, which makes the group
-[a torsion group](values/torsion-homeomorphism-group.md) or [not](values/not-torsion-homeomorphism-group.md). Without reflected coordinates the
+The parameters control the homeomorphism group. It is [a torsion group](values/torsion-homeomorphism-group.md) if $F$ has positive characteristic, and
+[not a torsion group](values/not-torsion-homeomorphism-group.md) in characteristic $0$. Without reflected coordinates the
 group is [abelian](values/abelian-homeomorphism-group.md). The term $\beta$ in the homeomorphisms decides whether the group is topological in the compact-open
 topology. It is for [finite $L$](values/compact-open-homeo-group.md) in the absence of reflected coordinates, but not for
-[infinite $L$](values/not-compact-open-homeo-group.md). The set $D$ only serves to make the space
-[separable](values/separable.md) or [not](values/not-separable.md).
+[infinite $L$](values/not-compact-open-homeo-group.md). The space is
+[separable](values/separable.md) for finite $D$ and [not separable](values/not-separable.md) for infinite $D$.

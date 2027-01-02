@@ -2,7 +2,7 @@
 name: Homeomorphisms of transversal graphs of quadratic functions
 kind: general
 status: lean
-lean: TopologyByExample.SharpGraphs.eq_move
+lean: TopologyByExample.SharpGraphs.exists_moves
 concerns:
   properties: [uniquely-homogeneous]
 references:

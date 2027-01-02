@@ -69,6 +69,7 @@ $$
 
 The [construction of transversal graphs](../../theorems/transversal-graph-construction.md) for a single visible coordinate, for the function $Q=0$ on $G_D$ and without
 prescribed vectors gives a linear subspace $B\subseteq V$ with $\theta\notin B$ and a linear map $\lambda\colon V\to U$ with $\lambda(\theta)=0$.
+We fix such a $B$ and $\lambda$. The proofs use only the properties given by the construction.
 The set $G_D$ has at most $\mathfrak c$ elements, as required there. Indeed, the separable metric space $W$ has at most $\mathfrak c$ elements, and
 $\mathfrak c^{\aleph_0}=\mathfrak c$.
 
@@ -80,11 +81,13 @@ with the subspace topology.
 
 ## Description
 
-The graph meets every Cantor set in $V\times U$ on which the projection to $V$ is injective. Therefore its continuous self-maps are very restricted. If a translate is added or $F$ has two
+The graph meets every Cantor set in $V\times U$ on which the projection to $V$ is injective. Therefore every continuous self-map of $X$ acts on the coordinate $v\in V$ as an
+[affine map](../../theorems/transversal-sets-affine-maps.md) $v\mapsto tv+c$ with $t\in F$ and $c\in V$. If a translate is added or $F$ has two
 elements, then every homeomorphism of $X$ is the restriction of a map $e\mapsto\pm e+x$ on $V\times U$, and $X$ is
 [uniquely homogeneous](values/uniquely-homogeneous.md).
 
 Without the translate $X$ is a subgroup of $V\times U$ and hence [a topological group](values/admits-topological-group-structure.md). With the translate and in
 characteristic other than $2$, the group of homeomorphisms contains both translations and reflections and is
-[not abelian](values/not-abelian-homeomorphism-group.md). The set $D$ decides about
-[separability](values/not-separable.md) and the space $U$ about [metrizability](values/not-metrizable.md).
+[not abelian](values/not-abelian-homeomorphism-group.md). The space is [not separable](values/not-separable.md) for infinite $D$, and it is
+[separable](values/separable.md) if $D$ is finite and $U$ has a countable base. It is [metrizable](values/metrizable.md) if $U$ is metrizable, and
+[not metrizable](values/not-metrizable.md) otherwise.
