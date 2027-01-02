@@ -1,50 +1,13 @@
-Suppose we have a sequence of sequences tending to one point. We
-can take two of them, interleave their terms and still converge to
-the same limit. With infinitely many sequences there may be no way
-to keep even one term from each. The $\alpha$-properties measure
-how much we can ask to keep.
+Suppose a countably infinite sequence of pairwise disjoint sequences in a topological space converges to a single point. Although interleaving finitely many convergent sequences preserves convergence, an infinite family of sequences need not admit a single convergent selection choosing even one point from each. Arhangel'skiĭ's $\alpha$-properties classify how much of such an array can still be retained within one convergent set.
 
 ### The information in one array
 
-Think of the input sequences as disjoint infinite rows. For this
-one array, list all the sets of row numbers on which a single
-converging set can keep a tail of each row. Call this family $B$.
-It is closed under taking subsets and finite unions, and contains
-the finite sets. In other words, it is an ideal. Asking for
-infinitely many terms or just one term in each requested row gives
-two possibly larger ideals $H$ and $T$.
+Representing the input sequences as pairwise disjoint infinite rows, we associate three families of sets of row indices to any given array. A set of indices belongs to $B$, $H$, or $T$ according to whether there is a single convergent set that retains a tail of each chosen row, meets each chosen row in infinitely many points, or meets each chosen row at least once, respectively. Each family contains the finite sets and is closed under subsets and finite unions, so each is an ideal of subsets of $\mathbb{N}$.
 
-The strongest property, $\alpha_1$, says $B$ always contains the
-entire set of row numbers. Nyikos’s $\alpha_{1.5}$ says it always
-contains an infinite set. Applying the latter property also to
-subsequences shows that each infinite set of row numbers has an
-infinite subset in $B$.
+The strongest classical property, $\alpha_1$, requires $B$ to contain all of $\mathbb{N}$ for every array, whereas Nyikos's $\alpha_{1.5}$ requires $B$ to contain an infinite set; applying the latter condition to arbitrary subarrays shows that $B$ must in fact be tall, meaning that every infinite set of row indices has an infinite subset in $B$. Mere tallness, however, overlooks a closure condition. Whenever $(I_n)$ is a sequence of pairwise disjoint nonempty blocks in $B$, amalgamating convergent tails over each block produces a new array whose rows correspond to the blocks, so applying $\alpha_{1.5}$ again shows that some infinite subunion $\bigcup_{n \in E} I_n$ must itself lie in $B$. Even assuming that $B$ is nonmeagre in Cantor space does not capture this infinite-union obstruction, as shown in the article via explicit ideal constructions.
 
-There is a further constraint. Suppose we have disjoint nonempty blocks of
-row numbers, each in $B$. For each block we can form a new row by
-merging tails. If we can keep tails of infinitely many new rows,
-we have kept tails of the original rows in a whole infinite union
-of blocks. This argument works even for infinite blocks. The paper
-gives an example showing exactly what goes wrong if we check
-only finite blocks.
+### Realisation and open questions
 
-### Putting the information back together
+The main theorem establishes complete criteria on a triple $(B, H, T)$ of ideals for compatibility with each of the five $\alpha$-properties. These criteria hold necessarily in every topological space. Under the cardinal hypothesis $\mathfrak p = \mathfrak c$—in particular, under the continuum hypothesis—they are also jointly sufficient: for any countable collection of admissible triples and any compatible final segment of the $\alpha$-properties, there is a countable Hausdorff Fréchet–Urysohn space with a single nonisolated point that realises all of those triples simultaneously and has precisely those $\alpha$-properties (with its countable power strongly Fréchet–Urysohn whenever $\alpha_4$ is required).
 
-The main theorem gives the complete list of conditions of this kind
-on the three ideals. Necessity holds in every space. If the
-pseudointersection number equals the continuum, the conditions are
-also sufficient. We can prescribe a countable list of triples and
-a compatible final segment of the $\alpha$-properties, then build one countable
-Hausdorff Fréchet–Urysohn space displaying them all at its only
-nonisolated point.
-
-This changes how we can test a proposed implication. A failure of
-the corresponding implication for abstract ideals supplies a
-topological counterexample under the same cardinal hypothesis.
-The method also works for rules specifying arbitrary families
-of acceptable sets of row numbers.
-
-[Optimal Row Ideals Below the Continuum](https://topologybyexample.com/journal/00132/) answers
-the question raised here as TBE-OP-11786. The conclusion at the
-point can consistently hold even when the pseudointersection number
-is strictly smaller than the continuum.
+This realisation theorem converts topological implication questions between selection conditions into purely combinatorial tests on abstract ideals, including general selection rules specifying arbitrary families of acceptable sets of row indices. Open Question 8.1 (TBE-OP-11786) asks whether the realisation result at the nonisolated point persists when $\mathfrak p < \mathfrak c$, a question subsequently answered affirmatively under $\mathfrak p = \mathfrak b = \aleph_1 < \mathfrak c = \aleph_2$ in [Optimal Row Ideals Below the Continuum](https://topologybyexample.com/journal/00132/).

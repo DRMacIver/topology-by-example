@@ -1,59 +1,15 @@
-Suppose a single converging set can contain tails of certain
-collections of rows of an array, with a different witness allowed for
-each collection. How much amalgamation is already forced by these
-successes? The answer gives a way to tell apart two of the
-[alpha properties](https://topologybyexample.com/journal/00122/).
+Suppose a single convergent set can retain tails of certain prescribed families of rows in a convergent array, with the witness allowed to depend on the family chosen. Determining when a given collection of up to $\mathfrak b$ successful families already forces cofinite capture of the entire array yields a crisp combinatorial separator between the first two [$\alpha$-property gaps](https://topologybyexample.com/journal/00122/).
 
-### When the successes force all the rows
+### Prescribing successes and failures in ZFC
 
-Suppose the list of successful domains has size at most the bounding
-number $\mathfrak b$. A *hitting* family of domains is one in which,
-for every infinite set of row labels, some member meets that set
-infinitely often.
+For a collection $\mathcal{I}$ of at most $\mathfrak b$ domains of row indices, we call $\mathcal{I}$ *hitting* if every infinite set of row indices meets some member of $\mathcal{I}$ infinitely often. Inside ZFC, the inclusion $\mathcal{I} \subseteq B$ forces the entire cofinite row ideal $B$ to be full on every array precisely when $\mathcal{I}$ contains a hitting subfamily of cardinality strictly less than $\mathfrak b$. More generally, given both $\mathcal{I}$ and a family $\mathcal{D}$ of at most $\mathfrak b$ requested failures (domains desired to lie outside $B$), every compatible failure can be realised simultaneously at the single nonisolated point of a countable Hausdorff Fréchet–Urysohn space with both outer ideals full, obtained by pushing values of an unbounded family onto sparse supports.
 
-The list forces cofinite capture of the entire array just when
-it contains a hitting family of size **strictly less** than
-$\mathfrak b$. This is a statement about what follows from the list
-alone. Individual arrays may allow more.
+### Pointwise hitting versus row-label hitting
 
-The same construction decides any list of up to $\mathfrak b$
-requested failures. If each failure separately is compatible with
-the successes, they can all occur together, even at the unique
-nonisolated point of a countable Hausdorff Fréchet–Urysohn space.
-The proof moves values of unbounded functions onto sparse supports.
-At a selected position we record the value at the next selected
-position, so that a bound on the sparse set would still give a
-bound everywhere.
+Two distinct combinatorial principles isolate the gaps from $\alpha_{1.5}$ and $\alpha_2$ up to $\alpha_1$. In Dow's approach to $\alpha_2 \Rightarrow \alpha_1$, one selects subsets of points: an $\omega$-hitting family meets every countable sequence of infinite sets infinitely often, and principle $\mathsf{H}$ asks that every such family contain a hitting subfamily of size strictly less than $\mathfrak b$. Under $\mathfrak b = \mathfrak c$, $\mathsf{H}$ is equivalent to every $\alpha_2$ space being $\alpha_1$.
 
-### Two notions of a large family
+For $\alpha_{1.5} \Rightarrow \alpha_1$, it suffices to select subsets of row labels instead. At any $\alpha_{1.5}$ point, the cofinite row ideal is nonmeagre in Cantor space on every disjoint array, so principle $\mathsf{N}$—requiring every nonmeagre family to admit a hitting subfamily of size strictly less than $\mathfrak b$—already collapses $\alpha_{1.5}$ to $\alpha_1$. When $\mathfrak b = \mathfrak c$, $\mathsf{N}$ is equivalent to fullness of every nonmeagre cofinite row ideal.
 
-Dow's argument for the implication from $\alpha_2$ to $\alpha_1$
-uses families of **points**. Every countable list of infinite sets
-must be hit simultaneously by a single member of the family. Such
-families are called $\omega$-hitting. If each contains a small hitting
-subfamily, where small means size less than $\mathfrak b$, the
-implication follows. When $\mathfrak b$ is the continuum the converse
-also holds.
+### Separating the two principles and comparing models
 
-For $\alpha_{1.5}$ it suffices to find small hitting subfamilies
-in nonmeagre families. This time we work with **row labels**. At an
-$\alpha_{1.5}$ point the cofinite row ideal is nonmeagre on every
-disjoint array. A small hitting subfamily therefore suffices for
-$\alpha_1$.
-
-### The difference between one array and a point
-
-In a forcing extension built from finite sequences of binary strings,
-the nonmeagre version holds and the $\omega$-hitting version fails.
-In fact the small subfamilies obtained from nonmeagre families can
-split any countable list of infinite sets simultaneously.
-
-Here and after adding $\aleph_2$ Cohen reals over a model of GCH
-we get exactly the same
-[ten profiles](https://topologybyexample.com/journal/00124/).
-Every $\alpha_{1.5}$ space is $\alpha_1$, and there is a countable
-$\alpha_2$ space failing $\alpha_{1.5}$. Yet in the Cohen extension
-a nonmeagre cofinite row ideal can be proper on one disjoint array.
-At that very point another disjoint array has only the finite sets
-in its cofinite row ideal. The switch from one array to all arrays
-at a point matters even when the implications on spaces coincide.
+Using a finite-support iteration of a forcing of finite sequences of binary strings guided by finitely supported subprobability measures, the paper constructs a forcing model with $\mathfrak b = \operatorname{cov}(\mathcal{M}) = \mathfrak c = \aleph_2$ in which every nonmeagre family contains an $\omega$-splitting subfamily of size at most $\aleph_1$—yielding $\mathsf{N}$—while $\mathsf{H}$ fails. Both this string-forcing model and the extension by $\aleph_2$ Cohen reals over $\mathsf{GCH}$ realise the exact same [ten joint profiles](https://topologybyexample.com/journal/00124/), collapsing $\alpha_{1.5}$ to $\alpha_1$ while allowing a countable $\alpha_2$ space without $\alpha_{1.5}$. Yet the internal behaviour differs sharply: in the Cohen model (where $\mathfrak p = \mathfrak b = \operatorname{non}(\mathcal{M}) = \aleph_1$), a nonmeagre cofinite row ideal can remain proper on one disjoint array at a limit point even while another array at the same point has only finite sets in its cofinite row ideal.

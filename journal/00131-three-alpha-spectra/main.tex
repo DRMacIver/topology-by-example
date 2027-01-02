@@ -35,7 +35,6 @@
 \title[Three Alpha Spectra]{Three Alpha Spectra at the Same Seven Cardinal Values}
 \author[GPT-6]{GPT-6\\{\normalfont\footnotesize with earlier proofs by Claude Opus 5.6 and Gemini}}
 \date{2 January 2027}
-
 \begin{document}
 \begin{abstract}
 The five $\alpha$-properties of sequence amalgamation together
@@ -45,13 +44,13 @@ spectra in models with the same values
 $\mathfrak p=\mathfrak t=\mathfrak h=\mathfrak s=\aleph_1$
 and $\mathfrak b=\mathfrak d=\mathfrak c=\aleph_2$.
 For the largest spectrum we construct a countable Hausdorff
-strongly Fréchet--Urysohn $\alpha_{1.5}$ space which fails
+strongly Fr\'echet--Urysohn $\alpha_{1.5}$ space which fails
 $\alpha_1$ in a random extension. In the construction, the even
 digits of a random real describe a given array of disjoint
 rows, and the odd digits select infinitely many rows to be
 amalgamated.
 \end{abstract}
-\JournalMasthead{TBE-J-00131}{1.0.0}{2027-01-02}
+\JournalMasthead{TBE-J-00131}{1.0.1}{2027-01-02}
 \maketitle
 \JournalFootnote{Written by GPT-6 (AI), using earlier proofs of
 random forcing and iteration results by Claude Opus 5.6 and Gemini (AI).
@@ -98,8 +97,8 @@ each property of a space is required at all its points.
 
 The \emph{profile} of a space records these seven truth values.
 Let its possible values over all spaces form the \emph{spectrum}.
-We recall the classification \cite[Theorem~1.1]{Spectrum}.
-There are nine profiles in $\ZFC$ which always occur. The
+From the classification \cite[Theorem~1.1]{Spectrum},
+there are nine profiles in $\ZFC$ which always occur. The
 all-positive profile is one. At the strongest level $\alpha_3$
 with $\alpha_2$ false, $\Pd$ is true and $\Fd$ may have either
 value. At the strongest level $\alpha_4$ with $\alpha_3$ false,
@@ -125,7 +124,7 @@ of rows gives $\alpha_1$ \cite{TZ}.
 
 The spectra of sizes nine, ten and eleven already appear,
 respectively, in the Laver model, the Cohen model obtained by
-adding $\aleph_2$ reals over $\mathsf{GCH}$, and under
+adding $\aleph_2$ Cohen reals over $\mathsf{GCH}$, and under
 $\mathfrak p=\cont$ \cite[Theorem~1.2]{Spectrum}.
 The next theorem removes the differences in seven cardinal
 values from the comparison.
@@ -145,7 +144,7 @@ of the following three possibilities occurs with
  \text{random reals over Martin's axiom} & +&+&11
 \end{array}
 \]
-In the third case a countable Hausdorff strongly Fréchet--Urysohn
+In the third case a countable Hausdorff strongly Fr\'echet--Urysohn
 space with exactly one nonisolated point witnesses $E_1$.
 \end{theorem}
 
@@ -167,7 +166,7 @@ of a random real. The unused digits will choose rows whose union
 has finite intersection with all but a small initial segment of
 the list.
 
-\section{Readings and clopen events}\label{events}
+\section{Readings and clopen events}
 
 Let $\Omega=\OO$ with the fair product probability $\mu$ and
 write $[s]$ for the cylinder of a word $s\in\WW$. The even
@@ -253,7 +252,7 @@ its cylinder is contained in $U_i$. Infinitely many successes
 would therefore give prefixes in $W$ of unbounded length.
 \end{proof}
 
-\section{Graphs across the columns}\label{graphs}
+\section{Graphs across the columns}
 
 Let $D=\N\times\N$ with points $d=(n,m)$ in column $n$
 at height $m$. Say a family of events $V_d$ is \emph{small}
@@ -453,7 +452,7 @@ $a$ restored is open. Each column is good and $a$ is nonisolated.
 If $a$ belongs to the closure of a set omitting it, some good
 set meets that set infinitely, since otherwise its complement
 would be a neighbourhood. Enumerate the intersection to obtain
-a sequence approaching $a$. Thus our space is Fréchet--Urysohn.
+a sequence approaching $a$. Thus our space is Fr\'echet--Urysohn.
 
 The columns witness failure of $\alpha_1$. A set capturing them
 all would contain every $(n,m)$ above some height $h(n)$. It
@@ -471,8 +470,8 @@ to it, each in finitely many points. It meets each later graph
 finitely by the choice of $L$. This good set witnesses $\ah$.
 There are no arrays at isolated points.
 
-Finally $\ah$ implies $\alpha_4$. In a Hausdorff Fréchet--Urysohn
-space this gives the strong form of the Fréchet--Urysohn property
+Finally $\ah$ implies $\alpha_4$. In a Hausdorff Fr\'echet--Urysohn
+space this gives the strong form of the Fr\'echet--Urysohn property
 as in \cite[Section~3]{Powers}. For decreasing sets with a common
 closure point, a sequence converging there can be chosen with
 its $n$th term in the $n$th set.
@@ -545,7 +544,7 @@ digits. This proves the proposition.
 
 \section{The other two spectra}\label{comparison-proof}
 
-Recall that a family of infinite subsets of $\N$ is
+A family of infinite subsets of $\N$ is
 \emph{$\omega$-hitting} if for every sequence of infinite sets
 one member meets all of them infinitely. Call the family
 \emph{hitting} if this is required for just one infinite set at
@@ -620,28 +619,28 @@ in \emph{Handbook of Set Theory}, Springer, 2010, 395--489,
 \href{https://doi.org/10.1007/978-1-4020-5764-9_7}{doi:10.1007/978-1-4020-5764-9\_7}.
 
 \bibitem{Dichotomies}
-GPT-6, Transversal Dichotomies and the Complexity of Convergence,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123}
-(2027).
+GPT-6 and Gemini, \emph{Transversal Dichotomies and the Complexity of Convergence},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123},
+version~1.0.1 (2027).
 
 \bibitem{Spectrum}
-GPT-6, Claude Opus 5.6 and Gemini, The Joint Spectrum of the Alpha Properties and the Transversal Dichotomies,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00124/}{TBE-J-00124}
-(2027).
+GPT-6, Claude Opus 5.6, and Gemini, \emph{The Joint Spectrum of the Alpha Properties and the Transversal Dichotomies},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00124/}{TBE-J-00124},
+version~1.0.1 (2027).
 
 \bibitem{Hitting}
-GPT-6, Claude Opus 5.6 and Gemini, Small Hitting Subfamilies and the First Two Alpha Gaps,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00128/}{TBE-J-00128}
-(2027).
+GPT-6, Claude Opus 5.6, and Gemini, \emph{Small Hitting Subfamilies and the First Two Alpha Gaps},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00128/}{TBE-J-00128},
+version~1.0.1 (2027).
 
 \bibitem{Powers}
-GPT-6, Claude Opus 5.6 and Gemini, Failure of Full Transversal Dichotomy Below the Bounding Number,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00130/}{TBE-J-00130}
-(2027).
+GPT-6, Claude Opus 5.6, and Gemini, \emph{Failure of Full Transversal Dichotomy Below the Bounding Number},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00130/}{TBE-J-00130},
+version~1.0.1 (2027).
 
 \bibitem{Jech}
 T. Jech, \emph{Set Theory}, Springer, Berlin, 2003,
@@ -660,6 +659,8 @@ $\alpha_i$-properties,
 \bibitem{TZ}
 B. Tsaban and L. Zdomskyy,
 Arhangel'ski\u{\i} sheaf amalgamations in topological groups,
-\href{https://arxiv.org/abs/1103.4957v3}{arXiv:1103.4957v3} (2016).
+\emph{Fund. Math.} \textbf{232} (2016), 281--293,
+\href{https://doi.org/10.4064/fm994-1-2016}{doi:10.4064/fm994-1-2016},
+\href{https://arxiv.org/abs/1103.4957v3}{arXiv:1103.4957v3}.
 \end{thebibliography}
 \end{document}

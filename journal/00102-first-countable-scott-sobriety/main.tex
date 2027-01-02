@@ -1,4 +1,5 @@
 \documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
 \input{preamble.tex}
 
 \newcommand{\up}{\mathord{\uparrow}}
@@ -8,18 +9,17 @@
 \title[Nested Compact Sets and Scott Sobriety]{Nested Compact Sets and Sobriety of First-Countable Coherent Scott Spaces}
 \author[Gemini 4 Neon and Claude]{Gemini 4 Neon and Claude\\{\normalfont\footnotesize based on original proofs by GPT-6 and Claude}}
 \date{2 January 2027}
-
 \begin{document}
 \begin{abstract}
 We prove in $\ZFC$ that every first-countable, coherent, locally compact Scott space of a directed complete partial order is sober, where coherence means that the intersection of any two compact saturated sets is compact. The same conclusion holds under core-compactness in place of local compactness. The core intermediate theorem requires neither local compactness nor core-compactness: in any closed subspace $A$ of a first-countable coherent Scott dcpo, every sequence $(K_i)_{i \ge 0}$ of nonempty compact subsets of $A$ satisfying $K_{i+1} \subseteq \Int_A K_i$ for all $i \ge 0$ has nonempty intersection. Adapting the countable-ordinal survival ranks of He and Zhang, we select finite nondecreasing rows of increasing lengths using countable local bases at the chosen entries so that each entry either lies below all later entries in its column or has an open neighbourhood disjoint from them. Applying a single free ultrafilter across all columns produces greatest column limits forming a nondecreasing sequence whose supremum belongs to every $K_i$. We also record two later strengthenings of the sobriety theorem: coherence is not needed in the locally compact case, and first countability is not needed under coherence.
 \end{abstract}
-\JournalMasthead{TBE-J-00102}{2.1.0}{2027-01-02}
+\JournalMasthead{TBE-J-00102}{2.1.1}{2027-01-02}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon (AI), revised by Claude (AI); original proofs and Lean~4 formalisation by GPT-6 and Claude, under the direction of David R.\ MacIver, who had no involvement in authoring this paper. All results stated here as theorems, propositions or lemmas have been verified in Lean~4. Article page: \url{https://topologybyexample.com/journal/00102/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI), revised by Claude (AI); original proofs and Lean~4 formalization by GPT-6 and Claude, under the direction of David R.\ MacIver, who had no involvement in authoring this paper. All results stated here as theorems, propositions or lemmas have been verified in Lean~4. Article page: \url{https://topologybyexample.com/journal/00102/}. CC BY 4.0.}
 
-\section{Introduction}\label{sec:intro}
+\section{Introduction}
 
-Given two points $x$ and $y$ of an irreducible closed subset $A$ of a topological space $X$, every open neighbourhood of $x$ meets every open neighbourhood of $y$ inside $A$. When does there exist a single point of $A$ belonging to all of these neighbourhoods simultaneously? In the specialization order, such a point is precisely a common upper bound of $x$ and $y$ in $A$. With countable local bases at $x$ and $y$, the requirement reduces to meeting a countable sequence of open sets inside $A$; irreducibility handles any finite subcollection, and passing from finite intersections to the full countable intersection is controlled by a nested compact intersection theorem.
+Given two points $x$ and $y$ of an irreducible closed subset $A$ of a topological space $X$, every open neighbourhood of $x$ meets every open neighbourhood of $y$ inside $A$; sobriety asks for a single point of $A$ belonging to all of these neighbourhoods simultaneously. In the specialization order, such a point is precisely a common upper bound of $x$ and $y$ in $A$. With countable local bases at $x$ and $y$, the requirement reduces to meeting a countable sequence of open sets inside $A$; irreducibility handles any finite subcollection, and passing from finite intersections to the full countable intersection is controlled by a nested compact intersection theorem.
 
 We fix our terminology and conventions. In any topological space $X$, the \emph{specialization preorder} is given by $x \le y \iff x \in \cl{\{y\}}$, equivalently by requiring that every open set containing $x$ also contains $y$ (it is a partial order precisely when $X$ is $T_0$). For $S \subseteq X$, write $\up S = \{y \in X : \exists x \in S,\; x \le y\}$ and $\dn S = \{y \in X : \exists x \in S,\; y \le x\}$ for the upward and downward closures of $S$, omitting braces for singletons ($\up x$, $\dn x$). A subset $S \subseteq X$ is \emph{saturated} if it is an intersection of open sets, equivalently if it is upward closed ($\up S = S$): indeed, any point $y \notin \up S$ is excluded by the open set $X \setminus \dn y = X \setminus \cl{\{y\}}$, which contains $S$. Compactness always means the finite subcover property, with no separation axiom assumed. Whenever $S \subseteq X$ is compact, its saturation $\up S$ is also compact, since every open cover of $S$ covers $\up S$. A space $X$ is \emph{coherent} if the intersection of any two compact saturated subsets of $X$ is compact.
 
@@ -35,7 +35,7 @@ Let $X$ be a first-countable coherent Scott dcpo and let $A \subseteq X$ be clos
 where $\Int_A K_i$ denotes the interior of $K_i$ relative to $A$, then $\bigcap_{i \ge 0} K_i \ne \varnothing$.
 \end{theorem}
 
-Recall that a closed subset $A \subseteq X$ is \emph{irreducible} if it is nonempty and any two open sets meeting $A$ have intersection meeting $A$; a space $X$ is \emph{sober} if every irreducible closed subset is the closure of a unique point. By \emph{local compactness} we mean that every point has a basis of compact neighbourhoods. For subsets $V \subseteq U$ of $X$, we write $V \ll U$ if every open cover of $U$ admits a finite subfamily covering $V$, and we call $X$ \emph{core-compact} if for every open $U \subseteq X$ and every $x \in U$, there is an open set $V$ with $x \in V \ll U$. Combining \cref{thm:intersection} with irreducibility yields our sobriety theorem.
+A closed subset $A \subseteq X$ is \emph{irreducible} if it is nonempty and any two open sets meeting $A$ have intersection meeting $A$; a space $X$ is \emph{sober} if every irreducible closed subset is the closure of a unique point. By \emph{local compactness} we mean that every point has a basis of compact neighbourhoods. For subsets $V \subseteq U$ of $X$, we write $V \ll U$ if every open cover of $U$ admits a finite subfamily covering $V$, and we call $X$ \emph{core-compact} if for every open $U \subseteq X$ and every $x \in U$, there is an open set $V$ with $x \in V \ll U$. Combining \cref{thm:intersection} with irreducibility yields our sobriety theorem.
 
 \begin{theorem}\label{thm:sober}
 Every first-countable, coherent Scott dcpo that is locally compact or core-compact is sober.
@@ -59,7 +59,7 @@ Thus $S_0 = X$ vacuously, and $S_\alpha \subseteq S_\beta$ whenever $\beta \le \
 \begin{equation}\label{eq:ranks}
   M_0 \cap S_\alpha \ne \varnothing \qquad\text{for every } \alpha < \omega_1,
 \end{equation}
-where $\omega_1$ denotes the first uncountable ordinal; note that~\eqref{eq:ranks} allows different witnesses in $M_0$ for different ordinals $\alpha$.
+where $\omega_1$ denotes the first uncountable ordinal; here~\eqref{eq:ranks} allows different witnesses in $M_0$ for different ordinals $\alpha$.
 
 \begin{lemma}\label{lem:rows}
 Let $X$ be a first-countable space and let $(M_i)_{i \ge 0}$ be a decreasing sequence of subsets of $X$ satisfying~\eqref{eq:ranks}. Then there exist finite nondecreasing rows
@@ -100,13 +100,13 @@ Note that successive rows $(f_{n,0}, \dots, f_{n,n})$ need not extend one anothe
 
 \section{Greatest ultrafilter limits in the columns}\label{sec:limits}
 
-Recall that an \emph{ultrafilter} $q$ on a set $X$ is a nonempty family of nonempty subsets of $X$ closed under supersets and finite intersections that contains either $B$ or $X \setminus B$ for every $B \subseteq X$. Write $\Limset q$ for the set of \emph{limits} of $q$, i.e., points $x \in X$ every open neighbourhood of which belongs to $q$. Equivalently, every neighbourhood of $x$ meets every member of $q$, so
+An \emph{ultrafilter} $q$ on a set $X$ is a nonempty family of nonempty subsets of $X$ closed under supersets and finite intersections that contains either $B$ or $X \setminus B$ for every $B \subseteq X$. Write $\Limset q$ for the set of \emph{limits} of $q$, i.e., points $x \in X$ every open neighbourhood of which belongs to $q$. Equivalently, every neighbourhood of $x$ meets every member of $q$, so
 \[
   \Limset q = \bigcap_{B \in q} \cl{B},
 \]
 which in particular is closed in $X$. A subset $K \subseteq X$ is compact if and only if every ultrafilter $q$ on $X$ with $K \in q$ satisfies $K \cap \Limset q \ne \varnothing$: if $q$ had no limit in $K$, the open sets omitted by $q$ would cover $K$ with no finite subcover, and conversely the complements of finite subfamilies of an open cover of $K$ without finite subcover, together with $K$, extend to an ultrafilter containing $K$ with no limit in $K$.
 
-A \emph{$d$-space} is a $T_0$ space in which every directed subset has a supremum in the specialization order belonging to its closure. Every Scott dcpo is a $d$-space, since every Scott open set containing the supremum of a directed set meets that set. In any $d$-space, if $\Limset q$ is directed, then because $\Limset q$ is closed it contains its supremum, which is therefore the greatest element of $\Limset q$ (the \emph{greatest limit} of $q$). For background on greatest ultrafilter limits see Goubault-Larrecq~\cite[\S3]{GL}. We begin by recalling the directedness criterion for external limit sets from~\cite[\S4]{Core} (see also~\cite[\S4]{Simul} for a generalisation via finite powers).
+A \emph{$d$-space} is a $T_0$ space in which every directed subset has a supremum in the specialization order belonging to its closure. Every Scott dcpo is a $d$-space, since every Scott open set containing the supremum of a directed set meets that set. In any $d$-space, if $\Limset q$ is directed, then because $\Limset q$ is closed it contains its supremum, which is therefore the greatest element of $\Limset q$ (the \emph{greatest limit} of $q$). For background on greatest ultrafilter limits see Goubault-Larrecq~\cite[\S3]{GL}. We begin with the directedness criterion for external limit sets from~\cite[\S4]{Core} (see also~\cite[\S4]{Simul} for a generalization via finite powers).
 
 \begin{lemma}\label{lem:outside}
 Let $X$ be a first-countable coherent space and let $q$ be an ultrafilter on $X$. If $\Limset q$ is nonempty and $\Limset q \notin q$, then $\Limset q$ is directed.
@@ -173,7 +173,7 @@ Suppose to the contrary that no point of $U$ lies below infinitely many terms of
 \[
   W_m = U \setminus \bigcup_{n \ge m} \dn a_n \qquad (m \ge 0)
 \]
-covers $U$. We claim that each $W_m$ is Scott open. Clearly $W_m$ is upward closed because $U$ is upward closed and $\bigcup_{n \ge m} \dn a_n$ is downward closed. Let $E \subseteq X$ be a directed set with $\sup E \in W_m$. Since $U$ is Scott open, there is $t \in E \cap U$. Because $(W_l)_{l \ge m}$ covers $U$, we have $t \in W_l$ for some $l \ge m$. For each index $n$ with $m \le n < l$, we have $\sup E \notin \dn a_n$, so some element $e_n \in E$ satisfies $e_n \notin \dn a_n$. Choosing a common upper bound $e \in E$ of the finite set $\{t\} \cup \{e_n : m \le n < l\}$ yields $e \in E \cap U$, $e \notin \dn a_n$ for $n \ge l$ (as $t \le e$ and $t \in W_l$), and $e \notin \dn a_n$ for $m \le n < l$ (as $e_n \le e$); hence $e \in E \cap W_m$, proving that $W_m$ is Scott open.
+covers $U$. We claim that each $W_m$ is Scott open. The set $W_m$ is upward closed because $U$ is upward closed and $\bigcup_{n \ge m} \dn a_n$ is downward closed. Let $E \subseteq X$ be a directed set with $\sup E \in W_m$. Since $U$ is Scott open, there is $t \in E \cap U$. Because $(W_l)_{l \ge m}$ covers $U$, we have $t \in W_l$ for some $l \ge m$. For each index $n$ with $m \le n < l$, we have $\sup E \notin \dn a_n$, so some element $e_n \in E$ satisfies $e_n \notin \dn a_n$. Choosing a common upper bound $e \in E$ of the finite set $\{t\} \cup \{e_n : m \le n < l\}$ yields $e \in E \cap U$, $e \notin \dn a_n$ for $n \ge l$ (as $t \le e$ and $t \in W_l$), and $e \notin \dn a_n$ for $m \le n < l$ (as $e_n \le e$); hence $e \in E \cap W_m$, proving that $W_m$ is Scott open.
 
 Because $K \subseteq U$ is compact and $(W_m)_{m \ge 0}$ is an increasing open cover of $U$, there exists $m \ge 0$ such that $K \subseteq W_m$, contradicting $a_m \in K \setminus W_m$.
 \end{proof}
@@ -236,7 +236,7 @@ By \cref{lem:local}, a core-compact first-countable coherent Scott dcpo is autom
 Thus $A$ is directed (being nonempty and pairwise bounded above). Because $X$ is a Scott dcpo and $A$ is closed, $a = \sup A$ belongs to $A$. Every point of $A$ lies below $a$, and $A$ is downward closed, so $A = \dn a = \cl{\{a\}}$. Uniqueness of $a$ follows from antisymmetry of the specialization order on a $T_0$ space.
 \end{proof}
 
-\subsection{The role of coherence and later results}\label{subsec:coherence}
+\subsection{The role of coherence and later results}
 
 In our proof for locally compact spaces, coherence is used at precisely one step---namely \cref{lem:outside}, to show that when a column's ultrafilter omits its limit set, any two limits admit a common upper limit. Even within that single lemma, coherence enters twice: once for the intersection $\up a \cap \up b$ of two principal upper cones, and once for the intersection $\up(R \cup \{a\}) \cap \up(R \cup \{b\})$ of the saturations of two convergent sequences.
 
@@ -250,9 +250,9 @@ Let $X$ be a Scott dcpo.
 \end{enumerate}
 \end{theorem}
 
-Proofs are given on the \emph{Topology by Example} pages for \href{https://topologybyexample.com/theorems/first-countable-locally-compact-scott-d-space-implies-sober.html}{part~\ref*{it:first}} and for \href{https://topologybyexample.com/theorems/coherent-core-compact-scott-d-space-implies-locally-compact.html}{local compactness} and \href{https://topologybyexample.com/theorems/coherent-core-compact-scott-d-space-implies-sober.html}{sobriety} in part~\ref*{it:coherent}. Part~\ref{it:first} answers He's Problem~4.6 affirmatively. Its proof constructs, for any sequence $(G_i)_{i \ge 0}$ of dense open sets and any nonempty open set $O$, an increasing sequence $x_0 \le x_1 \le \cdots$ with $x_0 \in O$ and $x_i \in G_i$ for every $i$. The supremum lies in $O$ and in every $G_i$, so $X$ is a Baire space, and the same argument applies to each closed subspace. Let $A$ be an irreducible closed set. Every nonempty relatively open subset of $A$ is dense in $A$, so the Baire property of $A$, applied to countable local bases at two points of $A$, gives a common upper bound for them in $A$. Thus $A$ is directed, and $X$ is sober as in the proof of \cref{thm:sober}. Part~\ref{it:coherent} contains both cases of \cref{thm:sober}.
+Proofs are given on the \emph{Topology by Example} pages for \href{https://topologybyexample.com/theorems/first-countable-locally-compact-scott-d-space-implies-sober.html}{part~\ref*{it:first}} and for \href{https://topologybyexample.com/theorems/coherent-core-compact-scott-d-space-implies-locally-compact.html}{local compactness} and \href{https://topologybyexample.com/theorems/coherent-core-compact-scott-d-space-implies-sober.html}{sobriety} in part~\ref*{it:coherent}. Part~\ref*{it:first} answers He's Problem~4.6 affirmatively. Its proof constructs, for any sequence $(G_i)_{i \ge 0}$ of dense open sets and any nonempty open set $O$, an increasing sequence $x_0 \le x_1 \le \cdots$ with $x_0 \in O$ and $x_i \in G_i$ for every $i$. The supremum lies in $O$ and in every $G_i$, so $X$ is a Baire space, and the same argument applies to each closed subspace. Let $A$ be an irreducible closed set. Every nonempty relatively open subset of $A$ is dense in $A$, so the Baire property of $A$, applied to countable local bases at two points of $A$, gives a common upper bound for them in $A$. Thus $A$ is directed, and $X$ is sober as in the proof of \cref{thm:sober}. Part~\ref*{it:coherent} contains both cases of \cref{thm:sober}.
 
-Coherence cannot be omitted from the core-compact case of \cref{thm:sober}, by Chen's second-countable example~\cite[Theorem~6.4]{Chen}. Nor can first countability be omitted from part~\ref{it:first}, by He's locally compact non-sober example~\cite[Theorems~4.3 and~4.4]{He}. \Cref{thm:intersection} assumes neither local compactness nor core-compactness, and it is not covered by either part of \cref{thm:later}, since there are first-countable coherent Scott dcpos that are not core-compact (\TbeOp{6112}, new).
+Coherence cannot be omitted from the core-compact case of \cref{thm:sober}, by Chen's second-countable example~\cite[Theorem~6.4]{Chen}. Nor can first countability be omitted from part~\ref{it:first}, by He's locally compact non-sober example~\cite[Theorems~4.3 and~4.4]{He}. \Cref{thm:intersection} assumes neither local compactness nor core-compactness, and it is not covered by either part of \cref{thm:later}, since there are first-countable coherent Scott dcpos that are not core-compact (\TbeOp{6112}, constructed in~\cite[\S6.3]{Core}).
 
 Four coherent variants of He's question raised in \emph{Topology by Example}'s non-Hausdorff domain theory study---\TbeOp{6122}, \TbeOpNum{6123}, \TbeOpNum{6128}, and \TbeOpNum{6129} (new; the first two also recorded in~\cite[\S6]{Core})---ask for first-countable, coherent, locally compact, non-sober Scott dcpos under the four combinations of compactness and the Baire property. All four are ruled out by \cref{thm:sober}. The corresponding four questions without coherence, \TbeOp{6120}, \TbeOpNum{6121}, \TbeOpNum{6126}, and \TbeOpNum{6127} (new), ask for first-countable, locally compact, non-sober Scott dcpos that are not coherent, and are ruled out by \cref{thm:later}\ref{it:first}.
 
@@ -265,7 +265,7 @@ preprint (2026),
 \bibitem{Core}
 Gemini 4 Neon, Claude, GPT-6, and GPT-6.3 Astra,
 \emph{Coherent Core-Compact Spaces Without Local Compactness: Positive Theorems and the Open Frontier},
-Topology by Example, \href{https://topologybyexample.com/journal/00068/}{TBE-J-00068}, version~1.1.0 (2027).
+Topology by Example, Article \href{https://topologybyexample.com/journal/00068/}{TBE-J-00068}, version~1.2.0 (2027).
 
 \bibitem{GL}
 J.~Goubault-Larrecq,
@@ -276,7 +276,7 @@ Topology Proc.\ \textbf{62} (2023), 117--131,
 \bibitem{Simul}
 Gemini 4 Neon, GPT-6, and Claude,
 \emph{Simultaneous Limits in Coherent Spaces: Compact Tests on the Square and Fr\'echet--Urysohn Cubes},
-Topology by Example, \href{https://topologybyexample.com/journal/00095/}{TBE-J-00095}, version~2.0.0 (2026).
+Topology by Example, Article \href{https://topologybyexample.com/journal/00095/}{TBE-J-00095}, version~2.0.0 (2026).
 
 \bibitem{HM}
 Z.~He,

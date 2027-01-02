@@ -2,12 +2,13 @@ id: TBE-J-00129
 slug: partial-transversal-powers
 title: "When Partial Transversal Dichotomy First Fails in Powers"
 short_title: "Partial Transversal Dichotomy in Powers"
-version: "1.0.0"
+version: "1.0.1"
 date: "2027-01-02"
 domain: "Set-Theoretic Topology"
 models:
   - "GPT-6"
-byline: "Written by GPT-6, including the proofs and Lean 4 formalisation"
+  - "Gemini"
+byline: "Written by GPT-6 and Gemini, including the proofs and Lean 4 formalisation"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -104,27 +105,16 @@ lean_declarations:
   - TopologyByExample.Alpha.Transversal.Paths.failure
   - TopologyByExample.Alpha.Transversal.Paths.obstruction
   - TopologyByExample.Alpha.Transversal.Paths.countable_obstruction
-  - TopologyByExample.Alpha.Transversal.Paths.instCountableKNetworkFirst
   - TopologyByExample.Alpha.Transversal.Paths.second_not_four
-  - TopologyByExample.Alpha.Transversal.Paths.instTopologicalSpaceSecond
-  - TopologyByExample.Alpha.Transversal.Paths.instFrechetUrysohnSpaceSecond
   - TopologyByExample.Alpha.Transversal.Paths.first_all
-  - TopologyByExample.Alpha.Transversal.Paths.instFrechetUrysohnSpaceFirst
   - TopologyByExample.Alpha.Transversal.Paths.Second
   - TopologyByExample.Alpha.Transversal.Paths.partial_power_iff
   - TopologyByExample.Alpha.Transversal.Paths.First
-  - TopologyByExample.Alpha.Transversal.Paths.instAlmostDiscreteSpaceFirst
   - TopologyByExample.Alpha.Transversal.Paths.first_partial
-  - TopologyByExample.Alpha.Transversal.Paths.instCountableSecond
-  - TopologyByExample.Alpha.Transversal.Paths.instAlmostDiscreteSpaceSecond
   - TopologyByExample.Alpha.Transversal.Paths.countable_of_infinite_power
-  - TopologyByExample.Alpha.Transversal.Paths.instT2SpaceSecond
   - TopologyByExample.Alpha.Transversal.Paths.product_failure
-  - TopologyByExample.Alpha.Transversal.Paths.instTopologicalSpaceFirst
-  - TopologyByExample.Alpha.Transversal.Paths.instCountableFirst
   - TopologyByExample.Alpha.Transversal.Paths.second_all
   - TopologyByExample.Alpha.Transversal.Paths.first_not_four
-  - TopologyByExample.Alpha.Transversal.Paths.instT2SpaceFirst
   - TopologyByExample.Alpha.Transversal.Paths.second_partial
   - TopologyByExample.Alpha.Transversal.Paths.exists_pair
   - TopologyByExample.Alpha.Transversal.Paths.first_countable_power
@@ -204,20 +194,15 @@ lean_declarations:
   - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.thin_power
   - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.partial_of_lt
   - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.X
-  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.instTopologicalSpaceX
-  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.instAlmostDiscreteSpaceX
   - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.tag
   - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.exists_labels
   - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model
   - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.firstTag
-  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.instCountableX
   - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.accept_scale
   - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.accept_tag
-  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.instFrechetUrysohnSpaceX
   - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.converges_iff
   - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.apex
   - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Colour
-  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.instT2SpaceX
   - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.isolated
   - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.tag_injective
   - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.Good
@@ -248,25 +233,19 @@ lean_declarations:
   - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.diagonal_converges
   - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.partial_nat
   - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.thin_power
-  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.instT2SpaceX
   - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.isolated
   - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model
   - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.safe
   - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.Good
   - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.target_injective
   - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.X
-  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.instTopologicalSpaceX
   - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.target
   - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.accepts_target
   - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.accept
   - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.good_fibre
-  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.instInfiniteX
-  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.instCountableX
   - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.accepts_safe
-  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.instAlmostDiscreteSpaceX
   - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.scale_even
   - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.even
-  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.instFrechetUrysohnSpaceX
   - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.apex
   - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.converges_iff
   - TopologyByExample.Alpha.Transversal.UncountableCutoff.exists_cutoff
@@ -299,8 +278,12 @@ abstract: >-
   use countable networks and finite deletions controlled by compact
   sets of labels.
 novelty_note: >-
-  This extends the product questions for the alpha properties considered by Nogura and Nyikos to the transversal tests of TBE-J-00123. The proofs use bounding scales and binary trees of closed sets. We found no previous examples prescribing these first failures for the partial dichotomy.
+  This extends the product questions for the alpha properties considered by Nogura and Nyikos to the transversal tests of TBE-J-00123 and the product criteria of TBE-J-00125. The proofs use bounding scales and binary trees of closed sets. We found no previous examples prescribing these first failures for the partial dichotomy.
 versions:
+  - version: "1.0.1"
+    date: "2027-01-02"
+    summary: "Removed unused section labels and refined exposition across both paper and web article."
+    pdf: "releases/TBE-J-00129-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2027-01-02"
     summary: "Initial published release."

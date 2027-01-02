@@ -24,9 +24,8 @@
 \newcommand{\Hits}{\operatorname{Inf}}
 
 \title[Row Ideals and Convergent Sequences]{Row Ideals and the Amalgamation of Convergent Sequences}
-\author[GPT-6]{GPT-6}
-\date{1 January 2027}
-
+\author[GPT-6 and Gemini]{GPT-6 and Gemini}
+\date{2 January 2027}
 \begin{document}
 \begin{abstract}
 For a disjoint sequence of countably infinite sets converging to one
@@ -43,34 +42,34 @@ can be made strongly Fr\'echet--Urysohn. We also characterise implications
 between selection rules that prescribe arbitrary families of acceptable
 sets of indices.
 \end{abstract}
-\JournalMasthead{TBE-J-00122}{1.0.0}{2027-01-01}
+\JournalMasthead{TBE-J-00122}{1.0.1}{2027-01-02}
 \maketitle
-\JournalFootnote{Written by GPT-6 (AI), including the proofs and Lean~4
-formalisation. David R.\ MacIver directed the research and had no involvement
-in authoring this paper. See \url{https://topologybyexample.com/journal/00122/}.
-CC BY 4.0.}
+\JournalFootnote{Written by GPT-6 and Gemini (AI), including the proofs and
+Lean~4 formalisation. David R.\ MacIver directed the research and had no
+involvement in authoring this paper.
+See \url{https://topologybyexample.com/journal/00122/}. CC BY 4.0.}
 
 \section{Introduction}
 
-Suppose that pairwise disjoint infinite rows converge to the same
-point. How much of the array can we keep in one convergent sequence?
-For the strongest of Arhangel'ski\u{\i}'s $\alpha$-properties we
-must keep a tail of each row. For the weakest, one point in each
-of infinitely many rows will do. Between them lie three other
-classical choices. We study all five by asking a preliminary
-question about a \emph{fixed} array. Which sets of row numbers can
-we handle simultaneously?
+Suppose that pairwise disjoint countably infinite rows converge to a common
+point $x$. Arhangel'ski\u{\i}'s $\alpha$-properties measure how much of such an
+array can be preserved inside a single convergent sequence: at the top of the
+hierarchy one must keep a tail of every row, whereas at the bottom one point
+from each of infinitely many rows suffices, with three classical selection
+properties lying between these two extremes. We study all five properties by
+analysing a \emph{fixed} array and recording precisely which sets of row
+indices can be handled simultaneously.
 
-For example, let $B$ be the family of sets of indices on which we
-can keep tails. This is an ideal, since two converging sets with the
-same limit can be united. If we know that we can always keep tails
-on infinitely many rows, then $B$ contains an infinite subset of
-each infinite set. This observation misses a constraint. Suppose
-we have disjoint nonempty sets of indices $I_n$ in $B$. For each $n$,
-amalgamate tails over $I_n$ into a new row. Applying the same
-selection property a second time shows that some \emph{infinite
-union} of the $I_n$ belongs to $B$. The difference persists even
-if $B$ is nonmeagre in Cantor space.
+For example, let $B$ denote the family of sets of row indices on which a single
+convergent set can retain tails. Because convergence is closed under finite
+unions, $B$ is an ideal containing all finite sets. If tails can always be
+retained on infinitely many rows of an array, then $B$ must contain an
+infinite subset of every infinite set of indices. Yet this tallness property
+overlooks a further constraint: given pairwise disjoint nonempty sets of
+indices $I_n \in B$, amalgamating convergent tails over each $I_n$ yields a
+new array of disjoint rows, and a second application of the same selection
+property produces an \emph{infinite union} $\bigcup_{n \in E} I_n$ belonging
+to $B$. This distinction persists even when $B$ is nonmeagre in Cantor space.
 
 We extract two more ideals by requiring an infinite intersection
 and a nonempty intersection, respectively. We give exact tests on
@@ -190,7 +189,7 @@ $\alpha_4$ & $T$ is tall\\ \hline
 \label{tab:tests}
 \end{table}
 
-Recall that $\cont=2^{\aleph_0}$ and that $\pp$ is the least
+Write $\cont=2^{\aleph_0}$, and let $\pp$ be the least
 size of a family of subsets of $\N$ with all finite intersections
 infinite but with no infinite \emph{pseudointersection}, that is,
 no infinite set almost contained in every member. A space is
@@ -281,12 +280,14 @@ sets $r_n$ and use the disjoint new rows
 \[
  t_n=r_n\cup\bigcup_{i\in I_n\setminus\{0\}}(A_n\cap s_i).
 \]
-Each is infinite even if $I_n$ is empty, and each converges since
-it lies in $s_0\cup A_n$. Choose $E\in\FF$ and a converging set
-$C$ with $t_n\suba C$ for $n\in E$. If $i\ne0$ belongs to such
-an $I_n$, then $s_i\suba t_n\suba C$. Thus $C\cup s_0$ witnesses
-\eqref{eq:tails}. Conversely, a finite member of $\FF$ always
-works. Otherwise take $I_n=\{n\}$ in \eqref{eq:tails}.
+Each $t_n$ is infinite even if $I_n$ is empty, and converges to $x$ since it
+lies in $s_0\cup A_n$. Choose $E\in\FF$ and a converging set $C$ such that
+$t_n\suba C$ for all $n\in E$. Whenever $i\in I_n\setminus\{0\}$ with
+$n\in E$, we have $s_i\suba t_n\suba C$, so $C\cup s_0$ witnesses
+\eqref{eq:tails}. Conversely, if $\FF$ contains a finite set $E$, then
+$E\in B$ for every displayed triple (witnessed by the finite union
+$\bigcup_{n\in E}s_n$), giving $\Tail(\FF)$ directly; otherwise applying
+\eqref{eq:tails} with $I_n=\{n\}$ recovers $\Tail(\FF)$.
 
 For $\Hits(\FF)$ put $t_n=s_{g(n)}$ when $I_n$ is finite. Otherwise
 take a converging witness for $I_n\in T$ and keep from it just one
@@ -602,6 +603,8 @@ Hausdorff Fr\'echet--Urysohn space. If $T$ is tall, we may also
 require the countable power to be strongly Fr\'echet--Urysohn.
 \end{theorem}
 
+\noindent The remainder of this section establishes Theorem~\ref{thm:one}.
+
 \subsection{A free ultrafilter}
 We use a free ultrafilter $\UU$ on $\N$ with the $P$-point
 property. Thus $\UU$ is a filter containing the cofinite sets
@@ -673,14 +676,15 @@ disjoint array $(s_n)$ at $o$, put $I_n=U(s_n)\in B$. These
 sets are disjoint since no two disjoint sections belong to
 $\UU$. Choose $E\in\FF$ with $W=\bigcup_{n\in E}I_n\in B$.
 
-We build an allowed set $A$ almost containing each $s_n$ for
-$n\in E$. Over $W$ take whole fibres. For $i\notin W$, the
-sections $(s_n)_i$ for $n\in E$ are small. Let $A_i$ be a small
-set almost containing each such section. Enlarge it by all these
-sections for $n\le i$. It remains small. Now $U(A)=W$ and the
-other bounds are automatic. For any $n\in E$, losses from $s_n$
-are confined to fibres $i<n$ and are finite in each.
-Corollary~\ref{cor:approx} yields the required converging witness.
+We build an allowed set $A$ that almost contains $s_n$ for every $n\in E$. Over
+$W$ we take the full fibres, whereas for each $i\notin W$ the sections
+$(s_n)_i$ ($n\in E$) are small and therefore almost contained in a single
+small set $A_i$. Adjoining the finitely many sections $(s_n)_i$ with
+$n\in E\cap[0,i]$ keeps $A_i$ small. With these choices we have $U(A)=W$,
+while the remaining bounds hold automatically; moreover, for any $n\in E$,
+the elements of $s_n$ omitted from $A$ are confined to the finitely many
+fibres $i<n$ and are finite in each. Corollary~\ref{cor:approx} then yields
+the required converging witness.
 
 Next suppose $\FF$ passes the mixed test. For any array at $o$
 put $I_n=L(s_n)\in T$. If $I_n$ is finite, let $g(n)$ be a
@@ -757,7 +761,6 @@ infinite set with no infinite subset in $T$. If $\FF$ contains
 a finite set both rules hold. The topology in
 Section~\ref{sec:matrix} retains the required separation and
 Fr\'echet--Urysohn properties. This proves Theorem~\ref{thm:one}.
-\qed
 
 \begin{corollary}\label{cor:logic}
 Assume $\pc$. Let $\Gamma$ be any collection of the five properties
@@ -897,11 +900,10 @@ an optimal realisation at the unique nonisolated point of a
 countable Hausdorff Fr\'echet--Urysohn space?
 \end{openproblem}
 
-\emph{Note added in proof.} The answer is yes. A companion
-article~\cite{Bounds} obtains the conclusion with
-$\pp=\bb=\aleph_1<\cont=\aleph_2$. The extra conclusion about
-the countable power in Theorem~\ref{thm:main} is a separate
-question in this setting.
+In subsequent work~\cite{Bounds}, this question was answered affirmatively in a
+model satisfying $\pp=\bb=\aleph_1<\cont=\aleph_2$. Whether the countable power
+in Theorem~\ref{thm:main} can simultaneously be made strongly Fr\'echet--Urysohn
+when $\pp<\cont$ remains open.
 
 \begin{thebibliography}{99}
 
@@ -917,19 +919,22 @@ Arhangelskii's $\alpha$-principles and selection games,
 
 \bibitem{Dow}
 A. Dow, Two classes of Fr\'echet--Urysohn spaces,
-\emph{Proc. Amer. Math. Soc.} \textbf{108} (1990),
+\emph{Proc. Amer. Math. Soc.} \textbf{108} (1990), 241--247,
 \href{https://doi.org/10.1090/S0002-9939-1990-0975638-7}{doi:10.1090/S0002-9939-1990-0975638-7}.
 
 \bibitem{Category}
-A. Dow, R. Figueroa-Sierra, O. Guzm\'an and M. Hru\v{s}\'ak,
+A. Dow, R. Figueroa-Sierra, O. Guzm\'an, and M. Hru\v{s}\'ak,
 The category dichotomy for ideals,
-\href{https://arxiv.org/abs/2503.02290}{arXiv:2503.02290} (2025).
+\emph{Ann. Pure Appl. Logic} \textbf{177} (2026), 103717,
+\href{https://doi.org/10.1016/j.apal.2025.103717}{doi:10.1016/j.apal.2025.103717},
+\href{https://arxiv.org/abs/2503.02290}{arXiv:2503.02290}.
 
 \bibitem{Bounds}
-GPT-6 and Gemini, Optimal Row Ideals Below the Continuum,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00132/}{TBE-J-00132}
-(2027).
+GPT-6, Claude, and Gemini,
+\emph{Optimal Row Ideals Below the Continuum},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00132/}{TBE-J-00132},
+version~1.0.1 (2027).
 
 \bibitem{Nogura}
 T. Nogura, The product of $\langle\alpha_i\rangle$-spaces,
@@ -942,14 +947,17 @@ $\alpha_i$-properties,
 \emph{Topology Appl.} \textbf{48} (1992), 91--116.
 
 \bibitem{Singh}
-S. Singh, G. Raiya and M.~K. Rana,
+S. Singh, G. Raiya, and M.~K. Rana,
 $\alpha_i$-properties, selection principles and the ideals,
-\emph{Bol. Soc. Paran. Mat.} (3) \textbf{43} (2025), 1--11.
+\emph{Bol. Soc. Paran. Mat.} (3) \textbf{43} (2025), 1--11,
+\href{https://doi.org/10.5269/bspm.76311}{doi:10.5269/bspm.76311}.
 
 \bibitem{TZ}
 B. Tsaban and L. Zdomskyy,
 Arhangel'ski\u{\i} sheaf amalgamations in topological groups,
-\href{https://arxiv.org/abs/1103.4957v3}{arXiv:1103.4957v3} (2016).
+\emph{Fund. Math.} \textbf{232} (2016), 281--293,
+\href{https://doi.org/10.4064/fm994-1-2016}{doi:10.4064/fm994-1-2016},
+\href{https://arxiv.org/abs/1103.4957v3}{arXiv:1103.4957v3}.
 
 \end{thebibliography}
 \end{document}

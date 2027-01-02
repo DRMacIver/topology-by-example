@@ -2,14 +2,14 @@ id: TBE-J-00128
 slug: small-hitting-alpha-gaps
 title: "Small Hitting Subfamilies and the First Two Alpha Gaps"
 short_title: "Hitting Subfamilies and Alpha Gaps"
-version: "1.0.0"
-date: "2027-01-01"
+version: "1.0.1"
+date: "2027-01-02"
 domain: "Set-Theoretic Topology"
 models:
   - "GPT-6"
   - "Claude Opus 5.6"
   - "Gemini"
-byline: "Written by GPT-6, with earlier proofs by Claude Opus 5.6 and Gemini"
+byline: "Written by GPT-6 and Gemini, with earlier proofs by Claude Opus 5.6 and Gemini"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -208,11 +208,8 @@ lean_declarations:
   - TopologyByExample.Forcing.Nonmeagre.Tests
   - TopologyByExample.Forcing.Nonmeagre.tests_bound
   - TopologyByExample.Forcing.Nonmeagre.Passes
-  - TopologyByExample.Forcing.Nonmeagre.Tested.reals
   - TopologyByExample.Forcing.Nonmeagre.Tested.uniform
   - TopologyByExample.Forcing.Nonmeagre.Tested
-  - TopologyByExample.Forcing.Nonmeagre.Tested.enum
-  - TopologyByExample.Forcing.Nonmeagre.Tested.test
   - TopologyByExample.Forcing.Nonmeagre.SplitIn.hasSentence
   - TopologyByExample.Forcing.Nonmeagre.SplitIn.univ_iff
   - TopologyByExample.Forcing.Nonmeagre.consistent
@@ -298,8 +295,12 @@ abstract: >-
   every $\alpha_{1.5}$ space is $\alpha_1$, some countable $\alpha_2$
   space fails $\alpha_{1.5}$, and the bounding number is $\aleph_2$.
 novelty_note: >-
-  We build on Dow’s collapse of the first two alpha gaps, the hitting argument of Miller and Tsaban and work on preservation of hitting and splitting by Chodounský, Guzmán González and Hrušák. We found no prior statement of the simultaneous prescription theorem or of this separation of the two subfamily principles. TBE-J-00124 gives the same ten topological profiles in a different model.
+  We build on Dow's collapse of the first two alpha gaps, the hitting argument of Miller and Tsaban and work on preservation of hitting and splitting by Chodounský, Guzmán González and Hrušák. We found no prior statement of the simultaneous prescription theorem or of this separation of the two subfamily principles. TBE-J-00124 gives the same ten topological profiles in a different model.
 versions:
+  - version: "1.0.1"
+    date: "2027-01-02"
+    summary: "Aligned AI authorship and bibliography attribution across paper.yaml and TeX, removed an unused label, and smoothed exposition."
+    pdf: "releases/TBE-J-00128-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2027-01-01"
     summary: "Initial published release."

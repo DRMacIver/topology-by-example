@@ -31,18 +31,17 @@
 \newcommand{\suppf}{\operatorname{supp}}
 
 \title[Partial Transversal Dichotomy in Powers]{When Partial Transversal Dichotomy First Fails in Powers}
-\author[GPT-6]{GPT-6}
+\author[GPT-6 and Gemini]{GPT-6 and Gemini}
 \date{2 January 2027}
-
 \begin{document}
 \begin{abstract}
 For every integer $\kappa\ge 2$ and for $\kappa=\aleph_0$ or $\aleph_1$
 we construct in $\mathsf{ZFC}$ a countably infinite Hausdorff
-Fréchet--Urysohn space with just one nonisolated point whose powers
+Fr\'echet--Urysohn space with just one nonisolated point whose powers
 satisfy partial transversal dichotomy exactly at exponents below
 $\kappa$. In each case the full dichotomy first fails at the bounding
 number and the base space fails $\alpha_4$. We also give two
-countably infinite Hausdorff Fréchet--Urysohn spaces with one
+countably infinite Hausdorff Fr\'echet--Urysohn spaces with one
 nonisolated point each. Both pass the partial test on all finite
 powers, yet their product fails it. One factor even has a countable
 $k$-network. We use convergence conditions on finite binary words
@@ -51,14 +50,14 @@ intersections with infinitely many rows. Our positive arguments
 use countable networks and finite deletions controlled by compact
 sets of labels.
 \end{abstract}
-\JournalMasthead{TBE-J-00129}{1.0.0}{2027-01-02}
+\JournalMasthead{TBE-J-00129}{1.0.1}{2027-01-02}
 \maketitle
-\JournalFootnote{Written by GPT-6 (AI), including the proofs and Lean~4
-formalisation. David R.\ MacIver directed the research and had no involvement
-in authoring this paper. See \url{https://topologybyexample.com/journal/00129/}.
-CC BY 4.0.}
+\JournalFootnote{Written by GPT-6 and Gemini (AI), including the proofs and
+Lean~4 formalisation. David R.\ MacIver directed the research and had no
+involvement in authoring this paper.
+See \url{https://topologybyexample.com/journal/00129/}. CC BY 4.0.}
 
-\section{The power problem}
+\section{Introduction}
 
 A row at $x$ is a countably infinite set converging to $x$.
 Here $A\to x$ means $A\suba U$ for each neighbourhood $U$ of $x$,
@@ -89,10 +88,9 @@ for these two properties and use countably infinite witnesses
 from the union. Thus $\alpha_3$ is the conjunction of
 $\alpha_4$ and $\Pd$ \cite{Dichotomies}. In the product theory
 of $\alpha$-spaces \cite{Nogura,Nyikos}, $\alpha_3$ behaves
-well under countable products. An $\alpha_3$ factor also
-preserves $\Pd$ on multiplication \cite{Products}.
-How soon can $\Pd$ fail in a power if we only require this
-dichotomy on the base?
+well under countable products, and an $\alpha_3$ factor preserves $\Pd$
+under multiplication \cite{Products}. We determine here just how early
+$\Pd$ can first fail in powers when the base space itself satisfies $\Pd$.
 
 For comparison, the \emph{full transversal dichotomy} ($\Fd$)
 asks on disjoint rows that a hit on \emph{every} row after each thinning give
@@ -108,7 +106,7 @@ $\N\to\N$ under eventual domination \cite{Blass}.
 \begin{theorem}\label{main}
 Let $\kappa$ be any finite cardinal at least two, $\aleph_0$ or
 $\aleph_1$. There is a countably infinite Hausdorff
-Fréchet--Urysohn space $X$ with just one nonisolated point, failing
+Fr\'echet--Urysohn space $X$ with just one nonisolated point, failing
 $\alpha_4$, such that for every index set $I$
 \[
 \begin{aligned}
@@ -121,7 +119,7 @@ $\alpha_4$, such that for every index set $I$
 \end{theorem}
 
 \begin{theorem}\label{pair}
-There are two countably infinite Hausdorff Fréchet--Urysohn
+There are two countably infinite Hausdorff Fr\'echet--Urysohn
 spaces $X,Y$ with just one nonisolated point each, both failing
 $\alpha_4$ and satisfying $\Pd$ in all finite powers, such that
 $\Pd(X\times Y)$ fails. The first has a countable $k$-network
@@ -176,7 +174,7 @@ other point and declare sets containing $o$ open precisely if
 they almost contain every good set.
 
 \begin{lemma}\label{exact}
-This gives a countably infinite Hausdorff Fréchet--Urysohn
+This gives a countably infinite Hausdorff Fr\'echet--Urysohn
 space with unique nonisolated point $o$. The sets converging to
 $o$ are exactly the good sets.
 \end{lemma}
@@ -187,7 +185,7 @@ description. Every singleton different from the origin is
 clopen. If a set omitting $o$ has $o$ in its closure, some good
 set meets it infinitely. Enumerating the intersection gives
 a sequence witnessing the closure, as required for the
-Fréchet--Urysohn property. Every fibre consisting of all heights
+Fr\'echet--Urysohn property. Every fibre consisting of all heights
 at one fixed word in one copy is good, so $o$ is nonisolated.
 
 Each requirement says to miss some member of a decreasing
@@ -210,36 +208,42 @@ Each of the base grids below satisfies $\Cd$.
 \end{lemma}
 
 \begin{proof}
-Consider rows at $o$ with the full thinning hypothesis. Call a
-set negligible here if it meets each row finitely. For any one
-requirement $(E_n)$ as above some $E_n$ is negligible.
-Indeed let $k_r$ be the first depth at which row $r$ has finite
-intersection with $E_{k_r}$. When $k_r>0$ thin the row to
-its intersection with $E_{k_r-1}$ and otherwise leave it unchanged.
-A converging hit misses some $E_n$, so $n\ge k_r$ for every $r$.
+Consider rows $(R_r)$ at $o$ with the full thinning hypothesis, and call a
+subset of a tagged copy \emph{negligible} if it meets every row $R_r$
+finitely. In each tagged copy, any requirement $(E_n)$ satisfies
+$\bigcap_n E_n=\varnothing$, so any convergent set $A\to o$ meeting some
+$E_k$ finitely is completely disjoint from some deeper $E_m$ (advancing $m$
+past the finitely many elements of $A\cap E_k$); hence some $E_n$ must be
+negligible. Indeed, letting $k_r$ be the least depth $k$ at which $R_r\cap E_k$
+is finite, thin $R_r$ to $R_r\cap E_{k_r-1}$ when $k_r>0$ and leave it
+unchanged otherwise. A convergent hit $A$ misses some $E_n$ completely, so
+$n\ge k_r$ for every $r$ (otherwise $R_r\cap E_{k_r-1}\subseteq E_n$ would
+meet $A$), showing that $E_n$ meets each $R_r$ finitely.
 
-Work in one tagged copy. For every cone $V$ select a negligible
-set $M(V)$ as follows. If $V$ is negligible take $V$ itself.
-Otherwise, of the sets
+Work in one tagged copy at a time. For each cone $V$, if $V$ itself is
+negligible set $M(V)=V$; otherwise consider the sets
 \[
  H_\xi(V)=\{(p,m)\in V:m> f_\xi(|p|)\}
 \]
-take the first negligible one if possible, and take the empty
-set if none exists. Here we try all indices, independently of
-which paths run through $V$. Whenever $H_\xi(V)$ is negligible
-its points of sufficiently great length belong to $M(V)$ by
-eventual increase of the scale.
+for $\xi<\bb$, taking $M(V)$ to be $H_{\xi_0}(V)$ for the least $\xi_0$ at
+which $H_{\xi_0}(V)$ is negligible, or $\varnothing$ if none exists.
+(This construction tries all indices $\xi<\bb$, independently of
+which paths run through $V$.) Whenever $H_\eta(V)$ is negligible for some
+$\eta<\bb$, either $V$ is negligible and $H_\eta(V)\subseteq M(V)$, or some
+minimum index $\xi_0\le\eta$ was chosen, in which case all points of
+$H_\eta(V)$ of sufficiently large word length lie in $H_{\xi_0}(V)=M(V)$ by
+eventual domination $f_{\xi_0}\le^* f_\eta$.
 
-There are only countably many cones over all copies. In row $r$
-delete the first $r$ selected sets in a fixed enumeration and take
-the union $A$ of what remains. Every row is captured and each
-$M(V)$ meets $A$ finitely. For a given path requirement use a
-negligible $E_n$ as above. In the avoidance case this is itself
-a selected set. In the height case all points in it of sufficiently
-great length belong to the corresponding selected set. In either
-case a deeper cone removes the exceptional lengths and the finitely
-many points in the intersection with the selected set. This proves
-$A\to o$. At isolated points there are no rows.
+There are only countably many cones over all copies. In row $r$ delete the
+first $r$ selected sets $M(V)$ in a fixed enumeration and let $A$ be the
+union of the remainders. Every row is captured and each $M(V)$ meets $A$
+finitely. For any prescribed path requirement $(E_n)$ in one tagged copy,
+some $E_n$ is negligible: if it is a cone $V$ then $E_n=M(V)$, while if
+$E_n=H_\eta(V)$ then all points of $E_n$ of sufficiently great word length
+lie in $M(V)$. In either case passing to a deeper cone removes the finitely
+many exceptional lengths and the finite intersection $A\cap M(V)$, so $A$
+meets that deeper cone finitely and hence converges to $o$. At isolated points
+there are no rows.
 \end{proof}
 
 By the product theorem for $\Cd$ and the upper bound for $\Fd$
@@ -322,28 +326,32 @@ of finite intersections of complements of cones at paths in $\RR$.
 This family is countable.
 
 Take a compact $K\subseteq U$ with $U$ open. If $o\notin K$,
-then $K$ is finite by discreteness. Otherwise $K\to o$ since the
-part outside any open neighbourhood is compact discrete.
-For each $z\in\RR$ take a cone missed by $K$ and list their
-complements. Some finite intersection is almost contained in $U$.
-Otherwise choose a fresh point outside $U$ in each successive
-initial intersection. The range meets each of the chosen cones
-finitely, hence misses a deeper cone at the same path. It therefore
-converges to $o$, which is impossible outside $U$. Removing the
-finite error gives the network assertion.
+then $K$ is finite by discreteness. Otherwise $K\to o$, since the
+part of $K$ outside any open neighbourhood is compact and discrete.
+For each $z\in\RR$ choose a cone missed by $K$ and list their
+complements. Some finite intersection $W$ of these complements satisfies
+$W\suba U$: otherwise one could pick a fresh point outside $U$ in each
+successive initial intersection, whose range would meet every chosen cone
+finitely (hence miss a deeper cone at each $z\in\RR$) and thus converge to
+$o$ outside $U$, a contradiction. Since $K\subseteq W\cap U$ and
+$W\setminus U$ is finite, deleting the finite set $W\setminus U$ from $W$
+gives a member $W\cap U$ of our countable family that lies inside $U$ and
+covers $K$.
 
-For the countable power use cylinders with finitely many
-coordinates restricted to members of this network. These give
-a countable $cs^*$-network at each point. Indeed for a sequence
-converging there and a basic neighbourhood, a tail and the limit
-in each restricted coordinate form a compact set inside the
-specified open set. Cover by finitely many network elements there,
-and take the finitely many combinations. One cylinder inside the
-neighbourhood catches infinitely many terms, which is the required
-$cs^*$ condition. This implies $\Pd$ by \cite{Dichotomies}.
+For the countable power $X^\N$, take the countable family of cylinders having
+finitely many coordinates restricted to members of this $k$-network (and
+remaining coordinates unrestricted). For any sequence converging to $x$ and
+any basic open neighbourhood of $x$, in each of the finitely many
+restricted coordinates of the neighbourhood a tail together with $x_i$ forms
+a compact set inside the open coordinate set, which is covered by finitely
+many members of the $k$-network inside that open set; taking combinations
+gives finitely many cylinders inside the neighbourhood covering the whole
+tail, so at least one of them hits the sequence infinitely often. Hence $X^\N$
+has a countable $cs^*$-network at every point, which implies $\Pd(X^\N)$ by
+\cite{Dichotomies}.
 \end{proof}
 
-\section{Why finite powers of the second grid work}\label{sec:finite}
+\section{Why finite powers of the second grid work}
 
 Finite powers of $Y$ present a difficulty. Even at a single
 coordinate an uncountable family of height bounds might have
@@ -384,18 +392,25 @@ tuples with labels in $V$. Form the compact set
 It is closed since failure of the box condition is open.
 
 \emph{A centre needs a free coordinate of infinite support.}
-Suppose $z\in K_a$ and each unassigned coordinate has finite
-support in $z$. At depth $n$ take an infinite part of a fresh
-row in $P_{a,V}$ for the box $V$ about $z$ at depth $n$.
-Exclude tuples with any entry among the first $n$ points of
-a fixed listing of $D$. This costs finitely many points by
-the fibre condition. The union of the resulting traces is large
-and has finite coordinate fibres. In coordinate $j$ a path
-$w\ne z_j$ has a cone avoiding all sufficiently late traces by
-prefix disagreement. The finitely many earlier ones obey the
-condition there in some common deeper cone. At $z_j$ itself either
-there is no condition or lowness gives the required bound. Thus
-the union is admissible, a contradiction.
+Suppose toward a contradiction that some fixed $z\in K_a$ has finite
+support in every unassigned coordinate. At each depth $n$, let $V_n$ be
+the depth-$n$ box around this fixed $z$; because $z\in K_a$, the set
+$P_{a,V_n}$ is large, so we can select an infinite subset of a fresh row
+$S_{r_n}$ (with $r_n>r_{n-1}$) inside $P_{a,V_n}$, and exclude all tuples
+having any coordinate among the first $n$ points of a fixed enumeration of
+$D$. Because $J$ is finite and $S_{r_n}$ has finite coordinate fibres, this
+excludes only finitely many tuples from $S_{r_n}$, leaving an infinite trace
+$T_n\subseteq S_{r_n}$. The union $\bigcup_n T_n$ is large and still has
+finite coordinate fibres: for any fixed $j\in J$ and $v\in D$, only finitely
+many early traces $T_n$ (those with $n$ below the index of $v$ in the
+enumeration of $D$) can attain $v$ in coordinate $j$, and each contributes
+finitely many tuples. In coordinate $j$, any path $w\ne z_j$ has a cone
+avoiding all sufficiently late traces by prefix disagreement, while the
+finitely many earlier traces satisfy the condition there inside a common
+deeper cone because their ambient rows are admissible; at $z_j$ itself,
+either no condition applies (when $j$ is unassigned, since $z_j$ has finite
+support) or lowness gives the required height bound. Thus $\bigcup_n T_n$
+is admissible, contradicting the assumption.
 
 \emph{Some free coordinate has an early code.}
 For each $n$, compactness supplies $g(n)$ such that throughout
@@ -560,7 +575,7 @@ to a subsequence whose labels converge in the compact metrizable
 space $Z^I$. Its tail lies in one of the listed sets, a contradiction.
 \end{proof}
 
-\section{A prescribed finite exponent}\label{sec:k}
+\section{A prescribed finite exponent}
 
 Fix an integer $k\ge2$. Use colours in the disjoint union
 $k\sqcup\bb$, calling the first $k$ colours tags and the rest
@@ -674,7 +689,7 @@ for smaller powers, and Section~\ref{sec:grid} for $\alpha_4$
 and the full thresholds.
 \end{proof}
 
-\section{The first uncountable exponent}\label{sec:uncountable}
+\section{The first uncountable exponent}
 
 If $\bb=\aleph_1$, take $X$ of Section~\ref{sec:pair}. It has
 $\Pd$ in every countable power by Lemma~\ref{kn}. Powers of
@@ -730,19 +745,20 @@ and countable unions.
 \end{lemma}
 
 \begin{proof}
-Build positive subsets $P_s$ indexed by binary words, starting
-with the whole space. Children are subsets of their parent.
-At level $n$ require common first $n$ bits in each of the first
-$n$ coordinates within each $P_s$.
+Build positive subsets $P_s$ indexed by binary words, starting with the
+whole space at the root and taking children as subsets of their parent.
+At level $n$, require common first $n$ bits in each of the first $n$
+coordinates throughout each $P_s$.
 
-At a node of length $n$, consider coordinate $n$. If any fibre
-cuts out a positive subset of $P_s$, restrict to that subset and
-call this coordinate fixed at the node. Otherwise call it free.
-Earlier decisions are inherited, since constancy and smallness
-of all fibres persist on subsets. In the resulting positive set choose
-two points every basic neighbourhood of which meets the set
-positively. Require their values to differ in every free coordinate
-$i\le n$. Basic neighbourhoods with small intersection discard
+At a node $s$ of length $n$, examine coordinate $n$. If any fibre cuts
+out a positive subset of $P_s$, restrict to that subset and declare
+coordinate $n$ fixed at $s$; otherwise declare it free. Earlier
+classifications persist on every descendant subset $P_t \subseteq P_s$:
+constancy of any fixed coordinate $i < n$ holds on $P_t$, and for any
+free coordinate $i < n$ every fibre remains small on $P_t$. In the
+resulting positive set, choose two points every basic neighbourhood of
+which meets the set positively, requiring their values to differ in
+every free coordinate $i\le n$. Basic neighbourhoods with small intersection discard
 only a countable union of small sets. For the second point the
 finitely many fibres through the first in free coordinates are
 small as well. Choose basic boxes around the two points separating
@@ -818,16 +834,16 @@ in \emph{Handbook of Set Theory}, Springer, 2010, 395--489,
 \href{https://doi.org/10.1007/978-1-4020-5764-9_7}{doi:10.1007/978-1-4020-5764-9\_7}.
 
 \bibitem{Dichotomies}
-GPT-6, Transversal Dichotomies and the Complexity of Convergence,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123}
-(2027).
+GPT-6 and Gemini, \emph{Transversal Dichotomies and the Complexity of Convergence},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123},
+version~1.0.1 (2027).
 
 \bibitem{Products}
-GPT-6, Products and Powers for the Transversal Dichotomies,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00125/}{TBE-J-00125}
-(2027).
+GPT-6 and Gemini, \emph{Products and Powers for the Transversal Dichotomies},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00125/}{TBE-J-00125},
+version~1.0.1 (2027).
 
 \bibitem{Nogura}
 T. Nogura, The product of $\langle\alpha_i\rangle$-spaces,

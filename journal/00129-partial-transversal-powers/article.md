@@ -1,44 +1,11 @@
-How much does it tell us about a space if both its square and its
-cube pass the same selection test? For partial transversal dichotomy
-even knowing the answer on **every finite power** does not determine
-the answer on the countable power.
+Testing the [partial transversal dichotomy](https://topologybyexample.com/journal/00123/) on finite powers does not control what happens on the countable power: in fact, even when every finite power $X^k$ satisfies the dichotomy, the countable power $X^{\mathbb{N}}$ may still fail it. For a sequence of pairwise disjoint countably infinite rows converging to a point $x$, the dichotomy asks whether the ability to select one convergent transversal on some infinite set of thinned rows after every thinning already guarantees a single convergent set meeting infinitely many original rows in infinite sets.
 
-Start with pairwise disjoint countably infinite sets converging
-to $x$. Suppose that after any thinning of each row to an infinite
-subset we can take one point from each of infinitely many rows
-so that our choices converge to $x$. Must there be a single set
-converging to $x$ that meets infinitely many original rows in
-infinite sets?
+### Prescribed failure thresholds in ZFC
 
-### Choosing the first failure
+In ZFC, any cardinal $\kappa \in \{2, 3, \dots\} \cup \{\aleph_0, \aleph_1\}$ can occur as the exact failure threshold for powers of a countably infinite Hausdorff Fréchet–Urysohn space $X$ with one nonisolated point: $X^I$ satisfies the partial transversal dichotomy precisely when $|I| < \kappa$. Each base space fails $\alpha_4$, while the [full dichotomy](https://topologybyexample.com/journal/00125/) (and its unrestricted and all-rows variants) holds in $X^I$ precisely when $|I| < \mathfrak b$. Whenever $\aleph_1 < \mathfrak b$, the partial and full failure thresholds on powers of the same space therefore separate cleanly.
 
-Any finite exponent from two onwards, the countable power and the
-first uncountable power can be the first failure in ZFC. All the base
-spaces are countable and Hausdorff. They have one nonisolated point,
-and every closure there can be witnessed by a sequence. Yet each
-fails $\alpha_4$.
+### Words, heights, and finite deletions
 
-In all these examples the [full dichotomy](https://topologybyexample.com/journal/00125/)
-first fails at the bounding number. For the first uncountable example
-the two thresholds therefore differ whenever $\aleph_1<\mathfrak b$.
+Every construction encodes rows over the vertices of the binary tree $2^{<\omega}$, where each vertex carries a row of natural-number heights and branches $z \in 2^{\mathbb{N}}$ either forbid convergence inside cones around $z$ or impose a height bound from an unbounded $\mathfrak b$-scale. Thinning the vertex rows lets a transversal pick one height per level along a scale path, whereas any large convergent set must accumulate along a convergent branch carrying infinitely many heights over vertices arbitrarily close to it, violating the test imposed along that limit path. Distributing these path restrictions across coordinates determines how many factors are needed before an obstruction becomes enforceable: for finite powers and countable powers below $\kappa$, a compactness and label-deletion argument shows that whenever no large convergent set exists, removing finitely many points per row blocks every convergent partial transversal.
 
-### The rows come from a tree
-
-Think of the vertices of a binary tree as carrying whole rows of
-possible heights. A path may forbid a nearby part of the tree or
-bound the heights there. An unbounded family of functions lets a
-thin sequence of single choices escape the restrictions along a
-suitable path. Infinitely many infinite intersections are harder
-to accommodate. They force a path with arbitrarily close vertices
-carrying unbounded heights.
-
-The construction distributes the restrictions among the coordinates
-of a power. To show that smaller powers still work, one must control
-every array there. In the constructions using labels, deleting
-finitely many points per row can block every partial transversal
-converging to the common limit
-whenever the desired infinite intersections are impossible.
-
-Two different spaces can also lose the property on multiplication
-even though each passes on all finite powers. In this pair one
-factor has a countable $k$-network and passes on all countable powers.
+A parallel method yields two countably infinite Hausdorff Fréchet–Urysohn spaces $X$ and $Y$, each with one nonisolated point and both satisfying the partial transversal dichotomy in all finite powers—with $X$ even possessing a countable $k$-network and satisfying the dichotomy in every countable power—whose binary product $X \times Y$ fails the partial dichotomy.

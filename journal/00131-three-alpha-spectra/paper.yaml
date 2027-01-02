@@ -2,7 +2,7 @@ id: TBE-J-00131
 slug: three-alpha-spectra
 title: "Three Alpha Spectra at the Same Seven Cardinal Values"
 short_title: "Three Alpha Spectra"
-version: "1.0.0"
+version: "1.0.1"
 date: "2027-01-02"
 domain: "Set-Theoretic Topology"
 models:
@@ -299,6 +299,10 @@ abstract: >-
 novelty_note: >-
   Nyikos's intermediate property and the hitting arguments in the work of Miller and Tsaban motivate this comparison. We combine the Laver model and a finite support iteration with a construction using independent digits for reading and selecting rows. We found no earlier comparison of the three spectra at these seven matching cardinal values.
 versions:
+  - version: "1.0.1"
+    date: "2027-01-02"
+    summary: "Clarified the single random real construction in the web article, standardized bibliography attribution, and refined exposition."
+    pdf: "releases/TBE-J-00131-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2027-01-02"
     summary: "Initial published release."

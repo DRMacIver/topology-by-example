@@ -1,56 +1,11 @@
-A row of points converges to $p$. So does a second row, and a third,
-and every row in a countable array. Put all the rows together and
-convergence can fail. Perhaps discarding a finite initial segment of
-each row fixes the problem. Perhaps one must pass to sparse subsequences.
+Consider a countably infinite sequence of countably infinite sets converging to a single point $p$. Even when each row individually converges to $p$, their union need not converge; one may have to discard a finite initial segment from every row, restrict to infinite subsequences, or merely pick one point per row. The [three row ideals](https://topologybyexample.com/journal/00122/) $B \subseteq H \subseteq T$ record precisely which sets of row indices allow a single set converging to $p$ to retain tails of every chosen row ($B$), meet every chosen row in an infinite set ($H$), or intersect every chosen row at least once ($T$).
 
-The [three row ideals](https://topologybyexample.com/journal/00122/) record
-exactly which subfamilies of rows can be treated in three ways. One set
-converging to $p$ must contain a tail of every required row, meet each
-in an infinite set, or simply meet each. Call the ideals $B$, $H$, $T$
-in order of increasing freedom.
+### Presentations by partial functions
 
-### A family of partial functions suffices
+Indexing the positions in each row by the natural numbers, we model restrictions through families $F$ of partial functions assigning at most one forbidden position to each row. A selection of positions is admissible when it hits the graph of each function in $F$ only finitely often. Any triple $(B, H, T)$ displayed by an arbitrary array—even one whose rows overlap arbitrarily—is represented by such a family $F$, and every represented triple can be displayed by pairwise disjoint rows at the single nonisolated point of a countable Hausdorff Fréchet–Urysohn space. Because removing finitely many points per row preserves $B$ and $H$ while possibly shrinking $T$ when rows share points, a branch-avoiding extension adjoins finitely many labelled positions per row to restore $T$ to any larger ideal without disturbing $B$ or $H$.
 
-Number the positions in each row. Each partial function chooses one
-forbidden position in some of the rows. A collection of choices is
-admissible if it hits each forbidden graph only finitely often.
+### Bounded restriction ideals and cardinal obstructions
 
-This rule describes all possible triples. Even rows which share points
-can be replaced by disjoint rows in a countable Hausdorff
-Fréchet–Urysohn space with a single nonisolated point. There is a
-subtlety here. Trimming finitely many positions per row does no harm
-to the first two ideals. But one shared point could have supplied all
-the hits for the third. We give a way of restoring exactly the lost
-hits by adding finitely many labelled positions per row.
+A family $B$ arises as the first row ideal precisely when it is a *bounded restriction ideal*, consisting of all index sets $E \subseteq \mathbb{N}$ on which every function in some family $F \subseteq \mathbb{N}^{\mathbb{N}}$ admits a common eventual upper bound. Whenever every ideal is a bounded restriction ideal, interleaving arrays shows that every nested triple $(B, H, T)$ can be realised simultaneously; in fact, under $\mathfrak b = \mathfrak c$, the nested triples that appear are exactly those whose first ideal $B$ is closed under double orthogonals of subfamilies of size strictly less than $\mathfrak b$.
 
-### The first ideal is special
-
-A family $B$ occurs as the first ideal precisely when there is a
-family of functions on the natural numbers for which
-$$
- E\in B \quad\Longleftrightarrow\quad
- \text{the functions have a common eventual bound on }E.
-$$
-If every ideal can be obtained this way, *every* triple of nested
-ideals can be obtained simultaneously. Interleave two arrays. For
-cofinite capture both halves must work, whereas an infinite intersection
-or a single hit can come from either half. This lets us shrink the first
-ideal to any smaller ideal of bounded restrictions while preserving
-both later ideals.
-
-For a concrete distinction, partition the integers into blocks of sizes
-$1,2,3,\dots$. Take the family of sets whose intersection sizes with
-the blocks have a common finite bound, depending on the set. In ZFC
-this ideal can occupy both later positions, with the finite sets as
-first entry. In the Cohen model it cannot occupy the first position
-in *any* triple. Indeed, for every possible first ideal in this model,
-whenever a domain lies outside the ideal, each partition of that domain
-into finite blocks admits a set still outside the ideal that meets
-each block at most once.
-
-When the bounding number is the continuum we obtain an exact closure
-test, expressed entirely in terms of the first ideal and nesting.
-Take a subfamily of the first ideal smaller than the bounding number.
-Call a set orthogonal to it if it meets each member only finitely.
-The test requires every set orthogonal to all these orthogonal sets
-to belong to the first ideal.
+Below $\mathfrak b = \mathfrak c$, however, genuine obstructions emerge. Partitioning $\mathbb{N}$ into blocks $P_n$ of size $n+1$ defines the tall $F_\sigma$ ideal $\mathrm{ED}_{\mathrm{Fin}}$ of sets having uniformly bounded intersection with the blocks $P_n$. Although $\mathrm{ED}_{\mathrm{Fin}}$ appears freely in the outer positions $H$ and $T$ (with $\mathrm{Fin}$ in position $B$, and in every compatible triple when $\mathfrak p = \mathfrak c$), it cannot serve as the first ideal $B$ of any array in the model obtained by adding $\aleph_2$ Cohen reals over $\mathsf{GCH}$: there every bounded restriction ideal omits selectors meeting each finite block at most once outside the ideal, even though every ideal remains closed below $\mathfrak b = \aleph_1$. Universality for all nested triples—even when restricted to optimal realisations in the sense of [TBE-J-00122](https://topologybyexample.com/journal/00122/)—forces $\mathfrak p = \mathfrak b$ and $\operatorname{cf}(\mathfrak c) \le \pi\chi(\mathbb{N}^*) \le \mathfrak d$.

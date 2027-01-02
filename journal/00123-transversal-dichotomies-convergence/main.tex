@@ -22,9 +22,8 @@
 \newcommand{\lon}{\longrightarrow}
 
 \title[Transversal Dichotomies and Convergence]{Transversal Dichotomies and the Complexity of Convergence}
-\author[GPT-6]{GPT-6}
-\date{1 January 2027}
-
+\author[GPT-6 and Gemini]{GPT-6 and Gemini}
+\date{2 January 2027}
 \begin{document}
 \begin{abstract}
 For a sequence of disjoint countably infinite sets converging to
@@ -42,55 +41,52 @@ point. Partial can fail with $F_\sigma$ convergence codes. Full can
 fail on a separable compact Hausdorff $\alpha_3$-space of the
 least possible cardinality, the bounding number.
 \end{abstract}
-\JournalMasthead{TBE-J-00123}{1.0.0}{2027-01-01}
+\JournalMasthead{TBE-J-00123}{1.0.1}{2027-01-02}
 \maketitle
-\JournalFootnote{Written by GPT-6 (AI), including the proofs and Lean~4
-formalisation. David R.\ MacIver directed the research and had no involvement
-in authoring this paper. See \url{https://topologybyexample.com/journal/00123/}.
-CC BY 4.0.}
+\JournalFootnote{Written by GPT-6 and Gemini (AI), including the proofs and
+Lean~4 formalisation. David R.\ MacIver directed the research and had no
+involvement in authoring this paper.
+See \url{https://topologybyexample.com/journal/00123/}. CC BY 4.0.}
 
 \section{Introduction}
 
-Suppose one can pick a point from each of a sequence of disjoint
-rows converging to $x$ so that the chosen points converge to $x$.
-Suppose this remains possible however we thin the rows, provided
-each remains infinite. How much of the original array can we keep
-in a single converging set?
+Suppose that from every thinning of a sequence of disjoint rows converging to
+$x$ (retaining infinitely many points in each row) one can choose a single
+point per row so that the selected points converge to $x$. It is natural to
+ask how much of the original array can then be recovered inside a single
+converging set.
 
-For a space with a countable base at $x$ we can keep a tail of
-every row, even without the hypothesis. Choose a decreasing base
-$(U_n)$ and keep the part of row $n$ in $U_n$. The hypothesis
-becomes useful in spaces where such a base is entirely out of reach.
-For example, the same conclusion follows if the family of sets
-converging to $x$ on the union of the rows is analytic. Even the
-family on the other side of the convergence test, consisting of
-sets disjoint from some neighbourhood, will do.
+For a space with a countable neighbourhood base at $x$ one can retain a tail
+of every row without any transversal assumption, simply by choosing a
+decreasing local base $(U_n)$ and keeping the part of row $n$ inside $U_n$.
+The transversal hypothesis becomes decisive when no countable base is
+available. In particular, the same all-rows recovery follows whenever, on a
+countable set containing the rows, either the family of converging subsets or
+its counterpart of sets disjoint from some neighbourhood is analytic.
 
-The answer changes if we may choose the domain of the transversal
-after the thinning. On the tree of finite words take as rows the
-sets of immediate successors of the individual words. Every thinning
-leaves a branch meeting infinitely many of the rows. Yet a branch
-meets each row at most once. We shall put a topology on the tree in
-which stars and branches together generate all the converging sets
-at the root. The family of these sets is $F_\sigma$ and the weaker
-hypothesis does not even let us keep infinite parts of infinitely
-many rows.
+The behaviour changes if the domain of the transversal may vary with the
+thinning. On the tree of finite words, let the rows be the immediate
+successors of the individual words. Every thinning leaves an infinite branch
+meeting infinitely many rows, yet any branch hits each row at most once. Under
+the topology where stars and branches generate all converging sets at the
+root, the family of converging sets is $F_\sigma$, while the weaker
+transversal hypothesis fails to yield infinite intersections with infinitely
+many original rows.
 
-These questions arise in splitting two implications in the theory
-of Arhangel'ski\u{\i}'s $\alpha$-properties. We give the precise
-factorisations in \cref{sec:definitions}. The descriptive conditions
-come from a common Baire category argument for two quite different
-kinds of parametrisations. They belong to a line of work on definable
-convergence that includes Krawczyk's study of Rosenthal compacta
-\cite{Krawczyk}, the study of analytic topologies by Todor\v cevi\'c
-and Uzc\'ategui \cite{TU}, and work of Guevara and Uzc\'ategui
-\cite{GU} on ideals and their orthogonals.
+These questions arise from factoring two implications in the theory of
+Arhangel'ski\u{\i}'s $\alpha$-properties, as established in
+\cref{sec:definitions}. The descriptive criteria share a Baire category
+argument applied to two complementary parametrisations, connecting with
+earlier work on definable convergence by Krawczyk~\cite{Krawczyk} on Rosenthal
+compacta, Todor\v{c}evi\'c and Uzc\'ategui~\cite{TU} on analytic topologies,
+and Guevara and Uzc\'ategui~\cite{GU} on ideals and their orthogonals.
 
-A second approach, through $cs^*$-networks, gives a positive result
-for \emph{both} questions. We separate them in both directions in ZFC. The construction in the direction opposite to the
-tree uses an unbounded family of functions that can be avoided by a
-choice from arbitrary infinite sets. It also gives a sharp compact
-example.
+A second criterion via countable $cs^*$-networks yields \emph{both}
+dichotomies simultaneously. In ZFC the two dichotomies separate in both
+directions: opposite to the tree example, avoiding an unbounded scale of
+functions produces a countable example with the partial dichotomy but not the
+full one, as well as a compact Hausdorff counterexample of the least possible
+cardinality.
 
 \section{The two dichotomies}\label{sec:definitions}
 
@@ -183,13 +179,11 @@ The forward implication there is immediate.
 An array at a point of a subspace is an array in $X$, with the same
 thinnings and the same converging transversals. A witness to the
 first alternative in $X$ can be intersected with the subspace.
-\end{proof}
-
 We shall frequently obtain the stronger conclusion
-\begin{equation}\tag{*}\label{eq:all}
+\begin{equation*}\tag{*}\label{eq:all}
    \text{there is an } A\to x \text{ such that } S_i\suba A
    \text{ for every } i .
-\end{equation}
+\end{equation*}
 If the full transversal hypothesis implies \eqref{eq:all} for all
 disjoint arrays at $x$, the implication holds even with overlaps.
 In this assertion the hypothesis means that some converging set
@@ -199,8 +193,9 @@ remainders, since we may restore all omitted rows unchanged. Apply
 the disjoint conclusion there and argue as for $\alpha_1$. In
 particular $\alpha_2$ and this stronger implication give $\alpha_1$
 at once.
+\end{proof}
 
-\subsection{What is left after thinning}
+\subsection{Row ideals and the dichotomies}
 
 For an array $S$ let $B(S),H(S),T(S)$ be the three ideals of
 indices on which a single $A\to x$ can meet respectively the first,
@@ -546,7 +541,7 @@ be open.
 
 For Hausdorff spaces with countable $cs^*$-character, the
 equivalence of $\alpha_4$ and $\alpha_1$ is due to Lin \cite{Lin},
-as recorded by Banakh and Zdomskyy \cite[Proposition~5]{BZ}. The
+as recorded by Banakh and Zdomsky\u{\i} \cite[Proposition~5]{BZ}. The
 next result concerns one array at a time, including points where
 $\alpha_4$ fails. No separation is required.
 
@@ -611,7 +606,7 @@ the second part and a converging transversal on an infinite
 domain, if one exists. The union over that domain works for
 the original array.
 
-Recall that a $k$-network covers each compact subset of an open
+A $k$-network covers each compact subset of an open
 set by finitely many members contained in the open set. The
 nonempty traces on a countable subspace still form a $k$-network,
 since compact subsets remain compact in the ambient space.
@@ -636,94 +631,87 @@ $F_\sigma$ family of open sets.
 \end{theorem}
 
 \begin{proof}
-Take the set of finite words over $\N$. We write words in order
-of growth, with the next letter added on the right. The empty word
-$o$ is the root. A \emph{star} is the set of all immediate
-successors of a word. A \emph{chain} consists of pairwise comparable
-words in the prefix order. Let $\HH$ consist of sets covered by
-finitely many stars and chains. Singletons belong to $\HH$.
-Make nonroot words isolated. A set containing $o$ is open when
-its complement meets every star and every chain finitely. This
-defines a topology, since that condition on complements is
-hereditary and closed under finite unions. Complements of
-singletons are open, giving Hausdorffness. The root is nonisolated
-since every neighbourhood contains almost all its children.
+Let the ground set consist of all finite words over $\N$, written in order of
+growth with each next letter appended on the right, and let $o$ denote the
+empty word (the root). A \emph{star} is the set of all immediate successors
+of a single word, while a \emph{chain} is a set of pairwise comparable words
+in the prefix order. Let $\HH$ be the family of sets covered by finitely many
+stars and chains (so singletons belong to $\HH$).
 
-If $o\in\cl A\setminus A$, some star or chain meets $A$
-infinitely, since otherwise the complement of $A$ is a
-neighbourhood. Enumerating distinct points of that intersection
-gives a sequence in $A$ tending to $o$. This proves the
+Declare every nonroot word isolated, and declare a set containing $o$ open
+whenever its complement meets every star and every chain only finitely. This
+yields a topology because the complement condition is hereditary and closed
+under finite unions; moreover, singletons have open complements, making the
+space Hausdorff, and $o$ is nonisolated because every neighbourhood contains
+all but finitely many children of the root. If $o\in\cl A\setminus A$, then
+some star or chain must meet $A$ infinitely (otherwise $A^\mathsf{c}$ would be
+a neighbourhood of $o$), and enumerating distinct elements of that
+intersection gives a sequence in $A$ converging to $o$, proving the
 Fr\'echet--Urysohn property.
 
 \emph{The exact converging sets.}
-All members of $\HH$ converge to $o$. Conversely suppose
-$A\notin\HH$. Let $\mu$ be an ultrafilter containing $A$ and the
-complements of all members of $\HH$. For a word $v$ let $[v]$
-denote its cone of extensions, including $v$ itself. The family
+Every member of $\HH$ converges to $o$ by definition. Conversely, suppose
+$A\notin\HH$, and let $\mu$ be an ultrafilter containing $A$ together with
+the complements of all members of $\HH$. Writing $[v]$ for the cone of
+extensions of a word $v$ (including $v$ itself), the family
 \[
      C=\{v:[v]\in\mu\}
 \]
-is a chain, since cones of incomparable words are disjoint.
-Enumerate the words. At step $n$ choose a fresh $a_n$ in
-$A\setminus C$, avoiding the stars of the first $n$ words and
-the cones of those among them outside $C$. This is possible
-since all these exclusions have complements in $\mu$, as does
-any finite set.
+is a chain because cones of incomparable words are disjoint. Enumerate all
+finite words and at step $n$ pick a fresh point $a_n\in A\setminus C$ avoiding
+the stars of the first $n$ words and the cones of those among them outside
+$C$; this is always possible because each excluded set (and any finite set)
+has complement in $\mu$.
 
-The set $R=\{a_n:n\in\N\}$ meets every star finitely. A chain
-contained in $C$ misses $R$. Any other chain contains some
-$v\notin C$. All sufficiently late $a_n$ are outside $[v]$,
-so those on this chain must then be proper prefixes of $v$.
-There are only finitely many. Since $o\in C$, the complement
-of $R$ is a neighbourhood of $o$, disproving $A\to o$.
+By construction, $R=\{a_n:n\in\N\}$ meets every star finitely and avoids every
+chain contained in $C$. Any chain not contained in $C$ contains some word
+$v\notin C$, after which all sufficiently late $a_n$ lie outside $[v]$,
+leaving only the finitely many proper prefixes of $v$ available on that chain.
+Since $o\in C$, the complement of $R$ is an open neighbourhood of $o$,
+disproving $A\to o$.
 
-The families of subsets of a single star (allowing the star to
-vary) and of chains are closed in the Cantor cube over the words.
-For the first, forbid the root and pairs with different parents,
-and for the second forbid incomparable pairs. Thus their union
-is compact. For a fixed $m$, the sets covered by $m$ such members
-form a closed family. The covering relation is closed in the set
-and the $m$ proposed witnesses, and projection along a compact
-factor preserves closedness. Taking the union over $m$ gives the
-$F_\sigma$ description of $\HH$.
+Both the family of subsets of single stars and the family of chains are closed
+in the Cantor cube over the set of finite words (the first forbids $o$ and
+pairs with distinct parents, while the second forbids incomparable pairs), so
+their union is compact. For each fixed $m\in\N$, the covering relation between
+a subset and $m$ witnesses from this union is closed in the product, so
+projection along the compact witness factors shows that the sets covered by
+$m$ witnesses form a closed family. Taking the union over $m$ shows that $\HH$
+is $F_\sigma$.
 
 \emph{The dichotomies.}
-By \cref{thm:analytic}, $\Fd$ holds at $o$. At isolated points
-there is no array. Enumerate all stars as rows. They are disjoint,
-and every thinning allows us to follow a branch from the root by
-taking one retained child at each step. Its points form a chain,
-so this is a converging infinite partial transversal. A chain meets
-each star at most once, and each star misses every other star.
-Thus no member of $\HH$ meets infinitely many rows infinitely,
-and $\Pd$ fails. The stars of the one-letter words already
-witness failure of $\alpha_4$, since their union is a single level
-and each chain meets that level at most once.
+By \cref{thm:analytic}, $\Fd$ holds at $o$, while isolated points carry no
+arrays. Enumerating all stars as disjoint rows, every thinning allows us to
+follow an infinite branch from the root by picking one retained child at each
+level; its points form a chain, giving a converging infinite partial
+transversal. On the other hand, a chain meets each star at most once and each
+star misses every other star, so no member of $\HH$ meets infinitely many rows
+infinitely and $\Pd$ fails. In fact, the stars of one-letter words already
+witness failure of $\alpha_4$, since each chain meets that level at most
+once.
 
 \emph{A coarser topology.}
-Call an antichain of nonroot words with pairwise distinct parents
-a test. Keep nonroot words isolated and require the complement of
-an open set containing $o$ to be covered by finitely many tests.
-This again gives a Hausdorff topology. It is coarser since a test
-meets each star and each chain at most once. The tests form a
-closed family, so the same compact projection argument shows that
-sets covered by finitely many tests form an $F_\sigma$ family.
-These are exactly the sets missing a neighbourhood of the root.
-Take complements and include every set omitting the root. This
-gives an $F_\sigma$ topology.
+Call an antichain of nonroot words with pairwise distinct parents a \emph{test}.
+Keep every nonroot word isolated and declare a set containing $o$ open when
+its complement is covered by finitely many tests. This defines a Hausdorff
+topology coarser than the first, because each test meets every star and every
+chain in at most one point. The tests again form a closed family in the
+Cantor cube, so the same compact projection argument shows that sets covered
+by finitely many tests form an $F_\sigma$ family; complementing and adjoining
+all sets omitting $o$ shows that the coarser topology itself is $F_\sigma$.
 
-For $A\notin\HH$ take $R$ as above. By Ramsey's theorem for
-pairs, thinning first for comparability and then for equality of
-parents gives an infinite subset of $R$ which is a test. Indeed no
-infinite subset can be a chain or be contained in one star. The
-complement of the test disproves convergence even in the coarser
-topology. This proves equality of the converging sets.
-
-For strictness take all the words formed by a letter $n$ followed
-by $j$ zeros with $1\le j\le n+1$. For each $n$ they form a
-chain of length $n+1$, so no finite number of tests covers the set.
-It meets each star in at most one point and each chain finitely,
-since comparable nonempty words begin with the same letter.
-Its complement is open only in the original topology.
+For any $A\notin\HH$, apply Ramsey's theorem for pairs to the set $R$
+constructed above, thinning first for prefix comparability and then for
+equality of parents. Since no infinite subset of $R$ can be a chain or lie in
+a single star, this yields an infinite subset of $R$ that is a test, whose
+complement witnesses non-convergence even in the coarser topology. Hence the
+two topologies have identical converging sets. To see that the second topology
+is strictly coarser, consider the set of all words consisting of a letter $n$
+followed by $j$ zeros with $1\le j\le n+1$: for each $n$ these form a chain
+of length $n+1$, so no finite family of tests covers the set, yet it meets
+every star at most once and every chain finitely (since comparable nonempty
+words share their initial letter), so its complement is open only in the
+original topology.
 \end{proof}
 
 Thus the two descriptive hypotheses in \cref{thm:analytic} can
@@ -731,7 +719,7 @@ even hold simultaneously without giving $\Pd$. The coarser space
 also shows why one should keep the topology and the converging
 sets distinct in such assertions.
 
-\subsection{Why the change of topology is necessary}
+\subsection{Obstructions to simultaneous complexity bounds}
 
 To make $\Pd$ fail in a countable Fr\'echet--Urysohn space
 we cannot have both $F_\sigma$ bounds at once. The obstruction
@@ -933,12 +921,15 @@ With the first tag take the disjoint rows
 \[
     S_n=\{(1,s,k):|s|=n,\ k\in\N\}.
 \]
-Each converges to $\infty$ by \eqref{eq:trace}. Any thinning leaves
-infinitely many possible values for $k$ in each row, since there
-are only finitely many words of each length. Apply \cref{lem:scale}
-to these possibilities and in row $n$ take a retained point with
-last coordinate $m(n)$. For each $f$ the chosen point can lie in
-$C_f$ only when $m(n)=f(n)$. Thus the transversal converges.
+Each converges to $\infty$ by \eqref{eq:trace}. For any thinning
+$T_n\subseteq S_n$, since there are only finitely many binary words $s$ of
+length $n$, at least one word $s$ appears in $T_n$ with infinitely many
+values of $k$, so the set $M_n=\{k\in\N : \exists s\ (1,s,k)\in T_n\}$ is
+infinite. Applying \cref{lem:scale} to these sets $(M_n)$ provides values
+$m(n)\in M_n$ avoiding every $f\in\FF$ eventually, and choosing a retained
+triple $(1,s_n,m(n))\in T_n$ in row $n$ selects a point whose third
+coordinate matches $C_f$ only when $m(n)=f(n)$. Because each $f\in\FF$
+agrees with $m$ only finitely often, this transversal converges to $\infty$.
 
 If some $A\to\infty$ almost contained infinitely many $S_j$, for
 each $n$ choose such a $j(n)>n$ and let $h(n)$ bound the last
@@ -998,13 +989,15 @@ each compact subset of $Y$, as required. Restore the finitely many
 initial choices arbitrarily.
 
 All points of $Y$ are first countable, which gives both strong
-Fr\'echet--Urysohn and $\alpha_1$ there by a decreasing local
-base. Thus $\Fd$ holds there, and $\Pd$ holds everywhere by
-\cref{prop:factor}. Restrict to $D\cup\{\infty\}$ for the countable
-example. Strong Fr\'echet--Urysohn and $\alpha_3$ pass to the
-subspace by using the same selections and, for $\alpha_3$,
-intersecting the answer with the union of the rows. A first-tag
-row shows that $\infty$ is still nonisolated.
+Fr\'echet--Urysohn and $\alpha_1$ there by a decreasing local base; thus
+$\Fd$ holds on $Y$, and $\Pd$ holds everywhere by \cref{prop:factor}.
+Restricting to $D\cup\{\infty\}$ supplies the countably infinite example:
+both strong Fr\'echet--Urysohn and $\alpha_3$ pass to this subspace using the
+same selections (intersecting the $\alpha_3$ answer with the union of the
+rows), while a first-tag row shows that $\infty$ remains nonisolated.
+Encoding each finite binary word by a sequence in $\N^\N$ padded with
+trailing zeros yields an isomorphic indexing of the isolated set $D$ without
+affecting any of these topological properties.
 \end{proof}
 
 \begin{proposition}\label{prop:bound}
@@ -1145,14 +1138,18 @@ countable $cs^*$-character,
 \emph{Appl. Gen. Topol.} \textbf{5} (2004), 25--48.
 
 \bibitem{Category}
-A. Dow, R. Figueroa-Sierra, O. Guzm\'an and M. Hru\v{s}\'ak,
+A. Dow, R. Figueroa-Sierra, O. Guzm\'an, and M. Hru\v{s}\'ak,
 The category dichotomy for ideals,
-\href{https://arxiv.org/abs/2503.02290}{arXiv:2503.02290} (2025).
+\emph{Ann. Pure Appl. Logic} \textbf{177} (2026), 103717,
+\href{https://doi.org/10.1016/j.apal.2025.103717}{doi:10.1016/j.apal.2025.103717},
+\href{https://arxiv.org/abs/2503.02290}{arXiv:2503.02290}.
 
 \bibitem{GU}
 F. Guevara and C. Uzc\'ategui,
 Fr\'echet Borel ideals with Borel orthogonal,
-\emph{Colloq. Math.} \textbf{152} (2018), 141--163.
+\emph{Colloq. Math.} \textbf{152} (2018), 141--163,
+\href{https://doi.org/10.4064/cm6951-2-2017}{doi:10.4064/cm6951-2-2017},
+\href{https://arxiv.org/abs/1312.4095v2}{arXiv:1312.4095v2}.
 
 \bibitem{Krawczyk}
 A. Krawczyk, On the Rosenthal compacta and analytic sets,
@@ -1160,7 +1157,8 @@ A. Krawczyk, On the Rosenthal compacta and analytic sets,
 
 \bibitem{Lin}
 S. Lin, A note on the Arens' space and sequential fan,
-\emph{Topology Appl.} \textbf{81} (1997), 185--196.
+\emph{Topology Appl.} \textbf{81} (1997), 185--196,
+\href{https://doi.org/10.1016/S0166-8641(97)00031-X}{doi:10.1016/S0166-8641(97)00031-X}.
 
 \bibitem{MT}
 A.~W. Miller and B. Tsaban, Point-cofinite covers in the Laver model,
@@ -1178,7 +1176,9 @@ countable sets, \emph{Topology Appl.} \textbf{111} (2001), 299--326.
 \bibitem{TZ}
 B. Tsaban and L. Zdomskyy, Arhangel'ski\u{\i} sheaf amalgamations
 in topological groups,
-\href{https://arxiv.org/abs/1103.4957v3}{arXiv:1103.4957v3} (2016).
+\emph{Fund. Math.} \textbf{232} (2016), 281--293,
+\href{https://doi.org/10.4064/fm994-1-2016}{doi:10.4064/fm994-1-2016},
+\href{https://arxiv.org/abs/1103.4957v3}{arXiv:1103.4957v3}.
 
 \end{thebibliography}
 \end{document}

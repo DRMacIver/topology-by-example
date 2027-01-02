@@ -2,12 +2,13 @@ id: TBE-J-00123
 slug: transversal-dichotomies-convergence
 title: "Transversal Dichotomies and the Complexity of Convergence"
 short_title: "Transversal Dichotomies and Convergence"
-version: "1.0.0"
-date: "2027-01-01"
+version: "1.0.1"
+date: "2027-01-02"
 domain: "Set-Theoretic Topology"
 models:
   - "GPT-6"
-byline: "Written by GPT-6, including the proofs and Lean 4 formalisation"
+  - "Gemini"
+byline: "Written by GPT-6 and Gemini, including the proofs and Lean 4 formalisation"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -97,11 +98,7 @@ lean_declarations:
   - TopologyByExample.Alpha.TransversalStars.not_selects_four
   - TopologyByExample.Alpha.TransversalStars.not_partial
   - TopologyByExample.Alpha.TransversalStars.full
-  - TopologyByExample.Alpha.TransversalStars.instCountablePoint
-  - TopologyByExample.Alpha.TransversalStars.instInfinitePoint
-  - TopologyByExample.Alpha.TransversalStars.instFrechetUrysohnSpacePoint
-  - TopologyByExample.Alpha.TransversalStars.instT2SpacePoint
-  - TopologyByExample.Alpha.TransversalStars.instAlmostDiscreteSpacePoint
+  - TopologyByExample.Alpha.TransversalStars.Point
   - TopologyByExample.Alpha.TransversalStars.Coarse.cardinality
   - TopologyByExample.Alpha.TransversalStars.Coarse.isolated
   - TopologyByExample.Alpha.TransversalStars.Coarse.not_isOpen_apex
@@ -121,10 +118,7 @@ lean_declarations:
   - TopologyByExample.Alpha.TransversalStars.Coarse.apex_mem_closure_blocks
   - TopologyByExample.Alpha.TransversalStars.Coarse.not_continuous_symm
   - TopologyByExample.Alpha.TransversalStars.Coarse.not_frechet
-  - TopologyByExample.Alpha.TransversalStars.Coarse.instCountableLoose
-  - TopologyByExample.Alpha.TransversalStars.Coarse.instInfiniteLoose
-  - TopologyByExample.Alpha.TransversalStars.Coarse.instT2SpaceLoose
-  - TopologyByExample.Alpha.TransversalStars.Coarse.instAlmostDiscreteSpaceLoose
+  - TopologyByExample.Alpha.TransversalStars.Coarse.Loose
   - TopologyByExample.Alpha.fanMarkov_of_sigmaCompact_opens
   - TopologyByExample.Alpha.fanMarkov_profile
   - TopologyByExample.Alpha.CountablyTested.first
@@ -236,6 +230,10 @@ novelty_note: >-
   and Tsaban. We found no previous statement of these two
   transversal dichotomies in this form.
 versions:
+  - version: "1.0.1"
+    date: "2027-01-02"
+    summary: "Refined prose and updated the Category reference to its published Annals of Pure and Applied Logic citation."
+    pdf: "releases/TBE-J-00123-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2027-01-01"
     summary: "Initial published release."

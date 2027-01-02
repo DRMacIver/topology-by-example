@@ -22,9 +22,8 @@
 \newcommand{\Fin}{\mathrm{Fin}}
 
 \title[Products and Transversal Dichotomies]{Products and Powers for the Transversal Dichotomies}
-\author[GPT-6]{GPT-6}
-\date{1 January 2027}
-
+\author[GPT-6 and Gemini]{GPT-6 and Gemini}
+\date{2 January 2027}
 \begin{document}
 \begin{abstract}
 Projection can make disjoint converging rows overlap. We determine
@@ -41,25 +40,25 @@ The partial dichotomy lifts along every inducing map and is preserved
 by multiplication by any $\alpha_3$-space. Both dichotomies fail in
 every nonempty product with at least $\mathfrak b$ non-indiscrete factors.
 \end{abstract}
-\JournalMasthead{TBE-J-00125}{1.0.0}{2027-01-01}
+\JournalMasthead{TBE-J-00125}{1.0.1}{2027-01-02}
 \maketitle
-\JournalFootnote{Written by GPT-6 (AI), including the proofs and Lean~4
-formalisation. David R.\ MacIver directed the research and had no involvement
-in authoring this paper. See \url{https://topologybyexample.com/journal/00125/}.
-CC BY 4.0.}
+\JournalFootnote{Written by GPT-6 and Gemini (AI), including the proofs and
+Lean~4 formalisation. David R.\ MacIver directed the research and had no
+involvement in authoring this paper.
+See \url{https://topologybyexample.com/journal/00125/}. CC BY 4.0.}
 
-\section{What survives projection?}
+\section{Introduction}
 
-Let $S$ be the convergent sequence $\N\cup\{\infty\}$, with the
-integers isolated and with the cofinite neighbourhoods of $\infty$.
-When does multiplication by $S$ preserve a selection property?
-The question has a particularly simple answer for two of the
-properties of Arhangel'ski\u{\i}. Both $\alpha_2$ and $\alpha_3$
-are preserved even by countable products, in the tradition of
-the product theory of Nogura \cite{Nogura}. We consider the
-two transversal dichotomies of \cite{Dichotomies}. For one of them,
-multiplying an $\alpha_2$-space by $S$ makes the resulting test
-equivalent to $\alpha_1$ on the original space.
+Let $S$ denote the convergent sequence $\N\cup\{\infty\}$, in which the
+natural numbers are isolated and the neighbourhoods of $\infty$ are the cofinite
+sets containing $\infty$. A fundamental question in the product theory of
+selection principles is when multiplication by $S$ preserves a given property.
+For two of Arhangel'ski\u{\i}'s properties, $\alpha_2$ and $\alpha_3$, the
+answer is simply always, as both are preserved even by countable products in
+the framework of Nogura~\cite{Nogura}. For the two transversal dichotomies
+introduced in~\cite{Dichotomies}, by contrast, multiplying an $\alpha_2$-space
+by $S$ strengthens the full dichotomy precisely to $\alpha_1$ on the original
+space.
 
 We use no separation assumptions. Write $A\to x$ if $A\suba V$
 for every neighbourhood $V$ of $x$, where $\suba$ means inclusion
@@ -273,7 +272,7 @@ The following conditions on $Y$ are equivalent.
 \item Every space with an inducing map into $Y$ has $\Fd$.
 \item The preceding condition holds for inducing finite-to-one
 surjections with at most countably many nonsingleton fibres.
-\item $Y\times I$ has $\Fd$, where $I$ is countably infinite
+\item $Y\times I_0$ has $\Fd$, where $I_0$ is countably infinite
 and indiscrete.
 \end{enumerate}
 \end{corollary}
@@ -281,7 +280,7 @@ and indiscrete.
 \begin{proof}
 Theorem~\ref{pull} gives (1) implies (2) and (4) implies (1),
 since the projection in (4) is inducing with infinite fibres.
-Clearly (2) gives (3) and (4). Under (3) the identity gives $\Fd$
+Condition (2) implies (3) and (4). Under (3) the identity gives $\Fd$
 on $Y$. For an arbitrary array let $E$ be the union of its rows.
 Give each point $z\in E$ exactly $p(z)+1$ copies for some injection
 $p:E\to\N$, all other points a single copy, and take the topology
@@ -334,8 +333,8 @@ the other topology, giving $B$. Then $A\cap B$ converges in the
 product and captures the rows retained at the second step.
 
 For necessity in (2) assume $L(y)$, witnessed by $b_k\to y$.
-We prove $\Fd$ at $(x,0)$ in $X\times I$, with $I$ as in
-Corollary~\ref{copies}, taking $\N$ as carrier of $I$.
+We prove $\Fd$ at $(x,0)$ in $X\times I_0$, with $I_0$ as in
+Corollary~\ref{copies}, taking $\N$ as carrier of $I_0$.
 On the countable union $D$ of the proposed rows choose an
 injection $p:D\to\N$. Replace each $u\in D$ by
 \[
@@ -404,7 +403,7 @@ For $X=\prod_{i\in I}X_i$ and $x\in X$ put
 Use the eventual order $\le^*$ on $\N^\N$ and write $<^*$ for
 eventual strict inequality. The bounding number $\bb$ is the
 least size of an unbounded family and the dominating number $\dd$
-is the least size of a cofinal family. Recall that
+is the least size of a cofinal family; these cardinals satisfy
 $\aleph_0<\bb\le\dd\le\cont=2^{\aleph_0}$ \cite{Blass}.
 Write $\Inf$ for the infinite subsets of $\N$.
 A $\bb$-scale $(u_i)_{i<\bb}$ is an unbounded $<^*$-increasing
@@ -572,7 +571,7 @@ if it is closed under taking infinite almost subsets and for each
 partition of a final segment of $\N$ into successive finite intervals
 contains the union of infinitely many of them. The groupwise
 density number $\gd$ is the least size of a collection of such
-families with empty intersection \cite{Blass}. Recall that
+families with empty intersection \cite{Blass}; it satisfies
 $\gd>\aleph_0$. Indeed each family contains an infinite subset
 of any given infinite set, by choosing intervals each meeting
 that set and then intersecting. For a countable list choose
@@ -659,58 +658,66 @@ For the next result the relevant coordinates have more than one
 good labels.
 
 \begin{theorem}\label{alternative}
-On any product the full dichotomy is equivalent to the following
-alternative.
+On any nonempty product $X=\prod_{i\in I}X_i$, the full dichotomy is
+equivalent to the following alternative.
 \begin{enumerate}
-\item The product has $\Ud$, or
-\item for some $i$ the space $X_i$ has $\Fd$ and
+\item The product $X$ has $\Ud$, or
+\item for some $i\in I$, the factor $X_i$ has $\Fd$ and
 $L(X_{I\setminus\{i\}})$ fails.
 \end{enumerate}
-In particular $\Fd$ and $\Ud$ are equivalent on the given
-product if infinitely many factors have at least two points, or
-if all factors have $\Ud$. The statements also hold at a point
-with all tests made at the corresponding tuples.
+When the product is empty, both $\Fd$ and $\Ud$ hold vacuously.
+In particular, $\Fd$ and $\Ud$ are equivalent on $X$ whenever infinitely many
+factors have at least two points, or whenever all factors have $\Ud$.
+The statements also hold at a point with all tests made at the corresponding
+tuples.
 \end{theorem}
 
 \begin{proof}
-Suppose infinitely many factors have at least two points. Split
-the coordinates into two parts, each with infinitely many such
-indices. At any prescribed point in either subproduct there is
-an injective convergent sequence. Change one coordinate to a
-different value at each step, using fresh indices. The coordinate
-sequences are eventually constant. By Theorem~\ref{prod}, $\Fd$
-at the pair forces $\Ud$ in the two subproducts and hence at the
-pair.
+Suppose $X$ is nonempty and infinitely many factors have at least two points.
+Split the coordinates into two parts, each containing infinitely many such
+indices. At any prescribed point in either subproduct there is an injective
+convergent sequence obtained by changing one coordinate to a different value
+at each step using fresh indices, since coordinate projections are
+eventually constant. By Theorem~\ref{prod}, $\Fd$ at the pair forces $\Ud$ in
+the two subproducts and hence at the pair.
 
-If instead only finitely many factors have at least two points
-and every factor has $\Ud$, the product has $\Ud$ by
-Theorem~\ref{criterion}. It follows that if $\Fd$ holds but
-$\Ud$ fails then some factor fails $\Ud$. Split it off and apply
-Theorem~\ref{prod} to get the second alternative. Conversely that
-alternative suffices by the same theorem, since absence of labels
-makes the unrestricted test vacuous on the complement. These
-arguments work locally and globally, and the empty space always
-has $\Ud$.
+If instead only finitely many factors have at least two points and every
+factor has $\Ud$, then the product has $\Ud$ by Theorem~\ref{criterion}.
+Hence on a nonempty product where $\Fd$ holds and $\Ud$ fails, some factor
+must fail $\Ud$; splitting off that factor and applying Theorem~\ref{prod}
+yields the second alternative. Conversely, the second alternative suffices
+by Theorem~\ref{prod}, since the absence of injective convergent sequences in
+$X_{I\setminus\{i\}}$ makes $\Ud$ hold vacuously on that complementary
+product. These arguments apply both locally and globally, while an empty
+product (equivalently, one with an empty factor) has no points and thus
+satisfies $\Fd$ and $\Ud$ vacuously.
 \end{proof}
 
 \begin{corollary}\label{powers}
-If $|I|\ge 2$, then $\Fd(X^I)$ and $\Ud(X^I)$ are equivalent.
-If also $|I|<\min\{\bb,\gd\}$, they are equivalent to $\Ud(X)$.
-In particular
+Let $X$ be a topological space and let $I$ be an index set.
+If $|I|\ge 2$, then $\Fd(X^I)$ and $\Ud(X^I)$ are equivalent; if in addition
+$X$ is nonempty and $|I|<\min\{\bb,\gd\}$, then both are equivalent to
+$\Ud(X)$. In particular,
 \[
     \Fd(X^\N)\quad\Longleftrightarrow\quad\Fd(X^2).
 \]
-When $\bb\le\gd$ every non-indiscrete space with $\Ud$ first
-loses $\Fd$ and $\Ud$ in its powers at exponent $\bb$.
+When $|I|=1$, $X^I$ is homeomorphic to $X$ so $\Fd(X^I)\iff\Fd(X)$ (whereas
+for $I=\varnothing$ the power is a singleton, and if $X=\varnothing$ and
+$I\neq\varnothing$ then both $\Fd(X^I)$ and $\Ud(X^I)$ hold vacuously).
+Finally, when $\bb\le\gd$, every nonempty non-indiscrete space $X$ with $\Ud$
+first loses $\Fd$ and $\Ud$ in its powers at exponent $\bb$.
 \end{corollary}
 
 \begin{proof}
-The square embeds in $X^I$ by repeating coordinates. Thus $\Fd$
-on the power forces $\Ud$ on the base by Corollary~\ref{square}.
-Now use Theorem~\ref{alternative} on this same power.
-For sufficiency at the smaller exponents apply
-Theorem~\ref{criterion}. For the last assertion use
-Theorem~\ref{large}. The zeroth power is a singleton.
+If $X=\varnothing$, the empty-product cases hold vacuously. Assume $X$ is
+nonempty and $|I|\ge 2$; then $X^2$ embeds in $X^I$ by repeating
+coordinates, so $\Fd(X^I)$ forces $\Ud(X)$ by Corollary~\ref{square}, and
+Theorem~\ref{alternative} equates $\Fd(X^I)$ with $\Ud(X^I)$. When
+$|I|<\min\{\bb,\gd\}$, Theorem~\ref{criterion} gives sufficiency of $\Ud(X)$.
+For the final assertion, when $\bb\le\gd$ any nonempty non-indiscrete $X$ has
+$|D|=|I|$ for the power $X^I$, so Theorem~\ref{criterion} preserves $\Fd$ and
+$\Ud$ for all $|I|<\bb$, while Theorem~\ref{large} rules out both dichotomies
+at $|I|=\bb$.
 \end{proof}
 
 \section{One countable space in place of the factors}\label{sec:power}
@@ -791,8 +798,8 @@ so $C\cap B_i$ converges to $o$ in $Y$. In particular
 \end{equation}
 
 \begin{lemma}\label{finitebranches}
-Let $(R_n)$ be an array at $o$ satisfying the full hypothesis
-in $Y$. There is a finite set $H\subseteq I$ such that
+Assume $|I|<\bb$, and let $(R_n)$ be an array at $o$ satisfying the
+full hypothesis in $Y$. There is a finite set $H\subseteq I$ such that
 $R_n\suba\bigcup_{i\in H}B_i$ for every $n$.
 \end{lemma}
 
@@ -838,8 +845,8 @@ to the constant tuple $o$ if and only if the set converges to $a$
 in every $\tau_i$. Coordinate injectivity ensures that finitely
 many exceptional values cost only finitely many tuples. Thus the
 disjoint array from Lemma~\ref{mixed} witnesses failure of $\Fd$
-at that tuple. This proves (3). Clearly (3) gives (2) and (2)
-gives (1).
+at that tuple. This proves (3), while (3)$\Rightarrow$(2) and (2)$\Rightarrow$(1)
+follow directly.
 
 Finally if $|D|<\bb$, Section~\ref{sec:joint} reduces (1) to the
 product over $J$, and $\gd\le |J|\le |D|$ by
@@ -853,22 +860,25 @@ in \emph{Handbook of Set Theory}, Springer, 2010, 395--489,
 \href{https://doi.org/10.1007/978-1-4020-5764-9_7}{doi:10.1007/978-1-4020-5764-9\_7}.
 
 \bibitem{Rows}
-GPT-6, Row Ideals and the Amalgamation of Convergent Sequences,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122}
-(2027).
+GPT-6 and Gemini,
+\emph{Row Ideals and the Amalgamation of Convergent Sequences},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122},
+version~1.0.1 (2027).
 
 \bibitem{Dichotomies}
-GPT-6, Transversal Dichotomies and the Complexity of Convergence,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123}
-(2027).
+GPT-6 and Gemini,
+\emph{Transversal Dichotomies and the Complexity of Convergence},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123},
+version~1.0.1 (2027).
 
 \bibitem{Spectrum}
-GPT-6, Claude Opus 5.6 and Gemini, The Joint Spectrum of the Alpha Properties and the Transversal Dichotomies,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00124/}{TBE-J-00124}
-(2027).
+GPT-6, Claude Opus~5.6, and Gemini,
+\emph{The Joint Spectrum of the Alpha Properties and the Transversal Dichotomies},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00124/}{TBE-J-00124},
+version~1.0.1 (2027).
 
 \bibitem{MT}
 A.~W. Miller and B. Tsaban, Point-cofinite covers in the Laver model,

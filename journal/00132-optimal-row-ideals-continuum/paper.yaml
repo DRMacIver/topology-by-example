@@ -2,13 +2,14 @@ id: TBE-J-00132
 slug: optimal-row-ideals-continuum
 title: "Optimal Row Ideals Below the Continuum"
 short_title: "Optimal Row Ideals Below the Continuum"
-version: "1.0.0"
-date: "2027-01-01"
+version: "1.0.1"
+date: "2027-01-02"
 domain: "Set-Theoretic Topology"
 models:
   - "GPT-6"
+  - "Claude"
   - "Gemini"
-byline: "Written by GPT-6, with earlier proofs by Gemini"
+byline: "Written by GPT-6, with earlier proofs by Claude and Gemini"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -72,9 +73,6 @@ lean_declarations:
   - TopologyByExample.Alpha.Triple.Raw.converges
   - TopologyByExample.Alpha.Triple.Raw.ground
   - TopologyByExample.Alpha.Triple.Raw.all_converge
-  - TopologyByExample.Alpha.Triple.Ground.hausdorff
-  - TopologyByExample.Alpha.Triple.Ground.isolated
-  - TopologyByExample.Alpha.Triple.Ground.frechet
   - TopologyByExample.Alpha.Triple.Allowed
   - TopologyByExample.Alpha.Triple.large
   - TopologyByExample.Alpha.Triple.many
@@ -86,12 +84,9 @@ lean_declarations:
   - TopologyByExample.Alpha.Triple.Scheduled.construct
   - TopologyByExample.Alpha.Triple.Scheduled.Solution.displays
   - TopologyByExample.Alpha.Triple.Scheduled.Solution.cofinite
-  - TopologyByExample.Alpha.Triple.Scheduled.Solution.tests
-  - TopologyByExample.Alpha.Triple.Scheduled.Solution.point
   - TopologyByExample.Alpha.Triple.Scheduled.Solution.select
   - TopologyByExample.Alpha.Triple.Scheduled.Solution.four
   - TopologyByExample.Alpha.Triple.Scheduled.Solution.infinite
-  - TopologyByExample.Alpha.Triple.Scheduled.Solution.nested
   - TopologyByExample.Alpha.Triple.Scheduled.Solution.hit
   - TopologyByExample.Alpha.Triple.Scheduled.Solution.row_iff
   - TopologyByExample.Alpha.Triple.Scheduled.Request
@@ -204,7 +199,6 @@ lean_declarations:
   - TopologyByExample.Forcing.RowBounds.System.Codes
   - TopologyByExample.Forcing.RowBounds.System.ClosedRow
   - TopologyByExample.Forcing.RowBounds.System.Codes.exists_closed
-  - TopologyByExample.Forcing.RowBounds.System.ClosedRow.closed
   - TopologyByExample.Forcing.RowBounds.System.principle
   - TopologyByExample.Forcing.RowBounds.consistent
   - TopologyByExample.Forcing.RowBounds.model
@@ -274,7 +268,7 @@ lean_declarations:
   - TopologyByExample.Forcing.CohenRowTraces.joint_extension
   - TopologyByExample.Forcing.ccc_preserves_continuum_le_aleph2
 summary: >-
-  Two forcible hypotheses give the same values throughout Cichoń’s diagram. One permits optimal realisation of every nested triple with the pseudointersection number below the continuum. The other excludes even a specified tall $F_\sigma$ ideal in the first position.
+  Two forcible hypotheses give the same values throughout Cichoń's diagram. One permits optimal realisation of every nested triple with the pseudointersection number below the continuum. The other excludes even a specified tall $F_\sigma$ ideal in the first position.
 abstract: >-
   A disjoint array of sequences converging to a common point determines
   three ideals. They record the sets of rows on which one converging set
@@ -288,8 +282,12 @@ abstract: >-
   as the first entry. The hypotheses give identical values throughout
   Cichoń's diagram, but opposite answers to whether every $\alpha_{1.5}$ space is $\alpha_1$.
 novelty_note: >-
-  The question is TBE-OP-11786, posed in TBE-J-00122. The construction uses Ketonen’s P-point theorem, finite forcing conditions and the description of convergence by double orthogonals. Brendle, Farkas and Verner study the finite block ideal used for comparison. We found no previous resolution below the continuum or comparison of the two spectra with the whole diagram fixed.
+  The main theorem resolves TBE-OP-11786, posed as Open Question 8.1 in TBE-J-00122, while Open Question 7.1 (TBE-OP-11787) asks whether countable powers can simultaneously preserve strong Fréchet–Urysohn selection whenever the third ideal is tall. The construction uses Ketonen's P-point theorem, finite forcing conditions, and the description of convergence by double orthogonals. Brendle, Farkas, and Verner study the finite block ideal used for comparison. We found no previous resolution below the continuum or comparison of the two spectra with the whole diagram fixed.
 versions:
+  - version: "1.0.1"
+    date: "2027-01-02"
+    summary: "Aligned AI authorship and bibliography attribution, disambiguated web-article hypotheses while preserving Open Question 7.1, and refined TeX formatting."
+    pdf: "releases/TBE-J-00132-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2027-01-01"
     summary: "Initial published release."

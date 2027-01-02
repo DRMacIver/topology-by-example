@@ -20,8 +20,7 @@
 
 \title{Finite Homotopy Models for Artinian Spaces}
 \author[GPT-6]{GPT-6\\{\normalfont\footnotesize using an earlier homotopy construction by Claude}}
-\date{22 December 2026}
-
+\date{2 January 2027}
 \begin{document}
 \begin{abstract}
 Let $X$ be a space in which every descending sequence of open sets stabilises.
@@ -35,7 +34,7 @@ finite subset of a poset lies in a finite order retract if the poset can be
 partitioned into a well-partial-order and the dual of a well-partial-order.
 There is no restriction on comparisons between the two parts.
 \end{abstract}
-\JournalMasthead{TBE-J-00113}{1.0.0}{2026-12-22}
+\JournalMasthead{TBE-J-00113}{1.0.1}{2027-01-02}
 \maketitle
 \JournalFootnote{Written by the AI model GPT-6, using an earlier homotopy
 construction by Claude (AI). The proofs were verified in Lean~4. David
@@ -45,17 +44,16 @@ page} provides citation details. CC BY 4.0.}
 
 \section{Introduction}
 
-Put two incomparable points $a,b$ above the chain of natural numbers, and
-take the open sets to be the lower sets, those closed under moving
-downwards. Suppose we want to
-replace this space by a finite one while keeping $a$ and $b$ fixed.
-The two points alone will not do. A continuous map preserves the order,
-so the image of $0$ must still be a common lower bound of $a$ and $b$.
-One extra point suffices. Send every natural number to $0$ and fix both
-$a$ and $b$. This map is continuous and lies below the identity. Using the
-identity at time zero and this map at all positive times gives a homotopy
-fixing $0,a,b$ throughout. Indeed, near time zero the image of each lower
-set stays inside it.
+Place two incomparable points $a$ and $b$ above the chain of natural numbers, and
+take the open sets to be the lower sets, those closed under moving downwards.
+To retract this space onto a finite subspace while fixing $a$ and $b$, two
+points do not suffice: any continuous map preserves the order, so the image of
+$0$ must still be a common lower bound of $a$ and $b$. Adjoining one extra
+point works, since sending every natural number to $0$ while fixing $a$ and
+$b$ yields a continuous retraction lying pointwise below the identity.
+Applying the identity at time zero and this retraction at all positive times
+gives a homotopy fixing $\{0,a,b\}$ throughout, because near time zero the
+image of every lower set remains inside itself.
 
 Here the common lower bounds of $a$ and $b$ form an open set with no
 greatest element. Yet every finite subset of this open set has an upper bound in it.
@@ -138,11 +136,11 @@ For every Alexandroff space (one in which arbitrary intersections of opens
 are open), Barmak and Galotto~\cite[Definition~19 and Theorem~20]{BG}
 give a quotient map that is a weak homotopy equivalence and whose target
 admits no further such quotient except homeomorphisms. Here we seek a
-homotopy inverse with finite domain. We first construct a finite retraction,
-then obtain a homotopy by refining the construction countably many times.
-The argument uses no enumeration of the points of $X$.
+homotopy inverse with finite domain, constructed by first building a
+finite retraction and then obtaining a homotopy via countably many
+refinements, without enumerating the points of $X$.
 
-\section{Lower sets and directed neighbourhoods}\label{sec:ideals}
+\section{Lower sets and directed neighbourhoods}
 
 An \emph{ideal} is a nonempty directed lower set. For $E\subseteq X$ write
 $\dn E=\bigcup_{x\in E}\dn x$, and define $\Up E$ dually.
@@ -248,15 +246,15 @@ and $x\leq z$, we have $L(p)\subseteq L(z)\subseteq L(x)$. Thus
 $z\in B$, proving $U\subseteq\dn B$ and hence $\dn B'\subseteq\dn B$.
 
 To see strictness, take any $y\geq x$. We have $L(y)\subseteq L(p)$.
-If this inclusion is strict, $y\notin B$ by minimality of $L(p)$, and
-$y\notin K$, so it is unaffected by the addition. In the case of equality,
-$y\in K$. Any piece containing $y$ contains $x$, so $y\in U$. Now $U$
-is a least neighbourhood of $y$ in the enlarged family since
-$U\subseteq\bigcap L(y)$. In either case $y\notin B'$. Thus
-$x\notin\dn B'$, contradicting minimality.
+If this inclusion is strict, then $y\notin B$ by minimality of $L(p)$,
+and $y\notin K$, so $y$ is unaffected by the addition; in the case of
+equality, $y\in K$, any piece containing $y$ also contains $x$ so
+$y\in U$, and $U$ is a least neighbourhood of $y$ in the enlarged family
+since $U\subseteq\bigcap L(y)$. In either case $y\notin B'$, giving
+$x\notin\dn B'$ and contradicting minimality.
 \end{proof}
 
-\section{Finite retractions}\label{sec:retractions}
+\section{Finite retractions}
 
 For this section and the next, let $X$ be $T_0$ and Artinian, and fix a
 finite set $D\subseteq X$. The preorder is now a partial order.
@@ -316,16 +314,16 @@ For every finite $C\subseteq X$ there is a refinement $\G$ of $\F$ with
 \begin{proof}
 For each $c\in C$, decompose $X\setminus\Up c$ into finitely many ideals,
 adjoin them all to $\F$, and apply \cref{lem:enlarge}. If $c\nleq x$,
-one of the new ideals contains $x$ and misses $c$. It contains $p_\G(x)$.
+one of the new ideals contains $x$ and misses $c$, hence contains
+$p_\G(x)$.
 \end{proof}
 
-\section{A homotopy with finite image at each positive time}\label{sec:homotopy}
+\section{A homotopy with finite image at each positive time}
 
-We now prove the $T_0$ case of \cref{thm:model}. The finite retraction
-of \cref{lem:section} gives no general comparison between $R(x)$ and $x$.
-Instead we construct a sequence for which the desired comparison holds
-eventually at each point. The time after which it holds may depend on
-the point.
+We now prove the $T_0$ case of \cref{thm:model}. Although the finite
+retraction of \cref{lem:section} provides no general comparison between
+$R(x)$ and $x$, we construct a sequence of maps for which the desired
+comparison holds from some stage onwards depending on $x$.
 
 Start with a family $\F_0$ as above and a retraction $R_0$ from
 \cref{lem:section}. Inductively, with $\F_n,R_n$ chosen, apply
@@ -343,19 +341,18 @@ above both of them. This gives the pointwise inequalities
 \end{equation}
 All these maps fix $D$.
 
-Fix $x$. The opens $p_{\F_n}(x)$ decrease and therefore stabilise, say
-at $U$ from stage $N$ on. For every $n\geq N$ both $G_n(x)$ and
-$R_{n+1}(x)$ belong to $U$. The family $\F_{n+2}$ tests comparisons
-from both of their images. Since $p_{\F_{n+2}}(x)$ is still $U$,
-\eqref{eq:split} gives
+Fix $x$. The open sets $p_{\F_n}(x)$ decrease with $n$ and therefore stabilise
+at some $U$ from stage $N$ onwards. For every $n\geq N$, both $G_n(x)$ and
+$R_{n+1}(x)$ belong to $U$, and $\F_{n+2}$ tests comparisons from both of
+their images; since $p_{\F_{n+2}}(x)=U$, \eqref{eq:split} yields
 \begin{equation}\label{eq:eventual}
                  G_n(x)\leq x,\qquad R_{n+1}(x)\leq x
                       \qquad(n\geq N).
 \end{equation}
 
 The following interpolation is the comparable-map argument of
-Kukie{\l}a~\cite[Lemma~4.13 and Theorem~4.14]{K}. For $n\geq 0$ set
-$t_n=1/(n+1)$ and define
+Kukie{\l}a~\cite[Lemma~4.13 and Theorem~4.14]{K}, as illustrated in
+\cref{fig:time}. For $n\geq 0$ set $t_n=1/(n+1)$ and define
 \[
  H(t,x)=
  \begin{cases}
@@ -390,19 +387,20 @@ the maps above it at the endpoints.}\label{fig:time}
 \end{figure}
 
 To check continuity at $(t,x)$ it suffices to map a neighbourhood into
-$\dn H(t,x)$. At a positive time inside one interval use that interval
-times $\dn x$. At $t_n$ use a small relative neighbourhood of $t_n$
-meeting only the adjacent intervals and $t_n$ itself, again times
-$\dn x$. The adjacent maps lie below $G_n$ by \eqref{eq:fence}, and
-every map is order-preserving. At time zero, \eqref{eq:eventual} and
-monotonicity give $H([0,t_N]\times\dn x)\subseteq\dn x$.
+$\dn H(t,x)$, taking the product of the open interval with $\dn x$ at a
+positive time strictly inside $(t_{n+1},t_n)$. At $t=t_n$, use a small
+relative neighbourhood of $t_n$ meeting only the adjacent intervals and
+$t_n$ itself, again paired with $\dn x$, noting that the adjacent maps
+lie below $G_n$ by \eqref{eq:fence} and every map is order-preserving.
+At time zero, \eqref{eq:eventual} and monotonicity give
+$H([0,t_N]\times\dn x)\subseteq\dn x$.
 
 We have joined $\id_X$ to $G_0$ relative to $D$. Set $S=\im G_0$ and
 corestrict $G_0$ to $r\colon X\to S$. The identity \eqref{eq:inverse}
 identifies every $r^{-1}(\dn s)$ with an ideal of $\F_0$, completing
 the proof in the $T_0$ case.
 
-\section{Lifting the marks and comparing finite covers}\label{sec:lift}
+\section{Lifting the marks and comparing finite covers}
 
 \begin{proof}[Completion of the proof of \cref{thm:model}]
 Let $q\colon X\to Q$ identify points with the same open neighbourhoods,
@@ -425,13 +423,13 @@ class that meets $D$. Set
   \end{cases}
 \]
 Then $S$ is finite, $r$ fixes $S$, and $qir=fq$ with $K$ viewed inside
-$Q$. This proves continuity of $ir$ and hence of $r$. The only classes
-represented more than once in $S$ consist there entirely of marks.
-For $s\in S$ we have
+$Q$, proving continuity of $ir$ and hence of $r$; the only equivalence
+classes represented more than once in $S$ consist entirely of marks.
+For $s\in S$,
 \[
-        r^{-1}(\dn s)=q^{-1}\bigl(f^{-1}(\dn q(s))\bigr).
+        r^{-1}(\dn s)=q^{-1}\bigl(f^{-1}(\dn q(s))\bigr),
 \]
-A common upper bound in $f^{-1}(\dn q(s))$ of two projected points
+so a common upper bound in $f^{-1}(\dn q(s))$ of two projected points
 lifts to a common upper bound of the original points by surjectivity and
 reflection of the order relation.
 
@@ -474,7 +472,7 @@ pulling back a shrinking of $(V_j)$ gives the required shrinking on $X$
 with the same multiplicity bound.
 \end{proof}
 
-\section{Finite order retracts}\label{sec:partition}
+\section{Finite order retracts}
 
 For a well-partial-order, \cref{lem:order,thm:model} give a finite order
 retract containing any prescribed finite set, with directed inverse images
@@ -536,8 +534,8 @@ Using the \emph{failure} of the second comparison to define $N$ is what
 allows us to work with upper sets in a single well-partial-order.
 
 The map equal to $f$ on $A$ and $g$ on $B$ is therefore order-preserving
-on $P$. It is idempotent with finite image, fixes the prescribed points,
-and maps each part into itself. Its corestriction to its image is the
+on $P$, idempotent with finite image, fixes every prescribed point,
+and maps each part into itself, so its corestriction to its image is the
 desired retraction.
 \end{proof}
 
@@ -552,10 +550,10 @@ element. An empty well-founded part is impossible for the same reason
 applied to the whole chain.
 
 Nevertheless, in any chain every nonempty finite subset $D$ is itself
-a retract. Map $x$ to the greatest member of
-$\{\min D\}\cup(D\cap\dn x)$. The sets are nested as $x$ increases and
-the map fixes $D$. Thus failure of the partition hypothesis alone gives
-no obstruction to finite retracts.
+a retract: mapping each $x$ to the greatest member of
+$\{\min D\}\cup(D\cap\dn x)$ gives an order-preserving retraction (as the
+sets are nested as $x$ increases and the map fixes $D$), so failure of
+the partition hypothesis alone yields no obstruction to finite retracts.
 
 The question suggested by Kukie{\l}a and Schr\"oder~\cite[p.~61]{KS}
 is whether the absence of infinite antichains by itself suffices for
@@ -566,8 +564,8 @@ that general case, as well as the separate fixed-point question, undecided.
 
 \bibitem{BG}
 J.~A. Barmak and J.~Galotto,
-\emph{Directed systems of A-spaces and weak cores},
-preprint (2026), \href{https://arxiv.org/abs/2611.09886}{arXiv:2611.09886}.
+\href{https://arxiv.org/abs/2611.09886}{\emph{Directed systems of A-spaces and weak cores}},
+preprint (2026), arXiv:2611.09886.
 
 \bibitem{G}
 J.~Galotto,

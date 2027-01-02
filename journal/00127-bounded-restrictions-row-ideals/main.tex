@@ -30,9 +30,8 @@
 \newcommand{\Nstar}{\N^*}
 
 \title[Bounded Restrictions and Row Ideals]{Bounded Restrictions and the Realisation of Row Ideals}
-\author[GPT-6]{GPT-6}
-\date{1 January 2027}
-
+\author[GPT-6 and Gemini]{GPT-6 and Gemini}
+\date{2 January 2027}
 \begin{document}
 \begin{abstract}
 A converging array determines three ideals of row indices, according
@@ -40,7 +39,7 @@ as a converging set must contain a tail, meet a row infinitely often,
 or meet it at all. We characterise the triples that occur by means
 of a single family of partial functions. Even an array with overlaps
 can be replaced by disjoint rows at the unique nonisolated point of
-a countable Hausdorff Fréchet--Urysohn space. The first ideals are
+a countable Hausdorff Fr\'echet--Urysohn space. The first ideals are
 exactly the families of domains on which a fixed set of functions is
 eventually bounded. When the bounding number is the continuum, the
 only conditions on the three ideals are nesting and closure of the
@@ -48,21 +47,22 @@ first under double orthogonals of small subfamilies. We give
 obstructions to this conclusion at smaller bounding number, including
 one for a tall $F_\sigma$ ideal in the Cohen model.
 \end{abstract}
-\JournalMasthead{TBE-J-00127}{1.0.0}{2027-01-01}
+\JournalMasthead{TBE-J-00127}{1.1.0}{2027-01-02}
 \maketitle
-\JournalFootnote{Written by GPT-6 (AI), including the proofs and Lean~4
-formalisation. David R.\ MacIver directed the research and had no involvement
-in authoring this paper. See \url{https://topologybyexample.com/journal/00127/}.
-CC BY 4.0.}
+\JournalFootnote{Written by GPT-6 and Gemini (AI), including the proofs and
+Lean~4 formalisation. David R.\ MacIver directed the research and had no
+involvement in authoring this paper.
+See \url{https://topologybyexample.com/journal/00127/}. CC BY 4.0.}
 
 \section{The problem of a prescribed array}
 
-Suppose a countable matrix of points is to be topologised in such
-a way that the rows converge to a common point. Which collections
-of rows can be made to converge together, allowing a finite initial
-segment to be discarded in each row? Which can be made to converge
-together after passing to subsequences? And on which subfamilies can
-one at least choose a converging transversal?
+Suppose a countable matrix of points is topologised so that each row converges
+to a common point $p$. Depending on how much of the matrix one seeks to
+capture within a single convergent set, three distinct classes of row indices
+arise: collections of rows whose tails can all be retained after discarding a
+finite initial segment from each row, collections on which infinite
+subsequences can be captured simultaneously, and collections on which a
+convergent set can at least select one point per row.
 
 Here is the precise convention. A set \emph{converges} to $p$ if
 each neighbourhood of $p$ contains all but finitely many points
@@ -99,10 +99,10 @@ any further demands on the space this question has consequences
 for the structure of free ultrafilters.
 
 For $F\subseteq\N^\N$ put
-\begin{equation}\label{eq:bounded}
+\[
  \BF(F)=\{E\subseteq\N:(\exists g\in\N^\N)(\forall f\in F)\
                       \{n\in E:f(n)>g(n)\}\text{ is finite}\}.
-\end{equation}
+\]
 Thus an entire family is restricted to one domain before asking
 whether there is an eventual upper bound. We use $f\le^*g$ for
 eventual domination and $A\suba B$ for inclusion modulo finite
@@ -111,7 +111,7 @@ $\dd$ for the least size of a cofinal family in $(\N^\N,\le^*)$,
 and $\cont=2^{\aleph_0}$. For a family $\GG$ of sets write
 $\GG^\perp$ for the sets meeting every member of $\GG$ finitely.
 An ideal equal to its double orthogonal is called a
-\emph{Fréchet ideal}. We say $B$ is \emph{closed below $\bb$}
+\emph{Fr\'echet ideal}. We say $B$ is \emph{closed below $\bb$}
 when $\GG^{\perp\perp}\subseteq B$ for each $\GG\subseteq B$ of
 size less than $\bb$.
 
@@ -119,7 +119,7 @@ size less than $\bb$.
 The following statements hold.
 \begin{enumerate}
 \item Every displayed triple occurs on disjoint rows at the unique
-nonisolated point of a countable Hausdorff Fréchet--Urysohn space.
+nonisolated point of a countable Hausdorff Fr\'echet--Urysohn space.
 The possible first entries are exactly the ideals $\BF(F)$.
 \item Every nested triple is displayable if and only if every ideal
 has the form $\BF(F)$.
@@ -157,7 +157,7 @@ requirement and $E$.
 \begin{lemma}\label{lem:grid}
 The triples presented by a family of codes are exactly those
 displayed by disjoint arrays. Every presentation has a countable
-Hausdorff Fréchet--Urysohn realisation with a unique nonisolated point.
+Hausdorff Fr\'echet--Urysohn realisation with a unique nonisolated point.
 \end{lemma}
 
 \begin{proof}
@@ -216,13 +216,15 @@ The range belongs to $\GG^\perp$.
 For $Q\in I$ put $L_Q=\{n\in D\cap Q:c_n=Q\restriction n\}$ and
 consider the $Q$ with $L_Q\notin\GG^{\perp\perp}$. If there are
 only finitely many, remove their union from $D$. The remainder
-is outside $I$, hence contains an infinite member $Z$ of $\GG^\perp$.
-For every remaining $Q$ the agreements lie in the finite set
+is outside $I$, hence contains an infinite member $Z$ of $\GG^\perp$,
+and for every remaining $Q$ the agreements lie in the finite set
 $Z\cap L_Q$.
-Otherwise take a sequence of such $Q_i$ tending in Cantor space
-to a point $P$ distinct from all of them. In each $L_{Q_i}$
-choose an infinite $W_i\in\GG^\perp$ whose elements exceed both
-$i$ and some position of disagreement of $P$ and $Q_i$.
+Otherwise there are infinitely many distinct such sets $Q\in I\subseteq 2^\N$,
+so by compactness of Cantor space we can choose a sequence of distinct
+$Q_i$ converging in $2^\N$ to some point $P$ (deleting at most one term if
+needed so that $P\ne Q_i$ for all $i$). In each $L_{Q_i}$ choose an
+infinite $W_i\in\GG^\perp$ whose elements exceed both $i$ and some index
+where $P$ and $Q_i$ disagree.
 Take $A\in\GG^\perp$ meeting infinitely many $W_i$ and choose
 $n_i\in A\cap W_i$ whenever possible. Their range $Z$ is infinite.
 No chosen word agrees with $P$ throughout its length, and for any
@@ -236,18 +238,22 @@ ideal $T$, then $(B,H,T)$ has a presentation.
 \end{lemma}
 
 \begin{proof}
-In row $n$ add one new position per word of length $n$. For $Q\in T$
-let $P_Q$ select the new position labelled $Q\restriction n$ in
-each row $n\in Q$. On the new positions forbid all partial graphs
-meeting each $P_Q$ finitely, adjoining them to the old tests.
-Renumber each row by $\N$. Thus all $P_Q$ are admissible. If
-admissible choices hit new positions on a domain $D\notin T$,
-choose one such position per required row, with label $c_n$,
-using arbitrary words elsewhere. Apply Lemma~\ref{lem:avoid} to
-$\GG=\varnothing$ and $I=T$. The graph on $Z$ is itself forbidden,
-a contradiction. Old and new hits therefore combine to a member
-of $T$. Adding finitely many positions per row changes neither
-of the two other tests.
+In row $n$ adjoin one new position per binary word of length $n$. For
+$Q\in T$, let $P_Q$ select the new position labelled $Q\restriction n$ in
+each row $n\in Q$. On the new positions, adjoin to the old tests all
+partial graphs meeting each $P_Q$ ($Q\in T$) finitely, and renumber each row
+by $\N$. By construction every $P_Q$ ($Q\in T$) avoids all forbidden graphs
+and witnesses $Q$ in the hit ideal. Conversely, suppose an admissible choice
+hits new positions on a domain $D\notin T$, and choose one such position per
+required row with label $c_n$ (using arbitrary words elsewhere). Applying
+Lemma~\ref{lem:avoid} with $\GG=\varnothing$ and $I=T$ gives an infinite set
+$Z\subseteq D$ whose labels agree with $Q\restriction n$ finitely often for
+each $Q\in T$; thus the partial graph on $Z$ meets every $P_Q$ finitely and
+is itself forbidden, a contradiction. Hence any admissible hit set splits
+into hits on old positions (yielding a member of $T'\subseteq T$) and hits on
+new positions (also in $T$), giving $T$ as the combined hit ideal. Adding
+finitely many positions per row does not alter cofinite or infinite-section
+admissibility, preserving $B$ and $H$.
 \end{proof}
 
 \begin{theorem}\label{thm:all}
@@ -292,18 +298,22 @@ has a useful strengthening.
 
 \begin{proposition}\label{prop:equal}
 For each bounded restriction ideal $B$, the triple $(B,B,B)$
-is displayable. Every Fréchet ideal is a bounded restriction ideal.
+is displayable. Every Fr\'echet ideal is a bounded restriction ideal.
 \end{proposition}
 
 \begin{proof}
-Given $B=\BF(F)$, forbid all partial graphs taking positions
-$k<f(n)$ for some fixed $f\in F$ per graph. A bound $g$ on $E$
-gives admissible tails $k\ge g(n)$ there. Even a single admissible
-choice $k(n)$ per row of $E$ bounds every $f$ eventually on $E$,
-since otherwise the offending choices on an infinite set would
-form a forbidden graph. This proves equality of all three entries.
+Given $B=\BF(F)$, forbid all partial graphs taking values $k<f(n)$ for some
+fixed $f\in F$ on their domains (where $f(n)=0$ imposes no restriction on
+position $k$). If $g$ eventually bounds $F$ on $E$, then for any $f\in F$ we
+have $g(n)\ge f(n)$ for all but finitely many $n\in E$, so the tails
+$k\ge g(n)$ miss every forbidden graph from that point on and are
+admissible. Conversely, even a single admissible choice $k(n)$ per row
+$n\in E$ must satisfy $k(n)\ge f(n)$ for all but finitely many $n\in E$ for
+each $f\in F$---otherwise the offending values on an infinite subset of $E$
+would form a forbidden partial graph---so $g(n)=k(n)$ eventually bounds $F$
+on $E$. This proves $E\in B$, collapsing all three entries to $B$.
 
-For a Fréchet ideal $B$ take all functions with support in $B^\perp$.
+For a Fr\'echet ideal $B$ take all functions with support in $B^\perp$.
 Each is eventually zero on every $E\in B$. On a domain outside $B$
 take an infinite subset in $B^\perp$ and exceed a proposed bound
 on that subset, taking zero elsewhere.
@@ -313,7 +323,7 @@ Write $I\vee J=\{E\cup D:E\in I,\ D\in J\}$ for the ideal
 generated by two ideals. The next operation acts in opposite
 directions on the two ends of a triple.
 
-\begin{proposition}\label{prop:operations}
+\begin{proposition}
 Given two displayable triples indexed by $i=0,1$, one can display
 \[
  (B_0\cap B_1,\ H_0\vee H_1,\ T_0\vee T_1).
@@ -335,7 +345,7 @@ the equal triple of Proposition~\ref{prop:equal} for the smaller
 ideal. Then apply Lemma~\ref{lem:enlarge}.
 \end{proof}
 
-\begin{corollary}\label{cor:universal}
+\begin{corollary}
 If $B\subseteq H\subseteq T$ are ideals and $B,H$ are bounded
 restriction ideals, the triple is displayable. Universal display
 of nested triples is equivalent to the assertion that every ideal
@@ -359,11 +369,11 @@ For a fixed $F$ and $g$, using $[f>g]=\{n:f(n)>g(n)\}$, write
  K_g=\{E:g\text{ bounds }F\text{ eventually on }E\}
      =\{[f>g]:f\in F\}^{\perp}.
 \]
-Every orthogonal is a Fréchet ideal, by symmetry of finite
+Every orthogonal is a Fr\'echet ideal, by symmetry of finite
 intersection and the identity
 $\GG^{\perp\perp\perp}=\GG^\perp$. Inclusion of the $K_g$ follows
 eventual domination of their indices. In particular, $\BF(F)$ is
-a union of Fréchet ideals in which any fewer than $\bb$ terms
+a union of Fr\'echet ideals in which any fewer than $\bb$ terms
 have a common upper term. This proves closure below $\bb$ since
 any fewer than $\bb$ members lie in one $K_g$.
 
@@ -394,7 +404,7 @@ If $\bb=\dd$, the following conditions on $B$ are equivalent.
 \begin{enumerate}
 \item $B$ is a bounded restriction ideal.
 \item $B$ is the union of an increasing chain $(K_\xi)_{\xi<\bb}$
-of Fréchet ideals.
+of Fr\'echet ideals.
 \item For each $D\notin B$ and $\xi<\bb$ one can choose an infinite
 $Z_{\xi,D}\subseteq D$ so that for each $E\in B$ there is
 $\eta<\bb$ with
@@ -414,7 +424,7 @@ $\BF(F)=\bigcup_{\xi<\bb} K_{d_\xi}$. Conversely, given the chain
 in the second condition, assign $g_E=d_{\xi(E)}$ where
 $E\in K_{\xi(E)}$. For $f\le^* d_\eta$, each member of
 $\mathcal V_f$ lies in $K_\eta$. Indeed, either $\xi(E)\le\eta$
-or the violation set is finite. Since $K_\eta$ is Fréchet,
+or the violation set is finite. Since $K_\eta$ is Fr\'echet,
 Proposition~\ref{prop:assigned} applies.
 
 For the last equivalence, if $D\notin B$ then $D$ lies outside
@@ -487,7 +497,7 @@ The proof in fact uses only the conclusion \eqref{eq:prefix}
 for $H$ on each domain outside $H$ and the double orthogonal
 inclusions. By Lemma~\ref{lem:avoid} the selection assumption
 always holds for $|\GG_f|<\bb$. It also holds with $\GG_f=B$
-when $B$ is Fréchet and $B^\perp$ has the indicated selection
+when $B$ is Fr\'echet and $B^\perp$ has the indicated selection
 property, taking $g_E=0$.
 
 \begin{corollary}\label{cor:small}
@@ -540,7 +550,7 @@ Section~4 this proves part~3 of Theorem~\ref{thm:main}.
 \section{Necessary conditions for universality}
 
 Two cardinal bounds arise from different aspects of the first
-entry. For the first we recall that the pseudointersection number
+entry. For the first, the pseudointersection number
 $\pp$ is the least size of a family of sets of integers with all
 finite intersections infinite and no infinite set almost contained
 in each member. We use the classical $\pp\le\bb$ \cite{Blass}.
@@ -594,7 +604,7 @@ ideal can occur as the first entry.
 \end{theorem}
 
 \begin{proof}
-Here $\Nstar$ is the Stone--Čech remainder of discrete $\N$,
+Here $\Nstar$ is the Stone--\v{C}ech remainder of discrete $\N$,
 identified with the free ultrafilters. Its basic clopen sets are
 $A^*=\{p:A\in p\}$, with $A^*\subseteq D^*$ exactly when
 $A\suba D$. A local $\pi$-base at $p$ is a family of nonempty open
@@ -629,14 +639,36 @@ inside it. The indices used are cofinal in $\cont$, since refining
 the selected clopen in row $\xi$ requires $\gamma\ge\xi$.
 \end{proof}
 
-These necessary conditions apply also when one insists on all
-compatible selection properties at the same point as in \cite{Rows}.
-The next example shows that even $\pp=\bb$ and $\dd=\cont$ together
-do not suffice for universal display.
+As an immediate consequence, the same necessary conditions persist under the
+stronger requirement of \emph{optimal} realisations in the sense of \cite{Rows}
+(where a space displays $(B,H,T)$ at a nonisolated point while simultaneously
+realising the compatible $\alpha$-properties). Indeed, because every optimal
+realisation of $(B,H,T)$ in particular displays $(B,H,T)$, Proposition~\ref{prop:p}
+and Theorem~\ref{thm:pi} yield the following dichotomy below the continuum:
+
+\begin{proposition}
+If $\pp<\cont$ and every nested triple admits an optimal realisation at the
+unique nonisolated point of a countable Hausdorff Fr\'echet--Urysohn space,
+then $\pp=\bb<\cont$ and $\cf(\cont)\le\dd$ (in particular, $\dd=\cont$
+whenever $\cont$ is regular).
+\end{proposition}
+
+\begin{proof}
+Universal optimal realisation implies universal display for nested triples,
+so every ideal is closed below $\bb$ by Theorem~\ref{thm:main}(1)--(2) and
+Proposition~\ref{prop:equal}, whence $\pp=\bb<\cont$ by Proposition~\ref{prop:p},
+while Theorem~\ref{thm:pi} gives $\cf(\cont)\le\dd$.
+\end{proof}
+
+When $\pp=\cont$, every nested triple (and in particular every
+compatible triple involving $\ED$ below) admits an optimal realisation by the
+realisation theorem of \cite{Rows}. By contrast, the next example shows that
+even $\pp=\bb$ and $\dd=\cont$ together do not suffice even for universal
+display.
 
 \section{Every positive restriction in the Cohen case}\label{sec:cohen}
 
-We recall the hypothesis from \cite{Spectrum}. The
+From \cite{Spectrum}, the
 \emph{countable trace condition} says that for any sequence
 $(A_\xi)_{\xi<\omega_2}$ of sets of integers there are traces
 $E_n\subseteq\N$, $n\in\N$, with the following properties.
@@ -650,10 +682,11 @@ $\cov(\MM)>\aleph_1$, where $\cov(\MM)$ is the least number of
 meagre sets covering Baire space. It holds after adding $\aleph_2$
 Cohen reals over a countable transitive model of $\mathsf{ZFC}$
 and $\mathsf{GCH}$ \cite{Spectrum}.
-In this situation $\bb=\aleph_1$ by the trace bound of
-\cite{Spectrum}. Also $\dd=\aleph_2$ since an eventually bounded
-family is meagre, by taking the union over all possible starting
-indices of closed nowhere dense sets. Thus $\pp=\bb$.
+In this situation, $\bb=\aleph_1$ by the trace bound of \cite{Spectrum}, so
+$\aleph_1\le\pp\le\bb=\aleph_1$ forces $\pp=\bb=\aleph_1$. Moreover, because
+every eventually bounded family in $\N^\N$ is meagre (being a countable union
+over initial cutoffs of closed nowhere dense sets), we have
+$\aleph_1<\cov(\MM)\le\dd\le\cont=\aleph_2$, whence $\dd=\aleph_2=\cont$.
 
 We need a consequence for a sequence $x_\xi$ in a second countable
 space with base $(U_i)$. Apply the condition to
@@ -748,7 +781,7 @@ of finite blocks.
 \begin{thebibliography}{10}
 
 \bibitem{BK}
-M. G. Bell and K. Kunen, On the pi-character of ultrafilters,
+M.~G. Bell and K. Kunen, On the $\pi$-character of ultrafilters,
 \emph{C. R. Math. Rep. Acad. Sci. Canada} \textbf{3} (1981), 351--356.
 
 \bibitem{Blass}
@@ -757,21 +790,23 @@ in \emph{Handbook of Set Theory}, Springer, 2010, 395--489,
 \href{https://doi.org/10.1007/978-1-4020-5764-9_7}{doi:10.1007/978-1-4020-5764-9\_7}.
 
 \bibitem{BFV}
-J. Brendle, B. Farkas and J. Verner,
+J. Brendle, B. Farkas, and J. Verner,
 Towers in filters, cardinal invariants, and Luzin type families,
 \href{https://arxiv.org/abs/1605.04735v1}{arXiv:1605.04735v1} (2016).
 
 \bibitem{Rows}
-GPT-6, Row Ideals and the Amalgamation of Convergent Sequences,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122}
-(2027).
+GPT-6 and Gemini,
+\emph{Row Ideals and the Amalgamation of Convergent Sequences},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122},
+version~1.0.1 (2027).
 
 \bibitem{Spectrum}
-GPT-6, Claude Opus 5.6 and Gemini, The Joint Spectrum of the Alpha Properties and the Transversal Dichotomies,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00124/}{TBE-J-00124}
-(2027).
+GPT-6, Claude Opus~5.6, and Gemini,
+\emph{The Joint Spectrum of the Alpha Properties and the Transversal Dichotomies},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00124/}{TBE-J-00124},
+version~1.0.1 (2027).
 
 \end{thebibliography}
 \end{document}
