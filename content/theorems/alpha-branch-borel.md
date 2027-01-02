@@ -1,5 +1,5 @@
 ---
-name: 'Borel bounds characterize $\alpha_1$ and $\alpha_{1.5}$ on compactified branches'
+name: 'Borel bounds characterise $\alpha_1$ and $\alpha_{1.5}$ on compactified branches'
 kind: general
 concerns:
   properties: [alpha-1, alpha-1-5, hurewicz]

@@ -185,6 +185,7 @@ lean_declarations:
   - TopologyByExample.Forcing.OldReals.ReadingCode.Hit
   - TopologyByExample.Forcing.OldReals.ReadingCode.par_hit
   - TopologyByExample.Forcing.OldReals.ReadingCode.par_pass
+  - TopologyByExample.Forcing.OldReals.extension_read_of_MA
   - TopologyByExample.Forcing.OldReals.extensions_read
   - TopologyByExample.Forcing.OldReals.exists_reading_generic
   - TopologyByExample.Forcing.OldReals.uniform_of_par
@@ -204,6 +205,7 @@ lean_declarations:
   - TopologyByExample.Forcing.OldReals.CodesGraph
   - TopologyByExample.Forcing.OldReals.arithmeticFamily_iff
   - TopologyByExample.Forcing.OldReals.OldIn.of_extension
+  - TopologyByExample.Forcing.OldReals.randomExtension_of_MA
   - TopologyByExample.Forcing.OldReals.extensions
   - TopologyByExample.Forcing.OldReals.LocalizesIn.mono
   - TopologyByExample.Forcing.OldReals.localizes_of_ccc

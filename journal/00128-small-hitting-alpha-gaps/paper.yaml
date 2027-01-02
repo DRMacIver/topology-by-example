@@ -232,6 +232,7 @@ lean_declarations:
   - TopologyByExample.Forcing.Nonmeagre.OmegaSplittingIn.omegaHittingIn
   - TopologyByExample.Forcing.Nonmeagre.Tested.step
   - TopologyByExample.Forcing.Nonmeagre.exists_setTable
+  - TopologyByExample.Forcing.Nonmeagre.exists_extension
   - TopologyByExample.Forcing.Nonmeagre.exists_model
   - TopologyByExample.Forcing.Nonmeagre.splitIn_of_tests
   - TopologyByExample.Forcing.Nonmeagre.SplitIn.small

@@ -325,8 +325,10 @@ uv run --no-sync python notes/transversal-survey.py --verify --compare --signed 
 ~~~
 
 The first run uses 37,128 unordered positive pairs. Here are the
-counts with 273 counted properties, 40,702 ZFC clauses and 4,623
-named space records. Each column partitions the pairs.
+counts at commit `0d4b05419f`, with 273 counted properties, 40,702
+ZFC clauses and 4,623 named space records. Later additions to the
+theory or the examples can change them. Each column partitions the
+pairs.
 
 | Outcome for a positive pair | Full | Partial |
 | --- | ---: | ---: |

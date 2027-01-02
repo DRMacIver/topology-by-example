@@ -57,12 +57,15 @@ theorem splitIn_of_tests {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
   exact ⟨K, hK, hKI, hinj, omegaSplittingIn_of_early hG ht (B.index_lt hα)
     (chIn_stage hCH B hα (res_gen hG _)) hs hk⟩
 
-/-- In the iteration of the poset of strings the small subfamily principles separate,
-and both the bounding number and the covering number for category are ℵ₂. -/
-theorem exists_model : ∃ N : CTM.{u}, SplitIn N.carrier ∧
-    ¬ SmallHittingSubfamiliesIn N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
-    ¬ BoundingNumberEqAleph1In N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier := by
-  obtain ⟨M, hCH⟩ := exists_ctm_ch_constructible.{u}
+/-- Over any model of CH, in the iteration of the poset of strings the small subfamily
+principles separate, and both the bounding number and the covering number for category
+are ℵ₂. -/
+theorem exists_extension (M : CTM.{u}) (hCH : CHIn M.carrier) :
+    ∃ (P : ForcingPoset M.carrier) (G : Set ZFSet.{u}) (hG : IsGeneric P G),
+      let N := M.extend P hG
+      SplitIn N.carrier ∧ ¬ SmallHittingSubfamiliesIn N.carrier ∧
+        ContinuumEqAleph2In N.carrier ∧ ¬ BoundingNumberEqAleph1In N.carrier ∧
+        ¬ MeagreCoveringEqAleph1In N.carrier := by
   obtain ⟨b, hb, hbf, hbook⟩ := summablePoset.exists_book M hCH
   let B : Book M := ⟨b, hb, hbf⟩
   let P := B.poset B.index_top
@@ -87,7 +90,17 @@ theorem exists_model : ∃ N : CTM.{u}, SplitIn N.carrier ∧
     rw [show aleph2In N.carrier = aleph2In M.carrier from ccc_aleph2In_eq M P hccc hG]
     exact ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
       (hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hasInjectionIn_fsDomain_aleph2 hG
-  exact ⟨N, splitIn_of_tests (B := B) hG hCH ht, hE.not_smallHittingSubfamiliesIn, hc, hB, hC⟩
+  exact ⟨P, G, hG, splitIn_of_tests (B := B) hG hCH ht, hE.not_smallHittingSubfamiliesIn,
+    hc, hB, hC⟩
+
+/-- Some model separates the small subfamily principles, with both the bounding number
+and the covering number for category equal to ℵ₂. -/
+theorem exists_model : ∃ N : CTM.{u}, SplitIn N.carrier ∧
+    ¬ SmallHittingSubfamiliesIn N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
+    ¬ BoundingNumberEqAleph1In N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier := by
+  obtain ⟨M, hCH⟩ := exists_ctm_ch_constructible.{u}
+  obtain ⟨P, G, hG, h⟩ := exists_extension M hCH
+  exact ⟨M.extend P hG, h⟩
 
 assert_standard_axioms exists_model
 

@@ -51,15 +51,15 @@ Indeed, if every thinning admits a converging set meeting every
 thinned row, one converging set contains all but finitely many
 points of each original row, even for overlapping rows.
 
+The [compactified branches of a generalised tower](../theorems/alpha-interval-full.md)
+fail the dichotomy. The failure occurs at infinity on rows of finite binary words.
+
 ## Infinite products
 
 Under [jointly consistent assumptions](../theorems/transversal-directed-model.md),
 both dichotomies can fail on a
 [product of $\aleph_1$ countable strongly Fréchet–Urysohn spaces](../theorems/transversal-directed-product.md)
 with $\alpha_3$ and the unrestricted full dichotomy. In the same model
-there is a countable space whose
-[first failure of both dichotomies is at $\aleph_1$](../theorems/transversal-directed-example.md),
+there is a countable space whose powers
+[first fail both dichotomies at exponent $\aleph_1$](../theorems/transversal-directed-example.md),
 strictly below the bounding number.
-
-[Compactified branches of a generalised tower](../theorems/alpha-interval-full.md)
-give another failure, witnessed by the array of finite words.

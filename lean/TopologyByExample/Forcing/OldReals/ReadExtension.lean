@@ -51,8 +51,28 @@ theorem exists_reading_generic (M : CTM.{u}) :
   rw [hev]
   exact zfNat_mem_natSet.symm.trans ((hr i).trans (hread i))
 
-/-- Over a ground model with Martin's axiom at `ℵ₁` and continuum `ℵ₂`,
+/-- Over any ground model with Martin's axiom at `ℵ₁` and continuum `ℵ₂`,
 adding `ℵ₁` random reals gives the reading, localisation and cardinal
+properties simultaneously, for a suitable generic filter. -/
+theorem extension_read_of_MA (M : CTM.{0}) (hc : ContinuumEqAleph2In M.carrier)
+    (hm : MartinAxiomAleph1In M.carrier) :
+    let P := randomPoset M.carrier (aleph1In M.carrier) aleph1In_mem omega_subset_aleph1In
+    ∃ G, ∃ hG : IsGeneric P G,
+      let N := M.extend P hG
+      IsDominatingIn N.carrier (omegaFunsIn M.carrier) ∧
+      (∀ A ∈ N.carrier, A ⊆ omegaFunsIn M.carrier →
+        HasInjectionIn N.carrier A (aleph1In N.carrier) →
+        ∃ T ∈ M.carrier, LocalizesIn N.carrier A T) ∧
+      ContinuumEqAleph2In N.carrier ∧ ¬BoundingNumberEqAleph1In N.carrier ∧
+        NullUniformityEqAleph1In N.carrier ∧ SplittingNumberEqAleph1In N.carrier ∧
+        Reads (reals M.carrier) (reals N.carrier) := by
+  intro P
+  obtain ⟨G, hG, hr⟩ := exists_reading_generic M
+  obtain ⟨hd, hl, hc, hb, hS⟩ := randomExtension_of_MA M hc hm hG
+  exact ⟨G, hG, hd, hl, hc, hb, hS.nullUniformityEqAleph1In,
+    existsSierpinskiSetIn_implies_splittingNumberEqAleph1In hS, hr⟩
+
+/-- Some pair of models has the reading, localisation and cardinal
 properties simultaneously. -/
 theorem extensions_read :
     ∃ M N : CTM.{0}, M.carrier ⊆ N.carrier ∧
@@ -64,23 +84,7 @@ theorem extensions_read :
         NullUniformityEqAleph1In N.carrier ∧ SplittingNumberEqAleph1In N.carrier ∧
         Reads (reals M.carrier) (reals N.carrier) := by
   obtain ⟨M, -, hc, -, -, -, -, -, -, -, -, -, -, hm⟩ := exists_ctm_ma_aleph1_profile.{0}
-  have hk := aleph1In_mem (M := M.carrier)
-  have hω := omega_subset_aleph1In (M := M.carrier)
-  let P := randomPoset M.carrier (aleph1In M.carrier) hk hω
-  obtain ⟨G, hG, hr⟩ := exists_reading_generic M
-  have hs : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension P hG.one_mem
-  have hd := hasInjectionIn_infinite_ord_prod_omega hk isOrdinal_aleph1In hω
-  have hi : HasInjectionIn M.carrier (aleph1In M.carrier) (aleph2In M.carrier) :=
-    hasInjectionIn_of_subset hk (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In)
-  have hS := randomPoset_existsSierpinskiSetIn M hk hω (fun _ h ↦ h) hd hG
-  refine ⟨M, M.extend P hG, hs, ⟨?_, randomPoset_omega_omega_bounding M hk hω hG⟩,
-    localizes_of_ccc M hm P (randomPoset_hasCCC hk hω) hG,
-    randomPoset_continuum_of_le_aleph2 M hc hi hG,
-    mt (randomPoset_boundingNumberEqAleph1In_iff M hk hω hG).mp
-      (martinAxiomAleph1In_implies_not_boundingNumberEqAleph1In hm),
-    hS.nullUniformityEqAleph1In, existsSierpinskiSetIn_implies_splittingNumberEqAleph1In hS, hr⟩
-  intro f hf
-  obtain ⟨h, he⟩ := mem_omegaFunsIn.mp hf
-  exact mem_omegaFunsIn.mpr ⟨hs h, he⟩
+  obtain ⟨G, hG, h⟩ := extension_read_of_MA M hc hm
+  exact ⟨M, M.extend _ hG, subset_genericExtension _ hG.one_mem, h⟩
 
 end TopologyByExample.Forcing.OldReals

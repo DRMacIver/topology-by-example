@@ -1,5 +1,5 @@
 ---
-name: 'Single $\gamma$-selection characterized by $\alpha_2$ on closed membership tests'
+name: 'Single $\gamma$-selection characterised by $\alpha_2$ on closed membership tests'
 kind: general
 concerns:
   properties: [alpha-2, alpha-4, countable]

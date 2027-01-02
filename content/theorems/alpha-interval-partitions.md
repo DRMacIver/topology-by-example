@@ -1,6 +1,7 @@
 ---
 name: 'A cofinite scale at $\mathfrak b=\aleph_1$ gives common intervals for strict exceedances'
 kind: general
+axioms: [bounding-number-aleph-one]
 status: lean
 lean: TopologyByExample.Alpha.RowGraphs.CofiniteScale.exceedance
 references:

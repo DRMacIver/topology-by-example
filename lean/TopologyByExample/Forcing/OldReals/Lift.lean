@@ -51,6 +51,37 @@ theorem localizes_of_ccc (M : CTM.{u}) (hm : MartinAxiomAleph1In M.carrier)
   obtain ⟨T, ht, hl⟩ := localizes_of_MA hm hC hc hj
   exact ⟨T, ht, hl.mono (subset_genericExtension P hG.one_mem) haC⟩
 
+/-- Over any model of Martin's axiom at ℵ₁ with continuum ℵ₂, every
+generic extension by ℵ₁ random reals is dominated by the old functions,
+which admit old slaloms, and has the stated cardinal values. -/
+theorem randomExtension_of_MA (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
+    (hm : MartinAxiomAleph1In M.carrier) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (randomPoset M.carrier (aleph1In M.carrier) aleph1In_mem
+      omega_subset_aleph1In) G) :
+    let N := M.extend _ hG
+    IsDominatingIn N.carrier (omegaFunsIn M.carrier) ∧
+      (∀ A ∈ N.carrier, A ⊆ omegaFunsIn M.carrier →
+        HasInjectionIn N.carrier A (aleph1In N.carrier) →
+        ∃ T ∈ M.carrier, LocalizesIn N.carrier A T) ∧
+      ContinuumEqAleph2In N.carrier ∧ ¬BoundingNumberEqAleph1In N.carrier ∧
+        ExistsSierpinskiSetIn N.carrier := by
+  have hk := aleph1In_mem (M := M.carrier)
+  have hω := omega_subset_aleph1In (M := M.carrier)
+  let P := randomPoset M.carrier (aleph1In M.carrier) hk hω
+  have hs : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension P hG.one_mem
+  have hd := hasInjectionIn_infinite_ord_prod_omega hk isOrdinal_aleph1In hω
+  have hi : HasInjectionIn M.carrier (aleph1In M.carrier) (aleph2In M.carrier) :=
+    hasInjectionIn_of_subset hk (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In)
+  refine ⟨⟨?_, randomPoset_omega_omega_bounding M hk hω hG⟩,
+    localizes_of_ccc M hm P (randomPoset_hasCCC hk hω) hG,
+    randomPoset_continuum_of_le_aleph2 M hc hi hG,
+    mt (randomPoset_boundingNumberEqAleph1In_iff M hk hω hG).mp
+      (martinAxiomAleph1In_implies_not_boundingNumberEqAleph1In hm),
+    randomPoset_existsSierpinskiSetIn M hk hω (fun _ h ↦ h) hd hG⟩
+  intro f hf
+  obtain ⟨h, he⟩ := mem_omegaFunsIn.mp hf
+  exact mem_omegaFunsIn.mpr ⟨hs h, he⟩
+
 /-- Add ℵ₁ random reals to a model of Martin's axiom at ℵ₁ with continuum
 ℵ₂. The old functions dominate and admit old slaloms in the extension. -/
 theorem extensions :
@@ -62,22 +93,10 @@ theorem extensions :
       ContinuumEqAleph2In N.carrier ∧ ¬BoundingNumberEqAleph1In N.carrier ∧
         NullUniformityEqAleph1In N.carrier := by
   obtain ⟨M, -, hc, -, -, -, -, -, -, -, -, -, -, hm⟩ := exists_ctm_ma_aleph1_profile.{u}
-  have hk := aleph1In_mem (M := M.carrier)
-  have hω := omega_subset_aleph1In (M := M.carrier)
-  let P := randomPoset M.carrier (aleph1In M.carrier) hk hω
+  let P := randomPoset M.carrier (aleph1In M.carrier) aleph1In_mem omega_subset_aleph1In
   obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
-  have hs : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension P hG.one_mem
-  have hd := hasInjectionIn_infinite_ord_prod_omega hk isOrdinal_aleph1In hω
-  have hi : HasInjectionIn M.carrier (aleph1In M.carrier) (aleph2In M.carrier) :=
-    hasInjectionIn_of_subset hk (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In)
-  refine ⟨M, M.extend P hG, hs, ⟨?_, randomPoset_omega_omega_bounding M hk hω hG⟩,
-    localizes_of_ccc M hm P (randomPoset_hasCCC hk hω) hG,
-    randomPoset_continuum_of_le_aleph2 M hc hi hG,
-    mt (randomPoset_boundingNumberEqAleph1In_iff M hk hω hG).mp
-      (martinAxiomAleph1In_implies_not_boundingNumberEqAleph1In hm),
-    (randomPoset_existsSierpinskiSetIn M hk hω (fun _ h ↦ h) hd hG).nullUniformityEqAleph1In⟩
-  intro f hf
-  obtain ⟨h, he⟩ := mem_omegaFunsIn.mp hf
-  exact mem_omegaFunsIn.mpr ⟨hs h, he⟩
+  obtain ⟨hd, hl, hc, hb, hS⟩ := randomExtension_of_MA M hc hm hG
+  exact ⟨M, M.extend P hG, subset_genericExtension P hG.one_mem, hd, hl, hc, hb,
+    hS.nullUniformityEqAleph1In⟩
 
 end TopologyByExample.Forcing.OldReals

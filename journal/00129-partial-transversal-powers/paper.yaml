@@ -299,7 +299,7 @@ abstract: >-
   use countable networks and finite deletions controlled by compact
   sets of labels.
 novelty_note: >-
-  This extends the product questions for the alpha properties considered by Nogura and Nyikos to the transversal tests of TBE-J-00123. The proofs use bounding scales and binary trees of closed sets. Searches on powers, convergence, Fréchet–Urysohn spaces and amalgamation of sequences found no previous examples prescribing these first failures for the partial dichotomy.
+  This extends the product questions for the alpha properties considered by Nogura and Nyikos to the transversal tests of TBE-J-00123. The proofs use bounding scales and binary trees of closed sets. We found no previous examples prescribing these first failures for the partial dichotomy.
 versions:
   - version: "1.0.0"
     date: "2027-01-02"

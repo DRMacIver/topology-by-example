@@ -1,6 +1,7 @@
 ---
 name: 'At $\mathfrak b=\aleph_1$ every $\aleph_1$-generalised tower is a cofinite scale'
 kind: general
+axioms: [bounding-number-aleph-one]
 status: lean
 lean: TopologyByExample.Alpha.GeneralizedTower.cofiniteScale
 references:

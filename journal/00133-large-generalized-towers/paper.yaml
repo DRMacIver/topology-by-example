@@ -82,6 +82,9 @@ lean_declarations:
   - TopologyByExample.Alpha.GeneralizedTower.cardinal_codes
   - TopologyByExample.Alpha.GeneralizedTower.gerlitsNagy
   - TopologyByExample.Alpha.GeneralizedTower.lambda_codes
+  - TopologyByExample.Alpha.GeneralizedTower.exists_code_mem_of_isGδ
+  - TopologyByExample.Alpha.GeneralizedTower.not_isGδ_finiteSupport
+  - TopologyByExample.Alpha.GeneralizedTower.not_lambdaPrime_codes
   - TopologyByExample.Alpha.GeneralizedTower.eventual_selection
   - TopologyByExample.Alpha.GeneralizedTower.diagonal
   - TopologyByExample.Alpha.GeneralizedTower.not_selection_codes
@@ -151,7 +154,7 @@ abstract: >-
   Under the other every family satisfying the two interval requirements
   has size at most $\aleph_1$.
 novelty_note: >-
-  Haberl, Szewczak and Zdomskyy asked Problem 4.1 in their paper on the Miller model. We use the cofinite scales of Szewczak and Tsaban and the generalised towers of Szewczak and Włudecka. Searches on these objects, concentrated sets, meagre unboundedness, λ-sets and branch spaces located the results on covering properties and pseudonormality cited in the paper. We found no earlier affirmative consistency answer to Problem 4.1 or comparison of the two families of compactifications at these fixed cardinal values.
+  Haberl, Szewczak and Zdomskyy asked Problem 4.1 in their paper on the Miller model. We use the cofinite scales of Szewczak and Tsaban and the generalised towers of Szewczak and Włudecka. Earlier results on covering properties and on pseudonormality of branch spaces are cited in the paper. We found no earlier affirmative consistency answer to Problem 4.1 or comparison of the two families of compactifications at these fixed cardinal values.
 versions:
   - version: "1.0.0"
     date: "2027-01-01"

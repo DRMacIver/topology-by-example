@@ -70,3 +70,7 @@ the [full](../../theorems/transversal-line-full.md) and
 [partial](../../theorems/transversal-line-partial.md) transversal
 dichotomies. A failure of either at $x$ supplies an infinite set
 converging to $x$, by taking the first row of a witnessing family.
+
+The [line of limits of a labelled family](../../spaces/labelled-limit-line/index.md)
+is the line $L_0$ for the
+[space of a labelled almost-disjoint family](../../spaces/labelled-almost-disjoint-space/index.md).

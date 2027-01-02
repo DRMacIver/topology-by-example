@@ -288,7 +288,7 @@ abstract: >-
   as the first entry. The hypotheses give identical values throughout
   Cichoń's diagram, but opposite answers to whether every $\alpha_{1.5}$ space is $\alpha_1$.
 novelty_note: >-
-  The question is TBE-OP-11786, posed in TBE-J-00122. The construction uses Ketonen’s P-point theorem, finite forcing conditions and the description of convergence by double orthogonals. Brendle, Farkas and Verner study the finite block ideal used for comparison. Searches on Fréchet–Urysohn spaces, ultrafilters and ideal representations found no previous resolution below the continuum or comparison of the two spectra with the whole diagram fixed.
+  The question is TBE-OP-11786, posed in TBE-J-00122. The construction uses Ketonen’s P-point theorem, finite forcing conditions and the description of convergence by double orthogonals. Brendle, Farkas and Verner study the finite block ideal used for comparison. We found no previous resolution below the continuum or comparison of the two spectra with the whole diagram fixed.
 versions:
   - version: "1.0.0"
     date: "2027-01-01"

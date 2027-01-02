@@ -6,7 +6,7 @@ concerns:
 references:
   - source: guzman-2018-mad-families
     locator: '§5.2, pp. 74–76, proof of Theorem 168, especially Claim 169'
-    note: 'Uses distinct binary sequences, shorter prefixes and first disagreements in a construction of a +-Ramsey family. We adapt these ideas to thinning rows.'
+    note: 'Uses distinct binary sequences, shorter prefixes and first disagreements in a construction of a +-Ramsey family. These ideas are adapted here to thinning rows.'
 status: lean
 lean: TopologyByExample.Alpha.Transversal.Coded.avoid
 ---

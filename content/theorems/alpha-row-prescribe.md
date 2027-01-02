@@ -12,15 +12,13 @@ Let $\mathcal I,\mathcal N$ each contain at most
 [$\mathfrak b$](bounding-dominating-splitting-numbers.md)
 subsets of $\mathbb N$. The following are equivalent.
 
-1. Some [converging array](alpha-triple-tails.md) has cofinite row
-   ideal $B$ containing every member of $\mathcal I$ and no member
-   of $\mathcal N$.
+1. At the unique nonisolated point of some countable Hausdorff
+   [almost discrete](../properties/almost-discrete.md)
+   [Fréchet–Urysohn](../properties/frechet-urysohn.md) space, a
+   disjoint [converging array](alpha-triple-tails.md) with both later
+   [row ideals](alpha-triple-tests.md) full has cofinite row ideal $B$
+   containing every member of $\mathcal I$ and no member of $\mathcal N$.
 2. $\mathcal N$ misses the [hull](alpha-hitting-hull.md) of $\mathcal I$.
-
-One can require the array to have disjoint rows, both later ideals
-full, and its limit to be the unique nonisolated point of a
-countable Hausdorff [Fréchet–Urysohn](../properties/frechet-urysohn.md)
-space.
 
 ## Proof
 
@@ -59,3 +57,7 @@ $$
 The same final bound works eventually for every $\xi$, a
 contradiction. Finally [shrink the first ideal](alpha-triple-adjustment.md)
 of the all-full triple to this bounded restriction ideal. $\blacksquare$
+
+The necessity argument applies to every converging array in any space.
+Thus condition 2 also holds exactly when some converging array, possibly
+with overlapping rows, has such a cofinite row ideal. $\blacksquare$

@@ -53,7 +53,8 @@ one nonisolated point.
 
 If every nonempty countable subspace is Fréchet–Urysohn and has analytic
 topology, then [both dichotomies hold](../theorems/transversal-analytic-frechet-subspaces.md).
-If the first alternative of the partial dichotomy fails, one can
+Under the same hypothesis, whenever the first alternative of the partial
+dichotomy fails for a family of rows, one can
 [witness the second by deleting finitely many points per row](../theorems/transversal-thinning-on-supports.md).
 
 ## Infinite powers

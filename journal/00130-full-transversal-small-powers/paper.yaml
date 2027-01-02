@@ -232,6 +232,7 @@ lean_declarations:
   - TopologyByExample.Forcing.OldReals.CodesGraph
   - TopologyByExample.Forcing.OldReals.arithmeticFamily_iff
   - TopologyByExample.Forcing.OldReals.OldIn.of_extension
+  - TopologyByExample.Forcing.OldReals.randomExtension_of_MA
   - TopologyByExample.Forcing.OldReals.extensions
   - TopologyByExample.Forcing.OldReals.LocalizesIn.mono
   - TopologyByExample.Forcing.OldReals.localizes_of_ccc

@@ -185,7 +185,7 @@ abstract: >-
   obstructions to this conclusion at smaller bounding number, including
   one for a tall $F_\sigma$ ideal in the Cohen model.
 novelty_note: >-
-  The realisation problem comes from TBE-J-00122. We relate it to eventual boundedness, the local π-bases studied by Bell and Kunen and the ideal invariants studied by Brendle, Farkas and Verner. Searches on Fréchet ideals, restrictions of unbounded families, weak Q-ideals and ultrafilter bases found no prior simultaneous description of the three row ideals, or the closure criterion under equality of the bounding number and the continuum.
+  The realisation problem comes from TBE-J-00122. We relate it to eventual boundedness, the local π-bases studied by Bell and Kunen and the ideal invariants studied by Brendle, Farkas and Verner. We found no prior simultaneous description of the three row ideals, or the closure criterion under equality of the bounding number and the continuum.
 versions:
   - version: "1.0.0"
     date: "2027-01-01"

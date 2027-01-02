@@ -31,7 +31,7 @@ $$
  f:A\times\omega\longrightarrow B\cup\{\varnothing\}.
 $$
 
-*Bound the possible values.* Recall that a forcing name is a
+*Bound the possible values.* A forcing name is a
 set of pairs of earlier names and conditions, built by recursion
 on ordinals. Its value at $G$ consists of the values of the names
 paired with members of $G$. The forcing theorem says that a

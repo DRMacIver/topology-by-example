@@ -16,8 +16,8 @@ and $K(\mathcal A)$ its one-point compactification.
 The puncture $\Psi(\mathcal A)$ is
 [pseudonormal](../properties/pseudonormal.md) if and only if the
 following holds. For each sequence of distinct $a_n\in\mathcal A$,
-choose $g:\mathbb N\to\mathbb N$ with $g(n)\ge n$ so that for every
-neighbourhood $U$ of infinity, eventually
+there is $g:\mathbb N\to\mathbb N$ with $g(n)\ge n$ such that for every
+neighbourhood $U$ of infinity and all sufficiently large $n$,
 $$
  \{k\in a_n:k>g(n)\}\subseteq U.
 $$

@@ -1,6 +1,7 @@
 ---
 name: 'One increasing function exceeds the bounds on $\aleph_2$ lists infinitely often'
 kind: general
+axioms: [bounding-number-aleph-one]
 status: lean
 lean: TopologyByExample.Forcing.RowBounds.Lists.escapes
 ---

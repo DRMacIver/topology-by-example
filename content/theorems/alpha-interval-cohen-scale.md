@@ -1,6 +1,7 @@
 ---
 name: 'The Cohen trace hypothesis excludes cofinite scales of size continuum'
 kind: general
+axioms: [cohen-row-traces]
 status: lean
 lean: TopologyByExample.Alpha.RowGraphs.no_large_scale
 ---

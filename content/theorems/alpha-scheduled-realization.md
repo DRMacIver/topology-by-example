@@ -56,5 +56,6 @@ Universal optimal realisation suffices to
 to [prescribe the exact compatible $\alpha$-properties](alpha-scheduled-criterion.md)
 and to [separate $\alpha_{1.5}$ from $\alpha_1$](alpha-scheduled-first-gap.md).
 
-The [consistency of the row bounds hypothesis](alpha-bounds-consistent.md)
-therefore answers TBE-OP-11786 affirmatively.
+By the [consistency of the row bounds hypothesis](alpha-bounds-consistent.md),
+universal optimal realisation is therefore consistent with
+$\mathfrak p<\mathfrak c$.
