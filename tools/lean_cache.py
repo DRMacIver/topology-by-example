@@ -1,7 +1,9 @@
-"""Share warm Lean builds between git worktrees of this repository.
+"""Share warm Lean builds between git worktrees or seed from GitHub Releases.
 
 Examples (from the repository root):
   uv run tools/lean_cache.py seed [--from PATH] [--dry-run]
+  uv run tools/lean_cache.py seed [--from-release [TAG]] [--for MODULE_OR_PATH ...]
+  uv run tools/lean_cache.py seed [--subsystems core,forcing] [--dry-run]
   uv run tools/lean_cache.py build [lake build arguments...]
   uv run tools/lean_cache.py build --no-publish TopologyByExample.Wip.Example
   uv run tools/lean_cache.py status
@@ -9,7 +11,9 @@ Examples (from the repository root):
 
 `seed` gives a worktree without `lean/.lake` a copy-on-write clone of the `lean/.lake` of the
 closest compatible checkout (same toolchain, manifest and Mathlib snapshot, fewest differing
-files under `lean/`), then runs `lake exe cache get`, which should find nothing to do.
+files under `lean/`), then runs `lake exe cache get`, which should find nothing to do. When
+no local donor checkout exists (such as in a cloud sandbox), on Linux x86_64 it falls back to
+downloading prebuilt subsystem archives and toolchain/dependencies from GitHub Releases.
 
 Cloning uses `cp -c -R` on macOS (APFS) and `cp --reflink=auto -R` on Linux (a plain copy on
 filesystems without reflinks). Elsewhere, or if the clone fails, it falls back to a plain copy in
@@ -39,6 +43,11 @@ import shutil
 import subprocess
 import sys
 import tomllib
+
+_TOOLS_DIR = str(Path(__file__).resolve().parent)
+if _TOOLS_DIR not in sys.path:
+    sys.path.insert(0, _TOOLS_DIR)
+import lean_release  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean"
@@ -206,25 +215,91 @@ def clone_cache(source: Path, target: Path, *, plain: bool, dry_run: bool) -> No
         raise
 
 
+def _env_with_elan(base: dict[str, str] | None = None) -> dict[str, str]:
+    env = dict(os.environ if base is None else base)
+    if shutil.which("lake", path=env.get("PATH")) is None:
+        elan_bin = lean_release._elan_home() / "bin"
+        if (elan_bin / "lake").is_file():
+            env["PATH"] = f"{elan_bin}{os.pathsep}{env.get('PATH', '')}"
+    return env
+
+
 def seed(args: argparse.Namespace) -> int:
+    source = getattr(args, "source", None)
+    from_release = getattr(args, "from_release", None)
+    no_release = getattr(args, "no_release", False)
+    subsystems = getattr(args, "subsystems", None)
+    for_targets = getattr(args, "for_targets", None)
+    repo = getattr(args, "repo", None)
+    force = getattr(args, "force", False)
+    copy_mode = getattr(args, "copy_mode", "auto")
+    dry_run = getattr(args, "dry_run", False)
+
+    if source and (from_release is not None or subsystems or for_targets):
+        warn("--from cannot be combined with --from-release, --subsystems, or --for")
+        return 2
+    if no_release and from_release is not None:
+        warn("--no-release cannot be combined with --from-release")
+        return 2
+    if subsystems and for_targets:
+        warn("--subsystems and --for cannot be used together")
+        return 2
+
+    release_tag = None if from_release in (None, "__auto__") else from_release
     target = LEAN / ".lake"
-    if target.exists() or target.is_symlink():
+    exists = target.exists() or target.is_symlink()
+
+    if from_release is not None or (exists and (subsystems or for_targets) and not no_release):
+        try:
+            return lean_release.seed_from_release(
+                LEAN,
+                repo=repo,
+                release_tag=release_tag,
+                subsystems=subsystems,
+                for_targets=for_targets,
+                dry_run=dry_run,
+                force=force,
+            )
+        except (RuntimeError, FileNotFoundError, ValueError) as error:
+            warn(str(error))
+            return 1
+
+    if exists:
         warn(f"{target} already exists; seed only fills a worktree without one")
         return 1
-    if args.source:
-        source = Path(args.source).expanduser().resolve()
-        donor = source if (source / ".lake").is_dir() else source / "lean"
+    if source:
+        source_path = Path(source).expanduser().resolve()
+        donor = source_path if (source_path / ".lake").is_dir() else source_path / "lean"
         if not compatible(LEAN, donor):
             warn(f"{donor} has no .lake/build and .lake/packages, or a different "
                  "toolchain, manifest or vendored Mathlib build")
             return 1
         print(f"donor: {donor.parent if donor.name == 'lean' else donor} (given)")
     else:
-        ranked = candidates(LEAN)
+        try:
+            ranked = candidates(LEAN)
+        except subprocess.CalledProcessError:
+            ranked = []
         if not ranked:
-            warn("no checkout with a matching toolchain, manifest and build; "
-                 "run `(cd lean && lake exe cache get && lake build)` instead")
-            return 1
+            if no_release:
+                warn("no checkout with a matching toolchain, manifest and build; "
+                     "run `(cd lean && lake exe cache get && lake build)` instead")
+                return 1
+            print("lean_cache: no compatible local checkout found; seeding from GitHub Releases",
+                  flush=True)
+            try:
+                return lean_release.seed_from_release(
+                    LEAN,
+                    repo=repo,
+                    release_tag=None,
+                    subsystems=subsystems,
+                    for_targets=for_targets,
+                    dry_run=dry_run,
+                    force=force,
+                )
+            except (RuntimeError, FileNotFoundError, ValueError) as error:
+                warn(str(error))
+                return 1
         count, path = ranked[0]
         print(f"donor: {path} ({count} of our sources differ there or were never built there)")
         for other_count, other in ranked[1:6]:
@@ -234,12 +309,12 @@ def seed(args: argparse.Namespace) -> int:
     vendor = LEAN / VENDOR / ".lake"
     if (LEAN / VENDOR).is_dir() and not (vendor.exists() or vendor.is_symlink()):
         clone_cache(donor / VENDOR / ".lake", vendor,
-                    plain=args.copy_mode == "plain", dry_run=args.dry_run)
-    clone_cache(donor / ".lake", target, plain=args.copy_mode == "plain", dry_run=args.dry_run)
-    if args.dry_run:
+                    plain=copy_mode == "plain", dry_run=dry_run)
+    clone_cache(donor / ".lake", target, plain=copy_mode == "plain", dry_run=dry_run)
+    if dry_run:
         return 0
     if "mathlib" in manifest_packages(LEAN):  # Mathlib's prebuilt oleans; normally a no-op here
-        subprocess.run(["lake", "exe", "cache", "get"], cwd=LEAN, check=True)
+        subprocess.run(["lake", "exe", "cache", "get"], cwd=LEAN, env=_env_with_elan(), check=True)
     print("seeded lean/.lake; next: uv run tools/lean_cache.py build")
     return 0
 
@@ -307,7 +382,7 @@ def build(args: argparse.Namespace, lake_args: list[str]) -> int:
              "seed` or `(cd lean && lake exe cache get)` first")
         return 2
     cache = cache_dir()
-    env = dict(os.environ, LAKE_CACHE_DIR=str(cache), LAKE_RESTORE_ARTIFACTS="true")
+    env = _env_with_elan(dict(os.environ, LAKE_CACHE_DIR=str(cache), LAKE_RESTORE_ARTIFACTS="true"))
     # Unset means every package may read the cache and none may write to it.
     env.pop("LAKE_ARTIFACT_CACHE", None)
     if "mathlib" in manifest_packages(LEAN) and subprocess.run(
@@ -431,11 +506,25 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
-    seed_parser = commands.add_parser("seed", help="clone a warm lean/.lake from another checkout")
+    seed_parser = commands.add_parser(
+        "seed", help="clone a warm lean/.lake from another checkout or GitHub Releases")
     seed_parser.add_argument("--from", dest="source", metavar="PATH",
                              help="donor checkout (or its lean/ directory)")
+    seed_parser.add_argument("--from-release", nargs="?", const="__auto__", metavar="TAG",
+                             help="seed from a GitHub Release (latest matching tag if TAG omitted)")
+    seed_parser.add_argument("--no-release", action="store_true",
+                             help="fail instead of falling back to GitHub Releases")
+    seed_parser.add_argument("--subsystems", action="append", metavar="LIST",
+                             help="subsystems to restore from release: core, forcing, "
+                                  "open-problems, external-libs, or all (default: all)")
+    seed_parser.add_argument("--for", dest="for_targets", action="append", metavar="TARGET",
+                             help="resolve minimal release subsystems imported by module or path")
+    seed_parser.add_argument("--repo", metavar="OWNER/REPO",
+                             help="GitHub repository for release downloads (default: origin remote)")
+    seed_parser.add_argument("--force", action="store_true",
+                             help="re-extract subsystems or allow mismatched build prefix")
     seed_parser.add_argument("--dry-run", action="store_true",
-                             help="show the donor and the clone command only")
+                             help="show the donor or release selection only")
     seed_parser.add_argument("--copy-mode", choices=("auto", "plain"), default="auto",
                              help="auto: copy-on-write clone where available, else a plain copy; "
                                   "plain: always copy in Python (full size)")

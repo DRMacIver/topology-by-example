@@ -204,7 +204,8 @@ rust/                      Rust workspace (tbe-rows, tbe-rows-py): bitset row qu
 tools/                     standalone scripts (uv run tools/<script>.py)
 tests/                     pytest: synthetic fixtures and data-integrity checks
 .github/workflows/         CI: checks.yml (tests, checks, Lean build and lint), pages.yml (the site),
-                           bounds-snapshot.yml (automated exact-#SAT snapshots pushed to main)
+                           bounds-snapshot.yml (automated exact-#SAT snapshots pushed to main),
+                           lean-release.yml (prebuilt subsystem Lean cache releases)
 references/, work/         gitignored: reference copies; scratch work and agents' notebooks
 ```
 
@@ -233,7 +234,7 @@ uv run python -m topology_by_example.site build [--out DIR] [--strict]   # the s
 uv run tools/scoring.py check                          # validate bounds snapshots, bounties, and row awards
 uv run tools/check_solution_points.py --base <ref>     # awards, bonuses, and row awards pinned correctly against a base (CI on PRs)
 (cd lean && lake exe cache get && lake build --wfail)  # build the Lean library (never Mathlib from source)
-uv run tools/lean_cache.py seed                        # new worktree: clone a warm lean/.lake from the closest checkout
+uv run tools/lean_cache.py seed                        # new worktree or cloud VM: clone closest checkout or fetch GitHub Release cache
 uv run tools/lean_cache.py build [lake args]           # lake build --wfail sharing built modules between worktrees
 (cd lean && lake lint -- --no-build <Module> ...)      # environment linters, on changed modules only (full lints are blocked)
 ```

@@ -132,3 +132,49 @@ def test_cache_directory_precedence(monkeypatch, tmp_path):
     assert lean_cache.cache_dir() == Path("/tbe")
     monkeypatch.setenv("LAKE_CACHE_DIR", "/lake")
     assert lean_cache.cache_dir() == Path("/lake")
+
+
+def test_seed_falls_back_to_release_when_no_local_donor_exists(tmp_path, monkeypatch):
+    ours = make_lean(tmp_path / "ours", built=False)
+    (ours / ".lake").rmdir() if not list((ours / ".lake").iterdir()) else None
+    import shutil
+    shutil.rmtree(ours / ".lake")
+    monkeypatch.setattr(lean_cache, "LEAN", ours)
+    monkeypatch.setattr(lean_cache, "candidates", lambda _lean: [])
+
+    called: list[dict] = []
+
+    def fake_seed_from_release(lean_dir, **kwargs):
+        called.append({"lean_dir": lean_dir, **kwargs})
+        return 0
+
+    monkeypatch.setattr(lean_cache.lean_release, "seed_from_release", fake_seed_from_release)
+
+    assert lean_cache.seed(argparse.Namespace(no_release=True)) == 1
+    assert called == []
+
+    assert lean_cache.seed(argparse.Namespace(for_targets=["TopologyByExample.Wip.Foo"], dry_run=True)) == 0
+    assert called == [{
+        "lean_dir": ours,
+        "repo": None,
+        "release_tag": None,
+        "subsystems": None,
+        "for_targets": ["TopologyByExample.Wip.Foo"],
+        "dry_run": True,
+        "force": False,
+    }]
+
+    # Conflicting flags fail cleanly before touching disk or network.
+    assert lean_cache.seed(argparse.Namespace(source=tmp_path, from_release="__auto__")) == 2
+    assert lean_cache.seed(argparse.Namespace(subsystems=["core"], for_targets=["A"])) == 2
+
+
+def test_env_with_elan_prepends_elan_bin_when_lake_missing(tmp_path, monkeypatch):
+    elan_home = tmp_path / "elan"
+    (elan_home / "bin").mkdir(parents=True)
+    lake = elan_home / "bin/lake"
+    lake.write_text("#!/bin/sh\n", encoding="utf-8")
+    lake.chmod(0o755)
+    monkeypatch.setattr(lean_cache.lean_release, "_elan_home", lambda: elan_home)
+    env = lean_cache._env_with_elan({"PATH": "/usr/bin"})
+    assert env["PATH"].startswith(str(elan_home / "bin") + ":")
