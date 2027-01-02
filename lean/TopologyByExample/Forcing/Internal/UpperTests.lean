@@ -46,6 +46,7 @@ variable {P : ZFProperty.{u}}
 
 /-- A size bound which can be read in either model of a comparison. -/
 structure TestBound where
+  /-- The bound as computed in each model. -/
   val (M : Set ZFSet.{u}) [TransitiveZF M] : ZFSet.{u}
   mem {M : Set ZFSet.{u}} [TransitiveZF M] : val M ∈ M
   same {M N : Set ZFSet.{u}} [TransitiveZF M] [TransitiveZF N] {e : Agreement M N} :

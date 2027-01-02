@@ -33,7 +33,7 @@ namespace Interpretation
 variable {Q R : ZFProperty.{0}} {P S : Prop}
 
 /-- Choose a sentence once, before supplying any models. -/
-def of_sentence (h : HasSentenceZF Q) (hu : Q Set.univ ↔ P) : Interpretation Q P :=
+def ofSentence (h : HasSentenceZF Q) (hu : Q Set.univ ↔ P) : Interpretation Q P :=
   ⟨h.statement, hu⟩
 
 /-- Faithfulness of the chosen sentence. -/

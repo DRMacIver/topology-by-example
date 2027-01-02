@@ -36,6 +36,7 @@ abbrev ambient (M : Set ZFSet.{u}) [TransitiveModel M] : Space M :=
 
 /-- The transpose of the column matrix, bundled with its evaluation rule. -/
 structure Rows (M : Set ZFSet.{u}) [TransitiveModel M] (r : ZFSet.{u}) where
+  /-- The sequence of points of the product given by the rows. -/
   seq : (ambient M).Sequence
   reads : ∀ n ∈ ZFSet.omega, Reads r n (aleph1In M) (apply seq.graph n)
 

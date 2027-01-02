@@ -29,9 +29,13 @@ open TransitiveModel
 
 /-- A symmetric extension and a full extension with a common ground. -/
 structure Interval (M : CTM.{u}) where
+  /-- The symmetric extension, a model of ZF with dependent choice. -/
   middle : CTMOf.{u} DependentChoiceIn
+  /-- The full extension, a model of ZFC. -/
   upper : CTM.{u}
+  /-- The symmetric extension adds no short sequences of ground sets. -/
   lower : Agreement M.carrier middle.carrier
+  /-- The full extension adds no short sequences of sets in the symmetric extension. -/
   higher : Agreement middle.carrier upper.carrier
   no_choice : ¬ ChoiceIn middle.carrier
 

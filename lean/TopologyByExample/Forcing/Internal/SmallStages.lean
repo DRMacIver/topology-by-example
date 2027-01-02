@@ -97,7 +97,7 @@ theorem run (hd : D ∈ M) {R : ZFSet.{u} → ZFSet.{u} → Prop}
     obtain ⟨i, hi, hx⟩ := (mem_sUnion_ran hf).mp hx
     exact ((mem_powersetIn hd).mp (apply_mem_codomain hf hi)).2 hx
   obtain ⟨r, hr, h⟩ := exists_ord_seq_of_step aleph1In_mem isOrdinal_aleph1In hp h0 de pick
-  exact ⟨⟨Map.of_mem aleph1In_mem hp hr, hd, fun i hi ↦ (h i hi).1⟩, fun i hi ↦ (h i hi).2⟩
+  exact ⟨⟨Map.ofMem aleph1In_mem hp hr, hd, fun i hi ↦ (h i hi).1⟩, fun i hi ↦ (h i hi).2⟩
 
 end Stages
 

@@ -49,11 +49,14 @@ structure RowForcing (M : Set ZFSet.{u}) [TransitiveZF M] where
   J : ZFSet.{u}
   rows_mem : I ∈ M
   cols_mem : J ∈ M
+  /-- The bound on the domains of conditions. -/
   conditions : SizeBound M
+  /-- The bound on the sets of rows used as supports. -/
   supports : SizeBound M
   unused : ∀ ⦃a b⦄, a ∈ M → b ∈ M → supports.small a → conditions.small b →
     ∃ i ∈ I, i ∉ a ∧ i ∉ b
   wide : ¬ conditions.small J
+  /-- The partial functions with small domain, ordered by extension. -/
   poset : ForcingPoset M
   top : poset.one = ∅
   mem_iff : ∀ {p}, p ∈ poset.P ↔ p ∈ M ∧

@@ -70,7 +70,7 @@ def codRestrict (hs : ran f.graph ⊆ Y) : Map M I Y where
 variable [TransitiveZF M]
 
 /-- Produce the bundled function from an element of the internal function space. -/
-def of_mem {g : ZFSet.{u}} (hi : I ∈ M) (hx : X ∈ M) (h : g ∈ funsIn M I X) :
+def ofMem {g : ZFSet.{u}} (hi : I ∈ M) (hx : X ∈ M) (h : g ∈ funsIn M I X) :
     Map M I X :=
   ⟨g, ((mem_funsIn hi hx).mp h).1, ((mem_funsIn hi hx).mp h).2⟩
 
