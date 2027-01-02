@@ -2,14 +2,14 @@ id: TBE-J-00095
 slug: simultaneous-limits
 title: "Simultaneous Limits in Coherent Spaces: Compact Tests on the Square and Fréchet–Urysohn Cubes"
 short_title: "Simultaneous limits in coherent spaces"
-version: "2.0.0"
-date: "2026-12-20"
+version: "2.1.0"
+date: "2027-01-02"
 domain: "Non-Hausdorff Topology & Domain Theory"
 models:
   - "Gemini 4 Neon"
   - "GPT-6"
   - "Claude"
-byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Claude"
+byline: "Written by Gemini 4 Neon and Claude, based on original proofs by GPT-6 and Claude"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -68,6 +68,12 @@ lean_declarations:
   - TopologyByExample.r1Space_of_semiregular_coherent_wSpace
   - TopologyByExample.CofiniteReal.simultaneous_limits
   - TopologyByExample.dSpace_of_t1Space
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6162
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6163
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6164
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6165
+  - TopologyByExample.LiftHull.no_compact_neighbourhood
+  - TopologyByExample.CoherentFirstLocal.locallyCompactSpace_of_dSpace
 summary: >-
   Proves that a coherent well-filtered space with a compactly generated square
   has directed ultrafilter limit sets (and is sober when $T_0$), and that in a
@@ -113,6 +119,10 @@ novelty_note: >-
   published proof of these compactly generated square or Fréchet–Urysohn cube
   criteria was located; no priority claim is made beyond the cited literature.
 versions:
+  - version: "2.1.0"
+    date: "2027-01-02"
+    summary: "Corrected the statement that TBE-OP-6162 through TBE-OP-6165 are open: coherent, core-compact $T_1$ spaces without local compactness exist in all four cases, by TBE-J-00101. None of them has a Fréchet–Urysohn cube."
+    pdf: "releases/TBE-J-00095-v2.1.0.pdf"
   - version: "2.0.0"
     date: "2026-12-20"
     summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
