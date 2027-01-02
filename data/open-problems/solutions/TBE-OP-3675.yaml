@@ -11,5 +11,9 @@ forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
 points: 30
 notes: >-
   CH rules out the required condition 𝔱 = ℵ₂ since 𝔱 ≤ 𝔠. This proves consistency of
-  the negation. It remains to establish consistency of the full conjunction, including
-  this cardinal requirement.
+  the negation. The positive consistency direction was proved in the literature by
+  Mariusz Rabus, Tight gaps in P(ω), Topology Proceedings 19 (1994), 227–235,
+  Theorems 2 and 3(a), p. 234: a model of MA with t = c = ℵ₂ and the required
+  property. See issue #3092 (Boaz Tsaban) and Elliott Pearl, 2004, Problem 292.
+  This positive result is not yet formalized in Lean; this award records only the
+  CH-based negative consistency direction.

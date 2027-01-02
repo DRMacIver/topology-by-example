@@ -132,7 +132,7 @@ class TransitiveModel (M : Set ZFSet.{u}) : Prop where
                 (∀ p ∈ params, p ∈ M) → ∀ a ∈ M,
                 ∃ b ∈ M, ∀ x, x ∈ b ↔ x ∈ a ∧ Realize M φ (x :: params)
   -- Collection (slightly cleaner to prove in M[G] than functional Replacement,
-  -- and equivalent to Replacement given Separation)
+  -- and implies Replacement given Separation)
   collection  : ∀ (φ : ZFFormula) (params : List ZFSet.{u}),
                 (∀ p ∈ params, p ∈ M) → ∀ a ∈ M,
                 (∀ x ∈ a, ∃ y ∈ M, Realize M φ (x :: y :: params)) →
@@ -152,7 +152,9 @@ class TransitiveSubmodel (M N : Set ZFSet.{u})
   subset : M ⊆ N
 ```
 
-*(Note on `collection` vs `replacement`: proving Collection in $M[G]$ avoids having to prove uniqueness of witnesses inside $M$ before applying Replacement in $M$; given Separation, Collection and Replacement are equivalent, so we immediately derive `TransitiveModel.replacement` as a lemma.)*
+Proving Collection in $M[G]$ avoids proving uniqueness of witnesses inside $M$.
+Collection and Separation give `TransitiveModel.replacement` directly.
+The converse in full ZF uses Foundation and Power Set in the argument by ranks.
 
 ### 5.2 Constructing a CTM via Mathlib’s Löwenheim–Skolem + Mostowski Collapse
 
@@ -341,3 +343,4 @@ Once Milestone 3 compiles, we accrete modules strictly as needed by Halbeisen / 
 ---
 
 This note was written by Gemini (Google's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.
+The clarification about Collection and Replacement was written by Codex (OpenAI's AI model) under the direction of Vinicius de Oliveira Rodrigues.
