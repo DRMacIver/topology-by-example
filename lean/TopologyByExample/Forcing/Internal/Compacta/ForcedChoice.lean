@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Internal.Cube.CohenProfile
+public import TopologyByExample.Forcing.Internal.Cube.CantorForcing
 public import TopologyByExample.Forcing.Internal.HpChoice
 public import TopologyByExample.Forcing.Internal.ParacompactFormula
 public import TopologyByExample.Forcing.Symmetric.SupportChain
@@ -96,11 +97,16 @@ theorem Cohen.forces_cantor {Δ : Set ZFSet.{u} → Prop} (M : CTMOf Δ) :
       (CountableChoiceIn.statement.not.and (RealChoiceIn.statement.not.and
         (CantorSeqCompact.statement.and (CantorSequential.statement.not.and
           (CantorTight.statement.not.and CantorFrechet.statement.not))))) := by
-  apply System.force_top M
-  intro G hg
-  obtain ⟨hc, hs⟩ := Cohen.seqCompact_not_sequential M hg
-  exact ⟨Cohen.not_countableChoice M hg, Cohen.not_realChoice M hg, hc, hs, Cohen.not_tight M hg,
-    fun h ↦ Cohen.not_realChoice M hg (cantor_frechet_iff.mp h)⟩
+  let S := Cohen.system M.carrier
+  have hf : S.Forces (Cohen.forcing M.carrier).one
+      (RealChoiceIn.statement.not.and CantorSequential.statement.not) := by
+    apply System.force_top M
+    exact fun _ hg ↦ ⟨Cohen.not_realChoice M hg, (Cohen.seqCompact_not_sequential M hg).2⟩
+  obtain ⟨hr, hs⟩ := IsNameDomain.forces_and.mp hf
+  have hn := hr.contra (s := CountableChoiceIn.statement)
+    AxiomSystem.zf_implies_zermelo AxiomSystem.reals_of_countable
+  exact hn.and (hr.and ((S.domain.cantor_seqCompact hr.mem).and
+    (hs.and hr.cantor_negative)))
 
 theorem Cohen.forces_not_J_Hp {Δ : Set ZFSet.{u} → Prop} (M : CTMOf Δ) :
     (Cohen.system M.carrier).Forces (Cohen.forcing M.carrier).one
@@ -114,10 +120,14 @@ theorem High.FiniteSupport.forces_cantor {M : CTM.{u}} (κ : InfiniteCardinalIn 
       (CountableChoiceIn.statement.not.and (RealChoiceIn.statement.and
         (CantorSeqCompact.statement.and (CantorSequential.statement.and
           (CantorTight.statement.and CantorFrechet.statement))))) := by
-  apply System.force_top M
-  intro G hg
-  have h := (High.FiniteSupport.model κ hg).holds
-  exact ⟨High.FiniteSupport.not_countableChoice κ hg, h, good_cantor h⟩
+  let S := High.FiniteSupport.system κ
+  have hf : S.Forces (High.forcing κ).one
+      (CountableChoiceIn.statement.not.and RealChoiceIn.statement) := by
+    apply System.force_top M
+    exact fun _ hg ↦ ⟨High.FiniteSupport.not_countableChoice κ hg,
+      (High.FiniteSupport.model κ hg).holds⟩
+  obtain ⟨hn, hr⟩ := IsNameDomain.forces_and.mp hf
+  exact hn.and (hr.and hr.cantor)
 
 end Symmetric
 

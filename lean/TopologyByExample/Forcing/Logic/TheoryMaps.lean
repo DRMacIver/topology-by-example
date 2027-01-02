@@ -29,8 +29,6 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-open ZFFormula
-
 variable {T : ZFFormula → Prop} {p q r : ZFFormula}
 
 
@@ -85,6 +83,20 @@ theorem needs_of_countermodel {M : MembershipModel.{u}}
   rintro φ (⟨b, ⟨hne, hb⟩, hφ⟩ | hφ)
   · exact .inl ⟨b, hb.resolve_left hne, hφ⟩
   · exact .inr hφ
+
+theorem drop_foundation_implies_withCollection :
+    (zf.drop .foundation).Implies withCollection :=
+  implies_of_models fun _ => MembershipModel.models_drop_foundation.mp
+
+theorem withCollection_implies_drop_foundation :
+    withCollection.Implies (zf.drop .foundation) :=
+  implies_of_models fun _ => MembershipModel.models_drop_foundation.mpr
+
+theorem regularity_true_implies_zf : (regularity true).Implies zf := by
+  apply implies_of_models
+  intro M h
+  obtain ⟨hb, hf⟩ := (M.models_regularity _).mp h
+  exact MembershipModel.models_zf_iff.mpr ⟨hb, hf.mpr rfl⟩
 
 theorem zf_implies_withCollection : zf.Implies withCollection :=
   implies_of_models fun _ h => h.reduct

@@ -90,6 +90,16 @@ theorem CantorFrechet.equivalence :
   intro V _ _ _ _ _ w hw
   exact (V.holds_equiv _ _).mpr ((CantorFrechet.holds V).trans (Cube.frechet_iff hw))
 
+theorem CantorSequential.of_choice :
+    Provable zermeloWithoutFoundation.theory
+      (countableRealChoice.imp CantorSequential.formula) := by
+  apply prove_zermelo
+  intro V _ _ _ _ _ w hw
+  apply (V.holds_imp _ _).mpr
+  intro h
+  exact (CantorSequential.holds V).mpr
+    (Cube.sequential_of_realChoice hw (V.profile_realChoice.mpr h))
+
 end Topology
 
 end TopologyByExample.Forcing.MembershipModel

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Logic.FullSets
+public import TopologyByExample.Forcing.Logic.FullNumerals
 public import TopologyByExample.Forcing.Logic.Schemas
 
 /-!
@@ -43,22 +43,8 @@ theorem unions : M.Holds zfcUnion :=
 theorem power : M.Holds zfcPowerset :=
   (profile_powerset.mpr Full.powerset_exists) _ rfl
 
-theorem infinity : M.Holds inductiveInfinity := by
-  intro ρ
-  let f : Nat → M.Domain := Nat.rec (empty M) (fun _ => succ M)
-  let g := fun i : ULift.{u} Nat => f i.down
-  refine ⟨range M g, ?_, ?_⟩
-  · rw [eval_bex]
-    refine ⟨empty M, (mem_range g _).mpr ⟨⟨0⟩, rfl⟩, ?_⟩
-    rw [isEmpty, eval_ball]
-    exact fun x hx => (not_mem_empty x hx).elim
-  · simp only [eval_ball, eval_bex, isSucc, subset, eval_and, eval_or, eval_eq, eval_mem,
-      cons_zero, cons_succ]
-    intro x hx
-    refine ⟨succ M x, ?_, (mem_succ _ _).mpr (.inl rfl),
-      fun z hz => (mem_succ _ _).mpr (.inr hz), fun z => (mem_succ _ _).mp⟩
-    obtain ⟨⟨n⟩, rfl⟩ := (mem_range g _).mp hx
-    exact (mem_range g _).mpr ⟨⟨n + 1⟩, rfl⟩
+theorem infinity : M.Holds inductiveInfinity :=
+  (profile_infinity.mpr ⟨_, (naturals M).toInductive⟩) _ rfl
 
 theorem separates : M.Separates := fun a P _ => separate a P
 

@@ -60,51 +60,77 @@ theorem models_regularity (M : MembershipModel.{u}) (b : Bool) :
       M.Models AxiomSystem.withCollection.theory ∧ (M.Holds zfcFoundation ↔ b = true) :=
   M.models_deciding _ _ b
 
-/-- Inductive Infinity follows directly from the ordinal presentation. -/
-theorem infinity_of_omega (h : M.profile .omegaInfinity) : M.profile .infinity := by
-  obtain ⟨d⟩ := M.nonempty
-  obtain ⟨w, _, he, hs, _⟩ := h _ rfl (fun _ => d)
-  rintro _ rfl ρ
-  obtain ⟨t, ht⟩ : ∃ t, M.eval (isInductiveSet 0) (cons t (fun _ => d)) :=
-    ⟨w, he, hs⟩
-  have hi := (M.eval_isInductiveSet 0 _).mp ht
-  exact ⟨t, (M.eval_isInductiveSet 0 (cons t ρ)).mpr hi⟩
+open AxiomSystem
 
-theorem Models.reduct (h : M.Models AxiomSystem.zf.theory) :
-    M.Models AxiomSystem.withCollection.theory := by
-  have hp := ((M.models_iff _).mp h).1
-  refine (M.models_add _ _).mpr ⟨(M.models_iff _).mpr ⟨?_, fun _ hf => hf.elim⟩,
-    hp .collection trivial⟩
+theorem models_drop_foundation :
+    M.Models (zf.drop .foundation).theory ↔ M.Models withCollection.theory := by
+  constructor
+  · intro h
+    have hp := ((M.models_iff _).mp h).1
+    have hi := infinity_of_omega (hp .omegaInfinity ⟨by decide, trivial⟩)
+    have hs := hp .separation ⟨by decide, trivial⟩
+    have hc := hp .collection ⟨by decide, trivial⟩
+    refine (M.models_add _ _).mpr ⟨(M.models_iff _).mpr ⟨?_, fun _ hf => hf.elim⟩, hc⟩
+    intro a ha
+    cases a with
+    | infinity => exact hi
+    | replacement => exact profile_replacement_of_collection hs hc
+    | extensionality | pairing | union | powerset | separation =>
+      exact hp _ ⟨by decide, trivial⟩
+    | _ => exact False.elim ha
+  intro h
+  obtain ⟨hb, hc⟩ := (M.models_add _ _).mp h
+  letI := hb.has .extensionality trivial
+  letI := hb.has .separation trivial
+  have hp := ((M.models_iff _).mp hb).1
+  refine (M.models_iff _).mpr ⟨?_, fun _ hf => hf.elim⟩
   intro a ha
   cases a with
-  | infinity => exact infinity_of_omega (hp .omegaInfinity trivial)
-  | replacement =>
-    exact profile_replacement_of_collection (hp .separation trivial) (hp .collection trivial)
+  | foundation => exact (ha.1 rfl).elim
+  | omegaInfinity => exact omega_of_infinity (hp .infinity trivial)
+  | collection => exact hc
   | extensionality | pairing | union | powerset | separation => exact hp _ trivial
-  | _ => exact False.elim ha
+  | _ => exact False.elim ha.2
+
+theorem models_zf_iff :
+    M.Models zf.theory ↔ M.Models withCollection.theory ∧ M.Holds zfcFoundation := by
+  rw [← models_drop_foundation]
+  constructor
+  · exact fun h => ⟨h.restrict (zf.extends_drop _), h _ (.inl ⟨.foundation, trivial, rfl⟩)⟩
+  rintro ⟨h, hf⟩ φ (⟨a, ha, hφ⟩ | hφ)
+  · by_cases he : a = SetAxiom.foundation
+    · subst a
+      exact Eq.mpr (congrArg M.Holds hφ) hf
+    exact h φ (.inl ⟨a, ⟨he, ha⟩, hφ⟩)
+  exact h φ (.inr hφ)
+
+
+theorem Models.reduct (h : M.Models AxiomSystem.zf.theory) :
+    M.Models AxiomSystem.withCollection.theory :=
+  (models_zf_iff.mp h).1
 
 theorem Agrees.refl (M : MembershipModel.{u}) : M.Agrees M :=
-  fun _ _ _ _ => Iff.rfl
+  fun _ _ _ => Iff.rfl
 
 theorem Agrees.choice (h : N.Agrees M) : N.Holds choiceFunctions ↔ M.Holds choiceFunctions :=
   N.profile_choice.symm.trans
-    ((h .choice (by decide) (by decide) (by decide)).trans M.profile_choice)
+    ((h .choice (by decide) (by decide)).trans M.profile_choice)
 
 theorem Agrees.dc (h : N.Agrees M) : N.Holds dependentChoice ↔ M.Holds dependentChoice :=
   N.profile_dependentChoice.symm.trans
-    ((h .dependentChoice (by decide) (by decide) (by decide)).trans M.profile_dependentChoice)
+    ((h .dependentChoice (by decide) (by decide)).trans M.profile_dependentChoice)
 
 theorem Agrees.cc (h : N.Agrees M) : N.Holds countableChoice ↔ M.Holds countableChoice :=
   N.profile_countableChoice.symm.trans
-    ((h .countableChoice (by decide) (by decide) (by decide)).trans M.profile_countableChoice)
+    ((h .countableChoice (by decide) (by decide)).trans M.profile_countableChoice)
 
 theorem Agrees.unions (h : N.Agrees M) : N.Holds countableUnions ↔ M.Holds countableUnions :=
   N.profile_countableUnions.symm.trans
-    ((h .countableUnions (by decide) (by decide) (by decide)).trans M.profile_countableUnions)
+    ((h .countableUnions (by decide) (by decide)).trans M.profile_countableUnions)
 
 theorem Agrees.reals (h : N.Agrees M) : N.Holds countableRealChoice ↔ M.Holds countableRealChoice :=
   N.profile_realChoice.symm.trans
-    ((h .realChoice (by decide) (by decide) (by decide)).trans M.profile_realChoice)
+    ((h .realChoice (by decide) (by decide)).trans M.profile_realChoice)
 
 /-- Change Foundation while transporting any additional assertion which
 survives one nonregular switch. The assertion can refer to M as well. -/
@@ -129,7 +155,7 @@ theorem Models.regularity_preserving (h : M.Models AxiomSystem.zf.theory) (b : B
     refine ⟨s.model, (s.model.models_regularity false).mpr
       ⟨(s.model.models_add _ _).mpr ⟨he.withoutFoundation hm, ?_⟩,
         ⟨fun t => (hf t).elim, fun e => Bool.noConfusion e⟩⟩, he, keep hs⟩
-    exact (he .collection (by decide) (by decide) (by decide)).mpr hc
+    exact (he .collection (by decide) (by decide)).mpr hc
   · have hf : M.Holds zfcFoundation := h _ (.inl ⟨.foundation, trivial, rfl⟩)
     exact ⟨M, (M.models_regularity true).mpr ⟨h.reduct, iff_of_true hf rfl⟩, .refl M, hp⟩
 

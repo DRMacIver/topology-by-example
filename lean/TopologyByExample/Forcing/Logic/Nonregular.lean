@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Logic.SwitchSizes
+public import TopologyByExample.Forcing.Logic.OmegaInfinity
 public import TopologyByExample.Forcing.Logic.Consequences
 
 /-!
@@ -32,11 +33,11 @@ open ZFFormula
 
 variable {M : MembershipModel.{u}}
 
-/-- A pair of structures with the same non-ordinal axioms except for
-the possible difference in Foundation. In particular this compares
+/-- A pair of structures with the same axioms except for Foundation
+and the ordinal-surjection test for Choice. In particular this compares
 negative as well as positive answers about the choice principles. -/
 def Agrees (M N : MembershipModel.{u}) : Prop :=
-  ∀ a : SetAxiom, a ≠ .foundation → a ≠ .omegaInfinity → a ≠ .ordinalChoice →
+  ∀ a : SetAxiom, a ≠ .foundation → a ≠ .ordinalChoice →
     (M.profile a ↔ N.profile a)
 
 namespace Switch
@@ -47,10 +48,10 @@ variable [M.Has .extensionality] [M.Has .pairing] [M.Has .union] [M.Has .powerse
 theorem agrees (hw : M.Naturals w) (hn : s.FixedOn w)
     (hr : ∀ r, M.Real w r → s.turn r = r) : s.model.Agrees M := by
   have hi : s.model.profile .infinity := profile_infinity.mpr ⟨_, (hn.naturals hw).toInductive⟩
-  intro a hf ho hc
+  intro a hf hc
   cases a with
   | foundation => exact (hf rfl).elim
-  | omegaInfinity => exact (ho rfl).elim
+  | omegaInfinity => exact iff_of_true (omega_of_infinity hi) (omega_of_infinity Has.holds)
   | ordinalChoice => exact (hc rfl).elim
   | extensionality | pairing | union | powerset => exact iff_of_true Has.holds Has.holds
   | infinity => exact iff_of_true hi Has.holds
@@ -143,17 +144,17 @@ theorem exists_self_singleton (M : MembershipModel.{u}) [M.Has .extensionality]
 
 theorem Agrees.models {N : MembershipModel.{u}} (h : N.Agrees M)
     {S : AxiomSystem} (hm : M.Models S.theory)
-    (hf : ¬ S.uses .foundation) (ho : ¬ S.uses .omegaInfinity)
+    (hf : ¬ S.uses .foundation)
     (hc : ¬ S.uses .ordinalChoice) (he : N.Models S.extra) : N.Models S.theory := by
   refine (N.models_iff S).mpr ⟨fun a ha => ?_, he⟩
   have hu := (M.models_iff S).mp hm |>.1 a ha
-  exact (h a (fun e => hf (e ▸ ha)) (fun e => ho (e ▸ ha))
+  exact (h a (fun e => hf (e ▸ ha))
     (fun e => hc (e ▸ ha))).mpr hu
 
 theorem Agrees.withoutFoundation {N : MembershipModel.{u}} (h : N.Agrees M)
     (hm : M.Models AxiomSystem.zfWithoutFoundation.theory) :
     N.Models AxiomSystem.zfWithoutFoundation.theory :=
-  h.models hm id id id (fun _ hf => hf.elim)
+  h.models hm id id (fun _ hf => hf.elim)
 
 /-- Any model of the Foundation-free presentation of ZF gives a model
 of that same presentation with a self-singleton. -/
