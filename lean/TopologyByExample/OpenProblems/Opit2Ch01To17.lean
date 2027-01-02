@@ -77,7 +77,7 @@ abbrev HasLocalDensityLe (X : Type u) [TopologicalSpace X] (κ : Cardinal.{u}) :
 abbrev IsSouslinLine (X : Type u) [TopologicalSpace X] : Prop :=
   IsLots X ∧ topCellularity X ≤ ℵ₀ ∧ ¬ SeparableSpace X
 
-/-- A space `X` is *weakly perfect* if each closed set contains a dense subset that is `G_δ` in `X`. -/
+/-- `X` is *weakly perfect* if each closed set contains a dense subset that is `G_δ` in `X`. -/
 abbrev IsWeaklyPerfectSpace (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ F : Set X, IsClosed F → ∃ D : Set X, IsGδ D ∧ D ⊆ F ∧ closure D = F
 
@@ -851,8 +851,8 @@ def BuzyakovaCountablyCompactGOCountableOrderBase : Prop :=
     (∀ K : Set X, IsCompact K → MetrizableSpace K ∧ IsGδ K) →
     HasBaseOfCountableOrder X
 
-/-- Hereditariness of weak perfection in GO-spaces (Bennett--Hosobuchi--Lutzer, 2000, p. 611;
-pearl-2007-open-problems-ii, Ch. 1, Question 17, p. 6). Is weak perfection hereditary for GO-spaces? -/
+/-- Hereditariness of weak perfection in GO-spaces (Bennett--Hosobuchi--Lutzer, 2000, p. 611; also
+pearl-2007-open-problems-ii, Ch. 1, Question 17, p. 6). Is it hereditary for GO-spaces? -/
 def BennettHeathLutzerWeaklyPerfectGOHereditary : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     IsGOSpace X → IsWeaklyPerfectSpace X → ∀ Y : Set X, IsWeaklyPerfectSpace Y
