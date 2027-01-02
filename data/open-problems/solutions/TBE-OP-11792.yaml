@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11792
+resolution: consistent
+side: consistent
+date: "2026-12-31"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Opus 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.CondensedTopology.tbeOp11792Consistent
+notes: >-
+  A finite-support iteration of length ω₁ gives matching bounds at ℵω.
+  Products of forcings for open sets give the upper bound. Complete
+  suborders and changes of individual Cohen digits give the lower bound.
+  The certificate gives a model of a closed sentence about splitting
+  in Cantor space. In the ambient universe that sentence is equivalent
+  to countable cofinality of the open splitting number of the real line.
+  This answers Brian and Dow's consistency question (Question 6.3).
+points: 60
