@@ -1,5 +1,5 @@
 ---
-name: "\u03a3-compact, Submetrizable implies Has a countable network"
+name: "σ-compact, Submetrizable implies Has a countable network"
 kind: implication
 hypotheses: [sigma-compact, submetrizable]
 conclusion: countable-network

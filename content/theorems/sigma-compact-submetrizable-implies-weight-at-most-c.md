@@ -1,5 +1,5 @@
 ---
-name: "\u03a3-compact, Submetrizable implies Weight at most $\\mathfrak{c}$"
+name: "σ-compact, Submetrizable implies Weight at most $\\mathfrak{c}$"
 kind: implication
 hypotheses: [sigma-compact, submetrizable]
 conclusion: weight-at-most-c

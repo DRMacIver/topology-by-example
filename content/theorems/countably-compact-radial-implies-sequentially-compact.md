@@ -12,6 +12,6 @@ Every [countably compact](../properties/countably-compact.md) [radial](../proper
 
 ## Proof
 
-Every [radial space](radial-implies-pseudoradial.md) is [pseudoradial](../properties/pseudoradial.md), and every
+Every [radial space is pseudoradial](radial-implies-pseudoradial.md), and every
 [countably compact pseudoradial space is sequentially compact](countably-compact-pseudoradial-sequentially-compact.md).
 $\blacksquare$

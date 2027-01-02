@@ -1,5 +1,5 @@
 ---
-name: "Σ-compactness implies local σ-compactness"
+name: "σ-compactness implies local σ-compactness"
 kind: implication
 hypotheses: [sigma-compact]
 conclusion: locally-sigma-compact

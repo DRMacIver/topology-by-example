@@ -1,5 +1,5 @@
 ---
-name: "\u03a3-compact, Submetrizable implies Hereditarily Lindel\u00f6f"
+name: "σ-compact, Submetrizable implies Hereditarily Lindel\u00f6f"
 kind: implication
 hypotheses: [sigma-compact, submetrizable]
 conclusion: hereditarily-lindelof

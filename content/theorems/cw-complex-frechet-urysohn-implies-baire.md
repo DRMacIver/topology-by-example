@@ -56,7 +56,8 @@ we check that its complement meets every closed cell in a closed set.
   $$\Phi(D^k) \setminus (U \cap e) = (\Phi(D^k) \setminus U) \cup \Phi(\partial D^k),$$
   which is closed, since $\Phi(D^k)$ and $\Phi(\partial D^k)$ are compact.
 
-*Conclusion.* Let $G_0, G_1, \dots$ be dense open subsets of $X$, with repetitions if there are
-only finitely many, and let $U_0$ be a nonempty open set. Let $O \subseteq U_0$ be as in (c). The sets $G_i \cap O$ are open and dense in $O$.
+*Conclusion.* The intersection of the empty family is $X$, which is dense. So let
+$G_0, G_1, \dots$ be dense open subsets of $X$, with repetitions if there are only finitely many,
+and let $U_0$ be a nonempty open set. Let $O \subseteq U_0$ be as in (c). The sets $G_i \cap O$ are open and dense in $O$.
 By the Baire category theorem, which holds for open subsets of Euclidean spaces,
 $\bigcap_i G_i$ meets $O$ and hence $U_0$. So $\bigcap_i G_i$ is dense. $\blacksquare$

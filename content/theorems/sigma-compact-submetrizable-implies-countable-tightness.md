@@ -1,5 +1,5 @@
 ---
-name: "\u03a3-compact, Submetrizable implies Countable tightness"
+name: "σ-compact, Submetrizable implies Countable tightness"
 kind: implication
 hypotheses: [sigma-compact, submetrizable]
 conclusion: countable-tightness

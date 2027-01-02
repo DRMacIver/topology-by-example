@@ -1,5 +1,5 @@
 ---
-name: "\u03a3-compact, Submetrizable implies Hereditarily separable"
+name: "σ-compact, Submetrizable implies Hereditarily separable"
 kind: implication
 hypotheses: [sigma-compact, submetrizable]
 conclusion: hereditarily-separable

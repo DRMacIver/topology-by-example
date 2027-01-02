@@ -9,7 +9,7 @@ lean: TopologyByExample.KolmogorovQuotient.countablyCompactSpace_iff
 ---
 ## Statement
 
-The [Kolmogorov quotient](../operators/kolmogorov-quotient.md) $\operatorname{KQ}(X)$ [is countably compact](../properties/countably-compact.md) if and only if $X$ does.
+The [Kolmogorov quotient](../operators/kolmogorov-quotient.md) $\operatorname{KQ}(X)$ [is countably compact](../properties/countably-compact.md) if and only if $X$ is.
 
 ## Proof
 

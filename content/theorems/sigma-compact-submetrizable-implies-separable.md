@@ -1,5 +1,5 @@
 ---
-name: "\u03a3-compact, Submetrizable implies Separable"
+name: "σ-compact, Submetrizable implies Separable"
 kind: implication
 hypotheses: [sigma-compact, submetrizable]
 conclusion: separable
