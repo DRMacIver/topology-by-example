@@ -40,7 +40,12 @@ def Fibre (M : MembershipModel.{u}) (B R x F : M.Domain) : Prop :=
 
 derive_membership Fibre
 
-theorem Selects.on (h : M.Selects) (A B : M.Domain) : M.SelectsOn A B := by
+/-- Select a member of each nonempty subset of B in any given family. -/
+def SelectsIn (M : MembershipModel.{u}) (B : M.Domain) : Prop :=
+  ∀ D, (∀ E ∈ D, E ⊆ B) → (∀ E ∈ D, ∃ x, x ∈ E) →
+    ∃ F, M.FunctionOn D F ∧ ∀ E ∈ D, ∀ x, F E x → x ∈ E
+
+theorem SelectsIn.on (h : M.SelectsIn B) (A : M.Domain) : M.SelectsOn A B := by
   apply selectsOn_of_graph
   intro R ht
   let D := M.cut (M.power B) fun F => ∃ x ∈ A, M.Fibre B R x F
@@ -51,7 +56,7 @@ theorem Selects.on (h : M.Selects) (A B : M.Domain) : M.SelectsOn A B := by
     obtain ⟨_, x, hx, e⟩ := (ed F).mp hF
     obtain ⟨y, hy, he⟩ := ht _ hx
     exact ⟨y, (e y).mpr ⟨hy, he⟩⟩
-  obtain ⟨G, hG, hs⟩ := h D nonempty
+  obtain ⟨G, hG, hs⟩ := h D (fun _ hF => ((ed _).mp hF).1) nonempty
   obtain ⟨g, hg, eg⟩ := hG.graph (b := B)
     (fun F hF y e => ((ed F).mp hF).1 _ (hs _ hF y e))
   have hm := maps_iff.mpr hg
@@ -70,6 +75,9 @@ theorem Selects.on (h : M.Selects) (A B : M.Domain) : M.SelectsOn A B := by
   refine ⟨f, hf, fun x _ y hxy => ?_⟩
   obtain ⟨_, _, F, hF, e, he⟩ := (ef x y).mp hxy
   exact ((e y).mp (hs F hF y ((eg F hF y).mp (edge_iff.mp he)))).2
+
+theorem Selects.on (h : M.Selects) (A B : M.Domain) : M.SelectsOn A B :=
+  SelectsIn.on (B := B) (fun D _ => h D) A
 
 /-- Reindex a selection problem from a countable domain. The empty fibres
 outside the image are handled using a single default value when needed. -/

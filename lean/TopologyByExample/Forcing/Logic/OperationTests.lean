@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Logic.OperationGraphs
+public import TopologyByExample.Forcing.Logic.SetAlgebra
 public import TopologyByExample.Forcing.Logic.Laws
 
 /-!
@@ -58,7 +58,24 @@ example : M.RelDef fun i x => (M.cut a fun y => y ∈ i) ⊆ x := by
   change M.RelDef p
   set_definable
 
+open scoped SetNotation
+
+example : M.ClassDef fun x => x \ a ⊆ x ∩ b := by set_definable
+example : M.RelDef fun x y => x ∪ y ⊆ ({x, y} : M.Domain) := by set_definable
+example : M.RelDef fun x y => ({x} : M.Domain) ∈ y := by set_definable
+example (x y : M.Domain) : x ∈ ({x, y} : M.Domain) ∧ x ∉ (∅ : M.Domain) := by simp
+
 section
+
+omit [M.Has .pairing] [M.Has .union] [M.Has .powerset] in
+theorem diff_empty (a : M.Domain) : a \ ∅ = a := by
+  apply ext
+  intro x
+  exact mem_diff.trans ⟨And.left, fun h => ⟨h, not_mem_empty⟩⟩
+
+derive_law diff_empty
+
+example : diff_empty.assumptions = [.extensionality, .separation] := rfl
 
 omit [M.Has .pairing] [M.Has .union] [M.Has .separation] in
 theorem pow_eq (h : Topology.Power M a b) : b = M.power a := h.eq_power

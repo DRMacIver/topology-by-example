@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Logic.ForcingRules
+public import TopologyByExample.Forcing.Logic.SentenceLiteral
 
 /-!
 # One-step equations for forcing
@@ -32,6 +33,10 @@ namespace NameModel
 
 variable {P : ForcingOrder.{u}} {S : NameModel.{u,v} P}
   {p q r : P.Condition} {φ ψ : ZFFormula} {ρ σ : Nat → S.Name}
+
+theorem force_stated (hc : φ.IsSentence) :
+    S.force p (stated φ hc) ρ ↔ S.Forces p φ :=
+  (forces_iff hc ρ).symm
 
 theorem force_eq (i j : Nat) : S.force p (.eq i j) ρ ↔ S.eq p (ρ i) (ρ j) := Iff.rfl
 

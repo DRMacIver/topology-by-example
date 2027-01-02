@@ -60,7 +60,14 @@ theorem UnionOf.eval_formula (i j : Nat) (ρ : Nat → M.Domain) :
 
 section
 
-variable {M} [M.Has .extensionality] [M.Has .pairing]
+variable {M}
+
+theorem Edge.mono {R S i x : M.Domain} (h : M.Edge R i x) (hs : R ⊆ S) : M.Edge S i x := by
+  simp only [Edge, edge, eval_bex, cons_zero] at h ⊢
+  obtain ⟨p, hp, he⟩ := h
+  exact ⟨p, hs _ hp, he⟩
+
+variable [M.Has .extensionality] [M.Has .pairing]
 
 theorem edge_iff {g x y : M.Domain} : M.Edge g x y ↔ M.pair x y ∈ g :=
   eval_edge 0 1 2 (cons g (cons x fun _ => y))

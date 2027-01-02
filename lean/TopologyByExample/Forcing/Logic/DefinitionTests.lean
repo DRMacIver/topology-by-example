@@ -57,8 +57,11 @@ example (g : M.Domain → M.Domain) (h : M.ClassDef fun x => g x ∈ a) :
   exact h
 
 example (P : M.Domain → Prop) (h : M.ClassDef P) : M.ClassDef P := by
+  set_definable
+
+example (P Q : M.Domain → Prop) (h : M.ClassDef P) (k : ∀ x, Q x ↔ P x) : M.ClassDef Q := by
   fail_if_success set_definable
-  exact h
+  exact h.congr fun x => (k x).symm
 
 example (R : M.Domain → M.Domain → Prop) (h : M.ClassDef fun x => R x a) :
     M.ClassDef fun x => (M.withRelation R).mem x a := by

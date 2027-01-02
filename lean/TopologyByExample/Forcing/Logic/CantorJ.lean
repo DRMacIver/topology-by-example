@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Logic.CantorCompact
 public import TopologyByExample.Forcing.Logic.CantorSeparable
 public import TopologyByExample.Forcing.Logic.CantorChoice
 public import TopologyByExample.Forcing.Logic.CountableCube
+public import TopologyByExample.Forcing.Logic.Laws
 
 /-!
 # What J implies about choice
@@ -68,10 +69,10 @@ theorem CantorFacts.proof : Provable zermeloWithoutFoundation.theory CantorFacts
   intro V _ _ _ _ _ w hw
   exact (CantorFacts.holds V).mpr (cantor_facts hw)
 
+derive_law J.realChoice
+
 theorem J.implies_realChoice :
-    Provable zermeloWithoutFoundation.theory (J.formula.imp countableRealChoice) := by
-  apply prove_zermelo
-  intro V _ _ _ _ _ _ _
-  exact (V.holds_imp _ _).mpr fun h => ((J.holds V).mp h).realChoice
+    Provable zermeloWithoutFoundation.theory (J.formula.imp countableRealChoice) :=
+  J.realChoice.proof.over zermeloWithoutFoundation
 
 end TopologyByExample.Forcing.MembershipModel.Topology

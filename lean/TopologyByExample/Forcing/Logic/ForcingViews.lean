@@ -64,6 +64,12 @@ private partial def read (v : View) (e : Expr) : Build Term := do
   let q := unused v.slots s!"q{v.depth}"
   let x := unused v.slots s!"y{v.depth}"
   let w := { v with depth := v.depth + 1, point := q }
+  if e.isAppOfArity ``stated 2 then
+    let some name := args[0]!.constName? | throwError "expected a named sentence"
+    let φ := mkIdent name
+    let rule := mkIdent ``force_stated
+    modify fun st => if st.contains rule then st else st.push rule
+    return ← `(NameModel.Forces $S $p $φ)
   if e.isAppOfArity ``ZFFormula.mem 2 then
     return ← `(NameModel.mem $S $p $(← v.slot args[0]!) $(← v.slot args[1]!))
   if e.isAppOfArity ``ZFFormula.eq 2 then

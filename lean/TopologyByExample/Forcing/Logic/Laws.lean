@@ -65,7 +65,7 @@ private def analyze (n : Name) (hm : Ident) (unfold : Array Name) : MetaM Law :=
         introArgs := introArgs.push binder
         proofArgs := proofArgs.push binder
     let statement ← mkForallFVars rest result
-    let (code, rules, parameters) ← quoteOpen M statement 0 unfold
+    let (code, rules, parameters, _) ← quoteOpen M statement 0 unfold
     unless parameters.isEmpty do
       throwError "the statement uses a term with no defining relation: {parameters[0]!}"
     return ⟨code, rules, axioms, introArgs, proofArgs⟩

@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.Internal.Cube.CantorFormula
 public import TopologyByExample.Forcing.Forces.Deduction
 public import TopologyByExample.Forcing.Logic.ForcedJ
+public import TopologyByExample.Forcing.Logic.MultipleChoiceLaw
+public import TopologyByExample.Forcing.Internal.ParacompactFormula
 public import TopologyByExample.Forcing.Internal.SeparationFormula
 
 /-!
@@ -70,6 +72,22 @@ theorem Forces.realChoice_of_J (h : D.Forces p Internal.J.statement) :
 theorem Forces.not_J (h : D.Forces p RealChoiceIn.statement.not) :
     D.Forces p Internal.J.statement.not :=
   h.contra zf_implies_zermelo MembershipModel.Topology.J.implies_realChoice
+
+theorem Forces.choiceFunctions_of_Hp (h : D.Forces p Internal.Hp.statement) :
+    D.Forces p ChoiceFunctionsIn.statement :=
+  h.map (AxiomSystem.Extends.implies (fun _ ↦ id)) MembershipModel.Topology.Hp.implies_choice
+
+theorem Forces.not_Hp_of_not_choice (h : D.Forces p ChoiceFunctionsIn.statement.not) :
+    D.Forces p Internal.Hp.statement.not :=
+  h.contra (AxiomSystem.Extends.implies (fun _ ↦ id)) MembershipModel.Topology.Hp.implies_choice
+
+theorem Forces.not_Hp (h : D.Forces p RealChoiceIn.statement.not) :
+    D.Forces p Internal.Hp.statement.not :=
+  h.contra zf_implies_zermelo MembershipModel.Topology.Hp.implies_realChoice
+
+theorem Forces.not_J_Hp (h : D.Forces p RealChoiceIn.statement.not) :
+    D.Forces p (Internal.J.statement.not.and Internal.Hp.statement.not) :=
+  h.not_J.and h.not_Hp
 
 /-- One forced choice principle discharges four separate topological goals. -/
 theorem Forces.cantor (h : D.Forces p RealChoiceIn.statement) :

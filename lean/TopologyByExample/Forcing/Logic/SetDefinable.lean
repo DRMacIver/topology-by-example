@@ -66,10 +66,17 @@ elab_rules : tactic
   let defs := extra.getD #[]
   let names ← defs.mapM fun d => liftM (m := CoreM) (realizeGlobalConstNoOverloadWithInfo d)
   let model := goal.appFn!.appArg!
-  let (φ, rules, params) ← quoteOpen model goal.appArg! arity names
+  let mut known := #[]
+  for decl in ← getLCtx do
+    let type := decl.type.consumeTypeAnnotations
+    if type.isAppOfArity ``ClassDef 2 || type.isAppOfArity ``RelDef 2 ||
+        type.isAppOfArity ``MapDef 2 then
+      known := known.push (decl.toExpr, ← Term.exprToSyntax decl.toExpr)
+  let (φ, rules, params, streams) ← quoteOpen model goal.appArg! arity names known
   let domain ← mkAppM ``MembershipModel.Domain #[model]
   let σ ← withLocalDeclD `d domain fun d => do
     let mut tail ← withLocalDeclD `n (mkConst ``Nat) fun n => mkLambdaFVars #[n] d
+    for s in streams.reverse do tail ← mkAppM ``Parameters.merge #[s, tail]
     for t in params.reverse do tail ← mkAppM ``cons #[t, tail]
     Term.exprToSyntax (← mkLambdaFVars #[d] tail)
   let proof := if arity == 1 then mkIdent ``ClassDef.by_parameters
@@ -79,7 +86,10 @@ elab_rules : tactic
   evalTactic (← `(tactic|
     (refine $proof $φ $σ ?_
      intros
-     simp (disch := first | assumption | set_definable) only [Included.eval_formula, Ne, eval_imp, eval_iff, eval_or,
+     simp (disch := first
+        | assumption
+        | (intro n; simp only [cons_succ, Parameters.first, Parameters.rest] <;> try rfl; done)
+        | set_definable) only [Included.eval_formula, Ne, eval_imp, eval_iff, eval_or,
       eval_all, eval_ex, eval_mem, eval_eq, eval_not, eval_and, cons_zero, cons_succ,
       $hints,*] <;> try rfl
      done)))

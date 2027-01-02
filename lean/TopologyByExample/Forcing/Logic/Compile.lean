@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Logic.Notation
+public import TopologyByExample.Forcing.Logic.ParameterStreams
+public import TopologyByExample.Forcing.Logic.SentenceLiteral
 public meta import Lean.Elab.Command
 
 /-!
@@ -37,10 +39,13 @@ private structure Context where
   bound : Array Expr := #[]
   abbreviations : Array Name
   allowParams : Bool := false
+  closed : Bool := false
+  known : Array (Expr × Term) := #[]
 
 private structure Collected where
   rules : Array Ident := #[]
   params : Array Expr := #[]
+  tails : Array Expr := #[]
 
 private abbrev Build := StateT Collected MetaM
 
@@ -87,13 +92,71 @@ private def graphOf (op output : Expr) (rule : Name) : Build Expr := do
   addRule ``exists_eq_left
   return graph
 
-/-- Only bound-dependent terms require a graph. Closed expressions
-are parameters, which also permits names for arbitrary internal sets. -/
+/-- For comprehension use closed expressions as parameters. A law has
+no parameters, so every set-valued term requires a graph. -/
+private def needsGraph (c : Context) (t : Expr) : Bool :=
+  t.isApp && (c.closed || c.bound.any fun v => (t.find? (· == v)).isSome)
+
+private def expandObject? (c : Context) (t : Expr) : Build (Option Expr) := do
+  if t.getAppFn.isMData then return some (mkAppN t.getAppFn.consumeMData t.getAppArgs)
+  if t.getAppFn.isLambda then return some t.headBeta
+  if t.getAppFn.isLet then return some (← zetaReduce t)
+  if let .fvar id := t.getAppFn.consumeMData then
+    let decl ← id.getDecl
+    if let some body := decl.value? then
+      addRule decl.userName
+      return some (mkAppN body t.getAppArgs).headBeta
+  if let some n := t.getAppFn.constName? then
+    if c.abbreviations.contains n then return ← unfoldDefinition? t
+    if ← isDefEq (← inferType t) c.domain then
+      let u ← withTransparency .instances <| whnf t
+      if u != t then return some u
+  return none
+
+
+private def findProof? (c : Context) (kind : Name) (p : Expr) :
+    Build (Option (Expr × Term)) := do
+  for (h, stx) in c.known do
+    let t := (← inferType h).consumeTypeAnnotations
+    if t.isAppOfArity kind 2 && t.appFn!.appArg! == c.model && t.appArg! == p then
+      return some (h, stx)
+  return none
+
+private def offsetId := mkIdent `parameterOffset
+
+/-- Insert the formula of a local definability proof. Its parameters are
+routed through a separate stream after the ordinary object parameters. -/
+private def localPredicate? (c : Context) (e : Expr) : Build (Option Term) := do
+  if c.known.isEmpty then return none
+  let map := e.isAppOfArity ``MapGraph 4
+  let head := if map then e.getAppArgs[1]! else e.getAppFn
+  let args := if map then e.getAppArgs[2...*].toArray else e.getAppArgs
+  if args.size != 1 && args.size != 2 then return none
+  let unary := args.size == 1
+  let kind := if map then ``MapDef else if unary then ``ClassDef else ``RelDef
+  let some (h, id) ← findProof? c kind head | return none
+  let proof ← if map then mkAppM ``MapDef.relation #[h] else pure h
+  let stx ← if map then `(MapDef.relation $id) else pure id
+  let stream ← mkAppM (if unary then ``ClassDef.params else ``RelDef.params) #[proof]
+  let tails := (← get).tails
+  let k := tails.idxOf stream
+  if k == tails.size then modify fun s => { s with tails := tails.push stream }
+  let off ← `(($offsetId + $(quote c.bound.size)))
+  let i ← slot c args[0]!
+  if unary then
+    addRule ``ClassDef.eval_instantiate
+    return some (← `(ClassDef.instantiate $stx $i $(quote k) $off))
+  addRule ``RelDef.eval_instantiate
+  let j ← slot c args[1]!
+  return some (← `(RelDef.instantiate $stx $i $j $(quote k) $off))
+
 private def operation? (c : Context) (e : Expr) : Build (Option (Expr × Name)) := do
   if !c.allowParams then return none
   for arg in e.getAppArgs do
     let t := arg.consumeMData
-    if t.isApp && c.bound.any (fun v => (t.find? (· == v)).isSome) then
+    if needsGraph c t then
+      if t.getAppNumArgs == 1 && (← findProof? c ``MapDef t.getAppFn).isSome then
+        return some (t, ``MapGraph.graph_iff)
       if let some op := t.getAppFn.constName? then
         let lemma := op ++ `graph_iff
         if (← getEnv).contains lemma && (← isDefEq (← inferType t) c.domain) then
@@ -127,6 +190,12 @@ private partial def compile (c : Context) (expr : Expr) : Build Term := do
     return ← withLocalDeclD `x t fun x => do
       let φ ← compile { c with bound := c.bound.push x } (mkApp e.appArg! x)
       `(ZFFormula.ex $φ)
+  if e.isAppOfArity ``Holds 2 && e.appFn!.appArg! == c.model then
+    let some name := e.appArg!.constName?
+      | throwError "use the name of a closed formula in Holds"
+    let φ := mkIdent name
+    addRule ``eval_stated
+    return ← `(MembershipModel.stated $φ (by rfl))
   if e.isAppOfArity ``Not 1 then return ← `(ZFFormula.not $(← compile c e.appArg!))
   if e.isAppOfArity ``And 2 then
     return ← `(ZFFormula.and $(← compile c e.appFn!.appArg!) $(← compile c e.appArg!))
@@ -137,16 +206,10 @@ private partial def compile (c : Context) (expr : Expr) : Build Term := do
   if c.allowParams then
     for a in e.getAppArgs do
       let t := a.consumeMData
-      if t.isApp && c.bound.any (fun v => (t.find? (· == v)).isSome) then
-        let replace := fun r => mkAppN e.getAppFn (e.getAppArgs.map fun x => if x == a then r else x)
-        if let .fvar id := t.getAppFn.consumeMData then
-          let decl ← id.getDecl
-          if let some body := decl.value? then
-            addRule decl.userName
-            return ← compile c (replace (mkAppN body t.getAppArgs).headBeta)
-        if let some n := t.getAppFn.constName? then
-          if c.abbreviations.contains n then
-            if let some u ← unfoldDefinition? t then return ← compile c (replace u)
+      if needsGraph c t then
+        if let some u ← expandObject? c t then
+          let args := e.getAppArgs.map fun x => if x == a then u else x
+          return ← compile c (mkAppN e.getAppFn args)
   if let some (op, rule) ← operation? c e then
     return ← withLocalDeclD `z c.domain fun z => do
       let sub := { c with bound := c.bound.push z }
@@ -154,6 +217,7 @@ private partial def compile (c : Context) (expr : Expr) : Build Term := do
       let args := e.getAppArgs.map fun a => if a.consumeMData == op then z else a
       let body ← compile sub (mkAppN e.getAppFn args)
       `(ZFFormula.ex (ZFFormula.and $r $body))
+  if let some code ← localPredicate? c e then return code
   if e.isAppOfArity ``Eq 3 || e.isAppOfArity ``Ne 3 then
     let t ← `(ZFFormula.eq $(← slot c e.appFn!.appArg!) $(← slot c e.appArg!))
     if e.isAppOf ``Ne then return ← `(ZFFormula.not $t)
@@ -183,6 +247,11 @@ private partial def compile (c : Context) (expr : Expr) : Build Term := do
       let xs ← args[1...*].toArray.mapM (slot c)
       if xs.isEmpty then return code
       return ← `($code $xs*)
+    if c.allowParams then
+      let u ← withTransparency .reducible <| whnf e
+      if u != e then
+        addRule n
+        return ← compile c u
   throwError "no formula for {e}, derive it first or list the abbreviation after 'unfolding'"
 
 private def quoteDefinition (n : Name) (unfold : Array Name) :
@@ -200,20 +269,24 @@ private def quoteDefinition (n : Name) (unfold : Array Name) :
       unless ← isDefEq (← inferType x) domain do
         throwError "expected an element of the model, got {x}"
       free := free.push (x, mkIdent (.mkSimple s!"i{free.size}"))
-    let (body, st) ← (compile ⟨model, domain, free, #[], unfold, false⟩ (mkAppN value xs)).run {}
+    let (body, st) ← (compile ⟨model, domain, free, #[], unfold, false, false, #[]⟩ (mkAppN value xs)).run {}
     return (free.map Prod.snd, body, st.rules)
 
 /-- Quote a predicate local to a proof. The free arguments go first,
 followed by the parameters in order of first occurrence. -/
-def quoteOpen (model pred : Expr) (arity : Nat) (unfold : Array Name) :
-    MetaM (Term × Array Ident × Array Expr) := do
+def quoteOpen (model pred : Expr) (arity : Nat) (unfold : Array Name)
+    (known : Array (Expr × Term) := #[]) :
+    MetaM (Term × Array Ident × Array Expr × Array Expr) := do
   let domain ← mkAppM ``MembershipModel.Domain #[model]
-  let rec visit (n : Nat) (xs : Array Expr) : MetaM (Term × Array Ident × Array Expr) := do
+  let rec visit (n : Nat) (xs : Array Expr) :
+      MetaM (Term × Array Ident × Array Expr × Array Expr) := do
     match n with
     | 0 =>
-      let c : Context := ⟨model, domain, #[], xs.reverse, unfold, true⟩
+      let c : Context := ⟨model, domain, #[], xs.reverse, unfold, true, arity == 0, known⟩
       let (body, st) ← (compile c (mkAppN pred xs)).run {}
-      return (body, st.rules, st.params)
+      let code ← if st.tails.isEmpty then pure body
+        else `((let $offsetId : Nat := $(quote st.params.size); $body))
+      return (code, st.rules, st.params, st.tails)
     | k+1 => withLocalDeclD `x domain fun x => visit k (xs.push x)
   visit arity #[]
 

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Logic.ForcingOperations
 public import TopologyByExample.Forcing.Logic.ForcingCubes
 public import TopologyByExample.Forcing.Logic.CantorJ
+public import TopologyByExample.Forcing.Logic.ForcedLaws
 
 /-!
 # The internal partition arguments at a condition
@@ -34,5 +35,7 @@ derive_forcing PartitionBase
 derive_forcing PartitionBase.Meets
 derive_forcing Cube.FinitePatch
 derive_forcing CantorFacts
+
+derive_forcing_law J.realChoice as J.forcing.realChoice
 
 end TopologyByExample.Forcing.MembershipModel.Topology

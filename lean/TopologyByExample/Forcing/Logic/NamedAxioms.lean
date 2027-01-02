@@ -39,6 +39,15 @@ theorem AxiomSystem.extends_named {S : AxiomSystem} {L : List SetAxiom}
   · exact .inl ⟨a, h a ha, he⟩
   exact he.elim
 
+/-- Replay an extracted law in any presentation containing its named assumptions. -/
+theorem Provable.over {L : List SetAxiom} {φ : ZFFormula}
+    (h : Provable (AxiomSystem.named L).theory φ) (T : AxiomSystem)
+    (hs : ∀ a ∈ L, T.uses a := by
+      intro a ha
+      cases a <;> first | exact trivial | exact of_decide_eq_true rfl | apply absurd ha; decide) :
+    Provable T.theory φ :=
+  h.mono (AxiomSystem.extends_named hs)
+
 theorem MembershipModel.Models.named_has {M : MembershipModel.{u}} {L : List SetAxiom}
     (h : M.Models (AxiomSystem.named L).theory) (a : SetAxiom) (ha : a ∈ L) : M.Has a :=
   h.has a ha

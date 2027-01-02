@@ -111,9 +111,8 @@ theorem Cohen.forces_cantor {Δ : Set ZFSet.{u} → Prop} (M : CTMOf Δ) :
 theorem Cohen.forces_not_J_Hp {Δ : Set ZFSet.{u} → Prop} (M : CTMOf Δ) :
     (Cohen.system M.carrier).Forces (Cohen.forcing M.carrier).one
       (Internal.J.statement.not.and Internal.Hp.statement.not) := by
-  apply System.force_top M
-  intro G hg
-  exact ⟨Cohen.not_J M hg, Internal.not_hp_of_not_choice (Cohen.model M hg).holds⟩
+  obtain ⟨_, h⟩ := IsNameDomain.forces_and.mp (Cohen.forces_cantor M)
+  exact (IsNameDomain.forces_and.mp h).1.not_J_Hp
 
 theorem High.FiniteSupport.forces_cantor {M : CTM.{u}} (κ : InfiniteCardinalIn M.carrier) :
     (High.FiniteSupport.system κ).Forces (High.forcing κ).one
