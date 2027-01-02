@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Logic.ProvableEquivalence
 public import TopologyByExample.Forcing.Logic.TheoryMaps
 public import TopologyByExample.Forcing.Logic.CantorChoice
 public import TopologyByExample.Forcing.Logic.CubeLaws
@@ -23,35 +24,11 @@ David R. MacIver.
 
 @[expose] public section
 
-universe u v
+universe u
 
 namespace TopologyByExample.Forcing
 
-open ZFFormula
-
-open ZFFormula
-
-variable {T : ZFFormula → Prop} {p q r : ZFFormula}
-
-
-open AxiomSystem MembershipModel.Topology
-
-namespace Provable
-
-theorem models_iff {M : MembershipModel.{u}} (h : Provable T (p.iff q)) (hm : M.Models T)
-    (hp : p.IsSentence := by rfl) (hq : q.IsSentence := by rfl) :
-    M.Holds p ↔ M.Holds q := (M.holds_equiv p q hp hq).mp (hm.sound h)
-
-theorem independent_iff {S : AxiomSystem} (h : Provable S.theory (p.iff q))
-    (hp : p.IsSentence := by rfl) (hq : q.IsSentence := by rfl) :
-    S.Independent p ↔ S.Independent q := by
-  rw [independent_iff_models hp, independent_iff_models hq]
-  refine and_congr (exists_congr fun M => and_congr_right fun _ =>
-    and_congr_right fun hm => h.models_iff hm hp hq) ?_
-  exact exists_congr fun M => and_congr_right fun _ =>
-    and_congr_right fun hm => not_congr (h.models_iff hm hp hq)
-
-end Provable
+open ZFFormula MembershipModel.Topology
 
 namespace AxiomSystem
 

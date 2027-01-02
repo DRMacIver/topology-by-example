@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Logic.ProvableEquivalence
 public import TopologyByExample.Forcing.Logic.WellOrdering
 public import TopologyByExample.Forcing.Model.MultipleChoice
 public import TopologyByExample.Forcing.Logic.MultipleChoiceEquivalent
