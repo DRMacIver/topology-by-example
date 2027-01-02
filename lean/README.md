@@ -5920,6 +5920,35 @@ vary separability and tightness while remaining contractible.
   contractible spaces are contractible). `Spaces/RigidCubeQuotient/Nonempty.lean`: the large rigid
   dyadic continuum is nonempty.
 
+## Spaces with prescribed homeomorphisms
+
+Each of these directories ends in a named type, or a family of types, whose homeomorphisms are
+known exactly.
+
+- `Spaces/ContactRigid`: countable connected topologies whose homeomorphisms are the elements of a
+  countable permutation group. `Realisation` is the general theorem, `MarkedSpace`,
+  `EscapingSpace` and `FusedSpace` are the three families, and `Groups` holds the affine, projective
+  and word actions.
+- `Spaces/PeriodicMotion`: doubly transitive groups of finitary affine and projective motions, all
+  of finite order. `Frame` proves the values common to the topologies and `Space` defines the family.
+- `Spaces/AlmostDisjointMotion`: hyperconnected T₁ spaces built from an almost disjoint system of
+  sets that a periodic group preserves. `Spaces` defines the family.
+- `Spaces/PeriodicBooleanGroup`: a dense Boolean subgroup of a product in which every homeomorphism has
+  finite order, its product with van Mill's group, and its punctured dense open topologies.
+  `Spaces/DenseOpenTopology` and `Theorems/CubeRecursion` hold the general constructions.
+- `Spaces/RadialTopology`: the radial topology on a Boolean direct sum and on its complement of a point.
+- `Spaces/TamePieces`: a coarse topology on a punctured Cantor group, with its two copies and its square.
+- `Spaces/SharpGraphs`: dense graphs of functions whose homeomorphisms are affine. `QuadraticGraphs` and
+  `AdditiveGraphs` are the families, `GraphSums`, `JoinedGraph` and `OnePointGraph` the sums, the join
+  and the one-point compactification, and `Moves` describes all homeomorphisms.
+- `Spaces/RigidSplit`: a Cantor group with the points of a rigid subgroup doubled, the same space without
+  a point, and a ladder of such spaces. `Spaces/SplitTorus` is a torus with points split along two
+  directions. `Spaces/CayleyStoneCech` and `Spaces/RigidSumStoneCech` are Stone–Čech compactifications.
+- `Spaces/CoherentLine`, `Spaces/LowerLongRay`, `Spaces/IntervalPoset`, `Spaces/PairTails`,
+  `Spaces/DihedralSpace`, `Spaces/AffineLineTests` and `Spaces/UltrafilterOpens` hold one space each.
+- `Theorems/HomeomorphismPieces`: homeomorphisms of sums, one-point compactifications, Stone–Čech
+  compactifications and spaces joined at a cut point.
+
 ## A nonhomogeneous square root of the Hilbert cube
 
 `Theorems/ConeSquare/OrderFactor` treats Hilbert cube factors constructed

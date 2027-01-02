@@ -339,3 +339,18 @@
 - id: finite-support-and-forks
   name: Finite support extensions and forks
   spaces: [finite-support-extension-real-line, finite-support-extension-discrete-reals, finite-support-extension-real-projective-plane, finite-support-extension-integer-punctured-plane, finite-support-extension-cocountable-reals, finite-support-extension-crowded-ultrafilter, finite-support-extension-single-ultrafilter, fork-power, fork-with-nondiscrete-tips]
+- id: prescribed-homeomorphisms
+  name: Spaces with prescribed homeomorphisms
+  spaces: [marked-contact-topologies, escaping-contact-topologies, fused-contact-topologies, rational-plane-cofinite-lines,
+           integers-dihedral-closed-sets, periodic-motion-spaces, almost-disjoint-motion-spaces,
+           noncompact-almost-disjoint-motions-plus-two-points, periodic-boolean-group, van-mill-times-periodic-boolean,
+           dense-open-punctured-boolean-groups, dense-open-twice-punctured-boolean-group-plus-point,
+           dense-open-twice-punctured-boolean-group-plus-two-points, radial-boolean-sums, radial-boolean-sum-plus-point,
+           radial-boolean-sum-plus-two-points, coarse-punctured-cantor-group, two-copies-of-coarse-punctured-cantor-group,
+           square-of-coarse-punctured-cantor-group, reals-cocountable-ultrafilter, lower-rays-open-long-ray,
+           intervals-open-long-ray, coherent-ordered-line, integer-pair-tails, quadratic-transversal-graphs,
+           additive-transversal-graphs, prime-graph-sums, reflected-graph-sum-infinite-rows,
+           one-point-compactified-boolean-graph, uniquely-homogeneous-graphs-joined-at-a-point,
+           cantor-group-with-rigid-subgroup-doubled, cantor-group-with-rigid-subgroup-doubled-without-a-point,
+           ladder-of-doubled-cantor-groups, stone-cech-cayley-cyclic-two-fixed, transcendental-split-torus,
+           stone-cech-rigid-dendrite-sum, two-copies-of-stone-cech-rigid-dendrite-sum]

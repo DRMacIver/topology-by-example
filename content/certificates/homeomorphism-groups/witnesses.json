@@ -8428,6 +8428,346 @@
     {
       "pattern": "00001100001010100001000",
       "recipe": "sierpinski-join(van-mill-boolean-group, open-extension-paired-leaf-order)"
+    },
+    {
+      "recipe": "lower-rays-open-long-ray",
+      "pattern": "00000010001110000001000"
+    },
+    {
+      "recipe": "quadratic-graph-reflected-characteristic-zero-infinite-rows-separable",
+      "pattern": "00000010011100001101100"
+    },
+    {
+      "recipe": "quadratic-graph-reflected-characteristic-zero-infinite-rows-nonseparable",
+      "pattern": "00000010011100101101100"
+    },
+    {
+      "recipe": "integer-pair-tails",
+      "pattern": "00000011101101001100100"
+    },
+    {
+      "recipe": "reals-cocountable-ultrafilter",
+      "pattern": "00000011101111101001000"
+    },
+    {
+      "recipe": "coherent-ordered-line",
+      "pattern": "00000110001101101101000"
+    },
+    {
+      "recipe": "intervals-open-long-ray",
+      "pattern": "00000110001110100001000"
+    },
+    {
+      "recipe": "additive-graph-reflected-characteristic-zero-nonseparable",
+      "pattern": "00000110011100101101100"
+    },
+    {
+      "recipe": "dense-open-twice-punctured-boolean-group-plus-two-points",
+      "pattern": "00001000001101001000000"
+    },
+    {
+      "recipe": "radial-boolean-sum-plus-two-points",
+      "pattern": "00001000001101101000000"
+    },
+    {
+      "recipe": "dense-open-twice-punctured-boolean-group-plus-point",
+      "pattern": "00001000001111001000000"
+    },
+    {
+      "recipe": "radial-boolean-sum-plus-point",
+      "pattern": "00001000001111101000000"
+    },
+    {
+      "recipe": "quadratic-graph-reflected-odd-characteristic-infinite-rows-separable",
+      "pattern": "00001010011100001101100"
+    },
+    {
+      "recipe": "quadratic-graph-reflected-odd-characteristic-infinite-rows-nonseparable",
+      "pattern": "00001010011100101101100"
+    },
+    {
+      "recipe": "van-mill-times-periodic-boolean",
+      "pattern": "00001011001100111100000"
+    },
+    {
+      "recipe": "two-copies-of-coarse-punctured-cantor-group",
+      "pattern": "00001011001101001000000"
+    },
+    {
+      "recipe": "square-of-coarse-punctured-cantor-group",
+      "pattern": "00001011001110001001000"
+    },
+    {
+      "recipe": "affine-motions-countable-hyperconnected",
+      "pattern": "00001011101100001001000"
+    },
+    {
+      "recipe": "affine-motions-countable-hausdorff",
+      "pattern": "00001011101100001101000"
+    },
+    {
+      "recipe": "affine-motions-uncountable-hyperconnected",
+      "pattern": "00001011101100101001000"
+    },
+    {
+      "recipe": "affine-motions-uncountable-hausdorff",
+      "pattern": "00001011101100101101000"
+    },
+    {
+      "recipe": "dense-open-twice-punctured-boolean-group",
+      "pattern": "00001011101101001001000"
+    },
+    {
+      "recipe": "radial-boolean-sum",
+      "pattern": "00001011101101101001000"
+    },
+    {
+      "recipe": "projective-motions-countable-hyperconnected",
+      "pattern": "00001011101110001001000"
+    },
+    {
+      "recipe": "projective-motions-countable-hausdorff",
+      "pattern": "00001011101110001101000"
+    },
+    {
+      "recipe": "projective-motions-uncountable-hyperconnected",
+      "pattern": "00001011101110101001000"
+    },
+    {
+      "recipe": "projective-motions-uncountable-hausdorff",
+      "pattern": "00001011101110101101000"
+    },
+    {
+      "recipe": "coarse-punctured-cantor-group",
+      "pattern": "00001011101111001001000"
+    },
+    {
+      "recipe": "punctured-radial-boolean-sum",
+      "pattern": "00001011101111101001000"
+    },
+    {
+      "recipe": "noncompact-almost-disjoint-motions-plus-two-points",
+      "pattern": "00001100001101001000000"
+    },
+    {
+      "recipe": "additive-graph-reflected-odd-characteristic-separable",
+      "pattern": "00001110011100001101100"
+    },
+    {
+      "recipe": "additive-graph-reflected-odd-characteristic-nonmetrizable",
+      "pattern": "00001110011100101101000"
+    },
+    {
+      "recipe": "additive-graph-reflected-odd-characteristic-nonseparable",
+      "pattern": "00001110011100101101100"
+    },
+    {
+      "recipe": "affine-motions-countable-hyperconnected-test-set",
+      "pattern": "00001111101100001001000"
+    },
+    {
+      "recipe": "affine-motions-countable-hausdorff-test-set",
+      "pattern": "00001111101100001101000"
+    },
+    {
+      "recipe": "affine-motions-uncountable-hyperconnected-test-set",
+      "pattern": "00001111101100101001000"
+    },
+    {
+      "recipe": "affine-motions-uncountable-hausdorff-test-set",
+      "pattern": "00001111101100101101000"
+    },
+    {
+      "recipe": "almost-disjoint-motions-uncountable-free-compact-open-base",
+      "pattern": "00001111101101001001000"
+    },
+    {
+      "recipe": "almost-disjoint-motions-uncountable-free-compact",
+      "pattern": "00001111101101001011000"
+    },
+    {
+      "recipe": "projective-motions-countable-hyperconnected-test-set",
+      "pattern": "00001111101110001001000"
+    },
+    {
+      "recipe": "projective-motions-countable-hausdorff-test-set",
+      "pattern": "00001111101110001101000"
+    },
+    {
+      "recipe": "projective-motions-uncountable-hyperconnected-test-set",
+      "pattern": "00001111101110101001000"
+    },
+    {
+      "recipe": "projective-motions-uncountable-hausdorff-test-set",
+      "pattern": "00001111101110101101000"
+    },
+    {
+      "recipe": "almost-disjoint-motions-uncountable-fixed-points-compact-open-base",
+      "pattern": "00001111101111001001000"
+    },
+    {
+      "recipe": "almost-disjoint-motions-uncountable-fixed-points-compact",
+      "pattern": "00001111101111001011000"
+    },
+    {
+      "recipe": "quadratic-graph-characteristic-zero-infinite-rows-separable",
+      "pattern": "00010010011100001101100"
+    },
+    {
+      "recipe": "quadratic-graph-characteristic-zero-infinite-rows-nonseparable",
+      "pattern": "00010010011100101101100"
+    },
+    {
+      "recipe": "quadratic-graph-characteristic-zero-finite-rows-separable",
+      "pattern": "00010110011100001101100"
+    },
+    {
+      "recipe": "quadratic-graph-characteristic-zero-finite-rows-nonseparable",
+      "pattern": "00010110011100101101100"
+    },
+    {
+      "recipe": "quadratic-graph-odd-characteristic-infinite-rows-separable",
+      "pattern": "00011010011100001101100"
+    },
+    {
+      "recipe": "quadratic-graph-odd-characteristic-infinite-rows-nonseparable",
+      "pattern": "00011010011100101101100"
+    },
+    {
+      "recipe": "quadratic-graph-characteristic-two-infinite-rows-separable",
+      "pattern": "00011011011100001101100"
+    },
+    {
+      "recipe": "quadratic-graph-characteristic-two-infinite-rows-nonseparable",
+      "pattern": "00011011011100101101100"
+    },
+    {
+      "recipe": "quadratic-graph-odd-characteristic-finite-rows-separable",
+      "pattern": "00011110011100001101100"
+    },
+    {
+      "recipe": "quadratic-graph-odd-characteristic-finite-rows-nonseparable",
+      "pattern": "00011110011100101101100"
+    },
+    {
+      "recipe": "quadratic-graph-characteristic-two-finite-rows-separable",
+      "pattern": "00011111011100001101100"
+    },
+    {
+      "recipe": "quadratic-graph-characteristic-two-finite-rows-nonseparable",
+      "pattern": "00011111011100101101100"
+    },
+    {
+      "recipe": "additive-graph-two-elements-nonmetrizable",
+      "pattern": "00011111011100111101000"
+    },
+    {
+      "recipe": "additive-graph-two-elements-nonseparable",
+      "pattern": "00011111011100111101100"
+    },
+    {
+      "recipe": "fused-contact-projective-words",
+      "pattern": "00100010001110001001000"
+    },
+    {
+      "recipe": "escaping-contact-projective-words",
+      "pattern": "00100010001110001101000"
+    },
+    {
+      "recipe": "integers-dihedral-closed-sets",
+      "pattern": "00100011001100001011000"
+    },
+    {
+      "recipe": "escaping-contact-projective-square",
+      "pattern": "00100011001110001101000"
+    },
+    {
+      "recipe": "escaping-contact-rational-affine",
+      "pattern": "00100011101100001101000"
+    },
+    {
+      "recipe": "escaping-contact-projective-line",
+      "pattern": "00100011101110001101000"
+    },
+    {
+      "recipe": "marked-contact-projective-words",
+      "pattern": "00100110001110001101000"
+    },
+    {
+      "recipe": "marked-contact-projective-square",
+      "pattern": "00100111001110001101000"
+    },
+    {
+      "recipe": "rational-plane-cofinite-lines",
+      "pattern": "00100111101100001001000"
+    },
+    {
+      "recipe": "marked-contact-rational-affine",
+      "pattern": "00100111101100001101000"
+    },
+    {
+      "recipe": "marked-contact-projective-line",
+      "pattern": "00100111101110001101000"
+    },
+    {
+      "recipe": "fused-contact-torsion-projective-words",
+      "pattern": "00101010001110001001000"
+    },
+    {
+      "recipe": "escaping-contact-torsion-projective-words",
+      "pattern": "00101010001110001101000"
+    },
+    {
+      "recipe": "escaping-contact-torsion-projective-square",
+      "pattern": "00101011001110001101000"
+    },
+    {
+      "recipe": "escaping-contact-torsion-affine",
+      "pattern": "00101011101100001101000"
+    },
+    {
+      "recipe": "almost-disjoint-motions-countable-free-ultrafilter",
+      "pattern": "00101011101101001001000"
+    },
+    {
+      "recipe": "escaping-contact-torsion-projective-line",
+      "pattern": "00101011101110001101000"
+    },
+    {
+      "recipe": "almost-disjoint-motions-countable-fixed-points-ultrafilter",
+      "pattern": "00101011101111001001000"
+    },
+    {
+      "recipe": "marked-contact-torsion-projective-words",
+      "pattern": "00101110001110001101000"
+    },
+    {
+      "recipe": "marked-contact-torsion-projective-square",
+      "pattern": "00101111001110001101000"
+    },
+    {
+      "recipe": "marked-contact-torsion-affine",
+      "pattern": "00101111101100001101000"
+    },
+    {
+      "recipe": "almost-disjoint-motions-countable-free-compact-open-base",
+      "pattern": "00101111101101001001000"
+    },
+    {
+      "recipe": "almost-disjoint-motions-countable-free-compact",
+      "pattern": "00101111101101001011000"
+    },
+    {
+      "recipe": "marked-contact-torsion-projective-line",
+      "pattern": "00101111101110001101000"
+    },
+    {
+      "recipe": "almost-disjoint-motions-countable-fixed-points-compact-open-base",
+      "pattern": "00101111101111001001000"
+    },
+    {
+      "recipe": "almost-disjoint-motions-countable-fixed-points-compact",
+      "pattern": "00101111101111001011000"
     }
   ]
 }
