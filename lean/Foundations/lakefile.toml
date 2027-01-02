@@ -16,6 +16,8 @@ roots = ["TopologyByExample.Foundations", "TopologyByExample.Forcing.Logic"]
 globs = [
   "TopologyByExample.Foundations",
   "TopologyByExample.Foundations.Tests.Interface",
+  "TopologyByExample.Foundations.Tests.Maps",
+  "TopologyByExample.Foundations.Examples.CountableCube",
   "TopologyByExample.Forcing.Logic",
   "TopologyByExample.Forcing.Logic.DefinitionTests",
   "TopologyByExample.Forcing.Logic.LawTests",

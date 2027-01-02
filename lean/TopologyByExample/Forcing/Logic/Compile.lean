@@ -180,14 +180,17 @@ private partial def compile (c : Context) (expr : Expr) : Build Term := do
       let p ← compile c t
       let q ← compile c (body.instantiate1 (.sort .zero))
       return ← `(ZFFormula.imp $p $q)
-    unless ← isDefEq t c.domain do throwError "quantification outside the model over {t}"
+    unless ← isDefEq t c.domain do
+      throwError "binder {n} quantifies outside the model over {t}. \
+        Quantify over its internal codes and state their defining relation instead."
     return ← withLocalDeclD n t fun x => do
       let φ ← compile { c with bound := c.bound.push x } (body.instantiate1 x)
       `(ZFFormula.all $φ)
   if e.isAppOfArity ``Exists 2 then
     let t := e.appFn!.appArg!
     unless ← isDefEq t c.domain do
-      throwError "existential quantification outside the model over {t}"
+      throwError "existential quantification outside the model over {t}. \
+        Give an internal witness and its defining relation."
     return ← withLocalDeclD `x t fun x => do
       let φ ← compile { c with bound := c.bound.push x } (mkApp e.appArg! x)
       `(ZFFormula.ex $φ)

@@ -6,6 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Logic
+public import TopologyByExample.Foundations.Menger
+public import TopologyByExample.Foundations.Sequences
+public import TopologyByExample.Foundations.Pullback
 public import TopologyByExample.Foundations.Logic
 public import TopologyByExample.Foundations.SetTheory
 public import TopologyByExample.Foundations.Forcing
