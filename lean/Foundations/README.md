@@ -275,5 +275,6 @@ The main TBE package also interprets this language in transitive classes
 of sets and connects the forcing theorem here to the existing forcing
 constructions. These bridges stay outside the standalone dependency graph.
 
-Code is licensed under Apache 2.0. The file headers record authorship and
-AI assistance.
+Code is licensed under Apache 2.0. The library is primarily AI-authored, working
+under the direction of David R. MacIver. File headers name the responsible
+author, and module docstrings name the AI system.

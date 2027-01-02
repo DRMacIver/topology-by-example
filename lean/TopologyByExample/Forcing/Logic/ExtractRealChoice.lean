@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Logic.RealCodes
 
 /-!
-# Countable tightness of Cantor space implies choice for sets of reals
+# Countable tightness of Cantor space implies countable choice for sets of reals
 
 Only the empty point is used. A countable family accumulating
 there supplies arbitrarily long finite selections. Its injection

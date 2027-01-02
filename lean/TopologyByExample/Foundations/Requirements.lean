@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Logic.Supports
 public import TopologyByExample.Forcing.Logic.NamedAxioms
 public import TopologyByExample.Forcing.Logic.TheoryMaps
 public meta import Lean.Elab.Command
+public meta import Lean.Util.CollectAxioms
 
 /-!
 # Looking up proofs by their first-order conclusions
@@ -69,11 +70,18 @@ private def formula (id : Ident) : CommandElabM Name := do
     throwErrorAt id "expected a named first-order formula"
   return n
 
+/-- Evidence must not rest on `sorry` or on axioms added to Lean. -/
+private def checkAxioms (n : Name) : CommandElabM Unit := do
+  let bad := (← liftCoreM <| collectAxioms n).filter
+    (· ∉ [``propext, ``Classical.choice, ``Quot.sound])
+  unless bad.isEmpty do throwError "{n} depends on {bad}"
+
 /-- Register checked evidence under a named first-order conclusion. -/
 elab "register_requirements " key:ident " from " "[" ids:ident,+ "]" : command => do
   let k ← formula key
   let names ← ids.getElems.mapM resolve
   for n in names do
+    checkAxioms n
     let info ← getConstInfo n
     liftTermElabM <| checkEvidence (mkConst k) info.type
   modifyEnv fun env => names.foldl (fun e n => registry.addEntry e (k, n)) env
@@ -82,6 +90,7 @@ elab "register_requirements " key:ident " from " "[" ids:ident,+ "]" : command =
 elab "register_replay " key:ident " via " id:ident : command => do
   let k ← formula key
   let n ← resolve id
+  checkAxioms n
   let t := (← getConstInfo n).type
   unless t.isAppOfArity ``AxiomSystem.Implies 2 do
     throwErrorAt id "expected a proof of theory implication"

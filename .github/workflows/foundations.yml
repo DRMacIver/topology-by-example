@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/foundations.yml'
+      - 'LICENSE'
       - 'lean/lean-toolchain'
       - 'lean/Foundations/**'
       - 'lean/TopologyByExample/Foundations.lean'
@@ -15,6 +16,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/foundations.yml'
+      - 'LICENSE'
       - 'lean/lean-toolchain'
       - 'lean/Foundations/**'
       - 'lean/TopologyByExample/Foundations.lean'
