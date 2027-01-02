@@ -1,20 +1,20 @@
 {
   "schema_version": "2.0",
-  "generated": "2026-12-29",
+  "generated": "2027-01-01",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11735,
+  "total_problems": 11737,
   "total_modules": 87,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 973,
-      "B": 5592,
+      "B": 5594,
       "C": 5074
     },
     "by_logical_type": {
-      "Type C (Consistency)": 898,
+      "Type C (Consistency)": 900,
       "Type A (ZFC)": 10717,
       "Type B (Conditional)": 120
     },
@@ -22,10 +22,10 @@
       "literature": 4894,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
-      "classification": 471
+      "classification": 473
     },
     "by_wave": {
-      "Core": 7480,
+      "Core": 7482,
       "Wave 4 (Recent Progress/EGT/HSTT)": 638,
       "Wave 1 (OPIT I & II)": 1186,
       "Wave 3 (Monographs)": 1031,
@@ -34,7 +34,7 @@
     "by_domain": {
       "set-theoretic-topology": {
         "label": "Set-Theoretic Topology",
-        "count": 1143
+        "count": 1145
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
@@ -382,7 +382,7 @@
       "JournalFollowUps": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
-        "count": 20
+        "count": 22
       },
       "RankedTriples01": {
         "wave": "Core",
@@ -321508,7 +321508,7 @@
       "status_notes": "No under CH by the paired generators of TBE-OP-0869. Yes when the tower number exceeds ℵ₁, since countably compact groups of countable tightness are then omega-bounded. Follow-up to TBE-OP-0677 (resolved in TBE-J-00046 by an omega-bounded Boolean group with t(G) <= c^{++} < c^{+++} = t(G x G)). Shakhmatov's Problem L8 in Pearl (2003, p. 40) explicitly asks this countable-tightness question separately; literature searches through 2026 located no ZFC resolution.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 41,
+      "lean_line": 43,
       "rank": 11192
     },
     {
@@ -321541,7 +321541,7 @@
       "status_notes": "Yes. Follow-up to TBE-OP-0891. Vaughan's first-countable Tychonoff space is ω-bounded and nonnormal, whereas every ω-bounded subspace of a Hausdorff group of countable tightness is normal. Sequential groups are countably tight, so the space embeds in no Hausdorff sequential group. The normal version is TBE-OP-11241.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 50,
+      "lean_line": 52,
       "rank": 11193
     },
     {
@@ -321575,7 +321575,7 @@
       "status_notes": "Follow-up to TBE-OP-0891, whose example is not Tychonoff. Under diamond a first-countable normal Hausdorff space, a two-to-one preimage of ω₁ of a kind studied by Nyikos, admits no continuous injection into a Hausdorff group of countable tightness, so it embeds in no Hausdorff sequential group. Existence in ZFC is not settled here. The Tychonoff version TBE-OP-11240 is answered in ZFC by Vaughan's nonnormal ω-bounded space. That argument shows only that ω-bounded subspaces of countably tight Hausdorff groups are normal, so it does not apply here.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 60,
+      "lean_line": 62,
       "rank": 11194
     },
     {
@@ -321608,7 +321608,7 @@
       "status_notes": "Follow-up to TBE-OP-0441 (resolved in TBE-J-00024 with hL(C_p(X)) = aleph_1 < aleph_2 = hL(C_p(X) x C_p(X))). The countable case holds under PFA and fails under CH.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 70,
+      "lean_line": 72,
       "rank": 11195
     },
     {
@@ -321641,7 +321641,7 @@
       "status_notes": "Follow-up to TBE-OP-0442 (resolved in TBE-J-00024 with s(C_p(X)) = aleph_1 < aleph_2 = s(C_p(X) x C_p(X))). As noted in TBE-J-00024, the countable-spread case s(C_p(X)) = aleph_0 remains open in ZFC.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 80,
+      "lean_line": 82,
       "rank": 11196
     },
     {
@@ -321673,7 +321673,7 @@
       "status_notes": "Follow-up to TBE-OP-0464 (refuted in TBE-J-00045 by the continuum-sized discrete MAP group of null-homotopic continuous self-maps of S^3). Literature searches through 2026 located no resolution for countable discrete MAP groups.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 90,
+      "lean_line": 92,
       "rank": 11197
     },
     {
@@ -321706,7 +321706,7 @@
       "status_notes": "Settled; the solution record describes the answer. Follow-up to TBE-OP-0622 (resolved in TBE-J-00054 for Hausdorff spaces). Every countable regular space is zero-dimensional and hence disconnected, so Urysohn (T_{2.5}) is the sharp strengthening.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 100,
+      "lean_line": 102,
       "rank": 11198
     },
     {
@@ -321740,7 +321740,7 @@
       "status_notes": "Follow-up to TBE-OP-0075 (resolved in TBE-J-00032 by a Tychonoff connected irresolvable subspace of [0, 1]^{2^c}). No Lindelöf space can serve as an example, by the solution of TBE-OP-2664; whether a normal example exists in ZFC is not settled here.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 111,
+      "lean_line": 113,
       "rank": 11199
     },
     {
@@ -321761,7 +321761,7 @@
       "status_notes": "Follow-up to TBE-OP-0811 (resolved in TBE-J-00049). Literature searches through 2026 located no proof or counterexample for closure of sober-product multipliers under finite products.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 119,
+      "lean_line": 121,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "domain": "general-ordered-topology",
       "domain_label": "General, Ordered & Generalized Metric Spaces",
@@ -321793,7 +321793,7 @@
       "status_notes": "Follow-up to TBE-OP-0811 (resolved in TBE-J-00049 using a dcpo with a greatest element). Literature searches through 2026 located no top-free non-core-compact sober-product multiplier.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 133,
+      "lean_line": 135,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "domain": "general-ordered-topology",
       "domain_label": "General, Ordered & Generalized Metric Spaces",
@@ -321825,7 +321825,7 @@
       "status_notes": "Follow-up to TBE-OP-0464 (refuted in TBE-J-00045 for a continuum-sized discrete MAP group). Literature searches through 2026 located no resolution for finitely generated discrete MAP groups.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 144,
+      "lean_line": 146,
       "wave": "Wave 1 (OPIT I & II)",
       "domain": "topological-groups",
       "domain_label": "Topological Groups & Topological Algebra",
@@ -321856,7 +321856,7 @@
       "status_notes": "Follow-up to TBE-OP-0464 and TBE-OP-1151 (both refuted simultaneously by C_0(S^3, S^3) in TBE-J-00045). Literature searches through 2026 located no example separating evaluation non-density from Bohr compactification non-isomorphism.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 154,
+      "lean_line": 156,
       "wave": "Wave 1 (OPIT I & II)",
       "domain": "topological-groups",
       "domain_label": "Topological Groups & Topological Algebra",
@@ -321889,7 +321889,7 @@
       "status_notes": "Settled; the solution record describes the answer. Follow-up to TBE-OP-0622 (resolved in TBE-J-00054).",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 174,
+      "lean_line": 176,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "domain": "general-ordered-topology",
       "domain_label": "General, Ordered & Generalized Metric Spaces",
@@ -321923,7 +321923,7 @@
       "status_notes": "Settled; the solution record describes the answer. Follow-up to TBE-OP-0622 (resolved in TBE-J-00054).",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 185,
+      "lean_line": 187,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "domain": "general-ordered-topology",
       "domain_label": "General, Ordered & Generalized Metric Spaces",
@@ -321955,7 +321955,7 @@
       "status_notes": "Follow-up to TBE-OP-0677 (resolved in TBE-J-00046 at c^{++} -> c^{+++}). Yes under GCH, by an ω-bounded Boolean group built from a matrix indexed by ω₂. Existence in ZFC is not settled here. Literature searches through 2026 located no ZFC omega-bounded group with tightness jump at aleph_1.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 195,
+      "lean_line": 197,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "domain": "topological-groups",
       "domain_label": "Topological Groups & Topological Algebra",
@@ -321987,7 +321987,7 @@
       "status_notes": "Follow-up to TBE-OP-0677 (resolved at the square in TBE-J-00046). Literature searches through 2026 located no ZFC countably compact group with t(G) = t(G^2) < t(G^3).",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 203,
+      "lean_line": 205,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "domain": "topological-groups",
       "domain_label": "Topological Groups & Topological Algebra",
@@ -322018,7 +322018,7 @@
       "status_notes": "Follow-up to TBE-OP-0843 (resolved for the second iterate in TBE-J-00053). Literature searches through 2026 located no resolution for third iterated C_p-spaces.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 212,
+      "lean_line": 214,
       "wave": "Wave 3 (Monographs)",
       "domain": "cp-theory-function-spaces",
       "domain_label": "C_p-Theory & Function Spaces",
@@ -322049,7 +322049,7 @@
       "status_notes": "Follow-up to TBE-OP-0843 (TBE-J-00053 proves finiteness, countability, and infinite cardinality invariance). Literature searches through 2026 located no ZFC resolution for compactness under C_p(C_p(X)) homeomorphisms.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 221,
+      "lean_line": 223,
       "wave": "Wave 3 (Monographs)",
       "domain": "cp-theory-function-spaces",
       "domain_label": "C_p-Theory & Function Spaces",
@@ -322084,7 +322084,7 @@
       "status_notes": "Follow-up to TBE-OP-0721 (refuted in TBE-J-00056 via circle-pair independence). Literature searches through 2026 located no proof or counterexample for the rank-one converse.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 232,
+      "lean_line": 234,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "domain": "continua-dimension",
       "domain_label": "Continua, Hyperspaces & Dimension Theory",
@@ -322115,7 +322115,7 @@
       "status_notes": "Follow-up to TBE-OP-0738 (resolved in TBE-J-00050 by the dual of the minimal Fubini-closed ideal). Literature searches through 2026 located no ZFC construction of two non-isomorphic idempotent homogeneous free filters on N. The labelled-tree construction gives two such filters in ZFC.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 249,
+      "lean_line": 251,
       "wave": "Wave 1 (OPIT I & II)",
       "domain": "set-theoretic-topology",
       "domain_label": "Set-Theoretic Topology",
@@ -337100,6 +337100,74 @@
       "difficulty_reason": "A second measurable cardinal supplies a second ultrafilter in the known regular construction. The one-ultrafilter grid fails regularity at its extra point.",
       "literature_search": "A December 2026 search for regular MCP spaces from a single measurable cardinal found the bounds of Good and Knight but no decision of the regular variant.",
       "points": 60
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.JournalFollowUps.OptimalRowIdealsBelowContinuum",
+      "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
+      "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
+      "lean_line": 272,
+      "wave": "Core",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "classification",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 78,
+      "tier": "B",
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "model_question": "consistent",
+      "rank": 11739,
+      "title": "Optimal realisation of row ideals below the continuum",
+      "statement_prose": "Is it consistent that 𝔭 < 𝔠 and every nested triple of row ideals has an optimal realisation at the unique nonisolated point of a countable Hausdorff Fréchet–Urysohn space? Optimality means satisfying each α-property, tail rule or infinite-intersection rule for which the triple passes the corresponding test.",
+      "standing_assumptions": [
+        "ZFC",
+        "Ideals on ℕ contain the finite sets, and full ideals are allowed."
+      ],
+      "locator": "TBE-J-00122, Open Question 8.1",
+      "follow_up_to": "TBE-OP-11573",
+      "axioms_or_forcing_note": "The question concerns a model with 𝔭 < 𝔠. Under 𝔭 = 𝔠 the realisation theorem holds.",
+      "status_notes": "Answered affirmatively in TBE-J-00132. Finite forcing conditions give simultaneous row bounds with 𝔭 = 𝔟 = ℵ₁ and 𝔡 = 𝔠 = ℵ₂. TBE-OP-11787 asks for the extra conclusion on countable powers.",
+      "difficulty": "D4",
+      "difficulty_reason": "The matrix construction simultaneously solves all earlier orthogonality requirements at each of continuum many stages. Below the continuum the pseudointersection argument can fail before the recursion ends.",
+      "literature_search": "A search of work on sequence amalgamation, selection principles and ideals, including Nyikos, Dow, Clontz and Tsaban–Zdomskyy, found no decision of universal optimal realisation with 𝔭 < 𝔠.",
+      "bounty": 120,
+      "id": "TBE-OP-11786"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.JournalFollowUps.OptimalRowPowersBelowContinuum",
+      "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
+      "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
+      "lean_line": 281,
+      "wave": "Core",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "classification",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 78,
+      "tier": "B",
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "model_question": "consistent",
+      "rank": 11740,
+      "title": "Optimal row ideals with a strongly Fréchet–Urysohn countable power",
+      "statement_prose": "Is it consistent that 𝔭 < 𝔠 and every nested triple (B, H, T) of row ideals has an optimal realisation at the unique nonisolated point of a countable Hausdorff Fréchet–Urysohn space X, with the countable power of X strongly Fréchet–Urysohn whenever T is tall? Here optimality asks for all the tail and infinite-intersection rules allowed by the triple and for α₄ when T is tall.",
+      "standing_assumptions": [
+        "ZFC",
+        "Ideals on ℕ contain the finite sets, and full ideals are allowed."
+      ],
+      "locator": "TBE-J-00132, Open Question 7.1",
+      "follow_up_to": "TBE-OP-11786",
+      "axioms_or_forcing_note": "Under 𝔭 = 𝔠 the countable-power conclusion is part of TBE-J-00122. The question requires 𝔭 < 𝔠.",
+      "status_notes": "TBE-J-00132 constructs a model giving optimality for all nested triples with 𝔭 = 𝔟 = ℵ₁ and 𝔡 = 𝔠 = ℵ₂. Its construction does not establish the extra countable-power conclusion.",
+      "difficulty": "D4",
+      "difficulty_reason": "The list bounds preserve pointwise selection and exclude excessive convergence. A power requires simultaneous approximation from a family of tuples. The original pseudointersection step uses 𝔭 = 𝔠.",
+      "literature_search": "A search on powers of Fréchet–Urysohn spaces, row ideals, products of convergent sequences and related work of Nogura and Nyikos found no resolution with 𝔭 < 𝔠.",
+      "bounty": 120,
+      "id": "TBE-OP-11787"
     }
   ],
   "legacy_points": {

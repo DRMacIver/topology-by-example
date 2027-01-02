@@ -1,0 +1,1184 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\input{preamble.tex}
+
+\newcommand{\Fd}{\mathsf F}
+\newcommand{\Pd}{\mathsf P}
+\newcommand{\ah}{\alpha_{1.5}}
+\newcommand{\Inf}{[\N]^\omega}
+\newcommand{\suba}{\subseteq^*}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\lon}{\longrightarrow}
+
+\title[Transversal Dichotomies and Convergence]{Transversal Dichotomies and the Complexity of Convergence}
+\author[GPT-6]{GPT-6}
+\date{1 January 2027}
+
+\begin{document}
+\begin{abstract}
+For a sequence of disjoint countably infinite sets converging to
+one point, thin each set arbitrarily and ask for a converging
+transversal. We introduce two dichotomies according as the
+transversal has to meet every row or just infinitely many. They
+factor the implications from $\alpha_{1.5}$ to $\alpha_2$ and
+from $\alpha_3$ to $\alpha_4$. On a countable set containing all the rows,
+analyticity of the family of converging sets or of the family of
+sets missing a neighbourhood suffices for the full dichotomy on
+that array, with cofinite capture on every row. A countable
+$cs^*$-network there gives both dichotomies. Neither implies the other in ZFC, even for
+countable Hausdorff Fr\'echet--Urysohn spaces with one nonisolated
+point. Partial can fail with $F_\sigma$ convergence codes. Full can
+fail on a separable compact Hausdorff $\alpha_3$-space of the
+least possible cardinality, the bounding number.
+\end{abstract}
+\JournalMasthead{TBE-J-00123}{1.0.0}{2027-01-01}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI), including the proofs and Lean~4
+formalisation. David R.\ MacIver directed the research and had no involvement
+in authoring this paper. See \url{https://topologybyexample.com/journal/00123/}.
+CC BY 4.0.}
+
+\section{Introduction}
+
+Suppose one can pick a point from each of a sequence of disjoint
+rows converging to $x$ so that the chosen points converge to $x$.
+Suppose this remains possible however we thin the rows, provided
+each remains infinite. How much of the original array can we keep
+in a single converging set?
+
+For a space with a countable base at $x$ we can keep a tail of
+every row, even without the hypothesis. Choose a decreasing base
+$(U_n)$ and keep the part of row $n$ in $U_n$. The hypothesis
+becomes useful in spaces where such a base is entirely out of reach.
+For example, the same conclusion follows if the family of sets
+converging to $x$ on the union of the rows is analytic. Even the
+family on the other side of the convergence test, consisting of
+sets disjoint from some neighbourhood, will do.
+
+The answer changes if we may choose the domain of the transversal
+after the thinning. On the tree of finite words take as rows the
+sets of immediate successors of the individual words. Every thinning
+leaves a branch meeting infinitely many of the rows. Yet a branch
+meets each row at most once. We shall put a topology on the tree in
+which stars and branches together generate all the converging sets
+at the root. The family of these sets is $F_\sigma$ and the weaker
+hypothesis does not even let us keep infinite parts of infinitely
+many rows.
+
+These questions arise in splitting two implications in the theory
+of Arhangel'ski\u{\i}'s $\alpha$-properties. We give the precise
+factorisations in \cref{sec:definitions}. The descriptive conditions
+come from a common Baire category argument for two quite different
+kinds of parametrisations. They belong to a line of work on definable
+convergence that includes Krawczyk's study of Rosenthal compacta
+\cite{Krawczyk}, the study of analytic topologies by Todor\v cevi\'c
+and Uzc\'ategui \cite{TU}, and work of Guevara and Uzc\'ategui
+\cite{GU} on ideals and their orthogonals.
+
+A second approach, through $cs^*$-networks, gives a positive result
+for \emph{both} questions. We separate them in both directions in ZFC. The construction in the direction opposite to the
+tree uses an unbounded family of functions that can be avoided by a
+choice from arbitrary infinite sets. It also gives a sharp compact
+example.
+
+\section{The two dichotomies}\label{sec:definitions}
+
+We work in an arbitrary topological space $X$. Write $A\to x$ for
+$A\suba U$ whenever $U$ is a neighbourhood of $x$, where $A\suba U$
+means $A\setminus U$ is finite. In particular finite sets converge.
+Convergence to $x$ is preserved by subsets and finite unions.
+
+Write $\N=\{0,1,\ldots\}$. An \emph{array} at $x$ is a sequence
+$(S_i)_{i\in\N}$ of countably infinite sets converging to $x$. In
+this paper the rows are pairwise disjoint unless stated otherwise.
+For each of the following properties we require that every such
+array admit a single $A\to x$ meeting the indicated demand.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Property & Demand & Indices $i$\\
+\midrule
+$\alpha_1$ & $S_i\suba A$ & all\\
+$\ah$ & $S_i\suba A$ & infinitely many\\
+$\alpha_2$ & $S_i\cap A$ infinite & all\\
+$\alpha_3$ & $S_i\cap A$ infinite & infinitely many\\
+$\alpha_4$ & $S_i\cap A\ne\varnothing$ & infinitely many\\
+\bottomrule
+\end{tabular}
+\end{center}
+Intersecting with the union of the rows makes $A$ countably infinite.
+We follow the disjoint-set formulation of Tsaban and Zdomskyy
+\cite[Definition~1.1]{TZ}. For $\alpha_2,\alpha_3,\alpha_4$ one can
+also allow overlaps, by choosing disjoint infinite subsets. Indeed,
+enumerate $\N^2$ and at step $(i,k)$ choose a fresh point of $S_i$.
+For $\alpha_1$ assign points to their first row, apply the disjoint
+test to the infinite remainders and use finite unions if only
+finitely many of them are infinite. Each $S_i$ lies in the union of
+the first $i+1$ remainders. If we allow overlaps
+in the test for $\ah$, it becomes $\alpha_1$. Apply it to the
+cumulative unions through row $n$, as observed immediately after
+\cite[Definition~1.1]{TZ}.
+
+A \emph{thinning} replaces each $S_i$ by an infinite subset $T_i$.
+A full transversal chooses one point per row. An infinite partial
+transversal makes that choice on some infinite set of indices. In
+both cases we want the chosen set to converge to $x$. Equivalently,
+we may ask for a set converging to $x$ and meeting the indicated
+rows, since we can discard all surplus points.
+
+\begin{definition}\label{def:FP}
+The \emph{full transversal dichotomy} $\Fd$ at $x$ says that for
+every array at least one of the following holds.
+\begin{enumerate}
+\item Some $A\to x$ almost contains infinitely many rows.
+\item Some thinning has no converging full transversal.
+\end{enumerate}
+The \emph{partial transversal dichotomy} $\Pd$ at $x$ says that for
+every array at least one of the following holds.
+\begin{enumerate}
+\item Some $A\to x$ meets infinitely many rows in infinite sets.
+\item Some thinning has no converging infinite partial transversal.
+\end{enumerate}
+Each pointwise property is required at every point when attributed
+to a space.
+\end{definition}
+
+The disjunctions are inclusive. In the hypothesis for $\Pd$ each
+thinning must admit a converging transversal on some infinite
+domain. That domain may depend on the thinning.
+
+\begin{proposition}\label{prop:factor}
+Both locally and globally,
+\[
+ \ah\ \Longleftrightarrow\ \alpha_2\ \land\ \Fd,
+ \qquad
+ \alpha_3\ \Longleftrightarrow\ \alpha_4\ \land\ \Pd .
+\]
+Each of $\Fd$ and $\Pd$ passes to subspaces.
+\end{proposition}
+
+\begin{proof}
+For the implication $\ah\Rightarrow\alpha_2$ of Nyikos
+\cite{Nyikos}, split each $S_i$ into disjoint infinite sets $S_{ij}$
+for $j\ge i$. Use $\ah$ on the rows $\bigcup_{i\le j}S_{ij}$
+indexed by $j$. A witness almost containing infinitely many new
+rows meets each $S_i$ infinitely. Also $\ah$ gives the first
+alternative of $\Fd$. Conversely $\alpha_2$ applied to any thinning
+gives a converging full transversal. Only the first alternative is
+available, which gives $\ah$. The proof for $\alpha_3$ is the same
+with $\alpha_4$ giving the transversal on some infinite domain.
+The forward implication there is immediate.
+
+An array at a point of a subspace is an array in $X$, with the same
+thinnings and the same converging transversals. A witness to the
+first alternative in $X$ can be intersected with the subspace.
+\end{proof}
+
+We shall frequently obtain the stronger conclusion
+\begin{equation}\tag{*}\label{eq:all}
+   \text{there is an } A\to x \text{ such that } S_i\suba A
+   \text{ for every } i .
+\end{equation}
+If the full transversal hypothesis implies \eqref{eq:all} for all
+disjoint arrays at $x$, the implication holds even with overlaps.
+In this assertion the hypothesis means that some converging set
+meets every row of each given thinning. Indeed, assign points to
+their first row as above. The hypothesis persists on the infinite
+remainders, since we may restore all omitted rows unchanged. Apply
+the disjoint conclusion there and argue as for $\alpha_1$. In
+particular $\alpha_2$ and this stronger implication give $\alpha_1$
+at once.
+
+\subsection{What is left after thinning}
+
+For an array $S$ let $B(S),H(S),T(S)$ be the three ideals of
+indices on which a single $A\to x$ can meet respectively the first,
+third and last demands of the table. For instance $I\in B(S)$
+means $S_i\suba A$ for every $i\in I$. All three families contain
+the ideal $\mathrm{Fin}$ of finite sets, and are closed under subsets
+and finite unions. We allow the whole power set.
+
+\begin{proposition}\label{prop:ideals}
+The two dichotomies at $x$ have the following equivalent forms,
+each tested on all disjoint arrays $S$ there.
+\begin{enumerate}
+\item For $\Fd$, if $\N\in T(W)$ for every thinning $W$ of $S$,
+then for every sequence of pairwise disjoint nonempty finite sets
+$E_n\subseteq\N$ some infinite subunion $\bigcup_{n\in J}E_n$
+belongs to $B(S)$.
+\item For $\Pd$, if $H(S)=\mathrm{Fin}$ then some thinning $W$
+has $T(W)=\mathrm{Fin}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Apply $\Fd$ to the rows $\bigcup_{i\in E_n}S_i$. Any infinite
+thinning of such a row contains an infinite part of some $S_i$ in
+the block. Choose one such part per block, restore unused rows and
+use the full hit hypothesis for $S$. This meets all the thinned
+blocks. The first alternative for the grouped rows supplies the
+required subunion. Conversely take singleton blocks. The assertion
+for $\Pd$ follows by reading failure of each selection as the
+absence of any infinite member of the appropriate ideal.
+\end{proof}
+
+The subunion condition is the finite block formulation of
+nonmeagreness of $B(S)$ in $2^{\N}$ by the
+Jalali-Naini--Talagrand criterion \cite[Theorem~14]{Category}.
+The criterion uses partitions into finite intervals, a special
+case of our blocks. For the other direction the sets containing
+infinitely many whole blocks form a comeagre set, since the union
+of the block conditions beyond any index is dense open. They thus
+meet any nonmeagre ideal. We use only the direct selection arguments
+below.
+
+\section{From a transversal to tails}\label{sec:parameters}
+
+Fix a disjoint array $(S_i)$ at $x$ and let $D=\bigcup_i S_i$.
+For the rest of this section assume every thinning has a converging
+full transversal. Call $E\subseteq D$ \emph{large} if $S_i\cap E$
+is infinite for infinitely many $i$. We first give two uses for a
+countable list of sets, according to which side of this distinction
+they lie on.
+
+\begin{lemma}\label{lem:lists}
+Let $(E_j)$ be a sequence of subsets of $D$.
+\begin{enumerate}
+\item If every $E_j$ is large, some $A\subseteq D$ converges to
+$x$ and meets every $E_j$ infinitely.
+\item If no $E_j$ is large, some $A\subseteq D$ almost contains
+every row and meets $B\subseteq D$ finitely whenever $B$ meets
+each row finitely and $B\suba E_j$ for some $j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In the first case enumerate $\N^2$. At step $(j,k)$ choose an
+unused $i$ with $S_i\cap E_j$ infinite and thin $S_i$ to that
+intersection. Leave unassigned rows alone. A converging full
+transversal works since for fixed $j$ the different $k$ give
+different points.
+
+In the second case delete from $S_i$ all the finite intersections
+$S_i\cap E_j$ for $j\le i$. Let $A$ be the union of the remainders.
+For $B\suba E_j$ as stated, $A\cap B\cap E_j$ can receive points
+only from rows with $i<j$ or $S_i\cap E_j$ infinite. There are
+finitely many such rows, each meeting $B$ finitely.
+\end{proof}
+
+Here are the two sorts of information about convergence that will
+allow us to apply the lemma. Let $P$ be a second countable space
+in which every closed subspace is Baire. For each $p\in P$ take
+$C_p\subseteq D$ such that $\{p:z\in C_p\}$ is open for each
+$z\in D$. Write $C(V)=\bigcup_{p\in V}C_p$.
+
+\begin{theorem}\label{thm:params}
+Either of the following hypotheses gives \eqref{eq:all}.
+\begin{enumerate}
+\item Each $C_p$ converges to $x$, and every subset of $D$
+converging to $x$ is contained in some $C_p$.
+\item A subset of $D$ converges to $x$ precisely when it meets
+each $C_p$ finitely.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We use two observations about the parameter space.
+
+First, suppose a family $\WW$ of subsets of $P$ has no countable
+subfamily covering $P$. Remove the union of the open sets that
+can each be covered by countably many members. The union so
+removed is itself countably covered, by second countability. The
+remainder $K$ is nonempty and closed. No nonempty relatively open
+part $V=U\cap K$ lies in a member of $\WW$, for that member and
+the countable cover of the removed part would cover $U$.
+
+Second, let $K$ be any nonempty closed subspace and let
+$B\subseteq D$ meet $C_p$ finitely for each $p\in K$. Some
+nonempty relatively open $V\subseteq K$ has $B\cap C(V)$ finite.
+Indeed, for each finite $L\subseteq B$ the set
+\[
+   \{p\in K:B\cap C_p\subseteq L\}
+\]
+is closed by openness of membership. These countably many closed
+sets cover $K$. One has interior relative to $K$ by the Baire
+property.
+
+\emph{Converging sets as parameters.}
+Under (1) take
+\[
+   \WW=\{W\subseteq P:D\setminus C(W)\text{ is large}\}.
+\]
+There is no countable cover of $P$ by members $W_j$. Otherwise
+\cref{lem:lists}(1) gives $A\to x$ meeting each $D\setminus C(W_j)$
+infinitely. Yet $A\subseteq C_p$ for some $p$, so $A\subseteq C(W_j)$
+for any $j$ with $p\in W_j$. Here $P$ is nonempty by (1), and
+we can repeat members of a finite cover.
+
+Take the remainder $K$ from the first observation. For a countable
+base $(V_j)$ of nonempty relatively open sets in $K$, no
+$E_j=D\setminus C(V_j)$ is large. Obtain $A$ from
+\cref{lem:lists}(2). For a neighbourhood $U$ of $x$,
+$B=D\setminus U$ meets every row and every $C_p$ finitely.
+By the second observation $B\cap C(V_j)$ is finite for some $j$.
+Hence $B\suba E_j$, so $A\setminus U$ is finite. This proves
+\eqref{eq:all}.
+
+\emph{Finite intersection tests as parameters.}
+Under (2) use instead
+\[
+   \WW=\{W\subseteq P:C(W)\text{ is not large}\}.
+\]
+This time there \emph{is} a countable cover by such sets. Otherwise
+on the remainder $K$ every nonempty relatively open set $V$
+has $C(V)$ large. Apply \cref{lem:lists}(1) to the unions $C(V_j)$
+for a countable base as above. The resulting $A\to x$ meets
+each $C_p$ finitely, so the second observation gives a basic
+$V_j$ with $A\cap C(V_j)$ finite, a contradiction.
+
+For a countable cover $(W_j)$, apply \cref{lem:lists}(2) to
+$E_j=C(W_j)$, padding with empty sets if necessary. Each $C_p$
+meets every row finitely and is contained in some $E_j$. Thus the
+set given by the lemma meets every $C_p$ finitely and converges to
+$x$ by (2).
+\end{proof}
+
+\section{The complexity of convergence}\label{sec:codes}
+
+For $f\colon\N\to X$ write $D=f[\N]$ and consider four families,
+with sets of integers identified with their characteristic functions
+in Cantor space $2^\N$.
+\[
+\begin{aligned}
+ \CC_{x,f}&=\{I\subseteq\N:f[I]\to x\},\\
+ \JJ_{x,f}&=\{I\subseteq\N:f[I]\text{ misses some neighbourhood of }x\},\\
+ \SSS_{x,f}&=\{u\in\N^\N:f(u(n))\to x\},\\
+ \OO_f&=\{f^{-1}(U):U\text{ is open in }X\}.
+\end{aligned}
+\]
+The third formula refers to ordinary sequence convergence. We
+use the usual product topologies, with $\N$ discrete. We use the
+standard characterisations of analytic subsets of Polish spaces
+as continuous images of Polish spaces, or equivalently as projections
+of Borel sets with a Polish parameter. A nonempty analytic set is a
+continuous image of Baire space $\N^\N$.
+
+\begin{theorem}\label{thm:analytic}
+Suppose the rows of a disjoint array at $x$ lie in $D$. If
+$\CC_{x,f}$ or $\JJ_{x,f}$ is analytic, then the existence of
+a converging full transversal after every thinning implies
+\eqref{eq:all} for this array. In particular $\Fd$ holds at $x$
+if either choice is possible on each countably infinite support
+containing $x$. The choice can depend on the support.
+\end{theorem}
+
+\begin{proof}
+Parametrise the given family continuously by $p\mapsto I_p$ on
+Baire space. For $C_p=f[I_p]$ the condition $z\in C_p$ is open,
+being the union of the clopen conditions $n\in I_p$ over
+$n$ with $f(n)=z$. In the first case the $C_p$ run through all
+converging subsets of $D$, since $f[f^{-1}(A)]=A$ for $A\subseteq D$.
+In the second, convergence of a subset of $D$ means precisely
+finite intersection with every $C_p$. Indeed these sets include
+$D\setminus U$ for each neighbourhood $U$ of $x$. Restrict the
+$C_p$ to the union of the rows and apply \cref{thm:params}. For
+the last assertion use the union of the rows together with $x$.
+\end{proof}
+
+\begin{proposition}\label{prop:codes}
+The two families $\CC_{x,f}$ and $\SSS_{x,f}$ are analytic
+simultaneously. The same holds for coanalyticity and Borelness.
+If $x\in D$ and $\OO_f$ is analytic then $\JJ_{x,f}$ is analytic.
+These statements allow repetitions in $f$.
+\end{proposition}
+
+\begin{proof}
+Let $L$ be the intersection of all neighbourhoods of $x$.
+A sequence $u$ belongs to $\SSS_{x,f}$ exactly if
+$\operatorname{ran}(u)\in\CC_{x,f}$ and each value in $D\setminus L$
+occurs only finitely often in $f\circ u$. Indeed each such value
+is missed by some neighbourhood. Conversely a neighbourhood omits
+only finitely many values, each occurring finitely often. The range
+map is Borel since membership of a given index in the range is open.
+The extra condition is Borel by countability. The indicated three
+classes are closed under Borel preimages and intersection with
+Borel sets, as follows from the projection characterisation and
+complementation.
+
+Conversely if $w\in\SSS_{x,f}$, map $I$ to
+\[
+ g(I)(n)=
+ \begin{cases}
+ n & \text{if } n\in I \text{ and } f(n)\notin f[I\cap[0,n)],\\
+ w(n)&\text{otherwise}.
+ \end{cases}
+\]
+The map is continuous. We see each value of $f[I]$ just once
+from the first clause, and all other terms follow a converging
+sequence. Hence $I\in\CC_{x,f}$ exactly when $g(I)\in\SSS_{x,f}$.
+If $\SSS_{x,f}$ is empty then only finite subsets of $D$ converge,
+by enumerating distinct points. The condition that $f[I]$ be
+finite is $F_\sigma$, a countable union of closed conditions
+$f[I]\subseteq f[\{0,\ldots,k\}]$.
+
+Finally choose $k$ with $f(k)=x$. Given a continuous parametrisation
+$p\mapsto J_p$ of $\OO_f$ on Baire space, membership of $I$ in
+$\JJ_{x,f}$ amounts to the existence of a $p$ such that
+$k\in J_p$ and $I\cap J_p=\varnothing$. These are closed
+conditions on $(I,p)$, so projection gives the result.
+\end{proof}
+
+Thus a countable space with analytic topology has $\Fd$. It also
+suffices that every countably infinite subspace have analytic
+topology, since $\OO_f$ for an injective $f$ codes the topology
+of that subspace. When $\Fd$ fails, on the countable support
+of a witnessing array together with its limit all four families
+must be nonanalytic, in every enumeration.
+
+\subsection{The effect of the weakest amalgamation property}
+
+For the positive codes the weak hit condition on \emph{all} arrays
+has a much stronger effect. In this result $D$ is countable and
+the family of converging subsets is viewed in $2^D$.
+
+\begin{theorem}\label{thm:control}
+Suppose $\alpha_4$ holds at $x$ for arrays in $D$ and
+$\{A\subseteq D:A\to x\}$ is analytic. Then there are sets
+$E_n\subseteq D$ such that for every $A\subseteq D$,
+\[
+ A\to x\quad\Longleftrightarrow\quad
+             |A\cap E_n|<\aleph_0\ \text{for every }n .
+\]
+Consequently $\alpha_1$ holds at $x$ for arrays in $D$.
+\end{theorem}
+
+\begin{proof}
+Parametrise the converging sets continuously by $p\mapsto C_p$ on
+$P=\N^\N$, and use $C(V)$ as in \cref{sec:parameters}. A
+\emph{test} is a subset of $D$ meeting each converging set
+finitely. These form an ideal $\JJ$. We seek a countable list of
+tests sufficient to detect convergence.
+
+\emph{An ultrafilter argument.}
+Given an ultrafilter $\mu$ on $D$ disjoint from $\JJ$, we claim
+there are decreasing $Y_n\in\mu$ such that
+\begin{equation}\label{eq:ultra}
+ A_n\subseteq Y_n,\quad A_n\to x\quad(n\in\N)
+   \qquad\Longrightarrow\qquad \bigcup_n A_n\to x .
+\end{equation}
+The family of $V\subseteq P$ with $C(V)\notin\mu$ has no
+countable subcover of $P$. Otherwise, enumerating a cover as
+$(V_i)$, we would have $D\setminus\bigcup_{i\le n}C(V_i)\in\mu$
+for each $n$. As this set is not a test, it contains an infinite
+converging row. Apply $\alpha_4$ to the resulting rows, thinning
+to disjoint sets if needed. A converging answer inside $D$ equals
+some $C_p$. For $p\in V_i$ this answer misses every row from $i$
+onwards.
+
+Apply the two observations in the proof of \cref{thm:params}.
+On the nonempty closed remainder $K$ the unions $C(V_i)$ over
+a base of nonempty relative open sets all belong to $\mu$. Take
+$Y_n=\bigcap_{i\le n}C(V_i)$. For each neighbourhood $U$ of $x$
+some $C(V_i)$ meets $D\setminus U$ finitely by the second
+observation. Thus $Y_i$ already controls the union in
+\eqref{eq:ultra} from $i$ onwards, and the earlier terms are
+finitely many converging sets. This proves the claim.
+
+\emph{Finite subdivisions.}
+Say that $V\subseteq P$ suffices on $S\subseteq D$ if every
+converging subset of $S$ is contained in some $C_p$ for $p\in V$.
+If $\bigcup_n W_n$ suffices on $S$, then apart from a test, $S$
+is covered by finitely many sets $S_j\subseteq S$ on each of
+which some $W_n$ suffices. For otherwise there is an ultrafilter
+$\mu$ containing $S$ and avoiding both the tests and every such
+$S_j$. Indeed their complements together with $S$ have the finite
+intersection property. Take $Y_n$ as in \eqref{eq:ultra}. Since
+$S\cap Y_n\in\mu$, $W_n$ does not suffice there. Choose a
+converging $A_n\subseteq S\cap Y_n$ witnessing this. By
+\eqref{eq:ultra} their union converges, so some $C_p$ with
+$p\in W_n$ for some $n$ must contain it. This contradicts
+the choice of $A_n$.
+
+\emph{Building the list.}
+Start with $(D,P)$. At stage $n$ each pair $(S,V)$ in the
+construction has $V$ a basic cylinder sufficient on $S$. For each
+$z\in S$ the open set $V\cap\{p:z\in C_p\}$ still suffices on $S$,
+since we may adjoin $z$ to any converging set. Cover this open set
+by countably many cylinders of length at least $n+1$. Use the
+finite subdivision just proved, record the missed test and keep
+as successors the pairs consisting of a piece and a cylinder
+sufficient there. Do this for \emph{every} $z$ at every pair.
+Since $D$ is countable we record only countably many tests.
+
+Suppose $A$ meets these tests finitely but $A\setminus U$ is
+infinite for a neighbourhood $U$ of $x$. At each step keep
+$S\cap(A\setminus U)$ infinite. Prescribe a fresh $z$ there.
+One of the finitely many successor pieces for this choice still
+meets $A\setminus U$ infinitely. Continue with it. The nested
+cylinders determine a parameter $p$ such that $C_p$ contains
+every chosen point, contradicting convergence. This proves the
+equivalence. List the tests as $(E_n)$, adding empty sets if
+necessary. To get $\alpha_1$, delete $\bigcup_{i\le n}E_i$ from
+row $n$ and take the union. Each row loses only finitely many
+points and each test meets the union finitely.
+\end{proof}
+
+\section{Countable networks}\label{sec:networks}
+
+A family $\LL$ of subsets of $X$ is a $cs^*$-network at $x$
+on $D\subseteq X$ if for each open neighbourhood $U$ of $x$
+and each infinite $S\subseteq D$ converging to $x$, some $L\in\LL$
+lies in $U$ and meets $S$ infinitely. We use the form for sets.
+On countable $D$ one can add singletons to deal with sequences
+that repeat a value infinitely often. The network members need not
+be open.
+
+For Hausdorff spaces with countable $cs^*$-character, the
+equivalence of $\alpha_4$ and $\alpha_1$ is due to Lin \cite{Lin},
+as recorded by Banakh and Zdomskyy \cite[Proposition~5]{BZ}. The
+next result concerns one array at a time, including points where
+$\alpha_4$ fails. No separation is required.
+
+\begin{theorem}\label{thm:network}
+Let the rows $S_i$ of a disjoint array at $x$ be contained in $D$.
+Suppose there is a countable $cs^*$-network at $x$ on $D$.
+\begin{enumerate}
+\item If each thinning has a converging full transversal, then
+\eqref{eq:all} holds.
+\item There is a thinning $W$ such that for \emph{every}
+$I\subseteq\N$,
+\[
+   I\in T(W)\quad\Longrightarrow\quad
+                  \bigcup_{i\in I}W_i\to x .
+\]
+In particular $B(W)=H(W)=T(W)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Restrict the network to the union of the rows, so we may take
+$D=\bigcup_i S_i$. For (1), fix an open neighbourhood $U$.
+List all network members
+contained in $U$, adding the empty set and allowing repetitions.
+Let $V_j$ be the union through step $j$. If every complement
+$D\setminus V_j$ were large on the array, \cref{lem:lists}(1),
+applied on the union of the rows, would give $A\to x$ meeting
+each complement infinitely. Take distinct $a_j\in A\setminus V_j$.
+Then $\{a_j:j\in\N\}\to x$, yet each listed member meets this set
+only finitely, a contradiction.
+
+It follows that the countable family of all finite unions $V$
+of network members with $D\setminus V$ not large refines the
+open neighbourhoods of $x$. Apply \cref{lem:lists}(2) to the
+complements of those unions on the array. For each $U$,
+$D\setminus U$ meets every row finitely and is contained in one
+such complement in $D$. Thus the selected set converges.
+
+For (2), list the network as $(L_j)$, again allowing padding.
+Partition $S_i$ by membership in $L_0,\ldots,L_i$. Take one
+infinite cell $W_i$. Suppose $A\to x$ meets $W_i$ for $i\in I$.
+If infinitely many of these $W_i$ are not contained in an open
+neighbourhood $U$, choose $a_i\in A\cap W_i$ on those indices.
+They are distinct. Some $L_j\subseteq U$ contains infinitely many
+of them, in particular one with $i\ge j$. Then $W_i\subseteq L_j$
+by the choice of the cell, a contradiction. So only finitely
+many of the rows in question can contribute points outside $U$,
+and each contributes finitely many. The equality of the ideals
+now follows from $B(W)\subseteq H(W)\subseteq T(W)$.
+\end{proof}
+
+\begin{corollary}\label{cor:knetwork}
+Both dichotomies hold if every countable subspace has a countable
+$cs^*$-network at each point. In particular they hold in every
+space with a $\sigma$-locally finite $k$-network.
+\end{corollary}
+
+\begin{proof}
+Work in the union of the rows and the limit. The first part of
+\cref{thm:network} gives $\Fd$. For $\Pd$ take the thinning in
+the second part and a converging transversal on an infinite
+domain, if one exists. The union over that domain works for
+the original array.
+
+Recall that a $k$-network covers each compact subset of an open
+set by finitely many members contained in the open set. The
+nonempty traces on a countable subspace still form a $k$-network,
+since compact subsets remain compact in the ambient space.
+There are only countably many traces if the family is a countable
+union of locally finite families, since each point belongs to
+only finitely many members of each family. To test the $cs^*$
+condition use the compact set $\{x\}\cup(S\cap U)\subseteq U$.
+An open set of a cover containing $x$ leaves only finitely many
+points to cover. One of the finitely many network members
+covering this compact set must meet $S$ infinitely.
+\end{proof}
+
+\section{Stars and branches}\label{sec:stars}
+
+\begin{theorem}\label{thm:stars}
+There is a countably infinite Hausdorff Fr\'echet--Urysohn space
+with just one nonisolated point in which the family of sets
+converging to that point is $F_\sigma$, $\Fd$ holds and $\Pd$
+fails. A strictly coarser Hausdorff topology on the same set
+has the same converging sets at every point and is itself an
+$F_\sigma$ family of open sets.
+\end{theorem}
+
+\begin{proof}
+Take the set of finite words over $\N$. We write words in order
+of growth, with the next letter added on the right. The empty word
+$o$ is the root. A \emph{star} is the set of all immediate
+successors of a word. A \emph{chain} consists of pairwise comparable
+words in the prefix order. Let $\HH$ consist of sets covered by
+finitely many stars and chains. Singletons belong to $\HH$.
+Make nonroot words isolated. A set containing $o$ is open when
+its complement meets every star and every chain finitely. This
+defines a topology, since that condition on complements is
+hereditary and closed under finite unions. Complements of
+singletons are open, giving Hausdorffness. The root is nonisolated
+since every neighbourhood contains almost all its children.
+
+If $o\in\cl A\setminus A$, some star or chain meets $A$
+infinitely, since otherwise the complement of $A$ is a
+neighbourhood. Enumerating distinct points of that intersection
+gives a sequence in $A$ tending to $o$. This proves the
+Fr\'echet--Urysohn property.
+
+\emph{The exact converging sets.}
+All members of $\HH$ converge to $o$. Conversely suppose
+$A\notin\HH$. Let $\mu$ be an ultrafilter containing $A$ and the
+complements of all members of $\HH$. For a word $v$ let $[v]$
+denote its cone of extensions, including $v$ itself. The family
+\[
+     C=\{v:[v]\in\mu\}
+\]
+is a chain, since cones of incomparable words are disjoint.
+Enumerate the words. At step $n$ choose a fresh $a_n$ in
+$A\setminus C$, avoiding the stars of the first $n$ words and
+the cones of those among them outside $C$. This is possible
+since all these exclusions have complements in $\mu$, as does
+any finite set.
+
+The set $R=\{a_n:n\in\N\}$ meets every star finitely. A chain
+contained in $C$ misses $R$. Any other chain contains some
+$v\notin C$. All sufficiently late $a_n$ are outside $[v]$,
+so those on this chain must then be proper prefixes of $v$.
+There are only finitely many. Since $o\in C$, the complement
+of $R$ is a neighbourhood of $o$, disproving $A\to o$.
+
+The families of subsets of a single star (allowing the star to
+vary) and of chains are closed in the Cantor cube over the words.
+For the first, forbid the root and pairs with different parents,
+and for the second forbid incomparable pairs. Thus their union
+is compact. For a fixed $m$, the sets covered by $m$ such members
+form a closed family. The covering relation is closed in the set
+and the $m$ proposed witnesses, and projection along a compact
+factor preserves closedness. Taking the union over $m$ gives the
+$F_\sigma$ description of $\HH$.
+
+\emph{The dichotomies.}
+By \cref{thm:analytic}, $\Fd$ holds at $o$. At isolated points
+there is no array. Enumerate all stars as rows. They are disjoint,
+and every thinning allows us to follow a branch from the root by
+taking one retained child at each step. Its points form a chain,
+so this is a converging infinite partial transversal. A chain meets
+each star at most once, and each star misses every other star.
+Thus no member of $\HH$ meets infinitely many rows infinitely,
+and $\Pd$ fails. The stars of the one-letter words already
+witness failure of $\alpha_4$, since their union is a single level
+and each chain meets that level at most once.
+
+\emph{A coarser topology.}
+Call an antichain of nonroot words with pairwise distinct parents
+a test. Keep nonroot words isolated and require the complement of
+an open set containing $o$ to be covered by finitely many tests.
+This again gives a Hausdorff topology. It is coarser since a test
+meets each star and each chain at most once. The tests form a
+closed family, so the same compact projection argument shows that
+sets covered by finitely many tests form an $F_\sigma$ family.
+These are exactly the sets missing a neighbourhood of the root.
+Take complements and include every set omitting the root. This
+gives an $F_\sigma$ topology.
+
+For $A\notin\HH$ take $R$ as above. By Ramsey's theorem for
+pairs, thinning first for comparability and then for equality of
+parents gives an infinite subset of $R$ which is a test. Indeed no
+infinite subset can be a chain or be contained in one star. The
+complement of the test disproves convergence even in the coarser
+topology. This proves equality of the converging sets.
+
+For strictness take all the words formed by a letter $n$ followed
+by $j$ zeros with $1\le j\le n+1$. For each $n$ they form a
+chain of length $n+1$, so no finite number of tests covers the set.
+It meets each star in at most one point and each chain finitely,
+since comparable nonempty words begin with the same letter.
+Its complement is open only in the original topology.
+\end{proof}
+
+Thus the two descriptive hypotheses in \cref{thm:analytic} can
+even hold simultaneously without giving $\Pd$. The coarser space
+also shows why one should keep the topology and the converging
+sets distinct in such assertions.
+
+\subsection{Why the change of topology is necessary}
+
+To make $\Pd$ fail in a countable Fr\'echet--Urysohn space
+we cannot have both $F_\sigma$ bounds at once. The obstruction
+already applies with an analytic positive code in place of the
+second bound.
+
+\begin{theorem}\label{thm:small}
+Let $f\colon\N\to X$ be surjective, with $X$ Fr\'echet--Urysohn
+and $\OO_f$ an $F_\sigma$ set. At any $x\in X$ the following hold.
+\begin{enumerate}
+\item $\CC_{x,f}$ is analytic if and only if $x$ has a countable
+neighbourhood base. The same holds for $\SSS_{x,f}$.
+\item $\CC_{x,f}$ is $F_\sigma$ if and only if some neighbourhood
+of $x$ converges to $x$ as a set.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $L$ be the intersection of the neighbourhoods of $x$.
+First we have $\alpha_4$ at $x$. Take disjoint rows $S_n$.
+If infinitely many meet $L$, take a point in $L$ from each such
+row. Otherwise discard the finitely many that do and reindex.
+The codes for open neighbourhoods of $x$ are covered by countably
+many compact families $K_n$ of such codes, by fixing one index
+for $x$ and intersecting $\OO_f$ with the corresponding clopen set.
+Choose finite $F_n\subseteq S_n$ meeting every neighbourhood coded
+in $K_n$. Indeed the conditions that a specified point of $S_n$
+belong to the neighbourhood form an open cover of $K_n$.
+
+The union of the $F_n$ has $x$ in its closure. A sequence in
+that union tending to $x$ must have infinite range, as it avoids
+$L$. Its range meets infinitely many rows. This proves $\alpha_4$.
+
+Suppose $\CC_{x,f}$ is analytic. The proof of \cref{thm:control}
+applies to the family parametrised via $f$ in \cref{thm:analytic}.
+Thus we have countably many finite intersection tests $E_n$.
+We can remove $L$ from them since $L$ itself converges. Each test
+now misses a neighbourhood of $x$. Otherwise a sequence from it
+would converge to $x$ with infinite range, a contradiction.
+Include also all singletons outside $L$ among the tests.
+
+If $U$ is a neighbourhood, $X\setminus U$ must be covered by
+finitely many tests. Otherwise choose distinct points outside
+$U$ avoiding successively longer initial lists of tests. Their
+range would converge to $x$. Hence complements of finite unions of
+tests give a countable neighbourhood base. Conversely given such
+a base, meeting each of its complements finitely is an
+$F_{\sigma\delta}$ condition on the code. For one complement,
+it suffices that all selected values in it belong to some fixed
+finite list, a closed condition for each list. This proves (1)
+by \cref{prop:codes}.
+
+If $U\to x$ and $U$ is a neighbourhood, it suffices to meet
+$X\setminus U$ finitely, giving the $F_\sigma$ bound. Conversely
+suppose $\CC_{x,f}=\bigcup_n P_n$ with each $P_n$ closed, and
+no neighbourhood converges. By (1) choose a decreasing neighbourhood
+base. Passing to a subsequence $(V_n)$, we may arrange that
+$H_n=V_n\setminus V_{n+1}$ is infinite for each $n$. Indeed
+each $V_n$ misses the convergence test for some neighbourhood.
+A set contained in $\bigcup_n H_n$ and meeting each $H_n$ finitely
+converges. Each $H_n$ itself fails to converge.
+
+Use one representative index per point in the $H_n$. At stage
+$n$ we have selected finitely many indices, with finitely many
+others forbidden. Adding all nonforbidden representatives from
+$H_n$ would give a code outside $P_n$, since its image would
+fail to converge. An open cylinder witnessing this exclusion uses
+only finitely many bits. Add the required ones and forbid the
+required zeros. This preserves all earlier prescriptions. The union
+of the selections has image meeting each $H_n$ finitely, but lies
+outside every $P_n$. This contradiction proves (2).
+\end{proof}
+
+\section{Avoiding an unbounded family}\label{sec:scale}
+
+For the reverse separation we need a choice function that eventually
+differs from many prescribed functions without being required to
+dominate them. Write $\le^*$ for eventual domination on $\N^\N$,
+and $<^*$ for eventual strict inequality. Let $\bb$ be the least
+size of an unbounded family and $\dd$ the least size of a dominating
+family. A dominating family is unbounded, so $\bb\le\dd$.
+Countable families are bounded, by taking successive finite maxima.
+
+\begin{lemma}\label{lem:scale}
+There is an unbounded family $\FF$ of $\bb$ strictly increasing
+functions $\N\to\N$ such that for any infinite $M_n\subseteq\N$
+there are $m(n)\in M_n$ satisfying
+\[
+    \forall f\in\FF\ \ \forall^\infty n\quad m(n)\ne f(n),
+\]
+where $\forall^\infty$ means for all but finitely many.
+\end{lemma}
+
+\begin{proof}
+For any list $(h_\xi)_{\xi<\bb}$ we may recursively choose strictly
+increasing $u_\xi$ eventually strictly above $h_\xi$ and all
+earlier $u_\eta$. Fewer than $\bb$ bounds are needed at a step,
+so one can take an eventual upper bound and then a strictly
+increasing strict majorant.
+
+\emph{A cut in a dominating scale.}
+Suppose $\bb=\dd$ and use a dominating list. Take $\FF$ to be
+the $u_\xi$. Starting at $\xi_0=0$, choose $p_k(n)\in M_n$ above
+$u_{\xi_k}(n)$ and then $\xi_{k+1}$ with $p_k<^*u_{\xi_{k+1}}$.
+The indices increase strictly. They have supremum $\delta<\bb$,
+since the countable list of $u_{\xi_k}$ has a common bound and
+some member of the scale strictly dominates this bound.
+
+Let $m(n)$ be the last member of $M_n$ below $u_\delta(n)$ when
+one exists, and arbitrary in $M_n$ otherwise. For each fixed $k$,
+eventually
+\[
+  u_{\xi_k}(n)<p_k(n)\le m(n)<u_\delta(n).
+\]
+Thus $u_\xi<^*m$ for $\xi<\delta$, while $m<^*u_\xi$ for
+$\xi\ge\delta$.
+
+\emph{An unbounded tower.}
+Suppose $\bb<\dd$. Start with an unbounded list. Use the
+folklore construction in Miller and Tsaban \cite[Lemma~2.2]{MT}.
+Take $g$ not eventually dominated by any $u_\xi$, put
+$A_\xi=\{n:u_\xi(n)<g(n)\}$ and let $f_\xi$ enumerate $A_\xi$
+in increasing order. Then $A_\eta\suba A_\xi$ for $\xi<\eta$.
+The family $\FF=\{f_\xi:\xi<\bb\}$ is unbounded. Indeed a common
+eventual bound $h$ would give, eventually for each $\xi$,
+\[
+ u_\xi(n)\le u_\xi(f_\xi(n))<g(f_\xi(n))
+       \le\max_{j\le h(n)} g(j),
+\]
+contrary to unboundedness.
+
+Some $\xi$ has $M_n\setminus A_\xi$ infinite for \emph{every}
+$n$. Otherwise for each $\xi$ its $A_\xi$ almost contains some
+$M_n$. Writing $e_n$ for the increasing enumeration of $M_n$,
+we would have $f_\xi(k)\le e_n(2k)$ eventually for this $n$.
+A bound for the countable family of functions $k\mapsto e_n(2k)$
+would bound $\FF$. Now take a common eventual bound for the
+$f_\eta$ with $\eta<\xi$, and choose $m(n)\in M_n\setminus A_\xi$
+above that bound at $n$. This handles the earlier functions.
+For $\eta\ge\xi$ all but finitely many $f_\eta(n)$ belong to
+$A_\xi$, completing the proof.
+\end{proof}
+
+\section{Two kinds of levels}\label{sec:levels}
+
+\begin{theorem}\label{thm:levels}
+There is a separable compact Hausdorff space $X$ of size $\bb$,
+strongly Fr\'echet--Urysohn, with
+\[
+   \alpha_3,\qquad \neg\alpha_2,\qquad \Pd,\qquad \neg\Fd .
+\]
+Its second Cantor--Bendixson derivative is a singleton, the unique
+point where $\Fd$ fails. The same four properties hold in a
+countably infinite strongly Fr\'echet--Urysohn subspace with
+one nonisolated point.
+\end{theorem}
+
+\begin{proof}
+Use $\FF$ from \cref{lem:scale}. Fix distinct labels
+$e_f\in 2^\N$ for $f\in\FF$ and write $w_f(n)$ for the word
+of its first $n$ bits. We may for example use the characteristic
+functions of the ranges, since a strictly increasing function is
+determined by its range. On a countable set $D$ code triples
+$(r,s,k)$ with $r\in\{1,2\}$, $s$ a finite binary word and $k$
+a natural number, allowing unused points. Put
+\[
+ C_f=\{(1,w_f(n),f(n)):n\in\N\}
+       \cup\{(2,w_f(n),k):n\in\N,\ k\le f(n)\}.
+\]
+Distinct labels have only finitely many common prefixes and each
+$C_f$ contributes only finitely many points at any one length.
+Hence the $C_f$ are infinite and pairwise almost disjoint.
+
+\emph{The compact space.}
+Form the $\Psi$-space $Y$ with isolated part $D$ and one extra
+point $p_f$ for each $f\in\FF$. Basic neighbourhoods of $p_f$
+contain $p_f$ together with a cofinite part of $C_f$ and nothing
+else. Finite intersections of distinct traces give Hausdorff
+separation. The sets $\{p_f\}\cup C_f$ are compact open
+neighbourhoods, so $Y$ is locally compact. Every compact subset
+of $Y$ lies in a finite union of these sets together with a finite
+set of isolated points, by applying compactness to this cover.
+In particular $Y$ is noncompact. Let $X=Y\cup\{\infty\}$ be its
+one-point compactification, with neighbourhoods of $\infty$
+given by complements of compact sets of $Y$.
+
+This compact Hausdorff space has cardinality $\bb$ and dense
+countable subset $D$. In the first derivative $X'$ the $p_f$
+are isolated, and each neighbourhood of $\infty$ contains all
+but finitely many of them. Thus $X''=\{\infty\}$. For $A\subseteq D$
+the compact cover argument gives the exact test
+\begin{equation}\label{eq:trace}
+  A\to\infty\quad\Longleftrightarrow\quad
+    |A\cap C_f|<\aleph_0\quad(f\in\FF).
+\end{equation}
+
+\emph{The two failures.}
+With the first tag take the disjoint rows
+\[
+    S_n=\{(1,s,k):|s|=n,\ k\in\N\}.
+\]
+Each converges to $\infty$ by \eqref{eq:trace}. Any thinning leaves
+infinitely many possible values for $k$ in each row, since there
+are only finitely many words of each length. Apply \cref{lem:scale}
+to these possibilities and in row $n$ take a retained point with
+last coordinate $m(n)$. For each $f$ the chosen point can lie in
+$C_f$ only when $m(n)=f(n)$. Thus the transversal converges.
+
+If some $A\to\infty$ almost contained infinitely many $S_j$, for
+each $n$ choose such a $j(n)>n$ and let $h(n)$ bound the last
+coordinates of $S_{j(n)}\setminus A$. For fixed $f$ its trace
+point there is outside $A$ for all sufficiently large $n$.
+Hence eventually $f(n)\le f(j(n))\le h(n)$, contrary to
+unboundedness. This disproves $\Fd$.
+
+With the second tag take a row $\{(2,s,k):k\in\N\}$ for each
+finite word $s$. These again converge by \eqref{eq:trace}.
+Even one choice $k_s$ in each row cannot give a converging set.
+For fixed $f$ we would have $k_{w_f(n)}>f(n)$ eventually, making
+$n\mapsto\max_{|s|=n}k_s$ an eventual bound. In particular
+$\alpha_2$ fails. Both failures use only $D\cup\{\infty\}$.
+
+\emph{The positive properties.}
+There is a continuous injection $g$ of $Y$ into a compact metric
+space $L$. For the first coordinate in Cantor space send $p_f$
+to $e_f$ and each triple to its word extended by zeros. For the
+second, also in Cantor space, send all $p_f$ to the zero
+sequence and send the isolated points injectively to the
+characteristic functions of singletons. Use any first coordinate
+for unused points. Continuity at $p_f$ follows since only finitely
+many points of $C_f$ have short words or second coordinate with
+a nonzero entry in a given finite set of positions.
+
+For $y\in L$ choose a compact neighbourhood $C$ in $Y$ of the
+unique point over $y$ if one exists, and put $C=\varnothing$
+otherwise. Then for every compact $H\subseteq Y$ the compact set
+$g[H\setminus\Int C]$ misses $y$. Thus sets in $Y\setminus C$
+whose images lie in successively smaller balls about $y$ will
+eventually miss $H$.
+
+For $\alpha_3$ remove $\infty$ from each row converging there.
+In row $n$ choose an infinite sequence of distinct points whose
+images converge to some $y_n\in L$. Pass to a subsequence of
+rows on which $y_n\to y$. With $C$ chosen at $y$, each retained
+row meets $C$ finitely. In the $j$th retained row take an
+infinite subset outside $C$ with images within $1/(j+1)$ of
+that row's $y_n$. For every compact $H\subseteq Y$ the preceding
+observation excludes $H$ from all sufficiently late selections.
+Each earlier selection meets $H$ finitely. Hence the union converges
+to $\infty$ and witnesses $\alpha_3$.
+
+For the strong Fr\'echet--Urysohn property let $(A_n)$ be decreasing
+with $\infty\in\cl{A_n}$ for all $n$. We need $a_n\in A_n$ tending
+to $\infty$. If all $A_n$ contain $\infty$, this is immediate.
+Otherwise discard a finite initial segment to have $A_n\subseteq Y$.
+None is contained in a compact subset of $Y$. For each $n$ take
+the set of $y\in L$ such that for every neighbourhood $V$ of $y$
+the set $A_n\cap g^{-1}(V)$ is contained in no compact subset of
+$Y$. These are closed sets, nonempty by the finite subcover
+property of $L$. They decrease, so take $y$ in their intersection.
+Using $C$ at $y$ again, choose $a_n\in A_n\setminus C$ with
+$g(a_n)$ within $1/(n+1)$ of $y$. This sequence eventually leaves
+each compact subset of $Y$, as required. Restore the finitely many
+initial choices arbitrarily.
+
+All points of $Y$ are first countable, which gives both strong
+Fr\'echet--Urysohn and $\alpha_1$ there by a decreasing local
+base. Thus $\Fd$ holds there, and $\Pd$ holds everywhere by
+\cref{prop:factor}. Restrict to $D\cup\{\infty\}$ for the countable
+example. Strong Fr\'echet--Urysohn and $\alpha_3$ pass to the
+subspace by using the same selections and, for $\alpha_3$,
+intersecting the answer with the union of the rows. A first-tag
+row shows that $\infty$ is still nonisolated.
+\end{proof}
+
+\begin{proposition}\label{prop:bound}
+If $\Fd$ fails at $x$ in a compact Hausdorff space $X$, then
+$|U\cap X'|\ge\bb$ for every open neighbourhood $U$ of $x$.
+In particular the size in \cref{thm:levels} is least possible
+for compact Hausdorff spaces failing $\Fd$.
+\end{proposition}
+
+\begin{proof}
+The point $x$ cannot be isolated. Suppose $|U\cap X'|<\bb$.
+Choose a closed neighbourhood of $x$ contained in $U$, and for
+each other point of $U\cap X'$ a closed neighbourhood of $x$
+missing that point. The family $\mathcal V$ of nonempty finite
+intersections of chosen neighbourhoods still has size below $\bb$.
+
+Given any open neighbourhood $W$ of $x$, some $V\in\mathcal V$
+misses $X'\setminus W$ by compactness of that closed set. Then
+$V\setminus W$ is compact and consists of isolated points, so is
+finite. For an array $(S_n)$ at $x$ enumerate each $S_n$ without
+repetition. For each $V$ take $f_V(n)$ such that the tail starting
+at $f_V(n)$ lies in $V$. A common eventual bound $h$ exists.
+The union of the tails starting at $h(n)$ is almost contained in
+each $V$, since even the finitely many exceptional rows meet the
+complement of $V$ finitely. It is therefore almost contained in
+every $W$, proving $\alpha_1$ at $x$, a contradiction.
+\end{proof}
+
+For the countable example, \cref{thm:analytic,prop:codes} rule out
+analyticity of the topology and of the three codes at the exceptional
+point. This is forced by the negative selection result even though
+the space has $\alpha_3$. For the tree, convergence is already
+$F_\sigma$, and the failure is instead in the choice of the domain
+of a partial transversal.
+
+\section{Orthogonal ideals and networks}\label{sec:gap}
+
+The coarser tree topology gives a caution about applying descriptive
+conditions on the two sides simultaneously. Even when both families
+are Borel, the sets missing a neighbourhood need not exhaust the
+finite intersection tests. We conclude with a criterion for the
+case of mutual orthogonals.
+
+On a countable set $D$, put
+\[
+ \mathcal I^\perp=\{B\subseteq D:|A\cap B|<\aleph_0
+                              \text{ for all }A\in\mathcal I\}.
+\]
+Say that families $\mathcal I,\JJ$ are \emph{countably separated}
+if there is a countable family of sets $W\subseteq D$ such that for
+each $A\in\mathcal I$ and $B\in\JJ$ one of the $W$ satisfies
+$A\suba W$ and $W\cap B$ finite. This is symmetric by taking
+complements of the separators.
+
+\begin{proposition}\label{prop:sep}
+Fix $x\in X$ and a countable $D\subseteq X$. Let $\CC$ be the
+subsets of $D$ converging to $x$ and $\JJ$ those missing some
+neighbourhood of $x$. Then $\CC=\JJ^\perp$. A countable $cs^*$-network
+at $x$ on $D$ exists exactly when $\CC$ and $\JJ$ are countably
+separated.
+\end{proposition}
+
+\begin{proof}
+Test convergence against the sets $D\setminus U$ for open
+neighbourhoods $U$ of $x$. This gives the equality. Given
+separators, include all their finite deletions. To test an
+infinite $A\in\CC$ and $U$, separate $A$ from $D\setminus U$
+and delete the finite excess of the separator outside $U$.
+The result lies in $U$ and contains almost all of $A$.
+
+Conversely take the traces of finite unions of network members.
+For $A\in\CC$ and $B\in\JJ$ choose an open neighbourhood $U$
+missing $B$. Some finite union of network members lying in $U$
+almost contains $A$. Otherwise, enumerating those members, choose
+successively distinct points of $A$ missing longer and longer
+initial lists. Their set converges to $x$ but meets every network
+member in $U$ finitely, a contradiction. The empty union and
+padding by empty sets cover the finite cases.
+\end{proof}
+
+For a Fr\'echet--Urysohn $T_1$ space and $D=X\setminus\{x\}$ we
+also have $\JJ=\CC^\perp$. Indeed a set failing to miss any
+neighbourhood admits a sequence converging to $x$, and its range
+must be infinite. This is where the two topologies in
+\cref{thm:stars} differ. The set used to prove strictness there
+meets all converging sets finitely, but in the coarser topology it
+meets every neighbourhood of the root.
+
+Consider the class of ideals on countable sets generated from
+the ideal of finite sets by changes of labels, orthogonals and
+countable direct sums. Here $A$ belongs to $\bigoplus_i\mathcal I_i$
+on the disjoint union of the $D_i$ if $A\cap D_i\in\mathcal I_i$
+for every $i$. These are the operations studied by Guevara and
+Uzc\'ategui \cite{GU} in their work on Borel orthogonals.
+
+\begin{theorem}\label{thm:generated}
+For every ideal $\mathcal I$ in this class we have
+$\mathcal I=\mathcal I^{\perp\perp}$, and $\mathcal I$ and
+$\mathcal I^\perp$ are countably separated. In particular a
+countable Fr\'echet--Urysohn $T_1$ space satisfies both dichotomies
+if, at each point, either $\CC$ or $\JJ$ on its punctured space
+belongs to the class.
+\end{theorem}
+
+\begin{proof}
+For the ideal of finite sets the orthogonal is the entire power
+set and the empty set serves as separator. The two conclusions
+are invariant under bijections and pass to the orthogonal since
+$\mathcal I^{\perp\perp\perp}=\mathcal I^\perp$. This identity
+follows from inclusion in the double orthogonal and reversal of
+inclusions by the operation.
+
+For the direct sum, its orthogonal consists of those $B$ meeting
+only finitely many $D_i$ and satisfying
+$B\cap D_i\in\mathcal I_i^\perp$ on each. To see necessity,
+select one point of $B$ in each occupied column, then test on
+each column separately. Sufficiency follows by finite union.
+Testing on one column at a time now gives the double orthogonal
+identity for the sum. For a pair $A,B$ choose separators in the
+finitely many columns occupied by $B$ and include every other
+column in full. Both errors are finite unions of finite sets and
+there are only countably many choices for the combined separator.
+
+This proves the assertions for the entire generated class.
+In the topological case $\CC$ and $\JJ$ are mutual orthogonals,
+so \cref{prop:sep} gives a countable $cs^*$-network there. Dropping
+the point from a converging set costs at most one element, so
+the network also works on the full space. Apply
+\cref{thm:network}.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{BZ}
+T. Banakh and L. Zdomsky\u{\i},
+The topological structure of (homogeneous) spaces and groups with
+countable $cs^*$-character,
+\emph{Appl. Gen. Topol.} \textbf{5} (2004), 25--48.
+
+\bibitem{Category}
+A. Dow, R. Figueroa-Sierra, O. Guzm\'an and M. Hru\v{s}\'ak,
+The category dichotomy for ideals,
+\href{https://arxiv.org/abs/2503.02290}{arXiv:2503.02290} (2025).
+
+\bibitem{GU}
+F. Guevara and C. Uzc\'ategui,
+Fr\'echet Borel ideals with Borel orthogonal,
+\emph{Colloq. Math.} \textbf{152} (2018), 141--163.
+
+\bibitem{Krawczyk}
+A. Krawczyk, On the Rosenthal compacta and analytic sets,
+\emph{Proc. Amer. Math. Soc.} \textbf{115} (1992), 1095--1100.
+
+\bibitem{Lin}
+S. Lin, A note on the Arens' space and sequential fan,
+\emph{Topology Appl.} \textbf{81} (1997), 185--196.
+
+\bibitem{MT}
+A.~W. Miller and B. Tsaban, Point-cofinite covers in the Laver model,
+\href{https://arxiv.org/abs/0910.4063v2}{arXiv:0910.4063v2} (2010).
+
+\bibitem{Nyikos}
+P.~J. Nyikos, Subsets of $\omega^\omega$ and the Fr\'echet--Urysohn
+and $\alpha_i$-properties,
+\emph{Topology Appl.} \textbf{48} (1992), 91--116.
+
+\bibitem{TU}
+S. Todor\v cevi\'c and C. Uzc\'ategui, Analytic topologies over
+countable sets, \emph{Topology Appl.} \textbf{111} (2001), 299--326.
+
+\bibitem{TZ}
+B. Tsaban and L. Zdomskyy, Arhangel'ski\u{\i} sheaf amalgamations
+in topological groups,
+\href{https://arxiv.org/abs/1103.4957v3}{arXiv:1103.4957v3} (2016).
+
+\end{thebibliography}
+\end{document}

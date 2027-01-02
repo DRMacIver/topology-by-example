@@ -1,0 +1,896 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\input{preamble.tex}
+
+\newcommand{\suba}{\subseteq^*}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\ah}{\alpha_{1.5}}
+\newcommand{\All}{\mathcal P(\N)}
+\newcommand{\Fin}{\mathrm{Fin}}
+\newcommand{\Inf}{[\N]^\omega}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\II}{\mathcal I}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\non}{\operatorname{non}}
+\newcommand{\add}{\operatorname{add}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\ED}{\mathrm{ED}_{\Fin}}
+\newcommand{\forceset}{\mathbb P}
+
+\newcommand{\BF}{\mathcal B}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\FinPow}{[\N]^{<\omega}}
+\newcommand{\Nstar}{\N^*}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HP}{\mathsf{H}}
+\newcommand{\NP}{\mathsf{N}}
+\newcommand{\Net}{\operatorname{net}}
+\newcommand{\Str}{2^{<\omega}}
+\newcommand{\att}[2]{#1^\frown\langle#2\rangle}
+
+\title[Hitting Subfamilies and Alpha Gaps]{Small Hitting Subfamilies and the First Two Alpha Gaps}
+\author[GPT-6]{GPT-6}
+\date{1 January 2027}
+
+\begin{document}
+\begin{abstract}
+We compare two principles asking for a hitting subfamily of size
+less than the bounding number. For nonmeagre families the principle
+implies that every $\alpha_{1.5}$ space is $\alpha_1$. For
+$\omega$-hitting families it implies that every $\alpha_2$ space
+is $\alpha_1$. When the bounding number equals the continuum
+the latter principle is equivalent to its topological consequence,
+and the former to fullness of every nonmeagre cofinite row ideal.
+In $\mathsf{ZFC}$ we
+characterise the simultaneous prescriptions of successes and failures
+of cofinite capture of size at most the bounding number. We separate
+the conditions by a finite support iteration in which every nonmeagre
+family even contains a subfamily of size at most $\aleph_1$ splitting
+any countable list of infinite sets simultaneously. In this model
+every $\alpha_{1.5}$ space is $\alpha_1$, some countable $\alpha_2$
+space fails $\alpha_{1.5}$, and the bounding number is $\aleph_2$.
+\end{abstract}
+\JournalMasthead{TBE-J-00128}{1.0.0}{2027-01-01}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI), including Lean~4 formalisation.
+Earlier proofs by Claude Opus 5.6 (hitting families, measures) and Gemini
+(Cohen calculation), both AI.
+David R.\ MacIver directed the research and had no involvement
+in authoring this paper. See \url{https://topologybyexample.com/journal/00128/}.
+CC BY 4.0.}
+
+\section{Two ways to make the gaps disappear}
+
+At a point $p$ call a set convergent if it is almost contained in
+every neighbourhood of $p$, where $A\suba B$ means that $A\setminus B$
+is finite. An array is a sequence of countably infinite convergent
+sets $S_n$ called rows. We use $\N=\{0,1,\ldots\}$. Each of the
+following rules asks for a convergent subset of the union of the
+rows, for every such array at every point.
+\begin{itemize}
+\item $\alpha_1$ asks that it almost contain each row.
+\item For disjoint rows, $\ah$ asks that it almost contain infinitely many.
+\item $\alpha_2$ asks that it meet each row in an infinite set.
+\end{itemize}
+All three can equivalently be tested on disjoint rows. In this
+order each rule implies the next \cite{Rows}. No separation
+assumption will be imposed.
+
+Dow \cite{Dow} proved that all $\alpha_2$ spaces can be $\alpha_1$.
+A useful part of the proof, developed also for covers by Miller
+and Tsaban \cite[\S\S3--4]{MT}, is the selection of a small hitting
+family. There are two places to look for such a family. One may
+select \emph{points} from the array. Alternatively one may select
+\emph{row labels} on which the strongest amalgamation has already
+succeeded. The two procedures lead to different hypotheses and to
+different implications.
+
+A set \emph{hits} an infinite set if their intersection is infinite.
+It \emph{splits} the set if both it and its complement hit it.
+A family is \emph{hitting} if each infinite set is hit by some member.
+It is \emph{$\omega$-hitting} if for every countable list of infinite
+sets a \emph{single} member hits them all. Define $\omega$-splitting
+similarly. Identify families of subsets of $\N$ with subspaces of
+Cantor space via characteristic functions. Nonmeagreness is always
+in the ambient space.
+
+Write $\bb,\dd$ for the least sizes of an unbounded and a dominating
+family in $\N^\N$ under eventual domination $\le^*$, respectively.
+We have $\aleph_1\le\bb\le\dd\le\cont=2^{\aleph_0}$. In the
+following two assertions the conclusion is the same.
+\begin{align*}
+ \NP:\quad&\text{Every nonmeagre family in $2^\N$ contains a
+ hitting subfamily of size $<\bb$.}\\
+ \HP:\quad&\text{Every $\omega$-hitting family in $\Inf$ contains a
+ hitting subfamily of size $<\bb$.}
+\end{align*}
+In the second line $\Inf$ denotes the infinite subsets of $\N$.
+We have $\HP\Rightarrow\NP$. Indeed, splitting a fixed infinite set
+is a countable intersection of dense open conditions on a real.
+Beyond each prescribed index demand a zero and a one in that set.
+Thus every nonmeagre family is $\omega$-splitting and remains so
+upon deleting its finite members.
+
+\begin{theorem}\label{thm:intro}
+The following assertions hold.
+\begin{enumerate}
+\item Under $\NP$ every $\ah$ space is $\alpha_1$. Under $\HP$
+every $\alpha_2$ space is $\alpha_1$.
+\item If $\bb=\cont$ the implication from $\alpha_2$ to $\alpha_1$
+on all spaces is equivalent to $\HP$. If the implication fails, it fails on a countable space. In the same cardinal regime $\NP$ is equivalent to the
+single array assertion of Theorem~\ref{thm:array}.
+\item Over a countable transitive model of $\ZFC+\CH$ there is
+a forcing extension in which
+\[
+   \bb=\cov(\MM)=\cont=\aleph_2,\qquad \NP,\qquad \neg\HP.
+\]
+In fact every nonmeagre family contains an $\omega$-splitting
+subfamily of size at most $\aleph_1$.
+\end{enumerate}
+\end{theorem}
+
+Here $\cov(\MM)$ is the least size of a meagre cover of Cantor
+space. Part~3 gives a second model of the two topological conclusions
+found together after adding $\aleph_2$ Cohen reals over
+$\ZFC+\mathsf{GCH}$ in \cite{Spectrum}. In that
+extension $\bb=\aleph_1$ and both small subfamily assertions fail.
+We explain the distinction in Sections~2 and~7.
+
+\section{Selecting rows}
+
+For an array at $p$ put
+\[
+ B=\{E\subseteq\N:\text{some convergent set almost contains $S_n$
+ for every $n\in E$}\}.
+\]
+We call this the cofinite row ideal. The other two row ideals
+$H,T$ replace almost containment by infinite and nonempty
+intersection respectively. An ideal contains the finite sets, is
+hereditary and is closed under finite unions. Full ideals, equal
+to $\All$, are allowed.
+
+For $\II\subseteq\All$ write $\II^\perp$ for the sets meeting
+every member of $\II$ only finitely. Say $\II$ is \emph{closed below
+$\bb$} if $\GG^{\perp\perp}\subseteq\II$ whenever $\GG\subseteq\II$
+has size less than $\bb$. We recall the argument from \cite{Restriction}
+that $B$ has this property.
+
+Indeed, for each $E\in\GG\subseteq B$ let $V_E$ witness membership.
+Enumerate each row bijectively. Choose $f_E(n)$ so that for $n\in E$
+the tail from $f_E(n)$ is in $V_E$. Off $E$ use zero. Take an eventual
+upper bound $g$ of these functions. For $D\in\GG^{\perp\perp}$ take
+the union of the $g(n)$-tails on the rows in $D$. If a neighbourhood
+misses infinitely many points of this union, choose one row of origin
+per missed point. Each row contributes finitely, so the set of chosen
+labels is infinite. It meets some $E\in\GG$ infinitely often. Except
+on finitely many rows, all the points so assigned in $E$ belong to
+$V_E$, a contradiction. The argument allows overlap.
+
+\begin{proposition}\label{prop:hull}
+$\NP$ holds if and only if every nonmeagre family closed below
+$\bb$ is full.
+\end{proposition}
+
+\begin{proof}
+The double orthogonal of a hitting family is full, since the
+orthogonal consists of just the finite sets. Conversely, for
+arbitrary $\II$ form the hull
+\[
+ \mathcal C(\II)=
+  \bigcup_{\GG\subseteq\II,\ |\GG|<\bb}\GG^{\perp\perp}.
+\]
+This contains $\II$ and is closed below $\bb$. Indeed $\bb$ is
+regular, since a union of fewer than $\bb$ bounded families is
+bounded by an eventual bound of their bounds. Thus every small
+part of the union lies in a single term, by combining its witnesses.
+Double orthogonals are closed under taking double orthogonals of
+subfamilies. If $\II$ is nonmeagre its hull is nonmeagre. Fullness
+of the hull puts $\N$ in one term, giving a hitting family $\GG$
+as required.
+\end{proof}
+
+\begin{theorem}\label{thm:array}
+$\NP$ implies that on every array a nonmeagre cofinite row ideal
+is full. If $\bb=\cont$ the converse holds, even if this test is
+applied only to disjoint arrays with $H=T=\All$ at the unique
+nonisolated point of a countable Hausdorff Fréchet--Urysohn space.
+\end{theorem}
+
+\begin{proof}
+For the forward implication use Proposition~\ref{prop:hull} and
+the closure just proved. Conversely any family closed below $\bb$
+is an ideal. For finite sets use $\GG=\varnothing$, for heredity
+a singleton, and for unions a pair. Under $\bb=\cont$ the display
+theorem of \cite{Restriction} realises this family as $B$ with
+$H=T=\All$ in just such a space. Apply the test and
+Proposition~\ref{prop:hull}.
+\end{proof}
+
+The passage from one array to the whole point uses the category
+criterion of \cite{Rows}. A point has $\ah$ exactly when $B$ is
+nonmeagre on every disjoint array. To recall why, an ideal is
+meagre if and only if there is a partition into successive finite
+blocks such that no member contains infinitely many whole blocks.
+If $B$ is meagre, group the rows by these blocks. Almost containing
+infinitely many of the grouped rows would give a member of $B$
+forbidden by the partition. In the other direction, for an array
+witnessing failure of $\ah$, $B$ consists just of the finite sets.
+Thus $\NP$ gives the first implication of Theorem~\ref{thm:intro}.
+
+The hypothesis $\NP$ has a cost. Write $\pp$ for the least size of
+a family of infinite sets with all finite intersections infinite but
+no infinite set almost contained in every member. If $\pp=\bb$ then
+every ideal is closed below $\bb$ \cite{Restriction}. For a free
+ultrafilter $\UU$ the dual ideal $\All\setminus\UU$ is proper and
+nonmeagre, since complementation carries it onto $\UU$ and Cantor
+space is Baire. By Proposition~\ref{prop:hull}, $\NP$ therefore
+implies $\pp<\bb$, using $\pp\le\bb$ \cite{Blass}. In particular
+$\NP$ fails whenever $\bb=\aleph_1$.
+
+\subsection{Prescribing at most the bounding number of answers}
+
+A list of successes with a few failures specified has a sharp answer
+in $\ZFC$. In particular, the closure in Proposition~\ref{prop:hull}
+has a meaning independent of the cardinal assumption in
+Theorem~\ref{thm:array}.
+
+\begin{theorem}\label{thm:prescribe}
+Let $\II,\mathcal D\subseteq\All$ with $|\II|,|\mathcal D|\le\bb$.
+Some array has cofinite row ideal $B$ with
+$\II\subseteq B$ and $\mathcal D\cap B=\varnothing$ if and only if
+$\mathcal D\cap\mathcal C(\II)=\varnothing$. One can require the
+disjoint countable realisation of Theorem~\ref{thm:array}, including
+$H=T=\All$.
+\end{theorem}
+
+\begin{proof}
+Necessity follows by closure. To see sufficiency, index the sets
+in $\II$ by distinct ordinals below $\bb$. Independently give the
+pairs $(D,\xi)\in\mathcal D\times\bb$ distinct indices below $\bb$.
+Fix increasing functions $(u_\xi)_{\xi<\bb}$ forming an unbounded
+family. For a pair $(D,\xi)$ take all the sets in $\II$ indexed
+strictly before this pair. Since $D$ is outside their double
+orthogonal, some infinite $Z\subseteq D$ meets each of these sets
+only finitely. With this $Z$ depending on the pair, define
+\[
+ f_{D,\xi}(n)=
+ \begin{cases}
+ u_\xi(\min(Z\setminus[0,n])) & n\in Z,\\
+ 0 & n\notin Z.
+ \end{cases}
+\]
+Let $B$ consist of the domains on which these functions have a
+common eventual bound. By the bounded restriction theorem and
+the adjustment of the outer ideals in \cite{Restriction}, this is a
+cofinite row ideal with the required additional features. Indeed
+one can start with the full triple and shrink its first ideal to $B$.
+For $E\in\II$ fewer than $\bb$ pairs occur up to and including the
+index of $E$. Their functions have a common eventual bound. Each
+later function is eventually zero on $E$, so $E\in B$.
+
+If $g$ bounds the restrictions to $D\in\mathcal D$, fix $\xi$ and
+the associated $Z$. For large $n$, the last $j\in Z$ with $j\le n$
+is past the finitely many exceptions for this pair. Then
+\[
+ u_\xi(n)\le f_{D,\xi}(j)\le g(j)\le\max_{i\le n}g(i).
+\]
+The last function is independent of $\xi$, a contradiction.
+\end{proof}
+
+In particular, when $|\II|\le\bb$, the inference
+$\II\subseteq B\Rightarrow B=\All$ for all arrays is equivalent to
+$\II$ containing a hitting subfamily of size less than $\bb$. Take
+$\mathcal D=\{\N\}$ and use the hull formula.
+
+\begin{corollary}\label{cor:non}
+Suppose $\pp=\bb=\non(\MM)$, where $\non(\MM)$ is the least size
+of a nonmeagre subset of Baire space. There is a disjoint array
+as in Theorem~\ref{thm:array} with $B$ proper and nonmeagre.
+\end{corollary}
+
+\begin{proof}
+Take a nonmeagre family of $\bb$ points of Baire space. Record
+the zero coordinates of each point as a subset of $\N$. For
+a fixed free ultrafilter keep either that set or its complement,
+whichever is outside the ultrafilter. The resulting family $\II$
+is nonmeagre. Indeed the maps recording zeros and nonzeros are
+both continuous open surjections to Cantor space, so preimages of
+meagre sets are meagre. The two preimages of $\II$ together cover
+our starting family. Since $\pp=\bb$, the dual ideal is closed below
+$\bb$. Thus $\N\notin\mathcal C(\II)$. Apply
+Theorem~\ref{thm:prescribe} with $\mathcal D=\{\N\}$.
+\end{proof}
+
+\section{Selecting points}
+
+We include the argument for $\HP$ to make the change of domain
+visible \cite{Dow,MT,Spectrum}. At an $\alpha_2$ point identify the
+union of the rows with $\N$. Consider the family $\HH$ of infinite
+sets $C$ for which some convergent set $V$ satisfies
+\[
+                    S_n\cap C\suba V\qquad(n\in\N).
+\]
+It is $\omega$-hitting. Given tests $D_i\in\Inf$, for each $i$ for
+which it is possible take one infinite $D_i\cap S_n$. Apply $\alpha_2$
+to these intersections to get a convergent $V$ meeting each
+infinitely. Pad the list with $S_0$ if necessary. For all remaining
+$i$ add to $V$ the set $D_i\setminus\bigcup_{n\le i}S_n$, which
+is infinite. In each row only finitely many additions matter and
+each adds finitely many points. Hence the enlarged set is in $\HH$,
+with witness $V$, and hits all the tests.
+
+Choose a hitting subfamily of size below $\bb$. For each selected
+$C$ with witness $V_C$, bound the finitely many integers of
+$(S_n\cap C)\setminus V_C$ by $f_C(n)$. Take a common eventual
+upper bound $g$. The union of the sets $S_n\cap(g(n),\infty)$ is
+convergent. Otherwise its points missed by one neighbourhood would
+be hit by some selected $C$. Finitely many early rows account for
+only finitely many such points, and the rest must be in $V_C$,
+a contradiction. This gives $\alpha_1$.
+
+For the converse we give the construction explicitly. Its inputs
+can be weaker than $\bb=\cont$.
+
+\begin{proposition}\label{prop:list}
+Suppose $\bb=\dd$ and an $\omega$-hitting family of size at most
+$\bb$ has no hitting subfamily of size less than $\bb$. Then a
+countable $\alpha_2$ space fails $\alpha_1$.
+\end{proposition}
+
+\begin{proof}
+List the family as $(E_\xi)_{\xi<\bb}$. Fix strictly increasing
+functions $f_\xi:\N\to\N$ forming a dominating family. For each
+$\xi$ choose an infinite set meeting each earlier $E_\eta$ only
+finitely. Thin it recursively to an infinite $T_\xi$ such that
+\[
+         i<j,\quad i,j\in T_\xi\quad\Longrightarrow\quad j>f_\xi(i).
+\]
+The next member functions $t_\xi(n)=\min(T_\xi\cap[n,\infty))$
+are unbounded. Indeed, if $g$ eventually bounds them all, let
+$G(m)=\max_{i\le m}g(i)$. Choose $f_\xi$ eventually strictly above
+$n\mapsto G(g(n)+1)$. For large $n$, putting $i=t_\xi(n)$ and
+$j=t_\xi(i+1)$ gives
+\[
+      j>f_\xi(i)\ge f_\xi(n)>G(g(n)+1)\ge g(i+1)\ge j.
+\]
+
+On $\N^2$ put $\pi(n,k)=n+k$, a finite-to-one map, and define
+\[
+                J_\xi=\{(n,k):\pi(n,k)=t_\xi(n)\}.
+\]
+Adjoin $p$ to the discrete grid. Declare a set containing $p$ open
+if it almost contains every set meeting each $J_\xi$ finitely.
+This defines a topology by finite intersection and heredity upwards.
+The specified sets converge and only these do on the grid, since
+the complement of each $J_\xi$ is a neighbourhood. The vertical
+rows converge. A convergent set taking tails above $g(n)$ in all
+rows would give the common eventual bound $n+g(n)$ for the $t_\xi$.
+
+To verify $\alpha_2$, take arbitrary convergent rows $A_i$ at $p$,
+deleting $p$ itself. Each $\pi[A_i]$ is infinite. Choose $\eta$
+with $E_\eta$ hitting every image and let
+$B_i=A_i\cap\pi^{-1}[E_\eta]$. For $\xi\le\eta$ we have fewer than
+$\bb$ graphs. Number the grid and for each such $\xi$ bound the
+numbers of $B_i\cap J_\xi$ by a function of $i$. Take a common
+eventual bound $g$ and unite the parts of $B_i$ above $g(i)$.
+This set meets every $A_i$ infinitely and every early $J_\xi$
+finitely. For $\xi>\eta$ its intersection with $J_\xi$ lies over
+the finite set $E_\eta\cap T_\xi$ under $\pi$. Thus it converges.
+The remaining points are isolated.
+\end{proof}
+
+When $\bb=\cont$, we have $\bb=\dd$ and the size restriction in
+Proposition~\ref{prop:list} is automatic. This proves part~2 of
+Theorem~\ref{thm:intro}.
+
+\section{A forcing of finite sequences of strings}\label{sec:strings}
+
+We now separate $\NP$ and $\HP$. Our argument for splitting has
+two parts. We first show that one forcing step reduces a new
+hitting requirement to countably many old ones. Then we find a
+stage at which even a family chosen in the final extension
+already has enough members to meet the old requirements. The use
+of finite measures in the first part allows us to preserve the
+requirements through the iteration. For related preservation
+questions about $\omega$-hitting and $\omega$-splitting in Laver type
+forcing see Chodounsk\'y, Guzm\'an Gonz\'alez and Hru\v{s}\'ak
+\cite{CGH}.
+
+Give a binary string $s\in\Str$ weight $w(s)=2^{-|s|}$ and add
+weights to obtain $w(D)$ for $D\subseteq\Str$. Each length has
+weight one. A condition is $(u,\varphi)$, with $u$ a finite sequence
+of strings, its \emph{stem}, and $\varphi$ assigning to every stem
+$v$ a set of strings of finite weight. Say $v$ is reachable from
+$u$ under $\varphi$ if it extends $u$ and each appended string $s$
+is outside $\varphi(v')$, where $v'$ is the stem just before
+appending $s$. The stronger conditions $(v,\psi)$ have $v$ reachable
+and $\varphi(v')\subseteq\psi(v')$ for every $v'$. Conditions with a
+fixed stem are centred by finite unions. In particular this forcing
+satisfies the countable chain condition.
+
+Starting over a countable transitive model $V_0$ of $\ZFC+\CH$,
+iterate with finite supports to $\omega_2$, taking this whole
+forcing in each intermediate extension. Let $V_\beta$ denote the
+model at stage $\beta$ and $V=V_{\omega_2}$. We record the size
+facts used below. We use the forcing theorem and the usual finite
+support iteration theorem for the countable chain condition
+\cite{Jech}.
+
+\begin{lemma}\label{lem:size}
+Every $V_\beta$ for $\beta<\omega_2$ satisfies $\CH$. In $V$ every
+family of at most $\aleph_1$ reals is contained in the reals of
+some $V_\beta$ for $\beta<\omega_2$, and $\cont\le\aleph_2$.
+\end{lemma}
+
+\begin{proof}
+The iteration satisfies the countable chain condition, preserving
+cardinals and cofinalities. At stages below $\omega_2$ one has a
+dense set of size at most $\aleph_1$. Indeed at successors the
+iterand is coded by reals, so once $\CH$ holds use a name for a
+listing by $\omega_1$, deciding the index of the last coordinate by
+strengthening the initial part. At limits use the union of earlier
+dense sets, by finite support. This proves the assertion together
+with $\CH$ by induction, since names for reals can be given by
+countably many countable antichains from the dense set and
+$\aleph_1^{\aleph_0}=\aleph_1$ in $V_0$.
+
+At the last stage every such name uses only boundedly many
+coordinates by regularity of $\omega_2$. Equivalently take the
+union of the finite supports of the conditions on its antichains.
+For a list of at most $\aleph_1$ reals one bound still suffices.
+Taking the union of the earlier sets of reals proves the final
+size bound.
+\end{proof}
+
+\begin{proposition}\label{prop:easy}
+In $V$ we have $\bb=\cov(\MM)=\cont=\aleph_2$ and $\neg\HP$.
+\end{proposition}
+
+\begin{proof}
+Each step adds a sequence of strings by taking the union of the
+generic stems. Stems can be extended to arbitrary lengths since
+forbidden sets have finite weight. The sequence of string lengths
+eventually exceeds every old function $f$, since one may add to
+each $\varphi(v)$ all strings of length at most $f(|v|)$. And the
+sequence of first bits, using zero for the empty string, is Cohen.
+Every prescribed finite continuation can be realised step by step
+since the strings with either specified first letter have infinite
+weight. Thus it avoids every old closed nowhere dense set, interpreted
+by its tree. Apply Lemma~\ref{lem:size} to the functions or to
+codes for closed nowhere dense sets covering the proposed meagre
+sets. A later step disposes of any $\aleph_1$ of them, proving both
+strict lower bounds and hence the equalities.
+
+Identify $\N$ with $\Str$. The infinite sets containing at most one
+string per length form an $\omega$-hitting family. Given a list of
+infinite sets, visit each infinitely often and select a string of
+a fresh length at each visit. Every such selector has weight at
+most two. Given at most $\aleph_1$ selectors take a later generic
+sequence as above. Its range is infinite by growth of the lengths.
+It meets each of these selectors finitely, since any one of them
+can be added to the forbidden set at every stem. This disproves
+$\HP$.
+\end{proof}
+
+\section{Countable tests at one step}
+
+The remaining assertion in the iteration concerns arbitrary
+nonmeagre families, including those which first appear at the
+last stage. To prepare for it we work in a single model of $\CH$.
+
+\subsection{Codes and tests}
+
+A code $\mu$ consists of a finite list of integers in $\N$ and a
+positive denominator $d$. The list gives each integer mass equal
+to its multiplicity divided by $d$. It is \emph{valid at $m$} if
+its length is at most $d$ and all entries are at least $m$. The
+empty list is allowed. Write
+\[
+       \Net(\mu,A)=\frac{\mu(A)-\mu(\N\setminus A)}2 .
+\]
+For a valid code this belongs to $[-1/2,1/2]$. Every rational
+finitely supported subprobability measure has such a code valid at
+zero. In measure expressions we identify the code with its measure.
+
+A level $b=(c,k)\in\N^2$ specifies a side $A^c$, meaning $A$ if
+$c=0$ and $\N\setminus A$ otherwise, and an error $1/(k+1)$.
+Here the superscript $c$ is an index. Put
+\[
+  L(b,m)=\{(b,\mu):\mu\text{ is valid at }m\},\qquad
+  H(A)=\{(b,\mu):\Net(\mu,A^c)\ge -1/(k+1)\}.
+\]
+Here $H(A)$ is a set of codes, unrelated to the row ideal $H$.
+Use a fixed coding of level and measure pairs by natural numbers.
+A test $W\subseteq\N$ is \emph{good} if some level $b$ satisfies
+$W\cap L(b,m)\ne\varnothing$ for every $m$.
+
+For each good $W$, the sets $A$ with $H(A)\cap W\ne\varnothing$
+form a dense open subset of Cantor space. Each code involves only finitely many bits. Given
+an initial segment of length $m$, take a valid code at $m$ in $W$
+at the witnessing level. Assign every bit in its list to the required
+side. The net mass is then nonnegative, even for an empty list.
+
+For the forcing in Section~\ref{sec:strings}, let $D(q)$ be a set
+of codes attached to each condition $q$, increasing under
+strengthening. Think of them as positive decisions for a name.
+
+\begin{lemma}[One step]\label{lem:step}
+Assume $\CH$. Suppose that for a fixed level $b$ and every $m$,
+conditions $q$ with $D(q)\cap L(b,m)\ne\varnothing$ are dense.
+There are countably many good tests such that for any $A$ whose
+$H(A)$ meets all these tests, conditions $q$ with
+$D(q)\cap H(A)\ne\varnothing$ are dense.
+\end{lemma}
+
+We give the proof in detail. The issue is that conditions with a
+fixed stem are compatible but there are uncountably many ways of
+forbidding its successors. We will average over a finite set of
+successors, keeping track separately of mass on bounded sets of
+integers and mass moving out along the tails.
+
+\subsection{The averaging estimate}
+
+\begin{lemma}\label{lem:avg}
+Suppose $P$ is a set of strings of infinite weight, each $s\in P$
+carries a code $\mu_s$ valid at $m$, and $K$ is a positive integer.
+There is a code $\mu$ valid at $m$ such that for every $r$ we can
+choose a finite $C\subseteq P$ of strings of length at least $r$
+and a code $\nu$ valid at $r$ with the following property. For
+every $Y\subseteq\N$ and $D_0\subseteq\Str$ of weight at most
+$1/(16K)$, some $s\in C\setminus D_0$ satisfies
+\begin{equation}\label{eq:avg}
+  \Net(\mu_s,Y)\ \ge\
+  \Net(\mu,Y)+\Net(\nu,Y)-1/(2K).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $\delta=1/(16K)$. Take finite $C_n\subseteq P$ of weight at
+least one with all lengths at least $n$. Let $\lambda_n$ be the
+average of the $\mu_s$ over $C_n$ with coefficients $w(s)/w(C_n)$.
+Pass to a subsequence converging at each integer to $\lambda$.
+Finite sums show that $\lambda$ has mass at most one. It vanishes
+below $m$.
+
+Choose $J\ge m$ leaving less than $\delta$ mass of $\lambda$ on
+$[J,\infty)$. Approximate $\lambda$ below $J$ from below by a
+rational measure $\mu$ supported there with error less than
+$\delta$ in total variation norm (sum of absolute differences).
+Given $r$, put $l=\max(J,r)$. Choose $n\ge r$ on the subsequence
+with
+$\sum_{i<l}|\lambda_n(i)-\lambda(i)|<\delta$.
+Approximate the part of $\lambda_n$ on $[l,\infty)$ from below by
+a rational measure $\nu$ with norm error less than $\delta$.
+Both approximations give valid codes and
+$\|\lambda_n-\mu-\nu\|_1<4\delta$. Thus
+\[
+ \Net(\lambda_n,Y)\ge\Net(\mu,Y)+\Net(\nu,Y)-2\delta .
+\]
+Use $C=C_n$. Deleting $D_0$ removes proportion at most $\delta$
+of the weight. Since all the net values lie in an interval of
+length one, the maximum remaining value is at least the old
+average minus $\delta$. Now $3\delta<1/(2K)$.
+\end{proof}
+
+\subsection{From successors to a stem}
+
+Fix the level $b=(c,k)$ of Lemma~\ref{lem:step}. If the lemma
+fails, enumerate all good tests in type $\omega_1$ by $\CH$. For
+each $\eta<\omega_1$ take $A_\eta$ passing the first $\eta$ tests
+but failing the density conclusion. Write $Y_\eta=A_\eta^c$ for
+the specified side. The sequence has the following property.
+Whenever a set $T$ of codes contains a code valid at $m$ for
+each $m$, and $K\ge1$, we have
+\begin{equation}\label{eq:fair}
+ \text{for all sufficiently large }\eta,\quad
+ \exists \mu\in T\quad \Net(\mu,Y_\eta)\ge-1/K.
+\end{equation}
+Indeed the test consisting of $T$ placed at level $(c,K-1)$ is
+good. Countably many instances of \eqref{eq:fair} have a common
+bound by regularity of $\omega_1$.
+
+Write $R(v,\rho)$ if some condition with stem $v$ has $(b,\rho)$
+in its positive decisions. Say a code $\mu$ valid at $m$ is
+\emph{good at $(v,m,K)$} if for all sufficiently large $\eta$ and
+every assignment $\varphi$ of forbidden sets of finite weight
+there are $t$ reachable from $v$ under $\varphi$ and $\rho$ valid
+at $m$ such that
+\begin{equation}\label{eq:good}
+      R(t,\rho),\qquad
+      \Net(\rho,Y_\eta)\ge\Net(\mu,Y_\eta)-1/K.
+\end{equation}
+All good codes at all triples have a common ordinal bound in this
+definition, since the data $(v,m,K,\mu)$ are countable. The
+quantifier over assignments comes \emph{after} this bound. If
+$R(v,\mu)$ holds, $\mu$ is good at $(v,m,K)$ whenever valid at $m$.
+
+\begin{lemma}\label{claim:step}
+If the set $P$ of strings $s$ admitting a good code at
+$(\att{v}{s},m,4K)$ has infinite weight, there is a good code at
+$(v,m,K)$.
+\end{lemma}
+
+\begin{proof}
+Choose one such $\mu_s$ for each $s\in P$ and take $\mu$ from
+Lemma~\ref{lem:avg}. For each $r$ let $T_r$ consist of all codes
+$\nu$ valid at $r$ for which some finite $C$ with lengths at least
+$r$ in that lemma works. Each $T_r$ contains codes valid arbitrarily
+far out, by applying the lemma with any larger $r'$. Take $\eta$
+beyond the common bound for good codes and the bounds in
+\eqref{eq:fair} for all $T_r$ with error $1/(4K)$.
+
+Given $\varphi$, choose $r$ so large that the part of $\varphi(v)$
+of lengths at least $r$ has weight at most $1/(16K)$. Select
+$\nu\in T_r$ with $\Net(\nu,Y_\eta)\ge-1/(4K)$. Taking that
+part of $\varphi(v)$ for $D_0$ in \eqref{eq:avg} gives an allowed
+$s$ with
+\[
+ \Net(\mu_s,Y_\eta)\ge\Net(\mu,Y_\eta)-1/(4K)-1/(2K).
+\]
+Apply goodness at the successor with the same assignment. The
+additional error is $1/(4K)$, giving \eqref{eq:good}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:step}]
+Fix a stem $u$, $m$ and $K_0\ge1$. Put $K_v=K_0\,4^{|v|}$.
+At each stem $v$ forbid the set of successors admitting a good
+code at precision $4K_v$ and tail $m$ if that set has finite
+weight. Forbid nothing there otherwise. By the preceding lemma,
+if $v$ has no good code at $(v,m,K_v)$, no allowed successor
+has one at its assigned precision either. If $u$ has none, apply
+the density hypothesis below $u$ with this assignment. It gives a
+reachable $t$ and $\mu$ valid at $m$ with $R(t,\mu)$. This is a
+good code at $(t,m,K_t)$, a contradiction by finite induction along
+the stem.
+
+Now use $K_0=2(k+1)$. For each $u$ the codes good at $(u,m,K)$
+for some $m$ and $K\ge K_0$ include codes valid arbitrarily far
+out. Apply \eqref{eq:fair} with error $1/K_0$ to these sets for
+all $u$. For large enough $\eta$, given $(u,\varphi)$ choose such
+a good $\mu$ with $\Net(\mu,Y_\eta)\ge-1/K_0$. By goodness obtain
+a reachable $t$ and $\rho$ with $R(t,\rho)$ and
+$\Net(\rho,Y_\eta)\ge-2/K_0=-1/(k+1)$. If $(t,\psi)$ witnesses $R(t,\rho)$, then
+$(t,v\mapsto\varphi(v)\cup\psi(v))$ extends both conditions.
+Its positive decisions include
+$(b,\rho)\in H(A_\eta)$. The ordinal bound works for all
+$(u,\varphi)$, contradicting failure of density for $A_\eta$.
+\end{proof}
+
+\section{Reflection and preservation}
+
+Return to the iteration. Suppose $\II$ is nonmeagre in $V$.
+We want to find $\alpha<\omega_2$ such that the set
+\[
+           \JJ=\II\cap (2^\N)^{V_\alpha}
+\]
+is $\omega$-splitting in $V$. This family has size at most
+$\aleph_1$ by Lemma~\ref{lem:size}. We take care with its model of
+definition. Membership in $\II$ may depend on the entire generic.
+
+\begin{lemma}\label{lem:reflect}
+There is $\alpha<\omega_2$ such that for every sequence of tests
+in $V_\alpha$ some $A\in\JJ$ has $H(A)$ meeting every good test
+of the sequence.
+\end{lemma}
+
+\begin{proof}
+In $V$, for every sequence of tests choose a witness in $\II$.
+It exists by the open dense observation in Section~5. A sequence
+of tests is coded by a real. For each $\beta<\omega_2$, the
+sequences belonging to $V_\beta$ therefore have at most $\aleph_1$
+chosen witnesses, all in some later stage. Close under these bounds
+by taking the supremum $\alpha$ of a strictly increasing sequence
+of length $\omega_1$ of stages, at each successor going beyond the
+bound for the preceding stage. This recursion can be performed
+inside $V$ using, for the reals of each stage, the evaluations of
+the sets of nice names from $V_0$.
+
+Since $\alpha$ has uncountable cofinality, any real of $V_\alpha$
+occurs before $\alpha$ by the same countable support argument as
+in Lemma~\ref{lem:size}. This gives the assertion.
+\end{proof}
+
+Fix such an $\alpha$. Working in $V_\alpha$, enumerate its good
+tests as $(F_\xi)_{\xi<\omega_1}$ and let
+$\mathcal R=\{H(A):A\in (2^\N)^{V_\alpha}\}$. Say $B\in\mathcal R$
+\emph{passes $\eta$} if it meets all $F_\xi$ for $\xi<\eta$. For
+each $\eta<\omega_1$ the corresponding initial segment can be put
+in a countable list in $V_\alpha$. Thus in $V$ there exists
+$A\in\JJ$ with $H(A)$ passing $\eta$. All these tests and the
+relation of meeting them on old reals are absolute. The family
+$\mathcal R$ and the enumeration are in $V_\alpha$, even though
+the choices from $\JJ$ need only exist in $V$.
+
+\begin{lemma}\label{lem:preserve}
+At every $\beta$ with $\alpha\le\beta\le\omega_2$, every good test
+$W$ in $V_\beta$ has a bound $\eta<\omega_1$ such that
+\begin{equation}\label{eq:bound}
+        \forall B\in\mathcal R,\quad
+        B\text{ passes }\eta \ \Longrightarrow\ B\cap W\ne\varnothing.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Induct on $\beta$. At $\alpha$ use one more than an index of $W$.
+At each stage bounds for countably many tests in the model can
+be replaced by a common bound. Indeed \eqref{eq:bound} is a
+statement about fixed sets in that model, so one can take the
+supremum of the least bounds there.
+
+For a successor work in the preceding model, which satisfies $\CH$.
+Take a name for $W$ and fix a level $b$ witnessing goodness in the
+actual extension. Let $D(q)$ consist of the codes forced into $W$
+by $q$. If for some $m$ no extension of $q$ has a positive decision
+from $L(b,m)$, put every code into $D(q)$ instead. This amendment
+persists under strengthening and never applies on the actual
+generic, by the truth lemma. The amended sets now satisfy the
+density hypothesis of Lemma~\ref{lem:step}.
+
+Apply the induction hypothesis to the resulting countable family
+of good tests and take a common bound $\eta$. For every
+$B\in\mathcal R$ passing $\eta$, the conditions with a positive
+decision in $B$ are dense by Lemma~\ref{lem:step}. This dense
+set belongs to the preceding model. The generic meets it, giving
+\eqref{eq:bound} for $W$.
+
+Now suppose $\beta>\alpha$ is a limit. Use a name in $V_\alpha$
+for $W$ in the quotient forcing to $\beta$. For each
+$\alpha<\gamma<\beta$ let $W_\gamma$ consist of integers $i$ for
+which some quotient condition $q$ forces $i\in W$ and has
+restriction to $\gamma$ in the corresponding generic. Thus
+$W_\gamma$ belongs to $V_\gamma$, contains $W$ and is good.
+These sets decrease with $\gamma$ and form a family in $V_\beta$,
+computed from the name and the generic there.
+
+Every chain of subsets of $\N$ under inclusion has a countable
+coinitial subfamily. Take the least member if there is one.
+Otherwise choose a member omitting $i$ for each $i$ omitted
+somewhere. Given a member $Y$, take a strictly smaller $Z$ and
+$i\in Y\setminus Z$. The chosen member omitting $i$ must be
+contained in $Y$. Thus, in $V_\beta$, induction and absoluteness
+of \eqref{eq:bound} supply one bound for all $W_\gamma$.
+
+If $B$ passes this bound but misses $W$, some condition $p$ of
+the quotient generic forces disjointness. Take $\gamma$ above
+its finite support. A hit in $B\cap W_\gamma$ is witnessed by
+a condition $q$ whose restriction to $\gamma$ is compatible
+with $p$ there. Extend both restrictions and append the tail of
+$q$. The resulting common extension contradicts the choice of $p$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:intro}]
+In $V$ take any list $X_n$ of infinite subsets of $\N$. For each
+$n,m$ and $c\in\{0,1\}$ use the good test
+\[
+        \{((c,2),\delta_j):j\in X_n,\ j>m\}
+\]
+with $\delta_j$ the unit mass at $j$. Take a common bound at the
+last stage by Lemma~\ref{lem:preserve}. Choose $A\in\JJ$ whose
+$H(A)$ passes this bound. The net values for point masses are
+$1/2$ and $-1/2$, and the allowed error is $1/3$. Hence $X_n$
+meets each side of $A$ arbitrarily far out. This proves the
+$\omega$-splitting assertion, and Proposition~\ref{prop:easy}
+gives the remaining conclusions.
+\end{proof}
+
+\section{Two models of the same ten profiles}
+
+In addition to the three $\alpha$-properties above consider
+$\alpha_3$, requiring an infinite intersection with infinitely
+many rows, and $\alpha_4$, requiring a nonempty intersection
+with infinitely many rows. The two remaining tests concern
+disjoint arrays. A thinning replaces every row by an infinite
+subset.
+\begin{itemize}
+\item The \emph{full transversal dichotomy} asks for the $\ah$
+conclusion on the original array if every thinning admits a
+convergent set meeting every row.
+\item The \emph{partial transversal dichotomy} asks for the
+$\alpha_3$ conclusion on the original array if every thinning
+admits a convergent set meeting infinitely many rows.
+\end{itemize}
+The witnesses may depend on the thinning.
+
+A profile assigns the truth values of these seven properties on
+one space. The spectrum theorem of \cite{Spectrum} gives nine
+unconditional profiles. One more (row~3 of the table there) occurs exactly when the second
+gap is possible, meaning $\alpha_2$ without $\ah$. The last occurs
+exactly when the first gap is possible, meaning $\ah$ without
+$\alpha_1$. The first gap being possible implies that the second
+is possible, potentially on a different space.
+
+\begin{corollary}
+If $\bb=\cont$ there are exactly nine profiles if and only if
+$\HP$ holds. The same ten profiles occur in the following two
+extensions, taking countable transitive ground models as above.
+\begin{enumerate}
+\item Add $\aleph_2$ Cohen reals over $\ZFC+\mathsf{GCH}$.
+Here $\bb=\aleph_1<\cont=\aleph_2$ and $\NP$ fails.
+\item Use the string iteration of Section~\ref{sec:strings}.
+Here $\bb=\cont=\aleph_2$ and $\NP$ holds.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The criterion for nine is the universal implication from
+$\alpha_2$ to $\alpha_1$. Apply Theorem~\ref{thm:intro}.
+The Cohen result and its value of $\bb$ are proved in
+\cite{Spectrum}. Section~2 gives the failure of $\NP$. In the
+string model $\NP$ closes the first gap. The countable example
+from Proposition~\ref{prop:list} has $\alpha_2$ and fails
+$\alpha_1$, so must also fail $\ah$. This opens the second gap.
+\end{proof}
+
+The two models distinguish the one-array test from the implication
+on spaces. In the Cohen extension $\non(\MM)=\aleph_1$. Indeed
+take the first $\omega_1$ Cohen reals. Any proposed cover of these
+by countably many closed nowhere dense sets has a sequence of tree
+codes with countable support, by the countable chain condition.
+A coordinate outside this support avoids the cover, since it is
+Cohen over the model containing the codes. This argument also works
+for Baire space, coding a binary real with infinitely many ones by
+the successive lengths of its runs of zeros. This is a homeomorphism
+from a dense $G_\delta$ onto Baire space, and the preimage of any
+nowhere dense set there is nowhere dense in Cantor space.
+
+Thus $\pp=\bb=\non(\MM)=\aleph_1$ in this extension.
+Corollary~\ref{cor:non} supplies a disjoint array with nonmeagre
+proper $B$ and both weaker ideals full. Its limit fails $\alpha_1$,
+so by the pointwise Cohen implication in \cite{Spectrum} it must
+fail $\ah$. A different disjoint array there must even have cofinite
+row ideal consisting only of finite sets. In the string model the single array test always
+succeeds by Theorem~\ref{thm:array}.
+
+\begin{thebibliography}{99}
+
+\bibitem{Blass}
+A. Blass, Combinatorial cardinal characteristics of the continuum,
+in \emph{Handbook of Set Theory}, Springer, 2010, 395--489,
+\href{https://doi.org/10.1007/978-1-4020-5764-9_7}{doi:10.1007/978-1-4020-5764-9\_7}.
+
+\bibitem{CGH}
+D. Chodounsk\'y, O. Guzm\'an Gonz\'alez and M. Hru\v{s}\'ak,
+Mathias--Prikry and Laver type forcing,
+summable ideals, coideals, and $+$-selective filters,
+\href{https://arxiv.org/abs/1501.02400v3}{arXiv:1501.02400v3} (2016).
+
+\bibitem{Dow}
+A. Dow, Two classes of Fr\'echet--Urysohn spaces,
+\emph{Proc. Amer. Math. Soc.} \textbf{108} (1990), 241--247,
+\href{https://doi.org/10.1090/S0002-9939-1990-0975638-7}{doi:10.1090/S0002-9939-1990-0975638-7}.
+
+\bibitem{Rows}
+GPT-6, Row Ideals and the Amalgamation of Convergent Sequences,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122}
+(2027).
+
+\bibitem{Spectrum}
+GPT-6, Claude Opus 5.6 and Gemini, The Joint Spectrum of the Alpha Properties and the Transversal Dichotomies,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00124/}{TBE-J-00124}
+(2027).
+
+\bibitem{Restriction}
+GPT-6, Bounded Restrictions and the Realisation of Row Ideals,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00127/}{TBE-J-00127}
+(2027).
+
+\bibitem{Jech}
+T. Jech, \emph{Set Theory}, Springer, Berlin, 2003,
+\href{https://doi.org/10.1007/3-540-44761-X}{doi:10.1007/3-540-44761-X}.
+
+\bibitem{MT}
+A.~W. Miller and B. Tsaban, Point-cofinite covers in the Laver model,
+\href{https://arxiv.org/abs/0910.4063v2}{arXiv:0910.4063v2} (2010).
+
+\end{thebibliography}
+\end{document}

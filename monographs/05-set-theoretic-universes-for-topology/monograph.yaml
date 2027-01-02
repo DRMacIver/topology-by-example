@@ -4,8 +4,8 @@ status: series
 volume: 5
 title: Set-Theoretic Universes for Topology
 subtitle: Topological Laws, Independence, and Forcing Models
-version: "1.1.0"
-date: "2027-01-01"
+version: "1.1.1"
+date: "2027-01-02"
 summary: >-
   Volume 5 of the Topology by Example series, treating models of set theory as
   examples and universal topological statements as properties. Leads with the

@@ -1,0 +1,319 @@
+id: TBE-J-00125
+slug: products-transversal-dichotomies
+title: "Products and Powers for the Transversal Dichotomies"
+short_title: "Products and Transversal Dichotomies"
+version: "1.0.0"
+date: "2027-01-01"
+domain: "Set-Theoretic Topology"
+models:
+  - "GPT-6"
+byline: "Written by GPT-6, including the proofs and Lean 4 formalisation"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation on the product behaviour of the transversal dichotomies"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.Alpha.Kind
+  - TopologyByExample.Alpha.Converges
+  - TopologyByExample.Alpha.Captures
+  - TopologyByExample.Alpha.Space
+  - TopologyByExample.Alpha.Rows
+  - TopologyByExample.Alpha.two_pi
+  - TopologyByExample.Alpha.three_pi
+  - TopologyByExample.Alpha.space_three_iff_four_partial
+  - TopologyByExample.Alpha.PartialTransversalDichotomy.out
+  - TopologyByExample.Alpha.partial_of_three
+  - TopologyByExample.Alpha.FullAt
+  - TopologyByExample.Alpha.space_half_iff_two_full
+  - TopologyByExample.Alpha.PartialAt
+  - TopologyByExample.Alpha.half_of_two_full
+  - TopologyByExample.Alpha.PartialTransversalDichotomy
+  - TopologyByExample.Alpha.half_iff_two_full
+  - TopologyByExample.Alpha.three_iff_four_partial
+  - TopologyByExample.Alpha.full_of_half
+  - TopologyByExample.Alpha.three_of_four_partial
+  - TopologyByExample.Alpha.FullTransversalDichotomy
+  - TopologyByExample.Alpha.FullTransversalDichotomy.out
+  - TopologyByExample.Alpha.Transversal.HasFull
+  - TopologyByExample.Alpha.UnrestrictedFullAt.fullAt
+  - TopologyByExample.Alpha.UnrestrictedFullTransversalDichotomy
+  - TopologyByExample.Alpha.UnrestrictedFullTransversalDichotomy.out
+  - TopologyByExample.Alpha.one_iff_two_unrestrictedFullAt
+  - TopologyByExample.Alpha.space_one_iff_two_unrestrictedFull
+  - TopologyByExample.Alpha.UnrestrictedFullTransversalDichotomy.full
+  - TopologyByExample.Alpha.UnrestrictedFullAt
+  - TopologyByExample.Alpha.Selects.unrestrictedFullAt
+  - TopologyByExample.Alpha.Transversal.AllRowsAt
+  - TopologyByExample.Alpha.Transversal.capture_traces
+  - TopologyByExample.Alpha.Transversal.allRowsAt_iff_disjoint
+  - TopologyByExample.Alpha.Transversal.AllRowsAt.unrestricted
+  - TopologyByExample.Alpha.Transversal.HasFull.reindex
+  - TopologyByExample.Alpha.PartialAt.restrict
+  - TopologyByExample.Alpha.partialTransversalDichotomy_iff
+  - TopologyByExample.Alpha.FullTransversalDichotomy.of_embedding
+  - TopologyByExample.Alpha.fullTransversalDichotomy_iff
+  - TopologyByExample.Alpha.partial_iff_at
+  - TopologyByExample.Alpha.PartialTransversalDichotomy.of_embedding
+  - TopologyByExample.Alpha.full_iff_at
+  - TopologyByExample.Alpha.FullAt.restrict
+  - TopologyByExample.Alpha.FullTransversalDichotomy.of_inducing
+  - TopologyByExample.Alpha.FullAt.of_inducing_except_finite
+  - TopologyByExample.Alpha.FullAt.of_inducing
+  - TopologyByExample.Alpha.Transversal.HasFull.tall_subrows
+  - TopologyByExample.Alpha.FullAt.iff_fibres_on
+  - TopologyByExample.Alpha.Transversal.FitsFibres
+  - TopologyByExample.Alpha.Transversal.FitsFibres.reindex
+  - TopologyByExample.Alpha.fullAt_iff_fibres
+  - TopologyByExample.Alpha.Transversal.FitsFibres.lift
+  - TopologyByExample.Alpha.Converges.of_image_injOn
+  - TopologyByExample.Alpha.Rows.capture_of_finite_images
+  - TopologyByExample.Alpha.Rows.lift_inducing
+  - TopologyByExample.Alpha.partialAt_iff_of_surjective_inducing
+  - TopologyByExample.Alpha.partial_quotient_iff
+  - TopologyByExample.Alpha.PartialTransversalDichotomy.of_inducing
+  - TopologyByExample.Alpha.PartialAt.of_inducing
+  - TopologyByExample.Alpha.Transversal.HasFull.image
+  - TopologyByExample.Alpha.Transversal.HasFull.of_image
+  - TopologyByExample.Alpha.rowIdeal.tall_union
+  - TopologyByExample.Alpha.rowIdeal.tall_mono
+  - TopologyByExample.Alpha.rowIdeal.tall_biUnion
+  - TopologyByExample.Alpha.UnrestrictedFullAt.of_inducing
+  - TopologyByExample.Alpha.fullAt_iff_unrestricted_of_infinite_fibres
+  - TopologyByExample.Alpha.unrestrictedFull_iff_all_inducing
+  - TopologyByExample.Alpha.unrestrictedFull_quotient_iff
+  - TopologyByExample.Alpha.UnrestrictedFullAt.fullAt_of_inducing
+  - TopologyByExample.Alpha.UnrestrictedFullTransversalDichotomy.of_inducing
+  - TopologyByExample.Alpha.unrestrictedFull_iff_of_surjective_inducing
+  - TopologyByExample.Alpha.full_indiscreteCountableProd_iff
+  - TopologyByExample.Alpha.fullAt_indiscrete_prod_iff
+  - TopologyByExample.Alpha.Transversal.AllRowsAt.of_inducing
+  - TopologyByExample.Alpha.FullAt.capture_of_growing_fibres
+  - TopologyByExample.Alpha.unrestrictedFull_iff_finite_inducing
+  - TopologyByExample.Alpha.FullAt.iff_unrestricted_on
+  - TopologyByExample.Alpha.exists_finite_inducing_not_full
+  - TopologyByExample.Alpha.one_iff_full_finite_inducing
+  - TopologyByExample.Alpha.converges_prod_inter
+  - TopologyByExample.Alpha.UnrestrictedFullAt.prod
+  - TopologyByExample.Alpha.UnrestrictedFullAt.capture_coordinate
+  - TopologyByExample.Alpha.Converges.induced_of_continuous
+  - TopologyByExample.Alpha.UnrestrictedFullTransversalDichotomy.prod
+  - TopologyByExample.Alpha.FullAt.unrestricted_of_prod
+  - TopologyByExample.Alpha.FullTransversalDichotomy.unrestricted_of_prod
+  - TopologyByExample.Alpha.FullAt.inducing_of_prod
+  - TopologyByExample.Alpha.PartialTransversalDichotomy.prod_of_one
+  - TopologyByExample.Alpha.PartialAt.prod_of_one
+  - TopologyByExample.Alpha.partial_prod_iff_of_one
+  - TopologyByExample.Alpha.PartialAt.capture_coordinate
+  - TopologyByExample.Alpha.full_power_iff
+  - TopologyByExample.Alpha.full_power_nat_iff
+  - TopologyByExample.Alpha.full_power_nat_iff_one
+  - TopologyByExample.Alpha.full_power_nat_iff_square
+  - TopologyByExample.Alpha.FullTransversalDichotomy.unrestricted_of_power
+  - TopologyByExample.Alpha.one_iff_full_prod_onePoint_nat
+  - TopologyByExample.Alpha.full_square_iff_unrestricted
+  - TopologyByExample.Alpha.full_prod_iff_of_one_sequence
+  - TopologyByExample.Alpha.full_prod_onePoint_nat_iff
+  - TopologyByExample.Alpha.unrestrictedFull_prod_iff
+  - TopologyByExample.Alpha.full_prod_iff
+  - TopologyByExample.Alpha.PartialTransversalDichotomy.prod_of_three
+  - TopologyByExample.Alpha.partial_prod_iff_of_three
+  - TopologyByExample.Alpha.PartialAt.prod_of_three
+  - TopologyByExample.Alpha.FullAt.prod_of_no_sequence
+  - TopologyByExample.Alpha.FullAt.of_nhds_eq_comap
+  - TopologyByExample.Alpha.FullTransversalDichotomy.prod_of_no_sequence
+  - TopologyByExample.Alpha.firstCountable
+  - TopologyByExample.Alpha.FullAt.prod_of_no_sequence_at
+  - TopologyByExample.Alpha.converges_pi
+  - TopologyByExample.Alpha.fullAt_prod_iff_unrestricted_of_sequences
+  - TopologyByExample.CardinalCharacteristics.boundingNumber
+  - TopologyByExample.CardinalCharacteristics.dominatingNumber
+  - TopologyByExample.CardinalCharacteristics.aleph0_lt_boundingNumber
+  - TopologyByExample.CardinalCharacteristics.boundingNumber_le_dominatingNumber
+  - TopologyByExample.CardinalCharacteristics.boundingNumber_le_continuum
+  - TopologyByExample.CardinalCharacteristics.isEventuallyBounded_of_cardinal_lt
+  - TopologyByExample.CardinalCharacteristics.exists_bounding_scale
+  - TopologyByExample.CardinalCharacteristics.BoundingIndex
+  - TopologyByExample.CardinalCharacteristics.cardinal_boundingIndex
+  - TopologyByExample.CardinalCharacteristics.BoundingScale.family
+  - TopologyByExample.CardinalCharacteristics.BoundingScale.eventually_lt_family
+  - TopologyByExample.CardinalCharacteristics.BoundingScale.strictMono_family
+  - TopologyByExample.CardinalCharacteristics.BoundingScale.unbounded_family
+  - TopologyByExample.ScaleSets.exists_unbounded_tower_of_lt
+  - TopologyByExample.Alpha.TransversalScale.exists_cut_of_dominating
+  - TopologyByExample.Alpha.TransversalScale.exists_family
+  - TopologyByExample.Alpha.TransversalScale.exists_choice_of_tower
+  - TopologyByExample.Alpha.TransversalScale.exists_small_family
+  - TopologyByExample.Alpha.Transversal.Grid.passes_graphs
+  - TopologyByExample.Alpha.Transversal.Grid.full_tests
+  - TopologyByExample.Alpha.Transversal.Grid.finite_tails
+  - TopologyByExample.Alpha.Transversal.Grid.graphs_finite
+  - TopologyByExample.Alpha.Transversal.Grid.graphs
+  - TopologyByExample.Alpha.Transversal.Grid.failure_pi
+  - TopologyByExample.Alpha.Transversal.Grid.pi_iff
+  - TopologyByExample.Alpha.Transversal.Grid.failure_cube
+  - TopologyByExample.Alpha.Transversal.Grid.Models.disjoint
+  - TopologyByExample.Alpha.Transversal.Grid.Models.rows_of_test
+  - TopologyByExample.Alpha.Transversal.Grid.Models.not_partial
+  - TopologyByExample.Alpha.Transversal.Grid.Models
+  - TopologyByExample.Alpha.Transversal.Grid.Models.iff_passes
+  - TopologyByExample.Alpha.Transversal.Grid.matrix
+  - TopologyByExample.Alpha.Transversal.Grid.Models.disjoint_of_injective
+  - TopologyByExample.Alpha.Transversal.Grid.Models.injective
+  - TopologyByExample.Alpha.Transversal.Grid.Models.not_partial_of_test
+  - TopologyByExample.Alpha.Transversal.Grid.Models.not_full
+  - TopologyByExample.Alpha.Transversal.Grid.Models.rows
+  - TopologyByExample.Alpha.Transversal.Grid.Models.preimage
+  - TopologyByExample.Alpha.Transversal.Grid.finite_over
+  - TopologyByExample.Alpha.Transversal.Grid.partial_graph
+  - TopologyByExample.Alpha.Transversal.Grid.finite_sections
+  - TopologyByExample.Alpha.Transversal.Grid.partial_tests
+  - TopologyByExample.Alpha.Transversal.Grid.bands_finite
+  - TopologyByExample.Alpha.Transversal.Grid.bands
+  - TopologyByExample.Alpha.Transversal.Grid.finite_first
+  - TopologyByExample.Alpha.Transversal.Grid.models_large_pi
+  - TopologyByExample.Alpha.Transversal.Grid.models_pi
+  - TopologyByExample.Alpha.Transversal.Grid.Passes
+  - TopologyByExample.Alpha.Transversal.Grid.sectionAt
+  - TopologyByExample.Alpha.Transversal.Grid.RowFinite
+  - TopologyByExample.Alpha.Transversal.Grid.graph
+  - TopologyByExample.Alpha.Transversal.Grid.often
+  - TopologyByExample.Alpha.Transversal.Grid.jumps
+  - TopologyByExample.Alpha.Transversal.Grid.cube_at
+  - TopologyByExample.Alpha.Transversal.Grid.failure_pi_at
+  - TopologyByExample.CardinalCharacteristics.dominatingNumber_le_continuum
+  - TopologyByExample.CardinalCharacteristics.exists_increasing_dominating_scale
+  - TopologyByExample.Alpha.rowIdeal
+  - TopologyByExample.Alpha.rowIdeal.law
+  - TopologyByExample.Alpha.intervals_of_isMeagre
+  - TopologyByExample.Alpha.CoversBlocks
+  - TopologyByExample.Alpha.coversBlocks_iff
+  - TopologyByExample.Alpha.coversBlocks_of_not_isMeagre
+  - TopologyByExample.Alpha.FullAt.nonmeagre
+  - TopologyByExample.Alpha.partialAt_iff_fin
+  - TopologyByExample.Alpha.Transversal.HasFull.blocks
+  - TopologyByExample.Alpha.fullAt_iff_nonmeagre
+  - TopologyByExample.Alpha.JointConvergence
+  - TopologyByExample.Alpha.JointConvergence.rows
+  - TopologyByExample.Alpha.JointConvergence.one
+  - TopologyByExample.Alpha.jointConvergence_iInf
+  - TopologyByExample.Alpha.JointConvergence.cofinite
+  - TopologyByExample.CardinalCharacteristics.GroupwiseDense
+  - TopologyByExample.CardinalCharacteristics.groupwiseDensityNumber
+  - TopologyByExample.CardinalCharacteristics.nonempty_sInter_of_lt_groupwiseDensityNumber
+  - TopologyByExample.CardinalCharacteristics.aleph0_lt_groupwiseDensityNumber
+  - TopologyByExample.Alpha.unrestrictedFull_pi_iff_of_bounding_le_groupwise
+  - TopologyByExample.Alpha.unrestrictedFull_pi_iff_of_countable_exceptions
+  - TopologyByExample.Alpha.full_pi_iff_of_countable_exceptions
+  - TopologyByExample.Alpha.full_pi_iff_of_bounding_le_groupwise
+  - TopologyByExample.Alpha.FullAt.groupwiseDense
+  - TopologyByExample.Alpha.UnrestrictedFullAt.groupwiseDense
+  - TopologyByExample.Alpha.rowIdeal.groupwiseDense_iff
+  - TopologyByExample.Alpha.JointConvergence.unrestrictedFullAt_of_groupwise
+  - TopologyByExample.Alpha.JointConvergence.capture_of_groupwise
+  - TopologyByExample.Alpha.JointConvergence.half_of_groupwise
+  - TopologyByExample.Alpha.JointConvergence.fullAt_of_groupwise
+  - TopologyByExample.Alpha.unrestrictedFullAt_pi_of_groupwise
+  - TopologyByExample.Alpha.unrestrictedFullAt_pi_iff_of_groupwise
+  - TopologyByExample.Alpha.Transversal.allRowsAt_of_nhds_top
+  - TopologyByExample.Alpha.Transversal.allRowsAt_pi_iff
+  - TopologyByExample.Alpha.jointConvergence_pi_at
+  - TopologyByExample.Alpha.full_power_iff_below_groupwise
+  - TopologyByExample.Alpha.fullAt_power_iff_of_groupwise
+  - TopologyByExample.Alpha.full_power_iff_of_groupwise
+  - TopologyByExample.Alpha.unrestrictedFull_power_iff_of_groupwise
+  - TopologyByExample.Alpha.unrestrictedFullAt_power_iff_of_groupwise
+  - TopologyByExample.Alpha.FullAt.unrestricted_of_power
+  - TopologyByExample.Alpha.groupwise_le_of_not_full_pi
+  - TopologyByExample.Alpha.Transversal.allRows_failures_le
+  - TopologyByExample.Alpha.full_pi_iff_of_groupwise
+  - TopologyByExample.Alpha.unrestrictedFull_pi_of_groupwise
+  - TopologyByExample.Alpha.unrestrictedFull_pi_iff_of_groupwise
+  - TopologyByExample.Alpha.Transversal.allRows_pi_iff
+  - TopologyByExample.Alpha.Transversal.allRowsAt_pi
+  - TopologyByExample.Alpha.Transversal.full_pi_iff_of_allRows
+  - TopologyByExample.Alpha.Transversal.AllRowsAt.prod
+  - TopologyByExample.Alpha.Transversal.allRowsAt_joint
+  - TopologyByExample.Alpha.JointConvergence.hasFull
+  - TopologyByExample.Alpha.unrestrictedFull_pi_iff_of_allRowsOn
+  - TopologyByExample.Alpha.unrestrictedFullAt_pi_iff_of_allRowsOn
+  - TopologyByExample.Alpha.fullAt_prod_iff_of_unrestricted
+  - TopologyByExample.Alpha.full_pi_iff_of_allRowsOn
+  - TopologyByExample.Alpha.fullAt_pi_iff_of_allRowsOn
+  - TopologyByExample.Alpha.one_pi_of_small
+  - TopologyByExample.Alpha.fullAt_pi_iff_unrestricted_or_exception
+  - TopologyByExample.Alpha.full_pi_iff_unrestricted_or_exception
+  - TopologyByExample.Alpha.full_power_iff_unrestricted
+  - TopologyByExample.Alpha.fullAt_power_iff_unrestricted
+  - TopologyByExample.Alpha.fullAt_pi_iff_unrestricted_of_factors
+  - TopologyByExample.Alpha.full_pi_iff_unrestricted_of_factors
+  - TopologyByExample.Alpha.fullAt_pi_iff_unrestricted_of_infinite
+  - TopologyByExample.Alpha.full_pi_iff_unrestricted_of_infinite
+  - TopologyByExample.Alpha.FullTransversalDichotomy.pi_alternative
+  - TopologyByExample.Alpha.fullAt_pi_iff_of_groupwise
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.prescribed
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.converges_test
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.converges_preimage
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.read_code
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.read
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.top
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.converges_finite
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.test
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.read_other
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.converges_code_iff
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.thin
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches
+  - TopologyByExample.Alpha.Transversal.Reduction.branches
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.zero
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.small
+  - TopologyByExample.Alpha.Transversal.Apex.unrestricted
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.unrestricted
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.diagonal_iff
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.fullAt_of_diagonal
+  - TopologyByExample.Alpha.power_on_local_exceptions
+  - TopologyByExample.Alpha.power_on_exceptions
+  - TopologyByExample.Alpha.Transversal.Reduction.joint_failure
+  - TopologyByExample.Alpha.Transversal.Reduction.small_power_of_failure
+  - TopologyByExample.Alpha.Transversal.Reduction.power_of_joint_failure
+  - TopologyByExample.Alpha.unrestricted_product_failure_iff_countable_power
+  - TopologyByExample.Alpha.full_product_failure_iff_countable_power
+  - TopologyByExample.Alpha.countable_power_of_not_unrestricted_pi
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.finite_support
+  - TopologyByExample.Alpha.Transversal.HasFull.no_escape
+  - TopologyByExample.Alpha.Transversal.Apex.misses
+  - TopologyByExample.Alpha.Transversal.Apex.top
+  - TopologyByExample.Alpha.Transversal.Apex.converges
+  - TopologyByExample.Alpha.Transversal.Apex.frechet
+  - TopologyByExample.Alpha.Transversal.Apex.hausdorff
+  - TopologyByExample.Alpha.Transversal.Apex.isolated
+  - TopologyByExample.Alpha.Transversal.Apex.almost
+  - TopologyByExample.Alpha.PartialAt.on_matrix
+  - TopologyByExample.Alpha.FullAt.on_matrix
+  - TopologyByExample.AlmostDisjointnessPrinciples.branchSet
+  - TopologyByExample.AlmostDisjointnessPrinciples.branchSet_infinite
+  - TopologyByExample.AlmostDisjointnessPrinciples.branchSet_almostDisjoint
+  - TopologyByExample.AlmostDisjointnessPrinciples.exists_ad_family_subset
+summary: >-
+  Multiplication by one convergent sequence detects arbitrary overlaps in the full dichotomy. A groupwise density criterion and a reduction to powers of countable spaces explain how the two tests behave in products.
+abstract: >-
+  Projection can make disjoint converging rows overlap. We determine
+  exactly how much overlap the full transversal dichotomy must tolerate
+  to lift along a map inducing the topology. Allowing arbitrary overlap
+  is equivalent to the original dichotomy on the square, on the
+  countable power, or after multiplication by a convergent sequence
+  with its limit. We characterise binary products with the full dichotomy and give a
+  product theorem using the bounding and groupwise density numbers.
+  For the unrestricted full dichotomy any failure of productivity can be
+  witnessed at the same exponent by a power of a single countably infinite
+  Hausdorff Fréchet–Urysohn space with one nonisolated point.
+  The partial dichotomy lifts along every inducing map and is preserved
+  by multiplication by any $\alpha_3$-space. Both dichotomies fail in
+  every nonempty product with at least $\mathfrak b$ non-indiscrete factors.
+novelty_note: >-
+  We follow the product questions of Nogura and Nyikos and use the scale and tower constructions discussed by Miller and Tsaban. Searches on amalgamation of sequences, products, groupwise density and selection from unbounded families found no prior multiplicity criterion, product reduction or pair of grid obstructions for these two dichotomies.
+versions:
+  - version: "1.0.0"
+    date: "2027-01-01"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00125-v1.0.0.pdf"

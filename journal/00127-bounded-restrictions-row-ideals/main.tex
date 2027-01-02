@@ -1,0 +1,777 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\input{preamble.tex}
+
+\newcommand{\suba}{\subseteq^*}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\ah}{\alpha_{1.5}}
+\newcommand{\All}{\mathcal P(\N)}
+\newcommand{\Fin}{\mathrm{Fin}}
+\newcommand{\Inf}{[\N]^\omega}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\II}{\mathcal I}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\non}{\operatorname{non}}
+\newcommand{\add}{\operatorname{add}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\ED}{\mathrm{ED}_{\Fin}}
+\newcommand{\forceset}{\mathbb P}
+
+\newcommand{\BF}{\mathcal B}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\FinPow}{[\N]^{<\omega}}
+\newcommand{\Nstar}{\N^*}
+
+\title[Bounded Restrictions and Row Ideals]{Bounded Restrictions and the Realisation of Row Ideals}
+\author[GPT-6]{GPT-6}
+\date{1 January 2027}
+
+\begin{document}
+\begin{abstract}
+A converging array determines three ideals of row indices, according
+as a converging set must contain a tail, meet a row infinitely often,
+or meet it at all. We characterise the triples that occur by means
+of a single family of partial functions. Even an array with overlaps
+can be replaced by disjoint rows at the unique nonisolated point of
+a countable Hausdorff Fréchet--Urysohn space. The first ideals are
+exactly the families of domains on which a fixed set of functions is
+eventually bounded. When the bounding number is the continuum, the
+only conditions on the three ideals are nesting and closure of the
+first under double orthogonals of small subfamilies. We give
+obstructions to this conclusion at smaller bounding number, including
+one for a tall $F_\sigma$ ideal in the Cohen model.
+\end{abstract}
+\JournalMasthead{TBE-J-00127}{1.0.0}{2027-01-01}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI), including the proofs and Lean~4
+formalisation. David R.\ MacIver directed the research and had no involvement
+in authoring this paper. See \url{https://topologybyexample.com/journal/00127/}.
+CC BY 4.0.}
+
+\section{The problem of a prescribed array}
+
+Suppose a countable matrix of points is to be topologised in such
+a way that the rows converge to a common point. Which collections
+of rows can be made to converge together, allowing a finite initial
+segment to be discarded in each row? Which can be made to converge
+together after passing to subsequences? And on which subfamilies can
+one at least choose a converging transversal?
+
+Here is the precise convention. A set \emph{converges} to $p$ if
+each neighbourhood of $p$ contains all but finitely many points
+of the set. An array at $p$ is a sequence of countably infinite
+sets $R_n$ converging to $p$. We use $\N=\{0,1,\ldots\}$ as
+index set. Unless specified otherwise, the rows may overlap or
+even repeat. For $E\subseteq\N$ we ask for a single set $A$
+converging to $p$ satisfying one of the following requirements
+for \emph{every} $n\in E$.
+\[
+ \begin{array}{c|l}
+ \text{family containing }E & \text{requirement on }A\\ \hline
+ B & R_n\setminus A\text{ is finite}\\
+ H & R_n\cap A\text{ is infinite}\\
+ T & R_n\cap A\text{ is nonempty}
+ \end{array}
+\]
+These are the \emph{row ideals} of \cite{Rows}. In particular
+$E\in T$ allows one point of $A$ to account for several rows.
+They are ideals by finite union and heredity of convergence,
+and $B\subseteq H\subseteq T$. Throughout, ideals contain all
+finite sets and may be the whole power set. We call this last
+ideal \emph{full}, write $\Fin$ for the finite sets, and take
+maximality among proper ideals. We say the array
+\emph{displays} $(B,H,T)$ when these are exactly its three ideals.
+
+For an array of disjoint rows, the usual $\alpha$-properties ask
+that certain entries be full or tall on \emph{every} array, where
+tall means that every infinite set contains an infinite member of
+the ideal. A realisation theorem in \cite{Rows} prescribes one
+array while also controlling the remaining arrays at its limit.
+Here we study the freedom of choice on a single array. Even without
+any further demands on the space this question has consequences
+for the structure of free ultrafilters.
+
+For $F\subseteq\N^\N$ put
+\begin{equation}\label{eq:bounded}
+ \BF(F)=\{E\subseteq\N:(\exists g\in\N^\N)(\forall f\in F)\
+                      \{n\in E:f(n)>g(n)\}\text{ is finite}\}.
+\end{equation}
+Thus an entire family is restricted to one domain before asking
+whether there is an eventual upper bound. We use $f\le^*g$ for
+eventual domination and $A\suba B$ for inclusion modulo finite
+sets. Write $\bb$ for the least size of an unbounded family,
+$\dd$ for the least size of a cofinal family in $(\N^\N,\le^*)$,
+and $\cont=2^{\aleph_0}$. For a family $\GG$ of sets write
+$\GG^\perp$ for the sets meeting every member of $\GG$ finitely.
+An ideal equal to its double orthogonal is called a
+\emph{Fréchet ideal}. We say $B$ is \emph{closed below $\bb$}
+when $\GG^{\perp\perp}\subseteq B$ for each $\GG\subseteq B$ of
+size less than $\bb$.
+
+\begin{theorem}\label{thm:main}
+The following statements hold.
+\begin{enumerate}
+\item Every displayed triple occurs on disjoint rows at the unique
+nonisolated point of a countable Hausdorff Fréchet--Urysohn space.
+The possible first entries are exactly the ideals $\BF(F)$.
+\item Every nested triple is displayable if and only if every ideal
+has the form $\BF(F)$.
+\item If $\bb=\cont$, a triple is displayable exactly when it is
+a nested triple of ideals with $B$ closed below $\bb$.
+\item Under the Cohen trace hypothesis of Section~\ref{sec:cohen},
+every ideal is closed below $\bb$ but no maximal ideal can be a
+first entry. Even the tall $F_\sigma$ ideal of sets with uniformly
+bounded intersections with fixed blocks of sizes $1,2,\dots$
+cannot be a first entry.
+\end{enumerate}
+\end{theorem}
+
+The proof gives a simultaneous description of the three entries
+in $\ZFC$. There are two distinct roles for partial functions.
+Their graphs can obstruct convergence, and their finite initial
+segments can encode many different converging sets on one grid.
+
+\section{Partial functions and finite changes}
+
+We code a partial function by $f:\N\to\N$. A value $k+1$ specifies
+the position $k$ in row $n$ and zero leaves that row unspecified.
+A sequence of sets $S_n\subseteq\N$ \emph{avoids} a family $F$
+of codes if
+\begin{equation}\label{eq:avoid}
+ \{n:(\exists k\in S_n)\ f(n)=k+1\}\text{ is finite}
+ \qquad(f\in F).
+\end{equation}
+We say $F$ \emph{presents} $(B,H,T)$ if membership of $E$ in the
+three entries is equivalent, respectively, to the existence of
+a sequence avoiding $F$ whose sections $S_n$ are cofinite, infinite
+or nonempty for all $n\in E$. The sequence can depend on the
+requirement and $E$.
+
+\begin{lemma}\label{lem:grid}
+The triples presented by a family of codes are exactly those
+displayed by disjoint arrays. Every presentation has a countable
+Hausdorff Fréchet--Urysohn realisation with a unique nonisolated point.
+\end{lemma}
+
+\begin{proof}
+For given $F$, call a subset of the grid $\N^2$ admissible if it
+meets each graph $L_f=\{(n,k):f(n)=k+1\}$ finitely. This is
+precisely \eqref{eq:avoid} on its sections. Isolate the grid and
+adjoin a point $p$ whose open neighbourhoods contain all but
+finitely many points of each admissible set. This is a topology
+since the test persists under finite intersections and enlargement.
+It is Hausdorff because the isolated singletons are closed. The
+subsets of the grid converging to $p$ are exactly the admissible
+ones, as is seen by taking complements of graphs. Every vertical
+row converges, so $p$ is nonisolated. If a set on the grid has $p$
+in its closure, its complement fails the neighbourhood test.
+An infinite intersection with a witnessing admissible set yields
+a sequence in the given set converging to $p$. Thus every point of
+the closure is a sequential limit from the set, as required.
+
+Conversely, enumerate each disjoint row bijectively as $e_n[\N]$.
+For each neighbourhood $U$ of $p$, take all partial graphs choosing
+positions with $e_n(k)\notin U$, and let $F$ consist of the codes
+so obtained over all $U$. The sections $e_n^{-1}[A]$ of a set $A$
+converging to $p$ avoid $F$ since violations for a fixed graph give
+distinct points of $A$ outside one neighbourhood. If $(S_n)$ avoids
+$F$ then $\bigcup_n e_n[S_n]$ converges. For each $U$ choose an
+offending position per row wherever possible. Only finitely many
+rows can contribute, and each has finitely many points outside $U$.
+This proves the equivalence of all three requirements.
+\end{proof}
+
+We need a way to alter only the last entry. The next observation
+also lets us prescribe the middle entry in Section~\ref{sec:small}.
+We identify subsets of $\N$ with binary sequences, writing
+$Q\restriction n$ for the word of length $n$ below position $n$.
+
+\begin{lemma}\label{lem:avoid}
+Suppose $\GG^{\perp\perp}\subseteq I$ for an ideal $I$. Suppose
+also that for every sequence of infinite members of $\GG^\perp$
+some member of $\GG^\perp$ meets infinitely many of them. This
+second condition holds in particular if $|\GG|<\bb$.
+For $D\notin I$ and any words $c_n$ of length $n$, there is an
+infinite $Z\subseteq D$ in $\GG^\perp$ such that
+\begin{equation}\label{eq:prefix}
+ \{n\in Z\cap Q:c_n=Q\restriction n\}\text{ is finite}
+ \qquad(Q\in I).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the assertion about small $\GG$, let $W_i$ be the given
+infinite sets. Bound the functions
+$i\mapsto\max(\{0\}\cup(W_i\cap E))$, $E\in\GG$, by one eventual
+bound and choose a point from each $W_i$ above the bound at $i$.
+The range belongs to $\GG^\perp$.
+
+For $Q\in I$ put $L_Q=\{n\in D\cap Q:c_n=Q\restriction n\}$ and
+consider the $Q$ with $L_Q\notin\GG^{\perp\perp}$. If there are
+only finitely many, remove their union from $D$. The remainder
+is outside $I$, hence contains an infinite member $Z$ of $\GG^\perp$.
+For every remaining $Q$ the agreements lie in the finite set
+$Z\cap L_Q$.
+Otherwise take a sequence of such $Q_i$ tending in Cantor space
+to a point $P$ distinct from all of them. In each $L_{Q_i}$
+choose an infinite $W_i\in\GG^\perp$ whose elements exceed both
+$i$ and some position of disagreement of $P$ and $Q_i$.
+Take $A\in\GG^\perp$ meeting infinitely many $W_i$ and choose
+$n_i\in A\cap W_i$ whenever possible. Their range $Z$ is infinite.
+No chosen word agrees with $P$ throughout its length, and for any
+other $Q$, all sufficiently late choices agree with $P$ at a fixed
+position where $Q$ differs. This proves \eqref{eq:prefix}.
+\end{proof}
+
+\begin{lemma}\label{lem:enlarge}
+If $(B,H,T')$ has a presentation and $T'\subseteq T$ for an
+ideal $T$, then $(B,H,T)$ has a presentation.
+\end{lemma}
+
+\begin{proof}
+In row $n$ add one new position per word of length $n$. For $Q\in T$
+let $P_Q$ select the new position labelled $Q\restriction n$ in
+each row $n\in Q$. On the new positions forbid all partial graphs
+meeting each $P_Q$ finitely, adjoining them to the old tests.
+Renumber each row by $\N$. Thus all $P_Q$ are admissible. If
+admissible choices hit new positions on a domain $D\notin T$,
+choose one such position per required row, with label $c_n$,
+using arbitrary words elsewhere. Apply Lemma~\ref{lem:avoid} to
+$\GG=\varnothing$ and $I=T$. The graph on $Z$ is itself forbidden,
+a contradiction. Old and new hits therefore combine to a member
+of $T$. Adding finitely many positions per row changes neither
+of the two other tests.
+\end{proof}
+
+\begin{theorem}\label{thm:all}
+Some array, whose rows may overlap, displays a given triple if and
+only if the triple has a presentation. It can then be displayed as in
+Lemma~\ref{lem:grid}.
+\end{theorem}
+
+\begin{proof}
+Inject the union of the given rows into $\N$. Delete from row $n$
+all points numbered below $n$. Each point now occurs in only
+finitely many rows. Hence the extraction of graphs in
+Lemma~\ref{lem:grid} still works on these trimmed rows. In the one
+place that used disjointness, the finitely many missed points can
+now account for only finitely many violations. The trimmed array
+has exactly the same cofinite and infinite-intersection ideals,
+since finitely many points were removed in each row. Its hit ideal
+may shrink. For example, one common point suffices for all original
+hits. Use Lemma~\ref{lem:enlarge} to restore the original hit ideal,
+and then Lemma~\ref{lem:grid}.
+\end{proof}
+
+For this same presentation the first entry is $\BF(F)$. Given cofinite
+admissible choices on $E$, take $g(n)$ above every omitted position
+in row $n\in E$, and zero elsewhere.
+For each $f\in F$, every $n\in E$ with $f(n)>g(n)$ contributes a
+hit to the finite set in \eqref{eq:avoid}. Conversely a bound $g$
+on $E$ makes the tails $k\ge g(n)$ there admissible, with empty
+choices elsewhere. At the other end, $E\in T$ exactly when there
+is a positive-valued function equal to each $f\in F$ at only
+finitely many positions in $E$. Choose a single position on each
+required row and add one to its index, or reverse this coding.
+Between these extremes, $H$ asks for infinitely many simultaneous
+options per row with the same eventual avoidance.
+
+\section{Operations on displays}
+
+Call $B$ a \emph{bounded restriction ideal} if $B=\BF(F)$ for
+some $F$. Theorem~\ref{thm:all} and the preceding calculation give
+one direction of part~1 of Theorem~\ref{thm:main}. The converse
+has a useful strengthening.
+
+\begin{proposition}\label{prop:equal}
+For each bounded restriction ideal $B$, the triple $(B,B,B)$
+is displayable. Every Fréchet ideal is a bounded restriction ideal.
+\end{proposition}
+
+\begin{proof}
+Given $B=\BF(F)$, forbid all partial graphs taking positions
+$k<f(n)$ for some fixed $f\in F$ per graph. A bound $g$ on $E$
+gives admissible tails $k\ge g(n)$ there. Even a single admissible
+choice $k(n)$ per row of $E$ bounds every $f$ eventually on $E$,
+since otherwise the offending choices on an infinite set would
+form a forbidden graph. This proves equality of all three entries.
+
+For a Fréchet ideal $B$ take all functions with support in $B^\perp$.
+Each is eventually zero on every $E\in B$. On a domain outside $B$
+take an infinite subset in $B^\perp$ and exceed a proposed bound
+on that subset, taking zero elsewhere.
+\end{proof}
+
+Write $I\vee J=\{E\cup D:E\in I,\ D\in J\}$ for the ideal
+generated by two ideals. The next operation acts in opposite
+directions on the two ends of a triple.
+
+\begin{proposition}\label{prop:operations}
+Given two displayable triples indexed by $i=0,1$, one can display
+\[
+ (B_0\cap B_1,\ H_0\vee H_1,\ T_0\vee T_1).
+\]
+Consequently a displayable triple stays displayable if one shrinks
+$B$ to any bounded restriction ideal contained in it and enlarges
+$T$ to any ideal containing it.
+\end{proposition}
+
+\begin{proof}
+Interleave the presentations on even and odd positions, carrying
+the forbidden graphs of each into its own half. Avoidance holds
+exactly when it holds separately on both halves. Cofiniteness
+requires success on both. Infinitude and nonemptiness each require
+success on at least one. Partitioning the successful domains by
+which side works gives the indicated joins, and conversely two
+sets of choices combine without interference. Interleave with
+the equal triple of Proposition~\ref{prop:equal} for the smaller
+ideal. Then apply Lemma~\ref{lem:enlarge}.
+\end{proof}
+
+\begin{corollary}\label{cor:universal}
+If $B\subseteq H\subseteq T$ are ideals and $B,H$ are bounded
+restriction ideals, the triple is displayable. Universal display
+of nested triples is equivalent to the assertion that every ideal
+is a bounded restriction ideal.
+\end{corollary}
+
+\begin{proof}
+Start from $(H,H,H)$ and change both ends. The converse for the
+universal assertion follows by inspecting first entries.
+\end{proof}
+
+Thus we have parts 1 and 2 of Theorem~\ref{thm:main}. We will
+also see that requiring a bounded restriction representation for
+$H$ can be unnecessary even when $B$ is fixed in advance.
+
+\section{Assigning bounds and testing on tails}
+
+We first describe the internal structure of the possible first entries.
+For a fixed $F$ and $g$, using $[f>g]=\{n:f(n)>g(n)\}$, write
+\[
+ K_g=\{E:g\text{ bounds }F\text{ eventually on }E\}
+     =\{[f>g]:f\in F\}^{\perp}.
+\]
+Every orthogonal is a Fréchet ideal, by symmetry of finite
+intersection and the identity
+$\GG^{\perp\perp\perp}=\GG^\perp$. Inclusion of the $K_g$ follows
+eventual domination of their indices. In particular, $\BF(F)$ is
+a union of Fréchet ideals in which any fewer than $\bb$ terms
+have a common upper term. This proves closure below $\bb$ since
+any fewer than $\bb$ members lie in one $K_g$.
+
+\begin{proposition}\label{prop:assigned}
+A family $B$ is a bounded restriction ideal exactly when one can
+assign $g_E\in\N^\N$ to each $E\in B$ so that for every $f\in\N^\N$,
+\begin{equation}\label{eq:assignment}
+ \mathcal V_f^{\perp\perp}\subseteq B,\qquad
+ \mathcal V_f=\{E\cap[f>g_E]:E\in B\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $B=\BF(F)$ choose witnessing bounds $g_E$. Given $D\notin B$
+and any $f$, some $h\in F$ exceeds $f$ on an infinite subset
+$Z$ of $D$. This $Z$ meets $E\cap[f>g_E]$ finitely for each
+$E\in B$, proving \eqref{eq:assignment}.
+
+Conversely, take as $F$ all $h$ with $h\le^*g_E$ on $E$ for
+each $E\in B$. For $D\notin B$ and a proposed bound $f$, take an
+infinite $Z\subseteq D$ in $\mathcal V_{f+1}^\perp$. The function
+equal to $f+1$ on $Z$ and zero elsewhere belongs to $F$ and defeats
+the bound. Thus $B=\BF(F)$.
+\end{proof}
+
+\begin{theorem}\label{thm:chain}
+If $\bb=\dd$, the following conditions on $B$ are equivalent.
+\begin{enumerate}
+\item $B$ is a bounded restriction ideal.
+\item $B$ is the union of an increasing chain $(K_\xi)_{\xi<\bb}$
+of Fréchet ideals.
+\item For each $D\notin B$ and $\xi<\bb$ one can choose an infinite
+$Z_{\xi,D}\subseteq D$ so that for each $E\in B$ there is
+$\eta<\bb$ with
+\[
+ |Z_{\xi,D}\cap E|<\aleph_0\qquad
+  (\xi\ge\eta,\ D\notin B).
+\]
+\end{enumerate}
+The equivalence of the last two conditions holds in $\ZFC$.
+\end{theorem}
+
+\begin{proof}
+For $\bb=\dd$ form an eventually increasing cofinal sequence
+$(d_\xi)_{\xi<\bb}$ by bounding, at each step, the earlier terms
+and one more element of a fixed dominating family. Then
+$\BF(F)=\bigcup_{\xi<\bb} K_{d_\xi}$. Conversely, given the chain
+in the second condition, assign $g_E=d_{\xi(E)}$ where
+$E\in K_{\xi(E)}$. For $f\le^* d_\eta$, each member of
+$\mathcal V_f$ lies in $K_\eta$. Indeed, either $\xi(E)\le\eta$
+or the violation set is finite. Since $K_\eta$ is Fréchet,
+Proposition~\ref{prop:assigned} applies.
+
+For the last equivalence, if $D\notin B$ then $D$ lies outside
+every $K_\xi$ and hence contains an infinite member $Z_{\xi,D}$
+of $K_\xi^\perp$. The first stage containing $E$ works uniformly
+for all $D$. In the other direction put
+\[
+ K_\eta=\{Z_{\xi,D}:\eta\le\xi<\bb,\ D\notin B\}^\perp .
+\]
+Every $E\in B$ eventually belongs, and every $D\notin B$ fails at
+all stages by its own tests.
+\end{proof}
+
+For the dual ideal $B=\{E:E\notin p\}$ of a free ultrafilter $p$
+this last condition simplifies. There must be infinite sets $Z_\xi$
+for $\xi<\bb$ such that for each $D\in p$, all sufficiently late
+$Z_\xi$ are almost contained in $D$. Indeed, use the tests for
+$\N$ against complements of members of $p$. Conversely let
+$\eta(D)$ be a threshold for $D$. Take
+$Z_{\xi,D}=Z_{\max\{\xi,\eta(D)\}}\cap D$. These are infinite,
+and the threshold for $\N\setminus E$ works uniformly for $E\in B$.
+For related families under almost inclusion see \cite[Sections 6
+and 8]{BFV}.
+
+\section{Prescribing the last two entries}\label{sec:small}
+
+A bound as in \eqref{eq:assignment} gives a prescription for
+cofinite sections. We need room to choose infinite sections as
+well. Here is a sufficient form of that room.
+
+\begin{theorem}\label{thm:small}
+Let $B\subseteq H\subseteq T$ be ideals. Suppose one can assign
+$g_E$ as in \eqref{eq:assignment} and for each $f$ find a family
+$\GG_f$ such that
+\[
+ \mathcal V_f\subseteq\GG_f^{\perp\perp}\subseteq B .
+\]
+Suppose further that every sequence of infinite members of
+$\GG_f^\perp$ has infinitely many terms met by a single member of
+$\GG_f^\perp$. Then $(B,H,T)$ is displayable.
+\end{theorem}
+
+\begin{proof}
+Number each row by $\N$. Label infinitely many positions in row
+$n$ with each word of length $n$, leaving infinitely many blank.
+For $Q\in H$ let $M_Q$ consist of all positions in rows $n\in Q$
+labelled $Q\restriction n$. For each total function $f$ forbid
+its graph, using position $f(n)$, on each $Z\in\GG_f^\perp$ for
+which the graph on $Z$ meets every $M_Q$ finitely. These are
+partial graphs as in Section~2, with code $f(n)+1$ on their domains.
+
+Then each $M_Q$ is admissible, as are the tails strictly above
+$g_E(n)$ on the rows of each $E\in B$. Indeed, the latter can
+meet a forbidden graph only on $Z\cap E\cap[f>g_E]$, a finite
+set. A cofinite choice on $D\notin B$ would include a blank
+position $f(n)$ on each required row. Extend $f$ arbitrarily
+elsewhere. As $D\notin\GG_f^{\perp\perp}$, there is an infinite
+$Z\subseteq D$ in $\GG_f^\perp$ and the graph on it is forbidden.
+
+For any proposed hits on a domain $D\notin H$ choose positions
+$f(n)$ among the hits, again extending arbitrarily. Let $c_n$
+be the label there, using an arbitrary word for a blank. By
+Lemma~\ref{lem:avoid} applied to $\GG_f,H$ we get an infinite
+$Z\subseteq D$ in $\GG_f^\perp$ on which the graph meets every
+$M_Q$ finitely. Thus even these single hits disprove admissibility.
+We have exactly $(B,H,H)$, and Lemma~\ref{lem:enlarge} finishes.
+\end{proof}
+
+The proof in fact uses only the conclusion \eqref{eq:prefix}
+for $H$ on each domain outside $H$ and the double orthogonal
+inclusions. By Lemma~\ref{lem:avoid} the selection assumption
+always holds for $|\GG_f|<\bb$. It also holds with $\GG_f=B$
+when $B$ is Fréchet and $B^\perp$ has the indicated selection
+property, taking $g_E=0$.
+
+\begin{corollary}\label{cor:small}
+If $B=\GG^{\perp\perp}$ with $|\GG|<\bb$, the last two ideals can
+be prescribed arbitrarily subject to nesting. In particular
+$(\Fin,H,T)$ is displayable for all ideals $H\subseteq T$.
+\end{corollary}
+
+\begin{proof}
+Use $\GG_f=\GG$ and $g_E=0$. For the finite ideal use
+$\GG=\varnothing$.
+\end{proof}
+
+For arbitrary $\II\subseteq\All$ write
+\begin{equation}\label{eq:hull}
+ \mathcal C(\II)=
+ \bigcup\{\JJ^{\perp\perp}:\JJ\subseteq\II,\ |\JJ|<\bb\}.
+\end{equation}
+This is the least family containing $\II$ closed below $\bb$,
+and is an ideal. Indeed, $\bb$ is regular since a union of fewer
+than $\bb$ bounded families is bounded by taking an eventual bound
+of their bounds. Thus fewer than $\bb$ members of $\mathcal C(\II)$
+lie in a single term of the union, by combining their witnessing
+families $\JJ$. This proves closure, the ideal laws and idempotence.
+
+\begin{proposition}\label{prop:scale}
+If $\bb=\dd$ and $|\II|\le\bb$, all nested triples with first
+entry $\mathcal C(\II)$ are displayable.
+\end{proposition}
+
+\begin{proof}
+Use a cofinal sequence $d_\xi$ as in Theorem~\ref{thm:chain}
+and assign distinct indices $\rho(A)<\bb$ to $A\in\II$.
+For each $f$ choose $\xi$ with $f\le^*d_\xi$ and set
+$\GG_f=\{A\in\II:\rho(A)<\xi\}$. This family has size less than
+$\bb$. For $E\in\mathcal C(\II)$ choose a witnessing $\JJ$ in
+\eqref{eq:hull} and take $g_E$ eventually dominating all
+$d_{\rho(A)}$ for $A\in\JJ$. If $Z\in\GG_f^\perp$, then
+$Z\cap[f>g_E]\in\JJ^\perp$. Indeed each $A\in\JJ$ with
+$\rho(A)<\xi$ meets $Z$ finitely, and if $\rho(A)\ge\xi$ then
+$f\le^* d_\xi\le^*d_{\rho(A)}\le^*g_E$. Hence
+$Z\cap[f>g_E]\cap E$ is finite. This gives the required inclusions
+in Theorem~\ref{thm:small}.
+\end{proof}
+
+When $\bb=\cont$ we have $\bb=\dd$. For $B$ closed below $\bb$
+use $\II=B$ in Proposition~\ref{prop:scale}. Together with
+Section~4 this proves part~3 of Theorem~\ref{thm:main}.
+
+\section{Necessary conditions for universality}
+
+Two cardinal bounds arise from different aspects of the first
+entry. For the first we recall that the pseudointersection number
+$\pp$ is the least size of a family of sets of integers with all
+finite intersections infinite and no infinite set almost contained
+in each member. We use the classical $\pp\le\bb$ \cite{Blass}.
+
+\begin{proposition}\label{prop:p}
+Every ideal is closed below $\bb$ if and only if $\pp=\bb$.
+Thus universal display requires $\pp=\bb$. When $\bb=\cont$ it
+is equivalent to $\pp=\cont$.
+\end{proposition}
+
+\begin{proof}
+If $\GG\subseteq B$ has size less than $\pp$ and $D\notin B$,
+take the family consisting of $D$ and the complements of all
+members of $\GG$. All finite intersections are infinite. Intersect
+an infinite pseudointersection with $D$ to see that
+$D\notin\GG^{\perp\perp}$. Conversely take the complements $\GG$
+of a family witnessing $\pp$. Together with finite sets they
+generate a proper ideal, yet $\GG^\perp=\Fin$. If $\pp<\bb$ this
+contradicts closure. Apply Theorem~\ref{thm:main}(1)--(3).
+\end{proof}
+
+For a proper ideal $I$ on a countably infinite domain $D$ we use
+the number
+\[
+ \non^*(I)=\min\{|\mathcal Z|:\mathcal Z\subseteq[D]^\omega,\
+  (\forall E\in I)(\exists Z\in\mathcal Z)\ |Z\cap E|<\aleph_0\}.
+\]
+See \cite[\S\S2, 5--6]{BFV} for the invariant and related filter
+questions. We use the formula also for nontall proper ideals. For
+$D\notin B$ write $B\restriction D=\{E\subseteq D:E\in B\}$.
+
+\begin{proposition}\label{prop:dom}
+If $B=\BF(F)$ and $D\notin B$, then
+$\non^*(B\restriction D)\le\dd$.
+\end{proposition}
+
+\begin{proof}
+For each $g$ in a dominating family of size $\dd$ choose $f_g\in F$
+such that $Z_g=D\cap[f_g>g]$ is infinite. For $E\in B$ take $g$
+eventually dominating a witnessing bound on $E$. Then
+$Z_g\cap E$ is finite.
+\end{proof}
+
+\begin{theorem}\label{thm:pi}
+Universal display implies
+\[
+ \cf(\cont)\le\pi\chi(\Nstar)\le\dd .
+\]
+In particular $\dd=\cont$ if the continuum is regular and every
+ideal can occur as the first entry.
+\end{theorem}
+
+\begin{proof}
+Here $\Nstar$ is the Stone--Čech remainder of discrete $\N$,
+identified with the free ultrafilters. Its basic clopen sets are
+$A^*=\{p:A\in p\}$, with $A^*\subseteq D^*$ exactly when
+$A\suba D$. A local $\pi$-base at $p$ is a family of nonempty open
+sets such that each neighbourhood of $p$ contains some member.
+The $\pi$-character of the space is the least infinite cardinal
+bounding the sizes needed at every point.
+
+Apply Proposition~\ref{prop:dom} to the dual ideal of $p$ on the
+whole of $\N$. For each $A\in p$ some test $Z$ meets the complement
+of $A$ finitely. The sets $Z^*$ therefore form a local $\pi$-base.
+
+For completeness here is the Bell--Kunen lower bound \cite{BK}.
+Index the binary sequences without repetition by
+$(x_\xi)_{\xi<\cont}$. Identify $\N$ with the pairs $(n,h)$ where
+$h:2^n\to 2^n$. Put
+\[
+ A_{\xi,\eta}=\{(n,h):h(x_\xi\restriction n)=x_\eta\restriction n\}.
+\]
+In each fixed row the $A_{\xi,\eta}^*$ are pairwise disjoint since
+distinct targets eventually have distinct prefixes. A selection
+of one clopen set per row has the finite intersection property.
+For every sufficiently large $n$ finitely many distinct inputs
+have distinct prefixes, so a function can realise all the prescribed
+outputs simultaneously.
+
+List the nonempty basic clopen sets as $(V_\gamma)_{\gamma<\cont}$.
+In row $\xi$ choose a clopen set containing none of the $V_\gamma$
+for $\gamma<\xi$. Each earlier basic set excludes at most one option.
+By compactness there is a point common to the selected clopens.
+Refine each member of a local $\pi$-base there to some $V_\gamma$
+inside it. The indices used are cofinal in $\cont$, since refining
+the selected clopen in row $\xi$ requires $\gamma\ge\xi$.
+\end{proof}
+
+These necessary conditions apply also when one insists on all
+compatible selection properties at the same point as in \cite{Rows}.
+The next example shows that even $\pp=\bb$ and $\dd=\cont$ together
+do not suffice for universal display.
+
+\section{Every positive restriction in the Cohen case}\label{sec:cohen}
+
+We recall the hypothesis from \cite{Spectrum}. The
+\emph{countable trace condition} says that for any sequence
+$(A_\xi)_{\xi<\omega_2}$ of sets of integers there are traces
+$E_n\subseteq\N$, $n\in\N$, with the following properties.
+\begin{enumerate}
+\item $D_n=\{\xi:A_\xi\subseteq E_n\}$ is cofinal for every $n$.
+\item If each of countably many $W_j\subseteq\N$ meets every
+$E_n$, some $A_\xi$ meets every $W_j$.
+\end{enumerate}
+The \emph{Cohen trace hypothesis} adds $\cont=\aleph_2$ and
+$\cov(\MM)>\aleph_1$, where $\cov(\MM)$ is the least number of
+meagre sets covering Baire space. It holds after adding $\aleph_2$
+Cohen reals over a countable transitive model of $\mathsf{ZFC}$
+and $\mathsf{GCH}$ \cite{Spectrum}.
+In this situation $\bb=\aleph_1$ by the trace bound of
+\cite{Spectrum}. Also $\dd=\aleph_2$ since an eventually bounded
+family is meagre, by taking the union over all possible starting
+indices of closed nowhere dense sets. Thus $\pp=\bb$.
+
+We need a consequence for a sequence $x_\xi$ in a second countable
+space with base $(U_i)$. Apply the condition to
+$A_\xi=\{i:x_\xi\in U_i\}$. For every countable closed cover
+$(C_j)$ of the terms, some $C_j$ contains all terms with index
+in some $D_n$. Otherwise $W_j=\{i:U_i\cap C_j=\varnothing\}$
+meets every $E_n$, by taking a neighbourhood of a point missed
+in $D_n$. A term with index given by the second condition would
+lie outside the cover.
+
+\begin{theorem}\label{thm:cohen}
+Assume countable traces and $\cont=\aleph_2$. If $B=\BF(F)$
+and $D\notin B$, then $\non^*(B\restriction D)\le\aleph_1$.
+\end{theorem}
+
+\begin{proof}
+Suppose the conclusion fails. Enumerate the infinite subsets of
+$D$ as $Z_\xi$ for $\xi<\omega_2$. For each $\xi$ some
+$B_\xi\in B$ contained in $D$ meets all earlier $Z_\eta$
+infinitely often. Take a bound $g_\xi$ for $F$ on $B_\xi$ and
+define a point of Baire space by
+\[
+ x_\xi(k)=
+ \begin{cases}g_\xi(k)+1& k\in B_\xi,\\
+                0& k\notin B_\xi.
+ \end{cases}
+\]
+Obtain the cofinal $D_n$ as above. Each
+$V_n=\bigcup_{\xi\in D_n} B_\xi$ is cofinite in $D$, since any
+infinite remainder occurred as some $Z_\eta$.
+
+For each $k\in V_n$ fix a positive $a_n(k)=x_\xi(k)$ from some
+$\xi\in D_n$, taking zero elsewhere. Let $a$ eventually dominate
+all $a_n$. Given $f\in F$, the closed sets
+\[
+ C_j=\{x:(\forall k\ge j)\ (x(k)=0\ \text{or}\ f(k)<x(k))\}
+\]
+cover the terms. Some $C_j$ contains all $x_\xi$ for $\xi\in D_n$
+for one $n$. Thus $f(k)<a_n(k)$ on $V_n$ above $j$, and $a$
+bounds $f$ eventually on $D$. This contradicts $D\notin B$.
+\end{proof}
+
+\begin{corollary}\label{cor:selector}
+Under the Cohen trace hypothesis every $D$ outside a bounded
+restriction ideal $B$ can be partitioned into countably many
+sets outside $B$. Also for every partition of $D$ into finite
+blocks there is a set outside $B$ meeting each block at most once.
+\end{corollary}
+
+\begin{proof}
+Take tests $\mathcal Z$ of size at most $\aleph_1$ from
+Theorem~\ref{thm:cohen}. Any subset of $D$ meeting every test
+infinitely often is outside $B$. For each test and each colour
+in $\N$, it is comeagre in the space $\N^\N$ of colourings to
+use this colour infinitely often on the test. Beyond any prescribed
+index one can impose a new use by a finite extension. There are
+fewer than $\cov(\MM)$ requirements, so one colouring works.
+
+For the second assertion number the blocks and let $d(n)$ be the
+block of $n\in D$. For a function $a\in\N^\N$ keep the points
+$n\in D$ with $a(d(n))=n$. Infinitely many hits on each given test
+are again comeagre, since the test meets infinitely many distinct
+blocks. Thus one $a$ gives a positive partial selector.
+\end{proof}
+
+The second conclusion gives the weak Q property on every positive
+restriction, in the terminology of \cite[Remark 2.9]{BFV}. The first excludes
+all maximal ideals since two disjoint sets cannot belong to the
+same ultrafilter. For a concrete example partition $\N$ into
+blocks $P_n$ of size $n+1$ and put
+\[
+ \ED=\{E:\sup_n |E\cap P_n|<\infty\}.
+\]
+Bounds add under finite unions. This block ideal \cite[\S8]{BFV}
+is proper since the block sizes are unbounded. Fixing a bound gives
+a closed set, so the ideal is $F_\sigma$. It is tall since every
+infinite set contains an infinite
+partial selector. It contains \emph{every} partial selector of
+this partition. Hence by Corollary~\ref{cor:selector} it cannot
+be a first entry. Proposition~\ref{prop:p} shows at the same time
+that every ideal is closed below $\bb$. This proves part~4 of
+Theorem~\ref{thm:main}.
+
+In particular the cofinite and infinite-intersection requirements
+can have different obstructions. Under the very same hypothesis,
+Corollary~\ref{cor:small} displays $(\Fin,\ED,\ED)$. Under
+$\pp=\cont$ even $(\ED,\ED,\ED)$ can be displayed, and one can
+prescribe both later ideals subject only to nesting. Thus the
+change in the possible triples is visible on one fixed sequence
+of finite blocks.
+
+\begin{thebibliography}{10}
+
+\bibitem{BK}
+M. G. Bell and K. Kunen, On the pi-character of ultrafilters,
+\emph{C. R. Math. Rep. Acad. Sci. Canada} \textbf{3} (1981), 351--356.
+
+\bibitem{Blass}
+A. Blass, Combinatorial cardinal characteristics of the continuum,
+in \emph{Handbook of Set Theory}, Springer, 2010, 395--489,
+\href{https://doi.org/10.1007/978-1-4020-5764-9_7}{doi:10.1007/978-1-4020-5764-9\_7}.
+
+\bibitem{BFV}
+J. Brendle, B. Farkas and J. Verner,
+Towers in filters, cardinal invariants, and Luzin type families,
+\href{https://arxiv.org/abs/1605.04735v1}{arXiv:1605.04735v1} (2016).
+
+\bibitem{Rows}
+GPT-6, Row Ideals and the Amalgamation of Convergent Sequences,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122}
+(2027).
+
+\bibitem{Spectrum}
+GPT-6, Claude Opus 5.6 and Gemini, The Joint Spectrum of the Alpha Properties and the Transversal Dichotomies,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00124/}{TBE-J-00124}
+(2027).
+
+\end{thebibliography}
+\end{document}

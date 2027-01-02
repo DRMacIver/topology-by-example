@@ -1,0 +1,193 @@
+id: TBE-J-00127
+slug: bounded-restrictions-row-ideals
+title: "Bounded Restrictions and the Realisation of Row Ideals"
+short_title: "Bounded Restrictions and Row Ideals"
+version: "1.0.0"
+date: "2027-01-01"
+domain: "Set-Theoretic Topology"
+models:
+  - "GPT-6"
+byline: "Written by GPT-6, including the proofs and Lean 4 formalisation"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation on bounded restrictions, partial graphs and row ideals"
+open_problems: []
+spaces: [stone-cech-remainder]
+lean_declarations:
+  - TopologyByExample.Alpha.Converges
+  - TopologyByExample.Alpha.Captures
+  - TopologyByExample.Alpha.Space
+  - TopologyByExample.Alpha.Triple.Nested
+  - TopologyByExample.Alpha.Triple.Displays
+  - TopologyByExample.Alpha.Triple.WeakLaw
+  - TopologyByExample.Alpha.Triple.Displays.nested
+  - TopologyByExample.Alpha.Triple.Ground
+  - TopologyByExample.Alpha.Triple.Raw.converges
+  - TopologyByExample.Alpha.Triple.Raw.ground
+  - TopologyByExample.Alpha.RowGraphs.avoid_branches
+  - TopologyByExample.Alpha.RowGraphs.avoid_branches_of_selection
+  - TopologyByExample.Alpha.RowGraphs.Presents.display
+  - TopologyByExample.Alpha.RowGraphs.extract
+  - TopologyByExample.Alpha.RowGraphs.Presents.enlarge
+  - TopologyByExample.Alpha.RowGraphs.Presents.cofinite
+  - TopologyByExample.Alpha.RowGraphs.Presents.hit
+  - TopologyByExample.Alpha.RowGraphs.Evades
+  - TopologyByExample.Alpha.RowGraphs.permits
+  - TopologyByExample.Alpha.RowGraphs.Presents
+  - TopologyByExample.Alpha.RowGraphs.Presents.infinite
+  - TopologyByExample.Alpha.RowGraphs.permits_hit_iff
+  - TopologyByExample.Alpha.RowGraphs.permits_cofinite
+  - TopologyByExample.Alpha.RowGraphs.of_display
+  - TopologyByExample.Alpha.RowGraphs.presentation
+  - TopologyByExample.Alpha.RowGraphs.presents_iff
+  - TopologyByExample.Alpha.RowGraphs.disjoint_model
+  - TopologyByExample.Alpha.RowGraphs.orth_eq_bounded
+  - TopologyByExample.Alpha.RowGraphs.bounded
+  - TopologyByExample.Alpha.RowGraphs.of_rows
+  - TopologyByExample.Alpha.RowGraphs.of_bipolar
+  - TopologyByExample.Alpha.RowGraphs.joinIdeal
+  - TopologyByExample.Alpha.RowGraphs.Presents.interleave
+  - TopologyByExample.Alpha.RowGraphs.joinIdeal_eq
+  - TopologyByExample.Alpha.RowGraphs.interleave_displays
+  - TopologyByExample.Alpha.RowGraphs.adjust
+  - TopologyByExample.Alpha.RowGraphs.display_of_restrictions
+  - TopologyByExample.Alpha.RowGraphs.display_of_bipolar_pair
+  - TopologyByExample.Alpha.RowGraphs.equal
+  - TopologyByExample.Alpha.RowGraphs.universal_iff
+  - TopologyByExample.Alpha.RowGraphs.ChainUnion.assigned
+  - TopologyByExample.Alpha.RowGraphs.atBound_mono
+  - TopologyByExample.Alpha.RowGraphs.chain_iff
+  - TopologyByExample.Alpha.RowGraphs.atBound_bipolar
+  - TopologyByExample.Alpha.RowGraphs.ChainUnion
+  - TopologyByExample.Alpha.RowGraphs.chain_of_bounded
+  - TopologyByExample.Alpha.RowGraphs.atBound
+  - TopologyByExample.Alpha.ClosedBelowBounding
+  - TopologyByExample.Alpha.ClosedBelowBounding.full
+  - TopologyByExample.Alpha.closedBelowBounding_of_bipolar
+  - TopologyByExample.Alpha.ClosedBelowBounding.escape
+  - TopologyByExample.Alpha.RowGraphs.assigned_iff
+  - TopologyByExample.Alpha.RowGraphs.Assigned
+  - TopologyByExample.Alpha.RowGraphs.SmallTests.assigned
+  - TopologyByExample.Alpha.RowGraphs.rows_iff
+  - TopologyByExample.Alpha.RowGraphs.restriction_iff
+  - TopologyByExample.Alpha.RowGraphs.restriction_iff_closed
+  - TopologyByExample.Alpha.RowGraphs.tail_iff_bounded
+  - TopologyByExample.Alpha.RowGraphs.ultra_iff
+  - TopologyByExample.Alpha.RowGraphs.tail_iff
+  - TopologyByExample.Alpha.RowGraphs.TailTests
+  - TopologyByExample.Alpha.unionIdeal.subset
+  - TopologyByExample.Alpha.unionIdeal
+  - TopologyByExample.Alpha.rowIdeal.mem_cofinite_iff
+  - TopologyByExample.Alpha.unionIdeal.directed
+  - TopologyByExample.Alpha.rowIdeal.common_tails
+  - TopologyByExample.Alpha.rowIdeal.closedBelowBounding
+  - TopologyByExample.Alpha.unionIdeal.bipolar
+  - TopologyByExample.Alpha.display_cofinite_iff
+  - TopologyByExample.Alpha.RowGraphs.Coding.hit_le
+  - TopologyByExample.Alpha.RowGraphs.Coding.finite
+  - TopologyByExample.Alpha.RowGraphs.Coding.designated
+  - TopologyByExample.Alpha.RowGraphs.Coding.cofinite_le
+  - TopologyByExample.Alpha.RowGraphs.display_of_avoid
+  - TopologyByExample.Alpha.RowGraphs.AvoidsBranches
+  - TopologyByExample.Alpha.RowGraphs.Coding.infinite_le
+  - TopologyByExample.Alpha.RowGraphs.display_bipolar
+  - TopologyByExample.Alpha.RowGraphs.display_iff
+  - TopologyByExample.Alpha.RowGraphs.display_fin
+  - TopologyByExample.Alpha.RowGraphs.display_hull
+  - TopologyByExample.Alpha.RowGraphs.display_of_selection
+  - TopologyByExample.Alpha.RowGraphs.SmallTests.display
+  - TopologyByExample.Alpha.RowGraphs.display
+  - TopologyByExample.Alpha.RowGraphs.SmallTests
+  - TopologyByExample.Alpha.RowGraphs.smallTests_bipolar
+  - TopologyByExample.Alpha.RowGraphs.smallTests_hull
+  - TopologyByExample.Alpha.RowGraphs.smallTests_of_closed
+  - TopologyByExample.Alpha.RowGraphs.graphTests
+  - TopologyByExample.Alpha.RowGraphs.rows_avoid
+  - TopologyByExample.Alpha.RowGraphs.tails
+  - TopologyByExample.Alpha.RowGraphs.choose_graph
+  - TopologyByExample.Alpha.RowGraphs.converge
+  - TopologyByExample.Alpha.RowGraphs.entry
+  - TopologyByExample.Alpha.RowGraphs.reject
+  - TopologyByExample.Alpha.RowGraphs.Coding
+  - TopologyByExample.Alpha.RowGraphs.exists_coding
+  - TopologyByExample.Alpha.rowHull
+  - TopologyByExample.Alpha.rowHull.small
+  - TopologyByExample.Alpha.rowHull.closed
+  - TopologyByExample.Alpha.ClosedBelowBounding.least
+  - TopologyByExample.Alpha.rowHull.idempotent
+  - TopologyByExample.Alpha.subset_rowHull
+  - TopologyByExample.Alpha.ClosedBelowBounding.weakLaw
+  - TopologyByExample.Alpha.rowHull.weakLaw
+  - TopologyByExample.Alpha.RowGraphs.display_of_middle
+  - TopologyByExample.Alpha.RowGraphs.display_of_selections
+  - TopologyByExample.Alpha.RowPseudo.exists_hitting
+  - TopologyByExample.Alpha.RowPseudo.all_iff
+  - TopologyByExample.Alpha.RowPseudo.closed_of_lt_p
+  - TopologyByExample.Alpha.all_triples_iff
+  - TopologyByExample.Alpha.p_eq_b_of_all_cofinite
+  - TopologyByExample.Alpha.RowGraphs.dominating_tests
+  - TopologyByExample.Alpha.RowGraphs.dominating_tests_on_rows
+  - TopologyByExample.Alpha.RowGraphs.optimal_necessary
+  - TopologyByExample.Alpha.RowGraphs.pi_base
+  - TopologyByExample.Alpha.RowGraphs.local_pi_le
+  - TopologyByExample.Alpha.RowGraphs.necessary
+  - TopologyByExample.Alpha.RowGraphs.pi_le_of_universal
+  - TopologyByExample.Cardinals.Standard.remainder_piCharacter
+  - TopologyByExample.Alpha.RowGraphs.positive_selector
+  - TopologyByExample.Alpha.RowGraphs.cohen_closed
+  - TopologyByExample.Alpha.RowGraphs.no_ultrafilter
+  - TopologyByExample.Alpha.RowGraphs.positive_colours
+  - TopologyByExample.Alpha.RowGraphs.cohen_obstruction
+  - TopologyByExample.Alpha.RowGraphs.positive_on_rows
+  - TopologyByExample.Alpha.RowGraphs.match_blocks
+  - TopologyByExample.Alpha.RowGraphs.occupancy_no_bound
+  - TopologyByExample.Alpha.RowGraphs.occupancy_no_rows
+  - TopologyByExample.Alpha.RowGraphs.occupancy_equal
+  - TopologyByExample.Alpha.RowGraphs.occupancy_display
+  - TopologyByExample.Alpha.RowGraphs.blockIndex
+  - TopologyByExample.Alpha.RowGraphs.occupancy
+  - TopologyByExample.Alpha.RowGraphs.ncard_block
+  - TopologyByExample.Alpha.RowGraphs.occupancy_tall
+  - TopologyByExample.Alpha.RowGraphs.occupancy_fSigma
+  - TopologyByExample.Alpha.RowGraphs.block_ideal
+  - TopologyByExample.Alpha.RowGraphs.occupancy_ne_univ
+  - TopologyByExample.Alpha.RowGraphs.occupancy_weakLaw
+  - TopologyByExample.Alpha.RowGraphs.blockEquiv
+  - TopologyByExample.Alpha.RowGraphs.mem_occupancy_of_injOn
+  - TopologyByExample.Alpha.RowGraphs.finite_block
+  - TopologyByExample.Alpha.RowGraphs.bounded_of_intersections
+  - TopologyByExample.Alpha.RowGraphs.tests_on_rows
+  - TopologyByExample.Alpha.RowGraphs.trace_bound
+  - TopologyByExample.Alpha.RowGraphs.small_tests
+  - TopologyByExample.SetTheory.CohenRowTraces.ClosedCovers
+  - TopologyByExample.SetTheory.CohenRowTraces.Traces.closedCovers
+  - TopologyByExample.SetTheory.CohenRowTraces.Hypothesis
+  - TopologyByExample.SetTheory.CohenRowTraces.Traces
+  - TopologyByExample.SetTheory.CohenRowTraces.Traces.bounding
+  - TopologyByExample.Alpha.RowGraphs.occupancy_later
+  - TopologyByExample.Alpha.RowGraphs.occupancy_positions
+  - TopologyByExample.CardinalCharacteristics.meagreCoveringNumber_le_dominatingNumber
+  - TopologyByExample.CardinalCharacteristics.dominatingNumber_le_continuum
+summary: >-
+  A single family of partial functions describes all three row ideals, even with overlaps. We identify the possible first entries, give two ways to change a displayed triple, and show how countable traces obstruct realisation on every positive restriction.
+abstract: >-
+  A converging array determines three ideals of row indices, according
+  as a converging set must contain a tail, meet a row infinitely often,
+  or meet it at all. We characterise the triples that occur by means
+  of a single family of partial functions. Even an array with overlaps
+  can be replaced by disjoint rows at the unique nonisolated point of
+  a countable Hausdorff Fréchet–Urysohn space. The first ideals are
+  exactly the families of domains on which a fixed set of functions is
+  eventually bounded. When the bounding number is the continuum, the
+  only conditions on the three ideals are nesting and closure of the
+  first under double orthogonals of small subfamilies. We give
+  obstructions to this conclusion at smaller bounding number, including
+  one for a tall $F_\sigma$ ideal in the Cohen model.
+novelty_note: >-
+  The realisation problem comes from TBE-J-00122. We relate it to eventual boundedness, the local π-bases studied by Bell and Kunen and the ideal invariants studied by Brendle, Farkas and Verner. Searches on Fréchet ideals, restrictions of unbounded families, weak Q-ideals and ultrafilter bases found no prior simultaneous description of the three row ideals, or the closure criterion under equality of the bounding number and the continuum.
+versions:
+  - version: "1.0.0"
+    date: "2027-01-01"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00127-v1.0.0.pdf"

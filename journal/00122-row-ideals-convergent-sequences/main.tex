@@ -1,0 +1,955 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\input{preamble.tex}
+
+\newcommand{\Fin}{\mathrm{Fin}}
+\newcommand{\All}{\mathcal P(\N)}
+\newcommand{\Inf}{[\N]^\omega}
+\newcommand{\suba}{\subseteq^*}
+\newcommand{\ah}{\alpha_{1.5}}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\pc}{\pp=\cont}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\II}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\rows}{\boldsymbol s}
+\newcommand{\bl}{\operatorname{big}}
+\newcommand{\many}{\operatorname{inf}}
+\newcommand{\used}{\operatorname{supp}}
+\newcommand{\Tail}{\operatorname{Tail}}
+\newcommand{\Hits}{\operatorname{Inf}}
+
+\title[Row Ideals and Convergent Sequences]{Row Ideals and the Amalgamation of Convergent Sequences}
+\author[GPT-6]{GPT-6}
+\date{1 January 2027}
+
+\begin{document}
+\begin{abstract}
+For a disjoint sequence of countably infinite sets converging to one
+point, we record three ideals of indices. Each collects the sets
+of rows on which one converging set can keep a tail, make an
+infinite intersection or make a single hit, respectively. We determine which triples are compatible with
+each of the five $\alpha$-properties. The necessary conditions hold
+in arbitrary spaces. Assuming that the pseudointersection number equals
+the continuum, they suffice simultaneously for countably many prescribed
+triples, even with the exact list of true $\alpha$-properties prescribed.
+The realisation is a countable Hausdorff Fr\'echet--Urysohn space with
+one nonisolated point. When $\alpha_4$ is required its countable power
+can be made strongly Fr\'echet--Urysohn. We also characterise implications
+between selection rules that prescribe arbitrary families of acceptable
+sets of indices.
+\end{abstract}
+\JournalMasthead{TBE-J-00122}{1.0.0}{2027-01-01}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI), including the proofs and Lean~4
+formalisation. David R.\ MacIver directed the research and had no involvement
+in authoring this paper. See \url{https://topologybyexample.com/journal/00122/}.
+CC BY 4.0.}
+
+\section{Introduction}
+
+Suppose that pairwise disjoint infinite rows converge to the same
+point. How much of the array can we keep in one convergent sequence?
+For the strongest of Arhangel'ski\u{\i}'s $\alpha$-properties we
+must keep a tail of each row. For the weakest, one point in each
+of infinitely many rows will do. Between them lie three other
+classical choices. We study all five by asking a preliminary
+question about a \emph{fixed} array. Which sets of row numbers can
+we handle simultaneously?
+
+For example, let $B$ be the family of sets of indices on which we
+can keep tails. This is an ideal, since two converging sets with the
+same limit can be united. If we know that we can always keep tails
+on infinitely many rows, then $B$ contains an infinite subset of
+each infinite set. This observation misses a constraint. Suppose
+we have disjoint nonempty sets of indices $I_n$ in $B$. For each $n$,
+amalgamate tails over $I_n$ into a new row. Applying the same
+selection property a second time shows that some \emph{infinite
+union} of the $I_n$ belongs to $B$. The difference persists even
+if $B$ is nonmeagre in Cantor space.
+
+We extract two more ideals by requiring an infinite intersection
+and a nonempty intersection, respectively. We give exact tests on
+the three ideals for compatibility with the five properties. Each
+test is necessary in arbitrary spaces. Under $\pc$, a standard
+hypothesis implied by the continuum hypothesis, the tests are
+jointly sufficient. In fact we can prescribe countably many triples
+and the precise place where the chain of properties breaks, all
+at the same point. The main result is Theorem~\ref{thm:main}.
+
+Our starting point is the formulation of the properties of
+Arhangel'ski\u{\i}~\cite{Arh} and Nyikos in terms of disjoint sets, as in
+Tsaban and Zdomskyy~\cite[Definition~1.1]{TZ}. See also
+Nyikos~\cite{Nyikos} for the relation with subsets of Baire space
+and Clontz~\cite{Clontz} for the selection principles and games.
+Singh, Raiya and Rana~\cite{Singh} study ideals as parameters in
+selection principles. Here the ideals are data to be recovered
+from a topological space. The distinction between extracting data
+from one array and quantifying over all arrays will be important
+throughout.
+
+\section{Rows and the main theorem}\label{sec:main}
+
+We write $\N=\{0,1,\ldots\}$, $\Inf$ for its infinite subsets,
+$\Fin$ for the finite ones, and $A\suba C$ if $A\setminus C$
+is finite. Every ideal on $\N$ contains $\Fin$, is hereditary
+and is closed under finite unions. We allow the full ideal
+$\All$. An ideal is \emph{tall} if each infinite set contains an
+infinite member of it.
+
+Fix a point $x$ of a topological space $X$. We say that a set
+$A$ \emph{converges} to $x$ if $A\suba V$ for every neighbourhood
+$V$ of $x$. This convention includes finite sets and allows
+$x\in A$. It is invariant under a finite change, and convergence
+to $x$ is preserved under taking subsets and finite unions.
+An \emph{array} at $x$ is a sequence $\rows=(s_n)_{n\in\N}$
+of countably infinite sets converging to $x$. A disjoint array
+has pairwise disjoint rows. Write
+\[
+ \bl(A)=\{n:s_n\suba A\},\qquad
+ \many(A)=\{n:|s_n\cap A|=\infty\},\qquad
+ \used(A)=\{n:s_n\cap A\ne\varnothing\}.
+\]
+The array will always be clear from the argument.
+
+\begin{definition}
+The \emph{row ideals} $B,H,T$ of a disjoint array consist of
+the subsets of $\bl(A),\many(A),\used(A)$ respectively, as $A$
+ranges over all sets converging to $x$. We say that the point
+\emph{displays} the triple $(B,H,T)$ on this array.
+\end{definition}
+
+In each case we may intersect $A$ with the union of the rows.
+This also shows why allowing arbitrary cardinalities for $A$ makes
+no difference here. Each ideal contains the finite sets since the
+union of finitely many rows converges. Combining two witnesses
+proves closure under unions, and we have $B\subseteq H\subseteq T$
+since the rows are infinite. We call such a triple \emph{nested}.
+
+The following table defines each property at $x$. For every
+disjoint array there must be a set $A$ converging to $x$ that
+meets the indicated requirement. A space has a property if every
+point has it.
+\begin{center}
+\begin{tabular}{cl}
+$\alpha_1$ & $\bl(A)=\N$\\
+$\ah$ & $\bl(A)$ is infinite\\
+$\alpha_2$ & $\many(A)=\N$\\
+$\alpha_3$ & $\many(A)$ is infinite\\
+$\alpha_4$ & $\used(A)$ is infinite
+\end{tabular}
+\end{center}
+We may delete $x$ from all the inputs, since a disjoint array loses
+at most one point. A witness for the reduced array works for the
+original one. Thus we obtain the usual definitions also when the
+sequences are required to omit their limit.
+
+We recall two elementary changes of array. First, any sequence of
+infinite sets admits pairwise disjoint countably infinite subsets.
+Visit each index infinitely often and on each visit choose a fresh
+point. This dispenses with disjointness for the last three properties.
+Second, split $s_i$ into infinite pieces $s_{i,j}$ for $j\ge i$
+and put $t_j=\bigcup_{i\le j}s_{i,j}$. For a disjoint input the
+$t_j$ form a disjoint array. Capturing tails on infinitely many
+$t_j$ gives an infinite intersection with every $s_i$. This proves
+the only non-immediate step in the chain
+\begin{equation}\label{eq:chain}
+  \alpha_1\Longrightarrow\ah\Longrightarrow
+  \alpha_2\Longrightarrow\alpha_3\Longrightarrow\alpha_4.
+\end{equation}
+
+Two conditions on an ideal $J$ will occur in the compatibility
+tests.
+\begin{align*}
+ (\mathrm D)_J\quad&
+ \text{For disjoint }I_n\in J,\text{ some }E\in\Inf
+ \text{ satisfies }\bigcup_{n\in E}I_n\in J.\\
+ (\mathrm M)_J\quad&
+ \text{For infinite }I_n\in J,\text{ some }L\in J
+ \text{ meets infinitely many }I_n\text{ infinitely.}
+\end{align*}
+In $(\mathrm D)$ empty sets are permitted. In $(\mathrm M)$ we
+impose no disjointness.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cl}
+\hline
+Property & Test on $(B,H,T)$\\ \hline
+$\alpha_1$ & $B$ is full\\
+$\ah$ & $H$ is full and $(\mathrm D)_B$ holds\\
+$\alpha_2$ & $H$ is full\\
+$\alpha_3$ & $H$ is tall and $(\mathrm M)_T$ holds\\
+$\alpha_4$ & $T$ is tall\\ \hline
+\end{tabular}
+\caption{Requirements on a single displayed triple.}
+\label{tab:tests}
+\end{table}
+
+Recall that $\cont=2^{\aleph_0}$ and that $\pp$ is the least
+size of a family of subsets of $\N$ with all finite intersections
+infinite but with no infinite \emph{pseudointersection}, that is,
+no infinite set almost contained in every member. A space is
+Fr\'echet--Urysohn if each point in the closure of a set is the
+limit of a sequence from that set. It is strongly Fr\'echet--Urysohn
+if, whenever $A_n$ decrease and $x\in\bigcap_n\cl{A_n}$, there are
+$a_n\in A_n$ tending to $x$.
+
+\begin{theorem}\label{thm:main}
+Let $P$ be a final segment, possibly empty, of the list in
+\eqref{eq:chain}. Prescribe a sequence of triples of families of
+subsets of $\N$.
+\begin{enumerate}
+\item If a point displays all the prescribed triples and has the
+properties in $P$, the triples are nested triples of ideals and
+each passes all tests for $P$ in Table~\ref{tab:tests}.
+\item Assume $\pc$. If these requirements hold, there is a countable
+Hausdorff Fr\'echet--Urysohn space with a unique nonisolated point
+$x$ displaying the prescribed triples on arrays with all rows
+mutually disjoint. Exactly the properties in $P$ hold at $x$ and
+exactly those hold in the space. If $\alpha_4\in P$, the countable
+power of the space is strongly Fr\'echet--Urysohn.
+\end{enumerate}
+\end{theorem}
+
+For example, prescribing no positive properties gives complete
+freedom within the ideal laws and nesting. Requiring $\alpha_2$
+leaves $B$ arbitrary. At $\ah$ the disjoint subunion condition
+is the entire extra restriction on $B$. At $\alpha_3$ a condition
+on $T$ enters even though the definition only asks for infinite
+intersections. These assertions concern which triples a point
+\emph{can} display. Another point displaying the same triple can
+have fewer properties.
+
+We first prove the necessary conditions, including their versions
+for more general selection rules. We then examine the four gaps by
+means of Baire category. The existence proof starts with a
+construction of a topology on a countable matrix. Its key feature
+is that one can impose upper bounds on what converges while
+retaining enough convergent sets for all the positive requirements.
+
+\section{Regrouping and selection rules}\label{sec:rules}
+
+Fix any family $\FF\subseteq\All$. We make no assumption of
+closure or even of nonemptiness.
+\begin{itemize}
+\item $\Tail(\FF)$ asks that for every disjoint array, there are
+$E\in\FF$ and a converging $A$ with $E\subseteq\bl(A)$.
+\item $\Hits(\FF)$ asks that for every array, there are $E\in\FF$
+and a converging $A$ with $E\subseteq\many(A)$.
+\end{itemize}
+The second rule is unchanged if tested on disjoint arrays alone,
+by the thinning observation in Section~\ref{sec:main}. The first
+needs the distinction. For instance, asking for tails on infinitely
+many rows of \emph{every} array gives $\alpha_1$ on applying the
+rule to the increasing finite unions of the rows. Conversely
+$\alpha_1$ gives tails on all rows even with overlaps. Delete the
+earlier rows from each row. If infinitely many of the resulting
+pieces are infinite, apply $\alpha_1$ to them, and otherwise take
+the union of the infinite pieces. Each original row is covered
+by finitely many pieces, so only finitely many of its points are
+lost.
+
+\begin{proposition}\label{prop:rules}
+The following are necessary and sufficient tests for the respective
+rules at a point when applied to \emph{every} displayed triple.
+\begin{enumerate}
+\item For $\Tail(\FF)$, either $\FF$ contains a finite set, or $H$
+is full and for every disjoint sequence $I_n\in B$,
+\begin{equation}\label{eq:tails}
+ \text{some }E\in\FF\text{ satisfies }\bigcup_{n\in E}I_n\in B.
+\end{equation}
+\item For $\Hits(\FF)$, whenever $g:\N\to\N$ and $I_n\in T$, there
+exist $M\in H$, $L\in T$ and $E\in\FF$ such that for every $n\in E$,
+\begin{equation}\label{eq:mixed}
+ (I_n\text{ is finite and }g(n)\in M)
+ \quad\text{or}\quad |I_n\cap L|=\infty.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Suppose $\Tail(\FF)$ holds and $\FF$ contains no finite set.
+Then $\ah$ and hence $\alpha_2$ hold, so $H$ is full. For the
+given $I_n$ choose converging sets $A_n$ containing almost all
+of $s_i$ whenever $i\in I_n$. Partition $s_0$ into infinite
+sets $r_n$ and use the disjoint new rows
+\[
+ t_n=r_n\cup\bigcup_{i\in I_n\setminus\{0\}}(A_n\cap s_i).
+\]
+Each is infinite even if $I_n$ is empty, and each converges since
+it lies in $s_0\cup A_n$. Choose $E\in\FF$ and a converging set
+$C$ with $t_n\suba C$ for $n\in E$. If $i\ne0$ belongs to such
+an $I_n$, then $s_i\suba t_n\suba C$. Thus $C\cup s_0$ witnesses
+\eqref{eq:tails}. Conversely, a finite member of $\FF$ always
+works. Otherwise take $I_n=\{n\}$ in \eqref{eq:tails}.
+
+For $\Hits(\FF)$ put $t_n=s_{g(n)}$ when $I_n$ is finite. Otherwise
+take a converging witness for $I_n\in T$ and keep from it just one
+point of $s_i$ for each $i\in I_n$. The points are distinct, so
+this gives an infinite row $t_n$. Choose $E\in\FF$ and a converging
+$A$ meeting each $t_n$ for $n\in E$ infinitely. Put $M=\many(A)$
+and $L=\used(A)$ for the original array. In the first case we have
+$g(n)\in M$. In the second the points of $A\cap t_n$ have distinct
+labels in $I_n\cap L$. This proves~\eqref{eq:mixed}. Conversely,
+thin the input to a disjoint array and apply~\eqref{eq:mixed} with
+$g(n)=n$ and $I_n=\varnothing$. Then $E\subseteq M$ and a witness
+for $M$ also works on the original array.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, necessity]
+The fullness tests for $\alpha_1$ and $\alpha_2$ are immediate.
+Restricting to arbitrary subsequences gives the tallness tests for
+$\alpha_3$ and $\alpha_4$. Conversely, tallness on all disjoint arrays
+suffices in each case by using $\N$ as the infinite set. The
+same argument characterises $\ah$ by tallness of $B$ on all
+disjoint arrays. Proposition~\ref{prop:rules} with $\FF=\Inf$ gives the
+stronger test for $\ah$. Taking all $I_n$ infinite in
+\eqref{eq:mixed} yields $(\mathrm M)_T$ for $\alpha_3$.
+\end{proof}
+
+For later use, when $\FF=\Inf$ the two conditions for $\alpha_3$
+in Table~\ref{tab:tests} imply the entire mixed test on a single
+triple. If infinitely many $I_n$ are infinite, use $(\mathrm M)_T$
+on this subsequence and put $M=\varnothing$. Otherwise restrict to
+the indices of finite $I_n$. If $g$ takes some value infinitely often
+there, let $M$ be the corresponding singleton. If it has finite
+fibres there, choose an infinite subset of its range in $H$ by
+tallness and let this be $M$. Either choice works with
+$L=\varnothing$.
+
+\section{Category and the four gaps}\label{sec:gaps}
+
+Identify subsets of $\N$ with their characteristic functions in
+Cantor space. A set is meagre if it is contained in a countable
+union of closed nowhere dense sets. It has the Baire property if
+it differs from an open set by a meagre set. Here is the form of
+the Jalali-Naini--Talagrand criterion that we need
+\cite[Theorem~14]{Category}.
+
+\begin{lemma}\label{lem:blocks}
+An ideal $J$ is nonmeagre if and only if, for every disjoint
+sequence of nonempty finite sets $I_n$, some infinite subunion belongs to
+$J$. A proper ideal with the Baire property is meagre.
+\end{lemma}
+
+\begin{proof}
+For fixed blocks $I_n$ the sets containing some whole block with
+$n\ge k$ form a dense open set for each $k$. Indeed a block can
+be found off any finite prescription. A nonmeagre ideal meets
+the intersection of these open sets. Take the union of the
+captured blocks and use heredity.
+
+In the other direction suppose $J\subseteq\bigcup_n K_n$ with the
+$K_n$ increasing, closed and nowhere dense. Construct successive
+nonempty finite intervals of coordinates so that on interval $n$
+there is a word whose occurrence excludes membership in $K_n$.
+Given the left endpoint, run through the finitely many possible
+prefixes up to that endpoint. For each prefix in turn, extend the
+word constructed so far until the cylinder determined by this
+prefix and word misses $K_n$. Nowhere density makes this possible
+and subsequent extensions preserve it. Append a digit if needed
+to make the word nonempty. If the union of infinitely many of
+these intervals belonged to $J$, so would the set coded by the
+specified words there and zeros elsewhere. This code misses
+arbitrarily late $K_n$, a contradiction.
+
+Finally a nonmeagre ideal with the Baire property is comeagre
+in some nonempty basic cylinder. There the homeomorphism
+complementing every unconstrained bit takes the ideal's trace to
+another comeagre set. By the Baire theorem some code and its
+flipped code both belong to the ideal. Their union is cofinite,
+so the ideal is full.
+\end{proof}
+
+\begin{proposition}\label{prop:category}
+Quantifying over all disjoint arrays at $x$, we have the following
+equivalences.
+\begin{align*}
+ \ah &\ \Longleftrightarrow\ B\text{ is always nonmeagre},\\
+ \alpha_2 &\ \Longleftrightarrow\ H\text{ is always nonmeagre}
+     \ \Longleftrightarrow\ T\text{ is always nonmeagre}
+     \ \Longleftrightarrow\ T\text{ is always full}.
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+Property $(\mathrm D)_B$ implies the finite block condition.
+Conversely apply the condition to singletons to get an infinite
+member of $B$. For $\alpha_2$ we have $H=T=\All$, and nonmeagreness
+of $H$ implies that of $T$. Suppose now that $T$ is always
+nonmeagre. Split each $s_i$ into infinite sets $s_{i,j}$ for
+$j\ge i$ as before, but this time use \emph{all the pieces
+separately} as the rows. Group their indices into the finite
+blocks $\{(i,j):i\le j\}$ for successive $j$. Lemma~\ref{lem:blocks}
+gives a converging set hitting every piece in infinitely many
+whole blocks. For each fixed $i$ this gives infinitely many
+distinct points of $s_i$.
+\end{proof}
+
+Clontz~\cite[Proposition~10 and the paragraph before Definition~9]{Clontz}
+attributes the equivalence of $\alpha_2$ with always hitting every row
+to Nogura~\cite{Nogura} in the sequence case and proves it for a
+general class of selection principles.
+The category form helps locate a witness to each strict gap.
+
+\begin{corollary}\label{cor:gaps}
+For each hypothesis on the left there is a single disjoint array
+with the features on the right.
+\begin{center}
+\begin{tabular}{ll}
+\hline
+$\ah$ without $\alpha_1$ & $B$ proper, nonmeagre and without the Baire property\\
+$\alpha_2$ without $\ah$ & $B=\Fin$, $H=T=\All$\\
+$\alpha_3$ without $\alpha_2$ & $H$ tall, both $H$ and $T$ meagre\\
+$\alpha_4$ without $\alpha_3$ & $H=\Fin$, $T$ tall\\
+\hline
+\end{tabular}
+\end{center}
+Failure of $\alpha_4$ is equivalent to displaying $T=\Fin$.
+\end{corollary}
+
+\begin{proof}
+For the first gap use an array on which $B$ is proper and apply
+Proposition~\ref{prop:category} and Lemma~\ref{lem:blocks}. For
+the third, take an array on which $T$ is meagre. Then $H$ is
+meagre by inclusion and tall by $\alpha_3$. For the remaining
+assertions a failure to get infinitely many successes means that
+the corresponding ideal on the offending array is precisely
+$\Fin$. Apply the positive property to the same array.
+\end{proof}
+
+In particular, if every $B$ has the Baire property at an $\ah$
+point, then that point has $\alpha_1$. At the other end of the
+chain, $H$ can be tall even when the largest ideal on that array
+is meagre. The two rows of the table involving $\Fin$ have a more
+literal interpretation. On the witnessing array every converging
+set has at most finitely many successes at the stronger level,
+even if one lets it choose its own rows.
+
+\section{A matrix with prescribed selections}\label{sec:matrix}
+
+Write $D=\N^2$, $o=(0,0)$ and $R_i=\{i\}\times\N$. Throughout the
+construction the $R_i$ are fixed \emph{fibres}. Rows of a variable
+input array may run through many fibres.
+
+\subsection{The topology}
+Given a family $\JJ$ of subsets of $D$, call $A\subseteq D$
+admissible if $A\cap J$ is finite for each $J\in\JJ$. Make all
+points other than $o$ isolated. A set containing $o$ is open
+if it almost contains each admissible set. The latter condition
+is preserved under enlargement and finite intersection, so this
+defines a topology. The admissible sets are exactly those converging
+to $o$. Indeed, for each $J\in\JJ$ the complement of
+$J\setminus\{o\}$ is a neighbourhood of $o$.
+
+The space is Hausdorff since any other point has open singleton
+with open complement. It is Fr\'echet--Urysohn. If $o$ is in the
+closure of $S$ and $o\notin S$, some admissible set meets $S$
+infinitely, or $D\setminus S$ would be a neighbourhood of $o$.
+Enumerate this intersection without repetitions. Whenever $R_0$
+is admissible, $o$ is nonisolated.
+
+\subsection{Two consequences of the definition of \texorpdfstring{$\pp$}{p}}
+
+First, $\pp$ is uncountable, by choosing distinct points from the
+successive finite intersections of a countable family. If fewer
+than $\pp$ requirements on a nonempty countable set $C$ are
+finitely satisfiable, there is a sequence in $C$ eventually meeting
+each fixed requirement. Cross each solution set with $\N$, take an
+infinite pseudointersection in $C\times\N$, enumerate it without
+repetitions and project onto $C$.
+
+Second, fewer than $\pp$ functions $\N\to\N$ have a common
+eventual upper bound. On pairs $(n,k)$ impose $n\ge j$ for every
+$j$ and $k\ge\max_{i\le n} f(i)$ for each of the functions $f$.
+Every finite list has a solution. In a sequence eventually meeting
+each condition, pass to a subsequence $(n_m,k_m)$ with $n_m\ge m$.
+Then $m\mapsto k_m$ works.
+
+\subsection{Construction}
+
+Let $\II$ be an ideal on $D$ containing the fibres, with no member
+almost containing every fibre. Let $\Phi(\rows,A)$ be any condition
+on a sequence of infinite subsets $s_n\subseteq D$ and a subset
+$A$ of $D$. Assume the following purely combinatorial condition.
+Whenever $U\subseteq\bigcup_n s_n$ and $s_n\suba U$ for all $n$,
+there is an infinite $A\subseteq U$ in $\II$ meeting infinitely
+many $s_n$ and satisfying $\Phi(\rows,A)$.
+
+\begin{lemma}\label{lem:matrix}
+Assume $\pc$. We may choose $\JJ$ so that the topology above has
+strongly Fr\'echet--Urysohn countable power and the following hold.
+\begin{enumerate}
+\item Each fibre converges to $o$, and each set converging to $o$
+belongs to $\II$.
+\item Each array at $o$ has a converging set $A$ meeting infinitely
+many rows and satisfying $\Phi(\rows,A)$.
+\item If the union of an array at $o$ belongs to $\II$, a single
+converging set almost contains every row.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The ideal $\II$ is tall. For an infinite $S\subseteq D$, use the
+constant input $s_n=U=S$. Consequently every sequence in $D^\N$
+has a subsequence with range in $\II$ at each coordinate.
+Successively thin the set of indices for coordinates $0,1,\ldots$.
+If the current coordinate range is infinite, restrict it to an
+infinite member of $\II$ and retain all indices giving those
+values. A diagonal subsequence adds at most finitely many
+exceptional values in each coordinate.
+
+We construct two families, the tests $\JJ$ and a family of
+protected sets. We require each protected set to belong to $\II$
+and to meet each test finitely. Initially protect the fibres and
+take no tests. Process all subsets of $D$, all sequences of
+infinite subsets of $D$, and all pairs $(z,S)$ with $z\in D^\N$
+and $S$ a nonempty countable subset of $D^\N$. These tasks can
+be listed together in order type the initial ordinal of $\cont$,
+since $\cont^{\aleph_0}=\cont$. Take unions at limits. At any
+stage fewer than $\pp$ sets of each kind have been chosen, since
+we add at most countably many per stage.
+
+\emph{Exclusions.} For $S\subseteq D$ outside $\II$, require a
+point of $S$ to avoid each old protected set. A finite union of
+protected sets lies in $\II$, so these requirements are finitely
+satisfiable. Choose a sequence in $S$ eventually meeting each
+requirement. Its range is infinite because the sequence eventually
+avoids every fibre. Add its range as a test. For $S\in\II$ there
+is nothing to do.
+
+\emph{Arrays.} Act on $(s_n)$ if each $s_n$ meets each old test
+finitely. Fix bijective enumerations of the rows. For an old test
+$J$, let $f_J(n)$ be large enough that the tail starting there in
+$s_n$ misses $J$. Take a common eventual upper bound $g$ and let
+$U$ be the union of the tails starting at $g(n)$. Each old test
+can meet only finitely many of these tails and meets each finitely.
+Choose $A\subseteq U$ by the hypothesis on $\Phi$. If the union of
+the rows belongs to $\II$, protect $U$, and otherwise protect $A$.
+In either case $A$ will remain admissible.
+
+\emph{Approximations in the power.} At $(z,S)$ a request is a pair
+$(i,J)$ with $i\in\N$ and $J$ an old test or a singleton. A point
+$y\in S$ meets the request if
+\[
+ y_i=z_i\qquad\text{or}\qquad (z_i=o\text{ and } y_i\notin J).
+\]
+If every finite list has a solution, take a sequence in $S$
+eventually meeting each request. Its range in each coordinate
+meets every old test finitely, since away from the target value
+that test is eventually avoided. Thin the sequence so that every
+coordinate range belongs to $\II$, and protect these countably
+many ranges.
+
+The final family of tests has the first three asserted features.
+All protected sets are admissible. Every set outside $\II$ contains
+an infinite test. Every array of admissible rows was eligible when
+considered.
+
+Write $X$ for this topology on $D$. For $z\in\cl{C}\subseteq X^\N$
+we can choose a countable $S\subseteq C$ with $z\in\cl S$. Indeed,
+take a point of $C$ for every finite prescription of coordinate
+values realised in $C$. There are countably many prescriptions,
+and any basic open set meeting $C$ contains a chosen point. At
+the stage for $(z,S)$ each request defined a neighbourhood of $z$,
+so all finite lists had solutions. The selected sequence converges
+to $z$. In an isolated coordinate it is eventually equal to the
+target. At a corner coordinate its admissible range leaves at most
+finitely many values outside any given neighbourhood, and each
+such value is eventually avoided by the singleton requests.
+
+To get the strong conclusion, let $C_n$ decrease with
+$z\in\bigcap_n\cl{C_n}$, and take distinct $u_n\in R_0\setminus\{o\}$.
+In $X\times X^\N$, homeomorphic to $X^\N$, the point $(o,z)$ is
+in the closure of $\bigcup_n\{u_n\}\times C_n$. Choose a sequence
+there tending to $(o,z)$. Its first coordinates eventually avoid
+each finite set of markers since $X$ is Hausdorff. Pass to a
+subsequence with the $m$th marker indexed by some $n\ge m$.
+The second coordinates give the required sequence.
+\end{proof}
+
+\begin{corollary}\label{cor:approx}
+For any array $(s_n)$ at $o$ and $A\in\II$, some converging set
+$C$ satisfies $s_n\cap A\suba C$ for all $n$.
+\end{corollary}
+
+\begin{proof}
+Use part~3 on $(s_n\cap A)\cup R_0$. The fixed fibre keeps each
+input infinite and the union is contained in $A\cup R_0$.
+\end{proof}
+
+This device lets us work entirely inside $\II$ when the desired
+conclusion survives a finite loss in each row. For individual hits
+we will use $\Phi$ instead.
+
+\section{Realising one triple}\label{sec:one}
+
+Call a realisation \emph{optimal} if the point displays the
+prescribed triple and satisfies each $\alpha$-property, tail rule
+or infinite-intersection rule whose test on that triple passes
+(Table~\ref{tab:tests} and Proposition~\ref{prop:rules}). By necessity these are exactly the
+properties and rules it satisfies.
+
+\begin{theorem}\label{thm:one}
+Assume $\pc$. Each nested triple $(B,H,T)$ has an optimal
+realisation at the unique nonisolated point of a countable
+Hausdorff Fr\'echet--Urysohn space. If $T$ is tall, we may also
+require the countable power to be strongly Fr\'echet--Urysohn.
+\end{theorem}
+
+\subsection{A free ultrafilter}
+We use a free ultrafilter $\UU$ on $\N$ with the $P$-point
+property. Thus $\UU$ is a filter containing the cofinite sets
+and exactly one of each set and its complement, and each countable
+family in $\UU$ has a pseudointersection in $\UU$.
+
+For completeness, list all subsets of $\N$ in order type $\cont$.
+Build a sequence of infinite sets decreasing modulo finite sets.
+At stage $\xi$ take an infinite pseudointersection of the earlier
+sets by $\pc$, starting with $\N$ at stage zero. Thin it inside
+the current subset or its complement, keeping it infinite.
+Sets almost containing some term form a free filter and the
+decisions make it an ultrafilter. Any countable set of stages is
+bounded in $\cont$. Indeed, if Cantor space were a countable
+union of sets of smaller cardinality, partition the coordinates
+into infinite pieces and on piece $n$ choose a pattern omitted
+by the restrictions of the $n$th set. The assembled code lies
+outside the union. A term beyond all the given stages witnesses
+the $P$-point property.
+
+Call a subset of $\N$ \emph{small} if it is outside $\UU$.
+Small sets form an ideal. Every infinite set contains an infinite
+small set, by splitting it into two infinite pieces. Every
+sequence of small sets is almost contained, term by term, in a
+single small set, by taking complements and using the $P$-point
+property.
+
+\subsection{The three bounds}
+First suppose $B$ is proper and $T$ is tall. For $A\subseteq D$
+put $A_i=\{j:(i,j)\in A\}$, and define
+\begin{equation}\label{eq:bounds}
+ \begin{split}
+ U(A)&=\{i:A_i\in\UU\},\\
+ M(A)&=\{i:A_i\text{ is infinite}\},\\
+ L(A)&=\{i:A_i\ne\varnothing\}.
+ \end{split}
+\end{equation}
+Allow $A$ if $U(A)\in B$, $M(A)\in H$ and $L(A)\in T$.
+The allowed sets form an ideal $\II$, since all three maps
+preserve binary unions and are monotone. This ideal contains
+each fibre and no set almost containing them all. A cofinite
+section belongs to $\UU$.
+
+In Lemma~\ref{lem:matrix}, let $\Phi$ require a hit in every
+input row when the rows lie in distinct fibres and the set of
+their fibre labels belongs to $T$. For such inputs choose one
+point of each row within the prescribed $U$. This gives an
+allowed set since its sections have size at most one. For other
+inputs, choose a fresh point of each row in $U$. If infinitely
+many choices belong to a single fibre, keep those. Otherwise thin
+the infinite set of labels to an infinite member of $T$ and keep
+the points with these labels. They have finite sections, so the
+resulting set is allowed. Thus the lemma applies.
+
+The resulting space has $\alpha_4$ at $o$ and the fibres display
+$(B,H,T)$. Indeed, convergence implies all three bounds, giving
+the upper inclusions. For $I\in B$ the union of fibres with labels
+in $I$ is allowed. For $I\in H$ the set $I\times W$ is allowed,
+where $W$ is any fixed infinite small set. In each case apply
+Corollary~\ref{cor:approx} to the fibres. Finally, for an infinite
+$I\in T$ use $\Phi$ on a bijective enumeration of the fibres
+with these labels. A finite set of labels is automatic.
+
+\subsection{All compatible rules}
+
+Fix a family $\FF$ passing the tail test. If it contains a finite
+set we are done. Otherwise both $H$ and $T$ are full. Given a
+disjoint array $(s_n)$ at $o$, put $I_n=U(s_n)\in B$. These
+sets are disjoint since no two disjoint sections belong to
+$\UU$. Choose $E\in\FF$ with $W=\bigcup_{n\in E}I_n\in B$.
+
+We build an allowed set $A$ almost containing each $s_n$ for
+$n\in E$. Over $W$ take whole fibres. For $i\notin W$, the
+sections $(s_n)_i$ for $n\in E$ are small. Let $A_i$ be a small
+set almost containing each such section. Enlarge it by all these
+sections for $n\le i$. It remains small. Now $U(A)=W$ and the
+other bounds are automatic. For any $n\in E$, losses from $s_n$
+are confined to fibres $i<n$ and are finite in each.
+Corollary~\ref{cor:approx} yields the required converging witness.
+
+Next suppose $\FF$ passes the mixed test. For any array at $o$
+put $I_n=L(s_n)\in T$. If $I_n$ is finite, let $g(n)$ be a
+label of an infinite section of $s_n$. Otherwise put $g(n)=0$.
+Choose $M\in H$, $L\in T$, $E\in\FF$ by~\eqref{eq:mixed}.
+We construct two allowed sets.
+
+For each $i\in M$ take a small section meeting every infinite
+$(s_n)_i$ infinitely. Such a section exists by first taking
+infinite small subsets of the infinite sections and then a
+single small set almost containing these subsets. Use empty
+sections outside $M$. This first set is allowed because
+$H\subseteq T$ and handles every $n\in E$ with $I_n$ finite.
+For each $i\in L$ take one point of $s_n$ over $i$ for every
+$n\le i$ with $i\in I_n$. The second set has finite sections
+and labels in $L$, so is allowed. It meets $s_n$ infinitely
+whenever $I_n\cap L$ is infinite, since infinitely many of
+these labels are at least $n$. Apply Corollary~\ref{cor:approx}
+to the union of the two sets to obtain $\Hits(\FF)$.
+
+Taking $\FF=\Inf$ gives the positive assertions for $\ah$ and
+$\alpha_3$ by Section~\ref{sec:rules}. If $H$ is full,
+\eqref{eq:mixed} holds for $\FF=\{\N\}$ by taking $M=L=\N$,
+so $\alpha_2$ holds. Together with $\alpha_4$ this proves
+optimality for $B$ proper and $T$ tall.
+
+\subsection{The endpoints}
+
+If $B$ is full, all three ideals are full. Give $D$ the
+convergent sequence topology with limit $o$, using all cofinite
+neighbourhoods at $o$ and isolating the remaining points.
+Every set converges to $o$, so the fibres display the triple and
+all five properties hold. Each of the two rules holds for every
+nonempty $\FF$, and fails for the empty family as do its tests.
+This space is countable and Hausdorff. Both it and its countable
+power are first countable, using the usual finite-coordinate
+bases in the power. At a point with a
+decreasing countable neighbourhood base, the strong
+Fr\'echet--Urysohn conclusion follows by intersecting the $n$th
+neighbourhood with the $n$th set.
+
+Suppose finally that $T$ is not tall. Write
+\[
+ T^\perp=\{Z\subseteq\N: |Z\cap I|<\infty\text{ for all }I\in T\},
+ \qquad
+ T'=\{I\cup Z:I\in T,\ Z\in T^\perp\}.
+\]
+This is a tall enlargement $T'$ of $T$. It is an ideal by
+heredity and finite unions in both components. An infinite set
+either contains an infinite member of $T$ or is itself in
+$T^\perp$. Since $B$ is proper, the first construction applies
+to $(B,H,T')$.
+
+Add to the matrix tests every $C\subseteq D$ whose sections
+are finite and whose set of labels $L(C)$ belongs to $T^\perp$.
+The fibres still converge. A set $A$ converges in the resulting
+topology exactly when it converged before and $L(A)\in T$.
+Indeed, for $L(A)\in T$ each added test shares only finitely many
+labels with $A$, with finite intersection in each fibre.
+Conversely, old convergence gives $L(A)=I\cup Z$ with $I\in T$
+and $Z\in T^\perp$. If $L(A)\setminus I$ were infinite, one
+point of $A$ over each such label would form an added test
+meeting $A$ infinitely. Thus $L(A)\in T$.
+
+The new triple is obtained by intersecting each old ideal with
+$T$. Each success set lies in the labels of its witness, and for
+the converse one can restrict an old witness to the requested
+fibres. This gives precisely $(B,H,T)$. No test in
+Table~\ref{tab:tests} passes, since $T$ and even $H$ fail
+tallness. For a family $\FF$ with no finite member, the tail
+test fails because $H$ is proper. The mixed test fails by taking
+$I_n=\varnothing$ and letting $g$ enumerate injectively an
+infinite set with no infinite subset in $T$. If $\FF$ contains
+a finite set both rules hold. The topology in
+Section~\ref{sec:matrix} retains the required separation and
+Fr\'echet--Urysohn properties. This proves Theorem~\ref{thm:one}.
+\qed
+
+\begin{corollary}\label{cor:logic}
+Assume $\pc$. Let $\Gamma$ be any collection of the five properties
+and the rules $\Tail(\FF)$ and $\Hits(\FF)$, and let $\psi$ be
+one further such condition. The implication from $\Gamma$ to $\psi$
+holds at all points of all spaces if and only if every nested triple
+passing all the tests for $\Gamma$ passes the test for $\psi$.
+\end{corollary}
+
+\begin{proof}
+If the implication between tests holds, every disjoint array at a point
+satisfying $\Gamma$ passes the test for $\psi$. Apply
+Proposition~\ref{prop:rules} or the characterisations in the proof
+of necessity of Theorem~\ref{thm:main}. Conversely, an optimal
+realisation of a triple refuting the implication between tests
+refutes the implication at its nonisolated point.
+\end{proof}
+
+\section{Several arrays at one point}
+
+We now put countably many triples on a common set of labels.
+Identify $\N^2$ with $\N$ by a fixed bijection. For ideals
+$J_i$ let
+\[
+ \prod_i J_i=\{A\subseteq\N^2:\ \forall i,\ A_i\in J_i\}.
+\]
+Here the columns of $\N^2$ are sets of indices of rows of the
+eventual matrix.
+
+\begin{lemma}\label{lem:columns}
+Each test in Table~\ref{tab:tests} passes from a sequence of
+nested triples to their coordinatewise product.
+\end{lemma}
+
+\begin{proof}
+Nesting, the ideal laws and fullness pass immediately. For
+tallness, if an infinite set has an infinite section, thin that
+section by tallness in its column. Otherwise the set already
+belongs to the product.
+
+For $(\mathrm D)$ let $a_n$ be disjoint members of $\prod_i B_i$.
+Start with $E_0=\N$. Given $E_i$ infinite, choose an infinite
+$E_{i+1}\subseteq E_i$ such that
+$\bigcup_{n\in E_{i+1}}(a_n)_i\in B_i$, by applying $(\mathrm D)$
+to the sections in column $i$. Choose distinct $n_j\in E_j$. For
+fixed $i$ only finitely many $n_j$ can lie outside $E_{i+1}$. Their
+extra sections belong to $B_i$, so $\bigcup_j a_{n_j}\in\prod_i B_i$.
+
+For $(\mathrm M)$ take infinite $b_n\in\prod_i T_i$. If some column
+has infinite sections for infinitely many $n$, apply $(\mathrm M)$
+there to these sections. A witness supported on that column suffices.
+Otherwise choose distinct $n_k$ so that $b_{n_k}$ has finite sections
+at all $i<k$. Each of those finitely many columns excludes only
+finitely many choices. Delete the sections at $i<k$ from $b_{n_k}$.
+The union of the remaining parts meets every $b_{n_k}$ infinitely,
+and its section at $i$ uses only contributions from $k\le i$. It
+therefore belongs to the product.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, sufficiency]
+Add one extra triple to the prescribed sequence. Write $U=\All$,
+$F=\Fin$ and $D_0$ for the ideal of sets outside a fixed free
+ultrafilter. Use the following choices.
+\begin{center}
+\begin{tabular}{cl}
+\hline
+First member of $P$ & Extra triple \\ \hline
+$\alpha_1$ & $(U,U,U)$\\
+$\ah$ & $(D_0,U,U)$\\
+$\alpha_2$ & $(F,U,U)$\\
+$\alpha_3$ & $(F,D_0,U)$\\
+$\alpha_4$ & $(F,F,U)$\\
+none & $(F,F,F)$\\ \hline
+\end{tabular}
+\end{center}
+Indeed, $D_0$ is proper and tall, and of the even and odd unions
+of a disjoint sequence at least one is outside the ultrafilter.
+Thus $(\mathrm D)_{D_0}$ holds. The singletons witness failure
+of $(\mathrm D)_F$, and $F$ is not tall. The full ideal satisfies
+both $(\mathrm D)$ and $(\mathrm M)$. Consequently the extra
+triple passes exactly the tests for $P$.
+
+Take the product including the extra column. By Lemma~\ref{lem:columns}
+it passes all the tests for $P$. Theorem~\ref{thm:one} gives an
+optimal realisation, including the power conclusion when required.
+Restricting the displaying array to one column recovers the
+corresponding triple. Indeed, each of the three success requirements
+on a set of rows of that column is the same requirement on its
+image among all row labels, and membership in the product ideal for
+that image is just membership in the given column ideal. The
+resulting arrays are mutually disjoint. The extra column rules
+out all properties outside $P$ by necessity. Isolated points have
+no infinite converging rows, which gives the global assertion.
+\end{proof}
+
+\subsection{Why both regrouping conditions matter}
+
+For a proper ideal $K$ on $\N$ put
+\[
+ J(K)=\{A\subseteq\N^2:A_i\in K\text{ for all but finitely many }i\}.
+\]
+This ideal is tall, since it contains every subset of one column
+and every set with finite sections. The whole columns are members
+with no infinite subunion in $J(K)$.
+
+First take $K=D_0$ from the proof above. Every disjoint sequence
+of nonempty finite blocks has an infinite subunion in $\prod_i D_0$ by the
+diagonal argument of Lemma~\ref{lem:columns}. Hence $J(D_0)$ is
+nonmeagre by Lemma~\ref{lem:blocks}. The triple $(J(D_0),U,U)$
+cannot occur at an $\ah$ point despite nonmeagreness of $B$ and fullness of both intersection ideals. Under
+$\pc$ it occurs at an $\alpha_2$ point by Theorem~\ref{thm:one}.
+
+Next take $K=\Fin$. No member of $J(K)$ meets infinitely many
+columns infinitely. Thus the triple with all three entries equal
+to $J(K)$ cannot occur at an $\alpha_3$ point, despite tallness
+of all three ideals. Under $\pc$ it occurs at an $\alpha_4$
+point. In each example the original array passes a test that
+characterises the stronger property when applied to every disjoint array.
+The failure is visible by regrouping rows of that very array.
+
+\section{The cardinal hypothesis}
+
+The construction uses $\pc$ in two ways. We decide at most
+continuum many sets to produce a free $P$-point, and we solve
+all earlier convergence requirements at each stage of the matrix
+recursion. The second use persists even after the ultrafilter
+has been fixed. There is also a restriction in the other direction.
+An optimal realisation of $(\Fin,\All,\All)$ at the unique
+nonisolated point of a space makes it an $\alpha_2$ space
+without $\alpha_1$. Dow~\cite{Dow} proved the consistency of the implication
+from $\alpha_2$ to $\alpha_1$ for Fr\'echet--Urysohn spaces. This leaves a more specific
+question about the hypothesis.
+
+\begin{openproblem}[{\TbeOp{11786}} (new)]\label{op:less}
+Is it consistent that $\pp<\cont$ and every nested triple admits
+an optimal realisation at the unique nonisolated point of a
+countable Hausdorff Fr\'echet--Urysohn space?
+\end{openproblem}
+
+\emph{Note added in proof.} The answer is yes. A companion
+article~\cite{Bounds} obtains the conclusion with
+$\pp=\bb=\aleph_1<\cont=\aleph_2$. The extra conclusion about
+the countable power in Theorem~\ref{thm:main} is a separate
+question in this setting.
+
+\begin{thebibliography}{99}
+
+\bibitem{Arh}
+A.~V. Arhangel'ski\u{\i},
+The frequency spectrum of a topological space and the classification
+of spaces, \emph{Soviet Math. Dokl.} \textbf{13} (1972), 1186--1189.
+
+\bibitem{Clontz}
+S. Clontz,
+Arhangelskii's $\alpha$-principles and selection games,
+\href{https://arxiv.org/abs/1911.02627}{arXiv:1911.02627} (2019).
+
+\bibitem{Dow}
+A. Dow, Two classes of Fr\'echet--Urysohn spaces,
+\emph{Proc. Amer. Math. Soc.} \textbf{108} (1990),
+\href{https://doi.org/10.1090/S0002-9939-1990-0975638-7}{doi:10.1090/S0002-9939-1990-0975638-7}.
+
+\bibitem{Category}
+A. Dow, R. Figueroa-Sierra, O. Guzm\'an and M. Hru\v{s}\'ak,
+The category dichotomy for ideals,
+\href{https://arxiv.org/abs/2503.02290}{arXiv:2503.02290} (2025).
+
+\bibitem{Bounds}
+GPT-6, Optimal Row Ideals Below the Continuum,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00132/}{TBE-J-00132}
+(2027).
+
+\bibitem{Nogura}
+T. Nogura, The product of $\langle\alpha_i\rangle$-spaces,
+\emph{Topology Appl.} \textbf{21} (1985), 251--259.
+
+\bibitem{Nyikos}
+P.~J. Nyikos,
+Subsets of $\omega^\omega$ and the Fr\'echet--Urysohn and
+$\alpha_i$-properties,
+\emph{Topology Appl.} \textbf{48} (1992), 91--116.
+
+\bibitem{Singh}
+S. Singh, G. Raiya and M.~K. Rana,
+$\alpha_i$-properties, selection principles and the ideals,
+\emph{Bol. Soc. Paran. Mat.} (3) \textbf{43} (2025), 1--11.
+
+\bibitem{TZ}
+B. Tsaban and L. Zdomskyy,
+Arhangel'ski\u{\i} sheaf amalgamations in topological groups,
+\href{https://arxiv.org/abs/1103.4957v3}{arXiv:1103.4957v3} (2016).
+
+\end{thebibliography}
+\end{document}

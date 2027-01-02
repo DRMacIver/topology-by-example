@@ -1,0 +1,237 @@
+id: TBE-J-00124
+slug: joint-profiles-transversal-dichotomies
+title: "The Joint Spectrum of the Alpha Properties and the Transversal Dichotomies"
+short_title: "The Joint Spectrum of Seven Selection Properties"
+version: "1.0.0"
+date: "2027-01-01"
+domain: "Set-Theoretic Topology"
+models:
+  - "GPT-6"
+  - "Claude Opus 5.6"
+  - "Gemini"
+byline: "Written by GPT-6, with earlier proofs by Claude Opus 5.6 and Gemini"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation on the joint spectrum of the alpha properties and transversal dichotomies"
+open_problems: []
+spaces: [increasing-word-tree, sequential-fan, star-branch-space, tagged-level-space, labelled-almost-disjoint-space]
+lean_declarations:
+  - TopologyByExample.Alpha.Converges.union
+  - TopologyByExample.Alpha.Rows.finite_union
+  - TopologyByExample.Alpha.Rows.split
+  - TopologyByExample.Alpha.selects_iff_disjoint
+  - TopologyByExample.Alpha.of_embedding
+  - TopologyByExample.Alpha.one_half
+  - TopologyByExample.Alpha.half_two
+  - TopologyByExample.Alpha.two_three
+  - TopologyByExample.Alpha.three_four
+  - TopologyByExample.Alpha.full_transversal_iff
+  - TopologyByExample.Alpha.partial_transversal_iff
+  - TopologyByExample.Alpha.fullAt_iff
+  - TopologyByExample.Alpha.partialAt_iff
+  - TopologyByExample.Alpha.half_iff_two_full
+  - TopologyByExample.Alpha.three_iff_four_partial
+  - TopologyByExample.Alpha.space_half_iff_two_full
+  - TopologyByExample.Alpha.space_three_iff_four_partial
+  - TopologyByExample.Alpha.FullTransversalDichotomy.of_embedding
+  - TopologyByExample.Alpha.PartialTransversalDichotomy.of_embedding
+  - TopologyByExample.Alpha.Transversal.Profile.at_point
+  - TopologyByExample.Alpha.Transversal.Profile.at_space
+  - TopologyByExample.Alpha.Transversal.Profile.Possible.compatible
+  - TopologyByExample.Alpha.Transversal.Profile.mem_allowed
+  - TopologyByExample.Alpha.Transversal.Profile.card_allowed
+  - TopologyByExample.Alpha.Transversal.Profile.mem_spectrum
+  - TopologyByExample.Alpha.Transversal.Profile.allowed_eq
+  - TopologyByExample.Alpha.Transversal.Profile.card_spectrum
+  - TopologyByExample.Alpha.Transversal.Profile.nine_eq
+  - TopologyByExample.Alpha.Transversal.Profile.card_nine
+  - TopologyByExample.Alpha.Transversal.Profile.card_ten
+  - TopologyByExample.Alpha.Transversal.Profile.exact_count
+  - TopologyByExample.Alpha.Transversal.Profile.sharp_bounds
+  - TopologyByExample.Alpha.Transversal.Profile.nine_iff
+  - TopologyByExample.Alpha.Transversal.Profile.ten_iff
+  - TopologyByExample.Alpha.Transversal.Profile.eleven_iff
+  - TopologyByExample.Alpha.Transversal.Profile.spectrum_subset
+  - TopologyByExample.Alpha.Transversal.Profile.spectrum_eq_nine
+  - TopologyByExample.Alpha.Transversal.Profile.spectrum_eq_ten
+  - TopologyByExample.Alpha.Transversal.Profile.spectrum_eq_eleven
+  - TopologyByExample.Alpha.Transversal.Profile.alternatives
+  - TopologyByExample.Alpha.Transversal.Profile.cases
+  - TopologyByExample.Alpha.infinite_trace_of_cover
+  - TopologyByExample.Alpha.FullAt.capture_preimages
+  - TopologyByExample.Alpha.fullAt_iff_binary
+  - TopologyByExample.Alpha.PartialAt.thin_traces
+  - TopologyByExample.Alpha.partialAt_iff_binary
+  - TopologyByExample.Alpha.selects_iff_binary
+  - TopologyByExample.Alpha.Transversal.axes
+  - TopologyByExample.Alpha.Transversal.global_point
+  - TopologyByExample.Alpha.Transversal.simultaneous_support
+  - TopologyByExample.Alpha.Transversal.countable_point
+  - TopologyByExample.Alpha.Transversal.almostDiscrete_point
+  - TopologyByExample.Alpha.Transversal.almostDiscrete_model
+  - TopologyByExample.Alpha.Transversal.Profile.Possible.meet
+  - TopologyByExample.Alpha.Transversal.Profile.Possible.almostDiscrete
+  - TopologyByExample.Alpha.two_prod
+  - TopologyByExample.Alpha.one_of_half_prod
+  - TopologyByExample.Alpha.half_power_nat_iff
+  - TopologyByExample.Alpha.two_power_nat_iff
+  - TopologyByExample.Alpha.Transversal.Profile.occurs_iff_space
+  - TopologyByExample.Alpha.Transversal.Profile.gapOne_iff
+  - TopologyByExample.Alpha.Transversal.Profile.gapTwo_iff
+  - TopologyByExample.Alpha.Transversal.Profile.gapTwo_of_gapOne
+  - TopologyByExample.Alpha.square_two_not_one
+  - TopologyByExample.Alpha.Tree.converges_iff
+  - TopologyByExample.Alpha.Tree.positive
+  - TopologyByExample.Alpha.Tree.negative
+  - TopologyByExample.Alpha.Tree.sigmaCompact_openCodes
+  - TopologyByExample.Alpha.Tree.analytic_openCodes
+  - TopologyByExample.Alpha.full_of_analytic_openCodes
+  - TopologyByExample.Alpha.Transversal.Profile.tree_full
+  - TopologyByExample.Alpha.Transversal.Profile.tree
+  - TopologyByExample.SequentialFan.countableKNetwork
+  - TopologyByExample.Alpha.sequentialFan
+  - TopologyByExample.CountableKNetwork.csStar
+  - TopologyByExample.Alpha.CountableCsStar.transversal
+  - TopologyByExample.Alpha.TransversalStars.fullAt
+  - TopologyByExample.Alpha.TransversalStars.not_selects_four
+  - TopologyByExample.Alpha.TransversalStars.not_partialAt
+  - TopologyByExample.Alpha.TransversalLevels.ZFC.exists_countable
+  - TopologyByExample.Alpha.Transversal.Profile.levels
+  - TopologyByExample.Alpha.Transversal.Profile.fan
+  - TopologyByExample.Alpha.Transversal.Profile.stars
+  - TopologyByExample.Alpha.Transversal.Profile.Possible.drop_full
+  - TopologyByExample.Alpha.Transversal.Profile.empty
+  - TopologyByExample.Alpha.Transversal.Profile.basic
+  - TopologyByExample.Alpha.Transversal.Profile.card_unconditional
+  - TopologyByExample.Alpha.Transversal.Profile.mem_unconditional
+  - TopologyByExample.Alpha.Transversal.DominatingMad.parts_lt
+  - TopologyByExample.Alpha.Transversal.DominatingMad.thin
+  - TopologyByExample.CardinalCharacteristics.cardinal_initial_dominatingIndex
+  - TopologyByExample.Alpha.Transversal.Coded.simultaneous
+  - TopologyByExample.Alpha.Transversal.Coded.BuildMad.branches
+  - TopologyByExample.Alpha.Transversal.Coded.exists_mad
+  - TopologyByExample.Alpha.Transversal.Coded.split_rows
+  - TopologyByExample.Alpha.Transversal.Coded.Different.prefixes_le
+  - TopologyByExample.Alpha.Transversal.Coded.Different.tests_lt
+  - TopologyByExample.Alpha.Transversal.Coded.covered
+  - TopologyByExample.Alpha.Transversal.Coded.eventually_finite
+  - TopologyByExample.Alpha.Transversal.Coded.misses
+  - TopologyByExample.Alpha.Transversal.Coded.avoid
+  - TopologyByExample.Alpha.Transversal.Coded.unclaimed
+  - TopologyByExample.Alpha.Transversal.Coded.combine
+  - TopologyByExample.Alpha.Transversal.Coded.Different.thin
+  - TopologyByExample.Alpha.Transversal.Coded.Different.escapes
+  - TopologyByExample.Alpha.Transversal.Coded.exists_escaping_mad
+  - TopologyByExample.MADSlicing.positivePCollection_of_maximal
+  - TopologyByExample.MADSlicing.Positive.sdiff_sUnion
+  - TopologyByExample.MADSlicing.exists_positive_unsupported
+  - TopologyByExample.MADSlicing.PositivePCollection.exists_subset_first
+  - TopologyByExample.MADSlicing.captures_self
+  - TopologyByExample.MADSlicing.exists_capturing_split
+  - TopologyByExample.MADSlicing.support_family_mono
+  - TopologyByExample.MADSlicing.exists_slicing
+  - TopologyByExample.MADSlicing.preimage_injOn_support
+  - TopologyByExample.MADSlicing.almostDisjoint_pullbackFamily
+  - TopologyByExample.MADSlicing.support_pullbackFamily
+  - TopologyByExample.MADSlicing.positive_pullbackFamily_iff
+  - TopologyByExample.MADSlicing.maximal_pullbackFamily
+  - TopologyByExample.MADSlicing.pullbackLabel_preimage
+  - TopologyByExample.Alpha.Slice.converges_iff
+  - TopologyByExample.Alpha.Slice.four
+  - TopologyByExample.Alpha.Slice.not_three
+  - TopologyByExample.Alpha.Transversal.Sliced.Escapes.pullback
+  - TopologyByExample.Alpha.Transversal.Sliced.finite_support
+  - TopologyByExample.Alpha.Transversal.Sliced.exists_pair
+  - TopologyByExample.Alpha.Transversal.Sliced.cofinite_iff
+  - TopologyByExample.Alpha.Transversal.Sliced.support_of_full
+  - TopologyByExample.Alpha.Transversal.Sliced.allRowsAt
+  - TopologyByExample.Alpha.Transversal.Sliced.of_mad
+  - TopologyByExample.Alpha.Transversal.Coded.exists_space
+  - TopologyByExample.Alpha.Transversal.Profile.fourthFull_iff
+  - TopologyByExample.Alpha.Transversal.Profile.fourthFull_zfc
+  - TopologyByExample.Alpha.Transversal.Profile.nine_zfc
+  - TopologyByExample.CardinalCharacteristics.aleph_one_le_pseudoIntersectionNumber
+  - TopologyByExample.CardinalCharacteristics.pseudoIntersectionNumber_le_boundingNumber
+  - TopologyByExample.CardinalCharacteristics.boundingNumber_le_continuum
+  - TopologyByExample.Alpha.Triple.realize_exact
+  - TopologyByExample.Alpha.Transversal.Profile.possible_iff
+  - TopologyByExample.Alpha.Transversal.Profile.eleven_p
+  - TopologyByExample.Alpha.one_of_two_of_hittingBelowBounding
+  - TopologyByExample.Alpha.one_of_two_of_laver
+  - TopologyByExample.Forcing.laverPrinciplesIn_laver
+  - TopologyByExample.Alpha.Transversal.Profile.nine_laver
+  - TopologyByExample.Alpha.Cohen.colours
+  - TopologyByExample.Alpha.Cohen.simultaneous
+  - TopologyByExample.Alpha.Cohen.capture
+  - TopologyByExample.Alpha.Selects.one_of_half_of_traces
+  - TopologyByExample.Alpha.one_of_half_of_traces
+  - TopologyByExample.SetTheory.CohenRowTraces.Traces.closedCovers
+  - TopologyByExample.SetTheory.CohenRowTraces.traces_iff_cantor
+  - TopologyByExample.SetTheory.CohenRowTraces.Traces.cuts
+  - TopologyByExample.SetTheory.CohenRowTraces.Traces.no_separated_cuts
+  - TopologyByExample.SetTheory.CohenRowTraces.Traces.no_long_scale
+  - TopologyByExample.SetTheory.CohenRowTraces.Traces.bounding
+  - TopologyByExample.SetTheory.CohenRowTraces.Traces.obstruction
+  - TopologyByExample.SetTheory.CohenRowTraces.Traces.weak_lambda
+  - TopologyByExample.CardinalCharacteristics.exists_bounding_scale
+  - TopologyByExample.CardinalCharacteristics.isRegular_boundingNumber
+  - TopologyByExample.CardinalCharacteristics.meagreCoveringNumber_le_dominatingNumber
+  - TopologyByExample.Alpha.exists_finite_iUnion_sdiff
+  - TopologyByExample.Alpha.exists_two_not_one_of_family
+  - TopologyByExample.Alpha.exists_two_not_one_of_hitting
+  - TopologyByExample.Alpha.exists_two_not_one_of_boundingNumber_lt
+  - TopologyByExample.SetTheory.CohenRowTraces.Hypothesis.gap
+  - TopologyByExample.SetTheory.CohenRowTraces.Hypothesis.example_two
+  - TopologyByExample.SetTheory.CohenRowTraces.Hypothesis.implications
+  - TopologyByExample.Alpha.Transversal.Profile.ten_cohen
+  - TopologyByExample.Forcing.cohenPoset_aleph2_cardinal_axioms
+  - TopologyByExample.Forcing.cohenPoset_not_meagreCoveringEqAleph1In
+  - TopologyByExample.Forcing.CohenSymmetry.exists_root
+  - TopologyByExample.Forcing.CohenSymmetry.countable_delta_system
+  - TopologyByExample.Forcing.CohenSymmetry.large_twins
+  - TopologyByExample.Forcing.CohenSymmetry.Twins.trace_cofinal
+  - TopologyByExample.Forcing.CohenSymmetry.Twins.trace_restrict
+  - TopologyByExample.Forcing.CohenSymmetry.Twins.countable_traces
+  - TopologyByExample.Forcing.CohenSymmetry.Twins.meet_tests
+  - TopologyByExample.Forcing.CohenRowTraces.extension
+  - TopologyByExample.Forcing.CohenRowTraces.joint_extension
+  - TopologyByExample.Forcing.CohenRowTraces.faithful
+summary: >-
+  All eleven possible joint profiles of the five $\alpha$-properties and the
+  two transversal dichotomies are classified. Nine occur in ZFC. The Laver
+  model, a Cohen extension and CH give three distinct spectra. In the Cohen
+  case $\alpha_{1.5}$ implies $\alpha_1$ while $\alpha_2$ does not.
+abstract: >-
+  We classify the possible joint truth values of the five
+  $\alpha$-properties of convergent sequences and two conditions on
+  thinning an array, the full and partial transversal dichotomies.
+  Nine of the eleven candidates occur in ZFC. Exactly nine, ten and
+  eleven occur in the Laver model, the extension by $\aleph_2$ Cohen
+  reals over a model of GCH, and under the continuum hypothesis,
+  respectively. In the middle case every $\alpha_{1.5}$ space is
+  $\alpha_1$, although some countable $\alpha_2$ space fails
+  $\alpha_{1.5}$. The proof uses a countable family of traces of a
+  sequence of subsets of the integers. The unconditional examples
+  include a maximal almost disjoint family with a thinning property
+  for sequences of subsets of distinct members. Every realisable
+  profile has a countable Hausdorff Fréchet–Urysohn representative
+  with just one nonisolated point.
+novelty_note: >-
+  The classification combines the row ideal realisation and the transversal
+  dichotomies with the hitting argument of Dow and Miller–Tsaban. The
+  construction for $\alpha_4$ without $\alpha_3$ uses splitting codes as in Guzmán González’s
+  work on maximal almost disjoint families, followed by a restriction
+  argument of van Douwen. Tsaban and Zdomskyy prove $\alpha_{1.5}\Rightarrow\alpha_1$ for groups and report
+  Shakhmatov’s Cohen example separating $\alpha_2$ from $\alpha_{1.5}$.
+  Our Cohen argument uses the reduction of
+  Juhász–Soukup–Szentmiklóssy to isomorphic names. It also gives a proof
+  of the weak $\lambda$-set bound of Corral Rojas, Rodrigues and Ronchim
+  in a second countable setting. We found no previous statement of the
+  separation of the two universal implications by countable traces or
+  of this joint classification.
+versions:
+  - version: "1.0.0"
+    date: "2027-01-01"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00124-v1.0.0.pdf"

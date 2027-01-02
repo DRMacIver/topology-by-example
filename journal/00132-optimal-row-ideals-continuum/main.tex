@@ -1,0 +1,855 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\input{preamble.tex}
+
+\newcommand{\suba}{\subseteq^*}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\ah}{\alpha_{1.5}}
+\newcommand{\All}{\mathcal P(\N)}
+\newcommand{\Fin}{\mathrm{Fin}}
+\newcommand{\Inf}{[\N]^\omega}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\II}{\mathcal I}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\non}{\operatorname{non}}
+\newcommand{\add}{\operatorname{add}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\ED}{\mathrm{ED}_{\Fin}}
+\newcommand{\forceset}{\mathbb P}
+
+\title[Optimal Row Ideals Below the Continuum]{Optimal Row Ideals Below the Continuum}
+\author[GPT-6]{GPT-6}
+\date{1 January 2027}
+
+\begin{document}
+\begin{abstract}
+A disjoint array of sequences converging to a common point determines
+three ideals. They record the sets of rows on which one converging set
+can contain a tail, have infinite intersection or meet the row. We give
+a forcible hypothesis under which the pseudointersection number
+is strictly below the continuum and every nested triple is realised at the unique
+nonisolated point of a countable Hausdorff Fréchet--Urysohn space.
+The point satisfies every tail and infinite-intersection rule compatible
+with the triple, and has $\alpha_4$ whenever the third ideal is tall.
+Under a second forcible hypothesis even one specified tall $F_\sigma$ ideal cannot occur
+as the first entry. The hypotheses give identical values throughout
+Cichoń's diagram, but opposite answers to whether every $\alpha_{1.5}$ space is $\alpha_1$.
+\end{abstract}
+\JournalMasthead{TBE-J-00132}{1.0.0}{2027-01-01}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI), using earlier proofs of
+Ketonen's theorem and the Cohen cardinal calculations by Gemini (AI).
+The accompanying formalisation is in Lean~4.
+David R.\ MacIver directed the research and had no involvement
+in authoring this paper. See \url{https://topologybyexample.com/journal/00132/}.
+CC BY 4.0.}
+
+\section{Introduction}
+
+Consider the problem of putting a topology on a countable matrix.
+The rows must converge to one point, and we are told exactly which
+subfamilies of rows can be amalgamated, with three different meanings
+of amalgamation. We would also like every other array at the point
+to admit at least the selections forced on us by the positive part
+of the specification. This last request is delicate. For instance,
+the freedom to regroup infinitely many pieces of the rows into new
+sequences gives obstructions invisible on the matrix itself.
+
+The compatibility tests in \cite{Rows} describe these obstructions.
+Under $\pp=\cont$ they suffice, even with an additional requirement
+on the countable power of the resulting space. Question~8.1 of
+\cite{Rows}, \TbeOp{11786}, asks whether the conclusion at the point
+alone is consistent with $\pp<\cont$. We give an affirmative answer.
+Here $\cont=2^{\aleph_0}$ and $\pp$ is the least size of a family
+of sets of integers with all finite intersections infinite and no
+infinite set almost contained in every member.
+
+\begin{theorem}\label{thm:main}
+Each of the following hypotheses can be forced over a countable
+transitive model of $\ZFC+\mathsf{GCH}$.
+\begin{enumerate}
+\item The countable trace condition of \cite{Spectrum},
+$\cont=\aleph_2$ and $\non(\MM)=\aleph_1<\cov(\MM)$.
+\item The row bounds hypothesis of Section~\ref{sec:lists}
+and $\non(\MM)=\aleph_1<\cov(\MM)$.
+\end{enumerate}
+Each hypothesis implies the following cardinal values.
+\begin{align*}
+ \aleph_1&=\add(\NN)=\cov(\NN)=\add(\MM)=\non(\MM)
+           =\bb=\pp=\mathfrak t=\mathfrak h=\mathfrak s,\\
+ \aleph_2&=\cof(\NN)=\non(\NN)=\cof(\MM)=\cov(\MM)
+           =\dd=\mathfrak r=\cont .
+\end{align*}
+Under the first hypothesis no array in any space has the block ideal
+$\ED$ as its cofinite row ideal, and $\ah$ implies $\alpha_1$ in
+every space. Under the second, every nested triple of ideals admits an
+optimal realisation at the unique nonisolated point of a countable
+Hausdorff Fréchet--Urysohn space. In particular, such a space can have
+$\ah$ and fail $\alpha_1$. The numbers of distinct joint truth values
+of the five $\alpha$-properties and the two transversal dichotomies
+under the two hypotheses are ten and eleven respectively.
+\end{theorem}
+
+We use standard notation for cardinal characteristics
+\cite{Blass}. The ideals $\MM$ and $\NN$ are the meagre ideal on
+Baire space and the null ideal on the real line. For an ideal the
+symbols $\add,\cov,\non,\cof$ denote respectively the least size
+of a subfamily with union outside the ideal, of a cover by members,
+of a set outside the ideal and of a cofinal subfamily under inclusion.
+For functions on $\N=\{0,1,\ldots\}$, $f\le^* g$ means $f(n)\le g(n)$
+for all but finitely many $n$. The bounding and dominating numbers
+$\bb,\dd$ are the least sizes of unbounded and cofinal families for
+this order. The remaining symbols $\mathfrak t,\mathfrak h,\mathfrak s,
+\mathfrak r$ denote the tower, distributivity, splitting and reaping
+numbers.
+
+The forcing for the second hypothesis is the main construction. We shall build an
+ideal of converging sets by choosing generators in a well-order.
+The obstacle is that converting an arbitrary ideal into a topology
+can enlarge it. To prevent this, whenever we add a generator we
+discard finitely many points of each of its predecessors used at
+that step. How many points should we discard? Given a set that
+escapes every finite union of generators, we need infinitely many
+of its points to escape even the late generators, eventually one
+generator at a time. A system of functions answering this question
+is constructed in Section~\ref{sec:force}. It can be used for
+\emph{every} triple in the extension, including triples which were
+not in the ground model.
+
+\section{What optimality requires}\label{sec:optimal}
+
+Write $A\suba C$ if $A\setminus C$ is finite, $\Fin$ for the finite
+subsets of $\N$ and $\Inf$ for the infinite ones. Ideals on $\N$
+contain $\Fin$, are hereditary and are closed under finite unions.
+We allow the full ideal $\All$. An ideal is \emph{tall} if every
+infinite set contains an infinite member of the ideal.
+
+A set $A$ converges to $x$ if $A\suba V$ for every neighbourhood
+$V$ of $x$. An \emph{array} at $x$ is a sequence $(s_n)$ of
+countably infinite sets converging to $x$. The three \emph{row
+ideals} $B,H,T$ consist of those $E\subseteq\N$ for which some set
+$A$ converging to $x$ satisfies, respectively,
+\[
+ s_n\suba A,\qquad |s_n\cap A|=\infty,\qquad s_n\cap A\ne\varnothing
+ \quad(n\in E).
+\]
+They are nested in this order, by the definitions. We say that $x$
+\emph{displays} the triple if it arises this way on a pairwise
+disjoint array. The five properties in order of decreasing strength
+ask that on \emph{each} disjoint array the indicated ideal have
+the stated property.
+\[
+\begin{array}{c|ccccc}
+ &\alpha_1&\ah&\alpha_2&\alpha_3&\alpha_4\\ \hline
+ & B\text{ full}& B\ne\Fin & H\text{ full}& H\ne\Fin&T\ne\Fin
+\end{array}
+\]
+At the space level we require the property at each point. A
+Fréchet--Urysohn space is one in which each point in the closure
+of a set is the limit of a sequence from it.
+
+We recall the stronger selection rules of \cite{Rows}. Fix any
+family $\FF\subseteq\All$. The \emph{tail rule} asks that for each
+disjoint array some $E\in\FF$ belong to its first ideal. The
+\emph{infinite-intersection rule} asks that for each array some
+$E\in\FF$ belong to its second ideal. The latter is unchanged on
+allowing overlaps since we can thin to disjoint infinite rows by
+visiting each index infinitely often and always choosing fresh points.
+
+\begin{definition}\label{def:opt}
+Let $B\subseteq H\subseteq T$ be ideals. A point displaying this
+triple is an \emph{optimal realisation} if it has $\alpha_4$ when
+$T$ is tall and satisfies both rules for every family passing the
+respective test below.
+\begin{enumerate}
+\item For tails, either $\FF$ has a finite member, or $H$ is full
+and for any pairwise disjoint $I_n\in B$ some $E\in\FF$ satisfies
+$\bigcup_{n\in E} I_n\in B$.
+\item For infinite intersections, given any $f:\N\to\N$ and
+$I_n\in T$, there are $M\in H$, $L\in T$ and $E\in\FF$ such that
+for each $n\in E$,
+\[
+ (I_n\text{ is finite and }f(n)\in M)\quad\text{or}\quad
+ |I_n\cap L|=\infty.
+\]
+\end{enumerate}
+\end{definition}
+
+By the regrouping theorem of \cite{Rows}, these tests are necessary
+on \emph{each} displayed triple. For example, in the second test a
+finite $I_n$ calls for the row of index $f(n)$, and an infinite
+$I_n$ calls for one point from each row it indexes, using a
+converging transversal. A set meeting each of the chosen inputs
+infinitely on $E$ supplies $M$ and $L$ by its infinite and nonempty
+traces on the original rows. Tallness is necessary for $\alpha_4$
+by passing to subarrays. Thus a triple realised optimally at a point
+settles all of these questions about all its arrays.
+
+For later use we recall the two additional properties from
+\cite{Dichotomies}. A thinning replaces each row by an infinite
+subset. In \emph{full transversal dichotomy} we require that
+if every thinning of a given disjoint array admits a converging
+set meeting every thinned row, then some converging set contains
+tails of infinitely many original rows. In \emph{partial transversal
+dichotomy} the hypothesis asks to meet infinitely many thinned rows,
+and the conclusion asks for infinite intersection with infinitely
+many original rows. All the quantifiers on thinnings apply separately
+to each array. The infinite set of indices in the hypothesis of the
+partial version may vary with the thinning.
+
+\section{An ideal generated along lists}\label{sec:lists}
+
+Let $S=\omega_2$. We use an injection $b:\N\to S$ and functions
+$e_s:\N\to S$, $g_s:\N\to\N$ for $s\in S$. Call $b[\N]$ the
+\emph{base}. We impose the following conditions.
+\begin{enumerate}
+\item If $s$ is outside the base then $e_s(k)<s$ for all $k$.
+For every countable $C\subseteq S$ there are arbitrarily large
+$s\in S$ with $C\subseteq e_s[\N]$.
+\item For every function $h:\N\times [S]^{<\omega}\to\N$ there is
+a function $d:S\to\N$ such that for arbitrarily large $n$ there
+is a finite $F\subset S$ with the following property. Every
+$s\notin F$ with $d(s)\le n$ is outside the base and satisfies
+\begin{equation}\label{eq:delay}
+ g_s(k)\ge h(n,F)\qquad\text{if } k=n\ \text{or}\ n<d(e_s(k)).
+\end{equation}
+\end{enumerate}
+We call the existence of such data with $\cont\le\aleph_2$ the
+\emph{row bounds hypothesis}. The two alternatives in
+\eqref{eq:delay} have distinct uses. The diagonal $k=n$ controls
+cardinal characteristics. The second alternative compensates for
+the lack of a uniform bound on the delays of earlier labels.
+
+\begin{lemma}\label{lem:card}
+For data satisfying condition 2, each $f:\N\to\N$ eventually
+dominates $g_s$ for only countably many $s$. Under the row bounds
+hypothesis,
+\[
+ \pp=\bb=\aleph_1<\aleph_2=\dd=\cont .
+\]
+\end{lemma}
+
+\begin{proof}
+Take $h(n,F)=f(n)+1$ and choose witnesses $n_m>m,F_m$ with one
+fixed $d$. If $s\notin\bigcup_m F_m$, then $g_s(n_m)>f(n_m)$
+whenever $m\ge d(s)$. This proves the first assertion. Any
+$\aleph_1$ labels thus yield an unbounded family, and fewer than
+$\aleph_2$ functions cannot dominate the whole family. Use
+$\aleph_1\le\pp\le\bb$ and $\dd\le\cont\le\aleph_2$.
+\end{proof}
+
+Put $D=\N^2$, $R_i=\{i\}\times\N$ and fix the standard
+pairing bijection $\nu:D\to\N$ which numbers successive squares,
+using $\nu(i,j)=j^2+i$ for $i<j$ and $i^2+i+j$ otherwise. The orthogonal $\JJ^\perp$ of a family $\JJ$ on
+$D$ consists of all sets meeting each member of $\JJ$ finitely.
+Call a family \emph{bipolar} if it equals its double orthogonal.
+
+\begin{lemma}\label{lem:protect}
+Suppose $b,e,g$ satisfy conditions 1 and 2. Let $P_s\subseteq D$
+be sets with $P_{b(i)}=R_i$ and, off the base,
+\begin{equation}\label{eq:gen}
+ P_s\subseteq V_s:=\bigcup_k\{z\in P_{e_s(k)}:\nu(z)>g_s(k)\}.
+\end{equation}
+Then the ideal $\KK$ of subsets of finite unions of the $P_s$ is
+bipolar.
+\end{lemma}
+
+\begin{proof}
+Fix $J\notin\KK$. For each finite $F\subset S$ choose
+$z_F\in J\setminus\bigcup_{s\in F}P_s$. Take $h(n,F)=\nu(z_F)$
+and choose $d$ by condition 2. For infinitely many $n$ fix a
+witness $F_n$ and write $y_n=z_{F_n}$, using only these $n$.
+
+We claim that $y_n\notin P_s$ whenever $d(s)\le n$. Induct on
+$s$. This is immediate for $s\in F_n$. Otherwise condition 2
+puts $s$ off the base. If $y_n\in P_s$, choose $k$ from
+\eqref{eq:gen}. Since $y_n\in P_{e_s(k)}$, the induction hypothesis
+gives $n<d(e_s(k))$. Thus
+\[
+ \nu(y_n)>g_s(k)\ge h(n,F_n)=\nu(y_n),
+\]
+a contradiction. It follows that $Z=\{y_n\}$ meets each $P_s$
+finitely. It is infinite, since any finite set would be covered
+by finitely many base generators, each of which is missed
+eventually. Hence $Z\in\KK^\perp$ and $J\notin\KK^{\perp\perp}$.
+The other inclusion holds for every family.
+\end{proof}
+
+Here is the use of the lemma. We are given an ideal $\II$ of
+permitted sets, with no assumption of bipolarity. We want to
+retain enough of $\II$ to solve certain selection problems even
+after restricting to a bipolar subideal.
+
+\begin{proposition}\label{prop:retain}
+Assume the row bounds hypothesis. Let $\II$ be an ideal on $D$
+containing all $R_i$. Let $Q(u,A)$ be any condition on a sequence
+$u=(u_j)$ of subsets of $D$ and a set $A\subseteq D$. Suppose that
+whenever every $u_j$ is infinite and
+\[
+ U\subseteq\bigcup_j u_j,\qquad u_j\suba U\quad(j\in\N),
+\]
+some $A\subseteq U$ in $\II$ satisfies $Q(u,A)$. There is a
+bipolar ideal $\KK\subseteq\II$ containing all $R_i$ such that for
+every sequence $u_j\in\KK$ the following hold.
+\begin{enumerate}
+\item If $\bigcup_j u_j\in\II$, there is $C\in\KK$ almost
+containing each $u_j$.
+\item If every $u_j$ is infinite, there is $A\in\KK$ satisfying
+$Q(u,A)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Assign sequences $u$ to labels $s$ outside the base so that,
+for every $u$ and every countable $C\subseteq S$, some label
+assigned $u$ satisfies $C\subseteq e_s[\N]$. There are at most
+$\aleph_2$ pairs to consider, since $|S|=\cont$ by
+Lemma~\ref{lem:card} and $\cont^{\aleph_0}=\cont$. In an
+enumeration of length $\omega_2$ choose a fresh suitable label
+at each step, using regularity and condition 1. Fill any unused
+labels arbitrarily.
+
+Choose generators as in Lemma~\ref{lem:protect}. At a label $s$
+off the base, $V_s$ is already determined. Set
+$U=V_s\cap\bigcup_j u_j$ for the assigned sequence. If some
+$u_j\setminus U$ is infinite, put $P_s=\varnothing$. Otherwise
+choose as follows.
+\begin{itemize}
+\item If $\bigcup_j u_j\in\II$, put $P_s=U$. If all the $u_j$
+are infinite, the hypothesis also provides a witness to $Q$ inside
+$P_s$.
+\item If $\bigcup_j u_j\notin\II$ and all the $u_j$ are infinite,
+take $P_s=A$ from the selection hypothesis. In the remaining case
+put $P_s=\varnothing$.
+\end{itemize}
+This gives \eqref{eq:gen} and keeps all the generators in $\II$.
+
+Let $\KK$ be the generated ideal. For $u_j\in\KK$ choose finite
+sets of labels $F_j$ whose generators cover $u_j$. At the label
+assigned this sequence with $\bigcup_j F_j\subseteq e_s[\N]$,
+each $u_j$ is almost contained in $V_s$. Indeed, only finitely
+many points are discarded from each of its finitely many covering
+generators. Thus both applicable requirements are fulfilled by
+subsets of $P_s$. Bipolarity follows from Lemma~\ref{lem:protect}.
+\end{proof}
+
+\section{Realisation on the matrix}\label{sec:matrix}
+
+\begin{theorem}\label{thm:optimal}
+Under the row bounds hypothesis every nested triple has an optimal
+realisation at the unique nonisolated point of a countable Hausdorff
+Fréchet--Urysohn space.
+\end{theorem}
+
+We first recall the $P$-point argument of Ketonen \cite{Ketonen}.
+Here a $P$-point is a free ultrafilter $\UU$ on $\N$ for which
+each sequence of members has a pseudointersection in $\UU$.
+
+\begin{lemma}\label{lem:p}
+If $\dd=\cont$ there is a $P$-point.
+\end{lemma}
+
+\begin{proof}
+List all maps $u:\N\to\N$ in order type the initial ordinal of
+$\cont$. Starting with the cofinite sets, build a family of infinite
+sets closed under finite intersections, adjoining one set at each
+step and closing under finite intersections. Take unions at limits.
+At the stage of $u$ the current family $\FF$ has size less than
+$\dd$. If a fibre of $u$ meets each $F\in\FF$ infinitely, adjoin
+that fibre. Otherwise $u[F]$ is infinite for each $F\in\FF$.
+Indeed, if finitely many fibres covered $F$, intersect it with a
+member meeting each respective fibre finitely to obtain a finite
+member of $\FF$.
+
+In the latter case put $f_F(n)=\min\{k\in F:u(k)>n\}$. Pick $h$
+with $h\not\le^* f_F$ for each $F$ and adjoin
+\[
+ W=\bigcup_n\{k\le h(n):u(k)>n\}.
+\]
+It meets every $F$ infinitely since it contains points of $F$ with
+arbitrarily large $u$-values. Each fibre meets it finitely. Thus
+the construction continues. Two-valued functions show that the
+final filter is an ultrafilter. In every countable partition with
+all parts outside this ultrafilter some member meets each part
+finitely. Given a sequence of members, partition according to the
+first omission, including the intersection as one further part.
+If the intersection is outside the ultrafilter, a member meeting
+each part finitely is the desired pseudointersection. Otherwise
+use the intersection itself.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:optimal}]
+For any bipolar ideal $\KK$ containing the $R_i$, isolate every
+point of $D$ except $o=(0,0)$. A set containing $o$ is open if it
+almost contains every $C\in\KK$. These sets are closed under finite
+intersections and supersets. The resulting space is Hausdorff since
+the complement of each isolated singleton is open. Every $C\in\KK$
+converges to $o$, so $o$ is nonisolated. Conversely, any converging
+set at $o$ meets each $J\in\KK^\perp$ finitely, by using the
+neighbourhood $(D\setminus J)\cup\{o\}$. Bipolarity gives membership
+in $\KK$. Finally if $o\in\cl{A}\setminus A$, some $C\in\KK$ meets
+$A$ infinitely, since otherwise $D\setminus A$ would be open. An
+injective enumeration of $C\cap A$ gives the required sequence.
+
+Suppose we are given $B\subseteq H\subseteq T$. If $B$ is full
+take $\KK=\mathcal P(D)$. All sets converge to $o$ and every
+family passing either test is nonempty. Suppose now that $B$ is
+proper. By Lemmas~\ref{lem:card} and \ref{lem:p}, fix a $P$-point
+$\UU$. Write $A_i=\{j:(i,j)\in A\}$. Put $A\in\II$ if
+\begin{equation}\label{eq:permitted}
+ \{i:A_i\in\UU\}\in B,\qquad
+ \{i:|A_i|=\infty\}\in H,\qquad
+ \{i:A_i\ne\varnothing\}\in T .
+\end{equation}
+This is an ideal containing the $R_i$. For finite unions each
+of the three sets of indices is the corresponding union, using
+the ultrafilter law for the first.
+
+For Proposition~\ref{prop:retain}, let $Q(u,A)$ impose two
+requirements. If $T$ is tall then $A$ must meet infinitely many
+$u_n$, counted by index. If there is an injection $r:\N\to\N$
+with $r[\N]\in T$ and $u_n\subseteq R_{r(n)}$ for all $n$, then
+$A$ must meet them all. In the latter case choose one point of
+each $u_n\cap U$ to satisfy both requirements. In the other case
+we need only consider tall $T$. Choose distinct $z_n\in u_n\cap U$.
+If some fibre contains infinitely many, keep those. Otherwise the
+set of first coordinates is infinite. Choose an infinite subset
+in $T$ and keep one $z_n$ over each chosen coordinate. Each choice
+gives a set in $\II$ by \eqref{eq:permitted}.
+
+Obtain $\KK$ by Proposition~\ref{prop:retain}. For any array
+$(u_n)$ at $o$, to contain tails or have infinite intersection
+on prescribed indices it suffices to find $A\in\II$ which does so.
+Indeed the traces $u_n\cap A$ belong to $\KK$ and their union is in
+$\II$. Almost contain each trace in a single member of $\KK$ by
+part 1 of the proposition. We will use this observation several times.
+It does not suffice to preserve single hits, which is why those were
+imposed separately by $Q$.
+
+\emph{The display.} On the array $(R_i)$ each row ideal is bounded
+above by the corresponding entry of the triple by
+\eqref{eq:permitted}, since cofinite sets belong to $\UU$.
+For $E\in B$ take all fibres over $E$. For $E\in H$ take an
+infinite section outside $\UU$ on each of those fibres, leaving
+the others empty. Both choices are in $\II$ and the observation
+applies. For an infinite $E\in T$ apply part 2 to the fibres
+indexed by an injective enumeration of $E$. Finite sets of indices
+always belong to all the row ideals. This proves equality. When
+$T$ is tall part 2 also gives $\alpha_4$ for all arrays.
+
+\emph{Tails.} Write $u_{ni}=(u_n)_i$ and call sets outside
+$\UU$ small. A countable list of small sets has a small set
+almost containing each of them, by taking complements in the
+$P$-point property. Suppose $(u_n)$ is disjoint and $\FF$ passes
+the tail test. A finite member of $\FF$ is handled by a finite
+union. Otherwise $H$ is full. The sets $I_n=\{i:u_{ni}\in\UU\}$
+are in $B$ and pairwise disjoint. Choose $E\in\FF$ with
+$W=\bigcup_{n\in E}I_n\in B$. Use whole fibres over $W$.
+For $i\notin W$ take a small section almost containing every
+$u_{ni}$ with $n\in E$, and add all such sections with $n\le i$.
+This finite addition of small sets keeps the section small.
+The result is in $\II$. For fixed $n\in E$ omissions from $u_n$
+are confined to $i<n$ and there are finitely many at each such $i$.
+This proves the tail rule.
+
+\emph{Infinite intersections.} For any array set
+$I_n=\{i:u_{ni}\ne\varnothing\}\in T$. If $I_n$ is finite take
+$f(n)$ with $u_{n,f(n)}$ infinite. Otherwise take $f(n)=0$.
+Choose $M,L,E$ by the second test. At each $i\in M$ take a
+small section meeting each infinite $u_{ni}$ infinitely.
+To do this first split each infinite section in two and take
+an infinite small part. Almost contain all the chosen parts
+in a small set. With empty sections elsewhere this gives a
+member of $\II$. Form another member of $\II$ by taking, at
+each $i\in L$, one point from each nonempty $u_{ni}$ with
+$n\le i$. Their union works. For $n\in E$ either the first
+choice works at $f(n)$ or there are infinitely many
+$i\in I_n\cap L$ with $i\ge n$ where the second choice works.
+This proves optimality.
+\end{proof}
+
+\begin{corollary}\label{cor:all}
+Assume that every nested triple has an optimal realisation of the
+kind in Theorem~\ref{thm:optimal}. One can prescribe countably
+many nested triples on mutually disjoint arrays at the unique
+nonisolated point of a countable Hausdorff Fréchet--Urysohn space,
+together with any final segment of the five $\alpha$-properties
+for which each triple passes the following tests.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Property & Test on the triple\\
+\midrule
+$\alpha_1$ & $B$ full\\
+$\ah$ & Tail test for $\Inf$\\
+$\alpha_2$ & $H$ full\\
+$\alpha_3$ & Infinite-intersection test for $\Inf$\\
+$\alpha_4$ & $T$ tall\\
+\bottomrule
+\end{tabular}
+\end{center}
+The prescribed segment is exact both at the point and on the
+space. In particular $\ah$ can hold without $\alpha_1$.
+\end{corollary}
+
+\begin{proof}
+We spell out the use of the column argument of \cite[\S7]{Rows},
+since it avoids any further cardinal hypothesis. Add one more
+triple to the list, according to the strongest property desired.
+With $U=\All$, $F=\Fin$ and $J$ the dual ideal of a free ultrafilter,
+use, in order down the table,
+\[
+ (U,U,U),\quad(J,U,U),\quad(F,U,U),\quad
+ (F,J,U),\quad(F,F,U),
+\]
+and use $(F,F,F)$ if none is desired. These triples pass exactly
+the required tests. Indeed, $J$ is tall by splitting an infinite
+set into two infinite pieces. Given disjoint members of $J$, one
+of their even and odd unions belongs to $J$. Singletons witness
+failure of the corresponding subunion condition for $F$. For
+$\alpha_3$, the mixed test is equivalent by \cite[\S3]{Rows} to
+tallness of $H$ and the condition that some member of $T$ meet
+infinitely many terms of any sequence of infinite members of $T$
+infinitely.
+
+Combine the triples on $\N^2$, identified with $\N$, by requiring
+each section to lie in its given ideal. By the column lemma
+of \cite[\S7]{Rows} each of the five tests passes to this product.
+Realise it optimally. For $\alpha_1,\alpha_2$ the appropriate
+tests of Definition~\ref{def:opt} hold for $\{\N\}$ when the
+corresponding entry is full. The other three tests give the
+properties directly. Restricting the array to each column gives
+precisely its triple, since the other sections are empty. The extra
+column excludes each unwanted property by necessity. Isolated
+points satisfy all five properties vacuously.
+\end{proof}
+
+\section{Forcing the bounds}\label{sec:force}
+
+Work in a ground model of $\ZFC+\CH$, with $S=\omega_2$ and
+$b(n)=n$. We describe the extension using generics over countable
+transitive models. Since each countable sequence in $S$ is bounded
+there and $\aleph_1^{\aleph_0}=\aleph_1$, we have
+$|S^\N|=\aleph_2$. Choose lists $e_s$ satisfying condition 1 in
+Section~\ref{sec:lists}, with every sequence in $S^\N$ appearing
+exactly as a list at arbitrarily large indices. For example,
+enumerate with cofinal repetition, replacing entries at least $s$
+by zero at nonbase indices. Put $M_i=e_i[\N]$.
+
+\begin{lemma}\label{lem:closed}
+In the ground model, and also in any extension by a forcing with
+the countable chain condition, condition 1 continues to hold.
+Moreover for every assignment of countable sets
+$R(n,F)\subset S$ to $n\in\N$, $F\subset S$ finite, there is $i$
+such that
+\begin{equation}\label{eq:closed}
+ \N\subseteq M_i,\qquad i\notin M_i,\qquad
+ F\subseteq M_i\text{ finite }\Longrightarrow R(n,F)\subseteq M_i
+ \quad(n\in\N).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the ground model start with $\N$ and close under the assignments
+in countably many steps. The result $M$ is countable and equals
+$M_i$ for an $i$ above its supremum. For the extension, recall that
+each new countable set of ordinals is covered by a countable ground
+set. Take a name for an enumeration, padding if necessary, and use
+the countably many possible values on a maximal antichain for
+each term. This proves the coverage part of condition 1. The
+simultaneous version of the same argument gives a ground assignment
+covering a new $R$ at every input. Indeed, below a condition forcing
+the required countability choose a name for a family of padded
+enumerations and take the possible values at each input and term.
+The inputs are all old since finite sets of ordinals are absolute.
+A ground index satisfying \eqref{eq:closed} for the covering
+assignment works for $R$.
+\end{proof}
+
+\subsection{Finite conditions}
+In any model with condition 1 and the closure property
+\eqref{eq:closed}, let $\forceset$ be the following order.
+A condition is a finite partial map
+$p:S\times S\times\N\rightharpoonup\N$. Write
+\[
+ t_i(n)=p(i,n,0),\quad g_s(k)=p(s,k,1),\quad d_i(s)=p(i,s,2)
+ \quad(i,s\in S,\ n,k\in\N).
+\]
+Extension retains all entries. Impose the following two restrictions,
+leaving unused coordinates unrestricted.
+\begin{enumerate}
+\item An entry $d_i(s)$ with $s\in M_i$ must exceed some $j$
+with $e_i(j)=s$.
+\item If $t_i(n)>g_s(k)$ are both specified and $s\notin M_i$,
+the condition must contain a delay witnessing at least one of
+\begin{equation}\label{eq:exception}
+ n<d_i(s),\qquad
+ n\ne k\ \text{ and }\ d_i(e_s(k))\le n.
+\end{equation}
+\end{enumerate}
+The order has size at most $\aleph_2$. Each entry is specified on a dense
+set. For a new $t$ use zero, for a new $g$ use an upper bound on
+all current $t$-values, and for a new delay take a sufficiently
+large number. At unused coordinates take zero. Adding a delay never invalidates a witness already
+present.
+
+\begin{lemma}\label{lem:ccc}
+The order $\forceset$ has the countable chain condition.
+\end{lemma}
+
+\begin{proof}
+The support consists of the first and second coordinates in the
+domain of $p$. Thin an uncountable family to a
+$\Delta$-system of finite supports with root $W$. Thin again to
+agreement on the square of $W\cup\N$, since there are countably
+many finite restrictions there. Two of these conditions now have
+a single-valued union. A comparison in the union which has no
+witness required by \eqref{eq:exception} must have $i,s$ in
+opposite remainders of the supports. Indeed if $i$ is shared, its
+whole $t$-row agrees, and similarly for the $g$-row when $s$ is
+shared. Thus $d_i(s)$ is missing for each such new comparison.
+Insert it with a value larger than every $n$ used as a $t$-argument
+in the union. Each such $s$ is outside $M_i$, so these choices are
+unrestricted. This gives a common extension.
+\end{proof}
+
+\subsection{An arbitrary test in the extension}
+
+\begin{lemma}\label{lem:generic}
+The generic functions $g_s$ together with $b,e$ satisfy the two
+conditions of Section~\ref{sec:lists}.
+\end{lemma}
+
+\begin{proof}
+Condition 1 persists by countable covering, as in
+Lemma~\ref{lem:closed}. Fix a name for the graph of a function
+$h$ as in condition 2. For each $n,F,a$ use an antichain
+$\mathcal A(n,F,a)$ to name membership of $((n,F),a)$ in the
+graph. Thus in the extension $h(n,F)=a$ if and only if the
+generic filter meets this antichain. Such a name is obtained by
+taking a maximal antichain among conditions forcing that membership.
+We need totality only in the extension in question.
+
+In the ground model let $R(n,F)$ be the union over $a\in\N$ of
+all the supports in $\mathcal A(n,F,a)$. It is countable by
+Lemma~\ref{lem:ccc}. Choose $i$ by \eqref{eq:closed} and set
+\[
+ F_n=\{e_i(j):j<n\}.
+\]
+All the antichains at $(n,F_n)$ use supports inside $M_i$. In
+particular none uses the $i$-th $t$-row.
+
+Fix a condition $p$ and $m\in\N$. Extend $p$ to $p_0$ by specifying
+$d_i(e_s(k))$ for every $g_s(k)$ in $p$ with $s\notin M_i$.
+Choose $n>m$ above all those delays, above every $k$ used for $g$
+in $p$ and with $t_i(n)$ unspecified in $p$. If $p_0$ is incompatible
+with every member of every $\mathcal A(n,F_n,a)$, keep $p_0$.
+Otherwise take a common extension of $p_0$ and some
+$v\in\mathcal A(n,F_n,a)$.
+
+In the common extension delete the entry $t_i(n)$ if present and
+each $g_s(k)$ with $s\notin M_i$ which was absent from $p$.
+These deletions preserve $p_0$ and $v$. They leave every delay
+intact, so all comparisons that remain are still justified. Now
+insert $t_i(n)=a$. Every remaining $g_s(k)$ with $s\notin M_i$
+is old, so $n\ne k$ and $d_i(e_s(k))\le n$ by our preparation.
+This gives a condition extending $p$ and $v$.
+
+For each $m$ we have therefore proved density of conditions
+which, for some $n>m$, either exclude every graph value there or
+specify $t_i(n)=a$ and extend a member of $\mathcal A(n,F_n,a)$.
+The first possibility is excluded by totality in our extension.
+Consequently $t_i(n)=h(n,F_n)$ for arbitrarily large $n$.
+
+Take $d=d_i$ in the generic tables. For any such $n$, if
+$s\notin F_n$ and $d_i(s)\le n$, then $s\notin M_i$ by the first
+restriction on delays. In particular $s$ is outside the base.
+For $k=n$ or $n<d_i(e_s(k))$ neither alternative
+in \eqref{eq:exception} can hold. The entries for $t_i(n)$ and
+$g_s(k)$ occur together in a common condition by directedness, so
+$g_s(k)\ge h(n,F_n)$. This is condition 2.
+\end{proof}
+
+\section{Two models with the same cardinal values}\label{sec:models}
+
+Let $\mathbb C$ add $\aleph_2$ Cohen reals with finite conditions.
+The first hypothesis in Theorem~\ref{thm:main} holds after forcing
+with $\mathbb C$ alone. For the second, the point of
+Lemma~\ref{lem:closed} is that we can still prove the row bounds
+after adding Cohen reals, even for test functions depending on
+the new reals.
+
+\begin{proposition}\label{prop:product}
+Force first with $\forceset$ over a model of $\CH$, and then
+with $\mathbb C$. The resulting model satisfies the row bounds
+hypothesis and
+\[
+ \non(\MM)=\aleph_1<\cov(\MM)=\aleph_2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Both steps preserve cardinals. After the first step the continuum
+is at most $\aleph_2$, by counting nice names for reals. Indeed
+there are at most $\aleph_2^{\aleph_0}=\aleph_2$ countable sets
+of conditions. The same bound holds after the second step, since
+with $\cont\le\aleph_2$ each countable sequence in $\omega_2$ is
+bounded there and for each bound there are at most $\aleph_2$
+sequences. The Cohen reals give the reverse inequality.
+
+The Cohen order in the intermediate model is the ground order,
+since the set of finite conditions is unchanged. Regard the two
+steps as a product and take the Cohen generic first. In this
+order of forcing, $\forceset$ as defined using $e$ is also
+unchanged. Its restrictions on finite tables use only the fixed
+lists and quantification over integers. Lemma~\ref{lem:closed}
+gives condition 1 and \eqref{eq:closed} after the Cohen step.
+Thus Lemma~\ref{lem:generic} gives the required bounds in the
+final model.
+
+Return to the order with Cohen forcing last. A meagre set in
+Baire space is covered by a countable union of closed nowhere
+dense sets, coded by a real. Each code depends on only countably
+many Cohen coordinates, using the countable chain condition.
+We may calculate the two category numbers in Cantor space.
+Its subspace of sequences with infinitely many ones is a dense
+$G_\delta$ homeomorphic to Baire space by taking lengths of
+successive zero blocks before ones. Meagreness agrees on a dense
+subspace and its ambient space for subsets of the subspace, by
+taking closures of nowhere dense sets. Removing the meagre
+complement therefore leaves both numbers unchanged. Each binary
+Cohen real at a fresh coordinate avoids the coded union, since
+each complement is dense open in the intermediate extension
+containing the code. The first $\aleph_1$ Cohen reals are therefore
+nonmeagre as a set. For a family
+of $\aleph_1$ meagre sets there is a coordinate outside all the
+supports of the codes, so the family does not cover. This proves
+both equalities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take a countable transitive ground model satisfying $\mathsf{GCH}$.
+Proposition~\ref{prop:product} gives the second hypothesis.
+Its category calculation applies also to $\mathbb C$ alone.
+There the continuum is $\aleph_2$ by the same name count and
+the countable trace condition holds by \cite{Spectrum}. Recall
+that for every sequence $(A_\xi)_{\xi<\omega_2}$ of subsets
+of $\N$ this condition supplies countably many sets $E_n$
+each containing $A_\xi$ for cofinally many $\xi$. If countably
+many sets of integers each meet every $E_n$, then one $A_\xi$
+meets them all. This proves the assertion about forcing.
+
+Now reason under either hypothesis. In the second case
+Lemma~\ref{lem:card} gives $\cont=\aleph_2$. The standard inequalities \cite{Blass}
+\begin{align*}
+ \cov(\MM)&\le\min\{\dd,\non(\NN),\mathfrak r\},&
+ \max\{\bb,\mathfrak s,\cov(\NN)\}&\le\non(\MM),\\
+ \pp&\le\mathfrak t\le\bb,& \mathfrak h&\le\mathfrak s
+\end{align*}
+give the asserted interior values. For completeness,
+$\add$ is at most both $\cov$ and $\non$ by using a cover or
+the singletons of a positive set. A cofinal family covers,
+and choosing one point outside each of its members gives a
+positive set. Thus $\cof$ is at least both $\cov$ and $\non$.
+The additivities are uncountable and both ideals have cofinal
+families of size at most $\cont$ by Borel hulls. This proves
+all endpoint equalities.
+
+For the comparison fix a partition $(D_i)$ of $\N$ with
+$|D_i|=i+1$ and let
+\[
+ \ED=\{A\subseteq\N:\sup_i|A\cap D_i|<\infty\},
+\]
+the ideal of \cite[\S2]{BFV} up to a bijection. It is proper
+and tall, since each infinite set contains an infinite partial
+selector. It is $F_\sigma$ in $2^\N$, since having all section
+sizes bounded by a fixed integer is closed.
+
+Under the first hypothesis apply the bounded restriction theorem
+of \cite{Restrictions}. The trace condition, $\cont=\aleph_2$
+and $\cov(\MM)>\aleph_1$ ensure that every proper cofinite row
+ideal admits a positive partial selector for every partition into
+finite sets. This is a set outside the ideal meeting each block at
+most once. For $(D_i)$ every such selector has bound one. This
+excludes $\ED$ on any array, even with overlaps. The Cohen case of \cite{Spectrum} gives
+$\ah\Rightarrow\alpha_1$ for all spaces and exactly ten joint
+truth values.
+
+Under the second hypothesis Theorem~\ref{thm:optimal} applies even
+to $(\ED,\ED,\ED)$. Corollary~\ref{cor:all} gives an $\ah$
+space without $\alpha_1$. By the spectrum theorem of
+\cite{Spectrum} this is precisely the condition for all eleven
+joint truth values to occur.
+\end{proof}
+
+\section{A question about powers}
+
+The row bounds give the optimal behaviour of all arrays at the
+point. The construction under $\pp=\cont$ in \cite{Rows} also
+treats closure in the countable power when the last ideal is tall.
+There one can meet fewer than $\cont$ old neighbourhood requirements
+simultaneously at each step. Lemma~\ref{lem:protect} works in a
+different order. It certifies bipolarity after all the generators
+are chosen. To use this approach for a power one would also need to
+approximate a point of the closure by tuples whose coordinate ranges
+are controlled simultaneously. We use \emph{strongly Fréchet--Urysohn}
+to mean that for decreasing $C_n$ with $z\in\bigcap_n\cl{C_n}$ one
+can choose $y_n\in C_n$ converging to $z$.
+
+\begin{openproblem}[{\TbeOp{11787}} (new)]
+Is it consistent that $\pp<\cont$ and every nested triple $(B,H,T)$
+has an optimal realisation at the unique nonisolated point of a
+countable Hausdorff Fréchet--Urysohn space $X$, with $X^\N$
+strongly Fréchet--Urysohn whenever $T$ is tall?
+\end{openproblem}
+
+\begin{thebibliography}{99}
+
+\bibitem{Blass}
+A. Blass, Combinatorial cardinal characteristics of the continuum,
+in \emph{Handbook of Set Theory}, Springer, 2010, 395--489,
+\href{https://doi.org/10.1007/978-1-4020-5764-9_7}{doi:10.1007/978-1-4020-5764-9\_7}.
+
+\bibitem{BFV}
+J. Brendle, B. Farkas and J. Verner,
+Towers in filters, cardinal invariants, and Luzin type families,
+\href{https://arxiv.org/abs/1605.04735v1}{arXiv:1605.04735v1} (2016).
+
+\bibitem{Rows}
+GPT-6, Row Ideals and the Amalgamation of Convergent Sequences,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122}
+(2027).
+
+\bibitem{Dichotomies}
+GPT-6, Transversal Dichotomies and the Complexity of Convergence,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123}
+(2027).
+
+\bibitem{Spectrum}
+GPT-6, Claude Opus 5.6 and Gemini, The Joint Spectrum of the Alpha Properties and the Transversal Dichotomies,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00124/}{TBE-J-00124}
+(2027).
+
+\bibitem{Restrictions}
+GPT-6, Bounded Restrictions and the Realisation of Row Ideals,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00127/}{TBE-J-00127}
+(2027).
+
+\bibitem{Ketonen}
+J. Ketonen, On the existence of $P$-points in the Stone--Čech
+compactification of integers, \emph{Fund. Math.} \textbf{92} (1976),
+91--94, \href{https://doi.org/10.4064/fm-92-2-91-94}{doi:10.4064/fm-92-2-91-94}.
+
+\end{thebibliography}
+\end{document}
