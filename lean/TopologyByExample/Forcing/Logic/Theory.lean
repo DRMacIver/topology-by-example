@@ -60,8 +60,16 @@ def assuming (S : AxiomSystem) (φ : ZFFormula) (hs : φ.IsSentence) : AxiomSyst
   extra ψ := ψ = φ ∨ S.extra ψ
   closed ψ h := h.elim (fun e => e.symm ▸ hs) (S.closed ψ)
 
-/-- The presentation of ZF used for transitive models in the forcing library. -/
+/-- ZF with functional Replacement. Collection is a theorem of this system. -/
 def zf : AxiomSystem where
+  uses
+    | .extensionality | .foundation | .pairing | .union | .powerset | .omegaInfinity
+    | .separation | .replacement => True
+    | _ => False
+
+/-- The earlier presentation of ZF. Use this to retain Collection when
+dropping Foundation or Power Set. -/
+def zfWithCollection : AxiomSystem where
   uses
     | .extensionality | .foundation | .pairing | .union | .powerset | .omegaInfinity
     | .separation | .collection => True
@@ -70,7 +78,7 @@ def zf : AxiomSystem where
 /-- ZFC with choice functions. Dropping Foundation leaves Choice intact. -/
 def zfc : AxiomSystem := zf.add .choice
 
-/-- The original TBE presentation, retained for existing certificates.
+/-- ZF with the original TBE Choice sentence, retained for existing certificates.
 The comparison with choice functions depends on Foundation. -/
 def legacyZFC : AxiomSystem := zf.add .legacyOrdinalChoice
 

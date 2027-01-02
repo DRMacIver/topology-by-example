@@ -62,7 +62,7 @@ theorem Agrees.withCollection {N : MembershipModel.{u}} (h : N.Agrees M)
 
 theorem models_legacyZFC_drop_foundation :
     M.Models (legacyZFC.drop .foundation).theory ↔
-      M.Models withCollection.theory ∧ M.Holds zfcChoice := by
+      M.Models zfWithoutFoundation.theory ∧ M.Holds zfcChoice := by
   rw [← models_drop_foundation]
   constructor
   · intro h
@@ -97,7 +97,8 @@ theorem Models.atomCopy (h : M.Models zf.theory) :
   have hn := nonregular hw
   have a := hn.sameProfile
   have c := copies (M := M)
-  exact ⟨_, models_legacyZFC_drop_foundation.mpr ⟨a.axioms.withCollection h.reduct, c.legacy⟩,
+  have hr := (M.models_add _ _).mp h.reduct
+  exact ⟨_, models_legacyZFC_drop_foundation.mpr ⟨a.axioms.withoutFoundation hr.1, c.legacy⟩,
     hn.no_foundation, c, a, (fun e => e), fun _ k => k.transfer hn⟩
 
 end TopologyByExample.Forcing.MembershipModel

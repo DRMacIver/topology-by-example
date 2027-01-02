@@ -62,6 +62,19 @@ its additional sentences. These requirements are lower bounds. In
 particular `S.drop .choice` leaves the truth of Choice open. To require
 failure of choice functions, use `S.assuming choiceFunctions.not rfl`.
 
+`AxiomSystem.zf` uses functional Replacement. The earlier presentation,
+`zfWithCollection`, uses Collection. Over full ZF, `zf_equivalence.2.replay`
+turns a proof from the Collection presentation into a proof from Replacement.
+Use `zf_equivalence.1.replay` for the reverse direction. Both maps extend
+to ZFC by applying `.add .choice` before `.replay`.
+
+The distinction matters when dropping axioms. The proof of Collection
+uses Foundation to show every set belongs to some stage of the cumulative
+hierarchy and Power Set to construct the stages. With Foundation omitted,
+`zf.drop .foundation` is equivalent to `zfWithoutFoundation`, while
+`zfWithCollection.drop .foundation` is equivalent to `withCollection`.
+The `regularity` family continues to assume Collection on both sides.
+
 Use `.choice` for choice functions. A strict ordinal in this library is
 internally well-ordered by membership. `M.OrdinalChoice` says that every set
 is an image of such an ordinal. `OrdinalChoice.equivalence` proves its
@@ -201,10 +214,9 @@ rules out a positive answer at every strengthening. Simply failing to
 force a positive answer at the starting condition is insufficient.
 
 `h.named` selects assumptions that literally occur in a forced theory.
-`h.from_zf` also uses the proofs of inductive Infinity and functional
-Replacement from the ZF presentation used in TBE. A proof of F's failure
-can use `F.forcing.find` with a given Hartogs ordinal. Constructing that
-ordinal in `F.forcing.witness` uses Replacement.
+`h.from_zf` also derives inductive Infinity and Collection from ZF.
+A proof of F's failure can use `F.forcing.find` with a given Hartogs ordinal.
+Constructing that ordinal in `F.forcing.witness` uses Replacement.
 
 ## Using several answers at once
 
@@ -252,6 +264,7 @@ All paths below are module names under `TopologyByExample.Forcing.Logic`.
 | `Compile`, `DefinitionTests` | `derive_membership` for declarations, `set_definable` for local proofs |
 | `FiniteInduction`, `Recursion` | induction on internal finite sets and recursion into a fixed set |
 | `Restrictions`, `OrdinalRecursion` | `M.restrictTo f i`, `ho.recursionIn` with a fixed target, `ho.recursion` with Replacement |
+| `CumulativeStages`, `StageRanks` | `Ordinal.stage`, `ranked`, `profile_collection_iff_replacement` |
 | `Hartogs`, `ChoicePresentations` | `exists_hartogs`, `ordinalChoice_iff`, `legacy_iff` |
 | `CubeLaws` | `CubeSplitting.proof`, `CountableCubes.proof` |
 | `CantorChoice` | `CantorTight.equivalence`, `CantorFrechet.equivalence` |

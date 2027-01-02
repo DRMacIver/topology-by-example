@@ -14,7 +14,7 @@ public import TopologyByExample.Forcing.Logic.SentenceRules
 
 Literal inclusion of axioms is often too strong. For example, the
 presentation of ZF used in the forcing library derives the inductive
-Infinity axiom and functional Replacement from different sentences.
+Infinity axiom and Collection from different sentences.
 These results also replay proofs after adjoining a choice principle.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
@@ -84,13 +84,32 @@ theorem needs_of_countermodel {M : MembershipModel.{u}}
   · exact .inl ⟨b, hb.resolve_left hne, hφ⟩
   · exact .inr hφ
 
+/-- Replay proofs between full ZF with Collection and full ZF with Replacement. -/
+theorem zf_equivalence : zfWithCollection.Implies zf ∧ zf.Implies zfWithCollection :=
+  ⟨implies_of_models fun _ => MembershipModel.models_zfWithCollection.mp,
+    implies_of_models fun _ => MembershipModel.models_zfWithCollection.mpr⟩
+
+/-- With Foundation omitted, the new default agrees with the Replacement fragment. -/
+theorem drop_foundation_equivalence :
+    (zf.drop .foundation).Implies zfWithoutFoundation ∧
+      zfWithoutFoundation.Implies (zf.drop .foundation) :=
+  ⟨implies_of_models fun _ => MembershipModel.models_drop_foundation.mp,
+    implies_of_models fun _ => MembershipModel.models_drop_foundation.mpr⟩
+
+/-- Dropping Foundation from the Collection presentation preserves Collection. -/
+theorem drop_foundation_withCollection_equivalence :
+    (zfWithCollection.drop .foundation).Implies withCollection ∧
+      withCollection.Implies (zfWithCollection.drop .foundation) :=
+  ⟨implies_of_models fun _ => MembershipModel.models_drop_foundation_withCollection.mp,
+    implies_of_models fun _ => MembershipModel.models_drop_foundation_withCollection.mpr⟩
+
 theorem drop_foundation_implies_withCollection :
-    (zf.drop .foundation).Implies withCollection :=
-  implies_of_models fun _ => MembershipModel.models_drop_foundation.mp
+    (zfWithCollection.drop .foundation).Implies withCollection :=
+  drop_foundation_withCollection_equivalence.1
 
 theorem withCollection_implies_drop_foundation :
     withCollection.Implies (zf.drop .foundation) :=
-  implies_of_models fun _ => MembershipModel.models_drop_foundation.mpr
+  (zfWithoutFoundation.add_extends .collection).implies.trans drop_foundation_equivalence.2
 
 theorem regularity_true_implies_zf : (regularity true).Implies zf := by
   apply implies_of_models
