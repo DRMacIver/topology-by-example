@@ -186,7 +186,8 @@ form for models of ZFC, expressed by a closed sentence. The following directorie
 
 * perfect normality of compacta and L-spaces (L, N, K): `OstaszewskiFull`, `OstaszewskiModels`,
   `OstaszewskiTrees`, `GradedFull`, `HitSystems`, `SplittingCompacta`, `RandomSplitting`,
-  `SubOstaszewski`, `CompactLSpaces`, `GenericLSpace`, `LindelofCones`, `CoveredNodes`,
+  `SubOstaszewski`, `CompactLSpaces`, `ForestSystems`, `GenericLSpace`, `LindelofCones`,
+  `CoveredNodes`,
   `CountableTightness`, `PointFamilies`, `FreePoints`, `FilterLaver`;
 * tightness and sequential compactness (A, B, J): `FarRelationRows`, `JointFar`, `CompactPoints`,
   `SequentialModels`, `SymmetricSystems`, `TightnessKept`, `TightnessModels`, `UnseparatedSteps`,

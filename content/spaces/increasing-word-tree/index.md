@@ -25,7 +25,9 @@ taking finite intersections.
 ## Description
 
 This [countable](countable.md) tree has
-[property $\alpha_3$](alpha-3.md) and [fails $\alpha_2$](alpha-2.md).
+[property $\alpha_3$](alpha-3.md) and
+[the full transversal dichotomy](full-transversal-dichotomy.md).
+It [fails $\alpha_2$](alpha-2.md).
 The immediate successors of each word form a set converging to $r$,
 yet any set meeting all these sets of successors contains infinitely
 many words on a single branch.

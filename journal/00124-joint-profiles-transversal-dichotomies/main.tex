@@ -1,0 +1,1222 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\input{preamble.tex}
+
+\newcommand{\Fd}{\mathsf F}
+\newcommand{\Pd}{\mathsf P}
+\newcommand{\ah}{\alpha_{1.5}}
+\newcommand{\suba}{\subseteq^*}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\covM}{\operatorname{cov}(\mathcal M)}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\AAa}{\mathcal A}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\MM}{\mathcal D}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\TT}{\mathcal T}
+
+\title[The Joint Spectrum of Seven Selection Properties]{The Joint Spectrum of the Alpha Properties\\and the Transversal Dichotomies}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with earlier proofs by Claude Opus 5.6 and Gemini}}
+\date{1 January 2027}
+
+\begin{document}
+\begin{abstract}
+We classify the possible joint truth values of the five
+$\alpha$-properties of convergent sequences and two conditions on
+thinning an array, the full and partial transversal dichotomies.
+Nine of the eleven candidates occur in ZFC. Exactly nine, ten and
+eleven occur in the Laver model, the extension by $\aleph_2$ Cohen
+reals over a model of GCH, and under the continuum hypothesis,
+respectively. In the middle case every $\alpha_{1.5}$ space is
+$\alpha_1$, although some countable $\alpha_2$ space fails
+$\alpha_{1.5}$. The proof uses a countable family of traces of a
+sequence of subsets of the integers. The unconditional examples
+include a maximal almost disjoint family with a thinning property
+for sequences of subsets of distinct members. Every realisable
+profile has a countable Hausdorff Fr\'echet--Urysohn representative
+with just one nonisolated point.
+\end{abstract}
+\JournalMasthead{TBE-J-00124}{1.0.0}{2027-01-01}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI), using the graph construction of
+Claude Opus 5.6 and the Cohen cardinal calculations of Gemini (AI).
+The accompanying formalisation is in Lean~4.
+David R.\ MacIver directed the research and had no involvement
+in authoring this paper. See \url{https://topologybyexample.com/journal/00124/}.
+CC BY 4.0.}
+
+\section{Introduction}
+
+A space may allow one to amalgamate convergent sequences by
+retaining an infinite part of each, yet fail to allow the retention
+of a tail of each. These are the properties $\alpha_2$ and $\alpha_1$
+of Arhangel'ski\u{\i} \cite{Arh}. Dow \cite{Dow} showed that the
+distinction disappears in the Laver model. There is a third option
+due to Nyikos \cite{Nyikos}, between the first two. It asks for
+tails of infinitely many of the sequences, provided the inputs are
+disjoint. We show that in the Cohen model this option, $\ah$,
+coincides with $\alpha_1$ while $\alpha_2$ is strictly weaker.
+For topological groups, Tsaban and Zdomskyy
+\cite[\S1, Theorem~1.2]{TZ} prove $\ah\Rightarrow\alpha_1$
+in ZFC. They also report Shakhmatov's example in the Cohen reals
+model of a Fr\'echet--Urysohn group with $\alpha_2$ but without
+$\ah$. Our implication in the Cohen model applies to all spaces.
+
+This separation settles one part of a joint classification. In
+\cite{Dichotomies} two transversal dichotomies were introduced to
+distinguish between what one can select after \emph{every} thinning
+and what one can keep in the \emph{original} array. They account
+for two of the four steps in the chain
+\begin{equation}\label{eq:chain}
+  \alpha_1\ \Longrightarrow\ \ah\ \Longrightarrow\ \alpha_2\
+      \Longrightarrow\ \alpha_3\ \Longrightarrow\ \alpha_4 .
+\end{equation}
+Here we ask how freely these two dichotomies can vary once the
+strongest true $\alpha$-property is given. The main difficulty on
+the ZFC side is to keep the full dichotomy when only $\alpha_4$
+holds. We construct a maximal almost disjoint family in which one
+can thin any sequence of infinite subsets of distinct members so
+that every finite union of members misses an entire thinned set.
+The construction uses splitting codes as in Guzm\'an Gonz\'alez
+\cite{Guzman} and a restriction argument of van Douwen \cite{vD}.
+
+\subsection{Definitions}
+Write $\N=\{0,1,\ldots\}$ and $A\suba B$ if $A\setminus B$ is
+finite. In an arbitrary space put $A\to x$ if $A\suba U$ for every
+neighbourhood $U$ of $x$. In particular every finite set converges,
+and sets converging to $x$ are closed under taking subsets and
+finite unions.
+
+An \emph{array} at $x$ consists of pairwise disjoint countably
+infinite sets $S_n\to x$, $n\in\N$. We call its members rows. The
+following are the requirements on a single $A\to x$ for each such
+array, following the disjoint convention of \cite{TZ}.
+\begin{center}
+\begin{tabular}{cl}
+$\alpha_1$ & $S_n\suba A$ for every $n$\\
+$\ah$ & $S_n\suba A$ for infinitely many $n$\\
+$\alpha_2$ & $S_n\cap A$ is infinite for every $n$\\
+$\alpha_3$ & $S_n\cap A$ is infinite for infinitely many $n$\\
+$\alpha_4$ & $S_n\cap A$ is nonempty for infinitely many $n$
+\end{tabular}
+\end{center}
+
+We may always restrict the witness to the union of the rows.
+For the last three properties we may start with overlapping
+rows, since they admit pairwise disjoint infinite subsets. Visit
+each row infinitely often and take a fresh point at each visit.
+For $\alpha_1$ disjointise by deleting earlier rows from each row.
+Apply the property to the infinite remainders, if there are
+infinitely many, and otherwise take their finite union. Each
+original row is covered by finitely many remainders. For $\ah$ the
+disjointness convention matters. Allowing overlaps would give
+$\alpha_1$ by applying the rule to $\bigcup_{i\le n}S_i$ for
+$n\in\N$, as observed in \cite[\S1]{TZ}.
+To see the second implication in
+\eqref{eq:chain}, partition each $S_i$ into infinite pieces
+$S_{ij}$ for $j\ge i$ and apply $\ah$ to the disjoint rows
+$\bigcup_{i\le j}S_{ij}$ indexed by $j$. The other implications
+are immediate.
+
+A \emph{thinning} replaces each $S_n$ by an infinite subset $T_n$.
+A full transversal of the thinning chooses one point of each $T_n$.
+An infinite partial transversal does this on an infinite set of
+indices. We ask that the chosen set converge to $x$. Equivalently
+we ask for a set converging to $x$ and meeting the indicated rows.
+\begin{itemize}
+\item The \emph{full transversal dichotomy} $\Fd$ says that if
+every thinning admits a converging full transversal, some $A\to x$
+almost contains infinitely many original rows.
+\item The \emph{partial transversal dichotomy} $\Pd$ says that if
+every thinning admits a converging infinite partial transversal,
+some $A\to x$ meets infinitely many original rows in infinite sets.
+The domain of the transversal may depend on the thinning.
+\end{itemize}
+As with the five properties, each implication must hold for every
+array at $x$. A space has a property if every point has it.
+Applying $\alpha_2$ or $\alpha_4$ to each thinning gives the
+corresponding transversal. Thus, locally and globally,
+\begin{equation}\label{eq:factors}
+ \ah\ \Longleftrightarrow\ \alpha_2\land\Fd,\qquad
+ \alpha_3\ \Longleftrightarrow\ \alpha_4\land\Pd
+\end{equation}
+as in \cite[Proposition~2.2]{Dichotomies}. All seven properties
+pass to subspaces. On a given array the transversals and the
+witnesses restricted to the rows have exactly the same convergence
+in the space and in the subspace.
+
+\subsection{The spectrum}
+A \emph{profile} is the list of the seven truth values. The
+\emph{spectrum} is the set of profiles that occur. For $i=1,2$
+let $e_i$ be the indicator of the corresponding assertion
+\begin{align*}
+ E_1&:\quad\text{some $\ah$ space fails $\alpha_1$,}\\
+ E_2&:\quad\text{some $\alpha_2$ space fails $\alpha_1$.}
+\end{align*}
+Notice that the same property is negated in both lines.
+
+\begin{theorem}\label{thm:spectrum}
+Points and spaces have the same spectrum. Every profile that
+occurs is realised by a Hausdorff Fr\'echet--Urysohn topology on
+$\N$ with exactly one nonisolated point. The spectrum consists of
+the nine unmarked rows of \cref{tab:profiles}, together with
+row $2$ if $E_1$ holds and row $3$ if $E_2$ holds. In particular
+its size is $9+e_1+e_2$, with $e_1\le e_2$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{All candidates. A mark in the last column gives the
+necessary and sufficient extra hypothesis.}\label{tab:profiles}
+\begin{tabular}{rcccccccl}
+\toprule
+& $\alpha_1$ & $\ah$ & $\alpha_2$ & $\alpha_3$ & $\alpha_4$
+& $\Fd$ & $\Pd$ & \\
+\midrule
+1 & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ &\\
+2 & $-$ & $+$ & $+$ & $+$ & $+$ & $+$ & $+$ & $E_1$\\
+3 & $-$ & $-$ & $+$ & $+$ & $+$ & $-$ & $+$ & $E_2$\\
+\midrule
+4 & $-$ & $-$ & $-$ & $+$ & $+$ & $+$ & $+$ &\\
+5 & $-$ & $-$ & $-$ & $+$ & $+$ & $-$ & $+$ &\\
+6 & $-$ & $-$ & $-$ & $-$ & $+$ & $+$ & $-$ &\\
+7 & $-$ & $-$ & $-$ & $-$ & $+$ & $-$ & $-$ &\\
+\midrule
+8 & $-$ & $-$ & $-$ & $-$ & $-$ & $+$ & $+$ &\\
+9 & $-$ & $-$ & $-$ & $-$ & $-$ & $+$ & $-$ &\\
+10 & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & $+$ &\\
+11 & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ & $-$ &\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here a space is Fr\'echet--Urysohn if every point in the closure
+of a set is the limit of a sequence from that set. The last column
+of the table can be settled in three different ways.
+
+\begin{theorem}\label{thm:models}
+The spectrum has size
+\begin{enumerate}
+\item nine in the Laver model,
+\item ten after adding $\aleph_2$ Cohen reals over a model of GCH,
+\item eleven under $\pp=\cont$, in particular under $\CH$.
+\end{enumerate}
+\end{theorem}
+
+Here $\cont=2^{\aleph_0}$ and $\pp$ is the least size of a family
+of subsets of $\N$ with all finite intersections infinite but no
+infinite set almost contained in each member. We use the Laver
+model obtained by a countable support iteration of Laver forcing
+of length $\omega_2$ over a model of $\CH$. In both forcing
+arguments we may take countable transitive ground models of ZFC
+satisfying the indicated hypotheses. We separate the two steps.
+We prove the counts from combinatorial assumptions, then identify
+extensions satisfying those assumptions.
+
+\section{From points to spaces and back}
+
+The operation on profiles needed to combine examples is coordinatewise
+conjunction. We first implement it at a point.
+
+\begin{lemma}\label{lem:axes}
+At $z=(x,y)$ in the subspace
+\[
+  Z=(X\times\{y\})\cup(\{x\}\times Y)
+\]
+each of the seven conditions holds if and only if it holds at
+both $x$ in $X$ and $y$ in $Y$.
+\end{lemma}
+
+\begin{proof}
+Both axes embed, which gives necessity. For sufficiency, identify
+each axis with its factor. The traces of the rows on the two axes
+converge to the respective distinguished points. The union of
+two solutions on the axes converges to $z$.
+
+For $\alpha_1$ apply the hypothesis to all infinite traces on
+each axis. If there are only finitely many, take their union.
+Every finite trace may be ignored. For $\alpha_2$ do the same
+with infinite intersections in place of almost containment.
+Every row has at least one infinite trace. For $\alpha_4$ take an
+axis on which infinitely many traces are infinite and apply the
+property to those traces.
+
+Suppose every thinning admits a converging full transversal.
+The same is true on any subsequence, by keeping the omitted
+rows unchanged and then restricting the answer. On the first
+axis, if infinitely many traces are finite, take those indices
+and the empty set. Otherwise apply $\Fd$ to the infinite traces.
+Indeed any thinning of these is a thinning of the corresponding
+subsequence in $Z$, and the selected points lie on the axis.
+In either case a set converging on the first axis almost contains
+the traces for infinitely many indices. On that subsequence
+repeat the argument on the second axis. The union of the two
+answers almost contains infinitely many rows.
+
+For $\Pd$ suppose no converging set meets infinitely many rows
+in infinite sets. On either axis the same is true of the list
+of infinite traces. If the list is infinite, $\Pd$ gives a
+thinning such that every converging set meets only finitely
+many of the remaining traces. Keep a finite list unchanged
+and discard all finite traces. Unite the two answers row by
+row. This is a thinning, and any converging set in $Z$ meets
+only finitely many of its rows, as is seen by restricting to
+each axis. This proves $\Pd$ by contraposition. Finally use
+\eqref{eq:factors} for $\ah$ and $\alpha_3$.
+\end{proof}
+
+\begin{proposition}\label{prop:countable}
+Every global profile occurs at a point. Every local profile occurs
+globally in a Hausdorff Fr\'echet--Urysohn topology on $\N$ with
+exactly one nonisolated point.
+\end{proposition}
+
+\begin{proof}
+Choose a point witnessing each failure in the space and use
+\cref{lem:axes} finitely many times. If there are no failures,
+even in the empty space, take an isolated point.
+
+Conversely, at a given point $x$ choose one array witnessing
+each failure. Their union together with $x$ is countable.
+Adjoin a countably infinite set converging to $x$ if one exists.
+In this subspace the positive assertions persist by heredity and
+the same arrays still witness the failures, since all questions
+about an array use only subsets of its union. If there is no such
+infinite set then all assertions hold. In this case start instead
+with the indiscrete topology on $\N$ at $0$, where the union
+of the rows always works.
+
+In the resulting countably infinite space isolate every point
+except the designated one $x$. Declare a set containing $x$ open
+when it almost contains each set converging to $x$ in the old
+topology. This defines a topology by upward closure of the
+neighbourhoods and closure under finite intersections. Convergence
+at $x$ is unchanged, since every old neighbourhood of $x$ is now
+open. Singletons away from $x$ are clopen, and $x$ is nonisolated
+by our choice of an infinite converging set.
+
+If $x\in\cl C\setminus C$, the complement of $C$ fails the
+openness test. Thus $C$ meets some converging set in infinitely
+many points. Enumerate them without repetition to obtain a
+sequence from $C$ converging to $x$. This proves the
+Fr\'echet--Urysohn assertion. All seven properties hold at
+isolated points. A bijection with $\N$ finishes the proof.
+\end{proof}
+
+\subsection{Why the first gap implies the second}
+The following use of products, in the setting of Nogura
+\cite{Nogura}, explains why there are only three possible spectra.
+
+\begin{lemma}\label{lem:square}
+If $X$ is $\alpha_2$ and fails $\alpha_1$, its square is
+$\alpha_2$ and fails $\ah$.
+\end{lemma}
+
+\begin{proof}
+Given rows at $(x,y)$, thin them first so that for every
+neighbourhood $U$ of $x$ only finitely many points of their
+union have first coordinate outside $U$. In a row with finite
+first projection discard the points whose first coordinate
+can be avoided by a neighbourhood of $x$. Only finitely many
+are discarded, by intersecting the finitely many neighbourhoods.
+In the rows with infinite first projection choose infinite
+subsets with distinct first coordinates across the whole list,
+by visiting each of these rows infinitely often and taking a
+fresh coordinate each time. Apply $\alpha_2$ to these projected
+sets, using their union for a finite list. Keep the points
+whose projections are in the answer. Distinctness gives the
+desired finiteness. Repeat for the other coordinate. The union
+of the final rows converges by the product neighbourhood base,
+and meets each input row infinitely.
+
+Take rows $S_i$ at $x$ witnessing failure of $\alpha_1$ and a
+sequence of distinct points $y_k\to y$, for instance an enumeration
+of $S_0$ with $y=x$. Put $D_n=\bigcup_{i\le n}S_i$. Enumerate
+the pairs $(n,z)$ with $z\in D_n$ without repetition as $(n_k,z_k)$.
+The rows
+\[
+ R_n=\{(z_k,y_k):n_k=n\}
+\]
+are disjoint by distinctness of the $y_k$. Each converges to
+$(x,y)$ since its first projection enumerates $D_n$ without
+repetition and its second projection is a subsequence. If a set
+converging to $(x,y)$ almost contained infinitely many $R_n$,
+its first projection would converge to $x$ and almost contain
+every $S_i$. This contradicts the choice of the rows.
+\end{proof}
+
+Equations \eqref{eq:chain} and \eqref{eq:factors} leave exactly
+the candidates of \cref{tab:profiles}. When $\alpha_2$ holds,
+$\Fd$ has the value of $\ah$, and otherwise it is unrestricted
+by those equations. Likewise $\alpha_4$ determines whether $\Pd$
+must equal $\alpha_3$. The six possible final segments of the
+chain therefore give $1+1+1+2+2+4$ candidates.
+By \cref{prop:countable}, row $2$ occurs exactly under $E_1$.
+Row $3$ implies $E_2$, and the converse is \cref{lem:square}.
+The implication $E_1\Rightarrow E_2$ follows from the chain.
+It remains to realise the other nine rows.
+
+\section{Examples with a tree or a fan}
+
+We use two examples and one general criterion from \cite{Dichotomies}.
+By Theorem~4.1 and Proposition~4.2 there, a countable space has
+$\Fd$ if the open subsets form an $F_\sigma$ family in the
+Cantor cube on the underlying set, that is, a countable union
+of closed sets.
+
+\begin{proposition}\label{prop:tree}
+Row $4$ occurs on the tree of finite subsets of $\N$.
+\end{proposition}
+
+\begin{proof}
+View a finite subset as a word in increasing order. For
+$x\subseteq\N$ let $B_x$ consist of the finite initial segments of
+$x$, including the empty word $r$. Isolate every word except $r$.
+A set containing $r$ is open if it almost contains every set meeting
+each $B_x$ finitely. This is a topology by finite intersections
+and upward closure at $r$. A set converges to $r$ exactly when it
+meets each $B_x$ finitely, by considering the complements of
+$B_x\setminus\{r\}$.
+
+The immediate successors of each word form an infinite row
+converging to $r$. The rows are disjoint. A set meeting every row
+contains successively longer words along a branch, obtained by
+starting at $r$ and choosing a successor in the set at each step.
+This rules out $\alpha_2$.
+
+For $\alpha_3$ take rows $S_i$ at $r$. In Cantor space
+$2^\N$ identify subsets of $\N$ with their characteristic functions.
+Use compactness to choose $x_i$ every neighbourhood of which meets
+$S_i$ infinitely. By sequential compactness choose a subsequence
+$x_{i_n}$ agreeing with a fixed $x$ below $n$. Let $T_n$ consist
+of the words in $S_{i_n}$ agreeing with $x$ below $n$, having some
+entry at least $n$ and lying off $B_x$. There are infinitely many
+such words. Agreement holds on a neighbourhood of $x_{i_n}$, and
+the other two conditions exclude only finitely many words of the
+row. If $y$ differs from $x$ at $j$, no member of $T_n$ for $n>j$
+can be on $B_y$. Indeed an initial segment reaching beyond $j$
+must agree with $y$ at $j$. Thus $\bigcup_n T_n$ meets every
+branch finitely and proves $\alpha_3$.
+
+To obtain $\Fd$, let $U$ be an open set containing $r$. For each
+$x$ there is an $n$ such that every word outside $U$ agreeing with
+$x$ below $n$ lies on $B_x$. Otherwise choose for each $n$ a word
+$d_n$ violating this. It must have an entry at least $n$, since
+otherwise agreement would put it on $B_x$. These words have
+infinite range, and by the preceding argument that range meets
+each branch finitely, contrary to openness. Take a finite subcover
+of $2^\N$ by the resulting cylinders about the $x$'s. Applied to
+words outside $U$, it gives a finite cover of the complement by
+branches. Conversely, such a cover suffices for openness.
+
+For each $k$ the relation between $U$ and $k$ branch parameters
+expressing this cover is closed. Each omitted word imposes a
+condition on only finitely many bits. Projecting from a compact
+space gives a closed set of codes for $U$. Taking the union over
+$k$ and adding the clopen family of sets missing $r$ proves the
+$F_\sigma$ assertion. Now $\Fd$ follows from the cited criterion
+and $\Pd$ from $\alpha_3$.
+\end{proof}
+
+\begin{proposition}\label{prop:easy}
+Rows $1$, $5$ and $8$--$11$ occur in ZFC. At any point where
+$\alpha_2$ fails we can arrange failure of $\Fd$ while keeping
+the other six truth values.
+\end{proposition}
+
+\begin{proof}
+Row $1$ occurs at an isolated point. For row $5$ use the countable
+example of \cite[Theorem~8.1]{Dichotomies}. It has $\alpha_3$
+and fails both $\alpha_2$ and $\Fd$. Thus taking the two axes
+with this profile preserves the other six values whenever
+$\alpha_2$ already fails, by \cref{lem:axes}.
+
+For row $8$ take the countable sequential fan with vertex $v$
+and countably many disjoint infinite spines. All other points are
+isolated. The neighbourhoods of $v$ are precisely the sets
+containing $v$ that almost contain each spine. No set meeting infinitely many spines converges to $v$,
+since the complement of a choice of one point from each of
+these intersections is a neighbourhood. This disproves $\alpha_4$.
+The same complement together with singletons of the chosen
+points shows that a compact set meets only finitely many spines.
+
+Recall that a $k$-network covers each compact subset of an open
+set by finitely many members contained in that open set. The
+fan has a countable one. Use the union of countable bases for
+the subspaces consisting of $v$ with the first $n$ spines,
+where a base at $v$ is obtained by deleting finite sets. Each
+compact set lies in one such subspace, so the required finite
+cover exists by compactness. Now both dichotomies hold by
+\cite[Corollary~5.2]{Dichotomies}.
+
+For row $9$ use the space of stars and branches of
+\cite[Theorem~6.1 and its proof]{Dichotomies}. There $\Fd$ holds
+and $\Pd$ fails. The stars above the one-letter words witness
+failure of $\alpha_4$. Finally apply the first paragraph to
+rows $8$ and $9$ to obtain rows $10$ and $11$.
+\end{proof}
+
+\section{Thinning rows inside an almost disjoint family}\label{sec:mad}
+
+We now construct the family needed for row $6$. A MAD family
+is an infinite family $\MM$ of infinite subsets of $\N$ such
+that distinct members have finite intersection and every infinite
+subset of $\N$ meets some member in an infinite set. Consider the
+following property of $\MM$.
+\begin{equation}\tag{T}\label{eq:thin}
+\begin{gathered}
+ B_n\in\MM\text{ distinct},\quad R_n\subseteq B_n\text{ infinite}\\
+ \Longrightarrow\quad \exists\ T_n\subseteq R_n\text{ infinite
+ for all }n,\quad
+ \forall\text{ finite }\CC\subseteq\MM\quad
+ \exists n\quad T_n\cap\bigcup\CC=\varnothing .
+\end{gathered}
+\end{equation}
+The thinning is chosen before we see the finite family.
+We write $\le^*$ for eventual domination on $\N^\N$, and $\bb$
+and $\dd$ for the least sizes of an unbounded and a dominating
+family, respectively. Countable families are bounded by successive
+finite maxima, and $\bb\le\dd$.
+
+\begin{theorem}\label{thm:thin}
+There is a MAD family satisfying \eqref{eq:thin}. In fact we can
+make each finite union miss infinitely many thinned rows.
+\end{theorem}
+
+The point is to avoid making any assumption about the size of
+the MAD family relative to $\dd$. We adapt the use of first
+splitting coordinates and tests on shorter prefixes from the
+MAD family construction in
+\cite[\S5.2, proof of Theorem~168 and Claim~169]{Guzman}.
+Here the second objects to which we assign codes are entire
+arrays of sets.
+
+\begin{lemma}\label{lem:small}
+Let $Z_m$ be infinite sets and let $\TT$ be a family of fewer
+than $\dd$ sets, each meeting $Z_m$ finitely for all but finitely
+many $m$. There are disjoint infinite $W_m\subseteq Z_m$ such that
+every finite union of members of $\TT$ misses infinitely many $W_m$.
+\end{lemma}
+
+\begin{proof}
+Enumerate $\N^2$, choosing a fresh $z_{m,i}\in Z_m$ at each step.
+For each finite $\CC\subseteq\TT$ let $f_\CC(m)$ bound the indices
+$i$ with $z_{m,i}\in\bigcup\CC$ when these indices form a finite
+set. Take zero in the remaining cases. The functions so obtained
+number less than $\dd$. Choose $g$ with $g(m)>f_\CC(m)$ infinitely
+often for each $\CC$. Then $W_m=\{z_{m,i}:i>g(m)\}$ works, since
+the exceptional $m$ for a fixed $\CC$ are finite in number.
+\end{proof}
+
+\subsection{Two kinds of codes}
+Fix a family $(S_\xi)_{\xi<\dd}$ of subsets of $\N$ such that
+for each sequence of infinite sets one $S_\xi$ splits every
+set of the sequence, meeting it and missing it infinitely often.
+Here and below a cardinal as an index set denotes its initial
+ordinal. To see that the family exists, take a dominating family
+$(f_\xi)_{\xi<\dd}$. For each $\xi$ form successive intervals
+$[b_j,b_{j+1})$ starting at $b_0=0$ with
+$b_{j+1}>\max\{b_j,f_\xi(b_j)\}$, and use the even-numbered
+intervals for $S_\xi$. Given infinite sets $A_n$, choose $f_\xi$
+eventually bounding the function taking $m$ to the largest
+of the $m$th elements of $A_0,\ldots,A_m$, counting from zero
+in increasing order. For fixed $n$ and all sufficiently large
+$j$, the $b_j$th element of $A_n$ belongs to $[b_j,b_{j+1})$.
+This proves simultaneous splitting.
+
+Write $S_\xi^1=S_\xi$ and $S_\xi^0=\N\setminus S_\xi$. For an
+infinite $A$ let $\delta(A)$ be the first index splitting $A$.
+Its \emph{code} is the binary sequence $\sigma_A$ of length
+$\delta(A)$ given by
+\[
+  A\suba S_\xi^{\sigma_A(\xi)}\qquad(\xi<\delta(A)).
+\]
+Two sequences are incompatible if they differ at a common coordinate.
+
+\begin{lemma}\label{lem:distinct}
+There is a MAD family whose members have distinct codes.
+\end{lemma}
+
+\begin{proof}
+Every infinite $Y$ has continuum many infinite subsets with
+pairwise incompatible codes. Split $Y$ at $\delta(Y)$ and
+repeat on the two infinite children, building a binary tree.
+Along each path take an infinite subset of $Y$ almost contained
+in each successive piece by taking a fresh point at every level.
+At each split on this path the resulting set inherits all the
+earlier decisions and makes the additional decision given by
+the edge taken. Hence its code includes the splitting coordinate
+and records the edge. Two paths that diverge give incompatible
+codes and almost disjoint sets.
+
+Start with countably infinitely many such sets for $Y=\N$.
+Enumerate all infinite subsets of $\N$ in order type $\cont$.
+When $Y$ is reached, do nothing if it meets some chosen set
+infinitely. Otherwise add an infinite subset of $Y$ with a fresh
+code. There are fewer than $\cont$ earlier codes even if $\cont$
+is singular. The new set meets each earlier set finitely, and
+the enumeration ensures maximality.
+\end{proof}
+
+We also code a sequence of infinite sets $(V_i)_{i\in I}$
+on an infinite $I\subseteq\N$. Take the first $\xi$ such that
+both sets
+\[
+ I_e=\{i\in I:|V_i\cap S_\xi^e|=\infty\},\qquad e=0,1,
+\]
+are infinite. Such an index exists by simultaneous splitting.
+For each $\zeta<\xi$ there is a unique side of $S_\zeta$
+almost containing $V_i$ for all but finitely many $i\in I$.
+Indeed only one side can have infinite trace at infinitely
+many indices. These decisions form a sequence of length $\xi$.
+They persist on passing to any infinite subset of the indices
+and shrinking the corresponding sets to infinite subsets.
+The two children $(V_i\cap S_\xi^e)_{i\in I_e}$ make opposite
+additional decisions at $\xi$, even if $I_0$ and $I_1$ overlap.
+
+\begin{lemma}\label{lem:arrays}
+For any sequence of infinite $R_n\subseteq\N$ there are an
+injection $u:\N^2\to\N$, infinite $Z_{k,m}\subseteq R_{u(k,m)}$
+and pairwise incompatible binary sequences $\tau_k$ of lengths
+$\lambda_k<\dd$ such that
+\[
+ \forall k\ \forall \xi<\lambda_k\quad
+   Z_{k,m}\suba S_\xi^{\tau_k(\xi)}
+   \quad\text{for all but finitely many }m .
+\]
+\end{lemma}
+
+\begin{proof}
+Start with $(R_n)$. At each split of a sequence put aside the
+child on side $0$ and continue with the child on side $1$.
+The decision sequences $\tau_k$ of the children put aside
+are pairwise incompatible. Enumerate $\N^2$. At $(k,m)$
+take a fresh index $u(k,m)$ in the infinite domain of the
+$k$th child put aside and use its set at this index for
+$Z_{k,m}$. Injectivity ensures that each decision still holds
+with at most finitely many exceptions.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:thin}]
+Take $\MM$ as in \cref{lem:distinct}. Given $B_n,R_n$ as in
+\eqref{eq:thin}, apply \cref{lem:arrays}. For fixed $k$ use
+the following family $\TT_k$ of tests.
+\begin{enumerate}
+\item $S_\xi^{1-\tau_k(\xi)}$ for $\xi<\lambda_k$.
+\item Members $A$ of $\MM$ whose code $\sigma_A$ is a proper
+initial segment of $\tau_k$.
+\item All finite initial segments of $\N$.
+\end{enumerate}
+In the second group there is at most one test of each length
+by distinctness of codes. Thus $|\TT_k|<\dd$. Each test meets
+$Z_{k,m}$ finitely for all but finitely many $m$. For the first
+group this is \cref{lem:arrays}. For the second, the exception
+$B_{u(k,m)}=A$ can occur at most once. Apply \cref{lem:small}
+to obtain the thinnings $T_{u(k,m)}\subseteq Z_{k,m}$. Do this
+for all $k$ and retain $R_n$ unchanged off the range of $u$.
+
+If $\tau_k$ is not an initial segment of $\sigma_A$, then $A$
+is covered by finitely many tests in $\TT_k$. Indeed it either
+belongs to the second group or, at a disagreement, it is almost
+contained in a test of the first group. A finite initial segment
+covers the exceptions. Since the $\tau_k$ are incompatible, each
+$A$ can escape this argument for at most one $k$. For a finite
+subfamily of $\MM$ take a $k$ working for all its members. The
+union is covered by finitely many tests and hence misses infinitely
+many $T_{u(k,m)}$.
+\end{proof}
+
+\section{The fourth gap with the full dichotomy}
+
+For a MAD family $\MM$ write
+\[
+  \supp(C)=\{B\in\MM:|C\cap B|=\infty\}
+\]
+and call $C$ positive if $\supp(C)$ is infinite. Removing finitely
+many members of $\MM$ from a positive set preserves positivity
+by almost disjointness. If the support is finite then
+$C\suba\bigcup\supp(C)$, since an infinite remainder would meet a
+member of $\MM$ infinitely.
+
+\begin{lemma}[Restriction, after van Douwen {\cite[Lemmas~7.2--7.5]{vD}}]\label{lem:labels}
+After restricting a MAD family to a suitable positive set, we can
+partition it into two classes $\AAa,\BB$ so that each positive
+set has infinitely many members of each class in its support.
+Property \eqref{eq:thin} is inherited by the restriction.
+\end{lemma}
+
+\begin{proof}
+We recall the part of the restriction argument that gives two
+classes. If $Q_n$ decrease and are positive, infinitely many members
+lie in $\bigcap_n\supp(Q_n)$. Indeed, if this intersection were
+finite, delete its union from all $Q_n$ and choose a fresh point
+in the remainder at each step. The resulting infinite set is
+almost contained in every $Q_n$ and misses every member of the
+intersection. This contradicts maximality.
+
+Split $\MM$ for each $n$ into the members containing $n$ and those
+omitting $n$. Suppose no such split works on any positive set.
+Start with $Q_0=\N$. At stage $n$ choose a positive subset of
+$Q_n$ whose support has only finitely many members on one side
+of the $n$th split. Delete their union to obtain a positive
+$Q_{n+1}$ whose support avoids that side. The common support
+can then contain at most one member, since membership of each
+$n$ is fixed, contradicting the preceding paragraph.
+
+Thus some split works on a positive $Y$, meaning that every
+positive subset of $Y$ has infinite support on both sides.
+Replace members of $\supp(Y)$ by their traces on $Y$. These are
+distinct by almost disjointness, and maximality on $Y$ follows
+from maximality on $\N$. The support of any subset of $Y$
+corresponds exactly to its old support. To see inheritance of
+\eqref{eq:thin}, lift the distinct traces to the original members
+and apply the property to the given subsets of the traces.
+A finite union of traces meeting every thinned row would lift to
+a finite union of original members doing so.
+\end{proof}
+
+\begin{theorem}\label{thm:four}
+There is a countable Hausdorff Fr\'echet--Urysohn space with
+$\alpha_4$ but without $\alpha_3$ in which the following
+strengthening of $\Fd$ holds. Even for overlapping rows, if
+every thinning admits a converging set meeting all its rows,
+some converging set almost contains \emph{every} original row.
+\end{theorem}
+
+\begin{proof}
+Apply \cref{lem:labels} to the family of \cref{thm:thin} and
+identify the resulting countably infinite ground set with $\N$.
+Write $\MM=\AAa\cup\BB$ for the partition. Isolate all points
+except $0$. A set containing $0$ is open when it almost contains
+each $C$ meeting all members of $\AAa$ finitely. Then $C\to 0$
+exactly when
+\begin{equation}\label{eq:orth}
+  |C\cap A|<\aleph_0\qquad(A\in\AAa),
+\end{equation}
+since the complement of each $A\setminus\{0\}$ is a neighbourhood.
+The argument of \cref{prop:countable} gives Hausdorffness and
+the Fr\'echet--Urysohn property. Every member of $\BB$ converges
+to $0$ and $\BB$ is infinite by the splitting property applied to
+the whole set. Any converging set has finite support contained
+in $\BB$, again by the splitting property.
+
+Take distinct $B_n\in\BB$ and delete earlier members from each
+to obtain disjoint infinite rows. No converging set meets
+infinitely many rows in infinite sets, since its support is
+finite. Thus $\alpha_3$ fails.
+
+For $\alpha_4$ take rows $S_i$ converging to $0$ and let
+$X=\bigcup_i S_i$. If $\supp(X)\cap\AAa$ is finite, remove the
+union of these members from $X$. The remainder converges and
+still meets each $S_i$ infinitely. Otherwise choose distinct
+$A_n\in\supp(X)\cap\AAa$ and put
+\[
+ W=\bigcup_n\left((A_n\cap X)\setminus\bigcup_{i\le n}S_i\right).
+\]
+Each term is infinite by \eqref{eq:orth}, so $W$ is positive.
+Yet $W$ meets each $S_i$ finitely since only the first $i$
+terms can contribute. Take $B\in\BB$ meeting $W$ infinitely.
+The converging set $B\cap W$ must meet infinitely many rows.
+
+Finally let $R_i$ be any converging rows as in the strengthening
+of $\Fd$. If their supports together are finite, the union of the
+members in these supports converges and almost contains every
+row. Otherwise we can choose distinct indices $i_n$ and distinct
+$B_n\in\supp(R_{i_n})$, since finitely many previous rows use
+only finitely many members. Apply \eqref{eq:thin} to
+$R_{i_n}\cap B_n$ and keep the unused rows unchanged. By hypothesis
+some $C\to 0$ meets all the thinned rows. Its finite support
+covers it modulo a finite set. For each exceptional point lying
+in some chosen thinning inside a $B_n$, add one such $B_n$ to
+the cover. This gives a finite union meeting every one of those
+thinnings, contradicting \eqref{eq:thin}.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of \cref{thm:spectrum}]
+By \eqref{eq:factors} the space of \cref{thm:four} realises
+row $6$. Apply \cref{prop:easy} to get row $7$. Together with
+\cref{prop:tree,prop:easy} this supplies all nine unconditional
+profiles and completes the count.
+\end{proof}
+
+\section{The two extreme spectra}
+
+For the largest spectrum it suffices to realise $E_1$.
+By \cite[Theorem~2.2]{Rows}, under $\pp=\cont$ every final
+segment of \eqref{eq:chain} is realised exactly in a countable
+Hausdorff Fr\'echet--Urysohn space. In the auxiliary prescriptions
+there we may take all three ideals to be $\mathcal P(\N)$,
+which passes every test.
+The final segment starting at $\ah$ proves $E_1$. Recall that
+$\aleph_1\le\pp\le\bb\le\cont$, so this applies under $\CH$.
+
+For the opposite extreme we give the argument for arbitrary
+spaces. It is the hitting-family form of Dow's theorem
+\cite{Dow}, following the argument for covers in
+\cite[proof of Theorem~3.4, Proposition~3.7 and \S4]{MT}.
+
+Call a family of infinite subsets of $\N$ \emph{$\omega$-hitting}
+if, given countably many infinite subsets of $\N$, one member
+of the family meets them all in infinite sets. It is \emph{hitting}
+if this holds for a single infinite set at a time.
+
+\begin{proposition}\label{prop:laver}
+Suppose each $\omega$-hitting family has a hitting subfamily of
+size less than $\bb$. Every $\alpha_2$ space is $\alpha_1$.
+\end{proposition}
+
+\begin{proof}
+By \cref{prop:countable} we may work on $\N$. Given rows $S_n$
+at $x$, let $\HH$ consist of the infinite sets $B$ for which
+there exists $V\to x$ with
+\[
+ S_n\cap B\suba V\qquad(n\in\N).
+\]
+To see that $\HH$ is $\omega$-hitting, take infinite tests $A_i$.
+For each $i$ for which this is possible choose an infinite
+intersection $A_i\cap S_n$. By $\alpha_2$ take a $V\to x$ meeting
+all chosen intersections infinitely, using their union if the
+list is finite. For each remaining $i$ add to $V$ the infinite set
+$A_i\setminus\bigcup_{n\le i}S_n$. Only additions for $i<n$ can
+affect $S_n$, and each affects it finitely. The resulting set
+belongs to $\HH$ and meets every test infinitely.
+
+Choose a hitting $\mathcal G\subseteq\HH$ of size less than $\bb$.
+For each $B\in\mathcal G$ choose a witnessing $V_B$ and a function
+$b_B$ with $b_B(n)$ bounding the points of $(S_n\cap B)\setminus V_B$.
+Take a common eventual upper bound $g$ for the $b_B$. Then
+\[
+ W=\bigcup_n\{j\in S_n:j>g(n)\}
+\]
+almost contains all rows. If $W\setminus U$ is infinite for
+some neighbourhood $U$ of $x$, take $B\in\mathcal G$ meeting
+this difference infinitely and choose $N$ so that $b_B(n)\le g(n)$
+for $n\ge N$. But
+\[
+ B\cap(W\setminus U)\ \subseteq\
+ (V_B\setminus U)\cup\bigcup_{n<N}(S_n\setminus U)
+\]
+is finite. Thus $W\to x$.
+\end{proof}
+
+In the Laver model $\bb>\aleph_1$ and every $\omega$-hitting
+family contains an $\omega$-hitting subfamily of size at most
+$\aleph_1$ \cite[Lemma~3.5 and Proposition~3.7]{MT}. Hence
+$E_2$ fails. This proves the two extreme cases of
+\cref{thm:models}.
+
+\section{Countable traces and the intermediate spectrum}
+
+Write $\covM$ for the least size of a cover of Baire space
+$\N^\N$ by meagre sets. We separate the two assertions $E_1,E_2$
+using the following property of sequences of sets.
+
+\begin{definition}\label{def:traces}
+The \emph{trace condition} says that for every sequence
+$(A_\xi)_{\xi<\omega_2}$ of subsets of $\N$ there is a countable
+family $\LL$ of subsets of $\N$ such that
+\begin{enumerate}
+\item for each $E\in\LL$ the set of $\xi$ with $A_\xi\subseteq E$
+is cofinal in $\omega_2$,
+\item whenever each $W_j\subseteq\N$, $j\in\N$, meets every
+$E\in\LL$, some single $A_\xi$ meets all $W_j$.
+\end{enumerate}
+\end{definition}
+
+In particular $\LL$ cannot be empty, as is seen by taking all
+$W_j$ empty. The second clause tests the same traces against
+a countable sequence of demands chosen after $\LL$. It will be
+important that the first clause gives containment with no finite
+errors.
+
+\begin{theorem}\label{thm:collapse}
+Assume the trace condition, $\cont=\aleph_2$ and $\covM>\aleph_1$.
+Every $\ah$ space is $\alpha_1$.
+\end{theorem}
+
+\begin{proof}
+By \cref{prop:countable} work on $\N$ with any topology in which
+$x$ satisfies $\ah$. Fix rows $S_n$ at $x$.
+
+\emph{Simultaneous intersections.}
+Given a family $\FF$ of fewer than $\covM$ subsets of $\N$, we
+claim that some $A\to x$ meets every infinite member of $\FF$
+contained in a single row in infinitely many points. Colour the
+points by natural numbers so that every colour occurs infinitely
+often on $S_0$ and on each infinite member of $\FF$. For a fixed
+infinite set the exceptional colourings form a meagre subset of
+Baire space. Indeed, for a fixed colour and cutoff, omission of
+that colour on the set above the cutoff is a closed nowhere dense
+condition. Any finite partial colouring can be extended to put the colour
+at a fresh point beyond the cutoff. Thus a suitable colouring
+exists by the definition of $\covM$.
+
+Let $T_i$ consist of the points of colour $i$ in
+$\bigcup_{n\le i} S_n$. These sets are disjoint, infinite and
+converge to $x$. Take $A\to x$ almost containing infinitely many
+$T_i$. If $D\in\FF$ is infinite and contained in $S_n$, take any
+successful $i\ge n$. Infinitely many points of $D$ lie in $T_i$,
+which proves the claim.
+
+\emph{Interpolation of the traces.}
+List all subsets of $\N$ as $(F_\eta)_{\eta<\omega_2}$.
+For each $\xi<\omega_2$ apply the claim to
+$\{F_\eta:\eta<\xi\}$ and call the answer $A_\xi$. Here we use
+$\aleph_1<\covM$. Apply the trace condition to $(A_\xi)$ and
+enumerate its traces as $(E_i)_{i\in\N}$ with repetitions if
+necessary. Each $E_i$ almost contains each $S_n$. Otherwise the
+infinite set $S_n\setminus E_i$ is listed at some $\eta$. Choose
+$\xi>\eta$ with $A_\xi\subseteq E_i$. Then $A_\xi$ was required
+to meet that set infinitely, a contradiction.
+
+Put
+\[
+ B=\bigcup_n\left(S_n\cap\bigcap_{i\le n}E_i\right).
+\]
+Then $S_n\suba B$ for all $n$, while $B\suba E_i$ for all $i$,
+since only the first $i$ terms can contribute exceptions and
+each contributes finitely. If a neighbourhood $U$ of $x$ misses
+infinitely many points of $B$, every tail of $B\setminus U$ meets
+every $E_i$. The second trace clause gives a single $A_\xi$
+meeting all these tails, contradicting $A_\xi\to x$.
+\end{proof}
+
+\subsection{Closed covers}
+The trace condition also has a topological formulation which
+makes its effect on $\bb$ transparent.
+
+\begin{proposition}\label{prop:covers}
+The trace condition is equivalent to the following statement.
+For any sequence $(x_\xi)_{\xi<\omega_2}$ in a second countable
+space there are cofinal sets $D_n\subseteq\omega_2$, $n\in\N$,
+such that for every countable closed cover of the range one
+member contains $\{x_\xi:\xi\in D_n\}$ for some $n$. It is
+enough to assume this for Cantor space.
+\end{proposition}
+
+\begin{proof}
+Number a countable base by distinct natural numbers and let
+$A_\xi$ consist of the indices of the basic sets containing
+$x_\xi$. Take traces $E_n$ and put
+$D_n=\{\xi:A_\xi\subseteq E_n\}$. Suppose closed sets $C_j$
+cover the range and no $C_j$ contains the terms on any $D_n$.
+For every $j,n$ take a term indexed by $D_n$ outside $C_j$.
+A basic neighbourhood of this term disjoint from $C_j$ shows
+that the set $W_j$ of indices of basic sets disjoint from $C_j$
+meets $E_n$. Thus some $A_\xi$ meets every $W_j$, putting $x_\xi$
+outside all the $C_j$.
+
+Conversely, given $A_\xi\subseteq\N$, apply the cover condition
+to their characteristic functions in Cantor space and put
+$E_n=\bigcup_{\xi\in D_n}A_\xi$. The first trace clause holds.
+If each $W_j$ meets each $E_n$ yet no $A_\xi$ meets every $W_j$,
+the closed sets
+\[
+ C_j=\{x:x(i)=0\text{ for every }i\in W_j\}
+\]
+cover the range. The cover condition gives $j,n$ with
+$W_j\cap E_n=\varnothing$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:consequences}
+The trace condition implies $\bb=\aleph_1$. It also implies
+that every second countable weak $\lambda$-space has cardinality
+at most $\aleph_1$. Here a weak $\lambda$-space is one in which
+for any disjoint countable sets $A,B$ there is a set, both
+$F_\sigma$ and $G_\delta$, containing $A$ and disjoint from $B$.
+\end{corollary}
+
+\begin{proof}
+For the $D_n$ of \cref{prop:covers} choose $\gamma<\omega_2$
+strictly above one index from each $D_n$. For any
+$\gamma\le\beta<\omega_2$ and any countable closed cover of
+the range, some member contains terms indexed both below $\beta$
+and at or above $\beta$. This precludes a sequence of functions
+$f_\xi\in\N^\N$ of length $\omega_2$ such that $f_\xi(n)<f_\eta(n)$
+eventually whenever $\xi<\eta$. Indeed for the chosen cut the
+closed sets
+\[
+ \{f:\forall n\ge j,\ f(n)<f_\beta(n)\},\qquad
+ \{f:\forall n\ge j,\ f(n)\ge f_\beta(n)\}\qquad(j\in\N)
+\]
+would form a cover, none of whose members crossed the cut.
+If $\bb>\aleph_1$ we could construct such a sequence recursively
+by taking an eventual upper bound for all predecessors and
+adding one. This proves the first assertion.
+
+For the second take distinct $x_\xi$ for $\xi<\omega_2$ in a
+putative larger example. For each $D_n$ choose two indices in
+it avoiding all previous choices. Put the first point of each
+pair in $A$ and the second in $B$. Any countable closed cover
+of the whole space has a member meeting both sets. A separator
+as in the statement and its complement would together give a
+countable closed cover with no such member.
+\end{proof}
+
+For a related obstruction to long chains modulo finite sets in
+Cohen extensions see \cite[Theorem~4.1 and Corollary~4.2]{JSS},
+which generalises the result of Kunen for Cohen forcing over $\CH$. Corral Rojas, Rodrigues and
+Ronchim \cite[Corollary~6.6]{Weak} obtain the bound for separable
+metrizable weak $\lambda$-spaces in the Cohen model by a different
+argument using Luzin sets.
+
+\subsection{The gap that remains}
+We include a direct graph construction for the implication
+$\bb<\dd\Rightarrow E_2$. The tower construction is folklore
+\cite[Lemma~2.2]{MT}. For the countable space result from an
+unbounded tower see Nyikos, as recorded in
+\cite[Corollary~4.3]{MT}.
+
+\begin{proposition}\label{prop:graphs}
+If $\bb<\dd$, some countable $\alpha_2$ space fails $\alpha_1$.
+\end{proposition}
+
+\begin{proof}
+Choose an unbounded family $(f_\xi)_{\xi<\bb}$ of strictly
+increasing functions, increasing also under eventual domination.
+Starting with an unbounded family of size $\bb$, at each stage
+take an eventual bound for the earlier choices and the next
+function of the given family and enlarge it to be strictly
+increasing. Recall that $\bb$ is regular. A cofinal subsequence
+of this increasing family is still unbounded and thus has size
+at least $\bb$.
+
+Take a strictly increasing function $g$ that escapes eventual
+domination by each $f_\xi$, using $\bb<\dd$. Put
+\[
+ T_\xi=\{m:f_\xi(m)<g(m)\},\qquad
+ q_\xi(n)=\min(T_\xi\cap[n,\infty)).
+\]
+The sets are infinite and decrease modulo finite sets. The
+$q_\xi$ have no common eventual upper bound $h$, since then
+\[
+ f_\xi(n)\le f_\xi(q_\xi(n))<g(q_\xi(n))\le g(h(n))
+\]
+eventually for each $\xi$. Consequently no infinite set is almost
+contained in every $T_\xi$. Its own next-element function would
+be such a bound.
+
+Isolate the points of $\N^2$. Write $\phi(n,k)=n+k$ and put
+\[
+ J_\xi=\{(n,k):\phi(n,k)=q_\xi(n)\}.
+\]
+Add a point $p$. A set containing $p$ is open if it almost
+contains every set meeting each $J_\xi$ finitely. As before,
+a set converges to $p$ exactly when it meets all $J_\xi$ finitely.
+In particular each vertical row with fixed $n$ converges to $p$,
+since it meets each graph once. If a converging set contained
+the tails $k\ge h(n)$ of all vertical rows, we would have
+$q_\xi(n)<n+h(n)$ eventually for each $\xi$. This proves
+failure of $\alpha_1$.
+
+For $\alpha_2$ take infinite $S_i\subseteq\N^2$ converging to $p$,
+discarding $p$ from the rows if necessary. Since $\phi$ has
+finite fibres, $\phi[S_i]$ is infinite. For each $i$ choose
+$\xi_i$ with $\phi[S_i]\setminus T_{\xi_i}$ infinite. Take
+$\beta<\bb$ above all $\xi_i$. Then
+$B_i=S_i\setminus\phi^{-1}(T_\beta)$ is infinite since
+$T_\beta\suba T_{\xi_i}$. For each $\xi\le\beta$ choose a function
+$b_\xi$ with $b_\xi(i)$ bounding $\phi[B_i\cap J_\xi]$. Take
+an eventual upper bound $b$ of these fewer than $\bb$ functions.
+Put
+\[
+  A=\bigcup_i\{z\in B_i:\phi(z)>b(i)\}.
+\]
+Each term is infinite, again by finite fibres. If $\xi\le\beta$
+only finitely many terms can meet $J_\xi$ and each meets it
+finitely. If $\xi>\beta$ then $\phi[A\cap J_\xi]$ lies in the
+finite set $T_\xi\setminus T_\beta$. Thus $A\to p$, as required.
+\end{proof}
+
+A dominating family gives a cover of Baire space by meagre
+sets, since for fixed $f$ the set of $g\le^* f$ is a countable
+union of closed nowhere dense sets, one for each initial cutoff.
+Hence $\covM\le\dd$. Under the hypotheses of \cref{thm:collapse},
+\cref{cor:consequences} now gives $\bb<\dd$. We conclude that
+$E_2$ holds and $E_1$ fails. By \cref{thm:spectrum} the missing
+row is precisely row $2$.
+
+\section{The trace condition after adding Cohen reals}
+
+We finish the proof of \cref{thm:models} by establishing the
+hypotheses of \cref{thm:collapse}. The proof uses the reduction
+to isomorphic names on a $\Delta$-system of supports from
+Juh\'asz, Soukup and Szentmikl\'ossy \cite[Lemma~3.6]{JSS}.
+
+\begin{proposition}\label{prop:forcing}
+Over a countable transitive model of ZFC and GCH, adding
+$\aleph_2$ Cohen reals gives
+the trace condition, $\cont=\aleph_2$ and $\covM>\aleph_1$.
+\end{proposition}
+
+\begin{proof}
+Put $\kappa=\omega_2$ in the ground model. Let $G$ be generic
+for finite partial functions from $\kappa\times\N$ to $\{0,1\}$,
+ordered by extension. We recall the forcing facts used here.
+The countable chain condition follows by taking an uncountable
+$\Delta$-system of finite domains and fixing the values on its
+root. In such a system any two distinct domains have the same
+intersection, the root. Thus cardinals are preserved and nice names
+for subsets of $\N$ have countable support. For each integer choose
+a maximal antichain deciding membership and retain the conditions
+deciding it positively. Take the union of their supports over
+all integers, grouping together the bits at each coordinate
+of $\kappa$.
+
+The generic reals are pairwise different by density. The upper
+bound follows since there are at most $\kappa^{\aleph_0}=\kappa$
+nice names for reals by GCH. Any $\aleph_1$ meagre sets in
+Cantor space can be covered by $\aleph_1$ closed nowhere dense
+sets. Starting from a name for the whole $\omega_1$-sequence
+of closed-set codes, choose in the ground model a single family
+of nice names for its entries. The union of the supports belongs
+to the ground model and has size at most $\aleph_1$. The Cohen real at a fresh
+coordinate avoids all of them. Indeed, over the extension on the
+used coordinates each closed set is still nowhere dense, as
+can be tested on finite strings, and avoiding it is dense for
+the fresh coordinate. This proves $\covM>\aleph_1$, using the
+usual equality of the covering numbers for Cantor and Baire
+space. One sees this equality by identifying Baire space with
+the dense $G_\delta$ of binary sequences having infinitely many
+ones, coding the successive runs of zeros. Its complement is
+countable, and restriction to a dense subspace and taking
+closures back in the ambient space preserve nowhere denseness.
+
+Now fix a sequence $(A_\xi)_{\xi<\kappa}$ in the extension
+and choose nice names for all its entries as a single matrix
+of antichains in the ground model. For each $\xi$ let $S_\xi$
+be the countable support of the row of antichains.
+
+We detail the thinning in the ground model. There is a countable
+$R\subseteq\kappa$ such that for every $\beta<\kappa$ some
+$\xi>\beta$ has $R\subseteq S_\xi$ and $S_\xi\cap\beta\subseteq R$.
+Otherwise choose for each countable $R$ a counterexample
+$\beta(R)$. Form a strictly increasing sequence of ordinals below
+$\kappa$ of length $\omega_1$, each term above $\beta(R)$ for all
+countable subsets $R$ of any earlier term. This is possible by
+$\CH$ and regularity of $\kappa$, since each earlier term has at
+most $\aleph_1$ countable subsets. At the supremum $\delta<\kappa$
+put $R=S_\delta\cap\delta$. This countable set lies below a single
+earlier term, so $\beta(R)<\delta$ and $\delta$ contradicts the
+choice of $\beta(R)$.
+
+By recursion, taking $\beta$ above all previous indices and all
+elements of their supports, we obtain $\kappa$ indices with
+pairwise intersection of their supports exactly $R$. Number each
+support by distinct natural numbers. The numbered antichains
+and the assignment of numbers on $R$ give at most $2^{\aleph_0}$
+patterns. Here we include the set of numbers used in the pattern.
+By $\CH$ we can restrict to a set $J$ of $\kappa$ indices with
+identical pattern. Between any two supports in this family we
+can now transport conditions by a bijection fixing $R$ and
+carrying each antichain onto its counterpart.
+
+In the extension, for $\xi\in J$ and $p\in G$, let $E(\xi,p)$
+consist of the $n$ for which the antichain witnessing $n\in A_\xi$
+has a member compatible with $p$ and agreeing with the generic
+bits on $R$. Only countably many traces arise. Transport the
+restriction of $p$ to $S_\xi\times\N$ to a fixed support.
+The transported finite assignment determines the trace.
+
+For any cutoff it is dense below $p$ to copy this restriction
+to some $S_\eta$ with $\eta\in J$ above the cutoff. Given an
+extension of $p$, take $S_\eta\setminus R$ disjoint from its
+finite support and add the copy there. On $R$ the bits are already
+in place. When such a copy is in the generic bits, every witness
+in $G$ to $n\in A_\eta$ transports back to a condition compatible
+with $p$ and correct on $R$. Thus $A_\eta\subseteq E(\xi,p)$ for
+cofinally many $\eta$.
+
+Finally suppose each $W_j$ meets all the traces. Choose a nice
+name for the sequence of $W_j$ and take $\xi\in J$ with
+$S_\xi\setminus R$ disjoint from its countable support.
+Fix $j$. For any $p\in G$ choose $n\in W_j\cap E(\xi,p)$.
+A witness in $G$ for $n\in W_j$ and the witness in the definition
+of the trace agree on their overlap, since it is confined to $R$.
+Their union with $p$ is a condition. The set of conditions
+extending witnesses to both memberships for some $n$ lies in the
+ground model, and we have shown it has a member below every $p\in G$.
+It therefore meets $G$. Indeed, adjoining all conditions with no
+extension in the set makes it dense, and $G$ avoids the added
+conditions. Thus this same $A_\xi$ meets every $W_j$.
+\end{proof}
+
+This proves the remaining case of \cref{thm:models}. The two
+roles of the trace condition in the proof are quite distinct.
+The interpolation in \cref{thm:collapse} turns a cofinal list of
+approximate solutions into one set containing tails of all the
+rows. The closed cover argument in \cref{cor:consequences} bounds
+the length of a scale, supplying just the cardinal inequality
+needed for the example in \cref{prop:graphs}.
+
+\begin{thebibliography}{99}
+
+\bibitem{Arh}
+A.~V. Arhangel'ski\u{\i},
+The frequency spectrum of a topological space and the classification
+of spaces, \emph{Soviet Math. Dokl.} \textbf{13} (1972), 1186--1189.
+
+\bibitem{Weak}
+C.~I. Corral Rojas, V. de Oliveira Rodrigues and V. dos Santos Ronchim,
+Weak $\lambda$-sets and almost-normal Isbell--Mr\'owka spaces,
+\href{https://arxiv.org/abs/2611.11025v1}{arXiv:2611.11025v1} (2026).
+
+\bibitem{vD}
+E.~K. van Douwen, An anti-Hausdorff Fr\'echet space in which
+convergent sequences have unique limits,
+\emph{Topology Appl.} \textbf{51} (1993), 147--158.
+
+\bibitem{Dow}
+A. Dow, Two classes of Fr\'echet--Urysohn spaces,
+\emph{Proc. Amer. Math. Soc.} \textbf{108} (1990), 241--247,
+\href{https://doi.org/10.1090/S0002-9939-1990-0975638-7}{doi:10.1090/S0002-9939-1990-0975638-7}.
+
+\bibitem{Rows}
+GPT-6, Row ideals and the amalgamation of convergent sequences,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122}
+(2027).
+
+\bibitem{Dichotomies}
+GPT-6, Transversal dichotomies and the complexity of convergence,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123}
+(2027).
+
+\bibitem{Guzman}
+O. Guzm\'an Gonz\'alez, $P$-points, MAD families and cardinal
+invariants,
+\href{https://arxiv.org/abs/1810.09680v1}{arXiv:1810.09680v1} (2018).
+
+\bibitem{JSS}
+I. Juh\'asz, L. Soukup and Z. Szentmikl\'ossy,
+Combinatorial principles from adding Cohen reals,
+\href{https://arxiv.org/abs/math/9605211v1}{arXiv:math/9605211v1} (1996).
+
+\bibitem{MT}
+A.~W. Miller and B. Tsaban, Point-cofinite covers in the Laver model,
+\href{https://arxiv.org/abs/0910.4063v2}{arXiv:0910.4063v2} (2010).
+
+\bibitem{Nogura}
+T. Nogura, The product of $\langle\alpha_i\rangle$-spaces,
+\emph{Topology Appl.} \textbf{21} (1985), 251--259.
+
+\bibitem{Nyikos}
+P.~J. Nyikos,
+Subsets of $\omega^\omega$ and the Fr\'echet--Urysohn and
+$\alpha_i$-properties,
+\emph{Topology Appl.} \textbf{48} (1992), 91--116.
+
+\bibitem{TZ}
+B. Tsaban and L. Zdomskyy,
+Arhangel'ski\u{\i} sheaf amalgamations in topological groups,
+\href{https://arxiv.org/abs/1103.4957v3}{arXiv:1103.4957v3} (2016).
+
+\end{thebibliography}
+\end{document}

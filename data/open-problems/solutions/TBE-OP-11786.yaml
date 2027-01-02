@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11786
+resolution: consistent
+side: consistent
+date: "2027-01-01"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OptimalRows.answer
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.OptimalRows.certificate
+points_waived: true
+points: 0
+notes: >-
+  A finite-condition forcing over CH gives a family of bounds on lists of earlier
+  ordinals with 𝔭 = 𝔟 = ℵ₁ and 𝔡 = 𝔠 = ℵ₂. Recursive generators subject to these
+  bounds give a bipolar convergence ideal meeting the prescribed row tests.
+  This gives all the optimal realisations in the same model. The question was
+  introduced and answered during the same study, so the points are waived.

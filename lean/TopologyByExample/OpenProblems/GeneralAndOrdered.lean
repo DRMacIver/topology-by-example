@@ -18,7 +18,7 @@ and non-Hausdorff domain theory, drawn from:
 * *Open Problems in Topology II* (E. Pearl, ed., 2007): Ch. 1 (Bennett–Lutzer, GO-spaces and
   LOTS), Ch. 2 (Bonanzinga–Matveev, star-covering properties and property (a)), Ch. 4
   (Liu–Tanaka, `k`-networks, weak bases, and symmetrizable spaces), Ch. 5 (Ohta–Yamazaki,
-  `C`- and `C*`-embedding), Ch. 6 (Kubiś–Okunev–Szeptycki, `LΣ(κ)`-spaces), Ch. 7 (Pavlov,
+  `C`- and `C*`-embedding), Ch. 6 (Okunev, `LΣ(κ)`-spaces), Ch. 7 (Pavlov,
   resolvability), Ch. 13 (Eisworth, surviving D-space variants), Ch. 15 (Gruenhage,
   `M₃ = M₁` and stratifiable spaces), Ch. 63 (Galway Topology Colloquium, countable
   paracompactness, Dowker squares, and sharp bases), and Ch. 64 (Künzi, quasi-uniformities).
@@ -360,7 +360,7 @@ def BennettLutzerSubspacePerfectMonotonicallyLindelofGO : Prop :=
     IsMonotonicallyLindelof X → ∀ Y : Set X, IsMonotonicallyLindelof Y
 
 /-- Metrizability of first-countable monotonically compact LOTS [pearl-2007-open-problems-ii,
-Ch. 1, Question 10, p. 5; Type A (ZFC)]. Must every first-countable monotonically compact LOTS
+Ch. 1, Question 10(c), p. 5; Type A (ZFC)]. Must every first-countable monotonically compact LOTS
 be metrizable? -/
 def BennettLutzerFirstCountableMonotonicallyCompactLOTS : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsLOTS X → FirstCountableTopology X →
@@ -647,9 +647,9 @@ p. 130; Type A (ZFC)]. Is every screenable Tychonoff space a D-space? -/
 def EisworthScreenableTychonoffIsDSpace : Prop :=
   ∀ (X : Type) [TopologicalSpace X], T35Space X → IsScreenable X → IsDSpace X
 
-/-- Hereditary equality of Lindelöf degree and extent [pearl-2007-open-problems-ii, Ch. 13,
-Question 7, p. 130; Type A (ZFC)]. If a regular `T₁` space satisfies `L(Y) = e(Y)` for every
-subspace `Y ⊆ X`, must `X` be a D-space? -/
+/-- Buzyakova’s Question 3.6 (2004), cited by Nyikos (2011), Question 1, and restated in
+[pearl-2007-open-problems-ii, Ch. 13, Question 7, p. 130]. For a regular `T₁` space, does
+hereditary `L(Y) = e(Y)` imply the D-property? Refuted in ZFC by Nyikos (2011). -/
 def EisworthEqualLindelofExtentHereditaryIsDSpace : Prop :=
   ∀ (X : Type) [TopologicalSpace X], RegularSpace X → T1Space X →
     (∀ Y : Set X, topLindelofDegree Y = topExtent Y) → IsDSpace X
@@ -692,13 +692,13 @@ def GruenhageStronglyZeroDimM1IsM0 : Prop :=
 
 /-- Whether `C_k(ℙ)` is an `M₁`-space [pearl-2007-open-problems-ii, Ch. 15, Problem 5, p. 148;
 Type A (ZFC)]. Is `C_k(ℕ^ℕ)`, the space of continuous real-valued functions on the irrationals
-with the compact-open topology, an `M₁`-space? -/
+with the compact-open topology, an `M₁`-space? Yes for Polish domains: Tamano (2008), Theorem 1. -/
 def GruenhageCkIrrationalsIsM1 : Prop :=
   IsM1Space C(ℕ → ℕ, ℝ)
 
 /-- Weak approximation by points (WAP) for `C_k(X)` of Polish spaces
 [pearl-2007-open-problems-ii, Ch. 15, Problem 6, p. 148; Type A (ZFC)]. Does `C_k(X)` have the
-WAP property whenever `X` is a Polish space? -/
+WAP property whenever `X` is a Polish space? Previously posed by Gruenhage–Tamano (2005), §2. -/
 def GruenhageCkPolishHasWAP : Prop :=
   ∀ (X : Type) [TopologicalSpace X], PolishSpace X → HasWAP C(X, ℝ)
 

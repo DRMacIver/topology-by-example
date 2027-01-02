@@ -672,8 +672,22 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 406, "±†": 1, "+": 66, "+†": 1, "−": 192, "?": 149,
+        "Y": 108, "N": 491, "±": 410, "±†": 1, "+": 62, "+†": 1, "−": 196, "?": 145,
     }
+    for partition, power in itertools.product((False, True), repeat=2):
+        family = "partition" if partition else "noPartition"
+        stem = f"realised_{family}_uniformity_noTree"
+        name = f"{stem}_power" if power else stem
+        profile = matrix.profiles[name]
+        assert dict(Pa=partition, X=power, E=True, M=True, O=True).items() <= profile.exact.items()
+        label = f"TopologyByExample.Forcing.UniverseProfile.{stem}_compactLSpace ({name})"
+        assert matrix.direct[label] == profile.exact | dict(C2=True, UL=True, CL=True)
+        separability = profile.answers["L"]
+        hereditary_paracompactness = profile.answers["Hp"]
+        assert separability.symbol == "−"
+        assert hereditary_paracompactness.symbol == "±"
+        assert separability.negative == hereditary_paracompactness.negative
+        assert separability.negative.label == label
     for name, prop, negative in (
         ("mathias_cohen_noTree_power", "B", "TraceForest.exists_large_refined"),
         ("noSouslin_cohen_power", "B", "TraceForest.exists_cohen_refined"),
@@ -1281,7 +1295,10 @@ def test_joint_families(tables):
     ladders = [lean.realised[key] for key, c in checks.items() if "LadderUniformisationIn N.carrier" in c["target"]]
     assert len({tuple(lean.assignment(m).values()) for m in ladders}) == 58
     assert all(m["UL"] and not m["F"] for m in ladders)
-    assert Counter((m["CD"], m["PP"]) for m in ladders) == {(True, False): 62, (False, True): 6}
+    assert Counter((m.get("CD"), m.get("PP")) for m in ladders) == {
+        (True, False): 62, (False, True): 6, (None, None): 4,
+    }
+    assert all(m["CL"] and not m["Hp"] for m in ladders if "CD" not in m and "PP" not in m)
     assert sum(not m["O"] and not m["Hp"] for m in ladders) == 33
     assert {m["O"] for m in ladders if m["BN"] and not m["Hp"]} == {False, True}
     for check in checks.values():

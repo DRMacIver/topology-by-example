@@ -1,0 +1,18 @@
+id: 2027-01-02-drmaciver-homotopy-factors-and-closed-point-separation
+date: "2027-01-02"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2027-01-01-2328-2aa24e08a
+head_snapshot: 2027-01-02-0109-ddd8cffef
+delta_bits_mature: 0.003226
+points: 9
+commit: "ddd8cffef"
+notes: >-
+  David R. MacIver directed the work that changed content between the two measurements
+  (Codex), the pull request #3114, merged in #3115: compact point closures, local homotopy
+  of parallel paths, partial lifts of fundamental groups, and countable separation at closed
+  points of the Kolmogorov quotient. The bits are measured from the record low before the
+  base snapshot. The counting method did not change.

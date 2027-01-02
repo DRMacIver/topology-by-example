@@ -2318,7 +2318,7 @@ def GruenhageStratifiableDimEqualsLargeInd : Prop :=
     IsStratifiableSpace X → (CoveringDimLe n X ↔ LargeInductiveDimLe n X)
 
 /-- Whether `C_k(ℕ^ℕ)` is a `μ`-space [pearl-2007-open-problems-ii, Ch. 15, Problem 5 remark,
-p. 139; Type A (ZFC)]. Is `C_k(ℕ^ℕ)` (continuous real-valued functions on the irrationals with
+p. 148; Type A (ZFC)]. Is `C_k(ℕ^ℕ)` (continuous real-valued functions on the irrationals with
 the compact-open topology) a `μ`-space? -/
 def GruenhageCkIrrationalsIsMuSpace : Prop :=
   IsMuSpace C(ℕ → ℕ, ℝ)

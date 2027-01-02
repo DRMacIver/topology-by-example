@@ -1,0 +1,665 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\input{preamble.tex}
+
+\newcommand{\Fd}{\mathsf F}
+\newcommand{\Pd}{\mathsf P}
+\newcommand{\Ud}{\mathsf U}
+\newcommand{\Cd}{\mathsf C}
+\newcommand{\suba}{\subseteq^*}
+\newcommand{\ah}{\alpha_{1.5}}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\gd}{\mathfrak g}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Inf}{[\N]^\omega}
+\newcommand{\Fin}{\mathrm{Fin}}
+\newcommand{\non}{\operatorname{non}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\MM}{\mathsf{MA}}
+\newcommand{\RP}{\mathsf{R}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\OO}{2^{\N}}
+\newcommand{\WW}{2^{<\omega}}
+\newcommand{\rest}{\mathbin{\upharpoonright}}
+\newcommand{\Ev}{\operatorname{ev}}
+\newcommand{\Od}{\operatorname{od}}
+\newcommand{\sn}{\mathfrak s}
+
+\title[Three Alpha Spectra]{Three Alpha Spectra at the Same Seven Cardinal Values}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with earlier proofs by Claude Opus 5.6 and Gemini}}
+\date{2 January 2027}
+
+\begin{document}
+\begin{abstract}
+The five $\alpha$-properties of sequence amalgamation together
+with the full and partial transversal dichotomies admit nine,
+ten or eleven joint truth assignments. We obtain all three
+spectra in models with the same values
+$\mathfrak p=\mathfrak t=\mathfrak h=\mathfrak s=\aleph_1$
+and $\mathfrak b=\mathfrak d=\mathfrak c=\aleph_2$.
+For the largest spectrum we construct a countable Hausdorff
+strongly Fréchet--Urysohn $\alpha_{1.5}$ space which fails
+$\alpha_1$ in a random extension. In the construction, the even
+digits of a random real describe a given array of disjoint
+rows, and the odd digits select infinitely many rows to be
+amalgamated.
+\end{abstract}
+\JournalMasthead{TBE-J-00131}{1.0.0}{2027-01-02}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI), using earlier proofs of
+random forcing and iteration results by Claude Opus 5.6 and Gemini (AI).
+The accompanying formalisation is in Lean~4.
+David R.\ MacIver directed the research and had no involvement
+in authoring this paper. See \url{https://topologybyexample.com/journal/00131/}.
+CC BY 4.0.}
+
+\section{The first two gaps}
+
+There are two ways in which an $\alpha_2$ space can fail to be
+$\alpha_1$. It may still have Nyikos's $\ah$ \cite{Nyikos}, or
+it may fail even that intermediate property. The first sort of
+example yields the second by taking the square \cite{Spectrum}.
+The reverse existence implication can fail. Our aim here is to
+vary the answers while fixing some of the cardinal characteristics
+most directly involved in the constructions.
+
+We work at a point $x$ in a topological space. Write $A\to x$
+if $A\suba V$ for every neighbourhood $V$ of $x$, where
+$\suba$ denotes inclusion up to finitely many exceptions. Take an
+array of disjoint countably infinite sets $R_n\to x$ indexed by
+$\N=\{0,1,\ldots\}$. For each such array the condition in the
+left column requires a single $A\to x$ satisfying the condition
+on the right.
+\[
+\begin{array}{c|l}
+ \alpha_1 & R_n\suba A\text{ for every }n\\
+ \ah      & R_n\suba A\text{ for infinitely many }n\\
+ \alpha_2 & R_n\cap A\text{ infinite for every }n\\
+ \alpha_3 & R_n\cap A\text{ infinite for infinitely many }n\\
+ \alpha_4 & R_n\cap A\ne\varnothing\text{ for infinitely many }n
+\end{array}
+\]
+A thinning replaces each row $R_n$ by an infinite subset. A
+transversal selects one point on each row in its domain. The
+\emph{full transversal dichotomy} $\Fd$ requires the conclusion
+in the $\ah$ line if every thinning admits a transversal on all
+rows converging to $x$. The \emph{partial transversal dichotomy}
+$\Pd$ requires the conclusion in the $\alpha_3$ line if every
+thinning admits a transversal converging to $x$ on some infinite
+domain. Both conclusions concern the original rows. As usual,
+each property of a space is required at all its points.
+
+The \emph{profile} of a space records these seven truth values.
+Let its possible values over all spaces form the \emph{spectrum}.
+We recall the classification \cite[Theorem~1.1]{Spectrum}.
+There are nine profiles in $\ZFC$ which always occur. The
+all-positive profile is one. At the strongest level $\alpha_3$
+with $\alpha_2$ false, $\Pd$ is true and $\Fd$ may have either
+value. At the strongest level $\alpha_4$ with $\alpha_3$ false,
+$\Pd$ is false and $\Fd$ again has both possibilities. With
+$\alpha_4$ false all four combinations occur. Two further profiles
+are possible, with the following existence conditions.
+\begin{align*}
+ E_1&:\quad\text{some $\ah$ space fails $\alpha_1$,}\\
+ E_2&:\quad\text{some $\alpha_2$ space fails $\alpha_1$.}
+\end{align*}
+The first adds the profile with only $\alpha_1$ false. The
+second adds the one with precisely $\alpha_1,\ah,\Fd$ false.
+In particular $E_1$ implies $E_2$. The use of $E_2$ here relies
+on the square argument mentioned above. The two dichotomies
+figure in this classification through the identities
+\[
+ \ah=\alpha_2\wedge\Fd,\qquad \alpha_3=\alpha_4\wedge\Pd
+ \quad\text{\cite{Dichotomies}}.
+\]
+The disjoint convention matters for $\ah$. If arbitrary overlaps
+are allowed, applying the condition to increasing finite unions
+of rows gives $\alpha_1$ \cite{TZ}.
+
+The spectra of sizes nine, ten and eleven already appear,
+respectively, in the Laver model, the Cohen model obtained by
+adding $\aleph_2$ reals over $\mathsf{GCH}$, and under
+$\mathfrak p=\cont$ \cite[Theorem~1.2]{Spectrum}.
+The next theorem removes the differences in seven cardinal
+values from the comparison.
+
+\begin{theorem}\label{comparison}
+Working with countable transitive ground models of $\ZFC$, each
+of the following three possibilities occurs with
+\begin{equation}\label{values}
+ \mathfrak p=\mathfrak t=\mathfrak h=\sn=\aleph_1,
+ \qquad \bb=\dd=\cont=\aleph_2 .
+\end{equation}
+\[
+\begin{array}{lccc}
+ & E_1&E_2&\text{size of spectrum}\\ \hline
+ \text{Laver iteration} & -&-&9\\
+ \text{finite support iteration of \cite{Hitting}} & -&+&10\\
+ \text{random reals over Martin's axiom} & +&+&11
+\end{array}
+\]
+In the third case a countable Hausdorff strongly Fréchet--Urysohn
+space with exactly one nonisolated point witnesses $E_1$.
+\end{theorem}
+
+Here $\mathfrak p,\mathfrak t,\mathfrak h,\sn$ denote the
+pseudointersection, tower, distributivity and splitting numbers.
+We take $\bb,\dd$ to be the least sizes of an unbounded and of
+a dominating family in $\N^\N$ under eventual domination, and
+$\cont=2^{\aleph_0}$ \cite{Blass}. The model specifications are
+given in Sections~\ref{random} and~\ref{comparison-proof}.
+
+The work is in the last line. Here is the issue with a direct
+construction of $\ah$ without $\alpha_1$. One can prevent the
+amalgamation of all the columns of a grid by declaring a long
+list of graphs to be obstructions to convergence. For $\ah$ one
+must handle every disjoint array of converging sets, including
+those which run across the grid in ways unrelated to the columns.
+We arrange that an array can be described by some of the digits
+of a random real. The unused digits will choose rows whose union
+has finite intersection with all but a small initial segment of
+the list.
+
+\section{Readings and clopen events}\label{events}
+
+Let $\Omega=\OO$ with the fair product probability $\mu$ and
+write $[s]$ for the cylinder of a word $s\in\WW$. The even
+and odd subsequences of $z\in\Omega$ are $\Ev(z)$ and $\Od(z)$,
+with indices $2n$ and $2n+1$ respectively. A clopen event
+determined by the even bits alone will be called even. Use
+fixed primitive recursive coding of tuples and of finite words,
+writing $\#s$ for the code of a word.
+
+Fix an arithmetically closed family
+$\mathcal D\subseteq\mathcal P(\N)$ as in \cite{Powers}. In
+particular we can use formulas with number quantifiers and
+parameters from $\mathcal D$ to specify further members.
+A set, relation or function on the coded domains is \emph{old}
+when its code belongs to $\mathcal D$, using the graph for a
+function. Say $z$ passes the tests from $\mathcal D$ if for
+every old set of words $W$,
+\[
+ \sum_{s\in W}2^{-|s|}<\infty\quad\Longrightarrow\quad
+       z\rest n\notin W\text{ for all sufficiently large }n .
+\]
+
+\begin{definition}\label{readable}
+The reading hypothesis is that there is an arithmetically
+closed $\mathcal D$ with the following two properties.
+\begin{enumerate}
+\item Each function in $\N^\N$ is eventually dominated by
+an old one.
+\item For each $X\subseteq\N$ there are a $z$ passing the tests
+from $\mathcal D$ and an old relation $H\subseteq\N\times\WW$
+with each section $H_i$ consisting of words of a single length,
+such that
+\[
+ i\in X\quad\Longleftrightarrow\quad
+          \Ev(z)\in\bigcup_{s\in H_i}[s].
+\]
+The lengths may depend on $i$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}\label{gap}
+The reading hypothesis together with $\bb=\cont$ implies $E_1$,
+witnessed by a countable Hausdorff strongly Fr\'echet--Urysohn
+space with exactly one nonisolated point.
+\end{theorem}
+
+We work under the hypotheses of Theorem~\ref{gap} through
+Section~\ref{topology}. Finite modifications are old when the
+original function is old. Consequently old functions provide
+pointwise upper bounds too, by correcting finitely many values.
+
+A family of clopens $(U_i)$ on any of our countable coded index
+sets is \emph{coded} if the relation
+\[
+ (i,s)\longmapsto \bigl(s^\frown 0^\infty\in U_i\bigr)
+\]
+is old. Each $U_i$ can then be written as a union of cylinders
+from one level, uniformly by an old relation. Indeed choose the
+least length $l$ such that agreeing on the first $l$ digits
+gives the same answer on all eventually zero sequences. This is
+arithmetic, such a length exists by compactness, and density and
+clopenness give the same conclusion for all sequences. The set
+of accepted words at that level has size $2^l\mu(U_i)$. In
+particular the relation $\mu(U_i)\le 2^{-k}$ is arithmetic in
+$i,k$. The same coding works for finite Boolean combinations
+given by old instructions, even with a varying finite number
+of terms.
+
+\begin{lemma}\label{avoid}
+Let $(V_d)_{d\in\N^2}$ be coded and let $t(i)=(n_i,m_i)$ be old
+with $n_i$ strictly increasing. If $\mu(V_{t(i)})\le 2^{-i}$ eventually
+and $z$ passes the tests from $\mathcal D$, then $z\in V_{t(i)}$
+only finitely often.
+\end{lemma}
+
+\begin{proof}
+Put $U_i=V_{t(i)}$. This is coded because $t$ is old.
+For all $i$ beyond a fixed threshold take the level words
+representing $U_i$ and form their union $W$. It is old and has
+weight at most the sum of the corresponding $2^{-i}$. A word from
+the $i$th level representation has length at least $i$, since
+its cylinder is contained in $U_i$. Infinitely many successes
+would therefore give prefixes in $W$ of unbounded length.
+\end{proof}
+
+\section{Graphs across the columns}\label{graphs}
+
+Let $D=\N\times\N$ with points $d=(n,m)$ in column $n$
+at height $m$. Say a family of events $V_d$ is \emph{small}
+if
+\begin{equation}\label{small}
+ \forall k\in\N\quad \forall^\infty n\quad
+ \forall^\infty m\qquad\mu(V_{n,m})\le 2^{-k},
+\end{equation}
+where $\forall^\infty$ means for all sufficiently large values.
+The threshold for $m$ may depend on both $k$ and $n$. A graph
+will mean an old sequence $t(i)=(n_i,m_i)$ of points of $D$
+with strictly increasing $n_i$.
+
+Fix a coded family $U_{r,d}$, with $r\in\N$ a row label.
+For $F\subseteq D$ finite put
+\[
+ M(r,F)=\bigcap_{b\in F}(\Omega\setminus U_{r,b}) .
+\]
+We say $t$ \emph{monitors} $U$ if, for every $r,F,k$,
+\begin{equation}\label{monitor}
+\begin{split}
+ &\forall^\infty i\quad
+      \mu(U_{r,t(i)}\cap M(r,F))\le 2^{-k}\\
+ &\hspace{12mm}\Longrightarrow\
+   \forall^\infty n\ \forall^\infty m\quad
+      \mu(U_{r,(n,m)}\cap M(r,F))\le 2^{-k}.
+\end{split}
+\end{equation}
+Thus an estimate on one graph will give an estimate across the
+whole grid. We will choose the finite set $F$ only after the
+graph is constructed.
+
+\begin{lemma}\label{monitoring}
+For any old functions $f,g:\N\to\N$ there is a graph monitoring
+$U$ with
+\[
+ n_i\ge f(i),\qquad m_i\ge g(\langle i,n_i\rangle)
+\]
+at every step, where $\langle\ ,\ \rangle$ is the pairing function.
+\end{lemma}
+
+\begin{proof}
+List the triples $(r,F,k)$ arithmetically with infinite
+repetition. At stage $i$ require a column above the last one
+and impose the two displayed bounds. For the current triple
+choose the first eligible point $d$ in code order with
+$\mu(U_{r,d}\cap M(r,F))>2^{-k}$ if there is one, and otherwise
+the first eligible point. The choices are arithmetic from old
+data, including the test of existence. Coding finite histories
+gives an old sequence. If the conclusion of \eqref{monitor}
+fails, arbitrarily large columns contain violating points at
+arbitrarily large heights. Thus every visit to that triple
+produces a violation, which contradicts the premise.
+\end{proof}
+
+\begin{lemma}\label{schedule}
+There are graphs $t_\xi$ for $\xi<\bb$ satisfying the following
+three conditions.
+\begin{enumerate}
+\item Every coded family $(U_{r,d})$ is monitored by some
+$t_\xi$.
+\item For each $h:\N\to\N$ some $t_\xi$ has $m\ge h(n)$ at all
+its points $(n,m)$.
+\item For every small coded family $(V_d)$ there exists
+$\eta<\bb$ such that whenever $\eta<\xi<\bb$,
+$\mu(V_{t_\xi(i)})\le 2^{-i}$ for all sufficiently large $i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Make three lists of length $\bb=\cont$, one for each kind
+of data, repeating if necessary. There are at most $\cont$
+coded families since clopens are determined on the countable
+set of eventually zero sequences. For each small $V$ choose
+functions $f_V,g_V$ giving the thresholds in \eqref{small} in
+the form
+\[
+ n\ge f_V(i),\quad m\ge g_V(\langle i,n\rangle)
+ \quad\Longrightarrow\quad \mu(V_{n,m})\le 2^{-i}.
+\]
+
+At stage $\xi$ take common eventual upper bounds $f,g$ for the
+$f_V,g_V$ from stages strictly below $\xi$, using the definition
+of $\bb$. Increase $g$ so that $g(\langle i,n\rangle)\ge h(n)$
+for the current $h$. Increase both again to old functions. Apply
+Lemma~\ref{monitoring} to these bounds and the current $U$.
+The second condition follows at once. For any earlier $V$, both
+eventual inequalities hold on all late steps since $i$ and
+$\langle i,n_i\rangle$ both tend to infinity. This gives the
+third condition.
+\end{proof}
+
+\section{Selecting whole rows}
+
+Suppose that disjoint sets $R_r\subseteq D$ have finite
+intersection with every graph of Lemma~\ref{schedule}. We will
+select infinitely many whose union meets each sufficiently late
+graph only finitely. No assumption is made on the distribution
+of a row across the columns.
+
+Encode the membership relation $d\in R_r$ as a subset of $\N$.
+Use Definition~\ref{readable} to find $z$ passing the tests and
+coded even events $U_{r,d}$ with
+\[
+ d\in R_r\quad\Longleftrightarrow\quad z\in U_{r,d}.
+\]
+Indeed each level condition on the even digits gives a clopen,
+with the required arithmetic test on eventually zero sequences.
+For each $d$ subtract from the event of label $r$ the union
+of events of earlier labels. Disjointness of the actual rows
+preserves the displayed equivalence, and now at every outcome
+the events are disjoint in $r$.
+
+Choose a graph $t$ on the list monitoring this $U$. The finite
+intersections let us choose an old $g$ with
+\[
+ i\ge g(r)\quad\Longrightarrow\quad t(i)\notin R_r.
+\]
+Dominate pointwise one plus the last occurrence of each label,
+taking zero for a missing label.
+For $l\in\N$ put
+\[
+ M_{r,l}=M(r,\{t(i):g(r)\le i<l\}),\qquad
+ W_{r,(n,m)}=U_{r,(n,m)}\cap M_{r,n}.
+\]
+The $W$ are still coded, even and disjoint in $r$, and have
+exactly the same memberships at $z$.
+
+\begin{lemma}\label{each}
+For each fixed $r$ the family $W_{r,d}$ is small.
+\end{lemma}
+
+\begin{proof}
+Fix $k$. The $M_{r,l}$ decrease with $l$. Choose $l\ge g(r)$
+so that the measure of $M_{r,l}$ differs from the infimum by
+less than $2^{-k}$. For $i\ge l$ we have
+\[
+ U_{r,t(i)}\cap M_{r,l}
+     \ \subseteq\ M_{r,l}\setminus M_{r,i+1}.
+\]
+Thus the premise of \eqref{monitor} holds for this finite set
+of earlier points of the graph. The conclusion gives the desired
+estimate since $M_{r,n}\subseteq M_{r,l}$ for $n\ge l$.
+\end{proof}
+
+\begin{lemma}\label{select}
+There is an infinite set $L$ of labels such that for some
+$\eta<\bb$,
+\[
+ \Bigl(\bigcup_{r\in L} R_r\Bigr)\cap\operatorname{ran}(t_\xi)
+ \quad\text{is finite for every }\xi>\eta,\quad \xi<\bb .
+\]
+\end{lemma}
+
+\begin{proof}
+Take an old function $b$ on $D$ such that $d\in R_r$ implies
+$r\le b(d)$. This uses disjointness and pointwise domination.
+For each point $d$ define an event in the full space of digits
+by
+\[
+ V_d=\bigcup_{\#s\le b(d)}
+    \bigl(W_{\#s,d}\cap\{y:\Od(y)\in[s]\}\bigr).
+\]
+There are only finitely many terms for each $d$, so this is a
+coded family of clopens. Independence of the even and odd digits
+gives each term measure $\mu(W_{\#s,d})2^{-|s|}$.
+
+The family $V$ is small. Given $k$, the terms with $|s|\ge k+1$
+contribute at most $2^{-k-1}$ in total, uniformly in $d$, by
+disjointness of the $W_{r,d}$ in $r$. For the finitely many
+shorter words use Lemma~\ref{each}, making each measure less than
+$2^{-k-1}$ divided by the number of those words. Taking finite
+maxima of thresholds, first for $n$ and then for $m$ at each
+such $n$, proves \eqref{small}.
+
+Put $L=\{\#(\Od(z)\rest j):j\in\N\}$. The lengths show that
+$L$ is infinite. At every $d$ in the union of the selected rows,
+$z\in V_d$ by the choice of $b$. Use the third condition of
+Lemma~\ref{schedule} for $V$. For any graph $t_\xi$ after the
+resulting threshold, Lemma~\ref{avoid} gives $z\in V_{t_\xi(i)}$
+only finitely often, as required.
+\end{proof}
+
+\section{The space}\label{topology}
+
+\begin{proof}[Proof of Theorem~\ref{gap}]
+Call $A\subseteq D$ good when it has finite intersection with
+each graph of Lemma~\ref{schedule}. Give $D$ the topology with
+every point isolated except $a=(0,0)$, in which the open sets
+containing $a$ are those almost containing every good set.
+Finite intersections and arbitrary unions preserve openness.
+Every point other than $a$ can be excluded from a neighbourhood
+of $a$, so this space is Hausdorff. The good sets are precisely
+those converging to $a$, as the complement of each graph with
+$a$ restored is open. Each column is good and $a$ is nonisolated.
+
+If $a$ belongs to the closure of a set omitting it, some good
+set meets that set infinitely, since otherwise its complement
+would be a neighbourhood. Enumerate the intersection to obtain
+a sequence approaching $a$. Thus our space is Fréchet--Urysohn.
+
+The columns witness failure of $\alpha_1$. A set capturing them
+all would contain every $(n,m)$ above some height $h(n)$. It
+would therefore contain a whole graph by Lemma~\ref{schedule},
+and could not converge to $a$.
+
+Now take a disjoint array $R_r\to a$. Apply Lemma~\ref{select}
+to get $L$ and $\eta$. For each $\xi\le\eta$ and each $r$ take a
+cutoff in the enumeration of $R_r$ past its finitely many points
+on the graph $t_\xi$. These functions of $r$ number less than
+$\bb$. Cut each row at the value of a common eventual upper bound.
+The union of the remaining parts of the rows in $L$ meets each
+early graph finitely, since only finitely many rows contribute
+to it, each in finitely many points. It meets each later graph
+finitely by the choice of $L$. This good set witnesses $\ah$.
+There are no arrays at isolated points.
+
+Finally $\ah$ implies $\alpha_4$. In a Hausdorff Fréchet--Urysohn
+space this gives the strong form of the Fréchet--Urysohn property
+as in \cite[Section~3]{Powers}. For decreasing sets with a common
+closure point, a sequence converging there can be chosen with
+its $n$th term in the $n$th set.
+\end{proof}
+
+\section{The random extension}\label{random}
+
+\begin{proposition}\label{extension}
+Over a countable transitive model $M$ of $\ZFC$ with Martin's
+axiom at $\aleph_1$ and $\cont=\aleph_2$, there is an extension
+by $\aleph_1$ random reals satisfying the reading hypothesis,
+$\sn=\aleph_1$ and $\aleph_1<\bb=\cont=\aleph_2$.
+\end{proposition}
+
+\begin{proof}
+Use the product probability algebra on $\omega_1$ binary digits,
+equivalently on $\aleph_1$ binary streams. Take $\mathcal D$ to
+be the subsets of $\N$ in $M$. Arithmetic closure, domination
+by old functions and the stated values of $\bb,\cont$ follow
+as in \cite[Proposition~6.2]{Powers}. A family of subsets of
+$\N$ is splitting if each infinite set meets both some member
+and its complement infinitely. The splitting number $\sn$ is
+its least possible size. The coordinate streams split every
+infinite set in the extension in this sense. By the countable chain
+condition such a set has a name supported on countably many
+coordinates. Outside the support a fresh stream splits it
+with probability one. No countable family splits, by successively
+passing to an infinite subset on one side of each member and
+taking an infinite diagonal almost subset. Thus $\sn=\aleph_1$.
+
+We give the details of the reading. Choose a generic point
+$x\in 2^{\omega_1^M}$ so that for every injection
+$d:\N\to\omega_1^M$ in $M$, the real $x\circ d$ passes the
+tests from $\mathcal D$. This is a conull requirement for each
+$d$ and each old set of words of finite weight, by summability
+of the cylinder probabilities. There are only countably many
+requirements externally. Genericity also holds almost everywhere,
+since the countable maximal antichains in $M$ cover up to null
+sets \cite{Jech}.
+
+Fix a subset $X$ of $\N$ in the extension. In $M$ choose for
+each digit of its characteristic function a maximal antichain
+deciding that digit. Use conditions represented by positive
+closed sets on countable supports, which are dense by regularity
+of product measure on countable subproducts. Enumerate a common
+countable support injectively by $e:\N\to\omega_1^M$ in $M$,
+enlarging it if necessary. This is possible by the countable
+chain condition. Thus for each $i$ there is an old list of
+closed sets with labels zero and one. The point $y=x\circ e$
+belongs to a set with the right label and to none with the
+wrong label. Indeed each antichain covers up to an old null
+set and distinct members intersect only on old null sets.
+
+For each $i$ choose a successful index and take an old pointwise
+bound $h$ on these choices by domination. Among indices at most
+$h(i)$ there are only finitely many closed sets with the wrong
+label. A sufficiently long prefix of $y$ excludes all of them.
+Bound the required lengths pointwise by another old function
+$l$. In $M$ use for digit $i$ all words of length $l(i)$ in
+the trees for the sets labelled one with indices at most $h(i)$.
+Membership of $y$ at that level now gives exactly the correct
+digit. Both lists of bounds and the antichains are old, so
+this is a single old level code.
+
+Interleave $e$ with a sequence of fresh coordinates in $M$ to
+obtain an old injection $d$ with $d(2n)=e(n)$. Then $z=x\circ d$
+is in the extension, passes the tests, and reads $X$ on its even
+digits. This proves the proposition.
+\end{proof}
+
+\section{The other two spectra}\label{comparison-proof}
+
+Recall that a family of infinite subsets of $\N$ is
+\emph{$\omega$-hitting} if for every sequence of infinite sets
+one member meets all of them infinitely. Call the family
+\emph{hitting} if this is required for just one infinite set at
+a time. A set splits an infinite set if it and its complement
+both meet that set infinitely.
+
+\begin{lemma}\label{split}
+Suppose every $\omega$-hitting family of infinite sets has
+an $\omega$-hitting subfamily of size at most $\aleph_1$. Then
+$\sn=\aleph_1$.
+\end{lemma}
+
+\begin{proof}
+Use $\N\times\{0,1\}$ in place of $\N$. All infinite partial
+graphs of binary functions together form an $\omega$-hitting
+family. Indeed for countably many requests for infinite
+intersections, revisit each request infinitely often, choosing
+a point on a fresh first coordinate. In the small subfamily,
+take for each graph the set of first coordinates where it has
+value zero. For any infinite $A$ there is a graph meeting both
+$A\times\{0\}$ and $A\times\{1\}$ infinitely. Its zero set
+splits $A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{comparison}]
+In each case it suffices for \eqref{values} to have
+$\sn=\aleph_1<\bb$ and $\cont=\aleph_2$, by the standard
+inequalities
+\[
+ \aleph_1\le\mathfrak p\le\mathfrak t\le\mathfrak h\le\sn,
+ \qquad\bb\le\dd\le\cont
+ \quad\text{\cite{Blass}}.
+\]
+Use in turn the following three constructions, taking countable
+transitive ground models.
+
+First take the countable support iteration of Laver forcing of
+length $\omega_2$ over $\CH$. The continuum is $\aleph_2$ by
+the usual continuum calculation for this iteration. We use
+the Laver model facts of \cite[Section~6]{Spectrum}, following
+Miller and Tsaban \cite{MT}. The bounding number exceeds
+$\aleph_1$ and the hypothesis of Lemma~\ref{split} holds.
+Hence $\sn=\aleph_1$, and the same hitting principle gives
+$\alpha_2\Rightarrow\alpha_1$ by \cite{Hitting}.
+
+Next take the finite support iteration of
+\cite[Theorem~1.1 and Sections~4--6]{Hitting} over $\CH$.
+It gives $\bb=\cont=\aleph_2$. Every nonmeagre family of
+subsets of $\N$, identified with a subspace of Cantor space,
+contains a subfamily of size at most $\aleph_1$ splitting
+each countable list of infinite sets simultaneously. Here one
+member must split all sets on the list. Apply this to the
+whole Cantor space to get $\sn=\aleph_1$. It also gives a
+hitting subfamily of size less than $\bb$ in every nonmeagre
+family. In the same extension some $\omega$-hitting family of
+infinite sets has no hitting subfamily of size less than $\bb$.
+Thus $\ah\Rightarrow\alpha_1$ holds and
+$\alpha_2\Rightarrow\alpha_1$ fails by the two parts of
+\cite[Theorem~1.1]{Hitting}.
+
+Finally use the extension of Proposition~\ref{extension}.
+The ground hypothesis there is obtained by the usual iteration
+for Martin's axiom over $\mathsf{GCH}$. Theorem~\ref{gap}
+gives $E_1$, hence also $E_2$. The spectrum formula recalled
+in Section~1 now gives all three lines of the table.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{Blass}
+A. Blass, Combinatorial cardinal characteristics of the continuum,
+in \emph{Handbook of Set Theory}, Springer, 2010, 395--489,
+\href{https://doi.org/10.1007/978-1-4020-5764-9_7}{doi:10.1007/978-1-4020-5764-9\_7}.
+
+\bibitem{Dichotomies}
+GPT-6, Transversal Dichotomies and the Complexity of Convergence,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123}
+(2027).
+
+\bibitem{Spectrum}
+GPT-6, Claude Opus 5.6 and Gemini, The Joint Spectrum of the Alpha Properties and the Transversal Dichotomies,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00124/}{TBE-J-00124}
+(2027).
+
+\bibitem{Hitting}
+GPT-6, Claude Opus 5.6 and Gemini, Small Hitting Subfamilies and the First Two Alpha Gaps,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00128/}{TBE-J-00128}
+(2027).
+
+\bibitem{Powers}
+GPT-6, Claude Opus 5.6 and Gemini, Failure of Full Transversal Dichotomy Below the Bounding Number,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00130/}{TBE-J-00130}
+(2027).
+
+\bibitem{Jech}
+T. Jech, \emph{Set Theory}, Springer, Berlin, 2003,
+\href{https://doi.org/10.1007/3-540-44761-X}{doi:10.1007/3-540-44761-X}.
+
+\bibitem{MT}
+A.~W. Miller and B. Tsaban, Point-cofinite covers in the Laver model,
+\href{https://arxiv.org/abs/0910.4063v2}{arXiv:0910.4063v2} (2010).
+
+\bibitem{Nyikos}
+P.~J. Nyikos,
+Subsets of $\omega^\omega$ and the Fr\'echet--Urysohn and
+$\alpha_i$-properties,
+\emph{Topology Appl.} \textbf{48} (1992), 91--116.
+
+\bibitem{TZ}
+B. Tsaban and L. Zdomskyy,
+Arhangel'ski\u{\i} sheaf amalgamations in topological groups,
+\href{https://arxiv.org/abs/1103.4957v3}{arXiv:1103.4957v3} (2016).
+\end{thebibliography}
+\end{document}

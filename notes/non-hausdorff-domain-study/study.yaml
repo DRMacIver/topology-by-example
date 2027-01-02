@@ -1,6 +1,6 @@
 id: non-hausdorff-domain-theory
 name: Non-Hausdorff topology and domain theory
-status: design
+status: research
 ambient:
   - t0
 properties:
@@ -31,3 +31,8 @@ properties:
   - first-countable
   - second-countable
   - baire
+  # Block 5: Quasi-metrics and convergent play (4)
+  - quasi-metrizable
+  - completely-quasi-metrizable
+  - convergently-strongly-choquet
+  - quasi-polish

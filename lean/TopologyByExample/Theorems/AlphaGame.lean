@@ -56,19 +56,16 @@ theorem relative_absorption (h : Wins .compact .fin .history X) (x : X) :
   exact he E (fun _ h ↦ (hE h).2) hc ⟨hi, fun U hu ↦
     (hs U hu).subset (sdiff_subset_sdiff_left (hE.trans sdiff_subset))⟩
 
-private theorem base (h : Wins .compact .fin .history X)
-    (hp : CountableClosedPseudocharacter X) (x : X) :
-    ∃ B : ℕ → Set X, (∀ n, x ∈ B n) ∧ Antitone B ∧
-      (∀ S, Alpha.Converges x S → ∀ n, (S \ B n).Finite) ∧
-      ∀ U : Set X, IsOpen U → x ∈ U → ∃ n, B n ⊆ U := by
-  obtain ⟨V, hv, hx, hs⟩ := relative_absorption h x
+omit [Alpha.Space .four X] in
+/-- One decreasing sequence at x is a relative neighbourhood base
+simultaneously on every relatively compact set. -/
+theorem relative_basis (hp : CountableClosedPseudocharacter X) (x : X) :
+    ∃ P : ℕ → Set X, Antitone P ∧ (∀ n, IsOpen (P n) ∧ x ∈ P n) ∧
+      ∀ V : Set X, WayBelowOpen V univ →
+        ∀ U : Set X, IsOpen U → x ∈ U → ∃ n, V ∩ P n ⊆ U := by
   obtain ⟨P, hd, ho, he⟩ := hp.exists_antitone x
-  refine ⟨fun n ↦ V ∩ P n, fun n ↦ ⟨hx (mem_saturation_singleton x), (ho n).2⟩,
-    fun _ _ hij ↦ inter_subset_inter Subset.rfl (hd hij), ?_, ?_⟩
-  · intro S hc n
-    rw [sdiff_inter]
-    exact (hs _ hc).union (hc _ ((ho n).1.mem_nhds (ho n).2))
-  intro U hu hxu
+  refine ⟨P, hd, ho, ?_⟩
+  intro V hv U hu hxu
   let W (n) := U ∪ (closure (P n))ᶜ
   have hm : Monotone W := fun _ _ hij ↦
     union_subset_union Subset.rfl (compl_subset_compl.mpr (closure_mono (hd hij)))
@@ -91,6 +88,19 @@ private theorem base (h : Wins .compact .fin .history X)
     exact hya
   exact (hm (hn (mem_range_self ⟨A, ha⟩)) hyw).resolve_right
     (fun h ↦ h (subset_closure hy.2))
+
+private theorem base (h : Wins .compact .fin .history X)
+    (hp : CountableClosedPseudocharacter X) (x : X) :
+    ∃ B : ℕ → Set X, (∀ n, x ∈ B n) ∧ Antitone B ∧
+      (∀ S, Alpha.Converges x S → ∀ n, (S \ B n).Finite) ∧
+      ∀ U : Set X, IsOpen U → x ∈ U → ∃ n, B n ⊆ U := by
+  obtain ⟨V, hv, hx, hs⟩ := relative_absorption h x
+  obtain ⟨P, hd, ho, hb⟩ := relative_basis hp x
+  refine ⟨fun n ↦ V ∩ P n, fun n ↦ ⟨hx (mem_saturation_singleton x), (ho n).2⟩,
+    fun _ _ hij ↦ inter_subset_inter Subset.rfl (hd hij), ?_, hb V hv⟩
+  intro S hc n
+  rw [sdiff_inter]
+  exact (hs _ hc).union (hc _ ((ho n).1.mem_nhds (ho n).2))
 
 /-- The k-Menger strategy and countable closed pseudocharacter collapse
 the entire interval from α₄ to α₁. -/

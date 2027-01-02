@@ -94,6 +94,40 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `DeltaSetPaths` bound the size of compact subspaces and path images.
   `WeaklySigmaDiscreteKernels` constructs closed discrete kernels.
   `Spaces/PsiDiscreteCovers` includes local countability criteria.
+* `Theorems/QuasiDefs` defines quasi-metrizability, Smyth completeness,
+  convergent strong Choquet play and quasi-Polishness. `QuasiBase`,
+  `QuasiGame` and `QuasiForward` prove the game characterisation in
+  `QuasiPolish`. `QuasiLocal` covers locally compact sober spaces and
+  `QuasiClassical` identifies regular quasi-Polish spaces with Polish spaces.
+  `QuasiTransfers`, `QuasiGDelta`, `QuasiPi` and `QuasiExtensions`
+  treat constructions by distances. `QuasiStrategy`, `QuasiStrategyPi`,
+  `QuasiStrategyExtensions`, `QuasiImages` and `QuasiQuotients` treat
+  constructions by games. `QuasiNeighbourhoods` localises the quotient
+  argument. `QuasiDoubleOrigin` and `QuasiSorgenfrey` give examples
+  separating the properties.
+  `QuasiAnalytic` and `QuasiProductive` relate quasi-Polish spaces to Baire
+  space. `QuasiOuter` and `QuasiGenerated` give countable type and compact
+  coherence. `QuasiScott` treats convergent strategies on C-spaces, with
+  `QuasiScottExamples`, `QuasiScottSupports` and `QuasiScottTests` covering
+  powers of Sierpiński space and compact Hausdorff probes. `QuasiLong`
+  and `QuasiMoore` give obstructions to quasi-metrizability, and
+  `QuasiMeasurable` treats the measurable cardinal bound.
+* `Theorems/DomainQuasiMetricGame` builds a Smyth-complete quasi-metric
+  from convergent play and a compatible quasi-metric. `DomainQuasiMetric`,
+  `DomainQuasiLocal`, `DomainQuasiOrder`, `DomainQuasiScattered` and
+  `DomainQuasiCount` treat compactness, order and countability.
+  `DomainQuasiSober`, `DomainQuasiCountSober` and `DomainQuasiCountCore`
+  relate convergent strategies to sobriety and core-compactness.
+  `DomainQuasiCompactOpen` treats countable tests on compact neighbourhoods.
+  `DomainQuasiExtension`, `DomainQuasiSmyth` and `DomainQuasiSmythMetric`
+  give transfer theorems. `DomainQuasiCountOmega`, `DomainQuasiChains`,
+  `DomainQuasiNoeth` and `DomainQuasiTree` give ordinal and tree examples.
+* `Theorems/DomainQuasiMAOrder`, `DomainQuasiMAPredecessors` and
+  `DomainQuasiMartin` prove the result for first-countable locally compact
+  Scott dcpos under Martin’s axiom at ℵ₁. `DomainQuasiTwins`,
+  `DomainQuasiTwinsOrder`, `DomainQuasiTwinsCompact`, `DomainQuasiTwinsScott`
+  and `DomainQuasiTwinsGame` develop the tagged product construction.
+  `DomainQuasiLuzin` supplies the counterexample from a Luzin set.
 * `Theorems/CompletelyBaireCriteria` treats closed subspaces using
   well-filteredness and the nodec property. `Spaces/RealDirectSumVolterra`
   separates two dense Gδ sets by the sign of the last nonzero coordinate.
@@ -4422,6 +4456,15 @@ In [the power gap](../notes/forcing/topological-models/covered-forests.md), the
 [covered nodes](TopologyByExample/Forcing/ForestNodes/Successor.lean) in four iterations.
 Two further [iterations with sorting](TopologyByExample/Forcing/TraceForest/Refined.lean)
 give refined splitting without Souslin trees.
+
+The [forest of Souslin trees](TopologyByExample/Forcing/ForestSystems/Forest.lean) uses
+finite levels of antichains to destroy every ground-model Souslin tree while keeping the
+nodes of a compact L-space tight. The [iteration](TopologyByExample/Forcing/ForestSystems/ForestMix.lean)
+adds ladder uniformisation. It gives [models without a closed partition](TopologyByExample/Forcing/ForestSystems/NoPartition.lean)
+and [models with one](TopologyByExample/Forcing/ForestSystems/PartitionRows.lean).
+The [proof outline](../notes/forcing/universe-principles/l-fails-lean-plan.md#8-the-forest-iteration)
+explains the proper isomorphism condition and the fusion argument.
+
 [Another page](TopologyByExample/Forcing/MODELS.md) lists the models which are built with it, among them the Miller,
 Laver, Cohen and random extensions, and the theorems of `Forcing/Universe` on the values of topological properties.
 
@@ -6521,6 +6564,41 @@ one, `Theorems/SequentialOrderTwo` obtains partial lifts of the fundamental
 groups from compact point closures and the local path condition. The
 parameter spaces of the finite relations are compact and sequential.
 
+`Theorems/CompactPointClosures` defines compact point closures, and
+`LocalParallelPaths` gives criteria for local homotopy of parallel paths.
+`PartialLiftInvariance` shows that this path condition and partial lifts
+pass both ways along the Kolmogorov quotient.
+`CompactPointConsequences` applies compact point closures to closed
+specialisations, covering properties and countable compactness.
+`CountableClosedPointSeparation` separates a closed point of the
+Kolmogorov quotient from a countable closed discrete set. It also passes
+compact point closures both ways along the quotient.
+`VanDouwenPointSeparation` obtains this condition on D-spaces by
+lifting closed points to their unique representatives.
+`SeparatedPointClosures` uses uniqueness of closed specialisations in
+this quotient to obtain compact point closures in arbitrary dimension.
+`CompactPointTests`, `ClosedPointSeparationConsequences` and
+`ClosedPointSeparationRetraction` use this to control compact images,
+connectedness and compact neighbourhoods.
+`ClosedPointPathComponents` uses the absence of Cantor copies to give a
+common specialisation in each path component. `FocalComponentCovers`
+uses open components to obtain disjoint refinements and homotopy units.
+
+`PartialLiftEuler` treats abelian fundamental groups with partial lifts.
+`CompactPointSupports` supplies multiplicity-two covers of finite families
+of simplices. `HSpaceOneDegree`, `HSpaceOneIntegral` and
+`CompactPointHomology` use them to bound the homology of H-spaces, first
+over fields and then over the integers. `HSpacePathRefinement`,
+`CyclicCoverHomology` and `HSpaceAsphericalLifts` pass to a locally path
+connected refinement and its universal cover to deduce asphericity.
+
+`CurveCircleTransversal` finds two disjoint finite sets each meeting
+every embedded circle. `CurveRankReduction` and `CurveRankConsequences`
+transfer the resulting criteria for local homotopy of paths, finite
+generation and partial lifts along a sequential equivalence followed by
+a homotopy equivalence. `ClosedPointRank` constructs the comparison using
+the graph of closed specialisation in the Kolmogorov quotient.
+
 `Theorems/AlphaWeakClosure*` tests weak bases on the limits of a countable
 set. It uses hereditary paracompactness, hereditary collectionwise normality,
 and the codes of limits in completely normal spaces to recover α₁ or strict
@@ -6939,6 +7017,14 @@ General results extracted from solutions of open problems:
 - `Theorems/ScottParacompact` and `ScottCountable` obtain compact
   neighbourhoods in Scott spaces from covering hypotheses. The second
   argument uses countable sets of closed points in the Kolmogorov quotient.
+- [`Theorems/ScottGames/`](../notes/non-hausdorff-domain-study/scott-games/README.md)
+  studies weakening first countability in the Scott sobriety theorem.
+  `PacketScott` and `SeqPacket` construct a bisequential locally compact
+  nonsober Scott dcpo in ZFC. `SequentialScott` and `ScottGame` treat the
+  W game under CH, a Luzin set and Martin's axiom. `WAnchors` tracks the
+  refinement trees and `Expanded` relates universal sobriety to convergent
+  strong Choquet play. `Convergence` treats countable tightness, Fréchet
+  selection, coherent local compactness and the Smyth powerdomain.
 - `Spaces/UltrafilterFenceFan` separates paracompactness from strong
   paracompactness in a countable scattered space with closed compact sets.
 - `Theorems/FenceArms/` joins any number of alternating fences at one point
@@ -7362,6 +7448,17 @@ sequences in its complement and study self-maps of connected spaces.
   neighbourhoods from factorisations of maps of the square through spaces without circles.
 - `Theorems/CountableSubgroupLifts`, `CountableSubgroupReflection` and
   `CountableSubgroupHomology` study fundamental groups through their countable subgroups.
+  `ChartSquareLifts` develops loops on a family of multiplication homotopies.
+  `SequentialTailSplitting`, `SequentialTailCover`, `SequentialFrontShrinking` and
+  `SequentialOrderTwoCover` shrink point-finite covers with control over compact
+  test sets. `LindelofSeparatedTails`, `LindelofChartStages` and
+  `LindelofChartLimit` allow fresh charts over a closed Lindelöf subset.
+  `CountableChartSupports` applies this to a countable family of maps.
+  `LocalCompactCharts` gives open refinements over Lindelöf subsets using
+  closed compact neighbourhoods. `CompactPointSubgroups` and
+  `CompactPointGeneration` obtain freeness of countable subgroups and criteria
+  for finite generation under either local relative compactness or compact
+  point closures and meta-Lindelöfness.
 - `Theorems/BairePeriodicReturns` proves separability for commuting periodic
   homeomorphisms with countably many orbits.
 - `Theorems/PfaMinimalTransversals`, `PfaFilterLimits`, `PfaCoherentDispersion` and

@@ -1,7 +1,8 @@
 ---
 name: 'Compact point closures in finite dimension from periodic homeomorphisms with finitely many orbits'
-kind: general
-concerns: {properties: [finite-dimensional, finitely-many-orbits, torsion-homeomorphism-group, compact]}
+kind: implication
+hypotheses: [finite-dimensional, torsion-homeomorphism-group, finitely-many-orbits]
+conclusion: compact-point-closures
 status: lean
 lean: TopologyByExample.Escape.orbit_points
 ---
@@ -10,7 +11,7 @@ lean: TopologyByExample.Escape.orbit_points
 Let $X$ be [finite-dimensional](../properties/finite-dimensional.md)
 with [finitely many orbits](../properties/finitely-many-orbits.md) and
 a [torsion homeomorphism group](../properties/torsion-homeomorphism-group.md).
-Then every point of $X$ has compact closure.
+Then $X$ has [compact point closures](../properties/compact-point-closures.md).
 
 ## Proof
 

@@ -10,3 +10,4 @@ lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.
 points: 180
 notes: >-
   Known result of K. Tamano, A base, a quasi-base, and a monotone normality operator for C_k(P), Topology Proceedings 32 (2008), 277–290, Theorem 1. Here it follows by specializing the argument for Polish domains to Baire space.
+  The original broader question is Question E (p. 113) of Gartside–Reznichenko, Fundamenta Mathematicae 164 (2000), 97–114, doi:10.4064/fm-164-2-97-114; Theorem 34 (p. 111) gives stratifiability. Gruenhage narrowed it to the irrational-domain case in Problem 5 (2007, p. 148). Tamano proves the full positive result, Theorem 1 (pp. 278–280), before the recorded formalization.

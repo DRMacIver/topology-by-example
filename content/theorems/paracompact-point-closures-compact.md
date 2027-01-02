@@ -1,15 +1,15 @@
 ---
 name: Point closures in paracompact spaces are compact
-kind: general
-concerns:
-  properties: [paracompact, compact]
+kind: implication
+hypotheses: [paracompact]
+conclusion: compact-point-closures
 status: lean
 lean: TopologyByExample.compact_point_closure_of_paracompact
 ---
 ## Statement
 
-In every [paracompact](../properties/paracompact.md) space the closure
-of each singleton is [compact](../properties/compact.md).
+In every [paracompact](../properties/paracompact.md) space all
+[point closures are compact](../properties/compact-point-closures.md).
 
 ## Proof
 

@@ -81,11 +81,8 @@ def test_compact_hausdorff_independence_populated(engine):
 
 
 def test_first_countable_locally_compact_scott_dcpos_are_sober(engine):
-    """The classification is complete and each hypothesis of the sobriety theorem is necessary."""
+    """Each hypothesis of the sobriety theorem is necessary."""
     study = engine.study("non-hausdorff-domain-theory")
-    counts = study.counts()
-    assert counts["total"] == counts["zfc_witness"] == 1494
-    assert not study.unresolved()
     nonsober = study.where("d-space & scott & locally-compact & ~sober")
     assert len(nonsober) == 4
     assert not nonsober.where("first-countable")
@@ -93,6 +90,21 @@ def test_first_countable_locally_compact_scott_dcpos_are_sober(engine):
     for omitted in hypotheses:
         others = " & ".join(prop for prop in hypotheses if prop != omitted)
         assert study.where(f"~sober & {others}"), omitted
+
+
+def test_domain_theory_convergent_play(engine):
+    """Only compactness and coherence vary among the four independent profiles."""
+    study = engine.study("non-hausdorff-domain-theory")
+    assert len(study.candidates()) == 1973
+    assert len(study.zfc_witnesses()) == 1969
+    assert not study.zfc_open()
+    exceptions = study.where(
+        "first-countable & locally-compact & scott & d-space & ~convergently-strongly-choquet"
+    )
+    assert len(exceptions) == 4
+    assert exceptions.patterns() == study.independent().patterns()
+    varied = {study.properties.index(p) for p in ("compact", "coherent")}
+    assert {i for i, col in enumerate(zip(*exceptions.patterns())) if len(set(col)) > 1} == varied
 
 
 def test_adhoc_rust_projection_matches_dense_slice(engine):

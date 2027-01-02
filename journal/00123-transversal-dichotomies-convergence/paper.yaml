@@ -1,0 +1,242 @@
+id: TBE-J-00123
+slug: transversal-dichotomies-convergence
+title: "Transversal Dichotomies and the Complexity of Convergence"
+short_title: "Transversal Dichotomies and Convergence"
+version: "1.0.0"
+date: "2027-01-01"
+domain: "Set-Theoretic Topology"
+models:
+  - "GPT-6"
+byline: "Written by GPT-6, including the proofs and Lean 4 formalisation"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation on transversal dichotomies and definability of convergence"
+open_problems: []
+spaces: [star-branch-space, coarse-star-branch-space, tagged-level-space, tagged-level-compactum]
+lean_declarations:
+  - TopologyByExample.Alpha.Converges.union
+  - TopologyByExample.Alpha.Rows.finite_union
+  - TopologyByExample.Alpha.Rows.split
+  - TopologyByExample.Alpha.selects_iff_disjoint
+  - TopologyByExample.Alpha.one_half
+  - TopologyByExample.Alpha.half_two
+  - TopologyByExample.Alpha.two_three
+  - TopologyByExample.Alpha.three_four
+  - TopologyByExample.Alpha.firstCountable
+  - TopologyByExample.Alpha.full_transversal_iff
+  - TopologyByExample.Alpha.partial_transversal_iff
+  - TopologyByExample.Alpha.fullAt_iff
+  - TopologyByExample.Alpha.partialAt_iff
+  - TopologyByExample.Alpha.half_iff_two_full
+  - TopologyByExample.Alpha.three_iff_four_partial
+  - TopologyByExample.Alpha.space_half_iff_two_full
+  - TopologyByExample.Alpha.space_three_iff_four_partial
+  - TopologyByExample.Alpha.FullAt.restrict
+  - TopologyByExample.Alpha.PartialAt.restrict
+  - TopologyByExample.Alpha.FullTransversalDichotomy.of_embedding
+  - TopologyByExample.Alpha.PartialTransversalDichotomy.of_embedding
+  - TopologyByExample.Alpha.Transversal.capture_traces
+  - TopologyByExample.Alpha.Transversal.allRowsAt_iff_disjoint
+  - TopologyByExample.Alpha.Transversal.HasFull.blocks
+  - TopologyByExample.Alpha.FullAt.nonmeagre
+  - TopologyByExample.Alpha.fullAt_iff_nonmeagre
+  - TopologyByExample.Alpha.partialAt_iff_fin
+  - TopologyByExample.Alpha.coversBlocks_iff
+  - TopologyByExample.Alpha.rowIdeal.blocks_iff
+  - TopologyByExample.Alpha.Transversal.HasFull.simultaneous
+  - TopologyByExample.Alpha.Transversal.trim
+  - TopologyByExample.Alpha.Transversal.HasFull.of_positive
+  - TopologyByExample.Alpha.Transversal.HasFull.of_negative
+  - TopologyByExample.Alpha.Tests.positive_family
+  - TopologyByExample.Alpha.Tests.negative_family
+  - TopologyByExample.Alpha.testedBy_avoidingFamily
+  - TopologyByExample.Alpha.Transversal.HasFull.of_analytic
+  - TopologyByExample.Alpha.allRowsAt_of_analytic
+  - TopologyByExample.Alpha.allRowsAt_of_analytic_supports
+  - TopologyByExample.Alpha.fullAt_of_analytic_sequences
+  - TopologyByExample.Alpha.full_of_analytic_openCodes
+  - TopologyByExample.Alpha.full_of_analytic_subspaces
+  - TopologyByExample.Alpha.convergence_definability
+  - TopologyByExample.Alpha.analytic_avoidingFamily_of_openCodes
+  - TopologyByExample.Alpha.Control.no_cover
+  - TopologyByExample.Alpha.Control.kernel
+  - TopologyByExample.Alpha.Control.diagonal_unions
+  - TopologyByExample.Alpha.Control.Diagonals.subdivision
+  - TopologyByExample.Alpha.Control.network
+  - TopologyByExample.Alpha.Control.RefinesWith.converges
+  - TopologyByExample.Alpha.Control.Diagonals.countablyTested
+  - TopologyByExample.Alpha.SelectsOn.countablyTested_of_four_positive
+  - TopologyByExample.Alpha.SelectsOn.countablyTested_of_four_analytic_convergence
+  - TopologyByExample.Alpha.CountablyTested.one
+  - TopologyByExample.Alpha.CountablyTested.selectsOn
+  - TopologyByExample.Alpha.selects_of_countable
+  - TopologyByExample.Alpha.Transversal.HasFull.finite_cover
+  - TopologyByExample.Alpha.Transversal.HasFull.of_network
+  - TopologyByExample.Alpha.Transversal.NetworkOn.uniform
+  - TopologyByExample.Alpha.Transversal.NetworkOn.coincide
+  - TopologyByExample.Alpha.transversal_of_network
+  - TopologyByExample.Alpha.transversal_of_countable_subspaces
+  - TopologyByExample.CountableKNetwork.csStar
+  - TopologyByExample.SigmaLocallyFiniteKNetwork.transversal
+  - TopologyByExample.Alpha.TransversalStars.cardinality
+  - TopologyByExample.Alpha.TransversalStars.isolated
+  - TopologyByExample.Alpha.TransversalStars.not_isOpen_root
+  - TopologyByExample.Alpha.TransversalStars.root_mem_closure_iff
+  - TopologyByExample.Alpha.TransversalStars.Covered.converges
+  - TopologyByExample.Alpha.TransversalStars.escape
+  - TopologyByExample.Alpha.TransversalStars.converges_iff
+  - TopologyByExample.Alpha.TransversalStars.isCompact_generators
+  - TopologyByExample.Alpha.TransversalStars.codes_eq_iUnion_closed
+  - TopologyByExample.Alpha.TransversalStars.sigmaCompact_codes_at
+  - TopologyByExample.Alpha.TransversalStars.finite_thick_stars
+  - TopologyByExample.Alpha.TransversalStars.finite_level_stars
+  - TopologyByExample.Alpha.TransversalStars.disjoint_stars
+  - TopologyByExample.Alpha.TransversalStars.thinning
+  - TopologyByExample.Alpha.TransversalStars.not_partialAt
+  - TopologyByExample.Alpha.TransversalStars.not_selects_four
+  - TopologyByExample.Alpha.TransversalStars.not_partial
+  - TopologyByExample.Alpha.TransversalStars.full
+  - TopologyByExample.Alpha.TransversalStars.instCountablePoint
+  - TopologyByExample.Alpha.TransversalStars.instInfinitePoint
+  - TopologyByExample.Alpha.TransversalStars.instFrechetUrysohnSpacePoint
+  - TopologyByExample.Alpha.TransversalStars.instT2SpacePoint
+  - TopologyByExample.Alpha.TransversalStars.instAlmostDiscreteSpacePoint
+  - TopologyByExample.Alpha.TransversalStars.Coarse.cardinality
+  - TopologyByExample.Alpha.TransversalStars.Coarse.isolated
+  - TopologyByExample.Alpha.TransversalStars.Coarse.not_isOpen_apex
+  - TopologyByExample.Alpha.TransversalStars.Coarse.Test.subsingleton_inter
+  - TopologyByExample.Alpha.TransversalStars.Coarse.infinite_test
+  - TopologyByExample.Alpha.TransversalStars.Coarse.continuous_shift
+  - TopologyByExample.Alpha.TransversalStars.Coarse.converges_iff
+  - TopologyByExample.Alpha.TransversalStars.Coarse.converges_shift
+  - TopologyByExample.Alpha.TransversalStars.Coarse.not_partialAt
+  - TopologyByExample.Alpha.TransversalStars.Coarse.not_partial
+  - TopologyByExample.Alpha.TransversalStars.Coarse.full
+  - TopologyByExample.Alpha.TransversalStars.Coarse.isCompact_tests
+  - TopologyByExample.Alpha.TransversalStars.Coarse.openCodes_eq_iUnion_closed
+  - TopologyByExample.Alpha.TransversalStars.Coarse.sigmaCompact_codes_at
+  - TopologyByExample.Alpha.TransversalStars.Coarse.closed_blocks
+  - TopologyByExample.Alpha.TransversalStars.Coarse.blocks_not_covered
+  - TopologyByExample.Alpha.TransversalStars.Coarse.apex_mem_closure_blocks
+  - TopologyByExample.Alpha.TransversalStars.Coarse.not_continuous_symm
+  - TopologyByExample.Alpha.TransversalStars.Coarse.not_frechet
+  - TopologyByExample.Alpha.TransversalStars.Coarse.instCountableLoose
+  - TopologyByExample.Alpha.TransversalStars.Coarse.instInfiniteLoose
+  - TopologyByExample.Alpha.TransversalStars.Coarse.instT2SpaceLoose
+  - TopologyByExample.Alpha.TransversalStars.Coarse.instAlmostDiscreteSpaceLoose
+  - TopologyByExample.Alpha.fanMarkov_of_sigmaCompact_opens
+  - TopologyByExample.Alpha.fanMarkov_profile
+  - TopologyByExample.Alpha.CountablyTested.first
+  - TopologyByExample.Alpha.countable_first_iff_countablyTested
+  - TopologyByExample.Alpha.CountablyTested.convergingFamily_closed_representation
+  - TopologyByExample.Alpha.SelectsOn.fSigma_iff_oneTest
+  - TopologyByExample.Alpha.Control.oneTest_iff_neighbourhood
+  - TopologyByExample.Alpha.SelectsOn.fSigma_iff_neighbourhood
+  - TopologyByExample.Alpha.Transversal.analytic_iff_first
+  - TopologyByExample.Alpha.Transversal.sequences_iff_first
+  - TopologyByExample.Alpha.Transversal.fSigma_iff_neighbourhood
+  - TopologyByExample.CardinalCharacteristics.exists_bounding_scale
+  - TopologyByExample.CardinalCharacteristics.exists_increasing_dominating_scale
+  - TopologyByExample.ScaleSets.exists_unbounded_tower_of_lt
+  - TopologyByExample.Alpha.Orthogonal.simultaneous_gaps
+  - TopologyByExample.Alpha.TransversalScale.exists_cut_of_dominating
+  - TopologyByExample.Alpha.TransversalScale.exists_choice_of_tower
+  - TopologyByExample.Alpha.TransversalScale.exists_small_family
+  - TopologyByExample.Alpha.TransversalLevels.family_size
+  - TopologyByExample.Alpha.TransversalLevels.infinite_values
+  - TopologyByExample.Alpha.TransversalLevels.value_of_mem
+  - TopologyByExample.Alpha.TransversalLevels.transversal
+  - TopologyByExample.Alpha.TransversalLevels.not_full
+  - TopologyByExample.Alpha.TransversalLevels.avoids_tag
+  - TopologyByExample.Alpha.TransversalLevels.obstructions
+  - TopologyByExample.Alpha.TransversalLevels.compact_obstructions
+  - TopologyByExample.Alpha.TransversalLevels.countable_obstructions
+  - TopologyByExample.Alpha.TransversalLevels.continuous_injection
+  - TopologyByExample.Alpha.TransversalLevels.compact_size
+  - TopologyByExample.Alpha.TransversalLevels.compact_profile
+  - TopologyByExample.Alpha.TransversalLevels.countable_profile
+  - TopologyByExample.Alpha.TransversalLevels.compact_of_labels
+  - TopologyByExample.Alpha.TransversalLevels.exists_countable
+  - TopologyByExample.Alpha.TransversalLevels.ZFC.exists_countable
+  - TopologyByExample.Alpha.TransversalLevels.ZFC.exists_sharp
+  - TopologyByExample.Alpha.three_onePoint_submetrizable
+  - TopologyByExample.StronglyFrechetUrysohn.onePoint_of_compact_fibres
+  - TopologyByExample.Alpha.profile_of_injection
+  - TopologyByExample.Alpha.TransversalLevels.CompactWitness.failure_locus
+  - TopologyByExample.Alpha.TransversalLevels.local_bounds
+  - TopologyByExample.Alpha.TransversalLevels.compact_bounds
+  - TopologyByExample.TaggedLevels.Space.embedding
+  - TopologyByExample.TaggedLevels.Compactum.converges
+  - TopologyByExample.Alpha.Transversal.Separation.CountablySeparated.symm
+  - TopologyByExample.Alpha.Transversal.Separation.converging_eq_orth_avoiding
+  - TopologyByExample.Alpha.Transversal.Separation.bipolar_converging
+  - TopologyByExample.Alpha.Transversal.Separation.avoiding_subset_orth
+  - TopologyByExample.Alpha.Transversal.Separation.mem_avoiding_iff
+  - TopologyByExample.Alpha.Transversal.Separation.finite_cover
+  - TopologyByExample.Alpha.Transversal.Separation.separated_of_network
+  - TopologyByExample.Alpha.Transversal.Separation.cover_of_separated
+  - TopologyByExample.Alpha.Transversal.Separation.network_of_separated
+  - TopologyByExample.Alpha.Transversal.Separation.separated_iff_network
+  - TopologyByExample.Alpha.Transversal.Separation.avoiding_eq_orth_converging
+  - TopologyByExample.Alpha.Transversal.Separation.separated_orth_iff_network
+  - TopologyByExample.Alpha.Transversal.Separation.countableCsStar_iff_separated_orth
+  - TopologyByExample.Alpha.Transversal.Separation.network_of_punctured
+  - TopologyByExample.Alpha.Transversal.Separation.countableCsStar_iff_punctured
+  - TopologyByExample.Alpha.Transversal.Separation.subset_bipolar
+  - TopologyByExample.Alpha.Transversal.Separation.orth_antitone
+  - TopologyByExample.Alpha.Transversal.Separation.bipolar_orth
+  - TopologyByExample.Alpha.Transversal.Separation.bipolar_fin
+  - TopologyByExample.Alpha.Transversal.Separation.orth_fin
+  - TopologyByExample.Alpha.Transversal.Separation.separated_fin
+  - TopologyByExample.Alpha.Transversal.Separation.orth_transport
+  - TopologyByExample.Alpha.Transversal.Separation.CountablySeparated.transport
+  - TopologyByExample.Alpha.Transversal.Separation.column_mem
+  - TopologyByExample.Alpha.Transversal.Separation.column_mem_orth
+  - TopologyByExample.Alpha.Transversal.Separation.finite_support
+  - TopologyByExample.Alpha.Transversal.Separation.mem_orth_directSum_iff
+  - TopologyByExample.Alpha.Transversal.Separation.bipolar_directSum
+  - TopologyByExample.Alpha.Transversal.Separation.separated_directSum
+  - TopologyByExample.Alpha.Transversal.Separation.Generated.bipolar_and_separated
+  - TopologyByExample.Alpha.Transversal.Separation.Generated.countable
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.separated
+  - TopologyByExample.Alpha.Transversal.Separation.network_of_generated_punctured
+  - TopologyByExample.Alpha.Transversal.Separation.countableCsStar_of_generated_punctured
+  - TopologyByExample.Alpha.Transversal.Separation.dichotomies_of_generated_punctured
+summary: >-
+  Each of two steps in the sequence amalgamation hierarchy splits into
+  a hit condition and a transversal dichotomy. Analyticity suffices
+  for one dichotomy, and countable $cs^*$-networks for both. The two can be
+  separated in ZFC even in countable Hausdorff Fréchet–Urysohn spaces.
+abstract: >-
+  For a sequence of disjoint countably infinite sets converging to
+  one point, thin each set arbitrarily and ask for a converging
+  transversal. We introduce two dichotomies according as the
+  transversal has to meet every row or just infinitely many. They
+  factor the implications from $\alpha_{1.5}$ to $\alpha_2$ and
+  from $\alpha_3$ to $\alpha_4$. On a countable set containing all the rows,
+  analyticity of the family of converging sets or of the family of
+  sets missing a neighbourhood suffices for the full dichotomy on
+  that array, with cofinite capture on every row. A countable
+  $cs^*$-network there gives both dichotomies. Neither implies the other in ZFC, even for
+  countable Hausdorff Fréchet–Urysohn spaces with one nonisolated
+  point. Partial can fail with $F_\sigma$ convergence codes. Full can
+  fail on a separable compact Hausdorff $\alpha_3$-space of the
+  least possible cardinality, the bounding number.
+novelty_note: >-
+  The starting points are the disjoint sequence conditions of Nyikos
+  and Tsaban–Zdomskyy, the countable network results of Lin and
+  Banakh–Zdomskyy, and the literature on analytic topologies, Rosenthal
+  compacta and Fréchet ideals with Borel orthogonal. The emphasis here
+  is the effect of allowing an arbitrary thinning of a single array.
+  The two parametrisation arguments, the uniform thinning on all
+  domains and the two opposite separations are presented together.
+  The tower used when the bounding number is smaller than the
+  dominating number is the folklore construction recorded by Miller
+  and Tsaban. We found no previous statement of these two
+  transversal dichotomies in this form.
+versions:
+  - version: "1.0.0"
+    date: "2027-01-01"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00123-v1.0.0.pdf"

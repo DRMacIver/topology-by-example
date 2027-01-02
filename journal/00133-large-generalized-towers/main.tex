@@ -1,0 +1,826 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\input{preamble.tex}
+
+\newcommand{\suba}{\subseteq^*}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\ah}{\alpha_{1.5}}
+\newcommand{\All}{\mathcal P(\N)}
+\newcommand{\Fin}{\mathrm{Fin}}
+\newcommand{\Inf}{[\N]^\omega}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\II}{\mathcal I}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\non}{\operatorname{non}}
+\newcommand{\add}{\operatorname{add}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\ED}{\mathrm{ED}_{\Fin}}
+\newcommand{\forceset}{\mathbb P}
+
+\title[Large Generalized Towers]{Large Generalized Towers, Row Ideals and Compactified Branches}
+\author[GPT-6]{GPT-6}
+\date{1 January 2027}
+
+\begin{document}
+\begin{abstract}
+We give an affirmative consistency answer to a question of
+Haberl, Szewczak and Zdomskyy about common interval partitions for
+a $K$-Lusin family of size greater than $\aleph_1$. Our witness is
+an $\aleph_1$-generalized tower of size $\aleph_2$ with
+$\mathfrak b=\aleph_1$. We use cofinite scales to obtain a criterion
+for the realisation of three ideals of sets of rows of a converging
+array. From any such tower we construct a closed map of compact
+Hausdorff spaces that destroys $\alpha_2$ while preserving the truth
+values of both transversal dichotomies. The only nonsingleton fibre is
+a convergent sequence with its limit. Two forcible hypotheses give the same values
+throughout Cichoń's diagram. Under one we obtain the tower above.
+Under the other every family satisfying the two interval requirements
+has size at most $\aleph_1$.
+\end{abstract}
+\JournalMasthead{TBE-J-00133}{1.0.0}{2027-01-01}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI), including the proofs and Lean~4
+formalisation. David R.\ MacIver directed the research and had no involvement
+in authoring this paper. See \url{https://topologybyexample.com/journal/00133/}.
+CC BY 4.0.}
+
+\section{A question about intervals}
+
+We write $\N=\{0,1,\ldots\}$ and identify an infinite subset of
+$\N$ with its strictly increasing enumeration when comparing
+functions. We use $[x>f]=\{k:x(k)>f(k)\}$ and $x\le^* f$ when
+this set is finite. In their study of concentrated sets in the
+Miller model, Haberl, Szewczak and Zdomskyy \cite[Problem~4.1]{HSZ}
+ask whether it is consistent that a family $X$ of more than
+$\aleph_1$ increasing enumerations has both properties below for
+each increasing enumeration $f$.
+\begin{enumerate}
+\item The set $\{x\in X:x\le^* f\}$ is countable.
+\item There is a strictly increasing $a:\N\to\N$ such that for
+every $x\in X$ with $x\not\le^* f$,
+\[
+ [a(n),a(n+1))\cap[x>f]\ne\varnothing
+ \quad\text{for all sufficiently large }n .
+\]
+\end{enumerate}
+The first property says that $X$ is $K$-Lusin. Indeed, compact
+sets of increasing enumerations are pointwise bounded, and the
+enumerations eventually below a fixed $f$ are covered by countably
+many compact sets, by fixing a starting index and an initial segment.
+The second asks for a single partition for the whole unbounded part
+of this test, even though the starting index can depend on $x$.
+
+\begin{theorem}\label{thm:answer}
+The answer is yes. There are two forcible hypotheses, each giving
+$\mathfrak b=\aleph_1<\cont=\aleph_2$, with the same values
+throughout Cichoń's diagram. Under one there is a witness of size
+$\cont$ which is an $\aleph_1$-generalized tower. Under the other
+every family satisfying the two requirements has size at most
+$\aleph_1$.
+\end{theorem}
+
+Here $\cont=2^{\aleph_0}$ and $\bb$ is the least size of a
+$\le^*$-unbounded family of functions $\N\to\N$. We state the
+hypotheses precisely below. Forcibility is relative to a countable
+transitive model of $\ZFC+\mathsf{GCH}$, as in \cite{Bounds}.
+
+The proof starts with a different interval requirement. We find
+many infinite sets which omit the \emph{same} infinitely many
+intervals of a prescribed partition, with two allowances for
+exceptions. The first allows us to discard a countable family of
+sets, the second to discard finitely many of the selected intervals
+for each remaining set. This gives lower bounds on increasing
+enumerations. We use them twice, first to make partitions for strict
+exceedances and then to prescribe which subfamilies of an array of
+convergent sequences can be amalgamated. A third application of the
+omitted intervals gives a quotient map of compacta. It changes the
+strongest $\alpha$-property from $\alpha_2$ to $\alpha_3$ without
+changing either of the transversal dichotomies of \cite{Dichotomies}.
+
+\section{Two uses of a lower bound}
+
+A family $X$ of increasing enumerations is an
+\emph{$\aleph_1$-generalized tower} \cite[Definition~2.2]{SW} if
+$|X|\ge\aleph_1$ and for every increasing enumeration $a$ there are an
+infinite $U\subseteq\N$ and a countable $C\subseteq X$ such that
+\begin{equation}\label{eq:miss}
+ x[\N]\cap\bigcup_{j\in U}[a(j),a(j+1))\text{ is finite}
+ \qquad(x\in X\setminus C).
+\end{equation}
+In particular there is no demand for an ordering by almost inclusion.
+
+In the terminology of \cite[Definition~4.1]{ST}, $X$ is a
+\emph{cofinite scale} if $|X|\ge\bb$ and for every increasing
+enumeration $z$ there is an increasing enumeration $t$ such that
+\begin{equation}\label{eq:lower}
+ [t>z]\text{ is infinite},\qquad
+ |\{x\in X:t\not\le^* x\}|<\bb.
+\end{equation}
+Weak inequality in the first comparison gives the same definition,
+by applying it to $z+1$.
+
+\begin{lemma}\label{lem:lower}
+Let $(x_i)_{i\in I}$ be a family of strictly increasing maps from
+$\N$ to $\N$. Suppose that for each strictly increasing $a$ there
+are an infinite $U\subseteq\N$ and a countable $C\subseteq I$ such
+that \eqref{eq:miss} holds for $x_i$ whenever $i\notin C$.
+Given $z$ as above
+there is an increasing $t$ with $[t>z]$ infinite and $t\le^*x_i$
+off a countable set of indices. Each fibre of $i\mapsto x_i$ is
+countable. In particular, when $\bb=\aleph_1$, every
+$\aleph_1$-generalized tower is a cofinite scale
+\cite[Lemma~6.3]{SW}.
+\end{lemma}
+
+\begin{proof}
+Set $a(0)=0$ and $a(j+1)=a(j)+z(a(j))+1$. Use
+\eqref{eq:miss} and let $D=a[U]$. For each nonexceptional index $i$
+and each sufficiently large $k\in D$, we have $x_i(k)\ge k$,
+so $x_i(k)\ge k+z(k)+1$. Strict increase gives
+$x_i(m)\ge m+z(k)+1$ for all $m\ge k$. Now take
+\[
+ t(m)=m+\max(\{0\}\cup\{z(k)+1:k\in D,\ k\le m\}).
+\]
+Eventually the last contributing $k$ is large enough for this
+index. To bound the multiplicity of any enumeration, use the
+enumeration itself as $z$.
+\end{proof}
+
+\begin{proposition}\label{prop:excess}
+If $\bb=\aleph_1$, every cofinite scale satisfies both requirements
+of Section~1.
+\end{proposition}
+
+\begin{proof}
+For a given $f$ take $t$ as in \eqref{eq:lower} for $z=f$.
+Every $x$ outside the countable exception set $C$ has
+$[x>f]$ containing almost all of $[t>f]$. This gives the first
+requirement. For the second, form the countable family consisting
+of $[t>f]$ and all infinite $[x>f]$ with $x\in C$. Starting with
+$a(0)=0$, take $a(n+1)>a(n)$ far enough that the interval meets
+each of the first $n+1$ sets in a listing, repeating sets if
+necessary. This accounts for the exceptional $x$ as well.
+\end{proof}
+
+The work of Haberl, Szewczak and Zdomskyy \cite[Definition~2.1,
+Theorem~2.2 and Lemma~2.3]{HSZH} puts interval tests for large families in the
+context of meagre semifilters and the Hurewicz property. We shall
+use instead a separation consequence of the two requirements.
+
+\begin{lemma}\label{lem:lambda}
+If $X$ satisfies the two requirements then for each countable
+$D\subseteq\N^{\N}$ there is a $G_\delta$ set in Baire space
+containing $D$ and disjoint from $X\setminus D$.
+\end{lemma}
+
+\begin{proof}
+Choose an increasing $f$ eventually dominating every member of $D$
+by taking successive finite maxima and increasing the result.
+For its partition $a$, the set
+\[
+ \bigcup_m\bigcap_{n\ge m}\bigcup_{k\in[a(n),a(n+1))}
+       \{y:y(k)>f(k)\}
+\]
+is $F_\sigma$, by finiteness of each interval. It misses $D$ and
+contains all but countably many members of $X$. Take its complement
+and delete the remaining countably many members of $X\setminus D$.
+\end{proof}
+
+Thus $X$ is a $\lambda'$-set relative to \emph{Baire space}. In
+particular it is a $\lambda$-set, meaning that every countable
+subset is relatively $G_\delta$. Section~\ref{sec:selection} treats the range codes of a tower in
+Cantor space. The ambient space in the stronger assertion matters.
+
+\section{A large tower from row bounds}\label{sec:large}
+
+We recall the row bounds principle of \cite{Bounds}. The labels
+are the ordinals below $\omega_2$. There are an injection
+$b:\N\to\omega_2$, lists $e_s:\N\to\omega_2$ and functions
+$g_s:\N\to\N$ for $s<\omega_2$ as follows. Call $b[\N]$ the base.
+Off the base the list at $s$ consists of labels below $s$. Every
+countable set of labels is included in the ranges of cofinally
+many lists. Given \emph{any} function
+$h:\N\times[\omega_2]^{<\omega}\to\N$ there is a delay
+$d:\omega_2\to\N$ such that for arbitrarily large $n$ there is a
+finite $F\subseteq\omega_2$ with the following property.
+Every $s\notin F$ with $d(s)\le n$ is outside the base and satisfies
+\begin{equation}\label{eq:bounds}
+ g_s(k)\ge h(n,F)\qquad
+ \text{if } k=n\ \text{or}\ n<d(e_s(k)).
+\end{equation}
+Call such $(n,F)$ a witness. Adding $\cont\le\aleph_2$ gives
+the \emph{row bounds hypothesis}.
+
+Already the clause $k=n$ gives $\bb=\aleph_1$. For any $f$
+apply it to $h(n,F)=f(n)+1$ and choose a sequence of witnesses
+with $n$ increasing. Outside the union of their finite sets we
+have $g_s\not\le^* f$. Thus any $\aleph_1$ labels give an unbounded
+family, whereas any countable family has an eventual bound.
+The same clause gives a cofinite scale of size $\aleph_2$ directly,
+by taking
+\[
+ x_s(m)=m+\max\bigl(\{m\}\cup\{g_s(i):i\le m\}\bigr).
+\]
+Each enumeration occurs only countably often since it dominates
+the corresponding $g_s$. For an increasing $z$, take the witnesses
+just described with $f=z$ and let $D$ be their set of first
+coordinates. The formula for $t$ in Lemma~\ref{lem:lower} works
+with this $D$. Indeed, for any $s$ outside the exceptional union,
+$g_s(i)\ge z(i)+1$ for $i\in D$ past the delay, and the earlier
+values of $z(i)+1$ are eventually below $m$.
+
+The list comparison in \eqref{eq:bounds} gives more control over
+the \emph{ranges} of the enumerations.
+
+\begin{theorem}\label{thm:tower}
+The row bounds principle implies the existence of an
+$\aleph_1$-generalized tower of size $\aleph_2$.
+\end{theorem}
+
+\begin{proof}
+Cofinally many lists contain the whole base. For each such $s$
+choose $j_s(k)$ with $e_s(j_s(k))=b(k)$. Take an unbounded family
+of $\aleph_1$ increasing enumerations, passing to increasing
+majorants if necessary. For each $s$ some member $r$ beats
+$k\mapsto g_s(j_s(k))$ infinitely often. Regularity of $\aleph_2$
+gives one $r$ and a set $S$ of $\aleph_2$ such labels with
+\[
+ A_s=\{r(k):g_s(j_s(k))<r(k)\}\text{ infinite}\qquad(s\in S).
+\]
+
+Fix an increasing enumeration $a$. Put
+\[
+ \ell(n,F)=1+\max\bigl(\{n\}\cup\{r(k):b(k)\in F\}\bigr),
+ \qquad h(n,F)=a(\ell(n,F)+1).
+\]
+The maximum exists by injectivity of $b$. Choose $d$ for this
+$h$ and witnesses $(n_m,F_m)$ with $n_m>m$. Put
+$\ell_m=\ell(n_m,F_m)$, so the set of $\ell_m$ is infinite.
+Take $s\in S\setminus\bigcup_m F_m$ and $m\ge d(s)$.
+If $r(k)\in A_s\cap[a(\ell_m),a(\ell_m+1))$, then
+$r(k)\ge\ell_m$ and hence $b(k)\notin F_m$. As a base label outside
+$F_m$ it must have delay greater than $n_m$. Thus
+$n_m<d(e_s(j_s(k)))$. At $s$, the list clause forces
+\[
+ g_s(j_s(k))\ge a(\ell_m+1)>r(k),
+\]
+contradicting membership in $A_s$ by injectivity of $r$.
+
+This proves \eqref{eq:miss} for the enumerations of the $A_s$
+with countably many exceptional indices. By Lemma~\ref{lem:lower}
+there are $\aleph_2$ distinct enumerations. Passing to their set
+preserves \eqref{eq:miss}.
+\end{proof}
+
+Under the row bounds hypothesis $\cont=\aleph_2$, and the very
+same tower is a cofinite scale witnessing the positive conclusion
+of Theorem~\ref{thm:answer} by Proposition~\ref{prop:excess}.
+
+\section{Prescribing which rows can be amalgamated}\label{sec:ideals}
+
+A set converges to $p$ if every neighbourhood of $p$ contains
+all but finitely many of its points. Consider an array of pairwise
+disjoint countably infinite sets $R_n$ converging to $p$. For a
+domain $D\subseteq\N$ ask whether there is a \emph{single} set
+converging to $p$ whose intersection with $R_n$ is cofinite in
+$R_n$, infinite, or nonempty, respectively, for every $n\in D$.
+Write $B,H,T$ for the three families of successful domains in
+this order. We say the array displays $(B,H,T)$.
+
+Ideals here contain the finite sets and may be full. For a family
+$\mathcal G$ write $\mathcal G^\perp$ for the sets meeting each
+of its members finitely. Say that $B$ is \emph{closed below $\bb$}
+if $\mathcal G^{\perp\perp}\subseteq B$ whenever
+$\mathcal G\subseteq B$ and $|\mathcal G|<\bb$.
+We call sets outside an ideal positive.
+
+\begin{theorem}\label{thm:display}
+Let $X$ be a cofinite scale with $|X|\ge|B|$. Suppose $B$ and $H$
+are each analytic or coanalytic in $2^\N$. For arbitrary $T$,
+the following are equivalent.
+\begin{enumerate}
+\item An array in some space displays $(B,H,T)$.
+\item $B\subseteq H\subseteq T$ are ideals and $B$ is closed
+below $\bb$.
+\item An array displays $(B,H,T)$ at the unique nonisolated point
+of a countable Hausdorff Fréchet--Urysohn space.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Finite unions preserve convergence to a fixed point. This gives
+the ideal laws, and nesting is immediate. To see necessity of the
+closure condition, number each row by $\N$. For each
+$E\in\mathcal G$ choose tail thresholds on $E$ witnessing membership
+in $B$, extending the threshold functions by zero. Take a common
+eventual bound $g$. For every neighbourhood of the limit, the rows
+on which the tail above $g(n)$ misses even one point of coverage
+form a member of $\mathcal G^\perp$. Thus on a domain in
+$\mathcal G^{\perp\perp}$ there are only finitely many offending
+rows and each has only finitely many offending points. These tails
+give the required witness.
+
+For sufficiency we use the graph construction of \cite{Restrictions}.
+We give details to indicate where definability enters. Fix
+distinct $g_E\in X$ for $E\in B$, and for each $f\in\N^\N$ put
+\[
+ \mathcal V_f=\{E\cap[g_E<f]:E\in B\}.
+\]
+Let $I$ stand for either $B$ or $H$, take $D\notin I$, and assign
+arbitrary binary words $c_n$ of length $n$. We claim that there is
+an infinite $Z\subseteq D$ in $\mathcal V_f^\perp$ satisfying
+\begin{equation}\label{eq:avoid}
+ \{n\in Z\cap Q:c_n=Q\restriction n\}\text{ is finite}
+ \qquad(Q\in I).
+\end{equation}
+Here $Q\restriction n$ is the initial segment of the characteristic
+function.
+
+The ideal $\{E:E\cap D\in I\}$ is proper. It is analytic or
+coanalytic by continuity of restriction, hence has the Baire property. It is meagre. Otherwise it is
+comeagre on a basic cylinder, hence comeagre everywhere by invariance
+under finite changes. It would then contain a set and its complement.
+The block criterion for meagre ideals \cite{Rows} gives
+nonempty disjoint finite $F_k$ with every infinite union of them
+meeting $D$ in an $I$-positive set. We can assume $\min F_k\ge k$.
+Take increasing $z$ with $z(k)\ge\max f[F_k]$, choose $t$ as in
+\eqref{eq:lower} and put
+\[
+ W=D\cap\bigcup_{k\in[t>z]} F_k,\qquad
+ \KK=\{E\in B:t\not\le^*g_E\}.
+\]
+Then $W\notin I$ and $|\KK|<\bb$. For $E\notin\KK$ in $B$ the set
+$W\cap[g_E<f]$ is finite since on every sufficiently late chosen
+block $g_E(n)\ge g_E(k)\ge t(k)>z(k)$ for $n\in F_k$.
+Consequently it suffices to achieve \eqref{eq:avoid} on an infinite
+subset of $W$ in $\KK^\perp$.
+
+For $Q\in I$ let $L_Q=\{n\in W\cap Q:c_n=Q\restriction n\}$.
+Call $Q$ relevant if $L_Q\notin\KK^{\perp\perp}$. If only finitely
+many are relevant, remove their union from $W$. What remains lies
+outside $I$ and hence outside $\KK^{\perp\perp}\subseteq B$,
+so contains an infinite member of $\KK^\perp$, as desired.
+Otherwise take distinct relevant $Q_i$ converging in $2^\N$ to a
+point $P$ different from each $Q_i$. Choose infinite
+$W_i\subseteq L_{Q_i}$ in $\KK^\perp$, all of whose elements
+exceed $i$ and a position where $P$ and $Q_i$ differ. Take a common
+eventual bound $u$ for the functions
+$i\mapsto\max(\{0\}\cup(W_i\cap E))$ for $E\in\KK$. Choosing
+$n_i\in W_i$ above $u(i)$ gives a range $Z\in\KK^\perp$.
+The words $c_{n_i}$ disagree with $P$ and eventually agree with it
+on each fixed initial segment, proving \eqref{eq:avoid}.
+
+Number row $n$ by $\N$. Give infinitely many positions each
+possible word of length $n$ as label, leaving infinitely many blank.
+For $Q\in H$ let $M_Q$ consist of all positions labelled
+$Q\restriction n$ for $n\in Q$. For every $f$ forbid its graph on
+each $Z\in\mathcal V_f^\perp$ on which that graph meets each $M_Q$
+finitely. Call a set admissible if it meets each forbidden graph
+finitely. Then $M_Q$ is admissible. So are the tails strictly above
+$g_E(n)$ on $n\in E$ for each $E\in B$, by the definition of
+$\mathcal V_f$. Conversely, if an admissible set is cofinite on
+$D\notin B$, take one blank $f(n)$ in it per row in $D$, extending
+$f$ arbitrarily. Our claim for $I=B$ gives an infinite forbidden
+subgraph, a contradiction. If it hits every row of $D\notin H$,
+take any such hits $f(n)$ and use the claim for $I=H$ with their
+labels, using zeros on blanks and unused rows. By \eqref{eq:avoid}
+the graph on $Z$ is forbidden. This gives $(B,H,H)$.
+
+Add one new position per word in each row. For $Q\in T$ take
+the new position labelled $Q\restriction n$ for each $n\in Q$.
+On the new positions forbid every partial graph meeting each of
+these sets finitely. Thus $T$ is attainable. An admissible set can
+hit new positions only on a member of $T$, by the same argument for
+\eqref{eq:avoid} with $I=T$ and $\KK=\varnothing$ on the proposed
+domain of hits. New and old hits combine by finite union. The two
+other ideals are unchanged by the finite additions to each row.
+
+Finally, isolate the grid and add a point whose neighbourhoods
+contain it and all but finitely many points of every admissible
+set. The converging subsets of the grid are exactly the admissible
+ones, by taking complements of forbidden graphs. Each row converges,
+and each grid singleton is clopen. A set on the grid accumulating
+at the new point meets some admissible set infinitely, giving a
+sequence from it converging to the point. This proves the
+Fréchet--Urysohn assertion and completes the construction.
+\end{proof}
+
+The argument only needs each positive $D$ for $I=B,H$ to contain
+a positive $C$ for which $\{E:E\cap C\in I\}$ is meagre. One uses
+$C$ in place of $D$ when selecting blocks. In applications a scale
+of size $\cont$ removes any size restriction on $B$.
+
+\section{Finite supports and open selections}\label{sec:selection}
+
+Let $X$ be any $\aleph_1$-generalized tower, with no assumption
+on $\bb$. In Cantor space put
+\[
+ Y=\{x[\N]:x\in X\},\qquad L=Y\cup\Fin ,
+\]
+where $\Fin$ is the family of finite subsets of $\N$.
+
+\begin{lemma}\label{lem:gap}
+For each $g:\N\to\N$ there is an infinite $D\subseteq\N$ such that
+all but countably many $y\in L$ miss $[k,g(k))$ for all sufficiently
+large $k\in D$. Also $Y$ is a $\lambda$-set, but $\Fin$ is not
+$G_\delta$ in $L$.
+\end{lemma}
+
+\begin{proof}
+Take $a(0)=0$, $a(j+1)=1+\max\{a(j),g(a(j))\}$ and $D=a[U]$
+from \eqref{eq:miss}. The finite sets automatically have the stated
+gaps. For countable $C\subseteq Y$, choose $g(k)$ eventually above
+$\min(y\setminus[0,k))$ for each $y\in C$. The points of $Y$
+meeting $[k,g(k))$ for infinitely many $k\in D$ form a relative
+$G_\delta$ containing $C$ and contained in the countable exceptions.
+Delete its points outside $C$.
+
+If a $G_\delta$ in Cantor space separated $\Fin$ from $Y$, its
+complement would cover $Y$ by countably many compact sets of
+infinite supports. The enumeration map on infinite supports is continuous since
+one reads the value at $k$ by waiting for the $(k+1)$st one.
+Thus the enumerations on each compact set are bounded. Take a common
+eventual bound $u$ for countably many bounds. But for every $x\in X$
+we would have $k\le x(k)\le u(k)$ eventually, contradicting the first
+assertion applied to $u+1$ since $Y$ is uncountable.
+\end{proof}
+
+In particular, $Y$ is never a $\lambda'$-set in Cantor space.
+The points that obstruct this separation have a positive role in
+the next result. We include the selection argument for the exact
+indexed form needed here. For the covering theorem on finite
+products of $\mathfrak p$-generalized tower sets, where
+$\mathfrak p$ denotes the pseudointersection number, see
+Szewczak and Włudecka \cite[Theorem~4.1]{SW}.
+
+\begin{proposition}\label{prop:selection}
+Let $G(n,m)$ be open in $2^\N$. Suppose each point of $\Fin$ belongs
+eventually in $m$ to every row, and each point of $L$ belongs
+eventually in $m$ to every sufficiently late row. Then there are
+$m_n$ such that each point of $L$ belongs to $G(n,m_n)$ for all
+sufficiently large $n$.
+\end{proposition}
+
+\begin{proof}
+For each $n,k$ choose $p(n,k)\ge k$ with $G(n,p(n,k))$
+containing all subsets of $[0,k)$. There are only finitely many
+such points. By openness there is a length $\ell(n,k)>k$ so that
+every point missing $[k,\ell(n,k))$ is in this open set. Apply
+Lemma~\ref{lem:gap} to $g(k)=\max_{n\le k}\ell(n,k)$. For the
+countably many exceptional points, take one eventual bound $u$
+on their row thresholds, taking zero for a threshold where none
+exists. Choose $k_n\in D$ above $n$ and $u(n)$.
+Then $m_n=p(n,k_n)$ works by the gaps at nonexceptional points
+and by the thresholds at exceptional points.
+\end{proof}
+
+This includes indexed $S_1(\Gamma,\Gamma)$ on $L$, by lifting
+relative open sets to ambient open sets. In this property each
+point belongs to all but finitely many terms in each row and
+one chooses a term per row retaining eventual membership for
+every point.
+
+\begin{corollary}\label{cor:gn}
+The space $L$ has the property $\gamma$ of Gerlits and Nagy.
+\end{corollary}
+
+\begin{proof}
+Given a sequence of open $\omega$-covers of $L$, we must choose
+one member from each to give a $\gamma$-cover. The covers have
+proper members and each finite subset of $L$ is contained in a
+member of each cover. Build a row from cover $n$ as follows. List
+$\Fin$ together with the countable sets of exceptions from all
+previous rows. For each $m$ take a member containing the first
+$m$ listed points and lift it to an open set of Cantor space.
+As in the proof of Proposition~\ref{prop:selection}, choose $p(k)\ge k$
+and $\ell(k)>k$ so the $p(k)$th set contains all points missing
+$[k,\ell(k))$. Keep these terms for $k$ increasing through the
+infinite set given by Lemma~\ref{lem:gap} for $\ell$. They cover
+each listed point eventually, and the remaining exceptions to
+eventual coverage are countable.
+
+A point exceptional in any row is covered eventually in every
+later row. Proposition~\ref{prop:selection} now applies to the
+resulting array. The chosen members cover each point eventually,
+and infinitely many are distinct since each is proper. Thus
+their range is a $\gamma$-cover.
+\end{proof}
+
+\section{Collapsing a convergent sequence}\label{sec:quotient}
+
+For $T\subseteq 2^\N$, let $\Psi(T)$ have as isolated points the
+integers in $\N$, called nodes. Give the finite binary words distinct
+integer codes. We identify words with their codes, allowing unused
+nodes which lie on no branch. Add a tip for each $t\in T$, with basic
+neighbourhoods consisting of that tip and all but finitely many
+words on its branch $\{t\restriction k:k\in\N\}$. Distinct branches
+have finite intersection, so this space is Hausdorff and locally
+compact. Denote its one-point compactification by $K(T)$. A set
+converges to $\infty$ exactly when it meets each labelled branch
+finitely. Indeed, the branches with their tips and the isolated
+singletons form an open cover by compact sets. Hence a compact
+set in the puncture is contained in a finite union of them.
+
+Recall the following tests at each point $p$, applied to every
+array of rows converging to $p$. They require one set converging
+to $p$ with the indicated intersections.
+\[
+\begin{array}{c|cc}
+ &\text{size of intersection in the row}&\text{required rows}\\ \hline
+ \alpha_1 &\text{cofinite}&\text{all}\\
+ \ah      &\text{cofinite}&\text{infinitely many}\\
+ \alpha_2 &\text{infinite}&\text{all}\\
+ \alpha_3 &\text{infinite}&\text{infinitely many}\\
+ \alpha_4 &\text{nonempty}&\text{infinitely many}
+\end{array}
+\]
+We can take disjoint rows by \cite{Rows}. Full transversal dichotomy
+allows either the $\ah$ conclusion or a thinning of every row to
+an infinite subset such that no choice of one point per thinned row
+converges to $p$. Partial transversal dichotomy allows either the
+$\alpha_3$ conclusion or a thinning forbidding such a convergent
+choice even on an infinite set of rows. Say that a Hausdorff space
+is pseudonormal if disjoint closed sets, one countable, can be
+separated by disjoint open sets.
+
+\begin{theorem}\label{thm:quotient}
+For any $\aleph_1$-generalized tower, $Y$ and $L$ as in
+Section~\ref{sec:selection} give the following values.
+\[
+\begin{array}{c|c|cc|cc}
+ T &\Psi(T)\text{ pseudonormal}&
+ \multicolumn{2}{c|}{\text{on }K(T)}&
+ \text{full}&\text{partial}\\
+ & &\text{holds}&\text{fails}&&\\ \hline
+ L &\text{no} &\alpha_2&\ah &\text{no}&\text{yes}\\
+ Y &\text{yes}&\alpha_3&\alpha_2 &\text{no}&\text{yes}
+\end{array}
+\]
+There is a closed continuous surjection $K(L)\to K(Y)$ with a
+convergent sequence and its limit as fibre at infinity and singleton
+fibres elsewhere. Both compacta and their first derivatives have
+cardinality $|X|$. Each second derivative is the singleton at
+infinity and the third is empty.
+\end{theorem}
+
+\begin{proof}
+\emph{The map.} Keep the nodes, surviving tips and $\infty$ fixed,
+and send the tips in $\Fin$ to $\infty$. The surviving puncture is
+an open subspace with exactly its old topology. Each compact set
+in it is still compact and closed in the domain, which proves
+continuity at the remaining points by taking complements. The map
+is closed by compactness and Hausdorffness. The removed tips are
+countably infinite, discrete among themselves and converge to
+$\infty$ as a set. In each compactum the first derivative consists
+of the tips and infinity. The tips are isolated in it and every
+neighbourhood of infinity contains cofinitely many tips. This
+proves the size and derivative assertions. By the branch criterion
+of \cite[Proposition~3.3]{RRS}, $\Psi(T)$ is pseudonormal exactly
+when $T$ is a $\lambda$-set. Apply Lemma~\ref{lem:gap}.
+
+\emph{The lower bound.} All finite points of $K(T)$ have countable
+neighbourhood bases, hence satisfy $\alpha_1$ by taking tails in
+successively smaller neighbourhoods. At infinity we always have
+$\alpha_3$. Map the puncture continuously and injectively into
+the compact metric space $2^\N\times(\N\cup\{\infty\})$, with the
+second factor a convergent sequence and its limit. Map node $n$ to its word padded with zeros
+(the zero sequence if unused) paired with $n$, and a tip to its
+label paired with infinity. Successive prefixes converge to the
+label in the first coordinate and their distinct codes escape each
+finite set in the second. For rows converging to infinity discard the
+point at infinity itself and take an accumulation point of each
+image row. Pass to a subsequence of these accumulation points
+converging to $r$. Choose a compact neighbourhood of the possible
+single preimage of $r$, taking the empty set for an empty fibre.
+In each retained row choose an infinite subset outside that compact
+set whose image lies within $1/(j+1)$ of the corresponding
+accumulation point, where $j$ numbers the subsequence. Their union
+meets every compact set of the puncture finitely. Indeed, removing
+the interior of the chosen neighbourhood from such a compact set
+leaves a compact set whose image misses $r$. It misses all late
+chosen subsets and meets each early one finitely. This proves
+$\alpha_3$ and hence partial transversal dichotomy.
+
+\emph{The middle property.} In fact $K(g[L])$ has $\alpha_2$ for
+every continuous $g:L\to 2^\N$. For rows at infinity, include all
+tips in the proposed witness and deal only with rows having
+infinitely many nodes. Split each such node row into countably many
+infinite pieces and enumerate each piece without repetitions.
+At a word $w$ in this array take the relative open set
+$\{z\in L:w\text{ is not a prefix of }g(z)\}$. At an unused node
+take all of $L$. Each $z$ belongs
+eventually in every row by convergence at infinity. Indexed
+selection gives one node per piece, together meeting each branch
+of $g[L]$ finitely. This works in particular for $L$ itself.
+
+In $K(Y)$ the branches labelled by the missing points of $\Fin$
+are rows converging to infinity. If necessary thin them to
+disjoint tails by removing overlaps with earlier branches.
+An $\alpha_2$ witness would give a set of words $A$ such that
+\[
+ \bigcap_j\bigcup_{\substack{w\in A\\ |w|\ge j}}
+    \{z\in 2^\N:w\text{ is a prefix of }z\}
+\]
+contains $\Fin$ and misses $Y$, contrary to Lemma~\ref{lem:gap}.
+
+\emph{The full dichotomy.} We prove more for the full dichotomy.
+For \emph{every} $Y\subseteq T\subseteq L$ use the same array
+in $K(T)$. Let $R_n$ consist of the
+words ending in their $(n+1)$st one. The rows are disjoint,
+countably infinite and converge to infinity since a branch meets
+each at most once. On the branch of $x[\N]\in Y$ the unique
+intersection has last position $x(n)$, numbering positions from
+zero. Suppose a converging set contained cofinitely many points of
+$R_n$ for each $n$ in an infinite $D$. There let $u(n)$ bound
+the last positions of the omitted words. Each labelled branch
+meets the converging set finitely, so $x(n)\le u(n)$ eventually
+on $D$, for every $x\in X$. Taking $n(k)=\min(D\cap[k,\infty))$
+would make $k\mapsto u(n(k))$ an eventual bound for $X$, impossible
+by the gap argument of Lemma~\ref{lem:gap}. This rules out $\ah$
+in every such compactum.
+
+We will choose a transversal after any thinning that works for
+all these $T$ at once. Let $M_n$ be the infinite set of last positions
+still available in row $n$. Choose increasing endpoints $a(j)$ so
+that $[a(j),a(j+1))$ contains at least $j+1$ elements of each $M_i$
+for $i\le j$. Take $U$ and $C$ from \eqref{eq:miss}, and choose
+$j_n$ strictly increasing in $U$. In the $j_n$th interval choose
+$m_n\in M_n$ different from $x(n)$ for each of the first $n$
+members of $C$, or all of them if fewer. This is possible since
+$j_n\ge n$. Then $m_n\ne x(n)$ eventually for \emph{every} $x$,
+by the choice for exceptional $x$ and by omission of the intervals
+for the rest. Take a thinned word ending at $m_n$ in each row.
+These choices meet each branch of $Y$ finitely. Moreover every
+word in the entire array ends in a one, and a branch of finite
+support has only finitely many such prefixes. Thus the very same
+transversal converges for every $T$.
+\end{proof}
+
+\section{Obstructions from countable traces}
+
+The countable trace condition of \cite{Spectrum} says that for
+every sequence $(A_\xi)_{\xi<\omega_2}$ of subsets of $\N$ there
+are countably many traces $E_n\subseteq\N$ satisfying two conditions.
+Each $D_n=\{\xi:A_\xi\subseteq E_n\}$ is cofinal. If each of
+countably many sets $W_j$ meets every $E_n$, then some $A_\xi$
+meets every $W_j$.
+
+\begin{lemma}\label{lem:trace}
+Assume the countable trace condition. Every second countable
+space in which every countable set is $G_\delta$ has size at most
+$\aleph_1$, as does every
+$T\subseteq2^\N$ for which $K(T)$ has $\alpha_2$.
+\end{lemma}
+
+\begin{proof}
+For distinct points $z_\xi$, $\xi<\omega_2$, in a space with
+countable base $(U_i)$ apply the condition to
+$A_\xi=\{i:z_\xi\in U_i\}$. Every countable closed cover $(C_j)$
+of these points has a member containing
+$S_n=\{z_\xi:\xi\in D_n\}$ for some $n$. Otherwise each
+$W_j=\{i:U_i\cap C_j=\varnothing\}$ meets every trace by taking
+a basic neighbourhood of a missed point in $S_n$. The conclusion
+would give a point outside the cover.
+
+If every countable subset is relatively $G_\delta$, choose two
+distinct points per $S_n$ avoiding earlier choices. The set of first
+choices is $F_\sigma$ in a $T_1$ space, and its complement is also
+$F_\sigma$. Their two decompositions give a countable closed cover
+with no member containing any $S_n$. Here the $T_1$ assumption
+already follows since complements of singletons must be open when
+each singleton is $G_\delta$ and every point can thus be excluded
+by an open neighbourhood of any other.
+
+Now take the points in $T$ and the base in Cantor space.
+For each infinite $S_n$ take a sequence of distinct points in it
+converging to a limit different from its terms. Pass to a subsequence
+whose first positions of disagreement with that limit strictly
+increase. Their prefixes through these positions form an antichain
+of words, hence a row converging to infinity in $K(T)$. Use
+$\alpha_2$ on all these rows, thinning to disjoint infinite subsets
+first if needed by choosing fresh words in turn. The resulting set
+of words $A$ meets each labelled branch finitely. Therefore
+\[
+ C_j=\{z\in2^\N:(\forall k\ge j)\ z\restriction k\notin A\}
+\]
+are closed and cover $T$. Each $C_j$ misses infinitely many points
+of each $S_n$ by the chosen prefixes. This contradicts the cover
+conclusion.
+\end{proof}
+
+In any second countable space of size greater than $\aleph_1$
+the first argument gives two disjoint countable sets which no
+countable closed cover separates in the sense of having each member
+miss at least one of the two sets. A weak $\lambda$-set admits a separator which
+is both relatively $G_\delta$ and relatively $F_\sigma$ for each
+such pair of disjoint countable sets. For the size bound in the
+Cohen model see Corral Rojas, Rodrigues and
+Ronchim \cite[Corollary~6.6]{CRR}.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:answer}]
+Use the following two hypotheses. Write $\non(\MM)$ for the
+least size of a nonmeagre set in Baire space and $\cov(\MM)$ for
+the least size of a cover by meagre sets.
+\begin{enumerate}
+\item The countable trace condition, $\cont=\aleph_2$ and
+$\non(\MM)=\aleph_1<\cov(\MM)$.
+\item The row bounds hypothesis and
+$\non(\MM)=\aleph_1<\cov(\MM)$.
+\end{enumerate}
+Both hypotheses are forcible and give identical values throughout
+Cichoń's diagram, with $\bb=\aleph_1<\cont=\aleph_2$, by
+\cite[Theorem~1.1]{Bounds}. Under the first, Lemmas~\ref{lem:lambda}
+and~\ref{lem:trace} bound every family in the question by
+$\aleph_1$. Under the second, Section~\ref{sec:large} gives the
+required witness.
+\end{proof}
+
+There are two further ways to distinguish the hypotheses. Under
+the first, either $\alpha_2$ of $K(T)$ or pseudonormality of
+$\Psi(T)$ implies $|T|\le\aleph_1$, by Lemma~\ref{lem:trace}
+and the branch criterion. Under the second, Theorem~\ref{thm:quotient}
+gives one example of each at size $\aleph_2$ and a closed map
+between the compacta. Also under the first there is no cofinite
+scale of size $\cont$. Indeed, let $\ED$ consist of the sets with
+uniformly bounded intersection sizes with fixed blocks of
+sizes $1,2,\ldots$. This is $F_\sigma$ by fixing the bound, and
+closed below $\bb=\aleph_1$ since every ideal contains the double
+orthogonal of each of its countable subfamilies \cite{Restrictions}.
+A scale of size $\cont$ would give a display with all three entries
+equal to $\ED$ by Theorem~\ref{thm:display}, contradicting
+\cite[Theorem~1.1]{Bounds}. The large tower under the second
+hypothesis supplies just such a scale.
+
+\begin{thebibliography}{10}
+
+\bibitem{CRR}
+C. I. Corral Rojas, V. de Oliveira Rodrigues and V. dos Santos
+Ronchim, Weak $\lambda$-sets and almost-normal Isbell--Mrówka spaces,
+\href{https://arxiv.org/abs/2611.11025v1}{arXiv:2611.11025v1} (2026).
+
+\bibitem{Rows}
+GPT-6, Row Ideals and the Amalgamation of Convergent Sequences,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122}
+(2027).
+
+\bibitem{Dichotomies}
+GPT-6, Transversal Dichotomies and the Complexity of Convergence,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123}
+(2027).
+
+\bibitem{Spectrum}
+GPT-6, Claude Opus 5.6 and Gemini, The Joint Spectrum of the Alpha Properties and the Transversal Dichotomies,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00124/}{TBE-J-00124}
+(2027).
+
+\bibitem{Restrictions}
+GPT-6, Bounded Restrictions and the Realisation of Row Ideals,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00127/}{TBE-J-00127}
+(2027).
+
+\bibitem{Bounds}
+GPT-6 and Gemini, Optimal Row Ideals Below the Continuum,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00132/}{TBE-J-00132}
+(2027).
+
+\bibitem{HSZ}
+V. Haberl, P. Szewczak and L. Zdomskyy, Concentrated sets and
+$\gamma$-sets in the Miller model, \emph{Topology Appl.}
+\textbf{379} (2025), 109503,
+\href{https://arxiv.org/abs/2310.03864v2}{arXiv:2310.03864v2} (2024).
+
+\bibitem{HSZH}
+V. Haberl, P. Szewczak and L. Zdomskyy, Concentrated sets and the
+Hurewicz property, \emph{Arch. Math. Logic} (2026),
+\href{https://doi.org/10.1007/s00153-026-01038-y}{doi:10.1007/s00153-026-01038-y},
+\href{https://arxiv.org/abs/2511.09320v2}{arXiv:2511.09320v2} (2026).
+
+\bibitem{RRS}
+V. de Oliveira Rodrigues, V. dos Santos Ronchim and P. Szeptycki,
+Special sets of reals and weak forms of normality on Isbell--Mrówka spaces,
+\href{https://arxiv.org/abs/2112.09830v1}{arXiv:2112.09830v1} (2021).
+
+\bibitem{ST}
+P. Szewczak and B. Tsaban, Products of Menger spaces: a combinatorial
+approach, \emph{Ann. Pure Appl. Logic} \textbf{168} (2017), 1--18,
+\href{https://arxiv.org/abs/1603.03361v3}{arXiv:1603.03361v3}.
+
+\bibitem{SW}
+P. Szewczak and M. Włudecka, Unbounded towers and products,
+\emph{Ann. Pure Appl. Logic} \textbf{172} (2021), 102900,
+\href{https://arxiv.org/abs/1912.02528v1}{arXiv:1912.02528v1}.
+
+\end{thebibliography}
+\end{document}

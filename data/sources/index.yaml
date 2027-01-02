@@ -2385,6 +2385,30 @@
     properties and announces Theorem 4.1 under diamond. The argument
     for the simultaneous patterns is supplied separately here.
 
+- id: guevara-uzcategui-2018-orthogonal
+  kind: reference
+  authors: [Francisco Guevara, Carlos Uzcátegui]
+  title: Fréchet Borel ideals with Borel orthogonal
+  year: 2018
+  journal: Colloquium Mathematicum
+  doi: 10.4064/cm6951-2-2017
+  url: https://arxiv.org/abs/1312.4095v2
+  notes: >-
+    Published in volume 152, pages 141–163. Page and theorem references
+    follow the second version of the preprint.
+
+- id: guzman-2018-mad-families
+  kind: reference
+  authors: [Osvaldo Guzmán González]
+  title: P-points, MAD families and cardinal invariants
+  year: 2018
+  publisher: arXiv
+  url: https://arxiv.org/abs/1810.09680v1
+  notes: >-
+    In §5.2 the proof of Theorem 168 uses distinct binary sequences
+    and the two families of indices W₀ and W₁ to construct a
+    +-Ramsey maximal almost-disjoint family.
+
 - id: uzcategui-aylwin-2019-ideals
   kind: reference
   authors: [Carlos Uzcátegui Aylwin]
@@ -3908,6 +3932,46 @@
     Lemma 2.2 relates unbounded families to concentration in this
     topology. Proposition 2.4 gives a closed discrete diagonal in a product.
 
+- id: szewczak-tsaban-menger
+  kind: reference
+  authors: [Piotr Szewczak, Boaz Tsaban]
+  title: 'Products of Menger spaces: A combinatorial approach'
+  journal: Annals of Pure and Applied Logic
+  year: 2017
+  doi: 10.1016/j.apal.2016.08.002
+  url: https://arxiv.org/abs/1603.03361v3
+  notes: 'Locators refer to arXiv:1603.03361v3.'
+
+- id: szewczak-wludecka-towers
+  kind: reference
+  authors: [Piotr Szewczak, Magdalena Włudecka]
+  title: 'Unbounded towers and products'
+  journal: Annals of Pure and Applied Logic
+  year: 2021
+  doi: 10.1016/j.apal.2020.102900
+  url: https://arxiv.org/abs/1912.02528v1
+  notes: 'Locators refer to arXiv:1912.02528v1.'
+
+- id: haberl-szewczak-zdomskyy-miller
+  kind: reference
+  authors: [Valentin Haberl, Piotr Szewczak, Lyubomyr Zdomskyy]
+  title: 'Concentrated sets and γ-sets in the Miller model'
+  journal: Topology and its Applications
+  year: 2026
+  doi: 10.1016/j.topol.2025.109503
+  url: https://arxiv.org/abs/2310.03864v2
+  notes: 'Locators refer to arXiv:2310.03864v2.'
+
+- id: haberl-szewczak-zdomskyy-concentrated
+  kind: reference
+  authors: [Valentin Haberl, Piotr Szewczak, Lyubomyr Zdomskyy]
+  title: 'Concentrated sets and the Hurewicz property'
+  journal: Archive for Mathematical Logic
+  year: 2026
+  doi: 10.1007/s00153-026-01038-y
+  url: https://arxiv.org/abs/2511.09320v2
+  notes: 'Locators refer to arXiv:2511.09320v2.'
+
 - id: szeptycki-1996-paranormal-l
   kind: reference
   authors: [Paul J. Szeptycki]
@@ -4885,6 +4949,17 @@
   url: https://arxiv.org/abs/2309.03405v2
   notes: Theorems 5 and 6 of the arXiv version were checked directly.
 
+- id: de-brecht-quasi-polish
+  kind: reference
+  authors: [Matthew de Brecht]
+  title: Quasi-Polish Spaces
+  year: 2012
+  publisher: arXiv
+  url: https://arxiv.org/abs/1108.1445v2
+  notes: >-
+    Locators refer to version 2, dated 6 November 2012. Definitions 11, 15, 16 and 50, Theorems 22, 40, 41, 44
+    and 51, and Corollaries 39, 42 and 43 were checked directly.
+
 - id: rodrigues-ynone-2026-pseudocompact-mad
   kind: reference
   authors: [Vinicius de Oliveira Rodrigues, Fabrício Yohei Ynone]
@@ -4893,3 +4968,198 @@
   publisher: arXiv
   url: https://arxiv.org/abs/2611.23850v1
   notes: Preprint dated 18 November 2026; Theorem 1.4 was checked directly.
+
+- id: buzyakova-2004-hereditary-d
+  kind: reference
+  authors: [Raushan Z. Buzyakova]
+  title: Hereditary D-property of function spaces over compacta
+  year: 2004
+  journal: Proceedings of the American Mathematical Society
+  volume: 132
+  number: 11
+  pages: 3433–3439
+  doi: 10.1090/S0002-9939-04-07472-6
+  url: https://doi.org/10.1090/S0002-9939-04-07472-6
+  notes: Question 3.6 identified and restated by Nyikos (2011), Question 1; original full text not independently accessed in this audit.
+
+- id: nyikos-2011-d-spaces-trees
+  kind: reference
+  authors: [Peter J. Nyikos]
+  title: D-spaces, trees, and an answer to a problem of Buzyakova
+  year: 2011
+  journal: Topology Proceedings
+  volume: 38
+  pages: 361–373
+  url: https://people.math.sc.edu/nyikos/Dspaces.pdf
+  notes: Author manuscript, Question 1 and Section 1 (Example 1.4, Theorem 1.9, Corollary 1.12) checked directly.
+
+- id: kubis-okunev-szeptycki-2006-lsigma
+  kind: reference
+  authors: [Wiesław Kubiś, Oleg Okunev, Paul J. Szeptycki]
+  title: On some classes of Lindelöf Σ-spaces
+  year: 2006
+  journal: Topology and its Applications
+  volume: 153
+  number: 14
+  pages: 2574–2590
+  doi: 10.1016/j.topol.2005.09.009
+  url: https://arxiv.org/abs/math/0511606
+  notes: Section 2 and Question 7.3 in the published text were checked directly.
+
+- id: okunev-hernandez-rendon-2010-lsigma
+  kind: reference
+  authors: [Oleg Okunev, Agustín Hernández Rendón]
+  title: 'On LΣ(n)-spaces: Gδ-points and tightness'
+  year: 2010
+  journal: Topology and its Applications
+  volume: 157
+  pages: 1491–1494
+  doi: 10.1016/j.topol.2009.06.020
+  url: https://doi.org/10.1016/j.topol.2009.06.020
+  notes: Corollary 7, Example 8 and Theorem 9, pp. 1493–1494, checked in the published text.
+
+- id: tkachuk-2013-cp-lsigma
+  kind: reference
+  authors: [V. V. Tkachuk]
+  title: Some criteria for C_p(X) to be an LΣ(≤ω)-space
+  year: 2013
+  journal: Rocky Mountain Journal of Mathematics
+  volume: 43
+  number: 1
+  pages: 373–384
+  doi: 10.1216/RMJ-2013-43-1-373
+  url: https://doi.org/10.1216/RMJ-2013-43-1-373
+  notes: Theorem 2.2 (p. 377), the stronger LΣ(<ω) hypothesis, checked directly.
+
+- id: hrusak-zamora-aviles-2005-definable-cdh
+  kind: reference
+  authors: [Michael Hrušák, Beatriz Zamora Avilés]
+  title: Countable dense homogeneity of definable spaces
+  year: 2005
+  journal: Proceedings of the American Mathematical Society
+  volume: 133
+  number: 11
+  pages: 3429–3435
+  doi: 10.1090/S0002-9939-05-07858-5
+  url: https://churipo.matmor.unam.mx/~michael/reprints_files/countable_dense_homogeneity_of_definable_spaces.pdf
+  notes: Question 3.2 (p. 3434), the original non-Gδ Cantor subset question, checked directly.
+
+- id: medini-2015-definable-cdh-powers
+  kind: reference
+  authors: [Andrea Medini]
+  title: Countable dense homogeneity in powers of zero-dimensional definable spaces
+  year: 2015
+  journal: Canadian Mathematical Bulletin
+  volume: 58
+  number: 2
+  pages: 334–349
+  doi: 10.4153/CMB-2014-062-6
+  url: https://arxiv.org/abs/1408.2137
+  notes: The published Theorem 8.4 (p. 345), Question 1.6 and Corollary 9.5 checked directly; the journal year is 2015.
+
+- id: nagata-1999-remarks-metrizability
+  kind: reference
+  authors: [Jun-iti Nagata]
+  title: Remarks on metrizability and generalized metric spaces
+  year: 1999
+  journal: Topology and its Applications
+  volume: 91
+  pages: 71–77
+  notes: Source of the unindexed hereditarily closure-preserving ball question cited by Yun and Junnila (2000), p. 877, reference 6; the original article was not consulted in this audit.
+
+- id: yun-junnila-2000-special-metric
+  kind: reference
+  authors: [Yun Ziqiu, Heikki J. K. Junnila]
+  title: On a special metric
+  year: 2000
+  journal: Houston Journal of Mathematics
+  volume: 26
+  number: 4
+  pages: 877–882
+  url: https://www.math.uh.edu/~hjm/pdf26%284%29/15ziqiu.pdf
+  notes: Corollary 2.3 (p. 880), Proposition 2.7 and dated note added (p. 881) checked directly.
+
+- id: balogh-gruenhage-2002-locally-finite-balls
+  kind: reference
+  authors: [Zoltan Balogh, Gary Gruenhage]
+  title: When the collection of ε-balls is locally finite
+  year: 2002
+  journal: Topology and its Applications
+  volume: 124
+  number: 3
+  pages: 445–450
+  doi: 10.1016/S0166-8641(01)00251-6
+  url: https://webhome.auburn.edu/~gruengf/papers/eballs4.pdf
+  notes: Lemma 1.1, Theorem 1.4 and Corollary 1.5 checked in the author's manuscript.
+
+- id: gruenhage-2008-monotone-compact-lindelof
+  kind: reference
+  authors: [Gary Gruenhage]
+  title: Monotonically compact and monotonically Lindelöf spaces
+  year: 2008
+  journal: Questions and Answers in General Topology
+  volume: 26
+  number: 2
+  pages: 121–130
+  url: https://webhome.auburn.edu/~gruengf/papers/monocomp2.pdf
+  notes: Theorem 4.1 checked in the author's manuscript.
+
+- id: gruenhage-2009-monotone-compact-hausdorff
+  kind: reference
+  authors: [Gary Gruenhage]
+  title: Monotonically compact T2-spaces are metrizable
+  year: 2009
+  journal: Questions and Answers in General Topology
+  volume: 27
+  number: 1
+  pages: 57–59
+  url: https://webhome.auburn.edu/~gruengf/preprints/mcmetric2.pdf
+  notes: Theorem 0.1 and Claim 2 checked in the author's manuscript.
+
+- id: gartside-reznichenko-2000-near-metric
+  kind: reference
+  authors: [Paul M. Gartside, Evgenii A. Reznichenko]
+  title: Near metric properties of function spaces
+  year: 2000
+  journal: Fundamenta Mathematicae
+  volume: 164
+  number: 2
+  pages: 97–114
+  doi: 10.4064/fm-164-2-97-114
+  url: https://matwbn.icm.edu.pl/ksiazki/fm/fm164/fm16421.pdf
+  notes: Theorem 34 (p. 111) and Question E (p. 113).
+
+- id: gruenhage-tamano-2005-sigma-compact-polish
+  kind: reference
+  authors: [Gary Gruenhage, Kenichi Tamano]
+  title: If X is σ-compact Polish, then C_k(X) has a σ-closure-preserving base
+  year: 2005
+  journal: Topology and its Applications
+  volume: 151
+  pages: 99–106
+  doi: 10.1016/j.topol.2003.08.034
+  url: https://webhome.auburn.edu/~gruengf/papers/cksig.pdf
+  notes: Theorem 2.1 and the WAP question at the end of Section 2 checked in the author's manuscript.
+
+- id: tamano-2008-compact-open-m1
+  kind: reference
+  authors: [Kenichi Tamano]
+  title: A base, a quasi-base, and a monotone normality operator for C_k(P)
+  year: 2008
+  journal: Topology Proceedings
+  volume: 32
+  pages: 277–290
+  url: https://topology.nipissingu.ca/tp/reprints/v32/tp32023.pdf
+  notes: Theorem 1 (pp. 278–280), Questions 1 and 2 (p. 278).
+
+- id: tamano-todorcevic-2026-wap
+  kind: reference
+  authors: [Kenichi Tamano, Stevo Todorčević]
+  title: Weak approximation by points in function spaces and in the power of Arens' space
+  year: 2026
+  journal: Topology and its Applications
+  volume: 377
+  pages: "109629"
+  doi: 10.1016/j.topol.2025.109629
+  url: https://doi.org/10.1016/j.topol.2025.109629
+  notes: Introduction, Question 2, and abstract checked via publisher; no claim to have checked the full proof.

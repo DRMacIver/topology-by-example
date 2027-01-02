@@ -1,20 +1,20 @@
 {
   "schema_version": "2.0",
-  "generated": "2026-12-29",
+  "generated": "2027-01-01",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11735,
+  "total_problems": 11737,
   "total_modules": 87,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 973,
-      "B": 5592,
+      "B": 5594,
       "C": 5074
     },
     "by_logical_type": {
-      "Type C (Consistency)": 898,
+      "Type C (Consistency)": 900,
       "Type A (ZFC)": 10717,
       "Type B (Conditional)": 120
     },
@@ -22,10 +22,10 @@
       "literature": 4894,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
-      "classification": 471
+      "classification": 473
     },
     "by_wave": {
-      "Core": 7480,
+      "Core": 7482,
       "Wave 4 (Recent Progress/EGT/HSTT)": 638,
       "Wave 1 (OPIT I & II)": 1186,
       "Wave 3 (Monographs)": 1031,
@@ -34,7 +34,7 @@
     "by_domain": {
       "set-theoretic-topology": {
         "label": "Set-Theoretic Topology",
-        "count": 1143
+        "count": 1145
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
@@ -382,7 +382,7 @@
       "JournalFollowUps": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
-        "count": 20
+        "count": 22
       },
       "RankedTriples01": {
         "wave": "Core",
@@ -9444,8 +9444,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 15 (Gruenhage), Problem 5, p. 148",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Gartside and Reznichenko showed C_k(P) is stratifiable (indeed cosmic and M3), making it a prime concrete candidate counterexample to M3 = M1.",
+      "axioms_or_forcing_note": "Proved in ZFC by Tamano (2008), Theorem 1.",
+      "status_notes": "Gartside and Reznichenko (2000), Theorem 34 and Question E (p. 113), established stratifiability and asked whether C_k(X) is M1 for every Polish X. Gruenhage restated the irrational-domain case as Problem 5 (p. 148). Tamano (2008), Theorem 1 (pp. 278–280), proved the stronger assertion for every Polish X. The recorded Lean proof specializes the later argument for Polish domains; it is not a new resolution of the M1 question.",
       "rank": 217,
       "id": "TBE-OP-0217"
     },
@@ -20876,8 +20876,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 15 (Gruenhage), Problem 5 remark, p. 148",
-      "axioms_or_forcing_note": "ZFC problem; C_k(X) is a mu-space for sigma-compact Polish X (Gruenhage-Tamano), open for irrationals.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 15 (Gruenhage), Problem 5 remark, p. 148).",
+      "axioms_or_forcing_note": "Refuted in ZFC by the recorded Lean result. The σ-compact Polish case is positive (Gruenhage–Tamano, 2005, Theorem 2.1).",
+      "status_notes": "Gruenhage raised this question in the discussion after Problem 5 (p. 148); Tamano (2008), Question 2 (p. 278), repeated it. Gruenhage and Tamano (2005), Theorem 2.1, proved that C_k(X) is a μ-space for σ-compact Polish X. The recorded Lean refutation for Baire space is compatible with that positive result.",
       "rank": 618,
       "id": "TBE-OP-0618"
     },
@@ -78535,12 +78535,12 @@
         "Regular T1 space X satisfying L(Y) = e(Y) for every subspace Y of X."
       ],
       "origin_authors": [
-        "T. Eisworth"
+        "Raushan Z. Buzyakova"
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 13 (Eisworth), Question 7, p. 130",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Every hereditarily D-space satisfies L(Y) = e(Y) for all subspaces Y; this asks for the converse. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. J. Nyikos, 'D-spaces, trees, and an answer to a problem of Buzyakova', Topology Proceedings 38 (2011), 361-373; full text audited; not yet formalised here. Since formalised; see the solutions list.",
+      "axioms_or_forcing_note": "Refuted in ZFC by Nyikos (2011); formalized here.",
+      "status_notes": "Originally posed by Raushan Z. Buzyakova (2004, Question 3.6), as identified in Nyikos (2011), Question 1; restated by Todd Eisworth in Open Problems in Topology II, Question 7. The catalogue restricts the question to regular T1 spaces; Nyikos’s regular tree is a counterexample even under this restriction. Historical catalogue note: Open. Every hereditarily D-space satisfies L(Y) = e(Y) for all subspaces Y; this asks for the converse. Literature check 2026-12-09: reported resolved (no, in ZFC) by P. J. Nyikos, 'D-spaces, trees, and an answer to a problem of Buzyakova', Topology Proceedings 38 (2011), 361-373; full text audited; not yet formalised here. Since formalised; see the solutions list.",
       "rank": 2659,
       "id": "TBE-OP-2659"
     },
@@ -78562,13 +78562,12 @@
         "Hausdorff topological group G."
       ],
       "origin_authors": [
-        "W. Kubis",
-        "O. Okunev, and P. J. Szeptycki"
+        "Oleg Okunev"
       ],
       "source_id": "pearl-2007-open-problems-ii",
-      "locator": "Ch. 6 (Kubis-Okunev-Szeptycki), Problem 4, p. 48",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. In contrast, the free topological group of any LSigma(n)-space (n >= 2) belongs to LSigma(< omega) without having a countable network. Answered positively by Okunev and Hernandez Rendon (2010), Corollary 7; see the solution record.",
+      "locator": "Ch. 6 (Okunev), Problem 4, p. 48 (problem 135)",
+      "axioms_or_forcing_note": "Proved in ZFC by Okunev and Hernández Rendón (2010), Corollary 7; formalized here.",
+      "status_notes": "Problem 4 appears in Okunev’s sole-authored chapter; Kubiś, Okunev and Szeptycki introduced the classes in their 2006 paper. Okunev and Hernández Rendón, Topology Appl. 157 (2010), Corollary 7 (p. 1493), answer Problems 4 and 5 affirmatively; the solution record formalizes the group case. Example 8 shows that a free topological group may belong to LSigma(< omega) without a countable network, so the uniform finite bound matters.",
       "rank": 2660,
       "id": "TBE-OP-2660"
     },
@@ -100799,8 +100798,8 @@
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 1 (Arhangel'skii-van Mill), Sec. 14, p. 53",
-      "axioms_or_forcing_note": "ZFC question; Medini-Milovich and Hernández-Gutiérrez-Hrušák built examples under MA(countable) and from non-meagre P-filters.",
-      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by Andrea Medini, Countable dense homogeneity in powers of zero-dimensional definable spaces, arXiv:1408.2137 (v2, 2015), Canadian Mathematical Bulletin (2016); Theorem 8.4, p. 11 (arXiv numbering); also Corollary 9.5, p. 13; full text audited; not yet formalised here.",
+      "axioms_or_forcing_note": "Proved in ZFC by Andrea Medini (2015), Theorem 8.4 (p. 345).",
+      "status_notes": "Hrušák and Zamora Avilés asked this in their 2005 paper, Question 3.2 (p. 3434), cited explicitly in Medini (2015), Question 1.6 (p. 335). Earlier consistent examples were obtained by Medini–Milovich under MA(countable) and by Hernández-Gutiérrez–Hrušák from non-meagre P-filters, as discussed in Medini, Theorem 1.7 and its footnote. Medini, Countable dense homogeneity in powers of zero-dimensional definable spaces, Canadian Mathematical Bulletin 58 (2015), 334–349, Theorem 8.4 (p. 345), gives the ZFC example; the published text has been checked directly. The first two conclusions of that theorem are the catalogue question, since a subspace of the Cantor set is Polish exactly when it is G_delta; the additional conditional definability conclusion is not part of this question. The literature resolution was formalized on 2026-12-11, using the tail-saturated lambda-prime set and a different homeomorphism construction described in the existing award.",
       "rank": 3453,
       "id": "TBE-OP-3453"
     },
@@ -100825,9 +100824,9 @@
         "J. Nagata"
       ],
       "source_id": "encyclopedia-general-topology",
-      "locator": "Section e-4, p. 247",
-      "axioms_or_forcing_note": "Open in ZFC; closure-preserving open epsilon-ball families always exist for an appropriate compatible metric, while hereditarily closure-preserving remains open.",
-      "status_notes": "Lean statement corrected on 2026-12-09: replaced the centre-indexed family x |-> B(x, epsilon) (which failed trivially on every non-discrete space via singletons {x}) with the unindexed family {B(x, epsilon) : x in X} of open epsilon-balls. Literature check 2026-12-09: reported resolved (no, in ZFC) by Yun Ziqiu and Heikki J. K. Junnila, 'On a special metric', Houston J. Math. 26 (2000), no. 4, 877-882; Proposition 2.2 (pp. 878-879) and Corollary 2.3 (p. 880); full text audited. The solution record formalises a negative answer with a different witness.",
+      "locator": "Section e-4 (Hattori, Special Metrics), pp. 247–250",
+      "axioms_or_forcing_note": "Refuted in ZFC by Yun Ziqiu and Junnila (2000), Corollary 2.3; see also Balogh and Gruenhage (2002), Theorem 1.4 and Corollary 1.5.",
+      "status_notes": "Lean statement corrected on 2026-12-09: replaced the centre-indexed family x |-> B(x, epsilon) (which failed trivially on every non-discrete space via singletons {x}) with the unindexed family {B(x, epsilon) : x in X} of open epsilon-balls. Literature check 2026-12-09: reported resolved (no, in ZFC) by Yun Ziqiu and Heikki J. K. Junnila, 'On a special metric', Houston J. Math. 26 (2000), no. 4, 877-882; Proposition 2.2 (pp. 878-879) and Corollary 2.3 (p. 880); full text audited. The solution record formalises a negative answer with a different witness. Yun and Junnila cite Nagata’s 1999 paper as the source of the question. Their Proposition 2.7 (p. 881) characterizes strongly metrizable spaces by the existence of metrics with star-finite unindexed ball families; Balogh and Gruenhage (2002), Theorem 1.4 and Corollary 1.5, also characterize the locally finite, point-finite, star-finite and point-countable versions. In particular a hedgehog with uncountably many spines has no locally finite ball metric, and the hereditarily closure-preserving version fails there by the no-isolated-points argument preceding Corollary 2.3. These more general classifications are not claimed as part of the existing Lean award.",
       "rank": 3454,
       "id": "TBE-OP-3454"
     },
@@ -100852,9 +100851,9 @@
         "H. R. Bennett and D. J. Lutzer"
       ],
       "source_id": "pearl-2007-open-problems-ii",
-      "locator": "Ch. 1 (Bennett-Lutzer), Question 10, p. 5",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Even the concrete test case of whether the Double Arrow space [0,1] x {0,1} is monotonically compact is highlighted in the same question.",
+      "locator": "Ch. 1 (Bennett-Lutzer), Question 10(c), p. 5",
+      "axioms_or_forcing_note": "Proved in ZFC by Gary Gruenhage (2008), Theorem 4.1; strengthened to every monotonically compact Hausdorff space in 2009, Theorem 0.1.",
+      "status_notes": "The authors’ manuscript of Question 10(c) explicitly asks the first-countable LOTS case. The test case in Question 10(a) is the Double Arrow space [0,1] x {0,1} with the lexicographic order. It is a nonmetrizable LOTS, so it is not monotonically compact by the full LOTS metrizability theorem. Gruenhage’s Monotonically compact and monotonically Lindelöf spaces (2008), Theorem 4.1, proves metrizability for all monotonically compact LOTS. His Monotonically compact T2-spaces are metrizable (2009), Theorem 0.1, proves the Hausdorff version, also answering Matveev’s question. The existing literature resolution formalizes this stronger theorem with a different argument, as recorded in its award.",
       "rank": 3455,
       "id": "TBE-OP-3455"
     },
@@ -100876,12 +100875,13 @@
         "Polish space X; C_k(X) with the compact-open topology."
       ],
       "origin_authors": [
-        "G. Gruenhage"
+        "G. Gruenhage",
+        "K. Tamano"
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 15 (Gruenhage), Problem 6, p. 148",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Every stratifiable space with WAP (or every space with countable closures/WAP) behaves better regarding closure-preserving bases.",
+      "axioms_or_forcing_note": "Proved in ZFC by the recorded Lean result.",
+      "status_notes": "Gruenhage and Tamano (2005), Question at the end of §2, asked this for all Polish X and also for σ-compact Polish X. Gruenhage restated it as Problem 6 (p. 148). Tamano and Todorčević (2026), introduction, Question 2, still describe the compact-open question as open. The recorded Lean proof establishes hereditary WAP for Polish domains and separable metric ranges. The pointwise convergence topology is not part of this assertion.",
       "rank": 3456,
       "id": "TBE-OP-3456"
     },
@@ -100903,13 +100903,12 @@
         "Tychonoff space X; C_p(X) with the topology of pointwise convergence."
       ],
       "origin_authors": [
-        "W. Kubis",
-        "O. Okunev, and P. J. Szeptycki"
+        "Oleg Okunev"
       ],
       "source_id": "pearl-2007-open-problems-ii",
-      "locator": "Ch. 6 (Kubis-Okunev-Szeptycki), Problem 5, p. 48",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Since C_p(X) is a topological group, a positive answer to Problem 4 would yield a positive answer here. Literature check 2026-12-09: reported resolved (yes, in ZFC) by V. V. Tkachuk, Some criteria for C_p(X) to be an LΣ(≤ω)-space, Rocky Mountain J. Math. 43 (2013), no. 1, 373–384, DOI 10.1216/RMJ-2013-43-1-373, Zbl 1273.54023 (main result: C_p(X) ∈ LΣ(<ω) implies X cosmic; theorem number not seen); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "locator": "Ch. 6 (Okunev), Problem 5, p. 48 (problem 136)",
+      "axioms_or_forcing_note": "Proved in ZFC by Okunev and Hernández Rendón (2010), Corollary 7; Tkachuk (2013), Theorem 2.2, proves a stronger result.",
+      "status_notes": "Problem 5 appears in Okunev’s sole-authored chapter; Kubiś, Okunev and Szeptycki introduced the classes in their 2006 paper. The group theorem of Okunev and Hernández Rendón (2010), Corollary 7 (p. 1493), answers both Problems 4 and 5, using the countable-network transfer from C_p(X) to X; this is formalized in the solution record. Tkachuk, Some criteria for C_p(X) to be an LΣ(≤ω)-space, Rocky Mountain J. Math. 43 (2013), Theorem 2.2 (p. 377), establishes the stronger result for LSigma(< omega), without a uniform bound on the finite fibres. The published text has now been checked directly; this stronger hypothesis range is not claimed in the existing Lean award.",
       "rank": 3457,
       "id": "TBE-OP-3457"
     },
@@ -133377,13 +133376,14 @@
         "Tychonoff LSigma(<= n)-space for some finite n."
       ],
       "origin_authors": [
-        "W. Kubis",
-        "O. Okunev, and P. J. Szeptycki"
+        "Wiesław Kubiś",
+        "Oleg Okunev",
+        "Paul J. Szeptycki"
       ],
       "source_id": "pearl-2007-open-problems-ii",
-      "locator": "Ch. 6 (Kubis-Okunev-Szeptycki), Problem 11, p. 49",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Every compact LSigma(<= omega)-space has countable tightness, whereas sigma-compact LSigma(< omega)-spaces can have arbitrarily large tightness. Answered negatively by Okunev and Hernandez Rendon (2010), Theorem 9; see the solution record.",
+      "locator": "Ch. 6 (Okunev), Problem 11, p. 49 (problem 142); Kubiś–Okunev–Szeptycki (2006), Question 7.3",
+      "axioms_or_forcing_note": "Refuted in ZFC by Okunev and Hernández Rendón (2010), Theorem 9; formalized here.",
+      "status_notes": "Kubiś, Okunev and Szeptycki (2006), Question 7.3, asked this (including the σ-compact option); Okunev repeated the general question as Problem 11 in his sole-authored chapter (2007). Every compact LSigma(<= omega)-space has countable tightness, whereas sigma-compact LSigma(< omega)-spaces can have arbitrarily large tightness. Okunev and Hernández Rendón (2010), Theorem 9 (pp. 1493–1494), answer Question 7.3 and Problem 11 negatively; the existing solution formalizes the uniform finite-fibre case. The bound n is existential, so exact finite degree versus at-most-n makes no difference to the question.",
       "rank": 4612,
       "id": "TBE-OP-4637"
     },
@@ -321509,7 +321509,7 @@
       "status_notes": "No under CH by the paired generators of TBE-OP-0869. Yes when the tower number exceeds ℵ₁, since countably compact groups of countable tightness are then omega-bounded. Follow-up to TBE-OP-0677 (resolved in TBE-J-00046 by an omega-bounded Boolean group with t(G) <= c^{++} < c^{+++} = t(G x G)). Shakhmatov's Problem L8 in Pearl (2003, p. 40) explicitly asks this countable-tightness question separately; literature searches through 2026 located no ZFC resolution.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 41,
+      "lean_line": 43,
       "rank": 11192
     },
     {
@@ -321542,7 +321542,7 @@
       "status_notes": "Yes. Follow-up to TBE-OP-0891. Vaughan's first-countable Tychonoff space is ω-bounded and nonnormal, whereas every ω-bounded subspace of a Hausdorff group of countable tightness is normal. Sequential groups are countably tight, so the space embeds in no Hausdorff sequential group. The normal version is TBE-OP-11241.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 50,
+      "lean_line": 52,
       "rank": 11193
     },
     {
@@ -321576,7 +321576,7 @@
       "status_notes": "Follow-up to TBE-OP-0891, whose example is not Tychonoff. Under diamond a first-countable normal Hausdorff space, a two-to-one preimage of ω₁ of a kind studied by Nyikos, admits no continuous injection into a Hausdorff group of countable tightness, so it embeds in no Hausdorff sequential group. Existence in ZFC is not settled here. The Tychonoff version TBE-OP-11240 is answered in ZFC by Vaughan's nonnormal ω-bounded space. That argument shows only that ω-bounded subspaces of countably tight Hausdorff groups are normal, so it does not apply here.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 60,
+      "lean_line": 62,
       "rank": 11194
     },
     {
@@ -321609,7 +321609,7 @@
       "status_notes": "Follow-up to TBE-OP-0441 (resolved in TBE-J-00024 with hL(C_p(X)) = aleph_1 < aleph_2 = hL(C_p(X) x C_p(X))). The countable case holds under PFA and fails under CH.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 70,
+      "lean_line": 72,
       "rank": 11195
     },
     {
@@ -321642,7 +321642,7 @@
       "status_notes": "Follow-up to TBE-OP-0442 (resolved in TBE-J-00024 with s(C_p(X)) = aleph_1 < aleph_2 = s(C_p(X) x C_p(X))). As noted in TBE-J-00024, the countable-spread case s(C_p(X)) = aleph_0 remains open in ZFC.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 80,
+      "lean_line": 82,
       "rank": 11196
     },
     {
@@ -321674,7 +321674,7 @@
       "status_notes": "Follow-up to TBE-OP-0464 (refuted in TBE-J-00045 by the continuum-sized discrete MAP group of null-homotopic continuous self-maps of S^3). Literature searches through 2026 located no resolution for countable discrete MAP groups.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 90,
+      "lean_line": 92,
       "rank": 11197
     },
     {
@@ -321707,7 +321707,7 @@
       "status_notes": "Settled; the solution record describes the answer. Follow-up to TBE-OP-0622 (resolved in TBE-J-00054 for Hausdorff spaces). Every countable regular space is zero-dimensional and hence disconnected, so Urysohn (T_{2.5}) is the sharp strengthening.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 100,
+      "lean_line": 102,
       "rank": 11198
     },
     {
@@ -321741,7 +321741,7 @@
       "status_notes": "Follow-up to TBE-OP-0075 (resolved in TBE-J-00032 by a Tychonoff connected irresolvable subspace of [0, 1]^{2^c}). No Lindelöf space can serve as an example, by the solution of TBE-OP-2664; whether a normal example exists in ZFC is not settled here.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 111,
+      "lean_line": 113,
       "rank": 11199
     },
     {
@@ -321762,7 +321762,7 @@
       "status_notes": "Follow-up to TBE-OP-0811 (resolved in TBE-J-00049). Literature searches through 2026 located no proof or counterexample for closure of sober-product multipliers under finite products.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 119,
+      "lean_line": 121,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "domain": "general-ordered-topology",
       "domain_label": "General, Ordered & Generalized Metric Spaces",
@@ -321794,7 +321794,7 @@
       "status_notes": "Follow-up to TBE-OP-0811 (resolved in TBE-J-00049 using a dcpo with a greatest element). Literature searches through 2026 located no top-free non-core-compact sober-product multiplier.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 133,
+      "lean_line": 135,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "domain": "general-ordered-topology",
       "domain_label": "General, Ordered & Generalized Metric Spaces",
@@ -321826,7 +321826,7 @@
       "status_notes": "Follow-up to TBE-OP-0464 (refuted in TBE-J-00045 for a continuum-sized discrete MAP group). Literature searches through 2026 located no resolution for finitely generated discrete MAP groups.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 144,
+      "lean_line": 146,
       "wave": "Wave 1 (OPIT I & II)",
       "domain": "topological-groups",
       "domain_label": "Topological Groups & Topological Algebra",
@@ -321857,7 +321857,7 @@
       "status_notes": "Follow-up to TBE-OP-0464 and TBE-OP-1151 (both refuted simultaneously by C_0(S^3, S^3) in TBE-J-00045). Literature searches through 2026 located no example separating evaluation non-density from Bohr compactification non-isomorphism.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 154,
+      "lean_line": 156,
       "wave": "Wave 1 (OPIT I & II)",
       "domain": "topological-groups",
       "domain_label": "Topological Groups & Topological Algebra",
@@ -321890,7 +321890,7 @@
       "status_notes": "Settled; the solution record describes the answer. Follow-up to TBE-OP-0622 (resolved in TBE-J-00054).",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 174,
+      "lean_line": 176,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "domain": "general-ordered-topology",
       "domain_label": "General, Ordered & Generalized Metric Spaces",
@@ -321924,7 +321924,7 @@
       "status_notes": "Settled; the solution record describes the answer. Follow-up to TBE-OP-0622 (resolved in TBE-J-00054).",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 185,
+      "lean_line": 187,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "domain": "general-ordered-topology",
       "domain_label": "General, Ordered & Generalized Metric Spaces",
@@ -321956,7 +321956,7 @@
       "status_notes": "Follow-up to TBE-OP-0677 (resolved in TBE-J-00046 at c^{++} -> c^{+++}). Yes under GCH, by an ω-bounded Boolean group built from a matrix indexed by ω₂. Existence in ZFC is not settled here. Literature searches through 2026 located no ZFC omega-bounded group with tightness jump at aleph_1.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 195,
+      "lean_line": 197,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "domain": "topological-groups",
       "domain_label": "Topological Groups & Topological Algebra",
@@ -321988,7 +321988,7 @@
       "status_notes": "Follow-up to TBE-OP-0677 (resolved at the square in TBE-J-00046). Literature searches through 2026 located no ZFC countably compact group with t(G) = t(G^2) < t(G^3).",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 203,
+      "lean_line": 205,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "domain": "topological-groups",
       "domain_label": "Topological Groups & Topological Algebra",
@@ -322019,7 +322019,7 @@
       "status_notes": "Follow-up to TBE-OP-0843 (resolved for the second iterate in TBE-J-00053). Literature searches through 2026 located no resolution for third iterated C_p-spaces.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 212,
+      "lean_line": 214,
       "wave": "Wave 3 (Monographs)",
       "domain": "cp-theory-function-spaces",
       "domain_label": "C_p-Theory & Function Spaces",
@@ -322050,7 +322050,7 @@
       "status_notes": "Follow-up to TBE-OP-0843 (TBE-J-00053 proves finiteness, countability, and infinite cardinality invariance). Literature searches through 2026 located no ZFC resolution for compactness under C_p(C_p(X)) homeomorphisms.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 221,
+      "lean_line": 223,
       "wave": "Wave 3 (Monographs)",
       "domain": "cp-theory-function-spaces",
       "domain_label": "C_p-Theory & Function Spaces",
@@ -322085,7 +322085,7 @@
       "status_notes": "Follow-up to TBE-OP-0721 (refuted in TBE-J-00056 via circle-pair independence). Literature searches through 2026 located no proof or counterexample for the rank-one converse.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 232,
+      "lean_line": 234,
       "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
       "domain": "continua-dimension",
       "domain_label": "Continua, Hyperspaces & Dimension Theory",
@@ -322116,7 +322116,7 @@
       "status_notes": "Follow-up to TBE-OP-0738 (resolved in TBE-J-00050 by the dual of the minimal Fubini-closed ideal). Literature searches through 2026 located no ZFC construction of two non-isomorphic idempotent homogeneous free filters on N. The labelled-tree construction gives two such filters in ZFC.",
       "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
       "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
-      "lean_line": 249,
+      "lean_line": 251,
       "wave": "Wave 1 (OPIT I & II)",
       "domain": "set-theoretic-topology",
       "domain_label": "Set-Theoretic Topology",
@@ -337101,6 +337101,74 @@
       "difficulty_reason": "A second measurable cardinal supplies a second ultrafilter in the known regular construction. The one-ultrafilter grid fails regularity at its extra point.",
       "literature_search": "A December 2026 search for regular MCP spaces from a single measurable cardinal found the bounds of Good and Knight but no decision of the regular variant.",
       "points": 60
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.JournalFollowUps.OptimalRowIdealsBelowContinuum",
+      "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
+      "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
+      "lean_line": 272,
+      "wave": "Core",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "classification",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 78,
+      "tier": "B",
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "model_question": "consistent",
+      "rank": 11739,
+      "title": "Optimal realisation of row ideals below the continuum",
+      "statement_prose": "Is it consistent that 𝔭 < 𝔠 and every nested triple of row ideals has an optimal realisation at the unique nonisolated point of a countable Hausdorff Fréchet–Urysohn space? Optimality means satisfying each α-property, tail rule or infinite-intersection rule for which the triple passes the corresponding test.",
+      "standing_assumptions": [
+        "ZFC",
+        "Ideals on ℕ contain the finite sets, and full ideals are allowed."
+      ],
+      "locator": "TBE-J-00122, Open Question 8.1",
+      "follow_up_to": "TBE-OP-11573",
+      "axioms_or_forcing_note": "The question concerns a model with 𝔭 < 𝔠. Under 𝔭 = 𝔠 the realisation theorem holds.",
+      "status_notes": "Answered affirmatively in TBE-J-00132. Finite forcing conditions give simultaneous row bounds with 𝔭 = 𝔟 = ℵ₁ and 𝔡 = 𝔠 = ℵ₂. TBE-OP-11787 asks for the extra conclusion on countable powers.",
+      "difficulty": "D4",
+      "difficulty_reason": "The matrix construction simultaneously solves all earlier orthogonality requirements at each of continuum many stages. Below the continuum the pseudointersection argument can fail before the recursion ends.",
+      "literature_search": "A search of work on sequence amalgamation, selection principles and ideals, including Nyikos, Dow, Clontz and Tsaban–Zdomskyy, found no decision of universal optimal realisation with 𝔭 < 𝔠.",
+      "bounty": 120,
+      "id": "TBE-OP-11786"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.JournalFollowUps.OptimalRowPowersBelowContinuum",
+      "lean_module": "TopologyByExample.OpenProblems.JournalFollowUps",
+      "lean_file": "lean/TopologyByExample/OpenProblems/JournalFollowUps.lean",
+      "lean_line": 281,
+      "wave": "Core",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "classification",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 78,
+      "tier": "B",
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "model_question": "consistent",
+      "rank": 11740,
+      "title": "Optimal row ideals with a strongly Fréchet–Urysohn countable power",
+      "statement_prose": "Is it consistent that 𝔭 < 𝔠 and every nested triple (B, H, T) of row ideals has an optimal realisation at the unique nonisolated point of a countable Hausdorff Fréchet–Urysohn space X, with the countable power of X strongly Fréchet–Urysohn whenever T is tall? Here optimality asks for all the tail and infinite-intersection rules allowed by the triple and for α₄ when T is tall.",
+      "standing_assumptions": [
+        "ZFC",
+        "Ideals on ℕ contain the finite sets, and full ideals are allowed."
+      ],
+      "locator": "TBE-J-00132, Open Question 7.1",
+      "follow_up_to": "TBE-OP-11786",
+      "axioms_or_forcing_note": "Under 𝔭 = 𝔠 the countable-power conclusion is part of TBE-J-00122. The question requires 𝔭 < 𝔠.",
+      "status_notes": "TBE-J-00132 constructs a model giving optimality for all nested triples with 𝔭 = 𝔟 = ℵ₁ and 𝔡 = 𝔠 = ℵ₂. Its construction does not establish the extra countable-power conclusion.",
+      "difficulty": "D4",
+      "difficulty_reason": "The list bounds preserve pointwise selection and exclude excessive convergence. A power requires simultaneous approximation from a family of tuples. The original pseudointersection step uses 𝔭 = 𝔠.",
+      "literature_search": "A search on powers of Fréchet–Urysohn spaces, row ideals, products of convergent sequences and related work of Nogura and Nyikos found no resolution with 𝔭 < 𝔠.",
+      "bounty": 120,
+      "id": "TBE-OP-11787"
     }
   ],
   "legacy_points": {

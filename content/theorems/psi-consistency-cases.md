@@ -8,7 +8,7 @@ references:
     locator: 'pp. 163–164'
     note: 'The negative answer in the Cohen model, from Miller’s bound on λ-sets.'
   - source: corral-rojas-rodrigues-ronchim-2026-weak-lambda
-    locator: 'Corollary 6.6, pp. 18–19 of the preprint'
+    locator: 'Corollary 6.6, p. 19 of the preprint'
     note: 'The preprint bounds the larger class of weak λ-sets in this Cohen model by a different argument.'
 ---
 ## Statement
@@ -55,3 +55,6 @@ $k$ it is dense to choose a fresh $n>k$, decide $f(n)$ without
 using this coordinate, and place enough zeros followed by a one
 to make the next position exceed $f(n)$. The resulting function
 is not eventually dominated by any listed function. $\blacksquare$
+
+The first clause of the [Cohen trace hypothesis](../axioms/cohen-row-traces.md)
+also [bounds every second countable weak $\lambda$-space by $\aleph_1$](cohen-weak-lambda.md).
