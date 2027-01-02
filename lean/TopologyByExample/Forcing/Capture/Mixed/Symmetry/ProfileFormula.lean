@@ -63,7 +63,7 @@ theorem uniform_horProfile : Uniform.{u} fun V _ _ ↦ HorProfile V := by
   have hs := Uniform.of_sentence (Φ := SplittingNumberEqAleph1In.{u})
     isSentence_splittingNumberEqAleph1Sentence fun _ _ ↦
       satisfies_splittingNumberEqAleph1Sentence_iff
-  have hc := Uniform.of_sentence (Φ := ContinuumEqAleph2In.{u})
+  have hc := Uniform.of_sentence (Φ := fun M _ ↦ ContinuumEqAleph2In.{u} M)
     isSentence_continuumEqAleph2Sentence fun _ _ ↦ satisfies_continuumEqAleph2Sentence_iff
   have h3 : CaptureFormula.Term.{u} fun V _ _ ↦ alephNatIn V 3 := term_cardSuccIn term_aleph2
   have hi : Uniform.{u} fun V _ _ ↦ HasInjectionIn V (alephNatIn V 3)

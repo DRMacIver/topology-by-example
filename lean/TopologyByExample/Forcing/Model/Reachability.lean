@@ -24,7 +24,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 /-- A definable relation on a set in the model admits an internal set
 consisting exactly of the root and the successors of its members. -/

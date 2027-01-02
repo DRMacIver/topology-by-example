@@ -17,6 +17,7 @@ names in `M`. It is transitive, contains `M` and `G`, and is countable if `M` is
 gives names for unordered and ordered pairs and for unions.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+The union name entry lemma was written by Codex (OpenAI's AI model) working under his direction.
 -/
 
 @[expose] public noncomputable section
@@ -74,7 +75,7 @@ theorem val_check {G : Set ZFSet.{u}} {one : ZFSet.{u}} (hone : one ∈ G) (x : 
     · intro hzx
       exact ⟨check one z, one, mem_check.mpr ⟨z, hzx, rfl⟩, hone, ih z hzx⟩
 
-theorem val_gDot {M : Set ZFSet.{u}} [TransitiveModel M] {poset : ForcingPoset M}
+theorem val_gDot {M : Set ZFSet.{u}} [TransitiveZF M] {poset : ForcingPoset M}
     {G : Set ZFSet.{u}} (hG : IsFilter poset G) :
     val G (gDot poset.P poset.one) = genericSet poset G := by
   ext x
@@ -113,14 +114,14 @@ theorem isTransitiveClass_genericExtension {M : Set ZFSet.{u}} (hM : IsTransitiv
   exact ⟨σ, hσM, (hτName.of_pair_mem hmem).1, rfl⟩
 
 /-- The ground model `M` is a subset of `M[G]`. -/
-theorem subset_genericExtension {M : Set ZFSet.{u}} [TransitiveModel M] (poset : ForcingPoset M)
+theorem subset_genericExtension {M : Set ZFSet.{u}} [TransitiveZF M] (poset : ForcingPoset M)
     {G : Set ZFSet.{u}} (hone : poset.one ∈ G) :
     M ⊆ genericExtension M poset.P G :=
   fun x hxM => ⟨check poset.one x, check_mem poset.one_mem hxM,
     isName_check poset.one_mem_P x, val_check hone x⟩
 
 /-- The generic filter (as a `ZFSet`) belongs to `M[G]`. -/
-theorem genericSet_mem_genericExtension {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem genericSet_mem_genericExtension {M : Set ZFSet.{u}} [TransitiveZF M]
     (poset : ForcingPoset M) {G : Set ZFSet.{u}} (hG : IsFilter poset G) :
     genericSet poset G ∈ genericExtension M poset.P G :=
   ⟨gDot poset.P poset.one, gDot_mem poset, isName_gDot poset.one_mem_P, val_gDot hG⟩
@@ -160,14 +161,14 @@ theorem val_upairName {G : Set ZFSet.{u}} {one σ τ : ZFSet.{u}} (hone : one �
     · exact ⟨τ, one, ZFSet.mem_pair.mpr (Or.inr rfl), hone, rfl⟩
 
 /-- Union name `⋃̃ τ = { ⟨π, r⟩ | ∃ σ p q, ⟨σ, p⟩ ∈ τ ∧ ⟨π, q⟩ ∈ σ ∧ r ≤ p ∧ r ≤ q }`. -/
-def unionName {M : Set ZFSet.{u}} [TransitiveModel M] (poset : ForcingPoset M)
+def unionName {M : Set ZFSet.{u}} [TransitiveZF M] (poset : ForcingPoset M)
     (τ : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.pairSep
     (fun π r => ∃ σ ∈ dom τ, ∃ p ∈ poset.P, ∃ q ∈ poset.P,
       ZFSet.pair σ p ∈ τ ∧ ZFSet.pair π q ∈ σ ∧ poset.Le r p ∧ poset.Le r q)
     (tc τ) poset.P
 
-theorem unionName_mem {M : Set ZFSet.{u}} [TransitiveModel M] (poset : ForcingPoset M)
+theorem unionName_mem {M : Set ZFSet.{u}} [TransitiveZF M] (poset : ForcingPoset M)
     {τ : ZFSet.{u}} (hτM : τ ∈ M) : unionName poset τ ∈ M := by
   have hTrans := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
@@ -182,7 +183,7 @@ theorem unionName_mem {M : Set ZFSet.{u}} [TransitiveModel M] (poset : ForcingPo
               ((poset.delta0_le 4 1).and (poset.delta0_le 4 0))))))).toDefinable
   exact TransitiveModel.pairSep_mem hDef (tc_mem hτM) poset.P_mem
 
-theorem isName_unionName {M : Set ZFSet.{u}} [TransitiveModel M] (poset : ForcingPoset M)
+theorem isName_unionName {M : Set ZFSet.{u}} [TransitiveZF M] (poset : ForcingPoset M)
     {τ : ZFSet.{u}} (hτ : IsName poset.P τ) : IsName poset.P (unionName poset τ) := by
   rw [isName_iff]
   intro z hz
@@ -190,22 +191,17 @@ theorem isName_unionName {M : Set ZFSet.{u}} [TransitiveModel M] (poset : Forcin
   have hσ := (hτ.of_pair_mem hστ).1
   exact ⟨π, r, rfl, hrP, (hσ.of_pair_mem hπσ).1⟩
 
-theorem val_unionName {M : Set ZFSet.{u}} [TransitiveModel M] {poset : ForcingPoset M}
-    {G : Set ZFSet.{u}} (hG : IsFilter poset G) {τ : ZFSet.{u}} :
-    val G (unionName poset τ) = ZFSet.sUnion (val G τ) := by
-  ext x
-  rw [mem_val, ZFSet.mem_sUnion]
+/-- Entry criterion for a union name, independent of its transitive-closure bound. -/
+theorem entry_unionName {M : Set ZFSet.{u}} [TransitiveZF M] {P : ForcingPoset M}
+    {π r τ : ZFSet.{u}} :
+    ZFSet.pair π r ∈ unionName P τ ↔
+      ∃ σ p q, ZFSet.pair σ p ∈ τ ∧ ZFSet.pair π q ∈ σ ∧ P.Le r p ∧ P.Le r q := by
   constructor
-  · rintro ⟨π, r, hmem, hrG, rfl⟩
-    obtain ⟨π', _, r', _, hpair, σ, _, p, hpP, q, hqP, hστ, hπσ, hrp, hrq⟩ :=
-      ZFSet.mem_pairSep.mp hmem
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hpair
-    refine ⟨val G σ, mem_val.mpr ⟨σ, p, hστ, hG.upward hrG hpP hrp, rfl⟩,
-      mem_val.mpr ⟨π, q, hπσ, hG.upward hrG hqP hrq, rfl⟩⟩
-  · rintro ⟨y, hy, hxy⟩
-    obtain ⟨σ, p, hστ, hpG, rfl⟩ := mem_val.mp hy
-    obtain ⟨π, q, hπσ, hqG, rfl⟩ := mem_val.mp hxy
-    obtain ⟨r, hrG, hrp, hrq⟩ := hG.directed hpG hqG
+  · intro h
+    obtain ⟨_, _, _, _, he, σ, _, p, _, q, _, hστ, hπσ, hrp, hrq⟩ := ZFSet.mem_pairSep.mp h
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+    exact ⟨σ, p, q, hστ, hπσ, hrp, hrq⟩
+  · rintro ⟨σ, p, q, hστ, hπσ, hrp, hrq⟩
     have hπU : π ∈ tc τ := by
       have htc := isTransitive_tc τ
       have h1 : ZFSet.pair σ p ∈ tc τ := subset_tc τ hστ
@@ -214,8 +210,24 @@ theorem val_unionName {M : Set ZFSet.{u}} [TransitiveModel M] {poset : ForcingPo
       have h4 : ZFSet.pair π q ∈ tc τ := htc.mem_trans hπσ h3
       have h5 : ({π} : ZFSet.{u}) ∈ tc τ := htc.mem_trans (ZFSet.mem_pair.mpr (Or.inl rfl)) h4
       exact htc.mem_trans (ZFSet.mem_singleton.mpr rfl) h5
-    refine ⟨π, r, ZFSet.mem_pairSep.mpr ⟨π, hπU, r, hG.subset hrG, rfl, σ, mem_dom.mpr ⟨p, hστ⟩,
-      p, hG.subset hpG, q, hG.subset hqG, hστ, hπσ, hrp, hrq⟩, hrG, rfl⟩
+    exact pair_mem_pairSep.mpr ⟨hπU, hrp.mem_left, σ, mem_dom.mpr ⟨p, hστ⟩, p,
+      hrp.mem_right, q, hrq.mem_right, hστ, hπσ, hrp, hrq⟩
+
+theorem val_unionName {M : Set ZFSet.{u}} [TransitiveZF M] {poset : ForcingPoset M}
+    {G : Set ZFSet.{u}} (hG : IsFilter poset G) {τ : ZFSet.{u}} :
+    val G (unionName poset τ) = ZFSet.sUnion (val G τ) := by
+  ext x
+  rw [mem_val, ZFSet.mem_sUnion]
+  constructor
+  · rintro ⟨π, r, hmem, hrG, rfl⟩
+    obtain ⟨σ, p, q, hστ, hπσ, hrp, hrq⟩ := entry_unionName.mp hmem
+    refine ⟨val G σ, mem_val.mpr ⟨σ, p, hστ, hG.upward hrG hrp.mem_right hrp, rfl⟩,
+      mem_val.mpr ⟨π, q, hπσ, hG.upward hrG hrq.mem_right hrq, rfl⟩⟩
+  · rintro ⟨y, hy, hxy⟩
+    obtain ⟨σ, p, hστ, hpG, rfl⟩ := mem_val.mp hy
+    obtain ⟨π, q, hπσ, hqG, rfl⟩ := mem_val.mp hxy
+    obtain ⟨r, hrG, hrp, hrq⟩ := hG.directed hpG hqG
+    exact ⟨π, r, entry_unionName.mpr ⟨σ, p, q, hστ, hπσ, hrp, hrq⟩, hrG, rfl⟩
 
 /-- If `K' ∩ P_β = K` and `τ` is a `P_β`-name, then `val K' τ = val K τ`. -/
 theorem val_eq_of_inter_eq {Pβ : ZFSet.{u}} {K K' : Set ZFSet.{u}}
@@ -253,7 +265,7 @@ theorem isName_opairName {P one σ τ : ZFSet.{u}} (hone : one ∈ P)
     (hσ : IsName P σ) (hτ : IsName P τ) : IsName P (opairName one σ τ) :=
   isName_upairName hone (isName_upairName hone hσ hσ) (isName_upairName hone hσ hτ)
 
-theorem opairName_mem {M : Set ZFSet.{u}} [TransitiveModel M] {one σ τ : ZFSet.{u}}
+theorem opairName_mem {M : Set ZFSet.{u}} [TransitiveZF M] {one σ τ : ZFSet.{u}}
     (hone : one ∈ M) (hσ : σ ∈ M) (hτ : τ ∈ M) :
     opairName one σ τ ∈ M :=
   TransitiveModel.upair_mem

@@ -46,16 +46,9 @@ theorem Span.join_mem (h : Span M d p q r) (hf : MapOK M d p q r f) :
   have hq := obj h.qr.mem_left
   have he := hf.1
   have hu := union_mem (lm h.pr.mem_left) (lm h.qr.mem_left)
-  have hs : Definable2 M fun t s : ZFSet.{u} ↦ t = s \ d := by
-    have e : Definable2 M fun t s : ZFSet.{u} ↦ t = ZFSet.sep (fun x ↦ x ∉ d) s := by zfdef
-    exact e.of_iff fun ρ _ ↦ by
-      dsimp only
-      rw [show ZFSet.sep (fun x ↦ x ∉ d) (ρ 1) = ρ 1 \ d from
-        ZFSet.ext fun _ ↦ mem_sep.trans mem_sdiff.symm]
   exact pairSep_mem (by
     unfold send labels row line left right
-    zfdef
-    exact .app1 hs (fun _ h ↦ sdiff_mem h hd) (.var 0))
+    zfdef)
     (finSubsetsIn_mem hu) (bits_mem hu)
 
 theorem join_low (hs : s ∈ finSubsetsIn M (labels p ∪ labels q)) (hj : j ∈ labels p ∪ labels q)

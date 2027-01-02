@@ -77,7 +77,7 @@ def Hypothesis : Prop :=
 def consistent : ConsistentWithZFC Hypothesis := Classical.choice <| by
   obtain ⟨M, hc, hd, hl⟩ := model.{0}
   have h₁ : M.Witnesses ((𝔠 : Cardinal.{0}) ≠ ℵ₁) :=
-    CTM.Witnesses.of_sentence (HasSentence.not (Q := CHIn)
+    CTM.Witnesses.of_sentence (HasSentence.not (Q := fun M _ => CHIn M)
       ⟨chSentence, isSentence_chSentence, fun _ _ ↦ satisfies_chSentence_iff⟩)
       (not_congr chIn_univ_iff) hc
   have h₂ : M.Witnesses (CardinalCharacteristics.dominatingNumber = ℵ₁) :=

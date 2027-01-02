@@ -25,7 +25,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 /-- A filter on a forcing poset `poset` (with `p ≤ q` meaning `p` is stronger than `q`). -/
 structure IsFilter (poset : ForcingPoset M) (G : Set ZFSet.{u}) : Prop where
@@ -159,14 +159,14 @@ theorem mem_genericSet {poset : ForcingPoset M} {G : Set ZFSet.{u}} (hG : G ⊆ 
   rw [ZFSet.mem_sep]
   exact ⟨And.right, fun hp => ⟨hG hp, hp⟩⟩
 
-/-- **Rasiowa–Sikorski Lemma:** for any countable transitive model `M : CTM`, forcing poset
-`poset` in `M`, and condition `p ∈ poset.P`, there exists an `M`-generic filter `G` with `p ∈ G`. -/
-theorem exists_generic (M : CTM.{u}) (poset : ForcingPoset M.carrier) {p : ZFSet.{u}}
-    (hp : p ∈ poset.P) :
+/-- Rasiowa–Sikorski over any externally countable transitive model of ZF.
+The descending chain is constructed outside the model. -/
+theorem exists_generic_of_countable (hM : M.Countable) (poset : ForcingPoset M)
+    {p : ZFSet.{u}} (hp : p ∈ poset.P) :
     ∃ G : Set ZFSet.{u}, IsGeneric poset G ∧ p ∈ G := by
-  have : Nonempty M.carrier := ⟨⟨∅, TransitiveModel.empty_mem M.carrier⟩⟩
-  have : Countable M.carrier := M.countable.to_subtype
-  obtain ⟨enum, henum⟩ := exists_surjective_nat M.carrier
+  have : Nonempty M := ⟨⟨∅, TransitiveModel.empty_mem M⟩⟩
+  have : Countable M := hM.to_subtype
+  obtain ⟨enum, henum⟩ := exists_surjective_nat M
   -- Build a descending chain meeting every dense set `enum n` in `M`.
   let step : ℕ → ZFSet.{u} → ZFSet.{u} := fun n q =>
     open Classical in
@@ -218,5 +218,12 @@ theorem exists_generic (M : CTM.{u}) (poset : ForcingPoset M.carrier) {p : ZFSet
       rw [h1]
       exact hval ▸ (Classical.choose_spec (hspec.1 (seq n) hspec.2)).1
     exact ⟨seq (n + 1), ⟨hseqP (n + 1), n + 1, poset.le_refl _ (hseqP (n + 1))⟩, hmem⟩
+
+/-- **Rasiowa–Sikorski Lemma:** for any countable transitive model `M : CTM`, forcing poset
+`poset` in `M`, and condition `p ∈ poset.P`, there exists an `M`-generic filter `G` with `p ∈ G`. -/
+theorem exists_generic (M : CTM.{u}) (poset : ForcingPoset M.carrier) {p : ZFSet.{u}}
+    (hp : p ∈ poset.P) :
+    ∃ G : Set ZFSet.{u}, IsGeneric poset G ∧ p ∈ G :=
+  exists_generic_of_countable M.countable poset hp
 
 end TopologyByExample.Forcing

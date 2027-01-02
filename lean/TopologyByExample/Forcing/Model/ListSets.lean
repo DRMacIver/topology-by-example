@@ -30,7 +30,7 @@ theorem mem_foldr_insert (l : List ZFSet.{u}) (x : ZFSet.{u}) :
     rw [ZFSet.mem_insert_iff, ih, List.mem_cons]
 
 /-- The set which is formed from a list of members of a transitive model belongs to the model. -/
-theorem TransitiveModel.foldr_insert_mem {V : Set ZFSet.{u}} [TransitiveModel V]
+theorem TransitiveModel.foldr_insert_mem {V : Set ZFSet.{u}} [TransitiveZF V]
     (l : List ZFSet.{u}) (hl : ∀ x ∈ l, x ∈ V) : l.foldr insert (∅ : ZFSet.{u}) ∈ V := by
   induction l with
   | nil => exact empty_mem V

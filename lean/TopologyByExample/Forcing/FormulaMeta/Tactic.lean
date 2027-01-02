@@ -127,13 +127,23 @@ private def mainTarget : TacticM Expr := do
   let ty ← instantiateMVars (← g.getType)
   return ty.consumeMData.headBeta
 
+/-- Formulas and terms are indexed by the head symbol of their body.
+The same index serves the general version and the ZFC abbreviations.
+Application still unifies the background hypothesis with that of the goal. -/
+private def indexHead : Name → Name
+  | `TopologyByExample.Forcing.TreePoset.UniformOver =>
+    `TopologyByExample.Forcing.TreePoset.Uniform
+  | `TopologyByExample.Forcing.CaptureFormula.TermOver =>
+    `TopologyByExample.Forcing.CaptureFormula.Term
+  | n => n
+
 /-- Check whether `e` is a `Uniform` goal. -/
 private def isUniformGoal (ty : Expr) : Bool :=
-  ty.getAppFn.constName? == some `TopologyByExample.Forcing.TreePoset.Uniform
+  ty.getAppFn.constName?.map indexHead == some `TopologyByExample.Forcing.TreePoset.Uniform
 
 /-- Check whether `e` is a `CaptureFormula.Term` goal. -/
 private def isTermGoal (ty : Expr) : Bool :=
-  ty.getAppFn.constName? == some `TopologyByExample.Forcing.CaptureFormula.Term
+  ty.getAppFn.constName?.map indexHead == some `TopologyByExample.Forcing.CaptureFormula.Term
 
 /-- Check whether `e` is a `PureDelta0` goal. -/
 private def isPureDelta0Goal (ty : Expr) : Bool :=
@@ -213,6 +223,7 @@ private def targetSkip : Name → Nat
 private def inspectType (ty : Expr) : MetaM (Option (Name × Name × Nat)) := do
   forallTelescopeReducing ty fun xs body ↦ do
     let some targetHead := body.getAppFn.constName? | return none
+    let targetHead := indexHead targetHead
     let skip := targetSkip targetHead
     if skip == 0 then return none
     let bodyHead := (← extractBodyHead body skip).getD .anonymous
@@ -807,6 +818,8 @@ private def tryUFormQuant (isForall : Bool) (solveTerm : TacticM Unit)
     let g ← getMainGoal
     let ty ← instantiateMVars (← g.getType)
     guard (isUniformGoal ty)
+    let some ty ← whnfUntil ty ``TreePoset.UniformOver | return false
+    let theory := ty.getAppArgs[0]!
     let uLevels := ty.getAppFn.constLevels!
     let some fn := ty.getAppArgs.back? | return false
     let fn ← whnfR fn
@@ -861,19 +874,19 @@ private def tryUFormQuant (isForall : Bool) (solveTerm : TacticM Unit)
                         pure (some (some setArg, inner', aLam))
           let some (setOpt, inner', aLam) := res? | return none
           let pBody ← mkLambdaFVars #[vFv, instFv, oldρ] inner'
-          let subTy := mkApp (mkConst ``TreePoset.Uniform uLevels) pBody
+          let subTy := mkApp2 (mkConst ``TreePoset.UniformOver uLevels) theory pBody
           let hSub ← mkFreshExprMVar subTy
           match setOpt with
           | none =>
             let cname := if isForall then ``CaptureFormula.all else ``CaptureFormula.ex
-            let pr ← mkAppOptM cname #[some pBody, some hSub]
+            let pr ← mkAppOptM cname #[some theory, some pBody, some hSub]
             return some (pr, none, hSub.mvarId!)
           | some setArg =>
             let tLam ← mkLambdaFVars #[vFv, instFv, oldρ] setArg
-            let tTy := mkApp (mkConst ``CaptureFormula.Term uLevels) tLam
+            let tTy := mkApp2 (mkConst ``CaptureFormula.TermOver uLevels) theory tLam
             let hTerm ← mkFreshExprMVar tTy
             let cname := if isForall then ``CaptureFormula.ball else ``CaptureFormula.bex
-            let pr ← mkAppOptM cname #[some tLam, some aLam, some hTerm, some hSub]
+            let pr ← mkAppOptM cname #[some theory, some tLam, some aLam, some hTerm, some hSub]
             return some (pr, some hTerm.mvarId!, hSub.mvarId!)
     let some (pr, termMv?, subMv) := built | throwError "not a matching Uniform quantifier"
     let rest := (← getGoals).filter (· != g)
@@ -903,6 +916,8 @@ private def tryUFormPairQuant (isForall : Bool) (solveTerm : TacticM Unit)
     let g ← getMainGoal
     let ty ← instantiateMVars (← g.getType)
     guard (isUniformGoal ty)
+    let some ty ← whnfUntil ty ``TreePoset.UniformOver | return false
+    let theory := ty.getAppArgs[0]!
     let uLevels := ty.getAppFn.constLevels!
     let some fn := ty.getAppArgs.back? | return false
     let fn ← whnfR fn
@@ -962,10 +977,11 @@ private def tryUFormPairQuant (isForall : Bool) (solveTerm : TacticM Unit)
           let some (setArg, inner') := res? | return none
           let tLam ← mkLambdaFVars #[vFv, instFv, oldρ] setArg
           let pBody ← mkLambdaFVars #[vFv, instFv, oldρ] inner'
-          let hTerm ← mkFreshExprMVar (mkApp (mkConst ``CaptureFormula.Term uLevels) tLam)
-          let hSub ← mkFreshExprMVar (mkApp (mkConst ``TreePoset.Uniform uLevels) pBody)
+          let hTerm ← mkFreshExprMVar
+            (mkApp2 (mkConst ``CaptureFormula.TermOver uLevels) theory tLam)
+          let hSub ← mkFreshExprMVar (mkApp2 (mkConst ``TreePoset.UniformOver uLevels) theory pBody)
           let cname := if isForall then ``u_ball_pair else ``u_bex_pair
-          let pr ← mkAppOptM cname #[some tLam, some pBody, some hTerm, some hSub]
+          let pr ← mkAppOptM cname #[some theory, some tLam, some pBody, some hTerm, some hSub]
           return some (pr, hTerm.mvarId!, hSub.mvarId!)
     let some (pr, tMv, subMv) := built | throwError "not a pair Uniform quantifier"
     let rest := (← getGoals).filter (· != g)
@@ -1153,27 +1169,27 @@ private def solveUTermStep (ty : Expr) (extraIdx : CandidateIndex)
   let head? := body?.bind (·.getAppFn.constName?)
   -- 1. Direct projection `ρ n` first
   if ← isUniformEnvVar ty then
-    if ← fastApply ``CaptureFormula.Term.var recur false then return
+    if ← fastApply ``CaptureFormula.TermOver.var recur false then return
   -- 2. Built-in term constructors dispatched by head constant (direct MetaM apply)
   let builtinOk ← match head? with
     | some ``EmptyCollection.emptyCollection | some ``ZFSet.empty =>
-      fastApply ``CaptureFormula.Term.empty recur false
+      fastApply ``CaptureFormula.TermOver.empty recur false
     | some ``ZFSet.omega =>
-      fastApply ``CaptureFormula.Term.omega recur false
+      fastApply ``CaptureFormula.TermOver.omega recur false
     | some ``TopologyByExample.Forcing.aleph1In =>
-      fastApply ``CaptureFormula.Term.aleph1 recur false
+      fastApply ``CaptureFormula.TermOver.aleph1 recur false
     | some ``TopologyByExample.Forcing.aleph2In =>
       fastApply ``term_aleph2 recur false
     | some ``TopologyByExample.Forcing.zfNat =>
       fastApply ``term_zfNat recur false
-    | some ``ZFSet.pair => fastApply ``CaptureFormula.Term.pair recur
+    | some ``ZFSet.pair => fastApply ``CaptureFormula.TermOver.pair recur
     | some ``Insert.insert => firstOk [
-        do unless ← fastApply ``CaptureFormula.Term.insert recur do throwError "insert",
+        do unless ← fastApply ``CaptureFormula.TermOver.insert recur do throwError "insert",
         do unless ← fastApply ``term_upair recur do throwError "upair",
         do unless ← fastApply ``term_singleton recur do throwError "singleton"
       ]
     | some ``Singleton.singleton => fastApply ``term_singleton recur
-    | some ``ZFSet.sUnion => fastApply ``CaptureFormula.Term.unions recur
+    | some ``ZFSet.sUnion => fastApply ``CaptureFormula.TermOver.unions recur
     | some ``Union.union => fastApply ``term_union recur
     | some ``Inter.inter => fastApply ``term_inter recur
     | some ``SDiff.sdiff => fastApply ``term_sdiff recur
@@ -1198,7 +1214,7 @@ private def solveUTermStep (ty : Expr) (extraIdx : CandidateIndex)
   for info in regTermIdx.lookup head? do
     if ← tryApplyTermCandidate info recur then return
   -- 4. Automatic `.shift` fallback for shifted term expressions
-  if ← fastApply ``CaptureFormula.Term.shift recur then return
+  if ← fastApply ``CaptureFormula.TermOver.shift recur then return
   throwError "uform_auto: could not synthesize Term for goal:\n{ty}"
 
 /-- Internal `Uniform` & `CaptureFormula.Term` solver with structural-connective-first
@@ -1230,15 +1246,15 @@ private partial def solveUFormIdx (fuel : Nat) (extraIdx : CandidateIndex)
           match body.getAppFn.constName? with
           | some ``True => fastApply ``u_true recur false
           | some ``False => fastApply ``u_false recur false
-          | some ``Not => fastApply ``TreePoset.Uniform.not recur
+          | some ``Not => fastApply ``TreePoset.UniformOver.not recur
           | some ``Ne => tryTactic do
               let stx ← `(tactic|
-                with_reducible refine TreePoset.Uniform.not (CaptureFormula.eq ?_ ?_))
+                with_reducible refine TreePoset.UniformOver.not (CaptureFormula.eq ?_ ?_))
               evalTactic stx
               recur
-          | some ``And => fastApply ``TreePoset.Uniform.and recur
-          | some ``Or => fastApply ``TreePoset.Uniform.or recur
-          | some ``Iff => fastApply ``TreePoset.Uniform.iff recur
+          | some ``And => fastApply ``TreePoset.UniformOver.and recur
+          | some ``Or => fastApply ``TreePoset.UniformOver.or recur
+          | some ``Iff => fastApply ``TreePoset.UniformOver.iff recur
           | some ``Exists => firstOk [
               do unless ← tryUFormPairQuant false recur recur do
                    throwError "not u_bex_pair",
@@ -1289,7 +1305,7 @@ private partial def solveUFormIdx (fuel : Nat) (extraIdx : CandidateIndex)
       -- 4. Lift `PureDelta0` leaf if available
       if !found then
         if ← tryTactic (onMainGoal do
-            evalTactic (← `(tactic| with_reducible refine pureDelta0_toUniform ?_))
+            evalTactic (← `(tactic| with_reducible refine TreePoset.UniformOver.bounded ?_))
             solveD0Idx (fuel - 1) extraIdx unindexedExtras regD0Idx) then
           found := true
       unless found do

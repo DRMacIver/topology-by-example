@@ -49,7 +49,7 @@ theorem consistent : Nonempty (ConsistentWithZFC Alpha.StringPrinciples) := by
     of_sentence (HasSentence.not SmallHittingSubfamiliesIn.exists_sentence)
       (not_congr SmallHittingSubfamiliesIn.univ_iff) hh
   have h₃ : N.Witnesses ((𝔠 : Cardinal.{0}) = ℵ_ 2) :=
-    of_sentence (R := ContinuumEqAleph2In)
+    of_sentence (R := fun K _ ↦ ContinuumEqAleph2In K)
       ⟨_, isSentence_continuumEqAleph2Sentence, fun _ _ ↦ satisfies_continuumEqAleph2Sentence_iff⟩
       continuumEqAleph2In_univ_iff hc
   have h₄ : N.Witnesses (ℵ₁ < boundingNumber) := by

@@ -129,7 +129,7 @@ theorem ordAdd_right_inj {α β₁ β₂ : ZFSet.{u}} (hα : ZFSet.IsOrdinal α)
   have hβr : β₁.rank = β₂.rank := add_left_cancel hr
   rw [← hβ₁.toZFSet_rank_eq, ← hβ₂.toZFSet_rank_eq, hβr]
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 private theorem definable4_ordAddStep :
     DefinablePred M (fun ρ => ρ 3 = ordAddStep (ρ 0) (ρ 1) (ρ 2)) := by

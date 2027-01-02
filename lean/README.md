@@ -1,6 +1,8 @@
 # TopologyByExample (Lean)
 
-Lean 4 formalisation of the project's space studies and theorems, built on Mathlib.
+Lean 4 formalisation of the project's space studies and theorems. The catalogue
+uses a local selection of Mathlib. The [membership library](Foundations/README.md)
+builds on Lean alone and shares its sources with the main package.
 
 This project is primarily AI-authored. The initial work was written by Claude (Anthropic),
 with subsequent contributions by Codex (OpenAI) and Gemini (Google). All work under the direction
@@ -27,9 +29,30 @@ lake build --wfail
 **Never build Mathlib from source.** If the second command fails, restore the
 prebuilt artifacts before continuing.
 
+## Set theory and forcing
+
+To work on the membership language without any package dependencies, run
+`lake build --wfail` from `Foundations`. See the [short tutorial](Foundations/README.md)
+for a first Cantor space proof, ways to track the assumptions of a law, and
+a symmetric model in which choice fails. To work across the bridge to
+transitive models and the existing topology catalogue, use the main build above.
+
+- For ordinary ambient spaces, use the existing Mathlib and TBE definitions.
+- When a result depends on which functions, sequences or subsets exist inside
+  a model, use `import TopologyByExample.Foundations` or a narrower import.
+  Work over explicit membership axioms. Check that the intended statement
+  agrees with the original one before replacing a caller.
+- For an existing forcing construction, put comparisons with transitive
+  models on the TBE side. See [the migration guide](Foundations/MIGRATION.md)
+  and [the Mp collapse proof](TopologyByExample/Forcing/Internal/Reals/Productivity.lean).
+
+From the repository root, run `uv run python tools/lean_foundations.py` to
+check the boundary. A new file under `TopologyByExample/Foundations` must be
+reachable through a public import or a declared example or test target.
+
 ## Local Mathlib
 
-Both Lake packages use [the same vendored subset](vendor/README.md). Its
+The main and textbook packages use [the same vendored subset](vendor/README.md). Its
 [snapshot](vendor/mathlib/snapshot.json) records the original commit,
 `d747d5237e0ed5c590edf2e8a9bf17702373c0a4`. The toolchain remains
 `leanprover/lean4:v4.37.0-rc1`. No Mathlib checkout is needed for a build.

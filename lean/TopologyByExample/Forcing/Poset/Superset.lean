@@ -23,7 +23,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] {P one : ZFSet.{u}}
+variable {M : Set ZFSet.{u}} [TransitiveZF M] {P one : ZFSet.{u}}
 
 /-- The set `P` ordered by reverse inclusion, where `one` is its least element. -/
 def supersetPoset (hP : P ∈ M) (h1 : one ∈ P) (hle : ∀ p ∈ P, one ⊆ p) :

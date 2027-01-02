@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FormulaMeta.HTheta
-public import TopologyByExample.Forcing.FormulaMeta.Tactic
+public import TopologyByExample.Forcing.FormulaMeta.Parameters
 
 /-!
 # Tests for `FormulaMeta`
@@ -32,6 +32,13 @@ namespace TopologyByExample.Forcing.FormulaMeta.Tests
 open TransitiveModel TreePoset CaptureFormula FormulaMeta
 
 /-! ### `PureDelta0` tests -/
+
+/-- The base structure can be a different proof of the same ZF assumptions.
+In particular it need not be the projection synthesized by typeclass search. -/
+theorem test_params_two_instances (M : CTM.{u}) (h : TransitiveZF M.carrier)
+    {a : ZFSet.{u}} (ha : a ∈ M.carrier) :
+    Definable1 M.carrier (fun x ↦ x ∈ @aleph1In M.carrier h ∧ x ∈ a) := by
+  zfparams [ha]
 
 /-- Cross-module `@[zf_formula]` lookup for `IsInjection`. -/
 theorem test_d0_isInjection :

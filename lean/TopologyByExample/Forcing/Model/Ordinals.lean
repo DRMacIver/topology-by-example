@@ -38,7 +38,7 @@ theorem isOrdinal_sUnion {a : ZFSet.{u}} (ha : ∀ x ∈ a, ZFSet.IsOrdinal x) :
 
 /-- Every ordinal of a transitive model `M` has its successor in `M`, and every set of ordinals
 in `M` has its supremum in `M`. -/
-theorem succ_ordinal_mem {M : Set ZFSet.{u}} [TransitiveModel M] {α : ZFSet.{u}} (hα : α ∈ M) :
+theorem succ_ordinal_mem {M : Set ZFSet.{u}} [TransitiveZF M] {α : ZFSet.{u}} (hα : α ∈ M) :
     insert α α ∈ M :=
   TransitiveModel.insert_mem hα hα
 

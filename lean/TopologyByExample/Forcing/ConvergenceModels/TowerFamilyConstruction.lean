@@ -26,8 +26,8 @@ smaller than `𝔠`. In `M` there are infinite sets attached to the nodes of the
 into two halves. The resulting tower family has as many chains as `κ` has subsets in `M`, and it
 is a tower family in all transitive models containing `M`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and extended by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -132,12 +132,11 @@ private theorem restrict_congr {A B f g a : ZFSet.{u}} (hf : ZFSet.IsFunc A B f)
   exact ZFSet.ext fun x ↦ ⟨fun hx ↦ key hf hg h hx,
     fun hx ↦ key hg hf (fun x hx ↦ (h x hx).symm) hx⟩
 
-/-- **Tower families from `𝔱 = 𝔠`.** Suppose that `𝔱 = 𝔠` in `M` and that all members of the limit
-ordinal `κ` are smaller than `𝔠`. Then `M` contains a tower family with as many chains as `κ` has
-subsets, and it is a tower family in all transitive models containing `M`. -/
-theorem exists_isTowerFamilyIn (ht : TowerNumberEqContinuumIn M) (hκ : κ ∈ M)
+/-- A limit height with no shorter tower suffices for the construction. In particular the height
+can be the first uncountable ordinal, regardless of the size of the continuum. -/
+theorem exists_isTowerFamilyIn_of_no_tower (hκ : κ ∈ M)
     (ho : ZFSet.IsOrdinal κ) (hs : ∀ γ ∈ κ, insert γ γ ∈ κ)
-    (hc : ∀ γ ∈ κ, ¬ HasInjectionIn M (powersetIn M ZFSet.omega) γ) :
+    (hc : ∀ γ ∈ κ, ∀ r ∈ M, ¬ IsTowerIn M γ r) :
     ∃ A ∈ M, ∃ B ∈ M, (∀ N : Set ZFSet.{u}, IsTowerFamilyIn N A B) ∧
       HasInjectionIn M (powersetIn M κ) B := by
   classical
@@ -231,8 +230,8 @@ theorem exists_isTowerFamilyIn (ht : TowerNumberEqContinuumIn M) (hκ : κ ∈ M
       have hB : BelowAt P (restrict (z X) α) (b X α) := by
         refine O.below _ hr ?_
         by_contra hno
-        refine hc α hα (ht α (trans hκ hα) (ho.mem hα) ⟨_, trans hI hr, ho.mem hα, hrf,
-          fun β hβ ↦ ?_, fun β hβ γ hγ hβγ ↦ ?_, fun S hS hSi ↦ ?_⟩)
+        refine hc α hα _ (trans hI hr) ⟨ho.mem hα, hrf,
+          fun β hβ ↦ ?_, fun β hβ γ hγ hβγ ↦ ?_, fun S hS hSi ↦ ?_⟩
         · have hβκ := ho.mem_trans hβ hα
           rw [hv hβ]
           exact (hhalf hX hβκ (ih β hβ hβκ).1).1.2
@@ -339,5 +338,16 @@ theorem exists_isTowerFamilyIn (ht : TowerNumberEqContinuumIn M) (hκ : κ ∈ M
     exact ⟨_, (hB _).mpr ⟨X, hX, (hCB hX hC).mp h⟩, h⟩
   · have hC' := (ZFSet.mem_sep.mp hC).1
     exact hnodes.branch_injective hX hY ((hCB hX hC').mp h) ((hCB hY hC').mp h')
+
+/-- **Tower families from `𝔱 = 𝔠`.** Suppose that `𝔱 = 𝔠` in `M` and that all members of the limit
+ordinal `κ` are smaller than `𝔠`. Then `M` contains a tower family with as many chains as `κ` has
+subsets, and it is a tower family in all transitive models containing `M`. -/
+theorem exists_isTowerFamilyIn (ht : TowerNumberEqContinuumIn M) (hκ : κ ∈ M)
+    (ho : ZFSet.IsOrdinal κ) (hs : ∀ γ ∈ κ, insert γ γ ∈ κ)
+    (hc : ∀ γ ∈ κ, ¬ HasInjectionIn M (powersetIn M ZFSet.omega) γ) :
+    ∃ A ∈ M, ∃ B ∈ M, (∀ N : Set ZFSet.{u}, IsTowerFamilyIn N A B) ∧
+      HasInjectionIn M (powersetIn M κ) B := by
+  exact exists_isTowerFamilyIn_of_no_tower hκ ho hs fun γ hγ r hr hr' ↦
+    hc γ hγ (ht γ (trans hκ hγ) (ho.mem hγ) ⟨r, hr, hr'⟩)
 
 end TopologyByExample.Forcing.TowerFamily

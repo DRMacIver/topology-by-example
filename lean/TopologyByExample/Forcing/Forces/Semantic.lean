@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Extension.Axioms
+public import TopologyByExample.Forcing.Forces.Over
 
 /-!
 # Forcing and truth in all generic extensions
@@ -32,16 +33,7 @@ theorem forces_iff_forall_generic (M : CTM.{u}) (poset : ForcingPoset M.carrier)
     Forces poset φ p ρ ↔
       ∀ G : Set ZFSet.{u}, IsGeneric poset G → p ∈ G →
         Realize (genericExtension M.carrier poset.P G) φ (val G ∘ ρ) := by
-  constructor
-  · intro hF G hG hpG
-    exact (truth_lemma hG φ hρM hρN).mpr ⟨p, hpG, hF⟩
-  · intro hall
-    refine Forces.of_dense hp fun q hq hqp => ?_
-    obtain ⟨H, hH, hqH⟩ := exists_generic M poset hq
-    have hpH : p ∈ H := hH.upward hqH hp hqp
-    obtain ⟨t, htH, htF⟩ := (truth_lemma hH φ hρM hρN).mp (hall H hH hpH)
-    obtain ⟨r, hrH, hrq, hrt⟩ := hH.directed hqH htH
-    exact ⟨r, hH.subset hrH, hrq, htF.mono hrt⟩
+  exact (IsNameDomain.all poset).forces_iff_all M.countable φ hp hρM hρN
 
 /-- Over a `CTM`, `ForcesEq poset p σ τ` iff `σ^H = τ^H` for every `M`-generic `H` with `p ∈ H`. -/
 theorem forcesEq_iff_forall_generic (M : CTM.{u}) (poset : ForcingPoset M.carrier)

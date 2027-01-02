@@ -6,14 +6,19 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Forces.AtomicDefinable
+public import TopologyByExample.Forcing.FormulaMeta.Substitution
 
 /-!
 # The forcing relation
 
 The forcing relation for all formulas. It passes to stronger conditions, holds at `p` if it holds
-densely below `p`, and is definable in the ground model for each formula.
+densely below `p`, and is definable in the ground model for each formula. The parameter `H` of
+`ForcesOver` specifies which names can witness existential statements.
+Ordinary forcing uses all names.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+The generalization to a class of names was written by Codex (OpenAI's AI model)
+working under his direction.
 -/
 
 @[expose] public noncomputable section
@@ -22,22 +27,25 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
-/-- Kunen's weak forcing relation `Forces poset φ p ρ` (`p ⊩* φ(ρ)`), defined by structural
+/-- Kunen's weak forcing relation `ForcesOver poset H φ p ρ` (`p ⊩* φ(ρ)`), defined by structural
 recursion on `φ : ZFFormula`. -/
-def Forces (poset : ForcingPoset M) : ZFFormula → ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop
+def ForcesOver (poset : ForcingPoset M) (H : ZFSet.{u} → Prop) :
+    ZFFormula → ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop
   | .mem i j, p, ρ => ForcesMem poset p (ρ i) (ρ j)
   | .eq i j, p, ρ => ForcesEq poset p (ρ i) (ρ j)
-  | .not φ, p, ρ => p ∈ poset.P ∧ ∀ q ∈ poset.P, poset.Le q p → ¬ Forces poset φ q ρ
-  | .and φ ψ, p, ρ => Forces poset φ p ρ ∧ Forces poset ψ p ρ
+  | .not φ, p, ρ => p ∈ poset.P ∧ ∀ q ∈ poset.P, poset.Le q p → ¬ ForcesOver poset H φ q ρ
+  | .and φ ψ, p, ρ => ForcesOver poset H φ p ρ ∧ ForcesOver poset H ψ p ρ
   | .ex φ, p, ρ =>
       p ∈ poset.P ∧ ∀ q ∈ poset.P, poset.Le q p →
-        ∃ r ∈ poset.P, poset.Le r q ∧ ∃ τ ∈ M, IsName poset.P τ ∧
-          Forces poset φ r (envCons τ ρ)
+        ∃ r ∈ poset.P, poset.Le r q ∧ ∃ τ ∈ M, H τ ∧
+          ForcesOver poset H φ r (envCons τ ρ)
 
-theorem Forces.mem_P {poset : ForcingPoset M} {φ : ZFFormula} {p : ZFSet.{u}}
-    {ρ : ℕ → ZFSet.{u}} (h : Forces poset φ p ρ) : p ∈ poset.P := by
+variable {H : ZFSet.{u} → Prop}
+
+theorem ForcesOver.mem_P {poset : ForcingPoset M} {φ : ZFFormula} {p : ZFSet.{u}}
+    {ρ : ℕ → ZFSet.{u}} (h : ForcesOver poset H φ p ρ) : p ∈ poset.P := by
   induction φ generalizing p ρ with
   | mem _ _ => exact ForcesMem.mem_P h
   | eq _ _ => exact ForcesEq.mem_P h
@@ -45,11 +53,35 @@ theorem Forces.mem_P {poset : ForcingPoset M} {φ : ZFFormula} {p : ZFSet.{u}}
   | and _ _ ih₁ _ => exact ih₁ h.1
   | ex _ _ => exact h.1
 
+/-- Only the finitely many relevant parameters matter, even when the
+assignment of names itself has no finite support. -/
+theorem ForcesOver.congr {poset : ForcingPoset M} {φ : ZFFormula} {p : ZFSet.{u}}
+    {ρ σ : ℕ → ZFSet.{u}} (h : ForcesOver poset H φ p ρ)
+    (e : ∀ i < φ.freeBound, ρ i = σ i) : ForcesOver poset H φ p σ := by
+  induction φ generalizing p ρ σ with
+  | mem i j | eq i j =>
+    simp only [ZFFormula.freeBound] at e
+    simp only [ForcesOver, e i (by omega), e j (by omega)] at h ⊢
+    exact h
+  | not _ ih =>
+    exact ⟨h.1, fun q hq hqp h' => h.2 q hq hqp (ih h' fun i hi => (e i hi).symm)⟩
+  | and _ _ ih ik =>
+    simp only [ZFFormula.freeBound] at e
+    exact ⟨ih h.1 fun i hi => e i (by omega), ik h.2 fun i hi => e i (by omega)⟩
+  | ex _ ih =>
+    simp only [ZFFormula.freeBound] at e
+    refine ⟨h.1, fun q hq hqp => ?_⟩
+    obtain ⟨r, hr, hrq, τ, hτ, hn, hf⟩ := h.2 q hq hqp
+    refine ⟨r, hr, hrq, τ, hτ, hn, ih hf fun i hi => ?_⟩
+    cases i with
+    | zero => rfl
+    | succ i => exact e i (by omega)
+
 /-- **Extension (Monotonicity) Lemma:** stronger conditions force everything weaker conditions
 force. -/
-theorem Forces.mono {poset : ForcingPoset M} {φ : ZFFormula} {p q : ZFSet.{u}}
-    {ρ : ℕ → ZFSet.{u}} (h : Forces poset φ p ρ) (hqp : poset.Le q p) :
-    Forces poset φ q ρ := by
+theorem ForcesOver.mono {poset : ForcingPoset M} {φ : ZFFormula} {p q : ZFSet.{u}}
+    {ρ : ℕ → ZFSet.{u}} (h : ForcesOver poset H φ p ρ) (hqp : poset.Le q p) :
+    ForcesOver poset H φ q ρ := by
   induction φ generalizing p q ρ with
   | mem i j => exact ForcesMem.mono h hqp
   | eq i j => exact ForcesEq.mono h hqp
@@ -62,10 +94,11 @@ theorem Forces.mono {poset : ForcingPoset M} {φ : ZFFormula} {p q : ZFSet.{u}}
 
 /-- **Density Lemma:** if the conditions forcing `φ` are dense below `p`, then `p` already
 forces `φ`. -/
-theorem Forces.of_dense {poset : ForcingPoset M} {φ : ZFFormula} {p : ZFSet.{u}}
+theorem ForcesOver.of_dense {poset : ForcingPoset M} {φ : ZFFormula} {p : ZFSet.{u}}
     {ρ : ℕ → ZFSet.{u}} (hp : p ∈ poset.P)
-    (hdense : ∀ q ∈ poset.P, poset.Le q p → ∃ r ∈ poset.P, poset.Le r q ∧ Forces poset φ r ρ) :
-    Forces poset φ p ρ := by
+    (hdense : ∀ q ∈ poset.P, poset.Le q p →
+      ∃ r ∈ poset.P, poset.Le r q ∧ ForcesOver poset H φ r ρ) :
+    ForcesOver poset H φ p ρ := by
   induction φ generalizing p ρ with
   | mem i j => exact ForcesMem.of_dense hp hdense
   | eq i j => exact ForcesEq.of_dense hp hdense
@@ -86,11 +119,11 @@ theorem Forces.of_dense {poset : ForcingPoset M} {φ : ZFFormula} {p : ZFSet.{u}
     exact ⟨r, hr, hru.trans huq, rest⟩
 
 /-- **Definability Lemma:** for every formula `φ : ZFFormula`, the forcing relation
-`Forces poset φ (ρ 0) (fun i => ρ (i + 1))` is definable in `M`. -/
-theorem definable_forces (poset : ForcingPoset M) (φ : ZFFormula) :
-    DefinablePred M (fun ρ => Forces poset φ (ρ 0) (fun i => ρ (i + 1))) := by
+`ForcesOver poset H φ (ρ 0) (fun i => ρ (i + 1))` is definable in `M`. -/
+theorem definable_forcesOver (poset : ForcingPoset M) (hNameDef : Definable1 M H)
+    (φ : ZFFormula) :
+    DefinablePred M (fun ρ => ForcesOver poset H φ (ρ 0) (fun i => ρ (i + 1))) := by
   have hTrans := TransitiveModel.trans (M := M)
-  have hNameDef := definable1_isName poset.P_mem
   induction φ with
   | mem i j =>
     exact (definable3_forcesMem poset).reindex (fun | 0 => 0 | 1 => i + 1 | 2 => j + 1 | n => n)
@@ -98,7 +131,7 @@ theorem definable_forces (poset : ForcingPoset M) (φ : ZFFormula) :
     exact (definable3_forcesEq poset).reindex (fun | 0 => 0 | 1 => i + 1 | 2 => j + 1 | n => n)
   | not φ ih =>
     have h1 : DefinablePred M (fun ρ =>
-        poset.Le (ρ 0) (ρ 1) → ¬ Forces poset φ (ρ 0) (fun i => ρ (i + 2))) :=
+        poset.Le (ρ 0) (ρ 1) → ¬ ForcesOver poset H φ (ρ 0) (fun i => ρ (i + 2))) :=
       (poset.delta0_le 0 1).toDefinable.imp
         (ih.reindex (fun | 0 => 0 | n + 1 => n + 2)).not
     exact (DefinablePred.mem_const poset.P_mem 0).and
@@ -109,63 +142,79 @@ theorem definable_forces (poset : ForcingPoset M) (φ : ZFFormula) :
     -- At level `∃ τ ∈ M` (0=τ, 1=r, 2=q, 3=p, n+4=ρ_n):
     -- `ih` expects `(0=r, 1=τ, n+2=ρ_n)` → reindex `0 ↦ 1, 1 ↦ 0, n+2 ↦ n+4`!
     have hTau : DefinablePred M (fun ρ =>
-        IsName poset.P (ρ 0) ∧
-          Forces poset φ (ρ 1) (envCons (ρ 0) (fun i => ρ (i + 4)))) := by
+        H (ρ 0) ∧
+          ForcesOver poset H φ (ρ 1) (envCons (ρ 0) (fun i => ρ (i + 4)))) := by
       have h2 := ih.reindex (fun | 0 => 1 | 1 => 0 | n + 2 => n + 4)
       refine hNameDef.and (h2.of_iff fun ρ _ => ?_)
       have heq : (fun i => (ρ ∘ fun | 0 => 1 | 1 => 0 | n + 2 => n + 4) (i + 1)) =
           envCons (ρ 0) (fun i => ρ (i + 4)) := by
         funext i; cases i <;> rfl
-      change Forces poset φ (ρ 1) (fun i => (ρ ∘ fun | 0 => 1 | 1 => 0 | n + 2 => n + 4) (i + 1)) ↔
-        Forces poset φ (ρ 1) (envCons (ρ 0) (fun i => ρ (i + 4)))
+      change ForcesOver poset H φ (ρ 1)
+        (fun i => (ρ ∘ fun | 0 => 1 | 1 => 0 | n + 2 => n + 4) (i + 1)) ↔
+        ForcesOver poset H φ (ρ 1) (envCons (ρ 0) (fun i => ρ (i + 4)))
       rw [heq]
     have hR : DefinablePred M (fun ρ =>
         poset.Le (ρ 0) (ρ 1) ∧
-          ∃ τ ∈ M, IsName poset.P τ ∧
-            Forces poset φ (ρ 0) (envCons τ (fun i => ρ (i + 3)))) :=
+          ∃ τ ∈ M, H τ ∧
+            ForcesOver poset H φ (ρ 0) (envCons τ (fun i => ρ (i + 3)))) :=
       (poset.delta0_le 0 1).toDefinable.and (DefinablePred.ex hTau)
     have hQ : DefinablePred M (fun ρ =>
         poset.Le (ρ 0) (ρ 1) →
           ∃ r ∈ poset.P, poset.Le r (ρ 0) ∧
-            ∃ τ ∈ M, IsName poset.P τ ∧
-              Forces poset φ r (envCons τ (fun i => ρ (i + 2)))) :=
+            ∃ τ ∈ M, H τ ∧
+              ForcesOver poset H φ r (envCons τ (fun i => ρ (i + 2)))) :=
       (poset.delta0_le 0 1).toDefinable.imp (DefinablePred.bex_const hTrans poset.P_mem hR)
     exact (DefinablePred.mem_const poset.P_mem 0).and
       (DefinablePred.ball_const hTrans poset.P_mem hQ)
 
-/-- Definability of `fun p => Forces poset φ p ρ` as a unary predicate on `p` for fixed
-parameters `ρ` in `M`. -/
+/-- Specialise the forcing relation to a variable condition and any definable
+assignment. This includes fixed parameters and any number of leading variables. -/
+theorem definable_forcesOver_apply (poset : ForcingPoset M) (hH : Definable1 M H)
+    (φ : ZFFormula) {p : (ℕ → ZFSet.{u}) → ZFSet.{u}}
+    {f : (ℕ → ZFSet.{u}) → ℕ → ZFSet.{u}} (hp : DefTerm M p) (hf : DefTerms M f) :
+    DefinablePred M fun ρ ↦ ForcesOver poset H φ (p ρ) (f ρ) :=
+  (definable_forcesOver poset hH φ).substitute (.cons hp hf)
+
+theorem definable1_forcesOver (poset : ForcingPoset M) (hH : Definable1 M H)
+    (φ : ZFFormula) {ρ : ℕ → ZFSet.{u}} (hρ : ∀ i, ρ i ∈ M) :
+    Definable1 M (fun p ↦ ForcesOver poset H φ p ρ) :=
+  definable_forcesOver_apply poset hH φ (.var 0) (.params hρ)
+
+theorem definable2_forcesOver (poset : ForcingPoset M) (hH : Definable1 M H)
+    (φ : ZFFormula) {ρ : ℕ → ZFSet.{u}} (hρ : ∀ i, ρ i ∈ M) :
+    Definable2 M (fun p x ↦ ForcesOver poset H φ p (envCons x ρ)) :=
+  definable_forcesOver_apply poset hH φ (.var 0) (.cons (.var 1) (.params hρ))
+
+theorem definable3_forcesOver (poset : ForcingPoset M) (hH : Definable1 M H)
+    (φ : ZFFormula) {ρ : ℕ → ZFSet.{u}} (hρ : ∀ i, ρ i ∈ M) :
+    Definable3 M (fun p x y ↦ ForcesOver poset H φ p (envCons x (envCons y ρ))) :=
+  definable_forcesOver_apply poset hH φ (.var 0) (.cons (.var 1) (.cons (.var 2) (.params hρ)))
+
+/-- Ordinary forcing quantifies over all names in the ground model. -/
+abbrev Forces (poset : ForcingPoset M) := ForcesOver poset (IsName poset.P)
+
+theorem Forces.mem_P {poset : ForcingPoset M} {φ : ZFFormula} {p : ZFSet.{u}}
+    {ρ : ℕ → ZFSet.{u}} (h : Forces poset φ p ρ) : p ∈ poset.P :=
+  ForcesOver.mem_P h
+
+theorem Forces.mono {poset : ForcingPoset M} {φ : ZFFormula} {p q : ZFSet.{u}}
+    {ρ : ℕ → ZFSet.{u}} (h : Forces poset φ p ρ) (hqp : poset.Le q p) :
+    Forces poset φ q ρ :=
+  ForcesOver.mono h hqp
+
+theorem Forces.of_dense {poset : ForcingPoset M} {φ : ZFFormula} {p : ZFSet.{u}}
+    {ρ : ℕ → ZFSet.{u}} (hp : p ∈ poset.P)
+    (hdense : ∀ q ∈ poset.P, poset.Le q p → ∃ r ∈ poset.P, poset.Le r q ∧ Forces poset φ r ρ) :
+    Forces poset φ p ρ :=
+  ForcesOver.of_dense hp hdense
+
+theorem definable_forces (poset : ForcingPoset M) (φ : ZFFormula) :
+    DefinablePred M (fun ρ => Forces poset φ (ρ 0) (fun i => ρ (i + 1))) :=
+  definable_forcesOver poset (definable1_isName poset.P_mem) φ
+
 theorem definable1_forces (poset : ForcingPoset M) (φ : ZFFormula) {ρ : ℕ → ZFSet.{u}}
     (hρ : ∀ i, ρ i ∈ M) :
-    Definable1 M (fun p => Forces poset φ p ρ) := by
-  obtain ⟨ψ, σ, hσ, hψ⟩ := definable_forces poset φ
-  -- Pull back `interleave (envCons p ρ) σ` using a single parameter sequence `interleave ρ σ`!
-  -- Specifically, `ρ' := fun i => p` at 0 and `ρ (i - 1)` at `i ≥ 1` has parameters `ρ` and `σ`.
-  refine ⟨ψ.reindex (fun n => if n = 0 then 0 else if n % 2 = 0 then 2 * (2 * (n / 2 - 1)) + 1
-    else 2 * (2 * (n / 2) + 1) + 1), interleave ρ σ, interleave_mem hρ hσ, fun η hη => ?_⟩
-  rw [realize_reindex]
-  have hcomp : interleave η (interleave ρ σ) ∘
-      (fun n => if n = 0 then 0 else if n % 2 = 0 then 2 * (2 * (n / 2 - 1)) + 1
-        else 2 * (2 * (n / 2) + 1) + 1) =
-      interleave (envCons (η 0) ρ) σ := by
-    funext n
-    cases n with
-    | zero => simp [interleave]
-    | succ m =>
-      simp only [Function.comp_apply, Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte]
-      by_cases hpar : (m + 1) % 2 = 0
-      · have hk : (m + 1) / 2 = ((m + 1) / 2 - 1) + 1 := by omega
-        simp only [hpar, ↓reduceIte, interleave_odd, interleave_even]
-        unfold interleave
-        simp only [hpar, ↓reduceIte]
-        conv_rhs => rw [hk]
-        rfl
-      · simp only [hpar, ↓reduceIte, interleave_odd]
-        unfold interleave
-        simp [hpar]
-  rw [hcomp]
-  have harg : ∀ i, envCons (η 0) ρ i ∈ M := fun i => by
-    cases i with | zero => exact hη 0 | succ i => exact hρ i
-  simpa using hψ (envCons (η 0) ρ) harg
+    Definable1 M (fun p => Forces poset φ p ρ) :=
+  definable1_forcesOver poset (definable1_isName poset.P_mem) φ hρ
 
 end TopologyByExample.Forcing

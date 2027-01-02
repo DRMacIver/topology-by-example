@@ -55,14 +55,30 @@ theorem by_members₂ {f : ∀ (V : Set ZFSet.{u}) [TransitiveModel V],
   exact ZFSet.ext fun x ↦ ⟨fun hx ↦ (h x (trans (hρ 0) hx)).mp hx,
     fun hx ↦ (h x (trans (hm V _ (hρ 1) _ (hρ 2)) hx)).mpr hx⟩
 
+section
+
+variable {Δ : Set ZFSet.{u} → Prop}
+  {r q : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
+
+/-- Domain of a relation over the given theory. -/
+theorem TermOver.domain (ht : TermOver Δ r) : TermOver Δ fun V _ ρ ↦ dom (r V ρ) :=
+  FormulaMeta.term_dom ht
+
+/-- Evaluating a function over the given theory. -/
+theorem TermOver.value (ht : TermOver Δ r) (hs : TermOver Δ q) :
+    TermOver Δ fun V _ ρ ↦ apply (r V ρ) (q V ρ) :=
+  FormulaMeta.term_apply ht hs
+
+end
+
 /-- Domain of a relation. -/
 theorem Term.domain (ht : Term t) : Term fun V _ ρ ↦ dom (t V ρ) :=
-  FormulaMeta.term_dom ht
+  TermOver.domain ht
 
 /-- Evaluating a function at a term. -/
 theorem Term.value (ht : Term t) (hs : Term s) :
     Term fun V _ ρ ↦ apply (t V ρ) (s V ρ) :=
-  FormulaMeta.term_apply ht hs
+  TermOver.value ht hs
 
 /-- Relative complement is a term. -/
 theorem Term.neg (ht : Term t) (hs : Term s) :

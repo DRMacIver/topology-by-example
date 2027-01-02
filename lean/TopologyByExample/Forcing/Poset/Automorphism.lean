@@ -15,6 +15,8 @@ An automorphism of a forcing poset acts on the names and respects the forcing re
 homogeneous poset the weakest condition decides every statement about elements of the ground model.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+The generalization to a class of names was written by Codex (OpenAI's AI model)
+working under his direction.
 -/
 
 @[expose] public noncomputable section
@@ -23,7 +25,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 /-- An order-automorphism of a forcing poset `poset` inside `M`. -/
 structure PosetAutomorphism (poset : ForcingPoset M) : Type (u + 1) where
@@ -290,16 +292,23 @@ theorem forcesMem_autName_iff (π : PosetAutomorphism poset) {p σ τ : ZFSet.{u
     rw [π.forcesEq_autName_iff hrP hσ (hτ.of_pair_mem hρt).1, π.apply_apply_symm hr'P]
     exact hFr'
 
-/-- **Symmetry Lemma:** for any poset automorphism `π ∈ M`, any formula `φ`, any condition `p ∈ P`,
-and any `P`-name assignment `ρ` in `M`,
-`p ⊩* φ(ρ) ↔ π(p) ⊩* φ(π̃ ∘ ρ)`. -/
-theorem forces_autName_iff (π : PosetAutomorphism poset) (φ : ZFFormula) {p : ZFSet.{u}}
+/-- Symmetry for an invariant class of names. Both directions of invariance
+are needed to transport witnesses through the automorphism. -/
+theorem forcesOver_autName_iff (π : PosetAutomorphism poset) {H : ZFSet.{u} → Prop}
+    (hn : ∀ τ ∈ M, H τ → IsName poset.P τ)
+    (hf : ∀ τ ∈ M, H τ → H (π.autName τ))
+    (hb : ∀ τ ∈ M, H τ → H (π.symm.autName τ))
+    (φ : ZFFormula) {p : ZFSet.{u}}
     (hp : p ∈ poset.P) {ρ : ℕ → ZFSet.{u}}
-    (hρM : ∀ i, ρ i ∈ M) (hρN : ∀ i, IsName poset.P (ρ i)) :
-    Forces poset φ p ρ ↔ Forces poset φ (apply π.fn p) (π.autName ∘ ρ) := by
+    (hρM : ∀ i, ρ i ∈ M) (hρN : ∀ i, H (ρ i)) :
+    ForcesOver poset H φ p ρ ↔ ForcesOver poset H φ (apply π.fn p) (π.autName ∘ ρ) := by
   induction φ generalizing p ρ with
-  | mem i j => exact π.forcesMem_autName_iff hp (hρN i) (hρN j)
-  | eq i j => exact π.forcesEq_autName_iff hp (hρN i) (hρN j)
+  | mem i j =>
+    exact π.forcesMem_autName_iff hp
+      (hn _ (hρM i) (hρN i)) (hn _ (hρM j) (hρN j))
+  | eq i j =>
+    exact π.forcesEq_autName_iff hp
+      (hn _ (hρM i) (hρN i)) (hn _ (hρM j) (hρN j))
   | not φ ih =>
     constructor
     · rintro ⟨hpP, h⟩
@@ -308,7 +317,7 @@ theorem forces_autName_iff (π : PosetAutomorphism poset) (φ : ZFFormula) {p : 
       have hqP : q ∈ poset.P := π.symm.apply_mem_P hq'P
       have hqp : poset.Le q p :=
       (π.le_iff q hqP p hpP).mpr (by rw [π.apply_apply_symm hq'P]; exact hq'p)
-      have hqF : Forces poset φ q ρ :=
+      have hqF : ForcesOver poset H φ q ρ :=
         (ih hqP hρM hρN).mpr (by rw [π.apply_apply_symm hq'P]; exact hq'F)
       exact h q hqP hqp hqF
     · rintro ⟨_, h⟩
@@ -327,12 +336,12 @@ theorem forces_autName_iff (π : PosetAutomorphism poset) (φ : ZFFormula) {p : 
       (π.le_iff q hqP p hpP).mpr (by rw [π.apply_apply_symm hq'P]; exact hq'p)
       obtain ⟨r, hrP, hrq, τ, hτM, hτN, hFr⟩ := h q hqP hqp
       have hM' : ∀ i, envCons τ ρ i ∈ M := fun | 0 => hτM | i + 1 => hρM i
-      have hN' : ∀ i, IsName poset.P (envCons τ ρ i) := fun | 0 => hτN | i + 1 => hρN i
+      have hN' : ∀ i, H (envCons τ ρ i) := fun | 0 => hτN | i + 1 => hρN i
       have hcomp : π.autName ∘ envCons τ ρ = envCons (π.autName τ) (π.autName ∘ ρ) := by
         funext i; cases i <;> rfl
       refine ⟨apply π.fn r, π.apply_mem_P hrP,
         (by rw [← π.apply_apply_symm hq'P]; exact (π.le_iff r hrP q hqP).mp hrq),
-        π.autName τ, π.autName_mem hτM, π.isName_autName hτN, ?_⟩
+        π.autName τ, π.autName_mem hτM, hf _ hτM hτN, ?_⟩
       rw [← hcomp]
       exact (ih hrP hM' hN').mp hFr
     · rintro ⟨_, h⟩
@@ -345,16 +354,26 @@ theorem forces_autName_iff (π : PosetAutomorphism poset) (φ : ZFFormula) {p : 
       (π.le_iff r hrP q hqP).mpr (by rw [π.apply_apply_symm hr'P]; exact hr'q)
       let τ := π.symm.autName τ'
       have hτM : τ ∈ M := π.symm.autName_mem hτ'M
-      have hτN : IsName poset.P τ := π.symm.isName_autName hτ'N
+      have hτN : H τ := hb _ hτ'M hτ'N
       have hM' : ∀ i, envCons τ ρ i ∈ M := fun | 0 => hτM | i + 1 => hρM i
-      have hN' : ∀ i, IsName poset.P (envCons τ ρ i) := fun | 0 => hτN | i + 1 => hρN i
+      have hN' : ∀ i, H (envCons τ ρ i) := fun | 0 => hτN | i + 1 => hρN i
       have hcomp : π.autName ∘ envCons τ ρ = envCons τ' (π.autName ∘ ρ) := by
         funext i; cases i with
-        | zero => exact π.autName_autName_symm hτ'N
+        | zero => exact π.autName_autName_symm (hn _ hτ'M hτ'N)
         | succ i => rfl
       refine ⟨r, hrP, hrq, τ, hτM, hτN, ?_⟩
       rw [ih hrP hM' hN', π.apply_apply_symm hr'P, hcomp]
       exact hFr'
+
+/-- **Symmetry Lemma:** for any poset automorphism `π ∈ M`, any formula `φ`, any condition `p ∈ P`,
+and any `P`-name assignment `ρ` in `M`,
+`p ⊩* φ(ρ) ↔ π(p) ⊩* φ(π̃ ∘ ρ)`. -/
+theorem forces_autName_iff (π : PosetAutomorphism poset) (φ : ZFFormula) {p : ZFSet.{u}}
+    (hp : p ∈ poset.P) {ρ : ℕ → ZFSet.{u}}
+    (hρM : ∀ i, ρ i ∈ M) (hρN : ∀ i, IsName poset.P (ρ i)) :
+    Forces poset φ p ρ ↔ Forces poset φ (apply π.fn p) (π.autName ∘ ρ) :=
+  π.forcesOver_autName_iff (fun _ _ h => h) (fun _ _ h => π.isName_autName h)
+    (fun _ _ h => π.symm.isName_autName h) φ hp hρM hρN
 
 /-- A forcing poset is **(weakly) homogeneous** if for any two conditions `p, q ∈ P` there is an
 automorphism `π ∈ M` with `π(p)` compatible with `q`. -/

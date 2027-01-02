@@ -24,26 +24,19 @@ namespace TopologyByExample.Forcing
 
 section BinaryFinSeqs
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 /-- All finite binary sequences `2^{<ω} = finSeqs (zfNat 2)`. -/
 def rndBinSeqs : ZFSet.{u} :=
   finSeqs (zfNat.{u} 2)
 
-theorem rndBinSeqs_mem : rndBinSeqs.{u} ∈ M :=
+theorem rndBinSeqs_mem {M : Set ZFSet.{u}} [TransitiveZF M] : rndBinSeqs.{u} ∈ M :=
   finSeqs_mem_of_mem (M := M)
     (TransitiveModel.trans (M := M) TransitiveModel.omega_mem (zfNat_mem_omega 2))
 
 /-- `rndBinSeqs` is countable in `M`. -/
-theorem isCountableIn_rndBinSeqs : IsCountableIn M (rndBinSeqs.{u}) := by
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have hFW : finSeqs ZFSet.omega.{u} ∈ M := finSeqs_mem_of_mem hW
-  refine isCountableIn_of_subset rndBinSeqs_mem hFW (fun s hs => ?_)
-    (hasInjectionIn_finSeqs_card hW (isCardinalIn_alephNatIn 0) (fun _ h => h) hFW)
-  obtain ⟨n, hn, hF⟩ := mem_finSeqs.mp hs
-  refine mem_finSeqs.mpr ⟨n, hn, ⟨fun p hp => ?_, hF.2⟩⟩
-  obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hF.1 hp)
-  exact ZFSet.pair_mem_prod.mpr ⟨hx, isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2) hy⟩
+theorem isCountableIn_rndBinSeqs : IsCountableIn M (rndBinSeqs.{u}) :=
+  isCountableIn_finSeqs (TransitiveModel.zfNat_mem 2) (isCountableIn_zfNat 2)
 
 end BinaryFinSeqs
 

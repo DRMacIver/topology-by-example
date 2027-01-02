@@ -54,6 +54,9 @@ derived from them (`docs/agents/design.md`).
   results from `OpenProblems/Resolved/` into the main library (not for standalone open-problem submissions), follow
   the cold/warm build structuring rules in `docs/agents/lean.md` ("Cold-build architecture, main-theory structure,
   and integrating open problems") to keep cold CI under 10 minutes and warm builds under 1 minute.
+- **Model-sensitive topology.** See [the migration guide](lean/Foundations/MIGRATION.md)
+  before changing a forcing property. The standalone package builds with Lean alone.
+  Keep comparisons with Mathlib in the main package and preserve the catalogue meanings.
 - **Partial space profiles are welcome.** Adding a space does not require settling every property.
   Missing facts remain currently unknown, without creating an open problem merely to fill a cell.
   Prioritize the 28 study properties for study candidates; prove extra properties only when useful.

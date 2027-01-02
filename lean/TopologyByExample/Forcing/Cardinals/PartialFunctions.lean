@@ -22,10 +22,10 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 /-- The set of finite partial functions from `a` to `b` inside `M`. -/
-def finPartialFunsIn (M : Set ZFSet.{u}) [TransitiveModel M] (a b : ZFSet.{u}) : ZFSet.{u} :=
+def finPartialFunsIn (M : Set ZFSet.{u}) [TransitiveZF M] (a b : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun f => IsFunction f ∧ IsFiniteIn M (dom f))
     (TransitiveModel.powersetIn M (ZFSet.prod a b))
 
@@ -57,7 +57,7 @@ theorem empty_mem_finPartialFunsIn {a b : ZFSet.{u}} (ha : a ∈ M) (hb : b ∈ 
     isFunction_empty, by simpa only [dom_empty] using isFiniteIn_empty⟩
 
 /-- The set of countable partial functions from `a` to `b` inside `M`. -/
-def cntPartialFunsIn (M : Set ZFSet.{u}) [TransitiveModel M] (a b : ZFSet.{u}) : ZFSet.{u} :=
+def cntPartialFunsIn (M : Set ZFSet.{u}) [TransitiveZF M] (a b : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun f => IsFunction f ∧ IsCountableIn M (dom f))
     (TransitiveModel.powersetIn M (ZFSet.prod a b))
 

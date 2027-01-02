@@ -33,7 +33,7 @@ open ZFFormula
 
 namespace TransitiveModel
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 theorem inter_mem {x y : ZFSet.{u}} (hx : x ∈ M) (hy : y ∈ M) : x ∩ y ∈ M := by
   rw [← ZFSet.sep_mem]
@@ -101,7 +101,7 @@ theorem pairSep_mem {P : ZFSet.{u} → ZFSet.{u} → Prop} (hP : Definable2 M P)
   exact heq ▸ hsep
 
 /-- The set of ZFC functions `x → y` belonging to `M`. -/
-def funsIn (M : Set ZFSet.{u}) [TransitiveModel M] (x y : ZFSet.{u}) : ZFSet.{u} :=
+def funsIn (M : Set ZFSet.{u}) [TransitiveZF M] (x y : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (ZFSet.IsFunc x y) (powersetIn M (ZFSet.prod x y))
 
 theorem funsIn_mem {x y : ZFSet.{u}} (hx : x ∈ M) (hy : y ∈ M) : funsIn M x y ∈ M := by
@@ -166,7 +166,7 @@ theorem mem_ran {b r : ZFSet.{u}} : b ∈ ran r ↔ ∃ a, ZFSet.pair a b ∈ r 
   · rintro ⟨a, h⟩
     exact ⟨snd_mem_sUnion_sUnion h, a, fst_mem_sUnion_sUnion h, h⟩
 
-theorem dom_mem {M : Set ZFSet.{u}} [TransitiveModel M] {r : ZFSet.{u}} (hr : r ∈ M) :
+theorem dom_mem {M : Set ZFSet.{u}} [TransitiveZF M] {r : ZFSet.{u}} (hr : r ∈ M) :
     dom r ∈ M := by
   unfold dom
   have huu : ZFSet.sUnion (ZFSet.sUnion r) ∈ M :=
@@ -176,7 +176,7 @@ theorem dom_mem {M : Set ZFSet.{u}} [TransitiveModel M] {r : ZFSet.{u}} (hr : r 
       (Delta0Pred.pair_mem_const TransitiveModel.trans TransitiveModel.nonempty hr 1 0)).toDefinable
   exact TransitiveModel.sep_mem_of_definable hP huu
 
-theorem ran_mem {M : Set ZFSet.{u}} [TransitiveModel M] {r : ZFSet.{u}} (hr : r ∈ M) :
+theorem ran_mem {M : Set ZFSet.{u}} [TransitiveZF M] {r : ZFSet.{u}} (hr : r ∈ M) :
     ran r ∈ M := by
   unfold ran
   have huu : ZFSet.sUnion (ZFSet.sUnion r) ∈ M :=
@@ -261,7 +261,7 @@ theorem apply_mem_codomain {a b f x : ZFSet.{u}} (hf : ZFSet.IsFunc a b f) (hx :
   have hp : ZFSet.pair x (apply f x) ∈ f := pair_apply_mem hfn ((dom_eq_of_isFunc hf).symm ▸ hx)
   exact (ZFSet.pair_mem_prod.mp (hf.1 hp)).2
 
-theorem apply_mem {M : Set ZFSet.{u}} [TransitiveModel M] {f a : ZFSet.{u}}
+theorem apply_mem {M : Set ZFSet.{u}} [TransitiveZF M] {f a : ZFSet.{u}}
     (hf : f ∈ M) (ha : a ∈ M) : apply f a ∈ M := by
   unfold apply
   have hP : Definable1 M (fun b => ZFSet.pair a b ∈ f) :=
@@ -323,7 +323,7 @@ theorem pair_mem_restrict {f a x y : ZFSet.{u}} :
   · intro hx
     exact ⟨x, hx, y, rfl⟩
 
-theorem restrict_mem {M : Set ZFSet.{u}} [TransitiveModel M] {f a : ZFSet.{u}}
+theorem restrict_mem {M : Set ZFSet.{u}} [TransitiveZF M] {f a : ZFSet.{u}}
     (hf : f ∈ M) (ha : a ∈ M) : restrict f a ∈ M := by
   unfold restrict
   have hP : Definable1 M (fun p => ∃ x ∈ a, ∃ y ∈ ran f, p = ZFSet.pair x y) :=
@@ -474,7 +474,7 @@ end Delta0Pred
 
 /-- Given a domain `a ∈ M` and a definable class function `F` mapping `a` into `M`,
 the graph `{(x, F x) | x ∈ a}` belongs to `M`. -/
-theorem mkFuncIn_mem {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem mkFuncIn_mem {M : Set ZFSet.{u}} [TransitiveZF M]
     {a : ZFSet.{u}} (ha : a ∈ M) {F : ZFSet.{u} → ZFSet.{u}}
     (hFM : ∀ x ∈ a, F x ∈ M)
     (hDef : Definable2 M (fun x y => y = F x)) :
@@ -531,7 +531,7 @@ def IsStrictWellOrder (A R : ZFSet.{u}) : Prop :=
   (∀ x ∈ A, ∀ y ∈ A, ZFSet.pair x y ∈ R ∨ x = y ∨ ZFSet.pair y x ∈ R) ∧
   WellFounded (fun x y : { z : ZFSet.{u} // z ∈ A } => ZFSet.pair x.val y.val ∈ R)
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 theorem finSeqs_subset_dom_of_subset {s t : ZFSet.{u}} (hst : s ⊆ t) : dom s ⊆ dom t :=
   fun _ ha => let ⟨b, hab⟩ := mem_dom.mp ha; mem_dom.mpr ⟨b, hst hab⟩

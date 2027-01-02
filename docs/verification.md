@@ -55,6 +55,16 @@ each other predicate it checks an equivalence with a signed proposition
 or, for a sufficient condition, the implication in the direction used.
 The latter cannot supply a witness to the opposite sign.
 
+For each of the fourteen further properties the checker also asks for a
+`HasSentenceZF.{u}` proof at an arbitrary universe level and an `Interpretation`
+of that internal predicate as the named catalogue property. The interpretation
+takes a single closed first-order sentence. It proves its meaning for every
+transitive ZF model at universe level zero and the equivalence to the catalogue
+in the full universe. These checks include both signs even where an older
+reduction only supplies one. For example, a theorem about a model of
+`LabelCovers.LabelsIn` still has that premise. A theorem about `¬ Internal.L M`
+directly refutes the model-relative separability statement.
+
 Each rule uses the ordinary propositions from the table and
 the named theorem must have the full type of the implication. If the
 mathematical proof uses a cardinal equality or a different formulation

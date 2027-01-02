@@ -36,7 +36,7 @@ def GCHIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
     HasInjectionIn M (TransitiveModel.powersetIn M κ) (cardSuccIn M κ)
 
 /-- `𝔠 = ℵ₂` inside `M`: `ω₂^M` and `𝒫^M(ω)` inject into each other inside `M`. -/
-def ContinuumEqAleph2In (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
+def ContinuumEqAleph2In (M : Set ZFSet.{u}) [TransitiveZF M] : Prop :=
   HasInjectionIn M (aleph2In M) (TransitiveModel.powersetIn M ZFSet.omega) ∧
   HasInjectionIn M (TransitiveModel.powersetIn M ZFSet.omega) (aleph2In M)
 
@@ -63,11 +63,11 @@ def PowerAleph1EqContinuumIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
 /-! ### Cardinal Characteristics `𝔟` and `𝔱` inside `M` -/
 
 /-- The space `ω^ω` of functions `ω → ω` inside `M`. -/
-def omegaFunsIn (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
+def omegaFunsIn (M : Set ZFSet.{u}) [TransitiveZF M] : ZFSet.{u} :=
   ZFSet.sep (fun f => ZFSet.IsFunc ZFSet.omega ZFSet.omega f)
     (TransitiveModel.powersetIn M (ZFSet.prod ZFSet.omega ZFSet.omega))
 
-theorem mem_omegaFunsIn {f : ZFSet.{u}} :
+theorem mem_omegaFunsIn {M : Set ZFSet.{u}} [TransitiveZF M] {f : ZFSet.{u}} :
     f ∈ omegaFunsIn M ↔ f ∈ M ∧ ZFSet.IsFunc ZFSet.omega ZFSet.omega f := by
   unfold omegaFunsIn
   rw [ZFSet.mem_sep,
@@ -75,7 +75,7 @@ theorem mem_omegaFunsIn {f : ZFSet.{u}} :
       (TransitiveModel.prod_mem TransitiveModel.omega_mem TransitiveModel.omega_mem)]
   exact ⟨fun ⟨⟨hfM, _⟩, hf⟩ => ⟨hfM, hf⟩, fun ⟨hfM, hf⟩ => ⟨⟨hfM, hf.1⟩, hf⟩⟩
 
-theorem omegaFunsIn_mem : omegaFunsIn M ∈ M := by
+theorem omegaFunsIn_mem {M : Set ZFSet.{u}} [TransitiveZF M] : omegaFunsIn M ∈ M := by
   unfold omegaFunsIn
   have hTrans := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)

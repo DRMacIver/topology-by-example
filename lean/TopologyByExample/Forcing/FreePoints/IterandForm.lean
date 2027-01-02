@@ -60,7 +60,8 @@ private theorem freePsi_iff (N : CTM.{u}) (P : ForcingPoset N.carrier) (ho : P.o
       ∀ H (hH : IsGeneric P H), HasFreeSubset (N.extend P hH).carrier x := by
   have hs := (modelFormula_forcedF.{u} (pure_hasFreeF.{u}).exists_formula.choose 0 1 2).choose_spec
   refine ((hs.2 N.carrier N.model _ ?_).trans
-    (forcedF_iff (fun T hT ↦ (pure_hasFreeF.{u}).exists_formula.choose_spec T hT.trans) N P ho
+    (forcedF_iff (fun T _ ↦
+      (pure_hasFreeF.{u}).exists_formula.choose_spec T TransitiveModel.trans) N P ho
       hx)).trans (forall₂_congr fun _ _ ↦ hasFreeF_iff)
   rintro (_ | _ | i)
   exacts [P.P_mem, P.le_mem, hx]

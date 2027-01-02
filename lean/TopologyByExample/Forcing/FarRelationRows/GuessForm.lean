@@ -78,7 +78,8 @@ theorem guessPsi_iff (N : CTM.{u}) (P : ForcingPoset N.carrier) (ho : P.one = �
       ∀ H (hH : IsGeneric P H), Ψ (N.extend P hH).carrier x := by
   have hs := (modelFormula_forcedF.{u} hΨ.exists_formula.choose 0 1 2).choose_spec
   refine (hs.2 N.carrier N.model _ ?_).trans
-    (forcedF_iff (fun T hT ↦ hΨ.exists_formula.choose_spec T hT.trans) N P ho hx)
+    (forcedF_iff (fun T _ ↦
+      hΨ.exists_formula.choose_spec T TransitiveModel.trans) N P ho hx)
   rintro (_ | _ | i)
   exacts [P.P_mem, P.le_mem, hx]
 

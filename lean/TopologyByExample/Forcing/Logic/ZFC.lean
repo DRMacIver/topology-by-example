@@ -7,15 +7,18 @@ module
 
 public import TopologyByExample.Forcing.Definability.Omega
 public import TopologyByExample.Forcing.Logic.Provable
+public import TopologyByExample.Forcing.Logic.Theory
 
 /-!
-# The theory ZFC
+# The theories ZF and ZFC
 
-The axioms and schemes of ZFC as a set `zfcTheory` of sentences. Every transitive model in the sense
-of `TransitiveModel` satisfies all of them. So a sentence which fails in some countable transitive
-model is not provable in ZFC.
+The transitive closure conditions imply the first-order axioms of ZF.
+The extra hypothesis `ChoiceIn M` coincides with satisfaction of the
+well-ordering sentence. We obtain the original ZFC interface by adding it.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+The separation of the theories was written by Codex (OpenAI's AI model)
+working under his direction.
 -/
 
 @[expose] public noncomputable section
@@ -26,85 +29,61 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-/-- Axiom of Extensionality: `∀ x ∀ y, (∀ z, z ∈ x ↔ z ∈ y) → x = y`. -/
-def zfcExtensionality : ZFFormula :=
-  all (all ((all ((ZFFormula.mem 0 2).iff (.mem 0 1))).imp (.eq 1 0)))
+/-- The theory of ZF in the forcing library, including both schemas. -/
+def zfTheory : ZFFormula → Prop := AxiomSystem.zf.theory
 
-/-- Axiom of Foundation (Regularity): `∀ x, (∃ y, y ∈ x) → ∃ y ∈ x, ¬ ∃ z ∈ x, z ∈ y`. -/
-def zfcFoundation : ZFFormula :=
-  all ((ZFFormula.ex (.mem 0 1)).imp (bex 0 (.not (bex 1 (.mem 0 1)))))
+/-- The original first-order theory ZFC used by TBE certificates.
+For a background to weaken one axiom at a time, use `AxiomSystem.zfc`.
+`AxiomSystem.zfc_equivalence` replays proofs in both directions. -/
+def zfcTheory : ZFFormula → Prop := AxiomSystem.legacyZFC.theory
 
-/-- Axiom of Pairing: `∀ x ∀ y ∃ u, u = {x, y}`. -/
-def zfcPairing : ZFFormula :=
-  all (all (.ex (isUPair 2 1 0)))
+theorem isSentence_zfTheory : ∀ ψ, zfTheory ψ → ψ.IsSentence :=
+  fun _ ↦ AxiomSystem.zf.isSentence
 
-/-- Axiom of Union: `∀ x ∃ u, u = ⋃₀ x`. -/
-def zfcUnion : ZFFormula :=
-  all (.ex (.and (ball 1 (ball 0 (.mem 0 2))) (ball 0 (bex 2 (.mem 1 0)))))
+theorem isSentence_zfcTheory : ∀ ψ, zfcTheory ψ → ψ.IsSentence :=
+  fun _ ↦ AxiomSystem.legacyZFC.isSentence
 
-/-- Axiom of Infinity: `∃ ω, isOmega ω`. -/
-def zfcInfinity : ZFFormula :=
-  .ex (isOmega 0)
+theorem zfcTheory_iff {φ : ZFFormula} : zfcTheory φ ↔ φ = zfcChoice ∨ zfTheory φ := by
+  constructor
+  · rintro (⟨a, (rfl | ha), h⟩ | h)
+    · exact .inl h
+    · exact .inr (.inl ⟨a, ha, h⟩)
+    · exact .inr (.inr h)
+  · rintro (rfl | h)
+    · exact .inl ⟨.legacyOrdinalChoice, .inl rfl, rfl⟩
+    · exact AxiomSystem.zf.add_extends .legacyOrdinalChoice _ h
 
-/-- Axiom of Powerset: `∀ x ∃ p ∀ y, y ∈ p ↔ y ⊆ x`. -/
-def zfcPowerset : ZFFormula :=
-  all (.ex (all ((ZFFormula.mem 0 1).iff (subset 0 2))))
-
-/-- Axiom Schema of Separation for a formula `φ` with `φ.freeBound ≤ n + 1`:
-`∀ p₁ … p_n ∀ a ∃ b ∀ x, x ∈ b ↔ x ∈ a ∧ φ(x, p₁, …, p_n)`. -/
-def zfcSeparation (φ : ZFFormula) (n : ℕ) : ZFFormula :=
-  allN n (all (.ex (all ((ZFFormula.mem 0 1).iff
-    (.and (.mem 0 2) (φ.reindex (fun | 0 => 0 | k + 1 => k + 3)))))))
-
-/-- Axiom Schema of Collection for a formula `φ` with `φ.freeBound ≤ n + 2`:
-`∀ p₁ … p_n ∀ a, (∀ x ∈ a, ∃ y, φ(x, y, p⃗)) → ∃ b, ∀ x ∈ a, ∃ y ∈ b, φ(x, y, p⃗)`. -/
-def zfcCollection (φ : ZFFormula) (n : ℕ) : ZFFormula :=
-  allN n (all ((ball 0 (.ex (φ.reindex (fun | 0 => 1 | 1 => 0 | k + 2 => k + 3)))).imp
-    (.ex (ball 1 (bex 1 (φ.reindex (fun | 0 => 1 | 1 => 0 | k + 2 => k + 4)))))))
-
-/-- Axiom of Choice (well-ordering / ordinal surjection form):
-`∀ a ∃ α, isOrdinal α ∧ ∃ f, isFunc α a f ∧ ∀ y ∈ a, ∃ ξ ∈ α, (ξ, y) ∈ f`. -/
-def zfcChoice : ZFFormula :=
-  all (.ex (.and (isOrdinal 0)
-    (.ex (.and (isFunc 1 2 0) (ball 2 (bex 2 (bex 2 (isPair 1 2 0))))))))
-
-/-- The first-order theory `ZFC` as a set of closed `ZFFormula` sentences. -/
-def zfcTheory : Set ZFFormula :=
-  { zfcExtensionality, zfcFoundation, zfcPairing, zfcUnion, zfcInfinity, zfcPowerset, zfcChoice } ∪
-  { ψ | ∃ (φ : ZFFormula) (n : ℕ), φ.freeBound ≤ n + 1 ∧ ψ = zfcSeparation φ n } ∪
-  { ψ | ∃ (φ : ZFFormula) (n : ℕ), φ.freeBound ≤ n + 2 ∧ ψ = zfcCollection φ n }
-
-theorem isSentence_zfcSeparation {φ : ZFFormula} {n : ℕ} (hφ : φ.freeBound ≤ n + 1) :
-    (zfcSeparation φ n).IsSentence := by
-  unfold IsSentence zfcSeparation
-  rw [freeBound_allN]
-  have hr : (φ.reindex (fun | 0 => 0 | k + 1 => k + 3)).freeBound ≤ n + 3 :=
-    freeBound_reindex_le hφ fun i hi => by
-      cases i with
-      | zero => dsimp only; omega
-      | succ k => dsimp only; omega
-  simp only [ZFFormula.all, ZFFormula.iff, ZFFormula.imp, freeBound]
-  omega
-
-theorem isSentence_zfcCollection {φ : ZFFormula} {n : ℕ} (hφ : φ.freeBound ≤ n + 2) :
-    (zfcCollection φ n).IsSentence := by
-  unfold IsSentence zfcCollection
-  rw [freeBound_allN]
-  have hr1 : (φ.reindex (fun | 0 => 1 | 1 => 0 | k + 2 => k + 3)).freeBound ≤ n + 3 :=
-    freeBound_reindex_le hφ fun i hi => by
-      rcases i with _ | _ | k <;> dsimp only <;> omega
-  have hr2 : (φ.reindex (fun | 0 => 1 | 1 => 0 | k + 2 => k + 4)).freeBound ≤ n + 4 :=
-    freeBound_reindex_le hφ fun i hi => by
-      rcases i with _ | _ | k <;> dsimp only <;> omega
-  simp only [ZFFormula.all, ZFFormula.imp, ZFFormula.ball, ZFFormula.bex, freeBound]
-  omega
-
-theorem isSentence_zfcTheory : ∀ ψ ∈ zfcTheory, ψ.IsSentence := by
-  intro ψ hψ
-  rcases hψ with (hfin | ⟨φ, n, hφ, rfl⟩) | ⟨φ, n, hφ, rfl⟩
-  · rcases hfin with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
-  · exact isSentence_zfcSeparation hφ
-  · exact isSentence_zfcCollection hφ
+/-- In a transitive class, the well-ordering sentence says exactly what
+the additional field of a ZFC model requires. -/
+theorem satisfies_zfcChoice_iff {M : Set ZFSet.{u}} (ht : IsTransitiveClass M) :
+    Satisfies M zfcChoice ↔ ChoiceIn M := by
+  unfold Satisfies zfcChoice
+  rw [realize_all]
+  constructor
+  · intro h a ha
+    obtain ⟨α, hα, ho, f, hf, hfunc, hy⟩ := h a ha
+    refine ⟨α, hα, (realize_isOrdinal ht hα).mp ho,
+      f, hf, (realize_isFunc ht hα ha hf).mp hfunc, ?_⟩
+    rw [realize_ball_of_transitive ht (by simpa using ha)] at hy
+    intro y hya
+    have hx := hy y hya
+    rw [realize_bex_of_transitive ht (by simpa using hα)] at hx
+    obtain ⟨x, hxα, hp⟩ := hx
+    rw [realize_bex_of_transitive ht (by simpa using hf)] at hp
+    obtain ⟨p, hpf, he⟩ := hp
+    have eq : p = ZFSet.pair x y := (realize_isPair ht (ht hf hpf)).mp he
+    exact ⟨x, hxα, eq ▸ hpf⟩
+  · intro h a ha
+    obtain ⟨α, hα, ho, f, hf, hfunc, hy⟩ := h ha
+    refine ⟨α, hα, (realize_isOrdinal ht hα).mpr ho,
+      f, hf, (realize_isFunc ht hα ha hf).mpr hfunc, ?_⟩
+    rw [realize_ball_of_transitive ht (by simpa using ha)]
+    intro y hya
+    rw [realize_bex_of_transitive ht (by simpa using hα)]
+    obtain ⟨x, hxα, hxy⟩ := hy y hya
+    refine ⟨x, hxα, ?_⟩
+    rw [realize_bex_of_transitive ht (by simpa using hf)]
+    exact ⟨ZFSet.pair x y, hxy, (realize_isPair ht (ht hf hxy)).mpr rfl⟩
 
 /-- Helper: `Realize M (allN n ψ) ρ` iff `Realize M ψ ρ'` for every `n`-step `envCons` extension
 `ρ'` of `ρ` with values in `M`. -/
@@ -119,15 +98,15 @@ private theorem realize_allN_of_forall {M : Set ZFSet.{u}} (n : ℕ) (ψ : ZFFor
     intro x hxM
     exact ih (envCons x ρ) (fun | 0 => hxM | i + 1 => hρ i)
 
-/-- Every transitive model `M` satisfies every axiom of `zfcTheory`. -/
-theorem satisfies_zfcTheory {M : Set ZFSet.{u}} [TransitiveModel M] :
-    ∀ ψ ∈ zfcTheory, Satisfies M ψ := by
+/-- Transitive models of ZF satisfy all the named axioms of ZF. -/
+theorem satisfies_zfTheory {M : Set ZFSet.{u}} [TransitiveZF M] :
+    ∀ ψ, zfTheory ψ → Satisfies M ψ := by
   have hTrans := TransitiveModel.trans (M := M)
   have h0M : (∅ : ZFSet.{u}) ∈ M := TransitiveModel.empty_mem M
-  intro ψ hψ
-  rcases hψ with (hfin | ⟨φ, n, _, rfl⟩) | ⟨φ, n, _, rfl⟩
-  · rcases hfin with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    · -- Extensionality
+  rintro ψ (⟨a, ha, hψ⟩ | h)
+  · cases a <;> simp only [AxiomSystem.zf] at ha
+    · change ψ = zfcExtensionality at hψ
+      subst ψ
       unfold Satisfies zfcExtensionality
       simp only [realize_all, realize_imp, realize_iff, realize_mem, realize_eq,
         envCons_zero, envCons_succ]
@@ -135,7 +114,8 @@ theorem satisfies_zfcTheory {M : Set ZFSet.{u}} [TransitiveModel M] :
       ext z
       exact ⟨fun hzx => (hiff z (hTrans hxM hzx)).mp hzx,
         fun hzy => (hiff z (hTrans hyM hzy)).mpr hzy⟩
-    · -- Foundation
+    · change ψ = zfcFoundation at hψ
+      subst ψ
       unfold Satisfies zfcFoundation
       rw [realize_all]
       intro x hxM
@@ -149,13 +129,15 @@ theorem satisfies_zfcTheory {M : Set ZFSet.{u}} [TransitiveModel M] :
       rintro ⟨z, hzx, hzy⟩
       exact WellFounded.not_lt_min (wellFounded_lt (α := Ordinal.{u})) S
         ⟨z, hzx, rfl⟩ (hyr ▸ ZFSet.rank_lt_of_mem hzy)
-    · -- Pairing
+    · change ψ = zfcPairing at hψ
+      subst ψ
       unfold Satisfies zfcPairing
       simp only [realize_all, realize_ex]
       intro x hxM y hyM
       refine ⟨{x, y}, TransitiveModel.upair_mem hxM hyM, ?_⟩
       exact (realize_isUPair hTrans (TransitiveModel.upair_mem hxM hyM)).mpr rfl
-    · -- Union
+    · change ψ = zfcUnion at hψ
+      subst ψ
       unfold Satisfies zfcUnion
       rw [realize_all]
       intro x hxM
@@ -169,12 +151,8 @@ theorem satisfies_zfcTheory {M : Set ZFSet.{u}} [TransitiveModel M] :
         exact ZFSet.mem_sUnion.mpr ⟨w, hwx, hzw⟩
       · rw [realize_bex_of_transitive hTrans (by simpa using hxM)]
         exact ZFSet.mem_sUnion.mp hz
-    · -- Infinity
-      unfold Satisfies zfcInfinity
-      rw [realize_ex]
-      exact ⟨ZFSet.omega, TransitiveModel.omega_mem,
-        (realize_isOmega_iff hTrans TransitiveModel.omega_mem).mpr rfl⟩
-    · -- Powerset
+    · change ψ = zfcPowerset at hψ
+      subst ψ
       unfold Satisfies zfcPowerset
       rw [realize_all]
       intro x hxM
@@ -186,55 +164,62 @@ theorem satisfies_zfcTheory {M : Set ZFSet.{u}} [TransitiveModel M] :
       rw [realize_iff, realize_mem, realize_subset hTrans hyM]
       simp only [envCons_zero, envCons_succ, hp]
       exact ⟨And.right, fun hsub => ⟨hyM, hsub⟩⟩
-    · -- Choice
-      unfold Satisfies zfcChoice
+    · change ψ = zfcInfinity at hψ
+      subst ψ
+      unfold Satisfies zfcInfinity
+      rw [realize_ex]
+      exact ⟨ZFSet.omega, TransitiveModel.omega_mem,
+        (realize_isOmega_iff hTrans TransitiveModel.omega_mem).mpr rfl⟩
+    · obtain ⟨φ, n, _, rfl⟩ := hψ
+      unfold Satisfies zfcSeparation
+      refine realize_allN_of_forall n _ _ (fun _ => h0M) fun σ hσ => ?_
       rw [realize_all]
       intro a haM
-      obtain ⟨α, hαM, hαOrd, f, hfM, hfFunc, hfSurj⟩ := TransitiveModel.choice haM
-      refine ⟨α, hαM, (realize_isOrdinal hTrans hαM).mpr hαOrd,
-        f, hfM, (realize_isFunc hTrans hαM haM hfM).mpr hfFunc, ?_⟩
+      rw [realize_ex]
+      obtain ⟨b, hbM, hb⟩ := TransitiveModel.separation φ σ hσ a haM
+      refine ⟨b, hbM, ?_⟩
+      rw [realize_all]
+      intro x hxM
+      rw [realize_iff, realize_mem, realize_and, realize_mem, realize_reindex]
+      simp only [envCons_zero, envCons_succ, hb]
+      refine and_congr_right fun _ => realize_congr fun i _ => ?_
+      cases i <;> rfl
+    · obtain ⟨φ, n, _, rfl⟩ := hψ
+      unfold Satisfies zfcCollection
+      refine realize_allN_of_forall n _ _ (fun _ => h0M) fun σ hσ => ?_
+      rw [realize_all]
+      intro a haM
+      rw [realize_imp, realize_ball_of_transitive hTrans haM, realize_ex]
+      intro hprem
+      have hex : ∀ x ∈ a, ∃ y ∈ M, Realize M φ (envCons x (envCons y σ)) := by
+        intro x hx
+        obtain ⟨y, hyM, hxy⟩ := hprem x hx
+        rw [realize_reindex] at hxy
+        exact ⟨y, hyM, (realize_congr fun i _ => by rcases i with _ | _ | i <;> rfl).mp hxy⟩
+      obtain ⟨b, hbM, hb⟩ := TransitiveModel.collection φ σ hσ a haM hex
+      refine ⟨b, hbM, ?_⟩
       rw [realize_ball_of_transitive hTrans (by simpa using haM)]
-      intro y hy
-      rw [realize_bex_of_transitive hTrans (by simpa using hαM)]
-      obtain ⟨ξ, hξα, hξy⟩ := hfSurj y hy
-      refine ⟨ξ, hξα, ?_⟩
-      rw [realize_bex_of_transitive hTrans (by simpa using hfM)]
-      exact ⟨ZFSet.pair ξ y, hξy, (realize_isPair hTrans (hTrans hfM hξy)).mpr rfl⟩
-  · -- Separation schema
-    unfold Satisfies zfcSeparation
-    refine realize_allN_of_forall n _ _ (fun _ => h0M) fun σ hσ => ?_
-    rw [realize_all]
-    intro a haM
-    rw [realize_ex]
-    obtain ⟨b, hbM, hb⟩ := TransitiveModel.separation φ σ hσ a haM
-    refine ⟨b, hbM, ?_⟩
-    rw [realize_all]
-    intro x hxM
-    rw [realize_iff, realize_mem, realize_and, realize_mem, realize_reindex]
-    simp only [envCons_zero, envCons_succ, hb]
-    refine and_congr_right fun _ => realize_congr fun i _ => ?_
-    cases i <;> rfl
-  · -- Collection schema
-    unfold Satisfies zfcCollection
-    refine realize_allN_of_forall n _ _ (fun _ => h0M) fun σ hσ => ?_
-    rw [realize_all]
-    intro a haM
-    rw [realize_imp, realize_ball_of_transitive hTrans haM, realize_ex]
-    intro hprem
-    have hex : ∀ x ∈ a, ∃ y ∈ M, Realize M φ (envCons x (envCons y σ)) := by
       intro x hx
-      obtain ⟨y, hyM, hxy⟩ := hprem x hx
-      rw [realize_reindex] at hxy
-      exact ⟨y, hyM, (realize_congr fun i _ => by rcases i with _ | _ | i <;> rfl).mp hxy⟩
-    obtain ⟨b, hbM, hb⟩ := TransitiveModel.collection φ σ hσ a haM hex
-    refine ⟨b, hbM, ?_⟩
-    rw [realize_ball_of_transitive hTrans (by simpa using haM)]
-    intro x hx
-    rw [realize_bex_of_transitive hTrans (by simpa using hbM)]
-    obtain ⟨y, hyb, hxy⟩ := hb x hx
-    refine ⟨y, hyb, ?_⟩
-    rw [realize_reindex]
-    exact (realize_congr fun i _ => by rcases i with _ | _ | i <;> rfl).mpr hxy
+      rw [realize_bex_of_transitive hTrans (by simpa using hbM)]
+      obtain ⟨y, hyb, hxy⟩ := hb x hx
+      refine ⟨y, hyb, ?_⟩
+      rw [realize_reindex]
+      exact (realize_congr fun i _ => by rcases i with _ | _ | i <;> rfl).mpr hxy
+  · exact False.elim h
+
+/-- Every transitive model of ZFC satisfies the corresponding first-order theory. -/
+theorem satisfies_zfcTheory {M : Set ZFSet.{u}} [TransitiveModel M] :
+    ∀ ψ, zfcTheory ψ → Satisfies M ψ := by
+  intro ψ hψ
+  rcases zfcTheory_iff.mp hψ with rfl | h
+  · exact (satisfies_zfcChoice_iff TransitiveModel.trans).mpr TransitiveModel.choice
+  · exact satisfies_zfTheory _ h
+
+/-- The arbitrary-structure API agrees with the transitive model of ZF. -/
+theorem TransitiveZF.models (M : Set ZFSet.{u}) [TransitiveZF M] :
+    (MembershipModel.ofClass M TransitiveZF.nonempty).Models AxiomSystem.zf.theory :=
+  fun ψ hψ ↦ (MembershipModel.holds_ofClass _ (isSentence_zfTheory ψ hψ)).mpr
+    (satisfies_zfTheory ψ hψ)
 
 /-! ### Unprovability from countable transitive models -/
 

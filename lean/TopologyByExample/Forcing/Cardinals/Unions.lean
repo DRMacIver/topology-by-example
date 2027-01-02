@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.CountableUnions
 public import TopologyByExample.Forcing.Cardinals.Hessenberg
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -21,7 +22,8 @@ the cardinals `ω` and `ω₁`: in particular countable unions and finite produc
 countable.
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
-the direction of David R. MacIver.
+the direction of David R. MacIver. The reduction to choice on the index set was written by
+Codex (OpenAI’s AI model) under his direction.
 -/
 
 @[expose] public noncomputable section
@@ -41,23 +43,8 @@ theorem hasInjectionIn_prod_of_cover {X I μ : ZFSet.{u}} {R : ZFSet.{u} → ZFS
     (hs : ∀ i ∈ I, HasInjectionIn M (ZFSet.sep (R i) X) μ) :
     HasInjectionIn M X (ZFSet.prod I μ) := by
   have hF := powersetIn_mem (prod_mem hX hμ)
-  have hi : Definable2 M fun i f ↦ IsInjection (ZFSet.sep (R i) X) μ f := by
-    unfold IsInjection; zfdef [hR]
-  obtain ⟨e, he, hen, hei⟩ := exists_selector_of_definable hI hF hi fun i hi ↦ by
-    obtain ⟨f, hf, hfi⟩ := hs i hi
-    refine ⟨f, (mem_powersetIn (prod_mem hX hμ)).mpr ⟨hf, fun z hz ↦ ?_⟩, hfi⟩
-    obtain ⟨y, hy, m, hm, rfl⟩ := ZFSet.mem_prod.mp (hfi.1.1 hz)
-    exact ZFSet.pair_mem_prod.mpr ⟨(ZFSet.mem_sep.mp hy).1, hm⟩
-  refine hasInjectionIn_of_selector (P := fun x z ↦ ∃ i ∈ I, ∃ m ∈ μ, R i x ∧
-    z = ZFSet.pair i m ∧ ZFSet.pair x m ∈ apply e i) hX (prod_mem hI hμ) (by zfdef [hR]) ?_ ?_
-  · intro x hx
-    obtain ⟨i, hi, hix⟩ := h x hx
-    obtain ⟨m, hm, -⟩ := (hei i hi).1.2 x (ZFSet.mem_sep.mpr ⟨hx, hix⟩)
-    have hm' := (ZFSet.pair_mem_prod.mp ((hei i hi).1.1 hm)).2
-    exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hi, hm'⟩, i, hi, m, hm', hix, rfl, hm⟩
-  · rintro x hx x' hx' _ - ⟨i, hi, m, hm, hy, rfl, h⟩ ⟨i', -, m', -, hy', he, h'⟩
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact (hei i hi).2 x (ZFSet.mem_sep.mpr ⟨hx, hy⟩) x' (ZFSet.mem_sep.mpr ⟨hx', hy'⟩) m hm h h'
+  exact ((wellOrderableIn hF).choiceOn hI hF).prod_of_cover
+    (wellOrderableIn (prod_mem hI hμ)) hX hI hμ hR h hs
 
 /-- A set which is covered by at most `μ` sets of size at most `μ` has size at most `μ`, for an
 infinite cardinal `μ`. The sets are the sections of a definable relation. -/
@@ -72,11 +59,9 @@ theorem hasInjectionIn_of_cover {X I μ : ZFSet.{u}} {R : ZFSet.{u} → ZFSet.{u
 theorem hasInjectionIn_sUnion_prod {A μ : ZFSet.{u}} (hA : A ∈ M) (hμ : μ ∈ M)
     (h : ∀ x ∈ A, HasInjectionIn M x μ) :
     HasInjectionIn M (ZFSet.sUnion A) (ZFSet.prod A μ) := by
-  refine hasInjectionIn_prod_of_cover (R := fun x y ↦ y ∈ x) (sUnion_mem hA) hA hμ (by zfdef)
-    (fun _ ↦ ZFSet.mem_sUnion.mp) fun x hx ↦ ?_
-  rw [show ZFSet.sep (· ∈ x) (ZFSet.sUnion A) = x from ZFSet.ext fun y ↦ ZFSet.mem_sep.trans
-    (and_iff_right_of_imp fun hy ↦ ZFSet.mem_sUnion.mpr ⟨x, hx, hy⟩)]
-  exact h x hx
+  have hF := powersetIn_mem (prod_mem (sUnion_mem hA) hμ)
+  exact ((wellOrderableIn hF).choiceOn hA hF).sUnion_prod
+    (wellOrderableIn (prod_mem hA hμ)) hA hμ h
 
 /-- For an infinite cardinal `μ`, the union of at most `μ` sets of size at most `μ` has size at most
 `μ`. -/
@@ -136,40 +121,6 @@ theorem hasInjectionIn_sUnion_of_indexed_countable {a F : ZFSet.{u}} (ha : a ∈
   exact hcnt x hx
 
 /-! ### Countable sets -/
-
-/-- **A countable union of countable sets in `M` is countable in `M`.** -/
-theorem isCountableIn_sUnion_of_isCountableIn {F : ZFSet.{u}}
-    (hFM : F ∈ M) (hFc : IsCountableIn M F) (hmem : ∀ s ∈ F, IsCountableIn M s) :
-    IsCountableIn M (ZFSet.sUnion F) :=
-  hasInjectionIn_sUnion_of_card hFM omega_mem isCardinalIn_omega subset_rfl hFc hmem
-
-/-- Singletons are countable. -/
-theorem isCountableIn_singleton {x : ZFSet.{u}} (hx : x ∈ M) :
-    IsCountableIn M ({x} : ZFSet.{u}) :=
-  hasInjectionIn_of_selector (P := fun _ y ↦ y = ∅) (singleton_mem hx) omega_mem (by zfdef)
-    (fun _ _ ↦ ⟨∅, ZFSet.omega_zero, rfl⟩) fun _ h _ h' _ _ _ _ ↦
-      (ZFSet.mem_singleton.mp h).trans (ZFSet.mem_singleton.mp h').symm
-
-/-- The union of two countable sets is countable. -/
-theorem isCountableIn_union {a b : ZFSet.{u}} (ha : a ∈ M) (hb : b ∈ M)
-    (hca : IsCountableIn M a) (hcb : IsCountableIn M b) : IsCountableIn M (a ∪ b) :=
-  hasInjectionIn_union_of_card omega_mem isCardinalIn_omega subset_rfl ha hb hca hcb
-
-/-- A countable set with one more element is countable. -/
-theorem isCountableIn_insert {x a : ZFSet.{u}} (hx : x ∈ M) (ha : a ∈ M)
-    (hca : IsCountableIn M a) : IsCountableIn M (insert x a) := by
-  rw [ZFSet.insert_eq]
-  exact isCountableIn_union (singleton_mem hx) ha (isCountableIn_singleton hx) hca
-
-/-- Pairs are countable. -/
-theorem isCountableIn_upair {x y : ZFSet.{u}} (hx : x ∈ M) (hy : y ∈ M) :
-    IsCountableIn M ({x, y} : ZFSet.{u}) :=
-  isCountableIn_insert hx (singleton_mem hy) (isCountableIn_singleton hy)
-
-/-- The product of two countable sets is countable. -/
-theorem isCountableIn_prod {a b : ZFSet.{u}} (haM : a ∈ M) (hbM : b ∈ M)
-    (ha : IsCountableIn M a) (hb : IsCountableIn M b) : IsCountableIn M (ZFSet.prod a b) :=
-  hasInjectionIn_prod_of_bounds omega_mem isCardinalIn_omega subset_rfl haM hbM ha hb
 
 /-! ### Sets of size at most `ℵ₁` -/
 

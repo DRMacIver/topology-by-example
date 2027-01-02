@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V]
+variable {V : Set ZFSet.{u}} [TransitiveZF V]
 
 /-- An operation of two variables is definable if membership in its value is definable. -/
 theorem definable3_operation (f : ZFSet.{u} → ZFSet.{u} → ZFSet.{u})

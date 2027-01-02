@@ -789,6 +789,6 @@ instance instTransitiveModelConstructibleClass : TransitiveModel constructibleCl
     · simp only [p, ZFSet.mem_sep, ZFSet.mem_powerset, and_comm]
   separation := fun φ ρ hρ _ ha => separation_constructibleClass φ ρ hρ ha
   collection := fun φ ρ _ _ _ hEx => collection_constructibleClass φ ρ hEx
-  choice := fun _ ha => choice_constructibleClass ha
+  holds := fun _ ha => choice_constructibleClass ha
 
 end TopologyByExample.Forcing

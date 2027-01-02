@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Definability.PureBridges
 public import TopologyByExample.Forcing.Definability.PurePairs
-import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -62,13 +62,13 @@ def HasBijectionIn (M : Set ZFSet.{u}) (a b : ZFSet.{u}) : Prop :=
   ∃ f ∈ M, IsBijection a b f
 
 /-- The existence of an injection in the model is definable. -/
-theorem definable_hasInjectionIn {V : Set ZFSet.{u}} [TransitiveModel V] :
+theorem definable_hasInjectionIn {V : Set ZFSet.{u}} [TransitiveZF V] :
     Definable2 V (HasInjectionIn V) := by
   unfold HasInjectionIn IsInjection
   zfdef
 
 /-- The existence of a bijection in the model is definable. -/
-theorem definable_hasBijectionIn {V : Set ZFSet.{u}} [TransitiveModel V] :
+theorem definable_hasBijectionIn {V : Set ZFSet.{u}} [TransitiveZF V] :
     Definable2 V (HasBijectionIn V) := by
   unfold HasBijectionIn IsBijection IsInjection IsSurjection
   zfdef
@@ -120,7 +120,7 @@ end Delta0Pred
 
 /-! ### Basic Operations on Functions in `TransitiveModel M` -/
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 /-- The identity function on `a` (as a set of pairs). -/
 def idFunc (a : ZFSet.{u}) : ZFSet.{u} :=
@@ -305,7 +305,7 @@ theorem hasBijectionIn_symm {a b : ZFSet.{u}} (ha : a ∈ M) (hb : b ∈ M)
     have hyb : y ∈ b := (ZFSet.pair_mem_prod.mp (hfI.1.1 hxy)).2
     exact ⟨y, hyb, pair_mem_invFunc.mpr ⟨hx, hyb, hxy⟩⟩
 
-omit [TransitiveModel M] in
+omit [TransitiveZF M] in
 /-- An injection in the model is an injection in every larger model. -/
 theorem HasInjectionIn.mono {N : Set ZFSet.{u}} {a b : ZFSet.{u}} (h : HasInjectionIn M a b)
     (hMN : M ⊆ N) : HasInjectionIn N a b :=
@@ -313,11 +313,28 @@ theorem HasInjectionIn.mono {N : Set ZFSet.{u}} {a b : ZFSet.{u}} (h : HasInject
 
 /-- A definable total relation into `Y` which relates no member of `Y` to two members of `X` gives
 an injection. -/
-theorem hasInjectionIn_of_selector {X Y : ZFSet.{u}}
+theorem WellOrderableIn.injection {X Y : ZFSet.{u}} (hw : WellOrderableIn M Y)
     {P : ZFSet.{u} → ZFSet.{u} → Prop}
     (hx : X ∈ M) (hy : Y ∈ M) (hp : Definable2 M P) (h : ∀ x ∈ X, ∃ y ∈ Y, P x y)
     (hi : ∀ x ∈ X, ∀ x' ∈ X, ∀ y ∈ Y, P x y → P x' y → x = x') : HasInjectionIn M X Y := by
-  obtain ⟨f, hf, hff, he⟩ := exists_selector_of_definable hx hy hp h
+  obtain ⟨f, hf, hff, he⟩ := hw.select hx hy hp h
+  exact ⟨_, hf, isInjection_of_apply_inj hff fun x hx x' hx' e ↦
+    hi x hx x' hx' _ (apply_mem_codomain hff hx) (he x hx) (e ▸ he x' hx')⟩
+
+omit [TransitiveZF M] in
+/-- Choose a representative using Choice in the model. -/
+theorem hasInjectionIn_of_selector [TransitiveModel M] {X Y : ZFSet.{u}}
+    {P : ZFSet.{u} → ZFSet.{u} → Prop}
+    (hx : X ∈ M) (hy : Y ∈ M) (hp : Definable2 M P) (h : ∀ x ∈ X, ∃ y ∈ Y, P x y)
+    (hi : ∀ x ∈ X, ∀ x' ∈ X, ∀ y ∈ Y, P x y → P x' y → x = x') : HasInjectionIn M X Y :=
+  (wellOrderableIn hy).injection hx hy hp h hi
+
+/-- An injective definable function gives an internal injection in ZF. -/
+theorem hasInjectionIn_of_unique {X Y : ZFSet.{u}} {P : ZFSet.{u} → ZFSet.{u} → Prop}
+    (hx : X ∈ M) (hy : Y ∈ M) (hp : Definable2 M P) (h : ∀ x ∈ X, ∃ y ∈ Y, P x y)
+    (hu : ∀ i ∈ X, ∀ x ∈ Y, ∀ y ∈ Y, P i x → P i y → x = y)
+    (hi : ∀ x ∈ X, ∀ x' ∈ X, ∀ y ∈ Y, P x y → P x' y → x = x') : HasInjectionIn M X Y := by
+  obtain ⟨f, hf, hff, he⟩ := exists_graph_of_definable hx hy hp h hu
   exact ⟨_, hf, isInjection_of_apply_inj hff fun x hx x' hx' e ↦
     hi x hx x' hx' _ (apply_mem_codomain hff hx) (he x hx) (e ▸ he x' hx')⟩
 
@@ -330,8 +347,8 @@ theorem isInjection_of_subset {a b c f : ZFSet.{u}} (hf : IsInjection a b f) (h 
 theorem hasInjectionIn_singleton {x a y : ZFSet.{u}} (hx : x ∈ M) (ha : a ∈ M) (hy : y ∈ a) :
     HasInjectionIn M {x} a :=
   have hyM := trans ha hy
-  hasInjectionIn_of_selector (P := fun _ z ↦ z = y) (singleton_mem hx) ha (by zfdef)
-    (fun _ _ ↦ ⟨y, hy, rfl⟩) fun _ h _ h' _ _ _ _ ↦
+  hasInjectionIn_of_unique (P := fun _ z ↦ z = y) (singleton_mem hx) ha (by zfdef)
+    (fun _ _ ↦ ⟨y, hy, rfl⟩) (fun _ _ _ _ _ _ he he' ↦ he.trans he'.symm) fun _ h _ h' _ _ _ _ ↦
       (ZFSet.mem_singleton.mp h).trans (ZFSet.mem_singleton.mp h').symm
 
 /-- From an injection `a ↪ b` in `M` with `a` nonempty, build a surjection `b ↠ a` in `M`. -/
@@ -340,12 +357,17 @@ theorem hasSurjectionIn_of_hasInjectionIn {a b : ZFSet.{u}}
     (hinj : HasInjectionIn M a b) : HasSurjectionIn M b a := by
   obtain ⟨f, hf, hfn, hi⟩ := hinj
   have h0 := trans ha ha₀
-  obtain ⟨g, hg, hgn, h⟩ := exists_selector_of_definable
+  obtain ⟨g, hg, hgn, h⟩ := exists_graph_of_definable
     (P := fun y x ↦ ZFSet.pair x y ∈ f ∨ (∀ x' ∈ a, ZFSet.pair x' y ∉ f) ∧ x = a₀) hb ha
-    (by zfdef) fun y _ ↦ by
+    (by zfdef) (fun y _ ↦ by
       by_cases h : ∃ x ∈ a, ZFSet.pair x y ∈ f
       · exact h.imp fun _ h ↦ ⟨h.1, .inl h.2⟩
-      · exact ⟨a₀, ha₀, .inr ⟨fun x hx hxy ↦ h ⟨x, hx, hxy⟩, rfl⟩⟩
+      · exact ⟨a₀, ha₀, .inr ⟨fun x hx hxy ↦ h ⟨x, hx, hxy⟩, rfl⟩⟩) (by
+        rintro y hy x hx x' hx' (h | ⟨hn, rfl⟩) (h' | ⟨hn', rfl⟩)
+        · exact hi _ hx _ hx' _ hy h h'
+        · exact (hn' x hx h).elim
+        · exact (hn x' hx' h').elim
+        · rfl)
   refine ⟨g, hg, hgn, fun x hx ↦ ?_⟩
   obtain ⟨y, hxy, -⟩ := hfn.2 x hx
   have hy := (ZFSet.pair_mem_prod.mp (hfn.1 hxy)).2
@@ -366,14 +388,16 @@ theorem exists_surjection_apply_empty {W T t₀ : ZFSet.{u}} (hW : W ∈ M) (h0 
   have hξM := trans hW hξ₁
   have h1' := apply_eq_of_mem hdi h1
   -- exchange the values at `∅` and at `ξ₁`
-  obtain ⟨e, he, hef, h⟩ := exists_selector_of_definable (P := fun ξ p ↦ (ξ = ∅ ∧ p = t₀) ∨
+  obtain ⟨e, he, hef, h⟩ := exists_graph_of_definable (P := fun ξ p ↦ (ξ = ∅ ∧ p = t₀) ∨
     (ξ ≠ ∅ ∧ ξ = ξ₁ ∧ p = apply d ∅) ∨ (ξ ≠ ∅ ∧ ξ ≠ ξ₁ ∧ p = apply d ξ)) hW hT (by zfdef)
-    fun ξ hξ ↦ by
+    (fun ξ hξ ↦ by
       by_cases h : ξ = ∅
       · exact ⟨t₀, ht, .inl ⟨h, rfl⟩⟩
       by_cases h' : ξ = ξ₁
       · exact ⟨_, apply_mem_codomain hdf h0, .inr (.inl ⟨h, h', rfl⟩)⟩
-      · exact ⟨_, apply_mem_codomain hdf hξ, .inr (.inr ⟨h, h', rfl⟩)⟩
+      · exact ⟨_, apply_mem_codomain hdf hξ, .inr (.inr ⟨h, h', rfl⟩)⟩) (by
+        intro ξ _ x _ y _
+        grind only)
   have he0 : apply e ∅ = t₀ := (h ∅ h0).elim (·.2) fun h ↦ (h.elim (·.1) (·.1) rfl).elim
   have hv {ξ : ZFSet.{u}} (hξ : ξ ∈ W) : ZFSet.pair ξ (apply e ξ) ∈ e :=
     pair_apply_mem (isFunction_of_isFunc hef) ((dom_eq_of_isFunc hef).symm ▸ hξ)
@@ -389,12 +413,19 @@ theorem exists_surjection_apply_empty {W T t₀ : ZFSet.{u}} (hW : W ∈ M) (h0 
   · have h4 := ((h ξ hξ).resolve_left fun h ↦ h3 h.1).resolve_left fun h ↦ h2 h.2.1
     exact ⟨ξ, hξ, by rw [← h4.2.2]; exact hv hξ⟩
 
-/-- From a surjection `b ↠ a` in `M`, build an injection `a ↪ b` in `M` using Choice in `M`. -/
-theorem hasInjectionIn_of_hasSurjectionIn {a b : ZFSet.{u}} (ha : a ∈ M) (hb : b ∈ M)
+/-- Choose the first preimage in a well-ordered domain. -/
+theorem WellOrderableIn.injection_of_surjection {a b : ZFSet.{u}}
+    (hw : WellOrderableIn M b) (ha : a ∈ M) (hb : b ∈ M)
     (hsurj : HasSurjectionIn M b a) : HasInjectionIn M a b := by
   obtain ⟨f, hf, hfn, hs⟩ := hsurj
-  exact hasInjectionIn_of_selector (P := fun x y ↦ ZFSet.pair y x ∈ f) ha hb (by zfdef) hs
+  exact hw.injection (P := fun x y ↦ ZFSet.pair y x ∈ f) ha hb (by zfdef) hs
     fun x _ x' _ y _ h h' ↦ (isFunction_of_isFunc hfn).2 y x x' h h'
+
+omit [TransitiveZF M] in
+/-- From a surjection `b ↠ a` in `M`, build an injection `a ↪ b` in `M` using Choice in `M`. -/
+theorem hasInjectionIn_of_hasSurjectionIn [TransitiveModel M] {a b : ZFSet.{u}}
+    (ha : a ∈ M) (hb : b ∈ M) (hsurj : HasSurjectionIn M b a) : HasInjectionIn M a b :=
+  (wellOrderableIn hb).injection_of_surjection ha hb hsurj
 
 /-- **Cantor's Theorem inside `M`**: there is no surjection in `M` from `a` onto `𝒫^M(a)`. -/
 theorem not_hasSurjectionIn_powersetIn {a : ZFSet.{u}} (ha : a ∈ M) :
@@ -430,9 +461,9 @@ theorem hasInjectionIn_prod_map {a b c d : ZFSet.{u}}
     HasInjectionIn M (ZFSet.prod a b) (ZFSet.prod c d) := by
   obtain ⟨f, hf, hfn, hfi⟩ := hac
   obtain ⟨g, hg, hgn, hgi⟩ := hbd
-  refine hasInjectionIn_of_selector (P := fun z w ↦ ∃ x ∈ a, ∃ y ∈ b, ∃ u ∈ c, ∃ v ∈ d,
+  refine hasInjectionIn_of_unique (P := fun z w ↦ ∃ x ∈ a, ∃ y ∈ b, ∃ u ∈ c, ∃ v ∈ d,
     z = ZFSet.pair x y ∧ w = ZFSet.pair u v ∧ ZFSet.pair x u ∈ f ∧ ZFSet.pair y v ∈ g)
-    (prod_mem ha hb) (prod_mem hc hd) (by zfdef) ?_ ?_
+    (prod_mem ha hb) (prod_mem hc hd) (by zfdef) ?_ ?_ ?_
   · intro z hz
     obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp hz
     obtain ⟨u, hu, -⟩ := hfn.2 x hx
@@ -440,6 +471,10 @@ theorem hasInjectionIn_prod_map {a b c d : ZFSet.{u}}
     have huc := (ZFSet.pair_mem_prod.mp (hfn.1 hu)).2
     have hvd := (ZFSet.pair_mem_prod.mp (hgn.1 hv)).2
     exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨huc, hvd⟩, x, hx, y, hy, u, huc, v, hvd, rfl, rfl, hu, hv⟩
+  · rintro _ - _ - _ - ⟨x, -, y, -, u, -, v, -, rfl, rfl, h, h'⟩
+      ⟨x', -, y', -, u', -, v', -, he, rfl, k, k'⟩
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+    rw [(isFunction_of_isFunc hfn).2 _ _ _ h k, (isFunction_of_isFunc hgn).2 _ _ _ h' k']
   · rintro _ - _ - _ - ⟨x, hx, y, hy, u, hu, v, hv, rfl, rfl, h, h'⟩
       ⟨x', hx', y', hy', u', -, v', -, rfl, he, k, k'⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
@@ -450,6 +485,11 @@ theorem HasInjectionIn.in_larger_model {M N : Set ZFSet.{u}} {a b : ZFSet.{u}}
     (h : HasInjectionIn M a b) (hMN : M ⊆ N) : HasInjectionIn N a b := by
   obtain ⟨f, hf, hinj⟩ := h
   exact ⟨f, hMN hf, hinj⟩
+
+section
+
+omit [TransitiveZF M]
+variable [TransitiveModel M]
 
 /-- The range of an internal function injects into its domain. -/
 theorem hasInjectionIn_ran_of_func {s a b : ZFSet.{u}} (ha : a ∈ M)
@@ -487,6 +527,8 @@ theorem hasInjectionIn_range {R : ZFSet.{u}} (hr : R ∈ M) : HasInjectionIn M (
     exact ⟨_, hx, _, mem_dom.mpr ⟨_, hx⟩, rfl⟩
   rintro y - y' - z - ⟨_, _, rfl⟩ ⟨_, _, h⟩
   exact (ZFSet.pair_inj.mp h).2
+
+end
 
 /-- `P = powersetIn M V` is definable in `(V, P)` inside `M`. -/
 theorem definable2_powersetIn :

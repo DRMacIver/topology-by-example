@@ -39,6 +39,10 @@ variable {f : (ℕ → ZFSet.{u}) → ℕ → ZFSet.{u}} {t : (ℕ → ZFSet.{u}
 
 namespace DefTerms
 
+/-- A fixed list of ground parameters is a definable assignment. -/
+theorem params {ρ : ℕ → ZFSet.{u}} (hρ : ∀ i, ρ i ∈ V) :
+    DefTerms V fun _ ↦ ρ := fun i ↦ DefTerm.const (hρ i)
+
 theorem cons (ht : DefTerm V t) (hf : DefTerms V f) :
     DefTerms V fun ρ ↦ envCons (t ρ) (f ρ) := by
   rintro (_ | i)

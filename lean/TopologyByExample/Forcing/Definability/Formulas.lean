@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Definability.Basic
+public import TopologyByExample.Forcing.Logic.SetFormulas
 
 /-!
 # Bounded formulas for the basic notions of set theory
@@ -28,39 +29,17 @@ open ZFFormula
 
 namespace ZFFormula
 
-/-- `v_i ⊆ v_j`, i.e. `∀ x ∈ v_i, x ∈ v_j`. -/
-def subset (i j : ℕ) : ZFFormula :=
-  ball i (.mem 0 (j + 1))
-
-theorem isDelta0_subset (i j : ℕ) : IsDelta0Formula (subset i j) :=
-  .ball i (.mem 0 (j + 1))
-
 theorem realize_subset {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
     {i j : ℕ} {ρ : ℕ → ZFSet.{u}} (hi : ρ i ∈ M) :
     Realize M (subset i j) ρ ↔ ρ i ⊆ ρ j := by
   rw [subset, realize_ball_of_transitive hM hi]
   rfl
 
-/-- `v_i = ∅`, i.e. `∀ x ∈ v_i, ⊥`. -/
-def isEmpty (i : ℕ) : ZFFormula :=
-  ball i bot
-
-theorem isDelta0_isEmpty (i : ℕ) : IsDelta0Formula (isEmpty i) :=
-  .ball i .bot
-
 theorem realize_isEmpty {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
     {i : ℕ} {ρ : ℕ → ZFSet.{u}} (hi : ρ i ∈ M) :
     Realize M (isEmpty i) ρ ↔ ρ i = ∅ := by
   rw [isEmpty, realize_ball_of_transitive hM hi]
   simp [realize_bot, ZFSet.eq_empty]
-
-/-- `v_u = {v_x, v_y}`. -/
-def isUPair (x y u : ℕ) : ZFFormula :=
-  .and (.and (.mem x u) (.mem y u))
-    (ball u ((ZFFormula.eq 0 (x + 1)).or (ZFFormula.eq 0 (y + 1))))
-
-theorem isDelta0_isUPair (x y u : ℕ) : IsDelta0Formula (isUPair x y u) :=
-  .and (.and (.mem x u) (.mem y u)) (.ball u (.or (.eq 0 (x + 1)) (.eq 0 (y + 1))))
 
 theorem realize_isUPair {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
     {x y u : ℕ} {ρ : ℕ → ZFSet.{u}} (hu : ρ u ∈ M) :
@@ -79,30 +58,10 @@ theorem realize_isUPair {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
       (h _).mpr (ZFSet.mem_pair.mpr (Or.inr rfl))⟩,
       fun z hz => ZFSet.mem_pair.mp ((h z).mp hz)⟩
 
-/-- `v_s = {v_x}`. -/
-def isSingleton (x s : ℕ) : ZFFormula :=
-  isUPair x x s
-
-theorem isDelta0_isSingleton (x s : ℕ) : IsDelta0Formula (isSingleton x s) :=
-  isDelta0_isUPair x x s
-
 theorem realize_isSingleton {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
     {x s : ℕ} {ρ : ℕ → ZFSet.{u}} (hs : ρ s ∈ M) :
     Realize M (isSingleton x s) ρ ↔ ρ s = ({ρ x} : ZFSet.{u}) := by
   rw [isSingleton, realize_isUPair hM hs, ZFSet.pair_eq_singleton]
-
-/-- `v_p = ZFSet.pair v_x v_y = { {v_x}, {v_x, v_y} }`. -/
-def isPair (x y p : ℕ) : ZFFormula :=
-  .and
-    (bex p (isSingleton (x + 1) 0))
-    (.and
-      (bex p (isUPair (x + 1) (y + 1) 0))
-      (ball p ((isSingleton (x + 1) 0).or (isUPair (x + 1) (y + 1) 0))))
-
-theorem isDelta0_isPair (x y p : ℕ) : IsDelta0Formula (isPair x y p) :=
-  .and (.bex p (isDelta0_isSingleton _ _))
-    (.and (.bex p (isDelta0_isUPair _ _ _))
-      (.ball p (.or (isDelta0_isSingleton _ _) (isDelta0_isUPair _ _ _))))
 
 theorem realize_isPair {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
     {x y p : ℕ} {ρ : ℕ → ZFSet.{u}} (hp : ρ p ∈ M) :
@@ -138,15 +97,6 @@ theorem realize_isPair {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
       rw [heq, ZFSet.pair, ZFSet.mem_pair] at hz
       exact hz
 
-/-- `v_y = insert v_x v_x` (ordinal successor). -/
-def isSucc (x y : ℕ) : ZFFormula :=
-  .and (.mem x y)
-    (.and (subset x y)
-      (ball y ((ZFFormula.eq 0 (x + 1)).or (ZFFormula.mem 0 (x + 1)))))
-
-theorem isDelta0_isSucc (x y : ℕ) : IsDelta0Formula (isSucc x y) :=
-  .and (.mem x y) (.and (isDelta0_subset x y) (.ball y (.or (.eq 0 (x + 1)) (.mem 0 (x + 1)))))
-
 theorem realize_isSucc {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
     {x y : ℕ} {ρ : ℕ → ZFSet.{u}} (hx : ρ x ∈ M) (hy : ρ y ∈ M) :
     Realize M (isSucc x y) ρ ↔ ρ y = insert (ρ x) (ρ x) := by
@@ -164,26 +114,12 @@ theorem realize_isSucc {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
       fun z hz => (h z).mpr (ZFSet.mem_insert_iff.mpr (Or.inr hz)),
       fun z hz => ZFSet.mem_insert_iff.mp ((h z).mp hz)⟩
 
-/-- `ZFSet.IsTransitive v_x`: every element of `v_x` is a subset of `v_x`. -/
-def isTransitive (x : ℕ) : ZFFormula :=
-  ball x (subset 0 (x + 1))
-
-theorem isDelta0_isTransitive (x : ℕ) : IsDelta0Formula (isTransitive x) :=
-  .ball x (isDelta0_subset 0 (x + 1))
-
 theorem realize_isTransitive {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
     {x : ℕ} {ρ : ℕ → ZFSet.{u}} (hx : ρ x ∈ M) :
     Realize M (isTransitive x) ρ ↔ ZFSet.IsTransitive (ρ x) := by
   rw [isTransitive, realize_ball_of_transitive hM hx]
   refine forall_congr' fun y => imp_congr_right fun hy => ?_
   exact realize_subset hM (hM hx hy)
-
-/-- `ZFSet.IsOrdinal v_x`: transitive set of transitive sets. -/
-def isOrdinal (x : ℕ) : ZFFormula :=
-  .and (isTransitive x) (ball x (isTransitive 0))
-
-theorem isDelta0_isOrdinal (x : ℕ) : IsDelta0Formula (isOrdinal x) :=
-  .and (isDelta0_isTransitive x) (.ball x (isDelta0_isTransitive 0))
 
 theorem realize_isOrdinal {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
     {x : ℕ} {ρ : ℕ → ZFSet.{u}} (hx : ρ x ∈ M) :
@@ -192,23 +128,6 @@ theorem realize_isOrdinal {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
     ZFSet.isOrdinal_iff_forall_mem_isTransitive]
   refine and_congr_right fun _ => forall_congr' fun y => imp_congr_right fun hy => ?_
   exact realize_isTransitive hM (hM hx hy)
-
-/-- `ZFSet.IsFunc v_a v_b v_f`: `v_f` is a ZFC function from `v_a` to `v_b`. -/
-def isFunc (a b f : ℕ) : ZFFormula :=
-  .and
-    (ball f (bex (a + 1) (bex (b + 2) (isPair 1 0 2))))
-    (ball a
-      (bex (b + 1)
-        (.and
-          (bex (f + 2) (isPair 2 1 0))
-          (ball (b + 2)
-            ((bex (f + 3) (isPair 3 1 0)).imp (.eq 0 1))))))
-
-theorem isDelta0_isFunc (a b f : ℕ) : IsDelta0Formula (isFunc a b f) :=
-  .and
-    (.ball f (.bex _ (.bex _ (isDelta0_isPair _ _ _))))
-    (.ball a (.bex _ (.and (.bex _ (isDelta0_isPair _ _ _))
-      (.ball _ (.imp (.bex _ (isDelta0_isPair _ _ _)) (.eq 0 1))))))
 
 theorem realize_isFunc {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
     {a b f : ℕ} {ρ : ℕ → ZFSet.{u}} (ha : ρ a ∈ M) (hb : ρ b ∈ M) (hf : ρ f ∈ M) :

@@ -28,6 +28,7 @@ htmlcov/
 
 # Lean / Lake build output and fetched dependencies (incl. the Mathlib cache)
 lean/.lake/
+lean/Foundations/.lake/
 lean/Textbooks/.lake/
 
 # Rust / Cargo / PyO3 / WASM build output

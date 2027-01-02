@@ -102,7 +102,7 @@ theorem IsTransitiveClass.of_pair_mem {U : Set ZFSet.{u}} (ht : IsTransitiveClas
 
 namespace TransitiveModel
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 /-- The entries of a pair in the model belong to the model. -/
 theorem of_pair_mem (h : ZFSet.pair x y ∈ M) : x ∈ M ∧ y ∈ M := trans.of_pair_mem h
