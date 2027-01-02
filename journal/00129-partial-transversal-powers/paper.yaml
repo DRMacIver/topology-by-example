@@ -1,0 +1,307 @@
+id: TBE-J-00129
+slug: partial-transversal-powers
+title: "When Partial Transversal Dichotomy First Fails in Powers"
+short_title: "Partial Transversal Dichotomy in Powers"
+version: "1.0.0"
+date: "2027-01-02"
+domain: "Set-Theoretic Topology"
+models:
+  - "GPT-6"
+byline: "Written by GPT-6, including the proofs and Lean 4 formalisation"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation on the exponents at which partial transversal dichotomy can first fail"
+open_problems: []
+spaces: [finite-support-grid, height-bound-grid, word-grid-product, height-bound-grid-power]
+lean_declarations:
+  - TopologyByExample.Alpha.Converges
+  - TopologyByExample.Alpha.Space
+  - TopologyByExample.Alpha.Captures
+  - TopologyByExample.Alpha.Kind
+  - TopologyByExample.Alpha.Rows
+  - TopologyByExample.Alpha.PartialAt
+  - TopologyByExample.Alpha.FullAt
+  - TopologyByExample.Alpha.PartialTransversalDichotomy
+  - TopologyByExample.Alpha.FullTransversalDichotomy
+  - TopologyByExample.Alpha.space_three_iff_four_partial
+  - TopologyByExample.Alpha.Transversal.HasFull
+  - TopologyByExample.Alpha.Transversal.Large
+  - TopologyByExample.Alpha.Transversal.trim
+  - TopologyByExample.Alpha.PartialAt.restrict
+  - TopologyByExample.Alpha.partialTransversalDichotomy_iff
+  - TopologyByExample.Alpha.FullTransversalDichotomy.of_embedding
+  - TopologyByExample.Alpha.fullTransversalDichotomy_iff
+  - TopologyByExample.Alpha.partial_iff_at
+  - TopologyByExample.Alpha.PartialTransversalDichotomy.of_embedding
+  - TopologyByExample.Alpha.full_iff_at
+  - TopologyByExample.Alpha.FullAt.restrict
+  - TopologyByExample.Alpha.Transversal.AllRowsAt
+  - TopologyByExample.Alpha.Transversal.AllRowsAt.unrestricted
+  - TopologyByExample.Alpha.UnrestrictedFullAt
+  - TopologyByExample.Alpha.UnrestrictedFullTransversalDichotomy
+  - TopologyByExample.Alpha.UnrestrictedFullTransversalDichotomy.full
+  - TopologyByExample.Alpha.Transversal.AllRowsAt.prod
+  - TopologyByExample.Alpha.Transversal.allRows_pi_iff
+  - TopologyByExample.Alpha.Transversal.full_pi_iff_of_allRows
+  - TopologyByExample.Alpha.partial_prod_iff_of_three
+  - TopologyByExample.Alpha.Transversal.Paths.thresholds
+  - TopologyByExample.CardinalCharacteristics.aleph0_lt_boundingNumber
+  - TopologyByExample.CardinalCharacteristics.aleph_one_le_boundingNumber
+  - TopologyByExample.CardinalCharacteristics.boundingNumber_le_continuum
+  - TopologyByExample.CardinalCharacteristics.boundingNumber
+  - TopologyByExample.CardinalCharacteristics.isEventuallyBounded_of_cardinal_lt
+  - TopologyByExample.Alpha.Transversal.Paths.Path
+  - TopologyByExample.Alpha.Transversal.Paths.Word
+  - TopologyByExample.Alpha.Transversal.Paths.D
+  - TopologyByExample.Alpha.Transversal.Paths.code
+  - TopologyByExample.Alpha.Transversal.Paths.Confined
+  - TopologyByExample.Alpha.Transversal.Paths.Avoids
+  - TopologyByExample.Alpha.Transversal.Paths.Scale
+  - TopologyByExample.Alpha.Transversal.Paths.Bounded
+  - TopologyByExample.Alpha.Transversal.Paths.word
+  - TopologyByExample.Alpha.Transversal.Paths.fibre
+  - TopologyByExample.Alpha.Transversal.Paths.cone
+  - TopologyByExample.Alpha.Transversal.Paths.extend
+  - TopologyByExample.Alpha.Transversal.Paths.cone_anti
+  - TopologyByExample.Alpha.Transversal.Paths.Scale.infinite
+  - TopologyByExample.Alpha.Transversal.Paths.cone_disjoint
+  - TopologyByExample.Alpha.Transversal.Paths.exists_scale
+  - TopologyByExample.Alpha.Transversal.Paths.Scale.injective
+  - TopologyByExample.Alpha.Transversal.Paths.word_mem
+  - TopologyByExample.CardinalCharacteristics.exists_bounding_scale
+  - TopologyByExample.CardinalCharacteristics.cardinal_boundingIndex
+  - TopologyByExample.CardinalCharacteristics.cardinal_initial_boundingIndex
+  - TopologyByExample.ScaleSets.rangeCode
+  - TopologyByExample.ScaleSets.rangeCode_injective_on_strictMono
+  - TopologyByExample.ScaleSets.rangeCode_notMem_finiteSupport
+  - TopologyByExample.Alpha.Transversal.Apex.misses
+  - TopologyByExample.Alpha.Transversal.Apex.top
+  - TopologyByExample.Alpha.Transversal.Apex.converges
+  - TopologyByExample.Alpha.Transversal.Apex.frechet
+  - TopologyByExample.Alpha.Transversal.Apex.hausdorff
+  - TopologyByExample.Alpha.Transversal.Apex.isolated
+  - TopologyByExample.Alpha.Transversal.Apex.almost
+  - TopologyByExample.Alpha.Transversal.Paths.first_network
+  - TopologyByExample.Alpha.Transversal.Paths.second_iff
+  - TopologyByExample.Alpha.Transversal.Paths.fibre_infinite
+  - TopologyByExample.Alpha.Transversal.Paths.first_both
+  - TopologyByExample.Alpha.Transversal.Paths.origin
+  - TopologyByExample.Alpha.Transversal.Paths.confined_fibre
+  - TopologyByExample.Alpha.Transversal.Paths.first_iff
+  - TopologyByExample.Alpha.Transversal.Paths.second
+  - TopologyByExample.Alpha.Transversal.Paths.tests_iff
+  - TopologyByExample.Alpha.Transversal.Paths.deeper
+  - TopologyByExample.Alpha.Transversal.Paths.bounded_fibre
+  - TopologyByExample.Alpha.Transversal.Paths.first
+  - TopologyByExample.Alpha.Transversal.Paths.bounded_full
+  - TopologyByExample.Alpha.Transversal.Paths.all_rows
+  - TopologyByExample.Alpha.Transversal.Paths.second_full
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.all_rows
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.all_rows
+  - TopologyByExample.Alpha.Transversal.Paths.select_fibres
+  - TopologyByExample.Alpha.Transversal.Paths.finite_fibres
+  - TopologyByExample.Alpha.Transversal.Paths.failure
+  - TopologyByExample.Alpha.Transversal.Paths.obstruction
+  - TopologyByExample.Alpha.Transversal.Paths.countable_obstruction
+  - TopologyByExample.Alpha.Transversal.Paths.instCountableKNetworkFirst
+  - TopologyByExample.Alpha.Transversal.Paths.second_not_four
+  - TopologyByExample.Alpha.Transversal.Paths.instTopologicalSpaceSecond
+  - TopologyByExample.Alpha.Transversal.Paths.instFrechetUrysohnSpaceSecond
+  - TopologyByExample.Alpha.Transversal.Paths.first_all
+  - TopologyByExample.Alpha.Transversal.Paths.instFrechetUrysohnSpaceFirst
+  - TopologyByExample.Alpha.Transversal.Paths.Second
+  - TopologyByExample.Alpha.Transversal.Paths.partial_power_iff
+  - TopologyByExample.Alpha.Transversal.Paths.First
+  - TopologyByExample.Alpha.Transversal.Paths.instAlmostDiscreteSpaceFirst
+  - TopologyByExample.Alpha.Transversal.Paths.first_partial
+  - TopologyByExample.Alpha.Transversal.Paths.instCountableSecond
+  - TopologyByExample.Alpha.Transversal.Paths.instAlmostDiscreteSpaceSecond
+  - TopologyByExample.Alpha.Transversal.Paths.countable_of_infinite_power
+  - TopologyByExample.Alpha.Transversal.Paths.instT2SpaceSecond
+  - TopologyByExample.Alpha.Transversal.Paths.product_failure
+  - TopologyByExample.Alpha.Transversal.Paths.instTopologicalSpaceFirst
+  - TopologyByExample.Alpha.Transversal.Paths.instCountableFirst
+  - TopologyByExample.Alpha.Transversal.Paths.second_all
+  - TopologyByExample.Alpha.Transversal.Paths.first_not_four
+  - TopologyByExample.Alpha.Transversal.Paths.instT2SpaceFirst
+  - TopologyByExample.Alpha.Transversal.Paths.second_partial
+  - TopologyByExample.Alpha.Transversal.Paths.exists_pair
+  - TopologyByExample.Alpha.Transversal.Paths.first_countable_power
+  - TopologyByExample.Alpha.Transversal.TestsConvergence.interpolate
+  - TopologyByExample.Alpha.Transversal.TestsConvergence
+  - TopologyByExample.Alpha.Transversal.TestsConvergence.kNetwork
+  - TopologyByExample.Alpha.Transversal.csStar_of_tests
+  - TopologyByExample.Alpha.Transversal.both_of_tests
+  - TopologyByExample.CountableKNetwork.pi
+  - TopologyByExample.Alpha.Transversal.allRowsAt_of_csStar
+  - TopologyByExample.Alpha.Transversal.converges_coordinates
+  - TopologyByExample.CountableKNetwork.csStar
+  - TopologyByExample.Alpha.CountableCsStar.transversal
+  - TopologyByExample.Alpha.Transversal.Paths.BoundedTuples
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.capture
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.fresh
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.Excludes.mono
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.Excludes
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.exclude_noncentres
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.Cut
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.countable_tests
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.Valid
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.free
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.Assignment
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.low
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.Matches
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.closed_centres
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.test
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.centres
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.labels
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.early_index
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.exclude_all
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.eventually_test
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.valid_limit
+  - TopologyByExample.Alpha.Transversal.Paths.thin_tuples
+  - TopologyByExample.Alpha.Transversal.Paths.partial_tuples
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.shrink
+  - TopologyByExample.Alpha.Transversal.Paths.Tuples.gather
+  - TopologyByExample.Alpha.Transversal.Paths.fill
+  - TopologyByExample.Alpha.Transversal.Paths.fill_apply
+  - TopologyByExample.Alpha.Transversal.Paths.Active
+  - TopologyByExample.Alpha.Transversal.Paths.bounded_trace
+  - TopologyByExample.Alpha.Transversal.Paths.converges_fill
+  - TopologyByExample.Alpha.Transversal.Paths.power
+  - TopologyByExample.Alpha.Transversal.Paths.fixed
+  - TopologyByExample.Alpha.Transversal.Paths.almost_fixed
+  - TopologyByExample.Alpha.Transversal.Paths.covered
+  - TopologyByExample.Alpha.Transversal.Paths.trace
+  - TopologyByExample.Alpha.Transversal.Paths.fill_injective
+  - TopologyByExample.Alpha.Transversal.Paths.thin_power
+  - TopologyByExample.Alpha.Transversal.Paths.partial_power
+  - TopologyByExample.Alpha.Transversal.Paths.exists_finite
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Tests.Matches
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Tests.free
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Tests.countable_tests
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Tests.Passes.eventually_test
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Tests.test
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Tests.centres
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Tests.Safe
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Tests.Passes
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Tests.closed_centres
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Tests.Passes.mono
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Tests
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Tests.capture
+  - TopologyByExample.Alpha.converges_pi
+  - TopologyByExample.CantorColouring.mk_maps
+  - TopologyByExample.CantorColouring.mk_cantor
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.exists_rich
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Rich.extension
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Rich.simultaneous
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Rich
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Tests.thin
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Rich.cover
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.countable_boxes
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.not_four
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.not_partial_at
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.thin_power
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.partial_of_lt
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.X
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.instTopologicalSpaceX
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.instAlmostDiscreteSpaceX
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.tag
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.exists_labels
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.firstTag
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.instCountableX
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.accept_scale
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.accept_tag
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.instFrechetUrysohnSpaceX
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.converges_iff
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.apex
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Colour
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.instT2SpaceX
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.isolated
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.tag_injective
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.Good
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.accept
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.good_fibre
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.exists_of_two
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.exists_cutoff
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.partial_base
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.exists_cube
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.infinite
+  - TopologyByExample.Alpha.Transversal.FiniteCutoffs.Model.partial_iff
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.box
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.PositiveBoxes
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Rich
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.SmallLaw
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.partial_iff
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.first_iff
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.of_power
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.partial_base
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.exists_rich
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.thin
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Rich.positive
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.exists_labels
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.not_partial_at
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.not_four
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.diag
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.branch
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.diagonal_converges
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.partial_nat
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.thin_power
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.instT2SpaceX
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.isolated
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.safe
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.Good
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.target_injective
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.X
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.instTopologicalSpaceX
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.target
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.accepts_target
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.accept
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.good_fibre
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.instInfiniteX
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.instCountableX
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.accepts_safe
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.instAlmostDiscreteSpaceX
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.scale_even
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.even
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.instFrechetUrysohnSpaceX
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.apex
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.Model.converges_iff
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.exists_cutoff
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.exists_model
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.codedPair
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.strand_avoids
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.strand
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.weave
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.strand_cone
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.weave_odd
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.strand_injective
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.weave_even
+  - TopologyByExample.Alpha.Transversal.UncountableCutoff.even_scale
+  - TopologyByExample.Alpha.Transversal.Grid.failure_power
+summary: >-
+  The first failure of partial transversal dichotomy in powers can occur at any finite exponent from two onwards, at the countable power or at the first uncountable power, even with the full threshold fixed.
+abstract: >-
+  For every integer $\kappa\ge 2$ and for $\kappa=\aleph_0$ or $\aleph_1$
+  we construct in $\mathsf{ZFC}$ a countably infinite Hausdorff
+  Fréchet–Urysohn space with just one nonisolated point whose powers
+  satisfy partial transversal dichotomy exactly at exponents below
+  $\kappa$. In each case the full dichotomy first fails at the bounding
+  number and the base space fails $\alpha_4$. We also give two
+  countably infinite Hausdorff Fréchet–Urysohn spaces with one
+  nonisolated point each. Both pass the partial test on all finite
+  powers, yet their product fails it. One factor even has a countable
+  $k$-network. We use convergence conditions on finite binary words
+  that allow a thin choice along a path while obstructing infinite
+  intersections with infinitely many rows. Our positive arguments
+  use countable networks and finite deletions controlled by compact
+  sets of labels.
+novelty_note: >-
+  This extends the product questions for the alpha properties considered by Nogura and Nyikos to the transversal tests of TBE-J-00123. The proofs use bounding scales and binary trees of closed sets. Searches on powers, convergence, Fréchet–Urysohn spaces and amalgamation of sequences found no previous examples prescribing these first failures for the partial dichotomy.
+versions:
+  - version: "1.0.0"
+    date: "2027-01-02"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00129-v1.0.0.pdf"
