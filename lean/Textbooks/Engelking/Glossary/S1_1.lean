@@ -1,6 +1,37 @@
 module
 
-public import Mathlib
+-- The glossary and chapters share these imports. Specialized results stay with their chapters.
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.lpSpace
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Arsinh
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import Mathlib.MeasureTheory.MeasurableSpace.Card
+public import Mathlib.Order.DirectedInverseSystem
+public import Mathlib.SetTheory.Ordinal.Topology
+public import Mathlib.Topology.Algebra.Module.Cardinality
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import Mathlib.Topology.Compactness.CountablyCompact
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Topology.DerivedSet
+public import Mathlib.Topology.EMetricSpace.Paracompact
+public import Mathlib.Topology.ExtremallyDisconnected
+public import Mathlib.Topology.Homotopy.Basic
+public import Mathlib.Topology.Instances.CantorSet
+public import Mathlib.Topology.Instances.Irrational
+public import Mathlib.Topology.Instances.Shrink
+public import Mathlib.Topology.IsLocalHomeomorph
+public import Mathlib.Topology.Maps.Proper.UniversallyClosed
+public import Mathlib.Topology.MetricSpace.Contracting
+public import Mathlib.Topology.MetricSpace.Ultra.Basic
+public import Mathlib.Topology.Metrizable.Urysohn
+public import Mathlib.Topology.PartitionOfUnity
+public import Mathlib.Topology.TietzeExtension
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 

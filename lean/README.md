@@ -19,37 +19,36 @@ Needs [`elan`](https://github.com/leanprover/elan). The `lean-toolchain` file se
 toolchain, so no global default is needed. From this directory:
 
 ```sh
-lake exe cache get   # download prebuilt Mathlib oleans (~7.5 GB in .lake/)
-lake build
+lake exe cache get
+lake build --no-build Mathlib
+lake build --wfail
 ```
 
-**Never build Mathlib from source.** If `lake build` starts compiling `Mathlib.*` files, stop
-it and run `lake exe cache get` (again). The first `lake update` or `cache get` downloads about
-9,000 files and takes a couple of minutes on a good connection.
+**Never build Mathlib from source.** If the second command fails, restore the
+prebuilt artifacts before continuing.
 
-## Pinned Mathlib
+## Local Mathlib
 
-`lakefile.toml` pins Mathlib to commit `d747d5237e0ed5c590edf2e8a9bf17702373c0a4`
-(master, 2026-11-29). The toolchain is `leanprover/lean4:v4.37.0-rc1`, the one in Mathlib's
-`lean-toolchain` at that commit.
+Both Lake packages use [the same vendored subset](vendor/README.md). Its
+[snapshot](vendor/mathlib/snapshot.json) records the original commit,
+`d747d5237e0ed5c590edf2e8a9bf17702373c0a4`. The toolchain remains
+`leanprover/lean4:v4.37.0-rc1`. No Mathlib checkout is needed for a build.
+The cache client retrieves the precompiled artifacts for those exact sources.
+Lake still fetches the other pinned dependencies.
 
-To bump:
-
-1. Change `rev` in `lakefile.toml` to the new Mathlib commit or release tag.
-2. Copy Mathlib's `lean-toolchain` at that revision into ours. They must match exactly.
-3. Run `lake update mathlib`. This rewrites `lake-manifest.json` and fetches the cache.
-4. Update `data/crosswalks/steen-seebach--mathlib/snapshot.yaml` to match, run
-   `lake build --wfail` and then, from the repository root,
-   `uv run python -m topology_by_example.catalogue crosswalk`.
-
-Commit `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` and the crosswalk together.
+Use specific module imports. From the repository root,
+`uv run python tools/vendor_mathlib.py check` checks the selection and both
+manifests. Follow the [vendor guide](vendor/README.md) to add or prune
+modules. Keep the revision fixed and avoid `lake update`.
 
 ## Standard
 
 The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
-- Mathlib's definition is canonical wherever one exists. New definitions follow Mathlib's style
-  and its naming, documentation and file-header conventions.
+- Use the existing ambient definitions for the catalogue. For forcing, use model-relative
+  definitions and prove their equivalence in the full universe. Keep the bridge separate
+  so that proofs about a model can use its own witnesses. Follow Mathlib's style,
+  naming, documentation and file-header conventions.
 - Every file has the copyright header, a `module` line with `public import`s, and a module
   docstring (see `TopologyByExample/Sanity.lean`). The library root `TopologyByExample.lean`
   is an import list only and, like `Mathlib.lean`, has no header.

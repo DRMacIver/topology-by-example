@@ -37,9 +37,8 @@ uv run python -m topology_by_example.catalogue crosswalk
 Edit the YAML and rerun the check. The Python tests validate the input schema.
 
 `Counterexamples/` has no prebuilt Mathlib cache, so its declarations are not
-compiled. The same test file checks them textually against the Mathlib sources
-`lake` fetched into `lean/.lake/packages/mathlib`, and skips that check when the
-checkout is absent.
+compiled. The same test file checks them textually against the sources in
+`lean/vendor/mathlib`.
 
 ## What the check does not cover
 

@@ -39,7 +39,7 @@ uv sync</code></pre>
 lake exe cache get
 lake build TopologyByExample.OpenProblems   # or `lake build --wfail` for the full library
 cd ..</code></pre>
-      <p>Mathlib is pinned in <code>lean/lake-manifest.json</code>. Always run <code>lake exe cache get</code> so your agent compiles proofs in seconds instead of hours.</p>
+      <p>The project ships the Mathlib sources it uses in <code>lean/vendor/mathlib</code>. The revision is recorded in <code>snapshot.json</code> there. Always run <code>lake exe cache get</code> so your agent compiles proofs in seconds instead of hours.</p>
     </li>
     <li><strong>Choose a target track:</strong>
       <ul>

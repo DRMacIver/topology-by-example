@@ -36,6 +36,16 @@ def _load_shards_module():
     return mod
 
 
+def test_module_discovery_skips_separate_packages_and_their_caches(tmp_path):
+    (tmp_path / "lakefile.toml").write_text('[[lean_lib]]\nname = "TopologyByExample"\n')
+    for path in ["TopologyByExample.lean", "vendor/mathlib/Mathlib/One.lean", "Textbooks/Book.lean",
+                 "vendor/mathlib/.lake/config/Fake.lean", "TopologyByExample/Wip/Ignore.lean"]:
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / path).touch()
+    modules, _ = _load_shards_module()._discover_modules(tmp_path)
+    assert set(modules) == {"TopologyByExample"}
+
+
 @functools.cache
 def _live_plan_17_workers() -> dict:
     return _load_shards_module().compute_plan(REPO_ROOT / "lean", workers=17, max_waves=9)

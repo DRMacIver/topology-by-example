@@ -10,7 +10,11 @@ starting point for an author. Builds and checks always use the edited source.
 
 The Lean 4 project is in `lean/` (library `TopologyByExample`; see `lean/README.md`). It pins
 Mathlib to commit `d747d5237e0ed5c590edf2e8a9bf17702373c0a4` (2026-11-29) with toolchain
-`leanprover/lean4:v4.37.0-rc1`. Build from `lean/` with `lake exe cache get`, then `lake build`.
+`leanprover/lean4:v4.37.0-rc1`. Mathlib is a [vendored path package](../../lean/vendor/README.md).
+Build from `lean/` with `lake exe cache get`, `lake build --no-build Mathlib`, then `lake build --wfail`.
+Keep upstream mathematical files byte-identical. Add project definitions and bridges in
+`TopologyByExample`. Check the import closure with `uv run python tools/vendor_mathlib.py check`
+from the repository root when imports change.
 **Never build Mathlib from source**: always use the prebuilt cache. Lean code follows Mathlib's
 style and naming conventions, and its standard linter set is enabled. The build must pass with no errors
 and no warnings: check with `lake build --wfail`. `lake build` applies the syntax linters (line
@@ -62,7 +66,7 @@ never ran, as for the bounds-snapshot commits), the job restores the newest othe
 modules and runs an incremental `lake build --wfail` before the proofs, without linting; `decide-cold`
 applies as below, and a base that is too far ahead of the cache gets a full cold run. Theory discovery
 is not run in CI. Otherwise the job's steps are skipped and the required check still passes. On the warm
-path, a pull request mounts the SquashFS + OverlayFS dependency cache (`lean-sqfs-v6`, ~15–25s) and
+path, a pull request mounts the SquashFS + OverlayFS dependency cache (`lean-sqfs-v7`, ~15–25s) and
 immediately restores main's cached build of the base commit if present, or failing that the newest
 matching cache on main, without waiting for an in-flight main run.
 
@@ -102,7 +106,8 @@ reach the lint driver. Never clear a shared cache during worker builds.
 **Warm builds in a new worktree (`tools/lean_cache.py`).** Each git worktree has its own
 `lean/.lake`, so a new one starts cold. `uv run tools/lean_cache.py seed` fills a worktree that
 has no `lean/.lake` with a copy of the `lean/.lake` of the closest other checkout: one with
-byte-identical `lean-toolchain` and `lake-manifest.json`, ranked by how many of our sources
+byte-identical `lean-toolchain`, `lake-manifest.json` and `vendor/mathlib/snapshot.json`.
+It also copies `lean/vendor/mathlib/.lake` if absent. Donors are ranked by how many of our sources
 under `lean/` differ there or were never built there (it prints the choice and the runners-up;
 `--from PATH` picks one, `--dry-run` only shows it). It then runs `lake exe cache get`, normally
 a no-op. Lake checks content hashes, not paths or times, so the copy is accepted where it lands
@@ -263,14 +268,14 @@ to avoid accidentally regressing either number.
    commit has no cached build, `lean-plan` compares `HEAD` against the commit of `main`'s newest
    matching build cache (`lean-build-v1-...`).
 2. **Warm incremental path (`cold=false`).**
-   A single runner mounts the read-only SquashFS + OverlayFS dependency cache (`lean-sqfs-v6` via
+   A single runner mounts the read-only SquashFS + OverlayFS dependency cache (`lean-sqfs-v7` via
    `.github/actions/restore-lean-deps/`, ~15–25s instead of ~86s tar unpack, prebuilt with
    `lake build --no-build Mathlib` and `batteries/runLinter`), restores `main`'s newest
    `lean/.lake/build` immediately (without waiting on an in-flight `main` run), runs incremental
    `lake build --wfail`, verifies claims/awards, and lints only changed modules.
 3. **Cold sharded path (`cold=true`).**
    Triggered by weekly Monday `schedule`, manual `clean=true`, a build-cache miss (toolchain,
-   manifest, or lakefile change), or a high-cost diff relative to the restored cache (`tools/lean_ci_shards.py decide-cold`:
+   manifest, Mathlib snapshot, or lakefile change), or a high-cost diff relative to the restored cache (`tools/lean_ci_shards.py decide-cold`:
    `>= 80` changed `.lean` files, `>= 250` transitively impacted downstream modules from public-interface
    edits, or `>= 420s` estimated single-runner wall time — while keeping purely indented `theorem`/`lemma`
    proof-body edits on the fast warm path):

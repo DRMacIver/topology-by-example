@@ -1,0 +1,2 @@
+# Preserve the exact upstream source on every platform.
+mathlib/** text eol=lf linguist-vendored

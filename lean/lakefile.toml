@@ -19,13 +19,11 @@ relaxedAutoImplicit = false
 maxSynthPendingDepth = 3
 weak.linter.mathlibStandardSet = true
 
-# Pinned to an exact Mathlib commit. To bump: change `rev`, copy Mathlib's
-# `lean-toolchain` at that commit into ours, then `lake update mathlib` and
-# `lake exe cache get`. See README.md.
+# The project and the separate textbook package share one local Mathlib subset.
+# See vendor/README.md for source selection, verification and cache setup.
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "d747d5237e0ed5c590edf2e8a9bf17702373c0a4"
+path = "vendor/mathlib"
 
 [[lean_exe]]
 name = "lintGuard"
@@ -86,7 +84,7 @@ srcDir = "Farhangi"
 globs = ["Glasner.+", "Katznelson.+", "NilBohr.+"]
 leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, weak.linter.mathlibStandardSet = false }
 
-# The parameter-plane libraries are built from source, with Mathlib pinned above.
+# The parameter-plane libraries are built from source, using the same local Mathlib sources.
 # Only the modules used by the catalogue and their dependencies are required.
 [[lean_lib]]
 name = "TauCetiPlane"

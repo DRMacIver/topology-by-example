@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import Engelking.Glossary.S4_2
 
 @[expose] public section
