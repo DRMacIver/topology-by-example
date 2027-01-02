@@ -31,7 +31,7 @@ open Choice Timing
 
 /-- On an Fσ topology the Fσδ timing rule can already give a different
 answer from every Fσ rule and every well-founded iteration of them. -/
-theorem Tree.separation (e : ℕ ≃ List ℕ) :
+theorem Tree.iterated_separation (e : ℕ ≃ List ℕ) :
     let x : Tree.Point := (∅ : Finset ℕ)
     (∀ J, Iterated J → Static x (· ∉ J)) ∧ ¬ Static x (· ∉ nwd e) := by
   intro x
@@ -45,7 +45,7 @@ theorem Tree.separation (e : ℕ ≃ List ℕ) :
 P⁺ rules containing Fin. -/
 theorem Timing.nwd_not_below (e : ℕ ≃ List ℕ) {J : Set (Set ℕ)}
     (hj : Law J) (hi : Iterated J) : ¬ Below (nwd e) J := by
-  obtain ⟨h, hn⟩ := Tree.separation e
+  obtain ⟨h, hn⟩ := Tree.iterated_separation e
   exact fun hle ↦ hn (static_of_below (law_nwd e) hj hle (h J hi))
 
 /-- No finite Fubini power of Fin is high enough in the Katětov order. -/
