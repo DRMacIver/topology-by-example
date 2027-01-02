@@ -29,10 +29,10 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-/-- The theory of ZF in the forcing library, including both schemas. -/
+/-- The first-order theory of ZF with Separation and functional Replacement. -/
 def zfTheory : ZFFormula → Prop := AxiomSystem.zf.theory
 
-/-- The original first-order theory ZFC used by TBE certificates.
+/-- The first-order theory ZFC used by TBE certificates, with the original Choice sentence.
 For a background to weaken one axiom at a time, use `AxiomSystem.zfc`.
 `AxiomSystem.zfc_equivalence` replays proofs in both directions. -/
 def zfcTheory : ZFFormula → Prop := AxiomSystem.legacyZFC.theory
@@ -185,26 +185,31 @@ theorem satisfies_zfTheory {M : Set ZFSet.{u}} [TransitiveZF M] :
       refine and_congr_right fun _ => realize_congr fun i _ => ?_
       cases i <;> rfl
     · obtain ⟨φ, n, _, rfl⟩ := hψ
-      unfold Satisfies zfcCollection
+      unfold Satisfies functionalReplacement
       refine realize_allN_of_forall n _ _ (fun _ => h0M) fun σ hσ => ?_
       rw [realize_all]
       intro a haM
       rw [realize_imp, realize_ball_of_transitive hTrans haM, realize_ex]
       intro hprem
-      have hex : ∀ x ∈ a, ∃ y ∈ M, Realize M φ (envCons x (envCons y σ)) := by
+      have hfun : ∀ x ∈ a, ∃! y, y ∈ M ∧ Realize M φ (envCons x (envCons y σ)) := by
         intro x hx
-        obtain ⟨y, hyM, hxy⟩ := hprem x hx
+        obtain ⟨y, hyM, hxy, hu⟩ := hprem x hx
         rw [realize_reindex] at hxy
-        exact ⟨y, hyM, (realize_congr fun i _ => by rcases i with _ | _ | i <;> rfl).mp hxy⟩
-      obtain ⟨b, hbM, hb⟩ := TransitiveModel.collection φ σ hσ a haM hex
+        refine ⟨y, ⟨hyM, (realize_congr fun i _ => by rcases i with _ | _ | i <;> rfl).mp hxy⟩, ?_⟩
+        rintro z ⟨hz, hxz⟩
+        rw [realize_all] at hu
+        specialize hu z hz
+        rw [realize_imp, realize_reindex] at hu
+        exact hu ((realize_congr fun i _ => by rcases i with _ | _ | i <;> rfl).mpr hxz)
+      obtain ⟨b, hbM, hb⟩ := TransitiveModel.replacement hσ haM hfun
       refine ⟨b, hbM, ?_⟩
-      rw [realize_ball_of_transitive hTrans (by simpa using haM)]
-      intro x hx
-      rw [realize_bex_of_transitive hTrans (by simpa using hbM)]
-      obtain ⟨y, hyb, hxy⟩ := hb x hx
-      refine ⟨y, hyb, ?_⟩
+      rw [realize_all]
+      intro y hyM
+      rw [realize_iff, realize_mem, realize_bex_of_transitive hTrans (by simpa using haM)]
+      refine (hb y).trans ((and_iff_right hyM).trans ?_)
+      refine exists_congr fun x => and_congr_right fun _ => ?_
       rw [realize_reindex]
-      exact (realize_congr fun i _ => by rcases i with _ | _ | i <;> rfl).mpr hxy
+      exact realize_congr fun i _ => by rcases i with _ | _ | i <;> rfl
   · exact False.elim h
 
 /-- Every transitive model of ZFC satisfies the corresponding first-order theory. -/

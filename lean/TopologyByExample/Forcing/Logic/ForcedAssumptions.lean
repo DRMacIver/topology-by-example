@@ -47,7 +47,7 @@ theorem ForcesTheory.named {T : AxiomSystem} {L : List SetAxiom}
     S.ForcesTheory p (AxiomSystem.named L).theory :=
   h.implies (AxiomSystem.extends_named hs).implies
 
-/-- A proof using e.g. functional Replacement or inductive Infinity
+/-- A proof using e.g. Collection or inductive Infinity
 can be used with TBE's presentation of ZF as well. -/
 theorem ForcesTheory.from_zf {L : List SetAxiom}
     (h : S.ForcesTheory p AxiomSystem.zf.theory)
