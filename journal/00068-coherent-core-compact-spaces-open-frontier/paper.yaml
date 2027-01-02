@@ -92,7 +92,7 @@ abstract: >-
   results confine any coherent, core-compact, non-locally-compact $d$-space
   to uncountable spaces without first countability, and left twenty-one problems
   in non-Hausdorff domain theory, eleven of them about coherent core-compact
-  spaces. All twenty-one have since been settled. In particular, there is a
+  spaces that are not locally compact. All twenty-one have since been settled. In particular, there is a
   coherent core-compact $T_1$ space that is not locally compact (TBE-OP-6162),
   whereas every coherent core-compact Scott space of a directed complete partial
   order is locally compact and sober.
