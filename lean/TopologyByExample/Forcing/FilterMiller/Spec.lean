@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FilterMiller.Poset
+public import TopologyByExample.Forcing.Iteration.CS.Aleph2CC
 public import TopologyByExample.Forcing.Iteration.Iterand.Described
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 

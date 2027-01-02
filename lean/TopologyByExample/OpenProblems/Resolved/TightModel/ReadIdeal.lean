@@ -45,7 +45,7 @@ theorem pool_mem : pool V ∈ V := cntSubsetsIn_mem aleph1In_mem
 
 /-- The codes can be indexed by the countable ordinals under CH. -/
 theorem index (h : CHIn V) : HasInjectionIn V (pool V) (aleph1In V) :=
-  Small.countable_subsets (hasInjectionIn_refl aleph1In_mem) aleph1In_mem h
+  smallIn_countable_subsets (hasInjectionIn_refl aleph1In_mem) aleph1In_mem h
 
 /-- A pair of names for the domain and the ideal. The ordinal labels
 are closed under passing to a stronger condition. -/

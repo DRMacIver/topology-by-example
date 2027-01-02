@@ -33,7 +33,7 @@ open CaptureTraces TreePoset ForcingPoset
 
 theorem uniform_traceCCC : Uniform.{u} fun V _ ρ ↦ TraceCCC V (ρ 0) := by
   unfold TraceCCC
-  uform_auto [FormulaMeta.u_isCountableIn]
+  uform_auto [TreePoset.uniform_countable]
 
 /-- All extensions by the sets in `A` preserve the trace chain condition. -/
 def Keeps (V : Set ZFSet.{u}) (A o X : ZFSet.{u}) :=

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Frame.Vertices.Tuple
 public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
+public import TopologyByExample.Forcing.Combinatorics.DiamondCH
 public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.Sacks.Poset
 

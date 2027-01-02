@@ -34,7 +34,7 @@ namespace Hechler
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {R O e : ZFSet.{u}}
 
 theorem open_iff {Neg t j : ZFSet.{u}} : Open N O e Neg t j ↔
-    j ∈ ZFSet.omega.{u} ∧ ∀ ξ ∈ O, ∀ φ ∈ funsIn N FS.{u} ZFSet.omega.{u},
+    j ∈ ZFSet.omega.{u} ∧ ∀ ξ ∈ O, ∀ φ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u},
       ZFSet.pair ξ (ZFSet.pair t φ) ∈ e → ZFSet.pair j ξ ∉ Neg := Iff.rfl
 
 /-- The number `j` is not excluded at an immediate successor of `t` with last value at least `m`,
@@ -51,9 +51,9 @@ theorem exists_mem_of_meets (h : IsCopy N R O e) (hO : O ∈ N) (he : e ∈ N) {
     (hnp : ∀ j ξ, ZFSet.pair j ξ ∈ Neg → ZFSet.pair j ξ ∉ Pos) (hRO : R ⊆ ZFSet.prod O O)
     {ξ₀ : ZFSet.{u}} (hex : ∀ ξ, ZFSet.pair ξ ξ₀ ∈ R → ∀ m ∈ ZFSet.omega.{u},
       ∃ η, ZFSet.pair η ξ ∈ R ∧ ∃ j ∈ ZFSet.omega.{u}, m ∈ j ∧ ZFSet.pair j η ∈ Pos)
-    {a : ZFSet.{u}} (haV : ∀ t ∈ FS.{u}, Often (Open N O e Neg t) →
+    {a : ZFSet.{u}} (haV : ∀ t ∈ natSeqs.{u}, Often (Open N O e Neg t) →
       Often fun j ↦ j ∈ a ∧ Open N O e Neg t j)
-    (haW : ∀ t ∈ FS.{u}, ∀ m ∈ ZFSet.omega.{u}, Often (GapFrom N O e Neg t m) →
+    (haW : ∀ t ∈ natSeqs.{u}, ∀ m ∈ ZFSet.omega.{u}, Often (GapFrom N O e Neg t m) →
       Often fun j ↦ j ∈ a ∧ GapFrom N O e Neg t m j)
     {ξ₁ : ZFSet.{u}} (hξ₁ : ZFSet.pair ξ₁ ξ₀ ∈ R) {m : ZFSet.{u}} (hm : m ∈ ZFSet.omega.{u}) :
     ∃ j ∈ a, m ∈ j ∧ ZFSet.pair j ξ₁ ∉ Neg := by
@@ -61,26 +61,26 @@ theorem exists_mem_of_meets (h : IsCopy N R O e) (hO : O ∈ N) (he : e ∈ N) {
   push Not at hcon
   have hle {ξ η : ZFSet.{u}} (h : ZFSet.pair ξ η ∈ R) := ZFSet.pair_mem_prod.mp (hRO h)
   obtain ⟨s, hs, φ, hφ, hc₁⟩ := h.total ξ₁ (hle hξ₁).1
-  have hsn {t k : ZFSet.{u}} (ht : t ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u}) :=
+  have hsn {t k : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) (hk : k ∈ ZFSet.omega.{u}) :=
     snoc_mem_finSeqs ht hk
-  have hval {ψ t : ZFSet.{u}} (hψ : ψ ∈ funsIn N FS.{u} ZFSet.omega.{u}) (ht : t ∈ FS.{u}) :
+  have hval {ψ t : ZFSet.{u}} (hψ : ψ ∈ funsIn N natSeqs ZFSet.omega.{u}) (ht : t ∈ natSeqs) :
       apply ψ t ∈ ZFSet.omega.{u} :=
-    apply_mem_codomain ((mem_funsIn FS_mem omega_mem).mp hψ).2 ht
+    apply_mem_codomain ((mem_funsIn natSeqs_mem omega_mem).mp hψ).2 ht
   -- numbers open at a sequence allowed by `φ` avoid `a` from `m` on
-  have hA {t j : ZFSet.{u}} (ht : t ∈ FS.{u}) (hal : HLe t φ s φ)
+  have hA {t j : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) (hal : HLe t φ s φ)
       (hj : Open N O e Neg t j) (hja : j ∈ a) (hmj : m ∈ j) : False := by
     obtain ⟨η, hη, hc⟩ := h.surj t ht φ hφ
     have hηξ := (h.le_iff η hη ξ₁ (hle hξ₁).1 t ht s hs φ hφ φ hφ hc hc₁).mpr hal
     exact hj.2 η hη φ hφ hc (hnm _ _ _ (hcon j hja hmj) hηξ)
-  have hAo {t : ZFSet.{u}} (ht : t ∈ FS.{u}) (hal : HLe t φ s φ) :
+  have hAo {t : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) (hal : HLe t φ s φ) :
       ¬ Often (Open N O e Neg t) := fun ho ↦ by
     obtain ⟨j, -, hmj, hja, hj⟩ := haV t ht ho m hm
     exact hA ht hal hj hja hmj
   -- a number open at infinitely many immediate successors is open
-  have hB {t j : ZFSet.{u}} (ht : t ∈ FS.{u}) (hj : j ∈ ZFSet.omega.{u})
+  have hB {t j : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) (hj : j ∈ ZFSet.omega.{u})
       (ho : ¬ Open N O e Neg t j) :
       ∃ b ∈ ZFSet.omega.{u}, ∀ k ∈ ZFSet.omega.{u}, b ⊆ k → ¬ Open N O e Neg (snoc t k) j := by
-    have : ∃ ξ ∈ O, ∃ ψ ∈ funsIn N FS.{u} ZFSet.omega.{u},
+    have : ∃ ξ ∈ O, ∃ ψ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u},
         ZFSet.pair ξ (ZFSet.pair t ψ) ∈ e ∧ ZFSet.pair j ξ ∈ Neg := by
       by_contra hno
       push Not at hno
@@ -90,7 +90,7 @@ theorem exists_mem_of_meets (h : IsCopy N R O e) (hO : O ∈ N) (he : e ∈ N) {
     obtain ⟨η, hη, hc'⟩ := h.surj _ (hsn ht hk) ψ hψ
     exact ho'.2 η hη ψ hψ hc' (hnm _ _ _ hjξ ((h.le_iff η hη ξ hξ _ (hsn ht hk) t ht ψ hψ ψ hψ
       hc' hc).mpr (.step ht hk hψk)))
-  have hG {t : ZFSet.{u}} (ht : t ∈ FS.{u}) (hal : HLe t φ s φ) :
+  have hG {t : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) (hal : HLe t φ s φ) :
       ∃ b ∈ ZFSet.omega.{u}, Good N O e Neg t b := by
     have hfin : ¬ Often (GapFrom N O e Neg t (apply φ t)) := fun ho ↦ by
       obtain ⟨j, hj, hmj, hja, k, hk, hkφ, h1, h2⟩ := haW t ht _ (hval hφ ht) ho m hm
@@ -103,13 +103,13 @@ theorem exists_mem_of_meets (h : IsCopy N R O e) (hO : O ∈ N) (he : e ∈ N) {
         · exact ⟨∅, ZFSet.omega_zero, fun h ↦ (h ho).elim⟩
         · obtain ⟨b, hb, h⟩ := hB ht (isOrdinal_omega.isTransitive _ hc hj) ho
           exact ⟨b, hb, fun _ ↦ h⟩
-    refine ⟨_, omega_union (hval hφ ht) hb, fun k hk hbk j hj ↦ ?_⟩
+    refine ⟨_, union_mem_omega (hval hφ ht) hb, fun k hk hbk j hj ↦ ?_⟩
     exact hbb j (hcb j hj.1.1 ⟨k, hk, fun _ h ↦ hbk (ZFSet.mem_union.mpr (.inl h)), hj.1, hj.2⟩)
       hj.2 k hk (fun _ h ↦ hbk (ZFSet.mem_union.mpr (.inr h))) hj.1
   obtain ⟨ψ, hψ, hψg⟩ := exists_bound hO he hn hφ
   have hal' {t : ZFSet.{u}} (hal : HLe t ψ s ψ) : HLe t φ s φ :=
     ⟨hal.1, fun _ _ _ h ↦ h, fun u hu k hk h1 h2 ↦ (hψg u hu).1.trans (hal.2.2 u hu k hk h1 h2)⟩
-  have hD {t : ZFSet.{u}} (ht : t ∈ FS.{u}) :
+  have hD {t : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) :
       HLe t ψ s ψ → ∀ j, Open N O e Neg t j → Open N O e Neg s j := by
     generalize hd : dom t = d
     induction d using ZFSet.inductionOn generalizing t with

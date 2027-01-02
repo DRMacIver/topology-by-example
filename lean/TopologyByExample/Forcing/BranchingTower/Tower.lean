@@ -104,7 +104,7 @@ private theorem exists_cone {W : ZFSet.{u}} (hW : IsCones V g W) (X : ZFSet.{u})
     · by_cases hiX : i ∈ X
       · exact ⟨_, hsi.mpr ⟨hi, zfNat_one_mem_two, by simp [hiX]⟩, fun b hb ↦ (hsi.mp hb).2.2.mpr
         hiX⟩
-      · refine ⟨∅, hsi.mpr ⟨hi, empty_mem_zfNat_two, by simp [hiX, h10.symm]⟩, fun b hb ↦ ?_⟩
+      · refine ⟨∅, hsi.mpr ⟨hi, zero_mem_two, by simp [hiX, h10.symm]⟩, fun b hb ↦ ?_⟩
         obtain ⟨-, hb, h⟩ := hsi.mp hb
         exact (mem_zfNat_two_iff.mp hb).resolve_right fun h' ↦ hiX (h.mp h')
   obtain ⟨c, hc, hcs⟩ := hg.2 s hs
@@ -115,7 +115,7 @@ private theorem exists_cone {W : ZFSet.{u}} (hW : IsCones V g W) (X : ZFSet.{u})
     by_cases hiX : i ∈ X
     · exact ⟨_, zfNat_one_mem_two, hst (hsi.mpr ⟨hi, zfNat_one_mem_two, by simp [hiX]⟩), by simp
     [hiX]⟩
-    · exact ⟨∅, empty_mem_zfNat_two, hst (hsi.mpr ⟨hi, empty_mem_zfNat_two, by simp [hiX,
+    · exact ⟨∅, zero_mem_two, hst (hsi.mpr ⟨hi, zero_mem_two, by simp [hiX,
     h10.symm]⟩),
         by simp [hiX, h10.symm]⟩
   · rintro ⟨t, ht, hkt, h⟩
@@ -179,7 +179,7 @@ theorem exists_isCones : ∃ g, ∃ W ∈ V, IsCones V g W ∧ InfiniteRows W :=
       · obtain ⟨b, hb, hu⟩ := hn.2 i hin
         exact ⟨b, hti.mpr ⟨hi, (ZFSet.pair_mem_prod.mp (hn.1 hb)).2, .inl hb⟩, fun b' hb' ↦
           (hti.mp hb').2.2.elim (hu b') fun h ↦ (h.1 hin).elim⟩
-      · exact ⟨∅, hti.mpr ⟨hi, empty_mem_zfNat_two, .inr ⟨hin, rfl⟩⟩, fun b' hb' ↦
+      · exact ⟨∅, hti.mpr ⟨hi, zero_mem_two, .inr ⟨hin, rfl⟩⟩, fun b' hb' ↦
           (hti.mp hb').2.2.elim (fun h ↦ (hin (ZFSet.pair_mem_prod.mp (hn.1 h)).1).elim)
             fun h ↦ h.2⟩
   have ht : t ∈ rndBinSeqs.{u} := mem_finSeqs.mpr ⟨_, zfNat_mem_omega L, htf⟩

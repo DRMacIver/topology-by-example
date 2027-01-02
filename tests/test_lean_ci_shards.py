@@ -1162,7 +1162,7 @@ def test_plan_scans_full_root_imports_past_8kb():
         "TopologyByExample.Slices.FiniteT0.BundlePart06",
         "TopologyByExample.Slices.FiniteT0.BundlePart07",
         "TopologyByExample.Slices.FiniteT0.Witnesses",
-        "TopologyByExample.Forcing.Examples.RandomAndLargeMA",
+        "TopologyByExample.Forcing.Random.AndLargeMA",
     ):
         assert mod in all_owned, f"{mod} missed by import scanner"
         assert mod not in plan["merge"]["modules"], f"{mod} should be built by a wave worker"

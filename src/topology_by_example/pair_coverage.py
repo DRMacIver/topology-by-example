@@ -319,6 +319,27 @@ def _separable_dowker(entries):
     return {}
 
 
+def _quasi_polish_products(content, variables, entries):
+    """The specific negative model for Michael's problem works for all Lindelöf partners.
+
+    The problem statement alone only tests regular T₁ spaces. In this model
+    TbeOp0006.compact_alternatives_of_univ and TbeOp0006.product_lindelof give
+    the unrestricted right side of all_productivelyLindelof_iff_products.
+    Keep this clause local to that consistency result.
+    """
+    key = 'TBE-OP-0006'
+    entry = entries.get(key)
+    theorem = content.theorems.get('quasi-polish-productively-lindelof')
+    prefix = 'TopologyByExample.OpenProblems.Resolved.TbeOp0006.'
+    if (entry and entry.lean_name == 'TopologyByExample.OpenProblems.SetTheoreticFlagship.MichaelLindelofProductProblem'
+            and theorem and theorem.status == 'lean' and not theorem.axioms
+            and theorem.lean == 'TopologyByExample.QuasiPolishSpace.all_productivelyLindelof_iff_products'
+            and any(a.side == 'consistent_not' and a.lean_declaration == prefix + 'disproved'
+                    and a.forcing_declaration == prefix + 'consistent' for a in entry.awards)):
+        return {key: [-variables['quasi-polish'], variables['productively-lindelof']]}
+    return {}
+
+
 def catalogue_evidence(content, variables, profiles, rules):
     """Separate existence statements and models, merging only facts on the same named space."""
     import json
@@ -333,7 +354,7 @@ def catalogue_evidence(content, variables, profiles, rules):
     root = REPO_ROOT / 'lean/TopologyByExample/OpenProblems'
     legacy = _signed_solutions({k: entries[k] for k in rows.keys() | cells.keys()},
                                root / 'Solutions', root / 'Resolved')
-    possible, excluded = {}, {}
+    possible, excluded = {}, _quasi_polish_products(content, variables, entries)
     for key in sorted(rows.keys() | cells.keys()):
         entry = entries[key]
         sides = set(entry.known_sides) | set(entry.survivor_sides)
@@ -570,6 +591,11 @@ def _consistency(answers, theory, profiles, possible, excluded):
 # declaration paired with the properties it proves for ONE existential witness.
 _LARGE_SPACES = {
     'discrete': ('BelowMeasurable.exists_discrete_iff', ('discrete',)),
+    'quasi-metrizable': ('BelowMeasurable.exists_quasiMetrizable_iff', ('quasi-metrizable',)),
+    'completely-quasi-metrizable': ('BelowMeasurable.exists_completelyQuasiMetrizable_iff',
+                                    ('completely-quasi-metrizable',)),
+    'convergently-strongly-choquet': ('BelowMeasurable.exists_convergentlyStronglyChoquet_iff',
+                                      ('convergently-strongly-choquet',)),
     'indiscrete': ('BelowMeasurable.exists_indiscrete_iff', ('indiscrete',)),
     'rigid': ('BelowMeasurable.exists_rigid', ('rigid',)),
     'ordinal': ('BelowMeasurable.exists_ordinal', ('ordinal-space', 'compact')),

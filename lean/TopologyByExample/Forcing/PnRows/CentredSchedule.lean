@@ -44,7 +44,7 @@ theorem followable_centred : (centredRule M).Followable := by
   have hΨ : PureFormula Ψ := .bex_pair 3 (.bex_pair 0 ((orderForm_def 6 4 1 0).and
     ((orderForm_def 6 5 1 0).imp (PureDelta0.eq 4 5).toPureFormula)))
   have he (T : Set ZFSet.{u}) (R S : ZFSet.{u}) :
-      Ψ T (Avoid.env R S (aleph1In M.carrier) (params M ∅)) ↔
+      Ψ T (env4 R S (aleph1In M.carrier) (params M ∅)) ↔
         IsCentredOrder T (aleph1In M.carrier) R ∧
           (IsCentredOrder T (aleph1In M.carrier) S → R = S) := by
     constructor

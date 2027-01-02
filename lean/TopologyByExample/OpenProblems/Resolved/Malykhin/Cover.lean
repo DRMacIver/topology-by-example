@@ -39,7 +39,7 @@ include g
 variable {L W η : ZFSet.{u}}
 
 theorem decide_in_row (hm : Marks R O (assignments V I) e Y p W)
-    (hl : ∀ s ∈ FS, Positive I fun a ↦ ∃ b ∈ ZFSet.omega, m ∈ b ∧
+    (hl : ∀ s ∈ natSeqs, Positive I fun a ↦ ∃ b ∈ ZFSet.omega, m ∈ b ∧
       ZFSet.pair η b ∈ L ∧ Sprout W s a b)
     (hq : q ∈ O) (hqp : ZFSet.pair q p ∈ R) :
     ∃ r ∈ O, ZFSet.pair r q ∈ R ∧

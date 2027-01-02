@@ -75,11 +75,11 @@ theorem Works.mono (hw : Works N e h S F) (hST : S ⊆ T) : Works N e h T F := f
 theorem cell_mem (hO : O ∈ N) (hB : B ∈ N) (hr : r ∈ N) (hU : U ∈ N) (hk : k ∈ N) (hα : α ∈ N) :
     cell O B r U k α ∈ N := by
   unfold cell
-  exact sep_mem_of_definable (by tvdef) hO
+  exact sep_mem_of_definable (by zfdef) hO
 
 theorem supp_mem (hO : O ∈ N) (hB : B ∈ N) (hr : r ∈ N) : supp O B r ∈ N := by
   unfold supp
-  exact sep_mem_of_definable (by tvdef) hO
+  exact sep_mem_of_definable (by zfdef) hO
 
 /-- The uniform covering property implies the covering property. -/
 theorem StrongIn.stationaryCoveringIn (hc : StrongIn M N e h) (hN : M ⊆ N)
@@ -122,7 +122,7 @@ theorem definable_uniform {f : ZFSet.{u}} (he : e ∈ N) (hh : h ∈ N) (hB : B 
   have hF := finSubsetsIn_mem hO
   have hc := definable_covIn he hh
   simp only [Works, ZFSet.subset_def, mem_cell]
-  tvdef [hc]
+  zfdef [hc]
 
 /-- **Orders with finite supports.** If conditions with late supports decide values of `r` at
 stationarily many ordinals, then `r` has a uniform value in the extension. -/
@@ -140,13 +140,13 @@ theorem IsGenExt.uniformAt_of_supports (hX : IsGenExt N N' P R H) (hs : HasSuppo
   have hKN := hN hK
   have hUN := hN hU
   obtain ⟨T, f, hf, hd⟩ := hs.exists_spread
-    (Φ := fun p γ ↦ ∃ ρ ∈ B, ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y) hP (by tvdef) hS
+    (Φ := fun p γ ↦ ∃ ρ ∈ B, ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y) hP (by zfdef) hS
   have hTN := hf.mem
   have hfN := hf.fun_mem
   -- the values which are decided by the spread
   obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable (M := N) (I := T) (B := B)
     (P := fun γ ρ ↦ ∃ p ∈ P, ZFSet.pair γ p ∈ f ∧ ZFSet.pair p (ZFSet.pair γ ρ) ∈ Y) hTN hBN
-    (by tvdef) fun γ hγ ↦ by
+    (by zfdef) fun γ hγ ↦ by
       obtain ⟨ρ, hρ, h1⟩ := hd γ hγ
       exact ⟨ρ, hρ, _, hf.apply_mem γ hγ, (hf.pair_iff γ hγ _).mpr rfl, h1⟩
   have hgF := isFunction_of_isFunc hgf
@@ -168,7 +168,7 @@ theorem IsGenExt.uniformAt_of_supports (hX : IsGenExt N N' P R H) (hs : HasSuppo
       pair_mem_pairSep
     obtain ⟨δ, -, ρ, hρ, h1, F, hF, hw⟩ := hc B hB hBi K hK hKc U hU
       (ZFSet.pairSep (fun γ ρ ↦ α ∈ γ ∧ ZFSet.pair γ ρ ∈ g) T B)
-      (pairSep_mem (by tvdef) hTN hBN) (fun γ _ ρ _ ρ' _ h1 h2 ↦
+      (pairSep_mem (by zfdef) hTN hBN) (fun γ _ ρ _ ρ' _ h1 h2 ↦
         hgF.2 _ _ _ (hm.mp h1).2.2.2 (hm.mp h2).2.2.2) ((hf.stat.above hα).mono (fun γ hγ ↦ by
           obtain ⟨h1, h2⟩ := ZFSet.mem_sep.mp hγ
           have h3 := apply_mem_codomain hgf h1
@@ -182,7 +182,7 @@ theorem IsGenExt.uniformAt_of_supports (hX : IsGenExt N N' P R H) (hs : HasSuppo
   obtain ⟨q₀, hq₀, δ, hδ, ρ, hρ, h1, h2, F, hF, hw⟩ := hX.meets_dense (Φ := fun q ↦ ∃ δ ∈ T,
     ∃ ρ ∈ B, ZFSet.pair δ ρ ∈ g ∧ ZFSet.pair q (ZFSet.pair δ ρ) ∈ Y ∧
       ∃ F ∈ finSubsetsIn N (aleph1In N), ∀ k ∈ K, ZFSet.pair k ρ ∈ U → ∀ α ∈ aleph1In N,
-        Works N e h (cell (aleph1In N) B g U k α) F) (by tvdef [hud]) fun q hq ↦ by
+        Works N e h (cell (aleph1In N) B g U k α) F) (by zfdef [hud]) fun q hq ↦ by
     obtain ⟨α, hα, hb⟩ := hs.exists_bound hq
     obtain ⟨δ, hδ, hαδ, ρ, hρ, h1, h2⟩ := huni hα
     obtain ⟨s, hs', h3, h4⟩ := hs.exists_amalg hX hf hq (Set.finite_singleton δ) fun γ hγ ↦
@@ -202,7 +202,7 @@ theorem IsGenExt.uniformAt_of_supports (hX : IsGenExt N N' P R H) (hs : HasSuppo
   have hFN := mem_of_mem_finSubsetsIn hO hF
   refine hX.works_of_dense hi (Φ := fun q β ↦ ∃ A ∈ finSubsetsIn N (aleph1In N),
     (∀ γ ∈ A, α ∈ γ ∧ ∃ ρ ∈ B, ZFSet.pair k ρ ∈ U ∧ ZFSet.pair q (ZFSet.pair γ ρ) ∈ Y) ∧
-      CovIn N (aleph1In N) e h F A β) (by tvdef [hcv]) hq₀
+      CovIn N (aleph1In N) e h F A β) (by zfdef [hcv]) hq₀
     (fun β hβ q hq _ ↦ ?_) fun β hβ q hq ⟨A, hA, h3, h4⟩ ↦ ⟨A, hA, fun γ hγ ↦ ?_,
       (covIn_iff hi hO (subset_of_mem_finSubsetsIn hO hA) hβ).mp h4⟩
   · obtain ⟨α', hα', hb⟩ := hs.exists_bound hq

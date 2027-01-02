@@ -7,10 +7,11 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.ChoiceRecursion
 public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.Principles.Miller
 public import TopologyByExample.Forcing.SplittingCompacta.Internal
-import TopologyByExample.Forcing.Cardinals.Powerset
+public import TopologyByExample.Forcing.Cardinals.Powerset
 import TopologyByExample.Forcing.FilterMiller.Calculus
 import TopologyByExample.Forcing.PPoint.Chain
 import TopologyByExample.Forcing.SplittingCompacta.Extension

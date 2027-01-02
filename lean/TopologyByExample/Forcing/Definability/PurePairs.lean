@@ -16,6 +16,8 @@ over the range preserve `PureDelta0`. Being a function, or a function onto its r
 `PureDelta0`.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+The triple membership proofs were combined by Codex (OpenAI's AI model) working under
+the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -134,14 +136,20 @@ theorem pair_pair_mem (a b c s : ℕ) : PureDelta0 fun ρ : ℕ → ZFSet.{u} �
         fun h ↦ ⟨ρ a, ZFSet.pair (ρ b) (ρ c), h, rfl, rfl⟩⟩
 
 /-- Membership of `((a, b), c)` in `d` is a bounded property. -/
-theorem rnd_pureDelta0_pairPairMem (a b c d : ℕ) :
+theorem PureDelta0.tripleMem (a b c d : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
       ZFSet.pair (ZFSet.pair (ρ a) (ρ b)) (ρ c) ∈ ρ d) :=
   (PureDelta0.bex_pair_mem d ((PureDelta0.isPair (a + 2) (b + 2) 1).and
     (PureDelta0.eq 0 (c + 2)))).of_iff fun ρ =>
-      ⟨fun ⟨u, w, huw, hu, hw⟩ => by
-        simp only [envCons_zero, envCons_succ] at hu hw; rw [hu, hw] at huw; exact huw,
-       fun h => ⟨ZFSet.pair (ρ a) (ρ b), ρ c, h, rfl, rfl⟩⟩
+      ⟨fun ⟨u, w, huw, hu, hw⟩ ↦
+        (show u = _ from hu) ▸ (show w = ρ c from hw) ▸ huw,
+        fun h ↦ ⟨ZFSet.pair (ρ a) (ρ b), ρ c, h, rfl, rfl⟩⟩
+
+/-- The original name for `PureDelta0.tripleMem` in the random forcing proofs. -/
+theorem rnd_pureDelta0_pairPairMem (a b c d : ℕ) :
+    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+      ZFSet.pair (ZFSet.pair (ρ a) (ρ b)) (ρ c) ∈ ρ d) :=
+  PureDelta0.tripleMem a b c d
 
 namespace PureFormula
 

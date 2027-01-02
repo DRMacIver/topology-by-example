@@ -106,7 +106,7 @@ theorem common (ha : α ∈ Model.height V K)
   obtain ⟨s, hs, he, hst⟩ := TreePoset.exists_restrict D.souslin ht'
     (ZFSet.mem_inter.mp hu).2 (by
       rw [het]; exact (isOrdinal_aleph1In.mem N.height_mem).isTransitive _ hu)
-  have hbs := TreePoset.subset_of_dom (TreePoset.tree_isFunction D.souslin ht') hbt hst (by
+  have hbs := subset_of_dom_subset (TreePoset.tree_isFunction D.souslin ht') hbt hst (by
     rw [(ZFSet.mem_sep.mp (S.node hα)).2, he]
     exact fun _ h ↦ ZFSet.mem_union.mpr (.inl h))
   have hu' : dom s ∈ Model.height V K := he.symm ▸ hu

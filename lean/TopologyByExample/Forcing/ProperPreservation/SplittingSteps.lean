@@ -54,7 +54,7 @@ theorem hasTests_hechler {Q : ForcingPoset V} {e : ZFSet.{u}} (he : e ∈ V)
   have hP := Q.P_mem
   have hle := Q.le_mem
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
-  have hF : FS.{u} ∈ V := FS_mem
+  have hF : natSeqs.{u} ∈ V := natSeqs_mem
   have h1 : zfNat.{u} 1 ∈ V := trans hω (zfNat_mem_omega 1)
   have h2 : zfNat.{u} 2 ∈ V := trans hω (zfNat_mem_omega 2)
   let Pos := ZFSet.pairSep (fun j ξ ↦ ∃ a ∈ Q.P, ZFSet.pair a j ∈ D ∧ ZFSet.pair ξ a ∈ Q.le)
@@ -82,13 +82,13 @@ theorem hasTests_hechler {Q : ForcingPoset V} {e : ZFSet.{u}} (he : e ∈ V)
       exact ⟨a, haξ, j, hj, (mem_tailRows.mp hmj).2.2,
         hpos.mpr ⟨hj, ha, a, ha, haj, Q.le_refl _ ha⟩⟩
   -- The tests are the tails of the sections of the two sets.
-  let I := ZFSet.prod (zfNat.{u} 2) (ZFSet.prod FS ZFSet.omega)
+  let I := ZFSet.prod (zfNat.{u} 2) (ZFSet.prod natSeqs ZFSet.omega)
   have hI : I ∈ V := prod_mem h2 (prod_mem hF hω)
-  let U := ZFSet.pairSep (fun q i ↦ ∃ c ∈ zfNat.{u} 2, ∃ t ∈ FS.{u}, ∃ m ∈ ZFSet.omega.{u},
+  let U := ZFSet.pairSep (fun q i ↦ ∃ c ∈ zfNat.{u} 2, ∃ t ∈ natSeqs.{u}, ∃ m ∈ ZFSet.omega.{u},
     q = ZFSet.pair c (ZFSet.pair t m) ∧ m ∈ i ∧ (c = ∅ ∧ ZFSet.pair t i ∈ A ∨
       c = zfNat 1 ∧ ZFSet.pair t i ∈ B)) I ZFSet.omega
   have hU : U ∈ V := pairSep_mem (by zfdef) hI hω
-  have hmU {c t m i : ZFSet.{u}} (hc : c ∈ zfNat.{u} 2) (ht : t ∈ FS.{u})
+  have hmU {c t m i : ZFSet.{u}} (hc : c ∈ zfNat.{u} 2) (ht : t ∈ natSeqs.{u})
       (hm : m ∈ ZFSet.omega.{u}) (hi : i ∈ ZFSet.omega.{u}) :
       ZFSet.pair (ZFSet.pair c (ZFSet.pair t m)) i ∈ U ↔ m ∈ i ∧
         (c = ∅ ∧ ZFSet.pair t i ∈ A ∨ c = zfNat 1 ∧ ZFSet.pair t i ∈ B) := by
@@ -104,11 +104,11 @@ theorem hasTests_hechler {Q : ForcingPoset V} {e : ZFSet.{u}} (he : e ∈ V)
     fun H _ _ hit ξ hξ ↦ ?_⟩
   have hmeets {c C : ZFSet.{u}} (hc : c ∈ zfNat.{u} 2) (hC : ∀ t i, (c = ∅ ∧ ZFSet.pair t i ∈ A ∨
       c = zfNat 1 ∧ ZFSet.pair t i ∈ B) ↔ ZFSet.pair t i ∈ C) :
-      Meets C FS (H ∩ ZFSet.omega) := by
+      Meets C natSeqs (H ∩ ZFSet.omega) := by
     intro t ht ho m hm
     obtain ⟨i, hi, hiH⟩ := hit (ZFSet.pair c (ZFSet.pair t m)) (ZFSet.pair_mem_prod.mpr
       ⟨hc, ZFSet.pair_mem_prod.mpr ⟨ht, hm⟩⟩) ⟨ZFSet.sep_subset, fun n hn ↦ by
-        obtain ⟨i, hi, hmi, hti⟩ := ho _ (omega_union hm hn)
+        obtain ⟨i, hi, hmi, hti⟩ := ho _ (union_mem_omega hm hn)
         exact ⟨i, ZFSet.mem_sep.mpr ⟨hi, (hmU hc ht hm hi).mpr ⟨mem_of_subset_of_mem hm hi
           (fun _ h ↦ ZFSet.mem_union.mpr (.inl h)) hmi, (hC t i).mpr hti⟩⟩, mem_tailRows.mpr
             ⟨hn, hi, mem_of_subset_of_mem hn hi (fun _ h ↦ ZFSet.mem_union.mpr (.inr h)) hmi⟩⟩⟩
@@ -117,7 +117,7 @@ theorem hasTests_hechler {Q : ForcingPoset V} {e : ZFSet.{u}} (he : e ∈ V)
     exact ⟨i, hiω, hmi, ZFSet.mem_inter.mpr ⟨hiH, hiω⟩, (hC t i).mp h⟩
   have h01 : (∅ : ZFSet.{u}) ≠ zfNat 1 := empty_ne_zfNat_one
   obtain ⟨j, hj, -, hjN⟩ := hAB _
-    (hmeets empty_mem_zfNat_two fun t i ↦ by simp [h01])
+    (hmeets zero_mem_two fun t i ↦ by simp [h01])
     (hmeets zfNat_one_mem_two fun t i ↦ by simp [h01.symm]) ξ (Q.le_one ξ hξ) ∅ ZFSet.omega_zero
   obtain ⟨hjH, hjω⟩ := ZFSet.mem_inter.mp hj
   have hno : ¬ ∀ a ∈ Q.P, ZFSet.pair a j ∈ D → ¬ ∃ t ∈ Q.P, ZFSet.pair t ξ ∈ Q.le ∧

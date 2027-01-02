@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -30,6 +30,10 @@ and Sierpiński sets. Every pruned tree in the model has a branch in the model.
 
 This file was written by Gemini (Google's AI model) working under the direction
 of David R. MacIver.
+The level comparison proof is by Claude (Anthropic's AI model) under the direction of
+David R. MacIver. It was moved from `FiniteSupportAlpha.SparseCodes` and applied to null
+codes by Codex (OpenAI's AI model) working under the direction of
+Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -82,11 +86,11 @@ def ExistsLuzinSetIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
 
 /-- Finite binary level `n` of a subset `T ⊆ 2^{<ω}`, viewed as a `Finset (Fin n → Bool)`. -/
 def cantorLevelSet (T : ZFSet.{u}) (n : ℕ) : Finset (Fin n → Bool) :=
-  open Classical in
-  Finset.univ.filter fun f =>
-    ZFSet.sep (fun pr => ∃ i : Fin n,
-      pr = ZFSet.pair (zfNat.{u} i.val) (if f i then zfNat.{u} 1 else ∅))
-      (ZFSet.prod (zfNat.{u} n) (zfNat.{u} 2)) ∈ T
+  rndLevelSet T n
+
+/-- The levels used by null codes are the levels used in random forcing. -/
+theorem cantorLevelSet_eq_rndLevelSet (T : ZFSet.{u}) (n : ℕ) :
+    cantorLevelSet T n = rndLevelSet T n := rfl
 
 /-- A `G_δ` null code in `2^ω` inside `M`: a sequence `c : ω → 𝒫(2^{<ω})` of pruned binary trees
 with level-`n` density at least `k / (k + 1) = 1 - 1 / (k + 1)` for all `k, n : ℕ`, coding the
@@ -96,6 +100,14 @@ def IsNullCodeIn (M : Set ZFSet.{u}) [TransitiveModel M] (c : ZFSet.{u}) : Prop 
       (TransitiveModel.powersetIn M rndBinSeqs.{u}) ∧
     ∀ k : ℕ, rndIsPrunedTree (apply c (zfNat.{u} k)) ∧
       ∀ n : ℕ, k * 2 ^ n ≤ (k + 1) * (cantorLevelSet (apply c (zfNat.{u} k)) n).card
+
+/-- The `k`-th tree of a null code has measure at least `k / (k + 1)`. -/
+theorem IsNullCodeIn.le_rndMeas {c : ZFSet.{u}} (hc : IsNullCodeIn M c) (k : ℕ) :
+    (k : ℝ) / (k + 1) ≤ rndMeas (apply c (zfNat k)) := by
+  refine le_rndMeas_iff.mpr fun n ↦ ?_
+  rw [rndDensity, ← cantorLevelSet_eq_rndLevelSet, div_le_div_iff₀ (by positivity)
+    (by positivity), mul_comm _ ((k : ℝ) + 1)]
+  exact_mod_cast (hc.2 k).2 n
 
 /-- Membership in the `G_δ` null set coded by `c`: `x` misses every closed tree `[c k]`. -/
 def InNullCode (x c : ZFSet.{u}) : Prop :=
@@ -127,19 +139,10 @@ theorem zfNat_subset_of_le {a b : ℕ} (h : a ≤ b) : zfNat.{u} a ⊆ zfNat.{u}
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega a) hx)
   exact zfNat_mem_iff.mpr (Nat.lt_of_lt_of_le (zfNat_mem_iff.mp hx) h)
 
-/-- `∅ ∈ zfNat 2`. -/
-theorem zero_mem_two : (∅ : ZFSet.{u}) ∈ zfNat.{u} 2 :=
-  (zfNat_mem_iff (m := 0) (n := 2)).mpr (by omega)
-
 /-- Every `b ∈ zfNat 2` is either `∅` or `zfNat 1`. -/
 theorem eq_zero_or_one_of_mem_two {b : ZFSet.{u}} (hb : b ∈ zfNat.{u} 2) :
-    b = ∅ ∨ b = zfNat.{u} 1 := by
-  obtain ⟨k, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2) hb)
-  have hk := zfNat_mem_iff.mp hb
-  rcases k with _ | _ | k
-  · exact Or.inl rfl
-  · exact Or.inr rfl
-  · omega
+    b = ∅ ∨ b = zfNat.{u} 1 :=
+  mem_zfNat_two_iff.mp hb
 
 /-- The length-`n` prefix of `x ∈ 2^ω` belongs to `rndLevel (zfNat n) ⊆ rndBinSeqs`. -/
 theorem restrict_mem_rndLevel_of_cantor {x : ZFSet.{u}}

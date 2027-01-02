@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CreatureQSet.Budget
 public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionForcing.Different.Nodes
+public import TopologyByExample.Forcing.Poset.Inclusion
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.FilterMiller.Coding
 import TopologyByExample.Forcing.Model.Naturals
@@ -27,6 +28,8 @@ the first uncountable ordinal has changed.
 
 This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
 working under the direction of David R. MacIver.
+The use of the shared poset constructor was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -439,36 +442,14 @@ theorem conds_mem (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) : D.conds V T Y 
 
 variable (D) in
 /-- The poset of trees with big sets of labels at the levels in `T`, which codes the set `Y`. -/
-def poset (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) : ForcingPoset V where
-  P := D.conds V T Y
-  le := ZFSet.pairSep (fun p q ↦ p ⊆ q) (D.conds V T Y) (D.conds V T Y)
-  one := D.full
-  P_mem := conds_mem hMV hT hY
-  le_mem := pairSep_mem (by zfdef) (conds_mem hMV hT hY) (conds_mem hMV hT hY)
-  one_mem := hMV D.full_mem
-  one_mem_P := (mem_conds hMV).mpr ⟨hMV D.full_mem, .inl rfl⟩
-  le_subset := by
-    intro z hz
-    obtain ⟨_, h₁, _, h₂, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨h₁, h₂⟩
-  le_refl := fun p h ↦ ZFSet.mem_pairSep.mpr ⟨p, h, p, h, rfl, fun _ h ↦ h⟩
-  le_trans := fun p q r h k ↦ by
-    obtain ⟨_, hp, _, -, he, h₁⟩ := ZFSet.mem_pairSep.mp h
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    obtain ⟨_, -, _, hr, he, h₂⟩ := ZFSet.mem_pairSep.mp k
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ZFSet.mem_pairSep.mpr ⟨_, hp, _, hr, rfl, fun _ h ↦ h₂ (h₁ h)⟩
-  le_one := fun p h ↦ ZFSet.mem_pairSep.mpr ⟨p, h, _,
-    (mem_conds hMV).mpr ⟨hMV D.full_mem, .inl rfl⟩, rfl,
-    (mem_powersetIn (hMV full_mem)).mp (ZFSet.mem_sep.mp h).1 |>.2⟩
+def poset (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) : ForcingPoset V :=
+  .ofInclusion (conds_mem hMV hT hY) ((mem_conds hMV).mpr ⟨hMV D.full_mem, .inl rfl⟩)
+    fun _ h ↦ ((mem_powersetIn (hMV D.full_mem)).mp (ZFSet.mem_sep.mp h).1).2
 
 /-- The order of the poset is inclusion. -/
 theorem poset_le (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) {q : ZFSet.{u}} :
-    (D.poset hMV hT hY).Le p q ↔ p ∈ D.conds V T Y ∧ q ∈ D.conds V T Y ∧ p ⊆ q := by
-  refine ZFSet.mem_pairSep.trans ⟨?_, fun ⟨hp, hq, h⟩ ↦ ⟨p, hp, q, hq, rfl, h⟩⟩
-  rintro ⟨_, hp, _, hq, he, h⟩
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact ⟨hp, hq, h⟩
+    (D.poset hMV hT hY).Le p q ↔ p ∈ D.conds V T Y ∧ q ∈ D.conds V T Y ∧ p ⊆ q :=
+  ForcingPoset.ofInclusion_le
 
 /-- If the parameters are valid, then the conditions are the trees. -/
 theorem mem_conds_of_valid (hMV : M ⊆ V) (hv : D.Valid V) :

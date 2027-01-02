@@ -25,6 +25,8 @@ random points form a Sierpiński set.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver. Codex (OpenAI's AI model) extended the two forcing profiles under
+The shared level comparison was applied by Codex (OpenAI's AI model) working under
+the direction of Vinicius de Oliveira Rodrigues.
 the same direction.
 -/
 
@@ -251,22 +253,7 @@ theorem rndReal_avoids_nullCode (M : CTM.{u}) {κ π α e_I Φ c : ZFSet.{u}}
           ZFSet.sep_subset (rndOfFinBool_mem_rndLevel v)
         have hvDom : dom (rndOfFinBool.{u} v) = zfNat.{u} n :=
           dom_eq_of_isFunc (rndOfFinBool_isFunc v)
-        have hEqDef : rndOfFinBool.{u} v = ZFSet.sep (fun pr => ∃ i : Fin n,
-            pr = ZFSet.pair (zfNat.{u} i.val) (if v i then zfNat.{u} 1 else ∅))
-            (ZFSet.prod (zfNat.{u} n) (zfNat.{u} 2)) := by
-          ext pr; rw [ZFSet.mem_sep]; constructor
-          · intro hpr
-            obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp ((rndOfFinBool_isFunc v).1 hpr)
-            obtain ⟨i, hi, rfl⟩ := (pair_mem_rndOfFinBool_iff v a b).mp hpr
-            refine ⟨(rndOfFinBool_isFunc v).1 hpr, i, ?_⟩
-            cases v i <;> simp [hi]
-          · rintro ⟨_, i, rfl⟩
-            refine (pair_mem_rndOfFinBool_iff v _ _).mpr ⟨i, rfl, ?_⟩
-            cases v i <;> rfl
-        have hMemCant : v ∈ cantorLevelSet (apply c (zfNat.{u} k)) n ↔
-            rndOfFinBool.{u} v ∈ apply c (zfNat.{u} k) := by
-          classical simp only [cantorLevelSet, Finset.mem_filter, Finset.mem_univ, true_and, hEqDef]
-        rw [mem_rndLevelSet, hMemCant]
+        rw [cantorLevelSet_eq_rndLevelSet, mem_rndLevelSet, mem_rndLevelSet]
         rcases hDecS (rndOfFinBool.{u} v) hvB hvDom with
             ⟨hInS, A, _, ks, _, hksEq, hksA, u, huA, hqu⟩ | ⟨hOutS, hInc⟩
         · have hAEq : A = apply Φ (ZFSet.pair (zfNat.{u} k) (rndOfFinBool.{u} v)) :=

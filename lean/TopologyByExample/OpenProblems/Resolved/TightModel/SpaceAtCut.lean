@@ -39,7 +39,7 @@ variable {U U' D' F Z m n w k s v : ZFSet.{u}} {K : Set ZFSet.{u}}
 
 /-- All tests for the iterand on the smaller model. -/
 theorem Cut.valid {N : CTM.{u}} {E : Reading M.carrier} (d : Cut N.carrier E δ x)
-    (l : N.carrier ⊆ M.carrier) (hm : Merging E.T) (hs : Small N.carrier δ)
+    (l : N.carrier ⊆ M.carrier) (hm : Merging E.T) (hs : SmallIn N.carrier δ)
     (hall : OnAll E) (hconv : Converges E N δ)
     (hmiss : ∀ K, IsGeneric E.poset K → Misses E K δ) : d.earlier.Valid := by
   have hu : OnAll d.earlier := by
@@ -82,7 +82,7 @@ theorem at_cut (c : Campaign hg T) (E : Reading (M.extend _ hg).carrier)
       hN (trans aleph2In_mem hd), h.mem, hT.symm ▸ h.tag, hread⟩
   refine ⟨δ, hd, x, d, d.valid hl.sub (by rw [hT]; exact hm) ?_ hall
     (hconv.1 hd) hconv.2, h⟩
-  unfold CohenSymmetry.Small SmallIn
+  unfold SmallIn
   rw [he]
   exact (hasInjectionIn_of_mem_cardSuccIn aleph1In_mem hd).in_larger_model hN
 

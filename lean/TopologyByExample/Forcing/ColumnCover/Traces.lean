@@ -46,25 +46,25 @@ theorem ReflectsColumns.of_traceCovers (hW : W ∈ N) (hα : α ∈ aleph1In N')
   have hαN := trans hO hα
   have hα' := hN hαN
   let x := ZFSet.sep (fun d ↦ ¬ MeetsColumn W d S) α
-  have hx : x ∈ N' := sep_mem_of_definable (by unfold MeetsColumn; tvdef) hα'
+  have hx : x ∈ N' := sep_mem_of_definable (by unfold MeetsColumn; zfdef) hα'
   obtain ⟨E, hE, δ, hδ, hsep⟩ := ht α hα x hx
   have hE' := hN hE
   have hδ' : δ ∈ aleph1In N' := h1.symm ▸ hδ
   obtain ⟨ζ, hζ, hst⟩ := hSs.press_countable hS (trans aleph1In_mem hδ')
     (isCountableIn_of_mem_aleph1In hδ') (R := fun ζ γ ↦
       (∀ d ∈ x, ZFSet.pair ζ d ∈ E) ∧ ∀ d ∈ α, ZFSet.pair d γ ∈ W → ZFSet.pair ζ d ∉ E)
-      (by tvdef) fun γ hγ ↦ by
+      (by zfdef) fun γ hγ ↦ by
         have hγO : γ ∈ aleph1In N := h1 ▸ hSs.1 hγ
         have hγN := trans hO hγO
         obtain ⟨ζ, hζ, hin, hout⟩ := hsep (ZFSet.sep (fun d ↦ ZFSet.pair d γ ∈ W) α)
-          (sep_mem_of_definable (by tvdef) hαN) fun d hd ↦
+          (sep_mem_of_definable (by zfdef) hαN) fun d hd ↦
             let ⟨hd, h⟩ := ZFSet.mem_sep.mp hd
             ⟨hd, fun hd' ↦ (ZFSet.mem_sep.mp hd').2 ⟨γ, hγ, h⟩⟩
         exact ⟨ζ, hζ, fun d hd ↦ hin d (ZFSet.mem_sep.mp hd).1 hd,
           fun d hd h ↦ hout d (ZFSet.mem_sep.mpr ⟨hd, h⟩)⟩
   have hζN := trans hO (mem_aleph1_trans hζ hδ)
   let T := ZFSet.sep (fun γ ↦ ∀ d ∈ α, ZFSet.pair d γ ∈ W → ZFSet.pair ζ d ∉ E) (aleph1In N)
-  have hT : T ∈ N := sep_mem_of_definable (by tvdef) hO
+  have hT : T ∈ N := sep_mem_of_definable (by zfdef) hO
   have hTs : IsStationaryIn N T := isStationaryIn_down hN h1 hst
     (fun γ hγ ↦ ZFSet.mem_sep.mpr ⟨h1 ▸ hst.1 hγ, (ZFSet.mem_sep.mp hγ).2.2⟩) ZFSet.sep_subset
   obtain ⟨γ, hγ, -⟩ := hst.2 _ (isClubIn_above zero_mem_aleph1).1

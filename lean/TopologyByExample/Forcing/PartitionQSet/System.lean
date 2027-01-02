@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Combinatorics.Club
 public import TopologyByExample.Forcing.PartitionQSet.Lists
 import TopologyByExample.Forcing.Souslin.Levels
 

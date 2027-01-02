@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
 public import TopologyByExample.Forcing.CompactLSpaces.Internal
 public import TopologyByExample.Forcing.CoveredNodes.Principle
 public import TopologyByExample.Forcing.Principles.Sentences

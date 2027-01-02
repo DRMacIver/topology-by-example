@@ -90,7 +90,7 @@ theorem exists_reflect [Book.Ccc B]
   have hiF := isFunction_of_isFunc hif
   obtain ⟨K, hK, hs⟩ := hSs.press_finite hS (R := fun K γ ↦ ∃ p ∈ gs (G := G) hα', Φ p γ ∧
     ∀ β ∈ α, ∀ η ∈ γ, ZFSet.pair β η ∈ i → (∃ ξ ∈ U.frame.W, ZFSet.pair β ξ ∈ p) →
-      η ∈ K) (by tvdef [hΦ]) fun γ hγ ↦ by
+      η ∈ K) (by zfdef [hΦ]) fun γ hγ ↦ by
     obtain ⟨p, hp, h2⟩ := h γ hγ
     have hpd := hp.2
     obtain ⟨K, hK, hKm⟩ := exists_mem_finSubsetsIn (M := St hG hα') aleph1In_mem
@@ -150,7 +150,7 @@ theorem limit_stationaryCoveringIn [Book.Ccc B]
   have hE' := hN hE
   have h1 := aleph1_st hG hα'
   obtain ⟨ξ, hξ, hζξ, hs⟩ := exists_reflect hG hα hl hζ hiM hif hii
-    (Φ := fun p γ ↦ ZFSet.pair p γ ∈ E) (by tvdef) hS hSs fun γ hγ ↦
+    (Φ := fun p γ ↦ ZFSet.pair p γ ∈ E) (by zfdef) hS hSs fun γ hγ ↦
       ((hT ∅).mem_iff γ (h1 ▸ hSs.1 hγ)).mp hγ
   have hξ' := B.index_of_mem hα' hξ
   have hsub := B.subset_of_mem hα' hξ
@@ -195,7 +195,7 @@ theorem puts_mono [Book.Ccc B] (hα : B.Index α) (hζ : B.Index ζ) (hζ₀ : B
   obtain ⟨s, hsG, -, r, hr, hsr, h2, h3, h4⟩ := hX.meets_below
     (Φ := fun s ↦ ∃ r ∈ U.frame.conds α, s ⊆ r ∧ (∀ β ∈ ζ, ∀ ξ ∈ U.frame.W,
       ZFSet.pair β ξ ∈ r → ZFSet.pair β ξ ∈ s) ∧ ZFSet.pair r q ∈ U.frame.le B.f α ∧
-        ZFSet.pair r η ∈ E) (by tvdef) (p := restrict q ζ)
+        ZFSet.pair r η ∈ E) (by zfdef) (p := restrict q ζ)
           ⟨hqG, restrict_mem_domain hα hζ hs hqd⟩ fun s hsP hsq ↦ by
     obtain ⟨hsd, hsG⟩ := (mem_quot hG hζ₀ hζ hs₀).mp hsP
     obtain ⟨h1, h2, h3, h4⟩ := U.frame.iter_compat_of_le_restrict (book := B.f) hα hζ hs hqd hsd hsq

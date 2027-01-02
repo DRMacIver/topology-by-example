@@ -171,7 +171,7 @@ theorem mem_of_generated_misses (hi : IsIndexing (aleph1In N) e)
     exact ⟨hbs, fun j hj ↦ (eqn j hj).mpr hbs⟩
   have hdef : Definable3 N (Approx N e g U θ t W) := by
     unfold Approx First
-    tvdef
+    zfdef
   have hs' : s = ZFSet.sep (fun b ↦ ∃ a ∈ aleph1In N, b ∈ a ∧
       ∃ r ∈ N, ∃ Y ∈ N, Approx N e g U θ t W a r Y ∧ b ∈ r) (aleph1In N) := by
     ext b
@@ -197,6 +197,6 @@ theorem mem_of_generated_misses (hi : IsIndexing (aleph1In N) e)
     obtain ⟨j, hj, b, -, rfl, a, ha, hb, r, -, Y, -, h, hy⟩ := ZFSet.mem_pairSep.mp h
     exact ((unique ha h b hb).2 j hj).mp hy
   rw [hs', hV']
-  exact ⟨sep_mem_of_definable (by tvdef [hdef]) hO, pairSep_mem (by tvdef [hdef]) hw hO⟩
+  exact ⟨sep_mem_of_definable (by zfdef [hdef]) hO, pairSep_mem (by zfdef [hdef]) hw hO⟩
 
 end TopologyByExample.IndependentSplitting

@@ -62,12 +62,12 @@ theorem definable_dataAt (hN : M.carrier ⊆ N) (hg : g ∈ N) (hd : d ∈ N) (h
   have h7 := one_mem N
   unfold DataAt IsLevel BitAt
   generalize aleph1In M.carrier = O, aleph2In M.carrier = A, cohen M.carrier = Q at *
-  tvdef [h1, h2, h6]
+  zfdef [h1, h2, h6]
 
 theorem dataSet_mem (hN : M.carrier ⊆ N) (hg : g ∈ N) (hd : d ∈ N) (hc : c ∈ N) (hs : s ∈ N)
     (hr : r ∈ N) : dataSet M d c g s r ∈ N := by
   have h1 := definable_dataAt hN hg hd hc hs hr
-  exact pairSep_mem (by tvdef [h1]) (hN aleph1In_mem) omega_mem
+  exact pairSep_mem (by zfdef [h1]) (hN aleph1In_mem) omega_mem
 
 /-- The covering property depends only on the values of the coded sets of numbers. -/
 theorem coveringIn_congr {O : ZFSet.{u}} (hO : aleph1In N = O)
@@ -167,7 +167,7 @@ theorem isGenExt_cohen [Book.Ccc B]
     have hQ' := hX.subset_model hQ
     have hc' := hX.subset_model (hN hc.mem)
     refine ⟨ZFSet.sep (fun q ↦ ∃ ξ ∈ X, ZFSet.pair ξ q ∈ c) (cohen (St hG hl)),
-      sep_mem_of_definable (by tvdef) hQ', fun p ↦ ZFSet.mem_sep.trans ?_⟩
+      sep_mem_of_definable (by zfdef) hQ', fun p ↦ ZFSet.mem_sep.trans ?_⟩
     exact and_congr_right fun _ ↦ exists_congr fun ξ ↦ and_congr_left fun _ ↦ hXm ξ
   · have hpl := (hd.pair_iff hδ (natural_mem_slot hn) (ξ := place d δ n)).mpr rfl
     have hpm := hd.place_mem hδ (natural_mem_slot hn)

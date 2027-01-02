@@ -29,10 +29,6 @@ namespace TopologyByExample.IndependentSplitting
 
 open Forcing Forcing.TransitiveModel Forcing.ZFFormula
 
-/-- The assignment `R, G, O, p, p, …`. -/
-def stageEnv (R G O p : ZFSet.{u}) : ℕ → ZFSet.{u} :=
-  envCons R (envCons G (envCons O fun _ ↦ p))
-
 /-- The set `R` is the value of the name `F` of a relation on `O` in the filter `G`. -/
 def ValueRaw (R F G O : ZFSet.{u}) : Prop :=
   (∀ z ∈ R, (∃ a ∈ O, ∃ b ∈ O, z = ZFSet.pair a b) ∧
@@ -67,14 +63,14 @@ theorem exists_formula_filter {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Pr
     (hΦ : PureFormula Φ) : ∃ φ : ZFFormula, ∀ (M : Set ZFSet.{u}) [TransitiveModel M]
       (T : Set ZFSet.{u}), IsTransitiveClass T → ∀ F ∈ T, F ∈ fsNicePreorders M → ∀ G ∈ T,
         aleph1In M ∈ T → ∀ p ∈ T, fsEvalRel M F G ∈ T →
-          (Realize T φ (FSBook.env' F G (aleph1In M) p) ↔
-            Φ T (stageEnv (fsEvalRel M F G) G (aleph1In M) p)) := by
+          (Realize T φ (env4 F G (aleph1In M) p) ↔
+            Φ T (env4 (fsEvalRel M F G) G (aleph1In M) p)) := by
   obtain ⟨φ, h⟩ := ((valueRaw_def.{u} 0 1 2 3).and
     (hΦ.reindex (fun | 0 => 0 | 1 => 2 | 2 => 3 | _ => 4))).ex
   refine ⟨φ, fun M _ T hT F hF hFn G hG hO p hp hR ↦ ?_⟩
-  rw [h T hT _ (FSBook.env'_mem hF hG hO hp)]
-  have he (S : ZFSet.{u}) : (envCons S (FSBook.env' F G (aleph1In M) p)) ∘
-      (fun | 0 => 0 | 1 => 2 | 2 => 3 | _ => 4 : ℕ → ℕ) = stageEnv S G (aleph1In M) p := by
+  rw [h T hT _ (env4_mem hF hG hO hp)]
+  have he (S : ZFSet.{u}) : (envCons S (env4 F G (aleph1In M) p)) ∘
+      (fun | 0 => 0 | 1 => 2 | 2 => 3 | _ => 4 : ℕ → ℕ) = env4 S G (aleph1In M) p := by
     funext i
     match i with
     | 0 => rfl
@@ -99,7 +95,7 @@ variable {M : CTM.{u}}
 def FilterRule (Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop) (c : ZFSet.{u}) :
     Rule M := fun B _ F α hα ↦
   ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, Φ (M.extend _ hK).carrier
-    (stageEnv (B.listed (B.index_lt hα) F K)
+    (env4 (B.listed (B.index_lt hα) F K)
       (genericSet (B.poset (B.index_lt hα)) K) (aleph1In M.carrier) (ZFSet.pair α c))
 
 /-- If the description has a solution at each stage then its rule is followable. -/
@@ -108,7 +104,7 @@ theorem followable_filter {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
     (hex : ∀ (B : Book M) (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier) (K : Set ZFSet.{u})
       (hK : IsGeneric (B.poset (B.index_lt hα)) K), ∃ R ∈ (M.extend _ hK).carrier,
         R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) ∧
-        Φ (M.extend _ hK).carrier (stageEnv R (genericSet (B.poset (B.index_lt hα)) K)
+        Φ (M.extend _ hK).carrier (env4 R (genericSet (B.poset (B.index_lt hα)) K)
           (aleph1In M.carrier) (ZFSet.pair α c))) :
     (FilterRule (M := M) Φ c).Followable := by
   obtain ⟨φ, hφ⟩ := exists_formula_filter hΦ
@@ -127,7 +123,7 @@ theorem followable_filter {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
     FSBook.definable_loc_pair φ hc 1 2 3 1, fun B _ _ F hF α hα ↦ loc B F hF α hα⟩,
     fun B _ _ α hα ↦ ?_⟩
   obtain ⟨F, hF, h⟩ := FSBook.exists_loc_of_realize M φ (pair_mem (trans aleph2In_mem hα) hc)
-    B.mem B.func hα (Q := fun K hK R ↦ Φ (M.extend _ hK).carrier (stageEnv R
+    B.mem B.func hα (Q := fun K hK R ↦ Φ (M.extend _ hK).carrier (env4 R
       (genericSet (B.poset (B.index_lt hα)) K) (aleph1In M.carrier) (ZFSet.pair α c)))
     (real B α hα) (hex B α hα)
   exact ⟨F, hF, (loc B F hF α hα).mp h⟩
@@ -174,11 +170,11 @@ theorem exists_generic_book (M : CTM.{u}) {Φ : Set ZFSet.{u} → (ℕ → ZFSet
     (hex : ∀ (B : Book M) (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier) (K : Set ZFSet.{u})
       (hK : IsGeneric (B.poset (B.index_lt hα)) K), ∃ R ∈ (M.extend _ hK).carrier,
         R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) ∧
-        Φ (M.extend _ hK).carrier (stageEnv R (genericSet (B.poset (B.index_lt hα)) K)
+        Φ (M.extend _ hK).carrier (env4 R (genericSet (B.poset (B.index_lt hα)) K)
           (aleph1In M.carrier) (ZFSet.pair α c))) :
     ∃ B : Book M, ∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier) (K : Set ZFSet.{u})
       (hK : IsGeneric (B.poset (B.index_lt hα)) K),
-        Φ (M.extend _ hK).carrier (stageEnv (B.rel hα K) (genericSet (B.poset (B.index_lt hα)) K)
+        Φ (M.extend _ hK).carrier (env4 (B.rel hα K) (genericSet (B.poset (B.index_lt hα)) K)
           (aleph1In M.carrier) (ZFSet.pair α c)) := by
   obtain ⟨B, hB⟩ := (Book.followable_filter hΦ hc hex).exists_book
   exact ⟨B, fun α hα ↦ (hB α hα).choose_spec.2⟩

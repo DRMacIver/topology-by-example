@@ -5,21 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cardinals.Continuum
-public import TopologyByExample.Forcing.Cardinals.SplittingTower
-public import TopologyByExample.Forcing.Cardinals.TowerLength
-public import TopologyByExample.Forcing.Cardinals.UnderCH
-public import TopologyByExample.Forcing.Cohen.BoundingNumber
-public import TopologyByExample.Forcing.Cohen.Profiles
-public import TopologyByExample.Forcing.Cohen.SplittingNumber
-public import TopologyByExample.Forcing.Logic.ZFC
-public import TopologyByExample.Forcing.MartinAxiom.ClubGuessing
-public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
-public import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
-public import TopologyByExample.Forcing.Preservation.PowerBounds
-public import TopologyByExample.Forcing.Sentences.BlocksReals
-import Mathlib.Tactic.TypeStar
-import TopologyByExample.Forcing.Cohen.Gaps
+public import TopologyByExample.Forcing.Cardinals.FiniteSequences
 
 /-!
 # The set of finite binary sequences

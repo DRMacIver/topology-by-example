@@ -18,13 +18,17 @@ disjoint members. The sets at the nodes of a binary tree of height `𝔱 = 𝔠`
 definition does not mention the height of the tree, and a tree constructed in one model of set
 theory often remains a tower family in an extension in which `𝔱` is smaller.
 
+For the compactum construction it suffices to have countably many cofinal lower bounds
+for every decreasing sequence in the family.
+
 Map the naturals to the Cantor cube indexed by the family, each `n` to the characteristic function
 of the collection of its members containing `n`. The closure of the image is a separable,
 sequentially compact, compact Hausdorff space with more than `𝔠` points. The proof follows that of
 `TopologyByExample.exists_separable_seqCompact_compactum`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+David R. MacIver. The countable lower-bound criterion was added by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -51,9 +55,37 @@ structure IsTowerFamily (𝒜 : Set (Set ℕ)) (ℬ : Set (Set (Set ℕ))) : Pro
 
 variable {𝒜 : Set (Set ℕ)} {ℬ : Set (Set (Set ℕ))}
 
-/-- If sets `E A` indexed by a tower family respect almost inclusion and almost disjointness then
-some infinite set is not divided by any of them. -/
-private theorem exists_undivided (h : IsTowerFamily 𝒜 ℬ) {E : 𝒜 → Set ℕ}
+/-- Every decreasing sequence in the family has a countable collection of lower bounds that
+covers all its lower bounds for almost inclusion. The collection can be empty. -/
+@[expose] def HasCountablyCofinalLowerBounds (𝒜 : Set (Set ℕ)) : Prop :=
+  ∀ t : ℕ → 𝒜, (∀ ⦃m n⦄, m < n → (t n).val ⊆* (t m).val) →
+    ∃ B : Set 𝒜, B.Countable ∧
+      (∀ s ∈ B, ∀ n, s.val ⊆* (t n).val) ∧
+      ∀ r : 𝒜, (∀ n, r.val ⊆* (t n).val) → ∃ s ∈ B, r.val ⊆* s.val
+
+/-- A greatest lower bound gives a cofinal collection with at most one element. -/
+theorem IsTowerFamily.hasCountablyCofinalLowerBounds (h : IsTowerFamily 𝒜 ℬ) :
+    HasCountablyCofinalLowerBounds 𝒜 := by
+  intro t _
+  by_cases hr : ∃ r : 𝒜, ∀ n, r.val ⊆* (t n).val
+  · obtain ⟨r, hr⟩ := hr
+    obtain ⟨u, hu, hut, hmax⟩ := h.bound (range fun n ↦ (t n).val)
+      (range_subset_iff.mpr fun n ↦ (t n).property)
+      ⟨r.val, r.property, forall_mem_range.mpr hr⟩
+    refine ⟨{⟨u, hu⟩}, countable_singleton _, ?_, ?_⟩
+    · rintro s hs n
+      rw [mem_singleton_iff.mp hs]
+      exact hut _ ⟨n, rfl⟩
+    · intro s hs
+      exact ⟨⟨u, hu⟩, mem_singleton _, hmax _ s.property (forall_mem_range.mpr hs)⟩
+  · exact ⟨∅, countable_empty, by simp, fun r hrt ↦ (hr ⟨r, hrt⟩).elim⟩
+
+/-- Let the members of `𝒜` be almost nested or almost disjoint, with countably many cofinal lower
+bounds for each decreasing sequence. If sets `E A` indexed by `𝒜` respect almost inclusion and
+almost disjointness then some infinite set is not divided by any of them. -/
+private theorem exists_undivided
+    (hnested : ∀ A ∈ 𝒜, ∀ B ∈ 𝒜, A ⊆* B ∨ B ⊆* A ∨ (A ∩ B).Finite)
+    (hbound : HasCountablyCofinalLowerBounds 𝒜) {E : 𝒜 → Set ℕ}
     (hmono : ∀ s r : 𝒜, r.val ⊆* s.val → E r ⊆* E s)
     (hdisj : ∀ s r : 𝒜, (s.val ∩ r.val).Finite → (E s ∩ E r).Finite) :
     ∃ D : Set ℕ, D.Infinite ∧ ∀ s, D ⊆* E s ∨ (D ∩ E s).Finite := by
@@ -77,26 +109,33 @@ private theorem exists_undivided (h : IsTowerFamily 𝒜 ℬ) {E : 𝒜 → Set 
     (hanti (Nat.succ_le_of_lt h)).trans inter_subset_right
   -- The chosen members form a strictly decreasing sequence.
   have hinc {m n : ℕ} (hmn : m < n) : (t n).val ⊆* (t m).val := by
-    rcases h.nested _ (t n).property _ (t m).property with hc | hc | hc
+    rcases hnested _ (t n).property _ (t m).property with hc | hc | hc
     · exact hc
     · exact ((hσ _ (hDinf n)).1 ((hmono _ _ hc).subset
         (sdiff_subset_sdiff_left (hsub hmn)))).elim
     · refine ((hσ _ (hDinf n)).2 ((hdisj _ _ hc).subset fun x hx ↦ ?_)).elim
       exact ⟨hx.2, hsub hmn hx.1⟩
-  -- The greatest lower bound of the sequence, if there is one.
-  obtain ⟨F, hF, hFs⟩ : ∃ F : Set ℕ, (∀ n, F ⊆* E (t n)) ∧
-      ∀ r : 𝒜, (∀ n, r.val ⊆* (t n).val) → E r ⊆* F := by
-    by_cases hr : ∃ r : 𝒜, ∀ n, r.val ⊆* (t n).val
-    · obtain ⟨r, hr⟩ := hr
-      obtain ⟨u, hu, hut, hmax⟩ := h.bound (range fun n ↦ (t n).val)
-        (range_subset_iff.mpr fun n ↦ (t n).property)
-        ⟨r.val, r.property, forall_mem_range.mpr hr⟩
-      exact ⟨E ⟨u, hu⟩, fun n ↦ hmono _ _ (hut _ ⟨n, rfl⟩), fun s hs ↦
-        hmono ⟨u, hu⟩ s (hmax _ s.property (forall_mem_range.mpr hs))⟩
-    · exact ⟨∅, fun n ↦ by simp [AlmostSubset], fun r hr' ↦ (hr ⟨r, hr'⟩).elim⟩
-  have hpick (n : ℕ) : ∃ k ∈ D n, k ∉ E (t n) ∧ k ∉ F := by
-    obtain ⟨k, hk, hkf⟩ := ((hσ _ (hDinf n)).1.sdiff (hF n)).nonempty
-    exact ⟨k, hk.1, hk.2, fun hkF ↦ hkf ⟨hkF, hk.2⟩⟩
+  obtain ⟨B, hBc, hBlow, hBcof⟩ := hbound t (fun _ _ hmn ↦ hinc hmn)
+  obtain ⟨F, hF, hFs⟩ : ∃ F : ℕ → Set ℕ, (∀ i n, F i ⊆* E (t n)) ∧
+      ∀ r : 𝒜, (∀ n, r.val ⊆* (t n).val) → ∃ i, E r ⊆* F i := by
+    by_cases hB : B.Nonempty
+    · obtain ⟨f, hf⟩ := hBc.exists_eq_range hB
+      refine ⟨E ∘ f, fun i n ↦ hmono _ _ (hBlow _ (hf ▸ mem_range_self i) n), ?_⟩
+      intro r hr
+      obtain ⟨s, hs, hrs⟩ := hBcof r hr
+      obtain ⟨i, rfl⟩ := hf ▸ hs
+      exact ⟨i, hmono _ _ hrs⟩
+    · refine ⟨fun _ ↦ ∅, by simp [AlmostSubset], ?_⟩
+      intro r hr
+      obtain ⟨s, hs, _⟩ := hBcof r hr
+      exact (hB ⟨s, hs⟩).elim
+  -- The diagonal avoids the first n lower bounds at step n.
+  have hpick (n : ℕ) : ∃ k ∈ D n, k ∉ E (t n) ∧ ∀ i ≤ n, k ∉ F i := by
+    have hfin : (⋃ i ∈ Iic n, F i \ E (t n)).Finite :=
+      (finite_Iic n).biUnion fun i _ ↦ hF i n
+    obtain ⟨k, hk, hkf⟩ := ((hσ _ (hDinf n)).1.sdiff hfin).nonempty
+    refine ⟨k, hk.1, hk.2, fun i hi hkF ↦ hkf ?_⟩
+    exact mem_iUnion₂.mpr ⟨i, hi, hkF, hk.2⟩
   choose k hkD hkt hku using hpick
   have hkE {m n : ℕ} (h : m < n) : k n ∈ E (t m) := hsub h (hkD n)
   have hinj : Function.Injective k := by
@@ -111,20 +150,30 @@ private theorem exists_undivided (h : IsTowerFamily 𝒜 ℬ) {E : 𝒜 → Set 
     exact ⟨m, not_lt.mp fun hl ↦ hm (hkE hl), rfl⟩
   obtain ⟨r, hr, hr'⟩ := hno (range k) (infinite_range_of_injective hinj)
   have hbelow (n : ℕ) : r.val ⊆* (t n).val := by
-    rcases h.nested _ r.property _ (t n).property with hc | hc | hc
+    rcases hnested _ r.property _ (t n).property with hc | hc | hc
     · exact hc
     · exact (hr ((hrange n).trans (hmono _ _ hc))).elim
     · refine (hr' (((hrange n).union (hdisj _ _ hc)).subset fun x hx ↦ ?_)).elim
       by_cases hxt : x ∈ E (t n)
       · exact Or.inr ⟨hx.2, hxt⟩
       · exact Or.inl ⟨hx.1, hxt⟩
-  refine hr' ((hFs r hbelow).subset ?_)
+  obtain ⟨i, hi⟩ := hFs r hbelow
+  refine hr' ((hi.union ((finite_Iio i).image k)).subset ?_)
   rintro _ ⟨⟨n, rfl⟩, hn⟩
-  exact ⟨hn, hku n⟩
+  by_cases hni : n < i
+  · exact Or.inr ⟨n, hni, rfl⟩
+  · exact Or.inl ⟨hn, hku n i (Nat.le_of_not_gt hni)⟩
 
-/-- **A tower family gives a separable, sequentially compact, compact Hausdorff space with at least
-as many points as there are chains.** -/
-theorem IsTowerFamily.exists_compactum (h : IsTowerFamily 𝒜 ℬ) :
+/-- A family of infinite sets that are almost nested or almost disjoint, with countably many
+cofinal lower bounds for each decreasing sequence, gives a separable sequentially compact
+compact Hausdorff space. It has at least as many points as there are pairwise separated chains. -/
+theorem exists_towerFamily_compactum
+    (hinfinite : ∀ A ∈ 𝒜, A.Infinite)
+    (hnested : ∀ A ∈ 𝒜, ∀ B ∈ 𝒜, A ⊆* B ∨ B ⊆* A ∨ (A ∩ B).Finite)
+    (hbound : HasCountablyCofinalLowerBounds 𝒜)
+    (hsubset : ∀ C ∈ ℬ, C ⊆ 𝒜)
+    (hordered : ∀ C ∈ ℬ, ∀ A ∈ C, ∀ B ∈ C, A ⊆* B ∨ B ⊆* A)
+    (hseparated : ∀ C ∈ ℬ, ∀ D ∈ ℬ, C ≠ D → ∃ A ∈ C, ∃ B ∈ D, (A ∩ B).Finite) :
     ∃ (X : Type) (_ : TopologicalSpace X), CompactSpace X ∧ T2Space X ∧ SeparableSpace X ∧
       SeqCompactSpace X ∧ #ℬ ≤ #X := by
   classical
@@ -175,7 +224,7 @@ theorem IsTowerFamily.exists_compactum (h : IsTowerFamily 𝒜 ℬ) :
         have hs : {n | e n ∈ {x | x s = true} ∩ {x | x r = true}}.Finite :=
           hsr.subset fun n hn ↦ ⟨of_decide_eq_true hn.1, of_decide_eq_true hn.2⟩
         exact (hpre (hfin ((hopen s true).inter (hopen r true)) hs)).subset fun n hn ↦ hn
-      obtain ⟨D, hD, hDE⟩ := exists_undivided h hEmono hEdisj
+      obtain ⟨D, hD, hDE⟩ := exists_undivided hnested hbound hEmono hEdisj
       let φ := Nat.nth (· ∈ D)
       have hφ : StrictMono φ := Nat.nth_strictMono hD
       have hφD (n : ℕ) : φ n ∈ D := Nat.nth_mem_of_infinite hD n
@@ -198,7 +247,7 @@ theorem IsTowerFamily.exists_compactum (h : IsTowerFamily 𝒜 ℬ) :
         (∀ᶠ n in cofinite ⊓ 𝓟 A.val, e n s = b) → y.val s = b := by
       let G (A : C.val) : Filter ℕ := cofinite ⊓ 𝓟 A.val
       have hG (A : C.val) : (G A).NeBot := cofinite_inf_principal_neBot_iff.mpr
-        (h.infinite _ (h.subset _ C.property A.property))
+        (hinfinite _ (hsubset _ C.property A.property))
       have hle {A B : C.val} (hAB : A.val ⊆* B.val) : G A ≤ G B := by
         refine le_inf inf_le_left (le_principal_iff.mpr ?_)
         have h1 : (A.val \ B.val)ᶜ ∈ G A := mem_inf_of_left hAB.compl_mem_cofinite
@@ -207,7 +256,7 @@ theorem IsTowerFamily.exists_compactum (h : IsTowerFamily 𝒜 ℬ) :
         by_contra h
         exact hn ⟨hn', h⟩
       have hdir : Directed (· ≥ ·) G := fun A B ↦ by
-        rcases h.chain _ C.property _ A.property _ B.property with hAB | hBA
+        rcases hordered _ C.property _ A.property _ B.property with hAB | hBA
         · exact ⟨A, le_rfl, hle hAB⟩
         · exact ⟨B, hle hBA, le_rfl⟩
       have : (⨅ A, G A).NeBot := iInf_neBot_of_directed hdir hG
@@ -224,8 +273,9 @@ theorem IsTowerFamily.exists_compactum (h : IsTowerFamily 𝒜 ℬ) :
     choose y hy using hchain
     refine mk_le_of_injective (f := y) fun C D hCD ↦ ?_
     by_contra hne
-    obtain ⟨A, hA, B, hB, hAB⟩ := h.separated _ C.property _ D.property (Subtype.coe_ne_coe.mpr hne)
-    have hA' := h.subset _ C.property hA
+    obtain ⟨A, hA, B, hB, hAB⟩ :=
+      hseparated _ C.property _ D.property (Subtype.coe_ne_coe.mpr hne)
+    have hA' := hsubset _ C.property hA
     have h1 := hy C ⟨A, hA'⟩ true ⟨A, hA⟩
       (mem_inf_of_right (mem_principal.mpr fun n hn ↦ decide_eq_true hn))
     have h2 := hy D ⟨A, hA'⟩ false ⟨B, hB⟩ <| by
@@ -235,6 +285,14 @@ theorem IsTowerFamily.exists_compactum (h : IsTowerFamily 𝒜 ℬ) :
       exact decide_eq_false fun hnA ↦ hn ⟨hnA, hn'⟩
     rw [hCD, h2] at h1
     exact Bool.false_ne_true h1
+
+/-- **A tower family gives a separable, sequentially compact, compact Hausdorff space with at least
+as many points as there are chains.** -/
+theorem IsTowerFamily.exists_compactum (h : IsTowerFamily 𝒜 ℬ) :
+    ∃ (X : Type) (_ : TopologicalSpace X), CompactSpace X ∧ T2Space X ∧ SeparableSpace X ∧
+      SeqCompactSpace X ∧ #ℬ ≤ #X :=
+  exists_towerFamily_compactum h.infinite h.nested h.hasCountablyCofinalLowerBounds
+    h.subset h.chain h.separated
 
 /-- If there is a tower family with more than `𝔠` chains, then some separable, sequentially compact,
 compact Hausdorff space has more than `𝔠` points. -/

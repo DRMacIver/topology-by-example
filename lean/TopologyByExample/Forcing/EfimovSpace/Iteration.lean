@@ -48,7 +48,7 @@ theorem HasOrdinalTraceCovers.preservesColumns (ht : HasOrdinalTraceCovers N N')
 
 theorem preservesColumns_laver {D X F : ZFSet.{u}} {H : Set ZFSet.{u}}
     (hF : IsAssignments N (smallIdeal N D X) F)
-    (hX : IsGenExt N N' (ZFSet.prod Hechler.FS F) (IndependentSplitting.laverLe F) H)
+    (hX : IsGenExt N N' (ZFSet.prod natSeqs F) (IndependentSplitting.laverLe F) H)
     (hH : ∃ G ∈ N', ∀ p, p ∈ G ↔ p ∈ H) : PreservesColumns N N' :=
   fun _ hW hl _ hc ↦ hc.laver hW hl hF hX hH
 

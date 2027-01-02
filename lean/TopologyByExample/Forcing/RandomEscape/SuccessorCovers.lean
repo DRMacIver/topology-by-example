@@ -1,12 +1,13 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
 public import TopologyByExample.Forcing.FSRandom.Exhaust
 public import TopologyByExample.Forcing.RandomEscape.Book
+import TopologyByExample.Forcing.FSRandom.StageEvaluation
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -22,7 +23,10 @@ In the extension by the stage `β`, the trees of the answering conditions are pr
 forcing. So countably many of them cover the cylinder up to a null set.
 
 This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
-the direction of David R. MacIver.
+the direction of David R. MacIver. Codex (OpenAI's AI model) applied definability of cylinder
+covers under the direction of Vinicius de Oliveira Rodrigues.
+The common tree measure was applied by Codex (OpenAI's AI model) under the direction of
+Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -57,24 +61,14 @@ an answer below `K` to the input `m`, and whose restriction is above `w`. -/
 /-- The covering relation is definable. -/
 theorem definable_succCovers {M : Set ZFSet.{u}} [TransitiveModel M] {le₂ e β U s : ZFSet.{u}}
     (hle : le₂ ∈ M) (he : e ∈ M)
-    (hef : ∀ α ∈ aleph2In M, apply e α ∈ funsIn M (aleph1In M) (fsRndTreeNames M α))
     (hβ : β ∈ aleph2In M) (hU : U ∈ M) (hs : s ∈ M) : Definable3 M (SuccCovers M le₂ e β U s) := by
   have hβM := trans aleph2In_mem hβ
-  have h1 : aleph1In M ∈ M := aleph1In_mem
   have hP := fsDomain_mem (M := M) (insert_mem hβM hβM)
   have hFU := finSubsetsIn_mem hU
-  have hF1 := finSubsetsIn_mem h1
-  have hc : Definable2 M fun w S ↦ S ⊆ aleph1In M → fsRndUnionCovers M β le₂ e w s S :=
-    ((((definablePred_fsRndUnionCovers hle he hef).reindex
-      (fun | 0 => 0 | 1 => 2 | 2 => 1 | _ => 3)).spec hβM).spec hs).of_iff
-        fun _ _ ↦ ⟨fun h ↦ h hβ, fun h _ ↦ h⟩
-  have hd : Definable3 M fun m K w ↦ ∃ F ∈ finSubsetsIn M U, ∃ S ∈ finSubsetsIn M (aleph1In M),
-      (∀ ξ ∈ S, ∃ k ∈ K, ∃ r ∈ fsDomain M (insert β β), ZFSet.pair (ZFSet.pair m k) r ∈ F ∧
-        ZFSet.pair w (restrict r β) ∈ le₂ ∧ (ZFSet.pair β ξ ∈ r ∨ (ξ = ∅ ∧ β ∉ dom r))) ∧
-      (S ⊆ aleph1In M → fsRndUnionCovers M β le₂ e w s S) := by zfdef [hc]
-  refine hd.of_iff fun ρ _ ↦ exists_congr fun F ↦ and_congr_right fun _ ↦ exists_congr fun S ↦
-    and_congr_right fun hS ↦ and_congr_right fun _ ↦ ?_
-  exact ⟨fun h ↦ h ((mem_finSubsetsIn h1).mp hS).2.1, fun h _ ↦ h⟩
+  have hF1 := finSubsetsIn_mem (aleph1In_mem (M := M))
+  have hc := definable_fsRndUnionCovers hβM hle (apply_mem he hβM)
+  unfold SuccCovers LastLabel
+  zfdef [hc]
 
 variable {M : CTM.{u}} (b : Book M) {β U : ZFSet.{u}}
 
@@ -235,7 +229,7 @@ theorem exists_succCovers (hβ : β ∈ aleph2In M.carrier) (hU : U ∈ M.carrie
     obtain ⟨_, hj, hjc⟩ := hcs _ hrU
     obtain ⟨j, rfl⟩ := mem_omega_iff.mp hj
     have hA : A (zfNat j) η := ⟨k, hk, r, hr, hjc, (mem_genericSet hK.subset).mpr hrK, hrη⟩
-    refine ⟨j, (fsRndEffTree_posMeas (apply b.e β) g ζ).trans_le (fsRndMeas_mono fun x hx ↦
+    refine ⟨j, (fsRndEffTree_posMeas (apply b.e β) g ζ).trans_le (rndMeas_mono fun x hx ↦
       ZFSet.mem_inter.mpr ⟨h1 hx, ?_⟩)⟩
     rcases hFe hj with ⟨η', -, hA', h⟩ | ⟨-, h⟩
     · exact h ▸ hAu hA hA' ▸ h2 hx
@@ -282,7 +276,7 @@ theorem exists_succCovers (hβ : β ∈ aleph2In M.carrier) (hU : U ∈ M.carrie
         · exact hwS i hi x hx
   obtain ⟨hSM, hS1, -⟩ := (mem_finSubsetsIn h1M).mp hS
   obtain ⟨w₁, hw₁K, hw₁⟩ := exists_cond_fsRndUnionCovers M b.book_mem b.func b.e_mem hef hβ hsn hSM
-    hS1 hK (hJ.le.trans (fsRndMeas_mono fun x hx ↦ by
+    hS1 hK (hJ.le.trans (rndMeas_mono fun x hx ↦ by
       obtain ⟨h1, h2⟩ := ZFSet.mem_inter.mp hx
       obtain ⟨h2, i, hi, hx⟩ := ZFSet.mem_sep.mp h2
       exact ZFSet.mem_inter.mpr ⟨h1, ZFSet.mem_sep.mpr ⟨h2, hwS i hi x hx⟩⟩))

@@ -672,8 +672,33 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 400, "±†": 1, "+": 71, "+†": 1, "−": 192, "?": 150,
+        "Y": 108, "N": 491, "±": 410, "±†": 1, "+": 62, "+†": 1, "−": 196, "?": 145,
     }
+    for partition, power in itertools.product((False, True), repeat=2):
+        family = "partition" if partition else "noPartition"
+        stem = f"realised_{family}_uniformity_noTree"
+        name = f"{stem}_power" if power else stem
+        profile = matrix.profiles[name]
+        assert dict(Pa=partition, X=power, E=True, M=True, O=True).items() <= profile.exact.items()
+        label = f"TopologyByExample.Forcing.UniverseProfile.{stem}_compactLSpace ({name})"
+        assert matrix.direct[label] == profile.exact | dict(C2=True, UL=True, CL=True)
+        separability = profile.answers["L"]
+        hereditary_paracompactness = profile.answers["Hp"]
+        assert separability.symbol == "−"
+        assert hereditary_paracompactness.symbol == "±"
+        assert separability.negative == hereditary_paracompactness.negative
+        assert separability.negative.label == label
+    for name, prop, negative in (
+        ("mathias_cohen_noTree_power", "B", "TraceForest.exists_large_refined"),
+        ("noSouslin_cohen_power", "B", "TraceForest.exists_cohen_refined"),
+        ("mathias_cohen_noTree_power", "L", "PnRows.exists_coveredNodes_large_power"),
+        ("bigFamilies_cohen_noTree_power", "L", "PnRows.exists_coveredNodes_canjar_power"),
+        ("hechler_noTree_power", "L", "PnRows.exists_coveredNodes_hechler_power"),
+        ("narrow_noTree_power", "L", "PnRows.exists_coveredNodes_narrow_power"),
+    ):
+        answer = matrix.profiles[f"realised_{name}"].answers[prop]
+        assert answer.symbol == "±"
+        assert negative in answer.negative.label
     qset = matrix.profiles["realised_hechler_qset_noTree"].answers["L"]
     assert qset.symbol == "±"
     assert "FreeQSet.exists_hechler_qset" in qset.positive.label
@@ -708,7 +733,11 @@ def test_matrix_proofs(tables):
     assert small.symbol == "±"
     assert "BranchingTower." in small.positive.label
     assert "DiagonalQ.exists_joint" in small.negative.label
-    assert sum(len(p.complete) for p in matrix.profiles.values()) == 23
+    random_power = matrix.profiles["realised_random_bounding_power"]
+    assert random_power.answers["Tr"].symbol == "+"
+    witness, = random_power.complete.values()
+    assert "exists_random_bounding_power_induced" in witness.label
+    assert sum(len(p.complete) for p in matrix.profiles.values()) == 24
     report = StringIO()
     matrix.write_table(report)
     page = REPO_ROOT / "notes/forcing/topological-models/matrix.md"
@@ -758,7 +787,7 @@ def test_matrix_proofs(tables):
     matrix.write_full_csv(out)
     out.seek(0)
     assignments = list(csv.DictReader(out))
-    assert len({(r["exact"], r["further"]) for r in assignments}) == len(assignments) == 23
+    assert len({(r["exact"], r["further"]) for r in assignments}) == len(assignments) == 24
     for r in assignments:
         exact = dict(u.literals(r["exact"]))
         further = dict(u.literals(r["further"]))
@@ -1254,7 +1283,10 @@ def test_joint_families(tables):
     ladders = [lean.realised[key] for key, c in checks.items() if "LadderUniformisationIn N.carrier" in c["target"]]
     assert len({tuple(lean.assignment(m).values()) for m in ladders}) == 58
     assert all(m["UL"] and not m["F"] for m in ladders)
-    assert Counter((m["CD"], m["PP"]) for m in ladders) == {(True, False): 62, (False, True): 6}
+    assert Counter((m.get("CD"), m.get("PP")) for m in ladders) == {
+        (True, False): 62, (False, True): 6, (None, None): 4,
+    }
+    assert all(m["CL"] and not m["Hp"] for m in ladders if "CD" not in m and "PP" not in m)
     assert sum(not m["O"] and not m["Hp"] for m in ladders) == 33
     assert {m["O"] for m in ladders if m["BN"] and not m["Hp"]} == {False, True}
     for check in checks.values():
@@ -1395,12 +1427,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 17412, "checked": 101, "paper": 82,
-        "excluded": 3677, "undetermined": 2128,
+        "lean": 17419, "checked": 98, "paper": 82,
+        "excluded": 3677, "undetermined": 2124,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 813
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 690
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 809
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 686
     by_pattern = {tool.show(t.pattern): t for t in table}
     assert by_pattern["X, K, ~Al"].witness.level == "lean"
     for pattern in ("N, I, Hp", "A, I, Hp", "B, I, Hp"):

@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Extension.Model
 public import TopologyByExample.Forcing.LargeCardinals.Supercompact
 import TopologyByExample.Forcing.Names.Pools
 import TopologyByExample.Forcing.Precaliber.Toolkit
+import TopologyByExample.Forcing.Preservation.KappaCC
 
 /-!
 # Small forcing keeps supercompact cardinals
@@ -51,7 +52,7 @@ theorem all_mem (hκ : κ ∈ K) (hlam : lam ∈ K)
   obtain ⟨i, hiK, hif, hinj⟩ := hi
   obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable (M := K) (I := γ) (B := U)
     (P := fun ξ B ↦ ∀ x ∈ pKappaLambdaIn K κ lam,
-      x ∈ B ↔ ∀ y ∈ Y, ZFSet.pair y ξ ∈ i → R y x) hγK hUK (by tvdef [hR]) fun ξ hξ ↦ by
+      x ∈ B ↔ ∀ y ∈ Y, ZFSet.pair y ξ ∈ i → R y x) hγK hUK (by zfdef [hR]) fun ξ hξ ↦ by
         by_cases hy : ∃ y ∈ Y, ZFSet.pair y ξ ∈ i
         · obtain ⟨y, hy, hyi⟩ := hy
           refine ⟨_, h y hy, fun x hx ↦ ZFSet.mem_sep.trans ?_⟩
@@ -61,7 +62,7 @@ theorem all_mem (hκ : κ ∈ K) (hlam : lam ∈ K)
         · exact ⟨_, hU.top_mem, fun x hx ↦ ⟨fun _ y hy' hi' ↦ (hy ⟨y, hy', hi'⟩).elim,
             fun _ ↦ hx⟩⟩
   refine hU.mem_of_superset hκ hlam (hU.kappa_complete γ hγ g hg hgf)
-    (sep_mem_of_definable (by tvdef [hR]) hS) ZFSet.sep_subset fun x hx ↦ ?_
+    (sep_mem_of_definable (by zfdef [hR]) hS) ZFSet.sep_subset fun x hx ↦ ?_
   obtain ⟨hx, hx'⟩ := ZFSet.mem_sep.mp hx
   refine ZFSet.mem_sep.mpr ⟨hx, fun y hy ↦ ?_⟩
   obtain ⟨ξ, hξ, -⟩ := hif.2 y hy
@@ -77,16 +78,16 @@ theorem exists_trace (hκ : κ ∈ K) (hlam : lam ∈ K)
   have hS := pKappaLambdaIn_mem (M := K) hκ hlam
   have hUK := hU.mem
   let s := ZFSet.sep (fun y ↦ ∃ B ∈ U, ∀ x ∈ pKappaLambdaIn K κ lam, x ∈ B ↔ R y x) Y
-  have hs : s ∈ K := sep_mem_of_definable (by tvdef [hR]) hY
+  have hs : s ∈ K := sep_mem_of_definable (by zfdef [hR]) hY
   have hsep (y) (hy : y ∈ K) : ZFSet.sep (R y) (pKappaLambdaIn K κ lam) ∈ K :=
-    sep_mem_of_definable (by tvdef [hR]) hS
+    sep_mem_of_definable (by zfdef [hR]) hS
   have hsm (y) (hy : y ∈ Y) : y ∈ s ↔ ZFSet.sep (R y) (pKappaLambdaIn K κ lam) ∈ U := by
     refine ZFSet.mem_sep.trans ⟨fun ⟨_, B, hB, h⟩ ↦ ?_, fun h ↦ ⟨hy, _, h, fun x hx ↦
       ZFSet.mem_sep.trans (and_iff_right hx)⟩⟩
     exact hU.mem_of_superset hκ hlam hB (hsep y (trans hY hy)) ZFSet.sep_subset fun x hx ↦
       have hxS := (hU.mem_subset_pKappaLambda hκ hlam hB).2 hx
       ZFSet.mem_sep.mpr ⟨hxS, (h x hxS).mp hx⟩
-  have key := all_mem hκ hlam hU hY hγ hi (R := fun y x ↦ R y x ↔ y ∈ s) (by tvdef [hR])
+  have key := all_mem hκ hlam hU hY hγ hi (R := fun y x ↦ R y x ↔ y ∈ s) (by zfdef [hR])
     fun y hy ↦ by
       have hyK := trans hY hy
       by_cases h : y ∈ s
@@ -94,7 +95,7 @@ theorem exists_trace (hκ : κ ∈ K) (hlam : lam ∈ K)
         exact (hsm y hy).mp h
       · refine hU.mem_of_superset hκ hlam ((hU.sdiff_mem_iff hκ hlam (hsep y hyK)
           ZFSet.sep_subset).mpr fun h' ↦ h ((hsm y hy).mpr h'))
-          (sep_mem_of_definable (by tvdef [hR]) hS) ZFSet.sep_subset fun x hx ↦ ?_
+          (sep_mem_of_definable (by zfdef [hR]) hS) ZFSet.sep_subset fun x hx ↦ ?_
         obtain ⟨hx, hx'⟩ := ZFSet.mem_sdiff.mp hx
         exact ZFSet.mem_sep.mpr ⟨hx, fun h' ↦ (hx' (ZFSet.mem_sep.mpr ⟨hx, h'⟩)).elim,
           fun h' ↦ (h h').elim⟩
@@ -172,13 +173,13 @@ theorem isNormalFine_generated (hG : IsGeneric P G) (hκ : κ ∈ M.carrier) (h�
       ∃ y ∈ Y, ∃ B' ∈ U, ∀ x ∈ B', ZFSet.pair x y ∈ Z := by
     obtain ⟨D, hD, hDZ⟩ := exists_table hG hZ (prod_mem hS hY)
     obtain ⟨p, hp, hpU⟩ := exists_index hκ hlam hU P.P_mem hγ hi
-      (R := fun p x ↦ ∃ y ∈ Y, D p (ZFSet.pair x y)) (by tvdef [hD]) hB hGP fun x hx ↦ by
+      (R := fun p x ↦ ∃ y ∈ Y, D p (ZFSet.pair x y)) (by zfdef [hD]) hB hGP fun x hx ↦ by
         obtain ⟨y, hy, hxy⟩ := h x hx
         obtain ⟨p, hp, h'⟩ := (hDZ _ (ZFSet.pair_mem_prod.mpr ⟨hBS hB hx, hy⟩)).mp hxy
         exact ⟨p, hp, y, hy, h'⟩
     have hpM := trans P.P_mem (hGP p hp)
     obtain ⟨y, hy, hyU⟩ := exists_index hκ hlam hU hY hδ hYi
-      (R := fun y x ↦ D p (ZFSet.pair x y)) (by tvdef [hD]) hpU (g := {y | y ∈ Y})
+      (R := fun y x ↦ D p (ZFSet.pair x y)) (by zfdef [hD]) hpU (g := {y | y ∈ Y})
       (fun _ h ↦ h) fun x hx ↦ (ZFSet.mem_sep.mp hx).2
     refine ⟨y, hy, _, hyU, fun x hx ↦ ?_⟩
     obtain ⟨hx, h'⟩ := ZFSet.mem_sep.mp hx
@@ -194,7 +195,7 @@ theorem isNormalFine_generated (hG : IsGeneric P G) (hκ : κ ∈ M.carrier) (h�
     have h1N : zfNat.{u} 1 ∈ N := trans omega_mem (zfNat_mem_omega 1)
     have h02 : zfNat.{u} 0 ∈ zfNat 2 := zfNat_mem_iff.mpr (by omega)
     have h12 : zfNat.{u} 1 ∈ zfNat 2 := zfNat_mem_iff.mpr (by omega)
-    have hZ : Z ∈ N := sep_mem_of_definable (by tvdef) (prod_mem hSN h2N)
+    have hZ : Z ∈ N := sep_mem_of_definable (by zfdef) (prod_mem hSN h2N)
     obtain ⟨y, hy, B, hB, h⟩ := key hZ h2 (hκo.isTransitive.mem_trans (zfNat_mem_omega 2) hω)
       (hasInjectionIn_refl h2) hU.top_mem fun x hx ↦ by
         by_cases hxA : x ∈ A
@@ -215,7 +216,7 @@ theorem isNormalFine_generated (hG : IsGeneric P G) (hκ : κ ∈ M.carrier) (h�
       · exact (hy0 (ZFSet.pair_inj.mp he).2).elim
       · obtain ⟨rfl, -⟩ := ZFSet.pair_inj.mp he
         exact h'
-  refine ⟨sep_mem_of_definable (by tvdef) (powersetIn_mem hT), ZFSet.sep_subset, fun h ↦ ?_,
+  refine ⟨sep_mem_of_definable (by zfdef) (powersetIn_mem hT), ZFSet.sep_subset, fun h ↦ ?_,
     hm.mpr ⟨hT, fun _ h ↦ h, _, hU.top_mem, hST⟩, fun A hA B hB hAB ↦ ?_, fun A hA B hB ↦ ?_,
     fun A hA ↦ ?_, fun α hα ↦ ?_, fun δ hδ g hg hgf ↦ ?_, fun A hA g hg hgf hgr ↦ ?_⟩
   · obtain ⟨-, -, B, hB, hB0⟩ := hm.mp h
@@ -232,7 +233,7 @@ theorem isNormalFine_generated (hG : IsGeneric P G) (hκ : κ ∈ M.carrier) (h�
   · obtain ⟨hA, hAT⟩ := (mem_powersetIn hT).mp hA
     exact hultra hA hAT
   · have hαN : α ∈ N := trans (hs hlam) hα
-    refine hm.mpr ⟨sep_mem_of_definable (by tvdef) hT, ZFSet.sep_subset, _, hU.fine α hα,
+    refine hm.mpr ⟨sep_mem_of_definable (by zfdef) hT, ZFSet.sep_subset, _, hU.fine α hα,
       fun x hx ↦ ?_⟩
     exact ZFSet.mem_sep.mpr ⟨hST (ZFSet.mem_sep.mp hx).1, (ZFSet.mem_sep.mp hx).2⟩
   · have hδM := trans hκ hδ
@@ -242,7 +243,7 @@ theorem isNormalFine_generated (hG : IsGeneric P G) (hκ : κ ∈ M.carrier) (h�
     have hgm {ξ A} (hξ : ξ ∈ δ) : ZFSet.pair ξ A ∈ g ↔ A = apply g ξ :=
       ⟨fun h ↦ (apply_eq_of_mem hgF h).symm, fun h ↦ h ▸ pair_apply_mem hgF (hgd ▸ hξ)⟩
     have hgen : generated N κ lam U ∈ N :=
-      sep_mem_of_definable (by tvdef) (powersetIn_mem hT)
+      sep_mem_of_definable (by zfdef) (powersetIn_mem hT)
     have hsN : ZFSet.sep (fun x ↦ ∀ ξ ∈ δ, x ∈ apply g ξ) (pKappaLambdaIn N κ lam) ∈ N := by
       have he : ZFSet.sep (fun x ↦ ∀ ξ ∈ δ, x ∈ apply g ξ) (pKappaLambdaIn N κ lam) =
           ZFSet.sep (fun x ↦ ∀ ξ ∈ δ, ∃ A ∈ generated N κ lam U, ZFSet.pair ξ A ∈ g ∧ x ∈ A)
@@ -254,13 +255,13 @@ theorem isNormalFine_generated (hG : IsGeneric P G) (hκ : κ ∈ M.carrier) (h�
         rintro ⟨A, -, h, hx⟩
         exact (hgm hξ).mp h ▸ hx
       rw [he]
-      exact sep_mem_of_definable (by tvdef) hT
+      exact sep_mem_of_definable (by zfdef) hT
     refine (hultra hsN ZFSet.sep_subset).resolve_right fun h ↦ ?_
     obtain ⟨-, -, B, hB, hBs⟩ := hm.mp h
     let Z := ZFSet.sep (fun z ↦ ∃ x ∈ pKappaLambdaIn M.carrier κ lam, ∃ ξ ∈ δ,
       z = ZFSet.pair x ξ ∧ ∃ A ∈ generated N κ lam U, ZFSet.pair ξ A ∈ g ∧ x ∉ A)
       (ZFSet.prod (pKappaLambdaIn M.carrier κ lam) δ)
-    have hZ : Z ∈ N := sep_mem_of_definable (by tvdef) (prod_mem hSN hδN)
+    have hZ : Z ∈ N := sep_mem_of_definable (by zfdef) (prod_mem hSN hδN)
     obtain ⟨ξ, hξ, B', hB', h'⟩ := key hZ hδM hδ (hasInjectionIn_refl hδM) hB fun x hx ↦ by
       obtain ⟨hxT, hx'⟩ := ZFSet.mem_sdiff.mp (hBs hx)
       have : ∃ ξ ∈ δ, x ∉ apply g ξ := by
@@ -281,7 +282,7 @@ theorem isNormalFine_generated (hG : IsGeneric P G) (hκ : κ ∈ M.carrier) (h�
     have hgd := dom_eq_of_isFunc hgf
     obtain ⟨D, hD, hDZ⟩ := exists_table hG hg (prod_mem hS hlam)
     obtain ⟨p, hp, hpU⟩ := exists_index hκ hlam hU P.P_mem hγ hi
-      (R := fun p x ↦ ∃ α ∈ lam, α ∈ x ∧ D p (ZFSet.pair x α)) (by tvdef [hD]) hB hGP
+      (R := fun p x ↦ ∃ α ∈ lam, α ∈ x ∧ D p (ZFSet.pair x α)) (by zfdef [hD]) hB hGP
       fun x hx ↦ by
         have hα := apply_mem_codomain hgf (hBA hx)
         obtain ⟨p, hp, h'⟩ := (hDZ _ (ZFSet.pair_mem_prod.mpr ⟨hBS hB hx, hα⟩)).mp
@@ -295,7 +296,7 @@ theorem isNormalFine_generated (hG : IsGeneric P G) (hκ : κ ∈ M.carrier) (h�
       (apply_eq_of_mem hgF ((hDZ _ (ZFSet.pair_mem_prod.mpr
         ⟨(ZFSet.mem_sep.mp hx).1, hα⟩)).mpr ⟨p, hp, h⟩)).symm
     obtain ⟨f, hf, hff, hfs⟩ := exists_selector_of_definable (M := M.carrier) (I := B₁) (B := lam)
-      (P := fun x α ↦ α ∈ x ∧ D p (ZFSet.pair x α)) hB₁ hlam (by tvdef [hD])
+      (P := fun x α ↦ α ∈ x ∧ D p (ZFSet.pair x α)) hB₁ hlam (by zfdef [hD])
       fun x hx ↦ (ZFSet.mem_sep.mp hx).2
     obtain ⟨α, hα, h⟩ := hU.normal B₁ hpU f hf hff fun x hx ↦ (hfs x hx).1
     have hαN : α ∈ N := trans (hs hlam) hα
@@ -307,7 +308,7 @@ theorem isNormalFine_generated (hG : IsGeneric P G) (hκ : κ ∈ M.carrier) (h�
         exact and_congr_right fun hx ↦ ⟨fun h ↦ h ▸ pair_apply_mem hgF (hgd ▸ hx),
           fun h ↦ apply_eq_of_mem hgF h⟩
       rw [he]
-      exact sep_mem_of_definable (by tvdef) hAN
+      exact sep_mem_of_definable (by zfdef) hAN
     refine ⟨α, hα, hm.mpr ⟨hc, fun x hx ↦ hAT (ZFSet.mem_sep.mp hx).1, _,
       hU.inter_mem _ hB _ h, fun x hx ↦ ?_⟩⟩
     obtain ⟨hxB, hx⟩ := ZFSet.mem_inter.mp hx
@@ -336,10 +337,10 @@ theorem isRegularCardinalIn_extend (hG : IsGeneric P G) (hSC : IsSupercompactIn 
     ⟨fun h ↦ (apply_eq_of_mem hfF h).symm, fun h ↦ h ▸ pair_apply_mem hfF
       ((dom_eq_of_isFunc hff) ▸ hξ)⟩
   have h := all_mem hκN hκN hV hαN hα (hasInjectionIn_refl hαN)
-    (R := fun ξ x ↦ ∃ β ∈ κ, ZFSet.pair ξ β ∈ f ∧ β ∈ x) (by tvdef) fun ξ hξ ↦ by
+    (R := fun ξ x ↦ ∃ β ∈ κ, ZFSet.pair ξ β ∈ f ∧ β ∈ x) (by zfdef) fun ξ hξ ↦ by
       have hξN : ξ ∈ N := trans hαN hξ
       refine hV.mem_of_superset hκN hκN (hV.fine _ (apply_mem_codomain hff hξ))
-        (sep_mem_of_definable (by tvdef) hT) ZFSet.sep_subset fun x hx ↦ ?_
+        (sep_mem_of_definable (by zfdef) hT) ZFSet.sep_subset fun x hx ↦ ?_
       obtain ⟨hx, hx'⟩ := ZFSet.mem_sep.mp hx
       exact ZFSet.mem_sep.mpr ⟨hx, _, apply_mem_codomain hff hξ, (hfm hξ).mpr rfl, hx'⟩
   obtain ⟨-, B, hB, hBs⟩ := ZFSet.mem_sep.mp h

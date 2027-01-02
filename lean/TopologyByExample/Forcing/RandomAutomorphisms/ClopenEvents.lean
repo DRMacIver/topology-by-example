@@ -505,7 +505,7 @@ theorem closedIn_randomSet (he : e ∈ N) (hei : IsInjection ZFSet.omega κ e) (
       have h : zfNat.{u} 1 ∈ N := trans omega_mem (zfNat_mem_omega 1)
       zfdef [h]
     exact .bex' (.const omega_mem) (.and (Term.eq (var 0) (var 2)) (.bex' (.const hTN)
-      (.and (rnd_pureDelta0_domEq 0 1).toDefinablePred (.ball' (.var 1) (h3.iff h2)))))
+      (.and (pureDelta0_dom_eq 0 1).toDefinablePred (.ball' (.var 1) (h3.iff h2)))))
   refine ⟨a, ⟨e, he, hei, fun _ ↦ rfl⟩, fun n ↦ {x | word (along x e) n ∈ T}, ?_, ?_⟩
   · refine gen_of_evTerm ((EvTerm.of_trace (P := fun v ρ ↦ InTree T (de ℕ (ρ 0)) v) (var 0)
       h1).congr fun ρ ↦ ?_)

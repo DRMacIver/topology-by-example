@@ -60,12 +60,12 @@ noncomputable def goodPoset {E F₀ : ZFSet.{u}} {Good : ZFSet.{u} → Prop} (hE
   one := F₀
   P_mem := by
     have h := trans (finSubsetsIn_mem hE) hF₀
-    exact sep_mem_of_definable (by tvdef [hG]) (finSubsetsIn_mem hE)
+    exact sep_mem_of_definable (by zfdef [hG]) (finSubsetsIn_mem hE)
   le_mem := by
     have h := trans (finSubsetsIn_mem hE) hF₀
-    have hP := sep_mem_of_definable (P := fun F ↦ Good F ∧ F₀ ⊆ F) (by tvdef [hG])
+    have hP := sep_mem_of_definable (P := fun F ↦ Good F ∧ F₀ ⊆ F) (by zfdef [hG])
       (finSubsetsIn_mem hE)
-    exact pairSep_mem (by tvdef) hP hP
+    exact pairSep_mem (by zfdef) hP hP
   one_mem := trans (finSubsetsIn_mem hE) hF₀
   one_mem_P := ZFSet.mem_sep.mpr ⟨hF₀, h₀, fun _ h ↦ h⟩
   le_subset z hz := by
@@ -146,14 +146,14 @@ theorem exists_homogeneous_of_smallPrecaliberIn (hM : SmallPrecaliberIn M) {E : 
       (fun F hF ↦ (mem_goodPoset.mp (hanti.1 hF)).2.1) hAu
     exact hanti.2 F hF G hG' hne ((goodPoset_compat mono (hanti.1 hF) (hanti.1 hG')).mpr h)
   let Ext (p x : ZFSet.{u}) : Prop := Good (insert x p)
-  have hExt : Definable2 M Ext := by tvdef [hG]
+  have hExt : Definable2 M Ext := by zfdef [hG]
   -- the base
   obtain ⟨F₀, hF₀, h₀, hbase⟩ : ∃ F₀ ∈ finSubsetsIn M E, Good F₀ ∧ ∀ p ∈ finSubsetsIn M E,
       Good p → F₀ ⊆ p → ¬ IsCountableIn M (ZFSet.sep (Ext p) E) := by
     by_contra! hno
     let Q := goodPoset hE hG (empty_mem_finSubsetsIn hE) good₀
     let Few (p : ZFSet.{u}) : Prop := ∃ B ∈ M, IsCountableIn M B ∧ ∀ x ∈ E, Ext p x → x ∈ B
-    have hFew : Definable1 M Few := by tvdef [hExt]
+    have hFew : Definable1 M Few := by zfdef [hExt]
     let S := ZFSet.sep Few Q.P
     have hS : S ∈ M := sep_mem_of_definable hFew Q.P_mem
     obtain ⟨A, hA, hAS, hAm⟩ := exists_max_antichain_in_subset Q hS ZFSet.sep_subset
@@ -187,7 +187,7 @@ theorem exists_homogeneous_of_smallPrecaliberIn (hM : SmallPrecaliberIn M) {E : 
       (hasInjectionIn_finSubsetsIn hE aleph1In_mem isCardinalIn_aleph1In
         omega_subset_aleph1In hEi)
   let A := ZFSet.sep (fun a ↦ ∃ x ∈ E, a = insert x F₀) P.P
-  have hA : A ∈ M := sep_mem_of_definable (by tvdef) P.P_mem
+  have hA : A ∈ M := sep_mem_of_definable (by zfdef) P.P_mem
   have hone (x : ZFSet.{u}) (hx : x ∈ E) (p : ZFSet.{u}) (hp : p ∈ P.P) (h : Ext p x) :
       insert x F₀ ∈ A := by
     obtain ⟨hp1, hp2, hp3⟩ := mem_goodPoset.mp hp
@@ -228,12 +228,12 @@ theorem exists_homogeneous_of_smallPrecaliberIn (hM : SmallPrecaliberIn M) {E : 
         (mem_goodPoset.mp (ZFSet.mem_sep.mp (hZA ha)).1).1
       exact isCountableIn_of_isFiniteIn h1 h2)
   let X := ZFSet.sep (fun x ↦ insert x F₀ ∈ Z) E
-  have hX : X ∈ M := sep_mem_of_definable (by tvdef) hE
+  have hX : X ∈ M := sep_mem_of_definable (by zfdef) hE
   refine ⟨X, hX, ZFSet.sep_subset, fun hXc ↦ hZu ?_, fun F hF hFX ↦ ?_⟩
-  · refine isCountableIn_of_cover (R := fun x a ↦ a = insert x F₀) hX hZ hXc (by tvdef)
+  · refine isCountableIn_of_cover (R := fun x a ↦ a = insert x F₀) hX hZ hXc (by zfdef)
       (fun x hx ↦ ?_) fun a ha ↦ ?_
     · have hxM := trans hX hx
-      refine isCountableIn_of_finite (sep_mem₂ (R := fun x a ↦ a = insert x F₀) (by tvdef) hZ hxM)
+      refine isCountableIn_of_finite (sep_mem₂ (R := fun x a ↦ a = insert x F₀) (by zfdef) hZ hxM)
         ((Set.finite_singleton (insert x F₀)).subset fun a ha ↦ (ZFSet.mem_sep.mp ha).2)
     · obtain ⟨-, x, hx, rfl⟩ := ZFSet.mem_sep.mp (hZA ha)
       exact ⟨x, ZFSet.mem_sep.mpr ⟨hx, ha⟩, rfl⟩
@@ -305,7 +305,7 @@ theorem not_existsCccComplexIn_of_smallPrecaliberIn (hM : SmallPrecaliberIn M) :
   obtain ⟨f, hf, hff, hi⟩ := hasInjectionIn_aleph1_of_not_isCountableIn hE hEu
   have hfn := isFunction_of_isFunc hff
   let D := ZFSet.sep (fun x ↦ ∃ ξ ∈ aleph1In M, ZFSet.pair ξ x ∈ f) E
-  have hD : D ∈ M := sep_mem_of_definable (by tvdef) hE
+  have hD : D ∈ M := sep_mem_of_definable (by zfdef) hE
   have hDE : D ⊆ E := ZFSet.sep_subset
   have hfD : IsInjection (aleph1In M) D f := by
     refine ⟨⟨fun z hz ↦ ?_, hff.2⟩, fun x hx y hy z hz ↦ hi x hx y hy z (hDE hz)⟩
@@ -319,7 +319,7 @@ theorem not_existsCccComplexIn_of_smallPrecaliberIn (hM : SmallPrecaliberIn M) :
     obtain ⟨h1, h2, h3⟩ := (mem_finSubsetsIn hD).mp hF
     exact (mem_finSubsetsIn hE).mpr ⟨h1, fun x hx ↦ hDE (h2 hx), h3⟩
   obtain ⟨X, hX, hXD, hXu, h⟩ := exists_homogeneous_of_smallPrecaliberIn hM hD hDu hDi
-    (Good := (· ∈ 𝒞)) (by tvdef) (fun F hF G _ hFG h ↦ mono F (hfin hF) G h hFG)
+    (Good := (· ∈ 𝒞)) (by zfdef) (fun F hF G _ hFG h ↦ mono F (hfin hF) G h hFG)
     (fun x hx ↦ single x (hDE hx)) fun 𝒜 h𝒜 _ h𝒜C h𝒜u ↦ ccc 𝒜 h𝒜 (fun F hF ↦ h𝒜C F hF) h𝒜u
   refine hXu (hom X hX (fun x hx ↦ hDE (hXD hx)) fun F hF hFX ↦ h F ?_ hFX)
   obtain ⟨h1, -, h3⟩ := (mem_finSubsetsIn hE).mp hF

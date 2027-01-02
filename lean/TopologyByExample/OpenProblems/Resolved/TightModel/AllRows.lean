@@ -54,7 +54,7 @@ theorem to_all (ha : α ∈ aleph1In V) (hz : z ∈ D.rows α) : z ∈ D.allRows
   D.reading.mem_codes.mpr ⟨trans (D.rows_mem ha) hz, α, ha, D.row_func ha hz⟩
 
 /-- Under CH an index of all rows exists. -/
-theorem index_rows (hc : CHIn V) (hy : Small V D.Y) : Nonempty (Index V D.allRows) := by
+theorem index_rows (hc : CHIn V) (hy : SmallIn V D.Y) : Nonempty (Index V D.allRows) := by
   obtain ⟨f, hf, hi⟩ := D.reading.small hc hy
   exact ⟨f, D.allRows_mem, hf, hi⟩
 

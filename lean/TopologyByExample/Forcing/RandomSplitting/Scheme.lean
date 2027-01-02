@@ -9,19 +9,7 @@ public import TopologyByExample.Forcing.Definability.Operations
 public import TopologyByExample.Forcing.PartitionForcing.Rows
 public import TopologyByExample.Forcing.RandomSplitting.Cover
 public import TopologyByExample.Forcing.Sequence.Nodes
-import TopologyByExample.Forcing.HigherSouslin.Cardinals
-import TopologyByExample.Forcing.HigherSouslin.Chains
-import TopologyByExample.Forcing.HigherSouslin.Distributive
-import TopologyByExample.Forcing.HigherSouslin.GenericTree
-import TopologyByExample.Forcing.HigherSouslin.LowerBounds
-import TopologyByExample.Forcing.HigherSouslin.Model
-import TopologyByExample.Forcing.HigherSouslin.Poset
-import TopologyByExample.Forcing.HigherSouslin.PosetSize
-import TopologyByExample.Forcing.HigherSouslin.Sealing
-import TopologyByExample.Forcing.HigherSouslin.Sentence
-import TopologyByExample.Forcing.HigherSouslin.Sequences
-import TopologyByExample.Forcing.HigherSouslin.SmallForcing
-import TopologyByExample.Forcing.HigherSouslin.Souslin
+import TopologyByExample.Forcing.Sequence.Append
 
 /-!
 # Spreads from partitions into closed sets
@@ -75,7 +63,7 @@ private theorem exists_tree_recursion {S a : ZFSet.{u}} (hS : S ∈ K) (ha : a �
   have hQ : Definable3 K Q := by
     dsimp only [Q]
     zfdef [hR, hsn]
-    exact fun _ ha _ hb ↦ extBin_mem ha hb
+    exact fun _ ha _ hb ↦ snoc_mem_of_mem ha hb
   let f₀ := ZFSet.prod rndBinSeqs.{u} {a}
   have hf₀ : f₀ ∈ funsIn K rndBinSeqs.{u} S := by
     refine (mem_funsIn hB hS).mpr ⟨prod_mem hB (singleton_mem haK), fun z hz ↦ ?_, fun t ht ↦
@@ -245,7 +233,7 @@ theorem spikes_mem : spikes.{u} ∈ K := by
   have h1 : zfNat.{u} 1 ∈ K := trans omega_mem (zfNat_mem_omega 1)
   refine pairSep_mem ?_ hB hB
   zfdef [hsn]
-  exact fun _ ha _ hb ↦ extBin_mem ha hb
+  exact fun _ ha _ hb ↦ snoc_mem_of_mem ha hb
 
 private theorem mem_spikes {s t : ZFSet.{u}} (h : ZFSet.pair s t ∈ spikes.{u}) :
     ∃ v ∈ rndBinSeqs.{u}, s ⊆ v ∧ t = snoc v (zfNat 1) ∧
@@ -272,10 +260,10 @@ theorem exists_spike {s N : ZFSet.{u}} (hs : s ∈ rndBinSeqs.{u}) (hN : N ∈ Z
       exact (ZFSet.mem_irrefl _ h1).elim
     | succ k ih =>
       obtain ⟨v, hv, hsv, hk, h⟩ := ih
-      have hv0 := snoc_mem_rndBinSeqs hv empty_mem_zfNat_two
+      have hv0 := snoc_mem_rndBinSeqs hv zero_mem_two
       obtain ⟨m, hm, -⟩ := exists_isFunc_of_mem_rndBinSeqs hv
       refine ⟨_, hv0, fun _ h ↦ subset_snoc _ _ (hsv h), ?_, fun w hw b hb hsw hwb ↦ ?_⟩
-      · rw [dom_snoc' hv empty_mem_zfNat_two, hm]
+      · rw [dom_snoc' hv zero_mem_two, hm]
         rw [hm] at hk
         exact zfNat_subset_iff.mpr (Nat.succ_le_succ (zfNat_subset_iff.mp hk))
       rcases mem_snoc.mp (hwb (mem_snoc.mpr (.inl rfl))) with h1 | h1
@@ -375,7 +363,7 @@ private theorem exists_branching {R T : ZFSet.{u}} (hp : Partitions K R T) :
   refine ⟨X, Q, ⟨fun t ht ↦ (hBri.mp (hXQ t ht).1).1, fun t ht ↦ hT.2.1 (hXQ t ht).2.1,
     fun t ht ↦ (hXQ t ht).2.2.1, fun t ht b hb ↦ (hs t ht b hb).1,
     fun t ht b hb ↦ (hs t ht b hb).2.1,
-    fun t ht ↦ (hs t ht _ empty_mem_zfNat_two).2.2.1 rfl,
+    fun t ht ↦ (hs t ht _ zero_mem_two).2.2.1 rfl,
     fun t ht ↦ (hs t ht _ zfNat_one_mem_two).2.2.2 rfl⟩, h, hh, Br, hBr,
     fun t ht ↦ (hXQ t ht).1, fun t ht x q ↦ ?_⟩
   have hhi := isFunction_of_isFunc hhf

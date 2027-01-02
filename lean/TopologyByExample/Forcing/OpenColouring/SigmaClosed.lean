@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -22,6 +22,8 @@ the extension gives a cover of this kind in the ground model.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The use of the shared countable closure results was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -32,30 +34,7 @@ namespace TopologyByExample.Forcing
 
 open CaptureVertices TransitiveModel
 
-variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
-
-/-- A countably closed poset adds no subsets of a countable set. -/
-theorem IsSigmaClosed.mem_of_subset_countable (hP : IsSigmaClosed M.carrier P)
-    (hG : IsGeneric P G) {A S : ZFSet.{u}} (hA : A ∈ M.carrier)
-    (hAc : IsCountableIn M.carrier A) (hS : S ∈ (M.extend P hG).carrier) (hSA : S ⊆ A) :
-    S ∈ M.carrier := by
-  obtain ⟨e, he, hei⟩ := hAc
-  have hω := omega_mem (M := M.carrier)
-  have he' : e ∈ (M.extend P hG).carrier := subset_genericExtension P hG.one_mem he
-  let R := ZFSet.sep (fun n ↦ ∃ a ∈ S, ZFSet.pair a n ∈ e) ZFSet.omega
-  have hR : R ∈ M.carrier := by
-    refine ((mem_powersetIn hω).mp (sigmaClosed_powersetIn_omega_eq M P hP hG ▸
-      (mem_powersetIn omega_mem).mpr ⟨?_, ZFSet.sep_subset⟩)).1
-    exact sep_mem_of_definable (M := (M.extend P hG).carrier) (by zfdef) omega_mem
-  convert sep_mem_of_definable (M := M.carrier) (P := fun a ↦ ∃ n ∈ R, ZFSet.pair a n ∈ e)
-    (by zfdef) hA using 1
-  refine ZFSet.ext fun a ↦ ⟨fun ha ↦ ?_, fun ha ↦ ?_⟩
-  · obtain ⟨n, hn, -⟩ := hei.1.2 a (hSA ha)
-    exact ZFSet.mem_sep.mpr ⟨hSA ha, n, ZFSet.mem_sep.mpr
-      ⟨(ZFSet.pair_mem_prod.mp (hei.1.1 hn)).2, a, ha, hn⟩, hn⟩
-  · obtain ⟨haA, n, hn, han⟩ := ZFSet.mem_sep.mp ha
-    obtain ⟨hnω, b, hb, hbn⟩ := ZFSet.mem_sep.mp hn
-    exact hei.2 a haA b (hSA hb) n hnω han hbn ▸ hb
+variable {G : Set ZFSet.{u}}
 
 /-- A pair of the first colour is given by initial segments with no common extension. -/
 private theorem exists_segments {B x y : ZFSet.{u}} (h : OCAOpenPair B x y)
@@ -93,8 +72,8 @@ private theorem exists_segments {B x y : ZFSet.{u}} (h : OCAOpenPair B x y)
 
 /-- A countably closed poset does not make a set of reals `σ`-homogeneous for an open colouring. -/
 theorem sigmaClosed_preserves_not_ocaSigmaK1HomIn (M : CTM.{u}) (P : ForcingPoset M.carrier)
-    (hP : IsSigmaClosed M.carrier P) (hG : IsGeneric P G) {X B : ZFSet.{u}} (hX : X ∈ M.carrier)
-    (hXs : X ⊆ funsIn M.carrier ZFSet.omega.{u} ZFSet.omega.{u})
+    (hP : IsCountablyClosedIn M.carrier P) (hG : IsGeneric P G) {X B : ZFSet.{u}}
+    (hX : X ∈ M.carrier) (hXs : X ⊆ funsIn M.carrier ZFSet.omega.{u} ZFSet.omega.{u})
     (hn : ¬ OCASigmaK1HomIn M.carrier X B) : ¬ OCASigmaK1HomIn (M.extend P hG).carrier X B := by
   rintro ⟨C, hC, hCf, hcov, hhom⟩
   have hω := omega_mem (M := M.carrier)

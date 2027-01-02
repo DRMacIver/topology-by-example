@@ -54,33 +54,21 @@ theorem Name.value {P : ForcingPoset M.carrier} (ha : Name P a) (hG : IsGeneric 
 
 namespace Requirement
 
-/-- The environment presenting four names. -/
-def env (a b c d : ZFSet.{u}) : ℕ → ZFSet.{u}
-  | 0 => a
-  | 1 => b
-  | 2 => c
-  | _ => d
-
 /-- Uniform forcing for this particular test. -/
 def Forced (R : Requirement.{u}) (V : Set ZFSet.{u}) (P le p a b c d : ZFSet.{u}) :=
-  R.uniform.Forced V P le p (env a b c d)
+  R.uniform.Forced V P le p (env4 a b c d)
 
 /-- Uniform forcing on arbitrary definable terms. -/
 theorem forced_term (R : Requirement.{u}) {P l p a b c d : (ℕ → ZFSet.{u}) → ZFSet.{u}}
     (hP : DefTerm V P) (hl : DefTerm V l) (hp : DefTerm V p) (ha : DefTerm V a)
     (hb : DefTerm V b) (hc : DefTerm V c) (hd : DefTerm V d) :
     DefinablePred V fun ρ ↦ R.Forced V (P ρ) (l ρ) (p ρ) (a ρ) (b ρ) (c ρ) (d ρ) := by
-  refine R.uniform.forced_def hP hl hp (e := fun ρ ↦ env (a ρ) (b ρ) (c ρ) (d ρ)) ?_
+  refine R.uniform.forced_def hP hl hp (e := fun ρ ↦ env4 (a ρ) (b ρ) (c ρ) (d ρ)) ?_
   rintro (_ | _ | _ | _)
   exacts [ha, hb, hc, hd]
 
-private theorem env_mem (ha : Name P a) (hb : Name P b) (hc : Name P c) (hd : Name P d) :
-    ∀ n, env a b c d n ∈ V := by
-  rintro (_ | _ | _ | _)
-  exacts [ha.mem, hb.mem, hc.mem, hd.mem]
-
 private theorem env_name (ha : Name P a) (hb : Name P b) (hc : Name P c) (hd : Name P d) :
-    ∀ n, IsName P.P (env a b c d n) := by
+    ∀ n, IsName P.P (env4 a b c d n) := by
   rintro (_ | _ | _ | _)
   exacts [ha.isName, hb.isName, hc.isName, hd.isName]
 
@@ -94,14 +82,14 @@ include ha hb hc hd
 theorem truth (hG : IsGeneric P G) :
     R.test (M.extend P hG).carrier (val G a) (val G b) (val G c) (val G d) ↔
       ∃ p ∈ G, R.Forced M.carrier P.P P.le p a b c d :=
-  R.uniform.truth (env_mem ha hb hc hd) (env_name ha hb hc hd) hG
+  R.uniform.truth (env4_mem ha.mem hb.mem hc.mem hd.mem) (env_name ha hb hc hd) hG
 
 /-- Semantic characterisation of the uniform forcing predicate. -/
 theorem forced_iff (hp : p ∈ P.P) :
     R.Forced M.carrier P.P P.le p a b c d ↔
       ∀ G, ∀ hG : IsGeneric P G, p ∈ G →
         R.test (M.extend P hG).carrier (val G a) (val G b) (val G c) (val G d) :=
-  R.uniform.forced_iff (env_mem ha hb hc hd) (env_name ha hb hc hd) hp
+  R.uniform.forced_iff (env4_mem ha.mem hb.mem hc.mem hd.mem) (env_name ha hb hc hd) hp
 
 end Semantics
 

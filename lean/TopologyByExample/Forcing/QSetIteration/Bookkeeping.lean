@@ -334,7 +334,7 @@ theorem exists_nice_of_pow (M : CTM.{u}) (hpow : HasInjectionIn M.carrier
     test_iff B hl hφ (fun N _ F g ↦ hT M.carrier d Fn I N F g) hα hF
   refine ⟨B, fun β hβ hgood K hK ↦ ?_, fun F hF γ hγ hall ↦ ?_⟩
   · rcases hspec β hβ with h | ⟨-, h⟩
-    · exact (htest (B.index_lt hβ) (name_mem hβ)).mp h.2.2 K hK
+    · exact (htest (B.index_lt hβ) (name_mem (B := B) hβ)).mp h.2.2 K hK
     · have h' : FSIsPreorder M.carrier β (fsIterLe M.carrier f β) (apply f β) := hgood.1
       rw [h] at h'
       exact (not_fsIsPreorder_emptyRelationName (B.poset (B.index_lt hβ)).one_mem_P

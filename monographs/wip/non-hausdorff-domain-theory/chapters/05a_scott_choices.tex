@@ -1,0 +1,430 @@
+Fix $X,O,(G_i)$ as in \cref{thm:first-scott-choice}. Choose a decreasing
+open neighbourhood base $(U_n(x))_{n\in\N}$ at each point $x$.
+The equality
+\[
+                 \up x=\bigcap_n U_n(x)
+\]
+will let us impose an order inequality one open set at a time.
+The difficulty is that we do not know the neighbourhoods to impose
+on $x_{i+1}$ until we have chosen $x_i$. We shall choose $x_i$ from
+a decreasing sequence of compact sets in $G_i$. At the same time we
+collect points of $G_{i+1}$ above $x_i$, keeping enough freedom to
+start the procedure again in the next open set.
+
+\subsection{A lower bound that preserves choices}
+
+We need two facts about compact subsets of open sets. If
+$K\subseteq U$ with $K$ compact and $U$ open, then $K\llopen U$.
+In particular \cref{lem:scott-sequence} gives a point in $U$ below
+infinitely many terms of any sequence in $K$. Its proof uses only
+suprema that exist. Also we can insert a compact $L$ with
+$K\subseteq\Int L\subseteq L\subseteq U$. Cover $K$ by finitely
+many interiors of compact neighbourhoods inside $U$ and take the
+union of those neighbourhoods.
+
+We strengthen the first fact. A label $p_i\in K$ may come with
+instructions to choose further labels. The next lemma allows us to
+retain the ability to carry out all those instructions after taking
+a lower bound. We use countable ordinals as in the second-countable
+argument of He and Zhang~\cite{he-zhang-2026-scott}.
+
+\begin{lemma}\label{lem:scott-successors}
+Let $K\subseteq U$ with $K$ compact and $U$ open. For $i\in J$ let
+$p_i\in K$ and let $R_0(i)\supseteq R_1(i)\supseteq\cdots$ be
+nonempty sets of indices from $J$. Assume that for each
+$j\in R_n(i)$ some $R_m(j)$ is contained in $R_n(i)$.
+Inside any prescribed $R_n(i)$ there is a nonempty countable set
+$A$ with
+\[
+     A\cap R_m(j)\ne\varnothing \quad(j\in A,\ m\in\N)
+\]
+such that the $p_j$ for $j\in A$ have a common lower bound in $U$.
+\end{lemma}
+
+\begin{proof}
+We may suppose that $J$ is countable. Starting with the given index,
+repeatedly adjoin one member of every successor set of each index
+included so far. The union over countably many steps is countable,
+and intersecting every successor set with it preserves the assumptions.
+
+For $x\in X$ and each countable ordinal $\alpha$, define
+$S_\alpha(x)$ by recursion. We put $i\in S_\alpha(x)$ precisely when
+\[
+   x\le p_i\quad\text{and}\quad
+   R_n(i)\cap S_\beta(x)\ne\varnothing
+              \quad\text{for every }\beta<\alpha,\ n\in\N.
+\]
+Membership persists on decreasing $\alpha$ or lowering $x$, by
+induction.
+
+\emph{Reaching each countable ordinal.}
+We claim that for every open $V$ containing $K$, every $R_n(i)$
+meets $S_\alpha(x)$ for some $x\in V$. At zero choose any successor
+and use its own label. Suppose $\alpha>0$ and the claim holds for
+all smaller ordinals. Insert compact sets $T,L$ with
+\[
+  K\subseteq\Int T,\qquad T\subseteq\Int L,\qquad L\subseteq V.
+\]
+Fix $R_n(i)$. Seek an $a\in R_n(i)$ such that for every $\beta<\alpha$
+and every $m$ there are
+\begin{equation}\label{eq:scott-join}
+  z\in T,\qquad b\in R_m(a)\cap S_\beta(z),\qquad
+  w\in L,\quad w\le z,\quad w\le p_a.
+\end{equation}
+If there is one, take a nondecreasing sequence $\beta_m<\alpha$
+cofinal below $\alpha$, by taking successive maxima in an enumeration
+with repetitions. Choose the witnesses in \eqref{eq:scott-join}
+for $(\beta_m,m)$. Some $x\in V$ lies below infinitely many $w_m$.
+Then $x\le p_a$ and the corresponding $b_m$ belong to
+$R_m(a)\cap S_{\beta_m}(x)$. These indices suffice for every
+$\beta<\alpha$ and every precision, so $a\in S_\alpha(x)$.
+
+Otherwise choose a failed pair $(\beta(a),m(a))$ for each
+$a\in R_n(i)$. Starting with $R_n(i)$ as our current successor
+set, choose $a_k$ in the current set and $z_k\in\Int T$ such that
+$a_k\in S_{\gamma_k}(z_k)$, where
+\[
+   \gamma_k=\max\bigl(\{0\}\cup\{\beta(a_j):j<k\}\bigr)<\alpha .
+\]
+This uses the induction hypothesis in $\Int T$. Replace the current
+set by an $R_l(a_k)$ contained in it with $l\ge m(a_k)$. For $j<k$
+we obtain
+\[
+   a_k\in R_{m(a_j)}(a_j)\cap S_{\beta(a_j)}(z_k).
+\]
+Any common lower bound of $z_j,z_k$ in $L$ would also lie below
+$p_{a_j}$ and would give \eqref{eq:scott-join} for the failed pair
+at $a_j$. But \cref{lem:scott-sequence} gives such a pair of terms
+of $(z_k)$ and a common lower bound in $\Int L$. This proves the claim.
+
+\emph{Getting one lower bound.}
+Insert a compact $P$ with $K\subseteq\Int P\subseteq P\subseteq U$.
+For each countable ordinal $\alpha$ consider the family
+\[
+   \mathcal F_\alpha=
+   \{F\subseteq J:F\text{ finite},\ \exists x\in P,\ F\subseteq S_\alpha(x)\}.
+\]
+These families decrease. There are only countably many finite subsets
+of $J$, so the families stabilise at some countable ordinal $\delta$.
+Indeed, take the supremum of the first ordinals at which individual
+finite sets drop out, with supremum zero for an empty list.
+
+By the claim in $\Int P$, some singleton from the prescribed successor
+set belongs to $\mathcal F_\delta$. Start with it. Given a finite set
+in $\mathcal F_\delta$ at step $k$, use its membership in
+$\mathcal F_{\delta+1}$ to choose a witness $x\in P$. For each index
+$i$ in the set adjoin one member of $R_k(i)\cap S_\delta(x)$. The
+enlarged set belongs to $\mathcal F_\delta$, so we can continue.
+
+The union $D$ of these finite sets meets every $R_m(j)$ for $j\in D$,
+since we can take a step $k\ge m$ after $j$ has appeared. Every finite
+subset of $D$ belongs to $\mathcal F_\delta$. Consequently the closed
+sets $\down p_j$ for $j\in D$ have the finite intersection property
+in $P$. A point of their intersection in $P$ is the required lower
+bound. Intersect $D$ with the prescribed successor set to obtain $A$.
+It still contains our initial index from this set, and for each of
+its members all sufficiently fine successor sets lie inside the
+prescribed one.
+\end{proof}
+
+\subsection{Compact sets with a bound}
+
+We use open sets $W$ equipped with a compact exhaustion
+$W=\bigcup_n L_n$ such that $L_n\subseteq\Int L_{n+1}$. A
+\emph{piece} for $W$ consists of a compact set $P$ and a bound
+$b_P\in W$ satisfying
+\begin{equation}\label{eq:scott-piece}
+ P\subseteq\down b_P,\qquad
+ W\cap\down b_P\subseteq\up P.
+\end{equation}
+The set $P$ need not lie in $W$. It is nonempty since $b_P$ itself
+must be above a member of $P$. A \emph{refinement} $Q$ uses the same
+$W$, is relatively closed in $P$ and has $b_Q\le b_P$.
+This relation is reflexive and transitive. For any $z\in W$ with
+$z\le b_P$, we can refine to $P\cap\down z$ with bound $z$.
+Indeed, each member of $W\cap\down z$ lies above a point of $P$
+which necessarily lies below $z$.
+
+Call $a\in P$ an \emph{anchor} if every open neighbourhood of $a$
+contains a refinement of $P$. The refinement may omit $a$. An anchor
+of any refinement of $P$ is also an anchor of $P$.
+
+\begin{lemma}\label{lem:scott-anchor}
+The anchors of $P$ form a refinement with bound $b_P$.
+\end{lemma}
+
+\begin{proof}
+First we prove existence. Otherwise $P$ is covered by finitely many
+open sets containing no refinement. Delete them in order. At the
+first deletion that destroys the second inclusion in
+\eqref{eq:scott-piece}, some $z\in W\cap\down b_P$ loses all its
+predecessors in the remaining set. Just before this deletion the
+remainder $R$ was a refinement with the original bound, since only
+open sets had been deleted. Thus $R\cap\down z$ with bound $z$ is
+a refinement contained in the open set being deleted, a contradiction.
+
+The anchors form a relatively closed set, since an open set containing
+no refinement misses every anchor. For each $z\in W\cap\down b_P$,
+choose an anchor of $P\cap\down z$ with bound $z$. This is an anchor
+of $P$ below $z$, giving the required coverage.
+\end{proof}
+
+Say that two points are \emph{compatible in} $V\subseteq X$ when
+they have a common lower bound in $V$. The points compatible with
+$d$ in $V$ form the upper set
+\[
+                 H_V(d)=\up(V\cap\down d).
+\]
+To start a piece in the next dense open set we need compatibility
+with the bound of the present one.
+
+As in \cref{ch:coherent-scott}, choose a maximal family $\mathcal I$
+of upper sets containing $\varnothing$, closed under finite unions,
+with every member having dense complement in $X$. Call an upper set
+outside $\mathcal I$ essential. Here we use $A=X$ in the argument
+for \eqref{eq:essential-test} and \cref{lem:avoid-many}. Neither
+argument uses irreducibility or infima. We recall both facts.
+\begin{itemize}
+  \item For each essential $C$ some nonempty open $U$ and
+    $B\in\mathcal I$ satisfy $U\setminus B\subseteq C$, by maximality.
+  \item The union of countably many members of $\mathcal I$ has dense
+    complement. In any nonempty open set choose points in a smaller
+    compact neighbourhood, avoiding successively longer finite unions.
+    This is possible in its interior. A lower bound in the original
+    open set of infinitely many chosen points avoids the whole union.
+\end{itemize}
+
+Call $P$ \emph{viable} if $H_W(d)$ is essential for every
+$d\in W\cap\down b_P$. This passes to refinements.
+
+\begin{lemma}\label{lem:scott-viable}
+For any nonempty open $U$ and $B\in\mathcal I$ there is a viable
+piece in $U\setminus B$. Given a viable piece $P$ for $W$ and a dense
+open set $G$, there is a viable piece in $G\cap H_W(b_P)$.
+\end{lemma}
+
+\begin{proof}
+Choose a compact $K\subseteq U$ with nonempty interior. Inside
+$\Int K$, construct a nonempty $W$ with the indicated exhaustion.
+Take a singleton as $L_0$ and enlarge each $L_n$ to a compact
+neighbourhood $L_{n+1}$ inside $\Int K$. Their union is open.
+
+Let $D_n$ consist of the $d\in L_n$ for which $H_W(d)\in\mathcal I$.
+By \cref{cor:finite-reps} applied in $L_n\llopen W$, there is a
+finite $F_n\subseteq D_n$ with
+\[
+  D_n\subseteq \bigcup_{d\in F_n} H_W(d)\in\mathcal I.
+\]
+Choose $b\in W$ outside $B$ and all these unions. They are upper,
+so every predecessor of $b$ in $W$ avoids the $D_n$. It follows that
+$K\cap\down b$ with bound $b$ is viable. It is relatively closed
+in $K$, lies in $U\setminus B$ and contains $W\cap\down b$.
+
+For the second assertion, $H_W(b_P)$ is essential. Choose a nonempty
+open $U$ and $B\in\mathcal I$ with $U\setminus B\subseteq H_W(b_P)$.
+Apply the first assertion to $U\cap G$ and $B$.
+\end{proof}
+
+\subsection{Preserving compatibility}
+
+There are two open sets to keep track of. The present piece $P$ uses
+$W$. From the preceding piece we inherit an open set $V$ with compact
+exhaustion $(M_n)$. We want to be able to refine $P$ near its anchor
+while keeping a common predecessor in $V$ with a specified point.
+
+A set \emph{persists} in a piece if it meets every refinement.
+An anchor $a$ of $P$ is \emph{strong for $V$} if it satisfies the
+following condition at every level $n$.
+\begin{quote}
+For each $d\in M_n$ below $a$, every open neighbourhood of $a$
+contains a refinement $Q$ of $P$ in which $H_{M_{n+1}}(d)$ persists.
+\end{quote}
+
+\begin{lemma}\label{lem:scott-level}
+For a fixed $n$, every refinement of $P$ has a further refinement
+all of whose points satisfy the displayed condition for $P$ at level $n$.
+\end{lemma}
+
+\begin{proof}
+Suppose this is false below some refinement $P_0$. In $P_j$ we can
+choose an anchor $a_j$ failing the condition, since the anchors form
+a refinement by \cref{lem:scott-anchor}. Take witnesses $d_j\in M_n$
+below $a_j$ and an open neighbourhood of $a_j$. Refine $P_j$ inside
+this neighbourhood. The result is a refinement of $P$, so by failure
+of the condition it has a further refinement $P_{j+1}$ disjoint from
+$H_{M_{n+1}}(d_j)$.
+
+For $k>j$ we have $d_k\le a_k\in P_{j+1}$. Hence $d_j,d_k$ cannot
+share a lower bound in $M_{n+1}$. This contradicts
+\cref{lem:scott-sequence} for $M_n\subseteq\Int M_{n+1}$.
+\end{proof}
+
+\begin{lemma}\label{lem:scott-strong}
+Suppose $K\subseteq U$ with $K$ compact and $U$ open. If $H_K(d)$
+persists in $P$, there is a strong anchor of $P$ for $V$ in $H_U(d)$.
+\end{lemma}
+
+\begin{proof}
+For every refinement $R$ of $P$ choose an anchor $a_R$ of $R$ in
+$H_K(d)$. This is possible by persistence applied to the refinement
+consisting of the anchors of $R$. Choose a label $y_R\in K$ below
+both $d$ and $a_R$.
+
+As successors of $R$ at precision $n$ take all refinements $S$ of $R$
+inside $U_n(a_R)$ whose points are anchors of $P$ satisfying the
+displayed condition for $P$ at every level up to $n$. Such successors
+exist. First refine inside $U_n(a_R)$, then restrict to the anchors
+of the resulting piece and apply \cref{lem:scott-level} successively
+for the finitely many levels. These successor sets decrease with $n$.
+A successor of $S$ at the same precision is still a successor of $R$.
+
+Apply \cref{lem:scott-successors} to the labels $y_R$, starting with
+the successors of $P$ at precision zero. We get a nonempty family
+of refinements with successors in the family at every precision,
+and a $c\in U$ below all their labels. Thus $c\le d$ and $c\le a_R$
+throughout the family.
+
+Follow successors in the family. At step $j$ take precision $n\ge j$
+so large that $U_n(a_R)\subseteq U_j(c)$, possible because $U_j(c)$
+contains the current anchor $a_R$. The pieces are nested nonempty
+relatively closed subsets of the initial compact piece. A point of
+their intersection is an anchor of $P$ satisfying the condition at
+every level, and it is above $c$ because it lies in every $U_j(c)$.
+\end{proof}
+
+Every piece has a strong anchor for $V$. Take $K=P$, $U=X$ and
+$d=b_P$ in \cref{lem:scott-strong}, since $P\subseteq H_P(b_P)$.
+The following consequence explains why we required persistence.
+
+\begin{corollary}\label{cor:scott-prepare}
+Let $a$ be a strong anchor of $P$ for $V$, and $d\in V$ with $d\le a$.
+Inside any open neighbourhood of $a$ we can refine $P$ to a piece $Q$
+such that every refinement $R$ of $Q$ has a strong anchor of its own
+for $V$ compatible with $d$ in $V$.
+\end{corollary}
+
+\begin{proof}
+Choose $n$ with $d\in M_n$ and take $Q$ by the condition at level $n$.
+Then $H_{M_{n+1}}(d)$ persists in every refinement $R$ of $Q$.
+Apply \cref{lem:scott-strong} to $R$ with $K=M_{n+1}$ and $U=V$.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\subsection{Refining a finite tree}
+
+At index $i$ take a viable piece $P\subseteq G_i$ for $W$ and mark
+a strong anchor $a$ for the preceding open set $V$. We can take
+$V=W$ at the start. Give this node a finite list of children,
+possibly empty, at index $i+1$. Each child uses $W$ as its preceding
+open set and has mark above $b_P$. We work with finite trees obeying
+these rules throughout.
+
+A refinement of a tree at precision $n$ obeys three further rules.
+\begin{enumerate}
+  \item The root piece refines $P$ inside $U_n(a)$. Its mark is a
+    strong anchor for the same $V$.
+  \item The list of children is nonempty and retains every old child
+    together with its subtree.
+  \item For each old child, the list also includes a refinement of
+    its subtree at precision $n$.
+\end{enumerate}
+The third rule refers only to smaller trees. The second rule allows
+us to use the third again later with higher precision.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  root/.style={draw=linknavy,rounded corners=2pt,fill=boxbg,
+               minimum width=1.3cm,minimum height=0.7cm},
+  old/.style={draw=linknavy,circle,minimum size=0.77cm,inner sep=1pt},
+  add/.style={old,draw=accentteal,fill=accentteal!10},
+  note/.style={font=\small\sffamily,text=linknavy}]
+  \node[root] (p) at (0,0) {$P$};
+  \node[old] (f) at (-0.85,-1.5) {$F$};
+  \node[old] (g) at (0.85,-1.5) {$G$};
+  \draw[linknavy] (f)--(p)--(g);
+  \draw[-{Stealth},thick,accentteal] (1.3,0) -- node[above,note] {precision $n$} (4.2,0);
+  \node[root] (r) at (6.3,0) {$R$};
+  \node[old] (f0) at (3.3,-1.5) {$F$};
+  \node[old] (g0) at (4.6,-1.5) {$G$};
+  \node[add] (f1) at (6.1,-1.5) {$F'$};
+  \node[add] (g1) at (7.4,-1.5) {$G'$};
+  \node[add] (h) at (9.1,-1.5) {$H$};
+  \draw[linknavy] (f0)--(r)--(g0);
+  \draw[accentteal] (f1)--(r)--(g1) (r)--(h);
+  \node[note] at (3.95,-2.35) {retained};
+  \node[note] at (6.75,-2.35) {refinements};
+  \node[note] at (9.1,-2.35) {fresh};
+\end{tikzpicture}
+\caption{Each circle represents an entire subtree. Lowering the new
+bound $b_R$ lets us put it below the marks of all five children.}
+\label{fig:scott-children}
+\end{figure}
+
+\begin{lemma}\label{lem:scott-tree}
+Every finite tree has a refinement at every precision $n$. Given
+$d\in V$ below the root mark $a$, we may additionally require that
+the new root mark be compatible with $d$ in $V$.
+\end{lemma}
+
+\begin{proof}
+Induct on the tree, with the additional requirement optional. Choose
+a refinement $Q$ of $P$ inside $U_n(a)$ by \cref{cor:scott-prepare}
+if $d$ is specified, or just by the anchor property otherwise.
+
+By \cref{lem:scott-viable} start a fresh child with piece inside
+$G_{i+1}\cap H_W(b_Q)$. Mark a strong anchor for $W$ in this piece
+and give it no children. Choose $b\in W$ below both this mark and
+$b_Q$. This gives us a child even if the original tree was a leaf.
+
+Retain all the old children and process them in turn, as illustrated
+in \cref{fig:scott-children}. For an old child with mark $a_F$,
+\[
+                b\le b_Q\le b_P\le a_F .
+\]
+Apply the induction hypothesis to this child with the additional
+requirement for $b$ in $W$. Add the resulting subtree to the new
+list. Replace $b$ by a common lower bound in $W$ of $b$ and the
+mark of this new subtree. It remains below all the marks already
+considered.
+
+Finally take $R=Q\cap\down b$ with bound $b$. It is viable and
+its bound is below the mark of every child. Choose a strong anchor
+of $R$ for $V$, compatible with $d$ if requested. This last choice
+is possible because we prepared $Q$ before processing the children.
+\end{proof}
+
+\Needspace{24\baselineskip}
+\subsection{Passing to the next open set}
+
+\begin{proof}[Proof of \cref{thm:first-scott-choice}]
+At index $i$ suppose we have a nonempty family of trees in which
+each tree has refinements at arbitrarily high precisions. Let $D_j$
+be a sequence of open sets, each containing every root mark in this
+family. Starting at any tree, take successive refinements within
+the family. At step $j$ use precision $n\ge j$ large enough that
+$U_n(a)\subseteq D_j$ at the present mark $a$.
+
+The nested root pieces are nonempty and relatively closed in the
+first one, which is compact. A point $y$ of their intersection
+belongs to $G_i\cap\bigcap_j D_j$. Collect all children of all the
+successive roots. They give a nonempty family at index $i+1$,
+with two properties.
+\begin{itemize}
+  \item Each child is retained at every subsequent step, so it receives
+    refinements in this family at arbitrarily high precisions.
+  \item Every root mark in this new family lies above $y$, since $y$
+    belongs to the parent piece at the step where the child appears.
+\end{itemize}
+
+At index zero take all trees with root piece inside $O$. There is
+one by \cref{lem:scott-viable} in $O\cap G_0$, taking an empty list
+of children. By \cref{lem:scott-tree} this family admits the required
+refinements. Use $D_j=O$ for all $j$ to obtain a point $x_0$ and
+a family at index one.
+
+Having obtained $x_i$, take $D_j=U_j(x_i)$ in the new family.
+These opens contain every root mark, so the next point $x_{i+1}$
+belongs to $G_{i+1}$ and lies above $x_i$. This gives the required
+increasing sequence.
+\end{proof}

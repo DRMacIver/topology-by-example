@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Definability.Choice
 public import TopologyByExample.Forcing.MartinAxiom.Statement
 public import TopologyByExample.Forcing.MixedIteration.Basic
+import TopologyByExample.Forcing.Combinatorics.DeltaSystem
 import TopologyByExample.Forcing.Poset.Inclusion
 import TopologyByExample.Forcing.PartitionForcing.Width
 

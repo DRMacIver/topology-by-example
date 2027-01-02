@@ -69,10 +69,10 @@ private theorem exists_colour {P D δ s : ZFSet.{u}} (hS : S ∈ V)
       ∃ j ∈ ZFSet.omega, (∃ l ∈ ZFSet.omega, m ∈ l ∧ Codes p l k c j) ∧
         Offers V S P e D δ s F j := by
   by_contra! hno
-  obtain ⟨F, hF, m, hm, h0⟩ := hno _ empty_mem_zfNat_two
+  obtain ⟨F, hF, m, hm, h0⟩ := hno _ zero_mem_two
   obtain ⟨G, hG, n, hn, h1⟩ := hno _ zfNat_one_mem_two
   obtain ⟨j, hj, hmj, ho⟩ := hall _ (union_mem_finSubsetsIn (boundedSets_mem hS) hF hG) _
-    (omega_union hm hn)
+    (union_mem_omega hm hn)
   obtain ⟨-, -, l, hl, k, hk, c, hc, hml, hjc⟩ := mem_intervalRows.mp hmj
   rcases eq_zero_or_one_of_mem_two hc with rfl | rfl
   · exact h0 k hk j hj ⟨l, hl,

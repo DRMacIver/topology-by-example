@@ -127,11 +127,11 @@ theorem equal_level (hg : IsGeneric D.poset G) (hs : s ∈ G) (ht : t ∈ G)
     (hd : dom s = dom t) : s = t := by
   have h := isBranch_of_isGeneric D.tree D.souslin hg
   rcases h.chain s hs t ht with he | he
-  · have hr := TreePoset.subset_of_dom (TreePoset.tree_isFunction D.souslin (hg.subset ht))
-      (x := t) (fun _ h ↦ h) he (by rw [hd])
+  · have hr := subset_of_dom_subset (TreePoset.tree_isFunction D.souslin (hg.subset ht))
+      (p := t) (fun _ h ↦ h) he (by rw [hd])
     exact ZFSet.ext fun _ ↦ ⟨fun h ↦ he h, fun h ↦ hr h⟩
-  have hr := TreePoset.subset_of_dom (TreePoset.tree_isFunction D.souslin (hg.subset hs))
-    (x := s) (fun _ h ↦ h) he (by rw [hd])
+  have hr := subset_of_dom_subset (TreePoset.tree_isFunction D.souslin (hg.subset hs))
+    (p := s) (fun _ h ↦ h) he (by rw [hd])
   exact ZFSet.ext fun _ ↦ ⟨fun h ↦ hr h, fun h ↦ he h⟩
 
 /-- Evaluation is single-valued. -/

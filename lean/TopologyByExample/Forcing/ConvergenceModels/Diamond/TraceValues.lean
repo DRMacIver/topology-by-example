@@ -111,7 +111,7 @@ theorem isSacksTree_agree (hπV : π ∈ V) (hy : y ∈ V)
     have hf2 (j : ℕ) : f j ∈ zfNat 2 := by
       unfold f
       split_ifs with h
-      exacts [h.choose_spec.1, empty_mem_zfNat_two]
+      exacts [h.choose_spec.1, zero_mem_two]
     have hfy {j : ℕ} {c : ZFSet.{u}} (hc : c ∈ zfNat 2) (h : ZFSet.pair (zfNat j) c ∈ y) :
         f j = c := by
       have h' : ∃ b ∈ zfNat 2, ZFSet.pair (zfNat j) b ∈ y := ⟨c, hc, h⟩
@@ -131,7 +131,7 @@ theorem isSacksTree_agree (hπV : π ∈ V) (hy : y ∈ V)
         obtain ⟨rfl, rfl⟩ := Nat.pair_eq_pair.mp h3
         exact (hi.ne rfl).elim
       · exact ((mem_agree hπ).mp hvA).2 n i hi b' hb' c hc h1 h2
-    exact ⟨v, hvA, htv, hsn empty_mem_zfNat_two, hsn zfNat_one_mem_two⟩
+    exact ⟨v, hvA, htv, hsn zero_mem_two, hsn zfNat_one_mem_two⟩
 
 /-- **A perfect tree with prescribed values.** Along each branch of the tree the function which is
 read takes each value at infinitely many members of each set of the countable family. -/
@@ -169,7 +169,7 @@ theorem exists_tree_values (hπV : π ∈ V) {I Y : ZFSet.{u}} (hI : I ∈ V) (h
       obtain ⟨t, ht, -, hst, h1, -⟩ := exists_bits hs hN
         (h := fun j ↦ if j = Nat.pair n l then zfNat 1 else ∅) (fun j ↦ by
           split_ifs
-          exacts [zfNat_one_mem_two, empty_mem_zfNat_two]) (L := Nat.pair n l + 1)
+          exacts [zfNat_one_mem_two, zero_mem_two]) (L := Nat.pair n l + 1)
         (by have := Nat.left_le_pair n l; omega)
       have hNp (i : ℕ) : N ≤ Nat.pair n i := by
         have := Nat.left_le_pair n i
@@ -230,9 +230,9 @@ theorem exists_tree_values (hπV : π ∈ V) {I Y : ZFSet.{u}} (hI : I ∈ V) (h
   obtain ⟨h3, h4⟩ := (tr_showsBlock hπ htB n k').mp htk
   have h2 := (h2.resolve_left hln.ne).2
   refine congrArg _ (le_antisymm (not_lt.mp fun h ↦ ?_) (not_lt.mp fun h ↦ ?_))
-  · exact empty_ne_zfNat_one (hta n l hln _ empty_mem_zfNat_two _ zfNat_one_mem_two (h3 l h)
+  · exact empty_ne_zfNat_one (hta n l hln _ zero_mem_two _ zfNat_one_mem_two (h3 l h)
       (hty h2))
-  · exact empty_ne_zfNat_one (hta n k' (h.trans hln) _ zfNat_one_mem_two _ empty_mem_zfNat_two
+  · exact empty_ne_zfNat_one (hta n k' (h.trans hln) _ zfNat_one_mem_two _ zero_mem_two
       (h4.resolve_left (h.trans hln).ne).2 (hty (h1 k' h))).symm
 
 end TopologyByExample.Forcing.TraceIteration

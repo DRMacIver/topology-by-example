@@ -82,7 +82,7 @@ private theorem allowedF_iff {N : Set ZFSet.{u}} {σ : ℕ → ZFSet.{u}} (h0 : 
 
 private theorem exists_task_formula : ∃ Θ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop,
     PureFormula Θ ∧ ∀ (N : Set ZFSet.{u}), ∀ R A O S₀ S₁ : ZFSet.{u}, ∅ ∈ O →
-      (Θ N (Avoid.env R A O (ZFSet.pair S₀ S₁)) ↔ Task N S₀ S₁ R A O) := by
+      (Θ N (env4 R A O (ZFSet.pair S₀ S₁)) ↔ Task N S₀ S₁ R A O) := by
   -- the assignment `S₁, S₀, R, A, O`
   let P (N : Set ZFSet.{u}) (σ : ℕ → ZFSet.{u}) : Prop := AllowedF N (σ ∘ fun
     | 0 => 1 | 1 => 0 | 2 => 3 | _ => 4)
@@ -111,9 +111,9 @@ private theorem exists_task_formula : ∃ Θ : Set ZFSet.{u} → (ℕ → ZFSet.
     (hQ'.or (hQ.ex.not.and
     (PureDelta0.and (.ball 2 (.bex 5 (.bex 6 (.isPair 1 0 2)))) (.ball 4 (.ball 5
       (.pair_mem 1 0 4)))).toPureFormula)))), fun N R A O S₀ S₁ h0 ↦ ?_⟩
-  have hPi : P N (envCons S₁ (envCons S₀ (Avoid.env R A O (ZFSet.pair S₀ S₁)))) ↔
+  have hPi : P N (envCons S₁ (envCons S₀ (env4 R A O (ZFSet.pair S₀ S₁)))) ↔
       Allowed N S₀ S₁ A O := allowedF_iff h0
-  have hQi (R' : ZFSet.{u}) : Q N (envCons R' (envCons S₁ (envCons S₀ (Avoid.env R A O
+  have hQi (R' : ZFSet.{u}) : Q N (envCons R' (envCons S₁ (envCons S₀ (env4 R A O
       (ZFSet.pair S₀ S₁))))) ↔ Useful N S₀ S₁ O A R' := and_congr (allowedF_iff h0) Iff.rfl
   have hRi : ((∀ z ∈ R, ∃ a ∈ O, ∃ b ∈ O, z = ZFSet.pair a b) ∧
       ∀ a ∈ O, ∀ b ∈ O, ZFSet.pair a b ∈ R) ↔ R = ZFSet.prod O O := by

@@ -1,12 +1,11 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
-public import TopologyByExample.Forcing.Model.Functions
-public import TopologyByExample.Forcing.Poset.Basic
+public import TopologyByExample.Forcing.Poset.Inclusion
 
 /-!
 # Restricting forcing below a condition
@@ -16,6 +15,8 @@ condition. That condition becomes the weakest one. Compatibility in
 the cone is compatibility in the original poset.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+The use of the shared poset constructor was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -43,33 +44,14 @@ theorem coneSet_mem (hp : p ∈ P.P) : P.coneSet p ∈ M :=
 
 theorem cone_rel :
     pair q r ∈ pairSep P.Le (P.coneSet p) (P.coneSet p) ↔ P.Le q r ∧ P.Le r p := by
-  rw [mem_pairSep]
-  constructor
-  · rintro ⟨a, _, b, hb, he, hab⟩
-    obtain ⟨rfl, rfl⟩ := pair_inj.mp he
-    exact ⟨hab, mem_coneSet.mp hb⟩
-  · rintro ⟨h, he⟩
-    exact ⟨q, mem_coneSet.mpr (h.trans he), r, mem_coneSet.mpr he, rfl, h⟩
+  rw [mem_relation, mem_coneSet, mem_coneSet]
+  exact ⟨fun h ↦ ⟨h.2.2, h.2.1⟩, fun h ↦ ⟨h.1.trans h.2, h.2, h.1⟩⟩
 
 /-- The forcing restricted below an actual condition of the given poset. -/
-def below (P : ForcingPoset M) {p : ZFSet.{u}} (hp : p ∈ P.P) : ForcingPoset M where
-  P := P.coneSet p
-  le := pairSep P.Le (P.coneSet p) (P.coneSet p)
-  one := p
-  P_mem := coneSet_mem hp
-  le_mem := pairSep_mem (P.delta0_le 0 1).toDefinable (coneSet_mem hp) (coneSet_mem hp)
-  one_mem := trans P.P_mem hp
-  one_mem_P := mem_coneSet.mpr (.refl hp)
-  le_subset := by
-    intro z hz
-    obtain ⟨a, ha, b, hb, rfl, _⟩ := mem_pairSep.mp hz
-    exact pair_mem_prod.mpr ⟨ha, hb⟩
-  le_refl _ hq := cone_rel.mpr ⟨.refl (mem_coneSet.mp hq).mem_left, mem_coneSet.mp hq⟩
-  le_trans := by
-    intro a b c hab hbc
-    obtain ⟨he, hk⟩ := cone_rel.mp hbc
-    exact cone_rel.mpr ⟨(cone_rel.mp hab).1.trans he, hk⟩
-  le_one _ hq := cone_rel.mpr ⟨mem_coneSet.mp hq, .refl hp⟩
+def below (P : ForcingPoset M) {p : ZFSet.{u}} (hp : p ∈ P.P) : ForcingPoset M :=
+  ofRelation (R := P.Le) (coneSet_mem hp) (mem_coneSet.mpr (.refl hp))
+    (P.delta0_le 0 1).toDefinable (fun _ h ↦ .refl (mem_coneSet.mp h).mem_left)
+    (fun _ _ _ _ _ _ h k ↦ h.trans k) (fun _ h ↦ mem_coneSet.mp h)
 
 variable (hp : p ∈ P.P)
 

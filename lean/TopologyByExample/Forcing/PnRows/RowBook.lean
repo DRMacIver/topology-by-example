@@ -44,25 +44,25 @@ structure IsTask (O : ZFSet.{u}) (Θ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) →
   /-- A σ-centred order is used itself. -/
   centred : IsCentredOrder N O S → R = S
   /-- Other relations are treated according to `Θ`. -/
-  other : ¬ IsCentredOrder N O S → Θ N (Avoid.env R S O c)
+  other : ¬ IsCentredOrder N O S → Θ N (env4 R S O c)
 
 /-- The condition on the iterand is first-order. -/
 private theorem exists_task_formula (M : CTM.{u}) {Θ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
     (hΘ : PureFormula Θ) (c : ZFSet.{u}) : ∃ Ψ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop,
       PureFormula Ψ ∧ ∀ (T : Set ZFSet.{u}) [TransitiveModel T], ∀ R S,
-        Ψ T (Avoid.env R S (aleph1In M.carrier) (params M c)) ↔
+        Ψ T (env4 R S (aleph1In M.carrier) (params M c)) ↔
           IsTask (aleph1In M.carrier) Θ c T R S := by
   let Ψ (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop := ∃ c q, ρ 3 = ZFSet.pair c q ∧
     ∃ w f, q = ZFSet.pair w f ∧ Book.CccForm T (ρ 2) (ρ 0) w ∧
       (OrderForm T (ρ 2) (ρ 1) w f → ρ 0 = ρ 1) ∧
-        (¬ OrderForm T (ρ 2) (ρ 1) w f → Θ T (Avoid.env (ρ 0) (ρ 1) (ρ 2) c))
+        (¬ OrderForm T (ρ 2) (ρ 1) w f → Θ T (env4 (ρ 0) (ρ 1) (ρ 2) c))
   have hr (ρ : ℕ → ZFSet.{u}) : (ρ ∘ fun | 0 => 4 | 1 => 5 | 2 => 6 | _ => 3 : ℕ → ZFSet.{u}) =
-      Avoid.env (ρ 4) (ρ 5) (ρ 6) (ρ 3) := by
+      env4 (ρ 4) (ρ 5) (ρ 6) (ρ 3) := by
     funext i
     match i with
     | 0 | 1 | 2 | _ + 3 => rfl
   have hΘr : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦
-      Θ T (Avoid.env (ρ 4) (ρ 5) (ρ 6) (ρ 3)) := by
+      Θ T (env4 (ρ 4) (ρ 5) (ρ 6) (ρ 3)) := by
     have h := hΘ.reindex fun | 0 => 4 | 1 => 5 | 2 => 6 | _ => 3
     simpa only [hr] using h
   refine ⟨Ψ, .bex_pair 3 (.bex_pair 0 ((Book.cccForm_def 6 4 1).and
@@ -92,7 +92,7 @@ private theorem exists_decides (B : Book M) {α : ZFSet.{u}} (hα : α ∈ aleph
     ∃ w f, q = ZFSet.pair w f ∧ OrderForm T (ρ 2) (ρ 1) w f
   have hΨ : PureFormula Ψ := .bex_pair 3 (.bex_pair 0 (orderForm_def 6 5 1 0))
   have he (T : Set ZFSet.{u}) (R S : ZFSet.{u}) :
-      Ψ T (Avoid.env R S (aleph1In M.carrier) (params M ∅)) ↔
+      Ψ T (env4 R S (aleph1In M.carrier) (params M ∅)) ↔
         IsCentredOrder T (aleph1In M.carrier) S := by
     rw [← orderForm_iff]
     constructor
@@ -129,7 +129,7 @@ theorem exists_row_book {S : ZFSet.{u}} (hS : IsGroundNodes M.carrier S) (hGCH :
         ∀ p ∈ (B.poset (B.index_lt hα)).P, ∃ p', (B.poset (B.index_lt hα)).Le p' p ∧
           ∃ B' : Book M, (∀ β ∈ α, apply B'.f β = apply B.f β) ∧ B'.Good α ∧
             (∀ K, ∀ hK : IsGeneric (B'.poset (B'.index_lt hα)) K, p' ∈ K →
-              Θ (M.extend _ hK).carrier (Avoid.env (B'.rel hα K)
+              Θ (M.extend _ hK).carrier (env4 (B'.rel hα K)
                 (B'.listed (B'.index_lt hα) F₀ K) (aleph1In M.carrier) c)) ∧
             HasCentred M (NodeClass M S) (B'.poset (B'.index_succ hα))) :
     ∃ B : Book M,

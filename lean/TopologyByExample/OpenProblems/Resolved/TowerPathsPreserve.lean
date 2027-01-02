@@ -38,12 +38,12 @@ private theorem combine {F : ZFSet.{u}} (hG : IsGeneric P G)
     (hf : F ∈ N) (he : e ∈ N) (hl : L ∈ N)
     {V : Set ZFSet.{u}} [TransitiveModel V] (hs : N ⊆ V) (hg : genericSet P G ∈ V) :
     ∃ U ∈ powersetIn V ZFSet.omega, ∀ j ∈ ZFSet.omega.{u},
-      j ∈ U ↔ ∃ t ∈ FS.{u}, Along F e G j t ∧ ZFSet.pair t j ∈ L := by
-  have hfs : FS.{u} ∈ V := FS_mem
+      j ∈ U ↔ ∃ t ∈ natSeqs.{u}, Along F e G j t ∧ ZFSet.pair t j ∈ L := by
+  have hfs : natSeqs.{u} ∈ V := natSeqs_mem
   have hF := hs hf
   have hE := hs he
   have hL := hs hl
-  let A j := ∃ t ∈ FS.{u}, (∃ q ∈ genericSet P G, ∃ u ∈ FS.{u},
+  let A j := ∃ t ∈ natSeqs.{u}, (∃ q ∈ genericSet P G, ∃ u ∈ natSeqs.{u},
     ∃ ψ ∈ F, ZFSet.pair q (ZFSet.pair u ψ) ∈ e ∧ At u j t) ∧ ZFSet.pair t j ∈ L
   have hm : Definable1 V A := by
     unfold A At
@@ -57,20 +57,20 @@ private theorem exact_side (hG : IsGeneric P G) (hc : IsCopy (blocks N O B) P.le
     (he : e ∈ N) (hO : O ∈ N) (hB : B ∈ N) (hK : K ∈ N) (hp : p ∈ G) (hl : L ∈ N)
     (hw : Wide (blocks N O B) e G) (hd : Table P G I X D)
     {i : ZFSet.{u}} (hi : i ∈ I) (hix : i ∈ X)
-    (a : Prop) (h : ∀ t ∈ FS.{u}, Ask P (blocks N O B) e p D t i →
+    (a : Prop) (h : ∀ t ∈ natSeqs.{u}, Ask P (blocks N O B) e p D t i →
       ∃ b ∈ ZFSet.omega.{u}, ∀ j ∈ ZFSet.omega.{u}, b ∈ j → ZFSet.pair i j ∈ K →
         (ZFSet.pair t j ∈ L ↔ a)) (hiN : i ∈ N) :
     ∃ b ∈ ZFSet.omega.{u}, ∀ j ∈ ZFSet.omega.{u}, b ∈ j → ZFSet.pair i j ∈ K →
-      ∀ t ∈ FS.{u}, Along (blocks N O B) e G j t → (ZFSet.pair t j ∈ L ↔ a) := by
+      ∀ t ∈ natSeqs.{u}, Along (blocks N O B) e G j t → (ZFSet.pair t j ∈ L ↔ a) := by
   have hpN := trans P.P_mem (hG.subset hp)
   have hP := P.P_mem
   have hle := P.le_mem
   have hF := blocks_mem hO hB
   have hD := hd.mem
   let W := ZFSet.pairSep (fun t j ↦ Ask P (blocks N O B) e p D t i ∧
-    ZFSet.pair i j ∈ K ∧ ¬ (ZFSet.pair t j ∈ L ↔ a)) FS ZFSet.omega
-  have hm : W ∈ N := pairSep_mem (by unfold Ask; zfdef) FS_mem omega_mem
-  have hf (t) (ht : t ∈ FS.{u}) : ¬ Often fun j ↦ ZFSet.pair t j ∈ W := by
+    ZFSet.pair i j ∈ K ∧ ¬ (ZFSet.pair t j ∈ L ↔ a)) natSeqs ZFSet.omega
+  have hm : W ∈ N := pairSep_mem (by unfold Ask; zfdef) natSeqs_mem omega_mem
+  have hf (t) (ht : t ∈ natSeqs.{u}) : ¬ Often fun j ↦ ZFSet.pair t j ∈ W := by
     intro ho
     obtain ⟨_, -, -, h₀⟩ := ho _ ZFSet.omega_zero
     obtain ⟨b, hb, hgood⟩ := h t ht (pair_mem_pairSep.mp h₀).2.2.1
@@ -103,7 +103,7 @@ theorem preserve (hG : IsGeneric P G) (hc : IsCopy (blocks N O B) P.le P.P e)
   · have hs := hxi hii
     obtain ⟨b, hb, h⟩ := exact_side hG hc he hO hB hk hp hl hw hd hs hii True
       (by simpa only [iff_true] using fun t ht ↦ (hL t ht i hs).1) (trans hi hs)
-    refine ⟨_, omega_union hb hcw, fun j hj hbj hk ↦ (hU j hj).mpr ?_⟩
+    refine ⟨_, union_mem_omega hb hcw, fun j hj hbj hk ↦ (hU j hj).mpr ?_⟩
     obtain ⟨t, ht, h₁⟩ := hc' j hj
       (mem_of_subset_of_mem hcw hj (fun _ h ↦ ZFSet.mem_union.mpr (.inr h)) hbj)
     exact ⟨t, ht, h₁, (h j hj (mem_of_subset_of_mem hb hj

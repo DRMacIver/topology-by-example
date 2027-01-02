@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, 2027 Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -31,6 +31,8 @@ the extension has a definable choice too, with the generic filter as a parameter
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The extension was written by Codex (OpenAI's AI model) working under the direction of
+Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -284,26 +286,32 @@ theorem hasDefinableChoice_extend (hL : Satisfies M.carrier axL.{u}) :
 
 end Extension
 
+/-- Add the power gap and diamond over a specified ground model of CH. -/
+theorem exists_isGround_of_ch (M : CTM.{u}) (hCH : CHIn M.carrier) :
+    ∃ (Q : ForcingPoset M.carrier) (G : Set ZFSet.{u}) (hg : IsGeneric Q G),
+      IsCountablyClosedIn M.carrier Q ∧ IsGround (M.extend _ hg).carrier true := by
+  have h3 := aleph3In_mem (M := M.carrier)
+  have h0 : (∅ : ZFSet.{u}) ∈ aleph3In M.carrier := omega_subset_alephNatIn 3 ZFSet.omega_zero
+  let Q := addOmega1Poset M.carrier (aleph3In M.carrier) h3
+  have hc : IsCountablyClosedIn M.carrier Q := addOmega1Poset_isCountablyClosed h3
+  have hcc : HasAleph2CC M.carrier Q := addOmega1Poset_aleph2_cc_of_ch hCH h3
+  obtain ⟨G, hG, -⟩ := exists_generic M Q Q.one_mem_P
+  have e3 : aleph3In (M.extend _ hG).carrier = aleph3In M.carrier :=
+    proper_and_aleph2CC_preserves_alephNat M Q (isProperIn_of_isCountablyClosed Q hc) hcc hG 3
+  refine ⟨Q, G, hG, hc, addOmega1Poset_forces_diamondIn M h3 h0 hG,
+    fun h ↦ (Bool.false_ne_true h.symm).elim, fun _ h ↦ ?_⟩
+  refine not_hasInjectionIn_cardSuccIn (aleph2In_mem (M := (M.extend _ hG).carrier)) ?_
+  refine hasInjectionIn_trans aleph3In_mem (powersetIn_mem aleph1In_mem) aleph2In_mem ?_ h
+  change HasInjectionIn _ (aleph3In (M.extend _ hG).carrier) _
+  rw [e3]
+  exact addOmega1Poset_adds_kappa_subsets M h3 hG
+
 /-- **The ground model.** There is a model with definable choice in which the diamond principle and
 `2^ℵ₁ > ℵ₂` hold. -/
 theorem exists_isGround_choice :
     ∃ M : CTM.{u}, IsGround M.carrier true ∧ HasDefinableChoice M.carrier := by
   obtain ⟨L, hV, hGCH, -, -⟩ := exists_ctm_constructible.{u}
-  have hCH := gchIn_implies_chIn hGCH
-  have h3 := aleph3In_mem (M := L.carrier)
-  have h0 : (∅ : ZFSet.{u}) ∈ aleph3In L.carrier := omega_subset_alephNatIn 3 ZFSet.omega_zero
-  let Q := addOmega1Poset L.carrier (aleph3In L.carrier) h3
-  have hQ := isProperIn_of_isCountablyClosed Q (addOmega1Poset_isCountablyClosed h3)
-  have hcc : HasAleph2CC L.carrier Q := addOmega1Poset_aleph2_cc_of_ch hCH h3
-  obtain ⟨G, hG, -⟩ := exists_generic L Q Q.one_mem_P
-  have e3 : aleph3In (L.extend _ hG).carrier = aleph3In L.carrier :=
-    proper_and_aleph2CC_preserves_alephNat L Q hQ hcc hG 3
-  refine ⟨L.extend _ hG, ⟨addOmega1Poset_forces_diamondIn L h3 h0 hG,
-    fun h ↦ (Bool.false_ne_true h.symm).elim, fun _ h ↦ ?_⟩, hasDefinableChoice_extend L Q hG hV⟩
-  refine not_hasInjectionIn_cardSuccIn (aleph2In_mem (M := (L.extend _ hG).carrier)) ?_
-  refine hasInjectionIn_trans aleph3In_mem (powersetIn_mem aleph1In_mem) aleph2In_mem ?_ h
-  change HasInjectionIn _ (aleph3In (L.extend _ hG).carrier) _
-  rw [e3]
-  exact addOmega1Poset_adds_kappa_subsets L h3 hG
+  obtain ⟨Q, G, hG, -, h⟩ := exists_isGround_of_ch L (gchIn_implies_chIn hGCH)
+  exact ⟨_, h, hasDefinableChoice_extend L Q hG hV⟩
 
 end TopologyByExample.Forcing

@@ -85,6 +85,40 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `DeltaSetPaths` bound the size of compact subspaces and path images.
   `WeaklySigmaDiscreteKernels` constructs closed discrete kernels.
   `Spaces/PsiDiscreteCovers` includes local countability criteria.
+* `Theorems/QuasiDefs` defines quasi-metrizability, Smyth completeness,
+  convergent strong Choquet play and quasi-Polishness. `QuasiBase`,
+  `QuasiGame` and `QuasiForward` prove the game characterisation in
+  `QuasiPolish`. `QuasiLocal` covers locally compact sober spaces and
+  `QuasiClassical` identifies regular quasi-Polish spaces with Polish spaces.
+  `QuasiTransfers`, `QuasiGDelta`, `QuasiPi` and `QuasiExtensions`
+  treat constructions by distances. `QuasiStrategy`, `QuasiStrategyPi`,
+  `QuasiStrategyExtensions`, `QuasiImages` and `QuasiQuotients` treat
+  constructions by games. `QuasiNeighbourhoods` localises the quotient
+  argument. `QuasiDoubleOrigin` and `QuasiSorgenfrey` give examples
+  separating the properties.
+  `QuasiAnalytic` and `QuasiProductive` relate quasi-Polish spaces to Baire
+  space. `QuasiOuter` and `QuasiGenerated` give countable type and compact
+  coherence. `QuasiScott` treats convergent strategies on C-spaces, with
+  `QuasiScottExamples`, `QuasiScottSupports` and `QuasiScottTests` covering
+  powers of Sierpiński space and compact Hausdorff probes. `QuasiLong`
+  and `QuasiMoore` give obstructions to quasi-metrizability, and
+  `QuasiMeasurable` treats the measurable cardinal bound.
+* `Theorems/DomainQuasiMetricGame` builds a Smyth-complete quasi-metric
+  from convergent play and a compatible quasi-metric. `DomainQuasiMetric`,
+  `DomainQuasiLocal`, `DomainQuasiOrder`, `DomainQuasiScattered` and
+  `DomainQuasiCount` treat compactness, order and countability.
+  `DomainQuasiSober`, `DomainQuasiCountSober` and `DomainQuasiCountCore`
+  relate convergent strategies to sobriety and core-compactness.
+  `DomainQuasiCompactOpen` treats countable tests on compact neighbourhoods.
+  `DomainQuasiExtension`, `DomainQuasiSmyth` and `DomainQuasiSmythMetric`
+  give transfer theorems. `DomainQuasiCountOmega`, `DomainQuasiChains`,
+  `DomainQuasiNoeth` and `DomainQuasiTree` give ordinal and tree examples.
+* `Theorems/DomainQuasiMAOrder`, `DomainQuasiMAPredecessors` and
+  `DomainQuasiMartin` prove the result for first-countable locally compact
+  Scott dcpos under Martin’s axiom at ℵ₁. `DomainQuasiTwins`,
+  `DomainQuasiTwinsOrder`, `DomainQuasiTwinsCompact`, `DomainQuasiTwinsScott`
+  and `DomainQuasiTwinsGame` develop the tagged product construction.
+  `DomainQuasiLuzin` supplies the counterexample from a Luzin set.
 * `Theorems/CompletelyBaireCriteria` treats closed subspaces using
   well-filteredness and the nodec property. `Spaces/RealDirectSumVolterra`
   separates two dense Gδ sets by the sign of the last nonzero coordinate.
@@ -1695,6 +1729,72 @@ to the Suslin double arrow for TBE-OP-8609.
   that closed subspaces inherit the Scott topology of a dcpo.
   `OpenProblems.Resolved.FirstScottEquivalence` uses both results to show
   that TBE-OP-6121 and TBE-OP-6120 are equivalent.
+* `Theorems.ScottBranching` selects a common lower bound while preserving
+  countably many choices of successors. `Theorems.ScottDenseLower` gives
+  a refinement lemma for lower sets and a compact selection lemma for
+  subsets covering a principal ideal by upper cones.
+* `Theorems.FirstCountableScottSobriety` proves the Baire property and
+  sobriety for first-countable locally compact Scott dcpos. The supporting
+  modules `FirstCountableScottPieces`, `FirstCountableScottWindows` and
+  `FirstCountableScottAnchors` give the compact selection argument, and
+  `FirstCountableScottTrees` makes compatible choices in successive dense
+  open sets. `OpenProblems.Resolved.FirstCountableScottProfiles` rules out
+  TBE-OP-6120, 6121, 6126 and 6127.
+  `Theorems.FirstCountableScottOrder` restates sobriety using Mathlib's
+  Scott topology on a partial order. For a sequence converging to every
+  point, upper bounds of increasing sequences suffice to give a greatest
+  point.
+* `Theorems.FirstCountableScottSplitting` finds two separated successors
+  in the same construction when every nonempty open set contains two
+  disjoint nonempty open sets. `FirstCountableScottCantor` uses branch
+  suprema to embed Cantor space inside a countable intersection of dense
+  open sets.
+* `Theorems.CompactAntichainSize` shows that an uncountable compact
+  antichain in a first-countable space has size continuum and a relatively
+  closed subset mapping onto Cantor space. Under the additional hypotheses
+  of local compactness and the Scott topology of a dcpo,
+  `ScottCantorAntichains` finds a Cantor copy in its closure and
+  `ScottLocalAntichains` characterises the locally closed sets containing
+  such antichains. `DisjointCantorCopies` and `ScottUniformAntichains`
+  give a single sequence of disjoint Cantor antichains below the terms
+  of a sequence whenever suitable antichains exist eventually in each
+  nonempty open set.
+* `Spaces.PowerNatScottAntichains` exhibits a bounded sequence converging
+  to every point in the Scott powerset of the naturals. Each term dominates
+  a compact Cantor antichain. Every nonempty open set eventually contains
+  the entire antichain.
+* `Spaces.HeHeight` proves that in He's locally compact Scott dcpo,
+  the upper height rays give a countable π-base. A sequence converges to
+  every point exactly when its heights tend to infinity. One can take
+  pairwise incomparable maximal points.
+* `Theorems.ScottSequenceConditions` describes the conditions on a sequence
+  used in the [reduction of the sobriety problem](../notes/non-hausdorff-domain-study/first-countable-scott-sobriety.md).
+  `Theorems.ScottUniversalSequence` constructs such a sequence in an
+  irreducible locally compact Scott dcpo with a countable π-base and no
+  greatest point. It uses the decreasing sequences of upper bounds in
+  `ScottLowerBounds` and the countable tests in `ScottPrincipalIdeals`.
+  `Theorems.ScottCompactAntichains` gives large compact antichains below
+  all sufficiently late terms and proves sobriety when every bounded
+  compact antichain has size strictly less than the continuum.
+* `Spaces.ScottHeSequence` realises all the conditions in He's example.
+  `Spaces.ScottTailModel` realises them in a first-countable locally
+  compact $d$-space whose topology is strictly coarser than Scott.
+  `Spaces.ScottBoundedSequence` combines `ScottPrefixMarkers` and
+  `ScottSplitChains` to give a first-countable compact locally compact
+  Scott dcpo satisfying the conditions when the greatest point alone
+  may dominate infinitely many terms. The compact antichains in this
+  example have size continuum and admit no countable order tests. Each
+  contains a countable subset that fails to be a relative $G_\delta$ and
+  a sequence converging to every point of the antichain.
+  `Spaces.ScottLayerCantor` uses `Spaces.DoubleArrowCantor` to show that
+  each antichain has no uncountable second-countable subspace.
+* `Theorems.ScottSequenceProducts` transports these antichains along
+  unbounded sequences with a common predecessor and upper bounds for
+  finite subsets. `Spaces.SupportScottSequence` finds such a sequence
+  in the second-countable Scott space of trees with nested supports.
+  `Spaces.ScottSequenceExamples` proves sharpness for the full sequence
+  conditions on dropping first countability, local compactness, the
+  Scott topology or directed completeness individually.
 
 ### Finite approximation in Scott spaces
 
@@ -1889,6 +1989,108 @@ an ultrafilter set of rows.
 * `Theorems.UltrafilterMotion` finds a member of an ultrafilter that a map
   without fixed points moves off itself. `Theorems.UltrafilterStationary`
   deduces that a map preserving an ultrafilter is the identity on a member.
+
+### Ordinary and light condensation
+
+Here condensation sends a space to its condensed set, in Mathlib's sense: the sheaf of continuous
+maps from compact Hausdorff spaces (ordinary) or light profinite spaces (light). It is unrelated
+to condensations in the sense of continuous bijections.
+
+* `Operators/Kelleyfication` and `Operators/Sequentialisation` describe the
+  topology detected by compact Hausdorff spaces and by convergent sequences,
+  respectively. `SequentialisationKelleyfication` identifies both mixed
+  composites with the sequentialisation.
+* In `Theorems/Condensed/`, `Comparison` and `LightComparison` test
+  isomorphisms induced by continuous maps. `LightSequence` gives the
+  equivalent compact metrizable test. `Recovery` and `LightRecovery`
+  identify the realisations and characterise isomorphism of the objects
+  associated to two spaces. `TwoComparisons` deduces that isomorphic ordinary
+  images of spaces have isomorphic light images.
+* `FinerHausdorff` and `Marked` apply the comparison to changes of topology.
+  `Examples/Fortissimo` compares Fortissimo with its discrete copy.
+  `Examples/Markings` gives the dimension and fixed point possibilities for
+  finite markings of two circles and the dimension range on Cantor space.
+  Within each family all the marked spaces have isomorphic ordinary and light condensed sets.
+* `Monomorphisms` and `SplitCharts` exclude a common monic factor with
+  Hausdorff realisation for the two charts at a nonisolated point of a
+  compactly generated space. For a point doubled in a T₁ space,
+  `Theorems/CompactTests/DoubledPoint` proves local lifting through
+  a compact Hausdorff cover of the test domain. `DoubledPointExamples`
+  compares equalizers at a doubled sequence limit and a doubled ultrafilter.
+* In `Theorems/CompactTests/`, `DiscreteKelleyfication` tests discreteness
+  and `MarkedClassification` proves the dimension and fixed point formulas.
+  `ProbeWeight` and `ProbeWeightExamples` study the minimum weight of a
+  compact Hausdorff probe with infinite image. `IntervalCompactologies`
+  distinguishes three compact families on the interval up to isomorphism
+  by their admissible Cantor injections and paths.
+
+#### Compactness and subobjects
+
+* In `Theorems/Condensed/`, `Quasicompact` uses finite subcovers of jointly
+  epimorphic families indexed in the universe of sections. `FiniteCovers`
+  reduces this to a single epimorphism from a compact Hausdorff object.
+  Categorical compactness means finite presentability for filtered diagrams
+  in that same universe. `CompactRepresentables` proves it for compact
+  Hausdorff spaces. `Separation` characterises quasiseparatedness of the
+  ordinary condensed set by k₂-Hausdorffness.
+* `Compactness` shows that on k₂-Hausdorff inputs either compactness test
+  amounts to the Kelleyfication being compact Hausdorff. `Examples/Compactness`
+  compares Cantor space, a one-mark coarsening, the one-point compactification
+  of the rationals and Fortissimo. `Examples/Cofinite` rules out even
+  quasicompactness for the cofinite naturals. The obstruction in
+  `Theorems/CompactTests/CofiniteObstruction` builds a test from a sequence
+  of disjoint relabellings of any proposed universal probe.
+* `SubobjectColimit` characterises the ordinary colimit of the canonical
+  diagram of quasicompact quasiseparated (qcqs) subobjects by the existence
+  of a jointly epimorphic family of such pieces. The diagram exhibits a
+  **filtered** colimit precisely for quasiseparated targets.
+  `Examples/DoubledPoint` gives an ordinary colimit where the two covering
+  charts have no common qcqs upper bound. Doubling a point of a compact
+  Hausdorff space always gives a quasicompact object. By `DoubledPoint`, that
+  object is categorically compact exactly when the point is isolated.
+* That every qcqs condensed set comes from a compact Hausdorff space is not proved
+  here in general. `Interval/Stages` proves it for subobjects of the interval sheaves.
+
+#### Compactologies and opens
+
+* In `Theorems/Condensed/Interval/`, `Sheaf` constructs the sheaf of admissible
+  probes. `Stages` identifies its qcqs subobjects with the admissible compact
+  sets. `Realisation` and `LightRealisation` show that the countable, nowhere
+  dense and full families all realise the usual interval. Only the full
+  family comes from a space. `LightMorphisms` shows that restriction to
+  light tests preserves and reflects all maps between these sheaves.
+  `Morphisms` describes those maps as the functions preserving admissible probes,
+  and `Light` gives the small model of the restriction. `Interval/Compactness`
+  and `Cofinality` show that quasicompactness and a countable cofinal family of
+  stages each single out the full family. `Interval/Tests` characterises the
+  other two families as the largest without Cantor injections or nonconstant paths.
+* `PointSubobjects` takes all sections landing in a given subset of the
+  points. `OpenSubobjects` and `OpenJoins` identify the probe-open subsets
+  with opens of the realisation and prove that their subobjects preserve
+  arbitrary joins and finite meets. `ClosedJoins` and `ReciprocalJoin` compare
+  the join of the singletons at the positive reciprocals in the closed sets
+  and in all subobjects. Only the former contains zero.
+
+#### Probe weights
+
+* In `Theorems/CompactTests/`, the `ProbeWeight` modules cover products,
+  compactifications, quotients and the possible least weights of probes
+  with infinite image (`ProbeWeightMaps`, `ProbeWeightProducts`,
+  `ProbeWeightExtensions`, `ProbeWeightQuotients`, `ProbeWeightSpectrum`).
+  `ProbeWeightSplitting` bounds every uncountable minimum below by the
+  splitting number. `DiagonalWeight` instead tests for a nonclosed
+  coincidence set, which exists exactly when the space is not k₂-Hausdorff
+  (`DiagonalProducts`). `DiagonalDoubled` computes this test at a doubled
+  point and `DiagonalExamples` compares the two minima. `DiagonalOrdinal`
+  realises every infinite regular cardinal as this second minimum on a
+  compact T₁ space while the first stays countable.
+* `Theorems/Condensed/LightDiscrete` shows that the light condensed set of a
+  space is discrete exactly when the space is T₁ without injective convergent
+  sequences. `LightMinimum` identifies the least weight of an infinite
+  compact Hausdorff space with discrete light image with the least
+  uncountable first minimum attained on a Hausdorff target.
+  In the base universe `OpenProblems/LightWeights` proves that this is the
+  catalogue's `ncs` and that it lies between the splitting number and `gr`.
 
 ### Compact tests and homeomorphism actions
 
@@ -4232,6 +4434,28 @@ satisfies S₁(Ω, 𝒪_{ω-gp}) but not S₁(Ω, Ω) (`OpenProblems/Resolved/We
 
 The [guide to the forcing library](TopologyByExample/Forcing/README.md) describes its general theory: posets and their
 extensions, iterations, Boolean completions, definability, the properties of a universe and Cichoń's maximum.
+For the [density of finite-support iterations](TopologyByExample/Forcing/Iteration/FiniteSupport/Density.lean)
+see the [successor and limit arguments](../notes/forcing/boolean/rodrigues.md#how-large-a-dense-presentation-is-needed).
+The [bookkeeping arguments](../notes/forcing/boolean/rodrigues.md#passing-a-family-to-a-later-step)
+distinguish a stage chosen after fixing the generic from a single slot for a family of names.
+The [guide to shared proofs](../notes/forcing/library-follow-ups.md) covers the common forcing formula,
+the random iteration, fusion at limits and countable closure.
+The [constructor search](../notes/forcing/boolean/search.md) finds a path from specified ground hypotheses
+to an exact or partial profile. Each path comes with a proof that the constructions compose.
+In [the power gap](../notes/forcing/topological-models/covered-forests.md), the
+[common forest](TopologyByExample/Forcing/TraceForest/Nodes.lean) preserves
+[covered nodes](TopologyByExample/Forcing/ForestNodes/Successor.lean) in four iterations.
+Two further [iterations with sorting](TopologyByExample/Forcing/TraceForest/Refined.lean)
+give refined splitting without Souslin trees.
+
+The [forest of Souslin trees](TopologyByExample/Forcing/ForestSystems/Forest.lean) uses
+finite levels of antichains to destroy every ground-model Souslin tree while keeping the
+nodes of a compact L-space tight. The [iteration](TopologyByExample/Forcing/ForestSystems/ForestMix.lean)
+adds ladder uniformisation. It gives [models without a closed partition](TopologyByExample/Forcing/ForestSystems/NoPartition.lean)
+and [models with one](TopologyByExample/Forcing/ForestSystems/PartitionRows.lean).
+The [proof outline](../notes/forcing/universe-principles/l-fails-lean-plan.md#8-the-forest-iteration)
+explains the proper isomorphism condition and the fusion argument.
+
 [Another page](TopologyByExample/Forcing/MODELS.md) lists the models which are built with it, among them the Miller,
 Laver, Cohen and random extensions, and the theorems of `Forcing/Universe` on the values of topological properties.
 

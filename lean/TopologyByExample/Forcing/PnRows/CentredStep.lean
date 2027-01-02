@@ -139,10 +139,10 @@ theorem exists_next_centred (B : Book M) (hα : α ∈ aleph2In M.carrier)
     (h : ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, p ∈ K →
       ∃ R ∈ (M.extend _ hK).carrier,
         IsCentredOrder (M.extend _ hK).carrier (aleph1In M.carrier) R ∧ Θ (M.extend _ hK).carrier
-          (Avoid.env R (B.listed (B.index_lt hα) F₀ K) (aleph1In M.carrier) c)) :
+          (env4 R (B.listed (B.index_lt hα) F₀ K) (aleph1In M.carrier) c)) :
     ∃ B' : Book M, (∀ β ∈ α, apply B'.f β = apply B.f β) ∧ B'.Good α ∧
       (∀ K, ∀ hK : IsGeneric (B'.poset (B'.index_lt hα)) K, p ∈ K → Θ (M.extend _ hK).carrier
-        (Avoid.env (B'.rel hα K) (B'.listed (B'.index_lt hα) F₀ K) (aleph1In M.carrier) c)) ∧
+        (env4 (B'.rel hα K) (B'.listed (B'.index_lt hα) F₀ K) (aleph1In M.carrier) c)) ∧
       HasCentred M Nice (B'.poset (B'.index_succ hα)) := by
   obtain ⟨F, hF, hFK⟩ := exists_centred_name B hα hΘ hF₀ hc
   obtain ⟨B', h1, h2⟩ := B.exists_update hα hF
@@ -151,7 +151,7 @@ theorem exists_next_centred (B : Book M) (hα : α ∈ aleph2In M.carrier)
   -- the extensions by the two iterations are the same
   have key (K : Set ZFSet.{u}) (hK : IsGeneric (B'.poset (B'.index_lt hα)) K) :
       IsCentredOrder (M.extend _ hK).carrier (aleph1In M.carrier) (B'.rel hα K) ∧
-        (p ∈ K → Θ (M.extend _ hK).carrier (Avoid.env (B'.rel hα K)
+        (p ∈ K → Θ (M.extend _ hK).carrier (env4 (B'.rel hα K)
           (B'.listed (B'.index_lt hα) F₀ K) (aleph1In M.carrier) c)) := by
     have hK' : IsGeneric (B.poset (B.index_lt hα)) K := hPe ▸ hK
     have h3 := hFK K hK'

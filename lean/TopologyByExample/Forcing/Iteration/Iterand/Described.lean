@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.CS.Aleph2CC
 public import TopologyByExample.Forcing.Iteration.Iterand.Formula
 import TopologyByExample.Forcing.Iteration.SequenceIterands
 

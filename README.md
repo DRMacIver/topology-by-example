@@ -10,7 +10,7 @@ establishes — and what it does not.
 
 What began as a formalised counterexample catalogue has grown into a library, toolset, and
 research programme spanning **4,407 topological spaces** and **135 parameterised families**,
-**394 properties**, **33 cardinal functions**, **17,307 theorems**,
+**398 properties**, **33 cardinal functions**, **17,307 theorems**,
 [Lean-backed LaTeX monographs](monographs/), an interactive
 browser-based **first-order query engine** (`Find & query`), a **Journal** of standalone
 human-readable mathematical papers (`journal/`), a **countable-transitive-model forcing library**
@@ -118,15 +118,19 @@ deployment to the site (`monographs/README.md`):
   reduces them to 101 admissible profiles, classifies both Pareto frontiers for sixteen laws
   (scores 1 and 10 at $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$ without large cardinals), develops
   forcing, proper iterations, and Cichoń's maximum with its 512-model cube, realises all 101
-  profiles as the exact spectrum of a single Boolean forcing, settles 1,000 of 1,414 profile–law
-  cells with 23 complete 27-law models, and synthesises forcing-driven resolutions across
+  profiles as the exact spectrum of a single Boolean forcing, settles 1,010 of 1,414 profile–law
+  cells with 24 complete 27-law models, and synthesises forcing-driven resolutions across
   compact Hausdorff spaces, topological groups, Moore spaces and Dowker filters, selection
   principles and $C_p(X)$, and $\beta\mathbb{N}\setminus\mathbb{N}$ (see
   `Forcing/Certificates/Basic.lean` for the exact scope of the Lean 4 certificates).
 - **Work-in-progress monographs (`monographs/wip/`):**
   - ***[Non-Hausdorff Topology and Domain Theory](monographs/wip/non-hausdorff-domain-theory/)***:
-    23 properties of $T_0$ spaces, formalising Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's
-    ABC, Day–Kelly exponentiability, Nachbin–Hochster patch duality, and Kleene's fixed-point theorem.
+    [All 1,494 possible profiles](content/slices/non-hausdorff-domain-theory.md) of 23 properties
+    of $T_0$ spaces are realised in ZFC. The proof that [first-countable locally compact Scott
+    dcpos are sober](content/theorems/first-countable-locally-compact-scott-d-space-implies-sober.md)
+    completes the classification. The monograph also covers Hofmann–Mislove, Hofmann–Lawson,
+    Xi–Lawson, Erné's ABC, Day–Kelly exponentiability, Nachbin–Hochster patch duality and
+    Kleene's fixed-point theorem.
   - ***[Polish Spaces](monographs/wip/polish-spaces/)***: 31 properties under the ambient Polish
     hypothesis, formalising Herrlich's orderability, Brouwer & Alexandroff–Urysohn characterisations,
     Hurewicz–Tumarkin, Whyburn, Ungar/Effros, Milnor's hairy ball, Keller's homogeneity of the
@@ -171,7 +175,7 @@ can be read, checked, and built on without reading raw Lean code.
 `content/` holds our canonical definitions, space studies, theorems, axioms, operators, and
 monograph-backed classifications (schema in [`content/README.md`](content/README.md)):
 
-- The catalogue relates **394 properties** across **149 constructions**. The bounds use
+- The catalogue relates **398 properties** across **149 constructions**. The bounds use
   **273 counted properties**. The others participate in deductions and queries before
   projection onto the counted properties. See the [property and cardinal function guide](notes/property-expansion/research.md)
   for examples and the [pair and triple audit](notes/property-expansion/coverage.md) for coverage.

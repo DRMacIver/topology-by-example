@@ -58,7 +58,7 @@ structure IsKiller (M : CTM.{u}) (Nice : CTM.{u} → Prop) (P : ForcingPoset M.c
     Book.IsCccOrder (M.extend P hK).carrier (aleph1In M.carrier) (valRel (aleph1In M.carrier) U K)
   /-- The orders destroy the given relation. -/
   destroys : ∀ K, ∀ hK : IsGeneric P K, p ∈ K → ∀ c, Destroys (M.extend P hK).carrier
-    (Avoid.env (valRel (aleph1In M.carrier) U K) (valRel (aleph1In M.carrier) U₀ K)
+    (env4 (valRel (aleph1In M.carrier) U K) (valRel (aleph1In M.carrier) U₀ K)
       (aleph1In M.carrier) c)
   /-- Families of conditions have centred subfamilies. -/
   centred : ∀ q ∈ M.carrier, ZFSet.IsFunc (aleph1In M.carrier) P.P q →

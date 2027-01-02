@@ -357,7 +357,7 @@ theorem exists_match (hlim : ∀ β ∈ κ, cardSuccIn M.carrier β ∈ κ) {α 
     · obtain ⟨i₂, hi₂, h⟩ := h0 _ h
       exact absurd (hcf h1' ((isFunction_of_isFunc hji.1).2 _ _ _ hi₂ hi' ▸ h)) h01
   · obtain ⟨r, hr, n, hn, m, hm, ⟨a, haP, haH, hra⟩, ⟨i, hi, h1⟩, h0⟩ :=
-      meets_of_cofinal hG (decides_def M P hH hj (trans hαM hξ)) fun p hp ↦
+      hG.meets_of_refinements (decides_def M P hH hj (trans hαM hξ)) fun p hp ↦
         exists_decides M hκ hG hji hjγ hb hhit hFf hξ hp
     refine ⟨n, hn, m, hm, (hhit _ (ZFSet.pair_mem_prod.mpr
       ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hn⟩, hm⟩)).mpr ⟨a, hG.upward hr haP hra, haH⟩,

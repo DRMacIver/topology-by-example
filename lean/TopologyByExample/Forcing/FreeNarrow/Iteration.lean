@@ -48,7 +48,7 @@ theorem Mixes.narrow {M : CTM.{u}} (hmix : Mixes M) :
     obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hx
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
   obtain ⟨Φ, hΦ, hspec⟩ := Narrow.exists_property.{u}
-  have hp := pair_mem omega_mem (pair_mem FS_mem hL)
+  have hp := pair_mem omega_mem (pair_mem natSeqs_mem hL)
   obtain ⟨B, A, ha, hg, cases, late, hf⟩ := hmix
     (freeHechler.sum family) hp hΦ (fun {V _} hV hCH ↦ by
       obtain ⟨R, hr, hr', h⟩ := Narrow.exists_isCopy hCH (hV hL)

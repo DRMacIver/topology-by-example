@@ -17,7 +17,7 @@ import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.CanjarIteration.Cardinals
 import TopologyByExample.Forcing.CompactnessFails.WideRuns
-import TopologyByExample.Forcing.FSRandom.Bounding
+import TopologyByExample.Forcing.Combinatorics.TowerOfCH
 import TopologyByExample.Forcing.QSetIteration.TraceEscape
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.Universe.Splitting

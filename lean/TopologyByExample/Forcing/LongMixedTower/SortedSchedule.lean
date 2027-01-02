@@ -41,7 +41,7 @@ theorem exists_constant_smallName (hR : R ∈ N) (hs : R ⊆ ZFSet.prod (aleph1I
   have h0 := empty_mem N
   have h1 := singleton_mem h0
   obtain ⟨F, hF, hf, h⟩ := exists_selector_of_definable hW hC
-    (P := fun z v ↦ (z ∈ R → v = {∅}) ∧ (z ∉ R → v = ∅)) (by tvdef) fun z _ ↦ by
+    (P := fun z v ↦ (z ∈ R → v = {∅}) ∧ (z ∉ R → v = ∅)) (by zfdef) fun z _ ↦ by
       by_cases hz : z ∈ R
       · exact ⟨{∅}, (mem_cntSubsetsIn hP).mpr ⟨h1, fun _ hx ↦ ZFSet.mem_singleton.mp hx ▸
           I.empty_mem_conds I.L_mem, isCountableIn_singleton h0⟩,
@@ -88,7 +88,7 @@ theorem exists_reserved_listing (hpow : HasInjectionIn N
   have hFN := trans smallNames_mem hF
   obtain ⟨raw, hr, hrf, h⟩ := exists_selector_of_definable (aleph2In_mem (M := N)) smallNames_mem
     (P := fun α y ↦ IsLim α ∧ y = F ∨ ∃ β ∈ α, α = insert β β ∧ ZFSet.pair β y ∈ f)
-    (by tvdef [hlim]) fun α hα ↦ by
+    (by zfdef [hlim]) fun α hα ↦ by
       rcases isLim_or_succ (isOrdinal_aleph2In.mem hα) with hl | ⟨β, hb, rfl⟩
       · exact ⟨F, hF, .inl ⟨hl, rfl⟩⟩
       have hβ := isOrdinal_aleph2In.isTransitive _ hα hb

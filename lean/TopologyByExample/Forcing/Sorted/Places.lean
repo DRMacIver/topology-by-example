@@ -70,7 +70,7 @@ theorem exists_place_base (hX : IsGenExt N N' P R H) (hE : E ∈ N) (hY : Y ∈ 
   have hB : finSubsetsIn N (aleph1In N) ∈ N := finSubsetsIn_mem hO
   have hV : Definable1 N (PlaceViolation N E Y Z) := by
     unfold PlaceViolation
-    tvdef
+    zfdef
   refine hX.exists_avoiding hV fun p hp ⟨K, hK, u, hu, t, ht, h₁, h₂, h₃, h₄⟩ ↦ ?_
   obtain ⟨x, hx, h₅⟩ := hm K ((hS.mem_iff K hK).mpr ⟨p, hp, h₁⟩) u t
     ((hT.mem_iff _ (ZFSet.pair_mem_prod.mpr ⟨hu, ht⟩)).mpr ⟨p, hp, h₂⟩) h₃
@@ -97,13 +97,13 @@ theorem places_of_linked (hX : IsGenExt N N' P R H) (hN : N ⊆ T) (h1T : aleph1
   -- the new sets
   let F' := ZFSet.pairSep (fun u t ↦ u ∈ C ∧ ∃ p ∈ P, Gd u p ∧
     ZFSet.pair p (ZFSet.pair u t) ∈ Y) (aleph1In N) (aleph1In N)
-  have hF' : F' ∈ N := pairSep_mem (by tvdef [hGd]) hO hO
+  have hF' : F' ∈ N := pairSep_mem (by zfdef [hGd]) hO hO
   have hFm {u t : ZFSet.{u}} := pair_mem_pairSep (a := u) (b := t) (A := aleph1In N)
     (B := aleph1In N) (R := fun u t ↦ u ∈ C ∧ ∃ p ∈ P, Gd u p ∧
       ZFSet.pair p (ZFSet.pair u t) ∈ Y)
   let 𝒦' := ZFSet.sep (fun K ↦ ∀ u ∈ aleph1In N, ∀ t ∈ aleph1In N, ZFSet.pair u t ∈ F' → K ⊆ u →
     ∃ q ∈ K, ZFSet.pair q t ∈ E) B
-  have h𝒦' : 𝒦' ∈ N := sep_mem_of_definable (by tvdef) hB
+  have h𝒦' : 𝒦' ∈ N := sep_mem_of_definable (by zfdef) hB
   refine ⟨F', hF', 𝒦', h𝒦', Filling.pairSep_subset, ⟨ZFSet.sep_subset, fun α hα ↦ ?_⟩,
     fun K hK u t hut hKu ↦ ?_, _, inter_mem hA (hN hC), fun u hu ↦ (ZFSet.mem_inter.mp hu).1, hA's,
       fun u hu ↦ ?_⟩
@@ -112,9 +112,9 @@ theorem places_of_linked (hX : IsGenExt N N' P R H) (hN : N ⊆ T) (h1T : aleph1
       ∃ K ∈ B, (∀ q ∈ K, q ∉ v) ∧ ZFSet.pair p K ∈ Z
     have hΨ : Definable2 N Ψ := by
       unfold Ψ
-      tvdef [hGd]
+      zfdef [hGd]
     let I := ZFSet.sep (fun v ↦ ∃ p ∈ P, Ψ v p) (aleph1In N)
-    have hI : I ∈ N := sep_mem_of_definable (by tvdef [hΨ]) hO
+    have hI : I ∈ N := sep_mem_of_definable (by zfdef [hΨ]) hO
     obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable hI hP hΨ fun v hv ↦
       (ZFSet.mem_sep.mp hv).2
     have hgP {v : ZFSet.{u}} (hv : v ∈ I) : apply g v ∈ P := apply_mem_codomain hgf hv
@@ -185,7 +185,7 @@ theorem reflect_places (h : IsSorted N P R C Cl Bd) (hX : IsGenExt N N' P R H) (
   obtain ⟨ξ, hξ, A', hA', hA'A, -, hA's, hsort⟩ := h.press hX hNT h1T hH hA hAs
     (Φ := fun p u ↦ ZFSet.pair p p₀ ∈ R ∧ (∃ t ∈ aleph1In N, ZFSet.pair u t ∈ f ∧
       ZFSet.pair p (ZFSet.pair u t) ∈ Y) ∧ ∃ K ∈ B, (∀ q ∈ K, q ∉ u) ∧ ZFSet.pair p K ∈ Z)
-        (by tvdef) fun u huA ↦ by
+        (by zfdef) fun u huA ↦ by
       have huO : u ∈ aleph1In N := h1T ▸ hAs.1 huA
       obtain ⟨t, h₁, h₂⟩ := hFA u huA
       obtain ⟨p₁, hp₁, h₃⟩ := (hT.mem_iff _ (hFs h₁)).mp h₁

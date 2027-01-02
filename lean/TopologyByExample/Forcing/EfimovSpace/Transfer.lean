@@ -91,13 +91,13 @@ theorem Sorted.withSort_over (hs : V ⊆ W) (ho : O ∈ V) (h1 : aleph1In W = O)
 theorem souslinTree_assignments_eq (M : CTM.{u}) {S : ZFSet.{u}} (hS : S ∈ M.carrier)
     (ht : IsBinarySouslinTreeIn M.carrier S) {b : Set ZFSet.{u}}
     (hb : IsGeneric (souslinTreePoset S hS ht) b) :
-    powersetIn (M.extend _ hb).carrier (ZFSet.prod Hechler.FS ZFSet.omega) =
-      powersetIn M.carrier (ZFSet.prod Hechler.FS ZFSet.omega) := by
-  have hw := prod_mem (M := M.carrier) Hechler.FS_mem omega_mem
-  have hc := isCountableIn_prod Hechler.FS_mem omega_mem
+    powersetIn (M.extend _ hb).carrier (ZFSet.prod natSeqs ZFSet.omega) =
+      powersetIn M.carrier (ZFSet.prod natSeqs ZFSet.omega) := by
+  have hw := prod_mem (M := M.carrier) natSeqs_mem omega_mem
+  have hc := isCountableIn_prod natSeqs_mem omega_mem
     (isCountableIn_finSeqs_omega (M := M.carrier)) isCountableIn_omega
   ext x
-  have hW : ZFSet.prod Hechler.FS ZFSet.omega ∈ (M.extend _ hb).carrier :=
+  have hW : ZFSet.prod natSeqs ZFSet.omega ∈ (M.extend _ hb).carrier :=
     subset_genericExtension _ hb.one_mem hw
   rw [mem_powersetIn hW, mem_powersetIn hw]
   exact ⟨fun ⟨hx, hs⟩ ↦ ⟨souslinTree_subset_mem M hS ht hb hx hw hc hs, hs⟩,

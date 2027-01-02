@@ -100,7 +100,7 @@ theorem meet_avoiding (h : IsCopy (freeParts V S) (promises V S) R O e) (he : e 
         ∃ B ∈ finSubsetsIn V g, ∀ x ∈ X, ZFSet.pair x (apply g x) ∈ B := by
       obtain ⟨B, hb, hbe⟩ := exists_mem_finSubsetsIn hg
         (hx.image fun x ↦ ZFSet.pair x (apply g x)) fun _ ⟨x, h, e⟩ ↦
-          e ▸ (Hechler.mem_iff_apply hgn (hxδ _ h)).mpr rfl
+          e ▸ (pair_mem_iff_eq_apply hgn (hxδ _ h)).mpr rfl
       exact ⟨_, hb, fun x h ↦ (hbe _).mpr ⟨x, h, rfl⟩⟩
     let A i := ZFSet.sep (fun x ↦ apply g x = i) δ
     have hAs (i) (hi : i ∈ m) : A i ∈ V :=

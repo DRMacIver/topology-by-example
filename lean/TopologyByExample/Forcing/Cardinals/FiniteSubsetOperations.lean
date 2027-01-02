@@ -16,6 +16,8 @@ subsets and the addition of a point.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The finite image lemma was adapted from Gemini's proof in `FSRandom.TreeSpec` by
+Codex (OpenAI's AI model) working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -34,6 +36,18 @@ theorem mem_finSubsetsIn_of_finite (hA : A ∈ M) (hF : {x | x ∈ F}.Finite) (h
   obtain ⟨B, hB, hf, he⟩ := exists_isFiniteIn_of_finite hF fun x hx ↦ trans hA (h hx)
   obtain rfl : B = F := ZFSet.ext he
   exact (mem_finSubsetsIn hA).mpr ⟨hB, h, hf⟩
+
+/-- An image of a finite set of indices, all of whose values lie in `X`, is an
+element of `finSubsetsIn M X`. The indexing function need not belong to the model. -/
+theorem finset_image_mem_finSubsetsIn {ι : Type*}
+    {X A : ZFSet.{u}} (hXM : X ∈ M) (S : Finset ι) (g : ι → ZFSet.{u})
+    (hgX : ∀ i ∈ S, g i ∈ X) (hEq : ∀ z, z ∈ A ↔ ∃ i ∈ S, g i = z) :
+    A ∈ finSubsetsIn M X := by
+  refine mem_finSubsetsIn_of_finite hXM ((S.finite_toSet.image g).subset ?_) ?_
+  · exact fun z hz ↦ (hEq z).mp hz
+  · intro z hz
+    obtain ⟨i, hi, rfl⟩ := (hEq z).mp hz
+    exact hgX i hi
 
 /-- The members of `finSubsetsIn M A` are the finite subsets of `A`. -/
 theorem mem_finSubsetsIn_iff (hA : A ∈ M) :

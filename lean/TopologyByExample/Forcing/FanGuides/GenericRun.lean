@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FanGuides.PromiseGame
+public import TopologyByExample.Forcing.Poset.Generic
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

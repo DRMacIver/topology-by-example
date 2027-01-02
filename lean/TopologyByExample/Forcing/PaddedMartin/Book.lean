@@ -74,7 +74,7 @@ theorem exists_book (hw : I.W = aleph3In M.carrier)
     ∃ (book : ZFSet.{u}) (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book),
       Book I hb hbf raw := by
   obtain ⟨Φ, hΦ, he⟩ := exists_formula.{u}
-  refine (I.exists_param_book hΦ (pair_mem Hechler.FS_mem aleph1In_mem) hr hrf
+  refine (I.exists_param_book hΦ (pair_mem natSeqs_mem aleph1In_mem) hr hrf
     (fun book hb hbf α hα hc h ↦ stage (raw := raw) hw hα hc
       (fun K hK ↦ (he _ _ _ _ _).mp (h K hK)))
     (fun book hb hbf α hα hc K hK ↦ ?_)).imp fun book ↦ Exists.imp fun hb ↦ Exists.imp

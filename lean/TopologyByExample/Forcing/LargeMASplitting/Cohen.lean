@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 # The Cohen stages of the large-continuum iteration
 
 Two facts are used for the stages of the iteration of
-`TopologyByExample.Forcing.Examples.LargeMAModel` at which Cohen forcing is used.
+`Forcing.MartinAxiom.LargeContinuum` at which Cohen forcing is used.
 
 * `exists_prolong`: a finite binary sequence can be prolonged with a given digit at a new place.
 * `thin`: by the countable chain condition a name can be replaced by a countable one.

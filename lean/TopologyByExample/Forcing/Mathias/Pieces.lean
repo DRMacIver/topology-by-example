@@ -6,19 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Mathias.Order
-import TopologyByExample.Forcing.HigherSouslin.Cardinals
-import TopologyByExample.Forcing.HigherSouslin.Chains
-import TopologyByExample.Forcing.HigherSouslin.Distributive
-import TopologyByExample.Forcing.HigherSouslin.GenericTree
-import TopologyByExample.Forcing.HigherSouslin.LowerBounds
-import TopologyByExample.Forcing.HigherSouslin.Model
-import TopologyByExample.Forcing.HigherSouslin.Poset
-import TopologyByExample.Forcing.HigherSouslin.PosetSize
-import TopologyByExample.Forcing.HigherSouslin.Sealing
-import TopologyByExample.Forcing.HigherSouslin.Sentence
-import TopologyByExample.Forcing.HigherSouslin.Sequences
-import TopologyByExample.Forcing.HigherSouslin.SmallForcing
-import TopologyByExample.Forcing.HigherSouslin.Souslin
+import TopologyByExample.Forcing.Sequence.Append
 
 /-!
 # Finitely many pieces of a Mathias condition
@@ -139,7 +127,7 @@ theorem keep_pieces {ι : Type*} [Preorder ι] {P : ι → ZFSet.{u} → Prop}
     have hBo := hB₂.inf.1
     rcases ht.eq_or_first with rfl | ⟨k, hk, hka, ht'⟩
     · have hY : Cond N t (tail (snoc t a) X) := hX.shrink
-        (tail_mem (extBin_mem (trans (finSeqs_mem_of_mem omega_mem) h.seq) (trans h.mem haA))
+        (tail_mem (snoc_mem_of_mem (trans (finSeqs_mem_of_mem omega_mem) h.seq) (trans h.mem haA))
           hX.mem) (inf_tail hc.seq hc.incr hX.inf) (tail_subset _ _)
       refine hl₁ hY .base (fun k hk ↦ ?_) (hX.le_shrink hY (tail_subset _ _))
       obtain ⟨h1, h2⟩ := mem_tail.mp hk

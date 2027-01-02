@@ -49,7 +49,7 @@ theorem definable_agree {P : ForcingPoset M.carrier} (hE : E ∈ M.carrier) (hξ
     (hq : q ∈ M.carrier) (hg : g ∈ M.carrier) : Definable1 M.carrier (Agree P E ξ k q g) := by
   have hP := P.P_mem
   unfold Agree entry
-  tvdef [definable_le P, DefTerm.en]
+  zfdef [definable_le P, DefTerm.en]
 
 theorem Agree.down {P : ForcingPoset M.carrier} (hE : IsTable P E) {r s : ZFSet.{u}}
     (hs : P.Le s r) (h : Agree P E ξ k q g r) : Agree P E ξ k q g s := by
@@ -145,7 +145,7 @@ theorem definable_shows {P : ForcingPoset M.carrier} (ht : DefTerm M.carrier t)
     DefinablePred M.carrier (fun ρ ↦ Shows P (t ρ) (a ρ) (b ρ) (s ρ)) := by
   have h1 : zfNat.{u} 1 ∈ M.carrier := trans omega_mem (zfNat_mem_omega 1)
   unfold Shows
-  tvdef [ht, ha, hb, hs, definable_le P, DefTerm.en, DefTerm.dom]
+  zfdef [ht, ha, hb, hs, definable_le P, DefTerm.en, DefTerm.dom]
 
 theorem definable_given {P : ForcingPoset M.carrier} (hE : E ∈ M.carrier)
     (ht : DefTerm M.carrier t) (hs : DefTerm M.carrier s) (ha : FilterMiller.Term M.carrier a)
@@ -153,7 +153,7 @@ theorem definable_given {P : ForcingPoset M.carrier} (hE : E ∈ M.carrier)
     (hr : DefTerm M.carrier r) :
     DefinablePred M.carrier (fun ρ ↦ Given P E (t ρ) (s ρ) (a ρ) (b ρ) (c ρ) (r ρ)) := by
   unfold Given
-  tvdef [ht, hs, ha, hb, hc, hr, definable_shows, definable_entry]
+  zfdef [ht, hs, ha, hb, hc, hr, definable_shows, definable_entry]
 
 /-- The finite table is correct up to an error less than `2⁻ⁿ`. -/
 def IsApprox (hκ : κ ∈ M.carrier) (hω : ZFSet.omega ⊆ κ) (E p₀ ξ e : ZFSet.{u}) (n k m d : ℕ) :
@@ -175,7 +175,7 @@ theorem definable_isApprox (hE : E ∈ M.carrier) (hp : p₀ ∈ M.carrier) (ht 
     (hf : FilterMiller.Term M.carrier f) : DefinablePred M.carrier (fun ρ ↦
       IsApprox hκ hω E p₀ (t ρ) (s ρ) (a ρ) (b ρ) (c ρ) (f ρ)) := by
   unfold IsApprox
-  tvdef [ht, hs, ha, hb, hc, hf, definable_large, definable_given hE, definable_le _]
+  zfdef [ht, hs, ha, hb, hc, hf, definable_large, definable_given hE, definable_le _]
 
 end Definability
 

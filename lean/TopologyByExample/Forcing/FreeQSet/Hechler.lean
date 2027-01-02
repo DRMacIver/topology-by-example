@@ -24,14 +24,14 @@ namespace TopologyByExample.Forcing.FreeQSet
 
 open TransitiveModel Hechler
 
-private theorem upper {φ : ZFSet.{u}} (hφ : ZFSet.IsFunc FS ZFSet.omega φ)
-    {X : Set ZFSet.{u}} (hx : X.Finite) (h : ∀ ψ ∈ X, ZFSet.IsFunc FS ZFSet.omega ψ) :
-    ∃ g, ZFSet.IsFunc FS ZFSet.omega g ∧ ∀ ψ ∈ X, ∀ u ∈ FS, apply ψ u ⊆ apply g u := by
+private theorem upper {φ : ZFSet.{u}} (hφ : ZFSet.IsFunc natSeqs ZFSet.omega φ)
+    {X : Set ZFSet.{u}} (hx : X.Finite) (h : ∀ ψ ∈ X, ZFSet.IsFunc natSeqs ZFSet.omega ψ) :
+    ∃ g, ZFSet.IsFunc natSeqs ZFSet.omega g ∧ ∀ ψ ∈ X, ∀ u ∈ natSeqs, apply ψ u ⊆ apply g u := by
   induction X, hx using Set.Finite.induction_on with
   | empty => exact ⟨φ, hφ, fun _ h ↦ h.elim⟩
   | @insert ψ X _ _ ih =>
     obtain ⟨g, hg, hb⟩ := ih fun _ hx ↦ h _ (.inr hx)
-    have hf {f : ZFSet.{u}} := mem_funsIn (M := Set.univ) (f := f) FS_mem omega_mem
+    have hf {f : ZFSet.{u}} := mem_funsIn (M := Set.univ) (f := f) natSeqs_mem omega_mem
     obtain ⟨g', hg', hb'⟩ := exists_upper (hf.mpr ⟨Set.mem_univ _, hg⟩)
       (hf.mpr ⟨Set.mem_univ _, h _ (.inl rfl)⟩)
     refine ⟨g', (hf.mp hg').2, ?_⟩
@@ -51,10 +51,10 @@ theorem meet_hechler {ι : Type v} [Finite ι] {V : Set ZFSet.{u}} [TransitiveMo
       Match V (W i) e (e' i) r z := by
   obtain ⟨s, hs, φ, hφ, hc⟩ := h.total _ hp
   choose a f ψ ha hψ using hm
-  obtain ⟨g, hg, hb⟩ := upper ((mem_funsIn FS_mem omega_mem).mp hφ).2
+  obtain ⟨g, hg, hb⟩ := upper ((mem_funsIn natSeqs_mem omega_mem).mp hφ).2
     (Set.finite_range ψ) (by
       rintro _ ⟨i, rfl⟩
-      exact ((mem_funsIn FS_mem omega_mem).mp (hψ i).2.1).2)
+      exact ((mem_funsIn natSeqs_mem omega_mem).mp (hψ i).2.1).2)
   obtain ⟨r, hrd, hrp, t, χ, hrt, hle⟩ :=
     Hechler.meet h he hr ho hp ⟨hs, hφ, hc⟩ hd dense pre hg
   refine ⟨r, hrd, hrp, fun i ↦ ?_⟩

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Proper.AxiomA
 public import TopologyByExample.Forcing.Sacks.Splitting
 public import TopologyByExample.Forcing.Sequence.Subtrees
 
@@ -225,7 +226,7 @@ theorem sacks_fusion {s : ZFSet.{u}} (hs : s ∈ M)
     have huSpec := sacksMinSplit_spec (hTree m) htm
     have h0T : snoc u ∅ ∈ T :=
       hKeep m (snoc u ∅) huSpec.2.2.1.1
-        (not_sacksHasSplitsOn_snoc_minSplit (hTree m) htm hdk empty_mem_zfNat_two)
+        (not_sacksHasSplitsOn_snoc_minSplit (hTree m) htm hdk zero_mem_two)
     have h1T : snoc u (zfNat.{u} 1) ∈ T :=
       hKeep m (snoc u (zfNat.{u} 1)) huSpec.2.2.1.2
         (not_sacksHasSplitsOn_snoc_minSplit (hTree m) htm hdk zfNat_one_mem_two)

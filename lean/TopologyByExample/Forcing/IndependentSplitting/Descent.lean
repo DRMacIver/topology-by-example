@@ -58,9 +58,9 @@ theorem exists_late_quot [Book.Ccc B] (hG : IsGeneric (B.poset B.index_top) G)
     ∀ β ∈ α, ∀ η ∈ u, ZFSet.pair β η ∈ i → (∃ ξ ∈ U.frame.W, ZFSet.pair β ξ ∈ p) → η ∈ K
   have hΨ : Definable3 (St hG ht) Ψ := by
     unfold Ψ
-    tvdef [hΦ]
+    zfdef [hΦ]
   obtain ⟨K, hK, hs⟩ := hAs.press_finite hA (R := fun K u ↦ ∃ p ∈ gs (G := G) hα', Ψ K p u)
-    (by tvdef [hΨ]) fun u hu ↦ by
+    (by zfdef [hΨ]) fun u hu ↦ by
     obtain ⟨p, hp, h₃⟩ := h u hu
     obtain ⟨K, hK, hKm⟩ := exists_mem_finSubsetsIn (M := St hG ht) aleph1In_mem
       (S := {η | η ∈ u ∧ ∃ β ∈ dom p, ZFSet.pair β η ∈ i})
@@ -82,7 +82,7 @@ theorem exists_late_quot [Book.Ccc B] (hG : IsGeneric (B.poset B.index_top) G)
   have hK' := trans (finSubsetsIn_mem (aleph1In_mem (M := St hG ht))) hK
   refine ⟨ξ, hξ, hζξ, _, hasSupports_quot hG hξ' hα' hsub hi hif, _,
     sep_mem_of_definable (P := fun u ↦ ∃ p ∈ gs (G := G) hα', Ψ K p u)
-      (by tvdef [hΨ]) hA, ZFSet.sep_subset, hs, fun u hu ↦ ?_⟩
+      (by zfdef [hΨ]) hA, ZFSet.sep_subset, hs, fun u hu ↦ ?_⟩
   obtain ⟨_, p, hp, hΦp, h3⟩ := ZFSet.mem_sep.mp hu
   obtain ⟨hpG, hpd⟩ := (mem_gs hG hα').mp hp
   refine ⟨p, (mem_quot hG hξ' hα' hsub).mpr ⟨hpd,

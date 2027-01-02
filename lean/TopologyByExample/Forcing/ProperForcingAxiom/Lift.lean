@@ -193,7 +193,7 @@ theorem check_mem_vStageIn_of_mem {M : Set ZFSet.{u}} [TransitiveModel M]
           fun y' hy' => ?_⟩
         obtain ⟨_, y'', _, z', _, hEq', hPr⟩ := ZFSet.mem_sep.mp hy'
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hPr
-        exact check_inj_pfa (ZFSet.pair_inj.mp (hEq'.symm.trans hEq)).1
+        exact check_injective (ZFSet.pair_inj.mp (hEq'.symm.trans hEq)).1
       · obtain ⟨_, _, _, _, _, hE1, hP1⟩ := ZFSet.mem_sep.mp h1
         obtain ⟨_, _, _, _, _, hE2, hP2⟩ := ZFSet.mem_sep.mp h2
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hP1

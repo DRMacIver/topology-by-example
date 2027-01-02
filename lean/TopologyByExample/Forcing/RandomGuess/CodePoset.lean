@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.BoundedQSet.Mixed
 import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
 public import TopologyByExample.Forcing.PartitionTight.Uniform
+public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.RandomGuess.Catching
 public import TopologyByExample.Forcing.RandomGuess.CodeStep
 public import TopologyByExample.Forcing.RandomGuess.PureArith
@@ -25,6 +26,8 @@ posets can be used as iterands.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The use of the shared poset constructor was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -505,30 +508,11 @@ theorem conds_mem (h : IsGround V ι r U) (hVW : V ⊆ W) (hY : Y ∈ W) : conds
       ((mem_powersetIn omega_mem).mp hp').1).mpr hp⟩
 
 /-- **The poset which codes the set `Y`.** The order is inclusion. -/
-def codePoset (h : IsGround V ι r U) (hVW : V ⊆ W) (hY : Y ∈ W) : ForcingPoset W where
-  P := conds V W U Y
-  le := ZFSet.pairSep (fun p q ↦ p ⊆ q) (conds V W U Y) (conds V W U Y)
-  one := codeT fullTree
-  P_mem := conds_mem h hVW hY
-  le_mem := pairSep_mem (by zfdef) (conds_mem h hVW hY) (conds_mem h hVW hY)
-  one_mem := fullTree_mem
-  one_mem_P := mem_conds.mpr ⟨fullTree_mem, .inl rfl⟩
-  le_subset := by
-    intro z hz
-    obtain ⟨_, h₁, _, h₂, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨h₁, h₂⟩
-  le_refl := fun p h ↦ ZFSet.mem_pairSep.mpr ⟨p, h, p, h, rfl, fun _ h ↦ h⟩
-  le_trans := fun p q r h k ↦ by
-    obtain ⟨_, hp, _, -, he, h₁⟩ := ZFSet.mem_pairSep.mp h
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    obtain ⟨_, -, _, hr, he, h₂⟩ := ZFSet.mem_pairSep.mp k
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ZFSet.mem_pairSep.mpr ⟨_, hp, _, hr, rfl, fun _ h ↦ h₂ (h₁ h)⟩
-  le_one := fun p h ↦ ZFSet.mem_pairSep.mpr ⟨p, h, _, mem_conds.mpr ⟨fullTree_mem, .inl rfl⟩, rfl,
-    by
-      obtain ⟨-, rfl | ⟨-, T, rfl, hT⟩⟩ := mem_conds.mp h
-      · exact fun _ h ↦ h
-      · exact codeT_subset.mpr hT.subset_full⟩
+def codePoset (h : IsGround V ι r U) (hVW : V ⊆ W) (hY : Y ∈ W) : ForcingPoset W :=
+  .ofInclusion (conds_mem h hVW hY) (mem_conds.mpr ⟨fullTree_mem, .inl rfl⟩) fun _ hp ↦ by
+    obtain ⟨-, rfl | ⟨-, T, rfl, hT⟩⟩ := mem_conds.mp hp
+    · exact fun _ h ↦ h
+    · exact codeT_subset.mpr hT.subset_full
 
 section Poset
 
@@ -556,11 +540,8 @@ theorem mem_codePoset_of_not (hc : ¬ Catching V W U) :
 
 /-- The order of the poset is inclusion. -/
 theorem codePoset_le : (codePoset h hVW hY).Le p q ↔
-    p ∈ (codePoset h hVW hY).P ∧ q ∈ (codePoset h hVW hY).P ∧ p ⊆ q := by
-  refine ZFSet.mem_pairSep.trans ⟨?_, fun ⟨hp, hq, h⟩ ↦ ⟨p, hp, q, hq, rfl, h⟩⟩
-  rintro ⟨_, hp, _, hq, he, h⟩
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact ⟨hp, hq, h⟩
+    p ∈ (codePoset h hVW hY).P ∧ q ∈ (codePoset h hVW hY).P ∧ p ⊆ q :=
+  ForcingPoset.ofInclusion_le
 
 end Poset
 

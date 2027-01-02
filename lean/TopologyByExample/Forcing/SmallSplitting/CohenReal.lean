@@ -179,7 +179,7 @@ theorem exists_nat_table (M : CTM.{u}) (hG : IsGeneric (realPoset M.carrier) G) 
   refine ⟨fun z n ↦ ZFSet.pair (zfNat n) z ∈ E, ?_, fun z p q hqp ↦ hm _ _ z (realPoset_le.mpr hqp),
     fun z hz ↦ (h z hz).trans ⟨fun ⟨p, hp, h⟩ ↦ ?_, fun ⟨p, hp, h⟩ ↦ ⟨_, hp, h⟩⟩⟩
   · have h : Definable2 M.carrier (fun z n ↦ ∃ x ∈ (ZFSet.omega : ZFSet.{u}), de ℕ x = de ℕ n ∧
-        ZFSet.pair x z ∈ E) := by tvdef
+        ZFSet.pair x z ∈ E) := by zfdef
     refine h.of_iff fun ρ _ ↦ ⟨fun ⟨x, hx, h, h'⟩ ↦ ?_, fun h ↦
       ⟨_, zfNat_mem_omega _, de_en _, h⟩⟩
     change ZFSet.pair (zfNat (de ℕ (ρ 1))) (ρ 0) ∈ E

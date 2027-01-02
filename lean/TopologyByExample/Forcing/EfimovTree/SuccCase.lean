@@ -63,7 +63,7 @@ theorem exists_club_cohen {T : Set ZFSet.{u}} [TransitiveModel T] {Hs Z : ZFSet.
   have h2 := two_mem T
   obtain ⟨C, hC, hCc, hc⟩ := hD.exists_club hT h1 (Q := fun z v ↦ z ∈ Z →
     ∃ p ∈ Hs, R p z ∧ ∀ ξ ∈ aleph1In M.carrier, ∀ j ∈ two, ZFSet.pair ξ j ∈ p → ξ ∈ v)
-    (by generalize aleph1In M.carrier = O, two = b2 at *; tvdef [hR]) fun z _ ↦ by
+    (by generalize aleph1In M.carrier = O, two = b2 at *; zfdef [hR]) fun z _ ↦ by
       by_cases hz : z ∈ Z
       · obtain ⟨p, hp, hp'⟩ := h z hz
         obtain ⟨v, hv, hb⟩ := exists_aleph1In_above_finite (M := M.carrier)
@@ -106,7 +106,7 @@ theorem splits_of_rule [Book.Ccc B] (hM : IsNodeModel hG I d c) (hκ : κ ∈ al
     (pairSep_mem ?_ hP (hN (finSubsetsIn_mem hbM))) (fun p L h ↦ ?_) fun L ↦ ?_
   · unfold place
     generalize two = b2 at *
-    tvdef [hR, DefTerm.apply]
+    zfdef [hR, DefTerm.apply]
   · obtain ⟨hp, hL, -, h⟩ := pair_mem_pairSep.mp h
     exact ⟨hp, hL, fun m hm j hj ↦
       h m hm j (ZFSet.pair_mem_prod.mp ((mem_cohen.mp hp).2.1 hj)).2 hj⟩
@@ -159,7 +159,7 @@ theorem Reduct.exists_finite_part [Book.Ccc B] (hκ : κ ∈ aleph2In M.carrier)
         unfold Member Reads Puts
         generalize powersetIn (St hG B.index_top) (aleph1In M.carrier) = P,
           aleph1In M.carrier = O, two = b2 at *
-        tvdef) fun x hx ↦ by
+        zfdef) fun x hx ↦ by
     obtain ⟨s, a, hm⟩ := hφ.exists_member (hR.index_subset hx)
     obtain ⟨-, h₂, -, h₄, -⟩ := hφ.at_top hG hm
     obtain ⟨t, hc, ht⟩ := hR.follows x hx s a hm
@@ -179,7 +179,7 @@ theorem Reduct.exists_finite_part [Book.Ccc B] (hκ : κ ∈ aleph2In M.carrier)
   · unfold Member Reads Puts
     generalize powersetIn (St hG B.index_top) (aleph1In M.carrier) = P,
       aleph1In M.carrier = O, two = b2 at *
-    tvdef
+    zfdef
   · obtain ⟨-, p, hp, t, ht, s', -, a', -, hm', hc, hpt⟩ := ZFSet.mem_sep.mp hx
     obtain ⟨rfl, rfl⟩ := hφ.member_unique hm hm'
     exact ⟨p, hp, t, ht, hc, hpt⟩
@@ -244,7 +244,7 @@ theorem Reduct.exists_isRefinement_succ [Book.Ccc B]
     refine pairSep_mem ?_ hOT hOT
     unfold Puts
     generalize two = b2 at *
-    tvdef
+    zfdef
   have hFF : F' ⊆ F := by
     intro z hz
     obtain ⟨w, -, t, -, rfl⟩ := ZFSet.mem_prod.mp (Filling.pairSep_subset hz)
@@ -256,12 +256,12 @@ theorem Reduct.exists_isRefinement_succ [Book.Ccc B]
       z = ZFSet.pair w t ∧ Puts Y K₀ p w t) (by
         unfold Puts
         generalize aleph1In M.carrier = O, two = b2 at *
-        tvdef) fun z hz ↦ by
+        zfdef) fun z hz ↦ by
       obtain ⟨w, hw, t, ht, rfl⟩ := ZFSet.mem_prod.mp (Filling.pairSep_subset hz)
       obtain ⟨-, -, -, -, p, hp, h⟩ := hFm.mp hz
       exact ⟨p, hp, w, hw, t, ht, rfl, h⟩
   obtain ⟨C₃, hC₃, hCc₃, hCm₃⟩ := exists_club_cohen (M := M) hNT hT CountableFiltration.finite
-    hHT hH (hsT hR.tests_mem) (R := fun p z ↦ ZFSet.pair p z ∈ Z) (by tvdef) fun z hz ↦ by
+    hHT hH (hsT hR.tests_mem) (R := fun p z ↦ ZFSet.pair p z ∈ Z) (by zfdef) fun z hz ↦ by
       obtain ⟨p, hp, h⟩ := (hZt.mem_iff z (hR.tests.finite hz)).mp hz
       exact ⟨p, (hHm p).mpr hp, h⟩
   obtain ⟨w₀, hw₀, -⟩ := hR.stationary.2 _ (isClubIn_above zero_mem_aleph1).1
@@ -316,7 +316,7 @@ theorem Reduct.exists_isRefinement_succ [Book.Ccc B]
     (R := R) ?_ (fun L h ↦ h.mem_fin hR.tests hxO hbO hab) ?_ ?_
   · unfold R Puts Diverges
     generalize s ∩ b = s₀, cohen (St hG hκi) = Q, two = b2 at *
-    tvdef [DefTerm.singleton]
+    zfdef [DefTerm.singleton]
   · rintro L (⟨w, hw, t, ht, hwt, q, hq, hqτ, hdiv, rfl⟩ | ⟨hL, hlx⟩)
     · obtain ⟨hwO, -, hwC, hγw, -⟩ := hFm.mp hwt
       obtain ⟨p, hp, ⟨w', -, t', -, heq, hpt⟩, hpv⟩ := hCm₂ x hx₂ _

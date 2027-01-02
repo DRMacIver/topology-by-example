@@ -34,7 +34,7 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {B A e : ZFSet.{u}}
 
 /-- A value occurs in the stem of the indicated condition. -/
 @[expose] def Occurs (F e q j : ZFSet.{u}) : Prop :=
-  ∃ t ∈ FS.{u}, ∃ ψ ∈ F, ZFSet.pair q (ZFSet.pair t ψ) ∈ e ∧ j ∈ ran t
+  ∃ t ∈ natSeqs.{u}, ∃ ψ ∈ F, ZFSet.pair q (ZFSet.pair t ψ) ∈ e ∧ j ∈ ran t
 
 /-- A value in a stem persists under strengthening. -/
 theorem occurs_mono {F q r j : ZFSet.{u}} (hc : IsCopy F P.le P.P e)
@@ -51,9 +51,9 @@ private theorem limited_neg {Γ Neg : ZFSet.{u}} (hc : IsCopy (blocks N P.P B) P
       (∀ q, ZFSet.pair j q ∈ Γ → ¬ P.Compat p q) → ZFSet.pair j p ∈ Neg) :
     Limited (blocks N P.P B) P.P e Neg := by
   intro t ht j hj hjt
-  let φ := ZFSet.prod FS ({j} : ZFSet.{u})
+  let φ := ZFSet.prod natSeqs ({j} : ZFSet.{u})
   have hφ : φ ∈ blocks N P.P B := by
-    refine mem_blocks.mpr ⟨prod_mem FS_mem (singleton_mem (trans omega_mem hj)), ?_, ?_⟩
+    refine mem_blocks.mpr ⟨prod_mem natSeqs_mem (singleton_mem (trans omega_mem hj)), ?_, ?_⟩
     · intro z hz
       obtain ⟨s, hs, k, hk, rfl⟩ := ZFSet.mem_prod.mp hz
       exact ZFSet.pair_mem_prod.mpr ⟨hs, (ZFSet.mem_singleton.mp hk).symm ▸ hj⟩
@@ -73,21 +73,21 @@ private noncomputable def row (A η : ZFSet.{u}) :=
 
 private theorem late {V W : ZFSet.{u}} (hA : A ∈ N) (hV : V ∈ N) (hW : W ∈ N)
     (h : Narrow N A (aleph1In N) ∨ Traces (aleph1In N) B A ∧
-      ∀ t ∈ FS.{u}, (∀ j, ZFSet.pair t j ∈ V → j ∈ ran t) ∧
+      ∀ t ∈ natSeqs.{u}, (∀ j, ZFSet.pair t j ∈ V → j ∈ ran t) ∧
         (Often (fun j ↦ ZFSet.pair t j ∈ W) → ∃ i ∈ aleph1In N, ∀ j ∈ ZFSet.omega.{u},
           ZFSet.pair t j ∈ W → j ∈ ran t ∨ ZFSet.pair i j ∈ B)) :
     ∃ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N, ξ ∈ η →
-      Hechler.Meets V FS (row A η) ∧ Hechler.Meets W FS (row A η) := by
+      Hechler.Meets V natSeqs (row A η) ∧ Hechler.Meets W natSeqs (row A η) := by
   have aux (D : ZFSet.{u}) (hD : D ∈ N) (hd : D = V ∨ D = W) :
-      ∃ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N, ξ ∈ η → Hechler.Meets D FS (row A η) := by
-    suffices ∃ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N, ξ ∈ η → ∀ i ∈ FS.{u},
+      ∃ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N, ξ ∈ η → Hechler.Meets D natSeqs (row A η) := by
+    suffices ∃ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N, ξ ∈ η → ∀ i ∈ natSeqs.{u},
         Often (fun j ↦ ZFSet.pair i j ∈ D) → Hits A η fun j ↦ ZFSet.pair i j ∈ D by
       obtain ⟨ξ, hξ, hx⟩ := this
       exact ⟨ξ, hξ, fun η hη hl i hi ho ↦ (hx η hη hl i hi ho).mono fun j hj h ↦
         ⟨ZFSet.mem_sep.mpr ⟨hj, h.1⟩, h.2⟩⟩
     rcases h with h | ⟨ha, hg⟩
-    · exact h.sections hA FS_mem isCountableIn_finSeqs_omega hD
-    refine Tower.exists_uniform_index hA FS_mem isCountableIn_finSeqs_omega hD fun t ht ho ↦ ?_
+    · exact h.sections hA natSeqs_mem isCountableIn_finSeqs_omega hD
+    refine Tower.exists_uniform_index hA natSeqs_mem isCountableIn_finSeqs_omega hD fun t ht ho ↦ ?_
     obtain ⟨c, hc, hct⟩ := exists_bound_ran ht
     rcases hd with rfl | rfl
     · obtain ⟨j, -, hj, hv⟩ := ho c hc
@@ -95,7 +95,7 @@ private theorem late {V W : ZFSet.{u}} (hA : A ∈ N) (hV : V ∈ N) (hW : W ∈
     obtain ⟨i, hi, hb⟩ := (hg t ht).2 ho
     refine ⟨i, hi, fun η hη hl m hm ↦ ?_⟩
     obtain ⟨d, hd, hda⟩ := not_often (ha i hi η hη hl)
-    obtain ⟨j, hj, hlj, hw⟩ := ho _ (omega_union hm (omega_union hc hd))
+    obtain ⟨j, hj, hlj, hw⟩ := ho _ (union_mem_omega hm (union_mem_omega hc hd))
     refine ⟨j, hj, mem_of_subset_of_mem hm hj (fun _ h ↦ ZFSet.mem_union.mpr (.inl h)) hlj, ?_, hw⟩
     by_contra hn
     exact ZFSet.mem_asymm hlj (ZFSet.mem_union.mpr (.inr (ZFSet.mem_union.mpr

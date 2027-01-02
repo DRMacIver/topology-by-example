@@ -350,7 +350,7 @@ private theorem limit_mem {j : ZFSet.{u}} (hj : j ∈ aleph1In V) (hδ : δ ∈ 
       |>.imp_left Eq.symm)
     obtain ⟨k, h₁, h₂, h₃, h₄⟩ := hn (max n m) (le_max_left _ _)
     have := hb.le_apply (x := max n m)
-    exact ⟨k, by omega, h₃, hqfree _ k h₂ h₄ _ empty_mem_zfNat_two⟩
+    exact ⟨k, by omega, h₃, hqfree _ k h₂ h₄ _ zero_mem_two⟩
 
 /-- **Fusion.** Countably many requirements which can be met by means of relations in the submodel
 can be met by a single condition `q`: for each `n` there are a number `m` and a condition `r` of the

@@ -60,7 +60,7 @@ theorem chain_name (hY : Y ∈ M.carrier) (hn : IsName P.P Y)
   obtain ⟨μ, hμ, hμn, hval⟩ :=
     (P.uniform_name_iff hψ.toPureFormula hm he P.one_mem_P).mp fun G hg _ ↦ by
       obtain ⟨hcY, hsub, hlin⟩ := h G hg
-      have hs := (isCountablyClosedIn_iff_isSigmaClosed _).mp (hc G hg)
+      have hs := hc G hg
       obtain ⟨y, hy, -, hl⟩ := hs.chain_bound (Q.eval hg).one_mem_P
         ⟨Y, hY, hn, rfl⟩ hcY (fun v hv ↦ (Q.eval hg).le_one v (hsub hv)) hlin
       exact ⟨y, trans (Q.eval hg).P_mem hy, (hi hg _).mpr ⟨hy, hl⟩⟩

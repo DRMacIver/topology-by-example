@@ -65,7 +65,7 @@ theorem exists_room (hc : IsInjection (finSubsetsIn V ZFSet.omega) ZFSet.omega C
   obtain ⟨b, hb, ht⟩ := exists_omega_bound_finite (hf.image (apply C)) (by
     rintro _ ⟨a, ⟨ha, -⟩, rfl⟩
     exact apply_mem_codomain hc.1 ((dom_eq_of_isFunc hc.1) ▸ ha))
-  refine ⟨_, omega_union hm hb, fun _ h ↦ ZFSet.mem_union.mpr (.inl h), fun a ha hs j hj ↦ ?_⟩
+  refine ⟨_, union_mem_omega hm hb, fun _ h ↦ ZFSet.mem_union.mpr (.inl h), fun a ha hs j hj ↦ ?_⟩
   exact ZFSet.mem_union.mpr (.inr ((isOrdinal_omega.mem hb).isTransitive _
     (ht (apply C a) ⟨a, ⟨ha, hs⟩, rfl⟩) hj))
 

@@ -106,7 +106,7 @@ theorem meet_tests {Y : ZFSet.{u}} (hG : IsGeneric (Add M) G) (hcm : c ∈ M)
       ⟨hr, hpp, fun _ hx ↦ hsub (ZFSet.mem_union.mpr (.inl hx))⟩,
       n, hn, a, ha, b, hbp, hhit, hb, ((cohenPoset_le_iff hk).mp hra).2.2,
       fun _ hx ↦ hsub (ZFSet.mem_union.mpr (.inr hx))⟩
-  obtain ⟨r, hr, n, hn, a, ha, b, hb, hhit, hb', har, hbr⟩ := meets_of_cofinal hG hdef dense
+  obtain ⟨r, hr, n, hn, a, ha, b, hb, hhit, hb', har, hbr⟩ := hG.meets_of_refinements hdef dense
   exact ⟨n, hn,
     ⟨a, hG.upward hr ha ((cohenPoset_le_iff hk).mpr ⟨hG.subset hr, ha, har⟩), hhit⟩,
     b, hb', hG.upward hr hb ((cohenPoset_le_iff hk).mpr ⟨hG.subset hr, hb, hbr⟩)⟩

@@ -9,6 +9,7 @@ public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.Principles.MartinTower
 public import TopologyByExample.Forcing.UniformisingRows.CodedMartin
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.CantorSpace.Rothberger
 import TopologyByExample.Forcing.Boolean.ChainCondition
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.Extension.ProductComm

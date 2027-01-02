@@ -27,7 +27,6 @@ universe u
 namespace TopologyByExample.Forcing.Narrow
 
 open TransitiveModel TreePoset Elementary Book CaptureFormula
-open Hechler (FS FS_mem)
 
 local notation "ω" => ZFSet.omega
 
@@ -37,34 +36,34 @@ variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
 /-- A presentation records the levels, enumeration and domains of stems and promises. -/
 @[expose] def Presentation (V : Set ZFSet.{u}) [TransitiveModel V] (R z : ZFSet.{u}) : Prop :=
   ∃ L ∈ V, ∃ e ∈ V, L ⊆ ZFSet.prod ω ω ∧
-    z = ZFSet.pair (ZFSet.pair L e) (ZFSet.pair FS (promises V L)) ∧
-    IsCopy V ω FS L R (aleph1In V) e
+    z = ZFSet.pair (ZFSet.pair L e) (ZFSet.pair natSeqs (promises V L)) ∧
+    IsCopy V ω natSeqs L R (aleph1In V) e
 
 private theorem uniform_copy : Uniform.{u} fun V _ ρ ↦
-    IsCopy V ω FS (ρ 0) (ρ 1) (ρ 2) (ρ 3) := by
+    IsCopy V ω natSeqs (ρ 0) (ρ 1) (ρ 2) (ρ 3) := by
   have h : Uniform.{u} fun V _ ρ ↦
-      (∀ i ∈ ρ 2, ∃ s ∈ FS, ∃ Y ∈ V, IsNarrow ω FS (ρ 0) Y ∧
+      (∀ i ∈ ρ 2, ∃ s ∈ natSeqs, ∃ Y ∈ V, IsNarrow ω natSeqs (ρ 0) Y ∧
         ZFSet.pair i (ZFSet.pair s Y) ∈ ρ 3) ∧
-      (∀ s ∈ FS, ∀ Y ∈ V, IsNarrow ω FS (ρ 0) Y →
+      (∀ s ∈ natSeqs, ∀ Y ∈ V, IsNarrow ω natSeqs (ρ 0) Y →
         ∃ i ∈ ρ 2, ZFSet.pair i (ZFSet.pair s Y) ∈ ρ 3) ∧
       (∀ z ∈ ω, z = ∅ → ZFSet.pair z (ZFSet.pair z z) ∈ ρ 3) ∧
-      ∀ i ∈ ρ 2, ∀ j ∈ ρ 2, ∀ s ∈ FS, ∀ t ∈ FS,
-        ∀ Y ∈ V, ∀ Z ∈ V, IsNarrow ω FS (ρ 0) Y → IsNarrow ω FS (ρ 0) Z →
+      ∀ i ∈ ρ 2, ∀ j ∈ ρ 2, ∀ s ∈ natSeqs, ∀ t ∈ natSeqs,
+        ∀ Y ∈ V, ∀ Z ∈ V, IsNarrow ω natSeqs (ρ 0) Y → IsNarrow ω natSeqs (ρ 0) Z →
           ZFSet.pair i (ZFSet.pair s Y) ∈ ρ 3 → ZFSet.pair j (ZFSet.pair t Z) ∈ ρ 3 →
             (ZFSet.pair i j ∈ ρ 1 ↔ NLe ω s Y t Z) := by
-    unfold IsNarrow NLe FS
+    unfold IsNarrow NLe natSeqs
     uform_auto [CaptureIteration.words_term]
   exact h.of_iff fun _ _ _ _ ↦
     ⟨fun ⟨a, b, c, d⟩ ↦ ⟨a, b, c, d⟩, fun ⟨a, b, c, d⟩ ↦ ⟨a, b, c, d⟩⟩
 
 private theorem term_promises : Term.{u} fun V _ ρ ↦ promises V (ρ 0) := by
   refine Term.of_mem (fun _ _ _ h ↦ promises_mem (h 0)) ?_
-  refine Uniform.of_iff (P := fun _ _ ρ ↦ IsNarrow ω FS (ρ 1) (ρ 0))
-    (by unfold IsNarrow FS; uform_auto [CaptureIteration.words_term]) fun _ _ _ h ↦ ?_
+  refine Uniform.of_iff (P := fun _ _ ρ ↦ IsNarrow ω natSeqs (ρ 1) (ρ 0))
+    (by unfold IsNarrow natSeqs; uform_auto [CaptureIteration.words_term]) fun _ _ _ h ↦ ?_
   exact (mem_promises.trans (and_iff_right (h 0))).symm
 
 private theorem uniform_presentation : Uniform.{u} fun V _ ρ ↦ Presentation V (ρ 1) (ρ 0) := by
-  unfold Presentation FS
+  unfold Presentation natSeqs
   uform_auto [term_promises, uniform_copy, CaptureIteration.words_term]
 
 private theorem incompatible (h : Presentation V R z) :
@@ -77,7 +76,7 @@ private theorem incompatible (h : Presentation V R z) :
   refine ⟨i, hi, j, hj, ?_⟩
   rintro ⟨k, hk, hki, hkj⟩
   obtain ⟨t, ht, A, ha, ha', hK⟩ := h.total _ hk
-  have ext (u v) (hv : v ∈ aleph1In V) (hu : u ∈ FS)
+  have ext (u v) (hv : v ∈ aleph1In V) (hu : u ∈ natSeqs)
       (he : ZFSet.pair v (ZFSet.pair u ∅) ∈ e) (hle : ZFSet.pair k v ∈ R) :=
     ((h.le_iff _ hk _ hv _ ht _ hu _ ha _ (empty_mem V) ha' isNarrow_empty hK he).mp hle).1
   exact Nat.zero_ne_one (zfNat_injective ((finSeqs_isFunction ht).2 _ _ _
@@ -100,7 +99,7 @@ def family : PresentationFamily.{u} where
   stem h _ hi := by
     obtain ⟨L, hl, e, he, -, rfl, h⟩ := h
     obtain ⟨t, ht, hc⟩ := h.code hi
-    exact ⟨t, trans FS_mem ht, L, hl, e, he, _, FS_mem, _, promises_mem hl, rfl, ht, hc⟩
+    exact ⟨t, trans natSeqs_mem ht, L, hl, e, he, _, natSeqs_mem, _, promises_mem hl, rfl, ht, hc⟩
   projects {V W _ _ θ K R R' z} b hk ho _ hfix hfs hr hr' hpre hpre' hz h h' := by
     obtain ⟨L, hl, e, he, hsub, rfl, h⟩ := h
     obtain ⟨ha, hp⟩ := hk.unpair hz
@@ -143,9 +142,9 @@ def family : PresentationFamily.{u} where
 
 /-- Package a copy as a presentation using its given enumeration. -/
 theorem present (hl : L ∈ V) (hs : L ⊆ ZFSet.prod ω ω)
-    (h : ∃ e ∈ V, IsCopy V ω FS L R (aleph1In V) e) : ∃ z ∈ V, family.holds V R z := by
+    (h : ∃ e ∈ V, IsCopy V ω natSeqs L R (aleph1In V) e) : ∃ z ∈ V, family.holds V R z := by
   obtain ⟨e, he, h⟩ := h
-  exact ⟨_, pair_mem (pair_mem hl he) (pair_mem FS_mem (promises_mem hl)),
+  exact ⟨_, pair_mem (pair_mem hl he) (pair_mem natSeqs_mem (promises_mem hl)),
     L, hl, e, he, hs, rfl, h⟩
 
 end TopologyByExample.Forcing.Narrow

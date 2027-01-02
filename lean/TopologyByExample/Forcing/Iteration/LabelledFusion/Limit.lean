@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -9,7 +9,6 @@ public import TopologyByExample.Forcing.Iteration.LabelledFusion.Rules
 import TopologyByExample.Forcing.Iteration.Mix
 import TopologyByExample.Forcing.LaverHitting.LimitFusion
 import TopologyByExample.Forcing.PPoint.LimitCompare
-import TopologyByExample.Forcing.PPoint.LimitPairs
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -25,6 +24,8 @@ AI model) under the direction of David R. MacIver.
 
 This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
 working under the direction of David R. MacIver.
+The application of the shared fusion theorem was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public noncomputable section
@@ -533,51 +534,31 @@ theorem exists_fusion_trace (hq : IsNGenericIn M.carrier (P S (E.index 0)) N q�
   have hN := E.model.elem.1
   have hP := (P S hβ).P_mem
   have hA := prod_mem (pool_mem S hβ) (powersetIn_mem (M := M.carrier) (prod_mem hP hL))
-  have hx := ((prefix_iff (S := S) (hβ := hβ) (E.index 0) (E.sub 0)).mp hq.1).1
-  obtain ⟨f, hf, hfn, q, z, he₁, he₂, he, hs⟩ := partial_sequence hP hA hx
-    (ZFSet.pair_mem_prod.mpr ⟨hF₀, hH₀⟩) (R := Step S hβ N w L Good Sup Ref)
-    (definable_step hN E.mem hL E.goodDef E.supDef E.refDef)
-  have hz (i : ℕ) : ∃ F ∈ Pool S hβ, ∃ H ∈ LabelPool S hβ L, z i = ZFSet.pair F H := by
-    have h := apply_mem_codomain hfn (zfNat_mem_omega i)
-    rw [he] at h
-    exact ZFSet.mem_prod.mp (ZFSet.pair_mem_prod.mp h).2
-  choose F hFp H hHp hzi using hz
+  let I (i : ℕ) (q z : ZFSet.{u}) :=
+    ∃ F ∈ Pool S hβ, ∃ H ∈ LabelPool S hβ L, z = ZFSet.pair F H ∧ Good (zfNat i) q ∧
+      Valid (P S hβ) ∅ ∅ N ∅ (stage w i) (zfNat i) q F ∧
+      Carries S hβ L Sup (zfNat i) (stage w i) q F H
+  obtain ⟨r, q, z, hr, hres, rfl, he₂, -, hi, hs⟩ :=
+    E.toStageSequence.fusion (R := Step S hβ N w L Good Sup Ref) I hA
+      (ZFSet.pair_mem_prod.mpr ⟨hF₀, hH₀⟩) hq ⟨F₀, hF₀, H₀, hH₀, rfl, hG₀, hv, hm⟩
+      (definable_step hN E.mem hL E.goodDef E.supDef E.refDef)
+      (fun i {_ _} hq _ h ↦ by
+        obtain ⟨F, hF, H, hH, rfl, hG, hv, hm⟩ := h
+        exact E.step i hq hG hF hH hv hm)
+      fun i {_ _ _ _} h ↦ by
+        have h' := h
+        obtain ⟨_, -, F', hF', _, -, H', hH', rfl, rfl, -⟩ := h'
+        obtain ⟨he, hg, hG, hv, -, hm, -⟩ := E.unpack i h
+        exact ⟨he, hg, F', hF', H', hH', rfl, hG, hv, hm⟩
+  choose F hFp H hHp he using fun i ↦ (hi i).2
+  have hzi (i) := (he i).1
+  have hv' (i) := And.intro (hi i).1 (he i).2
   obtain ⟨hF0, hH0⟩ := ZFSet.pair_inj.mp ((hzi 0).symm.trans he₂)
-  subst he₁
-  have hv' (i : ℕ) : IsNGenericIn M.carrier (P S (E.index i)) N (q i) ∧ Good (zfNat i) (q i) ∧
-      Valid (P S hβ) ∅ ∅ N ∅ (stage w i) (zfNat i) (q i) (F i) ∧
-      Carries S hβ L Sup (zfNat i) (stage w i) (q i) (F i) (H i) := by
-    induction i with
-    | zero => exact ⟨hq, hG₀, hF0 ▸ hv, hF0 ▸ hH0 ▸ hm⟩
-    | succ i ih =>
-      have h := hs i (hzi i ▸ E.step i ih.1 ih.2.1 (hFp i) (hHp i) ih.2.2.1 ih.2.2.2)
-      rw [hzi, hzi] at h
-      have h := E.unpack i h
-      exact ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.2.1⟩
   have hstep (i : ℕ) := by
-    have h := hs i (hzi i ▸ E.step i (hv' i).1 (hv' i).2.1 (hFp i) (hHp i) (hv' i).2.2.1
-      (hv' i).2.2.2)
+    have h := hs i
     rw [hzi, hzi] at h
     exact E.unpack i h
-  -- The union of the prefixes is a condition.
-  let A := N ∪ ZFSet.prod (Pool S hβ) (LabelPool S hβ L)
-  have hW : ZFSet.IsFunc ZFSet.omega (A ∩ β) w := by
-    refine ⟨fun z hz ↦ ?_, E.func.2⟩
-    obtain ⟨a, ht, b, hb, rfl⟩ := ZFSet.mem_prod.mp (E.func.1 hz)
-    obtain ⟨hN, hb⟩ := ZFSet.mem_inter.mp hb
-    exact ZFSet.pair_mem_prod.mpr ⟨ht, ZFSet.mem_inter.mpr ⟨ZFSet.mem_union.mpr (.inl hN), hb⟩⟩
-  have hfA : ZFSet.IsFunc ZFSet.omega (ZFSet.prod (P S hβ).P A) f := by
-    refine ⟨fun z hz ↦ ?_, hfn.2⟩
-    obtain ⟨a, ht, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hfn.1 hz)
-    obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp hb
-    exact ZFSet.pair_mem_prod.mpr ⟨ht, ZFSet.pair_mem_prod.mpr ⟨hx, ZFSet.mem_union.mpr (.inr hy)⟩⟩
-  obtain ⟨r, hr, hres, -⟩ := csIter_limit_union_of_seq S hβ (union_mem hN hA) hf hW E.inc hfA q z he
-    (fun i ↦ (hv' i).1.1) (fun i ↦ by
-      rw [hzi]
-      exact ZFSet.mem_union.mpr (.inr (ZFSet.pair_mem_prod.mpr ⟨hFp i, hHp i⟩)))
-    fun i ↦ (hstep i).1
-  have D : Labelled (S := S) (hβ := hβ) (θ := θ) (N := N) (w := w)
-      ⟨E.model, E.index, E.sub, E.grow, E.cof⟩ ∅ ∅ ∅ r q F :=
+  have D : Labelled E.toStageSequence.prefixes ∅ ∅ ∅ r q F :=
     ⟨hr, hres, fun i ↦ M.model.trans (pool_mem S hβ) (hFp i), fun i ↦ (hv' i).2.2.1,
       fun i ↦ (hstep i).2.2.2.2.1⟩
   refine ⟨r, hr, hres 0, fun v hvr hvp ↦ ?_, fun i ↦ by rw [hres]; exact (hv' i).2.1,

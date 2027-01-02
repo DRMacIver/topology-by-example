@@ -91,9 +91,9 @@ theorem supplies_cohen_preservesSouslin : Supplies (cohenSpec M hκ ho) Preserve
 theorem supplies_narrow_preservesSouslin : Supplies (narrowSpec M hκ ho) PreservesSouslin :=
   (narrowBounded M (levels_binCode_mem M)).supplies hκ ho fun N hN ↦ by
     have hL := levels_binCode_mem M
-    have hF : FS.{u} ∈ N.carrier := FS_mem
+    have hF : natSeqs.{u} ∈ N.carrier := natSeqs_mem
     have hP := ((narrowBounded M hL).poset hN).P_mem
-    let C := ZFSet.pairSep (fun x s ↦ HasStem s x) ((narrowBounded M hL).poset hN).P FS
+    let C := ZFSet.pairSep (fun x s ↦ HasStem s x) ((narrowBounded M hL).poset hN).P natSeqs
     have hC : C ∈ N.carrier := pairSep_mem (by
       unfold Definable2 HasStem
       zfdef) hP hF

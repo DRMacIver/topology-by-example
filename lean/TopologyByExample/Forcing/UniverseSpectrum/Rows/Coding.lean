@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Basic
 import TopologyByExample.Forcing.CreatureTower.Covering
-import TopologyByExample.Forcing.FSRandom.Bounding
+import TopologyByExample.Forcing.Combinatorics.TowerOfCH
 
 /-!
 # Forcing an uncountable Q-set

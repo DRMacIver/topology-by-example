@@ -410,27 +410,27 @@ counts only profiles that force a sign. Run
 
 | Property | Both occur | Decided | One occurs | Neither |
 |---|---:|---:|---:|---:|
-| L | 11 | 64 | 6 | 20 |
+| L | 15 | 64 | 6 | 16 |
 | N | 52 | 26 | 17 | 6 |
 | K | 13 | 82 | 2 | 4 |
 | T | 5 | 86 | 4 | 6 |
 | A | 46 (1†) | 23 | 26 | 6 |
-| B | 26 | 0 | 51 (1†) | 24 |
+| B | 28 | 0 | 49 (1†) | 24 |
 | J | 29 | 66 | 2 | 4 |
 | V | 16 | 34 | 17 | 34 |
 | I | 0 | 68 | 7 | 26 |
-| Hp | 39 | 22 | 28 | 12 |
+| Hp | 43 | 22 | 24 | 12 |
 | F | 58 | 35 | 6 | 2 |
 | Mp | 10 | 26 | 65 | 0 |
 | Al | 10 | 65 | 24 | 2 |
-| Tr | 86 | 2 | 9 | 4 |
-| Total | 401 (1†) | 599 | 264 (1†) | 150 |
+| Tr | 86 | 2 | 10 | 3 |
+| Total | 411 (1†) | 599 | 259 (1†) | 145 |
 
 The counts in parentheses (†) are included in their entries. In these cases every recorded witness to one sign assumes a supercompact cardinal.
 
 The [full matrix](topological-models/matrix.md) gives all 1,414 answers, including the
 gaps. For 108 pairs the profile implies the property and for 491 it implies its negation.
-For 401 further pairs there are witnesses on both sides. In particular the
+For 411 further pairs there are witnesses on both sides. In particular the
 [Silver and Cohen iteration](../../lean/TopologyByExample/Forcing/TowerPoints/Result.lean)
 gives J and Tr together with $\mathfrak t>\aleph_1$ and a Souslin tree.
 The [free or bounded principle](topological-models/handoff.md#free-sets-with-a-small-bounding-number)
@@ -456,10 +456,14 @@ A [diagonal automorphism](topological-models/orbit.md#a-diagonal-automorphism)
 gives $¬Tr$ with a small nonmeagre set, an uncountable $Q$-set and a Souslin tree.
 A [forest with countable traces](topological-models/handoff.md#countable-traces-in-the-power-gap)
 gives $¬Tr$ with a small nonmeagre set, no Souslin trees and $\mathfrak c=\aleph_2<2^{\aleph_1}$.
-This gives **999 settled pairs without a large cardinal hypothesis**.
+[Further forest iterations](topological-models/covered-forests.md) give the missing sign
+of L in four profiles and of B in two, all with the same strict power inequality.
+[Compact L-spaces with ladder uniformisation](topological-models/handoff.md#compact-l-spaces-with-ladder-uniformisation)
+give $¬Hp$ and $¬L$ together in four profiles. Each already had a witness to $Hp$.
+This gives **1,009 settled pairs without a large cardinal hypothesis**.
 Assuming a supercompact cardinal gives A with a large tower number and a
-Souslin tree, settling one more pair. With that assumption 264 pairs have a
-witness on one side and 150 have neither.
+Souslin tree, settling one more pair. With that assumption 259 pairs have a
+witness on one side and 145 have neither.
 The [common relation construction](topological-models/free-branches.md) gives
 $K,L$ together with $2^{\aleph_1}>\mathfrak c$. Its two variants with
 $\mathfrak b=\aleph_1$ give $L,¬K$ with the same strict power inequality
@@ -471,12 +475,12 @@ does the same with $\mathfrak b=\aleph_1$ as well.
 The [model of Martin's axiom with compact points](topological-models/handoff.md#martins-axiom-and-compact-points)
 gives A and the [Dow compactum model](topological-models/handoff.md#a-nonsequential-compactum-with-martins-axiom)
 gives ¬A, both with Martin's axiom. The only remaining use of a
-supercompact cardinal outside the 1,000 settled pairs is for B in the large
+supercompact cardinal outside the 1,010 settled pairs is for B in the large
 tower number profile with a Souslin tree.
-Including drafts checked by a second reader brings the total to 1,008.
+Including drafts checked by a second reader brings the total to 1,012.
 
 A combination of all 27 properties needs all its values in one model.
-Twenty-three of the 47,360 allowed assignments are realised in this sense in Lean.
+Twenty-four of the 47,360 allowed assignments are realised in this sense in Lean.
 Among them is a [model of CH without Souslin trees](topological-models/handoff.md#ch-without-souslin-trees)
 in which B fails.
 The [minimum clause basis](topological-models/basis.md) describes the current
@@ -486,7 +490,7 @@ Four questions, listed under `open` in [universe-principles.yaml](universe-princ
 have a record of longer attempts on both sides. The [audit of signed implications](universe-implications.md)
 leaves 43 implications undecided by the Lean results, counting a contrapositive only once.
 Of these, 37 remain undecided even with the drafts. The
-[triple audit](universe-implications.md#which-triples-are-missing) leaves 813 signed triples
+[triple audit](universe-implications.md#which-triples-are-missing) leaves 809 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
 The [handoff](topological-models/handoff.md) describes the next constructions and
@@ -494,3 +498,5 @@ links to the relevant Lean modules.
 
 This note was written by Claude (Anthropic's AI model) and updated by Codex
 (OpenAI's AI model) working under the direction of David R. MacIver.
+The new forest results were integrated by Codex (OpenAI's AI model) under the direction of
+Vinicius de Oliveira Rodrigues.

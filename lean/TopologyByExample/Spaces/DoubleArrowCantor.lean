@@ -68,10 +68,8 @@ private theorem no_cantor_of_open_rays
 
 namespace DoubleArrow
 
-/-- The double arrow has no subspace homeomorphic to Cantor space. -/
-theorem not_containsCantorSet : ¬ ContainsCantorSet DoubleArrow := by
-  apply no_cantor_of_open_rays
-  intro p
+/-- Each point is the endpoint of a closed ray that is also open. -/
+theorem open_ray (p : DoubleArrow) : IsOpen (Iic p) ∨ IsOpen (Ici p) := by
   induction p using induction with
   | lower x hx =>
     left
@@ -87,6 +85,20 @@ theorem not_containsCantorSet : ¬ ContainsCantorSet DoubleArrow := by
       exact isOpen_Ioi
     · exact (show Ici (upper 0 hx) = univ from eq_univ_of_forall fun q ↦ q.property.1) ▸
         isOpen_univ
+
+/-- A continuous map from any second-countable space to the double
+arrow has countable image. Restrict to one point of each fibre. -/
+theorem countable_range_of_continuous [SecondCountableTopology X]
+    {f : X → DoubleArrow} (hf : Continuous f) : (range f).Countable := by
+  have hs : SurjOn f univ (range f) := by rw [SurjOn, image_univ]
+  obtain ⟨U, -, hi, he⟩ := hs.exists_subset_injOn_image_eq
+  have hc : Countable U := countable_of_open_rays (hf.comp continuous_subtypeVal)
+    (fun _ _ eq ↦ Subtype.ext (hi (Subtype.property _) (Subtype.property _) eq)) open_ray
+  exact he ▸ (countable_coe_iff.mp hc).image f
+
+/-- The double arrow has no subspace homeomorphic to Cantor space. -/
+theorem not_containsCantorSet : ¬ ContainsCantorSet DoubleArrow :=
+  no_cantor_of_open_rays open_ray
 
 end DoubleArrow
 

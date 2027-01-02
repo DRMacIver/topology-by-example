@@ -167,17 +167,17 @@ theorem exists_centred_companions_of_succ {S : ZFSet.{u}} (hS : IsGroundNodes M.
         ∀ F₀ ∈ fsNicePreorders M.carrier, ∃ B' : Book M,
           (∀ β ∈ α, apply B'.f β = apply B.f β) ∧
           (∀ K, ∀ hK : IsGeneric (B'.poset (B'.index_lt hα)) K, Θ (M.extend _ hK).carrier
-            (Avoid.env (B'.rel hα K) (B'.listed (B'.index_lt hα) F₀ K) (aleph1In M.carrier) c)) ∧
+            (env4 (B'.rel hα K) (B'.listed (B'.index_lt hα) F₀ K) (aleph1In M.carrier) c)) ∧
           HasCentred M (NodeClass M S) (B'.poset (B'.index_succ hα))) :
     ∃ B : Book M,
       (∀ α, ∀ hα : B.Index α, HasCentred M (NodeClass M S) (B.poset hα)) ∧
       (∀ α, ∀ hα : α ∈ aleph2In M.carrier, ∃ F ∈ fsNicePreorders M.carrier, ∀ K,
         ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, Θ (M.extend _ hK).carrier
-          (Avoid.env (B.rel hα K) (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c)) ∧
+          (env4 (B.rel hα K) (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c)) ∧
       ∀ F ∈ fsNicePreorders M.carrier, ∀ γ ∈ aleph2In M.carrier, ∃ α,
         ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧ ∀ K,
           ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K, Θ (M.extend _ hK).carrier
-            (Avoid.env (B.rel hα K) (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c) :=
+            (env4 (B.rel hα K) (B.listed (B.index_lt hα) F K) (aleph1In M.carrier) c) :=
   exists_centred_companions hS hGCH hΘ hc (fun B _ hα h0 hs h ↦ HasCentred.limit B hα h0 hs h) hex
 
 assert_standard_axioms HasCentred.limit

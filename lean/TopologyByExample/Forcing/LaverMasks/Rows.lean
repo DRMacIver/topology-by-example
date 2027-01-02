@@ -98,7 +98,7 @@ private theorem thin_lists (hc : C ∈ M) (n : ℕ)
       fun m hm ↦ ?_⟩
     obtain ⟨N, hN, h₁⟩ := ht _ hm
     obtain ⟨L, hL, h₂⟩ := he' _ hm
-    refine ⟨_, omega_union hN hL, fun k hk hle i hi ↦ ?_⟩
+    refine ⟨_, union_mem_omega hN hL, fun k hk hle i hi ↦ ?_⟩
     by_cases h : i = apply f k
     · exact ⟨u, ZFSet.mem_insert _ _, h.symm ▸ h₁ k (hqr hk) (fun _ hx ↦
         hle (ZFSet.mem_union.mpr (.inl hx)))⟩

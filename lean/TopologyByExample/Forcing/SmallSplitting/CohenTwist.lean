@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentTree.Iteration
-public import TopologyByExample.Forcing.Examples.LargeMAModel
+public import TopologyByExample.Forcing.MartinAxiom.LargeContinuum
 import TopologyByExample.Forcing.CantorSpace.Basic
 import TopologyByExample.Forcing.CantorSpace.Category
 import TopologyByExample.Forcing.CantorSpace.CountableForcing

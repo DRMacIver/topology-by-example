@@ -33,11 +33,11 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 /-- Block the fresh successors at every stem where their set is small. -/
 def hold (I Y : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.pairSep (fun t k ↦ ¬ Positive I (Fresh Y t) ∧ Fresh Y t k) FS ZFSet.omega
+  ZFSet.pairSep (fun t k ↦ ¬ Positive I (Fresh Y t) ∧ Fresh Y t k) natSeqs ZFSet.omega
 
 theorem hold_mem (hid : IdealIn V I) (hi : I ∈ V) (hy : Y ∈ V) : hold I Y ∈ assignments V I := by
   refine mem_assignments.mpr ⟨?_, Filling.pairSep_subset, fun t ht hp ↦ ?_⟩
-  · refine pairSep_mem ?_ FS_mem omega_mem
+  · refine pairSep_mem ?_ natSeqs_mem omega_mem
     unfold Positive Fresh Avoid.Gap snoc
     zfdef
   · by_cases h : Positive I (Fresh Y t)
@@ -45,9 +45,10 @@ theorem hold_mem (hid : IdealIn V I) (hi : I ∈ V) (hy : Y ∈ V) : hold I Y �
         ((pair_mem_pairSep.mp hk).2.2.1 h).elim⟩
     exact h (positive_mono hp fun _ _ hk ↦ (pair_mem_pairSep.mp hk).2.2.2)
 
-theorem first_change {χ : ZFSet.{u}} (hs : s ∈ FS) (ht : t ∈ FS) (hl : ALe t χ s (φ ∪ hold I Y))
+theorem first_change {χ : ZFSet.{u}} (hs : s ∈ natSeqs) (ht : t ∈ natSeqs)
+    (hl : ALe t χ s (φ ∪ hold I Y))
     (hj : j ∈ ZFSet.omega) (hn : ZFSet.pair s j ∉ Y) (h : ZFSet.pair t j ∈ Y) :
-    ∃ u ∈ FS, ALe u φ s φ ∧ Positive I (Fresh Y u) := by
+    ∃ u ∈ natSeqs, ALe u φ s φ ∧ Positive I (Fresh Y u) := by
   induction ht using finSeqs_induction with
   | h0 =>
     have e : s = ∅ := ZFSet.ext fun _ ↦ ⟨fun h ↦ hl.1 h, fun h ↦ (ZFSet.notMem_empty _ h).elim⟩

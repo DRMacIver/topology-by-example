@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -10,8 +10,6 @@ public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 public import TopologyByExample.Forcing.Preservation.Aleph2CC
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.RestrictedMartin.ClosedChain
-import TopologyByExample.Forcing.SymmetricSystems.InfPoset
 
 /-!
 # Towers in generic filters of countably closed posets
@@ -24,6 +22,8 @@ Let `G` be a generic filter for a countably closed poset.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The use of the shared countable closure results was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -41,60 +41,8 @@ poset has a lower bound in the filter. -/
 theorem closed_exists_lower_generic (hP : IsCountablyClosedIn M.carrier P) (hG : IsGeneric P G)
     (hα : α ∈ aleph1In M.carrier) (hf : f ∈ (M.extend P hG).carrier)
     (hff : ZFSet.IsFunc α P.P f) (hfG : ∀ ξ ∈ α, apply f ξ ∈ G) :
-    ∃ q ∈ G, ∀ ξ ∈ α, P.Le q (apply f ξ) := by
-  have h1 := aleph1In_mem (M := M.carrier)
-  have hO := isOrdinal_aleph1In (M := M.carrier)
-  have hPm := P.P_mem
-  have hle := definable_le P
-  have hαM := trans h1 hα
-  replace hf := SymmetricSystems.closed_func_mem M hP hG hα hPm hf hff
-  have hfF := isFunction_of_isFunc hff
-  have hfp {ξ} (hξ : ξ ∈ α) : ZFSet.pair ξ (apply f ξ) ∈ f :=
-    pair_apply_mem hfF ((dom_eq_of_isFunc hff).symm ▸ hξ)
-  have hd : Definable1 M.carrier fun q ↦ ∀ ξ ∈ α, ∀ z ∈ P.P, ZFSet.pair ξ z ∈ f →
-      P.Le q z ∨ ∀ y ∈ P.P, P.Le y q → ¬ P.Le y z := by zfdef [hle]
-  obtain ⟨q, hq, hqd, -⟩ := hG.meets_definable_denseBelow hG.one_mem hd fun b hb _ ↦ by
-      have hbM : b ∈ M.carrier := trans hPm hb
-      let Step (ξ r y : ZFSet.{u}) : Prop := P.Le y b ∧
-        (∀ v ∈ ξ, ∀ z ∈ P.P, ZFSet.pair v z ∈ r → P.Le y z) ∧
-          ∀ z ∈ P.P, ZFSet.pair ξ z ∈ f → P.Le y z ∨ ∀ x ∈ P.P, P.Le x y → ¬ P.Le x z
-      have hStep : Definable3 M.carrier Step := by
-        unfold Step
-        zfdef [hle]
-      obtain ⟨g, hg, hs⟩ := exists_ord_seq_of_step h1 hO hPm hb hStep
-        fun ξ hξ r hr hrf hprev ↦ by
-          have hrF := isFunction_of_isFunc hrf
-          have hξo := hO.mem hξ
-          have hrp {v} (hv : v ∈ ξ) : ZFSet.pair v (apply r v) ∈ r :=
-            pair_apply_mem hrF ((dom_eq_of_isFunc hrf).symm ▸ hv)
-          obtain ⟨d, hdb, hd⟩ := hP.exists_lower_bound hξ hr hrf hb (fun v hv ↦ (hprev v hv).1)
-            fun w hw v hv ↦
-              have hv' := hξo.isTransitive.mem_trans hv hw
-              (hprev w hw).2.1 v hv _ (apply_mem_codomain hrf hv')
-                (pair_mem_restrict.mpr ⟨hrp hv', hv⟩)
-          have hdv {y} (hy : P.Le y d) : ∀ v ∈ ξ, ∀ z ∈ P.P, ZFSet.pair v z ∈ r → P.Le y z :=
-            fun v hv z _ h ↦ apply_eq_of_mem hrF h ▸ P.le_trans hy (hd v hv)
-          by_cases h : ∃ y ∈ P.P, P.Le y d ∧ ∃ z ∈ P.P, ZFSet.pair ξ z ∈ f ∧ P.Le y z
-          · obtain ⟨y, hy, hyd, z, -, hz, hyz⟩ := h
-            refine ⟨y, hy, P.le_trans hyd hdb, hdv hyd, fun z' _ hz' ↦ .inl ?_⟩
-            rwa [hfF.2 _ _ _ hz' hz]
-          · push Not at h
-            exact ⟨d, hdb.mem_left, hdb, hdv (P.le_refl _ hdb.mem_left), fun z hz hξz ↦
-              .inr fun y hy hyd ↦ h y hy hyd z hz hξz⟩
-      obtain ⟨hgM, hgf⟩ := (mem_funsIn h1 hPm).mp hg
-      have hgF := isFunction_of_isFunc hgf
-      refine ⟨_, apply_mem_codomain hgf hα, (hs α hα).1, fun ξ hξ z hz hξz ↦ ?_⟩
-      have hξ' := hO.isTransitive.mem_trans hξ hα
-      have hgξ := apply_mem_codomain hgf hξ'
-      have hl := (hs α hα).2.1 ξ hξ _ hgξ (pair_mem_restrict.mpr
-        ⟨pair_apply_mem hgF ((dom_eq_of_isFunc hgf).symm ▸ hξ'), hξ⟩)
-      rcases (hs ξ hξ').2.2 z hz hξz with h | h
-      · exact .inl (P.le_trans hl h)
-      · exact .inr fun y hy hyl ↦ h y hy (P.le_trans hyl hl)
-  refine ⟨q, hq, fun ξ hξ ↦ ?_⟩
-  refine (hqd ξ hξ _ (apply_mem_codomain hff hξ) (hfp hξ)).resolve_right fun h ↦ ?_
-  obtain ⟨r, hr, hrq, hrf⟩ := hG.directed hq (hfG ξ hξ)
-  exact h r (hG.subset hr) hrq hrf
+    ∃ q ∈ G, ∀ ξ ∈ α, P.Le q (apply f ξ) :=
+  hP.exists_lower_generic hG hα hf hff hfG
 
 /-- **A tower.** The generic filter of a countably closed poset with at most `ℵ₁` conditions has a
 decreasing base of length `ω₁` which starts with the largest condition. -/

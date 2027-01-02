@@ -68,8 +68,7 @@ theorem IsIterable.exists_keepingAxiom_cardinals {φ : ZFFormula} (hφ : IsItera
       have hσ := collOmega1Poset_isSigmaClosed hμN
       obtain ⟨N', i, H, H', hi, he, hfix, hH, hH', hiff⟩ := refl (collOmega1Poset N μ hμN)
         (isProperIn_of_isSigmaClosed _ hσ)
-        (hclosed (M.extend P hG) _ W (hs hWM) (hall G hG)
-          ((isCountablyClosedIn_iff_isSigmaClosed _).mpr hσ))
+        (hclosed (M.extend P hG) _ W (hs hWM) (hall G hG) hσ)
       exact collapse_of_reflection (M.extend P hG) hμN hy₀ N' i H H' hi he (hfix _ (hV h1κ))
         (hfix _ (hV hμ)) (fun ξ hξ ↦ hfix ξ (hV (hκo.isTransitive.mem_trans hξ h1κ)))
         (fun ξ hξ ↦ hfix ξ (hV (hκo.isTransitive.mem_trans hξ hμ))) hH hH' hiff

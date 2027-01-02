@@ -44,7 +44,7 @@ private theorem tests_in_ground (hP : IsCountablyClosedIn M.carrier P) {G : Set 
   obtain ⟨B, hB, hBs, hBt⟩ :=
     IndexedRows.HasTests.exists_code (J := ZFSet.omega) hQ hD' ht'
   have hw : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  have hh := ((isCountablyClosedIn_iff_isSigmaClosed P).mp hP).sequences hG
+  have hh := hP.sequences hG
   have hc := isCountableIn_prod hw hw isCountableIn_omega isCountableIn_omega
   have hm : B ∈ powersetIn M.carrier (ZFSet.prod ZFSet.omega ZFSet.omega) := by
     rw [← hh.powersetIn_eq omega_mem_aleph1In (prod_mem hw hw) hc]

@@ -98,14 +98,14 @@ theorem isCentring_cohen {x i B c : ZFSet.{u}} (h : Avoid.Codes N x i B) (hc : c
   have hD : Definable2 N (Sep N B) := by
     unfold Sep
     generalize aleph1In N = O, ({∅} : ZFSet.{u}) = o at *
-    tvdef
+    zfdef
   refine ⟨finSubsetsIn N ZFSet.omega, ZFSet.pairSep (fun A ξ ↦ ∃ p ∈ cohen N,
     ZFSet.pair ξ p ∈ c ∧ Sep N B A p) (finSubsetsIn N ZFSet.omega) (aleph1In N),
     finSubsetsIn_mem hw, pairSep_mem ?_ (finSubsetsIn_mem hw) hO,
     hasInjectionIn_finSubsetsIn hw hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h)
       isCountableIn_omega, fun ξ hξ ↦ ?_, fun A hA ↦ ?_, fun A hA ξ hξ η hη h2 h3 ↦ ?_⟩
   · generalize cohen N = Q at *
-    tvdef [hD]
+    zfdef [hD]
   · obtain ⟨p, hp, h2⟩ := ht ξ hξ
     obtain ⟨A, hA, h3⟩ := exists_sep h hp
     exact ⟨A, hA, pair_mem_pairSep.mpr ⟨hA, hξ, p, hp, h2, h3⟩⟩

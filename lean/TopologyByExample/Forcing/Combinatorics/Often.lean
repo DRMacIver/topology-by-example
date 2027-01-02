@@ -1,11 +1,11 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
-public import TopologyByExample.Forcing.Model.Naturals
+public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.Definability.PureToDefinable
 
 /-!
@@ -16,6 +16,8 @@ public import TopologyByExample.Forcing.Definability.PureToDefinable
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The use of the shared forcing lemmas was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public section
@@ -44,15 +46,6 @@ theorem delta0_often (w : ℕ) {P : (ℕ → ZFSet.{u}) → Prop} (hP : PureDelt
 /-- The set `a` meets each infinite section of `W` over `I` in an infinite set. -/
 def Meets (W I a : ZFSet.{u}) : Prop :=
   ∀ i ∈ I, Often (fun j ↦ ZFSet.pair i j ∈ W) → Often fun j ↦ j ∈ a ∧ ZFSet.pair i j ∈ W
-
-/-- The union of two natural numbers is a natural number. -/
-theorem omega_union {a b : ZFSet.{u}} (ha : a ∈ ZFSet.omega.{u}) (hb : b ∈ ZFSet.omega.{u}) :
-    a ∪ b ∈ ZFSet.omega.{u} := by
-  rcases (isOrdinal_omega.mem ha).subset_total (isOrdinal_omega.mem hb) with h | h
-  · rwa [show a ∪ b = b from ZFSet.ext fun x ↦
-      ⟨fun hx ↦ (ZFSet.mem_union.mp hx).elim (h ·) id, fun hx ↦ ZFSet.mem_union.mpr (.inr hx)⟩]
-  · rwa [show a ∪ b = a from ZFSet.ext fun x ↦
-      ⟨fun hx ↦ (ZFSet.mem_union.mp hx).elim id (h ·), fun hx ↦ ZFSet.mem_union.mpr (.inl hx)⟩]
 
 /-- A natural number `a` that is not a member of `b` contains `b`. -/
 theorem omega_subset_of_not_mem {a b : ZFSet.{u}} (ha : a ∈ ZFSet.omega.{u})
@@ -90,7 +83,7 @@ theorem uniform {P : ZFSet.{u} → ZFSet.{u} → Prop} (hP : ∀ k b c, b ⊆ c 
   | succ n ih =>
     obtain ⟨b, hb, h1⟩ := ih fun k hk ↦ h k (ZFSet.mem_insert_of_mem _ hk)
     obtain ⟨c, hc, h2⟩ := h (zfNat n) (ZFSet.mem_insert _ _)
-    refine ⟨b ∪ c, omega_union hb hc, fun k hk ↦ ?_⟩
+    refine ⟨b ∪ c, union_mem_omega hb hc, fun k hk ↦ ?_⟩
     rcases ZFSet.mem_insert_iff.mp hk with rfl | hk
     · exact hP _ _ _ (fun _ h ↦ ZFSet.mem_union.mpr (Or.inr h)) h2
     · exact hP _ _ _ (fun _ h ↦ ZFSet.mem_union.mpr (Or.inl h)) (h1 k hk)

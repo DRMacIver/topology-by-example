@@ -21,6 +21,8 @@ Countably many null sets do not cover Cantor space. So CH gives a Sierpiński se
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
+The shared level comparison was applied by Codex (OpenAI's AI model) working under
+the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -362,23 +364,9 @@ private theorem measure_avoid_countable_nullCodes {𝒞₀ : ZFSet.{u}} (h𝒞M 
           (2 : ℝ) ^ n / (2 : ℝ) ^ (i + 2) := by
         intro i
         let Ti := apply (apply g (zfNat.{u} i)) (zfNat.{u} (2 ^ (i + 2)))
-        have hCardEq : (rndLevelSet Ti n).card = (cantorLevelSet Ti n).card := by
-          congr 1; ext f
-          simp only [rndLevelSet, cantorLevelSet, Finset.mem_filter, Finset.mem_univ, true_and]
-          have hEqSep : rndOfFinBool.{u} f = ZFSet.sep (fun pr => ∃ j : Fin n,
-              pr = ZFSet.pair (zfNat.{u} j.val) (if f j then zfNat.{u} 1 else ∅))
-              (ZFSet.prod (zfNat.{u} n) (zfNat.{u} 2)) := by
-            apply ZFSet.ext; intro pr; rw [ZFSet.mem_sep]; constructor
-            · intro hpr
-              obtain ⟨a, _, b, _, rfl⟩ := ZFSet.mem_prod.mp ((rndOfFinBool_isFunc f).1 hpr)
-              obtain ⟨j, rfl, rfl⟩ := (pair_mem_rndOfFinBool_iff f _ _).mp hpr
-              refine ⟨ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_iff.mpr j.isLt, ?_⟩, j, rfl⟩
-              cases f j <;> [exact zero_mem_two; exact zfNat_mem_iff.mpr (by omega)]
-            · rintro ⟨_, j, rfl⟩
-              exact (pair_mem_rndOfFinBool_iff f _ _).mpr ⟨j, rfl, rfl⟩
-          rw [hEqSep]
         have hDen : 2 ^ (i + 2) * 2 ^ n ≤ (2 ^ (i + 2) + 1) * (rndLevelSet Ti n).card := by
-          rw [hCardEq]; exact ((hNullAt i).2 (2 ^ (i + 2))).2 n
+          rw [← cantorLevelSet_eq_rndLevelSet]
+          exact ((hNullAt i).2 (2 ^ (i + 2))).2 n
         have hSp : (Finset.univ \ rndLevelSet Ti n).card + (rndLevelSet Ti n).card = 2 ^ n := by
           rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ]
           have hLe : (rndLevelSet Ti n).card ≤ Fintype.card (Fin n → Bool) :=

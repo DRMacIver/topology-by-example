@@ -87,27 +87,27 @@ theorem definable_avoids (hee : ee ∈ M.carrier) (hw : w ∈ M.carrier) (ht : D
     (hs : DefTerm M.carrier s) :
     DefinablePred M.carrier (fun ρ ↦ Avoids M.carrier ee w (t ρ) (s ρ)) := by
   unfold Avoids
-  tvdef [ht, hs, definable2_uses, definable_old hee]
+  zfdef [ht, hs, definable2_uses, definable_old hee]
 
 theorem definable_isGuess {P : ForcingPoset M.carrier} (hee : ee ∈ M.carrier) (hw : w ∈ M.carrier)
     (ht : DefTerm M.carrier t) (hs : DefTerm M.carrier s) (hr : DefTerm M.carrier r) :
     DefinablePred M.carrier (fun ρ ↦ IsGuess P ee w (t ρ) (s ρ) (r ρ)) := by
   unfold IsGuess
-  tvdef [ht, hs, hr, definable_avoids hee hw, definable_le P, DefTerm.en]
+  zfdef [ht, hs, hr, definable_avoids hee hw, definable_le P, DefTerm.en]
 
 private theorem definable_agree' {P : ForcingPoset M.carrier} (hE : E ∈ M.carrier)
     (ht : DefTerm M.carrier t) (hb : FilterMiller.Term M.carrier b) (hs : DefTerm M.carrier s)
     (hr : DefTerm M.carrier r) (hv : DefTerm M.carrier v) :
     DefinablePred M.carrier (fun ρ ↦ Agree P E (t ρ) (b ρ) (s ρ) (r ρ) (v ρ)) := by
   unfold Agree
-  tvdef [ht, hb, hs, hr, hv, definable_entry, definable_le P, DefTerm.en]
+  zfdef [ht, hb, hs, hr, hv, definable_entry, definable_le P, DefTerm.en]
 
 theorem definable_likely (hE : E ∈ M.carrier) (hp : p₀ ∈ M.carrier) (ht : DefTerm M.carrier t)
     (hb : FilterMiller.Term M.carrier b) (hd : FilterMiller.Term M.carrier d)
     (hs : DefTerm M.carrier s) (hr : DefTerm M.carrier r) :
     DefinablePred M.carrier (fun ρ ↦ Likely hκ hω E p₀ (t ρ) (b ρ) (d ρ) (s ρ) (r ρ)) := by
   unfold Likely DenseIn
-  tvdef [ht, hb, hd, hs, hr, definable_agree' hE, definable_le _, definable_large]
+  zfdef [ht, hb, hd, hs, hr, definable_agree' hE, definable_le _, definable_large]
 
 theorem definable_hit (hE : E ∈ M.carrier) (hp : p₀ ∈ M.carrier) (hee : ee ∈ M.carrier)
     (hw : w ∈ M.carrier) (hev : Definable3 M.carrier (fun n x y ↦ de ℕ n = ev x y))
@@ -116,7 +116,7 @@ theorem definable_hit (hE : E ∈ M.carrier) (hp : p₀ ∈ M.carrier) (hee : ee
     DefinablePred M.carrier
       (fun ρ ↦ Hit hκ hω ev E p₀ ee w (t ρ) (b ρ) (s ρ) (d ρ) (f ρ)) := by
   unfold Hit
-  tvdef [ht, hb, hs, hd, hf, definable_isGuess hee hw, definable_likely hE hp,
+  zfdef [ht, hb, hs, hd, hf, definable_isGuess hee hw, definable_likely hE hp,
     term_typeCode hE hp hee hev]
 
 end Definability

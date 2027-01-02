@@ -76,8 +76,8 @@ theorem exists_nice_or_narrow (M : CTM.{u}) (hGCH : GCHIn M.carrier) {d : Escape
       simp only [niceParams, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
       exact ⟨hd.W, hd.Z, hd.F, finSubsetsIn_mem hW, hI, omega_mem, empty_mem _,
         prod_mem hd.W hI⟩) hdW hΦ
-    (p := ZFSet.pair ZFSet.omega (ZFSet.pair FS (levels J)))
-    (pair_mem omega_mem (pair_mem FS_mem hL)) fun B α hα K hK ↦ by
+    (p := ZFSet.pair ZFSet.omega (ZFSet.pair natSeqs (levels J)))
+    (pair_mem omega_mem (pair_mem natSeqs_mem hL)) fun B α hα K hK ↦ by
       have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
       obtain ⟨R, hR, hRs, h⟩ := exists_isCopy (B.chIn_stage hCH hα hK) (hMK hL)
       rw [B.aleph1_stage (B.index_lt hα) hK] at hRs h
@@ -85,9 +85,9 @@ theorem exists_nice_or_narrow (M : CTM.{u}) (hGCH : GCHIn M.carrier) {d : Escape
   have hcopy {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
       (h : ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K, Φ (M.extend _ hK).carrier
         (FSBook.env (B.rel hβ K) (aleph1In M.carrier)
-          (ZFSet.pair ZFSet.omega (ZFSet.pair FS (levels J))))) (K : Set ZFSet.{u})
+          (ZFSet.pair ZFSet.omega (ZFSet.pair natSeqs (levels J))))) (K : Set ZFSet.{u})
       (hK : IsGeneric (B.poset (B.index_lt hβ)) K) :
-      ∃ e ∈ (M.extend _ hK).carrier, IsCopy (M.extend _ hK).carrier ZFSet.omega FS (levels J)
+      ∃ e ∈ (M.extend _ hK).carrier, IsCopy (M.extend _ hK).carrier ZFSet.omega natSeqs (levels J)
         (B.rel hβ K) (aleph1In M.carrier) e :=
     (hspec (M.extend _ hK).carrier _ _ _ (subset_genericExtension _ hK.one_mem hL)).mp (h K hK)
   refine ⟨B, hBr, fun β hβ K hK ↦ ?_, fun G hG ↦ ?_⟩

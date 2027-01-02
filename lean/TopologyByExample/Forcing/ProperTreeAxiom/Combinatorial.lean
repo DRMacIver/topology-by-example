@@ -87,7 +87,7 @@ theorem KeepsTreeIn.souslin (h : KeepsTreeIn N.carrier Q.P Q.le W) (hQ : IsPrope
   let D (p x : ZFSet.{u}) := x ∈ W ∧ ForcesMem Q p (check Q.one x) τ
   let B := ZFSet.sep (fun z ↦ ∃ p ∈ Q.P, ∃ s ∈ W, z = ZFSet.pair p s ∧ ZFSet.pair p p₀ ∈ Q.le ∧
     D p s) (ZFSet.prod Q.P W)
-  have hB : B ∈ N.carrier := sep_mem_of_definable (by tvdef [hD]) (prod_mem hP hW)
+  have hB : B ∈ N.carrier := sep_mem_of_definable (by zfdef [hD]) (prod_mem hP hW)
   have hBm {p s} : ZFSet.pair p s ∈ B ↔ p ∈ Q.P ∧ s ∈ W ∧ Q.Le p p₀ ∧
       ForcesMem Q p (check Q.one s) τ := by
     rw [ZFSet.mem_sep, ZFSet.pair_mem_prod]
@@ -108,7 +108,7 @@ theorem KeepsTreeIn.souslin (h : KeepsTreeIn N.carrier Q.P Q.le W) (hQ : IsPrope
       ((hmem hK ht).mpr ⟨q, hqK, hfq⟩) hne hst
   let E := ZFSet.sep (fun q ↦ ∃ C ∈ N.carrier, IsCountableIn N.carrier C ∧ ∀ r ∈ Q.P, ∀ s ∈ W,
     ZFSet.pair r s ∈ B → (∃ u ∈ Q.P, ZFSet.pair u r ∈ Q.le ∧ ZFSet.pair u q ∈ Q.le) → s ∈ C) Q.P
-  have hE : E ∈ N.carrier := sep_mem_of_definable (by tvdef) hP
+  have hE : E ∈ N.carrier := sep_mem_of_definable (by zfdef) hP
   obtain ⟨q, hq, hqE⟩ := hH.meets_dense E hE fun p hp ↦ by
     obtain ⟨q, hq, hqp, hC⟩ := h B hB hBt p hp
     exact ⟨q, ZFSet.mem_sep.mpr ⟨hq, hC⟩, hqp⟩
@@ -136,7 +136,7 @@ theorem keepsTreeIn_of_souslin (hQ : IsProperIn N.carrier Q) (hW : W ∈ N.carri
   have hg : genericSet Q H ∈ (N.extend Q hH).carrier :=
     genericSet_mem_genericExtension Q hH.toIsFilter
   let B := ZFSet.sep (fun s ↦ ∃ r ∈ genericSet Q H, ZFSet.pair r s ∈ A) W
-  have hB : B ∈ (N.extend Q hH).carrier := sep_mem_of_definable (by tvdef) hWH
+  have hB : B ∈ (N.extend Q hH).carrier := sep_mem_of_definable (by zfdef) hWH
   have hgm {r} : r ∈ genericSet Q H ↔ r ∈ H := mem_genericSet fun _ h ↦ hH.subset h
   have hc := (h H hH).2.2.2.2.2 B hB ZFSet.sep_subset fun s hs t ht hne ↦ by
     obtain ⟨hs, r, hr, hrs⟩ := ZFSet.mem_sep.mp hs
@@ -148,9 +148,9 @@ theorem keepsTreeIn_of_souslin (hQ : IsProperIn N.carrier Q) (hW : W ∈ N.carri
   -- the conditions which give a node outside the countable set
   let E := ZFSet.sep (fun u ↦ ∃ r ∈ Q.P, ∃ s ∈ W, ZFSet.pair r s ∈ A ∧ ZFSet.pair u r ∈ Q.le ∧
     s ∉ C) Q.P
-  have hE : E ∈ N.carrier := sep_mem_of_definable (by tvdef) hP
+  have hE : E ∈ N.carrier := sep_mem_of_definable (by zfdef) hP
   let D := ZFSet.sep (fun q ↦ q ∈ E ∨ ∀ u ∈ E, ZFSet.pair u q ∉ Q.le) Q.P
-  have hD : D ∈ N.carrier := sep_mem_of_definable (by tvdef) hP
+  have hD : D ∈ N.carrier := sep_mem_of_definable (by zfdef) hP
   obtain ⟨q, hq, hqD⟩ := hH.meets_dense D hD fun q hq ↦ by
     by_cases hu : ∃ u ∈ E, ZFSet.pair u q ∈ Q.le
     · obtain ⟨u, hu, huq⟩ := hu

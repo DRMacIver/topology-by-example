@@ -123,8 +123,8 @@ theorem Prepares.with_tail_early (hp : Prepares N Q) (hc : IsCountablyClosedIn N
       K N.carrier := by
   have hk' : IsGeneric (P.after hg) K := hk.of_lift
   have hk₀ : IsGeneric P K := hk'.of_lift
-  have hc' := ((isCountablyClosedIn_iff_isSigmaClosed _).mp hc).lift_hasCCC hcc hg
-  have hc'' := ((isCountablyClosedIn_iff_isSigmaClosed _).mp ht).lift_hasCCC hc' hh
+  have hc' := hc.lift_hasCCC hcc hg
+  have hc'' := ht.lift_hasCCC hc' hh
   have hw₀ := ccc_aleph1In_eq _ _ hcc hk₀
   have hw₁ := (ccc_aleph1In_eq _ _ hc' hk').trans (countablyClosed_aleph1In_eq _ _ hc hg)
   have hw₂ := (ccc_aleph1In_eq _ _ hc'' hk).trans
@@ -150,8 +150,8 @@ theorem Prepares.with_tail (hp : Prepares N Q) (hc : IsCountablyClosedIn N.carri
     (hα : α ∈ aleph2In N.carrier) (hP : P.P = fsDomain N.carrier α)
     (hcc : HasCCC N.carrier P) (hk : IsGeneric ((P.after hg).after hh) K) :
     Receives N.carrier (((N.extend _ hg).extend _ hh).extend _ hk).carrier K := by
-  have hc' := ((isCountablyClosedIn_iff_isSigmaClosed _).mp hc).lift_hasCCC hcc hg
-  have hc'' := ((isCountablyClosedIn_iff_isSigmaClosed _).mp ht).lift_hasCCC hc' hh
+  have hc' := hc.lift_hasCCC hcc hg
+  have hc'' := ht.lift_hasCCC hc' hh
   exact (hp.with_tail_early hc hg ht hh hα hP hcc hk).receives
     ((ccc_aleph1In_eq _ _ hc'' hk).trans
       ((countablyClosed_aleph1In_eq _ _ ht hh).trans (countablyClosed_aleph1In_eq _ _ hc hg)))

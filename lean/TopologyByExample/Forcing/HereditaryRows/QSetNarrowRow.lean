@@ -60,9 +60,9 @@ private theorem exists_iteration {M₀ M : CTM.{u}} {d : EscapeData.{u}} (h : Co
   have hL := Narrow.levels_mem hJ
   obtain ⟨Φ, hΦ, hspec⟩ := Narrow.exists_property.{u}
   let r : StageRule.{u} := ⟨d, finSubsetsIn M.carrier (aleph1In M.carrier), d.questions, True, Φ,
-    ZFSet.pair ZFSet.omega (ZFSet.pair FS (levels J))⟩
+    ZFSet.pair ZFSet.omega (ZFSet.pair natSeqs (levels J))⟩
   have hr : r.In M.carrier := ⟨hd, hW, finSubsetsIn_mem h1, h.questions_mem,
-    pair_mem omega_mem (pair_mem FS_mem hL)⟩
+    pair_mem omega_mem (pair_mem natSeqs_mem hL)⟩
   obtain ⟨B, hB⟩ := StageRule.exists_book M h.gch hr hΦ fun B α hα K hK ↦ by
     have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     obtain ⟨R, hR, hRs, h⟩ := Narrow.exists_isCopy (B.chIn_stage hCH hα hK) (hMK hL)
@@ -72,7 +72,8 @@ private theorem exists_iteration {M₀ M : CTM.{u}} {d : EscapeData.{u}} (h : Co
       (hK : IsGeneric (B.poset (B.index_lt hα)) K)
       (h : r.default (M.extend _ hK).carrier
         (FSBook.env (B.rel hα K) (aleph1In M.carrier) r.param)) :
-      ∃ e ∈ (M.extend _ hK).carrier, Narrow.IsCopy (M.extend _ hK).carrier ZFSet.omega FS (levels J)
+      ∃ e ∈ (M.extend _ hK).carrier,
+        Narrow.IsCopy (M.extend _ hK).carrier ZFSet.omega natSeqs (levels J)
         (B.rel hα K) (aleph1In M.carrier) e :=
     (hspec (M.extend _ hK).carrier _ _ _ (subset_genericExtension _ hK.one_mem hL)).mp h
   have hgood := hB.good hr fun α hα K hK h ↦ by

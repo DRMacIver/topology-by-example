@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Collapse
+public import TopologyByExample.Forcing.UniverseSpectrum.Rows.PowerBase
 import TopologyByExample.Forcing.LargePower.Ground
-import TopologyByExample.Forcing.UniverseSpectrum.Rows.PowerBase
 
 /-!
 # Tree preservation and the two powers
@@ -17,6 +17,7 @@ and many subsets of `ω₁`. Keeping the alephs and forcing `𝔠 = ℵ₂` then
 large-power row. The collapse supplies the companion row.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+The separate step was extracted by Codex under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -39,10 +40,10 @@ open TransitiveModel
 
 variable {x : Pattern}
 
-/-- Use the recipe over a ground with a tree and `2^ℵ₁ > ℵ₂`. -/
-theorem Preserving.raised (h : x.Preserving.{u}) : x.Raised.{u} false := by
-  apply CTM.Builds.step builds_powerBase
-  rintro M ⟨hCH, hD, hp⟩
+/-- Apply a tree-preserving recipe over any ground with the prepared power gap. -/
+theorem Preserving.next_of_powerBase (h : x.Preserving.{u}) (M : CTM.{u}) (hM : PowerBase M) :
+    M.Next fun N ↦ ContinuumEqAleph2In N.carrier ∧ (x.ordinary true false).Holds N.carrier := by
+  obtain ⟨hCH, hD, hp⟩ := hM
   obtain ⟨T, hT, hTS⟩ := diamondIn_implies_existsBinarySouslinTreeIn hD
   obtain ⟨P, hx⟩ := h M hCH
   refine Raised.of_ch M P hCH ?_
@@ -52,6 +53,10 @@ theorem Preserving.raised (h : x.Preserving.{u}) : x.Raised.{u} false := by
     ⟨T, subset_genericExtension _ hG.one_mem hT, ht T hT hTS⟩
   exact ⟨hc, not_powerAleph1EqContinuumIn_of_extension M P hG ha hc.2 hp,
     iff_of_false Bool.false_ne_true (not_not_intro hS), hfit⟩
+
+/-- Use the recipe over a ground with a tree and `2^ℵ₁ > ℵ₂`. -/
+theorem Preserving.raised (h : x.Preserving.{u}) : x.Raised.{u} false :=
+  CTM.Builds.step builds_powerBase h.next_of_powerBase
 
 /-- Realise this pattern with a tree for either value of the power coordinate. -/
 theorem Preserving.both (h : x.Preserving.{u}) (power : Bool) :

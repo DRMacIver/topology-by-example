@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -18,7 +18,8 @@ At the first we choose a preparation whenever an appropriate point list
 exists. At the second we use any prepared list for the given relation.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+David R. MacIver. Codex factored out the argument for the trivial preparation under the
+direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public noncomputable section
@@ -46,16 +47,20 @@ def secondScheme : OrderScheme.{u} where
   pure := Formula.pure_form
   holds hX hr ho hR := (Formula.form_iff hr hR).trans (Formula.selected_iff hX hr ho)
 
+/-- An unassigned preparatory stage is countably closed and has the proper isomorphism condition. -/
+theorem trivial_preparation {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V}
+    (h : ∀ p ∈ Q.P, p = ∅) : IsCountablyClosedIn V Q ∧ IsPicIn V Q := by
+  refine ⟨fun _ _ hf _ ↦ ⟨_, Q.one_mem_P, fun n ↦ ?_⟩, (trivial_stage h).2.1⟩
+  have ht := apply_mem_codomain hf (zfNat_mem_omega n)
+  rw [(h _ ht).trans (h _ Q.one_mem_P).symm]
+  exact .refl Q.one_mem_P
+
 theorem supplies_first (hb : b ∈ M.carrier) :
     Supplies (firstScheme.choice M hb).orders.spec fun N Q ↦
       IsCountablyClosedIn N.carrier Q ∧ IsPicIn N.carrier Q := by
-  refine firstScheme.supplies hb ?_ ?_
-  · rintro N Q R ⟨A, -⟩
-    exact ⟨A.closed, A.proper.1⟩
-  · refine fun N Q h ↦ ⟨fun f hf _ ↦ ⟨_, Q.one_mem_P, fun n hn ↦ ?_⟩, (trivial_stage h).2.1⟩
-    have ht := apply_mem_codomain ((mem_funsIn omega_mem Q.P_mem).mp hf).2 hn
-    rw [(h _ ht).trans (h _ Q.one_mem_P).symm]
-    exact .refl Q.one_mem_P
+  refine firstScheme.supplies hb ?_ (fun _ _ ↦ trivial_preparation)
+  rintro N Q R ⟨A, -⟩
+  exact ⟨A.closed, A.proper.1⟩
 
 theorem supplies_second (hb : b ∈ M.carrier) :
     Supplies (secondScheme.choice M hb).orders.spec Eligible := by

@@ -292,9 +292,7 @@ private theorem mem_S {s : ZFSet.{u}} : s ∈ S ↔ ∃ d₀ ∈ D, ∃ d₁ ∈
     exact ZFSet.pair_mem_prod.mpr ⟨h₀, ZFSet.pair_mem_prod.mpr ⟨h₁, h₂⟩⟩
 
 private theorem ran_subset {e : ZFSet.{u}} (he : IsInjection ZFSet.omega κ e) : ran e ⊆ κ :=
-  fun ξ hξ ↦ by
-  obtain ⟨i, hi⟩ := mem_ran.mp hξ
-  exact (ZFSet.pair_mem_prod.mp (he.1.1 hi)).2
+  ran_subset_of_isFunc he.1
 
 private theorem triple_inj {d₀ d₁ d₂ a b c : ZFSet.{u}}
     (h : ZFSet.pair d₀ (ZFSet.pair d₁ d₂) = ZFSet.pair a (ZFSet.pair b c)) :

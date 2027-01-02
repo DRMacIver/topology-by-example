@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Forcing.Precaliber.Toolkit
 public import TopologyByExample.Forcing.Sequence.Finite
 public import TopologyByExample.Theorems.IndependentSplitting.Traces

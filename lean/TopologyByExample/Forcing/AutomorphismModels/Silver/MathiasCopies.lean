@@ -113,7 +113,7 @@ theorem inSubmodels_mathias (C : IsCopy R (mathiasPoset V) π) : InSubmodels R (
 
 /-- The rows of a coding are given by two injections with disjoint ranges. -/
 theorem exists_digits (hp : IsCoding p) : ∃ c₀ c₁, Digits c₀ c₁ ∧ pairRows p = c₀ ∪ c₁ := by
-  have h0 := empty_mem_zfNat_two.{u}
+  have h0 := zero_mem_two.{u}
   have h1 := zfNat_one_mem_two.{u}
   let c (d : ZFSet.{u}) := ZFSet.pairSep (fun m i ↦ ZFSet.pair (ZFSet.pair m d) i ∈ p)
     ZFSet.omega ZFSet.omega

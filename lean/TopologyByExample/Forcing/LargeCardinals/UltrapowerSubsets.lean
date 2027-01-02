@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Forces.Formula
 public import TopologyByExample.Forcing.LargeCardinals.Laver.Formulas
+public import TopologyByExample.Forcing.Names.CheckInjective
 public import TopologyByExample.Forcing.Names.Pools
 public import TopologyByExample.Forcing.Proper.ClubWitness
 public import TopologyByExample.Forcing.ProperForcingAxiom.Formulas
@@ -44,11 +45,6 @@ namespace TopologyByExample.Forcing
 open ZFFormula
 
 section
-
-theorem check_inj_pfa {one x y : ZFSet.{u}} (h : check one x = check one y) : x = y := by
-  have h1 := val_check (G := ({one} : Set ZFSet.{u})) (Set.mem_singleton one) x
-  have h2 := val_check (G := ({one} : Set ZFSet.{u})) (Set.mem_singleton one) y
-  rw [← h1, h, h2]
 
 theorem subCheckPool_subset_heredCardLtIn {M : Set ZFSet.{u}} [TransitiveModel M]
     (poset : ForcingPoset M) {θ A : ZFSet.{u}} (hθM : θ ∈ M)
@@ -89,7 +85,7 @@ theorem subCheckPool_subset_heredCardLtIn {M : Set ZFSet.{u}} [TransitiveModel M
           fun a' ha' => ?_⟩
         obtain ⟨_, a'', _, π', _, hEq, hPr⟩ := ZFSet.mem_sep.mp ha'
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hPr
-        exact check_inj_pfa hEq.symm
+        exact check_injective hEq.symm
       · obtain ⟨_, a₁, _, _, _, hE1, hP1⟩ := ZFSet.mem_sep.mp h1
         obtain ⟨_, a₂, _, _, _, hE2, hP2⟩ := ZFSet.mem_sep.mp h2
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hP1

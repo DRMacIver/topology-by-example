@@ -31,7 +31,7 @@ open TransitiveModel TreePoset CaptureFormula CaptureIteration
 theorem forced (R : Requirement.{u}) (A L p a b c d : ℕ) :
     Uniform.{u} fun V _ ρ ↦ R.Forced V (ρ A) (ρ L) (ρ p) (ρ a) (ρ b) (ρ c) (ρ d) := by
   refine R.uniform.forced_terms (.var A) (.var L) (.var p)
-    (e := fun _ _ ρ ↦ Requirement.env (ρ a) (ρ b) (ρ c) (ρ d)) ?_
+    (e := fun _ _ ρ ↦ env4 (ρ a) (ρ b) (ρ c) (ρ d)) ?_
   rintro (_ | _ | _ | _)
   exacts [.var a, .var b, .var c, .var d]
 

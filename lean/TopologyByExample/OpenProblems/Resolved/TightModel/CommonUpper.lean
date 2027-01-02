@@ -56,7 +56,7 @@ theorem at_level (ht : t ∈ G) (hα : α ∈ aleph1In M.carrier) (hle : dom t �
   obtain ⟨r, hr, he, hrs⟩ := TreePoset.exists_restrict E.souslin (hg.subset hs) hα has
   have h := @souslinTreePoset_le_iff _ _ E.T E.tree E.souslin
   exact ⟨r, hg.upward hs hr (h.mpr ⟨hg.subset hs, hr, hrs⟩), he,
-    TreePoset.subset_of_dom (TreePoset.tree_isFunction E.souslin (hg.subset hs))
+    subset_of_dom_subset (TreePoset.tree_isFunction E.souslin (hg.subset hs))
       (h.mp hst).2.2 hrs (he.symm ▸ hle)⟩
 
 /-- The family of alternatives is countable and supplies a member

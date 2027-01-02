@@ -85,7 +85,7 @@ theorem IsSorted.exists_sortCode (h : IsSorted N (aleph1In N) R C Cl Bd) :
   let T (u p ξ : ZFSet.{u}) := u = ∅ ∧ Bd p ξ ∨ u ∈ C ∧ ξ = u ∨ ξ ∈ u ∧ Cl u p ξ
   let Y := ZFSet.sep (fun z ↦ ∃ u ∈ O, ∃ p ∈ O, ∃ ξ ∈ O,
     z = ZFSet.pair (ZFSet.pair u p) ξ ∧ T u p ξ) (ZFSet.prod (ZFSet.prod O O) O)
-  have hY : Y ∈ N := sep_mem_of_definable (by unfold T; tvdef [hCl, hBd])
+  have hY : Y ∈ N := sep_mem_of_definable (by unfold T; zfdef [hCl, hBd])
     (prod_mem (prod_mem hO hO) hO)
   have hE {u p ξ : ZFSet.{u}} (hu : u ∈ O) (hp : p ∈ O) (hξ : ξ ∈ O) :
       Entry Y u p ξ ↔ T u p ξ := by

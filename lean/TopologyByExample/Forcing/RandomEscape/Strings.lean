@@ -1,11 +1,11 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
-public import TopologyByExample.Forcing.FSRandom.Real
+public import TopologyByExample.Forcing.Random.TreeEstimates
 
 /-!
 # Complementing the bits of binary strings
@@ -16,6 +16,8 @@ trees preserves pruning and measure.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
+The common tree measure was applied by Codex (OpenAI's AI model) under the direction of
+Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -109,18 +111,21 @@ private theorem flip_vec {n : ℕ} (v : Fin n → Bool) :
   induction n with
   | zero => exact flip_empty
   | succ n ih =>
-    let w (i : Fin n) := v ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩
-    rw [rndOfFinBool, rndOfFinBool]
-    have hb : (if v ⟨n, Nat.lt_succ_self n⟩ then zfNat.{u} 1 else ∅) ∈ zfNat 2 := by
+    let w (i : Fin n) := v i.castSucc
+    simp only [rndOfFinBool, zfFinSeq]
+    have hb : (if v (Fin.last n) then zfNat.{u} 1 else ∅) ∈ zfNat 2 := by
       split
       · exact mem_zfNat_two.mpr (Or.inr rfl)
       · exact mem_zfNat_two.mpr (Or.inl rfl)
-    rw [flip_insert (zfNat_mem_omega n) hb, ih w]
-    cases v ⟨n, Nat.lt_succ_self n⟩
-    · exact congrArg (fun z ↦ insert (ZFSet.pair (zfNat n) z)
-        (rndOfFinBool (fun i ↦ !(w i)))) swap_zero
-    · exact congrArg (fun z ↦ insert (ZFSet.pair (zfNat n) z)
-        (rndOfFinBool (fun i ↦ !(w i)))) swap_one
+    have hw := ih w
+    unfold rndOfFinBool at hw
+    rw [flip_insert (zfNat_mem_omega n) hb, hw]
+    have hb' (b : Bool) : swapBit.{u} (if b then zfNat 1 else ∅) =
+        if !b then zfNat 1 else ∅ := by
+      cases b
+      · exact swap_zero
+      · exact swap_one
+    rw [hb' (v (Fin.last n))]
 
 /-- Bit complementation stays in the set of binary strings. -/
 theorem flip_mem (hs : s ∈ rndBinSeqs) : flip s ∈ rndBinSeqs := by
@@ -227,8 +232,7 @@ theorem flip_pruned_iff (hT : T ⊆ rndBinSeqs) (hU : U ⊆ rndBinSeqs)
 
 /-- Complementation preserves the measure of a tree, by permuting each level. -/
 theorem flip_meas (h : ∀ s ∈ rndBinSeqs, s ∈ T ↔ flip s ∈ U) :
-    fsRndMeas T = fsRndMeas U := by
-  rw [fsRndMeas_eq_rndMeas, fsRndMeas_eq_rndMeas]
+    rndMeas T = rndMeas U := by
   unfold rndMeas rndDensity
   congr 1
   funext n
@@ -246,8 +250,8 @@ theorem flip_meas (h : ∀ s ∈ rndBinSeqs, s ∈ T ↔ flip s ∈ U) :
 
 /-- Complementation interchanges the two trees determined by a fixed bit. -/
 theorem flip_bit (hs : s ∈ rndBinSeqs) (n : ZFSet.{u}) :
-    s ∈ fsRndBitTree n (zfNat 0) ↔ flip s ∈ fsRndBitTree n (zfNat 1) := by
-  simp only [fsRndBitTree, ZFSet.mem_sep, hs, flip_mem hs, true_and, dom_flip hs]
+    s ∈ rndBitTree n (zfNat 0) ↔ flip s ∈ rndBitTree n (zfNat 1) := by
+  simp only [rndBitTree, ZFSet.mem_sep, hs, flip_mem hs, true_and, dom_flip hs]
   apply forall_congr'
   intro hn
   obtain ⟨b, hb⟩ := mem_dom.mp hn

@@ -216,7 +216,7 @@ private theorem exists_levels (hE : Pool V I R E D) (hI : I ∈ V) (hR : R ∈ V
     refine ⟨fun z hz ↦ ?_, fun a ha ↦ ⟨∅, ZFSet.pair_mem_prod.mpr ⟨ha, ZFSet.mem_singleton.mpr rfl⟩,
       fun b hb ↦ ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hb).2⟩⟩
     obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨ha, ZFSet.mem_singleton.mp hb ▸ empty_mem_zfNat_two⟩
+    exact ZFSet.pair_mem_prod.mpr ⟨ha, ZFSet.mem_singleton.mp hb ▸ zero_mem_two⟩
   obtain ⟨e, he, hef, -⟩ := hc.2 _ (prod_mem omega_mem (singleton_mem (empty_mem V))) hzero
   obtain ⟨T₁, hT₁, y₀, hy₀, hTr, hray₀, -⟩ := exists_ray hE hI hR he hef hr
   obtain ⟨T₀, hT₀, hTT, a₀, hl₀⟩ := hray₀.trim hE hT₁ 0

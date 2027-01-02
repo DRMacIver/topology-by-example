@@ -99,7 +99,7 @@ theorem exists_filled_splitting_extension (s : Prop) (M : CTM.{u}) (hGCH : GCHIn
   obtain ⟨Λ, hΛ, hspec⟩ := Hechler.exists_property.{u}
   obtain ⟨b, hb, hbf, hbook', hhit, hcof, -, hsep, hstat⟩ := exists_filter_book M hGCH hD
     (Avoid.pureFormula_slimIf s) (empty_mem M.carrier) hB.B_mem hΛ
-    Hechler.FS_mem fun N _ hCH ↦
+    natSeqs_mem fun N _ hCH ↦
       let ⟨R, hR, hRs, h⟩ := Hechler.exists_isCopy hCH
       ⟨R, hR, hRs, (hspec _ _ _).mpr h⟩
   have hbook (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier) :

@@ -15,6 +15,8 @@ The cardinals `ω₁` and `ω₂` computed in a transitive model, a characteriza
 continuum hypothesis in the model.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+The successor lemma for ω₂ was moved here by Codex (OpenAI's AI model) working under
+the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -117,6 +119,11 @@ theorem isLimitOrdinal_aleph2In : IsLimitOrdinal (aleph2In M) :=
   isLimitOrdinal_of_isCardinalIn aleph2In_mem isCardinalIn_aleph2In
     (fun _ hx => (isOrdinal_aleph2In (M := M)).isTransitive _ aleph1In_mem_aleph2In
       (omega_subset_aleph1In hx))
+
+/-- The successor of a stage below the ground ω₂ is still below it. -/
+theorem succ_mem_aleph2In {α : ZFSet.{u}} (hα2 : α ∈ aleph2In M) :
+    insert α α ∈ aleph2In M :=
+  isLimitOrdinal_aleph2In.2.2 α hα2
 
 /-- The Continuum Hypothesis inside `M`: `𝒫^M(ω)` injects into `ω₁^M` inside `M`
 (equivalently, `ω₁^M` surjects onto `𝒫^M(ω)` inside `M`). -/

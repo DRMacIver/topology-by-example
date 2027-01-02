@@ -99,7 +99,7 @@ theorem Book.exists_nice_or (M : CTM.{u}) (hGCH : GCHIn M.carrier) (s : Prop)
       (hCs _ _ _ h (FSBook.exists_loc M hψ hp hf hff hα (hex B α hα))).2⟩
   refine ⟨B, fun β hβ ↦ ?_, fun F hF γ hγ hall ↦ ?_, fun γ hγ ↦ ?_⟩
   · rcases hspec β hβ with h | ⟨-, h⟩
-    · exact .inl fun K hK ↦ (htest (B.index_lt hβ) (name_mem hβ)).mp h.2.2 K hK
+    · exact .inl fun K hK ↦ (htest (B.index_lt hβ) (name_mem (B := B) hβ)).mp h.2.2 K hK
     · exact .inr (hdefault hβ h)
   · obtain ⟨α, hα, hγα, hFα⟩ := hhit F hF γ hγ
     have hp : ZFSet.pair α F ∈ raw := hFα ▸ pair_apply_mem hrf (dom_eq_of_isFunc hrawf ▸ hα)

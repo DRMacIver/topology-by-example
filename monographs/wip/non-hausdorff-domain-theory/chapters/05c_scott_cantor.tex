@@ -1,0 +1,214 @@
+\section{Where the Cantor sets lie}
+\label{sec:scott-cantor}
+
+In the power set example the antichains are copies of Cantor space.
+In \cref{ex:scott-bounded-sequence} they have the same cardinality
+but contain no such copy. We shall see how to recover a Cantor set
+while keeping both the open set and the upper bound.
+
+\subsection{Cardinality and continuous images}
+
+\begin{proposition}\label{prop:scott-antichain-size}
+In any first-countable space a compact antichain is countable or has
+cardinality $\cont$. In the latter case a relatively closed subset
+of the antichain maps continuously onto Cantor space.
+\end{proposition}
+
+\begin{proof}
+The antichain $K$ is $T_1$ in its relative topology. We give the
+first-countable case of Gryzlov's cardinality bound. Fix a decreasing
+open neighbourhood base $(B_n(x))$ in $K$ at each $x\in K$.
+For nonempty $K$ build $M\subseteq K$ of size at most $\cont$ closed
+under the following choices.
+\begin{itemize}
+  \item For each finite family of $B_n(x)$ with centres in $M$ not
+    covering $K$, choose a point of $K$ outside their union.
+  \item For each sequence of points of $M$, choose a cluster point
+    in $K$, using compactness.
+\end{itemize}
+Start with a point, make all choices available at each stage and
+take unions at limits, continuing for $\omega_1$ stages. This suffices
+since each choice uses at most countably many input points. The size
+bound follows from $\cont^{\aleph_0}=\cont$ and $\aleph_1\le\cont$.
+
+If $q\in K\setminus M$, choose one basic neighbourhood of each
+point of $M$ missing $q$. Their complements have all finite
+intersections meeting $M$ by the first choice. Extend them to a
+maximal family of closed sets with this property. By compactness
+there is a point $y$ common to the family, necessarily outside $M$.
+For each $n$ some finite intersection $F_n$ from the family satisfies
+$M\cap F_n\subseteq B_n(y)$, since we cannot adjoin the complement
+of $B_n(y)$. Take $z_n\in M\cap F_0\cap\cdots\cap F_n$. Its chosen
+cluster point lies in $M$ and in every closed $F_n$, hence in every
+$B_n(y)$. It equals $y$ by $T_1$, a contradiction. This proves
+$K=M$.
+
+For the reverse bound use the ranks of \cref{lem:scott-transversal}
+on closed subsets of $K$. Each ranked set $H$ is countable. Indeed,
+its finite set $B_H$ is a $G_\delta$ by first countability and $T_1$.
+Writing $B_H=\bigcap_n U_n$ with $U_n$ open expresses
+$H\setminus B_H$ as a countable union of the $H\setminus U_n$,
+each empty or of smaller rank. Now use induction.
+
+If $K$ is uncountable, it is therefore unranked. Split recursively
+as in \cref{lem:scott-transversal}, obtaining nested closed sets
+$H_s$ indexed by finite binary words, with disjoint siblings.
+On the closed set
+\[
+               E=\bigcap_n\bigcup_{|s|=n}H_s
+\]
+send a point to its branch. Each cylinder has clopen preimage in $E$
+since each level is finite. Compactness supplies a point along every
+branch. This gives the surjection and hence $|K|\ge\cont$.
+\end{proof}
+
+In \cref{ex:scott-bounded-sequence}, even though such an $E$ exists,
+every continuous map from the whole antichain $A_i$ to a Hausdorff
+space is constant. A single sequence converges to all its points.
+Moreover, every continuous map from a second-countable space into
+$A_i$ has countable image. To see this, restrict to the preimage of
+the double arrow part of $A_i$. Reading the two coordinates at $i$
+recovers its parameter $t\in D$ continuously, since together they
+detect both kinds of open ray. At each $t$ one of the two closed rays
+ending there is open, by the adjacent pair or the endpoint condition.
+For any attained $t$, a basic neighbourhood of a preimage point maps
+into this ray. Thus $t$ is the least or greatest value on that basic
+neighbourhood. This gives only countably many values, and the rest
+of $A_i$ is countable. In particular $A_i$ contains no Cantor copy.
+
+\subsection{From a surjection to an embedding}
+
+\begin{lemma}\label{lem:scott-cantor-splitting}
+Let $X$ be a first-countable locally compact Scott dcpo in which
+every nonempty open set contains two disjoint nonempty opens.
+For any nonempty open $O$ and dense open sets $G_i$ there is an
+embedded Cantor set in $O\cap\bigcap_i G_i$ with a common lower
+bound in $O$.
+\end{lemma}
+
+\begin{proof}
+We modify \cref{lem:scott-tree} to start two fresh children with
+pieces in disjoint open sets. They must share a predecessor in $W$
+below $b_Q$. To achieve this, use the compact exhaustion of $W$.
+Since $Q$ is viable, the upper set
+\[
+            H_W(b_Q)=\bigcup_n\up(L_n\cap\down b_Q)
+\]
+is essential. Some term of this union is essential, for otherwise
+the union together with any member of $\mathcal I$ would still have
+dense complement. Fix such an $n$ and choose a nonempty open $V$
+and $B\in\mathcal I$ with $V\setminus B\subseteq\up(L_n\cap\down b_Q)$.
+
+Inside $V\cap G_{i+1}$ choose infinitely many pairwise disjoint
+nonempty opens $V_j$, repeatedly splitting one of the two sets
+just obtained. In each $V_j\setminus B$ start a viable piece by
+\cref{lem:scott-viable} and mark a strong anchor $a_j$ for $W$.
+There is a $d_j\in L_n$ below $a_j$ and $b_Q$. By
+\cref{lem:scott-sequence} some $b\in W$ lies below infinitely many
+$d_j$. Retain two such children and use $b$ to begin processing the
+old children as before.
+
+Passing to the next family as in \cref{thm:first-scott-choice} gives
+a point below all the child marks. Take two separated children.
+For each, restrict the family to trees whose root pieces lie in
+that child's piece. Each restricted family admits arbitrarily fine
+refinements because refinement shrinks the root piece. Imposing
+the same countable neighbourhood base of the point just chosen
+in both families now gives two separated successors above it.
+
+Starting in $O$ produces an increasing binary tree of points with
+level $i$ in $G_i$. Map each branch to its supremum. By upperness
+the suprema lie in $O\cap\bigcap_i G_i$ above the root. Every open
+set containing a supremum contains a node on the branch by Scott
+openness, hence all suprema with that prefix. This proves continuity.
+At the first difference the disjoint open neighbourhoods of the two
+nodes also separate the suprema. The map is injective with Hausdorff
+image, hence an embedding by compactness of Cantor space.
+\end{proof}
+
+\begin{theorem}\label{thm:scott-cantor-closure}
+Let $X$ be a first-countable locally compact Scott dcpo. If $K$ is an
+uncountable compact antichain contained in an open set $O$, there is
+a Cantor antichain in $O\cap\overline K$ with a common predecessor
+in $O$. Every upper bound of $K$ still bounds this antichain.
+\end{theorem}
+
+\begin{proof}
+Take the surjection of \cref{prop:scott-antichain-size} and restrict
+it to a minimal closed subset $M$ of its domain still mapping onto
+Cantor space. Indeed, each fibre is compact and meets the intersection
+of any decreasing chain of possible domains, so Zorn's lemma applies.
+Every nonempty relatively open $V\subseteq M$ has image with nonempty
+interior, since the image of $M\setminus V$ is compact and proper.
+Thus $V$ cannot be irreducible, as its image would be a singleton.
+
+Put $A=\overline M$ in $X$. An irreducible nonempty open set in $A$
+would have irreducible trace on $M$, because every nonempty open
+intersection in $A$ meets $M$. The closed subspace $A$ inherits all
+the hypotheses on $X$ as in \cref{thm:first-scott}. Apply
+\cref{lem:scott-cantor-splitting} in $A$ starting in $O\cap A$ and
+taking every dense open equal to $A$. A Cantor copy is an antichain
+by $T_1$, and any principal ideal containing $K$ contains its closure.
+\end{proof}
+
+\begin{corollary}\label{cor:scott-local-antichain}
+For $O$ open and $F$ closed in such an $X$, the set $O\cap F$
+contains an uncountable compact antichain if and only if some
+closed $A\subseteq F$ meets $O$ and no nonempty relatively open
+subset of $A$ has a greatest point.
+\end{corollary}
+
+\begin{proof}
+Given the antichain, let $A$ be the closure of the Cantor copy in
+\cref{thm:scott-cantor-closure}. An open set in $A$ with a greatest
+point would be irreducible and have irreducible open trace on the
+Cantor copy, impossible. Conversely, every irreducible open set in
+$A$ has a greatest point, the generic point of its closure by
+\cref{thm:first-scott}. Indeed it is upper in $A$ and the generic
+point lies above all its points. Hence the stated condition lets us
+apply \cref{lem:scott-cantor-splitting} in $A$ starting in $O\cap A$.
+\end{proof}
+
+\subsection{One choice for all open sets}
+
+\begin{corollary}\label{cor:scott-uniform-antichains}
+Let $(p_i)$ be a sequence in a first-countable locally compact Scott
+dcpo. Suppose every nonempty open $V$ contains an uncountable compact
+antichain below each sufficiently late $p_i$. Then there is a greatest
+point. There are pairwise disjoint Cantor antichains $C_i$ and points
+$a_i$ converging to every point such that on a tail
+\[
+                 a_i\le c\le p_i\qquad(c\in C_i).
+\]
+In particular every nonempty open set eventually contains all of
+$C_i$. The copies may avoid any given countable set, including the
+terms of the original sequence.
+\end{corollary}
+
+\begin{proof}
+By upperness $(p_i)$ converges to every point, so the space has a
+greatest point $z$. Take a decreasing open neighbourhood base $(B_j)$
+there. Choose $N_j$ so that the hypothesis holds for $B_j$ whenever
+$i\ge N_j$. For $i\ge N_0$ put $k(i)=\max\{j\le i:N_j\le i\}$.
+This tends to infinity, since $k(i)\ge j$ for $i\ge\max\{j,N_j,N_0\}$.
+Apply \cref{thm:scott-cantor-closure} in $B_{k(i)}$ below $p_i$.
+The resulting copies have common predecessors $a_i\in B_{k(i)}$,
+which converge to every point since every nonempty open set contains
+$z$. Repeat a choice to fill the finitely many early indices.
+
+To obtain disjointness, call the copies so far $D_i$. Mark a countable
+dense subset of each $D_i\cap D_j$ by second countability. Any relatively
+closed $C\subseteq D_i$ missing all marks meets $D_j$ in a nowhere dense
+set. Indeed, the trace $C\cap D_j$ is closed in $D_i\cap D_j$ and misses
+its dense set. Any nonempty open set in $D_j$ contained in the closure
+of the trace would meet the trace, hence cut out a nonempty open set
+of the intersection contained in $C$.
+
+Choose $C_i$ successively in $D_i$, missing all marks, the prescribed
+countable set and the earlier $C_j$. The exclusions lie in a countable
+union of closed nowhere dense subsets of $D_i$. To find a closed Cantor
+copy in the remainder, start with $D_i$ and split each clopen cylinder
+into two disjoint smaller cylinders missing the next closed set. The
+lengths of the defining prefixes increase strictly, so each branch
+determines a unique point. The branch map is an embedding, as required.
+\end{proof}

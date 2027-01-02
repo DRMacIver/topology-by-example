@@ -280,7 +280,7 @@ theorem exists_last_value (hB : Base S θ N) (hF : Demands S x N F) (hγN : γ �
     -- A condition of the submodel below `a` with last value below `w`.
     have hstep (w' : ZFSet.{u}) (hw' : w' ∈ N₁) (hle : (Q.eval hK).Le w' w)
         (ha' : γ ∈ dom a → (Q.eval hK).Le w' (val K (apply a γ))) :
-        ∃ X ∈ N₁, X ∈ Hechler.sec W (Q.eval hK).P (ZFSet.pair i a) ∧ (Q.eval hK).Le X w := by
+        ∃ X ∈ N₁, X ∈ sectionIn W (Q.eval hK).P (ZFSet.pair i a) ∧ (Q.eval hK).Le X w := by
       have hex : ∃ r, (P S hs).Le r (restrict a (insert γ γ)) ∧ ZFSet.pair w' r ∈ val K Y := by
         obtain ⟨r, h1, h2, h3, -, h4⟩ := exists_below hK hs haP haK haK hle.mem_left ha'
         exact ⟨r, h1, mΛ.mpr ⟨h1.mem_left, h2, h3, h4⟩⟩

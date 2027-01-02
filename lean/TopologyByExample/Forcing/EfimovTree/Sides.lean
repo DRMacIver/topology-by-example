@@ -183,7 +183,7 @@ theorem IsSides.pair_mem_congr (hO : ZFSet.IsOrdinal O) (hI : IsNumbering O I)
 theorem definable_levelAt (hI : I ∈ N) (hC : C ∈ N) (hs : s ∈ N) :
     Definable3 N (LevelAt I C s) := by
   unfold LevelAt Sep Tr
-  tvdef
+  zfdef
 
 /-- The sides along a branch form a set of the model. -/
 theorem exists_isSides (hIN : I ∈ N) (hs : s ∈ N) (hr : r ∈ N) :
@@ -201,11 +201,11 @@ theorem exists_isSides (hIN : I ∈ N) (hs : s ∈ N) (hr : r ∈ N) :
   have hQ : Definable3 N Q := by
     unfold Q
     generalize powersetIn N (aleph1In N) = P at *
-    tvdef
+    zfdef
   have hR : Definable3 N R := by
     unfold R Tr
     generalize aleph1In N = O at *
-    tvdef [hQ]
+    zfdef [hQ]
   obtain ⟨T, hT, hTf, hTR⟩ := exists_recursion_of_definable hO ho hP
     ((mem_powersetIn hO).mpr ⟨empty_mem N, fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩) hR
   have hTF := isFunction_of_isFunc hTf
@@ -218,7 +218,7 @@ theorem exists_isSides (hIN : I ∈ N) (hs : s ∈ N) (hr : r ∈ N) :
         ZFSet.pair b n ∈ r) (aleph1In N), (mem_powersetIn hO).mpr
           ⟨sep_mem_of_definable ?_ hO, ZFSet.sep_subset⟩, fun d hd ↦ ?_⟩
     · unfold Tr
-      tvdef [hQ]
+      zfdef [hQ]
     · exact ZFSet.mem_sep.trans (and_iff_right hd)
   let C := ZFSet.pairSep (fun b d ↦ ∃ y ∈ powersetIn N (aleph1In N), ZFSet.pair b y ∈ T ∧ d ∈ y)
     (aleph1In N) (aleph1In N)
@@ -230,7 +230,7 @@ theorem exists_isSides (hIN : I ∈ N) (hs : s ∈ N) (hr : r ∈ N) :
     exact apply_eq_of_mem hTF h ▸ hdy
   refine ⟨C, pairSep_mem ?_ hO hO, pairSep_subset, fun b hb d hd ↦ ?_⟩
   · generalize powersetIn N (aleph1In N) = P at *
-    tvdef
+    zfdef
   have hbO := ho.isTransitive b hb
   rw [hCm hb (hbO hd), step b hb d (hbO hd), and_iff_right hd]
   have hq (c : ZFSet.{u}) (hc : c ∈ b) : Q (restrict T b) d c ↔ Sep C s d c := by

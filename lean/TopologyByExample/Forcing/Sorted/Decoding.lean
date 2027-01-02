@@ -57,8 +57,8 @@ theorem SortCode.isSortedOfMem {V : Set ZFSet.{u}} [TransitiveModel V]
   have hO := aleph1In_mem (M := N)
   have hz := empty_mem N
   refine ⟨ZFSet.sep (Marked Y ∅) (aleph1In N), SortAt Y, Entry Y ∅,
-    sep_mem_of_definable (by unfold Marked Entry; tvdef) hO, ⟨ZFSet.sep_subset, ?_, ?_⟩,
-    by unfold SortAt Entry; tvdef, by unfold Entry; tvdef, ?_, h.bounds, hcc, ?_⟩
+    sep_mem_of_definable (by unfold Marked Entry; zfdef) hO, ⟨ZFSet.sep_subset, ?_, ?_⟩,
+    by unfold SortAt Entry; zfdef, by unfold Entry; zfdef, ?_, h.bounds, hcc, ?_⟩
   · intro x hx
     obtain ⟨u, hu, hc, hxu⟩ := h.unbounded x hx
     exact ⟨u, ZFSet.mem_sep.mpr ⟨hu, hc⟩, hxu⟩

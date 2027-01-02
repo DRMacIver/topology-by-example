@@ -113,7 +113,7 @@ theorem exists_codingStage_formula (M : CTM.{u}) :
         ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) raw →
         C ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) →
         ∀ R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier), ∀ g ∈ N, ∀ α,
-          (Φ N (stageEnv R g (aleph1In M.carrier) (ZFSet.pair α (tuple [C, L, D, raw, ∅]))) ↔
+          (Φ N (env4 R g (aleph1In M.carrier) (ZFSet.pair α (tuple [C, L, D, raw, ∅]))) ↔
             IsCodingStage M raw C L D g α R) := by
   have h1 := (limRaw_def.{u} 5).and (sameRaw_def 8 4 6)
   have h2 := PureFormula.bex 5 ((insert_def.{u} 0 0 6).and (PureFormula.ex
@@ -121,9 +121,9 @@ theorem exists_codingStage_formula (M : CTM.{u}) :
       ((valueRaw_def 0 1 10 11).and (twistRaw_def 11 6 5 0 3 9))))))
   obtain ⟨Ψ, hΨ, h⟩ := exists_tuple_formula (h1.or h2) 6
   refine ⟨_, hΨ.reindex (fun | 0 => 3 | n + 1 => n), fun raw C L D N _ hs hraw hC R hR g hg α ↦ ?_⟩
-  have he : (stageEnv R g (aleph1In M.carrier) (ZFSet.pair α (tuple [C, L, D, raw, ∅]))) ∘
+  have he : (env4 R g (aleph1In M.carrier) (ZFSet.pair α (tuple [C, L, D, raw, ∅]))) ∘
       (fun | 0 => 3 | n + 1 => n : ℕ → ℕ) = envCons (tuple [α, C, L, D, raw, ∅])
-        (stageEnv R g (aleph1In M.carrier) (ZFSet.pair α (tuple [C, L, D, raw, ∅]))) := by
+        (env4 R g (aleph1In M.carrier) (ZFSet.pair α (tuple [C, L, D, raw, ∅]))) := by
     funext i
     match i with
     | 0 => rfl

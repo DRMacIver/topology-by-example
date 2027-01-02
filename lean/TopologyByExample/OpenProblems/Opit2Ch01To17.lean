@@ -2230,22 +2230,22 @@ def DowCompactSequentialOrderRealizedByScattered : Prop :=
 /-! ## Chapter 13: Eisworth — On D-Spaces -/
 
 /-- Hereditarily Lindelöf regular spaces as D-spaces [pearl-2007-open-problems-ii, Ch. 13,
-Question 1 (hereditarily Lindelöf case), p. 121; Type A (ZFC)]. Is every regular `T₁`
+Question 1 (hereditarily Lindelöf case), p. 130; Type A (ZFC)]. Is every regular `T₁`
 hereditarily Lindelöf space a D-space? -/
 def EisworthHereditarilyLindelofIsDSpace : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     RegularSpace X → T1Space X → HereditarilyLindelofSpace X → IsDSpace X
 
 /-- Countably metacompact weakly `θ`-refinable Tychonoff spaces as D-spaces
-[pearl-2007-open-problems-ii, Ch. 13, Question 4, p. 121; Type A (ZFC)]. Is every countably
+[pearl-2007-open-problems-ii, Ch. 13, Question 4, p. 130; Type A (ZFC)]. Is every countably
 metacompact weakly `θ`-refinable Tychonoff space a D-space? -/
 def ArhangelskiiCountablyMetacompactWeaklyThetaRefinableIsDSpace : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     T35Space X → CountablyMetacompactSpace X → IsWeaklyThetaRefinable X → IsDSpace X
 
 /-- Countably metacompact `σ`-metrizable regular spaces as D-spaces [pearl-2007-open-problems-ii,
-Ch. 13, Question 5, p. 121; Type A (ZFC)]. Is every countably metacompact regular `T₁` space
-that is a countable union of closed metrizable subspaces a D-space? -/
+Ch. 13, Question 5, p. 130; Type A (ZFC)]. Is every countably metacompact regular `T₁` space
+that is a countable union of metrizable subspaces (not necessarily closed) a D-space? -/
 def ArhangelskiiCountablyMetacompactSigmaMetrizableIsDSpace : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     RegularSpace X → T1Space X → CountablyMetacompactSpace X →

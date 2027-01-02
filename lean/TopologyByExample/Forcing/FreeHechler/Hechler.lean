@@ -33,7 +33,7 @@ variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
 
 /-- The stem and lower bound of a condition. -/
 @[expose] def Code (V : Set ZFSet.{u}) [TransitiveModel V] (e p s φ : ZFSet.{u}) : Prop :=
-  s ∈ FS.{u} ∧ φ ∈ funsIn V FS.{u} ZFSet.omega ∧ ZFSet.pair p (ZFSet.pair s φ) ∈ e
+  s ∈ natSeqs.{u} ∧ φ ∈ funsIn V natSeqs.{u} ZFSet.omega ∧ ZFSet.pair p (ZFSet.pair s φ) ∈ e
 
 /-- Agreement of the finite parts. -/
 @[expose] def Match (V W : Set ZFSet.{u}) [TransitiveModel V] [TransitiveModel W]
@@ -44,18 +44,18 @@ variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
 theorem meet (h : IsCopy V R O e) (he : e ∈ V) (hr : R ∈ V) (ho : O ∈ V)
     (hp : p ∈ O)
     (hc : Code V e p s φ) (hd : D ∈ V) (dense : ∀ a ∈ O, ∃ b ∈ D, ZFSet.pair b a ∈ R)
-    (pre : IsPre O R) {ψ : ZFSet.{u}} (hψ : ZFSet.IsFunc FS ZFSet.omega ψ) :
+    (pre : IsPre O R) {ψ : ZFSet.{u}} (hψ : ZFSet.IsFunc natSeqs ZFSet.omega ψ) :
     ∃ r ∈ D, ZFSet.pair r p ∈ R ∧ ∃ t χ, Code V e r t χ ∧ HLe t ψ s ψ := by
-  have hF := FS_mem (N := V)
+  have hF := natSeqs_mem (V := V)
   have hω := omega_mem (M := V)
   have hP := funsIn_mem hF hω
   have hS := trans hF hc.1
   have hpv := trans ho hp
-  let P (B : ZFSet.{u}) := ∃ r ∈ D, ZFSet.pair r p ∈ R ∧ ∃ t ∈ FS.{u},
-    ∃ χ ∈ funsIn V FS.{u} ZFSet.omega, ZFSet.pair r (ZFSet.pair t χ) ∈ e ∧ s ⊆ t ∧
-    ∀ u ∈ FS.{u}, ∀ k ∈ ZFSet.omega, s ⊆ u → snoc u k ⊆ t →
+  let P (B : ZFSet.{u}) := ∃ r ∈ D, ZFSet.pair r p ∈ R ∧ ∃ t ∈ natSeqs.{u},
+    ∃ χ ∈ funsIn V natSeqs.{u} ZFSet.omega, ZFSet.pair r (ZFSet.pair t χ) ∈ e ∧ s ⊆ t ∧
+    ∀ u ∈ natSeqs.{u}, ∀ k ∈ ZFSet.omega, s ⊆ u → snoc u k ⊆ t →
       ∃ a ∈ ZFSet.omega, ZFSet.pair u a ∈ B ∧ a ⊆ k
-  have hcover (f) (hf : f ∈ V) (hff : ZFSet.IsFunc FS ZFSet.omega f) :
+  have hcover (f) (hf : f ∈ V) (hff : ZFSet.IsFunc natSeqs ZFSet.omega f) :
       ∃ B ∈ finSubsetsIn V f, P B := by
     obtain ⟨g, hg, hb⟩ := exists_upper hc.2.1 ((mem_funsIn hF hω).mpr ⟨hf, hff⟩)
     obtain ⟨z, hz, hzg⟩ := h.surj _ hc.1 _ hg
@@ -70,7 +70,7 @@ theorem meet (h : IsCopy V R O e) (he : e ∈ V) (hr : R ∈ V) (ho : O ∈ V)
       ((finite_of_mem_omega hdm).image L) fun _ ⟨m, hm, eq⟩ ↦ by
         subst_vars
         have hm' : m ∈ dom t := hm
-        exact (mem_iff_apply hff (restrict_mem_finSeqs ht
+        exact (pair_mem_iff_eq_apply hff (restrict_mem_finSeqs ht
           ((isOrdinal_omega.mem hdm).isTransitive _ hm')
           (isOrdinal_omega.isTransitive _ hdm hm'))).mpr rfl
     refine ⟨_, hB, r, hrd, pre.trans _ _ _ hrz hzp, t, ht, χ, hχ, het, hle.1,
@@ -98,7 +98,7 @@ theorem projects (h : IsCopy V R O e) (h' : IsCopy W S O e') (he : e ∈ V)
   meet p hp q hq hm D hd hD := by
     obtain ⟨s, φ, ψ, hc, hc'⟩ := hm
     obtain ⟨r, hrd, hrp, t, χ, hrt, hle⟩ := meet h he hr ho hp hc hd hD pre
-      ((mem_funsIn FS_mem omega_mem).mp hc'.2.1).2
+      ((mem_funsIn natSeqs_mem omega_mem).mp hc'.2.1).2
     obtain ⟨z, hz, hzt⟩ := h'.surj _ hrt.1 _ hc'.2.1
     exact ⟨r, hrd, z, hrp,
       (h'.le_iff _ hz _ hq _ hrt.1 _ hc'.1 _ hc'.2.1 _ hc'.2.1 hzt hc'.2.2).mpr hle,

@@ -1,5 +1,8 @@
 # Non-Hausdorff Topology and Domain Theory: Study Design and Research Note
 
+This is the original 23-property design. The [quasi-Polish extension](quasi-polish.md)
+describes the classification with all 27 properties.
+
 Recorded 8 December 2026. This note designs a focused-category classification study (and prospective WIP monograph) on the non-Hausdorff topological spaces arising in computer science, logic, and algebraic geometry: domain theory, Stone/Priestley/locale duality, Kripke frames, digital topology, and Zariski spectra.
 
 Following repository conventions, claims checked directly against this repository or proved inline are marked **verified**; Mathlib module/declaration details not yet compiled in this worktree and unformalised literature constructions are marked **expected (to verify)**.

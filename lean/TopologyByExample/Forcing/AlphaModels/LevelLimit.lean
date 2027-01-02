@@ -1,13 +1,14 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
 public import TopologyByExample.Forcing.AlphaModels.LevelName
 import TopologyByExample.Forcing.ProperPreservation.Stages
-import TopologyByExample.Forcing.Submodels.BoundedSeparation
+import TopologyByExample.Forcing.SouslinFree.Countable.Records
+import TopologyByExample.Forcing.Iteration.LabelledFusion.Sequence
 
 /-!
 # Limit stages for a sequence of relations
@@ -21,6 +22,8 @@ direction of David R. MacIver.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The application of the shared fusion theorem was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -55,31 +58,6 @@ variable (H : Plan S hβ θ N w e c τ L X)
 
 include H
 
-private theorem assemble {f : ZFSet.{u}} {q F : ℕ → ZFSet.{u}} (hf : f ∈ M.carrier)
-    (hF : ZFSet.IsFunc ZFSet.omega (ZFSet.prod (P S hβ).P (Pool S hβ)) f)
-    (he : ∀ i, apply f (zfNat i) = ZFSet.pair (q i) (F i))
-    (hp : ∀ i, q i ∈ (P S (H.index i)).P)
-    (hr : ∀ i, restrict (q (i + 1)) (stage w i) = q i) :
-    ∃ r ∈ (P S hβ).P, ∀ i, restrict r (stage w i) = q i := by
-  let A := N ∪ Pool S hβ
-  have ha : A ∈ M.carrier := union_mem H.model.elem.1 (pool_mem S hβ)
-  have hw : ZFSet.IsFunc ZFSet.omega (A ∩ β) w := by
-    refine ⟨fun z hz ↦ ?_, H.func.2⟩
-    obtain ⟨a, ht, b, hb, rfl⟩ := ZFSet.mem_prod.mp (H.func.1 hz)
-    obtain ⟨hN, hb⟩ := ZFSet.mem_inter.mp hb
-    exact ZFSet.pair_mem_prod.mpr ⟨ht, ZFSet.mem_inter.mpr ⟨ZFSet.mem_union.mpr (.inl hN), hb⟩⟩
-  have hF' : ZFSet.IsFunc ZFSet.omega (ZFSet.prod (P S hβ).P A) f := by
-    refine ⟨fun z hz ↦ ?_, hF.2⟩
-    obtain ⟨a, ht, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hF.1 hz)
-    obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp hb
-    exact ZFSet.pair_mem_prod.mpr ⟨ht, ZFSet.pair_mem_prod.mpr ⟨hx, ZFSet.mem_union.mpr (.inr hy)⟩⟩
-  have hfa (i : ℕ) : F i ∈ A := by
-    have h := apply_mem_codomain hF' (zfNat_mem_omega i)
-    rw [he] at h
-    exact (ZFSet.pair_mem_prod.mp h).2
-  obtain ⟨r, hr, heq, -⟩ := csIter_limit_union_of_seq S hβ ha hf hw H.inc hF' q F he hp hfa hr
-  exact ⟨r, hr, heq⟩
-
 /-- Perform the fusion in the ambient model. -/
 theorem run (hp : p ∈ (P S hβ).P) (hpn : p ∈ N)
     (hg : IsNGenericIn M.carrier (P S (H.index 0)) N q₀)
@@ -88,27 +66,13 @@ theorem run (hp : p ∈ (P S hβ).P) (hpn : p ∈ N)
   obtain ⟨y, hy, hv, hfirst⟩ := LaverHitting.start H.model (H.sub 0) hg.1 hp hpn
   have hd := def_advanceA S hβ H.model.elem.1
     (H.model.trans H.seq) H.table_mem H.mem H.enum_mem
-  have hx := ((prefix_iff (S := S) (hβ := hβ) (H.index 0) (H.sub 0)).mp hg.1).1
-  obtain ⟨f, hf, hF, q, F, he₁, he₂, he, hs⟩ := partial_sequence (P S hβ).P_mem (pool_mem S hβ)
-    hx hy (R := AdvanceA S hβ N L X w e) hd
-  subst q₀ y
-  have hpool (i : ℕ) : F i ∈ Pool S hβ := by
-    have h := apply_mem_codomain hF (zfNat_mem_omega i)
-    rw [he] at h
-    exact (ZFSet.pair_mem_prod.mp h).2
-  have hv' (i : ℕ) : IsNGenericIn M.carrier (P S (H.index i)) N (q i) ∧
-      GuardA (P S (H.index i)) N L X (q i) ∧
-      Valid (P S hβ) ∅ ∅ N ∅ (stage w i) (zfNat i) (q i) (F i) := by
-    induction i with
-    | zero => exact ⟨hg, hh, hv⟩
-    | succ i ih =>
-      have h := H.unpack i (hs i (H.step i ih.1 ih.2.1 (hpool i) ih.2.2))
-      exact ⟨h.2.1, h.2.2.1, h.2.2.2.1⟩
-  have hstep (i : ℕ) := H.unpack i
-    (hs i (H.step i (hv' i).1 (hv' i).2.1 (hpool i) (hv' i).2.2))
-  obtain ⟨r, hr, hres⟩ := H.assemble hf hF he (fun i ↦ (hv' i).1.1) (fun i ↦ (hstep i).1)
-  exact ⟨r, q, F, hr, hres, rfl, hfirst, fun i ↦ M.model.trans (pool_mem S hβ) (hpool i),
-    fun i ↦ (hv' i).2.2, fun i ↦ (hstep i).2.2.2.2.1, fun i ↦ (hstep i).2.2.2.2.2⟩
+  have W : RandomGuess.StageSequence S hβ θ N w := ⟨H.model, H.mem, H.func, H.inc, H.cof⟩
+  obtain ⟨r, q, F, K, hq, rfl, -, hrec⟩ :=
+    W.labelled_fusion (R := AdvanceA S hβ N L X w e)
+      (fun i q _ ↦ GuardA (P S (H.index i)) N L X q)
+      (fun i ↦ RecordedA (P S hβ) L X (apply e (zfNat i)))
+      hy hg hh hv hd (fun i {_ _} ↦ H.step i) (fun i {_ _ _ _} ↦ H.unpack i)
+  exact ⟨r, q, F, K.mem, K.res, hq, hfirst, K.internal, K.valid, K.step, hrec⟩
 
 end Plan
 
@@ -121,8 +85,6 @@ variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
   {hβ : β ∈ insert κ κ} {hk : k ∈ insert κ κ} {hl : l ∈ insert κ κ}
   {θ N k₀ w v a γ : ZFSet.{u}} {q F : ℕ → ZFSet.{u}} {H : Plan S hβ θ N w e c τ L X}
 
-open LaverHitting (reflect_relation)
-
 namespace Run
 
 variable (J : Run H p q₀ r q F)
@@ -134,25 +96,18 @@ theorem labelled : Labelled (S := S) (hβ := hβ) (θ := θ) (N := N) (w := w)
     ⟨H.model, H.index, H.sub, H.grow, H.cof⟩ ∅ ∅ ∅ r q F :=
   ⟨J.mem, J.res, J.internal, J.valid, J.step⟩
 
+private theorem recorded_at {b : ZFSet.{u}} (hb : b ∈ ZFSet.omega) (i : ℕ) :
+    IndexedRows.Recorded ZFSet.omega (P S hβ) (tab L b) X (apply e (zfNat i)) (F (i + 1)) :=
+  fun a ha s hs has hu ↦ J.recorded i a ha s hs has ⟨b, hb, hu⟩
+
 /-- Each row table has witnesses in the elementary submodel,
 and the common extension also certifies the corresponding hit in X. -/
 theorem joint_witness {D : ZFSet.{u}} (hd : D ∈ N) (hu : Good (P S hβ) L D)
     (hv : (P S hβ).Le v r) :
     ∃ z, (P S hβ).Le z v ∧ ∃ s ∈ N, ∃ b ∈ (P S hβ).P, ∃ i ∈ ZFSet.omega,
       (P S hβ).Le z s ∧ (P S hβ).Le z b ∧ ZFSet.pair s i ∈ D ∧ ZFSet.pair b i ∈ X := by
-  obtain ⟨n, hn, hnd⟩ := H.enum.2 D hd
-  obtain ⟨i, rfl⟩ := mem_omega_iff.mp hn
-  have he := apply_eq_of_mem (isFunction_of_isFunc H.enum.1) hnd
-  subst D
-  obtain ⟨a, ha, s, hs, has⟩ :=
-    (dense_iff (H.index (i+1)) (H.sub (i+1)) (J.labelled.prefix_mem (i+1))).mp
-      (J.valid (i+1)).dense _ (J.labelled.restrict_le hv (i+1))
-  obtain ⟨_, _, hzv, hza⟩ := csIterConcat_props S (H.index (i+1)) hβ (H.sub (i+1))
-    ha.mem_left hv.mem_left ha
-  have hzs := J.labelled.below_choice (i+1) (hzv.trans hv) ha.mem_left hza hs has
-  have hsN := ((J.valid (i+1)).labels a hza.mem_right s hs has).2.1
-  obtain ⟨b, hb, j, hj, hab, hsi, hbi⟩ := J.recorded i a hza.mem_right s hs has hu
-  exact ⟨_, hzv, s, hsN, b, hb, j, hj, hzs, hza.trans hab, hsi, hbi⟩
+  obtain ⟨b, hb, hrow⟩ := hu
+  exact IndexedRows.joint_witness_of_recorded J.labelled H.enum (J.recorded_at hb) hd hrow hv
 
 theorem guard : GuardA (P S hβ) N L X r := by
   intro b₀ hb₀ D hd hu v _ hv
@@ -160,43 +115,14 @@ theorem guard : GuardA (P S hβ) N L X r := by
   exact ⟨z, hz.mem_left, hz, s, hzs.mem_right, b, hb, i, hi, hzs, h⟩
 
 theorem generic : IsNGenericIn M.carrier (P S hβ) N r := by
-  let Q := P S hβ
-  refine ⟨J.mem, fun D hd _ hden v hv ↦ ?_⟩
-  let Z := ZFSet.pairSep (fun u _ ↦ ∃ d ∈ D, Q.Le u d) Q.P ZFSet.omega
-  have hω := elemSubmodel_omega_mem H.model.mem H.model.regular H.model.omega
-    H.model.elem.2.2 ⟨_, hd⟩
-  let ρ : ℕ → ZFSet.{u} := fun | 0 => D | _ => Q.le
-  have hρ (i) : ρ i ∈ N := by cases i <;> [exact hd; exact H.order]
-  have he : Z ∈ N := reflect_relation H.model.mem H.model.regular H.model.omega
-    H.model.elem.2.2 H.carrier hω
-    (Delta0Pred.bex_const M.model.trans (H.model.trans hd) (Q.delta0_le 1 0)).toDefinable
-    (PureDelta0.bex 2 (PureDelta0.pair_mem 2 0 4)).toPureFormula hρ (fun _ _ _ _ ↦ Iff.rfl)
   have hE := rows (S := S) hβ H.model H.seq H.levels (zfNat_mem_omega 0)
-  have hu : RowTable ZFSet.omega Q (tab L (zfNat 0)) Z := by
-    intro t ht m hm
-    obtain ⟨a, ha, hat⟩ := hden t ht
-    obtain ⟨i, hi, b, hb, hrow⟩ := hE.full a hat.mem_left m hm
-    exact ⟨i, hi, b, hb.mem_left, hb.trans hat, hrow,
-      ZFSet.mem_pairSep.mpr ⟨_, hb.mem_left, _, hi, rfl, a, ha, hb⟩⟩
-  obtain ⟨z, hz, s, hs, _, _, _, _, hzs, _, hd', _⟩ :=
-    J.joint_witness he ⟨_, zfNat_mem_omega 0, hu⟩ hv
-  obtain ⟨u, _, _, _, hpair, d, hud, hsd⟩ := ZFSet.mem_pairSep.mp hd'
-  obtain ⟨rfl, -⟩ := ZFSet.pair_inj.mp hpair
-  have hB : ZFSet.sep (fun d ↦ Q.Le s d) D ∈ N :=
-    elemSubmodel_sep_mem_of_pureDelta0 H.model.mem H.model.regular H.model.omega H.model.elem hd
-      (PureDelta0.pair_mem 1 0 2) [s, Q.le] (by simpa using ⟨hs, H.order⟩) fun _ _ ↦ Iff.rfl
-  obtain ⟨d, hdN, hdB⟩ := H.model.pick hB ⟨d, ZFSet.mem_sep.mpr ⟨hud, hsd⟩⟩
-  obtain ⟨hdD, hsd⟩ := ZFSet.mem_sep.mp hdB
-  exact ⟨d, ZFSet.mem_inter.mpr ⟨hdD, hdN⟩, z, hz.mem_left, hz, hzs.trans hsd⟩
+  exact IndexedRows.generic_of_recorded J.labelled H.enum (J.recorded_at (zfNat_mem_omega 0))
+    H.carrier H.order hE.full
 
 /-- The first continuation is followed whenever its restricted condition
 is in use. -/
-theorem master (hp : p ∈ (P S hβ).P) : Master (P S hβ) N (stage w 0) q₀ p r := by
-  refine ⟨(J.res 0).trans J.initial, J.generic, fun v hv hvr hvp ↦ ?_⟩
-  have ha := res_mem (H.index 0) hv
-  have hle := proj_le (H.index 0) hvp (res_mem (H.index 0) hp)
-  exact J.labelled.below_choice 0 hvr ha (csIter_le_restrict_self S (H.index 0) hβ (H.sub 0) hv)
-    hp (J.first _ (lift_le hβ (H.sub 0) hle))
+theorem master (hp : p ∈ (P S hβ).P) : Master (P S hβ) N (stage w 0) q₀ p r :=
+  IndexedRows.master_of_first J.labelled J.generic hp J.initial J.first
 
 end Run
 

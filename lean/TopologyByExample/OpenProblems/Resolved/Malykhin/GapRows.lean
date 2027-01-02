@@ -35,11 +35,11 @@ variable {A L η : ZFSet.{u}}
 
 /-- A definable tail property for each stem holds uniformly on a tail. -/
 theorem uniform_stems {P : ZFSet.{u} → ZFSet.{u} → Prop} (hd : Definable2 V P)
-    (h : ∀ s ∈ FS, ∃ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V, ξ ∈ η → P s η) :
-    ∃ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V, ξ ∈ η → ∀ s ∈ FS, P s η := by
+    (h : ∀ s ∈ natSeqs, ∃ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V, ξ ∈ η → P s η) :
+    ∃ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V, ξ ∈ η → ∀ s ∈ natSeqs, P s η := by
   have hw : ZFSet.omega.{u} ∈ V := omega_mem
   have h1 : aleph1In V ∈ V := aleph1In_mem
-  have hF : FS.{u} ∈ V := FS_mem
+  have hF : natSeqs.{u} ∈ V := natSeqs_mem
   obtain ⟨β, hβ, hb⟩ := exists_bound_of_definable h1 hw
     (fun K hK ↦ Tower.exists_subset_aleph1 hK) hF isCountableIn_finSeqs_omega
     (R := fun s ξ ↦ ∀ η ∈ aleph1In V, ξ ∈ η → P s η)
@@ -58,12 +58,12 @@ def Offers (I Y t A η : ZFSet.{u}) : Prop :=
     ∃ k ∈ ZFSet.omega, k ∉ Z ∧ Avoid.Gap Y t k j
 
 theorem fresh_rows (hT : TestedIn V I) (hy : Y ∈ V)
-    (hn : Tower.Narrow V A (aleph1In V)) (ha : A ∈ V) (ht : t ∈ FS)
+    (hn : Tower.Narrow V A (aleph1In V)) (ha : A ∈ V) (ht : t ∈ natSeqs)
     (hp : Positive I (Fresh Y t))
     (hg : ∀ j ∈ ZFSet.omega, ¬ Positive I fun k ↦ Avoid.Gap Y t k j) :
     ∃ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V, ξ ∈ η → Offers I Y t A η := by
   have hw : ZFSet.omega.{u} ∈ V := omega_mem
-  have htV := trans (FS_mem (N := V)) ht
+  have htV := trans (natSeqs_mem (V := V)) ht
   let F := ZFSet.pairSep (fun j k ↦ Avoid.Gap Y t k j) ZFSet.omega ZFSet.omega
   have hf : F ∈ V := by
     refine pairSep_mem ?_ hw hw

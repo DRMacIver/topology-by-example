@@ -44,7 +44,7 @@ private theorem gaps_def (w R B : ℕ) :
 
 private theorem tests_def (w I R : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ TestsAt T (ρ w) (ρ I) (ρ R)) :=
-  PureFormula.all (PureFormula.ex ((FormulaMeta.pf_hasInjectionIn 0 (w + 2)).and
+  PureFormula.all (PureFormula.ex ((PureFormula.hasInjectionIn 0 (w + 2)).and
     ((ball 0 ((subset 0 (I + 3)).and (gaps_def (w + 3) (R + 3) 0))).toPureFormula.and
       (PureFormula.all (((ball 1 (meets_def (w + 4) 3 1 0)).imp
         (bex (I + 3) (many_def (w + 4) 3 1 0))).toPureFormula)))))

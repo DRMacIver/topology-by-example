@@ -110,7 +110,7 @@ theorem select (hc : IsCopy (blocks N O B) P.le P.P e)
     (ha : ∀ q, P.Le q p → ∀ i ∈ I, ∀ j ∈ I,
       ZFSet.pair q i ∈ D → ZFSet.pair q j ∈ E → ZFSet.pair i j ∈ R)
     (hs : Separates N I R K) :
-    ∃ L ∈ N, ∀ t ∈ FS.{u}, ∀ i ∈ I,
+    ∃ L ∈ N, ∀ t ∈ natSeqs.{u}, ∀ i ∈ I,
       (Ask P (blocks N O B) e p D t i → ∃ b ∈ ZFSet.omega, ∀ j ∈ ZFSet.omega,
         b ∈ j → ZFSet.pair i j ∈ K → ZFSet.pair t j ∈ L) ∧
       (Ask P (blocks N O B) e p E t i → ∃ b ∈ ZFSet.omega, ∀ j ∈ ZFSet.omega,
@@ -129,7 +129,7 @@ theorem select (hc : IsCopy (blocks N O B) P.le P.P e)
       b ∈ j → ZFSet.pair i j ∈ K → j ∉ U)
   have hw : Definable2 N W := by unfold W Ask; zfdef
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
-  have hfs : FS.{u} ∈ N := FS_mem
+  have hfs : natSeqs.{u} ∈ N := natSeqs_mem
   have hpow := powersetIn_mem hω
   obtain ⟨f, hf, hfun, hW⟩ := exists_selector_of_definable hfs hpow hw fun t ht ↦ by
     have htm := trans hfs ht
@@ -150,7 +150,7 @@ theorem select (hc : IsCopy (blocks N O B) P.le P.P e)
     exact ⟨U, hu, fun i hii ↦ ⟨fun h ↦ hu₁ i (ZFSet.mem_sep.mpr ⟨hii, h⟩),
       fun h ↦ hu₂ i (ZFSet.mem_sep.mpr ⟨hii, h⟩)⟩⟩
   let L := ZFSet.pairSep (fun t j ↦ ∃ U ∈ powersetIn N ZFSet.omega,
-    ZFSet.pair t U ∈ f ∧ j ∈ U) FS ZFSet.omega
+    ZFSet.pair t U ∈ f ∧ j ∈ U) natSeqs ZFSet.omega
   have hm : L ∈ N := pairSep_mem (by zfdef) hfs hω
   refine ⟨L, hm, fun t ht i hii ↦ ?_⟩
   have hu := hW t ht i hii

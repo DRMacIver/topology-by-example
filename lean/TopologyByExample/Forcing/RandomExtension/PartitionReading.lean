@@ -55,12 +55,6 @@ def Reads (H y x : ZFSet.{u}) : Prop :=
 def Bounds (M N : Set ZFSet.{u}) : Prop :=
   ∀ a : ℕ → ℕ, BorelIn.code.{u} a ∈ N → ∃ b : ℕ → ℕ, BorelIn.code.{u} b ∈ M ∧ ∀ n, a n ≤ b n
 
-theorem exists_dom {s : ZFSet.{u}} (hs : s ∈ rndBinSeqs) :
-    ∃ n : ℕ, dom s = zfNat n ∧ ZFSet.IsFunc (zfNat n) (zfNat 2) s := by
-  obtain ⟨m, hm, hf⟩ := mem_finSeqs.mp hs
-  obtain ⟨n, rfl⟩ := mem_omega_iff.mp hm
-  exact ⟨n, dom_eq_of_isFunc hf, hf⟩
-
 theorem dom_initSeg {M : Set ZFSet.{u}} [TransitiveModel M] {x : ZFSet.{u}}
     (hx : x ∈ cantorRealsIn M) (n : ℕ) : dom (initSeg x n) = zfNat n :=
   dom_eq_of_isFunc ((mem_rndLevel (zfNat_mem_omega n)).mp

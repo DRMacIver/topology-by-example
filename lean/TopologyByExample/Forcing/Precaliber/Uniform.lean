@@ -53,9 +53,9 @@ theorem exists_centred (hM : ¬ ExistsCccComplexIn M) (poset : ForcingPoset M)
     pair_apply_mem hSfn ((dom_eq_of_isFunc hSf).symm ▸ hx)
   let Bd (F v : ZFSet.{u}) : Prop := ∀ x ∈ F, ∃ p ∈ poset.P, ZFSet.pair x p ∈ S ∧
     ZFSet.pair v p ∈ poset.le
-  have hBd : Definable2 M Bd := by tvdef
+  have hBd : Definable2 M Bd := by zfdef
   let Good (F : ZFSet.{u}) : Prop := ∃ v ∈ poset.P, Bd F v
-  have hGood : Definable1 M Good := by tvdef [hBd]
+  have hGood : Definable1 M Good := by zfdef [hBd]
   obtain ⟨X, hX, hXE, hXu, hXg⟩ := exists_homogeneous hM hE hEu hGood
     (fun F _ G _ hFG ⟨v, hv, hvG⟩ ↦ ⟨v, hv, fun x hx ↦ hvG x (hFG hx)⟩)
     (fun x hx ↦ by
@@ -79,7 +79,7 @@ theorem exists_centred (hM : ¬ ExistsCccComplexIn M) (poset : ForcingPoset M)
         · obtain ⟨p, hp, hxp, hl⟩ := hTB G hG x hx
           exact ⟨p, hp, hxp, poset.le_trans h2 hl⟩
       let W := ZFSet.sep (fun p ↦ ∃ F ∈ 𝒜, ZFSet.pair F p ∈ T) poset.P
-      have hW : W ∈ M := sep_mem_of_definable (by tvdef) hPM
+      have hW : W ∈ M := sep_mem_of_definable (by zfdef) hPM
       have hWc : IsCountableIn M W := by
         refine hccc W hW ⟨ZFSet.sep_subset, fun p hp q hq hne ↦ ?_⟩
         obtain ⟨-, F, hF, hFp⟩ := ZFSet.mem_sep.mp hp
@@ -87,7 +87,7 @@ theorem exists_centred (hM : ¬ ExistsCccComplexIn M) (poset : ForcingPoset M)
         rw [← apply_eq_of_mem hTfn hFp, ← apply_eq_of_mem hTfn hGq] at hne ⊢
         exact hinc F hF G hG fun h ↦ hne (by rw [h])
       refine h𝒜u (isCountableIn_of_injective (R := fun p F ↦ ZFSet.pair F p ∈ T) h𝒜 hW hWc
-        (by tvdef) (fun F hF ↦ ⟨_, ZFSet.mem_sep.mpr ⟨apply_mem_codomain hTf hF, F, hF, hTp hF⟩,
+        (by zfdef) (fun F hF ↦ ⟨_, ZFSet.mem_sep.mpr ⟨apply_mem_codomain hTf hF, F, hF, hTp hF⟩,
           hTp hF⟩) fun p hp F hF G hG h1 h2 ↦ ?_)
       by_contra hne
       refine hinc F hF G hG hne ?_
@@ -113,7 +113,7 @@ theorem exists_uniform (hM : ¬ ExistsCccComplexIn M) {E : ZFSet.{u}} (hE : E �
     (∀ n ∈ (ZFSet.omega : ZFSet.{u}), de ℕ n = i + 1 + 1 → HasInjectionIn M n S) ∧
     ∀ x ∈ S, ∀ y ∈ S, ¬ x = y → ∃ m, m < k ∧ ¬ (m ∈ R x ↔ m ∈ R y)) →
       ∃ v, Nat.pair i v < k ∧ ∀ β ∈ F, Nat.pair i v ∈ R β
-  have hGood : Definable1 M Good := by tvdef [hRm, definable_hasInjectionIn]
+  have hGood : Definable1 M Good := by zfdef [hRm, definable_hasInjectionIn]
   have good_iff {F : ZFSet.{u}} (hF : F ∈ finSubsetsIn M E) :
       Good F ↔ TraceGood R (fset F) := by
     have hFf := finite_of_mem_finSubsetsIn hE hF
@@ -143,7 +143,7 @@ theorem exists_uniform (hM : ¬ ExistsCccComplexIn M) {E : ZFSet.{u}} (hE : E �
     (∀ β ∈ F, ∃ t, t ∈ fs c ∧ ∀ m, m ∈ fs t ↔ m < n ∧ m ∈ R β) ∧
     ∀ t, t ∈ fs c → ∃ β ∈ F, ∀ m, m ∈ fs t ↔ m < n ∧ m ∈ R β
   have hQ : Definable2 M (fun F N ↦ Q F (de ℕ N)) := by
-    tvdef [hRm, definable_hasInjectionIn]
+    zfdef [hRm, definable_hasInjectionIn]
   obtain ⟨X, hX, hXE, hXu, hXg⟩ := exists_homogeneous hM hE hEu hGood
     (fun F hF G hG hFG h ↦ (good_iff hF).mpr (((good_iff hG).mp h).mono fun x hx ↦
       (mem_fset_fin hE hG).mpr (hFG ((mem_fset_fin hE hF).mp hx))))

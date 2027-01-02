@@ -286,7 +286,7 @@ theorem exists_shows (hκ : κ ∈ M.carrier) (hω : ZFSet.omega ⊆ κ)
   have h1M : zfNat.{u} 1 ∈ M.carrier := trans omega_mem (zfNat_mem_omega 1)
   let T := ZFSet.sep (fun t ↦ ∀ i, i < m → en i ∈ dom t →
     (ZFSet.pair (en i) (zfNat 1) ∈ t ↔ i ∈ fs (code w))) rndBinSeqs
-  have hT : T ∈ M.carrier := sep_mem_of_definable (by tvdef [DefTerm.en, DefTerm.dom]) hB
+  have hT : T ∈ M.carrier := sep_mem_of_definable (by zfdef [DefTerm.en, DefTerm.dom]) hB
   have hTt : rndIsTree T := by
     refine ⟨ZFSet.sep_subset, fun s hs l hl hd ↦ ?_⟩
     obtain ⟨hs, h⟩ := ZFSet.mem_sep.mp hs

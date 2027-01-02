@@ -75,7 +75,7 @@ theorem reflect_drops_to [Book.Ccc B] (hα : α ∈ aleph2In M.carrier) (hζ : B
   · rintro α hα hl hζα ⟨F, hF, hFs, hFE, A', hA', hsub, hAs, hFA⟩
     obtain ⟨ξ, hξ, hζξ, Y, hY, σ, hσ, hT, A'', hA'', hsub', hst, hp⟩ :=
       late_follows hG hα hl hζα hF hFs hf hA' hAs hFA (Φ := fun _ _ ↦ True)
-        (by tvdef) (by intros; trivial) fun _ _ ↦
+        (by zfdef) (by intros; trivial) fun _ _ ↦
           ⟨_, (res_gen hG (B.index_lt hα)).one_mem, trivial⟩
     have hα' := B.index_lt hα
     have hξ' := B.index_of_mem hα' hξ
@@ -132,7 +132,7 @@ theorem reflect_places_to [Book.Ccc B] (hα : α ∈ aleph2In M.carrier) (hζ : 
     obtain ⟨ξ, hξ, hζξ, Y, hY, σ, hσ, hT, A'', hA'', hsub', hst, hp⟩ :=
       late_follows hG hα hl hζα hF hFs hf hA' hAs hFA (Φ := fun p u ↦
         ∃ K ∈ finSubsetsIn M.carrier (aleph1In M.carrier), (∀ q ∈ K, q ∉ u) ∧ ZFSet.pair p K ∈ Z)
-        (by tvdef) (fun p hp q hq h u ⟨K, hK, hKu, hKZ⟩ ↦
+        (by zfdef) (fun p hp q hq h u ⟨K, hK, hKu, hKZ⟩ ↦
           ⟨K, hK, hKu, (hZT _).mono p hp.2 q hq.2 K h hKZ⟩) fun u hu ↦ by
           obtain ⟨K, hK, hKu⟩ := hU.exists_above u (h1 ▸ hAs.1 hu)
           obtain ⟨p, hp, hpK⟩ := ((hZT ∅).mem_iff _ (hU.subset hK)).mp hK

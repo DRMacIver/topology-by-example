@@ -62,7 +62,7 @@ theorem contains (hs : s ∈ B.T) (h : dom s ⊆ dom t)
     (hm : Match s t) : s ⊆ t := by
   rcases hm with hm | hm
   · exact hm
-  exact TreePoset.subset_of_dom (TreePoset.tree_isFunction B.souslin hs)
+  exact subset_of_dom_subset (TreePoset.tree_isFunction B.souslin hs)
     (fun _ h ↦ h) hm h
 
 /-- Two simultaneous readings which both pass through the same label

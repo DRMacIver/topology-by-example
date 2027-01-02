@@ -216,12 +216,12 @@ private theorem exists_levels (M : Set ZFSet.{u}) [TransitiveModel M] :
   have hei := isFunction_of_isFunc hef
   have hd (n : ℕ) : Definable2 M (fun ξ δ ↦ ZFSet.pair ξ (ZFSet.pair δ (en n)) ∈ e) := by
     have hn : en.{u} n ∈ M := trans hW (en_mem_omega n)
-    tvdef
+    zfdef
   refine ⟨fun ξ n ↦ ∃ δ ∈ aleph1In M, ZFSet.pair ξ (ZFSet.pair δ (en n)) ∈ e, ?_, fun ξ hξ ↦ ?_,
     fun ξ n n' ⟨δ, _, h⟩ ⟨δ', _, h'⟩ ↦ en_injective (ZFSet.pair_inj.mp (hei.2 _ _ _ h h')).2,
     fun n γ hγ ↦ ?_⟩
   · have h : Definable2 M (fun ξ x ↦ ∃ δ ∈ aleph1In M, ∃ y ∈ (ZFSet.omega : ZFSet.{u}),
-        de ℕ y = de ℕ x ∧ ZFSet.pair ξ (ZFSet.pair δ y) ∈ e) := by tvdef
+        de ℕ y = de ℕ x ∧ ZFSet.pair ξ (ZFSet.pair δ y) ∈ e) := by zfdef
     refine h.of_iff fun ρ _ ↦ exists_congr fun δ ↦ and_congr_right fun _ ↦
       ⟨fun ⟨y, hy, h, h'⟩ ↦ by rwa [← h, en_de hy], fun h ↦ ⟨_, en_mem_omega _, by simp, h⟩⟩
   · obtain ⟨q, hq, -⟩ := hef.2 ξ hξ
@@ -253,7 +253,7 @@ private theorem exists_reals (M : Set ZFSet.{u}) [TransitiveModel M] :
   refine ⟨fun ξ ↦ {n | ∃ y ∈ powersetIn M ZFSet.omega, ZFSet.pair ξ y ∈ i ∧ en n ∈ y}, ?_,
     fun ξ hξ η hη he ↦ ?_⟩
   · have h : Definable2 M (fun ξ x ↦ ∃ y ∈ powersetIn M ZFSet.omega, ZFSet.pair ξ y ∈ i ∧
-        ∃ z ∈ (ZFSet.omega : ZFSet.{u}), de ℕ z = de ℕ x ∧ z ∈ y) := by tvdef
+        ∃ z ∈ (ZFSet.omega : ZFSet.{u}), de ℕ z = de ℕ x ∧ z ∈ y) := by zfdef
     refine h.of_iff fun ρ _ ↦ exists_congr fun y ↦ and_congr_right fun _ ↦ and_congr_right fun _ ↦
       ⟨fun ⟨z, hz, h, h'⟩ ↦ by rwa [← h, en_de hz], fun h ↦ ⟨_, en_mem_omega _, by simp, h⟩⟩
   · obtain ⟨y, hy, -⟩ := hif.2 ξ hξ
@@ -301,7 +301,7 @@ theorem exists_fills_extend (M : CTM.{u}) {G : Set ZFSet.{u}}
     have hT : T ∈ N := hMN (pairSep_mem hX aleph1In_mem omega_mem)
     refine ⟨fun ξ ↦ {n | ZFSet.pair ξ (en n) ∈ T}, ?_, fun ξ hξ ↦ Set.ext fun n ↦ ?_⟩
     · have h : Definable2 N (fun ξ x ↦ ∃ y ∈ (ZFSet.omega : ZFSet.{u}), de ℕ y = de ℕ x ∧
-          ZFSet.pair ξ y ∈ T) := by tvdef
+          ZFSet.pair ξ y ∈ T) := by zfdef
       exact h.of_iff fun ρ _ ↦ ⟨fun ⟨y, hy, h, h'⟩ ↦ by
         change ZFSet.pair _ (en _) ∈ T
         rwa [← h, en_de hy], fun h ↦ ⟨_, en_mem_omega _, by simp, h⟩⟩
@@ -313,7 +313,7 @@ theorem exists_fills_extend (M : CTM.{u}) {G : Set ZFSet.{u}}
     have hT : T ∈ N := hMN (pairSep_mem hL aleph1In_mem omega_mem)
     refine ⟨fun ξ n ↦ ZFSet.pair ξ (en n) ∈ T, ?_, fun ξ hξ n ↦ ?_⟩
     · have h : Definable2 N (fun ξ x ↦ ∃ y ∈ (ZFSet.omega : ZFSet.{u}), de ℕ y = de ℕ x ∧
-          ZFSet.pair ξ y ∈ T) := by tvdef
+          ZFSet.pair ξ y ∈ T) := by zfdef
       exact h.of_iff fun ρ _ ↦ ⟨fun ⟨y, hy, h, h'⟩ ↦ by
         change ZFSet.pair _ (en _) ∈ T
         rwa [← h, en_de hy], fun h ↦ ⟨_, en_mem_omega _, by simp, h⟩⟩
@@ -341,7 +341,7 @@ theorem exists_fills_extend (M : CTM.{u}) {G : Set ZFSet.{u}}
   let f := ZFSet.sep (fun z ↦ ∃ ξ ∈ w, ∃ n ∈ (ZFSet.omega : ZFSet.{u}),
     ∃ v ∈ (ZFSet.omega : ZFSet.{u}), z = ZFSet.pair (ZFSet.pair ξ n) v ∧ V ξ (de ℕ n) (de ℕ v))
     (ZFSet.prod (ZFSet.prod w ZFSet.omega) ZFSet.omega)
-  have hf : f ∈ N := sep_mem_of_definable (by tvdef [hV]) (prod_mem (prod_mem hw hW) hW)
+  have hf : f ∈ N := sep_mem_of_definable (by zfdef [hV]) (prod_mem (prod_mem hw hW) hW)
   have hfV {ξ : ZFSet.{u}} {n v : ℕ} : Val f ξ (zfNat n) (zfNat v) ↔ ξ ∈ w ∧ V ξ n v := by
     refine ZFSet.mem_sep.trans ⟨fun ⟨_, ξ', hξ', n', _, v', _, he, h⟩ ↦ ?_, fun ⟨hξ, h⟩ ↦
       ⟨ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, zfNat_mem_omega n⟩,
@@ -372,7 +372,7 @@ theorem exists_fills_extend (M : CTM.{u}) {G : Set ZFSet.{u}}
       have hT : T ∈ N := hMN (pairSep_mem hE aleph1In_mem omega_mem)
       refine ⟨fun ξ n ↦ ZFSet.pair ξ (en n) ∈ T, ?_, fun ξ hξ n ↦ ?_⟩
       · have h : Definable2 N (fun ξ x ↦ ∃ y ∈ (ZFSet.omega : ZFSet.{u}), de ℕ y = de ℕ x ∧
-            ZFSet.pair ξ y ∈ T) := by tvdef
+            ZFSet.pair ξ y ∈ T) := by zfdef
         exact h.of_iff fun ρ _ ↦ ⟨fun ⟨y, hy, h, h'⟩ ↦ by
           change ZFSet.pair _ (en _) ∈ T
           rwa [← h, en_de hy], fun h ↦ ⟨_, en_mem_omega _, by simp, h⟩⟩
@@ -393,7 +393,7 @@ theorem exists_fills_extend (M : CTM.{u}) {G : Set ZFSet.{u}}
         have hL'' {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} {a : (ℕ → ZFSet.{u}) → ℕ} (ht : DefTerm N t)
             (ha : FilterMiller.Term N a) : DefinablePred N (fun ρ ↦ L' (t ρ) (a ρ)) :=
           mixed hL' ht ha
-        tvdef [hn, hE'', hL'']) fun ξ hξ ↦ by
+        zfdef [hn, hE'', hL'']) fun ξ hξ ↦ by
           obtain ⟨p, hp, h⟩ := (hES ξ (hSw hξ)).mp hξ
           obtain ⟨l, hl⟩ := hLe ξ (hSw hξ)
           exact ⟨_, p, l, rfl, hp, (hEE ξ (hSw hξ) p).mpr h, (hLL ξ (hSw hξ) l).mpr hl⟩
@@ -416,7 +416,7 @@ theorem exists_fills_extend (M : CTM.{u}) {G : Set ZFSet.{u}}
         DefinablePred M.carrier (fun ρ ↦ L (t ρ) (a ρ)) := mixed hL ht ha
     obtain ⟨r, hr, -, n, hkn, hln, hv⟩ := meets_nat hG (p := p) (Φ := fun r ↦
         ∃ n, k < n ∧ l ≤ n ∧ ∀ v, v < n → ∃ ξ ∈ aleph1In M.carrier,
-          E ξ r ∧ L ξ l ∧ Decides r (X ξ) n v) (by tvdef [hE'', hL'', def_decides hX]) hp
+          E ξ r ∧ L ξ l ∧ Decides r (X ξ) n v) (by zfdef [hE'', hL'', def_decides hX]) hp
       fun q hq ↦ by
         obtain ⟨r, hr, h⟩ := exists_decides q (n := k + 1 + l + len q) (by omega)
           (fun i ↦ X (ι i)) fun i _ i' _ hne he ↦

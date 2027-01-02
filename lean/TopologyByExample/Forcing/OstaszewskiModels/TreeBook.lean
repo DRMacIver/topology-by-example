@@ -247,7 +247,7 @@ theorem exists_tree_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
   obtain ⟨Θt, Θc, hΘt, hΘc, hspec⟩ := exists_treeProperty.{u}
   obtain ⟨Θn, hΘn, hspecn⟩ := Narrow.exists_property.{u}
   let p := ZFSet.pair ZFSet.omega (ZFSet.pair Φ E)
-  let q := ZFSet.pair ZFSet.omega (ZFSet.pair FS (levels J))
+  let q := ZFSet.pair ZFSet.omega (ZFSet.pair natSeqs (levels J))
   -- the task at one stage
   let Θ (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop := ∃ x y, ρ 3 = ZFSet.pair x y ∧
     ((Θt T (ρ ∘ id) ∧ Θc T (envCons y (envCons x ρ) ∘ fun | 0 => 2 | 1 => 3 | 2 => 4 | _ => 1)) ∨
@@ -256,16 +256,16 @@ theorem exists_tree_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
     PureFormula.bex_pair 3 ((((hΘt.reindex id).reindex (· + 2)).and (hΘc.reindex _)).or
       (((hΘt.reindex id).reindex (· + 2)).not.and (hΘn.reindex _)))
   have hiff {N : Set ZFSet.{u}} [TransitiveModel N] (hMN : M.carrier ⊆ N) (R S : ZFSet.{u}) :
-      Θ N (Avoid.env R S (aleph1In M.carrier) (ZFSet.pair p q)) ↔
+      Θ N (env4 R S (aleph1In M.carrier) (ZFSet.pair p q)) ↔
         (IsTree N (aleph1In M.carrier) S ∧
           ∃ e ∈ N, IsTreeCopy N ZFSet.omega (aleph1In M.carrier) E Φ S R e) ∨
         (¬ IsTree N (aleph1In M.carrier) S ∧
-          ∃ e ∈ N, IsCopy N ZFSet.omega FS (levels J) R (aleph1In M.carrier) e) := by
-    have h₁ := (hspec N (Avoid.env R S (aleph1In M.carrier) (ZFSet.pair p q) ∘ id)).1
-    have h₂ := (hspec N (envCons q (envCons p (Avoid.env R S (aleph1In M.carrier)
+          ∃ e ∈ N, IsCopy N ZFSet.omega natSeqs (levels J) R (aleph1In M.carrier) e) := by
+    have h₁ := (hspec N (env4 R S (aleph1In M.carrier) (ZFSet.pair p q) ∘ id)).1
+    have h₂ := (hspec N (envCons q (envCons p (env4 R S (aleph1In M.carrier)
       (ZFSet.pair p q))) ∘ fun | 0 => 2 | 1 => 3 | 2 => 4 | _ => 1)).2 E (hMN hEM) Φ (hMN hΦM) rfl
     have h₃ := hspecn N (levels J) R (aleph1In M.carrier) (hMN hL)
-    have h₄ : (envCons q (envCons p (Avoid.env R S (aleph1In M.carrier) (ZFSet.pair p q))) ∘
+    have h₄ : (envCons q (envCons p (env4 R S (aleph1In M.carrier) (ZFSet.pair p q))) ∘
         fun | 0 => 2 | 1 => 4 | _ => 0 : ℕ → ZFSet.{u}) = FSBook.env R (aleph1In M.carrier) q := by
       funext i
       match i with
@@ -280,7 +280,7 @@ theorem exists_tree_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
     · exact fun h ↦ ⟨p, q, rfl, h.imp (fun h ↦ ⟨h₁.mpr h.1, h₂.mpr h.2⟩)
         fun h ↦ ⟨mt h₁.mp h.1, h₃.mpr h.2⟩⟩
   have hpq : ZFSet.pair p q ∈ M.carrier := pair_mem (pair_mem hw (pair_mem hΦM hEM))
-    (pair_mem hw (pair_mem FS_mem hL))
+    (pair_mem hw (pair_mem natSeqs_mem hL))
   obtain ⟨B, hB, hlate⟩ := Book.exists_companions M hGCH hΘ hpq fun B α hα K hK S hS _ ↦ by
     have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     have h1 := B.aleph1_stage (B.index_lt hα) hK

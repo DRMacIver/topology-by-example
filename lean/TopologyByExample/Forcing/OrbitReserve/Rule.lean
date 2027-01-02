@@ -65,13 +65,13 @@ theorem exists_rule :
       (S H α R A C F D z j k L e t X w d : ZFSet.{u}), S ∈ V → H ∈ V → α ∈ V → R ∈ V →
       A ∈ V → C ∈ V → F ∈ V → D ∈ V → z ∈ V → j ∈ V → k ∈ V → L ∈ V → e ∈ V →
       t ∈ V → X ∈ V → w ∈ V → d ∈ V →
-      (Ψ V (stageEnv S H (aleph1In V) (ZFSet.pair α (pack R A C F D z j k L e t X w d))) ↔
+      (Ψ V (env4 S H (aleph1In V) (ZFSet.pair α (pack R A C F D z j k L e t X w d))) ↔
         Rule V S H α R A C F D z j k L e t X w d) := by
   obtain ⟨φ, hφ⟩ := uniform_stage.{u}
   refine ⟨fun V ρ ↦ Realize V φ ρ, ⟨φ, fun _ _ _ _ ↦ Iff.rfl⟩, ?_⟩
   intro V _ S H α R A C F D z j k L e t X w d hs hh hα hr ha hc hf hd hz hj hk hl he ht hx hw hi
   have hm := pack_mem hr ha hc hf hd hz hj hk hl he ht hx hw hi
-  have hρ : ∀ i, stageEnv S H (aleph1In V) (ZFSet.pair α (pack R A C F D z j k L e t X w d)) i ∈ V
+  have hρ : ∀ i, env4 S H (aleph1In V) (ZFSet.pair α (pack R A C F D z j k L e t X w d)) i ∈ V
     | 0 => hs
     | 1 => hh
     | 2 => aleph1In_mem

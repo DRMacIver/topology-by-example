@@ -102,8 +102,8 @@ theorem exists_hechler_book [I.AllPreorders] (hW : ZFSet.omega ⊆ I.W)
     ∃ (book : ZFSet.{u}) (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book),
       I.IsHechlerBook hb hbf := by
   have hiff {N : Set ZFSet.{u}} [TransitiveModel N] {R O a : ZFSet.{u}} :
-      Raw N (env R O FS.{u} a) ↔ ∃ e ∈ N, IsCopy N R O e := raw_iff
-  obtain ⟨book, hb, hbf, h⟩ := I.exists_book pureFormula_raw.{u} (p := FS) FS_mem
+      Raw N (env4 R O natSeqs.{u} a) ↔ ∃ e ∈ N, IsCopy N R O e := raw_iff
+  obtain ⟨book, hb, hbf, h⟩ := I.exists_book pureFormula_raw.{u} (p := natSeqs) natSeqs_mem
     (fun book hb hbf α hα h ↦ (I.hechler_stage hb hbf hα fun K hK ↦ hiff.mp (h K hK)).2 _)
     fun book hb hbf α hα hccc K hK ↦ by
       have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem

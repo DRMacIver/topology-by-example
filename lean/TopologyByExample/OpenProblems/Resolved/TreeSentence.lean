@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Forcing.Preservation.Aleph2CC
 public import TopologyByExample.Forcing.Preservation.NiceNames
 public import TopologyByExample.Forcing.Cardinals.Injection
+import TopologyByExample.Forcing.Constructible.Consequences
 import TopologyByExample.Forcing.FormulaMeta.Lib
 import TopologyByExample.Forcing.Principles.Sentences
 

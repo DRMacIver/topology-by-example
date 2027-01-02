@@ -62,7 +62,7 @@ theorem generic_edges (hG : IsGeneric (laverPoset M) G) (hS : S ∈ G)
       have hsv := hv.subset_of_tree_subset hst.2.1 hsub hs
       obtain ⟨T, ht, ht', hr⟩ := prune hv' hv hp fun t htt hvt m hm ↦ by
         obtain ⟨N, hN, h⟩ := he t (hsub htt) fun _ hx ↦ hvt (hsv hx)
-        obtain ⟨k, hk, hmk, hkt⟩ := hv.2.2 t htt hvt _ (omega_union hm hN)
+        obtain ⟨k, hk, hmk, hkt⟩ := hv.2.2 t htt hvt _ (union_mem_omega hm hN)
         have h₁ : m ∈ k := mem_of_subset_of_mem hm hk
           (fun _ hx ↦ ZFSet.mem_union.mpr (.inl hx)) hmk
         have h₂ : N ⊆ k := fun _ hx ↦ (isOrdinal_omega.mem hk).isTransitive _ hmk
@@ -95,7 +95,7 @@ theorem precision (hG : IsGeneric (laverPoset M) G) (hS : S ∈ G)
   have hm := apply_mem_codomain hff (hst.2.1 ht)
   obtain ⟨N, hN, he⟩ := ha _ ht hst' _ hm
   obtain ⟨b, hb, hr⟩ := exists_room hi hm
-  refine ⟨_, omega_union hb hN, fun k hk hkt hle ↦ ?_⟩
+  refine ⟨_, union_mem_omega hb hN, fun k hk hkt hle ↦ ?_⟩
   exact ⟨hr.mono fun _ h ↦ hle (ZFSet.mem_union.mpr (.inl h)),
     he k hk hkt fun _ h ↦ hle (ZFSet.mem_union.mpr (.inr h))⟩
 

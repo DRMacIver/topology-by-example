@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.OstaszewskiModels.Step
 import Mathlib.Data.Set.Finite.Lattice
 import TopologyByExample.Forcing.HechlerIteration.Preserve
+import TopologyByExample.Forcing.Iteration.FiniteSupport.SouslinTree
 import TopologyByExample.Forcing.Laver.Decision
 import TopologyByExample.Forcing.QSetIteration.Preserve
 import TopologyByExample.Forcing.SouslinExtension.Basic

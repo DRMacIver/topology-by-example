@@ -100,15 +100,15 @@ private theorem exists_club {Φ h : ZFSet.{u}} (hΦ : Φ ∈ M) (hΦf : IsFins (
       ∀ δ ∈ C, ∀ y ∈ Φ, y ⊆ δ → apply h y ∈ δ := by
   have hW := aleph1In_mem (M := M)
   obtain ⟨C, hC, hCc, h⟩ := exists_club_closed (M := M)
-    (R := fun γ β ↦ ∀ y ∈ Φ, y ⊆ γ → ∃ v ∈ β, ZFSet.pair y v ∈ h) (by tvdef) fun γ hγ ↦ by
+    (R := fun γ β ↦ ∀ y ∈ Φ, y ⊆ γ → ∃ v ∈ β, ZFSet.pair y v ∈ h) (by zfdef) fun γ hγ ↦ by
       have hγM := trans hW hγ
-      have hS : ZFSet.sep (fun y ↦ y ⊆ γ) Φ ∈ M := sep_mem_of_definable (by tvdef) hΦ
+      have hS : ZFSet.sep (fun y ↦ y ⊆ γ) Φ ∈ M := sep_mem_of_definable (by zfdef) hΦ
       obtain ⟨β, hβ, h⟩ := exists_countable_bound (R := fun y v ↦ ZFSet.pair y v ∈ h) hS
         (isCountableIn_of_subset hS (finSubsetsIn_mem hγM) (fun y hy ↦
           (isFins_finSubsetsIn hγM y).mpr
             ⟨(ZFSet.mem_sep.mp hy).2, ((hΦf y).mp (ZFSet.mem_sep.mp hy).1).2⟩)
           (hasInjectionIn_finSubsetsIn hγM omega_mem (isCardinalIn_alephNatIn 0)
-            (fun _ h ↦ h) (isCountableIn_of_mem_aleph1In hγ))) (by tvdef) fun y hy ↦ by
+            (fun _ h ↦ h) (isCountableIn_of_mem_aleph1In hγ))) (by zfdef) fun y hy ↦ by
               have hv := pair_apply_mem (isFunction_of_isFunc hhf)
                 ((dom_eq_of_isFunc hhf).symm ▸ (ZFSet.mem_sep.mp hy).1)
               exact ⟨_, (ZFSet.pair_mem_prod.mp (hhf.1 hv)).2, hv⟩

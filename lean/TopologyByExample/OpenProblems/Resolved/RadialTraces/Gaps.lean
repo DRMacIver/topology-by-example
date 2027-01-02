@@ -39,7 +39,7 @@ private def Growth (O B E : ZFSet.{u}) : Prop :=
 
 /-- At every stem all numbers outside the stem can be excluded. -/
 @[expose] def Limited (F O e Neg : ZFSet.{u}) : Prop :=
-  ∀ t ∈ FS.{u}, ∀ j ∈ ZFSet.omega.{u}, j ∉ ran t →
+  ∀ t ∈ natSeqs.{u}, ∀ j ∈ ZFSet.omega.{u}, j ∉ ran t →
     ∃ ξ ∈ O, ∃ φ ∈ F, ZFSet.pair ξ (ZFSet.pair t φ) ∈ e ∧ ZFSet.pair j ξ ∈ Neg
 
 variable {R e : ZFSet.{u}}
@@ -54,21 +54,21 @@ theorem exists_test_sets (h : IsCopy (blocks N O B) R O e) (hB : B ∈ N) (hO : 
     {ξ₀ : ZFSet.{u}} (hex : ∀ ξ, ZFSet.pair ξ ξ₀ ∈ R → ∀ m ∈ ZFSet.omega.{u},
       ∃ η, ZFSet.pair η ξ ∈ R ∧ ∃ j ∈ ZFSet.omega.{u}, m ∈ j ∧ ZFSet.pair j η ∈ Pos) :
     ∃ V ∈ N, ∃ W ∈ N,
-      (Limited (blocks N O B) O e Neg → ∀ t ∈ FS.{u},
+      (Limited (blocks N O B) O e Neg → ∀ t ∈ natSeqs.{u},
         (∀ j, ZFSet.pair t j ∈ V → j ∈ ran t) ∧
         (Often (fun j ↦ ZFSet.pair t j ∈ W) → ∃ i ∈ O, ∀ j ∈ ZFSet.omega.{u},
           ZFSet.pair t j ∈ W → j ∈ ran t ∨ ZFSet.pair i j ∈ B)) ∧
-      ∀ a : ZFSet.{u}, Hechler.Meets V FS a → Hechler.Meets W FS a →
+      ∀ a : ZFSet.{u}, Hechler.Meets V natSeqs a → Hechler.Meets W natSeqs a →
       ∀ ξ, ZFSet.pair ξ ξ₀ ∈ R → ∀ m ∈ ZFSet.omega.{u},
         ∃ j ∈ a, m ∈ j ∧ ZFSet.pair j ξ ∉ Neg := by
-  have hsel (V K : ZFSet.{u}) (_ : V ∈ N) (hK : K ∈ N) (hKs : K ⊆ ZFSet.prod FS ZFSet.omega)
-      (hgap : ∀ t ∈ FS.{u}, ∀ j ∈ ZFSet.omega.{u}, ∃ ψ ∈ blocks N O B, ∀ k ∈ ZFSet.omega.{u},
+  have hsel (V K : ZFSet.{u}) (_ : V ∈ N) (hK : K ∈ N) (hKs : K ⊆ ZFSet.prod natSeqs ZFSet.omega)
+      (hgap : ∀ t ∈ natSeqs.{u}, ∀ j ∈ ZFSet.omega.{u}, ∃ ψ ∈ blocks N O B, ∀ k ∈ ZFSet.omega.{u},
         Gap V t k j → ZFSet.pair t k ∈ ψ)
-      (hno : ∀ t ∈ FS.{u}, ∀ E ∈ powersetIn N (ZFSet.prod ZFSet.omega ZFSet.omega),
+      (hno : ∀ t ∈ natSeqs.{u}, ∀ E ∈ powersetIn N (ZFSet.prod ZFSet.omega ZFSet.omega),
         Growth O B E → ¬ Selects (blocks N O B) K V t E) : K ∈ blocks N O B := by
     refine mem_blocks.mpr ⟨hK, hKs, fun t ht i hi ho ↦ ?_⟩
     have hiN : i ∈ N := trans hO hi
-    have htN : t ∈ N := trans FS_mem ht
+    have htN : t ∈ N := trans natSeqs_mem ht
     have hs := selects_prod (N := N) (F := blocks N O B) (V := V)
       (D := ZFSet.sep (fun k ↦ ZFSet.pair i k ∈ B ∧ ZFSet.pair t k ∈ K) ZFSet.omega)
       (sep_mem_of_definable (by zfdef) omega_mem) ZFSet.sep_subset
@@ -81,7 +81,7 @@ theorem exists_test_sets (h : IsCopy (blocks N O B) R O e) (hB : B ∈ N) (hO : 
     (blocks_mem hO hB) (fun _ h _ h' ↦ union_blocks h h') hO he (by unfold Growth; zfdef) hsel
     hn hnm hpm hnp hRO hex
   refine ⟨V, hV, W, hW, fun hl t ht ↦ ?_, h⟩
-  have hv {t j : ZFSet.{u}} (ht : t ∈ FS.{u}) (hj : ZFSet.pair t j ∈ V) : j ∈ ran t := by
+  have hv {t j : ZFSet.{u}} (ht : t ∈ natSeqs.{u}) (hj : ZFSet.pair t j ∈ V) : j ∈ ran t := by
     obtain ⟨hjw, hj'⟩ := (hVo t ht j).mp hj
     by_contra hn
     obtain ⟨ξ, hξ, φ, hφ, hc, hneg⟩ := hl t ht j hjw hn

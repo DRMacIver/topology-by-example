@@ -84,13 +84,13 @@ private theorem uniform_stage : Uniform.{u} fun V _ ρ ↦ AtStage V ρ := by
 theorem exists_rule :
     ∃ Ψ, PureFormula.{u} Ψ ∧ ∀ (V : Set ZFSet.{u}) [TransitiveModel V]
       (R G α R₀ T D J : ZFSet.{u}), R ∈ V → G ∈ V → α ∈ V → R₀ ∈ V → T ∈ V → D ∈ V → J ∈ V →
-      (Ψ V (stageEnv R G (aleph1In V)
+      (Ψ V (env4 R G (aleph1In V)
         (ZFSet.pair α (ZFSet.pair (ZFSet.pair R₀ T) (ZFSet.pair D J)))) ↔
           Rule V R G α R₀ T D J) := by
   obtain ⟨φ, hφ⟩ := uniform_stage.{u}
   refine ⟨fun V ρ ↦ Realize V φ ρ, ⟨φ, fun _ _ _ _ ↦ Iff.rfl⟩, ?_⟩
   intro V _ R G α R₀ T D J hr hg ha h₀ ht hd hj
-  have hρ : ∀ i, stageEnv R G (aleph1In V)
+  have hρ : ∀ i, env4 R G (aleph1In V)
       (ZFSet.pair α (ZFSet.pair (ZFSet.pair R₀ T) (ZFSet.pair D J))) i ∈ V
     | 0 => hr
     | 1 => hg

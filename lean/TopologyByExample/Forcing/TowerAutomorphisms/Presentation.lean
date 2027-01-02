@@ -69,7 +69,7 @@ theorem Valid.followable (ok : D.Valid N) {c : ZFSet.{u}} (hc : c ∈ N.carrier)
   refine (Book.followable_order hp (fun V _ p β G _ ↦
     RelF V G (pairFst p) (pairFst (pairSnd p)) (pairFst (pairSnd (pairSnd p)))
       ZFSet.omega (I (pairSnd (pairSnd (pairSnd p))) β) β) ?_).congr fun B _ _ F _ β hβ ↦ ?_
-  · have h := FormulaMeta.pureFormula_toUniform relF_def.{u}
+  · have h := TreePoset.Uniform.of_pure relF_def.{u}
     unfold pairFst pairSnd
     uform_auto [h, hi]
   simp only [pairFst_pair, pairSnd_pair]

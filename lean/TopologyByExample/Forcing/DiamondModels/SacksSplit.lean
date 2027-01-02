@@ -179,7 +179,7 @@ theorem canSplit_sacks (hπ : π ∈ M.carrier) (hπa : ∀ a b c : ℕ,
       have hv (j : ℕ) : ∃ v ∈ zfNat 2, v ≠ x j := by
         rcases mem_zfNat_two_iff.mp (hx2 j) with h | h <;> rw [h]
         exacts [⟨_, zfNat_one_mem_two, empty_ne_zfNat_one.symm⟩,
-          ⟨_, empty_mem_zfNat_two, empty_ne_zfNat_one⟩]
+          ⟨_, zero_mem_two, empty_ne_zfNat_one⟩]
       choose v hv2 hvx using hv
       let h (j : ℕ) : ZFSet.{u} := if j = Nat.pair n l then v j else x j
       have hh (j : ℕ) : h j ∈ ZFSet.omega := by
@@ -269,7 +269,7 @@ theorem canSplit_sacks (hπ : π ∈ M.carrier) (hπa : ∀ a b c : ℕ,
     · exact (h6 (h7 ▸ h1 hkl)).elim
   · rfl
   · obtain ⟨v, hv, hvx, hvc⟩ := h2
-    rcases hturn le_rfl empty_mem_zfNat_two (h3 l hkl) with ⟨h6, h7⟩ | ⟨h6, h7⟩
+    rcases hturn le_rfl zero_mem_two (h3 l hkl) with ⟨h6, h7⟩ | ⟨h6, h7⟩
     · have h8 := (mem_zfNat_two_iff.mp (hx2 (Nat.pair n l))).resolve_left h7.symm
       exact (hvx ((hcu _ _ _ hvc h6).trans h8.symm)).elim
     · have h8 := (mem_zfNat_two_iff.mp hv).resolve_left (h7 ▸ hvx)

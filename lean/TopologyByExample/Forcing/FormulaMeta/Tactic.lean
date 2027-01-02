@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -30,6 +30,8 @@ and handle optional extra lemma lists `[h₁, h₂, ...]`:
 This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
 working under the direction of
 David R. MacIver.
+The use of the shared definability lemmas was added by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -40,36 +42,12 @@ namespace TopologyByExample.Forcing.FormulaMeta
 
 open TransitiveModel
 
-/-- Bounded existential quantifier over Kuratowski destructuring `ρ p = ZFSet.pair x y`. -/
-theorem d0_bex_eq_pair (p : ℕ) {P : (ℕ → ZFSet.{u}) → Prop} (hP : PureDelta0 P) :
-    PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
-      ∃ x y, ρ p = ZFSet.pair x y ∧ P (envCons y (envCons x ρ)) := by
-  have h := PureDelta0.bex p (PureDelta0.bex 0
-    (PureDelta0.bex (p + 2) (PureDelta0.bex 0
-      ((PureDelta0.isPair 2 0 (p + 4)).and
-        (hP.reindex fun | 0 => 0 | 1 => 2 | n + 2 => n + 4)))))
-  refine h.of_iff fun ρ ↦ ?_
-  have hcomp (u v x y : ZFSet.{u}) :
-      (envCons y (envCons v (envCons x (envCons u ρ))) ∘
-        fun | 0 => 0 | 1 => 2 | n + 2 => n + 4) = envCons y (envCons x ρ) :=
-    funext fun i ↦ by rcases i with _ | _ | i <;> rfl
-  constructor
-  · rintro ⟨u, -, x, -, v, -, y, -, heq, hp'⟩
-    exact ⟨x, y, heq, hcomp u v x y ▸ hp'⟩
-  · rintro ⟨x, y, hp, hp'⟩
-    exact ⟨{x}, hp ▸ ZFSet.mem_insert _ _, x, ZFSet.mem_singleton.mpr rfl,
-      {x, y}, by
-        change ({x, y} : ZFSet.{u}) ∈ ρ p
-        exact hp ▸ ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl),
-      y, ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl), hp,
-      hcomp {x} {x, y} x y ▸ hp'⟩
-
 /-- Bounded equality against a possibly nested `ZFSet.pair` term. -/
 theorem d0_eq_pair_nested (p : ℕ) {A B : (ℕ → ZFSet.{u}) → ZFSet.{u}}
     (hA : PureDelta0 fun ρ ↦ ρ 1 = A (fun i ↦ ρ (i + 2)))
     (hB : PureDelta0 fun ρ ↦ ρ 0 = B (fun i ↦ ρ (i + 2))) :
     PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ ρ p = ZFSet.pair (A ρ) (B ρ) :=
-  (d0_bex_eq_pair p (hA.and hB)).of_iff fun ρ ↦
+  (PureDelta0.bex_pair p (hA.and hB)).of_iff fun ρ ↦
     ⟨fun ⟨x, y, hp, hx, hy⟩ ↦ by
         simp only [envCons_zero, envCons_succ] at hx hy
         rw [hp, hx, hy],
@@ -638,7 +616,7 @@ private def tryQuant1 (headConst : Name) (bounded : Bool) (isForall : Bool)
     restoreState s
     return false
 
-/-- Try applying `d0_bex_eq_pair` on `∃ x y, ρ p = ZFSet.pair x y ∧ P` (or symmetric). -/
+/-- Try applying `PureDelta0.bex_pair` on `∃ x y, ρ p = ZFSet.pair x y ∧ P` (or symmetric). -/
 private def tryEqPairQuant (solveBody : TacticM Unit) : TacticM Bool := do
   let s ← saveState
   try
@@ -677,7 +655,7 @@ private def tryEqPairQuant (solveBody : TacticM Unit) : TacticM Bool := do
           let inner' ← abstractEnv inner oldρ oldρ #[y, x]
           let pBody ← mkLambdaFVars #[oldρ] inner'
           let hSub ← mkFreshExprMVar (mkApp (mkConst ``PureDelta0 uLevel) pBody)
-          let app := mkApp3 (mkConst ``d0_bex_eq_pair uLevel) idxExpr pBody hSub
+          let app := mkApp3 (mkConst ``PureDelta0.bex_pair uLevel) idxExpr pBody hSub
           return some (app, hSub.mvarId!)
     let some (app, subMv) := built | throwError "not eq-pair quant"
     let rest := (← getGoals).filter (· != g)
@@ -735,7 +713,7 @@ private def tryEqPairNested (solveSub : TacticM Unit) : TacticM Bool := do
     restoreState s
     return false
 
-/-- Try applying a 2-variable pair quantifier (`d0_ball_pair`, `PureDelta0.bex_pair_mem`,
+/-- Apply a pair quantifier (`PureDelta0.ball_pair_mem`, `PureDelta0.bex_pair_mem`,
 `PureFormula.ball_pair_mem`, `PureFormula.bex_pair_mem`) with full symbolic `Nat` index support
 (`y ↦ ρ 0, x ↦ ρ 1`). -/
 private def tryPairQuant (headConst : Name) (isForall : Bool) (hasT : Bool)
@@ -1058,7 +1036,7 @@ private partial def solveD0Idx (fuel : Nat) (extraIdx : CandidateIndex)
             recur
         | some ``Exists => firstOk [
             do unless ← tryEqPairQuant recur do
-                 throwError "not d0_bex_eq_pair",
+                 throwError "not PureDelta0.bex_pair",
             do unless ← tryPairQuant ``PureDelta0.bex_pair_mem false false recur do
                  throwError "not PureDelta0.bex_pair_mem",
             do evalTactic (← `(tactic| with_reducible refine PureDelta0.bex_pair_mem _ ?_)); recur,
@@ -1073,9 +1051,10 @@ private partial def solveD0Idx (fuel : Nat) (extraIdx : CandidateIndex)
               recur
           else if body.isForall then
             firstOk [
-              do unless ← tryPairQuant ``d0_ball_pair true false recur do
-                   throwError "not d0_ball_pair",
-              do evalTactic (← `(tactic| with_reducible refine d0_ball_pair _ ?_)); recur,
+              do unless ← tryPairQuant ``PureDelta0.ball_pair_mem true false recur do
+                   throwError "not PureDelta0.ball_pair_mem",
+              do evalTactic (← `(tactic| with_reducible refine PureDelta0.ball_pair_mem _ ?_))
+                 recur,
               do unless ← tryQuant1 ``PureDelta0.ball true true false recur do
                    throwError "not d0 ball",
               do evalTactic (← `(tactic| with_reducible refine PureDelta0.ball _ ?_)); recur

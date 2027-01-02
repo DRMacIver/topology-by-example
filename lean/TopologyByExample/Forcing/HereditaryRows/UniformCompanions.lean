@@ -59,7 +59,7 @@ theorem exists_companions_of_formula (M : CTM.{u}) (hGCH : GCHIn M.carrier)
   have hp : PureFormula fun V ρ ↦ Realize V φ ρ := ⟨φ, fun _ _ _ _ ↦ Iff.rfl⟩
   have spec {V : Set ZFSet.{u}} [TransitiveModel V] (hV : M.carrier ⊆ V) {R S : ZFSet.{u}}
       (hR : R ∈ V) (hS : S ∈ V) :
-      Realize V φ (Avoid.env R S (aleph1In M.carrier) c) ↔ Q V R S :=
+      Realize V φ (env4 R S (aleph1In M.carrier) c) ↔ Q V R S :=
     (hφ V _ fun
       | 0 => hR
       | 1 => hS

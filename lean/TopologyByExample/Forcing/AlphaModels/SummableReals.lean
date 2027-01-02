@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.AlphaModels.SummableStems
 public import TopologyByExample.Forcing.HechlerIteration.Cond
 public import TopologyByExample.Forcing.MillerModels.SparseHitting
 public import TopologyByExample.Forcing.PartitionTight.Strings
-import TopologyByExample.Forcing.FSRandom.Cichon
+import TopologyByExample.Forcing.Iteration.CaptureFamilies
 import TopologyByExample.Forcing.RandomGuess.Uniformity
 
 /-!

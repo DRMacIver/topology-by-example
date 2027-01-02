@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FSRandom.Exhaust
+public import TopologyByExample.Forcing.Iteration.FiniteSupport
 
 /-!
 # Stages of a finite-support iteration

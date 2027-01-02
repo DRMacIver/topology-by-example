@@ -2,7 +2,7 @@
 of Topology by Example WIP: Non-Hausdorff Topology and Domain Theory.
 
 Reads canonical data from content/, data/sources/index.yaml, and
-content/certificates/non-hausdorff-domain-theory/manifest.json.
+content/certificates/non-hausdorff-domain-theory/witnesses.json.
 """
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from topology_by_example.content import load_content, parse_expr
 from topology_by_example.monograph_bib import BibliographyError, cited_entries
+from topology_by_example.sparse_studies import build_manifest, load_witnesses_config
 from topology_by_example.yaml_load import safe_load_yaml
 
 STUDY_ID = "non-hausdorff-domain-theory"
@@ -256,7 +257,7 @@ def generate_meta(c, m: dict) -> str:
     n_t2_wit = sum(1 for r in w_bools if r[p2i["t2"]])
     n_excls = len(direct_exclusions(c, m))
     return "\n".join([
-        "% Auto-generated from monograph.yaml and manifest.json",
+        "% Auto-generated from monograph.yaml, the projected implications and the witnesses",
         f"\\newcommand{{\\MonographSeriesHeader}}{{{series} --- Work in Progress}}",
         f"\\newcommand{{\\MonographFullTitle}}{{{series} (WIP): {title}}}",
         f"\\newcommand{{\\MonographTitle}}{{{title}}}",
@@ -310,8 +311,8 @@ def generate_summary_tables(c, m) -> str:
         r"\toprule",
         r"Category & Profiles & Share of candidates \\",
         r"\midrule",
-        f"Candidate cover (after Lean-verified $\\ZFC$ exclusion theorems) & {n_cands:,} & 100.0\\% \\\\",
-        f"Realised in $\\ZFC$ (verified in Lean~4) & {n_zfc:,} & {100.0 * n_zfc / n_cands:.1f}\\% \\\\",
+        f"Allowed by the verified $\\ZFC$ implications & {n_cands:,} & 100.0\\% \\\\",
+        f"Realised by verified $\\ZFC$ constructions & {n_zfc:,} & {100.0 * n_zfc / n_cands:.1f}\\% \\\\",
         f"Remaining unresolved candidates & {n_unres:,} & {100.0 * n_unres / n_cands:.1f}\\% \\\\",
         r"\bottomrule",
         r"\end{tabular}",
@@ -479,52 +480,36 @@ def generate_operator_table() -> str:
     return "\n".join(lines)
 
 
-def generate_frontier_table(m) -> str:
-    props = m["properties"]
-    p2i = {p: i for i, p in enumerate(props)}
-    cands = [decode_pat(x) for x in m["candidate_patterns"]]
-    zfc_set = {w["pattern"] for w in m["witnesses"]}
-    unres = [decode_pat(x) for x in m["candidate_patterns"] if x not in zfc_set]
-
-    # Group unresolved candidates by structural regime
-    strata = Counter()
-    for r in unres:
-        if r[p2i["core-compact"]] and not r[p2i["locally-compact"]]:
-            key = r"Core-compact, non-locally compact ($\mathrm{Core} \land \neg \mathrm{LCmp}$)"
-        elif r[p2i["well-filtered"]] and not r[p2i["sober"]]:
-            key = r"Well-filtered, non-sober ($\mathrm{WF} \land \neg \mathrm{Sob}$)"
-        elif r[p2i["noetherian"]]:
-            key = r"Noetherian non-sober spaces ($\mathrm{Noeth} \land \neg \mathrm{Sob}$)"
-        elif r[p2i["scott"]] and not r[p2i["c-space"]] and r[p2i["locally-compact"]]:
-            key = r"Locally compact non-$C$-space Scott spaces ($\mathrm{Scott} \land \mathrm{LCmp} \land \neg C\text{-sp}$)"
-        elif r[p2i["scott"]] and not r[p2i["core-compact"]]:
-            key = r"Non-core-compact Scott spaces ($\mathrm{Scott} \land \neg \mathrm{Core}$)"
-        elif r[p2i["c-space"]] and not r[p2i["d-space"]]:
-            key = r"Non-$d$-space $C$-spaces ($C\text{-sp} \land \neg d\text{-sp}$)"
-        elif r[p2i["sober"]]:
-            key = r"Other sober non-stably-compact spaces ($\mathrm{Sob}$)"
-        elif r[p2i["d-space"]]:
-            key = r"Non-well-filtered $d$-spaces ($d\text{-sp} \land \neg \mathrm{WF}$)"
-        else:
-            key = r"General non-$d$-space $T_0$ spaces ($\neg d\text{-sp}$)"
-        strata[key] += 1
-
+def generate_scott_table(m) -> str:
+    """Group the locally compact Scott dcpos by the four properties in the final section."""
+    index = {prop: i for i, prop in enumerate(m["properties"])}
+    required = ("d-space", "scott", "locally-compact")
+    grouped = ("first-countable", "sober", "compact", "baire")
+    counts = Counter(
+        tuple(row[index[prop]] for prop in grouped)
+        for row in map(decode_pat, m["candidate_patterns"])
+        if all(row[index[prop]] for prop in required)
+    )
     lines = [
-        "% Auto-generated unresolved frontier strata table",
+        "% Auto-generated classification of locally compact Scott dcpos",
         r"\begin{table}[htbp]",
         r"\centering",
-        r"\caption{Priority-ordered disjoint partition of the remaining unresolved candidate profiles by mathematical regime. All size-$\le 2$ property combinations are resolved (0 unresolved pairs).}",
-        r"\label{tab:frontier-strata}",
-        r"\begin{tabular}{@{}lr@{}}",
+        r"\caption{Numbers of profiles of locally compact Scott dcpos. The four numerical columns distinguish compactness and the Baire property.}",
+        r"\label{tab:scott-profiles}",
+        r"\begin{tabular}{@{}llrrrr@{}}",
         r"\toprule",
-        r"Unresolved regime & Candidates \\",
+        r"First countable & Sober & Neither & Baire only & Compact only & Both \\",
         r"\midrule",
     ]
-    for k, v in strata.most_common():
-        lines.append(f"{k} & {v:,} \\\\")
+    for first in (False, True):
+        for sober in (False, True):
+            flags = ["Yes" if value else "No" for value in (first, sober)]
+            cells = [
+                str(counts[first, sober, compact, baire])
+                for compact in (False, True) for baire in (False, True)
+            ]
+            lines.append(" & ".join(flags + cells) + r" \\")
     lines += [
-        r"\midrule",
-        f"Total unresolved candidates & {len(unres):,} \\\\",
         r"\bottomrule",
         r"\end{tabular}",
         r"\end{table}",
@@ -712,8 +697,11 @@ def generate_bib(bib_entries: list[dict]) -> str:
 
 
 def build_all() -> dict[str, str]:
-    c = load_content()
-    m = c.slices[STUDY_ID].sparse.manifest
+    c = load_content(study_manifests=False)
+    # The book covers the original 23 properties, with their original witness recipes.
+    properties = [pid for _, group in PROP_GROUPS for pid in group]
+    config = load_witnesses_config(ROOT / "content" / "certificates" / STUDY_ID / "witnesses.json", properties)
+    m = build_manifest(c, properties, config, ambient=c.slices[STUDY_ID].ambient)
     space_names = {sid: sp.name for sid, sp in c.spaces.items()}
 
     outputs = {
@@ -721,7 +709,7 @@ def build_all() -> dict[str, str]:
         "summary_tables.tex": generate_summary_tables(c, m),
         "implication_diagram.tex": generate_implication_diagram(),
         "operator_table.tex": generate_operator_table(),
-        "frontier_table.tex": generate_frontier_table(m),
+        "frontier_table.tex": generate_scott_table(m),
         "appendix_zfc.tex": generate_zfc_appendix(c, m, space_names),
         "appendix_spaces.tex": generate_spaces_appendix(c, m, space_names),
         "appendix_theorems.tex": generate_theorems_appendix(c, m),

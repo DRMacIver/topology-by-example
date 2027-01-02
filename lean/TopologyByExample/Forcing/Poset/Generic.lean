@@ -15,6 +15,8 @@ Filters on a forcing poset and generic filters over a transitive model. By the R
 lemma every condition belongs to a generic filter if the model is countable.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+Codex (OpenAI's AI model) added `IsGeneric.exists_forall_below` under the direction of
+Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -115,6 +117,14 @@ theorem exists_decides (hG : IsGeneric poset G) {p : ZFSet.{u}} (hp : p ∈ G)
       exact ⟨r, hr, hrq, .inl h⟩
     · exact ⟨q, hq, .refl hq, .inr fun r hr hrq hQ ↦ h ⟨r, hr, hrq, hQ⟩⟩
   exact ⟨q, hq, hqp, h⟩
+
+/-- A definable property of every member of a generic filter holds below one member. -/
+theorem exists_forall_below (hG : IsGeneric poset G)
+    {Q : ZFSet.{u} → Prop} (hd : Definable1 M Q) (h : ∀ q ∈ G, Q q) :
+    ∃ r ∈ G, ∀ q ∈ poset.P, poset.Le q r → Q q := by
+  obtain ⟨r, hr, -, hr'⟩ := hG.exists_decides (Q := fun p ↦ ¬Q p) hG.one_mem hd.not
+  exact ⟨r, hr, fun q hq hqr ↦ Classical.byContradiction fun hn ↦
+    hr'.resolve_left (fun hn' ↦ hn' (h r hr)) q hq hqr hn⟩
 
 /-- A generic filter contains a condition with a definable property if every member of the filter
 has an extension with this property. -/

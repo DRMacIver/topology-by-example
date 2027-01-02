@@ -1015,7 +1015,7 @@ all the given meagre sets.
 
 #### Why the large-continuum Martin’s axiom model loses T
 
-In [Model 10](../../lean/TopologyByExample/Forcing/Examples/LargeMAModel.lean)
+In [Model 10](../../lean/TopologyByExample/Forcing/MartinAxiom/LargeContinuum.lean)
 one still has the six consequences W, C, R, K, O and M of
 $\mathrm{MA}(\aleph_1)$. This time the cube witnessing failure of T is
 $2^{\omega_2}$. The general [bounds for T](../../content/theorems/continuum-size-sequences-tower-splitting.md)
@@ -1031,7 +1031,7 @@ Put $\lambda=\aleph_{\omega+1}$. Over GCH, $\lambda=2^{\aleph_\omega}$,
 so $\lambda^{\aleph_2}=\lambda$. The finite-support ccc iteration of length
 $\lambda$ uses preorders on $\omega_1$. It has a dense set of size at most
 $\lambda$, using finite functions with ordinal values. The bookkeeping hits
-the [constant Cohen preorder](../../lean/TopologyByExample/Forcing/Examples/LargeMAModel.lean#L6467)
+the [constant Cohen preorder](../../lean/TopologyByExample/Forcing/MartinAxiom/LargeContinuum.lean#L224)
 at $\lambda$ many stages. Counting nice names for subsets of $\omega_2$
 gives $2^{\aleph_2}=\mathfrak c=\lambda$.
 

@@ -57,7 +57,6 @@ abbrev fullPrep (M : CTM.{u}) : ForcingPoset M.carrier :=
 
 /-- The combined preparation is countably closed. -/
 theorem symPrep_closed (hκ : κ ∈ V) : IsCountablyClosedIn V (symPrep V κ hκ) := by
-  rw [isCountablyClosedIn_iff_isSigmaClosed]
   intro f hf hfun hd
   have h1 : ∀ n, (prep hκ false).Le (fst (apply f (zfNat (n + 1)))) (fst (apply f (zfNat n))) := by
     intro n
@@ -124,8 +123,8 @@ theorem symPrep_closed (hκ : κ ∈ V) : IsCountablyClosedIn V (symPrep V κ h�
       (pair_mem_pairSep.mpr
         ⟨zfNat_mem_omega n, hq, _, mem_ran.mpr ⟨_, hv⟩, hv, by rw [he, snd_pair]⟩)
     rw [this, he, snd_pair]
-  have hc1 := (isCountablyClosedIn_iff_isSigmaClosed _).mp (prep_closed hκ false)
-  have hc2 := (isCountablyClosedIn_iff_isSigmaClosed _).mp (addOmega1Poset_isCountablyClosed hκ)
+  have hc1 := prep_closed hκ false
+  have hc2 := addOmega1Poset_isCountablyClosed hκ
   obtain ⟨lb1, hlb1, hb1⟩ := hc1 f₁ h1_mem h1_fn (fun n ↦ by rw [ha1, ha1]; exact h1 n)
   obtain ⟨lb2, hlb2, hb2⟩ := hc2 f₂ h2_mem h2_fn (fun n ↦ by rw [ha2, ha2]; exact h2 n)
   refine ⟨ZFSet.pair lb1 lb2, ZFSet.pair_mem_prod.mpr ⟨hlb1, hlb2⟩, fun n ↦ ?_⟩

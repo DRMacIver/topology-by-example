@@ -22,6 +22,8 @@ The measure of finite unions and intersections of trees, and of a decreasing seq
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
+The level formula and intersection bound were shared with the cylinder estimates by
+Codex (OpenAI's AI model) under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -50,7 +52,8 @@ theorem rndIsTree_inter {A B : ZFSet.{u}} (hA : rndIsTree A) (hB : rndIsTree B) 
      ⟨hA.2 s (ZFSet.mem_inter.mp hs).1 m hm hsub,
       hB.2 s (ZFSet.mem_inter.mp hs).2 m hm hsub⟩⟩
 
-private theorem rndDensity_union_add_inter (A B : ZFSet.{u}) (n : ℕ) :
+/-- Inclusion-exclusion for the proportions of nodes on one level. -/
+theorem rndDensity_union_add_inter (A B : ZFSet.{u}) (n : ℕ) :
     rndDensity (A ∪ B) n + rndDensity (A ∩ B) n = rndDensity A n + rndDensity B n := by
   unfold rndDensity
   rw [← add_div, ← add_div]
@@ -97,9 +100,16 @@ private theorem rndMeas_union_add_inter {A B : ZFSet.{u}} (hA : rndIsTree A) (hB
 theorem rndMeas_le_one (T : ZFSet.{u}) : rndMeas T ≤ 1 :=
   le_trans (rndMeas_le_density T 0) (rndDensity_le_one T 0)
 
-theorem rndMeas_inter_ge {A B : ZFSet.{u}} (hA : rndIsTree A) (hB : rndIsTree B) :
+/-- The intersection bound uses only level counts and holds even without prefix closure. -/
+theorem rndMeas_inter_ge_sub (A B : ZFSet.{u}) :
     rndMeas A + rndMeas B - 1 ≤ rndMeas (A ∩ B) := by
-  linarith [rndMeas_union_add_inter hA hB, rndMeas_le_one (A ∪ B)]
+  refine le_rndMeas_iff.mpr fun n ↦ ?_
+  linarith [rndDensity_union_add_inter A B n, rndMeas_le_density A n,
+    rndMeas_le_density B n, rndDensity_le_one (A ∪ B) n]
+
+theorem rndMeas_inter_ge {A B : ZFSet.{u}} (_hA : rndIsTree A) (_hB : rndIsTree B) :
+    rndMeas A + rndMeas B - 1 ≤ rndMeas (A ∩ B) :=
+  rndMeas_inter_ge_sub _ _
 
 theorem rndMeas_union_le_add {A B : ZFSet.{u}} (hA : rndIsTree A) (hB : rndIsTree B) :
     rndMeas (A ∪ B) ≤ rndMeas A + rndMeas B := by

@@ -38,6 +38,7 @@ uv run python -m topology_by_example.catalogue universe-profiles   # ... only th
 uv run python -m topology_by_example.study_replay       # compare SAT projections and replay recipes
 uv run tools/check_awards.py [--orphans]              # check awards, or list possible omissions
 uv run python -m topology_by_example.universes count | coverage | table | models | remaining | undecided | targets | unproved | definitions | implications | functions | check  # combinations of properties of ZFC universes
+(cd lean && lake env lean --run ../tools/forcing_search.lean --help)   # search the proved forcing constructions for a universe profile; build the Search modules first (notes/forcing/boolean/search.md)
 uv run tools/scoring.py check | leaderboard | diff | snapshot   # combinatorial bounds snapshots & row-resolution scoring
 tools/bounds_gain.py implication | values | sum-rule | rank | free   # exact gain of a proposed result on the bounds (Python 3.13 + pyganak; invocation in its docstring)
 uv run tools/check_solution_points.py --base origin/main        # verify awards, bonuses, and row awards against a base ref

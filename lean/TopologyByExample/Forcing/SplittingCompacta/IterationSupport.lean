@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.RandomEscape.Induction
 public import TopologyByExample.Forcing.RandomEscape.Order
 import TopologyByExample.Forcing.Cichon.FourModels
 import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.FSRandom.Coordinate
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Random.AvoidanceDense
 import TopologyByExample.Forcing.Random.AvoidanceMeasure

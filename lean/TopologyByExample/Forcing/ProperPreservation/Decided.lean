@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperPreservation.Model
 public import TopologyByExample.Forcing.SouslinFree.Countable.Meagre
+import TopologyByExample.Forcing.CantorSpace.Luzin
 import TopologyByExample.Forcing.HechlerIteration.Step
 
 /-!

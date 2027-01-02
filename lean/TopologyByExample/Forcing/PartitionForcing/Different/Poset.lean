@@ -1,13 +1,14 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
 public import TopologyByExample.Forcing.Model.Sections
 public import TopologyByExample.Forcing.PartitionForcing.Different.Fusion
 public import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
+public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.Proper.ClubWitness
@@ -25,6 +26,8 @@ hence proper, and that it preserves Souslin trees.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The use of the shared poset constructor was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -56,33 +59,11 @@ theorem wideP_mem : wideP V ∈ V :=
 
 /-- The members of the order relation. -/
 theorem pair_mem_wideLe : ZFSet.pair S T ∈ wideLe V ↔ IsWide V S ∧ IsWide V T ∧ S ⊆ T := by
-  constructor
-  · intro h
-    obtain ⟨_, h₁, _, h₂, he, h⟩ := ZFSet.mem_pairSep.mp h
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ⟨mem_wideP.mp h₁, mem_wideP.mp h₂, h⟩
-  · exact fun ⟨h₁, h₂, h⟩ ↦ ZFSet.mem_pairSep.mpr
-      ⟨_, mem_wideP.mpr h₁, _, mem_wideP.mpr h₂, rfl, h⟩
+  rw [wideLe, ForcingPoset.mem_relation, mem_wideP, mem_wideP]
 
 /-- The forcing with wide trees. -/
-def widePoset (V : Set ZFSet.{u}) [TransitiveModel V] : ForcingPoset V where
-  P := wideP V
-  le := wideLe V
-  one := full.{u}
-  P_mem := wideP_mem
-  le_mem := pairSep_mem (by zfdef) wideP_mem wideP_mem
-  one_mem := full_mem
-  one_mem_P := mem_wideP.mpr isWide_full
-  le_subset := by
-    intro z hz
-    obtain ⟨_, h₁, _, h₂, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨h₁, h₂⟩
-  le_refl := fun _ h ↦ pair_mem_wideLe.mpr ⟨mem_wideP.mp h, mem_wideP.mp h, fun _ h ↦ h⟩
-  le_trans := fun _ _ _ h k ↦ by
-    obtain ⟨hp, -, h₁⟩ := pair_mem_wideLe.mp h
-    obtain ⟨-, hr, h₂⟩ := pair_mem_wideLe.mp k
-    exact pair_mem_wideLe.mpr ⟨hp, hr, fun _ h ↦ h₂ (h₁ h)⟩
-  le_one := fun _ h ↦ pair_mem_wideLe.mpr ⟨mem_wideP.mp h, isWide_full, (mem_wideP.mp h).sub⟩
+def widePoset (V : Set ZFSet.{u}) [TransitiveModel V] : ForcingPoset V :=
+  .ofInclusion wideP_mem (mem_wideP.mpr isWide_full) fun _ h ↦ (mem_wideP.mp h).sub
 
 /-- The order of the forcing is inclusion between wide trees. -/
 theorem widePoset_le : (widePoset V).Le S T ↔ IsWide V S ∧ IsWide V T ∧ S ⊆ T := pair_mem_wideLe

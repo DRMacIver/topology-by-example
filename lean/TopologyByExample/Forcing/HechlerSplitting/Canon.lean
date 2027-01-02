@@ -34,28 +34,28 @@ variable {s t φ ψ : ZFSet.{u}}
 
 /-- The function `φ` has the value `k` at `u` and the value `∅` at all other sequences. -/
 @[expose] def IsDelta (u k φ : ZFSet.{u}) : Prop :=
-  ∀ v ∈ FS.{u}, ∀ a ∈ ZFSet.omega.{u}, ZFSet.pair v a ∈ φ ↔ (v = u ∧ a = k) ∨ (v ≠ u ∧ a = ∅)
+  ∀ v ∈ natSeqs.{u}, ∀ a ∈ ZFSet.omega.{u}, ZFSet.pair v a ∈ φ ↔ (v = u ∧ a = k) ∨ (v ≠ u ∧ a = ∅)
 
 /-- The triples of two finite sequences and a natural number. -/
-noncomputable abbrev Triples : ZFSet.{u} := ZFSet.prod (ZFSet.prod FS FS) ZFSet.omega
+noncomputable abbrev Triples : ZFSet.{u} := ZFSet.prod (ZFSet.prod natSeqs natSeqs) ZFSet.omega
 
 /-- In the copy given by `e`, the value of `C` at a triple `(t, u, k)` codes the condition with
 the stem `t` and the function with value `k` at `u` and `∅` elsewhere. -/
 @[expose] def Coded (N : Set ZFSet.{u}) [TransitiveModel N] (O C e : ZFSet.{u}) : Prop :=
-  ∀ t ∈ FS.{u}, ∀ u ∈ FS.{u}, ∀ k ∈ ZFSet.omega.{u}, ∀ n ∈ O,
-    ZFSet.pair (ZFSet.pair (ZFSet.pair t u) k) n ∈ C → ∀ φ ∈ funsIn N FS.{u} ZFSet.omega.{u},
+  ∀ t ∈ natSeqs.{u}, ∀ u ∈ natSeqs.{u}, ∀ k ∈ ZFSet.omega.{u}, ∀ n ∈ O,
+    ZFSet.pair (ZFSet.pair (ZFSet.pair t u) k) n ∈ C → ∀ φ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u},
       IsDelta u k φ → ZFSet.pair n (ZFSet.pair t φ) ∈ e
 
 /-- A function with a single prescribed value exists. -/
 theorem exists_isDelta {N : Set ZFSet.{u}} [TransitiveModel N] {u k : ZFSet.{u}}
-    (hu : u ∈ FS.{u}) (hk : k ∈ ZFSet.omega.{u}) :
-    ∃ φ ∈ funsIn N FS.{u} ZFSet.omega.{u}, IsDelta u k φ := by
+    (hu : u ∈ natSeqs.{u}) (hk : k ∈ ZFSet.omega.{u}) :
+    ∃ φ ∈ funsIn N natSeqs.{u} ZFSet.omega.{u}, IsDelta u k φ := by
   have hW : ZFSet.omega.{u} ∈ N := omega_mem
-  have hFS : FS.{u} ∈ N := FS_mem
+  have hFS : natSeqs.{u} ∈ N := natSeqs_mem
   have huN := TransitiveModel.trans hFS hu
   have hkN := TransitiveModel.trans hW hk
-  let φ := ZFSet.sep (fun z ↦ ∃ v ∈ FS.{u}, ∃ a ∈ ZFSet.omega.{u}, z = ZFSet.pair v a ∧
-    ((v = u ∧ a = k) ∨ (v ≠ u ∧ a = ∅))) (ZFSet.prod FS ZFSet.omega)
+  let φ := ZFSet.sep (fun z ↦ ∃ v ∈ natSeqs.{u}, ∃ a ∈ ZFSet.omega.{u}, z = ZFSet.pair v a ∧
+    ((v = u ∧ a = k) ∨ (v ≠ u ∧ a = ∅))) (ZFSet.prod natSeqs ZFSet.omega)
   have hφ : φ ∈ N := sep_mem_of_definable (by zfdef) (prod_mem hFS hW)
   have hd : IsDelta u k φ := by
     intro v hv a ha
@@ -75,10 +75,11 @@ theorem exists_isDelta {N : Set ZFSet.{u}} [TransitiveModel N] {u k : ZFSet.{u}}
 
 /-- The values of a function with one prescribed value. -/
 theorem IsDelta.apply {u k φ : ZFSet.{u}} (h : IsDelta u k φ) (hk : k ∈ ZFSet.omega.{u})
-    (hφ : ZFSet.IsFunc FS.{u} ZFSet.omega φ) {v : ZFSet.{u}} (hv : v ∈ FS.{u}) :
+    (hφ : ZFSet.IsFunc natSeqs.{u} ZFSet.omega φ) {v : ZFSet.{u}} (hv : v ∈ natSeqs.{u}) :
     (v = u → apply φ v = k) ∧ (v ≠ u → apply φ v = ∅) :=
-  ⟨fun e ↦ ((mem_iff_apply hφ hv).mp ((h v hv k hk).mpr (.inl ⟨e, rfl⟩))).symm,
-    fun e ↦ ((mem_iff_apply hφ hv).mp ((h v hv ∅ ZFSet.omega_zero).mpr (.inr ⟨e, rfl⟩))).symm⟩
+  ⟨fun e ↦ ((pair_mem_iff_eq_apply hφ hv).mp ((h v hv k hk).mpr (.inl ⟨e, rfl⟩))).symm,
+    fun e ↦ ((pair_mem_iff_eq_apply hφ hv).mp
+      ((h v hv ∅ ZFSet.omega_zero).mpr (.inr ⟨e, rfl⟩))).symm⟩
 
 private theorem delta0_triple (t u k n c : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
     ZFSet.pair (ZFSet.pair (ZFSet.pair (ρ t) (ρ u)) (ρ k)) (ρ n) ∈ ρ c) :=
@@ -132,18 +133,18 @@ private theorem pureFormula_raw' : PureFormula Raw'.{u} := by
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
 
 private theorem raw'_iff {R O C : ZFSet.{u}} (hC : C ∈ N) :
-    Raw' N (FSBook.env R O (ZFSet.pair FS C)) ↔ ∃ e ∈ N, IsCopy N R O e ∧ Coded N O C e := by
-  have hF {φ : ZFSet.{u}} := mem_funsIn (M := N) (f := φ) FS_mem omega_mem
-  have h1 : FSBook.env R O (ZFSet.pair FS C) 1 = O := rfl
-  have h2 : FSBook.env R O (ZFSet.pair FS C) 2 = ZFSet.pair FS C := rfl
-  have h0 : FSBook.env R O (ZFSet.pair FS C) 0 = R := rfl
+    Raw' N (FSBook.env R O (ZFSet.pair natSeqs C)) ↔ ∃ e ∈ N, IsCopy N R O e ∧ Coded N O C e := by
+  have hF {φ : ZFSet.{u}} := mem_funsIn (M := N) (f := φ) natSeqs_mem omega_mem
+  have h1 : FSBook.env R O (ZFSet.pair natSeqs C) 1 = O := rfl
+  have h2 : FSBook.env R O (ZFSet.pair natSeqs C) 2 = ZFSet.pair natSeqs C := rfl
+  have h0 : FSBook.env R O (ZFSet.pair natSeqs C) 0 = R := rfl
   unfold Raw'
   rw [h0, h1, h2]
   constructor
   · rintro ⟨_, -, rfl, F, -, c, -, hp, e, he, ⟨ha, hb, ⟨_, hz, φ, hφ, rfl, hφf, hφz, hφe⟩, hd⟩, hc⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
     refine ⟨e, he, ⟨fun ξ hξ ↦ ?_, fun s hs φ hφ ↦ hb s hs φ (hF.mp hφ).1 (hF.mp hφ).2,
-      ⟨φ, hF.mpr ⟨hφ, hφf⟩, fun u hu ↦ ((mem_iff_apply hφf hu).mp (hφz u hu)).symm, hφe⟩,
+      ⟨φ, hF.mpr ⟨hφ, hφf⟩, fun u hu ↦ ((pair_mem_iff_eq_apply hφf hu).mp (hφz u hu)).symm, hφe⟩,
       fun ξ hξ η hη s hs t ht φ hφ ψ hψ h h' ↦ ?_⟩, fun t ht u hu k hk n hn h φ hφ hd ↦
         hc t ht u hu k hk n hn h φ (hF.mp hφ).1 (hF.mp hφ).2 hd⟩
     · obtain ⟨s, hs, φ, hφ, hf, h⟩ := ha ξ hξ
@@ -151,10 +152,10 @@ private theorem raw'_iff {R O C : ZFSet.{u}} (hC : C ∈ N) :
     · rw [hF] at hφ hψ
       rw [hd ξ hξ η hη s hs t ht φ hφ.1 ψ hψ.1 hφ.2 hψ.2 h h', raw_le_iff hφ.2 hψ.2]
   · rintro ⟨e, he, ⟨ha, hb, ⟨φ, hφ, hz, hφe⟩, hd⟩, hc⟩
-    refine ⟨_, omega_mem, rfl, FS, FS_mem, C, hC, rfl, e, he, ⟨fun ξ hξ ↦ ?_,
+    refine ⟨_, omega_mem, rfl, natSeqs, natSeqs_mem, C, hC, rfl, e, he, ⟨fun ξ hξ ↦ ?_,
       fun s hs φ h h' ↦ hb s hs φ (hF.mpr ⟨h, h'⟩),
       ⟨∅, ZFSet.omega_zero, φ, (hF.mp hφ).1, rfl, (hF.mp hφ).2, fun u hu ↦
-        (mem_iff_apply (hF.mp hφ).2 hu).mpr (hz u hu).symm, hφe⟩,
+        (pair_mem_iff_eq_apply (hF.mp hφ).2 hu).mpr (hz u hu).symm, hφe⟩,
       fun ξ hξ η hη s hs t ht φ hφ ψ hψ hφf hψf h h' ↦ ?_⟩,
       fun t ht u hu k hk n hn h φ hφ hφf hd ↦ hc t ht u hu k hk n hn h φ (hF.mpr ⟨hφ, hφf⟩) hd⟩
     · obtain ⟨s, hs, φ, hφ, h⟩ := ha ξ hξ
@@ -215,7 +216,7 @@ private theorem exists_prescribed {A B P : ZFSet.{u}} {Q : ZFSet.{u} → ZFSet.{
   ZFSet.sep (fun z ↦ ∃ x ∈ Triples.{u}, ∃ m ∈ O, z = ZFSet.pair x (insert m m) ∧
     ZFSet.pair (ZFSet.pair ∅ x) m ∈ J) (ZFSet.prod Triples O)
 
-theorem triples_mem : Triples.{u} ∈ N := prod_mem (prod_mem FS_mem FS_mem) omega_mem
+theorem triples_mem : Triples.{u} ∈ N := prod_mem (prod_mem natSeqs_mem natSeqs_mem) omega_mem
 
 /-- The map of codes belongs to the model. -/
 theorem codeMap_mem {O J : ZFSet.{u}} (hO : O ∈ N) (hJ : J ∈ N) : codeMap O J ∈ N := by
@@ -254,17 +255,18 @@ theorem exists_code {x : ZFSet.{u}} (hx : x ∈ Triples) :
   exact ⟨_, hn, mem_codeMap.mpr ⟨hx, hn, m, hm1, rfl, hm⟩⟩
 
 private theorem exists_coded_map (hCH : CHIn N) (hJ : J ∈ N) {z : ZFSet.{u}}
-    (hz : z ∈ funsIn N FS.{u} ZFSet.omega.{u}) :
-    ∃ e ∈ N, ZFSet.IsFunc (aleph1In N) (ZFSet.prod FS (funsIn N FS ZFSet.omega)) e ∧
-      (∀ y ∈ ZFSet.prod FS (funsIn N FS ZFSet.omega), ∃ x ∈ aleph1In N, ZFSet.pair x y ∈ e) ∧
+    (hz : z ∈ funsIn N natSeqs.{u} ZFSet.omega.{u}) :
+    ∃ e ∈ N, ZFSet.IsFunc (aleph1In N) (ZFSet.prod natSeqs (funsIn N natSeqs ZFSet.omega)) e ∧
+      (∀ y ∈ ZFSet.prod natSeqs (funsIn N natSeqs ZFSet.omega),
+        ∃ x ∈ aleph1In N, ZFSet.pair x y ∈ e) ∧
       ZFSet.pair ∅ (ZFSet.pair ∅ z) ∈ e ∧ Coded N (aleph1In N) (codeMap (aleph1In N) J) e := by
   have hW : ZFSet.omega.{u} ∈ N := omega_mem
   have h1 : aleph1In N ∈ N := aleph1In_mem
-  have hFS : FS.{u} ∈ N := FS_mem
+  have hFS : natSeqs.{u} ∈ N := natSeqs_mem
   have hT := triples_mem (N := N)
-  obtain ⟨F, hFd⟩ : ∃ F, F = funsIn N FS.{u} ZFSet.omega.{u} := ⟨_, rfl⟩
+  obtain ⟨F, hFd⟩ : ∃ F, F = funsIn N natSeqs.{u} ZFSet.omega.{u} := ⟨_, rfl⟩
   have hFM : F ∈ N := hFd ▸ funsIn_mem hFS hW
-  have hF {φ : ZFSet.{u}} : φ ∈ F ↔ φ ∈ N ∧ ZFSet.IsFunc FS ZFSet.omega φ :=
+  have hF {φ : ZFSet.{u}} : φ ∈ F ↔ φ ∈ N ∧ ZFSet.IsFunc natSeqs ZFSet.omega φ :=
     hFd ▸ mem_funsIn (M := N) (f := φ) hFS hW
   have hFi : HasInjectionIn N F (aleph1In N) := by
     have hp := prod_mem hFS hW
@@ -276,9 +278,9 @@ private theorem exists_coded_map (hCH : CHIn N) (hJ : J ∈ N) {z : ZFSet.{u}}
       (hasInjectionIn_prod_map hFS hW hW hW isCountableIn_finSeqs_omega (hasInjectionIn_refl hW))
       (hasInjectionIn_card_prod_self hW (isCardinalIn_alephNatIn 0) fun _ h ↦ h)
   rw [← hFd] at hz ⊢
-  have hS : ZFSet.prod FS.{u} F ∈ N := prod_mem hFS hFM
-  have h0S : (∅ : ZFSet.{u}) ∈ FS.{u} := empty_mem_finSeqs_omega
-  obtain ⟨i, hi, hii⟩ : HasInjectionIn N (ZFSet.prod FS.{u} F) (aleph1In N) :=
+  have hS : ZFSet.prod natSeqs.{u} F ∈ N := prod_mem hFS hFM
+  have h0S : (∅ : ZFSet.{u}) ∈ natSeqs.{u} := empty_mem_finSeqs_omega
+  obtain ⟨i, hi, hii⟩ : HasInjectionIn N (ZFSet.prod natSeqs.{u} F) (aleph1In N) :=
     hasInjectionIn_trans hS (prod_mem h1 h1) h1 (hasInjectionIn_prod_map hFS hFM h1 h1
       (hasInjectionIn_trans hFS hW h1 isCountableIn_finSeqs_omega
         (hasInjectionIn_of_subset hW omega_subset_aleph1In)) hFi)
@@ -291,9 +293,10 @@ private theorem exists_coded_map (hCH : CHIn N) (hJ : J ∈ N) {z : ZFSet.{u}}
   have hx₀T : x₀ ∈ Triples := hx₀ ▸ ZFSet.pair_mem_prod.mpr
     ⟨ZFSet.pair_mem_prod.mpr ⟨h0S, h0S⟩, ZFSet.omega_zero⟩
   have hx₀N := TransitiveModel.trans hT hx₀T
-  let P := ZFSet.sep (fun p ↦ ∃ y ∈ ZFSet.prod FS.{u} F, ∃ m ∈ aleph1In N,
+  let P := ZFSet.sep (fun p ↦ ∃ y ∈ ZFSet.prod natSeqs.{u} F, ∃ m ∈ aleph1In N,
     p = ZFSet.pair y (insert m m) ∧ ∃ ζ ∈ aleph1In N, ZFSet.pair y ζ ∈ i ∧
-      ZFSet.pair (ZFSet.pair (insert ζ ζ) x₀) m ∈ J) (ZFSet.prod (ZFSet.prod FS F) (aleph1In N))
+      ZFSet.pair (ZFSet.pair (insert ζ ζ) x₀) m ∈ J)
+        (ZFSet.prod (ZFSet.prod natSeqs F) (aleph1In N))
   have hP : P ∈ N := sep_mem_of_definable (by zfdef) (prod_mem hS h1)
   have hPm {y x : ZFSet.{u}} (h : ZFSet.pair y x ∈ P) : ∃ m ∈ aleph1In N, x = insert m m ∧
       ∃ ζ ∈ aleph1In N, ZFSet.pair y ζ ∈ i ∧ ZFSet.pair (ZFSet.pair (insert ζ ζ) x₀) m ∈ J := by
@@ -314,7 +317,7 @@ private theorem exists_coded_map (hCH : CHIn N) (hJ : J ∈ N) {z : ZFSet.{u}}
   have hJu {a b m : ZFSet.{u}} (h : ZFSet.pair a m ∈ J) (h' : ZFSet.pair b m ∈ J) : a = b :=
     hJi.2 a (ZFSet.pair_mem_prod.mp (hJi.1.1 h)).1 b (ZFSet.pair_mem_prod.mp (hJi.1.1 h')).1 m
       (ZFSet.pair_mem_prod.mp (hJi.1.1 h)).2 h h'
-  let Q (x y : ZFSet.{u}) := ∃ t ∈ FS.{u}, ∃ u ∈ FS.{u}, ∃ k ∈ ZFSet.omega.{u}, ∃ φ ∈ F,
+  let Q (x y : ZFSet.{u}) := ∃ t ∈ natSeqs.{u}, ∃ u ∈ natSeqs.{u}, ∃ k ∈ ZFSet.omega.{u}, ∃ φ ∈ F,
     ZFSet.pair (ZFSet.pair (ZFSet.pair t u) k) x ∈ C ∧ IsDelta u k φ ∧ y = ZFSet.pair t φ
   have hQ : Definable2 N Q := by
     simp only [Q, IsDelta]
@@ -376,24 +379,25 @@ theorem exists_coded_copy (hCH : CHIn N) (hJ : J ∈ N) :
       Coded N (aleph1In N) (codeMap (aleph1In N) J) e := by
   have hW : ZFSet.omega.{u} ∈ N := omega_mem
   have h1 : aleph1In N ∈ N := aleph1In_mem
-  have hFS : FS.{u} ∈ N := FS_mem
-  let F := funsIn N FS.{u} ZFSet.omega.{u}
+  have hFS : natSeqs.{u} ∈ N := natSeqs_mem
+  let F := funsIn N natSeqs.{u} ZFSet.omega.{u}
   have hFM : F ∈ N := funsIn_mem hFS hW
   have hF {φ : ZFSet.{u}} := mem_funsIn (M := N) (f := φ) hFS hW
   obtain ⟨z, hz, hzd⟩ := exists_isDelta (N := N) empty_mem_finSeqs_omega ZFSet.omega_zero
-  have hz0 {u : ZFSet.{u}} (hu : u ∈ FS.{u}) : apply z u = ∅ := by
+  have hz0 {u : ZFSet.{u}} (hu : u ∈ natSeqs.{u}) : apply z u = ∅ := by
     have := hzd.apply ZFSet.omega_zero (hF.mp hz).2 hu
     by_cases h : u = ∅
     exacts [this.1 h, this.2 h]
   obtain ⟨e, he, hef, hes, he0, hec⟩ := exists_coded_map hJi hCH hJ hz
   let R := ZFSet.sep (fun p ↦ ∃ ξ ∈ aleph1In N, ∃ η ∈ aleph1In N, p = ZFSet.pair ξ η ∧
-    ∃ s ∈ FS.{u}, ∃ t ∈ FS.{u}, ∃ φ ∈ F, ∃ ψ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e ∧
+    ∃ s ∈ natSeqs.{u}, ∃ t ∈ natSeqs.{u}, ∃ φ ∈ F, ∃ ψ ∈ F, ZFSet.pair ξ (ZFSet.pair s φ) ∈ e ∧
       ZFSet.pair η (ZFSet.pair t ψ) ∈ e ∧ HLe s φ t ψ) (ZFSet.prod (aleph1In N) (aleph1In N))
   have hR : R ∈ N := by
     have hraw := PureDelta0.bex.{u} 1 (PureDelta0.bex 2 ((PureDelta0.isPair 1 0 2).and
       (PureDelta0.bex 4 (PureDelta0.bex 5 (PureDelta0.bex 7 (PureDelta0.bex 8
         ((pair_pair_mem 5 3 1 10).and ((pair_pair_mem 4 2 0 10).and (delta0_le 11 8 2 3 1 0)))))))))
-    refine sep_mem_of_definable ((hraw.toDefinable1 (M := N) [aleph1In N, FS, F, e, ZFSet.omega]
+    refine sep_mem_of_definable ((hraw.toDefinable1 (M := N)
+      [aleph1In N, natSeqs, F, e, ZFSet.omega]
       fun z hz ↦ ?_).of_iff fun p hp ↦ ?_) (prod_mem h1 h1)
     · simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
       rcases hz with rfl | rfl | rfl | rfl | rfl <;> assumption
@@ -442,7 +446,7 @@ theorem exists_coded_book (M : CTM.{u}) (hCH : CHIn M.carrier) {J : ZFSet.{u}}
                 (codeMap (aleph1In M.carrier) J) e := by
   have hC := codeMap_mem (aleph1In_mem (M := M.carrier)) hJ
   obtain ⟨book, hb, hbf, h⟩ := FSBook.exists_book M pureFormula_raw'
-      (p := ZFSet.pair FS (codeMap (aleph1In M.carrier) J)) (pair_mem FS_mem hC)
+      (p := ZFSet.pair natSeqs (codeMap (aleph1In M.carrier) J)) (pair_mem natSeqs_mem hC)
       fun book hb hbf α hα K hK ↦ by
     have hsub : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     have hccc := fsIter_hasCCC M hb hbf α (ZFSet.mem_insert_of_mem _ hα)

@@ -1,13 +1,13 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
 public import TopologyByExample.Forcing.LaverHitting.LimitFusion
 public import TopologyByExample.Forcing.PPoint.LimitCompare
-import TopologyByExample.Forcing.PPoint.LimitPairs
+import TopologyByExample.Forcing.Iteration.LabelledFusion.Sequence
 
 /-!
 # Labelled fusion at limits of countable support iterations
@@ -16,11 +16,13 @@ Let `N` be a countable elementary submodel and let `w` be a sequence of stages c
 Suppose that a requirement `J i` is given for each natural number `i`, and that in the generic
 extension at stage `w i` each condition of `N` satisfying `J i` and compatible with the generic
 filter has an extension of the same kind in `N` satisfying `J (i + 1)`. Then below any condition
-of `N` satisfying `J 0` there is an `N`-generic condition below which every `J i` holds densely
-for conditions of `N`.
+of `N` satisfying `J 0` there is a condition below which every `J i` holds densely for
+conditions of `N`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The application of the shared fusion theorem was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -264,49 +266,26 @@ theorem exists_fusion (H : Route S hβ θ N w) (hJ : Definable2 M.carrier J)
     (csIter_shelah_extension S H.proper (H.index 0)) θ H.model.mem H.model.regular H.model.large
     hpow N H.model.elem hK hKl _ (res_mem (H.index 0) hp) (H.model.restrict_mem hpn (H.info 0).1)
   obtain ⟨y, hy, hv, hrec, hfirst⟩ := start H ((hEJ 0 p).mpr ⟨hpn, hJp⟩) hp hpn hq₀
-  have hx := ((prefix_iff (S := S) (hβ := hβ) (H.index 0) (H.sub 0)).mp hg.1).1
-  obtain ⟨f, hf, hF, q, F, rfl, rfl, he, hs⟩ := partial_sequence (P S hβ).P_mem (pool_mem S hβ)
-    hx hy (R := Step S hβ E N w) (def_step S hβ hE H.model.elem.1 H.mem)
-  have hpool (i : ℕ) : F i ∈ Pool S hβ := by
-    have h := apply_mem_codomain hF (zfNat_mem_omega i)
-    rw [he] at h
-    exact (ZFSet.pair_mem_prod.mp h).2
-  have hv' (i : ℕ) : IsNGenericIn M.carrier (P S (H.index i)) N (q i) ∧
-      Valid (P S hβ) ∅ ∅ N ∅ (stage w i) (zfNat i) (q i) (F i) ∧
-      Recorded (P S hβ).P E (zfNat i) (F i) := by
-    induction i with
-    | zero => exact ⟨hg, hv, hrec⟩
-    | succ i ih =>
-      have h := unpack H i (hs i (exists_step H hEJ hJ hext i ih.1 (hpool i) ih.2.1 ih.2.2))
-      exact ⟨h.2.1, h.2.2.1, h.2.2.2.2⟩
-  have hstep (i : ℕ) := unpack H i
-    (hs i (exists_step H hEJ hJ hext i (hv' i).1 (hpool i) (hv' i).2.1 (hv' i).2.2))
-  have hC : N ∪ Pool S hβ ∈ M.carrier := union_mem H.model.elem.1 (pool_mem S hβ)
-  have hw : ZFSet.IsFunc ZFSet.omega ((N ∪ Pool S hβ) ∩ β) w := by
-    refine ⟨fun z hz ↦ ?_, H.func.2⟩
-    obtain ⟨a, ht, b, hb, rfl⟩ := ZFSet.mem_prod.mp (H.func.1 hz)
-    obtain ⟨hN, hb⟩ := ZFSet.mem_inter.mp hb
-    exact ZFSet.pair_mem_prod.mpr ⟨ht, ZFSet.mem_inter.mpr ⟨ZFSet.mem_union.mpr (.inl hN), hb⟩⟩
-  have hF' : ZFSet.IsFunc ZFSet.omega (ZFSet.prod (P S hβ).P (N ∪ Pool S hβ)) f := by
-    refine ⟨fun z hz ↦ ?_, hF.2⟩
-    obtain ⟨a, ht, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hF.1 hz)
-    obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp hb
-    exact ZFSet.pair_mem_prod.mpr ⟨ht, ZFSet.pair_mem_prod.mpr ⟨hx, ZFSet.mem_union.mpr (.inr hy)⟩⟩
-  obtain ⟨r, hr, hres, -⟩ := csIter_limit_union_of_seq S hβ hC hf hw H.inc hF' q F he
-    (fun i ↦ (hv' i).1.1) (fun i ↦ ZFSet.mem_union.mpr (.inr (hpool i))) (fun i ↦ (hstep i).1)
-  have L : Labelled H.sequence ∅ ∅ ∅ r q F := ⟨hr, hres, fun i ↦ M.model.trans (pool_mem S hβ)
-    (hpool i), fun i ↦ (hv' i).2.1, fun i ↦ (hstep i).2.2.2.1⟩
+  have W : RandomGuess.StageSequence S hβ θ N w := ⟨H.model, H.mem, H.func, H.inc, H.cof⟩
+  obtain ⟨r, q, F, L, rfl, rfl, hrecord, -⟩ :=
+    W.labelled_fusion (R := Step S hβ E N w)
+      (fun i _ ↦ Recorded (P S hβ).P E (zfNat i)) (fun _ _ ↦ True) hy hg hrec hv
+      (def_step S hβ hE H.model.elem.1 H.mem)
+      (fun i {_ _} hq hr hf hv ↦ exists_step H hEJ hJ hext i hq hf hv hr)
+      fun i {_ _ _ _} h ↦ by
+        obtain ⟨he, hq, hv, hp, hr⟩ := unpack H i h
+        exact ⟨he, hq, hr, hv, hp, trivial⟩
   have hwit (i : ℕ) (v) (hvr : (P S hβ).Le v r) : ∃ u, (P S hβ).Le u v ∧
       ∃ s ∈ N, (P S hβ).Le u s ∧ J (zfNat i) s := by
-    obtain ⟨a, ha, s, hs, has⟩ := (dense_iff (H.index i) (H.sub i) (hv' i).1.1).mp
-      (hv' i).2.1.dense _ (L.restrict_le hvr i)
+    obtain ⟨a, ha, s, hs, has⟩ := (dense_iff (H.index i) (H.sub i) (L.prefix_mem i)).mp
+      (L.valid i).dense _ (L.restrict_le hvr i)
     obtain ⟨_, _, hzv, hza⟩ := csIterConcat_props S (H.index i) hβ (H.sub i)
       ha.mem_left hvr.mem_left ha
-    obtain ⟨hsN, hJs⟩ := (hEJ i s).mp ((hv' i).2.2 a hza.mem_right s hs has)
+    obtain ⟨hsN, hJs⟩ := (hEJ i s).mp (hrecord i a hza.mem_right s hs has)
     exact ⟨_, hzv, s, hsN, L.below_choice i (hzv.trans hvr) ha.mem_left hza hs has, hJs⟩
   refine ⟨r, ?_, hwit⟩
-  exact L.below_choice 0 (.refl hr) (hv' 0).1.1
-    (by simpa [hres 0] using csIter_le_restrict_self S (H.index 0) hβ (H.sub 0) hr) hp
+  exact L.below_choice 0 (.refl L.mem) (L.prefix_mem 0)
+    (by simpa [L.res 0] using csIter_le_restrict_self S (H.index 0) hβ (H.sub 0) L.mem) hp
     (hfirst _ (.refl hq₀.mem_left))
 
 end TopologyByExample.Forcing.LabelFusion

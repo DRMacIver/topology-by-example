@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.JointProfiles.QSets
 public import TopologyByExample.Forcing.PartitionLocalization.Spec
 public import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.CreatureModel.Model
-import TopologyByExample.Forcing.FSRandom.Bounding
+import TopologyByExample.Forcing.Combinatorics.TowerOfCH
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 import TopologyByExample.Forcing.JointProfiles.OneBoundModels
 import TopologyByExample.Forcing.JointProfiles.SouslinFree

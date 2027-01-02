@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Cardinals.Countable
 public import TopologyByExample.Forcing.Cardinals.Injection
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyNodes
 public import TopologyByExample.Forcing.Definability.Operations
+public import TopologyByExample.Forcing.Model.ChoiceRecursion
 public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 import TopologyByExample.Forcing.CohenSymmetry.Sequence

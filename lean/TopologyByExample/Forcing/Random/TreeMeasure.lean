@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -15,6 +15,8 @@ public import TopologyByExample.Forcing.Sequence.BinaryAll
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Forcing.Cardinals.Injection
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # The measure of a binary tree
@@ -22,8 +24,10 @@ import Mathlib.Tactic.TypeStar
 The measure of a tree is the limit of the proportions of nodes on its levels. Removing the nodes
 without arbitrarily long extensions does not change it.
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Gemini (Google's AI model) under the direction of David R. MacIver.
+The comparison by injections is from the proof of property (K) by Gemini and Claude
+(Anthropic's AI model) under the direction of David R. MacIver. Codex (OpenAI's AI model)
+combined the results under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -123,6 +127,18 @@ theorem le_rndMeas_iff {T : ZFSet.{u}} {r : ℝ} :
     r ≤ rndMeas T ↔ ∀ n : ℕ, r ≤ rndDensity T n :=
   le_ciInf_iff ⟨0, fun _ ⟨m, hm⟩ => hm ▸ rndDensity_nonneg T m⟩
 
+/-- A tree `T` has measure at least `1 / (k + 1)` if and only if the `n`-th level of the full binary
+tree embeds in `k + 1` copies of the `n`-th level of `T`, for all `n`. -/
+theorem le_rndMeas_iff_hasInjectionIn {T : ZFSet.{u}} (hT : T ∈ M) (k : ℕ) :
+    (1 : ℝ) / ((k : ℝ) + 1) ≤ rndMeas T ↔ ∀ n ∈ ZFSet.omega.{u}, HasInjectionIn M (rndLevel n)
+      (ZFSet.prod (insert (zfNat k) (zfNat k)) (T ∩ rndLevel n)) := by
+  rw [le_rndMeas_iff, forall_mem_omega]
+  refine forall_congr' fun n ↦ ?_
+  rw [show insert (zfNat.{u} k) (zfNat k) = zfNat (k + 1) from rfl, rnd_level_inj_iff hT k n,
+    rndDensity, div_le_div_iff₀ (by positivity) (by positivity), ← Nat.cast_le (α := ℝ)]
+  push_cast
+  constructor <;> intro h <;> linarith
+
 theorem exists_rndDensity_lt {T : ZFSet.{u}} {r : ℝ} (hr : rndMeas T < r) :
     ∃ n : ℕ, rndDensity T n < r := by
   by_contra hAll; push Not at hAll
@@ -164,17 +180,8 @@ def rndPrune (A : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun s => ∀ N ∈ ZFSet.omega.{u}, ∃ t ∈ A, N ⊆ dom t ∧ s ⊆ t) A
 
 theorem rndPrune_mem {A : ZFSet.{u}} (hAM : A ∈ M) : rndPrune A ∈ M := by
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-      ∀ N ∈ ρ 1, ∃ t ∈ ρ 2, (∀ i ∈ N, i ∈ dom t) ∧ ρ 0 ⊆ t) :=
-    PureDelta0.ball 1 (PureDelta0.bex 3
-      ((PureDelta0.ball 1 (PureDelta0.mem_dom 0 1)).and (PureDelta0.subset 2 0)))
-  have hD1 := hRaw.toDefinable1 (M := M) [ZFSet.omega, A] (fun z hz => by
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hz
-    rcases hz with rfl | rfl <;> assumption)
-  exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun _ _ => by
-    simp only [envCons_zero, envCons_succ, envOfList,
-      List.getD_cons_zero, List.getD_cons_succ]; rfl) hAM
+  unfold rndPrune
+  exact TransitiveModel.sep_mem_of_definable (by zfdef) hAM
 
 private theorem rndPrune_isTree {A : ZFSet.{u}} (hA : rndIsTree A) : rndIsTree (rndPrune A) := by
   refine ⟨fun s hs => hA.1 (ZFSet.sep_subset hs), fun s hs m hmW hms => ?_⟩

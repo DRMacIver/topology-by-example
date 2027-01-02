@@ -142,7 +142,7 @@ theorem create (hG : IsGeneric P G) (hc : IsCopy (blocks N P.P B) P.le P.P e)
   let Γ := ZFSet.pairSep (fun j q ↦ ZFSet.pair q j ∈ Y ∧ Occurs F e q j) ZFSet.omega P.P
   have hm : Γ ∈ N := by
     have hY := hy.mem
-    have hS := FS_mem (N := N)
+    have hS := natSeqs_mem (V := N)
     exact pairSep_mem (by unfold Occurs; zfdef) omega_mem P.P_mem
   have eval (j) (hj : j ∈ ZFSet.omega.{u}) : j ∈ x ↔ ∃ q ∈ G, ZFSet.pair j q ∈ Γ := by
     constructor

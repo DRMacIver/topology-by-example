@@ -86,7 +86,7 @@ private theorem rows (h : CohenCopy M R e) (hb : b ∈ zfNat 2)
   obtain ⟨-, n, hn, hξ', hη'⟩ := ZFSet.mem_sep.mp hp'
   have h0 := ZFSet.mem_insert (∅ : ZFSet.{u}) ∅
   have h₁' := links_decisions hG h0 hξ (pair_mem_pairSep.mp h₁x).2.2 hi hn zfNat_one_mem_two hξ'
-  have h₂' := links_decisions hG h0 hη (pair_mem_pairSep.mp h₂x).2.2 hi hn zfNat_zero_mem_two hη'
+  have h₂' := links_decisions hG h0 hη (pair_mem_pairSep.mp h₂x).2.2 hi hn zero_mem_two hη'
   have he := (isFunction_of_isFunc (mem_cantorRealsIn.mp hx).2).2 n _ _ h₁' h₂'
   exact Nat.one_ne_zero (zfNat_injective he)
 
@@ -102,7 +102,7 @@ theorem exists_initial (M : CTM.{u}) :
     ∃ R e T T', CohenCopy M R e ∧ Start M R T ∧ Start M R T' ∧
       Links M e ∅ T ∧ Links M e (zfNat 1) T' := by
   obtain ⟨R, hr, hs, e, h⟩ := exists_cohenCopy M
-  exact ⟨R, e, _, _, h, h.start hr hs zfNat_zero_mem_two, h.start hr hs zfNat_one_mem_two,
+  exact ⟨R, e, _, _, h, h.start hr hs zero_mem_two, h.start hr hs zfNat_one_mem_two,
     links_decisions, links_decisions⟩
 
 assert_standard_axioms exists_initial

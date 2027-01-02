@@ -316,7 +316,7 @@ theorem controlledIn_extension (M : CTM.{u}) {κ lam U : ZFSet.{u}} (h : Setting
       (b := b) (fun i _ ↦ by
         by_cases hi : i ∈ a
         · simp only [b, hi, ite_true]
-          exact one_mem_two
+          exact zfNat_one_mem_two
         · simp only [b, hi, ite_false]
           exact zero_mem_two)
     refine hno q hq (hle.mpr ⟨hq, hG.subset hp₁, fun _ hz ↦ hgq (hgs' (by simp) hz)⟩)

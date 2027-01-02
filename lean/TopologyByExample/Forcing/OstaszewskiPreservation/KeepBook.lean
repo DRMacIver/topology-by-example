@@ -86,7 +86,7 @@ private def Task (N : Set ZFSet.{u}) (T R S W : ZFSet.{u}) : Prop :=
 
 private theorem exists_task_formula : ∃ Θ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop,
     PureFormula Θ ∧ ∀ (N : Set ZFSet.{u}) [TransitiveModel N], ∀ R S W T : ZFSet.{u}, ∅ ∈ W →
-      (Θ N (Avoid.env R S W (ZFSet.pair T ZFSet.omega)) ↔ Task N T R S W) := by
+      (Θ N (env4 R S W (ZFSet.pair T ZFSet.omega)) ↔ Task N T R S W) := by
   let A (N : Set ZFSet.{u}) (σ : ℕ → ZFSet.{u}) : Prop :=
     (∀ z ∈ σ 3, ∃ a ∈ σ 4, ∃ b ∈ σ 4, z = ZFSet.pair a b) ∧
     ((∀ ξ ∈ σ 4, ZFSet.pair ξ ξ ∈ σ 3) ∧
@@ -109,7 +109,7 @@ private theorem exists_task_formula : ∃ Θ : Set ZFSet.{u} → (ℕ → ZFSet.
   refine ⟨Θ, PureFormula.bex_pair 3 ((hA.and (PureDelta0.eq 2 3).toPureFormula).or (hA.not.and
     (PureDelta0.and (.ball 2 (.bex 5 (.bex 6 (.isPair 1 0 2)))) (.ball 4 (.ball 5
       (.pair_mem 1 0 4)))).toPureFormula)), fun N _ R S W T h0 ↦ ?_⟩
-  have hAi : A N (envCons ZFSet.omega (envCons T (Avoid.env R S W (ZFSet.pair T ZFSet.omega)))) ↔
+  have hAi : A N (envCons ZFSet.omega (envCons T (env4 R S W (ZFSet.pair T ZFSet.omega)))) ↔
       Allowed N T S W := by
     refine and_congr (forall₂_congr fun z _ ↦ ZFSet.mem_prod.symm)
       (and_congr (and_congr_right fun _ ↦

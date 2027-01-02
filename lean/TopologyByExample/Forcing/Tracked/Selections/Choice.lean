@@ -39,13 +39,6 @@ variable {M : CTM.{u}} {b β B R k z : ZFSet.{u}} (hB : B ∈ M.carrier) (hb : b
     pure := pure_form
     par_mem := fun _ ↦ hB }
 
-private theorem simple {N : CTM.{u}} (Q : ForcingPoset N.carrier) (h : ∀ p ∈ Q.P, p = ∅) :
-    IsCountablyClosedIn N.carrier Q ∧ IsPicIn N.carrier Q := by
-  refine ⟨fun f hf _ ↦ ⟨_, Q.one_mem_P, fun n hn ↦ ?_⟩, (trivial_stage h).2.1⟩
-  have ht := apply_mem_codomain ((mem_funsIn omega_mem Q.P_mem).mp hf).2 hn
-  rw [(h _ ht).trans (h _ Q.one_mem_P).symm]
-  exact .refl Q.one_mem_P
-
 theorem supplies_choice : Supplies (choice hB hb).orders.spec fun N Q ↦
     IsCountablyClosedIn N.carrier Q ∧ IsPicIn N.carrier Q := by
   refine FarRelationRows.supplies_of_form _ fun β hβ P _ G hG r hX hr ho h ↦ ?_
@@ -55,7 +48,7 @@ theorem supplies_choice : Supplies (choice hB hb).orders.spec fun N Q ↦
     have hp := subset_genericExtension P hG.one_mem hB
     obtain ⟨A, -⟩ := (first_iff hX hr ho).mp ((form_iff hr hv hp).mp h)
     exact ⟨A.closed, A.proper.1⟩
-  · exact simple _ (FarRelationRows.eq_empty_of_trivial h)
+  · exact trivial_preparation (FarRelationRows.eq_empty_of_trivial h)
 
 /-- The first choice for the iteration with a fixed family of basic open sets. -/
 @[expose] def rule : Schedule.PreparationRule M :=

@@ -198,10 +198,6 @@ theorem eq_of_dom (hf : IsFunction r) (hx : x ⊆ r) (hy : y ⊆ r) (hd : dom x 
   ZFSet.ext fun _ ↦ ⟨fun h ↦ subset_of_dom_subset hf hx hy (fun _ h ↦ hd ▸ h) h,
     fun h ↦ subset_of_dom_subset hf hy hx (fun _ h ↦ hd ▸ h) h⟩
 
-/-- Parts of a function are ordered by inclusion as their domains are. -/
-theorem subset_of_dom (hf : IsFunction r) (hx : x ⊆ r) (hy : y ⊆ r) (hd : dom x ⊆ dom y) :
-    x ⊆ y := subset_of_dom_subset hf hx hy hd
-
 /-- Every node has a predecessor at every lower height. -/
 theorem exists_restrict (hT : IsBinarySouslinTreeIn V T) (hx : x ∈ T) (hγ : γ ∈ aleph1In V)
     (hs : γ ⊆ dom x) : ∃ y ∈ T, dom y = γ ∧ y ⊆ x := by

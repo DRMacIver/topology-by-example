@@ -253,25 +253,6 @@ private theorem exists_dense {M : Set ZFSet.{u}} [TransitiveModel M] {F : ZFSet.
     Fintype.card_fin] at h2
   nlinarith
 
-/-- Two descriptions of the set of all sequences of length `n` in a tree. -/
-theorem cantorLevelSet_eq_rndLevelSet (T : ZFSet.{u}) (n : ℕ) :
-    cantorLevelSet T n = rndLevelSet T n := by
-  ext f
-  simp only [cantorLevelSet, rndLevelSet, Finset.mem_filter, Finset.mem_univ, true_and]
-  have h : rndOfFinBool.{u} f = ZFSet.sep (fun pr ↦ ∃ j : Fin n,
-      pr = ZFSet.pair (zfNat.{u} j.val) (if f j then zfNat.{u} 1 else ∅))
-      (ZFSet.prod (zfNat.{u} n) (zfNat.{u} 2)) := by
-    ext z
-    rw [ZFSet.mem_sep]
-    constructor
-    · intro hz
-      obtain ⟨a, -, b, -, rfl⟩ := ZFSet.mem_prod.mp ((rndOfFinBool_isFunc f).1 hz)
-      obtain ⟨j, rfl, rfl⟩ := (pair_mem_rndOfFinBool_iff f _ _).mp hz
-      exact ⟨(rndOfFinBool_isFunc f).1 hz, j, rfl⟩
-    · rintro ⟨-, j, rfl⟩
-      exact (pair_mem_rndOfFinBool_iff f _ _).mpr ⟨j, rfl, rfl⟩
-  rw [h]
-
 /-- Pruning a dense tree gives a pruned dense tree. -/
 private theorem prune_dense {T : ZFSet.{u}} (hT : rndIsTree T) {k : ℕ}
     (h : ∀ n, (k + 1) * 2 ^ n ≤ (k + 2) * (rndLevelSet T n).card) :

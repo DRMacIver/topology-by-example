@@ -1,12 +1,12 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamilyModels
-public import TopologyByExample.Forcing.QSetIteration.Ground
+public import TopologyByExample.Forcing.QSetIteration.Start
 
 /-!
 # Escaping sequences over a model of `𝔱 = 𝔠 = ℵ₂`
@@ -21,6 +21,8 @@ In all ccc extensions of `M` with `𝔠 = ℵ₂` there is a tower family with m
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The use of the shared forcing lemmas was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -73,22 +75,18 @@ theorem exists_ctm_tower_over_gch :
 /-- A model `N` which has the properties needed of the start of an iteration and which keeps the
 cardinals of a model of `𝔱 = 𝔠 = ℵ₂`. The data `d` describe an escaping sequence in `N` whose
 parameters are the subsets of `ω` in a model `K` of the continuum hypothesis. -/
-structure Base (K M N : CTM.{u}) (d : EscapeData.{u}) : Prop where
+structure Base (K M N : CTM.{u}) (d : EscapeData.{u}) : Prop extends
+    CohenExtension K N d where
   keeps : KeepsCardinals M N
   tower : TowerNumberEqContinuumIn M.carrier
   not_ch : ¬ CHIn M.carrier
-  subset : K.carrier ⊆ N.carrier
   ch : CHIn K.carrier
-  aleph1 : aleph1In N.carrier = aleph1In K.carrier
   pow : HasInjectionIn N.carrier (powersetIn N.carrier (aleph1In N.carrier)) (aleph2In N.carrier)
   tree : ExistsBinarySouslinTreeIn N.carrier
-  data : d.In N.carrier
-  index : d.W = aleph1In N.carrier
-  points : d.L = cantorRealsIn N.carrier
-  labels : d.Z = powersetIn K.carrier ZFSet.omega
-  finite : d.F = finSubsetsIn K.carrier ZFSet.omega
-  join : ∃ j ∈ N.carrier, IsJoin d j
-  escapes : d.Escapes N.carrier
+
+/-- The ground model containing the labels is contained in the starting model. -/
+theorem Base.subset {K M N : CTM.{u}} {d : EscapeData.{u}} (h : Base K M N d) :
+    K.carrier ⊆ N.carrier := h.sub
 
 /-- There is a suitable start of an iteration over a model of `𝔱 = 𝔠 = ℵ₂`. -/
 theorem exists_base : ∃ (K M N : CTM.{u}) (d : EscapeData.{u}), Base K M N d := by
@@ -98,8 +96,8 @@ theorem exists_base : ∃ (K M N : CTM.{u}) (d : EscapeData.{u}), Base K M N d :
   obtain ⟨j, hj, hJ⟩ := cohenData_exists_join hH
   obtain ⟨G, hG, -⟩ := exists_generic M (addOne M) (addOne M).one_mem_P
   have hccc : HasCCC M.carrier (addOne M) := cohenPoset_hasCCC aleph1In_mem
-  have hMN : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have h1N : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier := ccc_aleph1In_eq M _ hccc hG
+  have h := cohenExtension hG
+  have hMN := h.sub
   have hsmall : HasInjectionIn M.carrier (addOne M).P (aleph2In M.carrier) :=
     hasInjectionIn_trans (addOne M).P_mem aleph1In_mem aleph2In_mem
       (hasInjectionIn_cohenPoset_card aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In)
@@ -107,35 +105,35 @@ theorem exists_base : ∃ (K M N : CTM.{u}) (d : EscapeData.{u}), Base K M N d :
         (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In))
   have hZ := hKM (powersetIn_mem hω)
   have hF := hKM (finSubsetsIn_mem hω)
-  have hd := cohenData_in hG
+  have hd := h.data
   refine ⟨K, M, M.extend _ hG, { cohenData hG with
       Z := powersetIn K.carrier ZFSet.omega, F := finSubsetsIn K.carrier ZFSet.omega },
     { keeps := keepsCardinals_of_ccc M _ hccc hG
       tower := ht
       not_ch := hCH
-      subset := hKM.trans hMN
+      sub := hKM.trans hMN
       ch := gchIn_implies_chIn hGCH
-      aleph1 := h1N.trans h1
+      aleph1 := h.aleph1.trans h1
       pow := (ccc_aleph2_poset_pow1To2_of_pow1To2 M _ hccc hsmall hpow hG).2
       tree := ⟨T, hMN hT, cohenPoset_preserves_binarySouslinTree M aleph1In_mem hG hT hST⟩
       data := ⟨hd.W, hd.l, hd.L, hMN hZ, hMN hF, hd.func⟩
-      index := (cohenData_W hG).trans h1N.symm
-      points := cohenData_L hG
+      index := h.index
+      points := h.points
       labels := rfl
       finite := rfl
-      join := ⟨j, hMN (hKM hj), ?_, ?_⟩
-      escapes := (cohenData_escapes hG).restrict ?_ ?_ (hMN hF) }⟩
-  · have h := hJ.func
-    rwa [cohenData_Z] at h
-  · have h := hJ.refine
-    rwa [cohenData_F] at h
-  · rw [cohenData_Z]
+      escapes := h.escapes.restrict ?_ ?_ (hMN hF)
+      join := ⟨j, hMN (hKM hj), ?_, ?_⟩ }⟩
+  · rw [h.labels]
     exact fun y hy ↦ (mem_powersetIn omega_mem).mpr
       (((mem_powersetIn hω).mp hy).imp_left (hKM ·))
-  · rw [cohenData_F]
+  · rw [h.finite]
     intro O hO
     obtain ⟨h1, h2, n, f, hf, hfb⟩ := (mem_finSubsetsIn hω).mp hO
     exact (mem_finSubsetsIn omega_mem).mpr ⟨hKM h1, h2, n, f, hKM hf, hfb⟩
+  · have hfunc := hJ.func
+    rwa [cohenData_Z] at hfunc
+  · have href := hJ.refine
+    rwa [cohenData_F] at href
 
 end CompactnessFails
 

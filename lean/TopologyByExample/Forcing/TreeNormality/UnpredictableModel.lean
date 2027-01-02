@@ -5,11 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Ambient.Tree
 public import TopologyByExample.Forcing.CoherentNormality.Internal
 public import TopologyByExample.Forcing.Model.FunctionValues
+public import TopologyByExample.Forcing.Souslin.Poset
 import TopologyByExample.Forcing.CoherentNormality.Decide
 import TopologyByExample.Forcing.CoherentNormality.SeparationModel
-import TopologyByExample.Forcing.Definability.Choice
+public import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.TreePoset.Nodes
 
