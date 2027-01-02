@@ -95,12 +95,14 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   parses the clone and never executes anything from it. Refresh procedure:
   `data/sources/pi-base/README.md`.
 - [Verification](../verification.md) covers the catalogue, Mathlib crosswalk, awards and study inputs.
-- `lean_cache.py seed | build | status | prune | clean`: warm Lean builds across git worktrees.
-  `seed` clones the `lean/.lake` of the closest compatible checkout into a worktree without one;
-  `build` runs `lake build --wfail` through Lake's shared local artifact cache and publishes our
-  modules to it only when that build passed (`lean.md`, "Warm builds in a new worktree").
-  `lean_build_profile.py` (cold build and module profiles) and `prune_lean_cache.py` (CI's removal
-  of artifacts whose source is gone) are described in `lean.md`.
+- `lean_cache.py seed | build | status | prune | clean`: warm Lean builds across git worktrees or
+  from prebuilt GitHub Releases. `seed` clones the `lean/.lake` of the closest compatible checkout
+  into a worktree without one, or on Linux `x86_64` falls back to prebuilt subsystem tarballs
+  published by `.github/workflows/lean-release.yml` via `tools/lean_release.py` (`--for`,
+  `--subsystems`, `--from-release`); `build` runs `lake build --wfail` through Lake's shared local
+  artifact cache and publishes our modules to it only when that build passed (`lean.md`, "Warm
+  builds in a new worktree"). `lean_build_profile.py` (cold build and module profiles) and
+  `prune_lean_cache.py` (removal of artifacts whose source is gone) are described in `lean.md`.
 - `new_space.py <id> --name "…" [--pibase S…] [--book N] [--lean-type "…"] [--construction "op(a, b)"]`,
   then `new_space.py <id> --check` and `--promote`: prepare a new space in `staging/spaces/<id>/` (outside
   `content/`, so the shared check passes meanwhile), create any missing `Wip/` starter, check it
