@@ -47,7 +47,7 @@ private def parameterNames (n : Name) : MetaM (Array Ident) := do
         let used := out.map (·.getId)
         let id := if name.isAnonymous || name.isInternal || used.contains name ||
             #[`P, `S, `p, `background].contains name then
-          mkIdent (.mkSimple s!"param{out.size}") else mkIdent name
+          unused out s!"param{out.size}" else mkIdent name
         out := out.push id
     return out
 
@@ -63,7 +63,7 @@ private partial def specialize (P S p : Ident) (names : Array Ident) (r : Rule) 
     return ← specialize P S p names r e.appArg!
   if e.isAppOfArity ``ZFFormula.imp 2 then
     let t ← openView P S p r.names.reverse e.appFn!.appArg!
-    let h := mkIdent (.mkSimple s!"h{r.hypotheses.size}")
+    let h := unused names s!"h{r.hypotheses.size}"
     let args := r.args.push p |>.push (← `(ForcingOrder.refl $P $p)) |>.push h
     let r := { r with hypotheses := r.hypotheses.push h, types := r.types.push t, args }
     return ← specialize P S p names r e.appArg!

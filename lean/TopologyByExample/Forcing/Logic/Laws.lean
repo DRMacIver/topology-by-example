@@ -100,15 +100,15 @@ elab_rules : command
     theorem $closed : ZFFormula.IsSentence $code := rfl))
   let hints : TSyntaxArray ``Parser.Tactic.simpLemma ← (#[code] ++ defs ++ a.rules).mapM
     fun i => `(Parser.Tactic.simpLemma| $i:term)
+  let term ← `(@$id $m $args*)
+  let term ← if vars.isEmpty then pure term else `(fun $vars* => $term)
   elabCommand (← `(command|
     /-- First-order derivability with precisely the listed background. -/
     theorem $proof : Provable (AxiomSystem.named $assumptions).theory $code := by
       apply AxiomSystem.prove
       intro $m $hm ρ
-      simp only [Included.eval_formula, Ne, eval_imp, eval_iff, eval_or,
+      simpa only [Included.eval_formula, Ne, eval_imp, eval_iff, eval_or,
         eval_all, eval_ex, eval_mem, eval_eq, eval_not, eval_and, cons_zero, cons_succ,
-        $hints,*]
-      intro $vars*
-      exact @$id $m $args*))
+        $hints,*] using! $term))
 
 end TopologyByExample.Forcing.MembershipModel.Compiler

@@ -16,4 +16,5 @@ roots = ["TopologyByExample.Forcing.Logic"]
 globs = [
   "TopologyByExample.Forcing.Logic",
   "TopologyByExample.Forcing.Logic.DefinitionTests",
+  "TopologyByExample.Forcing.Logic.LawTests",
 ]

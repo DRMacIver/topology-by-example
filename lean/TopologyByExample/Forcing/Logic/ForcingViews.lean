@@ -47,14 +47,22 @@ private def View.slot (v : View) (e : Expr) : Build Ident := do
   let some x := v.slots[i]? | throwError "index {i} escapes the declared arguments"
   return x
 
+/-- Avoid capturing a free argument when an open formula introduces
+a condition, an existential witness or a universal variable. -/
+def unused (xs : Array Ident) (suggestion : String) : Ident := Id.run do
+  let mut s := suggestion
+  for _ in [:xs.size] do
+    if xs.any fun x => x.getId == .mkSimple s then s := s.push '_'
+  return mkIdent (.mkSimple s)
+
 private partial def read (v : View) (e : Expr) : Build Term := do
   let e := e.consumeMData.headBeta
   let args := e.getAppArgs
   let p := v.point
   let P := v.order
   let S := v.model
-  let q := mkIdent (.mkSimple s!"q{v.depth}")
-  let x := mkIdent (.mkSimple s!"y{v.depth}")
+  let q := unused v.slots s!"q{v.depth}"
+  let x := unused v.slots s!"y{v.depth}"
   let w := { v with depth := v.depth + 1, point := q }
   if e.isAppOfArity ``ZFFormula.mem 2 then
     return ← `(NameModel.mem $S $p $(← v.slot args[0]!) $(← v.slot args[1]!))
