@@ -20,7 +20,7 @@ references:
 Let $V$ be [van Mill's Boolean group](../van-mill-boolean-group/index.md) and $Z$ the
 [periodic Boolean group](../periodic-boolean-group/index.md). The space is the product $V\times Z$.
 
-The group $V$ is connected, and $Z$ is [zero-dimensional](../periodic-boolean-group/zero-dimensional.md) and
+The group $V$ is [connected](../van-mill-boolean-group/locally-connected.md), and $Z$ is [zero-dimensional](../periodic-boolean-group/zero-dimensional.md) and
 [Hausdorff](../periodic-boolean-group/t2.md). So the connected components of the product are the sets
 $V\times\{z\}$ with $z\in Z$.
 

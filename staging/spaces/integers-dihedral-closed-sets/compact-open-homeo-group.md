@@ -3,7 +3,7 @@ value: false
 status: lean
 lean: TopologyByExample.DihedralIntegers.not_compactOpenHomeoGroup
 ---
-Let $\tau_n$ be the translation $x\mapsto x+n$. We show that every nonempty finite intersection of subbasic sets of the compact-open
+Let $\tau_n$ be the translation $x\mapsto x+n$. We show that every nonempty open set of the compact-open
 topology contains $\tau_n$ for all $n$ outside a set that is nowhere dense in $\mathbb Z_2$, and we derive a contradiction
 from this.
 

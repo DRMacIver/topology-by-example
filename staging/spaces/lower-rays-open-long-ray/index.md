@@ -35,7 +35,7 @@ Its open sets form a chain, so the space is [hereditarily connected](hereditaril
 closed, and [bihomogeneous T₀ spaces are T₁](../../theorems/t0-bihomogeneous-implies-t1.md), so the space is not
 bihomogeneous.
 
-The points $r_0>r_1>\cdots$ form a countable dense set. The countable dense sets do not all look alike,
+The points $r_n=(0,2^{-(n+1)})$, $n\in\mathbb N$, form a countable dense set. The countable dense sets do not all look alike,
 since some have a greatest element and others do not, so the space is
 [not countable dense homogeneous](countable-dense-homogeneous.md). The
 [open long ray with its upper sets as open sets](../open-long-ray-upper/index.md) is homogeneous as well.

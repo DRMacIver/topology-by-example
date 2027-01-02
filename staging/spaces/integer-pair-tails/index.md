@@ -31,5 +31,5 @@ The space is [metrizable](metrizable.md) and [zero-dimensional](zero-dimensional
 [no group structure is compatible with its topology](admits-topological-group-structure.md).
 
 Two subsets of very different kinds are responsible for this: $P$ is a dense completely metrizable subspace, while the
-sequences with vanishing first coordinates form a countable closed subspace without isolated points. The same two
+sequences in $X$ with vanishing first coordinates form a countable closed subspace without isolated points. The same two
 sets show that the space is [not countable dense homogeneous](countable-dense-homogeneous.md).

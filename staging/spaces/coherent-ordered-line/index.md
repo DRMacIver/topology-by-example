@@ -35,8 +35,13 @@ ordered lexicographically: $a<b$ if $a(\xi)<b(\xi)$ for the least $\xi$ with $a(
 agrees with $a$ below $\delta$ and vanishes from $\delta$ on. By coherence, if $a$ has level at least $\delta$, then $a|\delta\in N_\delta$.
 
 Changing one value of a node at a place $\xi<\delta$ gives a node of the same level $\delta$. Changing the value of a node of level
-$\delta$ at $\delta$ gives a node of level $\delta+1$. So each $N_\delta$ is countable, and $N_\delta$ for $\delta>0$ and $B$ are densely ordered
-without end points.
+$\delta$ at $\delta$ gives a node of level $\delta+1$.
+
+*The orders.* Each $N_\delta$ is countable, since its members arise from one function by changing finitely many values, at places below $\delta$.
+The ordered sets $B$ and $N_\delta$ for $\delta>0$ have no end points, since the value of a node at $0$ can be increased and decreased. They are
+densely ordered. Indeed, let $a<b$ be nodes and $i$ the least place where they differ. One of them is a node of a level greater than $i$, since
+otherwise $a(i)=b(i)=0$. Changing its value at $i$ to a rational number strictly between $a(i)$ and $b(i)$ gives a node strictly between $a$ and
+$b$. If $a,b\in N_\delta$, then $i<\delta$, and the new node belongs to $N_\delta$.
 
 *The space.* A *cut* is a nonempty proper lower set $p\subseteq B$ without a greatest element. Let $X$ be the set of cuts, ordered by inclusion,
 with the order topology.
@@ -44,7 +49,9 @@ with the order topology.
 ## Description
 
 The space is [linearly orderable](linearly-orderable.md), [connected](connected.md) and
-[strongly locally homogeneous](strongly-locally-homogeneous.md), so it is homogeneous. It behaves in this respect like the real
+[strongly locally homogeneous](strongly-locally-homogeneous.md), so
+[it is homogeneous](../../theorems/open-orbits-connected-implies-homogeneous.md), as strongly locally homogeneous spaces
+[have open homeomorphism orbits](../../theorems/slh-implies-open-orbits.md). It behaves in this respect like the real
 line, but [no homeomorphism exchanges two points](bihomogeneous.md): all homeomorphisms are increasing. Since
 [strongly 2-homogeneous spaces are bihomogeneous](../../theorems/strongly-2-homogeneous-implies-bihomogeneous.md), the space is
 not strongly 2-homogeneous. There is [a homeomorphism without fixed points](homeomorphism-fixed-point-property.md).

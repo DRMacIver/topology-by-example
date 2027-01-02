@@ -33,8 +33,8 @@ Any two nonempty open sets meet, so the space is [hyperconnected](hyperconnected
 
 Transpositions of two points are homeomorphisms, which makes the space
 [strongly locally homogeneous](strongly-locally-homogeneous.md). Yet
-[every homeomorphism has a fixed point](homeomorphism-fixed-point-property.md), because a map without fixed points
-changes all points of a suitable finite colouring. There are [homeomorphisms of infinite
+[every homeomorphism has a fixed point](homeomorphism-fixed-point-property.md), because for a map without fixed points
+there is a colouring with finitely many colours in which every point and its image have different colours. There are [homeomorphisms of infinite
 order](torsion-homeomorphism-group.md), and [inversion of homeomorphisms is not continuous in the compact-open
 topology](compact-open-homeo-group.md). The [free ultrafilter topology](../free-ultrafilter-topology/index.md) is a countable
 space of the same kind.

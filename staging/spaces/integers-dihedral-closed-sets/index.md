@@ -34,7 +34,8 @@ L(Y)\text{ is finite},\quad L(Y)\subseteq\Gamma\quad\text{and}\quad\varphi(L(Y))
 $$
 
 *This is a topology.* We have $L(\varnothing)=\varnothing$ and $L(Y\cup Z)=L(Y)\cup L(Z)$, so the union of two closed sets is closed.
-If $Y$ is contained in $Z$, then $L(Y)\subseteq L(Z)$. So intersections of closed sets are closed.
+If $Y$ is the intersection of a nonempty family of closed sets $Y_i\ne\mathbb Z$, then $L(Y)\subseteq L(Y_i)$ for all $i$. So
+$L(Y)$ is a finite subset of $\Gamma$, and $\varphi(L(Y))$ is contained in every $Y_i$ and hence in $Y$. Thus intersections of closed sets are closed.
 
 Finite sets are closed, as $L(Y)=\varnothing$ for finite $Y$. More generally, let $D$ be the set of terms of a sequence of distinct
 integers that converges to $m\in\Gamma$. Then $L(E)\subseteq\{m\}$ for all $E\subseteq D$, and so $E\cup\{\varphi(m)\}$ is closed.
@@ -53,4 +54,5 @@ The space is T₁, [compact](compact.md) and [hyperconnected](hyperconnected.md)
 
 For compact Hausdorff spaces the compact-open topology makes the homeomorphism group
 [a topological group](../../theorems/compact-t2-implies-compact-open-homeo-group.md). Here
-[this fails](compact-open-homeo-group.md): the translations converge to every homeomorphism at the same time.
+[this fails](compact-open-homeo-group.md): every neighbourhood of any homeomorphism contains the translations $x\mapsto x+n$ for all
+$n$ outside a set that is nowhere dense in $\mathbb Z_2$.

@@ -45,20 +45,19 @@ $c_j(r_n)=l_j(r_n)$.
 *The topology.* For $y=(d,r)\in K$ let $\phi(y)\in\mathbb F^J$ be given by $\phi(y)_j=b_j(d)+c_j(r)$. The homomorphism $\phi$ is injective. Indeed,
 the $b_j$ span $D^*$, so $\phi(d,0)\ne0$ for $d\ne0$. If $r\ne0$, apply (B) to the constant sequence $(d,r)$ and $t_n=1$. The assumption of (B) holds,
 since a linear function can take any value at $r$. So some coordinate of $\phi(d,r)$ is $1$. Give $K$ the topology that makes $\phi$ an
-embedding into the product $\mathbb F^J$ of discrete spaces. Then $K$ is a Hausdorff topological group.
+embedding into the product $\mathbb F^J$ of discrete spaces. Then $K$ is a Hausdorff topological group. The subgroup $D\times\{0\}$ is dense
+in $K$: as finitely many of the $b_j$ are linearly independent, their values at some $d\in D$ can be prescribed.
 
 *The subgroup.* Let $u:D\to K$ be a function. Define $f_u:R\to R$ as follows. If $u(d)$ converges to a point of $K$ as $(d,0)$ tends to
-$(0,r)$, let $f_u(r)$ be the second component of the limit, and let $f_u(r)=0$ otherwise. There are $\kappa^{\mathfrak c}=\kappa$ functions $u$.
+$(0,r)$, let $f_u(r)$ be the second component of the limit, and let $f_u(r)=0$ otherwise. The limit is unique, since $D\times\{0\}$ is dense in
+the Hausdorff space $K$. There are $\kappa^{\mathfrak c}=\kappa$ functions $u$.
 The [diagonal construction](results/diagonal.md), applied to the functions $f_u$ and the sets of (A), gives a subgroup $H\ne R$ with the following
 properties.
 
 - (C) For every pattern $x:U\to\mathbb F$ there is $r\in H$ with $c_j(r)=x(j)$ for all $j\in U$.
 - (D) If $f_u(H)\subseteq H$, then there is $S\subseteq R$ with $|S|<\kappa$ such that for every $r\in R$ one of $f_u(r)$ and $f_u(r)+r$ belongs to $S$.
 
-The space is the subgroup $X=D\times H$ of $K$. Every element satisfies $x+x=0$.
-
-*Dense subsets.* The subgroup $D\times\{0\}$ is dense in $K$: as finitely many of the $b_j$ are linearly independent, their values at
-some $d\in D$ can be prescribed. The subgroup $\{0\}\times H$ is dense in $K$ by (C).
+The space is the subgroup $X=D\times H$ of $K$. Every element satisfies $x+x=0$. The subgroup $\{0\}\times H$ is also dense in $K$, by (C).
 
 ## Description
 
