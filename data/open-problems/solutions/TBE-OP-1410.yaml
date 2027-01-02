@@ -8,4 +8,4 @@ model: "GPT-6"
 lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.op1410"
 points: 60
 notes: >-
-  Specialize the proposed assertion to Baire space and apply the obstruction in TBE-OP-0618.
+  Specialize the proposed assertion to Baire space and apply the obstruction in TBE-OP-0618. Gruenhage and Tamano (2005), Theorem 2.1, established the positive σ-compact Polish case; Gruenhage’s Generalized Metrizable Spaces (2014), Section 7 after Theorem 7.3 (author manuscript p. 11), restates the general question. The Lean result does not contradict the earlier special case.
