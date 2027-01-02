@@ -64,8 +64,8 @@ equivalence to choice functions over `zfWithoutFoundation`. The theorem
 The default `AxiomSystem.zfc` uses choice functions.
 `AxiomSystem.zfc_equivalence` lets you replay proofs between this
 presentation and `legacyZFC`, the one used in TBE's `zfcTheory` certificates.
-The latter uses `.legacyOrdinalChoice`. Its sentence `zfcChoice` tests
-whether a set is a transitive set of transitive sets.
+The latter uses `.legacyOrdinalChoice`. Its sentence `zfcChoice` asks
+for a surjection onto each set from a transitive set of transitive sets.
 
 Here is a reason to track the presentation. `legacy_countermodel` gives
 a countable model satisfying every remaining sentence of `legacyZFC`
@@ -105,6 +105,8 @@ The rules generated for predicates with parameters include
 Given an ordinary first-order theorem over a model, `derive_law` records
 its named assumptions and proves first-order derivability by completeness.
 `derive_forcing_law` specializes the law to the current condition.
+Both commands use the original theorem name as input. Generated definitions
+use camel case, so `exists_hartogs` gives `existsHartogs.assumptions`.
 Here is a short example in the namespace of your choice.
 
 ```lean
@@ -156,6 +158,81 @@ enumeration in Lean has no such name. The forcing proof constructs a
 countable membership model via completeness. It does not produce an externally
 well-founded countable transitive model.
 
+## Applying a topology principle
+
+All fourteen principles have an application rule in the model and
+one at a forcing condition. Positive rules take the hypotheses of
+the original definition in order. The variants for Tr and Mp are
+called `onRelation` and `onSubsets`. F also takes a closed discrete
+subset and a verified Hartogs ordinal.
+
+```lean
+import TopologyByExample.Forcing.Logic
+
+open TopologyByExample.Forcing
+open MembershipModel MembershipModel.Topology
+
+example {P : ForcingOrder} {S : NameModel P} {p : P.Condition} {w X τ : S.Name}
+    (h : S.ForcesTheory p AxiomSystem.zf.theory) (ht : T.forcing S p)
+    (hw : Naturals.forcing S p w) (hs : IsTopology.forcing S p X τ)
+    (hc : Compact.forcing S p w X τ) (hh : Hausdorff.forcing S p X τ)
+    (hx : Small.forcing S p w X) : SeqCompact.forcing S p w X τ :=
+  ht.onSpace hw hs hc hh hx h.named
+
+example {P : ForcingOrder} {S : NameModel P} {p : P.Condition}
+    (h : S.ForcesTheory p AxiomSystem.zf.theory) (hn : S.Forces p T.formula.not) :
+    P.DenseBelow p fun q => ∃ w X τ,
+      Naturals.forcing S q w ∧ T.Counterexample.forcing S q w X τ :=
+  T.forcing.witness hn h.from_zf
+```
+
+`T.Counterexample` bundles the hypotheses and failure of the conclusion.
+With an existing name for ω, use `T.forcing.find hn hw`. This needs no
+axiom assumptions. Checking the result in the opposite direction with
+`bad.refute hw h.named` uses Extensionality. A forced negative answer
+rules out a positive answer at every strengthening. Simply failing to
+force a positive answer at the starting condition is insufficient.
+
+`h.named` selects assumptions that literally occur in a forced theory.
+`h.from_zf` also uses the proofs of inductive Infinity and functional
+Replacement from the ZF presentation used in TBE. A proof of F's failure
+can use `F.forcing.find` with a given Hartogs ordinal. Constructing that
+ordinal in `F.forcing.witness` uses Replacement.
+
+## Using several answers at once
+
+For a forced row `r`, `r.showRowAt hw h.canFind` supplies all the
+counterexamples at one strengthening, with the same name for ω. Here
+`h` forces `zfWithoutFoundation`. For the smaller six-axiom theory use
+`h.canFind_of_no_F (by decide)` when the list does not request a
+counterexample to F. One can also supply the exact assumptions for
+each entry in `NameModel.CanFind`.
+
+```lean
+import TopologyByExample.Forcing.Logic
+
+open TopologyByExample.Forcing
+open MembershipModel MembershipModel.Topology Internal
+
+example {P : ForcingOrder} {S : NameModel P} {p : P.Condition} {w : S.Name}
+    (h : S.ForcesTheory p AxiomSystem.zermeloWithoutFoundation.theory)
+    (hw : Naturals.forcing S p w)
+    (r : S.Forces p (Row.formula [.no .J, .no .Hp])) :
+    P.DenseBelow p fun q => ∃ X τ Y σ,
+      J.Counterexample.forcing S q w X τ ∧ Hp.Counterexample.forcing S q w Y σ := by
+  apply (r.showRowAt hw (h.canFind_of_no_F (by decide))).map
+  intro q _ seen
+  obtain ⟨X, τ, hx⟩ := seen.no .J
+  obtain ⟨Y, σ, hy⟩ := seen.no .Hp
+  exact ⟨X, τ, Y, σ, hx, hy⟩
+```
+
+`BinaryCohen.counterexamples` gives this conclusion in the symmetric
+Cohen model. The two spaces can differ. For a positive entry one can
+use `seen.yes .T` to recover the sentence at that same condition.
+In TBE, `Forcing.Internal.RowWitnesses` also provides `r.showRow` and
+`r.showRowAt` for the existing `IsNameDomain.Forces` interface.
+
 ## Where to start
 
 All paths below are module names under `TopologyByExample.Forcing.Logic`.
@@ -177,6 +254,7 @@ All paths below are module names under `TopologyByExample.Forcing.Logic`.
 | `CohenRow` | `BinaryCohen.row` forces the joint failure of J and Hp |
 | `ParameterTests`, `OperationTests` | using definable parameters and operations in a comprehension |
 | `Laws`, `ForcedLaws` | `derive_law` and `derive_forcing_law` |
+| `RuleTests`, `RowWitnesses` | apply positive rules and extract simultaneous counterexamples |
 | `ForcingPrinciples`, `Decisions` | forced questions and simultaneous decisions of their truth values |
 | `ForcedTheory`, `SymmetricZF` | closure assumptions for individual axioms, and `K.forces_zf` |
 | `CantorProfiles`, `CantorIndependence` | `CantorProfile.cases_model`, `AxiomSystem.independent_cantor_regularity` |

@@ -26,6 +26,8 @@ public import TopologyByExample.Forcing.Logic.CohenJ
 public import TopologyByExample.Forcing.Logic.CohenRow
 public import TopologyByExample.Forcing.Logic.ForcingOrdinals
 public import TopologyByExample.Forcing.Logic.LegacyCosts
+public import TopologyByExample.Forcing.Logic.MultipleChoiceEquivalent
+public import TopologyByExample.Forcing.Logic.CohenWitnesses
 
 /-!
 # The membership library
