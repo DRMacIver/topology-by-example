@@ -20,7 +20,8 @@ Every field carries the norm that is one at all nonzero elements. We use it for 
 two and three elements and for the rational numbers.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. Reorganised as a library module by Claude (Anthropic's AI model) working under the
+direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -107,6 +108,14 @@ theorem F₂.eq_one : ∀ t : F₂, t ≠ 0 → t = 1 := by
 theorem F₃.three_eq_zero : ((3 : ℕ) : F₃) = 0 := by
   change ((3 : ℕ) : ZMod 3) = 0
   decide
+
+/-- The field with two elements has positive characteristic. -/
+theorem F₂.exists_natCast_eq_zero : ∃ n : ℕ, 0 < n ∧ (n : F₂) = 0 :=
+  ⟨2, two_pos, F₂.two_eq_zero⟩
+
+/-- The field with three elements has positive characteristic. -/
+theorem F₃.exists_natCast_eq_zero : ∃ n : ℕ, 0 < n ∧ (n : F₃) = 0 :=
+  ⟨3, three_pos, F₃.three_eq_zero⟩
 
 theorem F₃.two_ne_zero : (2 : F₃) ≠ 0 := by
   change (2 : ZMod 3) ≠ 0

@@ -6,107 +6,102 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import TopologyByExample.Spaces.SharpGraphs.ZeroModels
-import TopologyByExample.Spaces.SharpGraphs.TrivialField
+import TopologyByExample.Spaces.SharpGraphs.AdditiveGraphs
 
 /-!
 # Uniquely homogeneous graphs of additive functions
 
-We construct uniquely homogeneous spaces whose homeomorphism group is a topological group in the
-compact-open topology. The spaces are graphs of additive functions defined on a dense subspace of a
-path connected vector space over a countable field, or on the union of such a subspace and one of
-its translates. A transfinite recursion makes the graph meet the graph of every continuous function
-on a Cantor set which is not excluded for algebraic reasons. The method goes back to J. van Mill,
-*A topological group having no homeomorphisms other than translations*, Trans. Amer. Math. Soc. 280
-(1983), 491–498.
-
-The field determines the orders of the homeomorphisms. If the graph is the union of a subspace and
-a translate, then the homeomorphism group is a generalised dihedral group. A target which is not
-first countable gives spaces which are not metrizable.
+The spaces `AdditiveGraph F D U r` realise six combinations of properties of the homeomorphism
+group.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. Reorganised as an adapter to the library by Claude (Anthropic's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
-
-open Set TopologicalSpace Cardinal
 
 namespace TopologyByExample.OpenProblems.Resolved.UniquelyHomogeneousGraphs
 
 open SharpGraphs HomeomorphismProfiles
 
-private theorem mk_punit_le : #PUnit.{1} ≤ 𝔠 := by
-  rw [mk_punit]
-  exact one_lt_aleph0.le.trans aleph0_le_continuum
+theorem op6182 : HomeomorphismProfile00000110011100101101100 :=
+  ⟨AdditiveGraph FQ ℕ PUnit true, inferInstance,
+    AdditiveGraph.uniquelyHomogeneous ℕ PUnit (.inl rfl),
+    AdditiveGraph.not_compactSpace FQ ℕ PUnit true,
+    inferInstance,
+    inferInstance,
+    AdditiveGraph.not_countableHomeo FQ ℕ PUnit true,
+    AdditiveGraph.not_abelian ℕ PUnit rfl two_ne_zero,
+    AdditiveGraph.not_torsion FQ ℕ PUnit true,
+    AdditiveGraph.compactOpen ℕ PUnit (.inl rfl),
+    cdh_of_not_separable (AdditiveGraph.not_separableSpace FQ ℕ PUnit true)⟩
 
-private theorem not_cdh {X : Type} [TopologicalSpace X] (h : UniquelyHomogeneousSpace X)
-    (hs : SeparableSpace X) (hu : Uncountable X) : ¬ CountableDenseHomogeneousSpace X :=
-  not_cdh_of_uniquelyHomogeneous h hu
+theorem op6195 : HomeomorphismProfile00001110011100001101100 :=
+  ⟨AdditiveGraph F₃ Unit PUnit true, inferInstance,
+    AdditiveGraph.uniquelyHomogeneous Unit PUnit (.inl rfl),
+    AdditiveGraph.not_compactSpace F₃ Unit PUnit true,
+    inferInstance,
+    inferInstance,
+    AdditiveGraph.not_countableHomeo F₃ Unit PUnit true,
+    AdditiveGraph.not_abelian Unit PUnit rfl F₃.two_ne_zero,
+    AdditiveGraph.torsion Unit PUnit (.inl rfl) F₃.exists_natCast_eq_zero,
+    AdditiveGraph.compactOpen Unit PUnit (.inl rfl),
+    not_cdh_of_uniquelyHomogeneous (AdditiveGraph.uniquelyHomogeneous Unit PUnit (.inl rfl))
+      inferInstance⟩
 
-theorem op6182 : HomeomorphismProfile00000110011100101101100 := by
-  obtain ⟨S⟩ := nonempty_zeroSkeleton FQ ℕ PUnit mk_punit_le
-  have hc := compatible_zero (F := FQ) (D := ℕ) (U := PUnit) fun _ ↦ True
-  have ha := anchored_true S
-  exact ⟨Sharp S fun _ ↦ True, inferInstance, uniquelyHomogeneous hc ha, not_compactSpace S _,
-    inferInstance, inferInstance, not_countableHomeo hc,
-    not_abelian hc (k := ()) trivial two_ne_zero, not_torsion hc,
-    compactOpen_of_polar_eq_zero hc ha fun _ _ ↦ rfl,
-    cdh_of_not_separable (not_separableSpace S _ not_separable_top)⟩
+theorem op6199 : HomeomorphismProfile00001110011100101101000 :=
+  ⟨AdditiveGraph F₃ ℕ (fineTarget F₃) true, inferInstance,
+    AdditiveGraph.uniquelyHomogeneous ℕ (fineTarget F₃) (.inl rfl),
+    AdditiveGraph.not_compactSpace F₃ ℕ (fineTarget F₃) true,
+    inferInstance,
+    AdditiveGraph.not_metrizableSpace F₃ ℕ (fineTarget F₃) true
+      (not_metrizableSpace_fineTarget F₃),
+    AdditiveGraph.not_countableHomeo F₃ ℕ (fineTarget F₃) true,
+    AdditiveGraph.not_abelian ℕ (fineTarget F₃) rfl F₃.two_ne_zero,
+    AdditiveGraph.torsion ℕ (fineTarget F₃) (.inl rfl) F₃.exists_natCast_eq_zero,
+    AdditiveGraph.compactOpen ℕ (fineTarget F₃) (.inl rfl),
+    cdh_of_not_separable (AdditiveGraph.not_separableSpace F₃ ℕ (fineTarget F₃) true)⟩
 
-theorem op6195 : HomeomorphismProfile00001110011100001101100 := by
-  obtain ⟨S⟩ := nonempty_zeroSkeleton F₃ Unit PUnit mk_punit_le
-  have hc := compatible_zero (F := F₃) (D := Unit) (U := PUnit) fun _ ↦ True
-  have ha := anchored_true S
-  have hu := uniquelyHomogeneous hc ha
-  exact ⟨Sharp S fun _ ↦ True, inferInstance, hu, not_compactSpace S _,
-    inferInstance, inferInstance, not_countableHomeo hc,
-    not_abelian hc (k := ()) trivial F₃.two_ne_zero, torsion hc ha three_pos F₃.three_eq_zero,
-    compactOpen_of_polar_eq_zero hc ha fun _ _ ↦ rfl,
-    not_cdh hu (separable_graph _) (uncountable_sharp S _)⟩
+theorem op6200 : HomeomorphismProfile00001110011100101101100 :=
+  ⟨AdditiveGraph F₃ ℕ PUnit true, inferInstance,
+    AdditiveGraph.uniquelyHomogeneous ℕ PUnit (.inl rfl),
+    AdditiveGraph.not_compactSpace F₃ ℕ PUnit true,
+    inferInstance,
+    inferInstance,
+    AdditiveGraph.not_countableHomeo F₃ ℕ PUnit true,
+    AdditiveGraph.not_abelian ℕ PUnit rfl F₃.two_ne_zero,
+    AdditiveGraph.torsion ℕ PUnit (.inl rfl) F₃.exists_natCast_eq_zero,
+    AdditiveGraph.compactOpen ℕ PUnit (.inl rfl),
+    cdh_of_not_separable (AdditiveGraph.not_separableSpace F₃ ℕ PUnit true)⟩
 
-theorem op6199 : HomeomorphismProfile00001110011100101101000 := by
-  obtain ⟨S⟩ := nonempty_zeroSkeleton F₃ ℕ (fineTarget F₃) mk_fineTarget_le
-  have hc := compatible_zero (F := F₃) (D := ℕ) (U := fineTarget F₃) fun _ ↦ True
-  have ha := anchored_true S
-  exact ⟨Sharp S fun _ ↦ True, inferInstance, uniquelyHomogeneous hc ha, not_compactSpace S _,
-    inferInstance, not_metrizable_fine S _, not_countableHomeo hc,
-    not_abelian hc (k := ()) trivial F₃.two_ne_zero, torsion hc ha three_pos F₃.three_eq_zero,
-    compactOpen_of_polar_eq_zero hc ha fun _ _ ↦ rfl,
-    cdh_of_not_separable (not_separableSpace S _ not_separable_top)⟩
+theorem op6244 : HomeomorphismProfile00011111011100111101000 :=
+  ⟨AdditiveGraph F₂ ℕ (fineTarget F₂) false, inferInstance,
+    AdditiveGraph.uniquelyHomogeneous ℕ (fineTarget F₂) (.inr F₂.eq_one),
+    AdditiveGraph.not_compactSpace F₂ ℕ (fineTarget F₂) false,
+    inferInstance,
+    AdditiveGraph.not_metrizableSpace F₂ ℕ (fineTarget F₂) false
+      (not_metrizableSpace_fineTarget F₂),
+    AdditiveGraph.not_countableHomeo F₂ ℕ (fineTarget F₂) false,
+    AdditiveGraph.abelian ℕ (fineTarget F₂) F₂.eq_one rfl,
+    AdditiveGraph.torsion ℕ (fineTarget F₂) (.inr F₂.eq_one) F₂.exists_natCast_eq_zero,
+    AdditiveGraph.bihomogeneous ℕ (fineTarget F₂) rfl F₂.two_eq_zero,
+    AdditiveGraph.compactOpen ℕ (fineTarget F₂) (.inr F₂.eq_one),
+    cdh_of_not_separable (AdditiveGraph.not_separableSpace F₂ ℕ (fineTarget F₂) false),
+    AdditiveGraph.admitsTopologicalGroup ℕ (fineTarget F₂) rfl⟩
 
-theorem op6200 : HomeomorphismProfile00001110011100101101100 := by
-  obtain ⟨S⟩ := nonempty_zeroSkeleton F₃ ℕ PUnit mk_punit_le
-  have hc := compatible_zero (F := F₃) (D := ℕ) (U := PUnit) fun _ ↦ True
-  have ha := anchored_true S
-  exact ⟨Sharp S fun _ ↦ True, inferInstance, uniquelyHomogeneous hc ha, not_compactSpace S _,
-    inferInstance, inferInstance, not_countableHomeo hc,
-    not_abelian hc (k := ()) trivial F₃.two_ne_zero, torsion hc ha three_pos F₃.three_eq_zero,
-    compactOpen_of_polar_eq_zero hc ha fun _ _ ↦ rfl,
-    cdh_of_not_separable (not_separableSpace S _ not_separable_top)⟩
-
-theorem op6244 : HomeomorphismProfile00011111011100111101000 := by
-  obtain ⟨S⟩ := nonempty_zeroSkeleton F₂ ℕ (fineTarget F₂) mk_fineTarget_le
-  have hc := compatible_zero (F := F₂) (D := ℕ) (U := fineTarget F₂) fun _ ↦ False
-  have ha := anchored_false S F₂.eq_one
-  have hr : ∀ _ : Unit, ¬ False := fun _ ↦ not_false
-  exact ⟨Sharp S fun _ ↦ False, inferInstance, uniquelyHomogeneous hc ha, not_compactSpace S _,
-    inferInstance, not_metrizable_fine S _, not_countableHomeo hc, abelian hc ha hr,
-    torsion hc ha two_pos F₂.two_eq_zero, bihomogeneous hc hr F₂.two_eq_zero,
-    compactOpen_of_polar_eq_zero hc ha fun _ _ ↦ rfl,
-    cdh_of_not_separable (not_separableSpace S _ not_separable_top),
-    admitsTopologicalGroup hr fun _ ↦ rfl⟩
-
-theorem op6245 : HomeomorphismProfile00011111011100111101100 := by
-  obtain ⟨S⟩ := nonempty_zeroSkeleton F₂ ℕ PUnit mk_punit_le
-  have hc := compatible_zero (F := F₂) (D := ℕ) (U := PUnit) fun _ ↦ False
-  have ha := anchored_false S F₂.eq_one
-  have hr : ∀ _ : Unit, ¬ False := fun _ ↦ not_false
-  exact ⟨Sharp S fun _ ↦ False, inferInstance, uniquelyHomogeneous hc ha, not_compactSpace S _,
-    inferInstance, inferInstance, not_countableHomeo hc, abelian hc ha hr,
-    torsion hc ha two_pos F₂.two_eq_zero, bihomogeneous hc hr F₂.two_eq_zero,
-    compactOpen_of_polar_eq_zero hc ha fun _ _ ↦ rfl,
-    cdh_of_not_separable (not_separableSpace S _ not_separable_top),
-    admitsTopologicalGroup hr fun _ ↦ rfl⟩
+theorem op6245 : HomeomorphismProfile00011111011100111101100 :=
+  ⟨AdditiveGraph F₂ ℕ PUnit false, inferInstance,
+    AdditiveGraph.uniquelyHomogeneous ℕ PUnit (.inr F₂.eq_one),
+    AdditiveGraph.not_compactSpace F₂ ℕ PUnit false,
+    inferInstance,
+    inferInstance,
+    AdditiveGraph.not_countableHomeo F₂ ℕ PUnit false,
+    AdditiveGraph.abelian ℕ PUnit F₂.eq_one rfl,
+    AdditiveGraph.torsion ℕ PUnit (.inr F₂.eq_one) F₂.exists_natCast_eq_zero,
+    AdditiveGraph.bihomogeneous ℕ PUnit rfl F₂.two_eq_zero,
+    AdditiveGraph.compactOpen ℕ PUnit (.inr F₂.eq_one),
+    cdh_of_not_separable (AdditiveGraph.not_separableSpace F₂ ℕ PUnit false),
+    AdditiveGraph.admitsTopologicalGroup ℕ PUnit rfl⟩
 
 end TopologyByExample.OpenProblems.Resolved.UniquelyHomogeneousGraphs
