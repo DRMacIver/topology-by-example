@@ -1,17 +1,17 @@
 ---
 name: 'Compact point closures in finite dimension with countable dimension'
-kind: general
-concerns:
-  properties: [finite-dimensional, countably-metacompact, countable-dimensional, compact]
+kind: implication
+hypotheses: [finite-dimensional, countably-metacompact, countable-dimensional]
+conclusion: compact-point-closures
 status: lean
-lean: TopologyByExample.TailDimension.compact_singleton_layers
+lean: TopologyByExample.CompactPointClosures.of_layers
 ---
 ## Statement
 
 Let $X$ be [countably metacompact](../properties/countably-metacompact.md)
 and [finite-dimensional](../properties/finite-dimensional.md).
 If $X$ has [countable dimension](../properties/countable-dimensional.md),
-then every singleton has compact closure.
+then $X$ has [compact point closures](../properties/compact-point-closures.md).
 
 ## Proof
 

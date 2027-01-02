@@ -20,4 +20,17 @@ $X$ through loops based at $x$.
 
 ## Motivation
 
-Each point of a semilocally simply connected space has a neighbourhood whose loops can all be contracted in the whole space. This is the hypothesis that, for connected and [locally path connected](locally-path-connected.md) spaces, decides whether there is a [simply connected](simply-connected.md) covering space. It holds in every space that is [weakly locally simply connected](../theorems/weakly-locally-simply-connected-implies-semilocally-simply-connected.md) or [$LC^1$](../theorems/lc-one-implies-semilocally-simply-connected.md). The [Hawaiian earring](../spaces/hawaiian-earring/index.md) fails it, because every neighbourhood of its common point contains loops that cannot be contracted.
+At $x$ the condition concerns only loops based at $x$. In a
+[locally path connected](locally-path-connected.md) space this already gives
+[local homotopy of parallel paths](../theorems/locally-path-connected-semilocal-path-homotopy.md).
+The [antipodal sequence space with a cocountable point](../spaces/antipodal-sequences-with-cocountable-point/semilocally-simply-connected.md)
+is semilocally simply connected but [fails the stronger condition](local-path-homotopy.md).
+
+For a nonempty connected locally path connected space, semilocal simple
+connectivity decides whether there is a [simply connected](simply-connected.md)
+covering space. It holds in every space that is
+[weakly locally simply connected](../theorems/weakly-locally-simply-connected-implies-semilocally-simply-connected.md)
+or [$LC^1$](../theorems/lc-one-implies-semilocally-simply-connected.md).
+The [Hawaiian earring](../spaces/hawaiian-earring/semilocally-simply-connected.md)
+fails it because every neighbourhood of the common point contains an
+essential loop based there.
