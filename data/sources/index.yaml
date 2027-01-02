@@ -4928,3 +4928,41 @@
   pages: 361–373
   url: https://people.math.sc.edu/nyikos/Dspaces.pdf
   notes: Author manuscript, Question 1 and Section 1 (Example 1.4, Theorem 1.9, Corollary 1.12) checked directly.
+
+- id: kubis-okunev-szeptycki-2006-lsigma
+  kind: reference
+  authors: [Wiesław Kubiś, Oleg Okunev, Paul J. Szeptycki]
+  title: On some classes of Lindelöf Σ-spaces
+  year: 2006
+  journal: Topology and its Applications
+  volume: 153
+  number: 14
+  pages: 2574–2590
+  doi: 10.1016/j.topol.2005.09.009
+  url: https://arxiv.org/abs/math/0511606
+  notes: Section 2 and Question 7.3 in the published text were checked directly.
+
+- id: okunev-hernandez-rendon-2010-lsigma
+  kind: reference
+  authors: [Oleg Okunev, Agustín Hernández Rendón]
+  title: 'On LΣ(n)-spaces: Gδ-points and tightness'
+  year: 2010
+  journal: Topology and its Applications
+  volume: 157
+  pages: 1491–1494
+  doi: 10.1016/j.topol.2009.06.020
+  url: https://doi.org/10.1016/j.topol.2009.06.020
+  notes: Corollary 7, Example 8 and Theorem 9, pp. 1493–1494, checked in the published text.
+
+- id: tkachuk-2013-cp-lsigma
+  kind: reference
+  authors: [V. V. Tkachuk]
+  title: Some criteria for C_p(X) to be an LΣ(≤ω)-space
+  year: 2013
+  journal: Rocky Mountain Journal of Mathematics
+  volume: 43
+  number: 1
+  pages: 373–384
+  doi: 10.1216/RMJ-2013-43-1-373
+  url: https://doi.org/10.1216/RMJ-2013-43-1-373
+  notes: Theorem 2.2 (p. 377), the stronger LΣ(<ω) hypothesis, checked directly.

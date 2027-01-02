@@ -18,7 +18,7 @@ and non-Hausdorff domain theory, drawn from:
 * *Open Problems in Topology II* (E. Pearl, ed., 2007): Ch. 1 (Bennett–Lutzer, GO-spaces and
   LOTS), Ch. 2 (Bonanzinga–Matveev, star-covering properties and property (a)), Ch. 4
   (Liu–Tanaka, `k`-networks, weak bases, and symmetrizable spaces), Ch. 5 (Ohta–Yamazaki,
-  `C`- and `C*`-embedding), Ch. 6 (Kubiś–Okunev–Szeptycki, `LΣ(κ)`-spaces), Ch. 7 (Pavlov,
+  `C`- and `C*`-embedding), Ch. 6 (Okunev, `LΣ(κ)`-spaces), Ch. 7 (Pavlov,
   resolvability), Ch. 13 (Eisworth, surviving D-space variants), Ch. 15 (Gruenhage,
   `M₃ = M₁` and stratifiable spaces), Ch. 63 (Galway Topology Colloquium, countable
   paracompactness, Dowker squares, and sharp bases), and Ch. 64 (Künzi, quasi-uniformities).

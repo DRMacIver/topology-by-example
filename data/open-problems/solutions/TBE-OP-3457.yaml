@@ -23,4 +23,8 @@ notes: 'Yes: if X is Tychonoff and C_p(X) is an LΣ(≤ n)-space for some n ∈ 
   of the identity that separates points. This argument was proposed by an AI model (OpenAI''s Codex, GPT-6.2
   Astra) and checked by the agents and by Lean. The question and the Okunev-Hernández Rendón paper were
   read directly. V. V. Tkachuk, "Some criteria for C_p(X) to be an LΣ(≤ω)-space", Rocky Mountain J. Math.
-  43 (2013) 373-384, is reported to answer this question as well; not read. Not claimed as new.'
+  43 (2013) 373-384, Theorem 2.2 (p. 377), proves the stronger conclusion for C_p(X) in LΣ(<ω),
+  allowing finite fibres without a uniform bound. Its published text was checked directly in the
+  January 2027 reference audit: https://doi.org/10.1216/RMJ-2013-43-1-373. The existing Lean result
+  concerns the uniform finite bound, not that stronger theorem. Corollary 7 of the 2010 paper: https://doi.org/10.1016/j.topol.2009.06.020.
+  Not claimed as new.'

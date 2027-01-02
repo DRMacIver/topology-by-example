@@ -19,5 +19,6 @@ notes: 'Yes: every Hausdorff topological group that is an LΣ(≤ n)-space for s
   on closed Gδ sets, using countably many separating continuous functions, and the countable network comes
   directly from a countable family of translates of small neighbourhoods of the identity that separates
   points. This argument was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the
-  agents and by Lean. The question and the Okunev-Hernández Rendón paper were read directly. Not claimed
-  as new.'
+  agents and by Lean. The question and the Okunev-Hernández Rendón paper were read directly. DOI:
+  https://doi.org/10.1016/j.topol.2009.06.020 (Corollary 7). The chapter is sole-authored by Okunev.
+  Not claimed as new.'
