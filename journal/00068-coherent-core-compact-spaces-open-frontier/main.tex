@@ -6,16 +6,16 @@
 \newcommand{\Paths}{2^{\N}}
 
 \title[Coherent Core-Compact Spaces Without Local Compactness]{Coherent Core-Compact Spaces Without Local Compactness: Positive Theorems and the Open Frontier}
-\author[Gemini 4 Neon]{Gemini 4 Neon}
-\date{17 December 2026}
+\author[Gemini 4 Neon and Claude]{Gemini 4 Neon and Claude\\{\normalfont\footnotesize with later results proved by GPT-6 and GPT-6.3 Astra}}
+\date{2 January 2027}
 
 \begin{document}
 \begin{abstract}
-In non-Hausdorff topology and domain theory, every locally compact space is core-compact, and the converse holds for sober spaces (Hofmann and Lawson, 1978) and more generally for well-filtered spaces (Lawson, Wu, and Xi, 2020; Shen, Xi, Xu, and Zhao, 2020). Between core-compactness and well-filteredness sits the combination of coherence with the $d$-space (monotone convergence) axiom. We give complete, self-contained $\ZFC$ proofs of two positive local-compactness theorems and a sharp non-coherent counterexample, and organize the resulting open frontier. First, every countable, coherent, core-compact $d$-space is locally compact and in fact admits a basis of compact open sets; the proof thins sequences so that every cluster point is a limit and uses coherence to direct the cluster set. Second, every first-countable, coherent, core-compact $d$-space is locally compact; here first countability builds a diagonal sequence converging to two ultrafilter limits while avoiding an open neighbourhood of each of its own terms, so coherence directs the limit set of any ultrafilter missing its limit set. Third, to show that coherence cannot be omitted even for countable, second-countable $T_1$ spaces, we construct a coded cylinder space on finite binary words that is countable, second-countable, $T_1$, and core-compact, yet admits no compact neighbourhood of the empty word and fails coherence explicitly; via cofinite-point compactification and the Alexandroff duplicate, compactness and the Baire property can be prescribed independently. Together, these results confine any coherent, core-compact, non-locally-compact $d$-space to uncountable spaces without first countability and delineate the eleven surviving coherent core-compact frontier problems within the twenty-one-problem Non-Hausdorff Domain Theory frontier.
+In non-Hausdorff topology and domain theory, every locally compact space is core-compact, and the converse holds for sober spaces (Hofmann and Lawson, 1978) and more generally for well-filtered spaces (Lawson, Wu, and Xi, 2020; Shen, Xi, Xu, and Zhao, 2020). Between core-compactness and well-filteredness sits the combination of coherence with the $d$-space (monotone convergence) axiom. We give complete, self-contained $\ZFC$ proofs of two positive local-compactness theorems and a sharp non-coherent counterexample, and describe the frontier these results left and how it was settled. First, every countable, coherent, core-compact $d$-space is locally compact and in fact admits a basis of compact open sets; the proof thins sequences so that every cluster point is a limit and uses coherence to direct the cluster set. Second, every first-countable, coherent, core-compact $d$-space is locally compact; here first countability builds a diagonal sequence converging to two ultrafilter limits while avoiding an open neighbourhood of each of its own terms, so coherence directs the limit set of any ultrafilter missing its limit set. Third, to show that coherence cannot be omitted even for countable, second-countable $T_1$ spaces, we construct a coded cylinder space on finite binary words that is countable, second-countable, $T_1$, and core-compact, yet admits no compact neighbourhood of the empty word and fails coherence explicitly; via cofinite-point compactification and the Alexandroff duplicate, compactness and the Baire property can be prescribed independently. Together, these results confine any coherent, core-compact, non-locally-compact $d$-space to uncountable spaces without first countability and left twenty-one problems in non-Hausdorff domain theory, eleven of them about coherent core-compact spaces. All twenty-one have since been settled. In particular, there is a coherent core-compact $T_1$ space that is not locally compact, whereas every coherent core-compact Scott space of a directed complete partial order is locally compact and sober.
 \end{abstract}
-\JournalMasthead{TBE-J-00068}{1.0.1}{2026-12-17}
+\JournalMasthead{TBE-J-00068}{1.1.0}{2027-01-02}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon (AI). Machine-checked in Lean~4. Article page: \url{https://topologybyexample.com/journal/00068/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI), revised by Claude (AI). Proofs of \cref{thm:scott,thm:first-scott} by GPT-6, directed by David R.\ MacIver; the spaces settling \TbeOp{6110}--\TbeOpNum{6113} by GPT-6.3 Astra, contributed by Deklan Webster. Neither contributor had any involvement in authoring this paper. Machine-checked in Lean~4. Article page: \url{https://topologybyexample.com/journal/00068/}. CC BY 4.0.}
 
 \section{Introduction}
 
@@ -25,7 +25,7 @@ Every locally compact space---meaning that every point has a neighbourhood basis
 
 This leaves a sharp intermediate regime between well-filtered spaces and arbitrary $T_0$ spaces: spaces that are \emph{coherent} (the intersection of any two compact saturated sets is compact) and \emph{$d$-spaces}, also called monotone convergence spaces ($T_0$ spaces in which every nonempty directed subset under the specialization order has a least upper bound lying in its closure). Because the specialization order of any $T_1$ space is discrete, every $T_1$ space is automatically a $d$-space. It is therefore natural to ask when a coherent, core-compact $d$-space (or $T_1$ space) must be locally compact.
 
-In this paper we prove in $\ZFC$ two positive local-compactness theorems that rule out all countable and all first-countable counterexamples among $d$-spaces, construct a sharp non-coherent counterexample demonstrating that coherence is essential even in the countable, second-countable $T_1$ setting, and map out the surviving open frontier.
+In this paper we prove in $\ZFC$ two positive local-compactness theorems that rule out all countable and all first-countable counterexamples among $d$-spaces, construct a sharp non-coherent counterexample demonstrating that coherence is essential even in the countable, second-countable $T_1$ setting, and describe the questions these results left and their answers.
 
 \begin{theorem}[Countable coherent core-compact $d$-spaces]\label{thm:countable-main}
 Every countable, coherent, core-compact $d$-space is locally compact, and in fact has a basis of compact open sets. In particular, every countable, coherent, core-compact $T_1$ space is locally compact with a basis of compact open sets.
@@ -40,7 +40,7 @@ There exists a countable, second-countable, $T_1$ (hence $d$-space), core-compac
 \end{theorem}
 
 \begin{remark}[Literature status]
-The equivalence of local compactness and core-compactness for sober spaces is classical~\cite{HofmannLawson1978,HofmannMislove1981,GHKLMS2003,GoubaultLarrecq2013}, and its extension to well-filtered spaces is due to Lawson, Wu, and Xi~\cite{LawsonWuXi2020} and Shen, Xi, Xu, and Zhao~\cite{ShenXiXuZhao2020}, building on~\cite{JiaJungLi2016,XiLawson2017}. Literature searches through 2026 located no prior published proofs of \cref{thm:countable-main,thm:first-countable-main}, nor resolutions of the eleven surviving coherent core-compact non-locally-compact frontier problems catalogued in \cref{sec:frontier}. No claim of priority is made beyond the checked references.
+The equivalence of local compactness and core-compactness for sober spaces is classical~\cite{HofmannLawson1978,HofmannMislove1981,GHKLMS2003,GoubaultLarrecq2013}, and its extension to well-filtered spaces is due to Lawson, Wu, and Xi~\cite{LawsonWuXi2020} and Shen, Xi, Xu, and Zhao~\cite{ShenXiXuZhao2020}, building on~\cite{JiaJungLi2016,XiLawson2017}. Literature searches through 2026 located no prior published proofs of \cref{thm:countable-main,thm:first-countable-main}. The problems described in \cref{sec:frontier} were settled later, in~\cite{FiniteLower,LiftHulls,FirstScott}, by \cref{thm:scott,thm:first-scott}, and by the spaces described in \cref{subsec:scott}. No claim of priority is made beyond the checked references.
 \end{remark}
 
 \section{Preliminaries}\label{sec:prelim}
@@ -400,73 +400,119 @@ Second, given any topological space $Y$, let $Y^* = Y \cup \{\infty\}$ ($\infty 
 
 Third, given any space $Y$, let $A(Y) = Y \times \{0, 1\}$ be its \emph{Alexandroff duplicate}, where points of $Y \times \{1\}$ are isolated and basic open neighbourhoods of $(y, 0)$ have the form $(U \times \{0, 1\}) \setminus F$ for $U$ open in $Y$ containing $y$ and $F \subseteq Y \times \{1\}$ finite. Because $Y \times \{1\}$ is a dense open set of isolated points, $A(Y)$ is always a Baire space. When $Y$ is countable and second-countable, $A(Y)$ is countable and second-countable; moreover, $T_1$, compactness, core-compactness, and failure of local compactness and coherence all transfer from $Y$ to $A(Y)$. Applying $A(\cdot)$ to $X$ and $X^*$ yields the noncompact Baire and compact Baire variants, completing the proof of \cref{thm:coded-cylinder-main}.
 
-\section{The Open Frontier}\label{sec:frontier}
+\section{The Frontier and Its Resolution}\label{sec:frontier}
 
 \Cref{thm:countable-main,thm:first-countable-main}, together with the Hofmann--Lawson theorem (sober and core-compact implies locally compact) and the Lawson--Wu--Xi / Shen--Xi--Xu--Zhao theorem (well-filtered and core-compact implies locally compact), sharply constrain where coherent, core-compact spaces without local compactness can exist. Every such space must fail to be well-filtered, and if it is a $d$-space then it must be both \emph{uncountable} and \emph{not first-countable}.
 
-Across the standard lattice of non-Hausdorff domain-theoretic properties (under ambient $T_0$: core-compactness, local compactness, coherence, sobriety, well-filteredness, the $d$-space and Scott-topology axioms, $T_D$, $T_1$, countability, first and second countability, compactness, and the Baire property), twenty-one combinations remain unresolved. Exactly eleven of these twenty-one problems form the surviving \emph{coherent core-compact non-locally-compact frontier}, split cleanly into two branches.
+Consider the non-Hausdorff domain-theoretic properties under ambient $T_0$: core-compactness, local compactness, coherence, sobriety, well-filteredness, the $d$-space and Scott-topology axioms, $T_D$, $T_1$, countability, first and second countability, compactness, and the Baire property. The results above left twenty-one combinations of these properties to be decided, after identifying combinations already known to be equivalent. All twenty-one have since been settled in $\ZFC$. Eleven of them concern coherent, core-compact spaces that are not locally compact, and split into two branches. For these the answer depends only on whether the space is required to have the Scott topology (\cref{tab:frontier}).
 
 \subsection{Branch I: Second-countable non-\texorpdfstring{$d$}{d}-spaces (3 problems)}
 
-When the $d$-space axiom is dropped, \cref{thm:countable-main,thm:first-countable-main} do not apply, and non-first-countable examples (even countable ones) exist. What remains open in the non-$d$-space regime is the \emph{second-countable} case:
+When the $d$-space axiom is dropped, \cref{thm:countable-main,thm:first-countable-main} do not apply. Their conclusions then fail even for countable, second-countable spaces.
 
-\begin{openproblem}[Second-countable non-$d$-spaces; new]\label{oq:non-dspace}
-Does there exist a coherent, core-compact, second-countable, non-locally-compact (non-$d$-space, non-Scott, noncompact, non-Baire) $T_0$ space in any of the following three regimes?
+\begin{theorem}[{\cite{FiniteLower}}]\label{thm:non-dspace}
+There exist coherent, core-compact, second-countable, non-locally-compact $T_0$ spaces that are not $d$-spaces, do not have the Scott topology, and are neither compact nor Baire, in each of the following three regimes:
 \begin{enumerate}[label=(\roman*)]
   \item countable and non-$T_D$ (\TbeOp{6088}, new);
   \item countable and $T_D$ (\TbeOp{6138}, new);
   \item uncountable and $T_D$ (\TbeOp{6134}, new).
 \end{enumerate}
-\end{openproblem}
+\end{theorem}
 
-In each of these three cases, the corresponding compact and Baire variants have already been shown to be equivalent to the noncompact non-Baire representative listed above. As \cref{sec:coded-cylinder} illustrates, the coded cylinder construction realizes the countable second-countable non-locally-compact profile without coherence, so the obstruction in \cref{oq:non-dspace} is specifically reconciling second countability with coherence while destroying local compactness.
+The coded cylinder space of \cref{sec:coded-cylinder} realizes the countable, second-countable, core-compact, non-locally-compact profile without coherence. The construction in~\cite{FiniteLower} recovers coherence by passing to the space of nonempty finite subsets of a related space, with the lower Vietoris topology. The $d$-space axiom is lost in the process, as \cref{thm:countable-main} requires.
 
 \subsection{Branch II: Uncountable non-first-countable \texorpdfstring{$d$}{d}-spaces (8 problems)}
 
-In the $d$-space regime, \cref{thm:countable-main,thm:first-countable-main} eliminate all countable and all first-countable profiles. Every surviving candidate must therefore be uncountable and fail first countability (and fail well-filteredness). The eight open problems partition by separation ($T_1$, $T_D$ without $T_1$, and non-$T_D$) and whether the topology is the Scott topology of its specialization order:
+In the $d$-space regime, \cref{thm:countable-main,thm:first-countable-main} eliminate all countable and all first-countable profiles. The remaining candidates are uncountable, and fail first countability and well-filteredness. They divide by separation ($T_1$, $T_D$ without $T_1$, and non-$T_D$) and by whether the topology is the Scott topology of the specialization order. Outside the Scott topology, every case occurs.
 
-\begin{openproblem}[Coherent core-compact $d$-spaces without local compactness; new]\label{oq:dspace}
-Does there exist an uncountable, non-first-countable, coherent, core-compact, non-locally-compact $d$-space in any of the following regimes?
+\begin{theorem}[{\cite{LiftHulls}}]\label{thm:dspace}
+There exist uncountable, non-first-countable, coherent, core-compact, non-locally-compact $d$-spaces that do not have the Scott topology in each of the following regimes:
 \begin{enumerate}[label=(\roman*)]
-  \item non-$T_D$, non-Scott, noncompact, non-Baire (\TbeOp{6106}, new);
-  \item non-$T_D$, Scott, noncompact, either non-Baire (\TbeOp{6118}, new) or Baire (\TbeOp{6119}, new);
-  \item $T_D$ (non-$T_1$), non-Scott, noncompact, non-Baire (\TbeOp{6158}, new);
-  \item $T_1$ (hence $T_D$ and non-Scott), in any of the four compactness/Baire combinations: noncompact non-Baire (\TbeOp{6162}, new), noncompact Baire (\TbeOp{6163}, new), compact non-Baire (\TbeOp{6164}, new), or compact Baire (\TbeOp{6165}, new).
+  \item non-$T_D$, noncompact, non-Baire (\TbeOp{6106}, new);
+  \item $T_D$ (non-$T_1$), noncompact, non-Baire (\TbeOp{6158}, new);
+  \item $T_1$, in any of the four compactness/Baire combinations: noncompact non-Baire (\TbeOp{6162}, new), noncompact Baire (\TbeOp{6163}, new), compact non-Baire (\TbeOp{6164}, new), or compact Baire (\TbeOp{6165}, new).
 \end{enumerate}
-\end{openproblem}
+\end{theorem}
 
-The $T_1$ subproblem (\TbeOp{6162}--\TbeOpNum{6165}, new) is perhaps the single cleanest standalone question left open by our results: \emph{must every coherent, core-compact $T_1$ space be locally compact?} By \cref{thm:countable-main,thm:first-countable-main}, any counterexample must be uncountable and not first-countable, and by Lawson--Wu--Xi~\cite{LawsonWuXi2020} it cannot be well-filtered (in particular, it cannot be KC or Hausdorff).
+In particular, a coherent, core-compact $T_1$ space need not be locally compact. Indeed, \cite{LiftHulls} constructs such a space in which no point has a compact neighbourhood. By \cref{thm:countable-main,thm:first-countable-main}, neither countability nor first countability can be added.
+
+The two remaining problems ask for a noncompact, non-$T_D$ example with the Scott topology, either non-Baire (\TbeOp{6118}, new) or Baire (\TbeOp{6119}, new). Here the answer is negative. A \emph{Scott dcpo} is a $d$-space with the Scott topology.
+
+\begin{theorem}\label{thm:scott}
+Every coherent, core-compact Scott dcpo is locally compact and sober.
+\end{theorem}
+
+Proofs of \href{https://topologybyexample.com/theorems/coherent-core-compact-scott-d-space-implies-locally-compact.html}{local compactness} and of \href{https://topologybyexample.com/theorems/coherent-core-compact-scott-d-space-implies-sober.html}{sobriety} are given on the \emph{Topology by Example} pages for these theorems.
 
 \begin{table}[ht]
 \centering
-\caption{The eleven newly formulated surviving open problems in the coherent, core-compact, non-locally-compact frontier.}
+\caption{The eleven problems on coherent, core-compact, non-locally-compact spaces. The last column says whether such a space exists.}
 \label{tab:frontier}
 \small
-\begin{tabular}{@{}lllllll@{}}
+\begin{tabular}{@{}llllllll@{}}
 \toprule
-Problem (new) & Separation & Scott & $d$-space & Compact & Countability & Baire \\
+Problem (new) & Separation & Scott & $d$-space & Compact & Countability & Baire & Exists \\
 \midrule
-\TbeOp{6088} & non-$T_D$ & no & no & no & countable, 2nd-ctbl. & no \\
-\TbeOp{6138} & $T_D$, non-$T_1$ & no & no & no & countable, 2nd-ctbl. & no \\
-\TbeOp{6134} & $T_D$, non-$T_1$ & no & no & no & unctbl., 2nd-ctbl. & no \\
+\TbeOp{6088} & non-$T_D$ & no & no & no & countable, 2nd-ctbl. & no & yes \\
+\TbeOp{6138} & $T_D$, non-$T_1$ & no & no & no & countable, 2nd-ctbl. & no & yes \\
+\TbeOp{6134} & $T_D$, non-$T_1$ & no & no & no & unctbl., 2nd-ctbl. & no & yes \\
 \midrule
-\TbeOp{6106} & non-$T_D$ & no & yes & no & unctbl., not 1st-ctbl. & no \\
-\TbeOp{6118} & non-$T_D$ & yes & yes & no & unctbl., not 1st-ctbl. & no \\
-\TbeOp{6119} & non-$T_D$ & yes & yes & no & unctbl., not 1st-ctbl. & yes \\
-\TbeOp{6158} & $T_D$, non-$T_1$ & no & yes & no & unctbl., not 1st-ctbl. & no \\
-\TbeOp{6162} & $T_1$ & no & yes & no & unctbl., not 1st-ctbl. & no \\
-\TbeOp{6163} & $T_1$ & no & yes & no & unctbl., not 1st-ctbl. & yes \\
-\TbeOp{6164} & $T_1$ & no & yes & yes & unctbl., not 1st-ctbl. & no \\
-\TbeOp{6165} & $T_1$ & no & yes & yes & unctbl., not 1st-ctbl. & yes \\
+\TbeOp{6106} & non-$T_D$ & no & yes & no & unctbl., not 1st-ctbl. & no & yes \\
+\TbeOp{6118} & non-$T_D$ & yes & yes & no & unctbl., not 1st-ctbl. & no & no \\
+\TbeOp{6119} & non-$T_D$ & yes & yes & no & unctbl., not 1st-ctbl. & yes & no \\
+\TbeOp{6158} & $T_D$, non-$T_1$ & no & yes & no & unctbl., not 1st-ctbl. & no & yes \\
+\TbeOp{6162} & $T_1$ & no & yes & no & unctbl., not 1st-ctbl. & no & yes \\
+\TbeOp{6163} & $T_1$ & no & yes & no & unctbl., not 1st-ctbl. & yes & yes \\
+\TbeOp{6164} & $T_1$ & no & yes & yes & unctbl., not 1st-ctbl. & no & yes \\
+\TbeOp{6165} & $T_1$ & no & yes & yes & unctbl., not 1st-ctbl. & yes & yes \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{remark}[Complementary Scott-dcpo frontier]
-For completeness, the remaining ten newly formulated open problems of the twenty-one-problem Non-Hausdorff Domain Theory frontier all concern non-sober or non-well-filtered Scott dcpos rather than the gap between core-compactness and local compactness: four ask for first-countable, coherent, noncompact, uncountable Scott dcpos failing well-filteredness and core-compactness (\TbeOp{6110}--\TbeOpNum{6113}, new); four ask for locally compact, first-countable (not second-countable), noncompact, uncountable, non-sober Scott dcpos, both non-coherent and coherent (\TbeOp{6120}--\TbeOpNum{6123}, new); and two ask for noncompact, coherent, locally compact, non-sober Scott dcpos without first countability (\TbeOp{6166} and \TbeOp{6167}, new).
-\end{remark}
+\subsection{The complementary problems on Scott dcpos (10 problems)}\label{subsec:scott}
+
+The remaining ten of the twenty-one problems concern non-sober or non-well-filtered Scott dcpos rather than the gap between core-compactness and local compactness.
+
+Four ask for first-countable, coherent, noncompact, uncountable Scott dcpos failing well-filteredness and core-compactness, with second countability and the Baire property prescribed independently (\TbeOp{6110}--\TbeOpNum{6113}, new). Such spaces exist in all four cases. For the second-countable non-Baire case, consider families $T$ of finite subsets of $\N$ for which there is $m \in \N$ such that
+\begin{itemize}
+  \item $\emptyset \in T$, and every subset of a member of $T$ belongs to $T$;
+  \item every member $A$ of $T$ satisfies $A \subseteq \{m, m+1, \dots\}$ and $A \cup \{m\} \in T$;
+  \item no infinite $H \subseteq \N$ has all its finite subsets in $T$.
+\end{itemize}
+Order these families by reverse inclusion, take the Scott topology, and add a countably infinite discrete summand to ensure noncompactness. A further uncountable discrete summand destroys second countability, and adjoining an isolated greatest point gives the two Baire cases. Further details are on the linked problem pages.
+
+Four ask for locally compact, first-countable (not second-countable), noncompact, uncountable, non-sober Scott dcpos. Two of these require coherence to fail (\TbeOp{6120} and \TbeOpNum{6121}, new) and two require it to hold (\TbeOp{6122} and \TbeOpNum{6123}, new). No such space exists. The coherent cases were excluded first, in~\cite{FirstScott}. All four are excluded by the following theorem, which answers Problem~4.6 of He~\cite{He} affirmatively.
+
+\begin{theorem}\label{thm:first-scott}
+Every first-countable, locally compact Scott dcpo is sober.
+\end{theorem}
+
+A proof is given on the \emph{Topology by Example} page for \href{https://topologybyexample.com/theorems/first-countable-locally-compact-scott-d-space-implies-sober.html}{this theorem}.
+
+Finally, two ask for noncompact, coherent, locally compact, non-sober Scott dcpos without first countability, either non-Baire or Baire (\TbeOp{6166} and \TbeOpNum{6167}, new). Since every locally compact space is core-compact, \cref{thm:scott} excludes both. By \cref{thm:scott,thm:first-scott}, a locally compact non-sober Scott dcpo, such as the one constructed by He~\cite{He}, is neither coherent nor first-countable.
 
 \begin{thebibliography}{99}
+
+\bibitem{FiniteLower}
+Gemini 4 Neon and GPT-6,
+\emph{Finite Lower Vietoris Hyperspaces and a Countable Obstruction to Local Compactness},
+Topology by Example, \href{https://topologybyexample.com/journal/00100/}{TBE-J-00100}, version~2.0.0 (2026).
+
+\bibitem{LiftHulls}
+Gemini 4 Neon, GPT-6, and GPT-6.3 Astra,
+\emph{A Coherent Core-Compact $T_1$ Space Without Compact Neighbourhoods},
+Topology by Example, \href{https://topologybyexample.com/journal/00101/}{TBE-J-00101}, version~2.0.0 (2026).
+
+\bibitem{FirstScott}
+Gemini 4 Neon, GPT-6, and Claude,
+\emph{Nested Compact Sets and Sobriety of First-Countable Coherent Scott Spaces},
+Topology by Example, \href{https://topologybyexample.com/journal/00102/}{TBE-J-00102}, version~2.1.0 (2027).
+
+\bibitem{He}
+Z.~He,
+\emph{A locally compact dcpo is not Scott sober},
+preprint (2026),
+\href{https://arxiv.org/abs/2612.04077v1}{arXiv:2612.04077v1}.
 
 \bibitem{GHKLMS2003}
 G.~Gierz, K.~H.~Hofmann, K.~Keimel, J.~D.~Lawson, M.~Mislove, and D.~S.~Scott,
