@@ -11,6 +11,9 @@ public import TopologyByExample.Forcing.Logic.CubeLaws
 public import TopologyByExample.Forcing.Logic.CantorChoice
 public import TopologyByExample.Forcing.Logic.ChoiceCosts
 public import TopologyByExample.Forcing.Logic.ChoiceHierarchy
+public import TopologyByExample.Forcing.Logic.ForcingTheorem
+public import TopologyByExample.Forcing.Logic.GraphRecursion
+public import TopologyByExample.Forcing.Logic.QuotientIso
 
 /-!
 # The membership library
