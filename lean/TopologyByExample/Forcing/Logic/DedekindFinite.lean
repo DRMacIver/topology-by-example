@@ -38,22 +38,6 @@ variable [M.Has .extensionality] [M.Has .pairing] [M.Has .union] [M.Has .powerse
 
 variable {w X τ A B x : M.Domain}
 
-omit [M.Has .extensionality] [M.Has .pairing] [M.Has .union] [M.Has .powerset]
-  [M.Has .separation] in
-theorem Hausdorff.t1 (h : Hausdorff M X τ) : T1 M X τ := by
-  intro x hx y hy hne
-  obtain ⟨U, hu, hxu, _, _, hyv, e⟩ := h x hx y hy hne
-  exact ⟨U, hu, hxu, fun h => e _ h hyv⟩
-
-omit [M.Has .extensionality] [M.Has .pairing] [M.Has .union] [M.Has .powerset]
-  [M.Has .separation] in
-theorem Closed.mem (h : Closed M X τ A) (hx : x ∈ X) (ha : Adherent M τ A x) : x ∈ A := by
-  obtain ⟨U, hu, e⟩ := h
-  apply Classical.byContradiction
-  intro hn
-  obtain ⟨y, hy, hyu⟩ := ha U hu ((e x).mpr ⟨hx, hn⟩)
-  exact ((e y).mp hyu).2 hy
-
 theorem Finite.closed (h : Finite M w A) (hw : M.Naturals w) (ht : IsTopology M X τ)
     (h1 : T1 M X τ) (ha : A ⊆ X) : Closed M X τ A := by
   apply closed_of_adherent ht

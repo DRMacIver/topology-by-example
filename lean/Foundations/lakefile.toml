@@ -17,4 +17,5 @@ globs = [
   "TopologyByExample.Forcing.Logic",
   "TopologyByExample.Forcing.Logic.DefinitionTests",
   "TopologyByExample.Forcing.Logic.LawTests",
+  "TopologyByExample.Forcing.Logic.OperationTests",
 ]

@@ -9,6 +9,8 @@ public import TopologyByExample.Forcing.Logic.Universe
 public import TopologyByExample.Forcing.Logic.Answers
 public import TopologyByExample.Forcing.Logic.CubeLaws
 public import TopologyByExample.Forcing.Logic.CantorChoice
+public import TopologyByExample.Forcing.Logic.CantorCompact
+public import TopologyByExample.Forcing.Logic.CubePartitions
 public import TopologyByExample.Forcing.Logic.ChoiceCosts
 public import TopologyByExample.Forcing.Logic.ChoiceHierarchy
 public import TopologyByExample.Forcing.Logic.ForcingTheorem

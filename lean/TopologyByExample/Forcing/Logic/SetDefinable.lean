@@ -48,12 +48,17 @@ namespace TopologyByExample.Forcing.MembershipModel.Compiler
 open Lean Meta Elab Tactic
 
 /-- Derive first-order definability of a class or binary relation.
-List local abbreviations to expand after `unfolding`. -/
+Local predicates are expanded automatically. List global abbreviations after `unfolding`. -/
 syntax "set_definable" (" unfolding " ident+)? : tactic
 
 elab_rules : tactic
 | `(tactic| set_definable $[unfolding $extra:ident*]?) => withMainContext do
-  let goal ← instantiateMVars (← getMainTarget)
+  let target ← instantiateMVars (← getMainTarget)
+  let goal ← if target.isAppOfArity ``ClassDef 2 || target.isAppOfArity ``RelDef 2 then
+    pure target
+  else do
+    -- E.g. TernaryDef is a binary relation on a coded pair and an object.
+    pure ((← unfoldDefinition? target).getD target)
   let arity ←
     if goal.isAppOfArity ``ClassDef 2 then pure 1
     else if goal.isAppOfArity ``RelDef 2 then pure 2
@@ -74,7 +79,7 @@ elab_rules : tactic
   evalTactic (← `(tactic|
     (refine $proof $φ $σ ?_
      intros
-     simp only [Included.eval_formula, Ne, eval_imp, eval_iff, eval_or,
+     simp (disch := first | assumption | set_definable) only [Included.eval_formula, Ne, eval_imp, eval_iff, eval_or,
       eval_all, eval_ex, eval_mem, eval_eq, eval_not, eval_and, cons_zero, cons_succ,
       $hints,*] <;> try rfl
      done)))

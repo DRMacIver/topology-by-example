@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Logic.NamedAxioms
-public import TopologyByExample.Forcing.Logic.Compile
+public import TopologyByExample.Forcing.Logic.SetDefinable
 public meta import Lean.Elab.Command
 
 /-!
@@ -100,15 +100,21 @@ elab_rules : command
     theorem $closed : ZFFormula.IsSentence $code := rfl))
   let hints : TSyntaxArray ``Parser.Tactic.simpLemma ← (#[code] ++ defs ++ a.rules).mapM
     fun i => `(Parser.Tactic.simpLemma| $i:term)
+  let locals ← axioms.mapM fun ax =>
+    `(tactic| haveI := MembershipModel.Models.named_has $hm $ax (by decide))
   let term ← `(@$id $m $args*)
   let term ← if vars.isEmpty then pure term else `(fun $vars* => $term)
+  let finish ← `(tactic|
+    simpa (disch := first | assumption | set_definable) only
+      [Included.eval_formula, Ne, eval_imp, eval_iff, eval_or,
+       eval_all, eval_ex, eval_mem, eval_eq, eval_not, eval_and, cons_zero, cons_succ,
+       $hints,*] using! $term)
+  let steps := locals.push finish
   elabCommand (← `(command|
     /-- First-order derivability with precisely the listed background. -/
     theorem $proof : Provable (AxiomSystem.named $assumptions).theory $code := by
       apply AxiomSystem.prove
       intro $m $hm ρ
-      simpa only [Included.eval_formula, Ne, eval_imp, eval_iff, eval_or,
-        eval_all, eval_ex, eval_mem, eval_eq, eval_not, eval_and, cons_zero, cons_succ,
-        $hints,*] using! $term))
+      $steps:tactic*))
 
 end TopologyByExample.Forcing.MembershipModel.Compiler

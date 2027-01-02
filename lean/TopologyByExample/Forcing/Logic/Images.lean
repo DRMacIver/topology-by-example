@@ -51,6 +51,22 @@ theorem Maps.countable_range {w : M.Domain} (h : M.Maps A B f)
     (hw : M.Naturals w) (ha : M.BoundedBy A w) : M.BoundedBy (M.range B f) w :=
   h.countable_image hw ha (fun _ => h.mem_range.mp)
 
+/-- Form a countable family without selecting representatives of its fibres. -/
+theorem Naturals.indexed {w : M.Domain} (hw : M.Naturals w) (B : M.Domain)
+    (R : M.Domain → M.Domain → Prop) (total : ∀ i ∈ w, ∃ V ∈ B, R i V)
+    (uniq : ∀ i ∈ w, ∀ V W, R i V → R i W → V = W)
+    (hd : M.RelDef R := by set_definable) :
+    ∃ D, D ⊆ B ∧ M.BoundedBy D w ∧ ∀ V, V ∈ D ↔ ∃ i ∈ w, R i V := by
+  obtain ⟨f, hf, e⟩ := hd.maps w B total fun i hi V _ W _ => uniq i hi V W
+  refine ⟨_, range_subset B f, hf.countable_range hw (BoundedBy.of_subset (subset_refl _)),
+    fun V => hf.mem_range.trans ⟨?_, ?_⟩⟩
+  · rintro ⟨i, hi, h⟩
+    exact ⟨i, hi, ((e i V).mp h).2.2⟩
+  · rintro ⟨i, hi, h⟩
+    obtain ⟨W, hw, he⟩ := total i hi
+    obtain rfl := uniq i hi V W h he
+    exact ⟨i, hi, (e i V).mpr ⟨hi, hw, h⟩⟩
+
 theorem Injects.into_range (hf : M.Injects A B f) : M.BoundedBy A (M.range B f) := by
   obtain ⟨h, hu⟩ := hf
   have hd : M.RelDef (M.Edge f) := by set_definable

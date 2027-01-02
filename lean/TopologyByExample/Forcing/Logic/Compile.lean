@@ -64,12 +64,53 @@ private def slot (c : Context) (x : Expr) : Build Term := do
     return quote (c.bound.size + params.size)
   throwError "expected a variable of the model, found {x}"
 
+private def addRule (n : Name) : Build Unit := do
+  let rule := mkIdent n
+  modify fun st => if st.rules.contains rule then st else
+    { st with rules := st.rules.push rule }
+
+/-- Recognize an operation only by a checked graph characterization.
+Use the fully applied operation on the right of an equality. The
+left of the equivalence is a first-order relation in its output. -/
+private def graphOf (op output : Expr) (rule : Name) : Build Expr := do
+  let lemma ← mkConstWithFreshMVarLevels rule
+  let (_, _, body) ← forallMetaTelescope (← inferType lemma)
+  unless body.isAppOfArity ``Iff 2 && body.appArg!.isAppOfArity ``Eq 3 do
+    throwError "{rule} should conclude R ↔ y = f …"
+  let eq := body.appArg!
+  unless (← isDefEq eq.appFn!.appArg! output) && (← isDefEq eq.appArg! op) do
+    throwError "{rule} is not a graph characterization for {op}"
+  let graph ← instantiateMVars body.appFn!.appArg!
+  if graph.hasExprMVar then
+    throwError "{rule} does not determine the graph from its result term"
+  addRule rule
+  addRule ``exists_eq_left
+  return graph
+
+/-- Only bound-dependent terms require a graph. Closed expressions
+are parameters, which also permits names for arbitrary internal sets. -/
+private def operation? (c : Context) (e : Expr) : Build (Option (Expr × Name)) := do
+  if !c.allowParams then return none
+  for arg in e.getAppArgs do
+    let t := arg.consumeMData
+    if t.isApp && c.bound.any (fun v => (t.find? (· == v)).isSome) then
+      if let some op := t.getAppFn.constName? then
+        let lemma := op ++ `graph_iff
+        if (← getEnv).contains lemma && (← isDefEq (← inferType t) c.domain) then
+          return some (t, lemma)
+  return none
+
 private partial def compile (c : Context) (expr : Expr) : Build Term := do
   let e := expr.consumeMData
   if e.getAppFn.isMData then
     return ← compile c (mkAppN e.getAppFn.consumeMData e.getAppArgs)
   if e.getAppFn.isLambda && e.isApp then return ← compile c e.headBeta
   if e.isLet then return ← compile c (← zetaReduce e)
+  if let .fvar id := e.getAppFn then
+    let decl ← id.getDecl
+    if let some body := decl.value? then
+      addRule decl.userName
+      return ← compile c (mkAppN body e.getAppArgs)
   if let .forallE n t body _ := e then
     if ← isProp t then
       if body.hasLooseBVar 0 then throwError "a set formula cannot depend on a proof"
@@ -93,6 +134,26 @@ private partial def compile (c : Context) (expr : Expr) : Build Term := do
     return ← `(ZFFormula.or $(← compile c e.appFn!.appArg!) $(← compile c e.appArg!))
   if e.isAppOfArity ``Iff 2 then
     return ← `(ZFFormula.iff $(← compile c e.appFn!.appArg!) $(← compile c e.appArg!))
+  if c.allowParams then
+    for a in e.getAppArgs do
+      let t := a.consumeMData
+      if t.isApp && c.bound.any (fun v => (t.find? (· == v)).isSome) then
+        let replace := fun r => mkAppN e.getAppFn (e.getAppArgs.map fun x => if x == a then r else x)
+        if let .fvar id := t.getAppFn.consumeMData then
+          let decl ← id.getDecl
+          if let some body := decl.value? then
+            addRule decl.userName
+            return ← compile c (replace (mkAppN body t.getAppArgs).headBeta)
+        if let some n := t.getAppFn.constName? then
+          if c.abbreviations.contains n then
+            if let some u ← unfoldDefinition? t then return ← compile c (replace u)
+  if let some (op, rule) ← operation? c e then
+    return ← withLocalDeclD `z c.domain fun z => do
+      let sub := { c with bound := c.bound.push z }
+      let r ← compile sub (← graphOf op z rule)
+      let args := e.getAppArgs.map fun a => if a.consumeMData == op then z else a
+      let body ← compile sub (mkAppN e.getAppFn args)
+      `(ZFFormula.ex (ZFFormula.and $r $body))
   if e.isAppOfArity ``Eq 3 || e.isAppOfArity ``Ne 3 then
     let t ← `(ZFFormula.eq $(← slot c e.appFn!.appArg!) $(← slot c e.appArg!))
     if e.isAppOf ``Ne then return ← `(ZFFormula.not $t)
