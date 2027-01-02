@@ -85,7 +85,7 @@ theorem layers_zfNotChoice : ChoiceLayers.{u + 1} (zfNotChoice.add .countableUni
     CountableUnionsIn.statement.holds_ofClass M, RealChoiceIn.statement.holds_ofClass M⟩
 
 /-- Retain Collection and rule out choice functions, with either answer about Foundation. -/
-def regularityNotChoice (r : Bool) : AxiomSystem :=
+@[expose] def regularityNotChoice (r : Bool) : AxiomSystem :=
   (regularity r).assuming (.not choiceFunctions) rfl
 
 theorem layers_regularityNotChoice (r : Bool) :
