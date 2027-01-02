@@ -1,5 +1,5 @@
 ---
-name: 'The Cohen model separates the test on one array from the implication $\alpha_{1.5}\Rightarrow\alpha_1$'
+name: 'The Cohen model separates the test on one array from the implication $\alpha_{1.5}$ ⇒ $\alpha_1$'
 kind: general
 concerns:
   properties: [alpha-1, alpha-1-5, almost-discrete, countable, t2, frechet-urysohn]

@@ -1,5 +1,5 @@
 ---
-name: 'Pseudonormality, $\alpha_2$ and $\lambda^\prime$-sets'
+name: 'Pseudonormality, $\alpha_2$ and $\lambda''$-sets'
 kind: general
 concerns:
   properties: [alpha-2, pseudonormal]

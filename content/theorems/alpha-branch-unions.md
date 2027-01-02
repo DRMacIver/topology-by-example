@@ -1,5 +1,5 @@
 ---
-name: 'Unions of branch label sets preserving $\alpha_1$, $\alpha_2$ and the $\lambda^\prime$ property'
+name: 'Unions of branch label sets preserving $\alpha_1$, $\alpha_2$ and the $\lambda''$ property'
 kind: general
 concerns:
   properties: [alpha-1, alpha-1-5, alpha-2, alpha-3, pseudonormal]

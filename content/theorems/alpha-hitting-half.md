@@ -1,5 +1,5 @@
 ---
-name: 'Small hitting subfamilies of nonmeagre families give $\alpha_{1.5}\Rightarrow\alpha_1$'
+name: 'Small hitting subfamilies of nonmeagre families give $\alpha_{1.5}$ ⇒ $\alpha_1$'
 kind: general
 concerns:
   properties: [alpha-1, alpha-1-5]

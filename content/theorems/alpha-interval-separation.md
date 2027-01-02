@@ -1,5 +1,5 @@
 ---
-name: 'Common intervals for strict exceedances give $\lambda^\prime$ separation in Baire space'
+name: 'Common intervals for strict exceedances give $\lambda''$ separation in Baire space'
 kind: general
 concerns:
   spaces: [baire-space]
@@ -17,7 +17,7 @@ set $G$ in Baire space such that
 $$
  C\subseteq G,\qquad X\cap G\subseteq C.
 $$
-This is the *$\lambda^\prime$ property in Baire space*. Each
+This is the *$\lambda'$ property in Baire space*. Each
 such $C$ is a relative $G_\delta$ in $X\cup C$.
 
 ## Proof

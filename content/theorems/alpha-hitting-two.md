@@ -1,5 +1,5 @@
 ---
-name: 'A hitting criterion for $\alpha_2\Rightarrow\alpha_1$ when $\mathfrak b=\mathfrak c$'
+name: 'A hitting criterion for $\alpha_2$ ⇒ $\alpha_1$ when $\mathfrak b=\mathfrak c$'
 kind: general
 concerns:
   properties: [alpha-1, alpha-2]
