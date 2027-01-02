@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11793
+resolution: consistent
+side: consistent
+date: "2026-12-31"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CTEfimov.nullUniformityLtMinNoConvSeqWeight
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.CTEfimov.consistent
+notes: >-
+  The minimum of the bounding number and the covering number of the null ideal
+  bounds the weight of any infinite compact Hausdorff space without an
+  injective convergent sequence from below. A certified model makes both bounds
+  larger than the uniformity of the null ideal.
+points: 60

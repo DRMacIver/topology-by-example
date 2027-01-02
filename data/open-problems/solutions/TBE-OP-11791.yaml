@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11791
+resolution: consistent
+side: consistent
+date: "2026-12-31"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Opus 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.CondensedTopology.tbeOp11791
+forcing_declaration: TopologyByExample.OpenProblems.CondensedTopology.tbeOp11791Consistent
+notes: >-
+  Relative to a supercompact cardinal, a Prikry-type forcing supplies a bound
+  on a countable product of regular cardinals. A finite-support iteration then
+  produces a tower and an open splitting family while preserving this bound.
+  Together they give a model where the open splitting number is strictly below
+  the minimum weight of an infinite compact Hausdorff space with no nontrivial
+  convergent sequence.
+points: 180
