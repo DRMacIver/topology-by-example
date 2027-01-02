@@ -107036,8 +107036,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 8 (Nyikos), Problem 10, pp. 148-149",
-      "axioms_or_forcing_note": "Refuted by PFA (Baumgartner 1984 showed PFA rules out (omega_1, omega_2*)-gaps); consistency with t = aleph_2 is open and yields new models for Nyikos's title problem.",
-      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔱 = ℵ₂ and the extension property for every ascending sequence in the question. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 2; not checked here.",
+      "axioms_or_forcing_note": "Rabus (1994), Theorem 3(a), gives positive consistency with MA and t = c = aleph_2; PFA precludes the original (omega_1, omega_2*)-gap assertion (Baumgartner 1984). The recorded Lean negative consistency proof uses CH.",
+      "status_notes": "The positive consistency direction is published: Mariusz Rabus, Tight gaps in P(ω), Topology Proceedings 19 (1994), 227–235, Theorems 2 and 3(a), especially p. 234 (rabus-1994-tight-gaps). The model satisfies MA and 𝔱 = 𝔠 = ℵ₂, with bookkeeping for every ascending ω₁-sequence. Rabus's no-beside-set tightness property implies the catalogue's orthogonal-set condition. Elliott Pearl's 2004 status report, Problem 292 (pearl-2004-open-problems-status), confirms the result. Issue #3092 by Boaz Tsaban identified the missing attribution. The positive direction is not yet Lean-formalized; the existing negative half award is unchanged. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 2; not checked here.",
       "rank": 3675,
       "id": "TBE-OP-3675"
     },
