@@ -18,6 +18,7 @@ globs = [
   "TopologyByExample.Foundations.Tests.Interface",
   "TopologyByExample.Foundations.Tests.Maps",
   "TopologyByExample.Foundations.Examples.CountableCube",
+  "TopologyByExample.Foundations.Tests.Requirements",
   "TopologyByExample.Forcing.Logic",
   "TopologyByExample.Forcing.Logic.DefinitionTests",
   "TopologyByExample.Forcing.Logic.LawTests",
