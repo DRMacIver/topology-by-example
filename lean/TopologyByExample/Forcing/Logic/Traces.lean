@@ -67,6 +67,7 @@ theorem IsTopology.inter (ht : IsTopology M X τ) (hu : U ∈ τ) (hv : V ∈ τ
 
 variable [M.Has .powerset]
 
+/-- All intersections of opens in τ with the subset Y. -/
 def traces (τ Y : M.Domain) : M.Domain :=
   M.cut (M.power Y) fun V => ∃ U ∈ τ, Intersection M U Y V
 

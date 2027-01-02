@@ -38,6 +38,7 @@ variable {w a x y i j k L : M.Domain} {f : M.Domain → M.Domain}
 abbrev Reason (w a : M.Domain) (f : M.Domain → M.Domain) (L i x : M.Domain) : Prop :=
   (M.IsZero i ∧ x = a) ∨ ∃ k ∈ w, M.Next k i ∧ ∃ y, M.Edge L k y ∧ x = f y
 
+/-- Each listed value is justified by the initial value or a preceding step. -/
 abbrev Record (w a : M.Domain) (f : M.Domain → M.Domain) (L : M.Domain) : Prop :=
   ∀ i ∈ w, ∀ x, M.Edge L i x → Reason w a f L i x
 

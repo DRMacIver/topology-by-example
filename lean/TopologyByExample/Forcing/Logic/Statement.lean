@@ -66,6 +66,7 @@ theorem hasSentence (p : Statement Q) : HasSentenceZF Q := ⟨p.sentence, p.clos
 protected def not : Statement (fun M _ ↦ ¬ Q M) :=
   ⟨.not p.sentence, p.closed, fun M _ ↦ not_congr (p.iff_satisfies M)⟩
 
+/-- Conjoin two statements and their interpretation proofs. -/
 protected def and (q : Statement R) : Statement (fun M _ ↦ Q M ∧ R M) where
   sentence := .and p.sentence q.sentence
   closed := by

@@ -33,7 +33,9 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {S : Space M}
 
 /-- A sequence of pairs of index sets free for the disjoint-closure relation. -/
 structure FreePairs (d : S.Sequence) where
+  /-- First index set of each pair. -/
   left : ZFSet.{u}
+  /-- Second index set of each pair. -/
   right : ZFSet.{u}
   left_mem : left ∈ M
   right_mem : right ∈ M

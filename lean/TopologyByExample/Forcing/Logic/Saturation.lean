@@ -27,8 +27,6 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-open ZFFormula
-
 variable {T : ZFFormula → Prop} {p q r : ZFFormula}
 
 
@@ -36,6 +34,7 @@ namespace Henkin
 
 /-- Complete information about a single assignment of the variables. -/
 structure TypeOver (T : ZFFormula → Prop) where
+  /-- The formulas selected by this type. -/
   accepts : ZFFormula → Prop
   proves : ∀ {p}, Provable T p → accepts p
   mp : ∀ {p q}, accepts (p.imp q) → accepts p → accepts q
@@ -44,6 +43,7 @@ structure TypeOver (T : ZFFormula → Prop) where
 
 /-- Descending finite conditions with a decision at each successor stage. -/
 structure Chain (T : ZFFormula → Prop) where
+  /-- The finite condition after this many decisions. -/
   stage : Nat → ZFFormula
   viable : ∀ n, Viable T (stage n)
   step : ∀ n, Provable T ((stage (n+1)).imp (stage n))

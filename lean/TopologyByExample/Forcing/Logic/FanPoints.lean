@@ -37,6 +37,7 @@ open scoped SetNotation
 variable {M : MembershipModel.{u}} {A E D x y p : M.Domain}
 variable [M.Has .pairing]
 
+/-- The point associated to x on branch E. -/
 abbrev tip (E x : M.Domain) : M.Domain := M.pair E {x}
 
 theorem tip_inj : tip E x = tip D y ↔ E = D ∧ x = y := by
@@ -49,6 +50,7 @@ theorem tip_inj : tip E x = tip D y ↔ E = D ∧ x = y := by
 
 variable [M.Has .separation]
 
+/-- The distinguished centre of branch E. -/
 abbrev centre (E : M.Domain) : M.Domain := M.pair E ∅
 
 theorem centre_inj (e : centre E = centre D) : E = D := (pair_injective e).1

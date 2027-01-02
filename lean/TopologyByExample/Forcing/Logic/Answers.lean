@@ -35,6 +35,7 @@ inductive ChoiceQuestion where
 
 namespace ChoiceQuestion
 
+/-- The sentence attached to a question about choice. -/
 def formula : ChoiceQuestion → ZFFormula
   | .choice => choiceFunctions
   | .dependent => dependentChoice
@@ -66,6 +67,7 @@ structure Answers where
 
 namespace Answers
 
+/-- Read the choice and topology answers in one membership structure. -/
 def ofModel (M : MembershipModel.{u}) : Answers :=
   ⟨fun c => M.Holds c.formula, fun c => c.read M⟩
 

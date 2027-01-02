@@ -41,15 +41,19 @@ the empty label and the two fixed tags as parameters. -/
 abbrev CodeAt (N : MembershipModel.{u}) (e x c : N.Domain) : Prop :=
   ∀ y, N.mem y c ↔ y = e ∨ y = x
 
+/-- The self-member r carries a code for x. -/
 abbrev RecordAt (N : MembershipModel.{u}) (e x r : N.Domain) : Prop :=
   N.mem r r ∧ ∃ c, CodeAt N e x c ∧ N.mem c r
 
+/-- Recover the atom for x using its accompanying record. -/
 abbrev AtomAt (N : MembershipModel.{u}) (e x a : N.Domain) : Prop :=
   N.mem a a ∧ ∃ r, RecordAt N e x r ∧ a ≠ r ∧ N.mem a r
 
+/-- An unordered pair of a tag and a code for x. -/
 abbrev Tagged (N : MembershipModel.{u}) (e t x p : N.Domain) : Prop :=
   ∃ c, CodeAt N e x c ∧ ∀ y, N.mem y p ↔ y = t ∨ y = c
 
+/-- Recognize the original tagged column of an atom or a record. -/
 abbrev Recovered (N : MembershipModel.{u}) (e a b p q : N.Domain) : Prop :=
   (∃ x, AtomAt N e x p ∧ Tagged N e a x q) ∨ (∃ x, RecordAt N e x p ∧ Tagged N e b x q)
 

@@ -43,11 +43,13 @@ def Samples (w A f : M.Domain) : Prop :=
 
 derive_membership Samples
 
+/-- Select a nonempty finite part of each member of any family of nonempty sets. -/
 def MultipleAt (w : M.Domain) : Prop :=
   ∀ A, (∀ E ∈ A, ∃ x, x ∈ E) → ∃ f, Samples M w A f
 
 derive_membership MultipleAt
 
+/-- Multiple choice, with finiteness interpreted using the internal ω. -/
 def MultipleChoice : Prop := ∃ w, M.Naturals w ∧ MultipleAt M w
 
 derive_membership MultipleChoice

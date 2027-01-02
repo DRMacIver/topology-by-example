@@ -33,9 +33,11 @@ namespace Switch
 
 variable (s : Switch M)
 
+/-- Extensionality transfers along the bijection of columns. -/
 scoped instance hasExt [M.Has .extensionality] : s.model.Has .extensionality where
   holds := profile_extensionality.mpr fun h => s.injective (ext (M := M) h)
 
+/-- The inverse image of a pair witnesses Pairing after the switch. -/
 scoped instance hasPairing [M.Has .pairing] : s.model.Has .pairing where
   holds := profile_pairing.mpr fun a b => s.rep_iff.mpr ((profile_pairing (M := M)).mp Has.holds a b)
 
@@ -69,17 +71,21 @@ theorem collection_iff : s.model.profile .collection ↔ M.profile .collection :
     obtain ⟨y, hy, ht⟩ := hb x hx
     exact ⟨y, (s.mem_turn y b).mpr hy, ht⟩
 
+/-- Transport every Separation instance along the switch. -/
 scoped instance hasSeparation [M.Has .separation] : s.model.Has .separation :=
   ⟨s.separation_iff.mpr Has.holds⟩
 
+/-- Transport functional Replacement to the switched relation. -/
 scoped instance hasReplacement [M.Has .replacement] : s.model.Has .replacement :=
   ⟨s.replacement_iff.mpr Has.holds⟩
 
+/-- Transport Collection to the switched relation. -/
 scoped instance hasCollection [M.Has .collection] : s.model.Has .collection :=
   ⟨s.collection_iff.mpr Has.holds⟩
 
 variable [M.Has .pairing] [M.Has .union] [M.Has .separation]
 
+/-- Union for the switched membership relation. -/
 scoped instance hasUnion : s.model.Has .union where
   holds := by
     apply profile_union.mpr
@@ -95,6 +101,7 @@ scoped instance hasUnion : s.model.Has .union where
       rw [s.twice]
       exact hy
 
+/-- Power Set for the switched membership relation. -/
 scoped instance hasPowerset [M.Has .powerset] : s.model.Has .powerset where
   holds := by
     apply profile_powerset.mpr

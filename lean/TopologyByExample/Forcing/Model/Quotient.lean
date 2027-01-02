@@ -29,9 +29,11 @@ namespace TopologyByExample.Forcing.QuotientSet
 
 open TransitiveModel
 
+/-- Elements of X related to x. -/
 def block (X : ZFSet.{u}) (r : ZFSet.{u} → ZFSet.{u} → Prop) (x : ZFSet.{u}) :=
   ZFSet.sep (fun y ↦ r y x) X
 
+/-- The set of blocks of the given relation on X. -/
 def space (X : ZFSet.{u}) (r : ZFSet.{u} → ZFSet.{u} → Prop) :=
   imageOf X (block X r)
 

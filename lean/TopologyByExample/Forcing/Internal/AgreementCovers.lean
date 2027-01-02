@@ -81,6 +81,7 @@ end Agreement.OnSpace
 
 namespace Internal
 
+/-- The local test of Hp and its preservation under agreement. -/
 def Hp.law : SpaceLaw.{u} Hp where
   test := _
   spec _ _ := Iff.rfl

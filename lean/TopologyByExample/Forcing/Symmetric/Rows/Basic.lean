@@ -43,7 +43,9 @@ theorem unused_row {M : Set ZFSet.{u}} [TransitiveZF M] (B : SizeBound M)
 /-- Forcing by partial functions from `I × J` to two, with the bounds
 needed to find a fresh row and a fresh column. -/
 structure RowForcing (M : Set ZFSet.{u}) [TransitiveZF M] where
+  /-- Set of row indices. -/
   I : ZFSet.{u}
+  /-- Positions within a row. -/
   J : ZFSet.{u}
   rows_mem : I ∈ M
   cols_mem : J ∈ M

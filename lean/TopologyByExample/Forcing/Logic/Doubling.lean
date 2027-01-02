@@ -35,14 +35,14 @@ variable {w i j k x y z d o : M.Domain}
 namespace Arithmetic
 
 /-- The two consecutive successor steps in the recursion equation. -/
-def Advance (M : MembershipModel.{u}) (_ x y : M.Domain) : Prop :=
+def Advance (M : MembershipModel.{u}) (x y : M.Domain) : Prop :=
   ∃ z, M.Next x z ∧ M.Next z y
 
 derive_membership Advance
 
 /-- The graph of n ↦ 2n, with the zero element specified. -/
 def Doubles (M : MembershipModel.{u}) (w o d : M.Domain) : Prop :=
-  M.IsZero o ∧ Iteration.Solves M w w o d (Advance M)
+  M.IsZero o ∧ Iteration.Solves M w w o d (fun _ => Advance M)
 
 derive_membership Doubles unfolding Iteration.Solves
 
@@ -51,12 +51,12 @@ variable [M.Has .extensionality] [M.Has .pairing] [M.Has .union] [M.Has .powerse
 
 theorem doubling (hw : M.Naturals w) : ∃ o d, Doubles M w o d := by
   obtain ⟨o, ho, hz⟩ := hw.zero
-  have ht : ∀ i ∈ w, ∀ x ∈ w, ∃ y ∈ w, Advance M i x y := by
+  have ht : ∀ _i ∈ w, ∀ x ∈ w, ∃ y ∈ w, Advance M x y := by
     intro i _ x hx
     obtain ⟨k, hk, hs⟩ := hw.step _ hx
     obtain ⟨y, hy, ht⟩ := hw.step _ hk
     exact ⟨y, hy, k, hs, ht⟩
-  obtain ⟨d, hd⟩ := hw.recursion ho (Advance M) ht (by
+  obtain ⟨d, hd⟩ := hw.recursion ho (fun _ => Advance M) ht (by
     rintro _ _ _ _ _ _ _ _ ⟨u, hu, hv⟩ ⟨s, hs, ht⟩
     obtain rfl := hu.unique hs
     exact hv.unique ht)

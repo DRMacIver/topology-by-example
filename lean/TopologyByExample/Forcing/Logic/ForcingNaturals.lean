@@ -32,6 +32,7 @@ open NameModel MembershipModel
 
 namespace MembershipModel
 
+/-- The formula for a set containing zero and closed under successor. -/
 abbrev Inductive.formula := ZFFormula.isInductiveSet
 
 theorem Inductive.eval_formula (M : MembershipModel.{u}) (i : Nat) (ρ : Nat → M.Domain) :

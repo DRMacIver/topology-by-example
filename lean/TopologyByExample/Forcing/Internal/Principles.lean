@@ -79,6 +79,7 @@ end Principle
 
 namespace Test
 
+/-- Interpret the signed entry in a transitive model. -/
 def holds (t : Test) : ZFProperty.{u} := fun M _ ↦ t.matchesAt fun c ↦ c.holds M
 
 theorem language (t : Test) (M : Set ZFSet.{u}) [TransitiveZF M] :
@@ -97,6 +98,7 @@ end Test
 
 namespace Row
 
+/-- Interpret every signed entry in a common transitive model. -/
 def holds (r : Row) : ZFProperty.{u} := fun M _ ↦ ∀ t ∈ r, t.holds M
 
 theorem language (r : Row) (M : Set ZFSet.{u}) [TransitiveZF M] :

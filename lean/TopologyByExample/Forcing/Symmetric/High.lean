@@ -72,6 +72,7 @@ def matrix : RowForcing M where
   le_iff := le_iff κ
   compat := compat_of_partial_functions κ.mem κ.card κ.infinite (mem_iff κ) (le_iff κ)
 
+/-- The symmetric system for the high matrix forcing. -/
 abbrev system := (matrix κ).system
 
 theorem closed : ClosedBelow (forcing κ) (side κ) :=

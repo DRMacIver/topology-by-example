@@ -44,8 +44,10 @@ theorem Eventually.combine {P Q R : ZFSet.{u} → Prop} (h : Eventually P) (k : 
   obtain ⟨c, hc, ht⟩ := omega_max ha hb
   exact ⟨c, hc, fun n hn hcn ↦ f n (h _ hn (ht _ hn hcn).1) (k _ hn (ht _ hn hcn).2)⟩
 
+/-- Almost inclusion of subsets of the natural numbers. -/
 def Below (x y : ZFSet.{u}) : Prop := Eventually fun n ↦ n ∈ x → n ∈ y
 
+/-- Equality modulo finite differences. -/
 def Agree (x y : ZFSet.{u}) : Prop := Eventually fun n ↦ n ∈ x ↔ n ∈ y
 
 variable {x y z s t : ZFSet.{u}}

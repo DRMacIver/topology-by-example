@@ -44,6 +44,7 @@ abbrev code (x : M.Domain) := M.upair M.empty x
 abbrev tagA (M : MembershipModel.{u}) [M.Has .pairing] [M.Has .separation] :=
   M.single (M.single M.empty)
 
+/-- The second tag distinguishes the record from the associated atom. -/
 abbrev tagR (M : MembershipModel.{u}) [M.Has .pairing] [M.Has .separation] := M.single (tagA M)
 
 /-- A label awaiting its self-singleton extension. -/

@@ -44,6 +44,7 @@ def matrix : RowForcing M where
     unused_row κ.bound (side_mem κ) (not_hasInjectionIn_cardSuccIn κ.mem) ha hb
       (κ.of_countable ha (isCountableIn_of_isFiniteIn ha hs)) ht
 
+/-- The finite-support symmetric system for the high matrix forcing. -/
 abbrev system := (matrix κ).system
 
 theorem finite : (matrix κ).FiniteSupports := RowForcing.finiteSupports_of_finite rfl

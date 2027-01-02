@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Logic.ForcingTheorem
 public import TopologyByExample.Forcing.Logic.Answers
+public import TopologyByExample.Forcing.Logic.DenseLists
 
 /-!
 # Forcing topology questions together
@@ -60,15 +61,8 @@ theorem decides_sentence (S : NameModel P) (p : P.Condition) (h : φ.IsSentence)
 theorem decides_list (S : NameModel P) (p : P.Condition) (l : List ZFFormula)
     (h : ∀ φ ∈ l, φ.IsSentence) :
     P.DenseBelow p (fun q => ∀ φ ∈ l, S.Decides q φ) := by
-  induction l with
-  | nil => exact fun q _ => ⟨q, P.refl q, fun _ hi => (List.not_mem_nil hi).elim⟩
-  | cons φ l ih =>
-    refine (ih (fun ψ he => h ψ (List.mem_cons_of_mem _ he))).bind fun q _ hq => ?_
-    apply (S.decides_sentence q (h φ List.mem_cons_self)).map
-    intro r hr hφ ψ hψ
-    rcases List.mem_cons.mp hψ with rfl | hψ
-    · exact hφ
-    exact (hq ψ hψ).mono hr
+  exact ForcingOrder.DenseBelow.list (D := fun q φ => S.Decides q φ) l
+    (fun hd hq => hd.mono hq) (fun φ hφ => S.decides_sentence p (h φ hφ))
 
 theorem forces_row (l : Row) :
     S.Forces p (Row.formula l) ↔ ∀ t ∈ l, S.Forces p t.formula := by

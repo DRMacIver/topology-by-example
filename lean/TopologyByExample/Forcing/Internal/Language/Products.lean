@@ -34,6 +34,7 @@ theorem ordered : (view M).Ordered x y D ↔ D.val = ZFSet.pair x.val y.val := b
   let ρ := MembershipModel.cons x (MembershipModel.cons y fun _ ↦ D)
   exact (MembershipModel.eval_ofClass _ (isPair 0 1 2) ρ).trans (realize_isPair trans D.property)
 
+/-- The product of two sets, packaged as an object of the model. -/
 abbrev product (X Y : Obj M) : Obj M := ⟨ZFSet.prod X.val Y.val, prod_mem X.property Y.property⟩
 
 theorem inProduct : (view M).InProduct X Y D ↔ D.val ∈ ZFSet.prod X.val Y.val :=

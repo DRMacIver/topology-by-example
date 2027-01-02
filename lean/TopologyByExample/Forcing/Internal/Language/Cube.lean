@@ -34,6 +34,7 @@ variable {w x y n X Y A B τ U V g f D : Obj M}
 
 variable {I F : Obj M}
 
+/-- The topology of the cube as an object of the model. -/
 abbrev cubeOpens (I : Obj M) : Obj M :=
   ⟨InternalCube.opens M I.val, InternalCube.opens_mem I.property⟩
 

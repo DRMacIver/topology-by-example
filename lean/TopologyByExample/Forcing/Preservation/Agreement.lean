@@ -31,6 +31,7 @@ open TransitiveModel
 /-- An extension with no new sequences of ground objects shorter than
 the cutoff. Include ω among the permitted lengths. -/
 structure Agreement (M N : Set ZFSet.{u}) where
+  /-- Strict upper bound on the lengths of the preserved sequences. -/
   cutoff : ZFSet.{u}
   short : ShortSequences M N cutoff
   omega : ZFSet.omega ∈ cutoff

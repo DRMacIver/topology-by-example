@@ -39,6 +39,7 @@ variable [M.Has .extensionality] [M.Has .pairing] [M.Has .union] [M.Has .powerse
   [M.Has .separation] {s}
   {x y a b X Y A B D w U V τ σ f g : M.Domain}
 
+/-- The induced permutation of sets with the action on elements fixed. -/
 abbrev onSets (s : Switch M) : Perm M := (Perm.ident M).lift s
 
 namespace Arithmetic

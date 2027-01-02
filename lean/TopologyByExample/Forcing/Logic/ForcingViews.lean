@@ -125,8 +125,8 @@ private def body (n : Name) (atom : Bool) (p S P : Ident) :
   let (rhs, rules) ← (read ⟨P, S, p, xs, 0⟩ e).run #[]
   return (xs, rhs, rules)
 
-private def derive (id : Ident) (atom : Bool) : CommandElabM Unit := do
-  let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
+/-- Compile the forcing view in the namespace of an existing formula. -/
+def deriveView (id : Ident) (n : Name) (atom : Bool) : CommandElabM Unit := do
   let code := mkIdent (n ++ `formula)
   let target := mkIdentFrom id (`_root_ ++ n ++ `forcing)
   let rule := mkIdentFrom id (`_root_ ++ n ++ `force_formula)
@@ -230,6 +230,10 @@ private def derive (id : Ident) (atom : Bool) : CommandElabM Unit := do
     theorem $mono {$P : ForcingOrder} {$S : NameModel $P} {$p q : ForcingOrder.Condition $P}
         $[{$xs : $types}]* (h : $target $S $p $xs*) (hq : ForcingOrder.le $P q $p) :
         $target $S q $xs* := ForcingOrder.Regular.mono ($regular $S $xs*) h hq))
+
+private def derive (id : Ident) (atom : Bool) : CommandElabM Unit := do
+  let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
+  deriveView id n atom
 
 /-- Derive a compositional forcing condition from a first-order formula. -/
 elab "derive_forcing " id:ident : command => derive id false

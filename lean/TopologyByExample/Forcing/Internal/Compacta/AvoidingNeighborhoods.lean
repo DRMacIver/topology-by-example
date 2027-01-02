@@ -33,6 +33,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {S : Space M}
 
 /-- A uniform choice of neighbourhoods avoiding closures of countable subsets. -/
 structure AvoidingNeighborhoods (A : S.Part) (x : ZFSet.{u}) where
+  /-- A neighbourhood assignment avoiding the given countable subsets. -/
   graph : ZFSet.{u}
   mem : graph ∈ M
   avoids : ∀ B ∈ powersetIn M A.val, IsCountableIn M B →

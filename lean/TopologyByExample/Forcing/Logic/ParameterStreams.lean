@@ -61,9 +61,11 @@ open Parameters
 
 variable {P : M.Domain → Prop} {R : M.Domain → M.Domain → Prop}
 
+/-- Parameter assignment of the chosen definition of a unary predicate. -/
 def ClassDef.params (h : M.ClassDef P) : Nat → M.Domain :=
   Classical.choose (Classical.choose_spec h.formula)
 
+/-- Parameter assignment of the chosen definition of a binary relation. -/
 def RelDef.params (h : M.RelDef R) : Nat → M.Domain :=
   Classical.choose (Classical.choose_spec h.formula)
 
@@ -73,6 +75,7 @@ def ClassDef.instantiate (h : M.ClassDef P) (i k offset : Nat) : ZFFormula :=
     | 0 => i
     | n + 1 => atIndex k n + offset
 
+/-- Apply the relation to two indices and shift its parameter stream. -/
 def RelDef.instantiate (h : M.RelDef R) (i j k offset : Nat) : ZFFormula :=
   (Classical.choose h.formula).reindex fun
     | 0 => i

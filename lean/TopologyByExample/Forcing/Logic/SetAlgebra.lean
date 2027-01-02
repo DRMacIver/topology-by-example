@@ -84,11 +84,17 @@ end
 
 namespace SetNotation
 
+/-- The empty set obtained by Separation. -/
 scoped instance [M.Has .separation] : EmptyCollection M.Domain := ⟨M.empty⟩
+/-- Binary intersection formed by Separation. -/
 scoped instance [M.Has .separation] : Inter M.Domain := ⟨M.meet⟩
+/-- Relative complement in the model. -/
 scoped instance [M.Has .separation] : SDiff M.Domain := ⟨M.diff⟩
+/-- Binary union formed using Pairing and Union. -/
 scoped instance [M.Has .pairing] [M.Has .union] : Union M.Domain := ⟨M.join⟩
+/-- A singleton formed using Pairing. -/
 scoped instance [M.Has .pairing] : _root_.Singleton M.Domain M.Domain := ⟨M.single⟩
+/-- Adjoin one element by binary union with a singleton. -/
 scoped instance [M.Has .pairing] [M.Has .union] : Insert M.Domain M.Domain := ⟨M.insert⟩
 
 @[simp] theorem mem_union [M.Has .pairing] [M.Has .union] : x ∈ a ∪ b ↔ x ∈ a ∨ x ∈ b :=

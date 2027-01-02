@@ -44,6 +44,7 @@ variable {α : Type u} {R : α → α → Prop} {x y z : α}
 /-- Either orientation of the matching. -/
 abbrev Adjacent (R : α → α → Prop) (x y : α) : Prop := R x y ∨ R y x
 
+/-- Exchange matched points and leave unmatched points fixed. -/
 def move (R : α → α → Prop) (x : α) : α := by
   classical
   exact if h : ∃ y, Adjacent R x y then h.choose else x

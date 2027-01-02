@@ -41,9 +41,11 @@ variable [M.Has .extensionality] [M.Has .pairing] [M.Has .union] [M.Has .powerse
 variable {w A E D x y p q U V S T : M.Domain}
 
 
+/-- The centre belongs to S, or S contains infinity and T misses the branch. -/
 abbrev Claims (S T E : M.Domain) : Prop :=
   centre E ∈ S ∨ (M.empty ∈ S ∧ ∀ p, On E p → p ∉ T)
 
+/-- The extension of S along the branches it claims, avoiding T. -/
 def region (A S T : M.Domain) : M.Domain :=
   M.cut (carrier A) fun p => p ∈ S ∨ p ∉ T ∧ ∃ E ∈ A, On E p ∧ Claims S T E
 

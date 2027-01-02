@@ -75,20 +75,20 @@ theorem diff_empty (a : M.Domain) : a \ ∅ = a := by
 
 derive_law diff_empty
 
-example : diff_empty.assumptions = [.extensionality, .separation] := rfl
+example : diffEmpty.assumptions = [.extensionality, .separation] := rfl
 
 omit [M.Has .pairing] [M.Has .union] [M.Has .separation] in
 theorem pow_eq (h : Topology.Power M a b) : b = M.power a := h.eq_power
 
 derive_law pow_eq
-example : pow_eq.assumptions = [.extensionality, .powerset] := rfl
+example : powEq.assumptions = [.extensionality, .powerset] := rfl
 
 omit [M.Has .pairing] [M.Has .union] [M.Has .powerset] in
 theorem subset_cut (a : M.Domain) : M.cut a (fun x => x ∈ a) = a :=
   ext fun _ => mem_cut.trans ⟨And.left, fun h => ⟨h, h⟩⟩
 
 derive_law subset_cut
-example : subset_cut.assumptions = [.extensionality, .separation] := rfl
+example : subsetCut.assumptions = [.extensionality, .separation] := rfl
 
 end
 

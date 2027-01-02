@@ -27,21 +27,26 @@ open ZFFormula
 
 variable (M : MembershipModel.{u})
 
+/-- The internal ordered pair of x and y is p. -/
 def Ordered (x y p : M.Domain) : Prop := M.eval (isPair 0 1 2) (cons x (cons y fun _ => p))
 
+/-- The formula characterizing an ordered pair. -/
 abbrev Ordered.formula := ZFFormula.isPair
 
 theorem Ordered.eval_formula (i j k : Nat) (ρ : Nat → M.Domain) :
     M.eval (formula i j k) ρ ↔ M.Ordered (ρ i) (ρ j) (ρ k) := Iff.rfl
 
+/-- p is an ordered pair with respective entries in X and Y. -/
 def InProduct (X Y p : M.Domain) : Prop := ∃ x ∈ X, ∃ y ∈ Y, M.Ordered x y p
 
 derive_membership InProduct
 
+/-- P is the Cartesian product of X and Y. -/
 def Product (X Y P : M.Domain) : Prop := ∀ z, z ∈ P ↔ M.InProduct X Y z
 
 derive_membership Product
 
+/-- All members of R are ordered pairs in the indicated rectangle. -/
 def RelationOn (X Y R : M.Domain) : Prop := ∀ z ∈ R, M.InProduct X Y z
 
 derive_membership RelationOn

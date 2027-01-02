@@ -56,6 +56,7 @@ theorem mem_side : x ∈ side E z ↔ x ∈ E ∧ z ∈ x := mem_cut
 
 variable [M.Has .union]
 
+/-- Elements that distinguish at least two members of E. -/
 abbrev cuts (E : M.Domain) : M.Domain :=
   M.cut (M.sUnion E) fun z => ∃ y ∈ E, z ∉ y
 

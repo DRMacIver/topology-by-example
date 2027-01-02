@@ -31,11 +31,13 @@ open ZFFormula
 variable {M : MembershipModel.{u}}
 
 
+/-- A transitive set of transitive sets, as in the legacy Choice sentence. -/
 def WeakOrdinal (M : MembershipModel.{u}) (A : M.Domain) : Prop :=
   M.TransitiveSet A ∧ ∀ i ∈ A, M.TransitiveSet i
 
 derive_membership WeakOrdinal
 
+/-- A function from A to X hitting every member of X. -/
 def Onto (M : MembershipModel.{u}) (A X f : M.Domain) : Prop :=
   M.Maps A X f ∧ ∀ x ∈ X, ∃ i ∈ A, M.Edge f i x
 

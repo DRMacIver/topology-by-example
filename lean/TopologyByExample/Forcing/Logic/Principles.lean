@@ -104,8 +104,10 @@ def matchesAt (v : Principle → Prop) : Test → Prop
   | .yes c => v c
   | .no c => ¬ v c
 
+/-- Evaluate a signed answer in a membership structure. -/
 def read (t : Test) (M : MembershipModel.{u}) : Prop := t.matchesAt fun c => c.read M
 
+/-- Keep the sign as an explicit first-order connective. -/
 def formula : Test → ZFFormula
   | .yes c => c.formula
   | .no c => c.formula.not
@@ -125,8 +127,10 @@ abbrev Row := List Test
 
 namespace Row
 
+/-- All signed entries hold in this one structure. -/
 def read (r : Row) (M : MembershipModel.{u}) : Prop := ∀ t ∈ r, t.read M
 
+/-- Conjoin the entries, with a valid sentence for the empty row. -/
 def formula : Row → ZFFormula
   | [] => .all (.eq 0 0)
   | t :: r => .and t.formula (formula r)

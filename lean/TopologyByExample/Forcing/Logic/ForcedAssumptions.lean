@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Logic.NamedAxioms
+public import TopologyByExample.Forcing.Logic.ExpandedZF
 public import TopologyByExample.Forcing.Logic.ForcingTheorem
 
 /-!
@@ -46,6 +46,16 @@ theorem ForcesTheory.named {T : AxiomSystem} {L : List SetAxiom}
       cases a <;> first | exact trivial | apply absurd ha; decide) :
     S.ForcesTheory p (AxiomSystem.named L).theory :=
   h.implies (AxiomSystem.extends_named hs).implies
+
+/-- A proof using e.g. functional Replacement or inductive Infinity
+can be used with TBE's presentation of ZF as well. -/
+theorem ForcesTheory.from_zf {L : List SetAxiom}
+    (h : S.ForcesTheory p AxiomSystem.zf.theory)
+    (hs : ∀ a ∈ L, AxiomSystem.expandedZF.uses a := by
+      intro a ha
+      cases a <;> first | exact trivial | apply absurd ha; decide) :
+    S.ForcesTheory p (AxiomSystem.named L).theory :=
+  (h.implies AxiomSystem.zf_implies_expanded).named hs
 
 end NameModel
 

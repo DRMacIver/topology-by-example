@@ -45,6 +45,7 @@ abbrev Near (w A U : M.Domain) : Prop :=
   (M.empty ∈ U → CofiniteOn M w A fun E => ∀ p, On E p → p ∈ U) ∧
   ∀ E ∈ A, centre E ∈ U → CofiniteOn M w E fun x => tip E x ∈ U
 
+/-- Open subsets of the fan under the local neighbourhood conditions. -/
 def opens (w A : M.Domain) : M.Domain := M.cut (M.power (carrier A)) (Near w A)
 
 theorem mem_opens : U ∈ opens w A ↔ U ⊆ carrier A ∧ Near w A U :=

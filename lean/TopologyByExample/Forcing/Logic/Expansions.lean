@@ -30,6 +30,7 @@ open ZFFormula
 variable (M : MembershipModel.{u})
 
 
+/-- An indexed family of pairwise disjoint opens around the points of D. -/
 def DisjointExpansion (X τ D : M.Domain) : Prop :=
   ∃ f, Subsets M D X f ∧
     (∀ x ∈ D, At M f x fun U => U ∈ τ ∧ x ∈ U) ∧
@@ -38,6 +39,8 @@ def DisjointExpansion (X τ D : M.Domain) : Prop :=
 
 derive_membership DisjointExpansion unfolding At
 
+/-- In a normal first-countable T₁ space a closed discrete set of size at most ℵ₁ has a
+disjoint open expansion. -/
 def F : Prop := ∃ w, M.Naturals w ∧ ∃ κ, M.Hartogs w κ ∧ ForSpaces M fun X τ =>
   Normal M X τ → T1 M X τ → FirstCountable M w X τ →
     ∀ D, D ⊆ X → Closed M X τ D → DiscreteIn M τ D →

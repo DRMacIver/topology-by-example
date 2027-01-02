@@ -55,6 +55,7 @@ theorem paracompact :
     (ex fun _ ↦ ex_subsets fun _ hg ↦ and_congr (indexedCover hg)
       (and_congr (locallyFiniteFamily hg) (refines hf hg)))
 
+/-- The traces on Y of opens in τ. -/
 abbrev subspace (τ Y : Obj M) : Obj M :=
   ⟨Internal.subspaceOpens M τ.val Y.val, Internal.subspaceOpens_mem τ.property Y.property⟩
 

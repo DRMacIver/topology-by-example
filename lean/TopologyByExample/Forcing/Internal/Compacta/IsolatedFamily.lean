@@ -34,6 +34,7 @@ variable {M : Set ZFSet.{u}} [TransitiveZF M]
 disjoint from all the others. -/
 structure IsolatedFamily (S : Space M) (I : ZFSet.{u}) where
   index_mem : I ∈ M
+  /-- The defining relation between indices and points. -/
   rel : ZFSet.{u} → ZFSet.{u} → Prop
   definable : Definable2 M rel
   realize : ∀ i ∈ I, ∃ x ∈ S.carrier, rel i x

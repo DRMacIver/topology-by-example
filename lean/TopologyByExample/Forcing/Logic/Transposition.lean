@@ -31,7 +31,9 @@ variable {M : MembershipModel.{u}}
 
 /-- A pair of objects whose roles as containers will be exchanged. -/
 structure Transposition (M : MembershipModel.{u}) where
+  /-- First container of the transposition. -/
   left : M.Domain
+  /-- Second container of the transposition. -/
   right : M.Domain
 
 namespace Transposition

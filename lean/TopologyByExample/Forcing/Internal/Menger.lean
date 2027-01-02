@@ -48,6 +48,7 @@ Keep countability explicit since a countable union of finite sets may fail
 to be countable in ZF. -/
 structure Levels (M : Set ZFSet.{u}) (I : ZFSet.{u}) where
   count : IsCountableIn M I
+  /-- The index belongs to the specified finite level. -/
   fits : ZFSet.{u} → ZFSet.{u} → Prop
   definable : Definable2 M fits
   finite : ∀ k ∈ ZFSet.omega, {i | i ∈ I ∧ fits i k}.Finite

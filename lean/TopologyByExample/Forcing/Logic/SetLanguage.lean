@@ -32,6 +32,7 @@ variable (M : MembershipModel.{u})
 /-- A coded ordered pair occurs in a graph. -/
 def Edge (g x y : M.Domain) : Prop := M.eval (edge 0 1 2) (cons g (cons x fun _ => y))
 
+/-- The edge relation of a graph in the membership language. -/
 abbrev Edge.formula := ZFFormula.edge
 
 theorem Edge.eval_formula (i j k : Nat) (ρ : Nat → M.Domain) :
@@ -40,6 +41,7 @@ theorem Edge.eval_formula (i j k : Nat) (ρ : Nat → M.Domain) :
 /-- A graph with domain a and range contained in b. -/
 def Maps (a b g : M.Domain) : Prop := M.eval (isFunc 0 1 2) (cons a (cons b fun _ => g))
 
+/-- The graph of a total function with specified domain and target. -/
 abbrev Maps.formula := ZFFormula.isFunc
 
 theorem Maps.eval_formula (i j k : Nat) (ρ : Nat → M.Domain) :
@@ -48,11 +50,13 @@ theorem Maps.eval_formula (i j k : Nat) (ρ : Nat → M.Domain) :
 /-- There is an injection in the structure. -/
 def BoundedBy (a b : M.Domain) : Prop := M.eval (embedsIn 0 1) (cons a fun _ => b)
 
+/-- The first-order test for the existence of an injection. -/
 abbrev BoundedBy.formula := ZFFormula.embedsIn
 
 theorem BoundedBy.eval_formula (i j : Nat) (ρ : Nat → M.Domain) :
     M.eval (formula i j) ρ ↔ M.BoundedBy (ρ i) (ρ j) := Iff.rfl
 
+/-- The equation specifying the union of a set. -/
 abbrev UnionOf.formula := ZFFormula.unionOf
 
 theorem UnionOf.eval_formula (i j : Nat) (ρ : Nat → M.Domain) :

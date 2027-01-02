@@ -29,10 +29,12 @@ open ZFFormula
 variable (M : MembershipModel.{u})
 
 
+/-- Every element of this set is included in it. -/
 def TransitiveSet (a : M.Domain) : Prop := ∀ b ∈ a, b ⊆ a
 
 derive_membership TransitiveSet
 
+/-- Every inhabited subset has a membership-minimal element. -/
 def WellFoundedOn (a : M.Domain) : Prop :=
   ∀ b, b ⊆ a → (∃ x, x ∈ b) → ∃ x ∈ b, ∀ y ∈ b, y ∉ x
 

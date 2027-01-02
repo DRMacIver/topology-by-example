@@ -31,6 +31,7 @@ open TransitiveModel
 /-- A definable size bound stable under adjoining single points, binary
 unions and images of partial functions. -/
 structure SizeBound (M : Set ZFSet.{u}) where
+  /-- The sets satisfying this size bound. -/
   small : ZFSet.{u} → Prop
   definable : Definable1 M small
   empty : small ∅

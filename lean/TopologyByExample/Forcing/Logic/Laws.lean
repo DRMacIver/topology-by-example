@@ -70,6 +70,15 @@ private def analyze (n : Name) (hm : Ident) (unfold : Array Name) : MetaM Law :=
       throwError "the statement uses a term with no defining relation: {parameters[0]!}"
     return ⟨code, rules, axioms, introArgs, proofArgs⟩
 
+/-- Place generated definitions under a camel-case name, even when
+the source theorem uses Lean's usual snake case for theorems. -/
+def lawName : Name → Name
+  | .str p s =>
+    match s.splitOn "_" with
+    | [] => .str p s
+    | first :: more => .str p (more.foldl (fun out word => out ++ word.capitalize) first)
+  | n => n
+
 /-- Record a proof's model axioms and prove its sentence in the corresponding theory. -/
 syntax "derive_law " ident (" unfolding " ident+)? : command
 
@@ -81,7 +90,7 @@ elab_rules : command
   let m := mkIdent `V
   let hm := mkIdent `hm
   let a ← liftTermElabM <| analyze decl hm names
-  let label (suffix : Name) := mkIdentFrom id (`_root_ ++ decl ++ suffix)
+  let label (suffix : Name) := mkIdentFrom id (`_root_ ++ lawName decl ++ suffix)
   let code := label `formula
   let closed := label `closed
   let assumptions := label `assumptions

@@ -41,22 +41,27 @@ derive_membership FrechetUrysohn
 def OnCantor (P : M.Domain → M.Domain → M.Domain → Prop) : Prop :=
   ∃ w, M.Naturals w ∧ ∃ X τ, Cube.Presents M w w X τ ∧ P w X τ
 
+/-- Cantor space has countable tightness. -/
 def CantorTight : Prop := OnCantor M (CountablyTight M)
 
 derive_membership CantorTight unfolding OnCantor
 
+/-- Cantor space is sequential. -/
 def CantorSequential : Prop := OnCantor M (Sequential M)
 
 derive_membership CantorSequential unfolding OnCantor
 
+/-- Cantor space is sequentially compact. -/
 def CantorSeqCompact : Prop := OnCantor M (SeqCompact M)
 
 derive_membership CantorSeqCompact unfolding OnCantor
 
+/-- Cantor space is Fréchet–Urysohn. -/
 def CantorFrechet : Prop := OnCantor M (FrechetUrysohn M)
 
 derive_membership CantorFrechet unfolding OnCantor
 
+/-- Cantor space is compact. -/
 def CantorCompact : Prop := OnCantor M (Compact M)
 
 derive_membership CantorCompact unfolding OnCantor

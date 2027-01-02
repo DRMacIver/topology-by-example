@@ -32,6 +32,7 @@ variable {M : MembershipModel.{u}}
 
 variable {A T w : M.Domain}
 
+/-- T is the least transitive superset of A. -/
 def IsTransitiveClosure (M : MembershipModel.{u}) (A T : M.Domain) : Prop :=
   A ⊆ T ∧ M.TransitiveSet T ∧ ∀ B, A ⊆ B → M.TransitiveSet B → T ⊆ B
 

@@ -79,9 +79,11 @@ theorem corson (ha : A ∈ M) : HasCorsonFamily M (carrier A) (opens M A) := by
   obtain ⟨i, hi, hh⟩ := separating hp hq hne
   exact ⟨i, hi, by rw [he _ hi]; exact hh⟩
 
+/-- The branch is allocated to S by its centre or by the point at infinity. -/
 def claims (S T E : ZFSet.{u}) : Prop :=
   centre E ∈ S ∨ (∅ ∈ S ∧ ∀ p ∈ branch E, p ∉ T)
 
+/-- Enlarge S along the branches it claims while avoiding T. -/
 def region (A S T : ZFSet.{u}) :=
   ZFSet.sep (fun p ↦ p ∈ S ∨ p ∉ T ∧ ∃ E ∈ A, p ∈ branch E ∧ claims S T E) (carrier A)
 

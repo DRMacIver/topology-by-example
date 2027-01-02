@@ -41,6 +41,7 @@ def Principle.decided (M : Set ZFSet.{u}) [TransitiveZF M] : Principle → Prop
   | .F => ¬ Internal.F M
   | _ => True
 
+/-- The lower comparison determines this entry for either sign. -/
 def Test.decided (M : Set ZFSet.{u}) [TransitiveZF M] : Test → Prop
   | .yes c | .no c => c.decided M
 

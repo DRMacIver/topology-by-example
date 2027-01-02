@@ -58,12 +58,15 @@ theorem back_definable : M.MapDef p.back :=
     ⟨fun e => (congrArg p.back e.symm).trans (p.left b),
       fun e => (congrArg p.send e.symm).trans (p.right a)⟩
 
+/-- Inverse permutation, exchanging the image and preimage operations. -/
 def symm : Perm M :=
   ⟨p.back, p.send, p.right, p.left, p.back_definable, p.preimages, p.images⟩
 
+/-- The identity permutation of the model. -/
 def ident (M : MembershipModel.{u}) : Perm M :=
   ⟨id, id, fun _ => rfl, fun _ => rfl, .id M, rep_mem, rep_mem⟩
 
+/-- Apply q and then p. -/
 def comp : Perm M where
   send x := p.send (q.send x)
   back x := q.back (p.back x)
@@ -97,6 +100,7 @@ theorem send_image (x a : M.Domain) : p.send x ∈ p.image a ↔ x ∈ a := by
 
 end Perm
 
+/-- The permutation induced by a definable involution. -/
 def Switch.perm (s : Switch M) [M.Has .pairing] [M.Has .union] [M.Has .separation] : Perm M :=
   ⟨s.turn, s.turn, s.twice, s.twice, s.definable, s.image, s.image⟩
 

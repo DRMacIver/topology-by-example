@@ -32,7 +32,9 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {S : Space M}
 
 /-- A set of points indexed by reals and represented by ultrafilters along `d`. -/
 structure UltraFamily (d : S.Sequence) (H : S.Part) where
+  /-- The enumeration of the given set of points by reals. -/
   points : ZFSet.{u}
+  /-- The ultrafilter associated to each index of the enumeration. -/
   sets : ZFSet.{u}
   points_mem : points ∈ M
   sets_mem : sets ∈ M

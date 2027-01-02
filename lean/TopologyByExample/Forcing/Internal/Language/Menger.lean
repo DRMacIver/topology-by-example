@@ -47,6 +47,7 @@ theorem rectangular :
   simp only [product_iff, exists_eq_left]
   exact and_congr mem included
 
+/-- The open sets of the product inside the model. -/
 abbrev productOpens (X τ Y σ : Obj M) : Obj M :=
   ⟨Internal.productOpens M X.val τ.val Y.val σ.val, by
     in_model [X.property, τ.property, Y.property, σ.property]⟩
@@ -69,6 +70,7 @@ theorem mengerProduct : MengerProduct (view M) (omega M) X τ Y σ ↔
   simp only [product_iff, exists_eq_left, productOpens_iff]
   exact mengerOpen
 
+/-- The topology of X inherited from Cantor space. -/
 abbrev cantorOpens (X : Obj M) : Obj M :=
   ⟨Internal.cantorOpens M X.val, by in_model [X.property]⟩
 

@@ -30,11 +30,13 @@ open ZFFormula
 variable {M : MembershipModel.{u}}
 
 
+/-- The formula for an object with no members. -/
 abbrev IsZero.formula := ZFFormula.isEmpty
 
 theorem IsZero.eval_formula (M : MembershipModel.{u}) (i : Nat) (ρ : Nat → M.Domain) :
     M.eval (formula i) ρ ↔ M.IsZero (ρ i) := eval_isEmpty _ _
 
+/-- The formula for the successor of a von Neumann ordinal. -/
 abbrev Next.formula := ZFFormula.isSucc
 
 theorem Next.eval_formula (M : MembershipModel.{u}) (i j : Nat) (ρ : Nat → M.Domain) :
@@ -86,6 +88,12 @@ theorem pair_mem_product : M.pair x y ∈ product X Y ↔ x ∈ X ∧ y ∈ Y :=
     obtain ⟨rfl, rfl⟩ := pair_injective (ordered_iff.mp e)
     exact ⟨hu, hv⟩
   · exact fun ⟨hx, hy⟩ => ⟨_, hx, _, hy, ordered_iff.mpr rfl⟩
+
+theorem Maps.subset_product {A B C f : M.Domain}
+    (h : M.Maps A B f) (ha : A ⊆ C) : f ⊆ product C B := by
+  intro p hp
+  obtain ⟨x, hx, y, hy, rfl⟩ := (maps_iff.mp h).proper p hp
+  exact pair_mem_product.mpr ⟨ha _ hx, hy⟩
 
 omit [M.Has .union] [M.Has .powerset] [M.Has .separation] in
 theorem triple_iff : M.Triple t i x y ↔ M.Edge t (M.pair i x) y := by

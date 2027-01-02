@@ -53,6 +53,7 @@ theorem ordinal : (view M).Ordinal X ↔ X.val.IsOrdinal := by
   exact ((ho.mem (mem.mp hx)).mem_trichotomous (ho.mem (mem.mp hy))).imp id
     (Or.imp Subtype.ext id)
 
+/-- The model's first uncountable ordinal. -/
 abbrev firstUncountable (M : Set ZFSet.{u}) [TransitiveZF M] : Obj M :=
   ⟨aleph1In M, aleph1In_mem⟩
 

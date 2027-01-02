@@ -87,6 +87,7 @@ theorem satisfies_countableUnions_iff : Satisfies M countableUnions ↔ Countabl
   subst b
   exact h
 
+/-- The countable union principle as a sentence over transitive ZF. -/
 def CountableUnionsIn.statement : Statement.{u} (fun M _ ↦ CountableUnionsIn M) :=
   ⟨countableUnions, rfl, fun _ _ ↦ satisfies_countableUnions_iff⟩
 

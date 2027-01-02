@@ -84,14 +84,14 @@ derive_law by_infinity
 derive_forcing_law by_separation as forced_by_separation
 derive_forcing_law by_infinity as forced_by_infinity
 
-example : by_separation.assumptions = [.separation] := rfl
-example : by_infinity.assumptions = [.infinity] := rfl
-example : by_separation.formula = by_infinity.formula := rfl
+example : bySeparation.assumptions = [.separation] := rfl
+example : byInfinity.assumptions = [.infinity] := rfl
+example : bySeparation.formula = byInfinity.formula := rfl
 
 example : Overlap.symm.assumptions = [] := rfl
 example : Maps.total.assumptions = [] := rfl
 example : Maps.unique.assumptions = [.extensionality, .pairing] := rfl
-example : empty_unique.assumptions = [.extensionality] := rfl
+example : emptyUnique.assumptions = [.extensionality] := rfl
 
 universe v
 

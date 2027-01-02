@@ -31,9 +31,12 @@ variable (M : MembershipModel.{u})
 /-- Inclusion for the interpreted membership relation. -/
 def Included (a b : M.Domain) : Prop := ∀ x, M.mem x a → M.mem x b
 
+/-- Use the membership relation of this structure for `∈`. -/
 scoped instance membership : Membership M.Domain M.Domain := ⟨fun a x => M.mem x a⟩
+/-- Use inclusion as evaluated in this structure for `⊆`. -/
 scoped instance inclusion : HasSubset M.Domain := ⟨M.Included⟩
 
+/-- The formula asserting inclusion of two sets. -/
 abbrev Included.formula := ZFFormula.subset
 
 theorem Included.eval_formula (i j : Nat) (ρ : Nat → M.Domain) :
@@ -41,6 +44,7 @@ theorem Included.eval_formula (i j : Nat) (ρ : Nat → M.Domain) :
   rw [formula, subset, eval_ball]
   rfl
 
+/-- The formula specifying the least inductive set. -/
 abbrev Naturals.formula := ZFFormula.isNaturalNumbers
 
 theorem Naturals.eval_formula (i : Nat) (ρ : Nat → M.Domain) :

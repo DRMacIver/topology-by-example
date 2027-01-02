@@ -36,8 +36,10 @@ variable {x y z p q r : M.Domain}
 variable [M.Has .union]
 
 
+/-- Exchange endpoints of the matching and fix all other columns. -/
 abbrev turn (x : M.Domain) := Matching.move links x
 
+/-- The membership structure obtained by permuting those columns. -/
 abbrev world (M : MembershipModel.{u}) [M.Has .pairing] [M.Has .separation] [M.Has .union] :=
   M.twist (turn (M := M))
 

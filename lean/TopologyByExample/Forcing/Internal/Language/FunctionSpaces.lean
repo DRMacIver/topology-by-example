@@ -31,6 +31,7 @@ open MembershipModel.Topology
 
 variable {w x y n X Y A B τ U V g f D : Obj M}
 
+/-- The k-th von Neumann numeral in the transitive model. -/
 abbrev numeral (M : Set ZFSet.{u}) [TransitiveZF M] (k : ℕ) : Obj M :=
   ⟨zfNat k, trans omega_mem (zfNat_mem_omega k)⟩
 
@@ -53,6 +54,7 @@ theorem two : (view M).Two x ↔ x = numeral M 2 := by
   unfold MembershipModel.Two
   simp only [zero, exists_eq_left, next]
 
+/-- The model's set of functions from X to Y. -/
 abbrev functions (X Y : Obj M) : Obj M :=
   ⟨funsIn M X.val Y.val, funsIn_mem X.property Y.property⟩
 

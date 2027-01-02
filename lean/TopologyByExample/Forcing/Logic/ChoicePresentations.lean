@@ -65,10 +65,10 @@ open AxiomSystem
 
 theorem OrdinalChoice.equivalence :
     Provable zfWithoutFoundation.theory (OrdinalChoice.formula.iff choiceFunctions) :=
-  ordinalChoice_iff.proof.over zfWithoutFoundation
+  ordinalChoiceIff.proof.over zfWithoutFoundation
 
 theorem choice_equivalence : Provable zf.theory (zfcChoice.iff choiceFunctions) :=
-  legacy_iff.proof.over_zf
+  legacyIff.proof.over_zf
 
 theorem Models.choice_iff (h : M.Models zf.theory) : M.Holds zfcChoice ↔ M.Holds choiceFunctions :=
   ⟨fun k => (M.holds_imp _ _ (by rfl)).mp (h.sound choice_equivalence.forward) k,

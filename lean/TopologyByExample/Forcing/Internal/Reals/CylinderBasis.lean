@@ -74,6 +74,7 @@ def levels (M : Set ZFSet.{u}) [TransitiveZF M] : Levels M rndBinSeqs where
     obtain ⟨n, hn⟩ := BinarySequence.seq_dom hs
     exact ⟨_, zfNat_mem_omega n, fun _ h ↦ hn ▸ h⟩
 
+/-- The indexed basis restricted to the subspace X. -/
 abbrev sub (h : X ∈ powersetIn M (cantorRealsIn M)) :=
   (basis M).trace ((basis M).space.part h)
 

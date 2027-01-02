@@ -58,6 +58,7 @@ end SizeBound
 
 /-- An infinite cardinal of the ground, with its model and size hypotheses. -/
 structure InfiniteCardinalIn (M : Set ZFSet.{u}) where
+  /-- The ordinal representing the ground cardinal. -/
   val : ZFSet.{u}
   mem : val ∈ M
   card : IsCardinalIn M val

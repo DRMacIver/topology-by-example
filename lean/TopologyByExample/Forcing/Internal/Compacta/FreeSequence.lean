@@ -34,6 +34,7 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M] {S : Space M}
 /-- A free sequence with a closed neighbourhood separating every final segment
 from the closure of the preceding initial segment. -/
 structure FreeSequence (S : Space M) where
+  /-- The graph of the free sequence. -/
   graph : ZFSet.{u}
   mem : graph ∈ M
   func : ZFSet.IsFunc (aleph1In M) S.carrier graph

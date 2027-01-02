@@ -38,11 +38,6 @@ variable [M.Has .extensionality] [M.Has .pairing] [M.Has .union] [M.Has .powerse
 
 variable {A B C f w : M.Domain}
 
-theorem Maps.subset_product (h : M.Maps A B f) (ha : A ⊆ C) : f ⊆ product C B := by
-  intro p hp
-  obtain ⟨x, hx, y, hy, rfl⟩ := (maps_iff.mp h).proper p hp
-  exact pair_mem_product.mpr ⟨ha _ hx, hy⟩
-
 theorem BoundedBy.union_of_injections (ha : M.BoundedBy A w) (hw : M.Naturals w)
     (hb : M.UnionOf A B) (hf : M.Maps A C f)
     (hi : ∀ x ∈ A, ∀ u, M.Edge f x u → M.Injects x w u) : M.BoundedBy B w := by

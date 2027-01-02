@@ -40,6 +40,7 @@ variable [M.Has .extensionality] [M.Has .pairing] [M.Has .union] [M.Has .powerse
 variable {w A E D x y p q U V S T : M.Domain}
 
 
+/-- Basic open sets used in the separating family. -/
 def basics (w A : M.Domain) : M.Domain :=
   M.cut (opens w A) (Basic A) (by set_definable unfolding branch)
 

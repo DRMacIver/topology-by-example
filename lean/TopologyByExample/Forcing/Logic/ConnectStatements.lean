@@ -30,6 +30,7 @@ variable {Q R : ZFProperty.{u}} (p : Statement Q) (q : Statement R)
 def congr (h : ∀ M [TransitiveZF M], Q M ↔ R M) : Statement R :=
   ⟨p.sentence, p.closed, fun M _ ↦ (p.iff_satisfies M).trans (h M)⟩
 
+/-- Disjoin the sentences and their interpretations. -/
 protected def or : Statement (fun M _ ↦ Q M ∨ R M) where
   sentence := .or p.sentence q.sentence
   closed := by
@@ -39,6 +40,7 @@ protected def or : Statement (fun M _ ↦ Q M ∨ R M) where
   iff_satisfies M _ := (realize_or _ _ _ _).trans
     (or_congr (p.iff_satisfies M) (q.iff_satisfies M))
 
+/-- Form the implication between the two interpreted sentences. -/
 protected def imp : Statement (fun M _ ↦ Q M → R M) where
   sentence := .imp p.sentence q.sentence
   closed := by
@@ -48,6 +50,7 @@ protected def imp : Statement (fun M _ ↦ Q M → R M) where
   iff_satisfies M _ := (realize_imp _ _ _ _).trans
     (imp_congr (p.iff_satisfies M) (q.iff_satisfies M))
 
+/-- Form the equivalence of the two interpreted sentences. -/
 protected def iff : Statement (fun M _ ↦ Q M ↔ R M) :=
   ((p.imp q).and (q.imp p)).congr fun _ _ ↦ iff_iff_implies_and_implies.symm
 

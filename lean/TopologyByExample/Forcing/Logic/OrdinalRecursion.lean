@@ -38,6 +38,7 @@ variable {A B f i x : M.Domain} {R : M.Domain → M.Domain → M.Domain → Prop
 
 namespace RecursionRun
 
+/-- Present the stage and the earlier graph together as a single ordered pair. -/
 abbrev pack (R : M.Domain → M.Domain → M.Domain → Prop) (p y : M.Domain) : Prop :=
   ∃ i f, M.Ordered i f p ∧ R i f y
 
