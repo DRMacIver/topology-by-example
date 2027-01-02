@@ -47,6 +47,8 @@ def test_export_moves_only_lake_root_and_refuses_overwrite(foundations, tmp_path
         assert archive.read(name) == source.read_bytes()
         assert archive.read("lean-toolchain") == (ROOT / "lean/lean-toolchain").read_bytes()
         assert archive.read("LICENSE") == (ROOT / "LICENSE").read_bytes()
+        for guide in ("README.md", "MIGRATION.md"):
+            assert archive.read(guide) == (ROOT / "lean/Foundations" / guide).read_bytes()
     foundations.export(ROOT, [source], other)
     assert other.read_bytes() == target.read_bytes()
     with pytest.raises(FileExistsError):

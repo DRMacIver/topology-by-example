@@ -37,6 +37,19 @@ for a first Cantor space proof, ways to track the assumptions of a law, and
 a symmetric model in which choice fails. To work across the bridge to
 transitive models and the existing topology catalogue, use the main build above.
 
+- For ordinary ambient spaces, use the existing Mathlib and TBE definitions.
+- When a result depends on which functions, sequences or subsets exist inside
+  a model, use `import TopologyByExample.Foundations` or a narrower import.
+  Work over explicit membership axioms. Check that the intended statement
+  agrees with the original one before replacing a caller.
+- For an existing forcing construction, put comparisons with transitive
+  models on the TBE side. See [the migration guide](Foundations/MIGRATION.md)
+  and [the Mp collapse proof](TopologyByExample/Forcing/Internal/Reals/Productivity.lean).
+
+From the repository root, run `uv run python tools/lean_foundations.py` to
+check the boundary. A new file under `TopologyByExample/Foundations` must be
+reachable through a public import or a declared example or test target.
+
 ## Local Mathlib
 
 The main and textbook packages use [the same vendored subset](vendor/README.md). Its

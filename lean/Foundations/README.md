@@ -17,6 +17,13 @@ python3 tools/lean_foundations.py --list
 python3 tools/lean_foundations.py --export foundations.zip
 ```
 
+Start with `import TopologyByExample.Foundations`. The [migration guide](MIGRATION.md)
+explains when to use the membership language, how to work with typed sets
+and maps, and how to transfer a proof to a forcing condition. For a proof
+you can edit, see `TopologyByExample.Foundations.Examples.CountableCube`.
+Use `#requirements` to query registered proofs in the public library.
+The original entry point `TopologyByExample.Forcing.Logic` remains available.
+
 The entry point includes first-order semantics, symmetric forcing, and the
 fourteen questions about topology. Examples in `Logic/LawTests.lean` and
 `Logic/DefinitionTests.lean` build alongside it. Neither test module needs

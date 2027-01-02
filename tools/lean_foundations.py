@@ -95,7 +95,7 @@ def export(root: Path, sources: list[Path], target: Path) -> None:
     files = {p.relative_to(lean).as_posix(): p.read_bytes() for p in sources}
     files["LICENSE"] = (root / "LICENSE").read_bytes()
     files["lean-toolchain"] = (lean / "lean-toolchain").read_bytes()
-    for filename in ("README.md", "lake-manifest.json", "lakefile.toml"):
+    for filename in ("README.md", "MIGRATION.md", "lake-manifest.json", "lakefile.toml"):
         files[filename] = (package / filename).read_bytes()
     # The archive has its own root. Every Lean source stays byte-for-byte identical.
     config = files["lakefile.toml"].replace(b'srcDir = ".."', b'srcDir = "."')
