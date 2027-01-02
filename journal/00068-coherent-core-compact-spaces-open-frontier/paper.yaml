@@ -2,17 +2,23 @@ id: TBE-J-00068
 slug: coherent-core-compact-spaces-open-frontier
 title: "Coherent Core-Compact Spaces Without Local Compactness: Positive Theorems and the Open Frontier"
 short_title: "Coherent core-compact spaces without local compactness"
-version: "1.0.1"
-date: "2026-12-17"
+version: "1.1.0"
+date: "2027-01-02"
 domain: "Non-Hausdorff Topology & Domain Theory"
 models:
   - "Gemini 4 Neon"
-byline: "Written by Gemini 4 Neon"
+  - "Claude"
+  - "GPT-6"
+  - "GPT-6.3 Astra"
+byline: "Written by Gemini 4 Neon and Claude, with later results proved by GPT-6 and GPT-6.3 Astra"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
-    role: "Directed the project"
+    role: "Directed the project and the proofs of the sobriety theorems for Scott dcpos"
     bib_role: "director"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the spaces that settled TBE-OP-6110 through TBE-OP-6113, with their Lean 4 formalisations"
 open_problems: []
 spaces: []
 lean_declarations:
@@ -32,10 +38,35 @@ lean_declarations:
   - TopologyByExample.CodedCylinderSpace.not_coherentSpace
   - TopologyByExample.CodedCylinderSpace.exists_counterexample
   - TopologyByExample.CodedCylinderSpace.exists_variants
+  - TopologyByExample.CoherentScott.locallyCompactSpace
+  - TopologyByExample.CoherentScott.soberSpace
+  - TopologyByExample.FirstCountableScott.soberSpace
+  - TopologyByExample.OpenProblems.Solutions.QueryProfiles.op6088
+  - TopologyByExample.OpenProblems.Solutions.QueryProfiles.op6134
+  - TopologyByExample.OpenProblems.Solutions.QueryProfiles.op6138
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6106
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6158
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6162
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6163
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6164
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6165
+  - TopologyByExample.OpenProblems.Resolved.ScottLayerProfiles.firstCountable
+  - TopologyByExample.OpenProblems.Resolved.ScottLayerProfiles.secondCountable
+  - TopologyByExample.OpenProblems.Resolved.ScottBairePairs.firstCountableScott_iff
+  - TopologyByExample.OpenProblems.Resolved.ScottBairePairs.secondCountableScott_iff
+  - TopologyByExample.OpenProblems.Resolved.CoherentScottProfiles.not_6118
+  - TopologyByExample.OpenProblems.Resolved.CoherentScottProfiles.not_6119
+  - TopologyByExample.OpenProblems.Resolved.CoherentScottProfiles.not_6166
+  - TopologyByExample.OpenProblems.Resolved.CoherentScottProfiles.not_6167
+  - TopologyByExample.OpenProblems.Resolved.FirstCountableScottProfiles.not_6120
+  - TopologyByExample.OpenProblems.Resolved.FirstCountableScottProfiles.not_6121
+  - TopologyByExample.OpenProblems.Solutions.FirstScott.not_op6122
+  - TopologyByExample.OpenProblems.Solutions.FirstScott.not_op6123
 summary: >-
   Proves in ZFC that countable and first-countable coherent core-compact
   $d$-spaces are locally compact, exhibits a sharp non-coherent
-  counterexample, and charts the resulting twenty-one-problem open frontier.
+  counterexample, and describes how the twenty-one problems left at their
+  boundary were settled.
 abstract: >-
   In non-Hausdorff topology and domain theory, every locally compact space is
   core-compact, and the converse holds for sober spaces (Hofmann and Lawson,
@@ -44,7 +75,7 @@ abstract: >-
   lies the combination of coherence with the $d$-space (monotone convergence)
   axiom. We present complete, self-contained $\mathsf{ZFC}$ proofs of two
   positive local-compactness theorems and a sharp non-coherent counterexample,
-  and map out the resulting open frontier. First, every countable, coherent,
+  and describe the frontier these results left and how it was settled. First, every countable, coherent,
   core-compact $d$-space is locally compact and in fact admits a basis of
   compact open sets; the proof thins sequences in a countable space so that
   every cluster point is a limit and uses coherence to direct the cluster set.
@@ -59,25 +90,32 @@ abstract: >-
   cofinite-point compactification and the Alexandroff duplicate, compactness
   and the Baire property can be prescribed independently. Together, these
   results confine any coherent, core-compact, non-locally-compact $d$-space
-  to uncountable spaces without first countability, and organize the eleven
-  surviving coherent core-compact frontier problems (including TBE-OP-6088,
-  TBE-OP-6106, and the $T_1$ cases TBE-OP-6162 through TBE-OP-6165) within
-  the twenty-one-problem Non-Hausdorff Domain Theory frontier.
+  to uncountable spaces without first countability, and left twenty-one problems
+  in non-Hausdorff domain theory, eleven of them about coherent core-compact
+  spaces that are not locally compact. All twenty-one have since been settled. In particular, there is a
+  coherent core-compact $T_1$ space that is not locally compact (TBE-OP-6162),
+  whereas every coherent core-compact Scott space of a directed complete partial
+  order is locally compact and sober.
 novelty_note: >-
   This paper combines complete proofs of machine-checked $\mathsf{ZFC}$
-  theorems and constructions with a curated synthesis of the surviving open
-  frontier in non-Hausdorff domain theory. It builds on classical and recent
+  theorems and constructions with a synthesis of the problems they left in
+  non-Hausdorff domain theory and their later solutions. It builds on classical and recent
   foundations in Hofmann and Lawson (1978), Lawson (1979), Hofmann and Mislove
   (1981), Gierz et al. (2003), Goubault-Larrecq (2013), Jia, Jung, and Li
   (2016), Xi and Lawson (2017), Lawson, Wu, and Xi (2020), and Shen, Xi, Xu,
   and Zhao (2020). Literature searches through 2026 located no prior published
   proofs of the countable or first-countable coherent core-compact $d$-space
-  local-compactness theorems, nor resolutions of the eleven surviving coherent
-  core-compact non-locally-compact frontier problems (TBE-OP-6088, TBE-OP-6106,
-  TBE-OP-6118, TBE-OP-6119, TBE-OP-6134, TBE-OP-6138, TBE-OP-6158, TBE-OP-6162,
-  TBE-OP-6163, TBE-OP-6164, and TBE-OP-6165); as always, no priority claim is
-  made beyond the checked references.
+  local-compactness theorems. The problems posed here were settled later, in
+  TBE-J-00100, TBE-J-00101, and TBE-J-00102, by spaces of hereditary families of
+  finite sets (TBE-OP-6110 through TBE-OP-6113), and by the theorems on Scott
+  dcpos stated here with links to their proofs, one of which answers Problem 4.6 of He
+  (arXiv:2612.04077v1) affirmatively. As always, no priority claim is made beyond
+  the checked references.
 versions:
+  - version: "1.1.0"
+    date: "2027-01-02"
+    summary: "Updated the status of the frontier problems, all twenty-one of which are now settled, including TBE-OP-6120 through TBE-OP-6123. Added the theorems that every coherent, core-compact Scott dcpo is locally compact and sober and that every first-countable, locally compact Scott dcpo is sober."
+    pdf: "releases/TBE-J-00068-v1.1.0.pdf"
   - version: "1.0.1"
     date: "2026-12-17"
     summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
