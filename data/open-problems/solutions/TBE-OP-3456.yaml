@@ -9,3 +9,4 @@ lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.
 points: 60
 notes: >-
   The compact-open space has hereditary weak approximation. For a nonclosed set, a scattered closure witness isolates a single new limit point.
+  The WAP question was explicitly posed by Gruenhage and Tamano (2005), at the end of Section 2 (doi:10.1016/j.topol.2003.08.034), and repeated by Gruenhage (2007), Problem 6, p. 148. Tamano–Todorčević (2026), introduction, Question 2 (doi:10.1016/j.topol.2025.109629), still records the compact-open question as open. The award proves the compact-open assertion, not one about pointwise convergence.

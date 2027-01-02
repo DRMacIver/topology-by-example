@@ -692,13 +692,13 @@ def GruenhageStronglyZeroDimM1IsM0 : Prop :=
 
 /-- Whether `C_k(ℙ)` is an `M₁`-space [pearl-2007-open-problems-ii, Ch. 15, Problem 5, p. 148;
 Type A (ZFC)]. Is `C_k(ℕ^ℕ)`, the space of continuous real-valued functions on the irrationals
-with the compact-open topology, an `M₁`-space? -/
+with the compact-open topology, an `M₁`-space? Yes for Polish domains: Tamano (2008), Theorem 1. -/
 def GruenhageCkIrrationalsIsM1 : Prop :=
   IsM1Space C(ℕ → ℕ, ℝ)
 
 /-- Weak approximation by points (WAP) for `C_k(X)` of Polish spaces
 [pearl-2007-open-problems-ii, Ch. 15, Problem 6, p. 148; Type A (ZFC)]. Does `C_k(X)` have the
-WAP property whenever `X` is a Polish space? -/
+WAP property whenever `X` is a Polish space? Previously posed by Gruenhage–Tamano (2005), §2. -/
 def GruenhageCkPolishHasWAP : Prop :=
   ∀ (X : Type) [TopologicalSpace X], PolishSpace X → HasWAP C(X, ℝ)
 
