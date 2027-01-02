@@ -18,7 +18,7 @@ dense `G_δ` subset of the closure of `F` in `X` gives open sets `H₀ ⊇ H₁ 
 of `H_n` the part of `F` outside the closure of `R` has a cofinal and a coinitial subset whose
 points have pairwise disjoint neighbourhoods. The union of `R` and of all these subsets is dense
 in `F`, and it is a `G_δ` set of `Y`, since the points are `G_δ` sets. This settles TBE-OP-3460, a
-question of Bennett, Heath and Lutzer.
+question of Bennett, Hosobuchi and Lutzer (2000), p. 611.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.

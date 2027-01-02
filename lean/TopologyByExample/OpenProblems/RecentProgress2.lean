@@ -80,8 +80,8 @@ abbrev IsLots (X : Type u) [t : TopologicalSpace X] : Prop :=
 abbrev IsPerfectTopSpace (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ F : Set X, IsClosed F → IsGδ F
 
-/-- A topological space `X` is *weakly perfect* if every closed subset contains a dense `G_δ`
-subset (in its subspace topology), equivalently every closed set is the closure of a `G_δ`
+/-- A topological space `X` is *weakly perfect* if every closed subset contains a dense subset
+that is `G_δ` in the ambient space `X`, equivalently every closed set is the closure of a `G_δ`
 subset of `X` contained in it. -/
 abbrev IsWeaklyPerfectSpace (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ F : Set X, IsClosed F → ∃ G : Set X, IsGδ G ∧ G ⊆ F ∧ F ⊆ closure G
@@ -1177,8 +1177,8 @@ def ArhangelskiiMinimalGroupIsMoscow : Prop :=
 
 /-! ## Section 2: Generalized Ordered Spaces (Ch. 3, Bennett--Lutzer) -/
 
-/-- Bennett--Lutzer Question 3.4 (p. 88): Is every weakly perfect GO-space hereditarily weakly
-perfect? -/
+/-- Bennett--Lutzer Question 3.4 (p. 88), restating Bennett--Hosobuchi--Lutzer (2000), p. 611:
+is every weakly perfect GO-space hereditarily weakly perfect? -/
 def BennettLutzerWeaklyPerfectGOHereditarilyWeaklyPerfect : Prop :=
   ∀ (X : Type) [TopologicalSpace X] (Y : Set X),
     IsGOSpace X → IsWeaklyPerfectSpace X → IsWeaklyPerfectSpace Y

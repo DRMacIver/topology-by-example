@@ -12,4 +12,6 @@ notes: >-
   each convex component of these open sets the part of F outside the closure of R has
   cofinal and coinitial subsets whose points have pairwise disjoint neighbourhoods. The
   union of R with all these subsets is a G_δ set of Y that is dense in F.
+  The question is explicit in Bennett–Hosobuchi–Lutzer (2000), §1, p. 611, and was restated by
+  Bennett and Lutzer (2002), Question 3.4, and (2007), Question 17.
 points: 60
