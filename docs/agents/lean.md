@@ -121,14 +121,15 @@ is; `--copy-mode plain` forces that. Only macOS has been tested.
 When no compatible sibling checkout exists (such as in a cloud sandbox), on Linux `x86_64`
 `uv run tools/lean_cache.py seed` falls back to prebuilt GitHub Releases published by
 `.github/workflows/lean-release.yml` (implemented in `tools/lean_release.py`). That workflow runs
-after green `Checks` runs on `main`, publishes the pinned toolchain, Lake packages, and any vendored
-Mathlib cache once per dependency hash (`lean-deps-linux-x64-*`), and publishes `lean/.lake/build`
-at most once every 23 hours (or immediately when `lean-toolchain`, `lake-manifest.json`,
-`lakefile.toml`, or `vendor/mathlib/snapshot.json` changes) partitioned into subsystem tarballs
-(`core`, `forcing`, `open-problems`, `external-libs`, chunked at `<= 1500 MiB`). Pass
-`--for <ModuleOrPath>` to download only the subsystems reachable from your target's imports, or
-`--subsystems core,...` to choose explicitly; plain `seed` restores all subsystems so full
-`lake build --wfail` stays instant, and runs `tools/prune_lean_cache.py` afterwards.
+after green `Checks` runs on `main` (with a nightly `schedule` safety net), publishes the pinned
+toolchain, Lake packages, and any vendored Mathlib cache once per dependency hash
+(`lean-deps-linux-x64-*`), and publishes `lean/.lake/build` at most once every 23 hours (or
+immediately when `lean-toolchain`, `lake-manifest.json`, `lakefile.toml`, or
+`vendor/mathlib/snapshot.json` changes) partitioned into subsystem tarballs (`core`, `forcing`,
+`open-problems`, `external-libs`, chunked at `<= 1500 MiB`). Pass `--for <ModuleOrPath>` to
+download only the subsystems reachable from your target's imports, or `--subsystems core,...` to
+choose explicitly; plain `seed` restores all subsystems so full `lake build --wfail` stays instant,
+and runs `tools/prune_lean_cache.py` afterwards.
 
 `uv run tools/lean_cache.py build [lake build arguments]` adds Lake's local artifact cache,
 shared by all worktrees, in `LAKE_CACHE_DIR`, else `TBE_LAKE_CACHE_DIR`, else

@@ -384,6 +384,89 @@ def test_prune_old_releases_keeps_newest_n(monkeypatch):
     ]
 
 
+def test_latest_green_checks_sha_skips_pr_and_non_green_runs(monkeypatch):
+    runs = [
+        {
+            "id": 10,
+            "name": "Checks",
+            "conclusion": "success",
+            "event": "pull_request",
+            "head_branch": "main",
+            "head_sha": "a" * 40,
+            "head_repository": {"full_name": "fork/repo"},
+        },
+        {
+            "id": 11,
+            "name": "Checks",
+            "conclusion": "failure",
+            "event": "push",
+            "head_branch": "main",
+            "head_sha": "b" * 40,
+            "head_repository": {"full_name": "o/r"},
+        },
+        {
+            "id": 12,
+            "name": "Checks",
+            "conclusion": "success",
+            "event": "push",
+            "head_branch": "main",
+            "head_sha": "c" * 40,
+            "head_repository": {"full_name": "o/r"},
+        },
+        {
+            "id": 13,
+            "name": "Checks",
+            "conclusion": "success",
+            "event": "push",
+            "head_branch": "main",
+            "head_sha": "d" * 40,
+            "head_repository": {"full_name": "o/r"},
+        },
+    ]
+    monkeypatch.setattr(lean_release, "_api_get_json", lambda repo, ep: {"workflow_runs": runs})
+    monkeypatch.setattr(
+        lean_release,
+        "check_run_lean_job_green",
+        lambda repo, rid: (rid == 13, "completed:success" if rid == 13 else "completed:skipped"),
+    )
+    assert lean_release.latest_green_checks_sha("o/r") == ("d" * 40, 13)
+
+
+def test_create_release_with_retry_cleans_leftover_draft_and_retries(tmp_path: Path, monkeypatch):
+    asset = tmp_path / "build-core.tar.xz"
+    asset.write_bytes(b"payload")
+
+    calls: list[list[str]] = []
+
+    class _Res:
+        def __init__(self, rc: int, stderr: str = ""):
+            self.returncode = rc
+            self.stdout = ""
+            self.stderr = stderr
+
+    def fake_run(cmd, **_kwargs):
+        calls.append(cmd)
+        if cmd[:3] == ["gh", "release", "create"]:
+            create_count = sum(1 for c in calls if c[:3] == ["gh", "release", "create"])
+            assert "--latest=false" in cmd
+            return _Res(1, "502 bad gateway") if create_count == 1 else _Res(0)
+        return _Res(0)
+
+    monkeypatch.setattr(lean_release.subprocess, "run", fake_run)
+    monkeypatch.setattr(
+        lean_release,
+        "_list_all_releases",
+        lambda repo: [{"id": 999, "tag_name": "t1", "draft": True}],
+    )
+    monkeypatch.setattr(lean_release.time, "sleep", lambda _s: None)
+
+    lean_release.create_release_with_retry(
+        "o/r", "t1", [asset], target="a" * 40, title="Title", notes="Notes", attempts=3, retry_delay_s=0
+    )
+    assert sum(1 for c in calls if c[:3] == ["gh", "release", "create"]) == 2
+    assert any(c[:4] == ["gh", "api", "-X", "DELETE"] and "releases/999" in c[4] for c in calls)
+
+
 def test_lean_release_workflow_invariants():
     import yaml
 
@@ -393,20 +476,23 @@ def test_lean_release_workflow_invariants():
     # Note: PyYAML parses bare `on:` as boolean True unless quoted.
     on_cfg = rel_wf.get("on") or rel_wf.get(True)
     assert on_cfg["workflow_run"]["workflows"] == [checks_wf["name"]]
+    assert on_cfg["schedule"]
     assert rel_wf["permissions"] == {"contents": "read", "actions": "read"}
 
     pub = rel_wf["jobs"]["publish"]
     assert pub["permissions"] == {"contents": "write", "actions": "read"}
     cond = pub["if"]
+    assert "github.event_name == 'schedule'" in cond
     assert "head_branch == 'main'" in cond
     assert "event != 'pull_request'" in cond
     assert "head_repository.full_name == github.repository" in cond
 
     run_blob = "\n".join(step.get("run", "") for step in pub["steps"])
-    assert "--latest=false" in run_blob
     assert "prune_lean_cache.py" in run_blob
+    assert "lean_release.py latest-green-sha" in run_blob
     assert "lean_release.py decide-publish" in run_blob
     assert "lean_release.py verify-sha-green" in run_blob
     assert "lean_release.py pack-deps" in run_blob
     assert "lean_release.py pack-build" in run_blob
+    assert "lean_release.py publish-release" in run_blob
     assert "lean_release.py prune-releases" in run_blob

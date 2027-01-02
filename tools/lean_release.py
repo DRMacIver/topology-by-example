@@ -37,6 +37,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import tomllib
 import urllib.error
 import urllib.parse
@@ -1259,6 +1260,105 @@ def verify_sha_green(repo: str, sha: str, *, workflow_name: str = "Checks") -> t
     return False, None, "no completed green Lean job for commit on main"
 
 
+def latest_green_checks_sha(repo: str, *, workflow_name: str = "Checks") -> tuple[str | None, int | None]:
+    """Return `(head_sha, run_id)` for the newest completed green `Checks` run on `main`."""
+    data = _api_get_json(repo, "actions/runs?branch=main&status=completed&per_page=30")
+    assert isinstance(data, dict)
+    for run in data.get("workflow_runs", []):
+        if run.get("name") != workflow_name:
+            continue
+        if run.get("conclusion") != "success":
+            continue
+        if run.get("event") == "pull_request":
+            continue
+        if run.get("head_branch") != "main":
+            continue
+        head_repo = run.get("head_repository")
+        if isinstance(head_repo, dict) and head_repo.get("full_name") not in (None, repo):
+            continue
+        run_id = int(run["id"])
+        ok, _ = check_run_lean_job_green(repo, run_id)
+        if ok:
+            return str(run["head_sha"]), run_id
+    return None, None
+
+
+def _list_all_releases(repo: str, *, per_page: int = 30) -> list[dict]:
+    data = _api_get_json(repo, f"releases?per_page={per_page}")
+    assert isinstance(data, list)
+    return list(data)
+
+
+def _cleanup_failed_release(repo: str, tag: str) -> bool:
+    """Return True if `tag` is already published; otherwise clean up any leftover draft/tag."""
+    try:
+        releases = _list_all_releases(repo)
+    except Exception:
+        releases = []
+    for rel in releases:
+        if str(rel.get("tag_name", "")) != tag:
+            continue
+        if not rel.get("draft", False):
+            return True
+        rel_id = rel.get("id")
+        if rel_id is not None:
+            subprocess.run(
+                ["gh", "api", "-X", "DELETE", f"repos/{repo}/releases/{rel_id}"],
+                capture_output=True,
+                check=False,
+            )
+    subprocess.run(
+        ["gh", "api", "-X", "DELETE", f"repos/{repo}/git/refs/tags/{urllib.parse.quote(tag, safe='')}"],
+        capture_output=True,
+        check=False,
+    )
+    return False
+
+
+def create_release_with_retry(
+    repo: str,
+    tag: str,
+    asset_paths: Sequence[Path],
+    *,
+    target: str,
+    title: str,
+    notes: str,
+    attempts: int = 3,
+    retry_delay_s: float = 10.0,
+) -> None:
+    """Create a GitHub Release with `--latest=false`, cleaning partial drafts across retries."""
+    if not asset_paths:
+        raise ValueError("create_release_with_retry requires at least one asset")
+    last_err: Exception | None = None
+    for attempt in range(attempts):
+        cmd = [
+            "gh",
+            "release",
+            "create",
+            tag,
+            *[str(p) for p in asset_paths],
+            "--repo",
+            repo,
+            "--target",
+            target,
+            "--title",
+            title,
+            "--notes",
+            notes,
+            "--latest=false",
+        ]
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        if proc.returncode == 0:
+            return
+        last_err = RuntimeError(proc.stderr.strip() or proc.stdout.strip() or f"gh exited {proc.returncode}")
+        if _cleanup_failed_release(repo, tag):
+            return
+        if attempt + 1 < attempts:
+            warn(f"release {tag} upload failed (attempt {attempt + 1}/{attempts}): {last_err}; retrying")
+            time.sleep(retry_delay_s * (attempt + 1))
+    raise RuntimeError(f"Failed creating release {tag} after {attempts} attempt(s): {last_err}")
+
+
 def decide_publish(
     lean_dir: Path,
     *,
@@ -1404,6 +1504,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_pack_build.add_argument("--chunk-mib", type=int, default=1500)
     p_pack_build.add_argument("--level", type=int, default=2)
 
+    p_latest = sub.add_parser("latest-green-sha", help="find newest green Checks SHA on main")
+    p_latest.add_argument("--repo", default=None)
+    p_latest.add_argument("--github-output", type=Path, default=None)
+
     p_decide = sub.add_parser("decide-publish", help="decide whether CI should publish deps/build releases")
     p_decide.add_argument("--lean-dir", type=Path, default=Path("lean"))
     p_decide.add_argument("--repo", default=None)
@@ -1418,6 +1522,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_verify.add_argument("--cache-key", default="")
     p_verify.add_argument("--sha", default=None)
     p_verify.add_argument("--github-output", type=Path, default=None)
+
+    p_pub = sub.add_parser("publish-release", help="create a release atomically with draft cleanup and retries")
+    p_pub.add_argument("--repo", default=None)
+    p_pub.add_argument("--tag", required=True)
+    p_pub.add_argument("--target", required=True)
+    p_pub.add_argument("--title", required=True)
+    p_pub.add_argument("--notes", required=True)
+    p_pub.add_argument("--attempts", type=int, default=3)
+    p_pub.add_argument("assets", nargs="+", type=Path)
 
     p_prune = sub.add_parser("prune-releases", help="delete old prebuilt Lean releases and tags")
     p_prune.add_argument("--repo", default=None)
@@ -1461,6 +1574,17 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(json.dumps(manifest, indent=2))
         return 0
 
+    if args.cmd == "latest-green-sha":
+        repo = args.repo or infer_repo(Path.cwd())
+        sha, run_id = latest_green_checks_sha(repo)
+        found = sha is not None
+        _write_github_output(
+            args.github_output,
+            {"found": found, "sha": sha or "", "run_id": run_id or ""},
+        )
+        print(json.dumps({"found": found, "sha": sha, "run_id": run_id}))
+        return 0
+
     if args.cmd == "decide-publish":
         repo = args.repo or infer_repo(args.lean_dir.parent)
         decision = decide_publish(
@@ -1488,6 +1612,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         print(json.dumps({"green": ok, "sha": sha, "run_id": run_id, "reason": detail}))
         return 0 if ok else 1
+
+    if args.cmd == "publish-release":
+        repo = args.repo or infer_repo(Path.cwd())
+        create_release_with_retry(
+            repo,
+            args.tag,
+            args.assets,
+            target=args.target,
+            title=args.title,
+            notes=args.notes,
+            attempts=args.attempts,
+        )
+        return 0
 
     if args.cmd == "prune-releases":
         repo = args.repo or infer_repo(Path.cwd())

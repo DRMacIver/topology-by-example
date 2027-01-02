@@ -1,9 +1,9 @@
 # Publish prebuilt Lean dependencies and subsystem-split build archives to GitHub Releases.
 #
-# Runs after a green Checks workflow on `main` (throttled to at most once every 23 hours unless
-# `lean-toolchain`, `lake-manifest.json`, `lakefile.toml`, or `vendor/mathlib/snapshot.json`
-# changed, or dispatched manually), repackaging the existing `actions/cache` artifacts without
-# running a second Lean build. Cloud checkouts consume these via `tools/lean_cache.py seed`.
+# Runs automatically after a green Checks workflow on `main` (throttled to at most once every
+# 23 hours unless toolchain/manifest/lakefile/snapshot inputs change), with a nightly `schedule`
+# safety net so dropped events or transient upload errors recover without manual intervention.
+# Repackages existing `actions/cache` artifacts without running a second Lean build.
 
 name: Publish prebuilt Lean cache
 
@@ -11,6 +11,9 @@ on:
   workflow_run:
     workflows: ["Checks"]
     types: [completed]
+  schedule:
+    # Nightly safety net at 05:37 UTC (after nightly bounds-snapshot and Monday cold Checks).
+    - cron: "37 5 * * *"
   workflow_dispatch:
     inputs:
       force:
@@ -18,7 +21,7 @@ on:
         type: boolean
         default: false
       commit:
-        description: "Optional commit SHA on main whose cached build to publish (defaults to HEAD)"
+        description: "Optional commit SHA on main whose cached build to publish (defaults to newest green Checks run)"
         type: string
         default: ""
 
@@ -34,6 +37,7 @@ jobs:
   publish:
     name: Publish Lean release archives
     if: >-
+      github.event_name == 'schedule' ||
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event != 'pull_request' &&
@@ -53,32 +57,48 @@ jobs:
       - name: Resolve target commit and align lean/
         id: target
         env:
+          GH_TOKEN: ${{ github.token }}
           EVENT_NAME: ${{ github.event_name }}
           INPUT_COMMIT: ${{ inputs.commit }}
           RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
           HEAD_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
-          target_sha="$HEAD_SHA"
-          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$INPUT_COMMIT" ]; then
-            target_sha="$INPUT_COMMIT"
-          elif [ "$EVENT_NAME" = "workflow_run" ] && [ -n "$RUN_SHA" ]; then
+          target_sha=""
+          run_id=""
+          found="true"
+          if [ "$EVENT_NAME" = "workflow_run" ] && [ -n "$RUN_SHA" ]; then
             target_sha="$RUN_SHA"
+            run_id="$RUN_ID"
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$INPUT_COMMIT" ]; then
+            target_sha="$INPUT_COMMIT"
+          else
+            resolved=$(python3 tools/lean_release.py latest-green-sha --repo "${{ github.repository }}")
+            found=$(python3 -c 'import json, sys; print("true" if json.loads(sys.argv[1])["found"] else "false")' "$resolved")
+            target_sha=$(python3 -c 'import json, sys; print(json.loads(sys.argv[1])["sha"] or "")' "$resolved")
+            run_id=$(python3 -c 'import json, sys; r = json.loads(sys.argv[1])["run_id"]; print(r if r is not None else "")' "$resolved")
+          fi
+          echo "found=$found" >> "$GITHUB_OUTPUT"
+          echo "sha=$target_sha" >> "$GITHUB_OUTPUT"
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+          if [ "$found" != "true" ] || [ -z "$target_sha" ]; then
+            echo "No completed green Checks commit found on main; skipping."
+            exit 0
           fi
           if [ "$target_sha" != "$HEAD_SHA" ]; then
             git fetch --no-tags --depth=1 origin "$target_sha"
             rm -rf lean
             git checkout "$target_sha" -- lean
           fi
-          echo "sha=$target_sha" >> "$GITHUB_OUTPUT"
 
       - name: Decide whether to publish deps and build releases
         id: decide
+        if: steps.target.outputs.found == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          EVENT_NAME: ${{ github.event_name }}
           TARGET_SHA: ${{ steps.target.outputs.sha }}
-          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_ID: ${{ steps.target.outputs.run_id }}
           FORCE: ${{ inputs.force == true }}
         run: |
           args=(
@@ -86,7 +106,7 @@ jobs:
             --target-sha "$TARGET_SHA"
             --github-output "$GITHUB_OUTPUT"
           )
-          if [ "$EVENT_NAME" = "workflow_run" ] && [ -n "$RUN_ID" ]; then
+          if [ -n "$RUN_ID" ]; then
             args+=(--run-id "$RUN_ID")
           fi
           if [ "$FORCE" = "true" ]; then
@@ -95,11 +115,11 @@ jobs:
           python3 tools/lean_release.py decide-publish "${args[@]}"
 
       - name: Restore Lean toolchain and Mathlib dependencies (SquashFS)
-        if: steps.decide.outputs.publish_deps == 'true'
+        if: steps.target.outputs.found == 'true' && steps.decide.outputs.publish_deps == 'true'
         uses: ./.github/actions/restore-lean-deps
 
       - name: Pack and publish dependencies release
-        if: steps.decide.outputs.publish_deps == 'true'
+        if: steps.target.outputs.found == 'true' && steps.decide.outputs.publish_deps == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           DEPS_TAG: ${{ steps.decide.outputs.deps_tag }}
@@ -111,24 +131,25 @@ jobs:
             --lean-dir lean \
             --out-dir /tmp/release-deps
           ls -lh /tmp/release-deps
-          gh release create "$DEPS_TAG" /tmp/release-deps/* \
+          python3 tools/lean_release.py publish-release \
             --repo "${{ github.repository }}" \
+            --tag "$DEPS_TAG" \
             --target "$TARGET_SHA" \
             --title "Lean deps ($DEPS_TAG)" \
             --notes "Prebuilt Lean toolchain, Lake packages, and vendored Mathlib cache for Linux x86_64." \
-            --latest=false
+            /tmp/release-deps/*
           rm -rf /tmp/release-deps
 
       - name: Compute Checks build cache prefix
         id: keys
-        if: steps.decide.outputs.publish_build == 'true'
+        if: steps.target.outputs.found == 'true' && steps.decide.outputs.publish_build == 'true'
         run: |
           prefix='lean-build-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/lakefile.toml', 'lean/vendor/mathlib/snapshot.json') }}-'
           echo "prefix=$prefix" >> "$GITHUB_OUTPUT"
 
       - name: Restore our build cache
         id: build_cache
-        if: steps.decide.outputs.publish_build == 'true'
+        if: steps.target.outputs.found == 'true' && steps.decide.outputs.publish_build == 'true'
         uses: actions/cache/restore@v6
         with:
           path: lean/.lake/build
@@ -138,12 +159,12 @@ jobs:
             ${{ steps.keys.outputs.prefix }}
 
       - name: Note missing build cache
-        if: steps.decide.outputs.publish_build == 'true' && steps.build_cache.outputs.cache-matched-key == ''
+        if: steps.target.outputs.found == 'true' && steps.decide.outputs.publish_build == 'true' && steps.build_cache.outputs.cache-matched-key == ''
         run: echo "::warning::No matching lean-build-v1 cache entry found in actions/cache; skipping build release."
 
       - name: Verify matched build cache commit is green on main
         id: verify
-        if: steps.decide.outputs.publish_build == 'true' && steps.build_cache.outputs.cache-matched-key != ''
+        if: steps.target.outputs.found == 'true' && steps.decide.outputs.publish_build == 'true' && steps.build_cache.outputs.cache-matched-key != ''
         env:
           GH_TOKEN: ${{ github.token }}
           MATCHED_KEY: ${{ steps.build_cache.outputs.cache-matched-key }}
@@ -158,7 +179,7 @@ jobs:
           fi
 
       - name: Align checkout, prune, pack, and publish subsystem build release
-        if: steps.decide.outputs.publish_build == 'true' && steps.verify.outputs.green == 'true'
+        if: steps.target.outputs.found == 'true' && steps.decide.outputs.publish_build == 'true' && steps.verify.outputs.green == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TARGET_SHA: ${{ steps.decide.outputs.target_sha }}
@@ -205,16 +226,17 @@ jobs:
           stamp=$(date -u +%Y%m%d-%H%M%S)
           short=${MATCHED_SHA:0:9}
           build_tag="lean-build-linux-x64-${stamp}-${short}"
-          gh release create "$build_tag" /tmp/release-build/* \
+          python3 tools/lean_release.py publish-release \
             --repo "${{ github.repository }}" \
+            --tag "$build_tag" \
             --target "$MATCHED_SHA" \
             --title "Lean build $(date -u +%Y-%m-%d) ($short)" \
             --notes "Prebuilt subsystem-split Lean cache for commit $MATCHED_SHA (deps: $DEPS_TAG). Restore via \`uv run tools/lean_cache.py seed\`." \
-            --latest=false
+            /tmp/release-build/*
           rm -rf /tmp/release-build
 
       - name: Prune superseded prebuilt Lean releases
-        if: steps.decide.outputs.publish_deps == 'true' || (steps.decide.outputs.publish_build == 'true' && steps.verify.outputs.green == 'true')
+        if: steps.target.outputs.found == 'true' && (steps.decide.outputs.publish_deps == 'true' || (steps.decide.outputs.publish_build == 'true' && steps.verify.outputs.green == 'true'))
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
