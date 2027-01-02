@@ -11,7 +11,7 @@ lean_proof: >-
 ## Statement
 
 Let $X$ be [meta-Lindelöf](../properties/meta-lindelof.md), with
-[compact point closures](../properties/compact-point-closures.md),
+[compact point closures](../properties/compact-point-closures.md) and
 [dimension at most one](../properties/dim-at-most-one.md).
 If $X$ has [local homotopy of parallel paths](../properties/local-path-homotopy.md)
 and [Euler characteristic zero](../properties/euler-characteristic-zero.md),

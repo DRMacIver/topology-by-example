@@ -29,7 +29,7 @@ intersection with $Y$.
 
 The space $Y$ embeds in $X$ by choosing representatives, so it inherits
 a σ-locally finite network. Being locally compact Hausdorff it is
-core-compact, hence [locally pseudometrisable](core-compact-sigma-locally-finite-network-r1-implies-locally-pseudometrizable.md).
+core-compact, hence [locally pseudometrizable](core-compact-sigma-locally-finite-network-r1-implies-locally-pseudometrizable.md).
 It follows that $Y$ is [locally path connected](core-compact-locally-pseudometrizable-locally-connected-implies-locally-path-connected.md),
 therefore [path connected](connected-locally-path-connected-implies-path-connected.md).
 

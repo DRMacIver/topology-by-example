@@ -21,7 +21,7 @@ then its [Euler characteristic is zero](../properties/euler-characteristic-zero.
 
 ## Proof
 
-Every standard simplex is compact and metrisable, hence sequential.
+Every standard simplex is compact and metrizable, hence sequential.
 The [closure of the image of each singular simplex is therefore compact](closed-point-separation-sequential-images.md).
 
 Let $K$ be the union of the closures of finitely many simplex images.

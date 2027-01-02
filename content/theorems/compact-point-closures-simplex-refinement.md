@@ -20,7 +20,7 @@ two members.
 
 Take the disjoint union of the domains of the simplices and map
 it into $X$ by the given simplices. Its image is the union in
-question. The domain is compact and metrisable, hence sequential.
+question. The domain is compact and metrizable, hence sequential.
 The [bound for sequential images](dimension-one-bounded-sequential-images.md)
 gives the hypothesis of the [two shrinkings lemma](dimension-one-two-shrinkings.md),
 which supplies the desired open sets. $\blacksquare$

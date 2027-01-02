@@ -18,7 +18,10 @@ A space $X$ has **compact point closures** if $\overline{\{x\}}$ is
 
 ## Motivation
 
-In a finite-dimensional space the [fixed-point property](../theorems/finite-dimension-fixed-point-closures.md)
-makes every point closure compact. Each point specialises to a closed point.
-In any open cover of its closure, [one member for each of the finitely many closed points suffices](../theorems/finite-dimensional-compact-point-closures.md). In dimension at most one, compact point closures
-allow [local information about paths to control the fundamental group](../theorems/order-two-partial-lifts-compact-point-closures.md).
+[Finite-dimensional spaces with the fixed-point property have compact point closures](../theorems/finite-dimension-fixed-point-closures.md).
+In such a space each point specialises to a closed point, and the closure of
+each point contains only finitely many closed points. In any open cover of
+that closure, [one member for each of these closed points suffices](../theorems/finite-dimensional-compact-point-closures.md).
+In [dimension at most one](dim-at-most-one.md), compact point closures and
+[local homotopy of parallel paths](local-path-homotopy.md) together give
+[partial lifts of the fundamental groups](../theorems/order-two-partial-lifts-compact-point-closures.md).

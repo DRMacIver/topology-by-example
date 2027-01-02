@@ -6555,13 +6555,15 @@ one, `Theorems/SequentialOrderTwo` obtains partial lifts of the fundamental
 groups from compact point closures and the local path condition. The
 parameter spaces of the finite relations are compact and sequential.
 
-Theorem modules `CompactPointClosures`, `LocalParallelPaths` and
-`PartialLiftInvariance` record the three properties and show that they
+`Theorems/CompactPointClosures` defines compact point closures, and
+`LocalParallelPaths` gives criteria for local homotopy of parallel paths.
+`PartialLiftInvariance` shows that this path condition and partial lifts
 pass both ways along the Kolmogorov quotient.
 `CompactPointConsequences` applies compact point closures to closed
 specialisations, covering properties and countable compactness.
 `CountableClosedPointSeparation` separates a closed point of the
-Kolmogorov quotient from a countable closed discrete set.
+Kolmogorov quotient from a countable closed discrete set. It also passes
+compact point closures both ways along the quotient.
 `VanDouwenPointSeparation` obtains this condition on D-spaces by
 lifting closed points to their unique representatives.
 `SeparatedPointClosures` uses uniqueness of closed specialisations in

@@ -24,9 +24,10 @@ It cannot specialise to two distinct closed points. Those points would
 have disjoint open neighbourhoods, both containing $x$.
 If $y\in\overline{\{x\}}$, a closed specialisation of $y$ is also one of
 $x$, so it must be $p$. Thus every open neighbourhood of $p$ contains
-$\overline{\{x\}}$. A single member of any open cover suffices.
+$\overline{\{x\}}$. A single member of any open cover suffices, so $Q$ and hence $X$ has
+compact point closures. $\blacksquare$
 
 Equivalently, the condition on $Q$ asks that each point closure in $X$
 contain a closed class of indistinguishable points. Indeed
 $q^{-1}[\overline{\{q(x)\}}]=\overline{\{x\}}$, and closed points of $Q$
-correspond precisely to closed classes. $\blacksquare$
+correspond precisely to closed classes.

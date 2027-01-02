@@ -54,7 +54,8 @@ and $A\simeq\mathrm{id}$ gives the claim.
 
 By the [locally cyclic covering argument](locally-cyclic-cover-homology.md)
 all integral homology of $E$ above degree one vanishes. Its first
-homology vanishes by [simple connectivity](degree-one-hurewicz.md).
+homology is the [abelianisation](degree-one-hurewicz.md) of its trivial
+fundamental group, so it vanishes too.
 Now $E$ is [aspherical](acyclic-simply-connected-implies-aspherical.md).
 Coverings induce isomorphisms on higher homotopy groups, so $Y$ and
 therefore $X$ are aspherical. $\blacksquare$

@@ -20,6 +20,6 @@ Then $X$ has [torsion-free fundamental groups](../properties/torsion-free-fundam
 
 ## Proof
 
-Every standard simplex is compact and metrisable, hence sequential.
+Every standard simplex is compact and metrizable, hence sequential.
 The [closure of the image of each singular simplex is therefore compact](closed-point-separation-sequential-images.md).
 Apply the [torsion criterion for local homotopy of paths](aspherical-refined-path-torsion.md). $\blacksquare$

@@ -23,7 +23,7 @@ then it has [finitely generated homology](../properties/finitely-generated-homol
 The [graph of closed specialisation in the quotient](compact-point-closures-quotient-circle-test.md)
 compares $X$ with a Hausdorff space $Y$ having a countable dispersion set.
 The change of topology preserves paths and their homotopies because
-their domains are metrisable. Hence it preserves path connectedness
+their domains are metrizable. Hence it preserves path connectedness
 and [fundamental groups](sequential-equivalence-homotopy-groups.md).
 The subsequent homotopy equivalence preserves both as well.
 Thus $Y$ has [finitely generated homology](unique-limits-dispersion-fg-pi-homology.md).

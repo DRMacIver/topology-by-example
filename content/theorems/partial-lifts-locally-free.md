@@ -8,9 +8,16 @@ lean: TopologyByExample.partialLifts_iff_locallyFree
 ---
 ## Statement
 
-Let $G$ be a group. It has the [partial lifting property](../properties/partial-lifts.md)
-if and only if it is **locally free**, meaning that each finitely
-generated subgroup is free.
+Let $G$ be a group, let $F(G)$ be the free group on its underlying set and
+let $q:F(G)\to G$ send the generator labelled by $g$ to $g$. Say that $G$
+admits *partial lifts* if for every finite $S\subseteq G$ there is a
+function $\ell:G\to F(G)$ with
+$$
+q(\ell(a))=a\quad(a\in S),\qquad
+\ell(ab)=\ell(a)\ell(b)\quad(a,b,ab\in S).
+$$
+Then $G$ admits partial lifts if and only if it is *locally free*, meaning
+that each finitely generated subgroup is free.
 
 ## Proof
 
@@ -37,3 +44,7 @@ since it surjects onto $H$. A surjection between free groups of the
 same finite rank is injective by the Hopfian property of finitely
 generated free groups. This contradicts $u(w)=1$. Thus $p$ is an
 isomorphism. $\blacksquare$
+
+Applied to each fundamental group, this says that a space
+[admits partial lifts of its fundamental groups](../properties/partial-lifts.md)
+if and only if those groups are locally free.

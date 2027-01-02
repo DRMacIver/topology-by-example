@@ -8,7 +8,7 @@ lean: TopologyByExample.CompactPointClosures.fibres_torsion
 ---
 ## Statement
 
-Suppose that the [homeomorphism group](../properties/torsion-homeomorphism-group.md) is a torsion group for a space $X$.
+Let $X$ be a space whose [homeomorphism group is a torsion group](../properties/torsion-homeomorphism-group.md).
 For every $x\in X$, the set of points topologically indistinguishable
 from $x$ is countable.
 

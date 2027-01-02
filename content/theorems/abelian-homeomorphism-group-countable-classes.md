@@ -8,7 +8,7 @@ lean: TopologyByExample.CompactPointClosures.fibres_abelian
 ---
 ## Statement
 
-Suppose that the [homeomorphism group](../properties/abelian-homeomorphism-group.md) is abelian for a space $X$.
+Let $X$ be a space whose [homeomorphism group is abelian](../properties/abelian-homeomorphism-group.md).
 For every $x\in X$, the set of points topologically indistinguishable
 from $x$ is countable.
 
