@@ -4,7 +4,7 @@ family: periodic-motion-spaces
 hypothesis: [affine, countable-basis, hyperconnected, no-test-set]
 hypothesis_phrase: "the motions are affine, the basis is countable, the topology is hyperconnected and there is no test set"
 witness:
-  P: "⟨false, false, false, false⟩"
+  P: TopologyByExample.PeriodicMotion.Plan.mk false false false false
 witness_proofs:
   affine: "rfl"
   countable-basis: "rfl"

@@ -4,7 +4,7 @@ aliases: []
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
-  - {condition: nontrivial, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: TopologyByExample.RigidSumStoneCech.not_preconnected, lean_proof: "not_subsingleton_iff_nontrivial.1 fun _ ↦ TopologyByExample.RigidSumStoneCech.not_preconnected inferInstance"}
 lean:
   type: TopologyByExample.RigidSumStoneCech
   module: TopologyByExample.Spaces.RigidSumStoneCech

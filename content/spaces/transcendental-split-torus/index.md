@@ -4,7 +4,7 @@ aliases: []
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
-  - {condition: nontrivial, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: TopologyByExample.TranscendentalSplitTorus.not_torsion, lean_proof: "not_subsingleton_iff_nontrivial.1 fun _ ↦ TopologyByExample.TranscendentalSplitTorus.not_torsion ⟨fun _ ↦ ⟨1, one_pos, Subsingleton.elim _ _⟩⟩"}
 lean:
   type: TopologyByExample.TranscendentalSplitTorus
   module: TopologyByExample.Spaces.SplitTorus.Properties

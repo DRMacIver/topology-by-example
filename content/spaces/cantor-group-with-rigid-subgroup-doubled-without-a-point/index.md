@@ -4,7 +4,7 @@ aliases: []
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
-  - {condition: nontrivial, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: TopologyByExample.RigidSplit.Punctured.not_preconnectedSpace, lean_proof: "not_subsingleton_iff_nontrivial.1 fun _ ↦ TopologyByExample.RigidSplit.Punctured.not_preconnectedSpace inferInstance"}
 lean:
   type: TopologyByExample.RigidSplit.Punctured
   module: TopologyByExample.Spaces.RigidSplit.Punctured

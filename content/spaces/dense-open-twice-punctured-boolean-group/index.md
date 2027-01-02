@@ -13,7 +13,7 @@ order: 2
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
-  - {condition: nontrivial, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: TopologyByExample.PeriodicBooleanGroup.PuncturedDenseOpen.not_t2Space, lean_proof: "not_subsingleton_iff_nontrivial.1 fun _ ↦ TopologyByExample.PeriodicBooleanGroup.PuncturedDenseOpen.not_t2Space (inferInstance : T2Space (TopologyByExample.PeriodicBooleanGroup.PuncturedDenseOpen ((TopologyByExample.PeriodicBooleanGroup.exists_card 2).choose)))"}
 lean:
   module: TopologyByExample.Spaces.PeriodicBooleanGroup.PuncturedDenseOpen
 forms:

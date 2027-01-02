@@ -16,8 +16,8 @@ example_name: "the noncompact almost disjoint motion space with a base of compac
 order: 3
 construction: base
 conditions:
-  - {condition: nonempty, status: lean, lean: instance}
-  - {condition: nontrivial, status: lean, lean: instance}
+  - {condition: nonempty, status: lean, lean: TopologyByExample.AlmostDisjointMotion.MotionSpace.not_t2Space, lean_proof: "(not_subsingleton_iff_nontrivial.1 fun _ ↦ TopologyByExample.AlmostDisjointMotion.MotionSpace.not_t2Space (inferInstance : T2Space (TopologyByExample.AlmostDisjointMotion.MotionSpace false false TopologyByExample.AlmostDisjointMotion.ReserveFilter.all))).to_nonempty"}
+  - {condition: nontrivial, status: lean, lean: TopologyByExample.AlmostDisjointMotion.MotionSpace.not_t2Space, lean_proof: "not_subsingleton_iff_nontrivial.1 fun _ ↦ TopologyByExample.AlmostDisjointMotion.MotionSpace.not_t2Space (inferInstance : T2Space (TopologyByExample.AlmostDisjointMotion.MotionSpace false false TopologyByExample.AlmostDisjointMotion.ReserveFilter.all))"}
 lean:
   module: TopologyByExample.Spaces.AlmostDisjointMotion.Spaces
 forms:

@@ -13,6 +13,7 @@ witness_proofs:
   positive-characteristic: 'TopologyByExample.SharpGraphs.F₃.exists_natCast_eq_zero'
   two-nonzero: 'TopologyByExample.SharpGraphs.F₃.two_ne_zero'
   translated: 'rfl'
+  second-countable-target: 'Finite.toSecondCountableTopology'
 example: 'the field with three elements with $D=\{0\}$ and $U=\{0\}$'
 example_name: 'the separable additive transversal graph over the field with three elements with a translate'
 construction: base

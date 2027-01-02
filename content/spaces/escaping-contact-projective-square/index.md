@@ -16,8 +16,8 @@ example_name: 'the escaping contact topology of the projective square in charact
 order: 5
 construction: base
 conditions:
-  - {condition: nonempty, status: lean, lean: instance}
-  - {condition: nontrivial, status: lean, lean: instance}
+  - {condition: nonempty, status: lean, lean: TopologyByExample.ContactRigid.EscapingContact.infinite, lean_proof: "TopologyByExample.ContactRigid.EscapingContact.infinite.nonempty"}
+  - {condition: nontrivial, status: lean, lean: TopologyByExample.ContactRigid.EscapingContact.infinite, lean_proof: "TopologyByExample.ContactRigid.EscapingContact.infinite.instNontrivial"}
 lean:
   module: TopologyByExample.Spaces.ContactRigid.Groups.ProductActions
 forms:

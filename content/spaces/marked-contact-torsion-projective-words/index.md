@@ -15,8 +15,8 @@ example_name: 'the marked contact topology of the product of words and a project
 order: 8
 construction: base
 conditions:
-  - {condition: nonempty, status: lean, lean: instance}
-  - {condition: nontrivial, status: lean, lean: instance}
+  - {condition: nonempty, status: lean, lean: TopologyByExample.ContactRigid.MarkedContact.infinite, lean_proof: "TopologyByExample.ContactRigid.MarkedContact.infinite.nonempty"}
+  - {condition: nontrivial, status: lean, lean: TopologyByExample.ContactRigid.MarkedContact.infinite, lean_proof: "TopologyByExample.ContactRigid.MarkedContact.infinite.instNontrivial"}
 lean:
   module: TopologyByExample.Spaces.ContactRigid.Groups.ProductActions
 forms:

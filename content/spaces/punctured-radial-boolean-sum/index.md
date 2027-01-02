@@ -12,8 +12,8 @@ example_name: "the punctured Boolean direct sum with the radial topology"
 order: 2
 construction: base
 conditions:
-  - {condition: nonempty, status: lean, lean: instance}
-  - {condition: nontrivial, status: lean, lean: instance}
+  - {condition: nonempty, status: lean, lean: TopologyByExample.RadialTopology.BooleanSum.not_t2Space, lean_proof: "(not_subsingleton_iff_nontrivial.1 fun _ ↦ TopologyByExample.RadialTopology.BooleanSum.not_t2Space (inferInstance : T2Space (TopologyByExample.RadialTopology.BooleanSum false))).to_nonempty"}
+  - {condition: nontrivial, status: lean, lean: TopologyByExample.RadialTopology.BooleanSum.not_t2Space, lean_proof: "not_subsingleton_iff_nontrivial.1 fun _ ↦ TopologyByExample.RadialTopology.BooleanSum.not_t2Space (inferInstance : T2Space (TopologyByExample.RadialTopology.BooleanSum false))"}
 lean:
   module: TopologyByExample.Spaces.RadialTopology.Spaces
 forms:

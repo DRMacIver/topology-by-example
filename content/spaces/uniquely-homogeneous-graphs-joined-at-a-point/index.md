@@ -4,7 +4,7 @@ aliases: []
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
-  - {condition: nontrivial, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: TopologyByExample.SharpGraphs.JoinedGraph.not_homogeneous, lean_proof: "not_subsingleton_iff_nontrivial.1 fun _ ↦ TopologyByExample.SharpGraphs.JoinedGraph.not_homogeneous ⟨fun x y ↦ ⟨Homeomorph.refl _, Subsingleton.elim x y⟩⟩"}
 lean:
   type: TopologyByExample.SharpGraphs.JoinedGraph
   module: TopologyByExample.Spaces.SharpGraphs.JoinedGraph

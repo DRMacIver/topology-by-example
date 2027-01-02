@@ -4,7 +4,7 @@ aliases: []
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
-  - {condition: nontrivial, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: TopologyByExample.CayleyStoneCech.not_rigid, lean_proof: "not_subsingleton_iff_nontrivial.1 fun _ ↦ TopologyByExample.CayleyStoneCech.not_rigid 1 ⟨fun _ ↦ Homeomorph.ext fun _ ↦ Subsingleton.elim _ _⟩"}
 lean:
   type: TopologyByExample.CayleyStoneCech 1
   module: TopologyByExample.Spaces.CayleyStoneCech
