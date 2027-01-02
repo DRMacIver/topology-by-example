@@ -50,7 +50,7 @@ theorem truthValue_not :
   change P.openCode _ = P.openCode (P.truthValue φ hm).valᶜ
   rw [openCode_compl, openCode_truthValue, openCode_truthValue]
   ext p
-  rw [mem_sep, mem_truthCode, Forces]
+  rw [mem_sep, mem_truthCode, Forces, ForcesOver]
   refine and_congr_right fun _ =>
     ⟨fun h q hq he => h q he.mem_left he ((P.mem_truthCode φ).mp hq), ?_⟩
   exact fun h q _ he hf => h q ((P.mem_truthCode φ).mpr hf) he
@@ -68,7 +68,7 @@ theorem truthValue_ex :
     intro p hp
     have hf := (P.mem_truthCode (.ex φ)).mp
       ((P.openCode_truthValue (.ex φ) hm) ▸ (mem_openCode (OrderDual.ofDual p).property).mpr hp)
-    rw [Forces] at hf
+    rw [Forces, ForcesOver] at hf
     apply RO.mem_of_dense
     intro q hq
     obtain ⟨r, hr, hrq, τ, ht, hn, he⟩ :=
@@ -80,7 +80,7 @@ theorem truthValue_ex :
   · refine iSup_le fun x => openCode_subset_iff.mp ?_
     intro p hp
     rw [witnessValue, openCode_truthValue, mem_truthCode] at hp
-    rw [openCode_truthValue, mem_truthCode, Forces]
+    rw [openCode_truthValue, mem_truthCode, Forces, ForcesOver]
     exact ⟨hp.mem_P, fun q hq he => ⟨q, hq, .refl hq,
       x.val, x.property.1, x.property.2, hp.mono he⟩⟩
 

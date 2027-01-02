@@ -178,8 +178,8 @@ theorem heredCardLtIn_extension_subset_ultrapower (M : CTM.{u}) (poset : Forcing
         poset.one_mem_P, poset.le_subset, poset.le_refl, poset.le_trans, poset.le_one⟩ :
         ForcingPoset (ultrapowerCTM M hSC.1 hSC.2.1 hlamM hU).carrier) G') :
     let hG'_M := isGeneric_of_ultrapower_generic M poset hSC hlamM hlamCard.1 hU hPH hLeH hG'_N
-    ∀ x ∈ @heredCardLtIn (M.extend poset hG'_M).carrier (M.extend poset hG'_M).model
-        (@cardSuccIn (M.extend poset hG'_M).carrier (M.extend poset hG'_M).model lam),
+    ∀ x ∈ heredCardLtIn (M.extend poset hG'_M).carrier
+        (cardSuccIn (M.extend poset hG'_M).carrier lam),
       x ∈ genericExtension (ultrapowerCTM M hSC.1 hSC.2.1 hlamM hU).carrier poset.P G' := by
   intro hG'_M x hxH
   have : TransitiveModel M.carrier := M.model
@@ -217,12 +217,12 @@ theorem val_and_powerset_mem_heredCardLtIn (M : CTM.{u}) (poset : ForcingPoset M
     (hPowDom : HasInjectionIn M.carrier
       (TransitiveModel.powersetIn M.carrier (ZFSet.prod (dom QP') poset.P)) lam)
     {G' : Set ZFSet.{u}} (hG' : IsGeneric poset G') :
-    val G' QP' ∈ @heredCardLtIn (M.extend poset hG').carrier (M.extend poset hG').model
-        (@cardSuccIn (M.extend poset hG').carrier (M.extend poset hG').model lam) ∧
-    @TransitiveModel.powersetIn (M.extend poset hG').carrier (M.extend poset hG').model
+    val G' QP' ∈ heredCardLtIn (M.extend poset hG').carrier
+        (cardSuccIn (M.extend poset hG').carrier lam) ∧
+    TransitiveModel.powersetIn (M.extend poset hG').carrier
         (val G' QP') ∈
-      @heredCardLtIn (M.extend poset hG').carrier (M.extend poset hG').model
-        (@cardSuccIn (M.extend poset hG').carrier (M.extend poset hG').model lam) := by
+      heredCardLtIn (M.extend poset hG').carrier
+        (cardSuccIn (M.extend poset hG').carrier lam) := by
   have : TransitiveModel M.carrier := M.model
   let MG := (M.extend poset hG').carrier
   have : TransitiveModel MG := (M.extend poset hG').model

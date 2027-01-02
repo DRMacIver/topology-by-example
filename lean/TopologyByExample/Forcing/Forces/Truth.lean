@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Algebra.Order.Ring.Nat
 public import TopologyByExample.Forcing.Forces.Basic
 public import TopologyByExample.Forcing.Names.Valuation
 
@@ -15,6 +14,8 @@ public import TopologyByExample.Forcing.Names.Valuation
 A formula holds in the generic extension `M[G]` if and only if some condition in `G` forces it.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+The generalization to a class of names was written by Codex (OpenAI's AI model)
+working under his direction.
 -/
 
 @[expose] public noncomputable section
@@ -23,7 +24,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 /-! ### Atomic Truth Lemmas (`=` and `∈`) -/
 
@@ -256,18 +257,26 @@ theorem truth_mem {poset : ForcingPoset M} {G : Set ZFSet.{u}} (hG : IsGeneric p
 
 /-! ### Full Truth Lemma -/
 
-/-- **The Forcing Theorem (Truth Lemma):** for every formula `φ : ZFFormula`, `M`-generic `G`,
-and assignment `ρ` of `P`-names in `M`, `M[G] ⊨ φ(ρ^G)` iff some `p ∈ G` forces `φ(ρ)`. -/
-theorem truth_lemma {poset : ForcingPoset M} {G : Set ZFSet.{u}} (hG : IsGeneric poset G)
+/-- The extension obtained by interpreting the names satisfying `H` in `M`. -/
+def nameExtension (M : Set ZFSet.{u}) (H : ZFSet.{u} → Prop) (G : Set ZFSet.{u}) :
+    Set ZFSet.{u} :=
+  { x | ∃ τ ∈ M, H τ ∧ val G τ = x }
+
+/-- The truth lemma for any definable class of names. The only change in the
+forcing relation is the domain of the existential quantifier. -/
+theorem truth_over {poset : ForcingPoset M} {G : Set ZFSet.{u}} (hG : IsGeneric poset G)
+    {H : ZFSet.{u} → Prop} (hd : Definable1 M H) (hn : ∀ τ ∈ M, H τ → IsName poset.P τ)
     (φ : ZFFormula) {ρ : ℕ → ZFSet.{u}}
-    (hρM : ∀ i, ρ i ∈ M) (hρName : ∀ i, IsName poset.P (ρ i)) :
-    Realize (genericExtension M poset.P G) φ (val G ∘ ρ) ↔
-      ∃ p ∈ G, Forces poset φ p ρ := by
+    (hρM : ∀ i, ρ i ∈ M) (hρName : ∀ i, H (ρ i)) :
+    Realize (nameExtension M H G) φ (val G ∘ ρ) ↔
+      ∃ p ∈ G, ForcesOver poset H φ p ρ := by
   induction φ generalizing ρ with
   | mem i j =>
-    exact truth_mem hG (hρM i) (hρM j) (hρName i) (hρName j)
+    exact truth_mem hG (hρM i) (hρM j)
+      (hn _ (hρM i) (hρName i)) (hn _ (hρM j) (hρName j))
   | eq i j =>
-    exact truth_eq hG (hρM i) (hρM j) (hρName i) (hρName j)
+    exact truth_eq hG (hρM i) (hρM j)
+      (hn _ (hρM i) (hρName i)) (hn _ (hρM j) (hρName j))
   | and φ ψ ih₁ ih₂ =>
     rw [realize_and, ih₁ hρM hρName, ih₂ hρM hρName]
     constructor
@@ -280,14 +289,16 @@ theorem truth_lemma {poset : ForcingPoset M} {G : Set ZFSet.{u}} (hG : IsGeneric
     rw [realize_not, ih hρM hρName]
     constructor
     · intro hnot
-      let Q : ZFSet.{u} → Prop := fun p => Forces poset φ p ρ ∨ Forces poset (.not φ) p ρ
+      let Q : ZFSet.{u} → Prop := fun p =>
+        ForcesOver poset H φ p ρ ∨ ForcesOver poset H (.not φ) p ρ
       have hQDef : Definable1 M Q :=
-        (definable1_forces poset φ hρM).or (definable1_forces poset (.not φ) hρM)
+        (definable1_forcesOver poset hd φ hρM).or
+          (definable1_forcesOver poset hd (.not φ) hρM)
       have hQdense : ∀ q ∈ poset.P, poset.Le q poset.one → ∃ r ∈ poset.P, poset.Le r q ∧ Q r := by
         intro q hq _
-        by_cases hqnot : Forces poset (.not φ) q ρ
+        by_cases hqnot : ForcesOver poset H (.not φ) q ρ
         · exact ⟨q, hq, poset.le_refl q hq, Or.inr hqnot⟩
-        · unfold Forces at hqnot
+        · unfold ForcesOver at hqnot
           push Not at hqnot
           obtain ⟨r, hrP, hrq, hrφ⟩ := hqnot hq
           exact ⟨r, hrP, hrq, Or.inl hrφ⟩
@@ -306,61 +317,18 @@ theorem truth_lemma {poset : ForcingPoset M} {G : Set ZFSet.{u}} (hG : IsGeneric
       rw [hcomp] at hx
       have hM' : ∀ i, envCons τ ρ i ∈ M := fun i => by
         cases i with | zero => exact hτM | succ i => exact hρM i
-      have hN' : ∀ i, IsName poset.P (envCons τ ρ i) := fun i => by
+      have hN' : ∀ i, H (envCons τ ρ i) := fun i => by
         cases i with | zero => exact hτName | succ i => exact hρName i
       obtain ⟨p, hpG, hpφ⟩ := (ih hM' hN').mp hx
       refine ⟨p, hpG, hG.subset hpG, fun q hq hqp =>
         ⟨q, hq, poset.le_refl q hq, τ, hτM, hτName, hpφ.mono hqp⟩⟩
     · rintro ⟨p, hpG, hpEx⟩
       let Q : ZFSet.{u} → Prop := fun r =>
-        ∃ τ ∈ M, IsName poset.P τ ∧ Forces poset φ r (envCons τ ρ)
+        ∃ τ ∈ M, H τ ∧ ForcesOver poset H φ r (envCons τ ρ)
       have hQDef : Definable1 M Q := by
-        -- Specialize `definable_forces poset φ` at parameters `ρ`.
-        have hF := definable_forces poset φ
-        have hPair : Definable2 M (fun τ r =>
-            IsName poset.P τ ∧ Forces poset φ r (envCons τ ρ)) := by
-          obtain ⟨ψ, σ, hσ, hψ⟩ := hF
-          have hFor : Definable2 M (fun τ r => Forces poset φ r (envCons τ ρ)) := by
-            refine ⟨ψ.reindex (fun n =>
-              if n = 0 then 2
-              else if n = 2 then 0
-              else if n % 2 = 0 then 2 * (2 * (n / 2 - 2)) + 1
-              else 2 * (2 * (n / 2) + 1) + 1), interleave ρ σ, interleave_mem hρM hσ,
-              fun η hη => ?_⟩
-            rw [realize_reindex]
-            have hcomp : interleave η (interleave ρ σ) ∘
-                (fun n =>
-                  if n = 0 then 2
-                  else if n = 2 then 0
-                  else if n % 2 = 0 then 2 * (2 * (n / 2 - 2)) + 1
-                  else 2 * (2 * (n / 2) + 1) + 1) =
-                interleave (envCons (η 1) (envCons (η 0) ρ)) σ := by
-              funext n
-              rcases n with _ | _ | _ | m
-              · simp [interleave]
-              · simp [interleave]
-              · simp [interleave]
-              · simp only [Function.comp_apply, Nat.add_eq_zero_iff, one_ne_zero, and_false,
-                  ↓reduceIte, show m + 3 ≠ 2 by omega]
-                by_cases hpar : (m + 3) % 2 = 0
-                · have hk : (m + 3) / 2 = ((m + 3) / 2 - 2) + 2 := by omega
-                  simp only [hpar, ↓reduceIte, interleave_odd, interleave_even]
-                  unfold interleave
-                  simp only [hpar, ↓reduceIte]
-                  conv_rhs => rw [hk]
-                  rfl
-                · simp only [hpar, ↓reduceIte, interleave_odd]
-                  unfold interleave
-                  simp [hpar]
-            rw [hcomp]
-            have harg : ∀ i, envCons (η 1) (envCons (η 0) ρ) i ∈ M := fun i => by
-              rcases i with _ | _ | i
-              · exact hη 1
-              · exact hη 0
-              · exact hρM i
-            simpa using hψ (envCons (η 1) (envCons (η 0) ρ)) harg
-          exact (definable1_isName poset.P_mem).and hFor
-        exact DefinablePred.ex hPair
+        have hr : Definable2 M (fun τ r => ForcesOver poset H φ r (envCons τ ρ)) :=
+          definable_forcesOver_apply poset hd φ (.var 1) (.cons (.var 0) (.params hρM))
+        exact DefinablePred.ex (hd.and hr)
       have hQdense : ∀ q ∈ poset.P, poset.Le q p → ∃ r ∈ poset.P, poset.Le r q ∧ Q r :=
         hpEx.2
       obtain ⟨r, hrG, ⟨τ, hτM, hτName, hrφ⟩, _⟩ :=
@@ -371,8 +339,17 @@ theorem truth_lemma {poset : ForcingPoset M} {G : Set ZFSet.{u}} (hG : IsGeneric
       rw [hcomp]
       have hM' : ∀ i, envCons τ ρ i ∈ M := fun i => by
         cases i with | zero => exact hτM | succ i => exact hρM i
-      have hN' : ∀ i, IsName poset.P (envCons τ ρ i) := fun i => by
+      have hN' : ∀ i, H (envCons τ ρ i) := fun i => by
         cases i with | zero => exact hτName | succ i => exact hρName i
       exact (ih hM' hN').mpr ⟨r, hrG, hrφ⟩
+
+/-- **The Forcing Theorem (Truth Lemma):** for every formula `φ : ZFFormula`, `M`-generic `G`,
+and assignment `ρ` of `P`-names in `M`, `M[G] ⊨ φ(ρ^G)` iff some `p ∈ G` forces `φ(ρ)`. -/
+theorem truth_lemma {poset : ForcingPoset M} {G : Set ZFSet.{u}} (hG : IsGeneric poset G)
+    (φ : ZFFormula) {ρ : ℕ → ZFSet.{u}}
+    (hρM : ∀ i, ρ i ∈ M) (hρName : ∀ i, IsName poset.P (ρ i)) :
+    Realize (genericExtension M poset.P G) φ (val G ∘ ρ) ↔
+      ∃ p ∈ G, Forces poset φ p ρ :=
+  truth_over hG (definable1_isName poset.P_mem) (fun _ _ h => h) φ hρM hρName
 
 end TopologyByExample.Forcing

@@ -32,7 +32,7 @@ open Cardinal Forcing PearlTopologyProceedings2 TrivialAutomorphisms Solutions.O
 /-- The Cohen and Silver model witnesses the two hypotheses together. -/
 noncomputable def mooreConsistent :
     ConsistentWithZFC ((2 : Cardinal.{0}) ^ ℵ₀ < 2 ^ ℵ₁ ∧ AutomorphismsInduced) :=
-  (joint (R := AutomorphismsInducedIn) AutomorphismsInducedIn.exists_sentence
+  (joint (R := fun M _ => AutomorphismsInducedIn M) AutomorphismsInducedIn.exists_sentence
     automorphismsInducedIn_univ_iff (by
       obtain ⟨M, hp, _, ha, _⟩ := TrivialInPowerRows.exists_tree_automorphismsInduced.{0} true
       exact ⟨M, hp.largePower.mp rfl, ha⟩)).some

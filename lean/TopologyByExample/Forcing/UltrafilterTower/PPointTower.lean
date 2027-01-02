@@ -127,44 +127,6 @@ theorem IsPPointIn.ultrafilterTowerIn (hu : IsPPointIn M U) (hCH : CHIn M) (hMN 
   · refine .inl ⟨k, hk, fun n hn hkn hp hnX ↦ ZFSet.notMem_empty n (h ▸ ?_)⟩
     exact ZFSet.mem_inter.mpr ⟨hα n hn hkn hp, ZFSet.mem_inter.mpr ⟨hnX, hn⟩⟩
 
-/-- An extension with the same functions from `ω` to `ω` has the same subsets of `ω`. -/
-theorem SameReals.mem_of_subset (h : SameReals M N) {X : ZFSet.{u}} (hX : X ∈ N)
-    (hXω : X ⊆ ZFSet.omega) : X ∈ M := by
-  have h1 : insert ∅ (∅ : ZFSet.{u}) ∈ ZFSet.omega := ZFSet.omega_succ ZFSet.omega_zero
-  have hw : ZFSet.omega.{u} ∈ N := TransitiveModel.omega_mem
-  have hw' : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have h1N := TransitiveModel.trans hw h1
-  have h1M := TransitiveModel.trans hw' h1
-  have h0N := TransitiveModel.trans hw ZFSet.omega_zero
-  let f := ZFSet.sep (fun z ↦ ∃ n ∈ ZFSet.omega, (n ∈ X ∧ z = ZFSet.pair n (insert ∅ ∅)) ∨
-    (n ∉ X ∧ z = ZFSet.pair n ∅)) (ZFSet.prod ZFSet.omega ZFSet.omega)
-  have hf : f ∈ omegaFunsIn N := by
-    refine mem_omegaFunsIn.mpr ⟨sep_mem_of_definable (by zfdef) (TransitiveModel.prod_mem hw hw),
-      ZFSet.sep_subset, fun n hn ↦ ?_⟩
-    by_cases hnX : n ∈ X
-    · refine ⟨insert ∅ ∅, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hn, h1⟩, n, hn,
-        .inl ⟨hnX, rfl⟩⟩, fun y hy ↦ ?_⟩
-      obtain ⟨-, m, -, ⟨-, hz⟩ | ⟨hm, hz⟩⟩ := ZFSet.mem_sep.mp hy
-      · exact (ZFSet.pair_inj.mp hz).2
-      · exact (hm ((ZFSet.pair_inj.mp hz).1 ▸ hnX)).elim
-    · refine ⟨∅, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hn, ZFSet.omega_zero⟩, n, hn,
-        .inr ⟨hnX, rfl⟩⟩, fun y hy ↦ ?_⟩
-      obtain ⟨-, m, -, ⟨hm, hz⟩ | ⟨-, hz⟩⟩ := ZFSet.mem_sep.mp hy
-      · exact (hnX ((ZFSet.pair_inj.mp hz).1 ▸ hm)).elim
-      · exact (ZFSet.pair_inj.mp hz).2
-  have hfM : f ∈ M := (mem_omegaFunsIn.mp (h.funs ▸ hf)).1
-  have he : X = ZFSet.sep (fun n ↦ ZFSet.pair n (insert ∅ ∅) ∈ f) ZFSet.omega := by
-    ext n
-    refine ⟨fun hn ↦ ZFSet.mem_sep.mpr ⟨hXω hn, ZFSet.mem_sep.mpr
-      ⟨ZFSet.pair_mem_prod.mpr ⟨hXω hn, h1⟩, n, hXω hn, .inl ⟨hn, rfl⟩⟩⟩, fun hn ↦ ?_⟩
-    obtain ⟨-, m, -, ⟨hm, hz⟩ | ⟨-, hz⟩⟩ := ZFSet.mem_sep.mp (ZFSet.mem_sep.mp hn).2
-    · exact (ZFSet.pair_inj.mp hz).1.symm ▸ hm
-    · have hs := ZFSet.mem_insert (∅ : ZFSet.{u}) ∅
-      rw [(ZFSet.pair_inj.mp hz).2] at hs
-      exact (ZFSet.notMem_empty ∅ hs).elim
-  rw [he]
-  exact sep_mem_of_definable (by zfdef) hw'
-
 /-- The statement passes to extensions with the same reals and the same `ω₁`. -/
 theorem SameReals.ultrafilterTowerIn (h : SameReals M N) (hM : UltrafilterTowerIn M) :
     UltrafilterTowerIn N := by

@@ -152,8 +152,9 @@ theorem transitiveModel (hU : U ∈ M) (h : IsUniverseIn M U) :
   have hom : ZFSet.omega ∈ U := by
     obtain ⟨w, hw, rfl⟩ := hc.2.1
     exact hw
-  refine ⟨fun x y hx hy ↦ hc.1 x hx hy, ⟨_, hom⟩, fun x y ↦ closed_pair hc, fun x hx ↦ ?_, hom,
-    fun x hx ↦ ?_, fun φ ρ hρ a ha ↦ ?_, fun φ ρ hρ a ha hex ↦ ?_, fun a ha ↦ hc.2.2.2.2.2 a ha⟩
+  refine { toTransitiveZF := ⟨fun x y hx hy ↦ hc.1 x hx hy, ⟨_, hom⟩, fun x y ↦ closed_pair hc,
+             fun x hx ↦ ?_, hom, fun x hx ↦ ?_, fun φ ρ hρ a ha ↦ ?_, fun φ ρ hρ a ha hex ↦ ?_⟩
+           holds := fun a ha ↦ hc.2.2.2.2.2 a ha }
   · obtain ⟨s, hs, h1, h2⟩ := hc.2.2.2.1 x hx
     refine hsub (TransitiveModel.sUnion_mem (hUM hx)) hs fun z hz ↦ ?_
     obtain ⟨y, hy, hzy⟩ := ZFSet.mem_sUnion.mp hz

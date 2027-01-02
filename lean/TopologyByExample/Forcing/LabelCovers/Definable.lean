@@ -28,9 +28,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {H n R : ZFSet.{u}}
 
 theorem term_sdiff {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : DefTerm V t) (hs : DefTerm V s) :
     DefTerm V (fun ρ ↦ t ρ \ s ρ) :=
-  .of_mem (fun ρ hρ ↦ sdiff_mem (ht.mem ρ hρ) (hs.mem ρ hρ))
-    (((DefinablePred.mem' (.var 0) ht.shift).and (.not (.mem' (.var 0) hs.shift))).of_iff
-      fun _ _ ↦ ZFSet.mem_sdiff.symm)
+  ht.sdiff hs
 
 theorem def_sdiff : Definable3 V fun y a b ↦ y = a \ b :=
   (term_sdiff (.var 0) (.var 1)).graph

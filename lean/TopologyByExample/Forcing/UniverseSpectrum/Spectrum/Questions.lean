@@ -36,7 +36,7 @@ universe u
 namespace Test
 
 /-- The continuum hypothesis. -/
-def ch : SentenceFor.{u} CHIn :=
+def ch : SentenceFor.{u} (fun M _ => CHIn M) :=
   ⟨chSentence, isSentence_chSentence, fun _ _ => satisfies_chSentence_iff⟩
 
 /-- The power of the first uncountable cardinal is larger than the continuum. -/

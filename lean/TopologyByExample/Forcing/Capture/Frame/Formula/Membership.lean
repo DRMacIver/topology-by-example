@@ -28,25 +28,33 @@ open TransitiveModel
 
 open TreePoset
 
-variable {t s : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
+variable {Δ : Set ZFSet.{u} → Prop}
+
+variable {t s : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
 
 /-- Uniformity of equality from a test for the members of the right-hand side. -/
-theorem eq_of_mem (hs : Term s)
-    (hm : ∀ (V : Set ZFSet.{u}) [TransitiveModel V] ρ, (∀ i, ρ i ∈ V) → t V ρ ∈ V)
-    (h : Uniform fun V _ ρ ↦ ρ 0 ∈ t V (fun i ↦ ρ (i + 1))) :
-    Uniform fun V _ ρ ↦ s V ρ = t V ρ := by
-  have he : Uniform fun V _ ρ ↦ ∀ x ∈ V, x ∈ s V ρ ↔ x ∈ t V ρ :=
+theorem eq_of_mem (hs : TermOver Δ s)
+    (hm : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V] ρ, (∀ i, ρ i ∈ V) → t V ρ ∈ V)
+    (h : UniformOver Δ fun V _ ρ ↦ ρ 0 ∈ t V (fun i ↦ ρ (i + 1))) :
+    UniformOver Δ fun V _ ρ ↦ s V ρ = t V ρ := by
+  have he : UniformOver Δ fun V _ ρ ↦ ∀ x ∈ V, x ∈ s V ρ ↔ x ∈ t V ρ :=
     all ((mem (.var 0) hs.shift).iff h)
   refine he.of_iff fun V _ ρ hρ ↦ ⟨fun hh ↦ ?_, fun e _ _ ↦ e ▸ Iff.rfl⟩
   exact ZFSet.ext fun x ↦ ⟨fun hx ↦ (hh x (trans (hs.mem V ρ hρ) hx)).mp hx,
     fun hx ↦ (hh x (trans (hm V ρ hρ) hx)).mpr hx⟩
 
 /-- The first variable in the membership test denotes the proposed member. -/
-theorem Term.of_mem
-    (hm : ∀ (V : Set ZFSet.{u}) [TransitiveModel V] ρ, (∀ i, ρ i ∈ V) → t V ρ ∈ V)
-    (h : Uniform fun V _ ρ ↦ ρ 0 ∈ t V (fun i ↦ ρ (i + 1))) : Term t :=
+theorem TermOver.of_mem
+    (hm : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V] ρ, (∀ i, ρ i ∈ V) → t V ρ ∈ V)
+    (h : UniformOver Δ fun V _ ρ ↦ ρ 0 ∈ t V (fun i ↦ ρ (i + 1))) : TermOver Δ t :=
   ⟨hm, eq_of_mem (t := fun V _ ρ ↦ t V (fun i ↦ ρ (i + 1))) (.var 0)
     (fun V _ _ hρ ↦ hm V _ fun i ↦ hρ (i + 1))
     (h.reindex (fun | 0 => 0 | i + 1 => i + 2))⟩
+
+namespace Term
+
+export TermOver (of_mem)
+
+end Term
 
 end TopologyByExample.Forcing.CaptureFormula

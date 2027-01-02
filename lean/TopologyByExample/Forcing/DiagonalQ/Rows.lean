@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.DiagonalQ.Matrix
 import TopologyByExample.Forcing.Capture.Steps.Branch.Bijection
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.LabelCovers.Definable
 
 /-!
 # A countable family of movable rows
@@ -84,8 +83,6 @@ theorem exists_rows (V : Set ZFSet.{u}) [TransitiveModel V] :
   have hp : Definable3 V P := by
     unfold P add
     zfdef
-    · exact LabelCovers.term_sdiff (.inter (.var _) (.var _)) (.var _)
-    · exact LabelCovers.term_sdiff (.var _) (.inter (.var _) (.var _))
   obtain ⟨π, hπ, h⟩ := matrix hg ho hp fun g hg' i hi ↦ by
     obtain ⟨m, hm, s, hs, rfl⟩ := decode hb hi
     exact ⟨_, apply_mem_codomain hb.1.1 (ZFSet.pair_mem_prod.mpr

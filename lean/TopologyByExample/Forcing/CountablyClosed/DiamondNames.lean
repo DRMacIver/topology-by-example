@@ -177,12 +177,9 @@ theorem addOmega1_diamond_seq (M : CTM.{u}) {κ ψ : ZFSet.{u}}
     (hψInj : IsInjection (ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier))
       (aleph1In M.carrier) ψ) :
     ∃ D ∈ (M.extend (addOmega1Poset M.carrier κ hκM) hG).carrier,
-      ZFSet.IsFunc (@aleph1In (M.extend (addOmega1Poset M.carrier κ hκM) hG).carrier
-        (M.extend (addOmega1Poset M.carrier κ hκM) hG).model)
-      (@TransitiveModel.powersetIn (M.extend (addOmega1Poset M.carrier κ hκM) hG).carrier
-        (M.extend (addOmega1Poset M.carrier κ hκM) hG).model
-        (@aleph1In (M.extend (addOmega1Poset M.carrier κ hκM) hG).carrier
-          (M.extend (addOmega1Poset M.carrier κ hκM) hG).model)) D ∧
+      ZFSet.IsFunc (aleph1In (M.extend (addOmega1Poset M.carrier κ hκM) hG).carrier)
+      (TransitiveModel.powersetIn (M.extend (addOmega1Poset M.carrier κ hκM) hG).carrier
+        (aleph1In (M.extend (addOmega1Poset M.carrier κ hκM) hG).carrier)) D ∧
       ∀ α ∈ aleph1In M.carrier, ∀ β,
         β ∈ apply D α ↔ β ∈ α ∧
           ZFSet.pair (ZFSet.pair (∅ : ZFSet.{u}) (apply ψ (ZFSet.pair α β))) (zfNat.{u} 1) ∈

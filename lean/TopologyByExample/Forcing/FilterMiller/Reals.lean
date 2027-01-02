@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.FilterMiller.Finite
 public import TopologyByExample.Forcing.Model.ChoiceRecursion
 public import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Model.SubsetRecursion
 import TopologyByExample.Forcing.Definability.Tail
 
 /-!
@@ -123,7 +124,7 @@ def Term (t : (ℕ → ZFSet.{u}) → α) : Prop :=
 def STerm (T : (ℕ → ZFSet.{u}) → Set α) : Prop :=
   DefinablePred N (fun ρ ↦ de α (ρ 0) ∈ T (fun n ↦ ρ (n + 1)))
 
-variable {N} [TransitiveModel N]
+variable {N} [TransitiveZF N]
 
 /-- Quantification over some element of a numbered type is definable. -/
 theorem ex_coded {P : α → (ℕ → ZFSet.{u}) → Prop}
@@ -192,7 +193,7 @@ theorem Term.const (a : α) : Term N (fun _ ↦ a) := by
   have h := Term.ofDef (N := N) (α := α) (.const (trans omega_mem (en_mem_omega a)))
   simpa using h
 
-omit [TransitiveModel N] in
+omit [TransitiveZF N] in
 /-- Definability of elements is not affected by a new first variable. -/
 theorem Term.shift {t : (ℕ → ZFSet.{u}) → α} (h : Term N t) :
     Term N (fun ρ ↦ t (fun n ↦ ρ (n + 1))) :=
@@ -227,13 +228,13 @@ theorem Term.app2 {F : α → β → γ}
   rintro ⟨_, rfl, _, rfl, h⟩
   exact h
 
-omit [TransitiveModel N] in
+omit [TransitiveZF N] in
 /-- Definability of sets is not affected by a new first variable. -/
 theorem STerm.shift {T : (ℕ → ZFSet.{u}) → Set α} (h : STerm N T) :
     STerm N (fun ρ ↦ T (fun n ↦ ρ (n + 1))) :=
   (h.reindex (fun | 0 => 0 | n + 1 => n + 2)).of_iff fun _ _ ↦ Iff.rfl
 
-omit [TransitiveModel N] in
+omit [TransitiveZF N] in
 /-- The set given by a definable property is definable. -/
 theorem STerm.setOf {P : α → (ℕ → ZFSet.{u}) → Prop}
     (h : DefinablePred N (fun ρ ↦ P (de α (ρ 0)) (fun n ↦ ρ (n + 1)))) :
@@ -312,13 +313,16 @@ theorem Term.natRec {b : (ℕ → ZFSet.{u}) → β} {s : ℕ → β → (ℕ �
           (fun n ↦ ρ (n + 3))) :=
         (hs.reindex (fun | 0 => 2 | 1 => 0 | 2 => 1 | n + 3 => n + 3)).of_iff fun _ _ ↦ Iff.rfl
       exact (h1.spec_tail 3 hρ).of_iff fun ν _ ↦ by simp
-    obtain ⟨f, hf, hfF, h0, h1⟩ := exists_sequence_of_definable (M := N) omega_mem
+    have hw : ZFSet.omega.{u} ∈ N := omega_mem
+    obtain ⟨f, hf, h0, h1⟩ := (WellOrderableIn.ordinal hw isOrdinal_omega).omega_chain hw
       (en_mem_omega (b ρ)) hD fun k _ x _ ↦ ⟨_, en_mem_omega (s (de ℕ k) (de β x) ρ), by simp⟩
+    obtain ⟨hf, hfF⟩ := (mem_funsIn hw hw).mp hf
     refine ⟨f, hf, hfF, fun y _ hy ↦ ?_, fun x hx y _ z _ hy hz ↦ ?_⟩
     · rw [← apply_eq_of_mem (isFunction_of_isFunc hfF) hy, h0, de_en]
     · rw [← apply_eq_of_mem (isFunction_of_isFunc hfF) hy,
         ← apply_eq_of_mem (isFunction_of_isFunc hfF) hz]
-      exact h1 x hx
+      obtain ⟨n, rfl⟩ := mem_omega_iff.mp hx
+      exact h1 n
   have hR : DefinablePred N (fun ρ ↦ R (fun n ↦ ρ (n + 1)) (ρ 0)) := by
     have hb' : DefinablePred N (fun ρ ↦ de β (ρ 0) = b (fun n ↦ ρ (n + 2))) := hb.shift
     have hs' : DefinablePred N (fun ρ ↦ de β (ρ 0) =

@@ -25,14 +25,14 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 /-- `ω₁^M`: the first uncountable cardinal inside `M`. -/
-def aleph1In (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
+def aleph1In (M : Set ZFSet.{u}) [TransitiveZF M] : ZFSet.{u} :=
   cardSuccIn M ZFSet.omega
 
 /-- `ω₂^M`: the cardinal successor of `ω₁^M` inside `M`. -/
-def aleph2In (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
+def aleph2In (M : Set ZFSet.{u}) [TransitiveZF M] : ZFSet.{u} :=
   cardSuccIn M (aleph1In M)
 
 theorem aleph1In_mem : aleph1In M ∈ M := cardSuccIn_mem TransitiveModel.omega_mem
@@ -91,7 +91,7 @@ theorem lt_trichotomy_aleph1 {α β : ZFSet.{u}} (hα : α ∈ aleph1In M) (hβ 
   (isOrdinal_aleph1In.mem hα).mem_trichotomous (isOrdinal_aleph1In.mem hβ)
 
 /-- The first uncountable cardinal grows with the model. -/
-theorem aleph1In_subset_of_subset {N N' : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel N']
+theorem aleph1In_subset_of_subset {N N' : Set ZFSet.{u}} [TransitiveZF N] [TransitiveZF N']
     (h' : N ⊆ N') : aleph1In N ⊆ aleph1In N' := by
   intro α hα
   have ho := isOrdinal_aleph1In (M := N)
@@ -127,7 +127,7 @@ theorem succ_mem_aleph2In {α : ZFSet.{u}} (hα2 : α ∈ aleph2In M) :
 
 /-- The Continuum Hypothesis inside `M`: `𝒫^M(ω)` injects into `ω₁^M` inside `M`
 (equivalently, `ω₁^M` surjects onto `𝒫^M(ω)` inside `M`). -/
-def CHIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
+def CHIn (M : Set ZFSet.{u}) [TransitiveZF M] : Prop :=
   HasInjectionIn M (TransitiveModel.powersetIn M ZFSet.omega) (aleph1In M)
 
 theorem chIn_iff_hasSurjectionIn :
@@ -136,7 +136,9 @@ theorem chIn_iff_hasSurjectionIn :
   have hEmptyP : (∅ : ZFSet.{u}) ∈ TransitiveModel.powersetIn M ZFSet.omega :=
     (TransitiveModel.mem_powersetIn TransitiveModel.omega_mem).mpr
       ⟨TransitiveModel.empty_mem M, ZFSet.empty_subset _⟩
+  have hw : WellOrderableIn M (aleph1In M) :=
+    ⟨_, aleph1In_mem, isOrdinal_aleph1In, hasSurjectionIn_refl aleph1In_mem⟩
   exact ⟨hasSurjectionIn_of_hasInjectionIn hPM aleph1In_mem hEmptyP,
-    hasInjectionIn_of_hasSurjectionIn hPM aleph1In_mem⟩
+    hw.injection_of_surjection hPM aleph1In_mem⟩
 
 end TopologyByExample.Forcing

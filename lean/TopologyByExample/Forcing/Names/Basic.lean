@@ -83,7 +83,7 @@ theorem IsNameSet.isName {P S : ZFSet.{u}} (hS : IsNameSet P S) {x : ZFSet.{u}} 
     obtain ⟨σ, hσS, p, hpP, rfl⟩ := hS x hx z hzx
     exact ⟨σ, p, rfl, hpP, ih σ.rank (hr ▸ rank_lt_of_pair_mem_left hzx) hσS rfl⟩
 
-theorem delta0_isNameSet {M : Set ZFSet.{u}} [TransitiveModel M] {P : ZFSet.{u}} (hPM : P ∈ M) :
+theorem delta0_isNameSet {M : Set ZFSet.{u}} [TransitiveZF M] {P : ZFSet.{u}} (hPM : P ∈ M) :
     Delta0Pred M (fun ρ => IsNameSet P (ρ 0)) :=
   Delta0Pred.ball TransitiveModel.trans 0
     (Delta0Pred.ball TransitiveModel.trans 0
@@ -92,7 +92,7 @@ theorem delta0_isNameSet {M : Set ZFSet.{u}} [TransitiveModel M] {P : ZFSet.{u}}
           (Delta0Pred.isPair TransitiveModel.trans TransitiveModel.nonempty 1 0 2))))
 
 /-- Every `P`-name in `M` belongs to some `IsNameSet P S` with `S ∈ M`. -/
-theorem IsName.exists_nameSet_mem {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem IsName.exists_nameSet_mem {M : Set ZFSet.{u}} [TransitiveZF M]
     {P : ZFSet.{u}} (hPM : P ∈ M) {τ : ZFSet.{u}} (hτM : τ ∈ M) (hτ : IsName P τ) :
     ∃ S ∈ M, τ ∈ S ∧ IsNameSet P S := by
   have hTrans := TransitiveModel.trans (M := M)
@@ -134,7 +134,7 @@ theorem IsName.exists_nameSet_mem {M : Set ZFSet.{u}} [TransitiveModel M]
       exact ⟨σ, ZFSet.mem_insert_of_mem _ (ZFSet.mem_sUnion.mpr ⟨Si, hSiB', hσSi⟩), p, hpP, rfl⟩
 
 /-- `IsName P` is definable (`Σ₁`) inside `M`. -/
-theorem definable1_isName {M : Set ZFSet.{u}} [TransitiveModel M] {P : ZFSet.{u}} (hPM : P ∈ M) :
+theorem definable1_isName {M : Set ZFSet.{u}} [TransitiveZF M] {P : ZFSet.{u}} (hPM : P ∈ M) :
     Definable1 M (IsName P) := by
   have hNS := (delta0_isNameSet hPM).toDefinable
   have hEx : DefinablePred M (fun ρ => ∃ S ∈ M, ρ 0 ∈ S ∧ IsNameSet P S) :=

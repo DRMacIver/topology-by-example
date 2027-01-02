@@ -58,7 +58,7 @@ order modulo finite sets. -/
 
 /-- In the model `M` some automorphism of the subsets of `ω` modulo finite sets is not given by
 preimages under any self-map of `ω`. -/
-@[expose] def NontrivialAutomorphismIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
+@[expose] def NontrivialAutomorphismIn (M : Set ZFSet.{u}) [TransitiveZF M] : Prop :=
   ∃ F ∈ M, ZFSet.IsFunc (powersetIn M ZFSet.omega) (powersetIn M ZFSet.omega) F ∧
     LiftsOrderAut ZFSet.omega (powersetIn M ZFSet.omega) F ∧
     ∀ g ∈ M, ZFSet.IsFunc ZFSet.omega ZFSet.omega g →

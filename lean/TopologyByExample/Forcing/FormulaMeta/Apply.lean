@@ -38,10 +38,10 @@ namespace TopologyByExample.Forcing
 universe u
 
 /-- A uniformly defined function specializes to a term with parameters in any model. -/
-theorem CaptureFormula.Term.defTerm
-    {t : ∀ (V : Set ZFSet.{u}) [TransitiveModel V],
-      (ℕ → ZFSet.{u}) → ZFSet.{u}} (h : CaptureFormula.Term t)
-    (V : Set ZFSet.{u}) [TransitiveModel V] :
+theorem CaptureFormula.TermOver.defTerm {Δ : Set ZFSet.{u} → Prop}
+    {t : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V],
+      (ℕ → ZFSet.{u}) → ZFSet.{u}} (h : CaptureFormula.TermOver Δ t)
+    (V : Set ZFSet.{u}) [ModelOf Δ V] :
     DefTerm V (t V) :=
   ⟨h.mem V, FormulaMeta.uniform_toDefinablePred h.graph V⟩
 
@@ -74,22 +74,38 @@ private def termAt (e a : Expr) (arity : Nat) : MetaM Expr := do
       | throwError "expected an explicit predicate on an environment"
     return mkLambda x i t (← termAt b a n)
 
+/-- Specialize an unrestricted lemma to the ambient model. Keep ZFC-only
+lemmas available in the forcing library, and use plain ZF otherwise. -/
+def modelAssumptions (model : Expr) : MetaM (Expr × Expr) := do
+  let inst ← match ← synthInstance? (← mkAppM ``TransitiveModel #[model]) with
+    | some h => pure h
+    | none => mkAppOptM ``TransitiveZF.noExtra #[some model, none]
+  let some instType ← whnfUntil (← inferType inst) ``ModelOf
+    | throwError "expected a transitive model"
+  return (instType.getAppArgs[0]!, inst)
+
 /-- Apply the substitution theorem to all the varying arguments together. -/
 private def applyRelation (uniform : Bool) (proof : Expr) (goal : MVarId) :
     MetaM (List MVarId) := do
-  let predicate := if uniform then ``TreePoset.Uniform else ``DefinablePred
-  let term := if uniform then ``CaptureFormula.Term else ``DefTerm
+  let predicate := if uniform then ``TreePoset.UniformOver else ``DefinablePred
+  let term := if uniform then ``CaptureFormula.TermOver else ``DefTerm
   let ty ← goal.getType
   let isTerm := (← whnfUntil ty term).isSome
   let rel := if isTerm then term else predicate
   let some target ← whnfUntil ty rel
     | throwError "expected a {rel} goal"
   let model := target.getAppArgs[0]!
+  -- `elabTermForApply` deliberately leaves the leading theory parameter
+  -- unapplied. Instantiate it before inspecting the predicate's arguments.
+  let (params, infos, _) ← forallMetaTelescope (← inferType proof)
+  let proof := if infos.all (· == .implicit) then mkAppN proof params else proof
   let proof ← if uniform then pure proof else do
-    let globalRel := if isTerm then ``CaptureFormula.Term else ``TreePoset.Uniform
+    let globalRel := if isTerm then ``CaptureFormula.TermOver else ``TreePoset.UniformOver
     if (← whnfUntil (← inferType proof) globalRel).isSome then
-      let specialize := if isTerm then ``CaptureFormula.Term.defTerm else ``uniform_toDefinablePred
-      mkAppOptM specialize #[none, some proof, some model, none]
+      let specialize :=
+        if isTerm then ``CaptureFormula.TermOver.defTerm else ``uniform_toDefinablePred
+      let (theory, inst) ← modelAssumptions model
+      mkAppOptM specialize #[some theory, none, some proof, some model, some inst]
     else pure proof
   let some src ← whnfUntil (← inferType proof) rel
     | throwError "expected {rel}, got {← inferType proof}"
@@ -102,8 +118,8 @@ private def applyRelation (uniform : Bool) (proof : Expr) (goal : MVarId) :
   let vars := pat.getAppArgs
   unless args.size == vars.size do throwError "different numbers of arguments"
   if uniform then
-    unless ← isDefEq src.getAppFn target.getAppFn do
-      throwError "the supplied theorem concerns a different universe"
+    unless ← isDefEq src.getAppArgs[0]! model do
+      throwError "the supplied theorem uses different model assumptions"
   else
     unless ← isDefEq src.getAppArgs[0]! model do
       throwError "the supplied theorem concerns a different model"
@@ -116,14 +132,14 @@ private def applyRelation (uniform : Bool) (proof : Expr) (goal : MVarId) :
       unless (← getNatValue? v.appArg!) == some goals.size do
         throwError "expected consecutive variables starting at index zero"
       let t ← termAt target.appArg! a binders
-      let ty ← if uniform then mkAppM ``CaptureFormula.Term #[t] else mkAppM ``DefTerm #[model, t]
+      let ty ← mkAppM (if uniform then ``CaptureFormula.TermOver else ``DefTerm) #[model, t]
       goals := goals.push (← mkFreshExprSyntheticOpaqueMVar ty)
   let some last := goals.back? | throwError "no variable arguments"
-  let finish := if uniform then ``CaptureFormula.Terms.last else ``DefTerms.last
-  let cons := if uniform then ``CaptureFormula.Terms.cons else ``DefTerms.cons
+  let finish := if uniform then ``CaptureFormula.TermsOver.last else ``DefTerms.last
+  let cons := if uniform then ``CaptureFormula.TermsOver.cons else ``DefTerms.cons
   let subst := match uniform, isTerm with
-    | true, true => ``CaptureFormula.Term.substitute
-    | true, false => ``TreePoset.Uniform.substitute
+    | true, true => ``CaptureFormula.TermOver.substitute
+    | true, false => ``TreePoset.UniformOver.substitute
     | false, true => ``DefTerm.substitute
     | false, false => ``DefinablePred.substitute
   let mut terms ← mkAppM finish #[last]

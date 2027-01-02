@@ -55,7 +55,7 @@ theorem realize_delta0_univ {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
   realize_delta0_iff hM (fun _ _ _ _ => trivial) (Set.subset_univ M) hφ hρ
 
 /-- `Δ₀` absoluteness phrased directly for `TransitiveSubmodel M N`. -/
-theorem realize_delta0_submodel {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
+theorem realize_delta0_submodel {M N : Set ZFSet.{u}} [TransitiveZF M] [TransitiveZF N]
     [TransitiveSubmodel M N] {φ : ZFFormula} (hφ : IsDelta0Formula φ)
     {ρ : ℕ → ZFSet.{u}} (hρ : ∀ i, ρ i ∈ M) :
     Realize M φ ρ ↔ Realize N φ ρ :=

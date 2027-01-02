@@ -114,7 +114,7 @@ variable {H H₁ H₂ : Prop}
 /-- The model of a `ConsistentWithZFC` bundle satisfies every axiom of `zfcTheory` and the
 sentence. -/
 theorem exists_model_zfc (h : ConsistentWithZFC H) :
-    ∃ M : CTM.{0}, (∀ ψ ∈ zfcTheory, Satisfies M.carrier ψ) ∧ Satisfies M.carrier h.sentence :=
+    ∃ M : CTM.{0}, (∀ ψ, zfcTheory ψ → Satisfies M.carrier ψ) ∧ Satisfies M.carrier h.sentence :=
   let ⟨M, hM⟩ := h.model
   ⟨M, fun _ hψ => satisfies_zfcTheory _ hψ, hM⟩
 

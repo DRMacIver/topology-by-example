@@ -83,7 +83,7 @@ theorem IsWfRecApprox.agree {G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}} {f₁ f�
   (hf₁.apply_eq h₁).trans (hf₂.apply_eq h₂).symm
 
 /-- Definability of `IsWfRecApprox G` inside `M` whenever `G` is definable. -/
-theorem definable1_isWfRecApprox {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem definable1_isWfRecApprox {M : Set ZFSet.{u}} [TransitiveZF M]
     {G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}}
     (hGDef : Definable3 M (fun x r y => y = G x r)) :
     Definable1 M (IsWfRecApprox G) := by
@@ -132,7 +132,7 @@ theorem definable1_isWfRecApprox {M : Set ZFSet.{u}} [TransitiveModel M]
       pair_apply_mem hfunc hz, hball z hz⟩
 
 /-- Every `x ∈ M` lies in the domain of an `IsWfRecApprox G` function in `M`. -/
-theorem exists_wfRecApprox_mem {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem exists_wfRecApprox_mem {M : Set ZFSet.{u}} [TransitiveZF M]
     {G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}}
     (hGM : ∀ x ∈ M, ∀ r ∈ M, G x r ∈ M)
     (hGDef : Definable3 M (fun x r y => y = G x r))
@@ -267,7 +267,7 @@ theorem exists_wfRecApprox_mem {M : Set ZFSet.{u}} [TransitiveModel M]
       exact ⟨f₁, hf₁M, hf₁_approx, hdom_f₁ ▸ ZFSet.mem_insert x (dom f₀)⟩
 
 /-- **Well-Founded `∈`-Recursion Closure:** `wfRec G` maps `M` into `M`. -/
-theorem wfRec_mem {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem wfRec_mem {M : Set ZFSet.{u}} [TransitiveZF M]
     {G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}}
     (hGM : ∀ x ∈ M, ∀ r ∈ M, G x r ∈ M)
     (hGDef : Definable3 M (fun x r y => y = G x r))
@@ -277,7 +277,7 @@ theorem wfRec_mem {M : Set ZFSet.{u}} [TransitiveModel M]
   exact apply_mem hfM hx
 
 /-- **Well-Founded `∈`-Recursion Definability:** the graph of `wfRec G` is `Definable2 M`. -/
-theorem wfRec_definable {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem wfRec_definable {M : Set ZFSet.{u}} [TransitiveZF M]
     {G : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}}
     (hGM : ∀ x ∈ M, ∀ r ∈ M, G x r ∈ M)
     (hGDef : Definable3 M (fun x r y => y = G x r)) :

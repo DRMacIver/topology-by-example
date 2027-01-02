@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.Alephs
+public import TopologyByExample.Forcing.Cardinals.CountableGeneration
 public import TopologyByExample.Forcing.Cardinals.FiniteSequences
 public import TopologyByExample.Forcing.Cardinals.PartialFunctions
 public import TopologyByExample.Forcing.Poset.Generic
@@ -42,11 +43,6 @@ namespace TopologyByExample.Forcing
 open TransitiveModel ZFFormula
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
-
-/-- Every natural number is finite in `M`. -/
-theorem isFiniteIn_zfNat (k : ℕ) : IsFiniteIn M (zfNat.{u} k) :=
-  ⟨k, idFunc (zfNat k), idFunc_mem (trans omega_mem (zfNat_mem_omega k)),
-    isBijection_idFunc (zfNat k)⟩
 
 /-- If `F ∈ M` injects into a natural number in `M`, then `F` is finite in `M`. -/
 theorem isFiniteIn_of_hasInjectionIn_zfNat {F : ZFSet.{u}} {k : ℕ} (hFM : F ∈ M)
@@ -135,40 +131,9 @@ theorem hasInjectionIn_finPartialFunsIn {A B κ : ZFSet.{u}} (hA : A ∈ M) (hB 
   obtain ⟨x, y, rfl⟩ := hpf.1 z hz
   exact ⟨x, mem_dom.mpr ⟨y, hz⟩, congrArg _ (apply_eq_of_mem hpf hz)⟩
 
-/-- A countable set has countably many finite subsets. -/
-theorem isCountableIn_finSubsetsIn {A : ZFSet.{u}} (hA : A ∈ M) (hACnt : IsCountableIn M A) :
-    IsCountableIn M (finSubsetsIn M A) :=
-  hasInjectionIn_finSubsetsIn hA omega_mem (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) hACnt
-
-/-- There are countably many finite sets of natural numbers. -/
-theorem isCountableIn_finSubsetsIn_omega : IsCountableIn M (finSubsetsIn M ZFSet.omega) :=
-  isCountableIn_finSubsetsIn omega_mem (hasInjectionIn_refl TransitiveModel.omega_mem)
-
-/-- If `R ∈ M` is finite and `C ∈ M` is countable, then `funsIn M R C` is countable in `M`. -/
-theorem isCountableIn_funsIn_of_isFiniteIn {R C : ZFSet.{u}} (hRM : R ∈ M) (hCM : C ∈ M)
-    (hRFin : IsFiniteIn M R) (hCCnt : IsCountableIn M C) :
-    IsCountableIn M (funsIn M R C) := by
-  have hR := isCountableIn_of_isFiniteIn hRM hRFin
-  have hP := prod_mem hRM hCM
-  refine isCountableIn_of_subset (funsIn_mem hRM hCM) (finSubsetsIn_mem hP) (fun f hf ↦ ?_)
-    (isCountableIn_finSubsetsIn hP (isCountableIn_prod hRM hCM hR hCCnt))
-  obtain ⟨hfM, hff⟩ := (mem_funsIn hRM hCM).mp hf
-  refine (mem_finSubsetsIn hP).mpr ⟨hfM, hff.1, isFiniteIn_of_finite hfM
-    ((hRFin.finite.image fun x ↦ ZFSet.pair x (apply f x)).subset fun z hz ↦ ?_)⟩
-  obtain ⟨x, hx, y, -, rfl⟩ := ZFSet.mem_prod.mp (hff.1 hz)
-  exact ⟨x, hx, congrArg _ (apply_eq_of_mem (isFunction_of_isFunc hff) hz)⟩
-
-/-- Every finite set of natural numbers is bounded. -/
-theorem finSubset_omega_bounded {N : Set ZFSet.{u}} [TransitiveModel N]
-    {s : ZFSet.{u}} (hs : s ∈ finSubsetsIn N ZFSet.omega) :
-    ∃ N₀ ∈ ZFSet.omega, ∀ m ∈ s, m ∈ N₀ :=
-  have ⟨_, h, h'⟩ := (mem_finSubsetsIn TransitiveModel.omega_mem).mp hs
-  exists_bound_finite_subset_limit isOrdinal_omega (fun h ↦ ZFSet.notMem_empty ∅
-    (h ▸ ZFSet.omega_zero)) (fun _ ↦ ZFSet.omega_succ) h h'
-
 /-- Every finite subset in an outer model `N ⊇ M` of a ground-model set `A ∈ M` belongs to
 `finSubsetsIn M A`. -/
-theorem finSubset_mem_ground {M N : Set ZFSet.{u}} [TransitiveModel M]
+theorem finSubset_mem_ground {M N : Set ZFSet.{u}} [TransitiveZF M]
     {A F : ZFSet.{u}} (hAM : A ∈ M) (_ : F ∈ N)
     (hFA : F ⊆ A) (hFin : IsFiniteIn N F) : F ∈ finSubsetsIn M A := by
   obtain ⟨b, hb, hf, hi⟩ := exists_isFiniteIn_of_finite (M := M) hFin.finite fun x hx ↦
@@ -177,7 +142,7 @@ theorem finSubset_mem_ground {M N : Set ZFSet.{u}} [TransitiveModel M]
   exact (mem_finSubsetsIn hAM).mpr ⟨hb, hFA, hf⟩
 
 /-- The set of finite subsets of `A ∈ M` is the same in `M` and in a larger model. -/
-theorem finSubsetsIn_eq_of_subset {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
+theorem finSubsetsIn_eq_of_subset {M N : Set ZFSet.{u}} [TransitiveZF M] [TransitiveZF N]
     (hMN : M ⊆ N) {A : ZFSet.{u}} (hA : A ∈ M) : finSubsetsIn N A = finSubsetsIn M A := by
   ext F
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩

@@ -23,7 +23,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 /-- A complete embedding `i : Q → P` between two forcing posets in `M`, formulated via the
 standard reduction property (Kunen VII.7.1). -/
@@ -345,9 +345,12 @@ private theorem definable1_isMapNameApprox (i : CompleteEmbedding Q P) :
     · rw [hiff x hx, ← apply_eq_of_mem hfn hσy, ← apply_eq_of_mem hfnI hqr]
       exact ⟨σ, mem_dom.mpr ⟨q, hpeq ▸ hp⟩, q, hqQ, hpeq ▸ hp, rfl⟩
 
-/-- `i.mapName τ` belongs to `M` whenever `τ ∈ M`. -/
-theorem mapName_mem (i : CompleteEmbedding Q P) {τ : ZFSet.{u}} (hτM : τ ∈ M) :
-    i.mapName τ ∈ M := by
+/-- The internal recursion records the name map on a set containing the input
+and closed under immediate subnames. This also witnesses definability when
+the embedding varies. -/
+theorem exists_mapNameGraph (i : CompleteEmbedding Q P) {τ : ZFSet.{u}} (hτM : τ ∈ M) :
+    ∃ F ∈ M, τ ∈ dom F ∧ (∀ x ∈ dom F, dom x ⊆ dom F) ∧
+      ∀ x ∈ dom F, apply F x = i.mapName x := by
   have hTrans := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
   have hAgree : ∀ F, IsMapNameApprox i F → ∀ x ∈ dom F, apply F x = i.mapName x := by
@@ -367,8 +370,7 @@ theorem mapName_mem (i : CompleteEmbedding Q P) {τ : ZFSet.{u}} (hτM : τ ∈ 
   have hApproxDef : Definable1 M (IsMapNameApprox i) := definable1_isMapNameApprox i
   suffices hEx : ∀ x ∈ M, ∃ F ∈ M, IsMapNameApprox i F ∧ x ∈ dom F by
     obtain ⟨F, hFM, hF, hdom⟩ := hEx τ hτM
-    rw [← hAgree F hF τ hdom]
-    exact apply_mem hFM hτM
+    exact ⟨F, hFM, hdom, hF.2.1, hAgree F hF⟩
   intro x hxM
   induction hr : x.rank using WellFoundedLT.induction generalizing x with
   | ind α ih =>
@@ -474,6 +476,13 @@ theorem mapName_mem (i : CompleteEmbedding Q P) {τ : ZFSet.{u}} (hτM : τ ∈ 
           refine exists_congr fun σ => and_congr_right fun hσ =>
             exists_congr fun q => and_congr_right fun _ => and_congr_right fun _ => ?_
           rw [happOld σ (hF₀app.2.1 y hy₀ hσ)]
+
+/-- `i.mapName τ` belongs to `M` whenever `τ ∈ M`. -/
+theorem mapName_mem (i : CompleteEmbedding Q P) {τ : ZFSet.{u}} (hτM : τ ∈ M) :
+    i.mapName τ ∈ M := by
+  obtain ⟨F, hFM, hdom, _, hAgree⟩ := i.exists_mapNameGraph hτM
+  rw [← hAgree τ hdom]
+  exact apply_mem hFM hτM
 
 /-- For a complete embedding `i : Q → P` and `M`-generic `G` on `P`, `M[i⁻¹(G)] ⊆ M[G]`. -/
 theorem genericExtension_subset (i : CompleteEmbedding Q P) (G : Set ZFSet.{u}) :

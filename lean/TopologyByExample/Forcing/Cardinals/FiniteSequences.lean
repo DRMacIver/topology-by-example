@@ -18,8 +18,8 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 The set of finite sequences of elements of a set `A` belongs to every transitive model which
 contains `A`. The finite sequences from an infinite cardinal `μ` inject into `μ` in the model.
 
-This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
-the direction of David R. MacIver.
+This file was written by Gemini (Google's AI model), Claude (Anthropic's AI model) and
+Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -30,7 +30,9 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+section
+
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 /-- A function on a natural number with values in `A ∈ M` belongs to `M`. -/
 theorem mem_of_isFunc_zfNat {A s : ZFSet.{u}} (hA : A ∈ M) {n : ℕ}
@@ -43,7 +45,7 @@ theorem mem_of_isFunc_zfNat {A s : ZFSet.{u}} (hA : A ∈ M) {n : ℕ}
       exact pair_mem (trans (trans omega_mem (zfNat_mem_omega n)) hx) (trans hA hy)
   exact (ZFSet.ext h : b = s) ▸ hb
 
-/-- `finSeqs A ∈ M` for any `A ∈ M` in any `[TransitiveModel M]`. -/
+/-- `finSeqs A ∈ M` for any `A ∈ M` in any `[TransitiveZF M]`. -/
 theorem finSeqs_mem_of_mem {A : ZFSet.{u}} (hAM : A ∈ M) : finSeqs A ∈ M := by
   have hP := prod_mem (omega_mem (M := M)) hAM
   refine (ZFSet.ext fun s ↦ ?_ : ZFSet.sep (fun s ↦ ∃ n ∈ ZFSet.omega, ZFSet.IsFunc n A s)
@@ -56,6 +58,10 @@ theorem finSeqs_mem_of_mem {A : ZFSet.{u}} (hAM : A ∈ M) : finSeqs A ∈ M := 
   refine ⟨mem_of_isFunc_zfNat hAM hs, fun z hz ↦ ?_⟩
   obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hs.1 hz)
   exact ZFSet.pair_mem_prod.mpr ⟨isOrdinal_omega.isTransitive _ hn hx, hy⟩
+
+end
+
+variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- For an infinite cardinal `μ ∈ M` the finite sequences from `μ` inject into `μ` in `M`. -/
 theorem hasInjectionIn_finSeqs_card {μ : ZFSet.{u}} (hμM : μ ∈ M) (hμCard : IsCardinalIn M μ)
@@ -108,9 +114,28 @@ theorem hasInjectionIn_finSeqs_map {B κ : ZFSet.{u}} (hBM : B ∈ M) (hκM : κ
       (apply_mem_codomain hsn' hx) ((h.2 x ((dom_eq_of_isFunc hsn).symm ▸ hx)).symm.trans
         (h'.2 x ((dom_eq_of_isFunc hsn').symm ▸ hx)))
 
+/-- Every finite sequence over a countable alphabet is a finite graph. -/
+theorem isCountableIn_finSeqs {N : Set ZFSet.{u}} [TransitiveZF N] {A : ZFSet.{u}}
+    (hA : A ∈ N) (hc : IsCountableIn N A) : IsCountableIn N (finSeqs A) := by
+  have hw : ZFSet.omega.{u} ∈ N := omega_mem
+  have hp := prod_mem hw hA
+  refine isCountableIn_of_subset (finSeqs_mem_of_mem hA) (finSubsetsIn_mem hp) ?_
+    (isCountableIn_finSubsetsIn hp (isCountableIn_prod hw hA isCountableIn_omega hc))
+  intro f hf
+  obtain ⟨n, hn, h⟩ := mem_finSeqs.mp hf
+  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hn
+  refine mem_finSubsetsIn_of_finite hp (((finite_zfNat k).image
+    fun i ↦ ZFSet.pair i (apply f i)).subset ?_) ?_
+  · intro p hp
+    obtain ⟨x, hx, y, -, rfl⟩ := ZFSet.mem_prod.mp (h.1 hp)
+    exact ⟨x, hx, congrArg _ (apply_eq_of_mem (isFunction_of_isFunc h) hp)⟩
+  · intro p hp
+    obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (h.1 hp)
+    exact ZFSet.pair_mem_prod.mpr ⟨isOrdinal_omega.isTransitive _ hn hx, hy⟩
+
 /-- The set of finite sequences of natural numbers is countable in the model. -/
-theorem isCountableIn_finSeqs_omega : IsCountableIn M (finSeqs ZFSet.omega) :=
-  hasInjectionIn_finSeqs_card omega_mem isCardinalIn_omega (fun _ h ↦ h)
-    (finSeqs_mem_of_mem omega_mem)
+theorem isCountableIn_finSeqs_omega {M : Set ZFSet.{u}} [TransitiveZF M] :
+    IsCountableIn M (finSeqs ZFSet.omega) :=
+  isCountableIn_finSeqs omega_mem isCountableIn_omega
 
 end TopologyByExample.Forcing

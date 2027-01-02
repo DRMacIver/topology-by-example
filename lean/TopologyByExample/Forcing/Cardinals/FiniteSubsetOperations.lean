@@ -14,8 +14,8 @@ The set `finSubsetsIn M A` of the finite subsets of `A` in a transitive model `M
 finite subsets of `A`. It contains the empty set and the singletons, and it is closed under unions,
 subsets and the addition of a point.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model), Gemini (Google's AI model) and
+Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 The finite image lemma was adapted from Gemini's proof in `FSRandom.TreeSpec` by
 Codex (OpenAI's AI model) working under the direction of Vinicius de Oliveira Rodrigues.
 -/
@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] {A F G x : ZFSet.{u}}
+variable {M : Set ZFSet.{u}} [TransitiveZF M] {A F G x : ZFSet.{u}}
 
 /-- A finite set of members of `A` is a member of `finSubsetsIn M A`. -/
 theorem mem_finSubsetsIn_of_finite (hA : A ∈ M) (hF : {x | x ∈ F}.Finite) (h : F ⊆ A) :
@@ -110,5 +110,42 @@ theorem exists_mem_finSubsetsIn {S : Set ZFSet.{u}} (hA : A ∈ M) (hS : S.Finit
 /-- A set of the model with only finitely many members is countable in the model. -/
 theorem isCountableIn_of_finite (hA : A ∈ M) (h : {x | x ∈ A}.Finite) : IsCountableIn M A :=
   isCountableIn_of_isFiniteIn hA (isFiniteIn_of_finite hA h)
+
+/-- Induction over the internal finite subsets of a set. -/
+theorem finSubsetsIn_induction {A : ZFSet.{u}} (hA : A ∈ M) (P : ZFSet.{u} → Prop)
+    (he : P ∅) (hi : ∀ F ∈ finSubsetsIn M A, ∀ a ∈ A, P F → P (insert a F)) :
+    ∀ F ∈ finSubsetsIn M A, P F := by
+  intro F hF
+  suffices ∀ S : Set ZFSet.{u}, S.Finite → ∀ F ∈ finSubsetsIn M A, (∀ x, x ∈ F ↔ x ∈ S) → P F
+    from this _ (finite_of_mem_finSubsetsIn hA hF) F hF (fun _ ↦ Iff.rfl)
+  intro S hf
+  induction S, hf using Set.Finite.induction_on with
+  | empty =>
+    intro G _ h
+    obtain rfl : G = ∅ := (ZFSet.eq_empty _).mpr fun x hx ↦ (h x).mp hx
+    exact he
+  | @insert a S _ hf ih =>
+    intro G hG h
+    have hs := subset_of_mem_finSubsetsIn hA hG
+    obtain ⟨H, hH, h'⟩ := exists_mem_finSubsetsIn hA hf fun x hx ↦
+      hs ((h x).mpr (Set.mem_insert_of_mem _ hx))
+    have ha := hs ((h a).mpr (Set.mem_insert _ _))
+    obtain rfl : G = insert a H := ZFSet.ext fun x ↦ by
+      rw [h x, Set.mem_insert_iff, ZFSet.mem_insert_iff, h' x]
+    exact hi H hH a ha (ih H hH h')
+
+/-- Every natural number is finite in `M`. -/
+theorem isFiniteIn_zfNat (k : ℕ) :
+    IsFiniteIn M (zfNat.{u} k) :=
+  ⟨k, idFunc (zfNat k), idFunc_mem (trans omega_mem (zfNat_mem_omega k)),
+    isBijection_idFunc (zfNat k)⟩
+
+/-- Every finite set of natural numbers is bounded. -/
+theorem finSubset_omega_bounded {N : Set ZFSet.{u}} [TransitiveZF N]
+    {s : ZFSet.{u}} (hs : s ∈ finSubsetsIn N ZFSet.omega) :
+    ∃ N₀ ∈ ZFSet.omega, ∀ m ∈ s, m ∈ N₀ :=
+  have ⟨_, h, h'⟩ := (mem_finSubsetsIn TransitiveModel.omega_mem).mp hs
+  exists_bound_finite_subset_limit isOrdinal_omega (fun h ↦ ZFSet.notMem_empty ∅
+    (h ▸ ZFSet.omega_zero)) (fun _ ↦ ZFSet.omega_succ) h h'
 
 end TopologyByExample.Forcing

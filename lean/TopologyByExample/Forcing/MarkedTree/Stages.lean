@@ -73,7 +73,7 @@ theorem HasSpecials.preserves_stage (hf : HasSpecials S T) (hS : AllStable S T)
   have h₁ := aleph1In_mem (M := M.carrier)
   apply eq_aleph1 (W := (M.extend _ hG).carrier) (subset_genericExtension P₀ hG.one_mem)
   intro hc
-  obtain ⟨φ, hφ⟩ := TreePoset.uniform_countable.{u}
+  obtain ⟨φ, hφ⟩ := TreePoset.uniform_countable.{u} (Δ := ChoiceIn)
   let ν := fun _ : ℕ ↦ check P₀.one (aleph1In M.carrier)
   have hu {K} (hK : IsGeneric P₀ K) :
       IsCountableIn (M.extend P₀ hK).carrier (aleph1In M.carrier) ↔

@@ -45,7 +45,7 @@ macro "shifted " h:term : tactic => `(tactic| with_reducible first
   | exact ($h).shift.shift.shift.shift.shift.shift.shift
   | exact ($h).shift.shift.shift.shift.shift.shift.shift.shift)
 
-variable {α β γ : Type} [Coded α] [Coded β] [Coded γ] [TransitiveModel N]
+variable {α β γ : Type} [Coded α] [Coded β] [Coded γ] [TransitiveZF N]
 
 /-- Pairs are numbered by the pairing function. -/
 instance : Coded (α × β) where
@@ -59,7 +59,7 @@ section Rules
 variable {t s : (ℕ → ZFSet.{u}) → α} {a b : (ℕ → ZFSet.{u}) → ℕ} {f g : (ℕ → ZFSet.{u}) → Finset ℕ}
   {S T : (ℕ → ZFSet.{u}) → Set α}
 
-omit [TransitiveModel N] in
+omit [TransitiveZF N] in
 /-- The number of a definable element is definable. -/
 theorem Term.enc (h : Term N t) : Term N (fun ρ ↦ Coded.enc (t ρ)) := by
   have h1 : DefinablePred N (fun ρ ↦ de α (ρ 0) = t (fun n ↦ ρ (n + 1))) := h
@@ -71,7 +71,7 @@ theorem Term.enc (h : Term N t) : Term N (fun ρ ↦ Coded.enc (t ρ)) := by
   · have : Coded.dec (Coded.enc (t fun n ↦ ρ (n + 1))) = t fun n ↦ ρ (n + 1) := Coded.dec_enc _
     rw [← this, ← h]; rfl
 
-omit [TransitiveModel N] in
+omit [TransitiveZF N] in
 /-- The element with a definable number is definable. -/
 theorem Term.dec (h : Term N a) : Term N (fun ρ ↦ (Coded.dec (a ρ) : α)) := by
   have h1 : DefinablePred N (fun ρ ↦ de ℕ (ρ 0) = a (fun n ↦ ρ (n + 1))) := h
@@ -138,7 +138,7 @@ theorem Term.lt (ha : Term N a) (hb : Term N b) : DefinablePred N (fun ρ ↦ a 
 theorem Term.le (ha : Term N a) (hb : Term N b) : DefinablePred N (fun ρ ↦ a ρ ≤ b ρ) :=
   (hb.lt ha).not.of_iff fun _ _ ↦ not_lt
 
-omit [TransitiveModel N] in
+omit [TransitiveZF N] in
 /-- Definitions by cases are definable. -/
 theorem Term.ite {p : (ℕ → ZFSet.{u}) → Prop} [∀ ρ, Decidable (p ρ)] (hp : DefinablePred N p)
     (ht : Term N t) (hs : Term N s) : Term N (fun ρ ↦ if p ρ then t ρ else s ρ) := by
@@ -215,11 +215,11 @@ theorem Term.finInsert (ha : Term N a) (hf : Term N f) : Term N (fun ρ ↦ inse
   .finset (((Term.eq (.ofDef (.var 0)) ha.shift).or
     (Term.finMem (.ofDef (.var 0)) hf.shift)).of_iff fun _ _ ↦ Finset.mem_insert.symm)
 
-omit [TransitiveModel N] in
+omit [TransitiveZF N] in
 /-- The finite set with a definable code is definable. -/
 theorem Term.fs (ha : Term N a) : Term N (fun ρ ↦ fs (a ρ)) := .dec ha
 
-omit [TransitiveModel N] in
+omit [TransitiveZF N] in
 /-- The code of a definable finite set is definable. -/
 theorem Term.code (hf : Term N f) : Term N (fun ρ ↦ code (f ρ)) := .enc hf
 
@@ -274,12 +274,12 @@ structure PTerm (N : Set ZFSet.{u}) (p : (ℕ → ZFSet.{u}) → Pre) : Prop whe
   Z : STerm N (fun ρ ↦ (p ρ).Z)
   S : STerm N (fun ρ ↦ (p ρ).S)
 
-omit [TransitiveModel N] in
+omit [TransitiveZF N] in
 /-- Definability of pairs is not affected by a new first variable. -/
 theorem PTerm.shift {p : (ℕ → ZFSet.{u}) → Pre} (h : PTerm N p) :
     PTerm N (fun ρ ↦ p (fun n ↦ ρ (n + 1))) := ⟨h.Z.shift, h.S.shift⟩
 
-omit [TransitiveModel N] in
+omit [TransitiveZF N] in
 /-- A pair of definable sets is definable. -/
 theorem PTerm.mk' {Z S : (ℕ → ZFSet.{u}) → Set (Finset ℕ)} (hZ : STerm N Z) (hS : STerm N S) :
     PTerm N (fun ρ ↦ ⟨Z ρ, S ρ⟩) := ⟨hZ, hS⟩

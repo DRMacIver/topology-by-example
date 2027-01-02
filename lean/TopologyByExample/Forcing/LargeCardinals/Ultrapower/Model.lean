@@ -543,7 +543,7 @@ theorem transitiveModel_ultrapowerCarrier {κ lam U : ZFSet.{u}}
         obtain ⟨y, hyb, hxy⟩ := hbx
         rw [realize_reindex] at hxy
         exact ⟨y, hyb, (realize_congr fun i _ => by rcases i with _ | _ | i <;> rfl).mp hxy⟩
-      choice := fun a ha => by
+      holds := fun a ha => by
         let choiceF : ZFFormula :=
           .ex (.and (isOrdinal 0)
             (.ex (.and (isFunc 1 2 0) (ball 2 (bex 2 (bex 2 (isPair 1 2 0)))))))

@@ -22,7 +22,7 @@ universe u
 
 namespace TopologyByExample.Forcing.TransitiveModel
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 /-- Separation in `M` for any `Definable1 M` predicate `P`. -/
 theorem sep_mem_of_definable {P : ZFSet.{u} → Prop} (hP : Definable1 M P)

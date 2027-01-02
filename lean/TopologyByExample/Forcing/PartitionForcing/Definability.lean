@@ -110,14 +110,14 @@ end App
 
 section Terms
 
-variable [TransitiveModel V] {t s r : (ℕ → ZFSet.{u}) → ZFSet.{u}}
+variable [TransitiveZF V] {t s r : (ℕ → ZFSet.{u}) → ZFSet.{u}}
 
 /-- Variables are definable terms. -/
 theorem DefTerm.var (i : ℕ) : DefTerm V (fun ρ ↦ ρ i) :=
   ⟨fun _ h ↦ h i, (DefinablePred.eq TransitiveModel.nonempty 0 (i + 1)).of_iff
     fun _ _ ↦ Iff.rfl⟩
 
-omit [TransitiveModel V] in
+omit [TransitiveZF V] in
 /-- Members of the model are definable terms. -/
 theorem DefTerm.const {c : ZFSet.{u}} (hc : c ∈ V) : DefTerm V (fun _ ↦ c) :=
   ⟨fun _ _ ↦ hc, DefinablePred.eq_const hc 0⟩
@@ -264,6 +264,12 @@ theorem inter (ht : DefTerm V t) (hs : DefTerm V s) : DefTerm V (fun ρ ↦ t ρ
   of_mem (fun ρ hρ ↦ inter_mem (ht.mem ρ hρ) (hs.mem ρ hρ))
     (((DefinablePred.mem' (.var 0) ht.shift).and (.mem' (.var 0) hs.shift)).of_iff
       fun _ _ ↦ ZFSet.mem_inter.symm)
+
+/-- Relative complement of definable terms. -/
+theorem sdiff (ht : DefTerm V t) (hs : DefTerm V s) : DefTerm V (fun ρ ↦ t ρ \ s ρ) :=
+  of_mem (fun ρ hρ ↦ sdiff_mem (ht.mem ρ hρ) (hs.mem ρ hρ))
+    (((DefinablePred.mem' (.var 0) ht.shift).and (.not (.mem' (.var 0) hs.shift))).of_iff
+      fun _ _ ↦ ZFSet.mem_sdiff.symm)
 
 /-- The singleton of a definable term is a definable term. -/
 theorem singleton (ht : DefTerm V t) : DefTerm V (fun ρ ↦ ({t ρ} : ZFSet.{u})) :=
@@ -422,6 +428,7 @@ macro_rules
       | with_reducible refine DefTerm.sep ?_ ?_
       | with_reducible refine DefTerm.union ?_ ?_
       | with_reducible refine DefTerm.inter ?_ ?_
+      | with_reducible refine DefTerm.sdiff ?_ ?_
       | with_reducible refine DefTerm.singleton ?_
       | with_reducible refine DefTerm.apply ?_ ?_
       | with_reducible refine DefTerm.prod ?_ ?_

@@ -24,7 +24,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 theorem isFiniteIn_empty : IsFiniteIn M ∅ :=
   ⟨0, hasBijectionIn_refl (TransitiveModel.empty_mem M)⟩
@@ -201,7 +201,7 @@ theorem isFiniteIn_insert {x a : ZFSet.{u}} (hx : x ∈ M) (ha : a ∈ M)
   · obtain ⟨k, hbij⟩ := hfin
     exact ⟨k + 1, hasBijectionIn_insert_of_notMem ha hx hxa hbij⟩
 
-omit [TransitiveModel M] in
+omit [TransitiveZF M] in
 /-- An internally finite set is finite externally. -/
 theorem IsFiniteIn.finite {A : ZFSet.{u}} (ha : IsFiniteIn M A) : {x | x ∈ A}.Finite := by
   obtain ⟨n, f, -, hf⟩ := ha
@@ -295,7 +295,7 @@ theorem definable1_isFiniteIn : Definable1 M (IsFiniteIn M) := by
   · rintro ⟨k, f, hfM, hbij⟩
     exact ⟨zfNat.{u} k, zfNat_mem_omega k, f, hfM, hbij⟩
 
-omit [TransitiveModel M] in
+omit [TransitiveZF M] in
 /-- Every finite subset `d` of a limit ordinal `α` is bounded below `α`. -/
 theorem exists_bound_finite_subset_limit {α d : ZFSet.{u}}
     (hαOrd : ZFSet.IsOrdinal α) (hαNe : α ≠ ∅) (hαLim : ∀ β ∈ α, insert β β ∈ α)
@@ -317,7 +317,7 @@ theorem exists_bound_finite_subset_limit {α d : ZFSet.{u}}
   exact key _ hdFin.finite fun _ h ↦ hdSub h
 
 /-- The set of finite subsets of `A` inside `M`. -/
-def finSubsetsIn (M : Set ZFSet.{u}) [TransitiveModel M] (A : ZFSet.{u}) : ZFSet.{u} :=
+def finSubsetsIn (M : Set ZFSet.{u}) [TransitiveZF M] (A : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun s => IsFiniteIn M s) (TransitiveModel.powersetIn M A)
 
 /-- The members of `finSubsetsIn M A` are the finite subsets of `A` in `M`. -/
@@ -330,7 +330,7 @@ theorem mem_finSubsetsIn {A s : ZFSet.{u}} (hA : A ∈ M) :
 theorem finSubsetsIn_mem {A : ZFSet.{u}} (hA : A ∈ M) : finSubsetsIn M A ∈ M :=
   TransitiveModel.sep_mem_of_definable definable1_isFiniteIn (TransitiveModel.powersetIn_mem hA)
 
-omit [TransitiveModel M] in
+omit [TransitiveZF M] in
 /-- For a set `d` which is finite in `M` and any `α` and `β` there is a natural number `n` such that
 neither `(α, n)` nor `(β, n)` lies in `d`. -/
 theorem exists_nat_notMem_pair_dom {d : ZFSet.{u}} (hd : IsFiniteIn M d) (α β : ZFSet.{u}) :

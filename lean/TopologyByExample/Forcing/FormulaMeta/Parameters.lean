@@ -28,7 +28,7 @@ namespace TopologyByExample.Forcing
 
 universe u
 
-theorem DefTerms.variables (V : Set ZFSet.{u}) [TransitiveModel V] :
+theorem DefTerms.variables (V : Set ZFSet.{u}) [TransitiveZF V] :
     DefTerms V fun ρ ↦ ρ := fun i ↦ .var i
 
 end TopologyByExample.Forcing
@@ -43,11 +43,12 @@ open Lean Meta Elab Tactic
 
 /-- Bind the parameters before the original environment. Abstract the model
 and its instance too, so that predicates may depend on the ambient model. -/
-private def bindParams (model inst rel : Expr) (xs : Array Expr) : MetaM Expr := do
+private def bindParams (model base theory inst rel : Expr) (xs : Array Expr) : MetaM Expr := do
   let .forallE _ envTy _ _ ← whnf (← inferType rel)
     | throwError "expected a function on environments"
   withLocalDeclD `V (← inferType model) fun v ↦ do
-    withLocalDecl `h .instImplicit (← mkAppM ``TransitiveModel #[v]) fun h ↦ do
+    withLocalDecl `h .instImplicit (← mkAppM ``ModelOf #[theory, v]) fun h ↦ do
+      let hZF ← mkAppOptM ``ModelOf.toTransitiveZF #[some theory, some v, some h]
       withLocalDeclD `ρ envTy fun r ↦ do
         let body := (mkApp rel r).headBeta
         let old ← withLocalDeclD `i (mkConst ``Nat) fun i ↦ do
@@ -57,15 +58,26 @@ private def bindParams (model inst rel : Expr) (xs : Array Expr) : MetaM Expr :=
           if e.isApp && e.appFn!.consumeMData == r then
             if let some i ← getNatValue? e.appArg! then
               return .done (mkApp r (mkNatLit (i + xs.size)))
+          if e == base then return .done hZF
           if e == inst then return .done h
           if e == model then return .done v
           if let some i := xs.idxOf? e then return .done (mkApp r (mkNatLit i))
           -- A parameter can have a local name, as when a previously defined
           -- carrier is given by its defining expression in the membership proof.
-          if (e.isApp || e.isFVar) && !e.hasMVar && (← inferType e).isConstOf ``ZFSet then
-            for x in xs, i in [:xs.size] do
-              if ← isDefEq e x then return .done (mkApp r (mkNatLit i))
+          if (e.isApp || e.isFVar) && !e.hasMVar then
+            let t ← inferType e
+            -- The same model structure can arrive through different projections.
+            -- Abstract the entire proof before changing its carrier.
+            if t.isAppOf ``TransitiveZF && (← isDefEq t (← inferType base)) then
+              return .done hZF
+            if (t.isAppOf ``ModelOf || t.isAppOf ``TransitiveModel) &&
+                (← isDefEq t (← inferType inst)) then
+              return .done h
+            if t.isConstOf ``ZFSet then
+              for x in xs, i in [:xs.size] do
+                if ← isDefEq e x then return .done (mkApp r (mkNatLit i))
           return .continue)
+        check body
         mkLambdaFVars #[v, h, r] body.headBeta
 
 /-- The membership proofs determine both the parameters and the
@@ -77,8 +89,9 @@ private def withParams (hs : Array (TSyntax `term)) (goal : MVarId) :
   let some target ← whnfUntil ty (if isTerm then ``DefTerm else ``DefinablePred)
     | throwError "expected a definable predicate or term"
   let model := target.getAppArgs[0]!
-  let inst ← synthInstance (← mkAppM ``TransitiveModel #[model])
-  let mut terms ← mkAppOptM ``DefTerms.variables #[some model, some inst]
+  let base ← synthInstance (← mkAppM ``TransitiveZF #[model])
+  let (theory, inst) ← modelAssumptions model
+  let mut terms ← mkAppOptM ``DefTerms.variables #[some model, some base]
   let some setTy ← whnfUntil (← inferType model) ``Set
     | throwError "expected a set as the ambient model, got {← inferType model}"
   let elem := setTy.appArg!
@@ -90,11 +103,11 @@ private def withParams (hs : Array (TSyntax `term)) (goal : MVarId) :
     if x.hasMVar then throwErrorAt h "could not infer the parameter"
     xs := xs.push x
     terms ← mkAppM ``DefTerms.cons #[← mkAppM ``DefTerm.const #[proof], terms]
-  let f ← bindParams model inst target.appArg! xs.reverse
-  let rule := if isTerm then ``CaptureFormula.Term else ``TreePoset.Uniform
-  let sub ← mkFreshExprSyntheticOpaqueMVar (← mkAppM rule #[f])
-  let spec := if isTerm then ``CaptureFormula.Term.defTerm else ``uniform_toDefinablePred
-  let fixed ← mkAppOptM spec #[none, some sub, some model, some inst]
+  let f ← bindParams model base theory inst target.appArg! xs.reverse
+  let rule := if isTerm then ``CaptureFormula.TermOver else ``TreePoset.UniformOver
+  let sub ← mkFreshExprSyntheticOpaqueMVar (← mkAppM rule #[theory, f])
+  let spec := if isTerm then ``CaptureFormula.TermOver.defTerm else ``uniform_toDefinablePred
+  let fixed ← mkAppOptM spec #[some theory, none, some sub, some model, some inst]
   let subst := if isTerm then ``DefTerm.substitute else ``DefinablePred.substitute
   let proof ← mkAppM subst #[fixed, terms]
   unless ← isDefEq (← inferType proof) target do
