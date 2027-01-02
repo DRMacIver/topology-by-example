@@ -7,11 +7,11 @@ module
 
 public import Mathlib.Topology.Homeomorph.Defs
 public import Mathlib.Topology.InductiveDimension.Classes
+public import TopologyByExample.Spaces.RigidSplit.FanSwap
 public import TopologyByExample.Spaces.RigidSplit.Group
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Topology.Separation.Regular
-import TopologyByExample.Spaces.RigidSplit.FanSwap
 
 /-!
 # The Cantor group with the points of a rigid subgroup doubled
@@ -28,7 +28,8 @@ act on the space and interchange such preimages. Hence two different points can 
 homeomorphism that fixes all points outside given neighbourhoods.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. Reorganised as a library module by Claude (Anthropic's AI model) working under the
+direction of David R. MacIver.
 -/
 
 noncomputable section
@@ -146,6 +147,9 @@ public theorem pt_ne {x : Seq} (hx : x ∈ G) : pt x 0 ≠ pt x 1 := by
   have := congrArg side h
   rw [side_pt hx, side_pt hx] at this
   exact absurd this (by decide)
+
+/-- One of the two points over the zero sequence. -/
+@[expose] public def base : Split := pt 0 0
 
 /-- Every point is one of the two points over its projection. -/
 public theorem eq_pt (p : Split) : p = pt (proj p) 0 ∨ p = pt (proj p) 1 := by
@@ -350,18 +354,45 @@ public theorem exists_saturated {p : Split} {U : Set Split} (hU : U ∈ 𝓝 p) 
   · exact absurd rfl h2
   · exact .inr ⟨n, hn, fun i hi ↦ h1 ▸ hq i hi⟩
 
+/-- Every member of the rigid subgroup acts on the space by a homeomorphism of order two. -/
+public theorem exists_translate {g : Seq} (hg : g ∈ G) :
+    ∃ h : Split ≃ₜ Split, (∀ x, h (h x) = x) ∧ ∀ x, proj (h x) = proj x + g :=
+  ⟨shift ⟨g, hg⟩, fun x ↦ shiftFun_shiftFun _ x, fun _ ↦ rfl⟩
+
+/-- Two different points are interchanged by a homeomorphism of order two. A point that is moved
+lies in one of two given neighbourhoods and its image in the other one. Unless it is one of the two
+points, it is moved by a translation that does not belong to a given countable set. -/
+public theorem exists_swap_displaced {p q : Split} (hpq : p ≠ q) {U V : Set Split} (hU : U ∈ 𝓝 p)
+    (hV : V ∈ 𝓝 q) {N : Set Seq} (hN : N.Countable) :
+    ∃ h : Split ≃ₜ Split, h p = q ∧ h q = p ∧ (∀ x, h (h x) = x) ∧ ∀ x, h x = x ∨
+      ((x ∈ U ∧ h x ∈ V) ∨ (x ∈ V ∧ h x ∈ U)) ∧
+        (x = p ∨ x = q ∨ ∃ a ∉ N, proj (h x) = proj x + a) := by
+  choose H hH hHN hHe using fun n ↦ exists_mem_cylinder (center p n + center q n) (n + 2) hN
+  have hAB (n : ℕ) (x : Split) (hx : x ∈ piece p n) : shift ⟨H n, hH n⟩ x ∈ piece q n :=
+    fun i hi ↦ by
+      change proj x i + H n i = _
+      rw [hHe n i hi, hx i hi, Pi.add_apply, ← add_assoc, CharTwo.add_self_eq_zero, zero_add]
+  have hBA (n : ℕ) (x : Split) (hx : x ∈ piece q n) : shift ⟨H n, hH n⟩ x ∈ piece p n :=
+    fun i hi ↦ by
+      change proj x i + H n i = _
+      rw [hHe n i hi, hx i hi, Pi.add_apply, add_comm, add_assoc, CharTwo.add_self_eq_zero,
+        add_zero]
+  obtain ⟨h, h1, h2, h3, h4⟩ := FanSwap.exists_swap_full hpq (fan p) (fan q)
+    (fun n ↦ shift ⟨H n, hH n⟩) (fun n x ↦ shiftFun_shiftFun _ x) hAB hBA hU hV
+  refine ⟨h, h1, h2, h3, fun x ↦ (h4 x).imp_right fun ⟨h5, h6⟩ ↦ ⟨h5, ?_⟩⟩
+  exact h6.imp_right (Or.imp_right fun ⟨n, hn⟩ ↦ ⟨H n, hHN n, congrArg proj hn⟩)
+
 /-- Two different points are interchanged by a homeomorphism that fixes all points outside given
 neighbourhoods. -/
 public theorem exists_swap {p q : Split} (hpq : p ≠ q) {U V : Set Split} (hU : U ∈ 𝓝 p)
     (hV : V ∈ 𝓝 q) :
     ∃ h : Split ≃ₜ Split, h p = q ∧ h q = p ∧ ∀ x, x ∉ U → x ∉ V → h x = x := by
-  choose H hH _ hHe using fun n ↦
-    exists_mem_cylinder (center p n + center q n) (n + 2) countable_empty
-  refine FanSwap.exists_swap hpq (fan p) (fan q) (fun n ↦ shift ⟨H n, hH n⟩)
-    (fun n x ↦ shiftFun_shiftFun _ x) (fun n x hx i hi ↦ ?_) (fun n x hx i hi ↦ ?_) hU hV
-  · change proj x i + H n i = _
-    rw [hHe n i hi, hx i hi, Pi.add_apply, ← add_assoc, CharTwo.add_self_eq_zero, zero_add]
-  · change proj x i + H n i = _
-    rw [hHe n i hi, hx i hi, Pi.add_apply, add_comm, add_assoc, CharTwo.add_self_eq_zero, add_zero]
+  obtain ⟨h, h1, h2, -, h3⟩ := exists_swap_displaced hpq hU hV countable_empty
+  exact ⟨h, h1, h2, fun x hx hx' ↦ (h3 x).resolve_right fun h4 ↦
+    h4.1.elim (fun h ↦ hx h.1) fun h ↦ hx' h.1⟩
+
+/-- Every point has a sequence of disjoint clopen sets that converges to it. -/
+public theorem exists_fan (p : Split) : ∃ A : ℕ → Set Split, Fan p A ∧ ∀ n, (A n).Nonempty :=
+  ⟨piece p, fan p, fun n ↦ ⟨pt (center p n) 0, fun _ _ ↦ rfl⟩⟩
 
 end TopologyByExample.RigidSplit

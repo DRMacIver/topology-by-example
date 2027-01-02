@@ -29,7 +29,8 @@ the measure of `C` is not greater than the measure of the image of `C` under `u`
 In particular a continuous injection of a clopen set into itself is surjective.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. Reorganised as a library module by Claude (Anthropic's AI model) working under the
+direction of David R. MacIver.
 -/
 
 noncomputable section
@@ -273,6 +274,15 @@ theorem isGδ_level (hC : IsClopen C) (hu : ContinuousOn u C) {f : Seq → Seq}
   rw [h1]
   exact hF.isGδ.inter (isGδ_good hC hu)
 
+/-- The induced function takes every value on a countable set only. -/
+theorem countable_level (hC : IsClopen C) (hu : ContinuousOn u C) (hi : InjOn u C) (c : Seq) :
+    {t | t ∈ good C u ∧ induced C u t = c}.Countable := by
+  by_contra h
+  have hδ := isGδ_level hC hu ((continuousOn_induced hC hu).mono fun t ht ↦ ht.1) c
+  obtain ⟨s, hs, hsG, -⟩ := exists_mem hδ h countable_empty
+  obtain ⟨t, ht, -, hts⟩ := exists_mem hδ h (countable_singleton s)
+  exact induced_ne hi hsG hs.1.1 hs.1.2 ht.1.2 (fun h ↦ hts h.symm) (hs.2.trans ht.2.symm)
+
 /-- A continuous injection of a clopen set does not decrease its measure. -/
 public theorem size_le_image (hC : IsClopen C) (hu : ContinuousOn u C) (hi : InjOn u C) :
     size C ≤ size (u '' C) := by
@@ -285,13 +295,8 @@ public theorem size_le_image (hC : IsClopen C) (hu : ContinuousOn u C) (hi : Inj
   obtain ⟨A, hA, hAc⟩ := exists_cover hN (continuousOn_induced hC hu)
     fun t hG ht ↦ induced_mem hi hG ht
   let S (c : Seq) : Set Seq := {t | t ∈ T ∧ g t = c}
+  have hS (c : Seq) : (S c).Countable := countable_level hC hu hi c
   let P (c : Seq) : Set Seq := {t | t ∈ T ∧ t + g t = c}
-  have hS (c : Seq) : (S c).Countable := by
-    by_contra h
-    have hδ : IsGδ (S c) := isGδ_level hC hu hg c
-    obtain ⟨s, hs, hsG, -⟩ := exists_mem hδ h countable_empty
-    obtain ⟨t, ht, -, hts⟩ := exists_mem hδ h (countable_singleton s)
-    exact induced_ne hi hsG hs.1.1 hs.1.2 ht.1.2 (fun h ↦ hts h.symm) (hs.2.trans ht.2.symm)
   have hPδ (c : Seq) : IsGδ (P c) := isGδ_level hC hu (continuousOn_id.add hg) c
   have hPG {c : Seq} (h : ¬(P c).Countable) : c ∈ G := by
     obtain ⟨t, ht, htG, -⟩ := exists_mem (hPδ c) h countable_empty

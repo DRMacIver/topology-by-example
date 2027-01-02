@@ -25,7 +25,8 @@ If `X` is first countable, then the extensions converge to the identity as well.
 homeomorphisms of `X⁺` is not continuous.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. Reorganised as a library module by Claude (Anthropic's AI model) working under the
+direction of David R. MacIver.
 -/
 
 public section
@@ -183,5 +184,101 @@ theorem not_compactOpen [T2Space X] [FirstCountableTopology X] (h : Discontinuou
   have h₄ := ((continuous_eval_const (F := C(OnePoint X, OnePoint X))
     (o : OnePoint X)).comp continuous_induced_dom).tendsto _ |>.comp h₃
   exact hst (isOpenEmbedding_coe.isInducing.tendsto_nhds_iff.2 h₄)
+
+/-! ### Properties of the one-point compactification -/
+
+section
+
+variable [T2Space X] [HomogeneousSpace X] [Nontrivial X]
+
+/-- All homeomorphisms have a fixed point. -/
+theorem fixedPoint (h : Discontinuous X) : HomeomorphismFixedPointProperty (OnePoint X) :=
+  ⟨fun f ↦ ⟨∞, fixes_infty h f⟩⟩
+
+/-- If the homeomorphism group of the space is abelian, then so is the one of the one-point
+compactification. -/
+theorem abelian (h : Discontinuous X) (ha : AbelianHomeomorphismGroup X) :
+    AbelianHomeomorphismGroup (OnePoint X) := by
+  refine ⟨fun f g ↦ ?_⟩
+  obtain ⟨f', hf⟩ := exists_eq_congr h f
+  obtain ⟨g', hg⟩ := exists_eq_congr h g
+  ext x
+  induction x using OnePoint.rec with
+  | infty => rw [fixes_infty h, fixes_infty h]
+  | coe x =>
+    change g (f x) = f (g x)
+    rw [hf, hg, hg, hf]
+    exact congrArg OnePoint.some (DFunLike.congr_fun (ha.out f' g') x)
+
+/-- If the homeomorphism group of the space is periodic, then so is the one of the one-point
+compactification. -/
+theorem torsion (h : Discontinuous X) (ht : TorsionHomeomorphismGroup X) :
+    TorsionHomeomorphismGroup (OnePoint X) := by
+  refine ⟨fun f ↦ ?_⟩
+  obtain ⟨g, hg⟩ := exists_eq_congr h f
+  obtain ⟨n, hn, hgn⟩ := ht.out g
+  refine ⟨n, hn, funext fun x ↦ ?_⟩
+  induction x using OnePoint.rec with
+  | infty => exact Function.iterate_fixed (fixes_infty h f) n
+  | coe x =>
+    have h1 (m : ℕ) : (f : OnePoint X → OnePoint X)^[m] x = ((g : X → X)^[m] x : X) := by
+      induction m with
+      | zero => rfl
+      | succ m ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih, hg]
+    rw [h1, hgn]
+    rfl
+
+omit [T2Space X] [Nontrivial X] in
+/-- The one-point compactification of a homogeneous space has at most two orbits. -/
+theorem finitelyManyOrbits [Nonempty X] : FinitelyManyOrbitsSpace (OnePoint X) := by
+  refine ⟨Finite.of_surjective (fun b : Bool ↦ (⟦if b then ∞ else
+    ((Classical.arbitrary X : X) : OnePoint X)⟧ : Quotient (homeoOrbitSetoid (OnePoint X)))) ?_⟩
+  refine Quotient.ind fun x ↦ ?_
+  induction x using OnePoint.rec with
+  | infty => exact ⟨true, rfl⟩
+  | coe x =>
+    obtain ⟨h, hh⟩ := HomogeneousSpace.out (Classical.arbitrary X) x
+    exact ⟨false, Quotient.sound ⟨h.onePointCongr, congrArg OnePoint.some hh⟩⟩
+
+/-- The point at infinity is an orbit, so the space is not homogeneous. -/
+theorem not_homogeneous (h : Discontinuous X) : ¬HomogeneousSpace (OnePoint X) := by
+  intro hX
+  obtain ⟨f, hf⟩ := hX.out ∞ ((Classical.arbitrary X : X) : OnePoint X)
+  exact coe_ne_infty _ (hf.symm.trans (fixes_infty h f))
+
+/-- The orbit of the point at infinity is not open if the space is not compact. -/
+theorem not_openOrbits [NoncompactSpace X] (h : Discontinuous X) :
+    ¬OpenOrbitsSpace (OnePoint X) := by
+  intro hX
+  have h1 : {y : OnePoint X | ∃ h : OnePoint X ≃ₜ OnePoint X, h ∞ = y} = {∞} := by
+    ext y
+    exact ⟨fun ⟨f, hf⟩ ↦ hf.symm.trans (fixes_infty h f), fun h ↦ ⟨Homeomorph.refl _, h.symm⟩⟩
+  obtain ⟨x, hx⟩ := denseRange_coe.exists_mem_open (h1 ▸ hX.out ∞) ⟨∞, rfl⟩
+  exact coe_ne_infty x hx
+
+/-- If the space is not countable dense homogeneous, then neither is its one-point
+compactification. -/
+theorem not_cdh [NoncompactSpace X] (h : Discontinuous X)
+    (hX : ¬CountableDenseHomogeneousSpace X) :
+    ¬CountableDenseHomogeneousSpace (OnePoint X) := by
+  refine fun hY ↦ hX ⟨fun D₁ D₂ h₁ h₁' h₂ h₂' ↦ ?_⟩
+  obtain ⟨f, hf⟩ := hY.out ((↑) '' D₁) ((↑) '' D₂) (h₁.image _)
+    (denseRange_coe.dense_image continuous_coe h₁') (h₂.image _)
+    (denseRange_coe.dense_image continuous_coe h₂')
+  obtain ⟨r, hr⟩ := exists_eq_congr h f
+  refine ⟨r, coe_injective.image_injective ?_⟩
+  rw [← hf, image_image, image_image]
+  exact image_congr fun x _ ↦ (hr x).symm
+
+end
+
+/-- If the homeomorphism group of the space is uncountable, then so is the one of the one-point
+compactification. -/
+theorem not_countable (hX : ¬CountableHomeomorphismGroup X) :
+    ¬CountableHomeomorphismGroup (OnePoint X) := by
+  rintro ⟨h⟩
+  refine hX ⟨(show Function.Injective fun f : X ≃ₜ X ↦ f.onePointCongr from
+    fun f g hfg ↦ Homeomorph.ext fun x ↦ coe_injective ?_).countable⟩
+  exact DFunLike.congr_fun hfg (x : OnePoint X)
 
 end TopologyByExample.OnePointHomeomorphisms

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.RigidSplit.Basic
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Topology.Separation.Regular
+import TopologyByExample.Spaces.RigidSplit.Swaps
 
 /-!
 # Moving finitely many points of a rigid split space
@@ -90,6 +91,16 @@ public theorem exists_into {Z : Set Split} (hZ : Z.Finite) {O : Set Split} (hO :
 public theorem homogeneous (x y : Split) : ∃ h : Split ≃ₜ Split, h x = y := by
   obtain ⟨h, h1, -⟩ := exists_move finite_empty (notMem_empty x) (notMem_empty y)
   exact ⟨h, h1⟩
+
+/-- Every point is fixed by a homeomorphism of infinite order. -/
+public theorem exists_infiniteOrder (p : Split) :
+    ∃ h : Split ≃ₜ Split, h p = p ∧ ∀ n, 0 < n → ∃ x, x ≠ p ∧ h^[n] x ≠ x := by
+  have hX : FanSwap.Swappable Split := fun p q hpq U hU V hV ↦ by
+    obtain ⟨h, h1, h2, -, h3⟩ := exists_swap_displaced hpq hU hV countable_empty
+    exact ⟨h, h1, h2, fun x ↦ (h3 x).imp_right And.left⟩
+  obtain ⟨A, hA, hne⟩ := exists_fan p
+  exact hX.exists_infiniteOrder hA (fun U hU ↦ hA.exists_subset hU) fun n ↦
+    infinite_of_mem_nhds _ ((hA.clopen n).isOpen.mem_nhds (hne n).some_mem)
 
 /-- The space has at least two points. -/
 public instance : Nontrivial Split :=

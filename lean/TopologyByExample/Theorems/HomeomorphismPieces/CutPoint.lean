@@ -18,7 +18,8 @@ point is a cut point of the connected space obtained, and it is the only one. So
 homeomorphism fixes it, and the homeomorphisms are the sums of homeomorphisms of the pieces.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. Reorganised as a library module by Claude (Anthropic's AI model) working under the
+direction of David R. MacIver.
 -/
 
 public section
@@ -34,10 +35,24 @@ variable {ι : Type} {A : ι → Type} [∀ i, MetricSpace (A i)]
 attribute [local instance] Metric.Sigma.metricSpace
 
 /-- The function on the sum of the spaces. -/
-private def sumHeight (φ : ∀ i, Height (A i)) : Height (Σ i, A i) where
+@[expose] def sumHeight (φ : ∀ i, Height (A i)) : Height (Σ i, A i) where
   toFun x := (φ x.1).toFun x.2
   pos x := (φ x.1).pos x.2
   cont := continuous_sigma fun i ↦ (φ i).cont
+
+/-- The sum of the spaces with one additional point at which all the given functions tend to
+zero. -/
+@[expose] def Join (φ : ∀ i, Height (A i)) : Type := Ext (sumHeight φ)
+
+noncomputable instance (φ : ∀ i, Height (A i)) : MetricSpace (Join φ) :=
+  inferInstanceAs (MetricSpace (Ext (sumHeight φ)))
+
+/-- The inclusion of a piece. -/
+@[expose] noncomputable def Join.incl (φ : ∀ i, Height (A i)) (i : ι) (x : A i) : Join φ :=
+  Ext.of (φ := sumHeight φ) ⟨i, x⟩
+
+/-- The common point. -/
+@[expose] noncomputable def Join.pt (φ : ∀ i, Height (A i)) : Join φ := Ext.pt (φ := sumHeight φ)
 
 private theorem fixes_of_cut {X : Type} [TopologicalSpace X] [T1Space X] {o : X}
     {e : ∀ i, A i → X} (he : ∀ i, IsOpenEmbedding (e i))
@@ -131,60 +146,60 @@ private theorem fixes_of_cut {X : Type} [TopologicalSpace X] [T1Space X] {o : X}
     exact key _ hT' (mem_iUnion.2 ⟨⟨l, hkl.symm⟩, .inl rfl⟩)
       ⟨x, mem_iUnion.2 ⟨⟨l, hkl.symm⟩, hx⟩, hxo⟩ h
 
-/-- Finitely many spaces without cut points can be joined at a new point, which is fixed by all
-homeomorphisms. The homeomorphisms are the sums of homeomorphisms of the pieces. -/
-theorem exists_join [Finite ι] [Nontrivial ι] [∀ i, ConnectedSpace (A i)]
+variable {φ : ∀ i, Height (A i)}
+
+theorem Join.isOpenEmbedding_incl (i : ι) : IsOpenEmbedding (Join.incl φ i) :=
+  Ext.isOpenEmbedding_of.comp .sigmaMk
+
+theorem Join.cases' (x : Join φ) : x = pt φ ∨ ∃ i y, x = incl φ i y :=
+  (Ext.cases' x).imp_right fun ⟨y, hy⟩ ↦ ⟨y.1, y.2, hy⟩
+
+theorem Join.incl_ne_pt (i : ι) (x : A i) : incl φ i x ≠ pt φ := Ext.of_ne_pt _
+
+theorem Join.pt_mem_closure (h0 : ∀ i, ∀ ε > 0, ∃ x, (φ i).toFun x < ε) (i : ι) :
+    pt φ ∈ closure (range (incl φ i)) := by
+  have := Ext.pt_mem_closure (φ := sumHeight φ) (s := range (Sigma.mk i)) fun ε hε ↦ by
+    obtain ⟨x, hx⟩ := h0 i ε hε
+    exact ⟨_, mem_range_self x, hx⟩
+  rwa [← range_comp] at this
+
+/-- The common point is fixed by all homeomorphisms if there are at least two pieces and the pieces
+have no cut points. -/
+theorem Join.fixes_pt [Nontrivial ι] [∀ i, ConnectedSpace (A i)]
     (hcut : ∀ i (P Q : Set (A i)) a, IsClosed P → IsClosed Q → P ∪ Q = univ → P ∩ Q ⊆ {a} →
       P ⊆ {a} ∨ Q ⊆ {a})
-    (hA : ∀ i j, Nonempty (A i ≃ₜ A j) → i = j) (φ : ∀ i, Height (A i))
-    (h0 : ∀ i, ∀ ε > 0, ∃ x, (φ i).toFun x < ε)
+    (h0 : ∀ i, ∀ ε > 0, ∃ x, (φ i).toFun x < ε) (f : Join φ ≃ₜ Join φ) : f (pt φ) = pt φ :=
+  fixes_of_cut Join.isOpenEmbedding_incl Join.cases' Join.incl_ne_pt
+    (fun _ _ _ _ h ↦ congrArg Sigma.fst (Ext.of_injective h)) (Join.pt_mem_closure h0) hcut f
+
+/-- The join of connected spaces is connected. -/
+theorem Join.preconnectedSpace [Nonempty ι] [∀ i, ConnectedSpace (A i)]
+    (h0 : ∀ i, ∀ ε > 0, ∃ x, (φ i).toFun x < ε) : PreconnectedSpace (Join φ) := by
+  refine ⟨?_⟩
+  have h1 : (⋃ i, insert (pt φ) (range (incl φ i))) = (univ : Set (Join φ)) := by
+    refine eq_univ_of_forall fun x ↦ ?_
+    rcases cases' x with rfl | ⟨i, y, rfl⟩
+    · exact mem_iUnion.2 ⟨Classical.arbitrary ι, .inl rfl⟩
+    · exact mem_iUnion.2 ⟨i, .inr (mem_range_self y)⟩
+  rw [← h1]
+  exact isPreconnected_iUnion ⟨pt φ, mem_iInter.2 fun _ ↦ .inl rfl⟩ fun i ↦
+    (isPreconnected_range (isOpenEmbedding_incl i).continuous).subset_closure (subset_insert _ _)
+      (insert_subset (pt_mem_closure h0 i) subset_closure)
+
+/-- If the homeomorphisms of finitely many pieces respect the given functions, then their sums
+respect the function on the sum. -/
+theorem sumHeight_sumMap [Finite ι]
     (hφ : ∀ i, ∀ f : A i ≃ₜ A i, ∀ ε > 0, ∃ δ > 0, ∀ x, (φ i).toFun x < δ →
-      (φ i).toFun (f x) < ε) :
-    ∃ (X : Type) (_ : MetricSpace X) (o : X) (e : ∀ i, A i → X),
-      PreconnectedSpace X ∧ ¬IsOpen ({o} : Set X) ∧ (∀ i, Function.Injective (e i)) ∧
-      (∀ x, x = o ∨ ∃ i y, x = e i y) ∧ (∀ i y, e i y ≠ o) ∧
-      (∀ f : X ≃ₜ X, f o = o ∧ ∃ r : ∀ i, A i ≃ₜ A i, ∀ i x, f (e i x) = e i (r i x)) ∧
-      ∀ r : ∀ i, A i ≃ₜ A i, ∃ f : X ≃ₜ X, ∀ i x, f (e i x) = e i (r i x) := by
-  let Φ := sumHeight φ
-  let e (i : ι) (x : A i) : Ext Φ := .of ⟨i, x⟩
-  have he (i : ι) : IsOpenEmbedding (e i) := Ext.isOpenEmbedding_of.comp .sigmaMk
-  have hcov (x : Ext Φ) : x = .pt ∨ ∃ i y, x = e i y :=
-    (Ext.cases' x).imp_right fun ⟨y, hy⟩ ↦ ⟨y.1, y.2, hy⟩
-  have hne (i : ι) (y : A i) : e i y ≠ .pt := Ext.of_ne_pt _
-  have hdis (i j : ι) (x : A i) (y : A j) (h : e i x = e j y) : i = j :=
-    congrArg Sigma.fst (Ext.of_injective h)
-  have hcl (i : ι) : (.pt : Ext Φ) ∈ closure (range (e i)) := by
-    have := Ext.pt_mem_closure (φ := Φ) (s := range (Sigma.mk i)) fun ε hε ↦ by
-      obtain ⟨x, hx⟩ := h0 i ε hε
-      exact ⟨_, mem_range_self x, hx⟩
-    rwa [← range_comp] at this
-  have hfix := fixes_of_cut he hcov hne hdis hcl hcut
-  have hsum (r : ∀ i, A i ≃ₜ A i) :
-      ∀ ε > 0, ∃ δ > 0, ∀ x, Φ.toFun x < δ → Φ.toFun (sumMap r x) < ε := fun ε hε ↦ by
-    have h1 (i : ι) : ∀ᶠ d in 𝓝[>] (0 : ℝ), ∀ x, (φ i).toFun x < d →
-        (φ i).toFun (r i x) < ε := by
-      obtain ⟨δ, hδ, h⟩ := hφ i (r i) ε hε
-      filter_upwards [Ioo_mem_nhdsGT hδ] with d hd x hx
-      exact h x (hx.trans hd.2)
-    obtain ⟨d, hd, hd0⟩ := ((eventually_all.2 h1).and self_mem_nhdsWithin).exists
-    exact ⟨d, hd0, fun x hx ↦ hd x.1 x.2 hx⟩
-  refine ⟨Ext Φ, inferInstance, .pt, e, ⟨?_⟩, fun h ↦ ?_, fun i ↦ (he i).injective, hcov, hne,
-    fun f ↦ ⟨hfix f, ?_⟩, fun r ↦ ?_⟩
-  · have h1 : (⋃ i, insert .pt (range (e i))) = (univ : Set (Ext Φ)) := by
-      refine eq_univ_of_forall fun x ↦ ?_
-      rcases hcov x with rfl | ⟨i, y, rfl⟩
-      · exact mem_iUnion.2 ⟨Classical.arbitrary ι, .inl rfl⟩
-      · exact mem_iUnion.2 ⟨i, .inr (mem_range_self y)⟩
-    rw [← h1]
-    exact isPreconnected_iUnion ⟨.pt, mem_iInter.2 fun _ ↦ .inl rfl⟩ fun i ↦
-      (isPreconnected_range (he i).continuous).subset_closure (subset_insert _ _)
-        (insert_subset (hcl i) subset_closure)
-  · obtain ⟨i⟩ : Nonempty ι := inferInstance
-    obtain ⟨_, hx, y, rfl⟩ := mem_closure_iff.1 (hcl i) _ h rfl
-    exact hne i y hx
-  · obtain ⟨g, hg⟩ := Ext.exists_restrict (hfix f)
-    obtain ⟨r, hr⟩ := exists_restrict hA g
-    exact ⟨r, fun i x ↦ (hg _).trans (congrArg _ (hr i x))⟩
-  · exact ⟨Ext.mapHomeo (sumMap r) (hsum r) (hsum fun i ↦ (r i).symm), fun i x ↦ rfl⟩
+      (φ i).toFun (f x) < ε) (r : ∀ i, A i ≃ₜ A i) :
+    ∀ ε > 0, ∃ δ > 0, ∀ x, (sumHeight φ).toFun x < δ →
+      (sumHeight φ).toFun (sumMap r x) < ε := by
+  intro ε hε
+  have h1 (i : ι) : ∀ᶠ d in 𝓝[>] (0 : ℝ), ∀ x, (φ i).toFun x < d →
+      (φ i).toFun (r i x) < ε := by
+    obtain ⟨δ, hδ, h⟩ := hφ i (r i) ε hε
+    filter_upwards [Ioo_mem_nhdsGT hδ] with d hd x hx
+    exact h x (hx.trans hd.2)
+  obtain ⟨d, hd, hd0⟩ := ((eventually_all.2 h1).and self_mem_nhdsWithin).exists
+  exact ⟨d, hd0, fun x hx ↦ hd x.1 x.2 hx⟩
 
 end TopologyByExample.CutPoint

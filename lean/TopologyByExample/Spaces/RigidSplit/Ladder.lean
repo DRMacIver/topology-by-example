@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.RigidSplit.FanSwap
+public import TopologyByExample.Spaces.RigidSplit.Swaps
 public import TopologyByExample.Spaces.RigidSplit.Basic
 import TopologyByExample.Spaces.RigidSplit.Moves
 
@@ -23,7 +23,8 @@ This is a locally compact zero-dimensional Hausdorff space. Each added point has
 neighbourhood homeomorphic to a clopen subset of `Split`. Therefore the space is homogeneous.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. Reorganised as a library module by Claude (Anthropic's AI model) working under the
+direction of David R. MacIver.
 -/
 
 open Set Function Filter Topology TopologyByExample.OmegaOne
@@ -92,58 +93,10 @@ public theorem ladder_disjoint {d e : Lim} (h : d ≠ e) :
 
 /-! ### A convergent sequence of clopen sets -/
 
-/-- The point of `Split` that serves as a limit. -/
-@[expose] public noncomputable def base : Split := pt 0 0
-
-private theorem exists_fan : ∃ A : ℕ → Set Split, Fan base A := by
-  obtain ⟨D, hD, hbD, hD'⟩ : ∃ D : Set Split, IsClopen D ∧ base ∈ D ∧
-      ∀ q ∈ D, proj q = proj base → q = base := by
-    by_cases h : pt 0 1 = base
-    · refine ⟨univ, isClopen_univ, mem_univ _, fun q _ hq ↦ ?_⟩
-      rcases eq_pt q with h1 | h1 <;> rw [hq] at h1
-      · exact h1
-      · exact h1.trans h
-    · obtain ⟨D, hD, hbD, hsub⟩ := exists_isClopen_mem_of_isOpen
-        (isOpen_compl_singleton (x := pt 0 1)) (Ne.symm h)
-      refine ⟨D, hD, hbD, fun q hq hqb ↦ ?_⟩
-      rcases eq_pt q with h1 | h1 <;> rw [hqb] at h1
-      · exact h1
-      · exact absurd h1 (hsub hq)
-  let V : ℕ → Set Split := fun n ↦ D ∩ cylinder (proj base) n
-  have hV : ∀ n, IsClopen (V n) := fun n ↦ hD.inter (isClopen_cylinder _ _)
-  have hbV : ∀ n, base ∈ V n := fun n ↦ ⟨hbD, fun _ _ ↦ rfl⟩
-  have anti : ∀ {m n}, m ≤ n → V n ⊆ V m := fun h _ hx ↦
-    ⟨hx.1, fun i hi ↦ hx.2 i (hi.trans_le h)⟩
-  have hinter : ∀ x, (∀ n, x ∈ V n) → x = base := fun x hx ↦
-    hD' x (hx 0).1 (funext fun i ↦ (hx (i + 1)).2 i (Nat.lt_succ_self i))
-  refine ⟨fun n ↦ V n \ V (n + 1), fun n ↦ (hV n).diff (hV (n + 1)), fun m n x hm hn ↦ ?_,
-    fun n h ↦ h.2 (hbV _), fun m ↦ ?_⟩
-  · by_contra hne
-    rcases lt_or_gt_of_ne hne with h | h
-    · exact hm.2 (anti h hn.1)
-    · exact hn.2 (anti h hm.1)
-  · convert hV m using 1
-    refine subset_antisymm (insert_subset (hbV m) (iUnion₂_subset fun n hn x hx ↦ anti hn hx.1))
-      fun x hx ↦ ?_
-    by_cases hxb : x = base
-    · exact Or.inl hxb
-    · refine Or.inr ?_
-      have hex : ∃ n, x ∉ V n := by
-        by_contra! h
-        exact hxb (hinter x h)
-      classical
-      have h1 := Nat.find_spec hex
-      have h2 : m < Nat.find hex := by
-        by_contra! h
-        exact h1 (anti h hx)
-      obtain ⟨k, hk⟩ : ∃ k, Nat.find hex = k + 1 := ⟨Nat.find hex - 1, by omega⟩
-      refine mem_iUnion₂.2 ⟨k, by omega, not_not.1 (Nat.find_min hex (by omega)), ?_⟩
-      rwa [← hk]
-
 /-- A sequence of disjoint clopen sets that converges to the point `base`. -/
-public noncomputable def part : ℕ → Set Split := exists_fan.choose
+public noncomputable def part : ℕ → Set Split := (exists_fan base).choose
 
-public theorem fan_part : Fan base part := exists_fan.choose_spec
+public theorem fan_part : Fan base part := (exists_fan base).choose_spec.1
 
 public theorem part_nonempty (m : ℕ) : ∃ n ≥ m, (part n).Nonempty := by
   obtain ⟨x, hx, hxb⟩ : ∃ x ∈ insert base (⋃ n ≥ m, part n), x ≠ base := by
@@ -258,6 +211,8 @@ public theorem exists_tail_subset {d : Lim} {U : Set Pts} (hU : IsOpen U)
   refine ⟨m, insert_subset hd (iUnion₂_subset fun n hn ↦ ?_)⟩
   rintro _ ⟨s, hs, rfl⟩
   exact hm n hn hs
+
+public instance : Nonempty Pts := ⟨inj ⊥ base⟩
 
 public instance : T2Space Pts := by
   have key : ∀ (α : OmegaOne) (s : Split) (d : Lim), ∃ U V : Set Pts, IsOpen U ∧ IsOpen V ∧
@@ -391,7 +346,8 @@ homeomorphism. -/
 private theorem exists_exchange {D : Set Split} (hD : IsClopen D) {e f : Split → Pts}
     (he : ContinuousOn e D) (hf : ContinuousOn f D) (he' : InjOn e D) (hf' : InjOn f D)
     (hoe : IsOpen (e '' D)) (hof : IsOpen (f '' D)) (hd : Disjoint (e '' D) (f '' D)) :
-    ∃ h : Pts ≃ₜ Pts, ∀ s ∈ D, h (e s) = f s := by
+    ∃ h : Pts ≃ₜ Pts, (∀ s ∈ D, h (e s) = f s) ∧ (∀ s ∈ D, h (f s) = e s) ∧
+      ∀ x, x ∉ e '' D → x ∉ f '' D → h x = x := by
   classical
   let k : Pts → Pts := fun x ↦ if hx : x ∈ e '' D then f hx.choose else
     if hx : x ∈ f '' D then e hx.choose else x
@@ -438,47 +394,80 @@ private theorem exists_exchange {D : Set Split} (hD : IsClopen D) {e f : Split �
       have h2 := (hD.isClosed.isCompact.image_of_continuousOn hf).isClosed.isOpen_compl
       exact continuousAt_id.congr (mem_of_superset ((h1.inter h2).mem_nhds ⟨hx, hx'⟩)
         fun y hy ↦ (k3 y hy.1 hy.2).symm)
-  exact ⟨⟨hinv.toPerm k, hc, hc⟩, k1⟩
+  exact ⟨⟨hinv.toPerm k, hc, hc⟩, k1, k2, k3⟩
 
-private theorem exists_between_copies {α β : OmegaOne} (h : α ≠ β) (s t : Split) :
-    ∃ g : Pts ≃ₜ Pts, g (inj α s) = inj β t := by
-  obtain ⟨u, hu⟩ : ∃ u : Split ≃ₜ Split, u s = t := homogeneous s t
-  obtain ⟨g, hg⟩ := exists_exchange (e := inj α) (f := inj β ∘ u) isClopen_univ
-    (isOpenEmbedding_inj α).continuous.continuousOn
-    ((isOpenEmbedding_inj β).continuous.comp u.continuous).continuousOn
-    (inj_injective α).injOn ((inj_injective β).comp u.injective).injOn
-    (isOpen_image α isOpen_univ) (by
-      rw [image_comp, image_univ, u.surjective.range_eq]
-      exact isOpen_image β isOpen_univ) (disjoint_left.2 (by
-      rintro _ ⟨x, -, rfl⟩ ⟨y, -, hy⟩
-      exact h (congrArg Prod.fst (Sum.inl_injective hy)).symm))
-  exact ⟨g, (hg s (mem_univ _)).trans (congrArg (inj β) hu)⟩
+/-- The image of a clopen subset of a clopen set under an injection with open image is open. -/
+private theorem isOpen_image_of_subset {D D' : Set Split} {e : Split → Pts} (hD : IsClopen D)
+    (hD' : IsClopen D') (hsub : D' ⊆ D) (he : ContinuousOn e D) (he' : InjOn e D)
+    (ho : IsOpen (e '' D)) : IsOpen (e '' D') := by
+  have h1 : e '' D' = e '' D \ e '' (D \ D') := by
+    rw [← he'.image_sdiff_subset sdiff_subset, sdiff_sdiff_cancel_left hsub]
+  rw [h1]
+  exact ho.sdiff ((hD.diff hD').isClosed.isCompact.image_of_continuousOn
+    (he.mono sdiff_subset)).isClosed
 
-private theorem exists_to_copy (x : Pts) : ∃ g : Pts ≃ₜ Pts, ∃ α s, g x = inj α s := by
+/-- Every point has arbitrarily small neighbourhoods that are copies of clopen subsets of
+`Split`. -/
+private theorem exists_chart (x : Pts) {U : Set Pts} (hU : U ∈ 𝓝 x) :
+    ∃ (D : Set Split) (e : Split → Pts) (s : Split), IsClopen D ∧ ContinuousOn e D ∧ InjOn e D ∧
+      IsOpen (e '' D) ∧ e '' D ⊆ U ∧ s ∈ D ∧ e s = x := by
   rcases x with ⟨α, s⟩ | d
-  · exact ⟨Homeomorph.refl _, α, s, rfl⟩
-  · obtain ⟨g, hg⟩ := exists_exchange (e := chart d) (f := inj d.val) isClopen_dom
-      (continuousOn_chart d) (isOpenEmbedding_inj d.val).continuous.continuousOn
-      (injOn_chart d) (inj_injective _).injOn (by
-        rw [image_chart]
-        exact (isClopen_tail d 0).isOpen) (isOpen_image _ isClopen_dom.isOpen) (by
-        rw [image_chart]
-        refine disjoint_left.2 fun x hx ↦ ?_
-        rintro ⟨s, -, rfl⟩
-        obtain ⟨n, -, -, hn⟩ := mem_sec_tail.1 (show s ∈ sec (tail d 0) d.val from hx)
-        exact (ladder_lt d n).ne hn)
-    have := hg base (mem_insert _ _)
-    rw [chart_base] at this
-    exact ⟨g, _, _, this⟩
+  · obtain ⟨D, ⟨hD, hs⟩, hDU⟩ := (nhds_basis_isClopen s).mem_iff.1
+      ((isOpenEmbedding_inj α).continuous.continuousAt.preimage_mem_nhds hU)
+    exact ⟨D, inj α, s, hD, (isOpenEmbedding_inj α).continuous.continuousOn,
+      (inj_injective α).injOn, isOpen_image α hD.isOpen, image_subset_iff.2 hDU, hs, rfl⟩
+  · have hb : base ∈ Dom := mem_insert _ _
+    have h1 : chart d ⁻¹' U ∈ 𝓝 base :=
+      ((continuousOn_chart d).continuousAt (isClopen_dom.isOpen.mem_nhds hb)).preimage_mem_nhds
+        ((chart_base d).symm ▸ hU)
+    obtain ⟨D, ⟨hD, hs⟩, hDU⟩ := (nhds_basis_isClopen base).mem_iff.1
+      (inter_mem (isClopen_dom.isOpen.mem_nhds hb) h1)
+    have hsub : D ⊆ Dom := hDU.trans inter_subset_left
+    refine ⟨D, chart d, base, hD, (continuousOn_chart d).mono hsub, (injOn_chart d).mono hsub,
+      isOpen_image_of_subset isClopen_dom hD hsub (continuousOn_chart d) (injOn_chart d) ?_,
+      image_subset_iff.2 (hDU.trans inter_subset_right), hs, chart_base d⟩
+    rw [image_chart]
+    exact (isClopen_tail d 0).isOpen
 
-public theorem exists_homeomorph (x y : Pts) : ∃ g : Pts ≃ₜ Pts, g x = y := by
-  obtain ⟨g, α, s, hg⟩ := exists_to_copy x
-  obtain ⟨h, β, t, hh⟩ := exists_to_copy y
-  obtain ⟨γ, hγ⟩ := exists_gt (max α β)
-  obtain ⟨u, hu⟩ := exists_between_copies ((le_max_left α β).trans_lt hγ).ne s t
-  obtain ⟨v, hv⟩ := exists_between_copies ((le_max_right α β).trans_lt hγ).ne' t t
-  refine ⟨((g.trans u).trans v).trans h.symm, ?_⟩
-  change h.symm (v (u (g x))) = y
-  rw [hg, hu, hv, h.symm_apply_eq, hh]
+/-- Two different points are interchanged by a homeomorphism that moves only points of given
+neighbourhoods. -/
+public theorem swappable : Swappable Pts := by
+  intro p q hpq U hU V hV
+  obtain ⟨U', V', hU', hV', hpU, hqV, hUV⟩ := t2_separation hpq
+  obtain ⟨D, e, s, hD, he, hei, heo, heU, hs, rfl⟩ :=
+    exists_chart p (inter_mem hU (hU'.mem_nhds hpU))
+  obtain ⟨E, f, t, hE, hf, hfi, hfo, hfV, ht, rfl⟩ :=
+    exists_chart q (inter_mem hV (hV'.mem_nhds hqV))
+  obtain ⟨u, hu⟩ : ∃ u : Split ≃ₜ Split, u s = t := homogeneous s t
+  have hD' : IsClopen (D ∩ u ⁻¹' E) := hD.inter (hE.preimage u.continuous)
+  have h1 : (f ∘ u) '' (D ∩ u ⁻¹' E) = f '' (u '' D ∩ E) := by
+    rw [image_comp, image_inter_preimage]
+  have hsub : (f ∘ u) '' (D ∩ u ⁻¹' E) ⊆ f '' E := h1 ▸ image_mono inter_subset_right
+  have hsub' : e '' (D ∩ u ⁻¹' E) ⊆ e '' D := image_mono inter_subset_left
+  obtain ⟨h, h2, h3, h4⟩ := exists_exchange (f := f ∘ u) hD' (he.mono inter_subset_left)
+    (hf.comp u.continuous.continuousOn fun x hx ↦ hx.2) (hei.mono inter_subset_left)
+    (fun x hx y hy hxy ↦ u.injective (hfi hx.2 hy.2 hxy))
+    (isOpen_image_of_subset hD hD' inter_subset_left he hei heo) (by
+      rw [h1]
+      exact isOpen_image_of_subset hE
+        (IsClopen.inter ⟨u.isClosedMap _ hD.isClosed, u.isOpenMap _ hD.isOpen⟩ hE)
+        inter_subset_right hf hfi hfo)
+    (hUV.mono ((hsub'.trans heU).trans inter_subset_right)
+      ((hsub.trans hfV).trans inter_subset_right))
+  have hsD : s ∈ D ∩ u ⁻¹' E := ⟨hs, show u s ∈ E from hu.symm ▸ ht⟩
+  have hst : (f ∘ u) s = f t := congrArg f hu
+  refine ⟨h, (h2 s hsD).trans hst, (congrArg h hst.symm).trans (h3 s hsD), fun x ↦ ?_⟩
+  by_cases hx : x ∈ e '' (D ∩ u ⁻¹' E)
+  · obtain ⟨y, hy, rfl⟩ := hx
+    exact .inr (.inl ⟨(heU (hsub' ⟨y, hy, rfl⟩)).1, h2 y hy ▸ (hfV (hsub ⟨y, hy, rfl⟩)).1⟩)
+  by_cases hx' : x ∈ (f ∘ u) '' (D ∩ u ⁻¹' E)
+  · obtain ⟨y, hy, rfl⟩ := hx'
+    exact .inr (.inr ⟨(hfV (hsub ⟨y, hy, rfl⟩)).1, h3 y hy ▸ (heU (hsub' ⟨y, hy, rfl⟩)).1⟩)
+  · exact .inl (h4 x hx hx')
+
+/-- The space is homogeneous. -/
+public theorem exists_homeomorph (x y : Pts) : ∃ h : Pts ≃ₜ Pts, h x = y := by
+  obtain ⟨h, h1, -⟩ := swappable.exists_move isOpen_univ (mem_univ x) (mem_univ y)
+  exact ⟨h, h1⟩
 
 end TopologyByExample.RigidLadder

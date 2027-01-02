@@ -1,0 +1,20 @@
+---
+name: Stone–Čech compactification of a sum of rigid dendrites
+aliases: []
+construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+lean:
+  type: TopologyByExample.RigidSumStoneCech
+  module: TopologyByExample.Spaces.RigidSumStoneCech
+forms:
+  subject: the Stone–Čech compactification of a sum of rigid dendrites
+---
+## Definition
+
+Let $(D_n)_{n\in\mathbb N}$ be the pairwise nonhomeomorphic [subtrees of the rigid dendrite](../../families/rigid-slot-sums/index.md) used for the rigid slot sums. Let $Y$ be their disjoint sum. The space is the
+[Stone–Čech compactification](../../glossary/stone-cech-compactification.md) $K=\beta Y$.
+
+## Description
+
+Each $D_n$ is open and closed in $K$, and their union $Y$ is dense. The space is compact, Hausdorff, [separable](separable.md), [not metrizable](metrizable.md) and [not connected](connected.md). The identity is its [only homeomorphism](rigid.md).

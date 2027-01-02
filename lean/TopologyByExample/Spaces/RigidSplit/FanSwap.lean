@@ -20,7 +20,8 @@ interchange the members with the same index, then there is a homeomorphism that 
 two points and fixes every point outside given neighbourhoods of the points.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. Reorganised as a library module by Claude (Anthropic's AI model) working under the
+direction of David R. MacIver.
 -/
 
 open Set Filter Topology
@@ -63,11 +64,15 @@ public theorem Fan.exists_subset {p : K} {A : ℕ → Set K} (h : Fan p A) {U : 
 variable [T2Space K]
 
 /-- Two points with fans whose members are interchanged by homeomorphisms of order two are
-interchanged by a homeomorphism with small support. -/
-public theorem exists_swap {p q : K} (hpq : p ≠ q) {A B : ℕ → Set K} (hA : Fan p A) (hB : Fan q B)
-    (T : ℕ → K ≃ₜ K) (hT : ∀ n x, T n (T n x) = x) (hAB : ∀ n, ∀ x ∈ A n, T n x ∈ B n)
-    (hBA : ∀ n, ∀ x ∈ B n, T n x ∈ A n) {U V : Set K} (hU : U ∈ 𝓝 p) (hV : V ∈ 𝓝 q) :
-    ∃ h : K ≃ₜ K, h p = q ∧ h q = p ∧ ∀ x, x ∉ U → x ∉ V → h x = x := by
+interchanged by a homeomorphism of order two. A point that is moved lies in one of the given
+neighbourhoods and its image in the other one, and unless it is one of the two points, it is moved
+by one of the given homeomorphisms. -/
+public theorem exists_swap_full {p q : K} (hpq : p ≠ q) {A B : ℕ → Set K} (hA : Fan p A)
+    (hB : Fan q B) (T : ℕ → K ≃ₜ K) (hT : ∀ n x, T n (T n x) = x)
+    (hAB : ∀ n, ∀ x ∈ A n, T n x ∈ B n) (hBA : ∀ n, ∀ x ∈ B n, T n x ∈ A n)
+    {U V : Set K} (hU : U ∈ 𝓝 p) (hV : V ∈ 𝓝 q) :
+    ∃ h : K ≃ₜ K, h p = q ∧ h q = p ∧ (∀ x, h (h x) = x) ∧ ∀ x, h x = x ∨
+      ((x ∈ U ∧ h x ∈ V) ∨ (x ∈ V ∧ h x ∈ U)) ∧ (x = p ∨ x = q ∨ ∃ n, h x = T n x) := by
   classical
   obtain ⟨U', V', hU', hV', hpU, hqV, hd⟩ := t2_separation hpq
   obtain ⟨m₁, hm₁⟩ := hA.exists_subset (inter_mem hU (hU'.mem_nhds hpU))
@@ -160,13 +165,20 @@ public theorem exists_swap {p q : K} (hpq : p ≠ q) {A B : ℕ → Set K} (hA :
       · rintro ⟨n, hn, h | h⟩
         · exact hy.1 (mem_tail.2 (.inr ⟨n, hn, h⟩))
         · exact hy.2 (mem_tail.2 (.inr ⟨n, hn, h⟩))
-  refine ⟨⟨ff.toPerm f, hc, hc⟩, fp, fq, fun x hx hx' ↦ fo ?_ ?_ ?_⟩
-  · rintro rfl
-    exact hx (mem_of_mem_nhds hU)
-  · rintro rfl
-    exact hx' (mem_of_mem_nhds hV)
-  · rintro ⟨n, hn, h | h⟩
-    · exact hx (hAU hn h).1
-    · exact hx' (hBV hn h).1
+  refine ⟨⟨ff.toPerm f, hc, hc⟩, fp, fq, ff, fun x ↦ ?_⟩
+  change f x = x ∨ ((x ∈ U ∧ f x ∈ V) ∨ (x ∈ V ∧ f x ∈ U)) ∧ (x = p ∨ x = q ∨ ∃ n, f x = T n x)
+  by_cases hx : x = p
+  · subst hx
+    exact .inr ⟨.inl ⟨mem_of_mem_nhds hU, fp ▸ mem_of_mem_nhds hV⟩, .inl rfl⟩
+  by_cases hx' : x = q
+  · subst hx'
+    exact .inr ⟨.inr ⟨mem_of_mem_nhds hV, fq ▸ mem_of_mem_nhds hU⟩, .inr (.inl rfl)⟩
+  by_cases h : ∃ n, P x n
+  · obtain ⟨n, h⟩ := h
+    refine .inr ⟨?_, .inr (.inr ⟨n, fP h⟩)⟩
+    rw [fP h]
+    exact h.2.imp (fun hx ↦ ⟨(hAU h.1 hx).1, (hBV h.1 (hAB n x hx)).1⟩)
+      fun hx ↦ ⟨(hBV h.1 hx).1, (hAU h.1 (hBA n x hx)).1⟩
+  · exact .inl (fo hx hx' h)
 
 end TopologyByExample.FanSwap

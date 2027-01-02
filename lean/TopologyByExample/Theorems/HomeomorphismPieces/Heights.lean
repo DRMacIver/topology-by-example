@@ -21,7 +21,8 @@ continuous positive function on `A` with infimum zero, and the homeomorphisms of
 filter of the sets on which the function is small.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. Reorganised as a library module by Claude (Anthropic's AI model) working under the
+direction of David R. MacIver.
 -/
 
 public section
@@ -90,19 +91,21 @@ private theorem continuous_total {p : A → E} (hp : Continuous p) (c : ℕ → 
     exact mul_le_of_le_one_right (by positivity) (near_le_one _ _)
 
 /-- There is a continuous positive function with infimum zero that is compatible with all
-homeomorphisms. -/
+homeomorphisms and depends only on the image under the given map. -/
 theorem exists_height [SeparableSpace A] [Nonempty A] {p : A → E} (hp : Continuous p)
     (hfar : ∃ x : ℕ → A, ∀ y, ∀ᶠ m in atTop, 1 ≤ dist (p (x m)) (p y))
     (hiso : ∀ (f : A ≃ₜ A) x y, dist (p (f x)) (p (f y)) = dist (p x) (p y)) :
     ∃ φ : Height A, (∀ ε > 0, ∃ x, φ.toFun x < ε) ∧
-      ∀ f : A ≃ₜ A, ∀ ε > 0, ∃ δ > 0, ∀ x, φ.toFun x < δ → φ.toFun (f x) < ε := by
+      (∀ f : A ≃ₜ A, ∀ ε > 0, ∃ δ > 0, ∀ x, φ.toFun x < δ → φ.toFun (f x) < ε) ∧
+      ∀ x y, p x = p y → φ.toFun x = φ.toFun y := by
   let c := denseSeq A
   have hc (z : A) {δ : ℝ} (hδ : 0 < δ) : ∃ n, dist (p (c n)) (p z) < δ := by
     have h1 : IsOpen {a | dist (p a) (p z) < δ} :=
       isOpen_lt (hp.dist continuous_const) continuous_const
     obtain ⟨n, hn⟩ := (denseRange_denseSeq A).exists_mem_open h1 ⟨z, by simpa using hδ⟩
     exact ⟨n, hn⟩
-  refine ⟨⟨total p c, fun x ↦ ?_, continuous_total hp c⟩, fun ε hε ↦ ?_, fun f ε hε ↦ ?_⟩
+  refine ⟨⟨total p c, fun x ↦ ?_, continuous_total hp c⟩, fun ε hε ↦ ?_, fun f ε hε ↦ ?_,
+    fun x y h ↦ by simp only [total, h]⟩
   · obtain ⟨n, hn⟩ := hc x one_pos
     refine lt_of_lt_of_le (mul_pos (by positivity) ?_) (le_total p c x n)
     exact lt_max_of_lt_right (by rw [dist_comm]; linarith)
