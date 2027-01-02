@@ -9,7 +9,7 @@ conditions:
     statement: 'the construction starts with two points and $G=\Gamma$'
     lean: '(free = true)'
   - id: no-products
-    statement: 'only the members of $G$ are used'
+    statement: 'no infinite products of involutions are used'
     lean: '(many = false)'
   - id: infinite-products
     statement: 'infinite products of involutions are used'
@@ -84,7 +84,7 @@ $g\in G_0$ are thin.
 
 ## Description
 
-The spaces are countable, [T₁](values/t1.md) and [hyperconnected](values/hyperconnected.md), hence not Hausdorff. Every homeomorphism permutes the
+The spaces are [countable](values/countable.md), [T₁](values/t1.md) and [hyperconnected](values/hyperconnected.md), hence not Hausdorff. Every homeomorphism permutes the
 members of $\mathcal D$, and $\mathcal D$ is chosen so that few permutations do this. Therefore
 [every homeomorphism has finite order](values/torsion-homeomorphism-group.md). Nevertheless
 the spaces are [strongly 2-homogeneous](values/strongly-2-homogeneous.md) and

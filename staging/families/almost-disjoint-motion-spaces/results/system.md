@@ -6,7 +6,7 @@ lean: TopologyByExample.AlmostDisjointMotion.system_properties
 ---
 ## Statement
 
-Let $G$ be as in the [definition](../index.md), and consider one of two cases: with or without infinite products. With infinite products let $X_0=\{0,1\}$. There are a set $\mathcal D$ of subsets of $X$ and a set $E\subseteq X$ with the following properties. Here a set is *small* if it is the union of a finite set and finitely many
+Let $G$ be as in the [definition](../index.md), and consider one of two cases: with or without infinite products. Without infinite products let $G=\Gamma$, and with infinite products let $X_0=\{0,1\}$. There are a set $\mathcal D$ of subsets of $X$ and a set $E\subseteq X$ with the following properties. Here a set is *small* if it is the union of a finite set and finitely many
 members of $\mathcal D$.
 
 1. If $D\in\mathcal D$ and $g\in G$, then $gD\in\mathcal D$. The members of $\mathcal D$ are infinite, and any two different members have a finite intersection.

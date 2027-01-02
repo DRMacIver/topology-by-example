@@ -37,5 +37,5 @@ Let $S_n$ be the finite set that consists of $x_0,\dots,x_n$ and of all $gy$ wit
 $\pi_n(t_n)=1$ and $t_na_n=b_n$ that fixes all points of $S_n\setminus\{a_n,b_n\}$. By hypothesis there is $s_n$ with the property $Q$, with $s_n^2=1$ and $\pi_n(s_n)=1$, that commutes with the elements
 of $\Lambda_n$ and fixes all points of $S_n$. Finally choose $L_{n+1}>L_n$ such that $t_n,s_n\in G_{L_{n+1}}$. Properties 4 and 5 hold, since every $x\in X$ belongs to $S_n$ for all large $n$. $\blacksquare$
 
-We use this for two properties. For the first $Q$ says that $s=1$, and the hypothesis is trivial. For the second $Q$ says that $s\ne1$, and the hypothesis
+The theorem will be applied to two properties. For the first $Q$ says that $s=1$, and the hypothesis is trivial. For the second $Q$ says that $s\ne1$, and the hypothesis
 is assertion 3 about [the motions](motions.md), where $X_0=\{0,1\}$.

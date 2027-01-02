@@ -95,7 +95,7 @@ $u^{-1}\pi_m(u')=\pi_m(u^{-1}u')\in H$.
 
 *The elements $p_m$.* For every $m$ let $c_m$ with $u_m$ be as in (a), where $c_m$ extends the approximation $(\varnothing,\varnothing,1,m)$ of colour $0$. By (E1) its group $H_m$ satisfies $\pi_m(H_m)=1$. Put $p_m=\pi_m(u_m)$. If $c=(Z,S,H,n)$ with $u$ is as in (a), of any colour, then (b) gives $u^{-1}p_m\in H$ for all large $m$.
 
-*The $p_m$ are limited from a common $N$ on.* Let $c=(Z,S,H,n)$ with $v$ be as in (a), of colour $1$, and choose $N$ with $v,u_0\in\Lambda_N$. For all large $m$ we have $v^{-1}p_m\in H$ and $u_0^{-1}p_m\in H_0$. Let $n\ge N$. Then $v,u_0\in\Lambda_n\subseteq M_n$. If $\chi_r(n)=0$, then $H\subseteq M_n$ by (H3),
+*The $p_m$ are limited from a common $N$ on.* Let $c=(Z,S,H,l)$ with $v$ be as in (a), of colour $1$, and choose $N$ with $v,u_0\in\Lambda_N$. For all large $m$ we have $v^{-1}p_m\in H$ and $u_0^{-1}p_m\in H_0$. Let $n\ge N$. Then $v,u_0\in\Lambda_n\subseteq M_n$. If $\chi_r(n)=0$, then $H\subseteq M_n$ by (H3),
 and if $\chi_r(n)=1$, then $H_0\subseteq M_n$. In both cases $p_m\in M_n$.
 
 *The $p_m$ converge to $h$.* Let $x\in X$. Choose $M\ge N$ such that $s_n$ fixes $h(x)$ for all $n\ge M$, and let $F$ be the finite set of all $gh(x)$ with $g\in\Lambda_M$. Apply (a) to the approximation $(F\cup\{x\},\{x\},1,0)$ of colour $1$. This gives an extension $c=(Z,S,H,n)$ and $w$. Let $m$ be so large that
