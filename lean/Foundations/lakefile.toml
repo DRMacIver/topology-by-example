@@ -1,0 +1,19 @@
+name = "TBEFoundations"
+defaultTargets = ["TopologyByExample"]
+moreLeanArgs = ["-DElab.async=false"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+# Use exactly the same sources as the main development.
+[[lean_lib]]
+name = "TopologyByExample"
+srcDir = ".."
+roots = ["TopologyByExample.Forcing.Logic"]
+globs = [
+  "TopologyByExample.Forcing.Logic",
+  "TopologyByExample.Forcing.Logic.DefinitionTests",
+]
