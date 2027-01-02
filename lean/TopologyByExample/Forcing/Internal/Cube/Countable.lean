@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Internal.Cube.WellOrdered
 public import TopologyByExample.Forcing.Internal.PerfectSequential
 import TopologyByExample.Forcing.Cardinals.CountableGeneration
+import TopologyByExample.Forcing.Internal.Language.CubeLaws
 
 /-!
 # Countable binary cubes in ZF
@@ -139,8 +140,7 @@ theorem completelyNormal_of_countable (hI : I ∈ M) (hc : IsCountableIn M I) :
 /-- Only ZF is used for the sequential compactness of countable binary cubes. -/
 theorem seqCompact_of_countable (hI : I ∈ M) (hc : IsCountableIn M I) :
     Internal.SeqCompact M (powersetIn M I) (opens M I) :=
-  Internal.FirstCountable.seqCompact (S := cube hI) (firstCountable_of_countable hI hc)
-    fun U hu _ ↦ compact_of_wellOrderable hI (hc.wellOrderable hI) U hu
+  Language.countable_cube (M := M) (I := ⟨I, hI⟩) hc
 
 /-- Property J implies countable tightness of Cantor space. -/
 theorem J_cantor (h : Internal.J M) :

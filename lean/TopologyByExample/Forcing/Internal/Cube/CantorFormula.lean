@@ -28,9 +28,6 @@ namespace InternalCube
 
 open TransitiveModel
 
-derive_zf Agrees
-derive_zf opens
-
 variable (M : Set ZFSet.{u}) [TransitiveZF M]
 
 /-- Countable tightness of Cantor space. -/
@@ -49,10 +46,20 @@ def CantorSeqCompact : Prop :=
 def CantorFrechet : Prop :=
   Internal.FrechetUrysohn M (powersetIn M ZFSet.omega) (opens M ZFSet.omega)
 
-derive_zf CantorTight
-derive_zf CantorSequential
-derive_zf CantorSeqCompact
-derive_zf CantorFrechet
+/-- Open-cover compactness of Cantor space. -/
+def CantorCompact : Prop :=
+  Internal.Compact M (powersetIn M ZFSet.omega) (opens M ZFSet.omega)
+
+interpret_membership CantorTight from MembershipModel.Topology.CantorTight
+  using Language.cantorTight
+interpret_membership CantorSequential from MembershipModel.Topology.CantorSequential
+  using Language.cantorSequential
+interpret_membership CantorSeqCompact from MembershipModel.Topology.CantorSeqCompact
+  using Language.cantorSeqCompact
+interpret_membership CantorFrechet from MembershipModel.Topology.CantorFrechet
+  using Language.cantorFrechet
+interpret_membership CantorCompact from MembershipModel.Topology.CantorCompact
+  using Language.cantorCompact
 
 end InternalCube
 
