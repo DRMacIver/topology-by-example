@@ -27,6 +27,8 @@ path = ".."
 
 [[lean_lib]]
 name = "Engelking"
+# Several consolidated chapters import Mathlib in the pre-module syntax.
+allowNonModules = true
 
 [[lean_lib]]
 name = "Halbeisen"
