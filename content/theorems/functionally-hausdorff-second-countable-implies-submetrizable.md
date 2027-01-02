@@ -8,8 +8,11 @@ lean: TopologyByExample.submetrizableSpace_of_secondCountableTopology_of_functio
 ---
 ## Statement
 
-Every space that is [Functionally Hausdorff](../properties/functionally-hausdorff.md), [Second countable](../properties/second-countable.md) is [Submetrizable](../properties/submetrizable.md).
+Every [functionally Hausdorff](../properties/functionally-hausdorff.md) [second countable](../properties/second-countable.md) space is [submetrizable](../properties/submetrizable.md).
 
 ## Proof
 
-This implication holds in ZFC. $\blacksquare$
+A countable base of a space is in particular a
+[countable network](../properties/countable-network.md), and every
+[functionally Hausdorff space with a countable network is submetrizable](functionally-hausdorff-countable-network-implies-submetrizable.md).
+$\blacksquare$

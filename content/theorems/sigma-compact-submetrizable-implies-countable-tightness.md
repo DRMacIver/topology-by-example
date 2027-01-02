@@ -8,8 +8,10 @@ lean: TopologyByExample.countablyTightSpace_of_sigmaCompactSpace_of_submetrizabl
 ---
 ## Statement
 
-Every space that is [σ-compact](../properties/sigma-compact.md), [Submetrizable](../properties/submetrizable.md) is [Countable tightness](../properties/countable-tightness.md).
+Every [σ-compact](../properties/sigma-compact.md) [submetrizable](../properties/submetrizable.md) space has [countable tightness](../properties/countable-tightness.md).
 
 ## Proof
 
-This implication holds in ZFC. $\blacksquare$
+A [σ-compact submetrizable space is hereditarily separable](sigma-compact-submetrizable-implies-hereditarily-separable.md), and every
+[hereditarily separable space has countable tightness](hereditarily-separable-implies-countable-tightness.md).
+$\blacksquare$

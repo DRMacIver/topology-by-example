@@ -8,8 +8,10 @@ lean: TopologyByExample.hereditarilySeparableSpace_of_sigmaCompactSpace_of_subme
 ---
 ## Statement
 
-Every space that is [σ-compact](../properties/sigma-compact.md), [Submetrizable](../properties/submetrizable.md) is [Hereditarily separable](../properties/hereditarily-separable.md).
+Every [σ-compact](../properties/sigma-compact.md) [submetrizable](../properties/submetrizable.md) space is [hereditarily separable](../properties/hereditarily-separable.md).
 
 ## Proof
 
-This implication holds in ZFC. $\blacksquare$
+A [σ-compact submetrizable space has a countable network](sigma-compact-submetrizable-implies-countable-network.md), and every
+[space with a countable network is hereditarily separable](countable-network-implies-hereditarily-separable.md).
+$\blacksquare$

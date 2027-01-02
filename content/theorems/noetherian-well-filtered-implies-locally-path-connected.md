@@ -8,8 +8,11 @@ lean: TopologyByExample.locallyPathConnectedSpace_of_noetherian_wellFiltered
 ---
 ## Statement
 
-Every space that is [Noetherian](../properties/noetherian.md), [Well-filtered](../properties/well-filtered.md) is [Locally path connected](../properties/locally-path-connected.md).
+Every [Noetherian](../properties/noetherian.md) [well-filtered](../properties/well-filtered.md) space is [locally path connected](../properties/locally-path-connected.md).
 
 ## Proof
 
-This implication holds in ZFC. $\blacksquare$
+A [Noetherian well-filtered space is quasi-sober](noetherian-well-filtered-implies-quasi-sober.md),
+and every
+[Noetherian quasi-sober space is locally path connected](noetherian-quasi-sober-implies-locally-path-connected.md).
+$\blacksquare$
