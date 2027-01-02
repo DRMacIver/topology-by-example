@@ -100798,8 +100798,8 @@
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 1 (Arhangel'skii-van Mill), Sec. 14, p. 53",
-      "axioms_or_forcing_note": "ZFC question; Medini-Milovich and Hernández-Gutiérrez-Hrušák built examples under MA(countable) and from non-meagre P-filters.",
-      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by Andrea Medini, Countable dense homogeneity in powers of zero-dimensional definable spaces, arXiv:1408.2137 (v2, 2015), Canadian Mathematical Bulletin (2016); Theorem 8.4, p. 11 (arXiv numbering); also Corollary 9.5, p. 13; full text audited; not yet formalised here.",
+      "axioms_or_forcing_note": "Proved in ZFC by Andrea Medini (2015), Theorem 8.4 (p. 345).",
+      "status_notes": "Hrušák and Zamora Avilés asked this in their 2005 paper, Question 3.2 (p. 3434), cited explicitly in Medini (2015), Question 1.6 (p. 335). Earlier consistent examples were obtained by Medini–Milovich under MA(countable) and by Hernández-Gutiérrez–Hrušák from non-meagre P-filters, as discussed in Medini, Theorem 1.7 and its footnote. Medini, Countable dense homogeneity in powers of zero-dimensional definable spaces, Canadian Mathematical Bulletin 58 (2015), 334–349, Theorem 8.4 (p. 345), gives the ZFC example; the published text has been checked directly. The first two conclusions of that theorem are the catalogue question, since a subspace of the Cantor set is Polish exactly when it is G_delta; the additional conditional definability conclusion is not part of this question. The literature resolution was formalized on 2026-12-11, using the tail-saturated lambda-prime set and a different homeomorphism construction described in the existing award.",
       "rank": 3453,
       "id": "TBE-OP-3453"
     },
@@ -100824,9 +100824,9 @@
         "J. Nagata"
       ],
       "source_id": "encyclopedia-general-topology",
-      "locator": "Section e-4, p. 247",
-      "axioms_or_forcing_note": "Open in ZFC; closure-preserving open epsilon-ball families always exist for an appropriate compatible metric, while hereditarily closure-preserving remains open.",
-      "status_notes": "Lean statement corrected on 2026-12-09: replaced the centre-indexed family x |-> B(x, epsilon) (which failed trivially on every non-discrete space via singletons {x}) with the unindexed family {B(x, epsilon) : x in X} of open epsilon-balls. Literature check 2026-12-09: reported resolved (no, in ZFC) by Yun Ziqiu and Heikki J. K. Junnila, 'On a special metric', Houston J. Math. 26 (2000), no. 4, 877-882; Proposition 2.2 (pp. 878-879) and Corollary 2.3 (p. 880); full text audited. The solution record formalises a negative answer with a different witness.",
+      "locator": "Section e-4 (Hattori, Special Metrics), pp. 247–250",
+      "axioms_or_forcing_note": "Refuted in ZFC by Yun Ziqiu and Junnila (2000), Corollary 2.3; see also Balogh and Gruenhage (2002), Theorem 1.4 and Corollary 1.5.",
+      "status_notes": "Lean statement corrected on 2026-12-09: replaced the centre-indexed family x |-> B(x, epsilon) (which failed trivially on every non-discrete space via singletons {x}) with the unindexed family {B(x, epsilon) : x in X} of open epsilon-balls. Literature check 2026-12-09: reported resolved (no, in ZFC) by Yun Ziqiu and Heikki J. K. Junnila, 'On a special metric', Houston J. Math. 26 (2000), no. 4, 877-882; Proposition 2.2 (pp. 878-879) and Corollary 2.3 (p. 880); full text audited. The solution record formalises a negative answer with a different witness. Yun and Junnila cite Nagata’s 1999 paper as the source of the question. Their Proposition 2.7 (p. 881) characterizes strongly metrizable spaces by the existence of metrics with star-finite unindexed ball families; Balogh and Gruenhage (2002), Theorem 1.4 and Corollary 1.5, also characterize the locally finite, point-finite, star-finite and point-countable versions. In particular a hedgehog with uncountably many spines has no locally finite ball metric, and the hereditarily closure-preserving version fails there by the no-isolated-points argument preceding Corollary 2.3. These more general classifications are not claimed as part of the existing Lean award.",
       "rank": 3454,
       "id": "TBE-OP-3454"
     },
@@ -100851,9 +100851,9 @@
         "H. R. Bennett and D. J. Lutzer"
       ],
       "source_id": "pearl-2007-open-problems-ii",
-      "locator": "Ch. 1 (Bennett-Lutzer), Question 10, p. 5",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Even the concrete test case of whether the Double Arrow space [0,1] x {0,1} is monotonically compact is highlighted in the same question.",
+      "locator": "Ch. 1 (Bennett-Lutzer), Question 10(c), p. 5",
+      "axioms_or_forcing_note": "Proved in ZFC by Gary Gruenhage (2008), Theorem 4.1; strengthened to every monotonically compact Hausdorff space in 2009, Theorem 0.1.",
+      "status_notes": "The authors’ manuscript of Question 10(c) explicitly asks the first-countable LOTS case. The test case in Question 10(a) is the Double Arrow space [0,1] x {0,1} with the lexicographic order. It is a nonmetrizable LOTS, so it is not monotonically compact by the full LOTS metrizability theorem. Gruenhage’s Monotonically compact and monotonically Lindelöf spaces (2008), Theorem 4.1, proves metrizability for all monotonically compact LOTS. His Monotonically compact T2-spaces are metrizable (2009), Theorem 0.1, proves the Hausdorff version, also answering Matveev’s question. The existing literature resolution formalizes this stronger theorem with a different argument, as recorded in its award.",
       "rank": 3455,
       "id": "TBE-OP-3455"
     },
