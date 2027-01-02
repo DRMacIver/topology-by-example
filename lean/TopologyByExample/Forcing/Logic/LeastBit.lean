@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Logic.ForcingPrimitives
 public import TopologyByExample.Forcing.Logic.Selections
 public import TopologyByExample.Forcing.Logic.Zermelo
 public import TopologyByExample.Forcing.Logic.SentenceRules
@@ -38,17 +37,14 @@ def LeastBit (M : MembershipModel.{u}) (n x : M.Domain) : Prop :=
   n ∈ x ∧ ∀ k ∈ n, k ∉ x
 
 derive_membership LeastBit
-derive_forcing LeastBit
 
 /-- A selector that can be tested on names one input at a time. -/
 def SelectLeast (M : MembershipModel.{u}) : Prop :=
   ∀ w, M.Naturals w → ∀ X : M.Domain, (∀ x ∈ X, x ⊆ w) →
     (∀ n ∈ w, ∃ x ∈ X, M.LeastBit n x) →
-    ∃ f, (∀ n ∈ w, ∃ x ∈ X, M.LeastBit n x ∧ M.Edge f n x) ∧
-      ∀ n x y, M.Edge f n x → M.Edge f n y → x = y
+    ∃ f, M.Maps w X f ∧ ∀ n ∈ w, ∀ x, M.Edge f n x → M.LeastBit n x
 
 derive_membership SelectLeast
-derive_forcing SelectLeast
 
 theorem SelectLeast.of_realChoice :
     Provable AxiomSystem.zermeloWithoutFoundation.theory
@@ -60,10 +56,6 @@ theorem SelectLeast.of_realChoice :
   apply (SelectLeast.holds V).mpr
   intro w hw X hx ht
   have sel := hw.profile_real.mp (V.profile_realChoice.mpr hc) X hx
-  obtain ⟨f, hf, hk⟩ := sel.graph (P := V.LeastBit) ht
-  refine ⟨f, ?_, fun _ _ _ => hf.unique⟩
-  intro n hn
-  obtain ⟨x, hx, he⟩ := hf.total hn
-  exact ⟨x, hx, hk n hn x he, he⟩
+  exact sel.graph (P := V.LeastBit) ht
 
 end TopologyByExample.Forcing.MembershipModel

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Logic.Cantor
-public import TopologyByExample.Forcing.Logic.FiniteChoice
+public import TopologyByExample.Forcing.Logic.Images
 
 /-!
 # Implications of the Fréchet–Urysohn property
@@ -37,18 +37,20 @@ variable [M.Has .extensionality] [M.Has .pairing] [M.Has .union] [M.Has .powerse
 
 variable {w X τ A : M.Domain}
 
+omit [M.Has .union] [M.Has .powerset] in
+theorem Along.adherent_range {f y : M.Domain} (he : Along M w τ f w y)
+    (hw : M.Naturals w) (hf : M.Maps w A f) : Adherent M τ (M.range A f) y := by
+  intro U hu hyu
+  obtain ⟨i, hi, z, hz, e⟩ :=
+    OnTail.exists (P := fun i => ValueIn M f i U) (he U hu hyu) (cofinal_self hw)
+  exact ⟨z, hf.mem_range.mpr ⟨i, hi, e⟩, hz⟩
+
 theorem FrechetUrysohn.countablyTight (h : FrechetUrysohn M w X τ) (hw : M.Naturals w) :
     CountablyTight M w X τ := by
   intro A hs x hx ha
   obtain ⟨f, hf, he⟩ := h A hs x hx ha
-  let B := M.cut A fun y => ∃ i ∈ w, M.Edge f i y
-  have eb (y) : y ∈ B ↔ y ∈ A ∧ ∃ i ∈ w, M.Edge f i y := mem_cut
-  refine ⟨B, fun _ hb => (mem_cut.mp hb).1, hf.countable_image hw
-    (BoundedBy.of_subset (subset_refl _)) (fun y hy => ((eb y).mp hy).2), ?_⟩
-  intro U hu hxu
-  obtain ⟨i, hi, y, hy, hey⟩ :=
-    OnTail.exists (P := fun i => ValueIn M f i U) (he U hu hxu) (cofinal_self hw)
-  exact ⟨y, (eb y).mpr ⟨hf.target hey, i, hi, hey⟩, hy⟩
+  exact ⟨_, range_subset _ _, hf.countable_range hw (BoundedBy.of_subset (subset_refl _)),
+    he.adherent_range hw hf⟩
 
 omit [M.Has .extensionality] [M.Has .pairing] [M.Has .powerset] [M.Has .union] in
 theorem closed_of_adherent (ht : IsTopology M X τ)

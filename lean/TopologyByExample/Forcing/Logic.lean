@@ -19,7 +19,7 @@ public import TopologyByExample.Forcing.Logic.ForcingPrinciples
 public import TopologyByExample.Forcing.Logic.SequenceForcing
 public import TopologyByExample.Forcing.Logic.ForcedCantor
 public import TopologyByExample.Forcing.Logic.GroundNaturals
-public import TopologyByExample.Forcing.Logic.LeastBit
+public import TopologyByExample.Forcing.Logic.CantorIndependence
 
 /-!
 # The membership library

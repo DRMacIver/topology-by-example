@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Logic.AtomicRules
+public import TopologyByExample.Forcing.Logic.ForcingAction
 public import TopologyByExample.Forcing.Logic.SubstitutionForcing
 public meta import Lean.Elab.Command
 
@@ -16,6 +17,7 @@ Use `derive_forcing P` after `derive_membership P`. It reads the
 formula declaration and produces `P.forcing S p x …` in terms of
 the forcing views of the constituents. The theorem `P.force_formula`
 proves that this is the original forcing relation, for every assignment.
+The rule `P.forcing.rename` applies the symmetry lemma to the names.
 For a sentence, `P.forced` removes the assignment as well.
 
 Use `forcing_atom P` to treat an existing primitive as opaque.
@@ -85,6 +87,12 @@ private partial def read (v : View) (e : Expr) : Build Term := do
   let xs ← args.mapM (v.slot ·)
   return ← `($code $S $p $xs*)
 
+/-- Translate an expression with a given list of available names.
+The first name denotes slot zero in the supplied formula. -/
+def openView (P S p : Ident) (slots : Array Ident) (e : Expr) : MetaM Term := do
+  let (t, _) ← (read ⟨P, S, p, slots, 0⟩ e).run #[]
+  return t
+
 private def body (n : Name) (atom : Bool) (p S P : Ident) :
     MetaM (Array Ident × Term × Array Ident) := do
   let info ← getConstInfo n
@@ -132,6 +140,9 @@ private def derive (id : Ident) (atom : Bool) : CommandElabM Unit := do
         NameModel.force $S $p ($code $indices*) ρ ↔
           $view := $proof))
   let regular := mkIdentFrom id (`_root_ ++ n ++ `forcing.regular)
+  let rename := mkIdentFrom id (`_root_ ++ n ++ `forcing.rename)
+  let g := mkIdent `g
+  let a := mkIdent `a
   if xs.isEmpty then
     let closed := mkIdent (n ++ `closed)
     let forced := mkIdentFrom id (`_root_ ++ n ++ `forced)
@@ -145,15 +156,24 @@ private def derive (id : Ident) (atom : Bool) : CommandElabM Unit := do
       theorem $regular {$P : ForcingOrder} ($S : NameModel $P) :
           ForcingOrder.Regular $P (fun $p => $target $S $p) :=
         NameModel.regular_sentence (S := $S) $code ($forced $S)))
+    elabCommand (← `(command|
+      /-- A forced sentence is invariant under the action. -/
+      theorem $rename {$P : ForcingOrder} {$S : NameModel $P} {$p : ForcingOrder.Condition $P}
+          {$g : ForcingOrder.Aut $P} (h : $target $S $p) ($a : NameModel.Action $S $g) :
+          $target $S (ForcingOrder.Aut.act $g $p) :=
+        ($forced $S _).mp ((NameModel.Action.sentence $a $p $closed).mpr
+          (($forced $S _).mpr h))))
   else
     let atNames := mkIdentFrom id (`_root_ ++ n ++ `atNames)
     let y := (Array.range xs.size).map fun i => mkIdent (.mkSimple s!"z{i}")
     let eqs := (Array.range xs.size).map fun i => mkIdent (.mkSimple s!"h{i}")
     let mut literal : Term := code
     let mut call ← `($rule $S $p)
+    let mut moved ← `($rule $S (ForcingOrder.Aut.act $g $p))
     for i in [:xs.size] do
       literal ← `($literal $(quote i))
       call ← `($call $(quote i))
+      moved ← `($moved $(quote i))
     let last := xs.back!
     let mut env ← `(fun _ : Nat => $last)
     let mut compat ← `(fun _ : Nat => $(eqs.back!))
@@ -170,6 +190,15 @@ private def derive (id : Ident) (atom : Bool) : CommandElabM Unit := do
       theorem $regular {$P : ForcingOrder} ($S : NameModel $P) $[($xs : $types)]* :
           ForcingOrder.Regular $P (fun $p => $target $S $p $xs*) :=
         NameModel.regular_view (S := $S) $literal $env (fun $p => $atNames $S $p $xs*)))
+    let translated ← xs.mapM fun x => `(NameModel.Action.rename $a $x)
+    elabCommand (← `(command|
+      /-- Transport a forcing assertion along an action on names. -/
+      theorem $rename {$P : ForcingOrder} {$S : NameModel $P} {$p : ForcingOrder.Condition $P}
+          {$g : ForcingOrder.Aut $P} $[{$xs : $types}]*
+          (h : $target $S $p $xs*) ($a : NameModel.Action $S $g) :
+          $target $S (ForcingOrder.Aut.act $g $p) $translated* :=
+        ($moved (NameModel.Action.rename $a ∘ $env)).mp
+          ((NameModel.Action.force $a $p $literal $env).mpr (($atNames $S $p $xs*).mpr h))))
     let subst := mkIdentFrom id (`_root_ ++ n ++ `forcing.subst)
     let tests ← (Array.range xs.size).mapM fun i => do
       let x : Ident := xs[i]!
