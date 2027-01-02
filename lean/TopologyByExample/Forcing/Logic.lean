@@ -24,6 +24,7 @@ public import TopologyByExample.Forcing.Logic.GroundNaturals
 public import TopologyByExample.Forcing.Logic.CantorIndependence
 public import TopologyByExample.Forcing.Logic.CohenJ
 public import TopologyByExample.Forcing.Logic.CohenRow
+public import TopologyByExample.Forcing.Logic.ForcingOrdinals
 
 /-!
 # The membership library

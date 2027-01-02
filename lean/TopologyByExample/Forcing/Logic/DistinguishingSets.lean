@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Logic.FinitaryChoice
 public import TopologyByExample.Forcing.Logic.FixedPoints
+public import TopologyByExample.Forcing.Logic.NonemptySubsets
 
 /-!
 # Choosing by distinguishing elements
@@ -43,13 +44,6 @@ def Chooses (M : MembershipModel.{u}) (R E : M.Domain) : Prop :=
 derive_membership Chooses
 
 variable [M.Has .separation]
-
-/-- The nonempty subsets of a single set. -/
-def parts [M.Has .powerset] (T : M.Domain) : M.Domain :=
-  M.cut (M.power T) fun E => ∃ x, x ∈ E
-
-theorem mem_parts [M.Has .powerset] : E ∈ parts T ↔ E ⊆ T ∧ ∃ x, x ∈ E :=
-  mem_cut.trans (and_congr mem_power Iff.rfl)
 
 theorem samples [M.Has .powerset] (h : MultipleAt M w) (T : M.Domain) :
     ∃ f, Samples M w (parts T) f :=
