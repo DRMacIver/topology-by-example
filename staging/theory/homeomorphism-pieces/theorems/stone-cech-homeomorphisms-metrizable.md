@@ -2,7 +2,7 @@
 name: Homeomorphisms of the Stone–Čech compactification of a metrizable space
 kind: general
 status: lean
-lean: TopologyByExample.StoneCechHomeomorphisms.exists_eq
+lean: TopologyByExample.StoneCechHomeomorphisms.exists_mulEquiv
 concerns:
   properties: [metrizable, first-countable]
 ---

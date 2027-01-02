@@ -2,7 +2,7 @@
 name: Transversal graphs of quadratic functions are connected and have no cut points
 kind: general
 status: lean
-lean: TopologyByExample.SharpGraphs.noCut
+lean: TopologyByExample.SharpGraphs.connected_noCut
 concerns:
   properties: [connected]
 ---

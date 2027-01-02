@@ -49,6 +49,57 @@ private theorem network_not_compact : ¬CompactSpace (Network n) := Cayley.nonco
 instance : Nonempty (CayleyStoneCech n) :=
   ⟨stoneCechUnit (Cayley.origin (Multiplicative (ZMod 2)) n ℕ false)⟩
 
+/-- The network with one fixed vertex is metrizable, separable and connected, but not compact. It
+has exactly two homeomorphisms. The second one interchanges the edges with the same label, preserves
+the points of the rigid square, interchanges the two vertices that belong to the group and fixes the
+other vertex. -/
+theorem network :
+    let P := Cayley.graph (Multiplicative (ZMod 2)) 1 ℕ false
+    let s : Multiplicative (ZMod 2) := .ofAdd 1
+    MetrizableSpace P.Space ∧ SeparableSpace P.Space ∧ ConnectedSpace P.Space ∧
+      ¬CompactSpace P.Space ∧ ∃ h : P.Space ≃ₜ P.Space, h ≠ .refl _ ∧
+        (∀ f : P.Space ≃ₜ P.Space, f = .refl _ ∨ f = h) ∧
+        (∀ g l x, h (P.put (g, l) x) = P.put (s * g, l) x) ∧
+        h (P.vertex (.inl 1)) = P.vertex (.inl s) ∧ h (P.vertex (.inl s)) = P.vertex (.inl 1) ∧
+        h (P.vertex (.inr 0)) = P.vertex (.inr 0) := by
+  intro P s
+  have hb := Cayley.shift_bijective (Multiplicative (ZMod 2)) 1 ℕ false
+  have h1 (a) (v) : Cayley.shift _ 1 ℕ false a (P.vertex v) = P.vertex (Cayley.slide _ 1 a v) :=
+    Cayley.shift_vertex (Multiplicative (ZMod 2)) 1 ℕ false a v
+  have h2 (a : Multiplicative (ZMod 2)) : a = 1 ∨ a = s := by
+    revert a
+    decide
+  have h3 : Cayley.shift (Multiplicative (ZMod 2)) 1 ℕ false 1 = .refl _ := by
+    obtain ⟨a, ha⟩ := hb.2 (.refl _)
+    have h4 : P.vertex (.inl a) = P.vertex (.inl 1) :=
+      (Cayley.shift_origin (Multiplicative (ZMod 2)) 1 ℕ false a).symm.trans
+        (DFunLike.congr_fun ha _)
+    rw [← Sum.inl_injective (P.vertex_injective h4)]
+    exact ha
+  have hs : s ≠ 1 := by decide
+  have : Countable (Cayley.Arrows (Multiplicative (ZMod 2)) 1 ℕ) := inferInstance
+  refine ⟨Cayley.metrizable _ 1 ℕ, ?_, ?_, Cayley.noncompact _ 1 ℕ false,
+    Cayley.shift _ 1 ℕ false s, fun h ↦ hs (hb.1 (h.trans h3.symm)), fun f ↦ ?_,
+    fun g l x ↦ Cayley.shift_put _ 1 ℕ false s (g, l) x, ?_, ?_, ?_⟩
+  · have := RigidSquare.secondCountableTopology
+    have h4 : IsSeparable (⋃ e, range (P.put e)) :=
+      .iUnion fun e ↦ isSeparable_range (P.continuous_put e)
+    have h5 : ⋃ e, range (P.put e) = univ := eq_univ_of_forall fun z ↦ by
+      obtain ⟨e, x, h⟩ := P.edge_cases z
+      exact mem_iUnion.2 ⟨e, x, h⟩
+    rw [h5] at h4
+    have := Cayley.metrizable (Multiplicative (ZMod 2)) 1 ℕ
+    exact isSeparable_univ_iff.1 h4
+  · have := Cayley.connected (Multiplicative (ZMod 2)) 1 ℕ false
+    exact ⟨inferInstance⟩
+  · obtain ⟨a, rfl⟩ := hb.2 f
+    rcases h2 a with rfl | rfl
+    · exact .inl h3
+    · exact .inr rfl
+  · exact (h1 s _).trans (congrArg (fun a ↦ P.vertex (.inl a)) (by decide : s * 1 = s))
+  · exact (h1 s _).trans (congrArg (fun a ↦ P.vertex (.inl a)) (by decide : s * s = 1))
+  · exact h1 s _
+
 /-- The space is compact. -/
 theorem compactSpace : CompactSpace (CayleyStoneCech n) := inferInstance
 

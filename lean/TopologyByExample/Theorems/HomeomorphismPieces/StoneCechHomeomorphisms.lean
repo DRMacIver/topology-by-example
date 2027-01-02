@@ -163,10 +163,10 @@ theorem finite_homeomorph [Finite (X ≃ₜ X)] : Finite (StoneCech X ≃ₜ Sto
   choose r hr using exists_eq (X := X)
   exact Finite.of_injective r fun f g h ↦ hom_ext fun x ↦ by rw [hr, hr, h]
 
-/-- The compactification has a nontrivial homeomorphism if the space has. -/
-theorem not_rigidSpace (h : ¬RigidSpace X) : ¬RigidSpace (StoneCech X) := by
-  intro hr
-  refine h ⟨fun f ↦ Homeomorph.ext fun x ↦ ?_⟩
+omit [MetrizableSpace X] in
+/-- Every homeomorphism of a space extends to a homeomorphism of the compactification. -/
+theorem exists_extend (f : X ≃ₜ X) :
+    ∃ F : StoneCech X ≃ₜ StoneCech X, ∀ x, F (stoneCechUnit x) = stoneCechUnit (f x) := by
   have h1 := continuous_stoneCechUnit.comp f.continuous
   have h2 := continuous_stoneCechUnit.comp f.symm.continuous
   have e1 (x : X) : stoneCechExtend h1 (stoneCechUnit x) = stoneCechUnit (f x) :=
@@ -181,15 +181,40 @@ theorem not_rigidSpace (h : ¬RigidSpace X) : ¬RigidSpace (StoneCech X) := by
     refine stoneCech_hom_ext ((continuous_stoneCechExtend h1).comp (continuous_stoneCechExtend h2))
       continuous_id (funext fun x ↦ ?_)
     simp only [Function.comp_apply, e1, e2, f.apply_symm_apply, id]
-  let F : StoneCech X ≃ₜ StoneCech X :=
-    { toFun := stoneCechExtend h1
-      invFun := stoneCechExtend h2
-      left_inv := congrFun h3
-      right_inv := congrFun h4
-      continuous_toFun := continuous_stoneCechExtend h1
-      continuous_invFun := continuous_stoneCechExtend h2 }
+  exact ⟨{ toFun := stoneCechExtend h1
+           invFun := stoneCechExtend h2
+           left_inv := congrFun h3
+           right_inv := congrFun h4
+           continuous_toFun := continuous_stoneCechExtend h1
+           continuous_invFun := continuous_stoneCechExtend h2 }, e1⟩
+
+/-- Every homeomorphism of the compactification of a metrizable space maps the space onto itself,
+and restriction to the space is an isomorphism of the homeomorphism groups. -/
+theorem exists_mulEquiv :
+    (∀ F : StoneCech X ≃ₜ StoneCech X,
+      F '' range (stoneCechUnit : X → StoneCech X) = range stoneCechUnit) ∧
+    ∃ e : (StoneCech X ≃ₜ StoneCech X) ≃* (X ≃ₜ X),
+      ∀ F x, stoneCechUnit (e F x) = F (stoneCechUnit x) := by
+  have hi := (isEmbedding_unit (X := X)).injective
+  choose r hr using exists_eq (X := X)
+  choose s hs using exists_extend (X := X)
+  refine ⟨fun F ↦ ?_, ⟨⟨r, s, fun F ↦ hom_ext fun x ↦ ?_, fun f ↦ Homeomorph.ext fun x ↦ hi ?_⟩,
+    fun F G ↦ Homeomorph.ext fun x ↦ hi ?_⟩, fun F x ↦ (hr F x).symm⟩
+  · rw [← range_comp, show F ∘ stoneCechUnit = stoneCechUnit ∘ r F from funext (hr F),
+      (r F).surjective.range_comp]
+  · rw [hs, hr]
+  · rw [← hr, hs]
+  · change stoneCechUnit (r (F * G) x) = stoneCechUnit (r F (r G x))
+    rw [← hr, ← hr, ← hr]
+    rfl
+
+/-- The compactification has a nontrivial homeomorphism if the space has. -/
+theorem not_rigidSpace (h : ¬RigidSpace X) : ¬RigidSpace (StoneCech X) := by
+  intro hr
+  refine h ⟨fun f ↦ Homeomorph.ext fun x ↦ ?_⟩
+  obtain ⟨F, hF⟩ := exists_extend f
   have h5 : F (stoneCechUnit x) = stoneCechUnit x := by rw [hr.out F]; rfl
-  exact isEmbedding_unit.injective ((e1 x).symm.trans h5)
+  exact isEmbedding_unit.injective ((hF x).symm.trans h5)
 
 private theorem exists_remainder (hc : ¬CompactSpace X) :
     ∃ y : StoneCech X, y ∉ range (stoneCechUnit : X → StoneCech X) := by

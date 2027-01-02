@@ -2,7 +2,7 @@
 name: Exchanging two points
 order: 3
 status: lean
-lean: TopologyByExample.RigidSplit.exists_swap_displaced
+lean: TopologyByExample.RigidSplit.translations_and_exchanges
 ---
 ## Statement
 
@@ -11,7 +11,7 @@ For $g\in G$ let $T_g\colon S\to S$ be the *translation* $T_g(x,s)=(x+g,s')$ wit
 Let $p\neq q$ be points of $S$ with neighbourhoods $U$ and $V$, and let $N\subseteq X$ be countable. There is a homeomorphism $h$ of $S$ with $h(p)=q$, $h(q)=p$ and $h\circ h=\mathrm{id}$ and the following properties for every $x\in S$ with $h(x)\neq x$.
 
 1. Either $x\in U$ and $h(x)\in V$, or $x\in V$ and $h(x)\in U$.
-2. If $x\notin\{p,q\}$, then $\pi(h(x))=\pi(x)+a$ for some $a\in G\setminus N$.
+2. If $x\notin\{p,q\}$, then $\pi(h(x))=\pi(x)+a$ for some $a\in X\setminus N$.
 
 In particular, $S$ has [small exchanges](../../../theorems/small-exchanges-strongly-2-homogeneous.md), and it is homogeneous.
 

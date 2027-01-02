@@ -237,4 +237,11 @@ theorem compactOpen_sigma_iff (hA : Splits A) :
       change (⟨i, (r f i).symm x⟩ : Σ i, A i) = f.symm ⟨i, x⟩
       rw [eq_comm, f.symm_apply_eq, hr, (r f i).apply_symm_apply]
 
+/-- If every homeomorphism of a sum maps every piece onto itself, then the sum has a topological
+homeomorphism group in the compact-open topology if and only if every piece has one. -/
+theorem compactOpen_sigma_iff_of_image
+    (h : ∀ (f : (Σ i, A i) ≃ₜ Σ i, A i) i, f '' range (Sigma.mk i) = range (Sigma.mk i)) :
+    CompactOpenHomeoGroup (Σ i, A i) ↔ ∀ i, CompactOpenHomeoGroup (A i) :=
+  compactOpen_sigma_iff (exists_restrict_of_image h)
+
 end TopologyByExample.SumPieces

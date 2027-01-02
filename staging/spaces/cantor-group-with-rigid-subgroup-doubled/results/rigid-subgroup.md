@@ -2,7 +2,7 @@
 name: A rigid subgroup of the Cantor group
 order: 1
 status: lean
-lean: TopologyByExample.RigidGroup.exists_cover
+lean: TopologyByExample.RigidGroup.rigid_subgroup
 ---
 ## Statement
 

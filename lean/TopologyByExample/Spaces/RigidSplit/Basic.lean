@@ -359,6 +359,13 @@ public theorem exists_translate {g : Seq} (hg : g ∈ G) :
     ∃ h : Split ≃ₜ Split, (∀ x, h (h x) = x) ∧ ∀ x, proj (h x) = proj x + g :=
   ⟨shift ⟨g, hg⟩, fun x ↦ shiftFun_shiftFun _ x, fun _ ↦ rfl⟩
 
+/-- The translation by a member `g` of the rigid subgroup adds `g` to the sequence and translates
+the function on the subgroup. It is a homeomorphism of order two. -/
+public theorem exists_translation_apply (g : G) :
+    ∃ T : Split ≃ₜ Split, (∀ x, T (T x) = x) ∧
+      ∀ x, proj (T x) = proj x + g ∧ ∀ a : G, (T x).val.2 a = x.val.2 (a + g) :=
+  ⟨shift g, fun x ↦ shiftFun_shiftFun _ x, fun _ ↦ ⟨rfl, fun _ ↦ rfl⟩⟩
+
 /-- Two different points are interchanged by a homeomorphism of order two. A point that is moved
 lies in one of two given neighbourhoods and its image in the other one. Unless it is one of the two
 points, it is moved by a translation that does not belong to a given countable set. -/
@@ -394,5 +401,31 @@ public theorem exists_swap {p q : Split} (hpq : p ≠ q) {U V : Set Split} (hU :
 /-- Every point has a sequence of disjoint clopen sets that converges to it. -/
 public theorem exists_fan (p : Split) : ∃ A : ℕ → Set Split, Fan p A ∧ ∀ n, (A n).Nonempty :=
   ⟨piece p, fan p, fun n ↦ ⟨pt (center p n) 0, fun _ _ ↦ rfl⟩⟩
+
+/-- The cylinders are clopen. Every point `p` is the limit of a sequence of disjoint cylinders, the
+`n`-th of which has length `n + 2`: with `p`, the members of the sequence from an index on form a
+clopen set, and these sets are a neighbourhood base at `p`. So the space is first countable and has
+no isolated points, and every nonempty open set contains a cylinder. -/
+public theorem convergent_sets :
+    (∀ c k, IsClopen (cylinder c k)) ∧
+    (∀ p : Split, ∃ A : ℕ → Set Split, (∀ n, ∃ c, A n = cylinder c (n + 2)) ∧
+      (∀ m n, m ≠ n → Disjoint (A m) (A n)) ∧ (∀ n, p ∉ A n) ∧
+      (∀ m, IsClopen (insert p (⋃ n ≥ m, A n))) ∧
+      (𝓝 p).HasBasis (fun _ : ℕ ↦ True) fun m ↦ insert p (⋃ n ≥ m, A n)) ∧
+    FirstCountableTopology Split ∧ (∀ p : Split, ¬IsOpen {p}) ∧
+    ∀ U : Set Split, IsOpen U → U.Nonempty → ∃ c k, cylinder c k ⊆ U := by
+  have hb (p : Split) : (𝓝 p).HasBasis (fun _ : ℕ ↦ True) fun m ↦
+      insert p (⋃ n ≥ m, piece p n) :=
+    ⟨fun U ↦ ⟨fun hU ↦ ((fan p).exists_subset hU).imp fun _ h ↦ ⟨trivial, h⟩, fun ⟨m, _, h⟩ ↦
+      mem_of_superset (((fan p).tail m).isOpen.mem_nhds (mem_insert _ _)) h⟩⟩
+  refine ⟨isClopen_cylinder, fun p ↦ ⟨piece p, fun n ↦ ⟨center p n, rfl⟩, fun m n hmn ↦
+    disjoint_left.2 fun x hx hx' ↦ hmn ((fan p).disjoint m n x hx hx'), (fan p).notMem,
+    (fan p).tail, hb p⟩, ⟨fun p ↦ (hb p).isCountablyGenerated⟩, fun p hp ↦ ?_,
+    fun U hU ⟨p, hp⟩ ↦ exists_cylinder (hU.mem_nhds hp)⟩
+  obtain ⟨m, hm⟩ := (fan p).exists_subset (hp.mem_nhds rfl)
+  have h1 : pt (center p m) 0 ∈ piece p m := fun _ _ ↦ rfl
+  have h2 : pt (center p m) 0 = p := hm (.inr (mem_iUnion₂.2 ⟨m, le_rfl, h1⟩))
+  rw [h2] at h1
+  exact (fan p).notMem m h1
 
 end TopologyByExample.RigidSplit

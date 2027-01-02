@@ -17,6 +17,8 @@ countable number of visible coordinates, and it stays connected when a point is 
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.
+The theorem that collects the statements at the end was added by Claude (Anthropic's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -148,5 +150,28 @@ theorem preconnectedSpace_of_compatible (hc : Compatible q refl k₀) :
   · right
     refine compl_empty_iff.mp (key _ fun p ↦ (h1 p).resolve_left fun h ↦ hsub ?_)
     exact subsingleton_singleton.anti h
+
+/-- The graph is connected and has no cut points: if two closed sets cover it and have at most one
+point in common, then one of them has at most that point, and the complement of every point is
+connected. -/
+theorem connected_noCut (hc : Compatible q refl k₀) :
+    ConnectedSpace (Sharp S refl) ∧ ∀ o : Sharp S refl,
+      (∀ P Q : Set (Sharp S refl), IsClosed P → IsClosed Q → P ∪ Q = univ → P ∩ Q ⊆ {o} →
+        P ⊆ {o} ∨ Q ⊆ {o}) ∧ IsConnected ({o}ᶜ : Set (Sharp S refl)) := by
+  have := uncountable_sharp S refl
+  have h0 := preconnectedSpace_of_compatible (S := S) hc
+  refine ⟨⟨inferInstance⟩, fun o ↦ ⟨fun P Q hP hQ hPQ ho ↦ noCut hc hP hQ hPQ ho,
+    exists_ne o, isPreconnected_closed_iff.2 fun P Q hP hQ hsub ⟨x, hxo, hx⟩ ⟨y, hyo, hy⟩ ↦ ?_⟩⟩
+  by_contra hne
+  have h1 (z : Sharp S refl) (hzP : z ∈ P) (hzQ : z ∈ Q) : z = o := by
+    by_contra hz
+    exact hne ⟨z, hz, hzP, hzQ⟩
+  have h2 := noCut hc (isClosed_singleton.union hP) (isClosed_singleton.union hQ) (o := o)
+    (eq_univ_of_forall fun z ↦ by
+      by_cases hz : z = o
+      · exact .inl (.inl hz)
+      · exact (hsub hz).imp .inr .inr)
+    (fun z hz ↦ hz.1.elim id fun h ↦ hz.2.elim id fun h' ↦ h1 z h h')
+  exact h2.elim (fun h ↦ hxo (h (.inr hx))) fun h ↦ hyo (h (.inr hy))
 
 end TopologyByExample.SharpGraphs

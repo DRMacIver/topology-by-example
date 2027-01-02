@@ -6,11 +6,11 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.RigidSplit.Ladder
+public import TopologyByExample.Spaces.RigidSplit.Measure
 public import TopologyByExample.Theorems.PolishSpacesProperties
-import TopologyByExample.Spaces.RigidSplit.Measure
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import TopologyByExample.Spaces.RigidSplit.Moves
 import TopologyByExample.Theorems.HomeomorphismPieces.CompactOpenSets
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
 /-!
 # Copies of a rigid compact space along the countable ordinals
@@ -285,6 +285,37 @@ private theorem exists_bound {K : Set Pts} (hK : IsCompact K) : ∃ b, ∀ x ∈
     · rw [inr_mem_tail.1 hx]
       exact le_rfl
 
+/-- The copies are open compact subspaces and pairwise disjoint. The point of a limit ordinal has a
+neighbourhood base of clopen sets, and the largest of them is homeomorphic to a neighbourhood of the
+base point of `Split`. A compact set contains only finitely many of the added points and meets only
+countably many of the copies, and so the indices of its points are bounded. -/
+public theorem topology :
+    (∀ α, IsOpenEmbedding (inj α) ∧ IsCompact (range (inj α))) ∧
+    (∀ α β, α ≠ β → Disjoint (range (inj α)) (range (inj β))) ∧
+    (∀ d : Lim, (∀ m, IsClopen (tail d m)) ∧
+      (𝓝 (Sum.inr d : Pts)).HasBasis (fun _ : ℕ ↦ True) (tail d)) ∧
+    (∀ d : Lim, ∃ e : (insert base (⋃ n ≥ 0, part n) : Set Split) ≃ₜ tail d 0,
+      (e ⟨base, mem_insert _ _⟩ : Pts) = Sum.inr d ∧
+      ∀ n s (hs : s ∈ part n),
+        (e ⟨s, .inr (mem_iUnion₂.2 ⟨n, n.zero_le, hs⟩)⟩ : Pts) = inj (ladder d n) s) ∧
+    ∀ K : Set Pts, IsCompact K → {d : Lim | Sum.inr d ∈ K}.Finite ∧
+      {α | (K ∩ range (inj α)).Nonempty}.Countable ∧
+      ∃ b, (∀ α s, inj α s ∈ K → α ≤ b) ∧ ∀ d : Lim, Sum.inr d ∈ K → d.val ≤ b := by
+  refine ⟨fun α ↦ ⟨isOpenEmbedding_inj α, isCompact_range (isOpenEmbedding_inj α).continuous⟩,
+    fun α β hαβ ↦ disjoint_left.2 ?_, fun d ↦ ⟨isClopen_tail d, ⟨fun U ↦ ⟨fun hU ↦ ?_, ?_⟩⟩⟩,
+    exists_homeomorph_tail, fun K hK ↦ ⟨finite_added hK, ?_⟩⟩
+  · rintro _ ⟨s, rfl⟩ ⟨t, ht⟩
+    exact hαβ (congrArg Prod.fst (Sum.inl_injective ht)).symm
+  · obtain ⟨V, hVU, hV, hd⟩ := mem_nhds_iff.1 hU
+    obtain ⟨m, hm⟩ := exists_tail_subset hV hd
+    exact ⟨m, trivial, hm.trans hVU⟩
+  · rintro ⟨m, -, hm⟩
+    exact mem_of_superset ((isClopen_tail d m).isOpen.mem_nhds (mem_insert _ _)) hm
+  · obtain ⟨b, hb⟩ := exists_bound hK
+    refine ⟨(countable_Iic b).mono ?_, b, fun α s h ↦ hb _ h, fun d h ↦ hb _ h⟩
+    rintro α ⟨_, h, s, rfl⟩
+    exact hb _ h
+
 /-- The points up to a given index are mapped below some index. -/
 private theorem exists_image_bound (h : Pts ≃ₜ Pts) (a : OmegaOne) :
     ∃ b, ∀ x, index x ≤ a → index (h x) ≤ b := by
@@ -368,6 +399,18 @@ public theorem exists_fixed (h : Pts ≃ₜ Pts) : ∃ x, h x = x := by
 
 /-- The homeomorphism group is a topological group in the compact-open topology. -/
 public theorem compactOpen : CompactOpenHomeoGroup Pts := compactOpenHomeoGroup image_eq
+
+/-- The sum of the sizes of the sections of a clopen set is finite for compact open sets and is
+preserved by homeomorphisms. So no homeomorphism maps a compact open set onto a proper subset of
+itself, and the homeomorphism group is a topological group in the compact-open topology. -/
+public theorem volume :
+    (∀ C : Set Pts, IsCompact C → IsOpen C → ∑' α, size (sec C α) ≠ ∞) ∧
+    (∀ (C : Set Pts) (h : Pts ≃ₜ Pts), IsClopen C →
+      ∑' α, size (sec (h '' C) α) = ∑' α, size (sec C α)) ∧
+    (∀ (C : Set Pts) (h : Pts ≃ₜ Pts), IsCompact C → IsOpen C → h '' C ⊆ C → h '' C = C) ∧
+    CompactOpenHomeoGroup Pts :=
+  ⟨fun _ hC _ ↦ vol_ne_top hC, fun _ h hC ↦ vol_image h hC,
+    fun C h hC hCo hh ↦ image_eq C hC hCo h hh, compactOpen⟩
 
 /-- Every homeomorphism has a fixed point. -/
 public theorem fixedPoint : HomeomorphismFixedPointProperty Pts := ⟨exists_fixed⟩

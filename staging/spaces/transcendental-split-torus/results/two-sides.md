@@ -2,7 +2,7 @@
 name: The images of the two sides of a leaf
 order: 2
 status: lean
-lean: TopologyByExample.SplitTorus.displacement
+lean: TopologyByExample.TranscendentalSplitTorus.two_sides
 ---
 ## Statement
 

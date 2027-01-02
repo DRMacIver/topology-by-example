@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.HomeomorphismPieces.PointAtZero
 public import Mathlib.Topology.Bases
+public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Analysis.Normed.Group.FunctionSeries
@@ -90,25 +91,36 @@ private theorem continuous_total {p : A → E} (hp : Continuous p) (c : ℕ → 
   · rw [Real.norm_of_nonneg (mul_nonneg (by positivity) (near_nonneg _ _))]
     exact mul_le_of_le_one_right (by positivity) (near_le_one _ _)
 
-/-- There is a continuous positive function with infimum zero that is compatible with all
-homeomorphisms and depends only on the image under the given map. -/
-theorem exists_height [SeparableSpace A] [Nonempty A] {p : A → E} (hp : Continuous p)
-    (hfar : ∃ x : ℕ → A, ∀ y, ∀ᶠ m in atTop, 1 ≤ dist (p (x m)) (p y))
-    (hiso : ∀ (f : A ≃ₜ A) x y, dist (p (f x)) (p (f y)) = dist (p x) (p y)) :
-    ∃ φ : Height A, (∀ ε > 0, ∃ x, φ.toFun x < ε) ∧
-      (∀ f : A ≃ₜ A, ∀ ε > 0, ∃ δ > 0, ∀ x, φ.toFun x < δ → φ.toFun (f x) < ε) ∧
-      ∀ x y, p x = p y → φ.toFun x = φ.toFun y := by
-  let c := denseSeq A
-  have hc (z : A) {δ : ℝ} (hδ : 0 < δ) : ∃ n, dist (p (c n)) (p z) < δ := by
-    have h1 : IsOpen {a | dist (p a) (p z) < δ} :=
-      isOpen_lt (hp.dist continuous_const) continuous_const
-    obtain ⟨n, hn⟩ := (denseRange_denseSeq A).exists_mem_open h1 ⟨z, by simpa using hδ⟩
-    exact ⟨n, hn⟩
-  refine ⟨⟨total p c, fun x ↦ ?_, continuous_total hp c⟩, fun ε hε ↦ ?_, fun f ε hε ↦ ?_,
-    fun x y h ↦ by simp only [total, h]⟩
-  · obtain ⟨n, hn⟩ := hc x one_pos
+private theorem exists_near {p : A → E} (hp : Continuous p) {c : ℕ → A} (hc : DenseRange c) (z : A)
+    {δ : ℝ} (hδ : 0 < δ) : ∃ n, dist (p (c n)) (p z) < δ := by
+  have h1 : IsOpen {a | dist (p a) (p z) < δ} :=
+    isOpen_lt (hp.dist continuous_const) continuous_const
+  obtain ⟨n, hn⟩ := hc.exists_mem_open h1 ⟨z, by simpa using hδ⟩
+  exact ⟨n, hn⟩
+
+/-- The sum of the closeness of the image of a point to the images of the members of a dense
+sequence, with weights `1, 1/2, 1/4, …`. -/
+@[expose] noncomputable def seriesHeight {p : A → E} (hp : Continuous p) {c : ℕ → A}
+    (hc : DenseRange c) : Height A where
+  toFun x := ∑' n, (1 / 2 : ℝ) ^ n * max 0 (1 - dist (p x) (p (c n)))
+  pos x := by
+    obtain ⟨n, hn⟩ := exists_near hp hc x one_pos
     refine lt_of_lt_of_le (mul_pos (by positivity) ?_) (le_total p c x n)
     exact lt_max_of_lt_right (by rw [dist_comm]; linarith)
+  cont := by exact continuous_total hp c
+
+/-- The function has infimum zero, it is compatible with all homeomorphisms, and it depends only
+on the image under the given map. -/
+theorem seriesHeight_spec {p : A → E} (hp : Continuous p) {c : ℕ → A} (hc : DenseRange c)
+    (hfar : ∃ x : ℕ → A, ∀ y, ∀ᶠ m in atTop, 1 ≤ dist (p (x m)) (p y))
+    (hiso : ∀ (f : A ≃ₜ A) x y, dist (p (f x)) (p (f y)) = dist (p x) (p y)) :
+    (∀ ε > 0, ∃ x, (seriesHeight hp hc).toFun x < ε) ∧
+      (∀ f : A ≃ₜ A, ∀ ε > 0, ∃ δ > 0, ∀ x, (seriesHeight hp hc).toFun x < δ →
+        (seriesHeight hp hc).toFun (f x) < ε) ∧
+      ∀ x y, p x = p y → (seriesHeight hp hc).toFun x = (seriesHeight hp hc).toFun y := by
+  change (∀ ε > 0, ∃ x, total p c x < ε) ∧ (∀ f : A ≃ₜ A, ∀ ε > 0, ∃ δ > 0, ∀ x, total p c x < δ →
+    total p c (f x) < ε) ∧ ∀ x y, p x = p y → total p c x = total p c y
+  refine ⟨fun ε hε ↦ ?_, fun f ε hε ↦ ?_, fun x y h ↦ by simp only [total, h]⟩
   · obtain ⟨x, hx⟩ := hfar
     obtain ⟨N, δ, hδ, h⟩ := total_small p c hε
     obtain ⟨m, hm⟩ := ((finite_lt_nat N).eventually_all.2 fun n _ ↦ hx (c n)).exists
@@ -118,7 +130,7 @@ theorem exists_height [SeparableSpace A] [Nonempty A] {p : A → E} (hp : Contin
   · obtain ⟨N, δ, hδ, h⟩ := total_small p c hε
     have h1 (n : ℕ) : ∀ᶠ d in 𝓝[>] (0 : ℝ), ∀ x, total p c x < d →
         near (p (f x)) (p (c n)) < δ := by
-      obtain ⟨m, hm⟩ := hc (f.symm (c n)) (half_pos hδ)
+      obtain ⟨m, hm⟩ := exists_near hp hc (f.symm (c n)) (half_pos hδ)
       have h2 : 0 < (1 / 2 : ℝ) ^ m * (δ / 2) := by positivity
       filter_upwards [Ioo_mem_nhdsGT h2] with d hd x hx
       have h3 : near (p x) (p (c m)) < δ / 2 :=

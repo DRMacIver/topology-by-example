@@ -324,6 +324,21 @@ private theorem injOn_chart (d : Lim) : InjOn (chart d) Dom := by
     rw [chart_part d hs, chart_part d ht] at h
     exact congrArg Prod.snd (Sum.inl_injective h)
 
+/-- The neighbourhood of an added point that belongs to the whole sequence is homeomorphic to the
+neighbourhood of the base point that consists of the sequence of clopen sets. -/
+public theorem exists_homeomorph_tail (d : Lim) :
+    ∃ e : (insert base (⋃ n ≥ 0, part n) : Set Split) ≃ₜ tail d 0,
+      (e ⟨base, mem_insert _ _⟩ : Pts) = Sum.inr d ∧
+      ∀ n s (hs : s ∈ part n),
+        (e ⟨s, .inr (mem_iUnion₂.2 ⟨n, n.zero_le, hs⟩)⟩ : Pts) = inj (ladder d n) s := by
+  let f : Dom → Pts := Dom.domRestrict (chart d)
+  have hf : Continuous f := continuousOn_iff_continuous_domRestrict.1 (continuousOn_chart d)
+  have : CompactSpace Dom := isCompact_iff_compactSpace.1 isClopen_dom.isClosed.isCompact
+  have he := hf.isClosedEmbedding ((injOn_chart d).injective)
+  have hr : range f = tail d 0 := (range_domRestrict _ _).trans (image_chart d)
+  exact ⟨he.toIsEmbedding.toHomeomorph.trans (.setCongr hr), chart_base d,
+    fun n s hs ↦ chart_part d hs⟩
+
 public theorem isCompact_tail (d : Lim) : IsCompact (tail d 0) := by
   rw [← image_chart]
   exact isClopen_dom.isClosed.isCompact.image_of_continuousOn (continuousOn_chart d)

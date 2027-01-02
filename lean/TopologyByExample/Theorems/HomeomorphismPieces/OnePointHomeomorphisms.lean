@@ -52,7 +52,8 @@ private theorem tendsto_apply {ι : Type} {l : Filter ι} {t : ι → X ≃ₜ X
     Tendsto (fun i ↦ t i o) l (𝓝 o) :=
   ((continuous_eval_const (F := C(X, X)) o).tendsto _).comp h
 
-private theorem Discontinuous.not_locallyCompact (h : Discontinuous X) :
+/-- Such a space is not locally compact. -/
+theorem Discontinuous.not_locallyCompact (h : Discontinuous X) :
     ¬LocallyCompactSpace X := by
   intro _
   obtain ⟨ι, l, s, t, o, hs, -, ht, -, hst⟩ := h

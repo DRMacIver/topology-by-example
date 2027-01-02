@@ -2,7 +2,7 @@
 name: Homeomorphisms do not shrink compact open sets
 order: 3
 status: lean
-lean: TopologyByExample.RigidLadder.compactOpen
+lean: TopologyByExample.RigidLadder.volume
 ---
 ## Statement
 
@@ -29,7 +29,7 @@ $$
 |C\cap S_\alpha|=\sum_{\beta<\omega_1}|C_{\alpha\beta}| . \tag{1}
 $$
 The sets $C_{\alpha\beta}$ with $\beta<\omega_1$ are disjoint subsets of $C\cap S_\alpha$. By additivity the sum of finitely many of the numbers $|C_{\alpha\beta}|$ is at most $|C\cap S_\alpha|$. Conversely, let $R$ be the set of the points of $C\cap S_\alpha$ that belong to none of the sets $C_{\alpha\beta}$. The homeomorphism $h$ maps $R$ into the set of the points $z_\delta$ in the compact set $h(C\cap S_\alpha)$. So $R$ is
-finite. Let $\varepsilon>0$. A point has measure $0$, so it has open and closed neighbourhoods in $S_\alpha$ of arbitrarily small measure. Hence there is an open and closed set $V\subseteq S_\alpha$ with $R\subseteq V$ and $|V|<\varepsilon$. The compact set $(C\cap S_\alpha)\setminus V$ is covered by finitely many sets $C_{\alpha\beta}$. Therefore $|C\cap S_\alpha|\le\sum_\beta|C_{\alpha\beta}|+\varepsilon$. This proves (1).
+finite. Let $\varepsilon>0$. The cylinders of length $k$ are open and closed and have measure $2^{-k}$. So each point has open and closed neighbourhoods in $S_\alpha$ of arbitrarily small measure. Hence there is an open and closed set $V\subseteq S_\alpha$ with $R\subseteq V$ and $|V|<\varepsilon$. The compact set $(C\cap S_\alpha)\setminus V$ is covered by finitely many sets $C_{\alpha\beta}$. Therefore $|C\cap S_\alpha|\le\sum_\beta|C_{\alpha\beta}|+\varepsilon$. This proves (1).
 
 The map $h$ restricts to a continuous injection from the open and closed subset $C_{\alpha\beta}$ of $S_\alpha$ into $S_\beta$. By the theorem on the [measure](../../cantor-group-with-rigid-subgroup-doubled/results/measure.md) we have $|C_{\alpha\beta}|\le|h(C_{\alpha\beta})|$. The same argument for $h^{-1}$ gives equality. Moreover $h(C_{\alpha\beta})=h(C)\cap S_\beta\cap h(S_\alpha)$. So (1) for $h(C)$ and $h^{-1}$ gives
 $$

@@ -6,9 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions
-import TopologyByExample.Spaces.SharpGraphs.ReflectedPieces
-import TopologyByExample.Theorems.HomeomorphismPieces.SumOrbits
-import Mathlib.Topology.MetricSpace.Gluing
+import TopologyByExample.Spaces.SharpGraphs.GraphSums
 
 /-!
 # The sum of uniquely homogeneous graphs with any number of reflections
@@ -24,29 +22,15 @@ Deklan Webster.
 
 public section
 
-open Set Function Topology TopologicalSpace
-
 namespace TopologyByExample.OpenProblems.Resolved.ReflectedSums
 
-open ReflectedPieces SumPieces FrontierMined
+open SharpGraphs FrontierMined
 
 /-- **TBE-OP-11545**: some metrizable space has infinitely many orbits, which are all open, and its
 homeomorphism group is torsion. -/
 theorem op11545 : HomeomorphismObstructionRowMUA11545 := by
-  choose A mA hA using exists_piece
-  have (n : ℕ) := (hA n).conn
-  have hh (m n : ℕ) (h : Nonempty (A m ≃ₜ A n)) : m = n := (hA m).unique (hA n) h.some
-  have hH (n : ℕ) := (hA n).hom
-  let mX : MetricSpace (Σ n, A n) := Metric.Sigma.metricSpace
-  refine ⟨Σ n, A n, inferInstance, inferInstance, ⟨fun f ↦ ⟨6, by norm_num, funext ?_⟩⟩,
-    not_finitelyManyOrbits hh hH, openOrbits hh hH, inferInstance⟩
-  rintro ⟨n, x⟩
-  obtain ⟨r, hr⟩ := exists_restrict hh f
-  have h1 (m : ℕ) : f^[m] ⟨n, x⟩ = ⟨n, (r n)^[m] x⟩ := by
-    induction m with
-    | zero => rfl
-    | succ m ih => rw [iterate_succ_apply', iterate_succ_apply', ih, hr]
-  rw [h1, (hA n).exponent]
-  rfl
+  have := ReflectedGraphSum.metrizableSpace ℕ
+  exact ⟨ReflectedGraphSum ℕ, inferInstance, inferInstance, ReflectedGraphSum.torsion ℕ,
+    ReflectedGraphSum.not_finitelyManyOrbits ℕ, ReflectedGraphSum.openOrbits ℕ, inferInstance⟩
 
 end TopologyByExample.OpenProblems.Resolved.ReflectedSums

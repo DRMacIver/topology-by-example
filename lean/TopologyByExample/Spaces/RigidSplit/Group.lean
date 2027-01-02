@@ -34,6 +34,8 @@ translation. The group also meets every uncountable `G_δ`-set in uncountably ma
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.
+The theorem that collects the statements at the end was added by Claude (Anthropic's AI model)
+working under the direction of David R. MacIver.
 -/
 
 noncomputable section
@@ -346,5 +348,15 @@ public theorem exists_cover {N : Set Seq} (hN : N.Countable) {g : Seq → Seq}
     exact ⟨_, subset_closure ⟨x, x.val.property, rfl⟩, hx 0, hx 1, hx 2⟩
   obtain ⟨p, hp, h1, h2, h3⟩ := rigid isClosed_closure hw hN
   exact h3 (mem_of_closure hg hp h2 ▸ hG _ h1 h2)
+
+/-- The subgroup contains a point of every uncountable `G_δ`-set outside every countable set. If a
+function is continuous outside a countable set and maps the members of the subgroup to members of
+the subgroup, then it is made up of countably many pieces on each of which it is a constant or a
+translation. -/
+public theorem rigid_subgroup {N : Set Seq} (hN : N.Countable) :
+    (∀ S : Set Seq, IsGδ S → ¬S.Countable → ∃ x ∈ S, x ∈ G ∧ x ∉ N) ∧
+    ∀ g : Seq → Seq, ContinuousOn g Nᶜ → (∀ t ∈ G, t ∉ N → g t ∈ G) →
+      ∃ A : Set Seq, A.Countable ∧ ∀ t ∉ N, t ∈ A ∨ g t ∈ A ∨ t + g t ∈ A :=
+  ⟨fun _ hS hc ↦ exists_mem hS hc hN, fun _ hg hG ↦ exists_cover hN hg hG⟩
 
 end TopologyByExample.RigidGroup

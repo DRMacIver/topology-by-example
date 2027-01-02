@@ -2,7 +2,7 @@
 name: Homeomorphisms of a sum of pairwise nonhomeomorphic connected spaces
 kind: general
 status: lean
-lean: TopologyByExample.SumPieces.exists_restrict
+lean: TopologyByExample.SumPieces.homeomorphisms_sum
 concerns:
   properties: [connected]
 ---

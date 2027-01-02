@@ -2,7 +2,7 @@
 name: Continuous injections do not decrease the measure
 order: 4
 status: lean
-lean: TopologyByExample.RigidSplit.size_le_image
+lean: TopologyByExample.RigidSplit.measure_projection
 ---
 ## Statement
 

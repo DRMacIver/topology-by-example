@@ -2,7 +2,7 @@
 name: The compact-open topology on the homeomorphisms of a sum with invariant summands
 kind: general
 status: lean
-lean: TopologyByExample.SumPieces.compactOpen_sigma_iff
+lean: TopologyByExample.SumPieces.compactOpen_sigma_iff_of_image
 concerns:
   properties: [compact-open-homeo-group]
 ---

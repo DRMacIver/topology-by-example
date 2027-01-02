@@ -17,4 +17,4 @@ Let $(D_n)_{n\in\mathbb N}$ be the pairwise nonhomeomorphic [subtrees of the rig
 
 ## Description
 
-Each $D_n$ is open and closed in $K$, and their union $Y$ is dense. The space is compact, Hausdorff, [separable](separable.md), [not metrizable](metrizable.md) and [not connected](connected.md). The identity is its [only homeomorphism](rigid.md).
+Each $D_n$ is open and closed in $K$, and their union $Y$ is dense. The space is [compact](compact.md), [Hausdorff](t2.md), [separable](separable.md), [not metrizable](metrizable.md) and [not connected](connected.md). The identity is its [only homeomorphism](rigid.md).

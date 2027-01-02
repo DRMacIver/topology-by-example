@@ -24,7 +24,8 @@ $$
 $$
 Similarly $B_\varepsilon(z,-)$ consists of all $(z+v(s)+u(-t),j)$ with $|s|<\varepsilon$, $0\le t<\varepsilon$, and $j=-$ if $t=0$. A set is open if it contains for each of its points $(z,i)$ a set $B_\varepsilon(z,i)$ with $\varepsilon>0$.
 
-The sets $B_\varepsilon(z,i)$ are themselves open. So they form a base. The projection $X\to T$ is continuous.
+The sets $B_\varepsilon(z,i)$ are themselves open. To see this for $i=+$, let $(w,j)\in B_\varepsilon(z,+)$ with $w=z+v(s)+u(t)$ as above. If $t>0$, then $B_\delta(w,j)\subseteq B_\varepsilon(z,+)$ for $\delta=\min(\varepsilon-|s|,\varepsilon-t,t)$. If $t=0$, then $j=+$, and $B_\delta(w,+)\subseteq B_\varepsilon(z,+)$ for $\delta=\varepsilon-|s|$. The case $i=-$ follows in the same way with $u(-t)$ in place of $u(t)$.
+So these sets form a base. The projection $X\to T$ is continuous, because $v$ and $u$ are continuous and $v(0)=u(0)=0$.
 
 ## Description
 

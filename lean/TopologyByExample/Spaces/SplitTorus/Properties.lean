@@ -316,6 +316,41 @@ theorem compact : CompactSpace TranscendentalSplitTorus := compactSpace le
 /-- The space is connected. -/
 theorem preconnected : PreconnectedSpace TranscendentalSplitTorus := preconnectedSpace irr le
 
+/-- A continuous map sends every leaf to a leaf on one side, along a continuous function. -/
+theorem leaves {f : TranscendentalSplitTorus → TranscendentalSplitTorus} (hf : Continuous f)
+    (z : T) (i : Bool) : ∃ θ : ℝ → ℝ, Continuous θ ∧ θ 0 = 0 ∧
+      ∀ s, f (pt exists_transcendental.choose (z + vec exists_transcendental.choose s) i) =
+        pt exists_transcendental.choose ((f (pt exists_transcendental.choose z i)).1 +
+          vec exists_transcendental.choose (θ s)) (f (pt exists_transcendental.choose z i)).2 :=
+  exists_leaf_map (α := exists_transcendental.choose) hf z i
+
+/-- A continuous map sends the two sides of a point to points over one leaf. For the points of some
+interval on the transversal circle, the displacement along the leaf is small. -/
+theorem two_sides {f : TranscendentalSplitTorus → TranscendentalSplitTorus} (hf : Continuous f) :
+    (∀ z : T, ∃ j, (f (pt exists_transcendental.choose z false)).1 =
+      (f (pt exists_transcendental.choose z true)).1 + vec exists_transcendental.choose j) ∧
+    ∀ ε > 0, ε ≤ 1 / 4 → ∃ a b : ℝ, a < b ∧ ∀ t ∈ Ioo a b, ∃ j, |j| ≤ 2 * ε ∧
+      (f (pt exists_transcendental.choose (up t) false)).1 =
+        (f (pt exists_transcendental.choose (up t) true)).1 +
+          vec exists_transcendental.choose j := by
+  refine ⟨fun z ↦ (displacement irr le hf z (d := 1) abs_one).imp fun _ h ↦ h.1,
+    fun ε hε hε' ↦ ?_⟩
+  obtain ⟨Z, hZ⟩ := exists_good le (continuous_proj.comp hf) hε
+  obtain ⟨a, b, hab, h1⟩ := exists_interval irr Z
+  refine ⟨a, b, hab, fun t ht ↦ ?_⟩
+  obtain ⟨d, hd, h3⟩ := h1 t ht
+  obtain ⟨j, h4, h5⟩ := displacement irr le hf (up t) hd
+  exact ⟨j, h5 ε hε hε' Z hZ h3, h4⟩
+
+/-- A continuous map acts on the leaves by an affine function, whose slope is not negative if the
+image of the upper side of the origin is an upper side. -/
+theorem affine_action {f : TranscendentalSplitTorus → TranscendentalSplitTorus}
+    (hf : Continuous f) : ∃ l c : ℝ,
+      (∀ t, ∃ r, (f (pt exists_transcendental.choose (up t) true)).1 =
+        up (l * t + c) + vec exists_transcendental.choose r) ∧
+      ((f (pt exists_transcendental.choose (up 0) true)).2 = true → 0 ≤ l) :=
+  affine irr le hf
+
 /-- The space is not metrizable. -/
 theorem not_metrizable : ¬MetrizableSpace TranscendentalSplitTorus := not_metrizableSpace le
 

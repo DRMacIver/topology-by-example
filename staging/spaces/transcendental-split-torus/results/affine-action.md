@@ -2,7 +2,7 @@
 name: Continuous maps act on the leaves by affine maps
 order: 3
 status: lean
-lean: TopologyByExample.SplitTorus.affine
+lean: TopologyByExample.TranscendentalSplitTorus.affine_action
 ---
 ## Statement
 

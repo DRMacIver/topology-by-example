@@ -19,7 +19,7 @@ forms:
 ---
 ## Definition
 
-Take the unit square $[0, 1]^2$ and attach pairwise disjoint, shrinking rigid dendrite subtrees (extracted from the [rigid dendrite](../rigid-dendrite/index.md)) at a countable dense sequence of points of $[0, 1]^2$, as a closed subspace of $[0, 1]^2 \times [0, 1]^{\mathbb{N}}$.
+Take the unit square $[0, 1]^2$ and attach pairwise disjoint, shrinking rigid dendrite subtrees (extracted from the [rigid dendrite](../rigid-dendrite/index.md)) at a countable dense sequence of points of $[0, 1]^2$, as a closed subspace of $[0, 1]^2 \times [0, 1]^{\mathbb{N}}$. The points of this sequence have coordinates strictly between $0$ and $1$.
 
 ## Description
 

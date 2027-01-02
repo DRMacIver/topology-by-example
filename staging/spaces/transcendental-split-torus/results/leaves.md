@@ -2,7 +2,7 @@
 name: Continuous maps carry leaves to leaves
 order: 1
 status: lean
-lean: TopologyByExample.SplitTorus.exists_leaf_map
+lean: TopologyByExample.TranscendentalSplitTorus.leaves
 ---
 ## Statement
 

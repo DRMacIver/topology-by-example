@@ -30,5 +30,5 @@ The space is the [Stone–Čech compactification](../../glossary/stone-cech-comp
 
 ## Description
 
-The network $X$ is a connected separable metrizable space with exactly [two homeomorphisms](results/network.md). One of them exchanges the vertices $1$ and $s$, and both fix $o$. The space $\beta X$ is compact,
+The network $X$ is a connected separable metrizable space with exactly [two homeomorphisms](results/network.md). One of them exchanges the vertices $1$ and $s$, and both fix $o$. The space $\beta X$ is [compact](compact.md),
 [connected](connected.md) and [not metrizable](metrizable.md). Its homeomorphisms are the extensions of those of $X$. So its homeomorphism group has [order two](finite-homeomorphism-group.md), and [every homeomorphism has a fixed point](homeomorphism-fixed-point-property.md).

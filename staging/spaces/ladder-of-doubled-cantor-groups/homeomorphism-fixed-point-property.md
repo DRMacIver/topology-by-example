@@ -3,9 +3,9 @@ value: true
 status: lean
 lean: TopologyByExample.RigidLadder.fixedPoint
 ---
-For a countable limit ordinal $\delta$ let $L_\delta$ be the set of all points of $Z$ with index less than $\delta$.
+For a countable limit ordinal $\delta$ let $L_\delta$ be the set of all points of $Z$ with index less than $\delta$. This set is open, because $E_{\varepsilon,0}\subseteq L_\delta$ for every limit ordinal $\varepsilon<\delta$, with the sets $E_{\varepsilon,m}$ in the theorem on the [topology](results/topology.md).
 
-*The closure of $L_\delta$ is $L_\delta\cup\{z_\delta\}$.* We use the sets $E_{\delta,m}$ in the theorem on the [topology](results/topology.md). Every set $E_{\delta,m}$ meets $L_\delta$, so $z_\delta$ belongs to the closure. If $\alpha\ge\delta$, then $S_\alpha$ is open and does not meet $L_\delta$. Let $\varepsilon>\delta$ be a countable limit ordinal. Then there is an $m$ with $a_\varepsilon(n)>\delta$ for all $n\ge m$, and $E_{\varepsilon,m}$ does not
+*The closure of $L_\delta$ is $L_\delta\cup\{z_\delta\}$.* Every set $E_{\delta,m}$ meets $L_\delta$, so $z_\delta$ belongs to the closure. If $\alpha\ge\delta$, then $S_\alpha$ is open and does not meet $L_\delta$. Let $\varepsilon>\delta$ be a countable limit ordinal. Then there is an $m$ with $a_\varepsilon(n)>\delta$ for all $n\ge m$, and $E_{\varepsilon,m}$ does not
 meet $L_\delta$.
 
 Let $h$ be a homeomorphism of $Z$.

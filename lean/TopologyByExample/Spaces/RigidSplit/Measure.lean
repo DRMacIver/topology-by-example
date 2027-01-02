@@ -6,10 +6,10 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.Basic.ENNReal.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
 public import Mathlib.Topology.Clopen
 public import TopologyByExample.Spaces.RigidSplit.Basic
 import Mathlib.Data.ZMod.Basic
-import Mathlib.MeasureTheory.Measure.Haar.Basic
 import Mathlib.MeasureTheory.Measure.Regular
 
 /-!
@@ -367,5 +367,18 @@ public theorem image_eq (hC : IsClopen C) (hu : ContinuousOn u C) (hi : InjOn u 
   exact (size_pos hV.isOpen ⟨p, hpV⟩).not_ge h4
 
 end Injection
+
+/-- The size of a set is the value of the invariant probability measure at its projection. It is
+positive for nonempty open sets and additive for a clopen set and a disjoint set. A continuous
+injection of a clopen set does not decrease its size, and it is surjective if it maps the clopen
+set into itself. -/
+public theorem measure_projection :
+    (∃ μ : Measure Seq, μ.IsAddHaarMeasure ∧ μ univ = 1 ∧ ∀ E, size E = μ (proj '' E)) ∧
+    (∀ E : Set Split, IsOpen E → E.Nonempty → 0 < size E) ∧
+    (∀ D E : Set Split, IsClopen D → Disjoint D E → size (D ∪ E) = size D + size E) ∧
+    ∀ (C : Set Split) (u : Split → Split), IsClopen C → ContinuousOn u C → InjOn u C →
+      size C ≤ size (u '' C) ∧ (u '' C ⊆ C → u '' C = C) :=
+  ⟨⟨mu, inferInstance, Measure.addHaarMeasure_self, fun _ ↦ rfl⟩, fun _ ↦ size_pos,
+    fun _ _ ↦ size_union, fun _ _ hC hu hi ↦ ⟨size_le_image hC hu hi, image_eq hC hu hi⟩⟩
 
 end TopologyByExample.RigidSplit

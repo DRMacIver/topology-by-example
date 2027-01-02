@@ -2,7 +2,7 @@
 name: Sequences of open and closed sets that converge to a point
 order: 2
 status: lean
-lean: TopologyByExample.RigidSplit.exists_fan
+lean: TopologyByExample.RigidSplit.convergent_sets
 ---
 ## Statement
 

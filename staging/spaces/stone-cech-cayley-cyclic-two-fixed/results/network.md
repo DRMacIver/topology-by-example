@@ -2,7 +2,7 @@
 name: The network and its homeomorphisms
 order: 1
 status: lean
-lean: TopologyByExample.Cayley.shift_bijective
+lean: TopologyByExample.CayleyStoneCech.network
 ---
 ## Statement
 
@@ -12,7 +12,7 @@ exchanges the vertices $1$ and $s$ and fixes the vertex $o$.
 ## Proof
 
 *The topology.* The vertices are the points with $w=0$, and the first map distinguishes them. Off the vertices $w>0$, so the second map determines the edge. Then $q(x)$ is the quotient of the third value and $w$. So the three maps are jointly injective. They have values in metric spaces,
-and $X$ is metrizable. Each edge is a continuous image of $K$, since only finitely many entries vary on it. By compactness it is an embedded copy of $K$. So $X$ is separable. The edges are connected, and the edges with source $1$ have targets $s$ and $o$. Hence $X$ is connected. By
+and $X$ is metrizable. Each edge is a continuous image of $K$, since only finitely many entries vary on it. By compactness it is an embedded copy of the separable space $K$. There are only countably many edges, so $X$ is separable. The edges are connected, and the edges with source $1$ have targets $s$ and $o$. Hence $X$ is connected. By
 connectedness each edge has a point with $w=\frac12$. The images of these points in the uniform cube have pairwise distance $\frac12$. There are infinitely many edges, so $X$ is not compact.
 
 *Open edges.* An *open edge* is an edge without its two vertices. It is open in $X$, because it consists of the points where the corresponding entry of the second map is positive. It is also connected. Indeed, the roots of the trees of $K$ lie in the part of the base square with positive first

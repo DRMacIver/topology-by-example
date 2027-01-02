@@ -16,5 +16,5 @@ Let $K$ be the [Stone–Čech compactification of a sum of rigid dendrites](../s
 
 ## Description
 
-The space is compact and Hausdorff, but not metrizable. Since $K$ is rigid, all homeomorphisms [commute](../../theorems/sum-rigid-abelian.md) and are [involutions](../../theorems/sum-rigid-involutions.md). Exchanging the copies above an arbitrary set of indices gives
+The space is a sum of two [compact](../stone-cech-rigid-dendrite-sum/compact.md) [Hausdorff](../stone-cech-rigid-dendrite-sum/t2.md) spaces, so it is compact and Hausdorff. It is not metrizable, because its subspace $K$ is [not metrizable](../stone-cech-rigid-dendrite-sum/metrizable.md). Since $K$ is [rigid](../stone-cech-rigid-dendrite-sum/rigid.md), all homeomorphisms [commute](../../theorems/sum-rigid-abelian.md) and are [involutions](../../theorems/sum-rigid-involutions.md). Exchanging the copies above an arbitrary set of indices gives
 [uncountably many homeomorphisms](countable-homeomorphism-group.md). The space is [not countable dense homogeneous](countable-dense-homogeneous.md).

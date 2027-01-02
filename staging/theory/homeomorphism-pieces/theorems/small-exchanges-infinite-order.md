@@ -16,7 +16,7 @@ are open and closed and form a neighbourhood base at $p$. Then there is a homeom
 
 ## Proof
 
-*Claim: let $W\subseteq X$ be open and let $x_0,\dots,x_n\in W$ be different points. There is a homeomorphism $g$ that fixes all points outside $W$ with $g(x_i)=x_{i+1}$ for $i<n$.* For $i<n$ let $t_i$ be an exchange of $x_i$ and $x_{i+1}$ that fixes all points outside $W$ and all $x_j$ with $j\ne i,i+1$. Let $g$ be the composition in which $t_{n-1}$ is applied first, then $t_{n-2}$, and so on up to $t_0$.
+*Claim: let $W\subseteq X$ be open and let $x_0,\dots,x_n\in W$ be different points. There is a homeomorphism $g$ that fixes all points outside $W$ with $g(x_i)=x_{i+1}$ for $i<n$.* For $i<n$ let $t_i$ be an exchange of $x_i$ and $x_{i+1}$ that fixes all points outside $W$ and all $x_j$ with $j\ne i,i+1$. It exists by the definition of small exchanges, applied with both neighbourhoods equal to $W\setminus\{x_j:j\neq i,i+1\}$. This set is open because $X$ is T₁. Let $g$ be the composition in which $t_{n-1}$ is applied first, then $t_{n-2}$, and so on up to $t_0$.
 The maps $t_j$ with $j>i$ fix $x_i$, then $t_i$ maps it to $x_{i+1}$, and the maps $t_j$ with $j<i$ fix $x_{i+1}$. So $g(x_i)=x_{i+1}$.
 
 For every $n$ choose different points $x_{n,0},\dots,x_{n,n}\in A_n$, and a homeomorphism $g_n$ that fixes all points outside $A_n$ with $g_n(x_{n,i})=x_{n,i+1}$ for $i<n$. Let $h$ agree with $g_n$ on $A_n$ for all $n$, and let $h$ fix all other points. Then $h$ is a bijection. It is continuous at the points of the open sets $A_n$ and at the points

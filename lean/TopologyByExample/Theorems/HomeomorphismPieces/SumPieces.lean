@@ -16,6 +16,8 @@ of their topological sum is a sum of homeomorphisms of the pieces.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.
+The theorem that collects the statements at the end was added by Claude (Anthropic's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -90,5 +92,35 @@ def sumMap (r : ∀ i, A i ≃ₜ A i) : (Σ i, A i) ≃ₜ Σ i, A i where
 
 @[simp] theorem sumMap_apply (r : ∀ i, A i ≃ₜ A i) (i : ι) (x : A i) :
     sumMap r ⟨i, x⟩ = ⟨i, r i x⟩ := rfl
+
+/-- A homeomorphism that is given by homeomorphisms of the pieces maps every piece onto itself. -/
+theorem image_range {f : (Σ i, A i) ≃ₜ Σ i, A i} {r : ∀ i, A i ≃ₜ A i}
+    (h : ∀ i x, f ⟨i, x⟩ = ⟨i, r i x⟩) (i : ι) :
+    f '' Set.range (Sigma.mk i) = Set.range (Sigma.mk i) := by
+  rw [← Set.range_comp, show f ∘ Sigma.mk i = Sigma.mk i ∘ r i from funext (h i),
+    (r i).surjective.range_comp]
+
+/-- If every homeomorphism of a sum maps every piece onto itself, then every homeomorphism is given
+by homeomorphisms of the pieces. -/
+theorem exists_restrict_of_image
+    (h : ∀ (f : (Σ i, A i) ≃ₜ Σ i, A i) i, f '' Set.range (Sigma.mk i) = Set.range (Sigma.mk i))
+    (f : (Σ i, A i) ≃ₜ Σ i, A i) : ∃ r : ∀ i, A i ≃ₜ A i, ∀ i x, f ⟨i, x⟩ = ⟨i, r i x⟩ := by
+  have key (g : (Σ i, A i) ≃ₜ Σ i, A i) (i : ι) (x : A i) : (g ⟨i, x⟩).1 = i := by
+    obtain ⟨y, hy⟩ := (h g i).subset (Set.mem_image_of_mem g (Set.mem_range_self x))
+    rw [← hy]
+  choose r hr using fun i ↦ exists_piece f (key f i) (key f.symm i)
+  exact ⟨r, hr⟩
+
+/-- The homeomorphisms of a sum of connected pairwise nonhomeomorphic spaces map every piece onto
+itself, and they are exactly the unions of homeomorphisms of the pieces. -/
+theorem homeomorphisms_sum [∀ i, ConnectedSpace (A i)]
+    (hA : ∀ i j, Nonempty (A i ≃ₜ A j) → i = j) :
+    (∀ f : (Σ i, A i) ≃ₜ Σ i, A i,
+      (∀ i, f '' Set.range (Sigma.mk i) = Set.range (Sigma.mk i)) ∧
+        ∃ r : ∀ i, A i ≃ₜ A i, ∀ i x, f ⟨i, x⟩ = ⟨i, r i x⟩) ∧
+    ∀ r : ∀ i, A i ≃ₜ A i, ∃ f : (Σ i, A i) ≃ₜ Σ i, A i, ∀ i x, f ⟨i, x⟩ = ⟨i, r i x⟩ := by
+  refine ⟨fun f ↦ ?_, fun r ↦ ⟨sumMap r, sumMap_apply r⟩⟩
+  obtain ⟨r, hr⟩ := exists_restrict hA f
+  exact ⟨image_range hr, r, hr⟩
 
 end TopologyByExample.SumPieces

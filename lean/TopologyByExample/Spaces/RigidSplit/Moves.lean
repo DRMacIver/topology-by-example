@@ -6,9 +6,9 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.RigidSplit.Basic
+public import TopologyByExample.Spaces.RigidSplit.Swaps
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Topology.Separation.Regular
-import TopologyByExample.Spaces.RigidSplit.Swaps
 
 /-!
 # Moving finitely many points of a rigid split space
@@ -91,6 +91,24 @@ public theorem exists_into {Z : Set Split} (hZ : Z.Finite) {O : Set Split} (hO :
 public theorem homogeneous (x y : Split) : ∃ h : Split ≃ₜ Split, h x = y := by
   obtain ⟨h, h1, -⟩ := exists_move finite_empty (notMem_empty x) (notMem_empty y)
   exact ⟨h, h1⟩
+
+/-- Every member of the rigid subgroup acts on the space by a translation. Two different points are
+interchanged by a homeomorphism of order two for which a point that is moved lies in one of two
+given neighbourhoods and its image in the other one. Unless it is one of the two points, it is moved
+by a translation that does not belong to a given countable set. So points can be exchanged in small
+neighbourhoods, and the space is homogeneous. -/
+public theorem translations_and_exchanges :
+    (∀ g : G, ∃ T : Split ≃ₜ Split, (∀ x, T (T x) = x) ∧
+      ∀ x, proj (T x) = proj x + g ∧ ∀ a : G, (T x).val.2 a = x.val.2 (a + g)) ∧
+    (∀ p q : Split, p ≠ q → ∀ U ∈ 𝓝 p, ∀ V ∈ 𝓝 q, ∀ N : Set Seq, N.Countable →
+      ∃ h : Split ≃ₜ Split, h p = q ∧ h q = p ∧ (∀ x, h (h x) = x) ∧ ∀ x, h x = x ∨
+        ((x ∈ U ∧ h x ∈ V) ∨ (x ∈ V ∧ h x ∈ U)) ∧
+          (x = p ∨ x = q ∨ ∃ a ∉ N, proj (h x) = proj x + a)) ∧
+    FanSwap.Swappable Split ∧ ∀ x y : Split, ∃ h : Split ≃ₜ Split, h x = y :=
+  ⟨exists_translation_apply, fun _ _ hpq _ hU _ hV _ hN ↦ exists_swap_displaced hpq hU hV hN,
+    fun p q hpq U hU V hV ↦ by
+      obtain ⟨h, h1, h2, -, h3⟩ := exists_swap_displaced hpq hU hV countable_empty
+      exact ⟨h, h1, h2, fun x ↦ (h3 x).imp_right And.left⟩, homogeneous⟩
 
 /-- Every point is fixed by a homeomorphism of infinite order. -/
 public theorem exists_infiniteOrder (p : Split) :
