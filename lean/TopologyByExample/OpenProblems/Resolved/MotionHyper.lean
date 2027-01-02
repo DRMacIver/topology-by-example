@@ -7,10 +7,10 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.MotionPositive
 public import TopologyByExample.OpenProblems.Resolved.LinePositive
-import TopologyByExample.OpenProblems.Resolved.MotionCoarse
-import TopologyByExample.OpenProblems.Resolved.LineChart
-import TopologyByExample.OpenProblems.Resolved.LineColor
-import TopologyByExample.OpenProblems.Resolved.ContactRigidMarked
+import TopologyByExample.Spaces.ContactRigid.Coarse
+import TopologyByExample.Spaces.PeriodicMotion.Line.Chart
+import TopologyByExample.Spaces.PeriodicMotion.Line.Color
+import TopologyByExample.Spaces.ContactRigid.Marked
 
 /-!
 # Four connected T₁ realizations with a periodic uncountable homeomorphism group
@@ -27,11 +27,13 @@ of Evgenii Pavlov.
 -/
 
 open Set
-open TopologyByExample.OpenProblems.Resolved.ContactRigid
-open TopologyByExample.OpenProblems.Resolved.TorsionAction
+open TopologyByExample.ContactRigid
+open TopologyByExample.TorsionAction
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
 
 namespace TopologyByExample.OpenProblems.Resolved.Motion
+
+open TopologyByExample.PeriodicMotion
 
 private theorem detects {G Y : Type} [Group G] [MulAction G Y] [TopologicalSpace Y]
     {c : Y → Color} {S : Set Y} {p : Y}
@@ -80,15 +82,17 @@ public theorem op6311 : HomeomorphismProfile00001111101100001001000 := by
 
 namespace Line
 
+open TopologyByExample.PeriodicMotion.Line
+
 /-- TBE-OP-6295. The projective action with finite compact sets. -/
 public theorem op6295 : HomeomorphismProfile00001011101110001001000 := by
   have : Countable F := countable_field
-  obtain ⟨c, hp, -⟩ := patterns_exists F
-  have r := rich hp
+  obtain ⟨c, hp, -⟩ := Line.patterns_exists F
+  have r := Line.rich hp
   obtain ⟨t, ht, hn, hnc, hconn, hc, he, hm, hslh, _, _, hf⟩ :=
     hyper_rich r (separates two r) (of_two two) (pt F) ∅ (by simp) (by simp)
   obtain ⟨htwo, htor, hcnt, hcdh⟩ :=
-    action_properties (uncountable F) (faithful r) two period hc he
+    action_properties (Line.uncountable F) (Line.faithful r) two period hc he
   obtain ⟨g, hg, eq⟩ := moved_chart F
   have hpre : IsPreconnected (range (chart (I := ℕ) (K := F))) := by rw [eq]; exact hm g hg
   exact ⟨P F, t, htwo, htor, hnc, hn, ht, hcnt,
@@ -98,11 +102,11 @@ public theorem op6295 : HomeomorphismProfile00001011101110001001000 := by
 public theorem op6339 : HomeomorphismProfile00001111101110001001000 := by
   have : Countable F := countable_field
   obtain ⟨c, S, hp, conv, avoid, hs, detect⟩ := marked F
-  have r := rich hp
+  have r := Line.rich hp
   obtain ⟨t, ht, hn, hnc, hconn, hc, he, _, hslh, hk, hu, _⟩ :=
     hyper_rich r (separates two r) (of_two two) (pt F) S conv avoid
   obtain ⟨htwo, htor, hcnt, hcdh⟩ :=
-    action_properties (uncountable F) (faithful r) two period hc he
+    action_properties (Line.uncountable F) (Line.faithful r) two period hc he
   exact ⟨P F, t, htwo, htor, hnc, hn, ht, hcnt,
     detects he hk hu hs detect, hfpp he, hslh, hcdh⟩
 

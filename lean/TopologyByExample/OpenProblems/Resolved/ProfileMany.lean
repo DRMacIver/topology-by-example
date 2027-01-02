@@ -10,9 +10,9 @@ public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 import Mathlib.Tactic
 import Mathlib.Topology.Spectral.Prespectral
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.OpenProblems.Resolved.MotionExtend
+import TopologyByExample.Spaces.AlmostDisjointMotion.Extend
 import all TopologyByExample.OpenProblems.Resolved.MotionSpace
-import all TopologyByExample.OpenProblems.Resolved.MotionRigid
+import all TopologyByExample.Spaces.AlmostDisjointMotion.Rigid
 import all TopologyByExample.OpenProblems.Resolved.ProfileMotions
 import all TopologyByExample.OpenProblems.Resolved.ProfileNoncompact
 import TopologyByExample.Theorems.HomeomorphismGroupBoost
@@ -39,6 +39,8 @@ open Set Function Filter Topology TopologicalSpace
 open scoped Pointwise
 
 namespace TopologyByExample.OpenProblems.Resolved.Motion
+
+open TopologyByExample.AlmostDisjointMotion
 open Schedules
 noncomputable section
 

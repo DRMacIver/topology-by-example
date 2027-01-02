@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 public import TopologyByExample.OpenProblems.FrontierMined.MonographQuestions
-import TopologyByExample.OpenProblems.Resolved.AffineProfile
-import TopologyByExample.OpenProblems.Resolved.ContactRigid
+import TopologyByExample.Spaces.ContactRigid.Groups.AffineProfile
+import TopologyByExample.Spaces.ContactRigid.Action
 
 /-!
 # The rational affine group acting on a countable connected Hausdorff space
@@ -25,6 +25,8 @@ open TopologyByExample.OpenProblems.HomeomorphismProfiles
 open TopologyByExample.OpenProblems.FrontierMined
 
 namespace TopologyByExample.OpenProblems.Resolved.AffineProfile
+
+open TopologyByExample.AffineProfile
 
 private theorem witness :
     ∃ (X : Type) (_ : TopologicalSpace X),

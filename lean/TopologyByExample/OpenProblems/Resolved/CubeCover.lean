@@ -12,7 +12,7 @@ import Mathlib.Topology.Algebra.Group.Basic
 import TopologyByExample.Theorems.BoxNormality.Irrationals
 import TopologyByExample.Theorems.LuzinSets
 import TopologyByExample.OpenProblems.Resolved.CubeFaces
-import TopologyByExample.OpenProblems.Resolved.CubeRecursion
+import TopologyByExample.Theorems.CubeRecursion
 
 /-!
 # Covers of Tychonoff cubes by topological groups

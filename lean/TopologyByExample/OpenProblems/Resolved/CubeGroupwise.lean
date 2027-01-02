@@ -10,7 +10,7 @@ import Mathlib.Tactic
 import TopologyByExample.OpenProblems.Resolved.CubeCoordinates
 import TopologyByExample.OpenProblems.Resolved.CubeFaces
 import TopologyByExample.OpenProblems.Resolved.GrpCubePattern
-import TopologyByExample.OpenProblems.Resolved.CubeRecursion
+import TopologyByExample.Theorems.CubeRecursion
 import TopologyByExample.OpenProblems.Resolved.CubeWall
 
 /-!
@@ -45,6 +45,8 @@ Deklan Webster.
 open Set Topology Function Cardinal unitInterval
 
 namespace TopologyByExample.OpenProblems.Resolved.CubeFaces
+
+open TopologyByExample.CubeFaces
 
 open CubeMatch CubeUnknot QagtPartQ3
 

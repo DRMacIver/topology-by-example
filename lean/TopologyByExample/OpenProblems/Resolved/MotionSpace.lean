@@ -9,8 +9,8 @@ public import TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstruct
 public import TopologyByExample.OpenProblems.FrontierMined.MonographQuestions
 import Mathlib.Tactic
 import Mathlib.Topology.NoetherianSpace
-import TopologyByExample.OpenProblems.Resolved.MotionExtend
-import TopologyByExample.OpenProblems.Resolved.MotionRigid
+import TopologyByExample.Spaces.AlmostDisjointMotion.Extend
+import TopologyByExample.Spaces.AlmostDisjointMotion.Rigid
 
 /-!
 # A countable space whose homeomorphism group is infinite and locally finite
@@ -35,6 +35,8 @@ open Set Function Topology TopologicalSpace
 open scoped Pointwise
 
 namespace TopologyByExample.OpenProblems.Resolved.Motion
+
+open TopologyByExample.AlmostDisjointMotion
 
 /-- The homeomorphism group of a space all of whose subsets are compact is a topological group. -/
 theorem compactOpenHomeoGroup {X : Type*} [TopologicalSpace X] (hX : ∀ K : Set X, IsCompact K) :
@@ -154,7 +156,7 @@ def motion (h𝒟 : System Φ 𝒟) (ht : t = smallTopology 𝒟) (g : G) : X �
     subst ht
     intro x hx
     obtain ⟨C, h1, h2, h3⟩ := hU _ hx
-    refine ⟨g⁻¹ • C, h1.smul h𝒟 g⁻¹, fun h ↦ h2 ?_, fun y hy ↦ h3 fun h ↦ hy ?_⟩
+    refine ⟨g⁻¹ • C, Small.smul h𝒟 h1 g⁻¹, fun h ↦ h2 ?_, fun y hy ↦ h3 fun h ↦ hy ?_⟩
     · rwa [mem_smul_set_iff_inv_smul_mem, inv_inv] at h
     · rwa [mem_smul_set_iff_inv_smul_mem, inv_inv]
   continuous_invFun := by
@@ -162,7 +164,7 @@ def motion (h𝒟 : System Φ 𝒟) (ht : t = smallTopology 𝒟) (g : G) : X �
     subst ht
     intro x hx
     obtain ⟨C, h1, h2, h3⟩ := hU _ hx
-    exact ⟨g • C, h1.smul h𝒟 g, fun h ↦ h2 (mem_smul_set_iff_inv_smul_mem.1 h),
+    exact ⟨g • C, Small.smul h𝒟 h1 g, fun h ↦ h2 (mem_smul_set_iff_inv_smul_mem.1 h),
       fun y hy ↦ h3 fun h ↦ hy (mem_smul_set_iff_inv_smul_mem.2 h)⟩
 
 theorem subset_of_infinite (h𝒟 : System Φ 𝒟) (ht : t = smallTopology 𝒟) {A D : Set X}

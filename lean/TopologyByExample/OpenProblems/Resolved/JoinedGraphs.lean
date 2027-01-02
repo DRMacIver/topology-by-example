@@ -6,8 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions
-import TopologyByExample.OpenProblems.Resolved.PrimePieces
-import TopologyByExample.OpenProblems.Resolved.CutPoint
+import TopologyByExample.Spaces.SharpGraphs.PrimePieces
+import TopologyByExample.Theorems.HomeomorphismPieces.CutPoint
 
 /-!
 # Two uniquely homogeneous graphs joined at infinity

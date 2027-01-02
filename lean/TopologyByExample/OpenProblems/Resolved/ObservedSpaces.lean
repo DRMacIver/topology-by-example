@@ -6,10 +6,10 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import TopologyByExample.OpenProblems.Resolved.ObservedPairs
-import TopologyByExample.OpenProblems.Resolved.ObservedColor
-import TopologyByExample.OpenProblems.Resolved.ObservedViews
-import TopologyByExample.OpenProblems.Resolved.ObservedProfile
+import TopologyByExample.Spaces.PeriodicMotion.Wide.ObservedPairs
+import TopologyByExample.Spaces.PeriodicMotion.Wide.ObservedColor
+import TopologyByExample.Spaces.PeriodicMotion.Wide.ObservedViews
+import TopologyByExample.Spaces.PeriodicMotion.Wide.ObservedProfile
 
 /-!
 # Nonseparable periodic spaces with discrete compact-open group
@@ -24,10 +24,12 @@ of Evgenii Pavlov.
 -/
 
 open Set Filter Topology
-open TopologyByExample.OpenProblems.Resolved.TorsionAction
+open TopologyByExample.TorsionAction
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
 
 namespace TopologyByExample.OpenProblems.Resolved.Motion.Wide
+
+open TopologyByExample.PeriodicMotion TopologyByExample.PeriodicMotion.Wide
 
 variable {K : Type} [Field K]
 

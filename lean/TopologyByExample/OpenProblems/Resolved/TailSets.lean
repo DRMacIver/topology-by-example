@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions
-import TopologyByExample.OpenProblems.Resolved.DenseOpenTopology
+import TopologyByExample.Spaces.DenseOpenTopology.Topology
 import TopologyByExample.Theorems.Category
 import Mathlib.Topology.MetricSpace.Polish
 

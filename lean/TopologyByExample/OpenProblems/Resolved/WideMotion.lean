@@ -7,9 +7,9 @@ module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 import TopologyByExample.OpenProblems.Resolved.MotionNegative
-import TopologyByExample.OpenProblems.Resolved.LineChart
-import TopologyByExample.OpenProblems.Resolved.WideFixed
-import TopologyByExample.OpenProblems.Resolved.WideProfile
+import TopologyByExample.Spaces.PeriodicMotion.Line.Chart
+import TopologyByExample.Spaces.PeriodicMotion.Wide.WideFixed
+import TopologyByExample.Spaces.PeriodicMotion.Wide.WideProfile
 import Mathlib.Data.Finsupp.Fintype
 import Mathlib.Topology.Separation.CompletelyRegular
 
@@ -26,12 +26,14 @@ of Evgenii Pavlov.
 -/
 
 open Set Filter
-open TopologyByExample.OpenProblems.Resolved.TorsionAction
+open TopologyByExample.TorsionAction
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
 
 noncomputable section
 
 namespace TopologyByExample.OpenProblems.Resolved.Motion.Wide
+
+open TopologyByExample.PeriodicMotion TopologyByExample.PeriodicMotion.Wide
 
 private abbrev A := V I F
 private abbrev B := Line.POn I F

@@ -6,13 +6,13 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions
-public import TopologyByExample.OpenProblems.Resolved.OnePointHomeomorphisms
-public import TopologyByExample.OpenProblems.Resolved.ZeroModels
-public import TopologyByExample.OpenProblems.Resolved.RowCompactOpen
-public import TopologyByExample.OpenProblems.Resolved.TrivialField
-public import TopologyByExample.OpenProblems.Resolved.SharpConnected
-public import TopologyByExample.OpenProblems.Resolved.SharpCompactOpen
-import all TopologyByExample.OpenProblems.Resolved.SharpCompactOpen
+public import TopologyByExample.Theorems.HomeomorphismPieces.OnePointHomeomorphisms
+public import TopologyByExample.Spaces.SharpGraphs.ZeroModels
+public import TopologyByExample.Spaces.SharpGraphs.RowCompactOpen
+public import TopologyByExample.Spaces.SharpGraphs.TrivialField
+public import TopologyByExample.Spaces.SharpGraphs.SharpConnected
+public import TopologyByExample.Spaces.SharpGraphs.SharpCompactOpen
+import all TopologyByExample.Spaces.SharpGraphs.SharpCompactOpen
 
 /-!
 # One-point compactifications of uniquely homogeneous graphs

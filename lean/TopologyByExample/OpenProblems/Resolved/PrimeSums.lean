@@ -6,9 +6,9 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions
-import TopologyByExample.OpenProblems.Resolved.PrimePieces
-import TopologyByExample.OpenProblems.Resolved.SumOrbits
-import TopologyByExample.OpenProblems.Resolved.SharpAlgebra
+import TopologyByExample.Spaces.SharpGraphs.PrimePieces
+import TopologyByExample.Theorems.HomeomorphismPieces.SumOrbits
+import TopologyByExample.Spaces.SharpGraphs.SharpAlgebra
 
 /-!
 # The sum of uniquely homogeneous graphs over all prime exponents

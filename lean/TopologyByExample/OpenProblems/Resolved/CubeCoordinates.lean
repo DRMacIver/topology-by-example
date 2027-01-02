@@ -7,7 +7,7 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Aleph
 import Mathlib.SetTheory.Cardinal.Arithmetic
-import TopologyByExample.OpenProblems.Resolved.CubeRecursion
+import TopologyByExample.Theorems.CubeRecursion
 
 /-!
 # Splitting an uncountable set into sequences
@@ -23,6 +23,8 @@ Deklan Webster.
 open Set Cardinal Function
 
 namespace TopologyByExample.OpenProblems.Resolved.CubeFaces
+
+open TopologyByExample.CubeFaces
 
 /-- The set is split into sequences such that every tail of each sequence contains a set with the
 given property. -/

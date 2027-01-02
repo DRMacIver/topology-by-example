@@ -6,9 +6,9 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import TopologyByExample.OpenProblems.Resolved.ZeroModels
-import TopologyByExample.OpenProblems.Resolved.RowCompactOpen
-import TopologyByExample.OpenProblems.Resolved.TrivialField
+import TopologyByExample.Spaces.SharpGraphs.ZeroModels
+import TopologyByExample.Spaces.SharpGraphs.RowCompactOpen
+import TopologyByExample.Spaces.SharpGraphs.TrivialField
 
 /-!
 # Uniquely homogeneous graphs over a discontinuous quadratic function

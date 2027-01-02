@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions
 import TopologyByExample.OpenProblems.Resolved.RigidHomeo
-import TopologyByExample.OpenProblems.Resolved.RigidLadder
-import TopologyByExample.OpenProblems.Resolved.RigidMeasure
+import TopologyByExample.Spaces.RigidSplit.Ladder
+import TopologyByExample.Spaces.RigidSplit.Measure
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
 /-!
@@ -35,6 +35,8 @@ open Set Function Filter Topology TopologyByExample.OmegaOne
 open scoped ENNReal
 
 namespace TopologyByExample.OpenProblems.Resolved.RigidLadder
+
+open TopologyByExample.RigidLadder
 
 open RigidSplit
 

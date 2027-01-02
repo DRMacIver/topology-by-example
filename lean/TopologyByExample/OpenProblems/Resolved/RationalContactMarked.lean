@@ -6,8 +6,8 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import TopologyByExample.OpenProblems.Resolved.AffineProfile
-import TopologyByExample.OpenProblems.Resolved.ContactRigidMarked
+import TopologyByExample.Spaces.ContactRigid.Groups.AffineProfile
+import TopologyByExample.Spaces.ContactRigid.Marked
 
 /-!
 # The rational affine action with continuous group operations
@@ -22,6 +22,8 @@ of Evgenii Pavlov.
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
 
 namespace TopologyByExample.OpenProblems.Resolved.AffineProfile
+
+open TopologyByExample.AffineProfile
 
 /-- TBE-OP-6401. Connected and doubly transitive with continuous group operations. -/
 public theorem op6401 : HomeomorphismProfile00100111101100001101000 := by

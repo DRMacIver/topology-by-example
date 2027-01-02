@@ -6,8 +6,8 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.Resolved.LinePositive
-import TopologyByExample.OpenProblems.Resolved.LineChart
-import TopologyByExample.OpenProblems.Resolved.LineColor
+import TopologyByExample.Spaces.PeriodicMotion.Line.Chart
+import TopologyByExample.Spaces.PeriodicMotion.Line.Color
 
 /-!
 # A projective realization with discontinuous compact-open operations
@@ -19,21 +19,23 @@ of Evgenii Pavlov.
 -/
 
 open Set
-open TopologyByExample.OpenProblems.Resolved.ContactRigid
-open TopologyByExample.OpenProblems.Resolved.TorsionAction
+open TopologyByExample.ContactRigid
+open TopologyByExample.TorsionAction
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
 
 namespace TopologyByExample.OpenProblems.Resolved.Motion.Line
 
+open TopologyByExample.PeriodicMotion TopologyByExample.PeriodicMotion.Line
+
 /-- TBE-OP-6298. The projective realization with no compact-open group. -/
 public theorem op6298 : HomeomorphismProfile00001011101110001101000 := by
   have : Countable F := countable_field
-  obtain ⟨c, hp, -⟩ := patterns_exists F
-  have r := rich hp
+  obtain ⟨c, hp, -⟩ := Line.patterns_exists F
+  have r := Line.rich hp
   obtain ⟨t, ht, hconn, hc, he, hm, _, _, _, hf⟩ :=
     decorated_rich r (separates two r) (of_two two) (pt F) ∅ (by simp) (by simp)
   obtain ⟨htwo, htor, hnc, hnm, hcnt, hslh, hcdh, _⟩ :=
-    properties (uncountable F) (faithful r) two hm period hc he
+    properties (Line.uncountable F) (Line.faithful r) two hm period hc he
   exact ⟨P F, t, htwo, htor, hnc, ht, hconn, hnm, hcnt,
     bad hc (hf rfl) hm, hfpp he, hslh, hcdh⟩
 

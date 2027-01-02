@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions
-import TopologyByExample.OpenProblems.Resolved.IntervalPoset
+import TopologyByExample.Spaces.IntervalPoset.Basic
 import Mathlib.Topology.Order.UpperLowerSetTopology
 
 /-!

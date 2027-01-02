@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions
 import TopologyByExample.Spaces.LeafBundle018
-import TopologyByExample.OpenProblems.Resolved.CoherentNodes
-import TopologyByExample.OpenProblems.Resolved.OrderCuts
+import TopologyByExample.Spaces.CoherentLine.Nodes
+import TopologyByExample.Spaces.CoherentLine.Cuts
 
 /-!
 # A homogeneous ordered continuum without reversals
@@ -42,6 +42,8 @@ Deklan Webster.
 open Set Topology TopologyByExample.OmegaOne
 
 namespace TopologyByExample.OpenProblems.Resolved.CoherentLine
+
+open TopologyByExample.CoherentLine
 
 /-! ### The order of all nodes -/
 

@@ -6,8 +6,8 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import TopologyByExample.OpenProblems.Resolved.ProjectiveProfile
-import TopologyByExample.OpenProblems.Resolved.ContactRigidMarked
+import TopologyByExample.Spaces.ContactRigid.Groups.ProjectiveProfile
+import TopologyByExample.Spaces.ContactRigid.Marked
 
 /-!
 # The projective action with continuous group operations
@@ -23,6 +23,8 @@ of Evgenii Pavlov.
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
 
 namespace TopologyByExample.OpenProblems.Resolved.ProjectiveAction
+
+open TopologyByExample.ProjectiveAction
 
 /-- TBE-OP-6402. Doubly transitive with fixed points and continuous composition. -/
 public theorem op6402 : HomeomorphismProfile00100111101110001101000 := by

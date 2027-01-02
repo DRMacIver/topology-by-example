@@ -6,10 +6,10 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions
-import TopologyByExample.OpenProblems.Resolved.ZeroModels
-import TopologyByExample.OpenProblems.Resolved.RowCompactOpen
-import TopologyByExample.OpenProblems.Resolved.TrivialField
-import TopologyByExample.OpenProblems.Resolved.SharpConnected
+import TopologyByExample.Spaces.SharpGraphs.ZeroModels
+import TopologyByExample.Spaces.SharpGraphs.RowCompactOpen
+import TopologyByExample.Spaces.SharpGraphs.TrivialField
+import TopologyByExample.Spaces.SharpGraphs.SharpConnected
 
 /-!
 # Periodic metrizable spaces with prescribed homeomorphism actions

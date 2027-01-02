@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.SplitTorusAffine
+public import TopologyByExample.Spaces.SplitTorus.Affine
 public import TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions
 public import Mathlib.Algebra.AlgebraicCard
 
@@ -27,6 +27,8 @@ public noncomputable section
 open Set Topology Filter
 
 namespace TopologyByExample.OpenProblems.Resolved.SplitTorus
+
+open TopologyByExample.SplitTorus
 
 variable {α : ℝ}
 
@@ -135,7 +137,7 @@ theorem no_interchange (hα : Transcendental ℤ α) (hi : Irrational α) (hα' 
   refine hβ (mem_of_up (s := r - r') ?_)
   have h9 : 2 * β = β + (1 * β + c) - (1 * 0 + c) := by ring
   rw [h9, map_sub, map_add, hr, map_sub]
-  have h10 : up (1 * β + c) = - vec α r' := by
+  have h10 : SplitTorus.up (1 * β + c) = - vec α r' := by
     rw [eq_neg_iff_add_eq_zero, ← hr', map_zero]
   rw [h10]
   abel

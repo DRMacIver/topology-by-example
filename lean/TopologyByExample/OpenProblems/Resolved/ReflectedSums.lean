@@ -6,8 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions
-import TopologyByExample.OpenProblems.Resolved.ReflectedPieces
-import TopologyByExample.OpenProblems.Resolved.SumOrbits
+import TopologyByExample.Spaces.SharpGraphs.ReflectedPieces
+import TopologyByExample.Theorems.HomeomorphismPieces.SumOrbits
 import Mathlib.Topology.MetricSpace.Gluing
 
 /-!

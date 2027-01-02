@@ -6,9 +6,9 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.Resolved.MotionNegative
-public import TopologyByExample.OpenProblems.Resolved.MotionColor
-import TopologyByExample.OpenProblems.Resolved.MotionTests
-import TopologyByExample.OpenProblems.Resolved.ContactRigidMarked
+public import TopologyByExample.Spaces.PeriodicMotion.Color
+import TopologyByExample.Spaces.PeriodicMotion.Tests
+import TopologyByExample.Spaces.ContactRigid.Marked
 
 /-!
 # A discrete compact-open group of uncountably many periodic motions
@@ -23,11 +23,13 @@ of Evgenii Pavlov.
 -/
 
 open Set Filter Topology
-open TopologyByExample.OpenProblems.Resolved.ContactRigid
-open TopologyByExample.OpenProblems.Resolved.TorsionAction
+open TopologyByExample.ContactRigid
+open TopologyByExample.TorsionAction
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
 
 namespace TopologyByExample.OpenProblems.Resolved.Motion
+
+open TopologyByExample.PeriodicMotion
 
 variable {K : Type} [Field K]
 

@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.RankedTriples01
-import TopologyByExample.OpenProblems.Resolved.CantorMatching
+import TopologyByExample.Spaces.SharpGraphs.CantorMatching
 import TopologyByExample.OpenProblems.Resolved.LadderPoints
 import TopologyByExample.Theorems.OmegaLindelofPowers
 import TopologyByExample.Theorems.SecondCountableDispersion

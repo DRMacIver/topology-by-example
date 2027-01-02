@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 import TopologyByExample.OpenProblems.Resolved.LowerCylinder
-import TopologyByExample.OpenProblems.Resolved.IndependentChoice
+import TopologyByExample.Spaces.SharpGraphs.IndependentChoice
 import TopologyByExample.Theorems.PolishSpacesProperties
 import Mathlib.Analysis.Real.Cardinality
 import Mathlib.LinearAlgebra.Basis.VectorSpace

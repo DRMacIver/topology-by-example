@@ -6,8 +6,8 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import TopologyByExample.OpenProblems.Resolved.FusedWords
-import TopologyByExample.OpenProblems.Resolved.ContactFused
+import TopologyByExample.Spaces.ContactRigid.Groups.FusedWords
+import TopologyByExample.Spaces.ContactRigid.Fused
 
 /-!
 # Homogeneity without interchange on non-Hausdorff T₁ spaces
@@ -23,6 +23,8 @@ of Evgenii Pavlov.
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
 
 namespace TopologyByExample.OpenProblems.Resolved.FinitaryWords
+
+open TopologyByExample.FinitaryWords
 
 open ProjectiveAction ProjectiveMixed
 attribute [local instance] coord

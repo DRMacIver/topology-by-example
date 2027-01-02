@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CantorMatching
+public import TopologyByExample.Spaces.SharpGraphs.CantorMatching
 import TopologyByExample.OpenProblems.Resolved.LadderPoints
 import Mathlib.Topology.Compactness.Lindelof
 

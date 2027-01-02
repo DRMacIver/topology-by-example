@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.TameSpace
+public import TopologyByExample.Spaces.TamePieces.Space
 public import TopologyByExample.OpenProblems.FrontierMined.MonographQuestions
 public import TopologyByExample.OpenProblems.FrontierMined.RankedTriples02
 import Mathlib.RingTheory.Finiteness.Cardinality
@@ -34,6 +34,8 @@ direction of Deklan Webster.
 open Set Function Topology Filter
 
 namespace TopologyByExample.OpenProblems.Resolved.TamePieces
+
+open TopologyByExample.TamePieces
 
 /-! ### Piecewise translations -/
 

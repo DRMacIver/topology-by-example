@@ -6,8 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
-public import TopologyByExample.OpenProblems.Resolved.RigidSplit
-import TopologyByExample.OpenProblems.Resolved.RigidMeasure
+public import TopologyByExample.Spaces.RigidSplit.Basic
+import TopologyByExample.Spaces.RigidSplit.Measure
 import TopologyByExample.OpenProblems.Resolved.RigidMoves
 
 /-!
@@ -77,7 +77,7 @@ public theorem compactOpenHomeoGroup {X : Type*} [TopologicalSpace X] [LocallyCo
     rw [← h4, g.symm_apply_apply]
     exact hDU hy
 
-open FrontierMined RigidSplit
+open FrontierMined _root_.TopologyByExample.RigidSplit
 
 /-- The base point that is removed from the space. -/
 noncomputable def base : Split := pt 0 0

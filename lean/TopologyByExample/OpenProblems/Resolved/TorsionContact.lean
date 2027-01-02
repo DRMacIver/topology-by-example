@@ -6,9 +6,9 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import TopologyByExample.OpenProblems.Resolved.TorsionProfile
-import TopologyByExample.OpenProblems.Resolved.ProjectiveProfile
-import TopologyByExample.OpenProblems.Resolved.ContactRigid
+import TopologyByExample.Spaces.ContactRigid.Groups.TorsionProfile
+import TopologyByExample.Spaces.ContactRigid.Groups.ProjectiveProfile
+import TopologyByExample.Spaces.ContactRigid.Action
 
 /-!
 # Torsion examples with discontinuous composition
@@ -24,6 +24,8 @@ of Evgenii Pavlov.
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
 
 namespace TopologyByExample.OpenProblems.Resolved.TorsionAction
+
+open TopologyByExample.TorsionAction
 
 /-- TBE-OP-6356. The affine example on a countable field of positive characteristic. -/
 public theorem op6356 : HomeomorphismProfile00101011101100001101000 := by

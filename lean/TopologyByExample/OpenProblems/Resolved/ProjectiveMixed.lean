@@ -6,8 +6,8 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-public import TopologyByExample.OpenProblems.Resolved.ProjectivePairs
-import TopologyByExample.OpenProblems.Resolved.ContactRigidMarked
+public import TopologyByExample.Spaces.ContactRigid.Groups.ProjectivePairs
+import TopologyByExample.Spaces.ContactRigid.Marked
 
 /-!
 # Projective products with a discrete compact-open homeomorphism group
@@ -26,6 +26,8 @@ open TopologyByExample.OpenProblems.HomeomorphismProfiles
 open Set
 
 namespace TopologyByExample.OpenProblems.Resolved.ProjectiveMixed
+
+open TopologyByExample.ProjectiveMixed
 
 open ProjectiveAction
 attribute [local instance] coord

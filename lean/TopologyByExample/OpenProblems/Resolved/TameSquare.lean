@@ -25,6 +25,8 @@ open Set Function Topology Filter
 
 namespace TopologyByExample.OpenProblems.Resolved.TamePieces
 
+open TopologyByExample.TamePieces
+
 private abbrev Q := W × W
 
 private def row (b : W) : Set Q := {z | z.2 = b}

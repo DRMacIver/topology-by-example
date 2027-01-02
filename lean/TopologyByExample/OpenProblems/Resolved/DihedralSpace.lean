@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstructions
-import TopologyByExample.OpenProblems.Resolved.DihedralCode
+import TopologyByExample.Spaces.DihedralSpace.Code
 import Mathlib.Topology.Baire.LocallyCompactRegular
 import Mathlib.Topology.Baire.Lemmas
 
@@ -34,6 +34,8 @@ open Set Filter Topology
 open scoped Pointwise
 
 namespace TopologyByExample.OpenProblems.Resolved.DihedralSpace
+
+open TopologyByExample.DihedralSpace
 
 /-! ### Accumulation points -/
 

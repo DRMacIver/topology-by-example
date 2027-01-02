@@ -8,7 +8,7 @@ module
 public import Mathlib.SetTheory.Cardinal.Aleph
 public import Mathlib.Topology.UnitInterval
 import Mathlib.SetTheory.Cardinal.Arithmetic
-import TopologyByExample.OpenProblems.Resolved.CubeRecursion
+import TopologyByExample.Theorems.CubeRecursion
 
 /-!
 # Finite patterns that a compact subset of a Tychonoff cube omits
@@ -32,6 +32,8 @@ Deklan Webster.
 open Set Filter Topology TopologicalSpace Cardinal unitInterval
 
 namespace TopologyByExample.OpenProblems.Resolved.CubeFaces
+
+open TopologyByExample.CubeFaces
 
 variable {τ : Type}
 

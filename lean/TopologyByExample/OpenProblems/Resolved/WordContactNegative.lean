@@ -6,7 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import TopologyByExample.OpenProblems.Resolved.FinitaryWords
+import TopologyByExample.Spaces.ContactRigid.Groups.FinitaryWords
 import TopologyByExample.OpenProblems.Resolved.ProjectiveMixedNegative
 
 /-!
@@ -22,6 +22,8 @@ of Evgenii Pavlov.
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
 
 namespace TopologyByExample.OpenProblems.Resolved.FinitaryWords
+
+open TopologyByExample.FinitaryWords
 
 /-- TBE-OP-6378. Some homeomorphism has infinite order. -/
 public theorem op6378 : HomeomorphismProfile00100010001110001101000 := by

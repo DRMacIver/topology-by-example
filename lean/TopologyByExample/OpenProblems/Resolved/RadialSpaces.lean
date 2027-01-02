@@ -6,9 +6,9 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import TopologyByExample.OpenProblems.Resolved.RadialLayout
-import TopologyByExample.OpenProblems.Resolved.RadialPeriod
-import TopologyByExample.OpenProblems.Resolved.RadialCycle
+import TopologyByExample.Spaces.RadialTopology.Layout
+import TopologyByExample.Spaces.RadialTopology.Period
+import TopologyByExample.Spaces.RadialTopology.Cycle
 
 /-!
 # Strong local homogeneity and periodic homeomorphisms
@@ -26,6 +26,8 @@ open Set
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
 
 namespace TopologyByExample.OpenProblems.Resolved.Radial
+
+open TopologyByExample.RadialTopology
 
 /-- The direct sum with all points retained, for use also as a clopen summand. -/
 public theorem unpunctured :

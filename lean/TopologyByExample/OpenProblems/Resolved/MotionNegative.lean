@@ -6,8 +6,8 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-public import TopologyByExample.OpenProblems.Resolved.MotionProfile
-import TopologyByExample.OpenProblems.Resolved.MotionColor
+public import TopologyByExample.Spaces.PeriodicMotion.Profile
+import TopologyByExample.Spaces.PeriodicMotion.Color
 import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 import Mathlib.Topology.Separation.CompletelyRegular
 import Mathlib.Topology.UniformSpace.Uniformizable
@@ -26,11 +26,13 @@ of Evgenii Pavlov.
 -/
 
 open Set
-open TopologyByExample.OpenProblems.Resolved.ContactRigid
-open TopologyByExample.OpenProblems.Resolved.TorsionAction
+open TopologyByExample.ContactRigid
+open TopologyByExample.TorsionAction
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
 
 namespace TopologyByExample.OpenProblems.Resolved.Motion
+
+open TopologyByExample.PeriodicMotion
 
 section Translations
 

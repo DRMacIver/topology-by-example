@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.RankedTriples01
-import TopologyByExample.OpenProblems.Resolved.DenseOpenTopology
+import TopologyByExample.Spaces.DenseOpenTopology.Topology
 import TopologyByExample.Theorems.PolishSpacesOperators
 import TopologyByExample.Spaces.OmegaOne
 

@@ -10,9 +10,9 @@ public import TopologyByExample.OpenProblems.FrontierMined.HomeomorphismObstruct
 public import TopologyByExample.OpenProblems.FrontierMined.MonographQuestions
 import Mathlib.Tactic
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.OpenProblems.Resolved.CubeRecursion
-import TopologyByExample.OpenProblems.Resolved.MotionExtend
-import all TopologyByExample.OpenProblems.Resolved.MotionRigid
+import TopologyByExample.Theorems.CubeRecursion
+import TopologyByExample.Spaces.AlmostDisjointMotion.Extend
+import all TopologyByExample.Spaces.AlmostDisjointMotion.Rigid
 import all TopologyByExample.OpenProblems.Resolved.MotionSpace
 
 /-!
@@ -35,6 +35,8 @@ open Set Function Filter
 open scoped Pointwise
 
 namespace TopologyByExample.OpenProblems.Resolved.Motion
+
+open TopologyByExample.AlmostDisjointMotion
 
 namespace Schedules
 

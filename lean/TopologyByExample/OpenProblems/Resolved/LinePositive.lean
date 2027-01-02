@@ -6,11 +6,11 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-public import TopologyByExample.OpenProblems.Resolved.MotionProfile
-public import TopologyByExample.OpenProblems.Resolved.LinePairs
-public import TopologyByExample.OpenProblems.Resolved.LineColor
-import TopologyByExample.OpenProblems.Resolved.LineTests
-import TopologyByExample.OpenProblems.Resolved.ContactRigidMarked
+public import TopologyByExample.Spaces.PeriodicMotion.Profile
+public import TopologyByExample.Spaces.PeriodicMotion.Line.Pairs
+public import TopologyByExample.Spaces.PeriodicMotion.Line.Color
+import TopologyByExample.Spaces.PeriodicMotion.Line.Tests
+import TopologyByExample.Spaces.ContactRigid.Marked
 
 /-!
 # A discrete compact-open group acting on projective space
@@ -25,11 +25,13 @@ of Evgenii Pavlov.
 -/
 
 open Set Filter Topology
-open TopologyByExample.OpenProblems.Resolved.ContactRigid
-open TopologyByExample.OpenProblems.Resolved.TorsionAction
+open TopologyByExample.ContactRigid
+open TopologyByExample.TorsionAction
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
 
 namespace TopologyByExample.OpenProblems.Resolved.Motion.Line
+
+open TopologyByExample.PeriodicMotion TopologyByExample.PeriodicMotion.Line
 
 variable {K : Type} [Field K]
 
@@ -48,7 +50,7 @@ public theorem marked (K : Type) [Field K] [Countable K] [Infinite K] :
       ∀ g : group K, g ≠ 1 → ∃ y ∈ S, (c (g • y)).2 = 2 := by
   classical
   obtain ⟨S, T, M, drop, stable, read, rare, safe, sees, late, init⟩ := tests K
-  obtain ⟨b, hb, h0⟩ := patterns_exists K
+  obtain ⟨b, hb, h0⟩ := Line.patterns_exists K
   let c (x : P K) : Color :=
     (copyColor b T drop x, if x ∈ M then 2 else if T x = x then (b x).2 else 0)
   have lower (x : P K) : (c x).1 = (c (T x)).1 := by
@@ -109,7 +111,7 @@ public theorem op6342 : HomeomorphismProfile00001111101110001101000 := by
   obtain ⟨t, ht, hconn, hc, he, hm, _, hk, hu, _⟩ :=
     decorated_rich r (separates two r) (of_two two) (pt F) S conv avoid
   obtain ⟨htwo, htor, hnc, hnm, hcnt, hslh, hcdh, _⟩ :=
-    properties (uncountable F) (faithful r) two hm period hc he
+    properties (Line.uncountable F) (Line.faithful r) two hm period hc he
   refine ⟨P F, t, htwo, htor, hnc, ht, hconn, hnm, hcnt, discrete_test hk hu ?_ ?_,
     hfpp he, hslh, hcdh⟩
   · intro y hy

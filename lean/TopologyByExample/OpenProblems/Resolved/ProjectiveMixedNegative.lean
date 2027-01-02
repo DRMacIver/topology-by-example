@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 public import TopologyByExample.OpenProblems.Resolved.ProjectiveMixed
-import TopologyByExample.OpenProblems.Resolved.ProjectiveProductEscape
-import TopologyByExample.OpenProblems.Resolved.ContactEscapeRigid
+import TopologyByExample.Spaces.ContactRigid.Groups.ProjectiveProductEscape
+import TopologyByExample.Spaces.ContactRigid.EscapeRigid
 
 /-!
 # Projective products with discontinuous inversion
@@ -25,6 +25,8 @@ open TopologyByExample.OpenProblems.HomeomorphismProfiles
 open Set
 
 namespace TopologyByExample.OpenProblems.Resolved.ProjectiveMixed
+
+open TopologyByExample.ProjectiveMixed
 
 open ProjectiveAction
 attribute [local instance] coord

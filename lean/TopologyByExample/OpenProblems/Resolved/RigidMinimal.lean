@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.RecentProgress3Part1
 import Mathlib.Topology.ClopenBox
 import TopologyByExample.OpenProblems.Resolved.RigidHomeo
-import TopologyByExample.OpenProblems.Resolved.RigidMeasure
+import TopologyByExample.Spaces.RigidSplit.Measure
 import TopologyByExample.OpenProblems.Resolved.RigidMoves
 
 /-!
@@ -41,7 +41,7 @@ open scoped ENNReal symmDiff
 
 namespace TopologyByExample.OpenProblems.Resolved.RigidMinimal
 
-open RigidGroup RigidSplit
+open RigidGroup _root_.TopologyByExample.RigidSplit
 
 theorem isClopen_image (g : Split ≃ₜ Split) {C : Set Split} (hC : IsClopen C) :
     IsClopen (g '' C) :=

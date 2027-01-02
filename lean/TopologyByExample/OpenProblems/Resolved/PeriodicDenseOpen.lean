@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 import all TopologyByExample.OpenProblems.Solutions.PeriodicBooleanGroup
-import TopologyByExample.OpenProblems.Resolved.DenseOpenCube
+import TopologyByExample.Spaces.DenseOpenTopology.Cube
 import TopologyByExample.Theorems.TinyBundle039
 
 /-!
