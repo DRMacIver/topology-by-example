@@ -2,8 +2,8 @@ id: TBE-J-00113
 slug: finite-homotopy-models
 title: "Finite Homotopy Models for Artinian Spaces"
 short_title: "Finite homotopy models for Artinian spaces"
-version: "1.0.0"
-date: "2026-12-22"
+version: "1.0.1"
+date: "2027-01-02"
 domain: "Non-Hausdorff Topology & Domain Theory"
 models:
   - "GPT-6"
@@ -58,7 +58,7 @@ summary: >-
   a well-partial-order and the dual of a well-partial-order.
 abstract: >-
   Let $X$ be a space in which every descending sequence of open sets stabilises.
-  For every finite $D\subseteq X$ there is a retraction $r:X\to S$ onto a finite
+  For every finite $D\subseteq X$ there is a retraction $r\colon X\to S$ onto a finite
   subspace containing $D$ such that, for the inclusion $i$, the map $ir$ is
   homotopic to the identity relative to $D$. The model has the same covering
   dimension as $X$ and can be taken to be $T_0$ whenever $D$ is $T_0$.
@@ -79,6 +79,10 @@ novelty_note: >-
   proof of the relative Artinian theorem or of the finite-retract result for
   the stated partitions.
 versions:
+  - version: "1.0.1"
+    date: "2027-01-02"
+    summary: "Aligned notation between metadata and prose, linked figures consistently, removed unused labels, and smoothed exposition across both paper and web article."
+    pdf: "releases/TBE-J-00113-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2026-12-22"
     summary: "Initial published release."

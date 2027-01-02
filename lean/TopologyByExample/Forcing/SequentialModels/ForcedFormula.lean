@@ -141,7 +141,7 @@ theorem exists_formula {Θ : Set ZFSet.{u} → ZFSet.{u} → Prop}
       (Realize T θ ρ ↔ Θ T (ρ 0)) :=
   let ⟨_, hA, hA'⟩ := h
   let ⟨θ, hθ⟩ := hA.exists_formula
-  ⟨θ, fun T hT ρ hρ ↦ (hθ T hT.trans ρ hρ).trans (hA' T hT ρ hρ)⟩
+  ⟨θ, fun T hT ρ hρ ↦ (hθ T TransitiveModel.trans ρ hρ).trans (hA' T hT ρ hρ)⟩
 
 end ModelFormula
 

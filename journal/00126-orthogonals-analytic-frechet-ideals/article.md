@@ -1,62 +1,13 @@
-Take a countable $T_1$ space with just one nonisolated point $x$.
-Consider sets of isolated points. Such a set *converges* to $x$ if
-each neighbourhood of $x$ contains all but finitely many of its points.
-Record every set missing a neighbourhood of $x$. A set converges to $x$
-precisely when it meets each recorded set finitely. If the space is Fréchet–Urysohn, the recipe works in
-reverse too. Meeting every converging set finitely recovers exactly
-the sets we recorded.
+Consider a countable $T_1$ space with a single nonisolated point $x$, and call a subset of the isolated points *convergent* to $x$ if every neighbourhood of $x$ contains all but finitely many of its elements. Recording the subsets of the isolated points that miss some neighbourhood of $x$, a set converges to $x$ precisely when it has finite intersection with every recorded set. Whenever the space is Fréchet–Urysohn, this relationship is symmetric: the sets having finite intersection with every convergent set are precisely the recorded sets (up to the point $x$ itself).
 
-This operation on families of sets is called taking the *orthogonal*.
-An ideal is Fréchet if taking its orthogonal twice gives the ideal
-back. Guevara and Uzcátegui studied a class built from the ideal of
-finite sets by countable direct sums and orthogonals. They asked
-whether every Fréchet Borel ideal with Borel orthogonal belongs to
-that class. The answer is **yes**.
+This passage from a family of subsets to those meeting every member finitely is the *orthogonal* operation, and an ideal is called Fréchet when taking the orthogonal twice restores the original ideal. Guevara and Uzcátegui studied the class of ideals generated from the ideal of finite sets by bijections, countable direct sums, and orthogonals, and asked whether every Fréchet Borel ideal with a Borel orthogonal must lie in this generated class. The main dichotomy theorem of this paper resolves that question affirmatively.
 
-### The tree outside the class
+### A tree obstruction outside the generated class
 
-Suppose the Fréchet ideal is analytic. Outside the class we can
-assign distinct points to the finite sequences of natural numbers
-with two opposite properties.
+Whenever an analytic Fréchet ideal on a countably infinite set fails to lie in the generated class, one can construct an injective labelling of the tree $\mathbb{N}^{<\omega}$ of finite sequences of natural numbers such that the image of every infinite branch belongs to the ideal while the image of every well-founded tree belongs to its orthogonal. Because recognising whether a tree is well-founded is complete coanalytic, the orthogonal must itself be complete coanalytic. Inside the generated class, by contrast, both the ideal and its orthogonal lie at level $F_{\sigma\delta}$ in the Borel hierarchy, resolving both the original classification problem and Guevara's variant for Borel selectors.
 
-* Along each infinite branch the set of labels belongs to the ideal.
-* On every well-founded tree the set of labels belongs to the
-  orthogonal.
+### Separation, diagonal unions, and convergence in countable spaces
 
-The orthogonal can therefore recognise which trees have no infinite
-branch. This makes it complete coanalytic. Inside the class, both
-sides have the much lower complexity $F_{\sigma\delta}$, a countable
-intersection of countable unions of closed sets.
+The proof splits according to whether the ideal and its orthogonal can be separated by countably many subsets up to finite errors. When countable separation holds, characteristic functions of separators induce a map into Cantor space separating the accumulation points of the two families into disjoint colours. Repeatedly decomposing monochromatic regions by direct sums either generates the entire ideal or stops at a nonempty closed subset on which both colours are dense, where the analyticity of the ideal ensures nonmeagreness of its colour and supplies the required tree embedding. When countable separation fails, an ultrafilter criterion characterising countable generation via diagonal unions yields the branching construction of the tree directly.
 
-### What separates the two cases
-
-The proof asks whether countably many subsets of the ground set
-suffice to separate every pair of opposing sets, allowing finite
-errors. If they do, use their characteristic functions as the
-coordinates of a map to Cantor space. The accumulation points of
-the two families have disjoint colours. A region with just one
-colour left can be decomposed into a direct sum. If decomposition
-stops, it leaves a closed set on which both colours are dense.
-That is where the tree grows.
-
-If countable separation fails, the proof needs a different tool.
-An ultrafilter criterion tells us when every member of the
-orthogonal is contained in some member of a countable list from
-a prescribed ideal. Failure of this covering condition supplies
-the successors of each node of the tree.
-
-### From ideals back to sequences
-
-In a countable Fréchet–Urysohn space with analytic topology,
-convergence at each point is either $F_{\sigma\delta}$ or complete
-coanalytic. The same case holds whether we test sets or ordinary
-sequences, including repeated terms. No separation axiom is needed.
-
-The covering criterion also gives a strengthening of the
-[partial transversal dichotomy](https://topologybyexample.com/properties/partial-transversal-dichotomy.html).
-Suppose that each of countably many rows converges to $x$, but
-no set converging to $x$ meets infinitely many rows in infinite
-sets. We can delete just finitely many points per row so that
-every set converging to $x$ meets only finitely many of the
-remaining rows. The deletions work simultaneously for all the
-converging sets, even when convergence is complete coanalytic.
+Applied to the neighbourhood-avoidance ideal at a point of any countable Fréchet–Urysohn space whose topology is analytic, the dichotomy shows that convergence at that point—whether measured on subsets or on sequences—is either $F_{\sigma\delta}$ or complete coanalytic, with no intermediate complexity. The same diagonal-union machinery strengthens the [partial transversal dichotomy](https://topologybyexample.com/properties/partial-transversal-dichotomy.html): whenever no convergent set meets infinitely many rows of a convergent array in infinite sets, finitely many points can be deleted from each row simultaneously so that every convergent set hits only finitely many of the trimmed rows, even when convergence is complete coanalytic.

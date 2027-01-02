@@ -22,7 +22,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 /-- One step of the `ForcesEq` recurrence evaluated using an approximation table `F`. -/
 def ForcesEqStep (poset : ForcingPoset M) (F a b p : ZFSet.{u}) : Prop :=

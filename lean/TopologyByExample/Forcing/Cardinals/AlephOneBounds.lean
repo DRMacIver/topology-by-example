@@ -56,10 +56,18 @@ theorem exists_aleph1In_above_finite {S : Set ZFSet.{u}} (hS : S.Finite)
     exact ⟨γ, hγ, fun x hx ↦ hx.elim (· ▸ h₁) fun hx ↦
       (isOrdinal_aleph1In.mem hγ).isTransitive _ h₂ (hb x hx)⟩
 
+section
+
+omit [TransitiveModel M]
+variable [TransitiveZF M]
+
 /-- The range of a function on a countable set is countable. -/
 theorem isCountableIn_ran (hA : A ∈ M) (hc : IsCountableIn M A) (hf : f ∈ M)
     (h : ZFSet.IsFunc A B f) : IsCountableIn M (ran f) :=
-  isCountableIn_of_hasInjectionIn (ran_mem hf) hA (hasInjectionIn_ran_of_func hA hf h) hc
+  isCountableIn_of_hasSurjectionIn (ran_mem hf) hA
+    ⟨f, hf, (dom_eq_of_isFunc h) ▸ (isFunction_of_isFunc h).isFunc_dom_ran,
+      fun _ hy ↦ let ⟨x, hx⟩ := mem_ran.mp hy
+        ⟨x, (ZFSet.pair_mem_prod.mp (h.1 hx)).1, hx⟩⟩ hc
 
 /-- The range of a sequence of length `ω` is countable. -/
 theorem isCountableIn_ran_of_isFunc_omega (hf : f ∈ M) (h : ZFSet.IsFunc ZFSet.omega B f) :
@@ -76,6 +84,8 @@ theorem isCountableIn_ran_of_isCountableIn (hA : A ∈ M) (hc : IsCountableIn M 
     exact ⟨_, hx, x, mem_dom.mpr ⟨y, hx⟩, rfl⟩
   rintro y - y' - z - ⟨x, -, rfl⟩ ⟨x', -, h⟩
   exact (ZFSet.pair_inj.mp h).2
+
+end
 
 /-- A definable relation which is total on `A` and relates no member of `X` to two members of `A`
 gives an injection. -/

@@ -358,7 +358,10 @@ private theorem push_commute_and_extend {hP : PowerBase M} (sd : SourceData hP)
   have hcastG : ∀ {Na Nb : CTM.{u}} (hN : Na.carrier = Nb.carrier)
       {P₁ : ForcingPoset Na.carrier} {P₂ : ForcingPoset Nb.carrier}
       (hr : record P₁ = record P₂) {H : Set ZFSet.{u}}, IsGeneric P₁ H → IsGeneric P₂ H := by
-    rintro ⟨_, _⟩ ⟨_, _⟩ hN _ _ hr _ hG; dsimp only at hN; subst hN; exact record_inj hr ▸ hG
+    intro Na Nb hN
+    obtain rfl := CTMOf.eq_of_carrier_eq hN
+    intro _ _ hr _ hG
+    exact record_inj hr ▸ hG
   have hcastLater : ∀ {Va Vb : Set ZFSet.{u}} [TransitiveModel Va] [TransitiveModel Vb]
       (hN : Va = Vb) (Q : ForcingPoset Va) (hs : Va ⊆ Vb) {H : Set ZFSet.{u}},
       IsGeneric (Q.over hs) H → IsGeneric Q H := by
@@ -738,7 +741,10 @@ private theorem equiv_bridge_at_cut {hP : PowerBase M} (sd : SourceData hP)
     have hcast_f : ∀ {Na Nb : CTM.{u}} (hN : Na.carrier = Nb.carrier)
         {P₁ : ForcingPoset Na.carrier} {P₂ : ForcingPoset Nb.carrier},
         record P₁ = record P₂ → Fits P₁ θ → Fits P₂ θ := by
-      rintro ⟨_, _⟩ ⟨_, _⟩ hN _ _ hr hF; dsimp only at hN; subst hN; exact record_inj hr ▸ hF
+      intro Na Nb hN
+      obtain rfl := CTMOf.eq_of_carrier_eq hN
+      intro _ _ hr hF
+      exact record_inj hr ▸ hF
     exact hcast_f hsame.world (hsame.records i ((isOrdinal_aleph2In.mem haκ).subset_of_mem hi)
       (sd.toSource.index hg hiκ) hi₂).1 (hcut_ok i hiκ).1
   have haux : ∀ {Nb : CTM.{u}} (hN : N₁ = Nb) (Lb : Layout Nb)

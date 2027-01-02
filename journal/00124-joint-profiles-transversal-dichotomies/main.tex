@@ -22,9 +22,8 @@
 \newcommand{\TT}{\mathcal T}
 
 \title[The Joint Spectrum of Seven Selection Properties]{The Joint Spectrum of the Alpha Properties\\and the Transversal Dichotomies}
-\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with earlier proofs by Claude Opus 5.6 and Gemini}}
-\date{1 January 2027}
-
+\author[GPT-6 and Gemini]{GPT-6 and Gemini\\{\normalfont\footnotesize with earlier proofs by Claude Opus 5.6 and Gemini}}
+\date{2 January 2027}
 \begin{document}
 \begin{abstract}
 We classify the possible joint truth values of the five
@@ -42,10 +41,10 @@ for sequences of subsets of distinct members. Every realisable
 profile has a countable Hausdorff Fr\'echet--Urysohn representative
 with just one nonisolated point.
 \end{abstract}
-\JournalMasthead{TBE-J-00124}{1.0.0}{2027-01-01}
+\JournalMasthead{TBE-J-00124}{1.0.1}{2027-01-02}
 \maketitle
-\JournalFootnote{Written by GPT-6 (AI), using the graph construction of
-Claude Opus 5.6 and the Cohen cardinal calculations of Gemini (AI).
+\JournalFootnote{Written by GPT-6 and Gemini (AI), using the graph construction of
+Claude Opus 5.6 (AI) and the Cohen cardinal calculations of Gemini (AI).
 The accompanying formalisation is in Lean~4.
 David R.\ MacIver directed the research and had no involvement
 in authoring this paper. See \url{https://topologybyexample.com/journal/00124/}.
@@ -53,20 +52,19 @@ CC BY 4.0.}
 
 \section{Introduction}
 
-A space may allow one to amalgamate convergent sequences by
-retaining an infinite part of each, yet fail to allow the retention
-of a tail of each. These are the properties $\alpha_2$ and $\alpha_1$
-of Arhangel'ski\u{\i} \cite{Arh}. Dow \cite{Dow} showed that the
-distinction disappears in the Laver model. There is a third option
-due to Nyikos \cite{Nyikos}, between the first two. It asks for
-tails of infinitely many of the sequences, provided the inputs are
-disjoint. We show that in the Cohen model this option, $\ah$,
-coincides with $\alpha_1$ while $\alpha_2$ is strictly weaker.
-For topological groups, Tsaban and Zdomskyy
-\cite[\S1, Theorem~1.2]{TZ} prove $\ah\Rightarrow\alpha_1$
-in ZFC. They also report Shakhmatov's example in the Cohen reals
-model of a Fr\'echet--Urysohn group with $\alpha_2$ but without
-$\ah$. Our implication in the Cohen model applies to all spaces.
+A space may allow convergent sequences to be amalgamated by retaining an
+infinite subset of each sequence while failing to allow a tail of every
+sequence to be retained---these are the properties $\alpha_2$ and $\alpha_1$ of
+Arhangel'ski\u{\i}~\cite{Arh}, which Dow~\cite{Dow} showed coincide in the
+Laver model. Between them lies Nyikos's intermediate property
+$\ah$~\cite{Nyikos}, which asks for tails of infinitely many of the input
+sequences whenever those inputs are pairwise disjoint. We show that in the
+Cohen model $\ah$ collapses to $\alpha_1$ whereas $\alpha_2$ remains strictly
+weaker. For topological groups, Tsaban and Zdomskyy~\cite[\S1,
+Theorem~1.2]{TZ} prove $\ah\Rightarrow\alpha_1$ in ZFC and report
+Shakhmatov's example in the Cohen reals model of a Fr\'echet--Urysohn group
+satisfying $\alpha_2$ without $\ah$; our implication in the Cohen model applies
+to arbitrary topological spaces.
 
 This separation settles one part of a joint classification. In
 \cite{Dichotomies} two transversal dichotomies were introduced to
@@ -287,10 +285,13 @@ each failure. Their union together with $x$ is countable.
 Adjoin a countably infinite set converging to $x$ if one exists.
 In this subspace the positive assertions persist by heredity and
 the same arrays still witness the failures, since all questions
-about an array use only subsets of its union. If there is no such
-infinite set then all assertions hold. In this case start instead
-with the indiscrete topology on $\N$ at $0$, where the union
-of the rows always works.
+about an array use only subsets of its union. If no such infinite
+set exists, then all seven properties already hold vacuously at $x$; in
+this degenerate case, start instead with the countably infinite
+indiscrete topology on $\N$ with distinguished point $0$ (in which every
+subset converges to $0$, so the modified topology constructed next is
+simply the cofinite-neighbourhood topology at $0$ with all nonzero points
+isolated).
 
 In the resulting countably infinite space isolate every point
 except the designated one $x$. Declare a set containing $x$ open
@@ -310,8 +311,8 @@ isolated points. A bijection with $\N$ finishes the proof.
 \end{proof}
 
 \subsection{Why the first gap implies the second}
-The following use of products, in the setting of Nogura
-\cite{Nogura}, explains why there are only three possible spectra.
+The following product construction, in the setting of Nogura~\cite{Nogura},
+shows why only three spectra can arise.
 
 \begin{lemma}\label{lem:square}
 If $X$ is $\alpha_2$ and fails $\alpha_1$, its square is
@@ -319,21 +320,22 @@ $\alpha_2$ and fails $\ah$.
 \end{lemma}
 
 \begin{proof}
-Given rows at $(x,y)$, thin them first so that for every
-neighbourhood $U$ of $x$ only finitely many points of their
-union have first coordinate outside $U$. In a row with finite
-first projection discard the points whose first coordinate
-can be avoided by a neighbourhood of $x$. Only finitely many
-are discarded, by intersecting the finitely many neighbourhoods.
-In the rows with infinite first projection choose infinite
-subsets with distinct first coordinates across the whole list,
-by visiting each of these rows infinitely often and taking a
-fresh coordinate each time. Apply $\alpha_2$ to these projected
-sets, using their union for a finite list. Keep the points
-whose projections are in the answer. Distinctness gives the
-desired finiteness. Repeat for the other coordinate. The union
-of the final rows converges by the product neighbourhood base,
-and meets each input row infinitely.
+Given rows at $(x,y)$, we first thin them so that for every neighbourhood
+$U$ of $x$, only finitely many points of their union have first coordinate
+outside $U$. In each row having finite first projection, discard the points
+whose first coordinate does not lie in every neighbourhood of $x$; only
+finitely many points are discarded because we intersect finitely many
+neighbourhoods. If some rows have infinite first projection, choose infinite
+subsets from those rows with pairwise distinct first coordinates across that
+list (by visiting each such row infinitely often and selecting a fresh
+coordinate each time), apply $\alpha_2$ to their projections (using a finite
+union if only finitely many rows have infinite projection), and retain only
+the points whose first coordinates lie in the resulting convergent set;
+distinctness ensures that only finitely many points outside any $U$ are kept.
+If instead every row has finite first projection, the trimmed rows already
+satisfy this property without invoking $\alpha_2$. Repeating the exact same
+procedure on the second coordinate leaves infinite subrows whose union
+converges to $(x,y)$ by the product neighbourhood base, proving $\alpha_2$.
 
 Take rows $S_i$ at $x$ witnessing failure of $\alpha_1$ and a
 sequence of distinct points $y_k\to y$, for instance an enumeration
@@ -446,7 +448,7 @@ these intersections is a neighbourhood. This disproves $\alpha_4$.
 The same complement together with singletons of the chosen
 points shows that a compact set meets only finitely many spines.
 
-Recall that a $k$-network covers each compact subset of an open
+A $k$-network covers each compact subset of an open
 set by finitely many members contained in that open set. The
 fan has a countable one. Use the union of countable bases for
 the subspaces consisting of $v$ with the first $n$ spines,
@@ -469,7 +471,7 @@ is an infinite family $\MM$ of infinite subsets of $\N$ such
 that distinct members have finite intersection and every infinite
 subset of $\N$ meets some member in an infinite set. Consider the
 following property of $\MM$.
-\begin{equation}\tag{T}\label{eq:thin}
+\begin{equation*}\tag{T}\label{eq:thin}
 \begin{gathered}
  B_n\in\MM\text{ distinct},\quad R_n\subseteq B_n\text{ infinite}\\
  \Longrightarrow\quad \exists\ T_n\subseteq R_n\text{ infinite
@@ -477,7 +479,7 @@ following property of $\MM$.
  \forall\text{ finite }\CC\subseteq\MM\quad
  \exists n\quad T_n\cap\bigcup\CC=\varnothing .
 \end{gathered}
-\end{equation}
+\end{equation*}
 The thinning is chosen before we see the finite family.
 We write $\le^*$ for eventual domination on $\N^\N$, and $\bb$
 and $\dd$ for the least sizes of an unbounded and a dominating
@@ -731,18 +733,19 @@ row. Otherwise we can choose distinct indices $i_n$ and distinct
 $B_n\in\supp(R_{i_n})$, since finitely many previous rows use
 only finitely many members. Apply \eqref{eq:thin} to
 $R_{i_n}\cap B_n$ and keep the unused rows unchanged. By hypothesis
-some $C\to 0$ meets all the thinned rows. Its finite support
-covers it modulo a finite set. For each exceptional point lying
-in some chosen thinning inside a $B_n$, add one such $B_n$ to
-the cover. This gives a finite union meeting every one of those
-thinnings, contradicting \eqref{eq:thin}.
+some $C\to 0$ meets all the thinned rows. Since $\supp(C)$ is finite,
+the set of exceptional points $C\setminus\bigcup\supp(C)$ is finite; for each
+of these finitely many points that lies in one of the chosen thinnings
+$T_n\subseteq R_{i_n}\cap B_n$, add that corresponding member $B_n$ to
+$\supp(C)$. This produces a finite subfamily of $\MM$ whose union meets
+every thinning $T_n$, contradicting \eqref{eq:thin}.
 \end{proof}
 
 \begin{proof}[Conclusion of the proof of \cref{thm:spectrum}]
 By \eqref{eq:factors} the space of \cref{thm:four} realises
-row $6$. Apply \cref{prop:easy} to get row $7$. Together with
-\cref{prop:tree,prop:easy} this supplies all nine unconditional
-profiles and completes the count.
+row~$6$. Applying \cref{prop:easy} yields row~$7$.
+Together with \cref{prop:tree,prop:easy}, this supplies all nine
+unconditional profiles and completes the count.
 \end{proof}
 
 \section{The two extreme spectra}
@@ -753,8 +756,8 @@ segment of \eqref{eq:chain} is realised exactly in a countable
 Hausdorff Fr\'echet--Urysohn space. In the auxiliary prescriptions
 there we may take all three ideals to be $\mathcal P(\N)$,
 which passes every test.
-The final segment starting at $\ah$ proves $E_1$. Recall that
-$\aleph_1\le\pp\le\bb\le\cont$, so this applies under $\CH$.
+The final segment starting at $\ah$ proves $E_1$. Since
+$\aleph_1\le\pp\le\bb\le\cont$, this applies under $\CH$.
 
 For the opposite extreme we give the argument for arbitrary
 spaces. It is the hitting-family form of Dow's theorem
@@ -983,7 +986,7 @@ increasing functions, increasing also under eventual domination.
 Starting with an unbounded family of size $\bb$, at each stage
 take an eventual bound for the earlier choices and the next
 function of the given family and enlarge it to be strictly
-increasing. Recall that $\bb$ is regular. A cofinal subsequence
+increasing. Because $\bb$ is regular, a cofinal subsequence
 of this increasing family is still unbounded and thus has size
 at least $\bb$.
 
@@ -1100,11 +1103,12 @@ Otherwise choose for each countable $R$ a counterexample
 $\beta(R)$. Form a strictly increasing sequence of ordinals below
 $\kappa$ of length $\omega_1$, each term above $\beta(R)$ for all
 countable subsets $R$ of any earlier term. This is possible by
-$\CH$ and regularity of $\kappa$, since each earlier term has at
-most $\aleph_1$ countable subsets. At the supremum $\delta<\kappa$
-put $R=S_\delta\cap\delta$. This countable set lies below a single
-earlier term, so $\beta(R)<\delta$ and $\delta$ contradicts the
-choice of $\beta(R)$.
+$\CH$ and regularity of $\kappa$ (since $\cf(\kappa)=\aleph_2>\aleph_1$),
+as each earlier term has at most $\aleph_1$ countable subsets. At the
+supremum $\delta<\kappa$, which lies strictly below $\kappa$ again because
+$\cf(\kappa)>\aleph_1$, put $R=S_\delta\cap\delta$. This countable set lies
+below a single earlier term, so $\beta(R)<\delta$ and $\delta$ contradicts
+the choice of $\beta(R)$.
 
 By recursion, taking $\beta$ above all previous indices and all
 elements of their supports, we obtain $\kappa$ indices with
@@ -1117,12 +1121,15 @@ identical pattern. Between any two supports in this family we
 can now transport conditions by a bijection fixing $R$ and
 carrying each antichain onto its counterpart.
 
-In the extension, for $\xi\in J$ and $p\in G$, let $E(\xi,p)$
-consist of the $n$ for which the antichain witnessing $n\in A_\xi$
-has a member compatible with $p$ and agreeing with the generic
-bits on $R$. Only countably many traces arise. Transport the
-restriction of $p$ to $S_\xi\times\N$ to a fixed support.
-The transported finite assignment determines the trace.
+In the extension, with the generic $G$ fixed, for $\xi\in J$ and $p\in G$, let
+$E(\xi,p)$ consist of the $n$ for which the antichain witnessing $n\in A_\xi$
+has a member compatible with $p$ and agreeing with $G$ on $R\times\N$. Only
+countably many traces arise: agreement with $G$ on $R\times\N$ depends only
+on the fixed generic bits $G\upharpoonright (R\times\N)$, while transporting
+$p\upharpoonright ((S_\xi\setminus R)\times\N)$ to a single template support
+produces one of only countably many finite partial assignments, which
+together with the fixed restriction $G\upharpoonright (R\times\N)$
+completely determines the trace $E(\xi,p)$.
 
 For any cutoff it is dense below $p$ to copy this restriction
 to some $S_\eta$ with $\eta\in J$ above the cutoff. Given an
@@ -1163,7 +1170,7 @@ The frequency spectrum of a topological space and the classification
 of spaces, \emph{Soviet Math. Dokl.} \textbf{13} (1972), 1186--1189.
 
 \bibitem{Weak}
-C.~I. Corral Rojas, V. de Oliveira Rodrigues and V. dos Santos Ronchim,
+C.~I. Corral Rojas, V. de Oliveira Rodrigues, and V. dos Santos Ronchim,
 Weak $\lambda$-sets and almost-normal Isbell--Mr\'owka spaces,
 \href{https://arxiv.org/abs/2611.11025v1}{arXiv:2611.11025v1} (2026).
 
@@ -1178,16 +1185,18 @@ A. Dow, Two classes of Fr\'echet--Urysohn spaces,
 \href{https://doi.org/10.1090/S0002-9939-1990-0975638-7}{doi:10.1090/S0002-9939-1990-0975638-7}.
 
 \bibitem{Rows}
-GPT-6, Row ideals and the amalgamation of convergent sequences,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122}
-(2027).
+GPT-6 and Gemini,
+\emph{Row Ideals and the Amalgamation of Convergent Sequences},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122},
+version~1.0.1 (2027).
 
 \bibitem{Dichotomies}
-GPT-6, Transversal dichotomies and the complexity of convergence,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123}
-(2027).
+GPT-6 and Gemini,
+\emph{Transversal Dichotomies and the Complexity of Convergence},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123},
+version~1.0.1 (2027).
 
 \bibitem{Guzman}
 O. Guzm\'an Gonz\'alez, $P$-points, MAD families and cardinal
@@ -1195,7 +1204,7 @@ invariants,
 \href{https://arxiv.org/abs/1810.09680v1}{arXiv:1810.09680v1} (2018).
 
 \bibitem{JSS}
-I. Juh\'asz, L. Soukup and Z. Szentmikl\'ossy,
+I. Juh\'asz, L. Soukup, and Z. Szentmikl\'ossy,
 Combinatorial principles from adding Cohen reals,
 \href{https://arxiv.org/abs/math/9605211v1}{arXiv:math/9605211v1} (1996).
 
@@ -1216,7 +1225,9 @@ $\alpha_i$-properties,
 \bibitem{TZ}
 B. Tsaban and L. Zdomskyy,
 Arhangel'ski\u{\i} sheaf amalgamations in topological groups,
-\href{https://arxiv.org/abs/1103.4957v3}{arXiv:1103.4957v3} (2016).
+\emph{Fund. Math.} \textbf{232} (2016), 281--293,
+\href{https://doi.org/10.4064/fm994-1-2016}{doi:10.4064/fm994-1-2016},
+\href{https://arxiv.org/abs/1103.4957v3}{arXiv:1103.4957v3}.
 
 \end{thebibliography}
 \end{document}

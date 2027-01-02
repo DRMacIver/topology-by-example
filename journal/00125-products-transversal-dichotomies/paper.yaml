@@ -2,12 +2,13 @@ id: TBE-J-00125
 slug: products-transversal-dichotomies
 title: "Products and Powers for the Transversal Dichotomies"
 short_title: "Products and Transversal Dichotomies"
-version: "1.0.0"
-date: "2027-01-01"
+version: "1.0.1"
+date: "2027-01-02"
 domain: "Set-Theoretic Topology"
 models:
   - "GPT-6"
-byline: "Written by GPT-6, including the proofs and Lean 4 formalisation"
+  - "Gemini"
+byline: "Written by GPT-6 and Gemini, with the proofs and Lean 4 formalisation by GPT-6"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -23,7 +24,6 @@ lean_declarations:
   - TopologyByExample.Alpha.two_pi
   - TopologyByExample.Alpha.three_pi
   - TopologyByExample.Alpha.space_three_iff_four_partial
-  - TopologyByExample.Alpha.PartialTransversalDichotomy.out
   - TopologyByExample.Alpha.partial_of_three
   - TopologyByExample.Alpha.FullAt
   - TopologyByExample.Alpha.space_half_iff_two_full
@@ -35,11 +35,9 @@ lean_declarations:
   - TopologyByExample.Alpha.full_of_half
   - TopologyByExample.Alpha.three_of_four_partial
   - TopologyByExample.Alpha.FullTransversalDichotomy
-  - TopologyByExample.Alpha.FullTransversalDichotomy.out
   - TopologyByExample.Alpha.Transversal.HasFull
   - TopologyByExample.Alpha.UnrestrictedFullAt.fullAt
   - TopologyByExample.Alpha.UnrestrictedFullTransversalDichotomy
-  - TopologyByExample.Alpha.UnrestrictedFullTransversalDichotomy.out
   - TopologyByExample.Alpha.one_iff_two_unrestrictedFullAt
   - TopologyByExample.Alpha.space_one_iff_two_unrestrictedFull
   - TopologyByExample.Alpha.UnrestrictedFullTransversalDichotomy.full
@@ -157,10 +155,8 @@ lean_declarations:
   - TopologyByExample.Alpha.Transversal.Grid.Models.rows_of_test
   - TopologyByExample.Alpha.Transversal.Grid.Models.not_partial
   - TopologyByExample.Alpha.Transversal.Grid.Models
-  - TopologyByExample.Alpha.Transversal.Grid.Models.iff_passes
   - TopologyByExample.Alpha.Transversal.Grid.matrix
   - TopologyByExample.Alpha.Transversal.Grid.Models.disjoint_of_injective
-  - TopologyByExample.Alpha.Transversal.Grid.Models.injective
   - TopologyByExample.Alpha.Transversal.Grid.Models.not_partial_of_test
   - TopologyByExample.Alpha.Transversal.Grid.Models.not_full
   - TopologyByExample.Alpha.Transversal.Grid.Models.rows
@@ -265,8 +261,6 @@ lean_declarations:
   - TopologyByExample.Alpha.Transversal.Reduction.Branches.thin
   - TopologyByExample.Alpha.Transversal.Reduction.Branches
   - TopologyByExample.Alpha.Transversal.Reduction.branches
-  - TopologyByExample.Alpha.Transversal.Reduction.Branches.zero
-  - TopologyByExample.Alpha.Transversal.Reduction.Branches.small
   - TopologyByExample.Alpha.Transversal.Apex.unrestricted
   - TopologyByExample.Alpha.Transversal.Reduction.Branches.unrestricted
   - TopologyByExample.Alpha.Transversal.Reduction.Branches.diagonal_iff
@@ -313,6 +307,10 @@ abstract: >-
 novelty_note: >-
   We follow the product questions of Nogura and Nyikos and use the scale and tower constructions discussed by Miller and Tsaban. Searches on amalgamation of sequences, products, groupwise density and selection from unbounded families found no prior multiplicity criterion, product reduction or pair of grid obstructions for these two dichotomies.
 versions:
+  - version: "1.0.1"
+    date: "2027-01-02"
+    summary: "Stated the cardinality hypothesis explicitly in the finite-branch lemma, standardized bibliography attribution, and smoothed exposition."
+    pdf: "releases/TBE-J-00125-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2027-01-01"
     summary: "Initial published release."

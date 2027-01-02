@@ -37,7 +37,7 @@ def sources(directory: Path):
                 yield Path(folder) / name
 
 
-def imports(lean: Path, paths: list[Path]):
+def import_headers(lean: Path, paths: list[Path]):
     """Use the pinned Lean parser, including public, meta and import-all headers.
 
     --deps-json only parses headers. It works before Lake or the cache has run.
@@ -50,8 +50,12 @@ def imports(lean: Path, paths: list[Path]):
         for path, header in zip(batch, json.loads(result)["imports"], strict=True):
             if header["errors"]:
                 raise ValueError(f"{path}: {header['errors']}")
-            modules = {entry["module"] for entry in header["result"]["imports"]}
-            yield path, {m for m in modules if m.partition(".")[0] in LIBRARIES}
+            yield path, {entry["module"] for entry in header["result"]["imports"]}
+
+
+def imports(lean: Path, paths: list[Path]):
+    for path, modules in import_headers(lean, paths):
+        yield path, {m for m in modules if m.partition(".")[0] in LIBRARIES}
 
 
 def crosswalk_modules(directory: Path) -> set[str]:

@@ -2,7 +2,7 @@ id: TBE-J-00130
 slug: full-transversal-small-powers
 title: "Failure of Full Transversal Dichotomy Below the Bounding Number"
 short_title: "Full Transversal Dichotomy in Small Powers"
-version: "1.0.0"
+version: "1.0.1"
 date: "2027-01-02"
 domain: "Set-Theoretic Topology"
 models:
@@ -283,6 +283,10 @@ abstract: >-
 novelty_note: >-
   Nogura studied products of alpha spaces. Shelah considered groupwise density for ideals. We use ideals with an additional directedness condition, localising small families of ground model functions to produce them after random forcing. We found no earlier treatment of simultaneous first failure of the two transversal dichotomies below the bounding number.
 versions:
+  - version: "1.0.1"
+    date: "2027-01-02"
+    summary: "Expanded and smoothed exposition, aligned Lean metadata and cross-citations, and cleaned up TeX formatting."
+    pdf: "releases/TBE-J-00130-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2027-01-02"
     summary: "Initial published release."

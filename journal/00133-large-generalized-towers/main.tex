@@ -24,30 +24,32 @@
 \newcommand{\ED}{\mathrm{ED}_{\Fin}}
 \newcommand{\forceset}{\mathbb P}
 
-\title[Large Generalized Towers]{Large Generalized Towers, Row Ideals and Compactified Branches}
-\author[GPT-6]{GPT-6}
-\date{1 January 2027}
-
+\title[Large Generalised Towers]{Large Generalised Towers, Row Ideals, and Compactified Branches}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with earlier proofs by Claude and Gemini}}
+\date{2 January 2027}
 \begin{document}
 \begin{abstract}
 We give an affirmative consistency answer to a question of
-Haberl, Szewczak and Zdomskyy about common interval partitions for
+Haberl, Szewczak, and Zdomskyy about common interval partitions for
 a $K$-Lusin family of size greater than $\aleph_1$. Our witness is
-an $\aleph_1$-generalized tower of size $\aleph_2$ with
+an $\aleph_1$-generalised tower of size $\aleph_2$ with
 $\mathfrak b=\aleph_1$. We use cofinite scales to obtain a criterion
 for the realisation of three ideals of sets of rows of a converging
 array. From any such tower we construct a closed map of compact
 Hausdorff spaces that destroys $\alpha_2$ while preserving the truth
 values of both transversal dichotomies. The only nonsingleton fibre is
 a convergent sequence with its limit. Two forcible hypotheses give the same values
-throughout Cichoń's diagram. Under one we obtain the tower above.
+throughout Cicho\'n's diagram. Under one we obtain the tower above.
 Under the other every family satisfying the two interval requirements
 has size at most $\aleph_1$.
 \end{abstract}
-\JournalMasthead{TBE-J-00133}{1.0.0}{2027-01-01}
+\JournalMasthead{TBE-J-00133}{1.0.1}{2027-01-02}
 \maketitle
-\JournalFootnote{Written by GPT-6 (AI), including the proofs and Lean~4
-formalisation. David R.\ MacIver directed the research and had no involvement
+\JournalFootnote{Written by GPT-6 (AI), using earlier proofs of
+finite-support separation and cardinal results by Claude and Cohen
+cardinal calculations by Gemini (AI).
+The accompanying formalisation is in Lean~4.
+David R.\ MacIver directed the research and had no involvement
 in authoring this paper. See \url{https://topologybyexample.com/journal/00133/}.
 CC BY 4.0.}
 
@@ -70,18 +72,22 @@ every $x\in X$ with $x\not\le^* f$,
  \quad\text{for all sufficiently large }n .
 \]
 \end{enumerate}
-The first property says that $X$ is $K$-Lusin. Indeed, compact
-sets of increasing enumerations are pointwise bounded, and the
-enumerations eventually below a fixed $f$ are covered by countably
-many compact sets, by fixing a starting index and an initial segment.
+The first property says that $X$ is $K$-Lusin. Indeed, in Baire space
+$\N^\N$ a set has compact closure precisely when it is pointwise
+bounded; since the subspace of strictly increasing maps is closed in
+$\N^\N$ (its complement is the open union $\bigcup_k\{y:y(k)\ge y(k+1)\}$),
+each set $\{x\in X:x\restriction m=s\ \text{and}\ \forall k\ge m,\,x(k)\le f(k)\}$
+for $m\in\N$ and $s\in\N^m$ lies inside a compact subset of the ambient
+space of increasing enumerations, covering $\{x\in X:x\le^* f\}$ by
+countably many compact sets.
 The second asks for a single partition for the whole unbounded part
 of this test, even though the starting index can depend on $x$.
 
 \begin{theorem}\label{thm:answer}
 The answer is yes. There are two forcible hypotheses, each giving
 $\mathfrak b=\aleph_1<\cont=\aleph_2$, with the same values
-throughout Cichoń's diagram. Under one there is a witness of size
-$\cont$ which is an $\aleph_1$-generalized tower. Under the other
+throughout Cicho\'n's diagram. Under one there is a witness of size
+$\cont$ which is an $\aleph_1$-generalised tower. Under the other
 every family satisfying the two requirements has size at most
 $\aleph_1$.
 \end{theorem}
@@ -107,7 +113,7 @@ changing either of the transversal dichotomies of \cite{Dichotomies}.
 \section{Two uses of a lower bound}
 
 A family $X$ of increasing enumerations is an
-\emph{$\aleph_1$-generalized tower} \cite[Definition~2.2]{SW} if
+\emph{$\aleph_1$-generalised tower} \cite[Definition~2.2]{SW} if
 $|X|\ge\aleph_1$ and for every increasing enumeration $a$ there are an
 infinite $U\subseteq\N$ and a countable $C\subseteq X$ such that
 \begin{equation}\label{eq:miss}
@@ -135,22 +141,31 @@ Given $z$ as above
 there is an increasing $t$ with $[t>z]$ infinite and $t\le^*x_i$
 off a countable set of indices. Each fibre of $i\mapsto x_i$ is
 countable. In particular, when $\bb=\aleph_1$, every
-$\aleph_1$-generalized tower is a cofinite scale
+$\aleph_1$-generalised tower is a cofinite scale
 \cite[Lemma~6.3]{SW}.
 \end{lemma}
 
 \begin{proof}
-Set $a(0)=0$ and $a(j+1)=a(j)+z(a(j))+1$. Use
-\eqref{eq:miss} and let $D=a[U]$. For each nonexceptional index $i$
-and each sufficiently large $k\in D$, we have $x_i(k)\ge k$,
-so $x_i(k)\ge k+z(k)+1$. Strict increase gives
-$x_i(m)\ge m+z(k)+1$ for all $m\ge k$. Now take
+Set $a(0)=0$ and $a(j+1)=a(j)+z(a(j))+1$. Apply the hypothesis to $a$
+to obtain $U$ and $C$, and let $D=a[U]$. For each $i\notin C$ there is
+$k_i\in D$ such that $x_i[\N]\cap[a(j),a(j+1))=\varnothing$ whenever
+$k=a(j)\in D$ satisfies $k\ge k_i$. Because $x_i$ is strictly increasing
+from $\N$ to $\N$, we always have $x_i(k)\ge k$; since no value $x_i(r)$
+falls in $[k,k+z(k)+1)$, it follows that $x_i(k)\ge k+z(k)+1$. Strict
+increase then gives $x_i(m)\ge x_i(k)+(m-k)\ge m+z(k)+1$ for all
+$m\ge k$. Define
 \[
- t(m)=m+\max(\{0\}\cup\{z(k)+1:k\in D,\ k\le m\}).
+ t(m)=m+\max(\{0\}\cup\{z(k)+1:k\in D,\ k\le m\}),
 \]
-Eventually the last contributing $k$ is large enough for this
-index. To bound the multiplicity of any enumeration, use the
-enumeration itself as $z$.
+which is strictly increasing since $t(m)-m$ is nondecreasing. Because
+$D$ is infinite and $z$ is strictly increasing, for every $m$ above the
+least $k\in D$ with $k\ge k_i$ the largest $k\in D\cap[0,m]$ satisfies
+$k\ge k_i$ and attains the maximum, giving $t(m)\le x_i(m)$. Moreover
+$t(k)>z(k)$ for every $k\in D$, so $[t>z]$ is infinite. Finally, if
+some enumeration $y$ occurred in the fibre for uncountably many indices
+$i$, applying the first part with $z=y$ would yield $t$ with $[t>y]$
+infinite yet $t\le^* y$, a contradiction since uncountably many indices
+cannot all belong to the countable exceptional set.
 \end{proof}
 
 \begin{proposition}\label{prop:excess}
@@ -200,7 +215,7 @@ Cantor space. The ambient space in the stronger assertion matters.
 
 \section{A large tower from row bounds}\label{sec:large}
 
-We recall the row bounds principle of \cite{Bounds}. The labels
+The row bounds principle of \cite{Bounds} takes the following form. The labels
 are the ordinals below $\omega_2$. There are an injection
 $b:\N\to\omega_2$, lists $e_s:\N\to\omega_2$ and functions
 $g_s:\N\to\N$ for $s<\omega_2$ as follows. Call $b[\N]$ the base.
@@ -218,13 +233,16 @@ Every $s\notin F$ with $d(s)\le n$ is outside the base and satisfies
 Call such $(n,F)$ a witness. Adding $\cont\le\aleph_2$ gives
 the \emph{row bounds hypothesis}.
 
-Already the clause $k=n$ gives $\bb=\aleph_1$. For any $f$
-apply it to $h(n,F)=f(n)+1$ and choose a sequence of witnesses
-with $n$ increasing. Outside the union of their finite sets we
-have $g_s\not\le^* f$. Thus any $\aleph_1$ labels give an unbounded
-family, whereas any countable family has an eventual bound.
-The same clause gives a cofinite scale of size $\aleph_2$ directly,
-by taking
+Already the clause $k=n$ gives $\bb=\aleph_1$. For any $f$, apply
+\eqref{eq:bounds} to $h(n,F)=f(n)+1$ and choose a sequence of
+witnesses $(n_m,F_m)$ with $n_m$ strictly increasing. Notice that every
+base label $s\in b[\N]$ must lie in $\bigcup_m F_m$ (since $s\notin F_m$
+and $d(s)\le n_m$ would force $s\notin b[\N]$). Moreover, for every
+$s\notin\bigcup_m F_m$ and every $m$ with $n_m\ge d(s)$, we have
+$g_s(n_m)\ge f(n_m)+1$, so $g_s\not\le^* f$. Thus any $\aleph_1$ labels
+give an unbounded family (losing only the countable union $\bigcup_m F_m$),
+whereas any countable family has an eventual bound. The same clause gives
+a cofinite scale of size $\aleph_2$ directly, by taking
 \[
  x_s(m)=m+\max\bigl(\{m\}\cup\{g_s(i):i\le m\}\bigr).
 \]
@@ -239,9 +257,9 @@ values of $z(i)+1$ are eventually below $m$.
 The list comparison in \eqref{eq:bounds} gives more control over
 the \emph{ranges} of the enumerations.
 
-\begin{theorem}\label{thm:tower}
+\begin{theorem}
 The row bounds principle implies the existence of an
-$\aleph_1$-generalized tower of size $\aleph_2$.
+$\aleph_1$-generalised tower of size $\aleph_2$.
 \end{theorem}
 
 \begin{proof}
@@ -283,7 +301,7 @@ Under the row bounds hypothesis $\cont=\aleph_2$, and the very
 same tower is a cofinite scale witnessing the positive conclusion
 of Theorem~\ref{thm:answer} by Proposition~\ref{prop:excess}.
 
-\section{Prescribing which rows can be amalgamated}\label{sec:ideals}
+\section{Prescribing which rows can be amalgamated}
 
 A set converges to $p$ if every neighbourhood of $p$ contains
 all but finitely many of its points. Consider an array of pairwise
@@ -310,7 +328,7 @@ the following are equivalent.
 \item $B\subseteq H\subseteq T$ are ideals and $B$ is closed
 below $\bb$.
 \item An array displays $(B,H,T)$ at the unique nonisolated point
-of a countable Hausdorff Fréchet--Urysohn space.
+of a countable Hausdorff Fr\'echet--Urysohn space.
 \end{enumerate}
 \end{theorem}
 
@@ -409,7 +427,7 @@ ones, by taking complements of forbidden graphs. Each row converges,
 and each grid singleton is clopen. A set on the grid accumulating
 at the new point meets some admissible set infinitely, giving a
 sequence from it converging to the point. This proves the
-Fréchet--Urysohn assertion and completes the construction.
+Fr\'echet--Urysohn assertion and completes the construction.
 \end{proof}
 
 The argument only needs each positive $D$ for $I=B,H$ to contain
@@ -419,7 +437,7 @@ of size $\cont$ removes any size restriction on $B$.
 
 \section{Finite supports and open selections}\label{sec:selection}
 
-Let $X$ be any $\aleph_1$-generalized tower, with no assumption
+Let $X$ be any $\aleph_1$-generalised tower, with no assumption
 on $\bb$. In Cantor space put
 \[
  Y=\{x[\N]:x\in X\},\qquad L=Y\cup\Fin ,
@@ -453,12 +471,13 @@ assertion applied to $u+1$ since $Y$ is uncountable.
 \end{proof}
 
 In particular, $Y$ is never a $\lambda'$-set in Cantor space.
+Lemma~\ref{lem:gap} gives directly that $\Fin$ is not $G_\delta$ in $L$.
 The points that obstruct this separation have a positive role in
 the next result. We include the selection argument for the exact
 indexed form needed here. For the covering theorem on finite
-products of $\mathfrak p$-generalized tower sets, where
+products of $\mathfrak p$-generalised tower sets, where
 $\mathfrak p$ denotes the pseudointersection number, see
-Szewczak and Włudecka \cite[Theorem~4.1]{SW}.
+Szewczak and W\l udecka \cite[Theorem~4.1]{SW}.
 
 \begin{proposition}\label{prop:selection}
 Let $G(n,m)$ be open in $2^\N$. Suppose each point of $\Fin$ belongs
@@ -481,23 +500,32 @@ Then $m_n=p(n,k_n)$ works by the gaps at nonexceptional points
 and by the thresholds at exceptional points.
 \end{proof}
 
-This includes indexed $S_1(\Gamma,\Gamma)$ on $L$, by lifting
-relative open sets to ambient open sets. In this property each
-point belongs to all but finitely many terms in each row and
-one chooses a term per row retaining eventual membership for
-every point.
+Lifting relatively open subsets of $L$ to ambient open sets of $2^\N$
+gives in particular the indexed selection property $S_1(\Gamma,\Gamma)$
+on $L$: whenever $(U_{n,m})_{n,m\in\N}$ is an array of open sets in $L$
+such that every point of $L$ belongs to $U_{n,m}$ for all sufficiently
+large $m$ in each row $n$, one can choose $m_n$ so that every point of
+$L$ belongs to $U_{n,m_n}$ for all sufficiently large $n$.
 
-\begin{corollary}\label{cor:gn}
+An open cover $\UU$ of $L$ by proper subsets is an
+\emph{$\omega$-cover} if every finite subset of $L$ is contained in
+some member of $\UU$, and an infinite family of open
+subsets of $L$ is a \emph{$\gamma$-cover} if every point of $L$ lies in
+all but finitely many of its members. The space $L$ has the
+\emph{property $\gamma$ of Gerlits and Nagy} \cite{GN} if from every
+sequence $(\UU_n)$ of open $\omega$-covers of $L$ one can select
+$V_n\in\UU_n$ whose range $\{V_n:n\in\N\}$ is a $\gamma$-cover.
+
+\begin{corollary}
 The space $L$ has the property $\gamma$ of Gerlits and Nagy.
 \end{corollary}
 
 \begin{proof}
-Given a sequence of open $\omega$-covers of $L$, we must choose
-one member from each to give a $\gamma$-cover. The covers have
-proper members and each finite subset of $L$ is contained in a
-member of each cover. Build a row from cover $n$ as follows. List
+Given a sequence $(\UU_n)$ of open $\omega$-covers of $L$, each
+cover has proper members and contains every finite subset of $L$ in some
+member. Build a row from cover $n$ as follows. List
 $\Fin$ together with the countable sets of exceptions from all
-previous rows. For each $m$ take a member containing the first
+previous rows. For each $m$ take a member $U_{n,m}\in\UU_n$ containing the first
 $m$ listed points and lift it to an open set of Cantor space.
 As in the proof of Proposition~\ref{prop:selection}, choose $p(k)\ge k$
 and $\ell(k)>k$ so the $p(k)$th set contains all points missing
@@ -507,17 +535,21 @@ each listed point eventually, and the remaining exceptions to
 eventual coverage are countable.
 
 A point exceptional in any row is covered eventually in every
-later row. Proposition~\ref{prop:selection} now applies to the
-resulting array. The chosen members cover each point eventually,
-and infinitely many are distinct since each is proper. Thus
-their range is a $\gamma$-cover.
+later row. Applying Proposition~\ref{prop:selection} to the
+resulting array yields chosen sets $V_n\in\UU_n$ such that every
+point of $L$ lies in $V_n$ for all sufficiently large $n$. If only
+finitely many distinct sets appeared among the $V_n$, some single set
+$V$ would appear infinitely often and would therefore equal $L$,
+contradicting that every member of each $\omega$-cover is proper. Thus
+$\{V_n:n\in\N\}$ is infinite and hence a $\gamma$-cover.
 \end{proof}
 
-\section{Collapsing a convergent sequence}\label{sec:quotient}
+\section{Collapsing a convergent sequence}
 
 For $T\subseteq 2^\N$, let $\Psi(T)$ have as isolated points the
-integers in $\N$, called nodes. Give the finite binary words distinct
-integer codes. We identify words with their codes, allowing unused
+integers in $\N$, called nodes. Fix an injective coding of the
+finite binary words into $\N$, assigning distinct integer codes to
+distinct words. We identify words with their codes, allowing unused
 nodes which lie on no branch. Add a tip for each $t\in T$, with basic
 neighbourhoods consisting of that tip and all but finitely many
 words on its branch $\{t\restriction k:k\in\N\}$. Distinct branches
@@ -528,7 +560,7 @@ finitely. Indeed, the branches with their tips and the isolated
 singletons form an open cover by compact sets. Hence a compact
 set in the puncture is contained in a finite union of them.
 
-Recall the following tests at each point $p$, applied to every
+Consider the following tests at each point $p$, applied to every
 array of rows converging to $p$. They require one set converging
 to $p$ with the indicated intersections.
 \[
@@ -551,7 +583,7 @@ is pseudonormal if disjoint closed sets, one countable, can be
 separated by disjoint open sets.
 
 \begin{theorem}\label{thm:quotient}
-For any $\aleph_1$-generalized tower, $Y$ and $L$ as in
+For any $\aleph_1$-generalised tower, $Y$ and $L$ as in
 Section~\ref{sec:selection} give the following values.
 \[
 \begin{array}{c|c|cc|cc}
@@ -611,8 +643,8 @@ $\alpha_3$ and hence partial transversal dichotomy.
 \emph{The middle property.} In fact $K(g[L])$ has $\alpha_2$ for
 every continuous $g:L\to 2^\N$. For rows at infinity, include all
 tips in the proposed witness and deal only with rows having
-infinitely many nodes. Split each such node row into countably many
-infinite pieces and enumerate each piece without repetitions.
+infinitely many nodes. Partition each such node row into countably many
+pairwise disjoint infinite pieces and enumerate each piece without repetitions.
 At a word $w$ in this array take the relative open set
 $\{z\in L:w\text{ is not a prefix of }g(z)\}$. At an unused node
 take all of $L$. Each $z$ belongs
@@ -647,8 +679,10 @@ by the gap argument of Lemma~\ref{lem:gap}. This rules out $\ah$
 in every such compactum.
 
 We will choose a transversal after any thinning that works for
-all these $T$ at once. Let $M_n$ be the infinite set of last positions
-still available in row $n$. Choose increasing endpoints $a(j)$ so
+all these $T$ at once. Any word in $R_n$ whose last one lies at
+position $m$ has length $m+1$, so only finitely many words in $R_n$
+end at a given $m$. Consequently, any infinite thinned subset of
+$R_n$ has an infinite set $M_n$ of available last positions. Choose increasing endpoints $a(j)$ so
 that $[a(j),a(j+1))$ contains at least $j+1$ elements of each $M_i$
 for $i\le j$. Take $U$ and $C$ from \eqref{eq:miss}, and choose
 $j_n$ strictly increasing in $U$. In the $j_n$th interval choose
@@ -689,14 +723,23 @@ $W_j=\{i:U_i\cap C_j=\varnothing\}$ meets every trace by taking
 a basic neighbourhood of a missed point in $S_n$. The conclusion
 would give a point outside the cover.
 
-If every countable subset is relatively $G_\delta$, choose two
-distinct points per $S_n$ avoiding earlier choices. The set of first
-choices is $F_\sigma$ in a $T_1$ space, and its complement is also
-$F_\sigma$. Their two decompositions give a countable closed cover
-with no member containing any $S_n$. Here the $T_1$ assumption
-already follows since complements of singletons must be open when
-each singleton is $G_\delta$ and every point can thus be excluded
-by an open neighbourhood of any other.
+Because each $D_n=\{\xi<\omega_2:A_\xi\subseteq E_n\}$ is cofinal in
+$\omega_2$ and the points $z_\xi$ are distinct, every $S_n$ has size
+$\aleph_2$ and is in particular infinite. Let $Z=\{z_\xi:\xi<\omega_2\}$.
+If every countable subset of $Z$ is relatively $G_\delta$ in $Z$, pick
+inductively two distinct points from each $S_n$ avoiding all earlier
+choices, and let $P$ be the countable set of first choices. In a $T_1$
+space every singleton is closed, so $P$ is a countable union of closed
+sets; here the $T_1$ property follows because every singleton is
+relatively $G_\delta$: if $w\ne z$, some open set contains $w$ and omits
+$z$, so $\{z\}$ is closed in $Z$. Since $P$ is also
+relatively $G_\delta$ in $Z$, its complement $Z\setminus P$ is a
+countable union of relatively closed subsets of $Z$. Taking closures in
+the ambient second countable space of the singletons of $P$ and of the
+closed pieces covering $Z\setminus P$ yields a countable closed cover
+$(C_j)$ of $Z$ with no member containing any $S_n$, as each $C_j$
+either avoids every second choice or avoids every first choice, a
+contradiction.
 
 Now take the points in $T$ and the base in Cantor space.
 For each infinite $S_n$ take a sequence of distinct points in it
@@ -721,7 +764,7 @@ countable closed cover separates in the sense of having each member
 miss at least one of the two sets. A weak $\lambda$-set admits a separator which
 is both relatively $G_\delta$ and relatively $F_\sigma$ for each
 such pair of disjoint countable sets. For the size bound in the
-Cohen model see Corral Rojas, Rodrigues and
+Cohen model see Corral Rojas, Rodrigues, and
 Ronchim \cite[Corollary~6.6]{CRR}.
 
 \begin{proof}[Conclusion of the proof of Theorem~\ref{thm:answer}]
@@ -735,7 +778,7 @@ $\non(\MM)=\aleph_1<\cov(\MM)$.
 $\non(\MM)=\aleph_1<\cov(\MM)$.
 \end{enumerate}
 Both hypotheses are forcible and give identical values throughout
-Cichoń's diagram, with $\bb=\aleph_1<\cont=\aleph_2$, by
+Cicho\'n's diagram, with $\bb=\aleph_1<\cont=\aleph_2$, by
 \cite[Theorem~1.1]{Bounds}. Under the first, Lemmas~\ref{lem:lambda}
 and~\ref{lem:trace} bound every family in the question by
 $\aleph_1$. Under the second, Section~\ref{sec:large} gives the
@@ -748,9 +791,10 @@ $\Psi(T)$ implies $|T|\le\aleph_1$, by Lemma~\ref{lem:trace}
 and the branch criterion. Under the second, Theorem~\ref{thm:quotient}
 gives one example of each at size $\aleph_2$ and a closed map
 between the compacta. Also under the first there is no cofinite
-scale of size $\cont$. Indeed, let $\ED$ consist of the sets with
-uniformly bounded intersection sizes with fixed blocks of
-sizes $1,2,\ldots$. This is $F_\sigma$ by fixing the bound, and
+scale of size $\cont$. Indeed, fix a partition $(D_i)$ of $\N$ into
+finite blocks with $|D_i|=i+1$, and let $\ED$ consist of
+the subsets of $\N$ having uniformly bounded intersection sizes with
+all $D_i$. This is $F_\sigma$ by fixing the bound, and
 closed below $\bb=\aleph_1$ since every ideal contains the double
 orthogonal of each of its countable subfamilies \cite{Restrictions}.
 A scale of size $\cont$ would give a display with all three entries
@@ -758,68 +802,76 @@ equal to $\ED$ by Theorem~\ref{thm:display}, contradicting
 \cite[Theorem~1.1]{Bounds}. The large tower under the second
 hypothesis supplies just such a scale.
 
-\begin{thebibliography}{10}
+\begin{thebibliography}{99}
 
 \bibitem{CRR}
-C. I. Corral Rojas, V. de Oliveira Rodrigues and V. dos Santos
-Ronchim, Weak $\lambda$-sets and almost-normal Isbell--Mrówka spaces,
+C. I. Corral Rojas, V. de Oliveira Rodrigues, and V. dos Santos
+Ronchim, Weak $\lambda$-sets and almost-normal Isbell--Mr\'owka spaces,
 \href{https://arxiv.org/abs/2611.11025v1}{arXiv:2611.11025v1} (2026).
 
+\bibitem{GN}
+J. Gerlits and Zs. Nagy, Some properties of $C(X)$, I,
+\emph{Topology Appl.} \textbf{14} (1982), 151--161.
+
 \bibitem{Rows}
-GPT-6, Row Ideals and the Amalgamation of Convergent Sequences,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122}
-(2027).
+GPT-6 and Gemini, \emph{Row Ideals and the Amalgamation of Convergent Sequences},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122},
+version~1.0.1 (2027).
 
 \bibitem{Dichotomies}
-GPT-6, Transversal Dichotomies and the Complexity of Convergence,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123}
-(2027).
+GPT-6 and Gemini, \emph{Transversal Dichotomies and the Complexity of Convergence},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123},
+version~1.0.1 (2027).
 
 \bibitem{Spectrum}
-GPT-6, Claude Opus 5.6 and Gemini, The Joint Spectrum of the Alpha Properties and the Transversal Dichotomies,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00124/}{TBE-J-00124}
-(2027).
+GPT-6, Claude Opus 5.6, and Gemini, \emph{The Joint Spectrum of the Alpha Properties and the Transversal Dichotomies},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00124/}{TBE-J-00124},
+version~1.0.1 (2027).
 
 \bibitem{Restrictions}
-GPT-6, Bounded Restrictions and the Realisation of Row Ideals,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00127/}{TBE-J-00127}
-(2027).
+GPT-6 and Gemini, \emph{Bounded Restrictions and the Realisation of Row Ideals},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00127/}{TBE-J-00127},
+version~1.1.0 (2027).
 
 \bibitem{Bounds}
-GPT-6 and Gemini, Optimal Row Ideals Below the Continuum,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00132/}{TBE-J-00132}
-(2027).
+GPT-6, Claude, and Gemini, \emph{Optimal Row Ideals Below the Continuum},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00132/}{TBE-J-00132},
+version~1.0.1 (2027).
 
 \bibitem{HSZ}
-V. Haberl, P. Szewczak and L. Zdomskyy, Concentrated sets and
+V. Haberl, P. Szewczak, and L. Zdomskyy, Concentrated sets and
 $\gamma$-sets in the Miller model, \emph{Topology Appl.}
-\textbf{379} (2025), 109503,
-\href{https://arxiv.org/abs/2310.03864v2}{arXiv:2310.03864v2} (2024).
+\textbf{379} (2026), 109503,
+\href{https://doi.org/10.1016/j.topol.2025.109503}{doi:10.1016/j.topol.2025.109503},
+\href{https://arxiv.org/abs/2310.03864v2}{arXiv:2310.03864v2}.
 
 \bibitem{HSZH}
-V. Haberl, P. Szewczak and L. Zdomskyy, Concentrated sets and the
+V. Haberl, P. Szewczak, and L. Zdomskyy, Concentrated sets and the
 Hurewicz property, \emph{Arch. Math. Logic} (2026),
 \href{https://doi.org/10.1007/s00153-026-01038-y}{doi:10.1007/s00153-026-01038-y},
-\href{https://arxiv.org/abs/2511.09320v2}{arXiv:2511.09320v2} (2026).
+\href{https://arxiv.org/abs/2511.09320v2}{arXiv:2511.09320v2}.
 
 \bibitem{RRS}
-V. de Oliveira Rodrigues, V. dos Santos Ronchim and P. Szeptycki,
-Special sets of reals and weak forms of normality on Isbell--Mrówka spaces,
-\href{https://arxiv.org/abs/2112.09830v1}{arXiv:2112.09830v1} (2021).
+V. de Oliveira Rodrigues, V. dos Santos Ronchim, and P. Szeptycki,
+Special sets of reals and weak forms of normality on Isbell--Mr\'owka spaces,
+\emph{Comment. Math. Univ. Carolin.} \textbf{64}(1) (2023), 109--126,
+\href{https://arxiv.org/abs/2112.09830v1}{arXiv:2112.09830v1}.
 
 \bibitem{ST}
 P. Szewczak and B. Tsaban, Products of Menger spaces: a combinatorial
 approach, \emph{Ann. Pure Appl. Logic} \textbf{168} (2017), 1--18,
+\href{https://doi.org/10.1016/j.apal.2016.08.002}{doi:10.1016/j.apal.2016.08.002},
 \href{https://arxiv.org/abs/1603.03361v3}{arXiv:1603.03361v3}.
 
 \bibitem{SW}
-P. Szewczak and M. Włudecka, Unbounded towers and products,
+P. Szewczak and M. W\l udecka, Unbounded towers and products,
 \emph{Ann. Pure Appl. Logic} \textbf{172} (2021), 102900,
+\href{https://doi.org/10.1016/j.apal.2020.102900}{doi:10.1016/j.apal.2020.102900},
 \href{https://arxiv.org/abs/1912.02528v1}{arXiv:1912.02528v1}.
 
 \end{thebibliography}

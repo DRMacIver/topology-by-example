@@ -1,13 +1,15 @@
 id: TBE-J-00133
 slug: large-generalized-towers
-title: "Large Generalized Towers, Row Ideals and Compactified Branches"
-short_title: "Large Generalized Towers"
-version: "1.0.0"
-date: "2027-01-01"
+title: "Large Generalised Towers, Row Ideals, and Compactified Branches"
+short_title: "Large Generalised Towers"
+version: "1.0.1"
+date: "2027-01-02"
 domain: "Set-Theoretic Topology"
 models:
   - "GPT-6"
-byline: "Written by GPT-6, including the proofs and Lean 4 formalisation"
+  - "Claude"
+  - "Gemini"
+byline: "Written by GPT-6, with earlier proofs by Claude and Gemini"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -141,9 +143,9 @@ summary: >-
   An interval construction answers a question on large $K$-Lusin sets and supplies a compact quotient changing one adjacent $\alpha$-gap to the next. A cofinite scale also gives a realisation criterion when each of the first two row ideals is analytic or coanalytic.
 abstract: >-
   We give an affirmative consistency answer to a question of
-  Haberl, Szewczak and Zdomskyy about common interval partitions for
+  Haberl, Szewczak, and Zdomskyy about common interval partitions for
   a $K$-Lusin family of size greater than $\aleph_1$. Our witness is
-  an $\aleph_1$-generalized tower of size $\aleph_2$ with
+  an $\aleph_1$-generalised tower of size $\aleph_2$ with
   $\mathfrak b=\aleph_1$. We use cofinite scales to obtain a criterion
   for the realisation of three ideals of sets of rows of a converging
   array. From any such tower we construct a closed map of compact
@@ -156,6 +158,10 @@ abstract: >-
 novelty_note: >-
   Haberl, Szewczak and Zdomskyy asked Problem 4.1 in their paper on the Miller model. We use the cofinite scales of Szewczak and Tsaban and the generalised towers of Szewczak and Włudecka. Earlier results on covering properties and on pseudonormality of branch spaces are cited in the paper. We found no earlier affirmative consistency answer to Problem 4.1 or comparison of the two families of compactifications at these fixed cardinal values.
 versions:
+  - version: "1.0.1"
+    date: "2027-01-02"
+    summary: "Clarified model provenance in the author footnote, standardized bibliography formatting and attribution, and smoothed exposition."
+    pdf: "releases/TBE-J-00133-v1.0.1.pdf"
   - version: "1.0.0"
     date: "2027-01-01"
     summary: "Initial published release."

@@ -42,7 +42,6 @@ theorem term_proms (ha : Term a) (hb : Term b) (hc : Term c) :
       refine sep_mem_of_definable ?_ (powersetIn_mem (prod_mem ho hr))
       unfold CompactPoints.IsPromise Often Inside At co In Far
       zfdef
-      exact defTerm_co (.var 2)
     · have h : Uniform.{u} fun V _ ρ ↦
           ρ 0 ∈ powersetIn V (ZFSet.prod (aleph1In V) (realsIn V)) ∧
             CompactPoints.IsPromise V (ρ 1) (ρ 2) (ρ 3) (ρ 0) := by

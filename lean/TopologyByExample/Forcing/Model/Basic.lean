@@ -9,7 +9,11 @@ public import Mathlib.SetTheory.ZFC.Ordinal
 public import TopologyByExample.Forcing.Logic.Realize
 
 /-!
-# Transitive models of ZFC
+# Transitive models of ZF and ZFC
+
+`TransitiveZF` assumes no choice principle. The interface `TransitiveModel`
+used by the forcing constructions adds the well-ordering principle.
+Both use transitive classes of well-founded extensional sets.
 
 A transitive model of ZFC is a transitive class of sets which satisfies the axioms
 (`TransitiveModel`); a countable transitive model is a `CTM`. The file proves closure under pairs,
@@ -17,6 +21,8 @@ unions and separation, defines the power set in the model, and derives functiona
 collection. The class of all sets is a transitive model.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+The separation of Choice was written by Codex (OpenAI's AI model) working under the
+direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -33,9 +39,9 @@ theorem realize_ball_of_transitive {M : Set ZFSet.{u}} (hM : IsTransitiveClass M
   rw [realize_ball]
   exact ⟨fun h x hx => h x (hM hk hx) hx, fun h x _ hx => h x hx⟩
 
-/-- A transitive subclass `M ⊆ ZFSet.{u}` satisfying all axioms of first-order ZFC.
+/-- A transitive subclass `M ⊆ ZFSet.{u}` satisfying the axioms of first-order ZF.
 Extensionality and Foundation are inherited automatically from `ZFSet.{u}`. -/
-class TransitiveModel (M : Set ZFSet.{u}) : Prop where
+class TransitiveZF (M : Set ZFSet.{u}) : Prop where
   /-- Transitivity: `x ∈ M` and `y ∈ x` imply `y ∈ M`. -/
   trans : IsTransitiveClass M
   /-- Nonemptiness (ensures `∅ ∈ M`). -/
@@ -55,17 +61,41 @@ class TransitiveModel (M : Set ZFSet.{u}) : Prop where
   collection : ∀ (φ : ZFFormula) (ρ : ℕ → ZFSet.{u}), (∀ i, ρ i ∈ M) → ∀ a ∈ M,
     (∀ x ∈ a, ∃ y ∈ M, Realize M φ (envCons x (envCons y ρ))) →
     ∃ b ∈ M, ∀ x ∈ a, ∃ y ∈ b, Realize M φ (envCons x (envCons y ρ))
-  /-- Choice: every set `a ∈ M` is the surjective image inside `M` of some ordinal `α ∈ M`. -/
-  choice : ∀ ⦃a : ZFSet.{u}⦄, a ∈ M →
+
+/-- A transitive model of ZF satisfying a specified additional hypothesis.
+The hypothesis can be a conjunction, a scheme or the satisfaction of a
+first-order theory. For results that apply in plain ZF use `TransitiveZF`. -/
+class ModelOf (A : Set ZFSet.{u} → Prop) (M : Set ZFSet.{u}) : Prop extends TransitiveZF M where
+  /-- The additional hypothesis is true in this model. -/
+  holds : A M
+
+/-- Every set of the model is enumerated by some ordinal in the model. -/
+def ChoiceIn (M : Set ZFSet.{u}) : Prop :=
+  ∀ ⦃a : ZFSet.{u}⦄, a ∈ M →
     ∃ α ∈ M, ZFSet.IsOrdinal α ∧ ∃ f ∈ M, ZFSet.IsFunc α a f ∧
       ∀ y ∈ a, ∃ ξ ∈ α, ZFSet.pair ξ y ∈ f
 
+/-- The hypotheses used by the forcing constructions. -/
+abbrev TransitiveModel (M : Set ZFSet.{u}) : Prop := ModelOf ChoiceIn M
+
+/-- The trivial additional hypothesis, for syntax that is uniform over ZF. -/
+def NoExtra (_M : Set ZFSet.{u}) : Prop := True
+
+/-- Plain ZF is obtained by taking the additional hypothesis to be empty. -/
+theorem TransitiveZF.noExtra (M : Set ZFSet.{u}) [TransitiveZF M] : ModelOf NoExtra M :=
+  { toTransitiveZF := inferInstance, holds := trivial }
+
 namespace TransitiveModel
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+/-- The extra axiom in a transitive model of ZFC. -/
+theorem choice {M : Set ZFSet.{u}} [h : TransitiveModel M] : ChoiceIn M := h.holds
 
-/-- Every transitive model of ZFC contains `∅`. -/
-theorem empty_mem (M : Set ZFSet.{u}) [TransitiveModel M] : (∅ : ZFSet.{u}) ∈ M :=
+export TransitiveZF (trans nonempty upair_mem sUnion_mem omega_mem powerset separation collection)
+
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
+
+/-- Every transitive model of ZF contains `∅`. -/
+theorem empty_mem (M : Set ZFSet.{u}) [TransitiveZF M] : (∅ : ZFSet.{u}) ∈ M :=
   TransitiveModel.trans (M := M) (TransitiveModel.omega_mem (M := M)) ZFSet.omega_zero
 
 /-- Singletons of elements of `M` belong to `M`. -/
@@ -88,7 +118,7 @@ theorem insert_mem {x y : ZFSet.{u}} (hx : x ∈ M) (hy : y ∈ M) : insert x y 
 open scoped Classical in
 /-- Relative powerset of `x ∈ M` inside `M`: the unique `p ∈ M` whose members are all
 subsets of `x` belonging to `M`. -/
-def powersetIn (M : Set ZFSet.{u}) [TransitiveModel M] (x : ZFSet.{u}) : ZFSet.{u} :=
+def powersetIn (M : Set ZFSet.{u}) [TransitiveZF M] (x : ZFSet.{u}) : ZFSet.{u} :=
   if hx : x ∈ M then Classical.choose (TransitiveModel.powerset hx) else ∅
 
 theorem powersetIn_mem {x : ZFSet.{u}} (hx : x ∈ M) : powersetIn M x ∈ M := by
@@ -147,27 +177,59 @@ theorem replacement {φ : ZFFormula} {ρ : ℕ → ZFSet.{u}} (hρ : ∀ i, ρ i
 
 end TransitiveModel
 
-/-- An inclusion `M ⊆ N` between two transitive models of ZFC. -/
-class TransitiveSubmodel (M N : Set ZFSet.{u}) [TransitiveModel M] [TransitiveModel N] : Prop where
+/-- An inclusion between two transitive models of ZF. -/
+class TransitiveSubmodel (M N : Set ZFSet.{u}) [TransitiveZF M] [TransitiveZF N] : Prop where
   /-- Every set in `M` belongs to `N`. -/
   subset : M ⊆ N
 
-/-- A bundled countable transitive model of ZFC. -/
-structure CTM : Type (u + 1) where
+/-- A countable transitive model of ZF with a specified additional hypothesis.
+Countability here is always external. -/
+structure CTMOf (Δ : Set ZFSet.{u} → Prop) : Type (u + 1) where
   /-- The underlying transitive class of sets. -/
   carrier : Set ZFSet.{u}
-  /-- Proof that `carrier` is a transitive model of ZFC. -/
-  [model : TransitiveModel carrier]
-  /-- Countability of the model. -/
+  /-- ZF and the chosen additional hypothesis hold in this class. -/
+  [model : ModelOf Δ carrier]
+  /-- Countability of the model in the ambient universe. -/
   countable : carrier.Countable
 
-attribute [instance] CTM.model
+attribute [instance] CTMOf.model
+
+/-- The historical ZFC interface for models with a well-order of every set. -/
+abbrev CTM := CTMOf.{u} ChoiceIn
+
+namespace CTMOf
+
+variable {Δ Γ : Set ZFSet.{u} → Prop}
+
+/-- Read the extra hypothesis on a bundled model. -/
+theorem holds (M : CTMOf Δ) : Δ M.carrier := M.model.holds
+
+/-- Record another property of the very same model. -/
+def withHypothesis (M : CTMOf Δ) (h : Γ M.carrier) : CTMOf Γ where
+  carrier := M.carrier
+  model := { toTransitiveZF := M.model.toTransitiveZF, holds := h }
+  countable := M.countable
+
+/-- Forget additional hypotheses. -/
+def toZF (M : CTMOf Δ) : CTMOf NoExtra := M.withHypothesis trivial
 
 /-- Countable transitive models are determined by their carriers. -/
-theorem CTM.eq_of_carrier_eq {M N : CTM.{u}} (h : M.carrier = N.carrier) : M = N := by
+theorem eq_of_carrier_eq {M N : CTMOf Δ} (h : M.carrier = N.carrier) : M = N := by
   cases M
   cases N
   congr
+
+end CTMOf
+
+namespace CTM
+
+/-- Projection specialized to models of ZFC, also usable as a function. -/
+abbrev carrier (M : CTM.{u}) := CTMOf.carrier M
+
+theorem eq_of_carrier_eq {M N : CTM.{u}} (h : M.carrier = N.carrier) : M = N :=
+  CTMOf.eq_of_carrier_eq h
+
+end CTM
 
 /-- The ambient universe `Set.univ : Set ZFSet.{u}` is itself a transitive model of ZFC. -/
 instance instTransitiveModelUniv : TransitiveModel (Set.univ : Set ZFSet.{u}) where
@@ -184,7 +246,7 @@ instance instTransitiveModelUniv : TransitiveModel (Set.univ : Set ZFSet.{u}) wh
     refine ⟨ZFSet.range f, trivial, fun x hx => ?_⟩
     refine ⟨f ⟨x, hx⟩, ZFSet.mem_range_self (⟨x, hx⟩ : a), ?_⟩
     exact (Classical.choose_spec (hex x hx)).2
-  choice a _ := by
+  holds := fun a _ => by
     let α := Shrink.{u} a
     let r : α → α → Prop := WellOrderingRel
     let o : Ordinal.{u} := Ordinal.type r
@@ -219,7 +281,7 @@ instance instTransitiveModelUniv : TransitiveModel (Set.univ : Set ZFSet.{u}) wh
       simp [idx]
 
 /-- Every transitive model is a transitive submodel of `Set.univ : Set ZFSet.{u}`. -/
-instance instTransitiveSubmodelUniv (M : Set ZFSet.{u}) [TransitiveModel M] :
+instance instTransitiveSubmodelUniv (M : Set ZFSet.{u}) [TransitiveZF M] :
     TransitiveSubmodel M Set.univ where
   subset := Set.subset_univ M
 

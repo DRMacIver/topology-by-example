@@ -1,53 +1,15 @@
-A projection of a product can turn disjoint rows into identical ones.
-This matters if the conclusion is supposed to keep almost the
-whole of a row. An infinite intersection is easier to lift, since
-we can first discard as many points as necessary to separate
-the images.
+Projecting a product space onto one of its factors can turn pairwise disjoint rows into overlapping—or even identical—sets. That distinction governs whether selection principles survive products: whereas an infinite intersection lifts easily, since the rows can first be thinned to infinite subsets with pairwise disjoint images, retaining all but finitely many points of a row forces control over repeated values across distinct rows.
 
-This distinction explains why the two
-[transversal dichotomies](https://topologybyexample.com/journal/00123/)
-react differently to products. Multiplying by a nonempty
-$\alpha_3$-space preserves and reflects partial transversal dichotomy.
-For the full dichotomy even one converging sequence with its limit
-tests arbitrary overlaps on the other factor.
+Accordingly, the two [transversal dichotomies](https://topologybyexample.com/journal/00123/) behave very differently under products. Multiplying by any nonempty $\alpha_3$-space preserves and reflects the partial transversal dichotomy. For the full dichotomy, however, multiplying by even a single convergent sequence with its limit turns the test on the first factor into an unrestricted dichotomy allowing arbitrary overlap between rows.
 
-### What the square sees
+### Unrestricted overlap and binary products
 
-Allow arbitrary overlaps in the full dichotomy. Every thinning
-must still admit a convergent set hitting every thinned row,
-and the conclusion still asks for cofinite capture on infinitely
-many original rows. This unrestricted test on $X$ is equivalent
-to the ordinary full dichotomy on $X^2$, on $X^{\mathbb N}$
-and on $X$ times a convergent sequence with its limit.
+In the unrestricted full dichotomy ($\mathsf{U}$), every thinning of an array with possibly overlapping rows must admit a convergent set hitting each thinned row, and the conclusion demands a single convergent set capturing all but finitely many points of infinitely many original rows. For any space $X$, $\mathsf{U}$ on $X$ is equivalent to the ordinary full dichotomy on the square $X^2$, on the countable power $X^{\mathbb{N}}$, and on the product $X \times S$ with a convergent sequence and its limit $S$. For an $\alpha_2$-space, this equivalence bridges the remaining gap all the way to $\alpha_1$: applying $\mathsf{U}$ to the successive finite unions $R_0 \cup \cdots \cup R_n$ captures tails of every original row.
 
-For an $\alpha_2$-space this changes the question from
-$\alpha_{1.5}$ to $\alpha_1$. To see why, try replacing a sequence
-of rows by their successive finite unions. Keeping a tail of even
-infinitely many of these unions keeps a tail of every original row.
+The same distinction can be measured along inducing maps by duplicating points into topologically indistinguishable fibres. Any fixed uniform finite bound on fibre cardinalities preserves the full dichotomy, whereas a space satisfies $\mathsf{U}$ precisely when the full dichotomy persists under every finite-to-one inducing map having only countably many nonsingleton fibres. Binary products follow completely from this principle. Writing $\mathsf{F}$ for the ordinary full dichotomy, for nonempty $X$ and $Y$ the property $\mathsf{F}(X \times Y)$ is equivalent to $\mathsf{F}(X)$ and $\mathsf{F}(Y)$ together with the requirement that the existence of a convergent sequence of distinct points in either factor forces $\mathsf{U}$ on the other.
 
-The same distinction can be tested by replacing points by finite
-sets of topologically indistinguishable copies. Any fixed finite
-bound on their numbers preserves the full dichotomy. The unrestricted
-condition holds exactly when the full dichotomy survives every such
-replacement with finite multiplicities and only countably many
-points duplicated.
+### Arbitrary products and power reductions
 
-### Two choices in a product
+For general products, two cardinal invariants separate the two obstructions to retaining tails across infinitely many rows—choosing which rows to keep and choosing how far along each row to begin. Below the bounding number $\mathfrak b$, cofinite conditions on individual factors can be merged simultaneously, while the groupwise density number $\mathfrak g$ governs agreements on row index sets. Conversely, whenever at least $\mathfrak b$ factors are non-indiscrete, both the full and partial transversal dichotomies fail in every nonempty product.
 
-For a convergent set capturing almost all of each of infinitely
-many rows, which rows can we take, and where can we start their
-tails? The groupwise density number governs one sufficient
-condition for agreeing on the rows, and the bounding number gives
-the exact obstruction to a general theorem for products of
-$\alpha_1$-spaces. At least $\mathfrak b$ non-indiscrete factors
-force both dichotomies to fail in a nonempty product.
-
-If a product of spaces satisfying the unrestricted full dichotomy
-loses that property, there is a witness at the very same exponent
-among powers of countable Hausdorff Fréchet–Urysohn spaces with one
-nonisolated point. At exponents at least $\mathfrak b$ the ordinary
-convergent sequence with its limit works. Below $\mathfrak b$
-we put the different convergence tests on almost disjoint subsets
-of one countable set. In this construction every array
-satisfying the full thinning hypothesis then lives, up to finite
-errors in each row, on just finitely many of these subsets.
+Moreover, any failure of productivity for the unrestricted full dichotomy at an exponent $I$ can already be witnessed at the very same exponent by a power $Y^I$ of a single countably infinite Hausdorff Fréchet–Urysohn space $Y$ having one nonisolated point. At exponents of cardinality at least $\mathfrak b$, the convergent sequence $S$ itself serves as $Y$; below $\mathfrak b$, distinct coordinate convergence tests are placed on pairwise almost disjoint subsets of $\mathbb{N}$ so that any array satisfying the full thinning hypothesis stays, modulo finite errors per row, within finitely many branches.

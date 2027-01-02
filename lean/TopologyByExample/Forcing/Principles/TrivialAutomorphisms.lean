@@ -100,7 +100,7 @@ sets. -/
 
 /-- In the model `M` every automorphism of the subsets of `ω` modulo finite sets is induced by a
 relation with finite rows. -/
-@[expose] def AutomorphismsInducedIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
+@[expose] def AutomorphismsInducedIn (M : Set ZFSet.{u}) [TransitiveZF M] : Prop :=
   ∀ F ∈ M, ZFSet.IsFunc (powersetIn M ZFSet.omega) (powersetIn M ZFSet.omega) F →
     LiftsAut (powersetIn M ZFSet.omega) ZFSet.omega F →
     ∃ G ∈ M, G ⊆ ZFSet.prod ZFSet.omega ZFSet.omega ∧

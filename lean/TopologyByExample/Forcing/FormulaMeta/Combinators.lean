@@ -42,12 +42,14 @@ namespace TopologyByExample.Forcing.FormulaMeta
 
 open TransitiveModel TreePoset CaptureFormula
 
+variable {Δ : Set ZFSet.{u} → Prop}
+
 /-! ### Bridges between definability layers -/
 
 /-- Specialize a `TreePoset.Uniform` predicate to `DefinablePred V`. -/
 theorem uniform_toDefinablePred
-    {P : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → Prop}
-    (h : Uniform P) (V : Set ZFSet.{u}) [TransitiveModel V] :
+    {P : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V], (ℕ → ZFSet.{u}) → Prop}
+    (h : UniformOver Δ P) (V : Set ZFSet.{u}) [ModelOf Δ V] :
     DefinablePred V (P V) := by
   obtain ⟨φ, hφ⟩ := h
   refine ⟨φ.reindex (2 * ·), fun _ ↦ ∅, fun _ ↦ empty_mem V, fun ρ hρ ↦ ?_⟩
@@ -59,7 +61,7 @@ theorem uniform_toDefinablePred
 /-- Specialize a `PureDelta0` predicate to `DefinablePred V`. -/
 theorem pureDelta0_toDefinablePred {P : (ℕ → ZFSet.{u}) → Prop} (h : PureDelta0 P)
     (V : Set ZFSet.{u}) [TransitiveModel V] : DefinablePred V P :=
-  uniform_toDefinablePred (Uniform.bounded h) V
+  uniform_toDefinablePred (Δ := ChoiceIn) (Uniform.bounded h) V
 
 /-- Convert a parameter-free `PureFormula` into a closed `ZFFormula.IsSentence`. -/
 theorem pureFormula_toSentence {P : Set ZFSet.{u} → Prop}
@@ -72,10 +74,10 @@ theorem pureFormula_toSentence {P : Set ZFSet.{u} → Prop}
     fun T hT hne ρ hρ ↦ realize_closeAll hne φ.freeBound φ (P T) (hφ T hT) ρ hρ⟩
 
 /-- Convert a parameter-free `Uniform` predicate into a closed `ZFFormula.IsSentence`. -/
-theorem uniform_toSentence {P : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], Prop}
-    (h : Uniform fun V _ _ ↦ P V) :
+theorem uniform_toSentence {P : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V], Prop}
+    (h : UniformOver Δ fun V _ _ ↦ P V) :
     ∃ φ : ZFFormula, φ.IsSentence ∧
-      ∀ (V : Set ZFSet.{u}) [TransitiveModel V] (ρ : ℕ → ZFSet.{u}),
+      ∀ (V : Set ZFSet.{u}) [ModelOf Δ V] (ρ : ℕ → ZFSet.{u}),
         (∀ i, ρ i ∈ V) → (Realize V φ ρ ↔ P V) := by
   obtain ⟨φ, hφ⟩ := h
   exact ⟨closeAll φ.freeBound φ, isSentence_closeAll φ,
@@ -92,10 +94,10 @@ theorem d0_false : PureDelta0 (fun _ : ℕ → ZFSet.{u} ↦ False) :=
   d0_true.not.of_iff fun _ ↦ by simp
 
 /-- `True` is `Uniform`. -/
-theorem u_true : Uniform.{u} fun _ _ _ ↦ True := .bounded d0_true
+theorem u_true : UniformOver Δ fun _ _ _ ↦ True := .bounded d0_true
 
 /-- `False` is `Uniform`. -/
-theorem u_false : Uniform.{u} fun _ _ _ ↦ False := .bounded d0_false
+theorem u_false : UniformOver Δ fun _ _ _ ↦ False := .bounded d0_false
 
 /-- `True` is `PureFormula`. -/
 theorem pf_true : PureFormula (fun _ (_ : ℕ → ZFSet.{u}) ↦ True) := d0_true.toPureFormula
@@ -104,21 +106,21 @@ theorem pf_true : PureFormula (fun _ (_ : ℕ → ZFSet.{u}) ↦ True) := d0_tru
 theorem pf_false : PureFormula (fun _ (_ : ℕ → ZFSet.{u}) ↦ False) := d0_false.toPureFormula
 
 /-- Shift a `Term` across `n` bound variables. -/
-theorem term_shiftN {t : ∀ (V : Set ZFSet.{u}) [TransitiveModel V],
-    (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : Term t) (n : ℕ) :
-    Term fun V _ ρ ↦ t V (fun i ↦ ρ (i + n)) := by
+theorem term_shiftN {t : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V],
+    (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : TermOver Δ t) (n : ℕ) :
+    TermOver Δ fun V _ ρ ↦ t V (fun i ↦ ρ (i + n)) := by
   induction n with
   | zero => exact ht
   | succ n ih => exact ih.shift
 
 /-- Shift a `Uniform` predicate across one bound variable. -/
-theorem u_shift {P : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → Prop}
-    (h : Uniform P) : Uniform fun V _ ρ ↦ P V (fun i ↦ ρ (i + 1)) :=
+theorem u_shift {P : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V], (ℕ → ZFSet.{u}) → Prop}
+    (h : UniformOver Δ P) : UniformOver Δ fun V _ ρ ↦ P V (fun i ↦ ρ (i + 1)) :=
   (h.reindex (· + 1)).of_iff fun _ _ _ _ ↦ Iff.rfl
 
 /-- Shift a `Uniform` predicate across `n` bound variables. -/
-theorem u_shiftN {P : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → Prop}
-    (h : Uniform P) (n : ℕ) : Uniform fun V _ ρ ↦ P V (fun i ↦ ρ (i + n)) :=
+theorem u_shiftN {P : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V], (ℕ → ZFSet.{u}) → Prop}
+    (h : UniformOver Δ P) (n : ℕ) : UniformOver Δ fun V _ ρ ↦ P V (fun i ↦ ρ (i + n)) :=
   (h.reindex (· + n)).of_iff fun _ _ _ _ ↦ Iff.rfl
 
 /-- Shift a `PureDelta0` predicate across `n` bound variables. -/
@@ -134,24 +136,24 @@ theorem pf_shiftN {P : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} (h : Pure
 /-! ### Higher-arity `app₄`, `app₅`, `app₆` for `CaptureFormula` -/
 
 /-- Substitute four `Term`s into a 4-ary `Uniform` relation. -/
-theorem app₄ {R : ∀ (V : Set ZFSet.{u}) [TransitiveModel V],
+theorem app₄ {R : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V],
       ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
-    {t₁ t₂ t₃ t₄ : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
-    (h : Uniform fun V _ ρ ↦ R V (ρ 0) (ρ 1) (ρ 2) (ρ 3))
-    (h₁ : Term t₁) (h₂ : Term t₂) (h₃ : Term t₃) (h₄ : Term t₄) :
-    Uniform fun V _ ρ ↦ R V (t₁ V ρ) (t₂ V ρ) (t₃ V ρ) (t₄ V ρ) := by
-  have q₃ : Uniform fun V _ ρ ↦ ∃ x₄ ∈ V,
+    {t₁ t₂ t₃ t₄ : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
+    (h : UniformOver Δ fun V _ ρ ↦ R V (ρ 0) (ρ 1) (ρ 2) (ρ 3))
+    (h₁ : TermOver Δ t₁) (h₂ : TermOver Δ t₂) (h₃ : TermOver Δ t₃) (h₄ : TermOver Δ t₄) :
+    UniformOver Δ fun V _ ρ ↦ R V (t₁ V ρ) (t₂ V ρ) (t₃ V ρ) (t₄ V ρ) := by
+  have q₃ : UniformOver Δ fun V _ ρ ↦ ∃ x₄ ∈ V,
       x₄ = t₄ V (fun i ↦ ρ (i + 3)) ∧ R V (ρ 2) (ρ 1) (ρ 0) x₄ :=
     ex ((term_shiftN h₄ 3).graph.and
       ((h.reindex (fun | 0 => 3 | 1 => 2 | 2 => 1 | _ => 0)).of_iff fun _ _ _ _ ↦ Iff.rfl))
-  have q₂ : Uniform fun V _ ρ ↦ ∃ x₃ ∈ V, x₃ = t₃ V (fun i ↦ ρ (i + 2)) ∧
+  have q₂ : UniformOver Δ fun V _ ρ ↦ ∃ x₃ ∈ V, x₃ = t₃ V (fun i ↦ ρ (i + 2)) ∧
       ∃ x₄ ∈ V, x₄ = t₄ V (fun i ↦ ρ (i + 2)) ∧ R V (ρ 1) (ρ 0) x₃ x₄ :=
     ex ((term_shiftN h₃ 2).graph.and q₃)
-  have q₁ : Uniform fun V _ ρ ↦ ∃ x₂ ∈ V, x₂ = t₂ V (fun i ↦ ρ (i + 1)) ∧
+  have q₁ : UniformOver Δ fun V _ ρ ↦ ∃ x₂ ∈ V, x₂ = t₂ V (fun i ↦ ρ (i + 1)) ∧
       ∃ x₃ ∈ V, x₃ = t₃ V (fun i ↦ ρ (i + 1)) ∧
       ∃ x₄ ∈ V, x₄ = t₄ V (fun i ↦ ρ (i + 1)) ∧ R V (ρ 0) x₂ x₃ x₄ :=
     ex (h₂.shift.graph.and q₂)
-  have q₀ : Uniform fun V _ ρ ↦ ∃ x₁ ∈ V, x₁ = t₁ V ρ ∧ ∃ x₂ ∈ V, x₂ = t₂ V ρ ∧
+  have q₀ : UniformOver Δ fun V _ ρ ↦ ∃ x₁ ∈ V, x₁ = t₁ V ρ ∧ ∃ x₂ ∈ V, x₂ = t₂ V ρ ∧
       ∃ x₃ ∈ V, x₃ = t₃ V ρ ∧ ∃ x₄ ∈ V, x₄ = t₄ V ρ ∧ R V x₁ x₂ x₃ x₄ :=
     ex (h₁.graph.and q₁)
   exact q₀.of_iff fun V _ ρ hρ ↦
@@ -160,29 +162,30 @@ theorem app₄ {R : ∀ (V : Set ZFSet.{u}) [TransitiveModel V],
        _, h₃.mem V ρ hρ, rfl, _, h₄.mem V ρ hρ, rfl, hr⟩⟩
 
 /-- Substitute five `Term`s into a 5-ary `Uniform` relation. -/
-theorem app₅ {R : ∀ (V : Set ZFSet.{u}) [TransitiveModel V],
+theorem app₅ {R : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V],
       ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
-    {t₁ t₂ t₃ t₄ t₅ : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
-    (h : Uniform fun V _ ρ ↦ R V (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4))
-    (h₁ : Term t₁) (h₂ : Term t₂) (h₃ : Term t₃) (h₄ : Term t₄) (h₅ : Term t₅) :
-    Uniform fun V _ ρ ↦ R V (t₁ V ρ) (t₂ V ρ) (t₃ V ρ) (t₄ V ρ) (t₅ V ρ) := by
-  have q₄ : Uniform fun V _ ρ ↦ ∃ x₅ ∈ V,
+    {t₁ t₂ t₃ t₄ t₅ : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
+    (h : UniformOver Δ fun V _ ρ ↦ R V (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4))
+    (h₁ : TermOver Δ t₁) (h₂ : TermOver Δ t₂) (h₃ : TermOver Δ t₃)
+    (h₄ : TermOver Δ t₄) (h₅ : TermOver Δ t₅) :
+    UniformOver Δ fun V _ ρ ↦ R V (t₁ V ρ) (t₂ V ρ) (t₃ V ρ) (t₄ V ρ) (t₅ V ρ) := by
+  have q₄ : UniformOver Δ fun V _ ρ ↦ ∃ x₅ ∈ V,
       x₅ = t₅ V (fun i ↦ ρ (i + 4)) ∧ R V (ρ 3) (ρ 2) (ρ 1) (ρ 0) x₅ :=
     ex ((term_shiftN h₅ 4).graph.and
       ((h.reindex (fun | 0 => 4 | 1 => 3 | 2 => 2 | 3 => 1 | _ => 0)).of_iff fun _ _ _ _ ↦ Iff.rfl))
-  have q₃ : Uniform fun V _ ρ ↦ ∃ x₄ ∈ V, x₄ = t₄ V (fun i ↦ ρ (i + 3)) ∧
+  have q₃ : UniformOver Δ fun V _ ρ ↦ ∃ x₄ ∈ V, x₄ = t₄ V (fun i ↦ ρ (i + 3)) ∧
       ∃ x₅ ∈ V, x₅ = t₅ V (fun i ↦ ρ (i + 3)) ∧ R V (ρ 2) (ρ 1) (ρ 0) x₄ x₅ :=
     ex ((term_shiftN h₄ 3).graph.and q₄)
-  have q₂ : Uniform fun V _ ρ ↦ ∃ x₃ ∈ V, x₃ = t₃ V (fun i ↦ ρ (i + 2)) ∧
+  have q₂ : UniformOver Δ fun V _ ρ ↦ ∃ x₃ ∈ V, x₃ = t₃ V (fun i ↦ ρ (i + 2)) ∧
       ∃ x₄ ∈ V, x₄ = t₄ V (fun i ↦ ρ (i + 2)) ∧
       ∃ x₅ ∈ V, x₅ = t₅ V (fun i ↦ ρ (i + 2)) ∧ R V (ρ 1) (ρ 0) x₃ x₄ x₅ :=
     ex ((term_shiftN h₃ 2).graph.and q₃)
-  have q₁ : Uniform fun V _ ρ ↦ ∃ x₂ ∈ V, x₂ = t₂ V (fun i ↦ ρ (i + 1)) ∧
+  have q₁ : UniformOver Δ fun V _ ρ ↦ ∃ x₂ ∈ V, x₂ = t₂ V (fun i ↦ ρ (i + 1)) ∧
       ∃ x₃ ∈ V, x₃ = t₃ V (fun i ↦ ρ (i + 1)) ∧
       ∃ x₄ ∈ V, x₄ = t₄ V (fun i ↦ ρ (i + 1)) ∧
       ∃ x₅ ∈ V, x₅ = t₅ V (fun i ↦ ρ (i + 1)) ∧ R V (ρ 0) x₂ x₃ x₄ x₅ :=
     ex (h₂.shift.graph.and q₂)
-  have q₀ : Uniform fun V _ ρ ↦ ∃ x₁ ∈ V, x₁ = t₁ V ρ ∧ ∃ x₂ ∈ V, x₂ = t₂ V ρ ∧
+  have q₀ : UniformOver Δ fun V _ ρ ↦ ∃ x₁ ∈ V, x₁ = t₁ V ρ ∧ ∃ x₂ ∈ V, x₂ = t₂ V ρ ∧
       ∃ x₃ ∈ V, x₃ = t₃ V ρ ∧ ∃ x₄ ∈ V, x₄ = t₄ V ρ ∧
       ∃ x₅ ∈ V, x₅ = t₅ V ρ ∧ R V x₁ x₂ x₃ x₄ x₅ :=
     ex (h₁.graph.and q₁)
@@ -193,36 +196,37 @@ theorem app₅ {R : ∀ (V : Set ZFSet.{u}) [TransitiveModel V],
        _, h₃.mem V ρ hρ, rfl, _, h₄.mem V ρ hρ, rfl, _, h₅.mem V ρ hρ, rfl, hr⟩⟩
 
 /-- Substitute six `Term`s into a 6-ary `Uniform` relation. -/
-theorem app₆ {R : ∀ (V : Set ZFSet.{u}) [TransitiveModel V],
+theorem app₆ {R : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V],
       ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
-    {t₁ t₂ t₃ t₄ t₅ t₆ : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
-    (h : Uniform fun V _ ρ ↦ R V (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5))
-    (h₁ : Term t₁) (h₂ : Term t₂) (h₃ : Term t₃) (h₄ : Term t₄) (h₅ : Term t₅) (h₆ : Term t₆) :
-    Uniform fun V _ ρ ↦ R V (t₁ V ρ) (t₂ V ρ) (t₃ V ρ) (t₄ V ρ) (t₅ V ρ) (t₆ V ρ) := by
-  have q₅ : Uniform fun V _ ρ ↦ ∃ x₆ ∈ V,
+    {t₁ t₂ t₃ t₄ t₅ t₆ : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
+    (h : UniformOver Δ fun V _ ρ ↦ R V (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5))
+    (h₁ : TermOver Δ t₁) (h₂ : TermOver Δ t₂) (h₃ : TermOver Δ t₃)
+    (h₄ : TermOver Δ t₄) (h₅ : TermOver Δ t₅) (h₆ : TermOver Δ t₆) :
+    UniformOver Δ fun V _ ρ ↦ R V (t₁ V ρ) (t₂ V ρ) (t₃ V ρ) (t₄ V ρ) (t₅ V ρ) (t₆ V ρ) := by
+  have q₅ : UniformOver Δ fun V _ ρ ↦ ∃ x₆ ∈ V,
       x₆ = t₆ V (fun i ↦ ρ (i + 5)) ∧ R V (ρ 4) (ρ 3) (ρ 2) (ρ 1) (ρ 0) x₆ :=
     ex ((term_shiftN h₆ 5).graph.and
       ((h.reindex (fun | 0 => 5 | 1 => 4 | 2 => 3 | 3 => 2 | 4 => 1 | _ => 0)).of_iff
         fun _ _ _ _ ↦ Iff.rfl))
-  have q₄ : Uniform fun V _ ρ ↦ ∃ x₅ ∈ V, x₅ = t₅ V (fun i ↦ ρ (i + 4)) ∧
+  have q₄ : UniformOver Δ fun V _ ρ ↦ ∃ x₅ ∈ V, x₅ = t₅ V (fun i ↦ ρ (i + 4)) ∧
       ∃ x₆ ∈ V, x₆ = t₆ V (fun i ↦ ρ (i + 4)) ∧ R V (ρ 3) (ρ 2) (ρ 1) (ρ 0) x₅ x₆ :=
     ex ((term_shiftN h₅ 4).graph.and q₅)
-  have q₃ : Uniform fun V _ ρ ↦ ∃ x₄ ∈ V, x₄ = t₄ V (fun i ↦ ρ (i + 3)) ∧
+  have q₃ : UniformOver Δ fun V _ ρ ↦ ∃ x₄ ∈ V, x₄ = t₄ V (fun i ↦ ρ (i + 3)) ∧
       ∃ x₅ ∈ V, x₅ = t₅ V (fun i ↦ ρ (i + 3)) ∧
       ∃ x₆ ∈ V, x₆ = t₆ V (fun i ↦ ρ (i + 3)) ∧ R V (ρ 2) (ρ 1) (ρ 0) x₄ x₅ x₆ :=
     ex ((term_shiftN h₄ 3).graph.and q₄)
-  have q₂ : Uniform fun V _ ρ ↦ ∃ x₃ ∈ V, x₃ = t₃ V (fun i ↦ ρ (i + 2)) ∧
+  have q₂ : UniformOver Δ fun V _ ρ ↦ ∃ x₃ ∈ V, x₃ = t₃ V (fun i ↦ ρ (i + 2)) ∧
       ∃ x₄ ∈ V, x₄ = t₄ V (fun i ↦ ρ (i + 2)) ∧
       ∃ x₅ ∈ V, x₅ = t₅ V (fun i ↦ ρ (i + 2)) ∧
       ∃ x₆ ∈ V, x₆ = t₆ V (fun i ↦ ρ (i + 2)) ∧ R V (ρ 1) (ρ 0) x₃ x₄ x₅ x₆ :=
     ex ((term_shiftN h₃ 2).graph.and q₃)
-  have q₁ : Uniform fun V _ ρ ↦ ∃ x₂ ∈ V, x₂ = t₂ V (fun i ↦ ρ (i + 1)) ∧
+  have q₁ : UniformOver Δ fun V _ ρ ↦ ∃ x₂ ∈ V, x₂ = t₂ V (fun i ↦ ρ (i + 1)) ∧
       ∃ x₃ ∈ V, x₃ = t₃ V (fun i ↦ ρ (i + 1)) ∧
       ∃ x₄ ∈ V, x₄ = t₄ V (fun i ↦ ρ (i + 1)) ∧
       ∃ x₅ ∈ V, x₅ = t₅ V (fun i ↦ ρ (i + 1)) ∧
       ∃ x₆ ∈ V, x₆ = t₆ V (fun i ↦ ρ (i + 1)) ∧ R V (ρ 0) x₂ x₃ x₄ x₅ x₆ :=
     ex (h₂.shift.graph.and q₂)
-  have q₀ : Uniform fun V _ ρ ↦ ∃ x₁ ∈ V, x₁ = t₁ V ρ ∧ ∃ x₂ ∈ V, x₂ = t₂ V ρ ∧
+  have q₀ : UniformOver Δ fun V _ ρ ↦ ∃ x₁ ∈ V, x₁ = t₁ V ρ ∧ ∃ x₂ ∈ V, x₂ = t₂ V ρ ∧
       ∃ x₃ ∈ V, x₃ = t₃ V ρ ∧ ∃ x₄ ∈ V, x₄ = t₄ V ρ ∧
       ∃ x₅ ∈ V, x₅ = t₅ V ρ ∧ ∃ x₆ ∈ V, x₆ = t₆ V ρ ∧ R V x₁ x₂ x₃ x₄ x₅ x₆ :=
     ex (h₁.graph.and q₁)
@@ -243,10 +247,10 @@ private theorem pair_mem_witness {p x y : ZFSet.{u}} (he : p = ZFSet.pair x y) :
     ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl)⟩
 
 /-- Bounded existential quantifier over ordered pairs in a `Term` for `Uniform`. -/
-theorem u_bex_pair {t : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
-    {P : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → Prop}
-    (ht : Term t) (hP : Uniform P) :
-    Uniform fun V _ ρ ↦ ∃ x y, ZFSet.pair x y ∈ t V ρ ∧ P V (envCons y (envCons x ρ)) := by
+theorem u_bex_pair {t : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
+    {P : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V], (ℕ → ZFSet.{u}) → Prop}
+    (ht : TermOver Δ t) (hP : UniformOver Δ P) :
+    UniformOver Δ fun V _ ρ ↦ ∃ x y, ZFSet.pair x y ∈ t V ρ ∧ P V (envCons y (envCons x ρ)) := by
   have h := ((CaptureFormula.mem (.pair (.var 1) (.var 0)) ht.shift.shift).and hP).ex.ex
   refine h.of_iff fun V _ ρ hρ ↦ ?_
   constructor
@@ -257,29 +261,29 @@ theorem u_bex_pair {t : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZF
     exact ⟨x, trans (trans hpt hu) hx, y, trans (trans hpt hv) hy, hp, hp'⟩
 
 /-- Bounded universal quantifier over ordered pairs in a `Term` for `Uniform`. -/
-theorem u_ball_pair {t : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
-    {P : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → Prop}
-    (ht : Term t) (hP : Uniform P) :
-    Uniform fun V _ ρ ↦ ∀ x y, ZFSet.pair x y ∈ t V ρ → P V (envCons y (envCons x ρ)) :=
+theorem u_ball_pair {t : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
+    {P : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V], (ℕ → ZFSet.{u}) → Prop}
+    (ht : TermOver Δ t) (hP : UniformOver Δ P) :
+    UniformOver Δ fun V _ ρ ↦ ∀ x y, ZFSet.pair x y ∈ t V ρ → P V (envCons y (envCons x ρ)) :=
   (u_bex_pair ht hP.not).not.of_iff fun _ _ _ _ ↦ by push Not; rfl
 
 /-! ### Standard `Term` library -/
 
 section TermLib
 
-variable {t s : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
+variable {t s : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
 
 /-- Constant `Term` for `zfNat n`. -/
-theorem term_zfNat (n : ℕ) : Term.{u} fun _ _ _ ↦ zfNat.{u} n := by
+theorem term_zfNat (n : ℕ) : TermOver Δ fun _ _ _ ↦ zfNat.{u} n := by
   induction n with
-  | zero => exact Term.empty
-  | succ n ih => exact Term.insert ih ih
+  | zero => exact TermOver.empty
+  | succ n ih => exact TermOver.insert ih ih
 
 /-- Unary `Term` for cardinal successor `cardSuccIn V t`. -/
-theorem term_cardSuccIn (ht : Term t) : Term fun V _ ρ ↦ cardSuccIn V (t V ρ) := by
-  have hord : Uniform.{u} fun _ _ ρ ↦ ZFSet.IsOrdinal (ρ 0) := .bounded (PureDelta0.isOrdinal 0)
-  have h : Uniform.{u} fun V _ ρ ↦ ρ 0 = cardSuccIn V (ρ 1) := by
-    have hspec : Uniform.{u} fun V _ ρ ↦
+theorem term_cardSuccIn (ht : TermOver Δ t) : TermOver Δ fun V _ ρ ↦ cardSuccIn V (t V ρ) := by
+  have hord : UniformOver Δ fun _ _ ρ ↦ ZFSet.IsOrdinal (ρ 0) := .bounded (PureDelta0.isOrdinal 0)
+  have h : UniformOver Δ fun V _ ρ ↦ ρ 0 = cardSuccIn V (ρ 1) := by
+    have hspec : UniformOver Δ fun V _ ρ ↦
         ZFSet.IsOrdinal (ρ 0) ∧ ¬ HasInjectionIn V (ρ 0) (ρ 1) ∧
         ∀ b ∈ ρ 0, HasInjectionIn V b (ρ 1) :=
       hord.and (has_injection.not.and
@@ -306,34 +310,34 @@ theorem term_cardSuccIn (ht : Term t) : Term fun V _ ρ ↦ cardSuccIn V (t V ρ
     app₂ (R := fun V _ y a ↦ y = cardSuccIn V a) h (.var 0) ht.shift⟩
 
 /-- Constant `Term` for `aleph2In V`. -/
-theorem term_aleph2 : Term.{u} fun V _ _ ↦ aleph2In V :=
-  term_cardSuccIn Term.aleph1
+theorem term_aleph2 : TermOver Δ fun V _ _ ↦ aleph2In V :=
+  term_cardSuccIn TermOver.aleph1
 
 /-- Rewrite a `Term` along a pointwise equality valid in every transitive model. -/
 theorem term_of_eq
-    {t₁ t₂ : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
-    (h : Term t₁) (he : ∀ (V : Set ZFSet.{u}) [TransitiveModel V] ρ, (∀ i, ρ i ∈ V) →
-      t₁ V ρ = t₂ V ρ) : Term t₂ :=
+    {t₁ t₂ : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
+    (h : TermOver Δ t₁) (he : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V] ρ, (∀ i, ρ i ∈ V) →
+      t₁ V ρ = t₂ V ρ) : TermOver Δ t₂ :=
   ⟨fun V _ ρ hρ ↦ he V ρ hρ ▸ h.mem V ρ hρ,
     h.graph.of_iff fun V _ ρ hρ ↦ by rw [he V _ fun i ↦ hρ (i + 1)]⟩
 
 /-- Unary `Term` for singleton `{t}`. -/
-theorem term_singleton (ht : Term t) : Term fun V _ ρ ↦ ({t V ρ} : ZFSet.{u}) :=
-  term_of_eq (Term.insert ht Term.empty) fun _ _ _ _ ↦ by ext x; simp
+theorem term_singleton (ht : TermOver Δ t) : TermOver Δ fun V _ ρ ↦ ({t V ρ} : ZFSet.{u}) :=
+  term_of_eq (TermOver.insert ht TermOver.empty) fun _ _ _ _ ↦ by ext x; simp
 
 /-- Binary `Term` for unordered pair `{t, s}`. -/
-theorem term_upair (ht : Term t) (hs : Term s) :
-    Term fun V _ ρ ↦ ({t V ρ, s V ρ} : ZFSet.{u}) :=
-  Term.insert ht (term_singleton hs)
+theorem term_upair (ht : TermOver Δ t) (hs : TermOver Δ s) :
+    TermOver Δ fun V _ ρ ↦ ({t V ρ, s V ρ} : ZFSet.{u}) :=
+  TermOver.insert ht (term_singleton hs)
 
 /-- Unary `Term` for ordinal successor `insert t t`. -/
-theorem term_succ (ht : Term t) : Term fun V _ ρ ↦ insert (t V ρ) (t V ρ) :=
-  Term.insert ht ht
+theorem term_succ (ht : TermOver Δ t) : TermOver Δ fun V _ ρ ↦ insert (t V ρ) (t V ρ) :=
+  TermOver.insert ht ht
 
 /-- Binary `Term` for set union `t ∪ s`. -/
-theorem term_union (ht : Term t) (hs : Term s) :
-    Term fun V _ ρ ↦ t V ρ ∪ s V ρ := by
-  have h : Uniform.{u} fun _ _ ρ ↦ ρ 0 = ρ 1 ∪ ρ 2 := by
+theorem term_union (ht : TermOver Δ t) (hs : TermOver Δ s) :
+    TermOver Δ fun V _ ρ ↦ t V ρ ∪ s V ρ := by
+  have h : UniformOver Δ fun _ _ ρ ↦ ρ 0 = ρ 1 ∪ ρ 2 := by
     have hd : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = ρ 1 ∪ ρ 2 :=
       PureDelta0.isUnion 1 2 0
     exact .bounded hd
@@ -341,8 +345,8 @@ theorem term_union (ht : Term t) (hs : Term s) :
     app₃ (R := fun _ _ y a b ↦ y = a ∪ b) h (.var 0) ht.shift hs.shift⟩
 
 /-- Binary `Term` for set intersection `t ∩ s`. -/
-theorem term_inter (ht : Term t) (hs : Term s) :
-    Term fun V _ ρ ↦ t V ρ ∩ s V ρ := by
+theorem term_inter (ht : TermOver Δ t) (hs : TermOver Δ s) :
+    TermOver Δ fun V _ ρ ↦ t V ρ ∩ s V ρ := by
   have h : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = ρ 1 ∩ ρ 2 := by
     refine ((PureDelta0.ball 0 ((PureDelta0.mem 0 2).and (PureDelta0.mem 0 3))).and
       (PureDelta0.ball 1 ((PureDelta0.mem 0 3).imp (PureDelta0.mem 0 1)))).of_iff fun ρ ↦ ?_
@@ -357,8 +361,8 @@ theorem term_inter (ht : Term t) (hs : Term s) :
     app₃ (R := fun _ _ y a b ↦ y = a ∩ b) (.bounded h) (.var 0) ht.shift hs.shift⟩
 
 /-- Binary `Term` for set difference `t \ s`. -/
-theorem term_sdiff (ht : Term t) (hs : Term s) :
-    Term fun V _ ρ ↦ t V ρ \ s V ρ := by
+theorem term_sdiff (ht : TermOver Δ t) (hs : TermOver Δ s) :
+    TermOver Δ fun V _ ρ ↦ t V ρ \ s V ρ := by
   have h : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = ρ 1 \ ρ 2 := by
     refine ((PureDelta0.ball 0 ((PureDelta0.mem 0 2).and (PureDelta0.mem 0 3).not)).and
       (PureDelta0.ball 1 ((PureDelta0.mem 0 3).not.imp (PureDelta0.mem 0 1)))).of_iff fun ρ ↦ ?_
@@ -373,8 +377,8 @@ theorem term_sdiff (ht : Term t) (hs : Term s) :
     app₃ (R := fun _ _ y a b ↦ y = a \ b) (.bounded h) (.var 0) ht.shift hs.shift⟩
 
 /-- Binary `Term` for Cartesian product `ZFSet.prod t s`. -/
-theorem term_prod (ht : Term t) (hs : Term s) :
-    Term fun V _ ρ ↦ ZFSet.prod (t V ρ) (s V ρ) := by
+theorem term_prod (ht : TermOver Δ t) (hs : TermOver Δ s) :
+    TermOver Δ fun V _ ρ ↦ ZFSet.prod (t V ρ) (s V ρ) := by
   have h : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = ZFSet.prod (ρ 1) (ρ 2) := by
     refine ((PureDelta0.ball 0 (PureDelta0.bex 2 (PureDelta0.bex 4
       (PureDelta0.isPair 1 0 2)))).and
@@ -392,9 +396,9 @@ theorem term_prod (ht : Term t) (hs : Term s) :
     app₃ (R := fun _ _ y a b ↦ y = ZFSet.prod a b) (.bounded h) (.var 0) ht.shift hs.shift⟩
 
 /-- Unary `Term` for relation domain `dom t`. -/
-theorem term_dom (ht : Term t) : Term fun V _ ρ ↦ dom (t V ρ) := by
-  have h : Uniform.{u} fun _ _ ρ ↦ ρ 0 = dom (ρ 1) := by
-    have he : Uniform.{u} fun V _ ρ ↦
+theorem term_dom (ht : TermOver Δ t) : TermOver Δ fun V _ ρ ↦ dom (t V ρ) := by
+  have h : UniformOver Δ fun _ _ ρ ↦ ρ 0 = dom (ρ 1) := by
+    have he : UniformOver Δ fun V _ ρ ↦
         ∀ z ∈ V, z ∈ ρ 0 ↔ ∃ y ∈ V, ZFSet.pair z y ∈ ρ 1 :=
       all ((CaptureFormula.mem (.var 0) (.var 1)).iff
         (ex (CaptureFormula.mem (.pair (.var 1) (.var 0)) (.var 3))))
@@ -416,9 +420,9 @@ theorem term_dom (ht : Term t) : Term fun V _ ρ ↦ dom (t V ρ) := by
     app₂ (R := fun _ _ y a ↦ y = dom a) h (.var 0) ht.shift⟩
 
 /-- Unary `Term` for relation range `ran t`. -/
-theorem term_ran (ht : Term t) : Term fun V _ ρ ↦ ran (t V ρ) := by
-  have h : Uniform.{u} fun _ _ ρ ↦ ρ 0 = ran (ρ 1) := by
-    have he : Uniform.{u} fun V _ ρ ↦
+theorem term_ran (ht : TermOver Δ t) : TermOver Δ fun V _ ρ ↦ ran (t V ρ) := by
+  have h : UniformOver Δ fun _ _ ρ ↦ ρ 0 = ran (ρ 1) := by
+    have he : UniformOver Δ fun V _ ρ ↦
         ∀ z ∈ V, z ∈ ρ 0 ↔ ∃ x ∈ V, ZFSet.pair x z ∈ ρ 1 :=
       all ((CaptureFormula.mem (.var 0) (.var 1)).iff
         (ex (CaptureFormula.mem (.pair (.var 0) (.var 1)) (.var 3))))
@@ -440,10 +444,10 @@ theorem term_ran (ht : Term t) : Term fun V _ ρ ↦ ran (t V ρ) := by
     app₂ (R := fun _ _ y a ↦ y = ran a) h (.var 0) ht.shift⟩
 
 /-- Binary `Term` for relation restriction `restrict t s`. -/
-theorem term_restrict (ht : Term t) (hs : Term s) :
-    Term fun V _ ρ ↦ restrict (t V ρ) (s V ρ) := by
-  have h : Uniform.{u} fun _ _ ρ ↦ ρ 0 = restrict (ρ 1) (ρ 2) := by
-    have he : Uniform.{u} fun V _ ρ ↦
+theorem term_restrict (ht : TermOver Δ t) (hs : TermOver Δ s) :
+    TermOver Δ fun V _ ρ ↦ restrict (t V ρ) (s V ρ) := by
+  have h : UniformOver Δ fun _ _ ρ ↦ ρ 0 = restrict (ρ 1) (ρ 2) := by
+    have he : UniformOver Δ fun V _ ρ ↦
         ∀ z ∈ V, z ∈ ρ 0 ↔ z ∈ ρ 1 ∧ ∃ a ∈ ρ 2, ∃ b ∈ V, z = ZFSet.pair a b :=
       all ((CaptureFormula.mem (.var 0) (.var 1)).iff
         ((CaptureFormula.mem (.var 0) (.var 2)).and
@@ -470,10 +474,10 @@ theorem term_restrict (ht : Term t) (hs : Term s) :
     app₃ (R := fun _ _ y a b ↦ y = restrict a b) h (.var 0) ht.shift hs.shift⟩
 
 /-- Binary `Term` for function evaluation `apply t s`. -/
-theorem term_apply (ht : Term t) (hs : Term s) :
-    Term fun V _ ρ ↦ apply (t V ρ) (s V ρ) := by
-  have h : Uniform.{u} fun _ _ ρ ↦ ρ 0 = apply (ρ 1) (ρ 2) := by
-    have he : Uniform.{u} fun V _ ρ ↦
+theorem term_apply (ht : TermOver Δ t) (hs : TermOver Δ s) :
+    TermOver Δ fun V _ ρ ↦ apply (t V ρ) (s V ρ) := by
+  have h : UniformOver Δ fun _ _ ρ ↦ ρ 0 = apply (ρ 1) (ρ 2) := by
+    have he : UniformOver Δ fun V _ ρ ↦
         ∀ z ∈ V, z ∈ ρ 0 ↔ ∃ y ∈ V, ZFSet.pair (ρ 2) y ∈ ρ 1 ∧ z ∈ y :=
       all ((CaptureFormula.mem (.var 0) (.var 1)).iff
         (ex ((CaptureFormula.mem (.pair (.var 4) (.var 0)) (.var 3)).and
@@ -501,9 +505,9 @@ theorem term_apply (ht : Term t) (hs : Term s) :
     app₃ (R := fun _ _ y a b ↦ y = apply a b) h (.var 0) ht.shift hs.shift⟩
 
 /-- Unary `Term` for relativized powerset `powersetIn V t`. -/
-theorem term_powersetIn (ht : Term t) : Term fun V _ ρ ↦ powersetIn V (t V ρ) := by
-  have h : Uniform.{u} fun V _ ρ ↦ ρ 0 = powersetIn V (ρ 1) := by
-    have he : Uniform.{u} fun V _ ρ ↦ ∀ z ∈ V, z ∈ ρ 0 ↔ z ⊆ ρ 1 :=
+theorem term_powersetIn (ht : TermOver Δ t) : TermOver Δ fun V _ ρ ↦ powersetIn V (t V ρ) := by
+  have h : UniformOver Δ fun V _ ρ ↦ ρ 0 = powersetIn V (ρ 1) := by
+    have he : UniformOver Δ fun V _ ρ ↦ ∀ z ∈ V, z ∈ ρ 0 ↔ z ⊆ ρ 1 :=
       all ((CaptureFormula.mem (.var 0) (.var 1)).iff (sub (.var 0) (.var 2)))
     refine he.of_iff fun V _ ρ hρ ↦ ?_
     constructor
@@ -518,10 +522,10 @@ theorem term_powersetIn (ht : Term t) : Term fun V _ ρ ↦ powersetIn V (t V ρ
     app₂ (R := fun V _ y a ↦ y = powersetIn V a) h (.var 0) ht.shift⟩
 
 /-- Binary `Term` for relativized function space `funsIn V t s`. -/
-theorem term_funsIn (ht : Term t) (hs : Term s) :
-    Term fun V _ ρ ↦ funsIn V (t V ρ) (s V ρ) := by
-  have h : Uniform.{u} fun V _ ρ ↦ ρ 0 = funsIn V (ρ 1) (ρ 2) := by
-    have he : Uniform.{u} fun V _ ρ ↦ ∀ f ∈ V, f ∈ ρ 0 ↔ ZFSet.IsFunc (ρ 1) (ρ 2) f :=
+theorem term_funsIn (ht : TermOver Δ t) (hs : TermOver Δ s) :
+    TermOver Δ fun V _ ρ ↦ funsIn V (t V ρ) (s V ρ) := by
+  have h : UniformOver Δ fun V _ ρ ↦ ρ 0 = funsIn V (ρ 1) (ρ 2) := by
+    have he : UniformOver Δ fun V _ ρ ↦ ∀ f ∈ V, f ∈ ρ 0 ↔ ZFSet.IsFunc (ρ 1) (ρ 2) f :=
       all ((CaptureFormula.mem (.var 0) (.var 1)).iff (func (.var 2) (.var 3) (.var 0)))
     refine he.of_iff fun V _ ρ hρ ↦ ?_
     constructor
@@ -540,7 +544,7 @@ end TermLib
 /-! ### Standard predicate library -/
 
 /-- `ZFSet.IsOrdinal` is `Uniform`. -/
-theorem u_isOrdinal : Uniform.{u} fun _ _ ρ ↦ ZFSet.IsOrdinal (ρ 0) :=
+theorem u_isOrdinal : UniformOver Δ fun _ _ ρ ↦ ZFSet.IsOrdinal (ρ 0) :=
   .bounded (PureDelta0.isOrdinal 0)
 
 /-- `ExistsBinarySouslinTreeIn` is `Uniform` (parameter-free). -/
@@ -551,8 +555,8 @@ theorem u_existsBinarySouslinTreeIn :
   exact h.of_iff fun _ _ _ _ ↦ Iff.rfl
 
 /-- `IsCardinalIn` is `Uniform`. -/
-theorem u_isCardinalIn : Uniform.{u} fun V _ ρ ↦ IsCardinalIn V (ρ 0) := by
-  have h : Uniform.{u} fun V _ ρ ↦
+theorem u_isCardinalIn : UniformOver Δ fun V _ ρ ↦ IsCardinalIn V (ρ 0) := by
+  have h : UniformOver Δ fun V _ ρ ↦
       ZFSet.IsOrdinal (ρ 0) ∧ ∀ α ∈ ρ 0, ¬ HasInjectionIn V (ρ 0) α :=
     u_isOrdinal.and (ball (.var 0) (has_injection.reindex (fun | 0 => 1 | _ => 0)).not)
   exact h.of_iff fun _ _ _ _ ↦ Iff.rfl
@@ -639,8 +643,8 @@ theorem u_isLimitOrdinal : Uniform.{u} fun _ _ ρ ↦ IsLimitOrdinal (ρ 0) :=
   .bounded (PureDelta0.isLimitOrdinal 0)
 
 /-- `IsFunction` is `Uniform`. -/
-theorem u_isFunction : Uniform.{u} fun _ _ ρ ↦ IsFunction (ρ 0) := by
-  have h : Uniform.{u} fun V _ ρ ↦
+theorem u_isFunction : UniformOver Δ fun _ _ ρ ↦ IsFunction (ρ 0) := by
+  have h : UniformOver Δ fun V _ ρ ↦
       (∀ z ∈ ρ 0, ∃ a ∈ V, ∃ b ∈ V, z = ZFSet.pair a b) ∧
       ∀ a ∈ V, ∀ b₁ ∈ V, ∀ b₂ ∈ V,
         ZFSet.pair a b₁ ∈ ρ 0 → ZFSet.pair a b₂ ∈ ρ 0 → b₁ = b₂ := by

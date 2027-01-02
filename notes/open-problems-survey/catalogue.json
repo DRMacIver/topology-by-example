@@ -43353,8 +43353,8 @@
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gruenhage, Generalized Metrizable Spaces, Sec. 7 (after Theorem 7.3), p. 481",
-      "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Known for sigma-compact Polish X (Gruenhage-Tamano); open for non-sigma-compact Polish spaces such as the irrationals.",
+      "axioms_or_forcing_note": "Refuted in ZFC by the recorded Lean result.",
+      "status_notes": "Gruenhage–Tamano (2005), Theorem 2.1, proved the positive σ-compact Polish case; Gruenhage’s 2014 survey, Section 7 after Theorem 7.3, retained the general question. The recorded Lean refutation takes Baire space as a counterexample via TBE-OP-0618. The earlier positive theorem is unaffected.",
       "rank": 1410,
       "id": "TBE-OP-1410"
     },
@@ -55616,8 +55616,8 @@
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gruenhage, Generalized Metrizable Spaces, Sec. 7 (after Theorem 7.3), p. 481",
-      "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Tamano proved C_k(X) is M_1 for every Polish X, and Gruenhage-Tamano proved C_k(X) is hereditarily M_1 for sigma-compact Polish X; general Polish X remains open.",
+      "axioms_or_forcing_note": "Proved in ZFC by the recorded Lean result.",
+      "status_notes": "Gruenhage–Tamano (2005), Theorem 2.1, supplies the hereditary M₁ result for σ-compact Polish X via the stratifiable μ-space property. Tamano (2008), Theorem 1, proves M₁ for arbitrary Polish domains, not hereditary M₁. Gruenhage’s 2014 survey, Section 7 after Theorem 7.3, retains the hereditary question. The recorded Lean proof settles it affirmatively and also permits separable metrizable ranges.",
       "rank": 1844,
       "id": "TBE-OP-1844"
     },
@@ -101043,13 +101043,13 @@
       ],
       "origin_authors": [
         "H. R. Bennett",
-        "R. W. Heath",
+        "M. Hosobuchi",
         "D. J. Lutzer"
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 1 (Bennett-Lutzer), Question 17, p. 6",
-      "axioms_or_forcing_note": "ZFC problem on heredity of weak perfection in ordered spaces.",
-      "status_notes": "Settled; the solution record describes the answer. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 17, p. 6).",
+      "axioms_or_forcing_note": "Proved in ZFC by the recorded Lean result.",
+      "status_notes": "Bennett, Hosobuchi and Lutzer explicitly asked this in Weakly Perfect Generalized Ordered Spaces (2000), §1, p. 611. Bennett and Lutzer restated it as Question 3.4 (2002), then as Question 17 (2007); the authors’ manuscript of the latter cites Bennett–Heath–Lutzer on σ-closed-discrete dense subsets as reference [3], but the explicit question is in the 2000 weak-perfection paper. The recorded Lean proof settles the general GO-space question.",
       "rank": 3460,
       "id": "TBE-OP-3460"
     },
@@ -111879,12 +111879,13 @@
       ],
       "origin_authors": [
         "H. R. Bennett",
+        "M. Hosobuchi",
         "D. J. Lutzer"
       ],
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 3 (Bennett-Lutzer), Question 3.4, p. 88",
-      "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; while perfect GO-spaces are hereditarily perfect, heredity of weak perfection remains unsettled.",
+      "axioms_or_forcing_note": "Proved in ZFC via the recorded equivalence to TBE-OP-3460.",
+      "status_notes": "Bennett, Hosobuchi and Lutzer asked this explicitly in Weakly Perfect Generalized Ordered Spaces (2000), §1, p. 611; Bennett and Lutzer restated it as Question 3.4 (2002), and Question 17 (2007). The recorded equivalence to TBE-OP-3460 carries its affirmative ZFC answer. Weak perfection here means that each closed set has a dense subset which is Gδ in the ambient space.",
       "rank": 3845,
       "id": "TBE-OP-3851"
     },

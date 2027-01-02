@@ -51,8 +51,9 @@ theorem HasSentence.of_uniform {P : (K : Set ZFSet.{u}) → [TransitiveModel K] 
 
 /-- The set of functions on `ω` is a uniform term. -/
 @[zf_term]
-theorem term_omegaFunsIn : Term.{u} fun V _ _ ↦ omegaFunsIn V := by
-  have h : Term.{u} fun V _ _ ↦ funsIn V ZFSet.omega ZFSet.omega := by uform_auto
+theorem term_omegaFunsIn {Δ : Set ZFSet.{u} → Prop} :
+    TermOver Δ fun V _ _ ↦ omegaFunsIn V := by
+  have h : TermOver Δ fun V _ _ ↦ funsIn V ZFSet.omega ZFSet.omega := by uform_auto
   refine ⟨fun V _ _ _ ↦ omegaFunsIn_mem, h.graph.of_iff fun V _ ρ _ ↦ ?_⟩
   have e : funsIn V ZFSet.omega ZFSet.omega = omegaFunsIn V :=
     ZFSet.ext fun f ↦ by rw [mem_omegaFunsIn, mem_funsIn omega_mem omega_mem]
@@ -60,22 +61,25 @@ theorem term_omegaFunsIn : Term.{u} fun V _ _ ↦ omegaFunsIn V := by
 
 /-- Being a finite subset is uniformly definable. -/
 @[zf_formula]
-theorem u_finitePartIn : Uniform.{u} fun V _ ρ ↦ FinitePartIn V (ρ 0) (ρ 1) := by
+theorem u_finitePartIn {Δ : Set ZFSet.{u} → Prop} :
+    UniformOver Δ fun V _ ρ ↦ FinitePartIn V (ρ 0) (ρ 1) := by
   unfold FinitePartIn
   uform_auto
 
 /-- Eventual domination is uniformly definable. -/
 @[zf_formula]
-theorem u_eventuallyLe : Uniform.{u} fun _ _ ρ ↦ EventuallyLe (ρ 0) (ρ 1) := by
+theorem u_eventuallyLe {Δ : Set ZFSet.{u} → Prop} :
+    UniformOver Δ fun _ _ ρ ↦ EventuallyLe (ρ 0) (ρ 1) := by
   unfold EventuallyLe
   uform_auto
 
 /-- The set of finite binary sequences is a uniform term. -/
 @[zf_term]
-theorem term_rndBinSeqs : Term.{u} fun _ _ _ ↦ rndBinSeqs := by
+theorem term_rndBinSeqs {Δ : Set ZFSet.{u} → Prop} :
+    TermOver Δ fun _ _ _ ↦ rndBinSeqs := by
   refine ⟨fun _ _ _ _ ↦ rndBinSeqs_mem, .eq_value (F := fun _ _ ↦ rndBinSeqs)
     (fun _ _ ↦ rndBinSeqs_mem) ?_⟩
-  have h : Uniform.{u} fun _ _ ρ ↦ ∃ n ∈ ZFSet.omega, ZFSet.IsFunc n (zfNat 2) (ρ 0) := by
+  have h : UniformOver Δ fun _ _ ρ ↦ ∃ n ∈ ZFSet.omega, ZFSet.IsFunc n (zfNat 2) (ρ 0) := by
     uform_auto
   exact h.of_iff fun _ _ _ _ ↦ mem_finSeqs.symm
 
@@ -125,7 +129,7 @@ theorem closed {E : Body.{0}} (hE : Expressible E)
     (hp : ∀ (T : Set ZFSet.{0}) [TransitiveModel T], Interpreted E T ↔ P T) :
     ∃ φ : ZFFormula, φ.IsSentence ∧
       ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M], (Satisfies M φ ↔ P M) := by
-  have hP := term_powersetIn.{0} .omega
+  have hP := term_powersetIn.{0} (Δ := ChoiceIn) .omega
   obtain ⟨φ, hs, hφ⟩ : HasSentence fun T _ ↦ Interpreted E T := HasSentence.of_uniform
     (app₆ (R := fun T _ q s f p κ w ↦ E T w κ p f s q) (TreePoset.Uniform.of_pure hE)
       (term_powersetIn term_omegaFunsIn) (term_funsIn .omega hP) term_omegaFunsIn hP .aleph1 .omega)

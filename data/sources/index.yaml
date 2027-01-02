@@ -5191,3 +5191,40 @@
   title: An introduction to higher walks
   year: 2024
   url: https://arxiv.org/abs/2410.00607v1
+
+- id: bennett-hosobuchi-lutzer-2000-weak-perfection
+  kind: reference
+  authors: [Harold R. Bennett, Masami Hosobuchi, David J. Lutzer]
+  title: Weakly perfect generalized ordered spaces
+  year: 2000
+  journal: Houston Journal of Mathematics
+  volume: 26
+  number: 4
+  pages: 609–627
+  url: https://www.math.uh.edu/~hjm/pdf26%284%29/01bennet.pdf
+  notes: Section 1, p. 611, poses the heredity question for arbitrary GO-spaces.
+
+- id: bennett-heath-lutzer-2001-closed-discrete-dense
+  kind: reference
+  authors: [Harold R. Bennett, Robert W. Heath, David J. Lutzer]
+  title: GO-spaces with σ-closed discrete dense subsets
+  year: 2001
+  journal: Proceedings of the American Mathematical Society
+  volume: 129
+  number: 3
+  pages: 931–939
+  doi: 10.1090/S0002-9939-00-05582-9
+  url: https://www.math.wm.edu/~lutzer/papers/BennettHeathLutzer.pdf
+  notes: Cited as reference 3 in the authors’ manuscript of Open Problems in Topology II, Chapter 1; the checked manuscript concerns perfect GO-spaces and does not state the weak-perfection heredity question.
+
+- id: mizokami-shimane-kitamura-2001
+  kind: reference
+  authors: [Takemi Mizokami, Norihito Shimane, Yoshitomo Kitamura]
+  title: A characterization of a certain subclass of M₁-spaces
+  year: 2001
+  journal: JP Journal of Geometry and Topology
+  volume: 1
+  number: 1
+  pages: 37–51
+  url: https://www.pphmj.com/article.php?act=art_abstract_show&art_id=287&flag=next
+  notes: Publisher metadata and abstract checked; the stratifiable WAP-to-M₁ theorem is cited in the introduction of Gruenhage–Tamano (2005), not independently checked in the full 2001 text.

@@ -6,6 +6,7 @@ Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 module
 
 public import TopologyByExample.Forcing.Ambient.Tree
+public import TopologyByExample.Forcing.CantorSpace.Reals
 public import TopologyByExample.Forcing.Random.Bounding
 public import TopologyByExample.Forcing.Random.BoundingTree
 public import TopologyByExample.Forcing.Random.ChainCondition
@@ -45,14 +46,6 @@ namespace TopologyByExample.Forcing
 section InternalDefinitions
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
-
-/-- Cantor space `2^ω` inside `M`: functions from `ω` to `2 = {0, 1}`. -/
-def cantorRealsIn (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
-  TransitiveModel.funsIn M ZFSet.omega.{u} (zfNat.{u} 2)
-
-theorem cantorRealsIn_mem : cantorRealsIn M ∈ M :=
-  TransitiveModel.funsIn_mem TransitiveModel.omega_mem
-    (TransitiveModel.trans TransitiveModel.omega_mem (zfNat_mem_omega 2))
 
 /-- A subset `T ⊆ 2^{<ω}` is nowhere dense if every finite binary sequence has an extension
 outside `T`. Its body `{x ∈ 2^ω | ∀ s ∈ 2^{<ω}, s ⊆ x → s ∈ T}` is closed nowhere dense. -/
@@ -121,11 +114,6 @@ def ExistsSierpinskiSetIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
       IsCountableIn M (ZFSet.sep (fun x => InNullCode x c) S)
 
 /-! ### Elements of Cantor space and bodies of trees -/
-
-theorem mem_cantorRealsIn {x : ZFSet.{u}} :
-    x ∈ cantorRealsIn M ↔ x ∈ M ∧ ZFSet.IsFunc ZFSet.omega.{u} (zfNat.{u} 2) x :=
-  TransitiveModel.mem_funsIn TransitiveModel.omega_mem
-    (TransitiveModel.trans TransitiveModel.omega_mem (zfNat_mem_omega 2))
 
 /-- Every element of `ω` is an ordinal. -/
 theorem isOrdinal_of_omega {m : ZFSet.{u}} (hm : m ∈ ZFSet.omega.{u}) :
@@ -249,92 +237,6 @@ theorem sep_inNullCode_mem {S c : ZFSet.{u}} (hSM : S ∈ M) (hcM : c ∈ M)
     have hnot := h n
     push Not at hnot
     exact hnot
-
-/-- In `M`, Cantor space `2^ω` injects into `𝒫(ω)`. -/
-theorem hasInjectionIn_cantorRealsIn_powerset_omega :
-    HasInjectionIn M (cantorRealsIn M) (TransitiveModel.powersetIn M ZFSet.omega.{u}) := by
-  have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
-  have hPowW : TransitiveModel.powersetIn M ZFSet.omega.{u} ∈ M :=
-    TransitiveModel.powersetIn_mem hW
-  have h1M : zfNat.{u} 1 ∈ M := TransitiveModel.trans hW (zfNat_mem_omega 1)
-  let Φ := ZFSet.sep (fun pr => ∃ x ∈ cantorRealsIn M,
-      ∃ A ∈ TransitiveModel.powersetIn M ZFSet.omega.{u},
-      pr = ZFSet.pair x A ∧ ∀ n ∈ ZFSet.omega.{u}, (n ∈ A ↔ ZFSet.pair n (zfNat.{u} 1) ∈ x))
-    (ZFSet.prod (cantorRealsIn M) (TransitiveModel.powersetIn M ZFSet.omega.{u}))
-  have hΦM : Φ ∈ M := by
-    have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} =>
-        ∃ x ∈ ρ 1, ∃ A ∈ ρ 2, ρ 0 = ZFSet.pair x A ∧
-          ∀ n ∈ ρ 3, (n ∈ A ↔ ZFSet.pair n (ρ 4) ∈ x)) :=
-      PureDelta0.bex 1 (PureDelta0.bex 3 ((PureDelta0.isPair 1 0 2).and
-        (PureDelta0.ball 5 ((PureDelta0.mem 0 1).iff (PureDelta0.pair_mem 0 7 2)))))
-    have hD1 := hRaw.toDefinable1 (M := M)
-      [cantorRealsIn M, TransitiveModel.powersetIn M ZFSet.omega.{u}, ZFSet.omega.{u}, zfNat.{u} 1]
-      (by simp [cantorRealsIn_mem, hPowW, hW, h1M])
-    exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun ρ _ => by
-      simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
-        List.getD_cons_succ]) (TransitiveModel.prod_mem cantorRealsIn_mem hPowW)
-  refine ⟨Φ, hΦM, ⟨ZFSet.sep_subset, fun x hx => ?_⟩, fun x₁ hx₁ x₂ hx₂ A _ h1 h2 => ?_⟩
-  · have hxM := (mem_cantorRealsIn.mp hx).1
-    let A := ZFSet.sep (fun n => ZFSet.pair n (zfNat.{u} 1) ∈ x) ZFSet.omega.{u}
-    have hAM : A ∈ M := by
-      have hRaw : PureDelta0 (fun ρ : ℕ → ZFSet.{u} => ZFSet.pair (ρ 0) (ρ 1) ∈ ρ 2) :=
-        PureDelta0.pair_mem 0 1 2
-      have hD1 := hRaw.toDefinable1 (M := M) [zfNat.{u} 1, x] (by simp [h1M, hxM])
-      exact TransitiveModel.sep_mem_of_definable (hD1.of_iff fun ρ _ => by
-        simp only [envCons_zero, envCons_succ, envOfList, List.getD_cons_zero,
-          List.getD_cons_succ]) hW
-    have hAPow : A ∈ TransitiveModel.powersetIn M ZFSet.omega.{u} :=
-      (TransitiveModel.mem_powersetIn hW).mpr ⟨hAM, ZFSet.sep_subset⟩
-    refine ⟨A, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hx, hAPow⟩, x, hx, A, hAPow, rfl,
-      fun n hn => ⟨fun h => (ZFSet.mem_sep.mp h).2, fun h => ZFSet.mem_sep.mpr ⟨hn, h⟩⟩⟩,
-      fun A' hA' => ?_⟩
-    obtain ⟨_, _, _, _, hA'Pow, hEq, hIff⟩ := ZFSet.mem_sep.mp hA'
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq
-    have hA'Sub := ((TransitiveModel.mem_powersetIn hW).mp hA'Pow).2
-    exact ZFSet.ext fun n =>
-      ⟨fun hn => ZFSet.mem_sep.mpr ⟨hA'Sub hn, (hIff n (hA'Sub hn)).mp hn⟩,
-       fun hn => (hIff n (ZFSet.mem_sep.mp hn).1).mpr (ZFSet.mem_sep.mp hn).2⟩
-  · obtain ⟨_, _, _, _, _, hEq1, hIff1⟩ := ZFSet.mem_sep.mp h1
-    obtain ⟨_, _, _, _, _, hEq2, hIff2⟩ := ZFSet.mem_sep.mp h2
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq1
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq2
-    have hF1 := (mem_cantorRealsIn.mp hx₁).2
-    have hF2 := (mem_cantorRealsIn.mp hx₂).2
-    apply ZFSet.ext
-    intro pr
-    have hBit : ∀ (y : ZFSet.{u}), ZFSet.IsFunc ZFSet.omega.{u} (zfNat.{u} 2) y →
-        ∀ n ∈ ZFSet.omega.{u}, ∀ b ∈ zfNat.{u} 2,
-          ZFSet.pair n b ∈ y ↔ (b = zfNat.{u} 1 ∧ ZFSet.pair n (zfNat.{u} 1) ∈ y) ∨
-            (b = ∅ ∧ ZFSet.pair n (zfNat.{u} 1) ∉ y) := by
-      intro y hy n hn b hb
-      obtain ⟨c, hnc, huniq⟩ := hy.2 n hn
-      have hc2 := (ZFSet.pair_mem_prod.mp (hy.1 hnc)).2
-      rcases eq_zero_or_one_of_mem_two hb with rfl | rfl
-      · constructor
-        · intro h
-          refine Or.inr ⟨rfl, fun h1 =>
-            zfNat_zero_ne_zfNat_one (huniq (zfNat 0) h ▸ (huniq (zfNat 1) h1).symm)⟩
-        · rintro (⟨h, _⟩ | ⟨_, hnot⟩)
-          · exact (zfNat_zero_ne_zfNat_one h).elim
-          · rcases eq_zero_or_one_of_mem_two hc2 with h0 | h1
-            · exact h0 ▸ hnc
-            · exact (hnot (h1 ▸ hnc)).elim
-      · constructor
-        · intro h; exact Or.inl ⟨rfl, h⟩
-        · rintro (⟨_, h⟩ | ⟨h, _⟩)
-          · exact h
-          · exact (zfNat_zero_ne_zfNat_one h.symm).elim
-    constructor
-    · intro hpr
-      obtain ⟨n, hn, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hF1.1 hpr)
-      rw [hBit x₂ hF2 n hn b hb]
-      rw [hBit x₁ hF1 n hn b hb] at hpr
-      rwa [← hIff1 n hn, hIff2 n hn] at hpr
-    · intro hpr
-      obtain ⟨n, hn, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hF2.1 hpr)
-      rw [hBit x₁ hF1 n hn b hb]
-      rw [hBit x₂ hF2 n hn b hb] at hpr
-      rwa [← hIff2 n hn, hIff1 n hn] at hpr
 
 /-- Extending any `s ∈ rndBinSeqs` with `0` or `1` gives an element of `rndBinSeqs`. -/
 theorem extend_mem_rndBinSeqs {s b : ZFSet.{u}} (hs : s ∈ rndBinSeqs.{u})

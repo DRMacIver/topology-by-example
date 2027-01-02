@@ -51,12 +51,15 @@ structure ModLift (V : Set (Set ℕ)) (Φ : Set ℕ → Set ℕ) : Prop where
   /-- Each member of the family is almost equal to a value. -/
   surj : ∀ B ∈ V, ∃ A ∈ V, Φ A =ᶠ[atTop] B
 
-variable {N : Set ZFSet.{u}} [TransitiveModel N] {A B : Set ℕ} {F F' : ZFSet.{u}}
+variable {N : Set ZFSet.{u}} {A B : Set ℕ} {F F' : ZFSet.{u}}
+
+section
+variable [TransitiveZF N]
 
 /-- The sets of natural numbers in a model. -/
 @[expose] def realsIn (N : Set ZFSet.{u}) : Set (Set ℕ) := {A | Real N A}
 
-omit [TransitiveModel N] in
+omit [TransitiveZF N] in
 theorem realsIn_mono {M : Set ZFSet.{u}} (h : M ⊆ N) : realsIn M ⊆ realsIn N := fun _ hA ↦ h hA
 
 theorem union_mem_realsIn (hA : A ∈ realsIn N) (hB : B ∈ realsIn N) : A ∪ B ∈ realsIn N :=
@@ -247,7 +250,11 @@ theorem liftsAut_iff (hF : ZFSet.IsFunc (powersetIn N ZFSet.omega) (powersetIn N
     · obtain ⟨A, hA, h'⟩ := h.surj B hB
       exact ⟨A, hA, _, h.mem A hA, (pair_mem_iff hF hA).mpr rfl, eventuallyEqSet_iff.mp h'⟩
 
+end
+
 /-! ### Rigidity -/
+
+variable [TransitiveModel N]
 
 /-- An automorphism of the sets of natural numbers in `N` modulo finite sets is the identity if it
 fixes the classes of all sets in `M`. -/

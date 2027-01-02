@@ -24,20 +24,6 @@ namespace TopologyByExample.Forcing
 
 open ZFFormula
 
-/-- `Δ₀` formula characterizing the von Neumann ordinal `ω`: an ordinal containing `∅`, closed
-under successor, every element of which is either `∅` or a successor. -/
-def ZFFormula.isOmega (w : ℕ) : ZFFormula :=
-  .and (isOrdinal w)
-    (.and (bex w (isEmpty 0))
-      (.and (ball w (bex (w + 1) (isSucc 1 0)))
-        (ball w ((isEmpty 0).or (bex (w + 1) (isSucc 0 1))))))
-
-theorem ZFFormula.isDelta0_isOmega (w : ℕ) : IsDelta0Formula (isOmega w) :=
-  .and (isDelta0_isOrdinal w)
-    (.and (.bex w (isDelta0_isEmpty 0))
-      (.and (.ball w (.bex _ (isDelta0_isSucc 1 0)))
-        (.ball w (.or (isDelta0_isEmpty 0) (.bex _ (isDelta0_isSucc 0 1))))))
-
 /-- The finite von Neumann ordinal `n` inside `ZFSet.{u}`. -/
 def zfNat : ℕ → ZFSet.{u}
   | 0 => ∅

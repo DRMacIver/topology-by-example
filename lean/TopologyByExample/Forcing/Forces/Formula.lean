@@ -449,7 +449,7 @@ theorem realize_forcesF {M : Set ZFSet.{u}} [TransitiveModel M]
   | eq i j =>
     exact realize_forcesEqF poset rfl rfl (hρ i) (hρ j)
   | not φ ih =>
-    unfold ZFFormula.forcesF Forces
+    unfold ZFFormula.forcesF Forces ForcesOver
     rw [realize_and, realize_ball_of_transitive hT poset.P_mem]
     refine and_congr_right fun _ => forall_congr' fun q => imp_congr_right fun _ => ?_
     rw [realize_imp, realize_pairMemF (by simpa using poset.le_mem), realize_not, realize_reindex]
@@ -461,11 +461,11 @@ theorem realize_forcesF {M : Set ZFSet.{u}} [TransitiveModel M]
     rw [hEnv]
     exact ih hρ
   | and φ ψ ih₁ ih₂ =>
-    unfold ZFFormula.forcesF Forces
+    unfold ZFFormula.forcesF Forces ForcesOver
     rw [realize_and]
     exact and_congr (ih₁ hρ) (ih₂ hρ)
   | ex φ ih =>
-    unfold ZFFormula.forcesF Forces
+    unfold ZFFormula.forcesF Forces ForcesOver
     rw [realize_and, realize_ball_of_transitive hT poset.P_mem]
     refine and_congr_right fun _ => forall_congr' fun q => imp_congr_right fun _ => ?_
     rw [realize_imp, realize_pairMemF (by simpa using poset.le_mem)]

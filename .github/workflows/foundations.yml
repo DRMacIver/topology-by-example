@@ -1,0 +1,62 @@
+name: Standalone foundations
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/foundations.yml'
+      - 'LICENSE'
+      - 'lean/lean-toolchain'
+      - 'lean/Foundations/**'
+      - 'lean/TopologyByExample/Foundations.lean'
+      - 'lean/TopologyByExample/Foundations/**'
+      - 'lean/TopologyByExample/Forcing/Logic.lean'
+      - 'lean/TopologyByExample/Forcing/Logic/**'
+      - 'tools/lean_foundations.py'
+      - 'tools/vendor_mathlib.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/foundations.yml'
+      - 'LICENSE'
+      - 'lean/lean-toolchain'
+      - 'lean/Foundations/**'
+      - 'lean/TopologyByExample/Foundations.lean'
+      - 'lean/TopologyByExample/Foundations/**'
+      - 'lean/TopologyByExample/Forcing/Logic.lean'
+      - 'lean/TopologyByExample/Forcing/Logic/**'
+      - 'tools/lean_foundations.py'
+      - 'tools/vendor_mathlib.py'
+
+permissions:
+  contents: read
+
+jobs:
+  # Build the actual distributable in isolation, including its client tests.
+  # No Mathlib checkout, dependency image or project build directory here.
+  foundations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            lean/Foundations
+            lean/TopologyByExample/Forcing/Logic
+            lean/TopologyByExample/Foundations
+            tools
+      - run: cp lean/lean-toolchain lean/Foundations/
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean/Foundations
+          auto-config: false
+          use-mathlib-cache: false
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+      - name: Build the exported library with the pinned toolchain
+        run: |
+          unset LEAN_PATH LEAN_SRC_PATH
+          python3 tools/lean_foundations.py --export "$RUNNER_TEMP/foundations.zip"
+          unzip -q "$RUNNER_TEMP/foundations.zip" -d "$RUNNER_TEMP/library"
+          cd "$RUNNER_TEMP/library"
+          lake build --no-cache --wfail

@@ -84,7 +84,7 @@ theorem realize_hasInjectionF {M : Set ZFSet.{u}} (hM : IsTransitiveClass M)
 def ZFFormula.isPowersetF (a p : ℕ) : ZFFormula :=
   all ((ZFFormula.mem 0 (p + 1)).iff (subset 0 (a + 1)))
 
-theorem realize_isPowersetF {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem realize_isPowersetF {M : Set ZFSet.{u}} [TransitiveZF M]
     {a p : ℕ} {ρ : ℕ → ZFSet.{u}} (ha : ρ a ∈ M) (hp : ρ p ∈ M) :
     Realize M (isPowersetF a p) ρ ↔ ρ p = TransitiveModel.powersetIn M (ρ a) := by
   have hTrans := TransitiveModel.trans (M := M)
@@ -110,7 +110,7 @@ theorem realize_isPowersetF {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-! ### Pairs, domains, values and cardinals -/
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 /-- `ZFSet.pair v_x v_y ∈ v_f`. -/
 def ZFFormula.pairMemF (x y f : ℕ) : ZFFormula :=
@@ -267,7 +267,8 @@ def ZFFormula.isRegularCardinalF (w κ : ℕ) : ZFFormula :=
         (ball κ (all ((isFunc 1 (κ + 2) 0).imp
           (bex (κ + 2) (ball 2 (bex 1 (pairMemF 1 0 3)))))))))
 
-theorem realize_isRegularCardinalF {w κ : ℕ} {ρ : ℕ → ZFSet.{u}}
+omit [TransitiveZF M] in
+theorem realize_isRegularCardinalF [TransitiveModel M] {w κ : ℕ} {ρ : ℕ → ZFSet.{u}}
     (hw : ρ w = ZFSet.omega.{u}) (hκM : ρ κ ∈ M) :
     Realize M (isRegularCardinalF w κ) ρ ↔ IsRegularCardinalIn M (ρ κ) := by
   have hT := TransitiveModel.trans (M := M)

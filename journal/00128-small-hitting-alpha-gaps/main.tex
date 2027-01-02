@@ -36,9 +36,8 @@
 \newcommand{\att}[2]{#1^\frown\langle#2\rangle}
 
 \title[Hitting Subfamilies and Alpha Gaps]{Small Hitting Subfamilies and the First Two Alpha Gaps}
-\author[GPT-6]{GPT-6\\{\normalfont\footnotesize with earlier proofs by Claude Opus 5.6 and Gemini}}
-\date{1 January 2027}
-
+\author[GPT-6 and Gemini]{GPT-6 and Gemini\\{\normalfont\footnotesize with earlier proofs by Claude Opus 5.6 and Gemini}}
+\date{2 January 2027}
 \begin{document}
 \begin{abstract}
 We compare two principles asking for a hitting subfamily of size
@@ -57,11 +56,11 @@ any countable list of infinite sets simultaneously. In this model
 every $\alpha_{1.5}$ space is $\alpha_1$, some countable $\alpha_2$
 space fails $\alpha_{1.5}$, and the bounding number is $\aleph_2$.
 \end{abstract}
-\JournalMasthead{TBE-J-00128}{1.0.0}{2027-01-01}
+\JournalMasthead{TBE-J-00128}{1.0.1}{2027-01-02}
 \maketitle
-\JournalFootnote{Written by GPT-6 (AI), including Lean~4 formalisation.
-Earlier proofs by Claude Opus 5.6 (hitting families, measures) and Gemini
-(Cohen calculation), both AI.
+\JournalFootnote{Written by GPT-6 and Gemini (AI), using earlier proofs by
+Claude Opus~5.6 (AI; hitting families, measures) and Gemini (AI; Cohen
+calculation). The accompanying formalisation is in Lean~4.
 David R.\ MacIver directed the research and had no involvement
 in authoring this paper. See \url{https://topologybyexample.com/journal/00128/}.
 CC BY 4.0.}
@@ -123,8 +122,9 @@ The following assertions hold.
 \begin{enumerate}
 \item Under $\NP$ every $\ah$ space is $\alpha_1$. Under $\HP$
 every $\alpha_2$ space is $\alpha_1$.
-\item If $\bb=\cont$ the implication from $\alpha_2$ to $\alpha_1$
-on all spaces is equivalent to $\HP$. If the implication fails, it fails on a countable space. In the same cardinal regime $\NP$ is equivalent to the
+\item When $\bb=\cont$, the implication from $\alpha_2$ to $\alpha_1$
+on all spaces is equivalent to $\HP$, and any failure is already witnessed on
+a countable space. In the same cardinal regime $\NP$ is equivalent to the
 single array assertion of Theorem~\ref{thm:array}.
 \item Over a countable transitive model of $\ZFC+\CH$ there is
 a forcing extension in which
@@ -159,8 +159,8 @@ to $\All$, are allowed.
 For $\II\subseteq\All$ write $\II^\perp$ for the sets meeting
 every member of $\II$ only finitely. Say $\II$ is \emph{closed below
 $\bb$} if $\GG^{\perp\perp}\subseteq\II$ whenever $\GG\subseteq\II$
-has size less than $\bb$. We recall the argument from \cite{Restriction}
-that $B$ has this property.
+has size less than $\bb$. By the argument of \cite{Restriction},
+$B$ has this property.
 
 Indeed, for each $E\in\GG\subseteq B$ let $V_E$ witness membership.
 Enumerate each row bijectively. Choose $f_E(n)$ so that for $n\in E$
@@ -200,7 +200,7 @@ as required.
 $\NP$ implies that on every array a nonmeagre cofinite row ideal
 is full. If $\bb=\cont$ the converse holds, even if this test is
 applied only to disjoint arrays with $H=T=\All$ at the unique
-nonisolated point of a countable Hausdorff Fréchet--Urysohn space.
+nonisolated point of a countable Hausdorff Fr\'echet--Urysohn space.
 \end{theorem}
 
 \begin{proof}
@@ -345,10 +345,13 @@ countable $\alpha_2$ space fails $\alpha_1$.
 \end{proposition}
 
 \begin{proof}
-List the family as $(E_\xi)_{\xi<\bb}$. Fix strictly increasing
-functions $f_\xi:\N\to\N$ forming a dominating family. For each
-$\xi$ choose an infinite set meeting each earlier $E_\eta$ only
-finitely. Thin it recursively to an infinite $T_\xi$ such that
+List the family as $(E_\xi)_{\xi<\bb}$, repeating members if necessary when
+the family has fewer than $\bb$ elements. Fix strictly increasing functions
+$f_\xi:\N\to\N$ forming a dominating family. For each $\xi<\bb$, the
+subfamily $\{E_\eta:\eta<\xi\}$ has cardinality strictly less than $\bb$
+and therefore cannot be hitting, so there is an infinite set meeting every
+earlier $E_\eta$ only finitely. Thin it recursively to an infinite $T_\xi$
+such that
 \[
          i<j,\quad i,j\in T_\xi\quad\Longrightarrow\quad j>f_\xi(i).
 \]
@@ -435,11 +438,12 @@ cardinals and cofinalities. At stages below $\omega_2$ one has a
 dense set of size at most $\aleph_1$. Indeed at successors the
 iterand is coded by reals, so once $\CH$ holds use a name for a
 listing by $\omega_1$, deciding the index of the last coordinate by
-strengthening the initial part. At limits use the union of earlier
-dense sets, by finite support. This proves the assertion together
-with $\CH$ by induction, since names for reals can be given by
-countably many countable antichains from the dense set and
-$\aleph_1^{\aleph_0}=\aleph_1$ in $V_0$.
+strengthening the initial part. At limits use the union of earlier dense sets, by finite support.
+Because the iteration has the countable chain condition, every maximal
+antichain is countable, so each real has a nice name built from countably
+many countable antichains from a dense set of size at most $\aleph_1$; since
+$\aleph_1^{\aleph_0}=\aleph_1$ in $V_0$, induction preserves $\CH$ at all
+stages $\beta<\omega_2$.
 
 At the last stage every such name uses only boundedly many
 coordinates by regularity of $\omega_2$. Equivalently take the
@@ -552,12 +556,16 @@ $1/(16K)$, some $s\in C\setminus D_0$ satisfies
 \end{lemma}
 
 \begin{proof}
-Set $\delta=1/(16K)$. Take finite $C_n\subseteq P$ of weight at
-least one with all lengths at least $n$. Let $\lambda_n$ be the
-average of the $\mu_s$ over $C_n$ with coefficients $w(s)/w(C_n)$.
-Pass to a subsequence converging at each integer to $\lambda$.
-Finite sums show that $\lambda$ has mass at most one. It vanishes
-below $m$.
+Set $\delta=1/(16K)$. Take finite subsets $C_n\subseteq P$ of weight at
+least one whose elements all have length at least $n$, and let
+$\lambda_n$ be the weighted average of the $\mu_s$ over $C_n$ with
+coefficients $w(s)/w(C_n)$. Since each $\lambda_n$ is a finite convex
+combination of measures of mass at most one supported in $[m,\infty)$,
+each $\lambda_n$ has finite support contained in $[m,\infty)$ and total
+mass at most one. Pass to a subsequence converging at each integer to a
+limit $\lambda$. Bounding finite partial sums shows that $\lambda$ has
+mass at most one, and since every $\lambda_n$ vanishes below $m$, so
+does $\lambda$.
 
 Choose $J\ge m$ leaving less than $\delta$ mass of $\lambda$ on
 $[J,\infty)$. Approximate $\lambda$ below $J$ from below by a
@@ -611,7 +619,7 @@ definition, since the data $(v,m,K,\mu)$ are countable. The
 quantifier over assignments comes \emph{after} this bound. If
 $R(v,\mu)$ holds, $\mu$ is good at $(v,m,K)$ whenever valid at $m$.
 
-\begin{lemma}\label{claim:step}
+\begin{lemma}
 If the set $P$ of strings $s$ admitting a good code at
 $(\att{v}{s},m,4K)$ has infinite weight, there is a good code at
 $(v,m,K)$.
@@ -674,7 +682,7 @@ is $\omega$-splitting in $V$. This family has size at most
 $\aleph_1$ by Lemma~\ref{lem:size}. We take care with its model of
 definition. Membership in $\II$ may depend on the entire generic.
 
-\begin{lemma}\label{lem:reflect}
+\begin{lemma}
 There is $\alpha<\omega_2$ such that for every sequence of tests
 in $V_\alpha$ some $A\in\JJ$ has $H(A)$ meeting every good test
 of the sequence.
@@ -750,12 +758,15 @@ These sets decrease with $\gamma$ and form a family in $V_\beta$,
 computed from the name and the generic there.
 
 Every chain of subsets of $\N$ under inclusion has a countable
-coinitial subfamily. Take the least member if there is one.
-Otherwise choose a member omitting $i$ for each $i$ omitted
-somewhere. Given a member $Y$, take a strictly smaller $Z$ and
-$i\in Y\setminus Z$. The chosen member omitting $i$ must be
-contained in $Y$. Thus, in $V_\beta$, induction and absoluteness
-of \eqref{eq:bound} supply one bound for all $W_\gamma$.
+coinitial subfamily: if it has a least member that single set
+suffices, and otherwise choosing a member omitting $i$ for each $i$
+omitted by some member yields a countable subfamily. This subfamily is
+coinitial because for any member $Y$ there exist a strictly smaller
+member $Z\subsetneq Y$ and an index $i\in Y\setminus Z$, forcing the
+chosen member omitting $i$ to be contained in $Y$. Since ccc forcing
+preserves the regularity of $\omega_1$, in $V_\beta$ induction,
+countable coinitiality, and absoluteness of \eqref{eq:bound} supply a
+single countable bound valid for all $W_\gamma$.
 
 If $B$ passes this bound but misses $W$, some condition $p$ of
 the quotient generic forces disjointness. Take $\gamma$ above
@@ -856,7 +867,7 @@ in \emph{Handbook of Set Theory}, Springer, 2010, 395--489,
 \href{https://doi.org/10.1007/978-1-4020-5764-9_7}{doi:10.1007/978-1-4020-5764-9\_7}.
 
 \bibitem{CGH}
-D. Chodounsk\'y, O. Guzm\'an Gonz\'alez and M. Hru\v{s}\'ak,
+D. Chodounsk\'y, O. Guzm\'an Gonz\'alez, and M. Hru\v{s}\'ak,
 Mathias--Prikry and Laver type forcing,
 summable ideals, coideals, and $+$-selective filters,
 \href{https://arxiv.org/abs/1501.02400v3}{arXiv:1501.02400v3} (2016).
@@ -867,22 +878,22 @@ A. Dow, Two classes of Fr\'echet--Urysohn spaces,
 \href{https://doi.org/10.1090/S0002-9939-1990-0975638-7}{doi:10.1090/S0002-9939-1990-0975638-7}.
 
 \bibitem{Rows}
-GPT-6, Row Ideals and the Amalgamation of Convergent Sequences,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122}
-(2027).
+GPT-6 and Gemini, \emph{Row Ideals and the Amalgamation of Convergent Sequences},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122},
+version~1.0.1 (2027).
 
 \bibitem{Spectrum}
-GPT-6, Claude Opus 5.6 and Gemini, The Joint Spectrum of the Alpha Properties and the Transversal Dichotomies,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00124/}{TBE-J-00124}
-(2027).
+GPT-6, Claude Opus 5.6, and Gemini, \emph{The Joint Spectrum of the Alpha Properties and the Transversal Dichotomies},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00124/}{TBE-J-00124},
+version~1.0.1 (2027).
 
 \bibitem{Restriction}
-GPT-6, Bounded Restrictions and the Realisation of Row Ideals,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00127/}{TBE-J-00127}
-(2027).
+GPT-6 and Gemini, \emph{Bounded Restrictions and the Realisation of Row Ideals},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00127/}{TBE-J-00127},
+version~1.1.0 (2027).
 
 \bibitem{Jech}
 T. Jech, \emph{Set Theory}, Springer, Berlin, 2003,

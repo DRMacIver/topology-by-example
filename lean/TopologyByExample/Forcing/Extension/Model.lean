@@ -23,6 +23,8 @@ universe u
 
 namespace TopologyByExample.Forcing
 
+section
+
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- For any transitive model `M` of ZFC, forcing poset `poset` in `M`, and `M`-generic filter `G`,
@@ -30,33 +32,27 @@ the generic extension `M[G]` is a transitive model of all of ZFC. -/
 theorem transitiveModel_genericExtension {poset : ForcingPoset M} {G : Set ZFSet.{u}}
     (hG : IsGeneric poset G) :
     TransitiveModel (genericExtension M poset.P G) where
-  trans := isTransitiveClass_genericExtension TransitiveModel.trans poset.P G
-  nonempty := ⟨∅, subset_genericExtension poset hG.one_mem (TransitiveModel.empty_mem M)⟩
-  upair_mem := by
-    rintro x y ⟨σ₁, hσ₁M, hσ₁N, rfl⟩ ⟨σ₂, hσ₂M, hσ₂N, rfl⟩
-    exact ⟨upairName poset.one σ₁ σ₂,
-      TransitiveModel.upair_mem (TransitiveModel.pair_mem hσ₁M poset.one_mem)
-        (TransitiveModel.pair_mem hσ₂M poset.one_mem),
-      isName_upairName poset.one_mem_P hσ₁N hσ₂N, val_upairName hG.one_mem⟩
-  sUnion_mem := by
-    rintro x ⟨τ, hτM, hτN, rfl⟩
-    exact ⟨unionName poset τ, unionName_mem poset hτM, isName_unionName poset hτN,
-      val_unionName hG.toIsFilter⟩
-  omega_mem := subset_genericExtension poset hG.one_mem TransitiveModel.omega_mem
-  powerset := fun _ ha => genericExtension_powerset hG ha
-  separation := genericExtension_separation hG
-  collection := genericExtension_collection hG
-  choice := fun _ ha => genericExtension_choice hG ha
+  toTransitiveZF := transitiveZF_genericExtension hG
+  holds := fun _ ha => genericExtension_choice hG ha
+
+end
+
+section
+
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 /-- `M` is a transitive submodel of `M[G]`. -/
 theorem transitiveSubmodel_genericExtension {poset : ForcingPoset M} {G : Set ZFSet.{u}}
     (hG : IsGeneric poset G) :
-    @TransitiveSubmodel M (genericExtension M poset.P G) _ (transitiveModel_genericExtension hG) :=
-  @TransitiveSubmodel.mk M (genericExtension M poset.P G) _ (transitiveModel_genericExtension hG)
+    @TransitiveSubmodel M (genericExtension M poset.P G) _ (transitiveZF_genericExtension hG) :=
+  @TransitiveSubmodel.mk M (genericExtension M poset.P G) _ (transitiveZF_genericExtension hG)
     (subset_genericExtension poset hG.one_mem)
 
+end
+
 /-- `M` and `M[G]` have the exact same ordinals. -/
-theorem isOrdinal_mem_genericExtension_iff {poset : ForcingPoset M} {G : Set ZFSet.{u}}
+theorem isOrdinal_mem_genericExtension_iff {M : Set ZFSet.{u}} [TransitiveZF M]
+    {poset : ForcingPoset M} {G : Set ZFSet.{u}}
     (hG : IsGeneric poset G) {α : ZFSet.{u}} (hα : ZFSet.IsOrdinal α) :
     α ∈ genericExtension M poset.P G ↔ α ∈ M := by
   constructor
@@ -77,5 +73,14 @@ def CTM.extend (M : CTM.{u}) (poset : ForcingPoset M.carrier) {G : Set ZFSet.{u}
   carrier := genericExtension M.carrier poset.P G
   model := transitiveModel_genericExtension hG
   countable := countable_genericExtension M.countable poset.P G
+
+/-- Force over a model with arbitrary additional hypotheses. Only ZF is
+assumed to persist. Further preservation proofs can use `withHypothesis`. -/
+def CTMOf.force {Δ : Set ZFSet.{u} → Prop} (M : CTMOf Δ)
+    {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}} (hG : IsGeneric P G) :
+    CTMOf NoExtra where
+  carrier := genericExtension M.carrier P.P G
+  model := { toTransitiveZF := transitiveZF_genericExtension hG, holds := trivial }
+  countable := countable_genericExtension M.countable P.P G
 
 end TopologyByExample.Forcing

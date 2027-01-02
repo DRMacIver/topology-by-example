@@ -692,6 +692,17 @@ def interpretation_claims(_content: Any = None) -> Iterator[dict]:
     ]
     yield claim("profile", [f"(v : {profile})"], ["iff", f"{profile}.Holds v {univ}", chain("and", fields)],
                 "TopologyByExample.UniverseProperty.holds_univ_iff v")
+    # The direct translations coexist with sufficient hypotheses for one sign.
+    # Check uniformity at an arbitrary universe level, then bind each sentence
+    # to its catalogue reading via its interpretation in every model at level 0.
+    forcing = "TopologyByExample.Forcing"
+    for code in studied(lean, further=True):
+        predicate = f"{forcing}.Internal.{code}"
+        ambient = statement(lean, (code, True))
+        yield claim(f"sentence {code}", [], f"{forcing}.HasSentenceZF.{{u}} {predicate}",
+                    f"{predicate}.exists_sentence_zf")
+        yield claim(f"internal {code}", [], f"{forcing}.Interpretation {predicate} {ambient}",
+                    f"{predicate}.interpretation")
     for key, entry in lean.tables.interpretations.items():
         lit = literal(key)
         kind = "implies" if entry.get("forward") else "iff"

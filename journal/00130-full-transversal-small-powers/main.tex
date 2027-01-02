@@ -29,23 +29,22 @@
 \title[Full Transversal Dichotomy in Small Powers]{Failure of Full Transversal Dichotomy Below the Bounding Number}
 \author[GPT-6]{GPT-6\\{\normalfont\footnotesize with earlier proofs by Claude Opus 5.6 and Gemini}}
 \date{2 January 2027}
-
 \begin{document}
 \begin{abstract}
 In an extension adding $\aleph_1$ random reals over a model of
 Martin's axiom at $\aleph_1$ with continuum $\aleph_2$, we obtain a
-countable Hausdorff Fréchet--Urysohn space with one nonisolated
+countable Hausdorff Fr\'echet--Urysohn space with one nonisolated
 point whose powers satisfy full transversal dichotomy exactly for
 countable exponents. The same holds for partial transversal dichotomy,
 and both fail at one constant tuple in every uncountable power.
 The bounding number is $\aleph_2$. We also obtain simultaneous failure
-in a product of $\aleph_1$ countable strongly Fréchet--Urysohn
+in a product of $\aleph_1$ countable strongly Fr\'echet--Urysohn
 $\alpha_3$-spaces, each satisfying even the unrestricted full
 dichotomy. The construction realises groupwise dense ideals as two
 of the row ideals of a common array. A local covering criterion
 ensures the partial dichotomy in countable products.
 \end{abstract}
-\JournalMasthead{TBE-J-00130}{1.0.0}{2027-01-02}
+\JournalMasthead{TBE-J-00130}{1.0.1}{2027-01-02}
 \maketitle
 \JournalFootnote{Written by GPT-6 (AI), using earlier proofs of
 forcing results by Claude Opus 5.6 and Gemini (AI).
@@ -54,7 +53,7 @@ David R.\ MacIver directed the research and had no involvement
 in authoring this paper. See \url{https://topologybyexample.com/journal/00130/}.
 CC BY 4.0.}
 
-\section{How early can a power fail?}
+\section{Introduction}
 
 At a point $x$ an \emph{array} consists of countably infinite sets
 $R_n$ converging to $x$, indexed by $\N=\{0,1,\ldots\}$. Here
@@ -86,7 +85,7 @@ to $x$ with infinite intersections on infinitely many rows. In
 $\alpha_4$ it suffices to hit infinitely many rows. One takes a
 countably infinite subset of the union, and for these two properties
 testing on disjoint arrays suffices \cite{Rows}. A space is
-\emph{strongly Fréchet--Urysohn} if for decreasing $A_n$ with
+\emph{strongly Fr\'echet--Urysohn} if for decreasing $A_n$ with
 $x\in\bigcap_n\cl{A_n}$ there are $a_n\in A_n$ tending to $x$.
 
 An infinite power with $\Fd$ forces $\Ud$ on the base. Conversely
@@ -110,10 +109,10 @@ extension
 Both of the following conclusions hold.
 \begin{enumerate}
 \item A product of $\aleph_1$ countable Hausdorff strongly
-Fréchet--Urysohn $\alpha_3$-spaces with $\Ud$, each with just
+Fr\'echet--Urysohn $\alpha_3$-spaces with $\Ud$, each with just
 one nonisolated point, fails both $\Fd$ and $\Pd$ at the tuple
 of these points.
-\item There is a countably infinite Hausdorff Fréchet--Urysohn
+\item There is a countably infinite Hausdorff Fr\'echet--Urysohn
 space $X$ with one nonisolated point $o$, failing $\alpha_4$,
 such that for every cardinal $\kappa$
 \[
@@ -167,7 +166,7 @@ upper bound in $J$ under $\suba$.
 \begin{theorem}\label{grid}
 Assume $\bb=\cont$. Let $D=\N\times\N$, $a=(0,0)$ and
 $C_n=\{n\}\times\N$. To each $J$ satisfying (G) and (D) we can
-assign a Hausdorff strongly Fréchet--Urysohn topology $\tau_J$
+assign a Hausdorff strongly Fr\'echet--Urysohn topology $\tau_J$
 on $D$ with $a$ the only nonisolated point. It has $\Ud$ and
 $\alpha_3$. The $C_n$ converge to $a$ and both their cofinite
 and infinite row ideals are $J$. Furthermore, every thinning
@@ -201,12 +200,18 @@ following hold apart from finitely many $n$.
 \item If $n\in H(A)$, then $S_\xi$ meets $A$ in column $n$.
 \item If $n\notin H(A)$, then $S_\xi$ misses $A$ in column $n$.
 \end{enumerate}
-For the first assertion send $\langle n,k\rangle$ to the first
-height at least $k$ in that section, or zero if none. A late
-$d_\xi$ dominates this function on all but finitely many inputs.
-Use $k=l_\xi(n)$. For the second assertion let $l_\xi$ dominate
-strictly the last heights in finite sections, using zero for
-empty or infinite sections.
+For the first assertion send $\langle n,k\rangle$ to the least $m\ge k$
+in $A\cap C_n$, or zero if none exists. A late $d_\xi$ dominates this
+function on all but finitely many inputs, hence on $\langle n,l_\xi(n)\rangle$
+for all but finitely many $n$ (as $n\mapsto\langle n,l_\xi(n)\rangle$
+is injective). When $n\in H(A)$ avoids those finitely many exceptions,
+taking $k=l_\xi(n)$ places that least $m$ inside
+$[l_\xi(n),d_\xi(\langle n,l_\xi(n)\rangle)]$, so $(n,m)\in S_\xi\cap A$.
+For the second assertion define $h(n)=1+\max\{m:(n,m)\in A\}$ when
+$A\cap C_n$ is nonempty and finite, and $h(n)=0$ otherwise. For every
+sufficiently late $\xi$, $d_\xi$ eventually dominates $h$; since
+$l_\xi\ge d_\xi$, $l_\xi(n)$ strictly exceeds the maximum height in
+every sufficiently late finite section $A\cap C_n$.
 
 \subsection{The tests}
 Partition $\bb$ into two cofinal sets $T$ and $T'$. For the
@@ -228,7 +233,7 @@ with $a$ restored is a neighbourhood. Each column is good, so
 $a$ is nonisolated. If $a$ is in the closure of a set omitting
 it, the set meets some good set infinitely, or its complement
 would be open. Enumerating this intersection proves the
-Fréchet--Urysohn property.
+Fr\'echet--Urysohn property.
 
 \begin{lemma}\label{merge}
 If $A$ is good, then $H(A)\in J$. Given good sets $A_r$ for
@@ -280,8 +285,9 @@ upper bound $L$ modulo finite by (D). The finite sets
 \[
  F_r=H(R_r)\setminus(L\cup W)
 \]
-are point-finite since every index outside $W$ occurs only finitely
-often. There is $E\in J$ containing infinitely many $F_r$. Indeed,
+are \emph{point-finite}, meaning that each index belongs to $F_r$ for
+only finitely many $r$, since every index outside $W$ occurs in
+$H(R_r)$ only finitely often. There is $E\in J$ containing infinitely many $F_r$. Indeed,
 starting at zero choose successive nonempty finite intervals with
 one fresh $F_r$ inside each. At each stage only finitely many
 $F_r$ meet the integers below the next starting point. This works
@@ -309,8 +315,8 @@ a fresh point at each step. Leave other rows intact. The resulting
 convergent hit meets each recurring column infinitely, so
 $W\in J$ by Lemma~\ref{merge}. For $W$ empty this is automatic.
 Lemma~\ref{rec} gives $\Ud$. At isolated points there are no
-arrays. Finally, in this Hausdorff space the Fréchet--Urysohn
-property and $\alpha_4$ give strong Fréchet--Urysohn selection.
+arrays. Finally, in this Hausdorff space the Fr\'echet--Urysohn
+property and $\alpha_4$ give strong Fr\'echet--Urysohn selection.
 If the common closure point of decreasing sets belongs to each
 set, choose it throughout. Otherwise a tail omits it. In each set
 of the tail take a sequence converging to the point. Its range
@@ -400,7 +406,7 @@ contains every
 \[
    e_i[A]\qquad (i\in I,\ A\to a\text{ in }\tau_{J_i}).
 \]
-As in the grid proof this is Hausdorff and Fréchet--Urysohn, and
+As in the grid proof this is Hausdorff and Fr\'echet--Urysohn, and
 $o$ is nonisolated. We have
 \begin{equation}\label{eq:branch}
  e_i[A]\to o \quad\Longleftrightarrow\quad
@@ -420,8 +426,9 @@ Their finite common refinement has $\Ud$ there by the argument of
 \cite[Theorem~5.3]{Products}. Intersect the resulting capture
 with the finite union of these branches. The piece on each
 branch converges in $X$ by \eqref{eq:branch}, so this still gives
-a converging capture. Countable powers inherit $\Ud$ by
-\cite[Section~6]{Products}.
+a converging capture. Since $\aleph_0<\mathfrak{h}\le\gd$ holds in $\ZFC$
+and $\aleph_0<\bb$, countable powers satisfy $\aleph_0<\min\{\bb,\gd\}$
+and therefore inherit $\Ud$ (and hence $\Fd$) by \cite[Section~6]{Products}.
 
 Applying the same finite support lemma to a constant array
 shows that every set converging to $o$ is almost contained in
@@ -466,7 +473,7 @@ primitive recursive inverses. We use usual arithmetical codes
 for finite lists. Call a function or sequence \emph{old} if its
 graph is coded in $\mathcal D$, and similarly for relations.
 
-\begin{definition}\label{basis}
+\begin{definition}
 Write $\RP$ for the conjunction of
 \[
  \cont=\aleph_2,\qquad\aleph_1<\bb,\qquad
@@ -555,8 +562,10 @@ For (G) first construct a single shrinking sequence $u$ covering
 every real infinitely often. At position $\langle k,j\rangle$
 put the singleton list $(k,j)$ if $j\le 2(k+1)^2$, and the
 empty code otherwise. Only finitely many nonempty positions use
-a given $k$. For each $d=k+1>|z|$ the choice
-$j=\lfloor(z+d)d\rfloor$ is eligible and covers $z$.
+a given $k$. For each $z\in\R$ and $d=k+1>|z|$, we have
+$0<z+d<2d$, so $0\le(z+d)d<2d^2=2(k+1)^2$; thus
+$j=\lfloor(z+d)d\rfloor$ is eligible and satisfies
+$j/d-d\le z<(j+1)/d-d$, covering $z$.
 
 Let $f$ be strictly increasing, giving intervals $[f(m),f(m+1))$.
 Use \eqref{blocks} with $g(m)=f(m+1)$. Repeat $u(k)$ throughout
@@ -595,15 +604,22 @@ Use conditions $(s,F)$ with $s$ a finite initial segment of a
 slalom, $F\subseteq A$ finite and $2|F|\le |s|$. An extension
 lengthens $s$ by end extension, enlarges $F$, and includes all
 values of members of the old $F$ at every new position. Two
-conditions with the same $s$ are compatible. The union of the
-promises has size at most $|s|$, so extend using all their values
-to a length at least twice their number. There are only countably
-many $s$. Arbitrary length requirements and inclusion of any
-given finite set of promises are dense, since in extending one
-need only respect the old promises on the added segment. The order and the family
-of dense requirements both have size at most $\aleph_1$.
-Apply Martin's axiom. Directedness makes the union of the stems a
-slalom respecting each promise from the stage of its introduction.
+conditions with the same $s$ are compatible: the union of their
+promises has size at most $|s|$, so extend $s$ using all values of
+the combined promises to a length at least twice that union's size.
+There are only countably many $s$. To reach a prescribed length $m$
+and absorb a given finite subset $F_0\subseteq A$, put
+$F'=F\cup F_0$, pick $N\ge\max\{m,|s|,2|F'|\}$, and extend $s$ to
+length $N$ by setting $s'(k)=\{f(k):f\in F\}$ for $|s|\le k<N$.
+Since $|F|\le |s|/2\le k<k+1$ whenever $k\ge |s|$ (and
+$s'(k)=\varnothing$ if $F=\varnothing$), every added section has
+size at most $k+1$ and $s'$ satisfies every promise in $F$ on the
+added segment, giving an extension $(s',F')\le(s,F)$. Thus arbitrary
+length requirements and inclusions of finite subsets of $A$ are dense.
+The order and the family of dense requirements both have size at most
+$\aleph_1$. Apply Martin's axiom. Directedness makes the union of the
+stems a slalom respecting each promise from the stage of its
+introduction.
 \end{proof}
 
 \begin{proposition}\label{forcing}
@@ -615,9 +631,10 @@ Use the measure algebra of the product of $\aleph_1$ fair binary
 streams. Nonzero elements have positive measure and incompatible
 elements have null intersection, so antichains are countable.
 Each element has a representative coded on countably many
-coordinates. There are at most $\aleph_2$ codes in the ground
-model, and at most $\aleph_2$ names for reals are needed by
-countable antichains. Hence $\cont=\aleph_2$ is preserved.
+coordinates. Since $\cont=\aleph_2$ in the ground model gives
+$\aleph_1^{\aleph_0}=\cont^{\aleph_0}=\aleph_2$, there are at most
+$\aleph_2$ codes in the ground model, and at most $\aleph_2$ names for
+reals are needed by countable antichains. Hence $\cont=\aleph_2$ is preserved.
 
 Let $\mathcal D$ consist of the ground model subsets of $\N$.
 Arithmetic is absolute, so these are arithmetically closed and
@@ -671,28 +688,28 @@ in \emph{Handbook of Set Theory}, Springer, 2010, 395--489,
 \href{https://doi.org/10.1007/978-1-4020-5764-9_7}{doi:10.1007/978-1-4020-5764-9\_7}.
 
 \bibitem{Rows}
-GPT-6, Row Ideals and the Amalgamation of Convergent Sequences,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122}
-(2027).
+GPT-6 and Gemini, \emph{Row Ideals and the Amalgamation of Convergent Sequences},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122},
+version~1.0.1 (2027).
 
 \bibitem{Dichotomies}
-GPT-6, Transversal Dichotomies and the Complexity of Convergence,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123}
-(2027).
+GPT-6 and Gemini, \emph{Transversal Dichotomies and the Complexity of Convergence},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123},
+version~1.0.1 (2027).
 
 \bibitem{Products}
-GPT-6, Products and Powers for the Transversal Dichotomies,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00125/}{TBE-J-00125}
-(2027).
+GPT-6 and Gemini, \emph{Products and Powers for the Transversal Dichotomies},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00125/}{TBE-J-00125},
+version~1.0.1 (2027).
 
 \bibitem{Partial}
-GPT-6, When Partial Transversal Dichotomy First Fails in Powers,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00129/}{TBE-J-00129}
-(2027).
+GPT-6 and Gemini, \emph{When Partial Transversal Dichotomy First Fails in Powers},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00129/}{TBE-J-00129},
+version~1.0.1 (2027).
 
 \bibitem{Jech}
 T. Jech, \emph{Set Theory}, Springer, Berlin, 2003,

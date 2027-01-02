@@ -1,44 +1,46 @@
-Start with a family of strictly increasing sequences of integers. For a test
-sequence $f$, discard the members eventually bounded by $f$. Suppose
-there are only countably many to discard. Can we now divide the integers
-into consecutive finite intervals so that each remaining sequence exceeds
-$f$ somewhere on every sufficiently late interval?
-
-The intervals must work for the whole remaining family at once. The
-starting interval may depend on the sequence. In
-[Problem 4.1](https://arxiv.org/abs/2310.03864v2), Haberl, Szewczak and
-Zdomskyy ask whether it is consistent to do this for every $f$, with
-both requirements, on a family of more than $\aleph_1$ sequences.
-We give an affirmative consistency answer.
+Haberl, Szewczak, and Zdomskyy ask in
+[Problem 4.1](https://arxiv.org/abs/2310.03864v2) whether it is consistent
+that some family of more than $\aleph_1$ strictly increasing sequences of
+integers satisfies two requirements for every strictly increasing $f$. Only
+countably many members are eventually bounded by $f$, and the integers can
+be partitioned into consecutive finite intervals so that every other member
+exceeds $f$ somewhere in every sufficiently late interval, where the
+starting interval may depend on the member. We give an affirmative
+consistency answer.
 
 ### From missed intervals to hits
 
-The construction uses the [row bounds hypothesis](https://topologybyexample.com/journal/00132/).
-It gives a family of size $\aleph_2$ with a seemingly opposite property.
-Given a partition into finite intervals, one can select infinitely many of
-them that the ranges of almost all the sequences eventually miss. Here
-“almost all” allows countably many exceptions. This is an
-$\aleph_1$-generalized tower.
+The construction rests on the
+[row bounds hypothesis](https://topologybyexample.com/journal/00132/),
+which produces an $\aleph_1$-generalised tower of size $\aleph_2$: a
+family of increasing sequences such that for every partition of
+$\mathbb N$ into finite intervals, infinitely many intervals are
+eventually missed by all but countably many members of the family.
 
-Missing a long interval forces the increasing enumeration to jump. Put
-sufficiently long intervals at carefully chosen places and these jumps
-produce common lower bounds. The lower bounds give the required hits.
-They also provide enough control to prescribe the three
+Missing long intervals forces a strictly increasing sequence to jump.
+Choosing intervals adapted to $f$ yields a single sequence acting as a
+cofinite lower bound outside a countable exceptional set, which in turn
+provides the uniform partition required by Problem 4.1. The same
+cofinite scales also allow prescribing the three
 [row ideals](https://topologybyexample.com/journal/00122/) of an array
-of convergent sequences when each of the first two ideals is analytic
-or coanalytic. The criterion involves nesting and a closure condition
-on the first ideal alone.
+of convergent sequences whenever the first two ideals are analytic or
+coanalytic, provided they are nested and the first ideal is closed under
+double orthogonals of subfamilies of size below $\mathfrak b$.
 
-### What changes when we delete the finite sets?
+### Quotient maps and the finite sets
 
-Regard the ranges as binary sequences, with a one at each occupied
-position. Add all sequences with only finitely many ones. For each label
-in this enlarged set, make the successive finite prefixes converge to a
-new point. Finally take the one-point compactification.
+Viewing the ranges as binary sequences with a one at each occupied
+position and adjoining the finite subsets of $\mathbb N$ gives a
+labelled family in Cantor space. For each label, declaring its
+successive finite prefixes to converge to a new point produces a locally
+compact Hausdorff branch space whose one-point compactification retains
+all control over convergence at infinity.
 
-Collapse the points corresponding to the finite sets onto infinity. The
-only nontrivial fibre is a convergent sequence together with its limit.
-Here is what happens in the two compact spaces.
+Collapsing the tips corresponding to finite sets onto infinity yields a
+closed continuous surjection whose only nonsingleton fibre is a
+convergent sequence together with its limit. The table below summarises
+how this quotient changes the convergence and separation properties of
+the spaces.
 
 | | Before | After |
 | --- | --- | --- |
@@ -47,17 +49,18 @@ Here is what happens in the two compact spaces.
 | Partial transversal dichotomy | Holds | Holds |
 | Pseudonormal after removing infinity | No | Yes |
 
-One array witnesses both failures of the full dichotomy and works even
-if only some of the finite labels are removed. Its $n$th row
-consists of all the finite words ending in their $(n+1)$st one. After
-the collapse we can still take one point per row from any thinning and
-have the choices converge to infinity. The omitted intervals tell us
-how to make the choices.
+A single disjoint array, whose $n$th row consists of all finite binary
+words ending in their $(n+1)$st one, witnesses both failures of the
+full dichotomy, even when only some finite labels are collapsed, while
+the omitted-interval property yields a convergent transversal after any
+thinning.
 
-We can force the row bounds together with
-$\operatorname{non}(\mathcal M)=\aleph_1<\operatorname{cov}(\mathcal M)$
-for the meagre ideal $\mathcal M$. A second forcible hypothesis gives
-the same values throughout Cichoń’s diagram. Under it, every family passing
-the two interval tests has size at most $\aleph_1$. Either positive result
-about $\alpha_2$ or pseudonormality in the table also forces the label
-set to have size at most $\aleph_1$.
+The [row bounds hypothesis](https://topologybyexample.com/journal/00132/) can
+be forced together with
+$\operatorname{non}(\mathcal M)=\aleph_1<\operatorname{cov}(\mathcal M)$ for
+the meagre ideal $\mathcal M$. A second forcible hypothesis, based on the
+[countable trace condition](https://topologybyexample.com/journal/00124/),
+gives the same values throughout Cichoń's diagram. Under it, every family
+satisfying both interval requirements, as well as every label set giving an
+$\alpha_2$ compactification or a pseudonormal branch space, has cardinality
+at most $\aleph_1$.

@@ -119,13 +119,15 @@ open TransitiveModel TreePoset CaptureFormula FormulaMeta
 
 /-- Being an infinite set of numbers is uniformly definable. -/
 @[zf_formula]
-theorem u_isInfiniteSubOmega : Uniform.{u} fun _ _ ρ ↦ IsInfiniteSubOmega (ρ 0) := by
+theorem u_isInfiniteSubOmega {Δ : Set ZFSet.{u} → Prop} :
+    UniformOver Δ fun _ _ ρ ↦ IsInfiniteSubOmega (ρ 0) := by
   unfold IsInfiniteSubOmega
   uform_auto
 
 /-- Inclusion modulo a finite set is uniformly definable. -/
 @[zf_formula]
-theorem u_almostSubset : Uniform.{u} fun _ _ ρ ↦ AlmostSubset (ρ 0) (ρ 1) := by
+theorem u_almostSubset {Δ : Set ZFSet.{u} → Prop} :
+    UniformOver Δ fun _ _ ρ ↦ AlmostSubset (ρ 0) (ρ 1) := by
   unfold AlmostSubset
   uform_auto
 

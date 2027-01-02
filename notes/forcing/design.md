@@ -113,7 +113,8 @@ Why this is a massive ergonomics win in Lean:
 - **Absolute operations need no duplication:** For $\Delta_0$/absolute operations like empty set, unordered/ordered pairs, union, and $\omega$, we reuse `ZFSet.empty`, `ZFSet.pair`, `ZFSet.sUnion`, `ZFSet.omega` directly and merely prove closure (`x ∈ M → y ∈ M → ZFSet.pair x y ∈ M`) and absoluteness!
 - **Composable models for "Set Theory by Example":** Because forcing maps any `CTM` to another `CTM` (`M ↦ M[G]`) and inner models like $L^M$ will map any `CTM` to another `CTM`, chaining constructions (e.g., collapse to $\mathrm{CH}$, then iterate) is ordinary composition — and ZFC implications between axioms (`∀ M [TransitiveModel M], P M → Q M`) mirror topological implications (`∀ X [TopologicalSpace X], P X → Q X`) directly.
 
-Illustrative Lean sketch:
+Illustrative Lean sketch (the library now obtains both structures from more general ones for ZF with
+a chosen extra hypothesis; see `lean/TopologyByExample/Forcing/Model/Basic.lean`):
 
 ```lean
 -- A transitive class M ⊆ ZFSet.{u} satisfying first-order ZFC.

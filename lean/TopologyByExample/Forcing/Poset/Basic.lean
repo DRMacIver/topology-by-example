@@ -22,10 +22,10 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-/-- A forcing poset `(P, ≤, 1)` inside a transitive model `M` of ZFC.
+/-- A forcing poset `(P, ≤, 1)` inside a transitive model `M` of ZF.
 We follow Kunen/Halbeisen: `pair p q ∈ le` (`p ≤ q`) means `p` extends / is stronger than `q`,
 and `one` is the weakest (top) condition. -/
-structure ForcingPoset (M : Set ZFSet.{u}) [TransitiveModel M] : Type (u + 1) where
+structure ForcingPoset (M : Set ZFSet.{u}) [TransitiveZF M] : Type (u + 1) where
   /-- The set of forcing conditions. -/
   P : ZFSet.{u}
   /-- The preorder relation `≤` as a subset of `P × P`. -/
@@ -56,7 +56,7 @@ def IsDenseRel (P le D : ZFSet.{u}) : Prop :=
 
 namespace ForcingPoset
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M] (poset : ForcingPoset M)
+variable {M : Set ZFSet.{u}} [TransitiveZF M] (poset : ForcingPoset M)
 
 /-- The data of a forcing order determine it. -/
 @[ext]

@@ -1000,7 +1000,19 @@ def test_named_theorems_exist(tables):
 def test_interpretation_claim_coverage(tables):
     lean = Universe("lean", tables)
     checks = {c["label"]: c for c in tool.interpretation_claims()}
-    assert checks.keys() == {"profile", *tables.interpretations}
+    properties = set(tool.studied(lean, further=True))
+    assert properties == set("L N K T A B J V I Hp F Mp Al Tr".split())
+    direct = {f"{kind} {code}" for code in properties for kind in ("internal", "sentence")}
+    assert checks.keys() == {"profile", *tables.interpretations, *direct}
+    root = "TopologyByExample.Forcing"
+    for code in properties:
+        predicate = f"{root}.Internal.{code}"
+        assert checks[f"sentence {code}"]["target"] == f"{root}.HasSentenceZF.{{u}} {predicate}"
+        assert checks[f"sentence {code}"]["proof"] == f"{predicate}.exists_sentence_zf"
+        assert checks[f"internal {code}"]["target"] == (
+            f"{root}.Interpretation {predicate} TopologyByExample.UniverseProperty.{code}"
+        )
+        assert checks[f"internal {code}"]["proof"] == f"{predicate}.interpretation"
     codes = {tool.literal(k)[0] for k in tables.interpretations}
     assert len(codes) == len(tables.interpretations)
     assert set(lean.exact) <= codes <= lean.index.keys()

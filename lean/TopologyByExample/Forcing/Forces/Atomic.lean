@@ -23,7 +23,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 /-- Kunen's weak forcing relation for atomic equality `p ⊩* σ = τ`, defined by well-founded
 recursion on `σ.rank`. Both halves recurse strictly on pairs `(π, ρ)` with `π ∈ dom σ` and

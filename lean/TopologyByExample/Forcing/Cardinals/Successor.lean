@@ -23,7 +23,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 /-- Auxiliary set of ordinals in `M` that do not inject into `a` inside `M`. -/
 def cardSuccSet (M : Set ZFSet.{u}) (a : ZFSet.{u}) : Set Ordinal.{u} :=
@@ -37,7 +37,7 @@ theorem cardSuccSet_nonempty {a : ZFSet.{u}} (ha : a ∈ M) :
 open scoped Classical in
 /-- The cardinal successor `a⁺` inside `M`: the least ordinal `κ ∈ M` such that there is no
 injection in `M` from `κ` into `a`. -/
-def cardSuccIn (M : Set ZFSet.{u}) [TransitiveModel M] (a : ZFSet.{u}) : ZFSet.{u} :=
+def cardSuccIn (M : Set ZFSet.{u}) [TransitiveZF M] (a : ZFSet.{u}) : ZFSet.{u} :=
   if ha : a ∈ M then
     (WellFounded.min (wellFounded_lt (α := Ordinal.{u})) (cardSuccSet M a)
       (cardSuccSet_nonempty ha)).toZFSet
@@ -116,9 +116,9 @@ theorem isLimitOrdinal_of_isCardinalIn {κ : ZFSet.{u}} (hκM : κ ∈ M)
       · exact hEq ▸ ZFSet.mem_insert x x
       · exact hβOrd.isTransitive.mem_trans (ZFSet.mem_insert x x) hlt'
     -- shift `ω` by one: `β ↦ 0`, `n ↦ n + 1` for `n ∈ ω`, and `x ↦ x` for the other `x ∈ β`
-    refine hκ.2 β hβ (heq ▸ hasInjectionIn_of_selector (P := fun x y ↦ (x = β ∧ y = ∅) ∨
+    refine hκ.2 β hβ (heq ▸ hasInjectionIn_of_unique (P := fun x y ↦ (x = β ∧ y = ∅) ∨
       (x ∈ ZFSet.omega ∧ y = insert x x) ∨ (x ∈ β ∧ x ∉ ZFSet.omega ∧ y = x))
-      (TransitiveModel.insert_mem hβM hβM) hβM ?_ (fun x hx ↦ ?_) ?_)
+      (TransitiveModel.insert_mem hβM hβM) hβM ?_ (fun x hx ↦ ?_) ?_ ?_)
     · have h0 := TransitiveModel.empty_mem M
       zfdef
     · rcases ZFSet.mem_insert_iff.mp hx with rfl | hx
@@ -126,6 +126,10 @@ theorem isLimitOrdinal_of_isCardinalIn {κ : ZFSet.{u}} (hκM : κ ∈ M)
       · by_cases h : x ∈ ZFSet.omega
         exacts [⟨_, hWsub (ZFSet.omega_succ h), .inr (.inl ⟨h, rfl⟩)⟩,
           ⟨x, hx, .inr (.inr ⟨hx, h, rfl⟩)⟩]
+    · intro x _ y _ z _
+      have hne : β ∉ ZFSet.omega := fun h ↦ ZFSet.mem_irrefl β (hWsub h)
+      have hne' := ZFSet.mem_irrefl β
+      grind only
     · rintro x - x' - y - (⟨rfl, rfl⟩ | ⟨hx, rfl⟩ | ⟨-, hx, rfl⟩)
         (⟨rfl, h⟩ | ⟨hx', h⟩ | ⟨-, hx', h⟩)
       · rfl
@@ -177,7 +181,7 @@ theorem IsCardinalIn.cardSuccIn_subset {a κ : ZFSet.{u}} (hκ : IsCardinalIn M 
     (hκ.2 a h (hasInjectionIn_of_mem_cardSuccIn ha h')).elim]
 
 /-- The cardinal successor in a larger model is at least the one in the smaller model. -/
-theorem cardSuccIn_subset_of_subset {N : Set ZFSet.{u}} [TransitiveModel N] (hMN : M ⊆ N)
+theorem cardSuccIn_subset_of_subset {N : Set ZFSet.{u}} [TransitiveZF N] (hMN : M ⊆ N)
     {κ : ZFSet.{u}} (hκ : κ ∈ M) : cardSuccIn M κ ⊆ cardSuccIn N κ := fun α hα ↦ by
   have hαM := TransitiveModel.trans (cardSuccIn_mem hκ) hα
   exact (mem_cardSuccIn_iff (hMN hκ) (hMN hαM) ((isOrdinal_cardSuccIn hκ).mem hα)).mpr
@@ -185,7 +189,7 @@ theorem cardSuccIn_subset_of_subset {N : Set ZFSet.{u}} [TransitiveModel N] (hMN
 
 /-- Let `M ⊆ N`. If the cardinal successor of `a` in `M` does not inject into `a` in `N`, then it is
 the cardinal successor of `a` in `N`. -/
-theorem cardSuccIn_eq_of_subset {N : Set ZFSet.{u}} [TransitiveModel N] (hMN : M ⊆ N)
+theorem cardSuccIn_eq_of_subset {N : Set ZFSet.{u}} [TransitiveZF N] (hMN : M ⊆ N)
     {a : ZFSet.{u}} (ha : a ∈ M) (h : ¬ HasInjectionIn N (cardSuccIn M a) a) :
     cardSuccIn N a = cardSuccIn M a :=
   (eq_cardSuccIn_of_char (hMN ha) (isOrdinal_cardSuccIn ha) h fun _ hα ↦

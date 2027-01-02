@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.BoundedLocalization.Internal
 public import TopologyByExample.Forcing.LindelofCones.SlalomIn
 public import TopologyByExample.Forcing.PartitionForcing.Different.Bounding
 public import TopologyByExample.Forcing.PowerCollapse.Sequences
+public import TopologyByExample.Forcing.Preservation.SameReals
 public import TopologyByExample.Forcing.ProperPreservation.Localize
 public import TopologyByExample.Forcing.SouslinExtension.Cardinals
 import TopologyByExample.Forcing.BoundedLocalization.Models
@@ -37,18 +38,9 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel PartitionForcing
 
-/-- The model `N` contains `M`, with the same functions from `ω` to `ω` and the same `ω₁`. -/
-structure SameReals (M N : Set ZFSet.{u}) [TransitiveModel M] [TransitiveModel N] : Prop where
-  subset : M ⊆ N
-  funs : omegaFunsIn N = omegaFunsIn M
-  aleph1 : aleph1In N = aleph1In M
-
 section
 
 variable {M N K : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N] [TransitiveModel K]
-
-theorem SameReals.trans (h : SameReals M N) (k : SameReals N K) : SameReals M K :=
-  ⟨h.subset.trans k.subset, k.funs.trans h.funs, k.aleph1.trans h.aleph1⟩
 
 /-- Extensions with no new `ω₁`-sequences have the same reals. -/
 theorem NoNewAleph1Sequences.sameReals (h : NoNewAleph1Sequences M N) : SameReals M N :=

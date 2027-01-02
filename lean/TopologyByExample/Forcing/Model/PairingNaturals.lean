@@ -23,7 +23,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 /-- Step function for triangular numbers `tri(n) = n * (n + 1) / 2` on `ω`. -/
 def triStep (_ r : ZFSet.{u}) : ZFSet.{u} :=

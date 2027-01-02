@@ -21,18 +21,44 @@ The common selector was written by Codex (OpenAI's AI model) working under the d
 Vinicius de Oliveira Rodrigues.
 -/
 
-public section
+@[expose] public section
 
 universe u
 
 namespace TopologyByExample.Forcing
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+variable {M : Set ZFSet.{u}}
+
+/-- One set is well-orderable in the model. No uniform choice principle is
+needed to choose entries from this particular set. -/
+def WellOrderableIn (M : Set ZFSet.{u}) (B : ZFSet.{u}) : Prop :=
+  ∃ α ∈ M, ZFSet.IsOrdinal α ∧ ∃ e ∈ M, ZFSet.IsFunc α B e ∧
+    ∀ b ∈ B, ∃ i ∈ α, ZFSet.pair i b ∈ e
+
+/-- Unique witnesses form an internal graph by separation alone. -/
+theorem exists_graph_of_definable [TransitiveZF M] {I B : ZFSet.{u}}
+    {P : ZFSet.{u} → ZFSet.{u} → Prop} (hi : I ∈ M) (hb : B ∈ M)
+    (hp : Definable2 M P) (h : ∀ i ∈ I, ∃ b ∈ B, P i b)
+    (hu : ∀ i ∈ I, ∀ x ∈ B, ∀ y ∈ B, P i x → P i y → x = y) :
+    ∃ F ∈ M, ZFSet.IsFunc I B F ∧ ∀ i ∈ I, P i (apply F i) := by
+  let F := ZFSet.pairSep P I B
+  have hf : ZFSet.IsFunc I B F := by
+    refine ⟨fun p hp ↦ ?_, fun i hi' ↦ ?_⟩
+    · obtain ⟨i, hi', b, hb', rfl, -⟩ := ZFSet.mem_pairSep.mp hp
+      exact ZFSet.pair_mem_prod.mpr ⟨hi', hb'⟩
+    obtain ⟨b, hb', hs⟩ := h i hi'
+    refine ⟨b, pair_mem_pairSep.mpr ⟨hi', hb', hs⟩, fun c hc ↦ ?_⟩
+    obtain ⟨_, hc', hp⟩ := pair_mem_pairSep.mp hc
+    exact hu _ hi' _ hc' _ hb' hp hs
+  refine ⟨F, TransitiveModel.pairSep_mem hp hi hb, hf, fun i hi' ↦ ?_⟩
+  exact (pair_mem_pairSep.mp (pair_apply_mem (isFunction_of_isFunc hf)
+    ((dom_eq_of_isFunc hf).symm ▸ hi'))).2.2
 
 /-- There is a rule selecting one witness in `B` whenever there is one. Applying the rule
 to a definable predicate preserves definability with all its parameters. In the input formula
 the proposed witness is variable zero, and in the output it is variable `i`. -/
-theorem exists_definable_selector {B : ZFSet.{u}} (hb : B ∈ M) :
+theorem WellOrderableIn.definable_selector [TransitiveZF M] {B : ZFSet.{u}}
+    (hw : WellOrderableIn M B) (hb : B ∈ M) :
     ∃ S : (ZFSet.{u} → Prop) → ZFSet.{u} → Prop,
       (∀ P b, S P b → b ∈ B ∧ P b) ∧
       (∀ P b c, S P b → S P c → b = c) ∧
@@ -40,7 +66,7 @@ theorem exists_definable_selector {B : ZFSet.{u}} (hb : B ∈ M) :
       ∀ (P : (ℕ → ZFSet.{u}) → ZFSet.{u} → Prop) (i : ℕ),
         DefinablePred M (fun ρ ↦ P (fun n ↦ ρ (n + 1)) (ρ 0)) →
         DefinablePred M (fun ρ ↦ S (P ρ) (ρ i)) := by
-  obtain ⟨γ, hγ, ho, e, he, hf, hs⟩ := TransitiveModel.choice hb
+  obtain ⟨γ, hγ, ho, e, he, hf, hs⟩ := hw
   let S (P : ZFSet.{u} → Prop) (b : ZFSet.{u}) := b ∈ B ∧ P b ∧
     ∃ ξ ∈ γ, ZFSet.pair ξ b ∈ e ∧ ∀ η ∈ ξ, ∀ c ∈ B, ZFSet.pair η c ∈ e → ¬ P c
   refine ⟨S, fun _ _ h ↦ ⟨h.1, h.2.1⟩, ?_, ?_, ?_⟩
@@ -69,24 +95,39 @@ theorem exists_definable_selector {B : ZFSet.{u}} (hb : B ∈ M) :
       (.ball ht 0 (.ball_const ht hb
         ((Delta0Pred.pair_mem_const ht hn he 1 0).toDefinable.imp h₂.not))))))
 
+/-- A definable total relation into a well-orderable set has an internal selector. -/
+theorem WellOrderableIn.select [TransitiveZF M] {I B : ZFSet.{u}}
+    (hw : WellOrderableIn M B) {P : ZFSet.{u} → ZFSet.{u} → Prop}
+    (hi : I ∈ M) (hb : B ∈ M) (hp : Definable2 M P) (h : ∀ i ∈ I, ∃ b ∈ B, P i b) :
+    ∃ F ∈ M, ZFSet.IsFunc I B F ∧ ∀ i ∈ I, P i (apply F i) := by
+  obtain ⟨S, hs, hu, he, hd⟩ := hw.definable_selector hb
+  obtain ⟨F, hm, hf, hF⟩ := exists_graph_of_definable (P := fun i ↦ S (P i)) hi hb
+    (hd (fun ρ ↦ P (ρ 0)) 1 (hp.reindex (fun | 0 => 1 | _ => 0)))
+    (fun i hi' ↦ he (P i) (h i hi')) (fun _ _ _ _ _ _ ↦ hu _ _ _)
+  exact ⟨F, hm, hf, fun i hi' ↦ (hs _ _ (hF i hi')).2⟩
+
+variable [TransitiveModel M]
+
+/-- Choice makes each set of the model well-orderable. -/
+theorem wellOrderableIn {B : ZFSet.{u}} (hb : B ∈ M) : WellOrderableIn M B :=
+  TransitiveModel.choice hb
+
+/-- Choose the first witness using Choice in the model. -/
+theorem exists_definable_selector {B : ZFSet.{u}} (hb : B ∈ M) :
+    ∃ S : (ZFSet.{u} → Prop) → ZFSet.{u} → Prop,
+      (∀ P b, S P b → b ∈ B ∧ P b) ∧
+      (∀ P b c, S P b → S P c → b = c) ∧
+      (∀ P, (∃ b ∈ B, P b) → ∃ b ∈ B, S P b) ∧
+      ∀ (P : (ℕ → ZFSet.{u}) → ZFSet.{u} → Prop) (i : ℕ),
+        DefinablePred M (fun ρ ↦ P (fun n ↦ ρ (n + 1)) (ρ 0)) →
+        DefinablePred M (fun ρ ↦ S (P ρ) (ρ i)) :=
+  (wellOrderableIn hb).definable_selector hb
+
 /-- A definable total relation between two sets of the model has an internal selector. -/
 theorem exists_selector_of_definable {I B : ZFSet.{u}} {P : ZFSet.{u} → ZFSet.{u} → Prop}
     (hi : I ∈ M) (hb : B ∈ M) (hp : Definable2 M P) (h : ∀ i ∈ I, ∃ b ∈ B, P i b) :
-    ∃ F ∈ M, ZFSet.IsFunc I B F ∧ ∀ i ∈ I, P i (apply F i) := by
-  obtain ⟨S, hs, hu, he, hd⟩ := exists_definable_selector hb
-  let F := ZFSet.pairSep (fun i ↦ S (P i)) I B
-  have hF : F ∈ M := TransitiveModel.pairSep_mem (P := fun i ↦ S (P i))
-    (hd (fun ρ ↦ P (ρ 0)) 1 (hp.reindex (fun | 0 => 1 | _ => 0))) hi hb
-  have hf : ZFSet.IsFunc I B F := by
-    refine ⟨fun p hp ↦ ?_, fun i hi' ↦ ?_⟩
-    · obtain ⟨i, hi', b, hb', rfl, -⟩ := ZFSet.mem_pairSep.mp hp
-      exact ZFSet.pair_mem_prod.mpr ⟨hi', hb'⟩
-    obtain ⟨b, hb', hs'⟩ := he (P i) (h i hi')
-    exact ⟨b, pair_mem_pairSep.mpr ⟨hi', hb', hs'⟩, fun c hc ↦
-      hu _ c b (pair_mem_pairSep.mp hc).2.2 hs'⟩
-  refine ⟨F, hF, hf, fun i hi' ↦ ?_⟩
-  have hgraph := pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ hi')
-  exact (hs _ _ (pair_mem_pairSep.mp hgraph).2.2).2
+    ∃ F ∈ M, ZFSet.IsFunc I B F ∧ ∀ i ∈ I, P i (apply F i) :=
+  (wellOrderableIn hb).select hi hb hp h
 
 /-- A definable total relation between two sets of the model contains the graph of a function in the
 model. -/

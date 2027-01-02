@@ -29,29 +29,31 @@ namespace TopologyByExample.Forcing.FormulaMeta
 
 open TransitiveModel TreePoset CaptureFormula
 
-variable {t : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
+variable {Δ : Set ZFSet.{u} → Prop}
+
+variable {t : ∀ (V : Set ZFSet.{u}) [ModelOf Δ V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
 
 /-- A uniform term for finite subsets in the model. -/
-@[zf_term] theorem term_finSubsetsIn (ht : Term t) :
-    Term fun V _ ρ ↦ finSubsetsIn V (t V ρ) := by
-  have h : Term.{u} fun V _ ρ ↦ finSubsetsIn V (ρ 0) := by
-    refine Term.of_mem (fun _ _ _ h ↦ finSubsetsIn_mem (h 0)) ?_
-    have hp : Uniform.{u} fun V _ ρ ↦ ρ 0 ⊆ ρ 1 ∧ IsFiniteIn V (ρ 0) := by uform_auto
+@[zf_term] theorem term_finSubsetsIn (ht : TermOver Δ t) :
+    TermOver Δ fun V _ ρ ↦ finSubsetsIn V (t V ρ) := by
+  have h : TermOver Δ fun V _ ρ ↦ finSubsetsIn V (ρ 0) := by
+    refine TermOver.of_mem (fun _ _ _ h ↦ finSubsetsIn_mem (h 0)) ?_
+    have hp : UniformOver Δ fun V _ ρ ↦ ρ 0 ⊆ ρ 1 ∧ IsFiniteIn V (ρ 0) := by uform_auto
     exact hp.of_iff fun _ _ _ h ↦ (and_iff_right (h 0)).symm.trans (mem_finSubsetsIn (h 1)).symm
   exact h.substitute (.last ht)
 
 /-- A uniform term for countable subsets in the model. -/
-@[zf_term] theorem term_cntSubsetsIn (ht : Term t) :
-    Term fun V _ ρ ↦ cntSubsetsIn V (t V ρ) := by
-  have h : Term.{u} fun V _ ρ ↦ cntSubsetsIn V (ρ 0) := by
-    refine Term.of_mem (fun _ _ _ h ↦ cntSubsetsIn_mem (h 0)) ?_
-    have hp : Uniform.{u} fun V _ ρ ↦ ρ 0 ⊆ ρ 1 ∧ IsCountableIn V (ρ 0) := by uform_auto
+@[zf_term] theorem term_cntSubsetsIn (ht : TermOver Δ t) :
+    TermOver Δ fun V _ ρ ↦ cntSubsetsIn V (t V ρ) := by
+  have h : TermOver Δ fun V _ ρ ↦ cntSubsetsIn V (ρ 0) := by
+    refine TermOver.of_mem (fun _ _ _ h ↦ cntSubsetsIn_mem (h 0)) ?_
+    have hp : UniformOver Δ fun V _ ρ ↦ ρ 0 ⊆ ρ 1 ∧ IsCountableIn V (ρ 0) := by uform_auto
     exact hp.of_iff fun _ _ _ h ↦ (and_iff_right (h 0)).symm.trans (mem_cntSubsetsIn (h 1)).symm
   exact h.substitute (.last ht)
 
 /-- A bijection can be quantified over the model. -/
 @[zf_formula] theorem u_hasBijectionIn :
-    Uniform.{u} fun V _ ρ ↦ HasBijectionIn V (ρ 0) (ρ 1) := by
+    UniformOver Δ fun V _ ρ ↦ HasBijectionIn V (ρ 0) (ρ 1) := by
   unfold HasBijectionIn IsBijection IsSurjection
   uform_auto
 

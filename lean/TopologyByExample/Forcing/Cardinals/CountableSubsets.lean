@@ -28,10 +28,12 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-variable {M : Set ZFSet.{u}} [TransitiveModel M]
+section
+
+variable {M : Set ZFSet.{u}} [TransitiveZF M]
 
 /-- The set of countable subsets of `P` in `M`. -/
-def cntSubsetsIn (M : Set ZFSet.{u}) [TransitiveModel M] (P : ZFSet.{u}) : ZFSet.{u} :=
+def cntSubsetsIn (M : Set ZFSet.{u}) [TransitiveZF M] (P : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun A => IsCountableIn M A) (TransitiveModel.powersetIn M P)
 
 theorem mem_cntSubsetsIn {P A : ZFSet.{u}} (hPM : P ∈ M) :
@@ -42,6 +44,10 @@ theorem mem_cntSubsetsIn {P A : ZFSet.{u}} (hPM : P ∈ M) :
 
 theorem cntSubsetsIn_mem {P : ZFSet.{u}} (hPM : P ∈ M) : cntSubsetsIn M P ∈ M :=
   TransitiveModel.sep_mem_of_definable definable1_isCountableIn (TransitiveModel.powersetIn_mem hPM)
+
+end
+
+variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
 /-- Every nonempty countable `S ∈ M` with `S ⊆ B` is the range of some `f ∈ funsIn M ω B`. -/
 theorem exists_funsIn_ran_eq_of_isCountableIn {S B : ZFSet.{u}}

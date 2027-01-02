@@ -1,58 +1,19 @@
-Suppose each row of an array consists of distinct points tending
-to the same limit. Thin each row any way you like, keeping
-infinitely many points in it. If you can always pick one point
-per row and still converge, can you go back to the original array
-and keep nearly everything?
+Consider a sequence of pairwise disjoint countably infinite rows converging to a common limit $x$, and thin each row arbitrarily while keeping infinitely many points in every row. Even if every such thinning admits a convergent transversal selecting one point per row, it does not follow automatically that a single convergent set can recover tails of the original rows. Two transversal dichotomies isolate the exact bridge between selecting points on arbitrary thinnings and recovering large pieces of the original array.
 
-### Why the domain matters
+### Full and partial dichotomies
 
-The **full transversal dichotomy** asks to keep all but finitely many
-points in infinitely many of the original rows. For the **partial
-transversal dichotomy** we start with a weaker promise. After each
-thinning we can pick one point in each of infinitely many rows, and
-the rows we use can depend on the thinning. We then ask to keep an
-infinite part of each of infinitely many original rows.
+The full transversal dichotomy requires that whenever every thinning admits a convergent set hitting every thinned row, some single convergent set retains all but finitely many points of infinitely many original rows. The partial transversal dichotomy weakens both sides: if every thinning admits a convergent set hitting infinitely many of its rows (on a set of indices that may vary with the thinning), then some single convergent set meets infinitely many of the original rows in infinite sets.
 
-The rows in these questions are pairwise disjoint and countably
-infinite. The choice must converge to the common limit in each
-case. The two questions give precisely the extra conditions needed
-to go from $\alpha_2$ to $\alpha_{1.5}$ and from $\alpha_4$ to
-$\alpha_3$, respectively.
+In every topological space, the full dichotomy is the exact missing hypothesis separating $\alpha_2$ from Nyikos's $\alpha_{1.5}$, while the partial dichotomy is the exact condition separating $\alpha_4$ from $\alpha_3$.
 
-### What a description of convergence buys
+### Analytic codes and countable networks
 
-Code sets of points by marking indices in a fixed enumeration.
-This turns a family of sets into a subset of Cantor space. One
-possibility is to mark the sets that converge. Another is to mark
-the sets that stay outside some neighbourhood of the limit.
-If either family is analytic, the full transversal promise lets us
-keep tails of **all** the rows. All Borel families qualify.
+By indexing a countable set $D$ containing the rows, we may view families of subsets of $D$ as subsets of Cantor space via characteristic functions. The article proves a general parametrisation theorem: if either the family of convergent subsets of $D$ or the family of subsets avoiding some neighbourhood of $x$ is analytic (and in particular if either is Borel), then the full transversal hypothesis yields a single convergent set that retains tails of every row in the array. Both criteria stem from the same Baire category argument on closed remainders of the parameter space: in the first case one extracts a closed subspace on which every nonempty relatively open piece accounts for all but finitely many points of all but finitely many rows, whereas in the second such a closed remainder leads directly to a contradiction.
 
-Why can information of such different kinds have the same effect?
-Both arguments look for a closed part of the parameter space on
-which every open patch has to deal with many rows. In the first
-argument we need to find this closed part. In the second, finding
-one leads to a contradiction.
+A second criterion uses countable $cs^*$-networks. Whenever every countable subspace has a countable $cs^*$-network at each point—for instance, in every space with a $\sigma$-locally finite $k$-network—both transversal dichotomies hold, and the partial dichotomy even admits a uniform thinning on which every domain allowing a convergent transversal already allows the union of the entire thinned rows to converge.
 
-There is a different route via a countable $cs^*$-network, which tests
-convergent sequences. It gives both dichotomies and a uniform choice of
-thinning. On the thinned rows, whenever one point per row works
-on a given domain, the union of those entire rows works too.
+### Separating the dichotomies in ZFC
 
-### Two opposite examples
+Neither dichotomy implies the other in ZFC, even among countably infinite Hausdorff Fréchet–Urysohn spaces with a single nonisolated point. On a tree of finite words where the immediate successors of each word form the rows, declaring sets covered by finitely many stars and chains to converge produces a space in which the converging subsets form an $F_\sigma$ family—giving the full dichotomy—while every branch hits each star at most once, defeating the partial dichotomy. A strictly coarser Hausdorff topology on the same tree has the exact same convergent sets and an $F_\sigma$ topology, demonstrating that descriptive complexity bounds cannot in general replace countable neighbourhood bases when both sides are constrained independently.
 
-On a tree of finite words the immediate successors of each word
-form a row. Each thinning leaves a branch, which is enough for the
-partial promise. The topology makes the branch converge, yet no
-converging set can keep infinitely many points in each of infinitely
-many rows. Here the converging sets are a countable union of closed
-families, so the full dichotomy holds.
-
-In the reverse direction the rows are levels of a tree with an
-extra integer coordinate. We can choose those integers to avoid all
-the obstructions to convergence. Keeping tails of infinitely many
-levels would instead give a single eventual bound for a deliberately
-unbounded family. This example has the partial dichotomy and fails
-the full one. It also occurs inside a compact Hausdorff space of
-the smallest possible cardinality for this failure, the bounding
-number $\mathfrak b$.
+In the opposite direction, combining tree levels with a coordinate chosen to avoid an unbounded scale of functions (using either a cut in a dominating scale when $\mathfrak b = \mathfrak d$ or a Miller–Tsaban tower when $\mathfrak b < \mathfrak d$) produces a space satisfying the partial dichotomy while failing the full dichotomy. Compactifying a locally compact modification of this construction yields a separable compact Hausdorff $\alpha_3$-space in which the full dichotomy fails and whose cardinality $\mathfrak b$ is shown to be minimal possible for any compact Hausdorff counterexample.

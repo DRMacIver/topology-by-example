@@ -29,7 +29,6 @@ import TopologyByExample.Forcing.MartinAxiom.Hechler
 import TopologyByExample.Forcing.Cardinals.UnderCH
 import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Combinatorics.Club
-import TopologyByExample.Forcing.LabelCovers.Definable
 public import TopologyByExample.Forcing.Poset.Superset
 import TopologyByExample.Forcing.MixedIteration.CccOrder
 import TopologyByExample.Forcing.Preservation.Antichains
@@ -1092,7 +1091,6 @@ private theorem thinPetals {A p : ZFSet.{u}} (hA : A ∈ N) (hu : ¬ IsCountable
   have he : Definable3 N E := by
     unfold E IsBijection IsInjection IsSurjection
     zfdef
-    all_goals exact LabelCovers.term_sdiff (.apply (.const hp) (.var _)) (.const hr)
   let Size (a n : ZFSet.{u}) := ∃ e ∈ finSeqs (aleph1In N), E a n e
   have hsize : Definable2 N Size := by unfold Size; zfdef [he]
   obtain ⟨n, hn, hnu⟩ := exists_uncountable_class hY hw isCountableIn_omega hy hsize

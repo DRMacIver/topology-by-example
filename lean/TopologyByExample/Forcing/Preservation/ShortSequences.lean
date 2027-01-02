@@ -46,6 +46,11 @@ theorem trans (h : ShortSequences M N κ) (k : ShortSequences N W κ) :
   ⟨h.bound, h.subset.trans k.subset, fun hd hz hf he =>
     h.mem hd hz (k.mem hd (h.subset hz) hf he) he⟩
 
+/-- Restrict the upper endpoint to any intermediate collection of sets. -/
+theorem intermediate (h : ShortSequences M N κ) (hl : M ⊆ W) (hu : W ⊆ N) :
+    ShortSequences M W κ :=
+  ⟨h.bound, hl, fun hd hz hf => h.mem hd hz (hu hf)⟩
+
 theorem lower (h : ShortSequences M N κ) (hm : μ ∈ M) (hle : μ ⊆ κ) :
     ShortSequences M N μ :=
   ⟨hm, h.subset, fun hd => h.mem (hle hd)⟩
@@ -54,17 +59,16 @@ theorem up (h : ShortSequences M N κ) (hi : HasInjectionIn M A B) : HasInjectio
   obtain ⟨f, hf, he⟩ := hi
   exact ⟨f, h.subset hf, he⟩
 
-variable [TransitiveModel M] [TransitiveModel N]
+variable [TransitiveZF M] [TransitiveZF N]
 
 /-- Enumerate a nonempty subset by the short ordinal, then use the old
 enumeration to recover both the set and the bound on its size. -/
-theorem small (h : ShortSequences M N κ) (hd : δ ∈ κ) (ha : A ∈ N)
+theorem mem_of_small (h : ShortSequences M N κ) (hd : δ ∈ κ) (ha : A ∈ N)
     (hb : B ∈ M) (hs : A ⊆ B) (hi : HasInjectionIn N A δ) :
-    A ∈ M ∧ HasInjectionIn M A δ := by
+    A ∈ M := by
   have hδ := TransitiveModel.trans h.bound hd
   rcases eq_empty_or_nonempty A with rfl | ⟨a, ha'⟩
-  · exact ⟨TransitiveModel.empty_mem _,
-      hasInjectionIn_of_subset (TransitiveModel.empty_mem _) (empty_subset _)⟩
+  · exact TransitiveModel.empty_mem _
   obtain ⟨f, hf, hu, he⟩ := hasSurjectionIn_of_hasInjectionIn ha (h.subset hδ) ha' hi
   have hm : f ∈ M := by
     refine h.mem hd hb hf ⟨fun _ hz => ?_, hu.2⟩
@@ -79,8 +83,27 @@ theorem small (h : ShortSequences M N κ) (hd : δ ∈ κ) (ha : A ∈ N)
     · intro hy
       obtain ⟨x, hx⟩ := mem_ran.mp hy
       exact (pair_mem_prod.mp (hu.1 hx)).2
-  have haM : A ∈ M := heq.symm ▸ ran_mem hm
-  exact ⟨haM, hasInjectionIn_of_hasSurjectionIn haM hδ ⟨f, hm, hu, he⟩⟩
+  exact heq.symm ▸ ran_mem hm
+
+/-- Recover the injection itself by applying the preceding result to its
+graph. Projection onto the second coordinate is injective, even when
+`δ` has no well-ordering in the ground. -/
+theorem small (h : ShortSequences M N κ) (hd : δ ∈ κ) (ha : A ∈ N)
+    (hb : B ∈ M) (hs : A ⊆ B) (hi : HasInjectionIn N A δ) :
+    A ∈ M ∧ HasInjectionIn M A δ := by
+  have ham := h.mem_of_small hd ha hb hs hi
+  obtain ⟨f, hf, hinj⟩ := hi
+  have hm := TransitiveModel.trans h.bound hd
+  refine ⟨ham, f, h.mem_of_small hd hf (TransitiveModel.prod_mem ham hm) hinj.1.1
+    (hasInjectionIn_of_unique hf (h.subset hm)
+      (P := fun z y ↦ ∃ x ∈ A, z = pair x y) (by zfdef) ?_ ?_ ?_), hinj⟩
+  · intro z hz
+    obtain ⟨x, hx, y, hy, rfl⟩ := mem_prod.mp (hinj.1.1 hz)
+    exact ⟨y, hy, x, hx, rfl⟩
+  · rintro _ _ _ _ _ _ ⟨_, _, rfl⟩ ⟨_, _, e⟩
+    exact (pair_inj.mp e).2
+  · rintro _ hz _ hz' y hy ⟨x, hx, rfl⟩ ⟨x', hx', rfl⟩
+    rw [hinj.2 x hx x' hx' y hy hz hz']
 
 theorem injection_iff (h : ShortSequences M N κ) (ha : A ∈ M) (hd : δ ∈ κ) :
     HasInjectionIn N A δ ↔ HasInjectionIn M A δ :=
@@ -123,13 +146,15 @@ theorem function (h : ShortSequences M N κ) (hd : δ ∈ κ) (hD : D ∈ M)
   have hD' := h.subset hD
   -- the function is a small subset of `D × Y`
   refine (h.small hd hf hDY hu.1 (hasInjectionIn_trans hf hD' (h.subset
-    (TransitiveModel.trans h.bound hd)) (hasInjectionIn_of_selector
-      (P := fun z x => ∃ y ∈ Y, z = pair x y) hf hD' ?_ ?_ ?_) (h.up hi))).1
+    (TransitiveModel.trans h.bound hd)) (hasInjectionIn_of_unique
+      (P := fun z x => ∃ y ∈ Y, z = pair x y) hf hD' ?_ ?_ ?_ ?_) (h.up hi))).1
   · have hY' := h.subset hY
     zfdef
   · intro z hz
     obtain ⟨x, hx, y, hy, rfl⟩ := mem_prod.mp (hu.1 hz)
     exact ⟨x, hx, y, hy, rfl⟩
+  · rintro _ _ _ _ _ _ ⟨_, _, rfl⟩ ⟨_, _, e⟩
+    exact (pair_inj.mp e).1
   · rintro _ hz _ hz' x hx ⟨y, _, rfl⟩ ⟨y', _, rfl⟩
     rw [(hu.2 x hx).unique hz hz']
 

@@ -59,7 +59,7 @@ def Witnessed (s : Answers) : Prop :=
 
 /-- A fixed sentence for each set, correct in every transitive model. -/
 noncomputable def sentence (s : Answers) : SentenceFor (Hypotheses s) := by
-  let continuum : SentenceFor.{0} ContinuumEqAleph2In :=
+  let continuum : SentenceFor.{0} (fun M _ => ContinuumEqAleph2In M) :=
     ⟨continuumEqAleph2Sentence, isSentence_continuumEqAleph2Sentence,
       fun _ _ ↦ satisfies_continuumEqAleph2Sentence_iff⟩
   let free : SentenceFor SplittingFarHasFreeSequenceIn :=

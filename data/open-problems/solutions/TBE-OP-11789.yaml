@@ -1,0 +1,29 @@
+problem_id: TBE-OP-11789
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-31"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.CondensedTopology.remainderFamilyTwoPowContinuum_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under CH the family constructed for TBE-OP-11788 has the requested size.
+      This case also follows from Lambie-Hanson and Schrittesser, Theorem C,
+      since the bounding number then equals the continuum.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-31"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.CondensedTopology.not_remainderFamilyTwoPowContinuum_of_cohen
+    forcing_declaration: TopologyByExample.Forcing.cohenTwoColumnsConsistent
+    notes: >-
+      The Cohen two-column principle bounds the size of any such family by the
+      continuum, even without the regularity requirement on the open sets.
+    points: 30

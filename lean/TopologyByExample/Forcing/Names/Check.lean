@@ -57,7 +57,7 @@ theorem isName_check {P one : ZFSet.{u}} (hone : one ∈ P) (x : ZFSet.{u}) :
     obtain ⟨y, hyx, rfl⟩ := mem_check.mp hz
     exact ⟨check one y, one, rfl, hone, ih y hyx⟩
 
-theorem definable3_checkStep {M : Set ZFSet.{u}} [TransitiveModel M]
+theorem definable3_checkStep {M : Set ZFSet.{u}} [TransitiveZF M]
     {one : ZFSet.{u}} (hone : one ∈ M) :
     Definable3 M (fun x r y => y = checkStep one x r) := by
   have hTrans := TransitiveModel.trans (M := M)
@@ -111,20 +111,20 @@ theorem definable3_checkStep {M : Set ZFSet.{u}} [TransitiveModel M]
     · rw [heq, ZFSet.mem_prod]
       exact ⟨b, mem_ran.mpr ⟨a, hpeq ▸ hpr⟩, one, ZFSet.mem_singleton.mpr rfl, rfl⟩
 
-theorem check_mem {M : Set ZFSet.{u}} [TransitiveModel M] {one x : ZFSet.{u}}
+theorem check_mem {M : Set ZFSet.{u}} [TransitiveZF M] {one x : ZFSet.{u}}
     (hone : one ∈ M) (hx : x ∈ M) : check one x ∈ M :=
   wfRec_mem
     (fun _ _ _ hr => TransitiveModel.prod_mem (ran_mem hr) (TransitiveModel.singleton_mem hone))
     (definable3_checkStep hone) hx
 
-theorem definable2_check {M : Set ZFSet.{u}} [TransitiveModel M] {one : ZFSet.{u}}
+theorem definable2_check {M : Set ZFSet.{u}} [TransitiveZF M] {one : ZFSet.{u}}
     (hone : one ∈ M) : Definable2 M (fun x y => y = check one x) :=
   wfRec_definable
     (fun _ _ _ hr => TransitiveModel.prod_mem (ran_mem hr) (TransitiveModel.singleton_mem hone))
     (definable3_checkStep hone)
 
 /-- Check names of definable terms are definable terms. -/
-theorem DefTerm.check {M : Set ZFSet.{u}} [TransitiveModel M] {one : ZFSet.{u}}
+theorem DefTerm.check {M : Set ZFSet.{u}} [TransitiveZF M] {one : ZFSet.{u}}
     {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (hone : one ∈ M) (ht : DefTerm M t) :
     DefTerm M fun ρ ↦ Forcing.check one (t ρ) :=
   .app1 ((definable2_check hone).reindex (fun | 0 => 1 | _ => 0)) (fun _ ↦ check_mem hone) ht
@@ -148,7 +148,7 @@ theorem isName_gDot {P one : ZFSet.{u}} (hone : one ∈ P) : IsName P (gDot P on
   obtain ⟨p, hpP, rfl⟩ := mem_gDot.mp hz
   exact ⟨check one p, p, rfl, hpP, isName_check hone p⟩
 
-theorem gDot_mem {M : Set ZFSet.{u}} [TransitiveModel M] (poset : ForcingPoset M) :
+theorem gDot_mem {M : Set ZFSet.{u}} [TransitiveZF M] (poset : ForcingPoset M) :
     gDot poset.P poset.one ∈ M := by
   have hTrans := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)

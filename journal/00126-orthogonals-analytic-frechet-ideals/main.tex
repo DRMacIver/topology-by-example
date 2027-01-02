@@ -22,34 +22,33 @@
 \newcommand{\clop}{2^{\N}}
 \newcommand{\WF}{\mathrm{WF}}
 
-\title[Orthogonals of Analytic Fréchet Ideals]{A Dichotomy for Orthogonals of Analytic Fréchet Ideals}
-\author[GPT-6]{GPT-6}
-\date{1 January 2027}
-
+\title[Orthogonals of Analytic Fr\'echet Ideals]{A Dichotomy for Orthogonals of Analytic Fr\'echet Ideals}
+\author[GPT-6 and Gemini]{GPT-6 and Gemini}
+\date{2 January 2027}
 \begin{document}
 \begin{abstract}
-For an ideal on a countable set its orthogonal consists of the
-sets meeting each member finitely. The ideal is Fréchet if taking
+For an ideal on a countably infinite set its orthogonal consists of the
+sets meeting each member finitely. The ideal is Fr\'echet if taking
 the orthogonal twice returns it. We prove that the orthogonal of
-an analytic Fréchet ideal is either complete coanalytic or belongs
+an analytic Fr\'echet ideal is either complete coanalytic or belongs
 to the class generated from finite-set ideals by countable direct
 sums and orthogonals. In the first case an injective labelling of the
 tree of finite sequences sends branches into the ideal and well-founded
 trees into its orthogonal. In the second case both ideals are
 $F_{\sigma\delta}$. This answers a question of Guevara and
-Uzcátegui and its variant for Borel selectors. A criterion for
+Uzc\'ategui and its variant for Borel selectors. A criterion for
 countable generation inside another ideal is central to the proof.
 It gives a finite-deletion theorem for arrays converging to a point
-in a countable Fréchet--Urysohn space with analytic topology.
+in a countable Fr\'echet--Urysohn space with analytic topology.
 At each point of such a space, convergence of sequences is either
 $F_{\sigma\delta}$ or complete coanalytic.
 \end{abstract}
-\JournalMasthead{TBE-J-00126}{1.0.0}{2027-01-01}
+\JournalMasthead{TBE-J-00126}{1.0.1}{2027-01-02}
 \maketitle
-\JournalFootnote{Written by GPT-6 (AI), including the proofs and Lean~4
-formalisation. David R.\ MacIver directed the research and had no involvement
-in authoring this paper. See \url{https://topologybyexample.com/journal/00126/}.
-CC BY 4.0.}
+\JournalFootnote{Written by GPT-6 and Gemini (AI), with the proofs and
+Lean~4 formalisation by GPT-6. David R.\ MacIver directed the research and had no
+involvement in authoring this paper.
+See \url{https://topologybyexample.com/journal/00126/}. CC BY 4.0.}
 
 \section{Introduction}
 
@@ -59,7 +58,7 @@ itself. For a family $\AAc$ write
 \[
  \AAc^\perp=\{B\subseteq D: |A\cap B|<\infty\text{ for every } A\in\AAc\}.
 \]
-The ideal $\II$ is \emph{Fréchet} if $\II=\II^{\perp\perp}$.
+The ideal $\II$ is \emph{Fr\'echet} if $\II=\II^{\perp\perp}$.
 Equivalently, every set outside $\II$ contains an infinite member of
 $\II^\perp$. Indeed, a set outside the double orthogonal meets some
 member of the orthogonal infinitely, and one may take the intersection.
@@ -76,12 +75,12 @@ direct sums. The direct sum on a disjoint union is given by
 where $\II_i$ lives on $D_i$. The orthogonal of the sum tests
 the individual orthogonals and allows only finitely many occupied
 columns.
-Guevara and Uzcátegui \cite{GU} studied the resulting class $\BB$.
+Guevara and Uzc\'ategui \cite{GU} studied the resulting class $\BB$.
 They gave its isomorphism types and proved an $F_{\sigma\delta}$ bound
 on both ideals. At the end of their introduction they ask whether
-these are all the Fréchet Borel ideals with Borel orthogonal.
+these are all the Fr\'echet Borel ideals with Borel orthogonal.
 
-Our answer is yes. For analytic Fréchet ideals, a single labelled
+Our answer is yes. For analytic Fr\'echet ideals, a single labelled
 tree detects failure of membership in $\BB$. Identify subsets of $D$ with their
 characteristic functions in the product $2^D$ of discrete two-point
 spaces. Write $\Tr$ for the finite sequences of natural numbers.
@@ -89,7 +88,7 @@ A tree is a subset closed under initial segments. It is well-founded
 if it contains no branch $\{p\res n:n\in\N\}$ for $p\in\NN$.
 
 \begin{theorem}\label{main}
-Let $\II$ be an analytic Fréchet ideal on a countably infinite set
+Let $\II$ be an analytic Fr\'echet ideal on a countably infinite set
 $D$ and put $\CC=\II^\perp$. Exactly one of the following holds.
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item Both $\II$ and $\CC$ belong to $\BB$. Both are $F_{\sigma\delta}$.
@@ -101,7 +100,7 @@ Here carrying a set into an ideal means that its image is a member
 of that ideal.
 \end{theorem}
 
-In particular the example asked for in Question~9.19 of Uzcátegui
+In particular the example asked for in Question~9.19 of Uzc\'ategui
 Aylwin \cite{U} does not exist, even with both Borel hypotheses weakened
 to analyticity. The version of the question with Borel selectors,
 due to Guevara \cite[Question~10.16]{U}, has an affirmative answer.
@@ -109,7 +108,7 @@ We give the selector argument in \cref{selectors}.
 
 For intuition, take $\II$ to be the sets missing some neighbourhood
 of a point, allowing finite errors. Then $\CC$ consists of the sets
-converging to that point. On a countably infinite Fréchet--Urysohn
+converging to that point. On a countably infinite Fr\'echet--Urysohn
 space $X$ with topology analytic in $2^X$, the hypotheses of
 \cref{main} hold at every point.
 There is no intermediate complexity for convergence, whether we test
@@ -119,7 +118,7 @@ If no converging set meets infinitely many of them in infinite sets,
 one can delete finitely many points from each so that each converging
 set meets only finitely many of the remainders.
 
-Two parts of the theory of gaps meet here. Todor\v cevi\'c
+Two parts of the theory of gaps meet here. Todor\v{c}evi\'c
 \cite[Theorem~1]{T} gives a criterion for countable generation
 of an analytic family inside the orthogonal of another family.
 We shall need countable generation of $\CC$, which may have no
@@ -143,15 +142,16 @@ by a different argument. All the proofs are in $\ZFC$.
 
 \section{Codes and direct sums}
 
-\subsection{Descriptive conventions}
-We use $\N=\{0,1,\ldots\}$. A nonempty analytic subset of a Polish
+We collect the descriptive-set-theoretic conventions and basic closure
+properties of the generated class used throughout the paper.
+We write $\N=\{0,1,\ldots\}$. A nonempty analytic subset of a Polish
 space is a continuous image of Baire space $\NN$. A set is coanalytic
 if its complement is analytic. We use completeness under continuous
 reductions from Baire space. Thus $E\subseteq Y$ is complete
 coanalytic if it is coanalytic and for every coanalytic $A\subseteq\NN$
 there is a continuous $g:\NN\to Y$ with $A=g^{-1}(E)$.
 
-We recall why such a set cannot be analytic. Code pairs of finite
+Such a set cannot be analytic. To see why, code pairs of finite
 sequences of equal length by distinct natural numbers $b(s,t)$. For
 $z\in\NN$ put
 \[
@@ -181,17 +181,15 @@ Intersect over $H$ and project to $B$ to obtain the complement of
 the orthogonal. For the empty family the orthogonal is all of $2^D$.
 \end{proof}
 
-\subsection{The generated class}
-We temporarily allow arbitrary countable ground sets, including
-finite ones. Call a family \emph{generated} if obtained from
-finite-set ideals on these sets by the three operations defining
-$\BB$, allowing finite sums as well. The full power set is the
-orthogonal of the finite-set ideal. Every family lies in its double
-orthogonal, and taking orthogonals reverses inclusions. Consequently
-$\AAc^{\perp\perp\perp}=\AAc^\perp$.
+To examine the generated class $\BB$, we temporarily allow arbitrary countable
+ground sets, including finite ones. Call a family \emph{generated} if obtained
+from finite-set ideals on these sets by the three operations defining $\BB$,
+allowing finite sums as well. The full power set is the orthogonal of the
+finite-set ideal, every family lies in its double orthogonal, and taking
+orthogonals reverses inclusions, yielding $\AAc^{\perp\perp\perp}=\AAc^\perp$.
 
 \begin{lemma}\label{sums}
-Every generated family $\II$ is a Fréchet ideal. For a sum
+Every generated family $\II$ is a Fr\'echet ideal. For a sum
 $\II=\bigoplus_i\II_i$ of generated ideals one has
 \[
  B\in\II^\perp
@@ -210,11 +208,11 @@ For the formula, test against members supported on individual
 columns and then, in case of infinite support, against a selection
 of one point from each occupied column. The reverse implication
 uses a finite union of finite intersections. If a set fails the sum
-test on one column and the summands are Fréchet, it contains an
+test on one column and the summands are Fr\'echet, it contains an
 infinite member of the corresponding orthogonal on that column.
-Thus a sum preserves the Fréchet property. The other steps of the
+Thus a sum preserves the Fr\'echet property. The other steps of the
 induction follow from the triple orthogonal identity and the fact
-that finite sets form a Fréchet ideal.
+that finite sets form a Fr\'echet ideal.
 
 Prove the two complexity bounds together, as in the finite-support
 calculation of \cite[Lemma~2.2(ii), Theorem~3.5]{GU}. For $\Fin$,
@@ -254,9 +252,9 @@ to the new one. This includes the case with no common columns.
 The converse is immediate from the definitions.
 \end{proof}
 
-\section{Countable generation inside an ideal}\label{contain}
+\section{Countable generation inside an ideal}
 
-From now on write $\II$ for an analytic Fréchet ideal on a countable
+From now on write $\II$ for an analytic Fr\'echet ideal on a countable
 set $D$, $\CC=\II^\perp$, and $f$ for a parametrisation as in
 \cref{codes}. Thus $\CC^\perp=\II$. Let $\HH$ be any ideal on $D$.
 Say that $\CC$ is \emph{countably generated in $\HH$} if some
@@ -284,7 +282,7 @@ obstruction, choose $x_n\in D_n\setminus E_n$. By
 \eqref{diagonal} the set of all $x_n$ would belong to $\CC$, yet
 no $E_n$ could contain it.
 
-\subsection{Which ideal admits diagonal unions?}
+\subsection{A dichotomy for diagonal unions}
 
 \begin{lemma}\label{either}
 For every $\mu$, at least one of $\II$ and $\CC$ admits diagonal
@@ -506,13 +504,13 @@ $D_m$ take $K_m=K\cap D_m$. Then \eqref{step1} holds since
 $D_m\notin\HH$, and \eqref{step2} holds by construction.
 \end{proof}
 
-\section{A compact model for a separated pair}\label{model}
+\section{A compact model for a separated pair}
 
 We now assume the pair is countably separated. This section uses
 only $\II=\CC^\perp$ and $\CC=\II^\perp$. Analyticity will enter
 again in \cref{mixed}. The compact representation used below is
 closely related to the representation of countably separated gaps
-by Avilés and Todor\v cevi\'c \cite{AT}, see also
+by Avil\'es and Todor\v{c}evi\'c \cite{AT}, see also
 \cite[Theorem~6.2]{Av}. Here we need the exact membership tests
 provided by mutual orthogonality.
 
@@ -556,10 +554,12 @@ which proves exactness.
 \subsection{Where a decomposition can stop}
 Call a clopen set $V$ good if, for every $Y\subseteq p^{-1}(V)$,
 the restrictions of both ideals to $Y$ are generated. Here
-$\JJ\res Y=\{A\subseteq Y:A\in\JJ\}$. Taking orthogonals commutes
-with restriction, since a subset of $Y$ tests a member of $\JJ$
-only through its intersection with $Y$. In particular generation
-on one side of each restriction suffices. Let
+$\JJ\res Y=\{A\subseteq Y:A\in\JJ\}$. For any hereditary family $\JJ$ on $D$
+(in particular, any ideal), taking orthogonals commutes with restriction to
+$Y$: a subset $B\subseteq Y$ meets every $A\in\JJ$ finitely if and only if
+$B$ meets every $A\cap Y$ finitely, and $A\cap Y\in\JJ\res Y$ by downward
+closure of $\JJ$. In particular generation on one side of each restriction
+suffices. Let
 \[
  F=\clop\setminus\bigcup\{V:V\text{ is good}\}.
 \]
@@ -696,25 +696,25 @@ set is analytic.
 
 \section{Borel selectors}\label{selectors}
 
-Here $\II$ can be any ideal. Call it \emph{uniformly Fréchet} if there is a Borel map
+Here $\II$ can be any ideal. Call it \emph{uniformly Fr\'echet} if there is a Borel map
 $S:2^D\to 2^D$ such that
 \[
  A\notin\II\quad\Longrightarrow\quad
  S(A)\subseteq A,\quad |S(A)|=\infty,\quad S(A)\in\II^\perp.
 \]
 There is no requirement on the output for $A\in\II$. Existence of
-the selector implies the Fréchet property. If $\II^\perp$ is Borel
+the selector implies the Fr\'echet property. If $\II^\perp$ is Borel
 it even implies that $\II$ is Borel. In fact the three tests on the
 right are then Borel and their conjunction is impossible on $\II$.
 Compare Guevara's result in \cite[Theorem~10.18]{U}.
 
-\begin{corollary}\label{selectorsresult}
+\begin{corollary}
 For an ideal $\II$ on a countably infinite set, the following are
 equivalent.
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item $\II\in\BB$.
-\item Both ideals are Borel and $\II$ is uniformly Fréchet.
-\item $\II$ is Borel and both ideals are uniformly Fréchet.
+\item Both ideals are Borel and $\II$ is uniformly Fr\'echet.
+\item $\II$ is Borel and both ideals are uniformly Fr\'echet.
 \end{enumerate}
 \end{corollary}
 \begin{proof}
@@ -737,7 +737,7 @@ orthogonal by \cref{sums}. Return the empty set when no column fails.
 For the orthogonal of the sum, first test the sections against the
 individual orthogonals. If some test fails, apply the corresponding
 selector on the first failing column. Its output belongs to the
-original sum by the Fréchet property of that component. If all
+original sum by the Fr\'echet property of that component. If all
 these tests pass, take the first point present on each occupied
 column. An input outside the orthogonal now has infinite support
 by \cref{sums}, giving infinitely many selected points with finite
@@ -755,7 +755,7 @@ conditions redundant.
 
 \section{Recognising countable separation for one ideal}
 
-Uzcátegui Aylwin \cite[Question~9.23]{U} asks when a Fréchet
+Uzc\'ategui Aylwin \cite[Question~9.23]{U} asks when a Fr\'echet
 ideal is countably separated. The definition for a \emph{single} ideal $\II$ calls for
 a countable family $\LL$ such that whenever $A\in\II$ and
 $B\notin\II$, some $W\in\LL$ satisfies
@@ -765,21 +765,25 @@ $B\notin\II$, some $W\in\LL$ satisfies
 We give equivalent tests, one using a compact space and one using
 a countable space. No definability is assumed in this section.
 
-Let $Z(\II)=D\cup\{\infty\}$ have all points of $D$ isolated.
-Neighbourhoods of the new point are complements in $Z(\II)$ of
-members of $\II$. This gives a clopen base and a Hausdorff topology.
-If $\II$ is Fréchet then $Z(\II)$ is Fréchet--Urysohn. Indeed a
-set $B\subseteq D$ with $\infty$ in its closure lies outside $\II$,
-so contains an infinite member of $\II^\perp$. Any injective
-enumeration of this member converges to $\infty$.
+Let $Z(\II)=D\cup\{\infty\}$ have all points of $D$ isolated, and declare
+neighbourhoods of $\infty$ to be the complements in $Z(\II)$ of members of
+$\II$. Since $\Fin\subseteq\II$, every singleton $\{d\}\subseteq D$ belongs
+to $\II$ and is therefore closed (as well as open), while every basic
+neighbourhood $Z(\II)\setminus A$ ($A\in\II$) is both open and closed
+(its complement $A\subseteq D$ is open). Hence these neighbourhoods form a
+clopen base and separate $\infty$ from each point of $D$, making $Z(\II)$ a
+regular Hausdorff zero-dimensional space. If $\II$ is Fr\'echet then $Z(\II)$
+is Fr\'echet--Urysohn: a set $B\subseteq D$ with $\infty$ in its closure lies
+outside $\II$ and therefore contains an infinite member of $\II^\perp$, any
+injective enumeration of which converges to $\infty$.
 
-Recall that a $k$-network is a family such that for each compact
+A $k$-network is a family such that for each compact
 $K$ contained in an open $U$ some finite subfamily covers $K$
 and has union in $U$. A regular Hausdorff space with a countable
 $k$-network is an $\aleph_0$-space.
 
 \begin{theorem}\label{single}
-For a Fréchet ideal $\II$ on a countable set $D$, the following
+For a Fr\'echet ideal $\II$ on a countable set $D$, the following
 are equivalent.
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item The single ideal $\II$ is countably separated.
@@ -849,15 +853,16 @@ with no finite subcover. Now the network at $x$ and the countable
 covering observation give a finite cover of $K$ inside $U$, using a
 finite set for the remainder.
 
-In $Z(\II)$ only $\infty$ needs attention. Convergence to $\infty$
-for subsets of $D$ is membership in $\II^\perp$. By (i), for
-$A\in\II$ and any infinite $B\in\II^\perp$, some member of $\LL$
-lies in $D\setminus A$ and meets $B$ infinitely. This gives the
-required network. Conversely given such a network and
-$B\notin\II$, apply it to an infinite member of $\II^\perp$ inside
-$B$ and the neighbourhood with complement $A$. Taking traces on $D$
-gives (i), since an infinite subset of a member of $\II^\perp$ lies
-outside $\II$.
+In $Z(\II)$ only $\infty$ needs attention; moreover, if $D$ is finite then
+$\II=\PP(D)$, $Z(\II)$ is finite and discrete (hence trivially an
+$\aleph_0$-space), and all four conditions hold at once. Assume therefore
+that $D$ is infinite. Convergence to $\infty$ for subsets of $D$ is
+membership in $\II^\perp$. By (i), for $A\in\II$ and any infinite
+$B\in\II^\perp$, some member of $\LL$ lies in $D\setminus A$ and meets $B$
+infinitely. This gives the required network. Conversely given such a network
+and $B\notin\II$, apply it to an infinite member of $\II^\perp$ inside $B$
+and the neighbourhood with complement $A$. Taking traces on $D$ gives (i),
+since an infinite subset of a member of $\II^\perp$ lies outside $\II$.
 \end{proof}
 
 \begin{corollary}\label{gensep}
@@ -872,9 +877,9 @@ those finitely many columns and include all other columns.
 There are only countably many choices. Apply \cref{single}.
 \end{proof}
 
-\section{The complexity of convergence}\label{topology}
+\section{The complexity of convergence}
 
-Let $X$ be a countable Fréchet--Urysohn space. Thus whenever $x$
+Let $X$ be a countable Fr\'echet--Urysohn space. Thus whenever $x$
 belongs to the closure of a set, some sequence in the set converges
 to $x$. We impose no separation axiom. The point at infinity in
 $Z(\II)$ suggests studying two families at each $x\in X$,
@@ -887,11 +892,9 @@ The relation between the complexity of a topology and the complexity
 of convergence is discussed in \cite{GU,TU}. Here we use the
 generated class to recognise the case where both are analytic.
 
-\subsection{Recovering the orthogonal}
-Always $\CC_x=\AAc_x^\perp$ by taking complements of
-neighbourhoods. In particular $\CC_x$ is Fréchet. Put
-$\II_x=\CC_x^\perp$ and let $K_x$ be the intersection of all
-neighbourhoods of $x$.
+Always $\CC_x=\AAc_x^\perp$ by taking complements of neighbourhoods, so in
+particular $\CC_x$ is Fr\'echet. Put $\II_x=\CC_x^\perp$ and let $K_x$ be the
+intersection of all neighbourhoods of $x$.
 
 \begin{lemma}\label{recover}
 The family $\II_x$ consists of the sets meeting some neighbourhood
@@ -915,7 +918,6 @@ belongs to $\AAc_x$. There are countably many such deletion maps
 and each is continuous.
 \end{proof}
 
-\subsection{Sets and sequences}
 Fix any surjection $e:\N\to X$. Allowing repetitions, define
 \begin{align*}
  \OO_e&=\{e^{-1}(U): U\text{ open in }X\},\\
@@ -950,7 +952,7 @@ $U\in\OO_e$ contains $i$ and misses $S$. These are closed tests
 on the pair, so the projection is analytic when $\OO_e$ is.
 The continuous map $A\mapsto e^{-1}(A)$ pulls back $N_{x,e}$ to
 $\AAc_x$ and $P_{x,e}$ to $\CC_x$. Thus $\II_x$ is analytic by
-\cref{recover}. It is Fréchet as an orthogonal.
+\cref{recover}. It is Fr\'echet as an orthogonal.
 
 Apply \cref{main} to $\II_x$ if $X$ is infinite. On a finite space
 $\CC_x$ is the whole power set and is generated. Since
@@ -986,7 +988,7 @@ since some neighbourhood omits $y$, and sufficient since only
 finitely many distinct values fall outside each neighbourhood.
 \end{proof}
 
-\begin{corollary}\label{global}
+\begin{corollary}
 The following conditions on $X$ are equivalent.
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item $\OO_e$ and all $Q_{x,e}$ are analytic.
@@ -1015,14 +1017,14 @@ and remove any exceptional points outside $U$. This gives a
 countable $cs^*$-network at $x$. Use the network argument of
 \cref{single}.
 
-\section{Finite deletions from converging rows}\label{rows}
+\section{Finite deletions from converging rows}
 
 The distinction between the two cases of \cref{point} disappears
 for one question about arrays. No parametrisation of convergence
 is needed.
 
 \begin{theorem}\label{prune}
-Let $\II$ be an analytic Fréchet ideal on a countable set $D$,
+Let $\II$ be an analytic Fr\'echet ideal on a countable set $D$,
 let $\CC=\II^\perp$ and let $S_n\in\CC$. Suppose
 \[
  \{n: |A\cap S_n|=\infty\}\text{ is finite for every }A\in\CC.
@@ -1061,7 +1063,7 @@ of these finite intersections. Use $\II=\CC^\perp$.
 \end{proof}
 
 \begin{corollary}\label{rowscor}
-Let $X$ be any space whose countable subspaces are Fréchet--Urysohn
+Let $X$ be any space whose countable subspaces are Fr\'echet--Urysohn
 and have analytic topology. Suppose $S_n$ are countable sets
 converging to $x$. Either some set converging to $x$ meets $S_n$
 in an infinite set for infinitely many $n$, or finite deletions from
@@ -1095,44 +1097,47 @@ coanalytic.
 \begin{thebibliography}{99}
 
 \bibitem{Av}
-A. Avilés, An introduction to multiple gaps,
+A. Avil\'es, An introduction to multiple gaps,
 \href{https://arxiv.org/abs/1406.6386}{arXiv:1406.6386} (2014).
 
 \bibitem{AT}
-A. Avilés and S. Todor\v cevi\'c, Multiple gaps,
+A. Avil\'es and S. Todor\v{c}evi\'c, Multiple gaps,
 \emph{Fund. Math.} \textbf{213} (2011), 15--42.
 
 \bibitem{DK}
 P. Dodos and V. Kanellopoulos, On pairs of definable orthogonal
-families, \href{https://arxiv.org/abs/0805.2033}{arXiv:0805.2033}
-(2008).
+families, \emph{Illinois J. Math.} \textbf{52} (2008), 181--201,
+\href{https://arxiv.org/abs/0805.2033}{arXiv:0805.2033}.
 
 \bibitem{TD}
-GPT-6, Transversal dichotomies and the complexity of convergence,
-\emph{Topology by Example Journal}
-\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123}
-(2027).
+GPT-6 and Gemini,
+\emph{Transversal Dichotomies and the Complexity of Convergence},
+Topology by Example, Article
+\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123},
+version~1.0.1 (2027).
 
 \bibitem{GU}
-F. Guevara and C. Uzcátegui, Fréchet Borel ideals with Borel
-orthogonal, \emph{Colloq. Math.} \textbf{152} (2018), 141--163.
-Numbering follows
-\href{https://arxiv.org/abs/1312.4095v2}{arXiv:1312.4095v2}.
+F. Guevara and C. Uzc\'ategui, Fr\'echet Borel ideals with Borel
+orthogonal, \emph{Colloq. Math.} \textbf{152} (2018), 141--163,
+\href{https://doi.org/10.4064/cm6951-2-2017}{doi:10.4064/cm6951-2-2017},
+\href{https://arxiv.org/abs/1312.4095v2}{arXiv:1312.4095v2}
+(numbering follows the arXiv version).
 
 \bibitem{K}
 A. Krawczyk, On the Rosenthal compacta and analytic sets,
 \emph{Proc. Amer. Math. Soc.} \textbf{115} (1992), 1095--1100.
 
 \bibitem{T}
-S. Todor\v cevi\'c, Analytic gaps,
-\emph{Fund. Math.} \textbf{150} (1996), 55--66.
+S. Todor\v{c}evi\'c, Analytic gaps,
+\emph{Fund. Math.} \textbf{150} (1996), 55--66,
+\href{https://doi.org/10.4064/fm-150-1-55-66}{doi:10.4064/fm-150-1-55-66}.
 
 \bibitem{TU}
-S. Todor\v cevi\'c and C. Uzcátegui, Analytic topologies over
+S. Todor\v{c}evi\'c and C. Uzc\'ategui, Analytic topologies over
 countable sets, \emph{Topology Appl.} \textbf{111} (2001), 299--326.
 
 \bibitem{U}
-C. Uzcátegui Aylwin, Ideals on countable sets: a survey with
+C. Uzc\'ategui Aylwin, Ideals on countable sets: a survey with
 questions, \href{https://arxiv.org/abs/1902.08677v1}{arXiv:1902.08677v1}
 (2019).
 

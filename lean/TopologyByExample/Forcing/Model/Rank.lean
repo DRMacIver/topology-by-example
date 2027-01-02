@@ -62,7 +62,7 @@ theorem tc_subset_of_isTransitive {x t : ZFSet.{u}} (hxt : x ⊆ t) (ht : t.IsTr
     · exact hxt hzx
     · exact ih y hyx (ht.subset_of_mem (hxt hyx)) hzy
 
-private theorem definable3_tcStep {M : Set ZFSet.{u}} [TransitiveModel M] :
+private theorem definable3_tcStep {M : Set ZFSet.{u}} [TransitiveZF M] :
     Definable3 M (fun x r y => y = x ∪ ZFSet.sUnion (ran r)) := by
   have hTrans := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
@@ -122,7 +122,7 @@ private theorem definable3_tcStep {M : Set ZFSet.{u}} [TransitiveModel M] :
       exact Or.inr ⟨t, mem_ran.mpr ⟨a, hpeq ▸ hpr⟩, hzt⟩
 
 /-- The transitive closure of any `x ∈ M` belongs to `M`. -/
-theorem tc_mem {M : Set ZFSet.{u}} [TransitiveModel M] {x : ZFSet.{u}} (hx : x ∈ M) :
+theorem tc_mem {M : Set ZFSet.{u}} [TransitiveZF M] {x : ZFSet.{u}} (hx : x ∈ M) :
     tc x ∈ M :=
   wfRec_mem (fun _ ha _ hr =>
     TransitiveModel.union_mem ha (TransitiveModel.sUnion_mem (ran_mem hr)))
@@ -162,7 +162,7 @@ theorem wfRec_rankStep_eq (x : ZFSet.{u}) :
         rw [ih y hyx]
         exact Ordinal.toZFSet_mem_toZFSet_iff.mpr hlt
 
-private theorem definable3_rankStep {M : Set ZFSet.{u}} [TransitiveModel M] :
+private theorem definable3_rankStep {M : Set ZFSet.{u}} [TransitiveZF M] :
     Definable3 M (fun x r y => y = rankStep x r) := by
   have hTrans := TransitiveModel.trans (M := M)
   have hNe := TransitiveModel.nonempty (M := M)
@@ -228,14 +228,14 @@ private theorem definable3_rankStep {M : Set ZFSet.{u}} [TransitiveModel M] :
         ZFSet.mem_union.mpr (Or.inr htr)⟩
 
 /-- The von Neumann ordinal rank `x.rank.toZFSet` of any `x ∈ M` belongs to `M`. -/
-theorem rank_toZFSet_mem {M : Set ZFSet.{u}} [TransitiveModel M] {x : ZFSet.{u}} (hx : x ∈ M) :
+theorem rank_toZFSet_mem {M : Set ZFSet.{u}} [TransitiveZF M] {x : ZFSet.{u}} (hx : x ∈ M) :
     x.rank.toZFSet ∈ M := by
   rw [← wfRec_rankStep_eq]
   exact wfRec_mem (fun _ _ r hr => TransitiveModel.union_mem
     (TransitiveModel.sUnion_mem (ran_mem hr)) (ran_mem hr)) definable3_rankStep hx
 
 /-- The rank relation `α = x.rank.toZFSet` is definable in `M`. -/
-theorem definable2_rank {M : Set ZFSet.{u}} [TransitiveModel M] :
+theorem definable2_rank {M : Set ZFSet.{u}} [TransitiveZF M] :
     Definable2 M (fun x α => α = x.rank.toZFSet) := by
   have h := wfRec_definable (M := M) (G := rankStep)
     (fun _ _ _ hr => TransitiveModel.union_mem

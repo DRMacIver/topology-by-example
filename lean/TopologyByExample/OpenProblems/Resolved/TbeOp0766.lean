@@ -2310,10 +2310,11 @@ private theorem cut_model (hk : κ ∈ V) (hw : ZFSet.omega ∈ κ)
   have below {x} (hx : x ∈ κ) : x ∈ U :=
     (mem_vStageIn_iff hk hr.1.1).mpr ⟨trans hk hx, ZFSet.rank_lt_of_mem hx⟩
   have he : (∅ : Z) ∈ U := empty_mem_vStageIn hk hw hr.1.1
-  refine ⟨fun _ _ hx hy ↦ vStageIn_trans hk hr.1.1 hx hy, ⟨_, he⟩,
-    fun _ _ hx hy ↦ insert_mem_vStageIn hk hw hr.1 hx (singleton_mem_vStageIn hk hw hr.1 hy),
-    fun x hx ↦ ?_, below hw, fun x hx ↦ ?_, fun φ ρ hρ a ha' ↦ ?_,
-    fun φ ρ hρ a ha' ht ↦ ?_, fun a ha' ↦ ?_⟩
+  refine @ModelOf.mk ChoiceIn U
+    ⟨fun _ _ hx hy ↦ vStageIn_trans hk hr.1.1 hx hy, ⟨_, he⟩,
+      fun _ _ hx hy ↦ insert_mem_vStageIn hk hw hr.1 hx (singleton_mem_vStageIn hk hw hr.1 hy),
+      fun x hx ↦ ?_, below hw, fun x hx ↦ ?_, fun φ ρ hρ a ha' ↦ ?_,
+      fun φ ρ hρ a ha' ht ↦ ?_⟩ (fun a ha' ↦ ?_)
   · exact (mem_vStageIn_iff hk hr.1.1).mpr ⟨sUnion_mem (up hx),
       lt_of_le_of_lt (ZFSet.rank_sUnion_le x) ((mem_vStageIn_iff hk hr.1.1).mp hx).2⟩
   · refine ⟨_, powersetIn_mem_vStageIn hk hw hr.1 hx, fun y ↦ ?_⟩
