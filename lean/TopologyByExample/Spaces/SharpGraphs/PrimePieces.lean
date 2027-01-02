@@ -81,7 +81,7 @@ private theorem hc (p : ℕ) [Fact p.Prime] :
   compatible_row not_false
 
 private theorem metrizable {F : Type} [NormedField F] [TrivialNorm F]
-    [CompleteSpace F] (S : RowSkeleton F Unit ℕ Unit ()) :
+    (S : RowSkeleton F Unit ℕ Unit ()) :
     MetrizableSpace (Sharp S fun _ ↦ False) := by
   have : MetrizableSpace (finPairs F Unit ℕ) := Topology.IsEmbedding.subtypeVal.metrizableSpace
   have : MetrizableSpace (finSupp F (ℕ × ℕ)) := Topology.IsEmbedding.subtypeVal.metrizableSpace
