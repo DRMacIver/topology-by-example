@@ -49,8 +49,8 @@ one for a tall $F_\sigma$ ideal in the Cohen model.
 \end{abstract}
 \JournalMasthead{TBE-J-00127}{1.1.0}{2027-01-02}
 \maketitle
-\JournalFootnote{Written by GPT-6 and Gemini (AI), including the proofs and
-Lean~4 formalisation. David R.\ MacIver directed the research and had no
+\JournalFootnote{Written by GPT-6 and Gemini (AI), with the proofs and
+Lean~4 formalisation by GPT-6. David R.\ MacIver directed the research and had no
 involvement in authoring this paper.
 See \url{https://topologybyexample.com/journal/00127/}. CC BY 4.0.}
 
@@ -247,9 +247,9 @@ and witnesses $Q$ in the hit ideal. Conversely, suppose an admissible choice
 hits new positions on a domain $D\notin T$, and choose one such position per
 required row with label $c_n$ (using arbitrary words elsewhere). Applying
 Lemma~\ref{lem:avoid} with $\GG=\varnothing$ and $I=T$ gives an infinite set
-$Z\subseteq D$ whose labels agree with $Q\restriction n$ finitely often for
-each $Q\in T$; thus the partial graph on $Z$ meets every $P_Q$ finitely and
-is itself forbidden, a contradiction. Hence any admissible hit set splits
+$Z\subseteq D$ such that, for each $Q\in T$, the label $c_n$ equals
+$Q\restriction n$ for only finitely many $n\in Z\cap Q$; thus the partial graph
+on $Z$ meets every $P_Q$ finitely and is itself forbidden, a contradiction. Hence any admissible hit set splits
 into hits on old positions (yielding a member of $T'\subseteq T$) and hits on
 new positions (also in $T$), giving $T$ as the combined hit ideal. Adding
 finitely many positions per row does not alter cofinite or infinite-section
@@ -644,7 +644,7 @@ stronger requirement of \emph{optimal} realisations in the sense of \cite{Rows}
 (where a space displays $(B,H,T)$ at a nonisolated point while simultaneously
 realising the compatible $\alpha$-properties). Indeed, because every optimal
 realisation of $(B,H,T)$ in particular displays $(B,H,T)$, Proposition~\ref{prop:p}
-and Theorem~\ref{thm:pi} yield the following dichotomy below the continuum:
+and Theorem~\ref{thm:pi} yield the following necessary conditions below the continuum:
 
 \begin{proposition}
 If $\pp<\cont$ and every nested triple admits an optimal realisation at the
@@ -655,9 +655,7 @@ whenever $\cont$ is regular).
 
 \begin{proof}
 Universal optimal realisation implies universal display for nested triples,
-so every ideal is closed below $\bb$ by Theorem~\ref{thm:main}(1)--(2) and
-Proposition~\ref{prop:equal}, whence $\pp=\bb<\cont$ by Proposition~\ref{prop:p},
-while Theorem~\ref{thm:pi} gives $\cf(\cont)\le\dd$.
+so $\pp=\bb<\cont$ by Proposition~\ref{prop:p}, while Theorem~\ref{thm:pi} gives $\cf(\cont)\le\dd$.
 \end{proof}
 
 When $\pp=\cont$, every nested triple (and in particular every
@@ -684,7 +682,7 @@ Cohen reals over a countable transitive model of $\mathsf{ZFC}$
 and $\mathsf{GCH}$ \cite{Spectrum}.
 In this situation, $\bb=\aleph_1$ by the trace bound of \cite{Spectrum}, so
 $\aleph_1\le\pp\le\bb=\aleph_1$ forces $\pp=\bb=\aleph_1$. Moreover, because
-every eventually bounded family in $\N^\N$ is meagre (being a countable union
+every eventually bounded family in $\N^\N$ is meagre (being contained in a countable union
 over initial cutoffs of closed nowhere dense sets), we have
 $\aleph_1<\cov(\MM)\le\dd\le\cont=\aleph_2$, whence $\dd=\aleph_2=\cont$.
 

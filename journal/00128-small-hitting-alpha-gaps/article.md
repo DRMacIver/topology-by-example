@@ -6,7 +6,7 @@ For a collection $\mathcal{I}$ of at most $\mathfrak b$ domains of row indices, 
 
 ### Pointwise hitting versus row-label hitting
 
-Two distinct combinatorial principles isolate the gaps from $\alpha_{1.5}$ and $\alpha_2$ up to $\alpha_1$. In Dow's approach to $\alpha_2 \Rightarrow \alpha_1$, one selects subsets of points: an $\omega$-hitting family meets every countable sequence of infinite sets infinitely often, and principle $\mathsf{H}$ asks that every such family contain a hitting subfamily of size strictly less than $\mathfrak b$. Under $\mathfrak b = \mathfrak c$, $\mathsf{H}$ is equivalent to every $\alpha_2$ space being $\alpha_1$.
+Two distinct combinatorial principles isolate the gaps from $\alpha_{1.5}$ and $\alpha_2$ up to $\alpha_1$. In Dow's approach to $\alpha_2 \Rightarrow \alpha_1$, one selects subsets of points: a family is $\omega$-hitting if for every countable list of infinite sets a single member meets all of them infinitely often, and principle $\mathsf{H}$ asks that every such family contain a hitting subfamily of size strictly less than $\mathfrak b$. Under $\mathfrak b = \mathfrak c$, $\mathsf{H}$ is equivalent to every $\alpha_2$ space being $\alpha_1$.
 
 For $\alpha_{1.5} \Rightarrow \alpha_1$, it suffices to select subsets of row labels instead. At any $\alpha_{1.5}$ point, the cofinite row ideal is nonmeagre in Cantor space on every disjoint array, so principle $\mathsf{N}$—requiring every nonmeagre family to admit a hitting subfamily of size strictly less than $\mathfrak b$—already collapses $\alpha_{1.5}$ to $\alpha_1$. When $\mathfrak b = \mathfrak c$, $\mathsf{N}$ is equivalent to fullness of every nonmeagre cofinite row ideal.
 
