@@ -8,11 +8,11 @@ lean: TopologyByExample.FinitaryWords.word_facts
 ---
 ## Statement
 
-Let $H$ be the group of *finitary* permutations of $\mathbb N\times\mathbb N$,
-that is, those moving only finitely many elements, which we call *positions*. It acts
-on functions $w:\mathbb N\times\mathbb N\to\mathbb N$ by
+The elements of $\mathbb N\times\mathbb N$ are called *positions*. Let $H$ be
+the group of *finitary* permutations of $\mathbb N\times\mathbb N$, that is,
+those moving only finitely many positions. It acts on functions $w:\mathbb N\times\mathbb N\to\mathbb N$ by
 $(gw)(s)=w(g^{-1}s)$. Let $W$ be the orbit of the function
-$w_0(i,j)=i$. We call the elements of $W$ *words* and their values *letters*.
+$w_0(i,j)=i$. The elements of $W$ are called *words* and their values *letters*.
 
 * Every element of $H$ has finite order.
 * Every element of $H$ fixes some word.

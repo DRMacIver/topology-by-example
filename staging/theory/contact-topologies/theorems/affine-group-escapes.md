@@ -1,5 +1,5 @@
 ---
-name: 'The affine group of a countable field acts sparsely and escapes'
+name: 'The affine group of a countably infinite field acts sparsely and escapes'
 kind: general
 concerns:
   properties: [countable]

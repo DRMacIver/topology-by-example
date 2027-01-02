@@ -45,7 +45,12 @@ with subbase
 $$
 \{x:t(gx)=i\}\qquad(g\in G,\ i\in\{0,1\}).
 $$
-There is a [sequence $(u_n)$ in $G$](../../theorems/escaping-sequence-from-arrays.md) such that
+By the facts about $R$ the action of $G$ also meets the last assumption of the
+theorem on [compatible colourings](../../theorems/compatible-rich-colourings.md)
+at $z$. The last property of $c$ given by that theorem is the assumption of the
+theorem on
+[sequences tending to the identity](../../theorems/escaping-sequence-from-arrays.md).
+So there is a sequence $(u_n)$ in $G$ such that
 
 * $c(u_n^{-1}z)=(2,2)$ for all $n$,
 * for each $x$ the sequence $(u_nx)$ is injective from some index on and

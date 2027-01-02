@@ -37,7 +37,8 @@ forms:
 
 Let $G$ be a countable group acting transitively on a countable set $X$.
 Suppose some infinite set $D\subseteq X$ contains only finitely many fixed
-points of each $g\ne1$. Suppose also that the action
+points of each $g\ne1$. An action with these properties is called *sparse*.
+Suppose also that the action
 [escapes](../../theorems/escaping-colour-sequence.md) at some point
 $z\in X$. This means that for all finite sets $A\subseteq G$ and
 $E,S\subseteq X$ there is $g\in G$ such that

@@ -18,7 +18,9 @@ points.
 
 A finitary permutation is determined by its restriction to the finite set of
 positions it moves, so $H$ is countable. The set $W$ is an orbit of $H$, so
-it is countable and the action on it is transitive. The
-[set $D$ of words whose letters are still distinguished after $0$ and $1$ are identified](finitary-permutations-words.md)
-has the last property, since a word fixed by $g$ agrees with its image.
+it is countable and the action on it is transitive. There is an
+[infinite set $D\subseteq W$](finitary-permutations-words.md) such that, for
+each $g\ne1$ in $H$, only finitely many $w\in D$ agree with $gw$ after the
+letters $0$ and $1$ are identified. A word fixed by $g$ agrees with its image,
+so $D$ has the last property.
 $\blacksquare$

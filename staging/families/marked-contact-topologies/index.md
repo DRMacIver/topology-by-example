@@ -37,7 +37,8 @@ forms:
 
 Let $G$ be a countable group acting transitively on a countable set $X$.
 Suppose some infinite set $D\subseteq X$ contains only finitely many fixed
-points of each $g\ne1$. In particular $X$ is infinite and $G$ acts faithfully.
+points of each $g\ne1$. An action with these properties is called *sparse*. In
+particular $X$ is infinite and $G$ acts faithfully.
 
 Fix a colouring $c=(t,m):X\to\{0,1,2\}^2$ that is
 [rich on $D$ and separating, with $c(x_0)=(0,0)$](../../theorems/rich-colourings.md)

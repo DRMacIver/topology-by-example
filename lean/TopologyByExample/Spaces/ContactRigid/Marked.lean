@@ -26,10 +26,13 @@ namespace TopologyByExample.ContactRigid
 
 variable {X G : Type} [Group G] [MulAction G X]
 
-public theorem discrete_test [TopologicalSpace X] {K U : Set X} (hk : IsCompact K)
+/-- If the identity is the only homeomorphism that maps a compact set into a given open set around
+it, then the homeomorphism group is discrete in the compact-open topology, and hence a topological
+group. -/
+public theorem discrete_of_test [TopologicalSpace X] {K U : Set X} (hk : IsCompact K)
     (hu : IsOpen U) (hs : K ⊆ U)
     (detect : ∀ f : X ≃ₜ X, MapsTo f K U → ∀ x, f x = x) :
-    CompactOpenHomeoGroup X := by
+    @DiscreteTopology (X ≃ₜ X) (compactOpenHomeoTopology X) ∧ CompactOpenHomeoGroup X := by
   let : TopologicalSpace (X ≃ₜ X) := compactOpenHomeoTopology X
   have : DiscreteTopology (X ≃ₜ X) := by
     rw [discreteTopology_iff_isOpen_singleton]
@@ -48,7 +51,15 @@ public theorem discrete_test [TopologicalSpace X] {K U : Set X} (hk : IsCompact 
     rw [he]
     exact (ContinuousMap.isOpen_setOfPred_mapsTo hk (hu.preimage e.symm.continuous)).preimage
       continuous_induced_dom
-  exact ⟨continuous_of_discreteTopology, continuous_of_discreteTopology⟩
+  exact ⟨this, continuous_of_discreteTopology, continuous_of_discreteTopology⟩
+
+/-- A compact set and an open set that detect the identity make the homeomorphism group a
+topological group. -/
+public theorem discrete_test [TopologicalSpace X] {K U : Set X} (hk : IsCompact K)
+    (hu : IsOpen U) (hs : K ⊆ U)
+    (detect : ∀ f : X ≃ₜ X, MapsTo f K U → ∀ x, f x = x) :
+    CompactOpenHomeoGroup X :=
+  (discrete_of_test hk hu hs detect).2
 
 private theorem tests [Countable G] {D : Set X} {c : X → Color} (r : Rich G c D) (x₀ : X) :
     ∃ S : Set X,
