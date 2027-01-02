@@ -1,0 +1,17 @@
+id: 2027-01-02-drmaciver-transversal-dichotomies
+date: "2027-01-02"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2027-01-02-0242-99d033b1f
+head_snapshot: 2027-01-02-0403-7372b901b
+delta_bits_mature: 0.004347
+points: 13
+commit: "ebbd1ee58"
+notes: >-
+  David R. MacIver directed the work that changed content between the two measurements
+  (Codex), the pull request #3116, merged in #3120: the full and partial transversal
+  dichotomies, with their implications, families and spaces. The counting method did not
+  change.

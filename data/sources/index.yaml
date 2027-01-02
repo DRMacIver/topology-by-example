@@ -5030,3 +5030,88 @@
   doi: 10.1216/RMJ-2013-43-1-373
   url: https://doi.org/10.1216/RMJ-2013-43-1-373
   notes: Theorem 2.2 (p. 377), the stronger LΣ(<ω) hypothesis, checked directly.
+
+- id: hrusak-zamora-aviles-2005-definable-cdh
+  kind: reference
+  authors: [Michael Hrušák, Beatriz Zamora Avilés]
+  title: Countable dense homogeneity of definable spaces
+  year: 2005
+  journal: Proceedings of the American Mathematical Society
+  volume: 133
+  number: 11
+  pages: 3429–3435
+  doi: 10.1090/S0002-9939-05-07858-5
+  url: https://churipo.matmor.unam.mx/~michael/reprints_files/countable_dense_homogeneity_of_definable_spaces.pdf
+  notes: Question 3.2 (p. 3434), the original non-Gδ Cantor subset question, checked directly.
+
+- id: medini-2015-definable-cdh-powers
+  kind: reference
+  authors: [Andrea Medini]
+  title: Countable dense homogeneity in powers of zero-dimensional definable spaces
+  year: 2015
+  journal: Canadian Mathematical Bulletin
+  volume: 58
+  number: 2
+  pages: 334–349
+  doi: 10.4153/CMB-2014-062-6
+  url: https://arxiv.org/abs/1408.2137
+  notes: The published Theorem 8.4 (p. 345), Question 1.6 and Corollary 9.5 checked directly; the journal year is 2015.
+
+- id: nagata-1999-remarks-metrizability
+  kind: reference
+  authors: [Jun-iti Nagata]
+  title: Remarks on metrizability and generalized metric spaces
+  year: 1999
+  journal: Topology and its Applications
+  volume: 91
+  pages: 71–77
+  notes: Source of the unindexed hereditarily closure-preserving ball question cited by Yun and Junnila (2000), p. 877, reference 6; the original article was not consulted in this audit.
+
+- id: yun-junnila-2000-special-metric
+  kind: reference
+  authors: [Yun Ziqiu, Heikki J. K. Junnila]
+  title: On a special metric
+  year: 2000
+  journal: Houston Journal of Mathematics
+  volume: 26
+  number: 4
+  pages: 877–882
+  url: https://www.math.uh.edu/~hjm/pdf26%284%29/15ziqiu.pdf
+  notes: Corollary 2.3 (p. 880), Proposition 2.7 and dated note added (p. 881) checked directly.
+
+- id: balogh-gruenhage-2002-locally-finite-balls
+  kind: reference
+  authors: [Zoltan Balogh, Gary Gruenhage]
+  title: When the collection of ε-balls is locally finite
+  year: 2002
+  journal: Topology and its Applications
+  volume: 124
+  number: 3
+  pages: 445–450
+  doi: 10.1016/S0166-8641(01)00251-6
+  url: https://webhome.auburn.edu/~gruengf/papers/eballs4.pdf
+  notes: Lemma 1.1, Theorem 1.4 and Corollary 1.5 checked in the author's manuscript.
+
+- id: gruenhage-2008-monotone-compact-lindelof
+  kind: reference
+  authors: [Gary Gruenhage]
+  title: Monotonically compact and monotonically Lindelöf spaces
+  year: 2008
+  journal: Questions and Answers in General Topology
+  volume: 26
+  number: 2
+  pages: 121–130
+  url: https://webhome.auburn.edu/~gruengf/papers/monocomp2.pdf
+  notes: Theorem 4.1 checked in the author's manuscript.
+
+- id: gruenhage-2009-monotone-compact-hausdorff
+  kind: reference
+  authors: [Gary Gruenhage]
+  title: Monotonically compact T2-spaces are metrizable
+  year: 2009
+  journal: Questions and Answers in General Topology
+  volume: 27
+  number: 1
+  pages: 57–59
+  url: https://webhome.auburn.edu/~gruengf/preprints/mcmetric2.pdf
+  notes: Theorem 0.1 and Claim 2 checked in the author's manuscript.
