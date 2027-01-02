@@ -31,6 +31,7 @@ variable {R : Type} [LinearOrder R] {G : Grid R}
 
 /-- Distinct profiles can be coded above any given rank. -/
 class RankCodes (G : Grid R) where
+  /-- Move above the given rank to a rank encoding the specified binary sequence. -/
   jump : R → Set ℕ → R
   high : ∀ a d, a < jump a d
   distinguish : ∀ {a b d e}, jump a d = jump b e → d = e
