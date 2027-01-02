@@ -5,11 +5,11 @@ construction:
   operator: sum
   args: [radial-boolean-sum, one-point-space]
 forms:
-  subject: "the disjoint sum of the boolean direct sum with the radial topology and an isolated point"
+  subject: "the disjoint sum of the Boolean direct sum with the radial topology and an isolated point"
 ---
 ## Definition
 
-The space is the [disjoint sum](../../operators/sum.md) of the [boolean direct sum with the radial topology](../radial-boolean-sum/index.md) and the [one-point space](../one-point-space/index.md).
+The space is the [disjoint sum](../../operators/sum.md) of the [Boolean direct sum with the radial topology](../radial-boolean-sum/index.md) and the [one-point space](../one-point-space/index.md).
 
 ## Description
 

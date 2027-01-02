@@ -54,17 +54,17 @@ $c_j(r_n)=l_j(r_n)$.
 *The group topology.* For $y=(d,r)\in K$ let $\phi(y)\in\mathbb F^J$ be given by $\phi(y)_j=b_j(d)+c_j(r)$. The homomorphism $\phi$ is injective. Indeed,
 the $b_j$ span $D^*$, so $\phi(d,0)\ne0$ for $d\ne0$. If $r\ne0$, apply (B) to the constant sequence $(d,r)$ and $t_n=1$. The assumption of (B) holds,
 since a linear function can take any value at $r$. So some coordinate of $\phi(d,r)$ is $1$. Give $K$ the topology that makes $\phi$ an
-embedding into the product $\mathbb F^J$ of discrete spaces.
+embedding into the product $\mathbb F^J$ of discrete spaces. Then $K$ is a Hausdorff topological group. The subgroup $D\times\{0\}$ is dense in $K$: as finitely many of the $b_j$ are linearly independent, their values at some $d\in D$ can be prescribed.
 
 *The subgroup.* Let $h:D\to K$ be a function. Define $f_h:R\to R$ as follows. If $h(d)$ converges to a point of $K$ as $(d,0)$ tends to
-$(0,r)$, let $f_h(r)$ be the second component of the limit, and let $f_h(r)=0$ otherwise. There are $\kappa^{\aleph_0}=\kappa$ functions $h$.
+$(0,r)$, let $f_h(r)$ be the second component of the limit, and let $f_h(r)=0$ otherwise. The limit is unique, since $D\times\{0\}$ is dense in the Hausdorff space $K$. There are $\kappa^{\aleph_0}=\kappa$ functions $h$.
 The [diagonal construction](../../spaces/periodic-boolean-group/results/diagonal.md), applied to the functions $f_h$ and the sets of (A), gives a subgroup $H$ of $R$ with the following
 properties.
 
 - (C) For every pattern $x:U\to\mathbb F$ there is $r\in H$ with $c_j(r)=x(j)$ for all $j\in U$.
 - (D) If $f_h(H)\subseteq H$, then there is $S\subseteq R$ with $|S|<\kappa$ such that for every $r\in R$ one of $f_h(r)$ and $f_h(r)+r$ belongs to $S$.
 
-Let $X=D\times H$ with the topology as a subspace of $K$. This is a Hausdorff topological group with a base of clopen sets, and $x+x=0$ for all $x\in X$. The set $D\times\{0\}$ is dense in $K$: as finitely many of the $b_j$ are linearly independent, their values at some $d\in D$ can be prescribed.
+Let $X=D\times H$ with the topology as a subspace of $K$. This is a Hausdorff topological group with a base of clopen sets, and $x+x=0$ for all $x\in X$. The set $D\times\{0\}$ is dense in $K$, and hence in $X$.
 
 **The space.** Let $F$ be a finite set of nonzero elements of $D$, and
 $$
@@ -81,7 +81,7 @@ The *group topology* on $Y$ is the topology as a subspace of $X$. In the topolog
 
 ## Description
 
-The space is [T₁](values/t1.md) and [hyperconnected](values/hyperconnected.md). Although its topology is much coarser than the group topology, both topologies have
+The space is [T₁](values/t1.md) and [hyperconnected](values/hyperconnected.md). Although its topology is coarser than the group topology, both topologies have
 [the same homeomorphisms](results/homeomorphisms.md).
 
 Now let $F$ be nonempty. Then each homeomorphism has [only finitely many displacements](results/finite-displacements.md), and hence [finite order](values/torsion-homeomorphism-group.md). The space is

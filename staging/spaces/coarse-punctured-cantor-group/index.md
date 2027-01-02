@@ -37,7 +37,7 @@ closed in the subspace topology is tame, so intersections of tame sets are tame.
 ## Description
 
 The topology is coarser than the topology of a subspace of the Cantor set. It is
-[T₁](t1.md), [separable](separable.md) and [hyperconnected](hyperconnected.md), so it is far from Hausdorff.
+[T₁](t1.md), [separable](separable.md) and [hyperconnected](hyperconnected.md), so it is [not Hausdorff](../../theorems/hyperconnected-t2-implies-subsingleton.md).
 Its homeomorphisms are [the maps that locally are translations](results/homeomorphisms.md), in the sense that
 they extend to homeomorphisms of $C$ that fix $0$ and add only finitely many different elements. Therefore
 [every homeomorphism has finite order](torsion-homeomorphism-group.md) and

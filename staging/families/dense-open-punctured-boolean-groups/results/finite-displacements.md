@@ -67,7 +67,7 @@ $B'$ by $e$ and $e^{-1}$ and fix all other points of $X$. This is a homeomorphis
 By (E) there is $t\in Y$ such that $\phi(t)$ agrees with $\phi(p)$ on $L=\bigcup_nS_n$. There is a finite set $U\subseteq J$ such that $\delta(z)=\delta(t)$ for all $z\in Y$ for which $\phi(z)$ agrees with $\phi(t)$ on $U$. Choose $n$ with $U\cap L\subseteq S_n$. On $U\cap S_{n+1}\subseteq S_n$ both $\phi(x_n)$ and $\phi(t)$ agree with $\phi(p)$. So by (E)
 there is $z\in Y$ such that $\phi(z)$ agrees with $\phi(x_n)$ on $S_{n+1}$ and with $\phi(t)$ on $U$. Hence $\delta(x_n)=\delta(z)=\delta(t)$. In the same way $\delta(y_n)=\delta(t)$. This is a contradiction.
 
-*Step 8: extension. The map $e$ extends to a homeomorphism of $X$.* By (F) and since $F$ is finite, $Y$ is dense in $X$. By Steps 5 to 7 $\delta$ extends to a locally constant function $\bar\delta$ on $X$. So $\bar e(x)=x+\bar\delta(x)$ is a continuous map $X\to X$ that extends $e$. In the same way $e^{-1}$ extends to a continuous map $X\to X$. The compositions of the two maps
+*Step 8: extension. The map $e$ extends to a homeomorphism of $X$.* By (E) every neighbourhood of a point of $X$ contains points of $Y$, so $Y$ is dense in $X$. By Steps 5 to 7 $\delta$ extends to a locally constant function $\bar\delta$ on $X$. So $\bar e(x)=x+\bar\delta(x)$ is a continuous map $X\to X$ that extends $e$. In the same way $e^{-1}$ extends to a continuous map $X\to X$. The compositions of the two maps
 are the identity on the dense set $Y$, and hence on $X$.
 
 By Step 4 the displacement of $\bar e$ takes only finitely many values, and it extends $\delta$. $\blacksquare$

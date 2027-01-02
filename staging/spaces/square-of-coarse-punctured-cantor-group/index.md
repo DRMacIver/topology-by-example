@@ -20,7 +20,8 @@ set $\{a\}\times W$ a *column*.
 
 The [homeomorphisms](results/homeomorphisms.md) are the products of two homeomorphisms of $W$, possibly followed by the exchange of the
 two coordinates. So [every homeomorphism has finite order](torsion-homeomorphism-group.md) and
-[has a fixed point](homeomorphism-fixed-point-property.md), as in the space $W$ itself. Products of homeomorphisms of
+[has a fixed point](homeomorphism-fixed-point-property.md), as in the space $W$ itself. As $W$ is
+[strongly 2-homogeneous](../coarse-punctured-cantor-group/strongly-2-homogeneous.md), products of homeomorphisms of
 $W$ act transitively on $W\times W$. On the other hand, a pair of points in one
 row cannot be mapped to two points without a common coordinate, and the space is
 [not strongly 2-homogeneous](strongly-2-homogeneous.md). It is also
