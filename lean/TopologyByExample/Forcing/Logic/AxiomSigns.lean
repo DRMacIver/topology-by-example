@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Logic.Nonregular
+public import TopologyByExample.Forcing.Logic.StageRanks
 
 /-!
 # Fixing the truth value of a sentence
@@ -62,8 +63,35 @@ theorem models_regularity (M : MembershipModel.{u}) (b : Bool) :
 
 open AxiomSystem
 
+/-- Removing Foundation retains functional Replacement. Only the two
+presentations of Infinity need to be compared. -/
 theorem models_drop_foundation :
-    M.Models (zf.drop .foundation).theory ↔ M.Models withCollection.theory := by
+    M.Models (zf.drop .foundation).theory ↔ M.Models zfWithoutFoundation.theory := by
+  constructor
+  · intro h
+    have hp := ((M.models_iff _).mp h).1
+    refine (M.models_iff _).mpr ⟨?_, fun _ hf => hf.elim⟩
+    intro a ha
+    cases a with
+    | infinity => exact infinity_of_omega (hp .omegaInfinity ⟨by decide, trivial⟩)
+    | extensionality | pairing | union | powerset | separation | replacement =>
+      exact hp _ ⟨by decide, trivial⟩
+    | _ => exact False.elim ha
+  intro h
+  letI := h.has .extensionality trivial
+  letI := h.has .separation trivial
+  have hp := ((M.models_iff _).mp h).1
+  refine (M.models_iff _).mpr ⟨?_, fun _ hf => hf.elim⟩
+  intro a ha
+  cases a with
+  | foundation => exact (ha.1 rfl).elim
+  | omegaInfinity => exact omega_of_infinity (hp .infinity trivial)
+  | extensionality | pairing | union | powerset | separation | replacement => exact hp _ trivial
+  | _ => exact False.elim ha.2
+
+/-- In the Collection presentation, removing Foundation retains Collection. -/
+theorem models_drop_foundation_withCollection :
+    M.Models (zfWithCollection.drop .foundation).theory ↔ M.Models withCollection.theory := by
   constructor
   · intro h
     have hp := ((M.models_iff _).mp h).1
@@ -92,11 +120,10 @@ theorem models_drop_foundation :
   | extensionality | pairing | union | powerset | separation => exact hp _ trivial
   | _ => exact False.elim ha.2
 
-theorem models_zf_iff :
-    M.Models zf.theory ↔ M.Models withCollection.theory ∧ M.Holds zfcFoundation := by
-  rw [← models_drop_foundation]
+private theorem models_restore_foundation {S : AxiomSystem} (hf : S.uses .foundation) :
+    M.Models S.theory ↔ M.Models (S.drop .foundation).theory ∧ M.Holds zfcFoundation := by
   constructor
-  · exact fun h => ⟨h.restrict (zf.extends_drop _), h _ (.inl ⟨.foundation, trivial, rfl⟩)⟩
+  · exact fun h => ⟨h.restrict (S.extends_drop _), h _ (.inl ⟨.foundation, hf, rfl⟩)⟩
   rintro ⟨h, hf⟩ φ (⟨a, ha, hφ⟩ | hφ)
   · by_cases he : a = SetAxiom.foundation
     · subst a
@@ -104,6 +131,27 @@ theorem models_zf_iff :
     exact h φ (.inl ⟨a, ⟨he, ha⟩, hφ⟩)
   exact h φ (.inr hφ)
 
+/-- The first stage meeting each definable fibre supplies a bound for Collection.
+This step needs Foundation, even though Collection implies Replacement without it. -/
+theorem models_zf_iff :
+    M.Models zf.theory ↔ M.Models withCollection.theory ∧ M.Holds zfcFoundation := by
+  rw [models_restore_foundation (S := zf) trivial, models_drop_foundation,
+    withCollection, models_add]
+  refine ⟨fun ⟨h, hf⟩ => ⟨⟨h, ?_⟩, hf⟩, fun h => ⟨h.1.1, h.2⟩⟩
+  letI := h.has .extensionality trivial
+  letI := h.has .pairing trivial
+  letI := h.has .union trivial
+  letI := h.has .powerset trivial
+  letI := h.has .separation trivial
+  letI := h.has .infinity trivial
+  letI : M.Has .foundation := ⟨fun _ e => Eq.mpr (congrArg M.Holds e) hf⟩
+  exact profile_collection_iff_replacement.mpr (((M.models_iff _).mp h).1 .replacement trivial)
+
+/-- The two full ZF presentations have exactly the same membership models. -/
+theorem models_zfWithCollection :
+    M.Models zfWithCollection.theory ↔ M.Models zf.theory := by
+  rw [models_restore_foundation (S := zfWithCollection) trivial,
+    models_drop_foundation_withCollection, models_zf_iff]
 
 theorem Models.reduct (h : M.Models AxiomSystem.zf.theory) :
     M.Models AxiomSystem.withCollection.theory :=

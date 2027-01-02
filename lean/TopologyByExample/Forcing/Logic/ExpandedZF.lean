@@ -9,11 +9,11 @@ public import TopologyByExample.Forcing.Logic.NamedAxioms
 public import TopologyByExample.Forcing.Logic.TheoryMaps
 
 /-!
-# Using alternate presentations of Infinity and Replacement
+# Using alternate presentations of Infinity and Collection
 
-ZF is presented with Collection and the existence of the set of
+ZF is presented with functional Replacement and the existence of the set of
 natural numbers. An equivalent list includes inductive Infinity
-and functional Replacement. This lets extracted proofs request
+and Collection. This lets extracted proofs request
 the exact axioms their constructions use.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
@@ -45,11 +45,12 @@ theorem expandedZF_extends : expandedZF.Extends zf := by
 
 theorem zf_implies_expanded : zf.Implies expandedZF := by
   rintro φ (⟨a, ha, k⟩ | h)
-  · have sub : zf.uses a ∨ zfWithoutFoundation.uses a := by
-      cases a <;> first | exact .inl trivial | exact .inr trivial | exact ha.elim
+  · have sub : zf.uses a ∨ withCollection.uses a := by
+      cases a <;> first | exact .inl trivial | exact .inr (.inl rfl) |
+        exact .inr (.inr trivial) | exact ha.elim
     rcases sub with hz | hf
     · exact .ax (.inl ⟨a, hz, k⟩)
-    · exact zf_implies_withCollection _ (.inl ⟨a, .inr hf, k⟩)
+    · exact zf_implies_withCollection _ (.inl ⟨a, hf, k⟩)
   exact h.elim
 
 end AxiomSystem
