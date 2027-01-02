@@ -16,7 +16,7 @@ Next, we choose representatives in order of increasing inclusion: in each member
 
 To pass from a single retraction to a homotopy, we refine the family repeatedly. Between successive retractions we insert an intermediate retraction whose representatives dominate both earlier image points inside each member of the earlier family, making neighbouring maps comparable pointwise.
 
-After each image point $y$, we also refine the family so that every $x$ with $y\nleq x$ lies in a member missing $y$. At each $x$, the chosen least neighbourhoods shrink and eventually stabilise, trapping all later images of $x$ inside that stable neighbourhood and therefore below or equal to $x$, since any strict failure would have been removed by a subsequent refinement. Even though the stabilisation stage depends on $x$, [Kukieła’s interpolation argument](https://arxiv.org/pdf/0901.2621#page=10) yields a continuous homotopy to the identity.
+After using an image point $y$, we also refine the family so that every $x$ with $y\nleq x$ lies in a member missing $y$. At each $x$, the chosen least neighbourhoods shrink and eventually stabilise, trapping all later images of $x$ inside that stable neighbourhood and therefore below or equal to $x$, since any strict failure would have been removed by a subsequent refinement. Even though the stabilisation stage depends on $x$, [Kukieła’s interpolation argument](https://arxiv.org/pdf/0901.2621#page=10) yields a continuous homotopy to the identity.
 
 Finally, lifting the retraction and homotopy back to the original space preserves all marks—even when distinct marks were merged in the $T_0$ quotient—with continuity verified in the quotient target.
 
