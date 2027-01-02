@@ -45,12 +45,9 @@ theorem ForcesTheory.equivalent (h : S.ForcesTheory p T) (d : Provable T (φ.iff
     S.Forces p φ ↔ S.Forces p ψ :=
   ⟨(h.sound d.forward).mp, (h.sound d.backward).mp⟩
 
-theorem ForcesTheory.equivalent_not (h : S.ForcesTheory p T) (d : Provable T (φ.iff ψ))
-    (hc : φ.IsSentence := by rfl) (hk : ψ.IsSentence := by rfl) :
-    S.Forces p φ.not ↔ S.Forces p ψ.not := by
-  rw [forces_not hc, forces_not hk]
-  exact forall_congr' fun _ => forall_congr' fun hq =>
-    not_congr ((h.mono hq).equivalent d)
+theorem ForcesTheory.equivalent_not (h : S.ForcesTheory p T) (d : Provable T (φ.iff ψ)) :
+    S.Forces p φ.not ↔ S.Forces p ψ.not :=
+  ⟨(h.sound d.backward).mt, (h.sound d.forward).mt⟩
 
 end
 

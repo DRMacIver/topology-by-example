@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Internal.Cube.CantorFormula
 public import TopologyByExample.Forcing.Forces.Deduction
-public import TopologyByExample.Forcing.Logic.ForcedCantor
+public import TopologyByExample.Forcing.Logic.ForcedJ
+public import TopologyByExample.Forcing.Internal.SeparationFormula
 
 /-!
 # Cantor space at arbitrary forcing conditions
@@ -36,6 +37,10 @@ variable {M : Set ZFSet.{u}} [TransitiveZF M] {P : ForcingPoset M}
   {H : ZFSet.{u} → Prop} (D : IsNameDomain P H)
   {p : ZFSet.{u}}
 
+theorem cantor_compact (hp : p ∈ P.P) :
+    D.Forces p CantorCompact.statement :=
+  D.force_zermelo hp MembershipModel.Topology.CantorCompact.proof
+
 theorem cantor_seqCompact (hp : p ∈ P.P) :
     D.Forces p CantorSeqCompact.statement :=
   D.force_zermelo hp MembershipModel.Topology.CantorSeqCompact.proof
@@ -57,6 +62,14 @@ theorem cantor_not_frechet_iff (hp : p ∈ P.P) :
   D.forcing_congr_not hp zf_implies_zermelo MembershipModel.Topology.CantorFrechet.equivalence
 
 variable {D}
+
+theorem Forces.realChoice_of_J (h : D.Forces p Internal.J.statement) :
+    D.Forces p RealChoiceIn.statement :=
+  h.map zf_implies_zermelo MembershipModel.Topology.J.implies_realChoice
+
+theorem Forces.not_J (h : D.Forces p RealChoiceIn.statement.not) :
+    D.Forces p Internal.J.statement.not :=
+  h.contra zf_implies_zermelo MembershipModel.Topology.J.implies_realChoice
 
 /-- One forced choice principle discharges four separate topological goals. -/
 theorem Forces.cantor (h : D.Forces p RealChoiceIn.statement) :

@@ -49,7 +49,7 @@ theorem forcing_congr_not (hp : p ∈ P.P) (hT : AxiomSystem.zf.Implies T)
     (d : Provable T.theory (s.sentence.iff t.sentence)) :
     D.Forces p s.not ↔ D.Forces p t.not :=
   (D.forces_statement ⟨p, hp⟩ s.not).symm.trans
-    ((((D.forces_zf ⟨p, hp⟩).implies hT).equivalent_not d s.closed t.closed).trans
+    ((((D.forces_zf ⟨p, hp⟩).implies hT).equivalent_not d).trans
       (D.forces_statement ⟨p, hp⟩ t.not))
 
 variable {D}

@@ -62,8 +62,8 @@ theorem cantor (p : Condition) :
     system.model.Forces p CantorFrechet.formula.not := by
   have h := system.closed.zermelo p
   exact ⟨h.cantor_seqCompact,
-    (h.equivalent_not CantorTight.equivalence CantorTight.closed).mpr (not_realChoice p),
-    (h.equivalent_not CantorFrechet.equivalence CantorFrechet.closed).mpr (not_realChoice p)⟩
+    (h.equivalent_not CantorTight.equivalence).mpr (not_realChoice p),
+    (h.equivalent_not CantorFrechet.equivalence).mpr (not_realChoice p)⟩
 
 theorem model :
     ∃ M : MembershipModel.{0}, M.Enumerated ∧ M.Models zf.theory ∧

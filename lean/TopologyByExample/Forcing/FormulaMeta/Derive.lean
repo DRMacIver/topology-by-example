@@ -128,7 +128,7 @@ elab_rules : command
   let strong := mkIdentFrom id (id.getId ++ `exists_sentence)
   elabCommand (← `(command|
     /-- The same first-order sentence in arbitrary structures and in forcing. -/
-    def $code : Statement (fun M _ ↦ $id M) :=
+    @[expose] def $code : Statement (fun M _ ↦ $id M) :=
       ⟨$φ, $closed, fun M _ ↦
         (MembershipModel.holds_ofClass TransitiveZF.nonempty $closed).symm.trans
           (($holds _).trans $bridge)⟩))

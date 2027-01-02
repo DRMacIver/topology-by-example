@@ -49,6 +49,13 @@ theorem force.mp (h : S.force p (φ.imp ψ) ρ) (k : S.force p φ ρ) : S.force 
 theorem Forces.mp (h : S.Forces p (φ.imp ψ)) (k : S.Forces p φ) : S.Forces p ψ :=
   fun ρ => (h ρ).mp (k ρ)
 
+/-- Contraposition keeps the assignment fixed, so open formulas are allowed. -/
+theorem force.mt (h : S.force p (φ.imp ψ) ρ) (k : S.force p ψ.not ρ) :
+    S.force p φ.not ρ := fun q hq hf => k q hq ((h.mono hq).mp hf)
+
+theorem Forces.mt (h : S.Forces p (φ.imp ψ)) (k : S.Forces p ψ.not) : S.Forces p φ.not :=
+  fun ρ => (h ρ).mt (k ρ)
+
 theorem force_iff : S.force p (φ.iff ψ) ρ ↔
     ∀ q, P.le q p → (S.force q φ ρ ↔ S.force q ψ ρ) := by
   constructor
