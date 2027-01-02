@@ -53,15 +53,15 @@ contains a condition whose stem is an initial segment of `h` and whose bound is 
 after the stem. -/
 structure IsHechlerReal (U : Set ZFSet.{u}) [TransitiveModel U] (h : ZFSet.{u}) : Prop where
   func : ZFSet.IsFunc ZFSet.omega ZFSet.omega h
-  meets : ∀ D ∈ U, (∀ t ∈ FS.{u}, ∀ ψ ∈ funsIn U FS ZFSet.omega, ∃ s ∈ FS.{u},
-    ∃ φ ∈ funsIn U FS ZFSet.omega, ZFSet.pair s φ ∈ D ∧ HLe s φ t ψ) →
-    ∃ s ∈ FS.{u}, ∃ φ ∈ funsIn U FS ZFSet.omega, ZFSet.pair s φ ∈ D ∧ s ⊆ h ∧
-      ∀ v ∈ FS.{u}, ∀ a ∈ ZFSet.omega.{u}, s ⊆ v → snoc v a ⊆ h → apply φ v ⊆ a
+  meets : ∀ D ∈ U, (∀ t ∈ natSeqs.{u}, ∀ ψ ∈ funsIn U natSeqs ZFSet.omega, ∃ s ∈ natSeqs.{u},
+    ∃ φ ∈ funsIn U natSeqs ZFSet.omega, ZFSet.pair s φ ∈ D ∧ HLe s φ t ψ) →
+    ∃ s ∈ natSeqs.{u}, ∃ φ ∈ funsIn U natSeqs ZFSet.omega, ZFSet.pair s φ ∈ D ∧ s ⊆ h ∧
+      ∀ v ∈ natSeqs.{u}, ∀ a ∈ ZFSet.omega.{u}, s ⊆ v → snoc v a ⊆ h → apply φ v ⊆ a
 
 /-- The stem `s` is an initial segment of `h`, and the later values of `h` lie above values of the
 name `τ` decided by members of `k`. -/
 @[expose] def Obeys (k h s τ : ZFSet.{u}) : Prop :=
-  s ⊆ h ∧ ∀ v ∈ FS.{u}, ∀ a ∈ ZFSet.omega.{u}, s ⊆ v → snoc v a ⊆ h →
+  s ⊆ h ∧ ∀ v ∈ natSeqs.{u}, ∀ a ∈ ZFSet.omega.{u}, s ⊆ v → snoc v a ⊆ h →
     ∃ m ∈ ZFSet.omega.{u}, m ⊆ a ∧ ∃ t ∈ k, ZFSet.pair (ZFSet.pair v m) t ∈ τ
 
 /-- A filter generic over `N` meets the sets in `N` that are dense below one of its members. -/
@@ -84,9 +84,10 @@ theorem GenericIn.below {P : ForcingPoset M} (hk : GenericIn P N k)
 
 omit [TransitiveModel M] in
 /-- Finite sequences contained in a function are comparable. -/
-theorem stems_linear (hh : ZFSet.IsFunc ZFSet.omega ZFSet.omega h) (hs : s ∈ FS) (hs' : s' ∈ FS)
+theorem stems_linear (hh : ZFSet.IsFunc ZFSet.omega ZFSet.omega h)
+    (hs : s ∈ natSeqs) (hs' : s' ∈ natSeqs)
     (h1 : s ⊆ h) (h2 : s' ⊆ h) : s ⊆ s' ∨ s' ⊆ s := by
-  have key {s s' : ZFSet.{u}} (hs : s ∈ FS) (hs' : s' ∈ FS) (h1 : s ⊆ h) (h2 : s' ⊆ h)
+  have key {s s' : ZFSet.{u}} (hs : s ∈ natSeqs) (hs' : s' ∈ natSeqs) (h1 : s ⊆ h) (h2 : s' ⊆ h)
       (hd : dom s ⊆ dom s') : s ⊆ s' := fun z hz ↦ by
     obtain ⟨n, a, rfl⟩ := (finSeqs_isFunction hs).1 z hz
     obtain ⟨b, hb⟩ := mem_dom.mp (hd (mem_dom.mpr ⟨a, hz⟩))
@@ -123,8 +124,9 @@ private theorem meet_spec {σ : ZFSet.{u}} (hσ : IsMeet P.P P.le τ τ' σ) (hn
   · exact ⟨m₂, hm₂, h2, t₂, ht₂, h6, h4⟩
 
 /-- A filter decides finitely many values of a name at the same time. -/
-private theorem exists_follows (hk : GenericIn P N k) (hs : s ∈ FS) (ho : Obeys k h s τ)
-    {w : ZFSet.{u}} (hw : w ∈ FS) (hsw : s ⊆ w) (hwh : w ⊆ h) : ∃ r ∈ k, Follows P r w s τ := by
+private theorem exists_follows (hk : GenericIn P N k) (hs : s ∈ natSeqs) (ho : Obeys k h s τ)
+    {w : ZFSet.{u}} (hw : w ∈ natSeqs) (hsw : s ⊆ w) (hwh : w ⊆ h) :
+    ∃ r ∈ k, Follows P r w s τ := by
   induction hw using finSeqs_induction with
   | h0 =>
     obtain rfl : s = ∅ := hsw.antisymm (ZFSet.empty_subset _)
@@ -148,7 +150,7 @@ variable {Q : ForcingPoset M} {L : ZFSet.{u} → ForcingPoset M} {k' : ZFSet.{u}
 /-- A generic filter decides every value of a name. -/
 theorem GenericIn.exists_value (hN : Adequate L δ N) (hj : j ∈ δ) (hjN : j ∈ N)
     (hk : GenericIn (L j) N k) (hτ : τ ∈ N) (hn : TotalName (L j) τ) {v : ZFSet.{u}}
-    (hv : v ∈ FS) : ∃ m ∈ ZFSet.omega.{u}, ∃ t ∈ k, ZFSet.pair (ZFSet.pair v m) t ∈ τ := by
+    (hv : v ∈ natSeqs) : ∃ m ∈ ZFSet.omega.{u}, ∃ t ∈ k, ZFSet.pair (ZFSet.pair v m) t ∈ τ := by
   obtain ⟨T, hT, hT'⟩ := hN.decide j hj hjN τ hτ hn v hv
   obtain ⟨d, hd, hdT⟩ := hk.meets T hT ⟨fun d hd ↦ ((hT' d).mp hd).1, fun p hp ↦ by
     obtain ⟨d, hd, hdp, t, ht, hdt, m, hm, hp⟩ := hn.2 v hv p hp
@@ -289,14 +291,14 @@ theorem GenericIn.succ (hL : Layers Q δ L) (hδ : δ ∈ M) (ho : ZFSet.IsOrdin
   obtain ⟨n, hnU, hn⟩ := hNU
   have hjU := hMU (trans hδ hj)
   have hDU := hMU (hN.sub D hDN)
-  have hF : FS.{u} ∈ U := FS_mem
+  have hF : natSeqs.{u} ∈ U := natSeqs_mem
   have hw : ZFSet.omega.{u} ∈ U := omega_mem
-  have hfun : funsIn U FS.{u} ZFSet.omega ∈ U := funsIn_mem hF hw
+  have hfun : funsIn U natSeqs.{u} ZFSet.omega ∈ U := funsIn_mem hF hw
   -- the Hechler conditions given by the members of `D`
-  let E := ZFSet.sep (fun z ↦ ∃ s ∈ FS.{u}, ∃ φ ∈ funsIn U FS.{u} ZFSet.omega.{u},
+  let E := ZFSet.sep (fun z ↦ ∃ s ∈ natSeqs.{u}, ∃ φ ∈ funsIn U natSeqs.{u} ZFSet.omega.{u},
     z = ZFSet.pair s φ ∧ ∃ c ∈ k, ∃ τ ∈ U, top c j s τ ∈ D ∧ top c j s τ ∈ n ∧
-      ∀ v ∈ FS.{u}, ∃ m ∈ ZFSet.omega.{u}, m ⊆ apply φ v ∧ ∃ t ∈ k,
-        ZFSet.pair (ZFSet.pair v m) t ∈ τ) (ZFSet.prod FS (funsIn U FS ZFSet.omega))
+      ∀ v ∈ natSeqs.{u}, ∃ m ∈ ZFSet.omega.{u}, m ⊆ apply φ v ∧ ∃ t ∈ k,
+        ZFSet.pair (ZFSet.pair v m) t ∈ τ) (ZFSet.prod natSeqs (funsIn U natSeqs ZFSet.omega))
   have hE : E ∈ U := sep_mem_of_definable (by unfold top; zfdef) (prod_mem hF hfun)
   obtain ⟨s, hsF, φ, hφ, hm, hsh, hdom⟩ := hh.meets E hE fun u hu ψ hψ ↦ by
     obtain ⟨hψU, hψf⟩ := (mem_funsIn hF hw).mp hψ

@@ -106,9 +106,10 @@ theorem mem_of_reduces (hj : j ∈ insert δ δ) (hjN : j ∈ N) (hk : GenericIn
 /-- A name has values below some function of the model at the matching stage. -/
 private theorem exists_bound (hj : j ∈ δ) (hjN : j ∈ N) (hk : GenericIn (L j) N k) {τ : ZFSet.{u}}
     (hτ : τ ∈ N) (hn : TotalName (L j) τ) {U : Set ZFSet.{u}} [TransitiveModel U] (hτU : τ ∈ U)
-    (hkU : k ∈ U) : ∃ φ ∈ funsIn U FS.{u} ZFSet.omega, ∀ v ∈ FS.{u}, ∃ m ∈ ZFSet.omega.{u},
+    (hkU : k ∈ U) : ∃ φ ∈ funsIn U natSeqs.{u} ZFSet.omega,
+      ∀ v ∈ natSeqs.{u}, ∃ m ∈ ZFSet.omega.{u},
       m ⊆ apply φ v ∧ ∃ t ∈ k, ZFSet.pair (ZFSet.pair v m) t ∈ τ := by
-  have hF : FS.{u} ∈ U := FS_mem
+  have hF : natSeqs.{u} ∈ U := natSeqs_mem
   have hw : ZFSet.omega.{u} ∈ U := omega_mem
   obtain ⟨φ, hφ, hφf, hφv⟩ := exists_selector_of_definable hF hw (M := U)
     (P := fun v n ↦ ∃ m ∈ ZFSet.omega.{u}, m ⊆ n ∧ ∃ t ∈ k,
@@ -136,7 +137,7 @@ private theorem realize_top (hG : IsGeneric (B.poset h.last) G) (hF : B.res G γ
   have hγ := (h.maps j hj).2
   have hK := res_generic h.last hi (h.subset hj) hG
   have := ext_model hi hK
-  have hFF := FS_mem (N := B.ext (apply e j) (B.res G (apply e j)))
+  have hFF := natSeqs_mem (V := B.ext (apply e j) (B.res G (apply e j)))
   obtain ⟨hjl, hcP, hsF, hτ, hn⟩ := h.layers.of_top_mem hl hd
   have hW := h.model_subset hi hγ hK ((res_res hi h.start hγ).trans hF)
   have hO := subset_ext hi hK (aleph1In_mem (M := M.carrier))
@@ -156,7 +157,7 @@ private theorem realize_top (hG : IsGeneric (B.poset h.last) G) (hF : B.res G γ
       (fun _ _ _ _ ↦ Iff.rfl) x hx
   have hg' := hg G' hG' hr
   obtain ⟨h1, h2⟩ := codedReal_bound hco hg' hO he' hηG hsF hφ hηe
-  have hst {s : ZFSet.{u}} (hs : s ∈ FS) :
+  have hst {s : ZFSet.{u}} (hs : s ∈ natSeqs) :
       stemsOf B C e α G' j s ↔ s ⊆ codedReal C (B.coord G' (apply e j)) :=
     (stemsOf_iff h.last hG').trans (mem_codedStems_iff hco hg' hO he' hs)
   refine ⟨G', hG', hqG, hr, k', hk', (hk'.top_iff h.layers h.ordinal h.begin).mpr

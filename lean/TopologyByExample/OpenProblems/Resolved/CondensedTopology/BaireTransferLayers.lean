@@ -84,7 +84,7 @@ namespace Hechler
 
 /-- Each decision about the name `τ` contains a decision of a smaller value of `τ'`. -/
 @[expose] def Refines (P : ForcingPoset M) (τ τ' : ZFSet.{u}) : Prop :=
-  ∀ v ∈ FS.{u}, ∀ m ∈ ZFSet.omega.{u}, ∀ t ∈ P.P, ZFSet.pair (ZFSet.pair v m) t ∈ τ →
+  ∀ v ∈ natSeqs.{u}, ∀ m ∈ ZFSet.omega.{u}, ∀ t ∈ P.P, ZFSet.pair (ZFSet.pair v m) t ∈ τ →
     ∃ m' ∈ ZFSet.omega.{u}, m' ⊆ m ∧ ∃ t' ∈ P.P, P.Le t t' ∧
       ZFSet.pair (ZFSet.pair v m') t' ∈ τ'
 
@@ -107,11 +107,11 @@ theorem base_inj {q q' : ZFSet.{u}} (h : base q = base q') : q = q' := (ZFSet.pa
 structure Layers (Q : ForcingPoset M) (δ : ZFSet.{u}) (L : ZFSet.{u} → ForcingPoset M) :
     Prop where
   mem_iff : ∀ i ∈ insert δ δ, ∀ x, x ∈ (L i).P ↔ (∃ q ∈ Q.P, x = base q) ∨
-    ∃ j ∈ i, ∃ c ∈ (L j).P, ∃ s ∈ FS.{u}, ∃ τ ∈ M, TotalName (L j) τ ∧ x = top c j s τ
+    ∃ j ∈ i, ∃ c ∈ (L j).P, ∃ s ∈ natSeqs.{u}, ∃ τ ∈ M, TotalName (L j) τ ∧ x = top c j s τ
   le_iff : ∀ i ∈ insert δ δ, ∀ x y, (L i).Le x y ↔
     (∃ q ∈ Q.P, ∃ q' ∈ Q.P, x = base q ∧ y = base q' ∧ Q.Le q q') ∨
-    ∃ j ∈ i, ∃ c ∈ (L j).P, ∃ s ∈ FS.{u}, ∃ τ ∈ M, TotalName (L j) τ ∧ x = top c j s τ ∧
-      ((L j).Le c y ∨ ∃ c' ∈ (L j).P, ∃ s' ∈ FS.{u}, ∃ τ' ∈ M, TotalName (L j) τ' ∧
+    ∃ j ∈ i, ∃ c ∈ (L j).P, ∃ s ∈ natSeqs.{u}, ∃ τ ∈ M, TotalName (L j) τ ∧ x = top c j s τ ∧
+      ((L j).Le c y ∨ ∃ c' ∈ (L j).P, ∃ s' ∈ natSeqs.{u}, ∃ τ' ∈ M, TotalName (L j) τ' ∧
         y = top c' j s' τ' ∧ (L j).Le c c' ∧ Follows (L j) c s s' τ' ∧ Refines (L j) τ τ')
   one : ∀ i ∈ insert δ δ, (L i).one = base Q.one
   /-- The sequence belongs to the model. -/
@@ -120,19 +120,19 @@ structure Layers (Q : ForcingPoset M) (δ : ZFSet.{u}) (L : ZFSet.{u} → Forcin
 section Raw
 
 private def RefinesOn (A R τ τ' : ZFSet.{u}) : Prop :=
-  ∀ v ∈ FS.{u}, ∀ m ∈ ZFSet.omega.{u}, ∀ t ∈ A, ZFSet.pair (ZFSet.pair v m) t ∈ τ →
+  ∀ v ∈ natSeqs.{u}, ∀ m ∈ ZFSet.omega.{u}, ∀ t ∈ A, ZFSet.pair (ZFSet.pair v m) t ∈ τ →
     ∃ m' ∈ ZFSet.omega.{u}, m' ⊆ m ∧ ∃ t' ∈ A, ZFSet.pair t t' ∈ R ∧
       ZFSet.pair (ZFSet.pair v m') t' ∈ τ'
 
 private def CondAt (M : Set ZFSet.{u}) (Q f i x : ZFSet.{u}) : Prop :=
   (∃ q ∈ Q, x = base q) ∨ ∃ j ∈ i, ∃ A ∈ M, ∃ R ∈ M, ZFSet.pair j (ZFSet.pair A R) ∈ f ∧
-    ∃ c ∈ A, ∃ s ∈ FS.{u}, ∃ τ ∈ M, NameOn A R τ ∧ x = top c j s τ
+    ∃ c ∈ A, ∃ s ∈ natSeqs.{u}, ∃ τ ∈ M, NameOn A R τ ∧ x = top c j s τ
 
 private def LeAt (M : Set ZFSet.{u}) (Q l f i x y : ZFSet.{u}) : Prop :=
   (∃ q ∈ Q, ∃ q' ∈ Q, x = base q ∧ y = base q' ∧ ZFSet.pair q q' ∈ l) ∨
     ∃ j ∈ i, ∃ A ∈ M, ∃ R ∈ M, ZFSet.pair j (ZFSet.pair A R) ∈ f ∧
-      ∃ c ∈ A, ∃ s ∈ FS.{u}, ∃ τ ∈ M, NameOn A R τ ∧ x = top c j s τ ∧
-        (ZFSet.pair c y ∈ R ∨ ∃ c' ∈ A, ∃ s' ∈ FS.{u}, ∃ τ' ∈ M, NameOn A R τ' ∧
+      ∃ c ∈ A, ∃ s ∈ natSeqs.{u}, ∃ τ ∈ M, NameOn A R τ ∧ x = top c j s τ ∧
+        (ZFSet.pair c y ∈ R ∨ ∃ c' ∈ A, ∃ s' ∈ natSeqs.{u}, ∃ τ' ∈ M, NameOn A R τ' ∧
           y = top c' j s' τ' ∧ ZFSet.pair c c' ∈ R ∧ FollowsOn A R c s s' τ' ∧
             RefinesOn A R τ τ')
 
@@ -141,21 +141,21 @@ private def StepAt (M : Set ZFSet.{u}) (Q l i f y : ZFSet.{u}) : Prop :=
     ∀ z ∈ M, z ∈ R ↔ ∃ x ∈ A, ∃ y ∈ A, z = ZFSet.pair x y ∧ LeAt M Q l f i x y
 
 private theorem def_condAt {Q : ZFSet.{u}} (hQ : Q ∈ M) : Definable3 M (CondAt M Q) := by
-  have hF : FS.{u} ∈ M := FS_mem
+  have hF : natSeqs.{u} ∈ M := natSeqs_mem
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   unfold CondAt NameOn base top
   zfdef
 
 private theorem def_stepAt {Q l : ZFSet.{u}} (hQ : Q ∈ M) (hl : l ∈ M) :
     Definable3 M (StepAt M Q l) := by
-  have hF : FS.{u} ∈ M := FS_mem
+  have hF : natSeqs.{u} ∈ M := natSeqs_mem
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   unfold StepAt LeAt NameOn FollowsOn RefinesOn base top snoc
   zfdef [def_condAt hQ]
 
 private theorem exists_step {Q l i f : ZFSet.{u}} (hQ : Q ∈ M) (hl : l ∈ M) (hi : i ∈ M)
     (hf : f ∈ M) : ∃ y ∈ M, StepAt M Q l i f y ∧ ∀ y' ∈ M, StepAt M Q l i f y' → y' = y := by
-  have hF : FS.{u} ∈ M := FS_mem
+  have hF : natSeqs.{u} ∈ M := natSeqs_mem
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   let U := ZFSet.sUnion (ZFSet.sUnion (ZFSet.sUnion (ZFSet.sUnion (ZFSet.sUnion f))))
   have hU : U ∈ M := by
@@ -169,10 +169,10 @@ private theorem exists_step {Q l i f : ZFSet.{u}} (hQ : Q ∈ M) (hl : l ∈ M) 
     refine ZFSet.mem_sUnion.mpr ⟨A, ZFSet.mem_sUnion.mpr ⟨{A}, ZFSet.mem_sUnion.mpr
       ⟨_, h1, ?_⟩, ZFSet.mem_singleton.mpr rfl⟩, hc⟩
     unfold ZFSet.pair; simp
-  let N := powersetIn M (ZFSet.prod (ZFSet.prod FS ZFSet.omega) U)
+  let N := powersetIn M (ZFSet.prod (ZFSet.prod natSeqs ZFSet.omega) U)
   have hUw := prod_mem (prod_mem hF hw) hU
   have hN : N ∈ M := powersetIn_mem hUw
-  let B := ZFSet.prod Q {∅} ∪ ZFSet.prod U (ZFSet.prod i (ZFSet.prod FS N))
+  let B := ZFSet.prod Q {∅} ∪ ZFSet.prod U (ZFSet.prod i (ZFSet.prod natSeqs N))
   have hB : B ∈ M := union_mem (prod_mem hQ (singleton_mem (empty_mem M)))
     (prod_mem hU (prod_mem hi (prod_mem hF hN)))
   let A := ZFSet.sep (CondAt M Q f i) B
@@ -208,14 +208,14 @@ private theorem exists_step {Q l i f : ZFSet.{u}} (hQ : Q ∈ M) (hl : l ∈ M) 
 
 private def IsCond (M : Set ZFSet.{u}) (Q : ZFSet.{u}) (A R : ZFSet.{u} → ZFSet.{u})
     (i x : ZFSet.{u}) : Prop :=
-  (∃ q ∈ Q, x = base q) ∨ ∃ j ∈ i, ∃ c ∈ A j, ∃ s ∈ FS.{u}, ∃ τ ∈ M,
+  (∃ q ∈ Q, x = base q) ∨ ∃ j ∈ i, ∃ c ∈ A j, ∃ s ∈ natSeqs.{u}, ∃ τ ∈ M,
     NameOn (A j) (R j) τ ∧ x = top c j s τ
 
 private def IsLe (M : Set ZFSet.{u}) (Q l : ZFSet.{u}) (A R : ZFSet.{u} → ZFSet.{u})
     (i x y : ZFSet.{u}) : Prop :=
   (∃ q ∈ Q, ∃ q' ∈ Q, x = base q ∧ y = base q' ∧ ZFSet.pair q q' ∈ l) ∨
-    ∃ j ∈ i, ∃ c ∈ A j, ∃ s ∈ FS.{u}, ∃ τ ∈ M, NameOn (A j) (R j) τ ∧ x = top c j s τ ∧
-      (ZFSet.pair c y ∈ R j ∨ ∃ c' ∈ A j, ∃ s' ∈ FS.{u}, ∃ τ' ∈ M, NameOn (A j) (R j) τ' ∧
+    ∃ j ∈ i, ∃ c ∈ A j, ∃ s ∈ natSeqs.{u}, ∃ τ ∈ M, NameOn (A j) (R j) τ ∧ x = top c j s τ ∧
+      (ZFSet.pair c y ∈ R j ∨ ∃ c' ∈ A j, ∃ s' ∈ natSeqs.{u}, ∃ τ' ∈ M, NameOn (A j) (R j) τ' ∧
         y = top c' j s' τ' ∧ ZFSet.pair c c' ∈ R j ∧ FollowsOn (A j) (R j) c s s' τ' ∧
           RefinesOn (A j) (R j) τ τ')
 
@@ -251,7 +251,7 @@ private theorem exists_raw (Q : ForcingPoset M) {D : ZFSet.{u}} (hD : D ∈ M)
     rcases hx with ⟨q, hq, rfl⟩ | ⟨j, hj, a, ha, b, -, -, c, hc, s, hs, τ, hτ, -, rfl⟩
     · exact pair_mem (trans Q.P_mem hq) (empty_mem M)
     · exact pair_mem (trans ha hc) (pair_mem (trans (trans hD hi) hj)
-        (pair_mem (trans FS_mem hs) hτ))
+        (pair_mem (trans natSeqs_mem hs) hτ))
   · have h (x y : ZFSet.{u}) :
         LeAt M Q.P Q.le (restrict F i) i x y ↔ IsLe M Q.P Q.le A R i x y := by
       refine or_congr Iff.rfl (exists_congr fun j ↦ and_congr_right fun hj ↦ ?_)
@@ -269,7 +269,7 @@ private theorem exists_raw (Q : ForcingPoset M) {D : ZFSet.{u}} (hD : D ∈ M)
 /-- The new values of a composite extension follow the weakest name. -/
 private theorem followsOn_trans {A R c c' s s' s'' τ' τ'' : ZFSet.{u}}
     (ht : ∀ x y z, ZFSet.pair x y ∈ R → ZFSet.pair y z ∈ R → ZFSet.pair x z ∈ R)
-    (hs : s ∈ FS) (hs' : s' ∈ FS) (hc : ZFSet.pair c c' ∈ R) (h : FollowsOn A R c s s' τ')
+    (hs : s ∈ natSeqs) (hs' : s' ∈ natSeqs) (hc : ZFSet.pair c c' ∈ R) (h : FollowsOn A R c s s' τ')
     (h' : FollowsOn A R c' s' s'' τ'') (hr : RefinesOn A R τ' τ'') :
     FollowsOn A R c s s'' τ'' := by
   refine ⟨h'.1.trans h.1, fun v hv k hk hsv hvs ↦ ?_⟩

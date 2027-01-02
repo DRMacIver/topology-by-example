@@ -30,13 +30,14 @@ open TransitiveModel
 variable {U : Set ZFSet.{u}} [TransitiveModel U] {O C R e g h ξ s t r φ ψ χ : ZFSet.{u}}
 
 /-- Two conditions which are respected by a real have a common extension. -/
-theorem exists_common_of_respects (hh : ZFSet.IsFunc ZFSet.omega ZFSet.omega h) (hs : s ∈ FS)
-    (ht : t ∈ FS) (hφ : φ ∈ funsIn U FS ZFSet.omega) (hψ : ψ ∈ funsIn U FS ZFSet.omega)
-    (h1 : s ⊆ h) (h1' : ∀ v ∈ FS.{u}, ∀ a ∈ ZFSet.omega.{u}, s ⊆ v → snoc v a ⊆ h →
-      apply φ v ⊆ a) (h2 : t ⊆ h) (h2' : ∀ v ∈ FS.{u}, ∀ a ∈ ZFSet.omega.{u}, t ⊆ v →
+theorem exists_common_of_respects (hh : ZFSet.IsFunc ZFSet.omega ZFSet.omega h) (hs : s ∈ natSeqs)
+    (ht : t ∈ natSeqs) (hφ : φ ∈ funsIn U natSeqs ZFSet.omega)
+    (hψ : ψ ∈ funsIn U natSeqs ZFSet.omega)
+    (h1 : s ⊆ h) (h1' : ∀ v ∈ natSeqs.{u}, ∀ a ∈ ZFSet.omega.{u}, s ⊆ v → snoc v a ⊆ h →
+      apply φ v ⊆ a) (h2 : t ⊆ h) (h2' : ∀ v ∈ natSeqs.{u}, ∀ a ∈ ZFSet.omega.{u}, t ⊆ v →
         snoc v a ⊆ h → apply ψ v ⊆ a) :
-    ∃ r ∈ FS.{u}, ∃ χ ∈ funsIn U FS ZFSet.omega, HLe r χ s φ ∧ HLe r χ t ψ := by
-  have hF : FS.{u} ∈ U := FS_mem
+    ∃ r ∈ natSeqs.{u}, ∃ χ ∈ funsIn U natSeqs ZFSet.omega, HLe r χ s φ ∧ HLe r χ t ψ := by
+  have hF : natSeqs.{u} ∈ U := natSeqs_mem
   have hw : ZFSet.omega.{u} ∈ U := omega_mem
   have hφf := ((mem_funsIn hF hw).mp hφ).2
   have hψf := ((mem_funsIn hF hw).mp hψ).2
@@ -59,22 +60,22 @@ theorem exists_common_of_respects (hh : ZFSet.IsFunc ZFSet.omega ZFSet.omega h) 
 
 /-- A condition respected by the generic real has its label in the generic filter. -/
 theorem mem_of_respects (hc : IsCodedCopy U O C R e) (hg : IsGenericSet U O R g) (ho : O ∈ U)
-    (he : e ∈ U) (hξ : ξ ∈ O) (hs : s ∈ FS) (hφ : φ ∈ funsIn U FS ZFSet.omega)
+    (he : e ∈ U) (hξ : ξ ∈ O) (hs : s ∈ natSeqs) (hφ : φ ∈ funsIn U natSeqs ZFSet.omega)
     (hξe : ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) (h1 : s ⊆ codedReal C g)
-    (h2 : ∀ v ∈ FS.{u}, ∀ a ∈ ZFSet.omega.{u}, s ⊆ v → snoc v a ⊆ codedReal C g →
+    (h2 : ∀ v ∈ natSeqs.{u}, ∀ a ∈ ZFSet.omega.{u}, s ⊆ v → snoc v a ⊆ codedReal C g →
       apply φ v ⊆ a) : ξ ∈ g := by
-  have hF : FS.{u} ∈ U := FS_mem
+  have hF : natSeqs.{u} ∈ U := natSeqs_mem
   have hw : ZFSet.omega.{u} ∈ U := omega_mem
-  have hf : funsIn U FS.{u} ZFSet.omega ∈ U := funsIn_mem hF hw
+  have hf : funsIn U natSeqs.{u} ZFSet.omega ∈ U := funsIn_mem hF hw
   have hsU := trans hF hs
   have hφU := trans hf hφ
-  let D := ZFSet.sep (fun η ↦ ∃ r ∈ FS.{u}, ∃ χ ∈ funsIn U FS.{u} ZFSet.omega.{u},
-    ZFSet.pair η (ZFSet.pair r χ) ∈ e ∧ (HLe r χ s φ ∨ ∀ r' ∈ FS.{u},
-      ∀ χ' ∈ funsIn U FS.{u} ZFSet.omega.{u}, HLe r' χ' r χ → ¬ HLe r' χ' s φ)) O
+  let D := ZFSet.sep (fun η ↦ ∃ r ∈ natSeqs.{u}, ∃ χ ∈ funsIn U natSeqs.{u} ZFSet.omega.{u},
+    ZFSet.pair η (ZFSet.pair r χ) ∈ e ∧ (HLe r χ s φ ∨ ∀ r' ∈ natSeqs.{u},
+      ∀ χ' ∈ funsIn U natSeqs.{u} ZFSet.omega.{u}, HLe r' χ' r χ → ¬ HLe r' χ' s φ)) O
   have hD : D ∈ U := sep_mem_of_definable (by unfold HLe snoc; zfdef) ho
   obtain ⟨η, hη, hηD⟩ := hg.meets D hD fun ζ hζ ↦ by
     obtain ⟨t, ht, ψ, hψ, hζe⟩ := hc.total ζ hζ
-    by_cases hex : ∃ r' ∈ FS.{u}, ∃ χ' ∈ funsIn U FS.{u} ZFSet.omega.{u}, HLe r' χ' t ψ ∧
+    by_cases hex : ∃ r' ∈ natSeqs.{u}, ∃ χ' ∈ funsIn U natSeqs.{u} ZFSet.omega.{u}, HLe r' χ' t ψ ∧
         HLe r' χ' s φ
     · obtain ⟨r, hr, χ, hχ, h3, h4⟩ := hex
       obtain ⟨η, hη, hηe⟩ := hc.surj r hr χ hχ
@@ -100,22 +101,22 @@ theorem mem_of_respects (hc : IsCodedCopy U O C R e) (hg : IsGenericSet U O R g)
 the relation `E`. -/
 @[expose] def Respects (O C : ZFSet.{u}) (E : ZFSet.{u} → ZFSet.{u} → Prop)
     (St : ZFSet.{u} → Prop) (ξ : ZFSet.{u}) : Prop :=
-  ∃ s ∈ FS.{u}, Below O C E ξ s ∅ ∅ ∧ (∀ t ∈ FS.{u}, Below O C E ξ t ∅ ∅ → t ⊆ s) ∧ St s ∧
-    ∀ v ∈ FS.{u}, ∀ a ∈ ZFSet.omega.{u}, s ⊆ v → St (snoc v a) → ∀ m ∈ ZFSet.omega.{u},
+  ∃ s ∈ natSeqs.{u}, Below O C E ξ s ∅ ∅ ∧ (∀ t ∈ natSeqs.{u}, Below O C E ξ t ∅ ∅ → t ⊆ s) ∧ St s ∧
+    ∀ v ∈ natSeqs.{u}, ∀ a ∈ ZFSet.omega.{u}, s ⊆ v → St (snoc v a) → ∀ m ∈ ZFSet.omega.{u},
       Below O C E ξ s v m → m ⊆ a
 
 /-- The generic filter consists of the labels that are respected by the stems. -/
 theorem mem_iff_respects (hc : IsCodedCopy U O C R e) (hg : IsGenericSet U O R g) (ho : O ∈ U)
     (he : e ∈ U) (hξ : ξ ∈ O) {E : ZFSet.{u} → ZFSet.{u} → Prop}
     (hE : ∀ n ∈ O, E ξ n ↔ ZFSet.pair ξ n ∈ R) {St : ZFSet.{u} → Prop}
-    (hSt : ∀ s ∈ FS.{u}, St s ↔ s ∈ codedStems C g) : Respects O C E St ξ ↔ ξ ∈ g := by
-  have hF : FS.{u} ∈ U := FS_mem
-  have h0 : (∅ : ZFSet.{u}) ∈ FS.{u} := empty_mem_finSeqs_omega
+    (hSt : ∀ s ∈ natSeqs.{u}, St s ↔ s ∈ codedStems C g) : Respects O C E St ξ ↔ ξ ∈ g := by
+  have hF : natSeqs.{u} ∈ U := natSeqs_mem
+  have h0 : (∅ : ZFSet.{u}) ∈ natSeqs.{u} := empty_mem_finSeqs_omega
   obtain ⟨s, hs, φ, hφ, hξe⟩ := hc.total ξ hξ
   have hφf := ((mem_funsIn hF omega_mem).mp hφ).2
-  have hSt' {s} (hs : s ∈ FS) : St s ↔ s ⊆ codedReal C g :=
+  have hSt' {s} (hs : s ∈ natSeqs) : St s ↔ s ⊆ codedReal C g :=
     (hSt s hs).trans (mem_codedStems_iff hc hg ho he hs)
-  have hstem {t} (ht : t ∈ FS) : Below O C E ξ t ∅ ∅ ↔ t ⊆ s := by
+  have hstem {t} (ht : t ∈ natSeqs) : Below O C E ξ t ∅ ∅ ↔ t ⊆ s := by
     constructor
     · rintro ⟨n, hn, hnC, h⟩
       exact (hc.stem hξ hs hφ hξe ht hn hnC).mp ((hE n hn).mp h)
@@ -123,7 +124,8 @@ theorem mem_iff_respects (hc : IsCodedCopy U O C R e) (hg : IsGenericSet U O R g
       obtain ⟨n, hn, hnC⟩ := hc.total_code _ (ZFSet.pair_mem_prod.mpr
         ⟨ZFSet.pair_mem_prod.mpr ⟨ht, h0⟩, ZFSet.omega_zero⟩)
       exact ⟨n, hn, hnC, (hE n hn).mpr ((hc.stem hξ hs hφ hξe ht hn hnC).mpr h)⟩
-  have hval {v m} (hv : v ∈ FS) (hm : m ∈ ZFSet.omega) : Below O C E ξ s v m ↔ m ⊆ apply φ v := by
+  have hval {v m} (hv : v ∈ natSeqs) (hm : m ∈ ZFSet.omega) :
+      Below O C E ξ s v m ↔ m ⊆ apply φ v := by
     constructor
     · rintro ⟨n, hn, hnC, h⟩
       exact (hc.value hξ hs hφ hξe hv hm hn hnC).mp ((hE n hn).mp h)

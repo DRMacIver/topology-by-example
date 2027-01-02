@@ -51,8 +51,8 @@ theorem HechlerStages.project_succ (hb : HechlerStages B) (hc : HechlerStages C)
         IsCopy (M.extend _ hK).carrier (B.rel hα K) (aleph1In M.carrier) e ∧
         IsCopy (N.extend _ (res_generic (C.index_succ hβ) (C.index_lt hβ)
           (subset_insert_self β) hG)).carrier (C.rel hβ (C.res G β)) (aleph1In N.carrier) e' ∧
-        ∀ ξ ∈ aleph1In M.carrier, ∀ ξ' ∈ aleph1In N.carrier, ∀ s ∈ FS,
-          ∀ φ ∈ funsIn (M.extend _ hK).carrier FS ZFSet.omega,
+        ∀ ξ ∈ aleph1In M.carrier, ∀ ξ' ∈ aleph1In N.carrier, ∀ s ∈ natSeqs,
+          ∀ φ ∈ funsIn (M.extend _ hK).carrier natSeqs ZFSet.omega,
             ZFSet.pair ξ (ZFSet.pair s φ) ∈ e → ZFSet.pair ξ' (ZFSet.pair s φ) ∈ e' →
             (ξ ∈ B.coord H α ↔ ξ' ∈ C.coord G β) := by
   have hL := res_generic (C.index_succ hβ) (C.index_lt hβ) (subset_insert_self β) hG

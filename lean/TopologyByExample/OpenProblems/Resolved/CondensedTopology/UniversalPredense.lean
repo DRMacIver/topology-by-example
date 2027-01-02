@@ -35,8 +35,8 @@ open TransitiveModel
 variable {W V : Set ZFSet.{u}} [TransitiveModel W] [TransitiveModel V]
   {t s ψ φ H : ZFSet.{u}}
 
-private theorem mem_of_extends (ht : t ∈ FS) (hs : s ∈ FS) (h : HLe s φ t ψ)
-    (hH : ∀ r ∈ FS, ∀ k ∈ ZFSet.omega, apply ψ r ⊆ k → snoc r k ∈ H → r ∈ H)
+private theorem mem_of_extends (ht : t ∈ natSeqs) (hs : s ∈ natSeqs) (h : HLe s φ t ψ)
+    (hH : ∀ r ∈ natSeqs, ∀ k ∈ ZFSet.omega, apply ψ r ⊆ k → snoc r k ∈ H → r ∈ H)
     (hm : s ∈ H) : t ∈ H := by
   induction hs using finSeqs_induction with
   | h0 =>
@@ -52,15 +52,15 @@ private theorem mem_of_extends (ht : t ∈ FS) (hs : s ∈ FS) (h : HLe s φ t �
 /-- If the stems in S are reachable from every condition in the model,
 they are reachable from conditions with arbitrary external bound functions. -/
 theorem dense_stems_absolute {S : ZFSet.{u}} (hS : S ∈ W)
-    (hd : ∀ t ∈ FS, ∀ ψ ∈ funsIn W FS ZFSet.omega,
-      ∃ s ∈ FS, s ∈ S ∧ HLe s ψ t ψ)
-    (ht : t ∈ FS) (hφ : ZFSet.IsFunc FS ZFSet.omega φ) :
-    ∃ s ∈ FS, s ∈ S ∧ HLe s φ t φ := by
+    (hd : ∀ t ∈ natSeqs, ∀ ψ ∈ funsIn W natSeqs ZFSet.omega,
+      ∃ s ∈ natSeqs, s ∈ S ∧ HLe s ψ t ψ)
+    (ht : t ∈ natSeqs) (hφ : ZFSet.IsFunc natSeqs ZFSet.omega φ) :
+    ∃ s ∈ natSeqs, s ∈ S ∧ HLe s φ t φ := by
   let R (C u : ZFSet.{u}) := u ∈ S ∨
     ∀ n ∈ ZFSet.omega, ∃ k ∈ ZFSet.omega, n ⊆ k ∧ snoc u k ∈ C
   have hR : Definable2 W R := by unfold R snoc; zfdef
-  obtain ⟨H, hH⟩ := inductiveClosure FS_mem hR
-  have hB : ∀ u ∈ FS, ∃ n ∈ ZFSet.omega,
+  obtain ⟨H, hH⟩ := inductiveClosure natSeqs_mem hR
+  have hB : ∀ u ∈ natSeqs, ∃ n ∈ ZFSet.omega,
       ∀ k ∈ ZFSet.omega, n ⊆ k → snoc u k ∈ H → u ∈ H := by
     intro u hu
     by_contra! hn
@@ -70,12 +70,12 @@ theorem dense_stems_absolute {S : ZFSet.{u}} (hS : S ∈ W)
     obtain ⟨-, -, -, -, h⟩ := hn _ ZFSet.omega_zero
     exact h hmem
   have hm := hH.mem
-  obtain ⟨ψ, hψ, hf, h⟩ := exists_selector_of_definable (M := W) FS_mem omega_mem
+  obtain ⟨ψ, hψ, hf, h⟩ := exists_selector_of_definable (M := W) natSeqs_mem omega_mem
     (P := fun u n ↦ ∀ k ∈ ZFSet.omega, n ⊆ k → snoc u k ∈ H → u ∈ H)
     (by unfold snoc; zfdef) hB
-  obtain ⟨s, hs, hS', he⟩ := hd t ht ψ ((mem_funsIn FS_mem omega_mem).mpr ⟨hψ, hf⟩)
+  obtain ⟨s, hs, hS', he⟩ := hd t ht ψ ((mem_funsIn natSeqs_mem omega_mem).mpr ⟨hψ, hf⟩)
   have htH := mem_of_extends ht hs he h (hH.step H hm (fun _ h ↦ h) s hs (.inl hS'))
-  refine hH.ind (fun u ↦ ∃ s ∈ FS, s ∈ S ∧ HLe s φ u φ) ?_ t htH
+  refine hH.ind (fun u ↦ ∃ s ∈ natSeqs, s ∈ S ∧ HLe s φ u φ) ?_ t htH
   intro C _ _ ih u hu hr
   rcases hr with h | h
   · exact ⟨u, hu, h, .refl⟩
@@ -85,10 +85,10 @@ theorem dense_stems_absolute {S : ZFSet.{u}} (hS : S ∈ W)
 
 variable {O R e O' R' e' D : ZFSet.{u}}
 
-private theorem bound_up (hWV : W ⊆ V) (hφ : φ ∈ funsIn W FS ZFSet.omega) :
-    φ ∈ funsIn V FS ZFSet.omega :=
-  let ⟨hm, hf⟩ := (mem_funsIn FS_mem omega_mem).mp hφ
-  (mem_funsIn FS_mem omega_mem).mpr ⟨hWV hm, hf⟩
+private theorem bound_up (hWV : W ⊆ V) (hφ : φ ∈ funsIn W natSeqs ZFSet.omega) :
+    φ ∈ funsIn V natSeqs ZFSet.omega :=
+  let ⟨hm, hf⟩ := (mem_funsIn natSeqs_mem omega_mem).mp hφ
+  (mem_funsIn natSeqs_mem omega_mem).mpr ⟨hWV hm, hf⟩
 
 /-- Predensity persists when Hechler forcing is recomputed in a larger
 transitive model. The two copies may have different underlying sets. -/
@@ -97,14 +97,14 @@ theorem IsCopy.predense_up (h : IsCopy W R O e) (h' : IsCopy V R' O' e')
     (hD : D ∈ W) (hd : ∀ ξ ∈ O, ∃ η ∈ D, ZFSet.pair η ξ ∈ R)
     (ξ' : ZFSet.{u}) (hξ' : ξ' ∈ O') :
     ∃ ζ' ∈ O', ZFSet.pair ζ' ξ' ∈ R' ∧ ∃ η ∈ D, η ∈ O ∧
-      ∃ s ∈ FS, ∃ φ ∈ funsIn W FS ZFSet.omega, ZFSet.pair η (ZFSet.pair s φ) ∈ e ∧
+      ∃ s ∈ natSeqs, ∃ φ ∈ funsIn W natSeqs ZFSet.omega, ZFSet.pair η (ZFSet.pair s φ) ∈ e ∧
         ∃ η' ∈ O', ZFSet.pair η' (ZFSet.pair s φ) ∈ e' ∧ ZFSet.pair ζ' η' ∈ R' := by
-  have hf := funsIn_mem (M := W) FS_mem omega_mem
-  let S := ZFSet.sep (fun s ↦ ∃ η ∈ D, η ∈ O ∧ ∃ φ ∈ funsIn W FS ZFSet.omega,
-    ZFSet.pair η (ZFSet.pair s φ) ∈ e) FS
-  have hS : S ∈ W := sep_mem_of_definable (by zfdef) FS_mem
-  have hreach : ∀ t ∈ FS, ∀ ψ ∈ funsIn W FS ZFSet.omega,
-      ∃ s ∈ FS, s ∈ S ∧ HLe s ψ t ψ := by
+  have hf := funsIn_mem (M := W) natSeqs_mem omega_mem
+  let S := ZFSet.sep (fun s ↦ ∃ η ∈ D, η ∈ O ∧ ∃ φ ∈ funsIn W natSeqs ZFSet.omega,
+    ZFSet.pair η (ZFSet.pair s φ) ∈ e) natSeqs
+  have hS : S ∈ W := sep_mem_of_definable (by zfdef) natSeqs_mem
+  have hreach : ∀ t ∈ natSeqs, ∀ ψ ∈ funsIn W natSeqs ZFSet.omega,
+      ∃ s ∈ natSeqs, s ∈ S ∧ HLe s ψ t ψ := by
     intro t ht ψ hψ
     obtain ⟨ξ, hξ, hc⟩ := h.surj t ht ψ hψ
     obtain ⟨η, hη, hle⟩ := hd ξ hξ
@@ -114,7 +114,7 @@ theorem IsCopy.predense_up (h : IsCopy W R O e) (h' : IsCopy V R' O' e')
       hh.1, fun _ _ _ hx ↦ hx, hh.2.2⟩
   obtain ⟨t, ht, ψ, hψ, hc⟩ := h'.total ξ' hξ'
   obtain ⟨s, hs, hmem, hh⟩ := dense_stems_absolute hS hreach ht
-    ((mem_funsIn FS_mem omega_mem).mp hψ).2
+    ((mem_funsIn natSeqs_mem omega_mem).mp hψ).2
   obtain ⟨-, η, hη, hηO, φ, hφ, hηe⟩ := ZFSet.mem_sep.mp hmem
   have hφ' := bound_up hWV hφ
   obtain ⟨η', hη', hηe'⟩ := h'.surj s hs φ hφ'
@@ -130,7 +130,7 @@ theorem IsCopy.predense_up (h : IsCopy W R O e) (h' : IsCopy V R' O' e')
 copies of the forcing. -/
 @[expose] noncomputable def earlierFilter (W : Set ZFSet.{u}) [TransitiveModel W]
     (O e e' g : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun ξ ↦ ∃ s ∈ FS, ∃ φ ∈ funsIn W FS ZFSet.omega,
+  ZFSet.sep (fun ξ ↦ ∃ s ∈ natSeqs, ∃ φ ∈ funsIn W natSeqs ZFSet.omega,
     ZFSet.pair ξ (ZFSet.pair s φ) ∈ e ∧ ∃ ξ' ∈ g, ZFSet.pair ξ' (ZFSet.pair s φ) ∈ e') O
 
 variable {g ξ ξ' : ZFSet.{u}}
@@ -139,15 +139,15 @@ theorem earlierFilter_mem {N : Set ZFSet.{u}} [TransitiveModel N]
     (hWN : W ⊆ N) (ho : O ∈ W) (he : e ∈ W) (he' : e' ∈ N) (hg : g ∈ N) :
     earlierFilter W O e e' g ∈ N := by
   have heN := hWN he
-  have hf := hWN (funsIn_mem FS_mem omega_mem)
-  have hs := FS_mem (N := N)
+  have hf := hWN (funsIn_mem natSeqs_mem omega_mem)
+  have hs := natSeqs_mem (V := N)
   exact sep_mem_of_definable (by zfdef) (hWN ho)
 
 /-- Membership in the restricted filter agrees with membership in the
 original filter for any two codes naming the same old condition. -/
 theorem IsCopy.mem_earlierFilter (h : IsCopy W R O e) (h' : IsCopy V R' O' e')
     (hWV : W ⊆ V) (hg : IsGenericSet V O' R' g) (hξ : ξ ∈ O) (hξ' : ξ' ∈ O')
-    (hs : s ∈ FS) (hφ : φ ∈ funsIn W FS ZFSet.omega)
+    (hs : s ∈ natSeqs) (hφ : φ ∈ funsIn W natSeqs ZFSet.omega)
     (hc : ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) (hc' : ZFSet.pair ξ' (ZFSet.pair s φ) ∈ e') :
     ξ ∈ earlierFilter W O e e' g ↔ ξ' ∈ g := by
   constructor
@@ -158,14 +158,14 @@ theorem IsCopy.mem_earlierFilter (h : IsCopy W R O e) (h' : IsCopy V R' O' e')
         ((h.le_iff ξ hξ ξ hξ t ht s hs ψ hψ φ hφ hd hc).mp (h.refl hξ)))
   exact fun h' ↦ ZFSet.mem_sep.mpr ⟨hξ, s, hs, φ, hφ, hc, ξ', h', hc'⟩
 
-private theorem exists_max_bound (hφ : φ ∈ funsIn W FS ZFSet.omega)
-    (hψ : ψ ∈ funsIn W FS ZFSet.omega) :
-    ∃ χ ∈ funsIn W FS ZFSet.omega, ∀ u ∈ FS,
+private theorem exists_max_bound (hφ : φ ∈ funsIn W natSeqs ZFSet.omega)
+    (hψ : ψ ∈ funsIn W natSeqs ZFSet.omega) :
+    ∃ χ ∈ funsIn W natSeqs ZFSet.omega, ∀ u ∈ natSeqs,
       apply φ u ⊆ apply χ u ∧ apply ψ u ⊆ apply χ u ∧
         (apply χ u = apply φ u ∨ apply χ u = apply ψ u) := by
-  obtain ⟨hφM, hφf⟩ := (mem_funsIn FS_mem omega_mem).mp hφ
-  obtain ⟨hψM, hψf⟩ := (mem_funsIn FS_mem omega_mem).mp hψ
-  obtain ⟨χ, hχ, hf, hv⟩ := exists_selector_of_definable (M := W) FS_mem omega_mem
+  obtain ⟨hφM, hφf⟩ := (mem_funsIn natSeqs_mem omega_mem).mp hφ
+  obtain ⟨hψM, hψf⟩ := (mem_funsIn natSeqs_mem omega_mem).mp hψ
+  obtain ⟨χ, hχ, hf, hv⟩ := exists_selector_of_definable (M := W) natSeqs_mem omega_mem
     (P := fun u n ↦ apply φ u ⊆ n ∧ apply ψ u ⊆ n ∧ (n = apply φ u ∨ n = apply ψ u))
     (by zfdef) fun u hu ↦ by
       have h1 := apply_mem_codomain hφf hu
@@ -173,7 +173,7 @@ private theorem exists_max_bound (hφ : φ ∈ funsIn W FS ZFSet.omega)
       rcases (isOrdinal_omega.mem h1).subset_total (isOrdinal_omega.mem h2) with h | h
       · exact ⟨_, h2, h, fun _ h ↦ h, .inr rfl⟩
       exact ⟨_, h1, fun _ h ↦ h, h, .inl rfl⟩
-  exact ⟨χ, (mem_funsIn FS_mem omega_mem).mpr ⟨hχ, hf⟩, hv⟩
+  exact ⟨χ, (mem_funsIn natSeqs_mem omega_mem).mpr ⟨hχ, hf⟩, hv⟩
 
 /-- A Hechler-generic filter restricts to a generic filter for the Hechler
 forcing of any smaller transitive model. Neither the ordinals coding the
@@ -183,9 +183,10 @@ theorem IsCopy.generic_earlierFilter (h : IsCopy W R O e) (h' : IsCopy V R' O' e
     (he : e ∈ W) (ho' : O' ∈ V) (hr' : R' ∈ V) (he' : e' ∈ V)
     (hg : IsGenericSet V O' R' g) :
     IsGenericSet W O R (earlierFilter W O e e' g) := by
-  have lift (ξ) (hξ : ξ ∈ O) (s) (hs : s ∈ FS) (φ) (hφ : φ ∈ funsIn W FS ZFSet.omega)
+  have lift (ξ) (hξ : ξ ∈ O) (s) (hs : s ∈ natSeqs) (φ) (hφ : φ ∈ funsIn W natSeqs ZFSet.omega)
       (hc : ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) (ξ') (hξ' : ξ' ∈ g)
-      (hle : ∀ t ∈ FS, ∀ ψ ∈ funsIn V FS ZFSet.omega, ZFSet.pair ξ' (ZFSet.pair t ψ) ∈ e' →
+      (hle : ∀ t ∈ natSeqs, ∀ ψ ∈ funsIn V natSeqs ZFSet.omega,
+        ZFSet.pair ξ' (ZFSet.pair t ψ) ∈ e' →
         HLe t ψ s φ) : ξ ∈ earlierFilter W O e e' g := by
     have hφ' := bound_up hWV hφ
     obtain ⟨η', hη', hηe'⟩ := h'.surj s hs φ hφ'
@@ -232,10 +233,10 @@ theorem IsCopy.generic_earlierFilter (h : IsCopy W R O e) (h' : IsCopy V R' O' e
     have hDV := hWV hD
     have heV := hWV he
     have hoV := hWV ho
-    have hf := hWV (funsIn_mem FS_mem omega_mem)
-    have hs := FS_mem (N := V)
+    have hf := hWV (funsIn_mem natSeqs_mem omega_mem)
+    have hs := natSeqs_mem (V := V)
     have hX : ZFSet.sep (fun ζ' ↦ ∃ η ∈ D, η ∈ O ∧
-        ∃ s ∈ FS, ∃ φ ∈ funsIn W FS ZFSet.omega, ZFSet.pair η (ZFSet.pair s φ) ∈ e ∧
+        ∃ s ∈ natSeqs, ∃ φ ∈ funsIn W natSeqs ZFSet.omega, ZFSet.pair η (ZFSet.pair s φ) ∈ e ∧
           ∃ η' ∈ O', ZFSet.pair η' (ZFSet.pair s φ) ∈ e' ∧ ZFSet.pair ζ' η' ∈ R') O' ∈ V :=
       sep_mem_of_definable (by zfdef) ho'
     obtain ⟨ζ', hζ', hx⟩ := hg.meets _ hX fun ξ' hξ' ↦ by

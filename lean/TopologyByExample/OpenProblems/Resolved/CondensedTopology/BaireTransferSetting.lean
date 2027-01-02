@@ -39,12 +39,12 @@ open TransitiveModel TreePoset Book
 /-- The stems at the stage `j` read from a set `g` of conditions of an iteration of coded copies of
 Hechler forcing. The function `e` gives the matching stage of the iteration. -/
 @[expose] def bookStems (C e O g j s : ZFSet.{u}) : Prop :=
-  s ∈ FS ∧ ∃ ν ∈ O, (∃ p ∈ g, ZFSet.pair (apply e j) ν ∈ p) ∧
+  s ∈ natSeqs ∧ ∃ ν ∈ O, (∃ p ∈ g, ZFSet.pair (apply e j) ν ∈ p) ∧
     ZFSet.pair (ZFSet.pair (ZFSet.pair s ∅) ∅) ν ∈ C
 
 /-- Some set of true conditions is disjoint from `D`, as a statement about a transitive model. -/
 @[expose] def Misses (V : Set ZFSet.{u}) (g n k₀ C e O i D : ZFSet.{u}) : Prop :=
-  ∃ k ∈ V, (∀ x ∈ V, x ∈ k ↔ x ∈ k₀ ∨ x ∈ n ∧ ∃ j ∈ i, ∃ c ∈ k, ∃ s ∈ FS.{u}, ∃ τ ∈ V,
+  ∃ k ∈ V, (∀ x ∈ V, x ∈ k ↔ x ∈ k₀ ∨ x ∈ n ∧ ∃ j ∈ i, ∃ c ∈ k, ∃ s ∈ natSeqs.{u}, ∃ τ ∈ V,
     x = top c j s τ ∧ ObeysStems k (bookStems C e O g j) s τ) ∧ ∀ x ∈ k, x ∉ D
 
 /-- In a transitive model containing the data, the statement speaks about the true conditions. -/
@@ -52,8 +52,9 @@ theorem misses_iff {V : Set ZFSet.{u}} [TransitiveModel V] {g n k₀ C e O i D :
     (hn : n ∈ V) (hk₀ : k₀ ∈ V) : Misses V g n k₀ C e O i D ↔
       ∃ k ∈ V, TrueSet n k₀ (bookStems C e O g) i k ∧ ∀ x ∈ k, x ∉ D := by
   refine exists_congr fun k ↦ and_congr_right fun hk ↦ and_congr_left fun _ ↦ ?_
-  have key (x : ZFSet.{u}) (hx : x ∈ V) : (∃ j ∈ i, ∃ c ∈ k, ∃ s ∈ FS.{u}, ∃ τ ∈ V,
-      x = top c j s τ ∧ ObeysStems k (bookStems C e O g j) s τ) ↔ ∃ j ∈ i, ∃ c ∈ k, ∃ s ∈ FS.{u},
+  have key (x : ZFSet.{u}) (hx : x ∈ V) : (∃ j ∈ i, ∃ c ∈ k, ∃ s ∈ natSeqs.{u}, ∃ τ ∈ V,
+      x = top c j s τ ∧ ObeysStems k (bookStems C e O g j) s τ) ↔
+        ∃ j ∈ i, ∃ c ∈ k, ∃ s ∈ natSeqs.{u},
         ∃ τ, x = top c j s τ ∧ ObeysStems k (bookStems C e O g j) s τ := by
     refine exists_congr fun j ↦ and_congr_right fun _ ↦ exists_congr fun c ↦ and_congr_right
       fun _ ↦ exists_congr fun s ↦ and_congr_right fun _ ↦ exists_congr fun τ ↦
@@ -68,8 +69,8 @@ theorem misses_iff {V : Set ZFSet.{u}} [TransitiveModel V] {g n k₀ C e O i D :
     fun h ↦ trans hn h.1
 
 /-- The set of finite sequences of natural numbers is a term. -/
-private theorem term_words : CaptureFormula.Term.{u} fun _ _ _ ↦ FS.{u} := by
-  refine CaptureFormula.Term.of_mem (fun _ _ _ _ ↦ FS_mem) ?_
+private theorem term_words : CaptureFormula.Term.{u} fun _ _ _ ↦ natSeqs.{u} := by
+  refine CaptureFormula.Term.of_mem (fun _ _ _ _ ↦ natSeqs_mem) ?_
   simp only [mem_finSeqs]
   uform_auto
 
@@ -82,13 +83,13 @@ theorem uniform_misses : Uniform.{u} fun V _ ρ ↦
 /-- The stems form a definable class in every model containing the data. -/
 theorem definable_bookStems {U : Set ZFSet.{u}} [TransitiveModel U] {C e O g : ZFSet.{u}}
     (hC : C ∈ U) (he : e ∈ U) (hO : O ∈ U) (hg : g ∈ U) : Definable2 U (bookStems C e O g) := by
-  have hF : FS.{u} ∈ U := FS_mem
+  have hF : natSeqs.{u} ∈ U := natSeqs_mem
   unfold bookStems
   zfdef
 
 /-- The true conditions depend only on the stems at the stages in question. -/
 theorem TrueSet.congr {n k₀ i k : ZFSet.{u}} {St St' : ZFSet.{u} → ZFSet.{u} → Prop}
-    (hk : TrueSet n k₀ St i k) (h : ∀ j ∈ i, ∀ s ∈ FS.{u}, St j s ↔ St' j s) :
+    (hk : TrueSet n k₀ St i k) (h : ∀ j ∈ i, ∀ s ∈ natSeqs.{u}, St j s ↔ St' j s) :
     TrueSet n k₀ St' i k := by
   intro x
   refine (hk x).trans (or_congr Iff.rfl (and_congr_right fun _ ↦ exists_congr fun j ↦

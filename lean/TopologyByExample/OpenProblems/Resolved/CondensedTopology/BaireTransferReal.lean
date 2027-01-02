@@ -33,7 +33,7 @@ open TransitiveModel
 
 /-- The stems whose basic conditions belong to the filter `g`. -/
 @[expose] noncomputable def codedStems (C g : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun s ↦ ∃ n ∈ g, ZFSet.pair (ZFSet.pair (ZFSet.pair s ∅) ∅) n ∈ C) FS
+  ZFSet.sep (fun s ↦ ∃ n ∈ g, ZFSet.pair (ZFSet.pair (ZFSet.pair s ∅) ∅) n ∈ C) natSeqs
 
 /-- The union of the stems whose basic conditions belong to the filter `g`. -/
 @[expose] noncomputable def codedReal (C g : ZFSet.{u}) : ZFSet.{u} := ZFSet.sUnion (codedStems C g)
@@ -41,8 +41,8 @@ open TransitiveModel
 variable {U : Set ZFSet.{u}} [TransitiveModel U] {O C R e g ξ s t v a φ ψ : ZFSet.{u}}
 
 /-- Every condition has extensions with long stems. -/
-private theorem exists_long (hψ : ZFSet.IsFunc FS ZFSet.omega ψ) (ht : t ∈ FS) (m : ℕ) :
-    ∃ r ∈ FS.{u}, zfNat m ⊆ dom r ∧ HLe r ψ t ψ := by
+private theorem exists_long (hψ : ZFSet.IsFunc natSeqs ZFSet.omega ψ) (ht : t ∈ natSeqs) (m : ℕ) :
+    ∃ r ∈ natSeqs.{u}, zfNat m ⊆ dom r ∧ HLe r ψ t ψ := by
   induction m with
   | zero => exact ⟨t, ht, fun x hx ↦ (ZFSet.notMem_empty x hx).elim, .refl⟩
   | succ m ih =>
@@ -65,8 +65,8 @@ variable (h : IsCodedCopy U O C R e) (hg : IsGenericSet U O R g)
 include h hg
 
 /-- The stem of a condition in the filter. -/
-theorem stem_mem_codedStems (hξ : ξ ∈ g) (hs : s ∈ FS) (hφ : φ ∈ funsIn U FS ZFSet.omega)
-    (hc : ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) (ht : t ∈ FS) (hts : t ⊆ s) :
+theorem stem_mem_codedStems (hξ : ξ ∈ g) (hs : s ∈ natSeqs) (hφ : φ ∈ funsIn U natSeqs ZFSet.omega)
+    (hc : ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) (ht : t ∈ natSeqs) (hts : t ⊆ s) :
     t ∈ codedStems C g := by
   obtain ⟨n, hn, hnC⟩ := h.total_code _ (ZFSet.pair_mem_prod.mpr
     ⟨ZFSet.pair_mem_prod.mpr ⟨ht, empty_mem_finSeqs_omega⟩, ZFSet.omega_zero⟩)
@@ -75,7 +75,7 @@ theorem stem_mem_codedStems (hξ : ξ ∈ g) (hs : s ∈ FS) (hφ : φ ∈ funsI
 
 /-- Every member of the filter and every stem have a common extension in the filter. -/
 private theorem exists_common (hξ : ξ ∈ g) (ht : t ∈ codedStems C g) :
-    ∃ ζ ∈ g, ZFSet.pair ζ ξ ∈ R ∧ ∃ r ∈ FS.{u}, ∃ χ ∈ funsIn U FS ZFSet.omega,
+    ∃ ζ ∈ g, ZFSet.pair ζ ξ ∈ R ∧ ∃ r ∈ natSeqs.{u}, ∃ χ ∈ funsIn U natSeqs ZFSet.omega,
       ZFSet.pair ζ (ZFSet.pair r χ) ∈ e ∧ t ⊆ r := by
   obtain ⟨htF, n, hn, hnC⟩ := ZFSet.mem_sep.mp ht
   obtain ⟨ζ, hζ, h1, h2⟩ := hg.dir ξ hξ n hn
@@ -94,10 +94,11 @@ private theorem directed (hs : s ∈ codedStems C g) (ht : t ∈ codedStems C g)
 /-- There are arbitrarily long stems. -/
 private theorem exists_stem (ho : O ∈ U) (he : e ∈ U) {m : ZFSet.{u}} (hm : m ∈ ZFSet.omega) :
     ∃ r ∈ codedStems C g, m ∈ dom r := by
-  have hF : FS.{u} ∈ U := FS_mem
-  have hf : funsIn U FS.{u} ZFSet.omega ∈ U := funsIn_mem hF omega_mem
+  have hF : natSeqs.{u} ∈ U := natSeqs_mem
+  have hf : funsIn U natSeqs.{u} ZFSet.omega ∈ U := funsIn_mem hF omega_mem
   have hmU : m ∈ U := trans omega_mem hm
-  let D := ZFSet.sep (fun ξ ↦ ∃ s ∈ FS.{u}, ∃ φ ∈ funsIn U FS.{u} ZFSet.omega.{u}, m ∈ dom s ∧
+  let D := ZFSet.sep (fun ξ ↦ ∃ s ∈ natSeqs.{u},
+    ∃ φ ∈ funsIn U natSeqs.{u} ZFSet.omega.{u}, m ∈ dom s ∧
     ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) O
   have hD : D ∈ U := sep_mem_of_definable (by zfdef) ho
   obtain ⟨ξ, hξ, hξD⟩ := hg.meets D hD fun ξ hξ ↦ by
@@ -127,7 +128,7 @@ theorem codedReal_isFunc (ho : O ∈ U) (he : e ∈ U) :
   exact (finSeqs_isFunction (ZFSet.mem_sep.mp hq).1).2 _ _ _ (h2 hb) (h1 ha)
 
 /-- The stems are the finite initial segments of the real. -/
-theorem mem_codedStems_iff (ho : O ∈ U) (he : e ∈ U) (hs : s ∈ FS) :
+theorem mem_codedStems_iff (ho : O ∈ U) (he : e ∈ U) (hs : s ∈ natSeqs) :
     s ∈ codedStems C g ↔ s ⊆ codedReal C g := by
   refine ⟨fun h _ hz ↦ ZFSet.mem_sUnion.mpr ⟨s, h, hz⟩, fun hsub ↦ ?_⟩
   obtain ⟨r, hr, hd⟩ := exists_stem h hg ho he (finSeqs_dom_mem_omega hs)
@@ -143,9 +144,9 @@ theorem mem_codedStems_iff (ho : O ∈ U) (he : e ∈ U) (hs : s ∈ FS) :
   exact stem_mem_codedStems h hg hζ hq hχ hc hs (hsr.trans hrq)
 
 /-- The bound of a condition in the filter is respected by the real after the stem. -/
-theorem codedReal_bound (ho : O ∈ U) (he : e ∈ U) (hξ : ξ ∈ g) (hs : s ∈ FS)
-    (hφ : φ ∈ funsIn U FS ZFSet.omega) (hc : ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) :
-    s ⊆ codedReal C g ∧ ∀ v ∈ FS.{u}, ∀ a ∈ ZFSet.omega.{u}, s ⊆ v → snoc v a ⊆ codedReal C g →
+theorem codedReal_bound (ho : O ∈ U) (he : e ∈ U) (hξ : ξ ∈ g) (hs : s ∈ natSeqs)
+    (hφ : φ ∈ funsIn U natSeqs ZFSet.omega) (hc : ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) :
+    s ⊆ codedReal C g ∧ ∀ v ∈ natSeqs.{u}, ∀ a ∈ ZFSet.omega.{u}, s ⊆ v → snoc v a ⊆ codedReal C g →
       apply φ v ⊆ a := by
   refine ⟨(mem_codedStems_iff h hg ho he hs).mp
     (stem_mem_codedStems h hg hξ hs hφ hc hs fun _ h ↦ h), fun v hv a ha hsv hva ↦ ?_⟩
@@ -158,9 +159,9 @@ theorem codedReal_bound (ho : O ∈ U) (he : e ∈ U) (hξ : ξ ∈ g) (hs : s �
 theorem isHechlerReal_codedReal (ho : O ∈ U) (he : e ∈ U) :
     IsHechlerReal U (codedReal C g) := by
   refine ⟨codedReal_isFunc h hg ho he, fun D hD hd ↦ ?_⟩
-  have hF : FS.{u} ∈ U := FS_mem
-  have hf : funsIn U FS.{u} ZFSet.omega ∈ U := funsIn_mem hF omega_mem
-  let E := ZFSet.sep (fun ξ ↦ ∃ s ∈ FS.{u}, ∃ φ ∈ funsIn U FS.{u} ZFSet.omega.{u},
+  have hF : natSeqs.{u} ∈ U := natSeqs_mem
+  have hf : funsIn U natSeqs.{u} ZFSet.omega ∈ U := funsIn_mem hF omega_mem
+  let E := ZFSet.sep (fun ξ ↦ ∃ s ∈ natSeqs.{u}, ∃ φ ∈ funsIn U natSeqs.{u} ZFSet.omega.{u},
     ZFSet.pair s φ ∈ D ∧ ZFSet.pair ξ (ZFSet.pair s φ) ∈ e) O
   have hE : E ∈ U := sep_mem_of_definable (by zfdef) ho
   obtain ⟨ξ, hξ, hξE⟩ := hg.meets E hE fun ξ hξ ↦ by

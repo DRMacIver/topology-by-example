@@ -44,7 +44,8 @@ open TopologyByExample.Forcing.SplittingCompacta TopologyByExample.IndependentSp
 private theorem isCountableIn_triples {N : Set ZFSet.{u}} [TransitiveModel N] :
     IsCountableIn N Triples.{u} :=
   have h := isCountableIn_finSeqs_omega (M := N)
-  isCountableIn_prod (prod_mem FS_mem FS_mem) omega_mem (isCountableIn_prod FS_mem FS_mem h h)
+  isCountableIn_prod (prod_mem natSeqs_mem natSeqs_mem) omega_mem
+    (isCountableIn_prod natSeqs_mem natSeqs_mem h h)
     (hasInjectionIn_of_subset omega_mem fun _ h ↦ h)
 
 /-- The iteration of Hechler forcing with prescribed codes over a model of the continuum

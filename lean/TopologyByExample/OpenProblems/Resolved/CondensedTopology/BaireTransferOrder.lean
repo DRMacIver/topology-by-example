@@ -65,12 +65,12 @@ theorem of_base_mem (hi : i ∈ insert δ δ) (hq : base q ∈ (L i).P) : q ∈ 
   · exact base_inj he ▸ hq'
   exact (base_ne_top he).elim
 
-theorem top_mem (hi : i ∈ insert δ δ) (hj : j ∈ i) (hc : c ∈ (L j).P) (hs : s ∈ FS)
+theorem top_mem (hi : i ∈ insert δ δ) (hj : j ∈ i) (hc : c ∈ (L j).P) (hs : s ∈ natSeqs)
     (hτ : τ ∈ M) (hn : TotalName (L j) τ) : top c j s τ ∈ (L i).P :=
   (h.mem_iff i hi _).mpr (.inr ⟨j, hj, c, hc, s, hs, τ, hτ, hn, rfl⟩)
 
 theorem of_top_mem (hi : i ∈ insert δ δ) (hm : top c j s τ ∈ (L i).P) :
-    j ∈ i ∧ c ∈ (L j).P ∧ s ∈ FS ∧ τ ∈ M ∧ TotalName (L j) τ := by
+    j ∈ i ∧ c ∈ (L j).P ∧ s ∈ natSeqs ∧ τ ∈ M ∧ TotalName (L j) τ := by
   rcases (h.mem_iff i hi _).mp hm with ⟨_, _, he⟩ | ⟨j', hj, c', hc, s', hs, τ', hτ, hn, he⟩
   · exact (base_ne_top he.symm).elim
   obtain ⟨rfl, rfl, rfl, rfl⟩ := top_inj he
@@ -88,8 +88,8 @@ theorem base_le_iff (hi : i ∈ insert δ δ) :
 
 /-- The conditions below a given condition with a last stage. -/
 theorem top_le_iff (hi : i ∈ insert δ δ) : (L i).Le (top c j s τ) y ↔
-    j ∈ i ∧ c ∈ (L j).P ∧ s ∈ FS ∧ τ ∈ M ∧ TotalName (L j) τ ∧
-      ((L j).Le c y ∨ ∃ c' ∈ (L j).P, ∃ s' ∈ FS.{u}, ∃ τ' ∈ M, TotalName (L j) τ' ∧
+    j ∈ i ∧ c ∈ (L j).P ∧ s ∈ natSeqs ∧ τ ∈ M ∧ TotalName (L j) τ ∧
+      ((L j).Le c y ∨ ∃ c' ∈ (L j).P, ∃ s' ∈ natSeqs.{u}, ∃ τ' ∈ M, TotalName (L j) τ' ∧
         y = top c' j s' τ' ∧ (L j).Le c c' ∧ Follows (L j) c s s' τ' ∧ Refines (L j) τ τ') := by
   rw [h.le_iff i hi]
   constructor
@@ -168,7 +168,7 @@ theorem of_le_top (hi : insert j j ∈ insert δ δ) (hle : (L (insert j j)).Le 
 
 /-- The conditions of a successor stage. -/
 theorem mem_succ_iff (hi : insert j j ∈ insert δ δ) : x ∈ (L (insert j j)).P ↔
-    x ∈ (L j).P ∨ ∃ c ∈ (L j).P, ∃ s ∈ FS.{u}, ∃ τ ∈ M, TotalName (L j) τ ∧
+    x ∈ (L j).P ∨ ∃ c ∈ (L j).P, ∃ s ∈ natSeqs.{u}, ∃ τ ∈ M, TotalName (L j) τ ∧
       x = top c j s τ := by
   constructor
   · intro hx

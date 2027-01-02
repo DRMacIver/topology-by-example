@@ -139,14 +139,14 @@ theorem gset_mem_of_read (hMV : M.carrier ⊆ V) (hγ : B.Index γ)
 transitive model with `T` and the part of the generic filter below `γ` contains the filter. -/
 theorem gset_mem_of_stems (h : B.IsCoded C) (hα : B.Index α) (hγ : B.Index γ) (hs : γ ⊆ α)
     (hG : IsGeneric (B.poset hα) G) (hMV : M.carrier ⊆ V) (hk : B.gset γ (B.res G γ) ∈ V)
-    {T : ZFSet.{u}} (hT : T ∈ V) (hST : ∀ β ∈ α, γ ⊆ β → ∀ s ∈ FS.{u},
+    {T : ZFSet.{u}} (hT : T ∈ V) (hST : ∀ β ∈ α, γ ⊆ β → ∀ s ∈ natSeqs.{u},
       ZFSet.pair β s ∈ T ↔ s ∈ codedStems C (B.coord G β)) : B.gset α G ∈ V := by
   obtain ⟨F, hFM, hF⟩ := exists_flat B hα
   have hFV := hMV hFM
   have hCV := hMV h.mem
   obtain ⟨O, hOd⟩ : ∃ O, O = aleph1In M.carrier := ⟨_, rfl⟩
   have hO : O ∈ V := hOd ▸ hMV aleph1In_mem
-  have hFS : FS.{u} ∈ V := FS_mem
+  have hFS : natSeqs.{u} ∈ V := natSeqs_mem
   have hw : ZFSet.omega.{u} ∈ V := omega_mem
   refine gset_mem_of_read hMV hγ (R := fun S β ζ ↦ Respects O C
     (fun ξ n ↦ ∃ t ∈ S, ZFSet.pair (ZFSet.pair (ZFSet.pair β ξ) n) t ∈ F)

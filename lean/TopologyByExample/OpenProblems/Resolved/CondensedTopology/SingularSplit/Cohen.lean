@@ -39,7 +39,7 @@ def bit (a i b : ZFSet.{u}) : ZFSet.{u} :=
 
 theorem bit_mem (a i : ZFSet.{u}) (hb : b ∈ zfNat 2) : bit a i b ∈ zfNat 2 := by
   unfold bit
-  split_ifs <;> first | exact hb | exact zfNat_one_mem_two | exact zfNat_zero_mem_two
+  split_ifs <;> first | exact hb | exact zfNat_one_mem_two | exact zero_mem_two
 
 theorem bit_twice (a i : ZFSet.{u}) (hb : b ∈ zfNat 2) : bit a i (bit a i b) = b := by
   have h10 : zfNat.{u} 1 ≠ ∅ := fun h ↦ ZFSet.notMem_empty _ (h ▸

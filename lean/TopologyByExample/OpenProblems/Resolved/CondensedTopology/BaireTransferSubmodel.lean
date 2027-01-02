@@ -93,7 +93,8 @@ variable {Q : ForcingPoset M} {δ : ZFSet.{u}} {L : ZFSet.{u} → ForcingPoset M
 
 /-- The set `σ` is a name for the maximum of the functions named by `τ` and `τ'`. -/
 @[expose] def IsMeet (A R τ τ' σ : ZFSet.{u}) : Prop :=
-  ∀ z, z ∈ σ ↔ ∃ v ∈ FS.{u}, ∃ n ∈ ZFSet.omega.{u}, ∃ r ∈ A, z = ZFSet.pair (ZFSet.pair v n) r ∧
+  ∀ z, z ∈ σ ↔ ∃ v ∈ natSeqs.{u}, ∃ n ∈ ZFSet.omega.{u}, ∃ r ∈ A,
+    z = ZFSet.pair (ZFSet.pair v n) r ∧
     ∃ m ∈ ZFSet.omega.{u}, ∃ m' ∈ ZFSet.omega.{u}, m ⊆ n ∧ m' ⊆ n ∧ (n = m ∨ n = m') ∧
       ∃ t ∈ A, ∃ t' ∈ A, ZFSet.pair (ZFSet.pair v m) t ∈ τ ∧
         ZFSet.pair (ZFSet.pair v m') t' ∈ τ' ∧ ZFSet.pair r t ∈ R ∧ ZFSet.pair r t' ∈ R
@@ -108,7 +109,7 @@ structure Adequate (L : ZFSet.{u} → ForcingPoset M) (δ : ZFSet.{u}) (N : Set 
     Prop where
   lookup : ClosedUnderLookup N
   sub : ∀ x ∈ N, x ∈ M
-  seq : ∀ u ∈ FS.{u}, u ∈ N
+  seq : ∀ u ∈ natSeqs.{u}, u ∈ N
   one : ∀ i ∈ insert δ δ, (L i).one ∈ N
   succ : ∀ j ∈ δ, j ∈ N ↔ insert j j ∈ N
   /-- Dense sets below a condition are extended to dense sets. -/
@@ -120,20 +121,20 @@ structure Adequate (L : ZFSet.{u} → ForcingPoset M) (δ : ZFSet.{u}) (N : Set 
   meet : ∀ j ∈ δ, j ∈ N → ∀ τ ∈ N, ∀ τ' ∈ N, TotalName (L j) τ → TotalName (L j) τ' →
     ∃ σ ∈ N, IsMeet (L j).P (L j).le τ τ' σ
   /-- The conditions below a condition deciding a value of a name. -/
-  decide : ∀ j ∈ δ, j ∈ N → ∀ τ ∈ N, TotalName (L j) τ → ∀ v ∈ FS.{u}, ∃ D ∈ N, ∀ d, d ∈ D ↔
+  decide : ∀ j ∈ δ, j ∈ N → ∀ τ ∈ N, TotalName (L j) τ → ∀ v ∈ natSeqs.{u}, ∃ D ∈ N, ∀ d, d ∈ D ↔
     d ∈ (L j).P ∧ ∃ m ∈ ZFSet.omega.{u}, ∃ t ∈ (L j).P, (L j).Le d t ∧
       ZFSet.pair (ZFSet.pair v m) t ∈ τ
   /-- Witnesses for a small value of a name decided by a condition. -/
-  witness : ∀ j ∈ δ, j ∈ N → ∀ τ ∈ N, TotalName (L j) τ → ∀ c ∈ (L j).P, c ∈ N → ∀ v ∈ FS.{u},
+  witness : ∀ j ∈ δ, j ∈ N → ∀ τ ∈ N, TotalName (L j) τ → ∀ c ∈ (L j).P, c ∈ N → ∀ v ∈ natSeqs.{u},
     ∀ a ∈ ZFSet.omega.{u}, (∃ m ∈ ZFSet.omega.{u}, m ⊆ a ∧ ∃ t ∈ (L j).P, (L j).Le c t ∧
       ZFSet.pair (ZFSet.pair v m) t ∈ τ) → ∃ m ∈ ZFSet.omega.{u}, m ⊆ a ∧ ∃ t ∈ N,
         (L j).Le c t ∧ ZFSet.pair (ZFSet.pair v m) t ∈ τ
   /-- Tables for the stems of conditions in a dense set of the next stage. -/
   stems : ∀ j ∈ δ, j ∈ N → ∀ D ∈ N, DenseIn (L (insert j j)).P (L (insert j j)).le D →
     ∃ a ∈ N, ∃ b ∈ N, ∃ S ∈ M, StemTable M (L j).P (L j).le S a b ∧ ∀ c w,
-      ZFSet.pair c w ∈ S → c ∈ (L j).P ∧ w ∈ FS.{u} ∧ Reaches M (L j).P (L j).le j D c w
+      ZFSet.pair c w ∈ S → c ∈ (L j).P ∧ w ∈ natSeqs.{u} ∧ Reaches M (L j).P (L j).le j D c w
   choose : ∀ j ∈ δ, j ∈ N → ∀ D ∈ N, D ⊆ (L (insert j j)).P → ∀ c ∈ (L j).P, c ∈ N →
-    ∀ w ∈ FS.{u}, Reaches M (L j).P (L j).le j D c w →
+    ∀ w ∈ natSeqs.{u}, Reaches M (L j).P (L j).le j D c w →
       ∃ c' ∈ N, ∃ τ ∈ N, (L j).Le c c' ∧ top c' j w τ ∈ D
   /-- A dense set of reductions of members of a dense set. -/
   reduce : ∀ i ∈ insert δ δ, i ∈ N → ∀ j ∈ i, j ∈ N → ∀ D ∈ N, DenseIn (L i).P (L i).le D →
@@ -144,17 +145,17 @@ private theorem exists_stems (h : Layers Q δ L) (hδ : δ ∈ M) (ho : ZFSet.Is
     {j D : ZFSet.{u}} (hj : j ∈ δ) (hD : D ∈ M)
     (hd : DenseIn (L (insert j j)).P (L (insert j j)).le D) :
     ∃ a ∈ M, ∃ b ∈ M, ∃ S ∈ M, StemTable M (L j).P (L j).le S a b ∧ ∀ c w,
-      ZFSet.pair c w ∈ S → c ∈ (L j).P ∧ w ∈ FS.{u} ∧ Reaches M (L j).P (L j).le j D c w := by
+      ZFSet.pair c w ∈ S → c ∈ (L j).P ∧ w ∈ natSeqs.{u} ∧ Reaches M (L j).P (L j).le j D c w := by
   have hjM := trans hδ hj
   have hs : insert j j ∈ insert δ δ := succ_stage_mem ho hj
   have hP := (L j).P_mem
   have hl := (L j).le_mem
-  have hF : FS.{u} ∈ M := FS_mem
-  let S := ZFSet.sep (fun z ↦ ∃ c ∈ (L j).P, ∃ w ∈ FS.{u}, z = ZFSet.pair c w ∧
-    Reaches M (L j).P (L j).le j D c w) (ZFSet.prod (L j).P FS)
+  have hF : natSeqs.{u} ∈ M := natSeqs_mem
+  let S := ZFSet.sep (fun z ↦ ∃ c ∈ (L j).P, ∃ w ∈ natSeqs.{u}, z = ZFSet.pair c w ∧
+    Reaches M (L j).P (L j).le j D c w) (ZFSet.prod (L j).P natSeqs)
   have hS : S ∈ M := sep_mem_of_definable (by unfold Reaches top; zfdef) (prod_mem hP hF)
   have hmem {c w} : ZFSet.pair c w ∈ S ↔
-      c ∈ (L j).P ∧ w ∈ FS.{u} ∧ Reaches M (L j).P (L j).le j D c w := by
+      c ∈ (L j).P ∧ w ∈ natSeqs.{u} ∧ Reaches M (L j).P (L j).le j D c w := by
     refine ZFSet.mem_sep.trans ⟨?_, fun ⟨hc, hw, h⟩ ↦
       ⟨ZFSet.pair_mem_prod.mpr ⟨hc, hw⟩, c, hc, w, hw, rfl, h⟩⟩
     rintro ⟨-, c', hc, w', hw, he, h⟩
@@ -193,8 +194,8 @@ private theorem Layers.tables (h : Layers Q δ L) (hδ : δ ∈ M) :
 
 /-- One parameter provides all finite sequences of natural numbers. -/
 private theorem exists_seq_lookup : ∃ z ∈ M, ∀ N : Set ZFSet.{u}, ClosedUnderLookup N → z ∈ N →
-    ∀ u ∈ FS.{u}, u ∈ N := by
-  have hF : FS.{u} ∈ M := FS_mem
+    ∀ u ∈ natSeqs.{u}, u ∈ N := by
+  have hF : natSeqs.{u} ∈ M := natSeqs_mem
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   obtain ⟨e, he, hef⟩ := exists_surjection_omega_of_isCountableIn hF hF (fun _ h ↦ h)
     isCountableIn_finSeqs_omega ⟨∅, empty_mem_finSeqs_omega⟩
@@ -240,7 +241,7 @@ private theorem exists_cone_lookup (h : Layers Q δ L) (hδ : δ ∈ M) (ho : ZF
 theorem exists_adequate (h : Layers Q δ L) (hδ : δ ∈ M) (ho : ZFSet.IsOrdinal δ) :
     ∃ z ∈ M, ∀ N : Set ZFSet.{u}, (∀ x ∈ N, x ∈ M) → ClosedUnderLookup N → z ∈ N →
       Adequate L δ N := by
-  have hF : FS.{u} ∈ M := FS_mem
+  have hF : natSeqs.{u} ∈ M := natSeqs_mem
   have hw : ZFSet.omega.{u} ∈ M := omega_mem
   have h0 : ({∅} : ZFSet.{u}) ∈ M := singleton_mem (empty_mem M)
   have h00 : (∅ : ZFSet.{u}) ∈ ({∅} : ZFSet.{u}) := ZFSet.mem_singleton.mpr rfl
@@ -256,7 +257,7 @@ theorem exists_adequate (h : Layers Q δ L) (hδ : δ ∈ M) (ho : ZFSet.IsOrdin
   let 𝒟 := powersetIn M (L δ).P
   have h𝒟 : 𝒟 ∈ M := powersetIn_mem hP
   have hT0 := prod_mem (prod_mem hF hw) hP
-  let 𝒯 := powersetIn M (ZFSet.prod (ZFSet.prod FS ZFSet.omega) (L δ).P)
+  let 𝒯 := powersetIn M (ZFSet.prod (ZFSet.prod natSeqs ZFSet.omega) (L δ).P)
   have h𝒯 : 𝒯 ∈ M := powersetIn_mem hT0
   have hD' {i D} (hi : i ∈ insert δ δ) (hDM : D ∈ M) (hs : D ⊆ (L i).P) : D ∈ 𝒟 :=
     (mem_powersetIn hP).mpr ⟨hDM, hs.trans (hsub hi)⟩
@@ -272,7 +273,7 @@ theorem exists_adequate (h : Layers Q δ L) (hδ : δ ∈ M) (ho : ZFSet.IsOrdin
     ∀ q ∈ M, q ∈ D ↔ q ∈ apply A i ∧ (q ∈ E ∨ ∀ r ∈ apply A i,
       ZFSet.pair r q ∈ apply R i → ZFSet.pair r p ∉ apply R i)) (by zfdef)
   obtain ⟨z₅, hz₅, H₅⟩ := exists_lookup hD h𝒯 h𝒯 h0 (fun j τ τ' _ σ ↦
-    ∀ z ∈ M, z ∈ σ ↔ ∃ v ∈ FS.{u}, ∃ n ∈ ZFSet.omega.{u}, ∃ r ∈ apply A j,
+    ∀ z ∈ M, z ∈ σ ↔ ∃ v ∈ natSeqs.{u}, ∃ n ∈ ZFSet.omega.{u}, ∃ r ∈ apply A j,
       z = ZFSet.pair (ZFSet.pair v n) r ∧ ∃ m ∈ ZFSet.omega.{u}, ∃ m' ∈ ZFSet.omega.{u},
         m ⊆ n ∧ m' ⊆ n ∧ (n = m ∨ n = m') ∧ ∃ t ∈ apply A j, ∃ t' ∈ apply A j,
           ZFSet.pair (ZFSet.pair v m) t ∈ τ ∧ ZFSet.pair (ZFSet.pair v m') t' ∈ τ' ∧
@@ -283,7 +284,7 @@ theorem exists_adequate (h : Layers Q δ L) (hδ : δ ∈ M) (ho : ZFSet.IsOrdin
   obtain ⟨z₇, hz₇, H₇⟩ := exists_lookup hD h𝒟 h0 h0 (fun j D _ _ y ↦
     ∃ a ∈ M, ∃ b ∈ M, y = ZFSet.pair a b ∧ ∃ S ∈ M,
       StemTable M (apply A j) (apply R j) S a b ∧ ∀ c ∈ M, ∀ w ∈ M, ZFSet.pair c w ∈ S →
-        c ∈ apply A j ∧ w ∈ FS.{u} ∧ Reaches M (apply A j) (apply R j) j D c w)
+        c ∈ apply A j ∧ w ∈ natSeqs.{u} ∧ Reaches M (apply A j) (apply R j) j D c w)
     (by unfold StemTable Reaches top snoc; zfdef)
   obtain ⟨z₈, hz₈, H₈⟩ := exists_lookup hD h𝒟 hP hF (fun j D c w y ↦
     ∃ c' ∈ M, ∃ τ ∈ M, y = ZFSet.pair c' τ ∧ ZFSet.pair c c' ∈ apply R j ∧ top c' j w τ ∈ D)
@@ -355,16 +356,16 @@ theorem exists_adequate (h : Layers Q δ L) (hδ : δ ∈ M) (ho : ZFSet.IsOrdin
     have hτM := hNM τ hτ
     have hτM' := hNM τ' hτ'
     have hB := prod_mem (prod_mem hF hw) hPj
-    let Φ (z : ZFSet.{u}) := ∃ v ∈ FS.{u}, ∃ n ∈ ZFSet.omega.{u}, ∃ r ∈ (L j).P,
+    let Φ (z : ZFSet.{u}) := ∃ v ∈ natSeqs.{u}, ∃ n ∈ ZFSet.omega.{u}, ∃ r ∈ (L j).P,
       z = ZFSet.pair (ZFSet.pair v n) r ∧ ∃ m ∈ ZFSet.omega.{u}, ∃ m' ∈ ZFSet.omega.{u},
         m ⊆ n ∧ m' ⊆ n ∧ (n = m ∨ n = m') ∧ ∃ t ∈ (L j).P, ∃ t' ∈ (L j).P,
           ZFSet.pair (ZFSet.pair v m) t ∈ τ ∧ ZFSet.pair (ZFSet.pair v m') t' ∈ τ' ∧
             ZFSet.pair r t ∈ (L j).le ∧ ZFSet.pair r t' ∈ (L j).le
-    have hΦ {z : ZFSet.{u}} (hz : Φ z) : z ∈ ZFSet.prod (ZFSet.prod FS ZFSet.omega) (L j).P := by
+    have hΦ {z : ZFSet} (hz : Φ z) : z ∈ ZFSet.prod (ZFSet.prod natSeqs ZFSet.omega) (L j).P := by
       obtain ⟨v, hv, n, hn, r, hr, rfl, -⟩ := hz
       exact ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hv, hn⟩, hr⟩
     obtain ⟨σ, hσ, h'⟩ := H₅ N hN n₅ j (hin hj) hjN τ (hT' hj hτM hn) hτ τ' (hT' hj hτM' hn') hτ'
-      _ h00 h0N ⟨ZFSet.sep Φ (ZFSet.prod (ZFSet.prod FS ZFSet.omega) (L j).P),
+      _ h00 h0N ⟨ZFSet.sep Φ (ZFSet.prod (ZFSet.prod natSeqs ZFSet.omega) (L j).P),
         sep_mem_of_definable (by unfold Φ; zfdef) hB, fun z _ ↦ by
           rw [(hAR j (hin hj)).1, (hAR j (hin hj)).2]
           exact ZFSet.mem_sep.trans ⟨And.right, fun h ↦ ⟨hΦ h, h⟩⟩⟩

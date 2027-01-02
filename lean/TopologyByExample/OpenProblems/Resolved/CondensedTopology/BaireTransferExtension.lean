@@ -144,10 +144,11 @@ theorem extend_innerTrue (hG : IsGeneric (B.poset h.last) G) (hF : B.res G γ = 
   have hα := hWE (hVW (B.index_mem h.last))
   have heE := hWE (hVW h.e_mem)
   have hδE := hWE h.length
-  have hFS : FS.{u} ∈ (W.extend (L₁ δ) hg).carrier := FS_mem
+  have hFS : natSeqs.{u} ∈ (W.extend (L₁ δ) hg).carrier := natSeqs_mem
   have h1 : base Q.one ∈ W.carrier := pair_mem Q.one_mem (empty_mem _)
-  let T := ZFSet.sep (fun z ↦ ∃ β ∈ α, ∃ s ∈ FS.{u}, z = ZFSet.pair β s ∧ ∃ j ∈ δ, apply e j = β ∧
-    ∃ c ∈ k, ∃ τ ∈ (W.extend (L₁ δ) hg).carrier, top c j s τ ∈ k) (ZFSet.prod α FS)
+  let T := ZFSet.sep (fun z ↦ ∃ β ∈ α, ∃ s ∈ natSeqs.{u}, z = ZFSet.pair β s ∧
+    ∃ j ∈ δ, apply e j = β ∧
+    ∃ c ∈ k, ∃ τ ∈ (W.extend (L₁ δ) hg).carrier, top c j s τ ∈ k) (ZFSet.prod α natSeqs)
   have hT : T ∈ (W.extend (L₁ δ) hg).carrier :=
     sep_mem_of_definable (by unfold top; zfdef) (prod_mem hα hFS)
   refine ext_subset h.last hG (hVW.trans hWE) (gset_mem_of_stems h.coded h.last h.start h.sub hG
@@ -171,11 +172,11 @@ theorem extend_innerTrue (hG : IsGeneric (B.poset h.last) G) (hF : B.res G γ = 
   · intro hst
     have hb : base Q.one ∈ (L₁ j).P := hL₁.base_mem hj' (ZFSet.mem_singleton.mpr rfl)
     have hbk : base Q.one ∈ k := (hk _).mpr (.inl (ZFSet.mem_singleton.mpr rfl))
-    let τ := ZFSet.prod (ZFSet.prod FS.{u} {∅}) {base Q.one}
-    have hp {v} (hv : v ∈ FS.{u}) : ZFSet.pair (ZFSet.pair v ∅) (base Q.one) ∈ τ :=
+    let τ := ZFSet.prod (ZFSet.prod natSeqs.{u} {∅}) {base Q.one}
+    have hp {v} (hv : v ∈ natSeqs.{u}) : ZFSet.pair (ZFSet.pair v ∅) (base Q.one) ∈ τ :=
       ZFSet.pair_mem_prod.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hv, ZFSet.mem_singleton.mpr rfl⟩,
         ZFSet.mem_singleton.mpr rfl⟩
-    have hτ : τ ∈ W.carrier := prod_mem (prod_mem FS_mem (singleton_mem (empty_mem _)))
+    have hτ : τ ∈ W.carrier := prod_mem (prod_mem natSeqs_mem (singleton_mem (empty_mem _)))
       (singleton_mem h1)
     have hn : TotalName (L₁ j) τ := by
       refine ⟨fun z hz ↦ ?_, fun v hv c hc ↦ ⟨c, hc, (L₁ j).le_refl c hc, _, hb, ?_, ∅,

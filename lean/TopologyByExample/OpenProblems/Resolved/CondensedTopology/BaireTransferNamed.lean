@@ -9,6 +9,7 @@ public import TopologyByExample.OpenProblems.Resolved.CondensedTopology.BModelsF
 public import TopologyByExample.Forcing.Extension.Model
 public import TopologyByExample.Forcing.Poset.Product
 import TopologyByExample.Forcing.Model.FunctionValues
+import TopologyByExample.Forcing.Poset.OnePoint
 import TopologyByExample.Forcing.QSetIteration.Truth
 import TopologyByExample.Forcing.FormulaMeta.Lib
 import TopologyByExample.Forcing.Capture.Frame.Formula.Membership

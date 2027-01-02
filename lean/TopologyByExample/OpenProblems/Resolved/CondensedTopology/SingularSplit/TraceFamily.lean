@@ -12,6 +12,7 @@ import TopologyByExample.Forcing.FormulaMeta.Combinators
 import TopologyByExample.Forcing.Principles.Sentences
 import TopologyByExample.Forcing.Universe.QSet
 import TopologyByExample.Forcing.PartitionForcing.Definability
+import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.Cardinals.Unions
 public meta import TopologyByExample.Forcing.FormulaMeta.Attr
 
@@ -83,7 +84,7 @@ theorem uniform_member : Uniform.{u} fun V _ ρ ↦ ρ 2 ∈ family V (ρ 0) (ρ
 theorem family_mem (hE : E ∈ V) (hY : Y ∈ V) : family V E Y ∈ V := by
   have hc : Definable1 V (Closed V) := uniform_toDefinablePred uniform_closed V
   have hd : Definable3 V Covers := uniform_toDefinablePred uniform_covers V
-  have hh : Definable1 V (IsCountableIn V) := uniform_toDefinablePred u_isCountableIn V
+  have hh : Definable1 V (IsCountableIn V) := definable1_isCountableIn
   exact sep_mem_of_definable (by zfdef [hc, hd, hh]) (powersetIn_mem cantorRealsIn_mem)
 
 theorem mem_family : K ∈ family V E Y ↔ (K ∈ V ∧ K ⊆ cantorRealsIn V) ∧
