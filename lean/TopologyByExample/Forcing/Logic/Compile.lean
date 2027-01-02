@@ -36,8 +36,13 @@ private structure Context where
   free : Array (Expr × Ident)
   bound : Array Expr := #[]
   abbreviations : Array Name
+  allowParams : Bool := false
 
-private abbrev Build := StateT (Array Ident) MetaM
+private structure Collected where
+  rules : Array Ident := #[]
+  params : Array Expr := #[]
+
+private abbrev Build := StateT Collected MetaM
 
 private def slot (c : Context) (x : Expr) : Build Term := do
   let x := x.consumeMData
@@ -48,6 +53,15 @@ private def slot (c : Context) (x : Expr) : Build Term := do
       let mut t : Term := id
       for _ in [0:c.bound.size] do t ← `(($t + 1))
       return t
+  if c.allowParams then
+    unless ← isDefEq (← inferType x) c.domain do
+      throwError "expected an object of the model, found {x}"
+    if c.bound.any fun v => (x.find? (· == v)).isSome then
+      throwError "term {x} depends on a bound variable, use its defining relation"
+    let params := (← get).params
+    if let some i := params.idxOf? x then return quote (c.bound.size + i)
+    modify fun st => { st with params := params.push x }
+    return quote (c.bound.size + params.size)
   throwError "expected a variable of the model, found {x}"
 
 private partial def compile (c : Context) (expr : Expr) : Build Term := do
@@ -84,10 +98,16 @@ private partial def compile (c : Context) (expr : Expr) : Build Term := do
     if e.isAppOf ``Ne then return ← `(ZFFormula.not $t)
     return t
   if e.isAppOfArity ``Membership.mem 5 then
+    unless ← isDefEq e.getAppArgs[2]! (← mkAppM ``membership #[c.model]) do
+      throwError "membership in another structure, expected the relation of {c.model}"
     return ← `(ZFFormula.mem $(← slot c e.appArg!) $(← slot c e.appFn!.appArg!))
   if e.isAppOfArity ``HasSubset.Subset 4 then
+    unless ← isDefEq e.getAppArgs[1]! (← mkAppM ``inclusion #[c.model]) do
+      throwError "inclusion in another structure, expected the relation of {c.model}"
     return ← `(Included.formula $(← slot c e.appFn!.appArg!) $(← slot c e.appArg!))
   if e.isAppOfArity ``MembershipModel.mem 3 then
+    unless ← isDefEq e.getAppArgs[0]! c.model do
+      throwError "membership in another structure, expected the relation of {c.model}"
     return ← `(ZFFormula.mem $(← slot c e.appFn!.appArg!) $(← slot c e.appArg!))
   if let some n := e.getAppFn.constName? then
     if c.abbreviations.contains n then
@@ -97,7 +117,8 @@ private partial def compile (c : Context) (expr : Expr) : Build Term := do
     if !args.isEmpty && args[0]! == c.model && (← getEnv).contains (n ++ `eval_formula) then
       let code := mkIdent (n ++ `formula)
       let rule := mkIdent (n ++ `eval_formula)
-      modify fun rules => if rules.contains rule then rules else rules.push rule
+      modify fun st => if st.rules.contains rule then st else
+        { st with rules := st.rules.push rule }
       let xs ← args[1...*].toArray.mapM (slot c)
       if xs.isEmpty then return code
       return ← `($code $xs*)
@@ -118,8 +139,22 @@ private def quoteDefinition (n : Name) (unfold : Array Name) :
       unless ← isDefEq (← inferType x) domain do
         throwError "expected an element of the model, got {x}"
       free := free.push (x, mkIdent (.mkSimple s!"i{free.size}"))
-    let (body, rules) ← (compile ⟨model, domain, free, #[], unfold⟩ (mkAppN value xs)).run #[]
-    return (free.map Prod.snd, body, rules)
+    let (body, st) ← (compile ⟨model, domain, free, #[], unfold, false⟩ (mkAppN value xs)).run {}
+    return (free.map Prod.snd, body, st.rules)
+
+/-- Quote a predicate local to a proof. The free arguments go first,
+followed by the parameters in order of first occurrence. -/
+def quoteOpen (model pred : Expr) (arity : Nat) (unfold : Array Name) :
+    MetaM (Term × Array Ident × Array Expr) := do
+  let domain ← mkAppM ``MembershipModel.Domain #[model]
+  let rec visit (n : Nat) (xs : Array Expr) : MetaM (Term × Array Ident × Array Expr) := do
+    match n with
+    | 0 =>
+      let c : Context := ⟨model, domain, #[], xs.reverse, unfold, true⟩
+      let (body, st) ← (compile c (mkAppN pred xs)).run {}
+      return (body, st.rules, st.params)
+    | k+1 => withLocalDeclD `x domain fun x => visit k (xs.push x)
+  visit arity #[]
 
 /-- Derive `P.formula`, `P.eval_formula`, and for a sentence `P.closed` and `P.holds`. -/
 syntax "derive_membership " ident (" unfolding " ident+)? : command
