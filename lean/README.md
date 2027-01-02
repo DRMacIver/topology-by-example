@@ -7008,6 +7008,14 @@ General results extracted from solutions of open problems:
 - `Theorems/ScottParacompact` and `ScottCountable` obtain compact
   neighbourhoods in Scott spaces from covering hypotheses. The second
   argument uses countable sets of closed points in the Kolmogorov quotient.
+- [`Theorems/ScottGames/`](../notes/non-hausdorff-domain-study/scott-games/README.md)
+  studies weakening first countability in the Scott sobriety theorem.
+  `PacketScott` and `SeqPacket` construct a bisequential locally compact
+  nonsober Scott dcpo in ZFC. `SequentialScott` and `ScottGame` treat the
+  W game under CH, a Luzin set and Martin's axiom. `WAnchors` tracks the
+  refinement trees and `Expanded` relates universal sobriety to convergent
+  strong Choquet play. `Convergence` treats countable tightness, Fréchet
+  selection, coherent local compactness and the Smyth powerdomain.
 - `Spaces/UltrafilterFenceFan` separates paracompactness from strong
   paracompactness in a countable scattered space with closed compact sets.
 - `Theorems/FenceArms/` joins any number of alternating fences at one point
