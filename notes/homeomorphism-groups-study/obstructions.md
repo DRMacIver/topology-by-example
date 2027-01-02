@@ -177,7 +177,9 @@ Jones graph and the countable dense homogeneous Jones group, both built under CH
 no question here. The list has 85 questions with 468 deletions, seven of them verified by recipes.
 It is longer than before because the remaining profiles have less in common.
 
-Two informal arguments bear on the questions. In the cocountable refinement of the real
+Short informal arguments appear to answer 43 of the unnumbered questions. They are [collected separately](informal-answers.md)
+and are neither formalised nor independently checked, so the questions remain. Two more
+informal arguments concern the real projective plane. In the cocountable refinement of the real
 projective plane, inversion of homeomorphisms appears to be discontinuous. The space would then have
 the 23 properties `00000011101110101101000` and answer the question about strongly 2-homogeneous spaces
 with uncountably many homeomorphisms, one of them of infinite order, and the homeomorphism

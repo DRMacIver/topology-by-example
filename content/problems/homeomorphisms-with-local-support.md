@@ -14,7 +14,7 @@ notes: [notes/homeomorphism-groups-study/obstructions.md]
 Is there a $T_0$ space that has the homeomorphism fixed-point property, is strongly locally
 homogeneous, is noncompact, is connected, and is metrizable?
 
-The projective plane illustrates the compact case. Removing a point destroys the usual
+The [projective plane](../spaces/real-projective-plane/index.md) illustrates the compact case. Removing a point destroys the usual
 compact fixed-point argument. Large linear spaces supply local motions but admit
 fixed-point-free translations. One needs a global obstruction that survives loss of
 compactness.

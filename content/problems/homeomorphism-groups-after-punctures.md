@@ -319,7 +319,7 @@ Can any of the following occur?
 ## Examples close to these questions
 
 Kuperberg’s continuum is a published example of a compact metrizable space that is homogeneous but
-not bihomogeneous. We list that question because we have not checked the construction. The continuum
+not bihomogeneous, so that question has a positive answer in the literature. The continuum
 is connected, so it also bears on the question about connected metrizable spaces that are neither
 bihomogeneous nor uniquely homogeneous.
 

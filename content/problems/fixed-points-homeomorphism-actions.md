@@ -14,7 +14,7 @@ notes: [notes/homeomorphism-groups-study/obstructions.md]
 Is there a $T_0$ space that is homogeneous, has the homeomorphism fixed-point property, is
 disconnected, and is metrizable?
 
-Permuting open components rules out locally connected models. The long rational ray offers a
+Permuting open components rules out locally connected models. The [long rational ray](../spaces/long-rational-ray/index.md) offers a
 fixed-point argument by bounded initial segments. Its uncountable cofinality is helpful
 there, but it does not give a metrizable example.
 

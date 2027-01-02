@@ -14,9 +14,8 @@ notes: [notes/homeomorphism-groups-study/obstructions.md]
 Is there a $T_0$ space that has only homeomorphisms of finite order, has finitely many
 homeomorphism orbits, is not strongly locally homogeneous, is Hausdorff, and is compact?
 
-A periodic action on the repeated bouquet preserves the height of each arm. Compactness thus
-comes at the cost of infinitely many orbits. In a finite space the Hausdorff condition would
-give discreteness and strong local homogeneity.
+Such a space must be infinite, since a finite Hausdorff space is discrete and hence strongly
+locally homogeneous.
 
 ## Related questions with examples
 
@@ -28,8 +27,9 @@ Is there a $T_0$ space that has uncountably many homeomorphisms, has only homeom
 finite order, is homogeneous, admits no compatible topological group structure, and is
 metrizable?
 
-Yes. Graphs of suitable functions carry simply transitive nonabelian groups of periodic maps. One
-example is
+Yes. Some graphs of functions are uniquely homogeneous and have only periodic homeomorphisms, but
+[no compatible group law](../families/quadratic-transversal-graphs/values/not-admits-topological-group-structure.md).
+One example is
 [a separable quadratic transversal graph of odd characteristic with finite rows](../spaces/quadratic-graph-odd-characteristic-finite-rows-separable/index.md).
 
 ### Periodic metric actions with open orbits and dense set matching

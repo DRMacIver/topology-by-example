@@ -55,7 +55,7 @@ infinite order, has all homeomorphism orbits open, and is metrizable?
 
 Yes. Among the [quadratic transversal graphs](../families/quadratic-transversal-graphs/index.md),
 [a separable one of characteristic zero with finite rows](../spaces/quadratic-graph-characteristic-zero-finite-rows-separable/index.md)
-has this property. Having a single orbit, it has only open orbits.
+has these properties. Having a single orbit, it has only open orbits.
 
 ### An abelian action of infinite order on infinitely many open orbits
 
