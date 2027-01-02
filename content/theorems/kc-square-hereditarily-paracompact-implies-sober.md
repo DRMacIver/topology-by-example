@@ -8,8 +8,10 @@ lean: TopologyByExample.KCSquareSober.soberSpace_of_hereditarilyParacompactSpace
 ---
 ## Statement
 
-Every space that is [KC square](../properties/kc-square.md), [Hereditarily paracompact](../properties/hereditarily-paracompact.md) is [Sober](../properties/sober.md).
+Every [hereditarily paracompact](../properties/hereditarily-paracompact.md) space with a [KC square](../properties/kc-square.md) is [sober](../properties/sober.md).
 
 ## Proof
 
-This implication holds in ZFC. $\blacksquare$
+A [hereditarily paracompact space is paracompact](hereditarily-paracompact-implies-paracompact.md),
+and every [paracompact space with a KC square is sober](kc-square-paracompact-implies-sober.md).
+$\blacksquare$

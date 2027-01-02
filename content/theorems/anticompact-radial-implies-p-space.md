@@ -8,8 +8,11 @@ lean: TopologyByExample.AnticompactSpace.pSpace_of_radialSpace
 ---
 ## Statement
 
-Every space that is [Anticompact](../properties/anticompact.md), [Radial](../properties/radial.md) is [P-space](../properties/p-space.md).
+Every [anticompact](../properties/anticompact.md) [radial](../properties/radial.md) space is a [P-space](../properties/p-space.md).
 
 ## Proof
 
-This implication holds in ZFC. $\blacksquare$
+Every [radial space](radial-implies-pseudoradial.md) is [pseudoradial](../properties/pseudoradial.md), and an
+[anticompact space has no nontrivial convergent sequence](anticompact-implies-no-injective-convergent-sequence.md).
+A [pseudoradial space with no nontrivial convergent sequence is a P-space](pseudoradial-no-converging-injection-implies-p-space.md).
+$\blacksquare$

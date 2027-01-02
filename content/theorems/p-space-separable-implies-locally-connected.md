@@ -8,8 +8,11 @@ lean: TopologyByExample.SeparablePSpaceLocallyConnected.locallyConnectedSpace_of
 ---
 ## Statement
 
-Every space that is [P-space](../properties/p-space.md), [Separable](../properties/separable.md) is [Locally connected](../properties/locally-connected.md).
+Every [separable](../properties/separable.md) [P-space](../properties/p-space.md) is [locally connected](../properties/locally-connected.md).
 
 ## Proof
 
-This implication holds in ZFC. $\blacksquare$
+A [separable space satisfies the countable chain condition](separable-implies-countable-chain-condition.md),
+and every
+[P-space satisfying the countable chain condition is locally connected](ccc-p-space-implies-locally-connected.md).
+$\blacksquare$

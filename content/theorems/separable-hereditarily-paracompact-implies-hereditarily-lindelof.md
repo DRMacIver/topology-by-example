@@ -8,8 +8,11 @@ lean: TopologyByExample.hereditarilyLindelofSpace_of_separable_of_hereditarilyPa
 ---
 ## Statement
 
-Every space that is [Separable](../properties/separable.md), [Hereditarily paracompact](../properties/hereditarily-paracompact.md) is [Hereditarily Lindelöf](../properties/hereditarily-lindelof.md).
+Every [separable](../properties/separable.md) [hereditarily paracompact](../properties/hereditarily-paracompact.md) space is [hereditarily Lindelöf](../properties/hereditarily-lindelof.md).
 
 ## Proof
 
-This implication holds in ZFC. $\blacksquare$
+A [separable space satisfies the countable chain condition](separable-implies-countable-chain-condition.md),
+and every
+[hereditarily paracompact space satisfying the countable chain condition is hereditarily Lindelöf](ccc-hereditarily-paracompact-implies-hereditarily-lindelof.md).
+$\blacksquare$
