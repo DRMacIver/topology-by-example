@@ -12,6 +12,8 @@ witness:
 example: '$\mathbb Q$ with $D=\mathbb N$, $L=\mathbb N$ and $J=\varnothing$'
 example_name: 'the nonseparable quadratic transversal graph over $\mathbb Q$ with infinite rows'
 construction: base
+conditions:
+  - {condition: nontrivial, status: lean, lean: instance}
 forms:
   subject: a nonseparable quadratic transversal graph of characteristic zero with infinite rows
 ---

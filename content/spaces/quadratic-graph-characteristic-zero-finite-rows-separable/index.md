@@ -12,6 +12,8 @@ witness:
 example: '$\mathbb Q$ with $D=\{0\}$, $L=\{0\}$ and $J=\varnothing$'
 example_name: 'the separable quadratic transversal graph over $\mathbb Q$ with finite rows'
 construction: base
+conditions:
+  - {condition: nontrivial, status: lean, lean: instance}
 forms:
   subject: a separable quadratic transversal graph of characteristic zero with finite rows
 ---

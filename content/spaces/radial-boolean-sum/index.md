@@ -11,6 +11,9 @@ example: "the Boolean direct sum with the radial topology"
 example_name: "the Boolean direct sum with the radial topology"
 order: 1
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   module: TopologyByExample.Spaces.RadialTopology.Spaces
 forms:

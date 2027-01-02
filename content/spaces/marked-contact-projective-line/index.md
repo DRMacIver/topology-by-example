@@ -14,6 +14,9 @@ example: 'the projective group of the line over the algebraic closure of $\mathb
 example_name: 'the marked contact topology of the projective line in characteristic zero'
 order: 3
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   module: TopologyByExample.Spaces.ContactRigid.Groups.LineActions
 forms:

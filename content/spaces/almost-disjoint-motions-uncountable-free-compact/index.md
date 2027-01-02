@@ -15,6 +15,9 @@ example: "the compact almost disjoint motion space, uncountable homeomorphism gr
 example_name: "the compact almost disjoint motion space, uncountable homeomorphism group with a free element"
 order: 9
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   module: TopologyByExample.Spaces.AlmostDisjointMotion.Spaces
 forms:

@@ -14,6 +14,9 @@ example: "the hyperconnected projective space of uncountable dimension with peri
 example_name: "the hyperconnected projective space of uncountable dimension with periodic motions"
 order: 14
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   module: TopologyByExample.Spaces.PeriodicMotion.Space
 forms:

@@ -4,6 +4,7 @@ aliases: []
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SharpGraphs.JoinedGraph
   module: TopologyByExample.Spaces.SharpGraphs.JoinedGraph

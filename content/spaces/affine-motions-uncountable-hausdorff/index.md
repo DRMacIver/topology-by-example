@@ -14,6 +14,9 @@ example: "the Hausdorff vector space of uncountable dimension with periodic moti
 example_name: "the Hausdorff vector space of uncountable dimension with periodic motions"
 order: 5
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   module: TopologyByExample.Spaces.PeriodicMotion.Space
 forms:

@@ -15,6 +15,9 @@ example: 'pairs of projective permutations over the algebraic closure of the fie
 example_name: 'the marked contact topology of the projective square in characteristic three'
 order: 6
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   module: TopologyByExample.Spaces.ContactRigid.Groups.ProductActions
 forms:

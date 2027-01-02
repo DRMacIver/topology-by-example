@@ -14,6 +14,9 @@ witness_proofs:
 example: '$\mathbb Q$ with $D=\mathbb N$ and $U=\{0\}$'
 example_name: 'the nonseparable metrizable additive transversal graph over $\mathbb Q$ with a translate'
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 forms:
   subject: a nonseparable metrizable additive transversal graph of characteristic zero with a translate
 ---

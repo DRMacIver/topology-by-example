@@ -14,6 +14,9 @@ example: "the Hausdorff projective space of uncountable dimension with periodic 
 example_name: "the Hausdorff projective space of uncountable dimension with periodic motions"
 order: 13
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   module: TopologyByExample.Spaces.PeriodicMotion.Space
 forms:

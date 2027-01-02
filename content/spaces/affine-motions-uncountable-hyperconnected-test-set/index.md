@@ -14,6 +14,9 @@ example: "the hyperconnected vector space of uncountable dimension with periodic
 example_name: "the hyperconnected vector space of uncountable dimension with periodic motions and a compact test set"
 order: 8
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   module: TopologyByExample.Spaces.PeriodicMotion.Space
 forms:

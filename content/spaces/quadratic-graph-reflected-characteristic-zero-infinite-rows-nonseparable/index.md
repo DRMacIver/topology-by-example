@@ -12,6 +12,8 @@ witness:
 example: '$\mathbb Q$ with $D=\mathbb N$, $L=\mathbb N$ and $J=\{0\}$'
 example_name: 'the nonseparable quadratic transversal graph over $\mathbb Q$ with infinite rows and a reflected coordinate'
 construction: base
+conditions:
+  - {condition: nontrivial, status: lean, lean: instance}
 forms:
   subject: a nonseparable quadratic transversal graph of characteristic zero with infinite rows and a reflected coordinate
 ---

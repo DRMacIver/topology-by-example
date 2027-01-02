@@ -15,6 +15,9 @@ witness_proofs:
 example: 'the field with two elements with $D=\mathbb N$ and $U=\{0\}$'
 example_name: 'the nonseparable metrizable additive transversal graph over the field with two elements'
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 forms:
   subject: a nonseparable metrizable additive transversal graph over the field with two elements
 ---

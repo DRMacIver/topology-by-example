@@ -14,6 +14,9 @@ example: 'finitary permutations of words paired with projective permutations ove
 example_name: 'the marked contact topology of the product of words and a projective line in characteristic three'
 order: 8
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   module: TopologyByExample.Spaces.ContactRigid.Groups.ProductActions
 forms:

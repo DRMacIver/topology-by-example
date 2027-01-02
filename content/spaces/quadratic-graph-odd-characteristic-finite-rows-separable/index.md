@@ -15,6 +15,8 @@ witness_proofs:
 example: 'the field with three elements with $D=\{0\}$, $L=\{0\}$ and $J=\varnothing$'
 example_name: 'the separable quadratic transversal graph over the field with three elements with finite rows'
 construction: base
+conditions:
+  - {condition: nontrivial, status: lean, lean: instance}
 forms:
   subject: a separable quadratic transversal graph of odd characteristic with finite rows
 ---

@@ -11,6 +11,9 @@ example: "the once-punctured periodic Boolean group with the topology of dense o
 example_name: "the once-punctured periodic Boolean group with the topology of dense open sets"
 order: 1
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   module: TopologyByExample.Spaces.PeriodicBooleanGroup.PuncturedDenseOpen
 forms:

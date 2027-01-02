@@ -4,6 +4,7 @@ aliases: []
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CayleyStoneCech 1
   module: TopologyByExample.Spaces.CayleyStoneCech

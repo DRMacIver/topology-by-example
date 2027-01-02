@@ -16,6 +16,9 @@ witness_proofs:
 example: 'the field with two elements with $D=\mathbb N$ and the finitely supported families on $\mathbb R$ as $U$'
 example_name: 'the nonmetrizable additive transversal graph over the field with two elements'
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 forms:
   subject: a nonmetrizable additive transversal graph over the field with two elements
 ---

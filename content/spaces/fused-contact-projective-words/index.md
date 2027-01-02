@@ -10,6 +10,9 @@ example: 'an algebraic closure of $\mathbb Q$'
 example_name: 'the fused contact topology over an algebraic closure of $\mathbb Q$'
 order: 1
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   module: TopologyByExample.Spaces.ContactRigid.Groups.LineActions
 forms:

@@ -9,6 +9,8 @@ witness:
 example: '$L=\{0\}$'
 example_name: 'the sum of uniquely homogeneous graphs of all prime exponents with finite rows'
 construction: base
+conditions:
+  - {condition: nontrivial, status: lean, lean: instance}
 forms:
   subject: a sum of uniquely homogeneous graphs of all prime exponents with finite rows
 ---

@@ -4,6 +4,7 @@ aliases: []
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.RigidLadder.Pts
   module: TopologyByExample.Spaces.RigidSplit.LadderVolume

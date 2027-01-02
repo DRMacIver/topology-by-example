@@ -14,6 +14,9 @@ example: 'the affine group of the algebraic closure of the field with three elem
 example_name: 'the marked contact topology of the affine group in characteristic three'
 order: 2
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   module: TopologyByExample.Spaces.ContactRigid.Groups.LineActions
 forms:

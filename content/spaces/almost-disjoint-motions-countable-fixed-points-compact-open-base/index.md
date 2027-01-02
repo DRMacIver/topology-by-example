@@ -15,6 +15,9 @@ example: "the noncompact almost disjoint motion space with a base of compact ope
 example_name: "the noncompact almost disjoint motion space with a base of compact open sets, countable homeomorphism group with fixed points"
 order: 3
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   module: TopologyByExample.Spaces.AlmostDisjointMotion.Spaces
 forms:

@@ -15,6 +15,9 @@ example: "the compact almost disjoint motion space, uncountable homeomorphism gr
 example_name: "the compact almost disjoint motion space, uncountable homeomorphism group with fixed points"
 order: 7
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   module: TopologyByExample.Spaces.AlmostDisjointMotion.Spaces
 forms:

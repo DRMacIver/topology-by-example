@@ -15,6 +15,9 @@ example: "the almost disjoint motion space, given by an ultrafilter, countable h
 example_name: "the almost disjoint motion space, given by an ultrafilter, countable homeomorphism group with a free element"
 order: 5
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   module: TopologyByExample.Spaces.AlmostDisjointMotion.Spaces
 forms:

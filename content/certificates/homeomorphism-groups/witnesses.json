@@ -8768,6 +8768,438 @@
     {
       "recipe": "almost-disjoint-motions-countable-fixed-points-compact",
       "pattern": "00101111101111001011000"
+    },
+    {
+      "recipe": "transcendental-split-torus",
+      "pattern": "00000110001100001111000"
+    },
+    {
+      "recipe": "cantor-group-with-rigid-subgroup-doubled-without-a-point",
+      "pattern": "00000111101101001100000"
+    },
+    {
+      "recipe": "ladder-of-doubled-cantor-groups",
+      "pattern": "00000111101111101100000"
+    },
+    {
+      "recipe": "reflected-graph-sum-infinite-rows",
+      "pattern": "00001000000100001100100"
+    },
+    {
+      "recipe": "prime-graph-sum-infinite-rows",
+      "pattern": "00010000000100001100100"
+    },
+    {
+      "recipe": "prime-graph-sum-finite-rows",
+      "pattern": "00010100000100001100100"
+    },
+    {
+      "recipe": "one-point-compactified-boolean-graph",
+      "pattern": "00011000001010001011000"
+    },
+    {
+      "recipe": "uniquely-homogeneous-graphs-joined-at-a-point",
+      "pattern": "00011000001010001101100"
+    },
+    {
+      "recipe": "two-copies-of-stone-cech-rigid-dendrite-sum",
+      "pattern": "00011100000000001110000"
+    },
+    {
+      "recipe": "stone-cech-cayley-cyclic-two-fixed",
+      "pattern": "01111100000010001111000"
+    },
+    {
+      "pattern": "00000010001100001100100",
+      "recipe": "product(additive-graph-reflected-odd-characteristic-separable, rationals)"
+    },
+    {
+      "pattern": "00000010001100101100100",
+      "recipe": "product(additive-graph-reflected-odd-characteristic-nonseparable, rationals)"
+    },
+    {
+      "pattern": "00000010001110000000000",
+      "recipe": "product(lower-rays-open-long-ray, solution(tbe-op-6296))"
+    },
+    {
+      "pattern": "00000010001110001000000",
+      "recipe": "product(fused-contact-projective-words, solution(tbe-op-6296))"
+    },
+    {
+      "pattern": "00000010001110001001000",
+      "recipe": "product(fused-contact-projective-words, pseudo-arc)"
+    },
+    {
+      "pattern": "00000010001110001100000",
+      "recipe": "product(marked-contact-projective-words, solution(tbe-op-6296))"
+    },
+    {
+      "pattern": "00000010001110001101000",
+      "recipe": "product(escaping-contact-projective-words, pseudo-arc)"
+    },
+    {
+      "pattern": "00000010001110101101000",
+      "recipe": "product(escaping-contact-projective-words, long-line)"
+    },
+    {
+      "pattern": "00000011001110001000000",
+      "recipe": "product(free-ultrafilter-topology, solution(tbe-op-6296))"
+    },
+    {
+      "pattern": "00000011001110001100000",
+      "recipe": "product(real-projective-plane, solution(tbe-op-6296))"
+    },
+    {
+      "pattern": "00000011001110001101000",
+      "recipe": "product(escaping-contact-projective-line, pseudo-arc)"
+    },
+    {
+      "pattern": "00000011001110101101000",
+      "recipe": "product(escaping-contact-projective-line, long-line)"
+    },
+    {
+      "pattern": "00000110001100001110000",
+      "recipe": "product(cantor-set, transcendental-split-torus)"
+    },
+    {
+      "pattern": "00000110001100101110000",
+      "recipe": "product(homogeneous-cellularity-aleph-one, transcendental-split-torus)"
+    },
+    {
+      "pattern": "00000110001110001101000",
+      "recipe": "product(marked-contact-projective-words, pseudo-arc)"
+    },
+    {
+      "pattern": "00000111001110001011000",
+      "recipe": "product(almost-disjoint-motions-countable-fixed-points-compact, real-projective-plane)"
+    },
+    {
+      "pattern": "00000111001110001101000",
+      "recipe": "product(marked-contact-projective-line, pseudo-arc)"
+    },
+    {
+      "pattern": "00000111001110101011000",
+      "recipe": "product(almost-disjoint-motions-countable-fixed-points-compact, product(pseudo-arc, tychonoff-cube-two-to-c))"
+    },
+    {
+      "pattern": "00001000000100101100100",
+      "recipe": "sum(additive-graph-two-elements-nonseparable, reflected-graph-sum-infinite-rows)"
+    },
+    {
+      "pattern": "00001000001000001100100",
+      "recipe": "product(finite-discrete, uniquely-homogeneous-graphs-joined-at-a-point)"
+    },
+    {
+      "pattern": "00001000001000101100100",
+      "recipe": "sum(additive-graph-two-elements-nonseparable, product(uniquely-homogeneous-graphs-joined-at-a-point, finite-discrete))"
+    },
+    {
+      "pattern": "00001000001010001100100",
+      "recipe": "sum(uniquely-homogeneous-graphs-joined-at-a-point, three-point-discrete)"
+    },
+    {
+      "pattern": "00001000001010100001000",
+      "recipe": "product(punctured-radial-boolean-sum, sierpinski-cube)"
+    },
+    {
+      "pattern": "00001000001010101100100",
+      "recipe": "sum(additive-graph-reflected-odd-characteristic-nonseparable, uniquely-homogeneous-graphs-joined-at-a-point)"
+    },
+    {
+      "pattern": "00001000001100001100100",
+      "recipe": "sum(quadratic-graph-characteristic-two-infinite-rows-separable, three-point-discrete)"
+    },
+    {
+      "pattern": "00001000001100101100100",
+      "recipe": "sum(quadratic-graph-characteristic-two-infinite-rows-nonseparable, three-point-discrete)"
+    },
+    {
+      "pattern": "00001000001110001100100",
+      "recipe": "sum(quadratic-graph-reflected-odd-characteristic-infinite-rows-separable, one-point-space)"
+    },
+    {
+      "pattern": "00001000001110101100100",
+      "recipe": "sum(quadratic-graph-reflected-odd-characteristic-infinite-rows-nonseparable, one-point-space)"
+    },
+    {
+      "pattern": "00001010001100001001000",
+      "recipe": "product(affine-motions-countable-hausdorff, incidence-abelian-torsion)"
+    },
+    {
+      "pattern": "00001010001100001100100",
+      "recipe": "product(finite-discrete, quadratic-graph-odd-characteristic-infinite-rows-separable)"
+    },
+    {
+      "pattern": "00001010001100101001000",
+      "recipe": "product(affine-motions-uncountable-hausdorff, incidence-abelian-torsion)"
+    },
+    {
+      "pattern": "00001010001100101100100",
+      "recipe": "product(finite-discrete, quadratic-graph-odd-characteristic-infinite-rows-nonseparable)"
+    },
+    {
+      "pattern": "00001011001100001001000",
+      "recipe": "product(affine-motions-countable-hausdorff, incidence-boolean)"
+    },
+    {
+      "pattern": "00001011001100001100100",
+      "recipe": "product(finite-discrete, quadratic-graph-characteristic-two-infinite-rows-separable)"
+    },
+    {
+      "pattern": "00001011001100101001000",
+      "recipe": "product(affine-motions-uncountable-hausdorff, incidence-boolean)"
+    },
+    {
+      "pattern": "00001011001100101100100",
+      "recipe": "product(finite-discrete, quadratic-graph-characteristic-two-infinite-rows-nonseparable)"
+    },
+    {
+      "pattern": "00001011001101101000000",
+      "recipe": "product(finite-discrete, radial-boolean-sum)"
+    },
+    {
+      "pattern": "00001100001000101001000",
+      "recipe": "product(affine-motions-uncountable-hausdorff-test-set, double-cofinite-point(incidence-boolean))"
+    },
+    {
+      "pattern": "00001100001100101100100",
+      "recipe": "sum(additive-graph-two-elements-nonseparable, three-point-discrete)"
+    },
+    {
+      "pattern": "00001100001101001010000",
+      "recipe": "sum(almost-disjoint-motions-uncountable-free-compact, finite-discrete)"
+    },
+    {
+      "pattern": "00001100001110101100100",
+      "recipe": "sum(additive-graph-reflected-odd-characteristic-nonseparable, one-point-space)"
+    },
+    {
+      "pattern": "00001100001111001000000",
+      "recipe": "sum(almost-disjoint-motions-uncountable-free-compact-open-base, one-point-space)"
+    },
+    {
+      "pattern": "00001100001111001010000",
+      "recipe": "sum(almost-disjoint-motions-uncountable-free-compact, one-point-space)"
+    },
+    {
+      "pattern": "00001110001100001001000",
+      "recipe": "product(affine-motions-countable-hausdorff-test-set, incidence-abelian-torsion)"
+    },
+    {
+      "pattern": "00001110001100001100100",
+      "recipe": "product(additive-graph-reflected-odd-characteristic-separable, finite-discrete)"
+    },
+    {
+      "pattern": "00001110001100101001000",
+      "recipe": "product(affine-motions-uncountable-hausdorff-test-set, incidence-abelian-torsion)"
+    },
+    {
+      "pattern": "00001110001100101100100",
+      "recipe": "product(additive-graph-reflected-odd-characteristic-nonseparable, finite-discrete)"
+    },
+    {
+      "pattern": "00001111001100001001000",
+      "recipe": "product(affine-motions-countable-hausdorff-test-set, incidence-boolean)"
+    },
+    {
+      "pattern": "00001111001100001100100",
+      "recipe": "product(finite-discrete, quadratic-graph-characteristic-two-finite-rows-separable)"
+    },
+    {
+      "pattern": "00001111001100101001000",
+      "recipe": "product(affine-motions-uncountable-hausdorff-test-set, incidence-boolean)"
+    },
+    {
+      "pattern": "00001111001100101100100",
+      "recipe": "product(finite-discrete, quadratic-graph-characteristic-two-finite-rows-nonseparable)"
+    },
+    {
+      "pattern": "00001111001100111100000",
+      "recipe": "product(additive-graph-two-elements-nonmetrizable, finite-discrete)"
+    },
+    {
+      "pattern": "00001111001100111100100",
+      "recipe": "product(additive-graph-two-elements-nonseparable, finite-discrete)"
+    },
+    {
+      "pattern": "00001111001101001000000",
+      "recipe": "product(almost-disjoint-motions-uncountable-free-compact-open-base, finite-discrete)"
+    },
+    {
+      "pattern": "00001111001101001010000",
+      "recipe": "product(almost-disjoint-motions-uncountable-free-compact, finite-discrete)"
+    },
+    {
+      "pattern": "00010000000000001100100",
+      "recipe": "sum(quadratic-graph-characteristic-zero-infinite-rows-separable, two-rigid-dendrites)"
+    },
+    {
+      "pattern": "00010000000000101100100",
+      "recipe": "sum(prime-graph-sum-infinite-rows, cayley-reals)"
+    },
+    {
+      "pattern": "00010000000010001100100",
+      "recipe": "sum(quadratic-graph-characteristic-zero-infinite-rows-separable, rigid-dendrite)"
+    },
+    {
+      "pattern": "00010000000010101100100",
+      "recipe": "sum(prime-graph-sum-infinite-rows, cayley-reals-fixed)"
+    },
+    {
+      "pattern": "00010000000100001100000",
+      "recipe": "sum(prime-graph-sum-finite-rows, solution(tbe-op-6203))"
+    },
+    {
+      "pattern": "00010000000100101100100",
+      "recipe": "sum(additive-graph-two-elements-nonseparable, prime-graph-sum-infinite-rows)"
+    },
+    {
+      "pattern": "00010000001010101100100",
+      "recipe": "sum(quadratic-graph-characteristic-zero-finite-rows-nonseparable, uniquely-homogeneous-graphs-joined-at-a-point)"
+    },
+    {
+      "pattern": "00010000001100001100100",
+      "recipe": "sum(quadratic-graph-characteristic-zero-infinite-rows-separable, finite-discrete)"
+    },
+    {
+      "pattern": "00010000001100101100100",
+      "recipe": "sum(quadratic-graph-characteristic-zero-infinite-rows-nonseparable, finite-discrete)"
+    },
+    {
+      "pattern": "00010000001110001100100",
+      "recipe": "sum(quadratic-graph-characteristic-zero-infinite-rows-separable, one-point-space)"
+    },
+    {
+      "pattern": "00010000001110101100100",
+      "recipe": "sum(quadratic-graph-characteristic-zero-infinite-rows-nonseparable, one-point-space)"
+    },
+    {
+      "pattern": "00010100000100001100000",
+      "recipe": "sum(prime-graph-sum-finite-rows, solution(tbe-op-6208))"
+    },
+    {
+      "pattern": "00010100000100101100100",
+      "recipe": "sum(additive-graph-two-elements-nonseparable, prime-graph-sum-finite-rows)"
+    },
+    {
+      "pattern": "00010100001010100001000",
+      "recipe": "sierpinski-join(hg-closed-extension-136c741379, quadratic-graph-characteristic-two-finite-rows-nonseparable)"
+    },
+    {
+      "pattern": "00010100001100001100100",
+      "recipe": "sum(quadratic-graph-characteristic-zero-finite-rows-separable, finite-discrete)"
+    },
+    {
+      "pattern": "00010100001100101100100",
+      "recipe": "sum(quadratic-graph-characteristic-zero-finite-rows-nonseparable, finite-discrete)"
+    },
+    {
+      "pattern": "00010100001110001100100",
+      "recipe": "sum(quadratic-graph-characteristic-zero-finite-rows-separable, one-point-space)"
+    },
+    {
+      "pattern": "00010100001110101100100",
+      "recipe": "sum(quadratic-graph-characteristic-zero-finite-rows-nonseparable, one-point-space)"
+    },
+    {
+      "pattern": "00011000000000001100100",
+      "recipe": "sum(quadratic-graph-characteristic-two-infinite-rows-separable, two-rigid-dendrites)"
+    },
+    {
+      "pattern": "00011000000000101100100",
+      "recipe": "sum(quadratic-graph-characteristic-two-infinite-rows-nonseparable, cayley-cyclic-two)"
+    },
+    {
+      "pattern": "00011000000010001100100",
+      "recipe": "sum(uniquely-homogeneous-graphs-joined-at-a-point, rigid-dendrite)"
+    },
+    {
+      "pattern": "00011000000010101100100",
+      "recipe": "sum(uniquely-homogeneous-graphs-joined-at-a-point, rigid-square-bouquet)"
+    },
+    {
+      "pattern": "00011000001010001010000",
+      "recipe": "sum(one-point-compactified-boolean-graph, finite-discrete)"
+    },
+    {
+      "pattern": "00011000001010001100100",
+      "recipe": "sum(uniquely-homogeneous-graphs-joined-at-a-point, finite-discrete)"
+    },
+    {
+      "pattern": "00011000001010100001000",
+      "recipe": "sierpinski-join(uniquely-homogeneous-graphs-joined-at-a-point, quadratic-graph-characteristic-two-finite-rows-nonseparable)"
+    },
+    {
+      "pattern": "00011000001010101100100",
+      "recipe": "sum(additive-graph-two-elements-nonseparable, uniquely-homogeneous-graphs-joined-at-a-point)"
+    },
+    {
+      "pattern": "00011000001100001100100",
+      "recipe": "sum(quadratic-graph-characteristic-two-infinite-rows-separable, finite-discrete)"
+    },
+    {
+      "pattern": "00011000001100101100100",
+      "recipe": "sum(quadratic-graph-characteristic-two-infinite-rows-nonseparable, finite-discrete)"
+    },
+    {
+      "pattern": "00011000001110001100100",
+      "recipe": "sum(quadratic-graph-characteristic-two-infinite-rows-separable, one-point-space)"
+    },
+    {
+      "pattern": "00011000001110101100100",
+      "recipe": "sum(quadratic-graph-characteristic-two-infinite-rows-nonseparable, one-point-space)"
+    },
+    {
+      "pattern": "00011100001010100001000",
+      "recipe": "sierpinski-join(quadratic-graph-characteristic-two-finite-rows-separable, sum(additive-graph-two-elements-nonseparable, one-point-space))"
+    },
+    {
+      "pattern": "00011100001100101100100",
+      "recipe": "sum(additive-graph-two-elements-nonseparable, finite-discrete)"
+    },
+    {
+      "pattern": "00011100001110101100100",
+      "recipe": "sum(additive-graph-two-elements-nonseparable, one-point-space)"
+    },
+    {
+      "pattern": "00100011001100001010000",
+      "recipe": "product(finite-discrete, integers-dihedral-closed-sets)"
+    },
+    {
+      "pattern": "00101000001101001000000",
+      "recipe": "sum(almost-disjoint-motions-countable-free-ultrafilter, finite-discrete)"
+    },
+    {
+      "pattern": "00101000001111001000000",
+      "recipe": "sum(almost-disjoint-motions-countable-free-ultrafilter, one-point-space)"
+    },
+    {
+      "pattern": "00101011001101001000000",
+      "recipe": "product(almost-disjoint-motions-countable-free-ultrafilter, finite-discrete)"
+    },
+    {
+      "pattern": "00101100001101001000000",
+      "recipe": "sum(almost-disjoint-motions-countable-free-compact-open-base, finite-discrete)"
+    },
+    {
+      "pattern": "00101100001101001010000",
+      "recipe": "sum(almost-disjoint-motions-countable-free-compact, finite-discrete)"
+    },
+    {
+      "pattern": "00101100001111001000000",
+      "recipe": "sum(almost-disjoint-motions-countable-free-compact-open-base, one-point-space)"
+    },
+    {
+      "pattern": "00101100001111001010000",
+      "recipe": "sum(almost-disjoint-motions-countable-free-compact, one-point-space)"
+    },
+    {
+      "pattern": "00101111001101001000000",
+      "recipe": "product(almost-disjoint-motions-countable-free-compact-open-base, finite-discrete)"
+    },
+    {
+      "pattern": "00101111001101001010000",
+      "recipe": "product(almost-disjoint-motions-countable-free-compact, finite-discrete)"
     }
   ]
 }

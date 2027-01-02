@@ -105,6 +105,22 @@ and square to the identity, yet the group has
 [cardinality continuum](../spaces/van-mill-boolean-group/results/cardinality.md).
 Removing a point leaves a [rigid space](../spaces/punctured-van-mill-group/rigid.md).
 
+## Prescribing the homeomorphisms
+
+Several constructions start from a group of permutations and choose a topology whose
+homeomorphisms are exactly these permutations. For a countable permutation group satisfying some
+conditions, the [marked](../families/marked-contact-topologies/index.md),
+[escaping](../families/escaping-contact-topologies/index.md) and
+[fused](../families/fused-contact-topologies/index.md) contact topologies do this on the
+underlying countable set. The [periodic motion spaces](../families/periodic-motion-spaces/index.md)
+and the [almost disjoint motion spaces](../families/almost-disjoint-motion-spaces/index.md) give
+periodic groups and spaces with local motions.
+
+Graphs of suitable functions give [uniquely homogeneous](../properties/uniquely-homogeneous.md)
+connected spaces. The [additive](../families/additive-transversal-graphs/index.md) and
+[quadratic](../families/quadratic-transversal-graphs/index.md) transversal graphs include metrizable
+ones whose homeomorphisms are all periodic.
+
 ## Homeomorphisms of sums
 
 Two [rigid](../properties/rigid.md) spaces can have a
@@ -147,15 +163,16 @@ The classification is partial. A combination left unresolved may still
 have a known example or obstruction in the literature.
 
 Each unanswered combination entails a shorter existence question.
-For instance, if the group is countably infinite and the space is
+For instance, if the homeomorphism group is
+[countable](../properties/countable-homeomorphism-group.md) with an element of
+[infinite order](../properties/torsion-homeomorphism-group.md) and the space is
 [strongly locally homogeneous](../properties/strongly-locally-homogeneous.md),
 then one already has to decide whether
-[these two requirements can hold together](../problems/countably-many-symmetries-local-homogeneity.md).
-Finiteness, countability and local homogeneity give three separate tests.
-Dropping infinitude allows a singleton. Dropping countability allows
-an infinite discrete space. Dropping local homogeneity allows the
-[affine order](../spaces/affine-order/index.md), where the homeomorphisms
-are precisely the left translations of a countably infinite group.
+[these three requirements can hold together](../problems/homeomorphism-groups-after-punctures.md).
+Any two of them can. An infinite discrete space has local motions and a homeomorphism of infinite
+order. A singleton has local motions and a finite group. The
+[affine order](../spaces/affine-order/index.md) has a countable group containing translations of
+infinite order.
 
 For every question used here, every proper subcollection of its signed
 conditions has an example, keeping $T_0$ throughout. An example for the
