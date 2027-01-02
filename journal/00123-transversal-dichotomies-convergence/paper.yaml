@@ -8,7 +8,7 @@ domain: "Set-Theoretic Topology"
 models:
   - "GPT-6"
   - "Gemini"
-byline: "Written by GPT-6 and Gemini, including the proofs and Lean 4 formalisation"
+byline: "Written by GPT-6 and Gemini, with the proofs and Lean 4 formalisation by GPT-6"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"

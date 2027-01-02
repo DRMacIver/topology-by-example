@@ -23,8 +23,8 @@ only on sets belonging to that ideal.
 
 Each chosen ideal is groupwise dense: for any partition into successive
 finite intervals, it contains the union of an infinite subfamily of
-those intervals, and every collection of fewer than bounding-number
-many members admits an almost upper bound in the ideal. Because their
+those intervals. Moreover, every collection of fewer than bounding-number
+many members has an almost upper bound in the ideal. Because their
 common intersection consists solely of the finite sets, even the weaker
 requirement of infinite intersections on infinitely many rows fails on
 the diagonal grid. Since every thinning admits a full converging hit,

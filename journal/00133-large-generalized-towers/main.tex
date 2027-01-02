@@ -471,10 +471,7 @@ assertion applied to $u+1$ since $Y$ is uncountable.
 \end{proof}
 
 In particular, $Y$ is never a $\lambda'$-set in Cantor space.
-Lemma~\ref{lem:gap} gives directly that $\Fin$ is not $G_\delta$ in $L$
-(an obstruction also implied by Theorem~\ref{thm:quotient}, since if
-$\Fin$ were relatively $G_\delta$ in $L$ then $L=Y\cup\Fin$ would
-remain a $\lambda$-set and $\Psi(L)$ would be pseudonormal).
+Lemma~\ref{lem:gap} gives directly that $\Fin$ is not $G_\delta$ in $L$.
 The points that obstruct this separation have a positive role in
 the next result. We include the selection argument for the exact
 indexed form needed here. For the covering theorem on finite
@@ -512,9 +509,9 @@ $L$ belongs to $U_{n,m_n}$ for all sufficiently large $n$.
 
 An open cover $\UU$ of $L$ by proper subsets is an
 \emph{$\omega$-cover} if every finite subset of $L$ is contained in
-some member of $\UU$, and a countable sequence $(V_n)$ of distinct open
+some member of $\UU$, and an infinite family of open
 subsets of $L$ is a \emph{$\gamma$-cover} if every point of $L$ lies in
-all but finitely many $V_n$. The space $L$ has the
+all but finitely many of its members. The space $L$ has the
 \emph{property $\gamma$ of Gerlits and Nagy} \cite{GN} if from every
 sequence $(\UU_n)$ of open $\omega$-covers of $L$ one can select
 $V_n\in\UU_n$ whose range $\{V_n:n\in\N\}$ is a $\gamma$-cover.
@@ -733,9 +730,9 @@ If every countable subset of $Z$ is relatively $G_\delta$ in $Z$, pick
 inductively two distinct points from each $S_n$ avoiding all earlier
 choices, and let $P$ be the countable set of first choices. In a $T_1$
 space every singleton is closed, so $P$ is a countable union of closed
-sets; here the $T_1$ property follows because each singleton $\{z\}$ is
-relatively $G_\delta$, so any other point $w\ne z$ lies in an open set
-omitting $z$, showing $\{z\}$ is closed in $Z$. Since $P$ is also
+sets; here the $T_1$ property follows because every singleton is
+relatively $G_\delta$: if $w\ne z$, some open set contains $w$ and omits
+$z$, so $\{z\}$ is closed in $Z$. Since $P$ is also
 relatively $G_\delta$ in $Z$, its complement $Z\setminus P$ is a
 countable union of relatively closed subsets of $Z$. Taking closures in
 the ambient second countable space of the singletons of $P$ and of the
@@ -794,8 +791,8 @@ $\Psi(T)$ implies $|T|\le\aleph_1$, by Lemma~\ref{lem:trace}
 and the branch criterion. Under the second, Theorem~\ref{thm:quotient}
 gives one example of each at size $\aleph_2$ and a closed map
 between the compacta. Also under the first there is no cofinite
-scale of size $\cont$. Indeed, fix pairwise disjoint finite blocks
-$D_i\subseteq\N$ with $|D_i|=i+1$ for $i\in\N$, and let $\ED$ consist of
+scale of size $\cont$. Indeed, fix a partition $(D_i)$ of $\N$ into
+finite blocks with $|D_i|=i+1$, and let $\ED$ consist of
 the subsets of $\N$ having uniformly bounded intersection sizes with
 all $D_i$. This is $F_\sigma$ by fixing the bound, and
 closed below $\bb=\aleph_1$ since every ideal contains the double

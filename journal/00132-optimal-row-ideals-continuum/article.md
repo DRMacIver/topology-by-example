@@ -29,21 +29,20 @@ This separation does not require naming a specific ideal. In the trace
 model, whenever a space can keep tails of infinitely many disjoint
 rows it can keep tails of all of them. In the row-bounds model, a
 countable Hausdorff Fréchet–Urysohn space with one nonisolated point
-witnesses that $\alpha_{1.5}$ can hold without $\alpha_1$. Whether
-every nested triple $(B,H,T)$ still admits an optimal realisation $X$
-whose countable power $X^{\mathbb N}$ is strongly Fréchet–Urysohn
-whenever $T$ is tall under $\mathfrak p<\mathfrak c$ remains open as
-Open Question 7.1 (TBE-OP-11787).
+witnesses that $\alpha_{1.5}$ can hold without $\alpha_1$. Open
+Question 7.1 (TBE-OP-11787, new) asks whether it is consistent that
+$\mathfrak p<\mathfrak c$ and every nested triple $(B,H,T)$ has an optimal
+realisation at the unique nonisolated point of a countable Hausdorff
+Fréchet–Urysohn space $X$, with $X^{\mathbb N}$ strongly Fréchet–Urysohn
+whenever $T$ is tall.
 
 ### Controlling convergence
 
 Convergence is controlled by generating an ideal of permitted sets
 along a well-ordering of length $\omega_2$, where each new generator
 may draw on countably many earlier ones only after discarding a finite
-initial segment of each. To prevent unintended sets from becoming
-convergent, each generator carries a delay threshold bounding the finite
-omissions made on late stages. Whenever a candidate avoiding all finite
-unions threatens to fall inside a generator through an earlier stage,
-either that earlier delay has not yet been reached or the discarded
-segment removes the point, using a combinatorial bound system built
-before choosing any triple of ideals.
+initial segment of each. Every generator has a delay after which
+our choices miss it. If a late choice threatens to enter a generator
+through an earlier one, either that earlier delay has passed, so the choice
+already misses it, or the discarded segment is long enough to remove the
+point. These bounds are constructed before any triple of ideals is chosen.

@@ -22,8 +22,8 @@ seven invariants leaves both $\alpha$-gaps undetermined. Nine profiles
 occur in the Laver model; ten arise from a finite-support iteration
 separating two [hitting principles for countable families](https://topologybyexample.com/journal/00128/);
 and eleven occur in the [random extension](https://topologybyexample.com/journal/00130/)
-where both transversal dichotomies first fail in powers strictly below
-the bounding number.
+where both transversal dichotomies can first fail in a power strictly
+below the bounding number.
 
 ### Separating $\alpha_1$ from $\alpha_{1.5}$ with random digits
 
@@ -33,7 +33,7 @@ $\alpha_{1.5}$, an arbitrary disjoint array of converging rows on the
 grid must admit one converging union of tails from infinitely many rows.
 A single random real reads the whole array: its even digits encode
 membership across all the rows, while its odd digits independently
-select an infinite set of rows. Because the digits are stochastically
-independent, the probability that an infinite selection includes labels
-outside a given array is controlled, leaving an infinite set of
-selected rows whose shifted union converges to the limit point.
+select an infinite set of rows. Independence of the
+even and odd digits controls the probability of selecting the label of a
+given point. After removing a finite part of each selected row, the union
+converges to the limit point.
