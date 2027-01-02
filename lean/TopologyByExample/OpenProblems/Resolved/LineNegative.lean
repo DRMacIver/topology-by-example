@@ -5,38 +5,32 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.LinePositive
-import TopologyByExample.Spaces.PeriodicMotion.Line.Chart
-import TopologyByExample.Spaces.PeriodicMotion.Line.Color
+public import TopologyByExample.OpenProblems.HomeomorphismProfiles
+import TopologyByExample.Spaces.PeriodicMotion.Space
 
 /-!
-# A projective realization with discontinuous compact-open operations
+# A projective space with discontinuous compact-open operations
 
-Use the affine chart on which the shears at coordinate zero act by translation.
+The countable Hausdorff space of projective motions in which compact sets are finite.
 
 This file was written by Codex (OpenAI's GPT-6 model) working under the direction
-of Evgenii Pavlov.
+of Evgenii Pavlov. Reorganised as an adapter to the library by Claude (Anthropic's AI model)
+working under the direction of David R. MacIver.
 -/
 
-open Set
-open TopologyByExample.ContactRigid
-open TopologyByExample.TorsionAction
+public section
+
+open TopologyByExample.PeriodicMotion TopologyByExample.PeriodicMotion.Space
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
 
 namespace TopologyByExample.OpenProblems.Resolved.Motion.Line
 
-open TopologyByExample.PeriodicMotion TopologyByExample.PeriodicMotion.Line
-
-/-- TBE-OP-6298. The projective realization with no compact-open group. -/
-public theorem op6298 : HomeomorphismProfile00001011101110001101000 := by
-  have : Countable F := countable_field
-  obtain ⟨c, hp, -⟩ := Line.patterns_exists F
-  have r := Line.rich hp
-  obtain ⟨t, ht, hconn, hc, he, hm, _, _, _, hf⟩ :=
-    decorated_rich r (separates two r) (of_two two) (pt F) ∅ (by simp) (by simp)
-  obtain ⟨htwo, htor, hnc, hnm, hcnt, hslh, hcdh, _⟩ :=
-    properties (Line.uncountable F) (Line.faithful r) two hm period hc he
-  exact ⟨P F, t, htwo, htor, hnc, ht, hconn, hnm, hcnt,
-    bad hc (hf rfl) hm, hfpp he, hslh, hcdh⟩
+/-- TBE-OP-6298. The countable Hausdorff projective space with finite compact sets. -/
+theorem op6298 : HomeomorphismProfile00001011101110001101000 :=
+  ⟨Space ⟨true, false, true, false⟩, inferInstance, inferInstance, inferInstance,
+    not_compactSpace _, t2Space rfl, inferInstance, not_metrizableSpace _,
+    not_countableHomeomorphismGroup _, not_compactOpenHomeoGroup rfl,
+    homeomorphismFixedPointProperty rfl, not_stronglyLocallyHomogeneousSpace _,
+    not_countableDenseHomogeneousSpace rfl⟩
 
 end TopologyByExample.OpenProblems.Resolved.Motion.Line
