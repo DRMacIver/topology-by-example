@@ -87,26 +87,6 @@ variable {s} (h : s.Nonregular w)
 
 include h
 
-theorem old_fixed (ho : M.Ordinal a) : s.turn a = a := by
-  obtain ⟨x, y, hx, hy, hn, _⟩ := h.gap
-  have hn' : ¬ M.Ordinal s.left := fun hh => hn (hh.1 x hx y hy)
-  apply s.fixed
-  · exact fun e => hn' (e ▸ ho)
-  · rintro rfl
-    exact hn' (ho.mem ((h.singleton _).mpr rfl))
-
-theorem new_fixed (ho : s.model.Ordinal a) : s.turn a = a := by
-  apply s.fixed
-  · rintro rfl
-    exact ho.not_self ((h.self _).mpr rfl)
-  · rintro rfl
-    obtain ⟨x, y, hx, hy, hn, he⟩ := h.gap
-    have hxy : s.model.mem y x := (s.mem_fixed he).mpr hy
-    have hr : s.model.mem x s.right := by rw [s.mem, s.turn_right]; exact hx
-    have h' : s.model.mem y s.right := ho.1 _ hr _ hxy
-    rw [s.mem, s.turn_right] at h'
-    exact hn h'
-
 theorem ordinal : s.model.Ordinal a ↔ M.Ordinal a := by
   constructor
   · intro ho

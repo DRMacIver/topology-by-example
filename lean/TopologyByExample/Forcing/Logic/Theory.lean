@@ -67,8 +67,12 @@ def zf : AxiomSystem where
     | .separation | .collection => True
     | _ => False
 
-/-- ZFC, using a surjection from an ordinal to express well-orderability. -/
-def zfc : AxiomSystem := zf.add .ordinalChoice
+/-- ZFC with choice functions. Dropping Foundation leaves Choice intact. -/
+def zfc : AxiomSystem := zf.add .choice
+
+/-- The original TBE presentation, retained for existing certificates.
+The comparison with choice functions depends on Foundation. -/
+def legacyZFC : AxiomSystem := zf.add .legacyOrdinalChoice
 
 /-- ZF with countable choice for arbitrary sets. -/
 def zfCC : AxiomSystem := zf.add .countableChoice
@@ -79,11 +83,11 @@ def zfRealChoice : AxiomSystem := zf.add .realChoice
 /-- ZF with dependent choice. -/
 def zfDC : AxiomSystem := zf.add .dependentChoice
 
-/-- ZF together with the failure of the well-ordering principle. -/
-def zfNotChoice : AxiomSystem := zf.assuming (.not zfcChoice) rfl
+/-- ZF together with the failure of choice functions. -/
+def zfNotChoice : AxiomSystem := zf.assuming (.not choiceFunctions) rfl
 
 /-- Dependent choice holds, but the axiom of choice fails. -/
-def zfDCNotChoice : AxiomSystem := zfDC.assuming (.not zfcChoice) rfl
+def zfDCNotChoice : AxiomSystem := zfDC.assuming (.not choiceFunctions) rfl
 
 /-- A presentation without Foundation, using inductive Infinity and functional
 Replacement. Use `add .choice` to request choice functions in this setting. -/
@@ -144,7 +148,7 @@ theorem models_assuming (S : AxiomSystem) {φ : ZFFormula} (hs : φ.IsSentence) 
   · exact hp
   · exact h ψ (.inr he)
 
-theorem profile_ordinalChoice : M.profile .ordinalChoice ↔ M.Holds zfcChoice :=
+theorem profile_legacyOrdinalChoice : M.profile .legacyOrdinalChoice ↔ M.Holds zfcChoice :=
   ⟨fun h => h _ rfl, fun h _ e => Eq.mpr (congrArg M.Holds e) h⟩
 
 theorem profile_choice : M.profile .choice ↔ M.Holds choiceFunctions :=
@@ -162,14 +166,18 @@ theorem profile_realChoice : M.profile .realChoice ↔ M.Holds countableRealChoi
 theorem profile_dependentChoice : M.profile .dependentChoice ↔ M.Holds dependentChoice :=
   ⟨fun h => h _ rfl, fun h _ e => Eq.mpr (congrArg M.Holds e) h⟩
 
+theorem models_legacyZFC :
+    M.Models AxiomSystem.legacyZFC.theory ↔ M.Models AxiomSystem.zf.theory ∧ M.Holds zfcChoice :=
+  (M.models_add _ _).trans (and_congr_right fun _ => M.profile_legacyOrdinalChoice)
+
 theorem models_zfc :
-    M.Models AxiomSystem.zfc.theory ↔ M.Models AxiomSystem.zf.theory ∧ M.Holds zfcChoice :=
-  (M.models_add _ _).trans (and_congr_right fun _ => M.profile_ordinalChoice)
+    M.Models AxiomSystem.zfc.theory ↔ M.Models AxiomSystem.zf.theory ∧ M.Holds choiceFunctions :=
+  (M.models_add _ _).trans (and_congr_right fun _ => M.profile_choice)
 
 theorem models_zfNotChoice :
     M.Models AxiomSystem.zfNotChoice.theory ↔
-      M.Models AxiomSystem.zf.theory ∧ ¬ M.Holds zfcChoice :=
-  (M.models_assuming _ (φ := .not zfcChoice) rfl).trans
+      M.Models AxiomSystem.zf.theory ∧ ¬ M.Holds choiceFunctions :=
+  (M.models_assuming _ (φ := .not choiceFunctions) rfl).trans
     (and_congr_right fun _ => M.holds_not rfl)
 
 /-- Every ZF model belongs to exactly one side of the Choice split. -/
@@ -177,7 +185,7 @@ theorem choice_split :
     M.Models AxiomSystem.zf.theory ↔
       M.Models AxiomSystem.zfc.theory ∨ M.Models AxiomSystem.zfNotChoice.theory := by
   rw [models_zfc, models_zfNotChoice]
-  exact ⟨fun h => (Classical.em (M.Holds zfcChoice)).imp (And.intro h) (And.intro h),
+  exact ⟨fun h => (Classical.em (M.Holds choiceFunctions)).imp (And.intro h) (And.intro h),
     fun h => h.elim And.left And.left⟩
 
 theorem not_both_choice (h : M.Models AxiomSystem.zfc.theory) :

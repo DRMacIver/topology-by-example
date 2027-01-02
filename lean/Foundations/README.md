@@ -55,13 +55,44 @@ its additional sentences. These requirements are lower bounds. In
 particular `S.drop .choice` leaves the truth of Choice open. To require
 failure of choice functions, use `S.assuming choiceFunctions.not rfl`.
 
-Use `.choice` for choice functions. The older transitive-model interface
-uses `.ordinalChoice` for surjections from ordinals. In particular
-`AxiomSystem.zfc` uses the latter. Keep the distinction visible when
-changing Foundation. Similarly, natural numbers use the least inductive
-set, and countability means an injection into that set. Induction in a
-general model is for definable predicates. Only a separate argument
-such as `NameModel.Ground.read` allows a name to be read as a Lean numeral.
+Use `.choice` for choice functions. A strict ordinal in this library is
+internally well-ordered by membership. `M.OrdinalChoice` says that every set
+is an image of such an ordinal. `OrdinalChoice.equivalence` proves its
+equivalence to choice functions over `zfWithoutFoundation`. The theorem
+`wellOrderable_iff` even works one set at a time.
+
+The default `AxiomSystem.zfc` uses choice functions.
+`AxiomSystem.zfc_equivalence` lets you replay proofs between this
+presentation and `legacyZFC`, the one used in TBE's `zfcTheory` certificates.
+The latter uses `.legacyOrdinalChoice`. Its sentence `zfcChoice` tests
+whether a set is a transitive set of transitive sets.
+
+Here is a reason to track the presentation. `legacy_countermodel` gives
+a countable model satisfying every remaining sentence of `legacyZFC`
+after Foundation is dropped, in which Choice fails. The model has
+self-singletons. Every set is an image of a set of these objects, and
+such a source passes the older ordinal test. The construction preserves
+all fourteen topology answers of the starting model.
+
+```lean
+import TopologyByExample.Forcing.Logic
+
+open TopologyByExample.Forcing AxiomSystem MembershipModel.Topology
+
+example : Provable (zfc.drop .foundation).theory CantorSequential.formula :=
+  zfc_drop_sequential
+
+example : legacyZFC.Needs CantorSequential.formula .foundation :=
+  legacyZFC_sequential_needs.1
+```
+
+This example concerns sequentiality. Sequential compactness of Cantor
+space already follows from the six axioms in the first example.
+
+Natural numbers use the least inductive set, and countability means an
+injection into that set. Induction in a general model is for definable
+predicates. Only a separate argument such as `NameModel.Ground.read`
+allows a name to be read as a Lean numeral.
 
 ## From a model proof to a forcing rule
 
@@ -136,9 +167,15 @@ All paths below are module names under `TopologyByExample.Forcing.Logic`.
 | `Principles`, `Answers` | the fourteen questions, signed lists and choice profiles |
 | `Compile`, `DefinitionTests` | `derive_membership` for declarations, `set_definable` for local proofs |
 | `FiniteInduction`, `Recursion` | induction on internal finite sets and recursion into a fixed set |
+| `Restrictions`, `OrdinalRecursion` | `M.restrictTo f i`, `ho.recursionIn` with a fixed target, `ho.recursion` with Replacement |
+| `Hartogs`, `ChoicePresentations` | `exists_hartogs`, `ordinalChoice_iff`, `legacy_iff` |
 | `CubeLaws` | `CubeSplitting.proof`, `CountableCubes.proof` |
 | `CantorChoice` | `CantorTight.equivalence`, `CantorFrechet.equivalence` |
+| `LegacyCountermodel`, `LegacyCosts` | `legacy_countermodel`, `zfc_drop_sequential`, `legacyZFC_sequential_needs` |
 | `SwitchPrinciples`, `Invariance` | changing Foundation while retaining answers to the fourteen questions |
+| `CantorJ`, `MultipleChoiceLaw` | `J.implies_realChoice`, `Hp.implies_choice` |
+| `CohenRow` | `BinaryCohen.row` forces the joint failure of J and Hp |
+| `ParameterTests`, `OperationTests` | using definable parameters and operations in a comprehension |
 | `Laws`, `ForcedLaws` | `derive_law` and `derive_forcing_law` |
 | `ForcingPrinciples`, `Decisions` | forced questions and simultaneous decisions of their truth values |
 | `ForcedTheory`, `SymmetricZF` | closure assumptions for individual axioms, and `K.forces_zf` |

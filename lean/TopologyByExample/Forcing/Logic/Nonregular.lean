@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.Logic.SwitchSizes
 public import TopologyByExample.Forcing.Logic.OmegaInfinity
 public import TopologyByExample.Forcing.Logic.Consequences
+public import TopologyByExample.Forcing.Logic.Ordinals
+public import TopologyByExample.Forcing.Logic.Transposition
 
 /-!
 # Dropping Foundation without changing the choice profile
@@ -37,7 +39,7 @@ variable {M : MembershipModel.{u}}
 and the ordinal-surjection test for Choice. In particular this compares
 negative as well as positive answers about the choice principles. -/
 def Agrees (M N : MembershipModel.{u}) : Prop :=
-  ∀ a : SetAxiom, a ≠ .foundation → a ≠ .ordinalChoice →
+  ∀ a : SetAxiom, a ≠ .foundation → a ≠ .legacyOrdinalChoice →
     (M.profile a ↔ N.profile a)
 
 namespace Switch
@@ -52,7 +54,7 @@ theorem agrees (hw : M.Naturals w) (hn : s.FixedOn w)
   cases a with
   | foundation => exact (hf rfl).elim
   | omegaInfinity => exact iff_of_true (omega_of_infinity hi) (omega_of_infinity Has.holds)
-  | ordinalChoice => exact (hc rfl).elim
+  | legacyOrdinalChoice => exact (hc rfl).elim
   | extensionality | pairing | union | powerset => exact iff_of_true Has.holds Has.holds
   | infinity => exact iff_of_true hi Has.holds
   | separation => exact s.separation_iff
@@ -78,9 +80,8 @@ theorem Naturals.single_not_mem [M.Has .pairing] [M.Has .separation] [M.Has .ext
   · obtain rfl := (mem_single a e).mp r
     exact he b h
 
-/-- Switching two non-ordinals can make a set its own singleton.
-The gap witnesses failure of transitivity of the first container,
-and persists when that container is moved. -/
+/-- Sufficient conditions for changing Foundation while preserving
+arithmetic and all strict ordinals. -/
 structure Switch.Nonregular (s : Switch M) (w : M.Domain) : Prop where
   /-- The chosen copy of the natural numbers. -/
   natural : M.Naturals w
@@ -88,14 +89,17 @@ structure Switch.Nonregular (s : Switch M) (w : M.Domain) : Prop where
   numbers : s.FixedOn w
   /-- Every set of numbers keeps its members. -/
   reals : ∀ r, M.Real w r → s.turn r = r
-  /-- The second container holds exactly the first. -/
-  singleton : ∀ x, M.mem x s.right ↔ x = s.left
-  /-- A failure of transitivity witnessed by a fixed intermediate object. -/
-  gap : ∃ a b, M.mem a s.left ∧ M.mem b a ∧ ¬ M.mem b s.left ∧ s.turn a = a
+  /-- The changed structure contains a self-singleton. -/
+  self : ∃ x, ∀ y, s.model.mem y x ↔ y = x
+  /-- No original ordinal was moved. -/
+  old_fixed : ∀ {x}, M.Ordinal x → s.turn x = x
+  /-- No changed column became an ordinal. -/
+  new_fixed : ∀ {x}, s.model.Ordinal x → s.turn x = x
 
-theorem Switch.Nonregular.self {s : Switch M} {w : M.Domain} (h : s.Nonregular w) (y) :
-    s.model.mem y s.left ↔ y = s.left := by
-  rw [s.mem, s.turn_left, h.singleton]
+theorem Switch.Nonregular.no_foundation {s : Switch M} {w : M.Domain} (h : s.Nonregular w) :
+    ¬ s.model.Holds zfcFoundation := by
+  obtain ⟨_, hx⟩ := h.self
+  exact (self_singleton hx).1
 
 /-- Pairing and Separation already suffice to construct the switch
 once the least inductive set exists. -/
@@ -108,13 +112,14 @@ theorem Naturals.nonregular [M.Has .extensionality] [M.Has .pairing] [M.Has .sep
   have ha : ¬ M.mem a w := hw.single_not_mem he ((mem_single e e).mpr rfl)
   have hb : ¬ M.mem b w := hw.single_not_mem he ((mem_single _ _).mpr rfl)
   have hc : ¬ M.mem c w := hw.single_not_mem he ((mem_single _ _).mpr rfl)
-  let s : Switch M := ⟨b, c⟩
+  let t : Transposition M := ⟨b, c⟩
+  let s := t.asSwitch
   have hn : s.FixedOn w := fun _ hx =>
-    s.fixed (fun eq => hb (by rw [eq] at hx; exact hx))
+    t.fixed (fun eq => hb (by rw [eq] at hx; exact hx))
       (fun eq => hc (by rw [eq] at hx; exact hx))
   have hr : ∀ r, M.Real w r → s.turn r = r := by
     intro r h
-    apply s.fixed
+    apply t.fixed
     · rintro rfl
       exact ha (h _ ((mem_single _ _).mpr rfl))
     · rintro rfl
@@ -127,9 +132,35 @@ theorem Naturals.nonregular [M.Has .extensionality] [M.Has .pairing] [M.Has .sep
     intro z hz
     rw [(mem_single _ _).mp hz]
     exact hone
-  refine ⟨s, hw, hn, hr, mem_single b, a, M.single e, (mem_single _ _).mpr rfl,
-    (mem_single _ _).mpr rfl, ?_, hr a har⟩
-  exact fun h => ha ((mem_single _ _).mp h ▸ hone)
+  have no : ¬ M.mem (M.single e) b := fun h => ha ((mem_single _ _).mp h ▸ hone)
+  have self (x) : s.model.mem x b ↔ x = b := by
+    change M.mem x (t.turn t.left) ↔ _
+    rw [t.turn_left]
+    exact mem_single _ _
+  refine ⟨s, hw, hn, hr, ⟨b, self⟩, ?_, ?_⟩
+  · have bad : ¬ M.Ordinal b :=
+      fun ho => no (ho.1 a ((mem_single _ _).mpr rfl) _ ((mem_single _ _).mpr rfl))
+    intro x hx
+    apply t.fixed
+    · exact fun eq => bad (show M.Ordinal t.left from eq ▸ hx)
+    · intro eq
+      have hc' : M.Ordinal t.right := eq ▸ hx
+      exact bad (hc'.mem ((mem_single _ _).mpr rfl))
+  · intro x hx
+    apply t.fixed
+    · intro eq
+      have h : s.model.Ordinal t.left := eq ▸ hx
+      exact h.not_self ((self _).mpr rfl)
+    · intro eq
+      have h : s.model.Ordinal t.right := eq ▸ hx
+      have mem (y) : s.model.mem y c ↔ M.mem y b := by
+        change M.mem y (t.turn t.right) ↔ _
+        rw [t.turn_right]
+      apply no
+      apply (mem _).mp
+      apply h.1 a ((mem _).mpr ((mem_single _ _).mpr rfl))
+      rw [s.mem, hr a har]
+      exact (mem_single _ _).mpr rfl
 
 /-- The operation needs only the Zermelo axioms with inductive Infinity,
 without Foundation or Choice. It preserves Replacement and Collection
@@ -140,12 +171,12 @@ theorem exists_self_singleton (M : MembershipModel.{u}) [M.Has .extensionality]
       ∃ x, ∀ y, N.mem y x ↔ y = x := by
   obtain ⟨w, hw⟩ := exists_naturals (M := M)
   obtain ⟨s, h⟩ := hw.nonregular
-  exact ⟨s.model, s.agrees hw h.numbers h.reals, (self_singleton h.self).1, _, h.self⟩
+  exact ⟨s.model, s.agrees hw h.numbers h.reals, h.no_foundation, h.self⟩
 
 theorem Agrees.models {N : MembershipModel.{u}} (h : N.Agrees M)
     {S : AxiomSystem} (hm : M.Models S.theory)
     (hf : ¬ S.uses .foundation)
-    (hc : ¬ S.uses .ordinalChoice) (he : N.Models S.extra) : N.Models S.theory := by
+    (hc : ¬ S.uses .legacyOrdinalChoice) (he : N.Models S.extra) : N.Models S.theory := by
   refine (N.models_iff S).mpr ⟨fun a ha => ?_, he⟩
   have hu := (M.models_iff S).mp hm |>.1 a ha
   exact (h a (fun e => hf (e ▸ ha))

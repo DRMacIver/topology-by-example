@@ -25,6 +25,7 @@ public import TopologyByExample.Forcing.Logic.CantorIndependence
 public import TopologyByExample.Forcing.Logic.CohenJ
 public import TopologyByExample.Forcing.Logic.CohenRow
 public import TopologyByExample.Forcing.Logic.ForcingOrdinals
+public import TopologyByExample.Forcing.Logic.LegacyCosts
 
 /-!
 # The membership library

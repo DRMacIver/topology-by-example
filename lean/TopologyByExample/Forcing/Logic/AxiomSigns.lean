@@ -151,7 +151,7 @@ theorem Models.regularity_preserving (h : M.Models AxiomSystem.zf.theory) (b : B
     obtain ⟨w, hw⟩ := exists_naturals (M := M)
     obtain ⟨s, hs⟩ := hw.nonregular
     have he := s.agrees hw hs.numbers hs.reals
-    have hf := (self_singleton hs.self).1
+    have hf := hs.no_foundation
     refine ⟨s.model, (s.model.models_regularity false).mpr
       ⟨(s.model.models_add _ _).mpr ⟨he.withoutFoundation hm, ?_⟩,
         ⟨fun t => (hf t).elim, fun e => Bool.noConfusion e⟩⟩, he, keep hs⟩

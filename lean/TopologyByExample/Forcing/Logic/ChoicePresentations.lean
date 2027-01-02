@@ -74,13 +74,13 @@ theorem Models.choice_iff (h : M.Models zf.theory) : M.Holds zfcChoice ↔ M.Hol
   ⟨fun k => (M.holds_imp _ _ (by rfl)).mp (h.sound choice_equivalence.forward) k,
     fun k => (M.holds_imp _ _ (by rfl)).mp (h.sound choice_equivalence.backward) k⟩
 
-theorem models_zfc_choice :
-    M.Models zfc.theory ↔ M.Models zf.theory ∧ M.Holds choiceFunctions :=
-  M.models_zfc.trans (and_congr_right fun h => h.choice_iff)
+theorem models_zfc_ordinal :
+    M.Models zfc.theory ↔ M.Models zf.theory ∧ M.Holds zfcChoice :=
+  M.models_zfc.trans (and_congr_right fun h => h.choice_iff.symm)
 
-theorem models_zfNotChoice_functions :
-    M.Models zfNotChoice.theory ↔ M.Models zf.theory ∧ ¬ M.Holds choiceFunctions :=
-  M.models_zfNotChoice.trans (and_congr_right fun h => not_congr h.choice_iff)
+theorem models_zfNotChoice_ordinal :
+    M.Models zfNotChoice.theory ↔ M.Models zf.theory ∧ ¬ M.Holds zfcChoice :=
+  M.models_zfNotChoice.trans (and_congr_right fun h => not_congr h.choice_iff.symm)
 
 end TopologyByExample.Forcing.MembershipModel
 
@@ -88,16 +88,15 @@ namespace TopologyByExample.Forcing.AxiomSystem
 
 open MembershipModel
 
-theorem zfc_equivalence : zfc.Implies (zf.add .choice) ∧ (zf.add .choice).Implies zfc := by
-  have e (M : MembershipModel.{0}) : M.Models zfc.theory ↔ M.Models (zf.add .choice).theory :=
-    M.models_zfc_choice.trans ((and_congr_right fun _ => M.profile_choice.symm).trans
-      (M.models_add zf .choice).symm)
+theorem zfc_equivalence : legacyZFC.Implies zfc ∧ zfc.Implies legacyZFC := by
+  have e (M : MembershipModel.{0}) : M.Models legacyZFC.theory ↔ M.Models zfc.theory :=
+    M.models_legacyZFC.trans M.models_zfc_ordinal.symm
   exact ⟨implies_of_models fun M => (e M).mp, implies_of_models fun M => (e M).mpr⟩
 
 theorem zfc_implies_dc : zfc.Implies zfDC := by
   apply implies_of_models
   intro M h
-  obtain ⟨hm, hc⟩ := M.models_zfc_choice.mp h
+  obtain ⟨hm, hc⟩ := M.models_zfc.mp h
   have law := hm.sound (zf_implies_zermelo.replay dependent_of_choice)
   exact (M.models_add zf .dependentChoice).mpr
     ⟨hm, M.profile_dependentChoice.mpr ((M.holds_imp _ _ (by rfl)).mp law hc)⟩

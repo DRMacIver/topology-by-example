@@ -35,7 +35,7 @@ variable {T : ZFFormula → Prop} {p q r : ZFFormula}
 /-- List used for finite deletion arguments. -/
 def SetAxiom.all : List SetAxiom :=
   [.extensionality, .foundation, .pairing, .union, .powerset, .infinity,
-   .omegaInfinity, .separation, .replacement, .collection, .choice, .ordinalChoice,
+   .omegaInfinity, .separation, .replacement, .collection, .choice, .legacyOrdinalChoice,
    .countableChoice, .countableUnions, .realChoice, .dependentChoice]
 
 theorem SetAxiom.mem_all (a : SetAxiom) : a ∈ SetAxiom.all := by cases a <;> decide

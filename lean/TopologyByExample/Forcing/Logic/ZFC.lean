@@ -32,14 +32,16 @@ open ZFFormula
 /-- The theory of ZF in the forcing library, including both schemas. -/
 def zfTheory : ZFFormula → Prop := AxiomSystem.zf.theory
 
-/-- The first-order theory ZFC. -/
-def zfcTheory : ZFFormula → Prop := AxiomSystem.zfc.theory
+/-- The original first-order theory ZFC used by TBE certificates.
+For a background to weaken one axiom at a time, use `AxiomSystem.zfc`.
+`AxiomSystem.zfc_equivalence` replays proofs in both directions. -/
+def zfcTheory : ZFFormula → Prop := AxiomSystem.legacyZFC.theory
 
 theorem isSentence_zfTheory : ∀ ψ, zfTheory ψ → ψ.IsSentence :=
   fun _ ↦ AxiomSystem.zf.isSentence
 
 theorem isSentence_zfcTheory : ∀ ψ, zfcTheory ψ → ψ.IsSentence :=
-  fun _ ↦ AxiomSystem.zfc.isSentence
+  fun _ ↦ AxiomSystem.legacyZFC.isSentence
 
 theorem zfcTheory_iff {φ : ZFFormula} : zfcTheory φ ↔ φ = zfcChoice ∨ zfTheory φ := by
   constructor
@@ -48,8 +50,8 @@ theorem zfcTheory_iff {φ : ZFFormula} : zfcTheory φ ↔ φ = zfcChoice ∨ zfT
     · exact .inr (.inl ⟨a, ha, h⟩)
     · exact .inr (.inr h)
   · rintro (rfl | h)
-    · exact .inl ⟨.ordinalChoice, .inl rfl, rfl⟩
-    · exact AxiomSystem.zf.add_extends .ordinalChoice _ h
+    · exact .inl ⟨.legacyOrdinalChoice, .inl rfl, rfl⟩
+    · exact AxiomSystem.zf.add_extends .legacyOrdinalChoice _ h
 
 /-- In a transitive class, the well-ordering sentence says exactly what
 the additional field of a ZFC model requires. -/
@@ -218,22 +220,6 @@ theorem TransitiveZF.models (M : Set ZFSet.{u}) [TransitiveZF M] :
     (MembershipModel.ofClass M TransitiveZF.nonempty).Models AxiomSystem.zf.theory :=
   fun ψ hψ ↦ (MembershipModel.holds_ofClass _ (isSentence_zfTheory ψ hψ)).mpr
     (satisfies_zfTheory ψ hψ)
-
-/-- A transitive model of ZF models ZFC precisely when it satisfies Choice. -/
-theorem TransitiveZF.models_zfc_iff (M : Set ZFSet.{u}) [TransitiveZF M] :
-    (MembershipModel.ofClass M TransitiveZF.nonempty).Models AxiomSystem.zfc.theory ↔
-      ChoiceIn M := by
-  rw [MembershipModel.models_zfc, and_iff_right (TransitiveZF.models M),
-    MembershipModel.holds_ofClass (φ := zfcChoice) _ rfl,
-    satisfies_zfcChoice_iff TransitiveZF.trans]
-
-/-- A transitive model with explicit failure of Choice. -/
-theorem TransitiveZF.models_zfNotChoice_iff (M : Set ZFSet.{u}) [TransitiveZF M] :
-    (MembershipModel.ofClass M TransitiveZF.nonempty).Models AxiomSystem.zfNotChoice.theory ↔
-      ¬ ChoiceIn M := by
-  rw [MembershipModel.models_zfNotChoice, and_iff_right (TransitiveZF.models M),
-    MembershipModel.holds_ofClass (φ := zfcChoice) _ rfl,
-    satisfies_zfcChoice_iff TransitiveZF.trans]
 
 /-! ### Unprovability from countable transitive models -/
 

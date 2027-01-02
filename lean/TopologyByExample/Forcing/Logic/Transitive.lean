@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Logic.ZFC
+public import TopologyByExample.Forcing.Logic.ChoicePresentations
 
 /-!
 # From the first-order axioms back to the transitive-model interface
@@ -149,10 +150,26 @@ theorem transitiveZF_iff_models (ht : IsTransitiveClass M) (hne : M.Nonempty) :
   ⟨fun _ ↦ TransitiveZF.models M, fun h ↦ TransitiveZF.of_satisfies ht fun φ hφ ↦
     (MembershipModel.holds_ofClass hne (isSentence_zfTheory φ hφ)).mp (h φ hφ)⟩
 
+/-- A transitive model of ZF models ZFC precisely when it satisfies Choice. -/
+theorem TransitiveZF.models_zfc_iff (M : Set ZFSet.{u}) [TransitiveZF M] :
+    (MembershipModel.ofClass M TransitiveZF.nonempty).Models AxiomSystem.zfc.theory ↔
+      ChoiceIn M := by
+  rw [MembershipModel.models_zfc_ordinal, and_iff_right (TransitiveZF.models M),
+    MembershipModel.holds_ofClass (φ := zfcChoice) _ rfl,
+    satisfies_zfcChoice_iff TransitiveZF.trans]
+
+/-- A transitive model with explicit failure of Choice. -/
+theorem TransitiveZF.models_zfNotChoice_iff (M : Set ZFSet.{u}) [TransitiveZF M] :
+    (MembershipModel.ofClass M TransitiveZF.nonempty).Models AxiomSystem.zfNotChoice.theory ↔
+      ¬ ChoiceIn M := by
+  rw [MembershipModel.models_zfNotChoice_ordinal, and_iff_right (TransitiveZF.models M),
+    MembershipModel.holds_ofClass (φ := zfcChoice) _ rfl,
+    satisfies_zfcChoice_iff TransitiveZF.trans]
+
 /-- The ZFC shorthand has exactly one extra requirement. -/
 theorem transitiveModel_iff_models (ht : IsTransitiveClass M) (hne : M.Nonempty) :
     TransitiveModel M ↔ (MembershipModel.ofClass M hne).Models AxiomSystem.zfc.theory := by
-  rw [MembershipModel.models_zfc, ← transitiveZF_iff_models ht hne,
+  rw [MembershipModel.models_zfc_ordinal, ← transitiveZF_iff_models ht hne,
     MembershipModel.holds_ofClass (φ := zfcChoice) _ rfl, satisfies_zfcChoice_iff ht]
   exact ⟨fun h ↦ ⟨h.toTransitiveZF, h.holds⟩, fun ⟨h, hc⟩ ↦
     { toTransitiveZF := h, holds := hc }⟩

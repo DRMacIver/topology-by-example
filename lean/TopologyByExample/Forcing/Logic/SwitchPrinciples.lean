@@ -37,8 +37,8 @@ variable {M : MembershipModel.{u}}
 
 open Internal
 
-/-- The same axiom profile away from Foundation and the two older ordinal
-formulations, and the same truth values for every topology principle. -/
+/-- The same axiom profile away from Foundation and the legacy ordinal
+surjection axiom, and the same truth values for every topology principle. -/
 structure SameProfile (N M : MembershipModel.{u}) : Prop where
   /-- Agreement on individual axioms and schemas. -/
   axioms : N.Agrees M
@@ -91,7 +91,7 @@ theorem sameProfile_nonregular (M : MembershipModel.{u}) [M.Has .extensionality]
       ∃ x, ∀ y, N.mem y x ↔ y = x := by
   obtain ⟨w, hw⟩ := exists_naturals (M := M)
   obtain ⟨s, h⟩ := hw.nonregular
-  exact ⟨s.model, h.sameProfile, (self_singleton h.self).1, _, h.self⟩
+  exact ⟨s.model, h.sameProfile, h.no_foundation, h.self⟩
 
 theorem Models.changeFoundation (h : M.Models AxiomSystem.zf.theory) (b : Bool) :
     ∃ N : MembershipModel.{u}, N.Models (AxiomSystem.regularity b).theory ∧ N.SameProfile M := by

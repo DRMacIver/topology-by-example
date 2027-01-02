@@ -44,6 +44,7 @@ def ChoiceIn.statement : Statement.{u} (fun M _ ↦ ChoiceIn M) :=
 
 theorem AxiomSystem.zfDCNotChoice_iff (M : Set ZFSet.{u}) [TransitiveZF M] :
     zfDCNotChoice.TrueIn M ↔ DependentChoiceIn M ∧ ¬ ChoiceIn M :=
-  (ChoiceIn.statement.not.trueIn zfDC).trans (and_congr_left' (zfDC_iff M))
+  (ChoiceFunctionsIn.statement.not.trueIn zfDC).trans
+    (and_congr (zfDC_iff M) (not_congr choiceFunctions_iff_choice))
 
 end TopologyByExample.Forcing

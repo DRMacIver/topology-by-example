@@ -62,8 +62,9 @@ def zfcCollection (φ : ZFFormula) (n : Nat) : ZFFormula :=
   allN n (all ((ball 0 (.ex (φ.reindex (fun | 0 => 1 | 1 => 0 | k + 2 => k + 3)))).imp
     (.ex (ball 1 (bex 1 (φ.reindex (fun | 0 => 1 | 1 => 0 | k + 2 => k + 4)))))))
 
-/-- Axiom of Choice (well-ordering / ordinal surjection form):
-`∀ a ∃ α, isOrdinal α ∧ ∃ f, isFunc α a f ∧ ∀ y ∈ a, ∃ ξ ∈ α, (ξ, y) ∈ f`. -/
+/-- The original TBE ordinal-surjection sentence. This form of Choice
+uses Foundation. For an axiom stable under removing Foundation, use
+`choiceFunctions`. See `LegacyCountermodel`. -/
 def zfcChoice : ZFFormula :=
   all (.ex (.and (isOrdinal 0)
     (.ex (.and (isFunc 1 2 0) (ball 2 (bex 2 (bex 2 (isPair 1 2 0))))))))
@@ -197,7 +198,8 @@ inductive SetAxiom
   | replacement
   | collection
   | choice
-  | ordinalChoice
+  /-- Original TBE surjection axiom. It uses a weak test for ordinals. -/
+  | legacyOrdinalChoice
   | countableChoice
   | countableUnions
   | realChoice
@@ -218,7 +220,7 @@ def SetAxiom.sentences : SetAxiom → ZFFormula → Prop
     ∃ (φ : ZFFormula) (n : Nat), φ.freeBound ≤ n + 2 ∧ ψ = functionalReplacement φ n
   | .collection, ψ => ∃ (φ : ZFFormula) (n : Nat), φ.freeBound ≤ n + 2 ∧ ψ = zfcCollection φ n
   | .choice, ψ => ψ = choiceFunctions
-  | .ordinalChoice, ψ => ψ = zfcChoice
+  | .legacyOrdinalChoice, ψ => ψ = zfcChoice
   | .countableUnions, ψ => ψ = Forcing.countableUnions
   | .countableChoice, ψ => ψ = Forcing.countableChoice
   | .realChoice, ψ => ψ = countableRealChoice
