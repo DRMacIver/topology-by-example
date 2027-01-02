@@ -9,7 +9,7 @@ lean: TopologyByExample.KolmogorovQuotient.perfectlyNormalSpace_iff
 ---
 ## Statement
 
-The [Kolmogorov quotient](../operators/kolmogorov-quotient.md) $\operatorname{KQ}(X)$ [is perfectly normal](../properties/perfectly-normal.md) if and only if $X$ does.
+The [Kolmogorov quotient](../operators/kolmogorov-quotient.md) $\operatorname{KQ}(X)$ [is perfectly normal](../properties/perfectly-normal.md) if and only if $X$ is.
 
 ## Proof
 

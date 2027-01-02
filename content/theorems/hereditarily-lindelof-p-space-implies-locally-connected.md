@@ -8,8 +8,11 @@ lean: TopologyByExample.locallyConnectedSpace_of_hereditarilyLindelof_pSpace
 ---
 ## Statement
 
-Every space that is [Hereditarily Lindelöf](../properties/hereditarily-lindelof.md), [P-space](../properties/p-space.md) is [Locally connected](../properties/locally-connected.md).
+Every [hereditarily Lindelöf](../properties/hereditarily-lindelof.md) [P-space](../properties/p-space.md) is [locally connected](../properties/locally-connected.md).
 
 ## Proof
 
-This implication holds in ZFC. $\blacksquare$
+A [hereditarily Lindelöf space satisfies the countable chain condition](hereditarily-lindelof-implies-countable-chain-condition.md),
+and every
+[P-space satisfying the countable chain condition is locally connected](ccc-p-space-implies-locally-connected.md).
+$\blacksquare$

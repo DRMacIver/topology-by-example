@@ -8,8 +8,10 @@ lean: TopologyByExample.FiniteT0.torsionFreeFundamentalGroup_of_abelian_of_trivi
 ---
 ## Statement
 
-Every space that is [Locally path connected](../properties/locally-path-connected.md), [Abelian fundamental group](../properties/abelian-fundamental-group.md), [Trivial first homology](../properties/trivial-first-homology.md) is [Torsion-free fundamental group](../properties/torsion-free-fundamental-group.md).
+Every [locally path connected](../properties/locally-path-connected.md) space with an [abelian fundamental group](../properties/abelian-fundamental-group.md) and [trivial first homology](../properties/trivial-first-homology.md) has a [torsion-free fundamental group](../properties/torsion-free-fundamental-group.md).
 
 ## Proof
 
-This implication holds in ZFC. $\blacksquare$
+Every
+[space with an abelian fundamental group and trivial first homology has a torsion-free fundamental group](abelian-fundamental-group-trivial-first-homology-implies-torsion-free-fundamental-group.md),
+whether or not it is locally path connected. $\blacksquare$

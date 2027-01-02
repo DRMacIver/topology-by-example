@@ -8,8 +8,10 @@ lean: TopologyByExample.seqCompactSpace_of_countablyCompactSpace_of_radialSpace
 ---
 ## Statement
 
-Every space that is [Countably compact](../properties/countably-compact.md), [Radial](../properties/radial.md) is [Sequentially compact](../properties/sequentially-compact.md).
+Every [countably compact](../properties/countably-compact.md) [radial](../properties/radial.md) space is [sequentially compact](../properties/sequentially-compact.md).
 
 ## Proof
 
-This implication holds in ZFC. $\blacksquare$
+Every [radial space is pseudoradial](radial-implies-pseudoradial.md), and every
+[countably compact pseudoradial space is sequentially compact](countably-compact-pseudoradial-sequentially-compact.md).
+$\blacksquare$

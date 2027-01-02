@@ -1,5 +1,5 @@
 ---
-name: "\u03a3-compact, Submetrizable implies Separable"
+name: "σ-compact, Submetrizable implies Separable"
 kind: implication
 hypotheses: [sigma-compact, submetrizable]
 conclusion: separable
@@ -8,8 +8,10 @@ lean: TopologyByExample.separableSpace_of_sigmaCompactSpace_of_submetrizableSpac
 ---
 ## Statement
 
-Every space that is [σ-compact](../properties/sigma-compact.md), [Submetrizable](../properties/submetrizable.md) is [Separable](../properties/separable.md).
+Every [σ-compact](../properties/sigma-compact.md) [submetrizable](../properties/submetrizable.md) space is [separable](../properties/separable.md).
 
 ## Proof
 
-This implication holds in ZFC. $\blacksquare$
+A [σ-compact submetrizable space is hereditarily separable](sigma-compact-submetrizable-implies-hereditarily-separable.md), and every
+[hereditarily separable space is separable](hereditarily-separable-implies-separable.md).
+$\blacksquare$

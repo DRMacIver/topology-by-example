@@ -5163,3 +5163,31 @@
   doi: 10.1016/j.topol.2025.109629
   url: https://doi.org/10.1016/j.topol.2025.109629
   notes: Introduction, Question 2, and abstract checked via publisher; no claim to have checked the full proof.
+
+- id: lambie-hanson-schrittesser-2026-almost-disjoint
+  kind: reference
+  authors: [Chris Lambie-Hanson, David Schrittesser]
+  title: Generalized almost disjoint families and injective Banach spaces
+  year: 2026
+  url: https://arxiv.org/abs/2606.02040v1
+
+- id: elekes-palfy-2026-universally-baire
+  kind: reference
+  authors: [Márton Elekes, Máté Pálfy]
+  title: On various notions of universally Baire sets and reflection of non-Baire property in Cantor sets
+  year: 2026
+  url: https://arxiv.org/abs/2610.36265v2
+
+- id: brian-dow-2019-small-cardinals
+  kind: reference
+  authors: [Will Brian, Alan Dow]
+  title: Small cardinals and small Efimov spaces
+  year: 2019
+  url: https://arxiv.org/abs/1901.06055v1
+
+- id: bergfalk-2024-higher-walks
+  kind: reference
+  authors: [Jeffrey Bergfalk]
+  title: An introduction to higher walks
+  year: 2024
+  url: https://arxiv.org/abs/2410.00607v1
