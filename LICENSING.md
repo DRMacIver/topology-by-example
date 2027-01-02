@@ -71,7 +71,13 @@ their text is not reproduced.
   and uses compact supports of singular chains to prove injectivity on homology.
 
 - **pi-Base** data: CC BY 4.0, vendored in `data/sources/pi-base/` (see above).
-- **Mathlib**: Apache-2.0, a dependency of the Lean code, not vendored.
+- **Mathlib** (<https://github.com/leanprover-community/mathlib4>, commit
+  `d747d5237e0ed5c590edf2e8a9bf17702373c0a4`), Apache-2.0. The selected modules,
+  counterexamples, cache client, package files and [upstream licence](lean/vendor/mathlib/LICENSE)
+  are vendored in `lean/vendor/mathlib/`. The mathematical sources retain their upstream
+  text and attribution. Local changes to `lakefile.lean`, `Cache/Main.lean` and
+  `Cache/Hashing.lean` let the package and cache work with the selected modules.
+  See [the vendoring notes](lean/vendor/README.md) for the selection and checks.
 - **MathJax** (<https://www.mathjax.org>, <https://github.com/mathjax/MathJax>), Apache-2.0: version 4.1.3, vendored unmodified in
   `src/topology_by_example/site/static/vendor/mathjax/` (with its `LICENSE` and `package.json`) and copied
   into the generated site to typeset mathematics. Source: the npm package `mathjax@4.1.3`,

@@ -3,6 +3,8 @@ Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
+import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+import Mathlib.SetTheory.Cardinal.Free
 import Halbeisen.Glossary.Ch07
 import Halbeisen.Ch07.Part1
 

@@ -3,7 +3,38 @@ Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
-import Mathlib
+-- The glossary and chapters share these imports. Specialized results stay with their chapters.
+import Mathlib.Algebra.AlgebraicCard
+import Mathlib.Analysis.Convex.Independent
+import Mathlib.Combinatorics.Colex
+import Mathlib.Combinatorics.HalesJewett
+import Mathlib.Combinatorics.Hindman
+import Mathlib.Combinatorics.Pigeonhole
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Data.LawfulXor.Basic
+import Mathlib.Data.Nat.Nth
+import Mathlib.Data.Set.Card.Arithmetic
+import Mathlib.Data.Set.Finite.List
+import Mathlib.Data.Set.PowersetCard
+import Mathlib.GroupTheory.FreeGroup.Center
+import Mathlib.GroupTheory.SpecificGroups.Alternating
+import Mathlib.GroupTheory.SpecificGroups.Dihedral
+import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+import Mathlib.LinearAlgebra.CrossProduct
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.ModelTheory.Semantics
+import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.Order.Comparable
+import Mathlib.Order.Completion
+import Mathlib.Order.CountableDenseLinearOrder
+import Mathlib.Order.Filter.Ultrafilter.Cardinality
+import Mathlib.Order.Interval.Set.Nat
+import Mathlib.Order.PFilter
+import Mathlib.SetTheory.Cardinal.Cofinality.Club
+import Mathlib.SetTheory.Descriptive.Tree
+import Mathlib.SetTheory.Ordinal.CantorNormalForm
+import Mathlib.SetTheory.Ordinal.Topology
+import Mathlib.SetTheory.ZFC.VonNeumann
 
 /-!
 # Halbeisen glossary, standing notation

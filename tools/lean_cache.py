@@ -8,7 +8,7 @@ Examples (from the repository root):
   uv run tools/lean_cache.py prune | clean
 
 `seed` gives a worktree without `lean/.lake` a copy-on-write clone of the `lean/.lake` of the
-closest compatible checkout (same `lean-toolchain` and `lake-manifest.json`, fewest differing
+closest compatible checkout (same toolchain, manifest and Mathlib snapshot, fewest differing
 files under `lean/`), then runs `lake exe cache get`, which should find nothing to do.
 
 Cloning uses `cp -c -R` on macOS (APFS) and `cp --reflink=auto -R` on Linux (a plain copy on
@@ -78,11 +78,19 @@ def worktrees(porcelain: str) -> list[Checkout]:
     return found
 
 
+VENDOR = Path("vendor/mathlib")
+
+
 def compatible(ours: Path, donor: Path) -> bool:
     """Same toolchain and manifest byte for byte, and a build to copy."""
     if not (donor / ".lake/build").is_dir() or not (donor / ".lake/packages").is_dir():
         return False
-    for name in ("lean-toolchain", "lake-manifest.json"):
+    inputs = [Path("lean-toolchain"), Path("lake-manifest.json")]
+    if (ours / VENDOR).exists() or (donor / VENDOR).exists():
+        inputs.append(VENDOR / "snapshot.json")
+        if not (donor / VENDOR / ".lake/build").is_dir():
+            return False
+    for name in inputs:
         try:
             if (ours / name).read_bytes() != (donor / name).read_bytes():
                 return False
@@ -92,8 +100,8 @@ def compatible(ours: Path, donor: Path) -> bool:
 
 
 def relevant(name: str) -> bool:
-    """A path under lean/ that can affect the main build (not Textbooks or Markdown)."""
-    return (name.startswith("lean/") and not name.startswith("lean/Textbooks/")
+    """Only our build products. Vendor compatibility is checked separately."""
+    return (name.startswith("lean/") and not name.startswith(("lean/Textbooks/", "lean/vendor/"))
             and not name.endswith(".md"))
 
 
@@ -176,36 +184,13 @@ def tree_size(path: Path) -> int:
     return total
 
 
-def seed(args: argparse.Namespace) -> int:
-    target = LEAN / ".lake"
-    if target.exists() or target.is_symlink():
-        warn(f"{target} already exists; seed only fills a worktree without one")
-        return 1
-    if args.source:
-        source = Path(args.source).expanduser().resolve()
-        donor = source if (source / ".lake").is_dir() else source / "lean"
-        if not compatible(LEAN, donor):
-            warn(f"{donor} has no .lake/build and .lake/packages, or a different "
-                 "lean-toolchain or lake-manifest.json")
-            return 1
-        print(f"donor: {donor.parent if donor.name == 'lean' else donor} (given)")
-    else:
-        ranked = candidates(LEAN)
-        if not ranked:
-            warn("no checkout with a matching toolchain, manifest and build; "
-                 "run `(cd lean && lake exe cache get && lake build)` instead")
-            return 1
-        count, path = ranked[0]
-        print(f"donor: {path} ({count} of our sources differ there or were never built there)")
-        for other_count, other in ranked[1:6]:
-            print(f"  runner-up: {other} ({other_count})")
-        donor = path / "lean"
-    source = donor / ".lake"
-    temporary = LEAN / f".lake.seed-{os.getpid()}"
-    command = clone_command(source, temporary) if args.copy_mode != "plain" else None
+def clone_cache(source: Path, target: Path, *, plain: bool, dry_run: bool) -> None:
+    """Install a clone only after the full copy has succeeded."""
+    temporary = target.with_name(f".lake.seed-{os.getpid()}")
+    command = None if plain else clone_command(source, temporary)
     print("$ " + " ".join(command) if command else f"plain copy of {source}")
-    if args.dry_run:
-        return 0
+    if dry_run:
+        return
     try:
         cloned = command is not None and subprocess.run(command).returncode == 0
         if not cloned:
@@ -219,6 +204,40 @@ def seed(args: argparse.Namespace) -> int:
     except BaseException:
         shutil.rmtree(temporary, ignore_errors=True)
         raise
+
+
+def seed(args: argparse.Namespace) -> int:
+    target = LEAN / ".lake"
+    if target.exists() or target.is_symlink():
+        warn(f"{target} already exists; seed only fills a worktree without one")
+        return 1
+    if args.source:
+        source = Path(args.source).expanduser().resolve()
+        donor = source if (source / ".lake").is_dir() else source / "lean"
+        if not compatible(LEAN, donor):
+            warn(f"{donor} has no .lake/build and .lake/packages, or a different "
+                 "toolchain, manifest or vendored Mathlib build")
+            return 1
+        print(f"donor: {donor.parent if donor.name == 'lean' else donor} (given)")
+    else:
+        ranked = candidates(LEAN)
+        if not ranked:
+            warn("no checkout with a matching toolchain, manifest and build; "
+                 "run `(cd lean && lake exe cache get && lake build)` instead")
+            return 1
+        count, path = ranked[0]
+        print(f"donor: {path} ({count} of our sources differ there or were never built there)")
+        for other_count, other in ranked[1:6]:
+            print(f"  runner-up: {other} ({other_count})")
+        donor = path / "lean"
+    # A user may already have fetched the vendored artifacts. Never overwrite them.
+    vendor = LEAN / VENDOR / ".lake"
+    if (LEAN / VENDOR).is_dir() and not (vendor.exists() or vendor.is_symlink()):
+        clone_cache(donor / VENDOR / ".lake", vendor,
+                    plain=args.copy_mode == "plain", dry_run=args.dry_run)
+    clone_cache(donor / ".lake", target, plain=args.copy_mode == "plain", dry_run=args.dry_run)
+    if args.dry_run:
+        return 0
     if "mathlib" in manifest_packages(LEAN):  # Mathlib's prebuilt oleans; normally a no-op here
         subprocess.run(["lake", "exe", "cache", "get"], cwd=LEAN, check=True)
     print("seeded lean/.lake; next: uv run tools/lean_cache.py build")

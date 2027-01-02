@@ -5,7 +5,12 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib
+public import Mathlib.Data.List.GetD
+public import Mathlib.Data.Set.Finite.Lattice
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.SetTheory.Cardinal.Continuum
+public import Mathlib.SetTheory.Cardinal.Regular
 
 /-!
 # Countable approximations of a colouring of pairs

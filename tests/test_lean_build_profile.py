@@ -44,8 +44,14 @@ def test_table_build_is_cold_only_for_the_table(tmp_path):
             artifact.parent.mkdir(exist_ok=True, parents=True)
             artifact.write_text(name)
     (lean / ".lake/packages").mkdir()
+    (lean / "vendor/mathlib").mkdir(parents=True)
+    snapshot = lean / "vendor/mathlib/snapshot.json"
+    snapshot.write_text("first")
     for file in ["lean-toolchain", "lakefile.toml", "lake-manifest.json", "TopologyByExample.lean"]:
         (lean / file).touch()
+    first = profile.input_digest(lean)
+    snapshot.write_text("second")
+    assert first != profile.input_digest(lean)
     cold, warm = profile.table_inputs(lean)
     assert cold == {table, catalogue, helper, slice_module} and warm == {base}
     assert profile.table_changed(lean, ["tools/gen_finite_t0_catalogue.py"])
@@ -55,6 +61,7 @@ def test_table_build_is_cold_only_for_the_table(tmp_path):
     target.mkdir()
     profile.stage_table(lean, target, cold, warm)
     assert (target / ".lake/packages").samefile(lean / ".lake/packages")
+    assert (target / "vendor/mathlib/snapshot.json").samefile(snapshot)
     assert {p.stem for p in (target / "TopologyByExample").rglob("*.lean")} == {
         "FiniteT0Compact", "FiniteT0Catalogue", "Helper", "Code", "Base"}
     assert sorted(p.name for p in (target / ".lake/build").rglob("*") if p.is_file()) == [

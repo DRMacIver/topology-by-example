@@ -5,7 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib
+public import Mathlib.Algebra.Ring.Parity
+public import Mathlib.Data.Finset.SymmDiff
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Set.Finite.Lattice
+public import Mathlib.Order.Interval.Finset.Nat
 
 /-!
 # A rigid system of lines on the finite sets of even size

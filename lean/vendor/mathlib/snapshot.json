@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/leanprover-community/mathlib4.git",
+  "commit": "d747d5237e0ed5c590edf2e8a9bf17702373c0a4",
+  "modules": {
+    "Mathlib": 5600,
+    "Counterexamples": 3,
+    "Cache": 18
+  },
+  "sha256": "3677b38b4ea799978a67ce15da86135e593cd48bcfe47916389b874355763a43"
+}
