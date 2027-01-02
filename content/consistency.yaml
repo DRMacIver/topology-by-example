@@ -6,6 +6,15 @@
 # several axiom literals together. A single literal needs no entry (its axiom record cites its
 # consistency), and a set implied by one literal through Lean-verified axiom implications (general
 # theorems with `axiom_implication`) is covered by that literal's consistency.
+- axioms: [cohen-row-traces, meagre-uniformity-aleph-one]
+  references:
+  - {source: juhasz-soukup-szentmiklossy-1996-cohen, locator: '§3, the reduction lemma and its proof'}
+  - {source: blass-2003-combinatorial-cardinal, locator: '§5 and §11, the Cohen real model'}
+  note: >-
+    Add $\aleph_2$ Cohen reals over a model of GCH. The reduction to isomorphic
+    names gives the traces as in Countable traces after adding Cohen reals.
+    The first $\aleph_1$ Cohen reals form a nonmeagre set, since every Borel
+    meagre set has a code supported on only countably many coordinates.
 - axioms: [ch, diamond, vidnyanszky-coanalytic-induction]
   references:
   - {source: godel-1940, locator: 'consistency of CH in the constructible universe'}
