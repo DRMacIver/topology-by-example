@@ -1,0 +1,288 @@
+id: TBE-J-00130
+slug: full-transversal-small-powers
+title: "Failure of Full Transversal Dichotomy Below the Bounding Number"
+short_title: "Full Transversal Dichotomy in Small Powers"
+version: "1.0.0"
+date: "2027-01-02"
+domain: "Set-Theoretic Topology"
+models:
+  - "GPT-6"
+  - "Claude Opus 5.6"
+  - "Gemini"
+byline: "Written by GPT-6, with earlier proofs by Claude Opus 5.6 and Gemini"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation on groupwise dense ideals and products of spaces with the transversal dichotomies"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.Alpha.Rows
+  - TopologyByExample.Alpha.Converges
+  - TopologyByExample.Alpha.Captures
+  - TopologyByExample.Alpha.Kind
+  - TopologyByExample.Alpha.Space
+  - TopologyByExample.Alpha.three_four
+  - TopologyByExample.Alpha.selects_iff_disjoint
+  - TopologyByExample.Alpha.Rows.split
+  - TopologyByExample.Alpha.FullAt
+  - TopologyByExample.Alpha.PartialAt
+  - TopologyByExample.Alpha.FullTransversalDichotomy
+  - TopologyByExample.Alpha.PartialTransversalDichotomy
+  - TopologyByExample.Alpha.partial_of_three
+  - TopologyByExample.Alpha.Transversal.HasFull
+  - TopologyByExample.Alpha.Transversal.Large
+  - TopologyByExample.Alpha.Transversal.HasFull.simultaneous
+  - TopologyByExample.Alpha.UnrestrictedFullAt
+  - TopologyByExample.Alpha.UnrestrictedFullTransversalDichotomy
+  - TopologyByExample.Alpha.UnrestrictedFullAt.fullAt
+  - TopologyByExample.Alpha.UnrestrictedFullTransversalDichotomy.full
+  - TopologyByExample.StronglyFrechetUrysohn
+  - TopologyByExample.Alpha.full_power_iff_below_groupwise
+  - TopologyByExample.Alpha.fullAt_power_iff_of_groupwise
+  - TopologyByExample.Alpha.full_power_iff_of_groupwise
+  - TopologyByExample.Alpha.unrestrictedFull_power_iff_of_groupwise
+  - TopologyByExample.Alpha.unrestrictedFullAt_power_iff_of_groupwise
+  - TopologyByExample.Alpha.FullAt.unrestricted_of_power
+  - TopologyByExample.Alpha.unrestrictedFull_pi_of_groupwise
+  - TopologyByExample.Alpha.full_power_iff_unrestricted
+  - TopologyByExample.Alpha.fullAt_power_iff_unrestricted
+  - TopologyByExample.CardinalCharacteristics.aleph_one_le_boundingNumber
+  - TopologyByExample.CardinalCharacteristics.IsEventuallyBounded
+  - TopologyByExample.CardinalCharacteristics.boundingNumber
+  - TopologyByExample.CardinalCharacteristics.boundingNumber_le_continuum
+  - TopologyByExample.CardinalCharacteristics.dominatingNumber_le_continuum
+  - TopologyByExample.CardinalCharacteristics.boundingNumber_le_dominatingNumber
+  - TopologyByExample.CardinalCharacteristics.isEventuallyBounded_of_cardinal_lt
+  - TopologyByExample.CardinalCharacteristics.BoundingIndex
+  - TopologyByExample.CardinalCharacteristics.cardinal_boundingIndex
+  - TopologyByExample.CardinalCharacteristics.cardinal_initial_boundingIndex
+  - TopologyByExample.CardinalCharacteristics.isRegular_boundingNumber
+  - TopologyByExample.Alpha.rowIdeal
+  - TopologyByExample.Alpha.Portion
+  - TopologyByExample.Alpha.rowIdeal.cofinite_subset
+  - TopologyByExample.Alpha.FullAt.groupwiseDense
+  - TopologyByExample.Alpha.UnrestrictedFullAt.groupwiseDense
+  - TopologyByExample.Alpha.rowIdeal.groupwiseDense_iff
+  - TopologyByExample.CardinalCharacteristics.GroupwiseDense
+  - TopologyByExample.CardinalCharacteristics.groupwiseDensityNumber
+  - TopologyByExample.CardinalCharacteristics.nonempty_sInter_of_lt_groupwiseDensityNumber
+  - TopologyByExample.Alpha.Triple.WeakLaw
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Good
+  - TopologyByExample.Alpha.Strips.System
+  - TopologyByExample.Alpha.Strips.Build.base
+  - TopologyByExample.Alpha.Strips.Build.topHeight
+  - TopologyByExample.Alpha.Strips.Build.dominating
+  - TopologyByExample.Alpha.Strips.Build.base_eq
+  - TopologyByExample.Alpha.Strips.Build.le_base
+  - TopologyByExample.Alpha.Strips.Build.sep
+  - TopologyByExample.Alpha.Strips.exists_system
+  - TopologyByExample.Alpha.Strips.System.finite_inter
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Supply.finite_inter
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Supply.catches
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.supply_of_eq
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Supply
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Supply.band
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Supply.finite_rows
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Supply.above
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Supply.mem_band
+  - TopologyByExample.Alpha.Triple.Ground
+  - TopologyByExample.Alpha.Triple.Raw.Point
+  - TopologyByExample.Alpha.Triple.Raw.origin
+  - TopologyByExample.Alpha.Triple.Raw.ground
+  - TopologyByExample.Alpha.Triple.Raw.converges
+  - TopologyByExample.Alpha.Triple.Raw.rows
+  - TopologyByExample.Alpha.Triple.many
+  - TopologyByExample.Alpha.Triple.mem_many
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.rows
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.late
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.apex
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.converges
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.many_small
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.test
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.tests
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.X
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.ground
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Good.bounds
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.merge
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.capture_ideals
+  - TopologyByExample.WideDiscrete.thin
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Supply.reserve
+  - TopologyByExample.Alpha.Transversal.Third.recurring
+  - TopologyByExample.Alpha.Transversal.HasFull.simultaneous_unrestricted
+  - TopologyByExample.Alpha.Transversal.HasFull.meets_large
+  - TopologyByExample.Alpha.Transversal.large_of_recurring
+  - TopologyByExample.Alpha.intervals_of_isMeagre
+  - TopologyByExample.Alpha.coversBlocks_of_not_isMeagre
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Good.subfamily
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.capture
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Good.point_finite
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.unrestricted_at
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.positive
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.three_at
+  - TopologyByExample.StronglyFrechetUrysohn.of_alphaFour
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.mixed
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.power
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.embed
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.back
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.numbered
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.zero
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.numbered_positive
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Bounds.numbered_iff
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.obstruction
+  - TopologyByExample.Alpha.three_pi
+  - TopologyByExample.Alpha.converges_pi
+  - TopologyByExample.Alpha.Transversal.partial_pi_of_three_cover
+  - TopologyByExample.Alpha.Transversal.converges_coordinates
+  - TopologyByExample.Alpha.converges_image_iff
+  - TopologyByExample.Alpha.Transversal.Apex.misses
+  - TopologyByExample.Alpha.Transversal.Apex.top
+  - TopologyByExample.Alpha.Transversal.Apex.converges
+  - TopologyByExample.Alpha.Transversal.Apex.frechet
+  - TopologyByExample.Alpha.Transversal.Apex.hausdorff
+  - TopologyByExample.Alpha.Transversal.Apex.isolated
+  - TopologyByExample.Alpha.Transversal.Apex.almost
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.thin
+  - TopologyByExample.Alpha.Transversal.Reduction.branches
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.prescribed
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.converges_test
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.converges_preimage
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.read_code
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.read
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.top
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.converges_finite
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.test
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.read_other
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.converges_code_iff
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.finite_support
+  - TopologyByExample.Alpha.Transversal.HasFull.no_escape
+  - TopologyByExample.Alpha.Transversal.Apex.unrestricted
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.unrestricted
+  - TopologyByExample.Alpha.SelectsOn.union
+  - TopologyByExample.Alpha.selectsOn_image_iff
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.support
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.cover
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.space_union
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.selectsOn_union
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.countable_powers
+  - TopologyByExample.Alpha.Transversal.Reduction.Branches.not_four
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.larger
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.simultaneous
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.groupwise_le
+  - TopologyByExample.Alpha.unrestrictedFull_pi_of_small
+  - TopologyByExample.Alpha.PartialAt.restrict
+  - TopologyByExample.Alpha.partialTransversalDichotomy_iff
+  - TopologyByExample.Alpha.FullTransversalDichotomy.of_embedding
+  - TopologyByExample.Alpha.fullTransversalDichotomy_iff
+  - TopologyByExample.Alpha.partial_iff_at
+  - TopologyByExample.Alpha.PartialTransversalDichotomy.of_embedding
+  - TopologyByExample.Alpha.full_iff_at
+  - TopologyByExample.Alpha.FullAt.restrict
+  - TopologyByExample.Alpha.RandomPrinciples.product
+  - TopologyByExample.Alpha.RandomPrinciples.both
+  - TopologyByExample.Alpha.RandomPrinciples
+  - TopologyByExample.Forcing.OldReals.Basis
+  - TopologyByExample.Forcing.PartitionTight.ArithClosed
+  - TopologyByExample.Forcing.PartitionTight.Ar
+  - TopologyByExample.Forcing.PartitionTight.Ar.comp
+  - TopologyByExample.Forcing.PartitionTight.Ar.prim
+  - TopologyByExample.Forcing.PartitionTight.Ar.all
+  - TopologyByExample.Forcing.PartitionTight.Ar.ex
+  - TopologyByExample.Forcing.PartitionTight.Ar.listMem
+  - TopologyByExample.Forcing.PartitionTight.Ar.listSubset
+  - TopologyByExample.Forcing.PartitionTight.Ar.exists_seq
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.Blocks
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.exists_upper
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.Blocks.index_eq
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.Blocks.tendsto
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.exists_blocks
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.Graph
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.Shrinking
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.Code
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.Cheap.mono
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.Cheap
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.merge
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.cost_nonneg
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.cheap_nil
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.ar_cheap
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.cost
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.good
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.joint
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.ideal
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.exists_directed
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.cell
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.grid
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.event
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.grid_hits
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.Shrinking.null
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.volume_event_le
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.shrinking_grid
+  - TopologyByExample.Alpha.Transversal.DirectedIdeals.Events.event_mono
+  - TopologyByExample.Alpha.RandomPrinciples.bounding
+  - TopologyByExample.Alpha.RandomPrinciples.family
+  - TopologyByExample.Forcing.OldReals.LocalizesIn
+  - TopologyByExample.Forcing.OldReals.exists_model
+  - TopologyByExample.Forcing.OldReals.consistent
+  - TopologyByExample.Forcing.OldReals.witnesses
+  - TopologyByExample.Forcing.OldReals.OldIn
+  - TopologyByExample.Forcing.OldReals.ArithmeticFamily
+  - TopologyByExample.Forcing.OldReals.codesGraph_iff
+  - TopologyByExample.Forcing.OldReals.CodesGraph
+  - TopologyByExample.Forcing.OldReals.arithmeticFamily_iff
+  - TopologyByExample.Forcing.OldReals.OldIn.of_extension
+  - TopologyByExample.Forcing.OldReals.extensions
+  - TopologyByExample.Forcing.OldReals.LocalizesIn.mono
+  - TopologyByExample.Forcing.OldReals.localizes_of_ccc
+  - TopologyByExample.Forcing.OldReals.localizes_of_MA
+  - TopologyByExample.Forcing.OldReals.numPair
+  - TopologyByExample.Forcing.OldReals.term_numPair
+  - TopologyByExample.Forcing.OldReals.numPair_zfNat
+  - TopologyByExample.Forcing.OldReals.OldIn.hasSentence
+  - TopologyByExample.Forcing.OldReals.term_primSet
+  - TopologyByExample.Forcing.OldReals.term_code
+  - TopologyByExample.Forcing.OldReals.preimage_mem
+  - TopologyByExample.Forcing.OldReals.primrec_runBounded
+  - TopologyByExample.Forcing.OldReals.runBounded
+  - TopologyByExample.Forcing.OldReals.program_iff
+  - TopologyByExample.Forcing.OldReals.OldIn.univ_iff
+  - TopologyByExample.Forcing.exists_ctm_ma_aleph1_profile
+  - TopologyByExample.Forcing.martinAxiomAleph1In_implies_not_boundingNumberEqAleph1In
+  - TopologyByExample.Forcing.ccc_exists_ground_cover
+  - TopologyByExample.Forcing.randomPoset_card_le_aleph2
+  - TopologyByExample.Forcing.randomPoset_continuum_of_le_aleph2
+  - TopologyByExample.Forcing.randomPoset_boundingNumberEqAleph1In_iff
+  - TopologyByExample.Forcing.rnd_bad_coords_inj
+  - TopologyByExample.Forcing.randomPoset_existsSierpinskiSetIn
+  - TopologyByExample.Forcing.rndReal_avoids_nullCode
+  - TopologyByExample.Forcing.randomPoset_hasCCC
+  - TopologyByExample.Forcing.randomPoset_omega_omega_bounding
+  - TopologyByExample.CardinalCharacteristics.aleph_one_le_pseudoIntersectionNumber
+  - TopologyByExample.CardinalCharacteristics.pseudoIntersectionNumber_le_towerNumber
+  - TopologyByExample.CardinalCharacteristics.towerNumber_le_distributivityNumber
+  - TopologyByExample.CardinalCharacteristics.distributivityNumber_le_groupwiseDensityNumber
+  - TopologyByExample.CardinalCharacteristics.aleph0_lt_groupwiseDensityNumber
+  - TopologyByExample.Alpha.RandomPrinciples.cardinals
+summary: >-
+  Add $\aleph_1$ random reals over a model of Martin's axiom at $\aleph_1$ with continuum $\aleph_2$. In the extension, one countable Hausdorff Fréchet–Urysohn space retains both dichotomies in all countable powers and loses them together in its first uncountable power, strictly below the bounding number.
+abstract: >-
+  In an extension adding $\aleph_1$ random reals over a model of
+  Martin's axiom at $\aleph_1$ with continuum $\aleph_2$, we obtain a
+  countable Hausdorff Fréchet–Urysohn space with one nonisolated
+  point whose powers satisfy full transversal dichotomy exactly for
+  countable exponents. The same holds for partial transversal dichotomy,
+  and both fail at one constant tuple in every uncountable power.
+  The bounding number is $\aleph_2$. We also obtain simultaneous failure
+  in a product of $\aleph_1$ countable strongly Fréchet–Urysohn
+  $\alpha_3$-spaces, each satisfying even the unrestricted full
+  dichotomy. The construction realises groupwise dense ideals as two
+  of the row ideals of a common array. A local covering criterion
+  ensures the partial dichotomy in countable products.
+novelty_note: >-
+  Nogura studied products of alpha spaces. Shelah considered groupwise density for ideals. We use ideals with an additional directedness condition, localising small families of ground model functions to produce them after random forcing. We found no earlier treatment of simultaneous first failure of the two transversal dichotomies below the bounding number.
+versions:
+  - version: "1.0.0"
+    date: "2027-01-02"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00130-v1.0.0.pdf"
