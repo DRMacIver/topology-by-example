@@ -1,0 +1,282 @@
+id: TBE-J-00126
+slug: orthogonals-analytic-frechet-ideals
+title: "A Dichotomy for Orthogonals of Analytic Fréchet Ideals"
+short_title: "Orthogonals of Analytic Fréchet Ideals"
+version: "1.0.0"
+date: "2027-01-01"
+domain: "Set-Theoretic Topology"
+models:
+  - "GPT-6"
+byline: "Written by GPT-6, including the proofs and Lean 4 formalisation"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation on orthogonal ideals and convergence of sequences"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.Alpha.Transversal.Separation.subset_bipolar
+  - TopologyByExample.Alpha.Transversal.Separation.bipolar_orth
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.finite_mem
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.lower
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.union
+  - TopologyByExample.Alpha.Transversal.Separation.bipolar_fin
+  - TopologyByExample.Alpha.Transversal.Separation.orth_fin
+  - TopologyByExample.Alpha.Transversal.Separation.orth_transport
+  - TopologyByExample.Alpha.Transversal.Separation.column_mem
+  - TopologyByExample.Alpha.Transversal.Separation.column_mem_orth
+  - TopologyByExample.Alpha.Transversal.Separation.finite_support
+  - TopologyByExample.Alpha.Transversal.Separation.mem_orth_directSum_iff
+  - TopologyByExample.Alpha.Transversal.Separation.bipolar_directSum
+  - TopologyByExample.Alpha.Transversal.Separation.separated_directSum
+  - TopologyByExample.Alpha.Transversal.Separation.Generated.bipolar_and_separated
+  - TopologyByExample.Alpha.Transversal.Separation.Generated.countable
+  - TopologyByExample.Alpha.Transversal.Separation.fSigma_finite_support
+  - TopologyByExample.Alpha.Transversal.Separation.fSigmaDelta_iInter
+  - TopologyByExample.Alpha.Transversal.Separation.repeat_fSigma
+  - TopologyByExample.Alpha.Transversal.Separation.Generated.bounds_of_open
+  - TopologyByExample.Alpha.Transversal.Separation.Generated.bounds
+  - TopologyByExample.Alpha.Transversal.Separation.Generated.borel
+  - TopologyByExample.Alpha.Transversal.Separation.FromFinOmega.fromFin
+  - TopologyByExample.Alpha.Transversal.Separation.FromFin.generated
+  - TopologyByExample.Alpha.Transversal.Separation.FromFin.countable
+  - TopologyByExample.Alpha.Transversal.Separation.FromFin.infinite
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.sdiff_mem_iff
+  - TopologyByExample.Alpha.Transversal.Separation.extend_ranges
+  - TopologyByExample.Alpha.Transversal.Separation.exists_transport_of_common_test
+  - TopologyByExample.Alpha.Transversal.Separation.FromFinOmega.finite_sets
+  - TopologyByExample.Alpha.Transversal.Separation.FromFinOmega.power_set
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.eq_fin_of_no_infinite
+  - TopologyByExample.Alpha.Transversal.Separation.FromFinOmega.sum_of_infinite
+  - TopologyByExample.Alpha.Transversal.Separation.exists_padded_sum
+  - TopologyByExample.Alpha.Transversal.Separation.exists_infinite_columns
+  - TopologyByExample.Alpha.Transversal.Separation.fromFinOmega_directSum
+  - TopologyByExample.Alpha.Transversal.Separation.Generated.fromFinOmega_of_infinite
+  - TopologyByExample.Alpha.Transversal.Separation.fromFinOmega_iff_generated
+  - TopologyByExample.Alpha.Transversal.Separation.fromFin_iff_generated
+  - TopologyByExample.Alpha.Transversal.Separation.fromFinOmega_iff_fromFin
+  - TopologyByExample.Alpha.Transversal.Separation.FromFinOmega.sum_nonempty
+  - TopologyByExample.Alpha.Transversal.Separation.presented_of_analytic
+  - TopologyByExample.Alpha.Transversal.Separation.analytic_of_presented
+  - TopologyByExample.Alpha.Transversal.Separation.analytic_compl_orth
+  - TopologyByExample.Alpha.Transversal.Separation.CompleteCoanalytic.not_analytic
+  - TopologyByExample.Alpha.Obstruction.pair_tree
+  - TopologyByExample.Alpha.Obstruction.locally_past
+  - TopologyByExample.Alpha.Obstruction.analytic_not_coanalytic
+  - TopologyByExample.Alpha.Control.FSigmaDelta.analytic
+  - TopologyByExample.Alpha.Control.Reduces.trans
+  - TopologyByExample.Alpha.Transversal.Separation.Avoidable.diagonal
+  - TopologyByExample.Alpha.Transversal.Separation.avoidable_or_orth
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.diagonal_or_orth
+  - TopologyByExample.Alpha.Transversal.Separation.Direct.Covers.refine
+  - TopologyByExample.Alpha.Transversal.Separation.Direct.limit_code
+  - TopologyByExample.Alpha.Transversal.Separation.Thinning.finite_cover
+  - TopologyByExample.Alpha.Transversal.Separation.Thinning.remainders
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.cover_iff
+  - TopologyByExample.Alpha.Tests.remainder
+  - TopologyByExample.Alpha.Tests.uniform
+  - TopologyByExample.Alpha.Tests.basis
+  - TopologyByExample.Alpha.Transversal.Separation.Direct.Hard.length_node
+  - TopologyByExample.Alpha.Transversal.Separation.Direct.Hard.branch_of_bad
+  - TopologyByExample.Alpha.Transversal.Separation.Direct.Hard.exists_labels
+  - TopologyByExample.Alpha.Transversal.Separation.Direct.Hard.trees_of_continuous
+  - TopologyByExample.Alpha.Transversal.Separation.Direct.Hard.injective_pruning
+  - TopologyByExample.Alpha.Transversal.Separation.Direct.Hard.prune_branch
+  - TopologyByExample.Alpha.Transversal.Separation.Direct.Hard.prune_tree
+  - TopologyByExample.Alpha.Transversal.Separation.Direct.Hard.lift_branch
+  - TopologyByExample.Alpha.Transversal.Separation.Direct.tree_of_refinement
+  - TopologyByExample.Alpha.Transversal.Separation.TreeWitness.hard
+  - TopologyByExample.Alpha.Transversal.Separation.Direct.tree_of_not_separated
+  - TopologyByExample.Alpha.Transversal.Separation.CountablySeparated.symm
+  - TopologyByExample.Alpha.Transversal.Separation.CountablySeparated.exists_colours
+  - TopologyByExample.Alpha.Transversal.Separation.acc_iff_mapClusterPt
+  - TopologyByExample.Alpha.Transversal.Separation.Acc.mono
+  - TopologyByExample.Alpha.Transversal.Separation.exists_acc
+  - TopologyByExample.Alpha.Transversal.Separation.Acc.exists_infinite
+  - TopologyByExample.Alpha.Transversal.Separation.colour_cover
+  - TopologyByExample.Alpha.Transversal.Separation.colour_exact
+  - TopologyByExample.Alpha.Transversal.Separation.CountablySeparated.of_colours
+  - TopologyByExample.Alpha.Transversal.Separation.separated_iff_colours
+  - TopologyByExample.Alpha.Transversal.Separation.Acc.exists_subset_with_unique_acc
+  - TopologyByExample.Alpha.Transversal.Separation.orth_iff_acc_compl
+  - TopologyByExample.Alpha.Transversal.Separation.bipolar_single_iff_model
+  - TopologyByExample.Alpha.Transversal.Separation.orth_traceAlong
+  - TopologyByExample.Alpha.Transversal.Separation.bipolar_of_mutual
+  - TopologyByExample.Alpha.Transversal.Separation.generated_traceAlong_pair
+  - TopologyByExample.Alpha.Transversal.Separation.generated_univ
+  - TopologyByExample.Alpha.Transversal.Separation.generated_of_fibers
+  - TopologyByExample.Alpha.Transversal.Separation.GeneratedOn.mono
+  - TopologyByExample.Alpha.Transversal.Separation.isClosed_residue
+  - TopologyByExample.Alpha.Transversal.Separation.not_generatedOn_of_mem_residue
+  - TopologyByExample.Alpha.Transversal.Separation.not_generatedOn_univ
+  - TopologyByExample.Alpha.Transversal.Separation.generatedOn_of_finite
+  - TopologyByExample.Alpha.Transversal.Separation.residue_subset_acc
+  - TopologyByExample.Alpha.Transversal.Separation.residue_partition
+  - TopologyByExample.Alpha.Transversal.Separation.label_partition
+  - TopologyByExample.Alpha.Transversal.Separation.Acc.mem_closed_region
+  - TopologyByExample.Alpha.Transversal.Separation.Acc.localise
+  - TopologyByExample.Alpha.Transversal.Separation.traceAlong_eq_univ_of_closed
+  - TopologyByExample.Alpha.Transversal.Separation.traceAlong_mem_iff_fibers
+  - TopologyByExample.Alpha.Transversal.Separation.traceAlong_traceAlong
+  - TopologyByExample.Alpha.Transversal.Separation.residue_labelling
+  - TopologyByExample.Alpha.Transversal.Separation.generatedOn_of_monochrome
+  - TopologyByExample.Alpha.Transversal.Separation.residue_nonempty_of_not_generated
+  - TopologyByExample.Alpha.Transversal.Separation.residue_dense_colours
+  - TopologyByExample.Alpha.Transversal.Separation.exists_closed_dense_colours_of_not_generated
+  - TopologyByExample.Alpha.Transversal.Separation.Mixed.insert_union_mem
+  - TopologyByExample.Alpha.Transversal.Separation.Mixed.exists_colour_of_open
+  - TopologyByExample.Alpha.Transversal.Separation.Mixed.not_isMeagre_colour
+  - TopologyByExample.Alpha.Transversal.Separation.Mixed.local_nonmeagre
+  - TopologyByExample.Alpha.Transversal.Separation.Mixed.refinement_of_nonmeagre
+  - TopologyByExample.Alpha.Transversal.Separation.Mixed.refinement_of_mixed
+  - TopologyByExample.Alpha.Transversal.Separation.tree_of_mixed
+  - TopologyByExample.Alpha.Transversal.Separation.TreeWitness.not_generated
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.tree_iff
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.complete_iff
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.dichotomy
+  - TopologyByExample.Alpha.Transversal.Separation.generated_iff_analytic
+  - TopologyByExample.Alpha.Transversal.Separation.generated_iff_borel
+  - TopologyByExample.Alpha.Transversal.Separation.fromFin_iff_borel
+  - TopologyByExample.Alpha.Transversal.Separation.borel_orthogonals
+  - TopologyByExample.Alpha.Transversal.Separation.analytic_orthogonals_bounds
+  - TopologyByExample.Alpha.Transversal.Separation.UniformlyFrechet.bipolar
+  - TopologyByExample.Alpha.Transversal.Separation.exists_measurable_code
+  - TopologyByExample.Alpha.Transversal.Separation.UniformlyFrechet.of_bits
+  - TopologyByExample.Alpha.Transversal.Separation.uniformlyFrechet_fin
+  - TopologyByExample.Alpha.Transversal.Separation.uniformlyFrechet_univ
+  - TopologyByExample.Alpha.Transversal.Separation.uniformlyFrechet_iff_borel_map
+  - TopologyByExample.Alpha.Transversal.Separation.UniformlyFrechet.borel_of_orth
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.borel_orth_of_uniformlyFrechet
+  - TopologyByExample.Alpha.Transversal.Separation.measurable_code_precomp
+  - TopologyByExample.Alpha.Transversal.Separation.UniformlyFrechet.transport
+  - TopologyByExample.Alpha.Transversal.Separation.exists_measurable_first
+  - TopologyByExample.Alpha.Transversal.Separation.measurableSet_incidence_directSum
+  - TopologyByExample.Alpha.Transversal.Separation.uniformlyFrechet_directSum
+  - TopologyByExample.Alpha.Transversal.Separation.exists_measurable_transversal
+  - TopologyByExample.Alpha.Transversal.Separation.uniformlyFrechet_orth_directSum
+  - TopologyByExample.Alpha.Transversal.Separation.Generated.uniformlyFrechet_pair
+  - TopologyByExample.Alpha.Transversal.Separation.FromFin.uniformlyFrechet
+  - TopologyByExample.Alpha.Transversal.Separation.UniformlyFrechet.generated
+  - TopologyByExample.Alpha.Transversal.Separation.UniformlyFrechet.fromFin
+  - TopologyByExample.Alpha.Transversal.Separation.uniformlyFrechet_iff
+  - TopologyByExample.Alpha.Transversal.Separation.generated_iff_borel_and_selectors
+  - TopologyByExample.Alpha.Transversal.Separation.fromFin_iff_uniformlyFrechet
+  - TopologyByExample.Alpha.Transversal.Separation.fromFin_of_uniformlyFrechet_pair
+  - TopologyByExample.Alpha.Transversal.Separation.finite_cover_of_infinite_hits
+  - TopologyByExample.Alpha.Transversal.Separation.CountablySeparated.of_infinite_hits
+  - TopologyByExample.Alpha.Transversal.Separation.SingleSeparated.separated
+  - TopologyByExample.Alpha.Transversal.Separation.CountablySeparated.single
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.single_iff_separated
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.single_iff_orth
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.single_iff_colours
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.single_iff_model
+  - TopologyByExample.Alpha.Transversal.Separation.Generated.single
+  - TopologyByExample.Alpha.Transversal.Separation.countableCsStar_iff_countableKNetwork
+  - TopologyByExample.Alpha.Transversal.Separation.idealPoint_avoiding
+  - TopologyByExample.Alpha.Transversal.Separation.separated_of_network
+  - TopologyByExample.Alpha.Transversal.Separation.network_of_separated
+  - TopologyByExample.Alpha.Transversal.Separation.network_of_punctured
+  - TopologyByExample.Alpha.Transversal.Separation.single_iff_network_at
+  - TopologyByExample.Alpha.Transversal.Separation.single_iff_idealPoint_csStar
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.system_frechet
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.single_iff_csStar
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.single_iff_countableKNetwork
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.single_iff_alephZero
+  - TopologyByExample.CountableKNetwork.csStar
+  - TopologyByExample.isSeqCompact_of_isCompact_countable
+  - TopologyByExample.Alpha.Transversal.Separation.mem_avoidance
+  - TopologyByExample.Alpha.Transversal.Separation.limitIdeal_eq
+  - TopologyByExample.Alpha.Transversal.Separation.bipolar_limitIdeal
+  - TopologyByExample.Alpha.Transversal.Separation.avoidance_subset
+  - TopologyByExample.Alpha.Transversal.Separation.ker_mem_limitIdeal
+  - TopologyByExample.Alpha.Transversal.Separation.avoidance_of_test
+  - TopologyByExample.Alpha.Transversal.Separation.test_iff_finite_deletion
+  - TopologyByExample.Alpha.Transversal.Separation.avoidance_iff_test
+  - TopologyByExample.Alpha.Transversal.Separation.analytic_limitIdeal
+  - TopologyByExample.Alpha.Transversal.Separation.avoidingFamily_iff
+  - TopologyByExample.Alpha.Transversal.Separation.analytic_avoidance
+  - TopologyByExample.Alpha.Transversal.Separation.analytic_orth_limitIdeal
+  - TopologyByExample.Alpha.Transversal.Separation.Generated.avoidance_of_open
+  - TopologyByExample.Alpha.Transversal.Separation.image_open_bits
+  - TopologyByExample.Alpha.Transversal.Separation.Generated.positive
+  - TopologyByExample.Alpha.Transversal.Separation.Generated.sequences
+  - TopologyByExample.Alpha.Transversal.Separation.Generated.negative
+  - TopologyByExample.Alpha.Transversal.Separation.openCodes_bound
+  - TopologyByExample.Alpha.Transversal.Separation.Generated.network
+  - TopologyByExample.Alpha.Transversal.Separation.Generated.dichotomies
+  - TopologyByExample.Alpha.Transversal.Separation.generated_of_local_codes
+  - TopologyByExample.Alpha.Transversal.Separation.generated_of_analytic
+  - TopologyByExample.Alpha.Transversal.Separation.countableCsStar_of_limitIdeals
+  - TopologyByExample.Alpha.Transversal.Separation.generated_iff_analytic_convergence
+  - TopologyByExample.Alpha.Transversal.Separation.analytic_convergence_bounds
+  - TopologyByExample.Alpha.Transversal.Separation.reduces_limitIdeal
+  - TopologyByExample.Alpha.Transversal.Separation.reduces_sequences
+  - TopologyByExample.Alpha.Transversal.Separation.complete_enumeration
+  - TopologyByExample.Alpha.Transversal.Separation.complete_convergence_iff
+  - TopologyByExample.Alpha.Transversal.Separation.convergence_dichotomy
+  - TopologyByExample.Alpha.Transversal.Separation.mem_orth_limitIdeal_iff
+  - TopologyByExample.Alpha.Transversal.Separation.convergence_tree_iff
+  - TopologyByExample.Alpha.Transversal.Separation.converging_eq_orth_avoiding
+  - TopologyByExample.Alpha.Transversal.Separation.avoiding_eq_orth_converging
+  - TopologyByExample.Alpha.Transversal.Separation.countableKNetwork_of_analytic_convergence
+  - TopologyByExample.Alpha.analytic_avoidingFamily_of_openCodes
+  - TopologyByExample.Alpha.analytic_compl_sequences_of_analytic_avoidance
+  - TopologyByExample.Alpha.reduction_to_sequences
+  - TopologyByExample.Alpha.analytic_sequences_iff
+  - TopologyByExample.Alpha.analytic_compl_sequences_iff
+  - TopologyByExample.Alpha.convergence_definability
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.row_cover
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.cofinite_thinning
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.thinning
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.mem_iff_row_finite
+  - TopologyByExample.Alpha.Transversal.Separation.Bipolar.cofinite_box
+  - TopologyByExample.Alpha.Transversal.Separation.cofinite_thinning
+  - TopologyByExample.Alpha.Transversal.Separation.partialAt_of_analytic_avoidance
+  - TopologyByExample.Alpha.Transversal.Separation.dichotomies_of_analytic_topology
+  - TopologyByExample.Alpha.Transversal.Separation.dichotomies_of_analytic_subspaces
+  - TopologyByExample.Alpha.Transversal.Separation.cofinite_thinning_of_analytic_subspaces
+  - TopologyByExample.Alpha.Transversal.Separation.allRowsAt_of_analytic_subspaces
+  - TopologyByExample.Alpha.fullAt_iff
+  - TopologyByExample.Alpha.partialAt_iff
+  - TopologyByExample.Alpha.allRowsAt_of_analytic
+  - TopologyByExample.Alpha.full_of_analytic_openCodes
+  - TopologyByExample.Alpha.Transversal.countable
+  - TopologyByExample.Alpha.Transversal.CoversConvergence.full
+  - TopologyByExample.Alpha.Transversal.CoversConvergence.partialDichotomy
+  - TopologyByExample.Alpha.allRowsAt_of_analytic_supports
+  - TopologyByExample.Alpha.analytic_openCodes_of_subset
+summary: >-
+  An analytic Fréchet ideal either has a complete coanalytic orthogonal
+  or can be built from finite-set ideals by countable sums and
+  orthogonals. The same alternative controls convergence in countable
+  Fréchet–Urysohn spaces with analytic topology.
+abstract: >-
+  For an ideal on a countable set its orthogonal consists of the
+  sets meeting each member finitely. The ideal is Fréchet if taking
+  the orthogonal twice returns it. We prove that the orthogonal of
+  an analytic Fréchet ideal is either complete coanalytic or belongs
+  to the class generated from finite-set ideals by countable direct
+  sums and orthogonals. In the first case an injective labelling of the
+  tree of finite sequences sends branches into the ideal and well-founded
+  trees into its orthogonal. In the second case both ideals are
+  $F_{\sigma\delta}$. This answers a question of Guevara and
+  Uzcátegui and its variant for Borel selectors. A criterion for
+  countable generation inside another ideal is central to the proof.
+  It gives a finite-deletion theorem for arrays converging to a point
+  in a countable Fréchet–Urysohn space with analytic topology.
+  At each point of such a space, convergence of sequences is either
+  $F_{\sigma\delta}$ or complete coanalytic.
+novelty_note: >-
+  Guevara and Uzcátegui described the class generated from the ideal
+  of finite sets and asked whether it exhausts the Fréchet Borel ideals
+  with Borel orthogonal. We answer this and the selector question of
+  Guevara recorded in Uzcátegui Aylwin’s survey. We also give compact
+  and topological criteria for countable separation. The argument draws
+  on the theory of analytic gaps and the compact representation of
+  countably separated families. We found no earlier resolution of the
+  two classification questions or statement of the full dichotomy.
+versions:
+  - version: "1.0.0"
+    date: "2027-01-01"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00126-v1.0.0.pdf"

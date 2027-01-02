@@ -1,0 +1,306 @@
+id: TBE-J-00128
+slug: small-hitting-alpha-gaps
+title: "Small Hitting Subfamilies and the First Two Alpha Gaps"
+short_title: "Hitting Subfamilies and Alpha Gaps"
+version: "1.0.0"
+date: "2027-01-01"
+domain: "Set-Theoretic Topology"
+models:
+  - "GPT-6"
+  - "Claude Opus 5.6"
+  - "Gemini"
+byline: "Written by GPT-6, with earlier proofs by Claude Opus 5.6 and Gemini"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation on hitting principles, row ideals and the alpha properties"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.Alpha.Converges
+  - TopologyByExample.Alpha.Captures
+  - TopologyByExample.Alpha.Space
+  - TopologyByExample.Alpha.one_half
+  - TopologyByExample.Alpha.half_two
+  - TopologyByExample.Alpha.selects_iff_disjoint
+  - TopologyByExample.Alpha.OmegaHitting
+  - TopologyByExample.Alpha.Hitting
+  - TopologyByExample.Alpha.HittingBelowBounding
+  - TopologyByExample.Alpha.SmallHittingSubfamilies
+  - TopologyByExample.Alpha.OmegaSplitting
+  - TopologyByExample.Forcing.Nonmeagre.SplitIn
+  - TopologyByExample.Alpha.SmallNonmeagreSplitting
+  - TopologyByExample.Alpha.NonmeagreHittingBelowBounding
+  - TopologyByExample.Alpha.OmegaSplitting.omegaHitting
+  - TopologyByExample.Alpha.SmallNonmeagreSplitting.below
+  - TopologyByExample.Alpha.Selects.one_of_half_of_nonmeagre
+  - TopologyByExample.Alpha.Selects.obstruction
+  - TopologyByExample.Alpha.one_of_half_of_nonmeagre
+  - TopologyByExample.Alpha.omegaSplitting_of_nonmeagre
+  - TopologyByExample.Alpha.HittingBelowBounding.nonmeagre
+  - TopologyByExample.CardinalCharacteristics.IsEventuallyBounded
+  - TopologyByExample.CardinalCharacteristics.IsUnbounded
+  - TopologyByExample.CardinalCharacteristics.boundingNumber
+  - TopologyByExample.CardinalCharacteristics.dominatingNumber
+  - TopologyByExample.CardinalCharacteristics.dominatingNumber_le_continuum
+  - TopologyByExample.CardinalCharacteristics.meagreUniformityNumber
+  - TopologyByExample.CardinalCharacteristics.meagreCoveringNumber
+  - TopologyByExample.CardinalCharacteristics.meagreCoveringNumber_le_continuum
+  - TopologyByExample.Alpha.Portion
+  - TopologyByExample.Alpha.Portion.Takes
+  - TopologyByExample.Alpha.rowIdeal
+  - TopologyByExample.Alpha.Triple.Nested
+  - TopologyByExample.Alpha.Triple.Displays
+  - TopologyByExample.Alpha.Triple.WeakLaw
+  - TopologyByExample.Alpha.Triple.Ground
+  - TopologyByExample.Alpha.half_iff_nonmeagre
+  - TopologyByExample.Alpha.rowIdeal.blocks_iff
+  - TopologyByExample.Alpha.half_not_one_ideal
+  - TopologyByExample.Alpha.ClosedBelowBounding
+  - TopologyByExample.Alpha.ClosedBelowBounding.full
+  - TopologyByExample.Alpha.closedBelowBounding_of_bipolar
+  - TopologyByExample.Alpha.ClosedBelowBounding.escape
+  - TopologyByExample.Alpha.ClosedBelowBounding.weakLaw
+  - TopologyByExample.Alpha.rowHull.weakLaw
+  - TopologyByExample.Alpha.RowGraphs.display_of_middle
+  - TopologyByExample.Alpha.RowGraphs.display_of_selections
+  - TopologyByExample.Alpha.ClosedBelowBounding.least
+  - TopologyByExample.Alpha.subset_rowHull
+  - TopologyByExample.Alpha.rowHull.full_iff
+  - TopologyByExample.Alpha.NonmeagreHittingBelowBounding.p_lt
+  - TopologyByExample.Alpha.rowHull
+  - TopologyByExample.Alpha.nonmeagre_iff_full
+  - TopologyByExample.Alpha.rowHull.small
+  - TopologyByExample.Alpha.rowHull.closed
+  - TopologyByExample.Alpha.rowHull.idempotent
+  - TopologyByExample.Alpha.RowGraphs.prescribe_bounds
+  - TopologyByExample.Alpha.RowGraphs.prescribe_iff
+  - TopologyByExample.Alpha.RowGraphs.forces_all
+  - TopologyByExample.Alpha.RowPseudo.exists_hitting
+  - TopologyByExample.Alpha.RowPseudo.all_iff
+  - TopologyByExample.Alpha.RowPseudo.closed_of_lt_p
+  - TopologyByExample.Alpha.unionIdeal.subset
+  - TopologyByExample.Alpha.unionIdeal
+  - TopologyByExample.Alpha.rowIdeal.mem_cofinite_iff
+  - TopologyByExample.Alpha.unionIdeal.directed
+  - TopologyByExample.Alpha.rowIdeal.common_tails
+  - TopologyByExample.Alpha.rowIdeal.closedBelowBounding
+  - TopologyByExample.Alpha.unionIdeal.bipolar
+  - TopologyByExample.Alpha.NonmeagreHittingBelowBounding.full
+  - TopologyByExample.Alpha.nonmeagre_iff_display
+  - TopologyByExample.Alpha.Triple.Displays.closed
+  - TopologyByExample.Alpha.display_cofinite_iff
+  - TopologyByExample.Alpha.RowGraphs.bounded
+  - TopologyByExample.Alpha.RowGraphs.of_rows
+  - TopologyByExample.Alpha.RowGraphs.adjust
+  - TopologyByExample.Alpha.RowGraphs.restriction_iff
+  - TopologyByExample.Alpha.RowGraphs.display
+  - TopologyByExample.Alpha.nonmeagre_proper_display
+  - TopologyByExample.Alpha.nonmeagre_dual_part
+  - TopologyByExample.Alpha.Timing.Ultra.extend
+  - TopologyByExample.Alpha.Timing.Ultra.dual
+  - TopologyByExample.Alpha.Timing.Ultra.law
+  - TopologyByExample.Alpha.Timing.Ultra.weak
+  - TopologyByExample.Alpha.one_iff_full
+  - TopologyByExample.Alpha.half_iff_tall
+  - TopologyByExample.Alpha.rowIdeal.not_tall_iff
+  - TopologyByExample.CardinalCharacteristics.exists_bounding_scale
+  - TopologyByExample.CardinalCharacteristics.cardinal_initial_boundingIndex
+  - TopologyByExample.CardinalCharacteristics.cardinal_boundingIndex
+  - TopologyByExample.Alpha.one_of_two_of_hittingBelowBounding
+  - TopologyByExample.Alpha.hittingBelowBounding_iff
+  - TopologyByExample.Alpha.exists_two_not_one_of_not_hittingBelowBounding
+  - TopologyByExample.Alpha.exists_two_not_one_of_family
+  - TopologyByExample.Alpha.mk_Iic_boundingIndex_lt
+  - TopologyByExample.Alpha.exists_finite_iUnion_sdiff
+  - TopologyByExample.Alpha.exists_two_not_one_of_hitting
+  - TopologyByExample.Alpha.exists_two_not_one_of_hitting_list
+  - TopologyByExample.Alpha.exists_two_not_one_of_omegaHitting
+  - TopologyByExample.Forcing.SummableLaver.Cond
+  - TopologyByExample.Forcing.SummableLaver.Le
+  - TopologyByExample.Forcing.SummableLaver.Av
+  - TopologyByExample.Forcing.SummableLaver.Reach
+  - TopologyByExample.Forcing.SummableLaver.Reach.step
+  - TopologyByExample.Forcing.SummableLaver.le_iff_reach
+  - TopologyByExample.Forcing.SummableLaver.summablePoset
+  - TopologyByExample.Forcing.IsRealCopy.isSigmaCentredIn
+  - TopologyByExample.Forcing.RealPoset.exists_book
+  - TopologyByExample.Forcing.SummableLaver.EscapesIn
+  - TopologyByExample.Forcing.SummableLaver.isStems
+  - TopologyByExample.Forcing.SummableLaver.EscapesIn.not_smallHittingSubfamiliesIn
+  - TopologyByExample.Forcing.SummableLaver.not_bounding_not_meagreCovering_escapes_of_cofinal
+  - TopologyByExample.Forcing.SummableLaver.IsStems
+  - TopologyByExample.Forcing.SummableLaver.IsLimit
+  - TopologyByExample.Forcing.SummableLaver.hd
+  - TopologyByExample.Forcing.SummableLaver.IsStems.dominates
+  - TopologyByExample.Forcing.SummableLaver.IsStems.exists_seg_notMem
+  - TopologyByExample.Forcing.SummableLaver.IsStems.eventually_avoids
+  - TopologyByExample.Forcing.SummableLaver.exists_reach
+  - TopologyByExample.Forcing.SummableLaver.IsStems.exists_limit
+  - TopologyByExample.IndependentSplitting.chIn_stage
+  - TopologyByExample.Forcing.fsIter_aleph1_subset_stage
+  - TopologyByExample.Forcing.hasInjectionIn_funsIn_omega_aleph2_of_ch
+  - TopologyByExample.Forcing.ccc_preserves_cardinals
+  - TopologyByExample.Forcing.ccc_aleph1In_eq
+  - TopologyByExample.Forcing.ccc_aleph2In_eq
+  - TopologyByExample.Forcing.ch_ccc_powerset_omega_bound
+  - TopologyByExample.Forcing.fsIter_chIn
+  - TopologyByExample.Forcing.fsIter_hasCCC
+  - TopologyByExample.Forcing.hasInjectionIn_fsDomain_aleph2
+  - TopologyByExample.Forcing.LevelHitting.LevelTests
+  - TopologyByExample.Forcing.LevelHitting.HasLevelTests
+  - TopologyByExample.Forcing.LevelHitting.HasLevelTests.rowsPreservingAt
+  - TopologyByExample.Forcing.SummableLaver.levels_measureRows
+  - TopologyByExample.Forcing.SummableLaver.hit_mem
+  - TopologyByExample.Forcing.SummableLaver.measureRows
+  - TopologyByExample.Forcing.SummableLaver.hitFamily_mem
+  - TopologyByExample.Forcing.SummableLaver.mem_hit
+  - TopologyByExample.Forcing.SummableLaver.hit
+  - TopologyByExample.Forcing.SummableLaver.side'_one
+  - TopologyByExample.Forcing.SummableLaver.measureRows_mem
+  - TopologyByExample.Forcing.SummableLaver.side'
+  - TopologyByExample.Forcing.SummableLaver.mem_measureRows
+  - TopologyByExample.Forcing.SummableLaver.hitFamily
+  - TopologyByExample.Forcing.SummableLaver.mem_hitFamily
+  - TopologyByExample.Forcing.SummableLaver.side'_zero
+  - TopologyByExample.Forcing.SummableLaver.exists_hit
+  - TopologyByExample.Forcing.SummableLaver.hasLevelTests_of_copy
+  - TopologyByExample.Forcing.SummableLaver.Wins
+  - TopologyByExample.Forcing.SummableLaver.Hits
+  - TopologyByExample.Forcing.SummableLaver.Dense
+  - TopologyByExample.Forcing.SummableLaver.exists_tests
+  - TopologyByExample.Forcing.SummableLaver.abs_side
+  - TopologyByExample.Forcing.SummableLaver.exists_small_tail
+  - TopologyByExample.Forcing.SummableLaver.abs_net_le
+  - TopologyByExample.Forcing.SummableLaver.side
+  - TopologyByExample.Forcing.SummableLaver.mass
+  - TopologyByExample.Forcing.SummableLaver.exists_code_near
+  - TopologyByExample.Forcing.SummableLaver.mass_le
+  - TopologyByExample.Forcing.SummableLaver.net
+  - TopologyByExample.Forcing.SummableLaver.net_compl
+  - TopologyByExample.Forcing.SummableLaver.IsCode.mono
+  - TopologyByExample.Forcing.SummableLaver.Code
+  - TopologyByExample.Forcing.SummableLaver.exists_subseq
+  - TopologyByExample.Forcing.SummableLaver.side_compl
+  - TopologyByExample.Forcing.SummableLaver.exists_limit
+  - TopologyByExample.Forcing.SummableLaver.IsCode
+  - TopologyByExample.Forcing.SummableLaver.Fair
+  - TopologyByExample.Forcing.SummableLaver.Fair.sections
+  - TopologyByExample.Forcing.SummableLaver.Fair.exists_index
+  - TopologyByExample.Forcing.SummableLaver.Met
+  - TopologyByExample.Forcing.SummableLaver.net_nonneg
+  - TopologyByExample.Forcing.SummableLaver.Lin
+  - TopologyByExample.Forcing.SummableLaver.zeroCode
+  - TopologyByExample.Forcing.SummableLaver.Ok
+  - TopologyByExample.Forcing.SummableLaver.Next
+  - TopologyByExample.Forcing.SummableLaver.Ask
+  - TopologyByExample.Forcing.SummableLaver.exists_good
+  - TopologyByExample.Forcing.SummableLaver.stemRel
+  - TopologyByExample.Forcing.SummableLaver.stemRel_mem
+  - TopologyByExample.Forcing.Nonmeagre.Catches
+  - TopologyByExample.Forcing.Nonmeagre.Good
+  - TopologyByExample.Forcing.Nonmeagre.SmallIn
+  - TopologyByExample.Forcing.Nonmeagre.Agrees
+  - TopologyByExample.Forcing.Nonmeagre.DenseOpen
+  - TopologyByExample.Forcing.Nonmeagre.NonmeagreIn
+  - TopologyByExample.Forcing.Nonmeagre.Tests.mono
+  - TopologyByExample.Forcing.Nonmeagre.tested_of_surjection
+  - TopologyByExample.Forcing.Nonmeagre.Tests
+  - TopologyByExample.Forcing.Nonmeagre.tests_bound
+  - TopologyByExample.Forcing.Nonmeagre.Passes
+  - TopologyByExample.Forcing.Nonmeagre.Tested.reals
+  - TopologyByExample.Forcing.Nonmeagre.Tested.uniform
+  - TopologyByExample.Forcing.Nonmeagre.Tested
+  - TopologyByExample.Forcing.Nonmeagre.Tested.enum
+  - TopologyByExample.Forcing.Nonmeagre.Tested.test
+  - TopologyByExample.Forcing.Nonmeagre.SplitIn.hasSentence
+  - TopologyByExample.Forcing.Nonmeagre.SplitIn.univ_iff
+  - TopologyByExample.Forcing.Nonmeagre.consistent
+  - TopologyByExample.Alpha.StringPrinciples
+  - TopologyByExample.Forcing.Nonmeagre.catches_of_early
+  - TopologyByExample.Forcing.Nonmeagre.omegaSplittingIn_of_early
+  - TopologyByExample.Forcing.Nonmeagre.hittingIn_of_early
+  - TopologyByExample.Forcing.Nonmeagre.Catches.transfer
+  - TopologyByExample.Forcing.Nonmeagre.StepTests
+  - TopologyByExample.Forcing.Nonmeagre.tested_limit
+  - TopologyByExample.Forcing.Nonmeagre.tested_stages
+  - TopologyByExample.Forcing.Nonmeagre.Catches.countable
+  - TopologyByExample.Forcing.Nonmeagre.Catches.omegaSplittingIn
+  - TopologyByExample.Forcing.Nonmeagre.exists_early_catches
+  - TopologyByExample.Forcing.Nonmeagre.OmegaSplittingIn
+  - TopologyByExample.Forcing.Nonmeagre.OmegaSplittingIn.hittingIn
+  - TopologyByExample.Forcing.Nonmeagre.OmegaSplittingIn.omegaHittingIn
+  - TopologyByExample.Forcing.Nonmeagre.Tested.step
+  - TopologyByExample.Forcing.Nonmeagre.exists_setTable
+  - TopologyByExample.Forcing.Nonmeagre.exists_extension
+  - TopologyByExample.Forcing.Nonmeagre.exists_model
+  - TopologyByExample.Forcing.Nonmeagre.splitIn_of_tests
+  - TopologyByExample.Forcing.Nonmeagre.SplitIn.small
+  - TopologyByExample.FiniteHitting.exists_closed_stage
+  - TopologyByExample.FiniteHitting.countable_coinitial
+  - TopologyByExample.FiniteHitting.earlier
+  - TopologyByExample.FiniteHitting.possible_anti
+  - TopologyByExample.FiniteHitting.possible
+  - TopologyByExample.FiniteHitting.possible_mem
+  - TopologyByExample.FiniteHitting.hits_limit
+  - TopologyByExample.Alpha.StringPrinciples.consistent
+  - TopologyByExample.Alpha.StringPrinciples.bounding
+  - TopologyByExample.Alpha.StringPrinciples.separation
+  - TopologyByExample.Alpha.StringPrinciples.implications
+  - TopologyByExample.Alpha.StringPrinciples.example_two
+  - TopologyByExample.Alpha.StringPrinciples.p_lt
+  - TopologyByExample.Alpha.FullAt
+  - TopologyByExample.Alpha.PartialAt
+  - TopologyByExample.Alpha.PartialTransversalDichotomy
+  - TopologyByExample.Alpha.FullTransversalDichotomy
+  - TopologyByExample.Alpha.Transversal.Profile.Bits
+  - TopologyByExample.Alpha.Transversal.Profile.spectrum
+  - TopologyByExample.Alpha.Transversal.Profile.nine_iff
+  - TopologyByExample.Alpha.Transversal.Profile.ten_iff
+  - TopologyByExample.Alpha.Transversal.Profile.eleven_iff
+  - TopologyByExample.Alpha.Transversal.Profile.ten_cohen
+  - TopologyByExample.Alpha.Transversal.Profile.spectrum_eq_ten
+  - TopologyByExample.Alpha.Transversal.Profile.alternatives
+  - TopologyByExample.Alpha.Transversal.Profile.ten_strings
+  - TopologyByExample.Alpha.Transversal.Profile.ten_both
+  - TopologyByExample.Alpha.Transversal.Profile.nine_iff_hitting
+  - TopologyByExample.SetTheory.CohenRowTraces.Hypothesis.continuum
+  - TopologyByExample.SetTheory.CohenRowTraces.Hypothesis.gap
+  - TopologyByExample.SetTheory.CohenRowTraces.Hypothesis.cover
+  - TopologyByExample.SetTheory.CohenRowTraces.Hypothesis.implications
+  - TopologyByExample.SetTheory.CohenRowTraces.Hypothesis.example_two
+  - TopologyByExample.SetTheory.CohenRowTraces.Hypothesis.bounding
+  - TopologyByExample.Alpha.Cohen.capture
+  - TopologyByExample.Alpha.one_of_half_of_traces
+  - TopologyByExample.Alpha.Selects.one_of_half_of_traces
+  - TopologyByExample.Forcing.RowBounds.negative_certificate
+  - TopologyByExample.Alpha.cohen_display_gap
+  - TopologyByExample.Alpha.cohen_not_nonmeagre
+  - TopologyByExample.Forcing.cohenPoset_meagreUniformityEqAleph1In
+  - TopologyByExample.Forcing.cohenPoset_existsLuzinSetIn
+  - TopologyByExample.Alpha.cohen_two_arrays
+summary: >-
+  An exact test for up to the bounding number of requests on one array leads to a distinction between two universal implications. A forcing of finite sequences of binary strings separates the underlying hitting principles.
+abstract: >-
+  We compare two principles asking for a hitting subfamily of size
+  less than the bounding number. For nonmeagre families the principle
+  implies that every $\alpha_{1.5}$ space is $\alpha_1$. For
+  $\omega$-hitting families it implies that every $\alpha_2$ space
+  is $\alpha_1$. When the bounding number equals the continuum
+  the latter principle is equivalent to its topological consequence,
+  and the former to fullness of every nonmeagre cofinite row ideal.
+  In $\mathsf{ZFC}$ we
+  characterise the simultaneous prescriptions of successes and failures
+  of cofinite capture of size at most the bounding number. We separate
+  the conditions by a finite support iteration in which every nonmeagre
+  family even contains a subfamily of size at most $\aleph_1$ splitting
+  any countable list of infinite sets simultaneously. In this model
+  every $\alpha_{1.5}$ space is $\alpha_1$, some countable $\alpha_2$
+  space fails $\alpha_{1.5}$, and the bounding number is $\aleph_2$.
+novelty_note: >-
+  We build on Dow’s collapse of the first two alpha gaps, the hitting argument of Miller and Tsaban and work on preservation of hitting and splitting by Chodounský, Guzmán González and Hrušák. We found no prior statement of the simultaneous prescription theorem or of this separation of the two subfamily principles. TBE-J-00124 gives the same ten topological profiles in a different model.
+versions:
+  - version: "1.0.0"
+    date: "2027-01-01"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00128-v1.0.0.pdf"

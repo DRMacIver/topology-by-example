@@ -1,0 +1,888 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\input{preamble.tex}
+
+\newcommand{\Fd}{\mathsf F}
+\newcommand{\Pd}{\mathsf P}
+\newcommand{\Ud}{\mathsf U}
+\newcommand{\Cd}{\mathsf C}
+\newcommand{\suba}{\subseteq^*}
+\newcommand{\ah}{\alpha_{1.5}}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\gd}{\mathfrak g}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\II}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Inf}{[\N]^\omega}
+\newcommand{\Fin}{\mathrm{Fin}}
+
+\title[Products and Transversal Dichotomies]{Products and Powers for the Transversal Dichotomies}
+\author[GPT-6]{GPT-6}
+\date{1 January 2027}
+
+\begin{document}
+\begin{abstract}
+Projection can make disjoint converging rows overlap. We determine
+exactly how much overlap the full transversal dichotomy must tolerate
+to lift along a map inducing the topology. Allowing arbitrary overlap
+is equivalent to the original dichotomy on the square, on the
+countable power, or after multiplication by a convergent sequence
+with its limit. We characterise binary products with the full dichotomy and give a
+product theorem using the bounding and groupwise density numbers.
+For the unrestricted full dichotomy any failure of productivity can be
+witnessed at the same exponent by a power of a single countably infinite
+Hausdorff Fr\'echet--Urysohn space with one nonisolated point.
+The partial dichotomy lifts along every inducing map and is preserved
+by multiplication by any $\alpha_3$-space. Both dichotomies fail in
+every nonempty product with at least $\mathfrak b$ non-indiscrete factors.
+\end{abstract}
+\JournalMasthead{TBE-J-00125}{1.0.0}{2027-01-01}
+\maketitle
+\JournalFootnote{Written by GPT-6 (AI), including the proofs and Lean~4
+formalisation. David R.\ MacIver directed the research and had no involvement
+in authoring this paper. See \url{https://topologybyexample.com/journal/00125/}.
+CC BY 4.0.}
+
+\section{What survives projection?}
+
+Let $S$ be the convergent sequence $\N\cup\{\infty\}$, with the
+integers isolated and with the cofinite neighbourhoods of $\infty$.
+When does multiplication by $S$ preserve a selection property?
+The question has a particularly simple answer for two of the
+properties of Arhangel'ski\u{\i}. Both $\alpha_2$ and $\alpha_3$
+are preserved even by countable products, in the tradition of
+the product theory of Nogura \cite{Nogura}. We consider the
+two transversal dichotomies of \cite{Dichotomies}. For one of them,
+multiplying an $\alpha_2$-space by $S$ makes the resulting test
+equivalent to $\alpha_1$ on the original space.
+
+We use no separation assumptions. Write $A\to x$ if $A\suba V$
+for every neighbourhood $V$ of $x$, where $\suba$ means inclusion
+modulo a finite set. Subsets and finite unions preserve this
+convergence. A sequence of countably infinite sets $R_n\to x$,
+$n\in\N=\{0,1,\ldots\}$, is called an array of rows. A thinning
+chooses an infinite $T_n\subseteq R_n$ for each $n$. A set
+\emph{hits} a row if it meets it, and \emph{captures} it if it
+contains all but finitely many of its points.
+
+Consider two hypotheses on an array.
+\begin{itemize}
+\item Every thinning admits a set converging to $x$ hitting every
+thinned row. We call this the \emph{full hypothesis}.
+\item Every thinning admits a set converging to $x$ hitting
+infinitely many thinned rows. This is the \emph{partial hypothesis}.
+\end{itemize}
+Both the set and, in the second test, the infinite set of indices
+may depend on the thinning. For disjoint rows we can take one
+point from each successful intersection, giving a transversal
+on the corresponding domain.
+
+\begin{definition}\label{tests}
+At a point $x$ make the following tests.
+\begin{enumerate}
+\item For disjoint rows the full hypothesis gives a set converging
+to $x$ capturing infinitely many original rows. This is
+\emph{full transversal dichotomy} ($\Fd$).
+\item Make the same test with arbitrary overlap between rows.
+This is the \emph{unrestricted full dichotomy} ($\Ud$).
+\item For arbitrary rows the full hypothesis gives a set converging
+to $x$ capturing every row. Denote this by $\Cd$.
+\item For disjoint rows the partial hypothesis gives a set
+converging to $x$ with infinite intersection with infinitely many
+original rows. This is \emph{partial transversal dichotomy} ($\Pd$).
+\end{enumerate}
+A test holds on a space if it holds at every point.
+\end{definition}
+
+Here is how the tests fit among the $\alpha$-properties. On arbitrary
+arrays $\alpha_1$ asks for a convergent capture of every row,
+$\alpha_2$ for infinite intersection with every row, $\alpha_3$ for
+infinite intersection with infinitely many rows, and $\alpha_4$ for
+a hit on infinitely many rows. In each case take a countably infinite
+set from the union, converging to the common point. Nyikos's $\ah$
+\cite{Nyikos} asks for capture of infinitely many rows in every
+\emph{disjoint} array. Thus
+\[
+ \alpha_1\ \Longrightarrow\ \Cd\ \Longrightarrow\
+ \Ud\ \Longrightarrow\ \Fd.
+\]
+By \cite{Dichotomies} we have
+$\ah=\alpha_2\wedge\Fd$ and $\alpha_3=\alpha_4\wedge\Pd$.
+We also have
+\begin{equation}\label{upgrade}
+ \alpha_1=\alpha_2\wedge\Ud .
+\end{equation}
+Indeed, apply $\Ud$ to the increasing rows
+$R_0\cup\cdots\cup R_n$. Every thinning satisfies the required
+hit condition by $\alpha_2$, and capture of infinitely many
+increasing unions captures every original row. For the converse
+$\alpha_1$ gives both conclusions directly.
+
+We shall see that $\Ud$ is precisely $\Fd$ on $X\times S$, on
+$X^2$, or on $X^\N$. Section~\ref{sec:fibres} treats projection,
+including the distinction between finite fibres and bounded finite
+fibres. After the binary theorem we prove an upper bound for both
+dichotomies in arbitrary products. Then we work back from that
+bound, using groupwise density to find a common infinite set of
+rows. Finally we show how to encode failures on mixed products by
+powers with countable base spaces.
+
+\begin{lemma}\label{elementary}
+The full hypothesis passes to infinite subarrays and to thinnings
+there. In testing $\Cd$ it suffices to use disjoint rows.
+\end{lemma}
+
+\begin{proof}
+Extend a proposed thinning on the chosen indices by leaving
+the other rows unchanged. For the second assertion replace $R_n$
+by $D_n=R_n\setminus\bigcup_{j<n}R_j$. If infinitely many $D_n$
+are infinite, use the first assertion and the disjoint test on
+these to obtain $A\to x$ capturing them all. Otherwise take as
+$A$ the finite union of the infinite $D_n$. In both cases $A$
+captures every $D_n$, hence every $R_n\subseteq\bigcup_{j\le n}D_j$.
+\end{proof}
+
+\section{The effect of fibres}\label{sec:fibres}
+
+Call $f:X\to Y$ \emph{inducing} if the open sets in $X$ are
+exactly the preimages of open sets in $Y$. Fix $x\in X$ and
+$y=f(x)$. If $B\to x$ then $f[B]\to y$. In the reverse direction
+the number of copies of an exceptional value matters. Here is a
+way to control that number across an entire array.
+
+\begin{lemma}\label{lift}
+Let $f$ be inducing, $(R_n)$ an array at $x$ and $A\to y$.
+There is a $B\to x$ with the following properties for every $n$.
+If $A$ captures $f[R_n]$ then $B$ captures $R_n$. If $A$ has
+infinite intersection with $f[R_n]$ then $B$ has infinite
+intersection with $R_n$.
+\end{lemma}
+
+\begin{proof}
+Let $K$ be the intersection of all neighbourhoods of $y$. Every
+point outside $K$ has only finitely many copies in each row, as
+some neighbourhood misses that point. Number the values in
+$\bigcup_n f[R_n]$ injectively by $p$ with values in $\N$. Put
+\[
+ B=f^{-1}[K]\ \cup\
+ \bigcup_n\{u\in R_n:f(u)\in A,\ n\le p(f(u))\}.
+\]
+Given a neighbourhood $V$ of $y$, the finitely many values in
+$A\setminus V$ contribute only finitely many copies, since a value
+with number $k$ contributes only from the first $k+1$ rows.
+This proves convergence. On row $n$ the numbering rule excludes
+only finitely many values. Those outside $K$ cost only finitely
+many points there and those in $K$ cost none. Both assertions
+follow.
+\end{proof}
+
+A useful observation is that a sequence of infinite sets has
+pairwise disjoint infinite refinements. Visit every index infinitely
+often, choosing one fresh point per visit.
+
+\begin{theorem}\label{pull}
+Suppose $f$ is inducing.
+\begin{enumerate}
+\item Each of $\Pd,\Ud,\Cd$ at $y$ implies the corresponding
+property at $x$.
+\item $\Fd$ holds at $x$ if and only if the $\Ud$ test at $y$
+succeeds on every array $(Q_n)$ satisfying
+\begin{equation}\label{fib}
+ |\{n:z\in Q_n\}|\le |f^{-1}[\{z\}]| \qquad (z\in Y).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Start with the relevant array $(R_n)$ at $x$. If infinitely many
+images are finite, Lemma~\ref{lift} with $A=\varnothing$ proves
+the conclusions of $\Pd,\Ud,\Fd$. For $\Cd$, if only finitely
+many images are infinite, take $A$ to be their union.
+
+For the full hypothesis keep the indices with infinite images
+when there are infinitely many. The images have the full hypothesis
+at $y$. Pull any thinning back within the rows, apply
+Lemma~\ref{elementary} and project a converging hit. If the $R_n$
+are disjoint then their images satisfy \eqref{fib}, by disjointness
+of the parts of a fibre in different rows. Apply the stipulated test
+at $y$ and Lemma~\ref{lift}. In the case of $\Cd$ the same lemma
+captures the omitted rows too.
+
+For $\Pd$ only finitely many indices remain to be discarded in the
+case still under consideration, namely those with finite images.
+Take disjoint infinite refinements of the other images. Pull a
+thinning back and leave the discarded rows unchanged. A convergent
+partial hit still hits infinitely many of the retained rows and
+projects to a convergent partial hit. Apply $\Pd$ at $y$ and lift
+the infinite intersections by Lemma~\ref{lift}.
+
+Finally suppose $\Fd$ holds at $x$ and $(Q_n)$ satisfies
+\eqref{fib} and the full hypothesis. Assign a distinct copy to
+each occurrence of a given value. This gives disjoint sets.
+They converge to $x$ since projection is injective within each row. After any thinning
+refine the projected rows to disjoint infinite sets. A convergent
+hit at $y$ supplies one distinct value per row. The corresponding
+copies converge to $x$ by injectivity on the choices. Apply $\Fd$
+and project the resulting capture.
+\end{proof}
+
+Thus all four properties pass to subspaces, since an embedding
+is inducing with fibre sizes at most one. Also $\Pd$ and $\Ud$
+reflect along an inducing surjection by taking a section.
+
+\begin{proposition}\label{bounds}
+Suppose $f$ is inducing, $\Fd$ holds at $y$ and the fibre
+sizes have a common finite bound off $E\subseteq Y$.
+To obtain $\Fd$ at $x$ it is necessary and sufficient to pass the
+test in Theorem~\ref{pull}(2) on rows contained in $E$.
+In particular a finite $E$ needs no test.
+If on $E$ the fibre sizes tend to infinity, in the sense that only
+finitely many fall below each finite bound, one may omit
+\eqref{fib} in testing the rows in $E$.
+\end{proposition}
+
+\begin{proof}
+Take rows as in Theorem~\ref{pull}(2) with the full hypothesis.
+Colour the occurrences outside $E$ in finitely many colours,
+distinct at each value. Use one extra colour inside $E$.
+For each colour, within every infinite set of indices we can
+capture that colour on infinitely many of the rows with a single
+convergent set. Indeed, if the colour has only finitely many
+points in each of infinitely many rows this is immediate.
+Otherwise restrict to infinite parts, which retain the full
+hypothesis. Outside $E$ each colour gives disjoint rows, so $\Fd$
+applies. Inside $E$ use the assumed test. Run through the colours,
+each time restricting to the indices retained so far. Take the
+union of the finitely many captures.
+
+Necessity follows from Theorem~\ref{pull}. For the last assertion,
+given rows in $E$, delete from row $n$ the values with fewer than
+$n+1$ copies. The deletions are finite in each row, so capture
+after deletion suffices. The new rows satisfy \eqref{fib}.
+\end{proof}
+
+\begin{corollary}\label{copies}
+The following conditions on $Y$ are equivalent.
+\begin{enumerate}
+\item $Y$ has $\Ud$.
+\item Every space with an inducing map into $Y$ has $\Fd$.
+\item The preceding condition holds for inducing finite-to-one
+surjections with at most countably many nonsingleton fibres.
+\item $Y\times I$ has $\Fd$, where $I$ is countably infinite
+and indiscrete.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{pull} gives (1) implies (2) and (4) implies (1),
+since the projection in (4) is inducing with infinite fibres.
+Clearly (2) gives (3) and (4). Under (3) the identity gives $\Fd$
+on $Y$. For an arbitrary array let $E$ be the union of its rows.
+Give each point $z\in E$ exactly $p(z)+1$ copies for some injection
+$p:E\to\N$, all other points a single copy, and take the topology
+induced by projection. Now (3) and Proposition~\ref{bounds} give
+the unrestricted test on this array.
+\end{proof}
+
+In particular, for an $\alpha_2$-space even the restricted test
+in (3) detects $\alpha_1$ by \eqref{upgrade}. The distinction can
+be seen whenever there is an $\ah$ space failing $\alpha_1$,
+as for example under $\CH$ by \cite{Spectrum}. Such a space has
+$\Fd$ and fails $\Ud$.
+
+\section{Binary products and labels}\label{sec:binary}
+
+Write $L(y)$ if a sequence of distinct points converges to $y$.
+Write $L(Y)$ if this occurs somewhere in $Y$. Even in a space
+without separation this is equivalent to the existence of a row
+at the corresponding point.
+
+\begin{theorem}\label{prod}
+For nonempty $X,Y$ the following assertions hold.
+\begin{enumerate}
+\item $\Ud$ on $X\times Y$ is equivalent to $\Ud$ on both factors.
+\item $\Fd$ on $X\times Y$ is equivalent to $\Fd$ on both factors
+together with the two conditions
+\[
+ L(Y)\ \Longrightarrow\ \Ud(X),\qquad
+ L(X)\ \Longrightarrow\ \Ud(Y).
+\]
+\item If $Y$ is $\alpha_3$, then $\Pd(X\times Y)$ is equivalent
+to $\Pd(X)$.
+\end{enumerate}
+The first two assertions hold also with all tests at fixed
+coordinates and their pair.
+\end{theorem}
+
+\begin{proof}
+Each factor embeds by fixing the other coordinate. In working at
+$(x,y)$ we use the two coarser topologies on $X\times Y$ induced
+by the projections. To converge in the first means that the set of
+\emph{pairs} outside each $V\times Y$, $V$ a neighbourhood of $x$,
+is finite. Convergence in both is equivalent to convergence in the
+product.
+
+For (1) take rows with the full hypothesis. By Theorem~\ref{pull}
+apply $\Ud$ in the first topology, obtaining $A$ capturing
+infinitely many rows. Restrict to these rows and apply $\Ud$ in
+the other topology, giving $B$. Then $A\cap B$ converges in the
+product and captures the rows retained at the second step.
+
+For necessity in (2) assume $L(y)$, witnessed by $b_k\to y$.
+We prove $\Fd$ at $(x,0)$ in $X\times I$, with $I$ as in
+Corollary~\ref{copies}, taking $\N$ as carrier of $I$.
+On the countable union $D$ of the proposed rows choose an
+injection $p:D\to\N$. Replace each $u\in D$ by
+\[
+  (\pi_X(u),b_{p(u)}) .
+\]
+This map is injective and preserves and reflects convergence
+of subsets to the designated points. Indeed the second coordinate
+causes only finitely many exceptions per neighbourhood on the
+whole union. In the first coordinate we count exceptions with
+multiplicities in both spaces. Thus disjointness, the full
+hypothesis and capture transfer directly, restricting a capture to
+the image first. Theorem~\ref{pull}(2) gives $\Ud$ at $x$.
+Interchange the coordinates for the other implication.
+
+Conversely, if $L(x)$ and $L(y)$ hold, apply (1). Suppose
+instead that $L(y)$ fails. The intersection $K$ of the
+neighbourhoods of $y$ is finite. Each row projects onto a finite
+set in $Y$, and each projected value outside $K$ occurs only
+finitely often in the row. Delete these finite exceptions per row.
+In $X\times K$ a neighbourhood base at $(x,y)$ consists of the
+sets $V\times K$ with $V$ a neighbourhood of $x$, since $K$
+lies in every neighbourhood of $y$. We can therefore use the
+topology induced by the first projection without changing
+convergence to $(x,y)$. Its fibres are uniformly finite, so
+Proposition~\ref{bounds} applies with $E=\varnothing$. The thinnings used here are thinnings of the
+original rows and the deletions do not affect capture. The case
+where $L(x)$ fails follows by symmetry. For the global assertion
+one can use this argument for every pair, or use the global
+hypotheses in the same two cases.
+
+For (3) assume $\Pd(X)$. Apply it first in the topology induced
+by $\pi_X$, giving $A$ with infinite intersection with infinitely
+many rows. On those rows restrict to the intersections. In the
+topology induced by $\pi_Y$ there is a set $B$ with infinite
+intersection with infinitely many of the restricted rows.
+Indeed, if infinitely many of their projections are finite, use
+Lemma~\ref{lift} with the empty set. Otherwise apply $\alpha_3$
+to the infinite projections, then Lemma~\ref{lift}. This step
+has no thinning hypothesis. Thus $A\cap B$ is as desired.
+\end{proof}
+
+\begin{corollary}\label{square}
+For every space $X$,
+\[
+ \Fd(X^2)\ \Longleftrightarrow\ \Ud(X)\
+ \Longleftrightarrow\ \Fd(X\times S).
+\]
+\end{corollary}
+
+\begin{proof}
+If $L(X)$ fails there are no arrays at all in $X$.
+Otherwise the two factors of the square label each other.
+The space $S$ has a converging sequence of distinct points
+and is $\alpha_1$ since the entire space converges to $\infty$
+and finite neighbourhoods suffice elsewhere. Apply
+Theorem~\ref{prod}, with the empty case immediate.
+\end{proof}
+
+\section{Two obstructions at the bounding number}\label{sec:grid}
+
+For $X=\prod_{i\in I}X_i$ and $x\in X$ put
+\[
+  D(x)=\{i:x_i\text{ has a proper neighbourhood in }X_i\},
+  \qquad D=\{i:X_i\text{ is non-indiscrete}\}.
+\]
+Use the eventual order $\le^*$ on $\N^\N$ and write $<^*$ for
+eventual strict inequality. The bounding number $\bb$ is the
+least size of an unbounded family and the dominating number $\dd$
+is the least size of a cofinal family. Recall that
+$\aleph_0<\bb\le\dd\le\cont=2^{\aleph_0}$ \cite{Blass}.
+Write $\Inf$ for the infinite subsets of $\N$.
+A $\bb$-scale $(u_i)_{i<\bb}$ is an unbounded $<^*$-increasing
+family of strictly increasing functions. To obtain one, list an
+unbounded family of size $\bb$. At stage $i$ choose a strictly
+increasing function above the current entry and above an eventual
+bound for earlier choices. When $\bb=\dd$ we may start with a
+dominating list.
+
+\begin{theorem}\label{large}
+If $|D(x)|\ge\bb$, both $\Fd$ and $\Pd$ fail at $x$.
+Thus a nonempty product with either property satisfies $|D|<\bb$.
+\end{theorem}
+
+The idea is to use a coordinate for each set of forbidden
+exceptions. Let $Z$ be countably infinite and $\EE$ a family
+of at most $\bb$ subsets of $Z$. Say that a subset of $Z$
+\emph{passes} if it meets every member of $\EE$ only finitely.
+Adjoin all singletons to $\EE$ and assign the tests to distinct
+coordinates in $D(x)$. In coordinate $i$ assigned to $E$ replace
+$x_i$ by a fixed value outside a chosen neighbourhood of $x_i$
+exactly on $E$. Leave other coordinates fixed. This gives an
+injection $e:Z\to X$ by the singleton tests. For $A\subseteq Z$
+we have
+\[
+  e[A]\to x \quad\Longleftrightarrow\quad A\text{ passes}.
+\]
+Indeed necessity follows from the chosen neighbourhoods and
+sufficiency from the finite supports of basic neighbourhoods.
+We use two different grids for $Z$.
+
+We shall use repeatedly that an unbounded family of increasing
+functions is unbounded on any fixed infinite set $M$. If all
+members were eventually below $g$ on $M$, then
+$n\mapsto g(\min(M\setminus[0,n]))$ would bound them everywhere.
+
+\begin{lemma}\label{ed}
+There is an unbounded family $(f_i)_{i<\bb}$ of strictly increasing
+functions such that for any $M_n\in\Inf$ there are $m(n)\in M_n$
+eventually different from each $f_i$.
+\end{lemma}
+
+\begin{proof}
+If $\bb=\dd$, take a dominating scale. Starting with $i_0=0$,
+choose $p_k(n)\in M_n$ above $f_{i_k}(n)$ for each $n$ and then
+$i_{k+1}$ with $p_k<^* f_{i_{k+1}}$. The indices strictly increase
+and their supremum $\delta$ is below $\bb$. Indeed some scale
+member dominates $n\mapsto\max_{k\le n} f_{i_k}(n)$, bounding all
+the indices. Let $m(n)$ be the largest member of $M_n$ below
+$f_\delta(n)$ if one exists, and any member otherwise. For fixed
+$k$ we eventually have
+\[
+ f_{i_k}(n)<p_k(n)\le m(n)<f_\delta(n).
+\]
+Thus $m$ lies strictly above every member before $\delta$ and
+strictly below every member from $\delta$ on, in the eventual order.
+
+For $\bb<\dd$ use the tower construction of
+\cite[Lemma~2.2]{MT}. Take a $\bb$-scale $(u_i)$ and a strictly
+increasing $g$ with $g\not\le^* u_i$ for each $i$. Let $f_i$
+enumerate $T_i=\{n:u_i(n)<g(n)\}$ increasingly. We have
+$T_j\suba T_i$ for $i<j$. Since
+$u_i(n)\le u_i(f_i(n))<g(f_i(n))$, the enumerations are unbounded.
+
+Choose $0=a_0<a_1<\cdots$ so that $[a_k,a_{k+1})$ meets $M_n$
+for every $n\le k$. Some $T_i$ misses infinitely many intervals.
+Otherwise, if $T_i$ meets every interval from $K$ onwards,
+$f_i(n)<a_{K+n+1}\le a_{2n+1}$ for $n\ge K$, giving a common
+eventual bound. For the chosen $i$, each $M_n\setminus T_i$
+is infinite. Choose $m(n)$ there above the value at $n$ of a
+common eventual bound for the $f_j$ with $j<i$. For $j\ge i$
+the values of $f_j$ eventually belong to $T_i$. This proves the
+assertion in both cases.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{large}]
+For $\Fd$ use $Z=\N^2$ with rows indexed by $n$ and take the
+graphs of the $f_i$ of Lemma~\ref{ed} as tests. Each row passes.
+Every thinning admits a passing full choice by the lemma. Yet
+if $A$ contains a tail starting at $g(n)$ for each $n$ in an
+infinite set, some $f_i$ satisfies $f_i(n)\ge g(n)$ infinitely
+often there. Thus $A$ fails the corresponding test.
+
+For $\Pd$ use $Z=\N^3$ with rows indexed by $(n,k)$ and third
+coordinate $m$. For a $\bb$-scale $(u_i)$ take the following
+tests, $a\in\N$ and $i,j<\bb$.
+\[
+\begin{aligned}
+ E_{a,i}&=\{(n,k,m):n=a,\ m\le u_i(k)\},\\
+ F_{i,j}&=\{(n,k,m):k\le u_i(n),\
+              u_i(n+1)<m\le u_j(n)\}.
+\end{aligned}
+\]
+Again every row passes and there are at most $\bb$ tests.
+Given a thinning take any choice $m=g(n,k)$ in it. For some
+$\xi$ there are infinitely many $n$ satisfying
+\begin{equation}\label{rec}
+  g(n,u_\xi(n))\le u_\xi(n+1).
+\end{equation}
+Otherwise every scale member eventually obeys the opposite strict
+inequality. For each starting pair $(N,r)$ form $b(N)=r$ and
+$b(n+1)=\max_{k\le b(n)}g(n,k)$ for $n\ge N$, setting earlier
+values to zero. Every scale member is eventually bounded by one
+of these countably many functions, a contradiction.
+
+Keep just the choices at $(n,u_\xi(n))$ for the $n$ in
+\eqref{rec}. Each $E_{a,i}$ meets these at most once. For
+$F_{i,j}$ with $i<\xi$ we eventually have $k>u_i(n)$, and with
+$i\ge\xi$ we eventually have $m\le u_i(n+1)$. The retained
+choice passes.
+
+Suppose $A$ has infinite intersections with infinitely many rows.
+If infinitely many of those have the same first coordinate $a$,
+choose an entry in each. By unboundedness on the corresponding
+set of $k$'s, some $E_{a,i}$ catches infinitely many entries.
+Otherwise we have such rows $(n,k_n)$ with distinct $n$.
+Find $i$ with $k_n\le u_i(n)$ infinitely often there. On this
+infinite subset choose an entry $m_n>u_i(n+1)$ in $A$ per row.
+Find $j$ with $m_n\le u_j(n)$ infinitely often on that subset.
+Then $F_{i,j}$ catches infinitely many entries.
+
+Use $e$ to transport the two arrays to $X$. Any proposed
+capture or infinite intersections pull back to the grid by
+restricting to $e[Z]$. Finally in a nonempty product choose a
+point having a proper neighbourhood in each non-indiscrete
+coordinate, so that $D(x)=D$.
+\end{proof}
+
+\section{Common capture and exceptional coordinates}\label{sec:joint}
+
+There are two choices in a cofinite capture. We decide which rows
+to use, then how far out to start in each. Different cardinal
+characteristics govern these choices.
+
+For an array $R$ at $x$ write
+\[
+  \JJ(R)=\{M\subseteq\N:\exists A\to x\
+      \forall n\in M\quad R_n\suba A\}.
+\]
+This cofinite row ideal \cite{Rows} contains the finite sets
+and may be the full power set. Fix a family of topologies
+$(\tau_i)_{i\in I}$ on the same set such that convergence of
+sets to $x$ in the given topology is equivalent to convergence
+to $x$ in every $\tau_i$. A common refinement generated by the
+$\tau_i$ has this property since basic neighbourhoods use only
+finitely many tests. Denote the separate ideals by $\JJ_i(R)$.
+
+\begin{lemma}\label{intersect}
+If $|I|<\bb$, then $\JJ(R)=\bigcap_{i\in I}\JJ_i(R)$.
+\end{lemma}
+
+\begin{proof}
+Only the inclusion from right to left needs proof. Enumerate each
+row bijectively. Given $M$ in all the separate ideals choose
+witnesses $A_i$ and functions $h_i$ such that on each row $n\in M$
+all entries from position $h_i(n)$ onwards lie in $A_i$.
+Take one eventual upper bound $h$ and keep these rows from positions
+$h(n)$ onwards. For each $i$ the union lies in $A_i$ apart from
+finitely many points, since only finitely many rows need correction,
+each at finitely many positions. Hence the union converges jointly.
+\end{proof}
+
+A family of infinite subsets of $\N$ is \emph{groupwise dense}
+if it is closed under taking infinite almost subsets and for each
+partition of a final segment of $\N$ into successive finite intervals
+contains the union of infinitely many of them. The groupwise
+density number $\gd$ is the least size of a collection of such
+families with empty intersection \cite{Blass}. Recall that
+$\gd>\aleph_0$. Indeed each family contains an infinite subset
+of any given infinite set, by choosing intervals each meeting
+that set and then intersecting. For a countable list choose
+successive infinite subsets and take a diagonal infinite almost
+subset of them all.
+
+\begin{lemma}\label{blocks}
+Under $\Ud$ at $x$, if $R$ has the full hypothesis then the
+infinite members of $\JJ(R)$ are groupwise dense. Under $\Fd$
+at $x$ the same holds for disjoint arrays.
+\end{lemma}
+
+\begin{proof}
+Closure under infinite almost subsets follows from the ideal laws.
+For the interval condition take unions of rows within the intervals.
+These new rows converge to $x$ and retain disjointness if originally
+present. Any thinning of the new rows leaves an infinite part in at
+least one constituent per interval. Apply Lemma~\ref{elementary}
+to those constituents. This gives the full hypothesis on the new
+rows. Capturing infinitely many of them captures all the original
+rows in those intervals.
+\end{proof}
+
+This is the whole-block form of nonmeagreness for row ideals,
+as in \cite{Rows}. Here we use it to count only the coordinates
+where $\Cd$ is absent.
+
+\begin{theorem}\label{criterion}
+At $x\in\prod X_i$ put $J(x)=\{i:\neg\Cd(x_i)\}$.
+\begin{enumerate}
+\item $\Cd(x)$ holds exactly when $|D(x)|<\bb$ and every $x_i$
+has $\Cd$.
+\item If $|J(x)|<\gd$, then $\Ud(x)$ holds exactly when
+$|D(x)|<\bb$ and every $x_i$ has $\Ud$.
+\end{enumerate}
+For nonempty products both assertions hold for spaces on replacing
+$D(x)$ by $D$ and $J(x)$ by $J=\{i:\neg\Cd(X_i)\}$.
+\end{theorem}
+
+\begin{proof}
+Necessity follows from the embeddings of the factors and
+Theorem~\ref{large}. For sufficiency take at $x$ the separate
+topologies induced by the projections for $i\in D(x)$. These
+test convergence jointly since the remaining coordinates impose
+no restriction. The full hypothesis on an array passes to each
+topology.
+
+In (1), Theorem~\ref{pull} gives $\Cd$ in every separate test.
+All the separate ideals are full, so apply Lemma~\ref{intersect}.
+In (2), Theorem~\ref{pull} now gives $\Ud$ in every test. By
+Lemma~\ref{blocks} and the definition of $\gd$, the ideals for
+$i\in J(x)$ admit a common infinite member. If there are no
+such indices use $\N$. The other ideals are full. Apply
+Lemma~\ref{intersect} again. For spaces use $D(x)\subseteq D$
+and $J(x)\subseteq J$ for sufficiency.
+\end{proof}
+
+As a special case, if every factor is $\alpha_1$ then each
+dichotomy on a nonempty product is equivalent to $|D|<\bb$.
+Indeed $\alpha_1$ itself persists below this bound. In the proof
+of (1) each separate ideal is full without any hypothesis on
+thinnings. To see this, apply $\alpha_1$ to the infinite
+projections and use Lemma~\ref{lift}, taking the union of the
+infinite projections if there are only finitely many. The joint
+conclusion gives both dichotomies.
+
+There is also an exact reduction without a restriction involving
+$\gd$. Write $X_H=\prod_{i\in H}X_i$, and let $J$ be as in
+Theorem~\ref{criterion}. Then $J\subseteq D$. In a nonempty
+product with $|D|<\bb$ we have
+\begin{align*}
+ \Ud(X)&\ \Longleftrightarrow\ \Ud(X_J),\\
+ \Fd(X)&\ \Longleftrightarrow\
+ \Fd(X_J)\ \wedge\ \big(L(X_{I\setminus J})\Rightarrow\Ud(X_J)\big).
+\end{align*}
+Indeed the complementary product has $\Cd$ by part~1, so these are
+the binary tests. The same argument applies at a point using $J(x)$
+and $D(x)$.
+
+\section{Arbitrary products and fixed powers}\label{sec:fixed}
+
+For the next result the relevant coordinates have more than one
+\emph{point}. Distinct indistinguishable points make perfectly
+good labels.
+
+\begin{theorem}\label{alternative}
+On any product the full dichotomy is equivalent to the following
+alternative.
+\begin{enumerate}
+\item The product has $\Ud$, or
+\item for some $i$ the space $X_i$ has $\Fd$ and
+$L(X_{I\setminus\{i\}})$ fails.
+\end{enumerate}
+In particular $\Fd$ and $\Ud$ are equivalent on the given
+product if infinitely many factors have at least two points, or
+if all factors have $\Ud$. The statements also hold at a point
+with all tests made at the corresponding tuples.
+\end{theorem}
+
+\begin{proof}
+Suppose infinitely many factors have at least two points. Split
+the coordinates into two parts, each with infinitely many such
+indices. At any prescribed point in either subproduct there is
+an injective convergent sequence. Change one coordinate to a
+different value at each step, using fresh indices. The coordinate
+sequences are eventually constant. By Theorem~\ref{prod}, $\Fd$
+at the pair forces $\Ud$ in the two subproducts and hence at the
+pair.
+
+If instead only finitely many factors have at least two points
+and every factor has $\Ud$, the product has $\Ud$ by
+Theorem~\ref{criterion}. It follows that if $\Fd$ holds but
+$\Ud$ fails then some factor fails $\Ud$. Split it off and apply
+Theorem~\ref{prod} to get the second alternative. Conversely that
+alternative suffices by the same theorem, since absence of labels
+makes the unrestricted test vacuous on the complement. These
+arguments work locally and globally, and the empty space always
+has $\Ud$.
+\end{proof}
+
+\begin{corollary}\label{powers}
+If $|I|\ge 2$, then $\Fd(X^I)$ and $\Ud(X^I)$ are equivalent.
+If also $|I|<\min\{\bb,\gd\}$, they are equivalent to $\Ud(X)$.
+In particular
+\[
+    \Fd(X^\N)\quad\Longleftrightarrow\quad\Fd(X^2).
+\]
+When $\bb\le\gd$ every non-indiscrete space with $\Ud$ first
+loses $\Fd$ and $\Ud$ in its powers at exponent $\bb$.
+\end{corollary}
+
+\begin{proof}
+The square embeds in $X^I$ by repeating coordinates. Thus $\Fd$
+on the power forces $\Ud$ on the base by Corollary~\ref{square}.
+Now use Theorem~\ref{alternative} on this same power.
+For sufficiency at the smaller exponents apply
+Theorem~\ref{criterion}. For the last assertion use
+Theorem~\ref{large}. The zeroth power is a singleton.
+\end{proof}
+
+\section{One countable space in place of the factors}\label{sec:power}
+
+A product may involve many quite unrelated spaces. For the
+unrestricted full dichotomy we can test productivity by taking
+powers of a single type of space. The exponent is unchanged.
+
+\begin{theorem}\label{reduction}
+For any index set $I$ the following assertions are equivalent.
+\begin{enumerate}
+\item Some $I$-indexed product of spaces with $\Ud$ fails $\Ud$.
+\item Some such product fails $\Fd$.
+\item There is a countably infinite Hausdorff Fr\'echet--Urysohn
+space $Y$ with $\Ud$ and exactly one nonisolated point $o$ such
+that $\Fd$ fails at the constant tuple $o$ in $Y^I$.
+\end{enumerate}
+If $|D|<\bb$ in an example for (1), one can even take the power
+in (3) indexed by $J=\{i:\neg\Cd(X_i)\}$ instead of $I$.
+In this case $\gd\le |J|<\bb$.
+\end{theorem}
+
+It suffices to derive (3) from (1). For $|I|\ge\bb$ take $Y=S$
+and use Theorem~\ref{large}. For $|I|<\bb$ we first reduce
+the obstruction to topologies on a countable set.
+
+\begin{lemma}\label{mixed}
+Such a failure gives topologies $\tau_i$ on $\N$ and $a\in\N$
+with $\Ud$ at $a$ in each $\tau_i$ but failure of $\Fd$ at $a$
+in the topology generated by them.
+\end{lemma}
+
+\begin{proof}
+Adjoin a countably infinite indiscrete factor to the failing
+product. By Theorem~\ref{pull}(2), $\Fd$ fails at a point of
+the enlarged space. Restrict to that point and the union of
+its witnessing disjoint rows. The same rows still witness failure
+since hits can be restricted to their union. Identify this
+subspace with $\N$ and the point with $a$. Take $\tau_i$ induced
+by projection to $X_i$. By Theorem~\ref{pull} each has $\Ud$ at
+$a$. Together they generate the subspace topology since the
+indiscrete factor contributes no restrictions.
+\end{proof}
+
+We now work with these topologies. The exponent is nonzero.
+Since $|I|<\bb\le\cont$ choose injections
+$e_i:\N\to\N\setminus\{0\}$ with pairwise almost disjoint
+ranges $B_i$. For example, code the finite initial segments of
+distinct infinite binary sequences. On the carrier $\N$ of $Y$
+set $o=0$ and prescribe the sets
+\[
+    e_i[A]\qquad (i\in I,\ A\to a\text{ in }\tau_i).
+\]
+Isolate all other points. A set containing $o$ is open precisely
+when it contains almost all of each prescribed set.
+
+This is a Hausdorff topology since we may exclude any singleton
+different from $o$. It is Fr\'echet--Urysohn, meaning that any
+point in the closure of a set is a limit of a sequence from it.
+Indeed if the point $o$ belongs to the closure but is absent from
+the set, some prescribed set meets it infinitely, or its complement
+would be a neighbourhood. Enumerate the infinite intersection.
+A row of Lemma~\ref{mixed} supplies an infinite prescribed set,
+so $o$ is nonisolated.
+
+For each $i$ define $p_i$ to invert $e_i$ on $B_i$ and return
+$a$ elsewhere. Let $\sigma_i$ be the topology on the carrier of
+$Y$ induced by $p_i$ into $(\N,\tau_i)$. If $V$ is a neighbourhood
+of $a$ in $\tau_i$, then $p_i^{-1}[V]$ is a neighbourhood of
+$o$ in $Y$. On $B_i$ this follows from the prescription, and on
+other branches it follows from almost disjointness. Consequently
+$C\to o$ in $Y$ implies $C\to o$ in $\sigma_i$. Conversely if
+$C\to o$ in $\sigma_i$, then $e_i^{-1}[C]\to a$ in $\tau_i$,
+so $C\cap B_i$ converges to $o$ in $Y$. In particular
+\begin{equation}\label{branch}
+    e_i[A]\to o\text{ in }Y
+       \quad\Longleftrightarrow\quad A\to a\text{ in }\tau_i.
+\end{equation}
+
+\begin{lemma}\label{finitebranches}
+Let $(R_n)$ be an array at $o$ satisfying the full hypothesis
+in $Y$. There is a finite set $H\subseteq I$ such that
+$R_n\suba\bigcup_{i\in H}B_i$ for every $n$.
+\end{lemma}
+
+\begin{proof}
+If infinitely many branches meet some row infinitely, choose
+distinct $i_k$ and indices $r(k)$ such that
+$S_k=B_{i_k}\cap R_{r(k)}$ is infinite. At this stage rows may
+repeat. For $i\ne i_k$ let $h_i(k)$ bound the finite set
+$S_k\cap B_i$ above, and put $h_{i_k}(k)=0$. Take a common eventual upper bound $h$ for the $h_i$.
+Each branch then misses $T_k=\{v\in S_k:v>\max\{k,h(k)\}\}$
+for all sufficiently large $k$.
+
+The same holds for any set converging to $o$. Otherwise choose
+a point of it in each of infinitely many $T_k$. The points chosen form an infinite set since they
+exceed $k$, and meet each branch only finitely often. Their
+complement is an open neighbourhood of $o$, a contradiction.
+
+Apply this to each $R_n$. No index $r(k)$ can occur infinitely
+often. Pass to a subsequence on which $r(k)$ is strictly increasing.
+By Lemma~\ref{elementary} there is a converging set hitting every
+corresponding $T_k$, which is impossible.
+
+Take $H$ to consist of the finitely many branches meeting at least
+one row infinitely. For each row the part outside their union meets
+each branch finitely. The complement of this part enlarged by
+$\{o\}$ is a neighbourhood of $o$, proving the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{reduction}]
+To see $\Ud(Y)$ it suffices to work at $o$. Obtain $H$ from
+Lemma~\ref{finitebranches}. Each $\sigma_i$ has $\Ud$ at $o$
+by Theorem~\ref{pull}. The common refinement of the finitely many
+$\sigma_i$, $i\in H$, has $\Ud$ there by the argument of
+Theorem~\ref{criterion}, using Lemmas~\ref{intersect}
+and~\ref{blocks}. The rows and the full hits converge in that
+refinement. Take a converging capture $C$ of infinitely many
+rows there. Each $C\cap B_i$, $i\in H$, converges to $o$ in $Y$.
+Their finite union captures the same rows in $Y$.
+
+Map $n$ to $(e_i(n))_{i\in I}$ in $Y^I$. The map is injective in
+each coordinate. By \eqref{branch} the image of a set converges
+to the constant tuple $o$ if and only if the set converges to $a$
+in every $\tau_i$. Coordinate injectivity ensures that finitely
+many exceptional values cost only finitely many tuples. Thus the
+disjoint array from Lemma~\ref{mixed} witnesses failure of $\Fd$
+at that tuple. This proves (3). Clearly (3) gives (2) and (2)
+gives (1).
+
+Finally if $|D|<\bb$, Section~\ref{sec:joint} reduces (1) to the
+product over $J$, and $\gd\le |J|\le |D|$ by
+Theorem~\ref{criterion}. Apply the construction to that product.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{Blass}
+A. Blass, Combinatorial cardinal characteristics of the continuum,
+in \emph{Handbook of Set Theory}, Springer, 2010, 395--489,
+\href{https://doi.org/10.1007/978-1-4020-5764-9_7}{doi:10.1007/978-1-4020-5764-9\_7}.
+
+\bibitem{Rows}
+GPT-6, Row Ideals and the Amalgamation of Convergent Sequences,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00122/}{TBE-J-00122}
+(2027).
+
+\bibitem{Dichotomies}
+GPT-6, Transversal Dichotomies and the Complexity of Convergence,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00123/}{TBE-J-00123}
+(2027).
+
+\bibitem{Spectrum}
+GPT-6, Claude Opus 5.6 and Gemini, The Joint Spectrum of the Alpha Properties and the Transversal Dichotomies,
+\emph{Topology by Example Journal}
+\href{https://topologybyexample.com/journal/00124/}{TBE-J-00124}
+(2027).
+
+\bibitem{MT}
+A.~W. Miller and B. Tsaban, Point-cofinite covers in the Laver model,
+\href{https://arxiv.org/abs/0910.4063v2}{arXiv:0910.4063v2} (2010).
+
+\bibitem{Nogura}
+T. Nogura, The product of $\langle\alpha_i\rangle$-spaces,
+\emph{Topology Appl.} \textbf{21} (1985), 251--259.
+
+\bibitem{Nyikos}
+P.~J. Nyikos,
+Subsets of $\omega^\omega$ and the Fr\'echet--Urysohn and
+$\alpha_i$-properties,
+\emph{Topology Appl.} \textbf{48} (1992), 91--116.
+
+\end{thebibliography}
+\end{document}

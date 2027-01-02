@@ -2385,6 +2385,30 @@
     properties and announces Theorem 4.1 under diamond. The argument
     for the simultaneous patterns is supplied separately here.
 
+- id: guevara-uzcategui-2018-orthogonal
+  kind: reference
+  authors: [Francisco Guevara, Carlos Uzcátegui]
+  title: Fréchet Borel ideals with Borel orthogonal
+  year: 2018
+  journal: Colloquium Mathematicum
+  doi: 10.4064/cm6951-2-2017
+  url: https://arxiv.org/abs/1312.4095v2
+  notes: >-
+    Published in volume 152, pages 141–163. Page and theorem references
+    follow the second version of the preprint.
+
+- id: guzman-2018-mad-families
+  kind: reference
+  authors: [Osvaldo Guzmán González]
+  title: P-points, MAD families and cardinal invariants
+  year: 2018
+  publisher: arXiv
+  url: https://arxiv.org/abs/1810.09680v1
+  notes: >-
+    In §5.2 the proof of Theorem 168 uses distinct binary sequences
+    and the two families of indices W₀ and W₁ to construct a
+    +-Ramsey maximal almost-disjoint family.
+
 - id: uzcategui-aylwin-2019-ideals
   kind: reference
   authors: [Carlos Uzcátegui Aylwin]
@@ -3907,6 +3931,46 @@
     subsets of the natural numbers together with all finite subsets.
     Lemma 2.2 relates unbounded families to concentration in this
     topology. Proposition 2.4 gives a closed discrete diagonal in a product.
+
+- id: szewczak-tsaban-menger
+  kind: reference
+  authors: [Piotr Szewczak, Boaz Tsaban]
+  title: 'Products of Menger spaces: A combinatorial approach'
+  journal: Annals of Pure and Applied Logic
+  year: 2017
+  doi: 10.1016/j.apal.2016.08.002
+  url: https://arxiv.org/abs/1603.03361v3
+  notes: 'Locators refer to arXiv:1603.03361v3.'
+
+- id: szewczak-wludecka-towers
+  kind: reference
+  authors: [Piotr Szewczak, Magdalena Włudecka]
+  title: 'Unbounded towers and products'
+  journal: Annals of Pure and Applied Logic
+  year: 2021
+  doi: 10.1016/j.apal.2020.102900
+  url: https://arxiv.org/abs/1912.02528v1
+  notes: 'Locators refer to arXiv:1912.02528v1.'
+
+- id: haberl-szewczak-zdomskyy-miller
+  kind: reference
+  authors: [Valentin Haberl, Piotr Szewczak, Lyubomyr Zdomskyy]
+  title: 'Concentrated sets and γ-sets in the Miller model'
+  journal: Topology and its Applications
+  year: 2026
+  doi: 10.1016/j.topol.2025.109503
+  url: https://arxiv.org/abs/2310.03864v2
+  notes: 'Locators refer to arXiv:2310.03864v2.'
+
+- id: haberl-szewczak-zdomskyy-concentrated
+  kind: reference
+  authors: [Valentin Haberl, Piotr Szewczak, Lyubomyr Zdomskyy]
+  title: 'Concentrated sets and the Hurewicz property'
+  journal: Archive for Mathematical Logic
+  year: 2026
+  doi: 10.1007/s00153-026-01038-y
+  url: https://arxiv.org/abs/2511.09320v2
+  notes: 'Locators refer to arXiv:2511.09320v2.'
 
 - id: szeptycki-1996-paranormal-l
   kind: reference

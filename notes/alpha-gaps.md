@@ -5,6 +5,61 @@ $\alpha_1\Rightarrow\alpha_{1.5}\Rightarrow\alpha_2\Rightarrow\alpha_3\Rightarro
 Number the four gaps from left to right. In gap $i$ the property on
 the right of arrow $i$ holds and the property on the left fails.
 
+## What the transversal dichotomies see
+
+Suppose we can thin each row however we like and still make a
+convergent choice. How much of the **original** rows can we recover?
+For [Full](../content/properties/full-transversal-dichotomy.md) the
+choice meets every row and we seek tails of infinitely many rows.
+For [Partial](../content/properties/partial-transversal-dichotomy.md)
+it meets infinitely many rows and we seek infinite parts of infinitely
+many rows. These two tests separate the intermediate steps as follows.
+
+$$
+ \alpha_{1.5}\iff\alpha_2\land\text{Full},\qquad
+ \alpha_3\iff\alpha_4\land\text{Partial}.
+$$
+
+| Gap | Strongest property present | First stronger property absent | Full | Partial | When the gap occurs |
+| --- | --- | --- | --- | --- | --- |
+| 1 | $\alpha_{1.5}$ | $\alpha_1$ | Yes | Yes | $E_1$ |
+| 2 | $\alpha_2$ | $\alpha_{1.5}$ | No | Yes | $E_2$ |
+| 3 | $\alpha_3$ | $\alpha_2$ | Either | Yes | ZFC |
+| 4 | $\alpha_4$ | $\alpha_3$ | Either | No | ZFC |
+
+Here $E_1$ says that some $\alpha_{1.5}$ space fails $\alpha_1$, and
+$E_2$ that some $\alpha_2$ space fails **$\alpha_1$**. In particular,
+a witness to gap 1 ensures that gap 2 occurs somewhere, even though
+it cannot itself witness gap 2. Below $\alpha_4$ all four combinations
+of Full and Partial occur in ZFC. Above the gaps $\alpha_1$ gives both.
+Counting the possibilities gives nine profiles, with one more for
+each true $E_i$. Every profile that occurs has a countable Hausdorff
+Fréchet–Urysohn example with just one nonisolated point.
+
+The [survey of sufficient conditions](transversal-survey.md) gives
+the weakest hypotheses found among counted singletons and pairs,
+examples separating the hypotheses and commands to reproduce the
+search. The numerical comparisons further down this page refer to
+their own historical snapshots.
+
+### Guide to the papers
+
+* Begin with [the three row ideals](../journal/00122-row-ideals-convergent-sequences/article.md), then
+  [the two dichotomies and the complexity of convergence](../journal/00123-transversal-dichotomies-convergence/article.md)
+  and [the proof of the profile table](../journal/00124-joint-profiles-transversal-dichotomies/article.md).
+* For the role of definability, see [orthogonals of analytic Fréchet ideals](../journal/00126-orthogonals-analytic-frechet-ideals/article.md).
+  For prescribing a triple on one array, see
+  [bounded restrictions](../journal/00127-bounded-restrictions-row-ideals/article.md), [optimal row ideals below the continuum](../journal/00132-optimal-row-ideals-continuum/article.md)
+  and [generalized towers](../journal/00133-large-generalized-towers/article.md).
+* For products, see [the square and the countable power](../journal/00125-products-transversal-dichotomies/article.md),
+  [first failures of Partial](../journal/00129-partial-transversal-powers/article.md) and
+  [simultaneous failures below the bounding number](../journal/00130-full-transversal-small-powers/article.md).
+* The distinction between $E_1$ and $E_2$ reappears in
+  [two small hitting subfamily principles](../journal/00128-small-hitting-alpha-gaps/article.md).
+  [The three possible spectra](../journal/00131-three-alpha-spectra/article.md) can occur with the same
+  values of $\mathfrak p,\mathfrak t,\mathfrak h,\mathfrak s,
+  \mathfrak b,\mathfrak d,\mathfrak c$.
+
 ## What the further implications change
 
 The third and fourth gaps **can no longer be interchanged**. For
