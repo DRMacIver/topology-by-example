@@ -42,6 +42,8 @@ globs = [
   "TopologyByExample.Axioms.+",
   # Check model and forcing modules even before individual catalogue proofs use them.
   "TopologyByExample.Forcing.+",
+  "TopologyByExample.Foundations",
+  "TopologyByExample.Foundations.+",
   "TopologyByExample.OpenProblems",
   "TopologyByExample.OpenProblems.+",
 ]

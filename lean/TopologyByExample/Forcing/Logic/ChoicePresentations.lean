@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.Logic.OrdinalEnumeration
 public import TopologyByExample.Forcing.Logic.ExpandedZF
-public import TopologyByExample.Forcing.Logic.ChoiceHierarchy
 
 /-!
 # The two presentations of Choice and the older ZFC axiom
@@ -92,13 +91,5 @@ theorem zfc_equivalence : legacyZFC.Implies zfc ∧ zfc.Implies legacyZFC := by
   have e (M : MembershipModel.{0}) : M.Models legacyZFC.theory ↔ M.Models zfc.theory :=
     M.models_legacyZFC.trans M.models_zfc_ordinal.symm
   exact ⟨implies_of_models fun M => (e M).mp, implies_of_models fun M => (e M).mpr⟩
-
-theorem zfc_implies_dc : zfc.Implies zfDC := by
-  apply implies_of_models
-  intro M h
-  obtain ⟨hm, hc⟩ := M.models_zfc.mp h
-  have law := hm.sound (zf_implies_zermelo.replay dependent_of_choice)
-  exact (M.models_add zf .dependentChoice).mpr
-    ⟨hm, M.profile_dependentChoice.mpr ((M.holds_imp _ _ (by rfl)).mp law hc)⟩
 
 end TopologyByExample.Forcing.AxiomSystem

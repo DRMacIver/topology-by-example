@@ -186,7 +186,8 @@ private partial def compile (c : Context) (expr : Expr) : Build Term := do
       `(ZFFormula.all $φ)
   if e.isAppOfArity ``Exists 2 then
     let t := e.appFn!.appArg!
-    unless ← isDefEq t c.domain do throwError "existential quantification outside the model over {t}"
+    unless ← isDefEq t c.domain do
+      throwError "existential quantification outside the model over {t}"
     return ← withLocalDeclD `x t fun x => do
       let φ ← compile { c with bound := c.bound.push x } (mkApp e.appArg! x)
       `(ZFFormula.ex $φ)
@@ -269,7 +270,8 @@ private def quoteDefinition (n : Name) (unfold : Array Name) :
       unless ← isDefEq (← inferType x) domain do
         throwError "expected an element of the model, got {x}"
       free := free.push (x, mkIdent (.mkSimple s!"i{free.size}"))
-    let (body, st) ← (compile ⟨model, domain, free, #[], unfold, false, false, #[]⟩ (mkAppN value xs)).run {}
+    let (body, st) ←
+      (compile ⟨model, domain, free, #[], unfold, false, false, #[]⟩ (mkAppN value xs)).run {}
     return (free.map Prod.snd, body, st.rules)
 
 /-- Quote a predicate local to a proof. The free arguments go first,

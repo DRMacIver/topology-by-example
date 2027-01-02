@@ -41,7 +41,8 @@ theorem legacyZFC_choice : Provable legacyZFC.theory choiceFunctions :=
   add_proves choice_equivalence.forward rfl
 
 theorem legacyZFC_choice_needs :
-    legacyZFC.Needs choiceFunctions .foundation ∧ legacyZFC.Needs choiceFunctions .legacyOrdinalChoice := by
+    legacyZFC.Needs choiceFunctions .foundation ∧
+      legacyZFC.Needs choiceFunctions .legacyOrdinalChoice := by
   apply (SwitchInvariant.choice .choice).needsLegacy legacyZFC_choice
   obtain ⟨M, _, hm, h⟩ := CantorProfile.zf_model false
   exact fun d => Bool.noConfusion (h.choice.mp (hm.sound d))

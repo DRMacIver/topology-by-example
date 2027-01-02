@@ -95,6 +95,14 @@ theorem realChoice_redundant (p : ZFFormula)
   · exact .ax (.inl ⟨a, ha, hφ⟩)
   · exact .ax (.inr hφ)
 
+theorem zfc_implies_dc : zfc.Implies zfDC := by
+  apply implies_of_models
+  intro M h
+  obtain ⟨hm, hc⟩ := M.models_zfc.mp h
+  have law := hm.sound (zf_implies_zermelo.replay dependent_of_choice)
+  exact (M.models_add zf .dependentChoice).mpr
+    ⟨hm, M.profile_dependentChoice.mpr ((M.holds_imp _ _ (by rfl)).mp law hc)⟩
+
 end AxiomSystem
 
 end TopologyByExample.Forcing

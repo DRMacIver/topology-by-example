@@ -60,7 +60,8 @@ def Replaces (M : MembershipModel.{u}) : Prop :=
   ∀ a R, M.RelDef R → (∀ x, M.mem x a → ∃ y, R x y ∧ ∀ z, R x z → z = y) →
     M.Rep (fun y => ∃ x, M.mem x a ∧ R x y)
 
-theorem holds_separation (h : M.Separates) (φ : ZFFormula) (n : Nat) : M.Holds (zfcSeparation φ n) := by
+theorem holds_separation (h : M.Separates) (φ : ZFFormula) (n : Nat) :
+    M.Holds (zfcSeparation φ n) := by
   unfold zfcSeparation
   apply Holds.allN
   intro ρ
@@ -73,7 +74,8 @@ theorem holds_separation (h : M.Separates) (φ : ZFFormula) (n : Nat) : M.Holds 
   rw [eval_iff, eval_and, eval_reindex]
   exact (hb x).trans (and_congr_right fun _ => M.eval_congr fun i _ => by cases i <;> rfl)
 
-theorem holds_collection (hM : M.Collects) (φ : ZFFormula) (n : Nat) : M.Holds (zfcCollection φ n) := by
+theorem holds_collection (hM : M.Collects) (φ : ZFFormula) (n : Nat) :
+    M.Holds (zfcCollection φ n) := by
   unfold zfcCollection
   apply Holds.allN
   intro ρ
@@ -97,7 +99,8 @@ theorem holds_collection (hM : M.Collects) (φ : ZFFormula) (n : Nat) : M.Holds 
   rw [eval_reindex]
   exact (M.eval_congr fun i _ => by rcases i with _ | _ | i <;> rfl).mpr hr
 
-theorem holds_replacement (hM : M.Replaces) (φ : ZFFormula) (n : Nat) : M.Holds (functionalReplacement φ n) := by
+theorem holds_replacement (hM : M.Replaces) (φ : ZFFormula) (n : Nat) :
+    M.Holds (functionalReplacement φ n) := by
   unfold functionalReplacement
   apply Holds.allN
   intro ρ
@@ -206,7 +209,8 @@ theorem Replaces.of_collects (hs : M.Separates) (hc : M.Collects) : M.Replaces :
   obtain ⟨w, _, hu⟩ := hex x hx
   exact (hu z hz' |>.trans (hu y hxy).symm) ▸ hz
 
-theorem profile_replacement_of_collection (hs : M.profile .separation) (hc : M.profile .collection) :
+theorem profile_replacement_of_collection (hs : M.profile .separation)
+    (hc : M.profile .collection) :
     M.profile .replacement :=
   profile_replacement.mpr (.of_collects (profile_separation.mp hs) (profile_collection.mp hc))
 

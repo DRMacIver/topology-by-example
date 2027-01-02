@@ -14,7 +14,8 @@ import zipfile
 from vendor_mathlib import import_headers
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULE = "TopologyByExample.Forcing.Logic"
+PUBLIC = "TopologyByExample.Foundations"
+LOGIC = "TopologyByExample.Forcing.Logic"
 
 
 def reachable(roots: list[str], graph: dict[str, set[str]]) -> set[str]:
@@ -36,6 +37,43 @@ def reachable(roots: list[str], graph: dict[str, set[str]]) -> set[str]:
     return selected
 
 
+def library_sources(lean: Path) -> dict[str, Path]:
+    """Index the public API and the original tree, which also contains TBE bridges."""
+    result = {}
+    for module in (PUBLIC, LOGIC):
+        directory = lean.joinpath(*module.split("."))
+        for path in (directory.with_suffix(".lean"), *sorted(directory.rglob("*.lean"))):
+            name = ".".join(path.relative_to(lean).with_suffix("").parts)
+            if name in result:
+                raise ValueError(f"duplicate module {name} at {path} and {result[name]}")
+            if not path.is_file():
+                raise ValueError(f"missing foundation source {name}")
+            result[name] = path
+    return result
+
+
+def checked_modules(lib: dict, graph: dict[str, set[str]]) -> set[str]:
+    """Lake entry points are explicit. Public modules must be reachable without tests."""
+    roots = [PUBLIC, LOGIC]
+    targets = lib["globs"]
+    if (lib["srcDir"] != ".." or lib["roots"] != roots
+            or not set(roots) <= set(targets)):
+        raise ValueError(f"expected standalone library roots {roots}")
+    public = reachable(roots, graph)
+    selected = reachable(targets, graph)
+    for module in sorted(graph):
+        if not module.startswith(PUBLIC + "."):
+            continue
+        if module.startswith((PUBLIC + ".Tests.", PUBLIC + ".Examples.")):
+            if module in public:
+                raise ValueError(f"library imports a client {module}")
+            if module not in selected:
+                raise ValueError(f"unbuilt foundation client {module}")
+        elif module not in public:
+            raise ValueError(f"unreachable public module {module}")
+    return selected
+
+
 def selection(root: Path) -> list[Path]:
     lean = root / "lean"
     package = lean / "Foundations"
@@ -44,13 +82,9 @@ def selection(root: Path) -> list[Path]:
     if config.get("require") or manifest["packages"]:
         raise ValueError("the standalone package must have no dependencies")
     (lib,) = config["lean_lib"]
-    if lib["srcDir"] != ".." or lib["roots"] != [MODULE] or MODULE not in lib["globs"]:
-        raise ValueError(f"expected {MODULE} as a standalone library root")
-    directory = lean.joinpath(*MODULE.split("."))
-    paths = [directory.with_suffix(".lean"), *sorted(directory.rglob("*.lean"))]
-    files = {".".join(p.relative_to(lean).with_suffix("").parts): p for p in paths}
-    headers = dict(import_headers(lean, paths))
-    names = reachable(lib["globs"], {name: headers[p] for name, p in files.items()})
+    files = library_sources(lean)
+    headers = dict(import_headers(lean, list(files.values())))
+    names = checked_modules(lib, {name: headers[p] for name, p in files.items()})
     return [files[name] for name in sorted(names)]
 
 

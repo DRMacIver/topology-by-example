@@ -87,7 +87,8 @@ private partial def read (v : View) (e : Expr) : Build Term := do
     return ← `(∀ $q, ForcingOrder.le $P $q $p → ¬ $(← read w args[0]!))
   if e.isAppOfArity ``ZFFormula.ex 1 then
     let body ← read { w with slots := #[x] ++ v.slots } args[0]!
-    return ← `(ForcingOrder.DenseBelow $P $p fun $q => Exists (fun ($x : NameModel.Name $S) => $body))
+    return ← `(ForcingOrder.DenseBelow $P $p fun $q =>
+      Exists (fun ($x : NameModel.Name $S) => $body))
   if e.isAppOfArity ``ZFFormula.all 1 then
     let body ← read { w with point := p, slots := #[x] ++ v.slots } args[0]!
     return ← `(∀ ($x : NameModel.Name $S), $body)

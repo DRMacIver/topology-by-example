@@ -39,7 +39,8 @@ scoped instance hasExt [M.Has .extensionality] : s.model.Has .extensionality whe
 
 /-- The inverse image of a pair witnesses Pairing after the switch. -/
 scoped instance hasPairing [M.Has .pairing] : s.model.Has .pairing where
-  holds := profile_pairing.mpr fun a b => s.rep_iff.mpr ((profile_pairing (M := M)).mp Has.holds a b)
+  holds := profile_pairing.mpr fun a b =>
+    s.rep_iff.mpr ((profile_pairing (M := M)).mp Has.holds a b)
 
 theorem separation_iff : s.model.profile .separation ↔ M.profile .separation := by
   rw [profile_separation, profile_separation]

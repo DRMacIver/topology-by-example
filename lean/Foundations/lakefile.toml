@@ -12,8 +12,10 @@ maxSynthPendingDepth = 3
 [[lean_lib]]
 name = "TopologyByExample"
 srcDir = ".."
-roots = ["TopologyByExample.Forcing.Logic"]
+roots = ["TopologyByExample.Foundations", "TopologyByExample.Forcing.Logic"]
 globs = [
+  "TopologyByExample.Foundations",
+  "TopologyByExample.Foundations.Tests.Interface",
   "TopologyByExample.Forcing.Logic",
   "TopologyByExample.Forcing.Logic.DefinitionTests",
   "TopologyByExample.Forcing.Logic.LawTests",

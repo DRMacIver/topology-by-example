@@ -46,7 +46,8 @@ theorem MembershipModel.Topology.J.countermodel (r : Bool) :
   have hz := (regularity_implies_zermelo r).models hm
   exact ⟨M, he, hm, h, (CantorFacts.holds M).mp (hz.sound CantorFacts.proof), h.not_j hz⟩
 
-theorem MembershipModel.Topology.J.unprovable (r : Bool) : ¬ Provable (regularity r).theory J.formula := by
+theorem MembershipModel.Topology.J.unprovable (r : Bool) :
+    ¬ Provable (regularity r).theory J.formula := by
   obtain ⟨M, _, hm, _, _, k⟩ := J.countermodel r
   exact fun d => k ((J.holds M).mp (hm.sound d))
 

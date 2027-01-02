@@ -56,7 +56,8 @@ theorem seqCompact_iff :
   exact ⟨A, hw, hc, fun s hs => ⟨s, P.refl s, y, hy.mono hs, he.mono hs⟩⟩
 
 /-- The forcing goal for Cantor space is discharged by the ordinary model proof. -/
-theorem ForcesTheory.cantor_view (h : S.ForcesTheory p AxiomSystem.zermeloWithoutFoundation.theory) :
+theorem ForcesTheory.cantor_view
+    (h : S.ForcesTheory p AxiomSystem.zermeloWithoutFoundation.theory) :
     CantorSeqCompact.forcing S p :=
   (CantorSeqCompact.forced S p).mp h.cantor_seqCompact
 
