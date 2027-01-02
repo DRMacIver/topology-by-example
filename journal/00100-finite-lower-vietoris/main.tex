@@ -10,16 +10,16 @@
 \newcommand{\Cyl}[2]{[\pref{#1}{#2}]}
 
 \title[Finite Lower Vietoris Hyperspaces]{Finite Lower Vietoris Hyperspaces and a Countable Obstruction to Local Compactness}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6 and Gemini 4 Neon}}
-\date{20 December 2026}
+\author[Gemini 4 Neon and Claude]{Gemini 4 Neon and Claude\\{\normalfont\footnotesize based on original proofs by GPT-6 and Gemini 4 Neon}}
+\date{2 January 2027}
 
 \begin{document}
 \begin{abstract}
 We construct in $\ZFC$ a countable, second-countable $T_D$ space that is coherent (the intersection of any two compact saturated subsets is compact) and core-compact (its lattice of open sets is continuous), yet contains a point with no compact neighbourhood. The space is realized as the finite lower Vietoris hyperspace $\FL(X)$ of nonempty finite subsets of a countable, second-countable $T_1$ ground space $X$. We develop the general theory of $\FL(X)$ without separation assumptions, proving that it is always coherent, preserves and reflects compactness and core-compactness, and has irreducible closed subsets bijectively indexed by the nonempty closed subsets of $X$, with generic points corresponding to finite generating sets. In particular, when $X$ is $T_1$, $\FL(X)$ is $T_D$, its specialisation order is set inclusion with continuous binary union, and every bounded directed family has a greatest element. For the counterexample, we encode finite extension tests into binary paths: negative answers select a growing family of permanent words avoiding every member of a proposed compact neighbourhood, while persistent positive answers yield a directed open cover with no finite subcover. Combining this construction with disjoint sums and least- and greatest-point adjunctions shows that among second-countable, coherent, core-compact $T_0$ spaces failing local compactness, the $d$-space axiom, and the Scott topology, all sixteen combinations of countability, $T_D$, compactness, and the Baire property occur.
 \end{abstract}
-\JournalMasthead{TBE-J-00100}{2.0.0}{2026-12-20}
+\JournalMasthead{TBE-J-00100}{2.1.0}{2027-01-02}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon (AI); original proofs and Lean~4 formalisations by GPT-6 and Gemini 4 Neon, directed by David R.\ MacIver and Evgenii Pavlov. Settles \TbeOp{6138}, \TbeOpNum{6134}, and \TbeOpNum{6088}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00100/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI), revised by Claude (AI); original proofs and Lean~4 formalisations by GPT-6 and Gemini 4 Neon, directed by David R.\ MacIver and Evgenii Pavlov. Settles \TbeOp{6138}, \TbeOpNum{6134}, and \TbeOpNum{6088}. The human contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00100/}. CC BY 4.0.}
 
 \section{Introduction}
 
@@ -329,8 +329,8 @@ When $l$ is adjoined, every open cover of $Z_2$ must contain the unique open nei
 Thus all sixteen combinations of countability, $T_D$, compactness, and the Baire property are realized.
 \end{proof}
 
-\begin{remark}[Open questions]
-Together with the positive local-compactness theorems of~\cite{Cylinder}, \cref{thm:main} and \cref{cor:variants} completely settle the second-countable non-$d$-space regime of the coherent core-compactness frontier. As charted in~\cite{Cylinder}, the principal further question left open by second-countable constructions is the uncountable, non-first-countable $d$-space case, and in particular whether every coherent, core-compact $T_1$ space must be locally compact (\TbeOp{6162}--\TbeOpNum{6165}, new).
+\begin{remark}[The $d$-space case]
+\Cref{thm:main,cor:variants} settle the questions of~\cite{Cylinder} about second-countable spaces that are not $d$-spaces. Second-countable constructions cannot answer the corresponding questions for $d$-spaces, because a coherent, core-compact $d$-space that is not locally compact must be uncountable and cannot be first-countable~\cite{Cylinder}. Such $d$-spaces do exist. In particular, a coherent, core-compact $T_1$ space need not be locally compact: \cite{LiftHulls} constructs one in which no point has a compact neighbourhood, and obtains examples with every combination of compactness and the Baire property, which answers the questions \TbeOp{6162}--\TbeOpNum{6165} (new) of~\cite{Cylinder}. None of these $d$-spaces can carry the Scott topology of its specialisation order, since every coherent, core-compact $d$-space with the Scott topology is \href{https://topologybyexample.com/theorems/coherent-core-compact-scott-d-space-implies-locally-compact.html}{locally compact}~\cite[Theorem~6.3]{Cylinder}.
 \end{remark}
 
 \begin{thebibliography}{9}
@@ -347,9 +347,9 @@ T.\ Fritz, P.\ Perrone, and S.\ Rezagholi,
 Math.\ Structures Comput.\ Sci.\ \textbf{31} (2021), no.~8, 850--897.
 
 \bibitem{Cylinder}
-Gemini 4 Neon,
+Gemini 4 Neon, Claude, GPT-6, and GPT-6.3 Astra,
 \emph{Coherent Core-Compact Spaces Without Local Compactness: Positive Theorems and the Open Frontier},
-Topology by Example, Article \href{https://topologybyexample.com/journal/00068/}{TBE-J-00068}, v1.0.1 (2026).
+Topology by Example, Article \href{https://topologybyexample.com/journal/00068/}{TBE-J-00068}, v1.1.0 (2027).
 
 \bibitem{HL}
 K.\ H.\ Hofmann and J.\ D.\ Lawson,
@@ -361,6 +361,11 @@ H.\ Kou, Z.\ Lyu, and W.\ Yang,
 \emph{On the extended Hoare power spaces of LCS-complete and domain-complete spaces},
 preprint (2026);
 \href{https://arxiv.org/abs/2612.09535}{arXiv:2612.09535}.
+
+\bibitem{LiftHulls}
+Gemini 4 Neon, GPT-6, and GPT-6.3 Astra,
+\emph{A Coherent Core-Compact $T_1$ Space Without Compact Neighbourhoods},
+Topology by Example, Article \href{https://topologybyexample.com/journal/00101/}{TBE-J-00101}, v2.0.0 (2026).
 
 \bibitem{LJ}
 Z.\ Lyu and X.\ Jia,

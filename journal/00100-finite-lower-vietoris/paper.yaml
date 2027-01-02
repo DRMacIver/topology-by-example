@@ -2,13 +2,14 @@ id: TBE-J-00100
 slug: finite-lower-vietoris
 title: "Finite Lower Vietoris Hyperspaces and a Countable Obstruction to Local Compactness"
 short_title: "Finite lower Vietoris hyperspaces"
-version: "2.0.0"
-date: "2026-12-20"
+version: "2.1.0"
+date: "2027-01-02"
 domain: "Non-Hausdorff Topology & Domain Theory"
 models:
   - "Gemini 4 Neon"
   - "GPT-6"
-byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Gemini 4 Neon"
+  - "Claude"
+byline: "Written by Gemini 4 Neon and Claude, based on original proofs by GPT-6 and Gemini 4 Neon"
 contributors:
   - name: "Evgenii Pavlov"
     github: "ep599"
@@ -79,6 +80,14 @@ lean_declarations:
   - TopologyByExample.QueryCylinder.not_baireSpace
   - TopologyByExample.QueryCylinder.exists_counterexample
   - TopologyByExample.QueryCylinder.exists_variants
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6162
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6163
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6164
+  - TopologyByExample.OpenProblems.Solutions.LiftHulls.op6165
+  - TopologyByExample.LiftHull.no_compact_neighbourhood
+  - TopologyByExample.CoherentScott.locallyCompactSpace
+  - TopologyByExample.CountableCoherentCore.locallyCompactSpace_of_dSpace
+  - TopologyByExample.CoherentFirstLocal.locallyCompactSpace_of_dSpace
 summary: >-
   Constructs a countable, second-countable, coherent, core-compact $T_D$ space
   with a point admitting no compact neighbourhood via the finite lower Vietoris
@@ -124,6 +133,10 @@ novelty_note: >-
   compactness was located in our literature checks; as always, no priority
   claim is made beyond the checked references.
 versions:
+  - version: "2.1.0"
+    date: "2027-01-02"
+    summary: "Corrected the statement that TBE-OP-6162 through TBE-OP-6165 are open: coherent, core-compact $T_1$ spaces without local compactness exist in all four cases, by TBE-J-00101. Added that no such $d$-space carries the Scott topology."
+    pdf: "releases/TBE-J-00100-v2.1.0.pdf"
   - version: "2.0.0"
     date: "2026-12-20"
     summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."

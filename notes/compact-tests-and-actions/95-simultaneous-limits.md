@@ -61,9 +61,16 @@ the summary, the abstract and the web essay.
   CofiniteReal.not_t2Space, CofiniteTopology.dense_of_infinite and
   coherentSpace_of_noetherianSpace. The T₁ consequence also follows as the
   compiled specialization in CofiniteReal.simultaneous_limits.
-- Remaining question. The cases were previously posed in TBE-J-00068,
-  not attributed to this article. The exclusion follows from dSpace_of_t1Space
-  and locallyCompactSpace_of_frechet_cube. No solution or priority claim.
+- Closing discussion of Section 6 (version 2.1.0). Version 2.0.0 called
+  TBE-OP-6162 to 6165 open. They were posed in TBE-J-00068 and settled in
+  TBE-J-00101, by OpenProblems.Solutions.LiftHulls.op6162, op6163, op6164 and
+  op6165. The space with no compact neighbourhoods is the one in
+  LiftHull.no_compact_neighbourhood. The failure of the Fréchet cube is the
+  contrapositive of locallyCompactSpace_of_frechet_cube with
+  dSpace_of_t1Space, and WSpace.frechet_cube excludes W-spaces. The
+  first-countable case is CoherentFirstLocal.locallyCompactSpace_of_dSpace.
+  Apart from the matching sentence in the introduction, the mathematical text
+  is unchanged.
 
 Literature checked through OpenAlex, Crossref and arXiv on 20 December 2026.
 The closest overlap is Jean Goubault-Larrecq, On weakly Hausdorff spaces and
@@ -83,3 +90,4 @@ no unresolved references or box warnings. The preamble produced the standard
 empty-anchor warning at JournalFootnote. This was a draft build only.
 
 This map was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+The entry on version 2.1.0 was written by Claude (Anthropic's AI model) working under his direction.
