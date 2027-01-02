@@ -5,7 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.HomeomorphismProfiles
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.TinyBundle043
 import TopologyByExample.Theorems.TinyBundle039
 import TopologyByExample.Theorems.SparseTwin042
@@ -26,14 +27,17 @@ homeomorphism extends. Removing a single point forces every homeomorphism to fix
 neighbourhood of it. Removing two points allows their exchange by a translation.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Deklan Webster.
+
+Reorganised as a library module by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
 -/
 
 noncomputable section
 
 open Set Filter Topology TopologicalSpace Function
-namespace TopologyByExample.OpenProblems.Solutions.PeriodicBooleanHoles
+namespace TopologyByExample.PeriodicBooleanHoles
 
-open HomeoGroups ClopenTranslationSwap HomeomorphismProfiles
+open HomeoGroups TopologyByExample.OpenProblems.Solutions.ClopenTranslationSwap
 
 variable {X J F : Type} [TopologicalSpace X] {Y : Set X}
 
@@ -438,4 +442,4 @@ public theorem profile (c : Cube Y φ) (hf : Yᶜ.Finite) (hn : Yᶜ.Nonempty)
         exact c.dense
       exact (hs ⟨_, hc.image Subtype.val, d.dense_image continuous_subtypeVal hD⟩).elim
 
-end TopologyByExample.OpenProblems.Solutions.PeriodicBooleanHoles
+end TopologyByExample.PeriodicBooleanHoles

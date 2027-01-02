@@ -5,7 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.HomeomorphismProfiles
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.TinyBundle039
 import TopologyByExample.Theorems.HomeomorphismGroupBoost
 import TopologyByExample.Theorems.TotallySeparatedInversion
@@ -20,14 +21,17 @@ dense but no nonempty open set has finite projection, the refinement is
 nonregular and has exactly the same homeomorphisms as before.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Deklan Webster.
+
+Reorganised as a library module by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
 -/
 
 noncomputable section
 
 open Set Filter Topology TopologicalSpace Function
-namespace TopologyByExample.OpenProblems.Solutions.PeriodicBooleanRefine
+namespace TopologyByExample.PeriodicBooleanRefine
 
-open HomeoGroups HomeomorphismProfiles
+open HomeoGroups
 
 variable {G D : Type} [TopologicalSpace G] [AddCommGroup D]
 
@@ -256,4 +260,4 @@ public theorem profile (b : Frame G D) :
   · rintro ⟨_, _⟩
     exact not_regular (b := b) inferInstance
 
-end TopologyByExample.OpenProblems.Solutions.PeriodicBooleanRefine
+end TopologyByExample.PeriodicBooleanRefine

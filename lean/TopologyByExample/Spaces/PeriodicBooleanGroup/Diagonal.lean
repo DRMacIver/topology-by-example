@@ -17,6 +17,9 @@ maximum of the size of the corresponding initial segment and the first infinite 
 The original proof was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver. This adaptation was written by Codex (OpenAI's AI model) working under the
 direction of Deklan Webster.
+
+Reorganised as a library module by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
 -/
 
 open Set Cardinal

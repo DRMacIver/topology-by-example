@@ -6,7 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import all TopologyByExample.OpenProblems.Solutions.PeriodicBooleanGroup
+import all TopologyByExample.Spaces.PeriodicBooleanGroup.Matrix
+import all TopologyByExample.Spaces.PeriodicBooleanGroup.Group
 import TopologyByExample.Spaces.VanMill.Construction
 import TopologyByExample.Theorems.TotallySeparatedInversion
 import TopologyByExample.Theorems.HomeomorphismGroupBoost
@@ -295,7 +296,7 @@ private theorem Pattern.profile (c : Pattern φ π) [Uncountable J] [Nontrivial 
 
 end Graph
 
-open Solutions.PeriodicBooleanGroup
+open TopologyByExample.PeriodicBooleanGroup
 
 section
 
@@ -445,7 +446,7 @@ private theorem many_realizations (S : Set J) (hs : S.Countable) (z : J → F) :
 
 private theorem exists_projection :
     ∃ π : X →+ VanMill.Plane, Saturated phi π ∧ ∀ d, π (dPoint d) = 0 := by
-  let Q := Solutions.PeriodicBooleanGroup.Pattern × VanMill.Plane
+  let Q := TopologyByExample.PeriodicBooleanGroup.Pattern × VanMill.Plane
   let S (q : Q) := range fun n ↦ (q.1 n).1
   let A (q : Q) := {r : R | r ∈ cfg.H ∧ EqOn (coord (0, r)) (code q.1) (S q)}
   have hq : #Q ≤ 𝔠 :=
