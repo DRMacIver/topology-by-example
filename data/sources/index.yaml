@@ -23,6 +23,35 @@
 # Null fields are to be filled in from the title pages of the copies in
 # references/; do not guess them.
 
+- id: rabus-1994-tight-gaps
+  kind: reference
+  authors: [Mariusz Rabus]
+  title: "Tight gaps in P(ω)"
+  year: 1994
+  journal: Topology Proceedings
+  volume: 19
+  pages: 227–235
+  url: https://topology.nipissingu.ca/tp/reprints/v19/tp19017.pdf
+  notes: >-
+    Theorem 2 and Theorem 3(a), especially printed p. 234, prove the
+    positive consistency direction of Nyikos's Problem 10 (TBE-OP-3675).
+    The construction gives MA and continuum and tower number aleph-two.
+
+- id: pearl-2004-open-problems-status
+  kind: reference
+  authors: [Elliott Pearl]
+  title: Open problems in topology
+  year: 2004
+  journal: Topology and its Applications
+  volume: 136
+  pages: 37–85
+  doi: 10.1016/S0166-8641(03)00183-4
+  url: https://doi.org/10.1016/S0166-8641(03)00183-4
+  notes: >-
+    Cumulative status report. Problem 292, printed pp. 46–47, records
+    Rabus's positive consistency result and the stronger subsequent
+    models of Spasojević.
+
 - id: differential-geometry-2026
   kind: reference
   authors: [DifferentialGeometry contributors]
