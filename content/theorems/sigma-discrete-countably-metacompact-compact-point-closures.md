@@ -1,8 +1,8 @@
 ---
 name: Compact point closures in σ-discrete countably metacompact spaces
-kind: general
-concerns:
-  properties: [sigma-discrete, countably-metacompact, compact]
+kind: implication
+hypotheses: [sigma-discrete, countably-metacompact]
+conclusion: compact-point-closures
 status: lean
 lean: TopologyByExample.SigmaDiscreteSpace.compact_point_closures
 ---
@@ -10,7 +10,7 @@ lean: TopologyByExample.SigmaDiscreteSpace.compact_point_closures
 
 In a [σ-discrete](../properties/sigma-discrete.md)
 [countably metacompact](../properties/countably-metacompact.md) space,
-the closure of each singleton is [compact](../properties/compact.md).
+all [point closures are compact](../properties/compact-point-closures.md).
 
 ## Proof
 

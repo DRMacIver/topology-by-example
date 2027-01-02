@@ -1,8 +1,8 @@
 ---
 name: Compact point closures in countably metacompact spaces with a σ-locally finite network
-kind: general
-concerns:
-  properties: [countably-metacompact, sigma-locally-finite-network, compact]
+kind: implication
+hypotheses: [countably-metacompact, sigma-locally-finite-network]
+conclusion: compact-point-closures
 status: lean
 lean: TopologyByExample.SigmaLocallyFiniteNetwork.compact_point_closure
 ---
@@ -10,7 +10,7 @@ lean: TopologyByExample.SigmaLocallyFiniteNetwork.compact_point_closure
 
 In a [countably metacompact](../properties/countably-metacompact.md) space
 with a [σ-locally finite network](../properties/sigma-locally-finite-network.md),
-every singleton has [compact](../properties/compact.md) closure.
+all [point closures are compact](../properties/compact-point-closures.md).
 
 ## Proof
 
