@@ -2,14 +2,14 @@ id: TBE-J-00102
 slug: first-countable-scott-sobriety
 title: "Nested Compact Sets and Sobriety of First-Countable Coherent Scott Spaces"
 short_title: "Nested compact sets and Scott sobriety"
-version: "2.0.0"
-date: "2026-12-20"
+version: "2.1.0"
+date: "2027-01-02"
 domain: "Non-Hausdorff Topology & Domain Theory"
 models:
   - "Gemini 4 Neon"
   - "GPT-6"
   - "Claude"
-byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Claude"
+byline: "Written by Gemini 4 Neon and Claude, based on original proofs by GPT-6 and Claude"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
@@ -26,6 +26,12 @@ lean_declarations:
   - TopologyByExample.FirstScott.soberSpace
   - TopologyByExample.FirstScott.soberSpace_of_coreCompact
   - TopologyByExample.FirstScott.meets_opens
+  - TopologyByExample.FirstCountableScott.soberSpace
+  - TopologyByExample.FirstCountableScott.exists_chain
+  - TopologyByExample.FirstCountableScott.baireSpace
+  - TopologyByExample.FirstCountableScott.baireSpace_of_isClosed
+  - TopologyByExample.CoherentScott.locallyCompactSpace
+  - TopologyByExample.CoherentScott.soberSpace
   - TopologyByExample.FirstScott.rows
   - TopologyByExample.FirstScott.increasing
   - TopologyByExample.SecondScott.survivors
@@ -44,13 +50,18 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Solutions.FirstScott.not_op6123
   - TopologyByExample.OpenProblems.Solutions.FirstScott.not_op6128
   - TopologyByExample.OpenProblems.Solutions.FirstScott.not_op6129
+  - TopologyByExample.OpenProblems.Resolved.FirstCountableScottProfiles.not_6120
+  - TopologyByExample.OpenProblems.Resolved.FirstCountableScottProfiles.not_6121
+  - TopologyByExample.OpenProblems.Resolved.FirstCountableScottProfiles.not_6126
+  - TopologyByExample.OpenProblems.Resolved.FirstCountableScottProfiles.not_6127
 summary: >-
   Proves in $\mathsf{ZFC}$ that every first-countable, coherent, locally
   compact (or core-compact) Scott space of a directed complete partial order is
   sober. The main step is a nested compact intersection theorem requiring
   neither local compactness nor core-compactness, established by selecting
   finite nondecreasing rows via countable-ordinal survival ranks and taking
-  greatest ultrafilter limits column by column.
+  greatest ultrafilter limits column by column. Also records two later
+  strengthenings, one of which answers He's Problem 4.6 affirmatively.
 abstract: >-
   We prove in $\mathsf{ZFC}$ that every first-countable, coherent, locally
   compact Scott space of a directed complete partial order is sober, where
@@ -66,7 +77,9 @@ abstract: >-
   below all later entries in its column or has an open neighbourhood disjoint
   from them. Applying a single free ultrafilter across all columns produces
   greatest column limits forming a nondecreasing sequence whose supremum belongs
-  to every $K_i$.
+  to every $K_i$. We also record two later strengthenings of the sobriety
+  theorem: coherence is not needed in the locally compact case, and first
+  countability is not needed under coherence.
 novelty_note: >-
   This paper settles the coherent case of He's Problem 4.6 (arXiv:2612.04077v1;
   refining Question 3.14 of Xu and Zhao, 2021) and excludes the four coherent
@@ -77,10 +90,16 @@ novelty_note: >-
   local-compactness arguments of TBE-J-00068 (related to Goubault-Larrecq, 2023,
   and TBE-J-00095), complementing He's meet-continuous sobriety theorem
   (arXiv:2611.25901v2) and Chen's non-sober core-compact meet-continuous example
-  (arXiv:2610.22033v1). No prior published proof of the coherent first-countable
+  (arXiv:2610.22033v1). The full affirmative answer to Problem 4.6, without
+  coherence, and the theorem that coherent core-compact Scott dcpos are locally
+  compact and sober are later results, stated here with links to their proofs. No prior published proof of the coherent first-countable
   case was located; as always, no priority claim is made beyond the checked
   references.
 versions:
+  - version: "2.1.0"
+    date: "2027-01-02"
+    summary: "Corrected the statement that He's Problem 4.6 is open: every first-countable, locally compact Scott dcpo is sober. Added the theorem that every coherent, core-compact Scott dcpo is locally compact and sober, and the status of TBE-OP-6120, TBE-OP-6121, TBE-OP-6126, and TBE-OP-6127."
+    pdf: "releases/TBE-J-00102-v2.1.0.pdf"
   - version: "2.0.0"
     date: "2026-12-20"
     summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."

@@ -104,8 +104,26 @@ is checked separately wherever a supremum is taken.
   OpenProblems.Solutions.FirstScott.not_op6122, not_op6123,
   not_op6128 and not_op6129 establish the exact four negations in
   OpenProblems.DomainProfiles. They invoke FirstScott.soberSpace
-  directly. Neither the article nor the paper settles the case of
-  He's question without coherence.
+  directly.
+- Theorem 5.3 (version 2.1.0) states two later results with links to
+  their proofs. Part (i) is FirstCountableScott.soberSpace in
+  Theorems.FirstCountableScottSobriety. It assumes first countability,
+  local compactness, ScottTopologySpace and DSpace. Part (ii) is
+  CoherentScott.locallyCompactSpace in Theorems.CoherentLocalScottCompact
+  and CoherentScott.soberSpace in Theorems.CoherentLocalScottSobriety.
+  Both assume CoherentSpace, CoreCompactSpace, ScottTopologySpace and
+  DSpace. The increasing sequence described after the theorem is
+  FirstCountableScott.exists_chain, and the Baire property of X and its
+  closed subspaces is baireSpace and baireSpace_of_isClosed there.
+  The four noncoherent profiles are
+  OpenProblems.Resolved.FirstCountableScottProfiles.not_6120, not_6121,
+  not_6126 and not_6127.
+- The two remarks that hypotheses cannot be omitted after Theorem 5.3
+  rest on the cited examples of Chen and He. The library has variants of
+  both, Spaces.ChenDcpo and Spaces.HeDcpo.
+- The hypotheses of Theorem 1.1 hold outside the scope of Theorem 5.3.
+  OpenProblems.Resolved.ScottLayerProfiles.secondCountable gives a
+  first-countable coherent Scott dcpo that is not core-compact.
 
 ## Literature and provenance
 
@@ -165,4 +183,12 @@ Three pdflatex runs produced five pages with no final warnings or box
 issues. All five rendered pages were inspected. Independent review, site
 integration and release remain with the coordinating session.
 
-This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+## Revision 2.1.0
+
+Version 2.0.0 said that He's Problem 4.6 was open. It is answered
+affirmatively by FirstCountableScott.soberSpace. The revision corrects
+this and adds Theorem 5.3. The statements and proofs of the earlier
+results are unchanged.
+
+This note was written by Codex (OpenAI's AI model) and revised by Claude (Anthropic's AI model),
+both working under the direction of David R. MacIver.

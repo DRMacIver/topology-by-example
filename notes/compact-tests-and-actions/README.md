@@ -253,6 +253,7 @@ the literature. The searches supply context without establishing priority.
 
 | Article | Claim map | One point checked in review |
 | --- | --- | --- |
+| 68 | [Section 6 of the coherent core-compact paper](68-coherent-core-compact-frontier.md) | The answers to all twenty-one problems |
 | 95 | [Simultaneous limits](95-simultaneous-limits.md) | Which ultrafilters may contain their limit sets |
 | 96 | [Marked coarsenings](96-marked-coarsenings.md) | The explicit exchange using squaring and the assumptions for the dimension bound |
 | 97 | [Marked sheets](97-marked-sheets.md) | The full permutation group, including the existing Stone space description |

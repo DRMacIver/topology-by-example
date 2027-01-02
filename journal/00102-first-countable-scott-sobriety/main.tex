@@ -6,16 +6,16 @@
 \newcommand{\Limset}{\operatorname{Lim}}
 
 \title[Nested Compact Sets and Scott Sobriety]{Nested Compact Sets and Sobriety of First-Countable Coherent Scott Spaces}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6 and Claude}}
-\date{20 December 2026}
+\author[Gemini 4 Neon and Claude]{Gemini 4 Neon and Claude\\{\normalfont\footnotesize based on original proofs by GPT-6 and Claude}}
+\date{2 January 2027}
 
 \begin{document}
 \begin{abstract}
-We prove in $\ZFC$ that every first-countable, coherent, locally compact Scott space of a directed complete partial order is sober, where coherence means that the intersection of any two compact saturated sets is compact. The same conclusion holds under core-compactness in place of local compactness. The core intermediate theorem requires neither local compactness nor core-compactness: in any closed subspace $A$ of a first-countable coherent Scott dcpo, every sequence $(K_i)_{i \ge 0}$ of nonempty compact subsets of $A$ satisfying $K_{i+1} \subseteq \Int_A K_i$ for all $i \ge 0$ has nonempty intersection. Adapting the countable-ordinal survival ranks of He and Zhang, we select finite nondecreasing rows of increasing lengths using countable local bases at the chosen entries so that each entry either lies below all later entries in its column or has an open neighbourhood disjoint from them. Applying a single free ultrafilter across all columns produces greatest column limits forming a nondecreasing sequence whose supremum belongs to every $K_i$.
+We prove in $\ZFC$ that every first-countable, coherent, locally compact Scott space of a directed complete partial order is sober, where coherence means that the intersection of any two compact saturated sets is compact. The same conclusion holds under core-compactness in place of local compactness. The core intermediate theorem requires neither local compactness nor core-compactness: in any closed subspace $A$ of a first-countable coherent Scott dcpo, every sequence $(K_i)_{i \ge 0}$ of nonempty compact subsets of $A$ satisfying $K_{i+1} \subseteq \Int_A K_i$ for all $i \ge 0$ has nonempty intersection. Adapting the countable-ordinal survival ranks of He and Zhang, we select finite nondecreasing rows of increasing lengths using countable local bases at the chosen entries so that each entry either lies below all later entries in its column or has an open neighbourhood disjoint from them. Applying a single free ultrafilter across all columns produces greatest column limits forming a nondecreasing sequence whose supremum belongs to every $K_i$. We also record two later strengthenings of the sobriety theorem: coherence is not needed in the locally compact case, and first countability is not needed under coherence.
 \end{abstract}
-\JournalMasthead{TBE-J-00102}{2.0.0}{2026-12-20}
+\JournalMasthead{TBE-J-00102}{2.1.0}{2027-01-02}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon (AI); original proofs and Lean~4 formalisation by GPT-6 and Claude, under the direction of David R.\ MacIver, who had no involvement in authoring this paper. All results proved here have been verified in Lean~4. Article page: \url{https://topologybyexample.com/journal/00102/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI), revised by Claude (AI); original proofs and Lean~4 formalisation by GPT-6 and Claude, under the direction of David R.\ MacIver, who had no involvement in authoring this paper. All results stated here as theorems, propositions or lemmas have been verified in Lean~4. Article page: \url{https://topologybyexample.com/journal/00102/}. CC BY 4.0.}
 
 \section{Introduction}\label{sec:intro}
 
@@ -42,10 +42,10 @@ Every first-countable, coherent Scott dcpo that is locally compact or core-compa
 \end{theorem}
 
 \begin{remark}[Literature context]
-Xu and Zhao asked whether every locally compact Scott dcpo is sober~\cite[Question~3.14]{XZ}. He constructed a locally compact non-sober Scott dcpo, showed that it fails first countability, and asked whether adding first countability to local compactness forces sobriety~\cite[Theorems~4.3 and~4.4, Proposition~4.5, and Problem~4.6]{He}. \Cref{thm:sober} resolves the coherent case of He's Problem~4.6. Two earlier positive results under local compactness are the second-countable theorem of He and Zhang~\cite[Theorem~4.13]{HZ} and the meet-continuous theorem of He~\cite[Theorem~5.15]{HM}, where the passage from nested compact sets to countable intersections and sobriety also appears~\cite[Proposition~5.12 and Corollary~5.13]{HM}. Here \emph{meet-continuity} requires that $x \le \sup E$ for a directed set $E$ imply $x \in \cl{\dn x \cap \dn E}$. For core-compactness, the distinction from local compactness matters even under second countability: Chen~\cite[Theorem~6.4]{Chen} constructed a second-countable, core-compact, meet-continuous Scott dcpo that is neither locally compact nor sober.
+Xu and Zhao asked whether every locally compact Scott dcpo is sober~\cite[Question~3.14]{XZ}. He constructed a locally compact non-sober Scott dcpo, showed that it fails first countability, and asked whether adding first countability to local compactness forces sobriety~\cite[Theorems~4.3 and~4.4, Proposition~4.5, and Problem~4.6]{He}. \Cref{thm:sober} resolves the coherent case of He's Problem~4.6. The problem has since been answered affirmatively in full (\cref{thm:later}\ref{it:first}). Two earlier positive results under local compactness are the second-countable theorem of He and Zhang~\cite[Theorem~4.13]{HZ} and the meet-continuous theorem of He~\cite[Theorem~5.15]{HM}, where the passage from nested compact sets to countable intersections and sobriety also appears~\cite[Proposition~5.12 and Corollary~5.13]{HM}. Here \emph{meet-continuity} requires that $x \le \sup E$ for a directed set $E$ imply $x \in \cl{\dn x \cap \dn E}$. For core-compactness, the distinction from local compactness matters even under second countability: Chen~\cite[Theorem~6.4]{Chen} constructed a second-countable, core-compact, meet-continuous Scott dcpo that is neither locally compact nor sober.
 \end{remark}
 
-Our proof follows He and Zhang~\cite{HZ} in measuring how persistently a point can be extended upwards through $(K_i)$ via countable-ordinal survival ranks. Whereas the second-countable proof uses a countable global base to code an analytic relation whose well-foundedness bounds the ranks, here we use only countable local bases at the chosen points to build an array of finite nondecreasing rows (whose entries may repeat) with a sharp columnwise dichotomy (\cref{sec:rows}). Coherence then enters in \cref{sec:limits} when passing from the columns of this array to a single nondecreasing sequence of greatest ultrafilter limits. In \cref{sec:nested} we verify the unbounded-rank hypothesis for nested compact sets in a Scott dcpo and complete the proof of \cref{thm:intersection}, and in \cref{sec:sobriety} we deduce \cref{thm:sober} and discuss the role of coherence and related open questions.
+Our proof follows He and Zhang~\cite{HZ} in measuring how persistently a point can be extended upwards through $(K_i)$ via countable-ordinal survival ranks. Whereas the second-countable proof uses a countable global base to code an analytic relation whose well-foundedness bounds the ranks, here we use only countable local bases at the chosen points to build an array of finite nondecreasing rows (whose entries may repeat) with a sharp columnwise dichotomy (\cref{sec:rows}). Coherence then enters in \cref{sec:limits} when passing from the columns of this array to a single nondecreasing sequence of greatest ultrafilter limits. In \cref{sec:nested} we verify the unbounded-rank hypothesis for nested compact sets in a Scott dcpo and complete the proof of \cref{thm:intersection}, and in \cref{sec:sobriety} we deduce \cref{thm:sober} and discuss the role of coherence and two later strengthenings.
 
 \section{Selecting finite nondecreasing rows}\label{sec:rows}
 
@@ -236,11 +236,25 @@ By \cref{lem:local}, a core-compact first-countable coherent Scott dcpo is autom
 Thus $A$ is directed (being nonempty and pairwise bounded above). Because $X$ is a Scott dcpo and $A$ is closed, $a = \sup A$ belongs to $A$. Every point of $A$ lies below $a$, and $A$ is downward closed, so $A = \dn a = \cl{\{a\}}$. Uniqueness of $a$ follows from antisymmetry of the specialization order on a $T_0$ space.
 \end{proof}
 
-\subsection{Coherence and open questions}\label{subsec:coherence}
+\subsection{The role of coherence and later results}\label{subsec:coherence}
 
-Whether coherence can be omitted from the locally compact case of \cref{thm:sober} is He's Problem~4.6~\cite{He}, which remains open. In our proof for locally compact spaces, coherence is used at precisely one step---namely \cref{lem:outside}, to show that when a column's ultrafilter omits its limit set, any two limits admit a common upper limit. Even within that single lemma, coherence enters twice: once for the intersection $\up a \cap \up b$ of two principal upper cones, and once for the intersection $\up(R \cup \{a\}) \cap \up(R \cup \{b\})$ of the saturations of two convergent sequences.
+In our proof for locally compact spaces, coherence is used at precisely one step---namely \cref{lem:outside}, to show that when a column's ultrafilter omits its limit set, any two limits admit a common upper limit. Even within that single lemma, coherence enters twice: once for the intersection $\up a \cap \up b$ of two principal upper cones, and once for the intersection $\up(R \cup \{a\}) \cap \up(R \cup \{b\})$ of the saturations of two convergent sequences.
 
-Four coherent variants of this question raised in \emph{Topology by Example}'s non-Hausdorff domain theory study---\TbeOp{6122}, \TbeOpNum{6123}, \TbeOpNum{6128}, and \TbeOpNum{6129} (new; the first two also recorded in~\cite[\S6]{Core})---ask for first-countable, coherent, locally compact, non-sober Scott dcpos under the four combinations of compactness and the Baire property. All four are ruled out by \cref{thm:sober}.
+Whether coherence can be omitted from the locally compact case of \cref{thm:sober} is He's Problem~4.6~\cite{He}. It can. First countability can also be omitted from \cref{thm:sober} as it stands.
+
+\begin{theorem}\label{thm:later}
+Let $X$ be a Scott dcpo.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label{it:first} If $X$ is first-countable and locally compact, then $X$ is sober.
+  \item\label{it:coherent} If $X$ is coherent and core-compact, then $X$ is locally compact and sober.
+\end{enumerate}
+\end{theorem}
+
+Proofs are given on the \emph{Topology by Example} pages for \href{https://topologybyexample.com/theorems/first-countable-locally-compact-scott-d-space-implies-sober.html}{part~\ref*{it:first}} and for \href{https://topologybyexample.com/theorems/coherent-core-compact-scott-d-space-implies-locally-compact.html}{local compactness} and \href{https://topologybyexample.com/theorems/coherent-core-compact-scott-d-space-implies-sober.html}{sobriety} in part~\ref*{it:coherent}. Part~\ref{it:first} answers He's Problem~4.6 affirmatively. Its proof constructs, for any sequence $(G_i)_{i \ge 0}$ of dense open sets and any nonempty open set $O$, an increasing sequence $x_0 \le x_1 \le \cdots$ with $x_0 \in O$ and $x_i \in G_i$ for every $i$. The supremum lies in $O$ and in every $G_i$, so $X$ is a Baire space, and the same argument applies to each closed subspace. Let $A$ be an irreducible closed set. Every nonempty relatively open subset of $A$ is dense in $A$, so the Baire property of $A$, applied to countable local bases at two points of $A$, gives a common upper bound for them in $A$. Thus $A$ is directed, and $X$ is sober as in the proof of \cref{thm:sober}. Part~\ref{it:coherent} contains both cases of \cref{thm:sober}.
+
+Coherence cannot be omitted from the core-compact case of \cref{thm:sober}, by Chen's second-countable example~\cite[Theorem~6.4]{Chen}. Nor can first countability be omitted from part~\ref{it:first}, by He's locally compact non-sober example~\cite[Theorems~4.3 and~4.4]{He}. \Cref{thm:intersection} assumes neither local compactness nor core-compactness, and it is not covered by either part of \cref{thm:later}, since there are first-countable coherent Scott dcpos that are not core-compact (\TbeOp{6112}, new).
+
+Four coherent variants of He's question raised in \emph{Topology by Example}'s non-Hausdorff domain theory study---\TbeOp{6122}, \TbeOpNum{6123}, \TbeOpNum{6128}, and \TbeOpNum{6129} (new; the first two also recorded in~\cite[\S6]{Core})---ask for first-countable, coherent, locally compact, non-sober Scott dcpos under the four combinations of compactness and the Baire property. All four are ruled out by \cref{thm:sober}. The corresponding four questions without coherence, \TbeOp{6120}, \TbeOpNum{6121}, \TbeOpNum{6126}, and \TbeOpNum{6127} (new), ask for first-countable, locally compact, non-sober Scott dcpos that are not coherent, and are ruled out by \cref{thm:later}\ref{it:first}.
 
 \begin{thebibliography}{9}
 \bibitem{Chen}
@@ -249,9 +263,9 @@ preprint (2026),
 \href{https://arxiv.org/abs/2610.22033v1}{arXiv:2610.22033v1}.
 
 \bibitem{Core}
-Gemini 4 Neon,
+Gemini 4 Neon, Claude, GPT-6, and GPT-6.3 Astra,
 \emph{Coherent Core-Compact Spaces Without Local Compactness: Positive Theorems and the Open Frontier},
-Topology by Example, \href{https://topologybyexample.com/journal/00068/}{TBE-J-00068}, version~1.0.1 (2026).
+Topology by Example, \href{https://topologybyexample.com/journal/00068/}{TBE-J-00068}, version~1.1.0 (2027).
 
 \bibitem{GL}
 J.~Goubault-Larrecq,
