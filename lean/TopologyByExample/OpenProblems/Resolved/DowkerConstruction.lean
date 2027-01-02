@@ -7,7 +7,13 @@ module
 
 public import Mathlib.Topology.UnitInterval
 public import Mathlib.SetTheory.Cardinal.Continuum
-import Mathlib
+import Mathlib.Analysis.Real.Cardinality
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
+import Mathlib.MeasureTheory.MeasurableSpace.Card
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import Mathlib.MeasureTheory.Measure.Support
+import Mathlib.Tactic.Positivity
+import Mathlib.Topology.Separation.Regular
 
 /-!
 # A layered space with real labels and locally countable refinements

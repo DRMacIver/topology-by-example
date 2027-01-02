@@ -12,15 +12,12 @@
    "configFile": "lakefile.toml"
   },
   {
-   "url": "https://github.com/leanprover-community/mathlib4.git",
-   "type": "git",
-   "subDir": null,
+   "type": "path",
    "scope": "",
-   "rev": "d747d5237e0ed5c590edf2e8a9bf17702373c0a4",
    "name": "mathlib",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "d747d5237e0ed5c590edf2e8a9bf17702373c0a4",
    "inherited": true,
+   "dir": "../vendor/mathlib",
    "configFile": "lakefile.lean"
   },
   {

@@ -5,7 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib
+public import Mathlib.Order.Filter.CountablyGenerated
+public import Mathlib.SetTheory.Cardinal.Arithmetic
+public import Mathlib.Topology.Clopen
+public import Mathlib.Topology.Separation.Hausdorff
 
 /-!
 # A space from sets indexed by points and numbers

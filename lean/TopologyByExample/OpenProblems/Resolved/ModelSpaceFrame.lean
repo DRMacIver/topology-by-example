@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib
+public import Mathlib.Order.Basic
 
 /-!
 # Orders that add a first countable initially compact space

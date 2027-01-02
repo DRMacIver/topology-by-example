@@ -44,7 +44,7 @@ derived from them (`docs/agents/design.md`).
   modules become ordinary editable source. Never regenerate Lean for builds, freshness checks,
   certificates, temporary verifiers or lint wrappers. [Check original claims](docs/verification.md)
   against the compiled library and compute derived profiles and study coverage externally.
-- **Lean.** Mathlib is pinned (`lean/lake-manifest.json`, `docs/agents/lean.md`). Never build Mathlib from source:
+- **Lean.** Mathlib is vendored (`lean/vendor/README.md`, `docs/agents/lean.md`). Never build Mathlib from source:
   always `lake exe cache get`. Never run `lake update` or change the pin unless the owner asks. `lake build` must
   pass with no errors and no warnings (`lake build --wfail`; an incremental build replays stored warnings, so it is
   the normal check; when a clean build is still needed, see `docs/agents/lean.md`), and so must the environment

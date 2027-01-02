@@ -3,7 +3,7 @@ Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
-import Mathlib
+import Mathlib.ModelTheory.Fraisse
 import Halbeisen.Glossary.Basic
 import Halbeisen.Glossary.Ch03
 import Halbeisen.Glossary.Ch06

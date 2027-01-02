@@ -1,6 +1,5 @@
 module
 
-public import Mathlib
 public import Engelking.Glossary.Ch7
 
 @[expose] public section

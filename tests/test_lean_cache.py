@@ -1,5 +1,6 @@
 """Donor selection and argument handling of tools/lean_cache.py (no Lake, no git)."""
 
+import argparse
 import importlib.util
 import json
 from pathlib import Path
@@ -40,6 +41,32 @@ def test_donors_need_a_build_and_identical_toolchain_and_manifest(tmp_path):
     assert not lean_cache.compatible(ours, tmp_path / "missing/lean")
 
 
+def test_seed_requires_matching_snapshot_and_clones_both_caches(tmp_path, monkeypatch):
+    ours = make_lean(tmp_path / "ours", built=False)
+    donor = make_lean(tmp_path / "donor")
+    for lean, stamp in [(ours, "ours"), (donor, "stale")]:
+        (lean / "vendor/mathlib").mkdir(parents=True)
+        (lean / "vendor/mathlib/snapshot.json").write_text(stamp)
+    (ours / ".lake/packages").rmdir()
+    (ours / ".lake").rmdir()
+    artifact = "vendor/mathlib/.lake/build/Mathlib.olean"
+    assert not lean_cache.compatible(ours, donor)
+    (donor / "vendor/mathlib/snapshot.json").write_text("ours")
+    assert not lean_cache.compatible(ours, donor)
+    (donor / artifact).parent.mkdir(parents=True)
+    (donor / artifact).write_text("prebuilt")
+    assert lean_cache.compatible(ours, donor)
+    monkeypatch.setattr(lean_cache, "LEAN", ours)
+    args = argparse.Namespace(source=donor, copy_mode="plain", dry_run=True)
+    assert lean_cache.seed(args) == 0
+    assert not (ours / artifact).exists()
+    args.dry_run = False
+    assert lean_cache.seed(args) == 0
+    assert (ours / artifact).read_text() == "prebuilt"
+    assert (ours / ".lake/build").is_dir()
+    assert not (ours / artifact).samefile(donor / artifact)
+
+
 def test_cold_sources_follow_library_source_directories(tmp_path):
     donor = make_lean(tmp_path / "donor")
     sources = ["lean/Main/A.lean", "lean/Other/Imported/B.lean", "lean/Main/Never.lean"]
@@ -61,6 +88,7 @@ def test_only_main_build_inputs_count_as_differences():
     assert lean_cache.relevant("lean/TopologyByExample/Core.lean")
     assert not lean_cache.relevant("lean/Textbooks/Engelking.lean")
     assert not lean_cache.relevant("lean/README.md")
+    assert not lean_cache.relevant("lean/vendor/mathlib/Mathlib/Test.lean")
     assert not lean_cache.relevant("content/spaces/x.md")
 
 

@@ -69,7 +69,7 @@ def find_wip_import_violations(lean_dir: Path = Path("lean")) -> list[tuple[str,
         _native_scan = None
     violations: list[tuple[str, str]] = []
     if _native_scan is not None:
-        for rel, imps in _native_scan(str(lean_dir), ["Textbooks"], []):
+        for rel, imps in _native_scan(str(lean_dir), ["Textbooks", "vendor"], []):
             if rel.startswith("TopologyByExample/Wip/"):
                 continue
             for imp in imps:
@@ -80,7 +80,7 @@ def find_wip_import_violations(lean_dir: Path = Path("lean")) -> list[tuple[str,
         rel_parts = path.relative_to(lean_dir).parts
         if any(p.startswith(".lake") for p in rel_parts):
             continue
-        if rel_parts[0] == "Textbooks":
+        if rel_parts[0] in {"Textbooks", "vendor"}:
             continue
         if len(rel_parts) >= 2 and rel_parts[0] == "TopologyByExample" and rel_parts[1] == "Wip":
             continue

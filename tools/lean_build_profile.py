@@ -47,6 +47,9 @@ def module_times(log: str) -> dict[str, float]:
 def input_digest(lean: Path) -> str:
     paths = [lean / name for name in ("lean-toolchain", "lake-manifest.json", "lakefile.toml",
                                      "TopologyByExample.lean")]
+    snapshot = lean / "vendor/mathlib/snapshot.json"
+    if snapshot.is_file():
+        paths.append(snapshot)
     paths += sorted((lean / "TopologyByExample").rglob("*.lean"))
     digest = hashlib.sha256()
     for path in paths:
@@ -147,6 +150,8 @@ def stage_table(lean: Path, target: Path, cold: set[str], warm: set[str]) -> Non
     (target / ".lake").mkdir()
     (target / ".lake/packages").symlink_to((lean / ".lake/packages").resolve(),
                                             target_is_directory=True)
+    if (lean / "vendor/mathlib").is_dir():
+        (target / "vendor").symlink_to((lean / "vendor").resolve(), target_is_directory=True)
     for file in ["lake-manifest.json", "lakefile.toml", "lean-toolchain", "TopologyByExample.lean"]:
         shutil.copyfile(lean / file, target / file)
     for name in cold | warm:
