@@ -516,11 +516,13 @@ $V\cap L$ with $V$ coarsely open and $L$ a member of every ultrafilter in $F$. T
 include one marked by a colour. A homeomorphism has to respect the marks, and this forces it to
 agree with an element of $G$.
 
-The separation axioms and the compact sets depend on the choice of $F$, and the action decides
-the rest. Two points can be interchanged when some $g\in G$ exchanges them. The space is
-strongly $2$-homogeneous when $G$ is doubly transitive, and it has $\mathrm{FPP}$ when every
-element of $G$ has a fixed point. The affine and projective groups of countable fields and groups
-of words in them supply examples with a countably infinite homeomorphism group.
+The colouring decides whether the space is Hausdorff, and the choice of $F$ decides which sets are
+compact. Transitivity properties and fixed points depend only on the action. Two points can be interchanged when
+some $g\in G$ exchanges them. The space is
+strongly $2$-homogeneous when $G$ is doubly transitive, and it has $\mathrm{HFPP}$ when every
+element of $G$ has a fixed point. The affine and projective groups of countable fields, and products of projective groups
+with each other or with a finitary permutation group acting on words, supply examples with a countably infinite
+homeomorphism group.
 
 \subsection{Graphs that meet many Cantor sets}
 
@@ -531,22 +533,27 @@ Give $w\in W$ the norm $|\{w\neq0\}|$, the Lebesgue measure of its support. Trun
 functions to $[0,t]$ shows that $W$ is path connected.
 
 By recursion of length $\mathfrak c$ one chooses subgroups $B_k$ of completely metrizable
-groups built from $W$, for $k$ in a countable set of rows, and a function on $\prod_kB_k$ whose
-graph $X$ meets every Cantor set on which all the row coordinates are injective. Every continuous self-map of $X$ is then
-affine in each row. If the function is quadratic in one row, its polar form twists the group
-law. Under suitable conditions on each row the homeomorphisms of $X$ are exactly the maps $T_x$ with $T_x(0)=x$
-given by this law, one for each $x\in X$. Hence $X$ is uniquely homogeneous.
+groups built from $W$, for $k$ in a countable index set, and a function on $\prod_kB_k$ whose
+graph $X$ meets every Cantor set in the ambient product on which all the coordinates $\pi_k$ with values in $B_k$ are
+injective. Every continuous self-map of $X$ is then
+affine in each $\pi_k$. If the function is quadratic in one coordinate, its polar form twists the group
+law. In some coordinates one may replace $B_k$ by $B_k\cup(B_k+\theta)$ for a fixed vector $\theta\notin B_k$, which adds
+reflections $v\mapsto b+\theta-v$ with $b\in B_k$. Under suitable conditions on each coordinate the
+homeomorphisms of $X$ are exactly the maps $T_x$ with $T_x(0)=x$
+given by these formulas, one for each $x\in X$. Hence $X$ is uniquely homogeneous.
 
-The field and the rows now control the group. In positive characteristic every homeomorphism has finite order.
-In characteristic zero there are homeomorphisms of infinite order. Translations alone commute, and quadratic terms or
-reflections $v\mapsto\theta-v$ give noncommuting maps. With infinitely many
-rows the group operations can fail to be continuous in the compact-open topology, even for metrizable $X$.
+The field, the reflections and the quadratic term now control the group. In positive characteristic every homeomorphism has finite order.
+In characteristic zero there are homeomorphisms of infinite order. Without reflections all homeomorphisms
+commute, even in the presence of a quadratic term, because the polar form is symmetric. Outside characteristic two, reflections do not commute with all translations. The quadratic term used here is a product of two
+families of functions indexed by $\N\times I$, with the topology of uniform convergence on each row $\{n\}\times I$.
+For infinite $I$ composition is discontinuous in the compact-open topology, although $X$ is metrizable. For finite $I$, without reflections,
+the homeomorphism group is a topological group.
 
 Further spaces are built from these graphs.
-Two graphs joined at a point form a connected metrizable space with finitely many orbits, one of
+Two graphs joined at an added point form a connected metrizable space with finitely many orbits, one of
 them a single point. The sum of graphs for all prime characteristics has an abelian homeomorphism group and infinitely many
 open orbits. The one-point compactification of a graph
-over the field with two elements is a compact connected $\Tone$ space whose homeomorphisms
+over the field with two elements, without reflections and with $I$ infinite, is a compact connected $\Tone$ space whose homeomorphisms
 commute, have order at most two and fix the added point, and on which $\mathrm{COGrp}$ fails.
 
 \section{Two tests for the compact-open topology}
