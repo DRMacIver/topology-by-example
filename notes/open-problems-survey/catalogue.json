@@ -101043,13 +101043,13 @@
       ],
       "origin_authors": [
         "H. R. Bennett",
-        "R. W. Heath",
+        "M. Hosobuchi",
         "D. J. Lutzer"
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 1 (Bennett-Lutzer), Question 17, p. 6",
-      "axioms_or_forcing_note": "ZFC problem on heredity of weak perfection in ordered spaces.",
-      "status_notes": "Settled; the solution record describes the answer. Surveyed in Open Problems in Topology II (Ch. 1 (Bennett-Lutzer), Question 17, p. 6).",
+      "axioms_or_forcing_note": "Proved in ZFC by the recorded Lean result.",
+      "status_notes": "Bennett, Hosobuchi and Lutzer explicitly asked this in Weakly Perfect Generalized Ordered Spaces (2000), §1, p. 611. Bennett and Lutzer restated it as Question 3.4 (2002), then as Question 17 (2007); the authors’ manuscript of the latter cites Bennett–Heath–Lutzer on σ-closed-discrete dense subsets as reference [3], but the explicit question is in the 2000 weak-perfection paper. The recorded Lean proof settles the general GO-space question.",
       "rank": 3460,
       "id": "TBE-OP-3460"
     },
@@ -111879,12 +111879,13 @@
       ],
       "origin_authors": [
         "H. R. Bennett",
+        "M. Hosobuchi",
         "D. J. Lutzer"
       ],
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 3 (Bennett-Lutzer), Question 3.4, p. 88",
-      "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; while perfect GO-spaces are hereditarily perfect, heredity of weak perfection remains unsettled.",
+      "axioms_or_forcing_note": "Proved in ZFC via the recorded equivalence to TBE-OP-3460.",
+      "status_notes": "Bennett, Hosobuchi and Lutzer asked this explicitly in Weakly Perfect Generalized Ordered Spaces (2000), §1, p. 611; Bennett and Lutzer restated it as Question 3.4 (2002), and Question 17 (2007). The recorded equivalence to TBE-OP-3460 carries its affirmative ZFC answer. Weak perfection here means that each closed set has a dense subset which is Gδ in the ambient space.",
       "rank": 3845,
       "id": "TBE-OP-3851"
     },
