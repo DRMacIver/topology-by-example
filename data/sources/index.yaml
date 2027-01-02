@@ -5115,3 +5115,51 @@
   pages: 57–59
   url: https://webhome.auburn.edu/~gruengf/preprints/mcmetric2.pdf
   notes: Theorem 0.1 and Claim 2 checked in the author's manuscript.
+
+- id: gartside-reznichenko-2000-near-metric
+  kind: reference
+  authors: [Paul M. Gartside, Evgenii A. Reznichenko]
+  title: Near metric properties of function spaces
+  year: 2000
+  journal: Fundamenta Mathematicae
+  volume: 164
+  number: 2
+  pages: 97–114
+  doi: 10.4064/fm-164-2-97-114
+  url: https://matwbn.icm.edu.pl/ksiazki/fm/fm164/fm16421.pdf
+  notes: Theorem 34 (p. 111) and Question E (p. 113).
+
+- id: gruenhage-tamano-2005-sigma-compact-polish
+  kind: reference
+  authors: [Gary Gruenhage, Kenichi Tamano]
+  title: If X is σ-compact Polish, then C_k(X) has a σ-closure-preserving base
+  year: 2005
+  journal: Topology and its Applications
+  volume: 151
+  pages: 99–106
+  doi: 10.1016/j.topol.2003.08.034
+  url: https://webhome.auburn.edu/~gruengf/papers/cksig.pdf
+  notes: Theorem 2.1 and the WAP question at the end of Section 2 checked in the author's manuscript.
+
+- id: tamano-2008-compact-open-m1
+  kind: reference
+  authors: [Kenichi Tamano]
+  title: A base, a quasi-base, and a monotone normality operator for C_k(P)
+  year: 2008
+  journal: Topology Proceedings
+  volume: 32
+  pages: 277–290
+  url: https://topology.nipissingu.ca/tp/reprints/v32/tp32023.pdf
+  notes: Theorem 1 (pp. 278–280), Questions 1 and 2 (p. 278).
+
+- id: tamano-todorcevic-2026-wap
+  kind: reference
+  authors: [Kenichi Tamano, Stevo Todorčević]
+  title: Weak approximation by points in function spaces and in the power of Arens' space
+  year: 2026
+  journal: Topology and its Applications
+  volume: 377
+  pages: "109629"
+  doi: 10.1016/j.topol.2025.109629
+  url: https://doi.org/10.1016/j.topol.2025.109629
+  notes: Introduction, Question 2, and abstract checked via publisher; no claim to have checked the full proof.
