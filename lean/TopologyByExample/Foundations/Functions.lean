@@ -32,7 +32,9 @@ variable {M : MembershipModel.{u}} {A B C : M.Domain}
 
 /-- A map whose graph belongs to the model. No topology is required. -/
 structure Map (A B : M.Domain) where
+  /-- Internal set of ordered pairs. -/
   graph : M.Domain
+  /-- The graph has domain A and values in B. -/
   valid : M.Maps A B graph
 
 namespace Map

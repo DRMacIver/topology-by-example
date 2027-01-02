@@ -30,6 +30,7 @@ variable {M : MembershipModel.{u}} {w I : M.Domain}
 
 /-- A subsequence is specified by its cofinal internal set of indices. -/
 structure Indices (w : M.Domain) extends Part w where
+  /-- There is a selected index above each index in the model. -/
   cofinal : Cofinal M w val
 
 /-- Eventual truth, expressed without assuming that ω is standard. -/

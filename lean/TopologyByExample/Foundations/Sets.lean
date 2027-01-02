@@ -30,7 +30,9 @@ abbrev Elem (A : M.Domain) := {x : M.Domain // x ∈ A}
 
 /-- A subset represented by an actual element of the model. -/
 structure Part (A : M.Domain) where
+  /-- The set of the model representing this subset. -/
   val : M.Domain
+  /-- Every member belongs to the ambient set. -/
   sub : val ⊆ A
 
 namespace Part

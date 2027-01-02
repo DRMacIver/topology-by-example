@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Logic.WeakForcing
+public import TopologyByExample.Foundations.Steps
 public import TopologyByExample.Forcing.Logic.ForcingTheorem
 public import TopologyByExample.Forcing.Logic.ForcingViews
 

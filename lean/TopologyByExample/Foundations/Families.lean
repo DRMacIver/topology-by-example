@@ -34,7 +34,9 @@ variable {M : MembershipModel.{u}} {I J A B w : M.Domain}
 
 /-- One graph with values in the internal power set. -/
 structure Parts (I A : M.Domain) where
+  /-- The internal graph indexing the members of the family. -/
   graph : M.Domain
+  /-- Every value of the graph is a subset of A. -/
   valid : Subsets M I A graph
 
 variable [M.Has .extensionality] [M.Has .powerset]

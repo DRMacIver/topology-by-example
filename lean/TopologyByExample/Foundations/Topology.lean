@@ -32,8 +32,11 @@ variable {M : MembershipModel.{u}} {X Y P τ σ T : M.Domain}
 
 /-- A topological space whose carrier and collection of opens are sets in M. -/
 structure Space (M : MembershipModel.{u}) where
+  /-- The set of points in the model. -/
   carrier : M.Domain
+  /-- The internal set of open subsets. -/
   opens : M.Domain
+  /-- The topology laws for these sets. -/
   valid : IsTopology M carrier opens
 
 namespace Space
