@@ -6,8 +6,8 @@ used in the projection. Some may follow from existing results once the examples
 or implications are worked out in greater detail. The literature and research
 directions in this chapter provide context for the verified tables.
 Each remaining profile contains at least one of the combinations in
-\Cref{sec:homeo-index}. We discuss three of these questions and a resolved case in
-\Cref{sec:homeo-open}.
+\Cref{sec:homeo-index}. \Cref{sec:homeo-open} discusses one of these questions and three
+that now have examples.
 
 \section{Disjoint Priority Triage of the Unresolved Frontier}
 
@@ -75,7 +75,11 @@ group on which the compact-open topology fails to be a group topology.
 In the non-$\Tone$ regime, $\R_{\mathrm{ro}}$ and $\Z_{\mathrm{ro}}$ already witness
 $\mathrm{Hom} \land \neg\mathrm{BiH}$. In the compact metrizable regime, however, Knaster's
 problem of whether every homogeneous continuum is bihomogeneous stood open for decades until
-Krystyna Kuperberg's landmark counterexample \cite{kuperberg-1990-knaster}. The classification here
+Krystyna Kuperberg's landmark counterexample \cite{kuperberg-1990-knaster}. We have not checked her
+construction, so the compact metrizable question stays in the index. Without metrizability there is a simpler
+example. Split every point of the torus $\R^2/\Z^2$ into two sides along the leaves of a linear foliation of
+transcendental slope, as in a split interval. The result is a compact connected
+homogeneous Hausdorff space that is not bihomogeneous. The classification here
 also distinguishes transitivity on ordered pairs from the existence of
 homeomorphisms interchanging two points.
 
@@ -106,7 +110,7 @@ versions of this monograph.
 \label{sec:homeo-open}
 
 The following questions concern overlapping families of profiles.
-For periodic homeomorphisms the reduction leads to an example.
+The first three have examples. The reductions show what any example must look like.
 
 \subsection{Inversion and clopen copies}
 
@@ -115,7 +119,11 @@ For periodic homeomorphisms the reduction leads to an example.
 Can a disconnected strongly $2$-homogeneous space be both noncompact
 and nondiscrete while satisfying $\mathrm{COGrp}$?
 
-Such a space $X$ is totally separated by \Cref{thm:twohom-path}.
+Yes. Choose a suitable rigid dense subgroup of the Cantor group and replace each of its points by two
+points. Removing one point from the resulting compact space gives an
+example. We explain how the properties lead to such a space.
+
+Every example $X$ is totally separated by \Cref{thm:twohom-path}.
 For a homogeneous totally separated space the compact-open group
 property implies local compactness. Thus $X$ has a base of compact
 clopen neighbourhoods, and homogeneity precludes isolated points.
@@ -134,7 +142,7 @@ and fix the rest of $X$. The forward tests hold, but $h^{-1}(x)\in B$.
 This proves the metrizable exclusion used in the tables.
 
 \paragraph{A reduction without metrizability.}
-The question is equivalent to asking for an infinite homogeneous
+An example exists if and only if there is an infinite homogeneous
 zero-dimensional compact Hausdorff space $H$ with \emph{no} homeomorphism
 onto a proper clopen subset of itself.
 
@@ -179,15 +187,19 @@ are homeomorphisms, so inversion is continuous everywhere.
 Can a strongly locally homogeneous $\Tzero$
 space have countably infinitely many homeomorphisms?
 
-Its open orbits would be finite in number and individually countable.
+Yes. Examples live on a countable set carrying a family of infinite sets, any two with finite
+intersection, that is invariant under the prescribed group. Finite unions of members of the family,
+together with finite sets, generate the closed sets. The following restrictions explain why no example is Hausdorff.
+
+The open orbits of an example are finite in number and individually countable.
 The countable case of the $\mathrm{SLH}$ separation theorem gives
-$R_0$, hence $\Tone$. The Hausdorff case would force finiteness.
+$R_0$, hence $\Tone$. In the Hausdorff case the space is finite.
 Two distinct points without disjoint neighbourhoods lie in one clopen
 hyperconnected component. This component is infinite and inherits
 $\mathrm{SLH}$. Its homeomorphisms extend by the identity, and its
-orbits are open, so its group is countable and transitive. We may
-therefore restrict the question to countably infinite hyperconnected
-$\Tone$ spaces.
+orbits are open, so its group is countable and transitive. Every example
+therefore contains a countably infinite hyperconnected
+$\Tone$ example.
 
 Here a countable $\pi$-base would lead to a contradiction. Suppose
 $U_n$ are nonempty open sets such that each nonempty open set contains
@@ -209,8 +221,7 @@ inverse permutations. For each $i$ they also stabilise uniformly in the
 sense of eventual equality on the whole complement of $U_i$. Every
 proper closed set lies in such a complement, so both permutations
 carry closed sets to closed sets. We have constructed a homeomorphism
-missing from the enumeration. Such spaces nevertheless exist in
-$\ZFC$, and by this argument the component above has no countable
+missing from the enumeration. So the component above has no countable
 $\pi$-base. Countability of the underlying set alone does not supply one.
 
 \subsection{Periodic homeomorphisms}
@@ -290,8 +301,8 @@ families overlap, so these counts cannot be added.
 
 Minimality here has a concrete meaning. On deleting \emph{any one}
 condition there is a verified example for what remains. For instance,
-in the question asking for $\mathrm{SLH}$ and countably infinitely many
-homeomorphisms, drop infinitude and a point works. Drop countability and
+in the question asking for $\mathrm{SLH}$, a countable homeomorphism group and a homeomorphism
+of infinite order, drop infinite order and a point works. Drop countability and
 take an infinite discrete space. Drop $\mathrm{SLH}$ and use the
 countable space with infinite dihedral group above. The same test applies
 to each line, keeping $\Tzero$ throughout.

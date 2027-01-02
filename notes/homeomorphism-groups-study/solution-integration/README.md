@@ -23,6 +23,12 @@ an example.
 The supporting modules were moved first, with a script and without changing proofs,
 into `Spaces/` and `Theorems/`. The parcels below treat the 47 modules.
 
+## Outcome
+
+The batch added 99 spaces and ten families. The 47 solution modules are adapters with their
+original statements, and the award files are unchanged. The certificate grew from 2,107 to 2,300 complete
+examples, leaving 638 profiles and [85 minimal questions](../obstructions.md).
+
 ## Parcels
 
 | Parcel | Spaces | Solutions |

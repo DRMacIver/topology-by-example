@@ -143,31 +143,49 @@ and 847 remaining profiles. The list has 76 questions (37 in `obstructions.json`
 and 39 in `refinements.json`) with 398 deletions, 13 of them verified by
 solution recipes.
 
-Later implications reduce the candidates to 2,938 and leave 831 profiles, all still
-covered by the 76 questions. The certificate does not yet use every solved existence
-question of the catalogue. For 68 of the 831 profiles a solution of a single question,
-closed under the implications, determines all 23 properties. These solutions and others
-already answer 21 of the 39 questions in `refinements.json` positively, namely the
-eight numbered ones and thirteen of the others:
+Later implications reduced the candidates to 2,938 and left 831 profiles, all still
+covered by the 76 questions. By then the solved existence questions of the catalogue answered
+21 of the 39 questions in `refinements.json` and 32 of the 37 in `obstructions.json`.
 
-```
-??0?1????0?10??????1???  ??0?????1????0???0?????  ??0??1??1????0?????????
-??0?1?????1?10??1?01???  ????0???1????00???0?0??  ????10????1?1?1???01???
-???011???01?0?1?1?01???  ????0???1???10???1?????  ?0?1???????00?0??11?0??
-????0?1?????1?0??10????  ?????11?????1?0??1??0??  ?????01?????1????1?1???
-?????1??0?1???1????11??
-```
+## Named spaces for the solved questions
 
-A further update should add the 68 witnesses and choose new minimal questions for
-the profiles that remain.
+The spaces behind these solutions are now [spaces of the library](solution-integration/README.md)
+with their own pages. Of the 99 new spaces 98 have all 23 properties determined. They supply 95 further
+complete examples. Sums, products and the other operators applied to them, and to the earlier
+examples, supply another 98. A product recipe requires its factors to be nonempty, and some of the
+implications for products depend on the order of the factors, so the search used both orders. It was
+repeated with the new examples until it gave nothing more. There are 2,300 complete
+examples and 638 remaining profiles.
 
-Informal arguments answer two of the new refinements positively. In the
-cocountable refinement of the real projective plane, inversion of
-homeomorphisms appears to be discontinuous, which would answer the question about
-connected Hausdorff homogeneous spaces with discontinuous operations. With its
-countable closed sets as the proper closed sets, the plane appears to be a compact
-nonmetrizable space that is homogeneous and strongly locally homogeneous and
-has the homeomorphism fixed-point property. Neither argument has been formalised.
+| Full homeomorphism group | Candidates | Examples | Remaining |
+| --- | ---: | ---: | ---: |
+| Trivial | 34 | 34 | 0 |
+| Nontrivial finite abelian | 65 | 64 | 1 |
+| Finite nonabelian | 65 | 63 | 2 |
+| Countably infinite | 821 | 712 | 109 |
+| Uncountable, abelian or torsion | 1,197 | 821 | 376 |
+| Other uncountable | 756 | 606 | 150 |
+
+Every question with an example has been retired. Five numbered questions stay in
+`obstructions.json`, namely TBE-OP-11506, 11526, 11538 and 11564, which have no solution, and TBE-OP-5793, which has
+only an equivalence with the open TBE-OP-1777. They cover 97 profiles. The 80 unnumbered questions in
+`refinements.json` cover the other 541. Nine of them were already on the list. We drew the
+others from lists minimal against the complete examples and the partial descriptions given by the
+library, the solved catalogue, and the sums and products of these descriptions with the complete
+examples. Spaces that need an axiom beyond ZFC do not count as examples. In particular the oriented
+Jones graph and the countable dense homogeneous Jones group, both built under CH, settle
+no question here. The list has 85 questions with 468 deletions, seven of them verified by recipes.
+It is longer than before because the remaining profiles have less in common.
+
+Two informal arguments bear on the questions. In the cocountable refinement of the real
+projective plane, inversion of homeomorphisms appears to be discontinuous. The space would then have
+the 23 properties `00000011101110101101000` and answer the question about strongly 2-homogeneous spaces
+with uncountably many homeomorphisms, one of them of infinite order, and the homeomorphism
+fixed-point property but without strong local homogeneity. With its countable closed sets as the proper
+closed sets, the plane appears to be a compact nonmetrizable space that is homogeneous and strongly
+locally homogeneous and has the homeomorphism fixed-point property. This alone answers none of the
+questions, but deciding whether its group operations are continuous would answer one. Neither argument
+has been formalised.
 
 ## What was tried
 
@@ -210,8 +228,8 @@ choice of cover.
   wrong answer for periodicity or fixed points. The individual problem
   pages describe what remains to verify. In particular Kuperberg's
   continuum gives a published answer to the question about a homogeneous
-  non-bihomogeneous compact Hausdorff space. Its verification here is
-  outstanding. An open entry does not assert a gap in the literature.
+  non-bihomogeneous compact metrizable space. Its verification here is
+  outstanding. The compact Hausdorff version is answered by a split torus. An open entry does not assert a gap in the literature.
 
 ## How to check the index
 
@@ -222,11 +240,11 @@ deletion witnesses, all on a single page. A
 question mark leaves the corresponding property free. The entries of
 `deletions` follow the specified positions in order. A binary word
 points to a full example in the [certificate](../../content/certificates/homeomorphism-groups/witnesses.json).
-Thirteen deletions use recipes directly because only the shorter list is
-needed. All thirteen use solutions of retired questions, one each. These recipes have no bearing on the
+Seven deletions use recipes directly because only the shorter list is
+needed. They rest on the solutions of TBE-OP-11524, 11527 and 11557. These recipes have no bearing on the
 count of complete profiles.
 The test in [test_sparse_study_data.py](../../tests/test_sparse_study_data.py)
-checks all 398 deletions, the match with the problem pages, the catalogue
+checks all 468 deletions, the match with the problem pages, the catalogue
 statements for numbered questions, and equality of the union with the complement of the witnesses
 inside the projection. The ordinary study replay checks the projection
 and complete recipes. No exception allowing unassigned profiles is needed.
@@ -248,10 +266,11 @@ lexicographically and append a line feed to each word before hashing.
 The SHA-256 digests are
 
 * candidates `ff173786a835a6ef94702b70b1b0f3043eadf7208f4fa62e666091799e0b9687`
-* complete witnesses `4b7b1969c7c6e485918ce2efb649864a69783f7ba60aad1427901d1534ea9159`
+* complete witnesses `3b0b519fae9ad854a72bfbacc4a6e29a835a9a1cb55000f2187f86634ce46fcc`
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 The update for version 0.23.0 was written by Codex under the direction of Deklan Webster.
 The refinement after TBE-OP-11560 was written by Codex under the direction of Deklan Webster.
 The refresh for version 0.26.0 and the later witness and refinement update were written by Gemini (Google's AI model) working under the direction of David R. MacIver.
 The refinement after products with recognisable fibres was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+The section on named spaces for the solved questions was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

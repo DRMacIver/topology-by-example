@@ -495,6 +495,60 @@ to the core therefore determines a homeomorphism, and conversely
 every homeomorphism of $X$ extends by acting on just the first
 coordinate. This preserves the group and the fixed-point requirement.
 
+\section{Prescribing all homeomorphisms}
+\label{sec:homeo-prescribed}
+
+The networks above have points that move very little. In a homogeneous space every
+point looks the same, so the topology itself has to carry the information about
+the group. Two constructions do this.
+
+\subsection{Countable permutation groups}
+
+Let a countable group $G$ act transitively on a countable set $X$. Call the action
+\emph{sparse} if some infinite set $D\subseteq X$ contains only finitely many fixed
+points of each $g\neq1$. A sparse action has topologies on $X$, called contact topologies,
+whose homeomorphisms are exactly the elements of $G$. We sketch one of them.
+
+Colour $X$ generically with finitely many colours and use the translates of two colour
+classes as a subbase. This coarse topology is invariant under $G$ but may have further homeomorphisms.
+Refine it by a $G$-invariant family $F$ of ultrafilters. The basic open sets become the sets
+$V\cap L$ with $V$ coarsely open and $L$ a member of every ultrafilter in $F$. The ultrafilters
+include one marked by a colour. A homeomorphism has to respect the marks, and this forces it to
+agree with an element of $G$.
+
+The separation axioms and the compact sets depend on the choice of $F$, and the action decides
+the rest. Two points can be interchanged when some $g\in G$ exchanges them. The space is
+strongly $2$-homogeneous when $G$ is doubly transitive, and it has $\mathrm{FPP}$ when every
+element of $G$ has a fixed point. The affine and projective groups of countable fields and groups
+of words in them supply examples with a countably infinite homeomorphism group.
+
+\subsection{Graphs that meet many Cantor sets}
+
+Van Mill's group shows that a subgroup of a metric group can be so irregular that its only
+homeomorphisms are translations \cite{van-mill-1983-translations}. The same method applies to graphs.
+Let $W$ be the group of measurable functions $[0,1]\to F$ modulo null sets, where $F$ is a countable field.
+Give $w\in W$ the norm $|\{w\neq0\}|$, the Lebesgue measure of its support. Truncating
+functions to $[0,t]$ shows that $W$ is path connected.
+
+By recursion of length $\mathfrak c$ one chooses subgroups $B_k$ of completely metrizable
+groups built from $W$, for $k$ in a countable set of rows, and a function on $\prod_kB_k$ whose
+graph $X$ meets every Cantor set on which all the row coordinates are injective. Every continuous self-map of $X$ is then
+affine in each row. If the function is quadratic in one row, its polar form twists the group
+law. Under suitable conditions on each row the homeomorphisms of $X$ are exactly the maps $T_x$ with $T_x(0)=x$
+given by this law, one for each $x\in X$. Hence $X$ is uniquely homogeneous.
+
+The field and the rows now control the group. In positive characteristic every homeomorphism has finite order.
+In characteristic zero there are homeomorphisms of infinite order. Translations alone commute, and quadratic terms or
+reflections $v\mapsto\theta-v$ give noncommuting maps. With infinitely many
+rows the group operations can fail to be continuous in the compact-open topology, even for metrizable $X$.
+
+Further spaces are built from these graphs.
+Two graphs joined at a point form a connected metrizable space with finitely many orbits, one of
+them a single point. The sum of graphs for all prime characteristics has an abelian homeomorphism group and infinitely many
+open orbits. The one-point compactification of a graph
+over the field with two elements is a compact connected $\Tone$ space whose homeomorphisms
+commute, have order at most two and fix the added point, and on which $\mathrm{COGrp}$ fails.
+
 \section{Two tests for the compact-open topology}
 
 \subsection{A moving arm}
