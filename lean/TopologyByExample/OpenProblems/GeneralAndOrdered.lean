@@ -360,7 +360,7 @@ def BennettLutzerSubspacePerfectMonotonicallyLindelofGO : Prop :=
     IsMonotonicallyLindelof X → ∀ Y : Set X, IsMonotonicallyLindelof Y
 
 /-- Metrizability of first-countable monotonically compact LOTS [pearl-2007-open-problems-ii,
-Ch. 1, Question 10, p. 5; Type A (ZFC)]. Must every first-countable monotonically compact LOTS
+Ch. 1, Question 10(c), p. 5; Type A (ZFC)]. Must every first-countable monotonically compact LOTS
 be metrizable? -/
 def BennettLutzerFirstCountableMonotonicallyCompactLOTS : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsLOTS X → FirstCountableTopology X →

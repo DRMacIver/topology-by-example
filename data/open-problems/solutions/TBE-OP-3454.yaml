@@ -20,4 +20,8 @@ notes: 'No. Yun Ziqiu and H. J. K. Junnila, ''On a special metric'', Houston J. 
   Z. Balogh and G. Gruenhage, ''When the collection of ε-balls is locally finite'', Topology Appl. 124
   (2002), 445-450 (read in an author''s preprint copy), who also note that no metrizable space with a
   non-separable component admits a metric whose ε-ball families are all locally finite. Not checked by
-  a human. Not claimed as new.'
+  a human. Not claimed as new. Yun and Junnila also report Gruenhage’s solution for the smaller
+  hedgehog J(ω₁) in their note added on 29 February 2000, p. 881; the preceding no-isolated-points
+  argument transfers this from local finiteness to hereditary closure preservation. Their
+  Proposition 2.7 and Balogh–Gruenhage (2002), Theorem 1.4 and Corollary 1.5, give general ball-family
+  characterizations of strong metrizability, beyond the existing Lean counterexample.'

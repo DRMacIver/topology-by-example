@@ -719,7 +719,7 @@ def EveryMetrizableAdmitsUnconditionalMetricC : Prop :=
         @dist X m.toDist x (y i)
 
 /-- Nagata's question on hereditarily closure-preserving ball families
-[encyclopedia-general-topology, e-5, p. 238; Type A (ZFC)]: does every metrizable space admit a
+[encyclopedia-general-topology, e-4 (Special Metrics), pp. 247–250; Type A (ZFC)]: does every metrizable space admit a
 compatible metric whose unindexed family `{B(x, ε) : x ∈ X}` of open `ε`-balls is hereditarily
 closure-preserving for every `ε > 0`? -/
 def NagataMetricHereditarilyClosurePreservingBalls : Prop :=
